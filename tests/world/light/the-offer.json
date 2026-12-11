@@ -11,8 +11,7 @@
   "word": "darkerfield",
   "look": "tests/world/light/dev/film-way-h-a-darker-field-and-the-light-up-to-the-painting.json",
   "is": "OFFER h, a darker field and the light up to the painting: the look's lines of that file laid over the land's own (rule 28's times kept). THE PICK of the floors' seat by the lead's fb53, in no land's look.",
-  "whyThisOne": "Of the three measured on both stretches it alone lays no more in one field than the game has without it at the bar's block (level 5: 31,260 px against 32,220; level 1: 0 against 0), and it reads lowest at the watched blocks of 20 and 10 CSS px too. Offer f lays 3,600 px more on level 5; rule 28 lays 14,400 px more there and 3,600 px on level 1.",
-  "watched": "BLOCK BY BLOCK (tests/world/light/dev/flash-places.py; proof/places of flashes at the share 0, the effects painter's window of level 5 on the computer.json; STATED, held by no test): on level 5 at the bar's block the game has 18 flashing places without the light and 17 with this one: 2 gone and 1 new (row 13, col 18). That place holds four blinks of the game's own in both; the darker field counts its first rise 18 pictures later and its last fall 2 pictures sooner, so 8 of the same transitions fall into one second where 7 did. No blink is laid by the light there."
+  "whyThisOne": "Of the three measured on both stretches it alone lays no more in one field than the game has without it at the bar's block (level 5: 31,260 px against 32,220; level 1: 0 against 0), and it reads lowest at the watched blocks of 20 and 10 CSS px too. Offer f lays 3,600 px more on level 5; rule 28 lays 14,400 px more there and 3,600 px on level 1."
  },
  "without": "nolight",
  "offered": false,
@@ -44,5 +43,82 @@
   "tool": "72872316a2fe81924b5ca302bde942a7a2281723",
   "lookLaid": "d227e4bfb426d1aa336bc6dff72aad7b07164ed043dfdb82f9f42439d5f01d8d",
   "lightCode": "f2e9cdaacb687d0eb85e49c27f4f54c1bf47af425c34d8e731331339f9e60ac3"
+ },
+ "watched": {
+  "what": "NO BAR (the lead's fb54, Dec 11, 2026, 7:54 AM MT): the count of flashing places block by block, by tests/world/light/dev/flash-places.py around the one tool's own functions; each place that flashes with the light and in no second without it is named here, where it lies, with its blinks and its cause, so that the effects painter's cure of the game's own blinks can be read against it. A new place that holds a blink the light itself lays is no watched figure: it goes to the lead (his term 2).",
+  "counts": {
+   "LA1.5 wide": {
+    "placesWithout": 18,
+    "placesWithTheLight": 17,
+    "new": 1,
+    "gone": 2
+   },
+   "LA1.1 wide": "no flashing block at the bar's block, with the light or without it (the method's record): no place, so none new"
+  },
+  "newPlaces": [
+   {
+    "level": "LA1.5",
+    "window": "wide",
+    "row": 13,
+    "col": 18,
+    "where": {
+     "blockCssPx": 60,
+     "cssPxOfItsCorner": [
+      1080,
+      780
+     ],
+     "cssPxOfItsFarCorner": [
+      1140,
+      840
+     ],
+     "ofTheWindow": "a place of the screen, from its top left"
+    },
+    "pictureIsStep": "picture 0 is step 25595 of the ride; a transition at picture p falls on step 25595 + p",
+    "mostFlashesInASecond": {
+     "without": 3,
+     "with": 4
+    },
+    "transitionsAtPictures": {
+     "without": [
+      "+16",
+      "-37",
+      "+40",
+      "-41",
+      "+71",
+      "-74",
+      "+78",
+      "-85",
+      "+100",
+      "-103",
+      "+130",
+      "-133",
+      "+158",
+      "-161",
+      "+164",
+      "-167"
+     ],
+     "with": [
+      "+34",
+      "-37",
+      "+40",
+      "-41",
+      "+71",
+      "-74",
+      "+78",
+      "-83",
+      "+100",
+      "-103",
+      "+130",
+      "-133",
+      "+158",
+      "-161",
+      "+164",
+      "-168"
+     ]
+    },
+    "theBlinks": "Four blinks of the game's own, with the light and without it (a rise and its fall each): the rise before picture 37 and the fall at 37; 40 and 41; 71 and 74; 78 and the fall after it. Steps 25611 to 25680 of the ride hold them all.",
+    "cause": "The same four blinks stand in the place with the light and without it (the same eight transitions between pictures 16 and 85, and 16 each over the stretch). Without the light the first rise is counted at picture 16 and the last fall at 85, so no one second holds more than 7 of them; under the darker field the first rise is counted at picture 34 (the small rise before it no longer makes the guide's change) and the last fall at 83, so one second holds all 8. The light lays no blink there; the edge of a second moved over the game's own."
+   }
+  ]
  }
 }
