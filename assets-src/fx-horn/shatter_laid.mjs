@@ -17,7 +17,7 @@ const shares = String(arg('shares', '0,0.1,0.2,0.35,0.5,0.7,0.9')).split(',').ma
 const id = Number(arg('id', '-1024'));
 const read = readPart(join(ROOT, 'assets-src', 'fx-horn'));
 if (read.faults.length) throw new Error(read.faults.join('; '));
-const frames = new Map(buildPart(read.part, sharpest()).frames.map((f) => [f.key, f]));
+const frames = new Map(buildPart(read.part, sharpest().pxPerL).frames.map((f) => [f.key, f]));
 const ts = await openTs();
 try {
   const { iceShatter, MAELSTROM_LOOK, MAELSTROM_SHATTER } = await ts.load('src/world/effects/maelstrom.ts');
