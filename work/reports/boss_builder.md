@@ -1,5 +1,70 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 146: NO MOVER BY THE MEASURE. A STUN CLEARS THE BREAKER'S MARKS NOT YET LIVE IN ANY PLACE OF ITS LOOP (THE KEEPER'S ROW O3140, THE LEAD'S bb73 (3))
+
+WRITTEN 8:39 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-stun-marks, two commits
+over 024731e7 (agent/boss_builder-sweep1, J 145): the failing test (032ba8fc), then the cure with this record.
+Never rebased, never forced.
+
+### THE RULING
+
+The lead, bb73, 7:54 AM: game-plan/ENEMIES-bosses.md l.161 says that if the boss is stunned its marks not yet
+live are cleared and marks already striking finish. It names no tell. The code cleared them in a tell alone,
+narrower than the plan, and the plan stands.
+
+### THE FAILING TEST FIRST
+
+tests/sim/boss/signs-lot5.test.ts, a last describe block, on the file's double of the roles: a told mark of the
+Breaker's own is laid outside a tell and the Breaker is stunned. Three places: in a rest, in a recovery that
+is not open, in an opening the rider earned. In each: the told mark is spent, a mark already striking
+finishes, a mark of another owner stands; and with no stun the told mark stands (a control for each place).
+MEASURED before the cure: 3 red ("expected 'tell' to be 'spent'"), 12 green. After: 15 green.
+
+### THE CURE
+
+src/sim/boss/index.ts, `stuns`: the loop that spends the Breaker's own marks in phase 'tell' is moved out of
+the tell's branch to the place right after the stun is known. It now runs in every place where a stun is
+taken (a tell, a rest, a recovery, any opening). Nothing else is changed: `own.hazard` and `own.lee` are still
+cleared in a tell alone; a stun is still not taken in an entry, a strike or a signature. The doc comment says so.
+
+### THE MEASURE: NOTHING OF TODAY MOVES
+
+- A count line was put in `stuns` for the measure and taken out after (the source was proved the same as the
+  cure by `cmp`). The whole of tests/sim/boss rode with it: 385 files passed, 5 skipped (the `.measure` files);
+  6,757 tests passed, 139 skipped, 7 todo; 1,040 s.
+- 188 stuns were taken in that ride. 135 in a tell (marks spent, as before). 53 outside a tell: in 50 no told
+  mark of the boss stood; the 3 with one are the three scenes of the new test on the double. Of the 179 stuns
+  of Land 8 (levels 3, 6, 8, 9, 10) NOT ONE met a told mark outside a tell.
+- Why: `stunned` is given by one signature alone, Land 8's (src/sim/boss/breaker-la8.ts), and the Breaker's
+  kit lays no told mark outside its tell.
+- tests/lands/la8 (11 files): no stun taken at all; 120 passed, 2 red. THE 2 ARE NOT THIS CURE'S: the two
+  EXPECTED FAIL D8 rows of tests/lands/la8/called-marks-ride.test.ts say "Expect test to fail", and say the
+  same with the cure taken out (measured). They are the known ones (J 122 cured D8; the rows are the Land 8
+  builder's to turn, row O2695).
+- THE STORED RIDES: replays/ and judged/ hold rides of Lands 1 and 7 alone; no ride of Land 8 is stored, so
+  none can meet a stun. tests/sim/integration/stored-rides.test.ts: 1 passed, 1 skipped, as before.
+- tsc clean; `node tools/skips.mjs --check` PASS (171 rows).
+- NOT RIDDEN: the whole `npm test` (the rule); the folders of other hands beyond tests/lands/la8.
+
+So it is NO MOVER today. It WOULD move a ride the day a card gives a Land 8 Breaker a mark told outside a
+tell, and that is the ruling's purpose.
+
+### PICKS (rule 24, mine; each with its undo)
+
+1. The Breaker's OWN marks alone are spent (owner 'boss', its own id), as the tell's branch did. A helper's
+   mark or another boss's stands. Undo: drop the owner test in the one loop.
+2. Under an opening the told mark is spent too (the plan names no place). The opening itself ends as before.
+   Undo: move the loop under `if (!fight.open)`.
+3. No stun is taken in an entry, a strike or a signature (unchanged); so no mark is cleared there. Not asked.
+
+### THE UNDO
+
+Revert this commit: the loop returns to the tell's branch and the three scenes of the test go red.
+
+### FILES OF ANOTHER HAND
+
+None changed.
+
 ## J 145: NO MOVER, TESTS ALONE. THE CURE OF MY OWN RED: wayout-real-reader.test.ts (THE LEAD'S bb72 AND bb73)
 
 WRITTEN 8:11 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, this commit over

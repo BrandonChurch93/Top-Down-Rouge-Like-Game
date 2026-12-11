@@ -3544,13 +3544,15 @@ function stunOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { sign: 
  * (BUILD-31, item 6 c): "the stagger begins on the hit's tick, or on the tick after a live strike's last. If
  * the Titan is open then, or an opening would begin then, it is open until the later of the two ends; the
  * times are not added. It clears the marks not yet live on that tick (l.57) and no tell that begins later."
- *  - In a tell: the tell's marks are spent, the attack is not played, and the Breaker stands open in its
- *    place; the loop goes on from the attack's place, its rest used up.
+ *  - At any place of the loop: its marks not yet live are spent (l.161; the keeper's row O3140).
+ *  - In a tell: the attack is not played, and the Breaker stands open in its place; the loop goes on from
+ *    the attack's place, its rest used up.
  *  - In a rest or a recovery that is not open: it stands open in place of the rest, as after an opening the
  *    rider earned (`earns`).
  *  - Open (the loop's opening, an open recovery, a Wall Stun, the first tick of each included): the stun is
  *    laid over that opening. It stays open to the later of the two ends, and the opening it was laid over
- *    ends as itself (nextPhase, 'earned'): no place of the loop is used up and no tell is cleared.
+ *    ends as itself (nextPhase, 'earned'): no place of the loop is used up and no tell that begins later
+ *    is cleared.
  *  - Open by a stun already (`earned`): that one runs to the later of the two ends.
  * Gives true when it was stunned.
  * PICK (the ruling names how long it is open and no pose; LA8-dawnreach-terrace.md l.60 "4, it plants its
@@ -3563,6 +3565,11 @@ function stuns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   if (own.phase === 'entry' || own.phase === 'strike' || own.phase === 'sign') return false;
   const got = stunOf(state, ctx, fight, boss);
   if (got === null) return false;
+  // Its marks not yet live are cleared, in whatever place of the loop the stun finds it; a mark already
+  // striking finishes (ENEMIES-bosses.md l.161, which names no tell; the lead's ruling of Dec 11, 2026,
+  // 7:54 AM MT, the keeper's row O3140: "The code that clears them in a tell alone is narrower than the plan,
+  // and the plan stands"). The Breaker's own marks alone: no mark of another owner.
+  for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
   if (fight.open) {
     const end = state.clock.tick + ctx.ticks(got.openS);
     if (own.phase === 'earned') {
@@ -3577,7 +3584,6 @@ function stuns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
     return true;
   }
   if (own.phase === 'tell') {
-    for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
     own.hazard = -1;
     own.lee = null;
   }
