@@ -556,3 +556,5 @@ Next lot: late.ts and by-name.ts.
   - Answered, one line: the tools builder on O1932 (rows 1 to 8 and the guard mine; row 9, O1374, the floors builder's by my notes, STATED).
   - Read, no answer owed: ld188; K1 of 2:56 PM (the bound to read before a fetch of main).
   - Free disk 5195 MB.
+- Dec 11, 2026, 3:11 PM MT. JOURNAL, after a turn that was ended at about 3:07 PM (the step: a draft of one more test written into scratch, and a wait on the sweep). Nothing lost: the draft is whole in scratch, the sweep of lot 13 runs on (87 changes read), no file of the tree was touched by the ended step.
+  - Free disk 5194 MB.
