@@ -2,6 +2,50 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 1:00 PM MT: THE KEEPER'S LOT DY (37 rows): whether a row's ONLY open part is a look of the lead at a painted still; a READING of rev 301, no run, no build
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- ASKED by the keeper at 12:57 PM MT, by the lead's pm274 (7) as he quotes it: a row whose only open part is a look of the lead at a painted still is marked as waiting on the look sample. READ: `work/OWED.md` of rev 301 at a4d510e7d66b25e61fd06a9dc5c87ffcf64e1a56 (agent/phase2-map), taken at the host into /tmp over my copy of rev 300 (no git, no blob in my store). Of each row I read its head, its last words, its file column and its waiting column whole, and for O393, O427, O1021, O1225, O1311, O1484, O1583 and O1683 the places in the middle that name a sheet or a look; the rest of the long rows' middles NOT READ. Nothing run, nothing closed, nothing moved. Six YES of 37.
+- O336 / NO / left: the Clapper's painted width against its circle when the Warlord of land 3 is painted (Phase 4); nothing of him is painted yet; the painter the lead names then.
+- O354 / NO / left: the lead's taking and the landing of the doors, the tallies and the lord's best (floor reader 8 reads all under main and proposes a close on four tests); the four things of O2722; what the Codex and Main draw after a clear is measured by nobody: the app's builder's.
+- O393 / NO / left: the lead's word on the giants' painter's two QUESTIONS (each picked "leave"), then BRANDON's eye on the Charge's strip (assets-src of the Ogre's part, agent/world-giants 8b4757b6, under main): a ruling and Brandon's look, not the lead's look alone.
+- O421 / NO / left: six takes asked of the lead by the bodies' builder (his bod204); 7 faults seen at 100 percent, no cure by code found: the bodies' builder's.
+- O427 / NO (mine) / the lead HAS looked (Dec 7, 10:39 AM MT); left is a NEW TAKE of the pillar, mine, which waits on the look sample and his word for a take.
+- O440 / NO / left: tests/lands/look/war-cry-entry-marks-in-ten-minutes.test.ts is no file of main; it rides the sample mapper's head listed for the sixth: a landing.
+- O443 / NO / left: the Hound's Cut-in told by its crouch alone, no mark on the ground: the bodies' builder's picture, no order given, and the play review's to judge; the sample mapper's test rides his head for the sixth.
+- O578 / NO / read as met by test on main (floor reader 9); left: its owner's one line or the lead's to close; the look at the built page with both parts is row O2225's, the marks' painter's.
+- O619 / NO / left: Mount won on the built page not played; the lead's word on row O1233; a real card, a phone, Safari UNKNOWN.
+- O701 / NO / left: tests/world/kit/ui_kit.dead.test.ts not run on a seat that keeps assets-src/ui-kit; then the lead's line to close.
+- O846 / NO / left: which tool made the 31 pictures stays UNKNOWN; whether a generated picture may ship is Brandon's (row O180).
+- O1021 / YES, the lead's look and then Brandon's / the two pictures for Brandon in assets-src/body-common/proof/ (the elite rim "... as built beside 1 px gold and 1 px dark, four windows at 100 percent, palest and darkest floor - 2064x1410.jpg" and the veteran's ring; a third, the veteran in a ring's zoom, by the knight's painter's line), named on agent/world-bodies 6ae5b8f5, a97b09a2 under main.
+- O1038 / NO / left: the lead's one line whether the sixteen stills AND six films of addendum 019 went to Brandon (UNKNOWN in the row); if not, by the reader's proposal a new pair of today's main with the look sample: the capture's builder's and the scene's.
+- O1104 / NO / left: the one line in kit/REQUESTS.md, or the lead's word that none is owed: the lead's.
+- O1224 / NO / three parts: the first closed by BUILD-57; the count by locks of rides is owed now for the Bridge, its owner UNKNOWN; only the third is a look (the stills and films of 019, which names Brandon).
+- O1225 / NO (mine) / the look is of the fifty-second sheet of the walls (assets-src/walls-la1/proof/, 0e8ffa72 under main); left besides: the working look on the palest and the darkest floor, on lands not yet painted, and the unbarred gate in the two later looks: mine when those lands stand.
+- O1232 / YES / the lead's own eye on each sheet of kit/PROGRESS.md Open item 175 (f); the row names no head or path for any of them; which still stand as pictures of today is UNKNOWN (the sample mapper's line).
+- O1233 / NO / left: the lead's order of each lever's builder, K1's six lines of the check, which peak counts: a ruling, no look.
+- O1268 / NO / nothing is painted: the shade as a layer of its own over the marks at the upper wall is not built and not ordered ("for the look sample, no order"); the lead's order, then mine (cost STATED by me, not built).
+- O1285 / YES / the lead's look at each picture of kit/PROGRESS.md l.2774, item 176 (d), on main 1ef7bfec; no head or path named in the row; the list holds two CLIPS of the Censer, which are no stills.
+- O1295 / NO / left: the lead's word on the giants' painter's pick (the second take kept with a factor for each of its two keys, a new thing in build.py, not built); by the reader's proposal the look is BRANDON's with the sample; the still named: original/t1_flinch.png of the Golem's folder, agent/world-giants 352e356d.
+- O1311 / NO (mine) / the lead HAS seen the fifty-first sheet (his mail of 1:51 AM MT, Dec 10; assets-src/walls-la1/proof/, 41397d83, under main); left: his answer whether the same must be shown on a built site (mine to draw then); the threshold is row O1362.
+- O1403 / NO / not built (Phase 3); it opens on Brandon's word or a measure on a real card, then the scene's and the app's.
+- O1457 / NO / left: the lead's word on the room between bodies, a number of the plan; the reader proposes a pair of stills at two values for Brandon, not made.
+- O1476 / NO / the lead's yes to the sheet of a preview's dashes (four working sheets in assets-src/marks/proof/ on c4796fe9, agent/world-marks-status, not main) is the first step only; after it the scene's builder lays the word on the item, a failing test first, then the painter; four things are not drawn.
+- O1484 / YES / the lead's look at the findings C2 to C4, "ruled looks", or his word that they owe nothing; C5 is met on main, C1 stays by its painter's pick; WHICH still: the row names none (UNKNOWN; "no file named by the lead's line").
+- O1497 / NO / left: the lead's taking of the knight's painter's head; the coins of five keys wait on the giants' painter's layer and on a pack; the takes wait on the look sample and are not made: the knight's painter's.
+- O1558 / NO / left: the lead's taking and the landing of 3a5058e5 (agent/boss-2-rows); the look is owed by the giants' painter and the scene's builder after it lands, not made.
+- O1568 / NO / left: the lead's word for a take (six facings have no picture, no take made) and Brandon's eye on a first look: the knight's painter's.
+- O1569 / NO / left: the lead's word for a take or a layer a weapon, all of it not built; then Brandon's eye.
+- O1583 / YES by its column / the lead's look at the seat's sheet, which is row O1582's; this row names no path (the report work/reports/screens_helper_3.md at agent/screens-3-seat 5ef9d2d0, under main); the six faults stand not shown cured, and whatever the look orders is the kit's (1, 4, 6) or the planning's (5).
+- O1607 / NO / left: the blast's keys, each a take, asked of the lead by the bodies' builder (bod204).
+- O1615 / NO / left: "hangs clear of the ground" is held by no expect (title-rider-stands.test.ts l.177 prints alone); a still of main that shows it is not named or made: its owner's (the kit's builder's) look, not the lead's.
+- O1634 / NO / left: the cure on the upright phone (the title left of its seal, a red test), the app's builder's; the lead ruled it open as not met (pm247 (6)).
+- O1671 / NO (mine) / the lead's look at pages 2 to 10 of the forty-seventh sheet (assets-src/walls-la1/proof/, files of main; page 1 looked at Dec 6) AND his word whether stored rides of LA1.4, LA1.7 and LA1.9 are still owed; those are the capture's builder's.
+- O1683 / YES / the still of the Rally pennant in the game: the effects' painter's sheet of four leaves under assets-src/fx-banner/proof/ at e7ffff1c816cb0e5850face0067a38e516b20910 on agent/world-effects-looks (under main; 066ce3e0 taken in its place); the code is held by tests/world/effects/pennant.test.ts on main.
+- O1738 / NO / left: the elites' builder first (the cards write the four words, a failing test first), then the marks' painter's colours, shown with the look sample.
+- No file but this report moved; src/data/MANIFEST.json does not move. Free disk 2286 MB at 1:00 PM MT.
+
 ## Dec 11, 2026, 12:27 PM MT: NO LOT LEFT AT THE KEEPER; a seat with no row until main moves
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
