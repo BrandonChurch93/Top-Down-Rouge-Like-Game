@@ -1,5 +1,69 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 2:25 AM MT: R192, the Pyre Nova's ring in two halves (the far half under the knight and the bodies, the near half over them); by my own pick under rule 24; and the flash at a hit on the knight, measured on the knight painter's seat with the one tool
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+- WHY: the scene builder's mail of 1:33 AM: the scene half of R192 stands at agent/scene-pyre-over = 5606db2d8c70d715be5ad53c53f71db285c5ab1c, over the contract builder's 88cec70575a9bf4ee7c50d18a04582297dc766f0 (the word `over` on the kind shape). The ring of the look pyre_nova is listed twice: first under the marks and the bodies with no word, second among the shapes over the bodies and the knight with `over` true. "Until your painter reads the word, a picture holds the whole ring twice ... so the two heads must land together". R192 is my own request of Dec 6 (the knight's sheet, `assets-src/fx-pyre/faults/knight.txt`, fault 1: the ring lay over the knight).
+- THE HEADS: f1e376988 (the failing test first: 5 of 24 red) -> 11f6a246ef0d3835677b88db2e1ce2dcaeaaefde (the cure) -> 85d9a4a8f (a failing test for the pick revised by the first pictures: 1 of 24 red) -> ffab725d9c75add4b68f6fba50f7cbbaf120b113 (the cure of that) -> this entry's commit (the sheets, the script, the record; no line of src moved after ffab725d).
+- MEASURED on ffab725d (bash /dev/shm/held/measure.sh, 2:05 AM): tsc 0; 82 files, 1,252 passed / 0 failed / 0 skipped, 5 expected failures; build 0. src/data/MANIFEST.json not moved. No stored ride moves by my painter (it reads the state and changes nothing in it); none stored by me.
+
+### THE PICKS (each inside my files; to undo, the line named)
+
+1. A chord of the ring goes WHOLE to one item; the two items together lay every picture of the whole ring once (src/world/effects/pyre.ts l.224 to l.227; tests/world/effects/pyre.test.ts l.159 on). Reason: a chord cut in two would show its cut; the joints are feathered for whole chords (the joints' sheet).
+2. THE NEAR HALF is the chords whose WHOLE seam lies at or under the row of the ring's middle; a chord that straddles the row stays on the under item (pyre.ts l.227). REVISED from "the seam's middle at or under the row" by the first pictures: MEASURED there, a side chord reached 26.2 px (the knight alone) and 25.71 px (among bodies) over the row and lay over the legs of a body behind it; after the revision 1.2 px, 2.32 px and 2.47 px at the most (proof/pyre-twice-measures.json). Reason: what stands up the screen from the row is behind the ring's near side.
+3. The embers of the birth on the under item only (pyre.ts; the test's clause). Reason: they lie at the hooves, under the horse; on the first steps the two sets are equal pixel for pixel.
+4. `twice` on the line of the look pyre_nova alone (src/world/effects/weapons.ts l.476, l.477); the Frostfire Maelstrom's fire ring stays whole (`of.pyre(settings)`), as the scene lists that ring once (src/scenes/level/kinds.ts at 5606db2d, SHAPES_OVER_TOO).
+5. `isOver` reads the word by a narrow type until the contract's 88cec705 stands under this branch (pyre.ts l.145). To undo at the merge: read `item.over` plainly.
+6. On the dev page a draft, a twin and a stand-in are laid once, on the first listing (src/world/effects/dev/dev.ts l.474, l.1917, l.2031, l.2071).
+7. THE SHEETS are made with the scene's and the contract's diff laid UNCOMMITTED in the working tree and taken out again (their heads stand 781 commits over my main; "do not merge main under without need", fx29); BEFORE is my own cure reversed the same way. MEASURED: tsc 0 with the scene's diff laid (2:01 AM); the tree clean but for dist after each run. The names of the leaves say "with the scene's 5606db2d laid uncommitted". assets-src/fx-pyre/RECIPE.md holds the commands as they ran.
+8. The line of a foe's danger mark is found on the stills by the plan's own colour, read by name (the column `Bright interior motion` of the row `default` of the plan's table of `danger_mark_palette`, src/data/plan-tables/GAME-PLAN-settings.json, table L195), no colour typed.
+
+### MEASURED on the game's own page (the computer, LA1.1, seed 20261202, one new ride of the real rules until tick 14000; `assets-src/fx-pyre/sheet_twice.py`, which proves before it writes; `proof/pyre-twice-measures.json`)
+
+| the ring | steps that differ from BEFORE | equal pixel for pixel | px changed at the most | of them at or under the middle's row | highest over the row | changed by, of 255 | in the knight's own circle | the mark's line moved |
+|---|---|---|---|---|---|---|---|---|
+| steps 16 to 51, the knight alone | 36 of 42 | 6 (16 to 20, 57) | 2,634 | 99.93 in 100 | 1.2 px | 204 | 0 px | 0 px |
+| steps 4532 to 4567, at the gallop among bodies | 37 of 42 | 5 (4532 to 4535, 4573) | 12,760 | 99.98 in 100 | 2.32 px | 246 | 1 px at the most | 0 px |
+| steps 6492 to 6527, a foe's mark across the ring | 37 of 42 | 5 (6492 to 6495, 6533) | 14,854 | 99.99 in 100 | 2.47 px | 255 | 0 px on the four pairs shown | on 24 steps; 276 of 3,724 px at the most (step 6498), by 120 of 255 at the most |
+
+- The stills of the two sets are NOT equal pixel for pixel on the steps named; where they are equal, the two halves ARE the whole ring with no seam where they meet (nothing stood between the two listings).
+- The sheets (six leaves, each under 3,000,000 B, in assets-src/fx-pyre/proof, named "Dusk Knight - Working - Pyre Nova in two halves, ..."): for each ring a strip of EVERY step at half size and a leaf of four pairs BEFORE | AFTER | the px that changed at true size; the third ring's leaf closes with the mark's line at four times the size. No film was made.
+
+### WHAT A FRESH EYE WOULD FAULT (assets-src/fx-pyre/faults/twice.txt; the kinds of kit/FAULTS.md; no number)
+
+1. Parts pass through each other, less than before but not gone: at the ring's sides a body across the middle's row has the near flame over its lower part and the next chord up the ring under it.
+2. One thing reads as another: the hoof dust veils the far half and lies under the near half: the ring reads in two strengths on the steps with dust. The dust's place is the scene's.
+3. Visible seam or edge: at the left meeting of the halves one joint lies the other way up and stands a little brighter (seen at four times the size, not at true size).
+4. One thing reads as another: THE NEAR HALF LIES OVER A FOE'S DANGER MARK'S LINE where it crosses it (SEEN on the third ring; MEASURED above). The line stays to be read, the scene holds the flame down inside the mark, but it is tinted for the width of the band; before, the mark lay whole over the ring. game-plan/BALANCE-weapons.md l.1208: "Enemy danger marks must stay readable over every weapon effect". The order of the second listing against the mark's line is the scene's: SAID to the scene builder and to the lead with my pick (the mark's line listed after the ring's second listing; UNKNOWN to me whether the other shapes over the bodies cross a mark's line the same way today).
+5. One thing reads as another: a small body in the near half is covered by the band while it passes, and the white pop of its hit with it.
+6. Flicker or pop, motion that stutters or floats: NOT JUDGED on stills.
+7. HOLDS: for the knight himself nothing a player sees moves (he stands over the far half); the gain is for the bodies and the dust in the near half.
+8. No approved picture to hold it to (the guard).
+
+### THE FLASH AT A HIT ON THE KNIGHT (the lead's question by the knight painter, kp41: does the knight's own flash count over the limit, today and with his offers A and B)
+
+- MEASURED on the knight painter's seat with the one tool (flash_guide.py at 487e3506; his records read by me: record-knight-wide.json, record-knight-phoneUpright.json), Flashing on, with the shake, 180 steps of replays/la1-1-none-seed-0.json holding five hits on the knight:
+  the computer (steps 4383 to 4562): today 17 flashes of one block in a second at the most, 43,680 px in one field = 2.001 of the safe area, OVER; A 2.011, OVER; B 2.001, OVER.
+  the upright phone (steps 353 to 532; each run ridden in two halves of 90 pictures and laid end to end, which he proved byte for byte on the computer's run): today 5 flashes at the most, 0.06 of the safe area, not over; A 0.055; B 0.05.
+- So his offers A and B move no count on the computer: the knight's own flash is not what is counted there. STATED by him, not yet measured: the cause is the screen shake at a hit (the build team's); his three runs with Reduce Motion on will say it. Fewest steps between two hits on the knight: 30 (`safety_after_hit_s`), so his flash alone cannot be a fourth within one second.
+- MEASURED by me on my own fx100 stretches with the tool's functions (level 1 and level 5, the computer): no picture has more than 4.2 in 100 of its blocks moving against the picture before (0.042, 0.041, 0.040 at the most), the blocks over three stand about the rider alone. So fx100 held no shake and did not measure this kind. Said to the lead in one line at 2:16 AM (a thing a player meets in his first ten minutes), with my pick: the shake belongs in the same question he carries to the planning side; I build nothing on it.
+
+- STATED by the floors' builder (his mail of 2:25 AM, his records at 4b53f8d4e5e7cc12fc96f56e461f40c3e93ecbb3 in tests/world/light/proof, made with the same tool at 8bceeb8e; not read by me yet): on the computer replays/la1-1-death.json steps 13240 to 13419 read OVER with no floors' light (2.238 of the safe area, 70 red transitions, 11 flashes of a block at the most) and the Bridge (replays/la1-5-all-seed-0.json 41230 to 41409) 2.393 with no light; the phones and the iPad under. That is level 1 about 220 s in with a full hand of weapons: my fx100 line "level 1 under the bar at all four windows" holds for the ride and stretch I measured, not for level 1 as a whole.
+
+### SLIPS OF MINE
+
+- Two mails to the knight painter carried a time typed without reading the clock ("1:59 AM" when it stood near 1:56 AM; "2:17 AM" when it stood near 2:15 AM), and the correction of the first was itself mistimed. The rule stands: the clock is read before a time is written.
+- The first pick of the near half (the seam's middle) was built and pushed (11f6a246) before a picture was looked at; the pictures faulted it and it was revised with a failing test first.
+
+### NOT DONE
+
+- The two heads are not merged under each other; the pictures hold the scene's diff uncommitted. After the landing: `isOver` reads the contract's key plainly; the sheet made anew on the landed main if the lead wants it.
+- No film of the ring in two halves; no upright phone, iPad or sideways phone sheet (the computer alone).
+- R45 `cutoff_arrow` (the scene's half at agent/scene-dead 784f7eb9f4660c76913288b9d7793d17bfa8e5a6) is NEXT; R160 `aloft` (the scene's 407b24418b3d341ba379356f6269e5748db01656) waits for its landing.
+- Takes: 41 since Dec 3, 2026, 2:32 AM MT (0 new). Working minutes: 11,363 at 2:25 AM.
+
 ## Dec 11, 2026, 1:35 AM MT: ONE METHOD of measuring flashes (the lead's fx99; the keeper's row O3022): the guide's terms read at their source and typed into one tool, the four windows measured at on, reduced and off; nothing of the game built
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
