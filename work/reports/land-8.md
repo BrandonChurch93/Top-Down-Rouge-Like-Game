@@ -1556,3 +1556,21 @@ levels were ridden two and three side by side.
   who names the painter), and which way the refill fills (a look of the scene's fill, not read by a test).
   NOT RUN: tests/scenes/level and tests/world/marks whole, tests/sim/integration whole, the rider, the
   whole `npm test`, a build, the page check, a bot ride, a ride of Land 8's Level 10 watched on a page.
+  AFTER IT, the same day: the scene's builder took the travelling censer as his piece (his head
+  441f48b3e2f3b8e083d4553e0d7ba33eb843a42a, a stand-in picture listed from the hazard; not run by me) and
+  asked one clause held on the sim's side. Head 94095c79fa9ce110a74f7b2634480e1e3d55f552 (one test-only
+  commit over f6ac300d; it takes its place as the hand-in): the hazard is named as the data names the
+  signature, and live its band's half length points the way the censer travels, its leading edge farther
+  on every tick. MEASURED alone at 4:29 PM MT: the file 37 of 37, with bombardier.test.ts 106 passed; a
+  mutant that turns `travels` round makes the clause red at live tick 1 (restored). NOT RUN on 94095c79:
+  tests/sim/boss whole, the scene's files, the stored rides (no source moves in it).
+- O2860, A FAILING TEST ALONE (the keeper's lot of 4:59 PM MT, the lead's pm213; the cure is the lords'
+  builder's). Head 4b94b8d55a3864c3b0f16d57385d0d2d828b6159 (`agent/land-8-o2860`, one commit over main
+  caf5e0f39584da7758476ae93e2bed3e05424660), `tests/lands/la8/keg-lord-open.test.ts`, no file of src.
+  MEASURED alone at 5:05 PM MT: 7 failed, 10 passed, of 17. In the real loop with every real module (the
+  bed's kiter, seed 20261202; the hand lays a Keg under the knight) the closed lord of all 8 lands takes the
+  plain hit; the open lord of lands 1, 3, 4, 5, 6, 7 and 8 takes the plain hit and `open_bonus_lord` of it
+  more (750 against 500 in lands 3 to 8, 732.90 against 488.60 in land 1), against BALANCE-build.md l.124.
+  NOT MEASURED: land 2, whose ride met no opening in 12,309 steps (the lord's third slot fell back every
+  time) and ended in the knight's death. With a stand-in cure not committed (no bonus on the Keg's hit):
+  17 of 17. NOT RUN: any other file with it, the whole `npm test`.
