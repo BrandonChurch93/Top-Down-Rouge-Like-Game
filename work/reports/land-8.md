@@ -1709,3 +1709,25 @@ Hand-in: `240b07316246787b643cf1ce76d7c66e47accfc0` on `agent/land-8-lot2`, over
 - NOT RUN: the whole `npm test`; `tools/build.mjs` whole; `tests/world/sheets/items.test.ts`; `tests/ui`
   outside binders; `chest-show-check.mjs` on the cure; determinism and replays (no file of `src/sim`
   touched); the built page at Text 125 and 150.
+
+### Row O2925 to be: a tap on a closed choice of the one-open hand (agent E, Dec 10, 2026, 7:58 PM MT)
+
+Named by the keeper at 7:50 PM MT (the lead's ld8aj: the next open row with no owner at work). The failing
+test alone, no file of `src`: `bcee2bd220423a6ac6b3fb9755a8cf0c81b7a37c` on `agent/land-8-o2925`, one commit
+over main `caf5e0f39584da7758476ae93e2bed3e05424660`, one file `tests/lands/la8/hand-one-open-tap.test.ts`.
+`src/data/MANIFEST.json` does not move. Mailed to the keeper and the lead at 7:57 PM MT.
+
+- **The rule.** `research/round7/compose/look/level_up/RULES.md` l.87, ruling 10: "A tap on a closed choice
+  opens it; a tap on the open one takes it"; l.88, ruling 11: one open on both phones at 125% and 150%.
+- **MEASURED 7:55 to 7:57 PM MT, alone, on that sha.** 6 failed, 4 passed of 10. On the upright phone, the
+  first hand of a first ride from the Title (the showcase's seed), a tap as the page sends it (`handRest`,
+  `handLift` says `tap`, the control acted) on the second or the third choice, closed, is said taken by the
+  hand's moment on the next step and told to the rules as a pick, at Text 125 and at Text 150. The 4 that
+  pass are controls: at Text 100 the file is not one open and a tap takes at once; at 125 and 150 the file
+  is one open by its own count (its first choice holds stat lines, no later one does) and a tap on the open
+  first choice takes it. tsc: exit 1, 105 lines, none outside `tests/world/effects`.
+- **STATED, read not run.** `src/app/core.ts` sends the pick for any card pressed (l.1535 to 1547 on main);
+  `src/ui/binders/level_up.ts` lays what the file composes, the first choice open. The cure is in those two
+  owners' places; this seat asked for it and writes in neither before the lead names the owner.
+- NOT RUN: the built page; keys and controller; a pick step of Hold or Banish on a closed choice; the
+  sideways phone and the iPad (rows O2923 and O2924 to be, the sound's builder's).
