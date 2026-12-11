@@ -28,10 +28,13 @@ interface Rec { stillsBy: string; window: string; width: number; height: number;
 
 const read = <T>(name: string): T => JSON.parse(readFileSync(join(DIR, name), 'utf8')) as T;
 const index = read<{ keys: Record<string, unknown> }>(join('keys', 'index.json'));
-const record = (): Rec => read<Rec>(join('proof', 'every-key-sheet.json'));
 const rides = readFileSync(join(DIR, 'every-key-stills.mjs'), 'utf8');
 const sheet = readFileSync(join(DIR, 'every-key-sheet.py'), 'utf8');
 const one = (re: RegExp, text: string): string => (re.exec(text) ?? [])[1] ?? '';
+/** The windows the sheets' script lays sheets of, by its own list, and the record of each by its own rule (the first has the plain name). */
+const WINDOWS = [...one(/^WINDOWS = \{([^}]+)\}/m, sheet).matchAll(/'([A-Za-z]+)': '([^']+)'/g)].map((m) => ({ window: m[1]!, words: m[2]! }));
+const recordName = (window: string): string => `${one(/^RECORD = '([^']+)'/m, sheet)}${window === WINDOWS[0]!.window ? '' : `-${window}`}.json`;
+const recordOf = (window: string): Rec => read<Rec>(join('proof', recordName(window)));
 
 describe('Castellan Vane, every key the game lays in one fight, each once in the game\'s own still', () => {
   it('the riding script keeps the floor about a cell that the look rows\' sheet keeps', () => {
@@ -65,21 +68,25 @@ describe('Castellan Vane, every key the game lays in one fight, each once in the
     expect(Number(one(/^const WHOLE = (\d+);/m, rides))).toBeGreaterThanOrEqual(1);
   });
 
-  it('the record is of the two ways the riding script names, one ride each, in the wide window at the window\'s own size', () => {
-    const windows = JSON.parse(readFileSync(join(ROOT, 'config', 'showcase.json'), 'utf8')).windows as Record<string, { width: number; height: number }>;
-    const ways = one(/^const WAYS = \{ ([^}]+) \};/m, rides).split(/, (?=[a-z]+: ')/).map((w) => w.split(':')[0]!.trim());
-    const r = record();
-    expect(ways.length).toBeGreaterThan(1);
-    expect(Object.keys(r.rides).sort()).toEqual([...ways].sort());
-    expect(r.stillsBy).toBe('every-key-stills.mjs');
-    expect([r.width, r.height]).toEqual([windows[r.window]!.width, windows[r.window]!.height]);
-    for (const [way, ride] of Object.entries(r.rides)) {
-      expect(ride.lastTick, way).toBeGreaterThan(ride.firstStepTick);
-    }
+  it('the sheets\' script lays sheets of the wide window first and of the upright phone, each a window of the showcase, and names a record by its window', () => {
+    // RED FIRST (MEASURED Dec 10, 2026 on the script of head 1471a0e3): the script knew the wide window alone and took no word.
+    const windows = JSON.parse(readFileSync(join(ROOT, 'config', 'showcase.json'), 'utf8')).windows as Record<string, { width: number }>;
+    expect(WINDOWS.map((w) => w.window)).toEqual(['wide', 'phoneUpright']);
+    for (const w of WINDOWS) expect(windows[w.window]?.width, w.window).toBeGreaterThan(0);
+    expect(new Set(WINDOWS.map((w) => w.words)).size).toBe(WINDOWS.length);
+    expect(recordName(WINDOWS[0]!.window)).toBe('every-key-sheet.json');
+    expect(sheet).toContain("return RECORD + ('' if window == next(iter(WINDOWS)) else '-' + window) + '.json'");
   });
 
-  it('the riding script asks the next tick short of a whole tick and fails where the page rides more than one tick at an asking; every tick of a ride was drawn or passed and none jumped', () => {
-    // RED FIRST (MEASURED Dec 10, 2026, 3:33 PM MT on the first rides' record): round, 55,197 ticks drawn and passed of 55,240.
+  it('a run of the sheets\' script removes the sheets of its own window alone, and no sheet of the folder bearing the sheets\' name is of no record', () => {
+    expect(sheet).toContain("for old in glob.glob(os.path.join(out, glob.escape(NAME) + '*' + glob.escape(f', {LABEL_W} at 100 percent - ') + '*')): os.remove(old)");
+    const begin = one(/^NAME = "([^"]+)"/m, sheet);
+    expect(begin).not.toBe('');
+    const named = WINDOWS.flatMap((w) => recordOf(w.window).sheets.map((s) => s.file));
+    expect(readdirSync(join(DIR, 'proof')).filter((f) => f.startsWith(begin)).sort()).toEqual([...named].sort());
+  });
+
+  it('the riding script asks the next tick short of a whole tick and fails where the page rides more than one tick at an asking', () => {
     const half = Number(one(/^const HALF = ([\d.]+);/m, rides));
     expect(half).toBeGreaterThan(0);
     expect(half).toBeLessThan(1);
@@ -89,6 +96,28 @@ describe('Castellan Vane, every key the game lays in one fight, each once in the
     expect(rides).not.toContain('(t + 1) / hzNow');
     expect(rides).toContain('if (next === null && r.tick !== tick + 1) { jumped += r.tick - tick - 1;');
     expect(rides).toContain('if (r1.tick !== t + 1) { jump += r1.tick - t - 1; t = r1.tick; why = \'jump\'; break; }');
+  });
+});
+
+describe.each(WINDOWS)('Castellan Vane, every key the game lays in one fight, the record of the $words', ({ window, words }) => {
+  const record = (): Rec => recordOf(window);
+
+  it('the record is of the two ways the riding script names, one ride each, in its window at the window\'s own size', () => {
+    const windows = JSON.parse(readFileSync(join(ROOT, 'config', 'showcase.json'), 'utf8')).windows as Record<string, { width: number; height: number }>;
+    const ways = one(/^const WAYS = \{ ([^}]+) \};/m, rides).split(/, (?=[a-z]+: ')/).map((w) => w.split(':')[0]!.trim());
+    const r = record();
+    expect(ways.length).toBeGreaterThan(1);
+    expect(Object.keys(r.rides).sort()).toEqual([...ways].sort());
+    expect(r.stillsBy).toBe('every-key-stills.mjs');
+    expect(r.window).toBe(window);
+    expect([r.width, r.height]).toEqual([windows[r.window]!.width, windows[r.window]!.height]);
+    for (const [way, ride] of Object.entries(r.rides)) {
+      expect(ride.lastTick, way).toBeGreaterThan(ride.firstStepTick);
+    }
+  });
+
+  it('every tick of a ride was drawn or passed and none jumped', () => {
+    // RED FIRST (MEASURED Dec 10, 2026, 3:33 PM MT on the first rides' record of the wide window): round, 55,197 ticks drawn and passed of 55,240.
     for (const [way, ride] of Object.entries(record().rides)) {
       expect(ride.ticksJumped, way).toBe(0);
       expect(ride.ticksDrawn + ride.ticksPassed, way).toBe(ride.lastTick - ride.firstStepTick);
@@ -125,7 +154,7 @@ describe('Castellan Vane, every key the game lays in one fight, each once in the
     }
   });
 
-  it('the sheets the record names lie in the folder under the proofs\' most bytes, at 100 percent, and no other sheet of their name', () => {
+  it('the sheets the record names lie in the folder under the proofs\' most bytes, at 100 percent, each named for its window', () => {
     const r = record();
     expect(r.sheets.length).toBeGreaterThan(0);
     for (const s of r.sheets) {
@@ -135,9 +164,7 @@ describe('Castellan Vane, every key the game lays in one fight, each once in the
       expect(s.bytes, s.file).toBeLessThan(MOST_BYTES);
       expect(s.percent, s.file).toBe(100);
       expect(/- (\d+)x(\d+)\.jpg$/.exec(s.file), s.file).not.toBeNull();
+      expect(s.file, s.file).toContain(`, ${words} at 100 percent - `);
     }
-    const begin = one(/^NAME = "([^"]+)"/m, sheet);
-    expect(begin).not.toBe('');
-    expect(readdirSync(join(DIR, 'proof')).filter((f) => f.startsWith(begin)).sort()).toEqual(r.sheets.map((s) => s.file).sort());
   });
 });

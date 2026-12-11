@@ -1,0 +1,1850 @@
+{
+ "made_by": "every-key-sheet.py",
+ "stillsBy": "every-key-stills.mjs",
+ "tree": "1471a0e3",
+ "window": "phoneUpright",
+ "width": 1179,
+ "height": 2556,
+ "seed": 1,
+ "level": "LA1.10",
+ "drawing": "software (SwiftShader)",
+ "readWholeBeforeAPass": 1,
+ "rides": {
+  "round": {
+   "rider": "meet to the first step the page lays him at, then round",
+   "peek": 32,
+   "firstStepTick": 62458,
+   "lastTick": 139213,
+   "ended": "the run ended at tick 139213",
+   "ticksDrawn": 6065,
+   "ticksPassed": 70690,
+   "ticksJumped": 0,
+   "peeks": 1469,
+   "stepsReadWhole": 46,
+   "stepsPassed": 1401,
+   "keysDrawn": [
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6",
+    "entry-1",
+    "gate1-1",
+    "gate1-2",
+    "gate1-3",
+    "gate2-1",
+    "gate2-2",
+    "gate2-3",
+    "p1-flinch-1",
+    "p1-flinch-2",
+    "p1-guard-1",
+    "p1-move-1",
+    "p1-move-2",
+    "p1-rest-1",
+    "p1-v2-rec-1",
+    "p1-v2-recopen-1",
+    "p1-v2-strike-1",
+    "p1-v2-strike-2",
+    "p1-v2-tell-1",
+    "p1-v2-tell-2",
+    "p1-v2-tell-3",
+    "p2-flinch-1",
+    "p2-flinch-2",
+    "p2-guard-1",
+    "p2-rest-1",
+    "p2-v2-recopen-1",
+    "p2-v2-strike-1",
+    "p2-v2-strike-2",
+    "p2-v2-tell-1",
+    "p2-v2-tell-2",
+    "p2-v2-tell-3",
+    "p2-v3-rec-1",
+    "p2-v3-rec-2",
+    "p2-v3-strike-1",
+    "p2-v3-tell-1",
+    "p2-v3-tell-2",
+    "p2-v3-tell-3",
+    "p2-v3-tell-4",
+    "p2-v6-rec-1",
+    "p2-v6-strike-1",
+    "p2-v6-tell-1",
+    "p2-v6-tell-2",
+    "p2-v6-tell-3",
+    "p2-v6-tell-4",
+    "p3-flinch-1",
+    "p3-flinch-2",
+    "p3-guard-1",
+    "p3-move-1",
+    "p3-move-2",
+    "p3-rest-1",
+    "p3-v2-rec-1",
+    "p3-v2-strike-1",
+    "p3-v2-strike-2",
+    "p3-v2-tell-1",
+    "p3-v2-tell-2",
+    "p3-v2-tell-3",
+    "p3-v4-recopen-1",
+    "p3-v4-recopen-2",
+    "p3-v4-strike-1",
+    "p3-v4-strike-2",
+    "p3-v4-strike-3",
+    "p3-v4-tell-1",
+    "p3-v4-tell-2",
+    "p3-v4-tell-3",
+    "p3-v4-tell-4",
+    "p3-v4-tell-5"
+   ],
+   "keysStilled": [
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4",
+    "death-5",
+    "entry-1",
+    "gate1-1",
+    "gate1-2",
+    "gate1-3",
+    "gate2-1",
+    "gate2-2",
+    "gate2-3",
+    "p1-flinch-1",
+    "p1-flinch-2",
+    "p1-guard-1",
+    "p1-move-1",
+    "p1-move-2",
+    "p1-rest-1",
+    "p1-v2-rec-1",
+    "p1-v2-recopen-1",
+    "p1-v2-strike-1",
+    "p1-v2-strike-2",
+    "p1-v2-tell-1",
+    "p1-v2-tell-2",
+    "p1-v2-tell-3",
+    "p2-flinch-1",
+    "p2-flinch-2",
+    "p2-guard-1",
+    "p2-rest-1",
+    "p2-v2-recopen-1",
+    "p2-v2-strike-1",
+    "p2-v2-strike-2",
+    "p2-v2-tell-1",
+    "p2-v2-tell-2",
+    "p2-v2-tell-3",
+    "p2-v3-rec-1",
+    "p2-v3-rec-2",
+    "p2-v3-strike-1",
+    "p2-v3-tell-1",
+    "p2-v3-tell-2",
+    "p2-v3-tell-3",
+    "p2-v3-tell-4",
+    "p2-v6-rec-1",
+    "p2-v6-strike-1",
+    "p2-v6-tell-1",
+    "p2-v6-tell-2",
+    "p2-v6-tell-3",
+    "p2-v6-tell-4",
+    "p3-flinch-1",
+    "p3-flinch-2",
+    "p3-guard-1",
+    "p3-move-1",
+    "p3-move-2",
+    "p3-rest-1",
+    "p3-v2-rec-1",
+    "p3-v2-strike-1",
+    "p3-v2-strike-2",
+    "p3-v2-tell-1",
+    "p3-v2-tell-2",
+    "p3-v2-tell-3",
+    "p3-v4-recopen-1",
+    "p3-v4-recopen-2",
+    "p3-v4-strike-1",
+    "p3-v4-strike-2",
+    "p3-v4-strike-3",
+    "p3-v4-tell-1",
+    "p3-v4-tell-2",
+    "p3-v4-tell-3",
+    "p3-v4-tell-4",
+    "p3-v4-tell-5"
+   ]
+  },
+  "at": {
+   "rider": "meet",
+   "peek": 8,
+   "firstStepTick": 62458,
+   "lastTick": 84656,
+   "ended": "the run ended at tick 84656",
+   "ticksDrawn": 2892,
+   "ticksPassed": 19306,
+   "ticksJumped": 0,
+   "peeks": 2236,
+   "stepsReadWhole": 39,
+   "stepsPassed": 389,
+   "keysDrawn": [
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6",
+    "entry-1",
+    "gate1-1",
+    "gate1-2",
+    "gate1-3",
+    "gate2-1",
+    "gate2-2",
+    "gate2-3",
+    "p1-flinch-1",
+    "p1-flinch-2",
+    "p1-guard-1",
+    "p1-move-2",
+    "p1-rest-1",
+    "p1-v1-rec-1",
+    "p1-v1-strike-1",
+    "p1-v1-strike-2",
+    "p1-v1-tell-1",
+    "p1-v1-tell-2",
+    "p1-v1-tell-3",
+    "p1-v1-tell-4",
+    "p1-v2-recopen-1",
+    "p1-v2-strike-1",
+    "p1-v2-strike-2",
+    "p1-v2-tell-1",
+    "p1-v2-tell-2",
+    "p1-v2-tell-3",
+    "p2-flinch-1",
+    "p2-flinch-2",
+    "p2-guard-1",
+    "p2-rest-1",
+    "p2-v2-recopen-1",
+    "p2-v2-strike-1",
+    "p2-v2-strike-2",
+    "p2-v2-tell-1",
+    "p2-v2-tell-2",
+    "p2-v2-tell-3",
+    "p2-v3-rec-1",
+    "p2-v3-rec-2",
+    "p2-v3-strike-1",
+    "p2-v3-tell-1",
+    "p2-v3-tell-2",
+    "p2-v3-tell-3",
+    "p2-v3-tell-4",
+    "p2-v6-rec-1",
+    "p2-v6-strike-1",
+    "p2-v6-tell-1",
+    "p2-v6-tell-2",
+    "p2-v6-tell-3",
+    "p2-v6-tell-4",
+    "p3-flinch-1",
+    "p3-flinch-2",
+    "p3-guard-1",
+    "p3-rest-1",
+    "p3-v2-rec-1",
+    "p3-v2-recopen-1",
+    "p3-v2-strike-1",
+    "p3-v2-strike-2",
+    "p3-v2-tell-1",
+    "p3-v2-tell-2",
+    "p3-v2-tell-3",
+    "p3-v4-recopen-1",
+    "p3-v4-recopen-2",
+    "p3-v4-strike-1",
+    "p3-v4-strike-2",
+    "p3-v4-strike-3",
+    "p3-v4-tell-1",
+    "p3-v4-tell-2",
+    "p3-v4-tell-3",
+    "p3-v4-tell-4",
+    "p3-v4-tell-5",
+    "p3-v5-rec-1",
+    "p3-v5-strike-1",
+    "p3-v5-strike-2",
+    "p3-v5-tell-1",
+    "p3-v5-tell-2",
+    "p3-v5-tell-3",
+    "p3-v5-tell-4"
+   ],
+   "keysStilled": [
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6",
+    "entry-1",
+    "gate1-1",
+    "gate1-2",
+    "gate1-3",
+    "gate2-1",
+    "gate2-2",
+    "gate2-3",
+    "p1-flinch-1",
+    "p1-flinch-2",
+    "p1-guard-1",
+    "p1-move-2",
+    "p1-rest-1",
+    "p1-v1-rec-1",
+    "p1-v1-strike-1",
+    "p1-v1-strike-2",
+    "p1-v1-tell-1",
+    "p1-v1-tell-2",
+    "p1-v1-tell-3",
+    "p1-v1-tell-4",
+    "p1-v2-recopen-1",
+    "p1-v2-strike-1",
+    "p1-v2-strike-2",
+    "p1-v2-tell-1",
+    "p1-v2-tell-2",
+    "p1-v2-tell-3",
+    "p2-flinch-1",
+    "p2-flinch-2",
+    "p2-guard-1",
+    "p2-rest-1",
+    "p2-v2-recopen-1",
+    "p2-v2-strike-1",
+    "p2-v2-strike-2",
+    "p2-v2-tell-1",
+    "p2-v2-tell-2",
+    "p2-v2-tell-3",
+    "p2-v3-rec-1",
+    "p2-v3-rec-2",
+    "p2-v3-strike-1",
+    "p2-v3-tell-1",
+    "p2-v3-tell-2",
+    "p2-v3-tell-3",
+    "p2-v3-tell-4",
+    "p2-v6-rec-1",
+    "p2-v6-strike-1",
+    "p2-v6-tell-1",
+    "p2-v6-tell-2",
+    "p2-v6-tell-3",
+    "p2-v6-tell-4",
+    "p3-flinch-1",
+    "p3-flinch-2",
+    "p3-guard-1",
+    "p3-rest-1",
+    "p3-v2-rec-1",
+    "p3-v2-recopen-1",
+    "p3-v2-strike-1",
+    "p3-v2-strike-2",
+    "p3-v2-tell-1",
+    "p3-v2-tell-2",
+    "p3-v2-tell-3",
+    "p3-v4-recopen-1",
+    "p3-v4-recopen-2",
+    "p3-v4-strike-1",
+    "p3-v4-strike-2",
+    "p3-v4-strike-3",
+    "p3-v4-tell-1",
+    "p3-v4-tell-2",
+    "p3-v4-tell-3",
+    "p3-v4-tell-4",
+    "p3-v4-tell-5",
+    "p3-v5-rec-1",
+    "p3-v5-strike-1",
+    "p3-v5-strike-2",
+    "p3-v5-tell-1",
+    "p3-v5-tell-2",
+    "p3-v5-tell-3",
+    "p3-v5-tell-4"
+   ]
+  }
+ },
+ "keys": {
+  "death-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 138961,
+   "keyFirstTick": 138961,
+   "cell": [
+    126,
+    835,
+    423,
+    1026
+   ],
+   "facing": 1,
+   "state": "dying",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "death-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 138991,
+   "keyFirstTick": 138991,
+   "cell": [
+    323,
+    703,
+    494,
+    920
+   ],
+   "facing": 1,
+   "state": "dying",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "death-3": {
+   "way": "round",
+   "flash": false,
+   "tick": 139021,
+   "keyFirstTick": 139021,
+   "cell": [
+    489,
+    719,
+    682,
+    910
+   ],
+   "facing": 1,
+   "state": "dying",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "death-4": {
+   "way": "round",
+   "flash": false,
+   "tick": 139051,
+   "keyFirstTick": 139051,
+   "cell": [
+    644,
+    723,
+    875,
+    909
+   ],
+   "facing": -1,
+   "state": "dying",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "death-5": {
+   "way": "round",
+   "flash": false,
+   "tick": 139081,
+   "keyFirstTick": 139081,
+   "cell": [
+    828,
+    735,
+    1092,
+    909
+   ],
+   "facing": -1,
+   "state": "dying",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "death-6": {
+   "way": "at",
+   "flash": false,
+   "tick": 84554,
+   "keyFirstTick": 84554,
+   "cell": [
+    524,
+    1156,
+    833,
+    1273
+   ],
+   "facing": -1,
+   "state": "dying",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "entry-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 62459,
+   "keyFirstTick": 62459,
+   "cell": [
+    459,
+    225,
+    732,
+    571
+   ],
+   "facing": -1,
+   "state": "entry",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "gate1-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 82786,
+   "keyFirstTick": 82783,
+   "cell": [
+    1,
+    731,
+    178,
+    1058
+   ],
+   "facing": 1,
+   "state": "break",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "gate1-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 82834,
+   "keyFirstTick": 82834,
+   "cell": [
+    158,
+    454,
+    437,
+    783
+   ],
+   "facing": 1,
+   "state": "break",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "gate1-3": {
+   "way": "round",
+   "flash": false,
+   "tick": 82885,
+   "keyFirstTick": 82885,
+   "cell": [
+    625,
+    209,
+    776,
+    550
+   ],
+   "facing": 1,
+   "state": "break",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "gate2-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 108681,
+   "keyFirstTick": 108681,
+   "cell": [
+    144,
+    521,
+    312,
+    831
+   ],
+   "facing": 1,
+   "state": "break",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "gate2-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 108732,
+   "keyFirstTick": 108732,
+   "cell": [
+    244,
+    218,
+    434,
+    528
+   ],
+   "facing": 1,
+   "state": "break",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "gate2-3": {
+   "way": "round",
+   "flash": false,
+   "tick": 108783,
+   "keyFirstTick": 108783,
+   "cell": [
+    535,
+    165,
+    758,
+    468
+   ],
+   "facing": 1,
+   "state": "break",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p1-flinch-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 62653,
+   "keyFirstTick": 62650,
+   "cell": [
+    401,
+    587,
+    588,
+    906
+   ],
+   "facing": 1,
+   "state": "approach",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p1-flinch-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 62656,
+   "keyFirstTick": 62656,
+   "cell": [
+    358,
+    592,
+    552,
+    913
+   ],
+   "facing": 1,
+   "state": "approach",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p1-guard-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 62638,
+   "keyFirstTick": 62638,
+   "cell": [
+    456,
+    572,
+    659,
+    863
+   ],
+   "facing": 1,
+   "state": "approach",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p1-move-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 62661,
+   "keyFirstTick": 62661,
+   "cell": [
+    329,
+    612,
+    511,
+    923
+   ],
+   "facing": 1,
+   "state": "approach",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p1-move-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 62639,
+   "keyFirstTick": 62639,
+   "cell": [
+    468,
+    547,
+    642,
+    863
+   ],
+   "facing": 1,
+   "state": "approach",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p1-rest-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 62859,
+   "keyFirstTick": 62859,
+   "cell": [
+    517,
+    382,
+    671,
+    703
+   ],
+   "facing": 1,
+   "state": "rest",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p1-v1-rec-1": {
+   "way": "at",
+   "flash": false,
+   "tick": 62760,
+   "keyFirstTick": 62760,
+   "cell": [
+    466,
+    997,
+    708,
+    1266
+   ],
+   "facing": 1,
+   "state": "recovery",
+   "card": "V1",
+   "pxPerL": 96.442
+  },
+  "p1-v1-strike-1": {
+   "way": "at",
+   "flash": false,
+   "tick": 62739,
+   "keyFirstTick": 62739,
+   "cell": [
+    475,
+    863,
+    752,
+    1141
+   ],
+   "facing": 1,
+   "state": "strike",
+   "card": "V1",
+   "pxPerL": 96.442
+  },
+  "p1-v1-strike-2": {
+   "way": "at",
+   "flash": false,
+   "tick": 62750,
+   "keyFirstTick": 62750,
+   "cell": [
+    480,
+    989,
+    864,
+    1230
+   ],
+   "facing": 1,
+   "state": "strike",
+   "card": "V1",
+   "pxPerL": 96.442
+  },
+  "p1-v1-tell-1": {
+   "way": "at",
+   "flash": false,
+   "tick": 62652,
+   "keyFirstTick": 62652,
+   "cell": [
+    435,
+    700,
+    662,
+    1029
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V1",
+   "pxPerL": 96.442
+  },
+  "p1-v1-tell-2": {
+   "way": "at",
+   "flash": false,
+   "tick": 62672,
+   "keyFirstTick": 62672,
+   "cell": [
+    396,
+    913,
+    678,
+    1157
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V1",
+   "pxPerL": 96.442
+  },
+  "p1-v1-tell-3": {
+   "way": "at",
+   "flash": false,
+   "tick": 62692,
+   "keyFirstTick": 62692,
+   "cell": [
+    358,
+    876,
+    664,
+    1146
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V1",
+   "pxPerL": 96.442
+  },
+  "p1-v1-tell-4": {
+   "way": "at",
+   "flash": false,
+   "tick": 62712,
+   "keyFirstTick": 62712,
+   "cell": [
+    333,
+    907,
+    677,
+    1141
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V1",
+   "pxPerL": 96.442
+  },
+  "p1-v2-rec-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 62803,
+   "keyFirstTick": 62803,
+   "cell": [
+    234,
+    411,
+    435,
+    704
+   ],
+   "facing": 1,
+   "state": "recovery",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p1-v2-recopen-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 63251,
+   "keyFirstTick": 63251,
+   "cell": [
+    166,
+    1297,
+    411,
+    1578
+   ],
+   "facing": 1,
+   "state": "recovery",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p1-v2-strike-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 62785,
+   "keyFirstTick": 62785,
+   "cell": [
+    144,
+    451,
+    476,
+    704
+   ],
+   "facing": 1,
+   "state": "strike",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p1-v2-strike-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 62794,
+   "keyFirstTick": 62794,
+   "cell": [
+    160,
+    460,
+    537,
+    704
+   ],
+   "facing": 1,
+   "state": "strike",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p1-v2-tell-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 62710,
+   "keyFirstTick": 62710,
+   "cell": [
+    193,
+    585,
+    409,
+    905
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p1-v2-tell-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 62736,
+   "keyFirstTick": 62736,
+   "cell": [
+    94,
+    488,
+    349,
+    763
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p1-v2-tell-3": {
+   "way": "round",
+   "flash": false,
+   "tick": 62761,
+   "keyFirstTick": 62761,
+   "cell": [
+    54,
+    442,
+    337,
+    709
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p2-flinch-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 83251,
+   "keyFirstTick": 83093,
+   "cell": [
+    118,
+    548,
+    351,
+    838
+   ],
+   "facing": 1,
+   "state": "rest",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p2-flinch-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 83254,
+   "keyFirstTick": 83254,
+   "cell": [
+    151,
+    544,
+    342,
+    820
+   ],
+   "facing": 1,
+   "state": "rest",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p2-guard-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 83235,
+   "keyFirstTick": 83052,
+   "cell": [
+    191,
+    670,
+    423,
+    926
+   ],
+   "facing": 1,
+   "state": "recovery",
+   "card": "V6",
+   "pxPerL": 96.442
+  },
+  "p2-rest-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 83240,
+   "keyFirstTick": 83057,
+   "cell": [
+    201,
+    602,
+    355,
+    899
+   ],
+   "facing": 1,
+   "state": "rest",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p2-v2-recopen-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 83456,
+   "keyFirstTick": 83456,
+   "cell": [
+    800,
+    192,
+    1040,
+    467
+   ],
+   "facing": -1,
+   "state": "recovery",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p2-v2-strike-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 83438,
+   "keyFirstTick": 83438,
+   "cell": [
+    727,
+    211,
+    1061,
+    466
+   ],
+   "facing": 1,
+   "state": "strike",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p2-v2-strike-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 83447,
+   "keyFirstTick": 83447,
+   "cell": [
+    762,
+    224,
+    1129,
+    467
+   ],
+   "facing": 1,
+   "state": "strike",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p2-v2-tell-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 83375,
+   "keyFirstTick": 83375,
+   "cell": [
+    343,
+    157,
+    580,
+    468
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p2-v2-tell-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 83401,
+   "keyFirstTick": 83401,
+   "cell": [
+    486,
+    200,
+    741,
+    455
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p2-v2-tell-3": {
+   "way": "round",
+   "flash": false,
+   "tick": 83426,
+   "keyFirstTick": 83426,
+   "cell": [
+    657,
+    218,
+    928,
+    463
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p2-v3-rec-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 83673,
+   "keyFirstTick": 82999,
+   "cell": [
+    763,
+    993,
+    976,
+    1268
+   ],
+   "facing": -1,
+   "state": "recovery",
+   "card": "V3",
+   "pxPerL": 96.442
+  },
+  "p2-v3-rec-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 83702,
+   "keyFirstTick": 83028,
+   "cell": [
+    601,
+    955,
+    752,
+    1287
+   ],
+   "facing": -1,
+   "state": "recovery",
+   "card": "V3",
+   "pxPerL": 96.442
+  },
+  "p2-v3-strike-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 83652,
+   "keyFirstTick": 82978,
+   "cell": [
+    877,
+    900,
+    1083,
+    1217
+   ],
+   "facing": -1,
+   "state": "strike",
+   "card": "V3",
+   "pxPerL": 96.442
+  },
+  "p2-v3-tell-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 82903,
+   "keyFirstTick": 82903,
+   "cell": [
+    712,
+    149,
+    945,
+    468
+   ],
+   "facing": -1,
+   "state": "tell",
+   "card": "V3",
+   "pxPerL": 96.442
+  },
+  "p2-v3-tell-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 82923,
+   "keyFirstTick": 82923,
+   "cell": [
+    854,
+    147,
+    1055,
+    468
+   ],
+   "facing": -1,
+   "state": "tell",
+   "card": "V3",
+   "pxPerL": 96.442
+  },
+  "p2-v3-tell-3": {
+   "way": "round",
+   "flash": false,
+   "tick": 82943,
+   "keyFirstTick": 82943,
+   "cell": [
+    977,
+    173,
+    1178,
+    468
+   ],
+   "facing": -1,
+   "state": "tell",
+   "card": "V3",
+   "pxPerL": 96.442
+  },
+  "p2-v3-tell-4": {
+   "way": "round",
+   "flash": false,
+   "tick": 83637,
+   "keyFirstTick": 82963,
+   "cell": [
+    938,
+    859,
+    1161,
+    1162
+   ],
+   "facing": -1,
+   "state": "tell",
+   "card": "V3",
+   "pxPerL": 96.442
+  },
+  "p2-v6-rec-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 83183,
+   "keyFirstTick": 83183,
+   "cell": [
+    416,
+    865,
+    643,
+    1117
+   ],
+   "facing": -1,
+   "state": "recovery",
+   "card": "V6",
+   "pxPerL": 96.442
+  },
+  "p2-v6-strike-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 83162,
+   "keyFirstTick": 83162,
+   "cell": [
+    595,
+    749,
+    840,
+    1143
+   ],
+   "facing": -1,
+   "state": "strike",
+   "card": "V6",
+   "pxPerL": 96.442
+  },
+  "p2-v6-tell-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 83096,
+   "keyFirstTick": 83096,
+   "cell": [
+    999,
+    714,
+    1170,
+    1013
+   ],
+   "facing": -1,
+   "state": "tell",
+   "card": "V6",
+   "pxPerL": 96.442
+  },
+  "p2-v6-tell-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 83116,
+   "keyFirstTick": 83114,
+   "cell": [
+    891,
+    778,
+    1082,
+    1085
+   ],
+   "facing": -1,
+   "state": "tell",
+   "card": "V6",
+   "pxPerL": 96.442
+  },
+  "p2-v6-tell-3": {
+   "way": "round",
+   "flash": false,
+   "tick": 83132,
+   "keyFirstTick": 83132,
+   "cell": [
+    799,
+    808,
+    1059,
+    1123
+   ],
+   "facing": -1,
+   "state": "tell",
+   "card": "V6",
+   "pxPerL": 96.442
+  },
+  "p2-v6-tell-4": {
+   "way": "round",
+   "flash": false,
+   "tick": 83149,
+   "keyFirstTick": 83149,
+   "cell": [
+    677,
+    750,
+    933,
+    1143
+   ],
+   "facing": -1,
+   "state": "tell",
+   "card": "V6",
+   "pxPerL": 96.442
+  },
+  "p3-flinch-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 109022,
+   "keyFirstTick": 109019,
+   "cell": [
+    868,
+    1338,
+    1073,
+    1593
+   ],
+   "facing": -1,
+   "state": "rest",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p3-flinch-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 109025,
+   "keyFirstTick": 109025,
+   "cell": [
+    865,
+    1380,
+    1060,
+    1604
+   ],
+   "facing": -1,
+   "state": "rest",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p3-guard-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 109005,
+   "keyFirstTick": 109005,
+   "cell": [
+    968,
+    1303,
+    1161,
+    1520
+   ],
+   "facing": -1,
+   "state": "recovery",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p3-move-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 108801,
+   "keyFirstTick": 108801,
+   "cell": [
+    635,
+    234,
+    798,
+    468
+   ],
+   "facing": -1,
+   "state": "approach",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p3-move-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 108822,
+   "keyFirstTick": 108822,
+   "cell": [
+    768,
+    312,
+    925,
+    547
+   ],
+   "facing": -1,
+   "state": "approach",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p3-rest-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 109010,
+   "keyFirstTick": 109010,
+   "cell": [
+    938,
+    1269,
+    1127,
+    1543
+   ],
+   "facing": -1,
+   "state": "rest",
+   "card": "",
+   "pxPerL": 96.442
+  },
+  "p3-v2-rec-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 108996,
+   "keyFirstTick": 108954,
+   "cell": [
+    981,
+    1252,
+    1179,
+    1475
+   ],
+   "facing": -1,
+   "state": "recovery",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p3-v2-recopen-1": {
+   "way": "at",
+   "flash": false,
+   "tick": 78397,
+   "keyFirstTick": 78397,
+   "cell": [
+    465,
+    988,
+    649,
+    1240
+   ],
+   "facing": -1,
+   "state": "recovery",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p3-v2-strike-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 109112,
+   "keyFirstTick": 108936,
+   "cell": [
+    255,
+    1439,
+    517,
+    1651
+   ],
+   "facing": -1,
+   "state": "strike",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p3-v2-strike-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 109121,
+   "keyFirstTick": 108945,
+   "cell": [
+    156,
+    1416,
+    485,
+    1625
+   ],
+   "facing": -1,
+   "state": "strike",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p3-v2-tell-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 108873,
+   "keyFirstTick": 108873,
+   "cell": [
+    950,
+    510,
+    1121,
+    755
+   ],
+   "facing": -1,
+   "state": "tell",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p3-v2-tell-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 109077,
+   "keyFirstTick": 108899,
+   "cell": [
+    535,
+    1457,
+    753,
+    1699
+   ],
+   "facing": -1,
+   "state": "tell",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p3-v2-tell-3": {
+   "way": "round",
+   "flash": false,
+   "tick": 109100,
+   "keyFirstTick": 108924,
+   "cell": [
+    362,
+    1459,
+    592,
+    1678
+   ],
+   "facing": -1,
+   "state": "tell",
+   "card": "V2",
+   "pxPerL": 96.442
+  },
+  "p3-v4-recopen-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 110670,
+   "keyFirstTick": 109342,
+   "cell": [
+    228,
+    1670,
+    441,
+    1876
+   ],
+   "facing": 1,
+   "state": "recovery",
+   "card": "V4",
+   "pxPerL": 96.442
+  },
+  "p3-v4-recopen-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 110072,
+   "keyFirstTick": 109389,
+   "cell": [
+    997,
+    1790,
+    1176,
+    2005
+   ],
+   "facing": -1,
+   "state": "recovery",
+   "card": "V4",
+   "pxPerL": 96.442
+  },
+  "p3-v4-strike-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 109312,
+   "keyFirstTick": 109312,
+   "cell": [
+    393,
+    520,
+    613,
+    721
+   ],
+   "facing": 1,
+   "state": "strike",
+   "card": "V4",
+   "pxPerL": 96.442
+  },
+  "p3-v4-strike-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 109322,
+   "keyFirstTick": 109322,
+   "cell": [
+    540,
+    562,
+    819,
+    773
+   ],
+   "facing": 1,
+   "state": "strike",
+   "card": "V4",
+   "pxPerL": 96.442
+  },
+  "p3-v4-strike-3": {
+   "way": "round",
+   "flash": false,
+   "tick": 109332,
+   "keyFirstTick": 109332,
+   "cell": [
+    760,
+    613,
+    1000,
+    825
+   ],
+   "facing": 1,
+   "state": "strike",
+   "card": "V4",
+   "pxPerL": 96.442
+  },
+  "p3-v4-tell-1": {
+   "way": "round",
+   "flash": false,
+   "tick": 109227,
+   "keyFirstTick": 109225,
+   "cell": [
+    69,
+    825,
+    268,
+    1039
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V4",
+   "pxPerL": 96.442
+  },
+  "p3-v4-tell-2": {
+   "way": "round",
+   "flash": false,
+   "tick": 109243,
+   "keyFirstTick": 109243,
+   "cell": [
+    83,
+    730,
+    269,
+    940
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V4",
+   "pxPerL": 96.442
+  },
+  "p3-v4-tell-3": {
+   "way": "round",
+   "flash": false,
+   "tick": 109260,
+   "keyFirstTick": 109260,
+   "cell": [
+    115,
+    643,
+    330,
+    842
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V4",
+   "pxPerL": 96.442
+  },
+  "p3-v4-tell-4": {
+   "way": "round",
+   "flash": false,
+   "tick": 109278,
+   "keyFirstTick": 109278,
+   "cell": [
+    214,
+    558,
+    380,
+    754
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V4",
+   "pxPerL": 96.442
+  },
+  "p3-v4-tell-5": {
+   "way": "round",
+   "flash": false,
+   "tick": 109295,
+   "keyFirstTick": 109295,
+   "cell": [
+    276,
+    530,
+    531,
+    727
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V4",
+   "pxPerL": 96.442
+  },
+  "p3-v5-rec-1": {
+   "way": "at",
+   "flash": false,
+   "tick": 77441,
+   "keyFirstTick": 77441,
+   "cell": [
+    538,
+    1010,
+    733,
+    1236
+   ],
+   "facing": 1,
+   "state": "recovery",
+   "card": "V5",
+   "pxPerL": 96.442
+  },
+  "p3-v5-strike-1": {
+   "way": "at",
+   "flash": false,
+   "tick": 77417,
+   "keyFirstTick": 77417,
+   "cell": [
+    533,
+    1140,
+    747,
+    1349
+   ],
+   "facing": 1,
+   "state": "strike",
+   "card": "V5",
+   "pxPerL": 96.442
+  },
+  "p3-v5-strike-2": {
+   "way": "at",
+   "flash": false,
+   "tick": 77432,
+   "keyFirstTick": 77429,
+   "cell": [
+    446,
+    1004,
+    683,
+    1230
+   ],
+   "facing": 1,
+   "state": "strike",
+   "card": "V5",
+   "pxPerL": 96.442
+  },
+  "p3-v5-tell-1": {
+   "way": "at",
+   "flash": false,
+   "tick": 77345,
+   "keyFirstTick": 77342,
+   "cell": [
+    516,
+    1126,
+    695,
+    1349
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V5",
+   "pxPerL": 96.442
+  },
+  "p3-v5-tell-2": {
+   "way": "at",
+   "flash": false,
+   "tick": 77362,
+   "keyFirstTick": 77362,
+   "cell": [
+    512,
+    1128,
+    671,
+    1349
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V5",
+   "pxPerL": 96.442
+  },
+  "p3-v5-tell-3": {
+   "way": "at",
+   "flash": false,
+   "tick": 77382,
+   "keyFirstTick": 77382,
+   "cell": [
+    505,
+    1110,
+    675,
+    1349
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V5",
+   "pxPerL": 96.442
+  },
+  "p3-v5-tell-4": {
+   "way": "at",
+   "flash": false,
+   "tick": 77402,
+   "keyFirstTick": 77402,
+   "cell": [
+    520,
+    1124,
+    667,
+    1349
+   ],
+   "facing": 1,
+   "state": "tell",
+   "card": "V5",
+   "pxPerL": 96.442
+  }
+ },
+ "notStilled": {
+  "p1-open-1": "round: not laid at a tick drawn; at: not laid at a tick drawn",
+  "p2-open-1": "round: not laid at a tick drawn; at: not laid at a tick drawn",
+  "p3-open-1": "round: not laid at a tick drawn; at: not laid at a tick drawn",
+  "p2-move-1": "round: not laid at a tick drawn; at: not laid at a tick drawn",
+  "p2-move-2": "round: not laid at a tick drawn; at: not laid at a tick drawn",
+  "p2-v2-rec-1": "round: not laid at a tick drawn; at: not laid at a tick drawn",
+  "p3-v4-rec-1": "round: not laid at a tick drawn; at: not laid at a tick drawn"
+ },
+ "inTheGamesStillsElsewhere": {},
+ "sheets": [
+  {
+   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, his entry, Phase I and the first Last Gate, upright phone at 100 percent - 1900x3331.jpg",
+   "bytes": 1270850,
+   "percent": 100,
+   "keys": [
+    "entry-1",
+    "p1-move-1",
+    "p1-move-2",
+    "p1-guard-1",
+    "p1-rest-1",
+    "p1-flinch-1",
+    "p1-flinch-2",
+    "p1-v1-tell-1",
+    "p1-v1-tell-2",
+    "p1-v1-tell-3",
+    "p1-v1-tell-4",
+    "p1-v1-strike-1",
+    "p1-v1-strike-2",
+    "p1-v1-rec-1",
+    "p1-v2-tell-1",
+    "p1-v2-tell-2",
+    "p1-v2-tell-3",
+    "p1-v2-strike-1",
+    "p1-v2-strike-2",
+    "p1-v2-rec-1",
+    "p1-v2-recopen-1",
+    "gate1-1",
+    "gate1-2",
+    "gate1-3"
+   ]
+  },
+  {
+   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, Phase II and the second Last Gate, upright phone at 100 percent - 1900x2624.jpg",
+   "bytes": 1300537,
+   "percent": 100,
+   "keys": [
+    "p2-guard-1",
+    "p2-rest-1",
+    "p2-flinch-1",
+    "p2-flinch-2",
+    "p2-v3-tell-1",
+    "p2-v3-tell-2",
+    "p2-v3-tell-3",
+    "p2-v3-tell-4",
+    "p2-v3-strike-1",
+    "p2-v3-rec-1",
+    "p2-v3-rec-2",
+    "p2-v6-tell-1",
+    "p2-v6-tell-2",
+    "p2-v6-tell-3",
+    "p2-v6-tell-4",
+    "p2-v6-strike-1",
+    "p2-v6-rec-1",
+    "p2-v2-tell-1",
+    "p2-v2-tell-2",
+    "p2-v2-tell-3",
+    "p2-v2-strike-1",
+    "p2-v2-strike-2",
+    "p2-v2-recopen-1",
+    "gate2-1",
+    "gate2-2",
+    "gate2-3"
+   ]
+  },
+  {
+   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, Phase III and his fall, upright phone at 100 percent - 1900x2447.jpg",
+   "bytes": 1269572,
+   "percent": 100,
+   "keys": [
+    "p3-move-1",
+    "p3-move-2",
+    "p3-guard-1",
+    "p3-rest-1",
+    "p3-flinch-1",
+    "p3-flinch-2",
+    "p3-v5-tell-1",
+    "p3-v5-tell-2",
+    "p3-v5-tell-3",
+    "p3-v5-tell-4",
+    "p3-v5-strike-1",
+    "p3-v5-strike-2",
+    "p3-v5-rec-1",
+    "p3-v4-tell-1",
+    "p3-v4-tell-2",
+    "p3-v4-tell-3",
+    "p3-v4-tell-4",
+    "p3-v4-tell-5",
+    "p3-v4-strike-1",
+    "p3-v4-strike-2",
+    "p3-v4-strike-3",
+    "p3-v4-recopen-1",
+    "p3-v4-recopen-2",
+    "p3-v2-tell-1",
+    "p3-v2-tell-2",
+    "p3-v2-tell-3",
+    "p3-v2-strike-1",
+    "p3-v2-strike-2",
+    "p3-v2-rec-1",
+    "p3-v2-recopen-1",
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6"
+   ]
+  }
+ ]
+}

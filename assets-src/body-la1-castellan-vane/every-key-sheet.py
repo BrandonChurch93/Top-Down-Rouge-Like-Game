@@ -6,13 +6,17 @@ for the look sample. One state alone, so nothing is set side by side with anothe
     node assets-src/body-la1-castellan-vane/every-key-stills.mjs --way at --windows wide --out out/work/bodies-q4/every/at-wide
     node assets-src/body-la1-castellan-vane/every-key-stills.mjs --way round --nopack --windows wide --out out/work/bodies-q4/every/round-wide
     python3 assets-src/body-la1-castellan-vane/every-key-sheet.py
+    python3 assets-src/body-la1-castellan-vane/every-key-sheet.py --window phoneUpright     (after the two rides with --windows phoneUpright)
+
+One window a run, the wide window where no word is given. Each window has its own record and its own sheets, and a
+run removes and writes the sheets of its own window alone.
 
 This script lays no figure: every cell is the rectangle the riding script cut out of a still of the game about the
 place the page itself gives for his feet. A key stilled by both rides is shown from the ride ROUND him, where the
 page's rider stands off him and hides less of him; a key that ride did not still is shown from the ride AT him, and
 every label says which.
 IT PROVES BEFORE IT WRITES, and stops with `NOT PROVEN` where one does not hold:
-  - the two rides are of one seed, level and drawing, in the wide window, the rider kept alive, one of each way;
+  - the two rides are of one seed, level and drawing, in the window asked, the rider kept alive, one of each way;
   - each still is of a key of the part's index, named for it, taken while the page said no hit's flash lay on him,
     not before its key's first tick, its cell whole in the window, and the picture is the cell's size;
   - no two cells of the sheets are one picture;
@@ -37,9 +41,10 @@ def load(name, path):
 LK = load('look_stills_sheet', os.path.join(HERE, 'look-stills-sheet.py'))
 LS = LK.LS
 STILLS = 'out/work/bodies-q4/every'
-WINDOW = 'wide'
+# THE WINDOWS this script lays sheets of (config/showcase.json's own names), each with the words its sheets and their files say of it
+WINDOWS = {'wide': 'wide window', 'phoneUpright': 'upright phone'}
 WAYS = ['round', 'at']                 # the order of choice: the ride round him first (the page's rider stands off him there and hides less of him)
-RECORD = 'every-key-sheet.json'
+RECORD = 'every-key-sheet'             # the record's name: every-key-sheet.json of the wide window, every-key-sheet-<window>.json of another
 NAME = "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills"
 WIDE = 1900                            # the sheet's width
 NARROW = 176                           # a cell's least width, for the two lines under it
@@ -74,7 +79,12 @@ def rows_of(keys):
     return [r for r in [plain] + [[k for k in keys if len(k.split('-')) == 4 and k.split('-')[1] == c] for c in cards] if r]
 
 
-def main():
+def record_of(window):
+    return RECORD + ('' if window == next(iter(WINDOWS)) else '-' + window) + '.json'
+
+
+def main(WINDOW):
+    LABEL_W = WINDOWS[WINDOW]
     index = json.load(open(os.path.join(HERE, 'keys', 'index.json'), encoding='utf8'))
     cfg = json.load(open(os.path.join(ROOT, 'config', 'showcase.json'), encoding='utf8'))['windows'][WINDOW]
     all_keys = list(index['keys'].keys())
@@ -140,7 +150,7 @@ def main():
                          f"{len(r['keys'])} keys laid at a tick drawn, {len(r['stills'])} stilled")
     from_round = sorted(n for n, v in shown.items() if v['way'] != WAYS[0])
     says = [
-        f"NOTHING IS CUT HERE AND NO TAKE WAS MADE: WORKING PICTURES FOR THE LOOK SAMPLE, EVERY KEY AS IT LIES, AT THE SIZE OF THE GAME (100 percent, the {WINDOW} window {cfg['width']}x{cfg['height']}, drawn at {' and '.join(str(p) for p in per)} px a L"
+        f"NOTHING IS CUT HERE AND NO TAKE WAS MADE: WORKING PICTURES FOR THE LOOK SAMPLE, EVERY KEY AS IT LIES, AT THE SIZE OF THE GAME (100 percent, the {LABEL_W} {cfg['width']}x{cfg['height']}, drawn at {' and '.join(str(p) for p in per)} px a L"
         + (f"; the rules' camera stands back by {' and '.join(f'{z:.3g}' for z in zooms)}" if zooms and zooms != [1] else '') + "). "
         f"THE GAME'S OWN STILLS (every-key-stills.mjs on the bodies' dev page: the real rules of {first['level']}, seed {first['seed']}, the page's rider kept alive, the game's floor and marks, the lord laid by the game's code from a pack of assets-src/). "
         "This script lays no figure: each cell is the rectangle of a still about the place the page gives for his feet. Under each cell stands the key's own name, the ride it is from and the tick.",
@@ -159,7 +169,7 @@ def main():
     f_t, f_h, f_b, f_s = (ImageFont.truetype(LS.BOLD, 30), ImageFont.truetype(LS.BOLD, 20), ImageFont.truetype(LS.FONT, 18), ImageFont.truetype(LS.FONT, 14))
     probe = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
-    for old in glob.glob(os.path.join(out, glob.escape(NAME) + '*')): os.remove(old)
+    for old in glob.glob(os.path.join(out, glob.escape(NAME) + '*' + glob.escape(f', {LABEL_W} at 100 percent - ') + '*')): os.remove(old)
     M, GAP, GUT, DARK = LK.M, LK.GAP, LK.GUT, LK.DARK
     LABEL = 38                         # two lines under a cell
 
@@ -193,7 +203,7 @@ def main():
                 for line in lines_of(r):
                     blocks.append((head, line)); head = None
             if head is not None: blocks.append((head, []))
-        title_l = LS.wrap(probe, f"Dusk Knight: Castellan Vane, every key the game lays in one fight, in the game's own stills (working pictures, nothing finished). 100 percent, the {WINDOW} window. {LK.cap(what)}", f_t, WIDE - 2 * M)
+        title_l = LS.wrap(probe, f"Dusk Knight: Castellan Vane, every key the game lays in one fight, in the game's own stills (working pictures, nothing finished). 100 percent, the {LABEL_W}. {LK.cap(what)}", f_t, WIDE - 2 * M)
         says_l = [l for para in says for l in LS.wrap(probe, para, f_b, WIDE - 2 * M) + ['']]
         foot_l = [l for para in foot for l in LS.wrap(probe, para, f_s, WIDE - 2 * M)]
         high = M + len(title_l) * 38 + 8 + len(says_l) * 24 + len(foot_l) * 20 + M
@@ -220,12 +230,13 @@ def main():
         for l in foot_l: d.text((M, y), l, font=f_s, fill=(210, 210, 210)); y += 20
         buf = io.BytesIO(); s.save(buf, 'JPEG', quality=LS.QUALITY, optimize=True, progressive=True); b = buf.getvalue()
         if len(b) > LS.MOST: stop(f'the sheet of {what} is over the proof\'s limit ({len(b)} B)')
-        name = f"{NAME}, {what}, wide window at 100 percent - {s.size[0]}x{s.size[1]}.jpg"
+        name = f"{NAME}, {what}, {LABEL_W} at 100 percent - {s.size[0]}x{s.size[1]}.jpg"
         open(os.path.join(out, name), 'wb').write(b)
         record['sheets'].append(dict(file=name, bytes=len(b), percent=100, keys=[n for _, line in blocks for n in line])); print('written', name, len(b), 'B')
-    with open(os.path.join(out, RECORD), 'w', encoding='utf8') as f: f.write(json.dumps(record, indent=1, ensure_ascii=False))
+    with open(os.path.join(out, record_of(WINDOW)), 'w', encoding='utf8') as f: f.write(json.dumps(record, indent=1, ensure_ascii=False))
 
 
 if __name__ == '__main__':
-    if sys.argv[1:]: stop('every-key-sheet.py takes no word')
-    main()
+    words = sys.argv[1:]
+    if words and (len(words) != 2 or words[0] != '--window' or words[1] not in WINDOWS): stop(f"every-key-sheet.py takes no word, or --window and one of {', '.join(WINDOWS)}")
+    main(words[1] if words else next(iter(WINDOWS)))
