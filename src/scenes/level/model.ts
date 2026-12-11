@@ -37,7 +37,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
-import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
+import { BEAT_STRIKE, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
@@ -3330,6 +3330,40 @@ export class SceneModel {
     }
   }
 
+  /**
+   * The chain of each haul (kegs.ts, THE CHAIN): one item of the look KEG_CHAIN under the haul's hazard's
+   * number, at the censer's ground point of this picture (the same sum as the censer's own item, below in
+   * list), its second place his ground point: the body the hazard names where the state holds him, shown
+   * between two ticks as his item is, else the lane's end toward him. Only where a painter of the look
+   * answers. Not listed where the whole of it lies off the picture.
+   */
+  private haulChains(state: State, now: number, a: number, seen: (x: number, y: number, size: number) => boolean): void {
+    if (lookFor(KEG_KIND, KEG_CHAIN, '') === null) return;
+    for (const h of state.hazards) {
+      const roll = rollOf(h);
+      if (roll === null || !roll.hauled) continue;
+      const kept = this.kegRolls.get(h.id);
+      const flown = kept && kept.tick === now ? kept.before + (roll.flown - kept.before) * a : roll.flown;
+      const x = roll.x0 + roll.ux * flown;
+      const y = roll.y0 + roll.uy * flown;
+      const half = roll.half;
+      let x2 = roll.x0 + roll.ux * roll.length;
+      let y2 = roll.y0 + roll.uy * roll.length;
+      const maker = makerOf(h);
+      const he = maker === null ? undefined : enemyById(state, maker);
+      if (he) {
+        x2 = lerp(he.prev.x, he.pos.x, a);
+        y2 = lerp(he.prev.y, he.pos.y, a);
+      }
+      if (!seen((x + x2) / 2, (y + y2) / 2, Math.hypot(x2 - x, y2 - y) / 2 + half)) continue;
+      const it = this.item(KEG_KIND, h.id, x, y, half);
+      it.look = KEG_CHAIN;
+      it.x2 = x2;
+      it.y2 = y2;
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+    }
+  }
+
   /** A solid of the field as an item: its place, its foot, its class, and a wall's half spine. */
   private solidItem(so: Solid, bounds: Bounds | undefined): DrawItem {
     const sh = so.shape;
@@ -4143,6 +4177,11 @@ export class SceneModel {
     // the ground): right over the last of the marks, the gust's and the Muster Line's row too, and under the
     // knight's weapons' shapes on the ground. To undo: move this one call.
     this.kegLobs(state, now, a, KEG_SHADOW_FORM);
+
+    // THE CHAIN OF SNAG THE CHAIN (kegs.ts, THE CHAIN; the keeper's row O2857): from the censer of a haul to
+    // his hand, on the ground. PICK (the effects' painter's words name the lane's mark below it and the
+    // bodies over it): right over the kegs' shadows, by their own reason. To undo: move this one call.
+    this.haulChains(state, now, a, seen);
 
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
     // 2026, 9:02 AM MT: "those two looks before the bodies"; kinds.ts, GROUND_SHAPE_LOOKS): under every body,

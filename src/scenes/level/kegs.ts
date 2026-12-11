@@ -96,6 +96,24 @@
 //    Roll's keg is not listed while told, as before. To undo: `lies` false.
 //  - A SNAG clears the hazard while it is told (l.113): the item goes with it; what the censer does then is
 //    his body's picture.
+//
+// THE CHAIN (the keeper's row O2857; l.112, "the chain lies along the lane's middle, a thin dark line from his
+// hand to the censer"; the effects' painter's ask of Dec 10, 2026, 5:22 PM MT: "kind burst, look `keg_chain`
+// ...; x, y = the censer's ground point (the same point your keg_roll item of the haul stands on ...); x2, y2
+// = his ground point (the chain's root); nothing else read ...; listed from the bowl's burst at the lane's
+// end until the haul ends or a snag clears it; laid on the ground under the bodies and over the lane's mark").
+// ONE ITEM (KEG_CHAIN) under the haul's hazard's number, for as long as the censer's item of the haul is
+// listed: told and live. PICKS:
+//  - LISTED WHILE THE HAUL'S OWN HAZARD STANDS, and from nothing else: the scene reads no tick of the bowl's
+//    burst; the haul's tell begins there by the card (l.112). To undo: another reading in model.ts, haulChains.
+//  - HIS GROUND POINT is the place of the body the hazard names (Hazard.ownerId; makerOf), shown between two
+//    ticks as his own item is, where the state holds him: the chain is in his hand, and stays in it where he
+//    is moved. Where the hazard names nobody, or he is gone: the lane's end toward him. To undo: the lane's
+//    end always.
+//  - THE ORDER: right over the kegs' shadows, so over every mark's fill and under the knight's weapons'
+//    shapes on the ground, the loose things, every body and the censer. To undo: move the one call in
+//    model.ts, list.
+//  - ONLY WHERE A PAINTER OF THE LOOK ANSWERS, as the rolling keg: no stand-in of the scene's own.
 import { ticksOf } from '../../sim/contract/index';
 import type { AttackBeat, Hazard } from '../../sim/contract/index';
 import { bossSignature, kitCard, kitCardDurationS, kitCardNumber } from '../../data/index';
@@ -112,6 +130,8 @@ export const KEG_LOB = 'keg_lob';
 export const KEG_SET = 'keg_set';
 /** The rolling keg of the Fuse Roll (the effects' painter's fourth look). */
 export const KEG_ROLL = 'keg_roll';
+/** The chain from the Smoke-Chain Bearer's hand to the censer of his haul (the effects' painter's fifth look; THE CHAIN, above). */
+export const KEG_CHAIN = 'keg_chain';
 
 // THE SHADOW OF THE KEG IN THE AIR (the lead's ruling of Dec 7, 2026, 4:20 PM MT, on the scene's finding of
 // 4:19 PM MT: "the keg's shadow an item of its own, laid under the bodies with the ring, and the keg in the
@@ -166,9 +186,9 @@ export function isLobRing(h: Hazard): boolean {
 }
 
 /** The rolling keg as its hazard says it (rollOf): the lane's start, the unit of its heading and the heading, its length and half width, whether it rolls, whether it lies at the lane's start while told (the censer hauled back), and how far along the lane its front is. */
-export interface KegRoll { x0: number; y0: number; ux: number; uy: number; heading: number; length: number; half: number; rolls: boolean; lies: boolean; flown: number }
+export interface KegRoll { x0: number; y0: number; ux: number; uy: number; heading: number; length: number; half: number; rolls: boolean; lies: boolean; flown: number; hauled: boolean }
 
-const rollNow: KegRoll = { x0: 0, y0: 0, ux: 1, uy: 0, heading: 0, length: 0, half: 0, rolls: false, lies: false, flown: 0 };
+const rollNow: KegRoll = { x0: 0, y0: 0, ux: 1, uy: 0, heading: 0, length: 0, half: 0, rolls: false, lies: false, flown: 0, hauled: false };
 let rollName: string | null = null;
 let haulName: string | null = null;
 /** The Bestiary's id of the Smoke-Chain Bearer (game-plan/ENEMIES-bosses.md l.815), whose signature hauls the censer back. */
@@ -214,6 +234,7 @@ export function rollOf(h: Hazard): KegRoll | null {
   rollNow.half = box.w;
   rollNow.rolls = h.phase === 'live';
   rollNow.lies = hauled && !rollNow.rolls;
+  rollNow.hauled = hauled;
   rollNow.flown = rollNow.rolls ? Math.min(half + half, Math.max(0, reach - (x0 * ux + y0 * uy))) : 0;
   return rollNow;
 }
