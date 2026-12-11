@@ -56,13 +56,40 @@
 // and comes in evenly between the clear stop and the rim, as the edge's tint does: no hard line is cut through
 // the dim where it is still strong. Cost: between the clear stop and the rim the dim is weaker than the file
 // draws it. To undo: write `clear` for `whole` in `held` (the dim then ends hard at the clear stop).
+//
+// THE PANEL STANDS CLEAR OF THE RING ROUND HIM (the keeper's row O2775: "at rest on the sideways phone the Revive
+// prompt's panel covers a part of the ring round the fallen rider"; game-plan/LEAD-RULINGS.md l.210 (LR153),
+// "leave the frozen rider and nearby world marks uncovered"; game-plan/SCREENS-run.md l.1144, "verify the prompt
+// does not intersect the rider or its nearest existing tell"). The carried file lays the panel clear of its own
+// stand-in ring, drawn for the view that shows the window itself; a ride stands closer, so the same ring of
+// ground is more of the window and the panel kept the file's place: MEASURED at rest at a ride's start on the
+// sideways phone, at the view's measure the first level begins with, the panel reached 47 px (15.7 pt) into
+// the ring's box at the three Text sizes; on the computer, the iPad and the upright phone it stood clear.
+// WHICH RING: the stand-in the file itself carries, found by what it is: the group, laid in a ground that
+// bleeds, that holds a shape `ring`. Its box is laid as the ground is (scaled to cover) and grown by the view's
+// own measure, as the patch's radii are, with its middle on the rider's pivot. WHICH PANEL: the top piece
+// pinned `centre` that has a part and pieces of its own; with it move all the top pieces pinned `centre` (the
+// panel's dim, the line, the two buttons): the block is one (RULES.md of the prompt, "One block").
+// WHICH WAY: away from the ring on the side the FILE has the panel (at his right on the wide shapes, under him
+// on the upright phone: read from the two carried boxes, not written here).
+// PICK (no line of the plan says how the panel gives way on a ride that stands closer than the file's view; it
+// rules the panel's width, its place in the safe box and its clear of the ring, and on the sideways phone at the
+// ride's measure the three cannot all hold): the block is moved by THE LEAST that brings the panel's inner edge
+// off the ring's box, and no further; the panel keeps its width and its height; and it is never moved so far that
+// a word or a control of the block leaves the real safe box. So on the sideways phone the PLATE's outer rim
+// passes the safe box by what it is moved, its words and its two buttons inside. A panel that is clear is not
+// moved at all. Cost: where the room runs out before the panel is clear, it stays on the ring by the rest.
+// It is a function of its own, `reviveClear`, and NOT a step of `revivePatch`: the tests of the patch hold that
+// `revivePatch` moves nothing but the patch and writes nothing but `hold` on the dim (tests/ui/revive-patch.test.ts,
+// tests/ui/revive-dim-held.test.ts), and they stand as they are. The page lays it before `revivePatch`.
+// To undo: take the call of `reviveClear` out of where the page lays the prompt.
 // No number of the game is typed here.
 import type { State } from '../sim/contract/index';
 import { radialOf } from './compose';
 import type { Radial } from './compose';
 import type { LayoutElement } from './layouts';
-import { referenceSize } from './window-rule';
-import type { WindowLayout } from './window-rule';
+import { pinnedRect, referenceSize } from './window-rule';
+import type { Pin, Rect, WindowLayout } from './window-rule';
 
 /** The middle of a length: half of it. */
 const HALF = 2;
@@ -118,6 +145,84 @@ function held(el: LayoutElement, patch: LaidPatch): LayoutElement {
   const clear = clearTo(patch);
   const whole = patch.stops[patch.stops.length - 1]!.at;
   return { ...el, hold: [patch.x - bx, patch.y - by, patch.rx * clear, patch.ry * clear, patch.rx * whole, patch.ry * whole] };
+}
+
+const X = 0, Y = 1, W = 2, H = 3;
+/** The pin of the prompt's own block (the carried files' word; RULES.md of the prompt: "each piece of the prompt takes `centre`"). */
+const BLOCK: Pin = 'centre';
+const RING = 'ring';
+type Box = [number, number, number, number];
+const rectOf = (box: Box): Rect => ({ x: box[X], y: box[Y], width: box[W], height: box[H] });
+
+/** The box of the carried stand-in ring in the file's own units: the group, in a ground that bleeds, that holds a shape `ring`; null where the file carries none. */
+function ringBox(elements: readonly LayoutElement[]): Rect | null {
+  for (const ground of elements) {
+    if (ground.bleed !== true || ground.box === undefined) continue;
+    for (const group of ground.children ?? []) {
+      if (group.box === undefined || !(group.children ?? []).some((c) => c.shape === RING)) continue;
+      const [gx, gy] = ground.box as Box;
+      const [x, y, width, height] = group.box as Box;
+      return { x: gx + x, y: gy + y, width, height };
+    }
+  }
+  return null;
+}
+
+/** The pieces of a block that bear a word or take a press, each as the window lays it: a top piece by its pin, a piece inside one from its holder's corner. */
+function wordsAndControls(el: LayoutElement, lay: WindowLayout, holder: Rect | null): Rect[] {
+  if (el.box === undefined || el.hidden === true) return [];
+  const [x, y, width, height] = el.box as Box;
+  const k = lay.pxPerUnit;
+  const rect = holder === null ? pinnedRect(lay, rectOf(el.box as Box), BLOCK) : { x: holder.x + x * k, y: holder.y + y * k, width: width * k, height: height * k };
+  const own = el.role !== undefined || el.text_key !== undefined || el.text !== undefined ? [rect] : [];
+  return [...own, ...(el.children ?? []).flatMap((child) => wordsAndControls(child, lay, rect))];
+}
+
+/**
+ * The elements of the FALLEN prompt with its block moved off the ring round the rider as the ride shows it (THE
+ * PANEL STANDS CLEAR OF THE RING and its PICK, above). `pivot`, `view` and `lay` as `revivePatch` takes them.
+ * PURE, as `revivePatch` is: what is given is not written on; a list whose panel is clear, or that carries no
+ * ring or no panel, comes back as it was given, the same list. It is laid BEFORE `revivePatch`: the dim behind
+ * the panel moves with the block, and is then held off him from where it stands.
+ */
+export function reviveClear(elements: readonly LayoutElement[], pivot: { x: number; y: number }, view: State['view'], lay: WindowLayout): readonly LayoutElement[] {
+  const ref = referenceSize(lay.family);
+  // A ground that bleeds: scaled to cover, centred (./compose.ts); ground to window: the view's rectangle fills the window (./edge-marker.ts `place`).
+  const cover = Math.max(lay.widthPx / ref.width, lay.heightPx / ref.height);
+  const px = ((pivot.x - (view.x - view.w / HALF)) / view.w) * lay.widthPx;
+  const py = ((pivot.y - (view.y - view.h / HALF)) / view.h) * lay.heightPx;
+  // The view's own measure, the base's side over the side shown, each way (HOW FAR IT REACHES, above).
+  const grow = { x: view.base.w / view.w, y: view.base.h / view.h };
+  const ring = ringBox(elements);
+  const block = elements.filter((el) => el.pin === BLOCK && el.box !== undefined);
+  const panels = block.filter((el) => el.part !== undefined && el.children !== undefined);
+  if (ring === null || panels.length === 0) return elements;
+  const carried = rectOf(panels[0]!.box as Box);
+  const laid = pinnedRect(lay, carried, BLOCK);
+  // The ring's box as the ride shows it: the carried one as a ground lays it, by the view's measure, about his pivot.
+  const half = { x: (ring.width * cover * grow.x) / HALF, y: (ring.height * cover * grow.y) / HALF };
+  // The side the file has the panel on, and how far the panel reaches over the ring's box on it; the room of the words and the controls to the safe box that way.
+  const safe = lay.safe;
+  const held = block.flatMap((el) => wordsAndControls(el, lay, null));
+  let need = 0;
+  let room = 0;
+  let along: { x: number; y: number } | null = null;
+  if (carried.x >= ring.x + ring.width) {
+    along = { x: 1, y: 0 }; need = px + half.x - laid.x; room = Math.min(...held.map((r) => safe.x + safe.width - (r.x + r.width)));
+  } else if (carried.x + carried.width <= ring.x) {
+    along = { x: -1, y: 0 }; need = laid.x + laid.width - (px - half.x); room = Math.min(...held.map((r) => r.x - safe.x));
+  } else if (carried.y >= ring.y + ring.height) {
+    along = { x: 0, y: 1 }; need = py + half.y - laid.y; room = Math.min(...held.map((r) => safe.y + safe.height - (r.y + r.height)));
+  } else if (carried.y + carried.height <= ring.y) {
+    along = { x: 0, y: -1 }; need = laid.y + laid.height - (py - half.y); room = Math.min(...held.map((r) => r.y - safe.y));
+  }
+  const by = Math.min(need, room) / lay.pxPerUnit;
+  if (along === null || !(by > 0)) return elements;
+  return elements.map((el) => {
+    if (!block.includes(el)) return el;
+    const [x, y, width, height] = el.box as Box;
+    return { ...el, box: [x + along!.x * by, y + along!.y * by, width, height] };
+  });
 }
 
 /**

@@ -111,7 +111,9 @@ const depth = (a: Rect, b: Rect): { across: number; down: number } => ({
   across: Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x),
   down: Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y),
 });
-const meets = (a: Rect, b: Rect): boolean => depth(a, b).across > 0 && depth(a, b).down > 0;
+/** The rounding of a place on the screen, in pixels (tests/app/revive-patch-follows.test.ts has the same): two boxes that share an edge do not meet. */
+const HAIR = 1 / 100;
+const meets = (a: Rect, b: Rect): boolean => depth(a, b).across > HAIR && depth(a, b).down > HAIR;
 
 /** The composed plate of the prompt's panel: the piece pinned `centre` that holds parts of its own. */
 function panelOf(core: Core, file: LayoutFile): Rect {
