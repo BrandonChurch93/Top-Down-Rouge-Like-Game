@@ -44,6 +44,19 @@ NOT DONE: the menus' 72.6 MB (to close them the kit would have to hold every pic
 
 MEASURES: this entry is committed BEFORE the whole run; the run's figures follow in a record-only commit, under this line.
 
+MEASURES OF THE WHOLE RUN (written 1:31 AM MT Dec 11 from its logs). MEASURED alone on f5c55bdae44e79dea449237a07a2776ca8f0d1d9 (the code of this piece is 0e59bb1c9068d1186d97848fd2b38d18da7767be; f5c55bda and the commit after it hold this record only), 12:44:53 to 1:30:21 AM MT; beside it nothing was run, built or committed: files were read (floor reader 9's failing test of O2967, the page's measure of the words, the painter's placing of a word) and three mails written (the scaffold builder, the prober twice).
+- tools/plan-values.mjs --check: exit 0. tsc --noEmit: exit 0. npm run build: exit 0. tools/skips.mjs --check: PASS, 157 rows.
+- my own list (34 files, tests/ui/kit-bitmaps.test.ts among them): 34 files passed, 601 tests passed, 2 expected fail, 0 failed.
+- tests/ui and tests/app whole: 641 files, 640 passed, 1 skipped; 7,636 tests: 7,586 passed, 42 expected fail, 6 skipped, 2 todo, 0 failed (2,386 s).
+- tests/tools: 41 files passed, 752 tests passed, 0 failed.
+- tests/doorways and tests/core/context.test.ts (first time in a run of mine, for the two lent lines of src/app/game.ts): 28 files passed, 203 tests passed, 0 failed.
+- node tests/doorways/lost-context-check.mjs on the build of this head, a second time: 12:43:42 to 12:44:48 AM MT, exit 0, 30 PASS lines, "lost-context: PASS".
+- Free disk: 1,653 MB at the start, 1,648 MB at the end (df -m /home/user).
+NOT RUN: tests/bots, capture, config.test.ts, core (but tests/core/context.test.ts is in this run), data, engine-math.test.ts, mode.test.ts, no-clock.test.ts, packs, page, rng.test.ts, scene.test.ts, scenes, sim, sound, time.test.ts, window.test.ts, world, lands; no stored ride ridden again (the driven drive closes nothing: `!driven`, tests/ui/kit-bitmaps.test.ts holds it).
+A KNOWN RED, NOT THIS PIECE'S: node tests/doorways/picture-memory-check.mjs, exit 1, 116 PASS and 7 FAIL lines on 0e59bb1c9 (11:51:39 PM to 12:15:43 AM MT) and the same 7 FAIL lines to the byte with piece 20's paint.ts and game.ts under it (12:18:21 to 12:42:28 AM MT): the stored record pipeline/PICTURE-MEMORY.page.json is older than the tree ("measure anew with --write and make the ledger again"); that record is not mine and is not written here. Its peak lines PASS.
+THE LEAD'S WORD of 11:56 PM MT Dec 10 (g3p30): the pick stands (the bitmaps of the ride close, the menus' pictures stay); the megabytes go to the keeper under O1871; he rules again after the fifth is on main.
+LENT at 1:19 AM MT Dec 11 to the scaffold builder (rows O2978 with O2851): four additions to src/ui/binders/save_notices.ts (`changed?` on NoticeView, CHANGED_SAYS and CHANGED_OFFERS, the row `menu.save.load_saved` of ASKS, one line of `press`) and one new test file of his under tests/ui/binders.
+
 ## Dec 10, 2026, 10:37 PM MT: PIECE 20: THE EIGHT CHOICE FILES LEFT WITH NO ROOM (O2912's NOT DONE of piece 19): THE ROOM OF A NAME'S LINES IS TAKEN INSIDE THE CARD FIRST (over piece 19, a3376941cc141716b92d3e6ffb5ce1eff812e3b9, which stands over the app builder's e9683e01 and main 57b00891ece29f0883179de1aeb3f2093a1a3a6c)
 
 BY WHOSE WORD: the lead's g3p28 (10:25 PM MT): "NEXT as you say: the 8 choice files with no room under their cards, the worst first." Rule 24 (1): inside my piece.
