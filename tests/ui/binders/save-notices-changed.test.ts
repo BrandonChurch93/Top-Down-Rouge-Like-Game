@@ -56,8 +56,10 @@ describe('the storage banner in its changed state (sb47; exact rules H7, l.131)'
         for (const control of EVERY) {
           const plain = press({ trouble, ground }, control);
           expect(plain === null, `${trouble} on ${ground}: ${control}`).toBe(!OFFERS[trouble].includes(control));
-          expect(press({ trouble, ground, changed: false }, control)).toEqual(plain);
-          if (trouble !== 'storage') expect(press({ trouble, ground, changed: true }, control), `${trouble} on ${ground}, told the state: ${control}`).toEqual(plain);
+          // The step but the view it carries on (the view is the one given, state and all).
+          const asked = (step: ReturnType<typeof press>): unknown => (step === null ? null : { ...step, view: null });
+          expect(asked(press({ trouble, ground, changed: false }, control))).toEqual(asked(plain));
+          if (trouble !== 'storage') expect(asked(press({ trouble, ground, changed: true }, control)), `${trouble} on ${ground}, told the state: ${control}`).toEqual(asked(plain));
         }
       }
     }

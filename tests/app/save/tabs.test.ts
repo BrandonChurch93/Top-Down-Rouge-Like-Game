@@ -1070,6 +1070,40 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect((await b.saves.changeAccount((draft) => { draft.gold = 23; })).saved).toBe(true);
   }, LONG);
 
+  it('H7, the return is one deed to whoever reads the page: at no turn of it does the page say it saves, or reads only, while it still holds the wallet it held in memory alone', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const first = await openPage(store.door(), web.tab());
+    expect((await first.saves.changeAccount((draft) => { draft.gold = 22; })).saved).toBe(true);
+    first.tab.end();
+    const door = faultyDoor(store.door());
+    door.failWrites = true;
+    const b = await openPage(door, web.tab());
+    expect((await b.saves.changeAccount((draft) => { draft.gold = 11; })).saved).toBe(false);
+    const c = await openPage(store.door(), web.tab());
+    expect((await c.saves.changeAccount((draft) => { draft.gold = 33; })).saved).toBe(true);
+    c.tab.end();
+    door.failWrites = false;
+    expect(await b.saves.retry()).toEqual({ saved: false, why: 'moved' });
+    expect(b.saves.changed()).toBe(true);
+    // The page as a reader finds it at each turn of the machine's timer, from the asking to the answer.
+    const seen: { status: string; gold: number; changed: boolean }[] = [];
+    let answered = false;
+    const back = within(b.saves.open()).finally(() => { answered = true; });
+    while (!answered) {
+      seen.push({ status: b.saves.status(), gold: b.saves.account().gold, changed: b.saves.changed() });
+      await turn();
+    }
+    expect((await back).status).toBe('saved');
+    expect(b.saves.account().gold).toBe(33);
+    expect(b.saves.changed()).toBe(false);
+    // The return took more than one turn, so the middle of it was looked at.
+    expect(seen.length).toBeGreaterThan(1);
+    expect(seen.filter((at) => at.status !== 'cannotSave' && at.gold !== 33)).toEqual([]);
+    // And while it holds that wallet it is the page in the changed state still: the banner's offers stand until the store is read.
+    expect(seen.filter((at) => at.gold !== 33 && !at.changed)).toEqual([]);
+  }, LONG);
+
   it('H7, "the complete current state" holds the ride: a blocked page rides the stored ride on in memory, past a checkpoint the store did not take; with no conflicting save, Retry save commits the wallet and the ride, the ride beside the last successful save and not over it (addendum 015, rule 4), in whichever place that save lay; the next launch is offered the ride as memory held it', async () => {
     /** The body of a record's text (`<check>.<count>.<body>`). */
     const bodyOf = (text: string): string => text.split('.').slice(2).join('.');
