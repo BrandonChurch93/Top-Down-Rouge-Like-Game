@@ -1,5 +1,45 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 1:15 PM MT: ROW O400, WHAT WAS LEFT OF IT: the arsenal as the game draws it in the first minutes at the other three windows (six leaves); three answers to the keeper
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+WHY THIS ROW NOW: the lead's fx117 (3), "your rows that wait on nothing, by the keepers list rev 298, section 2.1: sixteen, O400 first". What the keeper's list (rev 299) leaves of O400, by floor reader 9's line on it: "LEFT: the other three windows' sheets, a LOOK that no test holds." NOTHING OF THE GAME MOVES in this piece: no file of src/, no test, no pack; src/data/MANIFEST.json not moved; no stored ride moves.
+
+WHAT IS MADE (assets-src/fx-arsenal/proof, each leaf under 3,000,000 B, heads 85387a34 to 7e85d32b on agent/world-effects-looks over main 567ee9a4):
+- the iPad 2048x1536: weapons 1 to 9 (2718x2076, 2,888,323 B), weapons 10 to 18 (2718x2096, 2,805,539 B); record arsenal-first-minutes-ipad.measures.json
+- the upright phone 1179x2556: weapons 1 to 9 (2718x2074, 2,848,348 B), weapons 10 to 18 (2718x2052, 2,786,349 B); record arsenal-first-minutes-phoneUpright.measures.json
+- the sideways phone 2556x1179: weapons 1 to 9 (2718x2054, 2,913,893 B), weapons 10 to 18 (2718x2096, 2,781,875 B); record arsenal-first-minutes-phoneSideways.measures.json
+Each weapon as the STARTER on Borderland Keep level 1, the real rules, seed 20261202, the riders' own rider, the game's own page of the head, a cell of 440 px of the window's own picture at true size beside its twin with the rules' shapes as lines.
+
+MEASURED by the sheet's script, a window: 18 cells, no two equal pixel for pixel; every cell as large as its cut; every page clean and of the head's game. WORKED, not measured on the still: the lines of the twins. THE EYE'S: every line under a cell (assets-src/fx-arsenal/arsenal_verdicts-<window>.json), by the kinds of kit/FAULTS.md, no number.
+
+HOW (assets-src/fx-arsenal/RECIPE.md, the new section): rooted_ride.mjs --window <w>, 18 rides a window; arsenal_moments.py --window <w>; arsenal_stills.py; arsenal_sheet.py, which now names the window in the leaf's head line and name and writes a record of the window's own name (the computer's leaves and record of 57b00891 stand untouched and are not made again).
+
+PICKS (rule 24, inside my piece):
+1. A RIDE A WINDOW, not the computer's ride laid in another window. Reason: the view is the window's (the rider's start reads the window: assets-src/fx-curse/rooted_ride.mjs l.44), so what a player of that window meets is that window's ride; the cost is that a leaf of one window is not the same moment as another's, and the recipe says so.
+2. The same cell of 440 px at each window's true size (assets-src/fx-arsenal/arsenal_stills.py l.34), not a cell of the same ground. Reason: "a picture is never drawn larger than its file", and a fresh eye reads true size; the cost is that a cell of the phones and the iPad holds less ground than the computer's (MEASURED from the records: about 128 to 131 px to a length of the game there, about 107 on the computer, each where the view is not drawn back).
+3. The verdicts a file a window; the computer's file is not touched.
+
+WHAT A FRESH EYE FAULTS THAT THE COMPUTER'S LEAVES DID NOT SHOW (THE EYE'S, all working looks, all inside my files but where said):
+- THE MOUNT'S SPARKS OF STATIC CHARGE, THE BELL'S STRIKE AND THE RUNE STONES' BOUNCE ARE ONE PICTURE (fx-bell/strike: src/world/effects/mutations.ts l.547, stones.ts l.72, open.ts l.225). On the iPad, 330 steps into a first ride with the Thunder Bell, three blue-white stars stand round the horse beside two bolts: an eye cannot tell the mount's sparks from the weapon's strike, and with the Rune Stones the stars are far larger and brighter than the stones. One thing reads as another; a storm starter meets it in the first seconds. MY PICK: it goes on my list for after the look sample with the white star among white hit flashes (the lead's fx110), since it is a look and the guard holds it; said to the lead in the mail of this piece as a fault of the first ten minutes.
+- THE GREATSWORD'S SWEEP ON ITS LATE STEPS is a tall soft white blur on both phones (blurry where it should be sharp).
+- THE FLAIL'S CHAIN runs from the knight's place on the ground (src/world/effects/starters.ts l.180) and lies behind his horse and cloak when the ball is above him: the ball hangs by nothing on the iPad and the sideways phone at the steps shown.
+- THE RIME GLAIVE is drawn over his cloak and horse where it flies past him (the sideways phone); on the iPad it lies still and reads as a thing to pick up.
+- THE THUNDER BELL'S BOLT ON A FOE BEHIND HIS HELM reads as striking the knight (the iPad, the sideways phone): row O2656 holds it, the scene's.
+- THE PLAGUE MIRE'S POOL UNDER THE TOP BAR on the sideways phone: the rules lay it where the foes are; the bar is not mine.
+- Seen again as on the computer: the lance's jet at an angle to the painted lance; the saint's ray's hard bar far narrower than the rules' box; the snare a faint ghost among death bursts; the bulwark's even hoop; the fire trail's flat patch; the flame marks and green marks brighter than the things that gave them.
+- Seen BETTER than on the computer: the hatchets read as hatchets at these sizes; the Blight Curse's thread reads as a vine on the sideways phone; the bell's bolts read as lightning from above.
+
+A SLIP OF MINE, put right before a leaf was made: I wrote the recipe's new section while the sideways phone's stills ran, so its last four pages said dirty; the recipe was committed (eb0fbd9b) and those four stills made anew on a clean page. The sheet's script would have stopped at them.
+
+THREE ANSWERS TO THE KEEPER (floor reader 10's ask of 1:13 PM): O1462 yes to close, O1575 yes to close, O2735 yes to close; held back as no row, on my list for after the look sample: the kegs' lob and blast and the end-on keg seen in motion. Each yes rests on the reader's reading and on my own build as this record holds it, STATED, not measured anew.
+
+DISK: 2,521 MB free before, 1,989 MB after; the scratch of the three windows (out/work/arsenal/<window>, about 165 MB a window) is closed and is removed after the push, by the lead's fx119 Q1.
+
+NOT DONE: O2703's other three windows (the big body's death spray on the game's own page): next. The fx121 sheet's build waits on the lead's look.
+
 ## Dec 11, 2026, 12:41 PM MT: THE SHEET BEFORE THE CURE of the flashes of level 5 (the lead's fx115, fx119): the offer does not reach the bar; the curve; two cures of my dev words
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
