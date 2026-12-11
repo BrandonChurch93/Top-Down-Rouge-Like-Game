@@ -20,6 +20,7 @@ import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
 import { BUY as FORGE_BUY, REFUND as FORGE_REFUND, newSaveView as newForge, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
+import { screens as MAP_SCREENS } from '../../ui/binders/world_map';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
 import { BACK, SETTINGS, SETTINGS_TAB } from '../core';
@@ -225,6 +226,19 @@ export class Focus {
     // button that opened a prompt is no first landing (`opened`, above). To undo: these two lines out.
     const row = UPGRADES_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.aside !== true && !FORGE_BAR.includes(c.id)) : undefined;
     if (row !== undefined) return row.id;
+    // THE WORLD MAP TAKES THE FOCUS ON THE LAND PICKED (game-plan/GAME-PLAN-exact-rules.md, I4: "Land view |
+    // World Map | Returns to map with same land focused"; game-plan/SCREENS-menus.md l.580: "Back returns to
+    // World Map with the same land focused"; floor reader 7's fault 28; the screens app builder's yes of Dec
+    // 11, 2026, 12:02 AM MT: "keep the rule to the World Map's first landing"). The carried files of the map
+    // name the first land first, and by the pick above the map came back from the Land view with the focus on
+    // it, the land entered still picked: one Confirm more picked the first land. On the World Map the focus
+    // first lands on the control that carries the mark of the one picked (src/ui/compose.ts,
+    // `Control.picked`: the plaque of the land picked), where it takes a press. PICK: the same as the map
+    // opens from Main, where the land picked is the land the knight stands on (src/ui/binders/world_map.ts,
+    // `viewOf`), the first land on a new save: a first landing is one rule, and no line names another place
+    // for it. To undo: these two lines out.
+    const land = MAP_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.picked === true && c.aside !== true) : undefined;
+    if (land !== undefined) return land.id;
     return (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
