@@ -26,9 +26,14 @@
 //      reads as the open choice"; the lead's cm192 of Dec 10, 2026, 7:34 PM MT: "the open one is the whole
 //      choice at the right AND the row that wears its rim"). The focus stops on it in its turn. It is the
 //      open choice said again, not a closed one: a landing on a place the hand holds no card for is not
-//      counted among the closed choices, and is held by a line of its own: the open choice stays as it was
-//      and nothing is taken. Where no such thing is laid (a page before that pick, or the pick undone) the
-//      line is not said.
+//      counted among the closed choices.
+//      AND SUCH A STOP MAY NOT STAND (the lead's cm202 of Dec 11, 2026, 12:06 AM MT, as the core math builder
+//      quotes it to floor reader 10 at 1:09 AM MT: "a stop of the focus on which a Confirm does nothing may
+//      not stand. Either the pane takes no stop for keys and controller, or a Confirm on it does what a finger
+//      does there."). This file holds the FIRST of his two ways, the one the cure is built by (the core math
+//      builder's agent/core_math_builder-o2923: "the pane is pressed by the id of the row that wears its rim
+//      (no `card:N` past the hand exists any more)"): the walk round the hand stops on no place the hand holds
+//      no card for. A cure by his second way would move this one line, and would owe the Confirm on the pane.
 //   3. THE DRAWN (the upright phone alone, where the open choice stands in its row): the card in focus stands
 //      higher than each other card; on the forms with a pane what is drawn is NOT HELD here;
 //   4. Confirm (Enter; the lower face button) pressed on a card that was closed when the hand opened chooses
@@ -267,10 +272,8 @@ async function cell({ window: name, pct, family, by }) {
     say(first !== null && places.length > 0 && places.every((place) => landed.some((l) => l.card === place)), `${tag}: the focus landed on every choice but the first open one (${JSON.stringify(places)}; landed on ${JSON.stringify(landed.map((l) => l.card))})`);
     const opened = landed.filter((l) => l.told.open === l.card);
     say(landed.length > 0 && opened.length === landed.length, `${tag}: the focus on a closed choice opens it: ${opened.length} of ${landed.length} (the fact after each: ${JSON.stringify(landed.map((l) => ({ focus: l.card, open: l.told.open })))})`);
-    if (onPane.length > 0) {
-      const stays = onPane.filter((l) => l.told.open === (l.before.open ?? openAtFirst) && l.told.part === 'rest' && same(first, l.told));
-      say(stays.length === onPane.length, `${tag}: the focus on the pane's own press (the place after the hand's ${first.count} cards) leaves the open choice as it was and takes nothing: ${stays.length} of ${onPane.length} (${JSON.stringify(onPane.map((l) => ({ focus: l.card, before: l.before.open, open: l.told.open, part: l.told.part })))})`);
-    }
+    // cm202: no stop of the focus on which a Confirm does nothing; the way built is that the pane takes no stop.
+    say(first !== null && lost === null && onPane.length === 0, `${tag}: the focus stops on no place the hand holds no card for (the lead's cm202; the hand's ${first?.count ?? 0} cards): ${onPane.length} such stops (${JSON.stringify(onPane.map((l) => ({ focus: l.card, before: l.before.open, open: l.told.open, part: l.told.part })))})`);
     const kept = landed.filter((l) => l.told.part === 'rest' && same(first, l.told));
     say(landed.length > 0 && kept.length === landed.length, `${tag}: and takes nothing: the same hand at rest, the same cards and charges, no pick sent, ${kept.length} of ${landed.length} (${JSON.stringify(landed.map((l) => ({ part: l.told.part, hand: l.told.hand, picks: l.told.picks })))})`);
     if (first !== null && first.heights.length === first.count) {
