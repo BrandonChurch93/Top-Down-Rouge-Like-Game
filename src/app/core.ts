@@ -427,6 +427,26 @@ export interface Core {
   /** The page's answer to `onLandAsk`: the land stands and the ride pressed begins, or it does not and the plate stands. */
   landAnswer(stands: boolean): void;
   /**
+   * THE FILES OF A MENU'S SCREEN DID NOT COME (row O1494 (C); the lead's ruling fr4o173 of Dec 10, 2026, 10:44 AM
+   * MT: "A press on the results that opens a screen whose files have not come (Upgrades from Defeat with the net
+   * gone) lays the plate ... over the results in the time it takes at RIDE, with TRY AGAIN and a second control
+   * that leads back to the results, by a word the data already holds, no new word ... no screen is ever left
+   * with no control that takes a finger"). The page says so by `formAnswer(false)`: the plate of a land that did
+   * not load (src/ui/land-refused.ts) stands in the screen's place, and `screen()` is the plate's. Its two
+   * actions: TRY AGAIN lets the plate go and tells the page to ask for the files again at once (`onFormAsk`);
+   * BACK is the way back of the screen under it, as that screen has it (Upgrades over Defeat: the results).
+   * `formAnswer(true)`: the files have come, and the plate goes. `formRefused`: the id of the screen whose files
+   * did not come while the plate stands for it; null else.
+   * PICKS (the ruling names the plate, its two controls and the time):
+   * 1. The plate stands until TRY AGAIN or BACK, as the plate of a land does: it does not go by itself.
+   * 2. Its head and its notice are the plate's own, as at RIDE (the ruling: "no new word").
+   * 3. Not in a live ride (its layouts are held before its first step, src/app/forms.ts), not under another
+   *    plate, not on a page that only shows.
+   */
+  onFormAsk: (() => void) | null;
+  formRefused(): string | null;
+  formAnswer(came: boolean): void;
+  /**
    * The start of the ride a press waits to begin, as the ride would have it now; null where no press waits
    * (none asked, the ride begun, the way back taken). The page asks for the ride's own pictures by it at the
    * press, beside the land (the lead's ruling of Dec 5, 2026, 9:10 PM MT: "the icons are asked at the press
@@ -969,6 +989,10 @@ export function createCore(options: CoreOptions): Core {
   let landAsked = false;
   /** The plate stands: the door answered no, and until the land stands or the player goes back. */
   let plate = false;
+  /** The menu's screen whose files did not come, by its id, while the plate stands for it (`Core.formAnswer`, row O1494 (C)); null else. */
+  let unformed: string | null = null;
+  /** That plate stands: the screen named is still the menu's, no ride is live, and no other plate or wait stands. */
+  const formless = (): boolean => unformed !== null && unformed === menu.id && !halted && fixed === null && wanted === null && !landAsked && (sim === null || aside);
   /** The control whose press is being taken (`act`); null outside a press. The page marks the press by it (src/ui/press-taken.ts). */
   let acting: string | null = null;
   function atPress(level: string, go: () => void, start: () => RunStart): void {
@@ -2659,6 +2683,14 @@ export function createCore(options: CoreOptions): Core {
       plate = false;
       go();
     },
+    onFormAsk: null,
+    formRefused: () => (formless() ? unformed : null),
+    formAnswer(came) {
+      if (came) { unformed = null; return; }
+      if (halted || fixed !== null || wanted !== null || landAsked || (sim !== null && !aside)) return;
+      sync();
+      unformed = menu.id;
+    },
     onExport: null,
     halt() {
       if (halted) return;
@@ -2687,7 +2719,8 @@ export function createCore(options: CoreOptions): Core {
     onRelaunch: null,
     // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
     // The plate of a loop that threw in a ride stands in the place of every screen, until the page launches anew.
-    screen: () => (halted ? at(RIDE_STOPPED, haltedRiding ? FAULT_MOMENT : NO_RIDE_MOMENT) : wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
+    // The plate of a menu's screen whose files did not come is the same view, in that screen's place (`formAnswer`).
+    screen: () => (halted ? at(RIDE_STOPPED, haltedRiding ? FAULT_MOMENT : NO_RIDE_MOMENT) : formless() ? at(LAND_REFUSED, PLATE_MOMENT) : wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
     fixed: () => fixed !== null,
     openScreen(id, moment) {
       wanted = null; landAsked = false; plate = false;
@@ -2773,7 +2806,7 @@ export function createCore(options: CoreOptions): Core {
     saveStands: () => (saves === null ? null : saves.status()),
     bindings: () => handed(),
     heard(key) {
-      if (halted || fixed !== null || landAsked || wanted !== null || (sim !== null && !aside)) return 'none';
+      if (halted || fixed !== null || landAsked || wanted !== null || formless() || (sim !== null && !aside)) return 'none';
       const road = roads[menu.id];
       if (road === undefined || !REMAP_SCREENS.some((id) => id === menu.id)) return 'none';
       sync();
@@ -2807,6 +2840,14 @@ export function createCore(options: CoreOptions): Core {
         return 'screen';
       }
       if (wanted !== null) return actOnPlate(control);
+      // The plate of a screen whose files did not come (`formAnswer`, row O1494 (C)): its two actions, and nothing
+      // under it. TRY AGAIN lets it go and the page asks again at once; BACK lets it go and is the way back of
+      // the screen under it, taken below as that screen takes it.
+      if (formless()) {
+        if (control !== TRY_AGAIN && control !== BACK) return 'none';
+        unformed = null;
+        if (control === TRY_AGAIN) { core.onFormAsk?.(); return 'screen'; }
+      }
       if (playback && sim !== null) return 'none';
       // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
       acting = control;
@@ -2815,7 +2856,7 @@ export function createCore(options: CoreOptions): Core {
     turn(deg) {
       // Where `act`, above, hands a press to a menu's road, and nowhere else: not under the plate of a loop that
       // threw, on a page that only shows, in the wait, under the plate of a land, in a ride that is not put aside.
-      if (deg === 0 || halted || fixed !== null || landAsked || wanted !== null || (sim !== null && (playback || !aside))) return 'none';
+      if (deg === 0 || halted || fixed !== null || landAsked || wanted !== null || formless() || (sim !== null && (playback || !aside))) return 'none';
       const road = roads[menu.id];
       if (road === undefined) return 'none';
       sync();

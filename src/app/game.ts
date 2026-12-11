@@ -770,6 +770,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     void asked.finally(() => pending.delete(asked));
   };
   if (dev.standIns !== true) core.onLandAsk = asksLand;
+  // THE PLATE OF A SCREEN WHOSE FILES DID NOT COME, ITS TRY AGAIN (row O1494 (C); src/app/core.ts `formAnswer`):
+  // a press of the player, so the clocks of the failed files are not waited for (src/app/forms.ts `again`); the
+  // screen's next laying asks for them at once, and raises the plate again where they fail again.
+  core.onFormAsk = () => forms.again();
   /**
    * A TOOL'S PRESS THAT BEGINS A RIDE WHILE THE REST OF A KIT IN TWO PARTS COMES (`pressControl`; the lead's order
    * of Dec 6, 2026, 5:32 AM MT; MEASURED 5:40 AM MT on the built page, the computer's window: the tool's door
@@ -1012,7 +1016,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The view of a land that did not load is a screen of its own (R119, the second ruling of Dec 4, 2026,
     // 6:16 PM MT: "the form's own floor, nothing of the screen before drawn under it, no dim layer"): it is laid
     // from the kit's recovery panel alone (src/ui/land-refused.ts), and no layout is carried under its own name.
-    const plated = core.refused() !== null;
+    // The same view stands in the place of a menu's screen whose files did not come (row O1494 (C), `formAnswer`).
+    const plated = core.refused() !== null || core.formRefused() !== null;
     const real = core.screen();
     const lay = core.layout();
     const pct = textPct();
@@ -1034,7 +1039,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Asked for where it is not held, once, and again only by its clock where it did not come (src/app/forms.ts).
     const file = forms.get(source.id, source.moment, lay.family, pct);
     // The picture of the screen before stays until the new one is laid; its controls do not: nothing of it can be pressed.
-    if (file === null) { stale = true; return; }
+    // A MENU'S SCREEN WHOSE FILE DID NOT COME (row O1494 (C); the lead's ruling fr4o173 of Dec 10, 2026, 10:44 AM MT:
+    // "no screen is ever left with no control that takes a finger"; tests/app/net-gone-press-check.mjs, 4 to 6):
+    // asked for and failed, it waits on its slowing clock, and until then the picture before stood with nothing
+    // to press: Upgrades opened from Defeat with the net gone left a finger no way at all. The core is told
+    // (`formAnswer`), and the plate, whose form is held (`tendForms`, a ride's `rideForms`), is laid at the next
+    // picture: TRY AGAIN, and the screen's own way back. The plate's own form, where that is what did not come,
+    // has no plate to stand for it and waits as before.
+    // PICK (the ruling speaks of a screen a press opens): before the first screen of a visit is laid (`composed`
+    // is null: the loader's look, nothing to press and nothing shown to press) no plate is raised, and the file
+    // is asked again by its clock, as before.
+    if (file === null) { stale = true; if (!plated && composed !== null && forms.owed(source.id, source.moment, lay.family, pct)) core.formAnswer(false); return; }
     stale = false;
     const state = fades ? fade.state : core.fixed() ? null : core.state();
     // A composed file another takes from: asked for when it is first needed, used when it has come.
@@ -1046,10 +1061,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A binder may take from another moment of its own screen (a panel composed in one look a file): asked for when first needed.
     // Until one asked for has come the screen is not laid, as a screen whose own layout has not come.
     let owed = false;
+    let lost = false;
     const sibling = (from: string): LayoutFile | null => {
       if (!hasLayout(screen.id, from, lay.family, pct)) return null;
       const held = borrow(screen.id, from, pct);
       if (held === null) owed = true;
+      // A sibling that did not come holds the screen as its own file does: the plate stands for it too (row O1494 (C)).
+      if (held === null && forms.owed(screen.id, from, lay.family, pct)) lost = true;
       return held;
     };
     // THE TURNED FIGURE'S FILE IS ASKED AHEAD (row O2786 of work/OWED.md; tests/app/turn-twice-check.mjs): the first
@@ -1091,7 +1109,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The review door of the play copy lays its line, and on a fresh save's Title the way to Main, after the
     // screen's binder (src/app/review-door.ts); never on a screen opened from outside with its fixed state.
     if (!plated && !core.fixed() && core.review !== null) laid = core.review.lay(laid, screen, sibling);
-    if (owed) { stale = true; return; }
+    if (owed) { stale = true; if (lost && !plated && composed !== null) core.formAnswer(false); return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
     // THE BINDER'S ASKING ALONE HOLDS A SCREEN (the lead's ruling of Dec 6, 2026, 10:52 AM MT, (b)): the table is
