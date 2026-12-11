@@ -47,8 +47,15 @@ WHERE THE TEST'S HAND DOES WHAT THE LOOP DOES NOT (said at each test): a turn th
 are reached only so: `d.next <= d.until` of the Bleed and the `find` of the Burn's payer), and a mark read
 on the tick of its end before the turn took it off (the `> now` of statusRow and of showStatuses).
 
-NOT RUN: the whole `npm test`; the 103 cuts against the tests that stood before (so how many of them were
-held before this file is UNKNOWN); l.1419 to l.1442 (Books, dotTick) has no cut: what dotTick sends
+HOW MANY WERE HELD BEFORE, IN PART (MEASURED, 11:10 AM, the same probe, the 103 cuts against six files that
+stood before and name these statuses: tests/sim/weapons/burn.test.ts, gate_dots.test.ts, status_row.test.ts,
+contract3.test.ts, tests/sim/contract/weapons-end-dots.test.ts, weapons-rot.test.ts; uncut: 6 files, 330
+tests passed): 47 RED, 56 GREEN. Of the 56, four are the four above; so 52 cuts that those six do not hold
+are held by the new file. The cuts green there, by their number in cuts5.py: 0 1 3 4 5 9 12 13 14 15 18 22
+25 to 47, 49 50 51 54 57 60 65 to 69, 72 to 75, 79 80 82 96 97 98. Whether another test of the tree (a
+weapon's own) holds one of the 52 is UNKNOWN: the cuts were not run against the rest.
+
+NOT RUN: the whole `npm test`; the 103 cuts against the whole tree; l.1419 to l.1442 (Books, dotTick) has no cut: what dotTick sends
 (amount, weapon, no crit, kind 'status') is read in the Bleed's and the Burn's tests.
 
 ## O2832 (the lead's wh39 of Dec 11, 10:27 AM MT): the cause named, the case made and held
