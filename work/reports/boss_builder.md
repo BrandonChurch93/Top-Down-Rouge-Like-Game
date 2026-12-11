@@ -1,5 +1,56 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 145: NO MOVER, TESTS ALONE. THE CURE OF MY OWN RED: wayout-real-reader.test.ts (THE LEAD'S bb72 AND bb73)
+
+WRITTEN 8:11 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, this commit over
+c3f0077f (J 143). One test file changed, one stored bed added, this record; no source line. Never rebased,
+never forced. (J 144 is on agent/boss_builder-o3090, not here.)
+
+### THE FAULT, MINE
+
+tests/sim/boss/wayout-real-reader.test.ts stood red, both clauses, on every head of mine since the mover of
+row O2935 (85222ae1: the four entry marks of a Call to Arms are turned together clear of the Warlord and his
+standard's foot). Green at a672ab73d7. The file was on no list I ran with that mover. Named to the lead 7:02 AM.
+THE CAUSE: O2935 moved where a Warlord's guards enter; both clauses were rides that had met a lock by the
+seed, and the rides moved. It changed no rule of the reader or of the Reave.
+
+### THE CURE
+
+- THE MUSTER CLAUSE stays a ride (bb73 c). Its seed is a new one, 18 on from the bed's first, taken because
+  a scan shows it turns (of 30 seeds, the stronger Warlord's lock turns at 4, 18 and 23 on, a Muster Line
+  each); a comment in the file says so. The step is found by the test; no clause is moved.
+- THE REAVE CLAUSE is moved to A BED THAT SETS THE STATE UP, and its name says so (the lead's ruling bb73,
+  7:54 AM). MEASURED before the ruling: the Reave's turn was met in 1 ride of 75 before O2935 (the seed 20
+  on, tick 3,168) and in none of 75 after; a line in the file says so (bb73 d).
+  THE BED: tests/sim/boss/wayout-real-reader.reave-bed.json, written by a probe at a672ab73d7: the WHOLE
+  state of that old ride's real fight after 3,167 steps, one step before its lock, and the inputs its rider
+  gave on that step (18,000 characters; 7 bodies, no mark). No value is typed by hand.
+  THE TEST lays that one state on the real fight and on its twin and sets nothing else. Then ONE step of the
+  real loop by each. It holds: the bed's fight is the first plain Warlord of the data; as laid the two are
+  the same, the Warlord in no tell and no mark of his on the field; after the step the twin tells the Reave
+  with a way found, the real fight finds no way and tells its plain attack, and a living guard stands in the
+  warning of a blow the reader alone says. No outcome is set by hand.
+  MY PICK IN IT (rule 24), to undo: the bed lays the whole state, not places alone ("who stands where, what
+  is told"): a state set by parts would be mine to get right by hand, and the whole is the real fight's own.
+  THE COST, said plainly: a later change of the state's shape may leave this stored state behind; the test
+  then goes red at the lay or the step, and the bed is taken anew or the clause goes back to a ride.
+
+### MEASURED
+
+- The file: 2 passed (5 s). tsc 0. The skips list PASS.
+- The old state laid on today's code and stepped once: the real fight 'call' in its tell, no way; the twin
+  'reave' in its tell, a way found. The same as the old ride gave on tick 3,168.
+- TWO CHANGES laid in the source, one at a time, put back after each: the boss reads no blow to come (both
+  clauses red); the Reave is told whatever the check answers (the bed's clause red, the Muster's green).
+
+### NOT RUN
+
+The whole list. The stored rides.
+
+### TO UNDO
+
+Take c3f0077f's file again and remove the bed's file: both clauses are then red as they were.
+
 ## J 143: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 5: WHAT THE FRAME DOES WITH A SIGNATURE'S ANSWERS
 
 WRITTEN 7:45 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
