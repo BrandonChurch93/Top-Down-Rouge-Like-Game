@@ -37,17 +37,23 @@ const TELL = 'tell';
  * in one step is spent in that step (src/sim/rider/index.ts, takeHits: "if (h.once) spend(h)") and cleaned:
  * it is never seen live. Such a mark was last seen in its tell on the tick before its live tick, stood in
  * the list no more on the read of its live tick, and the rider's count of hits taken rose over that one
- * step (ride.ts, SeenHazard.lastHits, leftTick, leftHits). A mark gone sooner, or gone then with no hit
- * counted (its maker took it off), had no blast.
+ * step (ride.ts, SeenHazard.lastHits, leftTick, leftHits). OR THE IRON BULWARK TURNED IT INTO 0 on that
+ * tick: "a hit that the shield turns into 0 is a landed hit of 0 and starts safety_after_hit_s", "a shot of
+ * one hit that the Iron Bulwark blocks is spent as on a landed hit" (the lead's rulings of Dec 10, 2026,
+ * 9:53 and 11:02 AM MT, rows O2717 and O2720): no hit is counted then, and the rider's clock of safety rose
+ * over that one step (SeenHazard.lastSafe, leftSafe). A mark gone sooner, or gone then with no hit counted
+ * and no clock of safety started (its maker took it off), had no blast.
  * MEASURED Dec 10, 2026, 10:44 to 10:50 AM MT on trial/t64-join 932aadc7: the last ring of the Rotcap
  * Sporemother's lob laid on tick 53223 of the kiter's ride of the third level (live and spent on clock
  * 53331, last seen in its tell on 53330). burst-sign.test.ts holds each side.
+ * MEASURED Dec 10, 2026, 2:50 PM MT by the rider's builder on his 44d9a601 (the Bulwark's ruling built): the
+ * last ring of her lob laid on tick 48014 of that ride, turned by the shield on its first live tick.
  * NOT TOLD APART by what the watcher sees: a mark its maker took off on its live tick in the very step a
- * hit of another's landed on the rider. It reads as a blast.
+ * hit of another's landed on the rider or was turned by his shield. It reads as a blast.
  */
 export function burstSeen(m: SeenHazard): boolean {
   if (m.liveSeen !== NO_TICK) return true;
-  return m.lastPhase === TELL && m.lastTick === m.liveAt - ONE && m.leftTick === m.liveAt && m.leftHits > m.lastHits;
+  return m.lastPhase === TELL && m.lastTick === m.liveAt - ONE && m.leftTick === m.liveAt && (m.leftHits > m.lastHits || m.leftSafe > m.lastSafe);
 }
 
 /** A capsule's spine from end to end. */
@@ -141,6 +147,13 @@ const BRAMBLE = 'bramble';
  * none that lies wholly beyond it (src/sim/boss/runner.ts, `startCaltrop`: the manager's ruling BUILD-22 of
  * Dec 3, 2026, STATED there). So where a wall holds fewer discs than the card's rings, the place of the next
  * ring past one of its ends lies wholly beyond the ring's wall: held, with the count said.
+ * A WALL OF ONE DISC (the Hart with its back to the ring's wall: every ring behind the first lies wholly
+ * beyond it) has no line to read, and the watcher writes down no heading of the Hart. Held of it what one
+ * disc can say: it lies so near the ring's wall that a ring's place one spacing from it, straight out from
+ * the ring's middle, the farthest such a place can lie, is wholly beyond the wall; a lone disc farther in
+ * than that is no wall the role's rule lays. The first form of this case asked more than one disc of every
+ * short wall ("a short wall of one disc has no line to read") and went red at the join of the rider's two
+ * rulings of Dec 10, 2026 (his f3fb1df8, LA2.7, the wall raised on tick 29616), where the ride had moved.
  * THE OTHER R1 (l.168, its last words: "An R1 without a legal link uses the normal damage marks and patch
  * behaviour"): every R1 the Hart plays in its fight is the linked wall or the plain spill, and never both.
  * Held in a case of its own on the marks the Hart's body made: every mark of R1 is a ring of R1's radius and
@@ -199,7 +212,13 @@ export function brambleCutoff(place: number, rider: LandRider = 'fighter'): void
         if (missing > NONE) {
           const ring = first.ring;
           expect(ring, `the wall raised on tick ${first.tick}: the ring it was raised in`).not.toBeNull();
-          expect(wall.length, `the wall raised on tick ${first.tick}: a short wall of one disc has no line to read`).toBeGreaterThan(ONE);
+          if (wall.length === ONE) {
+            // One disc has no line to read: the farthest place one spacing from it, straight out from the ring's middle.
+            const out = Math.hypot(a.x - ring!.x, a.y - ring!.y);
+            expect(out + kit.spacingL, `the wall raised on tick ${first.tick}: ONE disc of R1's ${kit.count}, its middle ${out.toFixed(2)} L from the ring's, and no place a spacing from it is wholly beyond the ring's wall`).toBeGreaterThanOrEqual(ring!.r + kit.radiusL);
+            short.push(`ONE of ${kit.count} on tick ${first.tick}, no line to read`);
+            continue;
+          }
           // The place of the next ring past either end: wholly beyond the ring's wall on one of them.
           const beyond = (x: number, y: number): boolean => Math.hypot(x - ring!.x, y - ring!.y) >= ring!.r + kit.radiusL;
           const past = beyond(z.x + u.x * kit.spacingL, z.y + u.y * kit.spacingL) || beyond(a.x - u.x * kit.spacingL, a.y - u.y * kit.spacingL);

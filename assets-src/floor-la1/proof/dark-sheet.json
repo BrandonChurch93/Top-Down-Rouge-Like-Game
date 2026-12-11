@@ -1,0 +1,477 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_dark.py",
+ "tree": "b20a44d2541c2ace8e44b633fec0339bdb8e21c9",
+ "the_stills_tree": "b20a44d2541c2ace8e44b633fec0339bdb8e21c9",
+ "main": "main 57b00891",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_step": {
+  "blur_px": 1.2,
+  "times": 0.9,
+  "dark_side": "bounded",
+  "dark_reach_px": 1
+ },
+ "the_mild_commit": "6dbb22879e8d427502c59fef72f8b01129facd13",
+ "the_tile_in_use_sha256": "a5dc49a590ae6eeb55a339d0bcfbfed1504197bb093efab09eeece6ac2190f18",
+ "the_five_pieces_of_wear_in_use_sha256": {
+  "wear_a": "02be83fbd86e9b12962985d0a6a639344bc75486e0d0f42988b54fe11bf2f995",
+  "wear_b": "dc30bb0cfbc3a97ede84aea181108f1ec125c3f55569025b1f15de7af72270a8",
+  "wear_c": "f4720029a62e6f6058e1ba0a90544b9fcf767a350b7042537fa4bc34bfd9619f",
+  "wear_d": "041addf5214606f608784db8ab6bd042293defb287a1554e74fb05db51b4dc2a",
+  "wear_e": "44eb9a16750c3bfe32d20606df72c63c47d36cf2f20b2b8a857df79dbd79427c"
+ },
+ "the_six_files": {
+  "base.png": {
+   "px": [
+    1094,
+    1094
+   ],
+   "sha256_mild": "f4cc17210bb56852687cec75edfd58fcebdf2a417551f2465b37321692faf595",
+   "sha256_in_use": "a5dc49a590ae6eeb55a339d0bcfbfed1504197bb093efab09eeece6ac2190f18",
+   "bytes_mild": 2377843,
+   "bytes_in_use": 2315700,
+   "px_seen": 1196836,
+   "px_seen_lighter_with_the_bound": 194456,
+   "px_seen_darker_with_the_bound": 0,
+   "darkest_lightness_of_a_seen_px": {
+    "mild": 4.68,
+    "bound": 31.62
+   }
+  },
+  "wear_a.png": {
+   "px": [
+    985,
+    335
+   ],
+   "sha256_mild": "d5cb16560892010ee596f160398ea76af109bdf4fe9f46e5ebbffadaefd9de9f",
+   "sha256_in_use": "02be83fbd86e9b12962985d0a6a639344bc75486e0d0f42988b54fe11bf2f995",
+   "bytes_mild": 853332,
+   "bytes_in_use": 821298,
+   "px_seen": 184622,
+   "px_seen_lighter_with_the_bound": 32929,
+   "px_seen_darker_with_the_bound": 0,
+   "darkest_lightness_of_a_seen_px": {
+    "mild": 5.1,
+    "bound": 54.11
+   }
+  },
+  "wear_b.png": {
+   "px": [
+    690,
+    296
+   ],
+   "sha256_mild": "119c97f738dca920297ff8d93065e0d2e38f0fd395d66abe5a821f6b25db0233",
+   "sha256_in_use": "dc30bb0cfbc3a97ede84aea181108f1ec125c3f55569025b1f15de7af72270a8",
+   "bytes_mild": 524090,
+   "bytes_in_use": 503659,
+   "px_seen": 111215,
+   "px_seen_lighter_with_the_bound": 19653,
+   "px_seen_darker_with_the_bound": 0,
+   "darkest_lightness_of_a_seen_px": {
+    "mild": 20.91,
+    "bound": 56.42
+   }
+  },
+  "wear_c.png": {
+   "px": [
+    591,
+    414
+   ],
+   "sha256_mild": "e6b702313708dded30cde0aa399ed4dede25652a691a700ad28262ec8312c657",
+   "sha256_in_use": "f4720029a62e6f6058e1ba0a90544b9fcf767a350b7042537fa4bc34bfd9619f",
+   "bytes_mild": 630283,
+   "bytes_in_use": 605897,
+   "px_seen": 130400,
+   "px_seen_lighter_with_the_bound": 23086,
+   "px_seen_darker_with_the_bound": 0,
+   "darkest_lightness_of_a_seen_px": {
+    "mild": 22.71,
+    "bound": 66.33
+   }
+  },
+  "wear_d.png": {
+   "px": [
+    394,
+    296
+   ],
+   "sha256_mild": "a85652b449ebf69eb459ebe5072847292f27a3e3c65974d70730fbc7340f7c81",
+   "sha256_in_use": "041addf5214606f608784db8ab6bd042293defb287a1554e74fb05db51b4dc2a",
+   "bytes_mild": 304318,
+   "bytes_in_use": 293500,
+   "px_seen": 74371,
+   "px_seen_lighter_with_the_bound": 13197,
+   "px_seen_darker_with_the_bound": 0,
+   "darkest_lightness_of_a_seen_px": {
+    "mild": 45.76,
+    "bound": 81.91
+   }
+  },
+  "wear_e.png": {
+   "px": [
+    256,
+    197
+   ],
+   "sha256_mild": "0442a7b3a5d7da0f0062061b2e19eaccd0b82dfaf4f74eabaf50a53973ab32ea",
+   "sha256_in_use": "44eb9a16750c3bfe32d20606df72c63c47d36cf2f20b2b8a857df79dbd79427c",
+   "bytes_mild": 131711,
+   "bytes_in_use": 127086,
+   "px_seen": 32269,
+   "px_seen_lighter_with_the_bound": 5836,
+   "px_seen_darker_with_the_bound": 0,
+   "darkest_lightness_of_a_seen_px": {
+    "mild": 31.04,
+    "bound": 77.19
+   }
+  }
+ },
+ "what_make_py_read_of_them": {
+  "base": {
+   "fine_step": {
+    "before": 6.062,
+    "after": 8.501
+   },
+   "mean_rgb": {
+    "before": [
+     130.44,
+     124.51,
+     40.67
+    ],
+    "after": [
+     131.22,
+     125.29,
+     41.45
+    ]
+   },
+   "px_darker_than_the_plain_round_them": 0
+  },
+  "wear_a": {
+   "fine_step": {
+    "before": 5.974,
+    "after": 8.356
+   },
+   "px_darker_than_the_plain_round_them": 0
+  },
+  "wear_b": {
+   "fine_step": {
+    "before": 5.996,
+    "after": 8.367
+   },
+   "px_darker_than_the_plain_round_them": 0
+  },
+  "wear_c": {
+   "fine_step": {
+    "before": 6.021,
+    "after": 8.417
+   },
+   "px_darker_than_the_plain_round_them": 0
+  },
+  "wear_d": {
+   "fine_step": {
+    "before": 5.911,
+    "after": 8.329
+   },
+   "px_darker_than_the_plain_round_them": 0
+  },
+  "wear_e": {
+   "fine_step": {
+    "before": 5.932,
+    "after": 8.363
+   },
+   "px_darker_than_the_plain_round_them": 0
+  }
+ },
+ "windows": {
+  "ipad": {
+   "tick": 59,
+   "clock_s": 0.98,
+   "the_view": {
+    "x": 0,
+    "y": -4.322903732061257,
+    "w": 15.588457268119896,
+    "h": 11.691342951089922
+   },
+   "px_a_L": 131.38,
+   "the_knight_on_the_still_px": [
+    1024.0,
+    836.7
+   ],
+   "px_of_the_window": 3145728,
+   "px_by_their_colour_on_the_mild_still": {
+    "worn_earth": 1018373,
+    "paving": 144879,
+    "grass": 1982476
+   },
+   "px_that_differ": 1030963,
+   "lightness": {
+    "in_the_grass": {
+     "the darkest hundredth, the darkest tenth, the middle, the palest tenth, of 255": {
+      "mild": [
+       68.74,
+       96.31,
+       119.29,
+       141.2
+      ],
+      "bound": [
+       72.6,
+       98.09,
+       119.78,
+       141.25
+      ]
+     }
+    },
+    "in_the_worn_earth": {
+     "the darkest hundredth, the darkest tenth, the middle, the palest tenth, of 255": {
+      "mild": [
+       91.12,
+       115.47,
+       136.55,
+       154.51
+      ],
+      "bound": [
+       94.27,
+       117.2,
+       137.18,
+       154.72
+      ]
+     }
+    }
+   },
+   "mean_step_between_neighbours": {
+    "in_the_grass": {
+     "mild": 7.42,
+     "bound": 6.68
+    },
+    "in_the_worn_earth": {
+     "mild": 6.87,
+     "bound": 6.37
+    }
+   },
+   "the_still_with_no_picture_laid_sha256_in_both_runs": "eebbcd849c16d18237dc6d63a0ea3d41a07ef53d93c8e690048eb294be090053",
+   "the_box_of_the_wear_and_the_paving": {
+    "box": [
+     0,
+     182,
+     286,
+     372
+    ],
+    "shares_paving_earth_grass": [
+     0.171,
+     0.161,
+     0.668
+    ]
+   },
+   "the_box_of_the_grass_at_300_percent": {
+    "box": [
+     120,
+     820,
+     360,
+     970
+    ],
+    "mean_lift_of_a_px_of_255": 0.735
+   },
+   "the_box_of_the_worn_earth_at_300_percent": {
+    "box": [
+     60,
+     1380,
+     300,
+     1530
+    ],
+    "share_of_worn_earth": 0.814
+   },
+   "stills": {
+    "mild": {
+     "file": "out/work/floors/dark-mild-stills/courtyard-ipad-at-data-through-the-door.png",
+     "sha256": "e10b7523fc6fa9f5b1be7970df7b87e4986a6bba2407459300a5257d79a9010c"
+    },
+    "bound": {
+     "file": "out/work/floors/dark-bound/courtyard-ipad-at-data-through-the-door.png",
+     "sha256": "c788fe75007e3540e765390aadab83b872a21c82607a3db3587e688c1844c8e1"
+    }
+   }
+  },
+  "phoneUpright": {
+   "tick": 59,
+   "clock_s": 0.98,
+   "the_view": {
+    "x": 0,
+    "y": -3.258931153670189,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "px_a_L": 128.59,
+   "the_knight_on_the_still_px": [
+    589.5,
+    1208.4
+   ],
+   "px_of_the_window": 3013524,
+   "px_by_their_colour_on_the_mild_still": {
+    "worn_earth": 989018,
+    "paving": 131393,
+    "grass": 1893113
+   },
+   "px_that_differ": 1153747,
+   "lightness": {
+    "in_the_grass": {
+     "the darkest hundredth, the darkest tenth, the middle, the palest tenth, of 255": {
+      "mild": [
+       70.67,
+       96.88,
+       119.58,
+       141.05
+      ],
+      "bound": [
+       74.31,
+       98.59,
+       120.07,
+       141.12
+      ]
+     }
+    },
+    "in_the_worn_earth": {
+     "the darkest hundredth, the darkest tenth, the middle, the palest tenth, of 255": {
+      "mild": [
+       92.56,
+       116.06,
+       136.75,
+       154.44
+      ],
+      "bound": [
+       95.63,
+       117.84,
+       137.38,
+       154.66
+      ]
+     }
+    }
+   },
+   "mean_step_between_neighbours": {
+    "in_the_grass": {
+     "mild": 6.96,
+     "bound": 6.32
+    },
+    "in_the_worn_earth": {
+     "mild": 6.63,
+     "bound": 6.16
+    }
+   },
+   "the_still_with_no_picture_laid_sha256_in_both_runs": "0e0e140e4cf601dd38570dad54b4f84c5c71f735dd509d309ca49cc88a7b3fc1",
+   "the_box_of_the_wear_and_the_paving": {
+    "box": [
+     416,
+     52,
+     702,
+     242
+    ],
+    "shares_paving_earth_grass": [
+     0.176,
+     0.644,
+     0.181
+    ]
+   },
+   "the_box_of_the_grass_at_300_percent": {
+    "box": [
+     460,
+     2040,
+     700,
+     2190
+    ],
+    "mean_lift_of_a_px_of_255": 0.749
+   },
+   "the_box_of_the_worn_earth_at_300_percent": {
+    "box": [
+     680,
+     20,
+     920,
+     170
+    ],
+    "share_of_worn_earth": 0.872
+   },
+   "stills": {
+    "mild": {
+     "file": "out/work/floors/dark-mild-stills/courtyard-phoneUpright-at-data-through-the-door.png",
+     "sha256": "edd9ec212a579ecf39522e9debad44a13e88acc3cf153db62ecbfe1a449c832b"
+    },
+    "bound": {
+     "file": "out/work/floors/dark-bound/courtyard-phoneUpright-at-data-through-the-door.png",
+     "sha256": "0b85d4dbf21e0e41e3d0a11cefccda98cc6754e7e7adf64e7ef4ed1695f580ff"
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The step of sharpening with its dark side bounded, beside the mild step as it was, LA1.3, the closer start at true size, page 1 of 2, the iPad, main 57b00891 - 1510x4106.jpg",
+   "bytes": 2045020,
+   "quality": 92,
+   "size": [
+    1510,
+    4106
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The step of sharpening with its dark side bounded, beside the mild step as it was, LA1.3, the closer start at true size, page 2 of 2, the upright phone, main 57b00891 - 1510x4106.jpg",
+   "bytes": 2040911,
+   "quality": 92,
+   "size": [
+    1510,
+    4106
+   ]
+  }
+ ],
+ "fault": "With the bound the gaps between the blades are shallower: in its shadows the grass reads a little flatter and softer than with the mild step, whose left panels read deeper. The ground is a touch lighter as a whole (what the bound lifts is not taken back elsewhere). At true size the two panels are hard to tell apart, so a reader may find no answer to the sheet's question by eye without the 300 percent rows. The worn earth is still softer than the paving that lies in it, and the knight still crisper than the ground under him, in both panels alike. One tick, no motion; two windows, not the computer nor the sideways phone. No body stands on the ground here: the case the bound is for (a dark body's ink against the grass) is the judge's and is not shown.",
+ "seen": "My own reading, not a ruling. AT TRUE SIZE the two read alike: the pale edges of the blades, the tufts, the pebbles and cracks of the worn earth are as crisp on the right as on the left; the wear and the paving lie in the grass as they did. AT 300 PERCENT the dark gaps between the blades are shallower on the right and the creases smoother; no new rim, fleck or halo; no hue turned. So: a little depth lost in the shadows, no fault gained that I can see.",
+ "the_panels_cuts": {
+  "ipad": {
+   "about_the_knight": [
+    664,
+    465,
+    1384,
+    1065
+   ],
+   "the_wear_and_the_paving": [
+    0,
+    87,
+    720,
+    467
+   ],
+   "the_grass_at_300_percent": [
+    120,
+    820,
+    360,
+    970
+   ],
+   "the_worn_earth_at_300_percent": [
+    60,
+    1380,
+    300,
+    1530
+   ]
+  },
+  "phoneUpright": {
+   "about_the_knight": [
+    230,
+    836,
+    950,
+    1436
+   ],
+   "the_wear_and_the_paving": [
+    199,
+    0,
+    919,
+    380
+   ],
+   "the_grass_at_300_percent": [
+    460,
+    2040,
+    700,
+    2190
+   ],
+   "the_worn_earth_at_300_percent": [
+    680,
+    20,
+    920,
+    170
+   ]
+  }
+ }
+}

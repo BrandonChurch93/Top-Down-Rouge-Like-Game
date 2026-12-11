@@ -1,0 +1,122 @@
+{
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "tree": "68530a350e91910d361addb49e0d71150c113cf7, 0 uncommitted file(s) of src/ or assets-src/",
+ "times": 3,
+ "every": 2,
+ "bodies": [
+  {
+   "name": "Fox Plunder-Rider",
+   "body": "enemy_la1_fox_plunder_rider",
+   "folder": "out/work/giants/spray-fox",
+   "fight": 0,
+   "replay": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
+   "pack": "out/work/giants/la6/pack",
+   "strip": "fall-built-wide-1x.png",
+   "sha256": "70581f71f54b648522419e0c82086f968301095e0732b06b4fa4d69184c37bf2",
+   "pxPerL": 64,
+   "cell": [
+    166,
+    196
+   ],
+   "hitstop": 8,
+   "stand": 15,
+   "fallTicks": 60,
+   "ticks": 68,
+   "sprayFrom": 53,
+   "trueSize": [
+    "tick 52: death-3",
+    "tick 53: death-4",
+    "tick 55: death-4",
+    "tick 57: death-4",
+    "tick 59: death-4",
+    "tick 61: death-4",
+    "tick 63: death-4",
+    "tick 65: death-4",
+    "tick 67: death-4"
+   ],
+   "enlarged": [
+    "tick 57: death-4",
+    "tick 61: death-4",
+    "tick 64: death-4"
+   ]
+  },
+  {
+   "name": "Giant Boar Raider",
+   "body": "enemy_la1_giant_boar_raider",
+   "folder": "out/work/giants/spray-giant",
+   "fight": 0,
+   "replay": "la1-1-none-seed-0",
+   "pack": "out/work/giants/la6/pack",
+   "strip": "fall-built-wide-1x.png",
+   "sha256": "d02da49794d43147c2efb028fd99cf8a27e97d6cb08b1f03d52a2e1513b0cb1a",
+   "pxPerL": 64.91815476190476,
+   "cell": [
+    195,
+    215
+   ],
+   "hitstop": 8,
+   "stand": 15,
+   "fallTicks": 60,
+   "ticks": 68,
+   "sprayFrom": 53,
+   "trueSize": [
+    "tick 52: death-3",
+    "tick 53: death-3",
+    "tick 55: death-3",
+    "tick 57: death-3",
+    "tick 59: death-3",
+    "tick 61: death-3",
+    "tick 63: death-3",
+    "tick 65: death-3",
+    "tick 67: death-3"
+   ],
+   "enlarged": [
+    "tick 57: death-3",
+    "tick 61: death-3",
+    "tick 64: death-3"
+   ]
+  },
+  {
+   "name": "Siege-Breaker Ogre",
+   "body": "enemy_la1_siege_breaker_ogre",
+   "folder": "out/work/giants/spray-boss",
+   "fight": 1,
+   "replay": "la1-1-none-seed-0",
+   "pack": "out/work/giants/la6/pack",
+   "strip": "fall-built-wide-1x.png",
+   "sha256": "832c65b8efdab95987ff1c4f0b30d62062ac49f024cc291a0ca054d654906a8b",
+   "pxPerL": 64.91815476190476,
+   "cell": [
+    172,
+    258
+   ],
+   "hitstop": 8,
+   "stand": 15,
+   "fallTicks": 60,
+   "ticks": 68,
+   "sprayFrom": 53,
+   "trueSize": [
+    "tick 52: death-3",
+    "tick 53: death-3",
+    "tick 55: death-3",
+    "tick 57: death-3",
+    "tick 59: death-3",
+    "tick 61: death-3",
+    "tick 63: death-3",
+    "tick 65: death-3",
+    "tick 67: death-3"
+   ],
+   "enlarged": [
+    "tick 57: death-3",
+    "tick 61: death-3",
+    "tick 64: death-3"
+   ]
+  }
+ ],
+ "sheet": {
+  "file": "assets-src/body-la1-giant-boar-raider/proof/Dusk Knight - Work In Progress - The spray at the end of a big body's death, tick by tick, on the dev page - 1895x3106.jpg",
+  "bytes": 668014,
+  "sha256": "55a9602aad6df95e9f36af21128223bb395caabceae5809009b2b73c71054f7c",
+  "coding": "JPEG, quality 92"
+ }
+}

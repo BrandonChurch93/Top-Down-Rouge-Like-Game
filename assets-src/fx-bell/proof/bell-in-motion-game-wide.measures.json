@@ -1,0 +1,200 @@
+{
+ "window": "wide",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "head": {
+  "commit": "666da232b04999acfc0a2d9b241faa3e9dcabd3e",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 3:56 PM MT",
+  "window": "wide",
+  "starter": "thunder_bell",
+  "subject": "bell"
+ },
+ "starter": "thunder_bell",
+ "control": "still.mjs --muteshapes thunder_bell",
+ "roomPx": 3,
+ "stepRoomPx": 1.5,
+ "pxPerL": 106.66666666666667,
+ "picks": {
+  "boltUntil": 0.6,
+  "boltGone": 0.95,
+  "flip": 0.2,
+  "from": 0.7,
+  "to": 1.1,
+  "fadeFrom": 0.4
+ },
+ "asLaidPx": {
+  "boltToEachSide": 46.67,
+  "boltUp": 217.26,
+  "boltDown": 0.0
+ },
+ "cutPx": [
+  262,
+  410
+ ],
+ "cells": [
+  {
+   "tick": 326,
+   "pxThatDiffer": 0,
+   "bell": "the rules list no strike"
+  },
+  {
+   "tick": 327,
+   "pxThatDiffer": 20875,
+   "shareTheSceneSays": 0.0,
+   "boltsStrengthAsLaid": 1,
+   "laidMirrored": false,
+   "strikesPx": [
+    [
+     1198.79,
+     323.56
+    ],
+    [
+     1211.99,
+     380.57
+    ]
+   ],
+   "topRowOfTheBoltPx": 106,
+   "topAsLaidPx": 106.3,
+   "topOffsetPx": -0.3,
+   "leftOffsetPx": 1.88,
+   "rightOffsetPx": -7.66,
+   "lowestRowPx": 417,
+   "lowestAsLaidPx": 436.4,
+   "lowestOffsetPx": -19.4,
+   "strikesRoundAsLaidPx": 55.83,
+   "weightOfTheBoltOverTheStrikes": 8448.9,
+   "weightAsAShareOfTheHeaviest": 1.0
+  },
+  {
+   "tick": 328,
+   "pxThatDiffer": 21998,
+   "shareTheSceneSays": 0.2,
+   "boltsStrengthAsLaid": 1,
+   "laidMirrored": true,
+   "strikesPx": [
+    [
+     1204.41,
+     327.93
+    ],
+    [
+     1217.61,
+     384.94
+    ]
+   ],
+   "topRowOfTheBoltPx": 111,
+   "topAsLaidPx": 110.67,
+   "topOffsetPx": 0.33,
+   "leftOffsetPx": 0.26,
+   "rightOffsetPx": -5.28,
+   "lowestRowPx": 426,
+   "lowestAsLaidPx": 447.15,
+   "lowestOffsetPx": -21.15,
+   "strikesRoundAsLaidPx": 62.21,
+   "weightOfTheBoltOverTheStrikes": 8053.9,
+   "topMovedOverTheGroundPx": 0.63,
+   "weightAsAShareOfTheHeaviest": 0.953
+  },
+  {
+   "tick": 329,
+   "pxThatDiffer": 23431,
+   "shareTheSceneSays": 0.4,
+   "boltsStrengthAsLaid": 1,
+   "laidMirrored": true,
+   "strikesPx": [
+    [
+     1209.97,
+     332.37
+    ],
+    [
+     1223.18,
+     389.38
+    ]
+   ],
+   "topRowOfTheBoltPx": 115,
+   "topAsLaidPx": 115.11,
+   "topOffsetPx": -0.11,
+   "leftOffsetPx": -0.31,
+   "rightOffsetPx": -7.85,
+   "lowestRowPx": 434,
+   "lowestAsLaidPx": 457.97,
+   "lowestOffsetPx": -23.97,
+   "strikesRoundAsLaidPx": 68.59,
+   "weightOfTheBoltOverTheStrikes": 7495.6,
+   "topMovedOverTheGroundPx": -0.44,
+   "weightAsAShareOfTheHeaviest": 0.887
+  },
+  {
+   "tick": 330,
+   "pxThatDiffer": 26204,
+   "shareTheSceneSays": 0.6,
+   "boltsStrengthAsLaid": 1,
+   "laidMirrored": true,
+   "strikesPx": [
+    [
+     1215.49,
+     336.87
+    ],
+    [
+     1228.7,
+     393.88
+    ]
+   ],
+   "topRowOfTheBoltPx": 120,
+   "topAsLaidPx": 119.61,
+   "topOffsetPx": 0.39,
+   "leftOffsetPx": 0.18,
+   "rightOffsetPx": -6.36,
+   "lowestRowPx": 443,
+   "lowestAsLaidPx": 468.85,
+   "lowestOffsetPx": -25.85,
+   "strikesRoundAsLaidPx": 74.97,
+   "weightOfTheBoltOverTheStrikes": 7032.9,
+   "topMovedOverTheGroundPx": 0.5,
+   "weightAsAShareOfTheHeaviest": 0.832
+  },
+  {
+   "tick": 331,
+   "pxThatDiffer": 27660,
+   "shareTheSceneSays": 0.8,
+   "boltsStrengthAsLaid": 0.4286,
+   "laidMirrored": true,
+   "strikesPx": [
+    [
+     1220.95,
+     341.44
+    ],
+    [
+     1234.16,
+     398.45
+    ]
+   ],
+   "topRowOfTheBoltPx": 124,
+   "topAsLaidPx": 124.18,
+   "topOffsetPx": -0.18,
+   "leftOffsetPx": -0.29,
+   "rightOffsetPx": -6.83,
+   "lowestRowPx": 451,
+   "lowestAsLaidPx": 479.8,
+   "lowestOffsetPx": -28.8,
+   "strikesRoundAsLaidPx": 81.35,
+   "weightOfTheBoltOverTheStrikes": 3945.4,
+   "topMovedOverTheGroundPx": -0.57,
+   "weightAsAShareOfTheHeaviest": 0.467
+  },
+  {
+   "tick": 332,
+   "pxThatDiffer": 0,
+   "bell": "the last tick of the strike's life: the scene says 1 and nothing is laid"
+  },
+  {
+   "tick": 333,
+   "pxThatDiffer": 0,
+   "bell": "kept by the scene after the rules let it go: nothing is laid"
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Thunder Bell in motion, in the game, one peal tick by tick, level 1 from tick 326, the computer, 666da232 - main 57b00891 - 4280x1161.png",
+  "bytes": 2431064
+ },
+ "faults": "(1) COVERS WHAT MUST BE READ: for its five ticks the bolt and the strike's round stand over the two foes they strike; the foes are white shapes under them and their fall is read only after the bolt is gone (ticks 332 and 333). (2) ONE THING READS AS ANOTHER: two bolts on two foes that stand close read as ONE tall bolt with two feet. (3) FLICKER OR POP: the bolt is one picture; it is laid mirrored from the peal's second tick, then stands three ticks the same, and goes from 0.43 of its strength to nothing in one tick; whether the one flip reads as a flicker at speed is NOT SEEN. (4) PARTS PASS THROUGH EACH OTHER: the blood's spray and the hit's figure lie over the bolt (the scene's order). (5) FLAT: the bolt throws no light on the grass beyond the strike's round. (6) DOES NOT MATCH THE APPROVED PICTURE: not set beside FX5-1 on this leaf. (7) MOTION at speed: NOT SEEN (no film)."
+}
