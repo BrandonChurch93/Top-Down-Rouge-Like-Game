@@ -2,10 +2,13 @@
 // tests/scenes/level/dev-stills.test.ts). No number of the game stands here: these are the tools' framing.
 
 /**
- * A line's name (git's branch name) as a word of a still's file name.
+ * A line's name (git's branch name) as a word of a still's file name: each slash becomes a dash, so that the
+ * name makes no folder (every line of origin is named agent/...; the knight's painter's find of Dec 11, 2026:
+ * the write of the still fell with ENOENT). The facts beside a still keep the name as git gives it.
+ * To undo: give the name back whole, and make the folder before the write.
  */
 export function lineWord(name) {
-  return String(name);
+  return String(name).replace(/[\\/]/g, '-');
 }
 
 /** The Fox's dust trail still (fox-trail-still.mjs): the seed of its ride, the fewest places of the trail, the room the Runner and the trail keep to the window's edge (in his radii), the most steps of a ride. */

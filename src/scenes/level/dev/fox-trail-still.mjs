@@ -110,7 +110,7 @@ try {
       const bytes = pngBytes(url);
       const file = `${OUT}/Dusk Knight - the Fox's dust trail before his Head Off - ${got.level} tick ${got.tick} ${name}${percent === 100 ? '' : ` cut at ${percent} percent`} - main ${main} ${line} ${head} - ${w}x${h}.${STILL_KIND}`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, seed, percent, cutBox: percent === 100 ? null : shot.box, proof: shot.listed, hudTopShare: share, ...got, drawing, browser: version, main, branch, head });
+      facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, seed, wholeTrail: got.whole, percent, cutBox: percent === 100 ? null : shot.box, proof: shot.listed, hudTopShare: share, ...got, drawing, browser: version, main, branch, head });
       console.log(`fox trail still: ${file}  ${w}x${h} at ${percent} percent, ${bytes.length} B; ${got.level} tick ${got.tick} (${got.steps} steps), stage ${got.stage}, ${got.places} places, ${shot.listed.differ} pixels differ with the trail held aside, in ${shot.listed.x0}, ${shot.listed.y0} to ${shot.listed.x1}, ${shot.listed.y1}; Runner at ${Math.round(got.runnerX)}, ${Math.round(got.runnerY)}, far end ${Math.round(got.farX)}, ${Math.round(got.farY)}, knight ${Math.round(got.knightX)}, ${Math.round(got.knightY)}; zoom ${got.zoom}`);
     }
   }
