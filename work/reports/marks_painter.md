@@ -42,6 +42,30 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 239, 4:35 AM MT, Dec 11: MY MARKS' TESTS ON THE SCENE'S HEAD LAID WITH MINE: NOTHING BREAKS. mp197 READ. THE SWEEP GOES ON IN shapes.ts.
+
+Clock reads: 4:17:47 AM (the check started), 4:25:44 AM, 4:27:11 AM, 4:35:12 AM (the check ended), 4:35 AM MT (this block).
+
+No src and no test is changed in this commit: this record alone. No chain run for it.
+
+MAILS READ: mp197 (the still and my NO taken, nothing more owed for T51; NO row for the see-through bars; head 6398e62c listed for the sixth; pick 194 mine; no answer owed).
+
+THE CHECK (my own, on the scene builder's word "say if a figure of yours breaks on it")
+- WHAT: a plain copy (shadow s6 of my sweep, no git merge made, nothing pushed): the scene's head 96a69227's src with my 12 src files over it; my tests with his 68 test files. The two heads share no file (102 of his over main, 47 of mine).
+- MEASURED: tsc: 4 errors, all in my own old scratch files of s6, none outside (`out/work/marks/a39/merge-tsc.log`).
+- MEASURED: 43 test files, 1,337 rows, all passed, exit 0 (`a39/merge-list.log`; the list `a39/merge-list.txt`: my 39 marks files that read scenes/level, and his wall-shadow, world-line-walls, wall-cut-family, paint-cut, edge-fade).
+- NOT MEASURED: the times (run beside the sweep); the other 248 files of THE LIST on the copy; a build of the copy. A true merge by git is the landing builder's, not made here.
+- READ in the copy: the scene's wall shadow (`src/scenes/level/wall-clip.ts`, SHADOW_MOST 32): the same figures I wrote at 2:23 AM.
+- Said to the scene builder in one low line, 4:35 AM.
+
+THE SWEEP (O2699, tests alone), shapes.ts, the fast pass: 1,419 of 1,568 wrong changes tried: 979 fail a test, 439 pass, 1 over time (`out/work/marks/a20/results/shapes.ts.jsonl`). STATED, not yet measured: about half of those that pass lie in the three print functions, whose one test is the heavy `sweep-beam-print.test.ts`, left out of the fast pass; the heavy pass comes after. Then edge-ends.ts, hole.ts, edge-fade.ts, paint.ts.
+
+MY FAULT: the parts dumps of MARKS 238 took about 490 MB of disk as plain text. Gzipped by me at 4:17 AM; free 6,293 MB then, 6,268 MB now. Henceforth a dump is written gzipped.
+
+LOOKED AT: the two logs' last lines and counts. NOT: each of the 1,337 rows' names.
+
+OWED, unchanged: O2699 (the sweep), O2707 and the fade over the whole strength (cured, open until on main), the five unreached places of edge-fade.ts (for later), the slow passes of status.ts and sweep.ts, the join-t65 tree's removal after the landing builder's word.
+
 ## MARKS 238, 4:15 AM MT, Dec 11: A COUNT OF MARKS 237 MENDED (MY FAULT). edge-fade.ts's SIX HAND-MADE WRONG CHANGES ARE JUDGED: FIVE STAND IN PLACES NO TEST'S MARK REACHES, ONE LAYS THE SAME PARTS.
 
 Clock reads: 4:08:03 AM (the sweep started again), 4:10:44 AM, 4:14:47 AM, 4:15 AM MT (this block).
