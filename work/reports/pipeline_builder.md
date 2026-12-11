@@ -2,6 +2,31 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 12:35 AM MT: a caught Runner's war chest opened first in a first run is asked by exact rules D2, not by the ride's luck; three reads of rows (O1254, O3002) beside it. The data set does not move.
+
+**Why.** STATED (the enemies' builder's mail of 12:00 AM MT, Dec 11; the lead's pb59 of 12:06 AM MT): tests/data/caught-runner-in-play.test.ts is red at l.237 on the enemies' builder's b00cf5153156383c28cbb89c5343ff1ed3133a25; "a read first: say whether it asks a ride's luck as a rule, or a line of the plan that the enemies builders b00cf515 truly breaks; turn it only in the first case, tests alone, on your own line."
+
+**The read.** The first case. l.237 asked that some chest was opened before the war chest. No line of the plan promises that (game-plan/GAME-PLAN-exact-rules.md l.49, D2: "This does not promise a chest at a time"). On b00cf515 the war chest of the land after (land 2, level 3, seed 1) is the first chest opened of the ride; no clause of the plan is broken there.
+
+**What.** Tests only, one file, 23 lines in and 8 out: tests/data/caught-runner-in-play.test.ts. The ride keeps its start's `firstRun` (the contract's RunStart.firstRun). Where the war chest is the first chest opened of a first run, its count is asked to be `first_chest_rank_count` (D2, l.49) and its gold is the one stored at the drop (asked before the branch, as it was); any other war chest is asked as before: a count the plan gives a caught one there, and the gold of that count with `war_chest_gold`. The line that asked for a chest before it is gone. Head 36ea49e39f159a9e390941aeb4eed6225a722dd8 on `agent/pipeline_builder-caught-runner`, one commit over 2ee91abeed9b593d43e30b34c4d7c7f495d04fd1; this record is one commit over it.
+
+**MEASURED, the file alone, niced.**
+- Before: 15 of 15 on 2ee91abeed; 14 of 15 on b00cf515 (a worktree of it, made and removed), red l.237, "expected 0 to be greater than 0", the third lot of three.
+- After: 15 of 15 on 2ee91abeed (seed 1 on all three levels; the war chest stores 450, 550, 450 and holds 3, 5, 3); 15 of 15 over b00cf515 (the same three; on land 2, level 3 the branch of D2 is the one asked).
+- `npx tsc --noEmit -p tsconfig.json`: no line names the file.
+
+**RULED by the lead (pb60, 12:27 AM MT, STATED).** No clash of D1 (l.47) and D2 (l.49): `first_chest_rank_count` is 3, a war chest holds 3 or 5, D2 gives the first chest opened in the first run 3 whatever its source, and the war chest's gold stays. "The code and your test hold it right" (src/sim/chests/index.ts l.244 to l.247).
+
+**Two reads of rows, no file changed (the lead's pb57 and pb58).**
+- O1254, MEASURED on main caf5e0f39584da7758476ae93e2bed3e05424660: the packer's part met (pipeline/art/pack.mjs l.38) and the kit's part met by the read (pipeline/art/ui_kit.mjs l.1097 to l.1098; assets-src/ui-kit/narrow/make.py l.46, l.64); the host check's part is not on main (tools/hostcheck.mjs l.168, l.209 on 57fc3fceae8d5b4139e6a1bd63a9916bb87471f6). Run alone on 2ee91abeed: tests/data/shipped-picture-side.test.ts 2 of 2; tests/world/sheets/lay.test.ts 91 of 91; tests/world/kit/ui_kit.side.test.ts 4 of 11 on this narrowed clone, the 7 red all of paths under assets-src/ui-kit/ that the clone does not hold: no measure of main.
+- O3002 (the keeper's, by floor reader 6's find), MEASURED on main caf5e0f3's tree and on a dist whose 55 files of dist/assets/common and dist/assets/la1 are byte for byte main's: of six lines of pipeline/art/PACK.md five are old (l.434 in its bytes of a whole land, l.455, l.456, l.457, l.459) and one stands UNKNOWN (l.528, the load time on a phone, as l.434's other half does). MY MISCOUNT, mended here: my mails of 12:04 AM MT said "4 old, 2 stand"; the six lines listed in them were five old and one standing. Shared pack 6,627,172 B (pack.json 143,604; 19 sheets 6,483,568); `node src/world/sheets/dev/bytes.mjs` 568,619; la1 at LA1.1's start 17,755,152 B (pack.json 993,792; 10 of 34 sheets 16,761,360), la1 whole 41,677,930 B; the land is asked as the Title stands (src/app/game.ts l.605). The figures are passed to the sheets' builder, whose file it is; not edited by me.
+
+**Data set and stored rides.** The data set does not move (no file of src/data, config or pipeline is touched). Stored rides: not moved; no file of src is touched.
+
+**What a player sees.** Nothing from this head.
+
+**NOT DONE.** No whole test list, no whole build. The other in-play files of tests/data were not run over b00cf515 by me (STATED by the enemies' builder: two more are red there, which 66fcd1ee9e of this line turns; not measured over his head). The record of the 11:10 PM section below stands as written and is not continued here.
+
 ## Dec 10, 2026, 11:10 PM MT: the sweep of my own rules for untested places (the lead's pb51), test files alone, and WHERE EACH LOT STANDS (the lead's pb56). The data set does not move.
 
 **Why.** STATED (the lead, pb51): a sweep for untested places in my own rules, one line changed at a time in a scratch copy, the one file that should catch it ridden, each gap held by a test; a place that stands on a fault of the game is named and not cured. STATED (the lead, pb56, 11:05 PM): turns of this seat ended on the platform's filter tonight (the last two at 10:53 PM and 10:59 PM); where each lot stands goes into this record and is pushed before the next file is opened, so that another seat can take the open lots.
