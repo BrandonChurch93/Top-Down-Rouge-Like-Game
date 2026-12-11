@@ -1,5 +1,48 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## LOT EJ READ (fifteen rows of my unit against main 567ee9a4); A FIND: O2896 and O3018 lay in no round; the one head for the seventh is now b8e346a5. Dec 11, 2026, 12:58 PM to 1:46 PM MT
+
+### The sixth's new head 2adb5d4b, for the landing builder (12:58 PM to 1:15 PM)
+
+His order: build and the programs page check, alone, on 2adb5d4b3649f9d7b53bd8d0d1ee1717f57eb8be (tree af526bef; 79d1ef0f plus the contract builder's a4e11391 and the scene builder's 18f1273d, five paths). Laid on K1's road (5 lacking blobs in one fetch). MEASURED alone: `npm run build` exit 0 (92 s); `node tests/ui/programs-page-check.mjs` exit 0, 942 s, 10 PASS, 0 FAIL, last line "programs: PASS". Mailed 1:15 PM. NOT RUN on it by me: the lot.
+
+### LOT EJ (the keeper, 1:28 PM): read by the API, no fetch, no checkout
+
+Means: `gh api repos/BrandonChurch93/Top-Down-Rouge-Like-Game/compare/BASE...HEAD` (status, ahead_by, behind_by) and single files by the contents path. Every line MEASURED unless said.
+
+| Row | Where it lies | Left |
+|---|---|---|
+| O2884 d3e448e8 | under main ("behind", ahead 0); main's tools/lib/gate-host.mjs l.334, l.350 | nothing of mine; yes to close |
+| O2895 | not on main (main's package.json: 0 lines "page-opens"); in the seventh's head, commit 7b33fdee | the seventh's landing |
+| O2897 | main's tests/ui/O573-held.test.ts is 3a14de4d; the head's a0f6752a, commit e8a5e6a9 | the seventh's landing |
+| O3028 | a measure, no head (sections below of 1:49 AM and 8:00 AM): STATED, a builder's probe | the phone not run again; no cure ordered |
+| O3119 d3c551bd, O3126 3ad0257e, O3074 dfa39320, O2898 2f2c6e7c, O2899 b6649e9e | each under e797da2c ("behind", ahead 0); none under main; none under the sixth's head | the seventh's landing (rows O2898 and O2899 said "sixth") |
+| O3009 386a5638 | ahead 9 of main, behind 0 | the seventh's landing with the write (pr91) |
+| O3107 90dfa651 | under the sixth's head 2adb5d4b | the sixth's landing |
+| O2896 26a19ac1 | "diverged", ahead 1, against main, the sixth's head AND e797da2c | THE FIND: in no round |
+| O3018 645c0eb7 | "diverged", ahead 4, against all three | THE FIND: in no round |
+| O1934 | open; no test of main rides a real folder (readers, STATED) | the lead: start the ride or rule it closed on the test |
+| O2789 1b49b243 | under main; two tests of main hold it (readers' runs, STATED) | a real-browser ride after the cure, run by no seat: the lead's word |
+
+Mailed: the keeper 1:32 PM (a row a line, his form); the lead 1:33 PM (three lines asked, each with my pick).
+
+### Built on my pick: O2896 and O3018 laid over e797da2c
+
+PICK (put to the lead 1:33 PM, built on unless he says no; the rows' "listed for the sixth", work/OWED.md rev 301 rows O2896 and O3018): both ride the seventh in my one head.
+
+`agent/tools-seventh` **b8e346a547a526e0e68b6aaf2c32de03800adc11**, over e797da2c: 6ef61046 (merge of 26a19ac1; tools/pre-push.mjs auto-merged) and b8e346a5 (merge of 645c0eb7; tools/browser.mjs auto-merged), no knot. Against e797da2c seven files move, all of tools/ and tests/tools/: tests/tools/build-same.test.ts, host-sends.test.ts, pre-push.test.ts, tools/browser.mjs, tools/host-sends.mjs, tools/lib/host-sends.mjs, tools/pre-push.mjs. Against main: 29 commits, 25 files, none of src. Trailer on every commit (the check's middle field never empty); author and committer Brandon Church with the noreply address.
+
+MEASURED on b8e346a5, alone on the seat, 1:34:30 PM to 1:44:28 PM:
+- `npx tsc --noEmit -p .` exit 0
+- `npx vitest run tests/tools <the 13 tests/capture files of O3119> tests/ui/O573-held.test.ts` exit 0: 65 files passed of 65; 1,225 passed, 7 expected fail, 8 skipped, of 1,240; 438.07 s
+- `node tools/skips.mjs --check` exit 0, PASS, 168 rows
+- `npm run build` exit 0; 0 paths not relative; 0 outside addresses that could be loaded
+- `npm run page-opens -- 567ee9a466656a93f6da0c69238ac5473a6f54e5` exit 0, last line "page-opens: PASS: this head moves no read of the page: nothing built, no page opened (--always builds and opens it all the same)"
+
+Pushed under GIT_NO_LAZY_FETCH=1 after fetching both other sides by full sha (K1's rule of 1:41 PM): exit 0; ls-remote reads b8e346a5. Free after: 5,833 MB; no tmp_pack.
+
+NOT RUN: the whole `npm test`, the gate, marks, pack makers, the whole page check, the played check, a live ride of the proof on this head, the clash with the capture builder's 052dd80e against his own head (measured against my copy of his patch on e797da2c only; the two merges touch no file of his patch's knot, tools/playproof.mjs: STATED from the seven names above).
+
 ## LOT 5 of 5 OF THE SIXTH'S WHOLE LIST on 79d1ef0f: exit 1, two red files; the programs page check PASS. Dec 11, 2026, 11:01 AM to 11:59 AM MT
 
 THE ORDER. The landing builder (11:01 AM): "GO. THE HEAD OF THE SIXTH: 79d1ef0f9a5d5a551e00204bd454525f25061975 (tree e7a5bf3e433cdf5dc6457183ab3870eb107ebb05), on the line trial/t66 … FIRST, alone: npm run build, then node tests/ui/programs-page-check.mjs … THEN the lot … Mend nothing."
