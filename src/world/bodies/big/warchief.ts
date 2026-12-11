@@ -103,6 +103,8 @@ export const STRONGER: Readonly<Record<string, string>> = { entry: 'dreadentry' 
  * holds the Roar's last. To undo: another clip here.
  */
 export const PLAIN: Readonly<Record<string, string>> = { 'muster-tell': 'roar-tell', 'muster-strike': 'roar-strike' };
+/** The clips whose keys hold the standard in his hands: the Muster Line's two and the Roar's two they fall back to (./carried.ts, FIST, names the fist key by key). */
+const IN_HANDS: readonly string[] = [...Object.keys(PLAIN), ...Object.values(PLAIN)];
 
 /** A key of the part that the stronger form alone shows (`dreadentry-2`, `muster-tell-1`): no key of the plain form. */
 export function strongerKey(key: string): boolean {
@@ -225,7 +227,21 @@ export function warchiefBody(part: PartName = WARCHIEF_PART): BigBody {
     const t = Math.max(now - at.deadAt, 0);
     // the hitstop: the picture of the tick it died (./big.ts, bigPoseAt), by the word its living item last said
     // where the dead item says one (./big.ts, blowMoment)
-    if (t < times.deathHitstop) return { ...living(blowMoment(at), at.deadAt), clip: 'hitstop', t };
+    // THE DEAD HOLD NOTHING (./carried.ts, layCarried; ./standard.ts, standardInHand: a dead boss's standard is
+    // the part's painter's from the tick he died, standing where the rules held it). So a word of `diedIn` that
+    // reads to a key of a card that holds the standard, the Roar's or the Muster Line's tell and strike
+    // (IN_HANDS), is not read: he would stand through the freeze with his fist raised and empty, the standard
+    // on the ground beside him. He shows the death of before, the picture of a dead item that says no word.
+    // FOUND on the landing builder's cuts of Dec 10, 2026, 6:13 PM MT, the first trees with the scene's
+    // `diedIn` and this code together: tests/world/bodies/big/carried-death-scene.test.ts l.150, 6 of 6,
+    // "tick 0 of his death: roar-tell-1: expected true to be false". NOT BUILT, the better picture: the
+    // standard in his fist through the freeze as at the blow (the part's painter is laid before him and reads
+    // the part's own item, which says no word of his). To undo: `blow` alone.
+    if (t < times.deathHitstop) {
+      const blow = living(blowMoment(at), at.deadAt);
+      const pose = IN_HANDS.includes(keyOf(blow.frame)[0]) ? living({ ...at, deadAt: undefined }, at.deadAt) : blow;
+      return { ...pose, clip: 'hitstop', t };
+    }
     return bigPoseAt(clips, at, now);
   };
   // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.138): "a short dark-red spray, the banner settling last"
