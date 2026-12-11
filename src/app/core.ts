@@ -1582,7 +1582,8 @@ export function createCore(options: CoreOptions): Core {
           // Where one choice stands open and the others closed, a press on a closed one opens it and the ride
           // is sent nothing; a press on the open one takes it (the lead's ruling of Dec 10, 2026, 8:06 PM MT,
           // row O2926; `chestOpen`, src/ui/run-moments.ts). Where every choice is laid whole, a press takes.
-          if (chestOneOpenNow(state) && at !== (ui.chestOpen ?? 0)) { ui.chestOpen = at; return 'screen'; }
+          // A closed choice is opened by a finger's tap alone (`chestTap`); acted bare, a card is taken as it was.
+          if (chestTap && chestOneOpenNow(state) && at !== (ui.chestOpen ?? 0)) { ui.chestOpen = at; return 'screen'; }
           return send({ type: 'prompt', prompt: 'chestChoice', choice });
         }
         if (control === 'run.chest.not_now') return send({ type: 'prompt', prompt: 'chestChoice', choice: null });
@@ -2092,6 +2093,18 @@ export function createCore(options: CoreOptions): Core {
     if (choice !== null && Number(choice[1]) !== (ui.chestOpen ?? 0)) ui.chestOpen = Number(choice[1]);
   }
   /**
+   * THE VERY NEXT ACT IS A FINGER'S, LANDED ON A CARD OF THE CHEST'S CHOICE WHERE ONE CHOICE STANDS OPEN (row
+   * O2926; one pattern with the Level up, the core math builder's `tapped`: "a closed choice is opened by a
+   * finger's tap alone ...; acted bare, a card is taken as it was"). Set where the page tells the core of a
+   * finger that lands on a control (`handRest`, which the page asks of every finger and of no mouse: src/app/
+   * game.ts, the pointer's landing; the chest holds no finger back, so the answer there stays false), read by
+   * the chest's 'choice' branch of `actInRun`, and spent by the act that follows, whatever that act is (`act`).
+   * On the page nothing else reaches a closed choice: keys, a controller and the mouse tell their focus first,
+   * and the focus opens (`handFocus`). A rider, a test and the play proof act bare, and take the choice as they
+   * always did. A `let` of this closure: no state, in no model handed out, in no save.
+   */
+  let chestTap = false;
+  /**
    * Whether the chest stands at its choice on a screen that lays one choice open and the others closed, in
    * the window's family at the Text size as they stand now (src/app/chest-open.ts reads the carried file).
    */
@@ -2136,6 +2149,8 @@ export function createCore(options: CoreOptions): Core {
   function handRest(control: { id: string; name: string }): boolean {
     // A finger that lands anew ends the rest of the one before it.
     if (resting !== null) { resting = null; ui.handDetail = null; }
+    // The chest's choice where one choice stands open (row O2926): a finger landed on a card, and its act follows (`chestTap`).
+    chestTap = sim !== null && chestOneOpenNow(sim.state) && HAND_CARD.test(control.id);
     if (!restable(sim === null ? null : sim.state)) return false;
     const on = handOn(control);
     if (on === null) return false;
@@ -2530,7 +2545,7 @@ export function createCore(options: CoreOptions): Core {
       if (playback && sim !== null) return 'none';
       // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
       acting = control;
-      try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; }
+      try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; chestTap = false; }
     },
     setAttached(now) { attached = { ...attached, ...now }; },
     exported(made) {
