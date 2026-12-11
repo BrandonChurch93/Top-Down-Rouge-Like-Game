@@ -50,7 +50,7 @@ describe('a raised solid\'s item: four listings, told apart by form, state and b
 describe('a raised solid\'s item, R181: the gone listing says how it went, by the end\'s own word', () => {
   /**
    * The sentence of (C) at `lanedAt` (src/contracts/world.ts; the lead's ruling ct84 of Dec 10, 2026, 9:41 PM
-   * MT; the scene's builder's yes, between 9:47 and 9:51 PM MT): what a gone item's `state` says on each word of the event
+   * MT; the scene's builder's yes, stamped 9:47 PM MT, not read; corrected 9:51 PM MT, read): what a gone item's `state` says on each word of the event
    * barrierEnded; null where no gone item is listed. Every word of BARRIER_ENDS has a line here (held by tsc).
    */
   const GONE_SAYS: Record<BarrierEndHow, 'spent' | 'shattered' | 'sunk' | null> = {

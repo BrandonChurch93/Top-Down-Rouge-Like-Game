@@ -349,7 +349,7 @@ export interface WorldItem {
    * ended before its time, a Skylord's block by its fight's word) and 'spent' on every other end. `since`,
    * `until`, `stateSince` and `hole` absent.
    * R181, THE WORDS OF AN END (Dec 10, 2026, 9:51 PM MT; the lead's ruling ct84; the scene's builder's yes,
-   * between 9:47 and 9:51 PM MT; BARRIER_ENDS of src/sim/contract/types.ts): where the event tells `how`, `state` is
+   * stamped 9:47 PM MT, not read; corrected 9:51 PM MT, read; BARRIER_ENDS of src/sim/contract/types.ts): where the event tells `how`, `state` is
    * 'shattered' on `how` 'shattered', 'sunk' on `how` 'sunk', and 'spent' on `how` 'spent' and on 'lowered'
    * (the barrier's own ending picture); on `how` 'moved' NOTHING ENDED and NO gone item is listed.
    * BUT A ROW (a barrier with a spine: `x2`, `y2` not 0, 0) that ended before its time SINKS WHERE IT
