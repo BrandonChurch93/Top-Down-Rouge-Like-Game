@@ -16,7 +16,7 @@ import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
 import owed from './codex_owed.json';
-import { WINDOWS, asCarried, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import { WINDOWS, asCarried, boundBy, everyFile, fileOf, inWindow, momentsOf, rested, said, wordFaults } from './screens3_helpers';
 import { BACK, FOUND_KIND, SECTION_CHIPS, TABS as TAB_SCREENS, closed, controlOf, linkOf, press } from '../../../src/ui/binders/codex_armoury';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
@@ -156,7 +156,8 @@ describe('the binder of the Armoury', () => {
       expect(named(laid(file.elements, { ...view, bought: [chosen] }), 'revealed')!.hidden).toBe(true);
       expect(() => laid(file.elements, { ...view, revealed: view.revealed.filter((id) => id !== chosen) })).toThrow();
       // Until the save exists the account is Save A, which has not met this entry: the file stays as composed.
-      expect(boundBy(bind, SCREEN, file)).toEqual(ruled(asCarried(file.elements)));
+      // O2928: but for the section row, at rest with a cut chip at its edge (src/ui/chips-rest.ts), as `rested` lays it.
+      expect(boundBy(bind, SCREEN, file)).toEqual(ruled(rested(asCarried(file.elements), file)));
     }
   });
 

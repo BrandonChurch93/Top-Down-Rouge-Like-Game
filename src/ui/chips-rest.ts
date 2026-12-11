@@ -26,12 +26,35 @@
 // move brings to rest so is left as its file lays it (three windows at Text size 125 today, on the phones: one
 // or two gaps stand before the edge; tests/ui/chips-rest.test.ts names them in its run).
 // To undo: return 0 before the move.
+//
+// A ROW THAT NO MOVE OF ITS GAPS BRINGS TO REST SO IS DRAWN CLOSER, OR WIDER (row O2928 of work/OWED.md; floor
+// reader 1's tests/ui/chips-rest-word.test.ts: 17 rows, the Bestiary on the upright phone and the Armoury on both
+// phones at Text size 125, rested with two to seventeen units of a chip's rim inside the window, under the row's
+// fade, and nothing of its word: a player saw two whole chips and no sign that the row goes on).
+// PICK of the move (LR247 (19) names none; the files stay the carry's): every gap of the row, and the room of
+// every plate at each side of its word, moves by the same whole number of the file's units, closer or wider,
+// the least that makes it so; of two as small, the closer. Closer: a gap closes to no less than one unit, and
+// every word keeps its line in its plate as the composer measures it (src/ui/line-break.ts `linesTold`: the
+// room is the plate less the rules' `label_inset_pt` at each side; compose.py l.1374). Wider: by no more than
+// the least gap, so a gap at most doubles. The words keep their size and stand in the middle of their plates;
+// the window and its fade stay.
+// SEEN on the built page before this bound stood (the phones at Text size 125, drawn closer by four and five
+// units): "Evolved Forms" broke onto two lines in its plate. So the closing ends where the composer would break
+// a word; the Armoury's two rows are drawn wider instead and rest with "Evolved Forms" cut through its word.
+// With no measure of the words nothing tells a plate's room: such a row is left to its gaps alone. A row that
+// neither brings to rest is left as its file lays it (none today).
+// To undo: return 0 before `drawn`.
+import rules from '../data/ui/rules.json';
 import { kids } from './bind';
 import type { LayoutElement, LayoutFile } from './layouts';
 
-import { wordWidth } from './own-words';
+import { linesTold } from './line-break';
+import { saidBy, wordWidth } from './own-words';
 
 const [X, W] = [0, 2];
+const HALF = 2;
+/** The room a plate's label keeps at each side (rules.json `label_inset_pt`), in the file's units. */
+const INSET = (rules as unknown as { label_inset_pt: number }).label_inset_pt;
 /** Where a row's `fade` names its far side (./layouts.ts: left, right). */
 const FAR = 1;
 /** One unit of a file: the least a gap is, and the step of a move. */
@@ -64,6 +87,25 @@ export function restCut(row: LayoutElement | null | undefined, file: Pick<Layout
     if (by === undefined) continue;
     chips.forEach((chip, i) => { chip.box = chip.box!.map((n, at) => (at === X ? n + by * i : n)); });
     row.content_w += by * (chips.length - UNIT);
+    return by;
+  }
+  // Drawn closer or wider by `by` (under nought: closer): every gap by it, every plate by it at each side of its word.
+  if (words.includes(null)) return 0;
+  const linesOf = (chip: LayoutElement, wide: number): number => linesTold({ ...chip, box: chip.box!.map((n, at) => (at === W ? wide : n)) }, file, saidBy(chip))?.length ?? UNIT;
+  const may = (by: number): boolean => (by > 0 ? by <= least : least + by >= UNIT
+    && chips.every((chip, i) => words[i]! + HALF * INSET <= chip.box![W]! + HALF * by + HAIR && linesOf(chip, chip.box![W]! + HALF * by) <= linesOf(chip, chip.box![W]!)));
+  const drawn = (by: number): boolean => chips.some((chip, i) => {
+    const from = chip.box![X]! + (HALF + UNIT) * by * i;
+    const wide = chip.box![W]! + HALF * by;
+    if (from >= edge - HAIR || from + wide <= edge + HAIR) return false;
+    const word = from + (wide - words[i]!) / HALF;
+    return word <= fadeFrom + HAIR && word + words[i]! >= edge - HAIR;
+  });
+  for (let far = UNIT; far <= least; far += UNIT) {
+    const by = [-far, far].find((move) => may(move) && drawn(move));
+    if (by === undefined) continue;
+    chips.forEach((chip, i) => { chip.box = chip.box!.map((n, at) => (at === X ? n + (HALF + UNIT) * by * i : at === W ? n + HALF * by : n)); });
+    row.content_w += by * (chips.length - UNIT) + HALF * by * chips.length;
     return by;
   }
   return 0;
