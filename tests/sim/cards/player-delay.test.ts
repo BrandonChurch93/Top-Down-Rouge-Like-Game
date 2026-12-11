@@ -1,6 +1,7 @@
 // FAULT 46 (row O3146 of work/OWED.md, found by floor reader 7): the row Card input delay of the Settings shows
-// and keeps the player's value and nothing reads it. On main 567ee9a4 the hand's guard is the data's number
-// (src/sim/cards/index.ts l.38, `ctx.data.number('card_input_delay_s')`), whatever the player chose.
+// and keeps the player's value and nothing reads it. On main 567ee9a4 the hand's guard was the data's number
+// (src/sim/cards/index.ts l.38, `ctx.data.number('card_input_delay_s')`), whatever the player chose; these tests
+// were red there, and the guard reads the player's number through the contract's `optionNumber` since.
 //
 // THE PLAN: game-plan/GAME-PLAN-settings.md l.58 (the row: default 0.35, choices "0.00, 0.20, 0.35, 0.50",
 // "Guard delay after a hand opens, rerolls or refills before a card commit is accepted"); l.18 ("Every setting

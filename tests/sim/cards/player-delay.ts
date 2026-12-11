@@ -11,7 +11,7 @@
 // No number of the game is typed here: the values are the plan's own row, read from the carried table
 // src/data/plan-tables/GAME-PLAN-settings.json, and the default is the one src/data/settings.json holds.
 import { settingNumber } from '../../../src/data/index';
-import type { InputBody, PlayerOptions } from '../../../src/sim/contract/index';
+import type { InputBody, PlayerGiven } from '../../../src/sim/contract/index';
 import { planTable } from './helpers';
 
 /** The setting, by the plan's own name. */
@@ -33,15 +33,11 @@ export function planValues(): number[] {
 }
 
 /**
- * THE SEAM, the one place of these tests that names the player's number as the rules are given it. The
- * contract holds no key for it on main 567ee9a4 (PlayerOptions of src/sim/contract/types.ts: `reduceMotion`,
- * `quickChests`); the contract's builder adds it with the one reader (his ct102). Until his head stands this
- * key is the test's own word and the cast lets it through; it is turned to his key here, in this line, and the
- * cast goes with it.
+ * THE SEAM, the one place of these tests that names the player's number as the rules are given it: the
+ * contract's key `cardInputDelayS`, a number of seconds among the player's options (RunStart.options,
+ * State.options and the input `options`), read by the rules through the contract's one reader `optionNumber`.
  */
-const KEY = 'cardInputDelayS';
-
 /** The player's options of a run whose player chose this value: for RunStart.options and for `setOptions`. */
-export const chosen = (seconds: number): PlayerOptions => ({ [KEY]: seconds }) as unknown as PlayerOptions;
+export const chosen = (seconds: number): PlayerGiven => ({ cardInputDelayS: seconds });
 /** The logged input of a player who changes the value inside a run. */
-export const changed = (seconds: number): InputBody => ({ type: 'options', [KEY]: seconds }) as unknown as InputBody;
+export const changed = (seconds: number): InputBody => ({ type: 'options', cardInputDelayS: seconds });
