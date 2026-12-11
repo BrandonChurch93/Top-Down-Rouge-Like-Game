@@ -61,7 +61,7 @@
 // `GIANT_CHEST=all` prints the steps and the ticks.
 // The fade is READ FROM WHAT THE PAINTER LAYS (the first step his strongest picture is paler than at the kill),
 // not from a tick of the plan: no number of the game and no name of a thing is typed.
-// HIS OWN PICTURES ALONE ARE READ (Dec 10, 2026, 5:20 PM MT; the landing builder's dry cut 5 of 4:59 PM MT, four
+// HIS OWN PICTURES ALONE ARE READ (Dec 10, 2026, 5:09 PM MT; the landing builder's dry cut 5 of 4:59 PM MT, four
 // of four red with the giants' painter's head 8291a632 in it): on that head the Giant Boar Raider's death ends in
 // a spray (src/world/bodies/big/painter.ts, deathSprayOf: the effects' pictures, laid through the body's own sink
 // over the wreck while the last key pales). The spray is laid whole while the body under it pales, so "the
