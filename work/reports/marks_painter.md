@@ -44,7 +44,7 @@ l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool
 
 ## MARKS 236, 3:15 AM MT, Dec 11: wall-cut.ts IS JUDGED (O2699): 68 MORE WRONG CHANGES FAIL A TEST NOW; 198 PASS STILL AND ARE NAMED BY KIND. TESTS ALONE; NO src.
 
-Clock reads: 2:54:50 AM, 3:03:12 AM, 3:05:21 AM (the sweep stopped, the shadows laid true), 3:05:35 AM (the chain begun), 3:14:17 AM (ended), 3:15:20 AM MT.
+Clock reads: 2:54:50 AM, 3:03:12 AM, 3:05:21 AM (the sweep stopped, the shadows laid true), 3:05:35 AM (the chain begun), 3:14:17 AM (ended), 3:15:00 AM MT.
 
 WHAT IS IN THIS COMMIT (tests alone)
 - `tests/world/marks/cut-rule.ts` (new): the contract's rule of `paintCut` read for one place, moved word for word out of paint-cut.test.ts.
@@ -55,7 +55,7 @@ MEASURED, wall-cut.ts, 757 wrong changes
 - Before tonight: 477 failed a test, 14 ran over time, 266 passed all.
 - Now: 545 fail a test (58 the family's law, 4 its ceiling, 6 the unsound words), 14 over time, 198 pass all.
 - The 198 by kind (`out/work/marks/a38/`, `a37/`):
-  - 143 leave every part of 1,500 cards the same. Read by me line by line: edges where the two hands are equal, guards a caller never reaches, short ways round that the long way answers alike.
+  - 143 leave every part of 1,500 cards the same. STATED by my reading of each line, not proved: edges where the two hands are equal, guards a caller never reaches, short ways round that the long way answers alike.
   - 55 paint the same ground off the seams in other parts (asked on 1,500 other cards, no fault). Under a twentieth more or fewer parts each; the ceiling does not tell them.
 - NOT pinned, by my pick: a ring wall of no reach (said by no one); the ceilings of sides (1,024 and 64, reached only where the hair allowed is near nothing); the exact share at which a wedge counts as whole.
 
@@ -66,6 +66,8 @@ PICKS
 - PICK 191: the family is drawn by a seed and not by chance; places next to a cut stand twice the unasked hair off it. Reason: the wrong changes that lived were of small ring walls, walls of no length, many wedges, and places near a cut. To undo: drop the file.
 - PICK 192: the ceiling of parts is my own test's figure, no plan's: 76,343 measured on the 320 cards, 80,160 the ceiling (a twentieth over). It tells a change that cuts every piece again. To undo: drop the ninth row.
 - PICK 193: a wedge of no width makes the whole list unsound, and the mark is painted whole. Reason: the contract says each `to` is greater than its `from`; wall-cut.ts's head says a part of no numbers cuts nothing. To undo: drop that word from the list.
+
+MY FAULT, the second of its kind tonight, mended in the commit after: this block was pushed at a0d565ea9351 with "3:15:20 AM" in its list, written before the clock was read; the read was 3:15:00 AM. From here a block's times are laid in from the clock's own print, never typed first.
 
 MAIL READ: the scene's builder, 2:54 AM: R128 built by my figures at 96a69227533b on agent/scene-dead (wedges once round, at most 32 short, the boxes with them on the first listing, named to the lead as his pick). NOT looked at by me: his head, my paint over his word, his test.
 
