@@ -830,3 +830,34 @@ describe('the sweep: a straight rise that bends to a slow one where a second box
     }
   });
 });
+
+describe('the sweep: a ramp that passes the place where a second box becomes the nearest', () => {
+  // rampsOf: "the fewest straight runs from asked place to asked place that lie no farther than `NEAR_LAW` from
+  // every asked strength they pass". A box beside a level bar from `c` on, a gap `g` off, and a box across the
+  // bar from `c + d` on: toward them the gap falls slowly by the first box's corner, then fast by the second
+  // box's side, and a run that passes that bend is held by the place of the bend itself.
+  // PLACES: how many places of each ramp are asked (the test's own). The law speaks of the places the file
+  // asked; in these six settings a ramp lies within DIP of the gap at every place asked here too (MEASURED
+  // Dec 11, 2026: 0.029 at the most).
+  const PLACES = 200;
+  const SETTINGS: readonly (readonly [number, number, number])[] = [[0.05, 0.05, 0.715], [0.1, 0.1, 0.72], [0.15, 0.15, 0.725], [0.2, 0.15, 0.71], [0.2, 0.2, 0.725], [0.25, 0.2, 0.71]];
+  it('six settings at each quarter turn: no ramp lies farther than DIP from the gap over the length at any place of it', () => {
+    const level = bar(1, 0, 2, 0);
+    const H = WIDE / 2 + PAD;
+    for (const [g, d, c] of SETTINGS) {
+      for (const k of [0, 1, 2, 3]) {
+        const p = turnBar(level, k);
+        const boxes = [{ x0: c, y0: H + g, x1: 1.9, y1: 0.6 }, { x0: c + d, y0: -0.3, x1: c + d + 0.2, y1: 0.3 }].map((b) => turnBox(b, k));
+        const e = edgeEnds([p], boxes, LENGTH, PAD)[0]!;
+        expect(e.ramps.length, `g ${g}, d ${d}, c ${c}, turn ${k}`).toBeGreaterThan(1);
+        for (const r of e.ramps) {
+          for (let j = 0; j <= PLACES; j++) {
+            const s = r.from + ((r.to - r.from) * j) / PLACES;
+            const said = r.at + ((r.end - r.at) * j) / PLACES;
+            expect(Math.abs(said - lawAt(p, s, boxes)), `g ${g}, d ${d}, c ${c}, turn ${k}: the ramp ${JSON.stringify(r)} at ${s}`).toBeLessThanOrEqual(DIP);
+          }
+        }
+      }
+    }
+  });
+});
