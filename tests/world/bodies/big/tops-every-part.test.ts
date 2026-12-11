@@ -28,14 +28,11 @@ describe('tops.json stands on every part of the big bodies as its files are now'
     expect(new Set(PARTS as readonly string[]).size).toBe((PARTS as readonly string[]).length);
   });
 
-  // EXPECTED FAIL O2764 (the lead's ruling of Dec 10, 2026, 12:15 PM MT, by lb69 (5); written here by the bodies' builder on
-  // his order, the file being the giants' painter's): on the cut of round T64 (932aadc7) the Fox Plunder-Rider's line of
-  // src/world/bodies/big/tops.json stands on older frames in two values, framesSha256 and the top of death-4 (kept
-  // 1.349328 L, painted 1.114971 L; MEASURED by `node src/world/bodies/big/tops.mjs`); its highest top is the same, so a
-  // player sees nothing. tops.json is built into the page and the round under test is not built anew for it. THE CURE,
-  // tops.json as its tool writes it, leads the round after: its sha takes this mark and its row of
-  // tests/tools/skips.list.ts out.
-  const STALE_O2764 = 'body-la1-fox-plunder-rider';
+  // THE MARK EXPECTED FAIL O2764 STOOD HERE on the Fox Plunder-Rider's clause from round T64 (the lead's ruling of
+  // Dec 10, 2026, 12:15 PM MT; the line of tops.json stood on older frames in two values no player saw). LIFTED Dec 10,
+  // 2026, by the giants' painter on the lead's order of 6:00 PM MT, in the head that holds the line as its tool
+  // writes it (`node src/world/bodies/big/tops.mjs --check` exit 0): the Fox's clause is a clause like the others,
+  // and its row of tests/tools/skips.list.ts is out in the same head.
   const clause = (name: string) => () => {
     const kept = TOPS.parts[name]!;
     const part = wholePart(name) as { frames: { name: string }[] };
@@ -46,7 +43,6 @@ describe('tops.json stands on every part of the big bodies as its files are now'
     expect(mark(other)).not.toBe(kept.framesSha256);
   };
   for (const name of PARTS as readonly string[]) {
-    if (name === STALE_O2764) it.fails(`EXPECTED FAIL O2764 ${name}: the mark of its files is the line's, and the line holds the count of its frames`, clause(name), FILES_MS);
-    else it(`${name}: the mark of its files is the line's, and the line holds the count of its frames`, clause(name), FILES_MS);
+    it(`${name}: the mark of its files is the line's, and the line holds the count of its frames`, clause(name), FILES_MS);
   }
 });

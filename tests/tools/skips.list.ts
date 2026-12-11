@@ -492,6 +492,8 @@
 // LIFTED (Dec 10, 2026, the lords' builder, by the lead's ld181 of 6:35 PM MT and the bosses' builder's yes of
 // 5:21 PM MT): that one place is gone. The lords' cure (28de32b6) and the test met in one head; the `it.fails`
 // is a plain test and its row is out of this list.
+// LIFTED (Dec 10, 2026, the giants' painter, by the lead's order of 6:00 PM MT, in the head that holds the Fox's
+// line of tops.json as its tool writes it): that 1 place; its row is out.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -630,7 +632,6 @@ export const KEPT = [
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'holds every frame of the committed sheet, and the sheet reaches it', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'is the frames\\\' reach with the code\\\'s stretch and lean, key by key, and no pose of the painter draws above it', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'answers by look and form, read at the asking, and grows with a body the rules made larger', owner: 'bodies_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/world/bodies/big/tops-every-part.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2764 ${name}: the mark of its files is the line\'s, and the line holds the count of its frames', owner: 'giants_painter', lifts: 'O2764' },
   { file: 'tests/world/bodies/crest-stays.test.ts', how: 'it.skipIf', name: 'names a place for the leg in each key where a foreleg passes under the jaw (O421)', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/keys.test.ts', how: 'it.skipIf', name: 'holds, as an elite, the head of every key as a layer of its own, cut by code from that key (ENEMIES-animation.md l.32)', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/keys.test.ts', how: 'it.skipIf', name: 'holds, as an elite, its regular\\\'s keys and the tool\\\'s files byte for byte, but for the clips of its own', owner: 'bodies_builder', lifts: 'UNKNOWN' },
