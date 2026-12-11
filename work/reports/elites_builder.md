@@ -2,6 +2,76 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 104: the twentieth sweep; a pick of the hand found unheld and held as it stands (Dec 11, 2026, 1:25 AM MT, clock read)
+
+Head: agent/elites-sweep c4ab7ed0759d2d4fdafe2e539fabec3867d7826a (tree de6997a1), the one child of 8efa8f9d;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+105 by git show --stat); no src.
+
+MEASURED, the sweep (seed 20, 12:52:42 to 1:12:15 AM MT, alone): 40 changes no sweep had made, on lines
+drawn once before (34 of play.ts, 5 of cards.ts, 1 of reads.ts), each against the fast folder; 31 caught, 9
+stood (8 of play.ts, 1 of reads.ts); the three files equal to the kept copies by cmp after it.
+
+HELD, three changes, 34 tests under "the twentieth sweep"; each red with its change, src put back by cmp:
+- l.1016, the Solar Standard's zone and a body's x ("o.pos.x - z.x" to "+"), red 1:22:46 AM, 1 test:
+  "expected [ [ 2 ], [ 2 ], [ 2 ], [ 2 ], ...(36) ] to deeply equal [ [ 2 ] ]" (the body inside the reach
+  let go and linked again on each tick). l.275, "links break if a regular leaves 3.20 L". The ninth sweep
+  planted the staff up the ground's y on x nought; here it stands off both axes.
+- l.2280, `hold`, which counts a hold moves ("c > tick ? c + 1 : c", the ">" to ">="), red 1:22:49 AM, 32
+  tests, one a card: "expected 55 to be 1". l.20, "pauses the elite, all its clocks": a count that ends ON
+  the hold's first tick has nothing left to pause. It is not moved, and a body that leaves at the hold's end
+  has nothing of it left (`bag.left`, what a body takes of its cooldowns when it leaves). What a player
+  could meet of the change: one tick of a cooldown on a body that returns. Small; held because the
+  seventeenth's tests hold the two sides of it and not the tick between.
+- l.2458, `leave` at a warning, whose things go ("own.elite !== true || own.stays !== true", the "||" to
+  "&&"), red 1:22:51 AM, 1 test: "the site at rest: expected 'spent' to be 'tell'". FOUND BY THE PROBE, and
+  my first reading was wrong: I read the change as nothing (every mark of hers that does not stay is in the
+  bag's list, spent at the head of `leave`) and the probe's hash differed. What differs: the module's mark
+  of a site at rest (own.rest, own.stays, no own.elite; ../lands/shared.ts restSite), laid under the Witch's
+  number for her Hex-Cross Root Glyph. As the src stands, a Witch who withdraws at a warning takes her
+  glyph (the hand's pick, "the patches that slow and hurt nobody ... go with their elite too") and the
+  site's rest STANDS to the end it had, the glyph's own end and the rest after it; the hand's own word of
+  the module's rest is "it does not go with the body". No test held it either way.
+  A WORKING PICK OF THE TEST, named: no line of the plan says what a site rests after an effect that was
+  cancelled (ENEMIES-behaviours.md l.523 speaks of "before the same footprint may host another instance").
+  The test holds what the src does. To undo, if the lead rules that the rest goes with the glyph or runs
+  from the cancelling tick: the test's last two clauses, and one line of `leave`. What a player meets: for
+  at most the glyph's life and its rest after a withdrawal, a snag of the land is refused on that site;
+  nothing is shown. NOT MEASURED: whether a snag is asked there at all during a warning.
+
+CHANGE NOTHING, six, no test:
+- l.471 ("while (d > floor && !fits(d, ring.r))", the ">" to ">="), STATED by reading: AT the floor the one
+  reading leaves the loop and the other steps once more, and both then ask the floor itself the same
+  question; and by the probe below.
+- l.1144 (a sector's two edges, "s.dir + side * s.halfAngle" to "-", for a side of each sign), STATED by
+  reading: the other sign gathers the same two edges in the other order, into lists whose least and most
+  alone are read.
+- l.1663 (`crossing`: "s > (a.open ?? a.len)" to ">="), STATED by reading, as its "t < 0" of the thirteenth:
+  a crossing AT the end of a wand's ray. The rays cross at the rider's locked point (l.139), he is at most
+  4.80 L from her (l.138) and the wand at most 0.95 L aside (l.147), the ray 5.20 L. NOT PROBED: a wall
+  that cuts a ray exactly at the crossing.
+- l.1128 (the box round a box of no length, "len > 0" to ">="), l.2340 (a shot's line written again, "open
+  < (m.open ?? m.len)" to "<=") and reads.ts l.119 (a band named by one edge alone, "||" to "&&"), STATED by
+  a probe that is no test and is committed nowhere: every card of the 32 played plain and veteran on open
+  ground for 900 ticks, free and held five ticks from its Strike's first, every hazard's phase, ticks,
+  shape, line and motion read on every tick, and a withdrawal at a warning on every seventh tick of each
+  (3,840 of them), the same hashes with each change as without; of 10,336 boxes met free none is of no
+  length; of the sixteen elites five name a band by both edges and eleven by neither.
+
+MEASURED on c4ab7ed0 (1:23 to 1:24 AM): the fast folder with tests/engine-math.test.ts, 66 files, 3197
+passed, 0 failed, 1 skipped; tsc 0; node tools/skips.mjs --check 0; node tools/plan-values.mjs --check 0.
+The folder ran on the tree before one comment's wording was changed; tsc was run again after it, the
+folder not. NOT RUN: the whole npm test, npm run build, the real-loop and soak files, a ride.
+
+TALLY, sweeps 8 to 20: 348 changes, 57 stood: 25 held by tests, 31 change nothing, 1 named and not held
+(O2998).
+
+THE SANDBOX PROBER (1:18 AM): gc.auto and maintenance.auto read 0 and false in my one clone, nothing
+written; answered in one line with the packs figure (357).
+
+LEFT for the second pass, by the tool's count at 1:24 AM (read): 429 changes on 156 lines of play.ts, 76 on
+26 of cards.ts, none of reads.ts or way.ts. NEXT, said as made: seed 21, forty (34 of play.ts, 6 of
+cards.ts).
+
 ## ELITES 103: the nineteenth sweep, the first of the second pass (Dec 11, 2026, 12:52 AM MT, clock read)
 
 Head: agent/elites-sweep 8efa8f9d65309da569db53a1a5629bea73d7de67 (tree 8fb7932a), the one child of b351b924;
