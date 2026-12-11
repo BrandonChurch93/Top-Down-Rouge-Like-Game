@@ -2,6 +2,366 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 6:06 AM (clock read) MT: THE FIFTH IS ON MAIN (pr82): LOT 1 OF 6 OF MAIN'S TEST LIST IS GREEN ON MY SEAT (439 FILES PASSED, 0 RED); THE MOMENT OF A LAND'S LOAD IS 64.1 MB FOR UNDER A SECOND AND ADDS NOTHING OVER THE CHECK'S COUNT (pr84 (4)); THE LEDGER OF THE SEATS AS MAIN LANDS ON THEM, THE ROAD FOR LAYING MAIN AND THE CAUSE OF THE DEAR FETCH (pr84, pr85)
+
+### THE RULINGS OF THIS STRETCH (STATED by the lead)
+
+- pr82, 5:15 AM: THE FIFTH IS ON MAIN, 567ee9a4, since 5:02 AM MT (full sha READ by me at GitHub 5:16 AM: `567ee9a466656a93f6da0c69238ac5473a6f54e5`, a merge of caf5e0f39584da7758476ae93e2bed3e05424660 and c395044fb8ece28bf95f0cb2859d0c46613487dd). Over the head I probed, 69dfa397, it differs in work/PICKS.md alone (MEASURED by him at GitHub and by me with diff-tree), so my seat may leave that head. My record at a96bb8f5 is the source the landing message cites for the first press of RIDE, with my bounds. Of the two pages under /tmp/k1-pages: keep both if the disk allows (KEPT, both). The app builder's cure of the first press (his O3078, in his head 76c3656f, not yet proved by his word) is measured by me on a head he names, the same probe, three presses. Until then: the next row from the keeper.
+- pr84, 5:29 AM: (1) the scaffold builder removes node_modules/.vitest-cache, that folder alone, between two files, df before and after to me; my word for his dist stands. (2) Floor reader 4 removes nothing more; his lot goes to a seat with room. (4) MY LINE ON pr69 (4) IS TAKEN: the drive told as the played game is the truer to a player's device. RULED: the played picture memory check gets a switch of its own that tells the drive as the played game does; the recording drive keeps the ruling of Dec 6; no bound moves; a row with the keeper, after the sixth. The moment of a land's load, which neither road counts, is mine to measure once on a built page when my lot is through: its size and its length, one line (DONE, below). (5) THE LANDING BUILDER'S SLIP of 5:18 AM: my reading stands and he WANTS the one line to the seats (on a seat without blobs main is laid his road, never by a plain checkout), low to every seat (DONE). (6) sa80: THE LANDING BUILDER'S SEAT is the one seat kept whole for whole runs, as I picked; every laying of a head there goes his road; his answer on the originals only if it changes the pick (it does not). (7) LOT 1 OF 6 on my seat: YES, his word now, which pr54 kept back: this lot reads no originals; a file that fails for want of a left-out path is named NOT RUN FOR THE TREE, apart, the list to the landing builder and to him (NONE such). (8) The sheets builder names that the check counts level 10 of land 1 whole though it is played in two parts: one line from me after the sixth on whether the check should count by part; no check moves now (OWED after the sixth). (9) The giants painter drops his step pictures and four stills on gp197, df before and after to me (DONE by him: 1,714 to 1,897 MB).
+- pr85, 5:50 AM: my three picks for the enemies builder stand: (a) he removes node_modules/.vitest-cache (2,248 MB), that folder alone, no test running; (b) his scratch /tmp/zz126 goes after his merge is pushed; (c) term (0) stands as written, his scratch heads are not left out of it, the step on the loose files stays undone on his seat. The scene builder's merge of 5:15 AM came on the lead's sc218: where his mail did not name my word first the slip is the lead's, not the seat's.
+
+### MEASURED BY ME, 1: WHAT THE FIFTH WEIGHS (5:19 AM, in dk-ra, the store blob-less)
+
+- The fetch of main by its full sha: 1.0 s; free 11,373 to 11,372 MB; in-pack 168,025 to 173,050; packs 74 to 75.
+- caf5e0f3..567ee9a4: 1,304 commits (0.7 MB packed) and 6,163 trees (0.9 MB packed; 15.1 MB unpacked): 1.6 MB.
+- `git diff-tree -r --no-renames caf5e0f3 567ee9a4` under the no-fetch flag (kept as `/tmp/k1-fifth-diff.txt`, 1,666 lines): 1,666 paths, 958 added, 703 changed, 5 removed; 1,541 new blobs. My cut of twelve sparse lines HOLDS 1,149 of them, 78.9 MB (public 19.7, work 21.0, src 14.6, tests 10.2, pipeline 7.2, judged 3.6, assets-src 3.2 in 111 blobs, ASSETS.md 1.9, replays 1.3, the rest small); 392 are ABSENT here (assets-src 389, references 2, work 1). All absent blobs weigh 219.8 MB by the knight painter's read of GitHub's tree (STATED by him). The typed lines of this count were not kept; the outputs are (`/tmp/k1-fifth-diff.txt`, `/tmp/k1-fifth-new.txt`, `/tmp/k1-fifth-sizes.txt`).
+- My seat, 5:21 AM: disk 26,413 MB, used 14,758, free 11,371; dusk-knight/.git 891 MB; dusk-knight 2,607; dk-ra 764; dk-pr7 1,289; /tmp 1,734; ~/.cache 420.
+
+### MEASURED BY ME, 2: MAIN LAID ON MY SEAT BY THE ROAD (5:26 AM)
+
+- In dk-ra (detached at 69dfa397, status 0, its built dist kept): under `GIT_NO_LAZY_FETCH=1`, `git diff-tree -r --no-renames --name-status 69dfa397328b75abedfb112dc3d7dad335e52e2d 567ee9a466656a93f6da0c69238ac5473a6f54e5` names ONE path, `M work/PICKS.md`; main's blob of it, b184ed8790b7d6150611aab747d85779646fe86f (1,723,759 B), `git cat-file -e` under the flag: ABSENT. Drawn alone (one `git cat-file -s` with lazy fetch on: 0.74 s). Then `GIT_NO_LAZY_FETCH=1 git checkout --detach 567ee9a466656a93f6da0c69238ac5473a6f54e5`: HEAD 567ee9a4, tree f1048e78b8c1302c01e2e289513005617afc8725, status 0 lines, the sparse list's md5 b64c2e2ba5c04e4af6cb1da36bb31bb0 as before; free 11,371 to 11,370 MB; packs 76, prune-packable 1. The dist of 69dfa397 stands in the tree (it is main's page but for work/PICKS.md, which no built file reads; NOT REBUILT).
+
+### MEASURED BY ME, 3: LOT 1 OF 6 OF THE WHOLE TEST LIST ON MAIN (5:27:14 to 5:58:45 AM, alone)
+
+- ASKED by the landing builder, 5:25 AM (the lead's lb151 (3); the seats named by the keeper 5:24 AM): the 440 test files of `main.lot1.txt` (md5 05ae2349cafff5ba8f0a9f8f120e82df; tests/sim 206, ui 53, scenes 47, world 40, app 33, data 23, lands 16, capture 7, doorways 5, sound 4, tools 3, packs 2, bots 1; none under references/, research/ or assets-src; tests/world/kit/ui_kit.lay.test.ts not among them; all 440 paths stand in my cut tree), on main 567ee9a4, `node pipeline/data.mjs` first, then ONE run of the runner, alone.
+- `node pipeline/data.mjs`: exit 0, 1.8 s. Status 0 lines after it.
+- `npx vitest run <the 440 paths> --reporter=default --reporter=json --outputFile=/tmp/k1-lot1/report.json` (vitest v5.1.2): EXIT 0, 1,888.6 s by my clock; stderr 0 bytes; status 0 lines after.
+- The runner's own last lines:
+
+```text
+ Test Files  439 passed | 1 skipped (440)
+      Tests  6131 passed | 3 expected fail | 10 skipped | 3 todo (6147)
+   Start at  12:27:18
+   Duration  1886.86s (tests 88%, import 12%, transform 1%)
+
+    Isolate  440 workers spawned · ~166ms startup each (spawn + environment, per file)
+             at least ~24.14s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /tmp/k1-lot1/report.json
+```
+
+- FILES: 439 passed, 0 failed, 1 skipped (tests/sim/boss/lords/live-shape.measure.test.ts, its 8 tests skipped by the file itself). TESTS: 6,131 passed, 0 failed, 10 skipped (those 8 and 2 in tests/scenes/level/warning-seen.test.ts), 3 expected fail, 3 todo (2 in tests/sim/boss/giant-last-resort.test.ts, 1 in tests/sim/boss/lands-moments.test.ts); 6,147 in all. The json report holds 440 files, each one of the list and none beside it.
+- RED FILES: NONE. NOT RUN FOR THE TREE: NONE.
+- The five longest files: tests/ui/ride-list.test.ts 901 s; tests/sim/boss/warlord-stored-rides.test.ts 215 s; tests/world/floors/land1-late-rides-painted.test.ts 198 s; tests/world/floors/chest-seen-while-it-lies.test.ts 156 s; tests/sim/weapons/fireball_quiver_spots.test.ts 103 s.
+- DISK: 11,370 MB free before, 11,340 after.
+- BOUND: "alone" means no other job and no git on the seat; mails were written meanwhile, and a handful of sub-second reads (the run's own print and clock, ps, one rg of this record's file, two short reads of the game's source).
+- Kept on the seat, in no tree: `/tmp/k1-lot1/run.out` (447,106 B, md5 34d0eac38a3f4258145f8eaba569d8a6; mailed to the landing builder), `/tmp/k1-lot1/report.json` (3,369,865 B, md5 78133b21fa2a530bc92ced5d91076c1a), `/tmp/k1-lot1/times`.
+
+### MEASURED BY ME, 4: THE MOMENT OF A LAND'S LOAD (pr84 (4); 6:01 to 6:03 AM, alone)
+
+- THE PAGE: main's built page, dk-ra/dist (built on 69dfa397). THE ROAD a player's: a new browser, the address alone, the page's own clock, the Title standing 2,900 ms after ready, RIDE by the mouse, into the first land's first level (laid `teach_captions/teach_ride`); watched to the ride's first picture and 3 s more. The four judged windows, two runs each; all exit 0, faults of the page 0.
+- THE PROBE: `/tmp/k1-load-moment.mjs` (WHOLE under this entry). A script laid in before the page's own notes every bitmap that reaches the page (one the page's own call makes; one a worker hands over, with the address of its file read off the asking: the engine's loader unpacks a sheet so) and every close of a bitmap, and at each the card's count by the check's own ledger (TALLY_SCRIPT of src/app/doorways/picture-memory.mjs).
+- THE LAND'S SHEETS: 10 bitmaps, all handed over by a worker, all of assets/la1/ (la1-0 1992x2040 16.3 MB; la1-28 2000x1180 9.4; la1-20 1532x1288 7.9; la1-23 1324x1464 7.8; la1-1 1176x1640 7.7; la1-6 884x1564 5.5; la1-2 1094x1094 4.8; la1-18 1496x640 3.8; la1-17 196x616 0.5; la1-5 132x860 0.5): 64.1 MB unpacked, the same in all eight runs. All ten are alive at once. Then the card takes them one by one and each is closed in the same hundredths of a second (READ in the iPad's first run: the card's count rises by a sheet's own bytes at each close; before the first close it stood at 117.0 MB with all ten unpacked, after the last at 181.1 MB with none).
+
+  | window | the first sheet unpacked, ms after the press | the last closed | first to last, ms | over half the size, ms | sheets unpacked and the card together, the most (MB) | the card alone at the ride's first picture (MB) | the ride's first picture, ms |
+  |---|---|---|---|---|---|---|---|
+  | wide | 465 505 | 1,229 1,185 | 764 680 | 570 404 | 175.8 | 179.1 | 1,406 1,368 |
+  | iPad | 767 666 | 1,550 1,631 | 783 965 | 622 675 | 181.1 | 182.8 | 1,748 1,860 |
+  | phone upright | 446 488 | 1,159 1,431 | 713 943 | 464 735 | 178.2 | 182.2 | 1,333 1,609 |
+  | phone sideways | 559 579 | 1,241 1,234 | 682 655 | 410 472 | 178.1 | 181.2 | 1,412 1,403 |
+
+- SO: ITS SIZE IS 64.1 MB AND ITS LENGTH 0.66 TO 0.97 s, AND BY ITSELF IT ADDS NOTHING OVER WHAT THE CHECK COUNTS: the sheets still unpacked and the card together never stood higher than the card alone at the ride's first picture.
+- SEEN BESIDE, said apart: the page's OWN bitmaps (the kit's pictures, made by the page's call and not closed; the count tests/doorways/ride-first-measure.mjs makes) stand at 158.7 to 163.6 MB at the press (wide 159.3, iPad 163.6, the phones 158.7); 42 more (26.5 MB) are made from the press on; 84.8 MB are still not closed 3 s into the ride. Counted so, everything unpacked and the card together stood highest when the ten sheets were all unpacked: wide 270.3 MB, iPad 284.2, phone upright 272.8, phone sideways 271.6. That is a count of what was made and not closed, NOT of what the device still holds: the browser's own sweeping of a dropped bitmap is not seen by the probe.
+- BOUNDS: one seat, software-drawn (the length is this seat's); only the first land's first level from the Title; a change of land in mid game NOT MEASURED; the driven drive NOT MEASURED here. Nothing changed, no bound moved. An earlier single run of the wide window (6:01 AM, before the last line was added to the probe) read the same sizes (64.1; 175.8; 179.1) and 807 ms.
+- The print: `/tmp/k1-load/main-567ee9a4.out` (md5 154a99beb35bb3db1710df097a976d4f), whole under this entry; a json a run beside it, in no tree.
+
+### THE LEDGER: WHAT MAIN'S LANDING COST THE SEATS (STATED by each seat, MEASURED by it; MB by df)
+
+| seat | free before | the fetch of main | blobs by id | the merge or laying | free after | loose files cured (five terms) |
+|---|---|---|---|---|---|---|
+| mine | 11,373 | 1 | 0 (one blob, 1.7 MB) | laid, 1 | 11,370 | none (1) |
+| effects painter | 3,120 | 540 | none | plain merge 397 | 2,183, then 2,339 | 1,039 to 0, 170 MB back |
+| knight painter | 2,948 | 532 | 165 (1,303) | merge under the flag 16 | 2,235, then 2,303 | 625 to 0, 79 MB back |
+| sheets builder | 4,237 | 193 | 78 (1,561) | merge under the flag 197 | 3,769, then 4,186 | 1,320 to 0, 417 MB back |
+| enemies builder | 1,703 | 2 | 73 (1,348) | merge under the flag 62 | 3,968 (after 2,248 MB of .vitest-cache and his scratch went) | NOT DONE (term 0: 29 heads never pushed) |
+| keeper | 12,674 | 2 | 7 (30) | plain merge 246 | 12,419 | not asked (242) |
+| floor reader 5 | 2,033 | 2 | none | plain merge 198, not committed at his last mail | 1,833 | AWAITED (604) |
+| scene builder | 2,648 | 0 | none | plain merge 258 | 2,390, then 2,384 | 580 to 0, 12 MB back |
+| capture builder | 4,897 | under 1 | none | plain merge about 200 | 4,681 | not asked (1,639) |
+| second screens' helper | 2,212 | 1 | none | plain merge 74 | 2,120 | offered (2,693) |
+| lords builder | 5,236 | 0 | none | plain merge 3 | 5,233, then 5,254 | 2,060 to 0, 21 MB back |
+| floor reader 6 | 6,863 | 1 | none | plain merge --ff-only 211 | 6,592 | not asked (348) |
+| floor reader 10 | 12,549 | 1 | 0 lacking of 1,225 | laid under the flag 16 | 12,532 | none (5) |
+| floor readers 1, 3, 9; contract builder | 6,648; 7,371; 10,527; about 5,975 | 0 to 3 | none | plain checkout 16; 24 with a build; 3; little | 6,625; 7,341; 10,497; 5,944 | contract builder not asked (4,262) |
+| landing builder | 4,977 | (held) | his road | a plain checkout drew ONE pack of 5,218 MB to 0 MB free; the fetch died; the one tmp_pack removed; laid his road | 4,972 | not asked (1,894) |
+| scaffold builder | 1,647 | (in the merge) | none | merge about 400, committed on the lead's FINISH | 1,245, then 1,891 (dist and .vitest-cache gone) | not asked (708) |
+
+- THE CAUSE OF THE DEAR FETCH (the knight painter; MEASURED on his packs with `git verify-pack -v` under the flag; his reading STATED, git 2.53.0; NOT looked at by me): his one `git fetch origin main --no-tags` wrote TWO packs: 1,859,961 B (1,275 commits, 6,196 trees, no blob): main as it came; and 556,414,761 B with an empty .promisor file, NOT downloaded: 35 commits, 173 trees and 1,275 blobs, all 35 commits ancestors of his own old head, 1,096 of the blobs on main under his folders. Git packs again, on the seat, the seat's own objects that the fetched main points at. So a seat pays at its first fetch of a main that has taken its own commits about the weight of its own landed work, once; the lead's pr38 already asks that room. Those blobs then lie twice in that seat's packs; nothing is typed on them.
+- THE LANDING BUILDER'S SEAT (sa80; his figures of 5:24 and 5:49 AM): 4,974 MB free of 25,189; assets-src WHOLE in the tree (6,694 MB), references but the drafts, research in part; .git 1,984 MB; his store LACKS 11,722 of 13,668 blobs of assets-src, 19,097 of 19,191 of references and 17,568 of 21,518 of research (src, tests, public: 0 lacking): the tree is their only copy there; how the packs went is UNKNOWN to him. Any git that reads those blobs from the index draws them all again in one pack. Hence his road, and the line to the seats.
+- THE ROAD FOR LAYING MAIN ON A BLOB-LESS SEAT, as sent to every seat (the lead's pr84 (5)) and as set right: (1) df; (2) fetch main by its full sha, df after; (3) under `GIT_NO_LAZY_FETCH=1`, `git diff-tree -r --no-renames <the head held> <main>`, the paths the tree holds, their blobs proven with `git cat-file -e` or `git cat-file --batch-check < ids` (a line ending in "missing"); (4) the lacking blobs in ONE fetch: `git -c fetch.negotiationAlgorithm=noop fetch --no-tags --no-write-fetch-head --filter=blob:none origin --stdin < ids`, proven once more; (5) the laying under `GIT_NO_LAZY_FETCH=1`; a merge under the flag takes `--no-stat`. A merge of main under a seat's own head stays on my word first.
+
+### MY SLIPS OF THIS STRETCH, each set right to who heard it
+
+- THE LINE TO THE SEATS LACKED TWO THINGS (found by the sheets builder on his merge, 5:55 AM): `-c fetch.negotiationAlgorithm=noop` for a fetch of blobs by id (without it origin leaves out blobs it believes the seat holds through its own commits: 7 of his 1,561, the fetch ending "bad revision"), and `--no-stat` for a merge under the no-fetch flag (without it the merge is made whole and git then ends exit 128 in its summary; the lead's sa76 had said it for --ff-only and I left it out). Set right to all 41 seats at 5:56 AM and to the lead.
+- STAMPS TYPED WITHOUT A FRESH READ: my mails stamped 5:35 and 5:37 AM went out at 5:33 and 5:34 AM by the clock (said to the lead 5:35 AM); my mail to the sound owner stamped 6:05 AM went out at 6:04 AM. Their matter stands.
+- My reckoning of 5:18 to 5:35 AM that the fetch of main costs "540 MB, the cause not read" was a bound, not a fault; the cause came at 5:36 AM and each seat that had the bound was told.
+
+### THE STRETCH IN ORDER (my notes as they were kept at each mail; STATED by the seats unless marked)
+
+- 4:55-4:59 AM giants painter (low x3): frzph 60 MB written, frz 32 MB dropped (gp196), head 10a04831caac6925e2d5a16c3cdf4ee6dca6149f, 1,801 MB; Fox's four stills 29 MB, 1,771 MB at 4:59. 5:22 AM: frzrun 36 MB, head b8fd5977bb540631781abb01fc660bb21c03b0ef pushed, 1,728 MB at 5:21; kept under out/: frz34 60, frzph 60, frzrun 36, Fox 29.
+- 5:10 AM fr10 (low): meant checkout of e50e5aa2 in /home/user/lot fetched one object; 13,102 MB; packs 34; pp 5.
+- 5:15 AM LEAD pr82: THE FIFTH IS ON MAIN 567ee9a4 since 5:02 AM (full sha read by me at GitHub 5:16 AM: 567ee9a466656a93f6da0c69238ac5473a6f54e5 = merge of caf5e0f3 and c395044fb8ece28bf95f0cb2859d0c46613487dd); differs from 69dfa397 in work/PICKS.md alone (MEASURED by me too, diff-tree); my seat may leave that head; record a96bb8f5 is the source the landing message cites for the first press; keep both pages (if one must go, old main's goes); measure the app builder's cure of the first press (O3078, in his head 76c3656f, not yet proved) on a head he names, same probe, three presses; "Until then: the next row from the keeper."
+- 5:17 AM fr5 (low): about to fetch main; 1,837 MB; packs 222; pp 604. My 5:17 (high): df after fetch, stop under 1,700; my 5:18 (high): stop. His 5:20 (high): done before my 5:18: checkout gave back 196 (2,033), fetch 2 MB (2,031), merge --no-ff --no-commit 198 MB in 6 s (1,833), five clashes laid from kept files, not committed; filter blob:none; packs 224; pp 604; prune step after his push (AWAITED: his mail).
+- 5:17 AM effects painter (high): MERGE MADE on my seven terms: pushed 7b0aee7ed5a77b0b654016e7c1b15332c82950af before; df 3,120 -> fetch (23 s) 2,580 -> merge --no-ff (17 s, no conflict) 2,183 = 937 MB; packs 266 -> 271; size-pack 10,411,272 -> 11,327,629 KB; pp 1 -> 1,039; HEAD 2eefeca63a3dd6e828702e11594cee13e9816bce. 5:21 AM (high): measure tsc 0, 84 files 1,267 passed, build 0; pushed 91dcb2232504ceddb201c135c43a32c4bc0a9820 read back; prune-packed (with the no-fetch flag before it) pp 1,039 -> 0, loose size 332,939 -> 158,978 KB, df 2,169 -> 2,339 (170 MB); promisor true, filter blob:none, 269 .promisor files. Slip of his: 5:18 was 5:17.
+- 5:17 AM scaffold builder (low): 1,647 MB, merge ~550 MB, asks a cut (sa80: none). 5:20 AM (high): merge of 567ee9a4 lies made, NOT committed (lead's STOP came after; FINISH or ABORT awaited); df 25,189 size, 1,245 free; count 1608, size 20285, in-pack 155040, packs 140, size-pack 7,767,111, pp 708; du MB: .git 7,621; assets-src 6,694; node_modules 704 (.vitest-cache 491); dist 157; out 316 (out/work 314 kept); public 97; work 46; references 455; ~/.cache 424; /tmp 80.
+- 5:17 AM fr4 (high): 1,637 MB; 1,304 behind; .git 7,251; node_modules 698; asks what may go. My 5:18: nothing fetched; two moved-out pages may go (pr41 (b)) if no run owed. His 5:21: they hold stills (114 MB) and records, no dist: nothing removed; 1,633 MB.
+- 5:18 AM knight painter (high): kp47 merge of main under 62b08680 (21 over, 1,271 behind); plan of three git calls, bound 540 MB from 2,948. My YES 5:18 (df after each, stop under 2,100; blob lacking -> stop). AWAITED: his closing mail.
+- MEASURED by me 5:19 AM: fetch of main by sha in dk-ra 1.0 s, 11,373 -> 11,372 MB, in-pack 168,025 -> 173,050, packs 74 -> 75. caf5e0f3..567ee9a4: 1,304 commits (0.7 MB packed), 6,163 trees (0.9 MB packed; 15.1 unpacked); diff-tree: 1,666 paths (958 A, 703 M, 5 D); 1,541 new blobs: held here 1,149 = 78.9 MB (public 19.7, work 21.0, src 14.6, tests 10.2, pipeline 7.2, judged 3.6, assets-src 3.2 (111), ASSETS.md 1.9, replays 1.3 ...), absent 392 (assets-src 389, references 2, work 1). Commands in /tmp (k1-fifth-diff.txt etc.) - put the commands into the record.
+- My seat 5:21 AM: disk 26,413 MB, used 14,758, free 11,371; dusk-knight/.git 891 MB; dusk-knight 2,607; dk-ra 764; dk-pr7 1,289; /tmp 1,734; ~/.cache 420.
+- MAILS: 5:17 fr5; 5:18 knight painter (yes), effects painter (measure yes, prune step, filter ask), fr5 (stop), fr4, scaffold (low), landing builder (fr4 cannot; my seat offered; sa80 figures asked), lead (alarm, six points); 5:20 lead low (fifth's weight; fr5 through), fr4 low, fr5 low; 5:22 scaffold (high), effects painter low, fr4 low, lead high x2 (asks on .vitest-cache for scaffold [my pick YES] and fr4 [my pick NO]; gain 170 MB; sa80 first figure) and (pr69 (4) line: the drive told as the played game is truer; READ game.ts l.2124, load.ts l.39-55, index.ts l.706-719, check l.266, tally __pictureMemory; bounds).
+- AWAITED: lead on .vitest-cache (scaffold, fr4), FINISH/ABORT for scaffold; landing builder's seat figures (sa80 one mail owed); app builder's head for the first-press cure (probe /tmp/k1-press-profile.mjs, three presses; pages kept); keeper's next row; fr5's and knight painter's closing mails (prune step for fr5: five terms).
+- 5:23 AM scaffold builder (high): lead's FINISH (sb53, 5:21): merge committed + pushed 4b81b26bf338965244d22065cc5f23e1d7b82142, tree clean, 1,245 MB; sb53 "you remove nothing by hand", step left to my word. My 5:23 (high): "scaffold builder, remove dist yourself" (pr41 (b)), that folder alone, between two single files, df before/after. Lead told low 5:23. AWAITED: his df.
+- 5:24 AM landing builder (low): sa80 figures (4,974 MB free of 25,189; count 13,186; size 152,036 KB; in-pack 756,369; packs 604; size-pack 1,847,263 KB; pp 1,894; 7 sparse lines; 45,357 left out, 34,181 in tree; assets-src WHOLE 6,694; references but drafts (491); research in part (984); .git 1,984; node_modules 1,206; dist 157; out 187; public 97; /tmp/lb 661; most disk of whole list NOT MEASURED); SLIP: 5:18 plain checkout --detach drew one pack of 5,218 MB to 0 MB free at 5:20, fetch died, tmp_pack removed alone, df 4,977, head laid own way.
+- 5:25 AM landing builder (high): LOT 1 OF 6 (440 files, main.lot1.txt md5 05ae2349cafff5ba8f0a9f8f120e82df) on main 567ee9a4 (tree f1048e78b8c1302c01e2e289513005617afc8725). My 5:26: lead high (A fault, B sa80 pick = landing builder's seat, C lot taken, pr54 reading); landing builder high (taken; one question on his store 1,847 MB vs originals 6,694 MB).
+- 5:26 AM MEASURED: work/PICKS.md blob b184ed8790b7d6150611aab747d85779646fe86f (1,723,759 B) absent, drawn alone in 0.74 s; checkout --detach under no-fetch flag; HEAD 567ee9a4, tree f1048e78, status 0, cut md5 b64c2e2b same; free 11,371 -> 11,370; packs 76, pp 1. Run /tmp/k1-lot1/run.sh began 5:27 AM (data.mjs then the 440 in one run; json report /tmp/k1-lot1/report.json).
+- 5:27 AM giants painter (low): before own ride, at most two stills ~7 MB each under /tmp/wt/out/work/giants/w10-phone; 1,728 MB; no fetch, no checkout. No answer owed.
+- 5:29 AM LEAD pr84: (1) scaffold: YES .vitest-cache, that folder alone, df to me; dist word stands. (2) fr4: removes nothing more, lot to a seat with room. (3) gain noted. (4) pr69 (4) TAKEN; RULED: the played picture memory check gets a switch of its own that tells the drive as the played game does; recording drive keeps the ruling of Dec 6; no bound moves; a row with the keeper, after the sixth. "The moment of a lands load, which neither road counts, is yours to measure once on a built page when your lot is through: its size and its length, one line." (5) WANTS the one line to the seats (laying main his road, never a plain checkout), low to every seat. (6) sa80: THE LANDING BUILDERS SEAT is the one seat kept whole; every laying there his road; his answer on the originals only if it changes the pick. (7) LOT 1: YES, his word; NOT RUN FOR THE TREE files listed to landing builder and him. (8) sheets builder: the check counts level 10 of land 1 whole though played in two parts: "one line from you after the sixth on whether the check should count by part; no check moves now." (9) giants painter drops step pictures and four stills on gp197, df before/after to me.
+- 5:29 AM kit builder (high): asks how to lay main under bb6e0308256e481a93d24e09f201a95121492915 (agent/world-kit-lands; 37 ahead, 1,600 behind, base 8d5ac29f8949d2f7a1ae0fb663632383a93a5ccf, 92 files); count 2495, size 220028, in-pack 139897, packs 1144, size-pack 2659791, pp 730; 9,082 MB free of 25,189. My answer (high, stamped 5:35): YES, seven steps, bound 1,000 MB.
+- 5:32 AM knight painter (high): MERGE DONE: fetch of main 18 s 2,948 -> 2,416 (532 MB, commits+trees alone); one fetch of 1,303 blobs by id 5 s -> 2,251 (165 MB); merge under no-fetch flag 3 s -> 2,235; 713 MB in all; HEAD b7c5df011bac8a0dc0b693cc379ca066f3169a2f pushed, read back; packs 584 -> 587; size-pack 12,972,942 -> 13,687,059 KB; pp 96 -> 625; loose 2276, 247,641 KB; tests 69 files 767 tests 754 passed 13 failed (outline-judge, his clone's); tsc 0; build 0 (2,224 -> 2,067 -> 2,224); marks 417 s exit 0; sparse 459 lines md5 e1f7d046961a84902fe62bbb16b2476a; 2,224 MB. My answer (high): prune step on five terms after his report commit is on origin; asked his fetch command.
+- Mails stamped 5:35: kit builder, knight painter, effects painter (low: fetch command asked), fr4 (lead's word), scaffold (lead's word), lead (low). Stamped 5:37: the one line to 40 seats (all but lead, me, landing builder), low, all delivered. (CHECK: stamps typed off the 5:33 read; clock read after: see below.)
+- SLIP: the mails stamped 5:35 and 5:37 AM went out at 5:33-5:34 AM by the clock (read 5:34 after them); stamps typed without a fresh read. Say to the lead in the next mail.
+- 5:34 AM lords builder (high): merged main under agent/lords-sweep-seam ~5:24-5:26 without my word; fetch 0 MB, merge+push 3 MB (5,236 -> 5,233); one file met tests/lands/la5/elite-cards.test.ts; count 2737, size 27523, in-pack 367041, packs 364, size-pack 8699146, pp 2060. My 5:35 low: offer of the prune step (five terms).
+- 5:34 AM keeper (high): asks word for one merge of main under 52cbe376 on agent/phase2-map (pm181); 12,674 MB; count 1019, size 372548, in-pack 229793, packs 40, size-pack 1323502, pp 242; sparse on /work/ and /kit/. My YES 5:35 (high).
+- 5:35 AM sheets builder (high): asks word for merge of main under 1f6bac6f38fdac530d9265bcaed4fe86a830764e (agent/world-sheets-table; sh44, sh45); 4,237 MB; count 2333, size 372396, in-pack 156384, packs 1561, size-pack 8042091, pp 1010; stop line 2,600. My YES 5:35 (high): without -X no-renames; prune step after push.
+- 5:35 AM lead low: lords builder, the two words given, my stamp slip, lot at 32 of 440.
+- 5:36 AM screens helper 2 (low): merged main ~5:28 without my word: fetch 1 MB (2,212 -> 2,211), merge --no-ff six knots -> 2,138; commit b965eb836b739d3ef391b3d0952a3f40b6b88d66 not pushed yet; 2,120 MB now; count 4340, size 50613, in-pack 703389, packs 4001, size-pack 8367480, pp 2693.
+- 5:36 AM knight painter (high): PRUNE DONE: report commit cfd5b42223e4f11bddbed5939aae1a99bff555bd pushed/read back; count 2281 -> 1656; size 248,077 -> 166,772 KB; packs 587; pp 625 -> 0; df 2,224 -> 2,303 (79 MB). FETCH CAUSE (MEASURED by him, verify-pack -v under the flag; reading STATED, git 2.53.0): command `git fetch origin main --no-tags`; it wrote TWO packs: 12:19:43 UTC 1,859,961 B (1,275 commits, 6,196 trees, no blob; .promisor 57 B) = main as it came; 12:20:00 UTC 556,414,761 B, .promisor EMPTY: 35 commits, 173 trees, 1,275 blobs, all 35 commits ancestors of his own old head (d3c3de65 and before; 1,096 of the blobs on main under his folders); NOT downloaded: git made it there (local objects a fetched promisor pack points at are packed again into a promisor pack). So a seat pays at its first fetch of a main that has taken its own commits about the weight of its own landed pictures.
+- 5:37 AM capture builder (low): merged main under agent/capture-o2013 at 5:08 without my word: fetch <1 MB (4,897 -> 4,896), plain merge ~200 MB (-> 4,696), one conflict tests/tools/skips.list.ts by hand; 4,681 MB; count 2809, size 194016, in-pack 261056, packs 523, size-pack 9267381, pp 1639; laying of main for cap70 at 5:36 by my road: 54 paths, 49 ids, 0 lacking, checkout --detach under flag, df same.
+- 5:37 AM keeper (low): MERGE DONE ed7771cd31437ed5134a486ca5636fa6b3e5cbab (52cbe376 + main), no clash, differs from main in work/OWED.md alone; df 12,674 -> 12,672 (fetch 2) -> 12,665 (30 blobs by id, 7) -> 12,419 (plain merge 246 MB; what it drew UNKNOWN); count 1022, size 372560, in-pack 239192, packs 43, size-pack 1582206, pp 242.
+- 5:37 AM contract builder (low): at 5:17 plain checkout --detach of main on dk-t64 (from 5034bedc): drew little (5.9 G before/after; 5,975 at 5:27); two adds to the cut -> 5,973; now 5,944; count 6209, size 90,627 KB, in-pack 217,530, packs 603, size-pack 8,343,430 KB, pp 4,262; rides lot 6 since 5:28.
+- 5:38 AM fr6 (low): at 5:20 fetch 1 MB (6,863 -> 6,862), plain merge --ff-only from caf5e0f3 211 MB (-> 6,651), build exit 0 (6,636); one git diff --stat without the flag; now 6,592; count 7218, size 85089, in-pack 175964, packs 192, size-pack 7261023, pp 348.
+- 5:39 AM lords builder (high): PRUNE DONE: 5,233 -> 5,254 (21 MB); count 2745 -> 685; size 27567 -> 5734; pp 2060 -> 0; packs 364.
+- 5:40 AM scaffold builder (low): 1,240 -> 1,396 (dist 157) -> 1,891 (.vitest-cache 496); tree clean on 4b81b26b.
+- 5:40 AM fr3 (low): ~5:17 fetch + plain checkout --detach of main + build: 7,371 -> 7,347; now 7,341; count 300, size 2,212 KB, in-pack 349,751, packs 115, size-pack 7,280,237; ride of built page since 5:29:58.
+- 5:40 AM (his clock 5:42) knight painter (high): asks room for a ride (tell-now.mjs, vite + one headless browser, bound 150 MB, df 2,303); second ride on a second word.
+- 5:40 AM (his 5:44) giants painter (low): dropped on gp197: 1,714 -> 1,897; Warchief stills 15 MB under out/work/giants/la6; own rides next (pack 106 MB + stills 60), stop at 1,600; 1,891 now.
+- 5:41 AM screens and app builder (/root/screens_app_builder, 'G'; = the app builder) (high): asks word for one merge of main under 506577be (sa91 (2)); 2,298 MB; count 6444, size 59019, in-pack 785373, packs 808, size-pack 9955823, pp 4787; main fetched 5:04 (4 MB); 2,426 paths differ, 1,644 in his cone, 48 blobs lacking; plan: one fetch of 48 by id, merge under the flag.
+- Mails 5:41: knight painter (ride yes; cause taken), sheets builder, kit builder, effects painter (low), lead low (eight seats).
+- 5:42 AM fr1 (low): ~5:31 plain checkout --detach of main after git fetch origin main: 6,648 -> 6,648 -> 6,632 (16 MB); now 6,625; count 190, size 2681, in-pack 469969, packs 204, size-pack 7557985, pp 5.
+- 5:41 AM my YES (high) to the screens and app builder (six terms, prune step after push; asked the full sha of his first-press cure).
+- 5:43 AM enemies builder (high): asks word for merge of main under 0c57c1ab (agent/enemies-sapper, /tmp/wtm); 1,703 MB; count 4415, size 50306, in-pack 677313, packs 744, size-pack 9012250, pp 2999.
+- 5:43 AM my answer to enemies builder (high): not the merge yet; step 1 prune (five terms), step 2 fetch of main alone, step 3 count under the flag; du figures asked.
+- 5:43 AM fr10 (low): by my road 5:39-5:40: fetch of main by sha 1 MB (12,549 -> 12,548); packs 34 -> 35; diff-tree 612ae2f4 vs main 1,667 paths, 1,336 held, 1,225 ids, 0 lacking; laying under flag -> 12,532; build + copy /tmp/pages/main2 157 MB -> 12,373; shallow file 6 lines untouched.
+- 5:45 AM scene builder (low): merged main at 5:15 on sc218 without my word: fetch 0 MB (2,648), merge --no-ff 258 MB (-> 2,390); now 2,372; count 2931, size 94611, in-pack 231444, packs 1151, size-pack 10278840, pp 580.
+- 5:46 AM enemies builder (high): step 1 NOT DONE (29 local heads never pushed + one stash; dry count 2,999); step 2 fetch 2 MB (1,703 -> 1,701; packs 745; size-pack 9014336); step 3: base caf69e9890e285ad747d1ef3ae11137a257febf8; 1,749 paths differ, 1,581 in his tree, 1,463 of main's blobs lacking (tests 573, assets-src 321, src 316, pipeline 154, work 29, public 23, judged 18, tools 14, replays 7, bots 3, parts 2, kit 1, config 1, ASSETS.md 1); both-changed 17; base blobs lacking 4; weight known for 640: 77.2 MB; du: .git 8,889; node_modules 2,467 (.vitest-cache 2,248); dist 156 (/tmp/wtm) + 96 (repo); /tmp 3,437 (wtm 3,176; /tmp/zz126 198); ~/.cache 420; df 1,678.
+- Mails 5:49: enemies builder (high: dist x2 may go pr41 (b); merge word at >=1,900; prune stays NOT DONE, term 0), lead (high: ruling asked on his .vitest-cache 2,248 and /tmp/zz126 198; my picks YES), scene builder (low: offer of the prune step).
+- 5:49 AM landing builder (low): his store lacks 11,722 of 13,668 blobs of assets-src, 19,097 of 19,191 of references, 17,568 of 21,518 of research (src, tests, public 0 missing): the tree is their only copy there; oldest pack 13.8 MB Dec 9 1:56 PM; HOW the packs went UNKNOWN (his notes do not say); any git that reads those blobs from the index draws them all again in one pack; 4,972 MB. Does not change the sa80 pick (pr84 (6): bring only if it changes).
+- 5:50 AM LEAD pr85: (a) YES enemies builder removes node_modules/.vitest-cache, that folder alone, no test running, df to me; (b) YES /tmp/zz126 after his merge is pushed; (c) LEAVE IT: term (0) stands, loose-files step stays undone on his seat; my word for his merge good; I pass (a)-(c). Scene builder's merge on sc218: the slip the lead's.
+- 5:51 AM core math builder (sound owner) (high): seat free on cm209; asks whether a lot lacks a rider; 2,057 MB; count 2491, size 24399, in-pack 187234, packs 383, size-pack 8858175, pp 1524; holds caf5e0f3.
+- 5:51 AM knight painter (high): first ride done: 2,325 -> 2,319 -> 2,324 (/tmp); now 2,323; asks second word (tougher Crossbowman, same terms); slip owned on his stamps (5:42/5:40). My YES 5:51 (high). 5:51 my answer to the sound owner (lots are the landing builder's; reckoning).
+- 5:54 AM scene builder (low): PRUNE DONE: heads 0d63c079, 77bcefaa on origin; count 2936 -> 2356; size 94991 -> 82591; pp 580 -> 0; df 2,372 -> 2,384; now 2,367.
+- 5:55 AM knight painter (high): second ride exit 1 after 66 s (no tougher Crossbowman's key in 61,298 steps), df 2,323 same; asks a third word: same driver over a list of five stored rides, up to ten minutes. 
+- 5:55 AM sheets builder (low): MERGE DONE d95e0566b53bd920106878f207c1f4d5f3b4558d pushed/read back, no clash: 4,237 -> 4,044 (fetch of main 8 s, 193 MB) -> 3,988 (1,554 of 1,561 blobs, 9 s; ended "bad revision 17e3a3f8... did not send all necessary objects": the fetch names his own commits as have and seven blobs reachable from them under references/approved were left out; CURE: -c fetch.negotiationAlgorithm=noop before fetch: 1 s, all seven) -> 3,966 -> 3,769 (merge under flag --no-ff 5 s, "Merge made by the 'ort' strategy", then exit 128 from the summary: "could not fetch 53c77a1a..."; commit whole, status empty); 2,311 paths differ (base bcd4149b), 130 both sides, 2,073 held, 1,983 wanted, 1,561 lacking; prune: count 2349 -> 1029, size 372460 -> 60864, pp 1320 -> 0, packs 1568; df 4,186 after (417 MB back); cost 468 MB before prune, 51 after; speed: cat-file --batch-check < ids under a second vs 71 s loop.
+- 5:56 AM fr4 (low): 1,616 MB (17 MB his /tmp/plan; 14 MB one file OWED.live.md); count 782, size 13374, in-pack 795014, packs 377, size-pack 7387178, pp 66; HEAD 8ca373a0; asks may the 14 MB go.
+- Mails 5:56: knight painter third YES (high); the two corrections to all 41 seats (low; high to app, enemies, kit builders): noop switch for blobs by id; --no-stat for a merge under the flag (MY SLIPS: line of "5:37" lacked both); fr4 (the lead's to give); lead low (ask on fr4's 14 MB, pick YES; sheets builder done; scene builder prune; knight painter rides; landing builder's answer; lot 336 of 440).
+- 5:58 AM enemies builder (high): MERGE DONE 4132f9edab1682b52a4e69729b6613ff3d39dca7 pushed/read back; df 1,703 -> 1,701 -> 1,678 -> 3,926 (.vitest-cache removed 5:51) -> 3,853 (1,348 blob ids, 0 lacking) -> 3,791 (merge under flag, 4 clashes) -> 3,788 -> 3,772 (pushed) -> 3,968 (/tmp/zz126 removed); 4 clashes settled by his own pick before the landing builder's word (tests/tools/skips.list.ts, tests/sim/integration/houndmaster-withdrawal-ride.test.ts, work/reports/boss_builder.md, work/reports/boss_roles_builder.md); status named b7103e25 (rename detection) -> -c status.renames=false; count 4474, size 52730, in-pack 686197, packs 746, size-pack 9088276, pp 2999; prune NOT DONE; dists stand.
+- LOT 1 MEASURED: run exit 0, 1,888.6 s (5:27:16-5:58:45); Test Files 439 passed | 1 skipped (440); Tests 6131 passed | 3 expected fail | 10 skipped | 3 todo (6147); Duration 1886.86s; skipped file tests/sim/boss/lords/live-shape.measure.test.ts (8); 2 skipped in tests/scenes/level/warning-seen.test.ts; todo 2 tests/sim/boss/giant-last-resort.test.ts, 1 tests/sim/boss/lands-moments.test.ts; stderr 0; status 0/0; free 11,370 -> 11,340; run.out md5 34d0eac38a3f4258145f8eaba569d8a6 (447,106 B), report.json md5 78133b21fa2a530bc92ced5d91076c1a (3,369,865 B); longest ride-list 901 s, warlord-stored-rides 215, land1-late-rides-painted 198, chest-seen-while-it-lies 156, fireball_quiver_spots 103. Mailed 5:59 landing builder (high, run.out attached) and lead (high, with the enemies builder's close). Script /tmp/k1-lot1/run.sh (into the record whole).
+- 5:58 AM pipeline builder (high): asks word for one merge of main under add0ac07ea02836e3688bfbc402210ac8059cf76 (agent/pipeline_builder-o3043-carry) in dusk-knight; main held (2 MB), 206 blobs by id (45 MB), 0 lacking; plan: checkout of his head under flag, merge --no-stat --no-ff under flag; knot parts/SCREENS.md made anew; 2,718 MB; count 5128, size 134373, in-pack 424324, packs 1086, size-pack 9073847, pp 3940.
+- 6:00 AM fr9 (low): 5:25 fetch + plain checkout --detach of main in dk-signs (from 9e461318): 10,527 -> 10,524; 10,497 after lot 2 (440 files); packs 52, in-pack 140,771, size-pack 1,382,253 KB. 5:59 my YES to the pipeline builder (five terms, prune step after push).
+- 6:04 AM lead high: the load-moment line (pr84 (4)). 6:04 AM sound owner (low): O3107 lays main by my road into a copy tree; 2,046 MB. My 6:05 low: go on; stop under 1,700; copy tree's weight asked.
+- 6:05 AM knight painter (high): third ride done, exit 0, sheet written, scratch removed: 2,323 -> 2,317 -> 2,316 -> 2,322 (/tmp); next: his test list, tsc, one whole build (df over 1,600), marks under the flag, commit, push. No answer owed.
+
+### OWED AND AWAITED AT THE CLOSE OF THIS ENTRY
+
+- AWAITED from seats: the app builder's FULL sha for his cure of the first press (then: build on my seat, `/tmp/k1-press-profile.mjs`, three presses, beside the two kept pages); the closing mails of the kit's builder, the app builder, the data's builder, floor reader 5 (then his step on the five terms), the sound owner (his copy tree's weight); the second screens' helper's push; the scaffold builder's and the giants painter's next figures.
+- AWAITED from the lead: his word on floor reader 4's 14 MB (/tmp/plan/OWED.live.md; my pick YES).
+- OWED by me: after the sixth, one line on whether the check should count level 10 of land 1 by part (pr84 (8)); my two cures of the check ((a) the red line names the pictures held; (b) NOT PLAYED instead of FAIL), a failing test first, ONE head, over the new main with 860c6ba1; the keeper's next row.
+- NOT DONE, offers on the five terms where an owner says yes and no run stands: boss roles 2,687; elites 2,253; bosses 2,234; contract builder 4,262 (rides lot 6); landing builder 1,894; weapons builder 1,692; capture builder 1,639; sound owner 1,524; riders 1,409; rider field 1,272; weapons helper 1,120; kit 730; scaffold 708; floor reader 7 461; floor reader 6 348; keeper 242. The enemies builder's 2,999 stays by the lead's pr85 (c).
+
+### THE SCRIPT OF LOT 1 (`/tmp/k1-lot1/run.sh`, md5 038c45ca2613854dac8720d11575e6e0)
+
+```sh
+#!/bin/bash
+# K1: lot 1 of 6 of the whole test list on main 567ee9a466656a93f6da0c69238ac5473a6f54e5 (the landing builder's mail of 5:25 AM): node pipeline/data.mjs, then the 440 listed files in ONE run of the runner, alone.
+cd /home/user/workspace/dk-ra || exit 9
+O=/tmp/k1-lot1
+t() { date +%s.%N; }
+stamp() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+fr() { df -B1000000 /home/user | tail -1 | awk '{print $4}'; }
+echo "head $(GIT_NO_LAZY_FETCH=1 git rev-parse HEAD) tree $(GIT_NO_LAZY_FETCH=1 git rev-parse HEAD^{tree})" > $O/times
+echo "free before $(fr) MB" >> $O/times
+a=$(t); echo "data begins $(stamp)" >> $O/times; node pipeline/data.mjs > $O/data.out 2> $O/data.err; echo "data exit $? seconds $(echo "$(t) - $a" | bc)" >> $O/times
+GIT_NO_LAZY_FETCH=1 git status --short > $O/status-before.txt
+a=$(t); echo "run begins $(stamp)" >> $O/times
+npx vitest run $(tr '\n' ' ' < $O/main.lot1.txt) --reporter=default --reporter=json --outputFile=$O/report.json > $O/run.out 2> $O/run.err
+echo "run exit $? seconds $(echo "$(t) - $a" | bc)" >> $O/times
+( while :; do sleep 0; break; done )
+GIT_NO_LAZY_FETCH=1 git status --short > $O/status-after.txt
+echo "free after $(fr) MB" >> $O/times
+echo "done $(stamp)" >> $O/times
+```
+
+### THE PROBE OF THE LOAD'S MOMENT, WHOLE (`/tmp/k1-load-moment.mjs`, md5 ac5f36da3ca7521167a5c9b76fbf2cca)
+
+```js
+// K1 probe (the lead's pr84 (4)): THE MOMENT OF A LAND'S LOAD ON A BUILT PAGE, which neither road of the picture memory check
+// counts: the unpacked pictures (bitmaps, four bytes a pixel) of the land's sheets, alive between their making and their closing
+// once the sheet is on the card (src/world/sheets/load.ts `carded`), BESIDE what the card holds meanwhile. ITS SIZE AND ITS LENGTH.
+// node /tmp/k1-load-moment.mjs --dist=<built page> --out=<folder> [--windows=wide,ipad] [--runs=1] [--stand=2900] [--after=3000]
+//   (run in a tree for its tools alone: tools/browser.mjs, tests/doorways/*.mjs, src/app/doorways/picture-memory.mjs)
+// THE ROAD is a player's: a new browser, the address alone, the page's own clock; the Title stands `stand` ms after ready; RIDE by
+//   the MOUSE; watched until the ride's first picture and `after` ms more.
+// WHAT IS COUNTED, by a script laid in before the page's own:
+//   - every bitmap that reaches the page: one the page's own call makes (createImageBitmap on the main thread) and one a WORKER
+//     hands over (the engine's loader decodes a sheet's file in a worker of its own and posts the bitmap; the asking is read off
+//     Worker.postMessage, so a worker's bitmap carries the ADDRESS of its file); width x height x 4 bytes, from its arrival;
+//   - every close of a bitmap (ImageBitmap.prototype.close), its size read before the closing;
+//   - at each of these, and at each picture of the page (requestAnimationFrame), the card's own count beside it
+//     (window.__pictureMemory.liveBytes, TALLY_SCRIPT of src/app/doorways/picture-memory.mjs, the check's own ledger).
+//   A bitmap never closed stays counted to the end (the browser's sweeping of it is not seen here). A bitmap is a LAND'S where its
+//   address lies under assets/la<N>/ ; others are said apart (the kit's own, the common pack's, the one-pixel blank).
+// MB = 1,000,000 B.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve, join } from 'node:path';
+const here = (p) => pathToFileURL(resolve(p)).href;
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? `--${k}=${d}`).split('=').slice(1).join('=');
+const DIST = resolve(arg('dist', 'dist')); const RUNS = Number(arg('runs', '1')); const OUT = arg('out', '/tmp/k1-load'); const STAND = Number(arg('stand', '2900')); const AFTER = Number(arg('after', '3000'));
+const WINDOWS = arg('windows', 'wide,ipad').split(',');
+mkdirSync(OUT, { recursive: true });
+const { launch, serveDist } = await import(here('tools/browser.mjs'));
+const { openedAs } = await import(here('tests/doorways/window-opened.mjs'));
+const { standInRoads } = await import(here('tests/doorways/stand-in-roads.mjs'));
+const { liveScreens } = await import(here('tests/doorways/live-screens.mjs'));
+const { TALLY_SCRIPT } = await import(here('src/app/doorways/picture-memory.mjs'));
+const LIVE = liveScreens();
+const [ON, ID] = standInRoads(LIVE)[0].in.at(-1);
+const WATCH_SCRIPT = `(() => {
+  const K = (window.__k1load = { ev: [], frames: [], asked: {}, live: 0, peak: 0 });
+  if (typeof ImageBitmap === 'undefined') return;
+  const born = new WeakMap();
+  const card = () => { const m = window.__pictureMemory; return m ? m.liveBytes : -1; };
+  const note = (kind, bytes, w, h, from) => { K.live += kind === 'close' ? -bytes : bytes; if (K.live > K.peak) K.peak = K.live; if (K.ev.length < 20000) K.ev.push({ t: performance.now(), kind, w, h, bytes, from, live: K.live, card: card() }); };
+  const arrive = (b, how, from) => { if (!(b instanceof ImageBitmap) || born.has(b)) return; const bytes = b.width * b.height * 4; born.set(b, { bytes, from }); note(how, bytes, b.width, b.height, from); };
+  const own = window.createImageBitmap;
+  if (typeof own === 'function') window.createImageBitmap = function (...a) { return own.apply(this, a).then((b) => { arrive(b, 'made', 'page'); return b; }); };
+  const close = ImageBitmap.prototype.close;
+  ImageBitmap.prototype.close = function () { const k = born.get(this); const w = this.width, h = this.height; if (k && !k.shut) { k.shut = true; note('close', k.bytes, w, h, k.from); } else if (!k && w * h > 0) { K.ev.push({ t: performance.now(), kind: 'close-unseen', w, h, bytes: w * h * 4, from: '?', live: K.live, card: card() }); } return close.apply(this, arguments); };
+  const W = window.Worker;
+  if (typeof W === 'function') {
+    const post = W.prototype.postMessage;
+    W.prototype.postMessage = function (m, ...r) { try { if (m && m.uuid !== undefined && Array.isArray(m.data) && typeof m.data[0] === 'string') K.asked[m.uuid] = m.data[0]; } catch {} return post.call(this, m, ...r); };
+    window.Worker = new Proxy(W, { construct(T, a) { const w = new T(...a); w.addEventListener('message', (e) => { try { const d = e.data; const b = d && d.data; if (b instanceof ImageBitmap) arrive(b, 'handed', K.asked[d.uuid] ?? 'worker'); } catch {} }); return w; } });
+  }
+  const turn = () => { const g = window.game; let laid = ''; try { laid = String(g && g.laid ? g.laid() : ''); } catch {} if (K.frames.length < 6000) K.frames.push({ t: performance.now(), laid, live: K.live, card: card() }); requestAnimationFrame(turn); };
+  requestAnimationFrame(turn);
+})();`;
+const site = await serveDist(DIST);
+const wait = (ms) => new Promise((d) => setTimeout(d, ms));
+const mb = (b) => (b / 1e6).toFixed(1);
+const land = (from) => /(^|\/)assets\/la\d+\//.test(String(from));
+console.log(`# page ${DIST}; RIDE (${ID}) by the mouse from the Title; a new browser a run; the Title stands ${STAND} ms after ready; watched ${AFTER} ms after the ride's first picture; windows ${WINDOWS.join(', ')}; runs ${RUNS}; tools of ${process.cwd()}`);
+for (const name of WINDOWS) for (let r = 1; r <= RUNS; r++) {
+  const { browser } = await launch({});
+  const context = await browser.newContext(openedAs(name).context);
+  await context.addInitScript(TALLY_SCRIPT);
+  await context.addInitScript(WATCH_SCRIPT);
+  const page = await context.newPage();
+  const faults = []; page.on('pageerror', (e) => faults.push(String(e.message)));
+  await page.goto(site.url);
+  await page.evaluate(async () => { await window.showcase.ready; });
+  await wait(STAND);
+  const p = await page.evaluate(([o, c]) => {
+    const g = window.game; const l = String(g.laid ? g.laid() : `${g.screen().id}/`);
+    if (![o].flat().some((s) => l.startsWith(`${s}/`))) return null;
+    const cv = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0]; const rc = cv.getBoundingClientRect();
+    const k = g.controls().find((b) => b.id === c && b.enabled !== false && !b.unseen);
+    return k ? { x: rc.left + ((k.x + k.width / 2) / cv.width) * rc.width, y: rc.top + ((k.y + k.height / 2) / cv.height) * rc.height, now: performance.now(), live: window.__k1load.live, card: window.__pictureMemory.liveBytes } : null;
+  }, [ON, ID]);
+  if (p === null) { console.log(`NO BOX of ${ID} in ${name}`); process.exit(1); }
+  await page.mouse.click(p.x, p.y);
+  let rode = false;
+  for (let i = 0; i < 600; i++) { const l = await page.evaluate(() => String(window.game.laid())); if (LIVE.some((s) => l.startsWith(`${s}/`))) { rode = true; break; } await wait(100); }
+  await wait(AFTER);
+  const K = await page.evaluate(() => ({ ev: window.__k1load.ev, frames: window.__k1load.frames, live: window.__k1load.live, peak: window.__k1load.peak, card: window.__pictureMemory.liveBytes, cardPeak: window.__pictureMemory.peakBytes, level: (() => { try { return String(window.game.laid()); } catch { return ''; } })() }));
+  await context.close(); await browser.close();
+  const T = (t) => Math.round(t - p.now);
+  const rideAt = K.frames.find((f) => f.t > p.now && LIVE.some((s) => f.laid.startsWith(`${s}/`)));
+  // THE LAND'S BITMAPS, from the press on: alive bytes after each of its events.
+  const evs = K.ev.filter((e) => e.t >= p.now);
+  let alive = 0; let peak = { alive: 0, t: null, card: 0, all: 0 }; let both = { sum: 0, t: null, alive: 0, card: 0 }; const line = [];
+  for (const e of evs) {
+    if (land(e.from)) { alive += e.kind === 'close' ? -e.bytes : e.bytes; line.push({ ms: T(e.t), kind: e.kind, mb: mb(e.bytes), size: `${e.w}x${e.h}`, file: String(e.from).split('/').slice(-2).join('/'), aliveMb: mb(alive), cardMb: mb(e.card) }); }
+    if (alive > peak.alive) peak = { alive, t: T(e.t), card: e.card, all: e.live };
+    if (alive + e.card > both.sum) both = { sum: alive + e.card, t: T(e.t), alive, card: e.card };
+  }
+  const mine = evs.filter((e) => land(e.from)); const first = mine[0]; const lastClose = [...mine].reverse().find((e) => e.kind === 'close');
+  const made = mine.filter((e) => e.kind !== 'close'); const shut = mine.filter((e) => e.kind === 'close');
+  // how long any bitmap of the land was alive, and how long over half the peak
+  let over0 = 0, overHalf = 0, a = 0, prev = null; for (const e of mine) { if (prev !== null) { if (a > 0) over0 += e.t - prev; if (a > peak.alive / 2) overHalf += e.t - prev; } a += e.kind === 'close' ? -e.bytes : e.bytes; prev = e.t; }
+  const others = evs.filter((e) => !land(e.from) && e.kind !== 'close' && e.kind !== 'close-unseen');
+  const cardAfter = Math.max(...K.frames.filter((f) => f.t >= p.now).map((f) => f.card));
+  // everything unpacked that the probe saw alive (the land's and the page's own) and the card, together, from the press on
+  let whole = { sum: 0, t: null, bitmaps: 0, card: 0 }; for (const x of [...evs, ...K.frames.filter((f) => f.t >= p.now)]) { if (x.card >= 0 && x.live + x.card > whole.sum) whole = { sum: x.live + x.card, t: T(x.t), bitmaps: x.live, card: x.card }; }
+  const cardAtRide = rideAt?.card ?? -1;
+  const out = { page: DIST, window: name, run: r, rode, laidAtEnd: K.level, rideMs: rideAt ? T(rideAt.t) : null, atPress: { bitmapsMb: mb(p.live), cardMb: mb(p.card) }, land: { made: made.length, closed: shut.length, bytesMade: made.reduce((s, e) => s + e.bytes, 0), firstMs: first ? T(first.t) : null, lastCloseMs: lastClose ? T(lastClose.t) : null, aliveAtEndMb: mb(alive), peakAliveMb: mb(peak.alive), peakAtMs: peak.t, cardAtPeakMb: mb(peak.card), mostTogether: { mb: mb(both.sum), atMs: both.t, bitmapsMb: mb(both.alive), cardMb: mb(both.card) }, aliveMs: Math.round(over0), overHalfPeakMs: Math.round(overHalf) }, card: { mostFromPressMb: mb(cardAfter), atRideMb: mb(cardAtRide), atEndMb: mb(K.card), pagePeakMb: mb(K.cardPeak) }, otherBitmapsFromPress: { made: others.length, bytes: others.reduce((s, e) => s + e.bytes, 0), from: [...new Set(others.map((e) => String(e.from).split('/').slice(-2, -1)[0] ?? e.from))] }, allBitmapsAliveAtEndMb: mb(K.live), allTogetherMost: { mb: mb(whole.sum), atMs: whole.t, bitmapsMb: mb(whole.bitmaps), cardMb: mb(whole.card) }, faults: faults.length, line };
+  writeFileSync(join(OUT, `${name}-run${r}.json`), JSON.stringify(out, null, 1) + '\n');
+  console.log(`== ${name} run${r}: rode ${rode} (${K.level}); PRESS TO THE FIRST RIDE PICTURE ${out.rideMs} ms; faults ${faults.length}`);
+  console.log(`   THE LAND'S UNPACKED PICTURES: ${made.length} made, ${mb(out.land.bytesMade)} MB in all; ${shut.length} closed; alive at the end ${out.land.aliveAtEndMb} MB`);
+  console.log(`   SIZE: the most alive at once ${out.land.peakAliveMb} MB, ${peak.t} ms after the press, the card then ${out.land.cardAtPeakMb} MB; the most of both together ${out.land.mostTogether.mb} MB at ${both.t} ms (bitmaps ${out.land.mostTogether.bitmapsMb}, card ${out.land.mostTogether.cardMb})`);
+  console.log(`   LENGTH: the first arrived ${out.land.firstMs} ms after the press, the last closed ${out.land.lastCloseMs} ms: ${out.land.lastCloseMs - out.land.firstMs} ms; some alive for ${out.land.aliveMs} ms, over half the peak for ${out.land.overHalfPeakMs} ms`);
+  console.log(`   THE CARD by the check's own ledger: at the press ${out.atPress.cardMb} MB; the most from the press on ${out.card.mostFromPressMb} MB; at the ride's first picture ${out.card.atRideMb} MB; at the end ${out.card.atEndMb} MB; the page's peak ${out.card.pagePeakMb} MB`);
+  console.log(`   other bitmaps from the press on: ${others.length}, ${mb(out.otherBitmapsFromPress.bytes)} MB (${out.otherBitmapsFromPress.from.join(', ')}); all bitmaps alive at the press ${out.atPress.bitmapsMb} MB, at the end ${out.allBitmapsAliveAtEndMb} MB; ALL the probe saw alive and the card together, the most from the press on: ${mb(whole.sum)} MB at ${whole.t} ms (bitmaps ${mb(whole.bitmaps)}, card ${mb(whole.card)})`);
+}
+await site.close?.();
+process.exit(0);
+```
+
+### ITS PRINT, WHOLE (`/tmp/k1-load/main-567ee9a4.out`, md5 154a99beb35bb3db1710df097a976d4f)
+
+```text
+# page /home/user/workspace/dk-ra/dist; RIDE (menu.title.ride) by the mouse from the Title; a new browser a run; the Title stands 2900 ms after ready; watched 3000 ms after the ride's first picture; windows wide, ipad, phoneUpright, phoneSideways; runs 2; tools of /home/user/workspace/dk-ra
+== wide run1: rode true (teach_captions/teach_ride); PRESS TO THE FIRST RIDE PICTURE 1406 ms; faults 0
+   THE LAND'S UNPACKED PICTURES: 10 made, 64.1 MB in all; 10 closed; alive at the end 0.0 MB
+   SIZE: the most alive at once 64.1 MB, 691 ms after the press, the card then 20.5 MB; the most of both together 175.8 MB at 1156 ms (bitmaps 64.1, card 111.7)
+   LENGTH: the first arrived 465 ms after the press, the last closed 1229 ms: 764 ms; some alive for 764 ms, over half the peak for 570 ms
+   THE CARD by the check's own ledger: at the press 18.2 MB; the most from the press on 179.1 MB; at the ride's first picture 179.1 MB; at the end 179.0 MB; the page's peak 179.1 MB
+   other bitmaps from the press on: 42, 26.5 MB (page); all bitmaps alive at the press 159.3 MB, at the end 84.8 MB; ALL the probe saw alive and the card together, the most from the press on: 270.3 MB at 691 ms (bitmaps 249.9, card 20.5)
+== wide run2: rode true (teach_captions/teach_ride); PRESS TO THE FIRST RIDE PICTURE 1368 ms; faults 0
+   THE LAND'S UNPACKED PICTURES: 10 made, 64.1 MB in all; 10 closed; alive at the end 0.0 MB
+   SIZE: the most alive at once 64.1 MB, 792 ms after the press, the card then 20.5 MB; the most of both together 175.8 MB at 1112 ms (bitmaps 64.1, card 111.7)
+   LENGTH: the first arrived 505 ms after the press, the last closed 1185 ms: 680 ms; some alive for 680 ms, over half the peak for 404 ms
+   THE CARD by the check's own ledger: at the press 18.2 MB; the most from the press on 179.1 MB; at the ride's first picture 179.1 MB; at the end 179.0 MB; the page's peak 179.1 MB
+   other bitmaps from the press on: 42, 26.5 MB (page); all bitmaps alive at the press 159.3 MB, at the end 84.8 MB; ALL the probe saw alive and the card together, the most from the press on: 270.3 MB at 792 ms (bitmaps 249.9, card 20.5)
+== ipad run1: rode true (teach_captions/teach_ride); PRESS TO THE FIRST RIDE PICTURE 1748 ms; faults 0
+   THE LAND'S UNPACKED PICTURES: 10 made, 64.1 MB in all; 10 closed; alive at the end 0.0 MB
+   SIZE: the most alive at once 64.1 MB, 945 ms after the press, the card then 30.0 MB; the most of both together 181.1 MB at 1485 ms (bitmaps 64.1, card 117.0)
+   LENGTH: the first arrived 767 ms after the press, the last closed 1550 ms: 783 ms; some alive for 783 ms, over half the peak for 622 ms
+   THE CARD by the check's own ledger: at the press 27.9 MB; the most from the press on 182.8 MB; at the ride's first picture 182.8 MB; at the end 182.6 MB; the page's peak 182.8 MB
+   other bitmaps from the press on: 42, 26.5 MB (page); all bitmaps alive at the press 163.6 MB, at the end 84.8 MB; ALL the probe saw alive and the card together, the most from the press on: 284.2 MB at 945 ms (bitmaps 254.2, card 30.0)
+== ipad run2: rode true (teach_captions/teach_ride); PRESS TO THE FIRST RIDE PICTURE 1860 ms; faults 0
+   THE LAND'S UNPACKED PICTURES: 10 made, 64.1 MB in all; 10 closed; alive at the end 0.0 MB
+   SIZE: the most alive at once 64.1 MB, 966 ms after the press, the card then 30.0 MB; the most of both together 181.1 MB at 1550 ms (bitmaps 64.1, card 117.0)
+   LENGTH: the first arrived 666 ms after the press, the last closed 1631 ms: 965 ms; some alive for 965 ms, over half the peak for 675 ms
+   THE CARD by the check's own ledger: at the press 27.9 MB; the most from the press on 182.8 MB; at the ride's first picture 182.8 MB; at the end 182.6 MB; the page's peak 182.8 MB
+   other bitmaps from the press on: 42, 26.5 MB (page); all bitmaps alive at the press 163.6 MB, at the end 84.8 MB; ALL the probe saw alive and the card together, the most from the press on: 284.2 MB at 966 ms (bitmaps 254.2, card 30.0)
+== phoneUpright run1: rode true (teach_captions/teach_ride); PRESS TO THE FIRST RIDE PICTURE 1333 ms; faults 0
+   THE LAND'S UNPACKED PICTURES: 10 made, 64.1 MB in all; 10 closed; alive at the end 0.0 MB
+   SIZE: the most alive at once 64.1 MB, 708 ms after the press, the card then 23.5 MB; the most of both together 178.2 MB at 1096 ms (bitmaps 64.1, card 114.1)
+   LENGTH: the first arrived 446 ms after the press, the last closed 1159 ms: 713 ms; some alive for 712 ms, over half the peak for 464 ms
+   THE CARD by the check's own ledger: at the press 20.1 MB; the most from the press on 182.2 MB; at the ride's first picture 182.2 MB; at the end 182.1 MB; the page's peak 182.2 MB
+   other bitmaps from the press on: 42, 26.5 MB (page); all bitmaps alive at the press 158.7 MB, at the end 84.8 MB; ALL the probe saw alive and the card together, the most from the press on: 272.8 MB at 708 ms (bitmaps 249.3, card 23.5)
+== phoneUpright run2: rode true (teach_captions/teach_ride); PRESS TO THE FIRST RIDE PICTURE 1609 ms; faults 0
+   THE LAND'S UNPACKED PICTURES: 10 made, 64.1 MB in all; 10 closed; alive at the end 0.0 MB
+   SIZE: the most alive at once 64.1 MB, 708 ms after the press, the card then 23.5 MB; the most of both together 178.2 MB at 1364 ms (bitmaps 64.1, card 114.1)
+   LENGTH: the first arrived 488 ms after the press, the last closed 1431 ms: 943 ms; some alive for 943 ms, over half the peak for 735 ms
+   THE CARD by the check's own ledger: at the press 20.1 MB; the most from the press on 182.2 MB; at the ride's first picture 182.2 MB; at the end 182.1 MB; the page's peak 182.2 MB
+   other bitmaps from the press on: 42, 26.5 MB (page); all bitmaps alive at the press 158.7 MB, at the end 84.8 MB; ALL the probe saw alive and the card together, the most from the press on: 272.8 MB at 708 ms (bitmaps 249.3, card 23.5)
+== phoneSideways run1: rode true (teach_captions/teach_ride); PRESS TO THE FIRST RIDE PICTURE 1412 ms; faults 0
+   THE LAND'S UNPACKED PICTURES: 10 made, 64.1 MB in all; 10 closed; alive at the end 0.0 MB
+   SIZE: the most alive at once 64.1 MB, 840 ms after the press, the card then 22.3 MB; the most of both together 178.1 MB at 1177 ms (bitmaps 64.1, card 113.9)
+   LENGTH: the first arrived 559 ms after the press, the last closed 1241 ms: 682 ms; some alive for 682 ms, over half the peak for 410 ms
+   THE CARD by the check's own ledger: at the press 19.9 MB; the most from the press on 181.2 MB; at the ride's first picture 181.2 MB; at the end 181.1 MB; the page's peak 181.2 MB
+   other bitmaps from the press on: 42, 26.5 MB (page); all bitmaps alive at the press 158.7 MB, at the end 84.8 MB; ALL the probe saw alive and the card together, the most from the press on: 271.6 MB at 840 ms (bitmaps 249.3, card 22.3)
+== phoneSideways run2: rode true (teach_captions/teach_ride); PRESS TO THE FIRST RIDE PICTURE 1403 ms; faults 0
+   THE LAND'S UNPACKED PICTURES: 10 made, 64.1 MB in all; 10 closed; alive at the end 0.0 MB
+   SIZE: the most alive at once 64.1 MB, 796 ms after the press, the card then 22.3 MB; the most of both together 178.1 MB at 1170 ms (bitmaps 64.1, card 113.9)
+   LENGTH: the first arrived 579 ms after the press, the last closed 1234 ms: 655 ms; some alive for 656 ms, over half the peak for 472 ms
+   THE CARD by the check's own ledger: at the press 19.9 MB; the most from the press on 181.2 MB; at the ride's first picture 181.2 MB; at the end 181.1 MB; the page's peak 181.2 MB
+   other bitmaps from the press on: 42, 26.5 MB (page); all bitmaps alive at the press 158.7 MB, at the end 84.8 MB; ALL the probe saw alive and the card together, the most from the press on: 271.6 MB at 796 ms (bitmaps 249.3, card 22.3)
+exit 0
+```
+
 ## Dec 11, 2026, 4:46 AM (clock read) MT: A NEW PLAYER'S FIRST PRESS: THE SECOND THE TITLE STANDS UNMOVED IS new AudioContext() AT THE FIRST TAP, THE FIFTH'S AND NOT THE CURE'S (pr80, pr81); PART (2) ON trial/t65b 69dfa397: THE PICTURE-MEMORY CHECK EXIT 0, PASS 137, FAIL 0, THE PLAYED ROWS MET TO THE BYTE
 
 ### WHAT CAME (STATED by the seats)
