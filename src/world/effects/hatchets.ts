@@ -10,7 +10,7 @@
  * with `flight`, src/sim/weapons/cinder_hatchets.ts): x, y = where the hatchet was a tick ago, x2, y2 = where it
  * is; size = the hit radius, Area in it; id = the shape's own; stateSince = the tick it was loosed; endAt,
  * keptUntil = a shape the rules have let go. The evolved form's burst is a circle of one tick and is not this
- * painter's: the Fireball's blast is laid on it by the fit of weapons.ts (hatchetsOf).
+ * painter's: `hatchetBurst` below lays it, by the fit of weapons.ts (hatchetsOf).
  *
  * THE PICTURE is the weapon's own icon cut shorter in the haft by script (assets-src/fx-hatchet/cut_flight.py,
  * the lead's rule of 4:30 AM MT: "a thrown weapon's body in flight may be cut shorter in the haft by script so
@@ -23,8 +23,9 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
 import { edgeAndShadow } from '../bodies/plan';
 import RIG from '../rider/rig.json';
+import { turnOf, twice } from './open';
 import { ringLeft } from './pyre';
-import type { FrameBook } from './steel';
+import type { FrameBook, SettingsOf } from './steel';
 import { planShadow } from './stones';
 import type { StoneShadow } from './stones';
 
@@ -43,21 +44,43 @@ export const HATCHET_TONGUE = 'fx-fireball/ball';
 export const HATCHET_BURST_SETTING = 'w_hatchets_burst_radius_L_evolved';
 export const HATCHET_BURST_FRAMES: readonly string[] = ['fx-fireball/blast', 'fx-fireball/embers'];
 /**
- * THE PICTURE'S OWN FACT, MEASURED on the packer's frames (tests/world/effects/hatchet-burst.test.ts holds it to
- * them): the Fireball's blast and embers, as their painter lays them over their life (open.ts, fireballBlast),
- * paint to this many times the radius of the circle they are laid on, where a player still sees paint (the
- * picture's alpha times the opacity laid, body and glow together, 9 of 255 or more). No length of the game: a
- * share of a radius.
+ * THE PICTURES' OWN FACTS, MEASURED on the packer's frames (tests/world/effects/hatchet-burst.test.ts holds them
+ * to the frames): the Fireball's blast, and its ring of embers, each laid whole on a circle, paint to this many
+ * times that circle's radius, where a player still sees paint (the picture's alpha times the opacity laid, body
+ * and glow together, 9 of 255 or more). No length of the game: shares of a radius.
  */
 export const HATCHET_BURST_PAINT_REACH = 1.404;
+export const HATCHET_BURST_RING_REACH = 1.248;
 /**
  * PICK (a share): the frames' farthest paint is laid to end at this share of the burst's radius, a twentieth
  * inside the circle the rules hurt in. Reason, MEASURED on the stills of 2b8a077a, where it was laid to end ON
- * the circle: the screen draws the picture smoothed and a few px wider than its frame (4 to 6 px on the
- * computer's window), so the paint read 1.09 times the circle with no Area and 1.04 at the cap of Area; the
- * lead's bound is a tenth (fx90), and 1.09 leaves no room for another ground or window.
+ * the circle: the screen draws the picture smoothed and wider than its frame (5 to 6 px on the computer's
+ * window with no Area, 2 to 4 px at the cap of Area, MEASURED on the stills of 5f668708), so the paint read 1.09
+ * times the circle with no Area and 1.04 at the cap; the lead's bound is a tenth (fx90), and 1.09 leaves no
+ * room for another ground or window.
  */
 export const HATCHET_BURST_ENDS_AT = 0.95;
+/**
+ * PICKS of the burst's look, every one a share (of its life, of a size): no length or time of the game stands
+ * here. The lead's word of Dec 10, 2026, 10:17 PM MT (fx92) on the burst laid by the Fireball's own shares: its
+ * end was gone in one step (MEASURED: 0.42 of its strongest paint between its last tick and nothing), and with
+ * no Area it read as the spark of a hit.
+ */
+export const HATCHET_BURST = {
+  /** The flame is this share of its size on the first tick and whole at `fullBy` of the life (the Fireball's own two shares). */
+  from: 0.45,
+  fullBy: 0.3,
+  /** From this share of the life on the flame thins; the ring from `ringFadeFrom`. Both are nothing at the life's end. */
+  fadeFrom: 0.3,
+  ringFadeFrom: 0.45,
+  /** How they thin: what is left of the way to the end, to this power. Over 1, so the most goes first and the least last: the last step to nothing is the smallest. */
+  fall: 1.7,
+  /** THE RING RIDES OUT, which no spark of a hit does: this share of its last size on the first tick, fast first, whole at the life's end, where its farthest paint ends with the flame's. */
+  ringFrom: 0.4,
+  /** Under the whole flame a body still shows: the paint is see-through (the Fireball's own two). */
+  body: 0.6,
+  glow: 0.4,
+} as const;
 
 /**
  * The picture's own facts, MEASURED by the cut (assets-src/fx-hatchet/pieces/flight.json; held to it by
@@ -191,5 +214,38 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
       sink.picture(HATCHET_TONGUE, at.x + hx, at.y + hy, ball.wL * ts, ball.hL * ts, way, WHITE, left, ball.ax, ball.ay, false);
     }
     sink.picture(HATCHET_FRAME, at.x, at.y, f.wL * k, f.hL * k * flying, rot, WHITE, left, f.ax, f.ay, false);
+  };
+}
+
+/** Fast first, then slowing to its end. */
+const flung = (t: number): number => { const u = 1 - clamp01(t); return 1 - u * u * u; };
+/** What is left of a thing that thins from `from` of the life to nothing at its end. */
+const left = (t: number, from: number): number => Math.pow(1 - clamp01((t - from) / (1 - from)), HATCHET_BURST.fall);
+
+/**
+ * WILDFIRE VOLLEY'S BURST. It reads: x, y = the burst's middle; size = the radius the rules hurt in, Area in it;
+ * t = the share of its life (the fit counts it over the ticks the scene lists the circle). `radiusL`: the radius
+ * the Fireball's pieces were painted for (assets-src/fx-fireball/part.json).
+ * What it lays, of the Fireball's two pictures and no other: THE FLAME, flung to its whole size in the first
+ * third of the life and thinning from there; THE RING, riding out from the middle to the circle through the whole
+ * life and thinning in its second half. Both are laid so much smaller than the Fireball lays them that their
+ * farthest paint ends at HATCHET_BURST_ENDS_AT of the circle (the lead's fx90: within a tenth of the circle that
+ * hurts); nothing is cut. Under the player's `flashing` reduced and off the light is not laid and the paint
+ * stays (open.ts, twice).
+ */
+export function hatchetBurst(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0) || !(radiusL > 0)) return;
+    const [flameName, ringName] = HATCHET_BURST_FRAMES as readonly [string, string];
+    const flame = book(flameName), ring = book(ringName);
+    if (!flame || !ring) return;
+    const t = clamp01(item.t);
+    const { brightness } = settings(sink);
+    const ends = (item.size * HATCHET_BURST_ENDS_AT) / radiusL;
+    const rot = turnOf(item.x, item.y);
+    const e = (ends / HATCHET_BURST_RING_REACH) * (HATCHET_BURST.ringFrom + (1 - HATCHET_BURST.ringFrom) * flung(t));
+    twice(sink, ringName, ring, item.x, item.y, ring.wL * e, ring.hL * e, rot, left(t, HATCHET_BURST.ringFadeFrom) * brightness, HATCHET_BURST.body, HATCHET_BURST.glow);
+    const s = (ends / HATCHET_BURST_PAINT_REACH) * (HATCHET_BURST.from + (1 - HATCHET_BURST.from) * flung(t / HATCHET_BURST.fullBy));
+    twice(sink, flameName, flame, item.x, item.y, flame.wL * s, flame.hL * s, rot, left(t, HATCHET_BURST.fadeFrom) * brightness, HATCHET_BURST.body, HATCHET_BURST.glow);
   };
 }

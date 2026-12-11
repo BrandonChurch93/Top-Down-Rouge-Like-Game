@@ -10,7 +10,6 @@
 // `left` below is set and read within one call).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { EffectSettings, SettingsOf } from './steel';
-import { HATCHET_BURST_ENDS_AT, HATCHET_BURST_PAINT_REACH } from './hatchets';
 import { REACH_STATE } from './reach';
 
 // PICKS of the fit, every one a share: no length or time of the game stands here.
@@ -57,6 +56,8 @@ export interface ShapePainters {
   arrow(): WorldPainter;
   fireballBlast(settings: SettingsOf): WorldPainter;
   fireballFlight(settings: SettingsOf): WorldPainter;
+  /** Wildfire Volley's burst, the evolved Cinder Hatchets' circle of one tick (hatchets.ts, hatchetBurst). */
+  hatchetBurst(settings: SettingsOf): WorldPainter;
   horn(settings: SettingsOf): WorldPainter;
   bulwark(settings: SettingsOf): WorldPainter;
   bell(settings: SettingsOf): WorldPainter;
@@ -301,21 +302,16 @@ function lanceOf(thrust: WorldPainter, burst: WorldPainter, facts: ShapeFacts): 
  * game-plan/SOUND.md l.290, the beat `burst`): the rules lay it for one tick (src/sim/weapons/cinder_hatchets.ts,
  * burst) and the scene lists it on for its own short time with `endAt` and `keptUntil`. Until Dec 10, 2026 the
  * line laid nothing on it: a hit and its sound with nothing to see.
- * PICK (the plan names no picture and no time for it; no take): the burst's painter is THE FIREBALL'S OWN BLAST,
- * small, at the circle's radius, Area in it: Wildfire is fire, the hatchet's tongue is the Fireball's ball
- * already, and the common pack holds the frames for this weapon (held-by.json, `fx-fireball`).
+ * PICK (the plan names no picture and no time for it; no take): the burst is laid OF THE FIREBALL'S OWN TWO
+ * PICTURES, its blast and its ring of embers, by a painter of the burst's own (hatchets.ts, hatchetBurst):
+ * Wildfire is fire, the hatchet's tongue is the Fireball's ball already, and the common pack holds the frames
+ * for this weapon (held-by.json, `fx-fireball`). Until the lead's fx92 the Fireball's own painter laid it.
  * PICK (its life): `t` is the ticks since the circle was laid over the ticks from there to `keptUntil`, both
  * ends counted; on its one tick of the rules, where the scene says no `keptUntil` yet, that is 0. So it lives
  * exactly as long as the scene lists it, by the item's own words: no time of the game is typed here, and it is
  * never whole on the tick it leaves. Before the tick it was laid, after `keptUntil`, and where the circle says
  * no tick it was laid: nothing. Not in the plan's list of what a danger mark holds down (l.1208).
- * ITS REACH (the lead's word of Dec 10, 2026, 10:00 PM MT, on the first sheet: the paint reached about one and a
- * half times the circle that hurts, "a player sees fire where nothing is hurt. Bring the paints reach to within
- * a tenth of that circle at both sizes, your pick how"). PICK: the blast is laid on a circle smaller by the
- * blast's own reach (hatchets.ts, HATCHET_BURST_PAINT_REACH, a fact of the pictures held by the test), so the
- * farthest paint of the frames ends a twentieth inside the circle the rules hurt in (HATCHET_BURST_ENDS_AT: the
- * screen draws it a few px wider), with any Area. The whole picture is made smaller, nothing of it is cut away:
- * the sink clips no picture. The Fireball's own blast is not moved.
+ * Its reach (the lead's fx90) and its end and its ring (fx92) are the painter's own (hatchets.ts).
  */
 function hatchetsOf(flight: WorldPainter, burst: WorldPainter): WorldPainter {
   return (item, sink): void => {
@@ -326,7 +322,7 @@ function hatchetsOf(flight: WorldPainter, burst: WorldPainter): WorldPainter {
     const now = sink.now ?? laid;
     const last = item.keptUntil ?? laid;
     if (now < laid || now > last) return;
-    burst({ ...item, size: (item.size * HATCHET_BURST_ENDS_AT) / HATCHET_BURST_PAINT_REACH, t: (now - laid) / (last - laid + 1) }, sink);
+    burst({ ...item, t: (now - laid) / (last - laid + 1) }, sink);
   };
 }
 
@@ -482,9 +478,9 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // THE CINDER HATCHETS (game-plan/BALANCE-weapons.md l.379; the lead's ruling of Dec 6, 2026, 4:30 AM MT): a
     // capsule a hatchet in flight, from where it was to where it is, for as long as the rules list it: the
     // hatchet born at the saddle, its tongue and its sparks, over the shadow that is its hit (hatchets.ts). A
-    // circle is Wildfire Volley's burst where an evolved hatchet ends (l.379, l.393): the Fireball's own blast
-    // at the burst's radius, for as long as the scene lists the circle (hatchetsOf).
-    { look: 'cinder_hatchets', painter: hatchetsOf(of.hatchet(), of.fireballBlast(settings)) },
+    // circle is Wildfire Volley's burst where an evolved hatchet ends (l.379, l.393): its flame and its ring
+    // riding out, of the Fireball's two pictures, for as long as the scene lists the circle (hatchetsOf).
+    { look: 'cinder_hatchets', painter: hatchetsOf(of.hatchet(), of.hatchetBurst(settings)) },
     // THE RIME GLAIVE (game-plan/BALANCE-weapons.md l.527; the lead's ruling of Dec 6, 2026, 4:30 AM MT): a circle
     // the glaive in flight, out and back, over the shadow that is its hit; its trace out and its chips back where
     // the scene tells its way (glaive.ts).
