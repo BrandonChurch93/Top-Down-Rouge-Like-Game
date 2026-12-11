@@ -2,6 +2,59 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 86: a fourth sweep (seed 4) of thirty-nine changes: 35 caught, 4 stood; three gaps now held, one equal in play with its fact held (Dec 10, 2026, written 6:10 PM Mountain Time, clock read)
+
+The lead's el32 (2) and el34 ("The fourth sweep: go"). Seeds 1 to 3 are ELITES 83 to 85.
+
+HEAD: agent/elites-sweep 6753f1e66dd21b2a499b50da652e7ac93bca2417 (over main caf5e0f3; one test file, no src):
+tests/sim/enemies/elites/sweep-edges.test.ts, 28 tests to 33.
+
+The sweep. The same tool (scratch), the lines of seeds 1 to 3 left out. Seed 4 took 39 places (22 play.ts, 16
+cards.ts, 1 reads.ts). MEASURED 5:44:15 to 6:03:23 PM on agent/elites-sweep db398fdf (src = main caf5e0f3):
+35 caught, 4 stood, 0 ended by the limit; the tree clean and no worker left after it.
+
+The four that stood (line numbers of main caf5e0f3):
+
+| # | place | change | what it is | now |
+|---|---|---|---|---|
+| 1 | play.ts 511 shaped | `m.form === 'strip' && laid.line` to `\|\|` | every mark that bears a lane would be cut at its first wall, not a strip's alone. EQUAL IN PLAY, STATED by reading: a lash is cut the same way seven lines above (its sweep says `clip`), and a rush begins only when the body's way is clear over the act's whole rush (`clearLane`, l.1236; ENEMIES-elites.md l.108 "with clear straight lane") | the fact held: "a mark that bears a lane and is no strip is a lash, cut at its wall already, or a rush, whose whole lane the body's way was asked clear of"; green under the change, as an equal one is |
+| 2 | play.ts 1592 seedPatch | the rim's x, `p.x + sx * patch.r` to `/` | the rim a damage shape is measured from ("1.63 L to a damage shape", l.111); on a bearing along x its x is the snag's own, and seed 2's cases off x laid their mark where a rim set too far out is near it still | red on both bearings: "a solid on side 1, a mark just past the width from the other rim: expected 0 to be 1" |
+| 3 | cards.ts 1029 Belly Belch | `fresh === 0 && d <= range_L` to `\|\|` | l.185: "within 2.10 L after Acid Stampede Recovery or closes inside 1.80 L": the wider ring would be asked on every tick, and no ring at all on the tick the Stampede ends | red: "as the Stampede ends, a hair past the wider ring: expected true to be false" |
+| 4 | cards.ts 1192 Glacial Cleave | the axe spot's y, `l.uy * ahead_L` to `/` | "his axe strike spot 0.65 L ahead of his boots" (l.307), read on a bearing along x alone | red on a bearing off both axes: "disk, y" |
+
+Three gaps, one equal. MEASURED by prove.py, 6:07:30 to 6:07:44 PM: rows 2 to 4 red on their own change (31
+passed and 2 failed; 32 and 1; 32 and 1), row 1 green (33 passed), all green on the head.
+
+Beside the sweep's own, by hand (prove3.py, 6:07:53 to 6:08:06 PM), each laid alone and put back, all red:
+the rim's y the same way (`p.y + sy * patch.r` to `/`, red on the diagonal); the rim's side (`p.x + sx` to
+`-`, red by seed 2's cases); the Belch's `fresh === 0` to `!==`; its `d <= range_L` to `<` ("AT the wider ring").
+
+ROW 1, what I measured and what I did not. A probe (a file of tests written, run once and removed, committed
+nowhere): in a bed of one hand, whose host answers every way as clear, each of the six rush cards begins with
+a wall laid on its lane and tells the lane whole, past the wall. That is the bed and not the game: STATED by
+reading, the hand asks `host.way` over the act's whole rush before a rush begins and before each next lunge
+of a chain (l.2085, l.2156). The test holds the hand's half of it (the act's rush is as long as the lane
+told; the lane lies from the lock's place along its bearing; a lash's lane is its sweep's own, which says
+`clip`). The frame's half, that `way` is short of 1 for every wall a mark is cut at, is the enemies' builder's
+and NOT MEASURED by me. I pinned no lane told through a wall: no play lays one and l.20 would cut it.
+
+ONE WORD READ TWO WAYS IN MY OWN SRC, found on the way and not moved: "closes inside 1.80 L" of the Belly
+Belch (l.185) is taken with the rider AT that length (`<=`), "closes inside 2.00 L" of the Blizzard Caller
+(l.331) without (`<`, held by seed 3's test). I hold the Belch well inside its ring and a hair past it, and
+not AT it. A place a rider stands on for no time; my pick is to leave both as they stand.
+
+THE FOUR SWEEPS TOGETHER: 158 changes; 124 caught, 33 stood, 1 never ended (and is caught). Of the 33:
+twenty-six gaps, all held now by tests alone (one a pick of the src, marked); seven equal (four facts held,
+three STATED by reading). Survivors by seed: 13, 9, 7, 4.
+
+MEASURED on 6753f1e6 (run on the tree the commit holds, before the commit):
+- the folder's fast list and tests/engine-math.test.ts, 6:08:39 to 6:09:21 PM: 64 files, 2937 passed, 0
+  failed, 1 skipped.
+- tsc --noEmit exit 0; node tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0.
+NOT RUN: the whole npm test, the build, the page check, any real-loop file, the soak.
+
+PICKS: 0 new. Free disk 7086 MB.
+
 ## ELITES 85: a third sweep (seed 3) of forty changes: 33 caught, 7 stood, none unended; seven gaps now held, one of them a pick of the src marked (Dec 10, 2026, written 5:43 PM Mountain Time, clock read)
 
 The lead's el32 (2), on. Seeds 1 and 2 are ELITES 83 and 84.
