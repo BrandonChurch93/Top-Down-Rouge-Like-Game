@@ -1622,3 +1622,42 @@ levels were ridden two and three side by side.
   expected fail of this row (d254202f on his line) passes under it. Both owners told in one line each at
   6:33 PM MT. NOT RUN: the whole `npm test`, `tools/build.mjs` whole, a playback on the built page,
   determinism, the replay of the stored rides (no file of `src/sim` is touched).
+
+### The app builder's second lot (asked Dec 10, 2026, 6:36 PM MT; said to him at 6:48 PM MT)
+
+Over his pushed tip `d9a010f92132e5e7e718b38cfa7f762bbe3c3762`. Every run alone. No stored ride and no
+`src/data/MANIFEST.json` moves. ONE head: `agent/land-8-lot2` =
+`227a75c3763c69674895762617ef9aff2826be3d` (his tip and one new file,
+`tests/app/chest-collect-lesson.test.ts`; no file of `src`). It is a red and lands nowhere until its cure.
+
+- **O2194, does not stand.** MEASURED 6:37 PM MT: `tests/app/restart-first-chest` 16 of 16,
+  `teaching-chest-once` 7 of 7, `restart-begins` 4 of 4. The cure is in `src/app/core.ts` (l.999
+  `start.firstRun = first;` and the Restart, l.2500 `start.firstRun = false;`, read on that tip).
+- **O1856, does not stand.** `level_up_long_press_s` is read at `src/app/hand-moment/data.ts` l.36, the rest
+  is counted against it at `src/app/core.ts` l.2287 and l.2315, the sheet is laid at
+  `src/ui/binders/level_up.ts` l.1002. MEASURED: `hand-rest` 9 of 9, `hand-rest-clock` 5 of 5,
+  `tests/ui/binders/hand-detail` 10 of 10 (6:37 PM MT), `tests/app/hand-sheet-every-window` 12 of 12
+  (6:46 PM MT). On the built page (built by Vite alone at 6:42 PM MT, since `tools/build.mjs` stops at tsc
+  in this clone; the replays copied in), `phoneUpright` only: `hand-rest-slow-check.mjs` PASS, 11 lines PASS
+  and none FAIL (6:43 PM MT); `hand-finger-check.mjs` PASS, 25 lines PASS and none FAIL (6:44 to 6:46 PM MT).
+- **O1054, the chest's half.** The reveal's lesson `run.teach.first_chest` is built: the chest's binder lays
+  the plate (`src/ui/binders/chest.ts` l.1719 with `g2/first-chest-lesson.ts`) and the app marks it seen
+  (`core.ts` l.726 to 734). MEASURED 6:37 PM MT: `tests/app/chest-lesson` 4 of 4,
+  `tests/ui/binders/chest-lesson` 7 of 7, `teach-flow` 26 of 26. HAND-SET probe (the page's own core, a
+  first ride from the Title, a chest dropped under the knight at tick 1, the showcase seed; the scratch
+  removed): the plate said on 360 of 360 steps of the show in wide, ipad and phoneSideways; on phoneUpright
+  288 of 360, not on the 72 of the peak, which is ruled (`tests/ui/binders/chest-lesson.test.ts` l.135).
+  Held back by name in `src/ui/layouts/CARRY.json`: one moment, `teach_captions/teach_first_chest_reveal`.
+- **WHAT IS LEFT OF O1054, a fault of the first ten minutes.** The first chest's summary never says
+  `run.teach.first_chest_collect` ("Press Collect to take it.") in any of the four windows, and the key is
+  never among the lessons seen (`game-plan/GAME-PLAN-text.md` l.119; `SCREENS-run.md` l.900, l.907;
+  `kit/addenda/030`, rule 13). The rule says it due (`src/ui/binders/teach_captions.ts` l.120) and its moment
+  `teach_first_chest_summary` is carried in 12 files; `lessonStands` answers nothing under an overlay
+  (`src/ui/flow.ts` l.93 to 99) and `firstChestLesson` answers the reveal alone. RED, MEASURED 6:47 PM MT:
+  `tests/app/chest-collect-lesson.test.ts` 8 failed, 5 passed of 13 (the 5 controls pass; the 8 are
+  assertions). tsc: exit 1, 105 lines, none outside `tests/world/effects`. The cure is not this seat's: the
+  plate is the second screens' helper's, the marking the app builder's; both told, the keeper told, the lead
+  by one line at 6:40 PM MT. A slip mended: the red's first commit `33876a77` cited `SCREENS-run.md` l.901
+  unread; the line is l.900.
+- NOT RUN: the whole `npm test`; `tests/world/sheets/items.test.ts`; the two page checks in wide, ipad and
+  phoneSideways; `hand-page-check`, `hand-show-check`, `hand-worst-check`; a page check of the chest's lesson.
