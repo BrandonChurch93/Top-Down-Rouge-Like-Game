@@ -78,10 +78,22 @@ export function turnCaps(way: TurnWay, held: Keys | undefined, column: string): 
  * The keys whose cap bears a word that is no letter and no figure, by their `code` (W3C UI Events,
  * KeyboardEvent.code): the keyboard's own names, not the game's. The words are the caps' of the composed
  * Remap keys (src/ui/layouts/remap_keys; src/ui/binders/remap_keys.ts: "a key is the word its cap bears").
+ * EIGHT KEYS OF THE MAIN BLOCK THAT BEAR A MARK, beside `[` and `]` (floor reader 7's fault 39 of Dec 11,
+ * 2026: at "Press any key, or Esc to cancel", game-plan/GAME-PLAN-settings.md l.306, each of them was heard by
+ * no slot and no word said why). PICK (l.301 says the plan owns the list of the keys a slot may take and
+ * writes none; l.295 gives rows the marks `[` and `]`): each is its own mark, as on a US keyboard, where the
+ * two brackets' words are from; no composed cap bears them, and the binder shows a key of one mark on the
+ * square cap (src/ui/binders/remap_keys.ts `capFor`). THE MINUS IS NOT HERE: its mark is the word the
+ * composed empty cap bears, so a slot holding it would read as a slot holding nothing (measured Dec 11, 2026,
+ * 5:55 AM MT on the windows wide and ipad: the same word in the same colour, size and weight). The number
+ * pad, the keys held with another (Shift, Ctrl, Alt), the F keys and the rest are not here either: which of
+ * them a slot may take, and the minus, is the lead's to rule. To undo: the line of the eight out, and
+ * tests/app/remap-hears-a-mark-key.test.ts with it.
  */
 const NAMED_KEYS: Readonly<Record<string, string>> = {
   '[': 'BracketLeft', ']': 'BracketRight', Esc: 'Escape', Enter: 'Enter', Space: 'Space', Tab: 'Tab', PageUp: 'PageUp', PageDown: 'PageDown',
   '\u2191': 'ArrowUp', '\u2193': 'ArrowDown', '\u2190': 'ArrowLeft', '\u2192': 'ArrowRight',
+  ',': 'Comma', '.': 'Period', '/': 'Slash', ';': 'Semicolon', "'": 'Quote', '\\': 'Backslash', '=': 'Equal', '`': 'Backquote',
 };
 /** The `code` of the key that bears a cap's word: a letter and a figure are their own keys; null for a word no key bears. */
 export function capCode(cap: string): string | null {
