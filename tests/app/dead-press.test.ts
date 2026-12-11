@@ -79,7 +79,7 @@ describe('the page hands the core a press on a dimmed control only where the pla
     it(`${window}, Text ${size}: over a paused ride the word says yes for the dead rows where their reason is a press's, and for nothing else`, () => {
       const core = pausedSave(window, size);
       const paused = core.screen().moment!;
-      const forms = layoutMoments(core.layout().family).filter((form) => form.startsWith(`${SETTINGS}/${paused}_`));
+      const forms = Object.values(reasons.REASON_FORM).map((end) => `${SETTINGS}/${paused}${end}`).filter((form) => layoutMoments(core.layout().family).includes(form));
       const want = forms.length === 0 ? [] : [...NOT_IN_RUN].sort();
       if (forms.length > 0) onPress += 1;
       expect(asked(core), `on ${paused}`).toEqual(want);

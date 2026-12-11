@@ -30,6 +30,7 @@ import showcase from '../../config/showcase.json';
 import { PAUSE_SETTINGS, SETTINGS, SETTINGS_TAB } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { pressedAt } from '../../src/app/inputs/lists';
+import { REASON_FORM } from '../../src/app/paused-reason';
 import { NOT_IN_RUN } from '../../src/app/roads';
 import { pctOf } from '../../src/ui/chest-extras';
 import { layoutMoments } from '../../src/ui/layouts';
@@ -95,7 +96,7 @@ describe('a press on a dead row of the paused Save group shows its reason where 
       const paused = core.screen().moment!;
       const held = layoutMoments(core.layout().family);
       // The forms composed of the paused group beyond itself: those of a press on a dead row (the sideways phone's).
-      const carried = held.filter((form) => form.startsWith(`${SETTINGS}/${paused}_`));
+      const carried = Object.values(REASON_FORM).map((end) => `${SETTINGS}/${paused}${end}`).filter((form) => held.includes(form));
       expect(dim(core)).toEqual([...NOT_IN_RUN].sort());
       const exportStood = composed(core).controls.filter((c) => c.id === EXPORT).map((c) => c.enabled);
       if (carried.length === 0) {
