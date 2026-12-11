@@ -2,6 +2,376 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 5:34 PM (clock read) MT: ROW O732 (pr46 a, b): THE STAND-IN CHECK WALKS THE UPGRADES AFTER A FALL AND RIDES A FOURTH RIDE WON BY ITS OWN HAND, ONE HEAD 726f5b87, 127 PASS 0 FAIL IN 7 MIN 13 S; THE WHY OF WIDE'S TWO READINGS FOUND (pr48): THE CANVAS LIBRARY'S LOOK AT 90.5 S
+
+### The head of row O732
+- `726f5b8793aafe057f8b5554bb9adee5c8853b83`, branch `agent/packs-o732`, ONE commit directly on main `caf5e0f39584da7758476ae93e2bed3e05424660`, pushed and read back at origin (ls-remote gave the same sha); READ by the lead at GitHub 5:10 PM (pr49: 1 ahead, 0 behind, 9 files) and named by him to the landing builder beside my bound head `ea82b6ed273d8fabd828fd969a2536bebaf6e4cf`, either order (the two heads have no file in common).
+- 9 files, all in tests/doorways, no file of the game: NEW over-stood.mjs, over-stood.d.mts, over-stood.test.ts; CHANGED end-road.mjs, end-road.d.mts, stand-in-roads.mjs, stand-in-roads.d.mts, stand-in-roads.test.ts, stand-in-check.mjs.
+- FAILING TESTS FIRST: tests/doorways/stand-in-roads.test.ts READ red (5 failed) before the roads were changed; tests/doorways/over-stood.test.ts red before the module was written, and its 7th test (the check takes this judging) red until the check imported it.
+- MEASURED, this machine (4 cores, the software card), alone (pgrep empty before each): the whole check `node tests/doorways/stand-in-check.mjs`, 4:59:39 to 5:06:52 PM, 7 min 13 s: 127 PASS, 0 FAIL, `stand-in: PASS`, exit 0 (29 lines a window, 11 over all; log /tmp/k1-standin-all.log). The iPad alone (`--window=ipad`), 4:56:20 to 4:58:47 PM, 2 min 27 s: 34 PASS. `npx vitest run tests/doorways`: 29 files, 208 tests green. `npx tsc --noEmit`: clean.
+- NOT MEASURED: what the check cost before this head, today. NOT RUN: the whole `npm test`.
+
+### What the check does now, over what it did
+- Ride 3 (the fall, by the check's hand as the ruling of Dec 9, 3:57 AM gave it): on Defeat it now presses Upgrades, sees the screen stand for 10 frames, presses Back, sees Defeat stand again for 10 frames, and goes on to the menu as before. Two new lines: line 8, no frame of Defeat (from the fall to the first press on it) holds fewer textures of the over's own sizes than its last frame; line 9, no frame of the Upgrades does, its count stands above Defeat's, and Back comes back to Defeat. The wait from the press to the Upgrades' first frame is printed (frames, ms, frames offering a control) and not judged.
+- Ride 4 (NEW, pr46 b): begun from the menus; the clock's word is set to the won one by the check's hand (`WIN` of end-road.mjs: the field and the word, typed once, beside the fall's); the ride pauses itself at the boss bar's clear and the check presses Resume; Victory is seen by the route (`CHANGE.won` of tests/doorways/level-change.mjs, typed nowhere in the check) and by its laid name, read by line 8, and left by Main Menu; the old lines of the rides are judged on it too.
+- The over's pictures are told as the menus' are: by the sizes no picture of another group has (the ledger's rows of the group `over`: 30 sizes its own).
+- tests/doorways/over-stood.mjs, the judging, a pure function: `overStood({frames, on, before, seen})` gives the frames laid as the screen, its full count (at its last frame), the frames short of it, the wait before its first frame (frames, ms, with a control), the frames with the ride in hand, and the faults: never laid; fewer frames than `seen`; a full count not above `before` (it tells nothing); a short frame (a stand-in); it throws on a frame with no count.
+
+### (a) The Upgrades, measured anew (MEASURED by the whole run of 4:59 PM; main caf5e0f3's built page; network slowed as the check slows it)
+- In all four windows: 0 of 10 frames laid as the Upgrades hold fewer textures of the over's own sizes than its full count: 19 in wide, 9 in ipad, phoneUpright and phoneSideways; Defeat held 4 before the press; all 10 frames with the ride in hand.
+- The wait from the press to the Upgrades' first frame: 2 frames in each window, 776 ms wide, 634 ms ipad, 587 ms phoneUpright, 574 ms phoneSideways; Defeat stays laid; 0 of the frames offer a control.
+- Defeat itself: 0 of 10 frames short of its 4 in each window; from the fall by the check's hand to its first frame 20 frames, 4,564 ms (wide); 23, 7,508 ms (ipad); 23, 7,114 ms (phoneUpright); 23, 7,479 ms (phoneSideways).
+- What the measure of Dec 3 could not say: the screen's pictures after a fall are the group `over`, not the menus' (0 textures of the menus' own sizes on any of those frames).
+
+### (b) Victory after a ride won by the check's hand (MEASURED by the same run)
+- 0 frames short in each window: wide 0 of 11 (full count 4; 14 frames, 3,198 ms, from the hand to its first frame); ipad 0 of 10 (4; 14 frames, 4,257 ms); phoneUpright 0 of 10 (4; 20 frames, 7,128 ms); phoneSideways 0 of 10 (3; 18 frames, 6,825 ms).
+- The route is `clear`; the laid name on the iPad victory/victory_first_clear; the way back Main Menu; the menu after it: 0 frames with a stand-in, as after the other rides.
+
+### The probes before the build (MEASURED Dec 10, 4:44 to 4:52 PM, alone, the iPad's window, main caf5e0f3's page; logs /tmp/k1-upgrades-ipad.log, /tmp/k1-upgrades-ipad2.log, /tmp/k1-after-ipad-fall.log, /tmp/k1-after-ipad-win.log)
+- The ledger: 67 sizes the menus' own, 30 the over's own, 45 a land's own.
+- After a fall by hand (network 200,000 B/s, 150 ms, cache off): the hud for 22 frames, 7,167 ms; then Defeat (defeat/defeat_standard; controls run.result.retry, run.result.upgrades, run.result.main_menu) holds 4 textures of the over's own sizes from its first frame, 0 of the menus'.
+- Upgrades pressed: Defeat stays laid 9 frames, 5,113 ms, with NO control (world().holding false); then upgrades/short_none_bought_not_approved is laid with 9 from its first frame (10 frames, 7,537 ms), the ride in hand; 5 files laid between the press and its standing, all of the group `over` (header.bar, plate.wallet, panel.parchment.frame, panel.parchment.ornament, pips.square.empty); Back comes to Defeat (holding 9).
+- 49 to 55 pictures of the menus were asked of the site after the ride's end, each for the first time.
+- The win by hand (`state.clock.held = 'cleared'`): boss_bar/bar_level_clear, then the ride pauses itself, Resume pressed, then victory/victory_first_clear by the route clear; controls run.victory.next, run.result.upgrades, run.result.retry, run.result.main_menu; Victory holds 4 of the over's own from its first frame (pennant.victory, icon.stat.hourglass, icon.stat.level, section.strip.gold).
+- Frames come far apart on the software card: about 1 to 3 a second on the iPad.
+
+### Picks (RULE 24), with reasons; all five stand by pr49
+- The Upgrades is walked INSIDE ride 3, not in a fifth ride: one fall serves both; about half a minute a window saved (ESTIMATE).
+- The over's pictures are told by the sizes no other group has, as the menus' are: one way of telling in the check, and the page's count already keeps sizes.
+- A full count on the opened screen that is not above the count before the press is a RED ("tells nothing"): the line cannot pass empty.
+- The controls in the wait are printed, not judged: the ruled wait is the menus' hold; no wait is ruled for the over.
+- The won word and its field are typed once in end-road.mjs beside the fall's fields; the route is read from level-change.mjs: no word of the game typed in the check.
+
+### The why of wide's two readings (pr48): FOUND, MEASURED 5:09 to 5:32 PM, alone, the probe wide-probe.mjs below
+- The two readings: the showing's "most held" in wide was 162,205,004 B at world_map/fog_lifting in the whole runs of 3:06 PM and 4:05 PM and 161,369,420 B at upgrades/refund_none in the run of 3:50 PM (ended by hand at 4:03 PM); 835,584 B apart. My correction of 4:41 PM to the lead was, by his pr48, that the record holds the higher; that mail itself is not before me (below, the removed turn).
+- THE WHY: the canvas library (pixi.js 8.23.0; READ: lib/rendering/renderers/shared/GCSystem.mjs and SchedulerSystem.mjs) looks every 30,000 ms (gcFrequency) from the renderer's making and frees every texture not drawn for 60,000 ms (gcMaxUnusedTime), both by `performance.now()`. In wide the third look falls about 90.5 s into the showing and the heaviest moment, world_map/fog_lifting, is drawn at 90.3 s, a quarter of a second before it. A run a second slower draws that moment after the look.
+- PROOF, wide, 339 counts each: as it runs (5:09:56 to 5:11:34 PM; 91,620 ms): 162,205,004 B at world_map/fog_lifting, drawn at 90,293 ms; the look is seen at the next moment (world_map/fully_open, 90,538 ms): 18 textures of files' own sizes, 7,609,368 B, held 162,205,004 to 152,244,532. With 8 ms of rest after each moment (5:12:15 to 5:13:55 PM; 93,201 ms): 161,369,420 B at upgrades/refund_none, the reading of the 3:50 PM run to the byte; the look is seen after victory/victory_unopened_chests at 90,741 ms (19 textures, 12,858,516 B); world_map/fog_lifting, drawn at 91,949 ms, holds 154,595,636 B. The two runs' counts are the same at every moment but four (victory/victory_unopened_chests, victory/victory_weapon_revealed, world_map/focus_land, world_map/fog_lifting).
+- The other windows as they run (5:15:15 to 5:22:24 PM): each reads its record to the byte, and each has the same looks. ipad (144,021 ms): 194,595,452 B at level_up/hand_tools_used_up, drawn at 75,171 ms; looks seen at 91,618 ms (27 textures, 12,706,304 B) and 121,792 ms (37, 21,469,676 B). phoneUpright (133,544 ms): 156,496,004 B at resume_panel/discard_prompt, drawn at 90,624 ms; the look seen at the very next moment, 91,178 ms (21, 12,252,796 B), and at 121,453 ms (40, 17,962,668 B): as near the edge as wide; the next heaviest is 152,465,540 B at restart_confirm/restart_confirm. phoneSideways (132,211 ms): 171,678,884 B at resume_panel/discard_prompt, drawn at 88,336 ms; looks seen at 91,008 ms (18, 12,961,124 B) and 121,259 ms (46, 21,136,836 B).
+- WHAT FOLLOWS: the row "held at the most" is a reading of the machine's speed. At every moment a page whose library has freed holds the same or less than one whose library has not, so a slower machine reads the same or LESS than the record (no red: the check is red only a tenth of a MB MORE). A faster one can read MORE.
+- THE MOST A MACHINE CAN READ, MEASURED (5:23:44 to 5:32:25 PM) with the page's clock made 5 times slower than the wall's (`--fast=5`; each showing then lasts 18 to 29 s on the page's clock and the library frees nothing in it): wide 162,213,196 B at world_map/locked_land_tooltip, 8,192 B over its record (no red), the figure I had reckoned from the first two runs before this run, to the byte; phoneUpright 156,496,004 B, its record; ipad 198,317,292 B at world_map/realm_save_a, 3,721,840 B (3.7 MB) OVER its record; phoneSideways 175,733,516 B at world_map/realm_save_a, 4,054,632 B (4.1 MB) OVER its record. In those two windows the moments over the record by more than a tenth are the last of the showing (world_map/...), drawn on this machine at about 130 to 144 s.
+- So on a machine about twice as fast as this one the check without --write goes RED "a tenth over the record" in ipad and phoneSideways, and that red is the machine's speed, no fault of a picture. How fast a machine must be: ESTIMATE, not measured. The landing builder's clone is a machine like mine; mine read the iPad the same in three whole runs. THE BOUND holds with the highest readings: ipad 254,526,652 B, 254.5 MB; phoneSideways 231,522,268 B, 231.5 MB; of 290.
+- NOT BUILT, the lead's to rule (mailed 5:32 PM): a cure in my own file would read the menus' row on a page whose clock the check slows, so the row is the most the page CAN hold, the same on every machine (ONE head over ea82b6ed; the record written anew with the two higher readings; about 7 minutes more on the whole check, ESTIMATE; a failing test first).
+
+### Rulings and mails of this stretch
+- pr48 (the lead, 4:46 PM): my head ea82b6ed read at GitHub 4:44 PM and named to the landing builder for the round after; his whole clone owes on the dry cut the run of tests/data/mutation-pictures.test.ts, tests/world/sheets/items.test.ts and tests/world/sheets/pictures.test.ts; the record 6d765336 needs no place; the why of wide beside pr46, after it, one line when found or given up; a red of the check by a tenth over its record on the landing builder's clone is mailed to me before it is called a fault; RULED: no list that holds tests/world/kit/ui_kit.lay.test.ts is begun under 2,400 MB free on any helper's machine; the smaller hold is the kit builder's, by a row the keeper lays; my figures to the keeper in one line.
+- 4:47 PM, to the keeper (high), that one line: the lay test held 704 MB while it ran (floor reader 4), 777 MB on Dec 6; six folders until `afterAll`; its cells name windows 14 times (ipad 5, phoneUpright 5, phoneSideways 3, wide 1); the lead's word 2,400 MB.
+- 5:07 PM, to the lead (high): row O732 done, the head, the measures and the picks above.
+- pr49 (5:10 PM): 726f5b87 read at GitHub, named to the landing builder beside ea82b6ed, either order; the five picks stand; the keeper told O732 in one line with the sha; then the why, then the record.
+- 5:12 PM, to the keeper (high): that one line with the sha.
+- 5:15 PM, floor reader 8 to me (low), STATED by him as MEASURED: a fetch by branch name of agent/screens-2-chest-show cost 1 MB; the checkout and merge of it into his O2788 head drew 226 MB of blobs; /parts/ added to his sparse tree under 1 MB; 13,433 MB free; nothing removed by hand. Passed to the lead at 5:15 PM (pr37). UNKNOWN: whether he took the count and prune-packed after the fetch.
+- 5:32 PM, to the lead (high): the why, found, and what follows. 5:33 PM: a correction of four figures of it (below).
+
+### Mistakes of mine
+- In the mail of 5:32 PM I reckoned four MB figures in units of 1,048,576 B; the ledger's MB is 1,000,000 B (`BYTES_A_MB` of src/app/doorways/picture-memory.mjs). I wrote 3.5 and 3.9 MB over the record and bounds of 254.4 and 231.4 MB; right are 3.7, 4.1, 254.5 and 231.5. The bytes in the mail were right. Corrected to the lead at 5:33 PM.
+- A turn of mine between 4:39 and 4:46 PM was blocked and removed from my memory of this talk. What it did I know from the disk and from pr48 alone: it pushed the head ea82b6ed and the record 6d765336, mailed the lead at 4:39 and 4:41 PM, and ran the first probe of the Upgrades (4:44 to 4:45 PM). The words of those two mails are not before me.
+
+### The disk (MEASURED)
+- 11,463 MB free at 5:07 PM; 11,452 MB at this entry: the difference is the wide probe's dumps, nine files in /tmp (the counts of every moment with the sizes held). Nothing fetched in this stretch; no prune-packed owed.
+
+### The probes, whole (scratch, in no commit; dk-ra/out/work/k1-rows/)
+upgrades-probe.mjs:
+```js
+// K1 PROBE (scratch, in no commit): pr46 (a), THE UPGRADES MEASURED ANEW for tests/doorways/stand-in-check.mjs.
+// The built page is played as a person opens it (the address alone, by the clock), one window. A ride is begun
+// from the Title; once the menus' pictures are let go and the land stands, the knight falls by the probe's hand
+// (tests/doorways/end-road.mjs, FALL); Defeat stands; its other way out, the Upgrades, is pressed. On each
+// screen that stands the page's count is read: how many textures of the menus' OWN sizes (sizes no other
+// picture of the ledger has, as the check tells them) are held, and which sizes. Then Back, and the same of
+// the screen that stands then.
+//   node out/work/k1-rows/upgrades-probe.mjs [--window=ipad]
+// Judges nothing, writes nothing.
+import { readFileSync } from 'node:fs';
+import { ensureBuilt, launch, serveDist } from '../../../tools/browser.mjs';
+import { at } from '../../../tools/lib.mjs';
+import { LEDGER, MENUS, TALLY_SCRIPT, TRIPWIRE } from '../../../src/app/doorways/picture-memory.mjs';
+import { FALL, FALL_ON } from '../../../tests/doorways/end-road.mjs';
+import { openedAs } from '../../../tests/doorways/window-opened.mjs';
+import { LAID_DOOR, LAID_SCRIPT } from '../../../tests/doorways/menus-shown.mjs';
+
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const NAME = arg('window', TRIPWIRE.window);
+const UPGRADES = 'run.result.upgrades';
+ensureBuilt();
+const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')).map(([group, file, width, height]) => ({ group, file, size: `${width}x${height}` }));
+const menus = rows.filter((r) => r.group === MENUS);
+const others = new Set(rows.filter((r) => r.group !== MENUS).map((r) => r.size));
+const own = [...new Set(menus.map((r) => r.size))].filter((size) => !others.has(size));
+const filesOf = (size) => menus.filter((r) => r.size === size).map((r) => r.file.split('/').pop());
+const site = await serveDist();
+const { browser } = await launch({});
+const t0 = Date.now();
+try {
+  const context = await browser.newContext(openedAs(NAME).context);
+  await context.addInitScript(TALLY_SCRIPT);
+  await context.addInitScript(LAID_SCRIPT);
+  const page = await context.newPage();
+  const faults = [];
+  page.on('pageerror', (e) => faults.push(String(e.message)));
+  await page.goto(site.url);
+  await page.evaluate(() => window.showcase.ready);
+  const laid = () => page.evaluate(() => { const g = window.game; return String(g.laid ? g.laid() : `${g.screen().id}/`); });
+  const until = async (ask, a, ms = 240000) => { const s = Date.now(); for (;;) { if (await page.evaluate(ask, a)) return true; if (Date.now() - s > ms) return false; await new Promise((d) => setTimeout(d, 250)); } };
+  const stands = (id) => until((want) => { const g = window.game; const w = g.world?.() ?? {}; return String(g.laid ? g.laid() : `${g.screen().id}/`).startsWith(`${want}/`) && w.holding !== true; }, id);
+  const read = async (word) => {
+    await new Promise((d) => setTimeout(d, 1500));
+    const held = await page.evaluate(() => ({ ...window.__pictureMemory.held }));
+    const mine = own.filter((s) => (held[s] ?? 0) > 0);
+    const n = mine.reduce((sum, s) => sum + held[s], 0);
+    console.log(`upgrades-probe: ${NAME}: ${word}: laid ${await laid()}; ${n} textures of the menus' own sizes held, of ${mine.length} sizes${mine.length ? ': ' + mine.slice(0, 12).map((s) => `${s} x${held[s]} (${filesOf(s).slice(0, 2).join(', ')}${filesOf(s).length > 2 ? ', ...' : ''})`).join('; ') : ''}${mine.length > 12 ? '; ...' : ''}`);
+    return n;
+  };
+  const press = (id) => page.evaluate((c) => { try { return window.game.pressControl(c); } catch (e) { return String(e.message ?? e); } }, id);
+  console.log(`upgrades-probe: ${NAME}: the ledger's menus: ${menus.length} pictures, ${own.length} sizes of their own`);
+  await stands('title');
+  await read('the Title');
+  console.log(`upgrades-probe: press Ride: ${await press('menu.title.ride')}`);
+  await until(() => window.game.state() !== null);
+  const letGo = await until((sizes) => sizes.reduce((n, s) => n + (window.__pictureMemory.held[s] ?? 0), 0) === 0, own);
+  const landed = await until(() => window.game.world?.().painted !== false);
+  await read(`the ride (menus let go ${letGo}, the land stands ${landed})`);
+  const fell = await page.evaluate((fields) => { const s = window.game.state(); if (s === null) return false; for (const f of fields) s.rider[f] = 0; return true; }, FALL);
+  const defeat = await until(({ on }) => { const g = window.game; const l = String(g.laid ? g.laid() : `${g.screen().id}/`); if (l.startsWith(`${on}/`)) return true; if (l.startsWith('pause/')) { try { g.pressControl('run.pause.resume'); } catch { /* again */ } } return false; }, { on: FALL_ON });
+  console.log(`upgrades-probe: the knight falls ${fell}; ${FALL_ON} stands ${defeat}; the ride's end ${await page.evaluate(() => window.game.state()?.run?.end?.route ?? null)}; controls ${await page.evaluate(() => window.game.controls().map((c) => c.id).join(', '))}`);
+  await read('Defeat');
+  // What the opening of the Upgrades makes: the files a texture is laid from (told by file), and the sizes held.
+  const groupOf = new Map(rows.map((r) => [r.file, r.group]));
+  const snap = () => page.evaluate((door) => ({ laid: { ...window[door] }, held: { ...window.__pictureMemory.held } }), LAID_DOOR);
+  const before = await snap();
+  console.log(`upgrades-probe: press ${UPGRADES}: ${await press(UPGRADES)}`);
+  const up = await stands('upgrades');
+  console.log(`upgrades-probe: the Upgrades stands ${up}; a ride in hand ${await page.evaluate(() => window.game.state() !== null)}; controls ${await page.evaluate(() => window.game.controls().map((c) => c.id).slice(0, 14).join(', '))}`);
+  await read('the Upgrades');
+  await new Promise((d) => setTimeout(d, 3000));
+  await read('the Upgrades, 3 s on');
+  {
+    const after = await snap();
+    const fresh = Object.keys(after.laid).filter((f) => (after.laid[f] ?? 0) > (before.laid[f] ?? 0));
+    const by = {};
+    for (const f of fresh) { const k = groupOf.get(f) ?? 'NO ROW'; (by[k] ??= []).push(f.split('/').pop()); }
+    console.log(`upgrades-probe: ${NAME}: files a texture was laid from between the press and the Upgrades standing: ${fresh.length}; by the ledger's group: ${Object.entries(by).map(([k, v]) => `${k} ${v.length} (${v.slice(0, 6).join(', ')}${v.length > 6 ? ', ...' : ''})`).join('; ') || 'none'}`);
+    const sizes = Object.keys(after.held).filter((z) => (after.held[z] ?? 0) > (before.held[z] ?? 0));
+    const sizeGroups = (z) => [...new Set(rows.filter((r) => r.size === z).map((r) => r.group))].join('/') || 'no row';
+    console.log(`upgrades-probe: ${NAME}: sizes of which more textures are held on the Upgrades than on Defeat: ${sizes.length}: ${sizes.slice(0, 16).map((z) => `${z} +${after.held[z] - (before.held[z] ?? 0)} [${sizeGroups(z)}]`).join('; ')}`);
+    const everLaid = Object.keys(after.laid);
+    const menusLaid = everLaid.filter((f) => groupOf.get(f) === MENUS);
+    console.log(`upgrades-probe: ${NAME}: of the menus' files, a texture was laid from ${menusLaid.length} since the page opened (the Title's among them): ${menusLaid.slice(0, 8).map((f) => f.split('/').pop()).join(', ')}`);
+  }
+  console.log(`upgrades-probe: press back: ${await press('back')}`);
+  await new Promise((d) => setTimeout(d, 3000));
+  await read('after Back');
+  console.log(`upgrades-probe: faults of the page ${faults.length}${faults.length ? ': ' + faults.slice(0, 2).join(' | ') : ''}; ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  await context.close();
+} finally { await browser.close(); await site.close?.(); }
+```
+
+after-ride-probe.mjs:
+```js
+// K1 PROBE (scratch, in no commit): pr46 (a) and (b), THE SCREENS AFTER A RIDE, FRAME BY FRAME, on the slowed
+// network of tests/doorways/stand-in-check.mjs (the cache off, 200,000 B a second, 150 ms). One window. A ride is
+// begun from the Title; once the menus' pictures are let go and the land stands the network is slowed and the
+// ride is ended by the probe's hand: --end=fall (the rider's fields of tests/doorways/end-road.mjs, FALL, laid to
+// nothing) or --end=win (the clock's hold laid to the word the rules write when the last boss dies). The screen
+// the ride ends on stands; then, with --then=<control>, a control of it is pressed (the Upgrades), that screen
+// stands, and Back. Each painted frame keeps: what is laid, whether a hold is waited for, the textures of the
+// menus' own sizes, of the sizes of the pictures marked over, of a land's. Told: of each screen, its frames,
+// the most textures of the over's own sizes it holds, and the frames laid as it that hold fewer (a stand-in).
+//   node out/work/k1-rows/after-ride-probe.mjs [--window=ipad] [--end=fall|win] [--then=run.result.upgrades]
+// Judges nothing, writes nothing.
+import { readFileSync } from 'node:fs';
+import { ensureBuilt, launch, serveDist } from '../../../tools/browser.mjs';
+import { at } from '../../../tools/lib.mjs';
+import { LEDGER, MENUS, OVER, TALLY_SCRIPT, TRIPWIRE, landCodes } from '../../../src/app/doorways/picture-memory.mjs';
+import { FALL } from '../../../tests/doorways/end-road.mjs';
+import { ofLands, ownSizes } from '../../../tests/doorways/held-together.mjs';
+import { openedAs } from '../../../tests/doorways/window-opened.mjs';
+import { LAID_DOOR, LAID_SCRIPT } from '../../../tests/doorways/menus-shown.mjs';
+
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const NAME = arg('window', TRIPWIRE.window);
+const END = arg('end', 'fall');
+const THEN = arg('then', '');
+const SLOW = { bytesASecond: 200000, latencyMs: 150 };
+ensureBuilt();
+const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')).map(([group, file, width, height]) => ({ group, file, size: `${width}x${height}` }));
+const own = (group) => { const others = new Set(rows.filter((r) => r.group !== group).map((r) => r.size)); return [...new Set(rows.filter((r) => r.group === group).map((r) => r.size))].filter((s) => !others.has(s)); };
+const menusOwn = own(MENUS);
+const overOwn = own(OVER);
+const landOwn = ownSizes(rows, ofLands(landCodes()));
+const groupOf = new Map(rows.map((r) => [r.file, r.group]));
+const site = await serveDist();
+const { browser } = await launch({});
+const t0 = Date.now();
+try {
+  const context = await browser.newContext(openedAs(NAME).context);
+  await context.addInitScript(TALLY_SCRIPT);
+  await context.addInitScript(LAID_SCRIPT);
+  const page = await context.newPage();
+  const wire = await context.newCDPSession(page);
+  await wire.send('Network.enable');
+  await wire.send('Network.setCacheDisabled', { cacheDisabled: true });
+  const faults = [];
+  page.on('pageerror', (e) => faults.push(String(e.message)));
+  const asked = [];
+  let phase = 'load';
+  page.on('request', (r) => { const f = decodeURIComponent(new URL(r.url()).pathname).replace(/^\//, ''); if (groupOf.has(f)) asked.push({ phase, f }); });
+  await page.goto(site.url);
+  await page.evaluate(({ menusOwn, overOwn, landOwn }) => window.showcase.ready.then(() => {
+    const g = window.game;
+    const P = (window.__after = { rows: [], marks: [] });
+    const n = (held, sizes) => sizes.reduce((s, z) => s + (held[z] ?? 0), 0);
+    const frame = () => { requestAnimationFrame(frame); try { const held = window.__pictureMemory.held; const w = g.world?.() ?? {}; P.rows.push({ t: Math.round(performance.now()), laid: String(g.laid ? g.laid() : `${g.screen().id}/`), holding: w.holding === true, controls: (() => { try { return g.controls().length; } catch { return 0; } })(), menus: n(held, menusOwn), over: n(held, overOwn), land: n(held, landOwn), ride: g.state() !== null }); } catch { /* the next frame */ } };
+    requestAnimationFrame(frame);
+  }), { menusOwn, overOwn, landOwn });
+  const until = async (ask, a, ms = 300000) => { const s = Date.now(); for (;;) { if (await page.evaluate(ask, a)) return true; if (Date.now() - s > ms) return false; await new Promise((d) => setTimeout(d, 250)); } };
+  const mark = (word) => page.evaluate((w) => { const P = window.__after; P.marks.push({ word: w, frame: P.rows.length, t: Math.round(performance.now()) }); }, word);
+  const laid = () => page.evaluate(() => window.__after.rows.at(-1)?.laid);
+  const stands = (id) => until(async (want) => { const P = window.__after; const a = P.rows.at(-1); if (!a || a.holding || !a.laid.startsWith(`${want}/`)) return false; await new Promise((d) => setTimeout(d, 500)); const b = P.rows.at(-1); return b.laid.startsWith(`${want}/`) && !b.holding && b.over === a.over && b.menus === a.menus; }, id);
+  const press = (id) => page.evaluate((c) => { try { return window.game.pressControl(c); } catch (e) { return String(e.message ?? e); } }, id);
+  await until(() => window.__after.rows.at(-1)?.laid.startsWith('title/'));
+  await mark('press ride');
+  console.log(`after-ride-probe: ${NAME}: the ledger: ${menusOwn.length} sizes the menus' own, ${overOwn.length} the over's own, ${landOwn.length} a land's own; press Ride ${await press('menu.title.ride')}`);
+  await until(() => window.game.state() !== null);
+  const letGo = await until(() => { const r = window.__after.rows.at(-1); return r.ride && r.menus === 0; });
+  const landed = await until(() => window.game.world?.().painted !== false);
+  await wire.send('Network.emulateNetworkConditions', { offline: false, latency: SLOW.latencyMs, downloadThroughput: SLOW.bytesASecond, uploadThroughput: SLOW.bytesASecond });
+  phase = 'after the ride';
+  const before = await page.evaluate((door) => ({ ...window[door] }), LAID_DOOR);
+  await mark(`the ${END}`);
+  const ended = await page.evaluate(({ end, fall }) => { const s = window.game.state(); if (s === null) return false; if (end === 'win') s.clock.held = 'cleared'; else for (const f of fall) s.rider[f] = 0; return true; }, { end: END, fall: FALL });
+  const ON = END === 'win' ? 'victory' : 'defeat';
+  const stood = await until(({ on }) => { const g = window.game; const l = String(g.laid ? g.laid() : `${g.screen().id}/`); if (l.startsWith(`${on}/`)) return true; if (l.startsWith('pause/')) { try { g.pressControl('run.pause.resume'); } catch { /* again */ } } return false; }, { on: ON });
+  const still = stood && (await stands(ON));
+  console.log(`after-ride-probe: ${NAME}: let go ${letGo}, the land stands ${landed}; ended by hand (${END}) ${ended}; ${ON} laid ${stood}, stands ${still}; laid now ${await laid()}; the ride's end ${await page.evaluate(() => window.game.state()?.run?.end?.route ?? null)}; controls ${await page.evaluate(() => window.game.controls().map((c) => c.id).join(', '))}`);
+  const screens = [ON];
+  if (THEN) {
+    await mark(`press ${THEN}`);
+    const ok = await press(THEN);
+    await until((on) => !window.__after.rows.at(-1).laid.startsWith(`${on}/`) , ON, 60000);
+    const next = String(await laid()).split('/')[0];
+    const up = await stands(next);
+    console.log(`after-ride-probe: ${NAME}: press ${THEN} ${ok}; ${next} stands ${up}; a ride in hand ${await page.evaluate(() => window.game.state() !== null)}`);
+    screens.push(next);
+    await until((on) => window.__after.rows.slice(window.__after.marks.at(-1).frame).filter((r) => r.laid.startsWith(`${on}/`)).length >= 10, next, 120000);
+    await mark('press back');
+    console.log(`after-ride-probe: ${NAME}: press back ${await press('back')}; ${ON} stands again ${await stands(ON)}`);
+  }
+  await wire.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+  const seen = await page.evaluate((door) => ({ rows: window.__after.rows, marks: window.__after.marks, laid: { ...window[door] } }), LAID_DOOR);
+  const from = seen.marks.find((m) => m.word === `the ${END}`).frame;
+  const after = seen.rows.slice(from);
+  // Each stretch between two marks apart (the screen the ride ends on; the screen pressed for; the first again).
+  const cuts = [...seen.marks.filter((m) => m.frame >= from).map((m) => m.frame), seen.rows.length];
+  for (let i = 0; i + 1 < cuts.length; i++) {
+    const part = seen.rows.slice(cuts[i], cuts[i + 1]);
+    const word = seen.marks.filter((m) => m.frame >= from)[i].word;
+    for (const id of [...new Set(part.map((r) => r.laid.split('/')[0]))]) {
+      const on = part.filter((r) => r.laid.startsWith(`${id}/`));
+      const full = on.at(-1).over;
+      const short = on.filter((r) => r.over < full);
+      console.log(`after-ride-probe: ${NAME}: after "${word}": ${id}: ${on.length} frames laid as it, ${on.at(-1).t - on[0].t} ms; textures of the over's own sizes at its last frame ${full}, at its first ${on[0].over}, the fewest ${Math.min(...on.map((r) => r.over))}, the most ${Math.max(...on.map((r) => r.over))}; ${short.length} frames hold fewer than the last${short.length ? ` (${short.at(-1).t - short[0].t} ms)` : ''}; holding ${on.filter((r) => r.holding).length}; with a control ${on.filter((r) => r.controls > 0).length}; the menus' own ${on.filter((r) => r.menus > 0).length}; a land's ${on.filter((r) => r.land > 0).length}; the ride in hand ${on.filter((r) => r.ride).length}`);
+    }
+  }
+  const waited = after.filter((r) => r.holding);
+  console.log(`after-ride-probe: ${NAME}: frames after the end ${after.length}; waited for a hold ${waited.length}${waited.length ? ` (${waited.at(-1).t - waited[0].t} ms, laid ${[...new Set(waited.map((r) => r.laid))].join(', ')}; with a control ${waited.filter((r) => r.controls > 0).length})` : ''}; laid in their order: ${after.reduce((list, r) => (list.at(-1) === r.laid ? list : [...list, r.laid]), []).slice(0, 14).join(' > ')}`);
+  const fresh = Object.keys(seen.laid).filter((f) => (seen.laid[f] ?? 0) > (before[f] ?? 0));
+  const by = {};
+  for (const f of fresh) (by[groupOf.get(f) ?? 'NO ROW'] ??= []).push(f.split('/').pop());
+  console.log(`after-ride-probe: ${NAME}: files a texture was laid from after the end: ${fresh.length}: ${Object.entries(by).map(([k, v]) => `${k} ${v.length} (${v.slice(0, 5).join(', ')}${v.length > 5 ? ', ...' : ''})`).join('; ') || 'none'}; pictures asked of the site after the end: ${asked.filter((a) => a.phase === 'after the ride').length} (${[...new Set(asked.filter((a) => a.phase === 'after the ride').map((a) => groupOf.get(a.f)))].join(', ')})`);
+  console.log(`after-ride-probe: faults of the page ${faults.length}${faults.length ? ': ' + faults.slice(0, 2).join(' | ') : ''}; ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  await context.close();
+} finally { await browser.close(); await site.close?.(); }
+```
+
+wide-probe.mjs:
+```js
+// K1 PROBE (a scratch probe, in no commit): WHY ONE WINDOW'S "MOST HELD" READS TWO WAYS (the lead's pr48). The
+// showing of tests/doorways/picture-memory-check.mjs on its second page is made again in one window (the Title,
+// each screen's first moment, then every moment) and after EACH moment the page's count is read with the page's
+// clock: what is held, the page's own peak, how many textures were made and given back so far. A fall of
+// `released` between two moments is a freeing; the canvas library frees by its own clock (GCSystem.defaultOptions:
+// a texture unused for gcMaxUnusedTime, looked for every gcFrequency), so where the freeings fall among the
+// moments depends on how fast the machine draws them.
+//   node out/work/k1-rows/wide-probe.mjs [--window=wide] [--rest=MS] [--fast=N] [--dump=<file>]
+// --rest waits that many ms after each moment (a slower machine, made by hand). --fast makes the page's clock
+// (performance.now, the one clock the library's freeing and its looks read: GCSystem.mjs, SchedulerSystem.mjs)
+// pass N times slower than the wall's, from the page's first script on: a machine N times as fast, as the
+// library sees it; the times printed are then the page's. Judges nothing.
+import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { ensureBuilt, launch, serveDist } from '../../../tools/browser.mjs';
+import { config } from '../../../tools/lib.mjs';
+import { CLOCK_DOOR, TALLY_SCRIPT } from '../../../src/app/doorways/picture-memory.mjs';
+import { clockScript } from '../../../tests/doorways/over-let-go.mjs';
+
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const NAME = arg('window', 'wide');
+const REST = Number(arg('rest', '0'));
+const DUMP = arg('dump', '');
+const FAST = Number(arg('fast', '1'));
+if (!(FAST >= 1)) throw new Error(`--fast asks for a number of 1 or more: ${FAST}`);
+const LIBRARY = (await import(pathToFileURL(resolve('node_modules', 'pixi.js', 'lib', 'rendering', 'renderers', 'shared', 'GCSystem.mjs')).href)).GCSystem.defaultOptions;
+ensureBuilt();
+const win = config().windows[NAME];
+if (!win) throw new Error(`no window ${NAME}`);
+const site = await serveDist();
+const { browser } = await launch({});
+try {
+  const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+  if (FAST > 1) await context.addInitScript(`{ const real = performance.now.bind(performance); const t0 = real(); performance.now = () => t0 + (real() - t0) / ${FAST}; }`);
+  await context.addInitScript(clockScript(CLOCK_DOOR));
+  await context.addInitScript(TALLY_SCRIPT);
+  const page = await context.newPage();
+  const faults = [];
+  page.on('pageerror', (e) => faults.push(String(e.message)));
+  await page.goto(`${site.url}?mode=capture&window=${NAME}&scene=game`);
+  const w = await page.evaluate(async (rest) => {
+    await window.showcase.ready;
+    const g = window.game;
+    const m = window.__pictureMemory;
+    const from = performance.now();
+    const rows = [];
+    const show = async (every, pass) => {
+      const seen = new Set();
+      for (const name of g.moments()) {
+        const cut = name.indexOf('/');
+        const id = name.slice(0, cut);
+        if (!every && seen.has(id)) continue;
+        seen.add(id);
+        g.openScreen(id, name.slice(cut + 1));
+        await g.draw();
+        rows.push({ pass, at: name, t: Math.round(performance.now() - from), liveBytes: m.liveBytes, peakBytes: m.peakBytes, textures: m.textures, made: m.made, released: m.released, held: { ...m.held } });
+        if (rest > 0) await new Promise((done) => setTimeout(done, rest));
+      }
+    };
+    g.openScreen('title', 'first_ride');
+    await g.draw();
+    await show(false, 1);
+    await show(true, 2);
+    return { rows, ms: Math.round(performance.now() - from) };
+  }, REST);
+  const rows = w.rows;
+  const top = rows.reduce((a, b) => (b.peakBytes > a.peakBytes ? b : a));
+  const live = rows.reduce((a, b) => (b.liveBytes > a.liveBytes ? b : a));
+  console.log(`wide-probe: window ${NAME}, rest ${REST} ms, the page's clock ${FAST} times slower than the wall's; the library frees a texture unused ${LIBRARY.gcMaxUnusedTime} ms, looking every ${LIBRARY.gcFrequency} ms; ${rows.length} counts in ${w.ms} ms; faults of the page ${faults.length}`);
+  console.log(`wide-probe: the page's peak ${top.peakBytes} B, first read at ${top.at} (pass ${top.pass}, ${top.t} ms); the most held after a moment ${live.liveBytes} B at ${live.at} (pass ${live.pass}, ${live.t} ms)`);
+  // The freeings: each moment after which more textures had been given back than after the one before.
+  const sizes = (a, b) => { const out = []; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const d = (b[k] ?? 0) - (a[k] ?? 0); if (d !== 0) out.push(`${d > 0 ? '+' : ''}${d} of ${k}`); } return out; };
+  let freed = 0;
+  for (let i = 1; i < rows.length; i++) {
+    const d = rows[i].released - rows[i - 1].released;
+    if (d === 0) continue;
+    freed += 1;
+    const lost = sizes(rows[i - 1].held, rows[i].held).filter((s) => s.startsWith('-'));
+    console.log(`  given back\t${d}\tat ${rows[i].t} ms\tpass ${rows[i].pass}\t${rows[i].at}\theld ${rows[i - 1].liveBytes} -> ${rows[i].liveBytes}\t${lost.slice(0, 6).join(', ')}${lost.length > 6 ? `, ... (${lost.length} sizes)` : ''}`);
+  }
+  console.log(`wide-probe: ${freed} moments after which textures had been given back`);
+  for (const at of ['world_map/fog_lifting', 'upgrades/refund_none']) for (const r of rows.filter((x) => x.at === at)) console.log(`  ${at}\tpass ${r.pass}\t${r.t} ms\theld ${r.liveBytes}\tpeak ${r.peakBytes}\ttextures ${r.textures}\tmade ${r.made}\tgiven back ${r.released}`);
+  if (DUMP) writeFileSync(DUMP, JSON.stringify({ window: NAME, rest: REST, fast: FAST, library: LIBRARY, w }, null, 1));
+  await context.close();
+} finally { await browser.close(); await site.close?.(); }
+```
+
 ## Dec 10, 2026, 4:40 PM (clock read) MT: THE MENUS' SIDE IS JUDGED BY THE BOUND, BY WINDOW (pr44, pr45): ONE HEAD ea82b6ed OVER MAIN caf5e0f3, 123 PASS 0 FAIL; THE IPAD'S BOUND 250.8 MB OF 290; 66 ROWS NEVER MADE NAMED TO THE KEEPER; R225'S LEDGER HALF
 
 ### The head
