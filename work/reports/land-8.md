@@ -2029,3 +2029,26 @@ not cured. Every ride alone but for reads of files.
   again (the same line as one ridden).
 - NO RULE OF THE LOOP READ AS BROKEN. The list went to the contract builder at 4:47 AM MT; he strikes what
   reaches nothing. No test is written before his word.
+
+### The loop's edges, as tests (agent E, Dec 11, 2026, 5:35 AM MT)
+
+THE OWNER'S WORD (the contract builder, 4:50 AM MT): tests alone, in `tests/lands/la8/`, his doubles read and
+not written, every number read from the data, each test shown red against its own change, one ride against
+`tests/sim/contract` and `tests/sim/rider` first. He struck what reaches nothing and said one clause for each
+of the rest; the 23 that did not end count as caught.
+
+- THE RIDE FIRST (5:04:21 to 5:28:28 AM MT, alone, scratch copy): the 20 changes those two folders reach, each
+  against the files that reach its line (the four `field-zoom-level` files and `field-zoom-ride` not ridden):
+  5 caught (`sim.ts` l.406, three, by `tests/sim/contract/revision1.test.ts`; l.407, two, by
+  `tests/sim/rider/flanker-glide-ride.test.ts`), 15 stood.
+- THE TESTS: `tests/lands/la8/loop-edges.test.ts`, 26 tests, head
+  `055c54b4e7942a85bff20a1e4a53e185f84b2dcc` on `agent/land-8-loop-edges`, handed to the lead at 5:35 AM MT
+  and named to the owner. MEASURED alone: green on the unchanged loop (26 passed, 5:34 AM MT); on the scratch
+  copy 36 changes red under it, and each of the 26 tests red under at least one change of its own (5:30:09
+  to 5:33:58 AM MT). No file of `src/` moves, no stored ride, no MANIFEST.
+- STILL STANDING, reaching nothing a caller can see (READ, not measured): `replay.ts` l.66 with `&&` made
+  `||`; `sim.ts` l.407 with `<` made `<=`, and with its guard made true.
+- ONE TEST BEYOND THE OWNER'S WORDS, his to strike: `sim.ts` l.407 with `>=` made `>` stood under contract
+  and rider (revision1 notes one body); the test of a second body that left one tick later holds it.
+- NO RULE OF THE LOOP WAS FOUND BROKEN. NOT RUN: `npm test` whole; any build; the new file together with
+  `tests/sim/loop`, contract and rider.
