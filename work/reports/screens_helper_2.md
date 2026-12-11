@@ -4,6 +4,131 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## G'S LOT: O2838, O72, O2012 (THE BINDER'S HALF), O1502 CURED; O2474, O1501 SAID; O2871 HELD (8:40 PM Dec 10, 2026 MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: every file the build composed here ends `_not_approved`; no look is called finished.
+One head over 30a866cf87c9cd4f0b673b046c72b10a96fdbbe3 (my O2812 hand-in), over main caf5e0f3; its full sha is in
+the mail. src/data/MANIFEST.json NOT moved; no stored ride moved; public/assets/ui (the pack) NOT moved; the
+layouts' MANIFEST.json (src/ui/layouts/) MOVED twice (main_menu 144 files, land_view 36 files).
+
+### O2838 (CURED): with a ride kept on Main the open tip of a locked STABLE or CODEX draws its lock line
+- RED: floor reader 6's tests/ui/binders/main-tip-beside-card.test.ts (his bf0266f2), laid on my line: 6 failed,
+  3 passed of 9 before the cure; 9 of 9 after.
+- COMPOSED (pipeline/compose/moments/main_menu.py; the planning's module is not changed): 12 moments, 144 files,
+  the tip beside the card on Main's forms with a ride kept. Carried: CARRY.json `build.main_menu` (12 names).
+- CURE (src/ui/binders/main_menu.ts): the binder names the tip's file where a ride is kept and a locked door's
+  tip is open; tests/ui/binders/main*: 6 files, 49 passed.
+- PICKS (rule 24, inside my files): (a) the notice stands BESIDE the doors' row on the computer, the iPad and the
+  sideways phone, and ABOVE the card on the upright phone (the card keeps its place; the tip is the thing that
+  came later). (b) On the upright phone at the larger Text sizes the card gives a step under the storage banner
+  (the banner outranks: it says a save cannot be written). (c) The receipt and the tip may stand at once on the
+  card's tip file (two things a press each brought). SEEN AND NOT CURED: a lock tip beside VIEW VICTORY (no
+  file composes it; a save that has won and has a locked door open is rare: a row for the keeper).
+- LOOKED AT: 45 stills of the built page (four windows, Text 100, 125, 150), two sheets; nothing overlapping seen.
+
+### O72: Turn left and Turn right (WHAT STANDS, and one cure)
+- STANDS (MEASURED by a read and by tests/ui/binders/g2-turn.test.ts, loadout-road, the binders' own tests): on
+  the Store, the Outfitter and the Stable a press of Turn left or Turn right moves the view's `turn` by one step
+  (the data's `reduce_motion_plinth_snap_deg`) and the figure on the plinth shows the build's composed stand-in
+  of a turned look (not approved: no look is painted turned). On the Store's Found tab the press is refused.
+- THE LOADOUT keeps the turn in its view and SHOWS NONE: no file of the Loadout is composed with a turned figure
+  (src/ui/binders/loadout.ts l.168). That half of O72 is open; it waits on a turned picture or a composed file.
+- CURE (floor reader 4 asked it for O2723, my YES 7:07 PM): `turned` (src/ui/binders/g2/turn.ts) sends a tap from
+  BETWEEN two steps to the NEXT WHOLE STEP that way, not one step on from where a drag left the figure.
+  PICK: a tap is a step of the dial; a drag may leave any angle; the tap after it lands on a mark (the rule a
+  player reads off the arrows). RED first: 1 failed, 8 passed of 9; then 9 of 9.
+
+### O2012, THE BINDER'S HALF (CURED): Longest survived and Best lord fight on the Land view
+- RED: tests/ui/binders/land_view-records.test.ts (mine, new; through `viewOf(account)`): 3 failed, 3 passed of 6.
+  Floor reader 7's red of clause (3) (5dcc8a31) needs BOTH halves: the app's half, the two records in the
+  account, is his 78f7e7cf442db0af3dc59a69f99978d91768caa5 (settle.ts `recordsOf`: `longest` in the wave clock's
+  ticks by the level's id; `lord_best` the share of the lord's health left, by the land's code): NOT on main.
+- WHAT IT WAITED ON: no carried file of land_view held either key. Now: `level_after_abandon` (the planning's own,
+  save A after an Abandon: its lane is the lane of the three carried before) is carried under `screens.land_view`
+  of CARRY.json (THE CARRY FRAME'S FILE: said to the app builder); and two moments of the build's own over save
+  A's lane (pipeline/compose/moments/land_view.py): `level_open_found_longest_not_approved` (a level that holds a
+  weapon, with its found row and the line) and `level_open_lord_best_not_approved` (the lord's level: the line,
+  Best lord fight and its bar). 24 composed, 36 carried. NOT CARRIED: the planning's `lord_level_best_bar` and
+  `lord_level_no_bar`: their lane is another save's (another land won to its ninth level).
+- THE BINDER (src/ui/binders/land_view.ts): the view holds `longest` (by level, ticks) and `lordBest` (a share);
+  `viewOf` reads the account's `records.longest[levelId]` and `records.lord_best[landCode]`; a level ridden and
+  not won is shown on the files that hold its rows; a row with no record is hidden and its room closed.
+- PICKS (rule 24, inside my files): (a) NONE ON A LEVEL WON OR LOCKED: GAME-PLAN-text.md l.424 ("left off until a
+  run on that level has ended") and LR14 (the record until the first clear, then the tick), as the planning's
+  module lays it. (b) THE LORD'S BAR ON THE LORD'S LEVEL ALONE, and only once a fall in his ring is kept.
+  (c) THE MARKS stay the file's (the thirds, LR41, as the boss bar leaves them). (d) THE PORT of the planning's
+  rules of the panel (src/ui/binders/g2/level-panel.ts) gains what the bar asks, by the module's own lines
+  (`_lord_bar`, `BAR_WHOLE`): the bar and its marks are one thing, whole or not there; the line over it does not
+  stand at the window's foot without its bar. Held on the 96 files: 0 misses, allowance 0.
+  (e) STAND-IN (K): the bar is laid on `bar.boss.track`, the track the lord wears in his fight. The planning's
+  module names `bar.bestlord.track` (pointed steel ends, kit entry 3.27) and the build's register holds no row
+  of that name (tests/world/kit/ui_kit.caps_asked.test.ts was red on it): ASKED of the kit's builder; when the
+  row stands, LORD_TRACK goes from the moments' file and the 12 files are laid again.
+- FOUND ON THE WAY (STATED until a test of the game holds it apart): the planning's rule of the rest reads the
+  letters' ink, and a figure may stand over a letter (a `5` is higher than a `d` in the face's table), so one
+  clock may ask half a unit more of a rule row than another. The port follows the planning in it.
+- NOT BUILT: `menu.main.longest` on Main (no row asks it of me).
+
+- THE TESTS' PATIENCE: with 96 carried files (60 before) the hook of land_view-panel.test.ts ran out of the 60,000
+  ms of a test that reads files inside one run of all the binders' tests (1 failed of 214 files; alone 23,879
+  ms). The four long walks of the screen have their own limits by name now (tests/ui/binders/g2-kit.ts
+  `G2_WALK_TOOK_MS`, the lead's ruling of Dec 3); no expectation changed.
+
+### O2474: the prices of Upgrades at Text 125 on the computer (WHAT STANDS)
+- ON THE ROAD THE PRICES STAND IN THE MIDDLE: `layStack` (src/ui/binders/upgrades.ts l.238, ./g2/row-ink.ts) sets
+  a price under its pips in the middle of the room the pips leave, to the foot of the row's painted face; held
+  by tests/ui/binders/upgrades-stack.test.ts on main. The finder's own correction (the keeper's rev 226): the
+  road shows the prices none off.
+- WHAT IS LEFT: the same 48 prices in the FIXED LOOKS (`window.showcase.openScreen`), which show a carried file
+  as the planning composed it, with no binder. No player meets a fixed look. NOT IN A FILE OF MINE: the files
+  are the planning's composed files (carried byte for byte by the carry frame) and the door that shows them is
+  the app's. MY PICK: no cure by me; the row is the app builder's to strike or to keep as a row of the showcase.
+
+### O1501 and O1502: the Loadout's plinth and tiles (WHAT STANDS TODAY)
+- LOOKED AT (a still of the built page, the fixed look `focus_ride_out`, wide and upright phone): the plinth
+  stands with NO FIGURE on it; the rider's tile and the nine mounts' tiles are EMPTY dark plates (a tick on the
+  ridden one, padlocks on the eight locked); the four starter weapons ARE painted, with names and prices.
+- O1502, THE TILES (CURED on the road, a find of this read): the kit HOLDS a head portrait for the rider and for
+  each of the nine mounts (public/assets/ui/kit/register.json: `portrait.knight`, `portrait.mount_<stem>`, kind
+  `piece`, hold `menus`, awaited by the Loadout; working pictures cut from approved ones by the lead's ruling of
+  Dec 5, 9:19 AM MT; NOT APPROVED), and NO BINDER NAMED THEM: the carried files lay in those places a cut of a
+  picture of the planning's cache, which the game does not hold, so compose drew the plain plate.
+  RED: tests/ui/binders/loadout-portraits.test.ts (1 failed, 3 passed of 4). CURE: src/ui/binders/g2/
+  portraits.ts (`portraitOf`, `wearPortraits`) and one call in src/ui/binders/loadout.ts: a place that cuts a
+  head names the kit's portrait of the same thing where the register holds it; nothing changes where it holds
+  none. The name is read from the place's own picture: no list of riders or mounts is typed.
+  PICK (rule 24): the Loadout alone in this head. The same rows are awaited by `buy_confirm` (mine: next) and by
+  `abandon_confirm` (the third screens' helper's: said to him). THE FIXED LOOKS show the carried file with no
+  binder and keep the empty plates.
+  LOOKED AT AFTER (stills of the built page with the binder, `window.game.openLive`, the four windows and the
+  upright phone at Text 150): the rider's tile and the nine mounts' tiles each show their head; the tick, the
+  gold rim and the padlocks lie over them as before. SEEN, the kit's: a portrait is a square cut of its body and
+  shows a hard edge at its left where the body leaves the square (told to no one yet; the pictures are working
+  pictures, not approved).
+- O1501, THE PLINTH (NOT CURED; what it waits on): the file lays `preview rider, mount and weapon` as
+  `art/cache/knight.webp`, whole. The picture IS MADE: public/assets/pictures/knight.webp (`picture.knight`, 710
+  by 501, the knight's painter's plinth cut; a working pick, not approved; held by tests/world/sheets/
+  pictures.test.ts). NO LINE OF src READS THAT PACK (MEASURED by a search of src for its folder and its names:
+  none), and the kit's register holds no row `picture.knight` (pipeline/art/ui_kit.mjs l.400: "not built: nobody
+  asked it"), so the painter has nothing to lay. It waits on ONE of two things outside my files: a row of the
+  register for the body (ASKED of the kit's builder with the track), or the page loading the menus' pictures
+  pack (the app's). With either, the binder names it in one line, as the portraits.
+  ALSO SEEN: the Stable's bodies (`picture.mount_<stem>`, nine rows, awaited by the Stable) are named by no
+  binder either: mine (stable.ts), next after this head.
+
+### O2871: HELD
+The keeper's word of 5:27 PM: held until the scaffold builder's head d5fa5006 is in main. Not touched.
+
+### NOT IN THIS HEAD, NOTED
+- O2913 (floor reader 1's red 679d6261, the Defeat's stat groups 2.05 to 2.50 px high on the sideways phone at
+  Text 150): next, with the third screens' helper's word on whether the row over the capitals counts.
+- O1487 (the kit builder's note of 7:38 PM: results.ts l.1204 to l.1211 hides a mutation line's picture for a
+  reason no longer true): mine when the lead orders the laying.
+- The cards/chests builder's pick on the first chest's Collect lesson (the plate not laid where it meets a thing
+  of the chest): mine to rule when his 240b0731 lies under my line.
+- LENT: hand-detail.ts to the sound's builder (cm192; my YES 7:47 PM); evolve_fuse_choice.ts l.150 to l.164 to
+  floor reader 4 for O2926 (my YES 8:08 PM for my part; the file's owner is the cards/chests builder).
+
 ## O2812: THE SAVE GROUP'S FORMS OF TWO THINGS AT ONCE; THE APP BUILDER'S LOT TAKEN (5:53 PM Dec 10, 2026 MT, clock read)
 
 THE FORMS ARE CARRIED AND NOT APPROVED: the build composed them (moments ending `_not_approved`); no look of
