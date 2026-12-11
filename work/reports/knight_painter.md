@@ -8,6 +8,16 @@
 - NOT A FAULT, RULED R51 at 4:16 PM MT: the gold ring stands where the plan puts it (GAME-PLAN-systems.md l.347), in front of the rider, not over the helm.
 - A WORKING PICK FOR HIS EYE (added Dec 9, 2026, 10:20 PM MT, kp9, row O1889): HIS FLASH AT A HIT IS LAID IN THE DATA'S `HitFlash_rgb`, the warm white of every foe's pulse (addendum 047), no longer pure white. Brandon's to refuse: one word of `src/world/rider/index.ts` (`riderPlan`, `flashRgb`) sets it back. The sheet: `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - 1910x1814.jpg`. Two sheets more (kp12, Dec 9, 2026, 11:10 PM MT): `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg` and `assets-src/rider/proof/Dusk Knight - the knight at a hit with Flashing off, the four windows, the same before and after the colour of the data - 2213x1956.jpg`. NAMED WITH THEM: with Flashing on the outline round the shape stays pale white beside the warm fill (does not match: two whites on one figure); with Flashing reduced the two trees are hard to tell apart at the game's size.
 
+## Dec 11, 2026, 1:13 AM MT (the clock read before this was written): THE SCRATCH OF THE kp39 RIDES IS GONE, BY THE PROBER'S WORD AND THE LEAD'S pr72 (1). A REPORT LINE ALONE, NO CODE MOVED
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE PROBER (K1, 1:07 AM MT) hands on the lead's pr72 (1): `NO OFFER IS MOVED ... So his 212 megabytes of scratch may go once he says he holds his sheets.`
+- I HOLD MY SHEETS, MEASURED: the six of kp39 and the two of kp40 are in the tree of 5dceae4ee2925025c4a1601de3905ef7a4e7c34b and the branch on the remote read that sha (ls-remote) before anything went.
+- REMOVED by my hand, those alone: `out/work/rider/halt-gallop-halt/over-phoneUpright`, `out/work/rider/halt-gallop-halt/over-wide`, `out/work/rider/flash-offers`. df of /tmp MEASURED: 3,217 MB free before, 3,423 after; told to the prober at 1:09 AM MT.
+- WHAT THAT COSTS, STATED: `assets-src/rider/flash-offers.py`, `assets-src/mount-destrier/wing-over.py` and `assets-src/rider/offers-in-motion.py` read those cuts; to make any of the eight sheets anew both drivers must ride again, on the prober's go (his measure: 114 and 82 MB a window for the wing's; 15.6 MB MEASURED for the flash's). No test of mine reads `out/work` (MEASURED by a search of the five tests of the offers).
+- This commit moves this report alone; every measure of the entry below stands on the code of 5dceae4e. NOT RUN after it: anything.
+
 ## Dec 11, 2026, 1:02 AM MT (the clock read before this was written): THE LEAD'S kp40. THE OFFERS OF kp39 JUDGED IN MOTION BY A MODEL (I CANNOT WATCH A THING MOVE): TWO SHEETS OF THE GAME'S OWN STILLS SUMMED AS AN EYE WOULD SUM THEM, AND A MEASURE OF THE FLASH'S LIGHT. THE FINDING: OFFER B IS TOO FAINT, UNDER REDUCED AS GOOD AS NONE. O2758: THE HEAD OF ITS TEST NAMED. NO RIDE, NO TAKE, NOTHING CUT IN
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
