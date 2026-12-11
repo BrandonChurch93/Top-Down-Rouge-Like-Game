@@ -3,6 +3,32 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 44: THE TWO NAMED IN LAND-7 43: THE GIANT'S THIRD PLACE BEGUN WITH THE KNIGHT TOO FAR AND THE ADDED ATTACK TOLD IN IT IS MET (HEAD dd1501e7); THE BREAKER'S FIRST PLACE IS ASKED TO BE MET (HEAD a67c1ff9) (Dec 11, 2026; written 12:53 PM MT, the clock read)
+
+Each head ONE commit over main 567ee9a466656a93f6da0c69238ac5473a6f54e5, ONE file of tests/lands/la7, none of src, no data, no MANIFEST, no stored ride (MEASURED for each: `git diff --name-only --no-renames`, trailer check 0 empty, author and committer Brandon's, `git ls-remote` after the push). The three heads of LAND-7 43 and 44 change three different files.
+
+### dd1501e7acde57e4e9d0af4635afe50b27485ed5 on `agent/core_math_builder-la7-giant-back`: tests/lands/la7/giant-loop.test.ts
+
+- THE FIND (LAND-7 43, 2): the test of addenda 010 rule 4 and 011 rule 3 has two halves; the one for a third place on whose first tick the knight is beyond the added attack's far end and in which an attack IS told (it must be the added one, inside the added attack's own time) was met by no ride of the two ways (far, round).
+- THE FAILING TEST FIRST (MEASURED 12:47 PM MT on the copy tree, main's file and a guard asked of main's two ways; not handed): 4 failed (the Giant Gloam Hound and the Giant Blackthorn Knight, far and round), "expected 0 to be greater than 0"; 130 passed.
+- THE CURE, in the test file alone: a fourth way, the knight who comes back. He only rides away (the third way's steer) till the tick after the first of the loop's third place, then rides to NEAR till the loop's opening is over. The tick is counted as he rides by the same count the test reads the place by: `thirdOf` is lifted out of the describe (its sum unchanged; asked while a move before the place is under way it says Infinity). Every test of the two ways before him is asked of him too, but "the rides hold such a loop" (he stands near when a loop begins, so its first slot is seldom passed: counted, not asked).
+- THE GUARD is asked of the Giant Heavy, addendum 011's own subject, as the file's older guard is. MEASURED: the Heavy meets 7 such places over the two seeds (the Bulwark Slam told 3 to 16 ticks after the place began, the knight 4.20 to 5.43 L away on its first tick), the Pack Flanker 1 (seed 20261202, loop 4: the Pounce Chain 12 ticks after, 7.36 L); the Swarmer's added attack has no far end.
+- MEASURED on /tmp/wt2 (main and the three test files of these heads: 9,185 files alike by hash, 3 unlike, none lacking): `NO_COLOR=1 LA7_SAY=1 nice -n 15 npx vitest run tests/lands/la7/giant-loop.test.ts`: 167 passed (130 before), 20.23 s. `nice -n 15 npx tsc --noEmit`: exit 0. `node tools/skips.mjs --check`: exit 0.
+- THAT IT CAN FAIL (MEASURED on /tmp/wt7, a change of the copy's src/sim/boss/index.ts never committed and put back, the same by sha1 after: a knight too far read as one too near): 4 failed, the new guard and three of the older tests of addendum 011 rules 3 and 4.
+- PICKS: the guard is asked of the Heavy alone (one place of the Pack Flanker's is too thin to ask); the way's turn is the tick after the place's first, so that `beyond` (the tick before and the tick itself) is his by his own steer; NEAR is the first way's place.
+
+### a67c1ff98f61f19615919dbbb49eda635ebd6527 on `agent/core_math_builder-la7-breaker-first`: tests/lands/la7/breaker-loop.test.ts
+
+- THE FIND (LAND-7 43, 3): "LR108: the first place of the first loop begins when the entry ends" asks nothing of a ride whose first place told nothing (l.145, the land's rest in the attack's place). The plain Breaker, near and far, tells there on seed 20261203 only.
+- NO FAILING TEST FIRST, said so: the clause is held today, by one seed. The head is a guard, green on main: "the rides hold such a place: the first place of the first loop tells its attack on some seed", in each of the four describes.
+- MEASURED: the file alone, 83 passed (79 before), 9.86 s; tsc exit 0; skips --check exit 0. THAT IT READS THE RIGHT THING (MEASURED, a copy asking every seed, not handed): 2 failed, the plain Breaker near and far, "expected 1 to be 2".
+
+### Left
+
+giant-loop.test.ts, the loop that tells nothing (`last === undefined` in the test of the opening): met by no ride, small, not cured. UNKNOWN: why the plain Breaker's first place tells nothing on seed 20261202 (read as l.145's rest; not measured which check refused the Charge).
+
+NOT RUN: the whole `npm test`, `npm run build`, any other file of tests.
+
 ## LAND-7 43: THE TESTS OF tests/lands/la7 THAT CAN NOT FAIL: THE HUNTSMAN'S SNAP CUT BY A BOSS'S WARNING WAS MET BY NO RIDE; A FIFTH WAY (CUT) HOLDS IT; HEAD a7d2e3e7; TWO MORE NAMED, NOT YET CURED (Dec 11, 2026; written 12:42 PM MT, the clock read)
 
 The la7 side of SOUND 57 (work/reports/core_math_builder.md: the tool and the two runs).
