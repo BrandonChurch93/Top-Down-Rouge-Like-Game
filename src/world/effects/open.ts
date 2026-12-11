@@ -103,7 +103,8 @@ export const FIREBALL_ENDS_AT = 0.95;
  * The Fireball's blast. It reads: x, y = the blast's middle; size = its radius; t = the share of its life.
  * `radiusL`: the radius the pieces were painted for (the setting part.json names). The flame's farthest seen
  * paint ends at FIREBALL_ENDS_AT of the circle of the rules when it is whole and thins from there; the dying
- * ring drifts out as before and its farthest seen paint ends at that share on its last tick. Nothing is cut:
+ * ring drifts out as before and its farthest seen paint ends at that share on its last tick; on the ticks the
+ * scene keeps the circle after that, the ring stands there and thins to nothing. Nothing is cut:
  * both pictures are laid whole, smaller. Until the lead's fx92 the flame was laid by its strong paint on the
  * circle, and its light reached 1.40 times it: fire was seen where nothing was hurt.
  */
@@ -116,7 +117,12 @@ export function fireballBlast(book: FrameBook, settings: SettingsOf, radiusL: nu
     const { brightness } = settings(sink);
     const k = (item.size * FIREBALL_ENDS_AT) / radiusL;
     const rot = turnOf(item.x, item.y);
-    const rise = t < FIREBALL.embersAt ? clamp01((t - FIREBALL.embersFrom) / (FIREBALL.embersAt - FIREBALL.embersFrom)) : 1 - (1 - FIREBALL.embersEnd) * clamp01((t - FIREBALL.embersAt) / (1 - FIREBALL.embersAt));
+    // AFTER THE BLAST'S LAST TICK OF THE RULES the scene lists the circle on for a short time of its own (kit/REQUESTS.md R94: `endAt`, `keptUntil`, the share 1):
+    // the ring thins to nothing over those ticks, the most first, so that the step from its last kept tick to nothing is the smallest. The kept ticks are counted
+    // with one more, so that it is still laid on the last of them; the painter knows no length of the scene's. Until Dec 11, 2026 it stood at `embersEnd` on every
+    // kept tick and was gone in one step (MEASURED on a strip of the game's stills; tests/world/effects/fireball-end.test.ts).
+    const left = item.endAt !== undefined && item.keptUntil !== undefined && sink.now !== undefined ? 1 - clamp01((sink.now - item.endAt) / (item.keptUntil - item.endAt + 1)) : 1;
+    const rise = (t < FIREBALL.embersAt ? clamp01((t - FIREBALL.embersFrom) / (FIREBALL.embersAt - FIREBALL.embersFrom)) : 1 - (1 - FIREBALL.embersEnd) * clamp01((t - FIREBALL.embersAt) / (1 - FIREBALL.embersAt))) * left * left;
     const e = (k / FIREBALL_RING_REACH) * ((1 + FIREBALL.embersOut * t) / (1 + FIREBALL.embersOut));
     twice(sink, `${FIREBALL_PART}/embers`, embers, item.x, item.y, embers.wL * e, embers.hL * e, rot, rise * brightness, FIREBALL.body, FIREBALL.glow);
     const s = (k / FIREBALL_PAINT_REACH) * (FIREBALL.from + (1 - FIREBALL.from) * thrown(t / FIREBALL.fullBy));
