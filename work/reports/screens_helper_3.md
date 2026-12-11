@@ -37,7 +37,12 @@ FILES OUTSIDE MY FOLDERS, AND BY WHOSE LEND: src/ui/compose.ts, comments alone, 
 
 THE SHEET (a working picture, made by /tmp/b/p18/sheet.py, which proves each pair of stills differs before it writes; looked at by me): "Dusk Knight - Bestiary land row at rest, before and after, piece 18 over main 57b00891.jpg".
 
-MEASURED: see the next commit (the whole run is made after this entry, alone).
+MEASURED ALONE on fd6bf4ad5d80333c45afb0dfb3912356efa08d07 (the head with this entry; no code after it), 7:03:31 to 7:47:12 PM MT, Dec 10, 1,725 MB free at its start and 1,709 at its end. BESIDE THE RUN, said: files read (rg, sed, python over src and the keeper's list), one read of the keeper's list by gh api, two mails to floor reader 1 written; no edit, no test, no browser, no commit.
+- node tools/plan-values.mjs --check 0; tsc --noEmit 0; npm run build 0; node tools/skips.mjs --check 0 (no skip added).
+- my own line: 25 files passed of 25; 476 tests passed, 2 expected fail, none failed.
+- tests/ui and tests/app whole: 593 files: 591 passed, 1 failed, 1 skipped; 7,017 tests: 6,986 passed, 2 failed, 21 expected fail, 6 skipped, 2 todo. THE RED, word for word, the known one (the app builder's file, cured on his line in 4ed8dd73, not on main): tests/app/prompt-shade-whole.test.ts > under a prompt the shade is whole: all of the page beneath is composed under it > wide: over the shade stand the prompt and what the carried file lays beside it, nothing of the page; and the same > ipad.
+- tools' tests: 41 files passed of 41; 752 tests passed.
+NOT RUN: tests/bots, capture, config.test.ts, core, data, doorways, engine-math.test.ts, mode.test.ts, no-clock.test.ts, packs, page, rng.test.ts, scene.test.ts, scenes, sim, sound, time.test.ts, window.test.ts, world, lands; the page's ride check (no word's place on a plate moves in this piece).
 
 ## Dec 10, 2026, 5:54 PM MT: PIECE 17: THE WEAPON ROWS OF THE PAUSE'S BUILD AT TEXT 125 STOOD 3 PX LOW IN A RIDE (floor reader 9's find under row O2487) (over piece 16, 211015decd6aa1bf28c1899acb0cc6e1492d01fe; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
 
