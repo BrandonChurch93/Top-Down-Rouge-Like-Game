@@ -51,6 +51,7 @@ const RESUME = 'run.pause.resume';
 const RESTART = 'run.pause.restart';
 const LEAVE = 'run.pause.leave';
 const LEAVE_END = 'run.pause.leave_end_btn';
+const CANCEL = 'run.pause.leave_cancel';
 const LOST_RESUME = 'run.ctrl.lost_resume';
 const MAIN = 'main_menu';
 const HUD = 'hud';
@@ -190,6 +191,7 @@ describe('a page whose storage refuses (GAME-PLAN-systems.md l.576; LEAD-RULINGS
       const screens = await menus(window, refuse);
       expect(screens.some(({ by }) => by.length > 1), `screens behind the ones Main opens, of ${screens.map(named).join('; ')}`).toBe(true);
       expect(screens.filter(({ on: there }) => there.core.banner() !== STORAGE).map(named)).toEqual([]);
+      console.log(`banner-door: ${window}: ${screens.length} screens of the menus asked: ${screens.map(named).join('; ')}`);
     }, TEST_MS);
 
     it(`${window}: Retry save is taken on each of them: the store holds what the page held and the door says none; Export code hands the code`, async () => {
@@ -243,7 +245,7 @@ describe('a page whose storage refuses (GAME-PLAN-systems.md l.576; LEAD-RULINGS
       on.core.step();
       expect(on.core.screen().id).not.toBe(PAUSE);
       ask();
-      expect(on.core.act(BACK)).not.toBe('none');
+      expect(on.core.act(CANCEL)).not.toBe('none');
       on.core.step();
       expect(on.core.screen().id).toBe(PAUSE);
       expect(on.core.act(LEAVE)).not.toBe('none');
@@ -255,10 +257,13 @@ describe('a page whose storage refuses (GAME-PLAN-systems.md l.576; LEAD-RULINGS
       on.core.step();
       expect(on.core.screen().id).not.toBe(leave);
       ask();
-      expect(on.core.act(BACK)).not.toBe('none');
+      expect(on.core.act(CANCEL)).not.toBe('none');
+      on.core.step();
+      expect(on.core.screen().id).toBe(PAUSE);
+      expect(silent).toEqual([]);
+      expect(on.core.act(LEAVE)).not.toBe('none');
       on.core.step();
       expect(on.core.screen().id).toBe(leave);
-      expect(silent).toEqual([]);
       on.door.failWrites = false;
       expect(on.core.act(RETRY)).not.toBe('none');
       await settled(on.a);
