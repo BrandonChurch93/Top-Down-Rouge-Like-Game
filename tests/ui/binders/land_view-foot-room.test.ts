@@ -1,36 +1,43 @@
-// WHAT STANDS LOWEST IN SIGHT IN THE LEVEL PANEL'S WINDOW KEEPS THE PANEL'S OWN GAP OVER START (OR THE LOCK LINE):
-// ROW O2218 OF work/OWED.md, ITS FIRST HALF (the keeper's line of Dec 10, 2026, 9:44 PM MT: "a measure, or a
-// failing test in one new file under tests (no file of src), of the clock's room over START on the iPad at the
-// larger Text sizes"; the second screens' helper's yes of 9:45 PM MT).
+// WHAT STANDS LOWEST IN SIGHT IN THE LEVEL PANEL'S WINDOW KEEPS OVER START (OR THE LOCK LINE) THE ROOM THE PLAN
+// LEAVES IT: THE PANEL'S OWN GAP, LESS WHAT THE WINDOW'S FOOT EDGE MAY GIVE. ROW O2218 OF work/OWED.md, ITS FIRST
+// HALF (the keeper's line of Dec 10, 2026, 9:44 PM MT: "a measure, or a failing test in one new file under tests
+// (no file of src), of the clock's room over START on the iPad at the larger Text sizes"; the second screens'
+// helper's yes of 9:45 PM MT).
 //
 // THE FAULT AS ITS FINDER SAW IT (work/reports/screens_helper_2.md, the part "Text 150 seen once"): "on the iPad
 // the clock 07:00 stands close over START in both", land 4 level 7 to win at Text 150.
 //
-// THE MEASURE, his pick and mine (his line of 9:45 PM MT: "the gap the panel's own rows keep between two rows, no
-// less ... I type no figure for it"): the panel as the screen first shows it, the list at its top. THE ROOM is
-// what stands between the top of the fixed foot (START, or the lock line on a locked level) and the lowest ink
-// in sight in the window over it: a text by its letters' ink, any other thing by its box, neither lower than the
-// window's own foot. THE GAP is the panel's own, for the window and the Text size: `gap` of
-// src/ui/binders/g2/level-panel.json (the planning's figure: what stands between the window and its fixed foot
-// where no edge gives, and the air of a rule row). MY PICK that this is "the gap the rows keep"; no figure is
-// typed here. HELD: the room is no less than the gap, less what this reading of a letter's ink may miss.
+// THE MEASURE: the panel as the screen first shows it, the list at its top. THE ROOM is what stands between the
+// top of the fixed foot (START, or the lock line on a locked level) and the lowest ink in sight in the window
+// over it: a text by its letters' ink, any other thing by its box, neither lower than the window's own foot.
+// THE GAP is the panel's own, for the window and the Text size: `gap` of src/ui/binders/g2/level-panel.json (the
+// planning's figure: what stands between the window and its fixed foot where no edge gives).
 //
-// WHAT THE BUILD DOES, TO BE WEIGHED BY WHOEVER CURES IT: the room is small where the window's edges have given.
-// game-plan/LEAD-RULINGS.md l.661, LR502 (4): "Where the rows ask little more than their window, its edges give,
-// 6 pt each at the most ... Where they scroll, the edges give, the gaps at the rules grow, up to twice"; the
-// figures `edge` and `gap` of the table give the foot's edge three quarters of the gap, and what the rule rests
-// at the window's foot then stands a quarter of the gap over START. So THIS FILE HOLDS MORE THAN THAT SENTENCE
-// OF THE PLAN GIVES: a cure that keeps the gap at the foot changes how far the foot's edge may give, and that
-// is the plan's owner's and the lead's to rule, not this file's. Until then this file is a measure, red.
+// WHAT IS HELD, AND NO MORE THAN THE PLAN (the lead's ruling of Dec 10, 2026, 10:39 PM MT, on this file as it
+// first stood, which held the whole gap: "the plan itself lets the foot edge give up to 6 of the 8. A FAILING
+// TEST HOLDS NO MORE THAN THE PLAN: narrow your measure to LR502 (4), the least room over START being the gap
+// less what the edge may give there, and count again by window and Text size"). game-plan/LEAD-RULINGS.md l.661,
+// LR502 (4): "Where the rows ask little more than their window, its edges give, 6 pt each at the most, then the
+// rule rows ... and nothing scrolls. Where they scroll, the edges give, the gaps at the rules grow, up to twice
+// ... then the list's end takes a tail of bare ground". WHAT THE EDGE MAY GIVE is read, not typed: the whole
+// units of the gap's share `edge` of the same table (three quarters: 6 of the 8 on the phones and the iPad), as
+// the binder takes it (src/ui/binders/g2/level-panel.ts, `give`). MY PICK for the computer, whose gap is 11 and
+// of which LR502 (4) names no figure in its own unit: the same share of the table, 8 of the 11.
+// HELD: the room is no less than the gap less that give, less what this reading of a letter's ink may miss.
+// TOLD AND NOT HELD, in each window's line: how many panels stand closer than the whole gap, and the least room.
+// A room that keeps the plan's least and still reads poor to the eye is a question for the planning side (the
+// same ruling: "no test for that").
 //
 // WHAT IS READ, as tests/ui/binders/land_view-panel.test.ts reads it: every level of every land in its three
 // states (to win, won, locked), and every level of the reveal schedule once more to win and won, each laid by
 // the screen's own binder on the carried file its moment, window and Text size name.
 //   1. THE CONTROL: every such panel is laid, has a fixed foot in sight and a thing in sight in its window;
-//   2. THE CONTROL: the measure can be met: somewhere a window at a Text size keeps the gap in every panel;
+//   2. THE CONTROL: the planning's own composed files of an open level, as they stand with no binder, are read
+//      by the same measure, and each keeps the plan's least;
 //   3. one test for each window at each Text size. THE ROW'S OWN are the iPad at the larger Text sizes; the
-//      others stand BESIDE THE ROW, the same measure. A red names the count of panels, by the foot and by the
-//      kind of thing that stands lowest, and the least room with its land, level, state and thing.
+//      others stand BESIDE THE ROW, the same measure. Each line names the count of panels under the plan's
+//      least, by the foot and by the kind of thing that stands lowest, the count under the whole gap, and the
+//      least room with its land, level, state and thing.
 // NOT HELD HERE: the list at its end; the bare room under the last row on the upright phone (the row's second
 // half; tests/ui/binders/land_view-panel.test.ts, UPRIGHT).
 // THE LETTERS' INK is the reading of tests/ui/binders/land_view-panel.test.ts (`inkOf`), copied: the highest
@@ -72,9 +79,15 @@ const FEET = ['START', 'lock line'];
 /** The row's own: the window and the Text sizes its finder named. */
 const ROW_WINDOW = 'ipad';
 const FIRST_SIZE = '';
+/** The moment of an open level that holds no weapon to find: the planning's own composed case (LR502 (1)). */
+const OPEN = 'level_open';
+/** The finder's own case: land 4, level 7 (work/reports/screens_helper_2.md, "Text 150 seen once"). */
+const [FINDER_LAND, FINDER_LEVEL] = [TWO + TWO, TWO + TWO + TWO + ONE];
 
-const RULES = rulesOf as unknown as { shapes: Record<string, Record<string, { gap: number }>> };
+const RULES = rulesOf as unknown as { edge: number; shapes: Record<string, Record<string, { gap: number }>> };
 const gapOf = (of: Carried): number => RULES.shapes[of.file.shape]![String(of.file.text_scale)]!.gap;
+/** What the window's foot edge may give of the gap: the whole units of the table's share of it (src/ui/binders/g2/level-panel.ts, `give`; LR502 (4): "6 pt each at the most"). */
+const giveOf = (of: Carried): number => Math.floor(gapOf(of) * RULES.edge + HAIR);
 const FACE = ink as unknown as { rise: number; fall: number };
 const WEIGHTS = (styles as unknown as { styles: Record<string, { weight: number }> }).styles;
 
@@ -108,6 +121,8 @@ interface Reading {
   /** What stands lowest in sight in the window, by its name and its words; null where nothing is in sight. */
   lowest: string | null; words: string; letters: boolean;
   room: number; gap: number;
+  /** The least room the plan leaves: the gap less what the foot edge may give. */
+  least: number;
 }
 
 /** The panel as laid, the list at its top: the room between its fixed foot and the lowest ink in sight over it. */
@@ -119,10 +134,12 @@ function readingOf(elements: LayoutElement[], of: Carried, what: string): Readin
   const inked = seen.map((k) => { const [top, low] = isWords(k) ? inkOf(k, of) : [topOf(k), footOf(k)]; return { k, top, low: Math.min(low, windowTall) }; }).filter((x) => x.top < windowTall - HAIR);
   const lowest = inked.reduce<(typeof inked)[number] | null>((a, x) => (a === null || x.low > a.low ? x : a), null);
   const room = foot === undefined || lowest === null ? NaN : topOf(foot) - (topOf(pane) + lowest.low);
-  return { of, what, foot: foot?.name ?? null, lowest: lowest?.k.name ?? null, words: lowest === null ? '' : said(lowest.k), letters: lowest !== null && isWords(lowest.k), room, gap: gapOf(of) };
+  return { of, what, foot: foot?.name ?? null, lowest: lowest?.k.name ?? null, words: lowest === null ? '' : said(lowest.k), letters: lowest !== null && isWords(lowest.k), room, gap: gapOf(of), least: gapOf(of) - giveOf(of) };
 }
-/** Whether a panel stands against the measure: closer than the gap, by more than the reading of letters may miss. */
-const close = (r: Reading): boolean => r.room < r.gap - (r.letters ? SLACK : NONE) - HAIR;
+/** Whether a panel stands against the measure: closer than the plan's least, by more than the reading of letters may miss. */
+const close = (r: Reading): boolean => r.room < r.least - (r.letters ? SLACK : NONE) - HAIR;
+/** Told, not held: closer than the whole gap, by the same reading. */
+const underGap = (r: Reading): boolean => r.room < r.gap - (r.letters ? SLACK : NONE) - HAIR;
 
 type State = 'to win' | 'won' | 'locked';
 const STATES: readonly State[] = ['to win', 'won', 'locked'];
@@ -172,20 +189,28 @@ describe('the level panel as the screen first shows it: what stands lowest in si
     expect(READ.every((r) => r.gap > SLACK)).toBe(true);
   });
 
-  it('THE CONTROL: the measure can be met: a window at a Text size keeps the gap in every one of its panels', () => {
-    const met = WINDOWS.filter((w) => { const mine = READ.filter((r) => r.of.family === w.family && r.of.size === w.size); return mine.length > NONE && !mine.some(close); });
-    console.log(`the gap kept in every panel: ${met.map((w) => `${w.family} at ${textOf(w.size)}`).join('; ')}`);
-    expect(met.length).toBeGreaterThan(NONE);
+  it('THE CONTROL: the planning\'s own composed files of an open level, read as they stand with no binder, keep the plan\'s least over START', () => {
+    const composed = FILES.filter((x) => x.moment === OPEN).map((of) => readingOf(of.file.elements, of, 'as composed'));
+    expect(new Set(composed.map(windowOf)).size).toBe(WINDOWS.length);
+    expect(composed.filter((r) => r.foot === null || r.lowest === null || !Number.isFinite(r.room)).map((r) => r.of.name)).toEqual([]);
+    for (const r of composed) console.log(`as composed, ${r.of.name}: "${r.lowest}"${r.words === '' ? '' : ` (${r.words})`} stands ${r.room.toFixed(PLACES)} over ${r.foot}; the gap ${r.gap}, the plan's least ${r.least}`);
+    // The finder's own case beside the composed file nearest it: land 4 level 7 to win on the iPad at the largest Text size.
+    const largest = TEXT_SIZES[TEXT_SIZES.length - ONE]!;
+    const finder = READ.filter((r) => r.of.family === ROW_WINDOW && r.of.size === largest && r.what.startsWith(`${levels[FINDER_LAND - ONE]!.code} level ${FINDER_LEVEL} to win`));
+    for (const r of finder) console.log(`the finder's case, ${r.of.name}, ${r.what}: "${r.lowest}"${r.words === '' ? '' : ` (${r.words})`} stands ${r.room.toFixed(PLACES)} over ${r.foot}; the gap ${r.gap}, the plan's least ${r.least}`);
+    expect(finder.length).toBeGreaterThan(NONE);
+    expect(composed.filter(close).map((r) => r.of.name)).toEqual([]);
   });
 
   for (const w of WINDOWS) {
     const whose = w.family === ROW_WINDOW && w.size !== FIRST_SIZE ? 'THE ROW\'S OWN' : 'BESIDE THE ROW';
-    it(`${whose}: ${w.family} at ${textOf(w.size)}: nothing in sight stands closer over START or the lock line than the panel's own gap`, () => {
+    it(`${whose}: ${w.family} at ${textOf(w.size)}: nothing in sight stands closer over START or the lock line than the plan leaves it (the panel's gap less what the foot edge may give)`, () => {
       const mine = READ.filter((r) => r.of.family === w.family && r.of.size === w.size);
       const off = mine.filter(close);
       const least = mine.reduce((a, r) => (r.room < a.room ? r : a));
-      const line = `${w.family} at ${textOf(w.size)}: ${off.length} of ${mine.length} panels closer than the gap of ${least.gap}`
+      const line = `${w.family} at ${textOf(w.size)}: ${off.length} of ${mine.length} panels closer than the plan's least of ${least.least} (the gap ${least.gap} less the edge's ${least.gap - least.least})`
         + (off.length === NONE ? '' : ` (by the foot: ${counted(off, (r) => r.foot!)}; by what stands lowest: ${counted(off, (r) => kindOf(r.lowest!))})`)
+        + `; closer than the whole gap, told and not held: ${mine.filter(underGap).length}`
         + `; the least room ${least.room.toFixed(PLACES)}: ${least.of.name}, ${least.what}, "${least.lowest}"${least.words === '' ? '' : ` (${least.words})`} over ${least.foot}`;
       console.log(line);
       expect(off.length, line).toBe(NONE);
