@@ -279,14 +279,19 @@ describe.each(VIEWS)('the giants of Land 8 killed on every tick of their first a
     expect(told.length).toBeGreaterThan(0);
     expect(struck.length).toBeGreaterThan(0);
     for (const s of [...told, ...struck]) expect(s.inPlay, `tick ${s.k} of the window`).toBeGreaterThan(0);
+    // The Ram's lane is the contract's box since the boss's lanes are laid square (the keeper's rows O779 and
+    // O842; src/sim/boss/lane.ts): its middle and its half vector along the lane. Before that head it was a
+    // capsule inside the box, and this line read a capsule: the two heads met red (the landing builder's cut
+    // of Dec 10, 2026, 6:13 PM MT) and are joined here.
     const lane = told[0]!.boss[0]!.shape;
-    expect(lane.kind).toBe('capsule');
-    if (lane.kind === 'capsule') {
+    expect(lane.kind).toBe('box');
+    if (lane.kind === 'box') {
+      const from = { x: lane.x - lane.hx, y: lane.y - lane.hy };
       // How far a bearing leans off the nearest axis of the floor: the sine of the angle between them.
       const lean = (x: number, y: number): number => Math.min(...GRID_AXES.map((a) => Math.abs(x * a.y - y * a.x))) / Math.hypot(x, y);
-      const plain = lean(told[0]!.knight.x - lane.x0, told[0]!.knight.y - lane.y0);
+      const plain = lean(told[0]!.knight.x - from.x, told[0]!.knight.y - from.y);
       expect(plain, 'the knight stands off the axis through the lane\'s start').toBeGreaterThan(0);
-      expect(lean(lane.x1 - lane.x0, lane.y1 - lane.y0), 'the lane lies down the axis, not at the knight').toBeLessThan(plain * OFF_AXIS_SHARE);
+      expect(lean(lane.hx, lane.hy), 'the lane lies down the axis, not at the knight').toBeLessThan(plain * OFF_AXIS_SHARE);
     }
     expect(deaths(FORMATION_GIANTS.ram, view.zoom, side, seen).flatMap(nothingLeft)).toEqual([]);
   });
