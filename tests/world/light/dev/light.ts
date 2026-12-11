@@ -260,6 +260,19 @@ const lightDev = {
   },
   /** An offer of a look for the sheet in hand (null: the look settings' own). */
   offer(look: LandLook | null): void { offer = look; },
+  /**
+   * The player's words (game-plan/GAME-PLAN-settings.md l.34, l.36, l.41), handed to the scene where it has the
+   * door for one, as the app hands them, and to the light, as the scene's door hands them on (R2's `setWords`).
+   * null, or a word left out, is the setting's own start. Says which of them the scene took.
+   */
+  words(w: { brightnessPct?: number | null; flashing?: string | null; quality?: string | null } | null): { sceneTook: string[] } {
+    const brightnessPct = w?.brightnessPct ?? null, flashing = w?.flashing ?? null, quality = w?.quality ?? null;
+    const sceneTook: string[] = [];
+    if (scene.setBrightness) { scene.setBrightness(brightnessPct); sceneTook.push('vfx_brightness_pct'); }
+    if (scene.setFlashing) { scene.setFlashing(flashing); sceneTook.push('flashing'); }
+    light.setWords({ brightnessPct, flashing, quality });
+    return { sceneTook };
+  },
   look(): LandLook | null { return offer ?? landLook(levelId(need().state.meta.level)); },
   /** One picture, the given way, as a PNG; and what was laid. */
   png(mode: Mode, alpha: number): { url: string; laid: ReturnType<typeof draw>; facts: ReturnType<typeof light.facts>; view: LightView } {

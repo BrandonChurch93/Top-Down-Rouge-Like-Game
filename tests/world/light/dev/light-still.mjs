@@ -9,6 +9,10 @@
 //   --level <n>        the level of the first land (1 where none is named): a later one for a crowd
 //   --ride <file> --to <step>  in place of the hold: a stored ride of replays/ played as stored to that step
 //   --looks <a.json,b.json>    after the three stills, one more with the light for each look offered (a leaf of ways)
+//   --words <a,b>      after the three stills, one more with the light under each of the player's words named:
+//                      brightness-lowest (the low end of the plan's range of `vfx_brightness_pct`, read from
+//                      game-plan/GAME-PLAN-settings.md), flashing-reduced, flashing-off, quality-medium, quality-low;
+//                      then the words are taken back and the still with the light must be the first one again
 //   --base <url>       the packs' folder as the page is served it (/assets/, the page's own, where none is named)
 //   --scan on          with --ride and --to: no still; the runs of steps in which the rules hold a danger mark, and the step of the thickest crowd in the view, for choosing a step
 //   --more off         the page's stand-in of R2 lays no added picture (R2's `more`): the light as the first sheet showed it
@@ -39,6 +43,19 @@ const SCAN = a.scan === true || a.scan === 'on';
 const RIDE = typeof a.ride === 'string' ? JSON.parse(readFileSync(at(a.ride), 'utf8')) : null;
 const TO = typeof a.to === 'string' ? Number(a.to) : 0;
 const LOOKS = typeof a.looks === 'string' ? a.looks.split(',').map((f) => ({ file: f, look: JSON.parse(readFileSync(at(f), 'utf8')) })) : [];
+/** The player's words a still can be laid under, by name; no number of the game is typed: the range is the plan's own line. */
+function wordsOf(name) {
+  if (name === 'brightness-lowest') {
+    const row = readFileSync(at('game-plan/GAME-PLAN-settings.md'), 'utf8').split('\n').find((l) => l.includes('| `vfx_brightness_pct` |'));
+    const range = row && /\|\s*(\d+) to (\d+), step \d+\s*\|/.exec(row);
+    if (!range) throw new Error('light still: the range of vfx_brightness_pct is not read from game-plan/GAME-PLAN-settings.md');
+    return { brightnessPct: Number(range[1]) };
+  }
+  const m = /^(flashing|quality)-([a-z]+)$/.exec(name);
+  if (!m) throw new Error(`light still: no such word: ${name}`);
+  return { [m[1]]: m[2] };
+}
+const WORDS = typeof a.words === 'string' ? a.words.split(',').map((name) => ({ name, words: wordsOf(name) })) : [];
 const COST = typeof a.cost === 'string' ? Number(a.cost) : 0;
 const WARM = typeof a.warm === 'string' ? Number(a.warm) : 0;
 const LOOK = typeof a.look === 'string' ? JSON.parse(readFileSync(at(a.look), 'utf8')) : null;
@@ -113,6 +130,25 @@ try {
       console.log(`light still: ${name} way ${k + 1} (${LOOKS[k].file}): ${got.facts.shadows} shadows`);
     }
     await page.evaluate((l) => window.lightDev.offer(l), LOOK);
+    const worded = [];
+    for (const w of WORDS) {
+      const took = await page.evaluate((x) => window.lightDev.words(x), w.words);
+      // the game as it is under the word (the scene's own painters read it), then the light under it
+      const plain = pngBytes((await page.evaluate(() => window.lightDev.png('today', 0.5))).url);
+      const asIs = `light-${name}-word-${w.name}-today.png`;
+      writeFileSync(at(`${OUT}/${asIs}`), plain);
+      const got = await page.evaluate(() => window.lightDev.png('light', 0.5));
+      const bytes = pngBytes(got.url);
+      const file = `light-${name}-word-${w.name}.png`;
+      writeFileSync(at(`${OUT}/${file}`), bytes);
+      worded.push({ file, asIs, asIsSha256: createHash('sha256').update(plain).digest('hex'), name: w.name, words: w.words, sceneTook: took.sceneTook, sha256: createHash('sha256').update(bytes).digest('hex'), facts: got.facts });
+      console.log(`light still: ${name} under ${w.name} (${JSON.stringify(w.words)}; the scene took ${took.sceneTook.join(', ') || 'none'}): ${got.facts.lights} lights, ${got.facts.shadows} shadows`);
+    }
+    if (WORDS.length) {
+      await page.evaluate(() => window.lightDev.words(null));
+      const back = createHash('sha256').update(pngBytes((await page.evaluate(() => window.lightDev.png('light', 0.5))).url)).digest('hex');
+      if (back !== stills.light.sha256) { failed = true; console.error(`light still: ${name}: with the words taken back the picture with the light is not the first one again`); }
+    }
     // the same state drawn again as today: the light left nothing behind in the scene
     const again = createHash('sha256').update(pngBytes((await page.evaluate(() => window.lightDev.png('today', 0.5))).url)).digest('hex');
     if (again !== stills.today.sha256) { failed = true; console.error(`light still: ${name}: the picture as today is not the same after the light was drawn`); }
@@ -126,7 +162,7 @@ try {
         console.log(`light still: ${name} ${mode}: a picture in ${cost[mode].median.toFixed(1)} ms (median of ${COST}; ${cost[mode].least.toFixed(1)} to ${cost[mode].most.toFixed(1)}); of it the light's table ${cost[mode].beginMedian.toFixed(2)} ms`);
       }
     }
-    facts.windows[name] = { width, height, started, world, held, r2: real ? 'the scene\'s own door' : 'the page\'s stand-in', stills, ways, todayAgainSame: again === stills.today.sha256, cost, pageSaid: errors, outside };
+    facts.windows[name] = { width, height, started, world, held, r2: real ? 'the scene\'s own door' : 'the page\'s stand-in', stills, ways, worded, todayAgainSame: again === stills.today.sha256, cost, pageSaid: errors, outside };
     if (errors.length) console.log(`light still: ${name}: the page said: ${errors.join('; ')}`);
     await context.close();
   }
