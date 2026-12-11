@@ -27,6 +27,10 @@ PICKS (each in its file's comment):
 - J66 (`lineKeeps`, `capsOnPlates`; his "a clear row is a whole row of the still" of Dec 6, 6:44 PM MT): a clear row of a boxed plate is a whole row of its face.
 - J67 (`boxedPlates`, `cornerOf`): a plate made higher is made wider about its middle by the corners of its face, by no more of the room at a side than it leaves, and no piece moves across.
 
+THE WHOLE RUN ON 2eef7ad7 WAS THROWN AWAY (4:43:53 PM to 4:45 PM MT, killed by hand): its step `node tools/skips.mjs --check` came out 1: the describe of tests/ui/boxed-plates.test.ts bore a new name and its row of tests/tools/skips.list.ts the old. CURED in the commit over this record: the `describe.skipIf` is a plain `describe` (the table names plates now, and the first clause holds that it does), and its row is out of the list (168 rows; `skips --check` 0; tests/tools with boxed-plates and limits3: 48 files, 923 passed, 7 expected fail). NAMED, WHAT I DID NOT RUN before the run: the skips check, after a describe's name changed.
+
+THE KIT BUILDER'S WORD of 4:43 PM MT: (v) YES, 'v' goes into `CURED` by HIS commit on the join that lays this head under his line; a head that holds mine and not that commit shows (v) red, a known red that lands together with his join. (x) YES in kind: the box rule is not laid on section.pill; he lays the judging by the middle on his test (KIT 168) and sends the cells; nothing is built on (x) before that figure. (u) mine.
+
 NOT DONE of the row:
 - (x): not built, asked (J64).
 - (u), one cell (boss_bar/bar_twin, upright phone: 1 row clear under a tail's room where 2 are asked). THE CAUSE, MEASURED by a probe of the composer on the carried file: the name's lift is capped at 1 by the Words rule (the middle of the capitals within 2 px of the middle of the face; the plate stands on a part of a pixel, the face's middle at 430.245, the capitals' body at 429 with a lift of 1), where the tail asks 2. The face is 57 rows; the plate a half unit higher would hold both. The boss's name plate carries no word of its own in the file either, so the box rule as built does not reach it. Not cured.
