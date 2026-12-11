@@ -714,6 +714,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const turned = word !== at;
       // A RIDE LEFT (`RIDE_LEFT_FREES_SINGLES`): the word turns to the menus' from a ride's time.
       const left = RIDE_LEFT_FREES_SINGLES && turned && word === MENUS && at !== null;
+      // A RIDE BEGUN FROM THE MENUS (`leaving`): the word turns to a ride's from the menus'. The screen drawn
+      // while the menus' pictures go is still the menu that was left (the ride's own is laid when its land has
+      // come), and what its drawing asks for is not fetched back into the ride.
+      const begun = turned && word === RIDE && at === MENUS;
       // THE MENUS TOLD AT THE MENUS, or first (a window that turned to another family): what the family left
       // held stays until the new family's has come, so the screen that stands is never drawn without its painting.
       const stays = left || (word === MENUS && (at === null || at === MENUS));
@@ -743,7 +747,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         for (const address of gone) textures.delete(address);
         stamp += 1;
         // The screen that is left is drawn again without them; what that drawing asks for is not fetched back.
-        leaving = left;
+        leaving = left || begun;
         try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       };
@@ -798,7 +802,13 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const wanted = new Map<string, Promise<void>>();
   // THE LATE ASKS (`Kit.late`): what a screen asked for inside a ride that the kit neither held nor had on its way.
   const late: string[] = [];
-  // True while the painters draw the screen a ride is left from, its single pictures gone (`hold`).
+  // True while the painters draw the screen a ride is left from, its single pictures gone (`hold`), and while
+  // they draw the menu a ride was begun from, the menus' pictures gone (the lead's order of Dec 6, 2026, 5:32 AM
+  // MT: "no frame holds both"; MEASURED Dec 11, 2026, tests/app/pointer-ride-check.mjs, the second ride: the
+  // Loadout's ten single pictures were asked again by that drawing and held with the land's to the first step
+  // and on; tests/ui/paint-ride-begun.test.ts). A picture a screen asks for after it, inside the ride, is
+  // fetched as before. PICK: where the ride's own screen were the one drawn at that instant, a picture of it
+  // that is not on the ride's list is asked for at its next drawing instead. To undo: `begun` out of `leaving`.
   let leaving = false;
   const ask = (address: string): void => {
     if (io === null || leaving || wanted.has(address)) return;
