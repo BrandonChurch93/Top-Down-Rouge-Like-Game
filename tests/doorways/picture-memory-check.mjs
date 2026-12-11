@@ -113,7 +113,7 @@ import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { BOTS, recordRide, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { openRules } from '../../tools/lib/replay-run.mjs';
-import { BASE, CHANNELS, CLOCK_DOOR, PACK_FILE, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, MENUS_ROW, MENUS_STATE, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, menusJudged, menusOfWindow, readMenusRow, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, CHANNELS, CLOCK_DOOR, PACK_FILE, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, MENUS_ROW, MENUS_STATE, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, menusJudged, menusOfWindow, readMenusRow, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow, treeNamed } from '../../src/app/doorways/picture-memory.mjs';
 import { DOORS, HEAVY, besideTheLand, heavyRide } from './heavy-ride.mjs';
 import { heldOfFiles, toldSizes } from './land-held.mjs';
 import { CHANGE, DRAWS, RIDE_MS, SECONDS_AFTER, changeRide, levelRide } from './level-change.mjs';
@@ -719,7 +719,7 @@ try {
     if (WRITE) {
       // The record holds both rows or is not written: the page's own textures and what the heavy ride held beside its land.
       const whole = all && heavy.length === windows.length && heavy.every((h) => h.within) && menusShown.length === windows.length;
-      if (whole) writeFileSync(at(PAGE_RECORD), pageRecordText(Object.fromEntries(made.map((m) => [m.window, { shown: m.shown, ride: m.ride }])), Object.fromEntries(heavy.map((h) => [h.window, { [PLAYED_STATE]: h[PLAYED_STATE], at: h.at, canvas: h.canvas }])), menusRecord));
+      if (whole) writeFileSync(at(PAGE_RECORD), pageRecordText(Object.fromEntries(made.map((m) => [m.window, { shown: m.shown, ride: m.ride }])), Object.fromEntries(heavy.map((h) => [h.window, { [PLAYED_STATE]: h[PLAYED_STATE], at: h.at, canvas: h.canvas }])), menusRecord, treeNamed()));
       say(whole, `${PAGE_RECORD} is written from the ${made.length} of ${windows.length} windows measured (${made.map((m) => `${m.window}: ${mb(m.shown)} MB with the menus shown, ${mb(m.ride)} MB in a ride`).join('; ')}) and from the heavy ride of ${heavy.length} of them (\`${PLAYED}\`; ${heavy.map((h) => `${h.window}: ${mb(h[PLAYED_STATE])} MB beside the land at ${h.at}`).join('; ')})${whole ? '; make the ledger again (node src/app/doorways/picture-memory.mjs)' : ': NOT WRITTEN, a window was not measured, its heavy ride did not stand on every moment or outlasted the library\'s idle time'}`);
     } else {
       const record = readPageRow();

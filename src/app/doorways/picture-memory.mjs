@@ -83,6 +83,8 @@
 // names (src/app/doorways/level-table.mjs, the first of equals); the land's sum stays its whole, and a line
 // `level` says what is counted. A land with no row of the table is counted whole. A table that is not of
 // these packs is a fault: its whole of a land is not the ledger's sum of it, or a level weighs more than it.
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -330,8 +332,9 @@ export function menusJudged(m, families = m.families === undefined ? familiesOf(
  * The record's text for the bytes measured, by window (what the played check writes with --write). `played`
  * is the played row by window (`beside`, `at`, `canvas`); without it the record holds the page's row alone.
  * `menus` is the menus' played row by window (`family`, `held`, `at`, `moments`, `made`, `never`), written where it is given.
+ * `playedOn` is the name of the tree the page was built from (`treeNamed()`), written where it is given.
  */
-export function pageRecordText(windows, played = null, menus = null) {
+export function pageRecordText(windows, played = null, menus = null, playedOn = null) {
   const row = pageRow({ windows });
   const ride = played === null ? null : playedRow({ [PLAYED]: played });
   const shown = menus === null ? null : menusRow({ [MENUS_ROW]: menus });
@@ -345,6 +348,10 @@ export function pageRecordText(windows, played = null, menus = null) {
     ...(shown === null ? {} : {
       [`${MENUS_ROW}_what`]: `What the page holds IN ALL (every texture and render buffer on the card, the base's too), in bytes, at the most through a showing of every moment of every screen (window.game.moments()), by judged window: \`${MENUS_STATE}\`, the moment that count stood after (\`at\`), how many moments were shown, the window's family as the page laid it, the files of the ${MENUS} the showing made a picture of (\`made\`: asked of the site and a texture of the file's own picture on the card) and those it made none of, each with its bytes (\`never\`). The ledger judges each window's \`${MENUS_STATE}\` and the bytes of its rows of the ${MENUS} that \`made\` does not name against the tripwire of ${TRIPWIRE.mb} MB. Made by \`node tests/doorways/picture-memory-check.mjs --write\`; never edited by hand.`,
       [MENUS_ROW]: shown.windows,
+    }),
+    ...(playedOn === null ? {} : {
+      [`${PLAYED_ON}_what`]: PLAYED_ON_WHAT,
+      [PLAYED_ON]: { name: playedOn.name, of: playedOn.of, uncommitted: playedOn.uncommitted },
     }),
   }, null, 2) + '\n';
 }
@@ -567,6 +574,96 @@ export const LEFT_OUT_WHY = 'the browser\'s own: a picture the page\'s head or i
 /** The page, and the word of its head that names its web manifest; the words of a head's link that name a picture of the browser's own. */
 export const PAGE = 'index.html';
 export const HEAD_OWN = ['icon', 'apple-touch-icon'];
+
+/**
+ * THE TREE A RECORD WAS PLAYED ON (the tools builder's finding of Dec 10, 2026, 11:11 PM MT; the lead's tb198
+ * and tb199; built in the prober's file by his yes of Dec 11, 12:08 AM MT). The paths the page is built from:
+ * the name is of these, not of the commit and not of the whole tree, so a commit of the record itself, of the
+ * ledger or of a report does not turn a record into a record of another tree.
+ * PICK (no plan line names what a page is built from; vite.config.ts: the page, the sources, what ships, the
+ * config the sources read, the build's own setting and the lock of what it is built with; and what those reach
+ * outside themselves: the boot list the setting reads, vite.config.ts l.5, and the one file of each body's
+ * folder that src/world/bodies/top.ts l.19 and sight.ts l.23 take into the page by a glob): to undo, cut a path.
+ * PICK (the prober's line of Dec 11, 2026, 12:45 AM MT: the build's own hand is the tools builder's to pick):
+ * the tools that RUN the build (tools/build.mjs, tools/config-env.mjs and what they read under tools/) are not
+ * paths the page is built FROM, so a rev of the tools turns no record into a record of another tree. To undo:
+ * add `tools`. tests/tools/picture-record-tree.test.ts holds both: what the setting and the entry reach.
+ * A PATH WITH A STAR names many files, the star standing for one name between two edges of a folder and no
+ * more: its name is one name of the files that fit, each with git's own name of it.
+ */
+export const BUILT_FROM = Object.freeze([PAGE, 'src', SHIPS, 'config', 'vite.config.ts', 'package-lock.json', 'pipeline/art/boot-list.mjs', 'assets-src/body-*/top.json', 'assets-src/body-*/release.json']);
+const STAR = '*';
+/** Whether a file lies under a path of BUILT_FROM: the path itself, a file of its folder, or a file that fits its star. */
+function liesUnder(path) {
+  if (!path.includes(STAR)) return (file) => file === path || file.startsWith(`${path}/`);
+  const fits = new RegExp(`^${path.split(STAR).map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*')}$`);
+  return (file) => fits.test(file);
+}
+/** The record's field of the tree it was played on, and what the record says of it. */
+export const PLAYED_ON = 'played_on';
+const PLAYED_ON_WHAT = `The tree the page was built from when this record was written, by \`node tests/doorways/picture-memory-check.mjs --write\` alone: \`of\`, git's own name of each path the page is built from (${BUILT_FROM.join(', ')}) at the commit checked out, a path with a star by one name of the files that fit it; \`name\`, one name of them all; \`uncommitted\`, the paths of them that held changes not committed, which the name does not tell. The ledger's check says a record of another tree in a line of its own and does not judge it.`;
+const SHORT = 12; // the letters of a name a line prints: a count of the line's own, no number of the game
+const GIT_SAYS_BYTES = 64 * 1024 * 1024; // the room for git's list of a folder's files: a size of this reading's own, no number of the game
+
+/** What git says in a folder, with no fetch for what the clone does not hold and no lock taken; null where git says no. */
+function gitSays(root, words) {
+  try {
+    return execFileSync('git', ['--no-optional-locks', ...words], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_NO_LAZY_FETCH: '1' }, maxBuffer: GIT_SAYS_BYTES });
+  } catch { return null; }
+}
+
+/**
+ * The name of what the page is built from in a tree: `{ name, of, uncommitted }`. `of` is git's own name of
+ * each path of BUILT_FROM at HEAD (trees alone: no blob is read, so a cut, blobless clone names its tree with
+ * no fetch), a path with a star by one name of the files that fit it (each file's path and git's name of it);
+ * `name` one name of them all; `uncommitted` the paths that hold changes not committed, a file git has not
+ * seen too. A folder that is no tree of git, or one with no commit, names nothing: `name` null.
+ */
+export function treeNamed(root = ROOT, paths = BUILT_FROM) {
+  const rows = (said) => said.split('\n').filter((line) => line.length > 0).map((line) => { const [meta, path] = line.split('\t'); return [path, meta.split(' ')[2]]; });
+  const whole = paths.filter((path) => !path.includes(STAR));
+  const listed = gitSays(root, ['ls-tree', 'HEAD', '--', ...whole]);
+  if (listed === null) return { name: null, of: {}, uncommitted: [] };
+  const ids = new Map(rows(listed));
+  // A path with a star: every file of the folder before its star, by the trees alone, and those of them that fit.
+  for (const path of paths.filter((one) => one.includes(STAR))) {
+    const fit = rows(gitSays(root, ['ls-tree', '-r', 'HEAD', '--', dirname(path.slice(0, path.indexOf(STAR)))]) ?? '').filter(([file]) => liesUnder(path)(file));
+    if (fit.length > 0) ids.set(path, createHash('sha256').update(fit.map(([file, id]) => `${file}\t${id}\n`).join('')).digest('hex'));
+  }
+  const of = Object.fromEntries(paths.map((path) => [path, ids.get(path) ?? null]));
+  const changed = (gitSays(root, ['status', '--porcelain', '-z', '--untracked-files=all', '--', ...paths.map((path) => (path.includes(STAR) ? `:(glob)${path}` : path))]) ?? '').split('\0').filter((entry) => entry.length > 0)
+    .map((entry) => (/^[ MTADRCU?!]{2} /.test(entry) ? entry.slice(3) : entry));
+  const uncommitted = paths.filter((path) => changed.some(liesUnder(path)));
+  const name = createHash('sha256').update(paths.map((path) => `${path}\t${of[path] ?? '-'}\n`).join('')).digest('hex');
+  return { name, of, uncommitted };
+}
+
+/** The tree a record names, as the record's file gives it; null where the record names none or is not there. */
+export function readPlayedOn(file = join(ROOT, PAGE_RECORD)) {
+  if (!existsSync(file)) return null;
+  const on = JSON.parse(readFileSync(file, 'utf8'))?.[PLAYED_ON];
+  return on !== null && typeof on === 'object' && typeof on.name === 'string' && on.of !== null && typeof on.of === 'object' && Array.isArray(on.uncommitted) ? { name: on.name, of: on.of, uncommitted: on.uncommitted } : null;
+}
+
+/**
+ * What the ledger's check SAYS of the tree a record was played on, a line a thing, none where the record is
+ * of this tree with all committed. SAID, NOT RED (the lead's tb199 (2): "that line alone does not turn the
+ * exit, and the played check judges"; by pr52 a laid tree carries the prober's record until the write owed
+ * once, so a red here would be a red on every laid tree).
+ */
+export function recordTreeSaid(playedOn, here) {
+  const short = (name) => String(name).slice(0, SHORT);
+  if (playedOn === null || playedOn === undefined) return [`${PAGE_RECORD} names no tree it was played on (written before the name was kept): whether it is of this tree is not told here; the played check judges`];
+  if (here.name === null) return [`this folder names no tree (git names none here): the record, played on ${short(playedOn.name)}, is held to none`];
+  const said = [];
+  if (playedOn.name !== here.name) {
+    const differ = [...new Set([...Object.keys(playedOn.of), ...Object.keys(here.of)])].filter((path) => playedOn.of[path] !== here.of[path]);
+    said.push(`${PAGE_RECORD} is a record of another tree: played on ${short(playedOn.name)}, this tree is ${short(here.name)}; they differ under ${differ.join(', ')}; the played check judges`);
+  }
+  if (playedOn.uncommitted.length > 0) said.push(`${PAGE_RECORD} was played on a tree that held changes not committed under ${playedOn.uncommitted.join(', ')}: its name tells what was committed alone`);
+  if (here.uncommitted.length > 0) said.push(`this tree holds changes not committed under ${here.uncommitted.join(', ')}: it is not the tree its name tells, and the record is held to the name alone`);
+  return said;
+}
 const HEAD_MANIFEST = 'manifest';
 
 /**
@@ -949,6 +1046,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   { const j = playedJudged(m); if (j.bytes !== null) console.log(`picture-ledger: played: ${j.window} held ${mb(j.of[PLAYED_STATE])} MB beside its land at ${j.of.at}; with the heaviest land (${landWords(j.land)}) ${mb(j.bytes)} MB of the tripwire of ${TRIPWIRE.mb} MB`); }
   console.log(`picture-ledger: the ${MENUS}' side by rule ${mb(m.menusBytes)} MB (${m.menusWords}; told, not judged)`);
   { const j = menusJudged(m); for (const w of j.windows) console.log(`picture-ledger: the ${MENUS} played: ${w.window} held ${mb(w[MENUS_STATE])} MB in all at ${w.at} (${w.moments} moments shown); ${w.never.length} of its ${w.files} rows of the ${MENUS} never made, ${mb(w.neverBytes)} MB counted as if held: ${mb(w.bytes)} MB of the tripwire of ${TRIPWIRE.mb} MB`); }
+  const said = m.page === null ? [] : recordTreeSaid(readPlayedOn(), treeNamed());
+  for (const line of said) console.log(`picture-ledger: SAID  ${line}`);
+  if (said.length > 0) console.log(`picture-ledger: ${said.length} ${said.length === 1 ? 'line' : 'lines'} said, not judged`);
   console.log(`picture-ledger: ${faults.length === 0 ? 'PASS' : 'FAIL'}`);
   process.exit(faults.length === 0 ? 0 : 1);
 }
