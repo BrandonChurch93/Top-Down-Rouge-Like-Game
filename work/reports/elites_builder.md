@@ -12,7 +12,8 @@ MEASURED, the sweep (seed 22, 1:51:33 to 2:12:02 AM MT, alone): 40 changes no sw
 once before (34 of play.ts, 6 of cards.ts), each against the fast folder; 34 caught, 6 stood (all of
 play.ts); the files equal to the kept copies by cmp after it.
 
-HELD, three changes, 5 tests under "the twenty-second sweep" (6 with the fact below); each red with its
+HELD, three changes, 7 tests under "the twenty-second sweep" (8 with the fact below, as the green run
+counted them: 8 passed; my first writing of this line said 5 and 6, a sum made in my head, put right); each red with its
 change by /tmp/m3/red22.py, src put back by cmp:
 - l.657, `moved`, the way asked of the host for a rush's leading box ("host.way(e, m.ux * m.lead, m.uy *
   m.lead)", the second "*" to "/"), red 2:26:30 AM, 2 tests (the rider up the ground's y, and on its
