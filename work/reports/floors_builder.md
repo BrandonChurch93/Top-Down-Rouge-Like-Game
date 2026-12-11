@@ -2,6 +2,18 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 6:27 PM MT: A PROBE OF MY OWN, THE DARK EDGE OF A BODY AGAINST THE GROUND AT ITS FOOT UNDER THE THREE WAYS OF THE SHADOW (STATED, NOT THE JUDGE)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY: the lead's word of fb35 is a black outline in place of the white one, "so the floor gives way first"; a coded shadow darkens the floor right where the black edge stands. The bodies' judge (`assets-src/body-common/outline-judge.py`, the bodies' painter's) lays no coded shadow, so nobody has read this.
+- WHAT: `tests/world/light/dev/outline-probe.py` over four stills of one state (the stored ride `replays/la1-1-death.json` to step 8400, tick 8220, the wide window, 24 bodies whole in the view, no added laying), its record `tests/world/light/proof/outline-probe.json`. The ground at a body's foot (a box about the foot, the px more than 4 px from every body's px) against the median luminance of the body's own edge px there, the lighter over the darker, the plan's kind of ratio (game-plan/BALANCE-feel.md l.217). How it tells a body's px from the ground's is in the file's head.
+- THE FIGURES (STATED: a builder's own probe, no test holds it, it is not the judge and gates nothing; one state, one window, software drawing). Median over the 24 bodies of the MEDIAN contrast of the ground at the foot: the game as it is 3.45; way 1 (as on the first sheet) 3.17; way 2 (shorter and darker) 2.99; way 3 (a pool and the thrown one, my pick) 2.55. Of the DARKEST TENTH of that ground: 2.23; 1.66; 1.15; 1.12. Bodies whose median falls under the lead's 2.0: 0; 1; 2; 3 of 24.
+- HOW I READ IT, not a ruling: the pool does what it is for. Right under the foot the black edge and the pool become one dark shape (the darkest tenth of the ground comes to the edge's own darkness in ways 2 and 3), which is what stands a body on the ground on SC1; around the pool the ground stays lighter than the edge (the median stays over 2.0 for 21 of 24 in way 3). Above the foot nothing changes: the shadow lies on the ground, and the upper edge of a body stands against ground the pool does not reach. Looked at by me at twice the size beside the game as it is: no body is harder to find, each reads as standing.
+- NOT MEASURED: the bodies' own judge with a shadow under the body (it is another seat's and lays none); the darkest floors of the land; the other three windows; a boss.
+- MEASURED on this tree at 6:26 PM MT: `nice -n 15 npx tsc --noEmit` exit 0 (alone); `nice -n 15 npx vitest run tests/world/light` 1 file, 16 passed, 0 failed. NOT RUN: whole npm test, build.
+- Disk 1,750 MB free at 6:25 PM MT.
+
 ## Dec 10, 2026, 6:22 PM MT: more() ON THE SCENE'S OWN DOOR (his head fe4767f0), ITS COST BESIDE THE THREE COLUMNS (the lead's condition sc190, by the scene builder's mail of 6:18 PM MT)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
