@@ -19,6 +19,11 @@
 //      with the same letters on every family (the planning's own word of the moment: the same caps on each shape);
 //   3. that moment is the planning's own: its files stand in the manifest with the sum and the bytes of the copy,
 //      and none is named not approved.
+// THE CONTROLLER'S CAPS, the same three asks (added Dec 11, 2026, 6:28 AM MT, on the second screens helper's pick
+// of 6:26 AM MT, after the lead's ruling pb68 of 6:20 AM MT: "the lay of pause_key_caps (keyboard) or
+// pause_focus_tab (controller) of that shape"): LR402 names "a keyboard or a controller", and the planning
+// composed the Pause with a controller last used as a moment of its own as well. MEASURED before its carry: no
+// carried file of the Pause, on any family, holds a cap of the controller.
 // NOT asked: that the app shows the moment (tests/app/pause-key-caps.test.ts, floor reader 5's, on the binder
 // and the word of the device last used); the Stats tab on a family of touch, for which the planning holds no
 // file; the fit of the moment's words (the screens' tests).
@@ -33,8 +38,12 @@ import manifest from '../../src/ui/layouts/MANIFEST.json';
 const READS_CARRIED_FILES_MS = 60_000;
 const COPIES = 'src/ui/layouts';
 const SCREEN = 'pause';
-/** The kit's parts of a key cap all begin so (`key.square`, `key.wide`). */
-const KEY_PART = 'key.';
+/**
+ * The two devices LR402 names, each with the head of the kit's parts of its caps: a key cap's begin `key.`
+ * (`key.square`, `key.wide`), a controller cap's `cap.` (`cap.round`, `cap.bumper`). The heads are the kit's
+ * names of its parts, not words of the game.
+ */
+const DEVICES = [{ device: 'keyboard', head: 'key.' }, { device: 'controller', head: 'cap.' }] as const;
 
 type Element = { part?: unknown; text?: unknown; [key: string]: unknown };
 type Sums = Record<string, { sha256: string; bytes: number; notApproved?: true } | undefined>;
@@ -52,27 +61,29 @@ function* each(elements: unknown): Generator<Element> {
     for (const value of Object.values(element as Element)) if (Array.isArray(value)) yield* each(value);
   }
 }
-/** The caps of a carried file: each cap's part with the letters that stand on it, in order; none where the file is not carried. */
-function caps(name: string): string[] {
+/** The caps of a device in a carried file: each cap's part with the letters that stand on it, in order; none where the file is not carried. */
+function caps(name: string, head: string): string[] {
   let text: string;
   try { text = readFileSync(new URL(`../../${COPIES}/${name}`, import.meta.url), 'utf8'); } catch { return []; }
   const layout = JSON.parse(text) as { elements?: unknown };
-  return [...each(layout.elements)].filter((el) => typeof el.part === 'string' && el.part.startsWith(KEY_PART))
+  return [...each(layout.elements)].filter((el) => typeof el.part === 'string' && el.part.startsWith(head))
     .map((el) => `${el.part as string} ${typeof el.text === 'string' ? el.text : ''}`).sort();
 }
 const places = list.families.flatMap((family) => list.textSizes.map((size) => ({ family, size })));
-/** The moments that hold caps on every family at every Text size. */
-const everywhere = moments.filter((moment) => places.every(({ family, size }) => caps(nameOf(moment, family, size)).length > 0));
+/** The moments that hold a device's caps on every family at every Text size. */
+const everywhereOf = (head: string): string[] => moments.filter((moment) => places.every(({ family, size }) => caps(nameOf(moment, family, size), head).length > 0));
 
-describe('the Pause\'s arrangement with key caps is carried for every family (row O3043, the carry)', () => {
+describe.each(DEVICES)('the Pause\'s arrangement with the caps of the $device is carried for every family (row O3043, the carry)', ({ head }) => {
+  const everywhere = everywhereOf(head);
+
   it('the carry names the Pause, its families and its Text sizes', () => {
     expect(moments.length).toBeGreaterThan(0);
     expect(list.families.length).toBeGreaterThan(1);
     expect(list.textSizes.length).toBeGreaterThan(0);
   });
 
-  it.each(places)('$family at $size%: some carried moment of the Pause holds key caps', ({ family, size }) => {
-    const holding = moments.filter((moment) => caps(nameOf(moment, family, size)).length > 0);
+  it.each(places)('$family at $size%: some carried moment of the Pause holds the caps', ({ family, size }) => {
+    const holding = moments.filter((moment) => caps(nameOf(moment, family, size), head).length > 0);
     expect(holding.length, `${family} at ${size}%: of ${moments.join(', ')}`).toBeGreaterThan(0);
   }, READS_CARRIED_FILES_MS);
 
@@ -80,9 +91,9 @@ describe('the Pause\'s arrangement with key caps is carried for every family (ro
     expect(everywhere.length, `of ${moments.join(', ')}`).toBeGreaterThan(0);
     for (const moment of everywhere) {
       for (const size of list.textSizes) {
-        const first = caps(nameOf(moment, list.families[0]!, size));
+        const first = caps(nameOf(moment, list.families[0]!, size), head);
         expect(first.filter((cap) => cap.endsWith(' ')), `${nameOf(moment, list.families[0]!, size)}: a cap with no letters`).toEqual([]);
-        for (const family of list.families) expect(caps(nameOf(moment, family, size)), nameOf(moment, family, size)).toEqual(first);
+        for (const family of list.families) expect(caps(nameOf(moment, family, size), head), nameOf(moment, family, size)).toEqual(first);
       }
     }
   }, READS_CARRIED_FILES_MS);

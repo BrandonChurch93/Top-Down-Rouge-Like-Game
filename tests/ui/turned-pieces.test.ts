@@ -45,8 +45,11 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * Counted anew by the data's builder on Dec 11, 2026, on the app builder's word of 6:14 AM MT, with the planning's
  * twelve files of the Pause with key caps in the carry (`pause_key_caps` of `pause`; the keeper's row O3043,
  * LEAD-RULINGS.md LR402): they hold 36 more (the four corner tiles of the field in nine files), none with children.
+ * And with the planning's twelve files of the Pause with the controller's caps in the carry the same day
+ * (`pause_focus_tab` of `pause`; the same row, the lead's ruling of 6:20 AM MT): 36 more, the same tiles in nine
+ * files, none with children.
  */
-const TURNED = 4375;
+const TURNED = 4411;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 
