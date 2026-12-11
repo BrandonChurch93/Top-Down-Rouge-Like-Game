@@ -1825,3 +1825,13 @@ over main `caf5e0f39584da7758476ae93e2bed3e05424660`, one file `tests/lands/la8/
     same way on `aab567c12d10895effef722df300c27f1e3c8214` (ridden alone, 9:38:42 to 9:42:08 PM MT), so
     it is not of that cure. UNKNOWN: which line of the join brings it. No file failed for want of
     `references/`, `research/` or `assets-src/`.
+  - THE SECOND LIST part 5 of 6 (86 test files that read `src/ui/menu-pictures.ts`, the app builder's
+    cure `f762e659` laid), on the trial head `82a27c9bf61b195c8541768756e095b4bdfadf82` (tree
+    `3316d8020b141398bca5a1a31b18a6ea4f039a32`): `npm run data` exit 0 (330 of 330 of `pipeline/tests`,
+    no file of the tree moved); the 86 in one run, 9:44:06 to 9:59:34 PM MT, exit 0: no red; 917 tests
+    passed, 3 expected fail, 1 skipped (`tests/sim/boss/marks-in-window.measure.test.ts`, by its own
+    making) of 921. UNKNOWN: which files hold the 3 expected fails.
+  - Under that trial head by ancestry (MEASURED 10:00 PM MT): `e2adcf0d` (outside rides), `90892dac`
+    (D8 struck), `94095c79` (O2808), `aab567c1`, `c2196f60`. NOT under it: the app builder's tip
+    `e9683e01` and O2925's binder half `ab8cb9c2` (it waits on the core's line; no
+    `hand-one-open` file is in the trial's `tests/lands/la8/`).
