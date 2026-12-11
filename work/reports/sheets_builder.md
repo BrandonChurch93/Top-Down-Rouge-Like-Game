@@ -12,6 +12,13 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE SWEEP OF `pipeline/art/lib/webp.mjs` (9:55 to 10:23 AM MT Dec 11; written at minute 12090)
+
+- THE SWEEP (sh38; tests alone; in a scratch copy under /dev/shm of 162 MB, never the clone; the figures of the scratch tool are STATED): 70 changes of the source, one at a time. Against the eight tests that name the file (`webp-words`, `build-words`, `status-pip`, `status-marks`, `repeat`, `pack`, `baked`, `pictures-words`: 174 clauses, green unchanged in 33 s): 58 red, 12 stood. The 12 run again against the five that reach it through the items', the pictures' and the pack's scripts (`items.test.ts`, `items-words.test.ts`, `pictures.test.ts`, `pack-command.test.ts`, `close.test.ts`: 155 clauses, green unchanged in 42 s): 4 more red (the lossless writer's effort and method at l.17; the quality read from the wrong word at l.49 and l.75). SO: 62 red, 8 stood.
+- THE 8 change nothing a caller can see: 6 are figures in the comment lines inside the writer's Python text (l.14, l.16), 2 are the Python's own exit number on a read-back that differs (l.21, l.83: 3 to 4; the caller reads "not 0" and passes the words on). NO FAULT WAS FOUND; no source is changed, no clause added.
+- So far (changes / red / stood): levels.ts 177/142/35; pack.ts 62/57/5; words.ts 15/14/1; boot-mark.ts 95/79/16; load.ts 280/231/49; index.ts 446/325/121; boot-list.mjs 125/104/21; lib/png.mjs 476/444/32; lib/webp.mjs 70/62/8. NEXT: lib/image.mjs.
+- NOT RUN for this block: the list, tsc (no file of the tree but this record moved).
+
 ## THE ONE PACK OF THE SIXTH ON THE TRUE CUT f4fe64b2: ITS HEAD IS fe0f9c32, LAID BY THE PROBER FROM MY BYTES (9:04 to 9:54 AM MT Dec 11; written at minute 12061)
 
 A working pack: no painted look in it is judged or called finished before the look sample is approved.
