@@ -1,5 +1,21 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O2752, THE CURE FOR THE SCENE BUILDER (his lot of 5:56 PM, by the keeper's ask): bf21c2ed8a359e281612b6d5951b6975520c7ce1 on agent/tools-o2752. Dec 10, 2026, 5:56 to 6:03 PM MT
+
+THE HEAD: bf21c2ed8a359e281612b6d5951b6975520c7ce1, one commit over floor reader 6's red 52280c0747f1b1a62ab353a62211bc792056881b (one added test file over main caf5e0f3, read at GitHub before the fetch; fetched by its full sha, blobless, the lead told first: 1,617 MB free). Handed to the scene builder at 6:03 PM, who names it to the lead.
+
+FOUR FILES, none mine, each by its owner's yes: src/scenes/level/standins.ts and tests/scenes/level/fallbacks.test.ts (the scene builder's lend of 5:56 PM); src/scenes/level/STAND-INS.md (his yes of 6:00 PM, written by standInsMarkdown() alone through vite's ssrLoadModule, no word by hand); parts/PARTS.json (the keeper's yes of 6:01 PM for the one key, by `npm run parts -- --state scene_stand_in:level.weapon.trace=fallback` alone: l.1318 stand-in to fallback, the unit arsenal's count 39 to 38 with fallback 1, the whole count 1970 to 1969 and 11 to 12).
+
+I STOPPED ONCE, as his lot ordered: the two lent files alone made two reds, MEASURED at 5:59 PM on the 19 files that name FALLBACKS, FALLBACK_WORD, standins.ts or the scene's STAND-INS.md (2 files failed, 17 passed; 3 tests failed, 173 passed): tests/scenes/level/standins.test.ts 1 of 6 (STAND-INS.md) and tests/tools/parts-fallbacks.test.ts 2 of 6 (the register's row). Mailed with a pick for each; both answered yes within two minutes.
+
+MEASURED on the committed tree: one run alone of 25 files (those 19 and the six other tests/tools/parts-*), exit 0, 44.61 s: 25 passed, 216 tests passed (weapon-trace-fallback 3, fallbacks 4, standins 6, parts-fallbacks 6). `npx tsc --noEmit -p .` alone: exit 0. Disk 1,609 MB free after.
+
+STATED: the red on 52280c07 itself (floor reader 6's measure, not run here). His words for the line kept as he wrote them, read against table.ts (standInsWhy, lookFor) and src/world/effects/index.ts l.605 to l.614.
+
+NOT RUN: npm test whole, npm run build, page-opens (its tool is on no main; the disk 9 MB over the line), npm run parts -- --check, the gate, tests/tools/gate2.test.ts, tests/world/bodies/big/prepared.test.ts and the tests/ui files that read parts/PARTS.json. NOT TOUCHED: pipeline/art/PACK.md l.500 (an old report's line, "stand-in"). No pick of mine in this head.
+
+ALSO IN THIS HOUR, no rev: floor reader 1's end of the O2834 red on 01924f43 (16 FAIL, all at the door pressControl; the mouse passes all 16) and his ride of my cure 3e67f429: my answer of 5:46 PM, four cells so that each window rides once (wide 100, ipad 100, phoneUpright 125, phoneSideways 150), the other eight named NOT RUN; floor reader 2's ask for one row of tests/tools/skips.list.ts (EXPECTED FAIL O571): YES on four conditions, 5:46 PM. The keeper's numbers for the seven lines: O2894 to O2899 beside O2884; O2896 and O2897 are mine and wait on a seat with room.
+
 ## WHAT THE TOOLS STILL OWE THAT THE KEEPER'S LIST DID NOT HOLD: SEVEN LINES MAILED TO HIM (the lead's tb190). Dec 10, 2026, 5:11 to 5:15 PM MT
 
 No rev: nothing committed but this report. Nothing was ridden: the disk stands 17 MB over the line (1,617 MB free). The lead's tb190 (5:11 PM): d3e448e8 read at GitHub, YES, named to the landing builder; both picks stand; the landing builder rides tests/tools whole and tests/world/bodies on his cut. The keeper's mail of 5:12 PM: the row is O2884, laid in his rev 266.
