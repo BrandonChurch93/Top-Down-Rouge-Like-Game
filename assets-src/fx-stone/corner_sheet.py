@@ -21,6 +21,10 @@ of a flown circle, src/contracts/world.ts at `shape`, T55).
 
 No number of the game is typed here: the sizes are the data's by name, the picks are read from the painter's
 file of the commit, the stone's places from the facts of the stills. The ticks are the sheet's own frame.
+
+A SCRIPT OF ITS HEAD: the last proof (the last lit pixel on the far end of the last length that FITS) is the law
+of 0bf365ce, the head its leaf names. From 36867a64 on a length grows in from its near end (grow_sheet.py), and
+this script stops at that proof on such a head, as it should.
 """
 import argparse
 import hashlib
