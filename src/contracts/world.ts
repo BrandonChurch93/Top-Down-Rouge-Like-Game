@@ -1033,6 +1033,29 @@ export interface WorldItem {
    */
   readonly by?: string | undefined;
   /**
+   * kind spark (kit/REQUESTS.md R160: "The hit's item says the struck body's height over the ground in
+   * L", for "a spark laid at the height of a body in the air"; the scene builder's word of Dec 11, 2026,
+   * 12:36 AM MT, asked what the scene can say truly: "LAY THE WORD, NO NUMBER: a spark whose struck body
+   * was aloft says so"): true on the spark of a hit whose struck body was in the air on the hit's tick:
+   * that body's Enemy.pose (src/sim/contract/types.ts, EnemyPose) was 'air' on that tick. The same word
+   * on every tick the spark is listed, whatever the body does after the hit.
+   * NO NUMBER: the rules say a body in the air only as a pose and tell no height, so the item tells none.
+   * How far over the ground the spark is laid is the painter's, from its own measure of that body. The
+   * height in L that the row asks waits for a source in the rules; when one stands it comes as a word of
+   * its own and this one stays.
+   * Absent: where the struck body was not in the air ('ground', 'under' or 'out'), where the struck thing
+   * is no enemy's body, where the scene has seen no body of that hit (a state shown by hand), and on
+   * every other kind; there is no false. Every other field of the spark stays what the scene wrote before
+   * the word. A painter that does not read it lays the spark as before the word.
+   * The same word as the one word 'aloft' of a dead body's `state` (see `state`), which follows the same
+   * pose at the body's last tick.
+   * Written by the scene from the rev that fills it; before it no spark says one. A reader reads it and
+   * never writes it.
+   * PICK (rule 24; the lead's ct77: an additive word is the contract builder's pick): a word that is
+   * true or absent and no height, since no number has a source today. To undo: the key and the clause.
+   */
+  readonly aloft?: true | undefined;
+  /**
    * The path of a bolt of several pieces (the round after T53; the lead's ruling of Dec 6, 2026, 1:00 PM
    * MT, point 5, the file lent by name at 1:04 PM MT for this one word; the scene builder's sentence of
    * 1:00 PM MT and his (A) of 1:05 PM MT): the middle line of the one drawn thing as places on the ground

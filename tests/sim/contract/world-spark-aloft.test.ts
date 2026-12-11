@@ -108,7 +108,7 @@ describe('WorldItem.aloft: a spark whose struck body was in the air says so', ()
       'and on every other kind; there is no false',
       'Every other field of the spark stays what the scene wrote before the word',
       'A painter that does not read it lays the spark as before the word',
-      'the one word aloft of a dead body\'s state',
+      'the one word \'aloft\' of a dead body\'s state',
       'Written by the scene from the rev that fills it; before it no spark says one',
       'A reader reads it and never writes it',
       'To undo: the key and the clause',
