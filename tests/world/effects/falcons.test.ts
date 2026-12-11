@@ -280,7 +280,8 @@ describe('the falcon in its dive', () => {
     expect(bird(flown(1)).alpha).toBeLessThan(1);
     expect(bird(flown(1)).alpha).toBeGreaterThan(0);
     expect(last).toBe(1);
-    expect(bird(flown(1, 0, { arc: 0 })).alpha).toBe(1);
+    // not told is `arc` below 0 (kit/REQUESTS.md R228; until then 0 said it, and 0 is nought now: the clause of R228 below)
+    expect(bird(flown(1, 0, { arc: -1 })).alpha).toBe(1);
   });
 
   it('casts the plan\'s shadow of a shot on its ground point (BALANCE-feel.md l.200, by its names), under everything else of it', () => {
@@ -331,6 +332,19 @@ describe('the falcon in its dive', () => {
       }
     }
     expect(traces(flown(WHOLE, 0, { arc: 0 })).length).toBe(0);
+  });
+
+  // THE WORD RESTATED (kit/REQUESTS.md R228, Dec 10, 2026; src/contracts/world.ts at `shape`, T55): on a flown circle `arc` 0 is NOUGHT (the tick of a turn or of
+  // the release: it has flown nothing) and `arc` below 0 is NOT TOLD (its shape says no `sinceTurn`), "and the trace is then drawn as before the word". Before it
+  // one value stood for both and this painter read it as not told for the bird (whole) and as nought for the trace (none).
+  it('R228: a dive told NOUGHT (`arc` 0) has flown nothing from its perch: no trace, and the bird at the start of its ease, not laid; a dive NOT TOLD (`arc` below 0) is whole and its trace is the whole one, as behind a dive told a way longer than the trace', () => {
+    expect(traces(flown(WHOLE, 0, { arc: 0 })).length).toBe(0);
+    expect(flown(WHOLE, 0, { arc: 0 }).pics.filter((x) => BIRDS.includes(x.frame))).toEqual([]);
+    expect(bird(flown(1, 0, { arc: -1 })).alpha).toBe(1);
+    const far = traces(flown(WHOLE, 0, { arc: 99 }));
+    expect(far.length).toBe(3);
+    expect(traces(flown(WHOLE, 0, { arc: -1 }))).toEqual(far);
+    expect(flown(WHOLE, 0, { arc: -1 }).pics).toEqual(flown(WHOLE, 0, { arc: 99 }).pics);
   });
 
   it('a dive the rules let go in flight goes out where it was over the time the scene lists it on, and is not laid after', () => {

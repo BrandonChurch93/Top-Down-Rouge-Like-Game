@@ -1,0 +1,52 @@
+{
+ "note": "PICKS of the sheets `the knight's flash at a hit, two offers beside today's` (flash-offers.mjs, flash-offers.py; the lead's order of Dec 10, 2026, 11:56 PM MT: `two offers on a sheet, nothing cut in, that cure your own four faults of the flash at a hit (the flat form, the pop back, the cool outline round the warm form, reduced reading as a mist), inside the steps of the plan and the colour of the data, beside today, on the computer and the upright phone`). A SHEET'S PICKS, NOTHING READ BY THE GAME: an offer is handed to the knight's painter by the proof page alone (src/world/rider/index.ts, `Proof.flash`, FlashOffer). No colour stands here: the one colour of an offer is the plan's (the data's HitFlash_rgb), and the flash's length is the data's flash_hit_pulse_s; each list holds one share for each of its steps, the hit's own step first, and tests/world/rider/flash-offers.test.ts holds every list to that count. EVERY SHARE HERE IS A PICK OF THE PAINTER, Brandon's to move: `body` the share the shape is laid at as paint; `light` the share each layer's lit side (its rim- frame) is added at as light; `reduced` the same two as shares OF the look's one cap (rig.json, look.flashCap), so no offer lays more than the cap under Flashing reduced. `edge`, `own`, `pale`: see FlashOffer. `cures`: what the offer does about each of the four faults, in a line, for the sheet. `windows`: the sheets' windows by their names in config/showcase.json. `before`, `after`: the steps cut before the hit and after the flash's last. `boxL`: what is cut round him, in L from his ground point. The rest is the sheet's paper.",
+ "offers": {
+  "falls": {
+   "name": "OFFER A: THE PULSE FALLS",
+   "body": [1, 0.62, 0.3],
+   "light": [0, 0, 0],
+   "edge": true,
+   "own": true,
+   "pale": "flash",
+   "reduced": { "body": [1, 0.62, 0.3], "light": [0, 0, 0] },
+   "cures": {
+    "flat": "each layer's own dark edge lies over its shape, so his contours stand inside the pale form",
+    "pop": "the shape is whole on the hit's step and thinner on each of the two after it",
+    "coolLine": "the pale line of the hurt's outline is laid in the flash's own colour while the flash is laid",
+    "mist": "the same fall under the cap, each layer veiled once and its dark edge kept over the veil"
+   }
+  },
+  "light": {
+   "name": "OFFER B: A LIGHT WITH A SIDE",
+   "body": [0.5, 0.28, 0.1],
+   "light": [1, 0.7, 0.35],
+   "edge": true,
+   "own": true,
+   "pale": "plan",
+   "reduced": { "body": [0.5, 0.28, 0.1], "light": [1, 0.7, 0.35] },
+   "cures": {
+    "flat": "the shape is never whole: his own paint stands under it, and his lit side is added as light over it",
+    "pop": "shape and light are both thinner on each step",
+    "coolLine": "no flat warm form is left for the outline to ring: it rings his own painted form, as on every later step",
+    "mist": "the same pulse under the cap: a veil of half the cap at its most, and the lit side added over it, so his darks stay dark"
+   }
+  }
+ },
+ "windows": ["wide", "phoneUpright"],
+ "flashing": ["on", "reduced"],
+ "before": 1,
+ "after": 2,
+ "boxL": [-1.3, -1.8, 1.3, 0.5],
+ "close": 200,
+ "limit": 8000,
+ "quality": 92,
+ "paper": "18161C",
+ "ink": "E8E2D4",
+ "title": 28,
+ "type": 18,
+ "small": 14,
+ "line": 26,
+ "pad": 12,
+ "gap": 6,
+ "most": 3000000
+}
