@@ -38,6 +38,14 @@
 //   rode up against a wall of the field). So the film is the motion of the listed sheet and of nothing longer.
 // --short <pictures>: a measure of what the film writes: the ride stops after that many pictures, says their bytes,
 //   cuts no film, checks nothing of the ride and writes no ride.json; the whole pictures stay for the measure.
+// THE OFFER FOR THE LAID WING THAT READS AS A PALE SKIRT (the lead's order of Dec 10, 2026, 11:56 PM MT: `then one offer
+// for the laid wing that reads as a pale skirt`; the pick: wing-over.json):
+//   node assets-src/mount-destrier/halt-gallop-halt.mjs --window <key> --wingover
+// --wingover: the same ride, and on every tick he is cut ONCE MORE under the offer, handed to the painter by the page's
+//   hand for that one picture (`riderLevel.wingOver`; index.ts, WingOver) and taken back at once; all of it under
+//   out/work/rider/halt-gallop-halt/over-<window>/ (the offer's cuts in offer/), so that the sheet's cuts stay as they
+//   lie. The ride is ONE: the rules are stepped once, and a picture reads the state and changes nothing in it.
+//   wing-over.py makes the sheets of them.
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -52,7 +60,10 @@ if (!pick.windows.includes(a.window)) throw new Error(`--window: one of ${pick.w
 const film = a.film !== undefined, short = a.short === undefined ? null : Number(a.short);
 if (short !== null && !(film && Number.isInteger(short) && short > 0)) throw new Error('--short <pictures>: a whole number, with --film');
 if (film && !(pick.film && Number.isInteger(pick.film.slower) && pick.film.slower > 1)) throw new Error('halt-gallop-halt.json holds no `film` with a whole `slower` over 1');
-const OUT = `out/work/rider/halt-gallop-halt/${film ? 'film' : 'cuts'}-${a.window}`;
+const wingOver = a.wingover !== undefined;
+if (wingOver && film) throw new Error('--wingover: not with --film');
+const overPick = wingOver ? JSON.parse(readFileSync(at('assets-src/mount-destrier/wing-over.json'), 'utf8')) : null;
+const OUT = `out/work/rider/halt-gallop-halt/${film ? 'film' : wingOver ? 'over' : 'cuts'}-${a.window}`;
 const WHOLE = `${OUT}/whole`, FILM = 'out/work/rider/film';
 const rig = JSON.parse(readFileSync(at('src/world/rider/rig.json'), 'utf8'));
 const replay = 'replays/la1-1-none-seed-0.json';
@@ -83,6 +94,7 @@ try {
   rmSync(at(OUT), { recursive: true, force: true });
   mkdirSync(at(OUT), { recursive: true });
   if (film) mkdirSync(at(WHOLE), { recursive: true });
+  if (wingOver) mkdirSync(at(`${OUT}/offer`), { recursive: true });
   const context = await browser.newContext({ viewport: { width: w.width, height: w.height }, deviceScaleFactor: 1 });
   const page = await context.newPage();
   const errors = [];
@@ -122,6 +134,13 @@ try {
     const got = await page.evaluate(([stage, age, box]) => { window.riderLevel.wing(stage, age, null); return window.riderLevel.cut(0, box); }, [stage, age, pick.boxL]);
     const name = `${String(k).padStart(4, '0')}.png`;
     writeFileSync(at(`${OUT}/${name}`), pngBytes(got.url));
+    let offered = null;
+    if (wingOver) {
+      // the same tick once more under the offer, by the page's hand for this one picture
+      const url = await page.evaluate(([offer, box]) => { window.riderLevel.wingOver(offer); const cut = window.riderLevel.cut(0, box); window.riderLevel.wingOver(null); return cut.url; }, [overPick.offer, pick.boxL]);
+      writeFileSync(at(`${OUT}/offer/${name}`), pngBytes(url));
+      offered = sha(url);
+    }
     let whole = null;
     if (film) {
       // the whole window on the same tick under the same word of the wing (told in the line above)
@@ -135,6 +154,7 @@ try {
     const gait = await page.evaluate(() => window.riderLevel.gait());
     const clear = await page.evaluate(new Function('box', `return (${clearNow.toString()})();`), pick.boxL);
     const one = { k, step: now.step, phase, age, key: got.state, movedL: Math.hypot(here.x - last.x, here.y - last.y), foes: now.enemies, clearL: Number.isFinite(clear) ? clear : null, hits: now.hits.length, sha256: sha(got.url), w: got.w, h: got.h, pxPerL: got.pxPerL, gaitFrom: gait?.gaitFrom ?? null, drawnAt: gait?.now ?? null, ...(film ? { whole } : {}) };
+    if (wingOver) one.offerSha256 = offered;
     ticks.push(one); keys.add(got.state);
     last = here; k += 1;
     now = await page.evaluate((s) => window.riderLevel.stepTo(s), now.step + 1);
@@ -175,6 +195,7 @@ try {
   if (!(leastClear >= pick.clearL)) throw new Error(`a foe stood ${leastClear} L outside the cut, nearer than ${pick.clearL} L; the ways tried: ${JSON.stringify(tried)}`);
   const facts = { note: 'MADE BY assets-src/mount-destrier/halt-gallop-halt.mjs: scratch, never committed.', browser: version, drawing, window: w.name, windowKey: a.window, width: w.width, height: w.height, replay, starter: file.start.loadout.starter, base: packBase, treeData: loaded.treeData, sameData: loaded.sameData, hz: loaded.hz, swingTicks: swing,
     stage, boxL: pick.boxL, cueTicks: cue, opened, closing, over, round, restTicks: pick.restTicks, setOff, letGoAt, steer: { x: way.x, y: way.y, firstTick: way.firstTick }, tried, leastClearL: Number.isFinite(leastClear) ? leastClear : null, clearL: pick.clearL, field: loaded.field, mostL: most, wholeTicks: wholeL, keys: [...keys].sort(), ticks };
+  if (wingOver) { facts.wingOver = overPick.offer; facts.painterSha256 = createHash('sha256').update(readFileSync(at('src/world/rider/index.ts'))).digest('hex'); }
   if (film) {
     // THE TWO FILMS, of the whole pictures of this ride and of no other
     const differ = ticks.filter((t, i) => i > 0 && t.whole !== ticks[i - 1].whole).length;

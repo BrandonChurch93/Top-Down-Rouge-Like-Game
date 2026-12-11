@@ -20,7 +20,7 @@ import { stepHz } from '../../../sim/contract/ticks';
 import { FLAG, install, lookFor, packOf, register } from '../../index';
 import type { WorldDoor } from '../../index';
 import { CAPE, FLASH_LINE, FROST, HOLY, SAFETY_RING, installRider, lanceAt, poseAt, riderPlan } from '../index';
-import type { FlashOffer, Look, Proof } from '../index';
+import type { FlashOffer, Look, Proof, WingOver } from '../index';
 import type { WorldItem } from '../../../contracts/world';
 import { settingNumber } from '../../../data/index';
 import { pageViewOf } from './page-view';
@@ -440,6 +440,16 @@ const riderLevel = {
     if (offer === null) delete proof.flash;
     else proof.flash = offer;
     return proof.flash !== undefined;
+  },
+  /**
+   * THE OFFER FOR THE LAID WING BY THE PAGE'S HAND (index.ts, WingOver; the pick: assets-src/mount-destrier/wing-over.json):
+   * the painter lays the near wing once more over the cape while it swings up at a stand, from the next picture on;
+   * null: today's again. The rules, the scene and the item are not touched.
+   */
+  wingOver(offer: WingOver | null): boolean {
+    if (offer === null) delete proof.wingOver;
+    else proof.wingOver = offer;
+    return proof.wingOver !== undefined;
   },
   /** From the world's tick as it stands, the rider's item says a rise (see `moment`). Answers that tick and the safety's ticks. */
   rise(ago = 0): { tick: number; ticks: number } {

@@ -994,6 +994,26 @@ export interface Proof {
    * on a sheet, nothing of it cut in. The game gives none, and without one every lay is as it was.
    */
   flash?: FlashOffer;
+  /**
+   * An offer for the laid wing that reads as a pale skirt, tried by a proof page (WingOver): set beside today's on a
+   * sheet, nothing of it cut in. The game gives none, and without one every lay is as it was.
+   */
+  wingOver?: WingOver;
+}
+
+/**
+ * AN OFFER FOR THE LAID WING THAT READS AS A PALE SKIRT, A PROOF PAGE'S ALONE (the lead's order of Dec 10, 2026,
+ * 11:56 PM MT: `then one offer for the laid wing that reads as a pale skirt`). The fault, mine, on the sheet of the
+ * halt, the gallop and the halt: when he comes to a stand the cape falls at once and the wings of the stage after
+ * swing up over the rig's length; until they are up the near wing lies UNDER the fallen cape and only its pale
+ * feather tips show under the cape's hem (kit/FAULTS.md, one thing reads as another). The offer: on a key of the
+ * halt, while the wings are not yet raised, the near wing is laid ONCE MORE OVER THE CAPE and under the knight, where
+ * it lies, at the share it is not yet raised to the power `ease`: whole as it lies along the flank, thinner with
+ * every tick of the swing, none when it stands raised behind the cape as the look has it. `ease` is the pick of
+ * assets-src/mount-destrier/wing-over.json. Nothing of the gallop, of the death moment or of a hit's shape changes.
+ */
+export interface WingOver {
+  ease: number;
 }
 
 /**
@@ -1138,7 +1158,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // alone breathes; the paint stands whole until both go out together (PICK: the lit steel is to read gold for
     // the whole safety, at the breath's least too; light added to a pale place can only whiten it, so the gold is
     // laid there as paint first, by the same frame; none of his own frames is dyed or changed).
-    const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
+    const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean, share?: number): void => {
+      if (share !== undefined) { one(`${part}/${key}`, at, rot, share); return; }
       one(`${part}/${key}`, at, rot);
       if (edged) one(`${part}/edge-${key}`, at, rot);
       if (light > 0) {
@@ -1255,7 +1276,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       ring(h.fromL + pose.hurt, offer && offer.pale === 'flash' && (body > 0 || glow > 0) ? p.flashRgb : h.pale, 1);
     }
     // what is laid over a layer: the hit's shape at its share, in the plan's `flashRgb` (the data's HitFlash_rgb)
-    const over = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
+    const over = (part: string, key: string, at: readonly number[], rot: number, edged: boolean, share?: number): void => {
+      if (share !== undefined) return;
       if (offer) {
         if (body > 0) {
           shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, p.flashRgb, body, undefined, key !== frost && key !== wing);
@@ -1269,7 +1291,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
         if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
       }
     };
-    const rig: [string, string, readonly number[], number, boolean][] = [];
+    // the sixth: the share a layer is laid at where it is not whole (the wing laid once more over the cape, WingOver)
+    const rig: [string, string, readonly number[], number, boolean, number?][] = [];
     // the far wing lies under the whole horse; the raised wing and the ring over the mane, under the cape and the
     // knight, so that no ray lies over his helm or his lance. None of the three wears an edge key: the wings'
     // pictures hold their own dark line
@@ -1290,7 +1313,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       // the cape wears the rig's one outline where it is the rig's outer shape (the plan's pass number is
       // measured on the whole contour); its edge key holds none where the horse lies under it (BALANCE-feel.md
       // l.212). The look `bare` lays the cape without it (CapeLook, above)
-      rig.push([KNIGHT, pose.cape, collar, pose.capeRot, cape === 'edged'], [KNIGHT, 'knight', seat, join.lean, true]);
+      rig.push([KNIGHT, pose.cape, collar, pose.capeRot, cape === 'edged']);
+      // AN OFFER (WingOver; a proof page's, the game gives none): the near wing once more over the cape while it swings up at a stand
+      const again = proof.wingOver && nearWing && pose.halted ? (1 - up) ** proof.wingOver.ease : 0;
+      if (nearWing && again > 0) rig.push([MOUNT, nearWing[0], nearWing[1], nearWing[2], false, again]);
+      rig.push([KNIGHT, 'knight', seat, join.lean, true]);
     }
     // Part (c), THE FLECKS, each as paint and once more as light, so that it is gold on a pale floor and bright on
     // a dark one. None under Reduce Motion (BUILD-43, 5, point 3: `no fleck flies`). They are small and apart: the
