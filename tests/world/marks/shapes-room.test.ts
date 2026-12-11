@@ -10,6 +10,14 @@
 // 1 or -1 and the arc cosine gives 0 or a half turn itself; one puts `<=` for `<` at a place the line before
 // it has already answered. The other 431 wait on the slow tests' pass: their rows come after.
 //
+// THE SECOND BATCH (MARKS 243, the same day). The slow tests were run on the 265 of the 431 that few of them
+// reach: 192 failed one, 73 passed all. The rows from "such a cone through a sink" on are for those 73: 37
+// fail them. The 36 that still pass lay the same picture, by my own read (STATED): 11 put `- pi` for `+ pi`
+// in a turn; 17 put `>` for `>=` or the like (15 where a hairline case differs or none, 2 on a way that
+// is 1 or -1); 8 change a number or a test where the numbers before it have already settled what is laid
+// (a ring's turn, a length that is above nothing wherever the line has a width, a strip that cannot both
+// meet and stand off). The other 166 wait on the dear tests.
+//
 // THE WORDS (src/world/marks/shapes.ts):
 //   stroke: "A line of the width `w` inward from the outline of the shape grown by `g`."
 //           "Not grown, or drawn in: the outline is a rectangle, its corners square."
@@ -36,7 +44,7 @@
 // What these rows do NOT ask: a wedge's line drawn IN (g under 0), a pie wider than a half turn, any colour
 // or strength (shapes.ts lays forms, its caller holds the colour).
 import { describe, expect, it, vi } from 'vitest';
-import { fill, gapTurn, holeGap, stroke, wedgeBuild, type Card, type Lay } from '../../../src/world/marks/shapes';
+import { fill, gapTurn, holeGap, share, squareBand, stroke, wedgeBuild, type Bands, type Card, type Lay } from '../../../src/world/marks/shapes';
 import { READ_LIMIT_MS } from './limits';
 import { count, outside, recorder, type Part } from './raster';
 
@@ -53,6 +61,16 @@ function laid(paint: (lay: Lay) => void): Part[] {
   const { sink, parts } = recorder();
   paint((shape, x, y, sx, sy, rot, p0, p1) => sink.add(shape, x, y, sx, sy, rot, 0xffffff, 1, p0, p1));
   return parts;
+}
+
+/** The parts that show nothing: one with no length or no breadth, a ring or a slice of one with no room between its two circles, a slice of no angle. */
+function bare(parts: readonly Part[]): string[] {
+  const out: string[] = [];
+  for (const p of parts) {
+    const none = !(p.sx > 0) || !(p.sy > 0) || (p.shape === 'sector' && (!(p.p0 > 0) || !(p.p1 < 1))) || (p.shape === 'annulus' && !(p.p0 < 1));
+    if (none) out.push(`${p.shape} ${p.sx} by ${p.sy}, ${p.p0}, ${p.p1}`);
+  }
+  return out;
 }
 
 /** A rectangle by its own figures: its middle, the way of its length, half its length, half its breadth. */
@@ -177,15 +195,24 @@ const APART: readonly { readonly name: string; readonly c: Wedge; readonly g: nu
   { name: 'a gap of 150 degrees, a hole of 0.3 L, grown by 0.5 L (the hole shut)', c: cone(2, 0.3, 150, 0.9, 2, -1), g: 0.5 },
 ];
 
-describe('the fill of a cone whose two strips do not meet in its gap, at the rim', () => {
-  it('a guard: the cards are such cones', () => {
+const MEET: readonly { readonly name: string; readonly c: Wedge; readonly g: number }[] = [
+  { name: 'a gap of 20 degrees, a hole of 1.0 L, grown by 0.4 L (the strips meet)', c: cone(3, 1.0, 20, 2.6, 0.3, -0.9), g: 0.4 },
+  { name: 'a gap of 60 degrees, a hole of 0.6 L, grown by 0.4 L (the strips meet)', c: cone(3, 0.6, 60, -0.6, 5.5, 3.5), g: 0.4 },
+];
+
+describe('the fill of a cone wider than a half turn whose hole stays in its gap, at the rim', () => {
+  it('a guard: the cards are such cones, their strips apart or met as named', () => {
     for (const { name, c, g } of APART) {
       expect(wedgeBuild(c, g), name).toBe('closing');
       expect(holeGap(c, g)?.meets, name).toBe(false);
     }
+    for (const { name, c, g } of MEET) {
+      expect(wedgeBuild(c, g), name).toBe('closing');
+      expect(holeGap(c, g)?.meets, name).toBe(true);
+    }
   });
 
-  for (const { name, c, g } of APART) {
+  for (const { name, c, g } of [...APART, ...MEET]) {
     it(`${name}: about each side's far end, once on every place of the grown shape, on none outside it`, () => {
       const parts = laid((lay) => fill(lay, c, g));
       for (const side of [-1, 1]) {
@@ -211,6 +238,148 @@ describe('the fill of a cone whose two strips do not meet in its gap, at the rim
         expect(wrong.slice(0, 5), `side ${side}: ${wrong.length} places`).toEqual([]);
       }
     });
+  }
+});
+
+describe('such a cone through a sink that cuts the cone, and its parts', () => {
+  for (const { name, c, g } of [...APART, ...MEET]) {
+    it(`${name}: the cone's own pieces are handed to the cutter by their circles, and the fill lays none of them itself`, () => {
+      const seen: number[][] = [];
+      const bands: Bands = (x, y, rot, half, radii) => {
+        expect([x, y, rot, half]).toEqual([c.x, c.y, c.dir, c.half]);
+        seen.push([...radii]);
+        return true;
+      };
+      const parts = laid((lay) => fill(lay, c, g, bands));
+      const b = Math.PI - c.half;
+      const meets = holeGap(c, g)!.meets;
+      // The words: from the hole grown inward to the reach grown outward, parted at the hole, at `from` (the
+      // foot of the grown apex) and at the reach, and, where the strips meet, at the reach and `q`.
+      const want = meets ? [c.hole - g, c.hole, g / Math.tan(b), c.r, c.r + c.hole * Math.tan(b), c.r + g] : [Math.max(0, c.hole - g), c.hole, c.r, c.r + g];
+      expect(seen.length).toBe(1);
+      expect(seen[0]!.length).toBe(want.length);
+      for (let i = 0; i < want.length; i++) expect(Math.abs(seen[0]![i]! - want[i]!), `circle ${i}`).toBeLessThan(SAME);
+      // None of the cone's own: no slice about the point as wide as the cone.
+      expect(parts.filter((p) => p.shape === 'sector' && p.x === c.x && p.y === c.y && p.p0 === c.half).length).toBe(0);
+      expect(parts.length).toBeGreaterThan(4);
+    });
+
+    it(`${name}: no part of its fill or of its line shows nothing`, () => {
+      expect(bare(laid((lay) => fill(lay, c, g)))).toEqual([]);
+      for (const w of [0.06, 0.2]) expect(bare(laid((lay) => stroke(lay, c, g, w))), `a line ${w} L wide`).toEqual([]);
+    });
+  }
+
+  it('a hole the growth just shuts, the strips met: no such cone (a wedge with no hole)', () => {
+    const c = cone(3, 0.4, 20, 2.6, 0.3, -0.9);
+    expect(c.hole * Math.tan(Math.PI - c.half)).toBeLessThan(0.4);
+    expect(holeGap(c, 0.4)).toBeNull();
+  });
+});
+
+describe('the print of a beam\'s fan', () => {
+  const FAN: Wedge = { kind: 'wedge', x: 1.5, y: -0.5, r: 3, hole: 0, dir: 0.7, half: 0.3, pad: 0.25 };
+
+  for (const [how, g] of [['grown by 0.4 L', 0.4], ['grown by nothing', 0]] as const) {
+    it(`${how}, through a sink that cuts it: its fan is handed to the cutter parted at half the reach and at the reach${g > 0 ? ', and its growth beyond the rim' : ''}`, () => {
+      const seen: number[][] = [];
+      const turns: number[] = [];
+      const bands: Bands = (_x, _y, rot, half, radii) => {
+        turns.push(rot, half);
+        seen.push([...radii]);
+        return true;
+      };
+      laid((lay) => fill(lay, FAN, g, bands));
+      expect(seen).toEqual([g > 0 ? [0, FAN.r / 2, FAN.r, FAN.r + g] : [0, FAN.r / 2, FAN.r]]);
+      // As far round as its rim runs: the half angle and the angle its side moved out adds at the rim.
+      expect(turns[0]).toBe(FAN.dir);
+      expect(Math.abs(turns[1]! - (FAN.half + Math.asin(FAN.pad! / FAN.r)))).toBeLessThan(SAME);
+    });
+  }
+
+  it('grown by nothing: no part of its fill or of its line shows nothing', () => {
+    const fillParts = laid((lay) => fill(lay, FAN, 0));
+    expect(fillParts.length).toBeGreaterThan(4);
+    expect(bare(fillParts)).toEqual([]);
+    for (const w of [0.06, 0.2]) {
+      const line = laid((lay) => stroke(lay, FAN, 0, w));
+      expect(line.length).toBeGreaterThan(2);
+      expect(bare(line), `a line ${w} L wide`).toEqual([]);
+    }
+  });
+});
+
+describe('a share, and how a wedge is built', () => {
+  it('a share is held between 0 and 1', () => {
+    expect(share(1.5)).toBe(1);
+    expect(share(1)).toBe(1);
+    expect(share(-0.5)).toBe(0);
+    expect(share(0)).toBe(0);
+    expect(share(0.5)).toBe(0.5);
+  });
+
+  it('a wedge of a whole turn or more is a round, grown or drawn in', () => {
+    for (const half of [Math.PI, Math.PI + 0.1]) {
+      for (const g of [0.4, 0, -0.1]) expect(wedgeBuild({ r: 2, hole: 0.5, half }, g), `${half}, ${g}`).toBe('round');
+    }
+  });
+});
+
+/** A square-ended lane's own frame: along it from its first end, and across it. */
+interface Along { readonly name: string; readonly card: Extract<Card, { kind: 'lane' }>; readonly way: number; readonly len: number; readonly reach: number }
+const LANES: readonly Along[] = [
+  { name: 'a level lane 3 L long, 0.5 L to a side', card: { kind: 'lane', x: 1, y: 2, x2: 4, y2: 2, r: 0.5, square: true }, way: 0, len: 3, reach: 0.5 },
+  { name: 'a lane askew, 0.2 L beyond each end', card: { kind: 'lane', x: -1, y: 0.5, x2: 0.2, y2: 2.1, r: 0.35, square: true, reach: 0.2, way: Math.atan2(1.6, 1.2) }, way: Math.atan2(1.6, 1.2), len: 2, reach: 0.2 },
+];
+// The growth, and the thinnest slice asked: the test's own.
+const GROWN = 0.4;
+const THIN = 0.05;
+// The test's own: a slice is taken to be no thicker than this many times the thinnest asked.
+const SLICE_MOST = 2;
+
+describe('a part of a square-ended lane that ends inside a round corner', () => {
+  for (const q of LANES) {
+    const parts3: readonly (readonly [string, number, number, number])[] = [
+      ['from inside the near round to inside the far round', -q.reach - 0.27, q.len + q.reach + 0.23, 2],
+      ['from inside the far round on', q.len + q.reach + 0.1, Infinity, 1],
+      ['as far as inside the near round', -Infinity, -q.reach - 0.13, 1],
+    ];
+    for (const [how, from, to, ends] of parts3) {
+      it(`${q.name}, ${how}: within the grown shape and the two places, on no place twice, bare only where a slice ends short of the round`, () => {
+        const parts = laid((lay) => squareBand(lay, q.card, GROWN, from, to, THIN));
+        const c = Math.cos(q.way);
+        const s = Math.sin(q.way);
+        let on = 0;
+        let off = 0;
+        const wrong: string[] = [];
+        const most = q.len + q.reach + q.card.r + GROWN + 0.2;
+        for (let y = q.card.y - most; y <= q.card.y + most; y += STEP) {
+          for (let x = q.card.x - most; x <= q.card.x + most; x += STEP) {
+            const u = (x - q.card.x) * c + (y - q.card.y) * s;
+            const v = -(x - q.card.x) * s + (y - q.card.y) * c;
+            if (Math.abs(u - from) < EDGE || Math.abs(u - to) < EDGE) continue;
+            // How far beyond the rectangle's end along the lane, and beside it.
+            const past = Math.max(0, -q.reach - u, u - q.len - q.reach);
+            const beside = Math.max(0, Math.abs(v) - q.card.r);
+            const far = Math.hypot(past, beside);
+            if (Math.abs(far - GROWN) < EDGE) continue;
+            const within = u > from && u < to && far < GROWN;
+            // Laid for certain: within, and still within one slice farther out.
+            const sure = within && (past > 0 ? Math.hypot(past + SLICE_MOST * THIN, beside) < GROWN : true);
+            const k = count(parts, x, y);
+            if (k > 0) on++;
+            else off++;
+            if (k > 1 || (k === 1 && !within) || (k === 0 && sure)) wrong.push(`${k} at ${u.toFixed(3)} along, ${v.toFixed(3)} across, ${far.toFixed(4)} L from the rectangle`);
+          }
+        }
+        expect(on).toBeGreaterThan(1000);
+        expect(off).toBeGreaterThan(1000);
+        expect(wrong.slice(0, 5), `${wrong.length} places`).toEqual([]);
+        // "none thinner than `thin`": but the one that ends the part, in each round the part ends in.
+        expect(parts.filter((p) => p.shape === 'box' && p.sx < THIN - SAME).length).toBeLessThanOrEqual(ends);
+        expect(bare(parts)).toEqual([]);
+      });
+    }
   }
 });
 
@@ -251,6 +420,13 @@ describe('gapTurn: how far round from a side the grown shape reaches on a circle
     expect(whole).toBeGreaterThan(50);
     expect(none).toBeGreaterThan(50);
     expect(wrong.slice(0, 5), `${wrong.length} circles`).toEqual([]);
+  });
+
+  it('at the point itself: a half turn where the growth reaches the point from the side\'s near end, nothing where it does not', () => {
+    expect(gapTurn({ r: 2, hole: 0.3 }, 0.5, 0)).toBe(Math.PI);
+    expect(gapTurn({ r: 2, hole: 0.5 }, 0.5, 0)).toBe(Math.PI);
+    expect(gapTurn({ r: 2, hole: 0 }, 0.5, 0)).toBe(Math.PI);
+    expect(gapTurn({ r: 2, hole: 0.7 }, 0.5, 0)).toBe(0);
   });
 
   it('on a circle the grown shape only touches, the turn is a number: nothing where it touches from without, a half turn where it holds the circle whole', () => {

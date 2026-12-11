@@ -42,6 +42,38 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 243, 7:19 AM MT, Dec 11: THE SECOND BATCH OF ROWS FOR shapes.ts: 25 ROWS MORE, 37 OF THE 73 THAT PASSED THE CHEAP SLOW TESTS FAIL THEM, 36 LAY THE SAME PICTURE. NO src CHANGED.
+
+Clock reads: 6:39:04 AM, 6:56:04 AM, 6:59:38 AM (the measure started), 7:07:31 AM (it ended), 7:09:59 AM (the sweep stopped, the chain started), 7:19:11 AM (the chain ended), 7:19:48 AM (this block).
+
+WHAT IS IN THIS COMMIT: `tests/world/marks/shapes-room.test.ts` (24 rows before, 49 now), this record. No src. (O2699, the sweep, tests alone.)
+
+THE SLOW PASS SO FAR (MEASURED, `out/work/marks/a20/sweep.log`, `results/shapes.ts.heavy.jsonl`): the 265 wrong changes that few slow tests reach were run first: 192 fail a slow test, 73 pass all; 2,782 s. 166 dear ones wait (the ground of their 20 slow files alone is 632 s).
+
+THE NEW ROWS, each a form asked by its own geometry:
+- A cone wider than a half turn through a sink that cuts it (5 cones): the circles handed to the cutter are the hole, the reach and the grown reach, with the strip's meeting place where the strips meet; the fill lays none of the cone's own slices itself; no part of the fill or of the line shows nothing (a part with no length, no breadth or no angle). 10 rows, and one for a hole the growth just shuts.
+- A beam's fan with its sides moved out by 0.25 L: its circles at half the reach, the reach and the grown reach; grown by nothing, no part shows nothing. 3 rows.
+- `share` held between 0 and 1; a wedge of a whole turn is a round at a growth of 0.4, 0 and -0.1 L. 2 rows.
+- A part of a square-ended lane that ends inside a round corner (2 lanes, 3 parts): within the grown shape, on no place twice. 6 rows.
+- `gapTurn` at the point itself. 1 row. MEET cones added to the rim row. 2 rows.
+
+MEASURED
+- On the true file: 49 of 49 pass (`out/work/marks/a41/room2.log`).
+- Of the 73: 37 fail the rows now, 36 still pass (`out/work/marks/a20/`: `results/shapes.ts.hkill-65.jsonl`, `a41/hkill1.log` for the first 65: 37 fail; `results/shapes.ts.hkill-8.jsonl`, `a41/hkill2.log` for the last 8, run after the chain: all 8 pass).
+- The chain, 7:09:59 to 7:19:11 AM: tsc exit 0; THE LIST 292 files, 5,005 rows pass, 515 s; skips PASS; build exit 0, dist removed (`out/work/marks/a36/chk/`).
+
+STATED (my own read, not run): the 36 lay the same picture. 11 put `- pi` for `+ pi` in a turn. 17 put `>` for `>=` or the like: 15 where a hairline case differs or none, 2 on a way that is 1 or -1. 8 change a number or a test already settled by the numbers before it. One of these I had counted to fail and it did not (the round from a line's end to the gap's middle laid also where the strips meet): reckoned then: that round's angle is above nothing only where the strips do not meet, so the two tests say the same but in the slack band.
+
+MY OWN MISS, small: I wrote a row for a cone whose hole's corners stand farther from the gap's middle than the growth. No such cone is built that way: `wedgeBuild` calls it a band. The row was taken out before the chain.
+
+PICK 195 CLOSED BY READING (paint.ts, READ): the pale line is asked at the outset (0.47 L, `mark_paint_outset_L`) less the dark line's width; the dark line is the greater of `danger_border_L` and 2 points of the screen, and more when lit. So a wedge's or a square lane's line is asked not grown only where 1 L is about 4 points or fewer on the screen: on no real screen. The other callers of `stroke` ask a round or a round-ended lane at 0. So no row is asked of the keeper for the square ends.
+
+LOOKED AT: the 73 that passed, each read in the code. NOT: the 166 dear ones; `stroke`, `fill`, `squareAcross`, `padOf` among them.
+
+MAILS READ: the sandbox prober, 6:51 AM (low, no answer owed): before a merge, main's side of every changed path is proved present, lacking ones fetched in one fetch; a merge stays on his word first. Nothing of it done by me.
+
+OWED: nothing new named to the keeper.
+
 ## MARKS 242, 6:31 AM MT, Dec 11: A JOURNAL LINE. THE SLOW PASS OF shapes.ts RUNS, THE CHEAP ONES FIRST. THE SQUARE ENDS OF A WEDGE'S LINE NOT GROWN, MEASURED.
 
 Clock reads: 5:50:37 AM, 6:03:33 AM, 6:21:00 AM, 6:21:52 AM (the slow pass started anew), 6:31:08 AM, 6:31 AM MT (this block).
