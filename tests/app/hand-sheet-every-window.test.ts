@@ -34,6 +34,7 @@ import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { settingNumber } from '../../src/data/index';
 import { ticksOf } from '../../src/sim/contract/index';
+import { PANE } from '../../src/ui/binders/hand-detail';
 import { pctOf } from '../../src/ui/chest-extras';
 import ink from '../../src/ui/face-ink.json';
 import { baseUnder, capsOf } from '../../src/ui/strip-words';
@@ -84,7 +85,10 @@ function atRest(window: string, scale: number): Core {
 
 describe.each(WINDOWS)('the sheet over the card a finger rests on: %s', (window) => {
   it.each(textScales())('Text %s: composed over each card from the step the setting\'s time is whole, and gone at the lift with nothing chosen', (scale) => {
-    const cards = composed(atRest(window, scale)).controls.filter((c) => CARD.test(c.id));
+    // THE WHOLE CHOICE BESIDE THE LIST (`PANE` of src/ui/binders/hand-detail.ts; row O2768: the iPad at the
+    // largest Text) says a card of the hand again, whole. It is no card of the hand's count, and what a rest on it
+    // does is not asked here (row O2804, whose tests and cure stand on the screens' line after this one).
+    const cards = composed(atRest(window, scale)).controls.filter((c) => CARD.test(c.id) && c.name !== PANE);
     expect(cards.length, 'the hand lays cards').toBeGreaterThan([cards].length);
     for (const card of cards) {
       const at = Number(CARD.exec(card.id)![1]);

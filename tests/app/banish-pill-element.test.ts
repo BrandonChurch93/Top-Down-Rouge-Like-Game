@@ -31,6 +31,7 @@ import type { Core } from '../../src/app/core';
 import type { HandCard } from '../../src/sim/contract/index';
 import { factsOf } from '../../src/sim/weapons/recipes';
 import { bound } from '../../src/ui/bound';
+import { PANE } from '../../src/ui/binders/hand-detail';
 import { pctOf } from '../../src/ui/chest-extras';
 import { compose } from '../../src/ui/compose';
 import { formMoment } from '../../src/ui/flow';
@@ -55,11 +56,19 @@ const shown = (el: LayoutElement): boolean => el.hidden !== true && el.box !== u
 /**
  * The cards a bound file shows: a row whose name begins as a card's (tests/app/card-element.test.ts `cardsOf`;
  * src/ui/binders/level_up.ts `isCard`), and not hidden: a file may lay more cards than a hand deals (the iPad at
- * the largest Text lays four), and the hand's binder hides each card no place of the hand fills.
+ * the largest Text lays four), and the hand's binder hides each card no place of the hand fills. The whole
+ * choice beside the list (`PANE`, rows O2768 and O2804) says a card again and is no card of the hand's count.
  */
 function cardsOf(elements: LayoutElement[]): LayoutElement[] {
   const out: LayoutElement[] = [];
-  const walk = (el: LayoutElement): void => { if (el.role === 'row' && el.name.startsWith('card ') && el.hidden !== true) out.push(el); for (const k of kidsOf(el)) walk(k); };
+  const walk = (el: LayoutElement): void => { if (el.role === 'row' && el.name.startsWith('card ') && el.name !== PANE && el.hidden !== true) out.push(el); for (const k of kidsOf(el)) walk(k); };
+  for (const el of elements) walk(el);
+  return out;
+}
+/** The whole choices a bound file shows beside its list (src/ui/binders/hand-detail.ts `PANE`; rows O2768 and O2804). */
+function panesOf(elements: LayoutElement[]): LayoutElement[] {
+  const out: LayoutElement[] = [];
+  const walk = (el: LayoutElement): void => { if (el.name === PANE && el.hidden !== true) out.push(el); for (const k of kidsOf(el)) walk(k); };
   for (const el of elements) walk(el);
   return out;
 }
@@ -155,7 +164,9 @@ describe('the Banish confirm: the pill of a weapon\'s card says the element the 
           // AS COMPOSED: the element words drawn on the screen are this weapon's, once a card.
           const drawn = drawnOf(core, file).filter((text) => elementWords.has(text));
           const ownWord = drawn.filter((text) => text === said).length;
-          if (ownWord !== places) found.push(`${where}: "${said}" is drawn ${ownWord} times, ${places} cards stand`);
+          // The whole choice beside the list (`PANE`) says its row's card again, its element with it where it shows a pill of one.
+          const again = panesOf(file.elements).filter((pane) => pillsOf(pane).length > 0).length;
+          if (ownWord !== places + again) found.push(`${where}: "${said}" is drawn ${ownWord} times, ${places} cards stand${again > 0 ? ` and ${again} said again whole` : ''}`);
           if (drawn.length !== ownWord) found.push(`${where}: another element's word is drawn: ${[...new Set(drawn.filter((text) => text !== said))].join(', ')}`);
         }
 
