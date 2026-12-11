@@ -2,6 +2,89 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE BLIGHT CURSE (blight_curse.ts), CLAUSE BY CLAUSE: 123 CUTS, WHAT HOLDS EACH; AND THE RUNE STONES' LONG-FILE RIDE ENDED (Dec 11, 3:04 PM, clock read)
+
+The lead's wh41 (1:12 PM, "NEXT: blight_curse.ts") and the weapons builder's standing word of 11:50 AM (the name went to him at 12:54 PM).
+
+- THE HEAD: `agent/weapons_helper-blight-clauses` at 80540fd950204bba35d7f6ed2a7d718116c3e880, ONE commit over 80052f96e8d33ea738b8cc8d4961173a93e5761b (the Rune Stones head the lead took). One new file, tests/sim/weapons/blight_curse_clauses.test.ts (453 lines, 20 cases). No file of src/ moved; src/data/MANIFEST.json not moved; helper.ts, made_loop.ts and revision.test.ts not touched.
+- MEASURED on that tree: `npx vitest run tests/sim/weapons/blight_curse_clauses.test.ts` -> 1 file, 20 of 20 passed; `npx tsc --noEmit -p .` -> no output.
+- NOT RUN: the whole npm test; the whole build.
+- THE FIRST PASS (ride b1), MEASURED: 123 hand-written cuts of src/sim/weapons/blight_curse.ts (numbers 0 to 122), one at a time, each against the 10 quick files of tests/sim/weapons that name the weapon (beats_each_line, blight_curse, boss_step_edge, contract3, five_crit, guard, part_bar, revision, shape_hits, shape_show; 543 tests as they stand): 78 RED, 45 GREEN.
+- WHICH OTHER FILES RUN THE CURSE, MEASURED (the lesson of my withdrawn finding, applied before any claim): the Curse's `tick` made to throw once, and the 115 files of tests/sim/weapons that run under 20 s each (the 10 above left out) run once: 9 went red, 106 stayed green. The nine: plays, props_beyond_reach, reads, recipes, rune_stones_way, shape_what, since_turn_keep, unseen_ticks, whole_run.
+- THE SECOND RIDE (b2), MEASURED: the 45 green cuts, each against those nine files (288 tests): 42 GREEN, 3 RED. The three (120, 121, 122: a name taken out of the weapon's `reads` list, l.201) are held by reads.test.ts. No case of mine for them.
+- THE THIRD RIDE (b4, on the file as committed), MEASURED: the other 42, each against blight_curse_clauses.test.ts alone: 29 RED, 13 GREEN.
+- THE 13 NOT HELD: eleven are read as the same code as written (STATED, each with its reason in the table); TWO ARE NOT THE SAME and are left open on purpose (cuts 39 and 87, below).
+- NOT MEASURED, said plainly: the long files that name or may run the weapon and were in no ride: tests/sim/weapons/props_edges.test.ts, made_7d_share_zero.test.ts, burrower_loop.test.ts, comet_flail_quiver_spots.test.ts, fireball_quiver_spots.test.ts, steel_pulse_loop.test.ts, blight_curse.real.test.ts, tests/sim/integration/keg-ride.test.ts, and every file outside tests/sim/weapons. One of them may already hold a clause my file now holds.
+
+### What the 20 cases found on the way (no fault of the weapon)
+
+- THE AIM AND THE VIEW. A test bed's view is a square that stands on the knight; MEASURED, at the closest start view (0.67) its half and the margin are 7.03 L, over the aim's reach of 7 L: on the bed no body is ever in reach and beyond the view, so no quick file could tell `aimable` from `foes` (cuts 42 and 105). The two cases lay the view ahead of the knight by the most the camera may lead him at that view (camera_lead_max_L by the view's zoom, src/sim/rider/index.ts): a made state, said so in the file.
+- A FIRST DRAFT OF MINE WAS WRONG AND IS SET RIGHT: my note before the ride read cut 96 (`last: m.id -> last: -1` on a burst) as the same code. It is not, for a LIVING boss: its burst jumps from where the boss stands NOW. A case was added (l.169, l.101) and the cut is RED.
+
+### Two clauses the plan does not settle, for the weapons builder (not held, no fault a player meets)
+
+- Cut 39 (l.101): a body struck that then walks and is killed by another hand before the jump: the jump is measured from where it was STRUCK, not from where it died. BALANCE-weapons.md l.101 names no place for a dead body.
+- Cut 87 (l.155): a body that moved and died on the very tick: its burst leaves the place of the look before, one tick's walk from where it died.
+
+### The 45 green cuts of the first pass, each with what holds it now
+
+| cut | line | the change | what holds it |
+|---|---|---|---|
+| 0 | l.41 | `e !== undefined && !e.gone && e.hp > 0 -> e !== undefined && !e.gone` | RED by blight_curse_clauses.test.ts |
+| 4 | l.56 | `${THREAD}${n}@${f.now} -> ${THREAD}${n}` | RED by blight_curse_clauses.test.ts |
+| 5 | l.56 | `${THREAD}${n}@${f.now} -> ${THREAD}@${f.now}` | RED by blight_curse_clauses.test.ts |
+| 9 | l.64 | `t.y = e.pos.y; -> void 0;` | RED by blight_curse_clauses.test.ts |
+| 10 | l.65 | `const before = bossSteps(e); -> const before = 0;` | RED by blight_curse_clauses.test.ts |
+| 15 | l.71 | `if (!rowHas(f, 'pestilence_share')) return; -> void 0;` | RED by blight_curse_clauses.test.ts |
+| 17 | l.76 | `t.pest && !settingFlag('w_curse_pest_cascade') -> t.pest` | SAME while the data's w_curse_pest_cascade is no (it is): the flag's yes side is not in the data. The case of l.81 names the flag in its title and holds either side. |
+| 24 | l.81 | `quiet ? bossSteps(e) : old?.steps ?? before -> old?.steps ?? before` | RED by blight_curse_clauses.test.ts |
+| 25 | l.81 | `quiet ? bossSteps(e) : old?.steps ?? before -> quiet ? bossSteps(e) : before` | RED by blight_curse_clauses.test.ts |
+| 29 | l.89 | `t.back >= 0 -> t.back > 0` | SAME: `back` is the amount SENT by the last hit times a share over the jumps left; frame.ts `hit` sends the row's damage times the factors, never 0 while the row's damage is over 0. |
+| 38 | l.101 | `standing(last) ? last.pos : { x: t.x, y: t.y } -> { x: t.x, y: t.y }` | RED by blight_curse_clauses.test.ts |
+| 39 | l.101 | `standing(last) ? -> last !== undefined ?` | NOT HELD, NOT THE SAME, the plan does not settle it: a body struck, that then WALKS and is killed by another hand before the jump, and is still in the list. As written the jump is measured from where it was STRUCK (t.x, t.y); under the cut from where it died. BALANCE-weapons.md l.101 says centre to centre of the body last hit and names no place for a dead one. No case laid: it would pin a side the plan does not choose. One line for the weapons builder. |
+| 40 | l.103 | `t.last < 0 && !t.pest -> t.last < 0` | SAME: a burst's `last` is the id of its body, never under 0, so `!t.pest` adds nothing there. |
+| 42 | l.104 | `nearest(aimable(f.state) -> nearest(foes(f.state)` | RED by blight_curse_clauses.test.ts |
+| 47 | l.109 | `t.pest ? t.left === 1 + row(f, 'pest_jumps') : t.last < 0 -> t.last < 0` | RED by blight_curse_clauses.test.ts |
+| 48 | l.109 | `t.pest ? t.left === 1 + row(f, 'pest_jumps') : t.last < 0 -> t.pest \|\| t.last < 0` | RED by blight_curse_clauses.test.ts |
+| 49 | l.109 | `t.left === 1 + row(f, 'pest_jumps') -> false` | RED by blight_curse_clauses.test.ts |
+| 50 | l.109 | `t.left === 1 + row(f, 'pest_jumps') -> t.left === row(f, 'pest_jumps')` | RED by blight_curse_clauses.test.ts |
+| 54 | l.112 | `t.last < 0 && !t.pest ? f.state.rider.pos : from -> from` | RED by blight_curse_clauses.test.ts |
+| 56 | l.112 | `t.last < 0 && !t.pest ? f.state.rider.pos : from -> t.last < 0 ? f.state.rider.pos : from` | SAME, as 40. |
+| 63 | l.120 | `t.pest \|\| !standing(last) -> t.pest` | SAME outcome: without the clause the thread takes a `back`, comes round, finds the body not standing and ends with left 0 on the same tick. |
+| 68 | l.134 | `d.enemyId === m.id && d.tick === f.now - 1 -> d.enemyId === m.id` | RED by blight_curse_clauses.test.ts |
+| 72 | l.139 | `left.credit && left.tick < m.until -> left.credit` | SAME: a mark is kept at a look only while its `until` is over that look's tick (l.140) and is laid with a Rot time over 0, so a death of the tick before is always inside it. |
+| 73 | l.139 | `left.tick < m.until -> left.tick <= m.until` | SAME, as 72. |
+| 74 | l.139 | `stepped(left) ? m.all - m.steps : 1 -> 1` | RED by blight_curse_clauses.test.ts |
+| 77 | l.140 | `m.until <= f.now -> m.until < f.now` | RED by blight_curse_clauses.test.ts |
+| 78 | l.140 | `m.until <= f.now -> false` | RED by blight_curse_clauses.test.ts |
+| 79 | l.144 | `stepped(e, f.state) && !e.gone -> stepped(e, f.state)` | RED by blight_curse_clauses.test.ts |
+| 84 | l.150 | `m.x = e.pos.x; -> void 0;` | RED by blight_curse_clauses.test.ts |
+| 85 | l.151 | `m.y = e.pos.y; -> void 0;` | RED by blight_curse_clauses.test.ts |
+| 87 | l.155 | `if (!e.gone) { -> if (true) {` | NOT HELD, NOT THE SAME by one tick's walk at most: a body that moved and died on this very tick. As written its burst leaves the place of the look before; under the cut the place it died. No case laid (the plan names neither; the gap is one tick of a body's speed). |
+| 88 | l.156 | `m.x = e.pos.x; -> void 0;` | RED by blight_curse_clauses.test.ts |
+| 89 | l.157 | `m.y = e.pos.y; -> void 0;` | RED by blight_curse_clauses.test.ts |
+| 96 | l.169 | `last: m.id -> last: -1` | RED by blight_curse_clauses.test.ts |
+| 103 | l.181 | `if (rowHas(f, 'pestilence_share')) marks -> marks` | SAME: on a row with no Pestilence no mark is ever laid (l.71, held), and the bursts of an empty list are nothing. |
+| 105 | l.182 | `nearest(aimable(f.state) -> nearest(foes(f.state)` | RED by blight_curse_clauses.test.ts |
+| 107 | l.184 | `animScale(periodS(f, cooldown), num('w_curse_anim_s')) -> 1` | RED by blight_curse_clauses.test.ts |
+| 108 | l.188 | `x: f.state.rider.pos.x, y: f.state.rider.pos.y -> x: 0, y: 0` | SAME: a cast's thread reads its x and y only after a strike has written them. |
+| 110 | l.189 | `ownNumber(f.own, 'startAt', f.now) + f.ctx.ticks -> f.now + f.ctx.ticks` | SAME: frame.ts `cycle` writes startAt as this tick on the tick the cast begins. |
+| 111 | l.189 | `num('w_curse_windup_s') * scale -> num('w_curse_windup_s')` | RED by blight_curse_clauses.test.ts |
+| 114 | l.193 | `t.left > 0 && f.now >= t.nextAt -> f.now >= t.nextAt` | SAME: a thread whose `left` is 0 is taken out of the list at the end of the tick it ended on (l.195). |
+| 117 | l.193 | `advance(f, t, marks, n) -> advance(f, t, marks, 0)` | RED by blight_curse_clauses.test.ts |
+| 120 | l.201 | `'damageMult',  ->` | RED by reads.test.ts (ride b2) |
+| 121 | l.201 | `'attackRateMult',  ->` | RED by reads.test.ts (ride b2) |
+| 122 | l.201 | `, 'critChancePct' ->` | RED by reads.test.ts (ride b2) |
+
+### THE RUNE STONES' LONG-FILE RIDE, OWED BY THE SECTION BELOW ("its outcome is written here when it ends")
+
+- Ride r4, MEASURED (12:58 PM to 1:52 PM): the 33 cuts that tests/sim/weapons/rune_stones_clauses.test.ts turns red, each against the two long files rune_stones.real.test.ts and tests/sim/integration/forward-lift-ride.test.ts (12 tests): 33 GREEN of 33. Neither long file held any of them; the Rune Stones file holds nothing twice with those two.
+- The leg exactly along a barrier (rune_stones.ts l.196, l.207): the keeper laid note row O3169 (rev 303, 1:30 PM), not owed, under the weapons builder.
+
+### A stamp fault of mine
+
+- My answer to the tools builder about tests/app/export-notice-list-moved.test.ts (the mark is mine, e1483180) was stamped "2:43 PM"; the clock read 2:40 PM. The stamp was written from memory of an earlier read, against the rule. The content stands.
+
 ## THE RUNE STONES (rune_stones.ts), CLAUSE BY CLAUSE: 144 CUTS, WHAT HOLDS EACH (Dec 11, 12:57 PM, clock read)
 
 My pick under rule 24, the lead's wh40 (11:57 AM) and the weapons builder's yes by name (11:50 AM).
