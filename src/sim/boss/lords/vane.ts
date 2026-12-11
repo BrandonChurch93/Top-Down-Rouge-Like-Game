@@ -73,7 +73,9 @@ function pikeWall(code: string, heading: string): LordCard {
       // off, at the recovery's end or by a gate, a death or a Rise again: frame.ts, sinkProps).
       // The rows stand whether or not the tips landed (the lead's rule of Dec 5, 2026, 9:42 AM MT): they are
       // laid from the card's two segments, the lanes the tell drew (frame.ts, layLane), and not from the marks
-      // that are left unspent. A tip that landed spent its mark, and the frame its fellow, a tick before this
+      // that are left unspent. A solid of the field is a circle or a capsule and no box (types.ts, SolidShape):
+      // a row that blocks is the capsule that lies in its lane's rectangle (geometry.ts, lane), as it was
+      // before the lane itself was laid as the box (the keeper's row O823). A tip that landed spent its mark, and the frame its fellow, a tick before this
       // one (frame.ts, noteLanded; l.34 "one damage event a card"): no mark stands then, and both rows do.
       const until = c.own.until + c.ctx.ticks(recoveryS);
       for (const row of rows(c.fight.ring!)) {

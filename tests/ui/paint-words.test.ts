@@ -125,9 +125,10 @@ describe('the textures of words: counted, capped between two turns, let go at a 
       painter.destroy();
     });
 
-    it('between two turns a new screen lets the idle word textures go once they are heavier than the cap, and no other user\'s', () => {
+    // Another user's idle textures are weighed by themselves (tests/ui/paint-idle-others.test.ts): a light one stays here.
+    it('between two turns a new screen lets the idle word textures go once they are heavier than the cap, and not another user\'s light one', () => {
       const painter = new Painter(kitOf());
-      const [a, other] = [idleWord(), idleOther(heavy(true))];
+      const [a, other] = [idleWord(), idleOther()];
       painter.show(screen('a'), null, null);
       expect([a.destroyed, other.destroyed]).toEqual([false, false]);
       const b = idleWord(heavy());
