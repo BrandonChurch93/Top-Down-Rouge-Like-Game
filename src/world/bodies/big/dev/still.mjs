@@ -27,6 +27,10 @@
 //                                      that many seconds), every step drawn and no picture kept, and for each step what
 //                                      the rules said and the key the body's code named for the item its painter was
 //                                      handed (dev.ts, painted), written to <out>/KEYS-fight<n>-<window>.json; read by keys-seen.py
+//                                      (each step also says where the rules place the body, x and y in L: which way it
+//                                      walks is read there with no picture made. MEASURED Dec 10, 2026: a --clip of 50 s
+//                                      held 5.7 GB in the page at its 692nd frame on this machine and was stopped; keep a
+//                                      clip to a few seconds and find its steps here first)
 //   --clip 5 --lead 1               also the frames of that many seconds at the wide window, from `lead` seconds
 //                                      before the moment's phase began, the rules telling the body (<out>/clip/)
 //   --clip-box 640x460:320:330      the clip's frames are written cut to a box of that size round the body (its feet
@@ -323,6 +327,7 @@ try {
     if (keysS !== 0) {
       // --keys: every step of the fight from its warning, drawn (no picture kept) so that the painter is handed its item, and the key the body's code named in it
       // (with the word and the speed its code was told, and whether the item said `stunned`: a Freeze or a stun holds it)
+      // and where the rules place the body in that step (x, y in L; null while the fight has no body): which way it walks, read with no picture made
       // the fight's body is picked as the stills pick it (from the first step it stands), its painter told by the rules, and the ride goes to the warning's step again
       const stands = await until(page, info.steps, (f) => f !== null && !!f.body);
       if (stands === null) { failed = true; console.error(`big still: ${name}: fight ${FIGHT} of ${REPLAY} never has a body`); await context.close(); continue; }
@@ -341,7 +346,7 @@ try {
             if (f === null) return { out, over: true };
             await window.showcase.renderGame({ alpha: 1, interface: false });
             const l = window.bigDev.painted();
-            out.push({ step: window.showcase.run().step, says: `${f.stage} ${f.phase} ${f.attack}`.trim(), key: l && l.key ? (l.over ? `${l.key} + ${l.over}` : l.key) : null, now: l ? l.now : null, hitAt: l ? l.hitAt : null, word: l ? l.word : null, speed: l ? l.speed : null, stunned: l ? l.stunned : null });
+            out.push({ step: window.showcase.run().step, says: `${f.stage} ${f.phase} ${f.attack}`.trim(), key: l && l.key ? (l.over ? `${l.key} + ${l.over}` : l.key) : null, now: l ? l.now : null, hitAt: l ? l.hitAt : null, word: l ? l.word : null, speed: l ? l.speed : null, stunned: l ? l.stunned : null, x: f.body ? f.body.x : null, y: f.body ? f.body.y : null });
           }
           return { out, over: false };
         }, [Math.min(600, most - rows.length), SAYS]);
