@@ -6,6 +6,7 @@ import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
 import { stepSeconds } from './ticks';
 import type { SimEventBody } from './events';
+import type { Ctx } from './modules';
 import { PART_STANDS } from './types';
 import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
 
@@ -641,4 +642,20 @@ export function killKind(of: { credit: boolean; form: EnemyForm; helper?: boolea
 export function gateClosed(state: State): boolean {
   const run = state.run;
   return run.overlay !== null || run.pause !== null || run.frozen || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
+}
+
+/**
+ * THE READER OF LR67's "committed" (game-plan/BALANCE-build.md l.96; the lead's ruling ct77 of Dec 10, 2026,
+ * 5:43 PM MT; modules.ts, BossModule.committed): is this hard body committed to a hostile tell or strike on
+ * this tick? The one way to the fight's answer for a rule that is not the boss module's (the weapons, where
+ * a Freeze is laid on a hard body), so that no rule keeps a reading of its own and no module imports another.
+ * Where the fight says yes or no, that is the word. Where it says nothing (the door answers undefined, or
+ * the module holds no door: the stubs, a test's boss), the hazards are read as before the word (the lead's
+ * ruling of Dec 2, 2026, 7:44 PM MT, which "stays as the reading where a fight says nothing"): a hazard of
+ * the body's own, of the body's own module, that is in its tell or live.
+ * It reads the state and asks the door; it writes nothing.
+ */
+export function committedNow(state: State, ctx: Ctx, enemy: Pick<Enemy, 'id' | 'owner'>): boolean {
+  return ctx.modules.boss.committed?.(state, ctx, enemy.id)
+    ?? state.hazards.some((h) => h.ownerId === enemy.id && h.owner === enemy.owner && (h.phase === 'tell' || h.phase === 'live'));
 }
