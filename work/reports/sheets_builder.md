@@ -12,6 +12,28 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## HAND-IN: THE COUNTED PASS AS ONE HEAD OVER THE LISTED 1b49b243, WHOLE MEASURES ON 18d9db2e, Dec 10, 2026, 6:33 PM MT (minute 11,140)
+
+WHAT THE HEAD HOLDS OVER 1b49b243 (33 commits, 24 files; MEASURED by `git diff --name-status 1b49b243 HEAD`): 16 NEW test files (15 under `tests/world/sheets/`, `tests/page/boot-mark-words.test.ts`) and one clause more in `groups.test.ts`: 481 clauses, counted by a run of the 16 files (480 passed) and the one of `groups`. Six files of `pipeline/art/` moved: `pack.mjs`, `items.mjs`, `pictures.mjs`, `dev/levels.mjs`, `dev/status-mark.mjs`, `PACK.md`. NO file under `src/`, NO byte of `public/assets/`, not `packs.json`, not MANIFEST, not the TSV, no stored ride: the page a player is served is 1b49b243's, file for file.
+
+THE CURES (20 by the headings of the blocks below; each with its failing test first and its bites): the items' recipe 1, the menus' pictures' recipe 1 (the same), the status marks' script 1, the pack's flags 1, the words of a part.json and of held.json 7, the small sums 2, the check's words 4, a tree of no window and of no start 3. Every one is a road the game's own tree does not walk today (a recipe, a part, a flag or a tree unlike ours): the pack of the game's tree is byte for byte what it was (`pack --check` whole below).
+
+MEASURED ON 18d9db2e693f1f9333919c8d03a27ecd83fca82d, one job, 6:10 to 6:29 PM MT, the proofs written out first (1,200 written, none missing) and taken away after:
+- `pack --check` exit 0: 85 parts, 6 packs, 65 sheets, 3,247 frames, 62,727,726 bytes whole; items 56 pictures 3,474,018 B; menus 2 pictures 879,436 B.
+- the ledger `--check` PASS: peak 295.2 MB of 300 MB by its own line; the iPad played with the heaviest land 251.8 MB of the tripwire of 290 MB. The TSV is not moved.
+- tsc exit 0 (and again alone after the job: exit 0).
+- the build to /dev/shm exit 0 (155 MB).
+- THE FIRST LOAD, by `tests/page/boot-mark-check.mjs` on the built page at a line of 1,000,000 bytes a second, Chromium 156.0.8078.48 (software, SwiftShader): PASS, 58 PASS lines; bytes asked of the line before the Title stands: wide 13,951,082 (77 files), iPad 14,125,123 (80), upright phone 14,546,132 (90), sideways phone 14,406,331 (85). The build's list: 43 files, 9,236,454 bytes.
+- the bitmaps check by its plain command (the first two roads, four windows), same browser: PASS, 24 PASS lines. The third road (`road=defeat`) NOT RUN (it rides by its own command alone; no file it reads is moved).
+- MY LIST (tests/world/sheets, tests/doorways, tests/page, tests/tools, tests/data, tests/packs, tests/world/effects, tests/world/floors, tests/world/rider, tests/world/bodies): 492 files, 490 passed, 2 failed; 6,540 passed, 2 failed, 7 expected fail, 53 skipped. THE TWO REDS, each run again alone and red the same, each named in this record before (under the hand-in of the shaken lay, the two lines that begin with the files' names and l.283, l.90) and NEITHER MADE BY THIS HEAD OVER 1b49b243: (1) `tests/world/bodies/baked.test.ts` l.283, "body-la1-boar-raider 454080" for the record's 456192: my pack of the shaken lay (in 1b49b243, listed) against the bodies builder's `assets-src/body-common/proof/baked-ledger.json`, which he makes anew over my pack's sha (his word; his file). (2) `tests/world/bodies/ice-phial.test.ts` l.90: the bodies' own ride file is 294,409 B on the tree and 295,483 B in the Phial's record; both files are main 57b00891's bytes (`git diff 57b00891 HEAD` over src/world/bodies, assets-src/body-ice, tests/world/bodies: empty): main's red, the bodies builder's.
+- NOT RUN: the whole `npm test` (my list is 492 files of it), `npm run marks`, the played check, the third road of the bitmaps check, any ride. tests/data/mutation-pictures passed in the list this time.
+
+WHAT A PLAYER SEES: nothing new. No picture, no sheet and no line of the game's own code is moved; the head is tests and the packer's refusals.
+
+OVER WHICH MAIN: the head stands over 1b49b243 (over main 57b00891), no main merged since (a handed sha is not merged into). The knot's head 4c29cb9d holds 1b49b243; at my next merge of main `title-rider-stands.test.ts` and `items.test.ts` come changed and I take main's.
+
+NOTED: the floors' builder, 6:12 PM (the lead's fb40): land 1 wants cutting again over his 2cc0d628 (35 paving pieces 2 to 4 px larger a side), "NOT before the lead names that sha for a landing"; his own scratch cut moved 1,696 frames in their sheets. The 41 pictures of that sha are read to scratch (`/tmp/sc/el/pv`, by `gh api`, no fetch; base.png a5dc49a5..., the six of 56612ec5 the same bytes) for a DRY pack of six, the next thing I do: the dry of five stood at 296,511,271 B of the 297,000,000, and larger paving may move it.
+
 ## THE COUNTED PASS: THE LAST TWO LINES OF `levels.ts`, 3 CLAUSES AND NO CURE; THE KNOT ANSWERED, Dec 10, 2026, 6:08 PM MT
 
 Sixteenth piece of the pass, and its last by the list: `src/world/sheets/levels.ts` l.69 (a label of the slots' table that is no level and no range) and l.123 with l.233 (a fight named by its `body` where it says no card). NO FAULT FOUND; no line of `levels.ts` is changed.
