@@ -28,6 +28,11 @@
 //      (`weapon_ground_alpha_max`, game-plan/BALANCE-weapons.md l.1211, read by its name), however many lights
 //      meet and however strong the look makes them: a ground danger mark under it reads. (Three weapons live
 //      at once washed the ground out on the first stills, Dec 10, 2026.)
+//  16. a pool at the foot (the lead's fb40 of Dec 10, 2026, 5:52 PM MT: "On SC1 every body stands on a small
+//      dark pool at its feet"; one of the three ways of the shadows' leaf): where the land's look names one,
+//      each body in view has a second coded shadow after its thrown one, its middle the body's foot, lying
+//      across the screen with no turn, its sides the look's shares of the body's radius, in the plan's
+//      contact-shadow colour; a look that names none lays one a body, as before.
 // THE PLAYER'S WORDS (game-plan/GAME-PLAN-settings.md; handed to the light by `setWords`, each for itself, as the
 // scene hands them to its painters; null or absent is the setting's own start):
 //  13. `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming ...
@@ -43,7 +48,7 @@ import { levels, settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE, buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import type { Sim, State } from '../../../src/sim/index';
 import { levelId } from '../../../src/sim/contract/data';
-import { lineColour } from '../../../src/world/bodies/plan';
+import { lineColour, lineNumber } from '../../../src/world/bodies/plan';
 import { landLook } from '../../../src/core/look/index';
 import { AFTER_LIGHT, GIVES_LIGHT, WHITE, createLightTable, viewOfState } from '../../../src/world/light/table';
 import { holdUntil } from '../floors/dev/courtyard-ride';
@@ -229,6 +234,36 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
       const dx = s.x - b.pos.x, dy = s.y - b.pos.y, far = Math.hypot(dx, dy);
       expect(far).toBeGreaterThan(0);
       expect((dx * look.keyTo.x + dy * look.keyTo.y) / far).toBeCloseTo(1, 6);
+    }
+  }, RIDE_MS);
+
+  it('a pool at the foot where the look names one: after each body\'s thrown shadow, at its foot, across the screen; none named, one a body as before', () => {
+    const sim = bed();
+    const look = landLook(levelId(sim.state.meta.level))!;
+    const view = viewOfState(sim.state, 1920, 1080);
+    const bodies = [{ id: -1, pos: sim.state.rider.pos, radius: settingNumber('rider_body_radius_L') }, ...inView(sim.state)];
+    // a look with no pool: one shadow a body, each the thrown one
+    const { pool: _none, ...thrownAlone } = look.shadow;
+    const plain = createLevelLight(() => ({ ...look, shadow: thrownAlone }));
+    plain.begin(sim.state, 0, view, false);
+    for (const b of bodies) expect(plain.shadows().filter((q) => q.id === b.id).map((q) => q.part)).toEqual(['thrown']);
+    // a look with a pool: the thrown one as it was, then the pool
+    const pool = { wideR: 0.75, deepR: 0.25, ofContact: 1.25 };
+    const pooled = createLevelLight(() => ({ ...look, shadow: { ...thrownAlone, pool } }));
+    pooled.begin(sim.state, 0, view, false);
+    expect(pooled.facts().shadows).toBe(pooled.shadows().length);
+    for (const b of bodies) {
+      const of = pooled.shadows().filter((q) => q.id === b.id);
+      expect(of.map((q) => q.part)).toEqual(['thrown', 'pool']);
+      expect(of[0]).toEqual(plain.shadows().find((q) => q.id === b.id));
+      const p = of[1]!;
+      expect(p.x).toBe(b.pos.x);
+      expect(p.y).toBe(b.pos.y);
+      expect(p.rot).toBe(0);
+      expect(p.long).toBeCloseTo(b.radius * pool.wideR, 9);
+      expect(p.wide).toBeCloseTo(b.radius * pool.deepR, 9);
+      expect(p.colour).toBe(lineColour('contact_shadow_rgb'));
+      expect(p.alpha).toBeCloseTo(Math.min((lineNumber('contact_shadow_alpha_pct') / 100) * pool.ofContact, 1), 9);
     }
   }, RIDE_MS);
 
