@@ -480,7 +480,7 @@
 // `build`, each made alone; one caught, fourteen stood). None is held: each changes nothing as the cards
 // stand, STATED by reading and by the probe (the same 128 hashes with each as without).
 // Thirteen of " ?? " to " || " where the left side is a number that is nought either way ("lay: m.lay ?? 0",
-// "stays: c.stays ?? 0"), a yes or no whose other side is no ("open", "snaps", "glamour", "instead"), a thing
+// "stays: c.stays ?? 0"), a yes or no whose other side is no ("open", "glamour", "instead"), a thing
 // ("again", "chain", "summon", "spill", "death", "patch", "prop") or a name ("trim: c.trim ?? null": it parts
 // only for a trim of no letter; held at the foot as a fact).
 // One of ".some(" to ".every(", the outer of `whole` ("c.acts.some((a) => a.marks.some("): it parts only for
