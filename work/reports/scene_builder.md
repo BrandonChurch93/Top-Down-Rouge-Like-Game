@@ -4,6 +4,21 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R229: A FLOWN CIRCLE WHOSE SHAPE SAYS NO sinceTurn SAYS AN ARC BELOW 0 (the lead's sc194 of 8:51 PM MT; written Dec 10, 2026, 9:07 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c over 6ae139be4f55874de9b5f1a2e744879ef1c7c9f0; main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged.
+RED 54da61efcafad5eefa11fa2cd9b420dea5b5beab; CURE 8deb09256c042118bd6df25b09c45e19339c25e3.
+
+- THE ROW. kit/REQUESTS.md R229 at e2894e45459eba0afe726e11c51cb218671108ab; the contract's sentence at the contract builder's cc77949319a7707e3de5b1b36ffc28d5b44a15e5, src/contracts/world.ts l.529 to l.532. STATED by the lead and the contract builder; I lay nothing of src/contracts.
+- THE FAULT. MEASURED: a flown circle whose shape says no sinceTurn left 0 in arc, the word of a turn. RED: tests/scenes/level/rune-stones.test.ts test (E), l.242, 1 of 6 failed, "expected 0 to be less than 0"; tsc 0.
+- THE CURE. src/scenes/level/model.ts l.6663 ARC_NOT_TOLD, l.6698 the line; the comment over it mended. A circle of no flight carries 0 as before. One file moved.
+- PICK 1. The value is -1. Reason: the contract says below 0 and names no value; the effects painter reads any value below 0 as not told (his af5795211d1c8e8a41a015af2de401376ab340d7, STATED by him). To undo: another value below 0 at l.6663.
+- MEASURED. tests/scenes/level and the 33 files outside it that name SceneModel: 309 files passed, 2 skipped; 1970 tests passed, 2 expected fail, 17 skipped; exit 0; tsc 0.
+- READ. Every flown circle of src/sim/weapons says sinceTurn today: rime_glaive.ts l.184, rune_stones.ts l.376, storm_falcons.ts l.255. So no item of the game changes by this cure today; it holds for a circle that says none. Main's src/world/effects/falcons.ts l.251 and l.253 lay no trace where arc is below 0.
+- NOT RUN. The whole test list, the pipeline, the packer, paint, the whole build (narrowed seat). The effects painter's reading with this head under it: UNKNOWN, not run by me.
+- MANIFEST, rides, pictures. src/data/MANIFEST.json does not move. No stored ride moves (the model is stored in none). No picture run by me; none moves by the READ above, STATED.
+- WHAT A PLAYER SEES. Nothing new today. A flown circle that says no turn no longer reads as one that has just turned.
+
 ## A DEAD BODY'S ITEM SAYS THE WAY IT MOVED ON ITS LAST STEP ALIVE (the lead's sc192 of 7:20 PM MT, asked by the giants' painter; written Dec 10, 2026, 7:38 PM MT)
 
 - Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over fa563000661ba230877eff34258a1e05f720a1dc (main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged). RED 782c6db3a3c944072752b7355cb089e1fa0ca515, CURE 078e71fcd70be20581893616a78c990b8685c6a7.
