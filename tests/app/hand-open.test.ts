@@ -47,6 +47,7 @@ import '../ui/fit/limit-loop';
 // Nothing of the game is typed: the windows, the Text sizes, the files and the hand are the game's own.
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
+import { Focus } from '../../src/app/inputs/intents';
 import { windowRestS } from '../../src/app/open';
 import { stepHz } from '../../src/sim/index';
 import type { InputEvent } from '../../src/sim/contract/index';
@@ -133,6 +134,22 @@ function under(core: Core, p: { x: number; y: number }): Control | null {
     if (c.enabled && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
   }
   return null;
+}
+/**
+ * The stops of the keys' and the controller's focus on the screen showing, as the page's own Focus walks them
+ * (src/app/inputs/intents.ts `Focus.move`: "One stop for a control, however many places it is pressed at"),
+ * from where it lands round to it again; each as the page finds the control its ring is drawn on
+ * (src/app/game.ts: the first control of that id that takes a press).
+ */
+function stopsOf(core: Core): Control[] {
+  const focus = new Focus();
+  const list = composed(core).controls;
+  const ids: string[] = [];
+  for (let id = focus.on(core.screen(), list); id !== null && !ids.includes(id); id = focus.on(core.screen(), list)) {
+    ids.push(id);
+    if (!focus.move(core.screen(), list, [core].length as 1)) break;
+  }
+  return ids.map((id) => list.find((c) => c.id === id && c.enabled)!);
 }
 /** What the ride has been sent that takes or picks a card. */
 const taken = (core: Core): InputEvent[] => core.replay()!.inputs.filter((i) => TAKES.includes(i.type));
@@ -353,6 +370,42 @@ describe('one choice of a hand is open: a tap on a closed choice opens it, a tap
       }
     }
     expect(moves).toBeGreaterThan(0);
+    expect(found, found.join('\n')).toEqual([]);
+  });
+
+  // THE FOCUS HAS NO STOP PAST THE HAND'S CHOICES (the lead's cm202 of Dec 11, 2026, 12:06 AM MT, on the tools
+  // builder's ride of tests/app/hand-keys-one-open-check.mjs: on the sideways phone at Text 125 and 150 "a
+  // control card:3 takes the focus and ui.handOpen stays 2"; RULED: "a stop of the focus on which a Confirm
+  // does nothing may not stand. Either the pane takes no stop for keys and controller, or a Confirm on it does
+  // what a finger does there"). Taken: the pane is no stop of its own. It is pressed as the row it says again
+  // (as the whole choice of the iPad is: src/ui/binders/level_up.ts, row O2804), so the page's Focus, which
+  // keeps one stop for a control however many places it is pressed at, stops once a choice, on its row.
+  it('the focus of the keys and a controller walks one stop a choice and none past them: the pane is no stop of its own, a stop is on the row of its choice, and a confirm on every stop takes the choice that stop opened', () => {
+    const found: string[] = [];
+    let walked = 0;
+    for (const shape of forms().open) {
+      const first = open(shape.window, shape.scale);
+      const count = handOf(first).length;
+      const stops = stopsOf(first).filter((c) => CARD_ID.test(c.id));
+      const where = said(shape);
+      walked += stops.length;
+      if (stops.length !== count) found.push(`${where}: the focus walks ${stops.length} stops of cards (${stops.map((c) => `${c.id} on ${c.name}`).join(', ')}), the hand holds ${count} choices`);
+      for (const stop of stops.filter((c) => c.name === PANE)) found.push(`${where}: the stop ${stop.id} is on the pane, not on a row`);
+      for (const stop of stops) {
+        const core = open(shape.window, shape.scale);
+        const before = taken(core).length;
+        // As the page tells the focus (src/app/game.ts `tellHandFocus`), then Confirm as it sends it (`liftOf`).
+        core.handFocus({ id: stop.id, name: stop.name });
+        core.step();
+        const opened = saidOpen(core);
+        core.handFocus({ id: stop.id, name: stop.name });
+        core.act(stop.id);
+        core.step();
+        const sent = taken(core).slice(before);
+        if (sent.length !== [core].length || sent[0]!.type !== 'pick' || (sent[0] as { position: number }).position !== opened) found.push(`${where}, the stop ${stop.id}: ${opened} was open and confirm sent ${JSON.stringify(sent)}`);
+      }
+    }
+    expect(walked).toBeGreaterThan(0);
     expect(found, found.join('\n')).toEqual([]);
   });
 
