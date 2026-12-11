@@ -12,8 +12,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { levels as made, settingNumber } from '../../../src/data/index';
-import { STAGED, groupsOf, levelOf, needsOf, stagesOf } from '../../../src/world/sheets/levels';
+import { levels as made, planTable, settingNumber } from '../../../src/data/index';
+import { STAGED, groupsOf, levelOf, needsOf, slotBodies, stagesOf } from '../../../src/world/sheets/levels';
 import type { PackJson } from '../../../src/world/sheets/pack';
 
 type Land = (typeof made)[number];
@@ -21,11 +21,16 @@ type Level = Land['levels'][number];
 type Fight = Level['fights'][number];
 
 /** The one change of a clause to the plan's lands (null: the plan as made), and the settings the table asked the plan for, by name. */
-const plan = vi.hoisted(() => ({ change: null as null | ((lands: readonly unknown[]) => readonly unknown[]), settings: [] as string[] }));
+const plan = vi.hoisted(() => ({ change: null as null | ((lands: readonly unknown[]) => readonly unknown[]), settings: [] as string[], tables: null as null | ((file: unknown) => unknown) }));
 
 vi.mock('../../../src/data/index', async (original) => {
   const real = await original<typeof import('../../../src/data/index')>();
-  const mock = { ...real, settingNumber: (name: Parameters<typeof real.settingNumber>[0]) => { plan.settings.push(name); return real.settingNumber(name); } };
+  const mock = {
+    ...real,
+    settingNumber: (name: Parameters<typeof real.settingNumber>[0]) => { plan.settings.push(name); return real.settingNumber(name); },
+    // a file of the plan's tables, as made or with the ONE change of a clause
+    planTable: (name: Parameters<typeof real.planTable>[0]) => (plan.tables === null ? real.planTable(name) : plan.tables(real.planTable(name)) as ReturnType<typeof real.planTable>),
+  };
   Object.defineProperty(mock, 'levels', { enumerable: true, get: () => (plan.change === null ? real.levels : plan.change(real.levels)) });
   return mock;
 });
@@ -47,7 +52,7 @@ const asMade = (): NonNullable<ReturnType<typeof stagesOf>> => { plan.change = n
 /** The warnings among the settings the table asked for (it asks for others on its way). */
 const warningsAsked = (): string[] => plan.settings.filter((name) => name === 'boss_warning_s' || name === 'lord_entry_warning_s');
 
-afterEach(() => { plan.change = null; plan.settings.length = 0; });
+afterEach(() => { plan.change = null; plan.settings.length = 0; plan.tables = null; });
 
 describe('the levels\' table against a plan unlike today\'s, one change a clause', () => {
   it('the control: the plan as made stages the level, and the change of a clause reaches the table', () => {
@@ -105,5 +110,73 @@ describe('the levels\' table against a plan unlike today\'s, one change a clause
     expect(needsOf(LEVEL)).toBeNull();
     expect(groupsOf(json, LEVEL)).toBeNull();
     expect(stagesOf(json, LEVEL)).toBeNull();
+  });
+
+  it('a fight that says no card is named by its body: the level needs the same bodies, and the last fight stages the same', () => {
+    plan.change = null;
+    const needs = needsOf(LEVEL)!;
+    const today = asMade();
+    // every fight of a card says its name by `body` in its place (the lord's fight is named by the land)
+    fights((list) => list.map((f) => (f.cardName === undefined ? f : { ...f, cardName: undefined, body: f.cardName } as unknown as Fight)));
+    expect(needsOf(LEVEL)).toEqual(needs);
+    // and a fight that says neither is needed by nothing: fewer bodies than the level as made
+    fights((list) => list.map((f) => (f.cardName === undefined ? f : { ...f, cardName: undefined, body: undefined } as unknown as Fight)));
+    expect(needsOf(LEVEL)!.length).toBeLessThan(needs.length);
+    // the last fight a boss's that says its body alone: the stages of the level as made
+    fights((list, land) => list.map((f, i) => (i === list.length - 1 ? { ...f, lord: undefined, cardName: undefined, body: land.lord!.name } as unknown as Fight : f)));
+    const boss = stagesOf(json, LEVEL)!;
+    expect(boss).not.toBeNull();
+    expect({ early: boss.early, late: boss.late, last: boss.last, atS: boss.atS }).toEqual({ early: today.early, late: today.late, last: today.last, atS: today.atS });
+    // a fight that says a card AND a body by another name (the plan's stronger forms do) is the CARD's: the same needs, the same stages
+    const OTHER = 'a body of this test that the plan does not name';
+    fights((list) => list.map((f) => (f.cardName === undefined ? f : { ...f, body: OTHER } as unknown as Fight)));
+    expect(needsOf(LEVEL)).toEqual(needs);
+    fights((list, land) => list.map((f, i) => (i === list.length - 1 ? { ...f, lord: undefined, cardName: land.lord!.name, body: OTHER } as unknown as Fight : f)));
+    const both = stagesOf(json, LEVEL)!;
+    expect(both).not.toBeNull();
+    expect({ early: both.early, late: both.late, last: both.last, atS: both.atS }).toEqual({ early: today.early, late: today.late, last: today.last, atS: today.atS });
+  });
+
+  it('a row of the slots\' table whose label is no level and no range of levels holds no level: the level has no slot\'s body, and the other rows stand', () => {
+    type Table = { header: readonly string[]; rows: readonly (readonly string[])[] };
+    const isSlots = (t: Table): boolean => t.header[0] === 'Level' && t.header.some((h) => h.startsWith('Slot '));
+    const slots = (planTable('ENEMIES-behaviours').tables as readonly Table[]).find(isSlots)!;
+    const label = String(AT.level);
+    // the staged level's row is said by its own number alone, and another row holds another level
+    const other = slots.rows.find((r) => r[0] !== label)!;
+    expect(slots.rows.filter((r) => r[0] === label).length).toBe(1);
+    const otherLevel = Number(/^\d+/.exec(other[0]!)![0]);
+    const today = slotBodies(AT.code, AT.level);
+    const beside = slotBodies(AT.code, otherLevel);
+    expect(today.length).toBeGreaterThan(0);
+    expect(beside.length).toBeGreaterThan(0);
+    const needs = needsOf(LEVEL)!;
+    expect(needs.some((n) => n.form === 'elite')).toBe(true);
+    /** The plan with the staged level's label said another way, and nothing else. */
+    const said = (word: string): void => {
+      plan.tables = (file) => ({ ...(file as { tables: readonly Table[] }), tables: (file as { tables: readonly Table[] }).tables.map((t) => (!isSlots(t) ? t : { ...t, rows: t.rows.map((r) => (r[0] === label ? [word, ...r.slice(1)] : r)) })) });
+    };
+    for (const word of ['', 'every', `level ${label}`, `${label}+`, `${label} to`, `to ${label}`, `${label}-${label}`, `${label} to ${label} or so`, `${label}to${label}`]) {
+      said(word);
+      expect(slotBodies(AT.code, AT.level), `"${word}"`).toEqual([]);
+      expect(slotBodies(AT.code, otherLevel), `"${word}", the row beside`).toEqual(beside);
+      // the level is still a level: its other bodies are needed, its slots' bodies in their elite form are not
+      const now = needsOf(LEVEL)!;
+      expect(now.some((n) => n.form === 'elite'), `"${word}"`).toBe(false);
+      expect(now.length, `"${word}"`).toBeLessThan(needs.length);
+    }
+    // the same level said as a range of itself, or with room about it, is the level
+    for (const word of [`${label} to ${label}`, `  ${label}  `]) {
+      said(word);
+      expect(slotBodies(AT.code, AT.level), `"${word}"`).toEqual(today);
+    }
+    // a range holds its two ends and what lies between, and nothing beside them
+    said(`${Math.min(otherLevel, AT.level)} to ${Math.max(otherLevel, AT.level)}`);
+    expect(slotBodies(AT.code, AT.level)).toEqual(today);
+    said(`${AT.level + 1} to ${AT.level + 2}`);
+    expect(slotBodies(AT.code, AT.level)).toEqual([]);
+    expect(slotBodies(AT.code, AT.level + 1)).toEqual(today);
+    expect(slotBodies(AT.code, AT.level + 2)).toEqual(today);
+    expect(slotBodies(AT.code, AT.level + 3)).toEqual([]);
   });
 });
