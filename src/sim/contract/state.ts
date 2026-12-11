@@ -6,6 +6,7 @@ import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
 import { stepSeconds } from './ticks';
 import type { SimEventBody } from './events';
+import type { Ctx } from './modules';
 import { PART_STANDS } from './types';
 import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
 
@@ -565,6 +566,26 @@ export function entryMarksStray(fight: BossFight | null, tick?: Tick): boolean {
   return tick !== undefined && told.endAt <= tick;
 }
 
+/**
+ * BossFight.standard (kit/addenda/014-the-hierarchs-standard.md, rule 1: "found once, when the ring locks,
+ * and it holds to the fight's end"; rule 4, no place): true when a fight's standard is written and is
+ * neither null nor a place of two finite numbers. Asked with the same fight a step before (`was`, a fight of
+ * the same index), true also when that fight carried the key and this one carries it otherwise: a place
+ * that moved, a null that became a place, a place that became null, a key that went. False for no fight,
+ * for a fight with no such key, for a key newly written, and where `was` is another fight or none: the
+ * next fight begins with no place.
+ */
+export function standardStray(fight: BossFight | null, was?: BossFight | null): boolean {
+  if (fight === null) return false;
+  const now = fight.standard;
+  if (now !== undefined && now !== null && !(Number.isFinite(now.x) && Number.isFinite(now.y))) return true;
+  if (was === undefined || was === null || was.fight !== fight.fight || was.standard === undefined) return false;
+  const then = was.standard;
+  if (now === undefined) return true;
+  if (then === null || now === null) return then !== now;
+  return then.x !== now.x || then.y !== now.y;
+}
+
 const PART_FORM: EnemyForm = 'part';
 
 /** A tick of a state: a whole number, nought or more. */
@@ -621,4 +642,25 @@ export function killKind(of: { credit: boolean; form: EnemyForm; helper?: boolea
 export function gateClosed(state: State): boolean {
   const run = state.run;
   return run.overlay !== null || run.pause !== null || run.frozen || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
+}
+
+/**
+ * THE READER OF LR67's "committed" (game-plan/BALANCE-build.md l.96; the lead's ruling ct77 of Dec 10, 2026,
+ * 5:43 PM MT; modules.ts, BossModule.committed): is this hard body committed to a hostile tell or strike on
+ * this tick? The one way to the fight's answer for a rule that is not the boss module's (the weapons, where
+ * a Freeze is laid on a hard body), so that no rule keeps a reading of its own and no module imports another.
+ * THE WORD ADDS AND NEVER TAKES AWAY (the lead's ruling ct81 of Dec 10, 2026, 7:00 PM MT, by LR67: "A fight
+ * is committed when its module says true OR while a hazard of the bodys own still stands, also in a walk,
+ * rest or recovery; a modules false does not lift a standing hazard, so the slow is laid there as before
+ * the word"). So the body is committed where the fight says yes, with or without a hazard (a windup lays
+ * none), and where a hazard of the body's own, of the body's own module, is in its tell or live, whatever
+ * the fight says: yes, no or nothing (the door answers undefined, or the module holds no door: the stubs, a
+ * test's boss). The hazards are read as before the word (the lead's ruling of Dec 2, 2026, 7:44 PM MT). A
+ * marked pick of the lead's; to undo: the one line below (`?? ` in place of `=== true ||`: the fight's no
+ * then stands against a hazard).
+ * It reads the state and asks the door; it writes nothing.
+ */
+export function committedNow(state: State, ctx: Ctx, enemy: Pick<Enemy, 'id' | 'owner'>): boolean {
+  return ctx.modules.boss.committed?.(state, ctx, enemy.id) === true
+    || state.hazards.some((h) => h.ownerId === enemy.id && h.owner === enemy.owner && (h.phase === 'tell' || h.phase === 'live'));
 }

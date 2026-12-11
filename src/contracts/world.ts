@@ -148,6 +148,24 @@ export interface WorldItem {
    * To undo: this sentence.
    */
   readonly angle: number;
+  /**
+   * kind enemy (kit/REQUESTS.md R224; asked by the giants' painter for row O2633; the lead's ruling ct70 of
+   * Dec 10, 2026, 2:14 PM MT, YES as a working pick): the way the body moves on the ground on this tick, in
+   * radians as `angle` is: atan2(dy, dx) on the state's ground, 0 to the right of the screen, a quarter turn
+   * down it; not mirrored by `facing`. Written by the scene from the same step of the body it reckons
+   * `facing` from; a reader reads it and never writes it. It is the way of the MOVE, not of the aim:
+   * `angle` stays what it was before the word. Absent: the body stands on this tick, and every other kind.
+   * A move straight to the right is told as 0, so a painter asks whether the word is there, never whether
+   * it is nought. A painter that does not read it lays the body as before the word.
+   * On a dead body (an item with `deadAt`; the lead's sc192 of Dec 10, 2026, 7:20 PM MT, a row of his for
+   * kit/REQUESTS.md asked by the giants' painter, named to the contract by the scene's builder): the word
+   * its living item said at the last tick the scene saw it alive; absent where that item said none. So it
+   * is the way the body moved on its last step alive, and none where it stood: a dead body moves no more,
+   * and "on this tick" above is said of a living one. The same shape as the clause of `angle` on a dead
+   * body (ct48). Written by the scene from the sha of that order on; before it a dead body's item says
+   * none. To undo: this sentence.
+   */
+  readonly moveAngle?: number | undefined;
   readonly arc: number;
   /**
    * 1: it looks to the right; -1: to the left. On a ring of the look `shuffleDust` (see `look`): the sign of
@@ -505,10 +523,13 @@ export interface WorldItem {
    * step's length in L; `size2` 0: not told, and `angle` is then 0, so a painter reads `size2` before
    * `angle`. A circle of no flight carries 0 in both, as before the words.
    * T55 (the lead's loan of Dec 6, 2026, 6:01 PM MT; the effects' painter's pick and the scene builder's,
-   * 5:46 PM MT): on a flown circle `arc` how far it has flown since its way last turned, in L, to its place
-   * on this tick (WeaponShape.sinceTurn of src/sim/contract/types.ts, handed on as the rules say it), so
-   * that a trace behind it lies on no ground past its corner; `arc` 0: not told or nought, as on a circle
-   * of no flight, and the trace is then drawn as before the word.
+   * 5:46 PM MT; restated Dec 10, 2026, by the lead's ct75 on the effects' painter's ask): on a flown circle
+   * `arc` how far it has flown since its way last turned, in L, to its place on this tick
+   * (WeaponShape.sinceTurn of src/sim/contract/types.ts, handed on as the rules say it), so that a trace
+   * behind it lies on no ground past its corner. `arc` 0 on a flown circle: nought, the tick of a turn or of
+   * the release, and no trace is laid behind it on that tick. `arc` below 0 on a flown circle: not told (its
+   * shape says no `sinceTurn`), and the trace is then drawn as before the word; a circle of no flight
+   * carries 0 in `arc`, as before the word.
    * `t` = (now less `from`) over (`until` less `from`), 0 to 1, between two ticks; `state` its phase (tell,
    * armed, live); `stateSince` = `from` and `until` = `until`, the rules' ticks.
    * `facing`: the sense of a sector's sweep, 1 = clockwise as the player sees it, -1 = against the clock

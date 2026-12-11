@@ -2212,6 +2212,32 @@ export interface BossFight {
   escapeLeft?: number;
   /** B14: the false figures standing now, in id order (the ids are the fight's own, from 1). Absent or empty = none. Hashed with the fight. */
   figures?: BossFigure[];
+  /**
+   * The place of the Hierarch's standard, or that the ring has none (kit/addenda/014-the-hierarchs-standard.md,
+   * rule 1: "A fight of the Hierarch has one place for its standard. It is found once, when the ring locks,
+   * and it holds to the fight's end"; rule 4: "Where no place in the ring passes, no square is laid in that
+   * fight ... Such a fight is one line to the manager: the level, the seed and the field"). The lead's yes
+   * ct73 of Dec 10, 2026, 4:01 PM MT, on floor reader 8's finding (the keeper's row O698): the place lived
+   * in the boss module's own bag alone, and no reader outside it could tell such a fight.
+   * Three readings, and a reader tells them apart:
+   *  - absent: the fight has no such rule (every fight but a Hierarch's), or its place is not sought yet
+   *    (a Hierarch's fight before its ring locks);
+   *  - null: the place was sought when the ring locked and no place in the ring passes rule 2's test: no
+   *    square is laid in this fight, and the fight is the line rule 4 owes;
+   *  - a place: the standard's place, in L of the world. The square a call forms is laid about it (rule
+   *    8), and the role's banner stands on it (rule 9).
+   * The boss module's to write, on the tick it seeks the place, once: from that tick to the fight's end the
+   * key holds what it was given, the same null or the same two numbers (standardStray of state.ts, asked
+   * with the fight a step before). The module's own bag keeps its own copy for its rules; this word is for
+   * the readers: the bed's line of rule 4, and whoever paints the planted standard.
+   * WRITER of BossFight.standard: none yet (`fight.standard = `).
+   * It is not the Warlord's `own.standard` of src/sim/boss/warlord.ts, which is the id of a standard's body
+   * in that module's own bag.
+   * Hashed with the fight (the hash takes the fight whole): a Hierarch's fight hashes anew once the boss
+   * writes the key, and the stored rides that hold such a fight are told anew in that head.
+   * Never `undefined` as a value, never a place that is no two finite numbers.
+   */
+  standard?: Vec | null;
 }
 
 export interface Gold {

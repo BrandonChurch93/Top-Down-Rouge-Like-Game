@@ -101,6 +101,81 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: A ROLE SAYS WHETHER ITS BODY IS COMMITTED (LR67), THE ROLES' SIDE OF THE CONTRACT'S WORD (the lead's ruling ct77 of 5:43 PM MT, Dec 10, 2026: "A WINDUP IS COMMITTED"; his br179: "where a role of yours has a windup of its own, your side of it is yours, on his line, when he names the word"; the contract builder's mail of 5:49 PM MT; written 5:59 PM MT, Dec 10, 2026)
+
+ONE head over the contract builder's 04b2966ab328111673107f7d5c3228827aa2c739 (branch
+`agent/boss-committed`), for him to join with the frame's door and the weapons' asking into one head.
+The DATA SET did not move.
+
+**The fault** (the contract builder's trace of the real loop, LA1.5, MEASURED by him, not by me): a
+weapon's Freeze on the first step of the Bombardier's wind-up before the Keg Lob was laid as a hard
+Freeze, since the weapons read "committed" from a hazard in its tell or live and a wind-up lays none
+yet; the role holds nothing in a wind-up, so the body threw while it was shown frozen.
+
+**What this head lays** (`src/sim/boss/role.ts` and one line of each of the five roles):
+- `Role.committed?(state, ctx, fight, body): boolean | undefined`, a reading alone. `stamped` gives it to
+  every role of the kit (the Marksman, the Bombardier, the Skylord, the Warlord, the Runner), so no role's
+  file carries a copy of it.
+- `committedOf(own)`, the ONE reading: true in a `windup`, a `tell` and a `strike`, and in the tell and
+  the strike of a beat of the land's signature (the bag's `inter`); false in every other phase.
+- Each of the five roles hands `committedOf(own)` to `held` in the place of the sentence it wrote out
+  itself. The four that have no wind-up wrote `tell`, `strike` and the beat's two parts; the Bombardier
+  wrote its wind-up with them. So what a role does not hold and what it says it is committed to are one
+  thing, and cannot part.
+- The Breaker's loop is the frame's own (`index.ts`, the boss builder's): `breaker.ts` lays nothing.
+
+**DOES A STORED RIDE MOVE BY THIS HEAD ALONE: NO** (STATED by reading; no stored ride was replayed). The
+truth each role hands to `held` is the same as before, word for word (`windup` is a phase of the
+Bombardier alone), and nothing asks `Role.committed` until the frame's door does. The contract builder
+says stored rides that meet a weapon's Freeze in a wind-up WILL move once the sides are joined; which, is
+UNKNOWN. That is the join's, not this head's.
+
+**The failing test first** (`tests/sim/boss/roles-committed.test.ts`, 15 tests, three a role). MEASURED
+red on 04b2966a before the cure, 5:54 PM MT: 15 of 15 failed ("f.role.committed is not a function").
+MEASURED green on the cure, 5:54 PM MT: 15 of 15.
+1. By its phases through two whole loops: yes in a wind-up, a tell and a strike; no in every other phase
+   seen; nothing (undefined) before its loop begins. 2, in the same test: asked twice it answers the same,
+   and the fight, the body, the hazards and the count of events are the same after it.
+3. It is the role's own rule of a Freeze: on one tick of seven (the test's own count) a Freeze of one
+   tick is laid; where the role said it is not committed the tick after is held (that phase's clock
+   stands a tick), where it said it is, nothing is held. Both kinds must have been met.
+4. In a beat of the land's signature: yes in the beat's tell and strike, no in its recovery.
+PROVEN, each change put into `role.ts`, the file run, the source put back (compared byte for byte):
+`windup` out of the committed phases, 1 red (the Bombardier's test 1: the fault itself); the beat's tell
+out, 5 red; `start` answered, 5 red; the door answering by a sentence of its own, without the wind-up and
+the beat, 7 red.
+
+**MEASURED on this tree, alone, 5:55 to 5:57 PM MT**: `tsc --noEmit` exit 0; `npm run build` exit 0 (5:56 to 5:57 PM MT; I wrote this entry's draft beside it, so its seconds are no figure); 117 files (the fast tests
+of the five roles, of the beats and of `role.ts`, every file of `tests/sim/boss` that names a Freeze
+but the slow ones named below, `tests/sim/contract/boss-committed.test.ts`, and the new file): 2,649
+passed, 0 failed, 8 skipped and 5 todo (the tree's own, rows of `tests/tools/skips.list.ts`: `node
+tools/skips.mjs --check` exit 0; none is new). `node tools/plan-values.mjs --check` exit 0.
+
+**PICKS: 1.** `src/sim/boss/role.ts`, in `stamped` (BALANCE-build.md l.96 names "a move, rest or
+recovery" and "a committed hostile tell or strike", and no entry): while the role's phase is `start`
+(the whole entry: the frame does not call the role's move, so the role neither holds a Freeze nor marks
+it unheld), and where its bag is not laid, the role answers nothing (undefined). What the door says
+through the entry is the frame's, whose the entry is; said to the boss builder at 5:53 PM MT. By
+reading, not measured: a hard Freeze laid in the entry's last ticks is not held once the first tell
+begins (the role's `unheld` takes it), the same picture as the wind-up's.
+
+**NOT RUN, named.** The whole `npm test` (rule T51). The slow files of `tests/sim/boss`
+(`warlord-marks-free`, `warlord-guards-turns`, `warlord-guards-way-out`, `runner-gate-prop`,
+`runner-gap-hunt`); every test outside `tests/sim/boss` but the contract's one; every stored ride; the
+real loop (the contract builder's stage `tests/sim/integration/freeze-windup-ride.test.ts` is his, over
+the joined head).
+
+**ONE SHEET: what a player sees.** By this head alone, nothing. Once the frame's door and the weapons'
+asking stand over it: a Freeze thrown at a boss of these five while it winds up, tells or strikes slows
+the body (the hard-body slow) and does not show it frozen; the attack comes on its time, as the plan
+says ("do not slide known tells"). In its walk, its rest, its recovery and its opening a Freeze holds it
+as before, and the opening is longer by the hold.
+
+**FOR THE LANDING**: this head changes `warlord.ts` (one line of `move` and its import) beside my
+c0dbd217 of the round (the entry marks, other lines); the record's top will knot with the entries of
+`agent/boss-2-rows`: both stay, this one above.
+
+
 ## J2: A CUE'S NUMBERS BY THE DATA'S NAME; THE STALE TODO OF O1988 OUT (the keeper's rows O2536, O2537, O2538, O2579, O1988; written Dec 10, 2026, 8:03 AM MT)
 
 Two commits over 1852d4a26707c8207472e60441534db38d750d82 (listed by the lead's br170 of 7:54 AM MT), no

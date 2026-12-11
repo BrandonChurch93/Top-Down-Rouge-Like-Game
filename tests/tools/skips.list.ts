@@ -367,6 +367,22 @@
 // O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
 // as its tool writes it, leads the round after and takes the mark and the row out.
 //
+// ADDED (Dec 10, 2026, the bosses' builder, on agent/boss_builder-keg-open over main caf5e0f3, by the lead's
+// ruling bb47 of 4:40 PM MT): 1 place new, an `it.fails` of tests/sim/boss/keg-open.test.ts, EXPECTED FAIL O2855
+// (the lord): the Powder Keg's hit on an open lord takes the opening's bonus, over the listed cap
+// (BALANCE-build.md l.124, "No crit, opening, Shock or Smite"). The same fault on a boss, a giant and a part
+// that shares the bar is cured in that head (src/sim/boss/index.ts); the lord's line is the lords' builder's
+// (src/sim/boss/lords/frame.ts, damageLord), who takes the mark and the row out in the sha of the cure.
+//
+// ADDED (Dec 10, 2026, the contract builder, on agent/contract-committed over 469b0d2d, by the rule above, TO ADD
+// A SKIP): 2 places new, two `it.fails` of tests/sim/integration/fuse-ride.test.ts, both a fault of the Siege
+// Sapper's hand on the real loop, mailed to the lead and to the enemies' builder; their row of work/OWED.md is
+// the keeper's to write, so `lifts` is UNKNOWN until it has a number. FAIL_APART: a push moves a Sapper in its
+// fuse off its ring, and at the blast the wave is hit about the body's place while the beat and the ring that
+// hurts the knight lie where the fuse was lit (src/sim/enemies/sapper.ts l.203 to l.207). FAIL_FIRST: a Sapper
+// the knight felled on a step a blast's hit did not fell it waits a link's delay (the same file, `died`,
+// l.259). Whoever cures one takes its mark and its row out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -391,6 +407,7 @@ export const KEPT = [
   { file: 'tests/sim/boss/giant-last-resort.test.ts', how: 'it.todo', name: 'pinned with a lane shorter than one tick of the lunge, it still attacks the knight who stands still', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'describe.skipIf', name: 'MEASURE: the places of knight and giant that leave a refused giant no room to back off, land 1', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_NO_ROOM=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'it.skipIf', name: '${w.what} of ${w.level} fight ${w.fight} (${w.shape})', owner: 'boss_builder', lifts: 'none: under the measure above; a fight whose giant has no plain attack that is a lunge is not measured' },
+  { file: 'tests/sim/boss/keg-open.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2855 (the lord, lords/frame.ts, the lords builder): the open lord takes the plain hit of the Keg, min(most health x share, cap), where the hit of a weapon of the same amount takes open_bonus_lord', owner: 'lords_builder', lifts: 'the cure of src/sim/boss/lords/frame.ts, damageLord: no opening bonus on a hit whose weapon is the Keg (the lead\'s ruling bb47; named to the lords\' builder Dec 10, 2026, 4:47 PM MT)' },
   { file: 'tests/sim/boss/land-rule-stored.test.ts', how: 'describe.skipIf', name: 'MEASURE: a made ride of every level whose giant carries its land\\\'s rule at the door, and what the door was asked and answered', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by LAND_RULE_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/land-rule-stored.test.ts', how: 'it.skipIf', name: '${s.name}, which starts in a level with such a giant, played anew: nothing of the watch is broken, and where the giant\'s fight stood the door was asked in it', owner: 'boss_builder', lifts: 'none: a stored ride of another data set than the tree\\\'s is skipped by name until the capture builder records it anew (tests/sim/boss/word-watch.ts, ofThisDataSet)' },
   { file: 'tests/sim/boss/lands-moments.test.ts', how: 'it.todo', name: 'the eye-spots on "Lost in the Dust key 3" (LA7-gloaming-glade.md l.141): the key\\\'s tick stands in the signature\\\'s file and the plan names no time of a key of that stand', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
@@ -440,8 +457,15 @@ export const KEPT = [
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005: the rider reaches the fight and meets more than one opening', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005: never more helpers stand at once than the cap of card G1', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005, rule 7: the giant cries, and every cry that strikes with room under the cap brings helpers in', owner: 'contract_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/integration/freeze-hold-ride.test.ts', how: 'it.fails', name: '${EXPECTED}, \\`separate\\`): (a) "the enemy-to-enemy separation moves no frozen body": on the four rides a frozen body in no part of a card, and on the stage every body it froze, with no push waiting on it, stands after the move where it stood', owner: 'contract_builder', lifts: 'the keeper\'s row of the lead\'s ruling ct65 of Dec 10, 2026, not yet numbered: the enemies\' cure in src/sim/enemies/index.ts' },
+  { file: 'tests/sim/integration/freeze-hold-ride.test.ts', how: 'it.fails', name: '${EXPECTED}, the strike of a card): (b) "a frozen body lands no strike": on the four rides and on the stage no hit on the knight names a body that stands frozen on that step with an attack that is no touch', owner: 'contract_builder', lifts: 'the keeper\'s row of the lead\'s ruling ct65 of Dec 10, 2026, not yet numbered: the enemies\' cure in src/sim/enemies/index.ts' },
+  { file: 'tests/sim/integration/freeze-hold-ride.test.ts', how: 'it.fails', name: '${EVENT}: "the body of an event is what its class says, a regular for LR80": on the stage a body of an event it froze, with no push waiting on it, stands after the move where it stood', owner: 'contract_builder', lifts: 'the keeper\'s row of the lead\'s ruling ct69 of Dec 10, 2026, not yet numbered: the enemies\' cure of holdGap in src/sim/enemies/index.ts' },
+  { file: 'tests/sim/integration/fuse-ride.test.ts', how: 'it.fails', name: 'it.fails(FAIL_APART, () => {', owner: 'contract_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/integration/fuse-ride.test.ts', how: 'it.fails', name: 'it.fails(FAIL_FIRST, () => {', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/gates.test.ts', how: 'it.todo', name: 'when the gate\'s rev has landed: a walled level that hands no gate on is a fault here (the owed list is closed)', owner: 'rider_field_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/integration/keg-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2883 (the keeper\'s row by his mail of Dec 10, 2026, 5:07 PM MT; the lead\'s ruling ct76 of 5:07 PM MT; the cure the rider and field builder\'s): l.124, "Rot can amplify up to the same listed HP cap": a body of the four classes that shows Rot, its fight not open, its share of health under the cap of its class and its health above the plain hit, takes of a hit of the Keg more than the plain one', owner: 'contract_builder', lifts: 'O2883' },
   { file: 'tests/sim/integration/run-wall.test.ts', how: 'it.runIf', name: 'in the ride\\\'s own fight a push meets the ring\\\'s wall: bodies stood near it and pushed from the ring\\\'s middle stop on it', owner: 'contract_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/integration/shield-shove-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2718 (the lead\\\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; the row by the keeper\\\'s mail of 10:10 AM MT; the cure is the enemies\\\' builder\\\'s, in src/sim/enemies/index.ts, `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', owner: 'contract_builder', lifts: 'O2718' },
   { file: 'tests/sim/integration/stored-rides.test.ts', how: 'it.skipIf', name: 'the shortest stored ride of this tree\\\'s data set, played anew, meets every checkpoint of its file with the same hash, and its end, and ends with the tray\\\'s key and the told side exactly where its file gives them', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/suite.ts', how: 'it.runIf', name: 'under the other order of module construction it gives the same hash, stepped by turns with another run on the same modules', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/suite.ts', how: 'describe.runIf', name: 'a save at a checkpoint, written as text, read back and resumed by resumeSim, ends equal', owner: 'contract_builder', lifts: 'UNKNOWN' },

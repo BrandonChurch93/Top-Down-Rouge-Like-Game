@@ -10,7 +10,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, clippedAt, enemyById, firstHit, hitGuarded, hitKindTold, hitOrigin, isHoled, moveRound, noteDeparture, placeFree, seenSpent, shapeBox, shapeHoled, solidCircle, solidGap, solidNormal, solidsOf, touchesHoled, wholeOf } from '../contract/index';
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardMark, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
+import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardMark, HazardShape, LaidShape, LandRuleStart, PickupKind, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
 import { PIECE_OF, beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
@@ -3206,6 +3206,59 @@ function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec): Vec | null 
 }
 
 /**
+ * The phases of the frame's own loops that count as attacking: a Freeze holds nothing in them (`frozen`) and
+ * the body is committed in them (`committedOf`). One list for both, so that the two cannot part.
+ * A signature's beat is a tell of its own (breaker.ts, BreakerSeams.after): its timing does not change.
+ * A crouch of a Pounce Chain stands inside its attack, in the next lane's tell: its timing does not change.
+ * The slam of a Wall Breaker is the last of its strike.
+ */
+function attacks(phase: BossPhase): boolean {
+  return phase === 'tell' || phase === 'strike' || phase === 'sign' || phase === 'crouch' || phase === 'slam';
+}
+
+/** The role's own word of LR67's "committed", as the frame asks it (role.ts, Role.committed: the roles' builder's to lay). */
+type RoleSays = { committed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean | undefined };
+
+/**
+ * BossModule.committed, the frame's side (the contract's word, modules.ts; LR67, BALANCE-build.md l.96; the
+ * lead's rulings ct77 (3) and bb48 of Dec 10, 2026: "A WINDUP IS COMMITTED"): is this body of a fight under
+ * way committed to a hostile tell or strike on this tick? It reads; it writes nothing and says nothing.
+ *   - No fight under way, a fight that is not this frame's (a lord's), a body that is not the fight's, gone
+ *     or dead: undefined.
+ *   - The entry of every fight (the frame's own walk in): true. The lead's ruling bb49 (3) of Dec 10, 2026,
+ *     6:35 PM MT (br181): "The entry of a boss is committed (by LR67 at game-plan/BALANCE-build.md l.96)".
+ *     It is none of a move, a rest or a recovery; the frame holds nothing in it (`frozen`) and it lays no
+ *     hazard, so the hazards alone read it free and the body was shown frozen while it walked in.
+ *   - A role's fight: what the role says, and nothing where it says nothing (the hazards are then read by the
+ *     contract's reader, as before the word). A part of a role's fight is the role's to answer for too.
+ *   - A giant's and the Breaker's: true in the phases that count as attacking (`attacks`: the frame holds
+ *     nothing in them); the beat of a land's signature lays no hazard, so the hazards alone could not say it.
+ *     PICK (the word names "false while the fight says the body walks, rests or recovers"; l.96 lets a hard
+ *     Freeze fall "only in a move, rest or recovery without a committed hostile tell or strike"): in a walk,
+ *     a rest, a recovery or an opening the answer is true while a hazard of the body's own still stands in
+ *     its tell or live (a strike that outlasts its phase), as the lead's ruling of Dec 2, 2026 read it and as
+ *     the weapons read it until this word; false where none stands. So nothing that was read committed
+ *     before the word is read free by it. To undo: `false` in the last line.
+ */
+function committedOf(state: State, ctx: Ctx, enemyId: number): boolean | undefined {
+  const fight = state.boss;
+  if (!fight || fight.stage !== 'fight') return undefined;
+  const kind = fight.own['kind'];
+  if (kind !== 'giant' && kind !== 'breaker' && kind !== 'role') return undefined;
+  const enemy = enemyById(state, enemyId);
+  if (!enemy || enemy.gone || enemy.hp <= 0) return undefined;
+  const first = enemy.id === fight.enemyId;
+  if (!first && !isPart(fight, enemy)) return undefined;
+  const own = bossOwn(fight);
+  if (own.phase === 'entry') return first ? true : undefined;
+  const role: (Role & RoleSays) | null = roleFor(state, ctx, fight);
+  if (role) return role.committed?.(state, ctx, fight, enemy);
+  if (!first) return undefined;
+  if (attacks(own.phase)) return true;
+  return state.hazards.some((h) => h.ownerId === enemy.id && h.owner === enemy.owner && (h.phase === 'tell' || h.phase === 'live'));
+}
+
+/**
  * A Freeze on a giant or a boss (lead ruling LR67, game-plan/LEAD-RULINGS.md l.93; BALANCE-build.md l.96): it
  * holds the body "only while it walks, rests or recovers": the body stands and the clock of that rest, recovery
  * or opening stops, so the opening is longer by the hold. "During a tell or a strike ... the attack's timing
@@ -3217,10 +3270,7 @@ function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec): Vec | null 
 function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
-  // A signature's beat is a tell of its own (breaker.ts, BreakerSeams.after): its timing does not change.
-  // A crouch of a Pounce Chain stands inside its attack, in the next lane's tell: its timing does not change.
-  // The slam of a Wall Breaker is the last of its strike.
-  if (own.phase === 'tell' || own.phase === 'strike' || own.phase === 'sign' || own.phase === 'crouch' || own.phase === 'slam') {
+  if (attacks(own.phase)) {
     own.unheld = Math.max(own.unheld, boss.stunUntil);
     return false;
   }
@@ -3924,6 +3974,20 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
 const SHARED_WORD = 'shared';
 /** The word of such a part that stands open, alone of the two bodies: `true` while it does (the role's to write). */
 const OPEN_WORD = 'open';
+/**
+ * The weapon of the Powder Keg's hit, as the field sends it (field/index.ts, usePickup: the pickup's own kind
+ * of the contract). Such a hit takes no opening's bonus (BALANCE-build.md l.124, the Powder Keg: "Send one
+ * pickup hit of `min(current_max_HP x share, HP cap)` ... No crit, opening, Shock or Smite"; the lead's
+ * ruling bb47 of Dec 10, 2026, 4:40 PM MT, on the contract builder's finding on the real loop: an open boss
+ * took the bonus over the listed cap). So the Keg's hit on an open body is the plain capped hit the field
+ * sent, and whatever is on the body it stays at or under the cap from this module's side.
+ */
+const KEG: PickupKind = 'keg';
+
+/** The opening's bonus a hit takes on an open body: none for the Powder Keg's (KEG). */
+function openingOf(hit: EnemyHit, openBonus: number): number {
+  return hit.weapon === KEG ? 0 : openBonus;
+}
 
 function sharesBar(part: Enemy): boolean {
   return part.ai[SHARED_WORD] === true;
@@ -4659,7 +4723,7 @@ const unsaid: BossModule = {
       const kit = kitFor(state, ctx);
       const own = bossOwn(fight);
       const openBonus = role ? role.kitOf(ctx.data, state.meta.level.land).openBonus : own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus;
-      const dealt = Math.min(body.hp, hit.amount * (1 + (enemy.ai[OPEN_WORD] === true ? openBonus : 0)));
+      const dealt = Math.min(body.hp, hit.amount * (1 + (enemy.ai[OPEN_WORD] === true ? openingOf(hit, openBonus) : 0)));
       body.hp -= dealt;
       shareBar(state, fight, body);
       emitHit(ctx, enemy, hit, dealt);
@@ -4693,7 +4757,8 @@ const unsaid: BossModule = {
     // An open boss takes the opening bonus (BALANCE.md l.1029; ENEMIES-bosses.md l.142).
     const role = roleFor(state, ctx, fight);
     const openBonus = role ? role.kitOf(ctx.data, state.meta.level.land).openBonus : own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus;
-    const bonus = fight.open && !onShield(state, own, enemy, hit) ? openBonus : 0;
+    // The Powder Keg's hit takes none (KEG): on the giant open from behind (onShield) as on every open body.
+    const bonus = fight.open && !onShield(state, own, enemy, hit) ? openingOf(hit, openBonus) : 0;
     // A giant made of the Heavy halves a direct hit on its guard (guards); the event says so, as the regular's.
     const guarded = guards(state, kit, own, enemy, hit);
     const dealt = Math.min(enemy.hp, hit.amount * (1 + bonus) * (guarded ? kit.giant.guard.mult : 1));
@@ -4727,6 +4792,11 @@ const unsaid: BossModule = {
     shareBar(state, fight, enemy);
     die(state, ctx, fight, enemy, hit, late ? dealt : 0);
     return { dealt, killed: true };
+  },
+
+  /** LR67's "committed", the frame's side (committedOf): a reading alone. */
+  committed(state, ctx, enemyId) {
+    return committedOf(state, ctx, enemyId);
   },
 
   /**

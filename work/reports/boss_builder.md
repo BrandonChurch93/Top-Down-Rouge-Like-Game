@@ -56,6 +56,235 @@ land-rule-stored: the ride made on the data's first level with a carrier giant.
 - The Reave's seed lies 124 on from the bed's first: a far seed, since nearer ones hold no such lock. Undo:
   one line, `REAVE_SEEDS_ON`.
 
+## J 129: THE FRAME SAYS "COMMITTED" THROUGH ITS ENTRY, TELLS AND STRIKES (THE LEAD'S ct77 (3), bb48 AND bb49 (3); THE CONTRACT'S WORD `BossModule.committed`). NO MOVER ALONE; A MOVER AT THE JOIN
+
+WRITTEN 6:50 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-committed, this
+report's commit over the entry's GREEN over the entry's RED over 49ced9d2 (GREEN) over 2665d356 (RED) over
+the contract builder's 04b2966a (agent/contract-committed). ONE line of my own over his head, as his words
+and the lead's say. Never rebased, never forced. NO MOVER BY THIS SIDE ALONE: on this head nobody asks the
+door (`rg committedNow src`: its own line in state.ts and no caller), and 23 of 23 stored rides were equal
+at every checkpoint and at the end on 49ced9d2 (/tmp/q18/cmt-replay.json); the replay was NOT run again
+after the entry's one word. A MOVER AT THE JOIN, where the weapons ask: said below, measured.
+By the lead's bb49 (2) this line does not carry my 721e64ec (the keg test's row number): the lords' builder
+turns that mark plain at his join, and I lay nothing over those lines.
+
+### THE RULING AND THE WORD
+
+LR67 (game-plan/BALANCE-build.md l.96): "A giant, boss or lord may hard-freeze only in a move, rest or
+recovery without a committed hostile tell or strike." The lead, 5:43 PM and 5:52 PM MT: A WINDUP IS
+COMMITTED. The word (the contract builder's, src/sim/contract/modules.ts): `committed?(state, ctx, enemyId):
+boolean | undefined`; its one reader `committedNow` (state.ts) gives the fight's yes or no, and reads the
+hazards where the fight says nothing.
+
+### WHAT A PLAYER SEES (once the weapons ask the word, at the join)
+
+A Freeze that falls on a boss or a giant while it walks in, or on the Breaker while it beats out its land's
+signature, slows it and does not hold it: it is not shown frozen while it walks in or goes on to strike. Before, the hazards alone were read, the beat lays none, so
+the Breaker was shown frozen and struck on its step all the same, and a boss was shown frozen while it walked
+in. Nothing else of a giant or the Breaker changes.
+
+### WHAT THE FRAME ANSWERS (src/sim/boss/index.ts, `committedOf`; the door `committed` on the module)
+
+| The body, in a fight under way | The answer |
+|---|---|
+| A giant's or the Breaker's, in a tell, a strike, a signature's beat (`sign`), a crouch of a Pounce Chain, a slam of a Wall Breaker | true |
+| The same, in a walk, a rest, a recovery, an opening, a wall stun | true while a hazard of its own stands in its tell or live; false where none stands (THE PICK below) |
+| Any fight's body in the frame's `entry` (a giant's, the Breaker's, a role's) | true (the lead's bb49 (3), br181: "The entry of a boss is committed") |
+| A role's fight after the entry (its body and its parts) | what the role says (`Role.committed`, the roles' builder's word), nothing where it says nothing |
+| A lord's fight; no fight; the warning; a body not the fight's, gone, dead or unknown | undefined |
+
+`attacks(phase)` is one list for `frozen` (what the frame does not hold) and for the door, so the two cannot
+part. The door reads: no state, no event, no stream, no hashed key.
+
+THE PICK (rule 24; mine, it stands as a working pick): in a phase the frame holds, a hazard of the body's
+own that still stands reads committed. WHY: l.96 lets a hard Freeze fall "only in a move, rest or recovery
+WITHOUT a committed hostile tell or strike"; the lead's ruling of Dec 2 read a standing hazard as such; the
+word's form says "true ... to the end of its strike". So nothing that was read committed before the word is
+read free by it. WHERE IT DEPARTS: the form's next line, "false while the fight says the body walks, rests
+or recovers", read by the phase alone, would answer false there. TO UNDO: `false` in the last line of
+`committedOf`. THE ROLES' SIDE DIFFERS (J2's word of 5:53 PM: "false in every other phase"); the lead may
+want one form for both.
+
+### THE LIST THE LEAD ASKED FOR: EVERY WINDUP NOT HELD TODAY, AGAINST THE HAZARDS (MEASURED)
+
+Every fight of the data once a land, card and form, a still knight, 90 s a fight; a tick is counted in the
+phase it ends in (/tmp/q18/cmt-probe.log, cmt-probe2.log). "Not held" = the fight counts the phase as
+attacking and a Freeze holds nothing in it. "With a hazard" = the old reading said committed.
+
+THE FRAME'S (mine):
+
+| The fight, the phase | Ticks | With a hazard | Read before the word |
+|---|---|---|---|
+| The Breaker, `sign` (a signature's beat) | 948 | 0 | NOT committed: THE SEAM, closed by this head |
+| The Breaker, tell | 22,763 | 22,763 | committed |
+| The Breaker, strike | 16,858 | 16,858 | committed |
+| A giant, tell | 38,936 | 38,936 | committed |
+| A giant, strike | 12,874 | 12,874 | committed |
+| A giant, slam (Wall Breaker) | 9 | 9 | committed |
+| A giant, crouch (Pounce Chain) | not met by a still knight | | true by the door now |
+| The entry (held by nobody) | 960 the Breaker, 1,080 a giant | 0 | NOT committed: ruled committed by bb49 (3), closed by this head |
+
+Held phases in which a strike's hazard still stood (the PICK's ground): the Breaker's recovery 1,611 of
+12,687 ticks, rest 629 of 8,155, opening 159 of 11,366, wall stun 685 of 9,799; a giant's: none.
+
+THE ROLES' (J2's files; read by the `held(…, attacking)` form of role.ts and measured, his to cure):
+
+| The role, the phase it counts as attacking | Ticks | With a hazard |
+|---|---|---|
+| The Bombardier, `windup` | 3,732 | 33 |
+| The Bombardier, a beat's tell | 8 | 0 |
+| The Warlord, tell | 14,611 | 4,562 |
+| The Warlord, strike | 19,275 | 10,724 |
+| The Warlord, a beat's tell | 4,259 | 1,074 |
+| The Warlord, a beat's strike | 451 | 19 |
+| The Skylord, a beat's tell | 1,717 | 1,686 |
+
+The Marksman, the Skylord's tell and strike and the Bombardier's tell and strike always stood with a hazard;
+the Runner never counts as attacking.
+
+### WHICH STORED RIDES MOVE
+
+By this head alone: none (nobody asks the door here).
+AT THE JOIN, MEASURED (a probe, /tmp/q18/zz-committed-stored.test.ts, log /tmp/q18/cmt-stored.log, rows
+/tmp/q18/cmt-stored.rows): the 23 stored rides played anew on 49ced9d2; every Freeze attempt of a weapon on
+a fight's own body told with the fight's phase, before and after the step, and whether a hazard of the
+body's stood. 53 attempts in 9 rides; 14 rides hold none and cannot move by this word.
+
+| The ride | Attempts | What the word changes |
+|---|---|---|
+| replays/la7-5-all-seed-0.json | 15 | MOVES, BY MY DOOR: tick 42786, a hard Freeze on the Bombardier in its entry (no hazard): now the slow. Also tick 30367, a slow on the Runner in its `rest` with a hazard standing: the roles' builder's to say (his word answers no in a rest) |
+| judged/la1-10-all-seed-20261203-ipad.json | 13 | all on the lord: the lords' builder's to say |
+| replays/la1-1-all-seed-0.json | 7 | nothing: a giant's approach, recovery and opening, the Breaker's recovery, earned and wall stun, no hazard: a hard Freeze before and after |
+| replays/la1-1-none-seed-0.json | 8 | nothing: the Breaker's tell and strike with a hazard (the slow), opening and recovery with none (the hard Freeze) |
+| judged/la1-1-none-seed-20261202-ipad.json, -phone-upright.json, -wide.json | 1, 1, 2 | nothing: the Breaker's tell with a hazard, recovery with none |
+| judged/la1-5-none-seed-20261203-ipad.json | 1 | nothing: the Bombardier's strike with a hazard |
+| judged/la1-5-none-seed-20261206-phone-upright.json | 5 | nothing by the phases read: the Skylord's tell with a hazard, perch, rest and toMiddle with none (the roles' builder's word) |
+
+No stored ride lays a Freeze in a signature's beat of the Breaker, in a crouch, or in the entry of a giant
+or the Breaker. NOT MEASURED: a Freeze on a part of a fight that is not its body; the rides replayed on
+the joined head (the contract builder's to run).
+
+### SEAMS NAMED, NOT CURED HERE
+
+1. THE REAL MODULE IS THE LORDS' (src/sim/boss/lords/index.ts, `lords`): the lords' builder laid the door on
+   it (205b80a2, 6:45 PM MT): a lord's fight is his, every other ask is handed to `boss.committed`.
+2. A crouch of a Pounce Chain was not met by a still knight: the door says true there by the phase; whether
+   a hazard stood there before is NOT MEASURED.
+
+### RAN, AND NOT RAN
+
+RAN: tests/sim/boss/committed.test.ts, RED 13 of 13 on 2665d356 ("boss.committed is not a function"), GREEN
+13 of 13 on 49ced9d2; for the entry RED 11 of 13 ("entry : expected false to be true", every kind of fight)
+and GREEN 13 of 13, with tests/sim/contract/boss-committed.test.ts 9 of 9: a test for each kind of fight (the giant of the Swarmer, the Pack Flanker, the
+Charger, the Heavy; the Breaker; the Marksman, the Runner, the Bombardier, the Skylord, the Warlord), every
+fight of the data, the knight still and the knight riding round, every tick; the seam (the beat lays no
+hazard and the door says yes); the undefined answers; that it writes nothing. 92 files near it (every file
+of tests/sim/boss, tests/sim/contract and tests/sim/weapons that names a Freeze, a stun or the word, and the
+Breaker's, the giants', the keg's and the rest's) on 49ced9d2: 92 passed, 3,957 tests, 1 expected fail (the
+keg's on the lord). tsc 0 on the head. `node tools/skips.mjs --check` PASS. `node tools/plan-values.mjs
+--check` pass. The 23 stored rides on 49ced9d2.
+NOT RAN: the 92 files and the stored rides again after the entry's one word (a door nobody asks on this
+head); the whole test list; the whole build; the page; the contract builder's stage
+(tests/sim/integration/freeze-windup-ride.test.ts, not on this head).
+
+### FILES
+
+src/sim/boss/index.ts (`attacks`, `committedOf`, the door `committed`; `frozen` asks `attacks`);
+tests/sim/boss/committed.test.ts (new); this report. No test of another hand is changed.
+
+## J 128: THE POWDER KEG ON AN OPEN BOSS TAKES NO OPENING'S BONUS (THE LEAD'S bb47; THE KEEPER'S ROW O2855)
+
+WRITTEN 5:20 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-keg-open, this
+report's commit over e2b1794d7c (GREEN) over df06478b2f (RED) over main caf5e0f3. ONE head over main, as the
+lead's words say. Never rebased, never forced. NO MOVER: 23 of 23 stored rides equal at every checkpoint and
+at the end (record /tmp/q18/keg-replay.json). J 121 to J 127 stand on other heads of mine
+(agent/boss_builder-la4-marks f0b76724, agent/boss_builder-form-b f9e5be82) and are not in this file here.
+
+### WHY THIS PIECE
+
+The contract builder found on the real loop (LA1.7, seed 20261202) that an open boss takes the opening's bonus
+on the Powder Keg's hit: 409.6125 where the cap of a boss is 300. The plan, game-plan/BALANCE-build.md l.124:
+"Send one pickup hit of `min(current_max_HP x share, HP cap)` ... Rot can amplify up to the same listed HP
+cap; phase gates still apply. No crit, opening, Shock or Smite." The lead's bb47 (4:40 PM): a fault against
+the plan, mine as the owner of src/sim/boss; a failing test first, then the cure; the giant open from behind
+to be measured and cured the same if it is so.
+
+### WHAT A PLAYER SEES
+
+A Keg touched while a boss or a giant stands open takes off its bar the listed amount and no more: at most
+the cap of its class. Before, the same Keg took half as much again in an opening. A weapon's hit in an
+opening is as it was.
+
+### MEASURED (before the cure; tests/sim/boss/keg-open.test.ts, RED df06478b2f, 6 of 6 red)
+
+| The open body | The Keg took | The plain hit | The cap |
+|---|---|---|---|
+| Every middle boss and giant that comes open (first: Giant S, LA1.1) | 198 | 132 | 220 |
+| A boss at the cap, with Rot on it | 450 | 300 | 300 |
+| The giant open from BEHIND (Giant Heavy, the Bulwark Slam's recovery) | 252.7074 | 168.4716 | 220 |
+| The open part that shares the bar (the Hammer Warden, LA6) | 450 | 300 | 300 |
+| The open lord of land 1 (lords/frame.ts, not my file) | 732.8952 | 488.5968 | 500 |
+
+So the giant open from behind IS the same form, and is cured the same. The part that shares the bar and the
+lord were not in the finding; the first is mine and cured, the second is the lords' builder's.
+
+### THE CURE (GREEN e2b1794d7c)
+
+src/sim/boss/index.ts, `damage`: a hit whose weapon is the Keg's word (`KEG`, a const of the contract's type
+PickupKind; the field sends it, field/index.ts, usePickup) takes no opening's bonus, in the two places the
+bonus is laid: the fight's own body (the giant's back too, beside `onShield`) and the open part that shares
+the bar. One small function, `openingOf`. No word of the contract moves. The boss's module imports nothing
+of the field's.
+
+### THE FILES
+
+- src/sim/boss/index.ts (the cure).
+- tests/sim/boss/keg-open.test.ts (new): 5 pass, 1 expected fail. Each test has its teeth: a weapon's hit of
+  the same amount on a twin takes the bonus.
+- tests/tools/skips.list.ts: 1 row and its ADDED note (154 rows): the lord's clause, EXPECTED FAIL O2855
+  (the lord), owner lords_builder.
+- No test of another hand is changed.
+
+### THE LORD
+
+src/sim/boss/lords/frame.ts, damageLord, held the same form. Named to the lords' builder and the lead at 4:47
+PM. His word of 5:00 PM: the lead gave him the cure (ld178a); it stands on agent/la5-heading ded58768 (cure
+28de32b6); I lay no line in his file. When his head lands, my lord's clause passes: the `it.fails` mark and
+its row then go out (whoever joins the two takes them out, or I do on the lead's word).
+
+### ROT
+
+The boss's module lays no Rot on any hit, and the Keg's hit takes none today (the weapons lay Rot on their
+own hits alone). So "at or under the cap" holds from the boss's side, and the tests hold it with a mark of
+Rot on the body. "Rot can amplify up to the cap" is not built anywhere; it would be the field's or the
+weapons', and is not asked here.
+
+### WHAT RAN
+
+- tests/sim/boss/keg-open.test.ts: RED 6 of 6; with the cure 5 pass and the lord's red; with the mark 5 pass,
+  1 expected fail.
+- 47 files that read an opening's bonus or the Keg (tests/sim/boss, tests/sim/boss/lords, tests/sim/field,
+  tests/lands/la5, tests/lands/la7, tests/data/tactical-items-in-play): 46 pass, 1,243 tests; the 1 red was
+  the lord's clause before its mark.
+- tests/tools (41 files) and tests/engine-math.test.ts: pass.
+- `npx tsc --noEmit`: 0. `node tools/skips.mjs --check`: PASS, 154 rows. `node tools/plan-values.mjs --check`:
+  pass.
+- The stored rides: `node tools/replay.mjs replays/*.json judged/*.json`: 23 of 23 equal. None moves.
+- The contract builder's judge (tests/sim/integration/keg-ride.test.ts of 8e26b9d3, ridden as a probe on this
+  head and moved out): his EXPECTED FAIL O2855 now PASSES ("Expect test to fail"): he turns it. ONE clause
+  of his goes red on this head that is green on main: "Drops stay until taken", "the step 17580: the touch
+  told 1 of the Keg; 1 lay loose before it and 1 after". The ride of his stage moves with the cure (the boss
+  lives longer). READ, not measured: a body the touch killed left a Keg in the same call. His file; named to
+  him and the lead.
+
+### WHAT DID NOT RUN
+
+The whole `npm test`, the whole build and the page check.
+
+### TO UNDO
+
+`openingOf` gives `openBonus` for every hit: one line.
+
 ## J 120: LAND 3, THE KEEPER'S ROW O2624: THE LIP OF THE BELLSIDE SINKHOLE IS SOUGHT ALONG THE BELL-ARM HALF OF THE RIM, NOT AT ONE PLACE
 
 WRITTEN 6:16 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
