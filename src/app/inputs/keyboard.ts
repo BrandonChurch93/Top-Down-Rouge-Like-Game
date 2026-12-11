@@ -126,6 +126,22 @@ function rowCaps(action: string, held: Keys | undefined): string[] {
 /** True where a key, by its `code`, is one of a row's. */
 const plays = (action: string, code: string, bindings: Bindings | undefined): boolean => rowCaps(action, bindings?.keyboard).some((cap) => capCode(cap) === code);
 
+/**
+ * The Move rows as the ways of the focus over the stops of the World Map (game-plan/GAME-PLAN-settings.md
+ * l.292, "Arrows/`WASD` move stops"; floor reader 7's fault 41 of Dec 11, 2026): each row with the step its
+ * own arrow gives (`keyIntent`: Up and Left a step back, Down and Right a step on, Left and Right `across`).
+ * PICK (l.292 writes the four letters; the lender's word of Dec 10, 2026, 2:03 AM MT, "a remapped binding IS
+ * read"): the keys are the Move rows' as the app holds them, so a player who moved Move to other keys moves
+ * the stops with those. They are asked last on a page, after the turn, Open Settings and the tabs, so a key
+ * the player gave one of those rows too still plays that row; the table of the grounds below is as it was
+ * (the map and the view of a land hold no tab and no plinth). To undo: `MOVE_STOPS` and its lines in
+ * `keyIntent` out, the word `stops` and its line out of ./intents, and
+ * tests/app/map-stops-move-keys.test.ts with them.
+ */
+const MOVE_STOPS: readonly { action: string; step: 1 | -1; across: boolean }[] = [
+  { action: 'move_up', step: -1, across: false }, { action: 'move_down', step: 1, across: false },
+  { action: 'move_left', step: -1, across: true }, { action: 'move_right', step: 1, across: true },
+];
 /** Where the keys are read: live play steers; a hand, a chest and a menu take intents; a slot of Remap keys that listens takes the key itself. */
 export type KeyGround = 'ride' | 'hand' | 'page' | 'listen';
 type Played = Exclude<KeyGround, 'listen'>;
@@ -257,6 +273,11 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
   }
   if (plays(ROW.previousTab, code, bindings)) return { kind: 'tab', step: -1 };
   if (plays(ROW.nextTab, code, bindings)) return { kind: 'tab', step: 1 };
+  if (ground === 'page') {
+    // l.292: "Arrows/`WASD` move stops" on the World Map; which screen holds stops is the taker's (./intents).
+    const stop = MOVE_STOPS.find((way) => plays(way.action, code, bindings));
+    if (stop !== undefined) return stop.across ? { kind: 'focus', step: stop.step, across: true, stops: true } : { kind: 'focus', step: stop.step, stops: true };
+  }
   return null;
 }
 
