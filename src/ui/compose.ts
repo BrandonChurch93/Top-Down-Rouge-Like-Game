@@ -509,9 +509,14 @@ const HALF_TURN = 180;
  * eye's stills of the iPad's first road: the chest's plate at the left border pointed INTO the window and the
  * one on the bottom border lay unturned in its upright box; src/ui/edge-marker.ts `place` gives the plate its
  * side's turn, and no part was ever turned here).
- * PICK (research/round7/compose/SCHEMA.md gives `rotate` to any element; R118's pick below turned an icon that
- * stands alone and nothing else): the one part the fault names. `tooltip.pointer` and `path.dash` carry a turn
- * in the committed files too and stay as they were, a row of their own. To undo: empty the list.
+ * SINCE O1280 (the lead's ruling of Dec 5, 2026, 4:22 AM MT) every piece that carries a `rotate` is turned, the
+ * tooltip's pointer and the dashes of a land's way with the rest: the turn is told once for every element where
+ * its items are laid (`tellTurn`, below; tests/ui/turned-pieces.test.ts and turned-groups.test.ts hold it), not by this list.
+ * WHAT THIS LIST STILL SAYS (O2854: the words that stood here said the pointer and the dash "stay as they were",
+ * which the file no longer does): the parts whose BOX is turned back where the turn lays them on their side (a
+ * quarter, three quarters), so that the picture keeps its shape and fills the element's box once turned.
+ * PICK (research/round7/compose/SCHEMA.md gives `rotate` to any element): the one part the fault names. To undo:
+ * empty the list.
  */
 export const TURNING_PARTS: readonly string[] = ['marker.chest'];
 const SWEEP = /^linear-gradient\(\s*(?:(-?[\d.]+)deg\s*,)?(.*)\)$/;
@@ -1667,9 +1672,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           fill = { ...FACE.dark, alpha: 0 };
         }
       }
-      // A turning part (TURNING_PARTS) is told its turn, as an icon is, and the painter draws it turned about its
-      // box's middle; where the turn lays it on its side (a quarter, three quarters) the box it is given is the
-      // element's own turned back, so the picture keeps its shape and fills the element's box once turned.
+      // A turning part (TURNING_PARTS) that its turn lays on its side (a quarter, three quarters) is given the
+      // element's own box turned back, so the picture keeps its shape and fills the element's box once turned.
+      // The turn itself is told below, as every piece's is (`tellTurn`), and the painter draws about the box's middle.
       const turnBy = part !== undefined && TURNING_PARTS.includes(part) && el.rotate !== undefined && el.rotate % (HALF_TURN + HALF_TURN) !== 0 ? el.rotate : null;
       const onSide = turnBy !== null && turnBy % HALF_TURN !== 0 && (turnBy + turnBy) % HALF_TURN === 0;
       const laidIn: Rect = onSide ? { x: rect.x + (rect.width - rect.height) / 2, y: rect.y + (rect.height - rect.width) / 2, width: rect.height, height: rect.width } : rect;
