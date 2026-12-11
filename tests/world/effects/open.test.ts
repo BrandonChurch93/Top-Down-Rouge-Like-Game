@@ -6,7 +6,7 @@ import { settingNumber, settingNumbers } from '../../../src/data/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import {
   BELL, BELL_PART, BELL_PART_SETTING, BULWARK, BULWARK_PART, BULWARK_PART_SETTING, CENSER, CENSER_PART, CENSER_PART_SETTING, CURSE, CURSE_PART, CURSE_PART_SETTING,
-  CENSER_FRAME, FIREBALL, FIREBALL_PART, FIREBALL_PART_SETTING, HORN, HORN_PART, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust,
+  CENSER_FRAME, FIREBALL, FIREBALL_ENDS_AT, FIREBALL_PAINT_REACH, FIREBALL_PART, FIREBALL_PART_SETTING, HORN, HORN_PART, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust,
 } from '../../../src/world/effects/open';
 import { censerTurnTicks, hornAnglesOfTheData, installEffects } from '../../../src/world/effects/index';
 import fireballPart from '../../../assets-src/fx-fireball/part.json';
@@ -102,7 +102,8 @@ describe("the Fireball's blast and ball", () => {
   it('is on the middle of the circle, sized by the radius over the setting, whole at fullBy and never larger', () => {
     const whole = of(blast({ t: FIREBALL.fullBy }), '/blast')[0]!;
     expect([whole.x, whole.y]).toEqual([5, 6]);
-    expect(whole.sx).toBeCloseTo((R_FIRE * 2.5 * r) / R_FIRE, 12);
+    // whole, the picture is laid so much smaller than it was cut that its farthest seen paint ends at the picked share of the circle (the lead's fx92)
+    expect(whole.sx).toBeCloseTo(((R_FIRE * 2.5 * r) / R_FIRE) * (FIREBALL_ENDS_AT / FIREBALL_PAINT_REACH), 12);
     let before = 0;
     for (let i = 0; i <= 20; i++) {
       const b = of(blast({ t: i / 20 }), '/blast')[0];

@@ -19,7 +19,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { HATCHET_BURST, HATCHET_BURST_ENDS_AT, HATCHET_BURST_FRAMES, HATCHET_BURST_PAINT_REACH, HATCHET_BURST_RING_REACH, HATCHET_BURST_SETTING, HATCHET_FRAME, HATCHET_LOOK, HATCHET_PART, HATCHET_PART_SETTING, HATCHET_TONGUE, hatchetBurst } from '../../../src/world/effects/hatchets';
 import { fireballBlastPainter, weaponLines } from '../../../src/world/effects/index';
-import { FIREBALL_PART, FIREBALL_PART_SETTING } from '../../../src/world/effects/open';
+import { FIREBALL_ENDS_AT, FIREBALL_PAINT_REACH, FIREBALL_PART, FIREBALL_PART_SETTING, FIREBALL_RING_REACH } from '../../../src/world/effects/open';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
 
@@ -230,6 +230,20 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
     }
     // the same share of its circle on any radius
     expect(Math.max(...lives(R))).toBeCloseTo(Math.max(...lives(fireR)), 9);
+    // THE PICK (open.ts, FIREBALL_ENDS_AT): the frames' paint ends a little inside the circle, since the screen draws it a few px wider
+    expect(FIREBALL_ENDS_AT).toBeLessThanOrEqual(1);
+    expect(FIREBALL_ENDS_AT).toBeGreaterThanOrEqual(1 - TENTH);
+    expect(Math.max(...lives(fireR))).toBeCloseTo(FIREBALL_ENDS_AT, 2);
+    // HOW: both pictures laid whole and smaller, nothing cut: the flame, whole, by the share over its own reach; the ring on its last tick by the share over its own, and on no tick larger
+    const flameF = FRAMES.get(FLAME)!, ringF = FRAMES.get(RING)!;
+    const flames = Array.from({ length: LIFE_STEPS + 1 }, (_, k) => fireball(k / LIFE_STEPS, fireR).find((p) => p.frame === FLAME)?.sx ?? 0);
+    expect(Math.max(...flames)).toBeCloseTo(flameF.wL * (FIREBALL_ENDS_AT / FIREBALL_PAINT_REACH), 9);
+    const rings = Array.from({ length: LIFE_STEPS + 1 }, (_, k) => fireball(k / LIFE_STEPS, fireR).find((p) => p.frame === RING)?.sx ?? 0);
+    expect(rings[LIFE_STEPS]!).toBeCloseTo(ringF.wL * (FIREBALL_ENDS_AT / FIREBALL_RING_REACH), 9);
+    expect(Math.max(...rings)).toBe(rings[LIFE_STEPS]!);
+    // one fact, one place: the burst is sized by the same two numbers
+    expect(HATCHET_BURST_PAINT_REACH).toBe(FIREBALL_PAINT_REACH);
+    expect(HATCHET_BURST_RING_REACH).toBe(FIREBALL_RING_REACH);
     // THE PICTURES' OWN FACTS, which the Fireball's blast and Wildfire Volley's burst are both sized by: each frame laid whole, by hand, on the circle it was cut for
     const whole = (frame: string): number => { const f = FRAMES.get(frame)!; return reach([{ frame, x: 0, y: 0, sx: f.wL, sy: f.hL, rot: 0, tint: 0xffffff, alpha: 1, ax: f.ax, ay: f.ay, add: false }]) / fireR; };
     expect(whole(FLAME)).toBeCloseTo(HATCHET_BURST_PAINT_REACH, 2);
