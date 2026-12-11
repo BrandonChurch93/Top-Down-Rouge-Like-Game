@@ -108,7 +108,7 @@ def settings(look):
     s = look['shadow']
     return (f"THE SETTINGS USED (src/core/look/index.ts, LA1; every one a PICK): ambient {look['ambient']}, grade {look['grade']}, the key throws a shadow on the screen to x {look['keyTo']['x']}, y {look['keyTo']['y']} "
             f"(x right, y down); a live weapon's light: colour {look['weapon']['colour']}, reach {look['weapon']['reachL']} L, gain {look['weapon']['gain']}; a gem's: colour {look['gem']['colour']}, reach {look['gem']['reachL']} L, "
-            f"gain {look['gem']['gain']}; of the light above white {look['glow']} is laid back on the floor as glow; a body's coded shadow, in its own radius: half length {s['longR']}, half width {s['wideR']}, its middle {s['offR']} from the foot, "
+            f"gain {look['gem']['gain']}; all lights together add at most {look['most']} at a place; of the light above white {look['glow']} is laid back on the floor as glow, never above the plan's weapon_ground_alpha_max; a body's coded shadow, in its own radius: half length {s['longR']}, half width {s['wideR']}, its middle {s['offR']} from the foot, "
             f"{s['ofContact']} of the plan's contact shadow's strength; one cell of the light's table is {look['cellL']} L.")
 
 
@@ -136,8 +136,15 @@ def main():
         p.y += 8
         p.row([(label, fit(ims[m]), ms(win['cost'], m)) for m, label in MODES])
         cw, ch = COL, 520
-        p.row([(f'The same, about the knight, one px of the game for one px of the page', about(ims[m], w // 2, h // 2, cw, ch), []) for m, _ in MODES])
-        p.row([(f'The same, twice the size', about(ims[m], w // 2, h // 2, cw, ch, 2), []) for m, _ in MODES])
+        # where the light lies on the page: the middle of the box of the cells that glow (the still tool's own
+        # facts), which is where the knight and his weapons are; the window's middle where nothing glows
+        cx, cy = w // 2, h // 2
+        v, gb = win['stills']['light']['view'], lit.get('glowBox')
+        if gb:
+            cx = round((lit['x0'] + (gb['c0'] + (gb['cols'] - 1) / 2) * lit['cellL'] - v['x']) * v['pxPerL'] + w / 2)
+            cy = round((lit['y0'] + (gb['r0'] + (gb['rows'] - 1) / 2) * lit['cellL'] - v['y']) * v['pxPerL'] + h / 2)
+        p.row([(f'The same, about the middle of the light, one px of the game for one px of the page', about(ims[m], cx, cy, cw, ch), []) for m, _ in MODES])
+        p.row([(f'The same, twice the size', about(ims[m], cx, cy, cw, ch, 2), []) for m, _ in MODES])
         p.row([(label, fit(im), []) for label, im in ref])
         record['windows'][name] = {'size': [w, h], 'held': win['held'], 'r2': win['r2'], 'cost': {m: {k: v for k, v in c.items() if k not in ('ms', 'beginMs')} for m, c in win['cost'].items()},
                                    'todayAgainSame': win['todayAgainSame'], 'light': lit, 'sha256': {m: win['stills'][m]['sha256'] for m, _ in MODES}}
@@ -154,8 +161,9 @@ def main():
                f"Whether the shadows lean left or right is NOT settled: the reader says a little left, the eye on single blocks a little right, and SC1's bodies throw their pools down and a little right. PICK: down and a little right, as SC1.")
         p.text(f"TEMPERATURE: the lit stone is {L['stone_lit']['mean_srgb']} (red over blue {L['stone_lit']['red_over_blue']}), the shaded stone {L['stone_shaded']['mean_srgb']} (red over blue {L['stone_shaded']['red_over_blue']}): "
                f"a near white key, a little warm, and shades warmer still; no cool fill is read. Lit over shaded in linear light: {L['lit_over_shaded_linear']}. Fill and rim: UNKNOWN, not read.")
-        g = [f"{s['file'][:40]}: {s['ground']['mean_srgb']}" for s in land['stills']]
-        p.text(f"THE GROUND: LA1's own ground (grass and earth) is {L['ground']['mean_srgb']} in the mean; the game's, in the stills read: {'; '.join(g)}. The floor is painted from LA1 and already holds its day: so the ambient light of this land is WHITE and its grade is white (PICKS).")
+        said = ('the game as it is', 'with the light (the ambient white)', "with the light at ACE2's ambient")
+        g = [f"{said[i] if len(land['stills']) == len(said) else s['file'][:40]}: {s['ground']['mean_srgb']}" for i, s in enumerate(land['stills'])]
+        p.text(f"THE GROUND: LA1's own ground (grass and earth) is {L['ground']['mean_srgb']} in the mean; the game's, in the wide window's stills of this sheet: {'; '.join(g)}. The floor is painted from LA1 and already holds its day: so the ambient light of this land is WHITE and its grade is white (PICKS).")
         p.y += 8
     if '--blend' in opt:
         bl = json.load(open(opt['--blend']))
@@ -177,7 +185,7 @@ def main():
                f"It costs the day: the ground stands a tenth and more under LA1's, and yellower. The wide window, the same state:")
         p.y += 6
         p.row([('THE GAME AS IT IS', fit(a), ms(win['cost'], 'today')), (f"THE LIGHT WITH ACE2'S AMBIENT {of['look']['ambient']}", fit(b2), ms(win['cost'], 'light')), (ref[1][0], fit(ref[1][1]), [])])
-        p.row([('about the knight, one px for one px', about(a, a.width // 2, a.height // 2, COL, 520), []), ('about the knight, one px for one px', about(b2, a.width // 2, a.height // 2, COL, 520), []),
+        p.row([('about the window\'s middle, one px for one px', about(a, a.width // 2, a.height // 2, COL, 520), []), ('about the window\'s middle, one px for one px', about(b2, a.width // 2, a.height // 2, COL, 520), []),
                ('LA1, one px for one px', about(ref[1][1], 1100, 700, COL, 520), [])])
     p.text('NOT BUILT IN THIS FORM: the light of what lives only in the scene\'s memory (a burst, a spark, a trace); a colour of light for each weapon; the lights of the land\'s props; cast shadows of walls and props (their own shadows are in their pictures); '
            'the thinning by graphics_quality and by flashing; R2 itself (the scene builder\'s). LIMITS: one colour a figure; a tint can only darken, so a figure is never lit above its own picture; the outline pair is in the bodies\' pictures: '

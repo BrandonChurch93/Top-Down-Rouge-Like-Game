@@ -43,7 +43,15 @@ export interface LandLook {
   readonly weapon: LightOf;
   /** The light of a gem lying on the field. */
   readonly gem: LightOf;
-  /** The share of the light above white that is laid back over the floor as a glow (the floor alone; no figure). */
+  /**
+   * The most all the lights together add at one place, above the ambient light (its largest channel; the hue is
+   * kept): three weapons live at once do not add up to a glare.
+   */
+  readonly most: number;
+  /**
+   * The share of the light above white that is laid back over the floor as a glow (the floor alone; no figure).
+   * Whatever this says, the glow never passes the plan's `weapon_ground_alpha_max` (src/world/light/table.ts).
+   */
   readonly glow: number;
   /**
    * The coded cast shadow of a standing body, in shares of the body's own radius: its half length along the
@@ -73,7 +81,8 @@ export interface LandLook {
  *    its shaded stone warmer still (1.21): a near white key and warm shades, no cool fill.
  *  - weapon: PICK, a warm light (FX7-1's steel and embers; ACE2: "fire lights the ground and the enemies near it").
  *  - gem: PICK (the same file: "gems give small cool lights").
- *  - glow, cellL: PICKS, mine; no file names them.
+ *  - most, glow, cellL: PICKS, mine; no file names them. The glow's ceiling is the plan's (game-plan/
+ *    BALANCE-weapons.md l.1211, `weapon_ground_alpha_max`), read by its name where the glow is made.
  *  - shadow: PICK, by eye from SC1: a soft dark pool as wide as the body and under half as deep, at the feet,
  *    near half as dark as the ground at its middle. Its strength is a share of the plan's contact shadow's own.
  */
@@ -83,6 +92,7 @@ const LA1: LandLook = {
   keyTo: { x: 0.352, y: 0.936 },
   weapon: { colour: [1, 0.78, 0.5], reachL: 3, gain: 0.3 },
   gem: { colour: [0.6, 0.85, 1], reachL: 0.9, gain: 0.1 },
+  most: 0.3,
   glow: 0.5,
   shadow: { longR: 1.8, wideR: 1.1, offR: 0.7, ofContact: 1.5 },
   cellL: 0.5,

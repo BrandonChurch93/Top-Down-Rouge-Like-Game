@@ -56,7 +56,7 @@ def main():
                'held_as_bytes': round(float((np.abs(as_bytes - rb).max(axis=1) <= 1).mean()), 4),
                'held_as_linear': round(float((np.abs(as_linear - rb).max(axis=1) <= 1).mean()), 4)}
         out['corners'].append(row)
-        print(f"{name}: {row['pixels']} px; lit over today, median r g b {row['median_lit_over_today']} (the table: {[round(v / 255, 4) for v in t]}); held within 1 of 255 as bytes multiplied: {row['held_as_bytes']}, as linear light multiplied: {row['held_as_linear']}")
+        print(f"{name}: {row['pixels']} px; lit over today, median r g b {row['median_lit_over_today']} (the table: {[round(float(v) / 255, 4) for v in t]}); held within 1 of 255 as bytes multiplied: {row['held_as_bytes']}, as linear light multiplied: {row['held_as_linear']}")
     if js:
         with open(js, 'w') as f:
             json.dump(out, f, indent=1); f.write('\n')

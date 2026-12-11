@@ -228,21 +228,34 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
       }
     }
     const base: Rgb = mapOn ? look.ambient : [1, 1, 1];
+    // the plan's most opacity of a weapon's ground effect (game-plan/BALANCE-weapons.md l.1211), by its name:
+    // the glow is light a weapon lays on the ground, and a ground danger mark under it must read
+    const cap = Math.floor(settingNumber('weapon_ground_alpha_max') * 255);
     for (let i = 0; i < n; i++) {
+      // all the lights of this place together: no more than the look's most, the hue kept
+      const top = Math.max(sum[i * 3]!, sum[i * 3 + 1]!, sum[i * 3 + 2]!);
+      const less = top > look.most ? look.most / top : 1;
+      let m0 = 0, m1 = 0, m2 = 0;
       for (let k = 0; k < 3; k++) {
-        const value = (base[k]! + sum[i * 3 + k]!) * look.grade[k]!;
+        const value = (base[k]! + sum[i * 3 + k]! * less) * look.grade[k]!;
         const byte = Math.round(Math.min(value, 1) * 255);
         bytes[i * 4 + k] = byte;
         if (byte !== 255) plain = false;
-        const more = Math.round(Math.min(Math.max(value - 1, 0) * look.glow, 1) * 255);
-        glow[i * 4 + k] = more;
-        if (more > 0) {
-          const c = i % cols, r = (i - c) / cols;
-          if (c < gc0) gc0 = c;
-          if (c > gc1) gc1 = c;
-          if (r < gr0) gr0 = r;
-          if (r > gr1) gr1 = r;
-        }
+        const more = Math.max(value - 1, 0) * look.glow * 255;
+        if (k === 0) m0 = more; else if (k === 1) m1 = more; else m2 = more;
+      }
+      const high = Math.max(m0, m1, m2);
+      const under = high > cap ? cap / high : 1;
+      glow[i * 4] = Math.floor(m0 * under + 0.5); glow[i * 4 + 1] = Math.floor(m1 * under + 0.5); glow[i * 4 + 2] = Math.floor(m2 * under + 0.5);
+      if (glow[i * 4]! > cap) glow[i * 4] = cap;
+      if (glow[i * 4 + 1]! > cap) glow[i * 4 + 1] = cap;
+      if (glow[i * 4 + 2]! > cap) glow[i * 4 + 2] = cap;
+      if (glow[i * 4]! + glow[i * 4 + 1]! + glow[i * 4 + 2]! > 0) {
+        const c = i % cols, r = (i - c) / cols;
+        if (c < gc0) gc0 = c;
+        if (c > gc1) gc1 = c;
+        if (r < gr0) gr0 = r;
+        if (r > gr1) gr1 = r;
       }
       bytes[i * 4 + 3] = 255;
       glow[i * 4 + 3] = 255;
