@@ -42,9 +42,38 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
-## MARKS 235, 2:45 AM MT, Dec 11: wall-cut.ts JUDGED SO FAR: THE NEW FAMILY TEST FAILS 58 MORE WRONG CHANGES; 59 PAINT THE SAME GROUND IN OTHER PARTS. THE SCENE'S R128 ANSWERED. THE RECORD ALONE IN THIS COMMIT.
+## MARKS 236, 3:15 AM MT, Dec 11: wall-cut.ts IS JUDGED (O2699): 68 MORE WRONG CHANGES FAIL A TEST NOW; 198 PASS STILL AND ARE NAMED BY KIND. TESTS ALONE; NO src.
 
-Clock reads: 1:49:42 AM, 2:02:02 AM, 2:23:52 AM (the 266 asked: ended), 2:25:28 AM, 2:41:49 AM, 2:42:49 AM, 2:44 AM MT.
+Clock reads: 2:54:50 AM, 3:03:12 AM, 3:05:21 AM (the sweep stopped, the shadows laid true), 3:05:35 AM (the chain begun), 3:14:17 AM (ended), 3:15:20 AM MT.
+
+WHAT IS IN THIS COMMIT (tests alone)
+- `tests/world/marks/cut-rule.ts` (new): the contract's rule of `paintCut` read for one place, moved word for word out of paint-cut.test.ts.
+- `tests/world/marks/wall-cut-family.test.ts` (new, 9 rows): 320 cut marks drawn by a counted hand; the rule asked on a grid and next to every cut; a ceiling of parts for the whole family.
+- `tests/world/marks/paint-cut.test.ts` (117 rows to 126): reads the rule from cut-rule.ts; nine more words that must leave the mark whole (eight unsound, one with wedges a hair short of whole).
+
+MEASURED, wall-cut.ts, 757 wrong changes
+- Before tonight: 477 failed a test, 14 ran over time, 266 passed all.
+- Now: 545 fail a test (58 the family's law, 4 its ceiling, 6 the unsound words), 14 over time, 198 pass all.
+- The 198 by kind (`out/work/marks/a38/`, `a37/`):
+  - 143 leave every part of 1,500 cards the same. Read by me line by line: edges where the two hands are equal, guards a caller never reaches, short ways round that the long way answers alike.
+  - 55 paint the same ground off the seams in other parts (asked on 1,500 other cards, no fault). Under a twentieth more or fewer parts each; the ceiling does not tell them.
+- NOT pinned, by my pick: a ring wall of no reach (said by no one); the ceilings of sides (1,024 and 64, reached only where the hair allowed is near nothing); the exact share at which a wedge counts as whole.
+
+THE CHAIN on this tree, the sweep stopped: tsc 0; THE LIST 291 files, 4,951 rows passed (4,932 before; 19 more: 9, 9 and 1 of limits.test.ts), 470 s; skips PASS; build 0, dist removed. Prints `out/work/marks/a36/chk/`.
+
+PICKS
+- PICK 190: the rule's reader stands in one file that two tests read. Reason: two copies of a rule drift. To undo: move it back into paint-cut.test.ts.
+- PICK 191: the family is drawn by a seed and not by chance; places next to a cut stand twice the unasked hair off it. Reason: the wrong changes that lived were of small ring walls, walls of no length, many wedges, and places near a cut. To undo: drop the file.
+- PICK 192: the ceiling of parts is my own test's figure, no plan's: 76,343 measured on the 320 cards, 80,160 the ceiling (a twentieth over). It tells a change that cuts every piece again. To undo: drop the ninth row.
+- PICK 193: a wedge of no width makes the whole list unsound, and the mark is painted whole. Reason: the contract says each `to` is greater than its `from`; wall-cut.ts's head says a part of no numbers cuts nothing. To undo: drop that word from the list.
+
+MAIL READ: the scene's builder, 2:54 AM: R128 built by my figures at 96a69227533b on agent/scene-dead (wedges once round, at most 32 short, the boxes with them on the first listing, named to the lead as his pick). NOT looked at by me: his head, my paint over his word, his test.
+
+OWED still under O2699: the slow passes of status.ts and sweep.ts and their judging; six hand-made changes of edge-fade.ts; the five files now riding (shapes.ts at 999 of 1,568 rows when stopped; started again after this push).
+
+## MARKS 235, 2:43 AM MT, Dec 11: wall-cut.ts JUDGED SO FAR: THE NEW FAMILY TEST FAILS 58 MORE WRONG CHANGES; 59 PAINT THE SAME GROUND IN OTHER PARTS. THE SCENE'S R128 ANSWERED. THE RECORD ALONE IN THIS COMMIT.
+
+Clock reads: 1:49:42 AM, 2:02:02 AM, 2:23:52 AM (the 266 asked: ended), 2:25:28 AM, 2:41:49 AM, 2:42:49 AM, 2:43:22 AM MT.
 
 wall-cut.ts (O2699; tests alone; the tools are not committed)
 - MEASURED: the 266 rows that passed every test, asked of the new family test (`out/work/marks/a38/hkill-family-first.jsonl`): 58 fail it now, 208 pass it still.
@@ -63,6 +92,8 @@ THE SCENE'S R128 (his mail of 2:16 AM; answered 2:23 AM)
 - My answers: no more than 32 short wedges on a mark; each `r` the farthest reach in its wedge and never past the wall's far face; on the fill and the line both; the boxes with them.
 - NOTED to him for the lead: T51 says no paint of the first listing moves; boxes on the fill move it inside a wall's body. UNKNOWN to me whether every wall's picture covers its body.
 - NOT MEASURED: time in the game's frame; two walls in one wedge; a wall's round end at a wedge's side.
+
+MY FAULT, mended in the commit after: this block was pushed at 385873c91436 with "2:45 AM" in its head and "2:44 AM" in its list, both reckoned and not read; the read was 2:43:22 AM.
 
 MY FAULT: I removed the scratch that made `wedge-cost.tsv` after its run. Its figures stand in the file; to make them again the scratch must be written again.
 
