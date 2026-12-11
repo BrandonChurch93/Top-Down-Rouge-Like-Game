@@ -476,6 +476,17 @@
 // ("ends: m.ends ?? 0", "ridge: c.ridge ?? null"). One is NAMED AND NOT HELD: "whole: c.whole ?? ..." with
 // "||" parts only for a card that says `whole: false` over a mark that hurts (the undo the note at `whole`
 // offers); no card names `whole`, and `build` takes no card from a test.
+// THE FIFTY-FIFTH SWEEP (seed 55, the last of the second set: the fifteen changes left, all of cards.ts
+// `build`, each made alone; one caught, fourteen stood). None is held: each changes nothing as the cards
+// stand, STATED by reading and by the probe (the same 128 hashes with each as without).
+// Thirteen of " ?? " to " || " where the left side is a number that is nought either way ("lay: m.lay ?? 0",
+// "stays: c.stays ?? 0"), a yes or no whose other side is no ("open", "snaps", "glamour", "instead"), a thing
+// ("again", "chain", "summon", "spill", "death", "patch", "prop") or a name ("trim: c.trim ?? null": it parts
+// only for a trim of no letter; held at the foot as a fact).
+// One of ".some(" to ".every(", the outer of `whole` ("c.acts.some((a) => a.marks.some("): it parts only for
+// a card with an act that hurts and an act that does not, and no card is one (STATED, my probe of the 32
+// both ways). The foot holds the other half of the fifty-third's word as a fact, green either way: every
+// card with a mark that hurts is bound.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -6048,5 +6059,40 @@ describe('the fifty-third sweep: what a card says of itself (cards.ts `build`)',
     const steps = n('span_deg') / n('step_deg');
     expect(Number.isInteger(steps), 'the span over the step').toBe(true);
     expect(cardOf(makeEliteBed(eliteOf(heading)), heading).acts[0]!.marks.length, 'rays of the plain fan').toBe(steps + 1);
+  }, LIMIT_MS);
+});
+
+// THE FIFTY-FIFTH SWEEP (seed 55).
+
+describe('the fifty-fifth sweep: what a card says of itself (cards.ts `build`), two facts', () => {
+  it('every card with a mark that hurts, in any of its acts, is bound to begin whole in the window, in every card of the 32, plain and veteran (O925: "EVERY CARD WITH A MARK THAT HURTS is bound")', () => {
+    // cards.ts `build`, "c.acts.some((a) => a.marks.some(" with the outer ".every(": the two part only for a
+    // card with an act that hurts and an act that does not. No card is one as the cards stand, so this is
+    // green with the change and without: it holds the other half of the fifty-third's word.
+    const bed = makeEliteBed('Ironclad Captain');
+    let hurting = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) {
+        if (!card.acts.some((act) => act.marks.some((m) => m.cls !== null))) continue;
+        hurting += 1;
+        expect(card.whole, `${card.heading}${veteran ? ', veteran' : ''}`).toBe(true);
+      }
+    }
+    expect(hurting, 'cards with a mark that hurts').toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('a trim a card bears is a name of at least one letter, and no plain card bears one', () => {
+    // cards.ts `build`, "trim: c.trim ?? null" with "||": the two part only for a trim named with no letter.
+    const bed = makeEliteBed('Ironclad Captain');
+    let borne = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) {
+        if (card.trim === null) continue;
+        borne += 1;
+        expect(veteran, card.heading).toBe(true);
+        expect(card.trim.trim().length, card.heading).toBeGreaterThan(0);
+      }
+    }
+    expect(borne, 'cards that bear a trim').toBeGreaterThan(0);
   }, LIMIT_MS);
 });
