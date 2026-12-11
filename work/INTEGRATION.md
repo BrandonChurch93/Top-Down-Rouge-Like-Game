@@ -3647,3 +3647,13 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - SAID, NOT HELD: the Unbroken Charge's wave, the Stormward Snares' bolts, the Wildfire Volley's bursts, the Crimson Oath's full circle. THE RED CONTROL is not asked of the Maw of the Pit's ring: the plan names no facing for it (l.635); 32 of 32 kept lifts laid it another way.
 - NOT HELD: the three fusions whose aim names no facing; a form made at a chest in the middle of a ride; a stone's way after its first bounce; the arrival order; a real thumb.
 - NOT RUN: the whole list.
+
+### A stone's way after its first bounce at a let-go, on the real loop with the field emptied (row O1940; `tests/sim/integration/stone-bounce-lift-ride.test.ts`; Dec 11, 2026, 2:29 PM MT; the keeper's lot EE, rule 24)
+- THE RULING: kit/addenda/046, rule 2; GAME-PLAN-systems.md l.92; BALANCE-weapons.md l.734 (the Rune Stones, "Aim: Facing, then bounce"). Row O1940 and `forward-lift-ride.test.ts` named "a stone's way after its first bounce" not held.
+- THE TEST: the Rune Stones as the run gives them and their evolved form (made by the rule's own doors, as in `evolved-lift-ride.test.ts`). Each lift beside its twin, eight ways, two turns, a roll of the whole look back, two views. Every stone thrown at a stand after the let-go turns on the steps of its life the twin's stone turns on, and goes the twin's way after each turn; THE RED CONTROL: after a turn of one step more, every stone of the first throw goes another way after its first turn; the bed's guards.
+- THE STAGE: the real loop with the field emptied by the test's hand (the real director's `spawn` answers nothing), so every turn is a turn at an edge of the stone's box. A clause of its own asks the stage whole: no body on any step, and every turn the stone's way before turned about on an axis.
+- THE READING: a turn is read from the contract's word `WeaponShape.sinceTurn`: a step on which the word did not grow by the length the stone moved, to rounding.
+- THE HEAD: `agent/contract-stone-bounce` `ce5f134e`, one commit over main `567ee9a4`, tests alone.
+- GREEN, MEASURED over main, 2:27 to 2:28 PM MT: 5 of 5 (its tests 6.4 s) beside `forward-lift-ride.test.ts` 8 of 8; 192 rides; 2368 turns read with the way before and after; 592 turns of the lifts held beside the twin's, the widest gap 0.12 of what rounding allows; the widest a straight step lay off its word 0.59 of what rounding allows, the least a turn step about 5e14; tsc 0; skips PASS, 168 rows.
+- NOT HELD: a stone's way after a turn at a foe (it goes to the nearest foe, no way of the knight's); a stone thrown while he glides to his halt (none was met); the window's edge or a wall's nearer than the box's; the least roll; a real thumb.
+- NOT RUN: the whole list.
