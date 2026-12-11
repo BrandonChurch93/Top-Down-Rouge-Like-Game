@@ -222,6 +222,8 @@ function readOn(action: string): readonly Played[] {
   if (QUICKS.some((q) => q === action) || action === ROW.reroll || action === ROW.banish || action === ROW.hold || action === ROW.skip) return ['hand'];
   return ['page'];
 }
+/** The cap of the key the plan holds fixed that a row holds with nothing set (l.266, Pause: "`Esc` or `P`"; l.309): a swap hands it to no other row (`bound`). */
+const FIXED_CAP = codeCap('Escape');
 const shareGround = (a: string, b: string): boolean => a === b || readOn(a).some((g) => readOn(b).includes(g));
 /**
  * The keys of a device after a key is set on a slot of a row (the Remap view's deed `bind`,
@@ -238,6 +240,16 @@ const shareGround = (a: string, b: string): boolean => a === b || readOn(a).some
  * Settings, l.291): the other slot takes that key only where no row read on a screen its own row is read on
  * holds it still; else it is empty, as above. So Open Settings set on a tab's button leaves `Menu` Pause's
  * alone, and no button is handed to a row beside one that says another deed on the same screen.
+ * ESC IS HANDED TO NO OTHER ROW (floor reader 7's fault 44 of Dec 11, 2026; l.309, "Fixed safety bindings:
+ * `Esc` always cancels key-capture mode and backs out of non-locked modals"; the lead's ruling fr7za of Dec
+ * 11, 2026, 6:20 AM MT, (3): "NEVER the key of a slot: Esc"; tests/app/esc-out-of-pause-row.test.ts). Pause's
+ * first slot holds Esc with nothing set (l.266), the prompt never hears Esc, and the swap handed it all the
+ * same: a player who set that slot on Reroll's key left Reroll with a cap `Esc` that never plays it (Esc is
+ * Back on the hand), and on a Move row Esc steered the rider.
+ * PICK, UNDER THE LEAD (l.307, "rather than leaving an action unbound", against l.309): the other row's slot
+ * is then empty, as where the slot set held nothing, and its row is set again in the same view; a slot of
+ * Pause's own row keeps Esc. The two other ways are not this file's: a refusal at the prompt (the core's and
+ * the view's), or a slot of Esc that does not listen (the view's). To undo: `FIXED_CAP` and its clause out.
  */
 export function bound(keys: Keys, action: string, slot: number, key: string): Keys {
   const was = keys[action]?.[slot];
@@ -253,7 +265,7 @@ export function bound(keys: Keys, action: string, slot: number, key: string): Ke
   const stays = (other: string): boolean =>
     was !== null && Object.entries(keys).some(([row, caps]) => shareGround(row, other) && caps.some((cap, i) => cap === was && !(row === action && i === slot)));
   const after: Record<string, (string | null)[]> = {};
-  for (const [row, caps] of Object.entries(keys)) after[row] = caps.map((cap, i) => (row === action && i === slot ? key : cap === key && shareGround(row, action) ? (stays(row) ? null : was) : cap));
+  for (const [row, caps] of Object.entries(keys)) after[row] = caps.map((cap, i) => (row === action && i === slot ? key : cap === key && shareGround(row, action) ? (stays(row) || (was === FIXED_CAP && row !== action) ? null : was) : cap));
   return after;
 }
 
@@ -301,6 +313,13 @@ export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
  * was said as the Pause on every ground, so the taker (./intents) could not tell it from `P`, and took both
  * as Back on the screens of the menus. Off the ride Esc says Back; on the ride it is the row's, as it was.
  * To undo: the line of `Escape` back under the line of the row Pause, for every ground.
+ * ESC OPENS THE PAUSE ON THE RIDE WHOEVER HOLDS PAUSE'S ROW (floor reader 7's fault 44 of Dec 11, 2026;
+ * game-plan/GAME-PLAN-exact-rules.md I4, l.147: "Escape, controller B, the visible Back arrow and Android Back
+ * use the same route below", and its table: "Run HUD | Live ride | Opens Pause and saves"; l.309, a fixed
+ * safety binding; tests/app/esc-out-of-pause-row.test.ts). A player who set Pause's slot of Esc on another
+ * key had an Esc that did nothing on a ride: it said the plain Back, which the taker takes for nothing there.
+ * It now says the Back that pauses (`pauses`, ./intents: the word the phone's Back says, the lead's ruling
+ * fr7w), so the taker is not touched. To undo: `pauses` out of the line of `Escape` under the row Pause.
  * PICK (l.307, the lender's word of Dec 10, 2026, 2:03 AM MT, "a remapped binding IS read"): Enter and Tab
  * stay theirs off the ride whatever row holds them; on a hand its own rows are asked before the tabs, on a
  * page the turn and Open Settings before them, so a key the player gave a row plays it where the row is read.
@@ -356,7 +375,8 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
   if (code === 'Escape' && ground !== 'ride') return { kind: 'back' };
   const screens = ground === 'ride' ? null : own(code);
   if (plays(ROW.pause, code, bindings)) return { kind: 'pause', ...screens?.mark };
-  if (code === 'Escape') return { kind: 'back' };
+  // On the ride, with Esc out of Pause's row: the Back that opens the Pause (exact rule I4; fault 44, above).
+  if (code === 'Escape') return { kind: 'back', pauses: true };
   if (ground === 'ride') return null;
   if (ENTERS.includes(code)) return { kind: 'confirm' };
   if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
