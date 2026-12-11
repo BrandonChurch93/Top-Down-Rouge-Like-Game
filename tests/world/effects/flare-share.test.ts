@@ -19,15 +19,11 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { mutationLines, weaponLines } from '../../../src/world/effects/index';
 import { SPARKS } from '../../../src/world/effects/mutations';
 import type { FrameBook } from '../../../src/world/effects/steel';
-import * as flare from '../../../src/world/effects/flare';
+import { FLARE, flareShare, paintUnder } from '../../../src/world/effects/flare';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
-
-/** What flare.ts is to name; read so that a file that lacks them fails a clause and not the reading of this file. */
-const FLARE = (flare as unknown as { FLARE?: { share: number; raise: number } }).FLARE;
-const flareShare = (flare as unknown as { flareShare?: (sink: { flashing?: string }) => number }).flareShare;
 
 /** A frame's numbers: this file's, a frame's of no pack. */
 const FRAME = { wL: 2, hL: 1, ax: 0.5, ay: 0.5 };
@@ -72,21 +68,35 @@ const LAYS_LIGHT = [
 ] as const;
 /** The line whose paint is laid stronger where it stands alone, by the share of its two named strengths (flare-flashing.test.ts, PAINT_STRONGER_ALONE). */
 const aloneOver = (look: string): number => (look === 'mutation_storm' ? SPARKS.bodyAlone / SPARKS.body : 1);
+/**
+ * The lines whose every paint under a light is HELD AT 1 for the items of this file, so that no free raise shows in it: the Rune Stones' trace
+ * (its nearest length is whole paint already, tests/world/effects/stone-reads.test.ts, O2742) and the Storm Falcons' strike and crackle (their
+ * paint and what their light gives up come to more than 1 while they stand whole; where they go out the raise is read in
+ * tests/world/effects/falcons.test.ts). The clause of the pair holds of them; the one of a raise that shows does not ask them.
+ */
+const HELD_AT_ONE: readonly string[] = ['rune_stones', 'storm_falcons'];
 const CLOSE = 9;
 
 describe('the added light of a knight\'s blow with Flashing on: at a share of itself, the paint under it raised', () => {
   it('flare.ts names the share of the light, more than none and less than all, and the raise of the paint, 0 to 1; `flareShare` answers the sink\'s word: the share with none, with `on` and with a word it does not know, nothing under `reduced` and under `off`', () => {
-    expect(FLARE, 'flare.ts names FLARE').toBeDefined();
-    expect(FLARE!.share).toBeGreaterThan(0);
-    expect(FLARE!.share).toBeLessThan(1);
-    expect(FLARE!.raise).toBeGreaterThanOrEqual(0);
-    expect(FLARE!.raise).toBeLessThanOrEqual(1);
-    expect(flareShare, 'flare.ts names flareShare').toBeTypeOf('function');
-    expect(flareShare!({})).toBe(FLARE!.share);
-    expect(flareShare!({ flashing: 'on' })).toBe(FLARE!.share);
-    expect(flareShare!({ flashing: 'steady' })).toBe(FLARE!.share);
-    expect(flareShare!({ flashing: 'reduced' })).toBe(0);
-    expect(flareShare!({ flashing: 'off' })).toBe(0);
+    expect(FLARE.share).toBeGreaterThan(0);
+    expect(FLARE.share).toBeLessThan(1);
+    expect(FLARE.raise).toBeGreaterThanOrEqual(0);
+    expect(FLARE.raise).toBeLessThanOrEqual(1);
+    expect(flareShare({})).toBe(FLARE.share);
+    expect(flareShare({ flashing: 'on' })).toBe(FLARE.share);
+    expect(flareShare({ flashing: 'steady' })).toBe(FLARE.share);
+    expect(flareShare({ flashing: 'reduced' })).toBe(0);
+    expect(flareShare({ flashing: 'off' })).toBe(0);
+  });
+  it('`paintUnder`: the paint as it is where the light is not laid; raised by the raise of what the light gave up at its share; never over 1', () => {
+    const paint = 0.5, light = 0.25;   // this file's, a piece of no painter
+    expect(paintUnder(paint, light, 0)).toBe(paint);
+    expect(paintUnder(paint, light, FLARE.share)).toBeCloseTo(paint + FLARE.raise * (1 - FLARE.share) * light, CLOSE);
+    expect(paintUnder(1, 1, FLARE.share)).toBe(1);
+    // what the two lay together at the share is no less than the paint alone and no more than the two laid whole
+    expect(paintUnder(paint, light, FLARE.share) + light * FLARE.share).toBeGreaterThanOrEqual(paint);
+    expect(paintUnder(paint, light, FLARE.share) + light * FLARE.share).toBeLessThanOrEqual(paint + light + 10 ** -CLOSE);
   });
   it('with `on` every line lays its pictures over as under `reduced`, call for call, in everything but their strength; with no word as with `on`', () => {
     for (const l of lines()) for (const { item, now } of items(l.look)) {
@@ -100,10 +110,8 @@ describe('the added light of a knight\'s blow with Flashing on: at a share of it
       });
     }
   });
-  it('with `on` every picture laid added follows its own paint (the same frame at the same place); the paint is its strength under `reduced` and the raise of what the light gave up, held at 1; and of every line named some paint is truly raised and not held', () => {
-    // Where flare.ts names none yet (the failing run before the cure) the clause is asked with a share and a raise of
-    // this file's own, so that it fails on what the painters lay and not on a name.
-    const { share, raise } = FLARE ?? { share: 0.5, raise: 1 };
+  it('with `on` every picture laid added follows its own paint (the same frame at the same place); the paint is its strength under `reduced` and the raise of what the light gave up, held at 1; and of every line named some paint is truly raised and not held (but where every one asked here is held at 1)', () => {
+    const { share, raise } = FLARE;
     const seen = new Map<string, { pairs: number; free: number }>();
     for (const l of lines()) for (const { item, now } of items(l.look)) {
       const on = run(l.painter, item, now, 'on'), alone = run(l.painter, item, now, 'reduced');
@@ -125,7 +133,7 @@ describe('the added light of a knight\'s blow with Flashing on: at a share of it
     }
     for (const look of LAYS_LIGHT) {
       expect(seen.get(look)?.pairs ?? 0, `${look} lays a light`).toBeGreaterThan(0);
-      if (raise > 0) expect(seen.get(look)?.free ?? 0, `${look}: a paint raised and not held at 1`).toBeGreaterThan(0);
+      if (raise > 0 && !HELD_AT_ONE.includes(look)) expect(seen.get(look)?.free ?? 0, `${look}: a paint raised and not held at 1`).toBeGreaterThan(0);
     }
   });
 });

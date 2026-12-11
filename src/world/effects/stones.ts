@@ -21,7 +21,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
 import { edgeAndShadow } from '../bodies/plan';
-import { flareLaid } from './flare';
+import { flareShare, paintUnder } from './flare';
 import { BELL_PART } from './open';
 import { ringLeft } from './pyre';
 import { REDUCE_MOTION } from './rings';
@@ -224,8 +224,10 @@ function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | un
     const part = room < long ? room : long;
     const a = STONE_TRACE.fall[j]! * strength;
     // against the way: the foot toward the stone, the head behind it
-    layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, part, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.body, false);
-    if (flareLaid(sink)) layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, part, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.glow, true);
+    // the light at its share with `on`, the paint under it raised by what the light gave up (flare.ts, FLARE); not laid under `reduced` and `off`
+    const share = flareShare(sink);
+    layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, part, STONE_TRACE.thin, STONE_TRACE.tint, paintUnder(a * STONE_TRACE.body, a * STONE_TRACE.glow, share), false);
+    if (share > 0) layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, part, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.glow * share, true);
     d += long + STONE_TRACE.gapOfHit * item.size;
   }
 }
