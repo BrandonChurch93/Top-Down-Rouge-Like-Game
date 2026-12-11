@@ -208,6 +208,14 @@
 // with "&&" (no mark left in the bag bears a landed group's key, `tend` ends each just above, and no card
 // leaves a mark waiting once it is over, held at "the twenty-fourth sweep"); and the rally's refresh,
 // "bag.refreshAt < 0" with "<=" (it is -1, or a tick plus a refresh above nought: never nought).
+// A TWENTY-NINTH SWEEP (seed 29, Dec 11, 2026: forty changes; two stood) is held from "the twenty-ninth sweep"
+// down: the number the marks of one hit carry on the hazard itself, the contract's H2 ("bag.hz.find((r) =>
+// r.cast === cast && r.g === m.group)" with "||": two groups of one cast then carried one number, and the
+// rider's rule spends a whole number with one hit). The tests of the groups read the card's own count and
+// what this bed takes for landed, none the number on the hazard. One changes nothing, STATED by reading and
+// by a probe that is no test: `show`, "!bag || !card || !bag.lock || bag.st === 'idle'" with the second "||"
+// to "&&" (the card, the lock and the state are written together where a card begins and where it ends, as
+// at the seventeenth sweep; held at the foot: with no card under way the bag is idle).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -3550,5 +3558,66 @@ describe('the twenty-eighth sweep: what is another damage shape to a ring (ENEMI
       expect(rings(side, thing(-side, 'slows'))[1]!, `a solid on side ${side}, a patch that slows near the other rim`).toBeCloseTo(n('ahead2_L'), NEAR);
       expect(rings(side, thing(-side, 'over'))[1]!, `a solid on side ${side}, a mark that is over near the other rim`).toBeCloseTo(n('ahead2_L'), NEAR);
     }
+  }, LIMIT_MS);
+});
+
+describe('the twenty-ninth sweep: the number the marks of one hit carry (the contract\'s H2, ../../../../src/sim/contract/types.ts, Hazard.group: "The number is its maker\'s, taken once for the whole cast (a hazard id of the cast serves)"; play.ts `lay`: "the marks of one cast that share one hit carry one number")', () => {
+  it('on every tick of every card cast twice over, plain and veteran: two marks of the hand that share a hit carry one number if and only if they are of one cast and of one group of it', () => {
+    let together = 0;
+    let apartInCast = 0;
+    let apartByCast = 0;
+    let again = 0;
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const at = start(bed, play.heading);
+        const what = `${play.heading}${veteran ? ', veteran' : ''}`;
+        const note = (): void => {
+          const grouped = bed.hazards().filter((h) => h.own['elite'] === true && (h.own['g'] as number) > 0);
+          for (const h of grouped) expect(h.group, `${what}, tick ${bed.state.clock.tick}: a mark of a group carries a number`).toBeDefined();
+          for (let i = 0; i < grouped.length; i++) {
+            for (let j = i + 1; j < grouped.length; j++) {
+              const [a, b] = [grouped[i]!, grouped[j]!];
+              const oneCast = a.own['cast'] === b.own['cast'];
+              const one = oneCast && a.own['g'] === b.own['g'];
+              if (one) together += 1;
+              else if (oneCast) apartInCast += 1;
+              else apartByCast += 1;
+              expect(a.group === b.group, `${what}, tick ${bed.state.clock.tick}: casts ${String(a.own['cast'])} and ${String(b.own['cast'])}, groups ${String(a.own['g'])} and ${String(b.own['g'])}`).toBe(one);
+            }
+          }
+        };
+        note();
+        // The card, and the same card again as soon as it is over and its "When" lets it, while what the first
+        // left may lie yet: it is waited for as long as the first cast took, and no longer.
+        const first = bed.bag().cast;
+        const began = bed.state.clock.tick;
+        const once = loopBound(bed, `${what}, the first cast`);
+        while (bed.bag().card === at) {
+          once();
+          bed.step(1, note);
+        }
+        const took = bed.state.clock.tick - began;
+        let waited = 0;
+        const twice = loopBound(bed, `${what}, the second cast`);
+        while (bed.bag().card === at || (bed.bag().cast === first && waited < took)) {
+          twice();
+          if (bed.bag().card < 0) {
+            bed.bag().cds[at] = 0;
+            waited += 1;
+          }
+          bed.step(1, note);
+        }
+        if (bed.bag().cast !== first) again += 1;
+      }
+    }
+    expect(together, 'pairs of one group of one cast').toBeGreaterThan(0);
+    expect(apartInCast, 'pairs of two groups of one cast').toBeGreaterThan(0);
+    expect(again, 'the plays whose card began a second time').toBeGreaterThan(0);
+    expect(apartByCast, 'pairs of two casts, both in play').toBeGreaterThan(0);
   }, LIMIT_MS);
 });
