@@ -42,7 +42,7 @@ S, P = LP.S, LP.P
 D = P.D
 OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'come')
 PROOF = os.path.join(HERE, 'proof')
-STEM = "Dusk Knight - Ice of a Freeze on a stored ride of the real level, the ice coming and a death in it, tick by tick, wide and upright phone at 100 percent"
+STEM = "Dusk Knight - Ice of a Freeze on a stored ride of the real level, the ice coming and a death in it, tick by tick"
 # what the measure stands on: a change of any of these after the measure makes its test red
 SOURCES = ['src/world/bodies/ice.ts', 'src/world/bodies/regular.ts', 'src/world/bodies/clip.ts']
 MIDDLE = 0.45   # the middle of a cut that is measured: this share of its side
@@ -136,24 +136,28 @@ def main():
         lines_of.append(f"{S.WINDOWS[name].upper()} {w['width']}x{w['height']}, {w['pxPerL']:.2f} px a L: {w['ride']} (seed {w['seed']}), the Phial touched at step {w['touch']['step']} (tick {w['touch']['tick']}), the hold ends on tick {w['touch']['until']}; {w['coming']['fit']} held bodies and {w['dying']['fit']} deaths in the hold fit a strip, FOUND by the rules alone.")
     for name, why in said['notHad'].items():
         lines_of.append(f"{S.WINDOWS[name].upper()}: NOT HAD: {why}.")
-    lines = [
-        "THE ICE COMING AND A DEATH IN IT (work/manager/BUILD-53.md point 6 (d)): the real level of land 1 as the game draws it, a stored ride of the repo played step for step; the hold is the Stillwater Phial's own, the death the rules' own. Nothing is written into the rules and no item is made by the page. The thaw has its own sheets.",
-        *lines_of,
-        "EVERY CUT at 100 percent and again at 200 percent, round the place the body stood; under each its tick from the touch or from the death and the rules' word of the body on that tick. The ticks are not all one apart: read the number.",
-        "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; the painter's word, no measure): see come-faults.txt beside this sheet. THE ICE AS BUILT is a working look: not called finished before Brandon has seen the look sample.",
-        "THE SHEET'S FLOOR is land 1's painted floor as the game draws it. The two pictures about the touch differ, and the two about the death (the script stops where two are one picture). No comparison set holds an approved key of the ice coming or of a death in it: no picture here carries a number of the look.",
-        LP.STATUS,
-    ]
-    sheet = S.legend(P.under(blocks, gap=P.GAP), "ICE OF A FREEZE ON A STORED RIDE OF THE REAL LEVEL: the ice coming and a death in it, tick by tick, wide and upright phone at 100 percent", lines)
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
         if f.startswith(STEM):
             os.remove(os.path.join(PROOF, f))
-    file = f"{STEM}, {S.main_of()} - {sheet.width}x{sheet.height}.jpg"
-    size = S.write(sheet, os.path.join(PROOF, file))
-    M['sheet'] = file
+    # ONE SHEET A WINDOW: both windows at 100 and 200 percent on one sheet are over the limit of a file.
+    M['sheets'] = {}
+    for (name, _w), block, line in zip(said['cases'].items(), blocks, lines_of):
+        lines = [
+            "THE ICE COMING AND A DEATH IN IT (work/manager/BUILD-53.md point 6 (d)): the real level of land 1 as the game draws it, a stored ride of the repo played step for step; the hold is the Stillwater Phial's own, the death the rules' own. Nothing is written into the rules and no item is made by the page. The thaw has its own sheets; the other window has its own sheet beside this one.",
+            line,
+            *lines_of[len(blocks):],
+            f"EVERY CUT at 100 percent and again at {ZOOM}00 percent, round the place the body stood; under each its tick from the touch or from the death and the rules' word of the body on that tick. The ticks are not all one apart: read the number.",
+            "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; the painter's word, no measure): see come-faults.txt beside this sheet. THE ICE AS BUILT is a working look: not called finished before Brandon has seen the look sample.",
+            "THE SHEET'S FLOOR is land 1's painted floor as the game draws it. The two pictures about the touch differ, and the two about the death (the script stops where two are one picture). No comparison set holds an approved key of the ice coming or of a death in it: no picture here carries a number of the look.",
+            LP.STATUS,
+        ]
+        sheet = S.legend(block, f"ICE OF A FREEZE ON A STORED RIDE OF THE REAL LEVEL: the ice coming and a death in it, tick by tick, {S.WINDOWS[name]} at 100 and {ZOOM}00 percent", lines)
+        file = f"{STEM}, {S.WINDOWS[name]} at 100 and {ZOOM}00 percent, {S.main_of()} - {sheet.width}x{sheet.height}.jpg"
+        size = S.write(sheet, os.path.join(PROOF, file))
+        M['sheets'][name] = file
+        print(f'{file}  {size} bytes')
     json.dump(M, open(os.path.join(PROOF, 'come-measures.json'), 'w'), indent=1)
-    print(f'{file}  {size} bytes')
     for name, r in M['cases'].items():
         print(f"MEASURED {name}, coming: first tick {r['coming']['firstTick']}, {r['coming']['blueLessRed']}")
         print(f"MEASURED {name}, death: first tick {r['dying']['firstTick']}, {r['dying']['blueLessRed']}")
