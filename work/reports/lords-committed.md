@@ -438,3 +438,11 @@ Next lot: late.ts and by-name.ts.
   - MEASURED at GitHub: main stands at 567ee9a466656a93f6da0c69238ac5473a6f54e5; this head is 10 commits ahead of it and 49 behind. Main is NOT merged into this head. Next step: merge main, run the folder's rule on the merged head, then lot 7 over it.
   - NOT RUN: the whole npm test, the build, the capture folder. NOT PLAYED: no stored ride. No src moved.
   - Free disk 5250 MB.
+
+- Dec 11, 2026, 5:32 AM MT. MAIN MERGED into agent/lords-sweep-seam: 1dc1861d8877e7d99ffc1fecbcbe88732d619ac7, a merge of main 567ee9a466656a93f6da0c69238ac5473a6f54e5 over b1b480de. MEASURED at GitHub: 11 ahead of main, none behind.
+  - One file met: tests/lands/la5/elite-cards.test.ts. Main carries the elites builder's e440828c64821cefc2e908fedff23ab6ececc537 (MEASURED: main's bytes of the file are that commit's bytes, and it is the one commit of main on the file since the join). This head carried his 4f851b06, laid by his hand over that and over my O3012 clause.
+  - PICK: his later bytes are kept whole. Reason: they are his own joining of the two sides, said yes to by me and measured green; a joining by my hand would be a second one of the same lines.
+  - From main's side the merge brings two files of src (both under src/ui) and files under judged, replays, pipeline, tests and work; none of my folders but one row of tests/tools/skips.list.ts, joined by git with no meeting.
+  - MEASURED on 1dc1861d: tests/sim/boss/lords with tests/engine-math.test.ts and tests/no-clock.test.ts, 116 files, 115 passed, 1 skipped; 1965 tests passed, 19 skipped, 0 failed. tests/lands/la5/elite-cards.test.ts alone, 56 passed, 0 failed. tsc 112 lines, all under tests/world/effects. node tools/skips.mjs --check exit 0.
+  - NOT RUN: the rest of tests/lands/la5 on the merged head; the whole npm test; the build; the capture folder. NOT PLAYED: the stored rides this head has are main's own, brought by the merge; none made or moved by me.
+  - Free disk 5248 MB.
