@@ -29,7 +29,10 @@ function files(core: Core): { own: LayoutFile; laid: LayoutFile } {
   const scale = textScales().find((s) => pctOf(s) === core.store.textSizePct()) ?? textScales()[0]!;
   const own = layoutFile(screen.id, screen.moment ?? screen.id, core.layout().family, scale);
   const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, core.layout().family, scale); } catch { return null; } };
-  return { own, laid: bound(screen.id, structuredClone(own), core.state(), core.ui(), true, sibling, core.view()) };
+  // The screens are read with no lesson facts of the app: under a lesson's plate a first hand draws no strip of
+  // the build (row O2750; src/ui/binders/first-hand-lesson.ts, PICK H10). This file's subject is the pictures.
+  const { lesson: _lesson, ...ui } = core.ui() as ReturnType<Core['ui']> & { lesson?: unknown };
+  return { own, laid: bound(screen.id, structuredClone(own), core.state(), ui, true, sibling, core.view()) };
 }
 /** The items the pictures under an element name, in the file's order (a picture of no item is left out). */
 const itemsIn = (el: LayoutElement): string[] => [...each([el])].filter((k) => k.hidden !== true && k.picture !== undefined).map((k) => itemOf(k.picture!)).filter((id): id is string => id !== null);

@@ -11,6 +11,7 @@ import type { Step } from '../road';
 import { viewIn } from './g2/view';
 import { lastAwarded } from './g2/account';
 import type { Kept } from './g2/account';
+import { pointed } from './g2/pointed';
 
 export const screens = ['mount_won'] as const;
 
@@ -63,10 +64,11 @@ export function shownView(elements: LayoutElement[]): MountWonView | null {
   return mount === undefined ? null : { mount };
 }
 
-export const bind: Binder = (elements, ctx) => {
+// The pointed rules are laid from the kit, once, after the binder's own hand (./g2/pointed.ts; row O2373).
+export const bind: Binder = pointed((elements, ctx) => {
   const view = viewIn<MountWonView>(ctx) ?? shownView(elements);
   if (view !== null) show(elements, view);
-};
+});
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

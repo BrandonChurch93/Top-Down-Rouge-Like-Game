@@ -1,0 +1,212 @@
+{
+ "window": "wide",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "head": {
+  "commit": "0bf365ce918024b3d6d4e6f37c901ef213956b3c",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 4:57 PM MT",
+  "window": "wide",
+  "starter": "rune_stones",
+  "subject": "corner"
+ },
+ "starter": "rune_stones",
+ "seed": 20261202,
+ "rides": {
+  "with": "the game's painter",
+  "noword": "still.mjs --nocorner (the stone handed `arc` 0)",
+  "none": "still.mjs --muteshapes rune_stones"
+ },
+ "litFrom": 10,
+ "roomPx": 3,
+ "pxPerL": 106.64910031723167,
+ "picks": {
+  "bits": 3,
+  "bitOfHit": 1.0,
+  "gapOfHit": 0.4,
+  "fromStone": 0.85,
+  "thin": 1.0,
+  "share": 0.6666666666666666,
+  "low": 0.5
+ },
+ "asLaidPx": {
+  "reach": 116.43,
+  "traceWide": 11.26,
+  "lift": 20.26,
+  "stoneRadiusDrawn": 17.77,
+  "stepOfTheDatasSpeed": 12.442,
+  "foot": 15.11,
+  "length": 26.66
+ },
+ "turnTick": 1270,
+ "straightAgainFrom": 1272,
+ "whereItsTwoLegsMeetOnTheGroundPx": [
+  1014.71,
+  1380.31
+ ],
+ "theRulesCornerOnTheGroundPx": [
+  1006.13,
+  1398.99
+ ],
+ "theCutsMiddleOnTheGroundPx": [
+  993.95,
+  1406.99
+ ],
+ "ticksWithLightPastTheCornerWithoutTheWord": [
+  1271,
+  1272,
+  1273,
+  1274,
+  1275,
+  1276,
+  1277,
+  1278,
+  1279,
+  1280
+ ],
+ "farthestPastTheCornerWithoutTheWordPx": 95.37,
+ "lastTickTheTwoDiffer": 1280,
+ "cells": [
+  {
+   "tick": 1267,
+   "pxThatDifferWithAndWithoutTheWord": 0
+  },
+  {
+   "tick": 1268,
+   "pxThatDifferWithAndWithoutTheWord": 0
+  },
+  {
+   "tick": 1269,
+   "pxThatDifferWithAndWithoutTheWord": 0
+  },
+  {
+   "tick": 1270,
+   "pxThatDifferWithAndWithoutTheWord": 0
+  },
+  {
+   "tick": 1271,
+   "pxThatDifferWithAndWithoutTheWord": 572,
+   "sinceItsTurnByTheRulesPx": 12.44,
+   "theDrawnStoneFromTheCornerPx": 0.0,
+   "lastLitBehind_withPx": 16.63,
+   "lastLitBehind_nowordPx": 115.6,
+   "pastItsCorner_nowordPx": 94.83,
+   "lengthsThatFitByThePicks": 0,
+   "farEndOfTheLastThatFitsPx": 17.77
+  },
+  {
+   "tick": 1272,
+   "pxThatDifferWithAndWithoutTheWord": 567,
+   "sinceItsTurnByTheRulesPx": 24.88,
+   "theDrawnStoneFromTheCornerPx": 12.44,
+   "lastLitBehind_withPx": 16.18,
+   "lastLitBehind_nowordPx": 116.14,
+   "pastItsCorner_nowordPx": 95.37,
+   "lengthsThatFitByThePicks": 0,
+   "farEndOfTheLastThatFitsPx": 17.77
+  },
+  {
+   "tick": 1273,
+   "pxThatDifferWithAndWithoutTheWord": 558,
+   "sinceItsTurnByTheRulesPx": 37.33,
+   "theDrawnStoneFromTheCornerPx": 24.88,
+   "lastLitBehind_withPx": 16.95,
+   "lastLitBehind_nowordPx": 116.19,
+   "pastItsCorner_nowordPx": 88.31,
+   "lengthsThatFitByThePicks": 0,
+   "farEndOfTheLastThatFitsPx": 17.77
+  },
+  {
+   "tick": 1274,
+   "pxThatDifferWithAndWithoutTheWord": 567,
+   "sinceItsTurnByTheRulesPx": 49.77,
+   "theDrawnStoneFromTheCornerPx": 37.33,
+   "lastLitBehind_withPx": 16.96,
+   "lastLitBehind_nowordPx": 115.86,
+   "pastItsCorner_nowordPx": 75.53,
+   "lengthsThatFitByThePicks": 0,
+   "farEndOfTheLastThatFitsPx": 17.77
+  },
+  {
+   "tick": 1275,
+   "pxThatDifferWithAndWithoutTheWord": 382,
+   "sinceItsTurnByTheRulesPx": 62.21,
+   "theDrawnStoneFromTheCornerPx": 49.77,
+   "lastLitBehind_withPx": 41.71,
+   "lastLitBehind_nowordPx": 116.03,
+   "pastItsCorner_nowordPx": 63.26,
+   "lengthsThatFitByThePicks": 1,
+   "farEndOfTheLastThatFitsPx": 41.77
+  },
+  {
+   "tick": 1276,
+   "pxThatDifferWithAndWithoutTheWord": 383,
+   "sinceItsTurnByTheRulesPx": 74.65,
+   "theDrawnStoneFromTheCornerPx": 62.21,
+   "lastLitBehind_withPx": 41.42,
+   "lastLitBehind_nowordPx": 116.15,
+   "pastItsCorner_nowordPx": 50.94,
+   "lengthsThatFitByThePicks": 1,
+   "farEndOfTheLastThatFitsPx": 41.77
+  },
+  {
+   "tick": 1277,
+   "pxThatDifferWithAndWithoutTheWord": 380,
+   "sinceItsTurnByTheRulesPx": 87.1,
+   "theDrawnStoneFromTheCornerPx": 74.65,
+   "lastLitBehind_withPx": 41.56,
+   "lastLitBehind_nowordPx": 116.29,
+   "pastItsCorner_nowordPx": 38.64,
+   "lengthsThatFitByThePicks": 1,
+   "farEndOfTheLastThatFitsPx": 41.77
+  },
+  {
+   "tick": 1278,
+   "pxThatDifferWithAndWithoutTheWord": 192,
+   "sinceItsTurnByTheRulesPx": 99.54,
+   "theDrawnStoneFromTheCornerPx": 87.1,
+   "lastLitBehind_withPx": 78.88,
+   "lastLitBehind_nowordPx": 116.04,
+   "pastItsCorner_nowordPx": 25.94,
+   "lengthsThatFitByThePicks": 2,
+   "farEndOfTheLastThatFitsPx": 79.1
+  },
+  {
+   "tick": 1279,
+   "pxThatDifferWithAndWithoutTheWord": 193,
+   "sinceItsTurnByTheRulesPx": 111.98,
+   "theDrawnStoneFromTheCornerPx": 99.54,
+   "lastLitBehind_withPx": 79.07,
+   "lastLitBehind_nowordPx": 116.23,
+   "pastItsCorner_nowordPx": 13.69,
+   "lengthsThatFitByThePicks": 2,
+   "farEndOfTheLastThatFitsPx": 79.1
+  },
+  {
+   "tick": 1280,
+   "pxThatDifferWithAndWithoutTheWord": 190,
+   "sinceItsTurnByTheRulesPx": 124.42,
+   "theDrawnStoneFromTheCornerPx": 111.98,
+   "lastLitBehind_withPx": 78.87,
+   "lastLitBehind_nowordPx": 116.02,
+   "pastItsCorner_nowordPx": 1.04,
+   "lengthsThatFitByThePicks": 2,
+   "farEndOfTheLastThatFitsPx": 79.1
+  },
+  {
+   "tick": 1281,
+   "pxThatDifferWithAndWithoutTheWord": 0,
+   "sinceItsTurnByTheRulesPx": 136.87,
+   "theDrawnStoneFromTheCornerPx": 124.42,
+   "lastLitBehind_withPx": 116.27,
+   "lastLitBehind_nowordPx": 116.27,
+   "pastItsCorner_nowordPx": 0.0,
+   "lengthsThatFitByThePicks": 3,
+   "farEndOfTheLastThatFitsPx": 116.43
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Rune Stone's trace at a corner, before and after, in the game, level 1 from tick 1269, the computer, 0bf365ce - main 57b00891 - 2664x2745.jpg",
+  "bytes": 2618514
+ },
+ "faults": "FLICKER OR POP: on the tick an edge sets the stone (1270, the same in both rows, NOT cured) the whole trace lies for that one tick against the set's move, a way the stone did not fly, and is gone on the next. FLICKER OR POP: after the turn the stone flies four ticks with no trace at all, then its lengths come in whole, one at a time. ONE THING READS AS ANOTHER: with the trace gone, the only streak at the stone is the bounce's blue tick of the new way, which points where the stone goes and may be read as its tail. BLURRY WHERE IT SHOULD BE SHARP: the trace's lengths are soft, thin zigzags beside the stone's hard rim. EMPTY AREA: the dark under each cell is the sheet's own ground past the window's lower edge, not the game's. NOT SEEN: any of it at speed."
+}

@@ -21,6 +21,7 @@ import type { Kept } from '../../src/ui/binders/g2/account';
 import { ENTER, LANDS, isOpen, landControl, viewOf } from '../../src/ui/binders/world_map';
 import showcase from '../../config/showcase.json';
 import { WINDOW_NAMES, composed, makeCore } from './helpers';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const MAP = 'world_map';
@@ -75,6 +76,8 @@ function walkTo(core: Core, focus: Focus, code: string, id: string): boolean {
  * loaded walk, rounded up.
  */
 const WALK_MS = 45_000;
+/** The limit of a walk, in ms: its own measured number, and never under the least of a test that rides the real loop (row O884). */
+const WALK_LIMIT_MS = Math.max(RIDES_LOOP_MS, WALK_MS);
 
 describe('the World Map by the keys and the controller', () => {
   for (const window of WINDOWS) for (const lands of ACCOUNTS) {
@@ -153,7 +156,7 @@ describe('the World Map by the keys and the controller', () => {
         expect(walkTo(core, focus, KEYS[0], ENTER)).toBe(false);
       }
       console.log(`map-focus: ${window}, ${lands} lands cleared: ${listed.length} places, ${stops.length} controls (${twice.length} at two places), ${open.length} lands entered by each of ${KEYS.length} arrows, ${shut.length} locked picked${after.size === 0 ? '' : ` (the focus after: ${[...after].join(', ')})`}; the map: ${windowsOfMap.length === 0 ? 'whole in the window' : `${windowsOfMap.length} windows that ${windowsOfMap[0]!.axis === 'x' ? 'pan sideways' : 'scroll'} as one, moved by the focus to ${out.join(' ')}`}`);
-    }, WALK_MS);
+    }, WALK_LIMIT_MS);
   }
 
   // The bar the file draws under a map that pans (the sideways phone's "pan bar"): its thumb begins at its

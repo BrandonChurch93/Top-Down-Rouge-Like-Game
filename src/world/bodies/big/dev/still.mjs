@@ -27,6 +27,10 @@
 //                                      that many seconds), every step drawn and no picture kept, and for each step what
 //                                      the rules said and the key the body's code named for the item its painter was
 //                                      handed (dev.ts, painted), written to <out>/KEYS-fight<n>-<window>.json; read by keys-seen.py
+//                                      (each step also says where the rules place the body, x and y in L: which way it
+//                                      walks is read there with no picture made. MEASURED Dec 10, 2026: a --clip of 50 s
+//                                      held 5.7 GB in the page at its 692nd frame on this machine and was stopped; keep a
+//                                      clip to a few seconds and find its steps here first)
 //   --clip 5 --lead 1               also the frames of that many seconds at the wide window, from `lead` seconds
 //                                      before the moment's phase began, the rules telling the body (<out>/clip/)
 //   --clip-box 640x460:320:330      the clip's frames are written cut to a box of that size round the body (its feet
@@ -323,6 +327,7 @@ try {
     if (keysS !== 0) {
       // --keys: every step of the fight from its warning, drawn (no picture kept) so that the painter is handed its item, and the key the body's code named in it
       // (with the word and the speed its code was told, and whether the item said `stunned`: a Freeze or a stun holds it)
+      // and where the rules place the body in that step (x, y in L; null while the fight has no body): which way it walks, read with no picture made
       // the fight's body is picked as the stills pick it (from the first step it stands), its painter told by the rules, and the ride goes to the warning's step again
       const stands = await until(page, info.steps, (f) => f !== null && !!f.body);
       if (stands === null) { failed = true; console.error(`big still: ${name}: fight ${FIGHT} of ${REPLAY} never has a body`); await context.close(); continue; }
@@ -341,7 +346,7 @@ try {
             if (f === null) return { out, over: true };
             await window.showcase.renderGame({ alpha: 1, interface: false });
             const l = window.bigDev.painted();
-            out.push({ step: window.showcase.run().step, says: `${f.stage} ${f.phase} ${f.attack}`.trim(), key: l && l.key ? (l.over ? `${l.key} + ${l.over}` : l.key) : null, now: l ? l.now : null, hitAt: l ? l.hitAt : null, word: l ? l.word : null, speed: l ? l.speed : null, stunned: l ? l.stunned : null });
+            out.push({ step: window.showcase.run().step, says: `${f.stage} ${f.phase} ${f.attack}`.trim(), key: l && l.key ? (l.over ? `${l.key} + ${l.over}` : l.key) : null, now: l ? l.now : null, hitAt: l ? l.hitAt : null, word: l ? l.word : null, speed: l ? l.speed : null, stunned: l ? l.stunned : null, x: f.body ? f.body.x : null, y: f.body ? f.body.y : null });
           }
           return { out, over: false };
         }, [Math.min(600, most - rows.length), SAYS]);
@@ -407,7 +412,7 @@ try {
       let asked = 0;
       for (const k of AFTER) {
         const g = await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${from0 + k}`));
-        if (g === null) { failed = true; console.error(`big still: ${name}: the fight is over before the tick ${k} after the moment`); break; }
+        if (g === null || g.view === undefined) { failed = true; console.error(`big still: ${name}: the fight is over before the tick ${k} after the moment`); break; }
         const run = await page.evaluate(() => window.showcase.run());
         for (const mode of ['item', 'rules']) {
           const shot = await page.evaluate(async ([m]) => { window.bigDev.says(m); const url = await window.showcase.gamePng({ alpha: 1 }); return { url, painted: window.bigDev.painted() }; }, [mode]);
@@ -420,13 +425,16 @@ try {
       }
       const got = await page.evaluate(([says]) => ({ ...window.bigDev[says](), run: window.showcase.run() }), [SAYS]);
       if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }
-      console.log(`big still: ${name}: ${asked} of ${AFTER.length} ticks drawn from tick ${from0} of ${giant.id}; installBodies named ${loaded.named}, installBig ${loaded.big}, packs entered ${loaded.entered.join(', ')}; the painter was asked ${got.asked} times; requests to another site: ${outside.length}`);
+      console.log(`big still: ${name}: ${asked} of ${AFTER.length} ticks drawn from tick ${from0} of ${giant.id}; installBodies named ${loaded.named}, installBig ${loaded.big}, packs entered ${loaded.entered.join(', ')}; the painter was asked ${got.asked === undefined ? 'a count of times not read (no fight stands at the end)' : `${got.asked} times`}; requests to another site: ${outside.length}`);
       if (loaded.big < 1 || loaded.entered.length < 2 || outside.length) failed = true;
       await context.close();
       continue;
     }
     await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${on}`));
     const got = await page.evaluate(([says]) => ({ ...window.bigDev[says](), run: window.showcase.run() }), [SAYS]);
+    // no fight stands at the moment asked: the share is of the length the phase was to have, and the fight was
+    // over before that tick came (its body killed sooner, or the ride at its last step). Said, and nothing made.
+    if (got.view === undefined) { failed = true; console.error(`big still: ${name}: no fight stands at the moment asked: ${M_PHASE} ${M_ATTACK} at the share ${M_SHARE ?? 0.5} is the tick ${on}, ${on - from0} ticks into the ${span} the phase was to last from the tick ${from0}, and the fight was over before it; ask a smaller share`); await context.close(); continue; }
     const pxPerL = Math.max(width / got.view.w, height / got.view.h);
     if (BESIDE.length) console.log(`big still: ${name}: drawn beside the fight's body by the page, not placed by the rules: ${(await page.evaluate(([l]) => window.bigDev.beside(l), [BESIDE])).join(', ')}`);
     // the door loads of a pack only the groups the level's bodies lie in: the bodies beside are asked for by name
