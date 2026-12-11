@@ -5,7 +5,9 @@ Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone tol
 ## ELITES 97: the twelfth sweep, five tests for two changes no fast test caught (Dec 10, 2026, 10:36 PM MT, clock read)
 
 HEAD 1e95e0f137ac4c5c7d0059d11117d537b30edfff (agent/elites-sweep), one commit over 85b2b5a2, one file,
-tests/sim/enemies/elites/sweep-edges.test.ts (+91 -3: three import lines widened). A LISTED HEAD MOVED AGAIN:
+tests/sim/enemies/elites/sweep-edges.test.ts (+97 -2 by git show --stat: two import lines widened, one
+added; this line first said "+91 -3", a count written before it was read and put right in the next commit
+of this record). A LISTED HEAD MOVED AGAIN:
 85b2b5a2 was told to the lead at 10:23 PM (el67); this is its one child, tests alone, no line of src.
 
 MEASURED
