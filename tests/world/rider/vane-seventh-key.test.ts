@@ -66,7 +66,11 @@ const HELD_STEP_IN_RADII = 1 / 2;
  */
 const PROBE_STEP_IN_RADII = Number(process.env.VANE_SEVENTH_STEP);
 const GRID_STEP_IN_RADII = PROBE_STEP_IN_RADII > 0 && PROBE_STEP_IN_RADII < HELD_STEP_IN_RADII ? PROBE_STEP_IN_RADII : HELD_STEP_IN_RADII;
-/** The loops of the phase whose locks are scanned. */
+/**
+ * The loops of the phase whose locks are scanned: the first and one that follows. READ at the lords' builder's code,
+ * Dec 11, 2026, not changed: a tell is longer only in Phase I's first loop (frame.ts, tellSOf), and no card of his
+ * reads the loop or draws a lot (vane.ts, cards.ts), so by the rules as read every loop of Phase II is alike.
+ */
 const LOOPS = 2;
 /** Where the outside place lies, in shares of the room the ring leaves his body: outside, where no player rides. */
 const OUTSIDE_SHARE = 2;
