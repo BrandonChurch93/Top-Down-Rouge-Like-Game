@@ -367,10 +367,20 @@
 // O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
 // as its tool writes it, leads the round after and takes the mark and the row out.
 //
+// ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o3007 over main caf5e0f3, by the keeper's row
+// O3007 and the app builder's yes of 12:28 AM MT): 3 places new, the three `it.fails` of
+// tests/app/land-view-focus.test.ts (the Land view opens its focus on the first seal whatever level is chosen,
+// and a Confirm there changes the chosen level). Three places, eight tests each: the name is made for each
+// window and each account it stands on. The cure is the focus's (src/app/inputs/intents.ts, the app builder's
+// file, lent to floor reader 7), which takes the marks and the rows out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/app/land-view-focus.test.ts', how: 'it.fails', name: 'OWED 1 (row O3007), ${window}, ${won} won: on entry the focus stands on the seal of the chosen level', owner: 'screens_app_builder', lifts: 'row O3007 of the keeper\'s list (the Land view opens its focus on the first seal whatever level is chosen): the cure of the focus in src/app/inputs/intents.ts takes the mark and the row out' },
+  { file: 'tests/app/land-view-focus.test.ts', how: 'it.fails', name: 'OWED 2 (row O3007), ${window}, ${won} won: a Confirm on entry leaves the chosen level as it was', owner: 'screens_app_builder', lifts: 'row O3007 of the keeper\'s list (the Land view opens its focus on the first seal whatever level is chosen): the cure of the focus in src/app/inputs/intents.ts takes the mark and the row out' },
+  { file: 'tests/app/land-view-focus.test.ts', how: 'it.fails', name: 'OWED 3 (row O3007), ${window}, ${won} won: on Back from the Loadout the focus stands on the seal of the chosen level', owner: 'screens_app_builder', lifts: 'row O3007 of the keeper\'s list (the Land view opens its focus on the first seal whatever level is chosen): the cure of the focus in src/app/inputs/intents.ts takes the mark and the row out' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'asks for one picture at a time, the next only when the one before is with the encoder', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
