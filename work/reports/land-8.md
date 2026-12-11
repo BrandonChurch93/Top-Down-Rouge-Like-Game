@@ -2077,3 +2077,9 @@ more than the loop means; the test of two bodies stays) and the lead took that h
   strike beats and before the `bossWarning` and `eliteWithdrawn` of the same step; in nine none.
 - A KNOT: floor reader 5's `774230df` turns the same lines of the same file; the lead is told.
 - NOT RUN: `npm test` whole; any build; the other files of `tests/lands/la8` on that head; anything on main.
+- THE KNOT RULED (the lead, cch190, 6:20 AM MT): this seat's file stands for
+  `tests/lands/la8/judicator-ride.test.ts`. Floor reader 5, whose head is over main, lays it byte for byte
+  over his merged head and rides it alone on main's rules; green, it comes to the sixth landing through his
+  line with this head listed beside it; red, he sends the cause and nothing of it lands. The hit on the
+  step he withdraws stays with row O3067; the measure of the one ride in ten went to the elites builder.
+  O3010 is done (the keeper told at 5:51 AM MT).
