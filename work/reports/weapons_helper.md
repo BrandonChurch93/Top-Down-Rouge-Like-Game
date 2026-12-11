@@ -4,6 +4,14 @@ Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. 
 
 ## O3106 (the keeper's deal of 5:44 AM): THE FAILING TEST, e1483180b54fa4486e58fe2ff84398c5e38f6d78 ON agent/weapons_helper-o3106, ONE HEAD OVER MAIN 567ee9a4
 
+AFTER THE HAND-IN (6:15 AM, clock read). STATED, mails read, nothing run:
+- Handed to the keeper by mail at 5:50 AM (full sha, counts, "the page driven NOT RUN"). No answer of his yet.
+- The app's builder, 6:14 AM: "YES: tests/app/export-notice-list-moved.test.ts with its row may stand (e1483180,
+  row O3106). The cure is not begun; it stands in my queue behind the sixth." So the cure's owner is the app's builder.
+- K1, 5:56 AM, two things set right in his road of 5:37 AM: the fetch of blobs by ids takes
+  `git -c fetch.negotiationAlgorithm=noop fetch --no-tags --no-write-fetch-head --filter=blob:none origin --stdin`,
+  the list proved once more after it; a merge under GIT_NO_LAZY_FETCH=1 takes `--no-stat`.
+
 The row is what I found beside O2999 (the section under this one): the tip `Save code copied.` is no part of its
 button's list, a drag or a wheel moves the list and ends no moment (READ, main: src/app/game.ts l.1196, l.1933,
 l.1934, l.1951, l.1157), so EXPORT SAVE CODE's own words ride up under the plate, which
