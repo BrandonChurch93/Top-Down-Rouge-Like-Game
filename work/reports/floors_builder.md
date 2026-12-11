@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 7:57 PM MT: WHAT THE NAMED CURE OF THE GLOW UNDER A MARK WOULD TAKE (read, not built); the head's place over main
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE CURE NAMED AT 7:35 PM MT ("the glow is not laid inside a mark's footprint") IS NOT THE LIGHT'S TO BUILD ALONE. READ in `src/scenes/level/footprint.ts` (the scene's, not mine; l.85 to l.118): what is laid on the ground as a mark is the scene's own reading: the printed footprint where a hazard carries one (`printedOf`), not the shape that hurts; a missile is no mark (`isShot`); a mark shows from its own tick (`isGround`); a lane is cut behind the body that runs it. A light that read `state.hazards` by itself would guess at all four, and would cut a hole in the glow under every flying shot.
+- SO THE CURE, IF THE LEAD WANTS IT: one more word of R2, asked of the scene's builder: the scene hands the light the footprints it lays as marks in this picture, and the light lays no glow in a cell within one cell's diagonal of one. NOT ASKED, NOT BUILT: my pick stays that the glow under a mark is left (fb42, d), and the lead looks at the two leaves.
+- THE FIGURE THAT SPEAKS FOR THE CURE (MEASURED, the block of 7:35 PM MT): the thin pale line of a boss's mark stands a fifth less clear of its band with fourteen and fifteen lights (1.80 to 1.45 to 1 on the Smash told; 2.17 to 1.83 on the Stomp live). The figures that speak against: the dark rim stands more, the fill no less, and the mark's own px do not move.
+- THE HEAD'S PLACE: `ebdd08a2cae12d87239a655f19bb45621dbbc19d` stands 71 over main caf5e0f3 and 0 behind by GitHub's compare (MEASURED 7:54 PM MT), 19 over FB36's 84fe1e0b. (This clone's own count of the same says 109: it is a partial clone and its count is not to be trusted; NOT USED.)
+- src/data/MANIFEST.json does not move; no stored ride moves; no file of src or tests moves. Disk 1768 MB free at 7:57 PM MT.
+
 ## Dec 10, 2026, 7:54 PM MT: RULE 25 OF THE LIGHT, HELD LATE: the picture before a cut (Reduce motion's cross-fade)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
