@@ -1046,6 +1046,21 @@ function heldNow(): { tick: number; clockS: number; pxPerL: number; enemies: num
 let stagedAll = false;
 function standInAll(on: boolean): void { stagedAll = on; }
 /**
+ * A STAND-IN OF THE PAGE, said wherever it is used: THE SCENE IS TOLD THE HOLD (the keeper's row O1216;
+ * work/manager/BUILD-56.md l.12: "THE FRAME'S TIME HOLDS WHERE EVERY HELD BODY ON SCREEN THAWS ON ONE TICK."). The
+ * scene dates a thaw by what its own `tick` saw (src/scenes/level/bodies.ts, thawAt: the first tick the word of the
+ * ice is gone from a body SEEN held), and standInAll shows a picture alone. So the scene's `tick` is called once more
+ * for the tick the run stands at, with the COPY in which every living body is shown frozen and with no event: the next
+ * step of the ride, the stand-in lifted, is then the thaw of them all on one tick, dated by the scene itself. The
+ * run's state is not touched. Answers how many bodies the copy shows held.
+ */
+function standInSeen(): number {
+  if (!stagedAll) throw new Error('standInSeen tells the scene the hold of standInAll: call bodiesDev.standInAll(true) first');
+  const copy = pictured();
+  scene.tick(copy, []);
+  return copy.enemies.filter((e) => !e.gone && e.hp > 0).length;
+}
+/**
  * A STAND-IN OF THE PAGE, said wherever it is used: A PACK HALF FROZEN (the keeper's row O1216; work/manager/BUILD-53.md
  * point 6 (d): "a pack of a level's own size, half of it frozen"): every second living body, counted in the order of the
  * rules' ids, shown frozen in a COPY of the state, so that a held body stands beside a free one. The run's state is not
@@ -2653,7 +2668,7 @@ const HEAD_LAYER = /^[^/]+\/head-/;
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, standInHalf, packNow, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, standInSeen, standInHalf, packNow, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
