@@ -21,7 +21,10 @@
 // WHAT IS HELD HERE, under Node, with no page: on every screen one press from Main that draws tabs, each tab
 // is opened and then pressed again; the second press leaves it the open one (stands today) and sends no line of
 // the padlock (red today). A press that opens a tab sends no padlock either (stands today).
-// NOT HELD HERE: what a player hears on the built page; the Outfitter, which no press of Main opens.
+// The word the page hands the core of a control drawn as the open one (src/app/sound-signals.ts `roleAmong`,
+// `drawnOpen`) is held by its own test below.
+// NOT HELD HERE: what a player hears on the built page; a core no page stands over, which reads the carried
+// file (`roleOn`) and is told of no open one; the Outfitter, which no press of Main opens.
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -29,7 +32,7 @@ import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
-import { lineName, roleAmong } from '../../src/app/sound-signals';
+import { drawnOpen, lineName, roleAmong } from '../../src/app/sound-signals';
 import type { Moves } from '../../src/sound/count';
 import { SoundSession } from '../../src/sound/session';
 import type { Signal } from '../../src/sound/triggers';
@@ -38,7 +41,7 @@ import { MAIN_MENU, RIDE } from '../../src/ui/binders/title';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { composed, SEED, toDefeat, windowOf } from './helpers';
 
-/** The limit of the test of this file: it rides one ride to its end and presses the tabs of a few screens. */
+/** The limit of a test of this file: the long one rides one ride to its end and presses the tabs of a few screens. */
 const TEST_MS = RIDES_LOOP_MS;
 /** More gold than any price: a purse a test can buy from, not a number of the game. */
 const RICH = Number.MAX_SAFE_INTEGER;
@@ -90,6 +93,7 @@ describe('a press on the tab that stands open sounds no padlock (SOUND.md l.1495
     const pressed: string[] = [];
     const taken: string[] = [];
     const closed: string[] = [];
+    const spoke: string[] = [];
     const clunks: string[] = [];
     const opening: string[] = [];
     for (const door of doors) {
@@ -107,7 +111,9 @@ describe('a press on the tab that stands open sounds no padlock (SOUND.md l.1495
         const place = `${core.screen().id}/${core.screen().moment} ${tab}`;
         pressed.push(place);
         const took = core.act(tab);
-        if (took !== 'none') taken.push(`${place} (${[...new Set(ear.sent.slice(from).map(lineName))].join(', ')})`);
+        const lines = [...new Set(ear.sent.slice(from).map(lineName))].join(', ');
+        if (took !== 'none') taken.push(`${place} (${lines})`);
+        else if (lines !== '') spoke.push(`${place} (${lines})`);
         if (tabs(core).find((c) => c.id === tab)?.picked !== true) closed.push(place);
         if (ear.sent.slice(from).map(lineName).includes(PADLOCK)) clunks.push(place);
       }
@@ -118,5 +124,15 @@ describe('a press on the tab that stands open sounds no padlock (SOUND.md l.1495
     expect(closed, 'the open tab stays the open one under its own press').toEqual([]);
     expect(opening, 'a press that opens a tab sounds no padlock').toEqual([]);
     expect(clunks, 'a press on the open tab sounds no padlock').toEqual([]);
+    expect(spoke, 'a press on the open tab that the core took nothing of sends nothing at all (the PICK of `pressed`)').toEqual([]);
+  }, TEST_MS);
+
+  it('the word of a control among those drawn: its role alone, and told as the open one where it is drawn picked', () => {
+    const drawn = [{ id: 'open', role: TAB, picked: true }, { id: 'other', role: TAB }, { id: 'bare', picked: true }];
+    expect(drawnOpen(roleAmong(drawn, 'open'))).toBe(true);
+    expect(roleAmong(drawn, 'other')).toBe(TAB);
+    expect(drawnOpen(roleAmong(drawn, 'other'))).toBe(false);
+    expect(roleAmong(drawn, 'bare'), 'a control with no role has no word').toBeNull();
+    expect(drawnOpen(null)).toBe(false);
   }, TEST_MS);
 });

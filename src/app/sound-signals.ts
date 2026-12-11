@@ -170,17 +170,35 @@ export function roleOn(file: LayoutFile | null, control: string): string | null 
   return walk(file.elements);
 }
 
-/** A control as the composer makes it, of what is read here: the id it is pressed by, and the role its element has in the file laid (src/ui/compose.ts, Control). */
-export interface Drawn { id: string; role?: string }
+/**
+ * A control as the composer makes it, of what is read here: the id it is pressed by, the role its element has
+ * in the file laid, and whether it is drawn as the one picked of its kind (src/ui/compose.ts, Control: `picked`,
+ * the part's state `selected`).
+ */
+export interface Drawn { id: string; role?: string; picked?: boolean }
+
+/**
+ * The word `roleAmong` lays after the role of a control drawn as the open one: the tab that stands open, the
+ * thing picked of its kind. The core asks one word of a pressed control (src/app/core.ts, `roleOf`), so the
+ * word carries it; `pressed` and `ofPress` read the role without it. No role of the carried files holds a space.
+ */
+export const OPEN_ONE = ' open';
+/** True of a role told of a control drawn as the open one. */
+export const drawnOpen = (role: string | null): boolean => role !== null && role.endsWith(OPEN_ONE);
+/** The role alone, as the carried file names it. */
+const roleAlone = (role: string | null): string | null => (role !== null && drawnOpen(role) ? role.slice(0, -OPEN_ONE.length) : role);
 
 /**
  * The role of a control among those the page drew, by the id it is pressed by (a stepper's arrow by its own):
  * what the player pressed on, a binder's control and a dead one too. Null where none of that id is drawn, or
- * the composer told no role of it (none, or an empty one): a press on nothing sounds nothing.
+ * the composer told no role of it (none, or an empty one): a press on nothing sounds nothing. A control drawn
+ * as the open one has `OPEN_ONE` after its role.
  */
 export function roleAmong(controls: readonly Drawn[], control: string): string | null {
-  const role = controls.find((drawn) => drawn.id === control)?.role;
-  return role === undefined || role === '' ? null : role;
+  const drawn = controls.find((one) => one.id === control);
+  const role = drawn?.role;
+  if (role === undefined || role === '') return null;
+  return drawn?.picked === true ? `${role}${OPEN_ONE}` : role;
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
@@ -283,7 +301,8 @@ export function createAppSounds(send: (signal: Signal) => void, names: AppNames)
 
   /** The sound of a press the screens took. */
   function ofPress(press: Pressed): Signal | null {
-    const { control, on, now, view, viewNow, role } = press;
+    const { control, on, now, view, viewNow } = press;
+    const role = roleAlone(press.role);
     if (done !== null) return done;
     // The way back: by its control, or by a button of a panel that returns to the screen under it (Cancel, the X).
     if (control === names.back || (PANELS.includes(on.id) && now.id !== on.id && under.get(on.id) === now.id)) return sig('app.press', PRESS.back);
@@ -318,7 +337,11 @@ export function createAppSounds(send: (signal: Signal) => void, names: AppNames)
       if (press.taken === 'screen') said = ofPress(press);
       // PICK (game-plan/SOUND.md l.2210, U017 "Locked or disabled control pressed"): a control of the file that
       // took no press. A press on nothing sounds nothing.
-      else if (press.taken === 'none' && press.role !== null && deed === null) said = sig('app.press', PRESS.locked);
+      // PICK (the app's builder's, Dec 10, 2026, 6:46 PM MT; l.1495, U017: "The press does nothing and a lock
+      // line or the lock `tooltip` shows why"; l.2210 names no tab among its uses): a press that took nothing on
+      // a control drawn as the open one (the tab that stands open) is no press on a lock: it sends nothing at
+      // all. UNDO: drop `!drawnOpen(press.role)`.
+      else if (press.taken === 'none' && press.role !== null && deed === null && !drawnOpen(press.role)) said = sig('app.press', PRESS.locked);
       done = null;
       if (said !== null) send(said);
       stands(press.now, press.viewNow);
