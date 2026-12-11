@@ -613,8 +613,8 @@
     },
     {
       "file": "kit/button.small.iron.png",
-      "bytes": 161631,
-      "sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+      "bytes": 46614,
+      "sha256": "16ae85c254dc04d629b3ae03a947ddfa59f6f1cd6139c94c291ea0e0504c8589",
       "hold": "run"
     },
     {
@@ -1669,8 +1669,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 399776,
-      "sha256": "f6ed4c3c50d263492946b24fe5f0f147d77565494a6a5f027bf138bda578e638"
+      "bytes": 401632,
+      "sha256": "ab058cee0a8adba1d9de380d10dc98ca837c9d29517d1abd716c912e9a814553"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -2526,7 +2526,7 @@
       "sheet": 63,
       "x": 0,
       "y": 0,
-      "w": 1115,
+      "w": 256,
       "h": 192,
       "from": [
         "assets-src/ui-kit/original/redraw/button.small.iron.normal.png"
