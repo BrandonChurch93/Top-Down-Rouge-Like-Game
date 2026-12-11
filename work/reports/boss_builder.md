@@ -1,5 +1,48 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 159: A MOVER (THE HEAD, AS J 158; THIS COMMIT IS A TEST AND A RECORD ALONE). ONE TEST OF MAIN THAT HELD THE RULE BEFORE O3173 TURNED, ON ITS OWNER'S YES; AND A SLIP OF MINE: J 158's HEAD WAS NAMED BEFORE ITS RIDE
+
+WRITTEN 4:23 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: this record's commit, over
+9bece328430af4d38693dbf29ee3dcf41654e62c (J 158) on agent/boss_builder-seventh. Never rebased, never forced.
+
+### THE FAULT
+
+MEASURED on 9bece328 (448 files of tests/sim/boss and tests/sound): 442 passed, 1 failed, 5 skipped; 7,640
+tests passed, 1 failed. The red: tests/sim/boss/breaker-la6-seam-edges.test.ts l.213, "a Rise again leaves
+no lane ...; a crack that burned is spent and cools from that tick": expected 'live' to be 'spent'.
+The file is the scaffold builder's (main's 69e42daa, the lead's sb33). It held the rule the lead turned at
+2:14 PM (row O3173): the burning cracks STAY. It came in with main, so the ride of cd99542b (over dc332f41,
+before main) never met it. The game is right; the test was wrong.
+
+### MY SLIP
+
+I named 9bece328 to the lead, the landing builder and the floors builder at 3:56 PM with the type check and
+49 files measured, the whole ride still running. The ride then showed the red. Named to the lead and the
+landing builder at 4:20 PM, the minute it showed: 9bece328 is not to be taken. A head is named after its
+ride from now on.
+
+### THE CURE
+
+That ONE test turned, nothing else of the file. Its owner's yes: the scaffold builder, 4:21 PM, with his
+form, followed: the name says the new rule and row O3173; lane null, broke false, both flashes false stay;
+the mark is asked 'live'; crack.hazard, hotUntil and cooledAt are read before the Rise and asked equal after
+it; the cooling is asked to stand one cooling time after the hot time's end; the last line stays.
+
+### MEASURED
+
+- The red first: the test as main has it, red on 9bece328 (above).
+- Turned: breaker-la6-seam-edges 11 passed; with breaker-la6 and cracked-step-plates-can-do: 3 files, 54
+  tests passed.
+- A check of the test: with a spend of the hot cracks put back in `rose`, the turned test fails (expected
+  'spent' to be 'live'); the game's file laid back after.
+- tsc --noEmit: ended 0, no line. skips: PASS.
+- NOT MEASURED when this record was written: the 23 stored rides and the 448 files on this very commit.
+  The other 447 files are measured on 9bece328, whose src is this commit's own. Counts in my mail.
+
+### FILES OF ANOTHER HAND
+
+tests/sim/boss/breaker-la6-seam-edges.test.ts (the scaffold builder's): one test turned, on his yes.
+
 ## J 158: A MOVER (THE 3 RIDES OF J 157, BY J 134 ALONE; AND BY THE RULE, J 156). ROW O3173's HEAD LAID INTO THE JOIN WITH MAIN BY ONE MERGE: ONE HEAD OF MINE GOES, IN THE LOT AFTER THE SEVENTH
 
 WRITTEN 3:53 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: this record's commit, a merge on my seat
