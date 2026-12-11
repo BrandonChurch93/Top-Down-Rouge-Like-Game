@@ -28,7 +28,9 @@
 // data. The numbers of this file are its own: places of a list, a slack of a float, counts of a ride's order.
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { DamageClass, Enemy, HazardShape, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
+import { solidGap, solidsOf } from '../../../src/sim/contract/index';
 import { eliteBand, eliteClass, eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
+import { planNumber } from '../../../src/sim/enemies/index';
 import { ticksOf } from '../../../src/sim/index';
 import { RIDE_LIMIT_MS, landData, rideLevel } from './ride';
 
@@ -86,9 +88,10 @@ interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phase
  * moved him on this step (see `pressers`). `crowded`: at the step's end a body of the crowd of ANY weight
  * stood so near him that the pack may have left him no room for his stride (see `crowders`). `resuming`: a body that came back, on a step before the fresh
  * grace of its return is over (ENEMIES-elites.md l.18, "re-enters ... with ... fresh `arrival_grace_s`"; the
- * grace counts from the first tick it is on screen again).
+ * grace counts from the first tick it is on screen again). `edged`: at the step's end a solid of the floor
+ * stood within the pursuit's feelers of his body (see `edged`), so the step may be a walk along its edge.
  */
-interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; crowded: boolean; resuming: boolean }
+interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; crowded: boolean; resuming: boolean; edged: boolean }
 /** One stay of an elite on the field: from its arrival or its return to its death, its withdrawal or the ride's end. */
 interface Stay {
   id: number; name: string; from: number; returned: boolean; veteran: boolean; arrived: boolean;
@@ -146,6 +149,11 @@ function ride(level: LevelId): Seen {
   const crowders = (state: State, e: Enemy): Enemy[] => state.enemies.filter((o) => o !== e && !o.gone
     && dist(o.pos, e.pos) < (o.radius + e.radius) * sep + room + room + push + push + SLACK);
 
+  // A body in pursuit that met a solid walks along its edge, and comes no nearer to it, until the goal opens
+  // (ENEMIES-behaviours.md l.25; src/sim/enemies/index.ts, `wayRound`): it met it by a feeler, so it stands
+  // within a feeler's length of it for as long as it keeps that turn.
+  const edged = (state: State, e: Enemy): boolean => solidsOf(state).some((s) => solidGap(s.shape, e.pos.x, e.pos.y, e.radius) <= planNumber('feeler_ahead_L'));
+
   const stayOf = (state: State, e: Enemy, events: readonly SimEvent[]): Stay => {
     let stay = stays.get(e.id);
     if (!stay) {
@@ -193,7 +201,7 @@ function ride(level: LevelId): Seen {
         const away = dist(before.pos, rider);
         const to = away > 0 ? { x: (rider.x - before.pos.x) / away, y: (rider.y - before.pos.y) / away } : { x: 0, y: 0 };
         const step = { x: e.pos.x - before.pos.x, y: e.pos.y - before.pos.y };
-        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, crowded: crowders(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace) });
+        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, crowded: crowders(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace), edged: edged(state, e) });
       }
       was.set(e.id, { pos: { ...e.pos }, acting: act !== null, seen: inView(e.pos), tick });
       stay.adds = Math.max(stay.adds, state.enemies.filter((c) => !c.gone && c.parent === e.id).length);
@@ -559,13 +567,16 @@ function caller(seen: () => Seen): void {
     // Beyond the band she is the shared pursuit's (ENEMIES-behaviours.md): it may take her round a solid, a
     // step across the rider's bearing, so the clause is held over the steps together and no step is a retreat
     // (a retreat is a stride straight away; half a stride is this file's own line between the two).
+    // O3012: a round solid kept between her and a rider who rides round it has her walk its edge more than
+    // that line away from him (`Step.edged`; MEASURED on the ride of another row of field_zoom_start_choices,
+    // 68 steps at one distance from one solid): those are the pursuit's steps and no retreat.
     // She stands beyond her band only where the pack leaves her no room (`Step.crowded`; the veteran ride of
     // the rider and field's f3fb1df8 under this head has her walk out of a block of her own Draugr, the
     // Huskarls and the Jarl, and stand on four steps of it).
     expect(far.filter((s) => !s.crowded && s.moved === 0).length, 'steps beyond the band on which she stood with no body of the crowd by her').toBe(0);
     expect(far.some((s) => !s.crowded), 'steps beyond the band with no body of the crowd by her').toBe(true);
     expect(far.reduce((sum, s) => sum + s.toward, 0), 'the way she made toward the rider beyond the band').toBeGreaterThan(0);
-    expect(far.filter((s) => s.toward < -stride / 2).length, 'steps beyond the band straight away from the rider').toBe(0);
+    expect(far.filter((s) => !s.edged && s.toward < -stride / 2).length, 'steps beyond the band straight away from the rider, by no solid\'s edge').toBe(0);
     expect(near.filter((s) => s.toward >= 0).length, 'steps inside the retreat that did not back off').toBe(0);
     expect(held.filter((s) => s.toward > SLACK).length, 'steps in the band toward the rider').toBe(0);
   });
