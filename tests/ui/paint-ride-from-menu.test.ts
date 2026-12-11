@@ -113,6 +113,26 @@ describe('a ride told while a menu screen stands whose pictures the ride does no
     });
   }
 
+  it('a ride told from the time over a ride (a new ride from the screen of its end): that screen\'s drawing again adds nothing to the late asks, fetches nothing back, and nothing of it is held', async () => {
+    const { kit, fetched, unloaded, menu } = await atTheMenu(true);
+    await kit.hold!(RUN, [LISTED]);
+    menu.leave();
+    await kit.hold!(OVER);
+    // The screen of the ride's end, with two pictures of its own that no ride lists (asked at the time over: not late).
+    const end = stands(kit, MENU);
+    await kit.asked!();
+    for (const address of MENU) expect(kit.texture(address)).toBeDefined();
+    const before = fetched.length;
+    const drawn = end.drawings;
+    await kit.hold!(RUN, [LISTED]);
+    await kit.asked!();
+    expect(end.drawings).toBeGreaterThan(drawn);
+    expect(kit.late?.()).toEqual([]);
+    expect(fetched.slice(before).filter((address) => MENU.includes(address))).toEqual([]);
+    for (const address of MENU) expect(kit.texture(address)).toBeUndefined();
+    expect(unloaded.filter((address) => MENU.includes(address)).sort()).toEqual([...MENU].sort());
+  });
+
   it('a screen of the ride that asks for a picture after the telling is still counted, and the picture is still fetched and given', async () => {
     const { kit, fetched, menu } = await atTheMenu(true);
     await kit.hold!(RUN, [LISTED]);
