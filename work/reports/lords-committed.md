@@ -446,3 +446,12 @@ Next lot: late.ts and by-name.ts.
   - MEASURED on 1dc1861d: tests/sim/boss/lords with tests/engine-math.test.ts and tests/no-clock.test.ts, 116 files, 115 passed, 1 skipped; 1965 tests passed, 19 skipped, 0 failed. tests/lands/la5/elite-cards.test.ts alone, 56 passed, 0 failed. tsc 112 lines, all under tests/world/effects. node tools/skips.mjs --check exit 0.
   - NOT RUN: the rest of tests/lands/la5 on the merged head; the whole npm test; the build; the capture folder. NOT PLAYED: the stored rides this head has are main's own, brought by the merge; none made or moved by me.
   - Free disk 5248 MB.
+
+- Dec 11, 2026, 5:40 AM MT. THE HELPER THAT TURNED FOR EVER MENDED, on agent/lords-helper-ends, e4e759080bb10da1ce15f4b8a8f5c4423ffc75ce, one commit over the merged 1dc1861d. Two files: tests/sim/boss/lords/helpers.ts (toPhase) and the new tests/sim/boss/lords/helpers-edges.test.ts, 1 test. Tests alone; no line of src.
+  - CAUSE, MEASURED: where the lord cannot be hit (he never left his entrance under the changed line of the seam), a pass of toPhase dealt nothing, its wait for the break's end was over at once, and no tick ran; the loop was the same for ever.
+  - RED FIRST, MEASURED: the new test, before the mend, was stopped by the shell after 60 seconds with no end. After the mend it passes. Under the changed line of the seam, tests/sim/boss/lords/contract3.test.ts now ends red in about four seconds (38 failed) and no longer runs on.
+  - PICK: toPhase throws where a pass of it brings no gate. Reason: a loop with no tick in it is past any time limit; a word said is a red a reader can act on.
+  - MEASURED on e4e75908: tests/sim/boss/lords, 115 files, 114 passed, 1 skipped; 1948 tests passed, 19 skipped, 0 failed. The two files outside the folder that call toPhase (tests/scenes/level/lord-bolt-line-listed.test.ts, tests/scenes/level/spawn-marks.test.ts): 45 passed, 0 failed. tsc 112 lines, all under tests/world/effects.
+  - THE DISK: main was merged before the prober's word that a merge waits for his yes; said to him plainly; no harm (fetch 0 MB, merge 3 MB). On his offer and the lead's five terms git prune-packed was run once: 2,060 loose files gone, free disk 5,233 MB before and 5,254 MB after.
+  - NOT RUN: the seven other files outside the folder that read helpers.ts (none calls toPhase); the whole npm test; the build; the capture folder. NOT PLAYED.
+  - Free disk 5269 MB.
