@@ -54,6 +54,12 @@
 //      two radii; each of n that stand together is laid at the share that makes n such shadows, one over the
 //      other, as dark as one alone: 1 - (1 - its own) ^ (1 / n), the thrown one and the pool alike. A body
 //      that stands alone is laid as before; a look that names none lays all as before.
+//  20. THE QUADS FOLLOW THE TABLE FROM ONE PICTURE TO THE NEXT. The glow's quad lies over the box of the cells
+//      that glow, and that box moves and changes its size with the lights; the map's with the table. A quad
+//      that keeps the corners of the picture before lays the glow beside its lights (seen on a still of
+//      Dec 10, 2026, 6:47 PM MT: a second look offered to one page laid the gems' halos away from the gems).
+//      Held on the quads' own bounds, which the drawing lays them by: after every picture the glow's quad is
+//      as many cells wide and high as the glow's box, and the map's as the table.
 // THE PLAYER'S WORDS (game-plan/GAME-PLAN-settings.md; handed to the light by `setWords`, each for itself, as the
 // scene hands them to its painters; null or absent is the setting's own start):
 //  13. `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming ...
@@ -332,6 +338,27 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
       // a body alone is laid as before (1 - (1 - a) ^ 1 is a), bodies together paler
       if (most > 1) expect(light.shadows().some((q, k) => q.alpha < before.shadows()[k]!.alpha)).toBe(true);
     }
+  }, RIDE_MS);
+
+  it('the quads follow the table from one picture to the next: the glow\'s is as wide and high as the glow\'s box, the map\'s as the table, after every picture', () => {
+    const sim = bed();
+    const own = landLook(levelId(sim.state.meta.level))!;
+    // one light, three pictures of one state: the weapon's reach as the look has it, a part of it, then far wider
+    let reach = 1;
+    const light = createLevelLight(() => ({ ...own, ambient: [1, 1, 1], grade: [1, 1, 1], weapon: { ...own.weapon, reachL: own.weapon.reachL * reach } }));
+    const mapQuad = light.node.children[1]!, glowQuad = light.node.children[2]!;
+    const boxes: string[] = [];
+    for (const [share, w, h] of [[1, 1920, 1080], [0.25, 1920, 1080], [4, 1179, 2556]] as const) {
+      reach = share;
+      light.begin(sim.state, 0, viewOfState(sim.state, w, h), false);
+      const f = light.facts(), box = f.glowBox!;
+      expect(box, 'the bed bites: a weapon is live, the glow has a box').not.toBeNull();
+      boxes.push(`${box.cols}x${box.rows}`);
+      const g = glowQuad.getLocalBounds(), m = mapQuad.getLocalBounds();
+      expect([g.width, g.height], `the glow's quad, reach times ${share}`).toEqual([box.cols, box.rows]);
+      expect([m.width, m.height], `the map's quad, reach times ${share}`).toEqual([f.cols, f.rows]);
+    }
+    expect(new Set(boxes).size, 'the bed bites: the glow\'s box changed between the pictures').toBeGreaterThan(1);
   }, RIDE_MS);
 
   it('a land with no preset is not lit: white, both nodes hidden', () => {
