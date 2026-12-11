@@ -41,7 +41,7 @@
 import { each } from './bind';
 import type { BindContext } from './bind';
 import { KEY_CAPS } from './cap-lines';
-import type { LayoutElement } from './layouts';
+import type { LayoutElement, LayoutFile } from './layouts';
 
 /**
  * What the app says of the caps: `by`, the device used last whose caps are drawn; `words`, for each row of
@@ -162,47 +162,36 @@ export function bindDeviceCaps(holders: readonly LayoutElement[], ctx: Pick<Bind
   deviceCaps(holders, said, () => (moment === undefined ? null : ctx.sibling?.(moment)?.elements ?? null));
 }
 
-/** The plate a file lays under a legend, by the composer's own name of it (src/ui/layouts: `ground of the key legend`). */
-const plateUnder = (legend: string): string => `ground of the ${legend}`;
+/**
+ * THE ELEMENTS A SCREEN IS BOUND ON, called where every screen is bound (src/ui/bound.ts), before its binder
+ * (floor reader 2's rows O3154 to O3158; the lead's ruling of Dec 11, 2026, 11:57 AM MT: caps on every form
+ * whenever a keyboard or a controller was used last, none with touch last; one cure in the program).
+ * `moment`: the moment the file is of. Where the app said a device and the data's builder has laid that
+ * device's moment beside it (`deviceMoment`, by `ctx.sibling`), the screen is bound on THAT moment's elements,
+ * whole: a moment of a device is a laying of the whole screen for it (on a touch shape the Settings' well and
+ * rows stand shorter over the legend's room, and every row stands in by its ring), not a legend to be lent.
+ * Else on the file's own. A copy either way: no file is changed.
+ * PICK (MEASURED on the built page, the iPad, the Settings with a keyboard last: the legend alone, lent from
+ * the device's moment, stood under the well of the rows; main draws no legend there): nothing is lent piece by
+ * piece at a screen's level. To undo: `bound` clones the file's own elements again.
+ */
+export function screenElements(file: LayoutFile, ctx: Pick<BindContext, 'ui' | 'sibling'>, moment: string): LayoutElement[] {
+  const said = capsSaid(ctx.ui);
+  const twin = said === null ? null : ctx.sibling?.(deviceMoment(moment, said.by)) ?? null;
+  return structuredClone((twin ?? file).elements);
+}
 
 /**
- * A SCREEN'S ONE LINE, called where every screen is bound (src/ui/bound.ts), after its binder (floor reader
- * 2's rows O3154 to O3158; the lead's ruling of Dec 11, 2026, 11:57 AM MT: caps on every form whenever a
- * keyboard or a controller was used last, none with touch last; one cure in the program).
- * `moment`: the moment the file bound is of; the device's own caps are taken from the moment the data's
- * builder lays for the device beside it (`deviceMoment`), by `ctx.sibling`. Nothing where the app said nothing
- * (a finger last, a fixed look): the file stands as laid and no moment is asked for.
- *   1. A legend of the device's caps that the device's moment lays at its own level and the file holds
- *      nowhere (a touch shape's file holds no cap) is laid as that moment lays it, with the plate under it
- *      where the moment lays one, each after the element the moment lays it after.
- *   2. Every holder of caps of the file follows the device (`deviceCaps`): a legend whole, a button its caps.
- *   3. The plate under a legend the device's moment lays takes that moment's box: the plate is as wide as its
- *      legend.
- * PICK: nothing else of the device's moment is followed. A moment of a device differs from its moment by its
- * caps, their legend and the plate under it; an element it moved besides stays where the screen's file has it.
- * A binder that named its own holders before (the hand, the Settings) is not undone: its caps are the
- * device's already and are left.
+ * A SCREEN'S ONE LINE AFTER ITS BINDER (src/ui/bound.ts): the caps of the device used last bear the letters
+ * the app says of them (`deviceCaps`' letters: the row a player set himself, the family of caps he chose), on
+ * every holder of caps of the screen. Nothing where the app said nothing.
+ * PICK: a cap of the OTHER device stands as its file laid it. It is met here only where no moment of the
+ * device is carried (`screenElements` binds that moment whole where it is), and there the screen stands as
+ * before the device was read; a binder that names a moment of its own to take the device's caps from (the
+ * hand, the Settings: `bindDeviceCaps`) has done so before this line.
  */
-export function bindScreenCaps(elements: LayoutElement[], ctx: Pick<BindContext, 'ui' | 'sibling'>, moment: string): void {
+export function bindScreenCaps(elements: LayoutElement[], ctx: Pick<BindContext, 'ui'>): void {
   const said = capsSaid(ctx.ui);
   if (said === null) return;
-  const twin = ctx.sibling?.(deviceMoment(moment, said.by))?.elements ?? null;
-  const mine = (el: LayoutElement): boolean => isLegend(el) && (el.children ?? []).some((kid) => isCap(kid) && of(kid, said.by));
-  const held = (name: string): LayoutElement | undefined => { for (const el of each(elements)) if (el.name === name) return el; return undefined; };
-  const legends = (twin ?? []).filter(mine);
-  if (twin !== null) for (const legend of legends) {
-    if (held(legend.name) !== undefined) continue;
-    // 1. Laid after the nearest element before it in the device's moment that the file holds; the plate first.
-    const plate = twin.find((el) => el.name === plateUnder(legend.name));
-    for (const el of plate === undefined || held(plate.name) !== undefined ? [legend] : [plate, legend]) {
-      const before = twin.slice(NONE, twin.indexOf(el)).reverse().map((prev) => elements.findIndex((own) => own.name === prev.name)).find((at) => at >= NONE);
-      elements.splice(before === undefined ? elements.length : before + 1, NONE, structuredClone(el));
-    }
-  }
-  deviceCaps(capHolders(elements), said, () => twin);
-  // 3. The plate under a legend of the device's moment, as that moment lays it.
-  if (twin !== null) for (const legend of legends) {
-    const [own, from] = [held(plateUnder(legend.name)), twin.find((el) => el.name === plateUnder(legend.name))];
-    if (own !== undefined && from?.box !== undefined && (held(legend.name)?.children ?? []).some((kid) => isCap(kid) && of(kid, said.by))) own.box = [...from.box];
-  }
+  deviceCaps(capHolders(elements).filter((holder) => (holder.children ?? []).some((kid) => isCap(kid) && of(kid, said.by))), said);
 }
