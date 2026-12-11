@@ -359,3 +359,31 @@ Horned Warden's plain fallback lays no mark five times in phase III on the enemi
 (floor reader 5's figures, STATED); cause not read; ENEMIES-lords.md l.30 says "and flag the map or card",
 the frame flags nothing.
 Next lot: beats.ts, or the Warden's row first.
+
+THE WARDEN'S CAUSE, written Dec 11, 2026, 12:52 AM MT (measured about 12:20 AM MT). On the enemies' merge 57d8a05c the
+Horned Warden's five empty slots of phase III are all W1 in its own slot, left by "no placement at the
+lock" (fits), none by the way-out read. MEASURED with print lines in a scratch copy of frame.ts, taken
+out again, tests/lands/la2/level-10-ride.test.ts run twice: the lord stands on the ring's wall, the
+kept-alive rider beside him on the wall, both in the same two places at all five locks; W1's run is cut by
+the wall to no tick (the pick of O824, warden.ts l.66 to l.71). No fault. The lead took it (ld12): my pick
+on the flag of l.30 stands as a working pick; the wall beside the Warden is a row for the planning side
+(the keeper's O3023); the cause is the keeper's O3006.
+TSC, MEASURED for the lead: main caf5e0f3 prints 105 lines on my seat, my head 112, all under
+tests/world/effects; my clone has no assets-src.
+
+SWEEP LOT 3, Dec 11, 2026, 12:52 AM MT. agent/lords-sweep-beats d9fd07b3d8455385ef04cff0d2686215cc5ec6bb, one commit over
+2e47686c, tests alone, one new file tests/sim/boss/lords/beats-looks.test.ts (6 tests).
+MEASURED: 34 changes of src/sim/boss/lords/beats.ts; 29 red, all by the files that test the beats
+straight; 5 stood; 4 of the 5 go red under the new file; the fifth changes nothing that can be read.
+On the head: tests/sim/boss/lords 111 files, 110 passed, 1 skipped; 1921 tests passed, 19 skipped; tsc
+112 lines, all under tests/world/effects.
+What stood: two cases of one hit a cast where a mark is seen to its strike's end (a fellow gone at the
+look that first finds the seen mark landed; a fellow and the seen mark ending at one look); a mark first
+seen when it is spent already says no beat; the key of a preview cleared on a live mark says no tell.
+PICK (the head of beats.ts, no plan line names these cases): the marks are laid by hand as the frame's
+two lists would hold them. Reason: the whole fights of beats.test.ts never came to these four cases, and
+a hand-laid list holds the file's words without a ride.
+No fault of the game found. NOT RUN: whole list, build. NOT PLAYED: stored rides.
+OPEN: the keeper's row O3012 (three files of tests/lands/la5 red "by a turned disk", the capture's
+builder's find): asked of him which head and what moved. Not begun.
+Next lot: late.ts and by-name.ts.
