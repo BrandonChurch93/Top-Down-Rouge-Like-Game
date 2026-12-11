@@ -65,6 +65,17 @@ export function when(at: { tick: number; gate: number }): string {
   return `the world's tick ${at.tick} (${clockOf(at.tick)}), the gate's ${at.gate} (${clockOf(at.gate)})`;
 }
 
+/**
+ * The world and the plan's rider of no upgrades at the start of a ride, for a file that steps the loop itself
+ * (one that lets him fall, and reads on after his end): the same world and the same mind rideTenMinutes rides.
+ */
+export function planRide(seed: number, start: RunStart = START): { sim: ReturnType<typeof createSim>; mind: ReturnType<typeof makeMind> } {
+  const sim = createSim(structuredClone(start), seed, CAP_ROW, buildModules());
+  const score = readCardScore(modelText).value;
+  const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
+  return { sim, mind: makeMind({ ...RIDES_WITH, data, seed, score, recipes, modelWay: false, lord: false }) };
+}
+
 /** How a ride of the first ten minutes stood when it was left. */
 export interface NewSaveRide {
   seed: number;
