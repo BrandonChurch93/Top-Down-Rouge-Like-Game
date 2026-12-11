@@ -250,6 +250,22 @@ describe('O1871: no bitmap of the kit stays alive beside its texture when nothin
     expect(alive()).toEqual([]);
   });
 
+  it('a picture the return could not send again keeps its bitmap, and is the library\'s to let go again once the ride that holds it is over', async () => {
+    const { kit, alive, give } = await made();
+    give(true);
+    await kit.hold!(RUN);
+    await kit.hold!(MENUS);
+    await kit.hold!(RUN);
+    // The card takes nothing at this return.
+    (kit.card as (send: (picture: Texture) => void, closes: boolean) => void)(() => { throw new Error('no card'); }, true);
+    await again(kit);
+    expect(alive()).toEqual(expect.arrayContaining(RIDES));
+    // Held through the ride as every row of a ride is, and the library's again after it, as it was made.
+    for (const address of RIDES) expect(lets(kit, address), `ride: ${address}`).toBe(false);
+    await kit.hold!(MENUS);
+    for (const address of RIDES) expect(lets(kit, address), `menus: ${address}`).toBe(true);
+  });
+
   it('a closed picture let go (a single picture no more of the ride\'s list) does not close the blank', async () => {
     const { kit, blank, give } = await made();
     give(true);
