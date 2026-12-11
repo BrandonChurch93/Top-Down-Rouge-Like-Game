@@ -14,13 +14,21 @@
 // painted ends or the nearest painted thing within 2 px ... a word with an icon: one group in the middle". And his
 // ruling of 7:21 AM MT for a word near a rim: "no fewer than 2 clear rows of the face over the capital AS WELL AS
 // under the tail".
-// UP AND DOWN IS READ AS THE KIT READS IT in ui_kit.lay.test.ts (lay_measure.mjs, `upDown`; the sixth reader's word
-// of 2:42 AM MT: "A PLATE HAS MOVED when |T - B| <= 2"): T, the ground from the face's top to the capitals' top, and
-// B, the ground from the baseline to the face's foot, no more than 2 px apart. Each cell says its T and its B.
-// THE SIXTH READER CLOSED C12 (his eighteenth table: "Capitals y801..840; between the gold lines T18 B20", the rows
-// the capitals stand on today) and the lesson plate on the phones (his nineteenth: "T26 B27"). On the computer's
-// still the kit's walk reads the face's top one row lower than he did (the rim's shaded last row, y783, is no
-// ground to it): T17 B20, 3 apart. Whose reading stands is the kit builder's to say.
+// UP AND DOWN IS WALKED AS THE KIT WALKS IT in ui_kit.lay.test.ts (lay_measure.mjs, `faceOf`): T, the ground from
+// the face's top to the capitals' top, and B, the ground from the baseline to the face's foot. Each cell says its T
+// and its B.
+// THE FIGURE IS THE LEAD'S OWN WORDS, NOT THE READERS' (the kit builder's ruling of Dec 10, 2026, 8:15 PM MT, by
+// rule 24, a question inside his piece): "the capitals' and figures' height middle on the face's middle within
+// 2 px". The middles stand |T - B| / 2 apart, so a cell holds where T and B are no more than 4 px apart. The lay
+// test's own `upDown` asks twice as much (the sixth reader's word of 2:42 AM MT, "A PLATE HAS MOVED when
+// |T - B| <= 2", the figure a cure is judged by) and stays as it is for its rows. WHY HERE: these are rows the sixth
+// reader CLOSED (his eighteenth table for C12: "Capitals y801..840; between the gold lines T18 B20", the rows the
+// capitals stand on today; his nineteenth for the lesson plate on the phones: "T26 B27"). On the computer's still
+// the kit's walk reads the face's top one row lower than he did (y783, the gold line's shaded last row, is no ground
+// to it): T17 B20. Measured Dec 10 by floor reader 2 with the readers' figure: C12 3 px apart, the lesson plate 3
+// (computer), 4 (iPad) and 4 (both phones), the word high: the middles 1.5, 2.0 and 2.0 px apart, each within the
+// lead's 2. Seen by the kit builder at twice its size on the computer and on the sideways phone: the words read
+// in the plate's middle.
 //
 // THE MEASURE is the kit's (lay_measure.mjs): the ink is what differs between the still with its words and the
 // still without (`inkOf`); the face is walked on the wordless still (`faceOf`). Px are px of the still.
@@ -50,6 +58,8 @@ const FACE_LIT = 4;
 /** How far from a stud's box the walk between a stud and the group begins, in px of the layout. */
 const BESIDE_STUD = 3;
 const BYTES = 4;
+/** A word's middle moves half as far as its two grounds come apart. */
+const HALVES = 2;
 
 const browser = (() => { try { return findBrowser() as { path: string; from: string }; } catch { return null; } })();
 const DIR = join(ROOT, 'out', 'work', 'tests', 'lot_O1794');
@@ -83,13 +93,14 @@ const inkIn = (s: Opened, cell: Asked, name: string): Ink => {
   return ink;
 };
 
-/** Up and down, as the kit's `upDown`: how far T and B stand apart; ink over the face's end is a fault. */
+/** Up and down, by the lead's words: how far the capitals' middle stands from the face's middle, half of what T and
+ * B stand apart; ink over the face's end is a fault. */
 const upDown = (s: Opened, cell: Asked, name: string): { off: number; says: string } => {
   const ink = inkIn(s, cell, name);
   const face = faceOf(s.bare, ink) as Face;
   const t = face.gaps[1]!, b = face.gaps[3]!;
   const over = Math.max(0, -t, -b);
-  return { off: Math.max(Math.abs(t - b), over > 0 ? over + WITHIN_PX : 0), says: `capitals y${ink.cap}..${ink.base}, face y${round1(face.top)}..${round1(face.bottom)}, T${round1(t)} B${round1(b)}: T and B ${round1(Math.abs(t - b))} px apart, the word ${t > b ? 'low' : 'high'}${over > 0 ? `, ${round1(over)} px of ink over the face's end` : ''}` };
+  return { off: Math.max(Math.abs(t - b) / HALVES, over > 0 ? over + WITHIN_PX : 0), says: `capitals y${ink.cap}..${ink.base}, face y${round1(face.top)}..${round1(face.bottom)}, T${round1(t)} B${round1(b)}: T and B ${round1(Math.abs(t - b))} px apart, the middles ${round1(Math.abs(t - b) / HALVES)} px apart, the word ${t > b ? 'low' : 'high'}${over > 0 ? `, ${round1(over)} px of ink over the face's end` : ''}` };
 };
 
 /** Across, a group between a plate's two studs: the ground from the one stud to the group and from the group to the
@@ -143,15 +154,15 @@ const isC12 = (c: Asked): boolean => c.moment === C12.moment && c.window === C12
 const within = (m: { off: number; says: string }): { off: number; holds: boolean; says: string } => ({ ...m, holds: m.off <= WITHIN_PX });
 
 const ROWS: Row[] = [
-  { row: 'C19', what: 'the counter "1 of 3" in its pill, Level Up', rule: `the figures' top as far from the face's top as their foot from its foot, to ${WITHIN_PX} px, in the four windows`,
+  { row: 'C19', what: 'the counter "1 of 3" in its pill, Level Up', rule: `the figures' height middle on the face's middle within ${WITHIN_PX} px, in the four windows`,
     cells: four(HAND), measure: (cell) => within(upDown(open(cell), cell, COUNTER[cell.window]!)) },
-  { row: 'C12', what: 'the lesson\'s words with the four key caps as one group, the computer', rule: `the capitals' top as far from the face's top as the baseline from its foot, and the group as far from the one stud as from the other, each to ${WITHIN_PX} px`,
+  { row: 'C12', what: 'the lesson\'s words with the four key caps as one group, the computer', rule: `the capitals' height middle on the face's middle within ${WITHIN_PX} px, and the group as far from the one stud as from the other to ${WITHIN_PX} px`,
     cells: RIDE_PLATES.filter(isC12), measure: (cell) => {
       const s = open(cell);
       const up = upDown(s, cell, `${cell.plate} words`), side = betweenStuds(s, cell, cell.plate!);
       return within({ off: Math.max(up.off, side.off), says: `${up.says}; ${side.says}` });
     } },
-  { row: 'the lesson plate', what: 'the ride\'s lesson in the other windows and the other ways to ride', rule: `the capitals' top as far from the face's top as the baseline from its foot, to ${WITHIN_PX} px, in every carried lesson of the ride`,
+  { row: 'the lesson plate', what: 'the ride\'s lesson in the other windows and the other ways to ride', rule: `the capitals' height middle on the face's middle within ${WITHIN_PX} px, in every carried lesson of the ride`,
     cells: RIDE_PLATES.filter((c) => !isC12(c)), measure: (cell) => within(upDown(open(cell), cell, `${cell.plate} words`)) },
   { row: 'C24', what: '"Skip" of two lines on its button, Level Up', rule: `${CLEAR_ROWS} rows of the lit flat face clear over the upper line and as many under the lower, in the four windows`,
     cells: four(HAND), measure: (cell) => { const m = twoLines(open(cell), cell, 'tool skip word', 'tool skip number'); return { ...m, holds: m.off >= 0 }; } },
@@ -173,10 +184,8 @@ const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) =>
 /** THE ROWS THAT STAND OPEN TODAY, each with its figure of today (words of a name, held by no test). When a rule
  * cures one its expected fail goes red: its name is taken out here in the commit that cures it. */
 const OPEN: Record<string, string> = {
-  // MEASURED Dec 10, 2026, 7:55 PM MT (C24) and 8:07 PM MT (the two others), on a child of agent/world-kit-lands
-  // 8d5ac29f, which holds main 57b00891.
-  C12: 'T17 B20, 3 px apart, the word high; across it holds (L35 R37)',
-  'the lesson plate': 'T and B stand apart in each of the 12 cells, the word high: 3 px on the computer (T17 B20), 4 on the iPad (T19 B23) and 4 on the two phones (T23 B27)',
+  // MEASURED Dec 10, 2026, 7:55 PM MT, on a child of agent/world-kit-lands 8d5ac29f, which holds main 57b00891.
+  // C12 and the lesson plate stood here until the kit builder's ruling of 8:15 PM MT (the head of this file).
   C24: 'on the computer 1 row of the face is clear over the upper line ("Skip" from y896, the lit flat face from y895) and 4 under the lower; on the iPad 5 and 7 and on the two phones 6 and 12, and there it holds',
 };
 
