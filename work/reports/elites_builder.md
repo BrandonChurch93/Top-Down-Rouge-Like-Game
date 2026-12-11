@@ -2,6 +2,73 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 94: the ninth sweep, six tests for six changes no fast test caught, one named and not held (Dec 10, 2026, 9:53 PM MT, clock read)
+
+The lead's el40 (9:41 PM): e440828c is laid for the fifth; a578d977 stands in the sixth's list; "until then the
+ninth sweep is yours". The keeper at 9:49 PM (rev 278): of the 313 rows that wait on nothing, none he can vouch
+for as mine to begin.
+
+HEAD fea304e1404ff01346468600b286be895332a3db (agent/elites-sweep, tree 80a99c1e), one commit over a578d977,
+one file, tests/sim/enemies/elites/sweep-edges.test.ts (+194 -1). A LISTED HEAD MOVED AGAIN: a578d977 stood in
+the sixth's list; fea304e1 is its one child, tests alone, no line of src.
+
+MEASURED
+- The ninth sweep, seed 9, 9:34:52 to 9:44:59 PM: 19 changes of src/sim/enemies/elites, one at a time against
+  the fast folder; 12 caught, 7 stood, all seven in play.ts. src equal to the kept copies by cmp after the
+  sweep and after the six red runs.
+- The twelve new tests alone (-t "the ninth sweep"): 12 passed on the real src. Each of the six changes red
+  for its own reason, 9:50:51 to 9:51:05 PM:
+  l.325 `liveAt === undefined` to `!==`: "Kennel Call, Houndmaster: the tick its tell ends: expected undefined
+  to be 70".
+  l.669 `m.walls === true` to `!==`: "expected [] to deeply equal [ 63, 64, 65 ]" (the lash's far end).
+  l.1016 `o.pos.y - z.y` to `+`: the link laid anew on every tick, "to deeply equal [ [ 2 ] ]".
+  l.1905 `d > keep.band.to` to `>=`: "Houndmaster, at the far edge: expected 'free' to be 'busy'".
+  l.2330 `by && keys(by).hz === h.id` to `||`: "Tri-Orb Barrage, Brimstone Warlock, held tick 0: the key:
+  expected -1 to be 2".
+  l.2365 `tick - h.liveAt` to `+`: all six shot cards red, "plain, held tick 0, shot 1: its shape".
+- Fast folder with tests/engine-math.test.ts on the head's bytes, 9:51:16 to 9:52:02 PM: 66 files, 3103
+  passed, 0 failed, 1 skipped (3091 on a578d977: the twelve new). tsc --noEmit 0; tools/skips.mjs --check 0;
+  tools/plan-values.mjs --check 0. Trailer check from 988badfc prints nothing.
+
+WHAT THE SEVEN WERE
+- l.325, the tick a tell of no hazard carries. Sent by one line alone ("An act that lays nothing on its first
+  tick still tells"), and no ride of the 32 cards, plain or veteran, reaches it on open ground: it is the
+  tell of a summon whose frame promises no site (Kennel Call, Briar Ring Call, Drift Summon, Cinder Muster).
+  Held: no circle, one tell of no hazard that carries the tick its tell ends, and the strike and recovery of
+  no hazard carry none. Contract 3, V1 (events.ts l.215); ENEMIES-elites.md l.21.
+- l.669, what cuts a sweep that is no shot. Two marks: the Houndmaster's lash and its veteran Cross-Snap.
+  walls.test.ts asks shots and strips, not the lash. Held: a thing that stops shots and is no wall, set on
+  the lash's lane after the lock, cuts nothing; the lane's far end is struck on the same ticks as on open
+  ground. ENEMIES-elites.md l.20.
+- l.1016, the Solar Standard's zone and a body's y. sun-priestess.test.ts plants the staff on the ground's x.
+  Held with the staff off it: a linked body inside the reach is kept; one at the staff's mirror in the x axis
+  is let go. l.275.
+- l.1905, a band's far edge. Held for the five that hold a band: AT the far edge he stands in it, a hair
+  past it he is the module's. The plan's "2.60 to 4.40 L" (l.67), "3.00 to 4.80 L" (l.133), "2.80 to 4.60 L"
+  (l.265) read with both ends in.
+- l.2330, the module's key while a shot flies. MEASURED by a probe ride of the 64: the key names a mark in
+  its tell while a shot of an earlier volley flies on the Tri-Orb Barrage (plain and veteran), the veteran
+  Crossed Hex-Wands and the veteran Crystal Hail Fan. Held: the key still names it, and a hold moves it one
+  tick a held tick (with the change it moved two, and the key was lost).
+- l.2365, a shot's ground on a tick its caster is held. machine.test.ts asked only that the far half of the
+  line is reached at some tick; with the change the shot stood at its line's end from the first held tick and
+  that test passed. Held for the six shot cards, plain and veteran, by a twin bed: on every held tick the
+  shot is the very capsule it is with its caster free. l.20. This is the one of the seven a player would have
+  met had the line been wrong; the line is right.
+- l.1739, `solidGap(...) < 0` to `<= 0`: a ridge that does not rise on a rider. Differs for a rider at
+  exactly nought from the ridge alone. NOT HELD: the plan gives no word for that touch; a test would hold a
+  pick the plan does not make. Named at the file's head.
+
+OTHER WORDS OF THIS STRETCH
+- The rider and field builder, 9:47 PM: my pick of O2842 taken; his cure 47b94b98 passes on a held maker's
+  mark that prints 'boltLine'; no `prev` asked of me. His one thing to know: a shot of mine that printed no
+  word would be held with its caster. MEASURED on my side by a test that stands: lanes.test.ts l.69 holds
+  that the form 'shot' prints 'boltLine'. NOT RUN against his head.
+- The enemies builder, 9:35 PM: his head b00cf515 holds my e61d1bf1; second-card-real-loop green there at
+  both views, his measure, not mine.
+
+NOT RUN: the whole npm test; npm run build; any ride of the real loop; any head of another owner.
+
 ## ELITES 93: the eighth sweep, two tests for two changes no fast test caught; a breach of mine on two stamps (Dec 10, 2026, 9:34 PM MT, clock read)
 
 The lead's el32 and el16 (the sweep of my own src against its fast tests, tests alone), after the keeper's word
