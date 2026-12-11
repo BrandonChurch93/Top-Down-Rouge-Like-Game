@@ -61,6 +61,16 @@
 // `GIANT_CHEST=all` prints the steps and the ticks.
 // The fade is READ FROM WHAT THE PAINTER LAYS (the first step his strongest picture is paler than at the kill),
 // not from a tick of the plan: no number of the game and no name of a thing is typed.
+// HIS OWN PICTURES ALONE ARE READ (Dec 10, 2026, 5:20 PM MT; the landing builder's dry cut 5 of 4:59 PM MT, four
+// of four red with the giants' painter's head 8291a632 in it): on that head the Giant Boar Raider's death ends in
+// a spray (src/world/bodies/big/painter.ts, deathSprayOf: the effects' pictures, laid through the body's own sink
+// over the wreck while the last key pales). The spray is laid whole while the body under it pales, so "the
+// strongest picture" of ALL the painter lays stayed whole and the fade was read 11 steps late (step 21643 where
+// the scene and the rules have it at 21632, MEASURED here with the files of 8291a632, of the scene's 441f48b3 and
+// of the rider and field's bf290bc3 laid over this tree). The body's own pictures are those of the part of his
+// strongest picture at the kill (the text of a frame's name before its last stroke, read from what he lays on
+// that step, when no spray lives); what else his painter lays is kept apart and bounds nothing. A change of this
+// file alone; on a tree without a spray every picture is his own and the reading is as it was.
 // Not about the view: the stored ride is made again at the view it was recorded at, read from the ride itself
 // (tests/scenes/level/stored-ride.ts), at the data's `field_zoom_start` as it stands and with the other start.
 import { readFileSync } from 'node:fs';
@@ -99,10 +109,12 @@ interface Seen {
   tick: number;
   /** The dead giant's item is in the list. */
   body: boolean;
-  /** The frames his painter lays of it, in their order. */
+  /** The frames his painter lays of it that are the body's own (see the head of this file), in their order. */
   frames: string;
   /** The strongest picture of them (0 where none is laid). */
   strength: number;
+  /** The frames his painter lays beside the body's own (a spray over the wreck), in their order. */
+  beside: string;
   /** A chest's item of the giant's chest is in the list. */
   chest: boolean;
   /** The chest lies unopened in the rules' field, and whether the knight has touched it. */
@@ -124,6 +136,7 @@ function watch(lay: ((step: number, kill: Kill | null, sim: ReturnType<typeof st
   const model = new SceneModel();
   model.setScreen(win.width, win.height);
   let kill: Kill | null = null;
+  let own: string | null = null;
   const seen: Seen[] = [];
   // The loop is bound by the ride's own length.
   for (let n = 0; n < file.steps; n++) {
@@ -146,13 +159,17 @@ function watch(lay: ((step: number, kill: Kill | null, sim: ReturnType<typeof st
     const body = list.find((o: DrawItem) => o.kind === 'enemy' && o.id === kill!.id);
     const rec = recorder();
     if (body) layItem(body, Object.assign(rec.sink, { now, pixelL }));
+    // The body's own part: that of the strongest picture his painter lays on the step of the kill.
+    if (own === null && rec.pictures.length > 0) own = partOfFrame(rec.pictures.reduce((most, p) => (p.alpha > most.alpha ? p : most)).frame);
+    const mine = rec.pictures.filter((p) => partOfFrame(p.frame) === own);
     const dropped = kill.dropped;
     const inField = dropped === null ? undefined : sim.state.field.chests.find((c) => c.id === dropped.id);
     seen.push({
       step: n, tick: sim.state.clock.tick,
       body: body !== undefined && body.deadAt !== undefined,
-      frames: rec.pictures.map((p) => p.frame).join(' '),
-      strength: rec.pictures.reduce((most, p) => Math.max(most, p.alpha), 0),
+      frames: mine.map((p) => p.frame).join(' '),
+      strength: mine.reduce((most, p) => Math.max(most, p.alpha), 0),
+      beside: rec.pictures.filter((p) => partOfFrame(p.frame) !== own).map((p) => p.frame).join(' '),
       chest: dropped !== null && list.some((o: DrawItem) => o.kind === 'chest' && o.id === dropped.id),
       lies: inField !== undefined && !inField.opened,
       touched: inField !== undefined && inField.touched,
@@ -162,6 +179,11 @@ function watch(lay: ((step: number, kill: Kill | null, sim: ReturnType<typeof st
   }
   if (kill === null) throw new Error(`${RIDE}: no body of the form "${GIANT}" dies on the ride`);
   return { kill, seen };
+}
+
+/** The part a frame is of: its name up to its last stroke (the packs name a frame `<part>/<key>`). */
+function partOfFrame(frame: string): string {
+  return frame.slice(0, Math.max(frame.lastIndexOf('/'), 0));
 }
 
 /** The first step of `seen` whose strongest picture is paler than the kill step's: the fade of the last death picture. -1 where none is. */
@@ -224,6 +246,8 @@ describe('the first giant\'s chest and the show of his death (the lead\'s fb27, 
       const at = (k: number): string => `step ${seen[k]!.step}, tick ${seen[k]!.tick}`;
       console.log(`GIANT CHEST: the kill ${at(0)}; the fade of the last picture ${at(fade)}; the body gone ${at(gone)}`);
       console.log(`GIANT CHEST: ${whole.filter((s) => s.chest).length} of the ${whole.length} steps before the fade have the chest in the picture; ${new Set(whole.map((s) => s.frames)).size} pictures before the fade`);
+      const sprayed = seen.map((s, k) => (s.beside === '' ? -1 : k)).filter((k) => k >= 0);
+      console.log(`GIANT CHEST: beside his own pictures his painter lays ${sprayed.length === 0 ? 'nothing' : `other pictures on ${sprayed.length} steps, from ${at(sprayed[0]!)} to ${at(sprayed[sprayed.length - 1]!)}: ${[...new Set(sprayed.map((k) => seen[k]!.beside))].slice(0, 3).join(' | ')}`}`);
     }
   });
 
