@@ -576,6 +576,17 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       if (LIVE.includes(screen.id)) return intent.kind === 'pause' && has('pause') ? core.act('pause') : 'none';
       if (screen.id === 'pause') return core.act('run.pause.resume');
       if (PROMPTS.includes(screen.id)) return core.act(PROMPT_CANCEL);
+      // THE PAUSE'S KEY AND BUTTON ARE NO BACK ON THE SCREENS OUTSIDE A RIDE (the lead's ruling fr7u of Dec 11,
+      // 2026, 12:06 AM MT, OPEN TWO: "P and Menu are no Back on the screens outside a ride: Back is Esc, B and
+      // Circle"; game-plan/GAME-PLAN-settings.md l.259, l.266, l.280; floor reader 7's fault 29, the keeper's row
+      // O3027; the screens app builder's yes of Dec 11, 2026, 1:05 AM MT). `P` or `Menu` closed the Upgrades, the
+      // Store, the World Map, the Land view, the Loadout and the Settings as Back does, and `P` on Main led to
+      // the Title. With no ride held the Pause's word is nothing (Esc says Back there: ./keyboard); on the Title
+      // and on Main the controller's `Menu` still opens the Settings (`settings`, above).
+      // PICK: "outside a ride" is read as no ride held (`core.state()`): the Settings opened from a Pause, the
+      // view of a stopped ride (tests/app/ride-fault.test.ts) and the screens after a ride take the Pause's word
+      // as they did. To undo: this line out.
+      if (intent.kind === 'pause' && core.state() === null) return 'none';
       // On a screen of the menus the key, the button and the Back arrow take one route (game-plan/SCREENS-menus.md l.571).
       return core.act(BACK);
     default: return 'none';
