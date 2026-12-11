@@ -175,6 +175,18 @@
 // of a group above nought alone, at both of its two places, so a group of nought is never found there); and
 // the Judicator's "When" in ./cards.ts, "Math.abs(rx * a.y - ry * a.x)" with "+" (each of the four cardinal
 // axes has one part of nought, so the two differ by their sign alone, which the length drops).
+// A TWENTY-SIXTH SWEEP (seed 26, Dec 11, 2026: a third pass's first, forty changes; four stood) is held from
+// "the twenty-sixth sweep" down: a rider who stands the link's own length from the Champion as his Rush's
+// strike ends is within it ("look.d <= card.chain.within", with "<"), and a shot a wall stops takes one from
+// the count of its own flock and of no other mark ("o.phase !== 'spent' && o.own['elite'] === true", with
+// "||"). One changes nothing, STATED by reading: the guard of a veteran's two waves in ./cards.ts,
+// "first.some(...) || second.length !== ..." with "&&" (it throws on a trim that names waves the card does
+// not bear, and the data's trim names the card's own, so neither half is ever true). One is NAMED AND NOT
+// HELD: the place of a held body in the hand's own tick, "state.clock.tick < e.stunUntil" with "<=". It
+// differs on one ride alone, a body let go on the tick after a wall stopped its last shot with a card ready,
+// and that ride meets this bed's own check a tick before (./bed.ts `placeHolds`, "a place is held for
+// something"): the hand looks at a held body's place before it moves the shots, so a held body keeps its
+// place a tick longer than a body that thinks. Named to the lead; no test of it stands here until he rules.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -3222,6 +3234,96 @@ describe('the twenty-fifth sweep: a shot whose disk stands at a wall on the tick
         }
         // The hand tends a shot from the tick it is loosed: its line is cut on that tick and not in its tell.
         bed.step(1, () => expect([bed.state.clock.tick, h.phase, m.open], `${what}: over on the tick its flight begins, its line cut to nought`).toEqual([flies, 'spent', 0]));
+        asked += 1;
+      }
+    }
+    expect(asked).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-sixth sweep: the edge of the Rush\'s link (ENEMIES-elites.md l.376, "0.25 s pivot beat if linking straight into X-Cleave Finish (only if rider is within 2.50 L and safe route holds); otherwise 0.68 s standalone Recovery")', () => {
+  it('a rider the link\'s own length from the Champion as the strike ends is within it and the pivot begins; a rider the least step past it is not, and the Recovery begins', () => {
+    const heading = 'Twin-Blade Rush, Dread Champion';
+    const n = num(heading);
+    for (const veteran of [false, true]) {
+      for (const past of [false, true]) {
+        const bed = makeEliteBed(eliteOf(heading), false, veteran);
+        bed.rider(n('range_L'), 0);
+        const at = start(bed, heading);
+        const bag = bed.bag();
+        const within = bed.cards[at]!.chain!.within;
+        expect(within, 'the link\'s length is the card\'s own').toBe(n('link_L'));
+        const toStrike = loopBound(bed, 'the Rush\'s strike');
+        while (bag.st !== 'strike') {
+          toStrike();
+          bed.step();
+        }
+        // The rider is set square to the lane, beside the body: one of the two lengths between them is nought,
+        // so the distance is the other to its last bit. The least step past is the next number a length can be.
+        const off = past ? within + within * Number.EPSILON : within;
+        const toEnd = loopBound(bed, 'the end of the Rush\'s strike');
+        while (bag.st === 'strike') {
+          toEnd();
+          bed.rider(bed.e.pos.x, bed.e.pos.y + off);
+          bed.step();
+        }
+        const d = Math.hypot(bed.state.rider.pos.x - bed.e.pos.x, bed.state.rider.pos.y - bed.e.pos.y);
+        const what = `${veteran ? 'veteran' : 'plain'}, ${past ? 'the least step past the link' : 'at the link\'s length'}`;
+        expect([d === within, d > within], `${what}: where the rider stands as the strike ends`).toEqual([!past, past]);
+        expect(bag.card, `${what}: the card is the Rush still`).toBe(at);
+        expect(bag.st, what).toBe(past ? 'recover' : 'chain');
+      }
+    }
+  }, LIMIT_MS);
+});
+
+describe('the twenty-sixth sweep: the count of a flock when a wall stops one of it (ENEMIES-elites.md l.143, "bolts clip individually at walls ... capped at one Hit total"; l.341; play.ts `tick`: "it lands nothing for its group and its flock flies on, one fewer")', () => {
+  // The count is the hand's own key (Hazard.own.flock), read here because no ride of one body differs: no card
+  // of the 32 has two flocks on the ground at once (STATED, by a probe that is no test).
+  const FLOCKS = PLAYS.filter((play) => cardOf(makeEliteBed(eliteOf(play.heading), false, true), play.heading).acts.some((a) => a.marks.some((m) => m.form === 'shot' && m.group > 0)));
+
+  it('the one stopped takes one from the count of its own flock alone: a mark that is no shot gains no count, and another body\'s flock of the same cast and group, still warned, keeps its own', () => {
+    let asked = 0;
+    for (const veteran of [false, true]) {
+      for (const play of FLOCKS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        // A card whose shots fly in a group as a veteran's alone has no flock in its plain form.
+        if (!cardOf(bed, play.heading).acts.some((a) => a.marks.some((k) => k.form === 'shot' && k.group > 0))) continue;
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        start(bed, play.heading);
+        const what = `${play.heading}${veteran ? ', veteran' : ''}`;
+        const flown = (): Hazard[] => bed.hazards().filter((h) => h.own['form'] === 'shot' && h.phase === 'live' && Number(h.own['flock']) > 0);
+        const toFlight = loopBound(bed, `a flock of ${play.heading} in flight`);
+        while (flown().length === 0) {
+          toFlight();
+          bed.step();
+        }
+        const h = flown()[0]!;
+        const m = h.own['m'] as unknown as { x: number; y: number; ux: number; uy: number; len: number; r: number };
+        const mine = (o: Hazard): boolean => o.ownerId === h.ownerId && o.own['form'] === 'shot' && o.own['cast'] === h.own['cast'] && o.own['g'] === h.own['g'];
+        const flock = Number(h.own['flock']);
+        const plain = addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Hit', phase: 'tell', shape: { kind: 'circle', x: m.x, y: m.y, r: 0 }, liveAt: NEVER, endAt: NEVER, once: true, own: {} });
+        const other = addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Hit', phase: 'tell', shape: { kind: 'circle', x: m.x, y: m.y, r: 0 }, liveAt: NEVER, endAt: NEVER, once: true, own: { elite: true, form: 'shot', harm: true, g: h.own['g']!, cast: h.own['cast']!, flock, m: { k: 'stand' } } });
+        const before = new Map(bed.state.hazards.filter((o) => !mine(o)).map((o) => [o.id, 'flock' in o.own ? Number(o.own['flock']) : null]));
+        bed.state.field.solids = [{ id: 0, class: 'wall', shape: { kind: 'circle', x: m.x + m.ux * half(m.len), y: m.y + m.uy * half(m.len), r: m.r } }];
+        const ends = h.endAt;
+        let stopped = 0;
+        const toWall = loopBound(bed, `the wall in the way of ${play.heading}`);
+        while (h.phase !== 'spent') {
+          toWall();
+          bed.step(1, () => {
+            stopped += bed.state.hazards.filter((o) => mine(o) && o.phase === 'spent').length;
+            // Each of the flock still in flight counts the flock less those the wall stopped so far.
+            for (const o of bed.state.hazards) if (mine(o) && o.phase !== 'spent') expect(o.own['flock'], `${what}, tick ${bed.state.clock.tick}: the flock flies on, fewer by those stopped`).toBe(flock - stopped);
+            for (const o of bed.state.hazards) if (before.has(o.id)) expect('flock' in o.own ? Number(o.own['flock']) : null, `${what}, tick ${bed.state.clock.tick}: the count of a mark not of the flock (${String(o.own['form'])})`).toBe(before.get(o.id));
+          });
+        }
+        expect(bed.state.clock.tick, `${what}: the wall stopped the shot before its flight's own end`).toBeLessThan(ends);
+        expect(stopped, `${what}: the wall stopped some of the flock`).toBeGreaterThan(0);
+        expect(['flock' in plain.own, other.own['flock']], `${what}: the two marks of no part in it`).toEqual([false, flock]);
         asked += 1;
       }
     }
