@@ -2,6 +2,139 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 3:22 AM (clock read) MT: THE FIRST PICTURE OF A RIDE IS THE HUD OVER A BLACK FIELD, ON THE CURE 9e461318 AND ON AN OLDER MAIN (57b00891) ALIKE: 8 TO 11 PICTURES, ABOUT A SECOND, ON MY SOFTWARE-DRAWN PAGE
+
+### WHAT CAME (STATED by the seats)
+
+- Floor reader 10, 3:12 AM (low): after its fetch of trial/t65 13,993 MB free, packs 27, prune-packable 5. The ride that paused itself with nothing pressed: read by it on both pages, 12 of 20 tries each; it is the plan's stall rule on slow software pictures (`accumulator.ts` l.56, `core.ts` `frame()`); no blur and no visibilitychange came. The whole is with the lead and the keeper. NOT READ by me in source.
+- The lead, pr78, 3:14 AM: my measure of 3:05 AM is taken; the fifth waits on the landing builder alone (he pushes the candidate as trial/t65b and names me its sha, then my checks on it as he asks). ONE LOOK MEANWHILE: screens helper 3 saw that the first picture laid as a ride shows the HUD over a black field and that the field comes with the next picture; one line to the lead, the landing builder and the keeper on whether I see it on the cure, and on main too if I hold a built page of main; floor reader 8 is asked the same of main. The paused rides stay with floor reader 10.
+
+### THE LOOK (MEASURED, each run alone, no other browser on the seat)
+
+- The probe, `/tmp/k1-first-picture.mjs` (94 lines, md5 below, WHOLE under this entry): run in a tree whose dist is built, the wide window; it lays a `requestAnimationFrame` callback behind the game's own and, while switched on, copies the game's canvas (one canvas on the page) into a 480x270 canvas on EVERY picture the page draws, keeping what `window.game.laid()` names, the steps (`state().clock.tick`), `world().painted`, the mean light of the whole picture and of the middle of the field (x 25 to 75 %, y 30 to 75 %; 0 to 255), the alpha, and a small JPEG. Two rides: from the Title, and from the Loadout after the first ride is left. The method holds: the menu pictures read with light and alpha 255, and the page-frame numbers read without a gap across the turn.
+- ON THE CURE `9e461318ffb46dd7d5257289e607850ebeac3938` (dk-ra detached there, its own dist), probe exit 0, faults of the page 0:
+
+  | ride | last menu picture | first picture laid as the ride | black pictures | until the land comes | the first picture with the land |
+  |---|---|---|---|---|---|
+  | from the Title | title/first_ride, light 33.7 / middle 39.5 | teach_captions/teach_ride, steps 0, painted false, light 6.9 / middle 2.6 | 8 | 1,357 ms | steps 0, painted true, light 117.7 / middle 122 |
+  | from the Loadout | loadout/save_a, light 48.4 / middle 47.8 | teach_captions/teach_ride, steps 0, painted false, light 6.9 / middle 2.6 | 11 | 1,001 ms | steps 0, painted true, middle 122 |
+
+  LOOKED AT (the Title's four pictures on both pages and the Loadout's first black one on the cure; the Loadout's first lit picture was not kept as a JPEG, its figures alone say it): the black pictures hold the HUD whole (level, life 100 / 100, the clock 00:00, the two counts, the pause button, the slots) and the caption "Hold to ride" over a field of plain black; the first lit picture holds the land and the knight under the same HUD.
+- ON AN OLDER MAIN: `dk-pr7/dist` was built Dec 10 at 6:09 AM MT (13:09 UTC by `ls`) while dk-pr7 stood on `e6f6900b6450f9c037ca2cf09679fdaeeae5e08b` (READ from the reflog: the merge at 12:44 UTC, the next commit at 13:09 UTC), whose second parent is main `57b00891ece29f0883179de1aeb3f2093a1a3a6c` (the third round); `git diff --no-renames --name-only 57b00891 e6f6900b -- src assets pipeline index.html vite.config.ts package.json` prints nothing (MEASURED). The same probe run in dk-pr7, exit 0, faults of the page 0: from the Title 8 black pictures, 1,347 ms; from the Loadout 10 black pictures, 908 ms; the same lights (6.9 / 2.6), painted false then true. So the cure did not bring it; it is older than the fourth round. Its dist of that hour is taken as that tree's by the two times alone: no stamp in the dist names a head (LOOKED: none found at its top).
+- MAIN caf5e0f3 ITSELF: NOT READ by me, I hold no built page of it; it is floor reader 8's reading.
+- WHAT I DO NOT SAY: whether a player's device shows it. On this seat the pictures are software-drawn and come 40 to 850 ms apart, and the land's first painting may be one such slow picture; on a device a picture is 16 ms. How many pictures a device shows black is UNKNOWN; that the first picture laid as the ride is black with painted false is MEASURED, twice, on two heads.
+- Pictures and frames: `/tmp/k1-black/cure/`, `/tmp/k1-black/old-dec10/` (JPEGs of pictures -4 to +8 round the turn, `<ride>-frames.json`), outputs `/tmp/k1-black/cure.out`, `/tmp/k1-black/old-dec10.out`; the two sheets mailed: `/tmp/k1-black/first-picture-cure-9e461318-title.jpg`, `/tmp/k1-black/first-picture-older-main-57b00891-title.jpg`. None of it stands in the tree.
+
+### MAILS OF THIS STRETCH
+
+- 3:20 AM, high, to the lead, the landing builder and the keeper (/root/phase1_mapper), each delivered: the one line of pr78 with the cure's figures and the Title's sheet; main NOT READ, whether the cure brought it UNKNOWN from my seat.
+- 3:21 AM, high to the lead, low to the landing builder and the keeper, each delivered: one line more, the older main 57b00891 does the same, with its figures and its sheet; so the cure did not bring it.
+
+### WHAT STANDS
+
+- dk-ra DETACHED at 9e461318 with its dist, until the landing builder's step on trial/t65b (its full sha about 3:58 AM): df, fetch by sha, detached checkout, `npm run build`, then `node tests/doorways/picture-memory-check.mjs` without `--write`, alone, timed; answer to him and the lead with sha, command, exit code, seconds. Then dk-ra back on `agent/packs-menus-most` (860c6ba1).
+- 11,720 MB free at about 3:20 AM (MEASURED by df before the second run).
+- Owed after this round, the lead's yes of pr75: my two cures of the check, a failing test first, ONE head. NOT DONE: the offers of `git prune-packed` to the seats named in the entry of 2:58 AM; the rows that wait for the fifth on main.
+
+### THE PROBE, WHOLE (`/tmp/k1-first-picture.mjs`, md5 9ae575583938e08b00e8103c8b67f303)
+
+```js
+// K1 probe (the lead's pr78): THE FIRST PICTURE LAID AS A RIDE. Is the HUD drawn over a black field, the field coming with the next picture?
+// node /tmp/k1-first-picture.mjs <out folder>     (run in the tree, dist built; wide window; writes small JPEGs and frames.json into the out folder alone)
+// HOW: after the page stands, a callback of the page's own animation frames is laid AFTER the game's (it asks for its next frame at its own end, so it
+// stays behind the game's in every frame). In it the game's canvas, as the game has just drawn it, is laid into a 480x270 canvas of the probe's own and read:
+// the screen laid, the ride's step, the mean light (0 to 255) of the whole and of the middle of the field (x 25 to 75 %, y 30 to 75 %), and a JPEG of it.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve, join } from 'node:path';
+const here = (p) => pathToFileURL(resolve(p)).href;
+const OUT = process.argv[2] ?? '/tmp/k1-black';
+mkdirSync(OUT, { recursive: true });
+const { launch, serveDist } = await import(here('tools/browser.mjs'));
+const { openedAs } = await import(here('tests/doorways/window-opened.mjs'));
+const { standInRoads } = await import(here('tests/doorways/stand-in-roads.mjs'));
+const { liveScreens } = await import(here('tests/doorways/live-screens.mjs'));
+const LIVE = liveScreens();
+const ROADS = standInRoads(LIVE);
+const site = await serveDist();
+const { browser } = await launch({});
+const context = await browser.newContext(openedAs('wide').context);
+const page = await context.newPage();
+const faults = []; page.on('pageerror', (e) => faults.push(String(e.message)));
+await page.goto(site.url);
+await page.evaluate(async () => { await window.showcase.ready; });
+const wait = (ms) => new Promise((d) => setTimeout(d, ms));
+const laid = () => page.evaluate(() => { const g = window.game; return String(g.laid ? g.laid() : `${g.screen().id}/`); });
+await page.evaluate(() => {
+  const K = (window.__k1 = { on: false, frames: [], n: 0, canvases: document.querySelectorAll('canvas').length });
+  const small = document.createElement('canvas'); small.width = 480; small.height = 270;
+  const pen = small.getContext('2d', { willReadFrequently: true });
+  const light = (d, x0, y0, x1, y1) => { let s = 0, a = 0, c = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = (y * 480 + x) * 4; s += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; a += d[i + 3]; c += 1; } return [Math.round((s / c) * 10) / 10, Math.round(a / c)]; };
+  const turn = () => {
+    K.n += 1;
+    if (K.on && K.frames.length < 600) {
+      const all = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height);
+      const g = window.game;
+      pen.clearRect(0, 0, 480, 270);
+      pen.drawImage(all[0], 0, 0, 480, 270);
+      const d = pen.getImageData(0, 0, 480, 270).data;
+      const [whole, alpha] = light(d, 0, 0, 480, 270);
+      const [field] = light(d, 120, 81, 360, 202);
+      K.frames.push({ n: K.n, t: Math.round(performance.now()), laid: String(g.laid ? g.laid() : `${g.screen().id}/`), steps: g.state()?.clock?.tick ?? null, painted: g.world?.().painted ?? null, whole, field, alpha, jpg: small.toDataURL('image/jpeg', 0.8) });
+    }
+    requestAnimationFrame(turn);
+  };
+  requestAnimationFrame(turn);
+});
+const press = async (screen, id) => {
+  const on = [screen].flat();
+  for (let i = 0; i < 600; i++) {
+    const ok = await page.evaluate(([o, c]) => { const g = window.game; const l = String(g.laid ? g.laid() : `${g.screen().id}/`); if (!o.some((s) => l.startsWith(`${s}/`))) return false; try { return g.controls().some((b) => b.id === c) && g.pressControl(c); } catch { return false; } }, [on, id]);
+    if (ok) return true;
+    await wait(100);
+  }
+  console.log(`NOT PRESSED ${id} on ${on.join(' or ')}: ${await laid()} is laid`); return false;
+};
+const walk = async (road) => {
+  for (let i = 0; i < road.length; i++) {
+    const later = road.slice(i + 1).flatMap(([on]) => on);
+    const l = await laid();
+    if (later.some((f) => l.startsWith(`${f}/`))) continue;
+    if (!(await press(road[i][0], road[i][1]))) process.exit(1);
+    await wait(300);
+  }
+};
+// One ride watched: the frames from just before its last press until the ride has gone some steps (or 10 s).
+const watch = async (name, road) => {
+  await walk(road.slice(0, -1));
+  await wait(2500);
+  await page.evaluate(() => { window.__k1.frames = []; window.__k1.on = true; });
+  await wait(400);
+  await walk(road.slice(-1));
+  for (let i = 0; i < 100; i++) { if ((await page.evaluate(() => window.game.state()?.clock?.tick ?? -1)) >= 12) break; await wait(100); }
+  await wait(600);
+  const frames = await page.evaluate(() => { window.__k1.on = false; return window.__k1.frames; });
+  const first = frames.findIndex((f) => LIVE.some((s) => f.laid.startsWith(`${s}/`)));
+  console.log(`== ${name}: ${frames.length} frames read; the first laid as a ride is frame ${first} of them; canvases on the page ${await page.evaluate(() => window.__k1.canvases)}`);
+  frames.forEach((f, i) => {
+    const near = first >= 0 && i >= first - 4 && i <= first + 8;
+    if (near) writeFileSync(join(OUT, `${name}-${String(i).padStart(3, '0')}.jpg`), Buffer.from(f.jpg.split(',')[1], 'base64'));
+    if (near || i === 0 || i === frames.length - 1) console.log(`  ${i === first ? '>>' : '  '} frame ${i} (page frame ${f.n}, ${f.t} ms): laid ${f.laid}, steps ${f.steps}, the land painted ${f.painted}, light of the whole ${f.whole}, of the middle of the field ${f.field}, alpha ${f.alpha}`);
+  });
+  writeFileSync(join(OUT, `${name}-frames.json`), JSON.stringify(frames.map(({ jpg, ...f }) => f), null, 1) + '\n');
+  return first;
+};
+await watch('title', ROADS[0].in);
+// Left for the Main menu as the check leaves it; a ride that paused itself is on its Pause already.
+await walk(ROADS[0].out);
+for (let i = 0; i < 300 && !(await laid()).startsWith(`${ROADS[0].menu}/`); i++) await wait(100);
+await wait(3000);
+await watch('loadout', ROADS[1].in);
+console.log(`faults of the page: ${faults.length}${faults.length ? `: ${faults.join(' | ').slice(0, 300)}` : ''}`);
+await context.close(); await browser.close(); await site.close?.();
+process.exit(0);
+```
+
 ## Dec 11, 2026, 3:06 AM (clock read) MT: THE CURE'S HEAD 9e461318 MEASURED ON MY SEAT: THE WIDE STAND-IN CHECK EXIT 0 IN 148.1 s, AND NO LATE ASK ON EITHER ROAD (FROM THE LOADOUT, RESUMED FROM MAIN)
 
 ### WHAT CAME (STATED by the seats)
