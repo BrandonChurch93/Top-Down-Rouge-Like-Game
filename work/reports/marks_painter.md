@@ -42,6 +42,29 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 238, 4:15 AM MT, Dec 11: A COUNT OF MARKS 237 MENDED (MY FAULT). edge-fade.ts's SIX HAND-MADE WRONG CHANGES ARE JUDGED: FIVE STAND IN PLACES NO TEST'S MARK REACHES, ONE LAYS THE SAME PARTS.
+
+Clock reads: 4:08:03 AM (the sweep started again), 4:10:44 AM, 4:14:47 AM, 4:15 AM MT (this block).
+
+MY FAULT, mended here: MARKS 237, the test's comment and my mail to the keeper said "22 of 1,760 walked places". TRUE, MEASURED again: 11 places of 3,520 (880 a mark, four marks); at each the fading box of both colours of the line, so 22 parts (`out/work/marks/a39/over1.tsv`, `dump.txt`). I counted parts as places and halved the places.
+
+WHAT IS IN THIS COMMIT: the comment of the four rows in `tests/world/marks/edge-fade.test.ts` (no code), this record. MEASURED: tsc 0; the four rows pass (`a39/fine2.log`). The whole chain NOT run for a comment.
+
+THE SIX (O2699), each a wrong change of `src/world/marks/edge-fade.ts` that passes every test
+- MEASURED, the parts: the true file against each of the six at 7,040 lays (3,520 places of a body about the joins of four marks, two ticks), 821,524 parts, each number to 1e-7: 0 lays differ, for all six (`a39/dump.txt`).
+- MEASURED, how often the changed place is reached in the fade's five test files, the 7,040 lays among them (`a39/count.txt`, `count2.txt`):
+  - M3, M4 (the reach past a whole join laid alone): a reach asked 188 and 173 times, laid alone 0 times.
+  - M9 (the weaker of a join's two ends): 14,299 joins asked, the two ends differ 0 times.
+  - M16 (a join of more than two ends, of one piece's two ends, or with an end taken): 16,132 asked, 0 of any.
+  - M17 (a reach with no join): 164,236 asked, 0.
+  - M10 (a taken join's strength asked): reached 1,628 times; the same parts.
+- JUDGED: five are places no mark of the tests reaches; one is reached and lays the same. No test can fail them on these marks. UNKNOWN: whether a mark of the game can reach them. NOT touched: the five places stay as they are; whether to keep them as guards or cut them is a row for later, named to the keeper.
+- One run's worker of edge-fade-cost was ended by a signal beside the sweep; run again alone it passed (24 rows). Cause UNKNOWN.
+
+THE SWEEP: edge-fade.ts's list of wrong changes made again from the cured file (2,205 to 2,209); started again 4:08:03 AM; shapes.ts goes on.
+
+OWED: O2699 goes on. To the keeper: the count mended; the five unreached places as a row for later.
+
 ## MARKS 237, 4:07 AM MT, Dec 11: A FADING BOX WAS LAID A HAIR OVER THE WHOLE STRENGTH: FOUND BY A WALK, CURED (4 LINES OF src). THE STILL OF LAND 1'S UPPER GATE FOR THE LEAD (mp196).
 
 Clock reads: 3:26:04 AM, 3:36:51 AM (the sweep stopped, the shadows laid true), 3:48:20 AM (the scene's head fetched), 3:57:51 AM (the still mailed), 3:58:16 AM (the chain begun), 4:06:46 AM (ended, read after), 4:07 AM MT (this block).

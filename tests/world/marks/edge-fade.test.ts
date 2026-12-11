@@ -809,9 +809,10 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
     });
 
     // A body walked in fine steps (MARKS 237): out along each side from the join and away from the join's
-    // middle on eight ways, to 1.4 lengths of the fade. Before the cure of that block a fading box was laid
-    // at 22 of these 1,760 places a hair OVER the whole strength (1 + 3e-15 to 1 + 2e-14: a ramp's end
-    // reckoned along a round side's steps). Of every part laid: a strength above nothing and never over the whole.
+    // middle on eight ways, to 1.4 lengths of the fade: 880 places a mark, 3,520 over the four marks. Before
+    // the cure of that block, at 11 of them, the fading box of each of the line's two colours was laid a hair
+    // OVER the whole strength (1 + 3e-15 to 1 + 2e-14: a ramp's end reckoned along a round side's steps).
+    // Of every part laid: a strength above nothing and never over the whole. (MARKS 238 mends the count.)
     it(`${shape}: WALKED FINE along each side and away from the join's middle: no part is laid over the whole strength, none at nothing`, () => {
       const { sides, mid } = joinOf(mark);
       const boxes: LaidBox[] = [];
