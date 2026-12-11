@@ -34,6 +34,7 @@ import { CAP_SHOWN } from '../../../scenes/level/ground-step';
 import * as groundStep from '../../../scenes/level/ground-step';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
+import { shapeBox } from '../../../sim/contract/state';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
 import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unregister } from '../../index';
 import type { WorldDoor } from '../../index';
@@ -77,7 +78,7 @@ import { lanceTimes } from '../../../sim/weapons/knight_lance';
 import { GLINT, drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts, QuarrelLook } from './quarrel';
 import { MUSTER_TRIAL, musterBandTrial } from './muster';
-import { musterRow } from './muster-row';
+import { musterBandCapsule, musterRow } from './muster-row';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../muster';
 import type { MusterLook } from './muster';
 import { KEG as KEG_LOOK, KEG2 as KEG2_LOOK, KEG_FRAME, kegAt, kegBlast, kegFlight, kegRoll, kegSize, kegView, kegViewAt, rollFrame } from './kegs';
@@ -418,9 +419,9 @@ let quarrelled: Quarrelled | null = null;
  * THE MUSTER LINE'S ROW, A SHEET'S STAND-IN, NOTHING OF IT IN THE GAME (dev/muster.ts; `musterHere`). No main lists the
  * band yet (the scene's row of Dec 6, 2026, 3:24 PM MT), and this page rides a level, not a boss's fight: the two sides
  * of the row are stand-in hazards laid in a copy of the state as the rules lay them on a marching tick (a copy of
- * src/sim/boss/warlord.ts, rowReach and rowOf, AS THEY STAND SINCE de73a091: the capsule's far tip ON the wall on the
- * row's middle line, by the lead's ruling of Dec 8, 2026, 6:12 AM MT; dev/muster-row.ts, moved after the rules by his
- * order of 9:04 AM MT and held to them by a check), read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
+ * src/sim/boss/warlord.ts, rowReach and rowOf, AS THEY STAND SINCE 822b148c: each side the contract's BOX from the
+ * aisle's edge to the wall, by the lead's order br196 of Dec 11, 2026, 7:54 AM MT; dev/muster-row.ts, moved after the
+ * rules and held to them by a check; the band's own capsule is the scene's working from that box, musterBandCapsule there), read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
  * round the knight, and NO WALL is drawn), each with a printed mark of the family `stampede`: the floor still to be
  * struck on its side, from the row's back to the far wall (square at the page's wall, where the game's is cut round).
  * The marks' painter draws them. The band is the item the scene will list (kind `burst`, look 'muster.band', form
@@ -3183,21 +3184,26 @@ const effectsDev = {
     const front = -R + (R + R) * opts.share;
     const hazards: unknown[] = [], items: WorldItem[] = [], sides: Record<string, unknown>[] = [];
     [1, -1].forEach((side, n) => {
-      // src/sim/boss/warlord.ts, rowReach and rowOf, line for line as they stand since de73a091 (dev/muster-row.ts; its check holds the copy to the rules)
-      const { from, along, aisle: edge, r, near, far } = musterRow(R, deep, gapL, opts.gap, side, front);
+      // src/sim/boss/warlord.ts, rowReach and rowOf, line for line as they stand since 822b148c (dev/muster-row.ts; its check holds the copy to the rules):
+      // the side's BOX from the aisle's edge to the wall, or a point without size where the side has no floor
+      const row = musterRow(R, deep, gapL, opts.gap, side, front);
+      const { from, along, aisle: edge } = row;
+      const boxA = at(along, side * row.near), boxB = at(along, side * row.far);
+      // the band's capsule, the picture's (dev/muster-row.ts, musterBandCapsule: the scene builder's working for a box, his mail of Dec 11, 2026, 10:34 AM MT)
+      const { r, near, far } = musterBandCapsule(row);
       const a = at(along, side * near), b = at(along, side * far);
       const id = MUSTER_STAND_IN_ID - n;
       const times = { tellAt: now - gone - tellTicks, liveAt: now - gone, endAt: now - gone + marchTicks, once: false, raw: 1, own: {} };
       const who = { ownerId: -1, owner: 'boss', attack: kitCard('W4').name, class: 'Hit', phase: 'live' };
-      const shape = { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+      const shape = row.half > 0 ? shapeBox(boxA.x, boxA.y, boxB.x, boxB.y, row.half) : { kind: 'capsule', x0: boxA.x, y0: boxA.y, x1: boxA.x, y1: boxA.y, r: 0 };
       // the side's printed mark: the floor still to be struck, from the row's back to the far wall, from the aisle's edge to the page's wall
       const mid = at((from + R) / 2, side * (edge + R) / 2);
       const box = R > edge && R > from ? { kind: 'box', x: mid.x, y: mid.y, hx: (ux * (R - from)) / 2, hy: (uy * (R - from)) / 2, w: (R - edge) / 2 } : null;
       if (box) hazards.push({ id, ...who, shape, ...times, mark: { kind: 'stampede', shape: box, from: times.tellAt } });
-      if (opts.show === 'today' && r > 0) hazards.push({ id: id - 10, ...who, shape, ...times });
+      if (opts.show === 'today' && row.half > 0) hazards.push({ id: id - 10, ...who, shape, ...times });
       if (r > 0) items.push({ kind: 'burst', look: 'muster.band', form: 'live', id, x: a.x, y: a.y, x2: b.x, y2: b.y, size: r, angle: opts.way, t: opts.share, value: side } as unknown as WorldItem);
       const e0 = at(along, side * edge);
-      sides.push({ side, id, r, rPx: Math.round(r * k * 100) / 100, firstPx: px(a.x, a.y), secondPx: px(b.x, b.y), aisleEdgePx: px(e0.x, e0.y), longL: far - near, markBox: box, markBoxMidPx: box ? px(box.x, box.y) : null });
+      sides.push({ side, id, r, rPx: Math.round(r * k * 100) / 100, firstPx: px(a.x, a.y), secondPx: px(b.x, b.y), aisleEdgePx: px(e0.x, e0.y), longL: far - near, rowBox: row.half > 0 ? { half: row.half, halfPx: Math.round(row.half * k * 100) / 100, firstPx: px(boxA.x, boxA.y), secondPx: px(boxB.x, boxB.y), widestL: row.widest } : null, markBox: box, markBoxMidPx: box ? px(box.x, box.y) : null });
     });
     const m: Mustered = { tick: now, hazards, items, show: opts.show, was: [] };
     mustered = m;
@@ -3221,7 +3227,7 @@ const effectsDev = {
       if (band) register(kind, it.look, it.form, (item, sink) => { painter(item, sink); if (item.id === last) for (const b of m.items) band(b, sink); });
     }
     return {
-      by: "the dev page: a stand-in row of the Muster Line on open floor (no ring's wall), the rules' own capsules a side and a printed Stampede box a side; the band is the item the scene will list, handed to a trial of dev/muster.ts",
+      by: "the dev page: a stand-in row of the Muster Line on open floor (no ring's wall), the rules' own box a side (822b148c) and a printed Stampede box a side; the band is an item of the scene's words as the scene works it from that box (its first middle the half width out from the aisle's edge, its second the box's far end; no wall here, nothing cut), handed to a trial of dev/muster.ts",
       pxPerL: k, way: opts.way, gapL: opts.gap, share: opts.share, show: opts.show, frontL: front, ringL: R, deepL: deep, aisleL: gapL, ringPx: px(ring.x, ring.y), marchTicks, tellTicks,
       // what the register answers the scene for a burst (read here, in the page, where the packs are entered): the death's line answers a look no one names, in the
       // form `live` too, so `lookFor` is never null for a burst; the band's own line is a painter other than that one
