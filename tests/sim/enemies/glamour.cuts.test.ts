@@ -275,3 +275,236 @@ describe('Fae Glamour: "translate the copy by the carrier\'s actual movement wit
     expect(moved).toBeGreaterThan(0);
   });
 });
+
+/** A Gloam Hound on the bearing `dir` of the rider, `past` beyond its card's range of him. */
+function putAt(bed: Bed, dir: Vec, past: number): Enemy {
+  const rider = bed.state.rider.pos;
+  const probe = bed.put(idOf(bed, HOUND), 'regular', { x: rider.x, y: rider.y });
+  const far = bodyDef(bed.data, probe.body, probe.form).cards[0]!.rangeL + past;
+  enemies.remove(bed.state, bed.ctx, probe.id, 'silent');
+  return bed.put(idOf(bed, HOUND), 'regular', { x: rider.x + dir.x * far, y: rider.y + dir.y * far });
+}
+
+/** The offset of a hound's copy, read of a body put and taken away. */
+function houndOffset(bed: Bed): number {
+  const probe = bed.put(idOf(bed, HOUND), 'regular', { ...bed.state.rider.pos });
+  const span = copyOffset(probe);
+  enemies.remove(bed.state, bed.ctx, probe.id, 'silent');
+  return span;
+}
+
+const placeOf = (e: Enemy): unknown => e.ai['place'];
+const unit = (v: Vec): Vec => {
+  const len = Math.hypot(v.x, v.y);
+  return { x: v.x / len, y: v.y / len };
+};
+
+describe('Fae Glamour: the wait for the copy\'s point (l.595; the lead\'s ruling O1029), with the rider off the origin and the walk off the axes', () => {
+  // glamour.ts l.522 (`look`: whether the body came nearer the rider) and l.633 to l.645 (`reaches`): every
+  // older test of the wait stands the rider at about the origin and walks the body along an axis, where a
+  // rule that added the rider's place for taking it, or read one axis for the other, answers the same.
+  // The ruling: "A carrier whose point is still too far goes on approaching with its copy though its boots
+  // are in range ..., then steps"; "The copy ends and the plain attack is tried from the boots ... where
+  // approaching does not bring it into range". The PICK of the module tells that last case: the card may
+  // begin "from the same bearing of the rider at a distance the point comes to on the body's straight walk
+  // to him (the feet's own distance, or the nearest the point comes with the body pressed to the knight,
+  // whichever is farther)".
+  const SLACK = 1 / 100;
+  /** The quarters the hound comes from; its walk to the rider is a turn off each, on neither axis. */
+  const QUARTERS: readonly Vec[] = [{ x: 3 / 5, y: 4 / 5 }, { x: -3 / 5, y: 4 / 5 }, { x: -3 / 5, y: -4 / 5 }, { x: 3 / 5, y: -4 / 5 }];
+  const TURN = { cos: 12 / 13, sin: 5 / 13 };
+
+  /**
+   * A hound held from its own hand with a whole copy, the rider set down away from the origin on both axes
+   * before it came. `walkTo(d)`: the body set on its line to the rider (a turn off the bearing it came
+   * from, toward its copy, so that the copy's point lies farther along that line than the feet and aside of
+   * it), a stride beyond `d`, and then walked that stride at him by the host's step, a tick after each.
+   * `band(lo, hi)`: a hand's answer for a card that may begin with the feet from `lo` to `hi` of the rider
+   * and on the bearing of the copy's point from him, or as near that bearing as the feet stood when asked.
+   */
+  function held(dir0: Vec) {
+    const bed = bedAt();
+    const span = houndOffset(bed);
+    const home = { x: bed.state.view.x + span * 6, y: bed.state.view.y + span * 5 };
+    expect(Math.min(Math.abs(home.x), Math.abs(home.y))).toBeGreaterThan(span * 4);
+    setRider(bed, home);
+    const e = putAt(bed, dir0, span);
+    for (let i = 0; i <= graceTicks(bed) + bed.ctx.data.stepHz && !(copyOf(bed.state, e) && formed(bed.state, copyOf(bed.state, e)!)); i++) {
+      still(e);
+      bed.step(1);
+    }
+    const h = copyOf(bed.state, e)!;
+    expect(h && formed(bed.state, h)).toBe(true);
+    e.slowMult = 1;
+    e.stunUntil = Number.MAX_SAFE_INTEGER;
+    const off = { x: at(h).x - e.pos.x, y: at(h).y - e.pos.y };
+    expect(gap(off, { x: 0, y: 0 })).toBeCloseTo(span, 9);
+    const aside = unit(off);
+    const out = { x: dir0.x * TURN.cos + aside.x * TURN.sin, y: dir0.y * TURN.cos + aside.y * TURN.sin };
+    expect(Math.hypot(out.x, out.y)).toBeCloseTo(1, 9);
+    expect(Math.min(Math.abs(out.x), Math.abs(out.y))).toBeGreaterThan(SLACK);
+    /** How far of the rider the copy's point stands with the feet `t` from him on the line. */
+    const pointAt = (t: number): number => Math.hypot(out.x * t + off.x, out.y * t + off.y);
+    const pressed = e.radius + riderRadius(bed);
+    const set = (d: number): void => {
+      e.pos = { x: home.x + out.x * d, y: home.y + out.y * d };
+      e.prev = { ...e.pos };
+      bed.step(1);
+    };
+    const host = hostOf(bed.state, bed.ctx);
+    const walkTo = (d: number): void => {
+      const stride = e.radius / 2;
+      set(gap(e.pos, home));
+      set(d + stride);
+      expect(host.step(e, -out.x * stride, -out.y * stride)).toBe(1);
+      bed.step(1);
+      expect(gap(e.pos, home)).toBeCloseTo(d, 9);
+      expect(gap(at(h), home)).toBeCloseTo(pointAt(d), 9);
+      expect([glamourStage(e), formed(bed.state, h), h.phase]).toEqual(['copy', true, 'tell']);
+    };
+    const band = (lo: number, hi: number) => {
+      const aim = unit({ x: at(h).x - home.x, y: at(h).y - home.y });
+      const least = out.x * aim.x + out.y * aim.y;
+      const cone = least - (1 - least) * SLACK;
+      const ready = (): [] | null => {
+        const from = gap(e.pos, home);
+        if (from < lo || from > hi) return null;
+        return ((e.pos.x - home.x) * aim.x + (e.pos.y - home.y) * aim.y) / from >= cone ? [] : null;
+      };
+      return { ready, ask: (): boolean => glamour.start!(bed.state, bed.ctx, host, e, ready) };
+    };
+    return { bed, e, h, home, pressed, pointAt, walkTo, band };
+  }
+
+  it.each(QUARTERS)('from the quarter %o: the feet in range and the point beyond it, the feet\'s own distance in range on the point\'s bearing: the rule waits, the copy stands and no place is taken', (dir0) => {
+    const { e, h, pressed, pointAt, walkTo, band } = held(dir0);
+    const d = pressed + copyOffset(e) * 2;
+    // The nearest the point comes on the walk is nearer than the feet stand: the feet's own distance is asked.
+    expect(pointAt(pressed)).toBeLessThan(d);
+    expect(pointAt(d)).toBeGreaterThan(d);
+    walkTo(d);
+    const { ready, ask } = band(d * (1 - SLACK), (d + pointAt(d)) / 2);
+    expect(ready()).not.toBeNull();
+    expect(ask()).toBe(true);
+    expect([glamourStage(e), placeOf(e), h.phase]).toEqual(['copy', undefined, 'tell']);
+  });
+
+  it.each(QUARTERS)('from the quarter %o: the feet nearer than the point ever comes: the rule waits where the card\'s range holds the nearest the point comes with the body pressed to the knight, by a hundredth', (dir0) => {
+    const { e, h, pressed, pointAt, walkTo, band } = held(dir0);
+    const nearest = pointAt(pressed);
+    expect(nearest).toBeGreaterThan(pressed);
+    const d = (pressed + nearest) / 2;
+    const point = pointAt(d);
+    expect(point).toBeGreaterThan(nearest);
+    walkTo(d);
+    const { ready, ask } = band(pressed, nearest + (point - nearest) * SLACK);
+    expect(ready()).not.toBeNull();
+    expect(ask()).toBe(true);
+    expect([glamourStage(e), placeOf(e), h.phase]).toEqual(['copy', undefined, 'tell']);
+  });
+
+  it.each(QUARTERS)('from the quarter %o: the feet nearer than the point ever comes: the copy ends where the card\'s range falls short of that nearest by a hundredth, and the card is the feet\'s', (dir0) => {
+    const { e, h, pressed, pointAt, walkTo, band } = held(dir0);
+    const nearest = pointAt(pressed);
+    const d = (pressed + nearest) / 2;
+    walkTo(d);
+    const { ready, ask } = band(pressed, nearest - (nearest - d) * SLACK);
+    expect(ready()).not.toBeNull();
+    expect(ask()).toBe(false);
+    expect([glamourStage(e), placeOf(e), h.phase, h.own['out']]).toEqual(['over', undefined, 'spent', 'end']);
+  });
+});
+
+describe('Fae Glamour: the step (l.596), walked off the axes', () => {
+  // glamour.ts l.758 and l.809: the body's speed on the tick the step begins and on each tick of its walk.
+  // The older tests walk the hound along one axis and read its place alone.
+  /** Eight bearings off the axes, two to a quarter. */
+  const BEARINGS: readonly Vec[] = [{ x: 3 / 5, y: 4 / 5 }, { x: 4 / 5, y: 3 / 5 }, { x: -3 / 5, y: 4 / 5 }, { x: -4 / 5, y: 3 / 5 }, { x: -3 / 5, y: -4 / 5 }, { x: -4 / 5, y: -3 / 5 }, { x: 3 / 5, y: -4 / 5 }, { x: 4 / 5, y: -3 / 5 }];
+
+  it('a hound "plants the real leading foot" on the tick its step begins (it stands, at no speed), then walks to the copy\'s locked point, its speed each tick the tick\'s own travel on both axes', () => {
+    let stepped = 0;
+    for (const dir of BEARINGS) {
+      const name = `bearing ${dir.x}, ${dir.y}`;
+      const bed = bedAt();
+      const e = put(bed, 0, dir);
+      const hz = bed.ctx.data.stepHz;
+      let h: Hazard | undefined;
+      for (let i = 0; i < hz * 8 && (glamourStage(e) === 'none' || glamourStage(e) === 'copy'); i++) {
+        bed.step(1);
+        h = copyOf(bed.state, e) ?? h;
+      }
+      expect(h, name).toBeDefined();
+      if (glamourStage(e) !== 'step') {
+        // The hound's own hand walks round the rider (a flanker): from some bearings its card is ready
+        // from the feet first and the copy ends with no step (l.595), or its copy crosses the standing
+        // rider and pops (l.597). Not this test's matter.
+        expect(glamourStage(e), name).toBe('over');
+        expect(['end', 'pop'], name).toContain(h!.own['out']);
+        continue;
+      }
+      stepped += 1;
+      // P1: the tick the step began.
+      expect(gap(e.pos, e.prev), name).toBe(0);
+      expect(e.vel, name).toEqual({ x: 0, y: 0 });
+      const point = at(h!);
+      const from = { ...e.pos };
+      expect(Math.min(Math.abs(point.x - from.x), Math.abs(point.y - from.y)), name).toBeGreaterThan(e.radius / 100);
+      let walked = 0;
+      for (let i = 0; i < hz && glamourStage(e) === 'step'; i++) {
+        bed.step(1);
+        if (glamourStage(e) !== 'step') break;
+        walked += 1;
+        // The copy stands locked and the body goes straight at it.
+        expect(gap(at(h!), point), `${name}, tick ${i}`).toBe(0);
+        expect(e.vel.x, `${name}, tick ${i}`).toBeCloseTo((e.pos.x - e.prev.x) * hz, 9);
+        expect(e.vel.y, `${name}, tick ${i}`).toBeCloseTo((e.pos.y - e.prev.y) * hz, 9);
+        expect(Math.abs(e.vel.x), `${name}, tick ${i}`).toBeGreaterThan(0);
+        expect(Math.abs(e.vel.y), `${name}, tick ${i}`).toBeGreaterThan(0);
+      }
+      expect(walked, name).toBeGreaterThan(0);
+      expect(h!.own['out'], name).toBe('used');
+      expect(gap(e.pos, point), name).toBeCloseTo(0, 9);
+    }
+    // The step is walked from half the bearings at the least.
+    expect(stepped).toBeGreaterThanOrEqual(BEARINGS.length / 2);
+  });
+});
+
+describe('Fae Glamour: "the visible boundary" (l.594), at the side edges of the view', () => {
+  // glamour.ts l.281, `wholeInView`: the half of the view's width. A rule that read the width twice over
+  // lays a copy that lies across the side edge.
+  it.each<Vec>([{ x: 0, y: 1 }, { x: 0, y: -1 }])('a hound that faces along the edge from the bearing %o is shown its copy a hundredth of its radius inside the side edge, and none a hundredth across it', (dir) => {
+    const sides: number[] = [];
+    for (const across of [false, true]) {
+      const { bed, e, point } = atGraceEnd(dir);
+      const c = point();
+      const view = bed.state.view;
+      const side = Math.sign(c.x - e.pos.x);
+      expect(Math.abs(c.x - e.pos.x)).toBeCloseTo(copyOffset(e), 9);
+      sides.push(side);
+      const edge = view.x + (side * view.w) / 2;
+      const to = edge - side * e.radius * (across ? 1 - 1 / 100 : 1 + 1 / 100);
+      e.pos = { x: e.pos.x + to - c.x, y: e.pos.y };
+      e.prev = { ...e.pos };
+      expect(point().x).toBeCloseTo(to, 9);
+      ruleTick(bed);
+      expect(copies(bed, e), across ? 'across the edge' : 'inside the edge').toHaveLength(across ? 0 : 1);
+    }
+    expect(sides[0]).toBe(sides[1]);
+  });
+});
+
+describe('Fae Glamour: "If moving direction is zero, use the last facing" (l.594): a body with neither', () => {
+  // glamour.ts l.478 to l.481, `beside`: the PICK of the module for a body that has not moved and whose
+  // hand holds no facing; no line of the plan names the case. Held here: it is shown its copy all the
+  // same, at the offset.
+  it('a standing hound whose hand holds no facing is shown its copy at the offset of its feet', () => {
+    const { bed, e } = atGraceEnd();
+    const k = keysOf(e);
+    k.fx = 0;
+    k.fy = 0;
+    ruleTick(bed);
+    expect(copies(bed, e)).toHaveLength(1);
+    expect(gap(at(copies(bed, e)[0]!), e.pos)).toBeCloseTo(copyOffset(e), 9);
+  });
+});
