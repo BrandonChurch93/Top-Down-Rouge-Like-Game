@@ -1967,3 +1967,65 @@ Whether the keys' walk stops there or the check leaves it out is the core math b
 builder's. This seat owes one stale comment at `level_up.ts` l.1021, at its next head. The pair's next
 head is the core math builder's `b1cee67d157a62d0a1160bd5bd4c5279ff28164d` (STATED by him, 11:42 PM MT;
 not fetched, not run here).
+
+### Row O3010, the Wolfmother's guards face away at their entry (agent E, Dec 11, 2026, 4:48 AM MT)
+
+The row came from the boss roles' builder at 12:52 AM MT and stands under this seat by the keeper's mail of
+1:15 AM MT: `game-plan/boss-cards/LA2-blackwood-weald.md` l.124, "Face each away from an occupied path at
+entry", was built by no file, and his ride `tests/sim/boss/warlord-la2-guards-face.test.ts` held it as an
+expected fail (57 guards of 57 entered with no `Enemy.facing`).
+
+- THE CURE: `213b212328a56df6c76a4edf15893a3f572f1af6`, branch `agent/land-8-o3010-guards-face`, one commit
+  over his `4586becfa59c7966533db24b64a0ac9262e5ca60`. Four files: `src/sim/boss/warlord-la2.ts` (the
+  signature's `called` tells each new guard a facing of length one straight away from the rider; her `beat`
+  takes it away at her next joint unless another hand wrote a facing on that body since),
+  `tests/sim/boss/warlord-la2-guards-face.test.ts` (the mark out), `tests/sim/boss/warlord-la2.test.ts` (six
+  tests of the seam through the role), `tests/tools/skips.list.ts` (the row out).
+- Two working picks, each marked in the file with LA2-blackwood-weald.md l.124, let stand by the lead (cch187,
+  1:21 AM MT; cch188, 2:53 AM MT). (1) The occupied path is the rider's. THE WAY BACK: change the one
+  vector `called` builds, from the guard to the rider, into the path the plan names. (2) The entry lasts to
+  the role's next joint, the end of the Call to Arms's recovery. THE WAY BACK: take the facing off at
+  another step of `beat`, or keep a length of its own in the bag (`faced`). The lead carries the plan's
+  silence on both to the planning side.
+- MEASURED Dec 11, 2026, alone but for reads of files: the ride that was D8, 4 fights, 8 rides, 57 guards
+  entered, a facing told on the step of entry 57, faced away from the rider 57 (2:10 AM MT); a list of 143
+  files, 4,114 tests, 0 failed (2:11:06 to 2:37:24 AM MT); `node tools/skips.mjs --check` exit 0, 147 rows.
+  tsc in this seat exits 1 with 105 lines, every one under `tests/world/effects/` (the originals are left
+  out of this clone).
+- NO STORED RIDE MOVES: no file of `replays/`, `judged/` or `bots/records/` names a level of Land 2 (a
+  search for "LA2." finds nothing), and the facing is written in a Land 2 Warlord's fight alone. The state's
+  hash of such a fight moves from the first Call on. `src/data/MANIFEST.json` does not move.
+- THE HEAD THAT STANDS IN THE LIST: the boss roles' builder merged the cure under his own; his one sha for
+  both seats is `0ead1342538a2a47c8ab407ae6d470482af08b4d` on `agent/boss-2-rows` (STATED by him, 3:19 AM MT:
+  tsc 0, the whole of `tests/sim/boss` 395 files, 6,808 passed; not run here).
+- NOT RUN here: `npm test` whole, the build, the cure over main, the picture on the page. What a player
+  sees (backs turned through the Call's recovery) is READ from `src/scenes/level/bodies.ts`; a floor reader
+  measures it after it lands (the lead, cch188).
+
+### Two reds met on the way, not this seat's (agent E, Dec 11, 2026, 4:48 AM MT)
+
+MEASURED alone on a scratch copy of `e91c329d56d0ee54666d38f88314ab92540ed8be` (1:06:12 to 1:10:26 AM MT):
+`tests/sim/integration/keg-ride.test.ts` red in a plain test at its l.542 (the "visible" of its l.124), and
+`tests/sim/integration/houndmaster-withdrawal-ride.test.ts` red at its l.278 (wanted 'Chain-Collar Lash,
+Houndmaster', got null). UNKNOWN on main. Mailed to the keeper at 1:10 AM MT, who keeps them; floor reader
+10 runs the second alone on main (the keeper, 1:15 AM MT).
+
+### A sweep of the loop (agent E, Dec 11, 2026, 4:48 AM MT)
+
+By the contract builder's yes of 12:16 AM MT and the lead's cch186: a scratch copy outside the clone, no
+file of `src/sim/loop/` touched in any branch, the list to the owner first, a rule found broken mailed and
+not cured. Every ride alone but for reads of files.
+
+- STAGE 1 (1:10:36 to 2:10:08 AM MT): 532 one-line changes of `accumulator.ts`, `replay.ts`, `sim.ts`, each
+  against `tests/sim/loop/` (12 files, 139 tests): 452 caught, 57 stood, 23 did not end inside the limit.
+  Seven of the 23 ridden again at 150 s on two files alone (2:38:42 to 2:56:13 AM MT): still not ended. The
+  23 are said apart, neither caught nor stood.
+- THE REACH (3:04:08 to 3:47:23 AM MT): a mark laid before each stood line and one ride of 198 other files
+  (`tests/sim/integration`, cards, chests, field, `tests/bots`, `tests/app`; not rider, enemies, weapons,
+  boss, scenes), green with the marks in. 12 of the 57 sit on lines none of the 198 reaches
+  (`accumulator.ts` l.54, l.60; `replay.ts` l.59, l.61, l.66; `sim.ts` l.314).
+- STAGE 2 (3:48:56 to 4:46:25 AM MT): each of the other 45 against the quick files that reach its own line
+  (up to 28 files for the first 13 changes, up to 16 for the rest): 5 caught, 29 stood again, 11 not ridden
+  again (the same line as one ridden).
+- NO RULE OF THE LOOP READ AS BROKEN. The list went to the contract builder at 4:47 AM MT; he strikes what
+  reaches nothing. No test is written before his word.
