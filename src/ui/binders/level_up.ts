@@ -341,6 +341,36 @@ function ribbonEnds(): number | null {
   if (row === undefined || left === undefined || right === undefined || air === undefined || !(row.size[HIGH] > 0)) return null;
   return (left + right + air + air) / row.size[HIGH];
 }
+/**
+ * A FILE'S OWN STATE TAGS DRESSED AS A HAND LAYS THEM (row O2086, the hand's first picture): on a shape of the
+ * ribbon every tag of a state the file draws (its stand-in: the dark pill, the word in gold) is given the
+ * ribbon's part and ink in a copy, as `bindTags` gives them to the tags of a hand; the file given is not touched.
+ * For what is laid AHEAD of a hand (src/app/hand-ahead-dress.ts): a word is taken as made by its letters, size,
+ * weight and ink (src/ui/paint.ts `wordLabel`), and a state tag made ahead in gold was made anew in the ribbon's
+ * ink in the picture the hand opened in (MEASURED Dec 11, 2026, the built page, the wide window: `New` and
+ * `Mutation`, 2 textures of the 24 against the line of 20).
+ * Each is made wider by what the ribbon's two ends take of its height (`ribbonEnds`), so its word keeps the size
+ * the pill gave it room for; where it then stands in its row is not set right: what is laid ahead is never shown.
+ * On the two phones, and where the register holds no ribbon, the file is given back as it is.
+ */
+export function ribbonTags<F extends { shape: string; elements: LayoutElement[] }>(file: F): F {
+  const ribbon = RIBBON_SHAPES.includes(file.shape) ? ribbonEnds() : null;
+  if (ribbon === null) return file;
+  const copy = structuredClone(file);
+  const walk = (list: LayoutElement[]): void => {
+    for (const el of list) {
+      if (el.text_key !== undefined && STATE_TAGS.includes(el.text_key) && el.box !== undefined) {
+        el.part = RIBBON_PART;
+        el.style = RIBBON_INK;
+        delete (el as { note?: string }).note;
+        el.box[WIDTH] = Math.ceil(el.box[WIDTH]! + ribbon * el.box[HEIGHT]!);
+      }
+      if (el.children !== undefined) walk(el.children);
+    }
+  };
+  walk(copy.elements);
+  return copy;
+}
 /** What stands beside a tag's word, in the layout's units: its picture as wide as the register shapes it at the tag's `icon_h`, and the gap (the composer lays the two and the word as one group: src/ui/beside.ts). */
 const besideWord = (tag: LayoutElement): number => (tag.icon === undefined || tag.icon_h === undefined ? 0 : iconWidth(COMMITTED, { part: iconPart(tag.icon), pt: 1 }, tag.icon_h) + (tag.gap ?? 0));
 
