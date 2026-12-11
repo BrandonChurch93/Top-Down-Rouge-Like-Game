@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 12706298,
-  "bytes": 9050704,
+  "from_bytes": 13914577,
+  "bytes": 10014460,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -33,6 +33,54 @@
       "size": [
         410,
         194
+      ]
+    },
+    "kit/art.title.lettering.computer.png": {
+      "ships": "kit/art.title.lettering.computer.webp",
+      "file": "lossless/kit/art.title.lettering.computer.webp",
+      "from_sha256": "785a13067f095cb0b3b0f229759f816653c5a9011134e123c14b34edca9f8ab2",
+      "from_bytes": 163111,
+      "sha256": "7d193954494df10b48392181f8949ad04bf4fb4bf4f913002fc5b61b2969c8ac",
+      "bytes": 131734,
+      "size": [
+        796,
+        99
+      ]
+    },
+    "kit/art.title.lettering.ipad.png": {
+      "ships": "kit/art.title.lettering.ipad.webp",
+      "file": "lossless/kit/art.title.lettering.ipad.webp",
+      "from_sha256": "0b6c97957d4f2f928d0bdcc54d78e63f2f961fa8c2f0a0b3b690c83c3b27ab5b",
+      "from_bytes": 607182,
+      "sha256": "5a33c1073370e86d71899b25a2c4100852f2aff34cb1a553b3160cb19c798012",
+      "bytes": 483230,
+      "size": [
+        1741,
+        216
+      ]
+    },
+    "kit/art.title.lettering.sideways_phone.png": {
+      "ships": "kit/art.title.lettering.sideways_phone.webp",
+      "file": "lossless/kit/art.title.lettering.sideways_phone.webp",
+      "from_sha256": "5d8b17e2db3fc8e41ac845ccf1298e8ee52fcb7fedda81f64bb42e1c74104cc3",
+      "from_bytes": 201848,
+      "sha256": "bdeb22c61598e1af6868a0468f7d733434cd4dc08a5ce8f87f13471e2a6efa22",
+      "bytes": 161520,
+      "size": [
+        903,
+        112
+      ]
+    },
+    "kit/art.title.lettering.upright_phone.png": {
+      "ships": "kit/art.title.lettering.upright_phone.webp",
+      "file": "lossless/kit/art.title.lettering.upright_phone.webp",
+      "from_sha256": "e51ddb2b1da71999cd35ff7584fc2357fd2d6c6add7515da2765b0cb3fe63040",
+      "from_bytes": 236138,
+      "sha256": "b6843ab9dc7d93f66b06d93ee458952ba77cf00b75988fcbcd1648ff87bfa661",
+      "bytes": 187272,
+      "size": [
+        992,
+        123
       ]
     },
     "kit/art.title.rider.png": {

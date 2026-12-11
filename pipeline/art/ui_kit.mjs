@@ -167,6 +167,23 @@ export function familiesOf(root = ROOT) {
 export const TITLE_ROW = (family) => `art.title.${family}`;
 export const TITLE_RIDER = 'art.title.rider';
 export const TITLE_RIDER_AT = 'rider layer (knight; Greatsword rider owed)';
+/**
+ * KIT 164, THE TITLE'S PAINTED LETTERING (the keeper's row O2371; game-plan/LEAD-RULINGS.md LR246 (3): "The game's own
+ * title lettering stays painted art and stays Brandon's to choose"; Brandon's pick of Dec 9, 2026, take 1). One row a
+ * family, `art.title.lettering.<family>` (the screens app builder's name, in the giants' painter's record), each the
+ * painter's cut byte for byte (assets-src/ui-kit/lettering/make.py), a working look not approved in its place, of its
+ * window alone (`WINDOW_KEY`) and of the menus, as the paintings.
+ * A bind that names the copy of the painter's record (`CUTS_KEY`, lettering/cuts.json) takes from it, and types none
+ * of it, WHERE THE CUT LIES IN THE BOX OF THE CARRIED FILES (`IN_WORD_BOX`; the box is `TITLE_LETTERING_AT`): left,
+ * top, width and height in the layout's own units, from the box's corner. The record is held to the files: its
+ * sha256 of the cut is the piece's, its take's the take's, its size the picture's, its family the bind's window.
+ * No carried file names a row (the box holds the words set by code, the stand-in): the rows stand on `LAID_BY_CODE`
+ * and the laying is the screens app builder's (src/app/title-art.ts). tests/world/kit/ui_kit.lettering.test.ts.
+ */
+export const TITLE_LETTERING = (family) => `art.title.lettering.${family}`;
+export const TITLE_LETTERING_AT = 'lettering word';
+export const CUTS_KEY = 'cuts';
+export const IN_WORD_BOX = 'in_word_box';
 /** The placeholder a family's layouts hold for the painting: named by the px of the family's reference window. */
 export function titlePaintingAt(family, root = ROOT) {
   const shape = JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes[family];
@@ -541,6 +558,13 @@ export const LAID_BY_CODE = {
   // pictures are held with the menus. Drawn by the page from the rev that brings them: no row of NOT_DRAWN_YET. The codes are the
   // data's lands less the one the menus' pack holds; tests/world/kit/ui_kit.lands.test.ts holds this list and the screens to both.
   ...Object.fromEntries(['LA2', 'LA3', 'LA4', 'LA5', 'LA6', 'LA7', 'LA8'].map((code) => [`picture.${code}`, { screens: ['abandon_confirm', 'main_menu', 'resume_panel', 'save_notices'], what: 'part', by: 'src/ui/binders/resume_panel.ts showLand, the saved run\'s land on the Resume card and on the panel of the saved run; src/ui/menu-pictures.ts rowAddress' }])),
+  // KIT 164 (O2371): the Title's painted lettering, one row a family (`TITLE_LETTERING`). No carried layout names one: the files hold
+  // the words set by code in the box `lettering word`, the stand-in. The screens are those whose carried files hold the game's name in
+  // that box (tests/world/kit/ui_kit.lettering.test.ts holds this list to the files; the Campaign ending holds other words in a box of
+  // the same name and is none of them). They are screens of the menus, so the cuts are held with the menus, each in its window's family
+  // alone. NOT LAID YET: the laying is the screens app builder's line in src/app/title-art.ts; no row of NOT_DRAWN_YET, which is of the
+  // pictures a ride's screen waits for.
+  ...Object.fromEntries(familiesOf(ROOT).map((family) => [TITLE_LETTERING(family), { screens: ['abandon_confirm', 'main_menu', 'resume_panel', 'save_notices', 'title'], what: 'part', by: 'src/app/title-art.ts, the screens app builder\'s laying of the painted lettering in the box `lettering word` (not laid yet); the giants\' painter\'s record, references/working/, `names`' }])),
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names
@@ -1256,7 +1280,7 @@ export function overSide(files, side = SIDE_MOST) {
 export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
 /** The word of a bound row whose picture is painted in a style's colour (KIT 42): the name of a treatment of STYLES, whose `color` the face is. */
 export const FILL_OF = 'fill_of';
-const CARRIED = [WINDOW_KEY, 'bleed', 'on_painting', 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', FILL_OF];
+const CARRIED = [WINDOW_KEY, 'bleed', 'on_painting', IN_WORD_BOX, 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', FILL_OF];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -1816,6 +1840,17 @@ export function take(root = ROOT, rev = 'origin/main') {
         row.on_painting[family] = Object.fromEntries(ON_PAINTING.map((k) => [k, says[k]]));
       }
       row[HAND_KEY] = b[HAND_KEY];
+    }
+    // KIT 164. What the copy of a painter's record of cuts says of the piece (CUTS_KEY): where it lies in the box of the carried files.
+    if (b[CUTS_KEY] !== undefined) {
+      const at = typeof b[CUTS_KEY] === 'string' ? join(dir0, b[CUTS_KEY]) : null;
+      if (boundKind !== 'piece' || at === null || !existsSync(at) || typeof b.piece !== 'string' || b[WINDOW_KEY] === undefined) throw new Error(`${BINDS}: ${bound} names a record of cuts that is not there, or is no piece of one window`);
+      const said = readJson(at), cut = said.cuts?.[bound];
+      if (cut === null || typeof cut !== 'object' || cut.sha256 !== row.sha256 || said.take?.sha256 !== row.take_sha256 || !Array.isArray(cut.size) || cut.size[0] !== row.size[0] || cut.size[1] !== row.size[1] || cut.family !== b[WINDOW_KEY]) throw new Error(`${BINDS}: ${bound}: the record of cuts ${b[CUTS_KEY]} is not of this piece, this take and this window (sha256, size, family): the painter makes his cut and his record together, and the kit takes both byte for byte`);
+      const box = cut[IN_WORD_BOX];
+      if (!Array.isArray(box) || box.length !== ['left', 'top', 'width', 'height'].length || !box.every((n) => typeof n === 'number' && n >= 0) || !(box[2] > 0 && box[3] > 0)) throw new Error(`${BINDS}: ${bound}: the record of cuts says a place (${IN_WORD_BOX}) that is no box: left, top, width, height in the layout's units`);
+      row[IN_WORD_BOX] = [...box];
+      row[CUTS_KEY] = b[CUTS_KEY];
     }
     rows[bound] = row;
   }
