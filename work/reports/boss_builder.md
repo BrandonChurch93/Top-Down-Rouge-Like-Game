@@ -1,5 +1,45 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 140: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 3: THE CLEARING, THE ENTRY, THE FIGHT'S FIRST TICK
+
+WRITTEN 3:46 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
+over J 139's 373b9c1b (the tests and this record). Never rebased, never forced. By the lead's bb57.
+
+THE LOT: src/sim/boss/index.ts: onScreen, clearField, entryPlace, glideRing, toward, startFight, setOpen,
+shuts, shutSaid. 55 changes laid, one rule line at a time in the working copy, the file put back after each.
+No source line is changed in this head.
+
+MEASURED: 39 of 55 were red under 22 files of these rules. Of the 16 that stood green there, 2 were red
+under a wider list (the body facing out of the ring: tests/sim/boss/giant-flanker.test.ts; a close that
+waited not taken back: breaker-la5 and breaker-la8). 14 stood green under both.
+
+TEN OF THE 14 are each MEASURED RED under the new file tests/sim/boss/fight-start-lot3.test.ts (7 tests,
+green on the clean tree):
+
+- clearField: a body whose owner is the boss is cleared; a mark whose owner is the boss is spent (2 changes,
+  1 test). SAID PLAINLY: no body or mark of a boss stands at a clearing today; the test lays one by hand. It
+  holds the reading, not a ride.
+- onScreen: up and down, the body's radius not counted (1 change, 1 test). The file of the warning held it
+  across alone.
+- entryPlace, the walk round the wall: the other way first; two bodies of wall at a step; a quarter turn
+  alone; with none free, where the field sent it (4 changes, 3 tests). The PICK of entryPlace, as written.
+- startFight: the body carries a coin; its birth tick nothing; its on-screen tick nothing (3 changes, 1 test).
+
+The seventh test holds the body facing into the ring through its whole entry, in its own words (the plan
+names no facing at the entry: the build's own, held as it stands).
+
+FOUR STAND GREEN STILL, NOT HELD by a test, named as no fault today:
+
+- startFight: the role's `entry` of the first tick not asked. One role has an `entry` (the Skylord), and no
+  moment of its lies on the first entry key. It wakes the day one does. The roles' builder's ground.
+- setOpen: a close keeps the `until` handed in. Every close of this file hands in the tick.
+- shuts: a close waits though the fight was shut. Every caller that does not ask first ends a phase that
+  stands open.
+- shuts: `openUntil` left as it was. Every phase that shuts ends on its own `until`, which is `openUntil`.
+
+ALSO RUN, green: warning, clear-marks, solids, engine-math, no-clock with the new file (6 files, 58 passed);
+tsc clean; the skips list checks. NOT RUN: the whole list. No file of another hand is touched.
+
 ## J 139: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 2: WHERE A RING LOCKS
 
 WRITTEN 3:03 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
