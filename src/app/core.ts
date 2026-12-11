@@ -1622,12 +1622,15 @@ export function createCore(options: CoreOptions): Core {
     // The Controls group is composed for the keys and for touch, and for touch with what is attached beside it
     // (game-plan/GAME-PLAN-settings.md l.55, Remap keys: "Shown while a keyboard is attached (or a controller,
     // while the controller list of Section 4 stays), not by the device's shape (LR394)"): a window with no touch
-    // shows the keys' form; a touch window with a keyboard the keys' form of its family, with a controller alone
-    // the touch form that holds the controller's rows and REMAP KEYS, with neither the touch form. A form the
-    // build laid itself is found under its name with the build's mark (src/ui/binders/remap_keys.ts, BUILT).
+    // shows the keys' form; a touch window with a controller (beside a keyboard or alone) the touch form that
+    // holds the controller's rows and REMAP KEYS, with a keyboard alone the keys' form of its family, with
+    // neither the touch form. THE CONTROLLER IS ASKED FIRST (game-plan/GAME-PLAN-settings.md l.51 to l.54, each of
+    // its four rows "Shown while a controller is attached (LR394)"; floor reader 7's find, the lead's sa72 (C)):
+    // asked after the keyboard, a keyboard beside a controller hid the controller's rows. A form the build laid
+    // itself is found under its name with the build's mark (src/ui/binders/remap_keys.ts, BUILT).
     const kinds = held.filter((m) => m.startsWith(`${group}_`));
     const kind = (end: string): string | undefined => kinds.find((m) => m === `${group}${end}`) ?? kinds.find((m) => m === `${group}${end}${BUILT}`);
-    const asked = !win.touch ? [KIND.keys] : attached.keyboard ? [KIND.keys, KIND.touch] : attached.controller ? [KIND.touchRemap, KIND.touch] : [KIND.touch];
+    const asked = !win.touch ? [KIND.keys] : attached.controller ? [KIND.touchRemap, KIND.touch] : attached.keyboard ? [KIND.keys, KIND.touch] : [KIND.touch];
     return held.find((m) => m === group) ?? asked.map(kind).find((m) => m !== undefined) ?? kinds[0] ?? null;
   }
 
