@@ -8,7 +8,9 @@
 //   - l.578: "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the focus" (the two screens whose
 //     first focus the plan does name: the control a Confirm is meant for).
 // THE LEAD'S WORKING PICK (the row's own words): "the focus opens on the seal of the chosen level, on entry and
-// on Back from the Loadout".
+// on Back from the Loadout". RULED by him on Dec 11, 2026, 12:36 AM MT (fr8r190): the pick holds for the ENTRY
+// to the Land view alone; on Back from the Loadout his order of Dec 4, 2026, 6:56 PM MT (2) stands, "after BACK
+// the keys' focus returns to the control that was pressed", which there is START.
 // THE CODE (READ): src/app/inputs/intents.ts `Focus.peek`: "on a new screen the focus lands on its first control
 // that is not of the header", which on the Land view is the seal of the land's first level; src/ui/binders/
 // land_view.ts `press`: "A seal picks its level". So with a level won, the level to win next is the one chosen
@@ -24,9 +26,9 @@
 //   OWED 2   a Confirm on entry leaves the chosen level as it was (it holds whichever control a cure gives the
 //            first focus, so long as that control picks no other level);
 //   OWED 3   START pressed and Back taken from the Loadout: the Land view stands on the same chosen level
-//            (a CONTROL of its own, l.582) and the focus stands on its seal.
-// RED TODAY in every window and for both accounts: the focus stands on the first seal (OWED 1 and 3), and the
-// Confirm picks the first level (OWED 2).
+//            (a CONTROL of its own, l.582) and the focus stands on START, the control that was pressed.
+// RED TODAY in every window and for both accounts: the focus stands on the first seal (OWED 1 and 3: on entry
+// where the chosen seal is owed, after Back where START is), and the Confirm picks the first level (OWED 2).
 // THE CURE is the focus's (src/app/inputs/intents.ts, where the first landing of a screen is ruled), not the
 // binder's: the app builder's word of Dec 11, 2026, 12:28 AM MT; floor reader 7 holds that file by his lend and
 // lays the cure on his word. Each OWED is an expected fail with its row in tests/tools/skips.list.ts.
@@ -146,9 +148,9 @@ describe('the Land view by the keys and the controller: where the focus opens (r
         expect(viewOf(core).level).toBe(chosen);
       }, WAY_MS);
 
-      it.fails(`OWED 3 (row O3007), ${window}, ${won} won: on Back from the Loadout the focus stands on the seal of the chosen level`, () => {
+      it.fails(`OWED 3 (row O3007), ${window}, ${won} won: on Back from the Loadout the focus stands on START, the control that was pressed`, () => {
         const { core, focus } = backFromLoadout(window, won);
-        expect(focus.on(core.screen(), composed(core).controls)).toBe(sealControl(chosen));
+        expect(focus.on(core.screen(), composed(core).controls)).toBe(START);
       }, WAY_MS);
     }
   }
