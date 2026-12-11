@@ -42,6 +42,20 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 246, 9:18 AM MT, Dec 11: A JOURNAL LINE. THE QUICK PASS OF edge-ends.ts IS THROUGH: 375 OF 1,351 PASS. ITS TWO CHEAPEST SLOW TESTS CAUGHT NONE OF THE FIRST 55.
+
+Clock reads: 8:28:14 AM, 9:01:06 AM (the quick pass of edge-ends.ts ended), 9:02:34 AM, 9:17:24 AM, 9:17:47 AM (the sweep started again), 9:18:01 AM (this block).
+
+This record alone is in this commit.
+
+MEASURED (`out/work/marks/a20/sweep.log`, `results/edge-ends.ts.jsonl`): edge-ends.ts, 1,351 wrong changes: 962 fail a quick test, 14 run past the limit, 375 pass; 1,992 s. By function (`out/work/marks/a41/edge-ends-ctx.tsv`): rampsOf 77, linesOf 68, stretchesOf 57, frameOf 47, edgeEnds 38, apart 18, covered 13, the rest 57. Every one of the 375 is reached by a slow test; 342 by five of them, `box-fade-reach.test.ts` (460 s) among them.
+
+A TRY THAT GAVE NOTHING (`results/edge-ends.ts.heavy-two.jsonl`): the 375 on the two cheapest slow tests alone (`bolt-one.test.ts`, `edges.test.ts`), 9:02 to 9:17 AM: 55 run, 0 fail, 51 pass, 4 not reached by the two; 46 s each. Stopped.
+
+PICK 198: edge-ends.ts gets no slow pass now. WHY: the cheap slow tests catch nothing, and the three dear ones cost 77, 101 and 460 s a change. As with shapes.ts I read the 375 and write rows that run in seconds. The sweep runs the quick passes of hole.ts, edge-fade.ts and paint.ts meanwhile (`sweep6.sh`). To undo: `node run.mjs edge-ends.ts heavy` in `out/work/marks/a20/`.
+
+OWED: nothing new.
+
 ## MARKS 245, 8:27 AM MT, Dec 11: A NEW TEST FILE FOR shapes.ts: 61 ROWS THAT ASK THE FORMS WHOLE. OF THE 166 DEAR CHANGES 100 FAIL NOW, 66 LAY THE SAME PICTURE. NO src CHANGED.
 
 Clock reads: 8:18:21 AM (the sweep stopped, the chain started), 8:27:22 AM (the chain ended), 8:27:51 AM (the sweep started again; this block).
