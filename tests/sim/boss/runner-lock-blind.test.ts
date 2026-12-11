@@ -24,7 +24,7 @@ import { levels, proseNumber } from '../../../src/data/index';
 import { ringGates, ringSpot } from '../../../src/sim/boss/index';
 import type { RingGates, RingGround } from '../../../src/sim/boss/index';
 import { footingOf } from '../../../src/sim/boss/role';
-import { runnerGateBlind, runnerGatePoints, runnerLeaves } from '../../../src/sim/boss/runner';
+import { runnerGateBlind, runnerGatePoints, runnerGateShut, runnerGates, runnerLeaves, runnerOwn } from '../../../src/sim/boss/runner';
 import { solidCapsule, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Bounds, LevelId, Solid, Vec } from '../../../src/sim/contract/index';
 
@@ -262,5 +262,91 @@ describe('form B of O2683: a Runner\'s ring is not locked where neither gate is 
 
   it('the data holds a fight of another role than the Runner\'s', () => {
     expect(OTHERS.length).toBeGreaterThan(0);
+  });
+});
+
+// THE GATES LIE LEFT AND RIGHT WHERE THE LOCK HAS NO TOP AND NO BOTTOM GATE TO LEAVE BY (the lead's bb59 of
+// Dec 10, 2026, 10:39 PM MT, a working pick of his on row O2683, ONLY THERE: "where no spot the lock may take
+// has a top or a bottom gate to leave by without a pocket more for the knight, the two gates lie left and
+// right. Everywhere else LR277 stands to the letter, and the order of bb46 stands"). The place is the one of
+// bb46's own clause above: a long prop behind each gate, so that every spot in the slide's reach with a free
+// gate takes a pocket for it. WRITTEN RED on f9e5be82: the wall rose there with its gates at the top and the
+// bottom, and the one that unbarred was blind.
+describe('the lead\'s bb59 (row O2683): where the lock has no top and no bottom gate to leave by, the two gates of a Runner\'s ring lie left and right', () => {
+  /** A long prop behind each gate of the ring round `c`, as bb46's clause lays them. */
+  const longBehind = (c: Vec): Solid[] => GATES.map((gate, k) => ({ id: k + 1, class: 'long', shape: solidCapsule(c.x, c.y + wayOf(gate) * (W.r + W.band + W.small), 2 * W.r, 2 * W.small, 0) }));
+
+  /** The points of a ring's gates on its wall, off the contract's own list: each at its angle from the ring's middle. */
+  const pointsOf = (ring: { x: number; y: number; r: number; gates?: { dir: number; open: boolean }[] }): Vec[] => (ring.gates ?? []).map((g) => ({ x: ring.x + Math.cos(g.dir) * ring.r, y: ring.y + Math.sin(g.dir) * ring.r }));
+
+  /** A Runner's fight locked on `solids` laid round the knight's place; the fixture and where he stands. */
+  function locked(lay: (knight: Vec) => Solid[]): { f: BossFixture; knight: Vec; solids: Solid[] } {
+    const f = bossFixture({ level: RUNNER.level });
+    const knight = { ...f.state.rider.pos };
+    const solids = lay(knight);
+    f.state.field.solids = solids;
+    warn(f, RUNNER.fight);
+    until(f, () => f.state.boss!.stage === 'fight', 'the fight starts');
+    return { f, knight, solids };
+  }
+
+  it('a long prop behind each gate: the ring locks round the knight as it did, and from the lock\'s tick its two gates stand at its left and right, the left first, both barred, each one to leave by', () => {
+    const { f, knight, solids } = locked(longBehind);
+    const ring = f.state.boss!.ring!;
+    // The place is the ruling's: no top and no bottom gate to leave by, and the lock's spot is the knight's own.
+    expect(free(f, solids, knight)).toEqual([]);
+    expect({ x: ring.x, y: ring.y }).toEqual(knight);
+    expect(f.state.rider.pos).toEqual(knight);
+    expect(ring.gates!.map((g) => g.open)).toEqual([false, false]);
+    const points = pointsOf(ring);
+    expect(points.length).toBe(GATES.length);
+    for (const p of points) expect(Math.abs(p.y - ring.y)).toBeLessThan(NEAR);
+    expect(points[0]!.x).toBeLessThan(ring.x);
+    expect(points[1]!.x).toBeGreaterThan(ring.x);
+    const ground = groundOf(f, solids, null);
+    for (const p of points) {
+      expect(runnerGateBlind(ground, ring, W.bodyR, W.band, p)).toBe(false);
+      expect(runnerGateShut(ground, ring, W.bodyR, p)).toBe(false);
+    }
+  });
+
+  it('a long prop behind each gate, the Runner\'s time run out: one gate unbars, the one it rides for, at the ring\'s side, neither blind nor shut', () => {
+    const { f, solids } = locked(longBehind);
+    const fight = f.state.boss!;
+    const ring = fight.ring!;
+    const out = f.ctx.ticks(f.data.number('runner.escape_s'));
+    until(f, () => {
+      runnerOwn(fight).lived = out;
+      return runnerOwn(fight).phase === 'gate';
+    }, 'the ride for the gate');
+    const points = pointsOf(ring);
+    const open = ring.gates!.map((g, k) => (g.open ? k : -1)).filter((k) => k >= 0);
+    expect(open.length).toBe(1);
+    const gate = points[open[0]!]!;
+    expect(away(gate, runnerOwn(fight).gate!)).toBeLessThan(NEAR);
+    expect(Math.abs(gate.y - ring.y)).toBeLessThan(NEAR);
+    const ground = groundOf(f, solids, null);
+    expect(runnerGateBlind(ground, ring, W.bodyR, W.band, gate)).toBe(false);
+    expect(runnerGateShut(ground, ring, W.bodyR, gate)).toBe(false);
+  });
+
+  /** The places where a top or a bottom gate can be left by, at the lock's own spot or a slide away. */
+  const ELSEWHERE: [string, (knight: Vec) => Solid[]][] = [
+    ['no prop', () => []],
+    ['a small prop behind the top gate alone', (c) => [behindGate(c, 'top', 1, 'small')]],
+    ['a small prop behind the bottom gate alone', (c) => [behindGate(c, 'bottom', 1, 'small')]],
+    ['a small prop behind each gate (the ring slides to a free gate, form B)', (c) => [behindGate(c, 'top', 1, 'small'), behindGate(c, 'bottom', 2, 'small')]],
+    ['a medium prop behind each gate (the ring slides to a free gate, form B)', (c) => [behindGate(c, 'top', 1, 'medium'), behindGate(c, 'bottom', 2, 'medium')]],
+  ];
+
+  it.each(ELSEWHERE)('everywhere else LR277 stands to the letter, %s: the two gates stand at the top and the bottom, as the role says them', (_name, lay) => {
+    const { f, solids } = locked(lay);
+    const ring = f.state.boss!.ring!;
+    expect(free(f, solids, ring).length).toBeGreaterThan(0);
+    expect(ring.gates).toEqual(runnerGates());
+    const points = pointsOf(ring);
+    for (const p of points) expect(Math.abs(p.x - ring.x)).toBeLessThan(NEAR);
+    expect(points[0]!.y).toBeLessThan(ring.y);
+    expect(points[1]!.y).toBeGreaterThan(ring.y);
   });
 });

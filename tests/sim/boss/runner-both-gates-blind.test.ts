@@ -187,6 +187,6 @@ describe('a Runner\'s ring locked on a level\'s own props: the gate that unbars 
   // (ENEMIES-bosses.md l.540, LR277: the top and the bottom); a gate at the ring's left or right is free at
   // both places (MEASURED), and is the lead's to rule.
   for (const place of PLACES.filter((p) => p.wanted === true)) {
-    it.fails(`EXPECTED FAIL O2683 (the Bridge: a wall behind one gate and a pocket more for the other; the lead's bb46): ${place.level}, ${place.map}, the knight at (${place.knight.x}, ${place.knight.y}): the gate that unbars for the Runner is not blind`, () => holds(place));
+    it(`${place.level}, ${place.map}, the knight at (${place.knight.x}, ${place.knight.y}): the gate that unbars for the Runner is not blind`, () => holds(place));
   }
 });
