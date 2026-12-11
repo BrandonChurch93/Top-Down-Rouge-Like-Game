@@ -1,0 +1,134 @@
+{
+ "made": "python3 tests/world/floors/dev/boxes-leaf.py out/work/floors/o3094 --ride la7-5-all-seed-0 --step 10080 --window wide --cut 1100,640,600,440 --made-cut 480,0,700,440 --before 530db9a9ee92e91b0ddfba204cc60892c94d81d7 --after 4268e5595a430f329ecde623787ad4f6815aec0f --seen tests/world/floors/dev/boxes-seen.txt",
+ "row": "O3094 (the still of O3080)",
+ "before": "530db9a9ee92e91b0ddfba204cc60892c94d81d7",
+ "after": "4268e5595a430f329ecde623787ad4f6815aec0f",
+ "sharedHead": "caf5e0f39584da7758476ae93e2bed3e05424660",
+ "filesServedOverThisTree": [
+  "src/contracts/level-scene.ts",
+  "src/contracts/world.ts",
+  "src/scenes/level/bodies.ts",
+  "src/scenes/level/body-box.ts",
+  "src/scenes/level/cutoff-arrow.ts",
+  "src/scenes/level/dead-fuse.ts",
+  "src/scenes/level/dev/behind-still.mjs",
+  "src/scenes/level/dev/dev.ts",
+  "src/scenes/level/dev/mark-edges-cost.mjs",
+  "src/scenes/level/dev/spark-order-still.mjs",
+  "src/scenes/level/flick-leg.ts",
+  "src/scenes/level/gate-leaving.ts",
+  "src/scenes/level/give-way.ts",
+  "src/scenes/level/kegs.ts",
+  "src/scenes/level/kinds.ts",
+  "src/scenes/level/measure.ts",
+  "src/scenes/level/model.ts",
+  "src/scenes/level/shot-by.ts",
+  "src/scenes/level/standard-bar.ts",
+  "src/scenes/level/standin-style.ts",
+  "src/scenes/level/stood-cut.ts",
+  "src/scenes/level/stray-coins.ts",
+  "src/scenes/level/table.ts",
+  "src/scenes/level/view.ts",
+  "src/scenes/level/wall-clip.ts",
+  "src/sim/boss/index.ts",
+  "src/sim/contract/README.md",
+  "src/sim/contract/modules.ts",
+  "src/sim/contract/state.ts",
+  "src/sim/contract/types.ts"
+ ],
+ "thisTree": "50054c0844673d162e8d93d5827ed8066f8a9eaa",
+ "ride": "replays/la7-5-all-seed-0.json",
+ "step": 10080,
+ "window": [
+  1920,
+  1080
+ ],
+ "drawing": "software (SwiftShader)",
+ "browser": "159.0.8154.6",
+ "game": {
+  "withTheWall": {
+   "pixels": 51,
+   "rows": [
+    766,
+    951
+   ],
+   "of": 2073600
+  },
+  "withNoWall": {
+   "pixels": 19475,
+   "rows": [
+    766,
+    1049
+   ],
+   "of": 2073600
+  }
+ },
+ "madeMarks": {
+  "ring": {
+   "besideL": -2.3,
+   "insideL": 0.7,
+   "rL": 1.5
+  },
+  "lane": {
+   "fromBesideL": 1.2,
+   "toBesideL": 3,
+   "fromInsideL": 2.6,
+   "toOutsideL": 1.6,
+   "halfWideL": 0.45
+  },
+  "level": "LA1.3",
+  "tick": 324,
+  "shapes": {
+   "ids": [
+    15,
+    16
+   ],
+   "shapes": [
+    {
+     "kind": "circle",
+     "x": -14.617138297279677,
+     "y": -17.3,
+     "r": 1.5
+    },
+    {
+     "kind": "box",
+     "x": -10.217138297279678,
+     "y": -17.5,
+     "hx": 0.9000000000000004,
+     "hy": -2.1000000000000005,
+     "w": 0.45
+    }
+   ],
+   "class": "Hit",
+   "share": 0.6
+  },
+  "withTheWall": {
+   "pixels": 15025,
+   "rows": [
+    136,
+    620
+   ],
+   "of": 2073600
+  },
+  "withNoWall": {
+   "pixels": 72895,
+   "rows": [
+    136,
+    620
+   ],
+   "of": 2073600
+  }
+ },
+ "label": "The pictures are of my dev pages, source served, with the src files of his two heads served over this tree; the pixel counts are this script's. STATED until a test holds them.",
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - a mark at a wall of the map, before and after the cure - 2424x2807.jpg",
+   "bytes": 1652341,
+   "quality": 90,
+   "size": [
+    2424,
+    2807
+   ]
+  }
+ ]
+}
