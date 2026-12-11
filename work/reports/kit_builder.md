@@ -5,7 +5,45 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 158, THE MEASURE OF ROWS (u), (v), (x): A TAIL'S ROOM IS THE DEEPEST TAIL OF THE CELL'S OWN WINDOW, NOT THE FIRST WINDOW'S KEPT; THE THREE ROWS' NAMES SAY TODAY'S FIGURES; TESTS ALONE (written 5:24 AM MT by the clock, Dec 11, 2026); over KIT 157's f29f7879, no main merged; THE MAIN IT HOLDS IS 57b00891
+
+WHY: found while reading row (x) for the lead's kt70 (1). Asked of the lead at 4:45 AM MT with my pick YES ("built as KIT 158 unless you say no"); no word against it read by the time of this hand-in; rule 24 (a question inside my own piece, my pick standing).
+
+A CORRECTION OF KIT 157'S SECTION AND OF MY MAIL OF 4:45 AM MT: I wrote that the share touches "rows (x) and (w)" and that "no cell changes its verdict". BOTH WRONG. Row (w) reads no share at all (since KIT 97 it asks the ink that is there). The rows that read it are (u), (v) and (x). And in row (u) TWO CELLS DID CHANGE: see the figures.
+
+THE FAULT. `plateHolds` gives a word with no tail the room of a tail: the greatest share a tail takes of its capital among the row's cells. It read that share among the cells of EVERY window whose stills lay in the folder, swallowed a still that was not there, and kept the first figure. Since KIT 144 (row O2862, the stills drawn a window at a time, the computer first) the figure kept was the computer's, for all four windows.
+
+THE COMMITS, over f29f78791b9d4453d8699ddc380d979aba659594:
+- 508924822544bcab16bc13ee270894e6a755c0a9: THE RED. tests/world/kit/ui_kit.lay_share.test.ts (new, 5 tests, on stills the file makes: two windows, a shallow tail and a deeper one; no browser, no still of the game) and its output written before the cure: `assets-src/ui-kit/red/KIT 158 a tail's room is kept from the first window read, 4 failed of 5 on made stills, before the share is read in the cell's own window.txt` (4:52 AM MT, on f29f7879 with the test file alone added: 4 failed, 1 passed).
+- 93b4ffe5d0c5821028bc7e8c21e8ad023048893b: THE CURE. tests/world/kit/lay_measure.mjs: `tails` reads the share among the row's cells of the cell's own window and Text size, kept by window; the rules of (u), (v), (x) say "(the deepest tail of the cell's own window)". tests/world/kit/ui_kit.lay.test.ts: TODAY.u, TODAY.v, TODAY.x written to today's figures (they were of Dec 6 and no longer true). No row is loosened, no letter added to CURED, awaited_by of nothing moves, tests/tools/skips.list.ts not touched.
+- this report, the commit after it.
+
+THE FIGURES (COUNTED by my probes on 2c4eeec2's and this rev's tree, stills drawn between 4:45 and 4:56 AM MT; STATED: the tests hold only that each row does not hold; kept in /tmp/k157/keep/ on this machine, not committed):
+- (u), the boss's name plate, 20 cells. Before, as the test measured it (a window at a time): 1 does not hold. Before, with the four windows in one folder: 3. WITH THE CURE: 3, all on the upright phone, the name on one line in bar_level_clear, bar_runner_escaping and bar_twin: 10 rows clear over the capital, 1 under a tail's room of 12 rows (the twin's own tail there is 12 rows; the computer's share gave the two others a room of 11, and they held by it). The face is high enough; the word stands off its line.
+- (v), the pale pill, 16 cells: 12 do not hold, before and after. ONE FIGURE MOVES: the computer at Text 150, "Knight's Lance": 2 rows too low, where KIT 156's section says 3 (its room was 10 rows by another window's share; its own tail is 9). So on the computer the face is 2 rows too low at Text 100 and 2 and 1 at Text 150.
+- (x), the pill under a boss's bar, 16 cells: none holds, before and after: 3 rows too low on the computer, 5 on the sideways phone; the iPad and the upright phone high enough, the word off its line. One figure moves by a row on the iPad (3 rows of the room under the foot in each of its four cells; one read 2 before).
+- (w): not touched; KIT 157's figures stand.
+
+MEASURED, ALONE on 93b4ffe5d0c5821028bc7e8c21e8ad023048893b (4:57:35 to 5:23:31 AM MT; nothing beside it on this machine but the waiting on its own done file):
+- tsc: exit 0.
+- assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table, KIT 155's two ribbons).
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 72 files passed; 484 passed, 17 expected fail, 0 failed, 0 skipped; 1,042.81 s. (One file and 5 tests more than KIT 157's run: the new file.)
+- npm run marks: exit 1, its last line the same bytes as in KIT 157's run (1 fault, KIT 152's, the lead's pen).
+- git status after the run: clean.
+NOT RUN on this sha: the whole npm test; tests/ui; tests/doorways; tests/app; tests/lands; tests/sim; the build; any ride. No code of the game, no file of the pack: src/data/MANIFEST.json and the rides' hashes do not move.
+
+KNOWN RED, NOT MINE, as in KIT 155: picture-memory --check; tests/app/one-window.test.ts l.214; tests/data/picture-forecast.test.ts l.294 and tests/data/picture-memory.test.ts l.47; tests/data/rights.test.ts l.22; npm run marks.
+
+LANDS WITH: nothing new; it stands over KIT 155, 156 and 157. Files outside my folders: this report alone.
+
+NOTED, NOT BUILT (I did not propose it): `node tests/world/kit/lay_measure.mjs --from <dir> --text 125` reads the share among cells that carry that Text size in the table, and none does at 125, so by hand at 125 the rows (u), (v), (x) are given no room beyond a word's own tail. No test rides that path.
+
+NOT DONE: no rule of the composer; no picture; no row of the kit; nothing in the pack; which commit made (x) fail on the iPad and the upright phone since Dec 6 was not looked for.
+
+
 ## KIT 157, ROW (w): A NAME WITH NO TAIL IS HELD TO THE LEAD'S RULE IN ITS OWN WORDS, THE MIDDLE WITHIN 2 PX, IN THE TESTS ALONE; ROW O1921 HOLDS AT TEXT 125 AND IS A PLAIN TEST (written 4:44 AM MT by the clock, Dec 11, 2026); over KIT 156's a503610d, no main merged; THE MAIN IT HOLDS IS 57b00891
+
+CORRECTED by KIT 158 (above): the find at the foot of this section names the wrong rows. Row (w) reads no share; the rows that do are (u), (v) and (x), and in (u) two cells changed their verdict.
 
 WHY: the lead's kt69 (3:39 AM MT: "YES, your pick") and kt70 (4:17 AM MT: "ROW (w): YES, your pick: turn alike within 2 rows into the middle within 2 px, in the tests alone, as KIT 157 ... The measure of row (w) follows my ruling of Dec 6, 9:11 AM ... The clause of l.119 (one baseline in a row) stays as it is."). Until now the clause for a name with no tail asked the two clear heights (over the capital, under the letters) ALIKE WITHIN 2 ROWS; the rule's own words ask the capitals' middle within 2 px of the face's middle, which is the two clear heights no more than 4 rows apart.
 
@@ -49,6 +87,8 @@ NOT DONE: no rule of the composer; no picture; no row of the kit; nothing in the
 
 
 ## KIT 156, ROW (v), THE PALE PILL OF A LEVEL UP CARD: A PROPOSAL AND ONE SHEET, NOTHING BUILT, NOT APPROVED (written 3:59 AM MT by the clock, Dec 11, 2026); over KIT 155's be25818b, no main merged; THE MAIN IT HOLDS IS 57b00891
+
+ONE FIGURE OF THIS SECTION MOVED WITH KIT 158's MEASURE (above): the computer at Text 150, "Knight's Lance", is 2 rows too low, not 3. The counts (12 of 16, 6 too low) stand.
 
 RULED by the lead, kt70, Dec 11, 2026, 4:17 AM MT: NO new picture. "My order of Dec 6, 12:03 PM stands ... the pills box by your rule, as his (x); no new picture; a plate too low grows about its own middle". His reasons, on this section's own figures: it is small to the eye; the picture alone does not turn the row, and the word off its line is the composer's; the placings in the carried layouts would be drawn with thinner rims. The sheet is A PROPOSAL NOT TAKEN: it stays in this record, it is NOT carried to Brandon, and the question at the foot of this section is answered NO. Row (v) waits on a rule of the composer (a line to the keeper for a row for its owner goes out with KIT 157).
 
