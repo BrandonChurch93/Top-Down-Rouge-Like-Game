@@ -1,5 +1,63 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 7:34 AM MT: SIGNS B, the keeper's rows of 7:16 AM: O3130 measured (two faults, a red test alone on a side branch), and four rows read against main 567ee9a4 (O158, O2851, O2409, O2647)
+
+THE HEAD: the commit that holds this entry, this file alone, over dbd70881142171512940d1b1520d6c471c57b2f6. MANIFEST not moved. No file of src or of tests is changed on this line by it. The red test stands on a side branch that is never merged as it is: agent/signs-b-o3130-red 7ddcb90009c0233a0c4a914c6b9b66aee4989c23 (dbd70881 and one commit, tests/app/unread-save-other-tab.test.ts alone; the report file there is as on dbd70881, so the one history is this line's).
+
+### O3130: a save this build cannot read where the page is not alone with it at launch
+
+MEASURED on dbd70881's tree, the wide window, a scratch file since removed and then the test file, each alone, niced 15, nothing beside it. The stores: a page of this build writes and holds the profile; "newer" is a second page under rules one account version lower, "damaged" is the store's records cut in half under the writer.
+
+(4) A LAUNCH AS A PAGE THAT READS ONLY (the save's `elsewhere`) ON SUCH A STORE:
+- The page stands on the view (incompatible, or unreadable), with no banner and its three offers live. NOTHING ON IT SAYS THE GAME IS OPEN IN ANOTHER TAB, and no Take over is offered. FAULT by H6 (exact rules l.129: "Other tabs show `Dusk Knight is open in another tab`").
+- EXPORT CODE: on the newer store it hands the code of what reads; on the damaged one nothing (nothing reads), as on a page alone.
+- DELETE SAVE: live; it opens step one, Continue leads to step two, and there the DELETE button is off. Nothing is deleted: the store is as it was, letter for letter, and the page that writes saves on (H6 holds). But the player walks two steps to a dead button with no word why. The Settings' own Delete on a page that reads only takes no press at the row (READ: src/app/roads.ts l.202 `NOT_IN_RUN`, src/app/core.ts l.2267 and l.2300). A FAULT OF THE WAY, small; my pick to name it.
+- PLAY WITHOUT SAVING: the Title under the other tab's notice, RIDE off, Take over live. So there is no playing in memory on such a page: H6 is the stronger there, as built before this row.
+- Take over from there: the page takes the claim and still cannot read the store; it stands on the Title under the storage banner (Retry save, Export code), no view. That is case (3).
+
+(3) A STORE THAT TURNS UNREAD WHILE THE PAGE IS OPEN, two roads ridden, each on a page of the older rules: (a) a Take over after a page of this build took the profile and wrote it; (b) the return to the saved profile (Load saved) after a Retry found the store changed by a page of this build since closed.
+- Both end the same: the Title under the storage banner, the save's standing `saved`, its local `newer`; Retry save answers `held` and writes nothing; Export code hands the account the page holds in memory, a new one. The view is not shown.
+- The save holds a code of what can be read (`readableExport()`, the same code a page of the older rules alone with that store reads at launch: MEASURED equal before and after), AND NO OFFER ON THE PAGE HANDS IT. FAULT by H9 (l.135: "offer an export of what can be read ... the export first and in focus"). It is offered only at the next launch.
+- What can be read is not harmed by either road (the code is the same before and after; a taking moves the account's record under the new holder's name with the same body, as every taking does).
+- NOT MEASURED: the explicit reset on such a page (the Settings' Delete); a damaged store on these two roads; a ride on hand when the store turns; any window but the wide; the built page.
+
+A FALSE ALARM I RAISED TO NO ONE AND CHECKED TWICE: a Take over beside a live writer whose account record is cut seemed never to answer in my scratch. It waits the reply time of addendum 021, rule 3, which the tests' browser passes only when told (tests/app/save/web.ts, `pass`); with the time passed it answers. No fault.
+
+THE RED (7ddcb900): tests/app/unread-save-other-tab.test.ts, 6 tests. MEASURED: 4 failed, 2 passed; tsc 0 with the file in the tree.
+- RED, newer and damaged (2): at launch the notice of the other tab stands and Take over is live. Fails at l.95: the banner is null.
+- GREEN, newer and damaged (2): nothing the view and the Delete it opens take changes the store, and the page that writes saves on. Its teeth are NOT ridden: three layers hold it (the Delete's last button off, the core's `done`, the save's own refusal: READ), and no one mutant turns it red.
+- RED (1): a Take over that finds the profile written by a newer build: one of the two export offers the notices know hands what can be read. Fails at l.134: the one code handed is the in-memory account's.
+- RED (1): the same after the return to the saved profile. Fails at l.160.
+The form of the cure is not held by the file: the notice on the view or in its place; the view after the store turned, or the banner's Export handing what reads.
+
+THE CURE IS NOT WRITTEN in this head (the keeper's word: a failing test alone, no file of src). The app's builder's YES to my writing it in src/app/core.ts reached me at 7:32 AM MT. What I would write, my pick: a page that reads only stands on the Title under the other tab's notice and not on the view; whenever the profile is read again and the store is unread with no ride on hand, the page stands on the view (`profileRead`).
+
+### Four rows read whole in rev 296 (2ca91935, work/OWED.md read at GitHub with no pack) against main 567ee9a4
+
+How main was read: my head is main and 63 commits; `git diff --name-status 567ee9a4 HEAD` names what differs. A path it does not name is main's own file in my tree; a path it names I read by `git show 567ee9a4:path`, or at GitHub with no pack where my store lacks the blob (src/data/text.json). NOTHING OF MAIN WAS RUN: every line below is READ unless it says MEASURED.
+
+O158 (H4: the field laid anew at a take-up from the store; ruled READING 1 by the lead, Dec 7, 3:22 AM MT; "no code before the round that puts Resume on its road"): NONE, AND ITS WAIT HAS ENDED.
+- Resume is on main's road: src/app/core.ts of main l.1116 `resume()`, l.1133 `takeUp()`; tests/app/resume-road.test.ts of main l.284 to l.369.
+- The take-up is exact: main's core.ts l.1138 calls `resumeSim`, and its own words at l.1130 say "NOT DONE here, the rules' own: what H4 asks of the world at the first live step (the saved bodies at the screen's edge, a boss's warning played again)". No `resumeRide` and no module door `resumed` stands in src or tests (searched in src/sim, src/app, tests/sim, tests/app of my tree; of src/sim only boss/runner-la7.ts differs from main, and main's holds neither).
+- A test of main holds the other reading: tests/app/resume-road.test.ts of main l.312, "RESUME takes the saved state up as the store holds it, to the letter" (my own test, of the road, written before any owner's clause).
+- BESIDE IT, for a row if the keeper wants one: the Resume panel shows the note of a fight that restarts (src/ui/binders/resume_panel.ts l.46, moment `boss_note`, where the saved ride is at a boss) while the take-up restarts nothing. READ only; not seen on a page.
+
+O2851 (the words and the state where a Retry finds the stored profile changed; ruled sb47): NONE ON MAIN; WHOLE ON MY HEAD.
+- Main's src/data/text.json holds `menu.save.cannot_save`, `menu.save.other_tab`, `menu.save.retry`, `menu.save.take_over` and neither `menu.save.changed` nor `menu.save.load_saved` (READ at GitHub).
+- Main's src/app/trouble.ts l.27: `NOTICE_DEED` holds retry, export and take over, no return. Main's src/app/save/saves.ts l.1440 still stands the page aside (`standAside('moved')`): the cure of d5fa5006 that sb47 turned.
+- Main's tests hold the old form: tests/app/moved-profile-shows.test.ts of main l.42 ("the settings the page shows are the stored profile's": the ruling of fault 3a, turned since). tests/app/changed-while-blocked.test.ts of main l.101, l.106, l.117, l.125 (floor reader 6's) name no form.
+- On my head dbd70881, not main: the words (src/data/text.json l.2579 "Saved progress changed.", l.2602 "Load saved"; pipeline/words.picks.tsv l.16, l.17), the state and the return, held by tests/app/changed-notice-tab-closed.test.ts l.149 to l.187, tests/ui/binders/save-notices-changed.test.ts l.28 to l.53, tests/ui/save-banner-changed.test.ts l.84 to l.187, tests/app/moved-profile-shows.test.ts (turned), tests/app/load-saved-drops-ride.test.ts; all ridden green on 6672c7fd (the entry below). The planning side's word on the words: none that I hold.
+
+O2409 (Main's Resume card is shown by no ridden save: it needs a stored ride left midway by Save and leave): THE APP'S HALF IT HUNG ON IS MET ON MAIN; THE ROW'S OWN ASK IS NONE.
+- Met: tests/app/resume-road.test.ts of main l.159 (Save and leave is live, takes the press, Main opens with the Resume card) and l.183 (a page opened again on the store shows the card). Not run on bare main by me; the file as it stands on my head rode green.
+- None: MEASURED by reading the `end` of each: main's replays/ and judged/ hold 23 stored rides (the two folders do not differ between main and my head), 12 end in a clear and 11 in a death, none midway. config/showcase.json (main's own): the screens' still1 names main_menu/early_locked by a road on judged/la1-1-none-seed-20261202-ipad.json, a clear; no view names the moment `saved`.
+
+O2647 (the rider `expected`, started with the gold of the model's arrival, dies on the fifth level of Lands 2, 3 and 4 and of Land 6 on the upright phone; one seed; waits on a table with seeds enough for a rate): THE START IS MET; THE RATE IS NONE.
+- Met, the start: tests/bots/arrival.test.ts l.61 (the ranks the model's table says he arrives with, at every land) and l.75 (the first level of a land past the first), tests/bots/campaign.test.ts l.119; tests/bots and bots do not differ between main and my head. tools/judged.mjs of main takes `--set land-2 --trial` (l.11).
+- None, the rate: bots/records/ of main holds two campaign records, both of land 1. No test and no record of main rides `expected` on LA2.5, LA3.5, LA4.5 or LA6.5 (searched tests/bots, tests/tools, bots, tools by the levels' names). bots/out/levels.md does name those levels, each a clear, but its rider is the test rider `kept-alive`, who cannot die: it does not answer the row. The deaths themselves were NOT RIDDEN by me (whole rides, not single files).
+
+THE DISK: 1,843 MB free (df -BM avail of /); no fetch of a pack, no build.
+
 ## Dec 11, 2026, 7:14 AM MT: SIGNS B, row O3100: a save this build cannot read opens its full view before the Title; floor reader 7's red carried and cured
 
 THE HEAD: the commit that holds this entry, this file alone, over 6672c7fdb991c37d65f67f0cb1088d4a6311c818 (the cure), which stands over 4bafe2669bba2d57ed93e5730a79b948a79ea0c1 (the red) and c00fb61aa040a2a9628af0e406fb6c7bef666a93 (my last head, over main 567ee9a466656a93f6da0c69238ac5473a6f54e5). MANIFEST not moved. The app's builder's YES for this cure reached me at 6:14 AM MT ("the cure is yours in src/app/save and core.ts"); the keeper asked it at 5:49 AM.
