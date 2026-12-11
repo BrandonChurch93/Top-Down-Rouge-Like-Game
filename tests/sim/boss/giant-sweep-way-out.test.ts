@@ -58,6 +58,17 @@
 //    nearest clear place, a blow of another body far off so that his ride is read by its ticks; from half a
 //    stride above the line, and from two other heights, a way; with a reach short of the ride, none.
 //
+// 6. THE REACH THE SHOVE TOOK IS NOT GIVEN BACK (addendum 008 rule 3: "the check never counts him clear sooner
+//    than the game's own movement brings him clear"; wayOutOf: "the ticks waited are taken from his reach",
+//    "the waits tried are none and one for each such end"). A wait is tried for a blow that ends after he
+//    has come to the end of the shove's way, and for no other. Sweep 10's change (`wait > 0 && ...` to `||`)
+//    let in a wait of fewer ticks than none, for a blow of another body that ends while he is still shoved:
+//    his reach grew by those ticks, his ride set out before he had come there, and a knight shoved out of
+//    the body was told a way to a place he cannot reach. The scenes: a knight over the body, the handed mark
+//    about the end of the shove's way; the fewest ticks of reach that give him a way with no blow; with one
+//    tick fewer, none, a blow far off that ends during the shove or no blow; with a few more, a way, that
+//    blow or none.
+//
 // No number of the game is typed: every size is a share of the reach, of the knight's hurt circle, of the
 // boss's body or of a width of the settings. The angles are the test's own, off the axes so that both parts
 // of every place count.
@@ -112,6 +123,9 @@ function scene(bossAt: (ring: { x: number; y: number; r: number }) => Vec): Scen
     margin: n('boss_reach_margin_s'), speed: n('knight_ride_speed_L_s'), fromDamage: n('boss_safe_gap_L') / 2, half: n('way_out_clear_L') / 2,
   };
 }
+
+/** The sizes of the scene a turn lays (the boss a quarter of the ring from its middle), for a bound of a search. */
+const s0 = (turn: number): Scene => scene((ring) => at(ring, turn, ring.r / 4));
 
 /** A shape of another body that hurts on the ticks from `from` up to and not on `to`. */
 function blow(s: Scene, shape: HazardShape, from: number, to: number): Hazard {
@@ -271,6 +285,47 @@ describe("a ride straight along the ground's second part, across its line of no 
       };
       expect(lay('the reach for it'), `${height} of a stride above the line`).toBe(true);
       expect(lay('a reach too short'), `${height} of a stride above the line`).toBe(false);
+    }
+  });
+});
+
+describe("the reach of a knight shoved out of the boss's body (ENEMIES-bosses.md l.144; addendum 008 rule 3)", () => {
+  it('a blow of another body that ends while he is still shoved gives him back none of the reach the shove took: with one tick of reach fewer than the fewest that give him a way he has none, that blow or no blow; with a few more he has one', () => {
+    /** The handed mark's radius, in clear distances: a ride of many strides out of it. The test's own. */
+    const WIDE = 1;
+    for (const turn of ANGLES) {
+      /** The scene with a reach of that many ticks and half a stride; the blow, where asked, far across the ring, hurting at the lock and over while he is shoved. */
+      const lay = (reachTicks: number, which: 'no blow' | 'a blow that ends as he is shoved'): { way: boolean; shoved: number } => {
+        const s = scene((ring) => at(ring, turn, ring.r / 4));
+        const knight = at(s.body.pos, turn + TURN / 3, s.body.radius / 2);
+        const way = (s.f.ctx.modules.rider as { shoveWay?: (state: State, ctx: Ctx, body: unknown, from?: Vec) => { at: Vec; far: number } | null }).shoveWay!(s.f.state, s.f.ctx, s.body, knight)!;
+        const shoved = Math.ceil(way.far / s.stride);
+        // The shove is of more ticks than a rounding moves: what the changed line gave back is more than a tick or two.
+        expect(shoved, which).toBeGreaterThan(FEW + 1);
+        const mark: Shape = { kind: 'circle', x: way.at.x, y: way.at.y, r: s.fromDamage * WIDE };
+        const tellS = s.margin + (reachTicks + 1 / 2) / s.f.data.stepHz;
+        if (which === 'a blow that ends as he is shoved') {
+          const off = at(s.ring, turn + TURN / 2, s.ring.r * (3 / 4));
+          // Off his whole way: every place that counts in his reach lies on or inside the mark grown by the clear distance, his pivot no farther from it than half way_out_clear_L.
+          expect(away(off, way.at), which).toBeGreaterThan(s.fromDamage * (WIDE + 1) + s.half + s.hurt * 2);
+          expect(away(off, knight), which).toBeGreaterThan(s.hurt * 2 + way.far + s.stride);
+          // It hurts on the lock's tick and the next and is over: the second tick of a shove of more.
+          blow(s, { kind: 'circle', x: off.x, y: off.y, r: s.hurt }, s.now - 1, s.now + 2);
+        }
+        return { way: FRAME.wayOut(s.f.state, s.f.ctx, s.fight, knight, tellS, [mark]), shoved };
+      };
+      // The fewest ticks of reach that give him a way with no blow: from the shove's own ticks up, a tick at a time.
+      const { shoved } = lay(0, 'no blow');
+      const most = shoved + Math.ceil((s0(turn).fromDamage * (WIDE + 2)) / s0(turn).stride);
+      let fewest = shoved;
+      while (fewest <= most && !lay(fewest, 'no blow').way) fewest++;
+      expect(fewest, `turn ${turn}`).toBeLessThanOrEqual(most);
+      // A ride is owed past the shove: of more ticks than a rounding moves.
+      expect(fewest - shoved, `turn ${turn}`).toBeGreaterThan(FEW);
+      expect(lay(fewest - 1, 'no blow').way, `turn ${turn}`).toBe(false);
+      expect(lay(fewest - 1, 'a blow that ends as he is shoved').way, `turn ${turn}`).toBe(false);
+      expect(lay(fewest + FEW, 'no blow').way, `turn ${turn}`).toBe(true);
+      expect(lay(fewest + FEW, 'a blow that ends as he is shoved').way, `turn ${turn}`).toBe(true);
     }
   });
 });

@@ -101,6 +101,72 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 10, THE LINES BOTH BOSSES RUN: 39 CHANGES, 37 CAUGHT, 2 STOOD: 1 HELD NOW BY A TEST (THE REACH A SHOVE TOOK, GIVEN BACK BY A BLOW THAT ENDS DURING THE SHOVE), 1 AN EQUALITY (the lead's br192 and br201, Dec 11, 2026; written 2:55 PM MT, Dec 11, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
+262 files. NOT RUN under a change: the 47 slowest files of the folder and every test outside
+`tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept. The verdict is an exit code.
+
+SWEEP 10, MEASURED, 2:12:09 to 2:49:04 PM MT, on the tree of 5f805f7a: 39 changes drawn by seed 10 from
+the 198 lines the nine sweeps left (index.ts 37, kit.ts 1, beats.ts 1); CAUGHT 37 (list 1: 30; list 2: 6,
+index.ts l.283, l.2365, l.2893, l.3385 and l.4708, beats.ts l.108; tsc alone: 1, index.ts l.3595 `&&` to
+`||`); STOOD 2; none hung. After every change the file was put back and compared with the kept copy (cmp);
+at the end the three files the same bytes.
+BESIDE THE RUN, said as the rule asks: no test, no tsc, no build and no edit of the tree; READS ONLY: file
+reads of my own tree, `gh api` reads of files of other heads into /tmp (the core math builder's red test
+d93bc3bc, the weapons builder's ccd08313, the stored rides of main 567ee9a4), python counts over stored
+rides, `git log` and `git ls-tree` under the no-fetch flag (one `git log -L` at 2:40 PM), drafts written
+in /tmp for the row O3173 (nothing of them in the tree), and mails (the lead's br201; the weapons
+builder; the boss builder; the tools builder's rows of skips; the keeper). A read could at most have
+slowed a test into its time limit, which would count a change CAUGHT that stood, never the other way; the
+two that stood stood on the whole of both lists.
+
+THE TWO THAT STOOD:
+1. `index.ts` l.1220, wayOutOf (the waits of the way-out check), `if (wait > 0 && !waits.includes(wait))`
+   to `||`: HELD NOW BY A TEST. The line lets in one wait for each blow that ends after he can set out.
+   With the change a wait a second time changed nothing (the same ride is tried again), but a wait of
+   FEWER ticks than none came in: for a knight who lies over the boss's body, a blow of another body that
+   ends while he is still shoved. The shove's ticks are taken from his reach first (addendum 008 rule 3);
+   that wait gave them back and set his ride out before he had come to the shove's end. He was told a way
+   to a place he cannot reach. It stood because no scene of the lists has both a shove and a blow that
+   ends during it with a place just out of reach. HELD: `tests/sim/boss/giant-sweep-way-out.test.ts`, a
+   sixth test: a knight over the body, the handed mark about the shove's end, at three turns; the fewest
+   ticks of reach that give him a way with no blow are found a tick at a time; with one tick fewer he has
+   none, a far blow that ends on the shove's second tick or no blow; with a few more he has one, that
+   blow or none. RED with the change ("turn 0.333...: expected true to be false"); green without.
+   A blow is read only where it ends later than the tick after the lock (blowsOf), so the wait in
+   question is at least one tick more than the shove given back whole: the test asks a shove of more
+   ticks than a rounding moves.
+2. `index.ts` l.3199, entryOf (where a helper of an entry mark enters), `dist(mark, rider) >=
+   kit.helperClearanceL` to `>`: an equality, a knight just boss_helper_clearance_L from the mark to the
+   last bit; with the change the helper of that one distance comes through the wall beside its mark. No
+   test laid.
+
+MEASURED on this head's tree, alone, 2:52:38 to 2:52:59 PM MT: `tsc --noEmit` 0; the nine sweep files, the
+tests' reader's file (`role-helpers-box.test.ts`), `wayout-others.test.ts` and `over-ride.test.ts`, 12
+files, 75 passed, 0 failed, 0 skipped; `node tools/skips.mjs --check` exit 0. NOT RUN on this head: the
+whole of `tests/sim/boss` (no merge and no line of src; the head differs from 5f805f7a by one test more
+in one file and this record), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved;
+no stored ride moved; no line of `src/`. Free disk: 3,174 MB.
+
+WHAT A PLAYER SEES: nothing new; tests alone. What the new test keeps from him: a knight shoved out of a
+giant's body while a guard's short blow ends somewhere in the ring is told no attack whose safe ground he
+cannot reach.
+
+THE TEN SWEEPS TOGETHER: 407 changes; 355 caught (1 more hung, sweep 5); 51 stood: 22 held now by tests,
+5 by a fact a test holds, 18 equalities and ties, 4 change nothing by reading, 2 no line of the first
+land's bosses.
+
+WHAT IS LEFT of the lines both bosses run: 159 of 480 lines (index.ts 147, kit.ts 6, beats.ts 6), 357
+changes.
+
+ALSO ANSWERED IN THIS STRETCH, for the record: the tools builder's question on nine rows of skips (all
+nine mine: eight by his list of main c8fa7029, and `tests/sim/boss/still-knight.test.ts` l.602, the
+Runner and a knight who stands still, in the roles' block of the boss builder's file).
+
+NEXT: the row O3173 (a Rise again and the lying ground of a role), one head of its own; the one test of
+the pose words (O3162) when the weapons builder's list and the boss builder's test are on a sha; sweep 11.
+
 ## J2: O3041, SWEEP 9, THE LINES BOTH BOSSES RUN: 40 CHANGES, 31 CAUGHT, 9 STOOD: 2 HELD NOW BY TESTS (A STRIDE ACROSS THE GROUND'S LINE; THE TIP OF A STANDING CONE), 1 BY A FACT A TEST NOW HOLDS, 2 AN EQUALITY AND A TIE, 4 CHANGE NOTHING BY READING (the lead's br192, br199 and br200, Dec 11, 2026; written 2:12 PM MT, Dec 11, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
