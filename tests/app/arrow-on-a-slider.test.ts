@@ -22,8 +22,8 @@
 //   2. with an arrow on a row the Settings do not read: the same three presses do what they do with nothing
 //      set, the value read after each.
 // NOT HELD HERE: an arrow on Previous tab or Next tab, the rows the Settings DO read (l.297 "`Q`/`E` switch
-// category"): by the rule the arrow then switches the group and the slider is not moved by it; whether a
-// slider in focus keeps Left and Right before those two rows is asked of the lead (fr7zi) and is not ruled.
+// category"): the lead ruled (fr7zk, Dec 11, 2026, 9:12 AM MT, (B)) that a slider in focus keeps Left and
+// Right before those two rows, on the Settings alone: tests/app/slider-keeps-arrows-before-tabs.test.ts.
 // No number of the game is typed: the slider is the first range of the plan's table of settings that a group
 // shows, its value is read off the view, and the rows are the keys' file's own names of them. What is typed
 // is the keyboard's own name of a key (W3C UI Events, KeyboardEvent.code).
