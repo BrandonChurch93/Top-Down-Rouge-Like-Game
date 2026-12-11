@@ -1,3 +1,93 @@
+## THE HEAD FOR THE SEVENTH OVER MAIN 567ee9a4: THE RIDE COMES BACK AFTER A SCREEN, THE HAND'S FIRST PICTURE, THE PRESS ON RIDE DRAWN AT ONCE, THE PICTURE THAT WAITS MOVES NO FOCUS, THE DEAF MOMENT BOUND IN TIME, AND WHAT RIDES WITH THEM (Dec 11, 2026, 10:27 AM MT, clock read)
+
+Line agent/screens-t64-slot. The CODE head is acc954968b4427ac2f3f5cdba3f2f6ff3f5e4c65; the commit over it is this report alone, and the head handed in is named by mail.
+It stands over main 567ee9a4 (round T65) by ONE merge of main, fad39a94 (sa91 (2)); no rebase, no forced push; every commit made on this seat (no commit made at GitHub: MEASURED, 319 commits over main, one author and committer line).
+src/data/MANIFEST.json and the stored rides: NOT MOVED (MEASURED: `git diff --name-only origin/main acc95496` names no file of src/data, config or src/world/bodies/dev/rides).
+src/ui/layouts IS CHANGED, by carries alone, none by my hand: the Pause's caps (the data builder's 157b7fa4: 24 files of src/ui/layouts/pause, CARRY.json, MANIFEST.json) and the Save group's forms (the second helper's 30a866cf under floor reader 6's 40da4746: 60 files of src/ui/layouts/settings, their 60 twins of pipeline/compose/layouts, assets-src/ui-kit-hand/well.lined, assets-src/ui-kit/owed/ICONS-OWED.md). parts/SCREENS.md is made anew by its maker on the joined tree. Named to the sheets builder with the hand-in.
+346 files differ from main: 116 of tests/app, 108 of src/ui (86 of them carried layouts), 61 of pipeline/compose, 34 of tests/ui, 19 of src/app, 3 reports, and one each of tests/tools, tests/packs, parts, assets-src/ui-kit, assets-src/ui-kit-hand.
+IT KNOTS WITH THE SCAFFOLD BUILDER'S LINE (the landing builder's dry cut, 7:28 AM): src/app/core.ts, src/app/game.ts, tests/app/helpers.ts against agent/signs-b-b319. I did NOT lay his head: the commit made at GitHub that is kept out of main (ec5dee1e) lies under his dbd70881 (MEASURED), and that head moves src/data/MANIFEST.json. Whichever of the two lines lands second merges main; if it is mine I settle the three files and say each clash to him.
+THE GATE BEGUN 6:35 AM ON c3937c99 WAS THROWN AWAY at 7:50 AM: tests/ui/patience.test.ts stood red on it, 1 of 5 (two cases of the carried tests/ui/pause-caps-carried.test.ts under vitest's own limit; the data builder's 157b7fa4 cures it). c3937c99 was never handed in.
+
+### 1. What a player meets in it
+THE THREE OF THIS STRETCH (mine, each red first):
+- O3066, THE RIDE COMES BACK AFTER A SCREEN: time spent under a Pause, a hand, a chest, a prompt or the lost controller's screen is never told as a stall of the ride. After such a screen comes down no stall is told until the field has drawn one picture under the stall length; that picture arms the clock again (the lead's bound sa87; no count of spared pictures, no number moved). Reds 275783e4 and b87c7166, cures 3c9f3881 and 7993d1bd. Floor reader 10's YES on 7993d1bd (4:45 AM, his seat): 55 of 55 Resumes came down and stayed down.
+- O2086, THE HAND'S FIRST PICTURE: what a hand lays that no sample of its file holds (the first hand's lessons, the cards' ribbon tags) is laid ahead with it. Red 9828d7be (7 of 10), cure 5895a34a. MEASURED on the built page then (tests/doorways/hand-paint-check.mjs): 20, 18, 20 and 18 textures made in the picture the hand opens in, in the four windows; the line is 20; before 24, 21, 21, 19.
+- O3078, THE PRESS ON RIDE IS DRAWN AT ONCE: the audio context is made when the page's first picture stands, not in the press; the press lays its mark and the land is asked for at the head of the first picture painted after it. Red 3e2a9558, cure 76c3656f0728771c2baedc7e1a760501a21d1d34. CAUSE MEASURED by a profile of the built page (software drawing): the press's own turn held the page 308 ms (computer) and 218 ms (upright phone) before any picture; the context 195 / 86 ms of it, the land's asking 45 / 96 ms.
+THE REST, by its row (each laid as one merge of its owner's head, read by me before it was laid; the picks of each are in its owner's report):
+- The hand: O2804 (a press on the whole choice beside the list takes it; it is no card of the hand's count and takes no sheet; floor reader 3's red 66a25568, my cure 8e5bcb86), O2768 (the sound builder's 09d37fd7), O2831 and O2853 (floor reader 2), O571 (4) in part (floor reader 2's c34ec087; six cells expected fails), O2806 (the sample mapper's d5a3fd13 and my painter's half 08124d91, red f07093f6).
+- The focus and the keys (floor reader 7's heads, the last 0a453e5b): Remap keys' faults 10 (my cure e9683e01 over his red), 12 to 16, 18 to 30, 32, 33 (O3061), O3048, O2958, O3027, O3091 the keys' half, fault 38 the keys' half, fault 39 (a slot hears a key that bears a mark), O2619, O2012 the app's half (superseded by main in the merge, see 3). Fault 11 is cured by main's O2640.
+- The Settings: the Save group (floor reader 6's 2aecf068: O2811, O2852; O2799's last form an expected fail); on a touch window the controller is asked before the keyboard (my cure b76bda9f over floor reader 7's red, sa72 (C)).
+- The lists and the Codex: the third helper's pieces 14, 16 and 18 (bf1c550a, 211015de, a3e04e23: a pressed control brought into sight, O2679).
+- The faults' plates: O1748's rest and O1379 (floor reader 8's 27debcd5), O1494 (C) (floor reader 4's 99430143), O2907 the plate of no ride says its own words (floor reader 8's 491fd605).
+- The chest: the first chest's summary says the lesson of Collect until Collect (the cards' builder's 240b0731, picks C1 to C5; C4 in 8). O2690 (c9024708).
+- The plinth: O2786 and O2723 (floor reader 4's 289c9920). The rumble (3b940b80). O2689 (floor reader 9's 6ec701dc).
+- The Pause's key caps carried for the computer, the iPad and the sideways phone at the three Text sizes and the controller's caps beside them (the data builder's 157b7fa4, O3043): the files alone. What draws them is the second helper's half of O3043 and is not in this head (READ: src/ui/binders/pause.ts names no key caps).
+
+NEW OVER c3937c99 (each read before it was laid; my two cures red first):
+- THE PICTURE THAT WAITS MOVES NO FOCUS (O3079, O3099 OWED 1 and 2, O3050), e2e9e0c9: by the keys or a controller, the first time a moment of a screen was laid the ring jumped from the control pressed to the screen's first stop (a tab of the Store, a tile, a row of the Upgrades, a locked seal). Cure in src/app/inputs/intents.ts alone. Reds: floor reader 3's a6321b9b and floor reader 8's d3fe094b, together 8 failed | 12 passed | 12 expected fails before; 28 passed | 4 expected fails now (OWED 3 of O3099, a pointer's press, stays owed). The first form of the cure turned tests/app/land-gate.test.ts red (a picture with no control of ANOTHER screen); the cure is kept to the screen the focus stands on, and that test is green unmended. NOT MEASURED on the built page.
+- THE DEAF MOMENT BOUND IN TIME (O1365, sa90), red a6257c84 (4 of 4 failed), cure 110ca43d: after a Pause the player did not ask for, a finger in the stick's zone is unheard for a short time after that Pause's first picture; then the first tap is taken. Before, the first tap was dropped however long he waited.
+- The pointer's ride check presses again where the page did not take a press, and says each (acc95496; my file).
+- Floor reader 7's keys 0c9d1397: fault 41 (O3111), fault 42 (the number pad's Enter), the twenty open keys heard at the prompt, the keys' half of the refusal (O3109, O3117).
+- Floor reader 6's 40da4746: the Save group says how the save stands by the composed forms; the tip of the code copied leaves before its list moves (O2943 gone by his measure). Mine in the merge: the note over `standAt`.
+- Floor reader 10's two tests, green: c2e9f85d (O833, a page that reads only writes nothing on the mount's road) and cb817de2 (O609 (c)).
+
+### 2. MEASURED on acc95496 (my seat, each alone, niced; the page part 8:20 to 8:26 AM, the quick list 8:26 to 10:26 AM)
+- `npx tsc --noEmit`: exit 0.
+- THE QUICK LIST (tests/*.test.ts, tests/ui, tests/app, tests/sim/integration, tests/scenes, tests/sound, tests/lands/look and four single files; tests/app/level-up-show.test.ts left out as before): 1,198 files passed, 1 skipped (1,199); 13,507 tests passed, 61 expected fails, 45 skipped, 5 todo; exit 0; 7,159 s. tests/ui/patience.test.ts 5 of 5 in it. No file ran alone again: none was red.
+- `node tools/skips.mjs --check`: PASS. tests/capture/playproof.test.ts and tests/tools/parts-screens.test.ts: 2 files, 39 tests passed, exit 0.
+- `npm run build`: exit 0, dist holds 1,038 files. `npm run hostcheck -- --no-build`: PASS.
+- THE WHOLE PAGE CHECK, `node tests/app/page-check.mjs` only=live, only=taken, only=refused: each "all passed", exit 0.
+- `node tests/app/pointer-ride-check.mjs`, ALL FOUR WINDOWS, once: PASS, exit 0, 49 PASS lines, no FAIL: rides 1 and 2 on wide, ipad, phoneUpright, phoneSideways; the page paused itself on 0 pictures; no press was made again.
+- `node tests/app/ride-press-drawn-check.mjs` wide and phoneUpright: PASS (said, judging nothing: the picture with the mark began 103 ms and 143 ms after the press was heard).
+- `node tests/doorways/hand-paint-check.mjs --window <each of four>` (O2086 on the built page): PASS in all four; textures made in the picture the hand opens in: wide 20 of 20, ipad 18, phoneUpright 20, phoneSideways 18. Floor reader 9 MEASURED main 567ee9a4 at 24, 21, 21, 19 (three windows red there).
+
+### 3. The merge of main (fad39a94), how each clash was settled
+- src/ui/paint.ts: main's (`quiet`). My cure 506577be of the second ride's picture memory was a double of main's 9e461318 and is out; my red 6eddd992 stays as a test and is green on main's lines.
+- src/app/settle.ts: main's whole. My `recordsOf` / `withRecords` and `untab` (O2012) are out: main holds the same deeds.
+- src/ui/binders/remap_keys.ts: main's, with `isSlot`.
+- src/app/core.ts: both sides (main's settlement, packNotice, leaveRun(onMain), CODE preview, setAttached; my leaveResult lines, `putOn`, `turn`; `handed` as main's). src/app/save/saves.ts: both fields. Said to the scaffold builder at 6:14 AM.
+- tests/ui/patience.test.ts: main's. tests/app/hand-sheet-every-window.test.ts: both. tests/tools/skips.list.ts: the union less two rows main lifted.
+- Tests turned to main's design: remap-tabs-by-attached (no expected fail), remap-legend-names-no-tab (the binder's half out), codex-tab-keeps-focus (the way back goes up: main's Bestiary holds 189 controls and the old walk timed out).
+
+### 4. The reds and the expected fails, each named
+- NO RED in what was run.
+- THE 61 EXPECTED FAILS of the quick list stand at 21 places of the kept list (tests/tools/skips.list.ts; `node tools/skips.mjs --check` PASS), in 15 files: tests/app/banner-grounds (5 places; floor reader 6's, the fork of save fault 2b), tests/app/first-hand-lesson-windows (O2673, held for the ruling), tests/app/locked-seal-focus (O3099 OWED 3, the pointer's press; mine), tests/ui/hand-card-foot (O2747, held for the ruling; mine), tests/ui/binders/hud-figures, results-figures, results-short-total, wallet-room, wallet-room-others, words-with-gold (the screens helpers' and floor reader 9's), tests/lands/look/land-badges-larger-than-cut and level-up-card-pieces, tests/sim/integration/freeze-hold-ride (3), keg-ride, shield-shove-ride (their owners').
+- OUT OF THE LIST by this head: the two rows of O3079 and O3099 OWED 1 and 2 (turned to plain tests, green).
+
+### 5. THE POINTER'S RIDE CHECK, and whether it should ride in a round's checks (sa91 (1), sa94)
+- O3101: NOT A FAULT OF MAIN (MEASURED earlier on main 567ee9a4 built on my seat, the wide window, two runs: PASS).
+- THE SUM OF ALL FOUR WINDOWS on this head, once: PASS (section 2).
+- THE LANDING BUILDER'S RED ON MAIN (7:20 AM, his slow seat: the iPad and the sideways phone, ride 1 "not left for the Main menu"): READ, not run by me: the page paused itself at the first step and the deaf moment dropped the check's one tap on the Pause's way out; the check did not tap again. A player met the same. Both halves are in this head (the deaf moment in time; the check presses again). NOT MEASURED on a slow seat.
+- MY WORD: yes, it may ride in a round's checks from this head on, all four windows, on a seat whose pictures are not all stalls; on a slow seat its PRESSED AGAIN and STALLS lines say what the seat did, and a red of the way out is then read before it is called the page's.
+
+### 6. Where the lead's three of sa94 stand, and the rows that came after
+- (1) The World Map by keys or a controller: floor reader 7's red 89e60280 is in hand; not begun. tests/app/map-focus.test.ts holds the withdrawn rule and is turned with the cure.
+- (2) Back from the World Map to Main with a ride saved: his red a768f666 is in hand; not begun.
+- (3) The first two hands of a first ride on the upright phone at Text 150 (O3084): floor reader 1's red cb4e0fb4 is logged; not laid. It shares a cause with the lesson half held under O2673, on which nothing is built before the ruling.
+- The Remap prompt's seen answer for a key it does not take: the view's half and the controller's silent buttons (View, L3, R3; src/app/inputs/gamepad.ts) are MINE.
+- The taker's halves, MINE, behind floor reader 7's reds on his head b374e75f (not laid: it carries four reds of mine): Space on a row (space-row-or-confirm), an arrow on a row (arrow-row-or-focus), an arrow on a slider (arrow-on-a-slider), the cap of Esc in Pause's row is no slot (sa96; pause-esc-cap-is-no-slot).
+- Fault 40 (O3110, the Page keys), the Confirm cap that must not name Space (O3121), fault 38's page half with the repeated key of game.ts (a held F5 or Tab is kept from the browser), O3128, O3129, O3131 (core math's red 72eed3ea): queued.
+- O3100 and O3130: the scaffold builder's, with my yes.
+- CAME WHILE THE GATE RAN (9:00 to 10:25 AM), none in this head: fault 45 (the chest's summary opens on Redraw; floor reader 7's red and cure b374e75f in the Focus, with my yes) and his reds for the taker on 9fa3fcf9 (the lead's (B): a slider in focus keeps Left and Right before the tabs' rows): laid next. The slow composing on a page with no save (screens helper 3's find; his red aa6f7a71 and cure 0921822b in src/ui/layouts.ts, lent): laid next. His four lent lines for O2001 (80c55c35). Floor reader 7's reds with no cure yet: fault 46 (the Card input delay row sets nothing; the owner is the lead's to name; the deaf moment's length reads the same number), fault 47 (O3150, the caps of the hand's tools and of the legends do not follow the device), fault 48 (O3151, the Controller dead zone row is not read; mine), fault 49 (the least speed past the dead zone). Floor reader 8's O3034 clause stands over the second helper's 1bbb667c.
+
+### 7. NOT RUN, UNKNOWN
+- NOT RUN: the whole npm test. The kit folder whole. tests/app/level-up-show.test.ts. Any real device.
+- UNKNOWN: O3078 on real devices, and in a browser that refuses an audio context before a press. The picture that waits on the built page (held under Node by the Focus's own calls). The deaf moment under a real finger.
+
+### 8. Picks
+- O3066: the lost controller's screen is counted as a screen over the ride. tests/app/stall-under-pause.test.ts turned (it asked a Pause of the spared frame; it asks it of the next). UNDO: one clause of `frame`.
+- O3078: the audio context is made at the page's first picture (a throw is swallowed; the first tap makes it then, as before). The land is asked for one picture after the press; a driven page asks in the press as before. UNDO: one call each.
+- O2804: a rest on the whole choice lays no sheet (core.ts handRest).
+- C4 of the cards' builder's 240b0731 (sa73): kept as he picked it: the lesson's plate gives way where it meets a thing of the chest or leaves the design box, so a first chest on which Redraw is bought shows no lesson of Collect (STATED by him; not measured by me). The lead's to rule whether the lesson must stand there; UNDO is his one condition.
+- sa70, my one line: NOT in every case, READ in src/app/game.ts: a tool's press (`pressControl`) tells the core and the pressed mark, and does not tell the Focus the press nor change the device last used, as a player's pointer press does. So after a tool's press the Focus's kept press (the way back from a land that did not load, the deeds, the return to an opener) is not what a player's leaves. One line cures it, behind a failing page test, in a later head.
+- The codex-tab-keeps-focus test goes back by ArrowUp (see 3).
+- THE DEAF MOMENT'S LENGTH is READ of the data, `card_input_delay_s`, not the ruling's figure, which no line of the plan or the data holds (said at 4:36 AM); no press ends the moment. UNDO: one word; one line.
+- THE PICTURE THAT WAITS: kept to the screen the focus stands on. UNDO: one line of `Focus.on`.
+- A PAGE THAT READS ONLY shows the mount's road to its end and writes nothing (floor reader 10's test prints it, judges nothing): whether it may show the mount and the fog lifting (H6) is the lead's to rule; nothing is built on it.
+
+### 9. Next, in this order (each red first)
+sa94 (2) and (1) (floor reader 7's reds); the taker's halves with his head b374e75f (Space, the arrows, an arrow on a slider, the Esc cap); fault 38's page half; O2974 with fault 35's page half; sa70's one line; O2990; O3038; O3007's mark; O3084; fault 40; then the rows behind them.
+
 ## THE FIFTH'S PICTURE MEMORY: THE POOL'S OTHER USERS' IDLE TEXTURES ARE LET GO AT A NEW SCREEN (Dec 10, 2026, 11:51 PM MT, clock read)
 
 Line agent/screens-t65-idle-others, over f762e659 (my point in the fifth; it lies in trial/t65-cures 82a27c9b). The CODE head is 86463b36c1eeddc72fb972c12ef5f4a075974fb2; the commit over it is this report alone. By the lead's pr67 and pr68 of 11:11 and 11:20 PM MT.

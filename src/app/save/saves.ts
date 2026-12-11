@@ -9,6 +9,17 @@
 // import confirmed, a profile deleted. The ride's record is written or removed after it; a ride's record
 // whose id is not the account's ride under way is not offered and is removed when next seen, so a page
 // that ends between the two writes never pays twice and never offers a settled ride.
+// THE ONE RECORD THAT STAYS with no ride under way (the keeper's row O2973; exact-rules l.141, I1: "If a
+// result was left open with no active ride, reopening returns to the saved result"; l.127, H5: "reopen the
+// committed result ... without replaying the payout"): the ENDED ride of a result that stands. A settlement
+// that hands the rules' state at the end (`Settlement.state`) has it written in the ride's place in the
+// settlement's own pass, after the account, where the removal was; a page opened again is given it by
+// `result()` alone and never as a ride (no Resume, `run()` none); `leaveResult()`, a ride begun, an import,
+// a delete, a reset and a Take over let it go. It is kept at a page's first reading of the store alone, and
+// only where the newest whole record reads as a ride of this build, the account holds the receipt of its id,
+// its state is an ended one and no torn place lies beside it; every other record with no ride under way is
+// removed when next seen, as above. A page that ends between the two writes leaves the receipt and the ride
+// before its end: the result is lost there, the pay never.
 // PICK (H2 and H5 name the outcome, "together", and no way): that order, on stores that keep one key at a
 // time.
 //
@@ -182,6 +193,12 @@ export interface Settlement {
   mountAwardedId?: string;
   /** The rules' report of the end, kept whole in the receipt. */
   end: Json;
+  /**
+   * The rules' state at the end, where the end leaves a result standing (exact-rules l.141, I1; l.127, H5; the
+   * keeper's row O2973): written in the ride's place in this settlement's pass and kept there until the result
+   * is left (`leaveResult`). Left out, the ride's record goes with the settlement.
+   */
+  state?: State;
   /** The ride's evidence for the deeds that count over all rides (src/app/save/account.ts, Evidence), kept in the receipt; left out where the settlement tells none. */
   evidence?: Evidence;
   /** The tallies, result, unlocks and pending presentations of the same commit (H5: "together"). */
@@ -266,6 +283,19 @@ export interface Saves {
   discardRun(): Promise<Saved>;
   /** Settle the ride: one receipt for its id, paid once however often this is called. */
   settle(end: Settlement): Promise<Saved & { receipt: Receipt; paid: boolean }>;
+  /**
+   * The result left open (exact-rules l.141, I1; l.127, H5; O2973): the ended ride the store keeps of a
+   * settlement that handed its state, with the id its receipt lies under; null where there is none. It is no
+   * ride: `run()` says none of it, it is not resumed and nothing is paid for it again. Read anew from its
+   * record at every call, so the state handed is the caller's own; ask it when the page opens, not at every
+   * frame. Null on a page that reads only, whose loop has thrown, or that cannot save.
+   */
+  result(): { runId: string; state: State } | null;
+  /**
+   * The result is left: the ended ride goes from memory at the call and from the store with the next commit.
+   * Nothing where none is kept. A write refused does not bring it back in this page.
+   */
+  leaveResult(): Promise<Saved>;
   /** The account as its export code (the account only, never the ride; allowed from Pause, H8). */
   exportCode(): string;
   /** When the local data is invalid or newer: what of it can be read, as a code; null when nothing can (H9). */
@@ -1003,6 +1033,19 @@ export function createSaves(options: SavesOptions): Saves {
     return { status, local, run };
   }
 
+  /** The store was read by this page before: an ended ride is kept as a result at the first reading alone (`readStore`). */
+  let readBefore = false;
+  /**
+   * The ended ride a record's body holds (O2973): a ride of this build whose receipt the account holds and
+   * whose state the rules ended; null for every other body. No notice is made of a body that does not read.
+   */
+  function endedIn(body: string): { runId: string; state: State } | null {
+    const read = readRun(body, rules);
+    if (read.kind !== 'ready' || account.receipts[read.runId] === undefined) return null;
+    const run = (read.state as { run?: { end?: unknown } | null }).run;
+    return run === undefined || run === null || run.end === undefined || run.end === null ? null : { runId: read.runId, state: read.state };
+  }
+
   /** Memory is what the store holds. Nothing is written here. */
   async function readStore(): Promise<void> {
     account = newAccount(rules);
@@ -1064,8 +1107,11 @@ export function createSaves(options: SavesOptions): Saves {
       runKept = ride.kept;
       if (!held) {
         if (activeRun === null || (ride.kept === null && ride.torn.length === 0)) {
-          // No ride under way, or no record of it: nothing to offer. A settled record goes.
-          if (ride.kept !== null || ride.torn.length > 0 || ride.strays.length > 0) runClearPending = true;
+          // No ride under way, or no record of it: nothing to offer. A settled record goes, but for the ended
+          // ride of a result left open (`result`): that one stays, at this page's first reading alone, where it
+          // is the newest whole record and no torn place lies beside it.
+          const stays = !readBefore && activeRun === null && ride.kept !== null && ride.torn.length === 0 && endedIn(ride.kept.body) !== null;
+          if (!stays && (ride.kept !== null || ride.torn.length > 0 || ride.strays.length > 0)) runClearPending = true;
           if (activeRun !== null) { activeRun = null; accountDirty = true; }
         } else {
           // Rule 8: a whole record of the ride the account names is offered whatever else the name holds; a
@@ -1081,6 +1127,7 @@ export function createSaves(options: SavesOptions): Saves {
       local = 'unreachable';
       held = true;
     }
+    readBefore = true;
   }
 
   /**
@@ -1361,9 +1408,27 @@ export function createSaves(options: SavesOptions): Saves {
       lastRun = runId;
       run = { kind: 'none' };
       accountDirty = true;
-      runPending = null;
-      runClearPending = true;
+      // The ended ride of a result that stands takes the ride's place in this pass, where the removal was
+      // (O2973); with no state handed the record goes, as before.
+      runPending = end.state === undefined ? null : runBody(runId, end.route, end.state, rules);
+      runClearPending = end.state === undefined;
       return queued(async () => ({ ...(await commitAll()), receipt, paid: true }));
+    },
+
+    result() {
+      // What stands with no ride under way and no removal owed: the ended record the store took, or the one on its way.
+      if (refuses() || status !== 'saved' || held || activeRun !== null || runClearPending) return null;
+      const body = runPending ?? (runKept === null ? null : runKept.body);
+      return body === null ? null : endedIn(body);
+    },
+
+    leaveResult() {
+      if (refuses()) return Promise.resolve({ saved: false });
+      if (activeRun === null && !held && (runPending !== null || runKept !== null)) {
+        runPending = null;
+        runClearPending = true;
+      }
+      return queued(commitAll);
     },
 
     exportCode: () => exportCode(account, rules),

@@ -35,7 +35,7 @@
 // once on Dec 11, 2026 and taken out again: on the sideways phone a button with its cap moved other pieces of
 // the moment, MEASURED by tests/ui/cards-clear-of-slots.test.ts and tests/ui/binders/chest-lines.test.ts; they
 // come with the chest's binder).
-// THE THREE NAMED AS NOT LAID (NO_TWIN below), with the reason of each. No letter of a cap is typed here.
+// THOSE NAMED AS NOT LAID (NO_TWIN below), with the reason of each. No letter of a cap is typed here.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -65,11 +65,21 @@ const NO_TOUCH = 'computer';
  *    ("a fact row's value "Dusk Knight is open in another tab" has a word wider than its 132 pt at text size
  *    1.5"), and a moment is carried at every Text size of a family or at none (tests/ui/carry.test.ts); OWED to
  *    the planning's module, named to the lead with the carry.
+ *  - save_no_run_read_only_not_approved on the upright phone (a Save form of the row O2812, joined Dec 11, 2026):
+ *    the same word of the module at 150%.
+ *  - save_cannot_save_export_done_not_approved and save_no_run_cannot_save_export_done_not_approved on the
+ *    sideways phone: the build() of pipeline/compose/moments/settings.py (section 3) lays a form with Export's
+ *    tip where the page stands after the press, and with the legend at the foot it finds "no place of the list
+ *    at which Export is whole in view and the tip lies on it alone". A twin of a form with the tip comes out of
+ *    that build() or is not laid (the second screens helper's word of Dec 11, 2026, 12:20 PM MT).
  */
 const NO_TWIN: readonly { moment: string; family?: string; size?: number }[] = [
   { moment: 'controls_touch_only' },
   { moment: 'group_controls_touch' },
   { moment: 'save_read_only', family: 'upright_phone' },
+  { moment: 'save_no_run_read_only_not_approved', family: 'upright_phone' },
+  { moment: 'save_cannot_save_export_done_not_approved', family: 'sideways_phone' },
+  { moment: 'save_no_run_cannot_save_export_done_not_approved', family: 'sideways_phone' },
 ];
 
 type Element = { part?: unknown; text?: unknown; name?: unknown; box?: unknown; [key: string]: unknown };
