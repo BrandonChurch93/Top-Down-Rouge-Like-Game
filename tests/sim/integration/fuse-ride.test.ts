@@ -23,7 +23,7 @@
 // THE RIDES: the level of the first land that the roster names as the Siege Sapper's first, both seeds of
 // the bed, a view of 1 by name, the knight kept alive, no save's first run, the first half of the level;
 // once the knight stands and once he is the bed's fighter.
-// THE WATCH: the real modules, and round four of their doors a watch that writes nothing. Round
+// THE WATCH: the real modules, and round six of their doors a watch that writes nothing. Round
 // `enemies.move`, `boss.move`, `weapons.fire` and `field.collect` it reads where every body stood before
 // the call and, after it, the events the call sent: a BLAST is a beat `strike` of one of the two cards.
 // Before `rider.takeHits` it reads the knight's safety. Before `enemies.cleanUp` it reads the step whole:
@@ -36,19 +36,20 @@
 //   l.280, "At most 1.35 L": on the first step of a fuse the body is no further from the knight;
 //   l.280, "Once per life": no body lights a second fuse;
 //   l.280, "One live fuse through LA5": on no step are more bodies in a fuse than one;
-//   l.280, "stays rooted and targetable": the body stands on one place through its fuse and may be
-//     aimed at on every step of it;
+//   l.280, "stays rooted and targetable": the body may be aimed at on every step of its fuse and takes
+//     no step of its own: it stands off its place of the step before only where a push waited on it;
 //   l.280, "cannot abandon a visible fuse voluntarily": a fuse ends in the body's own blast or in its
 //     death, never with the body alive;
 //   l.281, "1.05 s": the fuse says the card's time on its first step, and its end moves by one step for
 //     each step the body is held and by nothing else;
 //   l.281, "Landing ring", l.283, "0.12 s inside radius 1.35 L, Heavy": on every step of a fuse the body
-//     has one shape of the card: a circle of the card's reach about its place, in its tell, of the
+//     has one shape of the card: a circle of the card's reach about the place of the fuse's first step
+//     ("outer outline stays fixed"), in its tell, of the
 //     card's class and that class's damage of the level, cut by the walls, live on the step the fuse
 //     names as its end and for the strike's time, and its mark is not 'none';
 //   l.283, "Self dies at S1", "A self-detonation is not a rider kill", l.284, "0.35 s visual only": a
-//     fuse that ran out ended on the step it named, with the strike's beat on that step at the body's
-//     place, the body gone, its leaving with no credit and no weapon and with the two ends of the card
+//     fuse that ran out ended on the step it named, with the strike's beat on that step at the middle
+//     of its shape, the body gone, its leaving with no credit and no weapon and with the two ends of the card
 //     (the strike's, then the recovery's), and no kill told of it;
 //   l.283, "0.12 s": the blast is live on its first step unless it was spent on the knight on that
 //     step, and on no step from the strike's end;
@@ -60,14 +61,15 @@
 //     from the blast's middle in that call; and every hit from a blast's middle is on a body whose hurt
 //     circle reaches the blast and is not behind a wall;
 //   l.283, "leaves its normal experience", and behaviours l.59: where a Sapper left by its own blast or
-//     by a death a gem lies on its place on that step;
+//     by a death a gem is new on that step on its place, or on the free place the field gives for it;
 //   l.286, "It cannot hurt the rider if killed before detonation": a body that died in its fuse says no
 //     strike of the Lit Fuse, its shape is never live, and no hit of the Lit Fuse names it;
 //   l.302, "Works even if unarmed", "One blast per dead Sapper", "no loop back": every Sapper the
 //     knight's kill or a blast's hit felled, in a fuse or out of one, has one Dead Fuse, on its place,
 //     from the step of its death; a Sapper that left by its own blast has none; no body has two;
 //   l.303, "no wait for the first blast", l.302, "chain births delayed by 0.10 s per link": the beat of
-//     a Sapper the knight felled is on the step of its death, a link's the delay later;
+//     a Sapper the knight felled is on the step of its death, a link's the delay later (one the knight
+//     felled on a step a blast hit it is asked of the rides together, FAULT 2 below);
 //   l.303, "No danger mark", "a neutral broken spark at the death point", l.305, "0.10 s, radius 1.35 L,
 //     Heavy", "Clip against solid terrain": the Dead Fuse's shape is a circle of the card's reach about
 //     the place of death, of the card's class and its damage, with the effect 'none', cut by the walls,
@@ -79,6 +81,11 @@
 // and out of one, by the knight and by a blast; a blast hit a body and the Lit Fuse hit the knight; the
 // knight stood inside a Dead Fuse; a gem was left. (A ride's own luck is asked of no ride: the count of
 // each is printed with its ride.)
+// TWO FAULTS, each held as an expected failure of the four rides together (tests/tools/skips.list.ts):
+//   FAULT 1 (FAIL_APART): a push moves a Sapper in its fuse off its ring; at the blast the beat and the
+//     ring lie where the fuse was lit and the wave is hit about the body's place.
+//   FAULT 2 (FAIL_FIRST): a Sapper the knight felled on a step a blast hit it without felling it waits
+//     a link's delay for its Dead Fuse.
 // WHEN A BODY IS HELD, as the watch reads it: a step where the state of the step before said a stun past
 // that step.
 // NOT HELD HERE: "two from LA6 only if their disks do not overlap"; "Rank an already queued lethal
