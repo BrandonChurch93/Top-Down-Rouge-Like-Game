@@ -287,6 +287,7 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
     let plain = true;
     let gc0 = cols, gc1 = -1, gr0 = rows, gr1 = -1;
     if (mapOn) {
+      const strongest = look.meet === 'strongest';
       for (const spot of spots) {
         const reach = spot.of.reachL, [bx0, by0, bx1, by1] = boxOf(spot.shape, reach);
         const c0 = Math.max(Math.ceil((bx0 - x0) / cell), 0), c1 = Math.min(Math.floor((bx1 - x0) / cell), cols - 1);
@@ -296,7 +297,13 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
             const f = fall(outside(spot.shape, x0 + c * cell, y0 + r * cell), reach) * spot.of.gain;
             if (f <= 0) continue;
             const i = (r * cols + c) * 3;
-            sum[i] += f * spot.of.colour[0]; sum[i + 1] += f * spot.of.colour[1]; sum[i + 2] += f * spot.of.colour[2];
+            const l0 = f * spot.of.colour[0], l1 = f * spot.of.colour[1], l2 = f * spot.of.colour[2];
+            if (strongest) {
+              // lights that meet: the strongest alone, channel by channel (the look's `meet`)
+              if (l0 > sum[i]!) sum[i] = l0;
+              if (l1 > sum[i + 1]!) sum[i + 1] = l1;
+              if (l2 > sum[i + 2]!) sum[i + 2] = l2;
+            } else { sum[i] += l0; sum[i + 1] += l1; sum[i + 2] += l2; }
           }
         }
       }

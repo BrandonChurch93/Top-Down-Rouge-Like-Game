@@ -49,6 +49,13 @@ export interface LandLook {
    */
   readonly most: number;
   /**
+   * How lights that meet at one place go together. Absent: each is added to the others, up to `most`. With the
+   * many lights of a late build that sum stands at `most` over a wide flat field. `strongest`: the strongest
+   * alone, channel by channel, so the light stays about each weapon however many burn (an offer of the light's
+   * owner, in no land's look until the lead says so).
+   */
+  readonly meet?: 'strongest';
+  /**
    * The share of the light above white that is laid back over the floor as a glow (the floor alone; no figure).
    * Whatever this says, the glow never passes the plan's `weapon_ground_alpha_max` (src/world/light/table.ts).
    */
