@@ -894,9 +894,11 @@ function ownOf(state: State): RiderOwn {
  *
  * The grace is the safety a landed hit starts, tick for tick: it is on at the move of every tick at which
  * no hit can land yet, and off at the move of the tick at which he can be hurt again.
- * PICK (BALANCE-feel.md l.251, "during post-hit grace"): only a hit that landed starts it. The safety of a
- * Rise again (revive_safety_s) and of the closed rewards (overlay_safety_s) is no post-hit grace and frees
- * him of no body.
+ * PICK (BALANCE-feel.md l.251, "during post-hit grace"): only a hit that landed starts it, and a hit the
+ * shield turned is the landed hit of 0 and starts it as the hit it stopped would have (the lead's ruling of
+ * Dec 10, 2026, 11:02 AM MT, row O2720; the pick at the asking of `weapons.block` in `land`). The safety of
+ * a Rise again (revive_safety_s) and of the closed rewards (overlay_safety_s) is no post-hit grace and
+ * frees him of no body.
  */
 export function phasing(state: State): boolean {
   return state.clock.tick < ownOf(state).graceUntil;
@@ -977,6 +979,33 @@ export function speedShareOfTilt(ctx: Ctx, tilt: number): number {
  * l.497): a body's touch, an attack of a lord, of a boss (or of a boss's helper, which the boss module
  * owns), or a telegraphed attack of the wave.
  */
+/**
+ * ROW O2842: true where a live mark is the standing strike of a body that is held on this tick, so that it
+ * lands no hit in the knight's step and is not spent. The lead's ruling ct72 (2) of Dec 10, 2026, 3:24 PM
+ * MT: "a Freeze laid after the enemies move leaves a standing strike live for the riders step of that same
+ * step. LR80 says a Freeze stops the body and all its clocks, so that strike should not land";
+ * game-plan/ENEMIES-behaviours.md l.28: "Freeze on a regular or elite pauses the body and its clocks,
+ * including warning fill and attack poses. Keep the mark at its paused state and resume from exactly there
+ * on thaw; shots already released continue"; game-plan/BALANCE-build.md l.94.
+ * WHY HERE: the loop's order (src/sim/loop/sim.ts) lays a weapon's or the Phial's Freeze after the bodies'
+ * move of its step, so the enemies' own hold of the mark (holdStrikes) begins a step late; this is that
+ * one step, and every step of the hold after it, by the same words (the enemies' builder's ask of 5:06 PM
+ * MT that day, his yes to this shape at 5:36 PM MT).
+ * By the contract's words alone: the mark is the enemies'; its maker is a body of the state, not gone, held
+ * now (tick < Enemy.stunUntil, the one clock of a stun and a Freeze); the maker's Enemy.act says `strike`;
+ * the mark is of one hit (`once`); and it is no travelling shot (H9: `prev` not written).
+ * PICK (ENEMIES-behaviours.md l.28, "shots already released continue", gives no word by which a mark says
+ * it is released): a mark that writes `prev` is a shot loosed, as are a pool that stays and the mark of a
+ * maker that stands in no strike; a shot of one hit whose maker writes no `prev` and still stands in its
+ * strike is read as the strike itself and waits for the thaw. To undo: a word of the contract on the
+ * Hazard that says "released", read here in place of `prev`.
+ */
+function heldStrike(state: State, h: Hazard, now: number): boolean {
+  if (h.owner !== 'enemies' || !h.once || h.prev !== undefined || h.ownerId < 0) return false;
+  const maker = enemyById(state, h.ownerId);
+  return maker !== undefined && !maker.gone && now < maker.stunUntil && maker.act?.state === 'strike';
+}
+
 function kindOf(state: State, contact: boolean, from: number, owner: 'enemies' | 'boss' | null): HitKind {
   if (contact) return 'contact';
   const maker = from >= 0 ? enemyById(state, from) : undefined;
@@ -2415,6 +2444,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       // order of Dec 3, 2026, 5:31 PM MT): it does not hurt at a place whose line of no width from the
       // shape's centre to his ground pivot is cut by a wall. The one reading is the contract's.
       if (h.clip !== undefined && clippedAt(state, h, r.pos.x, r.pos.y)) continue;
+      // ROW O2842: the strike of a body held on this tick is passed over, and not spent (heldStrike).
+      if (heldStrike(state, h, now)) continue;
       const clock = overlapClock(h);
       if (clock !== null) touched.push(clock);
       (strikes ??= []).push({ height: ctx.data.number(classSetting(h.class)), hazard: h, at, body: null });
