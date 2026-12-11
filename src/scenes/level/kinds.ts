@@ -19,6 +19,49 @@ export const ITEM_KINDS = [
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 
+/**
+ * The three layers the light pass can take apart (kit/REQUESTS.md R2, l.18: "the field and props; the bodies
+ * and effects; after the light: marks, shots, the outline, numbers"; kit/03-METHOD.md l.152: "Marks, enemy
+ * shots and the outline pair are drawn after the light and are not changed by it"). A layer here is a CLASS
+ * of a kind and no container: the order of the list stays the one order of drawing (model.ts, list), in
+ * which the marks lie under every body, the standing things among the bodies by their feet and the knight
+ * over lines and bars; three containers would lay every mark over every body (the scene's word on R33,
+ * work/reports/scene_builder.md). The view (view.ts, lay) lays the light's node right over the ground, asks
+ * the light a tint for every other item of `field` and `bodies`, and asks nothing for an item of `after`.
+ * PICKS (R2 names four things after the light and not every kind):
+ * - `hazard`, `warning`, `arena`, `ring` are the marks (R33, l.49); `shot` the enemy shots; `number` the numbers.
+ * - `health` and `status` are after the light: a bar and a status row are read like a number, in their own
+ *   colours. To undo: `bodies` in their two rows here.
+ * - `arenaWall` is of the field (a wall of the place, lit as the place is). To undo: its row here.
+ * - `gem`, `coin`, `pickup`, `chest` are of the bodies: things on the ground lit as flat cards, as a figure
+ *   is (kit/03-METHOD.md l.153). To undo: `field` in their rows; the picture is the same either way, since
+ *   both classes take a tint.
+ * - `swing`, `shape`, `trace`, `spark`, `burst` are the effects, of the bodies. The light's owner answers
+ *   white for them by their kind (his word of Dec 10, 2026, 4:50 PM MT), so a glow is not darkened.
+ * - The outline pair is baked into the bodies' pictures (src/world/bodies/regular.ts): it takes the body's
+ *   tint, and the scene cannot lay it after the light. Named to the lead as a limit.
+ */
+export type LightClass = 'field' | 'bodies' | 'after';
+export const LIGHT_CLASS: Readonly<Record<ItemKind, LightClass>> = {
+  ground: 'field', solid: 'field', prop: 'field', arenaWall: 'field',
+  gem: 'bodies', coin: 'bodies', pickup: 'bodies', chest: 'bodies', enemy: 'bodies', rider: 'bodies',
+  swing: 'bodies', shape: 'bodies', trace: 'bodies', spark: 'bodies', burst: 'bodies',
+  arena: 'after', warning: 'after', hazard: 'after', ring: 'after', shot: 'after', status: 'after', health: 'after', number: 'after',
+};
+/** The kinds of the danger marks' rows (kit/REQUESTS.md R33, l.49): what the view `marks` shows. */
+export const MARK_KINDS: readonly ItemKind[] = ['hazard', 'warning', 'arena', 'ring'];
+/** The kinds whose painters lay the outline pair and the contact shadow: what the view `edges` shows. */
+export const EDGED_KINDS: readonly ItemKind[] = ['enemy', 'rider'];
+
+/** One colour times another, channel by channel, as a tint multiplies: white changes nothing. */
+export function litColour(colour: number, light: number): number {
+  if (light === 0xffffff) return colour;
+  const r = Math.round((((colour >>> 16) & 255) * ((light >>> 16) & 255)) / 255);
+  const g = Math.round((((colour >>> 8) & 255) * ((light >>> 8) & 255)) / 255);
+  const b = Math.round(((colour & 255) * (light & 255)) / 255);
+  return (r << 16) | (g << 8) | b;
+}
+
 /** Yes or no facts of a thing, as bits of `flags`. */
 export const FLAG = {
   /** A body hit a moment ago. */

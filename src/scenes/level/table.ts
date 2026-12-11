@@ -1740,10 +1740,11 @@ function paleBy(s: PictureSink, strength: number): PictureSink {
  * `painting` is told when a painter begins and ends, so the view knows which parts are no stand-in. Gives
  * true where a painter laid it.
  */
-export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) => void): boolean {
+export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) => void, standIn = false): boolean {
   const row = DRAW_TABLE[it.kind];
   if (!row) throw new Error(`The scene's draw table has no row for the kind "${String(it.kind)}": its rows are ${ITEM_KINDS.join(', ')}`);
-  const painter = lookFor(it.kind, it.look, it.form);
+  // `standIn`: the thing's row whatever painter stands for it (view.ts, the view `light`: a shape in the light's tint).
+  const painter = standIn ? undefined : lookFor(it.kind, it.look, it.form);
   // A body that left through a gate (kinds.ts, DrawItem.thins; O1082): all that is laid for it thins.
   if (it.thins !== undefined) s = thinBy(s, 1 - it.thins);
   // A body the field's clearing took (kinds.ts, DrawItem.ash): all that is laid for it crumples, thins and greys.
