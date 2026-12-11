@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
+import { lineWord } from './still-asks.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
 
 // The kind of the stills, kept as a word of its own (tests/scenes/level/standins.test.ts lets only still.mjs name a picture file outright).
@@ -35,6 +36,8 @@ const PAGE = '/src/scenes/level/dev/index.html';
 const main = typeof a.main === 'string' ? a.main : 'unnamed';
 const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim().slice(0, 8);
 const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+// The line's name as a word of a file's name (still-asks.mjs, lineWord).
+const line = lineWord(branch);
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -96,7 +99,7 @@ try {
     if (!live && shot.proof.differ !== -1) { failed = true; console.error(`muster still: ${label}: a band is listed in the tell (${shot.proof.differ})`); }
     for (const [url, percent, w, h] of [[shot.whole, 100, width, height], [shot.cut, TIMES * 100, (shot.box[2] - shot.box[0]) * TIMES, (shot.box[3] - shot.box[1]) * TIMES]]) {
       const bytes = pngBytes(url);
-      const file = `${OUT}/Dusk Knight - STAND-IN, not art - the Muster Line's row laid by hand, ${label}${guards ? ', with land 1\'s guards' : ''}${bare ? ', no pack' : ''} - ${name}${percent === 100 ? '' : ` cut at ${percent} percent`} - main ${main} ${branch} ${head} - ${w}x${h}.${STILL_KIND}`;
+      const file = `${OUT}/Dusk Knight - STAND-IN, not art - the Muster Line's row laid by hand, ${label}${guards ? ', with land 1\'s guards' : ''}${bare ? ', no pack' : ''} - ${name}${percent === 100 ? '' : ` cut at ${percent} percent`} - main ${main} ${line} ${head} - ${w}x${h}.${STILL_KIND}`;
       writeFileSync(at(file), bytes);
       facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, percent, cutBox: percent === 100 ? null : shot.box, proof: shot.proof, guards, guardsProof: shot.guardsProof, level, bare, ...shot.got, drawing, browser: version, errors: [...errors], outside: [...outside] });
       console.log(`muster still: ${file}  ${w}x${h} at ${percent} percent, ${bytes.length} B; ${shot.got.phase}, share ${share}; ${shot.proof.differ} pixels differ with the band held aside, in x ${shot.proof.x0} to ${shot.proof.x1}, y ${shot.proof.y0} to ${shot.proof.y1}`);

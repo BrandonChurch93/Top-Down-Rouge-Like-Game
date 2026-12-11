@@ -39,6 +39,7 @@ import type { LaidBox } from '../measure';
 import { rowOf } from '../table';
 import { PHASE_1_BODIES, capScene, demoScene, devMarkTicks, placeBody } from './demo-state';
 import { rideInputs, rideUntil } from './ride';
+import { foxOn, foxPerL, foxRideOf } from './fox-ride';
 import { atRing } from './ring-reach';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -1829,28 +1830,21 @@ function foxRide(row: string, seed: number, hudTopShare: number, places: number,
   if (!land || !lv) throw new Error('foxRide: the data holds no fight of the Fox');
   const fightAt = lv.fights.findIndex((f) => f.role === RUNNER_ROLE && !f.strongerForm);
   const level = `LA${land.number}.${lv.level}` as ReturnType<typeof firstRideStart>['level'];
-  replayInputs = null;
-  run = createSim({ ...firstRideStart(), level, firstRun: false, view: viewOf(width / height, undefined, hudTopShare), keptAlive: true }, seed, capRow(row), buildModules());
-  const sim = run;
-  const state = sim.state;
-  state.fightsDone = lv.fights.map((_, i) => i).filter((i) => i < fightAt);
-  state.clock.wave = ticksOf(sim.data.level(level).fights[fightAt]!.atS) - 1;
-  scene.reset();
-  shown = state;
-  const perL = (): number => Math.max(width / state.view.w, height / state.view.h);
-  const on = (x: number, y: number): { x: number; y: number } => ({ x: width / 2 + (x - state.view.x) * perL(), y: height / 2 + (y - state.view.y) * perL() });
-  const inside = (p: { x: number; y: number }, room: number): boolean => p.x >= room && p.x <= width - room && p.y >= room && p.y <= height - room;
-  const until = (): boolean => {
-    const fight = state.boss;
-    const trail = foxTrailOf(fight);
-    if (fight === null || trail === null || trail.length < places) return false;
-    const body = state.enemies.find((e) => e.id === fight.enemyId);
-    if (!body) return false;
-    const room = edge * body.radius * perL();
-    const far = trail[trail.length - 1]!;
-    return inside(on(body.pos.x, body.pos.y), room) && inside(on(far.x, far.y), room);
+  // The page's own sim of the fight, made anew for each ride the rule asks (fox-ride.ts, foxRideOf).
+  const make = (): Sim => {
+    replayInputs = null;
+    run = createSim({ ...firstRideStart(), level, firstRun: false, view: viewOf(width / height, undefined, hudTopShare), keptAlive: true }, seed, capRow(row), buildModules());
+    run.state.fightsDone = lv.fights.map((_, i) => i).filter((i) => i < fightAt);
+    run.state.clock.wave = ticksOf(run.data.level(level).fights[fightAt]!.atS) - 1;
+    scene.reset();
+    shown = run.state;
+    return run;
   };
-  const out = rideUntil(sim, settingNumber('sim_step_hz'), most, until, (st, events) => scene.tick(st, events));
+  const win = { width, height };
+  const out = foxRideOf(make, { ...win, places, edge, most, hz: settingNumber('sim_step_hz') }, (st, events) => scene.tick(st, events));
+  const state = out.sim.state;
+  const perL = (): number => foxPerL(state, win);
+  const on = (x: number, y: number): { x: number; y: number } => foxOn(state, win, x, y);
   const fight = state.boss;
   const trail = foxTrailOf(fight) ?? [];
   const body = fight ? state.enemies.find((e) => e.id === fight.enemyId) : undefined;
@@ -1859,7 +1853,7 @@ function foxRide(row: string, seed: number, hudTopShare: number, places: number,
   const f = on(far.x, far.y);
   const k = on(state.rider.pos.x, state.rider.pos.y);
   return {
-    found: out.end === 'reached', end: out.end, steps: out.steps, level, tick: state.clock.tick, places: trail.length, zoom: state.view.zoom, pxPerL: perL(),
+    found: out.found, whole: out.whole, end: out.end, steps: out.steps, level, tick: state.clock.tick, places: trail.length, zoom: state.view.zoom, pxPerL: perL(),
     runnerX: b.x, runnerY: b.y, runnerR: body ? body.radius : 0, farX: f.x, farY: f.y, knightX: k.x, knightY: k.y,
     stage: fight ? fight.stage : 'none', hazards: state.hazards.length, enemies: state.enemies.length,
   };

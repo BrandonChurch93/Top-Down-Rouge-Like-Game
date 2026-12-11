@@ -21,6 +21,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
+import { FOX_EDGE, FOX_MOST, FOX_PLACES, FOX_SEED, lineWord } from './still-asks.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
 
 // The kind of the stills (the script reads no picture). Kept as a word of its own: tests/scenes/level/standins.test.ts
@@ -30,14 +31,14 @@ const a = args();
 const cfg = config();
 const name = typeof a.window === 'string' ? a.window : 'wide';
 if (!cfg.windows[name] || typeof cfg.windows[name] !== 'object') { console.error(`fox trail still: there is no window "${name}" in config/showcase.json`); process.exit(1); }
-const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
+const seed = typeof a.seed === 'string' ? Number(a.seed) : FOX_SEED;
 // The script's own framing: the fewest places of the trail, the room the Runner and the far end keep to the
 // window's edge and the cut keeps about them (in his radii), how many times larger the cut is, the most steps.
-const PLACES = typeof a.places === 'string' ? Number(a.places) : 45;
-const EDGE = 2;
+const PLACES = typeof a.places === 'string' ? Number(a.places) : FOX_PLACES;
+const EDGE = FOX_EDGE;
 const ROOM = 3;
 const TIMES = 3;
-const MOST = 6000;
+const MOST = FOX_MOST;
 const OUT = 'out/work/scene/fox';
 const PAGE = '/src/scenes/level/dev/index.html';
 const plan = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'utf8'));
@@ -45,6 +46,8 @@ const plan = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'ut
 const main = typeof a.main === 'string' ? a.main : 'unnamed';
 const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim().slice(0, 8);
 const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+// The line's name as a word of a file's name (still-asks.mjs, lineWord).
+const line = lineWord(branch);
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -105,7 +108,7 @@ try {
     if (shot.listed.differ <= 0) { failed = true; console.error(`fox trail still: ${name}: the picture is the same with the trail held aside (${shot.listed.differ}): no trail is drawn`); }
     for (const [url, percent, w, h] of [[shot.whole, 100, width, height], [shot.cut, TIMES * 100, (shot.box[2] - shot.box[0]) * TIMES, (shot.box[3] - shot.box[1]) * TIMES]]) {
       const bytes = pngBytes(url);
-      const file = `${OUT}/Dusk Knight - the Fox's dust trail before his Head Off - ${got.level} tick ${got.tick} ${name}${percent === 100 ? '' : ` cut at ${percent} percent`} - main ${main} ${branch} ${head} - ${w}x${h}.${STILL_KIND}`;
+      const file = `${OUT}/Dusk Knight - the Fox's dust trail before his Head Off - ${got.level} tick ${got.tick} ${name}${percent === 100 ? '' : ` cut at ${percent} percent`} - main ${main} ${line} ${head} - ${w}x${h}.${STILL_KIND}`;
       writeFileSync(at(file), bytes);
       facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, seed, percent, cutBox: percent === 100 ? null : shot.box, proof: shot.listed, hudTopShare: share, ...got, drawing, browser: version, main, branch, head });
       console.log(`fox trail still: ${file}  ${w}x${h} at ${percent} percent, ${bytes.length} B; ${got.level} tick ${got.tick} (${got.steps} steps), stage ${got.stage}, ${got.places} places, ${shot.listed.differ} pixels differ with the trail held aside, in ${shot.listed.x0}, ${shot.listed.y0} to ${shot.listed.x1}, ${shot.listed.y1}; Runner at ${Math.round(got.runnerX)}, ${Math.round(got.runnerY)}, far end ${Math.round(got.farX)}, ${Math.round(got.farY)}, knight ${Math.round(got.knightX)}, ${Math.round(got.knightY)}; zoom ${got.zoom}`);
