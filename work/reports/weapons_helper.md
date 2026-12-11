@@ -2,6 +2,312 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE SWEEP, FIFTH LOT (wh33, wh34): cinder_hatchets.ts, fireball.ts, stats.ts, recipes.ts
+
+The lead's wh33 of Dec 10, 2026, 10:39 PM MT (the standing row) and wh34 of Dec 11, 12:06 AM ("The next lot as you
+named it"); the weapons' builder's words of 10:42 PM (his two spares: cinder_hatchets.ts, fireball.ts) and of Dec 11,
+12:01 AM (stats.ts and recipes.ts, "by what a player feels"). Seed 20261210. Main caf5e0f3. Branch
+`agent/weapons_helper-sweep`, head **122ee0835e621f6e797d2ca96e1d3752d0b4ebc8**: 4 commits over c30975a2 (b834e151,
+f8594a83, 943c695f, 122ee083), 4 new files, tests alone; src is as it was (MEASURED: `cmp` of each of the four with
+its copy taken before the ride, four times "same"; `git status --short` empty).
+
+| file | places | tried | caught | TIME | stood | held | named as read | ridden against |
+|---|---|---|---|---|---|---|---|---|
+| cinder_hatchets.ts | 58 | 40 | 33 | 0 | 7 | 3 | 4 | 109 files |
+| fireball.ts | 45 | 40 | 38 | 0 | 2 | 2 | 0 | 109 files |
+| stats.ts | 62 | 40 | 29 | 1 | 10 | 9 | 1 | 109 files |
+| recipes.ts | 40 | 40 | 33 | 0 | 7 | 3 | 4 | 109 files |
+| all | 205 | 160 | 133 | 1 | 26 | 17 | 9 | |
+
+The 109 files: every file of tests/sim/weapons that rides no long loop bed, iron_snares_ring.test.ts and
+stormward_snares_ring.test.ts. NO FAULT OF THE GAME in this lot. ONE FAULT OF A TEST, told to its owner and the keeper
+(below, "The one TIME").
+
+### What stood, and what holds it now
+
+cinder_hatchets.ts (tests/sim/weapons-sweep/cinder-hatchets-edges.test.ts, 17 tests):
+- l.94 `num('w_hatchets_windup_s') * scale` to `/`: at the shortest cooldown the hatchets leave when the shrunk
+  wind-up ends. Held, every row. PICK of the file (as the lots before): the hurried cast is a rate no build reaches,
+  laid by hand (attackRateMult = the row's cooldown over cooldown_min_s).
+- l.99 `q[0] >= attackNo - 1` to `>`: the Quiver's cap on one foe in one volley holds over the start of the next
+  volley. Held on the rows a real build reaches it at (the most Attack speed and the Quiver at its last rank, where
+  the gap and the file's spare ticks are less than the wind-up and the air time: Rank 4, Rank 5, Evolved).
+- l.102 `row(f, 'pierce') + f.d.extraPierce` to `-`: under Fletching at its last rank a hatchet's hit still says
+  `pierces`. Held, every row.
+- Named as read: l.42, l.43, l.44 `own > 1` to `>= 1` (the edge is a row of ONE hatchet; the rows hold 3, 4, 4, 4,
+  5, 6: held as the file's premise); l.102 `> 0` to `>= 0` (every row's pierce is one or more: the same premise).
+
+fireball.ts (tests/sim/weapons-sweep/fireball-edges.test.ts, 12 tests):
+- l.129 `num('w_fireball_windup_s') * scale` to `/`: at the shortest cooldown the ball lands when the shrunk wind-up
+  and the lob are over. Held, every row (the same PICK: the hurried rate laid by hand).
+- l.112 `planWord('w_mire_place_gap_radii') * radius` to `/`: a pair inside the first ball, held by no spot of the
+  grid the gap from it, takes no ball of the Quiver, and the first extra ball lands the gap from the first or
+  farther. Held, every row before evolving. BESIDE THE BUILDER'S OWN: his laid beds
+  (tests/sim/weapons/fireball_quiver_far.test.ts, none of the 109) are red on this change too (MEASURED: 10 failed of
+  22); the clause here is one bed a row, of the fast kind.
+
+stats.ts (tests/sim/weapons-sweep/stats-edges.test.ts, 10 tests). The plan's worked test (stats.test.ts) holds the
+weapon stats, the mount's speed, the health and the armour; the lines of the stat order no weapon reads stood. Each
+is held by the plan's own row (game-plan/BALANCE-build.md l.40, l.42, l.43, l.59), at every rank the forge sells of
+the permanent upgrade and every rank of the relic, the bare knight too:
+- l.90 the regeneration: `Math.min(regen_cap_per_s, ...` to `max`; `+ relic(state, 'relic_trolls_heart', 1)` to `-`.
+- l.92 the pickup radius: `num('pickup_reach_L') *` to `/`; `1 + permanent(state, 'pickup')` to `-`;
+  `+ pct('relic_lodestone')` to `-`. (`Math.min` to `max` on the same line: the one TIME, below; the clause is red
+  on it too.)
+- l.93 the experience: `+ pct('relic_scholars_crown')` to `-`.
+- l.94 the gold: `Math.min(gold_gain_mult_cap, ...` to `max`; `1 + permanent(state, 'gold')` to `-`.
+- l.95 the chance of a critical hit: `Math.min(crit_chance_cap, ...` to `max`.
+- Named as read: l.75 `quiverRank > 0 ?` to `>= 0`: with no Quiver the other arm reads the list of shares one place
+  before its first, which holds nothing, and gives nought over a hundred: nought, as the arm it replaced. STATED;
+  MEASURED green on the change (as every clause is).
+- READ in src/data/settings.json and the forge's table (STATED, not run), not a gap: every cap of the five is reached EXACTLY by the last rank of the upgrade and the relic together
+  (regen 0.5 + 0.5 = 1.00; pickup 1 + 0.5 + 1.0 = 2.50; experience 1 + 0.2 + 0.25 = 1.45; gold 1 + 0.30 = 1.30;
+  critical 5 + 10 = 15), so on the data as it stands `min` never cuts anything: the caps are held from below alone.
+
+recipes.ts (tests/sim/weapons-sweep/recipes-edges.test.ts, 23 tests):
+- l.26 `plain(i.slice('relic_'.length)) === plain(r['Relic']!.raw)` to `!==`: EVERY weapon took a wrong relic (by
+  the line's own words the first relic of the data that is not its own; MEASURED: 18 clauses red) and no fast file saw it: each lays its evolution with the relic
+  recipes.ts itself names (`factsOf(id).relic`). Held by the plan's SECOND word: the relics' own table
+  (game-plan/GAME-PLAN-systems.md l.199, "The 12 relics", the column Evolves; src/data, `relics`): each of the 18
+  weapons of the pool is ready to evolve with the one relic whose row names it, and with none of the other eleven.
+  Green on the head: the plan's two tables agree for every weapon (MEASURED).
+- l.121 `r.into === recipe.into && r.kind === recipe.kind` to `||`: of two evolutions ready, the second asked for
+  is the one made and the first weapon stays as it was; an evolution that is not ready is refused though another is.
+  Held (2 tests). Under the change a player who took the second evolution at a chest got the first.
+- l.153 `state.stats.firstEvolutionTick < 0` to `<= 0`: a first evolution made on the tick nought stays the first.
+  Held. STATED: no ride reaches a recipe on a run's first tick; the edge is the mark's own (the mark of none is -1).
+- Named as read: l.18, the two `&&` of the search for the weapon table to `||` (MEASURED by a throwaway test, since
+  removed: of the 47 tables of the systems file's part on weapons the third is the first that names a Relic, an
+  Element and a Weapon, and the first by both changed readings; Relic is named by the third and the fifth, Element by
+  the third and the fourth, Weapon by the third and the seventh); l.27 `!id || !relic` to `&&` (the arm that throws
+  on a row that names no weapon or no relic of the data: every row names both, STATED); l.67 `parents.length > 0` to
+  `>= 0` (the edge is a fusion with no parents; each of the six of the catalogue holds its two: the file's premise).
+
+### The one TIME (a fault of a test, not of the game)
+
+stats.ts #32, l.92 `Math.min(num('pickup_range_mult_cap'), ...` to `max`: the ride of 109 files ran to its limit of
+240 s and was killed; 108 files had passed and tests/sim/weapons/revision.test.ts had not ended. MEASURED alone in the
+scratch copy: that file under the change, exit 124 at 170 s; on the head, 26 passed. READ: revision.test.ts l.136 and
+l.145, `for (let t = 0; fx.hits.length === 0; t++) run(fx, 1);`, have NO BOUND (the lead's rule: a loop in a test has
+a bound), and l.133 lays its foe at `derived.pickupRadius`: at the cap's radius the foe stands outside the Frost
+Horn's cone, no hit comes, and the loop never ends. The file is the weapons' builder's: one line to him and one to the
+keeper at 1:20 AM, no cure by my hand. The change itself is neither caught nor stood by the fast files; the pickup
+clause of stats-edges.test.ts is red on it (MEASURED).
+
+### MEASURED
+
+- Each held clause red on its own change and green on the head: `node /tmp/sweep/one.mjs <name> <i> <file>` in a
+  scratch copy: cinder_hatchets 24, 26, 28 red (6, 3, 6 failed), 2, 5, 7, 29 green, 0 green (17 passed); fireball
+  29, 34 red (5, 6 failed), 0 green (12 passed); stats 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39 red (1 failed
+  each), 14 green, 0 green (10 passed; the titles of two clauses were shortened after those rides, the bodies not,
+  and 0 was ridden again: 10 passed); recipes 5, 33, 40 red (18, 2, 1 failed), 1, 2, 7, 20 green, 0 green (23
+  passed), all on the file as committed.
+- `npx vitest run tests/sim/weapons-sweep/` in the real tree: 17 files, 203 tests passed.
+- `npx tsc --noEmit -p tsconfig.json`: tsc=0.
+- `npx vitest run $(cat /tmp/sweep/cand109.txt) tests/sim/weapons-sweep/` on the clean head 122ee083, alone: 126 files,
+  5,216 tests passed, 59 s.
+- The trailer check over 57b00891..HEAD: 0 commits without the trailer.
+- Disk: 2,455 MB free at 1:15 AM (`df -m /home/user`), with the scratch copy.
+
+### NOT RUN
+
+The whole `npm test`; `npm run build`; the files of tests/sim/weapons outside the 109 (the long loop beds, the
+`.real` files), but fireball_quiver_far.test.ts on the one change named above; any test outside tests/sim/weapons and
+tests/sim/weapons-sweep (so: whether a test of the field, the cards or the rider holds a line of stats.ts is
+UNKNOWN).
+
+### What is left of the sweep
+
+Swept, 18 of the 33 files of src/sim/weapons: frame, mutation, rune_stones, storm_falcons, iron_snares,
+the_wild_hunt, censer, saints_ray, plague_mire, blight_curse, knight_lance, spiked_flail, cathedral_of_dawn,
+stormward_snares, cinder_hatchets, fireball, stats, recipes. The builder's own, not for the sweep (10): iron_bulwark,
+longbow, greatsword, pyre_nova, frost_horn, rime_glaive, thunder_bell, unbroken_charge, comet_flail,
+frostfire_maelstrom. Left (5): index.ts (9 places), shape_hits.ts (18), shapes.ts (5; the builder's word of 12:01
+AM: held through his clauses files, "not shapes.ts"), registry.ts (1), plan_words.ts (no place to turn). Asked of the
+builder at 1:20 AM; by the 15 minutes' rule index.ts, shape_hits.ts and registry.ts are the last lot.
+
+### The changes, one by one
+
+#### cinder_hatchets.ts
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 41 | `*` to `/` | CAUGHT | 27 | contract3.test.ts |
+| 2 | 42 | `>` to `>=` | STOOD | 58 |  |
+| 3 | 42 | `/` to `*` | CAUGHT | 34 | cinder_hatchets.test.ts |
+| 4 | 42 | `-` to `+` | CAUGHT | 16 | cinder_hatchets.test.ts |
+| 5 | 43 | `>` to `>=` | STOOD | 57 |  |
+| 6 | 43 | `/` to `*` | CAUGHT | 25 | contract3.test.ts |
+| 7 | 44 | `>` to `>=` | STOOD | 58 |  |
+| 8 | 44 | `/` to `*` | CAUGHT | 36 | cinder_hatchets.test.ts |
+| 9 | 45 | `<` to `<=` | CAUGHT | 16 | cinder_hatchets.test.ts |
+| 10 | 46 | `===` to `!==` | CAUGHT | 16 | cinder_hatchets.test.ts |
+| 11 | 47 | `/` to `*` | CAUGHT | 17 | cinder_hatchets.test.ts |
+| 12 | 47 | `+` to `-` | CAUGHT | 17 | cinder_hatchets.test.ts |
+| 13 | 47 | `true` to `false` | CAUGHT | 16 | cinder_hatchets.test.ts |
+| 14 | 55 | `+` to `-` | CAUGHT | 16 | cinder_hatchets.test.ts |
+| 15 | 57 | `+` to `-` | CAUGHT | 13 | cinder_hatchets.test.ts |
+| 16 | 59 | `*` to `/` | CAUGHT | 16 | cinder_hatchets.test.ts |
+| 17 | 59 | `*` to `/` | CAUGHT | 17 | cinder_hatchets.test.ts |
+| 18 | 83 | `*` to `/` | CAUGHT | 16 | cinder_hatchets.test.ts |
+| 19 | 90 | `false` to `true` | CAUGHT | 14 | cinder_hatchets.test.ts |
+| 20 | 94 | `>=` to `>` | CAUGHT | 14 | cinder_hatchets.test.ts |
+| 21 | 94 | `&&` to `\|\|` | CAUGHT | 16 | cinder_hatchets.test.ts |
+| 22 | 94 | `false` to `true` | CAUGHT | 14 | cinder_hatchets.test.ts |
+| 23 | 94 | `+` to `-` | CAUGHT | 16 | cinder_hatchets.test.ts |
+| 24 | 94 | `*` to `/` | STOOD | 59 |  |
+| 25 | 95 | `true` to `false` | CAUGHT | 41 | cinder_hatchets.test.ts |
+| 26 | 99 | `>=` to `>` | STOOD | 58 |  |
+| 27 | 99 | `-` to `+` | CAUGHT | 35 | cinder_hatchets.test.ts |
+| 28 | 102 | `+` to `-` | STOOD | 58 |  |
+| 29 | 102 | `>` to `>=` | STOOD | 58 |  |
+| 30 | 107 | `*` to `/` | CAUGHT | 17 | facing_turned.test.ts |
+| 31 | 129 | `!` to `(none)` | CAUGHT | 16 | facing_turned.test.ts |
+| 32 | 129 | `&&` to `\|\|` | CAUGHT | 25 | contract3.test.ts |
+| 33 | 133 | `<=` to `<` | CAUGHT | 45 | cinder_hatchets_clauses.test.ts |
+| 34 | 135 | `===` to `!==` | CAUGHT | 13 | cinder_hatchets_clauses.test.ts |
+| 35 | 135 | `===` to `!==` | CAUGHT | 14 | cinder_hatchets_clauses.test.ts |
+| 36 | 147 | `>` to `>=` | CAUGHT | 14 | cinder_hatchets_clauses.test.ts |
+| 37 | 147 | `&&` to `\|\|` | CAUGHT | 13 | cinder_hatchets_clauses.test.ts |
+| 38 | 147 | `>` to `>=` | CAUGHT | 13 | cinder_hatchets_clauses.test.ts |
+| 39 | 148 | `>` to `>=` | CAUGHT | 14 | cinder_hatchets_clauses.test.ts |
+| 40 | 148 | `&&` to `\|\|` | CAUGHT | 13 | cinder_hatchets_clauses.test.ts |
+
+#### fireball.ts
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 33 | `===` to `!==` | CAUGHT | 27 | fireball.test.ts |
+| 2 | 33 | `true` to `false` | CAUGHT | 31 | fireball_clauses.test.ts |
+| 3 | 48 | `true` to `false` | CAUGHT | 13 | fireball_clauses.test.ts |
+| 4 | 53 | `+` to `-` | CAUGHT | 13 | fireball_clauses.test.ts |
+| 5 | 55 | `<` to `<=` | CAUGHT | 13 | fireball_clauses.test.ts |
+| 6 | 56 | `+` to `-` | CAUGHT | 16 | fireball_clauses.test.ts |
+| 7 | 56 | `*` to `/` | CAUGHT | 22 | fireball_clauses.test.ts |
+| 8 | 56 | `/` to `*` | CAUGHT | 20 | fireball_clauses.test.ts |
+| 9 | 57 | `+` to `-` | CAUGHT | 17 | fireball_clauses.test.ts |
+| 10 | 57 | `+` to `-` | CAUGHT | 19 | fireball_clauses.test.ts |
+| 11 | 57 | `*` to `/` | CAUGHT | 18 | fireball_clauses.test.ts |
+| 12 | 64 | `false` to `true` | CAUGHT | 14 | fireball_clauses.test.ts |
+| 13 | 67 | `-` to `+` | CAUGHT | 21 | fireball_clauses.test.ts |
+| 14 | 68 | `<` to `<=` | CAUGHT | 14 | fireball_clauses.test.ts |
+| 15 | 71 | `===` to `!==` | CAUGHT | 14 | fireball_clauses.test.ts |
+| 16 | 71 | `&&` to `\|\|` | CAUGHT | 13 | fireball_clauses.test.ts |
+| 17 | 71 | `!` to `(none)` | CAUGHT | 14 | fireball_clauses.test.ts |
+| 18 | 72 | `true` to `false` | CAUGHT | 17 | fireball_clauses.test.ts |
+| 19 | 77 | `\|\|` to `&&` | CAUGHT | 13 | fireball_clauses.test.ts |
+| 20 | 77 | `!` to `(none)` | CAUGHT | 13 | fireball_clauses.test.ts |
+| 21 | 81 | `&&` to `\|\|` | CAUGHT | 13 | fireball_clauses.test.ts |
+| 22 | 81 | `&&` to `\|\|` | CAUGHT | 14 | fireball_clauses.test.ts |
+| 23 | 81 | `===` to `!==` | CAUGHT | 15 | fireball_clauses.test.ts |
+| 24 | 81 | `&&` to `\|\|` | CAUGHT | 13 | fireball_clauses.test.ts |
+| 25 | 81 | `>=` to `>` | CAUGHT | 13 | fireball_clauses.test.ts |
+| 26 | 84 | `true` to `false` | CAUGHT | 48 | guard.test.ts |
+| 27 | 89 | `+` to `-` | CAUGHT | 21 | contract3.test.ts |
+| 28 | 89 | `<` to `<=` | CAUGHT | 16 | contract3.test.ts |
+| 29 | 112 | `*` to `/` | STOOD | 58 |  |
+| 30 | 113 | `<` to `<=` | CAUGHT | 28 | fireball.test.ts |
+| 31 | 115 | `!` to `(none)` | CAUGHT | 29 | fireball_clauses.test.ts |
+| 32 | 127 | `&&` to `\|\|` | CAUGHT | 14 | fireball_clauses.test.ts |
+| 33 | 129 | `+` to `-` | CAUGHT | 13 | fireball_clauses.test.ts |
+| 34 | 129 | `*` to `/` | STOOD | 58 |  |
+| 35 | 129 | `+` to `-` | CAUGHT | 21 | contract3.test.ts |
+| 36 | 129 | `/` to `*` | CAUGHT | 33 | fireball_clauses.test.ts |
+| 37 | 136 | `-` to `+` | CAUGHT | 16 | fireball_clauses.test.ts |
+| 38 | 138 | `/` to `*` | CAUGHT | 16 | fireball_clauses.test.ts |
+| 39 | 138 | `/` to `*` | CAUGHT | 16 | fireball_clauses.test.ts |
+| 40 | 138 | `+` to `-` | CAUGHT | 17 | fireball_clauses.test.ts |
+
+#### stats.ts
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 12 | `!` to `(none)` | CAUGHT | 25 | fireball_clauses.test.ts |
+| 2 | 12 | `!==` to `===` | CAUGHT | 17 | fireball_clauses.test.ts |
+| 3 | 20 | `!==` to `===` | CAUGHT | 5 | fireball_clauses.test.ts |
+| 4 | 21 | `!==` to `===` | CAUGHT | 17 | fireball_clauses.test.ts |
+| 5 | 22 | `===` to `!==` | CAUGHT | 17 | fireball_clauses.test.ts |
+| 6 | 23 | `min` to `max` | CAUGHT | 54 | recipes_pure.test.ts |
+| 7 | 42 | `\|\|` to `&&` | CAUGHT | 3 | fireball_clauses.test.ts |
+| 8 | 42 | `!` to `(none)` | CAUGHT | 11 | fireball_clauses.test.ts |
+| 9 | 44 | `===` to `!==` | CAUGHT | 30 | fireball_clauses.test.ts |
+| 10 | 45 | `&&` to `\|\|` | CAUGHT | 26 | iron_snares.test.ts |
+| 11 | 45 | `===` to `!==` | CAUGHT | 18 | reads.test.ts |
+| 12 | 66 | `*` to `/` | CAUGHT | 11 | fireball_clauses.test.ts |
+| 13 | 71 | `/` to `*` | CAUGHT | 3 | fireball_clauses.test.ts |
+| 14 | 75 | `>` to `>=` | STOOD | 58 |  |
+| 15 | 81 | `+` to `-` | CAUGHT | 30 | fireball_clauses.test.ts |
+| 16 | 81 | `+` to `-` | CAUGHT | 14 | fireball_clauses.test.ts |
+| 17 | 83 | `min` to `max` | CAUGHT | 14 | fireball_clauses.test.ts |
+| 18 | 83 | `+` to `-` | CAUGHT | 45 | knight_lance_clauses.test.ts |
+| 19 | 84 | `min` to `max` | CAUGHT | 31 | fireball_clauses.test.ts |
+| 20 | 84 | `+` to `-` | CAUGHT | 13 | fireball_clauses.test.ts |
+| 21 | 85 | `min` to `max` | CAUGHT | 3 | fireball_clauses.test.ts |
+| 22 | 87 | `min` to `max` | CAUGHT | 33 | the_wild_hunt.test.ts |
+| 23 | 88 | `+` to `-` | CAUGHT | 56 | stats.test.ts |
+| 24 | 88 | `+` to `-` | CAUGHT | 13 | stats.test.ts |
+| 25 | 89 | `*` to `/` | CAUGHT | 13 | stats.test.ts |
+| 26 | 89 | `min` to `max` | CAUGHT | 13 | stats.test.ts |
+| 27 | 89 | `+` to `-` | CAUGHT | 13 | stats.test.ts |
+| 28 | 90 | `min` to `max` | STOOD | 57 |  |
+| 29 | 90 | `+` to `-` | STOOD | 57 |  |
+| 30 | 91 | `min` to `max` | CAUGHT | 57 | stats.test.ts |
+| 31 | 92 | `*` to `/` | STOOD | 57 |  |
+| 32 | 92 | `min` to `max` | TIME | 240 |  |
+| 33 | 92 | `+` to `-` | STOOD | 65 |  |
+| 34 | 92 | `+` to `-` | STOOD | 64 |  |
+| 35 | 93 | `min` to `max` | CAUGHT | 13 | foe_at_wall.test.ts |
+| 36 | 93 | `+` to `-` | STOOD | 58 |  |
+| 37 | 94 | `min` to `max` | STOOD | 58 |  |
+| 38 | 94 | `+` to `-` | STOOD | 58 |  |
+| 39 | 95 | `min` to `max` | STOOD | 58 |  |
+| 40 | 102 | `!` to `(none)` | CAUGHT | 27 | reads.test.ts |
+
+#### recipes.ts
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 18 | `&&` to `\|\|` | STOOD | 84 |  |
+| 2 | 18 | `&&` to `\|\|` | STOOD | 73 |  |
+| 3 | 19 | `!` to `(none)` | CAUGHT | 3 | foe_at_wall.test.ts |
+| 4 | 25 | `===` to `!==` | CAUGHT | 36 | shape_hits.test.ts |
+| 5 | 26 | `===` to `!==` | STOOD | 57 |  |
+| 6 | 27 | `!` to `(none)` | CAUGHT | 3 | foe_at_wall.test.ts |
+| 7 | 27 | `\|\|` to `&&` | STOOD | 58 |  |
+| 8 | 27 | `!` to `(none)` | CAUGHT | 3 | foe_at_wall.test.ts |
+| 9 | 38 | `===` to `!==` | CAUGHT | 56 | recipes_pure.test.ts |
+| 10 | 59 | `!` to `(none)` | CAUGHT | 18 | recipes_pure.test.ts |
+| 11 | 59 | `\|\|` to `&&` | CAUGHT | 18 | recipes_pure.test.ts |
+| 12 | 59 | `!` to `(none)` | CAUGHT | 18 | recipes_pure.test.ts |
+| 13 | 59 | `\|\|` to `&&` | CAUGHT | 56 | recipes.test.ts |
+| 14 | 59 | `!==` to `===` | CAUGHT | 18 | recipes.test.ts |
+| 15 | 59 | `\|\|` to `&&` | CAUGHT | 18 | recipes.test.ts |
+| 16 | 59 | `<` to `<=` | CAUGHT | 20 | recipes.test.ts |
+| 17 | 61 | `!` to `(none)` | CAUGHT | 18 | recipes.test.ts |
+| 18 | 61 | `===` to `!==` | CAUGHT | 18 | recipes.test.ts |
+| 19 | 61 | `&&` to `\|\|` | CAUGHT | 59 | relic_held.test.ts |
+| 20 | 67 | `>` to `>=` | STOOD | 58 |  |
+| 21 | 67 | `&&` to `\|\|` | CAUGHT | 55 | recipes_pure.test.ts |
+| 22 | 67 | `!==` to `===` | CAUGHT | 13 | recipes_pure.test.ts |
+| 23 | 67 | `&&` to `\|\|` | CAUGHT | 13 | recipes_pure.test.ts |
+| 24 | 67 | `!==` to `===` | CAUGHT | 13 | recipes_pure.test.ts |
+| 25 | 67 | `&&` to `\|\|` | CAUGHT | 13 | recipes_pure.test.ts |
+| 26 | 67 | `>=` to `>` | CAUGHT | 13 | recipes_pure.test.ts |
+| 27 | 93 | `>=` to `>` | CAUGHT | 13 | recipes_pure.test.ts |
+| 28 | 98 | `===` to `!==` | CAUGHT | 13 | recipes_pure.test.ts |
+| 29 | 101 | `!` to `(none)` | CAUGHT | 13 | recipes_pure.test.ts |
+| 30 | 102 | `!==` to `===` | CAUGHT | 13 | recipes_pure.test.ts |
+| 31 | 102 | `>=` to `>` | CAUGHT | 14 | recipes_pure.test.ts |
+| 32 | 121 | `===` to `!==` | CAUGHT | 13 | recipes_pure.test.ts |
+| 33 | 121 | `&&` to `\|\|` | STOOD | 58 |  |
+| 34 | 121 | `===` to `!==` | CAUGHT | 55 | recipes_pure.test.ts |
+| 35 | 122 | `!` to `(none)` | CAUGHT | 13 | recipes_pure.test.ts |
+| 36 | 123 | `===` to `!==` | CAUGHT | 14 | recipes_pure.test.ts |
+| 37 | 130 | `===` to `!==` | CAUGHT | 15 | recipes_pure.test.ts |
+| 38 | 130 | `-` to `+` | CAUGHT | 13 | recipes_pure.test.ts |
+| 39 | 136 | `!` to `(none)` | CAUGHT | 56 | recipes.test.ts |
+| 40 | 153 | `<` to `<=` | STOOD | 59 |  |
+
 ## THE SWEEP, FOURTH LOT (wh33): knight_lance.ts, spiked_flail.ts, cathedral_of_dawn.ts, stormward_snares.ts
 
 The lead's wh33 of Dec 10, 2026, 10:39 PM MT (a standing row: four weapon files a lot until every weapons file is
