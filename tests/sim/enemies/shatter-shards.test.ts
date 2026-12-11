@@ -16,6 +16,7 @@ import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { rider as riderModule } from '../../../src/sim/rider/index';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
+import { pairAtItsStart } from './pair-start';
 
 /**
  * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
@@ -571,7 +572,8 @@ describe('Shatter Shards in the module: the three carriers\' attacks (l.572)', (
   it('an elite Snow Stalker\'s pair: one cast, after its last completed movement, from where that one stopped', () => {
     const bed = makeBed();
     atLevel(bed, laterLevel());
-    const e = stalker(bed, 'elite');
+    // Set where the card lets the second cut follow (./pair-start; the enemies' builder's pick of Dec 10, 2026, 5:00 PM MT).
+    const e = pairAtItsStart(bed, stalker(bed, 'elite'));
     const card = bodyDef(bed.data, e.body, 'elite').cards[0]!;
     expect(card.pair).toBe(true);
     let cutAtCast = -1;
