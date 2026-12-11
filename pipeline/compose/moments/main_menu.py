@@ -24,6 +24,11 @@ view says `new` (screens/main_menu.py, `badge_room`), and a badge laid on a file
 (computer, iPad). The view here is the module's own `early` told `new`, handed to it for the build and taken
 back: no code of the module is changed. Under the other tab's banner the module lays no NEW (its line "a STORE
 that cannot be opened carries no NEW"), so no moment is laid there.
+
+Laid Dec 10, 2026 (row O2618; RULE 24, my pick inside the lent composer): the planning's `saved_unreadable` (its
+view `unread`, the dark card of N15 and LR390) under each of the two banners, two moments. The planning lays the
+dark card under no banner, so a ride the build cannot read had no file of Main under one, and the gold card of
+the file's own ride stood for it. Each is the module's own view and rule BN's banner: no code of the module is changed.
 """
 
 
@@ -84,6 +89,21 @@ def more(mod):
                  'land"): View victory is shown and cannot be used here, as the Resume card of `second_tab` is, for seeing the reveal '
                  'through changes the profile, which this tab cannot write. The banner is its one reason line (P2C-111 (b)); the one '
                  'gold control is Take over.'},
+        {'id': 'cannot_save_unreadable_not_approved',
+         'entry': 'Save A, a saved run this build cannot read, then storage refuses a write (exact rules H7, H9; row O2618)',
+         'state': {'view': 'unread', 'banner': 'cannot_save'},
+         'note': 'NOT APPROVED. PROPOSAL moment (not in the list): the planning\'s `saved_unreadable` (the dark card of N15, LR390) '
+                 'under the banner `Progress cannot be saved`, as `cannot_save_saved_not_approved` lays the gold card under it. '
+                 'Nothing is dimmed (H7). Until it stood, a ride that cannot be read was shown under this banner as the ride of '
+                 'the file\'s own composing.'},
+        {'id': 'other_tab_unreadable_not_approved',
+         'entry': 'Save A, a saved run this build cannot read, the game open in another tab (exact rules H6, H9; row O2618)',
+         'state': {'view': 'unread', 'banner': 'other_tab', 'read_only': True, 'read_only_line': 'menu.save.other_tab'},
+         'note': 'NOT APPROVED. PROPOSAL moment (not in the list): the planning\'s `saved_unreadable` read-only under the other '
+                 'tab\'s banner, as `second_tab` lays the gold card. PICK (rule 24; H6 names \"starting, resuming, buying ...\"; '
+                 'the panel the card opens offers DISCARD RUN, a write this tab cannot make): the dark card is shown and cannot '
+                 'be used here, in rule DR\'s state, as the Resume card of `second_tab` is. The banner is its one reason line '
+                 '(P2C-111 (b)); the one gold control is Take over.'},
     ]
 
 
@@ -91,6 +111,7 @@ def more(mod):
 TIPS = (('stable', '', 'locked_row_tooltip'), ('codex', '_codex', 'locked_row_tooltip_codex'))
 VICTORY = 'VIEW VICTORY'      # the name the module gives the button (screens/main_menu.py l.597)
 MARK = '_not_approved'
+DEAD = 'Resume card, unreadable run'      # the name the module gives the dark card (screens/_title_parts.py, dead_card())
 # The early menu with a thing of the Store not yet seen: the module's view `early`, told `new` (its own key, read at
 # `doors()` for the badge and at `badge_room` for the room over the doors' row). Handed to the module in build().
 NEW_VIEW = 'early_new'
@@ -163,5 +184,15 @@ def build(mod, S, m):
             if k.get('name') == VICTORY: k['state'] = mod.OFF
             return button(S_, box, words, kind, *a, **k)
     mod.level_select = level_select; mod.w = Lib()
-    try: return mod.build(S, m)
+    try: lay = mod.build(S, m)
     finally: mod.level_select = real; mod.w = lib
+    # The dark card of a run that cannot be read (the module's `dead_card`, which is handed no state): in a tab that
+    # reads only it is shut as the gold card of `second_tab` is, the card and its two lines in rule DR's state.
+    def shut(elements):          # the card stands on the page, or in the column that scrolls (the sideways phone at the wider texts)
+        for card in elements:
+            if card.get('name') != DEAD: shut(card.get('children', [])); continue
+            card['state'] = mod.OFF
+            for kid in card.get('children', []):
+                if 'text_key' in kid: kid['state'] = mod.OFF
+    shut(lay['elements'])
+    return lay
