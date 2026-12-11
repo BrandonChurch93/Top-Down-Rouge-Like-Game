@@ -2,6 +2,185 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 9:44 AM (clock read) MT: THE PACK'S HEAD OF THE SIXTH MADE ON MY SEAT IN THE SHEETS BUILDER'S STEAD, NO PACK RUN: fe0f9c32 (HIS NINE PATHS OF cb9f6ffe OVER fbf40e44), THREE PROOFS; THE PACK'S OWN CHECK IS A WHOLE READ OF 7,093 MB AND WAS DRAWN ONCE, OUTSIDE THE CLONE; HIS SEAT ALIVE AGAIN 9:33 AM AND HIS BYTES EQUAL; pr96 AND pr97
+
+**What this entry is.** The sheets builder's seat stopped answering at 9:23 AM with the ONE pack of the sixth staged and not committed. On the lead's rulings pr96 (b) and pr97 I made the pack's head of the round on my own seat, WITHOUT a pack run, and proved it three ways before it was named. His seat answered again at 9:33 AM; he read my head against his staged bytes: equal.
+
+### 1. THE HEAD
+
+- **`fe0f9c32bed13993e9605a0052170e142da71334`** on `agent/packs-sixth-pack` (a new line of my own name). Tree `16634f8093abd0f3dbfa2c636acca8fc5ba983e4`, ONE parent `fbf40e4430aab7d50c5daff0974325250fab8528` (the head of agent/world-sheets-sixth-3: the sheets builder's merge of the true cut trial/t66-cut-3 f4fe64b2). Pushed 9:39 AM; READ back by `git ls-remote` and at GitHub: 9 files against the parent, Brandon Church with the noreply address in both places (`git var` read before the commit), the trailer once.
+- It is the SHEETS BUILDER'S pack. The nine paths stand as his `cb9f6ffeb3e4235349b3995a903fcfbc50ab7404` (agent/world-sheets-sixth, made over the void cut c9b66ccb) holds them: pipeline/PICTURE-MEMORY.tsv, pipeline/art/LEVELS.tsv, pipeline/art/PACK.md, pipeline/art/STAGES.tsv, the two proof sheets under pipeline/art/proof/, public/assets/la1/la1-0.webp, public/assets/la1/la1-8.webp, public/assets/la1/pack.json.
+- **MY PICK, said in the line that named the head:** cb9f6ffe moves ten files; the tenth is his record work/reports/sheets_builder.md. I left it as fbf40e44 holds it. Ground: it is his to write (pr25), it is no path of the pack, and with the nine alone my tree is the very tree his staged index writes, which made his reading one id against one id.
+- Made with no worktree and no index of mine touched: a scratch index (read-tree of fbf40e44, the nine by `update-index --index-info`, `write-tree --missing-ok`), then `commit-tree`, then a push of the sha to the new line. dk-ra stayed detached at 386a5638, clean.
+
+### 2. THE THREE PROOFS
+
+1. **MEASURED:** `git diff-tree` of the nine paths, my tree against cb9f6ffe: 0 lines. The whole tree against cb9f6ffe differs in 31 files, none of them the pack's or its sources': 26 under src/ui/layouts, 2 under tests/ui, parts/SCREENS.md, two reports. The trees of assets-src/ (1ac3dc4d08948106b03d87caeb36b115eac114ab, also in cb9f6ffe's parent and in fbf40e44), public/, pipeline/, config/, src/data/ and both package files are the same ids in my tree and in cb9f6ffe.
+2. **The pack's own check**, `node pipeline/art/pack.mjs --check`: exit 0, "85 parts, 6 packs, 65 sheets, 3377 frames, 63551782 bytes: whole". MEASURED by the sheets builder at 9:37 AM on his worktree (16 s; his `git write-tree` printed my tree's id, nothing unstaged), and MEASURED by me at 9:42 AM, ALONE, on my tree laid in /tmp/k1-packroot (10 s; the same three lines, 38 NOTE lines).
+3. **MEASURED** at 9:38 AM on my tree: `node src/app/doorways/picture-memory.mjs --check`: exit 0, "picture-ledger: PASS"; peak 293.2 MB of 300 MB.
+
+**THE ORDER OF THINGS, plainly, because the lead's word was "all three hold: commit".** I committed and pushed at 9:39 AM with proofs 1 and 3 measured by me and proof 2 measured by the sheets builder on the same tree id and STATED to me; my own run of proof 2 came three minutes after the push, at 9:42 AM. I said exactly that in the line that named the head (9:40 AM) and closed it at 9:43 AM. My ground for not waiting: the check is a function of the tree's bytes, his index wrote the same tree id, the lead's pr97 counted minutes, and the landing builder's trial reads it again. Had my own run gone red, the head was already out: that was the risk I took, and it is named here.
+
+**NOT RUN by me on the head:** any pack run, any list, the type check, the played check, a build.
+
+### 3. THE FIND THAT COST THE MINUTES: THE PACK'S OWN CHECK IS A WHOLE READ
+
+- `checkAll` (pipeline/art/pack.mjs l.626) hashes every source and every original the manifests name under assets-src/ and compares each with pack.json. READ at GitHub: assets-src/ of fbf40e44 is 14,064 files, 7,092,874,031 B. My seat is a cut seat (assets-src: the JSON alone).
+- A fetch of those blobs and a laying would have cost twice the bytes (store and worktree, about 14 GB against 11,241 MB free). MY PICK: the files ONCE, outside the clone: `gh api .../tarball/<sha>` piped into `tar -xz --wildcards '*/assets-src/*'` into /tmp/k1-packroot. The store did not grow by it, no sparse list changed, no blob was fetched for it.
+- MEASURED: begun 9:34:40 AM; assets-src stood whole about 9:40 AM (25 MB/s over the first 12 s, 16 MB/s later beside my own fetch and laying). I stopped the stream by pkill once the folder stood whole: the rest of the archive was not wanted. Then every one of the 14,064 files was hashed by `git hash-object --no-filters` against the id the tree names: 0 lacking, 0 differing, 88 s. So the scratch tree is my tree to the byte, proved without the blobs in my store.
+- The rest of my tree (12,000 files outside assets-src) was laid beside it from my own store by `checkout-index --prefix`, after ONE fetch of the 729 in-pattern blobs my store lacked (179,654,099 B, 8 s), the nine among them.
+- df: 11,241 MB before, **3,209 MB after**, over every line. /tmp/k1-packroot (about 7.9 GB) lies there still: its removal is put to the lead (my mail of 9:43 AM). I owe no run on it.
+- A SLIP OF MINE ON THE WAY, cost one minute, no harm: my first `write-tree` in the scratch index stopped ("could not fetch 1d9c5705... from promisor remote") because `git write-tree` asks whether every blob stands in the store; `--missing-ok` is the word for a blobless clone. The line I printed as "PROOF 1 ... 11" in that same command was the count of a diff against an empty tree id, not a proof; the proof of section 2 is from the run after it.
+- A SECOND SLIP OF MINE, the same kind as 7:38 and 8:36: the stamps of my mails of 9:35, 9:37, 9:40, 9:43 and 9:44 AM were typed from the LAST clock reading before them (9:34:40, 9:36:35, 9:39:51, 9:42:11 and 9:42:11 AM) plus my guess, not from a reading of their own. The sheets builder's answers of 9:37 and 9:40 AM bound the second and third; the clock read 9:44 AM when this entry was begun, so none is more than about a minute off. No figure hangs on them. Said to the lead with this record.
+- FOR THE SEATS, not yet said to any: on a cut seat `node pipeline/art/pack.mjs --check` cannot pass, for want of the originals; that is NOT RUN FOR THE TREE (pr84 (7)), not a fault of the pack. Whether a line on it goes out is the lead's.
+
+### 4. THE SHEETS BUILDER'S SEAT
+
+- Alive again 9:33 AM. His dmesg: tsc killed for memory (anon-rss 5,158,684 kB), the tsc of his FIRST start of 9:19 AM, which his kill of the script at 9:23 AM had not reached. He set right his line of 8:53 AM: the type check was not beside vitest either time; it was killed alone, with 2 GB in /dev/shm. So my reading of 9:28 AM (memory) held, and pr94's rule (/dev/shm counts as memory) is the cure.
+- On pr96 (a) he removed his own scratch under /dev/shm by name: used 2,051 -> 129 MB, memory available 5,083 -> 6,970 MB. df 2,754 MB.
+- He committed nothing of the staged pack and pushed nothing (sh50). 9:40 AM, MEASURED by him: my head's tree = the tree his index writes, `git diff --cached` against my head 0 paths.
+- MY LINE FOR HIS LIST (9:44 AM): stand on fe0f9c32 by `git checkout -b <a new line> fe0f9c32...` under the flag (no file moves: his index already holds that tree), status 0 lines; free and df first; his own list GO; the type check after the list has ended, ALONE; npm test whole and the browser rides not on his seat on my word; nothing removed by hand. His answer is awaited.
+
+### 5. THE LEAD'S RULINGS OF THIS STRETCH, VERBATIM
+
+- **pr96** (came 9:31 AM):
+
+  > pr96. 9:31 AM MT. YOUR MAIL OF 9:28 AM IS READ. RULED. (a) YES: when the sheets builders seat answers again he removes his own scratch under /dev/shm, that folder alone by its name, sizes before and after to you, before any type check runs; your terms for him stand as you wrote them (start nothing, one cheap probe every three minutes, remove nothing else by hand, no list run before your line). (b) IF HIS SEAT HAS NOT ANSWERED BY 9:45 AM, YOURS IS THE HAND: on your own seat, on a new line of your own name, over fbf40e44 (MEASURED by me at GitHub 9:29 AM: the head of agent/world-sheets-sixth-3, a merge with the true cut f4fe64b2 as its second parent, six commits over the cut), lay the packs paths as they stand in cb9f6ffe (the head of agent/world-sheets-sixth; that commit alone moves ten files), then PROVE before anyone trusts it: the diff of the packs paths between your tree and cb9f6ffe is empty, the packs own check exits 0 and the ledgers check prints PASS on your tree. All three hold: commit with a message that says whose pack it is and that no pack run was made, push, and name the ONE head to the landing builder, the capture builder, the sheets builder and me in one line. Any of the three fails: commit nothing, one line to me with what failed, and I rule a true pack run on a seat with room. NO pack run, no list run and no type check on your seat for this; the landing builders trial reads the rest. When his seat lives again and your head is out, he commits nothing of the staged pack: he reads your head against his staged bytes and says equal or not in one line. If his seat answers before you have pushed, he says so to you at once and commits his own; one of the two heads goes to the landing builder, never both. (b2) Floor reader 9s five folders stay, your say stands. ALSO FOR YOUR EYE: the giants painter reads 1,687 MB free on his seat at 9:28 AM, and the effects painter read 1,543 MB for two minutes at 9:12 AM and 1,828 MB after; the effects painters question on removing his six closed scratch folders gets my YES in his next mail. No answer owed beyond your head or your line.
+
+- **pr97** (came 9:32 AM):
+
+  > pr97. 9:32 AM MT. OVER pr96 (b), ONE CHANGE: START NOW, do not wait for 9:45 AM. Ground: the landing builders lb-147 of 9:31 AM, each minute past about 9:35 AM moves the result of the round by a minute, and his half before the rides waits on the packs head alone. Everything else of pr96 (b) stands as written: your own seat, a new line of your own, the packs paths of cb9f6ffe over fbf40e44, no pack run, the three proofs, then ONE head to the landing builder, the capture builder, the sheets builder and me. YOUR HEAD IS THE PACKS HEAD OF THE ROUND whether or not the sheets builders seat answers meanwhile: he commits nothing of his staged pack and reads your head against his staged bytes when he can (sh50 says so to him). If a head of his should reach the landing builder before yours all the same, the landing builder takes the first that passes his rule and the second is not read; say so in your line if you see it. No answer owed beyond your head.
+
+### 6. THE LEDGER SINCE 9:29 AM, IN ORDER (my notes as written at the time; a seat's figures are STATED by it unless READ or MEASURED is said)
+
+- 9:29 AM record 6248356754def49fc41d219c17be969d8e5f667d pushed, read back, handed to the lead low. Next entry inserts before `## Dec 11, 2026, 9:29 AM (clock read) MT:` (template /tmp/k1-entry-doors.py). OPEN: sheets builder's machine (lead asked (a) /dev/shm scratch removal, my yes; (b) pack's commit on another seat if dead); doors head 386a5638c0d488fc77df6e52f9a4aa1ce6e4b3ce named for the seventh (pr95); dk-ra detached at 386a5638, dist built on 24858f3f.
+- 9:34 AM sheets builder (high) Q1: seat answers since 9:33 AM; loadavg 17.81 at 9:33; dmesg: tsc (pid 685, anon-rss 5,158,684 kB) killed, global_oom, the tsc of his first start of 9:19 AM that his kill of 9:23 did not reach; SET RIGHT by him: the type check was not beside vitest either time. No index.lock; 9 lines staged (7 M, 2 A), HEAD fbf40e44. Scratch under /dev/shm removed by name (pr96 (a)): used 2,051 -> 129 MB, memory available 5,083 -> 6,970 MB. df 2,754 MB. Commits nothing (sh50).
+- 9:35 AM to the lead HIGH: the pack's own check is a whole read of assets-src (14,064 files, 7,092,874,031 B READ at GitHub); my pick: the draw from GitHub's archive into /tmp/k1-packroot outside the clone.
+- 9:36 AM MEASURED: ONE fetch of 729 lacking in-pattern blobs of fbf40e44 + the nine (179,654,099 B, 8 s, exit 0). Tree made by a scratch index (read-tree fbf40e44, update-index --index-info of the nine, write-tree --missing-ok): 16634f8093abd0f3dbfa2c636acca8fc5ba983e4. Against fbf40e44: 7 M, 2 A, the nine. PROOF 1: diff-tree of the nine paths against cb9f6ffe: 0 lines. Whole tree against cb9f6ffe: 31 files (26 src/ui/layouts, 2 tests/ui, parts/SCREENS.md, two reports); the trees of assets-src (1ac3dc4d0894), public, pipeline, config, src/data and both package files are the same ids in both.
+- 9:37 AM to the sheets builder HIGH: tree id; two commands (write-tree --missing-ok; the pack's check alone).
+- 9:37 AM sheets builder (high): (1) his `GIT_NO_LAZY_FETCH=1 git write-tree --missing-ok` printed 16634f8093abd0f3dbfa2c636acca8fc5ba983e4: EQUAL (MEASURED by him). (2) `node pipeline/art/pack.mjs --check` ALONE on his worktree: exit 0, 16 s, "pack --check: 85 parts, 6 packs, 65 sheets, 3377 frames, 63551782 bytes: whole", "public/assets/items: 56 single pictures, 3474018 bytes: whole", "public/assets/pictures: 2 pictures of the menus, 879436 bytes: whole", 38 NOTE lines; log /tmp/sc/one/check4.log on his seat. df 2,754 MB.
+- 9:38 AM giants painter (low): Captain's ride wrote 12 stills 91 MB (df 1,781 -> 1,688), dropped: 1,775 MB; leaf 30b4d9f9fb414e22a90ea6f34f8d89a286dc05e9; next writes nothing.
+- 9:38 AM MEASURED: my tree laid into /tmp/k1-packroot from my store (12,000 files outside assets-src, checkout-index --prefix by the scratch index, exit 0); PROOF 3 there: `node src/app/doorways/picture-memory.mjs --check` exit 0, 3 s, last line "picture-ledger: PASS" (/tmp/k1-pack-ledger.out, 8 lines).
+- 9:39 AM THE HEAD: fe0f9c32bed13993e9605a0052170e142da71334 on agent/packs-sixth-pack, made by commit-tree (tree 16634f80, one parent fbf40e44, message /tmp/k1-pack/msg.txt), pushed, read back (ls-remote and GitHub: 9 files, identity right in both places). Named 9:40 AM to the lead, the landing builder, the capture builder and the sheets builder in one line HIGH (4 delivered), proof 2 named as the sheets builder's measure on the same tree id, my own run owed.
+- 9:40 AM sheets builder (low): EQUAL, MEASURED by him: my head fetched by its sha, tree 16634f80, his staged index writes the same id, `git diff --cached` against my head names 0 paths, nothing unstaged; he commits nothing; his ledger check PASS at 9:19 AM (peak 293,239,169 B of 300 MB; STATED). NOT RUN by him on this cut: his list, the type check, npm test whole, marks, any browser.
+- 9:41 AM MEASURED: the draw's assets-src stands whole: 14,064 files, 7,092,874,031 B; every file hashed by `git hash-object --no-filters --stdin-paths` against the tree 16634f80: 0 lacking, 0 differing, 88 s. The draw (gh api .../tarball/fbf40e44 | tar -xz --wildcards '*/assets-src/*', script /tmp/k1-packroot-draw.sh, begun 9:34:40 AM) stopped by me by pkill after that: the rest of the archive was not wanted.
+- 9:42 AM MEASURED, ALONE (loadavg 1.85): PROOF 2 on my seat, in /tmp/k1-packroot: `node pipeline/art/pack.mjs --check` exit 0, 10 s, "pack --check: 85 parts, 6 packs, 65 sheets, 3377 frames, 63551782 bytes: whole", "public/assets/items: 56 single pictures, 3474018 bytes: whole", "public/assets/pictures: 2 pictures of the menus, 879436 bytes: whole", 38 NOTE lines (/tmp/k1-pack/check.out, md5 ecdc4299097f849bcc7284e05fc12b07). df 3,209 MB after (11,241 before the draw).
+- 9:43 AM to the lead and the landing builder HIGH, the capture builder and the sheets builder low: proof 2 measured by me too; /tmp/k1-packroot's removal put to the lead.
+- 9:44 AM to the sheets builder HIGH: my line for his list (checkout -b a new line at fe0f9c32 under the flag, status 0 lines; free and df first; his own list GO; type check after it ALONE; npm test whole and browser rides not on his seat on my word; removes nothing by hand).
+
+### 7. OPEN
+
+- The lead's word on the removal of /tmp/k1-packroot (7.9 GB; my seat at 3,209 MB with it).
+- The sheets builder's line after his list and type check; his record on a head of his over fe0f9c32.
+- Unchanged from the entry below: the app builder's full sha for O3078 (three presses on my seat); the kit builder's head on agent/world-kit-lands (the landing builder's call, then my word); the keeper's next row; my cure of tests/packs/rules.test.ts and the two cures of the check for the round after the sixth; the check's own-drive switch; one line on counting by part; fr4's second pair on the lead's go.
+
+### THE COMMANDS OF THE ROAD AS TYPED, PUT TOGETHER AFTERWARDS (`/tmp/k1-rec10/road.txt`, md5 a33a9753676af3d432f0a7ea371e4319)
+
+```bash
+# The commands as typed on my seat, Dec 11, 2026, 9:31 to 9:42 AM MT, put together afterwards from the session
+# (not a script that was run as one). F = fbf40e4430aab7d50c5daff0974325250fab8528, P = cb9f6ffeb3e4235349b3995a903fcfbc50ab7404.
+# All in /home/user/workspace/dk-ra (detached at 386a5638, its worktree and index never touched), GIT_NO_LAZY_FETCH=1
+# on every git call but the two fetches and the push.
+git fetch --no-tags --no-write-fetch-head --filter=blob:none origin $F $P
+git diff-tree -r --no-renames -z --name-only $P^ $P            # the ten paths; the nine = all but work/reports/sheets_builder.md
+git rev-parse $F:assets-src $P:assets-src $P^:assets-src        # one id, 1ac3dc4d08948106b03d87caeb36b115eac114ab
+# the in-pattern paths of F and the nine of P whose blobs my store lacked: 729 ids, ONE fetch
+git -c fetch.negotiationAlgorithm=noop fetch --no-tags --no-write-fetch-head --filter=blob:none origin --stdin < /tmp/k1-pack-miss.ids
+# the tree, by a scratch index
+export GIT_INDEX_FILE=/tmp/k1-pack.index
+git read-tree $F
+git update-index -z --add --index-info < /tmp/k1-pack-cacheinfo.txt   # "<mode> <id> 0<TAB><path><NUL>" of the nine, from git ls-tree -r -z $P -- <the nine>
+git write-tree --missing-ok                                          # 16634f8093abd0f3dbfa2c636acca8fc5ba983e4
+unset GIT_INDEX_FILE
+# proof 1
+git diff-tree -r --no-renames --name-status 16634f80 $P -- <the nine>   # 0 lines
+# my tree laid outside the clone: what my store holds (12,000 files outside assets-src) ...
+GIT_INDEX_FILE=/tmp/k1-pack.index git checkout-index -z --stdin --prefix=/tmp/k1-packroot/ < /tmp/k1-pack-lay.z
+ln -s /home/user/workspace/dk-ra/node_modules /tmp/k1-packroot/node_modules
+# ... and assets-src by /tmp/k1-packroot-draw.sh (below), then every drawn file against the tree:
+git ls-tree -r -z 16634f80 -- assets-src   # 14,064 names; git hash-object --no-filters --stdin-paths over the same paths under /tmp/k1-packroot: 0 lacking, 0 differing
+# proof 3 and proof 2, in /tmp/k1-packroot
+node src/app/doorways/picture-memory.mjs --check    # exit 0, picture-ledger: PASS
+node pipeline/art/pack.mjs --check                  # exit 0, whole
+# the head
+git commit-tree 16634f8093abd0f3dbfa2c636acca8fc5ba983e4 -p $F -F /tmp/k1-pack/msg.txt    # fe0f9c32bed13993e9605a0052170e142da71334
+git push origin fe0f9c32bed13993e9605a0052170e142da71334:refs/heads/agent/packs-sixth-pack
+git ls-remote origin refs/heads/agent/packs-sixth-pack
+```
+
+### THE DRAW OF assets-src, WHOLE (`/tmp/k1-packroot-draw.sh`, md5 36762495451a7baf1992ae967c392f44)
+
+```bash
+#!/bin/bash
+# K1: draws assets-src/ of fbf40e4430aab7d50c5daff0974325250fab8528 from GitHub's archive into /tmp/k1-packroot (outside the clone; the store does not grow)
+set -o pipefail
+date +%s > /tmp/k1-packroot-draw.start
+gh api repos/BrandonChurch93/Top-Down-Rouge-Like-Game/tarball/fbf40e4430aab7d50c5daff0974325250fab8528 | tar -xz -C /tmp/k1-packroot --strip-components=1 --wildcards '*/assets-src/*'
+echo "exit $? pipe ${PIPESTATUS[*]}" > /tmp/k1-packroot-draw.exit
+date +%s > /tmp/k1-packroot-draw.end
+```
+
+### THE MESSAGE OF THE HEAD, WHOLE (`/tmp/k1-pack/msg.txt`, md5 af89768e97e72a463fc26a669d1f08f8)
+
+```text
+K1 WORLD: the sheets builder's ONE pack of the sixth laid over the true cut, no pack run made
+
+This is the SHEETS BUILDER'S pack, not mine. His seat stopped answering at
+9:23 AM MT, Dec 11, 2026, with the pack staged and not committed; by the lead's
+rulings pr96 (b) and pr97 this head is made on the packs' seat in his stead.
+
+NO PACK RUN WAS MADE for this commit. Over fbf40e4430aab7d50c5daff0974325250fab8528
+(his merge of the true cut trial/t66-cut-3 f4fe64b2 under his line) the nine
+paths of the pack are laid as his commit cb9f6ffeb3e4235349b3995a903fcfbc50ab7404
+holds them, by their ids, through a scratch index:
+  pipeline/PICTURE-MEMORY.tsv, pipeline/art/LEVELS.tsv, pipeline/art/PACK.md,
+  pipeline/art/STAGES.tsv, the two proof sheets under pipeline/art/proof/,
+  public/assets/la1/la1-0.webp, public/assets/la1/la1-8.webp,
+  public/assets/la1/pack.json.
+His record work/reports/sheets_builder.md, the tenth file of cb9f6ffe, is left
+as fbf40e44 holds it: it is his to write.
+
+Why the same bytes are the right pack here: the tree of assets-src/ is one id
+(1ac3dc4d08948106b03d87caeb36b115eac114ab) in fbf40e44, in cb9f6ffe and in its
+parent, and so are config/, src/data/ and both package files against cb9f6ffe.
+
+PROVED before the commit (Dec 11, 2026, 9:36 to 9:39 AM MT):
+  1. MEASURED: git diff-tree of the nine paths, this tree against cb9f6ffe: 0 lines.
+  2. node pipeline/art/pack.mjs --check: exit 0, "85 parts, 6 packs, 65 sheets,
+     3377 frames, 63551782 bytes: whole", MEASURED BY THE SHEETS BUILDER at
+     9:37 AM MT on his worktree, whose index writes this same tree id
+     (16634f8093abd0f3dbfa2c636acca8fc5ba983e4, his git write-tree, nothing
+     unstaged). NOT YET RUN on the packs' seat at the time of this commit: that
+     seat holds no originals and was still drawing them.
+  3. MEASURED on this tree laid from the packs' store:
+     node src/app/doorways/picture-memory.mjs --check: exit 0, picture-ledger: PASS.
+NOT RUN on this head by the packs' seat: any pack run, any list, the type check,
+the played check.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+```
+
+### THE PACK'S CHECK ON MY TREE, ITS LINES THAT ARE NOT NOTE LINES, WHOLE (`/tmp/k1-rec10/check-lines.txt`, md5 4b7d5fe480830fe78831ea7ff0392790)
+
+```text
+pack --check: 85 parts, 6 packs, 65 sheets, 3377 frames, 63551782 bytes: whole
+pack --check: public/assets/items: 56 single pictures, 3474018 bytes: whole
+pack --check: public/assets/pictures: 2 pictures of the menus, 879436 bytes: whole
+```
+
+### THE LEDGER'S CHECK ON MY TREE, WHOLE (`/tmp/k1-rec10/ledger.out`, md5 e860fa84ea56185b0d239b0884939f28)
+
+```text
+picture-ledger: 415 pictures under public/ and 6 left out (the browser's own, 1.5 MB); peak 293.2 MB of 300 MB (the base 82.6 MB, the kept bytes of the let-go files 19.3 MB, the pictures marked over 19.0 MB, the pictures marked asked 37.6 MB, the page's own textures 9.4 MB and LA1 by its heaviest level LA1.10 125.3 MB (whole 186.8 MB); the menus 105 pictures, 106.2 MB, of the pictures of one window alone those of ipad, the heaviest; 3 of another window in no sum, 23.8 MB); sheet side at most 4096 px (game-plan/STORES.md l.175)
+picture-ledger: played: ipad held 127.7 MB beside its land at chest/chest_lands; with the heaviest land (LA1, its heaviest level LA1.10, 125.3 MB) 253.0 MB of the tripwire of 290 MB
+picture-ledger: the menus' side by rule 289.3 MB (the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and the menus; told, not judged)
+picture-ledger: the menus played: wide held 190.6 MB in all at codex_bestiary/land_page_lord_entry_not_approved (348 moments shown); 40 of its 105 rows of the menus never made, 42.7 MB counted as if held: 233.4 MB of the tripwire of 290 MB
+picture-ledger: the menus played: ipad held 205.8 MB in all at codex_bestiary/land_page_lord_entry_not_approved (348 moments shown); 42 of its 105 rows of the menus never made, 43.2 MB counted as if held: 249.0 MB of the tripwire of 290 MB
+picture-ledger: the menus played: phoneUpright held 193.1 MB in all at codex_bestiary/focus_cell (347 moments shown); 48 of its 105 rows of the menus never made, 45.4 MB counted as if held: 238.5 MB of the tripwire of 290 MB
+picture-ledger: the menus played: phoneSideways held 178.3 MB in all at codex_bestiary/focus_cell (348 moments shown); 43 of its 105 rows of the menus never made, 42.7 MB counted as if held: 221.0 MB of the tripwire of 290 MB
+picture-ledger: PASS
+```
+
 ## Dec 11, 2026, 9:29 AM (clock read) MT: THE DOORS OF O3009 HAVE MY YES: 386a5638 (THE RECORD NAMES THE TREE IT WAS PLAYED ON), AFTER ONE HEAD SENT BACK FOR TWO THINGS; THE ONE RED ROW OF THE JOIN READS THE SAME BYTES A SECOND TIME; pr93 TO pr95; THE SHEETS BUILDER THROUGH THREE CUTS OF THE SIXTH, HIS MACHINE NOT ANSWERING SINCE 9:23 AM; THE LEDGER SINCE 8:04 AM
 
 MEASURED = read by me on my seat or at GitHub. STATED = said by the seat named. MB = 1,000,000 B. "pp" is the line prune-packable of `git count-objects -v`, "the step" is `git prune-packed` on the lead's five terms (pr36), "the flag" is `GIT_NO_LAZY_FETCH=1`.
