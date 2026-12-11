@@ -1,5 +1,117 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 52: THE SWEEP OF SMALL CHANGES OVER src/sound: 646 CHANGES, 61 CAUGHT BY ONE NEW FILE OF TESTS, NO FAULT FOUND (Dec 11, 2026; written 7:49 AM MT, the clock read)
+
+Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
+
+The order and the pick. The lead's cm209 (5:50 AM MT): the keeper has no row for my seat; "By addendum 052 rule 1
+you pick your next piece inside your own folders, with its reason in your record, and build on. ... ELSE: the next
+sweep of your own folders for a rule of the plan that no test holds, a failing test first." MY PICK (mailed to the
+lead at 5:50 AM MT): the sweep of small changes over src/sound. ITS REASON: src/sound is the one folder of mine that
+the sweep of Land 7 (LAND-7 34 to 36, tests/lands/la7/small-changes.test.ts) did not ride: its tests had no
+such measure of what they hold.
+
+### The head
+
+a58b0f69630d69e9d4e921b1e09a26415c7aded2 on agent/core_math_builder-sound-sweep: ONE commit over main
+567ee9a466656a93f6da0c69238ac5473a6f54e5, ONE new file, tests/sound/small-changes.test.ts, 28 tests (MEASURED: git
+diff --name-only --no-renames against main names that one file). No file of src, no data, no MANIFEST, no stored
+ride. The sweep found no fault of the sound, so there is no failing test: these are catching tests, green on main.
+Handed in to the lead by its full sha at 7:47 AM MT. This record is not under that commit.
+
+MEASURED at 7:46 AM MT on /tmp/wt2, a copy tree equal to main (src/sound proved by hash against main's tree before
+and after): `NO_COLOR=1 nice -n 15 npx vitest run tests/sound/small-changes.test.ts`, exit 0, 28 passed of 28,
+1.4 s; `nice -n 15 npx tsc --noEmit`, exit 0; `node tools/skips.mjs --check`, exit 0 (the file adds no mark).
+The trailer check over main: 0 lines with an empty field. The committed blob equals the file measured (by hash).
+NOT RUN: the whole npm test, npm run build.
+
+### The sweep (MEASURED, 5:58 to 7:45 AM MT)
+
+One small change at a time in one file of src/sound, tests run on it, the file put back. The kinds are those of
+LAND-7 34. The tool is my scratch of that sweep (/tmp/snd/mut/gen.mjs makes the changes from the TypeScript tree;
+run2.mjs rides them): it is not in the repo, tools/ is not mine (PICK 1 below).
+
+THE QUICK LIST, asked of every change, 19 files: tests/app/sound-door, tests/app/sound-signals and, of tests/sound,
+ticks, matriarch, links, buzz, ends, pairing, budget, engine, elite, session, callers, glamour, plan-budget,
+contract3, cuts, moved, ramp (on main, whole: 19 files, 228 passed, 8.5 s, 6:21 AM MT). THE SLOW FILES, asked of
+the changes that lived: for low, session, lines, match, budget and count, tests/sound/acts, count, hunt and owed
+(whole: 4 files, 158 passed); for pairing (two changes), signals and engine, tests/sound/count alone. Last, every
+living change was asked of the final new file alone (7:41 to 7:45 AM MT).
+
+| file | changes | dead on the quick list | lived | dead on the slow files | caught by the new file | EQUAL | NOT REACHED TODAY |
+|---|---|---|---|---|---|---|---|
+| tracks.ts | 10 | 10 | 0 | 0 | 0 | 0 | 0 |
+| loops.ts | 11 | 11 | 0 | 0 | 0 | 0 | 0 |
+| low.ts | 12 | 9 | 3 | 0 | 3 | 0 | 0 |
+| session.ts | 19 | 17 | 2 | 0 | 2 | 0 | 0 |
+| lines.ts | 24 | 21 | 3 | 0 | 3 | 0 | 0 |
+| match.ts | 28 | 23 | 5 | 0 | 2 | 3 | 0 |
+| budget.ts | 33 | 31 | 2 | 0 | 1 | 1 | 0 |
+| count.ts | 50 | 44 | 6 | 4 | 1 | 1 | 0 |
+| pairing.ts | 51 | 37 | 14 | 1 | 1 | 0 | 12 |
+| signals.ts | 194 | 119 | 75 | 45 | 29 | 1 | 0 |
+| engine.ts | 214 | 191 | 23 | 0 | 19 | 4 | 0 |
+| all | 646 | 513 | 133 | 50 | 61 | 10 | 12 |
+
+The tool finds no change of its kinds in cuts.ts, elite.ts, ends.ts, index.ts and triggers.ts. The first eight
+rows were first ridden on a tree of the main before (caf5e0f3), where those eight source files are the same files
+(by hash) but tests/sound/ends.test.ts is not: their DEAD were counted on those tests and not again on main's;
+their 21 LIVING were asked again on main's quick list at 7:35 to 7:38 AM MT and all 21 lived.
+
+NOT ASKED of any change: tests/sound/arms.test.ts, tests/sound/deaf.test.ts, tests/app/sound-lines.test.ts (100 s
+a run); and of pairing, signals and engine, tests/sound/acts, hunt and owed. A change this record calls living may
+be dead on one of those: the new tests would then hold a rule twice, which costs 1.4 s.
+
+### What no test asked had held, and holds now
+
+- signals.ts, 29 changes: that the last body of a kind gone is said at all (`lastGone.body`, on which
+  src/sound/ends.json hangs the end of a body's loop: the line could be taken away and no test of the quick list
+  or of the count failed); that nothing is remembered of the bodies that are gone; a fall as the second half of a
+  snap of the same tick, and of no other beat; the chain of hands; a weapon picked from a hand; an evolution and a
+  fusion by the words the sound list names; a lord's fight by the warning's word or the ring's; the level goes on;
+  a boss that closes; the ring's fall; a weapon's last moment.
+- engine.ts, 19 changes: a loop gets its voice when its buffer comes; no voice is at the elite's rate without the
+  word (a plain firing, a moment with no low list, a loop); a browser that knows half of a ramp ends the loop at
+  once; a budget of the window of one play alone holds the window; a voice the budget took, or one that played
+  out, is no voice a cut can stop; with the effects full the voice taken is the oldest of the LOWEST group; a
+  firing with no buffer takes no voice; a voice that is no effect asks no room of the effects.
+- pairing.ts, 1: the second half of a happening that asks for ONE cue alone asks for it no second time (row O1009).
+- match.ts 2, lines.ts 3, session.ts 2, low.ts 3, count.ts 1, budget.ts 1: named at each describe of the file.
+
+EQUAL, 10 (STATED: read from the source, not run; each with its reason in the file): match.ts three (shortcuts
+that walk an empty list or sort a list of one); count.ts one; budget.ts one (a cache); engine.ts four; signals.ts
+one, EQUAL IN PLAY (PICK 2). NOT REACHED TODAY, 12, all in pairing.ts: the lines held ahead of the data's view
+(src/sound/pairing-ahead.json holds none today) and the two throws for two tracks at one place; the lists are
+built once at load and take no table of a test's own.
+
+### What went wrong on the way, and what was done
+
+- 6:21 AM MT: the first whole ride of the four slow files on /tmp/wt2 lost one worker to SIGTERM in
+  tests/sound/owed.test.ts. Cause UNKNOWN (not memory, by my reading at the time). Stopped, count.ts put back
+  by hash, the ride run again: 158 passed of 158. The tool was then made to call a run that ends nonzero with
+  no failed test AGAIN and not DEAD (run2.mjs). MEASURED over every list of the sweep at 7:50 AM MT: every DEAD
+  row names a count of failed tests, and AGAIN stands in none.
+- 6:21 AM MT: my first quick list held tests/app/sound-lines.test.ts (100 s a run); stopped, pairing.ts put back
+  by hash, begun again with 19 files.
+- 7:41 AM MT: tsc found one line of my file wrong (TS2554, a call of `onended` with no argument); cured, and the
+  asking of every living change against the final file was begun again from its first change, so no figure is
+  of a text that is not the committed one.
+- A test of `cuesWaiting` was written and taken out again: its one change is dead on tests/sound/count.test.ts.
+- Read beside the sweep (STATED: src/sim/cards/hand.ts l.25 to l.31): the sound never forgets a weapon carried,
+  so a weapon taken a second time would not be said carried again; the rules close the parents of every carried
+  fusion, so no hand offers one again. No row.
+
+### PICKS
+
+1. The tool is not in the repo (the lead's cm209 names no tool; tools/ is not this seat's): the counts are of
+   Dec 11 and what holds after is the file's 28 tests. To undo: a tool of the repo, by its owner.
+2. signals.ts l.45, `earned: false` at the run's start turned `true`: it tells only a hand that opens before
+   any level was earned, which the rules do not do (STATED: src/sim/cards/index.ts, the queue a level earned
+   fills). What such a hand would be, a link of a chain or none, game-plan/SOUND.md l.1520 (R002) does not say:
+   no test decides it. To undo: one test at the hand's chain in the file.
+3. A made time, a made ramp and a made window (12 s, 0.5 s, 0.25 s) and made caps of one and two voices stand in
+   the file as the test's own figures, as tests/sound/ramp.test.ts has them; none is the plan's.
+
 ## THE SEAT PAIRED WITH THE SCREENS (Dec 10, 12:07 PM MT, to Dec 11, 2:10 AM MT): O2755, O2761, O2768, O2754, the choice kept open, the pane's stop, O2996; the picks, the loans, what was read for O2980 (written 3:04 AM MT, Dec 11, the clock read)
 
 What this record is. Since SOUND 51 the seat had no row of the sound that waited on nothing; the keeper paired it

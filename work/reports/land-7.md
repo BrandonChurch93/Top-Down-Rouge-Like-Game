@@ -3,6 +3,35 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 39: THE SEAT'S NOTES OF 6:12 TO 7:47 AM MT: A COPY TREE REMOVED, THE PIN NAMED TO THE LANDING BUILDER, THE CURES OF O3090 AND O3107 OVER MY FAILING TESTS, THE SOUND'S SWEEP HANDED IN (Dec 11, 2026; written 7:49 AM MT, the clock read)
+
+No file of Land 7 moved in these hours. The piece built was the sound's sweep: its record is SOUND 52 of
+work/reports/core_math_builder.md (head a58b0f69630d69e9d4e921b1e09a26415c7aded2, handed in at 7:47 AM MT).
+
+- THE DISK (the prober's ask of 6:22 AM MT, the lead's ruling pr86): /tmp/wt5, an older plain copy tree that held
+  nothing unpushed, removed by my hand at 6:22 to 6:25 AM MT with no git in it; free disk 1,757 MB before, 2,265
+  after (MEASURED: df -m). My own lists (27 MB) removed too: 2,293. /tmp/wt3 and /tmp/wt6 stand; /tmp/wt2 and
+  /tmp/wt7 are the two trees of the sweep. Free disk at this writing: 2258 MB.
+- /tmp/wt2 laid equal to main 567ee9a4 at 6:18 to 6:20 AM MT (1,494 files linked from /tmp/wt7, 3 laid from git,
+  1 removed): MEASURED, 21,932 of 21,932 files equal by hash; its src/sound files are its own copies.
+- THE HUNTSMAN'S PIN, 6fbf0cfccc3e9a35dac29fb11b8616cd32983b8d: floor reader 2 (6:34 AM MT) found it not laid in
+  the lead's dry sixth (1b4d2f08, on the fifth's 82a27c9b), tests/lands/la7/huntsman-snap.test.ts l.422 red there
+  (1 of 17, his measure), and my b1cee67d in a clash with the fifth in five files; "the lead has it". By the
+  lead's word passed on at 6:52 AM MT (fr2ax) I named the pin to the landing builder myself at 6:52 AM MT.
+- O3090: the boss builder joined my red 7a5ce6ed under his cure, agent/boss_builder-o3090
+  042c292b28bc029abad8c5d1b173e544602ffb4b: on main 2 failed 1 passed, on the head 3 passed (STATED: his mail of
+  6:20 AM MT).
+- O3107: the tools builder cured it over my red d8b4d870, agent/tools-o3107
+  90dfa651740541390ce9196903eef8b2e1938cd4 (`ws: false`): my file 3 of 3 after, 2 failed of 3 before (STATED: his
+  mail of 6:52 AM MT).
+- O3013, tests/lands/la7/countess-echo.test.ts: floor reader 10 (7:13 AM MT) measured the file alone on main
+  567ee9a4, exit 0, 25 passed of 25, 28 s; not with the disk turned and not floor reader 5's turn (STATED: his).
+- The prober's lines taken: pr87 (6:51 AM MT, main's side of every kept path proved before a merge under the
+  flag), pr89 (7:29 AM MT, git status takes --no-renames under the flag), pr90 (7:43 AM MT, no commit and no
+  merge is made at GitHub itself). I have made none there: every commit of mine is made on the seat with
+  commit-tree, Brandon's name and the noreply address in both places (MEASURED for a58b0f69 and 0aea696d: git log
+  -1 --format of author and committer).
+
 ## LAND-7 38: ROW O3107, THE FAILING TEST: THE LOADER OF THE RULES OPEN TWICE AT ONCE; MAIN 567ee9a4 LAID IN A COPY TREE; THE YES TO THE FLOOR READER ON countess-echo (Dec 11, 2026; written 6:11 AM MT, the clock read)
 
 The orders. The lead's cm208 (5:45 AM MT): the red of O3090 is in use (the boss builder measured it 3 passed with
