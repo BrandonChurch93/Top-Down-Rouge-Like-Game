@@ -2,6 +2,78 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE CENSER (censer.ts), 63 CUTS, AND THE CATHEDRAL OF DAWN (cathedral_of_dawn.ts), 76 CUTS: WHAT HOLDS EACH (Dec 11, 4:34 PM, clock read)
+
+### THE CENSER (censer.ts): 63 CUTS, WHAT HOLDS EACH
+
+- THE HEAD: `agent/weapons_helper-censer-clauses` at 90347703a0ff4c2b5a720755bdd9c0e218f04d30, TWO commits over 447cdd9b23da2a149b736182bc675bf6e22b522b (the Cathedral head): dc418a91 (the file) and 90347703 (one count in the file's head set right, a comment's words alone). One new file, tests/sim/weapons/censer_clauses.test.ts (216 lines, 13 cases). No file of src/ moved; MANIFEST not moved.
+- MEASURED on that tree (4:33 PM): `npx vitest run tests/sim/weapons/censer_clauses.test.ts` -> 1 file, 13 of 13 passed; `npx tsc --noEmit -p .` -> exit 0, 0 lines. The whole npm test and the whole build: NOT RUN.
+- THE RIDES, MEASURED, each cut against one list, the greens of a ride passed on to the next (cuts in /tmp/fs/cutsn.py on the seat, numbered from 0):
+  - n1, 62 cuts against censer.test.ts (47 tests): 26 RED, 36 GREEN.
+  - n2, the 36 against the 16 other quick files that run the weapon's tick (the marker run of 3:06 PM): boss_step_edge, contract3, five_crit, guard, mutation, part_bar, part_smite, plays, reads, recipes, revision, rune_stones_way, shape_hits, shape_show, shape_what, since_turn_keep (742 tests): 21 RED, 15 GREEN.
+  - n3, the 15 against props_beyond_reach, whole_run and the long file props_edges (198 tests): 2 RED, 13 GREEN.
+  - n4, the 13 against the two files outside the folder that take the weapon in, tests/world/effects/censer-setting.test.ts and tests/scenes/level/censer-cap.test.ts (17 tests): 0 RED.
+  - n6, the one cut added after (62) against all 22 files at once (1,004 tests): GREEN.
+  - n5, the 14 against censer_clauses.test.ts: 10 RED, 4 GREEN.
+- THE SUM: of 63 cuts, 49 are red by the files that stood, 10 more by the new file, 4 are not held (three the same code or the same end on the data as it stands, STATED with reasons below; one that no rule settles, 22).
+- NOT MEASURED: tests/sim/weapons/censer.real.test.ts (a long file), and every file outside tests/sim/weapons but the two of n4 (the scenes' files that name the Censer lay made states; STATED from their imports, not run).
+- WHAT THE CASES FOUND (no fault of the weapon; every clause was right in censer.ts):
+  - the knight's place again: the smoke's circle listed at 0, 0 (cut 19), the beat `burn` sent from 0, 0 (cut 43) and the props tested round 0, 0 (cut 35) left every standing file green, a bed's knight standing on the nought of both axes.
+  - the ledger of BALANCE-build.md l.200 was held only loosely: its edge of one second moved by a tick either way (cuts 2 and 62), one kill of a tick paid for many (cuts 3 and 56), a kill lost when a later body lived (cut 51) and the ledger written with what was asked in place of what was restored (cuts 14 and 15) all stayed green. The new cases use a rider that restores a share of what is asked (the contract's word, modules.ts l.338: "gives what was healed") and a made build whose attack speed sets the smoke's tick at one second, and one tick under it.
+- A FAULT OF MY OWN, FOR THE RECORD: the ride n2 was first started at 3:51 PM with its cut numbers as one comma list; the probe died on its first line and I waited on it until 4:12 PM without reading its log. Twenty minutes of the seat lost; nothing was written wrong by it. From now the log is read once at the start of a ride. And the message of commit dc418a91 says "the 17 other quick files": 16 is the count (the file's head is set right in 90347703; a pushed message stays).
+
+| cut | line | the change | what holds it |
+|---|---|---|---|
+| 2 | l.26 | `p[0] > f.now - window -> p[0] >= f.now - window` | RED by censer_clauses.test.ts (the plan's words, BALANCE-build.md l.200: "pop entries at or before t minus 1.00 s") |
+| 3 | l.27 | `k < kills -> k < 1` | RED by censer_clauses.test.ts (a rider that restores a half of what is asked: the second kill of the tick is asked for too) |
+| 5 | l.30 | `row(f, 'heal_per_kill'),  -> ` | SAME on the data as it stands: the row's heal (w_censer_heal_per_kill_evolved) is over kill_heal_cap_per_s, so the requested amount is never the least of the three. The clause speaks only if a row is ever written under the cap. |
+| 14 | l.33 | `healed > 0 -> true` | RED by censer_clauses.test.ts ("append only HP actually restored": a heal that restored nothing leaves no entry) |
+| 15 | l.33 | `[f.now, healed] -> [f.now, ask]` | RED by censer_clauses.test.ts (the ledger holds what was restored, not what was asked) |
+| 19 | l.43 | `x: at.x, y: at.y -> x: 0, y: 0` | RED by censer_clauses.test.ts (the knight away from the bed's middle) |
+| 22 | l.43 | `until: f.now } -> until: f.now + 1 }` | NOT HELD, no rule found for it, as the Cathedral's cut 5: the smoke has no known last tick; the weapon says `until` this tick on every tick it stands. |
+| 35 | l.50 | `inCircle(b, at.x, at.y, radius) -> inCircle(b, 0, 0, radius)` | RED by censer_clauses.test.ts (a prop inside the smoke where he stands, a prop at the middle he left) |
+| 38 | l.51 | `.sort((a, b) => a.id - b.id) -> ` | SAME: frame.ts `foes` gives the bodies in id order already; the sort changes nothing. |
+| 43 | l.55 | `'burn', at -> 'burn', { x: 0, y: 0 }` | RED by censer_clauses.test.ts (the beat's place is the knight's) |
+| 51 | l.64 | `kills += -> kills =` | RED by censer_clauses.test.ts (a kill before a body that lives, in id order) |
+| 52 | l.67 | `if (kills > 0) { -> if (true) {` | SAME at the tick's end (STATED, read of mutation.ts l.524 to l.534): with no kill of the smoke, `payHalo` pays Halo for the kills other weapons noted so far in the tick, which the Holy line's own turn pays at the tick's end anyway, under the same ledger; the Thurible's `healFor` of no kills does nothing. What moves is only when in the tick the Halo's heal is sent. |
+| 56 | l.69 | `healFor(f, kills); -> healFor(f, 1);` | RED by censer_clauses.test.ts (two kills on one tick) |
+| 62 | l.26 | `p[0] > f.now - window -> p[0] > f.now - window + 1` | RED by censer_clauses.test.ts (a heal one tick short of a second old still stands). A cut added after the rides for the inner edge: GREEN against all 22 standing files at once (ride n6, 1,004 tests). |
+
+### THE CATHEDRAL OF DAWN (cathedral_of_dawn.ts): 76 CUTS, WHAT HOLDS EACH
+
+- THE HEAD: `agent/weapons_helper-cathedral-clauses` at 447cdd9b23da2a149b736182bc675bf6e22b522b, ONE commit over 80540fd950204bba35d7f6ed2a7d718116c3e880 (the Blight Curse head). One new file, tests/sim/weapons/cathedral_of_dawn_clauses.test.ts (190 lines, 6 cases). No file of src/ moved; MANIFEST not moved.
+- MEASURED on that tree: `npx vitest run tests/sim/weapons/cathedral_of_dawn_clauses.test.ts` -> 1 file, 6 of 6 passed; `npx tsc --noEmit -p .` -> no output.
+- WHICH FILES RUN THE FUSION, MEASURED by a better road than the throw: a marker laid in the `tick` of seven weapons at once (this one, censer, iron_snares, plague_mire, saints_ray, stormward_snares, the_wild_hunt) wrote, for each test file, which of the seven it ran; the 125 files of tests/sim/weapons that run under 20 s were run ONCE with it (125 files, 5,974 tests passed, 437 s; the seven files put back, cmp the same). The Cathedral is run by 13 of them: cathedral_of_dawn, contract3, facing_turned, hits_before, plays, props_beyond_reach, reads, recipes, rune_stones_way, shape_hits, shape_show, shape_what, since_turn_keep. The lists of the other six stand in /tmp/fs/run.<weapon> on my seat and are used for the files that follow.
+- THE RIDES, MEASURED, each cut against one list, the greens of a ride passed on to the next:
+  - c1, 76 cuts against cathedral_of_dawn.test.ts (15 tests): 28 RED, 48 GREEN.
+  - c2, the 48 against the ten quick files contract3, hits_before, plays, reads, recipes, rune_stones_way, shape_hits, shape_show, shape_what, since_turn_keep (593 tests): 20 RED, 28 GREEN.
+  - c3, the 28 against facing_turned, props_beyond_reach and the long file props_edges (316 tests): 11 RED, 17 GREEN.
+  - c4, the 17 against the two files outside the folder that run or take in the fusion, tests/scenes/level/cathedral-ground.test.ts and tests/world/effects/censer-setting.test.ts (15 tests): 0 RED.
+  - c5, the 17 against cathedral_of_dawn_clauses.test.ts: 8 RED, 9 GREEN.
+- THE 9 NOT HELD: seven read as the same code on the data as it stands (STATED, reasons in the table); two that no rule settles (5, 69).
+- NOT MEASURED: tests/sim/weapons/cathedral_of_dawn.real.test.ts (a long file), and every file outside tests/sim/weapons but the two of c4.
+- WHAT THE CASES FOUND (no fault of the fusion): a bed's knight stands on the nought of both axes, so a clause that forgot his place did not show: the smoke's circle listed at 0, 0 (cut 2) and the beams rooted at 0, 0 (cut 38) left every file green. The cases lay him away from the middle first.
+
+| cut | line | the change | what holds it |
+|---|---|---|---|
+| 2 | l.25 | `x: at.x, y: at.y -> x: 0, y: 0` | RED by cathedral_of_dawn_clauses.test.ts |
+| 5 | l.25 | `until: f.now } -> until: f.now + 1 }` | NOT HELD, no rule found for it: the smoke has no known last tick; the weapon says `until` this tick on every tick it stands (the contract's word: "the last tick it is live"). A case would pin the builder's way of saying a thing with no end. |
+| 17 | l.30 | `.sort((a, b) => a.id - b.id) -> ` | SAME: frame.ts `foes` gives the bodies in id order already (its own word, l.401); the sort changes nothing. |
+| 20 | l.32 | `from: at -> from: null` | RED by cathedral_of_dawn_clauses.test.ts |
+| 25 | l.48 | `Math.min(sized(f, authored), Math.max(authored, num('w_ray_length_cap_ -> sized(f, authored)` | RED by cathedral_of_dawn_clauses.test.ts |
+| 27 | l.48 | `Math.max(authored, num('w_ray_length_cap_L')) -> num('w_ray_length_cap_L')` | SAME on the data as it stands: the row's beam length (f_cathedral_beam_length_L) is under w_ray_length_cap_L, so the greater of the two is the cap. The clause speaks only if a row is ever written longer than the cap. |
+| 28 | l.49 | `sized(f, row(f, 'beam_width_L')) / 2 -> row(f, 'beam_width_L') / 2` | RED by cathedral_of_dawn_clauses.test.ts |
+| 34 | l.57 | `facing + LEFT * b * step -> facing - LEFT * b * step` | SAME on the data as it stands: the row's beams times its step are one whole turn, so the star turned to the left is the star turned to the right. |
+| 38 | l.57 | `inBeam(body, at, -> inBeam(body, { x: 0, y: 0 },` | RED by cathedral_of_dawn_clauses.test.ts |
+| 39 | l.61 | `facing + LEFT * b * step -> facing - LEFT * b * step` | SAME for the same reason as 34: the set of boxes listed is the same; only which box carries which number differs, and no reader reads a beam's number. |
+| 46 | l.74 | `Math.max(due - f.ctx.ticks(num('w_ray_windup_s')), ownNumber(own, 'sta -> due - f.ctx.ticks(num('w_ray_windup_s'))` | RED by cathedral_of_dawn_clauses.test.ts |
+| 48 | l.74 | `'startAt', f.now) + 1 -> 'startAt', f.now)` | RED by cathedral_of_dawn_clauses.test.ts |
+| 51 | l.75 | `f.now >= from && f.now < due -> f.now >= from` | SAME: on a tick that is not a flash's the tick is always under the tick the next flash is due (frame.ts, cycle). |
+| 52 | l.75 | ``tell${b}@${due}` -> `tell${b}`` | SAME: a tell is never said on the tick of a flash, so two flashes' tells are never said on following ticks, and frame.ts writeShapes gives a name a new id when it was not said the tick before. |
+| 61 | l.80 | ``beam${b}@${f.now}` -> `beam${b}`` | SAME while a flash's cooldown is over one tick (cooldown_min_s holds it): a flash's beam is said on its one tick alone. |
+| 66 | l.85 | `from: at -> from: null` | RED by cathedral_of_dawn_clauses.test.ts |
+| 69 | l.89 | `smoke(f); -> star(f); smoke(f); return;` | NOT HELD, no rule settles it: on a tick both fall on, the smoke's tick is sent before the star's flash. Under the cut the flash is sent first; the same hits, in another order. |
+
 ## THE BLIGHT CURSE (blight_curse.ts), CLAUSE BY CLAUSE: 123 CUTS, WHAT HOLDS EACH; AND THE RUNE STONES' LONG-FILE RIDE ENDED (Dec 11, 3:04 PM, clock read)
 
 The lead's wh41 (1:12 PM, "NEXT: blight_curse.ts") and the weapons builder's standing word of 11:50 AM (the name went to him at 12:54 PM).
