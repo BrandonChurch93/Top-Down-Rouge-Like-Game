@@ -3,7 +3,8 @@
 painting (`npm run compare`) agree in colour and mood"): the first land's stills in the three forms (the game as
 it is, the light, the named fallback), at the states named, each held against the approved land painting LA1 by
 the kit's own command, which judges nothing and writes the measures of each and their difference. NOT the unit's
-four fixed stills (config/showcase.json, units.land-1.views): those are the built page's, where the light is not yet.
+files of tools/views.mjs (the built page, where the light is not yet): the dev page's stills, at the unit's four
+fixed views when the states handed are those (config/showcase.json, units.land-1.views).
   python3 tests/world/light/dev/compare-leaf.py <the records of tools/compare.mjs> <state>=<stills> ... [--see <file>]
 The stills: node tests/world/light/dev/light-still.mjs --windows <one window> ... --cost 0 --out <dir>; the records:
 node tools/compare.mjs --frame <dir>/light-<window>-<form>.png --picture <LA1> --out <records>/<state>-<form>.png
@@ -13,8 +14,9 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sheet import Page, OUT, NAMES, fit  # noqa: E402
 
-TALL = 700
-NAME = "Dusk Knight - Working - the first land's stills beside its land painting, as it is, lit and in the fallback, at four states"
+TALL = 640
+NAME = "Dusk Knight - Working - the first land's four fixed views beside its land painting, as it is, lit and in the fallback"
+VIEWS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'config', 'showcase.json')))['units']['land-1']['views']
 FORMS = [('today', 'THE GAME AS IT IS (no light)'), ('light', 'THE LIGHT, THE GRADE AND THE CODED SHADOWS'), ('fallback', 'THE NAMED FALLBACK (no light map; the grade and the coded shadows)')]
 
 
@@ -48,19 +50,20 @@ def main():
     record = {'made': 'python3 tests/world/light/dev/compare-leaf.py ' + ' '.join(sys.argv[1:]), 'by': 'node tools/compare.mjs (npm run compare): it judges nothing',
               'stills': {s: facts[s]['made'] for s in facts}, 'painting': painting,
               'frames': {s: {f: {'sha256': rec[s][f]['frame']['sha256'], 'measures': rec[s][f]['frame']['measures'], 'drift': rec[s][f]['drift']} for f in rec[s]} for s in rec},
-              'notTheFixedStills': "These are stills of this seat's dev page (tests/world/light/dev), NOT the four fixed stills of the unit land-1 (config/showcase.json, units.land-1.views; tools/views.mjs on the built page): the light is not in the game yet, and the views' replays (judged/...) are not on main.",
+              'whatTheyAre': "Stills of this seat's dev page (tests/world/light/dev, source-served), the light put in by the page's stand-in of R2. Where a state is named still1 to still4 it is the unit land-1's fixed view of config/showcase.json (units.land-1.views): its replay of judged/, its window, its second times sim_step_hz as the step. They are NOT the files tools/views.mjs makes on the built page: the light is not in the game yet.",
               'label': "MEASURED by the kit's own command on these stills, software drawing. A frame is a view of the game in play, the painting a view of the land with its ruins and water: what each holds differs, so the measures are a reading, not a judgement.",
               'pages': []}
     page = Page("Dusk Knight, working: the first land's stills beside its land painting, by the kit's own command (the light and the grade, P6)")
     page.text('kit/03-METHOD.md l.153, the verification of the light: "the fixed stills of each land beside its land painting (`npm run compare`) agree in colour and mood". '
               "Each still below was held against the approved land painting LA1 by `node tools/compare.mjs --frame <still> --picture <LA1>`; the command judges nothing and writes the measures of each "
               f"and the frame's less the painting's. Drawn by {facts[states[0][0]]['drawing']}; R2 by {facts[states[0][0]]['windows'][win[states[0][0]]]['r2']}; the land's look as it stands (a working pick, not approved). "
-              "NOT THE UNIT'S FOUR FIXED STILLS: those are made by tools/views.mjs on the built page from the replays config/showcase.json names (units.land-1.views), the light is not in the game yet and those replays are not on main; "
-              "these are this seat's dev page at states that show what the unit's stills show, where a stored ride of main holds one.", 17)
+              "WHAT THESE STILLS ARE: the unit land-1's four fixed views of config/showcase.json (units.land-1.views: the replay of judged/, the window and the second of each; the step is the second times the rules' steps a second), "
+              "drawn by this seat's dev page with the light put in by the page's stand-in. NOT the files tools/views.mjs makes on the built page: the light is not in the game yet.", 17)
     page.y += 8
     for s, _ in states:
         w = facts[s]['windows'][win[s]]
-        page.text(f"{s.upper().replace('-', ' ')}: {NAMES[win[s]]} {w['width']}x{w['height']}; {asked(s)}", 16, True)
+        shows = VIEWS.get(s, {}).get('shows')
+        page.text(f"{s.upper().replace('-', ' ')}{' (' + shows + ')' if shows else ''}: {NAMES[win[s]]} {w['width']}x{w['height']}; {asked(s)}", 16, True)
         pic = lambda f: Image.open(os.path.join(dirs[s], w['stills'][f]['file'])).convert('RGB')
         small = (lambda im: fit(im)) if w['width'] >= w['height'] else (lambda im: im.resize((round(im.width * TALL / im.height), TALL), Image.LANCZOS))
         page.row([(label, small(pic(f)), [drifted(rec[s][f]['drift'])]) for f, label in FORMS])
