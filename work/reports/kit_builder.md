@@ -5,6 +5,42 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 166 HANDED IN: 080ea1c3, MEASURED ALONE; THE NOTE'S PLATE PAINTED AGAIN AT ITS WIDEST JUDGED DRAW WITH A SHORT RUN, ITS TAKE ON A FLAT GROUND AND CUT FREE BY CODE (O1401, the last of its three long plates); THE PEAK FALLS TO 296.5 MB OF 300; A WORKING LOOK, NOT APPROVED (written 3:25 PM MT by the clock, Dec 11, 2026); five commits over KIT 165's report (dfd70620), no main merged; THE MAIN IT HOLDS IS 57b00891 (today's main by the lead's kt78: c8fa7029)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE HANDED SHA: `080ea1c3320511834e093d33cd212165d6767c5e` on `agent/world-kit-lands`. This block is in a child over it (a report alone; no code). It holds KIT 165 (41f7d2c2) and KIT 164 (67db5d93). The whole of the making, the words of the call and the take with its sha256: `assets-src/ui-kit/RECIPE.md`, section KIT 166 and "KIT 166, after the call".
+
+WHOSE WORD: kt77 ("NEXT: go on with your list"), kt75 (O1401 first, rule 24); named to the lead at 2:29 PM MT; kt78 (2:36 PM): "KIT 166, plate.note by another method: no NO from me."
+
+ITS COMMITS, in order: `211e30e00` red first (the test names plate.note, its take on a ground and whole; 7 failed of 13, saved to `assets-src/ui-kit/red/KIT 166 the note's plate named as painted again on a flat ground and whole of face, 7 failed of 13 on dfd70620, before the cure.txt`); `5f5414356` the words of the call, before the call; `674daac16` the cure; `49b8f8a98` the pack alone (public/assets/ui); `080ea1c33` the sheet, its script, RECIPE after the call.
+
+WHAT IT HOLDS:
+- `plate.note`: 1066 x 150 as the record cut it, drawn 2.63 times its cut at Text size 150 on the upright phone (`import_save/focus_cancel_upright_phone_t150`, `refund_confirm/refund_with_saved_run_upright_phone_t150`); now 191 x 395, caps [74, 53], clear_from [16, 16], run 64; 55,777 B, sha256 `9c88dee87f306544a4158e22f0abefa3ca22a63ce19b29e5d4bcc6135c8f2ba0`.
+- THE TAKE: `assets-src/ui-kit/original/takes/plate_note_t5.png`, `gpt_image_2_6_flare`, ONE call, 932 x 1688, whole (no alpha), 1,129,040 B, sha256 `8c4e125aa0f9a69548bcb5b35133817fd5d307f6a61ae7f2ec7e66c7cfed737f`. Its row of ASSETS.md is the lead's pen.
+- THE METHOD (a pick of mine, rule 24, easy to undo: an empty `REDRAW_HOW` and the row of `REDRAW` out): the take stands on a flat ground of [0, 0, 255] and `redrawn/make.py` (head (9)) cuts it free by code: the ground's px joined to the border are cleared and none inside the plate, so no hole can be torn; the edge's alpha is the plate's share between the ground and the colour just inside, its colour unmixed. No net; no alpha of a tool's in the tree. Its colours by one line a channel found twice (`tone_by: 'channel'`).
+- The twelve older rows of the plan are made byte for byte as they were (`make.py --check`: 13 pictures, whole).
+
+MEASURED ALONE on exactly 080ea1c3 (nothing beside it on my seat; 2:53:35 to 3:24:46 PM MT; `/tmp/k166/run1/`):
+- tsc: exit 0.
+- `bash assets-src/ui-kit/join/checks.sh`: 43 of 44; the one: `picture-memory --check :: picture-ledger: FAIL` (known since KIT 164: the doorway's ledger is the keeper's, made anew at the join), its line: peak 296.5 MB of 300 MB.
+- the kit list (tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts): 73 files passed; 501 passed, 17 expected fail, 0 failed, 0 skipped; 1,068 s.
+- the focus list (53 files, as KIT 165's): 51 passed, 1 failed, 1 skipped; 813 passed, 3 failed, 3 skipped. The three are the known reds of tests/ui/paint-title.test.ts (G3's cure 422e36ac on agent/screens-3-p22), word for word now: "computer to ipad: expected [ …(2) ] to deeply equal [ Array(1) ]"; "computer: expected [ …(260) ] to deeply equal [ …(263) ]"; "computer: expected 32092714 to be 32691922" (KIT 165: 32177169 to be 32776377; both sides fall by 84,455 px, which is 1066 x 150 less 191 x 395).
+- `npm run marks`: exit 1, 7 faults: KIT 165's six and `assets-src/ui-kit/original/takes/plate_note_t5.png: an original of public/assets/ui/kit/plate.note.png has no row in the table Pictures of ASSETS.md`. Its last line begins: "marks: FAIL  1244 pictures read of this tree (1202 named by a row of ASSETS.md, 42 with no row)".
+- `npm run build`: exit 0; dist 1,030 files, 161,543,631 B.
+- `git status --short --no-renames` after: clean.
+- The makers, before the run: `ui_kit.trim.mjs --check` "no box moved, whole"; pack 277 files, 30,216,450 B (30,288,155); base table 134 files, 62,509,176 B loaded (62,846,996).
+
+NOT RUN: the whole `npm test`; any ride; the tests outside the two lists; nothing on main c8fa7029 (my line holds 57b00891).
+
+THE SHEET (made by `assets-src/ui-kit/proof_note_plate.py`, which proves the stills differ before it writes; viewed by me): `assets-src/ui-kit/proof/Dusk Knight - Working look - the plate of a note on the Import Save screen, before and after in the four windows, 100 and 400 percent, not approved - 4876x3811.webp` (1,143,314 B). MEASURED by the script: 8 pairs of stills shown, each differing in the plate's place and in 0 px outside it; 24 more pairs counted (`import_save/preview_valid`, `refund_confirm/refund_with_saved_run`, `chest/chest_overflow`), 0 px outside the plate's places.
+
+MOVES: src/data/MANIFEST.json no; no ride's hash read. FILES OUTSIDE MY FOLDERS: `src/ui/part-edges.json` (by tests/ui/fit/part-edges.py, no hand in it). LANDS TOGETHER WITH: KIT 164's partner (422e36ac) as before; nothing new.
+
+O1401 AFTER THIS: its three long plates are painted again. The peak stands 0.5 MB under the lead's line of 297.
+
+STILL OPEN: the app builder has not answered on the form of `in_word_box` (kt77: one line to the lead when I next write: said in the hand-in).
+
 ## KIT 165 HANDED IN: 41f7d2c2, MEASURED ALONE; TWO LONG PLATES PAINTED AGAIN AT THEIR WIDEST JUDGED DRAW WITH A SHORT RUN (O1401), THE NOTE'S PLATE TRIED AND LEFT; THE PEAK 296.9 MB OF 300, 0.1 UNDER THE LEAD'S LINE; WORKING LOOKS, NOT APPROVED (written 2:27 PM MT by the clock, Dec 11, 2026); six commits over the record of KIT 164 (813a030d), no main merged; THE MAIN IT HOLDS IS 57b00891 (merge base with today's main 567ee9a4: 8d5ac29f)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
