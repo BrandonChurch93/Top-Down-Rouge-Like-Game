@@ -22,7 +22,7 @@ WORKING PICTURES, not called finished (the lead's guard of Dec 9, 1:51 PM MT: no
 - MOVED, bytes unchanged, into `original/not-kept/`: `e1_strike.png`. `e1_idlehit.png` stays for the idle alone: `own.json` names its three hit figures `unused`.
 - `crest.json`: the ovals of the seven new keys set anew by eye, each drawn over its key and looked at; its note is dated. Then `make.py` and `python3 assets-src/body-common/bake.py --again body-la1-boar-raider-elite`.
 - Takes of this part, all of them: 10 made, 7 files in use (`e1_move.png`, `e1_idlehit.png`, `e1_arrival.png`, `e1_windup.png`, `e2_death.png`, `e3_strike.png`, `e3_hit.png`). By clip: the walk 2, the strike 2, the hit 2. No clip is at 12 takes; every clip has a kept picture.
-- WHAT A FRESH EYE WOULD FAULT on the new keys (no number; kinds of `kit/FAULTS.md`): in `strike-4` the buckler is hidden behind the body after three keys at the hip (flicker or pop); `hit-2` reads larger and wider than `hit-1` and `hit-3` (flicker or pop); the walk's same leading leg stands (motion that stutters). NOT LOOKED AT: the keys under the ice, under the hit's flash, in the tougher form.
+- WHAT A FRESH EYE WOULD FAULT on the new keys (no number; kinds of `kit/FAULTS.md`): in `strike-4` the buckler is hidden behind the body after three keys at the hip (flicker or pop); `hit-2` reads larger and wider than `hit-1` and `hit-3` (flicker or pop); the walk's same leading leg stands (motion that stutters); `strike-4` stands one tick of the card (tick 51; `recovery-1` at tick 52), too short to be seen (flicker or pop). NOT LOOKED AT: the keys under the ice, under the hit's flash, in the tougher form.
 
 ## `crest.py` mends the crumbs the oval cuts loose (Dec 3, 2026, 6:14 AM MT; by code, no picture generated)
 
