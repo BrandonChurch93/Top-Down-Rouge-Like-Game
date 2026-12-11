@@ -10,7 +10,11 @@
 // layout." l.303 names `RESET TO DEFAULTS` a button of the view; no line gives it the first focus.
 // A PICK, MARKED: the plan names no control the view's focus starts on. This file holds the least: the control
 // in focus as the view opens is drawn above `RESET TO DEFAULTS`, and a Confirm given as the view opens sets no
-// key back. Which control it is (the first slot, a tab) is not held. UNDO: none is needed for the least.
+// key back. UNDO: none is needed for the least.
+// THE FORM OF THE SCREENS APP BUILDER (his word of Dec 10, 2026, 8:19 PM MT: "on Remap keys the focus opens on
+// the first slot of the first row, never on RESET TO DEFAULTS; say it by the control's kind (a slot) and not
+// by an id typed") is held beside the least, in a test of its own: the control in focus as the view opens is
+// a slot, and no slot that takes a press is drawn above it, or left of it at its height. UNDO: that one test.
 //
 // WHY, by reading (the tree of 0bd3696b). A new screen takes its first control that takes a press and is not
 // of the header (src/app/inputs/intents.ts, `Focus.peek`); the carried files of the view name `RESET TO
@@ -141,6 +145,18 @@ describe('Remap keys does not open with the focus on RESET TO DEFAULTS (l.314)',
       expect(focused, `${at}: the control in focus (${String(on)}) takes a press`).toBeDefined();
       expect(on, `${at}: the control in focus as the view opens`).not.toBe(CONTROL.reset);
       expect(focused!.y, `${at}: the control in focus (${String(on)}) is drawn above RESET TO DEFAULTS`).toBeLessThan(reset!.y);
+    }, TEST_MS);
+
+    it(`${at}: as the view opens, the control in focus is the first slot of the first row`, () => {
+      const p = page(window, device);
+      p.open(at);
+      const on = p.picture();
+      const slots = p.controls().filter((c) => c.enabled && !c.aside && isSlot(c.id));
+      expect(slots.length, `${at}: the slots of the list that take a press`).toBeGreaterThan(0);
+      const focused = slots.find((c) => c.id === on);
+      expect(focused, `${at}: the control in focus as the view opens (${String(on)}) is a slot`).toBeDefined();
+      const before = slots.filter((c) => c.drawn.y < focused!.drawn.y || (c.drawn.y === focused!.drawn.y && c.drawn.x < focused!.drawn.x)).map((c) => c.id);
+      expect(before, `${at}: the slots drawn above ${String(on)}, or left of it at its height`).toEqual([]);
     }, TEST_MS);
 
     it(`${at}: a key set stays set through a Confirm given as the view opens again`, () => {
