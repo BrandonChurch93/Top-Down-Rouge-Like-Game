@@ -1,5 +1,28 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 3:16 PM MT: MAIN c8fa7029 (the sixth) LAID UNDER MY LOOKS LINE, one merge, measured anew; the flash stretch of level 5 found anew on the ride stored anew: the same moment
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+WHY: the sixth stored anew the two rides my flash stretches stand on, and the floors builder rides nothing until I name him the stretches for the new main (his mail of 2:46 PM, the lead's fb57). The need of a merge the lead's fx29 asks for ("do not merge main under without need").
+
+THE MERGE, on the prober's word in two steps (his mails of 2:49 and 2:55 PM), all under the flag:
+- STEP 1, 2:50 PM: `git fetch --no-tags --no-write-fetch-head --filter=blob:none origin c8fa7029d88c70e47457b27133c6221084672c38`. MEASURED: df 1,835 MB before, 1,578 MB after: UNDER THE LINE for about a minute. Two packs came of it: 945,994 B (568 commits, 2,904 trees) and 268,666,139 B with an empty .promisor: 59 commits, 260 trees, 661 blobs, MY OWN objects of this seat (bcd4149b to eab751ef), which main now holds; git wrote them again into a promisor pack because the fetched main points at them. The prober had forecast 43,294 B by his own seat, which had no commit in the sixth; his slip, said by him to the lead. The merge base is eab751ef: the sixth landed my looks line as it stood at 7:23 AM.
+- TO STAND OVER THE LINE AGAIN, by the lead's fx119 Q1 (my own closed scratch, in no commit, made anew by a script): 136 stills and 9 fields of finished flash runs under out/work/guide-l5-all0 removed: 2,837 MB. `git prune-packed` (the lead's yes of fx54 to fx58; neither gc nor repack): 516 loose doubles off, 2,898 MB.
+- THE COUNT he asked before step 2 (base eab751ef to main c8fa7029): 933 paths, my sparse lines keep 680 (tests 447, pipeline 91, src 63, assets-src 25, judged 18, work 13, tools 10, replays 7, public 3, three single files); paths both sides changed: 0 (my 13 commits changed 50 paths); the 679 ids of main's side all lacking in my store, 182.7 MB by GitHub's trees; 133.2 MB newly laid; nothing kept out by the skip-worktree mark.
+- STEP 2, 2:57 to 2:58 PM: the 679 ids in one fetch (`git -c fetch.negotiationAlgorithm=noop fetch --no-tags --no-write-fetch-head --filter=blob:none origin --stdin`): exit 0, 0 lacking after, 2,739 MB. `git -c merge.renames=false merge --no-ff --no-stat -F <message> c8fa7029...`: exit 0, "Merge made by the 'ort' strategy", no conflict, no file moved by hand; 2,605 MB after. THE MERGE: `fe11f6956db29f1875cc2e6850a9ac09462cbee6`, parents 056695e4 (my head) and c8fa7029; the trailer once; pushed and read back 2:58 PM; the close mailed to the prober 2:58 PM (count 1578, size 131870, in-pack 206268, packs 274, size-pack 11734667, prune-packable 0). The whole cost of main on this seat: about 470 MB.
+- THE CURE'S HEAD 1a66f287 (agent/world-effects-flash-cure) is handed and taken for the seventh: no main is merged into it, and it is not in this tree.
+
+MEASURED ANEW on the merged tree fe11f695, 2:58 to 3:01 PM (`bash /dev/shm/held/measure.sh`; no whole npm test): tsc exit 0; `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts tests/tools/parts`: 85 files, 1,276 passed / 0 failed / 0 skipped, 5 expected failures; build exit 0. src/data/MANIFEST.json moved with main's side (the sixth's), not by me. I store no ride.
+
+THE STRETCH OF LEVEL 5, FOUND ANEW (3:01 to 3:14 PM; /tmp/gs/st/stretch.sh: the tool's own finder, then the guide at on, reduced, off; the computer 1920x1080, my tool unchanged, share 0):
+- replays/la1-5-all-seed-0.json is git blob 785169a05dbcf0024f6437543e9f3e80fb4f1694 on this tree (beb1a713 on 567ee9a4), 41,995 steps as before. The busiest 180 steps by every event begin at STEP 37876 (673 events of 58,257; the ride played to its end): the same step as on 567ee9a4, and the same ticks (36803 to 36982), 80 px a length. THE STRETCH STANDS: steps 37876 to 38055.
+- THE FIGURES on c8fa7029 under my looks line (the game WITHOUT the cure), at 10 / 20 / 30 / 60 CSS px: on 3.835 / 3.039 / 2.386 / 1.859; reduced 3.693 / 2.382 / 1.611 / 0.825; off 3.638 / 2.275 / 1.611 / 0.66. On 567ee9a4 they were: on 3.814 / 3.057 / 2.386 / 1.971; reduced 3.693 / 2.442 / 1.735 / 0.825; off 3.633 / 2.312 / 1.694 / 0.66. So at 60 the sixth itself took Flashing on from 1.971 to 1.859 (most of one block) and left reduced and off where they stood. WHAT of the sixth did it is UNKNOWN: not searched.
+- THE CURE'S FIGURES (fx123: on 1.573 at 60) are of 567ee9a4. On the new main the cure is not measured: it is measured where it lands (the seventh), or by me on a trial join if the lead asks.
+
+LEVEL 1 (judged/la1-1-none-seed-20261202-wide.json, git blob be7fc952 on this tree, 47,754 steps; the old stretch, by a hit on the knight, was steps 11044 to 11223): the same script runs as this is written; its figures come in the next entry.
+
 ## Dec 11, 2026, 2:45 PM MT: THE SEARCH BETWEEN REDUCED AND OFF (the lead's (4) of 1:12 PM): the one block of 60 px between them is a death's embers; the floor under off is the weapons' own paint
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
