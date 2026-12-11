@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { catalogue, levels } from '../../../src/data/index';
 import { buildData, firstRideStart } from '../../../src/sim/contract/index';
 import { bind, priceOf, screens, showMount, showStarter, shownOn, shownStart, tilesOf } from '../../../src/ui/binders/loadout';
+import { wearPortraits } from '../../../src/ui/binders/g2/portraits';
 import { NO_VALUE, count, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
@@ -37,8 +38,14 @@ const between = (a: LayoutElement, b: LayoutElement): number[] => [a.box![0]! - 
 const STABLE = catalogue['Stable']!.order;
 const STORE = catalogue['Store and Outfitter / Weapons']!;
 
+/** A carried place as the binder leaves it: with the kit's head portrait where the page binds it (row O1502; ./g2/portraits.ts). */
+const worn = (el: LayoutElement, asBound: boolean): LayoutElement => {
+  const made = structuredClone(el);
+  if (asBound) wearPortraits([made]);
+  return made;
+};
 /** The mounts as they must stand with `mount` ridden, against the file as carried. */
-function expectMounts(elements: LayoutElement[], file: LayoutFile, mount: string): void {
+function expectMounts(elements: LayoutElement[], file: LayoutFile, mount: string, asBound = false): void {
   const sample = tilesOf(file.elements, 'mount');
   const sampleChosen = sample.find((t) => kid(t, 'padlock') === undefined)!;
   const sampleLocked = sample.find((t) => kid(t, 'padlock') !== undefined)!;
@@ -50,7 +57,7 @@ function expectMounts(elements: LayoutElement[], file: LayoutFile, mount: string
     expect(look(tile)).toBe(look(is ? sampleChosen : sampleLocked));
     expect(kid(tile, 'padlock') === undefined).toBe(is);
     expect(kid(tile, 'gold rim') !== undefined).toBe(is && kid(sampleChosen, 'gold rim') !== undefined);
-    expect(kid(tile, 'picture')).toEqual(kid(sample[i]!, 'picture'));
+    expect(kid(tile, 'picture')).toEqual(worn(kid(sample[i]!, 'picture')!, asBound));
     expect(tile.box).toEqual(sample[i]!.box);
   });
   const chosen = tiles[STABLE.indexOf(mount)]!;
@@ -100,7 +107,7 @@ describe('the binder of the Loadout', () => {
   });
 
   it('the start\'s mount is the one chosen, under the tick, and named Equipped; every other of the Stable is locked', () => {
-    for (const file of every()) expectMounts(boundOf(file), file, start.loadout.mount);
+    for (const file of every()) expectMounts(boundOf(file), file, start.loadout.mount, true);
   });
 
   it('the start\'s starter is Equipped; every other shows its price of the Store\'s table', () => {

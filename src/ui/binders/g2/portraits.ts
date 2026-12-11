@@ -1,5 +1,6 @@
-// The head portraits of the rider's and the mounts' tiles (row O1502). RED FIRST: this file names the kit's
-// portrait of a cut and lays none yet.
+// The head portraits of the rider's and the mounts' tiles (row O1502): a place of a carried layout that cuts a
+// head from a picture of the planning's cache (which the game does not hold) names the kit's portrait of the
+// same thing, where the kit has cut one.
 import { COMMITTED, type KitRegister } from '../../kit-register';
 import type { LayoutElement } from '../../layouts';
 
@@ -18,7 +19,28 @@ export function portraitOf(el: LayoutElement, register: KitRegister = COMMITTED)
   return register.parts[part] !== undefined ? part : null;
 }
 
-/** NOT BUILT (the row's red): lays nothing and gives the count of what it laid. */
-export function wearPortraits(_elements: LayoutElement[], _register: KitRegister = COMMITTED): number {
-  return [].length;
+/**
+ * Give every place that cuts a head from a picture of the planning's cache the kit's portrait of the same thing,
+ * where the register holds it; the count of the places so laid. The place keeps its box and its name; the cut's
+ * own words (the picture, how it fills, the box of the cut) go, since the portrait IS that cut made as a file of
+ * its own, and the painter lays a piece whole and centred, as large as the box holds (../../kit-register.ts
+ * `lay`). Where the register holds no such row nothing changes: the place stays the plate it was.
+ * PICK (rule 24; the lead's ruling of Dec 5, 2026, 9:19 AM MT, as the kit's tool keeps it, pipeline/art/
+ * ui_kit.mjs: "Cuts of approved pictures as working pictures"): the kit's own name for the place is read from
+ * the place's own picture, so no list of riders or mounts is typed here. NOT APPROVED: the portraits are the
+ * kit's working pictures.
+ */
+export function wearPortraits(elements: LayoutElement[], register: KitRegister = COMMITTED): number {
+  let laid = [].length;
+  for (const el of elements) {
+    const part = portraitOf(el, register);
+    if (part !== null) {
+      const loose = el as LayoutElement & { crop?: unknown; fit?: unknown; note?: unknown };
+      delete loose.picture; delete loose.crop; delete loose.fit; delete loose.note;
+      el.part = part;
+      laid += [part].length;
+    }
+    if (el.children !== undefined) laid += wearPortraits(el.children, register);
+  }
+  return laid;
 }

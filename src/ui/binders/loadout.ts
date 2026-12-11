@@ -13,6 +13,7 @@ import type { Kept } from './g2/account';
 import { clearedOf, hasRun, levelName, openLevel } from './g2/account';
 import { DEED, OPENS } from './g2/deeds';
 import { firstRide, rideStep } from './g2/ride';
+import { wearPortraits } from './g2/portraits';
 import { turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -199,6 +200,8 @@ export function show(elements: LayoutElement[], view: LoadoutView): void {
 }
 
 const laid: Binder = (elements, ctx) => {
+  // The rider's and the mounts' head portraits, from the kit (./g2/portraits.ts; row O1502).
+  wearPortraits(elements);
   const view = viewIn<LoadoutView>(ctx);
   if (view !== undefined) { show(elements, view); return; }
   // No view of the road: the first ride's start, with no wallet kept (the layouts' mark of no value).
