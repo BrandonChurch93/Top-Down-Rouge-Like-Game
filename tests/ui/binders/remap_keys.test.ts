@@ -14,7 +14,7 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { carried, g2Patience, laid as built, pressable, sayings, unanswered, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
+import { carried, g2Patience, laid as built, pressable, ruled, sayings, unanswered, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -38,7 +38,7 @@ function shown(of: Carried, view?: RemapView, alone = false): LayoutElement[] {
  * (src/ui/binders/g2/prompt-clear.ts, held by tests/ui/binders/prompt-over-head.test.ts; row O1750 (a)): a
  * list with no prompt is the file itself.
  */
-const composedOf = (c: Carried): LayoutElement[] => { const elements = structuredClone(c.file.elements); layClear(elements, c.file); return elements; };
+const composedOf = (c: Carried): LayoutElement[] => { const elements = structuredClone(c.file.elements); layClear(elements, c.file); return ruled(elements); };
 const PROMPT = 'capture prompt';
 const HEAD = 'capture prompt head word';
 const LEGEND = 'key legend';
@@ -92,7 +92,7 @@ describe(title, () => {
       const laid = uncontrolled(shown(base, view));
       // The legend of the keys stands where a keyboard is at hand, which the iPad's list at rest does not suppose and its fixture of caps does: the app's to show, not laid here.
       const legend = (els: LayoutElement[]): LayoutElement[] => (named(laid, LEGEND) === null || named(c.file.elements, LEGEND) === null ? els.filter((el) => el.name !== LEGEND) : els);
-      expect(sayings(legend(laid)), `${c.name} on ${base.name}`).toEqual(sayings(legend(c.file.elements)));
+      expect(sayings(legend(laid)), `${c.name} on ${base.name}`).toEqual(sayings(legend(ruled(c.file.elements))));
       // The caps, box and all.
       expect(slotsOf(laid), `${c.name} on ${base.name}`).toEqual(slotsOf(c.file.elements));
       // The prompt and what lies over the list, box and all.
@@ -107,7 +107,7 @@ describe(title, () => {
         const want = viewOn(o.file.elements);
         if (want.device === deviceOn(c.file.elements) && want.prompts === promptsOn(c.file.elements)) continue;
         const laid = uncontrolled(shown(c, want));
-        expect(laid, `${c.name} as ${o.name}`).toEqual(o.file.elements);
+        expect(laid, `${c.name} as ${o.name}`).toEqual(ruled(o.file.elements));
         // With no sibling at hand nothing is known of the other list: the file stays.
         expect(uncontrolled(shown(c, want, true)).length, c.name).toBe(c.file.elements.length);
       }
@@ -144,7 +144,7 @@ describe(title, () => {
           for (const out of [CONTROL.cancel, CONTROL.back]) {
             const closed = press(view, out);
             expect(closed, out).toEqual({ kind: 'stay', view: { ...view, listening: null } });
-            expect(uncontrolled(shown(c, closed!.view)), `${c.name} ${action}`).toEqual(c.file.elements);
+            expect(uncontrolled(shown(c, closed!.view)), `${c.name} ${action}`).toEqual(ruled(c.file.elements));
           }
         });
       }
@@ -162,7 +162,7 @@ describe(title, () => {
       const base = baseOf(c);
       const rest = viewOn(base.file.elements);
       const step = press(rest, slotControl(view.listening!.action, view.listening!.slot));
-      expect(sayings(uncontrolled(shown(base, step!.view))), c.name).toEqual(sayings(c.file.elements));
+      expect(sayings(uncontrolled(shown(base, step!.view))), c.name).toEqual(sayings(ruled(c.file.elements)));
     }
   });
 
@@ -207,7 +207,7 @@ describe(title, () => {
         expect(cap.box![0]! >= [].length && cap.box![0]! + cap.box![2]! <= slot.box![2]!, `${c.name} ${cap.name}`).toBe(true);
       }
       // The same view laid again changes nothing; the keys set back give the file.
-      expect(uncontrolled(shown(c, rest)), c.name).toEqual(c.file.elements);
+      expect(uncontrolled(shown(c, rest)), c.name).toEqual(ruled(c.file.elements));
     }
   });
 
@@ -246,7 +246,7 @@ describe(title, () => {
       expect(was.swapped, c.name).toEqual([]);
       const now = viewOf({ [after.device]: after.keys[after.device]! }, was);
       expect([...now.swapped].sort(), c.name).toEqual([...after.swapped].sort());
-      expect(sayings(uncontrolled(shown(base, now))), c.name).toEqual(sayings(c.file.elements));
+      expect(sayings(uncontrolled(shown(base, now))), c.name).toEqual(sayings(ruled(c.file.elements)));
       // The same bindings again keep the marks; a press takes them off; one action changed, or many, marks none.
       expect(viewOf({ [after.device]: after.keys[after.device]! }, now).swapped, c.name).toEqual(now.swapped);
       const action = now.swapped[0]!;

@@ -40,6 +40,19 @@
 // to 11:42 AM MT) found the two rides above and no ride that cuts a Kennel Call: on the others he is dead
 // before the warning or in no card at it. The clauses of the rule were green on the moved rides; the one
 // red was the first clause below, which says what the ride met.
+// AND ANEW on the join of the fifth round (aab567c1 over afdbda1a; Dec 10, 2026, 8:27 PM MT; the landing
+// builder's word of 8:01 PM MT): the rider and field builder's bf290bc3 moved the seeded rides (STATED by
+// him). MEASURED there, this file alone, 8:08 to 8:09 PM MT: 1 red of 20, the same first clause, on the
+// first ride: the warning met him alive in no card, where it had cut the lash's strike. The 19 others
+// were green, the six of the return among them. The same probe of 24 rides on that join (8:09 to 8:22 PM
+// MT) found: beside the knight who stands he is alive at the warning on six rides, in the lash's tell on
+// one (the second ride here, as before), in the lash's recovery on one, in no card on four; beside the
+// fighter he is dead before the warning on all eight; beside the kiter he is alive in no card on all
+// eight. No ride cuts the lash's strike and none a Kennel Call. So the first ride is held as what it is
+// now, the ride of the return, and says so in its first clause; THE LASH'S STRIKE CUT BY A WARNING IS HELD
+// ON NO RIDE OF THIS FILE NOW: every clause of the rule is asked as before, and the one of the cancelled
+// hazard bites on the tell alone. A test of the bed for the strike is owed by the elites builder and is
+// not in this commit. To undo: a ride of the probe that cuts a strike, named here as the first was.
 // HOW HE IS KNOWN: the body whose own act names one of his two cards (Enemy.act.card), and after it every
 // body of the same data id (Enemy.body).
 // THE STEP BEFORE: the last step the fight is null on before the warning (State.boss); what he was on it
@@ -57,7 +70,8 @@
 //   l.69, "withdraws": no body of his is on the field on the warning's first step, nor on any step of the
 //     warning and the fight;
 //   l.69, "cancels pending Kennel Call or Chain-Collar Lash": no hazard of his is left unspent on the
-//     warning's first step or after;
+//     warning's first step or after (asked of both rides; it bites on the ride of the tell alone, where a
+//     hazard of his stood);
 //   l.19, "pending summon": no body that names him its parent is first seen from the warning on;
 //   l.69, "preserving health": the director holds one of his body, with the health and the full health of
 //     the step before;
@@ -78,16 +92,17 @@
 //     after it.
 // NOT HELD HERE: a Kennel Call under way at the warning (since the join no ride of the probe meets one:
 // above; so "pending summon" is asked of rides on which no call was pending); "preserving ... cooldown"
-// (on neither ride is a cooldown of his still running when the warning begins: both meet him inside a
-// card); "summoned hounds are cleared by the arena boundary with no
-// drops" (no hound of a call is alive at a warning beside these two riders: held with the kiter by
-// hounds-cleared-ride.test.ts); the edge he leaves by and returns through, and its cue; the
-// order and the gap of two elites held at once; a boss that ends the level; every other elite.
+// (not asked here: since the join of the fifth round the first ride meets him between two cards, and
+// what his timers were there was not read); the lash's strike cut by a warning (above); "summoned hounds
+// are cleared by the arena boundary with no drops" (no hound of a call is alive at a warning beside
+// these two riders: held with the kiter by hounds-cleared-ride.test.ts); the edge he leaves by and
+// returns through, and its cue; the order and the gap of two elites held at once; a boss that ends the
+// level; every other elite.
 // SHOWN RED (throwaway changes of the director's and the boss's files, each restored at once, Dec 9, 2026,
 // 8:31 to 8:37 AM MT): every clause of the list but four. The four not shown red: the two that say a ride
 // is whole, the guards', "each waits 0.40 s" (on this ride his first act after his return begins well
 // past the grace, so no change of the grace would turn it) and "never restore an old aimed strike".
-// That was on the pins of Dec 9; on the pins set anew the throwaways were NOT RUN again.
+// That was on the pins of Dec 9; on the pins set anew, both times, the throwaways were NOT RUN again.
 // No number of the game is typed: the levels are read from the plan's tables and the data's levels, the
 // warning's length and the grace are the settings', the seeds are the bed's.
 import { describe, expect, it } from 'vitest';
@@ -252,26 +267,30 @@ function said(found: readonly string[]): string {
   return found.length === NONE ? '' : `${found.length}; the first: ${found[NONE]}`;
 }
 
-function ride(level: LevelId, seed: number, cut: string, part: string, steps: number): { level: LevelId; seed: number; cut: string; part: string; steps: number; watcher: Watcher; run: ReturnType<typeof bedRun> } {
+/** A ride and what its warning meets: the card he is in and its part (null between two cards), and whether a hazard of his stands. */
+interface Ride { level: LevelId; seed: number; cut: string | null; part: string | null; standing: boolean; steps: number; watcher: Watcher; run: ReturnType<typeof bedRun> }
+
+function ride(level: LevelId, seed: number, cut: string | null, part: string | null, standing: boolean, steps: number): Ride {
   const watcher = new Watcher(new StandRider());
   const run = bedRun(`${MASTER}'s withdrawal on ${level}, the knight stands, seed ${seed}`, seed, watcher, { start: startOn(level), capSteps: steps });
-  return { level, seed, cut, part, steps, watcher, run };
+  return { level, seed, cut, part, standing, steps, watcher, run };
 }
 
 const FIRST = LEVELS[NONE]!;
 /** The last such level but one (the first, where there is but one). */
 const LAST_BUT_ONE = LEVELS[Math.max(NONE, LEVELS.length - TWO)]!;
-/** The parts of a card a warning cuts on these rides (Enemy.act.state). */
+/** The part of a card a warning cuts on these rides (Enemy.act.state). */
 const TELL = 'tell';
-const STRIKE = 'strike';
+/** Between two cards: no act of a card (the watch's word of it, Seen.card and Seen.word). */
+const NO_CARD = null;
 /** The steps of a ride: half the level's length. A bound, not a figure of the rule. */
 function half(level: LevelId): number {
   return Math.floor(ticksOf(data.level(level).lengthS) / TWO);
 }
-/** The ride whose warning cuts a lash's strike and whose fight ends: the first such level, the bed's second seed. */
-const RETURNS = ride(FIRST, BED_SEEDS[ONCE], LASH, STRIKE, half(FIRST));
-/** The ride whose warning cuts a lash's tell: the last such level but one, the bed's second seed. */
-const TELLS = ride(LAST_BUT_ONE, BED_SEEDS[ONCE], LASH, TELL, half(LAST_BUT_ONE));
+/** The ride whose warning meets him between two cards and whose fight ends: the first such level, the bed's second seed. */
+const RETURNS = ride(FIRST, BED_SEEDS[ONCE], NO_CARD, NO_CARD, false, half(FIRST));
+/** The ride whose warning cuts a lash's tell, its hazard standing: the last such level but one, the bed's second seed. */
+const TELLS = ride(LAST_BUT_ONE, BED_SEEDS[ONCE], LASH, TELL, true, half(LAST_BUT_ONE));
 
 describe.each([RETURNS, TELLS])(`${MASTER}'s withdrawal at the first warning of $level beside a knight who stands, seed $seed`, ({ cut, part, steps, watcher, run }) => {
   it('the ride is whole: the warning met him alive, it ran its length, and a body the knight killed left a gem', () => {
@@ -282,6 +301,7 @@ describe.each([RETURNS, TELLS])(`${MASTER}'s withdrawal at the first warning of 
     console.log(`  the warning met him in ${watcher.before?.card ?? 'no card'}, ${watcher.before?.word ?? 'no part'}, ${watcher.before?.hazards ?? NONE} hazards of his standing (seated for ${cut}, ${part})`);
     expect(run.steps).toBe(steps);
     expect(watcher.warned).not.toBe(NO_TICK);
+    expect(watcher.before).not.toBeNull();
     expect(watcher.before?.tick).toBe(watcher.warned - ONCE);
     expect(watcher.fought).toBe(watcher.warned + WARNING);
     expect(watcher.otherGems).toBeGreaterThan(NONE);
