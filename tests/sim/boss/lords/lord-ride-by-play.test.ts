@@ -49,6 +49,14 @@
 // where a part is. The order's letter ("any part") asked one at every step of `astride`; the lead ruled on
 // Dec 5, 2026, 4:14 AM MT that R118 stands: "a lord with a part of him in clear view needs no marker".
 //
+// THE LATER LANDS (row O1520, "lands 2 to 8 are not ridden by this" file; added Dec 10, 2026, 10:18 PM MT). Every level of
+// the data after the first that holds a lord's fight (found, not typed) is ridden by THE SHORT RIDE in each of
+// the windows, and clause (1) from the game and clause (2) are held on each ride as on the first land's. What
+// a ride of one window may lack (a step beyond the window, a step under the block) is asked of the land's
+// windows together, so no clause is a clause of nothing. Not ridden by play: the whole rides of the later
+// lands stand behind no switch of this file. Not held on them: clause (3), the strips' telling, the mail's
+// figures (the first land's alone).
+//
 // No number of the game is typed. The figures of LORD 39's mail stand once, as the mail wrote them (MAILED),
 // and are compared with what the functions and the state give.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -123,14 +131,25 @@ const digits = (text: string): number => text.length - text.indexOf('.') - 1;
 type Base = State['view']['base'];
 interface Figures { kind: string; share: number; base: { w: number; h: number; hudTop: number }; clear: number; need: number; cap: number; zoom: number; fitsX: boolean; fitsY: boolean; outer: number }
 
-/** The lord's level and his fight's place in it: the first lord's row of the data's levels. */
-function lordLevel(core: Core): { level: LevelId; at: number } {
+/** A lord's level and his fight's place in it. */
+interface LordLevel { level: LevelId; at: number }
+
+/** The lords' levels of the data, in the data's order: each level that holds a lord's fight. */
+function lordLevels(core: Core): LordLevel[] {
+  const found: LordLevel[] = [];
   for (const land of core.data.tables.levels) for (const row of land.levels) {
     const level = levelId({ land: land.number, level: row.level });
     const at = core.data.level(level).fights.findIndex((fight) => barKindOf(fight) === LORD_BAR);
-    if (at >= 0) return { level, at };
+    if (at >= 0) found.push({ level, at });
   }
-  throw new Error('no level of the data holds a lord\'s fight');
+  return found;
+}
+
+/** The lord's level and his fight's place in it: the first lord's row of the data's levels. */
+function lordLevel(core: Core): LordLevel {
+  const first = lordLevels(core)[0];
+  if (first === undefined) throw new Error('no level of the data holds a lord\'s fight');
+  return first;
 }
 
 /**
@@ -175,6 +194,8 @@ interface Rode {
   /** `astride` in two: no part of him inside the HUD-safe rectangle (R118 lays a marker), and a part inside it (R118 lays none). */
   astrideOutOfSafe: Tally;
   astrideInSafe: Tally;
+  /** The way the lord's middle went over the steps of his fight, in L: told, held by no clause. */
+  way: number;
   /** Steps where he stood, the ride went, and the screen was not the boss's bar. */
   offBar: number;
   /** The first steps that broke a held clause, in words. */
@@ -223,16 +244,16 @@ function answer(core: Core): boolean {
  * short ride (the stand-in named in the file's head): the fights before his marked over, the block told by the
  * app's own rule, the lord called, and SHORT_CROSSINGS crossings of his ring ridden.
  */
-function ride(name: string, byPlay: boolean): Rode {
+function ride(name: string, byPlay: boolean, of?: LordLevel): Rode {
   const core = makeCore(name);
-  const { level, at } = lordLevel(core);
+  const { level, at } = of ?? lordLevel(core);
   core.rideAt(level, true);
   const first = core.state()!;
   const rode: Rode = {
     window: name, byPlay, level, at, fights: core.data.level(level).fights.length, startBase: { ...first.view.base }, lockBase: first.view.base, lockZoom: 0,
     zooms: new Set(), offHandAt: -1, toldAt: -1, warningAt: -1, lockAt: -1, turns: [],
     bands: { beyond: tally(), under: tally(), clear: tally(), astride: tally() }, underByPhase: new Map(), astrideOutOfSafe: tally(), astrideInSafe: tally(),
-    offBar: 0, faults: [], hands: 0, steps: 0, end: 'not ended',
+    way: 0, offBar: 0, faults: [], hands: 0, steps: 0, end: 'not ended',
   };
   // The most steps the ride may take: the lord's level twice over, and his fight as long again. A limit of the test.
   const patience = Math.ceil(settingNumber('lord_level_length_s') / stepSeconds()) * (HALF + HALF);
@@ -261,6 +282,7 @@ function ride(name: string, byPlay: boolean): Rode {
   let last = '';
   let shortLeft = -1;
   let hadBoss = -1;
+  let stood: { x: number; y: number } | null = null;
   for (; rode.steps < patience; rode.steps++) {
     const before = core.state()!;
     if (before.run.end !== null) { rode.end = String(before.run.end.route); break; }
@@ -322,6 +344,8 @@ function ride(name: string, byPlay: boolean): Rode {
     if (fight.stage === 'dead') { if (!byPlay) break; continue; }
     if (fight.stage === 'warning' || lord === undefined || lord.gone) continue;
     rode.zooms.add(state.view.zoom);
+    if (stood !== null) rode.way += Math.hypot(lord.pos.x - stood.x, lord.pos.y - stood.y);
+    stood = { x: lord.pos.x, y: lord.pos.y };
     // Clause (2): the band he stands in, and the marker as the page lays it at this step.
     if (state.run.overlay === null) {
       const box = pictureBox(lord);
@@ -477,4 +501,66 @@ for (const name of WINDOWS) {
       });
     });
   }
+}
+
+/** The lords' levels after the first, in the data's order. */
+const LATER = lordLevels(core0).slice(1);
+
+for (const of of LATER) {
+  describe(`${of.level}, a later land's lord: the short ride (the lord called; no ride by play) in each window`, () => {
+    const rodeIn = new Map<string, Rode>();
+    beforeAll(() => {
+      for (const name of WINDOWS) {
+        const r = ride(name, false, of);
+        rodeIn.set(name, r);
+        const heads = `LORD RIDE ${of.level} ${name}, short:`;
+        console.log(`${heads} fight ${r.at} of ${r.fights}, ${r.steps} steps, end: ${r.end}; lock tick ${r.lockAt}, zoom at the lock ${r.lockZoom}; the lord's way ${r.way.toFixed(HALF)} L; beyond: ${line(r.bands.beyond)}; under: ${line(r.bands.under)}; clear: ${line(r.bands.clear)}; astride, no part in the HUD-safe rectangle: ${line(r.astrideOutOfSafe)}; a part in it: ${line(r.astrideInSafe)}; steps off the boss's bar ${r.offBar}; faults ${r.faults.length === 0 ? 'none' : r.faults.join(' | ')}`);
+      }
+    }, FILE_MS);
+    const rode = (name: string): Rode => rodeIn.get(name)!;
+
+    it.each(WINDOWS)('%s, clause (1), from the game: at the tick the lord\'s ring locks the rules hold the view the app\'s windowView gives under his block, and the zoom is the one the camera\'s own fit gives for it', (name) => {
+      const r = rode(name);
+      const f = figures(makeCore(name), name, LORD_BAR);
+      expect(r.level).toBe(of.level);
+      expect(r.lockAt).toBeGreaterThan(0);
+      expect({ w: r.lockBase.w, h: r.lockBase.h, hudTop: r.lockBase.hudTop }).toEqual(f.base);
+      expect(r.lockZoom).toBe(f.zoom);
+      expect([...r.zooms]).toEqual([f.zoom]);
+    });
+
+    it.each(WINDOWS)('%s, clause (2), beyond: at every step where no part of the lord is in the window his marker is laid, inside the HUD-safe rectangle', (name) => {
+      const t = rode(name).bands.beyond;
+      expect({ drawn: t.drawn, safe: t.safe }).toEqual({ drawn: t.steps, safe: t.steps });
+    });
+
+    it.each(WINDOWS)('%s, clause (2), under the block: at every step where he is in the window and no part of him is in the HUD-clear rectangle his marker is laid, inside the HUD-safe rectangle', (name) => {
+      const t = rode(name).bands.under;
+      expect({ drawn: t.drawn, safe: t.safe }).toEqual({ drawn: t.steps, safe: t.steps });
+    });
+
+    it.each(WINDOWS)('%s, clause (2), clear view: at no step where every part of him is in the HUD-clear rectangle is a marker laid, and there are such steps', (name) => {
+      const t = rode(name).bands.clear;
+      expect(t.steps).toBeGreaterThan(0);
+      expect(t.drawn).toBe(0);
+    });
+
+    it.each(WINDOWS)('%s, clause (2), astride, as R118 has it: a marker at every such step where no part of him is inside the HUD-safe rectangle, and at none where a part is', (name) => {
+      const r = rode(name);
+      expect({ drawn: r.astrideOutOfSafe.drawn, safe: r.astrideOutOfSafe.safe }).toEqual({ drawn: r.astrideOutOfSafe.steps, safe: r.astrideOutOfSafe.steps });
+      expect(r.astrideInSafe.drawn).toBe(0);
+    });
+
+    it.each(WINDOWS)('%s, clause (2): through his fight the screen is the boss\'s bar, and no step broke a held clause', (name) => {
+      const r = rode(name);
+      expect(r.offBar).toBe(0);
+      expect(r.faults).toEqual([]);
+    });
+
+    it('clause (2) is a clause of something in this land: in one window at least he stood out of clear view with no part of him in the HUD-safe rectangle, and in one astride with a part in it', () => {
+      const all = WINDOWS.map(rode);
+      expect(all.reduce((sum, r) => sum + r.bands.beyond.steps + r.bands.under.steps + r.astrideOutOfSafe.steps, 0)).toBeGreaterThan(0);
+      expect(all.reduce((sum, r) => sum + r.astrideInSafe.steps, 0)).toBeGreaterThan(0);
+    });
+  });
 }
