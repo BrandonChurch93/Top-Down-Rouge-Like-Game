@@ -25,6 +25,7 @@ Commits over a4798ebe: 2cac7f65 (RED test, 5 failed of 5), 69693d7c (dev.ts stan
 - The lean of the regular bodies: the giants painter's mail of 7:03 PM (leanAt of src/world/bodies/big/way.ts, c87470f7). PICK: the rule stays in his file; src/world/bodies/clip.ts reads it, my edit, in the sixth round, a failing test first. Answered 7:11 PM.
 - The closed cut of the fifth round: trial/t65-cut 6bdbadec holds 4020bcf6 (the landing builder, 7:21 PM). He measures the three files on the join and mails the result.
 - Disk 6,583 MB free.
+- 7:40 PM MT: the other 2 of the 4 sheets of Castellan Vane of 4020bcf6 looked at (iPad, upright phone): all 4 are looked at now. A fresh eye would fault, on all four: one thing reads as another (his body pale grey under the hit's pulse reads as a statue; a rest laid in a flinch key, 2 to 3 a window); parts pass through each other (the page's white rider stands on him in 5 to 7 cuts a window, the page's own, said in the legend; on the iPad's entry he stands across a crate); empty area (the entry's cut on wide and the sideways phone). Not looked at: the 29 stills themselves at the window's whole size.
 
 ## Dec 10, 2026, 7:02 PM MT, THE MADE RECORDS OF THE FIFTH ROUND'S DRY CUT (the lead's bod185 of 6:00 PM) AND THE THAW'S TIME (O1216, not closed). Working minutes 10638. Takes none.
 
