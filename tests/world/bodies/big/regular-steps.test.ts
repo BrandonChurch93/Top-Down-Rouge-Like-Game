@@ -30,6 +30,16 @@ const kept = readdirSync('assets-src').filter((p) => existsSync(`assets-src/${p}
 const spansOf = (words: string): { state: string; from: number; to: number; n: number }[] =>
   [...words.matchAll(/(tell|strike|recover) (\d+) to (\d+) \((\d+)\)/g)].map((m) => ({ state: m[1]!, from: Number(m[2]), to: Number(m[3]), n: Number(m[4]) }));
 
+/**
+ * The states a kept play holds, in order. A WHOLE play: its tell, its strike and its recovery. A play CUT SHORT: the
+ * body is felled in its strike, before any recovery; the tool then says `recover none`, and since it follows a
+ * living body no picture stands after the strike's last step (FOUND Dec 11, 2026: a Rammer frozen in the middle of
+ * his run and felled while held).
+ */
+const WHOLE = ['tell', 'strike', 'recover'];
+const cutShort = (rec: Rec): boolean => /\brecover none\b/.test(rec.play.spans);
+const statesOf = (rec: Rec): string[] => (cutShort(rec) ? WHOLE.slice(0, 2) : WHOLE);
+
 describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BODIES', () => {
   it('the regular Battering Rammer has one, and no two records name one sheet', () => {
     expect(kept.map((k) => k.part)).toContain('body-la1-battering-rammer');
@@ -62,10 +72,10 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
     }
   });
 
-  it('the play holds a tell, a strike and a recovery of the rules, one after another without a gap, inside the ride', () => {
+  it('the play holds a tell, a strike and a recovery of the rules, one after another without a gap, inside the ride; a play cut short in its strike says `recover none`', () => {
     for (const { part, rec } of kept) {
       const spans = spansOf(rec.play.spans);
-      expect(spans.map((s) => s.state), part).toEqual(['tell', 'strike', 'recover']);
+      expect(spans.map((s) => s.state), part).toEqual(statesOf(rec));
       for (const [i, s] of spans.entries()) {
         expect(s.to - s.from + 1, `${part} ${s.state}`).toBe(s.n);
         if (i > 0) expect(s.from, `${part} ${s.state}`).toBe(spans[i - 1]!.to + 1);
@@ -91,8 +101,18 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
         expect(row.cells[0]!.step, `${part} ${row.state}`).toBe(span.from);
         expect(row.cells[row.cells.length - 1]!.step, `${part} ${row.state}`).toBeLessThanOrEqual(span.to);
       }
-      expect(rec.rows.map((r) => r.state).filter((s) => ['tell', 'strike', 'recover'].includes(s)), part).toEqual(['tell', 'strike', 'recover']);
+      expect(rec.rows.map((r) => r.state).filter((s) => WHOLE.includes(s)), part).toEqual(statesOf(rec));
     }
+  });
+
+  it('a play cut short shows no step after its strike, and the Rammer keeps a whole play beside it', () => {
+    for (const { part, rec } of kept.filter((k) => cutShort(k.rec))) {
+      const last = spansOf(rec.play.spans).find((s) => s.state === 'strike')!.to;
+      for (const row of rec.rows) for (const c of row.cells) expect(c.step, `${part} ${row.state}`).toBeLessThanOrEqual(last);
+      expect(rec.rows[rec.rows.length - 1]!.state, part).toBe('strike');
+    }
+    expect(kept.filter((k) => k.part === 'body-la1-battering-rammer' && !cutShort(k.rec)).length).toBeGreaterThan(0);
+    expect(kept.filter((k) => cutShort(k.rec)).map((k) => k.part)).toContain('body-la1-battering-rammer');
   });
 
   it('a play the rules show frozen says so cell by cell: the steps are one run inside the play, a cell of such a step says `frozen` and no other cell of the card does, and the Rammer has such a sheet', () => {
