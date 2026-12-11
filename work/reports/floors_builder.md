@@ -2,6 +2,26 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 7:02 PM MT: THE SAME FOUR WINDOWS LATE IN A LEVEL (49 enemies, 217 gems lying), WHERE THE TWO PICKS BITE
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- A WORKING PICK, NOT APPROVED. The state: the stored ride `replays/la1-1-death.json` played as stored to its step 13300 (tick 13060), the same in the four windows; R2 by the page's stand-in; the look as it stands, and under it the look with the two picks that wait for the lead's word.
+- THE STILLS: `node tests/world/light/dev/light-still.mjs --ride replays/la1-1-death.json --to 13300 --cost 15 --out out/work/light/r2` and the same with `--look tests/world/light/dev/ruled-form-with-the-two-picks.json --out out/work/light/r2p`, niced, one after the other, both exit 0.
+- THE PAGES, by `python3 tests/world/light/dev/ruled-sheet.py out/work/light/r2 out/work/light/ref --picks out/work/light/r2p --late` (the script learnt `--late`), record `tests/world/light/proof/ruled-form-late.json`:
+  - `tests/world/light/proof/Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the wide window - 2424x2673.jpg` (2,705,595 B)
+  - `tests/world/light/proof/Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the iPad - 2424x2819.jpg` (2,749,666 B)
+  - `tests/world/light/proof/Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the upright phone - 2424x3925.jpg` (2,795,205 B)
+  - `tests/world/light/proof/Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the sideways phone - 2424x2634.jpg` (2,528,452 B)
+- LOOKED AT BY ME, whole: the wide window's. NOT looked at whole yet: the other three (the same script as the four of the block below, which were).
+- THE COST (ms a picture, median of 15, software drawing; STATED until a test holds it, no device's figure):
+  - the wide window 1920x1080 (221 lights, 60 shadows): the game as it is 288.1, the ruled form 401.4, the fallback 303.3; with the two picks (a second run) 297.4, 351.4, 295.9; the picks move 1,114,317 of 2,073,600 px (25,686 brighter, 1,090,313 darker).
+  - the iPad 2048x1536 (221 lights, 58 shadows): the game as it is 461.6, the ruled form 648.0, the fallback 479.0; with the two picks (a second run) 456.9, 538.3, 466.8; the picks move 1,782,686 of 3,145,728 px (52,269 brighter, 1,733,855 darker).
+  - the upright phone 1179x2556 (221 lights, 28 shadows): the game as it is 489.2, the ruled form 647.8, the fallback 529.4; with the two picks (a second run) 514.0, 604.1, 511.2; the picks move 1,496,489 of 3,013,524 px (45,408 brighter, 1,451,281 darker).
+  - the sideways phone 2556x1179 (221 lights, 60 shadows): the game as it is 431.6, the ruled form 582.3, the fallback 449.5; with the two picks (a second run) 436.7, 503.1, 447.1; the picks move 1,627,072 of 3,013,524 px (45,895 brighter, 1,584,240 darker).
+- WHAT I SEE, not a ruling: late in a level the two picks take a fifth and more off what the light adds in three of the four windows, and the ground keeps its depth (the gems' veil is gone); the shadows and the weapon's light are as in the ruled form.
+- Disk 1,655 MB free at 7:02 PM MT.
+
 ## Dec 10, 2026, 6:56 PM MT: THE FIRST RULED FORM IN THE FOUR WINDOWS, A SHEET OF FOUR PAGES (fb40, fb41), THE TWO PICKS THAT WAIT BESIDE IT
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -5,7 +5,10 @@ fallback), beside SC1, LA1 and FX7-1, the time of a picture under each; and, whe
 with --look is given, the same state with the two picks of this seat that wait for the lead's word.
 
   python3 tests/world/light/dev/ruled-sheet.py <the stills' folder of light-still.mjs> <the references' folder> \\
-      [--picks <a second stills' folder, made with --look tests/world/light/dev/ruled-form-with-the-two-picks.json>]
+      [--picks <a second stills' folder, made with --look tests/world/light/dev/ruled-form-with-the-two-picks.json>] [--late]
+
+--late: the stills are of a state late in a level (a stored ride played far): the pages say so in their names, and
+the record is ruled-form-late.json, so that the sheet of the early state stays beside it.
 
 It lays what light-still.mjs wrote; of its own it reads only how many px of a window the picks move. The pages go
 to tests/world/light/proof/ as JPEG under 3 MB each, with their record ruled-form.json.
@@ -44,6 +47,9 @@ def main():
     picks = None
     if '--picks' in argv:
         i = argv.index('--picks'); picks = argv[i + 1]; del argv[i:i + 2]
+    late = '--late' in argv
+    if late: argv.remove('--late')
+    form = 'the first ruled form late in a level' if late else 'the first ruled form'
     stills, refs = argv[0], argv[1]
     facts = json.load(open(os.path.join(stills, 'FACTS.json')))
     pf = json.load(open(os.path.join(picks, 'FACTS.json'))) if picks else None
@@ -59,7 +65,7 @@ def main():
         held = win['held']
         where = (f"the stored ride {facts['ride']} played as stored to its step {facts['toStep']}, tick {held['tick']}" if facts.get('ride')
                  else f"seed {facts['seed']}, the knight held still {facts['holdS']} s of the rules' clock, tick {held['tick']}")
-        p = Page(f"Dusk Knight, working: the light and the grade, the first ruled form. Level one of the first land, {NAMES.get(name, name)}, {w}x{h}")
+        p = Page(f"Dusk Knight, working: the light and the grade, {form}. Level one of the first land, {NAMES.get(name, name)}, {w}x{h}")
         p.text(f"A WORKING PICK, NOT APPROVED: what Brandon has not seen is not approved. ONE state of a run of the real rules ({where}; {held['enemies']} enemies, {held['gems']} gems; "
                f"live: {', '.join(held['shapes']) or 'no shape'}), drawn three ways on the build's own scene and render path. R2 by {win['r2']} (the scene builder's head is not under main). "
                f"The packs are this disk's own cut of the sources. The light of this picture: {lit['lights']} lights, {lit['shadows']} coded shadows, a table of {lit['cols']} by {lit['rows']} cells.")
@@ -87,8 +93,8 @@ def main():
                    ('THE GAME AS IT IS', about(ims['today'], cx, cy, COL, 520), ms(win['cost'], 'today'))])
         p.row([(label, fit(im), []) for label, im in ref])
         record['windows'][name] = rec
-        p.save(f'Dusk Knight - Working - the light and the grade, the first ruled form, {NAMES.get(name, name)}', record)
-    with open(os.path.join(OUT, 'ruled-form.json'), 'w') as f:
+        p.save(f'Dusk Knight - Working - the light and the grade, {form}, {NAMES.get(name, name)}', record)
+    with open(os.path.join(OUT, 'ruled-form-late.json' if late else 'ruled-form.json'), 'w') as f:
         json.dump(record, f, indent=1); f.write('\n')
 
 
