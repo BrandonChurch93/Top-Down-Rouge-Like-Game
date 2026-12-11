@@ -145,12 +145,15 @@ describe('EXPORT CODE on the view hands what can be read of the store (H9)', () 
     expect(map, 'the store is as it was').toEqual(before);
   }, CASE_MS);
 
-  it('a damaged save of which nothing reads: no code is handed, and the press does nothing', async () => {
+  // TURNED by the lead's ruling sb59 (2) of Dec 11, 2026, 8:00 AM MT (the keeper's row O3134: pick 2 of row O3100,
+  // "the press does nothing", is cured): the press is answered in words on the view. What the view then says is
+  // held by tests/app/unread-save-answer.test.ts; here, as before: no code is handed and the store is as it was.
+  it('a damaged save of which nothing reads: no code is handed, and the press is answered on the view', async () => {
     const { before, map, saves, core } = await pageOn(WINDOWS[0]!, 'damaged');
     const handed: string[] = [];
     core.onExport = (code) => { handed.push(code); };
     expect(saves.readableExport(), 'what the test stands on: nothing of the cut records reads').toBeNull();
-    expect(core.act(offersOf('damaged').exportCode)).toBe('none');
+    expect(core.act(offersOf('damaged').exportCode)).toBe('screen');
     expect(handed).toEqual([]);
     expect(core.screen()).toEqual(viewOf('damaged'));
     await saves.retry();

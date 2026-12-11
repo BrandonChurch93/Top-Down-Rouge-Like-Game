@@ -199,11 +199,25 @@ describe('the answer is the view\'s alone, and stands while the view does', () =
       return page;
     };
 
-    it(`${trouble}: the Delete opened over the view does not say it; back on the view it stands still`, async () => {
+    it(`${trouble}: the Delete opened over the view does not say it, and shows each of its steps as over a view that answered nothing; back on the view it stands still`, async () => {
       const { core } = await answered();
+      const { core: plain } = await pageOn(WINDOWS[0]!, trouble);
       expect(core.act(offersOf(trouble).erase)).toBe('screen');
+      expect(plain.act(offersOf(trouble).erase)).toBe('screen');
       expect(core.screen().id).toBe(DELETE);
       expect(says(core, answer), 'the Delete says none of it').toBe(false);
+      const first = composed(core).items;
+      expect(first, 'step one as over a view that answered nothing').toEqual(composed(plain).items);
+      expect(core.view(), 'the Delete is handed its own view, none of the answer').toEqual(plain.view());
+      expect(core.act(GO_ON[STEPS[0]!])).toBe('screen');
+      expect(plain.act(GO_ON[STEPS[0]!])).toBe('screen');
+      expect(composed(core).items, 'what the test stands on: step two is not step one').not.toEqual(first);
+      expect(composed(core).items, 'step two as over a view that answered nothing').toEqual(composed(plain).items);
+      expect(core.view()).toEqual(plain.view());
+      // Cancel leads a step back, and from the first step to the view.
+      expect(core.act(CANCEL)).toBe('screen');
+      expect(core.screen().id).toBe(DELETE);
+      expect(composed(core).items, 'step one again').toEqual(first);
       expect(core.act(CANCEL)).toBe('screen');
       expect(core.screen()).toEqual(viewOf(trouble));
       expect(says(core, answer), 'the view says it still').toBe(true);
@@ -218,6 +232,17 @@ describe('the answer is the view\'s alone, and stands while the view does', () =
       core.exported(true);
       expect(core.screen().id).toBe(TITLE);
       expect(composed(core).items, 'the Title as it was').toEqual(was);
+    }, CASE_MS);
+
+    it(`${trouble}: the view shown anew from outside has answered nothing, from the answered view and after PLAY WITHOUT SAVING`, async () => {
+      for (const left of [false, true]) {
+        const { core } = await answered();
+        if (left) expect(core.act(offersOf(trouble).playOn)).toBe('screen');
+        core.openLive(NOTICE, noticeMoment(trouble, GROUND)!);
+        expect(core.screen(), `${left}`).toEqual(viewOf(trouble));
+        expect(says(core, SAYS[trouble]!), `${left}: its own sentence`).toBe(true);
+        expect(says(core, answer), `${left}: and no answer`).toBe(false);
+      }
     }, CASE_MS);
 
     it(`${trouble}: the next launch on the same store opens the view with its own sentence, and no answer`, async () => {
@@ -275,6 +300,17 @@ describe('the answer is the view\'s alone, and stands while the view does', () =
     expect(core.screen(), 'the view stands anew').toEqual(viewOf('damaged'));
     expect(says(core, SAYS.damaged!), 'with its own sentence').toBe(true);
     expect(says(core, NOTHING), 'and no answer').toBe(false);
+  }, CASE_MS);
+
+  it('a page with no save, a notice shown from outside: a copy told there is no copy of the view\'s, and nothing of it is said', () => {
+    const core = createCore({ window: windowOf(WINDOWS[0]!), seed: SEED });
+    core.openLive(NOTICE, noticeMoment('newer', GROUND)!);
+    expect(core.screen()).toEqual(viewOf('newer'));
+    const was = composed(core).items;
+    core.exported(true);
+    expect(composed(core).items).toEqual(was);
+    expect(says(core, SAYS.newer!)).toBe(true);
+    expect(says(core, COPIED)).toBe(false);
   }, CASE_MS);
 
   it('the Delete done from an answered view: on the new profile a notice shown from outside says its own sentence', async () => {

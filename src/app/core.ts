@@ -81,9 +81,9 @@ import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
 import type { Stages } from './earned-doors';
 import { CLEAR, settlementOf } from './settle';
-import { noticeMoment, press as pressNotice, screens as NOTICE_SCREENS } from '../ui/binders/save_notices';
+import { noticeMoment, press as pressNotice, screens as NOTICE_SCREENS, shownView as noticeShown } from '../ui/binders/save_notices';
 import type { Trouble } from '../ui/binders/save_notices';
-import { bannerBeside, bannerOf, carried, GROUND_OF, laid, NO_GROUND, NOTICE_DEED, RECOVERY_DEED, RECOVERY_GROUND, SETTINGS_GROUND, unreadOf } from './trouble';
+import { bannerBeside, bannerOf, carried, GROUND_OF, laid, NO_GROUND, NOTICE_DEED, RECOVERY_ANSWER, RECOVERY_DEED, RECOVERY_GROUND, SETTINGS_GROUND, unreadOf } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
 import { STATUS_MOMENT } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
@@ -391,6 +391,8 @@ export interface Core {
    * `menu.save.export_done`, "After Export"; GAME-PLAN-settings.md l.68, "Generates and copies the portable
    * account code"), while the Settings still stand on that group. A copy refused shows nothing yet (NOT DONE:
    * what the player sees then is the manager's to say, BUILD-32B 1 (i)).
+   * On the view of a save this build cannot read a copy made is said on the view (the keeper's row O3134;
+   * `answered`, where the rule and its picks are written).
    */
   exported(made: boolean): void;
   /** One call of step() of the rules; false outside a run and after its end. */
@@ -1059,6 +1061,21 @@ export function createCore(options: CoreOptions): Core {
   let viewOwed = false;
   function unreadFound(): void { viewOwed = true; }
   /**
+   * THE VIEW'S ANSWER TO A PRESS ON ITS EXPORT (the keeper's row O3134; the lead's ruling sb59 (2) of Dec 11,
+   * 2026, 8:00 AM MT, which cures pick 2 of row O3100: "the button stays as drawn and the press on EXPORT CODE
+   * is answered in words on the view (the line of menu.save.export_done where a code was made, one new sentence
+   * where nothing reads ...)"): the key of the words the view says, null while it has answered nothing. It is
+   * handed to the view's binder in the screen's view (`Core.view`: the notices' own view, which the binder
+   * shows where it is handed none, and the answer beside it; src/ui/view-answer.ts lays it).
+   * WHERE NOTHING OF THE STORE READS the sentence stands at the press: no code is made (`recoveryPress`).
+   * WHERE A CODE WAS MADE the line stands when the page says the copy was made (`exported`), and not at the
+   * press: "Save code copied." is said of a copy, as on the Settings. A copy refused shows nothing, there as here.
+   * PICKS (the ruling names neither): the answer stands while the view does, over the Delete it opened and back
+   * (the Settings' line stays over the next press too); a copy told while the page stands elsewhere, the Delete
+   * among it, is not said on the view. A view that stands anew has answered nothing (`viewSettled`, `openLive`).
+   */
+  let answered: string | null = null;
+  /**
    * WHERE THE VIEW STANDS AND WHERE IT GIVES WAY, read whenever the menus are shown (`sync`).
    * IT GIVES WAY ON A PAGE THAT READS ONLY, at the launch and whenever the profile goes to another page: the
    * view, or the Delete it opened, is left for the Title with no way back, under the other tab's notice with
@@ -1086,6 +1103,7 @@ export function createCore(options: CoreOptions): Core {
     viewOwed = false;
     const view = recoveryView();
     if (view === null) return;
+    answered = null;
     menuView = undefined;
     menu = view;
   }
@@ -1685,7 +1703,7 @@ export function createCore(options: CoreOptions): Core {
    * does nothing.
    * EXPORT CODE (H9, l.135: "an export of what can be read"): the save's code of the stored account as far as
    * it read (src/app/save/saves.ts, `readableExport`), handed to the page as every Export is; the view stays.
-   * Where nothing of the store reads there is no code: the press does nothing.
+   * Where nothing of the store reads there is no code, and the view says so (`answered`).
    * PLAY WITHOUT SAVING ("playing in memory"): the Title, with no way back to the view; the page plays the new
    * account the save holds in memory, under the banner (`troubleNow`), and the store is as it was.
    * DELETE SAVE ("an explicit reset ... does not wait for an export"): the two-step Delete, the view its way
@@ -1700,7 +1718,7 @@ export function createCore(options: CoreOptions): Core {
     if (step.kind !== 'deed') return 'none';
     if (step.deed.type === RECOVERY_DEED.exportCode) {
       const code = saves.readableExport();
-      if (code === null) return 'none';
+      if (code === null) { answered = RECOVERY_ANSWER.none; return 'screen'; }
       core.onExport?.(code);
       return 'screen';
     }
@@ -3044,6 +3062,8 @@ export function createCore(options: CoreOptions): Core {
       trail.push({ at: { ...menu }, view: menuView });
       menu = at(id, moment ?? id);
       menuView = undefined;
+      // A view of a save this build cannot read, shown so, stands anew: it has answered nothing (`answered`).
+      answered = null;
       fixed = null;
     },
     window: () => win,
@@ -3160,6 +3180,8 @@ export function createCore(options: CoreOptions): Core {
       if (!stand(menu.id, road, view, menu.moment)) menuView = view;
     },
     exported(made) {
+      // On the view of a save this build cannot read the copy of what could be read is said on the view (`answered`).
+      if (made && menu.id === RECOVERY && saves !== null && saves.readableExport() !== null) answered = RECOVERY_ANSWER.made;
       if (!made || menu.id !== SETTINGS || aside) return;
       const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
       const group = SETTINGS_SAVE.slice(GROUP.length);
@@ -3216,7 +3238,7 @@ export function createCore(options: CoreOptions): Core {
       return ui;
     },
     fading,
-    view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menuView),
+    view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menu.id === RECOVERY && answered !== null ? { ...noticeShown(), answer: answered } : menuView),
     state: () => (sim === null ? null : sim.state),
     packThings: () => packThings ?? [],
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
