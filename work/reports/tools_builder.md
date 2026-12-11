@@ -1,5 +1,22 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## ROW O3018, SECOND HEAD 645c0eb7: the record names no host; the head of serveDist says what is not carried. Dec 11, 2026, 12:51 to 12:56 AM MT
+
+THE ORDER: the lead's tb200 (12:51 AM): c6aeec4b taken for the round after the fifth; "the fourth [pick] ... is written at the head of serveDist in one line if it is not there yet"; "THE RECORD OF THE TRUE HOST: I hold the address and it is never written into a mail or the repo; I run node tools/host-sends.mjs once, when your head is on main, and give you the record file. If the record itself would carry the address, say so before then and name a form that does not."
+
+IT DID CARRY IT. READ in c6aeec4b: the record's `measured.of` was the address; the command printed "asking <address> ..." and, for a word that is no address, said the word again; a reason of `unread` took a fetch error's own message, which may name the host. All four are cured in this head rather than only said.
+
+THE HEAD: `agent/tools-o3018` **645c0eb7e1e2de0a33a2e1114ad74862e9013664** = c6aeec4b and two commits: the red 9123bcd035999a006b829f29a6ebf2e7e8831f06 (the test alone), then the cure. The same four files, none other. It REPLACES c6aeec4b on the list.
+
+THE FORM: `measured: { at }`, the time alone; a reason says "the host" where it would say the address asked, the site's address, its origin, its host or its name; the command prints "asking the host for N files" and refuses a word that is no address without repeating it. What the record still holds: the paths of dist/ (the built files' own names), each with the host's cache-control and whether a validator was sent, and the time. UNKNOWN to me whether a cache-control of that host could itself name the host; the common forms do not.
+ONE THING THE TOOL CANNOT KEEP: the address is typed as the command's word, so it stands in that shell's history and in a list of processes while it runs. STATED, not cured; if wanted, the address can come by a variable of the environment instead (not built).
+
+MEASURED, each run alone:
+- RED 9123bcd0: `npx vitest run tests/tools/host-sends.test.ts` exit 1, 5 failed, 15 passed (20).
+- GREEN 645c0eb7: the same, exit 0, 20 passed (20). One line of the red's test was wrong (two reasons in the wrong order; the list is sorted) and is set right in the cure's commit, named there.
+- `npx vitest run tests/tools` (12:53:53 to 12:55:34 AM): exit 0, 42 files, 774 passed (774), 89.93 s. `node tools/skips.mjs --check`: PASS, exit 0. `npm run build`: exit 0, done 12:56:16 AM.
+NOT RUN: as in the entry below (whole npm test, marks, pack makers, gate, whole page check, page-opens).
+
 ## ROW O3018 BUILT: serveDist can send what the host sends, c6aeec4b (for after the fifth). Dec 11, 2026, 12:37 to 12:48 AM MT
 
 THE ORDER: the lead's tb199 (3), 12:27 AM: "an option on serveDist that sends what the host sends, the default not moved and no other test touched, named in the tools own help, so that a slow-line measure can be taken as the host serves." The keeper's number, 12:37 AM: O3018. tools/browser.mjs is mine.
