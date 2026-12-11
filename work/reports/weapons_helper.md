@@ -2,6 +2,88 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## LENT TO THE ENEMIES' BUILDER (wh28): HIS PIECE, SIX CLAUSES IN FIVE FILES AND TWO FILES LAID ANEW, ONE HEAD 8d4decff OVER HIS b63dd250 (Dec 10, 2026, 5:25 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. No file of src/ touched: tests alone. The whole `npm test` was
+NOT RUN, no build was made. Disk 3,048 MB free at the end.
+
+THE HEAD: `agent/weapons_helper-round` **8d4decff71c451f993147a24677029a16902decb**, three commits over the
+enemies' builder's `agent/enemies-boxes` b63dd25096a10169eae1f0ef1eb9701b63e161ee (which holds main caf5e0f3).
+MEASURED pushed: `git ls-remote origin refs/heads/agent/weapons_helper-round` gives that sha.
+
+WHAT THE LEAD ASKED (wh28, 4:58 PM): the failing tests of O1957 and O2253. STATED by the enemies' builder at
+5:00 PM: both rows were DONE by him, tests and cures (542e2abd, 7f986ea2). No test of mine was written for them.
+He handed this piece in their place.
+
+### 1. The walk out (tests/sim/enemies/flanker-round-knight.test.ts, commit ade2325d)
+
+- The clause "never through him" was red for one case over his cure: LA7 Gloam Hound, regular. Its Cut-in card
+  carries the body past the knight's centre; it stands its recovery there; ticks 170 to 175 are its walk OUT.
+- His pick, laid as he worded it: a pursuit that BEGINS inside the knight's circle (the tick before was not
+  pursuit, and the centre was inside) is a walk out. Each such tick must be farther from his centre than the
+  one before, and once out the body is never inside again. Every other tick is judged as before.
+- MEASURED BEFORE on 9b595cec, alone: 1 failed | 32 passed (`/tmp/flank/before-flanker-round-knight.log`).
+- MEASURED AFTER on b63dd250, alone: 33 passed. The test prints "LA7 Gloam Hound, regular: a walk out from
+  where its card left it, ticks 170 to 175 (6)".
+- MEASURED that the turned clause still holds the rule: with his cure taken out of src/ in the working tree
+  (reverse patch, then restored, nothing committed) the file gave 16 failed | 17 passed.
+
+### 2. The five clauses that hung on luck (commit ade2325d)
+
+- New helper `tests/sim/enemies/pair-start.ts`. `pairStartL(bed, e)` is the middle of `minL` to
+  `reachL - minL`, by the card's own numbers, none typed; it throws where the body is not of a pair or the card
+  leaves no room. `pairAtItsStart(bed, e)` sets the body there on its assigned half, holds it still until its
+  tell begins (bound: the arrival grace and the far despawn delay, both read from the data), then lets it go.
+- Used in sand-ridges.test.ts (elite Jackal Raider pair), shatter-shards.test.ts (elite Snow Stalker pair),
+  lingering-bile.test.ts (the elite Leech in the loop, and "a pair claims once"). No expect moved.
+- glamour.hounds.test.ts: see the PICK below.
+
+| File | BEFORE on 9b595cec, alone | AFTER on b63dd250, alone |
+| --- | --- | --- |
+| sand-ridges.test.ts | 1 failed, 43 passed | 44 passed |
+| shatter-shards.test.ts | 1 failed, 42 passed | 43 passed |
+| lingering-bile.test.ts | 2 failed, 16 passed | 18 passed |
+| glamour.hounds.test.ts | 1 failed, 15 passed | 16 passed |
+
+All MEASURED: `npx vitest run <file>`, one file at a time; logs `/tmp/flank/before-*.log`, `/tmp/flank/a2-*.log`.
+
+### 3. PICK (mine, for the lead to rule): the real-fight clause of glamour.hounds.test.ts
+
+- The old clause ran one level and asked that every hound the Hob Horse-Thief lets loose shows a copy.
+- MEASURED cause of the red: on LA7.3 the rule's cap is 1. The first hound's copy is used at tick 1318; the
+  second hound begins its Cut-in at tick 1323 with no place left. Before the cure it was near enough at tick
+  1320 to take the place. So the old expect held by where the body happened to stand, not by the rule.
+- PICK: the clause runs every level of LA7 that holds the Horse-Thief (LA7.3, LA7.5, LA7.7, found from the
+  data). "Each shows a copy" is asked where the cap has a place for every hound. On a level whose cap is
+  smaller, it asks that a hound shows one, that a hound with none is "over", and never more copies at once than
+  the cap.
+- MEASURED: LA7.3 cap 1, 2 hounds, 1 copy, 1 began a card with none; LA7.5 and LA7.7 cap 3, 2 hounds, 2 copies.
+- This is not the enemies' builder's wording ("no expect moved" was his for the pair). It is marked PICK here
+  and in the mails.
+
+### 4. The two files laid anew
+
+- tests/sim/enemies/shove-ride.test.ts (commit ba1e0c3d): my c82831ea's blob 69dceb19, byte for byte.
+  MEASURED over b63dd250, alone: 3 passed.
+- tests/sim/weapons/steel_pulse_loop.test.ts (commit 8d4decff): the weapons' builder's own blob eeca9596 of
+  his 3938e4f0752ab7a7839c77ee00411d1b8543cb43, byte for byte; no line of mine. My 25e755ce does not merge over
+  main's form of that file and is not laid. His YES came at 5:11 PM.
+  MEASURED over b63dd250, alone: 12 passed (988.88 s).
+
+### 5. Type check and yeses
+
+- MEASURED: `npx tsc --noEmit -p tsconfig.json` exit 0, with all the files in the tree, before the commits.
+- MEASURED: the trailer check over 57b00891..HEAD gave 0.
+- Whose yes: the enemies' builder's (owner of tests/sim/enemies/, his own pick) for sand-ridges,
+  shatter-shards and glamour.hounds, whose first writers he says are not live; his own yes for lingering-bile;
+  the weapons' builder's for the steel file.
+
+### 6. NOT RUN
+
+- The whole `npm test`; any build; any file but the seven named, each alone.
+- STILL RED IN HIS TREE, not mine to turn: tests/sim/integration/cut-in-ride.test.ts, its l.356 clause over
+  O778 (4 failed | 50 passed over his src, MEASURED earlier, section below). The contract's builder's.
+
 ## THE KEEPER'S SECOND LOT OF 4:47 PM: THREE CLOSING READS ON MAIN caf5e0f3 (O2670 IN PART, O2624 MET, O2565 MET); AND A RED THAT WAITS AT THE JOIN OF THE ENEMIES' HEAD (Dec 10, 2026, 4:50 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. Nothing pushed but this record: no src moved, no test laid or
