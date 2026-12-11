@@ -16,6 +16,8 @@ proof/flash-guide/. This script:
 It STOPS unless: every run's pictures are of the painter as it stands; the three lays of a run are of one ride and one stretch; the
 reduced files are of the stretch's length.
   python3 assets-src/rider/flash-guide.py --tool <the tool's file> [--folder out/work/guide-knight]
+  python3 assets-src/rider/flash-guide.py --tool <the tool's file> --windows   (the four windows, today's alone: proof/flash-guide-windows.json;
+                                                                               no reduced file is read, see `windows` below)
 The reduced files are scratch and go after it; to make the record anew the rides are ridden again (the prober's go).
 """
 import argparse
@@ -57,16 +59,74 @@ def prose(node, name):
     return None
 
 
+def figures(m):
+    return {'mostFlashes': m['mostFlashesOfABlockInAOneSecondPeriod'], 'pxInOneField': m['byThePlace']['thatWithinOneField_px'],
+            'shareOfTheSafeArea': m['byThePlace']['shareOfTheSafeArea'], 'overByThePlace': m['byThePlace']['over'],
+            'shareByTheMoment': m['byTheMoment']['shareOfTheSafeArea'], 'overByTheMoment': m['byTheMoment']['over'],
+            'overRed': m['red']['over'], 'over': m['overTheGuidesBar']}
+
+
+def windows(a, tool_bytes, g):
+    """--windows: THE FOUR WINDOWS WITH THE SHAKE AS SHIPPED, TODAY'S FLASH ALONE (the lead's kp42 of Dec 11, 2026, 2:53 AM MT: `ONE mail to
+    me with the verdict a window, over or not over`). No reduced file is read: the tool's figures out of its raw record of each window and the
+    facts of each ride out of the driver's own record of it. It stops unless every ride is of the painter as it stands."""
+    folder = ROOT / a.folder
+    painter = hashlib.sha256((ROOT / 'src/world/rider/index.ts').read_bytes()).hexdigest()
+    rows = []
+    for key, size in json.loads((ROOT / 'config/showcase.json').read_text())['windows'].items():
+        if not isinstance(size, dict):
+            continue  # a note among the windows is no window
+        names = [f'ride-{key}-today.json', f'ride-{key}-today-h1.json']
+        ride = next((json.loads((folder / n).read_text()) for n in names if (folder / n).exists()), None)
+        if ride is None:
+            die(f'{key}: no record of its ride of today\'s flash with the shake')
+        if ride['painterSha256'] != painter:
+            die(f'{key}: its pictures are not of the painter as it stands; ride again')
+        if ride.get('reduceMotion') or ride['lay'] != 'today' or ride['flashing'] != 'on':
+            die(f'{key}: not today\'s flash with Flashing on and the shake as shipped')
+        probe = json.loads((HERE / 'proof' / 'flash-guide' / f'probe-{key}.json').read_text())
+        ends = [h['step'] for h in probe['hits'] if h['end'] is not None] + ([probe['after']['step']] if probe.get('after', {}).get('end') is not None else [])
+        raw_name = f'record-knight-{key}.json'
+        raw_bytes = (HERE / 'proof' / 'flash-guide' / raw_name).read_bytes()
+        m = json.loads(raw_bytes)['words']['today']
+        if m['pictures'] != ride['steps'] or ride['steps'] != g.STRETCH_STEPS:
+            die(f'{key}: {m["pictures"]} pictures were counted, the stretch is {ride["steps"]}')
+        rows.append({
+            'window': key, 'width': ride['width'], 'height': ride['height'], 'reduceMotion': False, 'flashing': ride['flashing'], 'lay': ride['lay'],
+            'replay': ride['replay'], 'field': ride['field'], 'sameData': ride['sameData'], 'hz': ride['hz'],
+            'riddenAs': 'as stored to his first hit, then the stick let go (riderLevel.letGo): he stands and the foes of the ride reach him',
+            'firstHitAsStoredOnStep': ride['firstHitAsStored']['step'], 'painterSha256': painter, 'browser': ride['browser'], 'drawing': ride['drawing'],
+            'from': ride['from'], 'to': ride['to'], 'pictures': ride['steps'], 'hitsInside': ride['hitsInside'],
+            'runEndsOnStep': min(ends) if ends else None, 'riddenInTwoHalves': ride.get('half') is not None,
+            'fewestStepsBetweenTwoHitsOfTheStandingRide': ride['fewestStepsBetweenTwoHits'],
+            'toolRecord': f'proof/flash-guide/{raw_name}', 'toolRecordSha256': hashlib.sha256(raw_bytes).hexdigest(), 'word': 'today', 'tool': figures(m),
+        })
+        print(f'{key}: steps {ride["from"]} to {ride["to"]}, hits {ride["hitsInside"]}; {m["byThePlace"]["shareOfTheSafeArea"]} of the safe area; OVER {m["overTheGuidesBar"]}', flush=True)
+    out = HERE / 'proof' / 'flash-guide-windows.json'
+    out.write_text(json.dumps({
+        'status': LINE,
+        'note': 'MADE BY assets-src/rider/flash-guide.py --windows. A MEASURE OF PICTURES, NO LOOK: today\'s flash at a hit with the shake as shipped, Flashing on, the effects '
+                'painter\'s count of each window, copied from his tool\'s raw records beside this file. EACH WINDOW IS ITS OWN RIDE\'S STRETCH and holds its own count of hits.',
+        'tool': {'path': 'assets-src/fx-flare/flash_guide.py', 'branch': 'agent/world-effects-looks', 'blobSha1': hashlib.sha1(b'blob %d\0' % len(tool_bytes) + tool_bytes).hexdigest(),
+                 'stretchSteps': g.STRETCH_STEPS},
+        'windows': rows,
+    }, indent=1) + '\n')
+    print(out, flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--tool', required=True)
     ap.add_argument('--folder', default='out/work/guide-knight')
+    ap.add_argument('--windows', action='store_true')
     a = ap.parse_args()
     tool_bytes = Path(a.tool).read_bytes()
     spec = importlib.util.spec_from_file_location('flash_guide', a.tool)
     g = importlib.util.module_from_spec(spec)
     sys.dont_write_bytecode = True
     spec.loader.exec_module(g)
+    if a.windows:
+        return windows(a, tool_bytes, g)
     folder = ROOT / a.folder
     per_s = g.hz()
     painter = hashlib.sha256((ROOT / 'src/world/rider/index.ts').read_bytes()).hexdigest()
@@ -123,10 +183,7 @@ def main():
             over = got[lay]['over'].any(0)
             words[name + word_suffix] = {
                 'lay': lay,
-                'tool': {'mostFlashes': m['mostFlashesOfABlockInAOneSecondPeriod'], 'pxInOneField': m['byThePlace']['thatWithinOneField_px'],
-                         'shareOfTheSafeArea': m['byThePlace']['shareOfTheSafeArea'], 'overByThePlace': m['byThePlace']['over'],
-                         'shareByTheMoment': m['byTheMoment']['shareOfTheSafeArea'], 'overByTheMoment': m['byTheMoment']['over'],
-                         'overRed': m['red']['over'], 'over': m['overTheGuidesBar']},
+                'tool': figures(m),
                 'mine': {'differsFromTodayOnPictures': np.nonzero(differs)[0].tolist(),
                          'blocksOverThreeInAnySecond': int(over.sum()), 'ofThemHis': int((over & his).sum()),
                          'withoutTheFlashPictures': {'blocks': int(without.sum()), 'his': int((without & his).sum())},

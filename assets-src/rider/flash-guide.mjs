@@ -103,7 +103,7 @@ try {
     if (steps.length < 2) throw new Error(`${key}: fewer than two hits fell on the standing knight`);
     // the stretch, chosen by the ride and no eye: of the stretches of `count` steps in a row that begin `before` steps
     // before a hit AND HOLD NO END OF THE RUN, the one that holds the most hits on him; of equals the earliest.
-    // (Dec 11, 2026, 2:47 AM MT, the iPad: the stretch of the most hits there holds his fall; a stretch that the
+    // (Dec 11, 2026, the iPad's ride of the lead's kp42: the stretch of the most hits there holds his fall; a stretch that the
     // check below would refuse is no candidate. Where no stretch held an end, as in the computer's and the upright
     // phone's rides, the choice is what it was.)
     const ended = stood.hits.find((h) => h.end !== null);

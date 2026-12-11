@@ -142,3 +142,67 @@ describe("the record of the knight's own flash at a hit under the one method of 
     for (const w of Object.values(run('phoneUpright').words)) expect(w.tool.over).toBe(false);
   });
 });
+
+// THE FOUR WINDOWS WITH THE SHAKE AS SHIPPED, TODAY'S FLASH ALONE (the lead's kp42 of Dec 11, 2026, 2:53 AM MT: `ride the
+// iPad and the sideways phone, todays alone, with the shake, in halves ... ONE mail to me with the verdict a window, over
+// or not over`). assets-src/rider/flash-guide.py --windows lays the tool's verdict of each window into one record.
+interface WinRow {
+  window: string; width: number; height: number; reduceMotion: boolean; flashing: string; lay: string; replay: string; hz: number; painterSha256: string;
+  from: number; to: number; pictures: number; hitsInside: number[]; runEndsOnStep: number | null; fewestStepsBetweenTwoHitsOfTheStandingRide: number;
+  toolRecord: string; toolRecordSha256: string; word: string; tool: Tool;
+}
+interface WinRec { status: string; tool: { path: string; blobSha1: string; stretchSteps: number }; windows: WinRow[] }
+const windowsRecord = (): WinRec => json<WinRec>(DIR, 'proof', 'flash-guide-windows.json');
+
+describe("the record of the four windows: today's flash at a hit with the shake as shipped, the tool's verdict a window", () => {
+  it('holds every window of the game in the order of the config, each at its own size, of the painter as it stands, and the status line', () => {
+    const { windows } = json<{ windows: Record<string, { width: number; height: number }> }>(ROOT, 'config', 'showcase.json');
+    const painter = createHash('sha256').update(readFileSync(join(ROOT, 'src', 'world', 'rider', 'index.ts'))).digest('hex');
+    expect(windowsRecord().status).toBe(STATUS);
+    expect(windowsRecord().tool.blobSha1).toBe(record().tool.blobSha1);
+    // a note among the windows of the config is no window
+    expect(windowsRecord().windows.map((w) => w.window)).toEqual(Object.keys(windows).filter((k) => typeof windows[k] === 'object'));
+    for (const w of windowsRecord().windows) {
+      expect([w.width, w.height], w.window).toEqual([windows[w.window]!.width, windows[w.window]!.height]);
+      expect(w.painterSha256, w.window).toBe(painter);
+      expect([w.lay, w.flashing, w.reduceMotion, w.hz], w.window).toEqual([TODAY, 'on', false, stepHz()]);
+    }
+  });
+
+  it("every window's stretch is the tool's, holds hits as close as the rules allow and no closer, and no end of the run", () => {
+    const safety = settingNumber(SAFETY) * stepHz();
+    for (const w of windowsRecord().windows) {
+      expect(w.pictures, w.window).toBe(windowsRecord().tool.stretchSteps);
+      expect(w.to - w.from + 1, w.window).toBe(w.pictures);
+      expect(w.fewestStepsBetweenTwoHitsOfTheStandingRide, w.window).toBe(safety);
+      expect(w.hitsInside.length, w.window).toBeGreaterThan(1);
+      expect(Math.min(...w.hitsInside.slice(1).map((s, i) => s - w.hitsInside[i]!)), w.window).toBeGreaterThanOrEqual(safety);
+      for (const s of w.hitsInside) { expect(s, w.window).toBeGreaterThan(w.from); expect(s, w.window).toBeLessThanOrEqual(w.to); }
+      if (w.runEndsOnStep !== null) expect(w.runEndsOnStep, w.window).toBeGreaterThan(w.to);
+    }
+  });
+
+  it("its copies of the tool's figures are the raw records', which lie beside it by their sha256", () => {
+    for (const w of windowsRecord().windows) {
+      const bytes = readFileSync(join(DIR, w.toolRecord));
+      expect(createHash('sha256').update(bytes).digest('hex'), w.window).toBe(w.toolRecordSha256);
+      const raw = JSON.parse(bytes.toString('utf8')) as Raw;
+      const m = raw.words[w.word]!;
+      expect(raw.line, w.window).toBe(STATUS);
+      expect(m.pictures, w.window).toBe(w.pictures);
+      expect(w.tool, w.window).toEqual({
+        mostFlashes: m.mostFlashesOfABlockInAOneSecondPeriod, pxInOneField: m.byThePlace.thatWithinOneField_px, shareOfTheSafeArea: m.byThePlace.shareOfTheSafeArea,
+        overByThePlace: m.byThePlace.over, shareByTheMoment: m.byTheMoment.shareOfTheSafeArea, overByTheMoment: m.byTheMoment.over, overRed: m.red.over, over: m.overTheGuidesBar,
+      });
+    }
+  });
+
+  it("what the tool said, a window: the computer's and the offers' records agree, and of the four windows the computer alone is over", () => {
+    for (const w of windowsRecord().windows) {
+      const first = record().runs.find((r) => r.window === w.window && !r.reduceMotion);
+      if (first) expect(w.tool, w.window).toEqual(Object.values(first.words).find((x) => x.lay === TODAY)!.tool);
+    }
+    expect(windowsRecord().windows.filter((w) => w.tool.over).map((w) => w.window)).toEqual([offers().windows[0]]);
+  });
+});
+
