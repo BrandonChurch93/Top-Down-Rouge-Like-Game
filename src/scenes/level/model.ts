@@ -25,6 +25,7 @@ import type { LaidBox, PaintedBox } from './measure';
 import type { WorldPainter } from '../../contracts/world';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
+import { ShotBy } from './shot-by';
 import { ShotFlights } from './shot-flights';
 import { BoltPaths, flownBefore, namedAfter, stepOf } from './bolt-paths';
 import type { BoltPath } from './bolt-paths';
@@ -1044,6 +1045,9 @@ export class SceneModel {
   private readonly skylordBlocks = new SkylordBlocks();
   private fightNow: BossFight | null = null;
   private readonly shotFlights = new ShotFlights();
+  /** Whose missile each shot is (shot-by.ts; src/contracts/world.ts, WorldItem.by). */
+  private readonly shotBy = new ShotBy();
+  private readonly sawBody = (id: number): string | undefined => this.moments.bodyOf(id);
   /** The lines of the bolts the rules lay as several pieces, kept from their tell (bolt-paths.ts). */
   private readonly boltPaths = new BoltPaths();
   /** The bodies that left through a gate and are drawn on (gate-leaving.ts; O1082). */
@@ -1322,6 +1326,7 @@ export class SceneModel {
     this.skylordBlocks.reset();
     this.fightNow = null;
     this.shotFlights.reset();
+    this.shotBy.reset();
     this.boltPaths.reset();
     this.gateLeavers.reset();
     this.riderFlashUntil = 0;
@@ -1855,6 +1860,8 @@ export class SceneModel {
     // A boss's part that left with its killed boss (T51; bodies.ts, partsFell): kept as a dead body by the
     // frame's record of its leaving, on the step of the kill, before the look below forgets the part.
     this.moments.partsFell(state.departed);
+    // Whose missile each shot is (shot-by.ts): before the bodies' memory forgets the ones that went in this tick.
+    this.shotBy.tick(state, this.sawBody);
     this.moments.tick(state);
     // The rider's turn: the tick his facing is another than at the tick before.
     const faces = state.rider.facing;
@@ -3677,7 +3684,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
-    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined;
+    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined; it.by = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -6121,6 +6128,8 @@ export class SceneModel {
       it.y2 = s.y0;
       // Its way, and with the scene's memory of its flight the bow's mouth and the way flown (shot-flights.ts).
       const flight = this.shotFlights.of(h.id);
+      // Whose missile it is (shot-by.ts; src/contracts/world.ts, WorldItem.by): absent where there is none to say.
+      it.by = this.shotBy.of(h.id);
       const stepX = s.x1 - s.x0;
       const stepY = s.y1 - s.y0;
       it.angle = stepX !== 0 || stepY !== 0 ? Math.atan2(stepY, stepX) : flight !== undefined ? flight.way : 0;

@@ -31,7 +31,7 @@
 // - "any mark inside it is drawn on top of the haze" (l.140): the picture's.
 // - "Helpers can still reach you in the cloud" (l.139): the cloud is no solid and no hazard, so nothing of
 //   the enemies' reads it.
-import { kitCardNumber, soundCues } from '../../data/index';
+import { cueNumber, kitCardNumber } from '../../data/index';
 import type { BossFight, Json, Tick } from '../contract/index';
 import { sayMoment } from './beats';
 import { dist, laySignOwn, signOwn } from './role';
@@ -68,28 +68,21 @@ export function dustOwn(fight: BossFight): DustOwn {
   return signOwn<DustOwn>(fight, LOST_IN_THE_DUST_KEY);
 }
 
-/** The signature's name, as its card writes it (l.136) and as the plan's sound list names its key poses by. */
+/** The signature's name, as its card writes it (l.136). */
 const NAME = 'Lost in the Dust';
 
-/**
- * The key pose the plan's sound list names after a phrase in one of its rows (the data's `plays_when`:
- * "... Lost in the Dust key 3", "the end of the Lost in the Dust window (key 4)"); 0 where no row holds the
- * phrase with a whole number after it. The number is the list's, read here, typed nowhere.
- */
-function keyAfter(phrase: string): number {
-  for (const row of Object.values(soundCues as Readonly<Record<string, Record<string, string | number | null>>>)) {
-    const after = String(row['plays_when'] ?? '').split(phrase)[1];
-    const n = after === undefined ? 0 : Number.parseInt(after, 10);
-    if (Number.isInteger(n) && n > 0) return n;
-  }
-  return 0;
-}
+/** The data's name of a key pose of the search in a cue's row of the plan's sound list (views.cueNumbers). */
+const KEY = 'lostInTheDustKey';
+/** The eye-spots flash ("... Lost in the Dust key 3"). */
+const EYES = 'B319';
+/** The wings fan the dust away ("the end of the Lost in the Dust window (key 4)"). */
+const FAN = 'B317';
 
 /** Lost in the Dust, for the Skylord's role: `skylord(frame, [lostInTheDust()])`. */
 export function lostInTheDust(): Signature<SkylordSeams> {
   // The key pose of the search the eye-spots flash at, and the search's last key pose: its count of keys.
-  const eyesKey = keyAfter(`${NAME} key `);
-  const lastKey = keyAfter(`${NAME} window (key `);
+  const eyesKey = cueNumber(EYES, KEY);
+  const lastKey = cueNumber(FAN, KEY);
   return {
     land: 7,
     role: 'Skylord',
@@ -123,7 +116,7 @@ export function lostInTheDust(): Signature<SkylordSeams> {
           // said where the cloud is taken away, on the first tick the search is seen to be over: the tick
           // after the stand's last. A search broken off (a Rise again) ends the same way: the cloud goes
           // and the fan is said. To undo: the call.
-          sayMoment(ctx, body, 'B317');
+          sayMoment(ctx, body, FAN);
         } else if (lost && tick === role.from + Math.floor(((role.until - role.from) * (eyesKey - 1)) / lastKey)) {
           // "moth_eyes_blink ... Dread form look ...: wherever the plain form flashes its eye-spots (...
           // Lost in the Dust key 3)" (the cue B319 of the plan's sound list; the card, l.141: "3, antennae

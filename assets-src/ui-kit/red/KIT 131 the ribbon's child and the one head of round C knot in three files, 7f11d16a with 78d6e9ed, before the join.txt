@@ -1,0 +1,14 @@
+GIT_NO_LAZY_FETCH=1 git merge-tree --write-tree --name-only 7f11d16a96191334dd8658749080f0ba0ae0c7e3 78d6e9ed38fbd26194c31577bde043901aca87b6 ; exit 1; read 2:03 AM MT, Dec 10, before the join was made
+1e7ee7d65994b631974746ab307185f0cea32d2d
+assets-src/ui-kit/lossless/index.json
+public/assets/ui/pack.json
+work/reports/kit_builder.md
+
+Auto-merging assets-src/ui-kit/lossless/index.json
+CONFLICT (content): Merge conflict in assets-src/ui-kit/lossless/index.json
+Auto-merging pipeline/art/ui_kit.mjs
+Auto-merging public/assets/ui/kit/register.json
+Auto-merging public/assets/ui/pack.json
+CONFLICT (content): Merge conflict in public/assets/ui/pack.json
+Auto-merging work/reports/kit_builder.md
+CONFLICT (content): Merge conflict in work/reports/kit_builder.md

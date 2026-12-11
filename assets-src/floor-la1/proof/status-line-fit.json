@@ -1,0 +1,42 @@
+{
+ "made": "python3 assets-src/floor-la1/status_line.py",
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "pages": [
+  {
+   "script": "assets-src/floor-la1/proof_lay.py",
+   "sha256": "2885368637e1d68175a516e9dc4b1dcb458747573a8c1b1943fc33e4c7bfd95e",
+   "width": 1792,
+   "margin": 28,
+   "font": "DejaVuSans.ttf",
+   "size": 14,
+   "at": "the foot, its fourth line",
+   "room_px": 1736,
+   "line_px": 1227.55,
+   "fits": true
+  },
+  {
+   "script": "assets-src/floor-la1/proof_crowd.py",
+   "sha256": "2277ec92db2dace4ab2873cdd3a82650d1fd8a619cf02db9d62956e63623246e",
+   "width": 1880,
+   "margin": 14,
+   "font": "DejaVuSans.ttf",
+   "size": 13,
+   "at": "the head, its last line (the least width the page can have)",
+   "room_px": 1852,
+   "line_px": 1139.38,
+   "fits": true
+  },
+  {
+   "script": "assets-src/walls-la1/proof.py",
+   "sha256": "ce4bbded3f008d1ac1fe3795151250de7f19d01d4a99c18b494b2cc14090cf68",
+   "width": 3000,
+   "margin": 28,
+   "font": "DejaVuSans-Bold.ttf",
+   "size": 24,
+   "at": "the foot, the closing line",
+   "room_px": 2944,
+   "line_px": 2383.28,
+   "fits": true
+  }
+ ]
+}

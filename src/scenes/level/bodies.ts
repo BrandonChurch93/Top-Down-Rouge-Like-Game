@@ -587,6 +587,15 @@ export class BodyMoments {
     return kept;
   }
 
+  /**
+   * The data's id of the body `id` (Enemy.body) as the scene saw it alive at its last tick; undefined for a
+   * body it holds no more (shot-by.ts: whose missile a shot is).
+   */
+  bodyOf(id: number): string | undefined {
+    const m = this.memo.get(id);
+    return m && m.body !== '' ? m.body : undefined;
+  }
+
   /** The radius of the body `id` at the last tick the scene saw it alive; undefined where it never did. */
   radiusOf(id: number): number | undefined {
     const m = this.memo.get(id);
