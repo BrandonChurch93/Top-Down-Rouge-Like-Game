@@ -42,6 +42,20 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 248, 12:08 PM MT, Dec 11: edge-ends-many.test.ts IS COMMITTED AND PUSHED, 52 ROWS (TESTS ALONE). OF THE 375, 310 STILL PASS. THE SWEEP GOES ON ROW BY ROW, EACH ROW WRITTEN HERE AS IT IS MADE.
+
+Clock reads: 12:04:25 PM (the file run), 12:06 PM (the push read back), 12:08 PM (this block).
+
+THE COMMIT: 503d175115, `tests/world/marks/edge-ends-many.test.ts` alone, 562 lines. No src changed.
+
+MEASURED: the file alone, 52 rows green, 2.6 s (12:04 PM, the real tree); `tsc --noEmit` clean. The kill measure of 10:53 AM (`out/work/marks/a20/results/edge-ends.ts.kill-many2.jsonl`, `a41/kill-many2.log`, the same file as committed: last written 10:25 AM): of the 375 that pass every quick test, 65 fail on it and 310 pass. By function (`a41/ctx-run2.txt`): rampsOf 68, stretchesOf 54, linesOf 44, frameOf 37, edgeEnds 33, apart 18, covered 11, roomsOf 10, through 9, wayAt 9, the rest 17.
+
+MY OWN FAULT: at 12:05 PM I ran `node tools/clock.mjs` for the hour; it wrote `kit/CLOCK.json`. I put the file back (`git checkout`) before the commit; nothing of it is pushed. The hour is read by `date` from here on.
+
+STILL RUNNING: the quick pass of hole.ts (`sweep6.sh`), started before this block; not read here.
+
+THE ROWS OF THE SWEEP (newest last; each line is written when its row is green):
+
 ## MARKS 247, 10:06 AM MT, Dec 11: A JOURNAL LINE. A NEW TEST FILE FOR edge-ends.ts STANDS ON MY DISK, NOT COMMITTED: 22 ROWS, AND ONLY 30 OF THE 375 FAIL ON IT. SHARPER ROWS COME NEXT.
 
 Clock reads: 9:20:57 AM, 9:22:25 AM (the measure started), 9:36:26 AM, 9:41:07 AM, 9:54:22 AM, 10:03:18 AM, 10:03:54 AM (the measure ended, its own print), 10:05:16 AM, 10:06:52 AM (this block).
