@@ -2,6 +2,119 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE KEEPER'S DEAL OF 3:15 AM: SIX ROWS OF WEAPONS DRAWN OVER THE KNIGHT, MEASURED ON THE BUILT PAGE OF trial/t65 48134a75 BY PRESSES: 12 OF 12 HOLD (Dec 11, 2026, 4:17 AM MT)
+
+The keeper's deal of Dec 11, 2026, 3:15 AM MT (by the lead's pm247): the cures of the fifth measured on the BUILT
+PAGE of the candidate by real presses, one line a row, HOLDS or DOES NOT HOLD, with the window; rows O2595, O2676,
+O2635, O2636, O2637, O2638 (work/OWED.md at e3029862 on agent/phase2-map, read there), computer and upright phone.
+It is a measure of which is drawn over which; it calls no painted look finished. NO GAME CODE CHANGED, no commit
+but this record, MANIFEST not moved, no whole npm test (NOT RUN), no PICK of the game.
+
+**Built**: `npm run build` on a detached checkout of trial/t65
+**48134a751e519e41ee13a3d457dd3d83fe8d057f**, begun 3:22 AM MT, exit 0 ("dist/ holds 1037 files, 162328271 bytes");
+the ONE build. MEASURED: `git ls-remote origin refs/heads/trial/t65` read 48134a75 again at 4:15 AM; the three cure
+commits 3a37bc22, 2237e9fc, d5bce6fe are ancestors of it (`git merge-base --is-ancestor`, three times 0). The page's
+`info()` carries no commit field (UNKNOWN from the page which sha it is; the sha is the checkout's); its dataHash
+d04f2961e7e40aa4a0978afd1472ee28d16babdd415e2adb2b30d1a6ea17c6a2. Browser 159.0.8154.6, software GL.
+
+### The table (MEASURED: each line is three moments of one ride on the built page)
+
+| row | pair | window | ride (tag) | seed | steps of the 3 moments | foes up the screen | pictures of the pair crossing his box: UNDER / AMONG / OVER, a moment | verdict |
+|---|---|---|---|---|---|---|---|---|
+| O2595 | Blight Curse, thread | wide | O2595-wide | 20261202 | 2571, 2950, 3162 | 1, 2, 0 | 6/0/0; 2/0/0; 2/0/0 | HOLDS |
+| O2595 | Blight Curse, thread | phoneUpright | O2595-phoneUpright | 20261202 | 2569, 3049, 3357 | 0, 2, 1 | 2/0/0; 2/0/0; 2/0/0 | HOLDS |
+| O2676 | Static Charge, crackles | wide | O2676-wide | 20261202 | 3841, 3961, 4081 | 1, 0, 1 | 8/0/0; 6/0/0; 18/0/0 | HOLDS |
+| O2676 | Static Charge, crackles | phoneUpright | O2676-phoneUpright | 20261202 | 4023, 4154, 4283 | 0, 10, 2 | 8/0/0; 6/0/0; 8/0/0 | HOLDS |
+| O2635 | Saint's Ray, beam | wide | O2635-wide | 20261202 | 1462, 1602, 1830 | 17, 2, 1 | 5/0/0; 8/0/0; 5/0/0 | HOLDS |
+| O2635 | Saint's Ray, beam | phoneUpright | O2635-phoneUpright | 20261202 | 2527, 2659, 2817 | 0, 11, 0 | 5/0/0; 5/0/0; 5/0/0 | HOLDS |
+| O2636 | Cathedral of Dawn, star | wide | O2636-wide | 20261202 | 26252, 26423, 26708 | 3, 5, 10 | 8/0/0; 4/0/0; 9/0/0 | HOLDS |
+| O2636 | Cathedral of Dawn, star | phoneUpright | O2636c1-phoneUpright | 20261202 | 28229, 28349, 28529 | 1, 0, 0 | 8/0/0; 4/0/0; 4/0/0 | HOLDS |
+| O2637 | Spiked Flail, chain | wide | O2637-wide | 20261202 | 2393, 2585, 2777 | 10, 0, 5 | 5/0/0; 5/0/0; 5/0/0 | HOLDS |
+| O2637 | Spiked Flail, chain | phoneUpright | O2637-phoneUpright | 20261202 | 2627, 2819, 3011 | 1, 4, 0 | 5/0/0; 5/0/0; 5/0/0 | HOLDS |
+| O2638 | Comet Flail, chain | wide | O2638c1-wide | 20261203 | 25041, 25161, 25281 | 3, 4, 2 | 2/0/0; 2/0/0; 2/0/0 | HOLDS |
+| O2638 | Comet Flail, chain | phoneUpright | O2638c0-phoneUpright | 20261202 | 33035, 33155, 33275 | 5, 1, 4 | 4/0/0; 4/0/0; 4/0/0 | HOLDS |
+
+"UNDER" is a picture of the pair that crosses the knight's box and is drawn BEFORE the first of his pictures
+(`mount-*`, `rider/*`: tail, horse, mane, cape, knight and their edges; 10 nodes, up to 13 with a mutation's
+wings and ring);
+"AMONG" between his first and last; "OVER" after his last. **In all 36 moments: AMONG 0, OVER 0, and UNDER never 0.**
+Windows as the page said them: `wide` = family `computer`, 1920x1080; `phoneUpright` = family `upright_phone`,
+capRow `phone`, 1179x2556. Commands: `python3 /tmp/t65/analyse.py '<pack>' '/tmp/t65/out/<tag>-m*.json'` (painted
+packs) and `python3 /tmp/t65/analyse_g.py '/tmp/t65/out/<tag>-m*.json'` (the two beams).
+
+One line a row:
+- O2595 Blight Curse's thread (`fx-curse/vine`, `fx-curse/strike`): computer HOLDS, upright phone HOLDS.
+- O2676 Static Charge's crackles (`fx-bell/strike` round the knight; the Thunder Bell he carries to reach Storm
+  stage 1 lays the same picture, both counted): computer HOLDS, upright phone HOLDS.
+- O2635 Saint's Ray's beam (plain Graphics leaves, no painted pack): computer HOLDS, upright phone HOLDS.
+- O2636 Cathedral of Dawn's star (plain Graphics leaves; its smoke `fx-cathedral/smoke` is under him too, 1 or 2
+  nodes a moment, 0 over): computer HOLDS, upright phone HOLDS.
+- O2637 Spiked Flail's chain (`fx-flail/chain`, `fx-flail/ball`): computer HOLDS, upright phone HOLDS.
+- O2638 Comet Flail's chain (`fx-flail/chain` with `fx-comet/wreath`, `ball`, `tail`): computer HOLDS, upright
+  phone HOLDS.
+
+By eye too (MEASURED: ten stills of the knight's cell read, 360 px cut at 2x): O2637-wide-m1, O2595-phoneUpright-m2,
+O2676-wide-m1, O2635-wide-m1 and -m2, O2635-phoneUpright-m2, O2636-wide-m1, O2636c1-phoneUpright-m1,
+O2638c1-wide-m1, O2638c0-phoneUpright-m1: in each the chain, vine, crackle or beam passes BEHIND horse and rider.
+The stills are in /tmp/t65/out of this seat (72 PNG, 178 MB; a whole one is over 3,000,000 B): none committed.
+
+### How it was measured (my piece; the numbers below are the measure's, none is the game's)
+
+- The ride is playproof's own `--live` ride on the built site in the driven drive
+  (`?mode=capture&window=<w>&scene=game`): the state-reading rider of bots/policy.ts, whose every steer and card
+  pick goes out as a device event (keyboard on `wide`, touch on `phoneUpright`). I rode it from an untracked scratch
+  copy of tools/playproof.mjs (tools/_t65pp.mjs: 100 lines of `diff`; made by asserted single replacements; never
+  committed; REMOVED before I left the checkout, with the out/work/playproof it wrote; `git status --porcelain` 0).
+- What the copy adds: (a) the rider presses the card of the weapon asked when a hand shows it (Mind.holds, the
+  rider's own switch); (b) Pixi's own `__PIXI_RENDERER_INIT__` hook keeps the container last drawn (the page has no
+  door for the scene's list); (c) at a MOMENT the page is drawn, its draw tree is walked in children order (leaf
+  class, label, texture label, bounds, alpha) and written with the page's own `gamePng`; (d) after three moments
+  the ride stops (playproof then prints FAIL "T65 ENOUGH": that word is the stop's, not the measure's).
+- A MOMENT: a live shape of the weapon asked, no overlay, its root within 1 L of the knight, its far end at least
+  1 L up the screen and within 25 degrees of straight up (the Storm: at the knight; the Comet: its ball within 4 L),
+  120 ticks at least between two, three a ride. "Foes up the screen" counts foes within 8 L above him.
+- Children order is draw order here: MEASURED `git grep -n -E "RenderLayer|sortableChildren|zIndex" 48134a75 -- src`
+  gives 2 lines, both a type's name in src/scenes/level/flat-picture.ts, no use; and the ten stills agree.
+- The beams (O2635, O2636) are untextured Graphics, so the pack's label cannot name them. A leaf is OF THE BEAM
+  when it lies inside the moment's own shape laid on the screen by the moment's own view, widened by 60 px, and is
+  at least half its long side; every other Graphics leaf at or after his first node that crosses his box is listed:
+  2 small leaves in each of two moments of O2635-wide (43 px at most), which the stills show as a foe's mark
+  and a gem; 0 of 100 px or more anywhere.
+
+### What was NOT a press (said plainly)
+
+- Every ride: `seedNextRun(seed)` and `openScreen('title','first_ride')` (playproof's own way to the Title); the
+  Ride button, every steer, every card and every chest answer were device events.
+- O2595, O2676, O2637 (6 rides): a new save's FIRST RIDE begun by the Ride press, seed 20261202 (the config's):
+  moments between step 2393 and step 4283, that is inside the first 72 seconds of play at 60 steps a second.
+- O2635, O2636 (4 rides that count): begun by the page's door `window.game.core.rideAt('LA6.3', true)`, with
+  `keptAlive` (the rules' test switch), because saints_ray is in no fresh save's pool (LA6.3 lends it). The start
+  is NOT a press; all after it is.
+- O2638 (2 rides that count): begun by `rideAt('LA1.1', true)`, the first ride's level with `keptAlive`. By
+  presses alone the Comet was NOT reached: the first ride by the Ride press ended on `wide` in death at step 28412
+  (Spiked Flail evolved, Fireball rank 3) and on `phoneUpright` in Clear at step 41472 (both parents at rank 5, no
+  chest after). So for O2638 "the first ten minutes" was not met by this rider; the order of drawing was.
+- The chest: the standing rider presses a chest's FIRST card (bots/policy.ts `answerChest`), and evolutions stand
+  before fusions (src/sim/weapons/recipes.ts `readIn`), so two phone rides of LA6.3 (seeds 20261202, 20261203;
+  Clear at steps 49638, 45079) made evolutions and never the Cathedral. From 4:03 AM the scratch rider presses the
+  fusion's card where the chest shows it (a press all the same). With that: O2636c1-phoneUpright (seed 20261202),
+  O2638c0-phoneUpright (seed 20261202), O2638c1-wide (seed 20261203, the next after the config's; seed 20261202 on
+  `wide` ended in Clear at step 42385 with Fireball rank 4, twice, state hash f8b96d11adbc9fb7 both times).
+- Rides that reached no moment and count for nothing (7): O2638-wide, O2638-phoneUpright, O2638k-wide,
+  O2638c0-wide, O2638L6-wide (LA6.3: the flail never held), O2636-phoneUpright, O2636s2-phoneUpright; 3 more
+  were stopped by me before their end.
+
+### Limits, and two things seen on the way
+
+- Three moments a ride, one seed a cell: a sample, not every angle. The Comet's three moments in each window are
+  120 ticks apart and its chain stands at the same place of its swing in all three (boxes equal to the knight's
+  own move): one place of the swing measured, three times.
+- Drawn over him in some moments and NOT in these rows: `fx-greatsword/cut-110` / `cut-125` (the starter's cut)
+  and `ui-kit/digit` (the damage numbers). STATED as seen, not judged.
+- LA6.3 on this build in this drive: the floor is a plain grid and the foes plain red rounds (Graphics, no painted
+  picture) in every still of O2635 and O2636. STATED as seen in the stills; not looked into (it may be the
+  capture drive, or land 6 not painted yet); told to the keeper in one line.
+
 ## THE SWEEP, LAST LOT (wh33, wh35): index.ts, shape_hits.ts, registry.ts; AND THE SWEEP IS DONE (Dec 11, 2026, 1:41 AM MT)
 
 The lead's wh33 of Dec 10, 2026, 10:39 PM MT (the standing row) and wh35 of Dec 11, 1:24 AM ("The last lot as you plan
