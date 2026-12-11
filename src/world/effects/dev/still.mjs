@@ -682,15 +682,16 @@ try {
     const off = typeof a.arrowat === 'string' ? a.arrowat.split(',').map(Number) : [0, 0];
     const by = 'the dev page: stand-in shots shown to the scene in a copy of the state, each laid as one arrow by the GAME\'s painter (src/world/effects/cutoff.ts; dev.ts, arrowView) beside a stand-in disc laid by the game\'s neutral cue; not of a ride, the scene of this main lists no arrow';
     // the ways: the gap far enough for a whole arrow (four ways), a gap so near that the arrow is cut short of it, and a gap too near for an arrow (nothing laid)
+    // the places are the sheet's own, in L from the middle of the window, kept inside the narrowest and the lowest of the four windows so that no arrow is cut by a window's edge
     const ways = [
-      { tag: 'right', dx: -6, dy: -2.6, dx2: -2, dy2: -2.6 },
-      { tag: 'down-left', dx: 5, dy: -3, dx2: 2.5, dy2: -0.5 },
-      { tag: 'up', dx: -4.5, dy: 3, dx2: -4.5, dy2: -0.5 },
-      { tag: 'left-up', dx: 6, dy: 2.8, dx2: 2, dy2: 1.4 },
-      { tag: 'near', dx: 1, dy: 3, dx2: 2.5, dy2: 3 },
-      { tag: 'too-near', dx: -1.5, dy: 3, dx2: -0.6, dy2: 3 },
+      { tag: 'right', dx: -3.4, dy: -3.2, dx2: 0.5, dy2: -3.2 },
+      { tag: 'down-left', dx: 3.2, dy: -3.6, dx2: 1.2, dy2: -1.6 },
+      { tag: 'up', dx: -3.2, dy: 3.4, dx2: -3.2, dy2: 0 },
+      { tag: 'left-up', dx: 3.4, dy: 3.2, dx2: 0, dy2: 2 },
+      { tag: 'near', dx: -0.2, dy: 3.5, dx2: 1.3, dy2: 3.5 },
+      { tag: 'too-near', dx: -1.9, dy: 3.5, dx2: -1, dy2: 3.5 },
     ].map((t) => ({ ...t, dx: t.dx + off[0], dy: t.dy + off[1], dx2: t.dx2 + off[0], dy2: t.dy2 + off[1], t: 0.5 }));
-    const one = { tag: 'life', dx: -2 + off[0], dy: -2.6 + off[1], dx2: 2.5 + off[0], dy2: -1.4 + off[1] };
+    const one = { tag: 'life', dx: -2 + off[0], dy: -1.9 + off[1], dx2: 2.5 + off[0], dy2: -0.7 + off[1] };
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
