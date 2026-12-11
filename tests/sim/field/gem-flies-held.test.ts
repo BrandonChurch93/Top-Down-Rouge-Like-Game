@@ -11,11 +11,18 @@
 //   3. a gem in flight keeps the ticks it has flown when another gem is laid with the word (pullGem: "the ages
 //      read anew"; game-plan/BALANCE-feel.md l.194, the pull's speed rises with the time of flight).
 //
+// And one clause for a pick of R235 that no clause held (my record of Dec 11, 2026, 1:45 AM MT, MY PICKS 3: the
+// flight has no end of its own):
+//
+//   4. a gem laid with the word follows a knight who rides away at the cap of his speed, nearer on every tick,
+//      and lands (game-plan/BALANCE-feel.md l.194: the pull "always overtakes a `4.8 L/s` max-speed knight so
+//      magnetized gems never orbit behind him").
+//
 // TESTS ALONE: no line of src moves. No number of the game is typed: every size and time is a setting or a
 // prose number of the plan, read by its name, and every count is the length of a list of this file.
 import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
-import { ticksOf } from '../../../src/sim/contract/index';
+import { stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import { field, pullSpeed } from '../../../src/sim/field/index';
 import { fieldFixture, tick } from './helpers';
 import type { FieldFixture } from './helpers';
@@ -120,5 +127,39 @@ describe('the lines of the gem word flies that no clause of gem-flies.test.ts ho
     // The second is still on its way, and has flown the ticks since it was laid.
     expect(shower.state.field.gems.map((g) => g.id)).toEqual([second]);
     expect(flying(shower).flyGemAge).toEqual([flown]);
+  });
+
+  it('it follows a knight who rides away at the cap of his speed, nearer on every tick, and lands (BALANCE-feel.md l.194)', () => {
+    const f = fieldFixture();
+    const cap = settingNumber('mount_speed_cap_L_s');
+    const first = pullSpeed(f.ctx, 0);
+    expect(first).toBeGreaterThan(cap);
+    // Laid out of view to his west; he rides east, straight away from it, at the most a mount goes.
+    const from = { x: f.state.rider.pos.x - f.state.view.w, y: f.state.rider.pos.y };
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { ...from }, xp: XP, flies: true });
+    // The gem lies where the field found it a free place: the gap is read from where it lies, not from `from`.
+    const gap = (): number => Math.hypot(f.state.rider.pos.x - f.state.field.gems[0]!.pos.x, f.state.rider.pos.y - f.state.field.gems[0]!.pos.y);
+    const start = gap();
+    expect(start).toBeGreaterThan(f.state.build.derived.pickupRadius);
+    // The most ticks the chase may take: at its slowest the pull gains its first speed less his cap each tick,
+    // whatever the angle between his way and the gem's.
+    const most = Math.ceil(start / ((first - cap) * stepSeconds()));
+    expect(most).toBeLessThan(limit(f));
+    let flown = 0;
+    let last = start;
+    while (f.state.field.gems.length > 0) {
+      expect(flown).toBeLessThan(most);
+      f.state.rider.pos.x += cap * stepSeconds();
+      tick(f);
+      flown += 1;
+      if (f.state.field.gems.length > 0) {
+        expect(gap()).toBeLessThan(last);
+        last = gap();
+      }
+    }
+    // He has ridden further than the gem lay from him, so it was never in a reach that stood still.
+    expect(flown).toBeGreaterThan(AFTER);
+    expect(f.xp).toEqual([{ amount: XP, source: 'gem' }]);
+    expect(flying(f).flyGems).toEqual([]);
   });
 });
