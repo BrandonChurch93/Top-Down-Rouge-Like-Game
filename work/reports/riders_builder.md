@@ -3,6 +3,168 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BW: THE LEAD'S rb22 (3): THE RIDERS' OWN CAMPAIGN OF LAND 6, COME TO WITH THE GOLD THE RIDERS BANKED BY THE END OF LAND 5 (8 RIDES AN ATTEMPT, MAIN 57b00891) (Dec 11, 2026, 5:09 AM MT)
+
+The lead's rb22 of 2:53 AM MT Dec 11: "Land 6: YES NOW, on the campaign as it stands, if your disk holds it
+... start no ride under 1,600 ... One mail at Land 6 done." This section is that land, in the form of
+RIDERS-BT below (lands 1 to 5). No code moved for it: the record and its row of bots/README.md are all this sha
+adds beside this file.
+
+### 1. What was ridden, and on what
+
+- The tree: a986615222edcf8fcfb56b3456fa4199605fcbef, the riders' line over main
+  57b00891ece29f0883179de1aeb3f2093a1a3a6c (the third round), data set 13368c2d699c: the campaign as it
+  stands, the same tree as lands 1 to 5, NOT main as it stands (caf5e0f3, data 5193a768). The table's head
+  names main 57b00891.
+- The command: `node bots/campaign.mjs --land 6 --seeds 8 --jobs 4 --keep 2026-12-10 --after
+  bots/records/campaign-la5-13368c2d-2026-12-10.json`. The land is come to with the 117,341.1 gold the riders'
+  own campaign had banked by the end of land 5, not the model's 122,606.
+- 8 rides an attempt (the PICK of RIDERS-BO); every share stands with its 95% interval, which is wide.
+- The harm these rows count is that of a test rider who is blind to a wind-up with no mark (the lead's ruling
+  of Dec 6, 2026, 3:56 PM MT); the table says so in its head. No lever is pulled or proposed here.
+- RIDES_WITH is empty; no stored ride, no table of bots/out/ and no MANIFEST moved. Free disk 2742 MB at the
+  start, 2741 MB at the end.
+
+### 2. Land 6 (MEASURED; the bands are game-plan/BALANCE.md l.45 to l.48; the model is research/round8/model/balance_model_corrected_output.txt l.16)
+
+| Land | Began | Ended | Exit | Wall time, s | Ranks on arrival (the model) | Levels 5 to 9, first attempts together | Word | Gold banked after level 10 | The model, corrected copy | Riders against the model |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 6 | 2:54:33 AM | 5:08:33 AM | 0 | 8,037.8 | 36 (36) | 50% (20 of 40 rides, 95% 35.2 to 64.8) | at the edge | 155,257.1 | 165,392 | 93.9% |
+
+Land 6 (the table's head: main 57b00891):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA6.1 | 117341.1 | 36 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 90% or more (l.45) | met | 1 | 0% |
+| LA6.2 | 120438.0 | 36 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA6.3 | 123313.4 | 36 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 95% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA6.4 | 127141.4 | 37 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 90%; the plan's file: 95% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA6.5 | 130557.6 | 37 | owned | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 92% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 4 | 0.4% |
+| LA6.6 | 134345.8 | 38 | owned | 50% (4 of 8 rides, 95% 21.5 to 78.5) | 75% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 0.8% |
+| LA6.7 | 138148.8 | 39 | owned | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 65% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 0% |
+| LA6.8 | 141047.5 | 39 | owned | 25% (2 of 8 rides, 95% 7.1 to 59.1) | 40%; the plan's file: 65% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 10 | 1.3% |
+| LA6.9 | 146255.8 | 40 | owned | 25% (2 of 8 rides, 95% 7.1 to 59.1) | 32%; the plan's file: 30% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 9 | 1.9% |
+| LA6.10 | 150499.0 | 40 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 35%; the plan's file: 40% | 25 to 50% (l.48) | not met | 1 | 0% |
+
+The word of a row is the table's own (LR93: met, at the edge, not met), not mine.
+
+### 3. Read against the plan
+
+- The first level (l.45, 90% or more): LA6.1 100% (8 of 8 rides, 95% 67.6 to 100): MET; the model 100%.
+- Levels 2 to 4 (l.46, 80 to 100%): 100%, 100%, 100% (8 of 8 each): MET; the model 100, 95, 90%.
+- Levels 5 to 9, the first attempts of the five levels together (l.47, 55 to 85%): 50% (20 of 40 rides, 95%
+  35.2 to 64.8): AT THE EDGE (under the band by the share, inside it by the interval). A level a line: 62.5,
+  50, 87.5, 25, 25% against the model's 92, 75, 65, 40, 32%. The slope of lands 1 to 5 holds: levels 8 and 9
+  are cleared by a quarter of the first attempts and take the most attempts (10 and 9 ridden, 1.3% and 1.9% of
+  the riders still stuck when the campaign goes on).
+- The lord's level (l.48, 25 to 50%): LA6.10 100% (8 of 8 rides, 95% 67.6 to 100): NOT MET, over the band;
+  the model 35%. He comes to it with 40 ranks and the Revive owned. Every one of the 8 reached the lord and
+  none died to him or before him: the reading of RIDERS-BX under this section (the lord's strikes do not land
+  on the test rider as the model has them land) is offered for it, but no ride of LA6.10 was read step by
+  step: its cause here is STATED from lands 1 to 5, not measured.
+- Gold: 155,257.1 banked after LA6.10 against the model's 165,392 (93.9% of it; lands 1 to 5: 95.3 to
+  96.3%). Ranks on arrival: 36, the model's 36.
+- Not read from this table: how hard a level is for a player (the rider is blind to a wind-up with no mark);
+  lands 7 and 8 (not ridden); BALANCE.md l.47 names level 9 of lands 6 to 8 a play-test item.
+
+### 4. How it was ridden
+
+- Wall time (the campaign's own count): 2:54:33 AM to 5:08:33 AM, 8,037.8 s, exit 0, 4 commands side by side.
+- Run beside the rides, so the wall time is no clean measure of speed: the four reads of RIDERS-BX (one ride at a time, 2:58 to 3:21 AM) and the model's own run for them (2:57 to 2:58 AM). A ride's result does not depend on what runs beside it (each ride is its seed's): STATED. The campaign was not paused.
+- The record: bots/records/campaign-la6-13368c2d-2026-12-10.json (a record, not a fixture: no test and no
+  code reads it; `--after` refuses it on a main of another data set).
+
+### 5. NOT RUN, NOT DONE
+
+- NOT RUN on this sha: the whole npm test, the whole build, the gate. What ran on it is in the mail's line.
+- NOT DONE, waiting for the lead's word (rb22, 3): the stored rides and the tables anew, and LA1.1 at 60, once
+  after the movers' round is on main. Lands 7 and 8. 20 rides an attempt.
+
+
+## RIDERS-BX: THE LEAD'S rb22 (4): WHY THE LORDS' LEVELS OF LANDS 3 AND 5 ARE CLEARED SO OFTEN: ONE RIDE OF EACH READ STEP BY STEP (Dec 11, 2026, 5:09 AM MT)
+
+The lead's rb22 of 2:53 AM MT Dec 11: "The lords levels of lands 3 and 5 falling so often, cause UNKNOWN by
+your word: after Land 6, read one ride of each step by step and name the cause; no lever is pulled." No lever
+is pulled or proposed; no file of src or bots moved for it. The reads rode beside land 6 (3:00 to 3:21 AM),
+not after it: a read changes no result of a ride (each ride is its seed's), and its own figures are game
+steps, not wall time.
+
+### 1. The cause, named
+
+THE LORD DOES NOT KILL THE TEST RIDER, IN ANY LAND; THE MODEL'S LORD KILLS MORE THAN HALF OF THE RIDERS WHO
+REACH HIM. The lord's level is cleared so often in lands 3 and 5 because there nothing before the lord kills
+either; in lands 1 and 2 the level's rate is made by its first five minutes (the first middle boss's fight and
+the waves before it), not by the lord.
+
+- MEASURED from the six records (every attempt at level 10, lands 1 to 6): 114 rides reached a lord; 2 died
+  to him (both the Pharaoh of Dust, land 4). Land by land, reached / died to the lord: 25 / 0, 22 / 0, 21 / 0,
+  23 / 2, 15 / 0, 8 / 0.
+- MEASURED from the model (research/round8/model/balance_model_corrected.py, run as it stands, the 40 runs of
+  the first attempt at each lord with the campaign's own rider and seeds): 179 runs reached a lord, 97 died to
+  him. Land by land, reached / died to the lord: 35 / 18, 35 / 16, 34 / 21, 37 / 19, 38 / 23. Its clear rates
+  are those of its table (42, 48, 32, 45, 38%). Land 6 of the model was not run for this.
+- So the riders' first attempts stand over the band at LA3.10 and LA5.10 (7 of 8) because 7 of 8 reach the
+  lord (the model: 34 and 38 of 40), and stand lower at LA1.10 and LA2.10 (5 and 3 of 8) because 3 and 5 of
+  8 die before the second boss, in the first boss's fight or the waves before it (the model: 5 and 5 of 40
+  die before the lord).
+- WHY the lord does not kill, read step by step (section 2): his strikes land on the test rider a quarter as
+  often as the model has them land. The model lays one strike every 3.2 to 3.0 s and lands 12% of them
+  (DODGE_LORD 0.88): 2.3 to 2.4 landings a minute. The four rides read took 6 landings in 615.2 s of lords'
+  fights: 0.6 a minute (0, 0.4, 0.9 and 1.2). It is not the damage the rider deals: he kills the lord no
+  faster than the model's rider (section 2, the last rows).
+- WHOSE it is, the rider's or the lords': UNKNOWN. The test rider reads every mark on the ground exactly and
+  is blind to a wind-up with no mark; the model's 0.88 is the plan's figure for a player. The same rider is
+  struck by some middle bosses at the model's share and over (the Drowned Colossus 4 of 27 strikes, the
+  Avalanche Ettin 3 of 13; the model lands 14%, DODGE_BOSS 0.86; section 2), so he is not sure-footed
+  everywhere: the lords' attacks are, to him, the ones that can be read. What a player takes from a lord is
+  not measured by any ride of bots/.
+
+### 2. The four rides read (MEASURED; each made again from its seed, its level and the gold banked before it, and the same as the record's ride in route, steps, kills and gold banked)
+
+A scratch driver outside the repo wraps each sim's step and reads the state and the events (riderHit,
+attackBeat, hazardEnded, lordPhase, bossKilled); it changes nothing of a ride. Tree a9866152 (main 57b00891,
+data 13368c2d), as the records. LA3.10 and LA5.10 are the two the order names; LA4.10 seed 7 is one of the two
+rides that died to a lord; LA1.10 is beside them for the first land. All are first attempts.
+
+| Measure | LA1.10 seed 0 | LA3.10 seed 0 | LA4.10 seed 7 | LA5.10 seed 0 |
+|---|---|---|---|---|
+| The ride | clear, 77,183 steps | clear, 76,610 steps | death to the lord, 74,474 steps | clear, 73,932 steps |
+| The lord | Castellan Vane | The Drowned Baron | Pharaoh of Dust | The Winter Sovereign |
+| The lord's health (the model's) | 32,573 (32,573) | 36,236 (36,236) | 42,180 (42,180) | 47,113 (47,113) |
+| The lord's fight, s | 179.8 | 152.3 | 134.2 (the rider dies; 35,271 of 42,180 dealt) | 148.9 |
+| The model's lord fight where it is won, median s | 110 | 113 | 149.5 | 144 |
+| Damage a second to the lord (the model's where the fight is won: the lord's health over the median seconds) | 181 (296) | 238 (321) | 263 (282) | 316 (327) |
+| Strikes the lord laid (attackBeat strike of a class that hurts) | 51 | 145 | 60 | 90 |
+| Strikes that landed (riderHit) | 0 | 1 (Heavy) | 2 (both Crushing) | 3 (one Heavy, two Crushing) |
+| Landings a minute (the model: 12% of one strike every 3.2 to 3.0 s, and a graze 0.6 times a minute beside them) | 0 (2.25) | 0.4 (2.3) | 0.9 (2.4) | 1.2 (2.4) |
+| Life lost in the lord's fight, a minute (the model, all runs that reach him) | 0 (64.9) | 10.9 (73.4) | 60.9 (94.6) | 69.0 (99.3) |
+| Health at the lord's entrance, of the most | 134 of 140 | 170 of 170 | 129 of 130 | 119 of 160 |
+| Health at the end | 140 of 140 | 170 of 170 | 0 (the Revive was spent in the first boss's fight) | 25 of 160 |
+| The model's rider's most health | 120 | 130 | 130 | 140 |
+| First middle boss: strikes laid, landed, life lost | Skull-Banner Warchief: 34, 9 (26.5%), 124.6 | Drowned Colossus: 27, 4 (14.8%), 82.1 | Cinder Dung-Roller: 82, 6 (7.3%), 197.0, the Revive spent | Crag Wyvern Matriarch: 43, 1 (2.3%), 17.4 |
+| Second middle boss: strikes laid, landed, life lost | Siege-Breaker Ogre: 9, 1 (11.1%), 26.8 | Drowned Bell-Captain: 12, 0, 0 | Giant Dune Scorpion: 46, 3 (6.5%), 74.5 | Avalanche Ettin: 13, 3 (23.1%), 92.0 |
+| Life lost in the waves, a minute | 10.0 | 14.3 | 17.7 | 22.9 |
+
+- What a landing costs: a Crushing strike of the Pharaoh takes 68.1 of 130 and one of the Winter Sovereign
+  67.0 of 160, so two landings end a rider of the model's health. The one death read (LA4.10 seed 7) is that:
+  two "Pillars of the Last Door" in the third phase, 136.2 life, with no Revive left.
+- LA5.10 seed 0 is a near thing (25 of 160 left); LA3.10 seed 0 is not (one Heavy in 152 s). One ride of each
+  is one ride: the shares of this table are thin, and the count of section 1 (114 rides, 2 deaths) is the firm
+  part.
+- The rider carries more health than the model's at three of four lords (the relic Troll's Heart: 140, 170
+  and 160 against 120, 130 and 140), and is slower, not faster, at killing the lord.
+- A strike of this table is one attackBeat 'strike'; one attack of a lord may lay several (Undertow Mooring:
+  80 of the Baron's 145), so the share of strikes that land is not the model's unit and only landings a
+  minute are set beside the model.
+
+### 3. NOT RUN, UNKNOWN
+
+- NOT READ: any other seed of LA3.10 or LA5.10, any ride of lands 2 and 6 to 8 step by step, any ride on main
+  caf5e0f3 (these are of main 57b00891, the campaign's tree).
+- UNKNOWN: what share of a lord's strikes lands on a player; whether the first middle boss of LA1.10 and
+  LA2.10 kills for the ranks (13 and 19 on arrival against 24 to 35) or for the card.
+- The harm these rows count is that of a test rider who is blind to a wind-up with no mark.
+
 ## RIDERS-BV: THE LEAD'S rb21: THE PLAIN TEST RIDER ON LA1.1, MAIN AGAINST THE LAYING OF bbc4c6cd WITH b00cf515; THE BED'S GATHERER ON THE SAME TREES (Dec 11, 2026, 2:36 AM MT)
 
 The lead's rb21 of 1:37 AM MT Dec 11: "on the scratch laying of bbc4c6cd with the enemies builders b00cf515,
