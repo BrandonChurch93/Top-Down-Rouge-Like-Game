@@ -4,6 +4,54 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2812: THE SAVE GROUP'S FORMS OF TWO THINGS AT ONCE; THE APP BUILDER'S LOT TAKEN (5:53 PM Dec 10, 2026 MT, clock read)
+
+THE FORMS ARE CARRIED AND NOT APPROVED: the build composed them (moments ending `_not_approved`); no look of
+them is called finished. One head over 58cce96d745be9e4d732624d2b4036254587253d; its full sha is in the mail.
+src/data/MANIFEST.json NOT moved; no stored ride moved; public/assets/ui (the pack) NOT moved.
+- ASKED (the keeper, 5:17 PM, O2812; plan line game-plan/SCREENS-menus.md l.544): two forms the planning did not
+  compose: the tip "Save code copied." together with the no-ride line, and the tip under a trouble's banner.
+- COMPOSED (pipeline/compose/moments/settings.py, part 3; no code of the planning's module is changed): five
+  moments, twelve windows each, 60 files: `save_no_run_export_done`, `save_cannot_save_export_done`,
+  `save_no_run_cannot_save_export_done`, and the two of the second tab with no ride. Carried by
+  `node src/ui/carry-screen.mjs settings` (34 moments, 344 layouts).
+- THE FUNCTION (src/ui/binders/g2/save-forms.ts): `saveForm({kept, trouble, copied}, held)` names the carried
+  moment of a way, `saveFormName` the name alone, `tipStands` whether the tip shows. The app builder's YES to the
+  shape (5:36 PM). THE LINE THAT OPENS A FORM (src/app/core.ts `settingsMoment`) IS NOT MINE and I wrote none:
+  floor reader 6 lays the call with its test, or the app builder.
+- THE TEST (tests/ui/binders/g2-save-forms.test.ts, 5 clauses, RED FIRST twice): every way has its form; a form
+  says what its way asks and nothing else; the tip stands only where Export takes a press; the tip stands over
+  Export in the page as it is; a form the build composed is named so. MEASURED red: 4 of 4 before the carry
+  (72, 72, 48, 72 faults); then 1 of 5 (10 faults in 6 files) before the second cure. Green: 5 of 5.
+- PICKS (rule 24, mine, inside my files):
+  (d) the tip stands under the storage banner with a ride and without (Export takes a press there); under the
+      second tab's banner Export is dimmed, so no tip and no form of its own (clause 3 holds it).
+  (e) THE FORM STANDS WHERE THE PAGE STANDS AFTER THE PRESS. The page begins a list at its top on a new moment
+      and brings the pressed row whole into view by the least move (src/ui/compose.ts `reach`). The planning's
+      module keeps a focus ring's room under a named row and so stood further down; at Text 125 and 150 under
+      the storage banner on the sideways phone the tip then lay on the tabs (SEEN in my own stills, MEASURED by
+      clause 5). build() of the moments file lays each such form at the page's own place. No line of the page
+      is asked for: the app builder's word of 5:43 PM (floor reader 6 measures first whether the tip stands
+      over Export with the list begun at its top) is met by the files themselves; clause 5 holds it.
+  (f) the tip is NOT laid inside the list (the app builder's word, 5:36 PM).
+- THE FILES THAT BEAR `scroll` (7 of the 48 with the tip, all of the sideways phone, list `save rows`, points,
+  read from the carried files): save_cannot_save_export_done_not_approved 1.5, 11 (Text 125), 52 (Text 150);
+  save_no_run_cannot_save_export_done_not_approved 23.5, 52, 83.5; save_no_run_export_done_not_approved 16.5
+  (Text 150). Each is the page's own `reach` of Export from the list's top in that file.
+- SEEN, NOT CURED HERE: the forms of `save_browser_scope` are not combined with a banner or the tip (no row asks
+  it). The forms cannot be met in the page until the call in core.ts is laid.
+- MADE FILES by the makers' own run, a commit alone: parts/SCREENS.md and assets-src/ui-kit/owed/ICONS-OWED.md
+  (3699 carried files), assets-src/ui-kit-hand/well.lined (510 wells). The run again after the second cure
+  moved no made file (its five checks 0).
+- STILLS (scratch, none committed): the seven forms on the built page, the list wheeled until the page's own
+  figure of the list (`window.game.lists()`) stood at the file's `scroll`: in each the tip stands on Export
+  alone and Export is whole. The forms are opened by the tools' door (`showcase.openScreen`), not by a press.
+- THE APP BUILDER'S LOT (his mail of 5:18 PM): O2838, O2871, O2012 (the binder's half), O2474, O1501, O1502, O72,
+  taken on a line of my own over this head (his tip 46b9d954 lies 637 behind main). O2871 is HELD by the keeper's
+  pick and the app builder's word until the scaffold builder's head is in main. Lent away this round: remap_keys.ts
+  and revive_prompt.ts (floor reader 9); src/ui/binders/g2/row-lines.ts and tests/ui/binders/g2-row-lines.ts to
+  G3 for one cure (O2487, my YES of 5:44 PM: the row's line is the lowest line of all its words).
+
 ## THAT HEAD OVER MAIN caf5e0f3 BY ONE MERGE: THE KNOT OF abandon_confirm.ts CURED, G3'S LENT LINE (4:12 PM Dec 10, 2026 MT, clock read)
 
 The head of the section below (O2659, O2373, the names' made table) now stands over main

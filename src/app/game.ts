@@ -1272,8 +1272,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * The hand stands a list at a place (the wheel, a drag, the bar). A TIP LEAVES BEFORE ITS LIST MOVES (the keeper's
    * row O2852; game-plan/rulings/LR508.md l.23 (h): "a tip never lies on a control other than the one it speaks
    * of"): where the screen laid holds a tip outside every window that moves and the list would stand elsewhere than
-   * it stands, the core is asked to put the tip's form away (`Core.tipLeaves`: the reason of a dead row of the
-   * Settings' Save group, and nothing else today). The form that then stands is another moment of the same screen
+   * it stands, the core is asked to put the tip's form away (`Core.tipLeaves`: over a paused ride the reason of a
+   * dead row of the Settings' Save group; outside one the tip of the save code copied, floor reader 6's cure of
+   * the Save group's forms, 40da4746, the keeper's row O2943). The form that then stands is another moment of the same screen
    * with the same list: the list keeps its place and the drag its hold (a new moment would begin each at its top).
    */
   function standAt(name: string, at: number): void {
