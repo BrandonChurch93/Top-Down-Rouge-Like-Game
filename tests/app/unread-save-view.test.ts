@@ -30,6 +30,7 @@
 // and no word of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
+import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { Focus } from '../../src/app/inputs/intents';
@@ -40,9 +41,13 @@ import type { Trouble } from '../../src/ui/binders/save_notices';
 import { layoutMoments } from '../../src/ui/layouts';
 import { words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { SEED, composed, handLimit, windowOf } from './helpers';
-import { WINDOWS } from './pause-page';
+import { SEED, WINDOW_NAMES, composed, handLimit, windowOf } from './helpers';
 
+/**
+ * The named windows of config/showcase.json (its `windows` also holds a note). Named here and not read from
+ * tests/app/pause-page.ts, which main does not hold yet: this file reads no file that main lacks.
+ */
+const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 /** The time one case may take, in ms: a short ride and two pages; a test's patience, not a number of the game. */
 const CASE_MS = RIDES_LOOP_MS;
 const RIDE = 'menu.title.ride';
