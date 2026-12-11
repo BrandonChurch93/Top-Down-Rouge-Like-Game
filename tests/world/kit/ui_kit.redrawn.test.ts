@@ -22,10 +22,13 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REDRAWN, REDRAWN_STATUS, ROOT, SRC, TRIM_PX, asRimmed, build, rimmed, sizeOf, withoutRim } from '../../../pipeline/art/ui_kit.mjs';
 import * as TRIM from '../../../pipeline/art/ui_kit.trim.mjs';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 
 const { ENLARGE, REDRAW } = TRIM;
 /** The plates painted again with a short run, each with its run in the made file and the run its take was painted of (KIT 165). */
 const REDRAW_SHORT: Record<string, { run: number; take_run: number }> = (TRIM as unknown as { REDRAW_SHORT?: Record<string, { run: number; take_run: number }> }).REDRAW_SHORT ?? {};
+/** The pictures painted again whose take stands on a flat ground of one colour and is cut free of it by code, and whose colours are set by a rule of one line a channel (KIT 166). */
+const REDRAW_HOW: Record<string, { ground: [number, number, number]; tone: string }> = (TRIM as unknown as { REDRAW_HOW?: Record<string, { ground: [number, number, number]; tone: string }> }).REDRAW_HOW ?? {};
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -60,13 +63,20 @@ const TWO = ['icon.hits_taken', 'icon.warning'];
  * no drawing of the game shows a run at its painted length. So these are painted again WITH A SHORT RUN: the two
  * caps at the widest judged draw, as every picture painted again, and the run between them the few px
  * `REDRAW_SHORT` names (pipeline/art/ui_kit.trim.mjs), which is the plan's and no size of the game.
- * THE THIRD NAMED BY THE RED OF THIS REV, plate.note (2.63), IS NOT AMONG THEM: four takes were made and none can
- * be laid (one with a rim that is not the record's, three with a hole in the face: assets-src/ui-kit/RECIPE.md,
- * KIT 165). It ships as the record cut it, and the clause below holds that it is not painted again.
+ * THE THIRD, plate.note (2.63), KIT 166 (named to the lead in one line at 2:29 PM MT, Dec 11, 2026, before the work):
+ * KIT 165 made four takes of it on a clear ground and none could be laid (one with a rim that is not the record's,
+ * three with a hole in the face: the tool tears holes into a flat dark face it is asked to cut free;
+ * assets-src/ui-kit/RECIPE.md, KIT 165). So its take is asked ON A FLAT GROUND OF ONE COLOUR, whole, and the maker
+ * cuts it free of that colour BY CODE (no net: `REDRAW_HOW`, pipeline/art/ui_kit.trim.mjs; redrawn/make.py). The
+ * clauses below hold what failed: the take is whole in every px, and the made plate has no hole.
  */
-const SHORT_PLATES = ['pill.dark.plain.h160', 'strip.parchment'];
-/** Tried in KIT 165 and left as the record cut it (see above): no row of the plan, no take in the tree. */
-const TRIED_AND_LEFT = ['plate.note'];
+const SHORT_PLATES = ['pill.dark.plain.h160', 'plate.note', 'strip.parchment'];
+/** The pictures whose take stands on a flat ground (KIT 166). */
+const ON_A_GROUND = ['plate.note'];
+/** Tried and left as the record cut it: no row of the plan, no take in the tree. (None since KIT 166: plate.note stood here in KIT 165.) */
+const TRIED_AND_LEFT: string[] = [];
+/** Half of a whole alpha: a px at or over it is of the picture's shape. */
+const HALF = 128;
 /** Every picture painted again from a kept take, by the name each is laid under, in the order of the names. */
 const PAINTED = [...FIVE, ...TWO, ...SHORT_PLATES].sort();
 /** "With its well mask": the one of the five whose mask the lead names; the other track has a well too. */
@@ -96,7 +106,7 @@ const STRETCH = 0.1;
 type Sides = { left: number; top: number; right: number; bottom: number };
 type Line = [number, number];
 type Numbers = { caps?: [number, number]; well?: number[]; clear_from?: [number, number]; run?: number };
-type Asked = { short?: number; take_run?: number; take: string; take_sha256: string; of: string; of_sha256: string; from: [number, number]; scale: number; widest: { window: string; layout: string; how: string }; by: string; x: Line[]; y: Line[]; size: [number, number]; rows: Record<string, Numbers> };
+type Asked = { short?: number; take_run?: number; ground?: [number, number, number]; tone_by?: string; take: string; take_sha256: string; of: string; of_sha256: string; from: [number, number]; scale: number; widest: { window: string; layout: string; how: string }; by: string; x: Line[]; y: Line[]; size: [number, number]; rows: Record<string, Numbers> };
 type Made = Asked & { file: string; sha256: string; box: number[]; stretch: number; same: { shape: number; colour: number }; tone?: { rule: number[][]; off_before: number; off_after: number }; mask?: { file: string; sha256: string; size: [number, number]; well: number[] } };
 type Part = { file: string; kind: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; slice?: Sides; caps?: [number, number]; well?: number[]; well_mask?: string; run?: number; clear_from?: [number, number]; from?: string; status?: string; take?: string; hold?: string; asked_by?: string[];
   redrawn?: { from: [number, number]; of: string; of_sha256: string; scale: number; widest: unknown; before: Record<string, unknown>; says: string }; trimmed?: unknown };
@@ -119,7 +129,7 @@ const whole = (v: number): number => Math.max(1, Math.ceil(v - HAIR));
 /** The file a name is laid as. */
 const fileOf = (name: string): string => parts[name]!.file;
 
-describe('the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the two long plates of KIT 165)', { timeout: READS_MS }, () => {
+describe('the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the long plates of KIT 165 and KIT 166)', { timeout: READS_MS }, () => {
   it('have a plan, written from the measure: the five the lead names, the two of KIT 163, the two long plates of KIT 165 and no other, each with its kept take', () => {
     expect(Object.keys(REDRAW_SHORT).sort(), 'the plates painted again with a short run').toEqual(SHORT_PLATES);
     for (const name of TRIED_AND_LEFT) {
@@ -147,6 +157,44 @@ describe('the pictures a judged window draws larger than they were cut, painted 
       // A plate with a short run says its run and the run its take was painted of; no other row says either.
       expect(a.short, `${name}: its short run`).toBe(REDRAW_SHORT[name]?.run);
       expect(a.take_run, `${name}: the run its take was painted of`).toBe(REDRAW_SHORT[name]?.take_run);
+      // A take on a flat ground says its ground's colour and the rule its colours are set by; no other row says either.
+      expect(a.ground, `${name}: the ground its take stands on`).toEqual(REDRAW_HOW[name]?.ground);
+      expect(a.tone_by, `${name}: the rule its colours are set by`).toBe(REDRAW_HOW[name]?.tone);
+    }
+    expect(Object.keys(REDRAW_HOW).sort(), 'the pictures whose take stands on a flat ground').toEqual(ON_A_GROUND);
+  });
+
+  it('a take on a flat ground is whole in every px (its alpha is no tool\'s), and no long plate painted again has a hole in it', () => {
+    for (const name of ON_A_GROUND) {
+      const a = asked!.redrawn![fileOf(name)]!;
+      const take = decodePng(readFileSync(join(ROOT, SRC, a.take)), a.take);
+      let clear = 0;
+      for (let i = 3; i < take.data.length; i += 4) if (take.data[i]! < 255) clear++;
+      expect(clear, `${name}: px of ${a.take} that are not whole`).toBe(0);
+    }
+    // A HOLE: px under half alpha that no walk from the picture's border reaches over px under half alpha.
+    // (The long plates alone: a track's well is clear by design, the row's own `well`.)
+    for (const name of SHORT_PLATES) {
+      const file = fileOf(name);
+      const img = decodePng(Buffer.from(made.files.get(file)!), file);
+      const [w, h] = [img.width, img.height];
+      const open = (i: number): boolean => img.data[i * 4 + 3]! < HALF;
+      const seen = new Uint8Array(w * h);
+      const walk: number[] = [];
+      const push = (i: number): void => { if (!seen[i] && open(i)) { seen[i] = 1; walk.push(i); } };
+      for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+      for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+      while (walk.length) {
+        const i = walk.pop()!;
+        const [x, y] = [i % w, Math.floor(i / w)];
+        if (x > 0) push(i - 1);
+        if (x < w - 1) push(i + 1);
+        if (y > 0) push(i - w);
+        if (y < h - 1) push(i + w);
+      }
+      let holes = 0;
+      for (let i = 0; i < w * h; i++) if (open(i) && !seen[i]) holes++;
+      expect(holes, `${name}: px of ${file} under half alpha that are shut in by the plate`).toBe(0);
     }
   });
 
