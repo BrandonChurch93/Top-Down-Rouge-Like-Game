@@ -1,5 +1,55 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 1:48 AM MT: SIGNS B, O2978 with O2851 (the lead's sb47): the storage banner's changed state
+
+THE HEAD: the commit that holds this entry, on agent/signs-b-b319, one commit (this file alone) over the cure d1a188c69376aa50720f6ed6cf913c8c66ed8687 and over my last 249cff96; its full sha is in my mail to the lead. ONE head, mine, by the screens app builder's word of 1:18 AM MT; he lays it after his banner head 42bdfe3a.
+
+WHAT IS ON IT, first parent, oldest first:
+- 0da706320, the save's tests alone, RED (5 failed of 61: retry-why 2, tabs 3; MEASURED when written). dfcfb94e8, the save's cure: `standChanged`, `Saves.changed()`.
+- bef30d46e, MERGE of the data's builder's d6dc654fa8ba4f21f57002d5d3ec765c2aa00958, for the two keys (`menu.save.changed`, `menu.save.load_saved`), which must stand in the plan and in src/data before a file of src names them. It is his line whole, 43 commits over main caf5e0f3, NOT YET TAKEN BY THE LEAD when I merged (his word of 1:21 AM MT; said to the lead at 1:24 AM MT before the fetch). It moves src/data (MANIFEST.json with it), pipeline/, tests/data, and outside the data: src/sim/enemies/ridges.ts, src/sound/{ends.json,signals.ts,triggers.ts}, assets-src/mutations/recipe.json, public/assets/mutations/pack.json, 3 files of tests/sound, 1 of tests/sim/boss, 3 reports of others. None of those lines is mine.
+- 32a2bf0df, tests/ui/binders/save-notices-changed.test.ts alone, RED (the file does not load: the names are not there).
+- ac65aa104 and 6e4093723, MERGES of floor reader 10's fcb5a518 and 0795e854 (tests/app/changed-notice-tab-closed.test.ts, his; no line of it by my hand).
+- 69fd645fd, my tests alone, RED. MEASURED on it with fr10's file beside: 7 files failed of 7, 10 failed and 70 passed of the 80 that load; 4 files do not load (the names `CHANGED_OFFERS`, `inChangedState`, `saveChanged` are not there).
+- d1a188c69, the cure.
+
+THE BUILD, by file:
+- src/app/save/saves.ts (mine): a Retry that finds the stored profile changed, with no other page holding the claim, writes nothing, reads nothing over memory, lets go the claim it took to look, and leaves the page one that cannot save (`standChanged`); `changed()` tells it; `open()` is the return. Where another page holds the claim the page stands aside as built (H6). NEW in d1a188c69: `returning`. While the return's taking and reading are on their way the page answers `cannotSave` and `changed()` true, so it never says `saved` while it still holds memory's wallet. FOUND BY A RED CLAUSE of my own (tests/app/save/tabs.test.ts, "the return is one deed to whoever reads the page"): before it, the page said `saved` with the wallet of memory for some turns of the return.
+- src/app/trouble.ts (mine): `NOTICE_DEED.loadSaved`.
+- src/app/core.ts (mine): `saveChanged()` (true only where a banner stands and the save says changed); the offers of the changed state go to the notices' reducer with `changed: true`; the deed of the return reads the store again as at a launch and asks nothing first (the lead's pick); Retry leaves a changed page as it is.
+- src/ui/binders/save_notices.ts, LENT by the screens' helper 3 at 1:19 AM MT, his four additions and nothing taken away: `NoticeView.changed`, `CHANGED_SAYS` and `CHANGED_OFFERS`, the row of `menu.save.load_saved` in `ASKS`, the one line of `press`. `bind` lays no sentence of the notice and needed none.
+- src/ui/save-banner.ts and three lines of src/app/game.ts, LENT by the screens app builder at 1:18 AM MT: `inChangedState`, the fourth word of `underSaveBanner`; in game.ts the line `const changedState = ...` and the fourth word at the two calls of `underSaveBanner`.
+- tests/app/helpers.ts (the one line of `composed` that hands the state as the page does).
+
+MY PICKS, each marked in the code:
+1. A RIDE ON HAND WHEN LOAD SAVED IS PRESSED (core.ts `returned`). The ruling names no ride. Until the return the ride is the page's as before (H7 "keep playing in memory": RESUME live, the ride rides on, no banner over live play). The return drops it at the next step, for Main, nothing settled into the stored profile, nothing written, no ride kept; as the ride of a page whose profile came back by a Take over is. Held by tests/app/load-saved-drops-ride.test.ts (8 tests, 4 windows).
+2. THE LAYING (save-banner.ts `inChangedState`). No form of the changed state is composed. The state is laid of the storage banner's own form wherever a file holds it: the sentence's key swapped in the sentence's own box; Export code first, at the first button's place with its own size; the return in the box Retry save had, ending where the second button ended. No number typed. Held by tests/ui/save-banner-changed.test.ts (8 tests, every carried file that holds the banner).
+3. The control's id of the return is its text key, as every offer's is.
+
+TESTS OF MINE TURNED BY THE RULING, said plainly (each was my own; no expect of another agent's test moved): tests/app/moved-profile-shows.test.ts first clause (before: after a Retry that found the profile changed the page showed the store's switch at once, as a read-only page; now: it keeps its own until Load saved and shows the store's after); tests/app/save/tabs.test.ts and retry-why.test.ts (0da706320; before: `elsewhere` after such a Retry; now: `cannotSave`, `changed()`); tests/app/trouble.test.ts (the deeds of the changed offers added). fr6's tests/app/changed-while-blocked.test.ts: 16 green, no line touched.
+
+MEASURED on d1a188c69, tree clean, each ride alone, niced 15:
+- tsc --noEmit: exit 0. `rg -c "slot " src/app/core.ts`: prints nothing.
+- tests/app/save, the 11 files: 264 passed.
+- 40 files of tests/app that name the notices, the banner, the trouble, a Retry or a Take over (fr10's 16 of 16 and fr6's 16 of 16 among them): 580 passed, 8 expected to fail (banner-grounds.test.ts, standing rows of the kept list, not mine to turn here), 0 failed.
+- 15 files of tests/ui and tests/data that name the notices or the banner: 182 passed.
+- The 22 test files of tests/data, tests/sim and tests/sound that the merge of d6dc654f moved: 149 passed.
+- `node tools/skips.mjs --check` PASS (154 rows); `node pipeline/parts.mjs --check` PASS; `node pipeline/data.mjs --check` OK, 99 files.
+- TEETH, nine mutants, each red and each put back (the four files compared byte for byte after): the ride not dropped (4 failed); no `returning` (9 failed: tabs 1, fr10's 4, mine 4); `press` blind to the state (6 failed in 3 files); the Retry left drawn (3); the order swapped (2); the sentence not changed (7); the core never telling the state (16); the core telling it over live play (4); a core that never sees the change (17).
+
+NOT RIDDEN, said plainly: tests/app whole and tests/ui whole (my own lesson asks both before a head that moves core.ts; sb47 holds my seat to single files; 51 files of tests/app and 14 of tests/ui rode instead); the whole list; the whole build; a real page in a browser; the rest of tests/data and tests/sim of the merged d6dc654f (MEASURED by its builder on his head, 934 of 934 of tests/data, STATED by him).
+
+THE FIT OF THE WORKING WORDS, A FAULT FOR THE LEAD. MEASURED by the painter's own rule (src/ui/line-break.ts `linesTold` in the room the icon leaves, the icon taken as wide as it is high; the whole set smaller until it is as wide as its room and, on more lines than one, as tall as its box; not on a drawn page) over the 156 carried files that hold the storage banner (24 forms: 4 families, 3 Text sizes, the top form and the narrower form of the Settings and of the notices' own banner file):
+- "Progress cannot be saved" (today): at its size in 141 files, smaller in 15, least 0.94.
+- "Saved progress changed. This page is not saved." (the working sentence): at its size in 46, smaller in 110, least 0.46 (10 of 20 units on both phones at 100%; 13.1 of 26 on the tablet's narrower form). At its size only on the computer's top form (3 sizes), the computer's narrower form at 100%, the tablet's top form at 100%.
+- "Saved progress changed." alone measures as today's sentence does: 141 and 15, least 0.94.
+- The buttons: "Load saved" stands on one line, not set smaller, in the box Retry save had, in every file (held by my test).
+My figures of 1:31 AM MT to floor reader 10 ("17 of 24", then "16 of 24") were by the boxes' heights alone and miscounted: WRONG, withdrawn to him at 1:41 AM MT.
+The ways I see, the lead's to pick: (a) the first sentence alone on the banner (fits as today's; the second is said by the Settings' Save status row, which still reads "Progress cannot be saved" and is still true); (b) a form of the changed banner composed by the kit, with a taller plate; (c) as built, smaller words. BUILT IS (c); no plate is made taller by me.
+
+UNKNOWN: whether a real page shows an empty wallet for a picture while the return reads (the same as a Take over today); how the changed banner reads on a drawn page at the phones' sizes.
+
+FOR OTHERS: the data's builder turns his two rows of pipeline/words-unread.read.tsv (src names both keys now: src/ui/binders/save_notices.ts). Floor reader 3's O2973 head 1209aa76 moves saves.ts and core.ts too: whoever lands second merges. O2870 (c) and floor reader 8's hint are next on this line. Free disk 1622M.
+
 ## Dec 11, 2026, 1:08 AM MT: SIGNS B, a fault of mine cured: Pin the Shadow stretched twice in a loop
 
 Found by the boss roles' builder (his mail of 12:52 AM MT), not by me. LA7-gloaming-glade.md l.193 "once each loop, in the rest after Pin Flick", l.194 "One stretch a loop"; ENEMIES-bosses.md l.144 (the plain Pin Flick is played in the place of an attack with no way out). My tick in `src/sim/boss/runner-la7.ts` owed a stretch to every flick, so a loop with a stand-in flick stretched twice and held a second rest.
