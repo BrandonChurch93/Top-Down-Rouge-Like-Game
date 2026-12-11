@@ -53,7 +53,9 @@ import type { SettingsView } from '../ui/binders/settings';
 import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
-import { DEED } from '../ui/binders/g2/deeds';
+import { DEED, INTO } from '../ui/binders/g2/deeds';
+import type { BuyView } from '../ui/binders/buy_confirm';
+import { STARTERS } from '../ui/binders/loadout';
 import { TURN } from '../ui/binders/g2/turn';
 import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
 import type { Bindings, RemapView } from '../ui/binders/remap_keys';
@@ -1581,8 +1583,28 @@ export function createCore(options: CoreOptions): Core {
     }
     return false;
   }
-  /** A deed handed on: the account's change, or the app's own. False where it is refused. */
-  function done(deed: Deed): boolean {
+  /**
+   * A STARTER BOUGHT AT THE LOADOUT IS PUT ON AT ONCE; BOUGHT IN THE STORE IT IS NOT (the keeper's row O3000).
+   * RULED (the lead, Dec 10, 2026, 11:56 PM MT, fr3r187 (2), his working pick where the plan has no line;
+   * game-plan/GAME-PLAN-systems.md l.186, game-plan/SCREENS-menus.md l.21 and l.36 read by him): "a starter
+   * bought at the Loadout IS PUT ON at once; bought in the Store it is not."
+   * The deed that equips the thing a purchase bought, where the purchase is confirmed on the prompt that stands
+   * over the Loadout (src/ui/binders/buy_confirm.ts, `BuyView`: `over`) and the thing is one of the Loadout's
+   * starters as the data tells them (src/ui/binders/loadout.ts, `STARTERS`); none for every other purchase.
+   * `done` lays it in the purchase's own change of the account: one change, one write, and nothing where the
+   * purchase is refused.
+   */
+  function putOn(screen: string, deed: Deed, view: unknown): Deed | undefined {
+    if (screen !== OPENS.buy || deed.type !== DEED.buy || deed.into !== INTO.weapon) return undefined;
+    const thing = deed.thing;
+    if (typeof thing !== 'string' || !STARTERS.includes(thing)) return undefined;
+    return (view as BuyView | null | undefined)?.over === 'loadout' ? { type: DEED.equipStarter, starter: thing } : undefined;
+  }
+  /**
+   * A deed handed on: the account's change, or the app's own. False where it is refused. `also`: a second deed
+   * of the account laid in the same change where the first is taken (`putOn`).
+   */
+  function done(deed: Deed, also?: Deed): boolean {
     if (deed.type === DELETE_ALL) {
       // Delete Save: the profile is gone and the Title is a fresh profile's (game-plan/GAME-PLAN-exact-rules.md l.133, H8).
       if (saves !== null) {
@@ -1620,8 +1642,9 @@ export function createCore(options: CoreOptions): Core {
       bindings = rest;
       return true;
     }
-    const after = change(account(), deed);
-    if (after === null) return false;
+    const first = change(account(), deed);
+    if (first === null) return false;
+    const after = also === undefined ? first : change(first, also) ?? first;
     if (saves === null) { kept = after; return true; }
     // The save has the change at once and commits it (exact-rules l.121, H2); a page that reads only changes nothing (l.129, H6).
     if (readsOnly()) return false;
@@ -1683,7 +1706,7 @@ export function createCore(options: CoreOptions): Core {
           shown(showing, 'ending');
           return toMap(null);
         }
-        if (!done(step.deed)) return 'none';
+        if (!done(step.deed, putOn(id, step.deed, view))) return 'none';
         heard.deed(step.deed);
         if (step.then === 'back') return back();
         if (step.then === 'stay') {
