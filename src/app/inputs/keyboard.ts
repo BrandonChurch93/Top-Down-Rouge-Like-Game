@@ -162,6 +162,13 @@ const shareGround = (a: string, b: string): boolean => a === b || readOn(a).some
 export function bound(keys: Keys, action: string, slot: number, key: string): Keys {
   const was = keys[action]?.[slot];
   if (was === undefined) return keys;
+  // A slot set on the key it holds already changes no row (src/ui/binders/remap_keys.ts, `heard`: "A key the
+  // slot already holds sets nothing"; the binder holds a slot against the keys the app handed it, and with
+  // nothing set yet the app hands none, so the deed comes here). Without this the row beside it that holds the
+  // same key on a screen both are read on was left empty: Pause, where Open Settings' slot heard the `Menu`
+  // the plan gives to both (l.266, l.291; l.307, "rather than leaving an action unbound";
+  // tests/app/remap-same-button-keeps-rows.test.ts).
+  if (was === key) return keys;
   /** True where the key the slot set held stays, after the set, with a row read on a screen this row is read on. */
   const stays = (other: string): boolean =>
     was !== null && Object.entries(keys).some(([row, caps]) => shareGround(row, other) && caps.some((cap, i) => cap === was && !(row === action && i === slot)));
