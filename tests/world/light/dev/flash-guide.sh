@@ -27,10 +27,12 @@ done
 # AN OFFER BESIDE THEM (a look's lines laid over the land's own, light-film.mjs --offers; of this seat, in no
 # land's look): OFFER=<file.json> WORD=<its name in the record> adds one way more, in a record of its own
 # beside the first (record-<window>-and-<word>.json: the tool writes over no record).
+# LEAD=<steps>: so many steps are ridden with the offer before the first picture (light-film.mjs --lead; an
+# offer whose light rises or falls over more steps than the film's own lead needs it).
 if [ -n "$OFFER" ]; then
   stem=$(basename "$OFFER" .json)
   rm -rf "out/work/light/png-$NAME"
-  node tests/world/light/dev/light-film.mjs --ride "$RIDE" --from "$FROM" --steps 180 --window "$W" --ways none --offers "$OFFER" --png --out "out/work/light/png-$NAME"
+  node tests/world/light/dev/light-film.mjs --ride "$RIDE" --from "$FROM" --steps 180 --window "$W" --ways none --offers "$OFFER" ${LEAD:+--lead "$LEAD"} --png --out "out/work/light/png-$NAME"
   python3 "$GUIDE" reduce --pictures "out/work/light/png-$NAME/$stem" --folder "guide-$NAME" --window "$W" --word "$WORD"
   rm -rf "out/work/light/png-$NAME"
   python3 "$GUIDE" measure --folder "guide-$NAME" --window "$W" --words "nolight,asitwas,rule28,$WORD" --record "guide-$NAME/record-$W-and-$WORD.json"
