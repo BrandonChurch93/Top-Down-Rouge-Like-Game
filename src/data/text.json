@@ -2450,6 +2450,8 @@
     "menu.ending.title": "DUSK KNIGHT",
     "menu.fault.back_title": "BACK TO TITLE",
     "menu.fault.head": "THE RIDE STOPPED",
+    "menu.fault.no_ride_head": "THE GAME STOPPED",
+    "menu.fault.no_ride_notice": "The game hit a fault and stopped.",
     "menu.fault.notice": "The game hit a fault and stopped this ride.",
     "menu.glyph.arrows": "Arrows",
     "menu.land.best_lord": "Best lord fight",

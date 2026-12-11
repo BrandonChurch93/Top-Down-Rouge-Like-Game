@@ -2,6 +2,30 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 6:28 PM MT: the words of the plate of a page that threw with no ride: two marked picks (the keeper's row O1379 and his new row of the words). The data set moves.
+
+**Why.** STATED (the keeper, 5:51 PM; floor reader 8, 6:00 PM): floor reader 8 cures O1379 for the app's builder (a throw with no ride on hand leaves a dead page with no word) on agent/floor_reader_8-throws-doors 27debcd5; his plate has no head and no notice in the words' table, since the ride's plate's words ("stopped this ride") are not true there, so until the data writes them it shows the game's name and no notice (his marked PICK in src/app/fault-no-ride.ts). MEASURED by search on main caf5e0f3, 5:53 PM: no line of game-plan/ says what a player sees at a throw; kit/addenda/024 gives words for a throw in a ride alone and lists the throw outside a ride as UNKNOWN; work/manager/BUILD-57.md l.60 gives none. I wrote no word and asked the lead. RULED by the lead at 6:00 PM MT (pb49): "working words as marked picks until Brandons own. The head: THE GAME STOPPED. The notice: The game hit a fault and stopped. The action: as on the rides plate, BACK TO TITLE, the same key."
+
+**What.** One commit over f3c8d66c66871c6177775c62e1a5a5bb2e57ad1e on `agent/pipeline_builder-data-joined`.
+- pipeline/words.picks.tsv l.14 and l.15: `menu.fault.no_ride_head` and `menu.fault.no_ride_notice`, the lead's words letter for letter, each row's source quoting the ruling. No row for the action: it is the ride's plate's own key, `menu.fault.back_title`.
+- MY PICK (pipeline/words.picks.tsv l.14, l.15, the first cell): the two keys' names. Why: floor reader 8 asks no new key today and left the names to the table's order ("name the new head and notice as the table's order wants (beside menu.fault.head / menu.fault.notice)"); they stand under `menu.fault` beside their twins and say when they are shown. Undone by two cells.
+- MY PICK (the same rows, the third cell): each row says it is "the twin with no ride of" its key of the ride's plate, so a test finds the rows by what they are and types no key.
+- src/data made anew by `node pipeline/data.mjs` (text.json, text.ts, provenance/text.json, MANIFEST.json). pipeline/words-unread.read.tsv: two rows, kind unbuilt (no file of the code names the keys until floor reader 8 turns his). pipeline/README.md: one paragraph.
+- NEW tests/data/no-ride-fault-words.test.ts, 4 tests, no key and no word typed: each row is a string of the data, a pick, the twin of a picked row of the ride's plate, one for the head and one for the notice; it says nothing of a ride (no word its twin holds and it leaves out stands on this plate) and nothing the ride's plate does not say (so nothing of what is kept or lost); it is written as its twin is (the same case, the same count of full stops, no blank, no longer); the action is the ride's plate's own, by one key; the source names the ruling.
+
+**MEASURED.**
+- Red first, before 6:03 PM (the clock read after it): the test with no row, 4 of 4 failed ("the rows whose cell fills says \"the twin with no ride of\" a key: expected +0 to be 2"). With the rows and the data made: 4 of 4 passed.
+- Data set d04f2961e7e40aa4a0978afd1472ee28d16babdd415e2adb2b30d1a6ea17c6a2 (before: 238dabaf). `node pipeline/data.mjs --check`: src/data/ equals a fresh build, 99 files.
+- The three readers: 0 under every heading of the hand-read part; the words' 127 of 127 read (before the two rows: 2 keys with no reading, these two).
+- `node --test pipeline/tests/`: 330 of 330. `npx tsc --noEmit -p .`: 0.
+- Vitest, each file alone, 149 files, 930 tests, all passed: tests/engine-math, tests/no-clock and the 147 files of tests/data.
+
+**Data set and stored rides.** The data set moves (two strings more). Stored rides: not played; no file of the rules reads a word, STATED; the round makes the rides anew once for this line's earlier heads in any case.
+
+**What a player sees.** Nothing from this head alone. Over it, when floor reader 8 turns his two lines: a page that throws outside a ride shows a plate headed THE GAME STOPPED, under it "The game hit a fault and stopped.", and the one button BACK TO TITLE. Working words until Brandon's.
+
+**NOT DONE.** No whole test list, no build, no page: the fit of the two lines on the form at real widths is the screens' test over floor reader 8's head (the head has as many letters as its twin, the notice fewer: MEASURED by the test). Whether a second line may say what is kept waits on a measure of the saves' side, by the lead's ruling.
+
 ## Dec 10, 2026, 4:47 PM MT: main caf5e0f3 laid under the data head by ONE merge, and the unread lists mended over it (the lead's pb47). The data set does not move.
 
 **What.** Two commits over 66fcd1ee9e0bf1a960728c8e385eaef0fde8a27d on `agent/pipeline_builder-data-joined`.
