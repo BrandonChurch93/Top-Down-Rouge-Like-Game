@@ -3,6 +3,30 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## THE CONTRACT'S caf69e98 MERGED AND THE BOSS BUILDER'S EXPECTED FAIL ON A LORD TURNED PLAIN (ld181); branch agent/la5-heading, over ded58768
+
+Written 6:44 PM MT, Dec 10, 2026 (clock read by the shell), 5522 MB free.
+The order: the lead's ld181 of 6:35 PM MT. Both sides lie in the list of the fifth round: my ded58768 and the
+contract's caf69e98, which holds tests/sim/boss/keg-open.test.ts with an expected fail on a lord (O2855). On
+the cut that mark would pass and stand red. The boss builder gave his yes at 5:21 PM MT.
+
+WHAT IT HOLDS
+- 1d652575: ONE merge of caf69e9890e285ad747d1ef3ae11137a257febf8 into my line. No knot.
+  MEASURED on it: tests/sim/boss/keg-open.test.ts, 1 failed, 5 passed of 6. The one is the mark.
+- 4564deef: the `it.fails` of that file is a plain test, and its row is out of tests/tools/skips.list.ts.
+  Both files are another owner's; touched by the lead's order and the owner's yes, that mark and that row only.
+
+MEASURED on 4564deef (each run alone)
+- tests/sim/boss/keg-open.test.ts whole: 6 passed of 6 (in the run below).
+- tests/sim/boss/lords + engine-math + no-clock + keg-open + tests/tools/skips.test.ts: 110 files, 109 passed,
+  1 skipped; 1683 passed, 19 skipped, 0 failed; 147.84 s.
+- tests/lands/la5: 16 files, 394 passed, 0 failed; 302.88 s.
+- node tools/skips.mjs --check: exit 0, 158 rows. tsc: no line outside tests/world/effects (the sparse clone).
+NOT PLAYED: the stored rides on this head. STATED from the section below: judged/la1-10 moves by the box of
+O823, as on ded58768. NOT RUN: the whole npm test, the build, tests/capture, the rest of tests/sim.
+A SEPARATE LINE, not under this head: agent/lords-committed 205b80a2, the lords' side of the word `committed`,
+joined by the contract builder as af5bb552. Its record is work/reports/lords-committed.md on that line.
+
 ## THE POWDER KEG'S HIT TAKES NO OPENING'S BONUS ON A LORD (ld178a); branch agent/la5-heading, over dd219d48
 
 Written 5:00 PM MT, Dec 10, 2026 (clock read by the shell), 5528 MB free.
