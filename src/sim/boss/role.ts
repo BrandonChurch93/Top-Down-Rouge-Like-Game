@@ -105,6 +105,18 @@ export interface Role<K extends RoleKit = RoleKit> {
    * 2:37 PM MT, by the lead's ruling R117). A reading alone: it writes nothing and no state moves by it.
    */
   shut?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
+  /**
+   * LR67 (game-plan/BALANCE-build.md l.96, "A Freeze attempt during a committed tell or strike instead
+   * applies the hard-body slow"; the lead's ruling ct77 of Dec 10, 2026, 5:43 PM MT: "A WINDUP IS
+   * COMMITTED"): is the role's body committed to a hostile tell or strike on this tick? The roles' side of
+   * the contract's word (src/sim/contract/modules.ts, BossModule.committed), for the frame to hand through
+   * its door (index.ts, the boss builder's). true from the first step of a wind-up to the end of its strike,
+   * a beat's tell and strike with them; false in every other phase of the loop (the walks, the rests, the
+   * recoveries, the opening: where a Freeze holds the body, `held`); undefined where the role says nothing
+   * (`committedOf`, `stamped`). A reading alone: it writes nothing, sends no event and draws from no stream.
+   * `stamped` gives it to every role of the kit.
+   */
+  committed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean | undefined;
 }
 
 /**
@@ -171,6 +183,17 @@ export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record
       say(state, fight);
       sayOpen(ctx, fight, was);
     },
+  };
+  /*
+   * LR67, whether the body is committed (Role.committed): the bag's own word, the one `held` is handed.
+   * PICK (game-plan/BALANCE-build.md l.96 names "a move, rest or recovery" and "a committed hostile tell or
+   * strike", and no entry): before the role's loop begins (`start`: the entry, in which the frame does not
+   * call the role's move, so the role neither holds a Freeze nor marks it unheld) the role says nothing,
+   * and where its bag is not laid. What stands there is the frame's to say, whose the entry is.
+   */
+  out.committed = (_state, _ctx, fight) => {
+    const own = fight.own[key] as unknown as LoopOwn | undefined;
+    return own === undefined || own.phase === START ? undefined : committedOf(own);
   };
   if (entry) {
     // The entry's tick is the role's call as the others are: what it opens or closes is told as it ends.
@@ -306,6 +329,24 @@ export function layOwn<T extends LoopOwn>(fight: BossFight, key: string, own: T)
 export function setOpen(state: State, _ctx: Ctx, fight: BossFight, open: boolean, until: Tick): void {
   fight.open = open;
   fight.openUntil = open ? until : state.clock.tick;
+}
+
+/** The phase of a role's bag before its loop begins: the entry. */
+const START = 'start';
+/** The phases of a role's loop in which its body is committed (LR67): a wind-up, where a role has one, a tell and a strike. */
+const COMMITTED: readonly string[] = ['windup', 'tell', 'strike'];
+
+/**
+ * LR67 (game-plan/BALANCE-build.md l.96; the lead's ruling ct77 of Dec 10, 2026, 5:43 PM MT, "A WINDUP IS
+ * COMMITTED"): is a role committed to a hostile tell or strike, by its bag? Yes from the first step of a
+ * wind-up to the end of its strike, and in the tell and the strike of a beat of its land's signature (the
+ * bag's `inter`, beat.ts); no in every other phase. The ONE reading of it: a role hands this to `held`, so
+ * that what the role does not hold and what it says it is committed to are one thing, and `stamped` answers
+ * the frame's asking (Role.committed) with it. It reads the bag and writes nothing.
+ */
+export function committedOf(own: LoopOwn): boolean {
+  const part = (own as LoopOwn & { inter?: { part: string } | null }).inter?.part;
+  return COMMITTED.includes(own.phase) || part === 'tell' || part === 'strike';
 }
 
 /**
