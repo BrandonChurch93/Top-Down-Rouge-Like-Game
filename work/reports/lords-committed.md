@@ -286,3 +286,25 @@ READ: every card of the Pharaoh and the Sovereign says "Any range" (ENEMIES-lord
 while his card is not ready (frame.ts, the step approach). No fault seen.
 NOT RUN: whole list, build, LORD_RIDE=all. NOT PLAYED: stored rides.
 Left of O1520: clearOfHud; the Text sizes past the first; no picture; the whole rides stand behind the switch.
+
+## The larger Text sizes in the short ride (row O1520), Dec 10, 2026, 10:28 PM MT
+
+Journal. The lead's ld10 listed 5bd1f8f5 for the sixth. Next of the row: "the text sizes other than the
+first are not ridden".
+The head: agent/lords-ride-lands e4a508b8578d73e717948d46f9e35299ec05267f, one commit over 5bd1f8f5, the one
+file tests/sim/boss/lords/lord-ride-by-play.test.ts, tests alone.
+What it holds: the first land's lord is ridden by the short ride at each Text size after the first, in each
+window, with the clauses of the later lands. The marker's file is read at the size that stands, as the page
+borrows it (src/app/game.ts, formFile). The clauses of a short ride stand once, in one function.
+PICK (row O1520): the larger sizes ride the first land's lord alone. Reason: the Text size moves the strip
+and the marker's file, not the lord; one lord at each size holds it, and the file stays under a minute.
+MEASURED on the head: the file 263 passed, 11 skipped of 274, 54 s; tests/sim/boss/lords 108 files, 107
+passed, 1 skipped; 1893 passed, 19 skipped; tsc 112 lines, all under tests/world/effects.
+STATED, by a probe: the strip's share is the same at each Text size in each window today, so these rides
+count the same steps as the first size's. They would move if the block grew with the text. No control of
+their own was run; the two controls of 5bd1f8f5 stand for the shared clauses.
+STATED, for the keeper by the lead's ld10: in the short ride the Pharaoh and the Sovereign stand in one
+place through phase I. A lord walks only while his card is not ready (frame.ts, the step approach), and
+their cards say "Any range". ENEMIES-lords.md l.34 says "Walk or Slow between marks unless listed".
+NOT RUN: whole list, build, LORD_RIDE=all. NOT PLAYED: stored rides.
+Left of O1520: clearOfHud; no picture; the whole rides stand behind the switch.
