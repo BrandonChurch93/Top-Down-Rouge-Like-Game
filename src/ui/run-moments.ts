@@ -2,7 +2,7 @@
 // post_revive): whether the plain HUD is what stands, and the few facts the rules' state does not hold and
 // the app must keep. Pure: no page, no clock of the machine.
 import type { SimEvent, State, Tick } from '../sim/contract/index';
-import type { LessonFacts } from './binders/teach_captions';
+import type { LessonFacts, LessonNow } from './binders/teach_captions';
 import type { HandMomentNow } from './hand-moment';
 import type { RunUi } from './flow';
 
@@ -59,6 +59,16 @@ export interface RunFacts {
    * is drawn at rest, whole, as its layout holds it.
    */
   handMoment?: HandMomentNow | null;
+  /**
+   * THE LESSON OF THE HAND THE GOING CARDS COME FROM (row O2751; the screens and app builder's PICK of Dec 10,
+   * 2026, 12:59 PM MT: "the frame's facts carry it"): said only on a frame whose `handMoment.before` is laid
+   * (a choice, a swap): the first hand's lesson that was due on the hand those cards stood on, as it stood on
+   * the rules' last step with that hand (null: none was due). In a chain the rules hold the next hand already
+   * and the lessons of the hand before are the account's, so the state cannot say it. The app's alone
+   * (src/app/core.ts `handShows`). Absent: the binder reads the lesson of the hand the state holds
+   * (src/ui/binders/first-hand-lesson.ts `lowerHandForLesson`). To undo: this line and the app's two.
+   */
+  handLessonBefore?: LessonNow | null;
   /**
    * A RESULTS SCREEN RISES (kit/addenda/043): how far the coming of Defeat or Victory is on this step, as
    * shares of time gone, none to the whole and not eased: `dim` of `results_dim_s` (the ground between the

@@ -18,7 +18,58 @@ export interface SceneStandIn {
   endsWhen: string;
 }
 
-export type SceneDiagnostic = 'none' | 'standins';
+/**
+ * The scene's views (kit/04-LOOK.md l.211 to l.218). `none` is the game; `standins` flags every stand-in.
+ * The four of the light (kit/REQUESTS.md R2, ordered by the lead Dec 10, 2026, 4:40 PM MT): `albedo` the
+ * picture before the light (the light's slot hidden, every tint white); `light` the light alone (a white
+ * floor under the slot, what the light reaches as white shapes in their tint, nothing else); `marks` the
+ * danger marks alone; `edges` the bodies and the knight alone, whose painters lay the outline pair and the
+ * contact shadows (the pair is baked into their pictures: the scene cannot lay it apart).
+ */
+export type SceneDiagnostic = 'none' | 'standins' | 'albedo' | 'light' | 'marks' | 'edges';
+
+/**
+ * The view a picture's world is laid with, as the light is handed it (R2): the world's point at the canvas's
+ * middle (`x`, `y`, in L) and the sides of the logical view about it (`w`, `h`, in L), the device pixels of
+ * one L (`pxPerL`), the canvas (`widthPx`, `heightPx`), and how far the shake moves this picture (`shakeL`,
+ * in L; the light's node moves and rolls with the world, so a quad that ends at the view's sides shows its
+ * end by that much).
+ */
+export interface LevelLightView {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  pxPerL: number;
+  widthPx: number;
+  heightPx: number;
+  shakeL: number;
+}
+
+/**
+ * The light pass as the scene of a level reads it (R2; the form agreed between the scene's builder and the
+ * light's owner, Dec 10, 2026, 4:48 and 4:50 PM MT). The scene keeps its one order of drawing. It adds the
+ * light's `node` to the world right over the ground and under everything else, and never fills it: there the
+ * light multiplies over the floor alone, and every mark lies over it untouched. Everything else the light
+ * reaches (the field's other things, the bodies and the effects) takes it as a flat card: the scene asks
+ * `at` once for the item, at its place, and multiplies the answer into the tint of every part its painter
+ * lays. The marks, the shots, the bars, the status rows and the numbers are never asked.
+ * `begin` is called once for a picture, before its list is laid; it reads the state and changes nothing in
+ * it, reads no clock and draws no random number, so the same state gives the same light. `before` is true
+ * for the picture before a cut (Reduce motion's cross-fade), which is laid once and kept: the light then
+ * fills `nodeBefore`, which the scene adds to that picture in the same place, and `at` answers for that
+ * picture until the next `begin`.
+ * `at` answers a tint as 0xRRGGBB; white (0xffffff) changes nothing. `kind` is the scene's kind of the item
+ * (src/scenes/level/kinds.ts, ITEM_KINDS), `x` and `y` its place in L of the world.
+ * `setShown(false)`: both nodes hidden and `at` white (the view `albedo`).
+ */
+export interface LevelLight {
+  readonly node: Container;
+  readonly nodeBefore: Container;
+  begin(state: State, alpha: number, view: Readonly<LevelLightView>, before: boolean): void;
+  at(x: number, y: number, kind: string): number;
+  setShown(on: boolean): void;
+}
 
 export interface LevelScene {
   /** The container the caller adds to its stage, under the screens. */
@@ -209,6 +260,12 @@ export interface LevelScene {
    */
   held?(look: string, form: string): boolean;
   setDiagnostic(name: SceneDiagnostic): void;
+  /**
+   * The light pass, or null for none (R2; LevelLight). With none set the picture is as it is without a
+   * light pass. Called before a picture, never between a `draw()` and the render. Absent on a scene that
+   * takes no light.
+   */
+  setLight?(light: LevelLight | null): void;
   /** The stand-ins in use, for `info()` of the frame interface. */
   standIns(): readonly SceneStandIn[];
   /**

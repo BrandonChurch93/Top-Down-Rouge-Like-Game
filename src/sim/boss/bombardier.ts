@@ -35,7 +35,7 @@
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById, leftOf, rightOf, wholeOf } from '../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Hazard, Shape, SimData, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, BoxShape, Ctx, DamageClass, Enemy, Hazard, Shape, SimData, SolidShape, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn, sameShape } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { sayBeat, sayKeyedBeat, sayMoment } from './beats';
@@ -622,7 +622,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   function lock(
     state: State, ctx: Ctx, fight: BossFight, body: Enemy,
     card: { name: string; class: DamageClass; strikeS: number },
-    attack: BombardierAttack, nth: number, kitRings: Keg[], tellS: number, lag: number, with_: Shape[],
+    attack: BombardierAttack, nth: number, kitRings: Keg[], tellS: number, lag: number, with_: AnyShape[],
   ): boolean {
     const own = bombardierOwn(fight);
     const seams = seamsFor(state);
@@ -1071,8 +1071,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const from = given ? { x: given.x, y: given.y } : { x: body.pos.x + u.x * body.hurtRadius, y: body.pos.y + u.y * body.hurtRadius };
     const length = Math.max(0, Math.min(c.longL, toFirstWall(state.field.bounds ?? null, ring, from, aim)));
     const lane = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
-    // The lane as it is told and checked: the STAND-IN of role.ts (bandOn), past neither end of the card.
-    const mark: Shape = laneTold(lane, c.wideL);
+    // The lane as it is told and checked: the card's rectangle (role.ts, laneTold), past neither end of the card.
+    const mark: BoxShape = laneTold(lane, c.wideL);
     const tellS = tellSeconds(ctx.data, own, c.tellS);
     const travel = Math.max(1, ctx.ticks(length / kit.runLs));
     const end = { x: lane.x1, y: lane.y1, r: c.radiusL };

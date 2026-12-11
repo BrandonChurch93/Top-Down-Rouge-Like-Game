@@ -20,7 +20,7 @@ import type { Family } from '../../src/ui/window-rule';
 import tailPlates from '../../src/ui/tail-plates.json';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
-import { TIMES_OVER } from './fit/patience';
+import { READS_FILES_MS, TIMES_OVER } from './fit/patience';
 
 /**
  * What each walk of this file took, in ms: the tests' own patience, no number of the game. `carried`: 1,212
@@ -29,6 +29,8 @@ import { TIMES_OVER } from './fit/patience';
  * number kept. The limit is this many times over, as every walk's (tests/ui/fit/patience.ts, TIMES_OVER).
  */
 const WALK_TOOK_MS = { carried: 1_212, turnedOff: 300 };
+/** A walk's limit, in ms: its time so many times over, and never under the least of a test that reads the carried files (row O884). */
+const limitOf = (took: number): number => Math.max(READS_FILES_MS, took * TIMES_OVER);
 /** The kit's key caps, by the beginnings of their parts' names (src/ui/tail-plates.json `caps`). */
 const KEY_CAPS = (tailPlates as unknown as { caps: string[] }).caps;
 
@@ -75,7 +77,7 @@ describe('the words of a dead control that lie in its children', () => {
     expect(unmarked).toBeGreaterThan(0);
     expect(icons).toBeGreaterThan(0);
     console.log(`dead-words: ${children} word children of a control on a plate painted dead, ${unmarked} of them not marked as_label (${[...screens].join(', ')}), each in the dead ink; ${icons} icons on those words, each dimmer than its word`);
-  }, WALK_TOOK_MS.carried * TIMES_OVER);
+  }, limitOf(WALK_TOOK_MS.carried));
 
   it('of a control a binder turned off, in every file of Level up: its word children in the dead ink, where they stood and as whole as alive', () => {
     let turned = 0, seen = 0;
@@ -108,5 +110,5 @@ describe('the words of a dead control that lie in its children', () => {
     expect(turned).toBeGreaterThan(0);
     expect(seen).toBeGreaterThan(0);
     console.log(`dead-words: ${turned} live controls of Level up with word children turned off, ${seen} words read: each in the dead ink, whole`);
-  }, WALK_TOOK_MS.turnedOff * TIMES_OVER);
+  }, limitOf(WALK_TOOK_MS.turnedOff));
 });

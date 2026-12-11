@@ -45,6 +45,7 @@ import { pyreRing } from './pyre';
 import { EAGLE_BOLT_SETTING, FALCON_PART_SETTING, stormFalcon } from './falcons';
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
+import { CHAIN_KIND, CHAIN_LOOK, haulChain } from './haulchain';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { huntArrow, huntMark } from './hunt';
 import { iceRing, iceShatter } from './maelstrom';
@@ -631,6 +632,10 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // and lays nothing, and the rules' own ring and lane stand as the scene draws them. The blast alone reads the
   // player's Effect brightness (kegs.ts, PICK K10); every keg reads the word of `flashing` off the sink itself.
   for (const look of KEG_LOOKS) paint(PACK, KEG_KIND, look, any, kegPainter(look, frameInfo, kegFacts, false, effects) as WorldPainter);
+  // The chain of the censer hauled back (haulchain.ts; the keeper's row O2857, game-plan/boss-cards/LA8-dawnreach-terrace.md l.112): a look of
+  // its own beside the kegs', PROPOSED to the scene (asked of the scene builder Dec 10, 2026): on a tree before the scene lists it no item
+  // carries the look and the line answers nothing. Paint by code: it needs no frame of any pack.
+  paint(PACK, CHAIN_KIND, CHAIN_LOOK, any, haulChain() as WorldPainter);
   // The Badger's hoof-dust, the kick of one stride (hoof.ts; the lead's rulings of Dec 7, 2026, 10:43 and 11:53 AM MT: the kick H, built). The
   // ring's look is a word PROPOSED to the scene (kit/REQUESTS.md): on a tree before it no item carries the look and the line answers nothing.
   // Named for the pack every land shares, as the kegs' lines are and for the same reason, although the frames lie in land 1's
@@ -680,7 +685,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Storm Falcons' evolved form, the first such line the register is handed: until it left the list of looks
   // that wait, `lines.length` answered the same)
   const shapeLines = lines.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0);
-  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + 1 + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
 }
 
 export { PART };
