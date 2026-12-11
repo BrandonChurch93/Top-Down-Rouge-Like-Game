@@ -10,7 +10,7 @@
 // when it is told to (src/app/game.ts, advance), so the wait is the capture's to keep.
 // The parts with no browser in them: on the fake Game of ./fake/game.ts with a door to a world made up for
 // the test. The pictures themselves are drawn in the machine's Chromium (node tools/views.mjs <unit>).
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
@@ -124,5 +124,47 @@ describe('a ride loaded by the capture\'s door', () => {
     calls.toTick(ride.steps);
     expect(() => calls.toTick(0)).toThrow(/loadReplay/);
     expect(made.said.filter((word) => word === 'steps before the land')).toEqual([]);
+  });
+});
+
+// THE FIRST PICTURES OF A RIDE (the keeper's row O3077, by the lead's pm253 (1), Dec 11, 2026, 4:22 AM MT:
+// "whatever records a ride through the tool's door must not open on the black pictures, and you say whether
+// any film or still of yours does ... read which of your recorders begin a ride by that door ... and hold it
+// by a test of your own unit"). The fact behind it, the prober's, MEASURED by him Dec 11, 2026, 3:47 to
+// 3:55 AM MT on main caf5e0f3, the page by its plain address and its own frames: a ride begun by the tool's
+// door `window.game.pressControl` opens on black pictures of the page's own frames, 24 rides of 24; by a
+// mouse's press 0 of 12.
+// Read Dec 11, 2026, 4:22 to 4:45 AM MT on 0643fca9: no recorder of this unit begins a ride by that door. The
+// views, the judged set, `npm run view` and the clip of a ride begin it by `loadRide` (tools/lib/game-page.mjs:
+// window.showcase.loadReplay, which answers in the land, the tests above); the clip of a route, the save that
+// has ridden and the play proof by the device's own press on the control, as a player's (tools/views.mjs,
+// routeOpen and rideOnPage; tools/playproof.mjs, the driver's press); the rates by the page's own address.
+// And no still or clip of the unit is a picture of the page's own frames at a ride's start: each is asked of
+// the capture's door (gamePng, renderGame), which is the Game's own `draw`, and that waits for the land
+// (src/app/game.ts: `entered` among `pending`, awaited by `draw`). So the capture's door is given no second
+// wait of its own here; that the first picture by each of these doors is of the land and not black is a real
+// browser's to show: `node tests/capture/first-pictures-page-check.mjs`.
+describe('the recorders of this unit', () => {
+  const text = (path: string): string => readFileSync(join(ROOT, path), 'utf8');
+  /** A call of the tool's door in a file's code: the name with an opening bracket after it. */
+  const TOOLS_DOOR = /\bpressControl\s*\(/;
+  /** What keeps a picture or any file: a shot of the page, a file written. */
+  const KEEPS = /\bscreenshot\s*\(|\bwriteFile(Sync)?\s*\(/;
+  const callers = (paths: readonly string[]): string[] => paths.filter((path) => TOOLS_DOOR.test(text(path)));
+
+  it('begin no ride by the tool\'s door: not one of the unit\'s tools nor the capture\'s own code calls pressControl', () => {
+    const lent = ['replay', 'determinism', 'playproof', 'walk', 'views', 'view', 'rates', 'judged'].map((name) => `tools/${name}.mjs`);
+    const libs = readdirSync(join(ROOT, 'tools', 'lib')).filter((name) => /^(replay-run|walk-list|game-page|views-read|judged-.+)\.mjs$/.test(name)).map((name) => `tools/lib/${name}`);
+    const own = readdirSync(join(ROOT, 'src', 'capture')).filter((name) => name.endsWith('.ts')).map((name) => `src/capture/${name}`);
+    expect(libs.length).toBeGreaterThan(0);
+    expect(own.length).toBeGreaterThan(0);
+    expect(callers([...lent, ...libs, ...own])).toEqual([]);
+  });
+
+  it('are read by a pattern that finds a call where one stands: the unit\'s checks that press the tool\'s door are the two known, and neither keeps a picture or writes a file', () => {
+    const checks = readdirSync(join(ROOT, 'tests', 'capture')).filter((name) => /\.(mjs|ts)$/.test(name)).map((name) => `tests/capture/${name}`);
+    const found = callers(checks);
+    expect(found).toEqual(['tests/capture/first-pictures-page-check.mjs', 'tests/capture/text-canvas-page-check.mjs']);
+    expect(found.filter((path) => KEEPS.test(text(path)))).toEqual([]);
   });
 });
