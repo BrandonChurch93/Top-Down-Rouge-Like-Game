@@ -1,0 +1,145 @@
+{
+ "note": "MADE BY assets-src/rider/flash-guide.mjs --probe: scratch, never committed.",
+ "window": "wide",
+ "name": "wide screen",
+ "width": 1920,
+ "height": 1080,
+ "replay": "replays/la1-1-none-seed-0.json",
+ "field": "the replay's",
+ "sameData": true,
+ "hz": 60,
+ "firstHitAsStored": {
+  "step": 4384,
+  "found": true,
+  "end": null,
+  "hp": 95,
+  "maxHp": 100
+ },
+ "stickLetGoAtStep": 4384,
+ "hits": [
+  {
+   "step": 4384,
+   "hp": 95,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4427,
+   "hp": 90.25,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4467,
+   "hp": 80.5,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4502,
+   "hp": 75.5,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4532,
+   "hp": 70.75,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4569,
+   "hp": 65.75,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4618,
+   "hp": 61,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4648,
+   "hp": 56.25,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4696,
+   "hp": 51.25,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4726,
+   "hp": 46.25,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5453,
+   "hp": 41.75,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5486,
+   "hp": 31.75,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5618,
+   "hp": 27.25,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5648,
+   "hp": 17.5,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5684,
+   "hp": 7.5,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5745,
+   "hp": 0,
+   "maxHp": 100,
+   "end": "death"
+  }
+ ],
+ "stepsBetweenHits": [
+  43,
+  40,
+  35,
+  30,
+  37,
+  49,
+  30,
+  48,
+  30,
+  727,
+  33,
+  132,
+  30,
+  36,
+  61
+ ],
+ "fewestStepsBetweenTwoHits": 30,
+ "after": {
+  "step": 5745,
+  "found": true,
+  "end": "death",
+  "hp": 0,
+  "maxHp": 100
+ },
+ "painterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)"
+}
