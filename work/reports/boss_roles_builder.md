@@ -101,6 +101,53 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3010, THE WOLFMOTHER'S GUARDS ARE FACED BY NO FILE AT THEIR ENTRY: THE FAILING TEST FIRST, EXPECTED FAIL D8 (the lead's br189 of 12:27 AM MT, Dec 11, 2026; written 12:50 AM MT, clock read)
+
+ONE commit over the head of lot 3 (below): one new test,
+`tests/sim/boss/warlord-la2-guards-face.test.ts`, one row and its note in `tests/tools/skips.list.ts`,
+and this record. Tests alone: no line of `src/` is changed. Nothing moved: no stored ride, no data.
+
+THE LINE: `game-plan/boss-cards/LA2-blackwood-weald.md` l.124 "Face each away from an occupied path at
+entry." The scene turns no helper at its entry: a body's side is `Enemy.facing` where its owner writes
+it, else the way it moves (the scene builder's answer of 12:16 AM MT, STATED by the lead). So the facing
+is the rules' to write.
+
+THE OWNER OF THE CURE: the chests' builder (`/root/cards_chests_builder`), who built
+`src/sim/boss/warlord-la2.ts` as SIGNS A (his record names the file his; the commits a3854b5c, ad9c5f32),
+the one file under `src/sim` that names her (the lead's own measure, his br189). NOT MINE: `warlord.ts` bears her
+guards, and a shared file takes no land's `if`. No seam is owed: the role asks its signature's `called`
+on the tick the guards of a Call to Arms step in, after they are born (`warlord.ts`, the strike of the
+call), and its bag names them (`warlordOwn(fight).guards`).
+
+PICK 1 (LA2 l.124 "an occupied path" names no path, and the plan defines none; its one line on the word
+is of exits and gaps, ENEMIES-behaviours.md l.736): reading A, the path is the rider's, the one body
+whose path this card speaks of (l.7 "reserve a path", l.35 "one clear out-and-back path"), occupied by
+him. A guard faced away from it has, on the step it enters, a facing told, of length one, with its part
+along the way from the guard to the rider below nought. The keeper's pick and floor reader 10's reading
+too; the lead's pm243 (Q2), STATED by the keeper at 12:48 AM MT: the pick is mine inside my piece, a
+working pick; the silence of the line goes to the planning side. To undo: the one function
+`awayFromRider` of the test. PICK 2: the name D8 (R47), the next free number on this tree.
+
+THE TEST: every fight of Land 2's Warlord the data lays (4), two seeds of the bed, the bed's kiter, three
+loops, the real loop with every real module (the role's fixture cannot show it: its enemies are stubs).
+Each helper is read at the end of the step it comes in. A plain test holds the weight (the fights are
+laid, guards enter); the `it.fails` holds the one check. The print of the measured run: 4 fights, 8
+rides, 57 guards entered; a facing told on the step of entry: 0; faced away from the rider: 0. Floor
+reader 10's probe before it (STATED by him, 12:33 AM MT, main caf5e0f3): 536 guards of 536 on LA2.6 born
+with their way straight at the rider and no `Enemy.facing`.
+
+MEASURED: with lot 3, on this tree, alone, 12:47:00 to 12:49:40 AM MT (the figures in the block below);
+this file: 2 tests (1 passed, 1 expected fail), 7 s. `node tools/skips.mjs --check` exit 0.
+
+THE PROBE (STATED; `warlord.ts` changed in my tree and put back from a kept copy): a facing written on
+each guard straight after `callGuards`, away from the rider: 57 of 57 told and away at the end of the
+step, and D8 turns red ("Expect test to fail"). So a facing written on the tick of the call stands to
+the end of that step: no other module takes it off.
+
+NOT DONE: the cure (the owner's). NOT HELD: how long the facing stays told after the entry (the line
+says "at entry" alone); the guards a later Call to Arms brings into free places are read as the first.
+
+
 ## J2: O2975 LOT 3, THE STRONGER FORM OF A LAND'S BOSS RIDDEN ON THE REAL LOOP; A FAULT OF LAND 7 UNDER EXPECTED FAIL D7 (the lead's br186 of 10:39 PM MT, Dec 10, and br188 of 12:06 AM MT, Dec 11, 2026; written 12:50 AM MT, Dec 11, clock read)
 
 ONE commit over ae0d3409e8cb15c13d814bf5c295cfefae1d03b0: one new test,
