@@ -2,6 +2,70 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 109: the twenty-fifth sweep, the second pass's last; the la5 loan closed (Dec 11, 2026, 4:10 AM MT, clock read)
+
+Head: agent/elites-sweep d477c301c4e338cd0fae91509f3efeaa57c6afca (tree e136f243), the one child of dc3f69ad;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+94 by git show --stat); no src.
+Free disk 6720 MB.
+
+MEASURED, the sweep (seed 25, 3:51:43 to 4:03:01 AM MT, alone): 23 changes no sweep had made (20 of play.ts,
+3 of cards.ts: every line the second pass had not drawn), each against the fast folder; 19 caught, 4 stood;
+the files equal to the kept copies by cmp after it.
+
+HELD, two changes, 2 tests under "the twenty-fifth sweep", each red with its change by /tmp/m3/red25.py, src
+put back by cmp:
+- l.2123, the hand's strike ("now.rush > 0 && tick < (sharedStatus(e).rootUntil ?? 0)", the first ">" to
+  ">="), red 4:08:11 AM: "Shield-Wall Rally, Ironclad Captain: rooted in its strike: expected [ ...(81) ] to
+  deeply equal [ ...(92) ]". ENEMIES-elites.md l.20, "root ... stops travel only (tells run on; rooting a
+  travelling strike halts the body in place ...)". ./machine.test.ts holds the root in a rush; NO TEST HELD
+  that a root in a strike that travels nowhere cuts nothing: with the change every such card was cut into
+  its recovery on the tick the root was met. Held: every card of the 32, plain and veteran, none of whose
+  acts is a rush (26 plain, 25 veteran by the probe's list), plays out under a root laid on the first tick
+  of its first strike, for that strike's length, as it does free: the stage, the act, the body's place and
+  each mark's form and phase, tick for tick; a card whose first act is a rush is over sooner.
+- l.2344, a shot at its wall ("open < m.len && headAt(...) >= open", to ">"), red 4:08:13 AM: "Crossed
+  Hex-Wands, Elder Briar Witch: over on the tick its flight begins ...: expected [ 55, 'live', +0 ] to deeply
+  equal [ 55, 'spent', +0 ]". The hand's word, "A shot whose disk stood at its wall when this tick began is
+  over" (the manager's BUILD-28, 2e); ENEMIES-elites.md l.20. The eighth sweep read the other half of the
+  line. The two sides are equal where both are nought: a wall round the place a warned shot starts from.
+  Held on the six cards that lay a shot, plain and veteran: the shot stays warned to the tick its flight
+  would begin and is over on that tick, its line cut to nought. With the change it flew one live tick at
+  its muzzle, inside the wall.
+  READ BESIDE IT, NOT A RULED FAULT: the hand tends a shot from the tick it is loosed, so a wall that rises
+  in a shot's TELL leaves the warned line whole until the flight's first tick (./walls.test.ts l.226 says
+  the same of a ridge raised on the first live tick). ENEMIES-behaviours.md l.564: "an already warned Bolt
+  or Ram can only become shorter, never change direction", which does not say when. My first writing of
+  the test asked the line cut in the tell and was red on the base for that: MY TEST'S FAULT, rewritten to
+  what is built. Asked of the lead as a question, my pick to leave it.
+
+CHANGE NOTHING, two, STATED by reading; the probe's hash the same with l.543 as without:
+- l.543, `spentBefore` ("m.unless > 0", to ">="): the bag notes a landing of a group above nought alone, at
+  both of its two places (l.694, l.2351), so a key of the group nought is never there. No test.
+- ./cards.ts l.1460, the Judicator's "When" ("Math.abs(rx * a.y - ry * a.x)", to "+"): each of the four
+  cardinal axes has one part of nought, so the two differ by their sign alone. No test; the probe does not
+  reach cards.ts apart from play.ts and was not asked of it.
+THE PROBES (no test, committed nowhere, removed from the tree): /tmp/m3/probe23, 1,614 plays, one hash, the
+same with l.543, OTHER with l.2123 and with l.2344; /tmp/m3/probe25, the rooted ride beside the free one for
+all 64, and the wall at a shot's start for the 12.
+
+MEASURED on d477c301: the fast folder with tests/engine-math.test.ts (4:08:29 to 4:09:19 AM), 66 files, 3224
+passed, 0 failed, 1 skipped; tsc --noEmit 0; node tools/skips.mjs --check 0; node tools/plan-values.mjs
+--check 0. NOT RUN: the whole npm test, the build, the real-loop and soak files, any ride.
+
+THE TALLY, sweeps 8 to 25: 530 changes, 83 stood: 37 held, 45 change nothing, 1 named and not held (O2998,
+el43). All 25 sweeps: 786 rows run; the tool's list is 1,219 changes on 499 lines of the four files, 766 of
+them made (a row of an old sweep may name a change twice), 453 NOT YET MADE: 389 on 146 lines of play.ts,
+64 on 28 of cards.ts, none of reads.ts or way.ts. THE SECOND PASS IS OVER (every line drawn twice where it
+has a second change). A THIRD PASS, from seed 26: a line the third pass has not drawn, a change no sweep
+made; the tool is mended for it before the twenty-sixth. The second pass (seeds 19 to 25): 262 changes, 38
+stood.
+
+THE LA5 LOAN, CLOSED: the lords' builder, 3:58 AM (STATED): "YES to 4f851b06"; MEASURED by him on its bytes
+over a1e3122a, the file alone: the data's own view, 56 passed, 0 failed; 0.67, 56 passed, 0 failed; NOT RUN
+by him: 0.83, 1.00; his next head (agent/lords-sweep-cards) stands one commit over it, "so my chain carries
+it from here. The pushedHold reading for the Caller stands". So the file is held at 0.67 (his), 0.75 (both)
+and 1.00 (mine); 0.83 by no one.
+
 ## ELITES 108: the twenty-fourth sweep; the la5 pins carried over the lords' line (Dec 11, 2026, 3:51 AM MT, clock read)
 
 Heads: agent/elites-sweep dc3f69adf82bf6308c0766188fa227c59f784410 (tree c16f56d8), the one child of 1ab76ef0;
