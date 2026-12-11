@@ -2,6 +2,101 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 110: the twenty-sixth sweep, a third pass's first; a held body's place a tick late; O3067 answered (Dec 11, 2026, 4:42 AM MT, clock read)
+
+Head: agent/elites-sweep d4fed2c3643a045a5075ceb9788359c475b8fb76 (tree 2fb3ed30), the one child of d477c301;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+102 by git show --stat); no src.
+Free disk 6706 MB.
+
+MEASURED, the sweep (seed 26, 4:11:58 to 4:32:06 AM MT, alone): 40 changes no sweep had made (34 of play.ts,
+6 of cards.ts, each on a line the third pass had not drawn), each against the fast folder; 36 caught, 4
+stood; the files equal to the kept copies by cmp after it.
+
+HELD, two changes, 2 tests under "the twenty-sixth sweep", each red with its change by /tmp/m3/red26.py (the
+changed line printed with its operator marked before the run), src put back by cmp:
+- l.2063, the Rush's link ("card.chain && look.d <= card.chain.within", to "<"), red 4:39:21 AM: "plain, at
+  the link's length: expected 'recover' to be 'chain'". ENEMIES-elites.md l.376, "only if rider is within
+  2.50 L and safe route holds; otherwise 0.68 s standalone Recovery". NO TEST HELD the edge. Held, plain and
+  veteran: a rider set square to the lane, the link's own length from the Champion as the strike ends (the
+  distance equal to the card's length to its last bit, asked in the test), is within it and the pivot
+  begins; a rider the next number past it is not, and the Recovery begins.
+- l.2346, a shot a wall stops ("o !== h && o.phase !== 'spent' && o.own['elite'] === true && ...", the second
+  "&&" to "||"), red 4:39:24 AM: "Crossed Hex-Wands, Elder Briar Witch, tick 73: the count of a mark not of
+  the flock (patch): expected -1 to be +0". ENEMIES-elites.md l.143, l.341; the hand's word, "its flock flies
+  on, one fewer". With the change every mark on the ground that was not over lost one from its count (a mark
+  that is no shot gained a count that is no number). Held on every card whose shots fly in a group, plain
+  and veteran: a wall set half way down one loosed shot's way; each tick to its stop, each of its own flock
+  still in flight counts the flock less those stopped, and no other mark's count moves: the body's own other
+  marks, a mark that is no shot (laid by the test), and another body's warned flock of the same cast and
+  group (laid by the test). The count is the hand's own key: no ride of ONE body differs, because no card
+  has two flocks on the ground at once (STATED, the probe's list of every shot's group, flock and ticks).
+  With two bodies a ride would differ (the other's flock, counted one short, would not go when one of it
+  lands): READ, not run, the bed has one body.
+
+CHANGES NOTHING, one, STATED by reading: ./cards.ts l.1247, the guard of a veteran's two waves
+("first.some(...) || second.length !== t.n('trimWave2Rays') || ...", the first "||" to "&&"): it throws on a
+trim that names waves the card does not bear; the data's trim names the card's own, so neither half is ever
+true. The sweep's own run built all the cards under the change with nothing thrown. No test.
+
+NAMED AND NOT HELD, one: l.2313, the place of a held body in the hand's own tick ("!e.gone &&
+state.clock.tick < e.stunUntil", to "<="). READ: on the tick a hold ends the body thinks, and `think` looks
+at its place itself (l.2220), so the change differs only where the place is held for nothing when that tick
+begins and a card begins on it. PROBED (no test; /tmp/m3/probe26/zz-probe3.test.ts, kept as
+/tmp/m3/o-place-late.test.ts; the Jarl's Glacial Cleave, a wall half way down each ray, plain and veteran):
+with the change, a body let go on the tick after a wall stopped its last ray, its card ready, gives its
+place back and asks one anew on that tick (took 0,158 gave 158) where the built hand begins the cast on the
+place it holds (took 0, gave none). Every other row of the probe is the same with the change.
+THE SAME PROBE SHOWS A SMALL FAULT OF THE BUILT HAND, MINE: `tick` looks at a held body's place BEFORE it
+moves the shots, so when a wall stops a held body's last shot (or the flock's rule ends it) the body keeps
+its place of the land's count over that tick and gives it back on the next; a body that thinks gives it
+back on the tick itself (never held: gave 157; held: gave 158). The bed's own check says so on that tick
+(./bed.ts `placeHolds`, "a place is held for something (tick 158): expected false to be true"): no ride of
+the folder had a held body with a shot a wall stops, so the check never met it. ENEMIES-behaviours.md l.38
+(the shared count); the hand's word at `givePlace`, "on the first tick nothing of its card can hurt". What a
+player could meet: another elite's card refused a place for one tick more, begun a tick later. NOT a fault
+of the first ten minutes. No cure and no test of it on the head (el38: no pick in src without the lead's
+line; a red would end the green of the folder). MY PICK, asked of the lead: LEAVE it tonight; cure it with
+my next change to play.ts (the look at a held body's place moved behind the shots' loop), the failing test
+first, the probe's ride. With that cure the change at l.2313 changes nothing.
+
+THE PROBES (no test, committed nowhere, removed from the tree): /tmp/m3/probe26: every shot's group, flock,
+cast and ticks for the 12 plays that lay one; the Rush at its link's edge; the next cast after the last
+shot; the held body above, with l.2313 and without.
+
+MEASURED on d4fed2c3: the fast folder with tests/engine-math.test.ts (4:39:37 to 4:40:28 AM), 66 files, 3226
+passed, 0 failed, 1 skipped; tsc --noEmit 0; node tools/skips.mjs --check 0; node tools/plan-values.mjs
+--check 0. NOT RUN: the whole npm test, the build, the real-loop and soak files, any ride.
+
+THE TALLY, sweeps 8 to 26: 570 changes, 87 stood: 39 held, 46 change nothing, 2 named and not held (O2998,
+el43; the held body's place, no row yet). All 26 sweeps: 826 rows run (counted, the 26 lists). The tool's
+count, read on the sweep's branch after this sweep: 1,219 changes on 499 lines of the four files; left for
+the next seed, 294 changes on 112 lines of play.ts and 48 on 22 of cards.ts (changes no sweep made, on lines
+the third pass has not drawn); none of reads.ts or way.ts. The third pass so far: 40 changes, 4 stood.
+
+THE LEAD, el49 (4:17 AM, STATED): floor reader 1's head agent/fr1-o2998 9be12373 holds a failing test of
+O2998 (tests/sim/enemies/elites/standard-cooldown-held.test.ts): mine with the cure at my next change to
+the Standard (el43 stands), nothing of it lands before; "read then whether his case and yours are one
+fault". d477c301 taken, listed for the sixth. My pick to LEAVE the wall that rises in a shot's tell: taken
+(read, not ruled; no row). LA5 closed: read. NOT DONE by me: his test is not fetched, read or run.
+
+THE KEEPER, O3067 (4:22 AM, STATED): the knight is hurt by an elite's strike on the first tick of a boss's
+and of a lord's warning (floor reader 4, his red edcfc723 on agent/floor_reader_4-red-o3067,
+tests/sim/boss/elites-t0-strike.test.ts, "4 of 4 fail alone"); the core math's builder reads the cure at
+play.ts l.727 and offers to take it if I lend the file; "SAY ONE LINE to him and to me: yours, or lent".
+MY ANSWER, one line to the keeper and to the core math's builder: MINE. READ, NOT RUN (his red is read by
+its file, not run by me): the cure is not l.727 alone. src/sim/enemies/index.ts l.2313, in `move`, turns
+every mark of the enemies from tell to live before the hands are asked (my seventeenth sweep holds that
+l.727 changes nothing behind it), and a mark already live from a tick before (a long strike, a shot in
+flight) hurts on that tick too, which his red does not ask. MY PICK, asked of the lead before any src
+(el38): on a tick a warning is due (state.due.bossWarning !== null) the hand does to its own marks at step
+6 what its withdrawal does at step 14, so nothing of an elite's is live at step 10 (ENEMIES-elites.md l.19;
+ENEMIES-behaviours.md l.697); all in my folder; the failing test first, mine on the bed, his red left his.
+Behind O2998. Nothing built.
+MY SLIP: in that line I typed a time, "4:27 AM MT", that I had not read; the clock read right after said
+4:25:52 AM. A stamp is read, never written ahead: breached again.
+
+NEXT: the twenty-seventh sweep (seed 27), begun after this record.
+
 ## ELITES 109: the twenty-fifth sweep, the second pass's last; the la5 loan closed (Dec 11, 2026, 4:10 AM MT, clock read)
 
 Head: agent/elites-sweep d477c301c4e338cd0fae91509f3efeaa57c6afca (tree e136f243), the one child of dc3f69ad;
