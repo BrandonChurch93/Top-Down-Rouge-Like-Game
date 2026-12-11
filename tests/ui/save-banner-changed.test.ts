@@ -9,8 +9,14 @@
 // page says and does in that state is asked of the page (tests/app/changed-notice-tab-closed.test.ts, floor
 // reader 10's; tests/app/changed-while-blocked.test.ts, floor reader 6's); what a press asks, of the notices'
 // reducer (tests/ui/binders/save-notices-changed.test.ts).
-// NOT HELD HERE, and said in the hand-in with its measure: that the state's sentence, in the working words,
-// takes no more lines than the composed banner's plate holds.
+// THE WORDS FIT AS THE STORAGE'S OWN DO (the lead's sb48 of Dec 11, 2026, 2:53 AM MT, (a): "the key
+// menu.save.changed is turned to its first sentence alone"; (b): "a taller banner only after a word of the
+// planning side, not built now"): in every carried file the state's sentence is set no smaller than the
+// storage's own sentence is in the same box, by the painter's sum on the lines the page breaks it in (two
+// stand-ins, said at the sum). MEASURED by that sum, Dec 11, 2026: with the working words of two sentences
+// ("Saved progress changed. This page is not saved.", the words before the ruling) 110 of the 156 files that
+// hold the banner set the state's sentence smaller, the least 0.67 of its size, and the storage's own in none;
+// with the first sentence alone, none of the 156.
 // No number of the game is typed here.
 import './fit/limit-files';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -122,6 +128,43 @@ describe('the storage banner in its changed state, laid of the banner\'s own com
       return drawn.length !== 1 || drawn.some((item) => (item as { fit?: number }).fit !== undefined || (item.told ?? []).length > 1);
     });
     expect(faults.map((c) => c.at)).toEqual([]);
+  });
+
+  it('the state\'s sentence is set no smaller than the storage\'s own in the same box, by the painter\'s own sum on the lines the page breaks it in (the lead\'s sb48, (a))', () => {
+    type Word = Extract<ReturnType<typeof composedOf>['items'][number], { kind: 'text' }>;
+    const faults = HOLD.flatMap((c) => {
+      const el = child(c.turned[0]!, CHANGED_SAYS);
+      const said = (file: LayoutFile, key: string): Word[] => composedOf(file).items.flatMap((item) => (item.kind === 'text' && item.text === words(key) ? [item] : []));
+      const now = said(c.now, CHANGED_SAYS);
+      if (now.length !== [el].length) return [`${c.at}: the state's sentence is drawn ${now.length} times`];
+      const measure = lineMeasure(el.style, now[0]!.weight, el.tracking_em);
+      if (measure === null) return [`${c.at}: no measure of the sentence's style`];
+      // The storage's sentence in the very box (the Settings' own status row says it too, in another).
+      const was = said(c.file, SAYS[STORAGE]!).filter((item) => JSON.stringify(item.rect) === JSON.stringify(now[0]!.rect));
+      if (was.length !== [el].length) return [`${c.at}: the storage's sentence is drawn ${was.length} times in that box`];
+      if (now[0]!.told !== undefined || was[0]!.told !== undefined) return [`${c.at}: the composer tells the lines of a sentence: this test's stand-in of the page's break does not hold there`];
+      /**
+       * The share of its size the painter draws a word at (src/ui/paint.ts `word`: the least of one, the room
+       * over its widest line and, on more lines than one, the box's height over the lines' own), in the room
+       * the icon beside it and its gap leave (`beside`). STAND-IN, two of them, since no painter runs here:
+       * the icon as wide as it is high, and the page's own break (no lines are told of this sentence, so the
+       * page breaks it at the room's width) as lines filled word by word.
+       */
+      const share = (item: Word): number => {
+        const room = item.rect.width - (item.icon === undefined || item.icon.side === 'top' ? 0 : item.icon.h + item.icon.gap);
+        const lines = item.lines <= [item].length ? [item.text] : item.text.split(' ').reduce<string[]>((laid, word) => {
+          const last = laid[laid.length - 1];
+          if (last !== undefined && measure(`${last} ${word}`, item.sizePx) <= room) return [...laid.slice(0, -1), `${last} ${word}`];
+          return [...laid, word];
+        }, []);
+        const widest = Math.max(...lines.map((line) => measure(line, item.sizePx)));
+        const tall = item.sizePx * item.lineHeight * lines.length;
+        return Math.min(1, room / widest, lines.length > [item].length ? Math.max(item.rect.height, item.sizePx * item.lines) / tall : 1);
+      };
+      const [a, b] = [share(was[0]!), share(now[0]!)];
+      return b < a ? [`${c.at}: the state's sentence at ${b} of its size, the storage's at ${a}`] : [];
+    });
+    expect(faults).toEqual([]);
   });
 
   it('nothing else of the file is moved or changed, and the file given is not changed', () => {
