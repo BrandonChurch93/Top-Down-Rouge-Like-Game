@@ -1,0 +1,104 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lettering.test.ts (5 tests | 5 failed) 22ms
+   ❯ the Title's painted lettering, the picked take cut for the four families, as rows of the kit (O2371) (5)
+     × holds one row a family: a piece of the menus, not approved, of its window alone, and the build has no fault 7ms
+     × the piece is the giants' painter's cut byte for byte and the take his picked take, each held to the sha256 his record says 3ms
+     × the row says where the cut lies in the box as his record does; the place lies inside the box of every carried file of the Title, and laid there no window draws the cut larger than it is cut 3ms
+     × no carried file names a row: each waits on the screens whose files hold the game's name in the box, and on no other 6ms
+     × ships in the kit's pack: the file of each row lies under the site with the bytes the build makes 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lettering.test.ts > the Title's painted lettering, the picked take cut for the four families, as rows of the kit (O2371) > holds one row a family: a piece of the menus, not approved, of its window alone, and the build has no fault
+AssertionError: art.title.lettering.computer: the row: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.lettering.test.ts:101:39
+     99|       const name = NAME(family);
+    100|       const row = parts[name];
+    101|       expect(row, `${name}: the row`).toBeDefined();
+       |                                       ^
+    102|       expect(row!.kind, `${name}: its kind`).toBe(KIND);
+    103|       expect(row!.status, `${name}: its word`).toBe(STATUS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.lettering.test.ts > the Title's painted lettering, the picked take cut for the four families, as rows of the kit (O2371) > the piece is the giants' painter's cut byte for byte and the take his picked take, each held to the sha256 his record says
+AssertionError: assets-src/ui-kit/lettering/cuts.json: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.lettering.test.ts:115:55
+    113|
+    114|   it('the piece is the giants\' painter\'s cut byte for byte and the t…
+    115|     expect(existsSync(at), `${SRC}/${DIR}/${RECORD}`).toBe(true);
+       |                                                       ^
+    116|     const his = said();
+    117|     expect(Object.keys(his.cuts).sort()).toEqual(families.map(NAME).so…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.lettering.test.ts > the Title's painted lettering, the picked take cut for the four families, as rows of the kit (O2371) > the row says where the cut lies in the box as his record does; the place lies inside the box of every carried file of the Title, and laid there no window draws the cut larger than it is cut
+Error: ENOENT: no such file or directory, open '/home/user/workspace/dusk-knight/assets-src/ui-kit/lettering/cuts.json'
+ ❯ said tests/world/kit/ui_kit.lettering.test.ts:72:37
+     70| const families = familiesOf(ROOT) as Family[];
+     71| const at = join(ROOT, SRC, DIR, RECORD);
+     72| const said = (): Said => JSON.parse(readFileSync(at, 'utf8')) as Said;
+       |                                     ^
+     73|
+     74| /** Every box of the name in the carried files: its screen, its file, …
+ ❯ tests/world/kit/ui_kit.lettering.test.ts:139:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.lettering.test.ts > the Title's painted lettering, the picked take cut for the four families, as rows of the kit (O2371) > no carried file names a row: each waits on the screens whose files hold the game's name in the box, and on no other
+AssertionError: art.title.lettering.computer: LAID_BY_CODE: expected undefined to deeply equal [ Array(5) ]
+
+- Expected:
+[
+  "abandon_confirm",
+  "main_menu",
+  "resume_panel",
+  "save_notices",
+  "title",
+]
+
++ Received:
+undefined
+
+ ❯ tests/world/kit/ui_kit.lettering.test.ts:171:75
+    169|     for (const family of families) {
+    170|       const name = NAME(family);
+    171|       expect(laid[name]?.screens.slice().sort(), `${name}: LAID_BY_COD…
+       |                                                                           ^
+    172|       expect(parts[name]?.asked_by, `${name}: asked by`).toEqual([]);
+    173|       expect(parts[name]?.awaited_by, `${name}: awaited by`).toEqual(w…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.lettering.test.ts > the Title's painted lettering, the picked take cut for the four families, as rows of the kit (O2371) > ships in the kit's pack: the file of each row lies under the site with the bytes the build makes
+AssertionError: art.title.lettering.computer: the file it ships as: expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ tests/world/kit/ui_kit.lettering.test.ts:181:60
+    179|       const name = NAME(family);
+    180|       const file = ships.register.parts[name]?.file;
+    181|       expect(typeof file, `${name}: the file it ships as`).toBe('strin…
+       |                                                            ^
+    182|       const built = ships.files.get(file!);
+    183|       expect(built, `${name}: the built file ${file}`).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  18:03:48
+   Duration  6.57s (import 98%, transform 1%)
+
