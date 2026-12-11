@@ -202,15 +202,20 @@ const lightDev = {
   /**
    * Play the stored ride on to its step `to` and say where danger marks stand: each run of steps in which the
    * rules hold a hazard that is told or live (`state.hazards`), with the most at once and whose they are. For
-   * finding a state to read a mark's px under the light; it draws nothing.
+   * finding a state to read a mark's px under the light; it draws nothing. And the thickest crowd of the way:
+   * the step after which the most bodies of the field stood in the view, and how many.
    */
-  scan(to: number): { from: number; to: number; most: number; whose: string[] }[] {
+  scan(to: number): { runs: { from: number; to: number; most: number; whose: string[] }[]; crowd: { step: number; inView: number; bodies: number } } {
     const sim = need();
     if (!ride) throw new Error('No stored ride: call startRide first');
     const runs: { from: number; to: number; most: number; whose: string[] }[] = [];
     let open: { from: number; to: number; most: number; whose: string[] } | null = null;
+    const crowd = { step: played, inView: 0, bodies: 0 };
     for (; played < to && sim.state.run.end === null; played++) {
       scene.tick(sim.state, sim.step(ride.get(played) ?? []).events);
+      const v = sim.state.view;
+      const inView = sim.state.enemies.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length;
+      if (inView > crowd.inView) { crowd.step = played + 1; crowd.inView = inView; crowd.bodies = sim.state.enemies.length; }
       const marks = sim.state.hazards.filter((h) => h.phase !== 'spent');
       if (marks.length === 0) { open = null; continue; }
       if (!open) { open = { from: played + 1, to: played + 1, most: 0, whose: [] }; runs.push(open); }
@@ -218,7 +223,7 @@ const lightDev = {
       open.most = Math.max(open.most, marks.length);
       for (const h of marks) { const w = `${h.owner} ${h.attack} ${h.shape.kind}`; if (!open.whose.includes(w)) open.whose.push(w); }
     }
-    return runs;
+    return { runs, crowd };
   },
   /** The added laying on or off (R2's `more`); what it is now. On the scene's own door, off hands it the light without that line. */
   added(on: boolean): boolean { ADDED = on; return ADDED; },

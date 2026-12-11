@@ -10,7 +10,7 @@
 //   --ride <file> --to <step>  in place of the hold: a stored ride of replays/ played as stored to that step
 //   --looks <a.json,b.json>    after the three stills, one more with the light for each look offered (a leaf of ways)
 //   --base <url>       the packs' folder as the page is served it (/assets/, the page's own, where none is named)
-//   --scan on          with --ride and --to: no still; the runs of steps in which the rules hold a danger mark, for choosing a step
+//   --scan on          with --ride and --to: no still; the runs of steps in which the rules hold a danger mark, and the step of the thickest crowd in the view, for choosing a step
 //   --more off         the page's stand-in of R2 lays no added picture (R2's `more`): the light as the first sheet showed it
 //   --cost <n>         pictures timed each way (0: none)
 //   --look <file.json> an offer of a look for this sheet in place of the look settings' own (a LandLook)
@@ -78,9 +78,10 @@ try {
     if (!world.stood) throw new Error(`${name}: the pack of ${world.level} did not stand: ${world.faults.join('; ')}`);
     if (SCAN) {
       // no still: where the ride holds danger marks, for choosing a step
-      const runs = await page.evaluate((t) => window.lightDev.scan(t), TO);
-      for (const r of runs) console.log(`light scan: steps ${r.from} to ${r.to}: most ${r.most} at once: ${r.whose.join('; ')}`);
-      facts.scan = runs;
+      const scan = await page.evaluate((t) => window.lightDev.scan(t), TO);
+      for (const r of scan.runs) console.log(`light scan: steps ${r.from} to ${r.to}: most ${r.most} at once: ${r.whose.join('; ')}`);
+      console.log(`light scan: the thickest crowd: ${scan.crowd.inView} bodies in the view after step ${scan.crowd.step} (${scan.crowd.bodies} on the field)`);
+      facts.scan = scan;
       await context.close();
       break;
     }
