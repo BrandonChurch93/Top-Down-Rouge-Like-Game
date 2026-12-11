@@ -1,5 +1,49 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 9:48 AM MT (clock read). THE SHIELD SHOVE'S CAP IS READ BY THE DATA'S THREE NAMED MEASURES: the stand-in of plan.ts `shoveCap` out (a PICK undone; no rule moves)
+
+WHY THIS ROW: named NOT DONE in my records since Dec 10 ("plan.ts `shoveCap` a stand-in until the pipeline's
+c13dbf19 is on main"). c13dbf19 is an ancestor of main 567ee9a4 (MEASURED, git merge-base --is-ancestor), and
+the data on this head names the three in the hands' view behaviourAttacks: cap, capLater, capLaterFromLand.
+Taken by my own pick (RULE 24 (6)) after O1344; the lead's en60 of 9:12 AM names a4d92141 for the seventh.
+
+THE LINE: agent/enemies-shovecap, over a4d921418f91eaca108e8dcf809f4e889006d3fc (agent/enemies-horde), which
+stands unchanged beneath it.
+ 1. 78f97789eac9d811f127d9b54d8161e751bbde8b: src/sim/enemies/plan.ts `shoveCap` answers
+    num(SHOVE_CARD, 'cap' / 'capLater' / 'capLaterFromLand') (./reads.ts, the data's named measures); the read
+    of the card's sentence by its places, its PICK and the import of cardOf and COUNT_WORDS are out;
+    src/sim/enemies/reads.ts: ORDER_WORDS out (it stood for that read alone; no other file of src/ asked it).
+    FAILING TEST FIRST: tests/sim/enemies/shove-cap-names.test.ts, 3 clauses: 2 of 3 red before the swap
+    ((2) the rule answers the data's names when the three are turned in memory; (3) the code asks the three
+    names and holds no sentence words and no list of words), 3 of 3 with it. (1) is the basis and green both
+    ways: the data's three are what the card's own sentence says, so no count of the game moves.
+ 2. This section.
+
+MEASURED ALONE on 78f97789 (nothing beside it on my machine; 8:52:44 to 9:47:22 AM MT; /tmp/zk/measureS.sh):
+ - plan check 0; tsc 0; skips PASS; build 0.
+ - own tests, the setting's view 0.75: 311 files, 309 passed, 2 failed; 7,177 passed, 2 failed, 1 expected
+   fail, 1 skipped, 1 todo. The view 1.00: 311 files, 310 passed, 1 failed; 7,175 passed, 1 failed, 1 expected
+   fail, 2 skipped, 1 todo. Against measure Q (309 files; 7,150 and 7,148 passed): 2 files and 27 clauses
+   more (horde-block-ride 24, shove-cap-names 3), nothing else moved.
+ - THE REDS, the same two ride-replaying tests as on b29a1637, word for word: tests/sim/director/walls-ride.test.ts
+   "WALLS: the stored ride replays/la1-1-death.json of LA1.1 plays equal at every checkpoint and at its end"
+   (0.75 alone) and tests/sim/enemies/rally-under-strip-count.test.ts "judged/la1-5-none-seed-20261203-phone-sideways.json:
+   played from its file to its last checkpoint, equal to the file's; its tells are counted and printed" (both views).
+ - fuse-ride, freeze-hold-ride, shield-shove-ride of tests/sim/integration: 224 of 224 at each view.
+ - THE STORED RIDES (tools/replay.mjs, 23 files, 8:53:00 to 8:56:14): each of the 23 rows (steps, tick, hash,
+   end, the first checkpoint that differs) equal to the row of a06ef93a's play (/tmp/zk/replay-r.json): THE
+   SWAP MOVES NO RIDE'S HASH beyond what the head beneath it moves (23 of 23 against main's rules, as before).
+NOT RUN on it: the whole of tests/sim/integration and tests/sim/contract, tests/lands, the whole test list.
+MANIFEST not moved. No skip, todo or expected fail added. PICKS: none new; ONE OUT (plan.ts, the Shove's cap).
+
+WHAT A PLAYER SEES: nothing new; the Shield Shove's counts are the same counts, asked of the data by name.
+
+TOLD TO ME MEANWHILE, not mine to mend, noted: floor reader 5's two lines of 9:31 and 9:45 AM (the lords
+builder's tests/lands/la5/frostbow-rebound.test.ts l.186, 1 of 29, and twin-second-lane.test.ts l.272, 1 of 28
+at the view 0.83, red beside my f6d80445: floors on what a ride shows; "the ride changed, no fault of your sim
+shown", his reading, STATED; the files are the lords builder's; the keeper's row O3144). The keeper's line of
+9:31 AM: O2670 ruled YES by the lead's pm268, a mover, mine: the next row I take.
+
 ## Dec 11, 2026, 8:47 AM MT (clock read). O1344 MEASURED ON THE REAL LOOP: THE HORDE IS NOT ONE TIGHT BLOCK IN SECONDS 40 TO 60 (a test alone, no src)
 
 WHY THIS ROW: out of rows after the hand-in of b29a1637, the next open row of my unit by my own pick (the
