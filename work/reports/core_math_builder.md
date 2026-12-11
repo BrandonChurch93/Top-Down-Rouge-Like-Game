@@ -1,5 +1,36 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 58: THE KEEPER'S ROW O2760: THE LIST OF THE APP'S LINES THAT WAIT ON A CALL NAMED 81 THOUGH THE APP'S OWN ACCOUNT NAMES 76 OF THEM AS SENT; A RED FIRST THROUGH THE REAL CORE, THE CURE BY THE APP'S OWN ACCOUNT, THE LIST FALLEN TO 5 (Dec 11, 2026; written 1:15 PM MT, the clock read)
+
+Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
+
+HOW IT CAME: floor reader 10's mail of 1:05 PM MT: the row was parked "NOT DUE before the app's head calls the map"; floor reader 2 read at 7:45 AM that the wait is over (`CoreOptions.sounds`, src/app/core.ts l.158; tests/app/sound-lines.test.ts on main). He offered to write the red as a new file of tests/sound. MY NO, with its reason (1:07 PM): the red is the ride my own PICK in callers.test.ts names as what takes the read's place, so red and cure are one design inside my two files. A keeper's row comes before my own sweep (the lead's cm209), so the sweep of the guards of tests/lands/la7 is set down (its figures at the foot).
+
+THE FAULT (MEASURED on main 567ee9a4): tests/sound/callers.test.ts reads a call of the app as the text `.app(` alone. The core sends most lines of the app by no such text: its map of presses, deeds and screens (src/app/sound-signals.ts, createAppSounds) is handed `sounds.signal` (src/app/core.ts l.531). So tests/sound/owed-calls.json named 81 of the app's 86 lines as sent by no call. No cue was wrong and nothing a player meets: a made list of mine said a thing that is no longer so.
+
+THE HEAD: c437ad5a10e0fe185cab50b948558b9383be6ef8 on agent/core_math_builder-o2760, two commits over main 567ee9a4.
+- RED, edb46b59fe69445ab0f2a3fc38349244dc6070da, one file, tests/sound/callers.test.ts: the real core, made as tests/sound/session.test.ts makes it and handed a count that keeps what it is sent, is stepped once; no line it sent may be listed as waiting on a call. MEASURED (the file alone, on the copy tree /tmp/wt2): 1 failed, 6 passed: "A063 app.screen title", "S027 app.screen title".
+- CURE, c437ad5a, two files, tests/sound/callers.test.ts and tests/sound/owed-calls.json: a line of the app is called too where the app's own account names it as sent (`linesSentHere()` and `SENT_BY_THE_CORE` of src/app/sound-signals.ts, by the line's name). The list is written anew by its switch (`SOUND_CALLS_WRITE=1 npx vitest run tests/sound/callers.test.ts`, exit 0), only lower: app 81 to 5 (R001 app.bestiaryReveal, R003 app.weaponRevealed, R006 app.readyMark, U028 app.newMark, U035 app.purchase pack); the scene's 20 lines stand, unmoved. No file of src, no data, no MANIFEST, no stored ride moved; no file of another owner.
+
+MEASURED on the cure (the copy tree /tmp/wt2: by hash 9,183 files of main's src, tests, bots, tools and game-plan/model alike, 5 unlike, the two of this head and the three test files of LAND-7 43 and 44; none lacking):
+- `NO_COLOR=1 nice -n 15 npx vitest run tests/sound/callers.test.ts`: 10 passed (5 on main), 5.21 s. It says: 753 files of src read; 12 calls of the app in 3 files; 77 lines named as sent by the app's account; 0 calls of the scene; owed: app 5 of 86, scene 20 of 20.
+- `nice -n 15 npx tsc --noEmit` exit 0 (on the red's text too); `node tools/skips.mjs --check` exit 0, no row added.
+- THAT IT CAN FAIL, three changes, each put back (sha1 of src/app/core.ts a960faae and of src/app/sound-signals.ts 7e381105 the same after): (1) the core hands its map no sender (core.ts l.531): 1 failed, "the core made and stepped once sends a line of the app"; (2) the account drops app.landOpens: 1 failed, "no line outside the list is without a call"; (3) the account not read, as on main: 3 failed.
+- tests/app/sound-lines.test.ts alone on that tree: 7 passed, 88.52 s; it names as unsent the five above and three more: app.focusMove (the page sends it; my read sees that call), app.resultsLine won, app.screen ending.
+
+PICKS (tests/sound/callers.test.ts, its head; game-plan/SOUND.md section 5.3 names the triggers only and no way to hold a call to the pairing):
+1. The app's account is read, and the app's roads are NOT ridden again in tests/sound: its head already said the proof that the app sends its lines "is a test of theirs" (src/sound/lines.ts), and the roads cost 88 s. The ride here is a short one, the tie of the account to the core on this side. Easiest to undo: a ride of the roads would take the read's place and the list would stand.
+2. The list is kept, not dropped for the app's own list of the unsent (NOT_SENT_YET): mine only falls, so a call dropped by the app, even one then named as unsent there, goes red here.
+3. The text read of `.app(` stays beside the account (the page's own call of app.focusMove is seen by it).
+
+WHAT IT DOES NOT HOLD (said in the file's head): a line the account names as sent that no road of the core reaches counts as sent. Today two: app.resultsLine won (cue R030) and app.screen ending (cue S032) are in no list of mine though no sitting sounds them; tests/app/sound-lines.test.ts names both with why. UNKNOWN: whether the scene's 20 lines have a sender on any head (none on main: 0 calls of `.scene(`).
+
+SAID BESIDE IT, two lines given to others at their asking: O2996 to floor reader 10 (1:03 PM: red 3380783f and cure e193412b stand on agent/core_math_builder-o2923 over aa747917, not in main, MEASURED by ls-remote and merge-base); O2887 to the keeper (1:13 PM: YES TO CLOSE; tests/lands/la7/lure-bow.test.ts 3 of 3 on main's file, eedc29ff and a40cd488 under main).
+
+SET DOWN FOR IT, the sweep of the guards of tests/lands/la7 (my pick of 12:54 PM), MEASURED so far and no head: every `toBeGreaterThan` and `toBeGreaterThanOrEqual` of 0 or 1 of the 19 files told what it was given (a setup file of the copy tree's own, removed after; 12:55 to 1:01 PM, 19 files exit 0): 718 askings. The guards of rides held by exactly one case today: giant-loop "loops whose third place held the added attack" (the Giant Blackthorn Knight, 1 on each seed) and "the rides hold such a loop" (the Knight kept far 1, the Hound round the wall 1); huntsman-snap's BAND (1 hurt of the Orbit); breaker-loop's first place (the plain Breaker, 1 seed of 2, LAND-7 44); queen-helpers' control (1 hound on each seed). Each is LOUD: it goes red if its one case is lost, none falls silent. The loop of a giant that tells nothing at all (giant-loop l.672) is met by no ride: the Giant Heavy round the wall has 3 third places that told nothing, each in a loop that told before.
+
+NOT RUN: the whole `npm test`, `npm run build`, the other files of tests/sound.
+
 ## SOUND 57: CAN EACH TEST OF tests/sound FAIL AT ALL: THE EXPECTS AND STATEMENTS THAT NEVER RAN, COUNTED; IN tests/sound NO CLAUSE WITHOUT A HOLD; THE la7 SIDE IS LAND-7 43 (Dec 11, 2026; written 12:42 PM MT, the clock read)
 
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
