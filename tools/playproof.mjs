@@ -62,6 +62,10 @@
 //                         and then taken is met by a ride of the proof (row O3074). Not with --gate. Each
 //                         route of the record says `chestChoices` { pressed, more, notFirst }: the choices the
 //                         rider's answer pressed, those with more cards than one, those not answered by the first.
+//                         Under this word a card the page's list cuts (given not enabled: under the list's foot)
+//                         is brought into view first, as a player does it (row O3119): with keys or a pad the
+//                         focus goes to it and one picture is drawn, so the page moves its list; with a finger
+//                         the list is dragged. `chestChoices.brought` counts those.
 //   --options a,b         with --live: reduceMotion (on from the first step) and, or quickChests (changed after the
 //                         first chest is collected), given as the contract's input 'options' through queueInputs
 //   --measure             only measure advance(): a minute of ticks with no picture, and with a picture every N ticks
@@ -429,6 +433,91 @@ export function stallWords({ inputs, screen, again, step, waited }) {
   const there = waited.controls.find((c) => c.id === waited.id);
   const list = waited.controls.map((c) => `${c.id}${c.enabled ? '' : ' not enabled'}`).join(', ') || 'none';
   return `The page gives no control that takes a press for the rider's ${JSON.stringify(inputs)} on the screen ${screen.id}/${screen.moment}: ${waited.id} ${there ? 'not enabled' : 'not there'} in its list (${list}). The proof presses no control the page gives as not enabled, so nothing was pressed for it in ${again} steps (step ${step}).`;
+}
+
+/**
+ * The list of the page that cuts a control (row O3119): of `lists` (the page's door window.game.lists(): each
+ * list's box in the canvas's pixels, how far it can move, `over`, and has, `at`, and its way, `axis`), the one
+ * in whose row the control stands, past whose foot or above whose head the control's middle lies, and which can
+ * still move that way. Null where none is: the control is then not enabled for another reason than its list,
+ * and the proof brings nothing.
+ * MEASURED on main 567ee9a4's built page, Dec 11, 2026, 7:16 AM MT (seed 5 of LA1.1, phone upright, keys,
+ * --chest-choice last): the list "ready changes" (y 646.5, height 1423.5, over 1266, at 0) and the third card
+ * of a chest of three at y 2490, given not enabled (src/app/game.ts, the door `controls`: a control its list
+ * cuts is given so).
+ * @param {{ x: number, y: number, width: number, height: number }} control
+ * @param {readonly { name: string, x: number, y: number, width: number, height: number, over: number, at: number, axis?: 'x' | 'y' }[]} lists
+ */
+export function cutByList(control, lists) {
+  for (const list of lists) {
+    const [way, long, row, wide] = list.axis === 'x' ? ['x', 'width', 'y', 'height'] : ['y', 'height', 'x', 'width'];
+    const beside = control[row] + control[wide] / 2;
+    if (beside < list[row] || beside >= list[row] + list[wide]) continue;
+    const middle = control[way] + control[long] / 2;
+    if (middle >= list[way] + list[long] ? list.at < list.over : middle < list[way] && list.at > 0) return list;
+  }
+  return null;
+}
+
+/**
+ * How far a list is to move to show a control it cuts, in the list's own pixels, positive down the list (or
+ * along the row): the control's middle to the middle of the list's box, and no further than the list has left
+ * either way.
+ * PICK (row O3119; no plan line says where in its list a card stands when a player has brought it): the
+ * middle of the box, so the card stands off the list's soft ends. The page's own road for the keys' focus
+ * shows the control whole and no more (src/app/inputs/lists.ts `placesFor`); on the page measured both come to
+ * the list's end. To undo: this one line.
+ */
+export function bringBy(control, list) {
+  const [way, long] = list.axis === 'x' ? ['x', 'width'] : ['y', 'height'];
+  const want = control[way] + control[long] / 2 - (list[way] + list[long] / 2);
+  return Math.max(-list.at, Math.min(list.over - list.at, want));
+}
+
+/**
+ * PICK (properties of the proof, no number of the game): a finger that drags a list lands and lifts in the
+ * middle half of the list's box (a quarter of its length in from each end), so it stays inside the list and off
+ * its ends; and one drag is sent as so many moves, so the page meets a finger that moves and no jump.
+ */
+const DRAG_REACH = { from: 1 / 4, to: 3 / 4 };
+const DRAG_MOVES = 8;
+
+/**
+ * The roads of a finger that drags a list `by` of its pixels (bringBy): each from a point of the list's box to
+ * another, in the canvas's pixels, against the way the list is to move (the window follows the finger:
+ * src/app/inputs/lists.ts `dragged`), no road longer than the middle half of the box, as many as the way needs.
+ * @returns {{ from: { x: number, y: number }, to: { x: number, y: number } }[]}
+ */
+export function fingerRoads(list, by) {
+  const [way, long, row, wide] = list.axis === 'x' ? ['x', 'width', 'y', 'height'] : ['y', 'height', 'x', 'width'];
+  const beside = list[row] + list[wide] / 2;
+  const [head, foot] = [list[way] + list[long] * DRAG_REACH.from, list[way] + list[long] * DRAG_REACH.to];
+  const roads = [];
+  for (let left = Math.abs(by); left > 0; ) {
+    const go = Math.min(left, foot - head);
+    const [from, to] = by > 0 ? [foot, foot - go] : [head, head + go];
+    roads.push({ from: { [row]: beside, [way]: from }, to: { [row]: beside, [way]: to } });
+    left -= go;
+  }
+  return roads;
+}
+
+/**
+ * The control of the rider's answer that the proof brings into view before it presses it (row O3119): a card
+ * that is there and given as not enabled, and only under the word --chest-choice of another answer than the
+ * first. Null otherwise.
+ * PICK (the lead's word on row O3074, Dec 11, 2026, 6:48 AM MT: "no stored ride moves by it, which was my one
+ * term"): the bringing rides with that word alone, so a ride of the gate, whose rider answers the first card,
+ * is played to the letter as before. To undo: drop the first condition.
+ * @param {{ chestChoice?: string } | null} live
+ * @param {string | null} id the control of the rider's answer
+ * @param {readonly { id: string, enabled: boolean }[]} controls
+ */
+export function cutCardOf(live, id, controls) {
+  if (live === null || live.chestChoice === undefined || live.chestChoice === CHEST_CHOICES[0]) return null;
+  if (id === null || !SEAM.controls.isCard(id)) return null;
+  const control = controls.find((c) => c.id === id);
+  return control === undefined || control.enabled ? null : control;
 }
 
 /**
@@ -935,7 +1024,7 @@ export function fingerDevice(opened, grid, stick) {
   return driver('touch', opened, grid, stick);
 }
 
-function driver(input, { page, cdp }, grid, stick, settle = null) {
+export function driver(input, { page, cdp }, grid, stick, settle = null) {
   const sent = { events: 0 };
   // The focus of the keys and the controller is read from the page (window.showcase.focus(), a thin call onto
   // Game.focus(); the lead's ruling of Dec 2, 11:06 PM MT, point 2). The follower above reckons it beside the
@@ -953,11 +1042,18 @@ function driver(input, { page, cdp }, grid, stick, settle = null) {
   let used = false;
   const saw = (screen, controls) => { if (used) focus.on(screen, controls); };
   const readFocus = () => call(page, 'focus');
-  /** Goes to a control one move at a time, with the controls of each moment, and confirms on it. */
-  const walk = async (what, control, controls, screen, look, next, confirm) => {
+  /**
+   * Goes to a control one move at a time, with the controls of each moment, and confirms on it.
+   * `cut` (row O3119, bring below): the control is one its list cuts, which the page gives as not enabled and
+   * its focus goes to all the same; it is followed as one that takes a press, `confirm` is then the picture
+   * that lets the page move its list, and a focus that does not come to it is said by false and not thrown.
+   */
+  const walk = async (what, control, controls, screen, look, next, confirm, cut = false) => {
     if (SEAM.noFocus.includes(control.id)) throw new Error(`The ${what} has no way to the control ${control.id}.`);
+    const seen = (all) => (cut ? all.map((c) => (c.id === control.id ? { ...c, enabled: true } : c)) : all);
     for (let moved = 0; ; moved++) {
-      const now = moved === 0 || !look ? { screen, controls } : await look();
+      const read0 = moved === 0 || !look ? { screen, controls } : await look();
+      const now = { screen: read0.screen, controls: seen(read0.controls) };
       if (!now.controls.some((c) => c.id === control.id && c.enabled)) return false;
       const reckoned = focus.on(now.screen, now.controls);
       // The page's focus, read: null where no key and no button was used yet (a press then takes the first
@@ -973,6 +1069,7 @@ function driver(input, { page, cdp }, grid, stick, settle = null) {
       if ((read ?? reckoned[0]) === control.id) { await confirm(); return true; }
       // The page's own focus did not come to the control in a round of moves and one more: said with the screen
       // and where the page's focus stands, so the line names the page's part (a focus that a move does not leave).
+      if (moved > now.controls.length && cut) return false;
       if (moved > now.controls.length) throw new Error(`The ${what} has no way to the control ${control.id}: on the screen ${now.screen.id}/${now.screen.moment} the focus stands on ${read ?? reckoned[0]} after ${moved} moves${read !== null ? ' (the page\'s own focus, read)' : ''}.`);
       await next();
       focus.move(now.screen, now.controls, 1);
@@ -989,6 +1086,10 @@ function driver(input, { page, cdp }, grid, stick, settle = null) {
       async press(control, controls, screen, look) {
         if (SEAM.controls.isCard(control.id) && screen.id === SEAM.screens.hand) { await tap(SEAM.keys.card(controls.filter((c) => SEAM.controls.isCard(c.id)).findIndex((c) => c.id === control.id))); return true; }
         return walk('keyboard', control, controls, screen, look, () => tap(SEAM.keys.next), () => tap(SEAM.keys.confirm));
+      },
+      // A card its list cuts (row O3119): the focus goes to it, and one picture lets the page move its list to it.
+      bring(control, controls, screen, look, { show }) {
+        return walk('keyboard', control, controls, screen, look, () => tap(SEAM.keys.next), show, true);
       },
       async steer(x, y) {
         const want = keysOf(x, y);
@@ -1025,6 +1126,21 @@ function driver(input, { page, cdp }, grid, stick, settle = null) {
         await touch('touchStart', [at]);
         await touch('touchEnd', []);
         return true;
+      },
+      // A card its list cuts (row O3119): the finger drags the list by its roads (fingerRoads), one picture is
+      // drawn, and the page's own word says whether its list moved.
+      async bring(control, controls, screen, look, { list, by, show, lists }) {
+        await lift();
+        for (const road of fingerRoads(list, by)) {
+          const from = await pagePoint(page, road.from.x, road.from.y);
+          const to = await pagePoint(page, road.to.x, road.to.y);
+          await touch('touchStart', [from]);
+          for (let i = 1; i <= DRAG_MOVES; i++) await touch('touchMove', [{ x: from.x + ((to.x - from.x) * i) / DRAG_MOVES, y: from.y + ((to.y - from.y) * i) / DRAG_MOVES }]);
+          await touch('touchEnd', []);
+        }
+        await show();
+        const now = (await lists()).find((l) => l.name === list.name);
+        return now !== undefined && now.at !== list.at;
       },
       async steer(x, y) {
         if (x === 0 && y === 0) return lift();
@@ -1065,6 +1181,10 @@ function driver(input, { page, cdp }, grid, stick, settle = null) {
     connect: () => page.evaluate(() => window.__proofPad.connect()),
     press(control, controls, screen, look) {
       return walk('controller', control, controls, screen, look, () => button(SEAM.pad.next), () => button(SEAM.pad.confirm));
+    },
+    // A card its list cuts (row O3119): as the keys.
+    bring(control, controls, screen, look, { show }) {
+      return walk('controller', control, controls, screen, look, () => button(SEAM.pad.next), show, true);
     },
     async steer(x, y) {
       await page.evaluate((values) => window.__proofPad.axes(values), axesOf(x, y, grid));
@@ -1187,8 +1307,9 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
   let next = 0;
   let picked = 0;
   let collected = 0;
-  // The chest's choices the rider's own answer pressed (row O3074, countChestChoice).
-  const chestChoices = { pressed: 0, more: 0, notFirst: 0 };
+  // The chest's choices the rider's own answer pressed (row O3074, countChestChoice), and `brought`: how often
+  // the proof brought a card its list cut into view before the answer could be pressed (row O3119).
+  const chestChoices = { pressed: 0, more: 0, notFirst: 0, brought: 0 };
   let aim = { x: 0, y: 0 };
   let steered = false;
   let minute = clock.minute;
@@ -1208,6 +1329,8 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
       if (!SEAM.screens.results.includes(screen.id)) await keep(`${routeName}-minute${String(minute).padStart(2, '0')}`);
     }
   };
+  /** The lists of the screen laid, by the page's own door (src/app/game.ts `lists`); none on a page without it. */
+  const listsNow = () => page.evaluate(() => (typeof window.game?.lists === 'function' ? window.game.lists() : []));
   const pressHere = async (id) => {
     const controls = await controlsNow(screen);
     const control = needControl(controls, id, `the screen ${screen.id}`);
@@ -1282,7 +1405,15 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
             control = chestOwnPress(controls);
             own = false;
             if (input.prompt === 'chestCollect') collected -= 1;
-            if (control === null) { waited = { id, controls: controls.map((c) => ({ id: c.id, enabled: c.enabled })) }; continue; }
+            if (control === null) {
+              // A card its list cuts is brought into view as a player brings it (row O3119, cutCardOf): the
+              // proof's own doing and no answer of the rider's, who gives his answer again after it.
+              const cut = typeof device.bring === 'function' ? cutCardOf(live, id, controls) : null;
+              const list = cut === null ? null : cutByList(cut, await listsNow());
+              if (list !== null && (await device.bring(cut, controls, screen, look, { list, by: bringBy(cut, list), show: () => picture(() => call(page, 'renderGame')), lists: listsNow })) !== false) { chestChoices.brought += 1; continue; }
+              waited = { id, controls: controls.map((c) => ({ id: c.id, enabled: c.enabled })) };
+              continue;
+            }
           }
           control ??= controls.find((c) => c.enabled && !SEAM.noFocus.includes(c.id));
           if (!control) throw new Error(`The screen ${screen.id} gives no control for the rider's ${JSON.stringify(input)}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
