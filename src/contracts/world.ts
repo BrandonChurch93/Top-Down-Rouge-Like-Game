@@ -837,13 +837,25 @@ export interface WorldItem {
    * item is the first with this word: every field of the mark stands on it as on the first, the same
    * numbers of the same picture (its places and sizes, `look`, `form`, `t`, `liveAt`, `endAt`, `mark`,
    * `cut`, `hole`, `paintCut`, `maker`), so a painter keeps no memory of the first to paint the second.
+   * WHAT THE FIRST CARRIES OF THE WALLS (kit/REQUESTS.md R128; the scene's working pick, which the contract
+   * follows by the lead's ruling ct99 of Dec 11, 2026, 3:39 AM MT; the scene builder's words of 3:42 AM
+   * MT): on a mark whose hazard carries the walls' clip and whose shape has a centre (see `paintCut`,
+   * `wedges`), where a solid of the clip stands nearer the item's `x`, `y` than `size` +
+   * `mark_paint_outset_L`, the first carries `wedges` and with them the box of every such solid, and its
+   * paint, the fill too, ends at them. THIS TURNS one sentence of the lead's ruling of Dec 6, 2026, 12:04
+   * AM MT (the map walls as boxes "ON THE LINE'S ITEM ALONE, so no paint moves"): that sentence stands for
+   * the walls the line alone carries, below, and no longer says that a first never ends at a wall: a
+   * clipped mark's first does.
    * ONE THING the second may carry that the first does not (the lead's ruling of Dec 6, 2026, 12:04 AM MT,
    * on the floors' builder's fault of 12:01 AM MT: the pale line ran on over a map wall's face, where the
-   * mark's own paint is hidden): the map's walls, as more boxes of `paintCut.boxes`, each in the form and
-   * the frame of a box there and read by the rule of `paintCut` as it stands, so the line is cut at a map's
-   * wall and no paint of the first moves. Every box of the first stands on the second too. A painter of
-   * the line reads the line's own `paintCut` and still keeps no memory of the first. Which walls of the
-   * map are handed, and in which pictures, is the scene's to say.
+   * mark's own paint is hidden): the map's walls as the scene draws them, as more boxes of `paintCut.boxes`
+   * after the first's, each in the form and the frame of a box there and read by the rule of `paintCut` as
+   * it stands, so the line is cut at a map's wall, and by these boxes no paint of the first moves. Every
+   * box of the first stands on the second too, first in the list; a wall may then stand twice, once as
+   * the rules' solid and once as drawn, and takes no more by it. Where no drawn wall reaches the line, the
+   * second's boxes are the first's. A painter of the line reads the line's own `paintCut` and still keeps
+   * no memory of the first. Which walls of the map are handed, and in which pictures, is the scene's to
+   * say.
    * Absent: on a hazard's first listing, which is painted as it always was, and on every other kind; there
    * is no false. Which hazards are listed a second time, and in which pictures, is the scene's to say by
    * the ruling. A painter of the kind hazard reads the word from the rev that lists a second item: one that
