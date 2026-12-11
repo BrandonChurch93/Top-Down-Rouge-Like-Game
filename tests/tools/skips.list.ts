@@ -370,6 +370,7 @@
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
+  { file: 'tests/app/export-notice-over-words.test.ts', how: 'it.fails', name: 'OWED (O2999): in the window ${window} the plate hides no letter of a word drawn under it, at every Text size', owner: 'screens_helper_2', lifts: 'O2999 (the cure is the owner\'s, src/ui/binders/g2/tip-clear.ts on his head b4c9fb49: the lines the notice\'s plate crosses are not drawn while it stands; green there, MEASURED)' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
