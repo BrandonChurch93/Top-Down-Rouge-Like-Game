@@ -33,7 +33,7 @@
 // the very function a weapon's Chill ends in) just before the real `fire`, on the steps the stage names.
 // No door of the contract lays a weapon's Freeze: `weapons.freeze` is the Phial's, which never hard-freezes
 // a hard body. It is imported as tests/sim/contract/box-readers.test.ts imports a module's own function.
-// FOUR RIDES, one hand's step apart:
+// FIVE RIDES, one hand's step apart:
 //   THE TWIN: no hand. It gives the steps: W, the first step the fight shows `windup`; TELL, the first it
 //     shows `tell` after it; REST, the first after that on which it shows `rest` or `recovery` with no
 //     hazard of its own in its tell or live. A stage rides as the twin to its hand's first step (asked).
@@ -43,6 +43,10 @@
 //     before TELL, so the resisted length ends after TELL.
 //   STAGE C, the other side of LR67, so that the hand is shown to be a Freeze and a cure does not reach
 //     too far: the hand lays on REST.
+//   STAGE D, THE ENTRY (added Dec 10, 2026, on the lead's ct80 of 6:35 PM MT: "the entry of a boss is
+//     committed (br181, by LR67 at game-plan/BALANCE-build.md l.96): one stage more for it when the boss
+//     builders door stands"): the hand lays on E, the first step the fight shows `entry` with its body on
+//     the field. The entry is none of LR67's three either.
 // The poses are the Bombardier's own words (READ src/sim/boss/bombardier.ts l.1614: `attacking` is the
 // phases windup, tell and strike; src/sim/boss/index.ts, showFight: the role's phase is the pose).
 // One clause a test:
@@ -66,6 +70,9 @@
 //     of the body's own in its tell on that step;
 //   LR67, "may hard-freeze only in a move, rest or recovery" (C): the attempt on a rest raises the hold
 //     to the resisted length from its step, and the body shows `frozen` after that step;
+//   the entry (D): the fight answers `true` at the door on every step it shows the entry; the attempt
+//     is asked the two clauses of the hold and of the slow with A and B; and the windup begins on the
+//     twin's W, the entry unbroken to it;
 //   the watch moved nothing: the twin's end is the end of the same ride on the plain modules; and the
 //     bed's guards find no fault on the twin.
 // NO GUARD AND NO HASH are asked of a stage: its hand writes the state.
@@ -105,6 +112,8 @@ const IMMUNITY = ticksOf(IMMUNITY_S);
 const ROLE = 'Bombardier';
 /** The Bombardier's words of what its body does (src/sim/boss/bombardier.ts): the three its fight calls attacking, and the two of LR67 it shows. */
 const WINDUP = 'windup';
+/** The contract's word of a fight's entry (BossFight.pose, B11: 'entry'). */
+const ENTRY = 'entry';
 const TELL = 'tell';
 const ATTACKING: readonly string[] = [WINDUP, TELL, 'strike'];
 const FREE: readonly string[] = ['rest', 'recovery'];
@@ -227,7 +236,8 @@ const TWIN = ride('the twin of the stages', [], watchOf(LEVEL));
 function firstStep(steps: readonly Step[], from: number, is: (s: Step) => boolean): number {
   return steps.find((s) => s.tick >= from && is(s))?.tick ?? NO_STEP;
 }
-/** W, TELL and REST of the twin. */
+/** E, W, TELL and REST of the twin. */
+const E = firstStep(TWIN.seen.steps, NONE, (s) => s.pose === ENTRY);
 const W = firstStep(TWIN.seen.steps, NONE, (s) => s.pose === WINDUP);
 const T = W === NO_STEP ? NO_STEP : firstStep(TWIN.seen.steps, W, (s) => s.pose === TELL);
 const REST = T === NO_STEP ? NO_STEP : firstStep(TWIN.seen.steps, T, (s) => FREE.includes(s.pose) && !s.own);
@@ -244,7 +254,8 @@ const none = { run: null as BedRun | null, seen: { body: NO_STEP, steps: [], lay
 const A = met ? ride('stage A, a Freeze on the first step of a windup', [W, W + RESISTED], CAP) : none;
 const B = met ? ride('stage B, a Freeze that stands into the tell', [B_AT], CAP) : none;
 const C = met ? ride('stage C, a Freeze on a rest', [REST], CAP) : none;
-const STAGES = [{ name: 'A', of: A, first: W }, { name: 'B', of: B, first: B_AT }, { name: 'C', of: C, first: REST }] as const;
+const D = met && E !== NO_STEP ? ride('stage D, a Freeze in the entry', [E], CAP) : none;
+const STAGES = [{ name: 'A', of: A, first: W }, { name: 'B', of: B, first: B_AT }, { name: 'C', of: C, first: REST }, { name: 'D', of: D, first: E }] as const;
 
 /** The twin again on the plain modules, ridden once. */
 let plain: BedRun | null = null;
@@ -259,8 +270,9 @@ const between = (seen: Seen, from: number, to: number): Step[] => seen.steps.fil
 const lineOf = (s: Step): string => `step ${s.tick}: the fight shows ${s.pose || 'no pose'}, answers ${s.said}; the body held to ${s.hold}, shows ${s.shown.join('+') || 'nothing'}, its slowMult ${s.slow}`;
 /** The first of a clause's finds, as one text. */
 const some = (lines: readonly string[]): string => lines.slice(NONE, SAID).join('\n');
-/** The attempts in a windup: A's first and B's. */
+/** The attempts on a committed body: A's first and B's, in a windup; D's, in the entry. */
 const IN_WINDUP = [{ name: 'A', seen: A.seen }, { name: 'B', seen: B.seen }] as const;
+const COMMITTED = [...IN_WINDUP, { name: 'D', seen: D.seen }] as const;
 
 describe('a Freeze in a windup on the real loop: the hard-body slow and no hold, the tell on its step (LR67, the ruling ct77)', () => {
   it('the table of the first land names a level whose first fight is the Bombardier\'s, and the data has the four figures, each above nothing', () => {
@@ -273,9 +285,12 @@ describe('a Freeze in a windup on the real loop: the hard-body slow and no hold,
 
   it('the stage is whole: the twin met a windup, its tell and a rest in that order, its body unheld, unslowed and showing no Freeze through them; each stage rode as the twin to its hand, and its hand laid on the steps and in the poses named', () => {
     const poses = [...new Set(TWIN.seen.steps.map((s) => s.pose))].join(', ');
-    console.log(`the stage on ${LEVEL}, seed ${SEED}: the twin ${TWIN.run.steps} calls, the fight's body ${TWIN.seen.body} read on ${TWIN.seen.steps.length} steps, its poses ${poses || 'none'}; the windup from step ${W}, the tell from ${T}, the rest from ${REST}; the resisted length ${RESISTED} steps, the immunity ${IMMUNITY}; stage B's hand on ${B_AT}; a stage's cap ${CAP} calls`);
+    console.log(`the stage on ${LEVEL}, seed ${SEED}: the twin ${TWIN.run.steps} calls, the fight's body ${TWIN.seen.body} read on ${TWIN.seen.steps.length} steps, its poses ${poses || 'none'}; the entry from step ${E}, the windup from ${W}, the tell from ${T}, the rest from ${REST}; the resisted length ${RESISTED} steps, the immunity ${IMMUNITY}; stage B's hand on ${B_AT}; a stage's cap ${CAP} calls`);
     for (const stage of STAGES) console.log(`stage ${stage.name}: ${stage.of.run?.steps ?? NONE} calls; ${stage.of.seen.lays.map((l) => `an attempt on step ${l.tick} in ${l.pose || 'no pose'}, the hold ${l.holdBefore} before and ${l.holdAfter} after, the length over on ${l.until}`).join('; ') || 'no attempt'}`);
-    expect(W, 'the twin met no windup').toBeGreaterThan(NO_STEP);
+    expect(E, 'the twin met no entry').toBeGreaterThan(NO_STEP);
+    // The entry runs unbroken to the windup, and a resisted length laid on its first step ends inside it.
+    expect(W, 'the twin met no windup').toBeGreaterThan(E + RESISTED);
+    expect(between(TWIN.seen, E, W).every((s) => s.pose === ENTRY), 'the twin\'s entry is broken before its windup').toBe(true);
     expect(T, 'the twin met no tell after the windup').toBeGreaterThan(W);
     expect(REST, 'the twin met no rest after the tell').toBeGreaterThan(T);
     // The windup runs unbroken to the tell, and is long enough for stage B's hand to stand inside it.
@@ -285,7 +300,7 @@ describe('a Freeze in a windup on the real loop: the hard-body slow and no hold,
     // The second attempt of stage A stands before the strike is done and inside the immunity.
     expect(W + RESISTED).toBeLessThan(REST);
     // What the stages show is the hand's: the twin's body is clean through the stretch.
-    const unclean = between(TWIN.seen, W, LAST + ONCE).filter((s) => s.tick < s.hold || s.slow < WHOLE || s.shown.includes(FROZEN)).map(lineOf);
+    const unclean = between(TWIN.seen, E, LAST + ONCE).filter((s) => s.tick < s.hold || s.slow < WHOLE || s.shown.includes(FROZEN)).map(lineOf);
     expect(unclean.length, `the twin's body is held, slowed or shown frozen with no hand:\n${some(unclean)}`).toBe(NONE);
     for (const stage of STAGES) {
       const seen = stage.of.seen;
@@ -300,6 +315,7 @@ describe('a Freeze in a windup on the real loop: the hard-body slow and no hold,
     expect(B.seen.lays.map((l) => `${l.tick} ${l.pose}`)).toEqual([`${B_AT} ${WINDUP}`]);
     expect(C.seen.lays.map((l) => `${l.tick} ${l.own}`)).toEqual([`${REST} false`]);
     expect(FREE).toContain(C.seen.lays[NONE]?.pose);
+    expect(D.seen.lays.map((l) => `${l.tick} ${l.pose}`)).toEqual([`${E} ${ENTRY}`]);
   });
 
   it('"a fight says it is committed from the first step of a windup to the end of its strike": on every step the twin\'s fight shows a windup, a tell or a strike it answers true at the door, and false on every step it shows a rest or a recovery', () => {
@@ -313,8 +329,8 @@ describe('a Freeze in a windup on the real loop: the hard-body slow and no hold,
     expect(wrong.length, `${wrong.length} steps on which the fight does not say it:\n${some(wrong)}`).toBe(NONE);
   });
 
-  it('"the body is not shown frozen": an attempt in a windup raises no hold, and from its step to the end of the resisted length the body is on no step held and on none shows frozen', () => {
-    for (const { name, seen } of IN_WINDUP) {
+  it('"the body is not shown frozen": an attempt in a windup or in the entry raises no hold, and from its step to the end of the resisted length the body is on no step held and on none shows frozen', () => {
+    for (const { name, seen } of COMMITTED) {
       const lay = seen.lays[NONE];
       expect(lay, `stage ${name} laid nothing`).toBeDefined();
       if (lay === undefined) continue;
@@ -322,12 +338,12 @@ describe('a Freeze in a windup on the real loop: the hard-body slow and no hold,
       const stretch = between(seen, lay.tick, lay.until + ONCE);
       expect(stretch.length, `stage ${name}`).toBeGreaterThan(RESISTED);
       const held = stretch.filter((s) => s.tick < s.hold || s.shown.includes(FROZEN)).map(lineOf);
-      expect(held.length, `stage ${name}: ${held.length} steps held or shown frozen after an attempt in a windup:\n${some(held)}`).toBe(NONE);
+      expect(held.length, `stage ${name}: ${held.length} steps held or shown frozen after an attempt on a committed body:\n${some(held)}`).toBe(NONE);
     }
   });
 
   it('"lays the hard body slow for the resisted length": after every step from the attempt to the last of that length the body is slowed by `hard_body_control_slow` at the least and shows it; after the step the length is over it is whole again', () => {
-    for (const { name, seen } of IN_WINDUP) {
+    for (const { name, seen } of COMMITTED) {
       const lay = seen.lays[NONE];
       expect(lay, `stage ${name} laid nothing`).toBeDefined();
       if (lay === undefined) continue;
@@ -373,6 +389,16 @@ describe('a Freeze in a windup on the real loop: the hard-body slow and no hold,
       expect(between(seen, W, T).every((s) => s.pose === WINDUP), `stage ${name}: the windup is broken before its tell`).toBe(true);
       expect(seen.steps.find((s) => s.tick === T)?.own, `stage ${name}: no hazard of its own in its tell on step ${T}`).toBe(true);
     }
+  });
+
+  it('"the entry of a boss is committed" (ct80): on every step the twin\'s fight shows the entry it answers true at the door; on stage D the entry runs unbroken to the windup, which begins on the twin\'s step', () => {
+    const entry = TWIN.seen.steps.filter((s) => s.pose === ENTRY);
+    console.log(`the entry on the twin: ${entry.length} steps, answered true on ${entry.filter((s) => s.said === 'true').length}`);
+    expect(entry.length).toBeGreaterThan(RESISTED);
+    const wrong = entry.filter((s) => s.said !== 'true').map(lineOf);
+    expect(wrong.length, `${wrong.length} steps of the entry on which the fight does not say it:\n${some(wrong)}`).toBe(NONE);
+    expect(firstStep(D.seen.steps, E, (s) => s.pose !== ENTRY), 'stage D: the entry ended on another step than the twin\'s').toBe(W);
+    expect(D.seen.steps.find((s) => s.tick === W)?.pose).toBe(WINDUP);
   });
 
   it('LR67, "may hard-freeze only in a move, rest or recovery": an attempt on a rest with no hazard of its own raises the hold to the resisted length from its step, and the body shows frozen after that step', () => {
