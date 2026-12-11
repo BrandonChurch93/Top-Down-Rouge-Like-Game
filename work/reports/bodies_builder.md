@@ -8,6 +8,24 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 7:38 PM MT, ROW O1216, ITS LAST PIECE: THE FRAME'S TIME ON THE TICK OF THE THAW. 111ea031 over a4798ebe. Working minutes 10674. Takes none (ice: 3 made, 0 kept).
+
+Commits over a4798ebe: 2cac7f65 (RED test, 5 failed of 5), 69693d7c (dev.ts standInSeen; src/world/bodies/dev/ice-thaw-time.mjs), 5ab3766c (first record), f0085578 (record of 7:02 PM), ce4f6f48 (the tool's state freeFirst), 111ea031 (record anew; the test's clause).
+- THE RED OF 7:02 PM IS ANSWERED BY A MEASURE: the same tick with no thaw (`freeFirst`, a page that never saw the stand-in) draws as many calls as the thaw's tick in all four windows: wide 5 and 5, iPad 11 and 11, upright phone 9 and 9, sideways phone 9 and 9. The sideways phone's 9 beside the held pack's 7 is the tick's own.
+- PICK: tests/world/bodies/ice-thaw-time.test.ts holds the thaw's tick against the same tick with no thaw, not against the held pack a tick before. Reason: the measure above; no number typed.
+- The record: assets-src/body-ice/proof/thaw-time-measures.json, made 7:03 to 7:34 PM MT on ce4f6f48, no uncommitted file, alone. 60 pictures a state. Software drawing (SwiftShader): no time is a pass; a time is told beside another of the same run.
+- The thaw's tick over the same tick with no thaw, median / 95th: wide 1.003 / 0.957; iPad 1.009 / 1.004; upright phone 1.062 / 1.052; sideways phone 1.012 / 0.998.
+- The thaw's tick over the held pack, median / 95th: wide 0.954 / 0.925; iPad 0.948 / 0.953; upright phone 0.999 / 0.98; sideways phone 0.958 / 0.957.
+- Items thawed on the tick, pictures laid, shapes: wide 161, 408, 0; iPad 138, 337, 0; upright phone 142, 359, 0; sideways phone 150, 375, 0.
+- The Freeze is a stand-in of the page (every living body shown frozen in a copy of the state); the thaw is the scene's own. Rides: judged/la1-1-none-seed-20261202-<window>.json, the step with the most bodies in view.
+- MEASURED on 111ea031, 7:35:58 to 7:38:26 PM, alone: tsc 0; tests/world/bodies 116 files, 1,893 passed, 0 failed, 52 skipped.
+- NOT RUN: quick list, build, whole npm test, a merge of main. No stored ride moved; src/data/MANIFEST not touched.
+- O1216 is built whole: the frame's time at each cap (05c6d7ce), the half-frozen pack (91f01f1d), the ice coming and a death in it (9823531c), the thaw's tick (111ea031). Not handed in: it goes with O1535, O1534, O1242, O789 test, O1448 in one mail after the pack (O2733).
+- O2733: the sheets builder's mail of 7:02 PM: tests/world/bodies/baked.test.ts l.283 is red on a tree that holds his 1b49b243 until assets-src/body-common/proof/baked-ledger.json is made anew. PICK: once, over the ONE pack's sha when he names it. Reason: the pack moves the elite Crossbowman again.
+- The lean of the regular bodies: the giants painter's mail of 7:03 PM (leanAt of src/world/bodies/big/way.ts, c87470f7). PICK: the rule stays in his file; src/world/bodies/clip.ts reads it, my edit, in the sixth round, a failing test first. Answered 7:11 PM.
+- The closed cut of the fifth round: trial/t65-cut 6bdbadec holds 4020bcf6 (the landing builder, 7:21 PM). He measures the three files on the join and mails the result.
+- Disk 6,583 MB free.
+
 ## Dec 10, 2026, 7:02 PM MT, THE MADE RECORDS OF THE FIFTH ROUND'S DRY CUT (the lead's bod185 of 6:00 PM) AND THE THAW'S TIME (O1216, not closed). Working minutes 10638. Takes none.
 
 THE ONE HEAD OF RECORDS: 4020bcf668412e77c04b842f29829582ee555daf, branch agent/world-bodies-judge-t65, ONE commit over main caf5e0f3. Mailed to the lead (bod187) and the landing builder, 6:57 PM MT.
