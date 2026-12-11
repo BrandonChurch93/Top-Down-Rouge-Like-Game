@@ -8,6 +8,22 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 11, 2026, 7:57 AM MT, THE SIXTH'S ORDER: MY CHAIN f1fbd113 BEFORE THE PACK, MY LAST HEAD AFTER IT (the lead's bod199 of 7:36 AM). Working minutes 11,413. Takes none.
+
+- RULED (bod199): f1fbd113b914f3cd1922e26603ce4ca50601147a goes into the landing builder's cut before the pack; my last head over the pack holds both names of RULED, the Battering Rammer's further line and the records.
+- TERMS (bod199): tests/world/sheets/held.test.ts and passed.test.ts are named reds of the trial until the pack and must read green on the pack's head; any other red in a file of the chain sends it out; over the 297 line the chain yields and rides the seventh; over a quarter of an hour of the landing builder's cut it rides the seventh.
+- MEASURED on a second scratch merge of main 567ee9a4 under f1fbd113 (never committed), each run alone, niced:
+  - quick list (tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts), 7:27 to 7:32 AM: 34 files, 469 passed, 2 failed of 471: held.test.ts and passed.test.ts, 219 lines each.
+  - pipeline/art/pack.mjs, 7:32 to 7:42 AM: the elite Brigand Crossbowman's group one sheet 1460x968 = 5,653,120 B (main's 1,967,680 B); la1 183,040,656 to 186,726,096 B; no other group, no other pack moved.
+  - tests/scenes whole and tests/world/marks/status-row-rest.test.ts, 7:43 to 7:55 AM: 280 files, 1,651 passed, 0 failed, 3 skipped.
+  - `npm run build`, 7:56 AM: exit 0, 81 s.
+- NOT RUN: the whole npm test. NOT IN THE SCRATCH: the tougher Battering Rammer, the Ironclad Captain's baked edge, the floors' 35 paving pieces.
+- STATED by the sheets builder (his mails of 7:34 and 7:37 AM): his dry with my chain, the tougher Battering Rammer, the baked Ironclad Captain and the paving reads a peak of 292,483,201 B, 4,516,799 B under the 297 line; my group in it 5,653,120 B, the same as mine.
+- WHY THE TWO REDS: my chain moves sources of the la1 pack (assets-src/body-la1-brigand-crossbowman-elite, 120 paths, part.json 140 frames, row O1535); main's pack holds 31.
+- AFTER: `git merge --abort` exit 0, 15 s; status 0 lines; HEAD f1fbd113; scratch pack removed. Disk 5,941 MB.
+- A SLIP: bod198 carried a muddled stamp; it was written at 7:34 AM.
+- NEXT: the sheets builder names the pack's full sha; then my last head by the road of 6:54 AM.
+
 ## Dec 11, 2026, 6:54 AM MT, SCRATCH MERGE OF MAIN 567ee9a4 UNDER 8dc2e104, NEVER COMMITTED, NEVER PUSHED (the prober's yes of 6:44 AM, K1). Working minutes 11,350. Takes none.
 
 - HEADS: mine 8dc2e1042dcc107cc6f09e6afa3f65bc05b8d664; main 567ee9a466656a93f6da0c69238ac5473a6f54e5; base 2c91d46201ddb3b1a05c77c780a23c6c98a00921.
