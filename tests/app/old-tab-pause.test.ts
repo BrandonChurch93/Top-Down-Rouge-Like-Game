@@ -40,7 +40,9 @@
 //   (c) 2 red in all four windows: LEAVE opens the Leave prompt (SAVE AND LEAVE dead, END THE RUN live), END THE
 //         RUN opens "END THE RUN?" with the line of gold kept, and only its confirm goes to Main;
 //   the rest green: plain tests, so a cure that moves the store, pays, or shuts the taker out is caught.
-// Each red is an expected fail with its row in tests/tools/skips.list.ts. The cure is the scaffold builder's.
+// Each red is an expected fail with its row in tests/tools/skips.list.ts. The cure of (c) 2 is the scaffold
+// builder's; the cure of (b) is the app builder's, with row O3019: the room under the banner is owed by the
+// composer of the panel (the lead's sb43 and his fr8r192 of Dec 11, 2026, 1:21 AM MT).
 // NOT HELD HERE: the hint `Esc RESUME` that still stands under the dead RESUME on the computer (not ruled); the
 // crest and the words of the Pause under the banner (row O3019, tests/app/banner-over-head.test.ts); real taps
 // and keys; the built page. No number of the game is typed here.
