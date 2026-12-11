@@ -1,5 +1,63 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 144: ROW O3090, THE LEAD'S THREE TERMS (bb70): MAIN UNDER IT BY ONE MERGE, AND A BENT WAY RIDDEN ON THE REAL LOOP
+
+WRITTEN 8:06 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3090, this commit over
+fc1cd9f3 (the ONE merge of main 567ee9a4 under 042c292b, J 142). A MOVER, as J 142 is; this commit itself is one
+test file and this record, no source line. Never rebased, never forced. (J 143 is on my sweep line, not here.)
+
+### TERM (1): MAIN UNDER IT BY ONE MERGE, ON THE PROBER'S WORD
+
+fc1cd9f3, made on my seat by the prober's road and terms of 6:53 AM: of main's 1,666 paths my tree keeps 1,363;
+62 ids lacked, none under assets-src, brought in one fetch; the merge named no blob. ONE clash, this record
+file, both sides kept (J 142 on top, main's records under). src/sim/boss/index.ts merged by itself. After it:
+tsc 0, the five test files of J 142 74 passed, the skips list PASS.
+
+### TERM (3): A KNIGHT RIDES A BENT PATH THE CHECK KEPT AND COMES CLEAR, ON THE REAL LOOP
+
+NEW: tests/sim/boss/wayout-bent-real.test.ts (11 tests, 78 s). The ride is can-do-ride.ts (every real module;
+the knight steered by the test and kept alive, the Breaker's health written full). Nothing is placed by hand.
+The knight leans on the prop nearest him in the ring, on the Breaker's side, and where a tell locks with a turn
+in the way kept he rides round that turn by the tests' own steering (bent-ride.ts), then at the place.
+No tick, fight or seed is picked by hand: every Breaker's fight of the data, both seeds of the bed.
+
+MEASURED (80 fights, six loops each):
+- 16 fights gave a tell with a turn in its way, 33 such tells (Quake Stomp 31, Overhead Smash 2; lands 1, 2, 3,
+  4, 6, 7; none in lands 5 and 8).
+- In all 33 the knight stood at the place before the mark hurt and took no hit of the attack told.
+- THE TWIN, who steers straight at the place and reads no turn: hit in 2 fights (LA4.10 fight 1 and LA2.7
+  fight 0, the bed's first seed); in LA4.10 at the fight's FIRST such tell (a Quake Stomp on tick 635, a Long
+  prop), where the fight is the same for both knights up to the lock and the other came clear. In the other
+  fights the twin slid along the solid and came out late or in time.
+
+HELD: every such tell: the turn's solid is found, the straight line from him to the place is shut by it, he
+can stand at the place, he is steered round at least one step, he stands at the place before the mark hurts,
+no hit of the attack told; over all, at least one such tell; of the fights' first such tells met by both
+knights on the same tick, at least one where the twin is hit, and none where the knight round the turn is.
+
+CHANGES LAID AGAINST IT, one at a time, the source put back after each (5 of 5 red):
+the bent ride tries no stride (2 tests red: no such tell is laid); the strides round the solid cost no reach
+(9 red); the line from the turn to the place is not read for solids (8 red); the turn named one tick long
+(8 red); the turn named where he started (8 red).
+
+SAID PLAINLY: the knight leans on props because a knight who does not never meets such a tell (J 142: 0 rides
+round a turn). He is kept alive by the bed, so "no hit" is counted from the events, not from his health.
+Hits of other things in the window are printed, not held (none was measured).
+
+### TERM (2): THE REAL-LOOP TESTS OF THE OTHER FOLDERS
+
+NOT DONE HERE. The landing builder's word of 8:05 AM: he rides the trial of the seventh himself, whole list,
+on the cut that holds this head; I owe no lots for the landing. Ahead of him I ride the files outside
+tests/sim/boss that read src/sim/boss or the real loop; the counts go in the next record.
+
+### NOT RUN
+
+The whole list. The stored rides.
+
+### TO UNDO
+
+Remove tests/sim/boss/wayout-bent-real.test.ts and this record. The merge: take 042c292b again.
+
 ## J 142: A MOVER. THE KEEPER'S ROW O3090: THE WAY-OUT CHECK FINDS A RIDE BENT ROUND A SOLID
 
 WRITTEN 6:19 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3090, this report's
