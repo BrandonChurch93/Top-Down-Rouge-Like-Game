@@ -18,6 +18,10 @@
 // sight from a body off the ground's origin, a Sand Ridge across a bearing off x, the Blizzard Caller AT the
 // length she backs off inside, a wand's tip on the rider, the two blades of the X-Cleave Finish, the Countess's
 // spawn spots off x, and the Judicator's axis for a rider who stands on two.
+// A FOURTH SWEEP (seed 4, Dec 10, 2026: thirty-nine changes, four stood) is held from "the fourth sweep" down:
+// the rim of a Briar Snag on a bearing off x (in the second sweep's block, beside its way round), the two halves
+// of the Belly Belch's "When", the Jarl's axe spot off x, and the fact that makes the fourth equal (a lane that
+// is no strip's is a lash's, cut already, or a rush's, asked clear).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
@@ -397,6 +401,31 @@ describe('the second sweep: a way round the Wolf\'s Briar Snag on a bearing off 
     }
     expect(ride(rider, { taken: (p) => solid(1)(p) || solid(-1)(p) }).length, 'a solid on both sides').toBe(0);
   }, LIMIT_MS);
+
+  // THE FOURTH SWEEP: the rim a damage shape is measured from is the snag's own, its radius out ACROSS the
+  // bearing ("1.63 L to a damage shape", l.111). The cases above lay their mark half that width from the rim,
+  // where a rim set wrongly far out on a bearing off x is near it still.
+  it.each([
+    ['up the ground\'s y', { x: 0, y: d }],
+    ['on the diagonal', { x: d * Math.SQRT1_2, y: d * Math.SQRT1_2 }],
+  ] as [string, Vec][])('the rider %s: a damage shape just past the width from a rim leaves that side open; one on the snag\'s middle is near both rims', (_name, rider) => {
+    const open = ride(rider)[0]!;
+    const r0 = half(n('snagDiameter_L'));
+    const sideOf = (p: Vec): number => -(p.x - open.centre.x) * open.u.y + (p.y - open.centre.y) * open.u.x;
+    const solid = (side: number) => (p: Vec): boolean => sideOf(p) * side > r0;
+    /** A mark of another body that hurts, a point's width, `far` from the snag's middle on one side. */
+    const mark = (side: number, far: number) => (bed: EliteBed): void => {
+      const at = { x: open.centre.x - side * open.u.y * far, y: open.centre.y + side * open.u.x * far };
+      addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Hit', phase: 'live', shape: { kind: 'circle', ...at, r: 0 }, liveAt: 0, endAt: NEVER, once: true, own: {} });
+    };
+    // Past the width by the root of the machine's own epsilon: clear of a sum's last bit, and no length of the game.
+    const past = r0 + n('snagToDamage_L') + Math.sqrt(Number.EPSILON);
+    for (const side of [1, -1]) {
+      expect(ride(rider, { taken: solid(side), setup: mark(-side, past) }).length, `a solid on side ${side}, a mark just past the width from the other rim`).toBe(1);
+    }
+    expect(r0, 'the middle lies within the width of both rims').toBeLessThan(n('snagToDamage_L'));
+    expect(ride(rider, { setup: mark(1, 0) }).length, 'a mark on the snag\'s middle').toBe(0);
+  }, LIMIT_MS);
 });
 
 describe('the second sweep: what a line of the hand leans on', () => {
@@ -649,5 +678,98 @@ describe('the third sweep: edges', () => {
       expect(march, `the rider at the corner (${corner.x}, ${corner.y})`).not.toBeNull();
       expect({ x: march!.ux, y: march!.uy }).toEqual(axis);
     }
+  }, LIMIT_MS);
+});
+
+// THE FOURTH SWEEP (seed 4).
+
+describe('the fourth sweep: the two halves of the Belly Belch\'s "When" (ENEMIES-elites.md l.185)', () => {
+  it('"within 2.10 L after Acid Stampede Recovery" is asked on the tick that Recovery ends and on no other; "inside 1.80 L" on every tick', () => {
+    const heading = 'Belly Belch, Bile-Belly Troll';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    const card = cardOf(bed, heading);
+    const stampede = bed.cards.findIndex((c) => c.heading === 'Acid Stampede, Bile-Belly Troll');
+    const belch = bed.cards.findIndex((c) => c.heading === heading);
+    expect(stampede, 'the hand holds the Stampede').toBeGreaterThanOrEqual(0);
+    expect(n('near_L'), 'the nearer ring lies inside the wider').toBeLessThan(n('range_L'));
+    const between = half(n('near_L') + n('range_L'));
+    const asked = (fresh: number, d: number): boolean => card.when({ ...lookOf(bed, d, lockOf({ x: 0, y: 0 }, { x: d, y: 0 })), fresh }) !== null;
+    // The tick the Stampede's Recovery ends: the wider ring, to its edge and no farther.
+    expect(asked(stampede, between), 'as the Stampede ends, between the rings').toBe(true);
+    expect(asked(stampede, n('range_L')), 'as the Stampede ends, AT the wider ring').toBe(true);
+    expect(asked(stampede, justPast(n('range_L'))), 'as the Stampede ends, a hair past the wider ring').toBe(false);
+    // Any other tick, and the tick the Belch's own Recovery ends: the nearer ring alone.
+    for (const fresh of [-1, belch]) {
+      expect(asked(fresh, half(n('near_L'))), `fresh ${fresh}, well inside the nearer ring`).toBe(true);
+      expect(asked(fresh, between), `fresh ${fresh}, between the rings`).toBe(false);
+      expect(asked(fresh, n('range_L')), `fresh ${fresh}, at the wider ring`).toBe(false);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the fourth sweep: the Jarl\'s axe strike spot on a bearing off the x axis (ENEMIES-elites.md l.307, l.309)', () => {
+  it('the core, the growing band and every splinter begin "0.65 L ahead of his boots" ON HIS BEARING', () => {
+    const heading = 'Glacial Cleave, Frost Giant Jarl';
+    const n = num(heading);
+    for (const veteran of [false, true]) {
+      const bed = makeEliteBed(eliteOf(heading), false, veteran);
+      const o = off(n('ahead_L'));
+      const lock = lockOf(o, { x: o.x - n('ahead_L'), y: o.y + n('ahead_L') + n('ahead_L') });
+      const spot = { x: o.x + lock.ux * n('ahead_L'), y: o.y + lock.uy * n('ahead_L') };
+      const forms: string[] = [];
+      for (const m of cardOf(bed, heading).acts[0]!.marks) {
+        const laid = m.make(lock);
+        const at = laid.motion.k === 'sweep' || laid.motion.k === 'grow' ? { x: laid.motion.x, y: laid.motion.y } : laid.shape.kind === 'circle' ? { x: laid.shape.x, y: laid.shape.y } : null;
+        expect(at, `${m.form}: a mark with a place of its own`).not.toBeNull();
+        expect(at!.x, `${m.form}, x`).toBeCloseTo(spot.x, NEAR);
+        expect(at!.y, `${m.form}, y`).toBeCloseTo(spot.y, NEAR);
+        if (laid.shape.kind === 'ring') expect({ x: laid.shape.x, y: laid.shape.y }, 'the band\'s ring round the same spot').toEqual(at);
+        forms.push(m.form);
+      }
+      expect([...new Set(forms)].sort(), 'the three forms of the card').toEqual(['band', 'disk', 'shot']);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the fourth sweep: what a line of the hand leans on', () => {
+  it('a mark that bears a lane and is no strip is a lash, cut at its wall already, or a rush, whose whole lane the body\'s way was asked clear of (l.20, l.88, l.108)', () => {
+    // The hand cuts a STRIP's lane at its first wall when it lays it, and no other mark's by that line: a lash
+    // is cut the same way a line above it (its sweep says `clip`), and a rush begins only "with clear straight
+    // lane": the way is asked of the module over the act's whole rush, from the lock's place along its bearing.
+    // So a lane told is never longer than what was cut or asked. A new mark that bears a lane and is neither
+    // must be cut by a line of its own.
+    const probe = makeEliteBed('Houndmaster');
+    let lashes = 0;
+    let rushes = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((t) => probe.ctx.ticks(t), probe.data.stepHz, veteran)) {
+        const o = off(probe.data.number('rider_hurt_radius_L'));
+        const lock = lockOf(o, { x: o.x + o.x, y: o.y + o.y + o.y });
+        for (const act of card.acts) {
+          for (const m of act.marks) {
+            const laid = m.make(lock);
+            if (m.form === 'strip') {
+              expect(laid.line, `${card.heading}: a strip bears its lane`).toBeDefined();
+              continue;
+            }
+            if (!laid.line) continue;
+            const what = `${card.heading}, ${m.form}`;
+            if (laid.motion.k === 'sweep') {
+              expect(laid.motion.clip, `${what}: a lash is cut at its wall`).toBe(true);
+              expect(laid.line, `${what}: the lane told is the sweep's own`).toEqual({ x: laid.motion.x, y: laid.motion.y, ux: laid.motion.ux, uy: laid.motion.uy, len: laid.motion.len, wide: laid.motion.r + laid.motion.r });
+              lashes += 1;
+            } else {
+              expect(laid.motion.k, `${what}: a rush`).toBe('body');
+              expect(act.rush, `${what}: the way asked is as long as the lane told`).toBeGreaterThanOrEqual(laid.line.len);
+              expect({ x: laid.line.x, y: laid.line.y, ux: laid.line.ux, uy: laid.line.uy }, `${what}: from the lock's place, along its bearing`).toEqual({ x: lock.ox, y: lock.oy, ux: lock.ux, uy: lock.uy });
+              rushes += 1;
+            }
+          }
+        }
+      }
+    }
+    expect(lashes, 'lashes read').toBeGreaterThan(0);
+    expect(rushes, 'rushes read').toBeGreaterThan(0);
   }, LIMIT_MS);
 });
