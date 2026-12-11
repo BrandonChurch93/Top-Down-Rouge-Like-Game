@@ -1,6 +1,6 @@
 # effects_painter: report (newest on top)
 
-## Dec 11, 2026, 3:16 PM MT: MAIN c8fa7029 (the sixth) LAID UNDER MY LOOKS LINE, one merge, measured anew; the flash stretch of level 5 found anew on the ride stored anew: the same moment
+## Dec 11, 2026, 3:14 PM MT: MAIN c8fa7029 (the sixth) LAID UNDER MY LOOKS LINE, one merge, measured anew; the flash stretch of level 5 found anew on the ride stored anew: the same moment
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
@@ -21,7 +21,11 @@ THE STRETCH OF LEVEL 5, FOUND ANEW (3:01 to 3:14 PM; /tmp/gs/st/stretch.sh: the 
 - THE FIGURES on c8fa7029 under my looks line (the game WITHOUT the cure), at 10 / 20 / 30 / 60 CSS px: on 3.835 / 3.039 / 2.386 / 1.859; reduced 3.693 / 2.382 / 1.611 / 0.825; off 3.638 / 2.275 / 1.611 / 0.66. On 567ee9a4 they were: on 3.814 / 3.057 / 2.386 / 1.971; reduced 3.693 / 2.442 / 1.735 / 0.825; off 3.633 / 2.312 / 1.694 / 0.66. So at 60 the sixth itself took Flashing on from 1.971 to 1.859 (most of one block) and left reduced and off where they stood. WHAT of the sixth did it is UNKNOWN: not searched.
 - THE CURE'S FIGURES (fx123: on 1.573 at 60) are of 567ee9a4. On the new main the cure is not measured: it is measured where it lands (the seventh), or by me on a trial join if the lead asks.
 
-LEVEL 1 (judged/la1-1-none-seed-20261202-wide.json, git blob be7fc952 on this tree, 47,754 steps; the old stretch, by a hit on the knight, was steps 11044 to 11223): the same script runs as this is written; its figures come in the next entry.
+THE STRETCH OF LEVEL 1, FOUND ANEW (3:14 to 3:20 PM, the same script): judged/la1-1-none-seed-20261202-wide.json is git blob be7fc95294067737ae372370ef5dd695e1f49f4d on this tree (100c4fda on 567ee9a4), 47,754 steps. The busiest 180 steps by the ONE event riderHit begin at STEP 11044 (2 hits of the ride's 21): the same first step as before. THE STRETCH STANDS: steps 11044 to 11223. THE FIGURES, at 10 / 20 / 30 / 60 CSS px: on 2.371 / 0.524 / 0.165 / 0; reduced 2.371 / 0.524 / 0.124 / 0; off 2.371 / 0.524 / 0.082 / 0 (fx105 read 2.292 at 10 px on the ride as it stood then). Level 1 is under the working aim at 60 at every word.
+
+NAMED to the floors builder: level 5 at 3:14 PM, level 1 at 3:20 PM, each as ride, blob, window, first and last step, my figures. MY SLIP, a second time today: this entry's head first read 3:16 PM, typed before the clock was read; set to the clock's 3:14 PM in the next commit. The prober's note of 3:19 PM (the lead's pr107: node_modules/.vitest-cache may be thinned of files older than two hours) is read and NOT taken: 2,026 MB free at 3:20 PM.
+
+NEXT: O2703 on this merged tree (the ride made anew: the rules moved with the sixth), then the rest of the sixteen.
 
 ## Dec 11, 2026, 2:45 PM MT: THE SEARCH BETWEEN REDUCED AND OFF (the lead's (4) of 1:12 PM): the one block of 60 px between them is a death's embers; the floor under off is the weapons' own paint
 
