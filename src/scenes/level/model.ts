@@ -24,6 +24,7 @@ import type { LaidBox, PaintedBox } from './measure';
 import type { WorldPainter } from '../../contracts/world';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
+import { ShotBy } from './shot-by';
 import { ShotFlights } from './shot-flights';
 import { BoltPaths, flownBefore, namedAfter, stepOf } from './bolt-paths';
 import type { BoltPath } from './bolt-paths';
@@ -961,6 +962,9 @@ export class SceneModel {
   private readonly skylordBlocks = new SkylordBlocks();
   private fightNow: BossFight | null = null;
   private readonly shotFlights = new ShotFlights();
+  /** Whose missile each shot is (shot-by.ts; src/contracts/world.ts, WorldItem.by). */
+  private readonly shotBy = new ShotBy();
+  private readonly sawBody = (id: number): string | undefined => this.moments.bodyOf(id);
   /** The lines of the bolts the rules lay as several pieces, kept from their tell (bolt-paths.ts). */
   private readonly boltPaths = new BoltPaths();
   /** The bodies that left through a gate and are drawn on (gate-leaving.ts; O1082). */
@@ -1187,6 +1191,7 @@ export class SceneModel {
     this.skylordBlocks.reset();
     this.fightNow = null;
     this.shotFlights.reset();
+    this.shotBy.reset();
     this.boltPaths.reset();
     this.gateLeavers.reset();
     this.riderFlashUntil = 0;
@@ -1612,6 +1617,8 @@ export class SceneModel {
     // A boss's part that left with its killed boss (T51; bodies.ts, partsFell): kept as a dead body by the
     // frame's record of its leaving, on the step of the kill, before the look below forgets the part.
     this.moments.partsFell(state.departed);
+    // Whose missile each shot is (shot-by.ts): before the bodies' memory forgets the ones that went in this tick.
+    this.shotBy.tick(state, this.sawBody);
     this.moments.tick(state);
     // The rider's turn: the tick his facing is another than at the tick before.
     const faces = state.rider.facing;
@@ -5608,6 +5615,8 @@ export class SceneModel {
       it.y2 = s.y0;
       // Its way, and with the scene's memory of its flight the bow's mouth and the way flown (shot-flights.ts).
       const flight = this.shotFlights.of(h.id);
+      // Whose missile it is (shot-by.ts; src/contracts/world.ts, WorldItem.by): absent where there is none to say.
+      it.by = this.shotBy.of(h.id);
       const stepX = s.x1 - s.x0;
       const stepY = s.y1 - s.y0;
       it.angle = stepX !== 0 || stepY !== 0 ? Math.atan2(stepY, stepX) : flight !== undefined ? flight.way : 0;
