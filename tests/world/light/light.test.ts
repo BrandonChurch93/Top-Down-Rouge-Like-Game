@@ -514,6 +514,32 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     expect(moved, 'the widths at which the pictures\' size changed over two cells of the camera\'s way').toEqual([]);
   }, RIDE_MS);
 
+  it('a shake lays no new picture: the pictures are as large as the view shaken by the plan\'s most needs, so a shake that comes and goes is laid into the pictures that were there', () => {
+    const sim = bed();
+    const light = createLevelLight();
+    const own = landLook(levelId(sim.state.meta.level))!;
+    const most = settingNumber('camera_shake_max_L');
+    expect(most, 'the bed bites: the plan names a shake').toBeGreaterThan(0);
+    const wide = viewOfState(sim.state, 1920, 1080);
+    const mapQuad = light.node.children[1]! as Sprite, glowQuad = light.node.children[2]! as Sprite;
+    // views a cell wider each, over a run long enough to hold every place a picture's size can step at: the
+    // bed's own count, of no rule of the game
+    const RUN = 64;
+    const first = Math.ceil(wide.w / own.cellL);
+    const news: string[] = [];
+    for (let cols = first; cols < first + RUN; cols++) {
+      const view = { ...wide, w: cols * own.cellL, h: (cols * own.cellL * wide.h) / wide.w };
+      light.begin(sim.state, 0, { ...view, shakeL: 0 }, false);
+      const still = [mapQuad.texture.source, glowQuad.texture.source];
+      // the shake at its most, then on its way out
+      for (const share of [1, 0.5, 0.1]) {
+        light.begin(sim.state, 0, { ...view, shakeL: most * share }, false);
+        if (mapQuad.texture.source !== still[0] || glowQuad.texture.source !== still[1]) news.push(`${cols} cells wide, the shake at ${share} of its most`);
+      }
+    }
+    expect(news, 'the views in which a shake laid a new picture').toEqual([]);
+  }, RIDE_MS);
+
   it('lights that meet: where the look says so the table of two is the stronger of each alone, cell by cell; a look that says nothing adds them as before', () => {
     const sim = bed();
     const state = sim.state, view = viewOfState(state, 1920, 1080);
