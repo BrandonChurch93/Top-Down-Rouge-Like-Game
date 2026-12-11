@@ -1,9 +1,17 @@
-// ROW O2870 (the lead's fr8r191 of Dec 11, 2026, 1:06 AM MT): THE PAUSE OF A PAGE THAT LOST THE CLAIM TO ANOTHER
-// PAGE (the old tab after a Take over). RULED that night, on exact rules H6 and the text table:
+// ROWS O2870 AND O3034 (the lead's fr8r191 and fr8r192 of Dec 11, 2026, 1:06 and 1:21 AM MT): THE PAUSE OF A
+// PAGE THAT LOST THE CLAIM TO ANOTHER PAGE (the old tab after a Take over). Row O2870, RULED that night, on exact
+// rules H6 and the text table:
 //   (a) RESUME and RESTART are dimmed, with the banner as their one reason line;
 //   (b) the banner with Take over stands outside the panel (rule BN);
 //   (c) LEAVE is live and leaves AT ONCE to the read-only Main: no prompt of End the run, no receipt, no word
 //       of gold kept, the store not moved, and the taker still resumes the ride.
+// Row O3034, the scaffold builder's PICK inside his piece (his mail of Dec 11, 2026, 1:50 AM MT; the lead's
+// fr8r192 (2) gave him the pick):
+//   (d) the key legend's pair of the key that resumes (the cap `Esc` and its word, of `key legend 1` in the
+//       Pause's files) is LEFT OUT while RESUME takes no press; the other pairs of the legend stand where
+//       composed, nothing moved into its place. His grounds: LR242 (5), "the key legend names the key with the
+//       word"; there the key does nothing (H6); a dim pair would be a second dimmed thing owing a reason line
+//       (DR); SCREENS-menus.md l.544, "not a disabled Resume".
 //
 // THE PLAN (READ on main caf5e0f3, the lines unchanged on the head under this file):
 //   game-plan/GAME-PLAN-exact-rules.md l.129, H6: "Other tabs show `Dusk Knight is open in another tab` and can
@@ -36,16 +44,26 @@
 //            of gold kept;
 //   (c) 4    and the taker still resumes that ride: its Main offers the card, the panel's RESUME brings its
 //            Pause at the tick the old page stood at, and its RESUME rides on.
+//   (d) CONTROL  in a window that has its keyboard (not a touch window: src/app/core.ts l.1338), the Pause of
+//            a page that holds the claim draws the legend: the pair of RESUME and one pair more at the least;
+//   (d) OWED there the old page draws no cap of the key that resumes and no legend word of RESUME; the other
+//            pairs are the ones a page that holds the claim draws, each as far across as there;
+//   (d) touch    in a touch window told of a keyboard (`setAttached`) the old page draws no pair of RESUME.
 // MEASURED on the scaffold builder's 249cff96 (agent/signs-b-b319; the head under this file), Dec 11, 2026:
 //   (c) 2 red in all four windows: LEAVE opens the Leave prompt (SAVE AND LEAVE dead, END THE RUN live), END THE
 //         RUN opens "END THE RUN?" with the line of gold kept, and only its confirm goes to Main;
+//   (d) red on the computer, the one window with its own keyboard: the old page draws the cap `Esc` and the
+//         word of RESUME as a page that holds the claim does, under a RESUME that takes no press; green in the
+//         three touch windows, where a Pause told of a keyboard draws no cap of the legend at all, on either
+//         page (MEASURED; whether one is owed there by the layouts' note is not this row's);
 //   the rest green: plain tests, so a cure that moves the store, pays, or shuts the taker out is caught.
-// The red is an expected fail with its row in tests/tools/skips.list.ts. The cure of (c) 2 is the scaffold
-// builder's. (b) is the app builder's, row O3033: the room under the banner is owed by the composer of the
-// panel (the lead's sb43 and his fr8r192 of Dec 11, 2026, 1:21 AM MT).
-// NOT HELD HERE: the hint `Esc RESUME` that still stands under the dead RESUME on the computer (not ruled); the
-// crest and the words of the Pause under the banner (row O3019, tests/app/banner-over-head.test.ts); real taps
-// and keys; the built page. No number of the game is typed here.
+// Each red is an expected fail with its row in tests/tools/skips.list.ts. The cures of (c) 2 and of (d) are the
+// scaffold builder's (the line of (d) is the Pause's laying in src/ui: he asks its owner's yes). (b) is the app
+// builder's, row O3033: the room under the banner is owed by the composer of the panel (the lead's sb43 and his
+// fr8r192).
+// NOT HELD HERE: how far DOWN the legend stands (row O3033's cure may move the panel under the banner); the
+// tab keys' caps; a controller's legend; the crest and the words of the Pause under the banner (row O3019,
+// tests/app/banner-over-head.test.ts); real taps and keys; the built page. No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
@@ -92,24 +110,48 @@ const lies = (kept: Map<string, string>): [string, string][] => [...kept.entries
 /** The first figure of a drawn line: the line of gold kept is the text table's `run.pause.leave_end_desc` with a sum in it. */
 const digits = /\d+/;
 
+/**
+ * The pairs of the key legend as drawn: a cap (a piece of the kit with its letters in the same box) and the
+ * bare word that follows it on the cap's rows, to its right.
+ */
+interface Pair { cap: string; word: string; x: number }
+function legend(core: Core): Pair[] {
+  const items = composed(core).items;
+  return items.flatMap((plate, i) => {
+    const letters = items[i + 1];
+    const word = items[i + 2];
+    if (partOf(plate) === undefined || letters?.kind !== 'text' || word?.kind !== 'text') return [];
+    const same = (['x', 'y', 'width', 'height'] as const).every((side) => letters.rect[side] === plate.rect[side]);
+    const onRows = word.rect.y === plate.rect.y && word.rect.height === plate.rect.height && word.rect.x >= plate.rect.x + plate.rect.width;
+    return same && onRows ? [{ cap: letters.text, word: word.text, x: plate.rect.x }] : [];
+  });
+}
+const RESUMES = words(RESUME);
+/** The windows that have their own keyboard (src/app/core.ts l.1338: "a touch window has what was told it"). */
+const KEYED = WINDOWS.filter((name) => !windowOf(name).touch);
+
 interface At { core: Core; a: Page; b: Page; store: ReturnType<typeof lastingStore>; window: string }
 /**
  * The old page on its Pause: page A rides to the HUD, page B takes the profile, A steps once (tests/app/
  * banner-laid.test.ts `fresh`, `toHud`, `taken`; tests/app/banner-grounds.test.ts l.196, floor reader 6's road).
+ * With `taken: false` page B opens and takes nothing: the Pause of a page that holds the claim, by the same road.
  */
-async function oldPause(window: string): Promise<At> {
+async function oldPause(window: string, with_: { keyboard?: boolean; taken?: boolean } = {}): Promise<At> {
   const store = lastingStore();
   const web = browser();
   const a = await openPage(faultyDoor(store.door()), web.tab());
   const core = createCore({ window: windowOf(window), seed: SEED, saves: a.saves, modules: quietField });
+  if (with_.keyboard === true) core.setAttached({ keyboard: true });
   expect(core.act(RIDE)).not.toBe('none');
   let steps = 0;
   while (core.screen().id !== HUD && steps < core.data.stepHz * core.data.stepHz) { core.step(); steps += 1; }
   expect(core.screen().id).toBe(HUD);
   core.step();
   const b = await openPage(store.door(), web.tab());
-  expect((await within(b.saves.takeOver())).status).toBe('saved');
-  expect(a.saves.status()).toBe('elsewhere');
+  if (with_.taken !== false) {
+    expect((await within(b.saves.takeOver())).status).toBe('saved');
+    expect(a.saves.status()).toBe('elsewhere');
+  }
   core.step();
   if (core.screen().id !== PAUSE) { expect(core.act(PAUSE)).toBe('input'); core.step(); }
   expect(core.screen().id).toBe(PAUSE);
@@ -204,6 +246,35 @@ describe('row O2870: the Pause of a page that lost the profile to another page',
       for (let n = 0; n < taker.data.stepHz; n += 1) taker.step();
       expect(taker.screen().id).toBe(HUD);
       expect(taker.state()!.clock.tick, 'the ride goes on').toBeGreaterThan(resumed);
+    }, RIDES_LOOP_MS);
+
+    if (!KEYED.includes(window)) {
+      it(`${window}: (d) a touch window told of a keyboard: the old page draws no legend pair of the key that resumes`, async () => {
+        const at = await oldPause(window, { keyboard: true });
+        expect(control(at.core, RESUME)?.enabled, 'RESUME is drawn dead').toBe(false);
+        expect(legend(at.core).filter((pair) => pair.word === RESUMES), `no legend word "${RESUMES}"`).toEqual([]);
+      }, RIDES_LOOP_MS);
+      continue;
+    }
+
+    it(`${window}: (d) CONTROL: the Pause of a page that holds the claim draws the legend: the pair of RESUME and one more at the least`, async () => {
+      const calm = await oldPause(window, { taken: false });
+      expect(calm.core.saveStands()).not.toBe('elsewhere');
+      expect(control(calm.core, RESUME)?.enabled, 'RESUME is live there').toBe(true);
+      const pairs = legend(calm.core);
+      expect(pairs.filter((pair) => pair.word === RESUMES), `the pair of "${RESUMES}"`).toHaveLength(1);
+      expect(pairs.filter((pair) => pair.word !== RESUMES).length, 'the other pairs').toBeGreaterThan(0);
+    }, RIDES_LOOP_MS);
+
+    it.fails(`${window}: (d) OWED (row O3034): while RESUME takes no press the legend's pair of the key that resumes is left out; the other pairs stand as on a page that holds the claim`, async () => {
+      const calm = legend((await oldPause(window, { taken: false })).core);
+      const key = calm.find((pair) => pair.word === RESUMES)!.cap;
+      const at = await oldPause(window);
+      expect(control(at.core, RESUME)?.enabled, 'RESUME is drawn dead').toBe(false);
+      const old = legend(at.core);
+      expect(old.filter((pair) => pair.word === RESUMES), `no legend word "${RESUMES}"`).toEqual([]);
+      expect(old.filter((pair) => pair.cap === key), `no cap "${key}"`).toEqual([]);
+      expect(old, 'the other pairs: the same caps and words, each as far across').toEqual(calm.filter((pair) => pair.word !== RESUMES));
     }, RIDES_LOOP_MS);
   }
 });

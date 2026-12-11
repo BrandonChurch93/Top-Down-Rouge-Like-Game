@@ -395,6 +395,10 @@
 // builder's, with row O3019 (the room under the banner is owed by the composer of the panel, the lead's sb43).
 // Two places, twelve tests: each name is made for the four windows, the second for the two troubles too. Each
 // owner takes his mark and its row out in the sha of his cure.
+// (3) By the keeper's row O3034 and the scaffold builder's pick (the lead's fr8r192 (2)): 1 place more, the
+// `it.fails` (d) of tests/app/old-tab-pause.test.ts: the key legend still draws the pair of the key that resumes
+// under a RESUME that takes no press. One test: the name is made for the windows that have their own keyboard,
+// and the computer is the one. The cure is the scaffold builder's.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -405,6 +409,7 @@ export const KEPT = [
   { file: 'tests/app/first-hand-lesson-windows.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2673 (${no}. ${cell}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'O2747 of the mappers\' list (KNOWN-ITEMS l.89 cannot hold by the shift alone: the cells the shift of O2673 cannot hold; the lead\'s ruling of Dec 10, 2026, 11:08 AM MT): a cell is lifted when the hand\'s composing gives the room (the composing of level_up.py carried into the build, not ordered) or when the planning carries a file that holds the plate (teach_second_hand_* with a tools\' plate); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/app/old-tab-pause.test.ts', how: 'it.fails', name: '${window}: (c) 2 OWED: LEAVE leaves at once to the read-only Main: no prompt asked, no word of End the run or of gold kept', owner: 'scaffold_builder', lifts: 'row O2870 (c): LEAVE on the Pause of the page that lost the profile goes at once to the read-only Main (exact rules H6, l.129); the cure takes the mark and the row out in its sha' },
+  { file: 'tests/app/old-tab-pause.test.ts', how: 'it.fails', name: '${window}: (d) OWED (row O3034): while RESUME takes no press the legend\'s pair of the key that resumes is left out; the other pairs stand as on a page that holds the claim', owner: 'scaffold_builder', lifts: 'row O3034, the scaffold builder\'s pick of Dec 11, 2026 (the lead\'s fr8r192 (2)): on the Pause of the page that lost the profile the cap and the word of the key that resumes are left out of the key legend; the cure takes the mark and the row out in its sha' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'asks for one picture at a time, the next only when the one before is with the encoder', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
