@@ -117,6 +117,8 @@ def main():
     record = {'made': 'python3 tests/world/light/dev/film-leaf.py ' + ' '.join(args), 'film': facts['made'], 'ride': facts['ride'], 'steps': [steps[0], steps[-1]], 'window': [Wp, Hp],
               'drawing': facts['drawing'], 'box': [bx, by, BOX, BOX], 'blockPx': BLOCK, 'measures': measures,
               'whatTheLightAddsToTheBoxMeanStepByStep': {k: [round(float(q), 4) for q in adds[k]] for k in adds}, 'lightsStepByStep': [f['lights'] for f in frames],
+              # which live shapes of the player's weapons lay the lights, at each step where the set changes (as the film's facts name them)
+              'liveShapesWhereTheyChange': [{'step': steps[i], 'shapes': frames[i]['shapes']} for i in range(n) if i == 0 or sorted(frames[i]['shapes']) != sorted(frames[i - 1]['shapes'])],
               'swingsOfTheSword': hits, 'strips': [{'what': t, 'steps': [steps[s], steps[s + STRIP - 1]]} for t, s in starts],
               'label': 'MEASURED on these pictures: one run of steps, one window, software drawing, JPEG pictures. Relative luminance by the web guide\'s formula.', 'pages': []}
     page = Page(f'Dusk Knight, working: the light in motion, step by step, before and after rule 28{of} (the light and the grade, P6)')
