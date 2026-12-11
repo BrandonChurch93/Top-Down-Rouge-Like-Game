@@ -263,6 +263,33 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
     }
   });
 
+  // KIT 138 (Dec 10, 2026; the keeper's row O1401, the list of the pictures drawn larger than cut). The base's table
+  // (assets-src/ui-kit/BASE-TABLE.md, "Drawn larger than cut") says of each such picture whether its kept original holds
+  // the px of its widest draw: a YES there reads as a cure that costs no take, a cut made again. A picture shipped
+  // with a short run (the plan's `short`) is narrower and lower than its original by its RUN alone; where each of its
+  // four ends is as long in the made file as in the original, the original holds no px more of what is drawn, and
+  // the table may not say YES. The ends are read from the plan's own cut lines, no size typed. NOT HELD by this test:
+  // that the table is what the kit gives now (its own --check, in the builder's list before every hand-in).
+  it('the base\'s table says of no picture shipped with a short run and its ends px for px that its original holds the px of a larger draw', () => {
+    const HEAD = '## Drawn larger than cut';
+    const NEXT = '## ';
+    const table = readFileSync(join(ROOT, SRC, 'BASE-TABLE.md'), 'utf8').split('\n');
+    const from = table.indexOf(HEAD);
+    expect(from, `${SRC}/BASE-TABLE.md holds no section "${HEAD}"`).toBeGreaterThan(-1);
+    const upTo = table.findIndex((line, i) => i > from && line.startsWith(NEXT));
+    const rows = table.slice(from, upTo === -1 ? table.length : upTo).filter((line) => line.startsWith('| `'));
+    expect(rows.length, 'no row of the section is read').toBeGreaterThan(0);
+    const said = new Map(rows.map((line) => { const cells = line.split('|').map((c) => c.trim()); return [cells[1]!.replaceAll('`', ''), cells[cells.length - 2]!] as [string, string]; }));
+    // An end of the made file against the same end of its original: the first and the last stretch of the plan's cut lines.
+    const endsAsCut = (lines: Line[]): boolean => {
+      const [a, b, c, d] = [lines[0]!, lines[1]!, lines[lines.length - 2]!, lines[lines.length - 1]!];
+      return b[1] - a[1] >= b[0] - a[0] && d[1] - c[1] >= d[0] - c[0];
+    };
+    const short = Object.entries(asked!.rows).filter(([file, row]) => row.short !== undefined && said.has(file) && endsAsCut(row.x) && endsAsCut(row.y)).map(([file]) => file);
+    const wrong = short.filter((file) => said.get(file) !== 'no').map((file) => `${file}: "${said.get(file)}"`);
+    expect(wrong, 'a picture whose ends are its original\'s px for px, said to hold the px of a larger draw').toEqual([]);
+  });
+
   // THIS TEST'S TIME: a limit of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT). The script's check makes the
   // pixels and encodes nothing (as narrow/make.py's since KIT 30); the measure is written beside the limit below.
   const TRIM_CHECK_MS = READS_MS;

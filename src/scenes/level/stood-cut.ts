@@ -25,6 +25,12 @@
 //  - A PICTURE'S BOX: the stretch the frame holds of the picture (a trimmed frame's `trim`), turned as the
 //    picture is turned; not the picture's own outline, which the scene cannot know. A line that crosses a
 //    bare corner of that box is cut there too: a gap of the line beside the solid, never a line over it.
+//  - A PICTURE WHOSE FRAME SAYS ITS TOPS (the keeper's row O1620: the line "ends short of the stone, in the
+//    air"; src/contracts/world.ts, FrameStand.top): the box is taken strip by strip, each from where its
+//    paint that hides begins down to the frame's foot (`standing`). A strip that holds none takes nothing.
+//    One step for each run of strips of the SAME share and no slack between unlike ones: the cut is never
+//    more than the contract calls standing, and never less. What stays as it was: a bare corner under the
+//    paint, at the frame's foot (the contract says tops alone). To undo: view.ts, `lineTops`.
 //  - A SHAPE (a stand-in's solid is shapes alone): a `box` as it is; a round one (`disc`, `discBig`, `half`)
 //    as the whole round with ROUND_SIDES straight sides laid about it, so the cut is never inside the round
 //    and at most the round's radius over cos(pi / ROUND_SIDES) from its middle. A half round is taken whole:
@@ -45,6 +51,8 @@ import { widths } from '../../world/marks/paint';
 
 /** The numbers a row holds: the middle, the way of its length, half its length, half its width (hole.ts, Hole), and whether it is round. */
 const ROW = 7;
+/** The numbers a step of a row holds (`standing`): its middle, half its length, half its width; its way is its row's. */
+const STEP = 4;
 /** How many straight sides are laid about a round shape. A measure of drawing, no number of the game. */
 export const ROUND_SIDES = 16;
 
@@ -90,9 +98,19 @@ export class StoodPictures {
   private count = 0;
   /** The first row of the item in hand: a part that lies inside an earlier one of the same item is not kept twice. */
   private first = 0;
+  /**
+   * The steps of the rows that are taken strip by strip (`standing`), STEP numbers each, and for every row
+   * where its steps end in that list: a row with none of its own ends where the row before it ends, and is
+   * taken whole.
+   */
+  private readonly steps: number[] = [];
+  private stepCount = 0;
+  private readonly stepEnd: number[] = [];
   /** The rows the kept sink was made for, and the measures it was made with: the same again is the same sink. */
   private readonly madeFor: number[] = [];
   private madeCount = -1;
+  private readonly madeSteps: number[] = [];
+  private readonly madeStepEnd: number[] = [];
   private madeOn: WorldSink | null = null;
   private madeTol = 0;
   private madeLap = 0;
@@ -102,6 +120,7 @@ export class StoodPictures {
   reset(): void {
     this.count = 0;
     this.first = 0;
+    this.stepCount = 0;
   }
 
   /** A new item begins to lay. */
@@ -130,6 +149,69 @@ export class StoodPictures {
   }
 
   /**
+   * A picture a standing solid laid whose frame says where its paint begins, strip by strip
+   * (FrameStand.top): `top` holds a share for each of its equal strips across the frame as packed, left to
+   * right, counted down from the frame's top; 1 and more: the strip holds none.
+   * All in the pixels of the whole picture, from its top left, before any turn or mirror: the frame as
+   * packed is the stretch from (fu0, fv0) to (fu1, fv1), and what was laid of it (the whole of it, or a
+   * piece) the stretch from (u0, v0) to (u1, v1). (px, py) is the anchor, and one pixel is `kx` L across and
+   * `ky` L down (negative where the picture is mirrored); (x, y), `rot`, `alpha` as `picture` takes them.
+   * Kept: the box about all its steps as one row, and each step, a run of strips of the same share from
+   * that share down to the foot of what was laid. One step that is the whole of what was laid is a row as
+   * `picture` keeps it. Nothing where no strip of what was laid holds paint.
+   */
+  standing(x: number, y: number, rot: number, alpha: number, kx: number, ky: number, px: number, py: number, fu0: number, fv0: number, fu1: number, fv1: number, u0: number, v0: number, u1: number, v1: number, top: readonly number[]): void {
+    if (!(alpha >= 1)) return;
+    const strips = top.length;
+    const wide = (fu1 - fu0) / strips;
+    const high = fv1 - fv0;
+    if (!(strips > 0) || !(wide > 0) || !(high > 0)) return;
+    const ux = Math.cos(rot);
+    const uy = Math.sin(rot);
+    const steps = this.steps;
+    const from = this.stepCount;
+    // The box about the steps, in the picture's pixels.
+    let left = 0;
+    let right = 0;
+    let over = 0;
+    for (let i = 0; i < strips; ) {
+      const share = top[i]!;
+      let j = i + 1;
+      while (j < strips && top[j] === share) j++;
+      if (share < 1) {
+        const a = Math.max(u0, fu0 + i * wide);
+        const b = Math.min(u1, j === strips ? fu1 : fu0 + j * wide);
+        const c = Math.max(v0, fv0 + share * high);
+        if (b > a && v1 > c) {
+          // The step about the picture's place, in L, turned with the picture.
+          const mx = ((a + b) / 2 - px) * kx;
+          const my = ((c + v1) / 2 - py) * ky;
+          const k = this.stepCount * STEP;
+          steps[k] = x + mx * ux - my * uy;
+          steps[k + 1] = y + mx * uy + my * ux;
+          steps[k + 2] = Math.abs((b - a) * kx) / 2;
+          steps[k + 3] = Math.abs((v1 - c) * ky) / 2;
+          if (this.stepCount === from) { left = a; over = c; } else if (c < over) over = c;
+          right = b;
+          this.stepCount++;
+        }
+      }
+      i = j;
+    }
+    const made = this.stepCount - from;
+    if (made === 0) return;
+    // One step alone is its own box: a row with no steps of its own.
+    if (made === 1) this.stepCount = from;
+    const mx = ((left + right) / 2 - px) * kx;
+    const my = ((over + v1) / 2 - py) * ky;
+    const rows = this.count;
+    this.keep(x + mx * ux - my * uy, y + mx * uy + my * ux, ux, uy, Math.abs((right - left) * kx) / 2, Math.abs((v1 - over) * ky) / 2, false);
+    // Not kept (it lies inside a whole part of this item): its steps go with it.
+    if (this.count === rows) this.stepCount = from;
+    else this.stepEnd[rows] = this.stepCount;
+  }
+
+  /**
    * A shape a standing solid laid, as the sink's `add` takes it: a `box` is `sx` long and `sy` wide about
    * (x, y); a round one has the radii `sx` and `sy`. Fainter than whole, or another shape: not kept.
    */
@@ -145,10 +227,15 @@ export class StoodPictures {
     if (!(half > 0) || !(wide > 0)) return;
     const at = this.at;
     // The same middle, the same way and no larger than a part of this item of the same form: it lies inside it.
-    for (let k = this.first * ROW; k < this.count * ROW; k += ROW) {
+    // A part taken strip by strip is not whole: nothing lies inside it.
+    for (let row = this.first; row < this.count; row++) {
+      const k = row * ROW;
+      if (this.stepsFrom(row) !== this.stepEnd[row]) continue;
       if (at[k] === x && at[k + 1] === y && at[k + 2] === ux && at[k + 3] === uy && at[k + 4]! >= half && at[k + 5]! >= wide && (at[k + 6] === 1) === round) return;
     }
     const k = this.count * ROW;
+    // No steps of its own, till `standing` says otherwise.
+    this.stepEnd[this.count] = this.stepCount;
     at[k] = x;
     at[k + 1] = y;
     at[k + 2] = ux;
@@ -157,6 +244,25 @@ export class StoodPictures {
     at[k + 5] = wide;
     at[k + 6] = round ? 1 : 0;
     this.count++;
+  }
+
+  /** Where a row's steps begin in the list of steps: where the row before it ends. */
+  private stepsFrom(row: number): number {
+    return row > 0 ? this.stepEnd[row - 1]! : 0;
+  }
+
+  /** How many steps a row is taken by: 0 where it is taken whole. */
+  stepsOf(row: number): number {
+    return this.stepEnd[row]! - this.stepsFrom(row);
+  }
+
+  /** A step of a row, as the cut reads it: a box the way of its row. */
+  stepAt(row: number, step: number): Stood {
+    const k = row * ROW;
+    const s = (this.stepsFrom(row) + step) * STEP;
+    const at = this.at;
+    const steps = this.steps;
+    return { x: steps[s]!, y: steps[s + 1]!, ux: at[k + 2]!, uy: at[k + 3]!, half: steps[s + 2]!, wide: steps[s + 3]!, round: false };
   }
 
   /** What a row holds, as the cut reads it. */
@@ -182,7 +288,22 @@ export class StoodPictures {
     const lap = sink.pixelL !== undefined && sink.pixelL > 0 ? sink.pixelL * STRIP.lap : 0;
     if (this.made && this.madeOn === sink && this.madeTol === tol && this.madeLap === lap && this.same()) return this.made as S;
     const cutters: Cutter[] = [];
-    for (let row = 0; row < this.count; row++) cutters.push(lessOf(stoodSides(this.stoodAt(row))));
+    for (let row = 0; row < this.count; row++) {
+      const whole = lessOf(stoodSides(this.stoodAt(row)));
+      const n = this.stepsOf(row);
+      if (n === 0) {
+        cutters.push(whole);
+        continue;
+      }
+      // Taken strip by strip: the box about the steps is asked first, so a shape clear of it is laid as it came.
+      const each: Cutter[] = [];
+      for (let step = 0; step < n; step++) each.push(lessOf(sidesOf(this.stepAt(row, step))));
+      const all = allOf(each);
+      cutters.push({
+        meets: (p, least) => whole.meets(p, least) && all.meets(p, least),
+        parts: (p, least) => (whole.meets(p, least) ? all.parts(p, least) : [p]),
+      });
+    }
     const less = cutSink(sink, allOf(cutters), tol, lap, lap * STRIP.lapMost);
     const out = Object.create(less) as { add: WorldSink['add'] };
     out.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
@@ -197,6 +318,9 @@ export class StoodPictures {
     this.madeCount = this.count;
     const n = this.count * ROW;
     for (let i = 0; i < n; i++) this.madeFor[i] = this.at[i]!;
+    for (let row = 0; row < this.count; row++) this.madeStepEnd[row] = this.stepEnd[row]!;
+    const m = this.stepCount * STEP;
+    for (let i = 0; i < m; i++) this.madeSteps[i] = this.steps[i]!;
     return this.made as S;
   }
 
@@ -217,6 +341,9 @@ export class StoodPictures {
     if (this.madeCount !== this.count) return false;
     const n = this.count * ROW;
     for (let i = 0; i < n; i++) if (this.madeFor[i] !== this.at[i]) return false;
+    for (let row = 0; row < this.count; row++) if (this.madeStepEnd[row] !== this.stepEnd[row]) return false;
+    const m = this.stepCount * STEP;
+    for (let i = 0; i < m; i++) if (this.madeSteps[i] !== this.steps[i]) return false;
     return true;
   }
 }

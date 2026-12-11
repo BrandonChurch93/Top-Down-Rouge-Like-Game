@@ -212,7 +212,11 @@ describe('eligible: a hit the timers or its own words turn away gives way to the
     expect(f.state.stats.hitsTaken).toBe([heavy].length);
   });
 
-  it('a Heavy the shield blocks takes nothing and starts no safety: the Hit after it in the order lands', () => {
+  // TURNED on Dec 10, 2026 by the lead's ruling of 11:02 AM MT (row O2720): "a hit that the shield turns into
+  // 0 is a landed hit of 0 and starts safety_after_hit_s and contact_damage_interval_s, rider-wide, as the
+  // hit it stopped would have". Till then this test held the reading of revision 1, "no timer": the Hit
+  // after the blocked Heavy landed on the same tick. The clauses of the ruling: ./block-spends.test.ts.
+  it('a Heavy the shield blocks takes nothing and starts the safety, as the hit it stopped would have: the Hit after it in the order is turned by it, and the shield is not asked of it', () => {
     let charges = 1;
     const asked: string[] = [];
     const weapons: Modules['weapons'] = {
@@ -228,9 +232,12 @@ describe('eligible: a hit the timers or its own words turn away gives way to the
     shot(f, 'Graze', 'the graze');
     shot(f, 'Hit', 'the hit');
     shot(f, 'Heavy', 'the heavy');
-    expect(strike(f).map((e) => e.attack)).toEqual(['the hit']);
-    // The shield was asked of the Heavy first: the charge went on the highest.
-    expect(asked).toEqual(['the heavy', 'the hit']);
+    const tick = f.state.clock.tick;
+    expect(strike(f).map((e) => e.attack)).toEqual([]);
+    // The shield was asked of the Heavy, the highest, and of nothing after it: the charge went on the highest.
+    expect(asked).toEqual(['the heavy']);
+    expect(f.state.rider.safetyUntil).toBe(tick + SAFETY);
+    expect(f.state.stats.hitsTaken).toBe(0);
   });
 });
 

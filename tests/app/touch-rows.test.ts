@@ -7,6 +7,7 @@
 // The stick asked is the app's own (`playerStick`, which src/app/game.ts makes on the store's reader); the
 // player's rows are handed as the store hands them, by name. Every number is the data's: the rows' ends, the
 // radii of the sizes, the full tilt. Nothing of the game is typed here.
+import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { playerStick } from '../../src/app/inputs/touch';
 import type { TouchStick } from '../../src/app/inputs/touch';
