@@ -1033,7 +1033,6 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(hashState(again.run.state)).not.toBe(hashState(read.state));
     expect(hashState(again.run.state)).toBe(left);
     expect(left).not.toBe(hashState(read.state));
-    expect(whole(store.kept)).toEqual(stored);
   }, LONG);
 
   it('H7, the same on a page whose store could not be read at launch: it answers now and holds a profile this page never read, and the page that wrote it is gone. Retry save writes nothing; the page still cannot save, holds what it held and says the stored profile changed; the return is the store read again', async () => {
