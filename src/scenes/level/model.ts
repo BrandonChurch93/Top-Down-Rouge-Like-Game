@@ -43,7 +43,7 @@ import { STRAY_COIN_KIND, STRAY_COIN_LOOK, StrayCoins, isStrayCoinLook } from '.
 import { CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, CUTOFF_SNAP, CutoffArrows, cutoffArrowSize } from './cutoff-arrow';
 import { FLICK_LEG_KIND, FLICK_LEG_LOOK, FlickLegs, flickLegHalfWide } from './flick-leg';
 import { hasBar } from './standard-bar';
-import { BEAT_STRIKE, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
+import { BEAT_STRIKE, HAUL_BOSS, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
@@ -597,6 +597,22 @@ export class SceneModel {
   private readonly patchFades = new PatchFades();
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
+  /**
+   * THE CENSER ON THE TICK OF ITS BURST (the keeper's row O2882, the ride of the real rules;
+   * tests/scenes/level/haul-censer-ride.test.ts). MEASURED on the Smoke-Chain Bearer's own role, 3 of 3
+   * loops: on the tick of the burst the lane's hazard is spent and the haul-back is laid one tick later, so
+   * for that one tick the rules hold nothing the censer is read from, and it was gone between the censer
+   * that rolled and the censer of the haul (kegs.ts, THE CENSER HAULED BACK: "a censer gone for the tell and
+   * back for the haul would read as a fault"). Kept here: the last tick his censer rolled, its hazard, his
+   * body, the lane's far end, the way back toward him and its half width.
+   * PICKS: (1) for ONE tick after the last it rolled, and only while his body stands and no haul of his is
+   * told, the censer is listed lying at the lane's far end, turned toward him, not hauled: as the haul's own
+   * item lies while told, so nothing moves when the haul is laid. To undo: `tick` never set (tick()).
+   * (2) Under the number it rolled by, since the haul's number is not yet given. (3) The Bearer alone, by the
+   * Bestiary's id (kegs.ts, HAUL_BOSS): a Fuse Roll's keg of another Bombardier bursts and is gone, as before.
+   * (4) No chain on that tick: the chain is listed with the haul's own hazard (kegs.ts, THE CHAIN).
+   */
+  private readonly censerRolled = { tick: -1, id: 0, owner: 0, x: 0, y: 0, half: 0, heading: 0 };
   /** The rolling kegs of the picture being listed, the highest first (the array's objects are used again; how many are in use is the picture's own count). */
   private readonly rollsNow: { id: number; x: number; y: number; half: number; heading: number; flown: number; from: number; until: number }[] = [];
   /**
@@ -1386,6 +1402,7 @@ export class SceneModel {
     this.zoomStood = true;
     this.hazardSeen.clear();
     this.kegRolls.clear();
+    this.censerRolled.tick = -1;
     this.patchFades.reset();
     this.clips.clear();
     this.shadows.clear();
@@ -1853,6 +1870,15 @@ export class SceneModel {
         kept.flown = roll.flown;
         kept.tick = now;
       } else kept.flown = roll.flown;
+      // The Bearer's censer (censerRolled): where it rolls to, kept for the tick of its burst; a haul of his ends it.
+      const last = this.censerRolled;
+      if (roll.hauled) {
+        if (h.ownerId === last.owner) last.tick = -1;
+      } else if (roll.rolls && enemyById(state, h.ownerId)?.body === HAUL_BOSS) {
+        last.tick = now; last.id = h.id; last.owner = h.ownerId;
+        last.x = roll.x0 + roll.ux * roll.length; last.y = roll.y0 + roll.uy * roll.length;
+        last.half = roll.half; last.heading = Math.atan2(-roll.uy, -roll.ux);
+      }
     }
     for (const [id, kept] of this.kegRolls) if (kept.tick !== now) this.kegRolls.delete(id);
     // The land rules' patches as they stand after this tick: one that ran out begins its fade (patch-fades.ts).
@@ -4675,6 +4701,21 @@ export class SceneModel {
     // And the censer hauled back (kegs.ts, THE CENSER HAULED BACK): the same item; told, it lies at the lane's far end.
     const rolls = this.rollsNow;
     let rollsCount = 0;
+    const putRoll = (id: number, x: number, y: number, half: number, heading: number, flown: number, from: number, until: number): void => {
+      let at = rolls[rollsCount];
+      if (!at) {
+        at = { id: 0, x: 0, y: 0, half: 0, heading: 0, flown: 0, from: 0, until: 0 };
+        rolls.push(at);
+      }
+      at.id = id; at.x = x; at.y = y; at.half = half; at.heading = heading; at.flown = flown; at.from = from; at.until = until;
+      rollsCount++;
+      // The highest first: the few of a picture, put in their place as they come.
+      for (let k = rollsCount - 1; k > 0 && (rolls[k - 1]!.y > rolls[k]!.y || (rolls[k - 1]!.y === rolls[k]!.y && rolls[k - 1]!.id > rolls[k]!.id)); k--) {
+        const up = rolls[k - 1]!;
+        rolls[k - 1] = rolls[k]!;
+        rolls[k] = up;
+      }
+    };
     if (lookFor(KEG_KIND, KEG_ROLL, '') !== null) {
       for (const h of state.hazards) {
         const roll = rollOf(h);
@@ -4684,20 +4725,11 @@ export class SceneModel {
         const x = roll.x0 + roll.ux * flown;
         const y = roll.y0 + roll.uy * flown;
         if (!seen(x, y, roll.half)) continue;
-        let at = rolls[rollsCount];
-        if (!at) {
-          at = { id: 0, x: 0, y: 0, half: 0, heading: 0, flown: 0, from: 0, until: 0 };
-          rolls.push(at);
-        }
-        at.id = h.id; at.x = x; at.y = y; at.half = roll.half; at.heading = roll.heading; at.flown = flown; at.from = h.liveAt; at.until = h.endAt;
-        rollsCount++;
-        // The highest first: the few of a picture, put in their place as they come.
-        for (let k = rollsCount - 1; k > 0 && (rolls[k - 1]!.y > rolls[k]!.y || (rolls[k - 1]!.y === rolls[k]!.y && rolls[k - 1]!.id > rolls[k]!.id)); k--) {
-          const up = rolls[k - 1]!;
-          rolls[k - 1] = rolls[k]!;
-          rolls[k] = up;
-        }
+        putRoll(h.id, x, y, roll.half, roll.heading, flown, h.liveAt, h.endAt);
       }
+      // The Bearer's censer on the tick of its burst (censerRolled): lying at the lane's far end, toward him.
+      const last = this.censerRolled;
+      if (last.tick === now - 1 && enemyById(state, last.owner) !== undefined && seen(last.x, last.y, last.half)) putRoll(last.id, last.x, last.y, last.half, last.heading, 0, now, now);
     }
     // THE FIGURES OF A ROW (row-figures.ts; Hazard.figures; the lead's ruling of Dec 6, 2026, 3:19 PM MT:
     // "the guards of the land from bodies the pack holds, each in its own walk, washed pale and see-through,
