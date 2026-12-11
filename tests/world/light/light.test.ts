@@ -66,6 +66,10 @@
 //      ground, and the glow's quad grows to the whole view (tests/world/light/proof/, the gems' leaf). The
 //      look keeps the gem's line for the dark lands. And a light that gives nothing is not a light: it is not
 //      read into the table and not counted.
+//  22. THE FIRST LAND'S OWN LOOK NAMES THE CURE OF RULE 19 (a PICK of this seat, asked of the lead in FB36 of
+//      Dec 10, 2026, 7:04 PM MT and built on it until he says no; his fb41: "if they do, offer a cure"): a
+//      light made with no look handed lays the shadows of bodies that stand together paler, by the look's own
+//      reach, and a body alone as before.
 // THE PLAYER'S WORDS (game-plan/GAME-PLAN-settings.md; handed to the light by `setWords`, each for itself, as the
 // scene hands them to its painters; null or absent is the setting's own start):
 //  13. `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming ...
@@ -368,6 +372,39 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
       expect([m.width, m.height], `the map's quad, reach times ${share}`).toEqual([f.cols, f.rows]);
     }
     expect(new Set(boxes).size, 'the bed bites: the glow\'s box changed between the pictures').toBeGreaterThan(1);
+  }, RIDE_MS);
+
+  it('the first land\'s own look names the cure of the crowd: with no look handed, bodies that stand together are laid paler by the look\'s own reach, a body alone as before', () => {
+    const sim = bed();
+    const look = landLook(levelId(sim.state.meta.level))!;
+    expect(look.shadow.together, 'the look of the first land names `together`').toBeDefined();
+    const reachR = look.shadow.together!.reachR;
+    expect(reachR).toBeGreaterThan(0);
+    const knight = (s: State) => ({ id: -1, pos: s.rider.pos, radius: settingNumber('rider_body_radius_L') });
+    const count = (s: State, b: { pos: { x: number; y: number }; radius: number }): number =>
+      [knight(s), ...s.enemies].filter((o) => Math.hypot(o.pos.x - b.pos.x, o.pos.y - b.pos.y) < reachR * (o.radius + b.radius)).length;
+    // the bed ridden on until a body of the view stands together with another by the look's reach
+    const hz = settingNumber('sim_step_hz');
+    const some = (s: State): boolean => [knight(s), ...inView(s)].some((b) => count(s, b) > 1);
+    for (let k = 0; k < WAIT_S * hz && !some(sim.state); k++) sim.step([]);
+    const state = sim.state, view = viewOfState(state, 1920, 1080);
+    expect(some(state), 'the bed bites: two bodies stand together by the look\'s reach').toBe(true);
+    const { together: _none, ...apart } = look.shadow;
+    const before = createLevelLight(() => ({ ...look, shadow: apart })), light = createLevelLight();
+    before.begin(state, 0, view, false);
+    light.begin(state, 0, view, false);
+    expect(light.shadows().length).toBe(before.shadows().length);
+    let paler = 0;
+    for (const b of [knight(state), ...inView(state)]) {
+      const n = count(state, b);
+      const was = before.shadows().filter((q) => q.id === b.id), is = light.shadows().filter((q) => q.id === b.id);
+      expect(is.length, `body ${b.id}`).toBe(was.length);
+      for (let k = 0; k < was.length; k++) {
+        expect(is[k]!.alpha, `body ${b.id}, ${was[k]!.part}, ${n} together`).toBeCloseTo(1 - (1 - was[k]!.alpha) ** (1 / n), 9);
+        if (is[k]!.alpha < was[k]!.alpha) paler += 1;
+      }
+    }
+    expect(paler).toBeGreaterThan(0);
   }, RIDE_MS);
 
   it('on the first land, a day land, a gem gives no light: the table and the glow are those of gems that give none, and a light that gives nothing is not counted', () => {
