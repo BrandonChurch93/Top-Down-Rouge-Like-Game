@@ -72,6 +72,32 @@ const short = (j: Judged): boolean => j.room < j.band + j.pad - HAIR;
 const told = (list: Judged[]): string[] => (list.length === 0 ? [] : [`${list.length} cards in all`, ...[...list].sort((a, b) => a.room - a.band - (b.room - b.band)).slice(0, SHOWN)
   .map((j) => `${j.at}: "${j.lowest}" ends ${r(j.room)} over the card's foot; the band as drawn is ${r(j.band)} and a quarter of S.pad_s ${r(j.pad)}: short by ${r(j.band + j.pad - j.room)}`)]);
 
+/**
+ * THE EXPECTED FAILS (the screens and app builder's order of Dec 10, 2026, 5:45 PM MT: "the six cells that only
+ * the composing can cure are turned to expected fails ..., so each turns red by itself the day the composing
+ * gives the room"): `OWED` names each cell that is an expected fail (`it.fails`), with what it is short of as
+ * MEASURED on f17ed291, Dec 10, 2026, 5:45 PM MT. AS CARRIED, the carried files keep less over a card's foot than
+ * the band as drawn and a quarter of `S.pad_s`, and no binder writes them. ON THE FIRST HAND of the two phones,
+ * the binder brings a card's feet up where the body leaves the room (src/ui/binders/level_up.ts `footRoom`);
+ * what stays short is the rank words of a head as its file lays it, and a body or a foot with no room left.
+ * A cell that comes to hold fails to fail: its name then goes out of `OWED`, and with the last of them the one
+ * row of tests/tools/skips.list.ts.
+ */
+const OWED: Record<string, string> = {
+  'computer, AS CARRIED': '28 cards; the files keep 15 px over a card\'s foot, the rule asks 17.29',
+  'ipad, AS CARRIED': '25 cards; the files keep 10 pt over a card\'s foot, the rule asks 11.66',
+  'upright_phone, AS CARRIED': '50 cards; the files keep 8 pt over a card\'s foot, the rule asks 9.25',
+  'sideways_phone, AS CARRIED': '53 cards; the files keep 8 pt over a card\'s foot, the rule asks 9.25',
+  'upright_phone, ON THE FIRST HAND OF A FIRST RIDE': '5 cards of 9; 8 pt kept, 9.25 asked; the rank words of a head, a foot with no room over it',
+  'sideways_phone, ON THE FIRST HAND OF A FIRST RIDE': '8 cards of 9; 8 pt kept, 9.25 asked; the rank words of a head, a body with no room left',
+};
+/** A cell's test: a plain test, or an expected fail named with what it is short of. */
+function cell(name: string, title: string, body: () => void): void {
+  const owed = OWED[name];
+  if (owed === undefined) it(`${name}: ${title}`, body);
+  else it.fails(`EXPECTED FAIL O571 (${name}: ${owed}): ${title}`, body);
+}
+
 const HANDS = carried(HAND);
 const asCarried: Judged[] = [];
 const asBound: Judged[] = [];
@@ -116,11 +142,11 @@ describe('the lowest words of a card of the hand stand inside the band of its fr
   });
 
   for (const family of FAMILIES) {
-    it(`${family}, AS CARRIED: the lowest words of every card stand over the card's foot by the band as drawn and a quarter of S.pad_s`, () => {
+    cell(`${family}, AS CARRIED`, 'the lowest words of every card stand over the card\'s foot by the band as drawn and a quarter of S.pad_s', () => {
       expect(told(asCarried.filter((j) => j.family === family && short(j)))).toEqual([]);
     });
 
-    it(`${family}, ON THE FIRST HAND OF A FIRST RIDE: the lowest words of every card stand over the card's foot by the band as drawn and a quarter of S.pad_s`, () => {
+    cell(`${family}, ON THE FIRST HAND OF A FIRST RIDE`, 'the lowest words of every card stand over the card\'s foot by the band as drawn and a quarter of S.pad_s', () => {
       expect(told(asBound.filter((j) => j.family === family && short(j)))).toEqual([]);
     });
   }
