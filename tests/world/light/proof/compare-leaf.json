@@ -1,9 +1,11 @@
 {
- "made": "python3 tests/world/light/dev/compare-leaf.py out/work/light/cm-early out/work/light/cm-late out/work/light/cmp tests/world/light/dev/see-compare.txt",
+ "made": "python3 tests/world/light/dev/compare-leaf.py out/work/light/cmp early=out/work/light/cm-early late=out/work/light/cm-late crowd=out/work/light/cm-crowd boss=out/work/light/cm-boss --see tests/world/light/dev/see-compare.txt",
  "by": "node tools/compare.mjs (npm run compare): it judges nothing",
  "stills": {
   "early": "node tests/world/light/dev/light-still.mjs --windows wide --hold 20 --view data --cost 0 --out out/work/light/cm-early",
-  "late": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 13300 --cost 0 --out out/work/light/cm-late"
+  "late": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 13300 --cost 0 --out out/work/light/cm-late",
+  "crowd": "node tests/world/light/dev/light-still.mjs --windows phoneUpright --ride replays/la1-1-none-seed-0.json --to 39866 --cost 0 --out out/work/light/cm-crowd",
+  "boss": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-5-all-seed-0.json --to 41290 --cost 0 --out out/work/light/cm-boss"
  },
  "painting": {
   "file": "assets-src/pictures/original/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
@@ -241,17 +243,232 @@
      "light": -0.0022
     }
    }
+  },
+  "crowd": {
+   "today": {
+    "sha256": "ac58c10525669423e2f503e3e419f0721c1f05c2f6e54b71478103a225c8e37e",
+    "measures": {
+     "width": 1179,
+     "height": 2556,
+     "luminance": {
+      "mean": 0.2237,
+      "p5": 0.1,
+      "p95": 0.37,
+      "deviation": 0.0884
+     },
+     "colour": {
+      "red": 141.9,
+      "green": 126.9,
+      "blue": 51.7
+     },
+     "dark": 0.049,
+     "light": 0.0002
+    },
+    "drift": {
+     "luminance": {
+      "mean": -0.008,
+      "p5": 0.044,
+      "p95": -0.109,
+      "deviation": -0.0462
+     },
+     "colour": {
+      "red": -0.6,
+      "green": 1.4,
+      "blue": -7
+     },
+     "dark": -0.0735,
+     "light": -0.0026
+    }
+   },
+   "light": {
+    "sha256": "09718db681875a5e042d7bda3b223e7763a7a8efdebf247cc7d5135f9ed98c10",
+    "measures": {
+     "width": 1179,
+     "height": 2556,
+     "luminance": {
+      "mean": 0.2681,
+      "p5": 0.108,
+      "p95": 0.466,
+      "deviation": 0.1129
+     },
+     "colour": {
+      "red": 154.8,
+      "green": 136.9,
+      "blue": 58.4
+     },
+     "dark": 0.0438,
+     "light": 0.0009
+    },
+    "drift": {
+     "luminance": {
+      "mean": 0.0364,
+      "p5": 0.052,
+      "p95": -0.013,
+      "deviation": -0.0217
+     },
+     "colour": {
+      "red": 12.3,
+      "green": 11.4,
+      "blue": -0.3
+     },
+     "dark": -0.0787,
+     "light": -0.0019
+    }
+   },
+   "fallback": {
+    "sha256": "c9c95cb1aee11001d9f1c034bdad3bccbc2c9d92cc3bdccb97b5123144002b6e",
+    "measures": {
+     "width": 1179,
+     "height": 2556,
+     "luminance": {
+      "mean": 0.2211,
+      "p5": 0.089,
+      "p95": 0.37,
+      "deviation": 0.0904
+     },
+     "colour": {
+      "red": 140.7,
+      "green": 125.9,
+      "blue": 51.4
+     },
+     "dark": 0.0605,
+     "light": 0.0002
+    },
+    "drift": {
+     "luminance": {
+      "mean": -0.0106,
+      "p5": 0.033,
+      "p95": -0.109,
+      "deviation": -0.0442
+     },
+     "colour": {
+      "red": -1.8,
+      "green": 0.4,
+      "blue": -7.3
+     },
+     "dark": -0.062,
+     "light": -0.0026
+    }
+   }
+  },
+  "boss": {
+   "today": {
+    "sha256": "37d48261473ee6ddea33a3894da6989886446103cd2de6e56a2681df47afffcd",
+    "measures": {
+     "width": 1920,
+     "height": 1080,
+     "luminance": {
+      "mean": 0.2802,
+      "p5": 0.12,
+      "p95": 0.435,
+      "deviation": 0.1052
+     },
+     "colour": {
+      "red": 172.2,
+      "green": 134.1,
+      "blue": 80
+     },
+     "dark": 0.0395,
+     "light": 0.0014
+    },
+    "drift": {
+     "luminance": {
+      "mean": 0.0485,
+      "p5": 0.064,
+      "p95": -0.044,
+      "deviation": -0.0294
+     },
+     "colour": {
+      "red": 29.7,
+      "green": 8.6,
+      "blue": 21.3
+     },
+     "dark": -0.083,
+     "light": -0.0014
+    }
+   },
+   "light": {
+    "sha256": "30c5416badb2a907c531cd4d141f6af96bdafc30d0b4e43fcc9a7596f004d9ec",
+    "measures": {
+     "width": 1920,
+     "height": 1080,
+     "luminance": {
+      "mean": 0.3022,
+      "p5": 0.128,
+      "p95": 0.518,
+      "deviation": 0.1212
+     },
+     "colour": {
+      "red": 177.9,
+      "green": 138.5,
+      "blue": 82.8
+     },
+     "dark": 0.0358,
+     "light": 0.0018
+    },
+    "drift": {
+     "luminance": {
+      "mean": 0.0705,
+      "p5": 0.072,
+      "p95": 0.039,
+      "deviation": -0.0134
+     },
+     "colour": {
+      "red": 35.4,
+      "green": 13,
+      "blue": 24.1
+     },
+     "dark": -0.0867,
+     "light": -0.001
+    }
+   },
+   "fallback": {
+    "sha256": "dae31c2e7d73b010080c3e3e2fa10b5129354058f0baaccceec530357482e248",
+    "measures": {
+     "width": 1920,
+     "height": 1080,
+     "luminance": {
+      "mean": 0.2798,
+      "p5": 0.12,
+      "p95": 0.433,
+      "deviation": 0.1051
+     },
+     "colour": {
+      "red": 172,
+      "green": 134,
+      "blue": 80
+     },
+     "dark": 0.04,
+     "light": 0.0014
+    },
+    "drift": {
+     "luminance": {
+      "mean": 0.0481,
+      "p5": 0.064,
+      "p95": -0.046,
+      "deviation": -0.0295
+     },
+     "colour": {
+      "red": 29.5,
+      "green": 8.5,
+      "blue": 21.3
+     },
+     "dark": -0.0825,
+     "light": -0.0014
+    }
+   }
   }
  },
- "label": "MEASURED by the kit's own command on these stills: one window, two states of one level, software drawing. The frame is a view of the game in play, the painting a view of the land with its ruins and water: what each holds differs, so the measures are a reading, not a judgement.",
+ "notTheFixedStills": "These are stills of this seat's dev page (tests/world/light/dev), NOT the four fixed stills of the unit land-1 (config/showcase.json, units.land-1.views; tools/views.mjs on the built page): the light is not in the game yet, and the views' replays (judged/...) are not on main.",
+ "label": "MEASURED by the kit's own command on these stills, software drawing. A frame is a view of the game in play, the painting a view of the land with its ruins and water: what each holds differs, so the measures are a reading, not a judgement.",
  "pages": [
   {
-   "file": "Dusk Knight - Working - the first land's stills beside its land painting, as it is, lit and in the fallback, early and late - 2424x1935.jpg",
-   "bytes": 1574959,
+   "file": "Dusk Knight - Working - the first land's stills beside its land painting, as it is, lit and in the fallback, at four states - 2424x3392.jpg",
+   "bytes": 2642793,
    "quality": 90,
    "size": [
     2424,
-    1935
+    3392
    ]
   }
  ]
