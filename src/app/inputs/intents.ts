@@ -9,8 +9,8 @@ import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
 import { TURN } from '../../ui/binders/g2/turn';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
-import { screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
-import type { RemapView } from '../../ui/binders/remap_keys';
+import { DEVICES as REMAP_DEVICES, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
+import type { Device, RemapView } from '../../ui/binders/remap_keys';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
@@ -30,8 +30,11 @@ export type Intent =
   | { kind: 'tab'; step: 1 | -1 }
   /** A step of the figure's turn on its plinth, -1 to the left and 1 to the right (game-plan/GAME-PLAN-settings.md l.264, l.265). */
   | { kind: 'turn'; step: 1 | -1 }
-  /** A key or a button pressed while a slot of Remap keys listens, by the word of its cap (game-plan/GAME-PLAN-settings.md l.306). */
-  | { kind: 'heard'; key: string }
+  /**
+   * A key or a button pressed while a slot of Remap keys listens, by the word of its cap (game-plan/GAME-PLAN-settings.md l.306).
+   * `from`: the device it was pressed on; absent, the keyboard. The word alone does not say it: `X` is a key and a button.
+   */
+  | { kind: 'heard'; key: string; from?: Device }
   /**
    * Open Settings (game-plan/GAME-PLAN-settings.md l.291, the Title and Main: "`G` opens Settings", "`Menu` opens
    * Settings"). `pause`: the button is Pause's too (the plan's own `Menu`, l.266): where no gear takes a press
@@ -295,7 +298,12 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       return has(arrow) ? core.act(arrow) : 'none';
     }
     // l.306: the key is the slot's that listens; with no slot listening it is nobody's.
-    case 'heard': return listens(core) ? core.heard(intent.key) : 'none';
+    // l.309 ("a second list for a controller"): the slot is a slot of the open list, and hears that list's device
+    // alone. A button pressed while a slot of the keyboard's list listens is nobody's, and so is a key while a
+    // slot of the controller's listens: before, the button's cap was set as a key (Move Up showed `X`) and the
+    // key's as a button (tests/app/remap-hears-its-own-device.test.ts). PICK (the plan says nothing of the other
+    // device's press while a slot listens): the prompt stays up and nothing is set. UNDO: close the prompt here.
+    case 'heard': return listens(core) && (intent.from ?? REMAP_DEVICES[0]) === (core.view() as RemapView).device ? core.heard(intent.key) : 'none';
     case 'settings':
       // l.291: the key and the button are the tap on the gear, where the screen shows it and it takes a press (the
       // Title and Main; src/app/core.ts opens the Settings from those two alone). Elsewhere a button that is
