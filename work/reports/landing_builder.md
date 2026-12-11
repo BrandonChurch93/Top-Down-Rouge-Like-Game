@@ -406,3 +406,14 @@ These notes stand on the line agent/landing-builder, not in the trial.
 - Records kept: /tmp/lb/pm.t65.try1.json, pm.t65.try2.json. Clone clean at 49237f27 (unpushed).
 - lb133/lb134: nothing mended, nothing taken out; waiting on the lead's ONE ruling mail (app builder's cure 86463b36 laid on the fifth, or the smallest safe step). Related list for 86463b36 made: 193 test files read src/ui/paint.ts (28 on my seat).
 - lb-120 sent 11:32:33 PM, free 5,085 MB.
+
+## 11:36 PM - floor reader 8's bracket table (STATED, fr8r187)
+- ONE commit named: f35f29be (O1740 soft end of a list, src/ui/paint.ts class Ended), written by floor reader 8 lent to the app builder, in at point 2 (16454003, head 85c3b0ec). Page's own textures sideways/ipad: main 56.6/61.8; point 2 156.2/116.3; 82a27c9b 156.2/116.3; proof with list_fade out 55.9/61.8; cure 86463b36 16.6/24.6 after the last moment (heaviest 53.3/63.6). No second bringer in the laid head.
+- NOT RUN by him: wide, upright, the played check and its bound, the cure merged into 82a27c9b. I wait on the lead's ruling; nothing laid.
+
+## 11:54 PM Dec 10 - 12:27 AM Dec 11 - lb135: the app builder's cure laid on the fifth
+- lb135 (11:54 PM): lay 6130575528faa53fafd9c26e6d59f57a6bfd0477 (agent/screens-t65-idle-others: 5773a918 RED, 86463b36 CURE src/ui/paint.ts, report) in the place of f762e659. The landing waits on THE BOUND under 290 in all four windows MEASURED on the laid head, the list green, every other line of the played check named with its figure. hand-paint-check.mjs (O2086) is no step of the landing.
+- MEASURED: head a519630cd245f1401fb838c7f0ab73b511407c0e, tree 0e3072c6fbf389fb431c255e33ef0d9dabf65086, laid 11:56 PM (cures file /tmp/lb/t65.cures6.txt, run /tmp/lb/t65_go_fin6.sh, log /tmp/lb/t65.fin6.log); pushed trial/t65-cures6.
+- The 193 that read src/ui/paint.ts: parts 1-3 STATED exit 0 (fr2 52 files 310 passed/4 xfail/3 skipped = boxed-plates, a listed skip; fr9 62 files 736; fr6 51 files 1,457). My 28: 27 green; ui_kit.stills_alone red beside the rides (no words in the record), green alone at 12:16 AM (68 s).
+- Rides 49 of 49 exit 0 (1,534 s, slower beside the 28); table-data 2 of 2; findings 14 files 213 passed + 1 xfail exit 0. Second half began 12:27:15 AM.
+- Mails lb-121 (hand-in verified), lb-122 (laid), lb-123 (rides, findings, the 193).
