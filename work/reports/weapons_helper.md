@@ -2,6 +2,72 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O2999 (the keeper's deal of 5:30 AM): THE LINE UNDER THE SAVE STATUS IS NO CONTROL ON EITHER HEAD, AND THE PLATE "Save code copied." AS EACH HEAD LAYS IT COVERS NO CONTROL BUT ITS OWN IN THE FOUR WINDOWS AT TEXT 100, 125, 150
+
+A READING and ONE scratch file under Node, on two heads laid whole and detached (the ledger's road of 5:37 AM: the
+lacking blobs proved under GIT_NO_LAZY_FETCH=1, 486 ids drawn in one fetch, the laying under the flag): main
+567ee9a466656a93f6da0c69238ac5473a6f54e5 and the second screens helper's b4c9fb49760a46c7a3959b6fcb93be350cdd3911.
+Nothing of src, no test committed, no build, no whole list. The scratch file (tests/_o2999_probe.test.ts, a copy of
+/tmp/o2999/probe.test.ts) is removed from the tree. Command, on each head: `O2999_OUT=... npx vitest run
+tests/_o2999_probe.test.ts`, 1 passed (1) on each; it asserts nothing of the fault, it writes what it reads.
+Disk 2,441 MB before, 2,225 MB at the least (main laid), 2,652 MB after.
+
+WHAT THE FILE READS. Part A: every carried file of src/ui/layouts/settings/, bound by the screen's own binder
+(tests/ui/binders/g2-kit.ts `boundOf`, `composedOf`), composed in its family's window, once at each list's top and,
+where the file moves a list by its own word (`scroll`), once more at that place; run before and after the table of
+widths has come (the two runs are equal on both heads). Part B: the driven core, as floor reader 8's guard walks it
+(Title, Settings, the Save tab, EXPORT SAVE CODE, the code copied), the four windows of config/showcase.json at the
+three Text sizes: 12 pictures before the press and 12 after. A control of a list is cut to its list's window.
+
+(1) IS THE LINE A CONTROL? NO, on both heads.
+- READ, main: src/ui/compose.ts l.1810 makes a control of an element only where `el.role` is one of CONTROL_ROLES
+  (l.741: the roles of src/data/ui/rules.json's sizes, less `toggle`). The line is the element "Save status scope"
+  (`text_key` menu.settings.save_scope; src/ui/layouts/settings/group_save_computer.json l.511): no `role`, no `part`,
+  and its parents "Save status block" (l.422) and "save rows" (l.411) have no role. The binder names a control on a
+  setting's row, stepper and slider alone (src/ui/binders/settings.ts l.123, l.129, l.134). The focus stops at
+  controls alone (src/app/inputs/intents.ts l.130) and the pointer takes a control's `hit` alone (src/app/game.ts
+  l.1712 to l.1718). On b4c9fb49 the same lines: compose.ts l.737, l.1795; settings.ts l.120, l.126, l.131;
+  intents.ts l.130; game.ts l.1702 to l.1708; the layout's l.511, l.422, l.411.
+- MEASURED (python over the carried files): the elements of menu.settings.save_scope and menu.settings.save_version
+  with a role, a control, a part or a parent with a role: main 0 of 180 in 284 files; b4c9fb49 0 of 324 in 356 files.
+- MEASURED (the probe): pictures where one of the two lines is drawn and a control is named for it, is a stop of the
+  focus, or takes a press at the line's middle by its hit box: main 0 of 92 (Part A) and 0 of 24 (Part B);
+  b4c9fb49 0 of 101 and 0 of 12. The focus walked on the driven core after the press stops at the same 11 controls
+  in 12 of 12 pictures on both heads: the six tabs, export, import, delete, credits, back.
+
+(2) DOES THE PLATE, AS EACH HEAD LAYS IT, COVER A CONTROL? NO control but its own, on both heads; its own's words never.
+| head | Part A: pictures with a plate | on another control's drawn box | on another's hit box | on its own's drawn box | on its own's words | Part B: plates | on another (drawn, hit) | on its own's drawn box | on its own's words |
+| main 567ee9a4 | 15 (save_export_done 12, save_from_pause_reason 3) | 0 | 0 | 0 | 0 of 15 | 12 | 0, 0 | 0 | 0 of 12 |
+| b4c9fb49 | 70 (63 files; 7 of them once more at the file's own place) | 0 | 0 | 4 | 0 of 67 | 12 | 0, 0 | 1 (iPad, Text 100) | 0 of 12 |
+- On b4c9fb49 the cure moves the plate (src/ui/binders/g2/tip-clear.ts, part (b): across, else down): where it lies
+  on a control that control is its own button (LR511 (m) allows it, game-plan/rulings/LR511.md l.155), 4 pictures of
+  Part A and the iPad at Text 100 of Part B (plate 1076,449,352,88 against main's 1076,432), and never on that
+  button's words. On the driven core after the press the two lines are drawn in 12 of 12 pictures on main and in
+  0 of 12 on b4c9fb49 (his part (a): the lines give way).
+- 3 of the 70 (b4c9fb49, the sideways phone, save_cannot_save_export_done_not_approved t150 and
+  save_no_run_cannot_save_export_done_not_approved t125 and t150): at the list's top the plate's own button is out of
+  the list's window (unseen), so its words are not drawn there; at the file's own place they are, and are clear.
+  b4c9fb49 carries five moments with the tip that main does not (48 files, `_not_approved`): UNKNOWN to me which of
+  them his page reaches.
+
+BESIDE THE ROW, NOT OF THE LAY: THE LIST MOVED UNDER THE STANDING TIP. The tip is no part of its list, so a list that
+is longer than its window moves under it. READ, main: a drag or a wheel changes `scrollAt` alone (src/app/game.ts
+l.1196 `scrollBy`, l.1933, l.1934, l.1951) and the picture is composed with it (l.1157); nothing there ends the
+moment save_export_done. MEASURED on composed pictures (the page NOT driven: no build), each list that can move
+stood at 17 places from its top to its foot (a count of the probe's own):
+- main, the driven core: the sideways phone at Text 150 after the press: the plate lies on EXPORT SAVE CODE's OWN
+  WORDS at 10 of 17 places (plate 471,675,582,143; the words' ink 413,816,698,71 at the first such place), which
+  (m) forbids; on no other control (0 of 34 pictures; the two driven lists that move). Part A: the same in
+  save_export_done_sideways_phone_t150 (10 of 17) and save_from_pause_reason_sideways_phone_t150 (10 of 17).
+- b4c9fb49, the driven core: the same 10 of 17, so his cure neither makes nor mends it. Part A (30 lists, 510
+  pictures): on its own's words in 172, and on ANOTHER control in 21 (menu.settings.import, menu.settings.delete),
+  all 21 in his `_not_approved` moments on the computer at Text 150 and the upright phone at Text 125 and 150.
+A player meets it on a sideways phone at Text 150 by dragging the Settings' list after EXPORT SAVE CODE: not of the
+first ten minutes, MY READING; the mark and whether it is a row are the keeper's.
+
+NOT RUN: the built page, the whole list, tsc, floor reader 8's guard (read: 0665cb6e700116382718c8ccaad8df9270d62153,
+8 passed (8) STATED by him; it holds the drawn boxes, not the hit boxes). Floor reader 8's file is not touched.
+
 ## O3007, THE UNREACHED HALF (the keeper's deal of 4:44 AM): ON MAIN'S BUILT PAGE, WITH LEVEL 1 WON BY THE PAGE'S OWN RIDE, THE LAND VIEW OPENS WITH LEVEL 2 CHOSEN AND ITS FOCUS ON SEAL 1, AND A CONFIRM THERE TURNS THE LEVEL TO 1: FOUR WINDOWS (Dec 11, 2026, 5:20 AM MT)
 
 A MEASURE, no test, nothing of src, no commit but this record. Main caf5e0f39584da7758476ae93e2bed3e05424660, checked
