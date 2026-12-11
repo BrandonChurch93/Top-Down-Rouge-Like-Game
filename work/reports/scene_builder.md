@@ -4,6 +4,44 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+
+## R164 (O722's open half): a boss in its stronger form says the further picture; sc211's answers; the skips check (Dec 11, 2026, 4:11 AM MT, clock read)
+
+Stands on main caf5e0f39584da7758476ae93e2bed3e05424660 (merged under at 1b9dfa0c), over 96a69227533bf1933673b3b8afc1092360a77cfe. RED 72032eded and CURE 68b4e47d3 (short ids; the full ids in the mail), on agent/scene-dead. Taken by my own pick under the lead's sc213 (Dec 11, 3:47 AM MT), named to the keeper 3:51 AM MT.
+
+WHAT A PLAYER SEES: nothing until a painter holds a further picture of a boss (src/contracts/world.ts, WorldItem.picture: a painter with none draws the first). With one: a boss that comes back in its stronger form (game-plan/ENEMIES-bosses.md l.202) is drawn in that picture from his first item to his last, dead body, blast, ash and leaving included. No look is built or judged here. Whether any pack holds such a picture: UNKNOWN from this seat.
+
+BUILT
+- src/scenes/level/model.ts: pictureOf l.3717 (the word read at l.3723 and the line after), strongerSeen l.1080, filled in tick l.1716, cleared in reset l.1359.
+- src/scenes/level/body-box.ts l.132: the box of his body as it is laid asks his painter with the same picture.
+- tests/scenes/level/picture.test.ts l.139: 4 clauses (alive and his body alone; dead with the fight gone; a model made anew; the laid box).
+
+PICKS
+1. A lord reads his phase alone and never BossFight.stronger. Reason: a lord's pictures are his phases (pictureOf, the lord's branch). Undo: drop the role's test in tick l.1716 and ask the word before the lord's branch.
+2. The body's id is kept until reset, not until his last item is gone. Reason: one id a fight, and a body's id is of one run. Undo: take the id out where his last record ends.
+3. The word is kept by the id in the model, not as a field on DeadBody, BlastBody, AshBody and GateLeaver. Reason: one place, and every listing of the body goes through pictureOf. Undo: a field `stronger` on each record beside `tougher`.
+
+MEASURED
+- tests/scenes/level/picture.test.ts: red 4 failed of 8; cured 8 of 8. tsc 0 on both commits.
+- tests/scenes, 3 effects files and the 42 readers of SceneModel at 68b4e47d3: 328 files passed, 2 skipped, 3 failed; 2198 tests passed, 11 failed. The three: tests/world/bodies/big/carried-death-scene.test.ts (6), tests/world/bodies/big/death-in-opening.test.ts (4), tests/world/floors/giant-chest-after-fall.test.ts (1): the same as at 96a69227, the join with the fifth.
+- tests/world/marks/paint-cut.test.ts and tests/sim/contract/world-line-walls.test.ts: 2 files, 122 of 122.
+- node tools/skips.mjs --check: RED, 0 new, 1 listed and gone, 0 at fault, at 96a69227 and at this head alike (below).
+- MANIFEST: not moved. Stored rides: none moved, none stored. Pictures: none made.
+NOT RUN: the whole test list, the pipeline, the packer, paint, a build, a ride.
+UNKNOWN: whether a stored picture shows a boss in its stronger form.
+
+NEEDS (not mine)
+- The loader: levelLooks (src/scenes/level/level-looks.ts) holds no boss, so a stronger boss's further picture is not asked at the level's start by my list; whether the door's own list of the fights (src/world/sheets/levels.ts, needsOf) asks it: UNKNOWN, the sheets' owner's.
+
+SC211 (the lead, Dec 11, 3:39 AM MT), answered 3:42 AM MT, taken whole by sc212
+- (a) The marks' painter reads R128 right: on a circle, a ring or a sector whose hazard carries the walls' clip, where a solid of the clip stands nearer than size + mark_paint_outset_L, the FIRST listing carries the boxes of those solids with the wedges. In a walled land they are the map's walls and gates as the field lays them (src/sim/field/solids.ts l.227, l.289, l.291, l.294).
+- (b) The sentence for T51 went to the contract's builder; his head a16f4174c303451f91c43ab065c545daacbcbf66 on agent/contract-t51-r128. RULED by sc215: the contract does not take "on every other mark the first carries no box"; that stays the scene's own saying (src/scenes/level/kinds.ts l.404 to l.406). I need no promise of absence.
+- (c) Worst case named, READ not seen: the bay of the upper gate of Land 1 (src/world/floors/walls.ts l.194 to l.199). The still is asked of the marks' painter (the lead's mp196); a row by the keeper if the fill is seen to end short of the iron.
+
+THE SKIPS CHECK (the contract's builder's finding, Dec 11, 3:47 AM MT; MEASURED by me)
+- tests/tools/skips.list.ts l.391 lists the expected fail of tests/scenes/level/gate-leaving-game.test.ts, which my cure 75d0ea638 (O2632) turned plain. The fifth's candidate 48134a751e519e41ee13a3d457dd3d83fe8d057f holds the list without the row (STATED by the tools' builder and the lead) and the test file in my bytes (MEASURED: one blob, 31400c035cce, against 13f722a8ab357d244c30cb9fa0377fd4e7768699).
+- RULED by sc215: nobody lifts the row by hand. At the lead's landing line: ONE merge of main under my head, the skips check proved green there, the merged head named to the landing builder, the contract's builder and the lead. My head is not named for the sixth before that.
+
 ## R128: the walls' shadow of a clipped mark in few wedges (Dec 11, 2026, 2:54 AM MT, clock read)
 
 Stands on main caf5e0f39584da7758476ae93e2bed3e05424660 (merged under at 1b9dfa0c). RED 6f095b77b649758b5448a7833b1afd0f4ce38d8d, CURE 5bbfefad5e602f18aad6748f25342f2848422ab8, on agent/scene-dead.
