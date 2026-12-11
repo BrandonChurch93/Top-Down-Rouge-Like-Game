@@ -167,6 +167,14 @@
 // of a mark put back by hand. One changes nothing, STATED by reading and by a probe that is no test: the
 // groups that are forgotten, "if (bag.landed.length > 0) bag.landed = bag.landed.filter(" with ">=" (a list
 // of none, sifted, is a list of none).
+// A TWENTY-FIFTH SWEEP (seed 25, Dec 11, 2026: the second pass's last, twenty-three changes; four stood) is
+// held from "the twenty-fifth sweep" down: a root met in a strike that travels nowhere stops nothing of the
+// card ("now.rush > 0 && tick < ...rootUntil", with ">="), and a shot whose disk stands at a wall on the tick
+// its flight begins is over on that tick ("headAt(...) >= open", with ">"). Two change nothing, STATED by
+// reading and by a probe that is no test: `spentBefore`, "m.unless > 0" with ">=" (the bag notes a landing
+// of a group above nought alone, at both of its two places, so a group of nought is never found there); and
+// the Judicator's "When" in ./cards.ts, "Math.abs(rx * a.y - ry * a.x)" with "+" (each of the four cardinal
+// axes has one part of nought, so the two differ by their sign alone, which the length drops).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -3132,5 +3140,91 @@ describe('the twenty-fourth sweep: a mark of a cast that is not yet laid (ENEMIE
       }
     }
     expect(seen).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-fifth sweep: a root met in a strike that travels nowhere (ENEMIES-elites.md l.20, "root lasts 0.50x ... in any state and stops travel only (tells run on; rooting a travelling strike halts the body in place ...)")', () => {
+  /** One card played to its end, tick for tick: the stage, the act, where the body stands and each mark's form and phase. A root is laid on the first tick of its first strike, for that strike's own length. */
+  const ride = (play: (typeof PLAYS)[number], veteran: boolean, rooted: boolean): { rows: string[]; rush: number[]; met: boolean } => {
+    const n = num(play.heading);
+    const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+    const spot = play.rider(n);
+    bed.rider(spot.x, spot.y);
+    play.setup?.(bed, n);
+    const card = bed.cards[start(bed, play.heading)]!;
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    const rows: string[] = [];
+    let met = false;
+    const turn = loopBound(bed, play.heading);
+    while (bed.bag().card >= 0) {
+      turn();
+      if (rooted && !met && bed.keys().st === 'strike') {
+        met = true;
+        bed.e.status['rootUntil'] = bed.state.clock.tick + card.acts[bed.bag().act]!.strike;
+      }
+      bed.step();
+      rows.push(`${bed.keys().st} ${bed.bag().act} ${bed.e.pos.x},${bed.e.pos.y} ${bed.hazards().map((h) => `${String(h.own['form'])}:${h.phase}`).join('|')}`);
+    }
+    return { rows, rush: card.acts.map((a) => a.rush), met };
+  };
+
+  it('every card of the 32, plain and veteran, none of whose acts is a rush plays out under a root laid on its strike as it does free, tick for tick; one whose first act is a rush is cut', () => {
+    let stood = 0;
+    let cut = 0;
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const free = ride(play, veteran, false);
+        const held = ride(play, veteran, true);
+        expect(held.met, `${play.heading}: the root met a strike`).toBe(true);
+        if (free.rush.every((r) => r === 0)) {
+          stood += 1;
+          expect(held.rows, `${play.heading}${veteran ? ', veteran' : ''}: rooted in its strike`).toEqual(free.rows);
+        } else if (free.rush[0]! > 0) {
+          cut += 1;
+          expect(held.rows.length, `${play.heading}${veteran ? ', veteran' : ''}: a rush rooted is over sooner`).toBeLessThan(free.rows.length);
+        }
+      }
+    }
+    expect(stood).toBeGreaterThan(0);
+    expect(cut).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-fifth sweep: a shot whose disk stands at a wall on the tick its flight begins (play.ts `tick`: "A shot whose disk stood at its wall when this tick began is over: \"a shot ends where its disk first meets a wall\" (the manager\'s BUILD-28, 2e)"; ENEMIES-elites.md l.20, "projectiles clip strictly at solid boundary walls")', () => {
+  const SHOTS = PLAYS.filter((play) => cardOf(makeEliteBed(eliteOf(play.heading), false, true), play.heading).acts.some((a) => a.marks.some((m) => m.form === 'shot')));
+
+  it('a wall that rises round the place a warned shot starts from: the shot stays warned to the tick its flight would begin, and on that tick it is over, its line on the ground of no length', () => {
+    let asked = 0;
+    for (const veteran of [false, true]) {
+      for (const play of SHOTS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        start(bed, play.heading);
+        const toShot = loopBound(bed, `the first shot of ${play.heading}`);
+        while (!bed.hazards().some((h) => h.own['form'] === 'shot')) {
+          toShot();
+          bed.step();
+        }
+        const h = bed.hazards().find((x) => x.own['form'] === 'shot')!;
+        const m = h.own['m'] as unknown as { x: number; y: number; r: number; open?: number };
+        const what = `${play.heading}${veteran ? ', veteran' : ''}`;
+        expect([h.phase, h.liveAt > bed.state.clock.tick + 1], `${what}: the shot is warned, with a tick to spare`).toEqual(['tell', true]);
+        const wall: Solid = { id: 0, class: 'wall', shape: { kind: 'circle', x: m.x, y: m.y, r: m.r } };
+        bed.state.field.solids = [wall];
+        const flies = h.liveAt;
+        const toFlight = loopBound(bed, `the flight of ${play.heading}`);
+        while (bed.state.clock.tick < flies - 1) {
+          toFlight();
+          bed.step(1, () => expect(h.phase, `${what}, tick ${bed.state.clock.tick}: warned`).toBe('tell'));
+        }
+        // The hand tends a shot from the tick it is loosed: its line is cut on that tick and not in its tell.
+        bed.step(1, () => expect([bed.state.clock.tick, h.phase, m.open], `${what}: over on the tick its flight begins, its line cut to nought`).toEqual([flies, 'spent', 0]));
+        asked += 1;
+      }
+    }
+    expect(asked).toBeGreaterThan(0);
   }, LIMIT_MS);
 });
