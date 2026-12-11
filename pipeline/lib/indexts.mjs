@@ -239,6 +239,10 @@ export type LordWordCard =${union([...views.lordWords.order])};
 /** The keys of the lords' words: each the code of another card of the same lord, as the card writes it. */
 export type LordWordName =${union([...views.lordWords.names])};
 export interface LordWords { heading: LordWordCard; file: string; words: Partial<Record<LordWordName, string>> }
+/** A named elite whose own card plants a breakable part, by the name in the heading of its section. */
+export type ElitePlanterName =${union([...views.elitePlanters.order])};
+/** A planter: its name, its land, the card that plants the part (the plan's heading) and the plan's words of the part. */
+export interface ElitePlanter { name: ElitePlanterName; land: string; file: string; card: string; part: string }
 /** An elite's card that lists bodies in brackets the view reads by a key of pipeline/elite-names.where.tsv. */
 export type EliteNameCard =${union([...views.eliteNames.order])};
 /** The keys of the elites' lists of bodies: each the names a card lists in brackets, in the card's order. */
@@ -254,7 +258,9 @@ export interface CueNumbers { cue: CueNumberCue; file: string; name: string; num
 export type EliteBodyName =${union([...views.eliteBodies.order])};
 /** The keys of the named elites' bodies: _L in L. bandFrom_L and bandTo_L are the two ends of the band the elite keeps to the rider; retreatInside_L the distance inside which it retreats. */
 export type EliteBodyMeasure =${union([...views.eliteBodies.names])};
-export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>> }
+/** The keys of the words a named elite's body holds: bandWhen is the plan's own word of when the elite keeps its band (the last word of "when both moves are on cooldown"); an elite whose band the plan "Holds" has none. */
+export type EliteBodyWord =${union([...views.eliteBodies.wordNames])};
+export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>>; words: Partial<Record<EliteBodyWord, string>> }
 /** A named elite's veteran trim: the one attack card that bears it (the plan's heading), how the card's Changes word it and the plan's name of the thing. */
 export interface EliteTrim { name: string; heading: string; land: string; card: string; verb: string; trim: string }
 export interface EliteTrimMeasures { name: string; card: string; trim: string; class: string | null; numbers: Record<string, number> }
@@ -335,8 +341,10 @@ export interface EliteMoveSecondCue { trigger: SoundTriggerName; beat: string; c
 export type LandRuleTargetName =${union([...views.landRuleTargets.order])};
 /** A land rule that has carriers: a rule of the plan's land rule table (views.landRuleCarriers), by the name its row gives it. */
 export type LandRuleCarrierRule =${union([...views.landRuleCarriers.order])};
-/** The bodies that carry a land's rule (the cells of its row, in the order of the lessons) and the giants that carry it, each with the body it is made large from. */
-export interface LandRuleCarriers { rule: LandRuleCarrierRule; land: string; bodies: string[]; giants: { name: string; body: string }[] }
+/** The bodies that carry a land's rule (the cells of its row, in the order of the lessons), the giants that carry it, each with the body it is made large from, the named elites of its land that use it, and the fights whose helpers carry it, each with the helpers' body. */
+export interface LandRuleCarriers { rule: LandRuleCarrierRule; land: string; bodies: string[]; giants: { name: string; body: string }[]; elites: string[]; fights: LandRuleFight[] }
+/** A fight whose helpers carry a land's rule: the name of the boss's card and the helpers' body, one of the rule's bodies. */
+export interface LandRuleFight { fight: string; body: string }
 /** A span of the plan, as written: a share in percent (65 is 65%), a count a minute; of, the words of what is counted (null where the cell gives the span alone). */
 export interface LandRuleSpan { min: number; max: number; of: string | null; raw: string }
 /** What the table gives beside a land rule's cap: cap, the name of its setting; shares, the cell "Target share in normal crowds"; starts, the cell "Visible starts per active crowd minute". Targets of the play review, never a roll per body. */
@@ -372,6 +380,12 @@ export interface MinuteRow {
 export type ComposeDefaultKey =${union([...views.composeDefaults.order])};
 /** What the key stands at when an element does not give it: the number, the cell of the schema's row and the other line that says it. */
 export interface ComposeDefault { value: number; raw: string; alsoRaw: string }
+/** A shape of the composer's type scale (a layout names its shape by one of these). */
+export type HandNameShape =${union([...views.handNames.order])};
+/** A role of the type scale that the names of a Level up hand stand in or stop at. */
+export type HandNameRole =${union([...views.handNames.roles.rungs, views.handNames.roles.floor])};
+/** The sizes a name of a Level up hand may take in one shape, at Text size 100%, in the layout's unit: the rungs of its ladder, the larger first; the floor, the size of the card's own words; the whole ladder, the rungs and then a step at a time, the floor last. */
+export interface HandNameSizes { rungs: number[]; floor: number; ladder: number[] }
 /** The text keys of a relic's card in the order of the plan's rows: its description, then its tag lines. */
 export interface RelicCardLines { desc: TextKey; lines: TextKey[] }
 /** What a summoning card of an elite raises, by its Strike line: the caster and the child (bodies of the rosters of one land, by the land's code), the two counts of the batch, the child's health class and gait as the line's own words (null where the line names none) and the words of the brackets. */
@@ -408,9 +422,10 @@ export interface Views {
   lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
   lordWords: { order: LordWordCard[]; names: LordWordName[]; cards: Record<LordWordCard, LordWords> };
   eliteNames: { order: EliteNameCard[]; names: EliteNameKey[]; cards: Record<EliteNameCard, EliteNames> };
+  elitePlanters: { order: ElitePlanterName[]; elites: Record<ElitePlanterName, ElitePlanter> };
   cueNumbers: { order: CueNumberCue[]; names: CueNumberName[]; cues: Record<CueNumberCue, CueNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
-  eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
+  eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; wordNames: EliteBodyWord[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
   eliteTrimNumbers: { order: string[]; names: string[]; elites: Record<string, EliteTrimMeasures> };
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
@@ -449,6 +464,8 @@ export interface Views {
   eliteMoveSounds: { rate: number; trigger: SoundTriggerName; order: EliteMoveCard[]; cards: Record<EliteMoveCard, EliteMoveSound>; cues: Record<string, SoundTriggerLine[]>; onDeath: { order: EliteMoveCard[]; cards: Partial<Record<EliteMoveCard, EliteMoveDeathSound>> }; counts: { cards: number; cardsWithLines: number; ownSounds: number; giantCards: number; cues: number; lines: number; onDeathCards: number } };
   /** The two lists the line rule of the composed screens holds: the little words a line does not end on, and the text keys whose words start each sentence on a line. */
   lineBreakRules: { little: string[]; sentenceKeys: TextKey[] };
+  /** The sizes the names of a Level up hand may take (the rule of research/round7/compose/look/level_up/RULES.md, point 13 (a); the composer's type scale): roles, the rungs' and the floor's roles; scales, whether a role grows with the Text size; step, what the names go down by where no rung is left; air, the share of its rung's size at Text size 100% that a name keeps under its tags; shapes, the sizes by shape (see handNameSizes). */
+  handNames: { order: HandNameShape[]; roles: { rungs: HandNameRole[]; floor: HandNameRole }; scales: Record<HandNameRole, boolean>; step: number; air: { parts: number; share: number; raw: string }; shapes: Record<HandNameShape, HandNameSizes> };
   /** The minute pattern inside a level (game-plan/ENEMIES-behaviours.md): rows, the table cell by cell as written; runs, the rows of each column as its reader walks them (see minuteRows). */
   minutePattern: {
     columns: MinuteColumn[];
@@ -567,6 +584,11 @@ export function eliteBodyNumber(elite: string, name: string): number {
   const v = (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.numbers[name as EliteBodyMeasure];
   if (v === undefined) throw new Error('the view of the named elites holds no ' + name + ' for ' + elite);
   return v;
+}
+/** A word of a named elite's body, by the elite's name and the key (bandWhen: the plan's own word of when it keeps its band). Null where the plan gives that body no such word (a band it "Holds", a body with no band). Throws for a key the view names nowhere. */
+export function eliteBodyWord(elite: string, name: string): string | null {
+  if (!(views.eliteBodies.wordNames as string[]).includes(name)) throw new Error('the view of the named elites names no word ' + name);
+  return (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.words[name as EliteBodyWord] ?? null;
 }
 /** The two sentences of a body's Bestiary entry, by the catalogue's Bestiary id. Throws for an id the Bestiary does not hold. */
 export function bestiaryLore(id: string): string {
@@ -785,6 +807,8 @@ export function lordWord(card: LordWordCard, name: LordWordName): string {
   if (v === undefined) throw new Error('the card ' + card + ' names no word ' + name);
   return v;
 }
+/** The named elites whose own card plants a breakable part (views.elitePlanters), by their shown names, in the order of the plan's sections. */
+export function elitePartPlanters(): readonly string[] { return [...views.elitePlanters.order]; }
 /** True when the elite's card holds this list of bodies. */
 export function eliteNameListHas(card: EliteNameCard, key: EliteNameKey): boolean { return views.eliteNames.cards[card].lists[key] !== undefined; }
 /** One list of bodies of an elite's card by its key: the names the card lists in brackets, in the card's order (views.eliteNames). Throws when the card holds none. */
@@ -920,6 +944,18 @@ export function landRuleCarriersOf(rule: LandRuleCarrierRule): LandRuleCarriers 
   if (!r) throw new Error('the land rule table names no land rule ' + rule);
   return r;
 }
+/** The giant that carries a land's rule as this body of the rule made large, by the name the plan shows for it (views.landRuleCarriers, the plan's one sentence of the giants); throws where the plan names no giant of that body for the rule. */
+export function landRuleGiantOf(rule: LandRuleCarrierRule, body: string): string {
+  const of = landRuleCarriersOf(rule).giants.filter((g) => g.body === body);
+  if (of.length !== 1) throw new Error('the plan names no giant that carries ' + rule + ' as the body ' + body);
+  return of[0]!.name;
+}
+/** The one fight whose helpers carry a land's rule, with the helpers' body (views.landRuleCarriers, the line of the boss's card that calls for the rule); throws where the plan names none, or more than one, for the rule. */
+export function landRuleFightOf(rule: LandRuleCarrierRule): LandRuleFight {
+  const of = landRuleCarriersOf(rule).fights;
+  if (of.length !== 1) throw new Error('the plan names ' + of.length + (of.length === 1 ? ' fight' : ' fights') + ' whose helpers carry ' + rule);
+  return of[0]!;
+}
 /** The rows of a run of the minute pattern, in written order: 'run', the column of level_length_s (levels 1 to 9); 'lord', the column of lord_level_length_s (level 10). A row the run does not have is left out; throws when the table holds no such column. */
 export function minuteRows(column: 'run' | 'lord'): readonly MinuteRow[] {
   const setting: SettingName = column === 'lord' ? 'lord_level_length_s' : 'level_length_s';
@@ -933,6 +969,12 @@ export function composeDefault(key: ComposeDefaultKey): number {
   const d = views.composeDefaults.defaults[key];
   if (!d) throw new Error('the schema of the composed lists gives no default for the key ' + key);
   return d.value;
+}
+/** The sizes a name of a Level up hand may take in a shape: its rungs, its floor and the whole ladder (views.handNames). */
+export function handNameSizes(shape: HandNameShape): HandNameSizes {
+  const sizes = Object.hasOwn(views.handNames.shapes, shape) ? views.handNames.shapes[shape] : undefined;
+  if (!sizes) throw new Error('the type scale holds no shape ' + shape);
+  return sizes;
 }
 /** The unit of the field's number sizes for a window family, as the type table gives it. */
 export function fieldNumberUnit(family: FieldNumberFamily): string {

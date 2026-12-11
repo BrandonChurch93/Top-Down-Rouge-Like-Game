@@ -36,10 +36,20 @@ export function edgesOf(lane: Lane): { back: number; far: number } {
   if (isSquare(lane)) return { back: len / 2 - lane.half!, far: len / 2 + lane.half! };
   return { back: 0 - lane.r, far: len + lane.r };
 }
-/** The back of what hurts along the lane's way: its hindmost middle less its radius. */
+/**
+ * The back of what hurts along the lane's way: a capsule's hindmost middle less its radius; a box's middle
+ * less its half length along the lane's way and its half width across it (its hindmost corner).
+ */
 export function backOf(lane: Lane, h: Hazard): number {
   const s = h.shape;
-  if (s.kind !== 'capsule') throw new Error(`hazard ${h.id}: what hurts is a ${s.kind}; a capsule was read`);
+  if (s.kind === 'box') {
+    const u = wayOf(lane);
+    const half = Math.hypot(s.hx, s.hy);
+    const far = Math.abs(s.hx * u.x + s.hy * u.y);
+    const side = half > 0 ? Math.abs((s.hx * u.y - s.hy * u.x) / half) : 0;
+    return along(lane, s.x, s.y) - far - s.w * side;
+  }
+  if (s.kind !== 'capsule') throw new Error(`hazard ${h.id}: what hurts is a ${s.kind}; a capsule or a box was read`);
   return Math.min(along(lane, s.x0, s.y0), along(lane, s.x1, s.y1)) - s.r;
 }
 

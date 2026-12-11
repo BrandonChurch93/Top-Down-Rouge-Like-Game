@@ -31,6 +31,11 @@
 // That is the rules at work and not the card, so the safety is put out before every tick here, and what is
 // read is the card alone: where it hurts and where it does not. A hit is still one a pulse: the disk is live
 // longer than a tick and the ring too, and each hurts once with no safety standing.
+// HIS SHIELD: a pulse the Iron Bulwark turned is a landed hit of 0 (the lead's ruling of Dec 10, 2026, rows O2717
+// and O2720, said whole in ./elite-ride.ts): the pulse is spent on him and no riderHit is sent. The turns are
+// read at the weapons' one door (./elite-ride.ts, `Turned`), and the disk or the ring LANDED where it hurt him or,
+// not hurting him, was turned (`landed`). MEASURED on the cure's line (f3fb1df8), Dec 10, 2026: without this the
+// INSIDE knight of one seed read the disk's one pulse as none.
 // A HOLD ON HER (row O3013, Dec 11, 2026; a narrowing of how this file reads, no clause of the card let go):
 // "Freeze ... pauses the elite, all its clocks, and its marks in place until thaw" (ENEMIES-elites.md l.20; the
 // elites' `hold`, src/sim/enemies/elites/play.ts): on each tick she is held, what she has yet to lay is due a
@@ -97,7 +102,7 @@ import { rideWindows } from '../../../bots/levels-ride';
 import { appRule } from '../../bots/doubles';
 import { read } from '../../bots/files';
 import { data, start } from '../../sim/integration/bed';
-import { HURT, SAY, SEEDS, begin, earliestOf, hands, steer, wholeIn } from './elite-ride';
+import { HURT, SAY, SEEDS, begin, earliestOf, hands, landed, steer, wholeIn } from './elite-ride';
 import type { Meeting } from './elite-ride';
 import { LA7_LOOP_MS } from './limits';
 import { LAND_CODE } from './ride';
@@ -202,9 +207,14 @@ interface Snare {
   /** The knight's hits by the card: in the disk's live ticks, in the ring's, and how far he was from the middle at each span's first tick. */
   byDisk: number;
   byRing: number;
+  /** The hits of the card his shield turned, in the same two spans (./elite-ride.ts, `Turned`). */
+  turnedDisk: number;
+  turnedRing: number;
   atDisk: number | null;
   atRing: number | null;
 }
+/** How often the disk and the ring of a Snare landed on him: their hurts, or one where a pulse did not hurt him and his shield turned it. */
+const landings = (s: Snare): { byDisk: number; byRing: number } => ({ byDisk: landed(s.byDisk, s.turnedDisk), byRing: landed(s.byRing, s.turnedRing) });
 interface Ride {
   seed: number;
   level: LevelId;
@@ -258,7 +268,7 @@ function inputs(state: State, way: Way, snare: Snare | undefined): InputBody[] |
  */
 function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | null, zoom: Zoom): Ride {
   const { level } = at;
-  const { sim, bed, cap } = begin(at, seed, win === 'wide' ? WIDE : undefined, zoom ?? undefined);
+  const { sim, bed, cap, turned } = begin(at, seed, win === 'wide' ? WIDE : undefined, zoom ?? undefined);
   const state = sim.state;
   const out: Ride = { seed, level, way, win, zoom, steps: 0, end: 'level', held: [], arrived: -1, veteran: false, snares: [], classes: [], hits: [], stray: 0, tells: {} };
   const seen = new Set<number>();
@@ -270,6 +280,7 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
     // THE TEST'S HANDS (./elite-ride.ts): his health filled, no safety standing, her health filled.
     hands(state, id);
     const last = out.snares[out.snares.length - 1];
+    const turnedBefore = turned.length;
     const events: readonly SimEvent[] = sim.step((id >= 0 ? inputs(state, way, last) : null) ?? bed.inputs(state)).events;
     out.steps += 1;
     const tick = state.clock.tick;
@@ -304,14 +315,26 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
         out.tells[said] = (out.tells[said] ?? 0) + 1;
       }
       if (e.type === 'riderHit' && e.from === id && e.attack === ATTACK) {
-        out.classes.push(e.class);
         out.hits.push(tick);
         const disk = out.snares.find((s) => tick >= s.struck && tick < s.ended);
         const ring = out.snares.find((s) => s.ring !== null && tick >= s.ring.liveAt && tick < s.ring.endAt);
+        // Its class is said once a landing: not again by a hurt that follows a turn of the same pulse (main before the cure of O2717).
+        const first = disk !== undefined ? landed(disk.byDisk, disk.turnedDisk) === 0 || disk.byDisk > 0 : ring === undefined || landed(ring.byRing, ring.turnedRing) === 0 || ring.byRing > 0;
+        if (first) out.classes.push(e.class);
         if (disk !== undefined) disk.byDisk += 1;
         else if (ring !== undefined) ring.byRing += 1;
         else out.stray += 1;
       }
+    }
+    // The hits of the card his shield turned on this step: each is the disk's or the ring's, as a hurt is, or a stray.
+    if (id >= 0) for (const t of turned.slice(turnedBefore)) {
+      if (t.from !== id || t.attack !== ATTACK) continue;
+      const disk = out.snares.find((s) => tick >= s.struck && tick < s.ended);
+      const ring = out.snares.find((s) => s.ring !== null && tick >= s.ring.liveAt && tick < s.ring.endAt);
+      if (disk !== undefined ? landed(disk.byDisk, disk.turnedDisk) === 0 : ring === undefined || landed(ring.byRing, ring.turnedRing) === 0) out.classes.push(t.cls);
+      if (disk !== undefined) disk.turnedDisk += 1;
+      else if (ring !== undefined) ring.turnedRing += 1;
+      else out.stray += 1;
     }
     if (id < 0) continue;
     const her: Enemy | undefined = state.enemies.find((e) => e.id === id && !e.gone);
@@ -323,7 +346,7 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
       if (h.shape.kind === 'circle' && h.shape.r === REACH) {
         out.snares.push({
           told: tick, struck: h.liveAt, ended: h.endAt, hz: h.id, live: false, over: false, x: h.shape.x, y: h.shape.y, r: h.shape.r, from: { x: state.rider.pos.x, y: state.rider.pos.y },
-          lived: null, whole: null, wholeBefore: null, ring: null, byDisk: 0, byRing: 0, atDisk: null, atRing: null,
+          lived: null, whole: null, wholeBefore: null, ring: null, byDisk: 0, byRing: 0, turnedDisk: 0, turnedRing: 0, atDisk: null, atRing: null,
         });
       } else if (h.shape.kind === 'ring') {
         const of = out.snares[out.snares.length - 1];
@@ -399,7 +422,7 @@ describe(`the veteran Countess's Closing Rim Echo on the real loop, ${VETERAN.le
           expect(unheld(r, s.struck, s.ring!.told), `${said}: S1 to the ring's telling`).toBe(AFTER);
           expect(unheld(r, s.ring!.told, s.ring!.liveAt), `${said}: the ring's tell`).toBe(TELL);
           // A ring that landed on him is spent on the tick it landed (the rider spends a mark that lands once): its end says nothing of the strike.
-          if ({ byDisk: s.byDisk, byRing: s.byRing }.byRing === 0) expect(unheld(r, s.ring!.liveAt, s.ring!.endAt), `${said}: the ring's strike`).toBe(LIVE);
+          if (landings(s).byRing === 0) expect(unheld(r, s.ring!.liveAt, s.ring!.endAt), `${said}: the ring's strike`).toBe(LIVE);
         }
       }
     });
@@ -424,7 +447,7 @@ describe(`the veteran Countess's Closing Rim Echo on the real loop, ${VETERAN.le
       const r = ridden(VETERAN, seed, 'away');
       for (const s of r.snares) {
         expect(s.atRing!).toBeGreaterThan(OUTER + HURT);
-        expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 0, byRing: 0 });
+        expect(landings(s)).toEqual({ byDisk: 0, byRing: 0 });
       }
       expect(r.stray).toBe(0);
     });
@@ -436,7 +459,7 @@ describe(`the veteran Countess's Closing Rim Echo on the real loop, ${VETERAN.le
         expect(s.atDisk!).toBeGreaterThan(s.r + HURT);
         expect(s.atRing!).toBeGreaterThan(INNER);
         expect(s.atRing!).toBeLessThan(OUTER);
-        expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 0, byRing: 1 });
+        expect(landings(s)).toEqual({ byDisk: 0, byRing: 1 });
       }
       expect(r.classes).toEqual(r.snares.map(() => TRIM.cls));
       expect(r.stray).toBe(0);
@@ -448,7 +471,7 @@ describe(`the veteran Countess's Closing Rim Echo on the real loop, ${VETERAN.le
         expect(s.ring, `the Snare of tick ${s.told}`).not.toBeNull();
         expect(s.atDisk!).toBeLessThan(s.r);
         expect(s.atRing!).toBeLessThan(INNER - HURT);
-        expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 1, byRing: 0 });
+        expect(landings(s)).toEqual({ byDisk: 1, byRing: 0 });
       }
       expect(r.stray).toBe(0);
     });
@@ -470,7 +493,7 @@ describe(`THE CONTROL: the plain Countess, ${PLAIN.level}, the knight on the rim
       expect(s.atDisk!).toBeGreaterThan(s.r + HURT);
       expect(s.atRing!).toBeGreaterThan(INNER);
       expect(s.atRing!).toBeLessThan(OUTER);
-      expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 0, byRing: 0 });
+      expect(landings(s)).toEqual({ byDisk: 0, byRing: 0 });
     }
     expect(r.stray).toBe(0);
   });
@@ -494,7 +517,7 @@ describe(`THE GATE'S TWO BRANCHES on the window ${WIDE_NAME}, ${VETERAN.level} (
     expect(s.atDisk!, said).toBeGreaterThan(s.r + HURT);
     expect(s.atRing!, said).toBeGreaterThan(INNER);
     expect(s.atRing!, said).toBeLessThan(OUTER);
-    expect({ byDisk: s.byDisk, byRing: s.byRing }, said).toEqual({ byDisk: 0, byRing: s.ring !== null ? 1 : 0 });
+    expect(landings(s), said).toEqual({ byDisk: 0, byRing: s.ring !== null ? 1 : 0 });
   };
 
   it('the window is wider than tall and is not the bed\'s', () => {
