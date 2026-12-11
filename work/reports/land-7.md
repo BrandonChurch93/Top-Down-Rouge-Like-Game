@@ -3,6 +3,122 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 34: THE SWEEP OF SMALL CHANGES OVER THE LAND'S OWN SRC, FOUR HEADS, TESTS ALONE; THE HUNTSMAN'S PIN; THE TURN OF O2720 (Dec 10 and 11, 2026; written 3:03 AM MT, Dec 11, the clock read)
+
+The orders. The lead's cm186 (2) of Dec 10, 3:28 PM MT, and cm189: a sweep of small changes over the src of Land 7
+against its fast tests, each change that lives caught by a test or named; tests alone over main, no file of src. His
+cm175: the heads stay apart, each over main by itself, no merges. His cm203, 2:09 AM MT Dec 11: the sweep goes on
+after the panes' stop, O2996 and the countess echo. This record stands on agent/land-7 over 499d9736; the sweep's
+heads stand on their own line, agent/core_math_builder-la7-sweep, over main caf5e0f3, and are not under this commit.
+
+### The sweep: what it is
+
+A scratch tool of mine, OUTSIDE the repo (/tmp/snd/mut/gen.mjs and run.mjs; no file of it is committed): it lists
+the small changes of one file of src (an operator turned, a number moved by one, a boolean turned, a line dropped),
+lays each alone in a copy of the tree, rides the named fast test files with --bail, and writes DIES or LIVES. Each
+change that LIVES is then caught by a new test of tests/lands/la7/, or named in that file's head with its reason:
+EQUAL (nothing a reader could tell), EQUAL IN PLAY (equal wherever the game can stand) or not caught. The words
+are told at the head of tests/lands/la7/small-changes.test.ts.
+
+### The four heads (each MEASURED on main caf5e0f3 at its time; the first three figures are read here from my own commit messages, the fourth was measured in the hours before this record)
+
+| head | file of src | changes | dead by the fast tests | living | caught by the new tests | named |
+|---|---|---|---|---|---|---|
+| d64e47643f9bde9e723e88a621a0da2490cd9b07 | runner-la7, warlord-la7, skylord-la7, bombardier-la7 together | 418 | 345 | 73 | 64 (small-changes.test.ts, 15 tests) | 9 EQUAL |
+| 1f27981e663950436695e0315b9520e91a0b092d | marksman-la7-lure.ts | 266 | 206 | 60 | 20 (small-changes.test.ts) | 12 EQUAL; 28 not caught: 7 on a wall's own line, 20 of the search's grid, 1 change of the rule at l.97 |
+| the same | breaker-la7.ts | 229 | 153 | 76 | 60 (small-changes-breaker.test.ts) | 5 EQUAL, 8 EQUAL IN PLAY, 3 at an edge to the last bit |
+| 331cbc10dab90548881779392dc94dae8a32442f | marksman-la7.ts | 226 | 193 | 33 | 26 (small-changes-marksman.test.ts, 9 tests) | 6 EQUAL, 1 of the search's grid |
+| 1a2d6393e359e51874c7b708e0ed8c7319236b08 | lords/queen.ts | 374 | 281 | 93 | 73 (small-changes-queen.test.ts, 29 tests) | 4 dead on tests/sim/boss/lords/strike-beat.test.ts; 5 EQUAL, 11 EQUAL IN PLAY |
+
+No head moves a file of src, a stored ride or src/data/MANIFEST.json (git diff --name-only --no-renames of each
+against its parent: files of tests/lands/la7/ alone, MEASURED for the fourth at its commit).
+
+### The Queen's head, 1a2d6393, MEASURED Dec 11
+
+- Her fast tests of the first run: tests/sim/boss/lords/queen-cards.test.ts, queen-fight.test.ts, queen-front.test.ts,
+  tests/lands/la7/queen-loop.test.ts, queen-helpers.test.ts. 374 changes, 281 DIES, 93 LIVES (queen.s1.tsv).
+- The 93 against the new file alone: 72 DIE on its first 28 tests (2:36 to 2:43 AM MT); a 29th test (the keys of
+  G7's wind-up, on a data set whose key comes sooner) kills one more, measured alone after. 4, all of l.557 (the beat
+  a sector of G8 strikes on), DIE on tests/sim/boss/lords/strike-beat.test.ts, a file my first run did not name:
+  A FAULT OF THE FIRST RUN'S LIST, not of a test. 16 are named in the file's head with their reasons.
+- The 16 against the 64 other fast files of tests/sim/boss/lords: all 16 LIVE (two runs, the last ended 2:59 AM).
+- The new file alone: 29 passed of 29. `tsc --noEmit`: exit 0, on the tree of main with the sweep's files (the
+  copy held the pin's text of huntsman-snap.test.ts, not main's: said). `node tools/skips.mjs --check`: exit 0, 153 rows.
+- Of the 11 EQUAL IN PLAY, three are a whole turn apart in a bearing (l.256, l.536, l.568): the same band, sector
+  and place to every reader of a shape; the number kept in the state differs by a whole turn, and a stored ride
+  would tell it. Said to the lead.
+- On the open floor G8's first pair of sectors fits at each of 352 places of the rider (8 bearings, 44 distances
+  from the rosette, a probe not in the sha): her search past the first pair is asked on only beside a kept mark,
+  and no card of hers keeps one. The four tests of the search's order (l.537 to l.540) lay such a mark by the
+  test's hand and say so.
+
+### FINDING, not cured (mailed to the lead 3:00 AM MT)
+
+MEASURED 2:26 AM MT: on the first tick of G8's open recovery each copy's `until` among the fight's figures still
+says the plain recovery's end (tick 1278 said 1310; the tick after said 1341). Her `tend` runs before the frame
+moves the step (frame.ts l.1851, STATED). No file of src/scenes reads a figure's `until` (rg, STATED). A cure in
+queen.ts would move the state on that tick and may move stored rides: the lead's to order. The test of the file
+asks the word from the tick after and says so in a comment.
+
+### The glamour, src/sim/enemies/glamour.ts: THE FIRST RUN ALONE, NO TEST WRITTEN YET
+
+MEASURED (glamour.s1.tsv, rows counted at this writing): 489 changes, 381 DIES, 108 LIVES. Two rows of that run
+are faulty and said: id 161 (l.418, `&&` to `||`) ran without end and was stopped by my hand after 728 s (my note
+of 7:46 PM MT, Dec 10); its row reads DIES with no failing test named: IT IS TO BE RUN AGAIN and is counted in the
+381 until then. Id 425 was written ENDLESS falsely when the run was taken up again at 10:48 PM MT (the time limit
+fired at the taking up); run again alone, it DIES on a named test (glamour.425.tsv). The 108 are the next piece.
+
+### The Huntsman's Snap, a pin: 6fbf0cfccc3e9a35dac29fb11b8616cd32983b8d (agent/core_math_builder-snap-pin)
+
+One file, tests/lands/la7/huntsman-snap.test.ts, one child of the join aab567c1 (the landing builder's order of
+9:21 PM MT, Dec 10; the lead's cm196). RED on the join, MEASURED 9:51 PM MT: 1 failed of 17, l.422, seed 20261202,
+BAND, "the Orbit hurts him once": expected 0 to be 1. THE BRINGER, by a probe not in the sha: on LA7.6 the Iron
+Bulwark the knight carries turns the Orbit's one hit (BALANCE-weapons.md l.572); the ride was moved by the weapons
+helper's 337e410b (O827), weighed and kept by the lead. The pin asks that the Orbit LANDS once on the BAND knight,
+hurt or turned, and a new test asks that on a seed of the bed the hit is a hurt (seed 20261203, tick 264). MEASURED
+9:58 PM MT on the join's src and tests: 18 passed of 18. MEASURED again by the rider and field builder on floor
+reader 2's copy of the sixth's list (ec944f9b with this one file, his mail of 2:36 AM MT, Dec 11): 18 of 18. The
+lead's cm204, 2:53 AM MT: the pin goes into the list of the sixth.
+
+### The turn of O2720: 3ba762a57639c2f53895ce1bde518ccb9155c7b5 (agent/core_math_builder-o2720-turn, one commit over main 57b00891), from my notes of 3:04 PM MT, Dec 10
+
+tests/lands/la7/elite-ride.ts, giant-pounce.test.ts, countess-echo.test.ts: a hit turned by the shield counts as a
+landing. MEASURED then on main 57b00891: tsc 0; tests/lands/la7, 16 files, 705 passed; skips exit 0; build 0. On
+the rider and field builder's f3fb1df8: tsc 0; 16 files, 705 passed (3 failed before). A change of mine that
+counts hurts and turns together: 7 failed on main. NOT RUN then: the whole npm test. The countess echo's later
+row, O3013, was taken by floor reader 5 with my yes of 12:45 AM MT, Dec 11 (his edac390d).
+
+### PICKS (each the easiest to undo)
+
+1. O2720, elite-ride.ts: `landed` counts a turn only where no hurt of the same part stands
+   (BALANCE-weapons.md l.572). To undo: hurts and turned added, after the cure 44d9a601 lands.
+2. The pin: the hit a shield turned is the Orbit's where the `block` beat is told on the tick the Orbit's mark
+   goes from the state (no line of the plan says how a test tells whose hit was turned). To undo: `turned` out,
+   and another seed.
+3. small-changes-queen.test.ts: the copy made first, the lesser id, stands on the side of the falling angle (G2,
+   G7; ENEMIES-lords.md l.575 and l.630 name no order among her copies). To undo: the order of the sides in the
+   test of l.208, l.209 and in `beside7`.
+4. The same file: a copy of a card not under way, a prop that is no copy and a kept mark about a hole are put in
+   her bag or on her floor by the test's hand and said so where done: no card of hers makes one.
+5. The sweep's own picks (which kinds of change, which files are "fast") stand at the head of small-changes.test.ts.
+
+### NOT RUN, at any head of the sweep by me
+
+The whole npm test; tests/lands whole; the build at 1a2d6393; the living changes against the rest of the repo
+(but the Queen's 16 against tests/sim/boss/lords).
+
+### MY SLIPS
+
+- The first run of the Queen named five fast files and not strike-beat.test.ts: four changes were counted living
+  that an existing test kills. Found before the hand-in; the head's text says it.
+- A stamp of mine to floor reader 4 said 10:47 PM MT (Dec 10) and was typed, not read: the clock stood near 10:45.
+- A merge-tree of main under e50e5aa2 fetched about 240 blobs (3.5 MB) at 2,290 MB free with no word before it:
+  said 11:05 PM MT, taken by the lead's cm200 (2); since then a fetch is said before it.
+
+### NOT DONE
+
+The glamour's 108 living changes and its id 161; the files of Land 7 not swept yet, if the lead wants more.
+
 ## LAND-7 33: THE HORSE-THIEF'S HOUNDS' COPIES CANNOT BE PINNED, HELD ON THE REAL LOOP; ITS TODO LIFTED (Dec 10, 2026; written 11:32 AM MT, the clock read; one line mended 11:33 AM, by the clock read before and after that commit)
 
 A piece of the land's own order (tests of tests/lands/la7), picked by me while no order waits (addendum 052, rule 24).

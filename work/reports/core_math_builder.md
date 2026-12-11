@@ -1,5 +1,100 @@
 # Report of core_math_builder (newest on top)
 
+## THE SEAT PAIRED WITH THE SCREENS (Dec 10, 12:07 PM MT, to Dec 11, 2:10 AM MT): O2755, O2761, O2768, O2754, the choice kept open, the pane's stop, O2996; the picks, the loans, what was read for O2980 (written 3:04 AM MT, Dec 11, the clock read)
+
+What this record is. Since SOUND 51 the seat had no row of the sound that waited on nothing; the keeper paired it
+with the second screens' helper (his mail of 12:07 PM MT, Dec 10, the lead's pm186). Each piece below was handed
+in by its full sha by mail at its time, with its measures; this is the record owed for them, written after. Where
+a figure is read from my notes of the time or from my own commit message and was not measured again now, it says so.
+The land's own pieces of the same hours (the sweep, the Huntsman's pin, O2720) stand in work/reports/land-7.md,
+LAND-7 34. No file of src/sound or tests/sound moved in these hours, but one line (below, LOANS).
+
+### The pieces (heads; from my notes and commit messages unless marked)
+
+- O2755, the pane beside a hand's rows: 867483c27d63cc6e0a0c1bf3137b269038071987 (agent/core_math_builder-o2755;
+  main 57b00891, a red 85ad9e819, the cure). `handPane` in the helper's src/ui/binders/hand-detail.ts and
+  tests/ui/binders/hand-pane.test.ts, lent by him. The call lines were the app builder's. Mailed 12:26 PM MT.
+- O2761: agent/core_math_builder-o2761 (9a744d5e5; main, a red, the cure): tests/engine-math.test.ts takes a named
+  limit of its own, FILE_LIMIT_MS 60,000, by vi.setConfig.
+- O2768: 09d37fd7b271067525b298424a0950b53694e699 (agent/core_math_builder-o2768), handed 1:31 PM MT, listed by the
+  lead's cm182. Lent: the helper's hand-detail.ts, hand-parts.ts and four binder tests; three tests of the app
+  builder's.
+- O2754 (d), a hand's names that do not hold: 02a2daed2dfb66c67f228160c55632541ffe76ba (agent/core_math_builder-o2754;
+  red 9f07687c), handed 1:58 PM MT; the call head 4ab7aedf2 over the app builder's tip 906f313c, laid by him in
+  a2519d5c (his mail of 2:57 PM MT).
+- The line agent/core_math_builder-o2923, first-parent, read from git at this writing: reds and cures of the upright
+  phone's hand laid with the choice told open (O2925: fae80b79c, f7219ab8b, 51e8c0c2d, ab8cb9c23, c722a7352, with
+  the merge d32b013ba of my e50e5aa2 under the binder's half); the capture prompt of Remap keys (ffa6203bb red,
+  floor reader 7's, carried; e9683e013 cure).
+- THE CHOICE KEPT OPEN (cm198 (2)(b), cm199, cm200; the cards builder's yes of 11:06 PM MT): 65a659365 (RED, tests
+  alone: 2 failed, 15 passed of 17) and b1cee67d157a62d0a1160bd5bd4c5279ff28164d (CURE, src/app/core.ts alone, lines
+  lent by the scaffold builder). The place opened is counted for the cards alone and outlives the form; `handOpen`
+  says it each step where the form is one open; one door, `opens`, for the two writers. MEASURED then: hand-open.test.ts
+  17 of 17; tsc 0; five small changes of the cure's own lines each fail the file (1, 1, 10, 1, 10 tests).
+- THE PANE'S STOP (cm202, the keeper's O3011): d97e1cd59 (red) and aa747917f17a08cbd9b9d61cd035e9c897dd06ae (cure).
+  The lead: "a stop of the focus on which a Confirm does nothing may not stand". Taken: no stop of its own; the
+  clear thing over the pane is pressed by the id of the row that wears the pane's rim.
+- O2996 (cm201 (2)): 3380783fe (red) and e193412b68a43abccaf0b8445324cf2767ab31fd (cure), over aa747917: after a
+  finger opened a choice of the Level up hand, the first confirm of keys or controller takes nothing and shows the
+  ring; the next takes. src/app/core.ts inside the lent lines and one `let` (the scaffold builder's yes and seven
+  bounds of 1:13 AM MT, Dec 11). MEASURED then: the file alone 29 of 29; six teeth, each red on the file.
+- MEASURED on e193412b's tree before the hand-in of 2:09 and 2:10 AM MT, Dec 11 (my notes): tests/app whole, 234
+  files, 3,366 passed, 30 expected fail, 2 todo (1:26 to 1:40 AM); tests/ui whole, 402 files passed, 1 skipped
+  (1:40 to 2:08 AM); the build exit 0 (2:09 AM); tsc 0; node tools/skips.mjs --check exit 0. NOT RUN: npm test whole.
+- The lead's cm204, 2:53 AM MT: both pieces taken; the dry sixth rides the head. Where the head meets floor reader
+  4's 8ca373a0 in `handFocus`, the second of the two to land merges the other by hand.
+
+### PICKS (each the easiest to undo; marked in the code where it says so)
+
+1. O2755, P1: the pane is hidden where no row wears a rim. P2: the pane's pad is the name's top.
+2. O2761: the owed json is kept as it stood.
+3. O2754: a hand's names begin to step where a name does not hold; the pane's name steps too; a hand with no
+   widths told is read as one that holds.
+4. The pane, P5, CHANGED by cm202: it was a stop of the focus after the last row shown; it is now pressed as the
+   row it says (aa747917). To undo: the id in `handPane`, its one line.
+5. The choice kept open: a change of the Text size under a hand keeps the choice opened too (LR515.md l.21 names
+   the window alone; the lead's cm198: "where it gives no line the same holds, as a working pick"). Marked in
+   core.ts, `handOpens`. The earlier unmarked reading, "a turn lays the hand anew", is gone: ruled otherwise.
+6. O2996 (a): the fact of the focus is not said at the one telling that shows the ring, so a mouse that comes over
+   another choice, or a key's move to one, after a finger's opening paints one picture with the choice open and
+   no strip of the focus. (b): a number key after a finger is held to the same rule. Both marked in core.ts;
+   both named to the app builder by the lead as working picks (cm204).
+7. AN UNMARKED READING, said here and in my mail of the time, ruled by nobody: a focus moved in a window of whole
+   cards does not move the kept place of the choice opened. NOT HELD by a test: the keys' focus after a turn of
+   the window (the page's own; floor reader 4's row O2949).
+
+### A merge made and withdrawn
+
+cm198 (1) asked main under e50e5aa2. I made it before cm199 came, as cc34ea0b3a513a69ecf3cf4552dbe804b32cc16a (a
+merge-tree, no checkout; five files taken from main's side), did not push it and moved the branch back. cm199
+withdrew the order; cm200: it stays unused. It is a loose commit of my clone and of no line.
+
+### LOANS given by me, by name, each for the one thing said
+
+- tests/lands/la7/giant-pounce.test.ts and tests/sound/block-heard-once.test.ts (the latter to floor reader 3).
+- tests/sound/owed-calls.json, ONE line, to the app builder: his agent/screens-t64-slot 54008e81 was red on
+  tests/sound/callers.test.ts (game.ts l.1395 sends app 'focusMove', which the list named as sent by nothing;
+  MEASURED 12:03 PM MT, Dec 10, on an untracked copy: 5 tests, 1 failed; the probe removed).
+- A ROW OF MINE that waits on his landing (numbered by the keeper in rev 256): callers.test.ts reads the text
+  `.app('...')` alone; after his landing the list would name about 77 app lines as sent by nothing though
+  sound-signals.ts sends them. The cure: a ride of the core in place of the read, red first. NOT DONE.
+
+### What was read for O2980 (a new save's gold at the first boss of Level 1), MEASURED by a watch-only driver outside the tree
+
+12 rides of the riders' own ride of LA1.1, the rider `none`, starting numbers 0 to 11 (a driver of my scratch, it
+reads the state and writes none; nothing of it is committed): 10 clears, 2 defeats before the first boss time (at
+147.5 s and 223 s of the wave clock, banked 18 and 63). Of the 10 that reach the first boss time: gold collected by
+then 13 to 201, the middle 23; what a defeat on that tick would bank, RECKONED by the driver from the collected
+gold, the quarters and the floor: 69 to 210, the middle 77. A minute of the wave clock on (360 s): collected 119 to
+658, the middle 213; a defeat would bank 149 to 553, the middle 219.5. The first chest comes at 300 s or later in
+8 of the 10. The lead's cm203: "No change to the bank, the floor or a price before Brandon answers." Nothing
+changed. Floor reader 1's record of row O2964 (100 rides) is the fuller one; STATED there: the cheapest rank is 160.
+
+### NOT RUN / UNKNOWN
+
+- NOT RUN at any of these heads by me: npm test whole (the order: no owner runs it before handing in).
+- UNKNOWN: how the two picks of O2996 read to a player; the app builder may answer them.
+
 ## SOUND 51, the second of its two heads (O2680): a burrower's loop ends when the LAST body of its kind under the ground is up, or gone while under; ONE JOIN with the data agent's 942bd540 and the weapons helper's 1344fdf2 under it, A MOVER OF THE DATA SET by the data agent's commits (Dec 10, 2026; written 10:57 AM MT, clock read)
 
 The order. The lead's cm170, 7:54 AM MT, Dec 10: "the two cures are yours as SOUND 51, failing test first each, in
