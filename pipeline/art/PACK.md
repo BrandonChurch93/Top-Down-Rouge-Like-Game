@@ -322,9 +322,9 @@ anything else of the level needs stands the whole level.
   the level holds of its land's pack in it, the groups away, the bytes kept packed); `LEVELS.tsv` still says the
   level whole. A staged level weighs its heaviest stage.
 - **The dev build and the probe** (no part of the page's build): `tests/world/sheets/dev/staged.vite.config.mjs`
-  puts the page's two lines in as Vite reads the files; `tests/world/sheets/dev/staged-probe.mjs` measures the
+  builds the page with the probe's own door beside it; `tests/world/sheets/dev/staged-probe.mjs` measures the
   turn under each screen (`case=hand`, `chest`, `prompt`; `strip=DIR` keeps the browser's pictures across the
-  long one), the way back (`case=retry`) and the last resort (`case=resort`) on that built page.
+  long one), the way back (`case=retry`, `again=N` before a turn) and the last resort (`case=resort`) there.
 
 ## The device's largest picture
 
