@@ -403,7 +403,7 @@ export function buildPart(part, target, root = ROOT) {
   const sources = {};
   const warnings = [];
   const srcPxPerL = part.px / part.sizeL;
-  const want = cutOf(part, target);
+  const want = cutOf(part, aTarget(target));
   const k = want / srcPxPerL;
   sources[posix(relative(root, part.manifest))] = sha256(readFileSync(part.manifest));
   const originals = {};
@@ -724,6 +724,18 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     }
   }
   return { faults, notes, parts: parts.length, packs: want.size, sheets, frames, bytes, read };
+}
+
+/**
+ * The target buildPart is handed: the pixels for 1 L, a number above 0, or a throw that says what came instead.
+ * `sharpest()` answers an object that holds that number by the name `pxPerL`; handed whole it made the cut no
+ * number and every frame's picture no number wide and of no byte, with no word (read on the counted pass of
+ * Dec 10, 2026; nine files of the effects' tests did so). tests/world/sheets/pack-refuses-target.test.ts.
+ */
+function aTarget(target) {
+  if (Number.isFinite(target) && target > 0) return target;
+  const told = typeof target === 'number' ? `the number ${target}` : target === undefined ? 'nothing' : target === null ? 'null' : Array.isArray(target) ? 'a list' : typeof target === 'string' ? `the text "${target}"` : typeof target === 'object' ? 'an object' : `a ${typeof target}`;
+  throw new Error(`buildPart takes the pixels for 1 L, a number above 0 (the \`pxPerL\` of what sharpest() answers), and was handed ${told}`);
 }
 
 /** pipeline/art/held.json as it is written: refused by the file's name where it is no JSON or holds no { } of its own. */
