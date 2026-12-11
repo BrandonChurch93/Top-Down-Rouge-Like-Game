@@ -33,6 +33,15 @@
 //      each body in view has a second coded shadow after its thrown one, its middle the body's foot, lying
 //      across the screen with no turn, its sides the look's shares of the body's radius, in the plan's
 //      contact-shadow colour; a look that names none lays one a body, as before.
+//  17. the bodies near a weapon are lit by a second, ADDED laying (the lead's fb40 (a) of Dec 10, 2026, 5:52 PM
+//      MT: kit/03-METHOD.md l.152 asks that the weapons light "the ground and the bodies near them", and under a
+//      white ambient a tint can only darken). `more(x, y, kind)` (R2's one line more, agreed with the scene's
+//      builder at 5:55 PM MT: asked once an item right after `at`, each part laid once more over itself, ADDED,
+//      its colour times this value): the colour to add, 0xRRGGBB, 0 where nothing is added. It is THE GLOW THE
+//      GROUND IS GIVEN AT THAT PLACE (one light on the floor and on the figure standing on it), so it lies
+//      under the same cap as the glow (rule 12); it is 0 far from every light, 0 for the kinds that give light
+//      themselves and for the kinds drawn after the light, 0 in the named fallback and set off; and the
+//      player's words govern it as they govern the glow.
 // THE PLAYER'S WORDS (game-plan/GAME-PLAN-settings.md; handed to the light by `setWords`, each for itself, as the
 // scene hands them to its painters; null or absent is the setting's own start):
 //  13. `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming ...
@@ -336,6 +345,81 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
       expect(top, 'the strongest glow of the table, of 255').toBeLessThanOrEqual(most);
       expect(top).toBeGreaterThan(0);
     }
+  }, RIDE_MS);
+
+  it('more: what is added to a body is the glow the ground is given at its foot, under the glow\'s cap; nothing far from a light, for a kind that gives light or is drawn after it, in the fallback, set off', () => {
+    const sim = bed();
+    const view = viewOfState(sim.state, 1920, 1080);
+    const most = Math.round(settingNumber('weapon_ground_alpha_max') * 255);
+    const glare = (level: string): ReturnType<typeof landLook> => {
+      const look = landLook(level);
+      return look === null ? null : { ...look, ambient: [1, 1, 1], grade: [1, 1, 1], glow: 1, most: 100, weapon: { ...look.weapon, gain: look.weapon.gain * 100 }, gem: { ...look.gem, gain: look.gem.gain * 100 } };
+    };
+    /** The cell of the table that glows most, and its place on the ground. */
+    const brightest = (table: ReturnType<typeof createLightTable>): { x: number; y: number; cell: number; sum: number } => {
+      const glow = table.glow(), f = table.facts();
+      let best = -1, sum = 0;
+      for (let i = 0; i < f.cols * f.rows; i++) {
+        const v = glow[i * 4]! + glow[i * 4 + 1]! + glow[i * 4 + 2]!;
+        if (v > sum) { sum = v; best = i; }
+      }
+      const c = best % f.cols, r = (best - c) / f.cols;
+      return { x: f.x0 + c * f.cellL, y: f.y0 + r * f.cellL, cell: best, sum };
+    };
+    const far = farPlace(sim.state);
+    for (const lookOf of [landLook, glare]) {
+      const table = createLightTable(lookOf);
+      expect(table.more(0, 0, 'enemy'), 'before any picture').toBe(0);
+      expect(table.begin(sim.state, view)).toBe(true);
+      const at = brightest(table), glow = table.glow();
+      expect(at.sum, 'the bed bites: a live weapon glows').toBeGreaterThan(0);
+      for (const kind of ['enemy', 'rider', 'gem', 'coin', 'pickup', 'chest', 'solid', 'prop', 'arenaWall']) {
+        // on a cell's own place the answer is that cell's glow, channel by channel
+        expect(rgb(table.more(at.x, at.y, kind)), kind).toEqual([glow[at.cell * 4], glow[at.cell * 4 + 1], glow[at.cell * 4 + 2]]);
+      }
+      for (const kind of [...GIVES_LIGHT, ...AFTER_LIGHT]) expect(table.more(at.x, at.y, kind), kind).toBe(0);
+      expect(table.more(far.x, far.y, 'enemy'), 'far from every light').toBe(0);
+      // under the cap at every place asked: the cells' own and half way between them, each way
+      const f = table.facts();
+      let top = 0;
+      for (let r = 0; r < f.rows * 2; r++) for (let c = 0; c < f.cols * 2; c++) top = Math.max(top, ...rgb(table.more(f.x0 + (c * f.cellL) / 2, f.y0 + (r * f.cellL) / 2, 'enemy')));
+      expect(top).toBeGreaterThan(0);
+      expect(top, 'the most added to a body, of 255').toBeLessThanOrEqual(most);
+      // between two cells the answer lies between theirs (the drawing's own filter, as the ground's glow is stretched)
+      const right = at.cell + 1;
+      const mid = rgb(table.more(at.x + f.cellL / 2, at.y, 'enemy'));
+      for (let k = 0; k < 3; k++) {
+        const a = glow[at.cell * 4 + k]!, b = glow[right * 4 + k]!;
+        expect(mid[k]).toBeGreaterThanOrEqual(Math.min(a, b));
+        expect(mid[k]).toBeLessThanOrEqual(Math.max(a, b));
+      }
+      // twice the same
+      expect(table.begin(sim.state, view)).toBe(true);
+      expect(brightest(table)).toEqual(at);
+      // the named fallback, by hand and by the player's tier; the weapon's light off by his Flashing; set off
+      table.setMap(false);
+      table.begin(sim.state, view);
+      expect(table.more(at.x, at.y, 'enemy'), 'no light map').toBe(0);
+      table.setMap(true);
+      table.setWords({ quality: 'low' });
+      table.begin(sim.state, view);
+      expect(table.more(at.x, at.y, 'enemy'), 'graphics quality low').toBe(0);
+      table.setWords({ quality: null, brightnessPct: 0 });
+      table.begin(sim.state, view);
+      expect(rgb(table.more(at.x, at.y, 'enemy')), 'the answer follows the glow under the player\'s words').toEqual([table.glow()[at.cell * 4], table.glow()[at.cell * 4 + 1], table.glow()[at.cell * 4 + 2]]);
+      // (held on the land's own look alone: the glare's gems reach the cap without the weapon)
+      if (lookOf === landLook) expect(luma(table.more(at.x, at.y, 'enemy')), 'Effect brightness at nothing: less is added').toBeLessThan(at.sum);
+      table.setWords({ brightnessPct: null });
+      table.setShown(false);
+      expect(table.more(at.x, at.y, 'enemy'), 'set off').toBe(0);
+    }
+    // the light as it is laid answers the same
+    const light = createLevelLight(landLook), table = createLightTable(landLook);
+    light.begin(sim.state, 0, view, false);
+    table.begin(sim.state, view);
+    const at = brightest(table);
+    expect(light.more(at.x, at.y, 'enemy')).toBe(table.more(at.x, at.y, 'enemy'));
+    expect(light.more(at.x, at.y, 'enemy')).toBeGreaterThan(0);
   }, RIDE_MS);
 
   describe('the player\'s words', () => {
