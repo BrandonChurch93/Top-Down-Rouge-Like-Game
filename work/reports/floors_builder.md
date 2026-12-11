@@ -2,6 +2,23 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 7:35 PM MT: THE GLOW UNDER A BOSS'S DANGER MARK, LOOKED AT AGAIN AS FB42 ASKS: two leaves; my pick stays, left as it is; a cure named and not built
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- A WORKING LOOK UNDER THE GUARD, not approved. Head of the stills: `d0c0b5c7deca3e7840cfda1bd21aa0cff09d358e` (the look with the two picks, rule 23's cure).
+- THE STATES: the stored ride `replays/la1-5-all-seed-0.json` (level LA1.5, the first land's boss) played as stored; the boss's marks found by `--scan on` to step 41988: Breaker Charge 41010 to 41147 and Twin Charge 41766 to 41876 (capsules: NOT READ, the probe lays a sector or a circle alone), Overhead Smash 41238 to 41318 (a circle), Quake Stomp 41538 to 41669 (a sector). Stills at step 41290 (the Smash told; 15 lights, 4 shadows) and 41620 (the Stomp live; 14 lights), the wide window, `--cost 0`.
+- THE LEAVES (looked at whole by me), by `python3 tests/world/light/dev/mark-probe.py <stills> --as <words> --slug <word> --see <text>` (the probe learnt `--as`, and for such a leaf the fill against the ground beside it):
+  - `tests/world/light/proof/Dusk Knight - Working - a boss's danger mark, the Overhead Smash told, under the light, as it is, lit and in the fallback, and what moves - 2424x1471.jpg`, record `mark-probe-boss-overhead-smash.json`
+  - `tests/world/light/proof/Dusk Knight - Working - a boss's danger mark, the Quake Stomp live, under the light, as it is, lit and in the fallback, and what moves - 2424x1471.jpg`, record `mark-probe-boss-quake-stomp.json`
+- MEASURED on the stills (one ride, one window, software drawing; the game as it is / the light / the fallback):
+  - the Smash told: of the footprint's 51,470 px 45,866 brighter (the most by 26 of 255), none darker; the dark rim against the band 5.37 / 6.66 / 5.32 to 1; the pale line 1.8 / 1.45 / 1.82; the fill against the ground beside it, dE of 1976, 34.5 / 36.9 / 34.2; the fill's chroma 52.8 / 54.0 / 52.8.
+  - the Stomp live: all 12,483 px of the footprint brighter (the most by 33 of 255); the rim 4.45 / 5.28 / 4.43; the pale line 2.17 / 1.83 / 2.18; the fill against the ground 30.7 / 32.1 / 29.2; chroma 53.6 / 54.9 / 53.6.
+- WHAT IT SAYS: the mark's own lines, the bars and the figures are the same px with the light (drawn after it, kit/03-METHOD.md l.152; the sample mapper's R33: nothing of a hazard is dimmed). The light lies UNDER the wash: the rim stands more, the fill no less, THE THIN PALE LINE LESS (by about a fifth). With fourteen and fifteen lights of a late build the glow lies over about 13 by 12 L about the knight and the ground there is paler and a little flatter: a matter of the look, for the lead's eye.
+- MY PICK STAYS: left as it is. A CURE NAMED, NOT BUILT: the glow is not laid inside a mark's footprint, so the fill and the line there are the game's own px (a table's cell is half an L wide: its edge would be soft by a cell).
+- NOT MEASURED: the two capsule marks; the other three windows; the marks' own paint checks with the light on (the marks' painter's); a device's own drawing.
+- src/data/MANIFEST.json does not move; no stored ride moves. Disk 1788 MB free at 7:35 PM MT.
+
 ## Dec 10, 2026, 7:30 PM MT: FB42 READ (the crowd's cure YES, the four other picks stand as working picks); THE 17 PX FOUND AND CURED (rule 23); THE PAVING NAMED TO THE SHEETS' BUILDER
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
