@@ -1,5 +1,23 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 12:18 AM MT: THE TWO TEST WORDS OF THE BOMBARDIER'S ROLL, capsule to box (the lead's sb42 of 11:56 PM; the boss roles builder's cause 9e1e362129f705ad567caf26855bd08c327493fe of the fifth round; floor reader 2's red of 11:21 PM). ONE commit of tests alone, on a branch of its own beside this line.
+
+MANIFEST not moved. Stored rides not moved; none recorded. No file of src moved. Every count is MEASURED on this machine unless it says STATED.
+
+**The head:** 0a24df6cb062d7c2b5d0a79f1e404ac31e56118f on agent/signs-b-box-words, ONE commit whose parent is c123acdfb898d9bb851a76fdad40fb9ac0b7d00e. Two lines: tests/sim/boss/bombardier-la6-stand-edges.test.ts l.123 `m.kind === 'capsule'` to `'box'`; tests/sim/boss/bombardier-la8-chain-edges.test.ts l.54 `h.shape.kind === 'capsule'` to `'box'`. Nothing else. It is NOT on agent/signs-b-b319 and never goes under it before the fifth is main: over main alone the word is wrong, and the banner's line handed to the app builder stays green. No trial head is merged into any line of mine.
+
+**What rode, each alone, niced 15:**
+| where | word | la6 file (3 tests) | la8 file (13 tests) |
+|---|---|---|---|
+| the fifth 82a27c9bf61b195c8541768756e095b4bdfadf82 with c123acdf laid in (scratch, not pushed) | capsule | 1 failed (l.124) | 12 failed |
+| the same scratch | box | 3 passed | 13 passed: 16 of 16 |
+| my own line (main under) | box | 1 failed | 12 failed: 13 failed, 3 passed of 16 |
+| my own line | capsule | green (STATED by floor reader 2 on c123acdf; in my selections of the day) | green |
+
+**The scratch is not a merge made by git, and why.** Free disk was 1,742 MB, under the 4 GB of the disk rule, and the fifth stands 819 commits over the join b147e9bb83f5ded9575d0d9800f584d47980f3b7; a fetch and a merge could have taken the machine under the 1,600 MB where no test rides. So the merged tree was laid with no pack: the trees of the fifth read by the API, each path of config, kit, parts, pipeline, tools, src and tests set beside my line and the join. 694 paths the fifth alone moved: taken from the fifth, each drawn by its blob's name and checked by its own hash. 26 paths my line alone moved: mine. ONE path both moved, tests/tools/skips.list.ts: mine kept (the two files do not read it). Proof of the laying: 10,519 files of the seven folders hashed, every one as the merge would hold it. NOT LAID: assets-src, bots, judged (but the one stored still the fifth's settings name, drawn), public, references, replays, work, ASSETS.md; the settings' check wants eleven paths my thin clone does not hold on disk (it asks git, and the scratch has none), so empty stand-ins were set for them in the scratch. The two files read none of those (their imports: src/data, src/sim/contract, src/sim/boss, their helpers).
+
+**What it does not prove:** the whole of tests/sim/boss over the fifth, or any other file: two files rode. The dry sixth's own ride is floor reader 2's.
+
 ## Dec 10, 2026, 11:51 PM MT: THE SAVE'S BANNER LAID (rule BN; the lead's sb40 and sb41; the app builder's lend of 10:59 PM; row O2898, faults 1b and 2b). On the Pause, its prompts and the Victory in the four windows; on the views that give it room; NOT on the World map and the Store but on the upright phone: named, not forced
 
 MANIFEST not moved. Stored rides not moved; none recorded. src/app/core.ts not moved. No button of the Pause touched (O2870); no word of O2851; nothing built on the third finding. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN. Free disk at the end: 1,745 MB.
