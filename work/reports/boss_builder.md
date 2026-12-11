@@ -2,8 +2,8 @@
 
 ## J 135: O2935'S CHILD: THE WARLORD'S OWN MARKS WHERE NO CALL HAS LAID THEM. NO MOVER OVER J 134 (THE HEAD STAYS A MOVER BY J 134)
 
-WRITTEN 10:23 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sixth, three
-commits over J 134's eb66d850 (red 1 of tests alone, the cure, this record). Never rebased, never forced. By
+WRITTEN 10:22 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sixth, three
+commits over J 134's eb66d850 (the red of tests alone, the cure, this record). Never rebased, never forced. By
 the boss roles' builder's word of 10:09 PM on J 134's 85222ae1 (YES; he laid its diff over his aacaf236 and
 rode 46 files, 788 passed, STATED by him), with three things of his file left to me under the same lending.
 
