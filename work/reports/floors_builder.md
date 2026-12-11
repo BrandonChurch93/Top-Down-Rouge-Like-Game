@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 7:14 AM MT: THE LIGHT AS BUILT AGAINST THE SCENE'S CONTRACT ON HIS HEAD, a scratch compile ahead of the landing (an open row of my record: the contract test of `createLevelLight()` waits on fe4767f0 under main)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY NOW: the test itself cannot stand in my tree before the scene builder's head lies under it (the type `LevelLight` is his, src/contracts/level-scene.ts at fe4767f0d0f28b805d214f7a6e33cda5199c0a9d; my tree's file of that name holds none). A misfit found at the landing costs a round; found now it costs him one line.
+- BY MY OWN PROBE (7:13 AM MT; STATED until the test holds it): his one file read by the API into a scratch folder under out/work/tests/ (removed after; nothing of his folder touched, nothing committed), its one import of the rules' contract pointed at my tree's, and a scratch file compiled by `npx tsc --noEmit -p` with the repo's own settings: `const l: LevelLight = createLevelLight()`; his `LevelLightView` handed where my `LightView` is read, and mine where his is asked; no key of `LevelLight` lacking in `WorldLight`. Exit 0. THE CONTROL: an object without `setShown` handed as a `LevelLight` fails (TS2741), so the compile reads the type.
+- WHAT IT DOES NOT SAY: nothing of the scene's own use of the light (the order of the calls, `more` in the views); that is his head's tests and, after the landing, the test of mine. His head is 3 over a main 1,962 behind today's (GitHub's compare, 6:59 AM MT), so the contract may move before it lands.
+- No file of src; src/data/MANIFEST.json does not move. Free disk 2639 MB.
+
 ## Dec 11, 2026, 7:12 AM MT: two small things after the blocks below
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
