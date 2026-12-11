@@ -28,6 +28,8 @@ interface Rec {
   strikeIs?: string; heldBy?: string;
   /** Every so many steps of the ride the run took a picture, where that is more than one (the run's `--every`); the state shown again large and a cell every so many steps. */
   pictureEvery?: number; close?: [string, number] | null;
+  /** The pictured steps at which the rules show the body frozen OUTSIDE the play (its walk in or out), where there are any (a sheet of Dec 11, 2026 or later); the steps of `close=frozen`. */
+  frozenOutsidePlay?: number[]; closeSteps?: number[];
 }
 const kept = readdirSync('assets-src').filter((p) => existsSync(`assets-src/${p}/proof`)).flatMap((p) => readdirSync(`assets-src/${p}/proof`).filter((f) => RECORD.test(f)).map((f) => ({ part: p, rec: JSON.parse(readFileSync(`assets-src/${p}/proof/${f}`, 'utf8')) as Rec })));
 /** The play's spans as the tool says them: `tell 1 to 5 (5), strike 6 to 9 (4), recover 10 to 12 (3)`. */
@@ -161,6 +163,30 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
       for (const row of rec.rows) expect(row.every % took, `${part} ${row.state}`).toBe(0);
       if (rec.close) expect(rec.close[1] % took, part).toBe(0);
     }
+  });
+
+  it('a body frozen in its walk says so too: the steps lie outside the play, each is a pictured cell that says `frozen`, who lays the ice is said, and `close=frozen` shows every one of them between a picture before and a picture after; a giant of another land has such a sheet', () => {
+    const walked = kept.filter((k) => (k.rec.frozenOutsidePlay ?? []).length > 0);
+    expect(walked.map((k) => k.part)).toContain('body-la4-giant-sand-skitterer');
+    for (const { part, rec } of walked) {
+      const out = rec.frozenOutsidePlay!, spans = spansOf(rec.play.spans), from = spans[0]!.from, to = spans[spans.length - 1]!.to;
+      expect((rec.heldBy ?? '').length, part).toBeGreaterThan(0);
+      for (let i = 0; i < out.length; i++) {
+        expect(out[i]! < from || out[i]! > to, `${part} ${out[i]}`).toBe(true);
+        if (i > 0) expect(out[i]! - out[i - 1]!, `${part} ${out[i]}`).toBe(rec.pictureEvery ?? 1);
+      }
+      // every cell of a row outside the play that says `frozen` is one of them, and at least one is laid
+      const said = rec.rows.filter((r) => !WHOLE.includes(r.state)).flatMap((r) => r.cells).filter((c) => (c.shown ?? []).includes('frozen')).map((c) => c.step);
+      expect(said.length, part).toBeGreaterThan(0);
+      for (const step of said) expect(out, `${part} ${step}`).toContain(step);
+      if (rec.close?.[0] !== 'frozen') continue;
+      const steps = rec.closeSteps!, iced = new Set([...out, ...(rec.play.shownFrozen ?? [])]);
+      expect(iced.has(steps[0]!), `${part} the picture before`).toBe(false);
+      expect(iced.has(steps[steps.length - 1]!), `${part} the picture after`).toBe(false);
+      for (const step of steps.slice(1, -1)) expect(iced.has(step), `${part} ${step}`).toBe(true);
+      if (rec.close[1] === (rec.pictureEvery ?? 1)) for (const step of out) expect(steps, `${part} ${step}`).toContain(step);
+    }
+    expect(walked.some((k) => k.rec.close?.[0] === 'frozen')).toBe(true);
   });
 
   it('a named elite has such sheets too: the record says what the strike of his card is and who lays his ice, and the rows before and after the play hold no step of it', () => {

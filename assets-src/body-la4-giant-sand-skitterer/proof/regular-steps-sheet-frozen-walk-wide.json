@@ -1,0 +1,635 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Sand Skitterer HELD BY ICE IN HIS WALK, wide window, his Giant Hook at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 1810x2852.jpg",
+ "bytes": 1420230,
+ "sha256": "586ebe2c4e4e5e5eb8e5621a125dacdb4360facb1e3b9a9d5c94cd16e13b138f",
+ "main": "main caf5e0f3",
+ "tree": "fd84ec1ed9e547e9f388cf609223ea24ec17812f",
+ "notTheBuild": true,
+ "ride": "the second level of the fourth land, rider all, seed 20261202, the wide window: an own ride, not committed",
+ "replay": {
+  "file": "out/work/giants/rides/la4-2-all-seed-20261202-wide.json",
+  "sha256": "458ceedc1d10103cdb34463af13bd26075a983afbc94fd22938dc8d4071908ab",
+  "steps": 40944,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la4_giant_sand_skitterer",
+ "play": {
+  "nth": 0,
+  "of": 8,
+  "enemy": 3240,
+  "form": "giant",
+  "tougher": false,
+  "card": "Giant Hook, inherited giant Swarmer move",
+  "spans": "tell 39656 to 39721 (66), strike 39722 to 39727 (6), recover 39728 to 39757 (30)",
+  "shownFrozen": []
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/rides/la4-2-all-seed-20261202-wide.json --window wide --look enemy_la4_giant_sand_skitterer --nth 0 --every 2 --lead 152 --tail 0 --follow 320x300:160:225 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/ogre-trial",
+ "every": {
+  "walk": 4,
+  "tell": 6,
+  "strike": 2,
+  "recover": 6
+ },
+ "close": [
+  "frozen",
+  2
+ ],
+ "cutPx": [
+  85,
+  85,
+  125,
+  30
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 152,
+   "every": 4,
+   "cells": [
+    {
+     "step": 39504,
+     "sha256": "0b1d27b0da466594a1451ee56d03e3554d22657dcfbc770463521619492e3bfb",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39508,
+     "sha256": "63b0f774cf52087e28d9a68756e55039d9ed1a426bf43cbe45f2d58cad2b3ebd",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39512,
+     "sha256": "f62b827fc055b0d18b4a481bc13d9cb08815274f931a72045e77f4ed754fd659",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39516,
+     "sha256": "c0fcfcfae22b9701f7cfd098a026e00e1d78447b4ea5ae52283b4b23c6350ec7",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39520,
+     "sha256": "8e35a0b44ba9390ac08a6c8d0e2abd3b90d8df0414385b04f919d0c4550e8102",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39524,
+     "sha256": "c75073d1f974e5324362e1aaa1416a077a0c0d24faf2f6ce1ca9eb731950b0db",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39528,
+     "sha256": "2a6bee73c9fb75c06d341f92f956de9944cb94bba82fe750c2c6403f933ee236",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39532,
+     "sha256": "163dd1f319647e553e7835eda9e849270980ac631d86e1d675ad57a710c9b7b0",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39536,
+     "sha256": "43ef3fadc6e5a7abe9c4be0361304d58f576422c599363d7c624c6ffa687205c",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39540,
+     "sha256": "4b4be2c6386a3f4673317777a174b42327535aa7d1931f07ff60a2334fb8a88e",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39544,
+     "sha256": "1e40dd90357b5d08d4edd87918684e7d06db5366c3543f751cf5c426bf226a09",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39548,
+     "sha256": "f485251c187bd4ae436e272ef85c565dc46cfb6a2c0466bdcf5e2d1fd2e1a50d",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39552,
+     "sha256": "cd264a4702a5a154a4fadd022bb21d358a6b300f3b485225c48e9db59a5f46c6",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39556,
+     "sha256": "5051250bdd96a3c116139bc9dcc6f3c2e18b2cf03d55508f1f0c2d81a46ee2e7",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39560,
+     "sha256": "556cacdd911ba577c4200ad0d6146fdab1a405daa47d35b03a81666b8a7a27cc",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39564,
+     "sha256": "b84e4b5399bf3e5dfb2a50524fa54179b89cbf42465dd4cf35c5e16b6817ff09",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39568,
+     "sha256": "5a5de30f6a8fe6c2983faa1c567eb909b67908f7ba41ba0cbb3a3077602a8997",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39572,
+     "sha256": "85d8d2ef82bdfbf0322609fa02c413da788d55fceb809f13a3d47b128567cbf2",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39576,
+     "sha256": "5a9fa064de5f9068e345ee3f98bdf6a6cf817b29acb371c7f2517e572f8c6be7",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39580,
+     "sha256": "8ca8fa782d01cd6bb580c04e980da823b1b610e7e0e94c5298855ecc34be8b78",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39584,
+     "sha256": "585eba66a60c11e149461d0a6b94908f0b7259f8d3a39e62fa80c44f72968fad",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39588,
+     "sha256": "5e1f86884d13b62feb847be10705d4c5c02cf66ff1fadebfcc109be26956ce3e",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 39592,
+     "sha256": "e1d3f0fa0816d733c9d06bac1b257ae9c09cf50f5214aa74414ee307109a29f7",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39596,
+     "sha256": "08045dd3d63937e3fc6a1f281322f38eef3e7d8ca08a5dba27237ac7490bdde7",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39600,
+     "sha256": "a17508f0c40429cd0cb30f92947f31ae342a9ee6c307e11911a2d69967787077",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39604,
+     "sha256": "53c5f1c21d03a95ebfeb03aa5d991205c5bf8dbb9d5af693c7267012fa3c0e1e",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39608,
+     "sha256": "a1c26a27ba50f6a81c783164cd9b0e1e1d2f4322a3c6132d921a692c6f4235dc",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39612,
+     "sha256": "6e3bb4e7432a3422b2e55d5498fc346e87c6f9fd07405064d71e7a13948ca833",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39616,
+     "sha256": "a475aab72a73233284d4ea20893bbb0cc4f71f18ed599242b87d239f5e1cef79",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39620,
+     "sha256": "379aeaee211d90e07db364b8e44e63aea612a0804a982253a63ba5d84d8b7afd",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39624,
+     "sha256": "a9fcc5b028e3244c9f5e76c3313c62df8e1a31efb0f95879f8c0d3c2380eb9f3",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "shock",
+      "slow"
+     ]
+    },
+    {
+     "step": 39628,
+     "sha256": "ba10bd50e7f65a733d215d71b98ec77e78c38af3822b3596723a36d627ec8838",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "shock",
+      "slow"
+     ]
+    },
+    {
+     "step": 39632,
+     "sha256": "d621f2ce62914f584cea9b6dc4941052783b3a0268c884df7c5c4f6f97a54d2d",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39636,
+     "sha256": "84baebcb95585256c30682bf4b74759781844c20259f4fc9f6951033750ba3a2",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39640,
+     "sha256": "2a60ef95cbfe017a371ecba48302e3544a3ed0957c311a5e47ac1b6dea50d866",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39644,
+     "sha256": "4a16a17345b0aa37e116de05dc7d9255674c8fff1858266f307275338f4e129f",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39648,
+     "sha256": "f7e9c31f56f3da18fdf37b691e4d8f9b3b7753fcea8881ab9ffde770c726a603",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39652,
+     "sha256": "b010e150e10493c20cd54b2466354c6b65b8aa0ae40eb938d3a2bf9160e63d5f",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 66,
+   "every": 6,
+   "cells": [
+    {
+     "step": 39656,
+     "sha256": "2b8a87c1547053b0ee2ca05d472ab3856f6430a8fe7f7089c7d1331c112bf2e6",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39662,
+     "sha256": "8bb8038a04f34e902583ea3a5bb9e80d80e8a00d9b2bb3226306409299bf62b3",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39668,
+     "sha256": "0c488c3000997a5423a3a9955850803545803f5bfb09dd8efd78a887694e7470",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39674,
+     "sha256": "b32c78cd837f3578e3c6a2fac99eda0f34390991bc7272df6dd3136e1f340b6c",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39680,
+     "sha256": "fd4e1f292bf0c2e5b2ac1d73383892cd35c34aa420d69104056e6e50b2b33cda",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "smite",
+      "slow"
+     ]
+    },
+    {
+     "step": 39686,
+     "sha256": "a5746c1a7d03261bfa8aa7e32ea157c0f97685f504e1ea353cc6fc51684e0d9a",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39692,
+     "sha256": "e41038cd2852849dccd84650b3f9e47157b4836a77db4fe7475b6013c611ec62",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39698,
+     "sha256": "5a3220fe43ed9c247caa43c77f7873eb42c8e7a801b882242931f03ee9b3538d",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39704,
+     "sha256": "63e1a8290a91c6153153f408f6717a85beb613c010226c39dcf8ef51648548da",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39710,
+     "sha256": "303936c1ab72e535760c1aad36dd48041d246fd38a00568e517646b4906008af",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39716,
+     "sha256": "75e499a1f9e90a6d546ebad8564c75754a4b4c3bfc74e8e5636546cc7da13345",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 6,
+   "every": 2,
+   "cells": [
+    {
+     "step": 39722,
+     "sha256": "77e94d7990b3193a0ca8c65a3944a721063a3739b46875128a9b5630759a6250",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39724,
+     "sha256": "b96b2c8cf261b5372a683f5bb77488dc77bacda5cb5ddb467914b689a7d5b57b",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39726,
+     "sha256": "7ea437004726aa4822901768196947951d897fae9f8e1d5e87958f1add2b55bc",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 30,
+   "every": 6,
+   "cells": [
+    {
+     "step": 39728,
+     "sha256": "d70a7b2c4f5b6b3e454e0cb1db7ca4947a199115a7404361b0ae7703c27c0a5a",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39734,
+     "sha256": "3bbe841c48d96be9cf93d8fefbf18e9888c253047bbfb5e59ce8ab7ac71d3324",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39740,
+     "sha256": "5b3ee5a345f4e65aec0c27da1992c89dfdcd746956d2ce589104ef581fa5820b",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39746,
+     "sha256": "dd82999c0e6edc0356be7d47b8fa50336491c11f853178d2cc45c8526ec601ba",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39752,
+     "sha256": "58c2227662f43690691d55f84f36f8a176ad971d5872079254f66411e93f5fc5",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  }
+ ],
+ "seen": "By this seat's eye on this sheet: he walks in on moving legs with a pale ring under him and a hit flashing on his back. At the first frozen picture a cluster of ice panes stands whole round him at once, about as wide as he is and half as tall again; under it he stands in the one key of that step for all 11 frozen pictures, an arrow sparks on him and no flinch key shows. At the first step after the last frozen one the ice is gone, shards lie on the sand by his feet, and he walks on and plays his Giant Hook.",
+ "frozenOutsidePlay": [
+  39520,
+  39522,
+  39524,
+  39526,
+  39528,
+  39530,
+  39532,
+  39534,
+  39536,
+  39538,
+  39540
+ ],
+ "closeSteps": [
+  39518,
+  39520,
+  39522,
+  39524,
+  39526,
+  39528,
+  39530,
+  39532,
+  39534,
+  39536,
+  39538,
+  39540,
+  39542
+ ],
+ "strikeIs": "HIS GIANT HOOK",
+ "heldBy": "HE IS HELD HERE: a Freeze holds a giant while it walks, rests or recovers (game-plan/LEAD-RULINGS.md, LR67). MEASURED on this ride: over the 23 frozen steps of his walk (39519 to 39541) the walk's since and until both move on by 22 and he stands on one spot, then walks on. The ice is laid by the scene's own item round the box the body tells of the key it stands in (src/world/bodies/ice.ts, noteBody; src/world/bodies/big/painter.ts): held, he stands in one key with no motion of the code's and no hit is read (src/world/bodies/big/big.ts); the box told is the same at every pictured frozen step and lies over no danger mark; the keys under the ice are this body's.",
+ "pictureEvery": 2
+}
