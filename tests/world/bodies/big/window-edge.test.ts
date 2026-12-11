@@ -6,10 +6,16 @@
 // WHAT IS HELD: of each reading kept: its window is one the showcase names, at that window's size; the view read is
 // of that window's shape; its stretches follow one another without a gap and add up to the fight's steps and to
 // its steps outside; the fight's least distance is the least of its stretches'; a stretch says steps outside
-// exactly where its least distance is not inside; and the wide reading of the first level is of the STORED ride
-// (its sha256 is the file's under replays/); and every reading says its ride was played whole and equal to its
+// exactly where its least distance is not inside; and the wide reading of the first level is of a STORED ride:
+// it names the ride, its sha256 and the data set the ride was made on, and against the stored file as it stands it
+// is of that very file (then its steps and checkpoints are the file's) or the file was STORED ANEW ON ANOTHER DATA
+// SET (src/world/bodies/big/dev/stored-ride.mjs: `moved`; the reading is of the ride of the data set it names and
+// is made anew by its own line); another ride on the SAME data set is red; and every reading says its ride was played whole and equal to its
 // own checkpoints and end, which the tool requires before it reads (a ride that does not is refused: Dec 11, 2026,
 // two rides of an older data hash were first read short of their end and mailed as measured).
+// WHY `moved` IS NOT RED (the lead's gp203, Dec 11, 2026): a round that moves the data set stores every ride under
+// replays/ anew; held byte for byte, this clause read red in the trial of each such round with nothing wrong. Which
+// readings wait to be made anew is said by the tool (`window-edge.mjs --stale`), not by a red test.
 // NOT HELD: that the rules read today say the same (the tool is run again by the line each reading carries: a
 // whole ride through the rules, too long for this list); anything of an own ride's file, which is not committed.
 // No number of the game is typed.
@@ -17,6 +23,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { storedRideSays } from '../../../../src/world/bodies/big/dev/stored-ride.mjs';
 
 const ROOT = resolve(__dirname, '../../../..');
 const WINDOWS = (JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, { width: number; height: number }> }).windows;
@@ -26,7 +33,7 @@ const SHAPE_SLACK = 1 / 1000;
 
 interface Least { step: number; edge: string; px: number; l: number }
 interface Stretch { word: string; card: string; from: number; to: number; steps: number; outside: number; least: Least }
-interface Reading { replay: string; replaySha256: string; playedEqual: { steps: number; checkpoints: number }; again: string; window: { width: number; height: number }; look: string; fight: number; viewL: { w: number; h: number }; steps: number; outside: number; least: Least; stretches: Stretch[] }
+interface Reading { replay: string; replaySha256: string; replayDataHash?: string; playedEqual: { steps: number; checkpoints: number }; again: string; window: { width: number; height: number }; look: string; fight: number; viewL: { w: number; h: number }; steps: number; outside: number; least: Least; stretches: Stretch[] }
 
 const kept = PARTS.map((part) => ({ part, file: JSON.parse(readFileSync(resolve(ROOT, 'assets-src', part, 'proof/window-edge.json'), 'utf8')) as { windows: Record<string, Reading> } }));
 
@@ -60,21 +67,44 @@ describe('THE FEET OF A BIG BODY AGAINST THE WINDOW\'S EDGES: THE READINGS KEPT 
     }
   });
 
-  it('a reading of a ride under replays/ is of the stored ride as it stands, and the first level\'s wide reading is one', () => {
+  it('a reading of a ride under replays/ names the data set of its ride and is of the stored ride as it stands, or of the ride before a data set moved; the first level\'s wide reading is one', () => {
     let stored = 0;
     for (const { part, file } of kept) for (const [name, r] of Object.entries(file.windows)) {
       if (!r.replay.startsWith('replays/')) continue;
+      expect(r.replaySha256, `${part} ${name}`).toMatch(/^[0-9a-f]{64}$/);
+      expect(r.replayDataHash, `${part} ${name}`).toMatch(/^[0-9a-f]{64}$/);
       expect(existsSync(resolve(ROOT, r.replay)), `${part} ${name}: ${r.replay}`).toBe(true);
-      const text = readFileSync(resolve(ROOT, r.replay), 'utf8');
-      expect(createHash('sha256').update(text).digest('hex'), `${part} ${name}`).toBe(r.replaySha256);
-      const ride = JSON.parse(text) as { steps: number; checkpoints: unknown[] };
-      expect(r.playedEqual, `${part} ${name}`).toEqual({ steps: ride.steps, checkpoints: ride.checkpoints.length });
+      const says = storedRideSays(r, readFileSync(resolve(ROOT, r.replay), 'utf8'));
+      expect(says.how, `${part} ${name}: ${says.why}`).not.toBe('wrong');
       stored += 1;
     }
     for (const part of ['body-la1-giant-boar-raider', 'body-la1-siege-breaker-ogre']) {
       expect(kept.find((k) => k.part === part)!.file.windows['wide']?.replay.startsWith('replays/'), part).toBe(true);
     }
     expect(stored).toBeGreaterThanOrEqual(2);
+  });
+
+  it('the judge of a stored ride: the very file is `same`; a ride stored anew on another data set is `moved`; another ride on the same data set, a reading that names no data set, and other steps of the very file are `wrong`', () => {
+    // made-up rides of this test alone (no file of the game): a ride's text, and a reading made on it
+    const DATA_A = 'a'.repeat(64), DATA_B = 'b'.repeat(64);
+    const ride = (dataHash: string, steps: number): string => JSON.stringify({ dataHash, steps, checkpoints: [0, 0, 0] });
+    const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
+    const first = ride(DATA_A, 100);
+    const reading = { replay: 'replays/made-up.json', replaySha256: sha(first), replayDataHash: DATA_A, playedEqual: { steps: 100, checkpoints: 3 } };
+    expect(storedRideSays(reading, first).how).toBe('same');
+    // the round that moves the data set stores the ride anew: other bytes, another data set, other steps
+    expect(storedRideSays(reading, ride(DATA_B, 90)).how).toBe('moved');
+    // another ride under the same name with the data set unmoved: the reading claims a ride it is not of
+    expect(storedRideSays(reading, ride(DATA_A, 90)).how).toBe('wrong');
+    // a reading of before this clause, with no data set named, against a moved ride: nothing says the data moved
+    expect(storedRideSays({ ...reading, replayDataHash: undefined }, ride(DATA_B, 90)).how).toBe('wrong');
+    // the very file, and the reading says other steps, other checkpoints or another data set than it holds
+    expect(storedRideSays({ ...reading, playedEqual: { steps: 99, checkpoints: 3 } }, first).how).toBe('wrong');
+    expect(storedRideSays({ ...reading, playedEqual: { steps: 100, checkpoints: 2 } }, first).how).toBe('wrong');
+    expect(storedRideSays({ ...reading, replayDataHash: DATA_B }, first).how).toBe('wrong');
+    // a stored file that is no ride
+    expect(storedRideSays(reading, 'no ride').how).toBe('wrong');
+    expect(storedRideSays(reading, JSON.stringify({ steps: 90, checkpoints: [] })).how).toBe('wrong');
   });
 
   it('every reading says its ride was played whole and equal, and its last stretch ends inside the ride', () => {

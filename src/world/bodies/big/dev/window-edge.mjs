@@ -2,6 +2,11 @@
 // browser, no picture, nothing of the scene.
 //   node src/world/bodies/big/dev/window-edge.mjs --replay <a replay under replays/ or a ride's file> --window <name>
 //        [--fight <n>] [--parts <n>:<a part folder of assets-src>[,<n>:<folder>...]] [--steps <step>[,<step>...]]
+//   node src/world/bodies/big/dev/window-edge.mjs --stale
+//        no ride is played: of every reading kept beside a body that is of a ride under replays/, whether the stored
+//        file is still that ride (`same`), was stored anew on another data set (`moved`: the reading is to be made
+//        anew by its own line, on a tree that holds the new ride), or is `wrong` (./stored-ride.mjs). Exit 1 where
+//        one is not `same`. Run before a hand-in of this folder's owner.
 //
 // WHY (Dec 10, 2026): on an own ride of the upright phone's shape the Skull-Banner Warchief came in at the window's
 // very edge, and the Siege-Breaker Ogre walked out of the window through most of his entry and the first part of
@@ -24,8 +29,8 @@
 // also how far the feet stood from the ring's middle and how far the window's middle (the camera) stood from it.
 //
 // --parts: the reading of each fight named is also written into its part folder's proof/window-edge.json under the
-// window's name (the other windows' readings there are kept), with the ride's sha256 and the line that makes it
-// again. One ride is played once for all its fights.
+// window's name (the other windows' readings there are kept), with the ride's sha256, the data set the ride was
+// made on (its own `dataHash`: `replayDataHash`) and the line that makes it again. One ride is played once for all its fights.
 // --steps: the feet's distance from the nearest edge is also said at each step named (a still's own step, to hold
 // a still against the rules).
 // A RIDE THAT DOES NOT PLAY AGAIN EQUAL IS REFUSED (exit 1, nothing written): the rules' own refusal first (a ride
@@ -36,12 +41,30 @@
 // mailed it as measured. A reading is of a ride only where the ride is played whole and equal.
 // Reads no clock and no random number; no number of the game is typed.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { at } from '../../../../../tools/lib.mjs';
 import { comparePlay, differenceWords, openRules } from '../../../../../tools/lib/replay-run.mjs';
+import { storedRideSays } from './stored-ride.mjs';
 
 const a = {};
 for (let i = 2; i < process.argv.length; i++) if (process.argv[i].startsWith('--')) { a[process.argv[i].slice(2)] = process.argv[i + 1]; i++; }
+if (process.argv.includes('--stale')) {
+  // every reading kept beside a body that names a ride under replays/, against the stored file as it stands
+  let told = 0, off = 0;
+  for (const part of readdirSync(at('assets-src')).sort()) {
+    const path = `assets-src/${part}/proof/window-edge.json`;
+    if (!existsSync(at(path))) continue;
+    for (const [name, r] of Object.entries(JSON.parse(readFileSync(at(path), 'utf8')).windows ?? {})) {
+      if (typeof r.replay !== 'string' || !r.replay.startsWith('replays/')) continue;
+      const says = existsSync(at(r.replay)) ? storedRideSays(r, readFileSync(at(r.replay), 'utf8')) : { how: 'wrong', why: 'no such file is stored' };
+      told += 1;
+      if (says.how !== 'same') off += 1;
+      console.log(`window edge: ${part} ${name}, ${r.replay}: ${says.how.toUpperCase()}: ${says.why}${says.how === 'moved' ? `. Make it anew: ${r.again}` : ''}`);
+    }
+  }
+  console.log(`window edge: ${told} readings of a stored ride, ${off} not of the ride as it stands`);
+  process.exit(off > 0 ? 1 : 0);
+}
 if (typeof a.replay !== 'string' || typeof a.window !== 'string') { console.error('window edge: --replay <file> --window <name> are needed'); process.exit(1); }
 const FILE = a.replay.endsWith('.json') ? a.replay : `replays/${a.replay}.json`;
 const windows = JSON.parse(readFileSync(at('config/showcase.json'), 'utf8')).windows;
@@ -127,7 +150,7 @@ for (const f of told) {
     mkdirSync(at(dir), { recursive: true });
     const path = `${dir}/window-edge.json`;
     const kept = existsSync(at(path)) ? JSON.parse(readFileSync(at(path), 'utf8')) : { what: 'Where the body\'s FEET stand against the window\'s edges through its whole fight, from the rules alone (src/world/bodies/big/dev/window-edge.mjs): px and L from the nearest edge, negative is outside. The feet, not the painted body.', windows: {} };
-    kept.windows[a.window] = { replay: FILE, replaySha256: sha256, playedEqual: { steps: replay.steps, checkpoints: replay.checkpoints.length }, again, window: { width: WIN.width, height: WIN.height }, look: f.look, card: f.card, fight: f.fight, ringL: f.ringL, viewL: f.viewL, steps: f.steps, outside: f.outside, least: f.least, stretches: f.stretches };
+    kept.windows[a.window] = { replay: FILE, replaySha256: sha256, replayDataHash: replay.dataHash, playedEqual: { steps: replay.steps, checkpoints: replay.checkpoints.length }, again, window: { width: WIN.width, height: WIN.height }, look: f.look, card: f.card, fight: f.fight, ringL: f.ringL, viewL: f.viewL, steps: f.steps, outside: f.outside, least: f.least, stretches: f.stretches };
     writeFileSync(at(path), `${JSON.stringify(kept, null, 1)}\n`);
     console.log(`window edge: written ${path} (${a.window})`);
   }

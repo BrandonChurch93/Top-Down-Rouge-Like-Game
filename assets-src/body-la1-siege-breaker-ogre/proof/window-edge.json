@@ -4,6 +4,7 @@
   "wide": {
    "replay": "replays/la1-1-all-seed-0.json",
    "replaySha256": "fca3ef480c481440b3919b61277eb04eee603f49b2adc787ef276b88d48bbf2d",
+   "replayDataHash": "5193a76820d3de4eff927e26b1342ac57d4bf5a96b0f26e7de2899bcc130f1a7",
    "playedEqual": {
     "steps": 39357,
     "checkpoints": 124
