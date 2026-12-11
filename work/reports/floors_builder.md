@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 9:59 AM MT: THE TOOL FOR THE RIDE ON MAIN made ready (`ride-the-offer.mjs --main`); the prober's road for my one merge taken; my scratch named to him
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY: the lead's fb57, question 1 (after the merge of main, and again on the effects painter's cure, rule 28, f and h are ridden anew on his stretches). Done by hand that is three edits of the offer's file and a folder of older runs lying where the new ones go.
+- NEW in `tests/world/light/dev/ride-the-offer.mjs` (a dev tool; no test, no file of src): `--main` rides the stretches of the file's `toRideOnMain` in the place of the file's own; it STOPS where a ride in the tree is not the ride named there by its git blob (main not under the head, or the ride stored anew since: the stretch is then asked of the method's owner anew); with `--write` they become the file's stretches and the places named of the older ones go; `--main --write` takes no `--only` or `--from` (the stretches change together). The folder of a stretch now bears the ride's own blob, so the runs of two rides of one name never lie in one folder (the tool writes over no record).
+- MEASURED 9:57 AM MT in this tree (main not under it): `--main --dry` exit 1 with the line that names both blobs (6ae0d7ad here, 100c4fda named for main 567ee9a4); `--dry` without it reads the file's three stretches as before, exit 0; `--main --write --only LA1.5` refused. The ride on main itself NOT RUN (no main here).
+- THE PROBER'S ROAD (his mail of 9:57 AM MT, STATED): nothing typed before the landing builder's word that the sixth is on main; the fetch of main by its full sha without blobs; my count of the lacking ids and of the files newly laid, by folder, to him; the merge on his GO. He wants room before the fetch and puts the removal of my scratch to the lead; until the lead's word I remove nothing by hand. Named to him 9:58 AM MT (du): 646 MB of older probes' runs to take away first, 572 MB of the kept runs behind level 5's two proof records if the room asks, about 340 MB kept. The three things I need of main lie inside my 37 lines; the effects painter's tool does not and stays a copy under out/.
+- Free disk 2,275 MB at 9:57 AM MT.
+
 ## Dec 11, 2026, 9:56 AM MT: OFFER f RIDDEN ON THE CROWD TOO (the one thing the block below left not done for it): it fails (b) there; the lead's fb57
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

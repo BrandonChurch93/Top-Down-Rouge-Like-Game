@@ -23,6 +23,11 @@
 //                              tried before it is named)
 //        [--to <dir>]          with --write: the offer's file and the two records are written into <dir> (under
 //                              out/) and not into this seat's folder: a trial of the writing, nothing of the tree moved
+//        [--main]              the stretches the owner of the method named for main (the file's `toRideOnMain`)
+//                              in the place of the file's own: after the merge of main. It stops where a ride in
+//                              this tree is not the ride named there by its git blob (main is not under this head,
+//                              or the ride was stored anew since: the stretch is asked of its owner anew). With
+//                              --write they BECOME the file's stretches, and the places named of the older ones go
 //        [--dry]               nothing is ridden, measured or written: the rides and the steps are read, and said
 //        [--hashes]            nothing is ridden: the look laid and the light's code as they stand today are said
 //                              beside those the offer's file names (the fifth thing the test holds)
@@ -90,7 +95,11 @@ const OFFER = typeof a.offer === 'string' ? resolve(ROOT, a.offer) : OWN_OFFER;
 const offer = JSON.parse(readFileSync(OFFER, 'utf8'));
 const block = offer.bar.blockCssPx, share = offer.bar.atMostOfTheGuidesBar;
 const key = `${block} css px`;
-const stretches = offer.stretches.filter((s) => (a.only === undefined || s.level === a.only) && (a.from === undefined || s.steps[0] === Number(a.from)));
+const onMain = a.main === true;
+if (onMain && a.kept !== undefined) throw new Error('ride the offer: --main rides; it takes no --kept');
+if (onMain && a.write && (a.only !== undefined || a.from !== undefined)) throw new Error('ride the offer: --main --write is of all the stretches named for main: they take the place of the file\'s own together');
+const held = onMain ? offer.toRideOnMain.stretches.map((s) => ({ level: s.level, ride: s.ride, steps: s.steps, window: s.window, gitBlobNamed: s.gitBlobOnThatMain })) : offer.stretches;
+const stretches = held.filter((s) => (a.only === undefined || s.level === a.only) && (a.from === undefined || s.steps[0] === Number(a.from)));
 if (stretches.length === 0) throw new Error(`ride the offer: no stretch of ${a.only} in the offer's file`);
 if (a.kept !== undefined && stretches.length !== 1) throw new Error('ride the offer: --kept is of one stretch: name it with --only');
 
@@ -187,12 +196,15 @@ for (const s of stretches) {
   const bytes = readFileSync(file);
   const ride = JSON.parse(bytes.toString('utf8'));
   const now = { sha256: sha256(bytes), gitBlob: execFileSync('git', ['hash-object', file], { cwd: ROOT, encoding: 'utf8' }).trim(), steps: ride.steps };
-  const same = now.sha256 === s.rideSha256;
-  console.log(`\n== ${here}\n   the ride ${s.ride}: ${now.steps} steps, sha256 ${now.sha256}${same ? ' (the ride the stretch names)' : ' (ANOTHER ride than the stretch names)'}`);
+  const same = onMain ? now.gitBlob === s.gitBlobNamed : now.sha256 === s.rideSha256;
+  console.log(`\n== ${here}\n   the ride ${s.ride}: ${now.steps} steps, sha256 ${now.sha256}, git blob ${now.gitBlob}${same ? ' (the ride the stretch names)' : ' (ANOTHER ride than the stretch names)'}`);
+  if (onMain && !same) throw new Error(`ride the offer: ${here}: ${s.ride} in this tree is git blob ${now.gitBlob}, and the ride named for main ${offer.toRideOnMain.main} is ${s.gitBlobNamed}. Is main under this head? Was the ride stored anew since? Nothing ridden: the stretch is asked of the method's owner anew.`);
   if (s.steps[1] >= now.steps) throw new Error(`ride the offer: ${here}: the ride ends at step ${now.steps}: the stretch is not in it. Name another stretch in the offer's file first.`);
   if (a.dry) continue;
 
-  const name = a.kept ?? `offer-${s.level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${s.window}-${s.steps[0]}`;
+  // the folder of a stretch bears the ride's own blob: the runs of two rides of one name never lie in one folder
+  // (a ride is stored anew when the rules move, and the tool writes over no record)
+  const name = a.kept ?? `offer-${s.level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${s.window}-${s.steps[0]}-${now.gitBlob.slice(0, 8)}`;
   const folder = join(TREE, `guide-${name}`);
   if (a.kept === undefined) {
     const free = freeMb();
@@ -273,6 +285,11 @@ for (const s of stretches) {
 }
 
 if (a.write && wrote) {
+  if (onMain) {
+    // main's stretches take the place of the file's own; a place named of an older stretch goes with it
+    offer.stretches = stretches.map(({ gitBlobNamed, ...s }) => s);
+    offer.watched.newPlaces = offer.watched.newPlaces.filter((n) => offer.stretches.some((s) => n.level === s.level && n.window === s.window && n.stretchBeginsAtStep === s.steps[0]));
+  }
   offer.riddenWith = { tool: a.rev, lookLaid: await lookLaid(), lightCode: lightCode() };
   const theirs = await looksLaid(tried.map((t) => t.look));
   tried.forEach((t, i) => { t.lookLaid = theirs[i]; });
