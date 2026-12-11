@@ -42,6 +42,28 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 234, 1:45 AM MT, Dec 11: THE SWEEP RIDES AGAIN ON THE CURED TREE; wall-cut.ts's LIVED ROWS ARE BEING JUDGED. THE RECORD ALONE IN THIS COMMIT.
+
+Clock reads: 12:54:06 AM (the cover run begun), 1:01:51 AM (ended), 1:02:24 AM (the sweep begun), 1:04:36 AM, 1:21:09 AM, 1:27:16 AM, 1:44:43 AM, 1:45 AM MT.
+
+THE SWEEP (O2699; the tool is not committed)
+- Its base was made anew on head 9f304a2639a9: shadows s0 to s5 laid from the tree; its list is THE LIST now (290 files; it was 265); the cover run in s0: 289 files passed, 1 failed.
+- The one that failed in the shadow, screens.test.ts, passes in the tree (the chain of MARKS 233). STATED cause, not chased: it asks git for a picture's name, and a shadow is no tree of git. The sweep leaves a test out that is red on the clean shadow.
+- Five files cut: shapes.ts 1,568 rows, edge-ends.ts 1,351, hole.ts 1,709, edge-fade.ts 2,205, paint.ts 3,931: 10,764 rows. MEASURED pace: shapes.ts 151 rows in 25 minutes with my other jobs beside it. More than a day.
+
+wall-cut.ts, both passes ended: 757 rows; 477 fail a test, 14 ran over time, 266 pass every test (`out/work/marks/a36/wall-cut-lived.txt`).
+- A tool of my own (not committed, `out/work/marks/a37/`): each of the 266 laid alone in a shadow and 1,500 cut marks of a counted family painted; the parts compared with the true painter's. MEASURED: 117 change the parts of some card; 149 leave every part of all 1,500 the same.
+- Tests alone, in the tree and not yet committed: `tests/world/marks/wall-cut-family.test.ts` (new: 320 cards of the same family, asked by the contract's rule on a grid and next to every cut), `tests/world/marks/cut-rule.ts` (the rule's reader, moved word for word out of paint-cut.test.ts so that two files ask one rule), paint-cut.test.ts (imports it). MEASURED: the three files with limits.test.ts: 297 passed; tsc 0.
+- Riding as this is written: the 266 asked of the new test.
+
+MAILS READ
+- The keeper, 12:59 AM: O2707 laid in his rev 285, open until the head is on main; the cone painted past its shape rides under O2707; the six under O2699.
+- The lead, mp193, 1:06 AM: (1) is the cost test's 50 the plan's or my own; answered at 1:09 AM: my own test's, STATED in its head since Dec 7; 56 stands as my pick. (2) PICK 189 stands.
+- The scene's builder, 1:15 AM: R141 built (a health item for the Warlord's standard). Nothing asked of me. NOT looked at by me: whether my status painter shows that item as he means.
+- The sandbox's prober, K1, 1:17 AM: answered at 1:21 AM: one clone, gc.auto 0 and maintenance.auto false already, 742 packs; nothing written.
+
+MY FAULT: the first run of my comparing tool stopped on its own first row (a row with empty ends read short). Mended and run again; nothing of it was written anywhere but its own print.
+
 ## MARKS 233, 12:52 AM MT, Dec 11: ROW O2707 IS CURED IN THE TREE: A CONE WIDER THAN A HALF TURN, WITH A HOLE, ITS GAP NARROWER THAN THE PAINT. FLOOR READER 2's TEST FIRST, THEN THE CURE.
 
 Clock reads: 12:43:42 AM (the bench whole, no sweep job riding), 12:43:59 AM (the chain begun), 12:52:23 AM (ended) MT.
