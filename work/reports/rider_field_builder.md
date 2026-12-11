@@ -1,3 +1,35 @@
+## Dec 11, 2026, 3:52 AM MT: ROW O3062, THE LAST OF IT: THE CUTS OF MY TWO TESTS-ALONE PIECES SINCE BATCH X (O2452, THE ONE CLAUSE OF O1940): 11 CUTS, NONE FREE; NOTHING BUILT
+
+The entry below named them NOT DONE. Both pieces are tests alone over code that older sweeps had cut; what was not
+MEASURED was whether THEIR OWN files go red under a cut of the lines they name. Probe as before
+(/tmp/o-box/sw/mut.mjs, lists o2452.mjs and o1940.mjs, not committed), on the tree of 36349ec4 (src equal to
+20a96e3e), niced, alone, `src clean: true` at each end. No file moved; this commit is the record alone.
+
+O2452 (tests/sim/rider/lord-helper-stand.test.ts, 11 tests; src/sim/rider/stand.ts), 5 cuts, 3:43:24 to 3:43:39 AM MT:
+- u1, THE OTHER READING OF ENEMIES-lords.md l.41 (the undo my comment names: a held helper stands as `none`):
+  red 10 of 11. So if the lead rules "no friction", the cure is that one line and these ten are the clauses to
+  turn with it. (My comment at the test says "the first two clauses here are that reading's red": by lands it is
+  ten tests, the three clauses of each calling land and the control.)
+- u2 (a Medium is no small body): red 3. u3 (a Light is slid round): red 6. u5 (a helper is slid round): red 9.
+- u4 (the floor of the crowd rule dropped): GREEN here, and red 1 of 8 in tests/sim/rider/crowd.test.ts
+  (3:44:02 AM). The third clause's "never under the rule's floor" is true of every lord's cap by the rule's own
+  share, the floor not yet reached; the floor has its own test. Left as it is: MY PICK, no clause of the row
+  claims the floor's line.
+
+The one clause of O1940 (tests/sim/rider/flanker-glide-ride.test.ts, 10 tests; the glide of src/sim/rider/index.ts),
+6 cuts, 3:44:30 to 3:51:10 AM MT:
+- g1 (he stops at once, no glide): red 4. g2 (the glide twice as long): red 4. g3 (the let-go keeps no older way):
+  red 1, the clause of addendum 046, rule 4. g5 (the velocity told in a glide is his full ride's): red 7.
+  g6 (the velocity told in a glide is nothing): red 4.
+- g4 (the let-go reads one sample too young): GREEN here, and red 12 of 35 in let-go.test.ts,
+  lift-measure.test.ts and face-told.test.ts together (3:51:31 to 3:51:37 AM). The let-go's count is those files'.
+
+SO: of the 11, 9 red in the piece's own file and 2 held by the test that owns the line. Nothing free, nothing
+built. Row O3062 is whole on my side: 57 cuts in all (45 and the p2a of the entry below, and these 11); six lines
+or picks held now that no test held (five of the cures, one pick).
+
+NOT RUN: the whole `npm test`, tests/lands, the stored rides, the play proof. UNKNOWN: nothing.
+
 ## Dec 11, 2026, 3:42 AM MT: ROW O3062 (THE KEEPER'S NUMBER FOR THE CUTS OF MY FIVE CURES), ONE CLAUSE MORE: THE SECOND UNMARKED PICK OF R235 IS HELD (THE WORD `flies` IS READ AT `place` ALONE); TESTS ALONE
 
 THE HEAD: branch `agent/rider-gem-flies`, this commit, over e343a16b67eff7c0ad5e29492c72800d7e0b8e76 (mailed to the
