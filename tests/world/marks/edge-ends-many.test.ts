@@ -683,3 +683,31 @@ describe('the sweep: a piece of no breadth, a piece of no length, a fade longer 
     same(rowsOf(e), [[4, 6, 1, 0], [6.5, 8.5, 0, 1]], 'ramps');
   });
 });
+
+describe('the sweep: boxes that reach from far within a ring out across it, and bars broader than two L', () => {
+  // covered's law, the stretch reckoned by another road: a narrow box that lies along a spoke of the ring
+  // covers the ring where the INNER rim lies between the box's two long sides: as far round, each side of the
+  // spoke, as the angle whose sine is the box's half breadth over the inner radius.
+  it('a whole ring 1.5 L out about a place with both numbers above nothing, and one about a place with both below: a narrow box along a spoke covers the ring that far each side of the spoke', () => {
+    const inner = 1.5 - WIDE;
+    const mid = 1.5 - WIDE / 2;
+    const rows: readonly (readonly [string, EdgePiece, LaidBox, number, number])[] = [
+      ['left of the middle', arc(1, 1, 1.5, 0, Math.PI * 2), { x0: -0.6, y0: 0.9, x1: -0.3, y1: 1.1 }, Math.PI, 0.1],
+      ['under the middle', arc(1, 1, 1.5, 0, Math.PI * 2), { x0: 0.9, y0: -0.6, x1: 1.1, y1: -0.3 }, Math.PI * 1.5, 0.1],
+      ['from the middle to the right', arc(-1, -1, 1.5, -Math.PI, Math.PI), { x0: -1, y0: -1.05, x1: 1, y1: -0.95 }, Math.PI, 0.05],
+      ['from the middle up', arc(-1, -1, 1.5, -Math.PI, Math.PI), { x0: -1.05, y0: -1, x1: -0.95, y1: 1 }, Math.PI * 1.5, 0.05],
+    ];
+    for (const [what, ring, box, round, half] of rows) {
+      const got = covered(ring, [box], 0);
+      const side = Math.asin(half / inner);
+      same(got, [[(round - side) * mid, (round + side) * mid]], what);
+    }
+  });
+
+  it('a bar 3 L broad, upright and level, a small box within its breadth 1 L off its middle line: covered from the box\'s first side to its last', () => {
+    const upright: EdgePiece = { kind: 'bar', x: 0, y: 0, len: 4, wide: 3, rot: Math.PI / 2 };
+    same(covered(upright, [{ x0: 1, y0: -0.5, x1: 1.2, y1: 0.5 }], 0), [[1.5, 2.5]], 'upright');
+    const level: EdgePiece = { kind: 'bar', x: 0, y: 0, len: 4, wide: 3, rot: 0 };
+    same(covered(level, [{ x0: -0.5, y0: 1, x1: 0.5, y1: 1.2 }], 0), [[1.5, 2.5]], 'level');
+  });
+});
