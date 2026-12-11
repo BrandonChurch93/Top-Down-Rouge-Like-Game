@@ -61,6 +61,10 @@ export interface SoundDoor {
   readonly engine: SoundEngine | null;
   /** A press or a touch: the first starts the sound, every one wakes it (game-plan/SOUND.md l.216, "No sound before the first tap"). */
   tap(): void;
+  /**
+   * The page says its first picture stands (row O3078). NOT BUILT YET: nothing is made by it.
+   */
+  ahead(): void;
   /** The page went out of sight, or came back. */
   hidden(is: boolean): void;
   /** Something of a store covers the whole screen, or left it (game-plan/SOUND.md l.218, "Under a full-screen ad the game makes no sound"). */
@@ -105,6 +109,7 @@ export function createSoundDoor(options: SoundDoorOptions): SoundDoor {
       if (!engine.started) engine.setLevels(levels());
       engine.tap();
     },
+    ahead() { /* row O3078: not built yet */ },
     hidden(is) { away = is; lay(); },
     covered(is) { if (is) engine?.cover(COVER.fullScreen); else engine?.uncover(COVER.fullScreen); },
     settingsMoved() { engine?.setLevels(levels()); lay(); },
