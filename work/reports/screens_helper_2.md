@@ -4,6 +4,110 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE STATS TAB OF THE PAUSE WITH THE CAPS OF A KEYBOARD OR A CONTROLLER, ON EVERY SHAPE (O3043) (12:04 PM Dec 11, 2026 MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: 72 composed files named `_not_approved`; no look is called finished. NO PAGE OF THE
+GAME LAYS THEM YET: the binding is the app builder's (the lead's mail of 6:33 AM). The files and their carry alone.
+ONE head over main 567ee9a466656a93f6da0c69238ac5473a6f54e5 (read by `git ls-remote` at 12:04 PM MT Dec 11); no
+merge in it: it stands on my 1bbb667c4f17d54aa5650bcd512893946dd04752, which holds that main by ONE merge.
+src/data/MANIFEST.json: not moved. No stored ride moved. MOVED BY THE CARRY: src/ui/layouts/MANIFEST.json and
+CARRY.json (72 files more; `carry-layouts --check`: 1680 layouts, 746 of them the build's own, 0 copies differ).
+MADE, each by its maker's own run and committed alone: BASE-TABLE.md, ICONS-OWED.md, parts/SCREENS.md and the
+kit's register.json (3eb9db0169); the pack's pack.json (fc261215d5). pipeline/PICTURE-MEMORY.tsv: its maker run,
+`--check` PASS, the file not moved.
+
+### THE FAULT (the lead's ruling of 6:20 AM MT, LR402)
+Caps on the Stats tab of the Pause on EVERY shape whenever a keyboard or a controller was last used. The planning
+composed the Stats tab once (`pause_stats`), each shape with its own device: the keyboard's caps stood in the
+computer's file alone, the controller's in no file of the Stats tab.
+
+### THE CURE: COMPOSED FILES OF THE BUILD (d47d60da71e7842af15b78489b456e8bb418f483)
+- pipeline/compose/moments/pause.py `caps`: the planning's module as it stands (research/round7/compose/screens/
+  pause.py, read and never written), handed the state of `pause_stats` with the device of `pause_key_caps` or of
+  `pause_focus_tab`: `pause_stats_key_caps_not_approved` and `pause_stats_focus_tab_not_approved`, the four
+  families at Text 100, 125 and 150 (24 files), and each again under each banner of the save
+  (`cannot_save_…`, `other_tab_…`, 48 files): 72 files under pipeline/compose/layouts/pause/. The lint
+  (dk.measure --fit-layout) PASS on all 120 files of the folder; nothing failed to fit at any Text size, so no
+  name is listed as not fitting (Decision 144). The 48 files that lay there are not moved (git status).
+- Four caps in every file: the two of the tabs and the two of the legend. Keyboard: Q, E, Esc, Enter on
+  `key.square` and `key.wide`. Controller: LB, RB, B, A on `cap.bumper` and `cap.round`.
+- src/ui/layouts/CARRY.json `build.pause` names the six; the carry run (`node src/ui/carry-layouts.mjs`).
+- src/ui/binders/g2/banner-room.ts `roomedMoment`: a moment that ends in `_not_approved` is marked once.
+- tests/ui/binders/g2-pause-stats-caps.test.ts (4 clauses; RED FIRST, 4 of 4, before the files);
+  tests/ui/binders/g2-banner-room.test.ts (the calm file found by `roomedMoment`); tests/ui/turned-pieces.test.ts
+  (the count told anew: 5668, 216 more).
+
+### PICKS (rule 24; each inside my files; the reason and the undo beside it)
+1. THE KEYBOARD'S MOMENT IS LAID ON THE COMPUTER TOO, though the planning's own `pause_stats` holds those caps
+   there. Reason: the carried frame asks a file of every family at every Text size for a moment CARRY.json names
+   (tests/ui/carry.test.ts: 6 red with three shapes), and a binder then reads one name on every shape. The
+   computer's file holds the planning's elements, not one moved (clause 1 of the test; the two stills hold the
+   same bytes). UNDO: `shapes` on the keys moment of `caps`, its twelve files off, and the carry's rule moved by
+   its owner.
+2. THE NAMES: `pause_stats_key_caps_not_approved`, `pause_stats_focus_tab_not_approved`: the planning's moment of
+   the state, then the planning's moment of the device, then the mark (Decision 194). UNDO: a rename in
+   pause.py, a re-lay, a carry.
+3. THE TWINS UNDER EACH BANNER ARE IN THIS HEAD (48 files). Reason: the Pause is `ROOMED`; a keyboard under a
+   refused save would else fall back to a file without the room. UNDO: `more` of pause.py without them.
+4. `roomedMoment` MARKS ONCE. Reason: `cannot_save_pause_stats_key_caps_not_approved_not_approved` is a name no
+   one should read. UNDO: the one line of banner-room.ts.
+5. I NAME THE SIX IN `build.pause` AND RUN THE CARRY, with the pipeline builder's yes of 9:59 AM MT (pb69 had the
+   carry his). UNDO: the six names out, a carry.
+6. NOT IN THIS HEAD: the pipeline builder's 157b7fa45ec76e0daf6e4e8e3750f5794291bf40 (the carry of
+   `pause_key_caps` and `pause_focus_tab`; not in the sixth, K1's word of 10:00 AM: merge nothing), and so not
+   the 48 roomed twins of those two moments, and not his tests/ui/pause-caps-carried.test.ts.
+
+### MEASURED on fc261215d50e129077a7bd950b330d4f6860f447 (the tree of this head but for this record)
+- MY LIST, NOT THE WHOLE `npm test` (vitest over tests/app, tests/ui, tests/packs, tests/world/kit,
+  tests/tools/parts, tests/sim/cards, tests/sim/chests and twelve named files; nothing run beside it but small
+  reads): 790 files: 5 failed, 784 passed, 1 skipped; 9323 tests: 20 failed, 9233 passed, 62 expected fail,
+  7 skipped, 1 todo (3947 s).
+  - 18 of the 20 are the keeper's row O3092, as on 9084e8df (stored rides of other data; not mine):
+    tests/app/small-bar-ride.test.ts 4, tests/ui/hand-pictures-played.test.ts 2, tests/ui/ride-list.test.ts 6,
+    tests/ui/words-made.test.ts 6.
+  - 2 are tests/app/road-walk.test.ts (wide and ipad, "gold and the earned doors"): TestTimeoutError at
+    120,000 ms inside the list, as on 9084e8df. ALONE after the list: 16 of 16 passed (388 s).
+- GATES (/tmp/one/nh/final.sh), every one exit 0: tsc --noEmit, plan-values --check, `npm run build`,
+  carry-layouts --check, panel_rules, frame-faces, the makers' five checks, `npm run parts -- --check`,
+  tests/tools/parts-screens.test.ts, `node tools/skips.mjs --check`; the kit's run (tests/world/kit,
+  parts-screens, tests/tools/git-reads.test.ts): 69 files passed; 492 passed, 18 expected fail, 1 skipped (1086 s).
+- THE PIPELINE BUILDER'S FOUR (his mail of 9:59 AM), run after the list:
+  1. `node src/ui/carry-layouts.mjs --check`: 1680 layouts, 0 copies differ; parts/SCREENS.md made by
+     `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts` and in 3eb9db0169 (pause: 144 files).
+  2. `node pipeline/art/ui_kit.trim.mjs --check` exit 0 (no fault; my Stats files hold no evolved weapon's slot);
+     `node pipeline/art/ui_kit.mjs --check` exit 0 ("whole"); `node pipeline/art/ui_kit.base_table.mjs --check`
+     exit 0 ("whole").
+  3. tests/ui/pause-caps-carried.test.ts: NOT RUN: the file is his, on 157b7fa4, not in this tree.
+  4. tests/ui/turned-pieces.test.ts `TURNED`: 5452 to 5668 on my line. New cases with a limit of 60,000 ms: the
+     four of tests/ui/binders/g2-pause-stats-caps.test.ts (`G2_READS_FILES_MS`); tests/ui/patience.test.ts passed.
+- RED FIRST: the four clauses, 4 of 4 red before the files (/tmp/o43/red-kept.txt, not committed).
+- MUTATIONS, each restored: one box of the computer's keyboard file moved by 1: clause 1 red. On the three-shape
+  draft before it: a tab's state swapped: clause 3 red; a twin removed: clause 4 red.
+- WHAT A PLAYER SEES: nothing new yet (no page lays them). The sheet /tmp/o43/sheet-o3043.jpg (14 stills of the
+  built page through `openLive`, each unlike every other by the sheet's script; 1,016,787 bytes; not committed):
+  the four windows with the keyboard's and the controller's caps, and under a banner. STATED from the stills:
+  the caps stand beside the tabs and in the legend's row on every shape; on the wide window the keyboard's still
+  holds the same bytes as the planning's `pause_stats`.
+
+### NOT DONE
+- The binding (G's lent key-cap lines of pause.ts): which file the Pause lays by the device used last.
+- The 48 roomed twins of `pause_key_caps` and `pause_focus_tab`: after 157b7fa4 lies under main.
+- Floor reader 8's O3034 red (his 229aa1258af860b41ff2f9e904f508c981922f8b, not under my line): under a banner
+  at Text 150 on the wide window with two build rows the cap Esc and RESUME stand 7 px low. Owner: me. READ: the
+  list's pane ends 13 px over the legend in the roomed file, 20 px in the calm one. Next piece.
+- Floor reader 6's (2) and (3) on the Save group with no ride; line 5 of parts/struck/screens_helper_2.tsv
+  (settings.172 is struck in the sample mapper's file, not under my line yet).
+- O3042 and the Victory half of O3019 (Victory and Defeat under the banner).
+
+### WORDS TAKEN SINCE THE LAST RECORD (each a lend or a wait)
+- G3's 83b25d78c0b126f60abe7122c7ac21e98d10f77d (agent/screens-3-p22): one import and one call of
+  `bindDeviceCaps` in src/ui/binders/settings.ts, by my yes of 10:48 AM (O3150). It lies under my line before I
+  next touch settings.ts.
+- The pipeline builder's 4ee57b0fbb6cb42b970b3451457033e198697e1a: a section 3 in pipeline/compose/moments/
+  settings.py (twins by device), no line of mine changed; JOIN on CARRY.json `build`, MANIFEST.json,
+  parts/SCREENS.md and `TURNED`. The chest's caps: his twins come later, named to me.
+- The lead's s2av: the chest show draws no cap and its files hold none (READ; said to G3 by mail).
+
 ## THE PAUSE AND ITS THREE PROMPTS IN THE ROOM UNDER THE SAVE'S BANNER (O3033, O2870 (b), THE PAUSE'S HALF OF O3019) (9:56 AM Dec 11, 2026 MT, clock read)
 
 THE LOOKS ARE NOT APPROVED: 120 composed files named `_not_approved`; no look is called finished.
