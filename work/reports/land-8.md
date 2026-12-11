@@ -2108,3 +2108,55 @@ The list was LENT to him by name for that one row; he laid it on
   lines) has; it merges clean (floor reader 2), nothing done.
 - THE SCRATCH of the sweep and of these rides is removed from `/tmp` by the lead's yes (cch191), each path
   by name; free disk 3,920 MB before, 4,465 MB after (7:06 AM MT).
+
+### LOT U of the keeper: five rows read on main (agent E, Dec 11, 2026, 7:25 AM MT)
+
+Asked by the keeper (7:16 AM MT, by the lead's kp49): rows O2655, O2697, O2452, O2587, O698 of OWED rev 296
+(`2ca91935b4d88c8e9efd45ccb8581b5293090de7`), each read whole against main
+`567ee9a466656a93f6da0c69238ac5473a6f54e5` and each test of main that holds it run alone and niced. Nothing
+written but this record: no file of the game, no test, no row of another owner.
+
+THE SEAT: main laid by the ledger's road (fetched by its full sha, the 11 blobs lacking fetched in one fetch,
+laid under the flag), then this branch laid again. Each file below is one vitest run of its own, nothing
+beside it (7:19 to 7:25 AM MT).
+
+- O2655 (this seat's; under the lead): MET in the rules, by the lead's ruling ld8y, which main's files quote
+  (STATED: `tests/lands/la8/called-marks-ride.test.ts` l.11, `src/sim/boss/index.ts` l.3216; the mail itself
+  is not held here). MEASURED: `tests/lands/la8/called-marks-ride.test.ts` 4 of 4 (l.118, the real loop on
+  both bed seeds: on the step the Acolytes are born no mark told lacks a body of the call);
+  `tests/sim/boss/entry-marks.test.ts` 9 of 9 (l.145 and its five tests, the key through the strike on the
+  boss's fixture); `tests/sim/enemies/formation.giant-call.test.ts` 14 of 14 (l.144, the pick itself: the
+  first of a file on its mark, the others behind it); `tests/scenes/level/entry-marks-word.test.ts` 1 of 1
+  (the scene lists the key's points; `src/scenes/level/model.ts` l.5647). LEFT: on the real loop the steps
+  after the birth are held by no ride (the ride's own pick, l.23); no still was looked at in this reading;
+  the row is the lead's to close.
+- O2697 (the enemies' builder's): NONE. The data's word stands on main (`src/data/views.ts` l.622 `fileBody`,
+  l.1506 `landRuleAttackWord`; `tests/data/land-rule-words.test.ts` 3 of 3), and 67f3bb8f is under main
+  (`git merge-base --is-ancestor`, exit 0); the swap is not made: `src/sim/director/file.ts` l.31 reads the
+  card's When by a pattern still. No test of main holds the swap: `tests/sim/director/reads-by-name.test.ts`
+  (5 of 5) holds the two numbers of the file and not its body; `tests/sim/director/file.test.ts` 12 of 12.
+  HAND-SET, a scratch test outside the clone, removed: today the hand and the data's word say one body
+  (LA8.1); with the card's own words gone `fileBody` throws at l.32. Read beside it, not in the row:
+  `src/sim/boss/bombardier-la8.ts` l.144 reads the same words by the same pattern.
+- O2452 (the rider and field builder's): MET for its owner's pick, which the lead read as standing (STATED,
+  the row). MEASURED: `tests/sim/rider/lord-helper-stand.test.ts` 11 of 11 (l.122); the pick stands at
+  `src/sim/rider/stand.ts` l.63. LEFT, by the file's own word: the role bosses' helpers are not weighed;
+  whether no friction at all is meant is UNKNOWN.
+- O2587 (the bodies' builder's): MET. This seat holds no `assets-src`, which the test and
+  `src/world/bodies/sight.ts` l.23 read: MEASURED on a scratch copy of main's `src` and `tests` outside the
+  clone, with the three Crossbowman parts' `release.json`, `part.json` and `top.json` read from main by its
+  sha and no other part's: `tests/world/bodies/sight-glint.test.ts` 7 of 7 (l.74, three cases; l.123, the
+  elite). RED FIRST, on the scratch copy alone: the place laid unturned (`src/world/bodies/regular.ts` l.414
+  without the turn) gives 4 red of 7, the three of l.74 and the elite of l.123: floor reader 2's STATED
+  clause is now MEASURED. NOT MEASURED: the painter's figures in px.
+- O698 (the lead's): MET on main: the bed prints the line. `tests/sim/integration/place.ts` and its wiring
+  (`tests/sim/integration/bed.ts` l.769, l.1531) are files of main; the contract's word stands at
+  `src/sim/contract/types.ts` l.2240 and the rules write it at `src/sim/boss/warlord-la8.ts` l.549.
+  MEASURED: `tests/sim/integration/place.test.ts` 9 of 9 (l.172 the real loop; l.253, l.264 the bed's line;
+  l.299), `tests/sim/boss/warlord-la8-standard.test.ts` 11 of 11 (l.102 null where no place passes; l.169
+  the real loop), `tests/sim/contract/boss-standard.test.ts` 6 of 6. The test's own line of l.299's ride:
+  LA8.9 fight 2, seed 20261202: by the corner the signature's word and the contract's are both NO PLACE; in
+  the middle both (0, 0). LEFT: the riders' sheet prints nothing of it (searched `bots/table.ts`,
+  `stats.ts`, `record.ts`, `play.ts` for `no place` and `standard`: one hit, the normal curve's in `stats.ts`
+  l.5), which ruling (b) does not ask.
+- NOT RUN: the whole list, tsc, the build, any ride of a bot. No MANIFEST and no stored ride moved.
