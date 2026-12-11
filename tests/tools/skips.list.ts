@@ -382,10 +382,12 @@
 // hurts the knight lie where the fuse was lit (src/sim/enemies/sapper.ts l.203 to l.207). FAIL_FIRST: a Sapper
 // the knight felled on a step a blast's hit did not fell it waits a link's delay (the same file, `died`,
 // l.259). Whoever cures one takes its mark and its row out in the sha of the cure.
+// (Dec 10, 2026, 11:57 PM MT, the keeper's mail: their rows are O2991, FAIL_APART, and O2992, FAIL_FIRST, the
+// owner of both the enemies' builder by the lead's pm238 (g); `lifts` is set to them.)
 // TAKEN OUT (Dec 11, 2026, the enemies' builder, in the sha of the cure of both, src/sim/enemies/sapper.ts, by the
 // lead's ruling en54 of Dec 10, 11:56 PM MT, "turning his two rows of the skips list as you go"): the two rows
-// of tests/sim/integration/fuse-ride.test.ts, FAIL_APART (`planted`: no push moves a Sapper in its fuse) and
-// FAIL_FIRST (`blastBodies`: a blast that does not fell a Sapper leaves it no tick). Both clauses are plain now.
+// of tests/sim/integration/fuse-ride.test.ts, FAIL_APART (O2991; `planted`: no push moves a Sapper in its fuse) and
+// FAIL_FIRST (O2992; `blastBodies`: a blast that does not fell a Sapper leaves it no tick). Both clauses are plain now.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
