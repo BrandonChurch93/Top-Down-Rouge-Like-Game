@@ -101,6 +101,43 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: THE TESTS' READER OF A BOX OF NO LENGTH READS IT AS THE RULES DO: ITS MIDDLE POINT ALONE (the boss's builder's finding of 10:44 AM MT in `tests/sim/boss/role-helpers.ts`; the lead's br199; written 12:44 PM MT, Dec 11, 2026, clock read)
+
+THE FINDING (the boss's builder, not touched by him): `awayFrom` of `tests/sim/boss/role-helpers.ts` read a
+box of no length (hx and hy nothing) as a round of its half width, `Math.hypot(...) - s.w`. The rules read
+it as its middle point alone, with no width (src/sim/rider/geometry.ts, boxTouchesRider's pick and
+shapeAway; src/sim/boss/lords/geometry.ts, inShape). `inside` and `wayOutByTrying` of the same file read a
+box through `awayFrom`, so all three were wrong together: a place up to the half width from the middle
+was called hurt that the game calls clear.
+
+THE COUNT FIRST, MEASURED by a probe (one line on that branch that wrote the test's name to a file; never
+committed; the helper put back and proved by cmp), alone on my machine, 12:18:52 to 12:41:23 PM MT, over
+the whole of `tests/sim/boss` (403 files) and the 10 files outside it that take one of the three names from
+the helper: NO TEST REACHES THAT BRANCH but the new file below. So no clause of any test leaned on the
+fault, and none is turned by the cure.
+
+THE FAILING TEST FIRST: new `tests/sim/boss/role-helpers-box.test.ts` (4 tests): a box of no length made by
+the contract's shapeBox of two equal ends: `awayFrom` is the distance to the middle and what the rules'
+shapeAway says; `inside` holds at the middle and nowhere else, as boxTouchesRider touches a rider of no
+radius; and for boxes with a length (shorter than wide, square, longer; six turns) the helper agrees with
+the rules' two readers at 42 places each. MEASURED before the cure, 12:18 PM MT: 2 failed ("expected -1 to
+be +0"; "way 0, 0.25 of the half width: expected true to be false"), 2 passed.
+THE CURE, one line of the helper: `if (half === 0) return Math.hypot(p.x - s.x, p.y - s.y);`.
+
+MEASURED after the cure:
+- on the tree with the probe's line, the run of the count: 413 files; 7,009 tests: 6,868 passed, 1 failed,
+  131 skipped, 9 todo. The one: `tests/scenes/level/muster-march.test.ts` (the scene builder's), "the ride
+  saw the band: expected 0 to be greater than 0": the red this line has carried since O2045 (below), cured
+  by his b3c4ac56 of the same round; it reaches no box of no length (the probe's file names it not).
+- on this head's own tree, alone, 12:42:06 to 12:42:53 PM MT: `tsc --noEmit` 0; `node tools/skips.mjs
+  --check` exit 0; the 26 files of `tests/sim/boss` that call one of the three names, the new one among
+  them: 750 tests, 741 passed, 0 failed, 6 skipped, 3 todo.
+NOT RUN on this head's own tree: the whole of `tests/sim/boss` (run with the probe's line in, as above; the
+two trees differ by that line and its import), the whole `npm test`, `npm run build`.
+`src/data/MANIFEST.json` not moved; no stored ride moved; no line of `src/`. Free disk: 3,257 MB.
+
+WHAT A PLAYER SEES: nothing; a reader of the tests alone.
+
 ## J2: O3041, SWEEP 7, THE LINES BOTH BOSSES RUN: 40 CHANGES, 33 CAUGHT, 7 STOOD; FOUR HELD NOW BY TESTS, ONE BY THE FACT IT LEANS ON (the lead's br192, br196 and br199, Dec 11, 2026; written 12:16 PM MT, Dec 11, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
