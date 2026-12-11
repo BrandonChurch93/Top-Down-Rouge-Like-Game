@@ -1,5 +1,66 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O3009, THE DOORS: 24858f3f on agent/tools-o3009 over the prober's join 5715a795; AND O3028 RIDDEN AGAIN ON MAIN 567ee9a4. Dec 11, 2026, 7:53 to 8:25 AM MT
+
+THE ORDERS: the keeper (7:57 AM): next rows O3028, then O2897, then O2895. The lead's tb212 (7:58 AM): O3126 read and named for the seventh; "Build the doors of O3009 over his head on your own line when he names it; it lands only with that write." K1 (8:01 AM): the one head 5715a79529601e8292ef2f3f223c913c43f033fc on agent/packs-menus-most (860c6ba1 first parent, main 567ee9a4 second; the two records as main holds them).
+
+### The keeper's three rows, by my own reading (mailed to him 7:59 AM)
+
+- O3028: the measure stood since 1:49 AM (the section of that hour below), on main caf5e0f3. Ridden again on 567ee9a4 (next heading). The data's builder (8:00 AM): "I wait on NO figure of yours"; his line to the keeper was a slip; O3017 waits on the lead's word whether a cure is ordered.
+- O2897: done Dec 10, 8:19 PM, agent/tools-o2897 79d86f6b821844ac9f138d408bc736d79b1cefe5. MEASURED now: not under main 567ee9a4 (`git merge-base --is-ancestor`, exit 1); main holds six of the seven -held tests with my ids and tests/ui/O573-held.test.ts with another (3a14de4d against my a0f6752a).
+- O2895: built Dec 10, 10:07 PM, agent/tools-rings c6dbf661cf23f2733717d12017c289c395faa75c (with O2894), listed for the sixth by the lead's tb195. MEASURED now: not under main; main's package.json names no page-opens.
+
+### O3028 on main 567ee9a4's built page. MEASURED, 8:00:47 to 8:08 AM, each run alone
+
+The same probe (`/tmp/g/o3028/late567.mjs computer <tag>`, in no branch), line (150 ms, 500,000 B/s down), window (computer 1280x720), seed 7 and hand as at 1:17 to 1:48 AM; the page: dist built 7:51 AM from 3ad0257e (src, config, pipeline of main 567ee9a4); the server: serveDist of O3018 (645c0eb7's tools/browser.mjs, tools/lib.mjs, tools/lib/host-sends.mjs copied to a scratch folder, O3018 being on no main) with the record made by hand of the lead's words of the host (1,033 rows of 1,037 files). The built page moved between the two mains: 1,030 files then, 1,037 now, 23 of the same name with other bytes (7 sheets of land 1 and common among them).
+
+| run | press to ride stands | press to first step | asked between press and ride |
+|---|---|---|---|
+| m567-built (as built) | 92,301 ms | 93,211 ms | 276 asks, 44,705,845 B |
+| m567-late (the 125 free, asked again at the first step) | 57,174 ms | 57,993 ms | the same 276 |
+| caf5e0f3, as built (3 runs) | 92,625 to 92,793 | 93,267 to 93,455 | 279 asks, 44,810,007 B |
+| caf5e0f3, the 125 free (2 runs) | 57,507 to 57,580 | 58,149 to 58,208 | |
+
+- 35.2 s saved, as then. No file asked of the server twice. The 125 let through at the first step: 125 came, 0 failed, 17,290,222 B, the last 39.6 s after the asking. All 125 paths of the data's builder's list (of caf5e0f3) stand in today's dist.
+- The ride's first 120 s: as built 929 gaps, middle 116.7 ms, 99 in 100 under 250 ms, the three longest 366.7, 350, 316.7 ms; long tasks 4, 244 ms in all. With the 125 late: 953 gaps, middle 116.7 ms, 99 in 100 under 233.3 ms, longest 316.6, 300.1, 266.7 ms; long tasks 8, 718 ms in all, 5 in the first 45 s (329 ms), the three over 100 ms at +99 to +101 s.
+- THE LIMITS stand as written at 1:49 AM: software drawing (a frame each 117 ms), an emulation and no late loader, a hand record and no true host. One run of each kind; the phone NOT run again.
+
+### O3009: the doors, built in the prober's two files
+
+THE HEAD: 24858f3fe81a7b94fe1e992ace9e592235fd2bbe on agent/tools-o3009, pushed 8:24 AM, read back by `git ls-remote`. Over 5715a795: bb178c80 (the merge of my red b1b41f58, written from main caf5e0f3; adds tests/tools/picture-record-tree.test.ts alone), f3f3646777f996dde3f98ccf83ee28ac824e3785 (RED FIRST, four cases more), 24858f3f (the cure). The base was laid by K1's road: fetched by its full sha; `git diff-tree -r --no-renames` gave 6 paths, 4 ids lacking, fetched in one fetch; the checkout under the flag.
+
+WHAT MOVES against 5715a795 (MEASURED, `git diff-tree -r --no-renames --name-status`): M src/app/doorways/picture-memory.mjs, M tests/doorways/picture-memory-check.mjs, A tests/tools/picture-record-tree.test.ts. Against main 567ee9a4: no path named PICTURE-MEMORY.
+
+WHAT IS BUILT (src/app/doorways/picture-memory.mjs):
+- `BUILT_FROM`: index.html, src, public, config, vite.config.ts, package-lock.json, pipeline/art/boot-list.mjs, assets-src/body-*/top.json, assets-src/body-*/release.json.
+- `treeNamed(root)` -> `{ name, of, uncommitted }`: `git ls-tree HEAD -- <the whole paths>` and, for a path with a star, `git ls-tree -r HEAD -- <the folder before the star>` filtered to the files that fit; each call with `--no-optional-locks` and GIT_NO_LAZY_FETCH=1; a star's name is the sha256 of each fitting file's path and git's id; `name` the sha256 of all; `uncommitted` by `git status --porcelain -z --untracked-files=all`, the stars as `:(glob)`.
+- `pageRecordText(windows, played, menus, playedOn)`: writes `played_on` and `played_on_what` where a name is given; with none the text is byte for byte what it was.
+- `readPlayedOn()`, `recordTreeSaid(playedOn, here)`, and `--check` prints `picture-ledger: SAID  ...` a line a thing, then `picture-ledger: N line(s) said, not judged`, and ends as it ended.
+- tests/doorways/picture-memory-check.mjs: `--write` hands `treeNamed()` to `pageRecordText` after `menusRecord`.
+
+A FIND WHILE BUILDING: the page takes in files outside src, public and config. src/world/bodies/top.ts l.19 and src/world/bodies/sight.ts l.23 glob `../../../assets-src/body-*/top.json` and `release.json` (17 files fit on this tree, of 13,798 under assets-src). vite.config.ts l.5 reads pipeline/art/boot-list.mjs (the prober's line of 12:45 AM), which imports no file of the tree. The test walks the relative imports from vite.config.ts (not into tools/) and from the page's entry (713 files reached at the probe, none outside the paths, none of tests/), and reads every `import.meta.glob`.
+
+THE PROBER'S QUESTION OF 12:46 AM (does the bundle hold tests/world/marks/raster.ts?): NO. MEASURED: 0 scripts of dist hold "a mark lays no picture", "the test reads no shape" or "the test reads no rim"; src/world/marks/dev is imported by no file the entry reaches.
+
+MEASURED on the head, each alone:
+- The red on f3f36467: `npx vitest run tests/tools/picture-record-tree.test.ts` exit 1, 23 failed, 1 passed (24). With the stand-in of six paths (the doors of 12:36 AM adapted, not committed): 3 failed, 21 passed. On 24858f3f: exit 0, 24 passed.
+- `node src/app/doorways/picture-memory.mjs --check`: exit 0; "picture-ledger: SAID  pipeline/PICTURE-MEMORY.page.json names no tree it was played on ..."; "1 line said, not judged"; PASS.
+- `treeNamed()` on my cut clone: 642 ms, nine paths named.
+- `npx tsc --noEmit -p .` exit 0. `node tools/skips.mjs --check` PASS (168 rows). `npm run build` exit 0, 8:23:49 to 8:24:24 AM; 0 scripts of dist hold `played_on` or `ls-tree`.
+- `node tools/page-opens.mjs 567ee9a466656a93f6da0c69238ac5473a6f54e5`: exit 0, last line "page-opens: PASS: this head moves no read of the page: nothing built, no page opened (--always builds and opens it all the same)".
+- THE LISTS, 8:17:12 to 8:22:47 AM, alone: `npx vitest run tests/tools` and the 26 other test files that name picture-memory (/tmp/g/q/o3009-names.txt): 73 files, 69 passed, 4 failed; 1,258 passed, 9 expected fail, 35 failed; 327 s. The four: tests/data/mutation-pictures.test.ts (6 of 16), tests/world/sheets/pictures.test.ts (7 of 11), tests/world/sheets/items.test.ts (6 of 23), tests/world/bodies/baked.test.ts (16 of 27): ENOENT under assets-src (pictures my sparse lines do not lay) and lists that follow from it. THE SAME 35 FAIL with the prober's two files checked out as 5715a795 holds them (those 4 files run again so: 35 failed, 42 passed), so they are the cut tree's and not this head's. On a whole tree: NOT RUN (K1's sparse rule; said to him).
+
+THE PICKS (each marked PICK in the file):
+1. The tools that RUN the build (tools/build.mjs, tools/config-env.mjs, tools/lib.mjs, tools/node20.mjs) are not paths the page is built from: a rev of the tools turns no record into a record of another tree. No plan line names what a page is built from; the prober left the build's own hand to me (12:45 AM). To undo: add `tools` to BUILT_FROM and cut the filter in the test.
+2. A star stands for one name between two edges of a folder, no more; a path with a star is named by the files that fit, not by the folder (assets-src whole would say another tree at every painter's commit).
+3. As at 12:36 AM: the name is of the commit checked out (HEAD) with the uncommitted paths said beside it, not of the files on disk.
+
+NOT TOLD by the name, as before: a dist/ built from another tree and played later. NOT RUN: the played check (with or without --write: the write is a round's, on its own laid tree, by pr91), whole npm test, the gate, marks, the pack makers, a whole tree. NOT DONE: the record names no tree until that write.
+
+HANDED: to the lead 8:24 AM, to the prober 8:25 AM (one head to him before the landing builder, his term 6). The landing builder is not told by me until the prober's word.
+
+ALSO: K1's reading of 8:02 AM (`git var GIT_AUTHOR_IDENT`, `GIT_COMMITTER_IDENT`): both begin Brandon Church with the noreply address; no answer owed.
+
 ## O3119 AND O3126 HANDED IN; O3009 STOPPED FOR THE PROBER'S HEAD; THE KNOT OF O3074 WITH 052dd80e. Dec 11, 2026, 7:11 to 7:52 AM MT
 
 ### O3119: the play proof brings a card its list cuts into view. HAND-IN agent/tools-o3119 = d3c551bd5c4bede87f3779673a31527cb1289e63 (over O3074's dfa39320)
