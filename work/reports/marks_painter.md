@@ -42,6 +42,35 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 230, 11:07 PM MT, Dec 10: THE SWEEP OF sweep.ts, FIRST JUDGING: THE HEAD'S WEDGE OF A SWEPT CONE'S STRIKE IS NOW READ FROM ITS PARTS. TESTS ALONE, NO PAINTER IS CHANGED.
+
+Clock read: 11:07:51 PM MT. The step is mp168's sweep of my own files (tests alone).
+
+WHERE THE SWEEP STANDS
+- sweep.ts, first pass ended: 918 changed copies; 347 failed a test, 571 passed the quick tests. Of the 571, 544 have slow tests not yet asked (500 of them sweep.test.ts); 27 had none left and are judged here. List: `out/work/marks/a36/sweep-lived.txt`.
+- The sweep rides on shapes.ts now. wall-cut.ts, the slow pass: 332 rows of 659 done.
+
+THE 27 (sweep.ts l.416 to 425: the head's wedge of a strike and its two pale lines)
+- The head was asked only through the game's painter, on cones with no hole, the part's angle within a half turn of the cone's. Nothing asked a part whole turns round, a cone with a hole, or the pale lines' start and end.
+
+WHAT: one new file, `tests/world/marks/sweep-head-strike.test.ts`, 5 rows.
+- A guard: the word asks the head.
+- A part whole turns round from the cone's angle is the same wedge; one that reaches outside the cone is not laid.
+- The wedge is one sector from the point, or from under a hole's line, to under the rim.
+- The two pale lines: inward of the two sides, a pale line wide, from where they fit (or from under the hole's line) to under the rim.
+- No pale line where none is handed, where its width is nothing, or where the two never fit.
+
+MEASURED
+- tsc 0 before the run. The new file with limits.test.ts: 2 files, 174 passed (`out/work/marks/a36/p2.log`).
+- The 27, each alone in shadow s6: 23 fail a row, 4 stand (`out/work/marks/a36/wrong.txt`). sweep.ts put back and compared the same.
+- The four that stand: two sit exactly on a border to the last digit of a sum (l.417, l.425); two change nothing that is laid (l.424: with no hole the start is asked as less than nothing, and where the lines fit is the greater). Left as they are, and named in the test's head.
+- `node tools/skips.mjs --check`: PASS.
+- NOT RUN: THE LIST and the build (a test file alone, as at MARKS 226 and 228; the sweep rides). The file is added to my list's file for the next chain.
+
+MY OWN FAULT: the first writing left one wrong change standing that a row could reach (a hole between the paint's breadth and 1 L); one more hole was added to the row.
+
+OWED, named to the keeper: none new.
+
 ## MARKS 229, 10:57 PM MT, Dec 10: ROW O2707 (a cone wider than a half turn, with a hole, its gap narrower than the paint): THE CURE IS BUILT AND MEASURED IN A SHADOW, NOT YET LAID INTO THE TREE. THE RECORD ALONE IN THIS COMMIT.
 
 Clock read: 10:57:01 PM MT. No painter and no test of the tree is changed by this commit.
