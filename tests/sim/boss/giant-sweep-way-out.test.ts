@@ -48,6 +48,16 @@
 //    clause holds that fact by the settings' names: should a width move so that a blow can lie over such a
 //    stand, it turns red and the stand's ticks are owed a scene of their own.
 //
+// 5. A STRIDE STRAIGHT DOWN THE GROUND, ACROSS ITS LINE OF NO HEIGHT (wayOutOf's ride, ridesTo: "Held where
+//    he is, by a solid's face or in the corner of a solid and the wall: he gets no nearer", told by how far a
+//    stride moved him, in both parts). Sweep 9's change added the two heights of a stride where it takes the
+//    one from the other (`next.y - y` to `+`): a knight who truly stood held was still refused, when his
+//    ticks ran out, and it stood; but a stride straight along y from half a stride on one side of the line
+//    y = 0 to half a stride on the other moved him by nothing in that sum, and he was called held. The ring
+//    of the fixture lies about that line. The scenes: a knight under a round mark, straight above its
+//    nearest clear place, a blow of another body far off so that his ride is read by its ticks; from half a
+//    stride above the line, and from two other heights, a way; with a reach short of the ride, none.
+//
 // No number of the game is typed: every size is a share of the reach, of the knight's hurt circle, of the
 // boss's body or of a width of the settings. The angles are the test's own, off the axes so that both parts
 // of every place count.
@@ -215,6 +225,52 @@ describe("the way out past a far corner of a fan (ENEMIES-bosses.md l.144: the c
         expect(asked(toRound + between), what).toBe(true);
         expect(asked(toRound - between), what).toBe(false);
       }
+    }
+  });
+});
+
+describe("a ride straight along the ground's second part, across its line of no height (ENEMIES-bosses.md l.144; wayOutOf's ride by time)", () => {
+  it('a knight straight above the nearest clear place of a round mark rides down to it whatever his height over the line y = 0, half a stride above it too, where one stride lays him as far below; with a reach short of the ride he has none', () => {
+    /** His heights over the line, in strides: the half is the one a stride mirrors across the line; the others are the test's own. */
+    const HEIGHTS = [1 / 2, 1 / 4, 2] as const;
+    /** How far from the ring's middle the boss and the far blow stand, a share of the ring; how deep under the mark's middle he stands, a share of its radius. The test's own. */
+    const FAR = 3 / 4;
+    const DEEP = 3 / 4;
+    for (const height of HEIGHTS) {
+      const lay = (which: 'the reach for it' | 'a reach too short'): boolean => {
+        // The boss stands far off on the line across his way (turned by nothing: the ring's own first part), the blow of another body across the ring from it.
+        const s = scene((ring) => at(ring, 0, ring.r * FAR));
+        // The scene needs the line inside the ring: the ring's middle lies on it.
+        expect(s.ring.y, which).toBe(0);
+        const knight = { x: s.ring.x, y: height * s.stride };
+        const r = s.fromDamage;
+        const deep = r * DEEP;
+        // The mark's middle straight above him: its nearest clear place lies straight below him, on the mark grown by the clear distance.
+        const mark: Shape = { kind: 'circle', x: knight.x, y: knight.y + deep, r };
+        const grown = r + s.fromDamage;
+        const ride = grown - deep - s.half;
+        // A ride is owed, of more strides than one, and the first of them crosses the line from the half.
+        expect(ride, which).toBeGreaterThan(s.stride * FEW);
+        const reach = which === 'the reach for it' ? ride + s.stride * FEW : ride - s.stride * FEW;
+        const tellS = s.margin + reach / s.speed;
+        // No other clear place is in that reach. The floor's edge and the boss's body lie farther.
+        expect(s.ring.r - s.half - away(knight, s.ring) - s.half, which).toBeGreaterThan(reach + s.stride);
+        expect(away(knight, s.body.pos) - s.body.radius - s.half * 2, which).toBeGreaterThan(reach + s.stride);
+        // And so do the places where a line of sight past the boss's body crosses the grown mark: such a line
+        // leaves him within the body's own angle of the way to the boss, twice that here, and the grown mark
+        // lies farther from him along it than his reach.
+        const shadow = Math.asin((s.body.radius + s.f.data.number('rider_body_radius_L')) / away(knight, s.body.pos)) * 2;
+        const down = Math.sin(shadow);
+        const along = Math.sqrt(deep * deep * down * down + grown * grown - deep * deep) - deep * down;
+        expect(along - s.half, which).toBeGreaterThan(reach + s.stride);
+        // The far blow hurts through the strike: his ride is read by its ticks. Its ground, grown, lies off his whole way.
+        const off = at(s.ring, TURN / 2, s.ring.r * FAR);
+        expect(away(off, knight), which).toBeGreaterThan(s.fromDamage + s.hurt * 2 + reach + s.stride);
+        blow(s, { kind: 'circle', x: off.x, y: off.y, r: s.hurt }, s.now - 1, s.now + s.f.ctx.ticks(tellS) + 1);
+        return FRAME.wayOut(s.f.state, s.f.ctx, s.fight, knight, tellS, [mark]);
+      };
+      expect(lay('the reach for it'), `${height} of a stride above the line`).toBe(true);
+      expect(lay('a reach too short'), `${height} of a stride above the line`).toBe(false);
     }
   });
 });

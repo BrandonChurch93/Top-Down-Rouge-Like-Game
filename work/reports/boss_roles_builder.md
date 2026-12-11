@@ -101,6 +101,103 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 9, THE LINES BOTH BOSSES RUN: 40 CHANGES, 31 CAUGHT, 9 STOOD: 2 HELD NOW BY TESTS (A STRIDE ACROSS THE GROUND'S LINE; THE TIP OF A STANDING CONE), 1 BY A FACT A TEST NOW HOLDS, 2 AN EQUALITY AND A TIE, 4 CHANGE NOTHING BY READING (the lead's br192, br199 and br200, Dec 11, 2026; written 2:12 PM MT, Dec 11, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
+262 files. NOT RUN under a change: the 47 slowest files of the folder and every test outside
+`tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept. The verdict is an exit code.
+
+SWEEP 9, MEASURED, 1:05:06 to 2:00:37 PM MT, on the tree of 55a33c3a: 40 changes drawn by seed 9 from the
+238 lines the eight sweeps left (index.ts 37, kit.ts 1, beats.ts 2); CAUGHT 31 (list 1: 28; list 2: 3,
+index.ts l.3834 and l.3950, beats.ts l.251); STOOD 9; none hung. After every change the file was put back
+and compared with the kept copy (cmp); at the end the three files the same bytes.
+BESIDE THE RUN, said as the rule asks: no test, no tsc, no build and no edit of the tree; READS ONLY: file
+reads of my own tree, thirteen `gh api` reads of files of main 567ee9a4 (six at 1:14 PM, seven at 1:29 PM,
+into /tmp), two `git log` and one `git show --stat` under the no-fetch flag (1:53 to 1:56 PM), and mails
+(the floor reader's two rows; the lead's question of br200; the enemies builder's question on a file that
+is not mine). A read could at most have slowed a test into its time limit, which would count a change
+CAUGHT that stood, never the other way; the nine that stood stood on the whole of both lists.
+
+THE NINE THAT STOOD:
+1. `index.ts` l.1496, ridesTo (the ride of the way-out check), `const my = next.y - y` to `+`: HELD NOW BY
+   A TEST. The line tells a knight held where he is by how far a stride moved him. With the change a
+   knight truly held was still refused, later, when his ticks ran out; but a stride straight along y from
+   half a stride on one side of the line y = 0 to half a stride on the other moved him by nothing in that
+   sum, and he was called held: no way out where he has one. The ring of a fight lies about that line.
+   HELD: `tests/sim/boss/giant-sweep-way-out.test.ts`, a fifth test: a knight under a round mark, straight
+   above its nearest clear place, a blow of another body far off so that his ride is read by its ticks; from
+   half a stride above the line and from two other heights, a way; with a reach short of the ride, none. The
+   test says of its own scene that no other clear place is in his reach (the floor's edge, the boss's body,
+   the places where a line of sight past the body crosses the grown mark). RED with the change ("0.5 of a
+   stride above the line: expected false to be true"); green without. STATED (my probe in src, put back and
+   proved by cmp): the first scene I laid stood too, because such a crossing place lay in reach.
+2. `index.ts` l.2415, ruleEnded (the word a giant says to its land's rule as its inherited strike ends),
+   `y: fan.y + dir.y * fan.rOuter` to `-`: HELD NOW BY A TEST. The tip of a standing cone was laid on the
+   far side of the fan's point in its second part. It stood because the one test that reads the tip
+   (`land-rule-ask.test.ts`) keeps the knight on the line from the giant to the ring's middle, which is
+   the ground's first part where the giant entered: the aim has no second part there. HELD: new
+   `tests/sim/boss/giant-sweep-fan-tip.test.ts` (2 tests, the giant made of the Swarmer and of the Heavy):
+   the knight in the cone's range to either side of that line, both parts of the aim more than a quarter
+   of it; the place said at the strike's end is the tip of the fan that was told, to nine digits, and the
+   way said is its aim. RED with the change, both tests; green without.
+3. `kit.ts` l.517, giantGait, the table found by `header.includes('Behaviour') && header.includes('Speed')`
+   to `||`: BY THE DATA OF TODAY IT CHANGES NOTHING, and a test now holds the fact. Of the seven tables the
+   data keeps of the enemies' sheet one alone (the second) has either column, and it has both (STATED by my
+   probe, then held). HELD: new `tests/sim/boss/giant-sweep-gait-table.test.ts` (1 test): the first table
+   with either column is the first with both, and it gives every giant that is built a gait. Should the
+   sheet gain a table with one of the two columns before it, the test turns red and the line is owed a
+   scene.
+4. `index.ts` l.1306, farFrom, `if (best < 0 || d < best) best = d` to `<=`: a tie; it writes the value
+   that stands. Changes nothing, by reading.
+5. `index.ts` l.2251, inheritedRange, `away <= ...rangeL` to `<`: an equality at the range's far edge, a
+   knight at that distance to the last bit. No test laid.
+6. `index.ts` l.3338, wayRound, `(0 - n.y) * own.round` to `/`: on that line `own.round` is 1 or -1 (it is
+   written 0, 1, -1 or its own negative, l.3290, l.3340, l.3371, l.4582, and the line stands under `if
+   (own.round !== 0)`), and a number times 1 or -1 is that number over 1 or -1 to the bit. Changes nothing,
+   by reading.
+7. `index.ts` l.3383, holdInRing, `out > most && out > 0` to `>=`: the second half differs only for a body
+   on the ring's very middle that is wider than its ring (`most` under nothing); the first half says the
+   rest. A guard against a division by nothing; no ring of the data is narrower than its boss (STATED: the
+   fixture's ring 6 L, its body 0.6 L). Changes nothing, by reading.
+8. `index.ts` l.4514, sayFight, `fight.enemyId >= 0` to `>`: a body's id is 1 or more
+   (src/sim/contract/state.ts l.349, `nextId: { enemy: 1`) and a fight with no body holds -1 (l.4600).
+   Changes nothing, by reading.
+9. `index.ts` l.4715, the damage door, `if (guarded && dealt > 0)` to `>=` (the Golem's block as a
+   moment): the door turns away a hit of nothing and a body with no health on its first line (l.4645), so
+   on this line what was dealt is more than nothing while the guard's share is (`GuardMultiplier`, held
+   over nothing by `giant-guard.test.ts`, "the data of the guard"). Changes nothing, by reading. STATED: a
+   test I laid for it (a hit of nothing on the Golem's guard) stayed green with the change and was taken
+   out again, not committed. And the moment is keyed to the Golem of land 4 alone
+   (src/data/sound-triggers.json): no line of the first land's bosses either way.
+
+MEASURED on this head's tree, alone, 2:08:58 to 2:09:22 PM MT: `tsc --noEmit` 0; the nine sweep files, the
+tests' reader's file, `land-rule-ask.test.ts`, `giant-guard.test.ts` and `giant-gait.test.ts`, 13 files,
+115 passed, 0 failed, 0 skipped; `node tools/skips.mjs --check` exit 0. NOT RUN on this head: the whole of
+`tests/sim/boss` (no merge and no line of src; the head differs from 55a33c3a by two new test files, one
+test more in a third and this record), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not
+moved; no stored ride moved; no line of `src/`. Free disk: 3,207 MB.
+
+WHAT A PLAYER SEES: nothing new; no line of the game is changed.
+
+BESIDE THE SWEEP, THE LEAD'S QUESTION OF br200 (the ice fault, the keeper's row O3162), answered at 1:30 PM
+MT to him and to the weapons builder, READ on main 567ee9a4, no test run, nothing written in src. The
+frame's word for a role (index.ts showFight): pose = the bag's own pose word, else its phase word;
+act.state = tell or strike only in those two phase words, recover in recovery, move in every other. Where
+a role is unheld and act says neither tell nor strike and the pose is none of entry, break, graft, sign:
+(1) a signature's beat, all five roles: the phase word is `beat` for the whole beat (beat.ts), its part
+lives only in the bag; in the beat's tell and strike act.state = move, pose = `beat`, and the same pose
+stands through the parts where the role does take the hold (come, recovery, stand); (2) the Bombardier's
+wind-up: act.state = move, pose = `windup`; (3) the tick before a role's first attack: act.state = move,
+pose = `start` (the hold is not asked on it). My pick, the lead's to rule: the weapons' frame reads `beat`
+as it reads `sign`, `windup` and `start` as no hold; no src of mine moves before his word.
+
+THE NINE SWEEPS TOGETHER: 368 changes; 318 caught, 1 hung, 49 stood; of the 49, 21 held now by tests, 5 by
+the fact they lean on, 17 equalities or ties read or probed, 4 that change nothing by reading, 2 no line of
+the first land's bosses.
+WHAT IS LEFT: of the lines both bosses run, by the Giant's set, 198 of 480 (index.ts 184, kit.ts 7,
+beats.ts 7).
+NEXT: sweep 10.
+
 ## J2: O3041, SWEEP 8, THE LINES BOTH BOSSES RUN: 39 CHANGES, 38 CAUGHT, 1 STOOD, HELD NOW BY A TEST: THE WALL SHUTS A SOLID'S SIDE ON THE LEVEL LINE TOO (the lead's br192, br196 and br199, Dec 11, 2026; written 1:05 PM MT, Dec 11, clock read)
 
 THE ROW OF THE HEAD BEFORE: the cure of the tests' reader of a box of no length (8999b048, below) is the
