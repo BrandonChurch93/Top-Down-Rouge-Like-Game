@@ -20,7 +20,11 @@ living step make a row of their own, a cell every `gone=` steps (2 where none is
 there, a cell says `gone`, and what it shows is the dead item the scene keeps of the body. `past=<n>` with
 `close=frozen`: so many pictured steps after the last frozen one, where one is not enough (a body felled while
 frozen: the first steps of its fall, large). The head says the body's last living step and what the rules showed of
-it then, and the record holds both (`goneSteps`, `felledShown`).
+it then, and the record holds both (`goneSteps`, `felledShown`). `close=gone:<n>`: the steps after the last living
+one again, large (the fall);
+`close=gone:<n>:<from>[:<to>]`: of those, the steps from one named to one named alone (a fall that the game's own
+screen covers at its first steps, or that is over long before the last picture). A body felled AFTER the play (in
+the walk out of it) is said so in the head, with how many steps after the play's last state.
 A RUN THAT TOOK A PICTURE EVERY SECOND STEP (`--every 2` of regular-steps.mjs; STEPS.json's `every`): every count of
 this sheet is still in STEPS OF THE RIDE, so each of the numbers above must be a multiple of the run's own and each
 state's first picture must be its first step, or no sheet is written; the row's head says how many steps the state
@@ -100,7 +104,7 @@ def main():
     if len(sys.argv) < 7:
         sys.exit(__doc__)
     folder, part, body_name, card_words, ride_words, seen = sys.argv[1:7]
-    every, close, cut, per_row, slug, past = dict(EVERY), None, None, 12, '', 1
+    every, close, cut, per_row, slug, past, reach = dict(EVERY), None, None, 12, '', 1, []
     given = {}   # the words of the card and of the hold, where the line gave them: the record keeps them
     words_of, held_by = dict(WORDS), 'The ice and the pose of a held body are laid by src/world/bodies/ice.ts and clip.ts; the keys under them are this body\'s.'
     for a in sys.argv[7:]:
@@ -109,6 +113,7 @@ def main():
             every[k] = int(v)
         elif k == 'close':
             close = (v.split(':')[0], int(v.split(':')[1]))
+            reach = [int(n) for n in v.split(':')[2:4]]   # `close=gone:<n>:<from>[:<to>]`: the steps of the fall named, not all of them
         elif k == 'cut':
             cut = [int(n) for n in v.split(',')]
         elif k == 'row':
@@ -187,7 +192,11 @@ def main():
     fell = [f['step'] for f in frames if f.get('gone')]
     if fell:
         was = facts['play'].get('felledShown') or []
-        head.insert(2, f"HE IS FELLED IN THIS PLAY: his last living step is {facts['play']['lastLivingStep']}, and the rules showed him {'FROZEN' if 'frozen' in was else 'not frozen'} at it ({', '.join(was) or 'nothing shown'}). From step {fell[0]} to {fell[-1]} the rules hold no such enemy: a cell of such a step says `gone`, and what stands there is the dead item the scene keeps of him, drawn by his own painter (his fall).")
+        ended = max(e for _, e in span.values())   # the last step of this play's last state
+        living = facts['play']['lastLivingStep']
+        then = sorted({f['state'] or 'no card' for f in frames if f['step'] > ended and not f.get('gone')})   # what the rules held of him between the play and his death
+        when = 'IN THIS PLAY' if living <= ended else f"{living - ended} STEPS AFTER THIS PLAY (its last state ends at step {ended}; of the steps after it the rules say {', '.join('`' + t + '`' for t in then)})"
+        head.insert(2, f"HE IS FELLED {when}: his last living step is {living}, and the rules showed him {'FROZEN' if 'frozen' in was else 'not frozen'} at it ({', '.join(was) or 'nothing shown'}). From step {fell[0]} to {fell[-1]} the rules hold no such enemy: a cell of such a step says `gone`, and what stands there is the dead item the scene keeps of him, drawn by his own painter (his fall).")
     head_lines = [(l, i) for i, t in enumerate(head) for l in wrap(probe, t, small, width - 2 * PAD)]
     title = f'DUSK KNIGHT, WORK IN PROGRESS: {body_name}, {card_words} at play, step by step'
     if close and close[0] == 'frozen':
@@ -195,6 +204,12 @@ def main():
         if not at:
             sys.exit('regular steps sheet: `close=frozen` and the rules show the body frozen at no pictured step')
         close_cells = frames[max(at[0] - 1, 0):at[-1] + 1 + past][::close[1] // took]
+    elif close and close[0] == 'gone':
+        if reach and close[0] != 'gone':
+            sys.exit('regular steps sheet: a first and a last step are words of `close=gone` alone')
+        close_cells = [f for f in frames if f.get('gone') and (not reach or reach[0] <= f['step'] <= (reach[1] if len(reach) > 1 else f['step']))][::close[1] // took]
+        if not close_cells:
+            sys.exit('regular steps sheet: `close=gone` and no picture after a last living step (the run took no `--after`)')
     else:
         close_cells = [f for f in frames if mine(f) and f['state'] == close[0]][::close[1] // took] if close else []
     n_rows = sum((len(c) + per_row - 1) // per_row for _, c, _, _ in rows)
@@ -219,8 +234,9 @@ def main():
             if i % per_row == per_row - 1 or i == len(cells) - 1:
                 y += ch + LABEL + GAP
     if close:
-        again = ('THE FROZEN STEPS, with the picture before the first and the picture after the last,' if past == 1 else f'THE FROZEN STEPS, with the picture before the first and the {past} pictures after the last,') if close[0] == 'frozen' else words_of[close[0]]
-        d.text((PAD, y), f'{again} AGAIN, a cell every {close[1]} steps; each pixel {TIMES} times (nearest)', font=font, fill=INK)
+        named = f' FROM STEP {close_cells[0]["step"]} TO {close_cells[-1]["step"]}' if reach else ''
+        again = ('THE FROZEN STEPS, with the picture before the first and the picture after the last,' if past == 1 else f'THE FROZEN STEPS, with the picture before the first and the {past} pictures after the last,') if close[0] == 'frozen' else 'THE STEPS AFTER HIS LAST LIVING STEP (his fall)' if close[0] == 'gone' else words_of[close[0]]
+        d.text((PAD, y), f'{again}{named} AGAIN, a cell every {close[1]} steps; each pixel {TIMES} times (nearest)', font=font, fill=INK)
         y += 30
         for i, f in enumerate(close_cells):
             x = PAD + (i % per_close) * (cw * TIMES + GAP)
@@ -248,7 +264,7 @@ def main():
               'rows': [{'state': name, 'steps': of, 'every': n, 'cells': [dict({'step': f['step'], 'sha256': f['sha256']}, **({'shown': f['shown']} if f.get('shown') else {})) for f in cells]} for name, cells, n, of in rows], 'seen': seen}
     if outside:
         record['frozenOutsidePlay'] = outside
-    if close and close[0] == 'frozen':
+    if close and close[0] in ('frozen', 'gone'):
         record['closeSteps'] = [f['step'] for f in close_cells]
     if fell:
         record['goneSteps'] = [fell[0], fell[-1]]

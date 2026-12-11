@@ -5,7 +5,8 @@
 //                                   no picture: every play of a card by an enemy of that look in the ride, by the rules
 //                                   alone: its steps, whether its body came in its tougher form, where it stands in the window at its first and last step,
 //                                   at which of its steps the rules show the body held in ice (Enemy.shown, `frozen`), and
-//                                   whether the whole of it stands inside the window
+//                                   whether the whole of it stands inside the window; and of a body's last play,
+//                                   where the body does not live to the ride's end, its last living step
 //   --nth 3                         the pictures of that play (its place in the list above, from 0)
 //   --every 2                       a picture every second step (1 where none is given)
 //   --lead 12 --tail 12             so many steps before its tell and after its recovery too (the walk in and out)
@@ -121,10 +122,20 @@ const iced = (pl) => pl.steps.filter((p) => p.shown.includes('frozen'));
 /** ... in words, where there is one: how many, the first and the last, and the states of the card they fall in. */
 const icedWords = (pl) => { const of = iced(pl); return of.length ? `; SHOWN FROZEN at ${of.length} of its steps, ${of[0].step} to ${of[of.length - 1].step} (${ORDER.filter((w) => of.some((p) => p.state === w)).join(', ')})` : ''; };
 /** The form in words: a regular that came in its tougher form says so (src/sim/contract/types.ts, Enemy.tougher). */
+/**
+ * A BODY FELLED: the last play of a body whose last living step lies before the ride's end says that step and how
+ * many steps after the play it is, so that --tail and --after can reach its fall (the rules hold no word of a death
+ * here: a body that leaves the ride's list otherwise would be said so too).
+ */
+const felledWords = (pl) => {
+  const life = lives.get(pl.id), end = life[life.length - 1].step, last = pl.steps[pl.steps.length - 1].step;
+  if (end >= replay.steps || life.some((p, i) => i > pl.at && p.state === ORDER[0] && p.step > last)) return '';
+  return `; ITS LAST LIVING STEP IS ${end}${end === last ? ', the last of this play' : `, ${end - last} steps after this play`}`;
+};
 const formOf = (pl) => `${pl.form}${pl.tougher ? ', TOUGHER' : ''}`;
 if (NTH === null) {
   say(`${plays.length} plays of a card by the look, ${plays.filter((pl) => pl.tougher).length} of them by a body that came in its tougher form, ${plays.filter((pl) => iced(pl).length > 0).length} with a step at which the rules show the body frozen; the feet inside the window at every step of ${plays.filter((pl) => pl.steps.every(inside)).length}`);
-  plays.forEach((pl, n) => { const f = pl.steps[0], l = pl.steps[pl.steps.length - 1]; console.log(`  ${n}: enemy ${pl.id} (${formOf(pl)}) \`${pl.card}\`: ${spans(pl)}; from ${R(f.x)}, ${R(f.y)} to ${R(l.x)}, ${R(l.y)} px; ${pl.steps.every(inside) ? 'inside the window throughout' : `outside the window at ${pl.steps.filter((p) => !inside(p)).length} of its steps`}${icedWords(pl)}`); });
+  plays.forEach((pl, n) => { const f = pl.steps[0], l = pl.steps[pl.steps.length - 1]; console.log(`  ${n}: enemy ${pl.id} (${formOf(pl)}) \`${pl.card}\`: ${spans(pl)}; from ${R(f.x)}, ${R(f.y)} to ${R(l.x)}, ${R(l.y)} px; ${pl.steps.every(inside) ? 'inside the window throughout' : `outside the window at ${pl.steps.filter((p) => !inside(p)).length} of its steps`}${icedWords(pl)}${felledWords(pl)}`); });
   process.exit(0);
 }
 const play = plays[NTH];

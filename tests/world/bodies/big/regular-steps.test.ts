@@ -118,7 +118,8 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
         expect(row.cells.length, `${part} ${row.state}`).toBe(Math.ceil(row.steps / row.every));
         for (const [i, c] of row.cells.entries()) {
           if (i > 0) expect(c.step - row.cells[i - 1]!.step, `${part} ${row.state}`).toBe(row.every);
-          expect(seen.has(c.sha256), `${part} ${row.state} ${c.step}`).toBe(false);
+          // after the last living step a picture MAY come twice: a still screen of the game's over the window, or the bare ground
+          if (row.state !== 'gone') expect(seen.has(c.sha256), `${part} ${row.state} ${c.step}`).toBe(false);
           seen.add(c.sha256);
         }
         if (!span) continue;
@@ -210,9 +211,9 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
       expect(rec.goneSteps![1], part).toBeLessThanOrEqual(rec.replay.steps);
       for (const c of gone[0]!.cells) { expect(c.step, part).toBeGreaterThan(lastLiving); expect(c.step, part).toBeLessThanOrEqual(rec.goneSteps![1]); expect(c.shown, part).toBeUndefined(); }
       for (const row of rec.rows.filter((r) => r.state !== 'gone')) for (const c of row.cells) expect(c.step, `${part} ${row.state}`).toBeLessThanOrEqual(lastLiving);
-      // the play's last state of the rules ends at the last living step: it is cut by the death
+      // the play's last state of the rules ends at or before the last living step (a body felled in its play, or in its walk after it)
       const spans = spansOf(rec.play.spans);
-      expect(spans[spans.length - 1]!.to, part).toBe(lastLiving);
+      expect(spans[spans.length - 1]!.to, part).toBeLessThanOrEqual(lastLiving);
       if (rec.felledShown!.includes('frozen')) {
         expect(rec.play.shownFrozen, part).toContain(lastLiving);
         expect(rec.close?.[0], part).toBe('frozen');
@@ -220,6 +221,16 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
         expect(rec.closeSteps!.filter((s) => s > lastLiving).length, part).toBeGreaterThan(1);
       }
     }
+    // the fall shown again large (`close=gone`) shows steps after the last living one alone, in order (from the very
+    // next, or from a later one the line names: a fall whose first steps the game's own screen covers)
+    for (const { part, rec } of felled.filter((k) => k.rec.close?.[0] === 'gone')) {
+      const steps = rec.closeSteps!;
+      expect(steps[0], part).toBeGreaterThan(rec.play.lastLivingStep!);
+      expect(steps.length, part).toBeGreaterThan(1);
+      for (const [i, s] of steps.entries()) { if (i > 0) expect(s - steps[i - 1]!, part).toBe(rec.close![1]); expect(s, part).toBeLessThanOrEqual(rec.goneSteps![1]); }
+    }
+    // one kept sheet shows a fall large (the first big body a player meets, felled in its walk after its last play)
+    expect(felled.some((k) => k.rec.close?.[0] === 'gone')).toBe(true);
     // every other record names no step after the play as `gone`
     for (const { part, rec } of kept.filter((k) => k.rec.goneSteps === undefined)) expect(rec.rows.some((r) => r.state === 'gone'), part).toBe(false);
     expect(felled.filter((k) => k.rec.felledShown!.includes('frozen')).map((k) => k.part)).toContain('body-la1-skull-banner-warchief');
