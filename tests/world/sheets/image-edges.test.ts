@@ -668,3 +668,82 @@ describe('the lays: the same frames in the same places, and a word where a lay c
     expect((together(alone, 1, 64) as unknown[]).length).toBe(2);
   });
 });
+
+describe('the shelves: tallest first, a shelf a line, the least sheet that holds them', () => {
+  type Item = { key: string; w: number; h: number };
+  type Laid = { width: number; height: number; at: [string, [number, number]][] };
+  const lay = (items: Item[], pad: number, max: number): Laid[] =>
+    (shelves(items, pad, max) as { width: number; height: number; at: Map<string, [number, number]> }[])
+      .map((s) => ({ width: s.width, height: s.height, at: [...s.at.entries()] }));
+  const item = (key: string, w: number, h: number): Item => ({ key, w, h });
+  /** Every frame lies inside the sheet it is laid on, its border too. */
+  const inside = (items: Item[], pad: number, sheets: Laid[]): boolean => sheets.every((s) => s.at.every(([key, [x, y]]) => {
+    const it = items.find((i) => i.key === key)!;
+    return x >= pad && y >= pad && x + it.w + pad <= s.width && y + it.h + pad <= s.height;
+  }));
+
+  it('lays the tallest first, of two as tall the wider, of two alike the earlier key; the next shelf lies under the tallest of the one above', () => {
+    const items = [item('a', 10, 5), item('b', 10, 20), item('c', 30, 20), item('d', 10, 5), item('e', 12, 5)];
+    const want: Laid[] = [{ width: 64, height: 32, at: [['c', [1, 1]], ['b', [33, 1]], ['e', [45, 1]], ['a', [1, 23]], ['d', [13, 23]]] }];
+    expect(lay(items, 1, 64)).toEqual(want);
+    // a larger side allowed changes nothing: the least sheet that holds them is kept
+    expect(lay(items, 1, 128)).toEqual(want);
+    expect(lay([...items].reverse(), 1, 128)).toEqual(want);
+  });
+
+  it('keeps on its shelf a frame that ends on the sheet\'s side with its border, and starts a shelf for one a pixel over', () => {
+    const fits = [item('a', 20, 10), item('b', 16, 10), item('c', 16, 10), item('d', 5, 10)];
+    expect(lay(fits, 2, 64)).toEqual([{ width: 64, height: 28, at: [['a', [2, 2]], ['b', [26, 2]], ['c', [46, 2]], ['d', [2, 16]]] }]);
+    const over = [item('a', 20, 10), item('b', 16, 10), item('c', 17, 10), item('d', 5, 10)];
+    expect(lay(over, 2, 64)).toEqual([{ width: 64, height: 28, at: [['a', [2, 2]], ['c', [26, 2]], ['b', [2, 16]], ['d', [22, 16]]] }]);
+  });
+
+  it('fills a sheet to its last line and no further: two frames that end on it with the border are one sheet, a line more is two', () => {
+    expect(lay([item('x', 62, 30), item('y', 62, 30)], 1, 64)).toEqual([{ width: 64, height: 64, at: [['x', [1, 1]], ['y', [1, 33]]] }]);
+    expect(lay([item('x', 62, 31), item('y', 62, 30)], 1, 64)).toEqual([
+      { width: 64, height: 36, at: [['x', [1, 1]]] },
+      { width: 64, height: 32, at: [['y', [1, 1]]] },
+    ]);
+  });
+
+  it('sends what a full sheet leaves to the next sheet in its order: a short frame is not slipped in under the one that did not fit', () => {
+    const items = [item('A', 62, 30), item('B', 62, 20), item('C', 62, 15), item('D', 10, 5)];
+    expect(lay(items, 1, 64)).toEqual([
+      { width: 64, height: 56, at: [['A', [1, 1]], ['B', [1, 33]]] },
+      { width: 64, height: 24, at: [['C', [1, 1]], ['D', [1, 18]]] },
+    ]);
+  });
+
+  it('takes the least sheet, doubling from its least, that holds them all and is no taller than wide', () => {
+    // at the least sheet the five stand in one column, taller than wide: the next is taken
+    const five = [0, 1, 2, 3, 4].map((i) => item(`f${i}`, 40, 20));
+    expect(lay(five, 1, 128)).toEqual([{ width: 128, height: 44, at: [['f0', [1, 1]], ['f1', [43, 1]], ['f2', [85, 1]], ['f3', [1, 23]], ['f4', [43, 23]]] }]);
+    // as tall as wide is not taller
+    expect(lay([item('x', 62, 30), item('y', 62, 30)], 1, 128)).toEqual([{ width: 64, height: 64, at: [['x', [1, 1]], ['y', [1, 33]]] }]);
+  });
+
+  it('tries no sheet narrower than its first frame with the border: on the side it is tried, a pixel over it is not', () => {
+    expect(lay([item('k', 62, 10)], 1, 128)).toEqual([{ width: 64, height: 12, at: [['k', [1, 1]]] }]);
+    expect(lay([item('k', 63, 10)], 1, 128)).toEqual([{ width: 128, height: 12, at: [['k', [1, 1]]] }]);
+    expect(lay([item('k', 60, 10)], 2, 128)).toEqual([{ width: 64, height: 16, at: [['k', [2, 2]]] }]);
+    expect(lay([item('k', 61, 10)], 2, 128)).toEqual([{ width: 128, height: 16, at: [['k', [2, 2]]] }]);
+  });
+
+  it('tries no sheet narrower than ANY of its frames: a low wide frame behind a tall narrow one lies inside the sheet', () => {
+    const items = [item('a', 10, 20), item('b', 100, 5)];
+    const sheets = lay(items, 1, 128);
+    expect(inside(items, 1, sheets)).toBe(true);
+    expect(sheets).toEqual([{ width: 128, height: 24, at: [['a', [1, 1]], ['b', [13, 1]]] }]);
+  });
+
+  it('refuses a frame that is over the side with its border, wide or tall, by its key and size, and lays one that ends on the side', () => {
+    expect(lay([item('k', 62, 10)], 1, 64)).toEqual([{ width: 64, height: 12, at: [['k', [1, 1]]] }]);
+    expect(lay([item('k', 10, 62)], 1, 64)).toEqual([{ width: 64, height: 64, at: [['k', [1, 1]]] }]);
+    expect(lay([item('k', 60, 10)], 2, 64)).toEqual([{ width: 64, height: 16, at: [['k', [2, 2]]] }]);
+    expect(lay([item('k', 10, 60)], 2, 64)).toEqual([{ width: 64, height: 64, at: [['k', [2, 2]]] }]);
+    expect(() => lay([item('k', 63, 10)], 1, 64)).toThrow('the frame k is 63 by 10: with its border it is over 64 a side');
+    expect(() => lay([item('k', 10, 63)], 1, 64)).toThrow('the frame k is 10 by 63: with its border it is over 64 a side');
+    expect(() => lay([item('k', 61, 10)], 2, 64)).toThrow('the frame k is 61 by 10: with its border it is over 64 a side');
+    expect(() => lay([item('k', 10, 61)], 2, 64)).toThrow('the frame k is 10 by 61: with its border it is over 64 a side');
+  });
+});
