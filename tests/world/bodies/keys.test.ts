@@ -19,8 +19,11 @@ vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
  * on the strike's first tick, so no item stands to draw them on. The lead's word of Dec 5, 2026, 8:24 AM MT: his,
  * in his part, 3 and 3, `Not painted before the item exists`. A part named here holds NO strike and NO recovery;
  * the day they are painted the name comes off and the plan's count holds it as every other body.
+ * Dec 11, 2026 (the lead's bod205; row O1607): the item stands (src/scenes/level/bodies.ts, BlastBody) and the
+ * Sapper's three and three are painted (assets-src/body-la1-siege-sapper/original/t3_blast.png): his name is off,
+ * and no part is owed a blast.
  */
-const BLAST_OWED: readonly string[] = ['body-la1-siege-sapper'];
+const BLAST_OWED: readonly string[] = [];
 
 /** Moments looked at in one tick of the rules: a count of this test's looking, not a number of the game. */
 const STEPS = 4;
