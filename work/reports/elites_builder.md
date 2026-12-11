@@ -2,6 +2,86 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 84: a second sweep (seed 2) of thirty-nine changes: 29 caught, 9 stood, 1 never ended; seven gaps now held; a body at an infinite place hangs the crowd's parting (Dec 10, 2026, written 5:18 PM Mountain Time, clock read)
+
+The lead's el32 (2), on: "a sweep of small changes over your own src against its fast tests: name each change no
+test catches and write the missing test, tests alone". Seed 1 is ELITES 83.
+
+HEAD: agent/elites-sweep 5804c8b10444bad748a48d188a1ed84e0bce59c1 (over main caf5e0f3; two test files, no src):
+tests/sim/enemies/elites/sweep-edges.test.ts (11 tests to 20) and tests/sim/enemies/elites/cards-window.test.ts
+(one case more in `windowCases`: 1579 tests to 1702).
+
+The sweep. The same tool (/tmp/m3/sweep/sweep.py, scratch), with ` * ` and ` / ` added to its signs and the
+lines seed 1 took left out. Seed 2 took 39 places (22 play.ts, 16 cards.ts, 1 reads.ts). MEASURED 4:19:45 to
+4:49:56 PM on agent/elites-sweep 1767e0b4 (src = main caf5e0f3): 29 caught, 9 stood, 1 ended by the tool's
+limit of 600 s.
+
+A FAULT OF MY TOOL, and what it cost: at the limit it killed the shell and not vitest's workers. Two of the row
+that never ended spun on for 17 minutes beside the twelve rows after it (rows 23 to 35), so a "caught" of
+those could have been a time limit's red. I killed them by hand at 4:48 PM and laid each of the twelve again
+alone, the process group killed at the limit (rerun.py): MEASURED 4:55:19 to 4:59:47 PM, twelve of twelve red
+by an assertion of a test, none by a time limit. The count stands.
+
+The nine that stood (line numbers of main caf5e0f3):
+
+| # | place | change | what it is | now |
+|---|---|---|---|---|
+| 1 | play.ts 98 bodyOf | `name && land` to `\|\|` | equal for a body: 176 items of the catalogue bear a shown name and a land, 210 one alone, and none of those is a body of a land | the fact held: "every body of a land's bestiary bears a shown name and a land" |
+| 2 | play.ts 544 spentBefore | `m.ends > 0 &&` to `>= 0` | equal: the bag is given a key of a group above 0 alone (l.694 "rec.g > 0"; the stopped shot's key ends ":wall", l.388) | STATED by reading; not held |
+| 3 | play.ts 885 shatter | `rec.cast !== bag.cast` to `===` | the records of the broken cast would stay and every other cast's go; no ride differs while no other cast's mark is in the bag when a staff breaks | red, at the bag: "none of the broken cast is left: expected 1 to be +0" |
+| 4 | play.ts 1231 shown | `b.x1 + paint > p.x` to `-` | a HUD part whose LEFT side lies in a shape's paint hid nothing: every case laid its part from the window's upper left | red in 123 cases of cards-window (every bound card at every view, and the slanted prints) |
+| 5 | play.ts 1588 seedPatch | the gap's x, `patch.r + patch.toSolid / 2` to `-` | the way round a snag, asked of the field on the x of its side; every bed locked the lunge on x, where that side's x is the snag's own | red: "a solid on side 1, a mark near the other rim: expected 1 to be +0" |
+| 6 | play.ts 1835 ready | `tick >= cds` to `>` | the Houndmaster "Retreats along RitualBand ... when both moves are on cooldown" (l.67): he would hold the band a tick past a cooldown's end | red: "expected 'busy' to be 'free'" |
+| 7 | play.ts 2258 plays | `body !== null && cards > 0` to `\|\|` | the hand would play a named elite of a body with no cards, and throw on a body the catalogue does not know | red: "a named elite with a walker's body" |
+| 8 | cards.ts 1382 Chain-Snare Orbit | `look.d <= range_L` to `<` | "Rider within 3.10 L" (l.450) at the length itself | red: "expected null not to be null" |
+| 9 | cards.ts 1498 Judgement Halberd-Cross | the same | "Rider within 2.60 L" (l.518) at the length itself | red, the same |
+
+Seven gaps, two equal. Each of the seven MEASURED red on its own change and green on the head (prove.py,
+5:05:14 to 5:07:28 PM; row 9 by its line number, prove3.py, its words stand twice in the file).
+
+Beside the sweep's own, by hand (prove3.py, 5:09:39 to 5:11:45 PM), each laid alone and put back:
+- play.ts 1231, the other three sides of the same line: `b.y1 + paint > p.y` to `-` red in the same 123 new
+  cases; `b.x0 - paint` and `b.y0 - paint` to `+` were held before (230 and 234 red).
+- play.ts 1588: `p.x + sx` to `-` red on both bearings; `p.y + sy` to `-` red on the diagonal.
+- play.ts 2167 (a card's own beginning, `tick < cds` to `<=`): red, "the card is begun on the tick its
+  cooldown ends: expected -1 to be 1". Whether another test held it before is NOT MEASURED.
+- cards.ts 1302 (the X-Cleave Finish alone, "inside 2.20 L", l.383): held before, 19 red in the fast folder.
+  I wrote no edge test of it: its word is "inside" and the beds already lay the rider at that length.
+
+TWO MISREADINGS OF MINE on the way, set right before the head: I had noted row 5 as the sign before `sx`
+(it is the one inside the bracket); and I first read `ready` as the card's beginning and wrote the test of
+l.2167, under which the sweep's change still stood. The proof showed both; the Houndmaster's test is the
+second.
+
+THE ROW THAT NEVER ENDED (row 22, cards.ts 522 `turn`, `ux * c` to `ux / c`). It is caught: laid again twice
+with the group killed at the limit, 40 tests red within 150 s. But children-loop.test.ts and
+sixteen-loop.test.ts do not end under it. MEASURED at 5:16 PM by a pause of the worker in a debugger
+(children-loop alone, the change laid, put back after): the stack is `separate` under `move` under `worldTick`
+under `step`. `separate` is src/sim/enemies/index.ts l.2135, the crowd's parting. STATED by reading (the
+debugger's line is the built module's, not the source's): its grid walks `for (let gx = cxs[i] - 1; gx <=
+cxs[i] + 1; gx++)` (l.2175, and gy on the next line); a body whose place is infinite has a cell of Infinity,
+and Infinity plus one is never past Infinity. Under the change a summon's circle is turned by a quarter and
+divided by a cosine of 0, so a child is born at an infinite place. No play of the game as it stands lays a
+body there (UNKNOWN whether any other line can; I looked for none). It is a row of the enemies' builder's
+file: what a wrong number does there is a game that stands still, not one that fails. Sent to the keeper and
+to him, one line each.
+
+BOTH SWEEPS TOGETHER: 79 changes, 56 caught, 22 stood, 1 never ended (and is caught). Of the 22: sixteen gaps,
+all held now by tests alone; six equal (two facts of the cards and one of the catalogue held; three STATED by
+reading, two of them on lines of the enemies' builder's files).
+
+MEASURED on 5804c8b1 (the last run before a comment's lines were set again, then the two files after it):
+- the folder's fast list and tests/engine-math.test.ts, 5:12:13 to 5:12:56 PM: 64 files, 2924 passed, 0
+  failed, 1 skipped.
+- sweep-edges, cards-window and engine-math, 5:13:21 to 5:13:41 PM: 3 files, 1736 passed.
+- tsc --noEmit exit 0; node tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0.
+NOT RUN: the whole npm test, the build, the page check, any real-loop file, the soak.
+
+PICKS: 0. The tests hold the src as it stands; no line of src moved.
+
+TWO STAMPS OF MINE WRITTEN WITHOUT A FRESH READ OF THE CLOCK, owned up: the mail to the data builder ("4:19
+PM") and the one to the keeper ("4:20 PM") were both sent just before 4:19:45 PM, the second stamped ahead.
+
 ## ELITES 83: a sweep of forty small changes over my src: 27 caught, 13 stood, nine gaps now held by eleven tests; no cure of the far return; the knot of the Land 2 turn with main cured (Dec 10, 2026, written 4:19 PM Mountain Time, clock read)
 
 The lead's el32 (3:28 PM): (1) the far return of a chest elite, "if anything of it is still not as
