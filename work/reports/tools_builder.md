@@ -1,5 +1,43 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## ROWS O3074 AND O3107 HANDED IN; AFTER-PUSH AND LOT 5 ON MAIN 567ee9a4; THE FIND OF ROW O3119. Dec 11, 2026, 4:30 to 7:11 AM MT
+
+### O3074: the play proof can be told the last change of a chest's choice. HAND-IN agent/tools-o3074 = dfa39320e73ed0198d22089e0f10d8fba193fd9a
+
+THE ROW (the keeper, 4:22 AM): the play proof owns no rider that answers a chest's choice with another choice than the first (bots/policy.ts `answerChest` answers `chest.choices[0]`). Floor reader 4's red: 8466cd9c, tests/capture/playproof-choice-rider.test.ts. The lead's word (tb209, 6:48 AM): the cure as typed stands, since no stored ride moves by it.
+
+WHAT IS BUILT, three paths over main 567ee9a4 (merged under by K1's road, 0 of 1,343 ids lacking):
+- tools/playproof.mjs: the word `--chest-choice last` (with --live; refused with --gate and without --live; `CHEST_CHOICES`, `chestChoiceOf`); carried to the rider's start (`riderStartOf`); the rider's text answers the last change on show where more than one stands; `countChestChoice`: each route of a --json record says `chestChoices { pressed, more, notFirst }`; `stallWords`: an answer whose control the page's list gives as not enabled is named so, with the moment and the list, and "nothing was pressed", where the proof said "does not take ... pressed 601 times".
+- tests/tools/playproof-chest-choice.test.ts (new, 15 tests; red first in three parts: f225bc6d, 2dbb979f, 212be403).
+- tests/capture/playproof-choice-rider.test.ts: one line of `RIDERS`, lent by the file's head.
+
+MEASURED on dfa39320, each alone on the cut seat:
+- `npx vitest run tests/tools` and the 13 test files that name the tool: exit 0, 408 s, 60 files passed, 1,158 tests passed, 7 expected fail, 8 skipped (the kept runIf of tests/capture/road-land2.test.ts). His red 2 of 2; my file 15 of 15.
+- `npx tsc --noEmit` exit 0; `node tools/skips.mjs --check` PASS; `npm run build` exit 0, 55 s.
+- Rides, `node tools/playproof.mjs --live --level LA1.1 --seeds N [--chest-choice last] --pairs phoneUpright-keyboard`: seed 0 with the word and without: exit 0, cleared, same hash 0f87038e2a4b0fdd, 42,828 steps, chestChoices 2 pressed, 0 of more cards. Seed 5 with the word: exit 1 at step 29,615, the new words naming card:2 not enabled.
+- On OLD main caf5e0f3's game (b9ca0f6e, before the merge): seed 0 both ways hash 3160fc8a56a6d314; seed 2 both ways ceca00173ec12ffd (3 pressed, 0 of more cards); seed 5 without the word cleared, ca87c26c8db5928a (4 pressed, 2 of more cards, 0 not the first); seed 5 with the word BY TOUCH cleared, 0cb4b0b928e8c99a, 685 s (3 pressed, 1 of more cards, 1 not the first); seed 4 with the word died at step 12,778 before any choice; seed 6 cleared (4 pressed, 0 of more cards).
+
+STATED: the gate's record names its routes' fields one by one (tools/playproof.mjs, the gate's `routes: r.routes.map`), so `chestChoices` enters no gate record.
+
+NOT RUN: the whole npm test, the gate, page-opens (no file of src changed), marks; any pair but phoneUpright-keyboard on the new main. NOT SHOWN: a ride by keys that takes a choice not the first (row O3119 stands in its way).
+
+PICKS: (1) "another change than the first" is the LAST on show: game-plan/rulings/LR487.md l.213 names no rider's choice; to undo, drop the word. (2) The word is an option with --live and never the gate's, so no stored ride moves. (3) The record's `rider.chestChoice` is written only when the word is given and is not the first.
+
+A scratch of my own, NOT a test and not committed: a headless search by bots' `playRun` over seeds 0 to 6 of LA1.1 named seeds 2 and 4 as meeting a choice of two changes; the live rider's rides differ from it (seed 2 live met none of more cards; seed 4 live died), so that search foretells nothing of a live ride.
+
+### THE FIND, the keeper's row O3119 (6:44 AM)
+
+MEASURED on main 567ee9a4 (built 5:24 AM), the cure's tool laid over it as scratch and a probe typed into the scratch (never committed): seed 5 of LA1.1, phone upright, keys, `--chest-choice last`. At step 29,015 a chest stands on a choice of three changes (evolved_crimson_oath, evolved_sunderlance, evolved_morning_star_of_ruin), screen evolve_fuse_choice, moment choice_many_scrolling. The page's list of controls: pause not enabled, card:0 and card:1 enabled, card:2 NOT ENABLED, run.chest.not_now enabled; still so after ArrowRight twice, with the page's focus read as card:2. Enter on that focus IS taken: the screen goes to evolution/evolution_m1, the chest to its summary. So no fault a player with keys meets; the page's list says of a card that takes a press that it does not (src/app or src/ui, not mine). UNKNOWN: whether a finger can bring the third card under it; which file makes the list say so. The same line on old main caf5e0f3: the same step and card.
+
+### O3107: the loader of the rules opens no WebSocket server. HAND-IN agent/tools-o3107 = 90dfa651740541390ce9196903eef8b2e1938cd4 (taken by the lead, tb210)
+
+The sheets builder's find (5:56 AM), the sound owner's red d8b4d870 (tests/tools/load-ts-twice.test.ts). One file: tools/load-ts.mjs, `ws: false` beside `hmr: false`. MEASURED: his file before, exit 1, 2 failed 1 passed of 3; after, 3 passed of 3; `npx vitest run tests/tools` exit 0, 133 s, 47 files, 915 tests passed, 7 expected fail; tsc 0; skips --check PASS; build exit 0, 65 s. NOT RUN: the whole npm test, the gate, the sheets builder's levels-table file (not on main). STATED and told to their owners and the keeper (tb210): the same form stood in src/world/sheets/dev/acts.mjs l.16 and tests/world/floors/dev/wear-parts.mjs l.16 (the floors builder cured his on 30d751eb, his word).
+
+### ON MAIN 567ee9a466656a93f6da0c69238ac5473a6f54e5 (tree f1048e78b8c1302c01e2e289513005617afc8725), the lead's tb206 and the landing builder's lot
+
+- After-push, print: 1,666 paths moved; TO RIDE 30 folders, 2,929 test files, 1 file the quick check leaves, the proof build of the packs. The ride of the 30 folders was begun 5:24:24 AM and STOPPED BY ME at 5:29 AM for lot 5 (nothing of it counted). Ridden, each alone: `--ride tests/tools/build-same.test.ts` exit 0, 113 s, GREEN; `--ride packs` exit 0, 121 s, GREEN (56 tests in 9 files).
+- Lot 5 of 6 of the whole list (439 files, the list's md5 4eb2f390f074763c488f519a279a70a6), one run alone, 5:29:51 to 6:29:14 AM: exit 0, 3,563 s, 439 files passed, 6,429 tests passed, 3 expected fail, 8 skipped, 2 todo, 0 failed. Free disk 6,437 MB before, 6,417 MB after. The json report and a tsv of it went to the landing builder (6:45 AM). My cut tree leaves out references/ (but approved/ and kit/), research/ (but round8/model/ and five files of round7/compose), prompts/, and assets-src/ but its *.json, ui-kit/ and seven named files: a file that reaches those through a helper could have passed empty; that I did not read.
+
 ## ROW O3028, A MEASURE: what a late load of the 131 files would save and cost at 4 megabits (nothing built, nothing pushed to src). Dec 11, 2026, 1:06 to 1:49 AM MT
 
 THE ORDER: the lead's tb201 (2), 1:06 AM: "what would a late load cost and save? On the built page of main caf5e0f3, at 4 megabits a second, through your option of O3018 with a record made by hand from my stated words of the host (tb199 (3)) ... (a) as built: the seconds from the press of RIDE to the first step of the first ride ... (b) With the 131 files that a rides first minute does not draw held back until the first ride has begun and then let through: the same seconds ... (c) In (b): the ten longest steps of the first two minutes of the ride in milliseconds, beside the same ride with nothing held back, on the computer and the upright phone." The keeper's number, 1:07 AM: O3028 (beside O3017, on O1666).
