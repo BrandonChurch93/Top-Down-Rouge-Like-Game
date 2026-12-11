@@ -2,6 +2,54 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 97: the twelfth sweep, five tests for two changes no fast test caught (Dec 10, 2026, 10:36 PM MT, clock read)
+
+HEAD 1e95e0f137ac4c5c7d0059d11117d537b30edfff (agent/elites-sweep), one commit over 85b2b5a2, one file,
+tests/sim/enemies/elites/sweep-edges.test.ts (+91 -3: three import lines widened). A LISTED HEAD MOVED AGAIN:
+85b2b5a2 was told to the lead at 10:23 PM (el67); this is its one child, tests alone, no line of src.
+
+MEASURED
+- The twelfth sweep, seed 12, 10:21:50 to 10:31:34 PM: 19 changes of src/sim/enemies/elites, one at a time
+  against the fast folder; 16 caught, 3 stood, all three in play.ts. src equal to the kept copy by cmp after
+  the sweep and after the two red runs.
+- The five new tests alone (-t "the twelfth sweep"): 5 passed on the real src, 10:34 PM. Each change red for
+  its own reason: l.1897 `e.pos.y + dir.y * len` to `-`, 10:34:58 PM: four red, "never a stride past the
+  tether: expected 2.5199999999999982 to be less than or equal to 2.5" (up the y), "expected 'free' to be
+  'busy'" (both bearings), "expected 2.520000000000004 to be less than or equal to 2.5" (the diagonal).
+  l.2458 `h.ownerId !== e.id || h.own['elite'] !== true` to `&&`, 10:35:01 PM: "the pool of another: expected
+  'spent' to be 'tell'".
+- Fast folder with tests/engine-math.test.ts on the head's bytes, 10:35:12 to 10:35:57 PM: 66 files, 3112
+  passed, 0 failed, 1 skipped (3107 on 85b2b5a2: the five new). tsc --noEmit 0; tools/skips.mjs --check 0;
+  tools/plan-values.mjs --check 0. Trailer check from 988badfc prints nothing.
+
+WHAT THE THREE WERE
+- l.1897, `leaves`: the place a stride would end at, asked of the tether. "Sun-Priestess steps free within
+  2.50 L of the staff" (ENEMIES-elites.md l.275). ./bands.test.ts holds the tether with the rider on the
+  ground's x, where a stride changes her x alone, so a stride's end whose y was wrong read the same. With the
+  change she walked a stride past the tether up the ground's y and on its diagonal, and half a stride short
+  of its end she was handed to the module's pursuit. Held on both bearings, both ways: a rider at the staff
+  (she backs off to the tether's end and no farther, along the bearing asked, and stands), and a rider
+  beyond her band (half a stride short of the end she stands).
+- l.2458, the hand's `leave` at a warning: whose staying things go. With the change a living elite who left
+  at a warning spent every staying thing of EVERY elite: the pool or the ridge a dead elite left, which by
+  the hand's own pick "stands to its own end, the warning or no" (ENEMIES-behaviours.md l.517, "not merely
+  because their source gets hit"), fell with him. ./field-cleared.test.ts holds the withdrawal with one
+  elite on the field and the dead elite's ridge with no living one beside it; neither has both. Held on the
+  hand's bed: the Troll withdraws over two pools, his own is gone, the same pool under another body's number
+  stands in the phase it stood in. The other pool is made by hand (a copy of his own, the number changed):
+  the bed has one elite. What it does not hold: the crest of another's ridge on the real loop.
+- l.2238, `bag && bag.card >= 0` to `||` in `show`: changes nothing, STATED by reading. The bag is null only
+  for a body with no card, and the hand is asked of a body only where it holds it by its cards; with a bag,
+  `bag || ...` is the bag, and a card of none (-1) names no card of the list as before. No test.
+
+THE SWEEPS SO FAR, as the rows of /tmp/m3/sweep/res-8..12.tsv have them: eighth 20 changes, 4 stood; ninth
+19, 7 stood; tenth 19, 4 stood; eleventh 19, 3 stood; twelfth 19, 3 stood. Of those twenty-one, thirteen are
+held by tests now, seven change nothing, one is named and not held (a rider at nought from a ridge,
+ELITES 94).
+
+NOT RUN: the whole npm test; npm run build; any ride of the real loop; any la5 file; any head of another
+owner.
+
 ## ELITES 96: the eleventh sweep, one test for one change no fast test caught (Dec 10, 2026, 10:21 PM MT, clock read)
 
 HEAD 85b2b5a20f16de3c5f48d4b6a89e85902e57e729 (agent/elites-sweep, tree bcc0f240), one commit over 4b02adf7,
