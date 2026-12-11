@@ -29,6 +29,16 @@
 //   5. THE MEASURE IS OF THIS LIGHT: the look the records were drawn with is the land's own with the offer's lines
 //      laid over it as the film lays them (tests/world/light/dev/light-film.mjs), and the light's code is the code
 //      they were drawn by; when either moves, the stretches are ridden anew before this is green again.
+//   6. THE WATCHED FIGURE IS SAID BY NAME (the lead's fb54, Dec 11, 2026, 7:54 AM MT: "The count of flashing places
+//      block by block ... is a WATCHED FIGURE, said by name in the record with each new place and its cause, and no
+//      bar"; his term 1: "the record of the offer names that one new place (where, which blinks), so the effects
+//      painters cure of the games own blinks can be read against it"; his term 2: "if a new place ever holds a
+//      blink that the light itself lays, that is no watched figure: it comes to me"). A stretch whose game with
+//      the light has any flashing block at the bar's block names its record of places (tests/world/light/dev/
+//      flash-places.py); every place that record finds new with the light is named in the offer's file, where it
+//      lies, with the pictures of its blinks as the record holds them and with its cause in words; and no such
+//      place holds more transitions over the stretch with the light than without it (one that does holds a blink
+//      the game has not without the light: that is the lead's, and this goes red).
 //
 // The bar's block and its share are the lead's (fb53), kept in the offer's file with his words, typed in no line
 // here; the guide's own terms (the field, its quarter) are read from each record's terms. No number of the game
@@ -43,7 +53,13 @@ const HERE = import.meta.dirname;
 const ROOT = join(HERE, '..', '..', '..');
 const PROOF = join(HERE, 'proof');
 
-type Stretch = { level: string; ride: string; steps: [number, number]; window: string; record: string };
+type Stretch = { level: string; ride: string; steps: [number, number]; window: string; record: string; places?: string };
+type Blinks = { without: string[]; with: string[] };
+type NewPlace = { level: string; window: string; row: number; col: number; transitionsAtPictures: Blinks; cause: string };
+type Places = {
+  tool: { rev: string | null };
+  atBlocks: Record<string, { with: Record<string, { new: number; theNewPlaces?: { row: number; col: number; transitionsAtPictures: Blinks }[] }> }>;
+};
 type Offer = {
   land: string;
   bar: { blockCssPx: number; atMostOfTheGuidesBar: number; byTheLead: string };
@@ -52,6 +68,7 @@ type Offer = {
   offered: boolean;
   stretches: Stretch[];
   riddenWith: { tool: string; lookLaid: string; lightCode: string };
+  watched?: { newPlaces?: NewPlace[] };
 };
 type Word = {
   deviceScale: number;
@@ -139,5 +156,39 @@ describe('the light that is offered, by the one method\'s records (the lead\'s f
     const code = sha(readdirSync(dir).filter((f) => f.endsWith('.ts')).sort().map((f) => `${f}\n${readFileSync(join(dir, f), 'utf8')}`).join('\n'));
     expect(code, 'the light\'s code moved since the records were drawn: ride the stretches anew').toBe(offer.riddenWith.lightCode);
     expect(offer.riddenWith.tool).toMatch(/^[0-9a-f]{40}$/);
+  });
+
+  it('the watched figure is said by name: each place new with the light, block by block, is named with its blinks and its cause, and holds no blink the game has not without the light', () => {
+    const block = `${offer.bar.blockCssPx} css px`;
+    const named = offer.watched?.newPlaces ?? [];
+    const faults: string[] = [];
+    for (const { stretch, record } of records) {
+      if (record === null) continue;
+      const here = `${stretch.level} ${stretch.window}`;
+      if (stretch.places === undefined) {
+        // no record of places is owed where the game with the light has no flashing block at all at the bar's block
+        if (inOneField(record, offer.light.word) > 0) faults.push(`${here}: the game with the light has flashing blocks at the bar's block and the stretch names no record of places`);
+        continue;
+      }
+      const file = join(PROOF, stretch.places);
+      if (!existsSync(file)) { faults.push(`${here}: ${stretch.places}: no such record in the proof folder`); continue; }
+      const places = JSON.parse(readFileSync(file, 'utf8')) as Places;
+      if (places.tool.rev !== offer.riddenWith.tool) faults.push(`${here}: its places were counted by another rev of the tool`);
+      const found = places.atBlocks[block]?.with[offer.light.word];
+      if (found === undefined || found.theNewPlaces === undefined) { faults.push(`${here}: its record of places holds no ${offer.light.word} at the bar's block`); continue; }
+      if (found.theNewPlaces.length !== found.new) faults.push(`${here}: the record of places counts ${found.new} new and lists ${found.theNewPlaces.length}`);
+      for (const p of found.theNewPlaces) {
+        const at = `${here}, row ${p.row}, col ${p.col}`;
+        const said = named.find((n) => n.level === stretch.level && n.window === stretch.window && n.row === p.row && n.col === p.col);
+        if (said === undefined) { faults.push(`${at}: a place new with the light that the offer's file does not name`); continue; }
+        if (typeof said.cause !== 'string' || said.cause.trim() === '') faults.push(`${at}: named without its cause`);
+        if (JSON.stringify(said.transitionsAtPictures) !== JSON.stringify(p.transitionsAtPictures)) faults.push(`${at}: its blinks are not said as the record of places holds them`);
+        if (p.transitionsAtPictures.with.length > p.transitionsAtPictures.without.length) faults.push(`${at}: more transitions over the stretch with the light than without: a blink the light lays, the lead's (fb54, term 2)`);
+      }
+      for (const n of named.filter((n) => n.level === stretch.level && n.window === stretch.window)) {
+        if (!found.theNewPlaces.some((p) => p.row === n.row && p.col === n.col)) faults.push(`${here}, row ${n.row}, col ${n.col}: named in the offer's file and not new in the record of places`);
+      }
+    }
+    expect(faults).toEqual([]);
   });
 });
