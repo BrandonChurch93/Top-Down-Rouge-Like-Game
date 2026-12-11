@@ -5,7 +5,9 @@ import { frameStallPauseS } from '../data/index';
 import { boughtOf } from './bought';
 import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
+import { capRow } from '../core/window';
 import type { WindowSpec } from '../core/window';
+import { capRule } from '../scenes/test/plan';
 import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
 import type { CapRowName, EndRoute, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { firstChestCollectLaid, redrawDim, spareGold } from '../ui/binders/chest';
@@ -906,10 +908,16 @@ export function createCore(options: CoreOptions): Core {
     }
   }
 
-  /** LR515 (i) and the cap rows of the data: no touch, computer; else by the family the window got. */
+  /**
+   * The cap row of the window as it stands, by the plan's one rule (game-plan/rulings/LR515.md (i); BALANCE.md
+   * l.303: "a window with no touch takes the Computer row; a touch window whose shorter side is 600 pt or more
+   * the iPad row; any other the Phone row"; src/core/window.ts `capRow`). It is the WINDOW's and not the
+   * family's the window got: LR515 (d) gives an iPad held upright and a tall fold the upright phone's family,
+   * larger, and their figures are a tablet's ("the caps follow how large the figures are drawn"). The line is
+   * read where src holds it, the row rule's number of the plan's values (src/scenes/test/plan.ts `capRule`).
+   */
   function capRowOfWindow(): CapRowName {
-    if (lay.family === 'computer') return 'computer';
-    return lay.family === 'ipad' ? 'ipad' : 'phone';
+    return capRow(win, capRule);
   }
   /**
    * The kind of the boss's bar the rules are told the strip of (src/ui/hud-top.ts; the lead's ruling C of
