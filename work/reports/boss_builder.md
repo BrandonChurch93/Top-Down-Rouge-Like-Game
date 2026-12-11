@@ -1,5 +1,98 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 128: THE POWDER KEG ON AN OPEN BOSS TAKES NO OPENING'S BONUS (THE LEAD'S bb47; THE KEEPER'S ROW O2855)
+
+WRITTEN 5:20 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-keg-open, this
+report's commit over e2b1794d7c (GREEN) over df06478b2f (RED) over main caf5e0f3. ONE head over main, as the
+lead's words say. Never rebased, never forced. NO MOVER: 23 of 23 stored rides equal at every checkpoint and
+at the end (record /tmp/q18/keg-replay.json). J 121 to J 127 stand on other heads of mine
+(agent/boss_builder-la4-marks f0b76724, agent/boss_builder-form-b f9e5be82) and are not in this file here.
+
+### WHY THIS PIECE
+
+The contract builder found on the real loop (LA1.7, seed 20261202) that an open boss takes the opening's bonus
+on the Powder Keg's hit: 409.6125 where the cap of a boss is 300. The plan, game-plan/BALANCE-build.md l.124:
+"Send one pickup hit of `min(current_max_HP x share, HP cap)` ... Rot can amplify up to the same listed HP
+cap; phase gates still apply. No crit, opening, Shock or Smite." The lead's bb47 (4:40 PM): a fault against
+the plan, mine as the owner of src/sim/boss; a failing test first, then the cure; the giant open from behind
+to be measured and cured the same if it is so.
+
+### WHAT A PLAYER SEES
+
+A Keg touched while a boss or a giant stands open takes off its bar the listed amount and no more: at most
+the cap of its class. Before, the same Keg took half as much again in an opening. A weapon's hit in an
+opening is as it was.
+
+### MEASURED (before the cure; tests/sim/boss/keg-open.test.ts, RED df06478b2f, 6 of 6 red)
+
+| The open body | The Keg took | The plain hit | The cap |
+|---|---|---|---|
+| Every middle boss and giant that comes open (first: Giant S, LA1.1) | 198 | 132 | 220 |
+| A boss at the cap, with Rot on it | 450 | 300 | 300 |
+| The giant open from BEHIND (Giant Heavy, the Bulwark Slam's recovery) | 252.7074 | 168.4716 | 220 |
+| The open part that shares the bar (the Hammer Warden, LA6) | 450 | 300 | 300 |
+| The open lord of land 1 (lords/frame.ts, not my file) | 732.8952 | 488.5968 | 500 |
+
+So the giant open from behind IS the same form, and is cured the same. The part that shares the bar and the
+lord were not in the finding; the first is mine and cured, the second is the lords' builder's.
+
+### THE CURE (GREEN e2b1794d7c)
+
+src/sim/boss/index.ts, `damage`: a hit whose weapon is the Keg's word (`KEG`, a const of the contract's type
+PickupKind; the field sends it, field/index.ts, usePickup) takes no opening's bonus, in the two places the
+bonus is laid: the fight's own body (the giant's back too, beside `onShield`) and the open part that shares
+the bar. One small function, `openingOf`. No word of the contract moves. The boss's module imports nothing
+of the field's.
+
+### THE FILES
+
+- src/sim/boss/index.ts (the cure).
+- tests/sim/boss/keg-open.test.ts (new): 5 pass, 1 expected fail. Each test has its teeth: a weapon's hit of
+  the same amount on a twin takes the bonus.
+- tests/tools/skips.list.ts: 1 row and its ADDED note (154 rows): the lord's clause, EXPECTED FAIL O2855
+  (the lord), owner lords_builder.
+- No test of another hand is changed.
+
+### THE LORD
+
+src/sim/boss/lords/frame.ts, damageLord, held the same form. Named to the lords' builder and the lead at 4:47
+PM. His word of 5:00 PM: the lead gave him the cure (ld178a); it stands on agent/la5-heading ded58768 (cure
+28de32b6); I lay no line in his file. When his head lands, my lord's clause passes: the `it.fails` mark and
+its row then go out (whoever joins the two takes them out, or I do on the lead's word).
+
+### ROT
+
+The boss's module lays no Rot on any hit, and the Keg's hit takes none today (the weapons lay Rot on their
+own hits alone). So "at or under the cap" holds from the boss's side, and the tests hold it with a mark of
+Rot on the body. "Rot can amplify up to the cap" is not built anywhere; it would be the field's or the
+weapons', and is not asked here.
+
+### WHAT RAN
+
+- tests/sim/boss/keg-open.test.ts: RED 6 of 6; with the cure 5 pass and the lord's red; with the mark 5 pass,
+  1 expected fail.
+- 47 files that read an opening's bonus or the Keg (tests/sim/boss, tests/sim/boss/lords, tests/sim/field,
+  tests/lands/la5, tests/lands/la7, tests/data/tactical-items-in-play): 46 pass, 1,243 tests; the 1 red was
+  the lord's clause before its mark.
+- tests/tools (41 files) and tests/engine-math.test.ts: pass.
+- `npx tsc --noEmit`: 0. `node tools/skips.mjs --check`: PASS, 154 rows. `node tools/plan-values.mjs --check`:
+  pass.
+- The stored rides: `node tools/replay.mjs replays/*.json judged/*.json`: 23 of 23 equal. None moves.
+- The contract builder's judge (tests/sim/integration/keg-ride.test.ts of 8e26b9d3, ridden as a probe on this
+  head and moved out): his EXPECTED FAIL O2855 now PASSES ("Expect test to fail"): he turns it. ONE clause
+  of his goes red on this head that is green on main: "Drops stay until taken", "the step 17580: the touch
+  told 1 of the Keg; 1 lay loose before it and 1 after". The ride of his stage moves with the cure (the boss
+  lives longer). READ, not measured: a body the touch killed left a Keg in the same call. His file; named to
+  him and the lead.
+
+### WHAT DID NOT RUN
+
+The whole `npm test`, the whole build and the page check.
+
+### TO UNDO
+
+`openingOf` gives `openBonus` for every hit: one line.
+
 ## J 120: LAND 3, THE KEEPER'S ROW O2624: THE LIP OF THE BELLSIDE SINKHOLE IS SOUGHT ALONG THE BELL-ARM HALF OF THE RIM, NOT AT ONE PLACE
 
 WRITTEN 6:16 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
