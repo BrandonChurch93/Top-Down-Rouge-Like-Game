@@ -37,9 +37,10 @@
 // A ride ends when the TIMES-th Chain's recovery is said, or the fight is over.
 //
 // WHAT A LANE IS READ BY: the mark's box is the lane as the plan draws it, square-ended from the giant's feet
-// to the lunge's end (the boss's layLunge); the hazard's shape, a capsule inside that box, is the ground the
-// lunge may hurt on (the boss's STAND-IN, lungeTold: it leaves the box's four corners unhurt). Lengths and
-// widths are held on the box, the hurt on the capsule.
+// to the lunge's end (the boss's layLunge); the hazard's shape is the ground the lunge may hurt on: that same
+// box since the boss's J 121 (the keeper's rows O779 and O842: the box in the place of the stand-in; before
+// it a capsule inside the box, which left the box's four corners unhurt, and this file reads either).
+// Lengths and widths are held on the mark's box, the hurt on the hazard's shape.
 //
 // WHAT THIS FILE DOES NOT HOLD, said so: that a Chain has three lanes. A later lane is cancelled where it
 // "fails the way-out check" (l.641) or, by the boss's PICK, where a wall or a solid leaves it no run
@@ -115,8 +116,11 @@ interface Lane {
   from: Vec;
   to: Vec;
   half: number;
-  /** The shape it was told by, and so the ground its lunge may hurt on: a capsule's two ends and its radius. */
-  cap: { a: Vec; b: Vec; r: number };
+  /**
+   * The shape it was told by, and so the ground its lunge may hurt on: its middle line's two ends, its half
+   * width, and whether its ends are square (a box) or round (a capsule, whose ends reach `r` past `a` and `b`).
+   */
+  cap: { a: Vec; b: Vec; r: number; square: boolean };
   cls: string;
   card: string;
   word: string;
@@ -162,10 +166,19 @@ const long = (l: Lane): number => dist(l.from, l.to);
 
 /** The gap between a place and the shape a lane was told by: under zero inside it. */
 function gapOf(l: Lane, p: Vec): number {
-  const { a, b, r } = l.cap;
+  const { a, b, r, square } = l.cap;
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const d2 = dx * dx + dy * dy;
+  if (square && d2 > 0) {
+    // A box: how far past an end along the lane, how far past a side across it; inside, the nearer edge.
+    const len = Math.sqrt(d2);
+    const on = ((p.x - a.x) * dx + (p.y - a.y) * dy) / len;
+    const off = Math.abs(((p.x - a.x) * -dy + (p.y - a.y) * dx) / len);
+    const past = Math.max(-on, on - len);
+    const beside = off - r;
+    return past > 0 || beside > 0 ? Math.hypot(Math.max(0, past), Math.max(0, beside)) : Math.max(past, beside);
+  }
   const t = d2 > 0 ? Math.min(1, Math.max(0, ((p.x - a.x) * dx + (p.y - a.y) * dy) / d2)) : 0;
   return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy) - r;
 }
@@ -258,7 +271,7 @@ function ride(seed: number, way: Way): Ride {
       }
       seen.add(h.id);
       const box = h.mark?.shape;
-      if (h.shape.kind !== 'capsule' || box === undefined || box.kind !== 'box') {
+      if ((h.shape.kind !== 'capsule' && h.shape.kind !== 'box') || box === undefined || box.kind !== 'box') {
         throw new Error(`a ${h.shape.kind} marked by a ${box?.kind ?? 'nothing'} of the ${P.name} at tick ${tick}: no lane of the card this file knows`);
       }
       let chain = out.chains[out.chains.length - 1];
@@ -269,7 +282,9 @@ function ride(seed: number, way: Way): Ride {
       chain.lanes.push({
         hz: h.id, told: tick, tell: h.liveAt - tick, live: h.endAt - h.liveAt, liveAt: h.liveAt, endAt: h.endAt,
         from: { x: box.x - box.hx, y: box.y - box.hy }, to: { x: box.x + box.hx, y: box.y + box.hy }, half: box.w,
-        cap: { a: { x: h.shape.x0, y: h.shape.y0 }, b: { x: h.shape.x1, y: h.shape.y1 }, r: h.shape.r },
+        cap: h.shape.kind === 'box'
+          ? { a: { x: h.shape.x - h.shape.hx, y: h.shape.y - h.shape.hy }, b: { x: h.shape.x + h.shape.hx, y: h.shape.y + h.shape.hy }, r: h.shape.w, square: true }
+          : { a: { x: h.shape.x0, y: h.shape.y0 }, b: { x: h.shape.x1, y: h.shape.y1 }, r: h.shape.r, square: false },
         cls: h.class, card: h.card ?? '(no card)', word: h.mark?.kind ?? '(no mark)',
         at: null, shift: 0, gap: Number.NEGATIVE_INFINITY, hitGap: null,
         giant: giant === undefined ? { x: Number.NaN, y: Number.NaN } : { x: giant.pos.x, y: giant.pos.y },
