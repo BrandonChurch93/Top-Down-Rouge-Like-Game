@@ -600,6 +600,23 @@ export interface WeaponsModule {
    * a new reader of state.shapes does (types.ts, WeaponShape).
    */
   shapeHits?(state: State, shape: WeaponShape): boolean;
+  /**
+   * The Rot that stands on a body, for a hit that is no weapon's (the keeper's row O2883; the lead's
+   * ruling ct76 of Dec 10, 2026, 5:07 PM MT; the rider and field builder's ask of 5:32 PM MT): the
+   * strongest unexpired bonus of Rot on this body now, as game-plan/BALANCE-build.md l.90 says it ("All
+   * non-scripted damage gains the strongest unexpired bonus ... The evolved Flail's larger weapon row
+   * replaces the normal bonus, it does not add to it"): a share of extra damage taken, in the unit of
+   * `status_rot_damage_taken`; 0 for a body with no Rot, and for a body gone or unknown. It is the
+   * weapons' because the marks of Rot stand in their status bag, which no other module reads (as `freeze`
+   * and `endDots`); `Enemy.shown` says that Rot stands and not how strong. It writes nothing of the state,
+   * sends no event and draws from no stream; asked twice of one body on one tick it answers the same. The
+   * door lays no bonus and no cap: the asker does (l.124, the Powder Keg: "Rot can amplify up to the same
+   * listed HP cap").
+   * WHO ASKS IT: the field, for the Powder Keg's hit alone, today, as
+   * `ctx.modules.weapons.rot?.(state, ctx, enemy.id)`; a second asker is a new row. No state field, no
+   * event, no hashed key. Absent = the asker's own stand-in, which the asker names as a PICK with its undo.
+   */
+  rot?(state: State, ctx: Ctx, enemyId: number): number;
 }
 
 /**
