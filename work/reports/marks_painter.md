@@ -42,6 +42,43 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## JOURNAL, 10:00:27 MT, Dec 10: THE LIGHT'S HEAD READ WITH MY PAINT CHECKS (the lead's mp190). NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
+
+Clock read: 10:00:27 PM MT. No src and no test is changed. Working pictures all (the GUARD).
+
+WHAT WAS ASKED: my marks paint checks on the floors builder's head 2107e12fa5401c8e4977da6e21e94b8a9f7e691b, with the light on and in the fallback, the thin pale line first.
+
+MEASURED (on his head, in the tree join-t65; prints in `out/work/marks/a34/light-screen.txt`, not committed)
+- His own unchanged tool made the stills, wide window 1920 x 1080, ride `replays/la1-5-all-seed-0.json`, at four steps: 41080 (one lane, told), 41290 (one round, told), 41620 (rings, live), 41820 (two lanes, told). Each as it is today, lit, and in the fallback. The same twelve again with no mark laid, from my scratch copy of his page.
+- The plan's screen (the stronger of dark edge and pale line against the floor, 10th percentile at least 3 to 1 in colour and in grey, 95% of dark points paired): PASS in all twelve.
+  - As it is: 4.06, 4.18, 4.60, 3.98. Lit: 6.09, 6.14, 6.25, 5.33. Fallback: 4.03, 4.15, 4.47, 3.95. Grey within 0.04 of colour in each. Paired 99.78% to 100%.
+- The lines' own points do not move with the light: dark and pale counts are the same in the three forms at three steps (5656 and 2813; 4467 and 2138; 4254 and 2103); at 41820 the dark count is 2967, 2965, 2967.
+- The thin pale line alone (colour ff9eb5, 2.88 px wide) against the bare floor under it, 10th percentile then middle: as it is 1.25 and 1.61, 1.15 and 1.56, 1.09 and 1.51, 1.27 and 1.65; lit 1.03 and 1.16, 1.03 and 1.18, 1.03 and 1.18, 1.04 and 1.27; fallback as today within 0.04.
+- The dark edge alone at the 10th: as it is 4.05, 4.16, 4.15, 3.93; lit 6.09, 6.13, 5.78, 5.30; fallback 4.00, 4.12, 3.95, 3.90.
+- On his head: `node tools/mark-floor.mjs --check` PASS, 5 pairs; screens, cue-floor, read-through and the tool's own test: 4 files, 57 passed.
+- Looked at: one picture of step 41080, four panes (today, lit, fallback, lit with no mark): the lane's dark edge and pale line stand in all three; the bare pane has no mark.
+
+WHAT IT SAYS
+- My checks hold on his head, lit and in the fallback. The light makes the Bridge's earth paler; the dark edge gains by it (about 4 to about 6), the pale line loses (middle 1.6 to 1.2).
+- The pale line alone does not carry on this pale earth, with the light or without it: it is under 3 to 1 in every form. No check of mine asks it to; the law is the pair, and the dark edge carries here.
+- REASONED, not measured: with edge 240812 and pale ff9eb5 the stronger of the two is never under about 3.19 to 1 on any floor, worst on a floor of brightness about 0.12. So a light that leaves the lines' points alone cannot bring a paired point under 3.
+
+NOT MEASURED
+- The other three windows; LA1's grass and the other lands; a device; the game itself (the stills use his page's stand-in; the scene's door is not under main).
+- The cue's screen and marks that wear the pale line with no dark edge, on lit ground.
+- My bare page also lays no drops and no pointer: a few points of the floor under those differ.
+
+MY OWN FAULTS THIS STRETCH
+1. About 9:39 to 9:43 PM a scratch run of mine began the whole test list beside the sweep (a config that adds to the list and does not replace it). Killed at 9:43:36 PM by the clock. The sweep's rows of those minutes that ended in a timeout are asked again before they are judged.
+2. Three mails named a time I had reckoned and not read ("9:33 PM" to the keeper and the lead, "9:37 PM" to floor reader 2); the clock read 9:33:13 PM after them.
+3. After the push of MARKS 226 a command's own print said it had stopped jobs left running; the sweep was looked at and still rode.
+
+PICK 185: O2707's cure is not begun under the sweep. Reason: the cure changes shapes.ts and paint.ts, and the sweep's copies would then tell of an older src. Floor reader 2's failing test (his b9d4b8cf) was laid on my tree and read red, 8 of 11, as he said; it is kept on a local name and is not on this head. To undo: lay his test and begin the cure now, and ask the sweep's rows of those two files again after.
+
+MAILS READ: the lead's mp190 (9:41 PM); floor reader 2's answer on O2829 (9:42 PM, five files, kept in `out/work/marks/a33/fr2/`).
+
+OWED, named to the keeper: none new. O2829 is next (floor reader 2's 144 places), then the sweep's judging, then O2707.
+
 ## MARKS 226, 9:31 PM MT, Dec 10: ROW O2828's SIXTH SUM (the sweep's slice) JUDGED AND HELD BY A TEST FILE. NO PAINTER IS CHANGED.
 
 Clock read: 9:31:37 PM MT. The step is the lead's pm207 ("each a short step of its own").
