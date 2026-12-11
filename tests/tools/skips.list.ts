@@ -514,6 +514,52 @@
 // same hand-in: 1 place new, a clause of tests/ui/carry.test.ts skipped where research/ is not checked out (the
 // planning's file under a copy that stands in place).
 //
+// ADDED (Dec 10, 2026, the floors' builder, on agent/floors_builder-lent over main 57b00891, by the rule above, TO
+// ADD A SKIP, and the lead's rule R47; both were owed with the places and are added late, found by
+// `node tools/skips.mjs --check`): 2 places new, both `it.fails`, each a fault whose cure is another's, held by
+// a test of the floors' builder with the owner's yes. tests/scenes/level/gate-leaving-game.test.ts (the
+// keeper's row O1082: the boss's Runner is not listed going off at the step he gets away; the cure is the
+// scene builder's, src/scenes/level/model.ts) and tests/world/floors/runner-gate-under-bar.test.ts (the keeper's
+// row O2652: a piece of the boss's block lies over the Runner's body or the open gate's point,
+// game-plan/SCREENS-run.md l.993; the cure is the app builder's with the scene builder's, by the lead's fb24 of
+// 7:54 AM MT). The owner of the cure takes the mark and the row out in the sha of the cure.
+//
+// ADDED (Dec 10, 2026, the floors' builder, on agent/floors_builder-lent over main 57b00891, by the rule above, TO
+// ADD A SKIP, with the tools builder's yes of 8:20 AM MT and in the sha of its test): 1 place new, an `it.fails`
+// of tests/world/floors/ipad-lord-ring-plan.test.ts (the keeper's row O1374: under the block the app tells the
+// rules for a lord's fight on the iPad the whole outer ring does not fit at the zoom of the plan's row,
+// game-plan/BALANCE-feel.md l.144 and l.176, work/CAMERA.md l.76). It measures and changes no value. The cure
+// is the lords' builder's; WHICH lever is Brandon's to pick, asked by the lead, so THIS MARK HAS NO DATE. The
+// owner of the cure takes the mark and the row out in the sha of the cure.
+//
+// ADDED (Dec 10, 2026, the floors' builder, on agent/floors_builder-lent over main 57b00891, by the rule above, TO
+// ADD A SKIP, with the tools builder's yes of 8:36 AM MT and in the sha of its test): 1 place new, an `it.fails`
+// of tests/world/floors/playback-weapon-revealed.test.ts (the keeper's row O2690: the first revealing run
+// played back from its own file ends on the plain results and does not say the weapon revealed,
+// game-plan/GAME-PLAN-exact-rules.md l.71, E3; found by the capture's builder). The cure is the app builder's
+// (src/app/core.ts, revealLoan). The owner of the cure takes the mark and the row out in the sha of the cure.
+//
+// ADDED (Dec 10, 2026, the floors' builder, on agent/floors_builder-lent over main 57b00891, by the rule above, TO
+// ADD A SKIP, under the tools builder's standing yes of 8:36 AM MT and in the sha of its test): 1 place new, an
+// `it.fails` of tests/world/floors/giant-chest-after-fall.test.ts (the lead's fb27 of 8:47 AM MT, ROW A, a fault
+// of the first ten minutes found by the giants' painter, the keeper's row O2702: on the stored ride of land 1's first level the first
+// giant's chest is in the picture from the step of his death, while his body is still drawn whole). The cure is
+// the scene builder's (src/scenes/level/model.ts). The owner of the cure takes the mark and the row out in the
+// sha of the cure.
+//
+// ADDED (Dec 10, 2026, the team of Land 3, on the join of trial t64, 932aadc7, by the lead's ruling lb66 and his
+// rule R47): 1 place new, an `it.fails` of tests/lands/la3/level.ts, EXPECTED FAIL D6 (the helpers of a fight:
+// a Warlord's call tells an entry mark under a solid of the field on the ring's wall and the guard is born at
+// the free place beside it; a fault that lay asleep, met by the rides of levels 4, 6 and 10 once the weapons'
+// head of that trial moved them). One place, three tests: the name is made for each level it stands on. The
+// cure is the boss roles builder's (src/sim/boss/warlord.ts, entryMarks), who takes the mark and the row out in
+// the sha of the cure.
+//
+// ROUND T64 (Dec 10, 2026, by the bodies' builder on the lead's order of 12:15 PM MT, lb69 (5)): 1 place new, an
+// `it.fails` of tests/world/bodies/big/tops-every-part.test.ts, the Fox Plunder-Rider's clause (the keeper's row
+// O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
+// as its tool writes it, leads the round after and takes the mark and the row out.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 //
