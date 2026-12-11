@@ -120,6 +120,13 @@ export interface LightFacts {
   readonly cellL: number;
   readonly cols: number;
   readonly rows: number;
+  /**
+   * The most cells a table of a view of this size holds each way, wherever the view's middle lies (the count
+   * itself steps by one as the view moves over a cell's edge). The pictures the table is laid from are sized
+   * by it, so that a picture's size follows from its own view alone.
+   */
+  readonly mostCols: number;
+  readonly mostRows: number;
   /** The lights read from the state for this picture. */
   readonly lights: number;
   readonly shadows: number;
@@ -175,7 +182,7 @@ function fall(d: number, reach: number): number {
   return u * u;
 }
 
-const NO_FACTS: LightFacts = { lit: false, map: false, x0: 0, y0: 0, cellL: 1, cols: 0, rows: 0, lights: 0, shadows: 0, plain: true, glowBox: null };
+const NO_FACTS: LightFacts = { lit: false, map: false, x0: 0, y0: 0, cellL: 1, cols: 0, rows: 0, mostCols: 0, mostRows: 0, lights: 0, shadows: 0, plain: true, glowBox: null };
 
 /** The table of a level's light: what is read and answered, with no node. */
 export interface LightTable {
@@ -271,6 +278,9 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
     const y0 = (Math.floor((v.y - v.h / 2 - v.shakeL) / cell) - 1) * cell;
     const cols = Math.ceil((v.x + v.w / 2 + v.shakeL - x0) / cell) + 2;
     const rows = Math.ceil((v.y + v.h / 2 + v.shakeL - y0) / cell) + 2;
+    // ceil(b) - floor(a) is at most ceil(b - a) + 1: one more than the first and the two cells of the edges make four
+    const mostCols = Math.max(cols, Math.ceil((v.w + 2 * v.shakeL) / cell) + 4);
+    const mostRows = Math.max(rows, Math.ceil((v.h + 2 * v.shakeL) / cell) + 4);
     const n = cols * rows;
     if (bytes.length !== n * 4) { bytes = new Uint8Array(n * 4); glow = new Uint8Array(n * 4); sum = new Float32Array(n * 3); }
     sum.fill(0);
@@ -326,7 +336,7 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
     }
     glows = gc1 >= 0;
     facts = {
-      lit: true, map: mapOn, x0, y0, cellL: cell, cols, rows, lights: mapOn ? spots.length : 0, shadows: casts.length, plain,
+      lit: true, map: mapOn, x0, y0, cellL: cell, cols, rows, mostCols, mostRows, lights: mapOn ? spots.length : 0, shadows: casts.length, plain,
       glowBox: glows ? { c0: gc0, r0: gr0, cols: gc1 - gc0 + 1, rows: gr1 - gr0 + 1 } : null,
     };
   }

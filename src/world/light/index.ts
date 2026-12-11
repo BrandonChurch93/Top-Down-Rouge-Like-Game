@@ -16,7 +16,7 @@ export type { CastShadow, LightFacts, LightTable, LightView, LightWords } from '
 
 /** The side of the soft oval's picture, in px: a look's own, no number of the game. */
 const SOFT_PX = 32;
-/** The cells the tables grow by, so that a view that widens does not make a new texture at every picture. */
+/** The cells the tables' pictures grow and shrink by, so that a view that widens does not make a new texture at every picture. */
 const GROW = 16;
 
 /** The soft oval every coded shadow is laid with: white, whole at its middle and gone at its edge. Made once, by code. */
@@ -59,9 +59,15 @@ class Slot {
   /** Lay this picture: the table's bytes (cols by rows, four a cell), the glow's, and the shadows. */
   lay(f: LightFacts, bytes: Uint8Array, glow: Uint8Array, glows: boolean, shadows: readonly CastShadow[]): void {
     this.node.visible = true;
-    if (f.cols > this.capCols || f.rows > this.capRows || this.mapSource === null || this.glowSource === null) {
-      this.capCols = Math.max(this.capCols, Math.ceil(f.cols / GROW) * GROW);
-      this.capRows = Math.max(this.capRows, Math.ceil(f.rows / GROW) * GROW);
+    // as large as a view of THIS size needs, whatever was laid before and wherever the view's middle lies: the
+    // drawing's filter reads a cell at a fraction of the picture's side, and in a picture left larger by a
+    // wider view before it the same cells come out one step of 255 apart at a few px (the check of a game in
+    // play, tests/world/light/proof/in-play.json). By the view's size and not by the table's own count, which
+    // steps by one as the view moves: no new picture for a step of the camera.
+    const needCols = Math.ceil(f.mostCols / GROW) * GROW, needRows = Math.ceil(f.mostRows / GROW) * GROW;
+    if (needCols !== this.capCols || needRows !== this.capRows || this.mapSource === null || this.glowSource === null) {
+      this.capCols = needCols;
+      this.capRows = needRows;
       this.map.texture.destroy(true);
       this.glow.texture.destroy(true);
       this.mapSource = new BufferImageSource({ resource: new Uint8Array(this.capCols * this.capRows * 4), width: this.capCols, height: this.capRows, alphaMode: 'no-premultiply-alpha' });

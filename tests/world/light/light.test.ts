@@ -458,6 +458,29 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     const a = pictures(played), b = pictures(fresh);
     expect(a.map((p) => [p.width, p.height]), 'the sizes of the map\'s and the glow\'s picture').toEqual(b.map((p) => [p.width, p.height]));
     expect(a.map((p) => p.bytes), 'their bytes').toEqual(b.map((p) => p.bytes));
+    // and no new picture for a step of the camera: the table's own count steps by one as the view moves over
+    // a cell's edge, the pictures' size does not, at any width of the view (32 widths a cell apart, each a whole count
+    // of cells and a half so that the count must step, and the sevenths of a cell are the bed's own: among the widths is one whose count steps over any round figure
+    // the pictures might grow by)
+    const cell = fresh.facts().cellL;
+    const sizeOf = (light: ReturnType<typeof createLevelLight>): string => [1, 2].map((i) => {
+      const source = (light.node.children[i] as Sprite).texture.source;
+      return `${source.width}x${source.height}`;
+    }).join(' ');
+    let stepped = 0;
+    const moved: string[] = [];
+    for (let j = 0; j < 32; j++) {
+      const counts = new Set<number>(), sizes = new Set<string>();
+      for (let k = 0; k < 14; k++) {
+        fresh.begin(sim.state, 0, { ...near, w: (Math.floor(near.w / cell) + j + 0.5) * cell, x: near.x + (k * cell) / 7 }, false);
+        counts.add(fresh.facts().cols);
+        sizes.add(sizeOf(fresh));
+      }
+      if (counts.size > 1) stepped += 1;
+      if (sizes.size > 1) moved.push(`${j} cells wider: ${[...sizes].join(', ')}`);
+    }
+    expect(stepped, 'the bed bites: the table\'s count stepped as the view moved, at every width').toBe(32);
+    expect(moved, 'the widths at which the pictures\' size changed over two cells of the camera\'s way').toEqual([]);
   }, RIDE_MS);
 
   it('a land with no preset is not lit: white, both nodes hidden', () => {

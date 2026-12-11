@@ -32,12 +32,46 @@
    "mostOf255": 1,
    "ofPx": 3013524,
    "says": "17 scattered px by 1 of 255; what laid was the same by FACTS.json (table, glow's box, lights, shadows, view); the cause is UNKNOWN (not looked for)"
+  },
+  {
+   "state": "replays/la1-1-none-seed-0.json to step 39866 (the thickest crowd), the upright phone 1179x2556, the look as it stands (the two picks are in it since rules 21 and 22)",
+   "head": "before the cure of rule 23, Dec 10, 2026, 7:21 PM MT",
+   "pxDiffer": {
+    "today": 0,
+    "light": 17,
+    "fallback": 0
+   },
+   "mostOf255": 1,
+   "ofPx": 3013524,
+   "says": "the 17 px come again, the same count: no chance"
+  },
+  {
+   "state": "the same",
+   "head": "the same tree with the pictures' size taken from the table of the picture alone, by hand for this one run (7:22 PM MT)",
+   "pxDiffer": {
+    "today": 0,
+    "light": 0,
+    "fallback": 0
+   },
+   "says": "THE CAUSE, MEASURED: the pictures the map and the glow are laid from kept the size of the widest table laid before; the drawing's filter reads the same cells at other fractions of a larger picture"
+  },
+  {
+   "state": "the same",
+   "head": "the cure of rule 23 (the pictures' size by the view's size of the picture alone; tests/world/light/light.test.ts holds it)",
+   "pxDiffer": {
+    "today": 0,
+    "light": 0,
+    "fallback": 0
+   },
+   "ofPx": 3013524,
+   "says": "0 px: a still after 30 pictures of play is the still of a fresh page"
   }
  ],
  "commands": [
   "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 13300 --cost 0 --out out/work/light/wc",
   "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 13300 --cost 0 --warm 30 --out out/work/light/ww",
-  "node tests/world/light/dev/light-still.mjs --windows phoneUpright --ride replays/la1-1-none-seed-0.json --to 39866 --cost 0 [--warm 30] --look tests/world/light/dev/ruled-form-with-the-two-picks.json --out out/work/light/xc|xw"
+  "node tests/world/light/dev/light-still.mjs --windows phoneUpright --ride replays/la1-1-none-seed-0.json --to 39866 --cost 0 [--warm 30] --look tests/world/light/dev/ruled-form-with-the-two-picks.json --out out/work/light/xc|xw",
+  "node tests/world/light/dev/light-still.mjs --windows phoneUpright --ride replays/la1-1-none-seed-0.json --to 39866 --cost 0 [--warm 30] --out out/work/light/zc|zw"
  ],
  "drawing": "software (SwiftShader)",
  "label": "MEASURED on the stills by this seat; no test holds it (a test of this kind draws no picture)"
