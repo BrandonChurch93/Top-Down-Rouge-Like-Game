@@ -168,9 +168,9 @@
     },
     "button.gold": {
       "file": "kit/button.gold.png",
-      "sha256": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+      "sha256": "5de73733b144cd78da7467328a9d09006dbadd8b34586ac2ea9fda373f4a8eff",
       "size": [
-        842,
+        244,
         300
       ],
       "face": [

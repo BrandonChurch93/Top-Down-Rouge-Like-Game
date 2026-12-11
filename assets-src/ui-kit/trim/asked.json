@@ -1090,6 +1090,67 @@
         }
       }
     },
+    "kit/button.gold.png": {
+      "of": "assets-src/ui-kit/original/redraw/button.gold.normal.png",
+      "of_sha256": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+      "from": [
+        842,
+        300
+      ],
+      "scale": 1.08,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "kit_swatch/swatch_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          90,
+          90
+        ],
+        [
+          752,
+          154
+        ],
+        [
+          842,
+          244
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          300,
+          300
+        ]
+      ],
+      "size": [
+        244,
+        300
+      ],
+      "short": 64,
+      "rows": {
+        "button.gold": {
+          "caps": [
+            90,
+            90
+          ],
+          "clear_from": [
+            84,
+            84
+          ],
+          "run": 64
+        }
+      }
+    },
     "kit/button.iconbox.png": {
       "of": "assets-src/ui-kit/original/redraw/button.iconbox.box.png",
       "of_sha256": "4902cb4c7f3ae1fa899d07768bbedaa90a32e310181290f8928273a9dfd808f6",
