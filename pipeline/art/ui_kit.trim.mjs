@@ -137,6 +137,17 @@ export const REDRAW = {
   'icon.crossed_swords': 'original/takes/icon_crossed_swords_t2.png',
 };
 /**
+ * THE PICTURES MADE AGAIN LARGER BY CODE (KIT 136; O1401; the lead's mail kt44 of Dec 10, 2026, 11:09 AM MT):
+ * the hand's three tools. Each is a flat shape of one ink, cut smaller than the judged windows draw it (and its
+ * light copy on a spent tool lays the same file). They take a row of the plan as a picture painted again does
+ * (`redrawn`, by the file they ship as; held by the same checks: under its widest judged draw in no judged
+ * window, and no box of the page moved), but NO TAKE: the row says `by_code`, and assets-src/ui-kit/redrawn/make.py
+ * makes the picture of the record's own and of nothing else (its head, BY CODE). Nothing is generated.
+ * A PICK OF MINE, said with the rev. Easy to undo: an empty list, and the three ship as the record cut them.
+ */
+export const ENLARGE = ['icon.banish', 'icon.hold', 'icon.reroll'];
+const BY_CODE = 'made again larger by code of the record\'s own picture, its edge brought back to the record\'s sharpness; no take, nothing generated';
+/**
  * A TRACK WITH A WELL'S MASK IS LEFT AS IT IS, AND ITS MASK (MY PICK, Dec 5, 2026, said to the lead with the rev):
  * the two wells were ruled pixel by pixel (KIT 6 rev 4: the stub cut, the mask white and whole or clear, its
  * bounds the row's `well`), and a mask made smaller moves the well's edge and its first row (MEASURED on a
@@ -307,7 +318,8 @@ export async function planOfKit(root = ROOT) {
   }
   // The pictures painted again larger: the plan of each, against the record's cut, in the judged windows.
   const redrawn = {};
-  for (const [name, take] of Object.entries(REDRAW)) {
+  for (const name of ENLARGE) if (Object.hasOwn(REDRAW, name)) throw new Error(`${name}: painted again from a take and made again by code, one of the two`);
+  for (const [name, take] of [...Object.entries(REDRAW), ...ENLARGE.map((n) => [n, null])]) {
     const row = parts[name];
     const d = row ? draws.get(row.file) : undefined;
     if (!row || !d?.judged) throw new Error(`${name}: a picture painted again larger, and no judged window draws one of that name`);
@@ -319,8 +331,8 @@ export async function planOfKit(root = ROOT) {
     const scale = d.judged.scale;
     const plan = planOf(W, H, f.rows, scale, { larger: true });
     if (plan === null) throw new Error(`${name}: a picture painted again larger, and no judged window draws it larger than it is cut (${scale})`);
-    const takeBytes = readFileSync(join(root, SRC, take));
-    redrawn[row.file] = { take, take_sha256: sha256(takeBytes), of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.judged.window, layout: d.judged.layout, how: d.judged.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
+    if (take === null && (plan.x.length !== 2 || plan.y.length !== 2)) throw new Error(`${name}: made again larger by code, and the plan cuts it: a whole flat picture is made so`);
+    redrawn[row.file] = { ...(take === null ? { by_code: BY_CODE } : { take, take_sha256: sha256(readFileSync(join(root, SRC, take))) }), of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.judged.window, layout: d.judged.layout, how: d.judged.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
   }
   for (const file of Object.keys(SHORT)) if (!of.has(file) || !draws.get(file)) throw new Error(`${file}: named with a short run (SHORT), and the kit ships no picture of that name that the page draws`);
   const rows = {};
@@ -418,9 +430,11 @@ async function main(argv) {
     // reads well as it is stays; `--check` says which those are and holds that none lies under its widest draw).
     const only = argv.includes('--only') ? argv.slice(argv.indexOf('--only') + 1) : null;
     if (only !== null && (only.length === 0 || !existsSync(path))) throw new Error('--only: name the files of the plan to write, on a plan that stands');
-    for (const f of only ?? []) if (!Object.hasOwn(planned.rows, f)) throw new Error(`--only ${f}: the plan made now holds no row of it`);
+    // (KIT 136: a file named may be one painted again or made again larger by code: its row of `redrawn` is taken so.)
+    for (const f of only ?? []) if (!Object.hasOwn(planned.rows, f) && !Object.hasOwn(planned.redrawn, f)) throw new Error(`--only ${f}: the plan made now holds no row of it`);
     const stands = only !== null ? JSON.parse(readFileSync(path, 'utf8')) : null;
-    const asked = only === null ? planned : { ...stands, rows: Object.fromEntries(Object.entries({ ...stands.rows, ...Object.fromEntries(only.map((f) => [f, planned.rows[f]])) }).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) };
+    const byName = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+    const asked = only === null ? planned : { ...stands, redrawn: byName({ ...stands.redrawn, ...Object.fromEntries(only.filter((f) => Object.hasOwn(planned.redrawn, f)).map((f) => [f, planned.redrawn[f]])) }), rows: byName({ ...stands.rows, ...Object.fromEntries(only.filter((f) => Object.hasOwn(planned.rows, f)).map((f) => [f, planned.rows[f]])) }) };
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, json(asked));
     const files = Object.values(asked.rows);
@@ -438,7 +452,7 @@ async function main(argv) {
   if (bare(asked.rows) !== bare(index.rows)) faults.push(`${SRC}/${TRIM} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/trim/make.py)`);
   // (A redrawn row of the index holds, past the plan, its file, its mask and what was done to the take: the plan's own keys are held.)
   const plain = (rows, keys) => JSON.stringify(Object.fromEntries(Object.entries(rows ?? {}).map(([f, r]) => [f, Object.fromEntries(keys.map((k) => [k, k === 'rows' ? Object.fromEntries(Object.entries(r.rows ?? {}).map(([n, v]) => { const { well: _well, ...numbers } = v; return [n, numbers]; })) : r[k]]))])));
-  const PLAN = ['take', 'take_sha256', 'of', 'of_sha256', 'from', 'scale', 'widest', 'by', 'x', 'y', 'size', 'rows'];
+  const PLAN = ['take', 'take_sha256', 'by_code', 'of', 'of_sha256', 'from', 'scale', 'widest', 'by', 'x', 'y', 'size', 'rows'];
   if (plain(asked.redrawn, PLAN) !== plain(again.rows, PLAN)) faults.push(`${SRC}/${REDRAWN} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/redrawn/make.py)`);
   const made = build(ROOT, { lossless: false });
   for (const f of made.faults) faults.push(f);

@@ -1,5 +1,180 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 10, 2026, 7:26 AM MT: sb17, O2600 THE ROAD TO THE CAMPAIGN'S ENDING (settle.ts, roads.ts, core.ts; floor reader 10's red and one of mine, both green) AND O1365 FLOOR READER 7's EIGHT LINES OF core.ts (the deaf moment), ONE HEAD OVER 649185a9
+
+MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The code head:** 221a5f08811aaebaf0a7ec9de937193d27ba76f5 on `agent/signs-b-b319`; this report is one commit over it and moves no code. Over 649185a93205e950a46c396d6047e8b3b3e001d8 (sb16; main 57b00891 is under it, no new merge of main). First parents:
+- 540da03e: merge of floor reader 10's 5fe705edea11dcd56859ae10cb5ec15f6fc1bb17, ONE file, `tests/app/ending-road.test.ts` (his, row O2600). RED on it: 6 failed, 2 passed of 8.
+- 5b502607 RED: `tests/app/ending-kept.test.ts` (mine, new): 6 failed of 6 on it (three of the six for an export that did not stand yet, said plainly).
+- 8a15a8ea GREEN: the cure, in `src/app/settle.ts`, `src/app/roads.ts`, `src/app/core.ts`. ending-road 8 of 8, ending-kept 6 of 6.
+- 4cc386c6: merge of floor reader 7's f9f3a1b5d00e797e5e011a368ffb6b3204acaaa6 (the app builder's order of 6:44 AM MT: "Merge it under your line and lay your eight lines of core.ts with it, in the head that brings O2600"): `src/app/deaf-moment.ts`, three tests, and floor reader 2's `tests/app/stick-anew-check.mjs` (a1875b79; a script, in no list of mine, NOT RUN). RED on it: 4 failed, 18 passed of 22 (deaf-moment-core 3 of 7 red, pause-unasked-deaf 1 of 3 red, deaf-moment 12 of 12 green).
+- 221a5f08 GREEN: his eight lines of core.ts, by his patch; one hunk (the step) laid by hand where my `earnDoors` stands between its lines. 22 of 22.
+
+**O2600, what the cure is.**
+- settle.ts: `endingOwed(state, end)`: the first win over the lord who opens no land (`state.stats.lordKilled.opensLand === null`; F6, l.89: every other lord's first fall "opens the revealed land"). The Victory owed is pushed with `ending: true` then. `lordWon` keeps its shape. MEASURED in the test: of the eight lands of the data the last alone opens none.
+- roads.ts: a row `campaign_ending` (the binder's press and MOMENT). The row `credits` keeps which viewing it is (`finale`, from what the ending's CONTINUE gives), so Back on the first viewing returns to the ending and the Credits opened again are the first viewing still; a later viewing takes no press of WORLD MAP (LR456). `ENDING_SEEN`: the deed's name, read off `credits.press`, no word typed.
+- PICK, mine (roads.ts, `endingSeen`): the account keeps no key of the ending seen and the plan names none, so it is READ OFF the account: the last level of the last land is cleared and no Victory owes its ending. A later viewing of the Credits then stands on `from_settings_seen` (LR455: "the Ending's painting stands under the Credits only once the ending has been seen"). THE COST: an account whose last level was laid cleared by hand or by an import with nothing owed reads as seen. No schema of the save moved.
+- core.ts: `owedOf` carries `ending`; `shown(runId, part)` takes 'ending'; `ending(runId, over)` stands the screen (over the ended run its way back is the Victory, l.40: "Back returns to Victory; the ending stays pending"; from Main's VIEW VICTORY the way back is Main, and the reveal already seen is not shown again); `present(owed, over)` is F6's order in one place (the mount, then the ending, else the map) for Victory's CONTINUE and Main's VIEW VICTORY; Mount won's CONTINUE goes to the ending where one is owed (SCREENS-menus.md l.588); in `take`, the Credits' deed empties the ending and opens the World Map by `toMap(null)`. The ending sends no `panelOpens` (it is no panel); the sound is told `app.screen ending` by the watcher (MEASURED in his test, four windows).
+- TEETH (each taken out, the test red, put back, tree clean): the reveal pushed on the way back from Main: 1 of 6 red; `endingSeen` never: 1 of 6 red; the deed empties nothing: 4 of 6 and 4 of 8 red. A fourth tooth of mine (the Credits' `finale`) was a bad tooth (it changed nothing) and proves nothing.
+- NOT DONE, said: the saved Victory is not shown again from its receipt (the old NOT DONE of `take`, H5), so from Main the way back of the ending is Main, not a Victory. NOT SEEN on the built page: the ending and the first viewing of the Credits (no ride to the last lord was played in a browser).
+
+**O1365.** The lines are floor reader 7's as written: `pressed(finger?: { x: number; y: number })`, `deaf.asked()` at the Pause pressed, `deaf.owed()` in `applyWindow` and `focusLost`, `deaf.stepped` after the step, `deaf.hears` in `pressed`. NOTHING of game.ts: the app builder lays his ONE line of `onPointerDown` on his line; until it stands the page tells no finger's place and the deaf moment drops nothing in the real page (READ; the tests ride the core).
+
+**MEASURED on 221a5f08, niced 15, one at a time, nothing else running beside each, tree clean:**
+- `npx tsc --noEmit -p .` exit 0.
+- tests/app whole: 177 files passed; 2,544 passed, 2 todo; 432 s (sb16: 172 files, 2,508; the five new files hold the 36 more).
+- tests/ui whole (binders among them; core.ts moved): 356 files passed, 1 skipped; 3,623 passed, 5 expected fail, 6 skipped; 1,676 s. No `slot ` in core.ts (hud-over green in that run).
+- The quick list (tests/page, core, engine-math, no-clock, scenes/level/standins, tools, doorways, packs/save-ids, packs/rules, data/worked-settings-equal): 79 files, 1,116 passed; 91 s.
+- `node tools/skips.mjs --check` PASS (150 rows); `node pipeline/parts.mjs --check` PASS; `node src/app/doorways/picture-memory.mjs --check` PASS.
+- `node tools/build.mjs` exit 0; 0 outside addresses that could be loaded.
+- NOT RUN: the whole `npm test`, the gate, replay, the stored rides' check, hostcheck, the seams, tests/sim, tests/lands, tests/world, the pipeline's tests, any browser.
+
+**THE LEAD'S WORD OF 6:37 AM MT (sb18) STANDS OVER THIS HEAD TOO:** the app builder's f42ff3a7 lies under 649185a9 and so under this one; no head with it is listed before his cure of the Codex page. When he names his cured head I lay it under by ONE merge and name ONE head.
+
+**HELD, NOT LAID (lines for my files that came while this head was measured; each goes in the next head, red first):**
+- O1054, floor reader 1 (6:48 AM): five places of core.ts (`handLessonStep`); his 89f2e458 stands on the app builder's 9f53e5b0.
+- G2 (6:55 AM): one line of `where()` (`attached`); needs `Bindings.attached` of his f3f5844a. With it `assets-src/ui-kit-hand/well.lined/well.lined.json` wants my maker's run again (his 48 lists).
+- O206, floor reader 6 (7:13 AM): five places of core.ts (the packs' notice on Main); red b78c7b89.
+- G3 (7:21 AM): the three Codex rows of roads.ts as `row(file, moment)` once his `viewOf` stands; his pick, mine too.
+- O354's tallies: floor reader 4's red 99c5070e (`tests/app/tallies-settled.test.ts`, 7 failed of 7 STATED by him on 649185a9). READ: the state holds no kills by body, so the Bestiary's counts are gathered from the events; a ride taken up again from the store is the open question (decided when built).
+
+**DISK:** 2,129 MB free at the end. Two fetches by full sha (one file; five files), each said to the lead before (6:36 and 6:46 AM MT).
+
+## Dec 10, 2026, 6:31 AM MT: sb16, ONE HEAD OVER MAIN 57b00891 (round C): THE SAVE'S ROWS, FLOOR READER 9's NINE LINES, THE LINED WELL OF SETTINGS (settings.172, THE RIM MEASURED CURED), THE APP BUILDER'S CURE OF THE HANDS' RED UNDER IT; A SLIP OF MINE FOUND AND MENDED (tests/ui/hud-over)
+
+MANIFEST not moved by me (main's round C moves it; it comes under with main). Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The code head:** b6800c9e41a3376ef4cd7f36673fe359663e4fe8 on `agent/signs-b-b319`; this report is one commit over it and moves no code. First parents over 1a337548 (sb15's report):
+- 2322ec74: merge of d80a210782259f7968a73c575c156d3b51378e15 (`agent/signs-b-b319-well`, the lined well, over G2's 2f66ce1e), with G2's yes of 5:08 AM MT ("YES to your pick: lay d80a2107 over your line and offer it to the lead as ONE head"). Two knots: `tests/tools/skips.list.ts` (both notes kept) and `parts/PARTS.json` (made again by its tool).
+- a9cf3e46: merge of the screens app builder's 3f875a4449a3b908a581333e37f536a81ac1723f, ONCE. It brings his cure of hand-title-seal (red 72d0d2a0, green dc49fd79, `src/ui/binders/level_up.ts`), his three comments of my core.ts (fff2c7ad, no line of code), floor readers 7, 8 and 10's tests, AND main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (round C). I did not lay main twice: a first merge of main alone was begun and taken back (git merge --abort) when he named the head with main under it. Two knots, no file of src crossed: `tests/tools/skips.list.ts` (his file, which is main's, and floor reader 9's note and row of remap-pad-alone kept) and `parts/PARTS.json` (made again). `pipeline/PICTURE-MEMORY.tsv` had no knot but his was not current on the joined tree (`--check` FAIL); made again by `node src/app/doorways/picture-memory.mjs`: PASS, peak 298.6 MB of 300 MB (main stood at 298.4 by its landing's word, STATED; 1.4 MB of room now).
+- 6b8542b8 GREEN: one word of a comment of mine in core.ts (below, THE SLIP).
+- b6800c9e: `parts/PARTS.json`, six parts main holds built (weapon:plague_mire, fusion:cathedral_of_dawn, fusion:comet_flail and their three weapon_effect rows) stood as stand-ins in the app builder's file and so in my join: `tests/tools/parts-rule.test.ts` red (1). Written by `node pipeline/parts.mjs --state`, the command the test names. The two screens this line holds built (resume_panel, codex_armoury) and the icons marks.arrow, marks.plus stand built. THE SAME RED STANDS ON HIS 3f875a44 (READ: his file holds the six as stand-ins); told to him.
+
+**THE SLIP, MINE:** `tests/ui/hud-over.test.ts` l.175 lets `src/app/core.ts` hold no `slot ` (the word and a space). My comment of a1a19d70 (O1360, sb10) held "its slot is". So that test was RED on every head of mine since, 28aa4e58 (in the lead's list) and a1e43d5a among them; I did not ride tests/ui on them and did not see it. The app builder found the same word in three comments of his and told me. Red on a9cf3e46 (1 of 10), green on 6b8542b8 (10 of 10). What I do from now: tests/ui whole rides before a head of mine that moves core.ts.
+
+**settings.172, THE RIM OF THE LINED WELL: CURED.** MEASURED on the built page of b6800c9e (software drawing, 24 stills, the six groups of Settings in four windows, no fault of the page, 0 requests to another site; the same figures on 2322ec74 before the merge):
+- computer 1920x1080: rim rows y 235 and y 935 (1,036 px each), rim columns x 610 and x 1651 (695 px each), the same in all six groups. At x 1131: y 234 (34,29,26), y 235 (119,91,35); on Dec 9 y 235 read (36,27,13), the rim lost.
+- iPad 2048x1536: rows y 372 and y 1409 (1,346 px), columns x 588 and x 1947 (1,024 px), all six groups; each side a bright line and a half line, alike on the four sides.
+- sideways phone 2556x1179: rows y 498 and y 1048 (2,071 px), columns x 235 and x 2320 (535 and 536 px), all six groups.
+- upright phone: its layouts hold no well (no such element in `group_*_upright_phone.json`); nothing to read.
+- SEEN by me: the Display group on the computer and on the sideways phone, the rim whole on four sides. The stills are scratch (`out/work/sb15/`, in no commit).
+What cured it I did not prove by taking it out: READ, the painter's line 289d3673 (`src/ui/whole-px.ts`, `boxDrawn`), which G2 named on Dec 9 as what the well waited on, is in the tree; no line of my five files changed since the fault was measured. THE GUARD stands: a working look, not called finished before Brandon approves the look sample.
+G2's line, to be said with this head (STATED, 5:08 AM MT): "your head and my 9cb0e4ed both hold 2f66ce1e, so they join clean there; what my 9cb0e4ed lays after 2f66ce1e (O2521, O2546, O2568, the kit's made files) is not in yours."
+
+**MEASURED on b6800c9e, niced 15, one at a time, nothing else running beside each, tree clean:**
+- `npx tsc --noEmit -p .` exit 0.
+- tests/app whole: 172 files passed; 2,508 passed, 2 todo; 425 s. The hands' four of hand-title-seal are green (the red of sb14 and sb15 is gone with dc49fd79). Run twice (once on 6b8542b8: the same counts).
+- tests/ui whole (binders among them): 356 files passed, 1 skipped; 3,623 passed, 5 expected fail, 6 skipped; 2,034 s.
+- The quick list (tests/page, core, engine-math, no-clock, scenes/level/standins, tools, doorways, packs/save-ids, packs/rules, data/worked-settings-equal): 79 files passed, 1,116 passed; 100 s.
+- `node tools/skips.mjs --check` PASS (150 rows); `node pipeline/parts.mjs --check` PASS; `node src/app/doorways/picture-memory.mjs --check` PASS.
+- `node tools/build.mjs` exit 0; 0 outside addresses that could be loaded.
+- NOT RUN on this head: the whole `npm test`, the gate, replay, the stored rides' check, hostcheck, the seams, tests/sim, tests/lands, tests/world, tests/scenes but the stand-ins, the pipeline's tests, the browser checks but my 24 stills.
+
+**What this head holds over main 57b00891 (by `git diff` against 3f875a44, 28 paths):** the save's rows as in sb14 (O286 and O354's doors, U020: `src/app/earned-doors.ts`, `earnDoors` in core.ts, the tests), floor reader 9's nine lines (sb15) and his tests (d48c3634, e5132c9e), the well (`src/ui/lined-well.ts`, three lines of `src/ui/binders/settings.ts`, `tests/ui/binders/g2-lined-well.test.ts`, lent lines of G2's two tests), the made tables. The two working picks stand as the lead ruled (a boss is any fight of a level's list; the stage a ride begins with opens no door).
+
+**DISK:** 2,141 MB free at the end. Main's round C weighed 992 files, 327 MB raw (by the trees' sizes, before the merge); free space fell from 2,633 to 2,125 MB with it. Said to the lead before each of the two fetches (5:24 and 5:30 AM MT). My cone stays whole (a narrower checkout is the lead's word to give).
+
+**HELD, NOT LAID (lines for my files that came while this head was measured; the app builder decides when):** floor reader 7's eight lines of core.ts for O1365 (the deaf moment; his f9f3a1b5, `src/app/deaf-moment.ts`); floor reader 10's row O2600 (the ending owed after the last lord: settle.ts l.45, roads.ts, core.ts; his red 5fe705ed, `tests/app/ending-road.test.ts`, 6 failed of 8 by his measure, STATED). Both after this head.
+
+## Dec 10, 2026, 5:06 AM MT: sb15, FLOOR READER 9's NINE LINES LAID IN core.ts AND roads.ts (the family of the controller's caps; a controller alone opens its own list; GAME-PLAN-settings.md l.309), HIS TESTS; THE APP BUILDER'S f5df2a4c UNDER; THE HANDS' RED STANDS, SO THIS HEAD IS NOT HANDED TO THE LEAD
+
+MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The code head:** 4b4a267c0e1bb5090ed9de4165e3f3422b518b31 on `agent/signs-b-b319`; this report is one commit over it and moves no code. First parents over a1e43d5a (sb14): 5fdb2145 (merge of floor reader 9's d48c363474c051318c868e5643735cd065c66b5c, clean, seven files: his reader and his four tests, which are the RED on my line), 4522b5ce GREEN (my nine lines), 0f7a97e7 (merge of his e5132c9e26b0d9b4880966d0e89191c586384816: one todo lifted, one row in the kept list of skips), 4b4a267c (merge of the screens app builder's f5df2a4cefd7109f0649e68a5f7a953826ea6cdd, `agent/screens-t63-box`, by his word of 4:47 AM MT: "Merge f5df2a4c under yours"). Main 817cc4b7 under since sb12; no main merged now; no rebase, no force. The lead was told the free disk before each fetch (4:38 AM, 4:51 AM MT).
+
+**THE LEAD'S RULING (sb15, 4:45 AM MT):** a1e43d5a is NOT listed while the red of the hands stands; 28aa4e58 stays in the list; "When he names the cure, lay it under once and name ONE head." So this head goes to the app builder and floor reader 9 (they need the lines), not to the lead as a hand.
+
+**What I laid (4522b5ce; `src/app/core.ts` 12 added, 6 removed; `src/app/roads.ts` 6 added, 1 removed), floor reader 9's words, my hand (both files mine by the app builder's brief of 3:31 AM MT):**
+- core.ts: the import of `GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily`; `setAttached` takes `pad?: string`; `capsFamily()` and `handed()` beside `attached`; `where()` hands `bindings: handed()` and `padAlone: win.touch && attached.controller && !attached.keyboard`; the controller's BIND branch by `boundButton` in the family that stands; the core's `bindings()` hands `handed()`.
+- roads.ts: `padAlone?: boolean` in `Where`; `remap_keys.view` opens the controller's list where the view is new and `where.padAlone === true`.
+- HIS PICK, carried as he wrote it: alone = a touch window, a controller attached, no key heard yet; a key pressed later changes nothing in the view that stands.
+- THE KNOT at 4b4a267c, one, in core.ts: the app builder's line held the old BIND branch (`bound(bindings.controller ?? ownButtons(bindings.prompts), ...)`, his ed70032d) at the same spot; the new one stands and the import of `ownButtons` goes (floor reader 9, 4:42 AM MT: "one of the two stands, the new one").
+
+**RED, on 5fdb2145 (his tests, my core.ts before the lines), tsc 0:** caps-family-played 23 failed of 28; remap-pad-alone 12 failed, 1 todo of 21; remap-pad-played 4 failed, 1 todo of 14; tabs-played 41 passed.
+**GREEN, on 4b4a267c, twelve files in one run:** 262 passed, 1 todo (caps-family-played, remap-pad-alone, remap-pad-played, tabs-played, remap-road, review-door, road, remap-key-played, flow, tests/ui/binders/remap_keys, and my doors-earned and resume-road).
+**TEETH on 4b4a267c, each line out alone and put back (tree clean after):** `padAlone` out of `where()`: 12 red (remap-pad-alone). `bindings: handed()` back to `bindings` in `where()`: 12 red. `bindings: () => handed()` back to `bindings`: 35 red in two files. Not run: a tooth of the BIND branch alone and of `pad?` alone.
+
+**MEASURED on 4b4a267c, niced 15, one at a time, nothing else running beside each, tree clean:**
+- `npx tsc --noEmit -p .` exit 0.
+- tests/app whole: 163 files, 1 failed, 162 passed; 2,390 tests, 4 failed, 2,384 passed, 2 todo; 424 s. THE FOUR ARE THE HANDS' OWN, as in sb14: `tests/app/hand-title-seal.test.ts` l.137, "ipad at 1.5", "phoneUpright at 1.5", "phoneSideways at 1.25", "phoneSideways at 1.5". Not mine, not mended by me.
+- The same red comes and goes with the company of the folder: on 4522b5ce (before the two last merges) tests/app whole was GREEN, 152 files passed, 2,311 passed, 3 todo, 379 s, one run. The app builder names the cause (STATED, 4:47 AM MT): "the file did not wait for the table of widths; with it, a rank's words in a place whose sample is New wrap to two lines and end under the card's foot (a true fault of the page at Text 125 and 150, src/ui/binders/level_up.ts). Red 72d0d2a0, the green follows in my next push". So a green run here proves no cure.
+- The quick list (as in sb12): 73 files passed, 1,065 passed, 3 expected fail, exit 0, 160 s.
+- `node tools/skips.mjs --check` PASS on 4b4a267c. It was RED on 4522b5ce ("2 new without a row": two todos of floor reader 9's tests); he mended both in his e5132c9e at my word. I added and lifted none myself.
+- NOT RUN on this head: the build, the stills, the browser checks, the whole `npm test`, replay.
+
+**settings.172, the lined well (the lead's question of sb15), READ:** d80a2107 (`agent/signs-b-b319-well`) holds under my five files G2's head 2f66ce1e and KIT 121 b5ff7055; by gh compare 46 commits are not in main 817cc4b7 and 20 are not in f5df2a4c. The painter's line it waited on (G2's call of Dec 9, 7:20 PM MT) IS in the tree now: 289d3673 "a picture laid by its slices stands on whole pixels" (`src/ui/whole-px.ts`, `boxDrawn` in `src/ui/paint.ts`), in the hands' b3eaf5ef and so under this head; not in main. UNKNOWN until measured on stills whether it cures the rim I measured lost. Next: G2 is asked whether his next head took the well; if not, I lay d80a2107 over this line on a trial and measure the look.
+
+**NEXT (rule 24):** the app builder's cure laid under once, the whole of tests/app again, ONE head to the lead; the well's look; then O354's tallies.
+
+Free disk 2663 MB.
+
+## Dec 10, 2026, 4:35 AM MT: sb14, MAIN'S TWO EARNED DOORS ARE WRITTEN (O286 WITH O354's DOORS, red first); THE HANDS' HEAD b3eaf5ef MERGED UNDER, ONCE; ABANDON AND DISCARD TELL THE SOUND (U020, red first); STILLS OF THE BUILT PAGE; ONE RED THAT IS THE HANDS' HEAD'S OWN
+
+MANIFEST not moved. Stored rides not moved (replays/, judged/); none recorded. Every count is MEASURED on this machine unless it says STATED, READ, SEEN or UNKNOWN. SEEN is a still of the built page that I looked at.
+
+**The code head:** d8fef75bc96d67156400deae61319d44ef805409 on `agent/signs-b-b319`, over my last (28aa4e585ee1e15faa140b0dfecd035f4ba934f3, read by the lead in sb14). This report is one commit over it and moves no code. First parents over 28aa4e58: RED a1fb3894, GREEN 7be78346, 06c52779 (one guard), the merge 6a36cbdd (parents 06c52779 and b3eaf5efb28dbbcdb42b6e06a3520aa3677aa9aa, `agent/screens-t62-hands`, the sha the screens app builder named me at 3:42 AM MT: "THE SHA TO MERGE UNDER, once"), RED 28cb05d3, GREEN d8fef75b. Main 817cc4b7e9933ebde92fd85ac76a8306f95982e7 is under it since sb12 (`git ls-remote` now: main is still 817cc4b7). No rebase, no force.
+
+**What I changed (numstat):** before the merge (28aa4e58 to 06c52779): `src/app/core.ts` 25 added; `src/app/earned-doors.ts` 47 new; `tests/app/doors-earned.test.ts` 268 new. After it (6a36cbdd to d8fef75b): `src/app/core.ts` 9 added, 2 removed; `tests/app/resume-road.test.ts` 68 added, 7 removed. No file of another owner moved by me. Every path is mine by the screens app builder's brief of 3:31 AM MT (core.ts as I hold it; every new file under src/app/ and tests/app/); `earned-doors.ts` and `doors-earned.test.ts` by his YES of 3:42 AM MT.
+
+**ONE RED ON THIS HEAD, NOT MINE, NOT MENDED BY ME: `tests/app/hand-title-seal.test.ts` l.137 (the hands' 2f9fe75a, O1634), four tests, only when the whole of tests/app runs.**
+- On d8fef75b, tests/app whole, twice: 148 files, 1 failed, 147 passed; 2,210 tests, 4 failed, 2,205 passed, 1 todo (355 s and 361 s). The four: "ipad at 1.5", "phoneUpright at 1.5", "phoneSideways at 1.25", "phoneSideways at 1.5", each "every weapon and relic at every rank, Heal and Gold, in every place"; the first line of what it says: "blight_curse rank 2 place 3: \"Rank 1 to 2\" ends 4.4 px under the card".
+- On the tree of the hands' head itself (`git diff --name-status b3eaf5ef HEAD` is 16 paths, every one laid by my line (sb12 to sb14): I put the 10 changed back as they stand at b3eaf5ef and took my 5 added test and source files out; the report file is the 16th), tests/app whole: 144 files, 1 failed; 2,135 tests, 4 failed, 2,130 passed, 1 todo. The same four, the same words. So the red is in the hands' head with none of my lines.
+- The file alone is green on both trees (38 passed); with 35 files beside it (hand-*, card-*, level-*, s*) green. Cause UNKNOWN. Not my file; not read further.
+- Told word for word to the screens app builder at 4:25 AM MT. I hand this head with the red named because he named me the sha to merge under and the sound lines stand on it; the lead rules whether it is listed.
+
+### O286 with O354's doors: what a player now has
+
+The plan: exact-rules l.145 (I3: "Codex locked with the first boss kill condition and Stable locked with the first mutation condition until earned"); systems l.580; SCREENS-menus.md l.497, l.576; BALANCE-build.md l.140. Before: `account.doors` was written by no line (the capture's builder's reading in row O286: "the Stable opens for no ride"); Main showed both doors locked for ever.
+
+- `src/app/earned-doors.ts` (new): `EARNED_BY: Record<Door, SimEvent['type']> = { codex: 'bossKilled', stable: 'mutationStage' }`. The keys are held by G2's `Door` type of `src/ui/binders/main_menu.ts` (imported; no line of his changed): a door he adds or renames stops the compile here. `doorsEarned(events, held)` reads one step's events.
+- `src/app/core.ts`: the stages the build holds are copied before `sim.step`, and `earnDoors(report.events, stages)` runs right after it, before the loop of the ride's end. It writes only in a ride of the profile (`ours`), only a door the account lacks, by `saves.changeAccount`; with no save it writes the account kept in memory; a page that reads only writes none.
+- **PICK 1 (mine, the lead's to overrule):** a boss is any fight of a level's list (`bossKilled`), not the lord alone. SCREENS-menus.md l.497 says "which killed its 5:00 boss".
+- **PICK 2 (mine, the lead's to overrule):** the stage a build held before the step that tells it is none gained. MEASURED: the first ride's first step tells `mutationStage` (Steel, stage 1) at tick 0 for the Greatsword, and SCREENS-menus.md l.497 calls a first ride ended from Pause "no mutation" and shows the Stable locked. So the stage a ride begins with opens no door; the first stage a ride GAINS does. To undo it: drop `held` from `doorsEarned`.
+- The door is written at the step, not at the settlement: a ride lost or closed after it keeps it (the save's pick, in the save's own comment).
+
+**The test, `tests/app/doors-earned.test.ts`, 13 tests, one clause each:** the doors are the binder's and the data's; the Codex at the kill and in the store; Main shows it open and it opens at a press, the Stable keeps its lock tip; a ride lost after keeps it; a page loaded again on the store shows it; written once through a Clear; l.497 (a first ride ended from Pause earns none); the Stable at a stage gained; Main shows it; both of one ride; with no save the account in memory takes them; a run given from outside writes none; a page that reads only writes none.
+- RED a1fb3894, tsc 0. GREEN 7be78346: 13 passed.
+- TEETH, each line of the cure taken out alone and put back (`git status` clean after each): `if (!ours) return` out, 1 red; `earnDoors(report.events, {})` (PICK 2 off), 7 red; the filter of doors held out, 1 red; the `readsOnly()` refusal out, 0 red. That last line has no tooth: the save beneath refuses the write (STATED by reading `changeAccount`); the line stands so that the page's memory does not hold a door its store lacks. I name it rather than hide it.
+
+### The merge and the sound lines
+
+- The merge 6a36cbdd: one knot, in `done()` of core.ts; both sides kept (my discard branch, then his BIND_KEY branch). Free disk read before the fetch by full sha and said to the lead at 3:50 AM MT (under 4 GB).
+- U020 (game-plan/SOUND.md l.2213), the app builder's two lines, laid by me at his word of 3:46 AM MT and the weapons helper's offer (my pick (1), answered 3:58 AM MT): the destructive list of `createAppSounds` is `[DELETE_ALL, KEPT_RIDE.abandon, KEPT_RIDE.discard]`; `heard.deed(step.deed)` where an Abandon was TAKEN, not where refused.
+- RED 28cb05d3: 2 failed in `tests/app/resume-road.test.ts`. GREEN d8fef75b: 33 passed. Three new tests: ABANDON confirmed tells the destructive confirm once and the asking and a CANCEL none; DISCARD the same; U007.
+- TEETH: the `heard.deed` line out, 1 red (the ABANDON test); the two names out of the list, 2 red.
+- **U007, the app builder's question (SOUND.md l.2200):** MEASURED by the third test: a ride taken up by Resume passes through `begin()` and `sounds.runBegins(start)` is told once. Abandon-and-ride goes `ride()` then `begin()`: STATED by reading, held by no test of mine.
+
+### MEASURED on d8fef75b, niced 15, one at a time, nothing else running beside each, tree clean
+
+- `npx tsc --noEmit -p .` exit 0.
+- `tests/app/doors-earned.test.ts` 13 passed; `tests/app/resume-road.test.ts` 33 passed; `tests/app/save` 9 files, 236 passed.
+- tests/app whole: as above (red by the hands' four alone; every file of mine green in it).
+- The quick list (as in sb12): 73 files passed, 1,065 passed, 3 expected fail, exit 0, 182 s.
+- `node tools/skips.mjs --check` PASS (164 rows; I added and lifted none).
+- `node tools/build.mjs` exit 0 (paths not relative 0; outside addresses that could be loaded 0).
+- NOT RUN on this head: the save's three browser checks, the app's page-check, the whole `npm test`, replay, the stored rides' check.
+
+### Stills of the built page (`out/work/sb12/`, in no commit; a scratch script drives the page by `window.game.pressControl`; drawn by SwiftShader; faults 0, requests to another site 0)
+
+Two windows, wide 1920x1080 and phoneUpright 1179x2556, five stills each (first 12 of each sha256: wide, then phoneUpright):
+- 01 Main after a first ride ended from Pause by End the run (`main_menu/early_locked`; store `"doors":[]`): fe1357b6cff4, 7581f5d0a1f9. SEEN (wide): STABLE and CODEX both dim.
+- 02 the Stable pressed: its lock tip (`locked_row_tooltip`): d76ae0808d3c, 6d39462564b0. SEEN (wide): "Trigger your first mutation".
+- 03 a second ride from the Loadout at the step a stage is gained (a Frost weapon taken from a hand at tick 897 wide, 904 phoneUpright: `{"Steel":1}` to `{"Steel":1,"Frost":1}`); the store holds `"doors":["stable"]` at once: a9196a9cb317, dc7c3b7d3f60.
+- 04 Main after that ride was ended: 79d39247a8f1, e42491f50e69. SEEN (both): STABLE lit, CODEX dim.
+- 05 the Stable pressed: the Stable stands (`stable/stall_save_a`): 60690ba0f66a, b4b990fc9cc7. SEEN (wide).
+- NOT MADE: a still of the Codex open. No driven ride of mine lives to the 5:00 fight; the Codex is held by the test alone (the quiet field's first fight killed at tick 18000).
+
+### The rows, as I read them against this head (one line each goes to the keeper)
+
+- O286: done by this head. O354: its doors done; its tallies (the Bestiary's counts, the records, the deeds) NOT DONE, in `src/app/settle.ts`, mine next.
+- O350 and O1857: done by 3ec856f4 (sb12).
+- O351, O352, O353, O355, O671, O2531: not read against this head yet; each is read before I pick the next.
+
+**NEXT (rule 24, my pick):** floor reader 9's `padAlone` (three lines of roads.ts and core.ts, YES given at 4:35 AM MT, laid by me red first with his test when he names its sha), then O354's tallies.
+
+Free disk 2669 MB.
+
 ## Dec 10, 2026, 3:29 AM MT: sb13, O2223 AND O495 LAID IN core.ts FOR THE SCREENS APP BUILDER (3735d0a4, red first, floor reader 9's tests)
 
 MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED or READ.

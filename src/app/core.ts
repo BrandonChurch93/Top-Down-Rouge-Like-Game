@@ -21,7 +21,7 @@ import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binder
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
-import { hasLayout, layoutMoments } from '../ui/layouts';
+import { hasLayout, layoutMoments, loadedLayout } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
@@ -37,6 +37,7 @@ import { windowRestS, windowSideChangeShare } from './open';
 import { buildModules, createSim, frame, frameRules, resumeSim } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundSession } from '../sound/session';
+import { GOLD_LOST, createAppSounds, roleOn, watchApp } from './sound-signals';
 import { createEliteCues } from './elite-cue';
 import { createSlotsUnder } from './slots-under';
 import type { Leaving } from '../ui/edge-marker';
@@ -48,10 +49,12 @@ import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
 import { DEED } from '../ui/binders/g2/deeds';
-import { BUILT, RESET as RESET_KEYS } from '../ui/binders/remap_keys';
-import type { Bindings } from '../ui/binders/remap_keys';
+import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
+import type { Bindings, RemapView } from '../ui/binders/remap_keys';
+import { GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily } from './inputs/gamepad';
+import { bound, ownKeys } from './inputs/keyboard';
 import type { Deed, Step } from '../ui/road';
-import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
+import { ENDING_SEEN, NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
 import { momentData, partsData, restData, stageData } from './hand-moment/data';
@@ -62,12 +65,16 @@ import { seenOf } from './hand-moment/seen';
 import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
-import { CONTINUE as LORD_CONTINUE, NEXT } from '../ui/binders/results';
+import { deafMoment } from './deaf-moment';
+import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
 import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
+import { screens as ENDING_SCREENS } from '../ui/binders/campaign_ending';
 import { OPENS } from '../ui/binders/g2/deeds';
 import { landCode } from './save/index';
 import type { RunRead, Saves } from './save/index';
 import { savedStore } from './saved-store';
+import { doorsEarned } from './earned-doors';
+import type { Stages } from './earned-doors';
 import { CLEAR, settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
@@ -141,6 +148,10 @@ export interface CoreOptions {
    * screen stands whole on its first picture (a still's page, a tool, a test that reads the screen at rest).
    */
   resultsRise?: boolean;
+  /** The count of the sitting's sound, where the page brings its own (src/app/sound-door.ts, HeardSession: the one its engine hears). Absent: one that counts and is not heard. */
+  sounds?: SoundSession;
+  /** The role of a control among those the page drew last, by the id it is pressed by (src/app/sound-signals.ts, roleAmong). Absent: read off the carried file, where it is held. */
+  roleOf?: (control: string) => string | null;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
@@ -223,8 +234,11 @@ export interface Core {
    * A press of the player (a key, a pointer, a button of the controller, a control pressed by its id). False
    * while the drawing context is gone: nothing is seen, so the press is dropped. Else true, and the hold of a
    * lost context ends with it.
+   * THE DEAF MOMENT (src/app/deaf-moment.ts; the keeper's row O1365): `finger` is the place a finger landed at,
+   * told by the page for a finger alone; a key, a button of the controller and the mouse tell none. False too
+   * for the first landing in the stick's zone after a Pause the player did not ask for has opened: dropped.
    */
-  pressed(): boolean;
+  pressed(finger?: { x: number; y: number }): boolean;
   /** True from a context lost until the first press after it has come back: `frame` steps nothing. */
   holding(): boolean;
   /**
@@ -248,6 +262,18 @@ export interface Core {
   act(control: string, along?: number): Taken;
   /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
   view(): unknown;
+  /**
+   * What the app holds of the keys the player set (Remap keys, game-plan/GAME-PLAN-settings.md l.303): the
+   * readers of the keys and of the controller read every row they play from it (src/app/inputs/keyboard.ts,
+   * gamepad.ts); a device it does not name plays its rows' own keys.
+   */
+  bindings(): Bindings;
+  /**
+   * A key pressed while Remap keys listens for a slot's key (l.306), by the word of its cap: the view's own answer to
+   * it (src/ui/binders/remap_keys.ts, `heard`: the prompt closes and the deed `bind` asks the key for the slot),
+   * walked as a press is. Nothing where none listens.
+   */
+  heard(key: string): Taken;
   /**
    * True for a control of the menu showing whose press this page refuses as its save stands: a page that reads
    * only (another page writes the profile) starts no ride and changes nothing of the profile, and the Settings'
@@ -313,7 +339,7 @@ export interface Core {
    * What is attached beside the window's own touch: a keyboard, a controller (game-plan/GAME-PLAN-settings.md
    * l.55, LR394). The Settings' Controls group is chosen by it when the group is next opened.
    */
-  setAttached(now: { keyboard?: boolean; controller?: boolean }): void;
+  setAttached(now: { keyboard?: boolean; controller?: boolean; pad?: string }): void;
   /**
    * The page's answer to an Export (onExport): the code was laid on the clipboard, or the browser refused. A copy
    * made shows the Save group with its line "Save code copied." (game-plan/GAME-PLAN-text.md l.383,
@@ -480,7 +506,11 @@ export function createCore(options: CoreOptions): Core {
   const roads: Readonly<Record<string, RoadScreen>> = review === null ? ROADS : { ...ROADS, ...review.roads };
   const savedSettings = saves !== null ? savedStore(saves) : null;
   const store: Store = savedSettings ?? createStore();
-  const sounds = new SoundSession();
+  const sounds = options.sounds ?? new SoundSession();
+  // THE SCREENS' SIGNALS TO THE SOUND (src/app/sound-signals.ts; work/OWED.md O73): the map from a press, a deed and a screen that stands to the sound's lines.
+  // The kept ride's two confirms are destructive ones (game-plan/SOUND.md l.2213, U020: "menu.abandon.action
+  // `ABANDON`", "menu.resume.discard_btn `DISCARD`").
+  const heard = createAppSounds((signal) => { sounds.signal(signal); }, { back: BACK, destructive: [DELETE_ALL, KEPT_RIDE.abandon, KEPT_RIDE.discard] });
   const cues = createEliteCues();
   const rowsUnder = createSlotsUnder();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
@@ -530,7 +560,11 @@ export function createCore(options: CoreOptions): Core {
   /** The Victory whose earned presentation is being shown (the mount's reveal stands): the id of its run. */
   let showing: string | null = null;
   /** What is attached beside the window's own touch (setAttached). */
-  let attached = { keyboard: false, controller: false };
+  let attached: { keyboard: boolean; controller: boolean; pad?: string } = { keyboard: false, controller: false };
+  /** The family of the controller's caps: the setting's, or with the setting on its own the attached controller's (src/app/inputs/gamepad.ts, `promptsFamily`). */
+  const capsFamily = (): string => promptsFamily(String(store.setting(GAMEPAD_PROMPTS)), attached.controller ? attached.pad : undefined);
+  /** The bindings as the app hands them: the controller's list in the family of caps that stands (`heldIn`). */
+  const handed = (): Bindings => heldIn(bindings, capsFamily());
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
   let playback = false;
@@ -609,6 +643,8 @@ export function createCore(options: CoreOptions): Core {
   /** The drawing context is gone; and no step by the clock until a press after it is back (l.195, I6; `contextLost`). */
   let gone = false;
   let waits = false;
+  /** The deaf moment of a Pause the player did not ask for (src/app/deaf-moment.ts; the keeper's row O1365). */
+  const deaf = deafMoment();
   let deviceCalm = options.deviceReduceMotion ?? false;
   /**
    * The options as they stand. PICK (game-plan/BALANCE-feel.md l.467, `reduce_motion = auto`, "Reads OS Reduce
@@ -1044,7 +1080,7 @@ export function createCore(options: CoreOptions): Core {
 
   /**
    * The ride a state holds, as the menus tell a saved ride (src/ui/binders/fixtures/account.ts, SavedRun):
-   * where it stood, its wave clock, what it carries in the order of its slots, each by the item its slot is
+   * where it stood, its wave clock, what it carries in the order of its slots, each by the item it is
    * shown by under Pause (src/ui/item-art.ts), and what an Abandon keeps of it: the death share of the gold
    * collected, rounded down once, as the rules' field pays an End the run (src/sim/field/index.ts `settleRun`;
    * exact-rules l.103, G6: "saved Abandon uses gold in the saved checkpoint"; SCREENS-menus.md l.579).
@@ -1104,7 +1140,7 @@ export function createCore(options: CoreOptions): Core {
   /** Where the road stands, for a screen's row (src/app/roads.ts). */
   function where(id: string): Where {
     const moments = layoutMoments(lay.family).filter((m) => m.startsWith(`${id}/`)).map((m) => m.slice(id.length + 1));
-    return { family: lay.family, moments, paused: aside, bindings };
+    return { family: lay.family, moments, paused: aside, bindings: handed(), padAlone: win.touch && attached.controller && !attached.keyboard };
   }
   /**
    * Stand on a screen of the road with a view: on the composed moment of the view, or on `keep` where the screen
@@ -1179,7 +1215,7 @@ export function createCore(options: CoreOptions): Core {
     return openTo('loadout', { level: levelName(land, level) }, true, { land, level }) === 'screen';
   }
   /** What a settled run is still owed of its earned presentation, as the save keeps it; null where nothing is. */
-  function owedOf(runId: string | null): { run_id: string; mount: string; land: string } | null {
+  function owedOf(runId: string | null): { run_id: string; mount: string; land: string; ending: boolean } | null {
     if (saves === null || runId === null) return null;
     return saves.account().pending.find((e) => e.run_id === runId) ?? null;
   }
@@ -1188,13 +1224,13 @@ export function createCore(options: CoreOptions): Core {
    * out (src/app/save/account.ts, `pending`: "who has shown one takes it out"). A page that reads only
    * writes nothing (exact-rules l.129, H6).
    */
-  function shown(runId: string, part: 'mount' | 'land'): void {
+  function shown(runId: string, part: 'mount' | 'land' | 'ending'): void {
     if (saves === null || readsOnly()) return;
     void saves.changeAccount((draft) => {
       const i = draft.pending.findIndex((e) => e.run_id === runId);
       const entry = draft.pending[i];
       if (entry === undefined) return;
-      entry[part] = '';
+      if (part === 'ending') entry.ending = false; else entry[part] = '';
       if (entry.mount === '' && entry.land === '' && !entry.ending) draft.pending.splice(i, 1);
     });
   }
@@ -1213,6 +1249,31 @@ export function createCore(options: CoreOptions): Core {
     showing = runId;
     sounds.app('panelOpens');
     return true;
+  }
+  /**
+   * The campaign's ending of a Victory that owes it (OWED O2600; l.89, F6: "On the first Dawn Archon clear,
+   * Next plays the Gryphon reveal, the ending and credits, then opens the fully open World Map"). `over`: it
+   * stands over the ended run, whose Victory is its way back (game-plan/SCREENS-menus.md l.40: "Back returns
+   * to Victory; the ending stays pending and the grant is kept"); else it takes the place of the screen
+   * showing where that is the mount's reveal, seen by now, and the way back is the reveal's own (Main, whose
+   * VIEW VICTORY opened it). The ending stays owed until the Credits' WORLD MAP (`take`, the deed of the
+   * Credits). False, with nothing changed, where this family holds no layout of the ending.
+   */
+  function ending(runId: string, over: boolean): boolean {
+    const id = ENDING_SCREENS[0], road = roads[id];
+    if (road === undefined) return false;
+    const from = { menu, menuView, trail };
+    if (over) trail = []; else if (menu.id !== 'mount_won') trail = [...trail, { at: { ...menu }, view: menuView }];
+    if (!stand(id, road, seen(id, road, undefined), null)) { ({ menu, menuView, trail } = from); return false; }
+    if (over) aside = true;
+    showing = runId;
+    return true;
+  }
+  /** What a Victory owed shows next (F6): the mount's reveal where that is unseen, then the ending where one is owed, else the World Map. */
+  function present(owed: { run_id: string; mount: string; land: string; ending: boolean } | null, over: boolean): Taken {
+    if (owed !== null && owed.mount !== '' && reveal(owed.run_id, owed.mount, over)) return 'screen';
+    if (owed !== null && owed.ending && ending(owed.run_id, over)) return 'screen';
+    return toMap(owed);
   }
   /**
    * The World Map after a lord's Victory, Main its parent: with the fog lifting over the land the lord opened
@@ -1286,6 +1347,16 @@ export function createCore(options: CoreOptions): Core {
       void saves.discardRun();
       return true;
     }
+    if (deed.type === BIND_KEY) {
+      // l.307: the key is the slot's, and the one of the same screens that held it takes the key this one held
+      // (src/app/inputs/keyboard.ts, `bound`). The first key set starts from the rows' own keys (`ownKeys`).
+      // The controller's list the same, in the family of caps that stands (src/app/inputs/gamepad.ts,
+      // `boundButton`). NOT DONE: the keys and the buttons set are in no save (O355).
+      if (deed.device === KEY_DEVICES[1]) { bindings = { ...bindings, controller: boundButton(bindings.controller, capsFamily(), String(deed.action), Number(deed.slot), String(deed.key)) }; return true; }
+      if (deed.device !== KEY_DEVICES[0]) return false;
+      bindings = { ...bindings, keyboard: bound(bindings.keyboard ?? ownKeys(), String(deed.action), Number(deed.slot), String(deed.key)) };
+      return true;
+    }
     if (deed.type === RESET_KEYS) {
       const { [String(deed.device) as keyof Bindings]: _gone, ...rest } = bindings;
       void _gone;
@@ -1316,11 +1387,12 @@ export function createCore(options: CoreOptions): Core {
         // Main's VIEW VICTORY (l.89, F6: "Main shows View victory for an unfinished presentation; it points to
         // that saved Victory"). PICK (l.127, H5, "reopen the committed result or unresolved presentation": the
         // saved Victory is not shown again from its receipt yet, NOT DONE): the presentation goes on where it
-        // stood, the mount's reveal where that is unseen, else the World Map with the fog lifting.
+        // stood, the mount's reveal where that is unseen, then the ending where one is owed, else the World Map
+        // with the fog lifting.
         if (step.screen === OPENS.victory) {
           const owed = owedOf((step.with as { presentation?: { run_id: string } } | undefined)?.presentation?.run_id ?? null);
           if (owed === null || readsOnly()) return 'none';
-          return owed.mount !== '' && reveal(owed.run_id, owed.mount, false) ? 'screen' : toMap(owed);
+          return present(owed, false);
         }
         return openTo(step.screen, step.with, true, step.view);
       }
@@ -1339,8 +1411,23 @@ export function createCore(options: CoreOptions): Core {
         }
         // The kept ride's two deeds that lead to a ride or to Main by their own roads (OWED O1360).
         if (step.deed.type === KEPT_RIDE.resume) return resume();
-        if (step.deed.type === KEPT_RIDE.abandon) return abandon(view);
+        if (step.deed.type === KEPT_RIDE.abandon) {
+          // The sound is told of the Abandon where it was taken, not where it was refused (SOUND.md l.2213, U020).
+          const taken = abandon(view);
+          if (taken !== 'none') heard.deed(step.deed);
+          return taken;
+        }
+        // The Credits' WORLD MAP on the finale's road (l.590: "The first viewing's `WORLD MAP` button opens the
+        // fully open World Map"): the ending is seen, and nothing of that Victory is owed after. The deed is
+        // no change of the account's own keys: what it empties is the Victory owed (`shown`).
+        if (step.deed.type === ENDING_SEEN) {
+          if (showing === null) return 'none';
+          heard.deed(step.deed);
+          shown(showing, 'ending');
+          return toMap(null);
+        }
         if (!done(step.deed)) return 'none';
+        heard.deed(step.deed);
         if (step.then === 'back') return back();
         if (step.then === 'stay') {
           const again = seen(id, road, step.view);
@@ -1436,8 +1523,7 @@ export function createCore(options: CoreOptions): Core {
       // "Lord replays go straight to the World Map" (l.89, F6).
       if (control === LORD_CONTINUE) {
         if (run.end.route !== 'clear' || state.stats.lordKilled === undefined) return 'none';
-        const owed = owedOf(settledRun);
-        return owed !== null && owed.mount !== '' && reveal(owed.run_id, owed.mount, true) ? 'screen' : toMap(owed);
+        return present(owedOf(settledRun), true);
       }
       if (control === NEXT) {
         const after = land === null ? null : nextLevel(land, level);
@@ -1507,7 +1593,7 @@ export function createCore(options: CoreOptions): Core {
     }
     // The choice of a hand (kit/addenda/037, rule 12: "no other press is taken meanwhile"): Pause neither.
     if (handShut('choice')) return 'none';
-    if (control === 'pause') { sounds.app('pause'); return send({ type: 'pause' }); }
+    if (control === 'pause') { sounds.app('pause'); deaf.asked(); return send({ type: 'pause' }); }
     if (overlay === null) return 'none';
     // card_input_delay_s: the rules take no press on an overlay before its inputFrom; the app sends none.
     if (run.gateTick < overlay.inputFrom) {
@@ -1823,12 +1909,14 @@ export function createCore(options: CoreOptions): Core {
     if (control === SETTINGS && (menu.id === 'title' || menu.id === 'main_menu')) return openSettings();
     // Every other screen is its row's of src/app/roads.ts: the press goes to the screen's reducer, Back first
     // (a panel or a pick that is open closes); where the reducer answers null, Back returns to the opener.
-    // Mount won's CONTINUE in a presentation (l.172: "Continue follows F6"): the reveal is seen, and the land
-    // the lord opened is shown on the World Map.
+    // Mount won's CONTINUE in a presentation (l.172: "Continue follows F6"; game-plan/SCREENS-menus.md l.588:
+    // "At the final reveal, Continue goes to the ending instead"): the reveal is seen, and the ending stands
+    // where the Victory owes one; else the land the lord opened is shown on the World Map.
     if (menu.id === 'mount_won' && control === MOUNT_CONTINUE && showing !== null) {
       const runId = showing;
       shown(runId, 'mount');
-      return toMap(owedOf(runId));
+      const owed = owedOf(runId);
+      return owed !== null && owed.ending && ending(runId, aside) ? 'screen' : toMap(owed);
     }
     const road = roads[menu.id];
     if (road === undefined) return control === BACK ? back() : 'none';
@@ -1851,7 +1939,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim === null || sim.state.run.end !== null) return;
     held.push(viewInput());
     held.push({ type: 'thaw' });
-    if (changeAsksPause(before, lay, windowSideChangeShare()) && sim.state.run.pause === null) held.push({ type: 'pause' });
+    if (changeAsksPause(before, lay, windowSideChangeShare()) && sim.state.run.pause === null) { deaf.owed(); held.push({ type: 'pause' }); }
   }
 
   /**
@@ -1889,6 +1977,7 @@ export function createCore(options: CoreOptions): Core {
     // The finger's rest on the open hand is counted on every step of the page, whatever the rules took, and
     // after the moment's own count, so it ends on the very step the hand stops taking presses.
     restStep();
+    watch.look();
     return took;
   }
   function stepRules(): boolean {
@@ -1975,9 +2064,16 @@ export function createCore(options: CoreOptions): Core {
       else if (tick >= open.inputFrom) bodies.push({ type: 'skip' });
     }
     const hadOverlay = state.run.overlay;
+    const stood = state.run.pause !== null;
     const sent = handAsks(state, bodies);
     if (sent === null) return true;
+    // The stages the build holds before the step: one told that it held already is none gained (`earnDoors`).
+    const stages: Stages = { ...state.build.mutation };
     const report = sim.step(sent);
+    // The deaf moment begins where this step opened a Pause the page laid, and is gone with its Pause (src/app/deaf-moment.ts).
+    deaf.stepped(stood, state.run.pause !== null && state.run.end === null);
+    // Main's earned doors, heard before the ride's end is settled: a door of the step that ends a ride is the profile's still.
+    earnDoors(report.events, stages);
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
     const ended = report.events.some((event) => event.type === 'runEnded');
     if (leaving !== null) {
@@ -2198,6 +2294,25 @@ export function createCore(options: CoreOptions): Core {
     });
   }
 
+  /**
+   * MAIN'S EARNED DOORS (OWED O286 with O354's doors; kit/REQUESTS.md R42; game-plan/GAME-PLAN-exact-rules.md
+   * l.145, I3: "Show Codex locked with the first boss kill condition and Stable locked with the first mutation
+   * condition until earned"). What earns each is src/app/earned-doors.ts (its two picks); the door is written
+   * here at the step whose events tell it, at once (l.121, H2: account changes commit at once), so a ride
+   * closed or lost after it keeps the door (the save's pick, src/app/save/account.ts, `doors`). Written once a
+   * door. A run given from outside (a replay, a capture) is none of the profile and writes none; a page that
+   * reads only writes none (l.129, H6). With no save the account kept in memory takes it, as it takes a clear.
+   */
+  function earnDoors(events: readonly SimEvent[], held: Stages): void {
+    if (!ours) return;
+    const have = account().doors ?? [];
+    const won = doorsEarned(events, held).filter((door) => !have.includes(door));
+    if (won.length === 0) return;
+    if (saves === null) { kept = { ...kept, doors: [...(kept.doors ?? []), ...won] }; return; }
+    if (readsOnly()) return;
+    void saves.changeAccount((draft) => { draft.doors.push(...won); });
+  }
+
   function away(): { state: State; why: string } | null {
     // A halted page pauses nothing and has nothing to keep: the thrown state is never given to the save (BUILD-55, 2 (a)).
     if (halted) return null;
@@ -2226,6 +2341,7 @@ export function createCore(options: CoreOptions): Core {
     if (halted) return false;
     if (sim === null || sim.state.run.end !== null || playback) return false;
     if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return false;
+    deaf.owed();
     held.push({ type: 'focusLost' });
     return true;
   }
@@ -2463,8 +2579,10 @@ export function createCore(options: CoreOptions): Core {
       return away();
     },
     contextBack() { gone = false; },
-    pressed() {
+    pressed(finger) {
       if (gone) return false;
+      // The deaf moment's one landing is dropped whole: nothing of the page is told of it (src/app/deaf-moment.ts).
+      if (!deaf.hears(finger, win.height, sim !== null && sim.state.run.pause !== null)) return false;
       waits = false;
       return true;
     },
@@ -2474,6 +2592,16 @@ export function createCore(options: CoreOptions): Core {
     face(side) { facing = side; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
+    bindings: () => handed(),
+    heard(key) {
+      if (halted || fixed !== null || landAsked || wanted !== null || (sim !== null && !aside)) return 'none';
+      const road = roads[menu.id];
+      if (road === undefined || !REMAP_SCREENS.some((id) => id === menu.id)) return 'none';
+      sync();
+      const view = menuView ?? seen(menu.id, road, undefined);
+      const step = keyHeard(view as RemapView, key);
+      return step === null ? 'none' : take(road, step, view);
+    },
     act(control, along) {
       // The plate of a loop that threw: its one action, by its own control and by the way back, and nothing under it.
       if (halted) {
@@ -2582,5 +2710,15 @@ export function createCore(options: CoreOptions): Core {
     soundCounts: () => sounds.counts(),
     standInCards: () => options.modules === undefined && xpIsStandIn(buildModules()),
   };
+  // A press and a step are told to the sound's map; it reads the screen, the view, the banner and the control's role itself.
+  const watch = watchApp(heard, {
+    screen: () => core.screen(), view: () => core.view(), banner: () => troubleNow() ?? null,
+    role: (on, control) => (options.roleOf !== undefined ? options.roleOf(control) : on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
+    // The results of the run that ended, told once a run: the gold its route did not keep, by its line. The things won are not counted here
+    // (the results' binder names them from the composed file alone), so none is told: `app.resultsLine won` is not sent yet.
+    results: () => (sim === null || sim.state.run.end === null ? null : { run: sim, lost: goldLines(sim.state)?.[GOLD_LOST] ?? 0, won: 0 }),
+  });
+  const walk = core.act;
+  core.act = (control, along) => watch.press(control, () => walk(control, along));
   return core;
 }

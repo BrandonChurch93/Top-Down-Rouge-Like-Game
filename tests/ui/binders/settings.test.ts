@@ -13,12 +13,20 @@ import type { SettingsView } from '../../../src/ui/binders/settings';
 import { BINDERS } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { layLinedWells } from '../../../src/ui/lined-well';
 import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingRows, shareOf } from '../../../src/ui/settings-rows';
 import type { ChoiceRow, RangeRow, SettingRow } from '../../../src/ui/settings-rows';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
 import { carried, g2Patience, laid as built, pressable, ruled, said, unanswered, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
+
+/**
+ * What a Settings binder that changes nothing else leaves of a file: the pointed rule laid (`ruled`) and then every
+ * lined well by code laid as the kit's row (src/ui/lined-well.ts; tests/ui/binders/g2-lined-well.test.ts holds the
+ * laying itself). The scaffold builder's lines, lent by G2 (Dec 9, 2026, 7:08 PM MT).
+ */
+const asLaid = (elements: LayoutElement[]): LayoutElement[] => { const copy = ruled(elements); layLinedWells(copy); return copy; };
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -50,7 +58,7 @@ function shown(of: Carried, view?: SettingsView, alone = false): LayoutElement[]
  * clear of the words it lay on (src/ui/binders/g2/tip-clear.ts; tests/ui/binders/g2-tip-clear.test.ts holds where
  * it stands and which lines give way; row O2999). A copy; the file stays.
  */
-const left = (of: Carried): LayoutElement[] => { const copy = ruled(of.file.elements); clearTips(copy, of.file); return copy; };
+const left = (of: Carried): LayoutElement[] => { const copy = asLaid(of.file.elements); clearTips(copy, of.file); return copy; };
 const part = (row: LayoutElement, role: string): RowPart | null => kids(row).find((k) => k.role === role) ?? null;
 const rowOf = (elements: LayoutElement[], setting: string): LayoutElement | null => rowsOn(elements).find((r) => r.setting === setting)?.row ?? null;
 const numberIn = (text: string): number => Number(/\d+(?:\.\d+)?/.exec(text)?.[0]);
@@ -328,7 +336,7 @@ describe('Reduce Motion and the dim row', () => {
       // The list keeps its own place of scroll, and nothing outside the list is changed.
       for (const elements of [made, back]) {
         expect((listOn(elements) as LayoutElement & { scroll?: number }).scroll, c.name).toBe((listOn(c.file.elements) as LayoutElement & { scroll?: number }).scroll);
-        expect(uncontrolled(elements).filter((el) => el.name !== listOn(elements).name), c.name).toEqual(ruled(c.file.elements).filter((el) => el.name !== listOn(elements).name));
+        expect(uncontrolled(elements).filter((el) => el.name !== listOn(elements).name), c.name).toEqual(asLaid(c.file.elements).filter((el) => el.name !== listOn(elements).name));
       }
       if (pair !== null) {
         const { plain, forced } = pair;
