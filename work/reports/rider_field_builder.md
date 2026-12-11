@@ -1,3 +1,45 @@
+## Dec 11, 2026, 3:16 AM MT: THE CUTS OF THE CHEST'S AND THE BULWARK'S CURES (O2714, O2717, O2720): 18 CUTS; ONE LINE OF THE CHEST'S WAIT WAS HELD BY NO TEST AND IS HELD NOW; TESTS ALONE
+
+THE HEAD: branch `agent/rider-field-rows`, this commit, over d7fd4526591eff1d3dd3e63743c009c93d79a800 (the one head
+for the round after, the entry below). The test: 42fa4738eb83c82f495f030c4518dd1bce01ea99, ONE new file,
+tests/sim/field/chest-wait-held.test.ts (1 clause). No line of src moves (MEASURED: `git diff --quiet d7fd4526
+42fa4738 -- src`). src/data/MANIFEST.json: NOT moved. The stored rides: none can move; `node tools/replay.mjs` NOT
+RUN on this head.
+
+THIS IS THE SECOND HALF OF ONE PIECE. Its first half and the whole story (why this row, by rule 24 (1) and (6); the
+cuts of R235, O2842 and O2883; my picks) stand in the record of `agent/rider-gem-flies`, the entry of Dec 11, 3:16
+AM MT there. Two heads, since the five cures since my last sweep of cuts (batch X, Dec 10, 6:44 AM MT) lie on two
+lines that no head of mine joins.
+
+### THE PROBE (not committed: /tmp/o-box/sw/mut.mjs; one exact change, the tests run, the file put back; `src clean: true` at each end)
+
+18 cuts on d7fd4526 (7 of heldChest and its one call in src/sim/field/index.ts, 4 of src/sim/field/chest-wait.ts,
+7 of the rider's blocked hit and startClocks in src/sim/rider/index.ts), against
+tests/sim/field/boss-chest-wait.test.ts, tests/sim/field/chest-under-raise.test.ts and
+tests/sim/rider/block-spends.test.ts (36 tests), 3:12:03 to 3:12:51 AM MT: 16 red (1 to 12 tests each), 2 GREEN.
+The two against all of tests/sim/field (584 tests), 3:13:09 to 3:14:09 AM:
+- c1, with no boss killed a chest of a fight is held too (`died <= NO_TICK` put out): red 2, held by
+  tests/sim/field/pickups.test.ts (a chest and a war chest in his touch are noted). Nothing to add.
+- w3, the fall less one key not held at nothing (`Math.max(0, ...)` put out): GREEN of 584. The plan's numbers
+  never meet the line (the fall is longer than the key). Held now: 3:15:01 AM, red 1 of 1 under the cut.
+
+### THE CLAUSE (tests/sim/field/chest-wait-held.test.ts)
+
+The one place of the figure is given the data's own two lengths under each other's name (a key longer than the
+fall), and the key as long as the fall: the wait is the hit-stop and the tick after, never less. No number is
+typed. A PLAYER SEES NOTHING NEW: the line guards a change of the plan's two numbers, not the game as it stands.
+
+### MEASURED (my machine, niced, alone; clock read)
+
+On 42fa4738 (tree 0867ffd8), 3:15:30 to 3:16:48 AM MT, disk 11,784 MB free at both ends:
+`node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; vitest (tests/sim/field,
+tests/no-clock.test.ts, tests/engine-math.test.ts, tests/tools/picks.test.ts, tests/tools/picks-unnamed.test.ts,
+tests/tools/skips.test.ts): 49 files, 49 passed; 663 passed, 0 failed, 0 skipped; exit 0; `node tools/skips.mjs
+--check` PASS; `node tools/picks.mjs --check` exit 1, as on every branch; `npm run build` exit 0.
+
+NOT RUN: tests/sim/rider and everything else of `npm test` on this head (no line of src moved; the whole of
+d7fd4526 was measured in the entry below); the stored rides; the play proof. UNKNOWN: nothing.
+
 ## Dec 10, 2026, 5:26 PM MT: THE ONE HEAD FOR THE ROUND AFTER (THE LEAD'S rf47 OF 4:40 PM): THE CHEST, THE BULWARK AND THE SECOND SNARE JOINED OVER THE CONTRACTS' cf7dac0d (MAIN caf5e0f3); THE WHOLE RUN OF THE LANDS AND THE INTEGRATION; WHAT IS NOT RUN
 
 THE HEAD: branch `agent/rider-field-rows`, this commit, over the join
