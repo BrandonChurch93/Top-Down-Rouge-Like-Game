@@ -1635,8 +1635,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 373763,
-      "sha256": "6670d1eb8fb60200eeeaf95dd2a03867ef938320fa6b9ea74e16277504441ef8"
+      "bytes": 373911,
+      "sha256": "92ce057587f2c828585b73f16c693f61b02d258320f96500e7a3929bc83e99c9"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -1819,15 +1819,33 @@
       "hold": "menus"
     },
     {
+      "file": "kit/well.art.chosen.well.webp",
+      "bytes": 226,
+      "sha256": "8a3dc11d4a3cdc8a20b6620386fb9fdec39991e7a2bb563118fdabd8528b27ab",
+      "hold": "menus"
+    },
+    {
       "file": "kit/well.art.locked.webp",
       "bytes": 165282,
       "sha256": "31b4ce83bc7d048af6d3cb93aec063827882e7393f8f107c9cae442057feb1bf",
       "hold": "menus"
     },
     {
+      "file": "kit/well.art.locked.well.webp",
+      "bytes": 228,
+      "sha256": "9c72c8501b051a411b676cc427677a7e4692e192175218b6162c0780615a166a",
+      "hold": "menus"
+    },
+    {
       "file": "kit/well.art.png",
       "bytes": 227623,
       "sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
+      "hold": "run"
+    },
+    {
+      "file": "kit/well.art.well.png",
+      "bytes": 2256,
+      "sha256": "e9df1aa0415ba0b9c10f48e104116a8388101c2c4d3f7bba99081139ac09dda1",
       "hold": "run"
     },
     {
@@ -4493,8 +4511,28 @@
         "assets-src/ui-kit/original/redraw/well.art.chosen.png"
       ]
     },
-    "well.art.locked/whole": {
+    "well.art.chosen.well/whole": {
       "sheet": 266,
+      "x": 0,
+      "y": 0,
+      "w": 564,
+      "h": 540,
+      "from": [
+        "assets-src/ui-kit/original/redraw/well.art.chosen.png"
+      ]
+    },
+    "well.art.locked/whole": {
+      "sheet": 267,
+      "x": 0,
+      "y": 0,
+      "w": 564,
+      "h": 540,
+      "from": [
+        "assets-src/ui-kit/original/redraw/well.art.locked.png"
+      ]
+    },
+    "well.art.locked.well/whole": {
+      "sheet": 268,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -4504,7 +4542,17 @@
       ]
     },
     "well.art/whole": {
-      "sheet": 267,
+      "sheet": 269,
+      "x": 0,
+      "y": 0,
+      "w": 564,
+      "h": 540,
+      "from": [
+        "assets-src/ui-kit/original/redraw/well.art.normal.png"
+      ]
+    },
+    "well.art.well/whole": {
+      "sheet": 270,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -4514,7 +4562,7 @@
       ]
     },
     "well.lined/whole": {
-      "sheet": 268,
+      "sheet": 271,
       "x": 0,
       "y": 0,
       "w": 100,

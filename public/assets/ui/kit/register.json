@@ -9234,6 +9234,7 @@
       ],
       "fixed": true,
       "status": "not judged",
+      "well_mask": "kit/well.art.well.png",
       "from": "assets-src/ui-kit/original/redraw/well.art.normal.png",
       "asked_by": [
         "level_up",
@@ -9261,6 +9262,7 @@
         13
       ],
       "status": "not judged",
+      "well_mask": "kit/well.art.chosen.well.webp",
       "from": "assets-src/ui-kit/original/redraw/well.art.chosen.png",
       "asked_by": [
         "chest",
@@ -9454,6 +9456,7 @@
         13
       ],
       "status": "not judged",
+      "well_mask": "kit/well.art.locked.well.webp",
       "from": "assets-src/ui-kit/original/redraw/well.art.locked.png",
       "asked_by": [
         "abandon_confirm",
