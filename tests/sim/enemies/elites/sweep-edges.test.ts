@@ -244,6 +244,18 @@
 // below nought); ./cards.ts, the Blizzard Caller's trim, "first.some(...) || second.length !== ... ||
 // second.some(...)" with the second "||" to "&&" (a guard of the data that throws: the data as it stands
 // gives it nothing to say, and no test of this folder can hand it other data).
+// A THIRTY-SECOND SWEEP (seed 32, Dec 11, 2026: forty changes, the second of the fourth pass; four stood) is
+// held from "the thirty-second sweep" down and in one other file. Three are held: the nearest first, of a
+// body that stands off the ground's origin (`eligibleNear`, "hypot(b.pos.x - at.x, ...)" with "+": every
+// rally of the folder was played from the origin, where the two are one); a hit handed with a thing that is
+// not the one this hand planted lands nothing (`partHit`, "bag.part.id !== part.id || !card" with "&&": the
+// staff then took the hit meant for another thing); a ridge that crumbles ends the rest of its own site alone
+// (`unrest`, "rule === RIDGES && of === h.id" with "||": ./ridge-crest.test.ts, the rest of another ridge's
+// site was ended with it). One changes nothing, STATED by reading: `tick`, a shot that ends at its wall
+// takes one from the flock of each other of its group "... && (o.own['flock'] as number) > 0" with ">=" (a
+// shot of no group bears a flock of nought; an elite's shot's flock is read on one line more, "flock > 0 &&
+// ...", and nowhere out of this folder: the one other `own['flock']` of src is a weapon's own bag,
+// ../../../../src/sim/weapons/the_wild_hunt.ts; so a flock below nought reads as nought does).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -3865,5 +3877,62 @@ describe('the thirty-first sweep: what a line of the hand leans on', () => {
       }
     }
     expect(late, 'marks laid later in their act').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the thirty-second sweep: the nearest first, of a body off the ground\'s origin (ENEMIES-elites.md l.42, "Selects up to `CaptainRallyTargets` 6 nearest walking regulars")', () => {
+  const heading = 'Shield-Wall Rally, Ironclad Captain';
+  const n = num(heading);
+  // The Captain stands a step off the origin along one axis; one walker a step past him, one two steps back
+  // towards and past the origin, both in reach. The nearer is the first target, whichever was born first.
+  it.each([
+    ['along the ground\'s x', { x: 1, y: 0 }],
+    ['along the ground\'s y', { x: 0, y: 1 }],
+  ] as [string, Vec][])('%s: the walker nearer the Captain is linked first, whichever of the two arrived first', (_name, axis) => {
+    const step = half(half(n('reach_L')));
+    for (const nearFirst of [true, false]) {
+      const bed = makeEliteBed(eliteOf(heading));
+      const o: Vec = { x: axis.x * step, y: axis.y * step };
+      bed.e.pos = { ...o };
+      bed.e.prev = { ...o };
+      bed.rider(o.x + axis.x * n('reach_L'), o.y + axis.y * n('reach_L'));
+      const lay = (far: number): Enemy => bed.regular(o.x + axis.x * far, o.y + axis.y * far);
+      const near = nearFirst ? lay(step) : null;
+      const far = lay(-(step + step));
+      const nearer = near ?? lay(step);
+      const at = start(bed, heading);
+      runOut(bed, at);
+      expect(bed.e.pos, 'the Captain stood where he was laid').toEqual(o);
+      expect(Math.hypot(nearer.pos.x - o.x, nearer.pos.y - o.y)).toBeLessThan(Math.hypot(far.pos.x - o.x, far.pos.y - o.y));
+      expect(bed.links.map((l) => l.targets), `the nearer one laid ${nearFirst ? 'first' : 'second'}`).toEqual([[nearer.id, far.id]]);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the thirty-second sweep: what a line of the hand leans on', () => {
+  it('a hit handed with a thing that is not the one this hand planted lands nothing, and the staff keeps its health (contract 3A3, Hand.partHit)', () => {
+    const heading = 'Resonant Chime-Staff, Chime Caller';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    const card = bed.cards[start(bed, heading)]!;
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    bed.step(half(card.acts[0]!.tell));
+    expect(bed.keys().st).toBe('tell');
+    const staff = bed.state.enemies.find((o) => o.form === 'part' && o.parent === bed.e.id && !o.gone);
+    expect(staff, 'the staff is planted').toBeDefined();
+    expect(staff!.targetable, 'and is a target').toBe(true);
+    const kept = bed.bag().part!.hp;
+    expect(kept).toBeGreaterThan(0);
+    // Another thing, as like the staff as a thing can be but for its number.
+    const other: Enemy = { ...staff!, id: NEVER };
+    expect(other.id).not.toBe(staff!.id);
+    const hit: EnemyHit = { enemyId: other.id, amount: staff!.maxHp, crit: false, weapon: 'test.weapon' as DataId };
+    expect(elites.partHit!(bed.state, bed.ctx, bed.e, other, staff!.maxHp, hit, bed.host), 'nothing of it lands').toBe(0);
+    expect(bed.bag().part!.hp, 'the staff\'s health as the hand keeps it').toBe(kept);
+    expect(bed.keys().st, 'and the tell goes on').toBe('tell');
+    // The control: the same hit handed with the staff lands whole and breaks it.
+    expect(elites.partHit!(bed.state, bed.ctx, bed.e, staff!, staff!.maxHp, { ...hit, enemyId: staff!.id }, bed.host)).toBe(kept);
+    expect(bed.keys().st).toBe('recover');
   }, LIMIT_MS);
 });
