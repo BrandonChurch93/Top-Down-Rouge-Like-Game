@@ -116,8 +116,10 @@ export interface LandLook {
  *    crowd beside SC1"), the lead's fb41 of Dec 10, 2026, 6:35 PM MT: "YES, the third: the pool at the foot
  *    holds the body to the ground, and the thrown oval stays pale. A WORKING PICK, not approved". Its values
  *    are PICKS by eye from SC1 beside the game at the same size; each strength is a share of the plan's
- *    contact shadow's own (game-plan/BALANCE-feel.md l.216). No `together` yet: offered to the lead on the
- *    leaf of the thickest crowd, not ruled.
+ *    contact shadow's own (game-plan/BALANCE-feel.md l.216). `together`: THE CURE OF THE CROWD (rule 19 of the
+ *    light's tests), offered to the lead on the leaf of the thickest crowd of the first level and asked in
+ *    FB36 of Dec 10, 2026, 7:04 PM MT; built on until he says no. Its reach is a PICK by eye of that leaf
+ *    (1, 1.5 and 2 looked at): at 1 a body at a horde's rim keeps its pool.
  */
 const LA1: LandLook = {
   ambient: [1, 1, 1],
@@ -127,7 +129,7 @@ const LA1: LandLook = {
   gem: { colour: [0.6, 0.85, 1], reachL: 0.9, gain: 0 },
   most: 0.3,
   glow: 0.5,
-  shadow: { longR: 1.8, wideR: 1, offR: 0.8, ofContact: 1.2, pool: { wideR: 1.9, deepR: 0.85, ofContact: 2.4 } },
+  shadow: { longR: 1.8, wideR: 1, offR: 0.8, ofContact: 1.2, pool: { wideR: 1.9, deepR: 0.85, ofContact: 2.4 }, together: { reachR: 1 } },
   cellL: 0.5,
   reducedShare: 0.35,
 };
