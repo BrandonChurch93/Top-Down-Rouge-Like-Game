@@ -136,6 +136,42 @@ describe('the wall of a boss\'s ring, land 1: gates at the ring\'s left and righ
     expect({ sha256: createHash('sha256').update(record).digest('hex'), bytes: Buffer.byteLength(record) }).toEqual(AS_IT_WAS);
   });
 
+  it('THE RISE AND THE BREAK of a ring with side gates: at every share the way of each side gate is clear of every picture of the wall, whole, rising or broken; the coded gate is laid first, each call as it lays itself but for its strength, which comes with the wall at its place (from nothing to whole) and goes with what lies once the boss is dead', { timeout: SUMS_MS }, () => {
+    const half = RING_GATE.widthL / 2 + RING_GATE.post.alongL;
+    const inWay = (l: Laid): boolean => {
+      const [, y0, , y1] = boxOf(l);
+      return y1 > RING.y - half && y0 < RING.y + half;
+    };
+    const gates = sideGates('left');
+    const coded: Laid[] = [];
+    for (const g of gates) ringGate(sinkOf(coded), RING, g);
+    for (const form of ['fight', 'dead']) {
+      const shares: number[] = [];
+      for (const t of SHARES) {
+        const laid = laidFor(gates, form, t);
+        expect(laid.filter((l) => l.kind === 'picture' && inWay(l)).map(key), `${form} at ${t}: a picture in a side gate's rows`).toEqual([]);
+        const flat = laid.filter((l) => l.kind === 'shape' && l.what !== 'disc');
+        if (flat.length === 0) { shares.push(0); continue; }
+        // the coded gate, first, call for call, one share of its own strength for all of it
+        expect(laid.slice(0, coded.length).map((l) => l.kind === 'shape' && l.what !== 'disc'), `${form} at ${t}: the gate first`).toEqual(coded.map(() => true));
+        expect(flat.length, `${form} at ${t}`).toBe(coded.length);
+        const lit = coded.findIndex((c) => c.alpha > 0);
+        const share = flat[lit]!.alpha / coded[lit]!.alpha;
+        expect(share).toBeGreaterThan(0);
+        expect(share).toBeLessThanOrEqual(1);
+        flat.forEach((l, i) => {
+          expect({ ...l, alpha: 0 }, `${form} at ${t}, call ${i}`).toEqual({ ...coded[i]!, alpha: 0 });
+          expect(l.alpha, `${form} at ${t}, call ${i}`).toBeCloseTo(coded[i]!.alpha * share, 9);
+        });
+        shares.push(share);
+      }
+      const sorted = [...shares].sort((p, q) => (form === 'fight' ? p - q : q - p));
+      expect(shares, `${form}: the strength goes one way`).toEqual(sorted);
+      if (form === 'fight') { expect(shares[0]).toBe(0); expect(shares[shares.length - 1]).toBe(1); }
+      else { expect(shares[0]).toBe(1); expect(shares[shares.length - 1]).toBe(0); }
+    }
+  });
+
   it('WHERE IT IS MET TODAY, said so that no one waits on this painter for a thing it does not draw: every level that holds a Runner on a Bridge lies in a land this wall answers for no ring of (src/world/floors/index.ts, LANDS), so at a Bridge\'s lock the ring is the marks\' band and the scene\'s own, and this painter is not asked', { timeout: SUMS_MS }, () => {
     const bridges: string[] = [];
     for (const land of levels) for (const lv of land.levels) if (lv.fights.some((x) => x.role === 'Runner') && shapeOfLevel(lv.level) === BRIDGE) bridges.push(land.code ?? `land ${land.number}`);
