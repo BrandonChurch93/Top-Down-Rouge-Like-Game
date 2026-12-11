@@ -46,8 +46,11 @@ const WINDOWS = Object.keys(sized).filter((name) => typeof sized[name] === 'obje
 export const LOTS = [{ name: 'two changes', relics: [PARENT_A] }, { name: 'more than two', relics: [PARENT_A, PARENT_B] }] as const;
 export type Lot = (typeof LOTS)[number];
 
+/** A chest more, asked of a ride by its test: dropped under the rider at the next tick of the rules after `drop` is set, once. */
+export interface More { drop: boolean }
+
 /** The rules of the game, whole, with an elite's chest dropped under the rider at the first tick: both parents at the rank cap, and the relic of each parent the lot names. */
-function modulesOf(lot: Lot): () => Modules {
+function modulesOf(lot: Lot, more?: More): () => Modules {
   return () => {
     const base = buildModules();
     return {
@@ -56,6 +59,7 @@ function modulesOf(lot: Lot): () => Modules {
         ...base.enemies,
         init() {},
         move(state: State, ctx: Ctx) {
+          if (more !== undefined && more.drop && state.clock.tick !== FIRST) { more.drop = false; ctx.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite'); }
           if (state.clock.tick !== FIRST) return;
           for (const parent of [PARENT_A, PARENT_B]) {
             for (let r = state.build.weapons.find((s) => s.item === parent)?.rank ?? 0; r < CAP; r++) ctx.modules.cards.grant(state, ctx, parent);
@@ -68,21 +72,26 @@ function modulesOf(lot: Lot): () => Modules {
   };
 }
 
-/** A ride of a window at a Text size whose chest stands on its choice and takes a press (card_input_delay_s is over). */
-export function atChoice(window: string, scale: number, lot: Lot): Core {
-  const core = makeCore(window, undefined, modulesOf(lot));
-  core.setTextSize(pctOf(scale));
-  core.act(RIDE);
+/** A ride stepped on until its chest stands on its choice and takes a press (card_input_delay_s is over); the chest's reveal is skipped. */
+export function toChoice(core: Core, lot: Lot, at: string): void {
   for (let n = 0; n < handLimit() && core.screen().id !== SCREEN; n++) {
     if (core.screen().id === 'chest') core.act(SKIP);
     core.step();
   }
-  expect(core.screen().id, `${window} at ${pctOf(scale)}%`).toBe(SCREEN);
+  expect(core.screen().id, at).toBe(SCREEN);
   for (let n = 0; n < handLimit() && core.state()!.run.gateTick < chestOf(core.state()!)!.inputFrom; n++) core.step();
   const overlay = chestOf(core.state()!)!;
   expect(core.state()!.run.gateTick, 'the choice takes a press').toBeGreaterThanOrEqual(overlay.inputFrom);
   expect(overlay.stage).toBe('choice');
   if (lot.relics.length < TWO) expect(overlay.choices, lot.name).toHaveLength(TWO); else expect(overlay.choices.length, lot.name).toBeGreaterThan(TWO);
+}
+
+/** A ride of a window at a Text size whose chest stands on its choice and takes a press; `more`, a chest more where the test asks one. */
+export function atChoice(window: string, scale: number, lot: Lot, more?: More): Core {
+  const core = makeCore(window, undefined, modulesOf(lot, more));
+  core.setTextSize(pctOf(scale));
+  core.act(RIDE);
+  toChoice(core, lot, `${window} at ${pctOf(scale)}%`);
   return core;
 }
 
