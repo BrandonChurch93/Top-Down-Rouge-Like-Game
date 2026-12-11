@@ -2,6 +2,241 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 1:22 AM (clock read) MT: GIT'S OWN HOUSEKEEPING BEGAN TO WRITE A SEAT'S WHOLE STORE ANEW (FLOOR READER 8, 2,776 MB IN UNDER FOUR MINUTES); THE TWO SETTINGS SENT TO 41 SEATS (pr73); THE SEAT FOR FLOOR READER 4'S SECOND PAIR IS THE TOOLS BUILDER'S, MADE TRUE BY EIGHT LINES (pr72), AFTER ONE FILE MY PROBE HAD NOT SEEN
+
+### pr72 (the lead, 1:06 AM; STATED, word for word as far as I hold it)
+"Your line of 12:58 AM is read. (1) Of the knight painters scratch that waits on my word for kp39: NO OFFER IS MOVED. By my kp40 his offers are not listed and nothing of them is cut in; 8a7d8264 stays the listed head. So his 212 megabytes of scratch may go once he says he holds his sheets. (2) Floor reader 4s second pair (tests/app whole and tests/ui whole on the joined tree, main with c722a735 and his form): A SEAT, NOT THE CUT. The tools builders seat stands free with 7,530 megabytes (his word of 12:58 AM) on a cut tree, and he is told (tb201 (3)). You judge whether those two lists run whole and true there. If yes, tell both and it is run between his runs. If no, name the next free seat with a whole tree yourself (the pipeline builder stands idle; ask him his megabytes) and tell me in one line which. The cut of floor reader 4s own seat only if no seat can hold it. No answer owed but that line."
+
+### pr73 (the lead, 1:14 AM; STATED, word for word)
+"Your three mails of 1:12 to 1:14 AM are read whole. RULED: YES, send every seat the one low line now, as you wrote it, and add commit and rebase to its list of commands. My rule (pr34, cap50, read again now) bars a seat from RUNNING the two commands by hand; a setting that keeps git from running them by itself is the opposite deed, and naming that setting is no breach. The form is your pick, one form for all seats: on the command alone as you wrote, or written once into the clones own config as your clone holds it; say which in the line. STATED by me from memory of gits own help, NOT read tonight: besides fetch and merge, a commit, an am and a rebase also start the automatic housekeeping at their end; read it in git help gc and git help maintenance on your seat before you send, and word the list by what you read. Each seat mails you which clone lacked them; ONE line to me when the last seat has answered, with the count. Floor reader 8: your go for the one stray file was right, by the rule for an unfinished pack of a dead git; the figure you cannot explain stays yours to ask, no order from me. The tools builders seat for floor reader 4s pair: yes, on your go, after his fetch carries the two settings. The pipeline builders seat is out, as you say. No answer owed."
+
+### THE FAULT ON FLOOR READER 8'S SEAT (all figures MEASURED by it, STATED to me; its mails of 1:11, 1:13, 1:16, 1:18 AM)
+
+- Clone /home/user/work/dk (worktrees lot and o698 hang off it), git 2.53.0, neither setting written. A plain
+  `git fetch -q origin agent/signs-b-b319` at 1:07:41 AM (its pack 212,032 bytes) was followed one second later by
+  `maintenance run --auto` -> `gc --auto` -> `repack -d -l --cruft` -> `pack-objects`, which began to write the
+  whole store as one pack beside the old packs (about 4,800 MB, not yet dropped). A second fetch of the same name at
+  1:10:20 (16,425 bytes) fell into the middle of it; its first mail named that one, set right by it at 1:16 AM.
+- Free disk: about 3,805 MiB before the first fetch; 3,107 MiB read while the writing ran; 1,154 MB at the stop,
+  falling about 10 MB a second. It ended pids 15506 to 15509 by TERM. Left: `.git/objects/pack/tmp_pack_K2OlQZ`,
+  2,775,515,136 bytes, read-only, named by no idx; no gc.pid, no lock.
+- It stood at 52 packs. READ by me in git's source (below): the bound in defaults is MORE THAN 50 packs.
+- MY GO, 1:12 AM, by the lead's rule for ONE unfinished pack of a dead git: that one file and nothing else, with
+  reads before (no git alive; no gc.pid, maintenance.lock, index.lock; exactly one stray name in objects/pack;
+  count-objects; df) and after. ITS FIGURES, 1:13 AM: the three reads 0, 0, 1; before: count 81, size 524,
+  in-pack 147294, packs 52, size-pack 5005222, prune-packable 26, garbage 1, size-garbage 2710464, 1,210 MB free;
+  `rm -f` of that one path; after: the same, garbage 0, 3,985 MB free (3,800 MiB); HEAD
+  06287f0952cc2309a4efba11045be2cb00c87a65; the fetched 249cff96733d0200554481305892676f50f9d24a reads.
+- A SECOND TIME, 1:17 AM: a plain `git commit -q` set the same chain off (17 s old when seen). Ended by TERM before
+  it wrote: no tmp_pack, no lock, garbage 0, packs 53, 3,805 MiB free, HEAD caf5e0f3 clean. Nothing removed.
+- 1:18 AM: both settings written once into that clone's config (before: both unset), read back 0 and false.
+- Passed to the lead at once (pr37): 1:12 AM (high), 1:14 AM (low), 1:19 AM (low).
+- MY SLIPS in those mails, set right to whoever heard them: (a) to the lead, 1:12 AM, "the seats I asked on Dec 9
+  said the same": READ in this record, TWO seats (the floors builder, the knight painter) STATED on Dec 10 at
+  2:14 AM that their clones hold gc.auto 0, and of the second setting no seat had said anything; set right
+  1:13 AM. (b) to the lead, 1:14 AM, "ONE FIGURE I CANNOT EXPLAIN" (3,985 MB after against 3,107 before): it was
+  units and the wrong fetch named, explained by floor reader 8 at 1:16 AM and passed on at 1:19 AM.
+  (c) in my mails of 1:17 to 1:19 AM, the line to the seats among them, "about 2,000 MB": that was 3,107 less
+  1,154 with the first figure in MiB and read after the writing had begun. The cost by its own figures is the
+  stray file, 2,775,515,136 bytes (2,776 MB; 1,210 -> 3,985 MB at its removal), written between 1:07:42 and the
+  stop at about 1:11:13 (211 s). The line to the seats is not sent again for it; the lead hears it in the count
+  mail.
+
+### WHERE GIT 2.53.0 STARTS ITS HOUSEKEEPING BY ITSELF (READ by me, 1:15 to 1:17 AM)
+
+- `git help gc` is NOT on my seat: it prints "This system has been minimized by removing packages and content";
+  there are no manual pages (MEASURED).
+- READ at git-scm.com/docs/git-gc/2.53.0 and /git-maintenance/2.53.0: the help names NO list of commands
+  ("When common porcelain operations that create objects are run, they will check whether the repository has
+  grown substantially since the last maintenance, and if so run git gc automatically"; "Many Git commands trigger
+  automatic maintenance after they have written data into the repository"). gc.auto: default 6700 loose objects;
+  "Setting this to 0 disables not only automatic packing based on the number of loose objects, but also any other
+  heuristic git gc --auto will otherwise use ..., such as gc.autoPackLimit" (default 50). maintenance.auto:
+  "controls whether some commands run git maintenance run --auto after doing their normal work. Defaults to true."
+- READ in git's source, tag v2.53.0 (github.com/git/git/archive/refs/tags/v2.53.0.tar.gz, 11,944,641 bytes,
+  GIT-VERSION-GEN says DEF_VER=v2.53.0; `rg -n "run_auto_maintenance|prepare_auto_maintenance"` over every *.c):
+  the call stands in builtin/fetch.c:2725, builtin/merge.c:509, builtin/commit.c:1961, builtin/am.c:1940,
+  builtin/rebase.c:565, and builtin/receive-pack.c:2694 (the receiving side of a push, not ours); NOWHERE ELSE.
+  So: fetch, merge, commit, am, rebase; a pull through its fetch and its merge or rebase; a checkout NOT.
+  run-command.c:1816 `prepare_auto_maintenance` returns 0 when maintenance.auto reads false;
+  builtin/gc.c:684 `need_to_gc` returns 0 when gc.auto is 0 or less; gc.c:525 `too_many_packs` counts the local
+  packs without a .keep against gc.autoPackLimit. A `fetch --refetch` pushes gc.autoPackLimit=1 by itself
+  (fetch.c:2709 to 2718): a thing to know, nobody here types it.
+- The lead's memory (fetch, merge, commit, am, rebase) was right in all five.
+
+### THE LINE TO EVERY SEAT (pr73) AND MY PICK OF THE FORM (RULE 24)
+
+- PICK: written once into the clone's own config (`git config gc.auto 0`, `git config maintenance.auto false`),
+  NOT the flag on the command. Reasons: a flag is forgotten once and once costs about 2,000 MB on a seat that
+  has 1,700; one config serves every worktree of the clone; a tool that calls git is covered; it writes no file of
+  the game and moves no object; my clone has held it so (READ 1:11 and 1:17 AM: 0, false, both from
+  /home/user/workspace/dusk-knight/.git/config; packs 64).
+- SENT LOW at 1:17 AM to 41 seats: 39 by one text, floor reader 8 by its own (it had the flags; asked to write the
+  config too), the tools builder with its go. The text, whole:
+  "K1 (the packs and the disk) to every seat, one line by the lead's ruling pr73 of 1:14 AM MT, clock read 1:17 AM
+  MT Dec 11; it stops no work and wants one short answer. WHY: at 1:07 AM a plain fetch on one seat set off git's
+  own automatic housekeeping, which began to write that clone's whole store anew beside the old one and took about
+  2,000 MB of disk in under four minutes before the seat stopped it. Git 2.53.0 starts this by itself at the end of
+  a fetch, merge, commit, am or rebase (a pull through its fetch and its merge; a checkout not: READ by me in git's
+  source for 2.53.0) once a clone holds more than 50 packs or about 6,700 loose objects, unless two settings forbid
+  it. WHAT YOU DO, before your next git command of those kinds, in EACH clone you use (one clone's config serves
+  all its worktrees): read `git config --get gc.auto` and `git config --get maintenance.auto`. If they read 0 and
+  false: nothing to do. If not: write them once into that clone's own config, `git config gc.auto 0` and
+  `git config maintenance.auto false`, read both back, and nothing else. That writes no file of the game and moves
+  no object. THEN one line to me per clone: its path, what the two read BEFORE, and the packs figure of
+  `git count-objects -v`. A seat that holds no clone says so in one line."
+- THE TALLY AS IT STANDS AT 1:22 AM (each row STATED by its seat, MEASURED by it; mine READ): 38 of 41 seats
+  have answered, for 39 clones; 3 awaited. FOUR clones lacked a setting and hold both now, read back: floor
+  reader 8's /home/user/work/dk, floor reader 10's /home/user/game, floor reader 9's /home/user/workspace/dk
+  (each lacked both), and the cards builder's scratch /tmp/e-sweep (it lacked the second; no fetch, merge or
+  commit is run in it). The other 35 read 0 and false before. The pipeline builder holds six rested scratch
+  clones and knots.git whose settings are NOT READ (asked 1:19 AM to read them when next there; to write only
+  before a command there).
+
+  | seat | clone | gc.auto before | maintenance.auto before | packs | written now | the seat's stamp and other figures |
+  |---|---|---|---|---|---|---|
+  | sandbox_prober | /home/user/workspace/dusk-knight | 0 | false | 64 | no (held) | READ 1:17 AM |
+  | tools_builder | /home/user/workspace/dusk-knight | 0 | false | 59 | no | 1:19 AM; pp 291; free 7,315 MB |
+  | floor_reader_8 | /home/user/work/dk | unset | unset | 53 | WRITTEN | 1:18 AM; read back 0/false; free 3,805 MiB |
+  | landing_builder | /home/user/workspace/dusk-knight | 0 | false | 599 | no | 1:20 AM; loose 13,162; pp 1,813 |
+  | floor_reader_10 | /home/user/game | unset | unset | 22 | WRITTEN | 1:18 AM; read back 0/false; free 14,459 (df -m); pp 5 |
+  | floor_reader_9 | /home/user/workspace/dk | unset | unset | 43 | WRITTEN | 1:20 AM; read back 0/false; free 10,548 MB |
+  | floor_reader_7 | /home/user/dk | 0 | false | 260 | no | 1:20 AM; pp 461; free 2,932 MB |
+  | floor_reader_6 | /home/user/dk | 0 | false | 187 | no | 1:18 AM; loose 7218; pp 348 |
+  | floor_reader_5 | /home/user/dk | 0 | false | 220 | no | 1:18 AM; pp 604; free 2,469 MB |
+  | floor_reader_3 | /home/user/dk | 0 | false | 103 | no | 1:19 AM; free 7,645 MB |
+  | floor_reader_2 | /home/user/dk | 0 | false | 307 | no | 1:20 AM; pp 89; free 7,656 MB |
+  | floor_reader_1 | /home/user/dk | 0 | false | 196 | no | 1:18 AM; pp 0; free 7,607 MB |
+  | giants_painter | /home/user/workspace/dusk-knight | 0 | false | 571 | no | 1:20 AM; pp 0; free 2,127 MB |
+  | kit_builder | /home/user/workspace/dusk-knight | 0 | false | 1144 | no | 1:18 AM; pp 730; free 9,702 (df -m) |
+  | effects_painter | /home/user/workspace/dusk-knight | 0 | false | 266 | no | 1:21 AM; pp 1; free 4,3xx MB at 1:08 AM (its word) |
+  | marks_painter | /home/user/workspace/dusk-knight | 0 | false | 742 | no | 1:21 AM; free 6,551 MB |
+  | knight_painter | /home/user/workspace/dusk-knight | 0 | false | 580 | no | 1:22 AM; free 3,422 MB; a commit 1:13 AM set nothing off |
+  | floors_builder | /home/user/workspace/dusk-knight | 0 | false | 743 | no | 1:19 AM; free 3,879 MB |
+  | sheets_builder | /home/user/workspace/dusk-knight | 0 | false | 1561 | no | 1:18 AM; pp 1010; free 4,511 MB |
+  | screens_helper_3 | /home/user/workspace/dusk-knight | 0 | false | 191 | no | 1:19 AM; whole run till ~1:40; free 1,650 MB |
+  | screens_helper_2 | /home/user/workspace/dusk-knight | 0 | false | 3968 | no | 1:21 AM; loose 3589 |
+  | lords_builder | /home/user/workspace/dusk-knight | 0 | false | 358 | no | 1:20 AM; free 5,281 MB at 12:52 AM |
+  | boss_roles_builder | /home/user/workspace/dusk-knight | 0 | false | 566 | no | 1:18 AM; pp 2687 |
+  | elites_builder | /home/user/workspace/dusk-knight | 0 | false | 357 | no | 1:19 AM; pp 2253; free 6,763 MB |
+  | sample_mapper | /home/user/workspace/dusk-knight | 0 | false | 42 | no | 1:22 AM; pp 294; free 7,297 MB at 1:15 AM |
+  | core_math_builder | /home/user/workspace/dusk-knight | 0 | false | 383 | no | 1:19 AM; pp 1524; free 2,223 MB |
+  | weapons_helper | /home/user/workspace/dusk-knight | 0 | false | 22 | no | 1:18 AM; pp 1120; free 2,455 MB |
+  | capture_replay_builder | /home/user/workspace/dusk-knight | 0 | false | 517 | no | 1:18 AM; pp 1616; free 5,068 MB; run till ~3 AM |
+  | screens_app_builder | /home/user/workspace/dusk-knight | 0 | false | 792 | no | 1:19 AM; loose 6,255; free 2,377 MB |
+  | scene_builder | /home/user/workspace/dusk-knight | 0 | false | 1141 | no | 1:18 AM; free 2,231 MB |
+  | riders_builder | /home/user/workspace/dusk-knight | 0 | false | 550 | no | 1:18 AM; pp 1409; free 2,228 MB |
+  | cards_chests_builder | /home/user/workspace/dusk-knight | 0 | false | 622 | no | 1:21 AM; free 3,998 MB at 1:15 AM |
+  | boss_builder | /home/user/workspace/dusk-knight | 0 | false | 1060 | no | 1:21 AM; pp 2234; free 3,308 MB |
+  | enemies_builder | /home/user/workspace/dusk-knight | 0 | false | 740 | no | 1:20 AM; pp 2999 |
+  | rider_field_builder | /home/user/workspace/dusk-knight | 0 | false | 71 | no | 1:19 AM; pp 1272 |
+  | contract_builder | /home/user/workspace/dusk-knight | 0 | false | 585 | no | 1:18 AM; loose 5988 |
+  | phase1_mapper | /home/user/workspace/dusk-knight | 0 | false | 40 | no | 1:18 AM; pp 242 |
+  | pipeline_builder | /home/user/workspace/dusk-knight | 0 | false | 1062 | no (same values written again) | 1:18 AM; loose 5050; 6 scratch clones + knots.git rested, NOT READ |
+  | scaffold_builder | /home/user/workspace/dusk-knight | 0 | false | 111 | no (same value written again) | 1:18 AM; pp 0; free 1,681 MB |
+  | cards_chests_builder (second clone) | /tmp/e-sweep (git init, alternates to the first; no fetch, merge or commit run in it) | 0 | unset | 0 | WRITTEN (maintenance.auto) | 1:21 AM; read back 0/false |
+
+  AWAITED at 1:22 AM (3): floor_reader_4, bodies_builder, weapons_builder (bodies_builder stands idle: a low line wakes no idle seat, so its answer comes when it is next woken).
+
+- What the packs column says, my reading: 33 of the 39 clones stand over 50 packs (up to 3,968), so each of
+  them would have tripped at its next fetch or commit had its settings not stood. The four that lacked a
+  setting stood at 53, 22, 43 and 0 packs: only floor reader 8's was over the bound, and it is the one that
+  tripped.
+- NOT DONE, a row for after this: several seats stated prune-packable in the hundreds and thousands (the enemies
+  builder 2,999, boss roles 2,687, the elites builder 2,253, the landing builder 1,813, the capture builder 1,616,
+  core math 1,524, the riders builder 1,409, the rider and field builder 1,272, the weapons helper 1,120, the
+  sheets builder 1,010, the bosses' builder 2,234, the kit builder 730, floor reader 5 604, floor reader 7 461, floor reader 6 348). By pr36
+  each may be offered prune-packed on the five terms, one seat at a time (pr53 (4)); the megabytes it frees are
+  UNKNOWN until a seat reads its dry line. None offered tonight yet.
+- SLIP: my line to the lead of 1:20 AM said "26 of 41 seats have answered"; 27 had. Set right in the count mail.
+
+### THE SEAT FOR FLOOR READER 4'S SECOND PAIR (pr72 (2)): THE TOOLS BUILDER'S, AND HOW IT WAS MADE TRUE
+
+- MEASURED 1:06 AM from /tmp/k1-cut.json (my whole run in a cut tree, dk-ra at 860c6ba1, twelve lines): tests/app
+  141 files passed, 0 failed; tests/ui 333 passed, 2 failed (tests/ui/paint-title.test.ts,
+  tests/ui/binders/codex_bestiary.test.ts: the kit's originals).
+- MEASURED 1:07 AM on my index: the twelve lines and six more (the kit's folder, five files) newly draw 902 and
+  leave 0; my store holds 403 of the 902 blobs (43,006,889 bytes) and lacks 499, so no trial on my seat. The
+  blob-check line, whole:
+  `git ls-files -s | awk -F'\t' 'NR==FNR{want[$0]=1;next} ($2 in want){split($1,a," ");print a[2]}' /tmp/draw.txt - | git cat-file --batch-check | awk '{n[$2]++; if($2=="blob")b+=$3} END{for(k in n)print n[k],k; print b" bytes"}'`
+- The pipeline builder (asked 1:07 AM; MEASURED by it 1:08 AM): three trees; the lendable one status 1 line, list
+  39 lines md5 630a71c16d2758ebd2ca4050d3d08d51, assets-src 530 MB, 3,008 MB free: NOT a whole tree. Out.
+- THE TOOLS BUILDER (all MEASURED by it): 1:11 AM, YES to seven lines at the end of its fourteen (md5
+  ee438a3e721bcc1ff698950b553758d7): NEWLY DRAWN 903, outside the seven 0, TO LEAVE 0, 903 blobs none missing,
+  409,019,145 bytes, HEAD 645c0eb7e1e2de0a33a2e1114ad74862e9013664 (agent/tools-o3018), status 0, 7,895 MB free.
+  MY GO 1:12 AM naming that head. 1:14 AM: reapply exit 0, no word of a fetch, 7,320 MB free, list md5
+  0477b0b98ccde0c540ec995fc53090a4, 13,439 files. THE PROOF `npx vitest run tests/ui/paint-title.test.ts
+  tests/ui/binders/codex_bestiary.test.ts`, 1:13:40 to 1:14:29: exit 1, 2 files failed, 1 test failed, 60 passed,
+  2 skipped; ONE fault: "art.title.rider: its take assets-src/rider/original/t11_title.png is not there".
+- MY MISS AND ITS CAUSE (READ 1:15 AM, dk-ra at 860c6ba1): pipeline/art/ui_kit.mjs l.2156 leaves a row at "its
+  original ... is not there" and returns BEFORE l.2173 looks for the row's take. My probe of 12:59 AM
+  (/tmp/k1-kit-faults.mjs) counted the faults the script gives on a bare tree, so a take behind a missing piece
+  stood hidden. "Five originals outside its folder" in the entry below is therefore one short: SIX.
+- THE SECOND READ, which does not lean on the script's faults: every .json under assets-src/ui-kit read for
+  strings that leave the folder. The scan, whole (run in the tree, writes nothing):
+  ```
+  node -e '
+  const fs=require("fs"),p=require("path");
+  const out=new Map();
+  const walk=(d)=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name); if(e.isDirectory()) walk(f); else if(f.endsWith(".json")) scan(f);}};
+  const scan=(f)=>{let j;try{j=JSON.parse(fs.readFileSync(f,"utf8"))}catch{return}
+   const rec=(v,k)=>{ if(typeof v==="string"){ if(/\.\.\//.test(v)||/^assets-src\//.test(v)){ const n=/^assets-src\//.test(v)?v:p.posix.normalize("assets-src/ui-kit/"+v); if(!n.startsWith("assets-src/ui-kit/")&&/\.[a-z0-9]+$/i.test(n)){ if(!out.has(n)) out.set(n,new Set()); out.get(n).add(f+":"+k);} } } else if(v&&typeof v==="object") for(const [kk,vv] of Object.entries(v)) rec(vv,kk); };
+   rec(j,"");};
+  walk("assets-src/ui-kit");
+  for(const [n,s] of [...out].sort()) console.log(fs.existsSync(n)?"HERE  ":"ABSENT", n, "<-", [...s].slice(0,2).join(" , "), s.size);
+  '
+  ```
+  It printed ten paths: assets-src/rider/title/rider.json (HERE, a record), the five files of the entry below,
+  assets-src/rider/original/t11_title.png (key `take`), two under assets-src/fx-status/original/ (key `take_from`),
+  and assets-src/pieces/art.title.rider.png. READ of the last three: `take_from` is read only in the script's
+  --take (l.1744), not in the build; "../pieces/art.title.rider.png" stands in portraits/portraits.json and so
+  lies inside the kit's folder (my scan joined it to the wrong folder). The two test files name no path under
+  assets-src themselves. So SIX files outside the folder that the build reads; I expected no third miss.
+- THE EIGHTH LINE `/assets-src/rider/original/t11_title.png`: counts asked FIRST (pr55, pr57). 1:17 AM, on head
+  645c0eb7e1e2de0a33a2e1114ad74862e9013664: NEWLY DRAWN 1 (that path), outside it 0, TO LEAVE 0, 1 blob
+  (6be92706a52f7bb710a00e318eb76c296bcb0918, 1,703,760 bytes) not missing, 7,317 MB free. MY GO 1:17 AM naming
+  the head. 1:19 AM: reapply exit 0, 7,315 MB free, status 0, live list md5 d44cde70275f15cd372e344680d13106
+  (22 lines), 13,440 files. THE PROOF, 1:18:52 to 1:19:39 AM: exit 0, "Test Files 2 passed (2) / Tests 63 passed
+  (63)", 37.85 s. Its clone read 0 and false before; packs 59, prune-packable 291.
+- So the cost of making a cut tree true for tests/ui: 904 files, 410,722,905 bytes of blobs (409,019,145 +
+  1,703,760), 580 MB of disk by its df (7,895 -> 7,315), no fetch.
+- 1:20 AM, ONE MAIL to floor reader 4 and the tools builder, and the line to the lead (high). The way: floor
+  reader 4 names the FULL sha of the joined tree, its branch and the two commands; the tools builder, between his
+  short runs, status 0, df, fetches it by full sha, checks it out DETACHED in his one tree (no second tree), rides
+  the two lists alone one after the other, goes back to agent/tools-o3018, and mails floor reader 4 the results
+  and me df before and after, the packs figure and the sha. NOT SHOWN: the joined tree itself; I have not seen
+  it. A red there naming a missing original comes to me before it is called a fault. Floor reader 4's own seat is
+  not cut; its end mail of the first pair (my go of 12:58 AM) is AWAITED.
+- THE SCREENS' HELPER 3: its list is now TWENTY lines (/tmp/k1-g3-20.txt, md5 94e5d6028a195b50f20938977dce0a5d:
+  the nineteen of the entry below and `/assets-src/rider/original/t11_title.png` last), mailed whole 1:20 AM.
+  A whole run stands on its seat until about 1:40 AM (1,650 MB free, its word); the read over its index and my
+  go come after.
+
+### OTHER SEATS SINCE 12:59 AM (each STATED by the seat, MEASURED by it)
+
+- The giants painter, 1:01 AM: 2,207 MB; one own ride and at most a dozen phone stills of about 95 MB, dropped
+  after. 1:20 AM: 2,127 MB while those stills run. No stop from me.
+- The knight painter, 1:09 AM (after I passed pr72 (1) word for word at 1:07 AM): its sheets are in
+  5dceae4ee2925025c4a1601de3905ef7a4e7c34b, read back from origin; scratch removed by its own hand (three
+  folders): 3,217 -> 3,423 MB. The film and bodies/pack stay. 8a7d82649110c762bbfcae280ec2662f244fed14 stays the
+  listed head (the lead's kp40).
+- Floor reader 10: two further fetches by name in /home/user/game (about 1:10 AM agent/signs-b-b319 249cff96 and
+  agent/core_math_builder-o2923 aa747917; 1:11 AM its own agent/floor_reader_10-o2978 ec5dee1e): 14,679 ->
+  14,673 MB, packs 20, prune-packable 5. 1:18 AM: a meant checkout in its lot at 1:12 AM drew blobs lazily
+  (size-pack 472,335 -> 696,207 KiB, disk 14,673 -> 14,454); one commit of 1:16 AM made before my line reached it
+  set nothing off (22 packs, under the bound).
+
+### WHAT STANDS OPEN
+
+- AWAITED: three seats' lines on the two settings, then ONE line to the lead with the count; the full sha of the
+  joined tree from floor reader 4 and the tools builder's two lists; floor reader 4's end mail of its first
+  pair; the screens' helper 3's counts on the twenty lines.
+- NOT DONE tonight: the offers of prune-packed named above.
+- After the fifth is on main and not before: the one seat to keep whole (sa80), the line on the sheets builder's
+  finding (pr69 (4)), the read of the tools builder's head for src/app/doorways (pr70, pr71).
+
+
+
 ## Dec 11, 2026, 12:59 AM (clock read) MT: A FITTED LIST OF NINETEEN LINES FOR A SEAT THAT RIDES tests/ui WHOLE (THE KIT'S SCRIPT NAMES FIVE ORIGINALS OUTSIDE ITS FOLDER); pr71; ONE PATH NAMED TO THE TOOLS BUILDER; THE KNIGHT PAINTER'S RIDES; A GO TO FLOOR READER 4 FOR TWO WHOLE LISTS AT 165 MB OVER THE LINE
 
 ### pr71 (the lead, 12:27 AM; STATED, word for word)
