@@ -2,6 +2,83 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 112: the twenty-eighth sweep (Dec 11, 2026, 5:54 AM MT, clock read)
+
+Head: agent/elites-sweep 77fa41f9971c0a788f3cd9d3441cd5939e462a1f (tree d1659cf5), the one child of e624cc3a;
+tests alone, two files by git show --stat: tests/sim/enemies/elites/sweep-edges.test.ts (175 lines, all
+added) and tests/sim/enemies/elites/cards-window.test.ts (75 lines; one of them the import line, changed);
+no src. Free disk 6660 MB.
+
+MEASURED, the sweep (seed 28, 5:17:01 to 5:36:45 AM MT, alone): 40 changes no sweep had made (34 of play.ts,
+6 of cards.ts), each against the fast folder; 33 caught, 7 stood; the files equal to the kept copies by cmp
+after it, and no vitest left running.
+
+HELD, five changes, 5 tests (4 under "the twenty-eighth sweep" in sweep-edges, 1 in cards-window under "a part
+of the HUD whose edge only touches the paint"), each red with its change (/tmp/m3/red28.py and two scripts
+typed at the prompt; the changed line printed with its operator marked before I read it), src put back by cmp:
+- cards.ts l.1461, the Judicator's March, its "When" ("off <= n('axis_L')", to "<"), red 5:41:21 AM: "plain,
+  at the width: expected -1 to be +0". ENEMIES-elites.md l.507. WHY NO TEST CAUGHT IT: every rider of the
+  March's tests stood on the axis or far off it. Held: a rider the axis's own width off the axis begins the
+  March down that axis; one the float's least step farther off does not; plain and veteran.
+- play.ts l.2296, `hold` ("h.phase === 'live' && tick < h.liveAt", to "!=="), red 5:41:18 AM: "Heavy Cleave,
+  Ironclad Captain, held tick 0: ... expected [ 'live', 59 ] to deeply equal [ 'tell', 59 ]". ENEMIES-elites.md
+  l.20. With the change a mark that would go live on the tick a hold begins stays LIVE all through the hold:
+  it could strike a rider under a held body. WHY NO TEST CAUGHT IT: the tests of a hold began it in the middle
+  of a tell or of a strike, none on the tick before a mark's own. Held: for every card whose first mark that
+  hurts is no shot, held from that tick for the length of its first tell, the mark is a warned mark on every
+  held tick, a tick later each tick, and live on the tick the body is let go. 36 of the 64 plays (32 cards,
+  plain and veteran) are asked, by a scratch print, STATED; the test asks only that some are.
+  MY TEST'S FIRST FORM failed green code (the Kennel Call: a mark that hurts nothing and is over on its
+  tick); the test was wrong, not the hand, and it now reads the marks that hurt alone.
+- play.ts l.1530, `patchesInPlay` ("h.effect !== 'slow' || h.owner !== 'enemies' || h.phase === 'spent'", the
+  second "||" to "&&"), red 5:49:46 AM as the test stands: "as many that are over, still in the list on that
+  tick: expected +0 to be 1". ENEMIES-behaviours.md l.539, "Count previews and live snags". WHY NO TEST
+  CAUGHT IT: my bed drops what is over at each step's end, so a patch that is over was never in the list when
+  a snag was tried. Held on the Wolf's Lunge: the cap full of slow patches that lie leaves no snag (put down
+  at the start, and put down before the very tick the snag is tried); as many that are over on that tick
+  take no slot. THE OTHER HALF of the change, a slow patch that lies and is NO ENEMY'S, is NOT HELD: the
+  files of src my clone holds lay none (rg), and the plan has no word of one; a first form of the test held
+  it (red 5:41:15 AM on the half that stands) and I took that case out before the commit.
+- play.ts l.453, `clamped` ("h.phase !== 'spent' && h.effect === undefined && h.own['harm'] !== false", the
+  first "&&" to "||"), red 5:41:12 AM on a patch that slows, and 5:49:43 AM on a mark that is over, with the
+  line of the patch left out of the test for that one run and put back. ENEMIES-elites.md l.218, "2.1 L to
+  another damage shape". WHY NO TEST CAUGHT IT: the fifth sweep's test of the rings laid marks that hurt
+  alone beside them. Held on the Mire Grasp: a solid on one side and a mark that hurts a hair inside the
+  width from the other rim moves the second ring back; a patch that slows there, or a mark that is over,
+  moves none.
+- play.ts l.1231, `shown` ("b.x1 + paint > p.x", to ">="), red 5:47:27 AM at each of the four views:
+  "Crossed Hex-Wands, Elder Briar Witch: a part that only touches the paint hides none of it: expected false
+  to be true". The hand's own PICK (`inFull`: "a box that only touches one being clear"; ENEMIES-behaviours.md
+  l.37 gives "obscured" no measure). WHY NO TEST CAUGHT IT: the cases of the window lay a part a hair over
+  the paint or a hair clear of it, none ON it. Held: the window is laid by sums the float keeps whole (its
+  middle on the line, its half width the part's own distance from its left side), the part's edge asserted
+  equal to the paint's side to the last bit; there the card begins, and the float's least step over the paint
+  it does not. Only cards told with circles, rings and capsules are asked (the hand and the test reckon their
+  boxes by one sum); the touch was made on 9 of 23 cards at 1, 0.83 and 0.75 and on 8 of 22 at 0.67, by a
+  scratch print, STATED; the test asks one at the least at each view. The other three sides of a part and the
+  four sides of the window (l.1229) have not been drawn by a sweep yet and are NOT held to the last bit.
+
+CHANGE NOTHING, two, STATED by reading; the probe's hash (1,614 plays, /tmp/m3/probe28) the same with each
+as without (29968968c454e525); with l.2296 it moved (87fd2966ba40433a), so the probe does see a change:
+- l.745, the groups that are forgotten ("|| bag.later.some(", the "||" before it to "&&"): no mark left in
+  the bag bears a landed group's key when the line is reached (`tend` ends each such mark in the loop just
+  above), so that clause is false for every key; what is left differs only for a mark of an older cast still
+  waiting, and no card leaves one once it is over (held at "the twenty-fourth sweep"). READ BESIDE IT, no
+  fault: the clause "bag.hz.some((r) => key === ...)" can never be true as the hand stands.
+- l.1037, the rally's refresh ("bag.refreshAt < 0", to "<="): it is -1, or a tick plus a refresh above nought
+  (l.949), and a hold adds one only to what is not under nought (l.2282): never nought.
+
+MEASURED on 77fa41f9: the fast folder with tests/engine-math.test.ts, 66 files, 3235 passed, 0 failed, 1
+skipped (5:51:02 to 5:51:51 AM); tsc 0; node tools/skips.mjs --check 0; plan-values --check 0.
+NOT RUN: the whole npm test, the build, the real-loop and soak files, any file outside my folder but
+engine-math. The sandbox prober's word of 5:37 AM (main never laid by a plain checkout on a seat without
+blobs) is read; I laid no main.
+
+THE TALLY, sweeps 8 to 28: 650 changes, 552 caught, 1 did not end, 97 stood: 45 held, 50 change nothing, 2
+named and not held (906 rows run in all 28). The third pass so far: 120 changes, 14 stood, 1 did not end.
+LEFT, by the tool's own count on the sweep's branch: 112 changes on 44 lines of play.ts, 20 on 10 of
+cards.ts, none of reads.ts or way.ts.
+
 ## ELITES 111: the twenty-seventh sweep (Dec 11, 2026, 5:16 AM MT, clock read)
 
 Head: agent/elites-sweep e624cc3a344abbc377578721d73df03dcd822096 (tree f7e4589d), the one child of d4fed2c3;
