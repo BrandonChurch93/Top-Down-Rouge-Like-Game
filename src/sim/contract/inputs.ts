@@ -100,9 +100,11 @@ export type InputBody =
    * The player changed an option that reaches the rules (PlayerOptions of types.ts). It holds the keys that
    * changed; a key that is absent stays as it stands. Taken at the gate of the call it comes in, under any
    * overlay and in Pause (Settings opens from Pause: GAME-PLAN-settings.md l.18), and it stands from that
-   * call's world tick on.
+   * call's world tick on. `cardInputDelayS` is the player's number of the guard of a hand, in seconds
+   * (PlayerNumbers of types.ts; fault 46, row O3146): the rules hold it where it is finite and not below 0,
+   * and a hand, a reroll, a refill or a chest's decision that begins after it is guarded by it.
    */
-  | { type: 'options'; reduceMotion?: boolean; quickChests?: boolean };
+  | { type: 'options'; reduceMotion?: boolean; quickChests?: boolean; cardInputDelayS?: number };
 
 /** An input as the rules take it and the replay file holds it. */
 export type InputEvent = InputBody & { tick: Tick };
