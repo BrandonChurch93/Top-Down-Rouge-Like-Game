@@ -77,9 +77,9 @@ function filtered(f: number, row: Buffer, above: Buffer | null, bpp: number): Bu
   return out;
 }
 
-interface Made { colour: number; depth: number; at: At; palette?: Buffer; trns?: Buffer; filter?: (y: number) => number; interlace?: number; rows?: number; split?: boolean }
+interface Made { colour: number; depth: number; at: At; palette?: Buffer; trns?: Buffer; filter?: (y: number) => number; interlace?: number; rows?: number; short?: number; split?: boolean }
 
-/** A PNG file of this test's own writing. `rows`: fewer rows than the header says (a file cut short). `split`: the data in two chunks. */
+/** A PNG file of this test's own writing. `rows`: fewer rows than the header says (a file cut short). `short`: that many bytes lacking at the end of the last row. `split`: the data in two chunks. */
 function png(m: Made): Buffer {
   const bpp = Math.max(1, (CHANNELS[m.colour] ?? 1) * m.depth >> 3);
   const lines: Buffer[] = [];
@@ -89,7 +89,8 @@ function png(m: Made): Buffer {
     lines.push(filtered(m.filter ? m.filter(y) : 0, row, above, bpp));
     above = row;
   }
-  const data = deflateSync(Buffer.concat(lines));
+  const whole = Buffer.concat(lines);
+  const data = deflateSync(whole.subarray(0, whole.length - (m.short ?? 0)));
   const cut = data.length >> 1;
   return Buffer.concat([
     SIGNATURE, header(W, H, m.depth, m.colour, m.interlace ?? 0),
@@ -153,7 +154,10 @@ describe('the packer\'s PNG reader, kind by kind', () => {
     expect(read({ colour: 3, depth, at, palette }).filter((_, i) => i % 4 === 3).every((a) => a === 255)).toBe(true);
   });
 
-  it.each([2, 8])('grey of %i bit with ONE transparent grey: that grey alone is clear', (depth) => {
+  // 1 and 4 bit beside 2 and 8 (Dec 11, 2026, the sweep of png.mjs): at 2 bit the fifth sample of a row of this
+  // file's ramp is the first again, so a reader that looked for the stored grey in the wrong byte stood; at 4 bit
+  // the third sample lies in the second byte and is the key itself
+  it.each([1, 2, 4, 8])('grey of %i bit with ONE transparent grey: that grey alone is clear', (depth) => {
     const at = ramp(depth);
     const key = at(2, 1, 0);
     const trns = Buffer.alloc(2); trns.writeUInt16BE(key, 0);
@@ -195,6 +199,24 @@ describe('the packer\'s PNG reader, kind by kind', () => {
     expect(read({ colour, depth, at, filter: (y) => (y * 3 + 1) % 5, split: true })).toEqual(plain);
   });
 
+  it('the Paeth filter at the picture\'s edges and at a tie: a byte that is not there counts as nothing, and of two guesses equally near the left one is taken', () => {
+    // grey of 8 bit, a byte a pixel, every row under the Paeth filter. The table holds the three places where a
+    // reader's Paeth can go wrong with no word said (found Dec 11, 2026 by the sweep of png.mjs: the ramp of this
+    // file reaches none of them):
+    //  - the first row: no row above, so above and above left count 0; its second pixel has 1 on its left
+    //  - the first pixel of the second row: nothing on its left, 1 above
+    //  - the last pixel of the second row: left 4, above 13, above left 10; the guess 4 + 13 - 10 = 7 is as far
+    //    from the left (3) as from above left (3) and farther from above (6): the left is taken
+    const TABLE = [[1, 7, 2, 10, 13], [5, 1, 3, 4, 8], [2, 6, 1, 9, 3]];
+    const at: At = (x, y) => TABLE[y]![x]!;
+    const [a, b, c] = [TABLE[1]![3]!, TABLE[0]![4]!, TABLE[0]![3]!];
+    expect([Math.abs(b - c), Math.abs(a - c), Math.abs(a + b - 2 * c)]).toEqual([3, 6, 3]);
+    expect([TABLE[0]![0], TABLE[1]![1]]).toEqual([1, 1]);
+    const want = expected((x, y) => { const g = at(x, y, 0); return [g, g, g, 255]; });
+    expect(read({ colour: 0, depth: 8, at, filter: () => 4 })).toEqual(want);
+    expect(read({ colour: 0, depth: 8, at })).toEqual(want);
+  });
+
   it('what the packer writes, it reads again the same, whatever kind the picture came in', () => {
     for (const [colour, depth] of [[0, 2], [4, 16], [2, 8], [6, 8]] as const) {
       const first = decodePng(png({ colour, depth, at: ramp(depth) }));
@@ -220,6 +242,11 @@ describe('the packer\'s PNG reader says what is wrong with a file it cannot read
 
   it('a file with no header', () => {
     expect(fails(Buffer.concat([SIGNATURE, chunk('IEND', Buffer.alloc(0))]))).toBe(`${NAME} has no header`);
+    // the eight first bytes alone are a PNG's, with nothing after them
+    expect(fails(SIGNATURE)).toBe(`${NAME} has no header`);
+    // a header that says no width, or no height, is no header
+    expect(fails(Buffer.concat([SIGNATURE, header(0, H, 8, 6), chunk('IEND', Buffer.alloc(0))]))).toBe(`${NAME} has no header`);
+    expect(fails(Buffer.concat([SIGNATURE, header(W, 0, 8, 6), chunk('IEND', Buffer.alloc(0))]))).toBe(`${NAME} has no header`);
   });
 
   it('an interlaced file: the word says how to save it', () => {
@@ -232,6 +259,9 @@ describe('the packer\'s PNG reader says what is wrong with a file it cannot read
 
   it('a file cut short of its rows', () => {
     expect(fails(png({ ...good, rows: H - 1 }))).toBe(`${NAME} is cut short`);
+    // and one byte short of its last row
+    expect(fails(png({ ...good, short: 1 }))).toBe(`${NAME} is cut short`);
+    expect(fails(png({ ...good, short: 0 }))).toBe('no word');
   });
 
   it('a palette\'s picture with no palette', () => {

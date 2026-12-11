@@ -230,6 +230,35 @@ describe('the rows', () => {
   });
 });
 
+describe('the rows at the edges of the rule', () => {
+  it('the Paeth guess at the picture\'s left edge: the byte above left that is not there counts as nothing', () => {
+    // three pixels a row, every channel the same (found Dec 11, 2026 by the sweep of png.mjs: no picture of this
+    // file had 1 above its first pixel on a row written by Paeth). Second row: its first pixel is 1 under 1; with
+    // nothing on the left and nothing above left the guess is the byte above, and the filtered byte is 0. A
+    // writer that counted the lacking byte above left as 1 would guess 0 and write 1, and a reader would read 2.
+    // The row is Paeth's: 57 a channel, against 60 by the left, 88 by the mean, 114 by the row above.
+    const row = (values: number[]): number[] => values.flatMap((v) => [v, v, v, v]);
+    const p: Picture = { width: 3, height: 2, data: Uint8Array.from([...row([1, 3, 3]), ...row([1, 60, 60])]) };
+    expect(paeth(0, 1, 0)).toBe(1);
+    const { bytes, filters } = unfiltered(stored(write(p)), 3, 2, 4);
+    expect(filters).toEqual(leastSums(p.data, 3, 2, 4));
+    expect(filters[1]).toBe(4);
+    expect(Buffer.from(bytes).equals(Buffer.from(p.data))).toBe(true);
+  });
+
+  it('a filtered byte counts by its distance from 0 round the ring of 256, the far side no farther than it is', () => {
+    // one row of two pixels. Written plain it sums 673 (three channels 112 + 56, the fourth 113 + 56), by the
+    // left 674 (the fourth channel's step is 57): plain is the least, by one. Eight of the plain row's bytes lie
+    // on the far side of the ring (144, 143 and 200) and four of the other's; a writer that counted a far byte
+    // one too far would sum 681 against 678 and write the row by the left.
+    const p: Picture = { width: 2, height: 1, data: Uint8Array.from([144, 144, 144, 143, 200, 200, 200, 200]) };
+    const { bytes, filters } = unfiltered(stored(write(p)), 2, 1, 4);
+    expect(filters).toEqual(leastSums(p.data, 2, 1, 4));
+    expect(filters).toEqual([0]);
+    expect(Buffer.from(bytes).equals(Buffer.from(p.data))).toBe(true);
+  });
+});
+
 describe('the same pixels give the same bytes', () => {
   it('written twice, and from a copy of the pixels: byte for byte the same file', () => {
     const p = fiveFilters();
