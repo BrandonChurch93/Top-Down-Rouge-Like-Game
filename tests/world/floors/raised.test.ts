@@ -368,7 +368,9 @@ describe('the fallen block of land 1: one chunk that fell, whole, cracked, then 
   it('gone, lies flat with no shadow: shattered as chunks, then stones, then grit; spent or taken as stones, then grit; and fades at the end', { timeout: READ_MS }, () => {
     const gone = (state: string, t: number): Laid[] => laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { brokenAt: 300, t, state }), 300 + t * 30);
     const [chunks, stones, grit] = FALLEN_BLOCK.heaps;
-    const seen: Record<string, string[]> = { shattered: [], spent: [], taken: [] };
+    // 'sunk' (R181): a round block so told did not break, so no chunks: drawn as one whose time ran out. A PICK of the
+    // floors (src/sim/contract/types.ts, BARRIER_ENDS: 'shattered' "ONLY where the plan's word for that end is a break").
+    const seen: Record<string, string[]> = { shattered: [], spent: [], taken: [], sunk: [] };
     for (const state of Object.keys(seen)) {
       let before = 2;
       for (let i = 0; i < 100; i++) {
@@ -391,6 +393,7 @@ describe('the fallen block of land 1: one chunk that fell, whole, cracked, then 
     expect(seen.shattered).toEqual([chunks, stones, grit]);
     expect(seen.spent).toEqual([stones, grit]);
     expect(seen.taken).toEqual([stones, grit]);
+    expect(seen.sunk).toEqual([stones, grit]);
   });
 
   it('leaves no block unseen where the pack holds none of its pictures: a plain round by shapes over the solid', () => {
