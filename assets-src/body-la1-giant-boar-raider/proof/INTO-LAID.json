@@ -1,0 +1,981 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The giants the added attack's recovery into the opening as now laid, 13 named, 18 giants by the dev page alone, 100 percent of the wide window, keys of the branch on main 988badfc - 2460x2874.jpg",
+ "bytes": 2318349,
+ "sha256": "533ab25ca8b6d70d4ee3c3fd275a12d421aac14a1bf5bffc55bd48376d8683fd",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955",
+ "tree": "TREE: 9a693463a1cd82065fdbbed0a32b9398b113ed6a, no uncommitted file of src/ or assets-src/",
+ "pack": "out/work/giants/la6/pack",
+ "eachPixelTimes": 1,
+ "markShareOfTheWalk": 0.1,
+ "giants": [
+  {
+   "look": "enemy_la1_giant_boar_raider",
+   "part": "body-la1-giant-boar-raider",
+   "name": "Giant Boar Raider",
+   "land": 1,
+   "card": "warcry",
+   "prefix": "cry",
+   "recoveryTicks": 36,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 9: cry-recovery-1",
+    "recovery 27: cry-recovery-2",
+    "opening 13: open-1",
+    "opening 40: open-1",
+    "opening 67: open-1",
+    "opening 94: open-1",
+    "closing 114: cry-recovery-3",
+    "then the walk: move-3"
+   ],
+   "high": [
+    131,
+    132,
+    129,
+    127,
+    131,
+    125,
+    140,
+    141
+   ],
+   "recovery": [
+    131,
+    132
+   ],
+   "opening": [
+    129,
+    127,
+    131,
+    125
+   ],
+   "closing": [
+    140
+   ],
+   "closingTicks": 12,
+   "named": 2,
+   "walk": 141,
+   "over": 1,
+   "overShare": 0.007,
+   "openingKeys": [
+    "open-1"
+   ],
+   "sha256": "b332097e9bf601978d766b14d2b291a46c04036e2e1bd9d823761668f6b387a8",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la1_giant_gargoyle_hound",
+   "part": "body-la1-giant-gargoyle-hound",
+   "name": "Giant Gargoyle Hound",
+   "land": 1,
+   "card": "pounce",
+   "prefix": "pounce",
+   "recoveryTicks": 60,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 10: pounce-recovery-1",
+    "recovery 30: pounce-recovery-2",
+    "recovery 50: pounce-recovery-3",
+    "opening 15: open-1",
+    "opening 45: open-1",
+    "opening 75: open-1",
+    "opening 105: open-1",
+    "then the walk: pace-2"
+   ],
+   "high": [
+    86,
+    88,
+    88,
+    88,
+    90,
+    88,
+    90,
+    92
+   ],
+   "recovery": [
+    86,
+    88,
+    88
+   ],
+   "opening": [
+    88,
+    90,
+    88,
+    90
+   ],
+   "closing": [],
+   "closingTicks": 0,
+   "named": null,
+   "walk": 92,
+   "over": -2,
+   "overShare": -0.022,
+   "openingKeys": [
+    "open-1"
+   ],
+   "sha256": "9f3337d1d201ef198e51a31c8a845d5c9759578137a88363f5cce7f2c8f655af",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la1_giant_battering_rammer",
+   "part": "body-la1-giant-battering-rammer",
+   "name": "Giant Battering Rammer",
+   "land": 1,
+   "card": "wallbreaker",
+   "prefix": "breaker",
+   "recoveryTicks": 72,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 18: breaker-recovery-1",
+    "recovery 54: breaker-recovery-2",
+    "opening 12: open-1",
+    "opening 36: open-1",
+    "opening 60: open-1",
+    "opening 84: open-1",
+    "closing 108: breaker-recovery-3",
+    "then the walk: move-4"
+   ],
+   "high": [
+    139,
+    143,
+    120,
+    119,
+    115,
+    122,
+    141,
+    140
+   ],
+   "recovery": [
+    139,
+    143
+   ],
+   "opening": [
+    120,
+    119,
+    115,
+    122
+   ],
+   "closing": [
+    141
+   ],
+   "closingTicks": 24,
+   "named": 2,
+   "walk": 140,
+   "over": 21,
+   "overShare": 0.15,
+   "openingKeys": [
+    "open-1"
+   ],
+   "sha256": "66121aafc122fe86c7a39eac643a69cbc91c927551c457b33ba219c40fe68c93",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la4_giant_sand_skitterer",
+   "part": "body-la4-giant-sand-skitterer",
+   "name": "Giant Sand Skitterer",
+   "land": 4,
+   "card": "warcry",
+   "prefix": "cry",
+   "recoveryTicks": 36,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 6: cry-recovery-1",
+    "recovery 18: cry-recovery-2",
+    "recovery 30: cry-recovery-3",
+    "opening 15: open-2",
+    "opening 45: open-1",
+    "opening 75: open-2",
+    "opening 105: open-1",
+    "then the walk: move-2"
+   ],
+   "high": [
+    85,
+    79,
+    78,
+    82,
+    70,
+    82,
+    70,
+    84
+   ],
+   "recovery": [
+    85,
+    79,
+    78
+   ],
+   "opening": [
+    82,
+    70,
+    82,
+    70
+   ],
+   "closing": [],
+   "closingTicks": 0,
+   "named": null,
+   "walk": 84,
+   "over": -4,
+   "overShare": -0.048,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "7e052150ebe1630e8f962e3592e2c3527bb7e5b02111b5db92940100a0e928ea",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la4_giant_jackal_raider",
+   "part": "body-la4-giant-jackal-raider",
+   "name": "Giant Jackal Raider",
+   "land": 4,
+   "card": "pounce",
+   "prefix": "pounce",
+   "recoveryTicks": 60,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 10: pounce-recovery-1",
+    "recovery 30: pounce-recovery-2",
+    "recovery 50: pounce-recovery-3",
+    "opening 15: open-2",
+    "opening 45: open-1",
+    "opening 75: open-2",
+    "opening 105: open-1",
+    "then the walk: pace-2"
+   ],
+   "high": [
+    127,
+    117,
+    99,
+    94,
+    114,
+    94,
+    114,
+    134
+   ],
+   "recovery": [
+    127,
+    117,
+    99
+   ],
+   "opening": [
+    94,
+    114,
+    94,
+    114
+   ],
+   "closing": [],
+   "closingTicks": 0,
+   "named": null,
+   "walk": 134,
+   "over": -15,
+   "overShare": -0.112,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "b641f1829c669707587f87091ba237bdf85b879d68d4769330fc363b4dd40afa",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la4_giant_sandstone_golem",
+   "part": "body-la4-giant-sandstone-golem",
+   "name": "Giant Sandstone Golem",
+   "land": 4,
+   "card": "bulwark",
+   "prefix": "slam",
+   "recoveryTicks": 60,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 15: slam-recovery-1",
+    "recovery 45: slam-recovery-2",
+    "opening 12: open-2",
+    "opening 37: open-1",
+    "opening 62: open-2",
+    "opening 87: open-1",
+    "closing 110: slam-recovery-3",
+    "then the walk: move-3"
+   ],
+   "high": [
+    121,
+    130,
+    109,
+    125,
+    108,
+    124,
+    138,
+    130
+   ],
+   "recovery": [
+    121,
+    130
+   ],
+   "opening": [
+    109,
+    125,
+    108,
+    124
+   ],
+   "closing": [
+    138
+   ],
+   "closingTicks": 20,
+   "named": 2,
+   "walk": 130,
+   "over": 5,
+   "overShare": 0.038,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "32aba63188b9118d70aef8db6b53986c32adaf0101f5af2840b04631986f9ff8",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la5_giant_frost_draugr",
+   "part": "body-la5-giant-frost-draugr",
+   "name": "Giant Frost Draugr",
+   "land": 5,
+   "card": "warcry",
+   "prefix": "cry",
+   "recoveryTicks": 36,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 18: cry-recovery-1",
+    "opening 12: open-1",
+    "opening 36: open-2",
+    "opening 60: open-1",
+    "opening 84: open-2",
+    "closing 102: cry-recovery-2",
+    "closing 114: cry-recovery-3",
+    "then the walk: move-2"
+   ],
+   "high": [
+    126,
+    128,
+    116,
+    131,
+    116,
+    135,
+    138,
+    143
+   ],
+   "recovery": [
+    126
+   ],
+   "opening": [
+    128,
+    116,
+    131,
+    116
+   ],
+   "closing": [
+    135,
+    138
+   ],
+   "closingTicks": 24,
+   "named": 1,
+   "walk": 143,
+   "over": -5,
+   "overShare": -0.035,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "df6bd85bce2d11b0f98f05ebb7c1b8000871978a2e1dadde5774f86cb1e564dc",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la5_giant_snow_stalker",
+   "part": "body-la5-giant-snow-stalker",
+   "name": "Giant Snow Stalker",
+   "land": 5,
+   "card": "pounce",
+   "prefix": "pounce",
+   "recoveryTicks": 60,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 15: pounce-recovery-1",
+    "recovery 45: pounce-recovery-2",
+    "opening 12: open-2",
+    "opening 37: open-1",
+    "opening 62: open-2",
+    "opening 87: open-1",
+    "closing 110: pounce-recovery-3",
+    "then the walk: pace-2"
+   ],
+   "high": [
+    82,
+    72,
+    70,
+    81,
+    69,
+    80,
+    94,
+    86
+   ],
+   "recovery": [
+    82,
+    72
+   ],
+   "opening": [
+    70,
+    81,
+    69,
+    80
+   ],
+   "closing": [
+    94
+   ],
+   "closingTicks": 20,
+   "named": 2,
+   "walk": 86,
+   "over": -9,
+   "overShare": -0.105,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "2cbdbdcd5f2137a68e593bb8275dfbcf1b124d4bff4437fa56bd6afe2998fac7",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la5_giant_glacial_ram",
+   "part": "body-la5-giant-glacial-ram",
+   "name": "Giant Glacial Ram",
+   "land": 5,
+   "card": "wallbreaker",
+   "prefix": "breaker",
+   "recoveryTicks": 72,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 18: breaker-recovery-1",
+    "recovery 54: breaker-recovery-2",
+    "opening 12: open-1",
+    "opening 36: open-1",
+    "opening 60: open-2",
+    "opening 84: open-1",
+    "closing 108: breaker-recovery-3",
+    "then the walk: move-1"
+   ],
+   "high": [
+    102,
+    98,
+    96,
+    96,
+    93,
+    98,
+    110,
+    107
+   ],
+   "recovery": [
+    102,
+    98
+   ],
+   "opening": [
+    96,
+    96,
+    93,
+    98
+   ],
+   "closing": [
+    110
+   ],
+   "closingTicks": 24,
+   "named": 2,
+   "walk": 107,
+   "over": 0,
+   "overShare": 0.0,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "a0a7a3f6cc593614db57d3270f92b67172027be5426eea87cf51077e692439e8",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la6_giant_ash_thrall",
+   "part": "body-la6-giant-ash-thrall",
+   "name": "Giant Ash Thrall",
+   "land": 6,
+   "card": "warcry",
+   "prefix": "cry",
+   "recoveryTicks": 36,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 18: cry-recovery-1",
+    "opening 12: open-1",
+    "opening 36: open-2",
+    "opening 60: open-1",
+    "opening 84: open-2",
+    "closing 102: cry-recovery-2",
+    "closing 114: cry-recovery-3",
+    "then the walk: move-2"
+   ],
+   "high": [
+    128,
+    126,
+    116,
+    129,
+    115,
+    135,
+    138,
+    142
+   ],
+   "recovery": [
+    128
+   ],
+   "opening": [
+    126,
+    116,
+    129,
+    115
+   ],
+   "closing": [
+    135,
+    138
+   ],
+   "closingTicks": 24,
+   "named": 1,
+   "walk": 142,
+   "over": -1,
+   "overShare": -0.007,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "98ee15b86dd00684aada79d7a063507515049ef397332a4aea03363c59510464",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la6_giant_hellhound",
+   "part": "body-la6-giant-hellhound",
+   "name": "Giant Hellhound",
+   "land": 6,
+   "card": "pounce",
+   "prefix": "pounce",
+   "recoveryTicks": 60,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 15: pounce-recovery-1",
+    "recovery 45: pounce-recovery-2",
+    "opening 12: open-2",
+    "opening 37: open-1",
+    "opening 62: open-2",
+    "opening 87: open-1",
+    "closing 110: pounce-recovery-3",
+    "then the walk: pace-2"
+   ],
+   "high": [
+    80,
+    74,
+    66,
+    80,
+    66,
+    80,
+    93,
+    87
+   ],
+   "recovery": [
+    80,
+    74
+   ],
+   "opening": [
+    66,
+    80,
+    66,
+    80
+   ],
+   "closing": [
+    93
+   ],
+   "closingTicks": 20,
+   "named": 2,
+   "walk": 87,
+   "over": -6,
+   "overShare": -0.069,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "683e3fdc6926d7a43415dc0db4a4e7e92306b0fa49f36fc28dd2155e98e46eff",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la6_giant_iron_juggernaut",
+   "part": "body-la6-giant-iron-juggernaut",
+   "name": "Giant Iron Juggernaut",
+   "land": 6,
+   "card": "wallbreaker",
+   "prefix": "breaker",
+   "recoveryTicks": 72,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 36: breaker-recovery-1",
+    "opening 9: open-1",
+    "opening 27: open-1",
+    "opening 45: open-2",
+    "opening 63: open-2",
+    "closing 84: breaker-recovery-2",
+    "closing 108: breaker-recovery-3",
+    "then the walk: move-1"
+   ],
+   "high": [
+    114,
+    117,
+    120,
+    95,
+    96,
+    135,
+    141,
+    140
+   ],
+   "recovery": [
+    114
+   ],
+   "opening": [
+    117,
+    120,
+    95,
+    96
+   ],
+   "closing": [
+    135,
+    141
+   ],
+   "closingTicks": 48,
+   "named": 1,
+   "walk": 140,
+   "over": -6,
+   "overShare": -0.043,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "d62a9241f62868dee83b6a2c49adc5be6247427c3ab9879c31766f5e6b0d8d31",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la7_giant_redcap_cutthroat",
+   "part": "body-la7-giant-redcap-cutthroat",
+   "name": "Giant Redcap Cutthroat",
+   "land": 7,
+   "card": "warcry",
+   "prefix": "cry",
+   "recoveryTicks": 36,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 6: cry-recovery-1",
+    "recovery 18: cry-recovery-2",
+    "recovery 30: cry-recovery-3",
+    "opening 15: open-2",
+    "opening 45: open-1",
+    "opening 75: open-2",
+    "opening 105: open-1",
+    "then the walk: move-2"
+   ],
+   "high": [
+    146,
+    140,
+    133,
+    123,
+    129,
+    123,
+    129,
+    137
+   ],
+   "recovery": [
+    146,
+    140,
+    133
+   ],
+   "opening": [
+    123,
+    129,
+    123,
+    129
+   ],
+   "closing": [],
+   "closingTicks": 0,
+   "named": null,
+   "walk": 137,
+   "over": 4,
+   "overShare": 0.029,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "738b251d27ef345955f2c8f50168999f6bb6e1bd2d6bf0c8782f822830ffe3a5",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la7_giant_gloam_hound",
+   "part": "body-la7-giant-gloam-hound",
+   "name": "Giant Gloam Hound",
+   "land": 7,
+   "card": "pounce",
+   "prefix": "pounce",
+   "recoveryTicks": 60,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 30: pounce-recovery-1",
+    "opening 10: open-2",
+    "opening 30: open-1",
+    "opening 50: open-2",
+    "opening 70: open-2",
+    "closing 90: pounce-recovery-2",
+    "closing 110: pounce-recovery-3",
+    "then the walk: pace-2"
+   ],
+   "high": [
+    67,
+    66,
+    87,
+    68,
+    66,
+    112,
+    98,
+    105
+   ],
+   "recovery": [
+    67
+   ],
+   "opening": [
+    66,
+    87,
+    68,
+    66
+   ],
+   "closing": [
+    112,
+    98
+   ],
+   "closingTicks": 40,
+   "named": 1,
+   "walk": 105,
+   "over": -20,
+   "overShare": -0.19,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "9ae509a4ecfc1061e12600a7df687e8008659c64baf74435336ef3224cf13cec",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la7_giant_blackthorn_knight",
+   "part": "body-la7-giant-blackthorn-knight",
+   "name": "Giant Blackthorn Knight",
+   "land": 7,
+   "card": "bulwark",
+   "prefix": "slam",
+   "recoveryTicks": 60,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 15: slam-recovery-1",
+    "recovery 45: slam-recovery-2",
+    "opening 12: open-2",
+    "opening 37: open-1",
+    "opening 62: open-2",
+    "opening 87: open-1",
+    "closing 110: slam-recovery-3",
+    "then the walk: move-2"
+   ],
+   "high": [
+    105,
+    111,
+    94,
+    111,
+    93,
+    110,
+    128,
+    131
+   ],
+   "recovery": [
+    105,
+    111
+   ],
+   "opening": [
+    94,
+    111,
+    93,
+    110
+   ],
+   "closing": [
+    128
+   ],
+   "closingTicks": 20,
+   "named": 2,
+   "walk": 131,
+   "over": 0,
+   "overShare": 0.0,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "f10e34510ad9f34863bfef56e469a0d3944f5e0b147879d0e1a730de5e5a90be",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la8_giant_marble_acolyte",
+   "part": "body-la8-giant-marble-acolyte",
+   "name": "Giant Marble Acolyte",
+   "land": 8,
+   "card": "warcry",
+   "prefix": "cry",
+   "recoveryTicks": 36,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 9: cry-recovery-1",
+    "recovery 27: cry-recovery-2",
+    "opening 13: open-1",
+    "opening 40: open-2",
+    "opening 67: open-1",
+    "opening 94: open-2",
+    "closing 114: cry-recovery-3",
+    "then the walk: move-2"
+   ],
+   "high": [
+    131,
+    120,
+    113,
+    100,
+    115,
+    98,
+    140,
+    135
+   ],
+   "recovery": [
+    131,
+    120
+   ],
+   "opening": [
+    113,
+    100,
+    115,
+    98
+   ],
+   "closing": [
+    140
+   ],
+   "closingTicks": 12,
+   "named": 2,
+   "walk": 135,
+   "over": 5,
+   "overShare": 0.037,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "bc0347be53d0dd8aba397956ccb550bf86c56958264d276a460a0041f64c8f8d",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la8_giant_brazen_eye_wheel",
+   "part": "body-la8-giant-brazen-eye-wheel",
+   "name": "Giant Brazen Eye Wheel",
+   "land": 8,
+   "card": "pounce",
+   "prefix": "pounce",
+   "recoveryTicks": 60,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 10: pounce-recovery-1",
+    "recovery 30: pounce-recovery-2",
+    "recovery 50: pounce-recovery-3",
+    "opening 15: open-2",
+    "opening 45: open-1",
+    "opening 75: open-2",
+    "opening 105: open-1",
+    "then the walk: pace-2"
+   ],
+   "high": [
+    93,
+    76,
+    76,
+    97,
+    103,
+    97,
+    103,
+    122
+   ],
+   "recovery": [
+    93,
+    76,
+    76
+   ],
+   "opening": [
+    97,
+    103,
+    97,
+    103
+   ],
+   "closing": [],
+   "closingTicks": 0,
+   "named": null,
+   "walk": 122,
+   "over": -27,
+   "overShare": -0.221,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "1700f7a166af0b85baaede64d02cf8f27907f40dd8f700e3ce41337dd3a717c2",
+   "pxPerL": 64.91815476190476
+  },
+  {
+   "look": "enemy_la8_giant_dawn_lancer",
+   "part": "body-la8-giant-dawn-lancer",
+   "name": "Giant Dawn Lancer",
+   "land": 8,
+   "card": "wallbreaker",
+   "prefix": "breaker",
+   "recoveryTicks": 72,
+   "openingTicks": 120,
+   "labels": [
+    "recovery 18: breaker-recovery-1",
+    "recovery 54: breaker-recovery-2",
+    "opening 12: open-1",
+    "opening 36: open-1",
+    "opening 60: open-2",
+    "opening 84: open-1",
+    "closing 108: breaker-recovery-3",
+    "then the walk: move-1"
+   ],
+   "high": [
+    149,
+    151,
+    134,
+    133,
+    122,
+    137,
+    118,
+    136
+   ],
+   "recovery": [
+    149,
+    151
+   ],
+   "opening": [
+    134,
+    133,
+    122,
+    137
+   ],
+   "closing": [
+    118
+   ],
+   "closingTicks": 24,
+   "named": 2,
+   "walk": 136,
+   "over": 14,
+   "overShare": 0.103,
+   "openingKeys": [
+    "open-1",
+    "open-2"
+   ],
+   "sha256": "b78ed2e05ccba6c18196aea167299b6f40b73619e02f0b1339a322832b4d7efb",
+   "pxPerL": 64.91815476190476
+  }
+ ],
+ "amber": [
+  "enemy_la1_giant_battering_rammer",
+  "enemy_la8_giant_dawn_lancer"
+ ],
+ "factsSha256": "d678a9606e48b4a2833ecc30295254762508da0ccef5370dafda306703f9a1fb"
+}

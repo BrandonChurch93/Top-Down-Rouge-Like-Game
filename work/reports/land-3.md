@@ -4,6 +4,92 @@ The team of Land 3 is the agent /root/boss_roles_builder (woken as such by the l
 Dec 9, 2026). Its line: agent/land-3. Newest on top. A figure is MEASURED where a named command or test
 gave it, STATED where a probe of mine gave it (no probe is committed), UNKNOWN where nothing did.
 
+## LAND-3 r8: one stretch of open says its word once, ridden on the real loop in every fight of the five roles of the land (2:45 AM MT, Dec 10, 2026)
+
+The lead's ld3p (1:08 AM MT, Dec 10): "Go on by your own picks: the doubles of bossOpen in the Bombardier and
+the Runner of land 3". MY PICK: the cure stands already (src/sim/boss/role.ts, 74c98804eb, row O2473, taken
+for round C, not on main 817cc4b7) and was held on the roles' fixture alone; what was owed is the ride on
+the real loop, which its record named as not ridden. One test file of the land, no file of src/ moved.
+
+WHAT A PLAYER HEARS: with the cure, a boss's open cue once for each stretch he stands open. Without it the
+Bombardier and the Runner of this land said `bossOpen` false and true on one tick where one opening ran
+into the next, and the sound asks the cue at each true (src/sound/signals.ts, READ; no sound was played or
+heard by me).
+
+THE TEST: tests/lands/la3/open-stretch-ride.test.ts, five holds, one a role (Skylord, Warlord, Bombardier,
+Marksman, Runner). Every fight of the role in the land's ten levels, on the real modules from one tick
+before the fight's mark, the knight with no weapon and kept whole (the test's hand), for 90 s of fight or
+to the fight's end; each fight twice, by a knight who never steers and by one who steers at the boss by
+real inputs. Clauses: no tick carries two `bossOpen` of the fight; they alternate from true; each says what
+the fight's `open` is as its tick ends; and every role opened on some ride.
+MEASURED (alone, 2:43:59 to 2:44:45 AM MT, with tsc before it; tsc exit 0): 5 passed. Its lines:
+"LA3, Skylord: 8 rides, 43200 ticks of fight, 254 of bossOpen, 8 rides that opened, 0 faults";
+"LA3, Warlord: 8 rides, 43200 ticks of fight, 78 of bossOpen, 8 rides that opened, 0 faults";
+"LA3, Bombardier: 8 rides, 43200 ticks of fight, 190 of bossOpen, 8 rides that opened, 0 faults";
+"LA3, Marksman: 8 rides, 43200 ticks of fight, 152 of bossOpen, 8 rides that opened, 0 faults";
+"LA3, Runner: 6 rides, 12400 ticks of fight, 22 of bossOpen, 3 rides that opened, 0 faults".
+With it in one run: tests/sim/boss/open-stretch-roles.test.ts and tests/tools/skips.test.ts, 3 files, 25
+tests passed, 27.46 s; `node tools/skips.mjs --check` exit 0 (no mark is added: the file is green).
+THAT THE TEST SEES THE FAULT (MEASURED between the clock reads of 2:41:18 and 2:43:59 AM MT, on a tree that is not in the sha: role.ts with the old
+way put back by hand, `setOpen` sending at each change and the call's end sending nothing, then restored
+from a copy; `git status` clean of it): 2 failed, 3 passed; "LA3, Bombardier: ... 198 of bossOpen ... 8
+faults", "LA3, Runner: ... 28 of bossOpen ... 6 faults"; Skylord, Warlord and Marksman 0 faults, as the
+fixture's finding said of this land.
+READ ON THE WAY, NO FAULT BY MY READING: a Runner whose knight never comes within its first card's range
+flees its whole escape clock and begins no attack and no opening (the role's PICK at l.550 of
+ENEMIES-bosses.md: "it flees on at that place and plays the card on the first tick its When holds"); the
+three rides of the knight who never steers hold no `bossOpen` for that reason.
+NOT HELD HERE: the giants, the Breaker and the lord of the land (the frame's own stretches; the boss
+builder's file and cure). NOT RUN: the whole `npm test`, `npm run build` (no file of src/ moved since the
+build of f9012560), the other files of tests/lands/la3 (measured whole on f9012560, 2:09:57 to 2:34:13 AM).
+PICKS (0 in src). In the test: the span of 90 s and the seed are the test's own; the time limit of a hold
+is 480,000 ms by name. No stored ride, no MANIFEST moved. Free 5,333 MB.
+
+## LAND-3 r7: D4 is lifted by its cure; two lendings to the enemies' builder (2:38 AM MT, Dec 10, 2026, by the clock read at 2:37:59; a first stamp of 2:39 was written with no clock read and is mended here)
+
+Words only, no test of the land moved by this commit. WHERE THIS RECORD STANDS, my pick: on the line
+agent/boss-2-rows, over c8e9b5124b36f2207d43b5f974929c94c8018b43, since the lead's ld3r (1:48 AM MT, Dec 10)
+took 62666c8e "in the place of 3979d8be and cc5e44c5" and that line holds Land 3's r6 under it; agent/land-3
+stays at cc5e44c50551683e0087bf9f8d466e6d3210fa6b until a piece of the land alone is owed, so that the file
+has one history and no knot.
+
+D4 IS LIFTED. The cure is the boss roles' builder's (my other hat), `a993e530cb8cec94c0b5459ecb1e5c7a983588ef`
+(the keeper's row O2447): by R47 the mark of tests/lands/la3/queen-call-ride.test.ts and its row of
+tests/tools/skips.list.ts went out in that sha. MEASURED on the real loop, LA3.2 (alone, 1:54 to 1:56 AM MT,
+and again in the measure of f9012560, 2:09:57 to 2:34:13 AM MT): 4 passed; 4 of the Rookery Call, each
+followed by a Feeding Reach, 12 helpers, 0 marks of theirs on a tick of a Feeding Reach (before: 8), 606
+askings a living helper stood on under a Feeding Reach, 0 of them held by no hold. The ride's first test
+changed one line, said in its head words and in work/reports/boss_roles_builder.md (THE THREE ROWS): "her
+helpers made a mark" cannot hold after the cure; the tick-by-tick count stands in its place.
+WHAT A PLAYER SEES: the Queen's called mosquitoes begin no Dive from the Rookery Call through the Feeding
+Reach and its opening. On the bot's ride every helper is felled inside the hold, so there they never attack
+(MEASURED: "of 12 helpers seen living in her fight 0 lived a tick free of the hold"); my pick: as the card
+says (LA3-blighted-mire.md l.96, l.116), no change.
+THE TABLE OF r6 READS NOW: D1 lifted (2e38a8a5, on main); D3 stands as an expected fail twice (the enemies'
+builder's cure 807f9be3, not on main 817cc4b7); D4 lifted (a993e530, handed, not on main).
+
+TWO LENDINGS TO THE ENEMIES' BUILDER, BY NAME (the land order: "no file outside ... unless its owner lends it
+by name"; here I am the owner who lends).
+- 2:10 AM MT, Dec 10: tests/lands/la3/level.ts, the helpers clause alone (`helpersHeld` and its head words).
+  HIS FINDING (his mail of 2:08 AM MT, STATED): on main 817cc4b7 joined with his taken heads,
+  tests/lands/la3/level-4-ride.test.ts was red in the helpers clause: "Marsh-Gas Ferryman:
+  enemy_la3_bog_drowned first seen on tick 40820 stands on no told mark ... and -0.7762398233510623 L off
+  the wall"; the boss asked a helper at a wall point that is a solid of the field, and spawn bore it to the
+  field's free place inside. HIS PICK, taken: the clause gains a fourth place (a helper of a through-the-wall
+  fight with no call, not within its radius of the wall, is right where its own place is free and its radial
+  wall point is not). MY THREE CONDITIONS: both halves must hold; each such helper is counted and said in the
+  clause's line as "N moved off a solid of the field on the wall" with the plan's line (ENEMIES-behaviours.md
+  l.29) and his mail's date; no number typed and nothing else of la3 moves.
+- 2:17 AM MT, Dec 10: tests/lands/la3/ride.ts, three fields on `SeenBody` beside `wallOff` (ringX, ringY,
+  ringR; number or null, null outside a locked ring), written by the watcher where it writes `wallOff`;
+  nothing else of ride.ts. He reads the field's free place on the ride's last state; by his word that
+  reading errs only to red, and I asked that sentence in the clause's head words.
+WHERE IT STANDS (his mail of 2:26 AM MT, STATED): the landing builder MEASURED level-4-ride 14 of 14 on the
+join 01ed7086, the ride there not meeting the solid, so the red is gone and the case latent; he writes the
+fourth place on my newer `helpersHeld` and ride.ts once round C is main and hands it in with his next head.
+MY PICK ON THE OTHER READING (the boss asks a free wall point, ENEMIES-bosses.md l.108): not owed now; I
+asked him to name it to the keeper as a row of the boss builder's seam.
+
 ## LAND-3 r6: main of the round B2 under the line, the record of the clearing cure, the mends (1:22 AM MT, Dec 10, 2026)
 
 The lead's ld3p (1:08 AM MT, Dec 10): "MAIN IS NOW 817cc4b7e9933ebde92fd85ac76a8306f95982e7 (the round B2 of

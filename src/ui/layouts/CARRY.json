@@ -82,7 +82,8 @@
     "evolve_fuse_choice": [
       "choice_one_evolution",
       "choice_two_changes",
-      "choice_one_fusion"
+      "choice_one_fusion",
+      "choice_many_scrolling"
     ],
     "evolution": [
       "evolution_m1",
