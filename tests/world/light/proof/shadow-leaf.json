@@ -1,0 +1,77 @@
+{
+ "made": "python3 tests/world/light/dev/shadow-leaf.py out/work/light/w1 out/work/light/ref",
+ "stills": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 8400 --cost 0 --looks tests/world/light/dev/shadow-way-1-as-on-the-sheet.json,tests/world/light/dev/shadow-way-2-shorter-and-darker.json,tests/world/light/dev/shadow-way-3-pool-and-thrown.json --out out/work/light/w1",
+ "ride": "replays/la1-1-death.json",
+ "toStep": 8400,
+ "tick": 8220,
+ "window": [
+  1920,
+  1080
+ ],
+ "pxPerL": 97.74815895239051,
+ "crop": [
+  250,
+  500,
+  1450,
+  1080
+ ],
+ "bodiesWithFootInCrop": 23,
+ "bodiesInView": 24,
+ "sc1Share": 0.75,
+ "r2": "the page's stand-in",
+ "pack": "la1",
+ "ways": [
+  {
+   "file": "light-wide-way1.png",
+   "of": "tests/world/light/dev/shadow-way-1-as-on-the-sheet.json",
+   "sha256": "1db0ad30f2cc42306965702c7e797f22752f39e2adcb480c46dbb1032669510c",
+   "shadow": {
+    "longR": 1.8,
+    "wideR": 1.1,
+    "offR": 0.7,
+    "ofContact": 1.5
+   },
+   "shadowsLaid": 29
+  },
+  {
+   "file": "light-wide-way2.png",
+   "of": "tests/world/light/dev/shadow-way-2-shorter-and-darker.json",
+   "sha256": "9544b991bfeec2674b90c7db6268bc5e503ba616940e76fc6e2140d16e5e2a79",
+   "shadow": {
+    "longR": 1.5,
+    "wideR": 1.1,
+    "offR": 0.35,
+    "ofContact": 2.6
+   },
+   "shadowsLaid": 29
+  },
+  {
+   "file": "light-wide-way3.png",
+   "of": "tests/world/light/dev/shadow-way-3-pool-and-thrown.json",
+   "sha256": "f00e70ecdc8d1c3f03a82c6f81b6e26115e9d7e0152f3492a6243f77145d167f",
+   "shadow": {
+    "longR": 1.8,
+    "wideR": 1,
+    "offR": 0.8,
+    "ofContact": 1.2,
+    "pool": {
+     "wideR": 1.9,
+     "deepR": 0.85,
+     "ofContact": 2.4
+    }
+   },
+   "shadowsLaid": 58
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the coded shadow three ways on a crowd beside SC1 - 2424x2279.jpg",
+   "bytes": 2346715,
+   "quality": 90,
+   "size": [
+    2424,
+    2279
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "made": "python3 tests/world/light/dev/crowd-leaf.py out/work/light/c out/work/light/t out/work/light/c2",
+ "stills": [
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-none-seed-0.json --to 39866 --cost 15 --look tests/world/light/dev/shadow-way-3-pool-and-thrown.json --out out/work/light/c",
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-none-seed-0.json --to 39866 --cost 0 --more off --looks out/work/light/probe/together-1.0.json,out/work/light/probe/together-1.5.json,out/work/light/probe/together-2.0.json --out out/work/light/t",
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-none-seed-0.json --to 39866 --cost 15 --look tests/world/light/dev/shadow-way-3-together.json --out out/work/light/c2"
+ ],
+ "ride": "replays/la1-1-none-seed-0.json",
+ "toStep": 39866,
+ "tick": 39157,
+ "window": [
+  1920,
+  1080
+ ],
+ "pxPerL": 80,
+ "r2": "the page's stand-in",
+ "bodiesOnTheField": 131,
+ "bodiesInView": 125,
+ "gems": 333,
+ "shadowsLaid": 254,
+ "lights": 335,
+ "crop": [
+  1140,
+  600,
+  1920,
+  1040
+ ],
+ "feetInCrop": 100,
+ "largerCrop": [
+  1490,
+  670,
+  1880,
+  890
+ ],
+ "feetInLargerCrop": 57,
+ "together": {
+  "reachR": 1
+ },
+ "largerCropMeanLuminance": {
+  "the game as it is": 0.1418,
+  "the third way": 0.1224,
+  "the third way, together": 0.1302
+ },
+ "largerCropShareDarkerThan0.02": {
+  "the game as it is": 0.187,
+  "the third way": 0.246,
+  "the third way, together": 0.194
+ },
+ "costMedianMs": {
+  "the third way": {
+   "today": 232.20000004768372,
+   "light": 341.2000000476837,
+   "fallback": 242.19999992847443
+  },
+  "the third way, together": {
+   "today": 237,
+   "light": 362,
+   "fallback": 249.79999995231628
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the third way of the shadows on the thickest crowd of Level 1, a cure offered, and its cost - 2424x1468.jpg",
+   "bytes": 1436230,
+   "quality": 90,
+   "size": [
+    2424,
+    1468
+   ]
+  }
+ ]
+}
