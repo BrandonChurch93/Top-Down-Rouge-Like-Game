@@ -225,3 +225,18 @@ EVERY RED OF THE LOT, a line a test or a dead file (file | line | first error li
     tests/world/marks/status-bar-level.test.ts | l.77 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
     tests/world/marks/status-bar-level.test.ts | l.77 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
     tests/world/marks/status-bar-level.test.ts | l.77 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+
+## THE TOLD-CUT PIN SET ANEW (Dec 10 8:28 PM MT)
+
+The enemies' builder named one red of my folder on his movers f6d804452c1d51a3811ff239b7b71edd3d46bd25:
+tests/sim/boss/lords/helper-told-cut.test.ts l.119, the case unseen. MEASURED there: 1 failed, 5 passed.
+STATED (my probe on his sha, untracked, gone): the ride of turn 300 came no nearer than 11 ticks to a shut
+on Land 2; turns 240 and 450 see the case on Land 2, turns 360 and 450 on Land 7. So it is a pin, no fault
+of a helper's walk.
+PICK (no plan line; the clause held is ENEMIES-lords.md l.41): the lands whose lord calls helpers are ridden
+with two more turn lengths, 240 and 450, and every clause is held on each ride. Reason: the case falls on one
+tick, so one ride is a weak witness; three rides are still cheap (the file ran in 18 seconds).
+The head: agent/lords-told-cut 63ffe24e94389e9f747280e1e2ae4ef009e0ae30, one commit over his sha.
+MEASURED on it: the file 6 of 6; tests/sim/boss/lords 103 files, 102 passed, 1 skipped, 1581 passed,
+19 skipped, 0 failed; tsc clean outside tests/world/effects. NOT RUN: whole list, build, the file on main.
+Mailed to the lead and to the enemies' builder at 8:27 PM MT.
