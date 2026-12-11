@@ -4,6 +4,24 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O2857: THE CHAIN OF SNAG THE CHAIN IS LISTED (my own pick of row, rule 24 (6); the effects' painter's ask of 5:22 PM MT; written Dec 10, 2026, 5:47 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over ccd498f8fc12124424edb8d2220d8dd20a4f56b0. Main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged (sc186).
+RED 39c63a8eca3dc561b71725030f89698791006330. CURE a0c6957d7e469df1e1ab0177b5b02ecaa59dc97c.
+
+- THE PLAN: game-plan/boss-cards/LA8-dawnreach-terrace.md l.112 (the chain, "a thin dark line from his hand to the censer"), l.113 (a snag clears the haul).
+- THE ASK (the effects' painter, 5:22 PM MT): kind burst, look `keg_chain`, x, y the censer's ground point, x2, y2 his ground point, nothing else read. His painter, STATED by his mail of 5:41 PM MT: ba4ee1a9c3d8256e5ef368c6e10111e238940f84 on agent/world-effects-looks, src/world/effects/haulchain.ts. Not under this line.
+- THE CURE: src/scenes/level/kegs.ts l.134 KEG_CHAIN; l.189 and l.237 KegRoll.hauled; l.100 THE CHAIN. src/scenes/level/model.ts l.3340 haulChains, called at l.4184. One item under the haul's hazard's number; x, y by the same sum as the censer's own item.
+- PICK 1: listed while the haul's own hazard stands, told and live, and from nothing else. Reason: the scene reads no tick of the bowl's burst; the haul's tell begins there (l.112). To undo: another reading in haulChains.
+- PICK 2: x2, y2 is the place of the body the hazard names (Hazard.ownerId), shown between two ticks as his own item is; where it names nobody or he is gone, the lane's end toward him. Reason: the chain is in his hand (l.112). To undo: the lane's end always.
+- PICK 3: the order is right over the kegs' shadows: over every mark's fill, under the weapons' ground shapes, the loose things, every body and the censer. Reason: the painter's words "on the ground under the bodies and over the lane's mark". To undo: move the one call at model.ts l.4184.
+- PICK 4: only where a painter of the look answers; no stand-in of the scene's own (sc, Dec 8, 5:37 AM). To undo: none wanted.
+- MEASURED: tests/scenes/level/haul-chain.test.ts RED 6 of 6 fail, CURE 6 of 6. tests/scenes/level and tests/world/effects/kegs.test.ts: 277 files, 1631 passed, 3 skipped. `npx tsc --noEmit -p .` 0 on RED and on CURE.
+- NOT RUN: the whole test list, the build, any ride, any still (a narrowed seat; no painter of the look stands under this line, so there is nothing to see yet).
+- MANIFEST: src/data/MANIFEST.json not moved. STORED RIDES: none moved, none stored. PICTURES: none moved here: haulChains returns at once where no painter of `keg_chain` answers (the test's sixth clause measures that).
+- LIMIT, STATED: the chain is seen in the game only when the painter's ba4ee1a9 and the haul's lane of Land 8's builder (his f6ac300d) both stand on main with this.
+- WHAT A PLAYER SEES, once those land: from the moment the haul is told, a thin dark chain on the ground from the censer at the lane's far end to the Smoke-Chain Bearer; as the censer is hauled back the chain shortens with it; it is gone when the haul ends or the knight snags it.
+
 ## R2: THE THREE LAYERS OF THE LIGHT AND ITS FOUR VIEWS (the lead's sc187 of 4:40 PM MT; written Dec 10, 2026, 5:27 PM MT)
 
 Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 441f48b3e2f3b8e083d4553e0d7ba33eb843a42a (main reads caf5e0f39584da7758476ae93e2bed3e05424660; not merged under, the lead's sc186).
