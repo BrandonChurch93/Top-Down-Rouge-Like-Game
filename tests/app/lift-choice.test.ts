@@ -5,6 +5,7 @@
 // of the lift; nothing for a lift with no press, for another hand, or after a clearing. That the page keeps a
 // press only on a hand that takes one, and chooses at the lift, needs the page: tests/app/hand-finger-check.mjs
 // with --choose=key and --choose=pad. No number of the game, no word of it.
+import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { LiftChoice } from '../../src/app/lift-choice';
 

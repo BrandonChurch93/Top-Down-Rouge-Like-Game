@@ -32,6 +32,15 @@ export interface LayoutElement {
    */
   light?: number;
   bleed?: boolean;
+  /**
+   * On a plain box whose fill is one radial gradient: an oval about a point inside which nothing of that fill
+   * is drawn. Six lengths in the element's own units, the point from the box's corner: [x, y, the radii across
+   * and down of the oval inside which the fill is not drawn, the radii across and down of the oval at and past
+   * which it is whole]; between the two it comes in evenly along each line from the point. No file carries it:
+   * the app writes it under the FALLEN prompt, where the dim behind the panel is held off the rider (row O2728,
+   * src/ui/revive-patch.ts; game-plan/SCREENS-run.md l.1129). Absent, the fill is drawn whole.
+   */
+  hold?: number[];
   /** A box that shows only what lies inside it: "y" a list that scrolls down, true both ways. */
   clip?: boolean | string;
   /**
@@ -48,6 +57,14 @@ export interface LayoutElement {
    * `scroll_x`: the same sideways (no bar is drawn sideways"), in the layout's units.
    */
   content_w?: number;
+  /**
+   * Where the RECORD's list stood when the file was composed, in the layout's units: `scroll` up and down,
+   * `scroll_x` sideways (research/round7/compose/SCHEMA.md l.154 to l.156). The composer reads neither: the
+   * page's list stands where the page's place says (ComposeOptions.scroll), at rest at a screen's beginning, so a
+   * thing a file drew by them (the thumb of the pan bar) is laid again from its track's start (row O1566).
+   */
+  scroll?: number;
+  scroll_x?: number;
   pin?: string;
   opacity?: number;
   text_key?: string;
