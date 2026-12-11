@@ -1,5 +1,78 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 4:09 AM MT (clock read 4:08:44). en54, third writing: THE JOIN'S REDS READ TO THEIR CAUSE; SEVEN MARKS OF MY SIXTH-ROUND CURES TURNED ON THE JOIN (R47, R53)
+
+THE HEAD GROWS BY TWO over 7f8cff43 (the section below tells rows 1 to 6):
+ 7. THE TURN OF SEVEN MARKS, three test files, no src: tests/sim/integration/shield-shove-ride.test.ts (the
+    mark of O2718 on each of its four rides, one place), tests/sim/integration/freeze-hold-ride.test.ts (three
+    places: (a) `separate`, (b) the strike of a card, the body of an event `holdGap`; the lead's ct65, ct69),
+    tests/tools/skips.list.ts (their four rows out, a TAKEN OUT line). WHY MINE: the cures are in my
+    sixth-round head b00cf515 (capOf's own count for the Shield Shove; separate, holdStrikes, holdGap); the
+    marks live on the contract builder's line, which b00cf515 never held; this head is the first that holds
+    both, and "the join never holds a mark beside its cure" (R53), "the owner of the cure takes mark and row
+    out" (R47); his own head comment says the word `fails` goes "in the head that carries it". NOT EMPTY
+    PASSES, read from the run's own print on 7f8cff43: the Freeze's stage laid 76 Freezes on 2,436 soft
+    bodies; at a laying 30 pairs stood closer than the separation keeps them, 85 bodies of an event stood in
+    no part of a card and 47 bodies stood in a strike with a live hazard; a regular or an elite moved 0, a
+    body of an event moved 0; hits of a strike that stood 0. No expect of his is moved; the titles say CURED.
+    PICK of mine (no plan line; R47 names no head for a cure that was handed before its mark was joined): the
+    turn rides this head and not b00cf515, which stands as handed. To undo: revert the one commit.
+    NOTE: the contract builder turned (b) on a side head of his own over the rider and field builder's
+    O2842 (agent/contract-freeze-b-turn e0bbae41); here (b) is turned by the same edit of the same line.
+ 8. this record's third writing.
+
+THE MEASURE ON 7f8cff43, ALONE, nothing beside it (2:32:06 to 4:00:17 AM MT, one foreground command, no other
+call of mine while it ran): plan 0; tsc 0; skips PASS; own tests at 0.75 (2:32:21 to 2:52:11): 300 files, 2
+failed; 6,918 passed, 2 failed, 1 expected fail, 1 skipped, 1 todo; fuse-ride at 0.75: 79 of 79; own tests at
+1.00 (2:53:57 to 3:13:23): 300 files, 1 failed; 6,916 passed, 1 failed, 1 expected fail, 2 skipped, 1 todo;
+fuse-ride at 1.00: 79 of 79; build 0; tests/sim/integration (3:15:26 to 3:59:59): 127 files, 9 failed; 2,015
+passed, 38 failed, 1 expected fail, 37 skipped, 4 todo; tests/sim/contract: 131 files, 1 failed; 948 passed,
+1 failed. The own reds are the two known ones of the stale stored rides, word for word as in the section
+below. The measure of the handed sha (this head, two over 7f8cff43) stands in the hand-in mail.
+
+THE JOIN'S 38 REDS ON 7f8cff43, EACH READ TO ITS CAUSE (rule iv). None is of the Sapper's cure.
+ - ram-ride 13 (all four rides: the tell's lane, the strike's front, the hits; and "the four rides together").
+   CAUSE, READ in the test (l.209, `laneOf`): it reads what hurts of a lane as a capsule (`s.kind ===
+   'capsule'`, else a spine of null and a radius of NaN), and on b00cf515 a lane hurts by its card's
+   rectangle, corner to corner (O778, 4a108afd, a ruled mover of the sixth round; the stand-in capsule is
+   gone). The file was written on main (e20c6c5e) and was not in my list of 13, which was of b00cf515 alone.
+   The contract builder's to turn: read the box. NOT a fault of the Ram: tests/sim/enemies holds the box.
+ - shield-shove-ride 4 and freeze-hold-ride 3: marks beside their cures. TURNED, row 7 above.
+ - freeze-hold-ride 1, "the rides are whole": "a Freeze laid by the Phial: expected 0 to be greater than 0".
+   A ride's luck: on this head the four seeded rides meet no Phial. The contract builder's (a count printed,
+   or the stage's own laying counted).
+ - push-table-ride 1 (the fighter, seed 20261203): "the step 11742, body 839, regular Brigand Crossbowman, in
+   none: a push of 0.7 L on a free line; the body moved 0 L along it". CAUSE, MEASURED by a scratch probe on
+   this head (the same ride behind a watch at enemies.move; not committed): the body stands ON the edge of a
+   round prop (solidGap exactly 0) and the push goes into it (its end lies 0.216 L inside the prop); the
+   contract's firstHit says null there ("at the mercy of the rounding", solids.ts) and the test calls the
+   line free; my clip gives the push nothing (src/sim/enemies/clip.ts, `endsIn`, 075d93d9, in b00cf515:
+   "pushed into it, it takes nothing"; held by tests/sim/enemies/clip-touch.test.ts). Without it the body
+   would be carried 0.7 L into the prop. NOT a fault of the game; the clause's "free line" needs the end of
+   the push outside every solid as well. The contract builder's to turn.
+ - keg-ride 1 (the stage, LA1.7): "the step 12780: 7 props stood before the touch and 6 after". CAUSE, READ
+   not probed (STATED): the watch counts the props before and after the whole of field.collect, and collect
+   itself breaks a prop the knight's body touches (src/sim/field/index.ts l.974 to l.983, breakProp); on
+   this head's ride he took a Keg and touched a breakable on one step. No hit of the Keg and nothing of the
+   enemies takes a prop. The contract builder's clause (as his own of the day before, the pickups by name).
+ - bulwark-block-ride 9 and tests/sim/contract/revision1 1: "red by design of this branch" in his own
+   journal (work/INTEGRATION.md, row O2720): the cure is the rider's builder's and is not under his head.
+ - stub-beside-real 2: the doors `rot` (weapons) and `committed` (boss) are named by the test and held by
+   heads that are not under this join. Not mine.
+ - run-clear 3 (seed 20261237 ends by a death) and stored-rides 1: the lead's, as the contract builder
+   wrote (ct95; the stored rides are made anew once at the laying together). The riders' builder's rb21
+   (2:35 AM MT) MEASURED that b00cf515 alone turns the gatherer's three seeds from a Clear to a death and
+   calls the seat narrow (3 of 60 seeds clear); which line of mine does it is NOT TRACED.
+
+THE THROWN-AWAY MEASURE OF 1:15 AM, its likely cause (STATED, not proven): the tool that runs my commands
+stops what a finished command left running in the background; the stage was a child of a call that had
+returned. Since then a measure runs in the foreground of one call and nothing else is called beside it.
+
+TAKEN NEXT, by the contract builder's mail of 2:34 AM MT (not begun): two faults of src/sim/enemies/crow.ts,
+`think`, against the contract's E15 (`since` is the first tick of a state and `until` the tick it ends): the
+tell writes `until` as the band's live tick while the strike begins at the launch, and the recovery is given
+no `until`. His marks are in tests/sim/integration/crow-sweep-ride.test.ts (O3046, O3047) on his line.
+
 ## Dec 11, 2026, 12:53 AM MT (clock read 12:52:29). en54: THE SIEGE SAPPER'S TWO FAULTS CURED, A THIRD FOUND ON THE SAME CLAUSES AND CURED
 
 Branch agent/enemies-sapper, cut from my sixth-round head b00cf515 (agent/enemies-boxes, which stands unmoved).
