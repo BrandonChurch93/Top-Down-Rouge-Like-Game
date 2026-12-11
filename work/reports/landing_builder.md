@@ -381,3 +381,10 @@ These notes stand on the line agent/landing-builder, not in the trial.
 - Bringers: 09d37fd7 (four hand files, element-line-rules; bodies builder's cut MEASURED); c51d4a59 (prompt-over-dialog; my cut); 8d5ac29f kit (menu-pictures-fill; pipeline builder's cut MEASURED; kit asked by the lead kt62); ba0d2ca0 boss + a2ab10df lords (chevron files; pin by the boss builder to come); sliver-ride = stored kind (scene builder's read).
 - Open: huntsman-snap l.422, keg-ride l.542 (green through point 16 by my k4), elite-cards (3). Six seats ride points 16, 21, 23, 31, 47, 52 of the cut's chain (/tmp/lb/E/chainT65.txt).
 - Mails lb-110, lb-110b, lb-111.
+
+## 9:36 to 9:45 PM MT, Dec 10, 2026 (round E, the cures gathered)
+- MEASURED: findings on 268c0c8a ended 9:40 PM: 73 passed, 1 skipped, 1 red of 75 (1,110 tests passed, 1 failed). The red: tests/scenes/level/sliver-ride.test.ts, now l.74 (expected 0 to be greater than 0), l.67 passes with the riders' replays anew. Named to the scene builder, the riders builder and the lead (lb-115).
+- STATED by the seats, on c2196f60 (the lords' cure): the four parts of 86 of the 373 related files: no red of the cure; reds of the stored kind alone (sliver-ride, small-bar-ride l.208, land1-rides-painted l.68, land1-late-rides-painted l.61). MEASURED on my seat: my 29 and block-shadow exit 0 on c2196f60.
+- The lead's lb122, lb123: lords' cure laid for the fifth; keg pin in; ruled A: the app builder's f762e659 (1 over aab567c1, 3 files).
+- MEASURED: dry head with 15 cure heads 82a27c9bf61b195c8541768756e095b4bdfadf82, tree 3316d8020b141398bca5a1a31b18a6ea4f039a32, pushed to trial/t65-cures 9:42 PM. The list of f762e659: 657 test files (516 to six seats in parts of 86, 141 naming the three folders on my seat).
+- Waits on: the core math builder's huntsman-snap pin, the kit builder's tests commit for resume-card-land-bound l.146, the scene builder on sliver-ride.
