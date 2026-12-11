@@ -14,6 +14,7 @@ import { NEUTRAL_CLASS, has as hasField, num } from '../../../src/sim/enemies/re
 import { RULES, anyRuleEnds } from '../../../src/sim/enemies/rules';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
+import { pairAtItsStart } from './pair-start';
 
 const SHARED = 'Triple Briar Lunge, Alpha Dire Wolf';
 const HOOK = 'Hook, Swarmer';
@@ -88,7 +89,9 @@ const put = (bed: Bed, land: string, name: string, form: EnemyForm, dx: number):
 /** A body of the module's own cards where its first card's "When" holds. */
 const own = (bed: Bed, name: string, form: EnemyForm): Enemy => {
   const card = bodyDef(bed.data, bodyId(bed.data, 'LA1', name), form).cards[0]!;
-  return put(bed, 'LA1', name, form, (card.minL + card.rangeL) / 2);
+  const e = put(bed, 'LA1', name, form, (card.minL + card.rangeL) / 2);
+  // A pair is set where its card lets the second cut follow, in its first tell (./pair-start.ts).
+  return card.pair ? pairAtItsStart(bed, e) : e;
 };
 const mid = (h: string): number => (num(h, 'rangeFrom_L') + num(h, 'range_L')) / 2;
 /** A Charger in its card's band, held where it stands (a root is a slow of nought) until its tell begins. */
