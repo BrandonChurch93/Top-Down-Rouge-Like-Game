@@ -195,6 +195,19 @@
 // "solids.length === 0 || !(len > 0)" with "&&" (with no solid nothing is met and the length is given back
 // whole; a length of nought times any share is nought); and the box round a sector, "cx * ux + cy * uy >=
 // within" with ">" (an axis that lies on the sector's own edge adds the edge's end, which is there already).
+// A TWENTY-EIGHTH SWEEP (seed 28, Dec 11, 2026: forty changes; seven stood) is held from "the twenty-eighth
+// sweep" down, four of its seven: the edge of the Judicator's axis ("off <= n('axis_L')" with "<"); a hold
+// that begins on the tick a mark would go live ("h.phase === 'live' && tick < h.liveAt" with "!=="); a slow
+// patch that is over, under the cap of the Wolf's snag ("|| h.phase === 'spent'" with "&&"); and what is
+// another damage shape to a ring of the Mire Grasp ("h.phase !== 'spent' && h.effect === undefined" with
+// "||"): a patch that slows, or a mark that is over, is none. The other half of the cap's change, a slow patch
+// that lies and is no enemy's, is not held: nothing of the game lays one, and the plan has no word of it. A
+// fifth is held where the window's cases are (./cards-window.test.ts, "A PART THAT ONLY TOUCHES"): a part of
+// the HUD whose edge lies on the paint's side hides nothing ("b.x1 + paint > p.x" with ">="). Two change
+// nothing, STATED by reading and by a probe that is no test: the groups that are forgotten, "|| bag.later.some("
+// with "&&" (no mark left in the bag bears a landed group's key, `tend` ends each just above, and no card
+// leaves a mark waiting once it is over, held at "the twenty-fourth sweep"); and the rally's refresh,
+// "bag.refreshAt < 0" with "<=" (it is -1, or a tick plus a refresh above nought: never nought).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -3375,5 +3388,167 @@ describe('the twenty-seventh sweep: the way a rush asks of its host (src/sim/ene
       }
     }
     expect(asked).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-eighth sweep: the edge of the Judicator\'s axis (ENEMIES-elites.md l.507, the March\'s "When": the rider in range and within the axis\'s width of one of the four cardinal axes from his boots)', () => {
+  it('a rider the axis\'s own width off the axis is within it and the March begins down that axis; a rider the least step farther off is not, and it does not begin', () => {
+    const heading = 'Cardinal Bastion March, Judicator of the Gate';
+    const n = num(heading);
+    for (const veteran of [false, true]) {
+      for (const past of [false, true]) {
+        const bed = makeEliteBed(eliteOf(heading), false, veteran);
+        const at = bed.cards.findIndex((c) => c.heading === heading);
+        const off = past ? n('axis_L') + n('axis_L') * Number.EPSILON : n('axis_L');
+        bed.rider(bed.e.pos.x + half(n('rangeFrom_L') + n('range_L')), bed.e.pos.y + off);
+        expect(bed.state.rider.pos.y - bed.e.pos.y > n('axis_L'), 'how far off the axis the rider stands').toBe(past);
+        if (!past) expect(bed.state.rider.pos.y - bed.e.pos.y).toBe(n('axis_L'));
+        const bag = bed.bag();
+        bag.cds = bag.cds.map((_, i) => (i === at ? 0 : NEVER));
+        bed.step();
+        const what = `${veteran ? 'veteran' : 'plain'}, ${past ? 'the least step past the width' : 'at the width'}`;
+        expect(bag.card, what).toBe(past ? -1 : at);
+        if (!past) expect([bag.lock!.ux, bag.lock!.uy], `${what}: the March runs down the axis he is near`).toEqual([1, 0]);
+      }
+    }
+  }, LIMIT_MS);
+});
+
+describe('the twenty-eighth sweep: a hold that begins on the tick a mark would go live (ENEMIES-elites.md l.20, "Freeze ... pauses the elite, all its clocks, and its marks in place until thaw while shots already loosed fly on"; play.ts `hold`: "a mark the module\'s pass set live on the very tick the hold began waits as a mark again; it strikes, and sends its strike, at the thaw")', () => {
+  it('every card whose first mark that hurts is no shot: held from the tick that mark would go live, it is a warned mark on every held tick, a tick later each tick, and goes live on the tick the body is let go', () => {
+    let asked = 0;
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const at = start(bed, play.heading);
+        const card = bed.cards[at]!;
+        const what = `${play.heading}${veteran ? ', veteran' : ''}`;
+        // The marks of the card that hurt and go live first, a tick before they do.
+        const due = (): Hazard[] => bed.hazards().filter((h) => h.own['elite'] === true && h.own['harm'] === true && h.phase === 'tell' && h.liveAt === bed.state.clock.tick + 1);
+        const toDue = loopBound(bed, `the first mark of ${play.heading}`);
+        while (due().length === 0 && bed.bag().card === at) {
+          toDue();
+          bed.step();
+        }
+        const marks = due();
+        // A card that lays no mark that hurts (a summon, a rally) has none; a shot loosed on that tick flies on (l.20).
+        if (marks.length === 0 || marks.some((h) => h.own['form'] === 'shot')) continue;
+        const was = bed.state.clock.tick + 1;
+        // Held for the length of the card's own first tell.
+        const held = card.acts[0]!.tell;
+        expect(held, `${what}: the hold has a length`).toBeGreaterThan(0);
+        bed.e.stunUntil = was + held;
+        for (let i = 0; i < held; i++) {
+          bed.step(1, () => {
+            for (const h of marks) expect([h.phase, h.liveAt], `${what}, held tick ${i}: the mark waits as a mark, a tick later`).toEqual(['tell', bed.state.clock.tick + 1]);
+          });
+        }
+        bed.step(1, () => {
+          for (const h of marks) expect([bed.state.clock.tick, h.phase, h.liveAt], `${what}: live on the tick the body is let go`).toEqual([was + held, 'live', was + held]);
+        });
+        asked += 1;
+      }
+    }
+    expect(asked).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-eighth sweep: what counts under a patch\'s cap (ENEMIES-behaviours.md l.539, "Count previews and live snags in `LandRule.BriarSnagsCap`"; play.ts `patchesInPlay`: "The slow patches in play that count under a patch\'s cap, warned or live")', () => {
+  const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+  const n = num(heading);
+  /** The snags the Wolf leaves in one play and the tick the first is laid; `before` runs before the tick `on`. */
+  const snags = (o: { setup?: (bed: EliteBed) => void; on?: number; before?: (bed: EliteBed) => void } = {}): { laid: number; at: number } => {
+    const play = PLAYS.find((p) => p.heading === heading)!;
+    const bed = makeEliteBed(eliteOf(heading));
+    const spot = play.rider(n);
+    bed.rider(spot.x, spot.y);
+    o.setup?.(bed);
+    const at = start(bed, heading);
+    const seen = new Map<number, number>();
+    const turn = loopBound(bed, heading);
+    while (bed.bag().card === at) {
+      turn();
+      if (bed.state.clock.tick + 1 === o.on) o.before?.(bed);
+      bed.step(1, () => {
+        for (const h of bed.hazards()) if (h.own['form'] === 'patch' && !seen.has(h.id)) seen.set(h.id, bed.state.clock.tick);
+      });
+    }
+    return { laid: seen.size, at: Math.min(...seen.values()) };
+  };
+  /** As many slow patches of the enemies as the cap lets at the bed's level, far from the ride, of the land's rule by their lack of a name. */
+  const full = (phase: 'live' | 'spent') => (bed: EliteBed): void => {
+    const patch = cardOf(bed, heading).patch!;
+    const cap = bed.state.meta.level.level >= patch.laterFrom ? patch.capLater : patch.cap;
+    expect(cap, 'the cap lets one at least').toBeGreaterThan(0);
+    for (let i = 0; i < cap; i++) {
+      addHazard(bed.state, {
+        ownerId: NEVER, owner: 'enemies', attack: '', class: 'Graze', phase, shape: { kind: 'circle', x: NEVER, y: NEVER, r: patch.r },
+        liveAt: 0, endAt: NEVER, once: false, raw: 0, effect: 'slow', share: bed.data.number('BriarSpeedShare'), own: {},
+      });
+    }
+  };
+
+  it('the slow patches that lie fill it; as many that are over, still in the list on the tick the snag is tried, take no slot', () => {
+    const open = snags();
+    expect(open.laid, 'in the open the Wolf leaves his one snag').toBe(1);
+    expect(snags({ setup: full('live') }).laid, 'the cap full of patches that lie: no snag').toBe(0);
+    // The control of the tick: the same patches put down live before that very tick leave no slot.
+    expect(snags({ on: open.at, before: full('live') }).laid, 'as many that lie, put down before the tick the snag is tried').toBe(0);
+    expect(snags({ on: open.at, before: full('spent') }).laid, 'as many that are over, still in the list on that tick').toBe(1);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-eighth sweep: what is another damage shape to a ring (ENEMIES-elites.md l.218, "Clamped to valid clear ground ensuring `EscapeGap` sideways (2.1 L to another damage shape, 1.63 L to a solid)"; play.ts `clamped`: "no other damage shape comes within the width between two damage shapes of the rim\'s point on that side")', () => {
+  const heading = 'Mire Grasp, Coven Mire-Witch';
+  const n = num(heading);
+  type Field = { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+
+  it('a solid on one side and, a hair inside the width from the other rim, a mark that hurts: the second ring is moved back; a patch that slows and hurts nothing there, or a mark that is over, moves none', () => {
+    const probe = makeEliteBed(eliteOf(heading));
+    const toDamage = probe.data.number('EscapeGap');
+    const r = n('reach_L');
+    const rider: Vec = { x: half(n('rangeFrom_L') + n('range_L')), y: 0 };
+    /** How far ahead of the rider, headed down the ground's x, each ring of one try of the card lies. */
+    const rings = (side: number, setup: (bed: EliteBed) => void): number[] => {
+      const bed = makeEliteBed(eliteOf(heading));
+      const field = bed.ctx.modules.field as Field;
+      const was = field.freePlace;
+      // A solid beside the second ring's own place on one side: the gap asked there is not free; a ring's own ground (a thing of no size) is.
+      const taken = (p: Vec, size: number): boolean => size !== 0 && (p.y - rider.y) * side > 0 && Math.abs(p.x - rider.x - n('ahead2_L')) < half(n('ahead_L'));
+      field.freePlace = (_s, _c, p, size) => (taken(p, size) ? { x: p.x + size + size + r, y: p.y + size + size + r } : p);
+      try {
+        bed.rider(rider.x, rider.y);
+        bed.state.rider.vel = { x: 0, y: 0 };
+        bed.state.rider.dir = { x: 1, y: 0 };
+        setup(bed);
+        start(bed, heading);
+        return bed.hazards().filter((h) => h.own['form'] === 'disk').map((h) => {
+          if (h.shape.kind !== 'circle') throw new Error('a ring of the Grasp is a circle');
+          return h.shape.x - rider.x;
+        });
+      } finally {
+        if (was) field.freePlace = was;
+        else delete field.freePlace;
+      }
+    };
+    // Inside the width by the root of the machine's own epsilon: clear of a sum's last bit, and no length of the game.
+    const far = r + toDamage - Math.sqrt(Number.EPSILON);
+    /** A thing of another body, a point's width, a hair inside the width from the second ring's rim on one side. */
+    const thing = (side: number, what: 'hurts' | 'over' | 'slows') => (bed: EliteBed): void => {
+      const shape = { kind: 'circle' as const, x: rider.x + n('ahead2_L'), y: rider.y + side * far, r: 0 };
+      if (what === 'slows') addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Graze', phase: 'live', shape, liveAt: 0, endAt: NEVER, once: false, raw: 0, effect: 'slow', share: bed.data.number('BriarSpeedShare'), own: {} });
+      else addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Hit', phase: what === 'over' ? 'spent' : 'live', shape, liveAt: 0, endAt: NEVER, once: true, own: {} });
+    };
+    for (const side of [1, -1]) {
+      const [d1, d2] = rings(side, thing(-side, 'hurts')) as [number, number];
+      expect(d1, `a solid on side ${side}, a mark that hurts near the other rim: the first ring`).toBeCloseTo(n('ahead_L'), NEAR);
+      expect(d2, `a solid on side ${side}, a mark that hurts near the other rim: the second ring is moved back`).toBeLessThan(n('ahead2_L'));
+      expect(rings(side, thing(-side, 'slows'))[1]!, `a solid on side ${side}, a patch that slows near the other rim`).toBeCloseTo(n('ahead2_L'), NEAR);
+      expect(rings(side, thing(-side, 'over'))[1]!, `a solid on side ${side}, a mark that is over near the other rim`).toBeCloseTo(n('ahead2_L'), NEAR);
+    }
   }, LIMIT_MS);
 });

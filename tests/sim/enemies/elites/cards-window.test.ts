@@ -22,7 +22,7 @@
 // tick at that start, moved with him (cameraOf). No figure of a view is typed: the window's sides, its top
 // strip and the HUD's parts are reckoned from the zoom the bed's view stands at (show).
 import { describe, expect, it } from 'vitest';
-import { buildData, fieldZoomChoices, fieldZoomStart, firstRideStart, makeFixture, wholeOf, ZOOM_NONE } from '../../../../src/sim/contract/index';
+import { buildData, fieldZoomChoices, fieldZoomStart, firstRideStart, hudOverGround, makeFixture, wholeOf, ZOOM_NONE } from '../../../../src/sim/contract/index';
 import type { Hazard, HazardShape, HudRect, State } from '../../../../src/sim/contract/index';
 import { attackCardLaysMark, settingNumber } from '../../../../src/data/index';
 import { eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
@@ -356,6 +356,79 @@ describe('a card of a named elite begins only with its whole painted shape in th
   }, LIMIT_MS);
 
   for (const p of BOUND) describe(`${p.heading}, ${viewName(p.zoom)}`, () => windowCases(p));
+});
+
+// A PART THAT ONLY TOUCHES (a sweep of small changes over the hand, seed 28, Dec 11, 2026: "b.x1 + paint > p.x"
+// with ">=" was caught by no case; the cases above lay a part a hair over the paint or a hair clear of it).
+// The hand's PICK, ../../../../src/sim/enemies/elites/play.ts `inFull`: "(l.37 gives "obscured" no measure,
+// and the parts are rectangles): the box round the painted shape against each rectangle, a box that only
+// touches one being clear". The touch is made to the last bit, so the window is laid by sums the float keeps
+// whole: its middle ON the line the part's edge is to lie on and its half width the part's own distance from
+// the window's left side, so that the window's left side is the line less that distance and the part's edge
+// that side plus the same distance again. The line is read off a shape whose box the hand and this file reckon
+// by one and the same sum (a circle, a ring, a capsule: `boxOf` above, the hand's `boxRound`); a card told
+// with a shape of another kind is left to the cases above, and each view holds one card at the least.
+/** The shape of the contract is one whose box is a sum of its own fields alone. */
+const plainBox = (shape: HazardShape): boolean => ['circle', 'ring', 'capsule'].includes(wholeOf(shape).kind);
+/** How many widths of the window are tried for a touch the float keeps whole: a count of the test, not of the game. */
+const TOUCH_TRIES = 64;
+/**
+ * The window laid about the paint `paint`, a hair to spare on three sides, with a part of the HUD along its
+ * right side, the window's whole height, whose left edge lies at `to` on the ground. Whether that edge is
+ * there to the last bit, as the hand reads it (the contract's hudOverGround).
+ */
+function touch(state: State, to: number, paint: Box, hair: number): boolean {
+  const v = state.view;
+  const zoom = v.zoom;
+  v.y = half(paint.y0 + paint.y1);
+  v.h = paint.y1 - paint.y0 + hair + hair;
+  v.x = to;
+  for (let i = 1; i <= TOUCH_TRIES; i++) {
+    // The part's place at 1.00x from the window's left side, and that distance on the ground as the hand reckons it.
+    const x = (to - paint.x0 + i * hair) / zoom;
+    const far = x * zoom;
+    v.w = far + far;
+    v.base = { w: v.w / zoom, h: v.h / zoom, hudTop: 0, hudOver: [{ part: 'weapons', x, y: 0, w: v.w / zoom - x, h: v.h / zoom }] };
+    if (hudOverGround(state)[0]!.x === to) return true;
+  }
+  return false;
+}
+
+describe('a part of the HUD whose edge only touches the paint of a shape hides nothing of it (the hand\'s PICK, play.ts `inFull`: "a box that only touches one being clear"; ENEMIES-behaviours.md l.37)', () => {
+  it.each(VIEWS)('at a view of %s, a part along the window\'s right side whose left edge lies ON the right side of the paint: the card begins; the float\'s least step over the paint, it does not', (zoom) => {
+    let made = 0;
+    for (const p of boundAt(zoom)) {
+      const first = set(p);
+      expect(begins(first, p.heading), `${p.heading} begins in the open`).toBe(true);
+      const told = first.asked.find((a) => a.how === 'place' && a.body === first.e.id)!.laid.map((l) => l.shape);
+      if (!told.every(plainBox)) continue;
+      const paint = round(told.map((shape) => grown(boxOf(shape), PAINT)));
+      // The line: the right side of the paint that lies farthest that way; and the float next below it.
+      const on = paint.x1;
+      const over = on - Math.abs(on) * half(Number.EPSILON);
+      expect(over, p.heading).toBeLessThan(on);
+      const beds = [set(p), set(p)] as const;
+      const hair = beds[0].e.radius;
+      // A touch the float does not keep whole at this card's ground is no touch: the card is left out.
+      if (!touch(beds[0].state, on, paint, hair) || !touch(beds[1].state, over, paint, hair)) continue;
+      made += 1;
+      for (const bed of beds) {
+        const part = hudOverGround(bed.state)[0]!;
+        // The window holds the whole paint, and the part lies level with all of it.
+        expect(bed.state.view.x - half(bed.state.view.w), p.heading).toBeLessThan(paint.x0);
+        expect(part.x + part.w, p.heading).toBeGreaterThan(on);
+        expect(part.y, p.heading).toBeLessThan(paint.y0);
+        expect(part.y + part.h, p.heading).toBeGreaterThan(paint.y1);
+      }
+      expect(hudOverGround(beds[0].state)[0]!.x, `${p.heading}: the part's edge is on the paint's side`).toBe(on);
+      expect(begins(beds[0], p.heading), `${p.heading}: a part that only touches the paint hides none of it`).toBe(true);
+      expect(hudOverGround(beds[1].state)[0]!.x, `${p.heading}: the part's edge is the least step over the paint`).toBe(over);
+      expect(begins(beds[1], p.heading), `${p.heading}: the least step over the paint, the card does not begin`).toBe(false);
+      expect(hurts(beds[1], p.heading), p.heading).toEqual([]);
+      expect(beds[1].held, `${p.heading}: no place of the land's count is taken`).toBe(false);
+    }
+    expect(made, `the cards the touch is made on, ${viewName(zoom)}`).toBeGreaterThan(0);
+  }, LIMIT_MS);
 });
 
 // THE RECTANGLE OF A LANE (O925; BUILD-36, the manager, Dec 3, 2026, 4:54 PM MT: "a lane hurts, is checked for a
