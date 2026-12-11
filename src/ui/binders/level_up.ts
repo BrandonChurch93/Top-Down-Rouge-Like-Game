@@ -926,7 +926,14 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // the second screens helper's src/ui/binders/hand-detail.ts `handPane`, built by the sound's builder on his
   // lend): the pane is bound as a card of the row that wears the pane's own state, with the pane's own air.
   // PICK (the sound builder's P2): the pad is the pane's, not the sample's of `formOf`. To undo: `pad` out.
-  handPane(elements, laid, (pane, c, pad) => bindCard(pane, c, state.meta.level.land, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c)));
+  // A PRESS ON THE WHOLE CHOICE TAKES IT (row O2804; research/round7/compose/look/level_up/RULES.md l.87, "a tap
+  // on the open one takes it"): where the file lays the whole choice as a card is laid (the role of the hand's
+  // cards: the iPad at the largest Text), it is pressed by the id of the row it says again, so the app takes
+  // the press as that row's. A pane of another role (the phones') takes no press and is given no id.
+  handPane(elements, laid, (pane, c, pad) => {
+    bindCard(pane, c, state.meta.level.land, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c));
+    if (pane.role !== undefined && pane.role === cards[0]?.role) pane.control = `card:${laid.indexOf(c)}`;
+  });
   // THE NAMES OF THE HAND STEP DOWN ONE LIST OF SIZES TOGETHER where one is told on more lines than its room
   // holds (row O2754 (d); the second screens helper's src/ui/binders/g2/hand-names.ts; the call lent by the app's builder).
   handNames(elements, file);

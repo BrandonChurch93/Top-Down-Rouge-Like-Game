@@ -20,6 +20,7 @@ import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui
 import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
 import { firstHandLesson, handLessonLaid, handLessonsAfter } from '../ui/binders/first-hand-lesson';
+import { PANE } from '../ui/binders/hand-detail';
 import type { HandLessons } from '../ui/binders/first-hand-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
@@ -2229,7 +2230,13 @@ export function createCore(options: CoreOptions): Core {
    * THE FINGER'S REST ON THE OPEN HAND (`Core.handRest`; kit/addenda/037, rule 4): what the finger landed on
    * and the page steps it has rested since. Null: no finger rests.
    */
-  let resting: { on: { card: number } | { tool: string }; steps: number } | null = null;
+  let resting: { on: { card: number } | { tool: string }; steps: number; read: boolean; bare: boolean } | null = null;
+  /** The rest is whole: a read, and the fact of its sheet where one is laid (not for the whole choice beside the list, `bare`). */
+  function rested(): void {
+    if (resting === null) return;
+    resting.read = true;
+    if (!resting.bare) ui.handDetail = resting.on;
+  }
   /**
    * Whether a finger may rest on the hand for its detail: a hand stands open and takes presses.
    * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, says "wherever a finger rests on a card" and
@@ -2276,7 +2283,7 @@ export function createCore(options: CoreOptions): Core {
     if (resting === null) return;
     if (!open) { resting = null; ui.handDetail = null; return; }
     resting.steps += 1;
-    if (resting.steps >= ticksOf(restData().longPressS)) ui.handDetail = resting.on;
+    if (resting.steps >= ticksOf(restData().longPressS)) rested();
   }
   /**
    * PICK (rule 4 names the card; l.131, rule 5: a tool's "reason on demand", and the planning's point 20,
@@ -2289,7 +2296,12 @@ export function createCore(options: CoreOptions): Core {
     if (!restable(sim === null ? null : sim.state)) return false;
     const on = handOn(control);
     if (on === null) return false;
-    resting = { on, steps: 0 };
+    // THE WHOLE CHOICE BESIDE THE LIST (rows O2768 and O2804; src/ui/binders/hand-detail.ts `PANE`) is pressed as
+    // the row it says again, so a finger on it is held back as one on a card is: its tap acts at the lift and a
+    // long press chooses nothing. PICK (addendum 037 rule 4 names "the sheet over the card"; the look's RULES.md
+    // l.23 calls this one a pane, and it says the whole card already): no sheet is laid for a rest on it. To
+    // undo: `bare` out, and the sheet is laid over the pane's row.
+    resting = { on, steps: 0, read: false, bare: control.name === PANE };
     return true;
   }
   /**
@@ -2299,12 +2311,12 @@ export function createCore(options: CoreOptions): Core {
    */
   function handRested(seconds: number): void {
     if (resting === null || !restable(sim === null ? null : sim.state)) return;
-    if (seconds >= restData().longPressS) ui.handDetail = resting.on;
+    if (seconds >= restData().longPressS) rested();
   }
   function handLift(seconds?: number): 'tap' | 'read' | 'none' {
     if (resting === null) return 'none';
     if (seconds !== undefined) handRested(seconds);
-    const read = (ui.handDetail ?? null) !== null;
+    const read = resting.read;
     resting = null;
     ui.handDetail = null;
     return read ? 'read' : 'tap';
