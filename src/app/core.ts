@@ -82,7 +82,7 @@ import { doorsEarned } from './earned-doors';
 import type { Stages } from './earned-doors';
 import { CLEAR, settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
-import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
+import { bannerOf, carried, GROUND_OF, laid, NO_GROUND, NOTICE_DEED, SETTINGS_GROUND } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
 import { STATUS_MOMENT } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
@@ -298,6 +298,28 @@ export interface Core {
   shut(control: string): boolean;
   /** How the save stands (its own word; none without a save): what `shut` answers by, so a screen is composed again when it changes. */
   saveStands(): string | null;
+  /**
+   * THE BANNER'S DOOR (the lead's ruling sb34 of Dec 10, 2026, 7:11 PM MT, the fork of fault 2b and the words of
+   * fault 1b on Pause; game-plan/GAME-PLAN-systems.md l.576, l.577; game-plan/LEAD-RULINGS.md l.447, BN; LR365;
+   * LR408 with LR490 (2)): the notice of the save that stands on the screen showing, by the name the Title's and
+   * Main's views carry it with (src/ui/binders/g2/trouble.ts, BANNERS), or null where none stands. Its words and
+   * its offers are the notices' own (src/ui/binders/save_notices.ts, SAYS and OFFERS), and a press on an offer
+   * is `act`'s, by the offer's own id, on every screen this door names a banner on.
+   * IT STANDS on every screen that is no live play: every screen of the menus (Main and what it opens, the
+   * screens behind those, the Settings and what they open, a prompt of theirs), Pause and its prompts ("a paused
+   * ride is no live play"), the Settings opened from Pause, the results and a screen opened over them.
+   * IT DOES NOT STAND over a ride that runs, nor on a choice inside a ride (a level-up hand, the treasure show,
+   * a reveal, the fallen prompt: "moments of the ride"), nor in the death moment; nor without a save or while
+   * the save is kept.
+   * PICKS, each undone in `bannerHere` alone (the ruling names none of these): (a) Controller lost says none,
+   * over whatever it stands: its one press clears the interruption and nothing else (exact rules l.193, I5), so
+   * no offer could be pressed there, and the screen under it says the banner again once it is cleared. (b) The
+   * plate of a land that did not load, the plate of a loop that threw and the wait for a land say none: each
+   * takes its own presses and nothing under it. (c) A moment shown from outside (`fixed`) and a stored ride
+   * played back take no press and say none.
+   * How the banner is laid on a screen is the shell's (src/ui): the core says which, and takes the presses.
+   */
+  banner(): Banner | null;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
   /**
@@ -890,6 +912,58 @@ export function createCore(options: CoreOptions): Core {
   const exportOf = (): string | null => (saves === null ? null : readsOnly() ? saves.temporaryExport() : saves.exportCode());
   /** The banner of the save as it stands now; none while it saves, and none without a save. */
   const troubleNow = (): Banner | undefined => (saves === null ? undefined : bannerOf(saves.status()));
+  /**
+   * THE BANNER THAT STANDS ON THE SCREEN SHOWING (`Core.banner`, where the rule and its picks are written): the
+   * trouble of the save on every screen that is no live play, none elsewhere. Read of what the page stands on,
+   * not of a screen's name: a screen added to the menus carries it with no word here.
+   */
+  function bannerHere(): Banner | undefined {
+    // The plates, the wait for a land, a moment shown from outside: each takes its own presses, or none.
+    if (halted || fixed !== null || landAsked || wanted !== null) return undefined;
+    // A screen of the menus, a screen opened over a paused or an ended ride among them.
+    if (sim === null || aside) return troubleNow();
+    // A stored ride played back takes no press.
+    if (playback) return undefined;
+    const run = sim.state.run;
+    // The results; the death moment before them is the ride's still (src/ui/flow.ts, runScreen: the HUD stands).
+    if (run.end !== null) return (ui.deathMomentLeft ?? 0) > 0 ? undefined : troubleNow();
+    // Controller lost: its one press clears it and nothing else (I5).
+    if (ui.controllerLost) return undefined;
+    // Pause and its prompts ("a paused ride is no live play"; LR365: outside the prompt). Every other moment of
+    // a ride is the ride's: live play, a hand, a chest, a reveal, the fallen prompt.
+    return run.pause !== null ? troubleNow() : undefined;
+  }
+  /**
+   * A PRESS ON AN OFFER OF THE BANNER THAT STANDS HERE, on whatever screen it stands (sb34 (1) to (3)): the
+   * notices' own reducer says what the offer asks (src/ui/binders/save_notices.ts, `press`), and the save is
+   * asked (`offered`). Null for every other control, and where no banner stands: the screen's own way takes it.
+   * Take over pressed on the Pause of a page that reads only asks the save and nothing of the ride: the ride on
+   * hand is left at the next step, for Main, with nothing of it written (`cutOff`; sb34 (2)).
+   * While Save and leave is on its way to the store the Leave screen is frozen and takes no press (l.103, G6):
+   * an offer neither.
+   */
+  function offerPressed(control: string): Taken | null {
+    const banner = bannerHere();
+    if (banner === undefined) return null;
+    const ground = sim !== null && !aside ? NO_GROUND : GROUND_OF[menu.id] ?? (menu.id === SETTINGS ? SETTINGS_GROUND : NO_GROUND);
+    const offer = pressNotice({ trouble: banner, ground }, control);
+    if (offer === null) return null;
+    if (parting !== null) return 'none';
+    return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
+  }
+  /**
+   * THE BANNER AS THE SOUND IS TOLD IT (LEAD-RULINGS.md LR408 with LR490 (2): "a save that fails in live play
+   * gives no cue at that moment; the cue, sound and banner together, is given on the first screen after it
+   * where the banner stands"): the banner of the last screen that carried one, held while the trouble stands
+   * on a screen that carries none (so a ride resumed and paused again under the same trouble is not cued
+   * twice), and none once the save is kept again.
+   */
+  let cued: Banner | null = null;
+  function bannerCued(): Banner | null {
+    if (troubleNow() === undefined) cued = null;
+    else cued = bannerHere() ?? cued;
+    return cued;
+  }
   /** The view of a screen of the road, made of the account, with the banner that stands now on the screens that carry one. */
   function seen(id: string, road: RoadScreen, was: unknown): unknown {
     const view = road.view(account(), was, where(id));
@@ -2094,13 +2168,9 @@ export function createCore(options: CoreOptions): Core {
       const group = SETTINGS_TAB.exec(control)?.[1];
       const moment = group === undefined ? null : settingsMoment(group);
       if (moment !== null) { menu = at(SETTINGS, moment); return 'screen'; }
-      // A banner's offer on the Save group composed for a trouble (Retry save, Export code; Take over) is the
-      // notices' reducer's and is asked of the save, as on the Title and on Main (the lead's row sa62 (b)). Only
-      // an offer of the trouble that stands is answered here: every other control goes on to the refusals below.
+      // A banner's offer (Retry save, Export code; Take over), on the Save group composed for a trouble (the
+      // lead's row sa62 (b)) as on every group, was taken before this (`offerPressed`).
       sync();
-      const banner = aside ? undefined : troubleNow();
-      const offer = banner !== undefined && menu.moment === STATUS_MOMENT[banner] ? pressNotice({ trouble: banner, ground: 'settings' }, control) : null;
-      if (offer !== null) return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
       // A row that opens a screen: Remap keys, Import, Delete, the Credits. Import and Delete take no press over a paused run.
       const opens = SETTINGS_OPENS[control];
       if (opens !== undefined) return (aside || readsOnly()) && NOT_IN_RUN.includes(control) ? 'none' : openTo(opens, undefined, true, undefined);
@@ -2136,10 +2206,7 @@ export function createCore(options: CoreOptions): Core {
     const view = menuView ?? seen(menu.id, road, undefined);
     const step = road.press(view, control, where(menu.id));
     if (step !== null) return take(road, step, view);
-    // A banner's offer is the notices' reducer's (src/ui/binders/save_notices.ts; the view's own answered null).
-    const ground = GROUND_OF[menu.id], trouble = troubleNow();
-    const offer = ground !== undefined && trouble !== undefined ? pressNotice({ trouble, ground }, control) : null;
-    if (offer !== null) return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
+    // A banner's offer was taken before this (`offerPressed`): no view's own reducer takes one.
     return control === BACK ? back() : 'none';
   }
 
@@ -2857,6 +2924,7 @@ export function createCore(options: CoreOptions): Core {
     face(side) { facing = side; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
+    banner: () => bannerHere() ?? null,
     bindings: () => handed(),
     paste(text) {
       if (halted || fixed !== null || landAsked || wanted !== null || sim !== null || menu.id !== CODE_SCREEN) return false;
@@ -2902,7 +2970,8 @@ export function createCore(options: CoreOptions): Core {
       if (playback && sim !== null) return 'none';
       // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
       acting = control;
-      try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; }
+      // An offer of the banner that stands on this screen is the save's, whatever the screen (`offerPressed`).
+      try { return offerPressed(control) ?? (sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along)); } finally { acting = null; }
     },
     setAttached(now) {
       attached = { ...attached, ...now };
@@ -2983,7 +3052,7 @@ export function createCore(options: CoreOptions): Core {
   };
   // A press and a step are told to the sound's map; it reads the screen, the view, the banner and the control's role itself.
   const watch = watchApp(heard, {
-    screen: () => core.screen(), view: () => core.view(), banner: () => troubleNow() ?? null,
+    screen: () => core.screen(), view: () => core.view(), banner: () => bannerCued(),
     role: (on, control) => (options.roleOf !== undefined ? options.roleOf(control) : on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
     // The results of the run that ended, told once a run: the gold its route did not keep, by its line. The things won are not counted here
     // (the results' binder names them from the composed file alone), so none is told: `app.resultsLine won` is not sent yet.

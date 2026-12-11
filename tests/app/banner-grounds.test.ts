@@ -7,6 +7,12 @@
 // five places stand in the kept list tests/tools/skips.list.ts. The fault stands as written under this line; the
 // cure that follows the lead's ruling turns `it.fails` back to `it` and takes the five rows out in the same commit.
 // A test of these that passes is red: that is the sign the cure has come.
+// THE FORK IS RULED (the lead's sb34 of Dec 10, 2026, 7:11 PM MT) AND THE CURE COMES IN TWO HALVES. The core's
+// half (the scaffold builder's, `Core.banner` of src/app/core.ts: which notice stands on the screen showing, and
+// its offers taken on every ground) turned ONE of the five to a plain test and took its row out, by floor reader
+// 6's word of 7:25 PM and 7:45 PM MT: "Retry save does its work from each of them", which asks the press and the
+// store and no word composed. The other four ask the words and the offers composed, which is the shell's half
+// (src/ui, the screens app builder's): they stay `it.fails` with their four rows until it lays the banner.
 //
 // WHAT A PLAYER SEES WHERE THIS FILE FAILS. The storage refuses. On Main the banner says "Progress cannot be
 // saved" with Retry save and Export code. The player opens the Store, the Upgrades, the World map or the
@@ -132,7 +138,7 @@ describe('a page whose storage refuses: the banner stands on every screen that i
       expect(silent.map(({ by, at }) => `${at.core.screen().id} (by ${by})`), `screens with no banner, of ${screens.map(({ at }) => at.core.screen().id).join(', ')}`).toEqual([]);
     }, TEST_MS);
 
-    it.fails(`${window}: Retry save does its work from each of them: once the storage takes writes the store holds what the page held, and the banner goes with no press`, async () => {
+    it(`${window}: Retry save does its work from each of them: once the storage takes writes the store holds what the page held, and the banner goes with no press`, async () => {
       const screens = await opened(window, refuse);
       const failed: string[] = [];
       for (const { by, at } of screens) {
