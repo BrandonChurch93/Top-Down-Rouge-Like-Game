@@ -2,6 +2,463 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 4:46 AM (clock read) MT: A NEW PLAYER'S FIRST PRESS: THE SECOND THE TITLE STANDS UNMOVED IS new AudioContext() AT THE FIRST TAP, THE FIFTH'S AND NOT THE CURE'S (pr80, pr81); PART (2) ON trial/t65b 69dfa397: THE PICTURE-MEMORY CHECK EXIT 0, PASS 137, FAIL 0, THE PLAYED ROWS MET TO THE BYTE
+
+### WHAT CAME (STATED by the seats)
+
+- The lead, pr80, 3:59 AM: my table of 3:56 AM taken whole; screens helper 3 set his own line right (his probe pressed by the tool's door too). RULED: THE BLACK FIELD DOES NOT HOLD THE FIFTH (under a player's press neither main nor the cure shows it; under the tool's door both do, which is the door's own road; the old candidate showed it under the mouse and the cure took that out). One row stays at the keeper for the capture and replay builder (what records a ride through the tool's door must not open on the black pictures). MY THING SEEN BESIDE is taken as a finding: it does not hold the fifth by itself, BUT IT IS A NEW PLAYER'S FIRST PRESS. ASKED: on my two kept pages, by the mouse from the Title, a strip of pictures every tenth of a second from the press to the first ride picture, main beside the cure: what a player sees meanwhile and when, and what the page asks of the network in that wait (files, megabytes). One line to him and the keeper. The landing line goes first.
+- The knight painter, 4:00 AM (high): THE MERGE STANDS, head 5daedf303aaefd62803059c9af8a961870e983c1 (parents 3d66526b and caf5e0f3), pushed and read back by him; df 3,389 -> 3,282 after the fetch (4 s) -> 3,158 after the merge (7 s, no file by hand); packs 580 -> 583, size-pack 12,550,770 -> 12,757,918 KB, prune-packable 0 -> 96, nothing typed; sparse list 459 lines, md5 e1f7d046961a84902fe62bbb16b2476a; 231 MB in all, since 203 of main's new blobs lie outside his sparse list and were not fetched; his tests by name, tsc exit 0, the build exit 0 (156 MB of dist removed after). A RED OF HIS CLONE by his word: `GIT_NO_LAZY_FETCH=1 npm run marks` fails on `git cat-file blob HEAD:assets-src/floor-la1/RECIPE.md` (marks reads from git what a cut checkout leaves out; 203 blobs, 232,173,341 bytes by GitHub's tree). He asked my word for ONE fetch of them by their ids.
+- Floor reader 3, 4:00 AM (low): /home/user/dk on agent/floor_reader_3-o3063-red (trial/t65 48134a75 and one test file of its own), two commits and two pushes; 7,771 MB free; packs 107, prune-packable 24; both settings in place.
+- The effects painter, 4:02 AM (high): 1,808 MB free before the one merge of main ordered of him (666 commits behind, to come when the fifth is on main); .git 10,507 MB, node_modules 287, dist 0; out/work 3,322 MB of closed scratch; he asks leave to remove by hand six folders, 2,016 MB (r192 1,277; r45 146; r45b 43; flashes 140; flashes_phone 133; trail 277), keeping guide, guide-l5, guide-hit and r45c.
+- The landing builder, 4:04 AM (high): the candidate's full sha `69dfa397328b75abedfb112dc3d7dad335e52e2d` (tree d166f0b7373477d2c6aab7021eab47d52fdbdbdc; trial/t65b; 9e461318 and two child commits of his). On it, alone: `node tests/doorways/picture-memory-check.mjs`, no `--write`; answer the sha, the command, the exit code, the seconds, the count of PASS and FAIL lines, the four bounds if printed, the last line, git status after. Mend nothing.
+
+### THE STRIP (MEASURED 4:01 to 4:03 AM, alone; the wide window; a new browser a run; three runs a page)
+
+- The probe: `/tmp/k1-first-press.mjs` (md5 ba5f352cad55ff180f2f188c9e9b7126; WHOLE under this entry), run in dk-ra (then detached at main, its tools) on the two kept pages `/tmp/k1-pages/main-caf5e0f3` and `/tmp/k1-pages/cure-9e461318`, by `/tmp/k1-pages/press.sh` (under this entry); both exit 0, faults of the page 0. The Title stands 2,900 ms after `window.showcase.ready` before the press (opened to ready 1.5 to 1.6 s).
+- WHAT IS SEEN (LOOKED AT: the strip of run 1 of each page and four moments of each at 480 by 270), alike on both: the Title stands whole all the while, its picture and its RIDE; no black window, no other screen. Then the button reads pressed, a thin bar comes under it with the words "Loading the land N%", and the gear at the top right turns to a back arrow. The bar runs to 98 or 99 % and stands still there. Then the ride's first picture, which holds the land (`world().painted` true, step 0).
+- THE MOMENTS, ms after the press, three runs:
+
+  | moment | main caf5e0f3 | the cure's page 9e461318 |
+  |---|---|---|
+  | the mark of the press first drawn (share 0.07) | 466 476 574 | 1,138 1,509 1,629 |
+  | the page's first file asked | 207 245 307 | 910 1,234 1,389 |
+  | the last file of the wait ended | 1,600 1,659 1,618 | 2,400 2,637 2,684 |
+  | the bar at 98 to 99 % (the last picture before the ride) | 1,730 1,794 1,797 | 2,527 2,782 2,842 |
+  | THE FIRST PICTURE OF THE RIDE | 2,827 2,980 3,083 | 3,968 4,234 4,171 |
+  | the one long picture after the press (the Title unmoved) | 339 343 364 | 1,014 1,384 1,514 |
+  | the one long picture before the ride (the bar still) | 1,097 1,186 1,286 | 1,441 1,452 1,329 |
+
+- So the cure's page is longer in two places, both the page's own work between two pictures: after the press before anything moves (about 0.7 to 1.2 s more than main) and before the ride (about 0.15 to 0.35 s more). WHAT that work is: NOT READ.
+- THE NETWORK IN THE WAIT (press to first ride picture; bytes of the files as they lie in the built page), the same in the three runs of a page: main 76 files, 21.93 MB; the cure 75 files, 21.88 MB. Of it: `assets/la1` 11 files (pack.json and ten sheets: la1-0, 1, 2, 5, 6, 17, 18, 20, 23, 28) 17.76 MB (the cure 17.75); `assets/items` 42 files, 2.49 MB; layout scripts 23 files, 1.68 MB (the cure 22, 1.64). On their way at the press: 0. Failed: 0. Asked after the first ride picture: 7 sheets of the land more, 7.15 MB.
+- THE LAND'S 11 FILES ARE ASKED TWICE: once about 3.1 to 2.6 s before the press, at the Title (ended 2.3 to 2.8 s before it), and again in the wait. `tools/browser.mjs` l.88 serves every file with `cache-control: no-store`, so on this seat both askings went to the server; on a host that lets the browser keep them the second asking costs the line nothing. Without them the new files of the wait are 65 or 64 files, about 4.2 MB.
+- BEFORE THE PRESS (from the opening, all ended 0.7 to 1.1 s before it): main 356 files, 61.73 MB; the cure 364 files, 62.59 MB (assets/ui 248 and 255 files, 27.06 and 27.55 MB; the land's 11, 17.76; scripts and other files of assets/ 71 and 72, 10.27 and 10.48; assets/common 20, 6.63 and 6.80). In all a page asked 439 and 446 times, 425 and 432 different files, 73.05 and 73.87 MB of different files. Five of each count are blob addresses of the page's own making, no file.
+- BOUNDS: one seat, software-drawn, three runs a page; the figure of my 3:56 AM mail for the cure (5,171 5,417 5,392 ms by probe 3) read 3,968 to 4,234 ms here, the same seat seven minutes later: the size of the difference moves, its two places do not. Times on a player's line NOT MEASURED: the page is local. Whether the fifth or the cure brings the longer work UNKNOWN (no page of a519630c here). The phones' windows NOT READ.
+- The sheets mailed: `/tmp/k1-press/first-press-strip-main-and-cure.jpg` (a picture a tenth of a second, a row a second, main over the cure) and `/tmp/k1-press/first-press-four-moments.jpg`. None stands in a tree.
+
+- A BOUND FOUND AFTER (4:41 AM, by the profile below): the strip's probe reads and packs every picture the page draws, and that reading itself cost about 1.4 s of the wait on either page. With no picture read the wait is main 1,402 1,381 1,456 ms and the cure's page 2,595 2,754 2,977 ms. What is seen, its order, and the place and size of the difference (1.0 to 1.5 s) stand; the totals of the table above are too long by the probe's own work. Said to the lead and the keeper 4:45 AM.
+
+### WHAT CAME AFTER (STATED by the seats)
+
+- The effects painter, 4:07 AM (low): `git count-objects -v`: count 2,795, in-pack 186,247, packs 266, size-pack 10,411,272 KB, prune-packable 1. The merge's sum, read at GitHub with no fetch: from 57b00891 to caf5e0f3 main moves 972 paths of his checkout (484 added, 475 changed, 13 removed), 811 blobs of 145,261,605 B not in his clone, 122.9 MB more on the tree; 250 to 300 MB in all by his reckoning; 1,794 MB free. 4:11 AM (low): 1,756 MB, not 1,794 (four tree listings of his own, about 40 MB, in /tmp/gs/merge; merge base ed1d71da, 119 ahead, 666 behind; of his 226 paths main moved ONE to a blob not his, ASSETS.md); asks leave to remove the listings.
+- Floor reader 4, 4:08 AM (low): single test files alone since 1:34 AM; one commit made without a checkout (read-tree into a side index, write-tree --missing-ok, commit-tree over main), pushed as agent/floor_reader_4-red-o3067 33902950; HEAD 8ca373a0bd11d78d1f1a6d894cc19198db681b7c detached; 10 sparse lines; packs 377, prune-packable 66; .vitest-cache 484 MB; 1,721 MB free; he removes nothing.
+- The giants painter, 4:08 AM (low): five sets of step pictures dropped 3:39 AM on the lead's gp194 (221 MB; df 1,852 -> 2,071); a new part of 45 MB committed, head da086a3ec00a2be53514adbd141fb0d8da93121a; 1,943 MB free. 4:14 and 4:23 AM: replays of the held ride, set frz 32 MB; 1,909 MB. 4:38 AM: frz34 60 MB written, frz53 not made; a clock slip of his own set right; head 73c19fbae47ff31d8647189ec4228db0ddf0afbc; 1,838 MB free; he stops under 1,600.
+- The knight painter, 4:09 AM (high): THE ONE FETCH DONE on the seven terms: 203 ids, each absent before and held after; df 3,153 -> 2,944 MB (209 MB), 5 s; nothing checked out, sparse md5 e1f7d046961a84902fe62bbb16b2476a; packs 584, size-pack 12,972,942 KB, prune-packable 96, nothing typed; then `GIT_NO_LAZY_FETCH=1 npm run marks` alone, 404 s, EXIT 0, "marks: PASS 1229 pictures read of this tree ... 0 fault"; df 2,941 MB. The red of 3:59 AM was the cut clone's, not main's.
+- Floor reader 10, 4:13 AM (low): after a fetch of agent/screens-t64-slot (3c9f3881), no depth: 13,466 -> 13,374 MB, packs 29 -> 31, prune-packable 5. O3068 on his seat, the mouse, wide, 5 tries a cell: main and the cure 0 of 5 from the Title and the Loadout; the candidate 0 of 5 from the Title, 5 of 5 from the Loadout. 4:40 AM (low): a second fetch of that branch (7993d1bd): packs 33, prune-packable 5, 13,302 MB free.
+- Floor reader 3, 4:16 AM (low): on agent/floor_reader_3-o3065-red (pushed ad6ac993), clean; ONE page ride on the built dist from 4:16 AM for up to 47 minutes; 7,396 MB free.
+- The lead, pr81, 4:17 AM: (i) THE EFFECTS PAINTER'S REMOVALS: YES to both: the six scratch folders on the terms of pr41 (a) (those six alone, by name, no job standing, df before and after to me, r45 and r45b first) and his own listings outside the clone (/tmp/gs/merge, the files ending .z and head-tree.txt, those alone); he says in his line to me that none of the six holds a film or a still owed to the lead that he has not looked at. "Then his one merge of main on your word, as pr38 says." (ii) THE STRIP is taken whole and looked at. RULED: it does not hold the fifth round; it is a row for the app builder (sa87, pm254). Floor reader 10 measured the same wait at 4:13 AM, five tries each by the mouse from the Title: main 2,916 to 3,114 ms, the cure 3,265 to 4,376 ms. "The profile of the built page: YES, wanted, after your part (2) of the landings read, unless the app builder reads the cause first; no slowed-line read for it now." (iii) my low mails read; the knight painter's head is 62b08680 on agent/knight-gallop-arc-2 (54 over main, none behind, MEASURED by him at GitHub).
+- The effects painter, 4:18 AM (high): REMOVED on the lead's yes: free 1,746 -> r45 1,891 -> r45b 1,933 -> r192 3,210 -> flashes 3,350 -> flashes_phone 3,482 -> trail 3,759 -> his listings 3,798 MB; guide, guide-l5, guide-hit and r45c stand; status `?? dist` alone; sparse md5 75e07540b7d58011b1f2d3b6d4b62b0a. His line: no film in the six (no mp4, webm, mov or gif, read before), no still owed to the lead unlooked at. He asks my word for the fetch of main by its full sha and one merge when it is named.
+- The capture and replay builder, 4:22 AM (low): row O3077 is his (the black first pictures by the tool's door); asked three facts of my method (the page and window; what took the pictures; where the table lies).
+
+### PART (2) OF THE LANDING: THE PICTURE-MEMORY CHECK ON trial/t65b (MEASURED, alone, 4:05:26 to 4:38:21 AM)
+
+- dk-ra: `git fetch origin 69dfa397328b75abedfb112dc3d7dad335e52e2d` exit 0, 4.8 s; tree d166f0b7373477d2c6aab7021eab47d52fdbdbdc read; over 9e461318 two commits, moving `pipeline/PICTURE-MEMORY.page.json` and `pipeline/PICTURE-MEMORY.tsv` alone; `git checkout --detach` 8.8 s, status 0 lines; 11,378 MB free after.
+- By `/tmp/k1-t65b/run.sh` (under this entry), one after the other: `node pipeline/data.mjs --check` exit 0, 11.7 s ("--check: src/data/ equals a fresh build, 99 files"; "Dusk Knight data: OK"); `npm run build` exit 0, 63.9 s; `node tests/doorways/picture-memory-check.mjs` (no `--write`) EXIT 0, 1,896.1 s (4:06:43 to 4:38:19 AM).
+- The print: 310 lines on stdout (md5 a31a51e3d7bf226f380707eaee14e814), 0 on stderr: PASS 137, FAIL 0, NEVER MADE 173 (the menus' rows the showing made no picture of: wide 40, ipad 42, phoneUpright 48, phoneSideways 43; counted as if held in the bounds). The last line: `picture-memory: PASS`.
+- THE FOUR BOUNDS as printed (the menus' side under the tripwire of 290 MB): wide 233.4 MB (233,386,476 bytes: 190.6 held at the most, 42.7 of the 40 rows never made); ipad 249.0 MB (248,969,708: 205.8 and 43.2 of 42); phoneUpright 238.5 MB (238,546,792: 193.1 and 45.4 of 48); phoneSideways 221.0 MB (221,027,700: 178.3 and 42.7 of 43).
+- THE LANDING BUILDER'S PLAYED ROWS AGAINST THIS SEAT: "0 apart" 16 times in 12 lines (my mail of 4:38 AM said "16 lines": set right 4:45 AM): the page's own textures in 4 of 4 windows (wide 15,319,080 and 5,763,116 bytes; ipad 24,649,760 and 9,441,324; phoneUpright 14,565,408 and 8,896,556; phoneSideways 23,969,832 and 8,241,196); the heavy ride in 4 of 4 (120,208,968 at pause/pause_build; 127,749,720 at chest/chest_lands; 127,647,320 at pause/pause_build; 126,512,728 at chest/chest_lands); the menus in 4 of 4 (190,647,632; 205,814,992; 193,131,292; 178,293,592; files made 65, 63, 57, 62 as the rows say). The rows written on his seat are met to the byte on a second seat.
+- `git status --short` 0 lines before the check and 0 after; HEAD 69dfa397 still; no file moved. 11,376 MB free after. Mended nothing. BOUNDS: one run, one seat, software-drawn; the print read, the check's code not read tonight.
+
+### THE PROFILE OF THE FIRST PRESS (pr81 (ii); MEASURED 4:40 to 4:44 AM, alone, with the tools of the tree at 69dfa397)
+
+- The probe: `/tmp/k1-press-profile.mjs` (WHOLE under this entry), by `/tmp/k1-pages/profile.sh main-caf5e0f3 cure-9e461318`: the browser's own sampling profiler (CDP `Profiler`, the page's thread, a sample every 250 microseconds) from 300 ms before the press until after the first ride picture; the Title's RIDE by the mouse 2,900 ms after ready; a new browser a run; three runs a page; no picture read. Both exit 0 (34.6 and 35.2 s), faults 0.
+
+  | ms after the press | main caf5e0f3 | the cure's page 9e461318 |
+  |---|---|---|
+  | the mark of the press first drawn | 171 255 217 | 1,341 1,609 1,699 |
+  | the page's first file asked | 128 172 188 | 1,280 1,515 1,607 |
+  | the last picture before the ride | 504 686 622 | 1,698 2,030 2,320 |
+  | THE FIRST PICTURE OF THE RIDE | 1,402 1,381 1,456 | 2,595 2,754 2,977 |
+  | `new AudioContext()`, the thread held | no sample | 1,061 1,267 1,240 (from 60 to 68 ms after the press) |
+  | the sound door's whole tap | none | 1,086 1,326 1,299 |
+  | the ride less the tap | | 1,509 1,428 1,678 |
+  | `texImage2D` before the ride (the land's sheets onto the graphics card) | 363 435 460 | 486 467 347 |
+
+- THE CAUSE (READ in the tree at 69dfa397, whose `src` is the cure's): `src/app/game.ts` l.330 `const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), ... })`; l.1679 (`onKeyDown`) and l.1753 (`onPointerDown`) call `soundDoor.tap()` first; `src/sound/engine.ts` l.143 to 157 `tap()`: "The first tap makes the audio context and its three volumes". The profile's chain on the cure's page: `AudioContext` <- `makeContext` (game-8BKdaIQv.js:15:3968) <- `tap` (14:149691) <- `tap` (14:154457) <- the page's pointer listener.
+- IT IS THE FIFTH'S, NOT THE CURE'S (READ, `git grep` under the no-fetch flag): l.330 stands alike in a519630c, 48134a75 and 9e461318; in main caf5e0f3 `src/app/game.ts` makes no sound door (the engine and `src/app/sound-door.ts` are there). The UNKNOWN of the strip is thereby answered.
+- HOW MUCH IS THIS SEAT (three probes, WHOLE under this entry): (a) `/tmp/k1-audio-alone.mjs`, an empty page of the same browser: in a press 442.2 54.4 54.3 ms; with no press 38.3 42.9 50.9 ms. (b) `/tmp/k1-audio-on-title.mjs` on main's page, the Title standing, no press: the first 676.8 106.8 91.2 ms, a second 600 ms later 1.5 1.2 1.0 ms. (c) `/tmp/k1-audio-in-press.mjs` on main's page, made by a listener of the probe inside the press of RIDE: 785.9 925.5 999.9 ms; main's ride then laid by about 2,296 2,212 2,160 ms (read every 50 ms). So any audio context made inside that press on the loaded page costs 0.8 to 1.3 s here, by the game's code or by mine.
+- BOUNDS: this seat has no sound device (`/dev/snd` absent), 4 cores, software drawing, headless Chromium 159.0.8154.6. On a player's device NOT MEASURED, UNKNOWN. Why the press makes it longer than no press NOT READ. The leaning I gave the lead for the app builder's row (the context made after the pressed picture is drawn, or made asleep earlier and woken in the tap) is NOT MEASURED and his to choose.
+- The prints: `/tmp/k1-prof/main-caf5e0f3.out`, `/tmp/k1-prof/cure-9e461318.out` (mailed), the profiles `/tmp/k1-prof/<page>/run{1,2,3}.cpuprofile`. None stands in a tree.
+
+### FOR THE CAPTURE AND REPLAY BUILDER (4:25 AM, low)
+
+- (1) the page by its plain address (no `?mode=`), moved by its own frames, the window `openedAs('wide')`; (2) the pictures by a callback of the page's own animation frames laid behind the game's, the largest canvas drawn into 480 by 270 and read (no screenshot, no film, no gamePng); 24 of 24 by the door, 6 to 10 black pictures, 724 to 1,948 ms, the first that is not black painted true at step 0; 0 of 12 by the mouse; (3) the table and probe 3 at 49b265206473bd5a6533393f5f067201b771fe02 on agent/packs-t62, the entry of 3:57 AM. His own unit NOT READ by me.
+
+### MAILS OF THIS STRETCH
+
+- 4:00 AM, high, to the knight painter: YES to the one fetch of the 203 blobs by their ids as he wrote the command, on seven terms: (1) the machine quiet; (2) the list counted and each id proven absent under the no-fetch flag first; (3) df before and after, his bound 260 MB, stop under 2,200 MB before; (4) nothing checked out, the sparse list's md5 after; (5) `git count-objects -v` after; (6) then `GIT_NO_LAZY_FETCH=1 npm run marks` alone, no second fetch; (7) one mail with the figures. MY PICK (RULE 24): one fetch by ids in one pack is the same asking git's own lazy fetch makes, without its many small packs; to undo, nothing: the blobs are main's.
+- 4:00 AM, low, to the lead (pr37): the knight painter's merge and its figures, the red of his clone on marks and my yes; floor reader 3's figures.
+- 4:03 AM, high, to the effects painter: the leave is NOT mine to give (pr41 (a) names out/work/dist-review alone; pr51: the stills of mailed reports stay); asked of the lead; nothing removed until his word; his `git count-objects -v` asked, and his sum for the merge.
+- 4:03 AM, high, to the lead: the ruling asked on the six folders, with my pick (yes on the terms of pr41 (a), unless one is a film or still he has yet to look at; r45 and r45b first).
+- 4:06 AM, low, to the landing builder: part (2) begun on 69dfa397. 4:06 AM, high to the lead and low to the keeper: the one line of pr80 with the two sheets.
+- 4:08 AM, low, to the lead: the effects painter's figures beside my ask (after the merge he would stand near 1,500 MB, under the line).
+- 4:12 AM, low, to the lead (pr37): the knight painter's close (marks exit 0, the red his clone's); the effects painter's 40 MB of listings, no leave given by me, my pick yes; floor reader 4 and the giants painter for the ledger. Low to the effects painter (the leave is the lead's; fetch nothing) and to the knight painter (taken whole).
+- 4:21 AM, high, to the effects painter: MY WORD for ONE fetch of main by the full sha the landing builder names and ONE merge, seven terms: (1) every commit pushed and read back first; (2) quiet, no job, no other git; (3) begin only at 2,000 MB free or more; (4) the fetch by the full sha, no depth, the merge once, no file by hand; a conflict left standing and mailed to the lead and the landing builder; (5) df after each, seconds, `git count-objects -v`, the sparse md5, status; (6) a prune-packable count over some hundreds mailed to me and nothing typed; (7) one mail; no whole build or list under 1,600 MB after. Low to the lead: the removal's figures, his line on films and stills, my word given.
+- 4:25 AM, low, to the capture and replay builder: the three facts (above).
+- 4:38 AM, high, to the landing builder and the lead: part (2) answered, the print attached.
+- 4:45 AM, high to the lead, low to the keeper: the profile, the cause, the two slips set right; low to the landing builder: the slip of "16 lines" and the cause for his knowing.
+
+### THE SCRIPT (`/tmp/k1-pages/press.sh`)
+
+```sh
+#!/bin/bash
+# pr80: the first press by the mouse from the Title, main then the cure, three runs each, in series, alone
+cd /home/user/workspace/dk-ra
+for page in main-caf5e0f3 cure-9e461318; do
+  S=$(date +%s.%N); o=/tmp/k1-press/$page
+  node /tmp/k1-first-press.mjs --dist=/tmp/k1-pages/$page --out=$o --runs=3 > $o.out 2> $o.err
+  echo "exit $? $(echo "$(date +%s.%N) - $S" | bc) s" >> $o.out
+done
+echo ALL DONE > /tmp/k1-press/done
+```
+
+### THE PROBE OF THE STRIP, WHOLE (`/tmp/k1-first-press.mjs`, md5 ba5f352cad55ff180f2f188c9e9b7126)
+
+```js
+// K1 probe (the lead's pr80): A NEW PLAYER'S FIRST PRESS. From the Title, RIDE pressed by the MOUSE in a new browser with nothing stored:
+// what stands on the glass every tenth of a second from the press to the first picture of the ride, and what the page asks of the
+// network in that wait.
+// node /tmp/k1-first-press.mjs --dist=<built page> --out=<folder> [--runs=3] [--stand=2900]
+//   (run in a tree for its tools alone: tools/browser.mjs, tests/doorways/*.mjs; the page is the folder named; the wide window)
+// THE PICTURES: a callback of the page's own animation frames, laid behind the game's, copies the game's canvas into 480x270 on
+//   EVERY picture the page draws from 400 ms before the press (probe 3's read), with a JPEG of each. The strip's picture at a tenth
+//   is the last picture drawn at or before it: what stands on the glass then.
+// THE NETWORK: every request of the page from its opening on, with the node clock at its asking and at its end, and the bytes of the
+//   file as it lies in the built page (the page is served from this machine: the times are no line's, the counts and bytes are).
+// --stand: ms the Title stands after window.showcase.ready before the press (2,900 as in probe 3: 2,500 and the 400 of the recording).
+import { mkdirSync, writeFileSync, statSync, existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve, join } from 'node:path';
+const here = (p) => pathToFileURL(resolve(p)).href;
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? `--${k}=${d}`).split('=').slice(1).join('=');
+const DIST = resolve(arg('dist', 'dist')); const RUNS = Number(arg('runs', '3')); const OUT = arg('out', '/tmp/k1-press'); const STAND = Number(arg('stand', '2900'));
+mkdirSync(OUT, { recursive: true });
+const { launch, serveDist } = await import(here('tools/browser.mjs'));
+const { openedAs } = await import(here('tests/doorways/window-opened.mjs'));
+const { standInRoads } = await import(here('tests/doorways/stand-in-roads.mjs'));
+const { liveScreens } = await import(here('tests/doorways/live-screens.mjs'));
+const LIVE = liveScreens();
+const [ON, ID] = standInRoads(LIVE)[0].in.at(-1);
+const site = await serveDist(DIST);
+const wait = (ms) => new Promise((d) => setTimeout(d, ms));
+const MB = (b) => (b / 1e6).toFixed(2);
+console.log(`# page ${DIST}; the Title's ${ID} by the mouse; a new browser a run; the Title stands ${STAND} ms after ready before the press; runs ${RUNS}; tools of ${process.cwd()}`);
+const all = [];
+for (let r = 1; r <= RUNS; r++) {
+  const { browser } = await launch({});
+  const context = await browser.newContext(openedAs('wide').context);
+  const page = await context.newPage();
+  const faults = []; page.on('pageerror', (e) => faults.push(String(e.message)));
+  const net = new Map();
+  const pathOf = (u) => decodeURIComponent(new URL(u).pathname.replace(/^\//, '')) || 'index.html';
+  page.on('request', (q) => { const p = pathOf(q.url()); const f = join(DIST, p); net.set(q, { path: p, asked: Date.now(), ended: null, ok: null, bytes: existsSync(f) ? statSync(f).size : null }); });
+  page.on('requestfinished', (q) => { const n = net.get(q); if (n) { n.ended = Date.now(); n.ok = true; } });
+  page.on('requestfailed', (q) => { const n = net.get(q); if (n) { n.ended = Date.now(); n.ok = false; } });
+  const opened = Date.now();
+  await page.goto(site.url);
+  await page.evaluate(async () => { await window.showcase.ready; });
+  const readyAt = Date.now();
+  await page.evaluate(() => {
+    const K = (window.__k1 = { on: false, frames: [], n: 0 });
+    const small = document.createElement('canvas'); small.width = 480; small.height = 270;
+    const pen = small.getContext('2d', { willReadFrequently: true });
+    const turn = () => {
+      K.n += 1;
+      if (K.on && K.frames.length < 400) {
+        const cv = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0];
+        const g = window.game;
+        pen.clearRect(0, 0, 480, 270);
+        pen.drawImage(cv, 0, 0, 480, 270);
+        const d = pen.getImageData(0, 0, 480, 270).data;
+        let s = 0, f = 0, fc = 0, h = 0;
+        for (let y = 0; y < 270; y++) for (let x = 0; x < 480; x++) { const i = (y * 480 + x) * 4; const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; s += l; h = (h * 31 + d[i] + d[i + 1] * 3 + d[i + 2] * 7) | 0; if (x >= 120 && x < 360 && y >= 81 && y < 202) { f += l; fc += 1; } }
+        let taken = null; try { const t = g.taken?.(); taken = t ? { control: t.control, share: Math.round(t.share * 1000) / 1000, bar: t.bar !== null, pressed: t.pressed } : null; } catch { taken = 'threw'; }
+        let world = null; try { const w = g.world?.(); world = w ? { level: w.level, entering: w.entering, painted: w.painted } : null; } catch { world = 'threw'; }
+        K.frames.push({ n: K.n, t: Math.round(performance.now()), laid: String(g.laid ? g.laid() : `${g.screen().id}/`), steps: g.state()?.clock?.tick ?? null, whole: Math.round((s / 129600) * 10) / 10, field: Math.round((f / fc) * 10) / 10, h, taken, world, jpg: small.toDataURL('image/jpeg', 0.8) });
+      }
+      requestAnimationFrame(turn);
+    };
+    requestAnimationFrame(turn);
+  });
+  await wait(STAND - 400);
+  await page.evaluate(() => { window.__k1.frames = []; window.__k1.on = true; });
+  await wait(400);
+  const p = await page.evaluate(([o, c]) => {
+    const g = window.game; const l = String(g.laid ? g.laid() : `${g.screen().id}/`);
+    if (![o].flat().some((s) => l.startsWith(`${s}/`))) return null;
+    const cv = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0]; const rc = cv.getBoundingClientRect();
+    const k = g.controls().find((b) => b.id === c && b.enabled !== false && !b.unseen);
+    return k ? { x: rc.left + ((k.x + k.width / 2) / cv.width) * rc.width, y: rc.top + ((k.y + k.height / 2) / cv.height) * rc.height, now: Math.round(performance.now()) } : null;
+  }, [ON, ID]);
+  if (p === null) { console.log(`NO BOX of ${ID}`); process.exit(1); }
+  const pressNode = Date.now(); const pressPage = p.now;
+  await page.mouse.click(p.x, p.y);
+  for (let i = 0; i < 300; i++) { const l = await page.evaluate(() => String(window.game.laid())); if (LIVE.some((s) => l.startsWith(`${s}/`))) break; await wait(50); }
+  await wait(1200);
+  const frames = await page.evaluate(() => { window.__k1.on = false; return window.__k1.frames; });
+  const first = frames.findIndex((f) => LIVE.some((s) => f.laid.startsWith(`${s}/`)));
+  const rideMs = first < 0 ? null : frames[first].t - pressPage;
+  const name = `run${r}`;
+  console.log(`== ${name}: opened to ready ${readyAt - opened} ms; ready to the press ${pressNode - readyAt} ms; PRESS TO THE FIRST RIDE PICTURE ${rideMs} ms (field ${frames[first]?.field}, painted ${frames[first]?.world?.painted}); pictures read ${frames.length}; faults of the page ${faults.length}`);
+  // The moments: each picture that differs from the one before it (its look or what is laid), in ms after the press.
+  let before = null; const moments = [];
+  frames.forEach((f, i) => {
+    const key = `${f.h}|${f.laid}`;
+    if (key !== before) { moments.push({ i, ms: f.t - pressPage, laid: f.laid, whole: f.whole, field: f.field, taken: f.taken, world: f.world, steps: f.steps }); }
+    before = key;
+  });
+  for (const m of moments.filter((m) => m.ms <= (rideMs ?? 1e9) + 400)) console.log(`   ${String(m.ms).padStart(6)} ms: picture ${m.i}, laid ${m.laid}, light ${m.whole} (middle ${m.field}), the mark of the press ${m.taken === null ? 'none' : JSON.stringify(m.taken)}, the world ${JSON.stringify(m.world)}, step ${m.steps}`);
+  // The strip: at each tenth of a second from the press, the last picture drawn at or before it.
+  const slots = [];
+  for (let k = 0; rideMs !== null && k * 100 <= rideMs + 300; k++) {
+    let at = -1; frames.forEach((f, i) => { if (f.t - pressPage <= k * 100) at = i; });
+    if (at < 0) at = 0;
+    slots.push({ k, picture: at, drawnAt: frames[at].t - pressPage, laid: frames[at].laid });
+    if (r === 1) writeFileSync(join(OUT, `slot-${String(k).padStart(3, '0')}.jpg`), Buffer.from(frames[at].jpg.split(',')[1], 'base64'));
+  }
+  // The network, by the node clock against the press.
+  const rows = [...net.values()].map((n) => ({ ...n, a: n.asked - pressNode, e: n.ended === null ? null : n.ended - pressNode }));
+  const end = rideMs ?? 0;
+  const sum = (list) => `${list.length} files, ${MB(list.reduce((s, n) => s + (n.bytes ?? 0), 0))} MB${list.some((n) => n.bytes === null) ? ` (${list.filter((n) => n.bytes === null).length} with no file in the page)` : ''}`;
+  const beforePress = rows.filter((n) => n.a < 0 && n.e !== null && n.e < 0);
+  const inFlight = rows.filter((n) => n.a < 0 && (n.e === null || n.e >= 0));
+  const inWait = rows.filter((n) => n.a >= 0 && n.a <= end);
+  const after = rows.filter((n) => n.a > end);
+  const byFolder = (list) => { const m = new Map(); for (const n of list) { const k = n.path.split('/').slice(0, n.path.startsWith('assets/') ? 2 : 1).join('/'); const v = m.get(k) ?? [0, 0]; v[0] += 1; v[1] += n.bytes ?? 0; m.set(k, v); } return [...m].sort((a, b) => b[1][1] - a[1][1]).slice(0, 12).map(([k, [c, b]]) => `${k} ${c} (${MB(b)} MB)`).join(', '); };
+  console.log(`   NETWORK: all ${sum(rows)}; ended before the press ${sum(beforePress)}; ON THEIR WAY AT THE PRESS ${sum(inFlight)}; ASKED IN THE WAIT (press to first ride picture) ${sum(inWait)}; asked after it ${sum(after)}; failed ${rows.filter((n) => n.ok === false).length}`);
+  console.log(`   in the wait, by folder: ${byFolder(inWait) || 'nothing'}`);
+  if (inFlight.length) console.log(`   on their way at the press, by folder: ${byFolder(inFlight)}`);
+  if (inWait.length) console.log(`   in the wait: first asked ${Math.min(...inWait.map((n) => n.a))} ms, last asked ${Math.max(...inWait.map((n) => n.a))} ms, last ended ${Math.max(...inWait.map((n) => n.e ?? -1))} ms after the press`);
+  writeFileSync(join(OUT, `${name}.json`), JSON.stringify({ rideMs, pressPage, moments, slots, net: rows.map(({ path, a, e, ok, bytes }) => ({ path, a, e, ok, bytes })), frames: frames.map(({ jpg, ...f }) => ({ ...f, ms: f.t - pressPage })) }, null, 1) + '\n');
+  all.push({ name, rideMs, inWait: inWait.length, inWaitBytes: inWait.reduce((s, n) => s + (n.bytes ?? 0), 0), inFlight: inFlight.length, inFlightBytes: inFlight.reduce((s, n) => s + (n.bytes ?? 0), 0), before: beforePress.length, beforeBytes: beforePress.reduce((s, n) => s + (n.bytes ?? 0), 0), faults: faults.length });
+  await context.close(); await browser.close();
+}
+writeFileSync(join(OUT, 'rows.json'), JSON.stringify(all, null, 1) + '\n');
+await site.close?.();
+process.exit(0);
+```
+
+### THE SCRIPT OF PART (2) (`/tmp/k1-t65b/run.sh`, md5 a9f564798393b98c665a06c77a4a882d)
+
+```sh
+#!/bin/bash
+# K1: the landing builder's part (2) on trial/t65b 69dfa397328b75abedfb112dc3d7dad335e52e2d: the data's check, the build, the picture-memory check (no --write). One after the other, alone.
+cd /home/user/workspace/dk-ra || exit 9
+t() { date +%s.%N; }
+stamp() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+echo "head $(GIT_NO_LAZY_FETCH=1 git rev-parse HEAD)" > /tmp/k1-t65b/times
+a=$(t); echo "data check begins $(stamp)" >> /tmp/k1-t65b/times; node pipeline/data.mjs --check > /tmp/k1-t65b/data.out 2> /tmp/k1-t65b/data.err; echo "data check exit $? seconds $(echo "$(t) - $a" | bc)" >> /tmp/k1-t65b/times
+a=$(t); echo "build begins $(stamp)" >> /tmp/k1-t65b/times; npm run build > /tmp/k1-t65b/build.out 2> /tmp/k1-t65b/build.err; echo "build exit $? seconds $(echo "$(t) - $a" | bc)" >> /tmp/k1-t65b/times
+GIT_NO_LAZY_FETCH=1 git status --short > /tmp/k1-t65b/status-before.txt
+a=$(t); echo "check begins $(stamp)" >> /tmp/k1-t65b/times; node tests/doorways/picture-memory-check.mjs > /tmp/k1-t65b/check.out 2> /tmp/k1-t65b/check.err; echo "check exit $? seconds $(echo "$(t) - $a" | bc)" >> /tmp/k1-t65b/times
+GIT_NO_LAZY_FETCH=1 git status --short > /tmp/k1-t65b/status-after.txt
+echo "done $(stamp)" >> /tmp/k1-t65b/times
+```
+
+### THE PROBE OF THE PROFILE, WHOLE (`/tmp/k1-press-profile.mjs`, md5 5abab4be09b83fe76e393d5f3763f65c)
+
+```js
+// K1 probe (the lead's pr81 (ii)): WHAT THE PAGE DOES IN A NEW PLAYER'S FIRST PRESS. From the Title, RIDE pressed by the MOUSE in a
+// new browser; the browser's own sampling profiler (CDP Profiler, the page's main thread) runs from before the press to after the
+// first picture of the ride. No picture is read here (the strip's probe did that): a callback of the page's own animation frames
+// notes the clock, what is laid and the press's mark alone, so the probe's own work in the wait is next to nothing.
+// node /tmp/k1-press-profile.mjs --dist=<built page> --out=<folder> [--runs=3] [--stand=2900] [--every=250]
+//   (run in a tree for its tools alone: tools/browser.mjs, tests/doorways/*.mjs; the wide window)
+// THE CLOCKS: the profiler's samples carry the browser's own tick; the page's pictures carry performance.now(). They are laid on
+//   each other by a function of the probe's own name (k1PressMark) that spins 12 ms just before the press: its last sample is the
+//   press on the profiler's clock, and performance.now() read at its end is the press on the page's.
+// WHAT IS COUNTED: each sample is the function on top of the stack at that tick (SELF) and every function under it (WITH ALL IT
+//   CALLS). `(idle)` = the thread waits; `(program)` = the browser's own work outside the page's script (decoding, drawing, layout);
+//   `(garbage collector)` = the script engine's sweeping. A function is named as the built page has it: script, line, column.
+// THE PARTS OF THE WAIT (from the pictures): A = the press to the first picture that shows the press's mark; B = from it to the
+//   last picture before the ride; C = that last picture to the first picture of the ride.
+import { mkdirSync, writeFileSync, statSync, existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve, join } from 'node:path';
+const here = (p) => pathToFileURL(resolve(p)).href;
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? `--${k}=${d}`).split('=').slice(1).join('=');
+const DIST = resolve(arg('dist', 'dist')); const RUNS = Number(arg('runs', '3')); const OUT = arg('out', '/tmp/k1-prof'); const STAND = Number(arg('stand', '2900')); const EVERY = Number(arg('every', '250'));
+mkdirSync(OUT, { recursive: true });
+const { launch, serveDist } = await import(here('tools/browser.mjs'));
+const { openedAs } = await import(here('tests/doorways/window-opened.mjs'));
+const { standInRoads } = await import(here('tests/doorways/stand-in-roads.mjs'));
+const { liveScreens } = await import(here('tests/doorways/live-screens.mjs'));
+const LIVE = liveScreens();
+const [ON, ID] = standInRoads(LIVE)[0].in.at(-1);
+const site = await serveDist(DIST);
+const wait = (ms) => new Promise((d) => setTimeout(d, ms));
+console.log(`# page ${DIST}; the Title's ${ID} by the mouse; a new browser a run; the Title stands ${STAND} ms after ready; a sample every ${EVERY} microseconds; runs ${RUNS}; tools of ${process.cwd()}`);
+for (let r = 1; r <= RUNS; r++) {
+  const { browser } = await launch({});
+  const context = await browser.newContext(openedAs('wide').context);
+  const page = await context.newPage();
+  const faults = []; page.on('pageerror', (e) => faults.push(String(e.message)));
+  const asks = []; page.on('request', (q) => asks.push({ at: Date.now(), path: decodeURIComponent(new URL(q.url()).pathname.replace(/^\//, '')) }));
+  await page.goto(site.url);
+  await page.evaluate(async () => { await window.showcase.ready; });
+  await page.evaluate(() => {
+    const K = (window.__k1 = { frames: [] });
+    const turn = () => {
+      const g = window.game;
+      let share = null; try { const t = g.taken?.(); share = t ? Math.round(t.share * 1000) / 1000 : null; } catch { share = -1; }
+      if (K.frames.length < 4000) K.frames.push({ t: performance.now(), laid: String(g.laid ? g.laid() : `${g.screen().id}/`), share });
+      requestAnimationFrame(turn);
+    };
+    requestAnimationFrame(turn);
+    window.k1PressMark = function k1PressMark() { const a = performance.now(); let x = 0; while (performance.now() - a < 12) x += Math.sqrt(x + 1); return performance.now(); };
+  });
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Profiler.enable');
+  await cdp.send('Profiler.setSamplingInterval', { interval: EVERY });
+  await wait(STAND - 300);
+  await cdp.send('Profiler.start');
+  await wait(300);
+  const p = await page.evaluate(([o, c]) => {
+    const g = window.game; const l = String(g.laid ? g.laid() : `${g.screen().id}/`);
+    if (![o].flat().some((s) => l.startsWith(`${s}/`))) return null;
+    const cv = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0]; const rc = cv.getBoundingClientRect();
+    const k = g.controls().find((b) => b.id === c && b.enabled !== false && !b.unseen);
+    return k ? { x: rc.left + ((k.x + k.width / 2) / cv.width) * rc.width, y: rc.top + ((k.y + k.height / 2) / cv.height) * rc.height, now: window.k1PressMark() } : null;
+  }, [ON, ID]);
+  if (p === null) { console.log(`NO BOX of ${ID}`); process.exit(1); }
+  const pressNode = Date.now(); const pressPage = p.now;
+  await page.mouse.click(p.x, p.y);
+  for (let i = 0; i < 300; i++) { const l = await page.evaluate(() => String(window.game.laid())); if (LIVE.some((s) => l.startsWith(`${s}/`))) break; await wait(100); }
+  await wait(400);
+  const { profile } = await cdp.send('Profiler.stop');
+  const frames = await page.evaluate(() => window.__k1.frames);
+  await context.close(); await browser.close();
+  // The pictures' moments, ms after the press.
+  const after = frames.map((f) => ({ ...f, ms: f.t - pressPage })).filter((f) => f.ms > -400);
+  const rideAt = after.find((f) => LIVE.some((s) => f.laid.startsWith(`${s}/`)));
+  const markAt = after.find((f) => f.ms > 0 && f.share !== null && f.share > 0);
+  const lastBefore = [...after].reverse().find((f) => rideAt && f.ms < rideAt.ms);
+  const firstAsk = asks.filter((a) => a.at >= pressNode).map((a) => a.at - pressNode).sort((a, b) => a - b)[0] ?? null;
+  // The profile: nodes by id, each sample with its time on the profiler's clock.
+  const byId = new Map(profile.nodes.map((n) => [n.id, n])); const parent = new Map();
+  for (const n of profile.nodes) for (const c of n.children ?? []) parent.set(c, n.id);
+  const nameOf = (n) => { const f = n.callFrame; const s = f.url ? f.url.split('/').pop() : ''; return f.url ? `${f.functionName || '(anonymous)'} @ ${s}:${f.lineNumber + 1}:${f.columnNumber + 1}` : (f.functionName || '(anonymous)'); };
+  let t = profile.startTime; const samples = profile.samples.map((id, i) => { t += profile.timeDeltas[i]; return { id, t }; });
+  const marks = samples.filter((s) => byId.get(s.id).callFrame.functionName === 'k1PressMark');
+  if (!marks.length) { console.log('NO SAMPLE of the mark'); process.exit(1); }
+  const press = marks.at(-1).t; // microseconds
+  const ms = (s) => (s.t - press) / 1000;
+  const parts = { A: [0, markAt?.ms ?? 0], B: [markAt?.ms ?? 0, lastBefore?.ms ?? 0], C: [lastBefore?.ms ?? 0, rideAt?.ms ?? 0], ALL: [0, rideAt?.ms ?? 0] };
+  const out = { page: DIST, run: r, rideMs: rideAt?.ms ?? null, markMs: markAt?.ms ?? null, lastBeforeMs: lastBefore?.ms ?? null, firstAskMs: firstAsk, samples: samples.length, parts: {} };
+  console.log(`== run${r}: PRESS TO THE FIRST RIDE PICTURE ${Math.round(rideAt?.ms ?? -1)} ms; the mark first drawn ${Math.round(markAt?.ms ?? -1)} ms; the last picture before the ride ${Math.round(lastBefore?.ms ?? -1)} ms; the first file asked ${firstAsk} ms; samples ${samples.length}; faults ${faults.length}`);
+  for (const [name, [a, b]] of Object.entries(parts)) {
+    const self = new Map(); const incl = new Map(); const script = new Map(); let total = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const s = samples[i]; const at = ms(s); if (at < a || at >= b) continue;
+      const d = (i + 1 < samples.length ? samples[i + 1].t - s.t : EVERY) / 1000; total += d;
+      const n = byId.get(s.id); const k = nameOf(n); self.set(k, (self.get(k) ?? 0) + d);
+      const sc = n.callFrame.url ? n.callFrame.url.split('/').pop() : n.callFrame.functionName; script.set(sc, (script.get(sc) ?? 0) + d);
+      const seen = new Set(); let id = s.id;
+      while (id !== undefined) { const kk = nameOf(byId.get(id)); if (!seen.has(kk)) { seen.add(kk); incl.set(kk, (incl.get(kk) ?? 0) + d); } id = parent.get(id); }
+    }
+    const top = (m, k) => [...m].sort((x, y) => y[1] - x[1]).slice(0, k).map(([n, v]) => [n, Math.round(v)]);
+    out.parts[name] = { from: Math.round(a), to: Math.round(b), ms: Math.round(total), self: top(self, 40), incl: top(incl, 60), script: top(script, 20) };
+    console.log(`   part ${name} (${Math.round(a)} to ${Math.round(b)} ms; ${Math.round(total)} ms of samples): by script (SELF): ${top(script, 8).map(([n, v]) => `${n} ${v}`).join('; ')}`);
+    console.log(`      SELF: ${top(self, 8).map(([n, v]) => `${n} ${v}`).join(' | ')}`);
+  }
+  writeFileSync(join(OUT, `run${r}.json`), JSON.stringify(out, null, 1) + '\n');
+  writeFileSync(join(OUT, `run${r}.cpuprofile`), JSON.stringify(profile));
+}
+await site.close?.();
+process.exit(0);
+```
+
+### ITS SCRIPT (`/tmp/k1-pages/profile.sh`, md5 18d5afa6a601132e207433e159dbd777)
+
+```sh
+#!/bin/bash
+# pr81 (ii): the profile of the first press by the mouse from the Title, main then the cure, three runs each, in series, alone
+cd /home/user/workspace/dk-ra
+for page in "$@"; do
+  S=$(date +%s.%N); o=/tmp/k1-prof/$page; mkdir -p $o
+  node /tmp/k1-press-profile.mjs --dist=/tmp/k1-pages/$page --out=$o --runs=3 > $o.out 2> $o.err
+  echo "exit $? $(echo "$(date +%s.%N) - $S" | bc) s" >> $o.out
+done
+echo ALL DONE > /tmp/k1-prof/done
+```
+
+### AN AUDIO CONTEXT ALONE (`/tmp/k1-audio-alone.mjs`, md5 458394df28efb53d1874ede47412b421)
+
+```js
+// K1 (pr81 (ii)): how long `new AudioContext()` alone holds the page's thread on this seat, in an empty page of the same browser
+// (tools/browser.mjs launch), outside the game: three in a mouse press (as the game's first tap), three with no press.
+// node /tmp/k1-audio-alone.mjs   (run in a tree for tools/browser.mjs alone)
+import { pathToFileURL } from 'node:url'; import { resolve } from 'node:path';
+const { launch } = await import(pathToFileURL(resolve('tools/browser.mjs')).href);
+for (const how of ['in a press', 'no press']) for (let r = 1; r <= 3; r++) {
+  const { browser, version } = await launch({}); const page = await (await browser.newContext({ viewport: { width: 800, height: 600 } })).newPage();
+  await page.setContent('<body style="margin:0"><div id="b" style="width:800px;height:600px"></div></body>');
+  await page.evaluate(() => { window.made = null; window.make = () => { const a = performance.now(); const c = new AudioContext(); const b = performance.now(); const g = c.createGain(); g.connect(c.destination); window.made = { ms: Math.round((b - a) * 10) / 10, state: c.state, rate: c.sampleRate, gainMs: Math.round((performance.now() - b) * 10) / 10 }; }; document.getElementById('b').addEventListener('pointerdown', window.make); });
+  if (how === 'in a press') await page.mouse.click(400, 300); else await page.evaluate(() => window.make());
+  const made = await page.evaluate(async () => { await new Promise((d) => setTimeout(d, 300)); return window.made; });
+  console.log(`${how} ${r}: new AudioContext() ${made.ms} ms, state ${made.state}, ${made.rate} Hz, the gain after it ${made.gainMs} ms (browser ${await version})`);
+  await browser.close();
+}
+```
+
+### AN AUDIO CONTEXT ON THE TITLE, NO PRESS (`/tmp/k1-audio-on-title.mjs`, md5 b503ae3e0189168f92e9d6ee43883249)
+
+```js
+// K1 (pr81 (ii)): how long `new AudioContext()` holds the thread ON THE GAME'S TITLE of a page that never makes one itself (main):
+// the page's own load on this seat (software-drawn pictures), not the game's sound code. A first one 2,900 ms after ready, a second
+// 600 ms after it; a new browser a run; no press of the game.
+// node /tmp/k1-audio-on-title.mjs --dist=<built page> [--runs=3]   (run in a tree for its tools alone)
+import { pathToFileURL } from 'node:url'; import { resolve } from 'node:path';
+const here = (p) => pathToFileURL(resolve(p)).href;
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? `--${k}=${d}`).split('=').slice(1).join('=');
+const { launch, serveDist } = await import(here('tools/browser.mjs'));
+const { openedAs } = await import(here('tests/doorways/window-opened.mjs'));
+const site = await serveDist(resolve(arg('dist', 'dist')));
+const wait = (ms) => new Promise((d) => setTimeout(d, ms));
+for (let r = 1; r <= Number(arg('runs', '3')); r++) {
+  const { browser } = await launch({}); const page = await (await browser.newContext(openedAs('wide').context)).newPage();
+  await page.goto(site.url); await page.evaluate(async () => { await window.showcase.ready; });
+  await wait(2900);
+  const make = () => page.evaluate(() => { const a = performance.now(); const c = new AudioContext(); const b = performance.now(); return { ms: Math.round((b - a) * 10) / 10, state: c.state }; });
+  const one = await make(); await wait(600); const two = await make();
+  console.log(`run${r}: the first new AudioContext() ${one.ms} ms (${one.state}); a second 600 ms later ${two.ms} ms (${two.state}); laid ${await page.evaluate(() => String(window.game.laid()))}`);
+  await browser.close();
+}
+await site.close?.(); process.exit(0);
+```
+
+### AN AUDIO CONTEXT IN THE PRESS (`/tmp/k1-audio-in-press.mjs`, md5 37176f32079cfe83ab70854527892444)
+
+```js
+// K1 (pr81 (ii)): `new AudioContext()` made INSIDE THE PLAYER'S PRESS of RIDE on the Title of a page that makes none itself (main):
+// a listener of the probe's own on the window (pointerdown, laid before the game's) makes one and times it. So the same thing the
+// fifth's sound door does at the first tap, on main's code. A new browser a run.
+// node /tmp/k1-audio-in-press.mjs --dist=<built page> [--runs=3] [--where=ride|blank]   (run in a tree for its tools alone)
+import { pathToFileURL } from 'node:url'; import { resolve } from 'node:path';
+const here = (p) => pathToFileURL(resolve(p)).href;
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? `--${k}=${d}`).split('=').slice(1).join('=');
+const { launch, serveDist } = await import(here('tools/browser.mjs'));
+const { openedAs } = await import(here('tests/doorways/window-opened.mjs'));
+const { standInRoads } = await import(here('tests/doorways/stand-in-roads.mjs'));
+const { liveScreens } = await import(here('tests/doorways/live-screens.mjs'));
+const LIVE = liveScreens(); const [, ID] = standInRoads(LIVE)[0].in.at(-1);
+const site = await serveDist(resolve(arg('dist', 'dist')));
+const wait = (ms) => new Promise((d) => setTimeout(d, ms));
+for (let r = 1; r <= Number(arg('runs', '3')); r++) {
+  const { browser } = await launch({}); const page = await (await browser.newContext(openedAs('wide').context)).newPage();
+  await page.goto(site.url); await page.evaluate(async () => { await window.showcase.ready; });
+  await page.evaluate(() => { window.k1made = []; window.addEventListener('pointerdown', () => { const a = performance.now(); const c = new AudioContext(); window.k1made.push({ at: Math.round(a), ms: Math.round((performance.now() - a) * 10) / 10, state: c.state }); }, { capture: true, once: true }); });
+  await wait(2900);
+  const p = await page.evaluate((c) => { const g = window.game; const cv = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0]; const rc = cv.getBoundingClientRect(); const k = g.controls().find((b) => b.id === c); return { x: rc.left + ((k.x + k.width / 2) / cv.width) * rc.width, y: rc.top + ((k.y + k.height / 2) / cv.height) * rc.height, now: Math.round(performance.now()) }; }, ID);
+  await page.mouse.click(p.x, p.y);
+  let ride = null; for (let i = 0; i < 200; i++) { const s = await page.evaluate(() => ({ l: String(window.game.laid()), t: Math.round(performance.now()) })); if (LIVE.some((x) => s.l.startsWith(`${x}/`))) { ride = s.t - p.now; break; } await wait(50); }
+  const made = await page.evaluate(() => window.k1made);
+  console.log(`run${r}: in the press of ${ID}: new AudioContext() ${made[0]?.ms} ms (${made[0]?.state}), begun ${made[0] ? made[0].at - p.now : null} ms after the press was sent; the ride laid by about ${ride} ms (read every 50 ms)`);
+  await browser.close();
+}
+await site.close?.(); process.exit(0);
+```
+
+
 ## Dec 11, 2026, 3:57 AM (clock read) MT: THE BLACK FIELD AT A RIDE'S START IS THE TOOL'S PRESS: 24 OF 24 RIDES BLACK BY window.game.pressControl, 0 OF 12 BY THE MOUSE, ON MAIN caf5e0f3 AND ON THE CURE 9e461318 ALIKE (pr79)
 
 ### WHAT CAME (STATED by the seats)
