@@ -53,3 +53,22 @@ test('settings untested: the folder of a file, the ways, and a file of a kind th
   assert.deepEqual([...BY_A_HOLE], [HOW.parts, HOW.template, HOW.pieces]);
   assert.throws(() => settingsUntested(['a_b'], [{ path: 'src/data/x.json', text: 'a_b', kind: 'data' }], []), /neither code nor carried/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('settings untested: a file is listed for a name only where the name stands whole, and only a file of code that bears comments is read without them', () => {
+  const names = ['f_longer', 'f_longer_still', 'h_told_px'];
+  const game = [
+    code('src/sim/part/one.ts', "const f = setting('f_longer'); const h = setting('h_told_px');"),
+    code('src/sim/part/two.ts', "const g = setting('f_longer_still');"),
+    // a carried file is read whole whatever its ending, and so is a file of code of an ending that bears no comment
+    carried('src/ui/carried/table.js', 'row // h_told_px'),
+    code('src/world/other/lit.glsl', 'x // h_told_px'),
+    // a file of code that bears comments is read without them
+    code('src/world/other/c.ts', '// h_told_px is told in a comment here'),
+  ];
+  const r = settingsUntested(names, game, []);
+  const files = Object.fromEntries(r.notAsked.map((e) => [e.name, e.files]));
+  assert.deepEqual(files.f_longer, ['src/sim/part/one.ts']);
+  assert.deepEqual(files.f_longer_still, ['src/sim/part/two.ts']);
+  assert.deepEqual(files.h_told_px, ['src/sim/part/one.ts', 'src/ui/carried/table.js', 'src/world/other/lit.glsl']);
+});

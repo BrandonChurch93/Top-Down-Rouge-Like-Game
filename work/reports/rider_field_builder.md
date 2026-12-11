@@ -1307,6 +1307,83 @@ tests/tools/skips.test.ts): 49 files, 49 passed; 663 passed, 0 failed, 0 skipped
 NOT RUN: tests/sim/rider and everything else of `npm test` on this head (no line of src moved; the whole of
 d7fd4526 was measured in the entry below); the stored rides; the play proof. UNKNOWN: nothing.
 
+## Dec 11, 2026, 2:26 AM MT: ROW O2842, THE HAND-IN: THE RIDE ON FLOOR READER 2'S COPY (THE LEAD'S rf63): THE STORED RIDES, tests/sim, tests/lands; ONE WITNESS OF THE CONTRACT'S MOVED AND TURNED; AND THE NIGHT'S OTHER WORK (R235, THE SLIPS)
+
+THE HEAD: branch `agent/rider-held-strike`, this commit: the record alone over
+bf45b6c5733fb2307c8af198f4aa89b476008230, which is the code and is what floor reader 2's copy holds. The entry below
+(10:15 PM) says what the cure is, what a player sees and my picks; nothing of them is changed. src/data/MANIFEST.json:
+NOT moved. The stored rides: NONE moves by O2842 (below).
+
+### MEASURED, on the copy ec944f9b130d6fc06f1448b35bbf60fb1d190556 (tree ece6be38; it holds 698ac0c3 and bf45b6c5), my machine, niced, alone
+
+- `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0 (10:31:38 to 10:31:59 PM, Dec 10).
+- THE STORED RIDES, `node tools/replay.mjs`, 10:31:59 to 10:50:04 PM, exit 0: 23 of 23 equal at every checkpoint
+  and at the end (6 of replays/, the capture and replay builder's: STATED; 17 of judged/, the riders' builder's:
+  STATED). On bf45b6c5 by itself, against main's stored rides, 10:16:52 to 10:30:38 PM: 16 of 23, the same seven
+  at the same checkpoints as on d7fd4526 (the boss's chest, the entry of 10:14 PM); so O2842 moves none.
+- `npx vitest run tests/sim`, 10:50:04 PM to 12:43:27 AM, exit 1: 1,255 files, 1,246 passed, 4 failed, 5 skipped
+  (the five `.measure` files); 26,715 tests, 26,522 passed, 4 failed, 7 expected fail, 170 skipped, 12 todo.
+  tests/sim/rider and tests/sim/field: every file green. THE FOUR, each with its owner:
+  1. tests/sim/cards/outside-rides.test.ts l.155: tests/world/light/dev/light.ts has no row in the cards' list.
+     Known since lot 4; not mine, not moved by me.
+  2. tests/sim/integration/freeze-hold-ride.test.ts, the mark (b) "a frozen body lands no strike": an expected
+     fail that no longer fails. THIS IS O2842 CURED. The contract builder turns the mark at this hand-in (his word
+     of 10:32 PM).
+  3. tests/sim/integration/keg-ride.test.ts, the mark O2883: an expected fail that no longer fails (O2883 cured,
+     698ac0c3). Turned by the contract builder's c1311c68, which the copy ec944f9b does not hold.
+  4. NEW, MOVED BY O2842: tests/sim/integration/shield-shove-ride.test.ts l.310, `again.length` 0, "and a body
+     began a second one", on the one ride "fights as the bed's fighter, seed 20261202". The file by itself:
+     on 698ac0c3 exit 0, 55 passed, 4 expected fail (1:09:10 to 1:11:27 AM); on bf45b6c5 exit 1, 54 passed, 1
+     failed, 4 expected fail (1:06:38 to 1:08:54 AM). Only the two rides of seed 20261202 move, the ones the file's
+     own print calls held (steps held 412 before, 476 after: a Freeze lies on them); seed 20261203 (steps held 0)
+     prints the same on both heads. A witness of a ride, not a fault of the game: the strike of a frozen body is
+     passed over, so the knight takes other hits and the ride goes another way. Mailed to the contract builder at
+     1:11 AM; he turned it at 1:16 AM (agent/contract-rides-b00cf bbc4c6cd4884a1e30358c0542c3908861ec34129: the
+     witness asked of the file's rides together; his measure 56 passed, 4 expected fail of 60 on e20c6c5e;
+     NOT RUN on bf45b6c5, by him or by me).
+- `npx vitest run tests/lands`, 1:46:23 to 2:20:05 AM, exit 1: 111 files, 110 passed, 1 failed; 1,711 tests, 1,707
+  passed, 1 failed, 3 expected fail. THE ONE: tests/lands/la7/huntsman-snap.test.ts l.422, "seed 20261202, BAND:
+  the Orbit hurts him once": expected 1, received 0 (LA7.6). NOT O2842'S: with the one line of O2842 put out in
+  the copy's src/sim/rider/index.ts (a probe, restored after) the file is red the same, 16 passed, 1 failed, the
+  same line (2:22:44 to 2:25:13 AM); on bf45b6c5 by itself, with that head's older text of the file, 17 of 17
+  (2:20:42 to 2:22:34 AM). The file is the Land 7 team's and differs on the copy from bf45b6c5's (the shield's door
+  and `landed`, its header of O2717 and O2720). Its mover among the copy's heads: UNKNOWN. Mailed to the Land 7
+  builder and floor reader 2.
+  The first ride of tests/lands (12:43:27 to 1:06:08 AM) was killed from outside (exit 143, cause UNKNOWN) after 26
+  of 111 files, all 26 green; thrown away, and ridden again whole as above.
+
+SO: O2842 HOLDS on the copy: in tests/sim but for two turns of the contract builder's (the mark (b) of
+freeze-hold-ride, the witness l.310 of shield-shove-ride), and in tests/lands with no red of its own.
+
+### NOT RUN
+
+The whole list (`npm test`) and the build on the copy; tests/ui, tests/world, tests/data, the bots, the play proof,
+the page check; anything on the copy's later head 2f7225d9; shield-shove-ride on bbc4c6cd over bf45b6c5.
+
+### UNKNOWN
+
+The mover of la7/huntsman-snap l.422 on the copy. Why the first lands ride was killed.
+
+### THE NIGHT'S OTHER WORK, FOR THE ONE HISTORY
+
+- R235 (the keeper's O3020), the field's follower of the gem word `flies`: its own branch `agent/rider-gem-flies`,
+  20a96e3ed7d1fd4602447e82827e1049ae10b4a1, over the contract's 457e72c5 and main alone; its record is the top entry
+  of this file ON THAT BRANCH (1:45 AM) and joins this history at the lead's merge. Taken by the lead for the
+  movers' round with O2979 (rf66, 1:54 AM).
+- The landing builder's part 6 of 6 on 82a27c9b (86 files; 85 passed, 1 failed: tests/ui/binders/codex_bestiary
+  l.502, my clone's want of pictures, the same red on aab567c1), 9:45 to 9:57 PM, mailed to him. Six json files
+  were added to my sparse set for the data script (0.6 MB).
+- The judge keg-ride (the contract's 97aea4f8 file, laid untracked and taken out again): d7fd4526 17 passed and 2
+  expected fail; ba0ae407 and 47b94b98: 15 passed, 1 expected fail, 3 failed (the O2883 mark no longer failing;
+  l.528 and l.537, two readings of the judge that the contract builder took and turned in c1311c68).
+- SLIPS, mine: (1) at 12:06 AM I said yes to the bosses' builder to lay the follower of `flies` in my file; the
+  lead's rf64 of 12:27 AM gave the row to me, and I withdrew the yes at 12:31 AM; he had committed nothing and sent
+  me his lines, which R235 holds with his name. (2) The first start of R235's run (1:13:19 AM) had
+  GIT_NO_LAZY_FETCH exported in its shell, against the prober's rule; killed after nine seconds, thrown away,
+  started clean at 1:13:28 AM. (3) A status line of mine printed a whole log into my own screen twice (a wrong
+  pattern); no file touched. (4) This entry's hour was first written 2:27 AM, a minute ahead of the clock read at
+  its commit (2:26 AM); set right in the next commit.
+
 ## Dec 11, 2026, 1:45 AM MT: R235 (THE KEEPER'S ROW O3020), THE FIELD'S FOLLOWER OF THE GEM WORD `flies`: A FAILING TEST FIRST AND THE CURE, A FINISHED PIECE
 
 THE HEAD: branch `agent/rider-gem-flies`, this commit, over the contract builder's
@@ -1410,6 +1487,322 @@ nothing else moved.
 How the shower looks on the screen (the picture's reader of a flying gem is not mine). Whether the Level up hand
 opening while the next fight has begun reads well to a player: that is the bosses' builder's and the lead's round
 for the pair.
+
+## Dec 10, 2026, 10:15 PM MT: ROW O2842, A STRIKE THAT STANDS WITH A BODY THE FREEZE CAUGHT ON THIS VERY STEP DOES NOT LAND: THE TEST FIRST AND THE CURE; NOT YET A HAND-IN (IT WAITS FOR THE SIXTH ROUND'S JOIN)
+
+THE HEAD: branch `agent/rider-held-strike`, this commit. Under it: the hand-in of O2883 (the entry below, 698ac0c3,
+by the merge 4ccaef63); the first failing test 51db14daae9d40dbcb891ba39d553e41adea23ef and the first cure
+1a0391467461b78d737aaca4dfabe5abcda9c9f6; then, on the elites' builder's word, the second failing test
+4af4357c9e47875dc6cea453908ba4a3c0d0cb1b and the second cure 47b94b9849a5fe0b03456a26b4911039b95ae6f6. Files of
+mine in it: src/sim/rider/index.ts, tests/sim/rider/held-strike.test.ts, this report. src/data/MANIFEST.json: NOT
+moved.
+
+### WHAT A PLAYER SEES
+
+He freezes a body in the middle of its strike (a weapon's Freeze, or the Stillwater Phial) while its strike stands
+over him. Before: on that one step the strike still hurt him, though the body stood frozen. Now it does not: the
+strike waits with its body and lands at the thaw, from the same point. A bolt already in the air still flies and
+hurts, a named elite's bolt too, whatever holds its caster; a pool on the ground still burns; a thing already thrown still bursts; a frozen body he rides into still
+hurts by its touch; a boss's marks are as they were.
+
+### THE ROW, THE RULINGS, THE PLAN
+
+The keeper's row O2842, asked of me by the enemies' builder (his mail of 5:06 PM MT; his yes to this shape, 5:36 PM).
+The lead's ruling ct72 (2) of Dec 10, 3:24 PM MT: "a Freeze laid after the enemies move leaves a standing strike
+live for the riders step of that same step. LR80 says a Freeze stops the body and all its clocks, so that strike
+should not land: a FAULT, a small one"; ct65 of 1:16 PM MT: "a frozen body lands no strike, and at the thaw the
+strike goes on from the same point. The touch of a frozen body stays as it is". game-plan/ENEMIES-behaviours.md l.28:
+"Freeze on a regular or elite pauses the body and its clocks, including warning fill and attack poses. Keep the mark
+at its paused state and resume from exactly there on thaw; shots already released continue"; BALANCE-build.md l.94.
+THE CAUSE: the loop's order (src/sim/loop/sim.ts: the enemies move, the boss, the weapons fire, the field collects,
+the knight takes the hits) lays a weapon's or the Phial's Freeze after the bodies' move of its step, so the enemies'
+own hold of the mark begins one step late.
+
+THE CURE (src/sim/rider/index.ts, takeHits, `heldStrike`): in the knight's step a live mark that touches him is
+passed over, and not spent, where all of these hold by the contract's words alone: its owner is 'enemies'; it is of
+one hit (`once`); it is no shot in flight, that is, it writes no `prev` (H9) and prints no missile's line (H7,
+`mark.kind` 'boltLine'); its maker is a body of the state, not gone, held on this tick (tick < Enemy.stunUntil, the
+one clock of a stun and a Freeze); the maker's Enemy.act says `strike`. It is asked after the touch and the walls'
+clip, so a body is looked up only for a mark that would land.
+
+THE FAULT OF MY FIRST CURE, FOUND BY ASKING AND CURED RED FIRST. The first cure (1a039146) knew a loosed shot by
+`prev` alone. I asked the elites' builder whether a strike of his is a loosed shot with no `prev`; his answer of 9:18
+PM MT: "YES, MINE DO: every shot of a named elite": laid `once`, owner 'enemies', no `prev`, live for its card's
+travel inside the Strike while its caster's Enemy.act says `strike`, and loosed by his rule (play.ts, `loosed`, "it
+flies on whatever holds its caster (ENEMIES-elites.md l.20)"); "an elite's shot prints `mark.kind === 'boltLine'`
+(CONTRACT 3, H7, 'So a reader tells the line from a missile')"; his pick: "you hold them apart by a failing test
+first". So the first cure would have held six elites' bolts in the air with a frozen caster, against the plan's l.28.
+The clause was written and committed red (4af4357c, 1 of 13 red on 1a039146), then the cure (47b94b98). STATED by
+my reading of src/sim/enemies/elites/cards.ts: each of its eight places that lay a mark of form 'shot' builds it by
+`shotLaid`, a sweep with a disk, which play.ts `printedOf` prints as 'boltLine'; a shot of another motion would
+print no word and be held: none stands there now.
+
+MY PICKS, inside my piece:
+1. PICK, marked in the code with its undo (ENEMIES-behaviours.md l.28, "shots already released continue", gives no
+   word by which a mark says it is released): a live mark is a shot loosed where it writes `prev` (the enemies' own
+   shots and rays: their builder's word of 5:36 PM) or prints 'boltLine' (every shot of a named elite: the elites'
+   builder's word of 9:18 PM); so are a pool that stays and the mark of a maker that stands in no strike. Every other
+   mark of one hit whose maker stands in its strike is read as the strike itself and waits for the thaw. REASON:
+   these are the only words the contract gives, and each maker has said which of them his shots carry. To undo: a
+   word of the contract on the Hazard that says "released", read in place of the two.
+2. The hold is read on every step of the hold, not on the first alone. REASON: one rule with no memory of when the
+   Freeze was laid; from the second step on the enemies' own hold says the same, so the two never disagree.
+3. A stun is held as a Freeze is. REASON: with the enemies the two are one clock (modules.ts l.834, "with the enemies a stun
+   and a Freeze are one clock, `Enemy.stunUntil`"); the plan's l.28 names Freeze, and a body stunned in its strike that
+   still lands it on the stun's own step is the same fault.
+4. The comment over `phasing` now says what the Bulwark's ruling made of the grace (a turned hit starts it); no code
+   moved there.
+
+THE TEST FIRST (tests/sim/rider/held-strike.test.ts, 13 clauses). On 51db14da 5 of 12 red: the ruling's clause, the
+mark kept, the thaw, the order of two strikes, the cast of one hit; 7 green that hold what must stay: the control, a
+loosed shot of `prev`, a pool, a thing thrown, a maker gone or none, the boss's, the touch. On 1a039146 12 of 12.
+The thirteenth (a held maker's live `once` mark that prints 'boltLine' and writes no `prev` lands): red on 1a039146,
+1 of 13 (4af4357c); on 47b94b98 13 of 13.
+
+### MEASURED
+
+- q51, ON 47b94b98 (9:21:17 to 9:38:10 PM MT, niced, alone): tsc --noEmit exit 0; `vitest run tests/sim/rider
+  tests/sim/field tests/sim/contract tests/sim/integration/freeze-hold-ride.test.ts tests/no-clock.test.ts
+  tests/engine-math.test.ts tests/tools/picks.test.ts tests/tools/picks-unnamed.test.ts tests/tools/skips.test.ts
+  tests/sim/enemies/elites` (the elites' 66 files whole): 342 files, 341 passed, 1 FAILED; 6,567 tests passed, 1
+  failed, 3 expected fail, 1 skipped. The one red is the same mark as in q49 below (freeze-hold-ride (b), "Expect
+  test to fail"). `node tools/picks.mjs --check` exit 1 with the branch's own new picks named, as on every branch.
+  (The run's list named tests/sim/integration/keg-ride.test.ts too; no such file stands under this head, so
+  nothing rode for the name; the same holds for q49.)
+- q49, ON 51db14da WITH THE CURE STAGED (8:41:53 to 8:55:29 PM MT, niced, alone): tsc --noEmit exit 0; `vitest run
+  tests/sim/rider tests/sim/field tests/sim/contract tests/sim/integration/keg-ride.test.ts
+  tests/sim/integration/freeze-hold-ride.test.ts tests/no-clock.test.ts tests/engine-math.test.ts
+  tests/tools/picks.test.ts tests/tools/picks-unnamed.test.ts tests/tools/skips.test.ts`: 276 files, 275 passed, 1
+  FAILED; 3,727 tests passed, 1 failed, 3 expected fail.
+- THE ONE RED IS A MARK THAT NO LONGER FAILS, another owner's, NOT touched:
+  tests/sim/integration/freeze-hold-ride.test.ts, the `it.fails` "EXPECTED FAIL (the lead's ruling ct65 ...; the cure
+  is the enemies', in src/sim/enemies/index.ts, the strike of a card): (b) a frozen body lands no strike": "Error:
+  Expect test to fail". MEASURED apart (the cure taken out of the tree and put back, the file alone): without the
+  cure 82 passed, 3 expected fail; with it that one mark turns. READ: on this head the enemies' own hold is not
+  under me, and the knight's step alone answers the judge's four rides and its stage. The mark and its row are the
+  contract builder's and the cure it names is the enemies' builder's: on the sixth's join, where the enemies' cure
+  stands, the mark is out by its owner. So this piece is handed in over that join and not before.
+- STORED RIDES ON 1a039146, the first cure (`node tools/replay.mjs`, 9:01:03 to 9:15:02 PM MT, alone): 16 of 23
+  equal; the same seven move as on d7fd4526, at the same checkpoints (the boss's chest). So the first cure moves
+  none of the 16; UNKNOWN for the seven past their first difference. NOT replayed on 47b94b98.
+
+- IN THIS COMMIT, two comments alone: the hour of the elites' builder's word, written 9:19 PM in the code and in the
+  test without reading the mail's stamp, is set to 9:18 PM. After it (10:16 PM MT): tsc exit 0; held-strike, the two
+  picks tests, no-clock and engine-math: 5 files, 77 of 77.
+
+### NOT RUN (named)
+
+- tests/lands and tests/sim/integration whole on this head (g50 was started on 1a039146 at 9:18:02 PM and killed at
+  about 9:18:45 PM on the elites' builder's answer: thrown away); tests/sim/enemies but for its elites, boss,
+  weapons, loop; build on this head; the stored rides on 47b94b98; bots; the play proof. They ride on the sixth's
+  join with this cure laid, in the second seat's work, before the hand-in.
+- The contract builder's own judge "EXPECTED FAIL O2842" (his 97aea4f8) is not under this head. Told to him at
+  10:15 PM: an elite's loosed shot that lands while its caster is frozen is owed, so a judge that asks "no hit names
+  a frozen body" must let it by.
+
+### WHERE THE SECOND SEAT STANDS
+
+The enemies' builder's new head (his mail of 9:35 PM): agent/enemies-boxes b00cf5153156383c28cbb89c5343ff1ed3133a25,
+65 over main caf5e0f3, f6d80445's src plus one guard (O2886); my two turns 4f4265d6 are inside it (STATED by him: the
+sim stage 443 files, 0 failed, 10,091 passed; field-zoom-level and flanker-glide-ride green alone). NOT fetched: I
+wait for the lead's word on what is laid over which join, and for the landing builder's head with the rides stored
+anew.
+
+## Dec 10, 2026, 10:14 PM MT: ROW O2883, THE KEG'S HIT RAISED BY ROT AND HELD AT THE CAP (THE HAND-IN); AND THE EVENING'S OTHER WORK: THE SCRATCH RUN g45 AND ITS FOUR PINS AND SEVEN RIDES, THE TWO TURNS OVER THE ENEMIES' HEAD, LOT 4 OF THE FIFTH ROUND'S WHOLE READ
+
+THE HEAD: branch `agent/rider-keg-rot`, this commit. Under it: my one head for the sixth round
+d7fd4526591eff1d3dd3e63743c009c93d79a800 (the entry below; main caf5e0f39584da7758476ae93e2bed3e05424660), the
+merge f7aa606d of the contract builder's a90256968a8da8cbb7c3be393bed1f4a7a5408f1 (the door `WeaponsModule.rot`),
+the failing test abd5d964b5d5d999875db1f0444c7590b95736e7, the cure ba0ae407a350cb6248510767d33b142ff6c1c27f.
+src/data/MANIFEST.json: NOT moved. Files of mine in it: src/sim/field/index.ts, tests/sim/field/keg-rot.test.ts,
+this report. No other owner's path is touched (the contract's three files come by the merge of his head).
+
+### WHAT A PLAYER SEES (O2883)
+
+A Powder Keg that goes off beside an elite, a giant, a boss or a lord that is rotting takes more of its health than
+before: the keg's share of its health, raised by the Rot on it. The class's ceiling stands as it stood: a rotting
+giant never loses more to one keg than the listed cap. Ordinary bodies and helpers die to the keg as before, rotting
+or not. Nothing else of the keg moves (no crit, an area hit from where the keg lay).
+
+### THE ROW AND THE PLAN
+
+The keeper's row O2883 (his mail of 5:07 PM MT, by the lead's ruling ct76). game-plan/BALANCE-build.md l.124 (the
+Keg): "Rot can amplify up to the same listed HP cap"; l.90 (Rot): "All non-scripted damage gains the strongest
+unexpired bonus". Before the cure the field laid min(max health x share, cap) and read no Rot.
+
+THE CURE (src/sim/field/index.ts, usePickup, the keg's arm): the hit is min(max health x share x (1 + bonus), cap),
+the pairs of `keg_large_hit_by_class` as before. The bonus is the weapons' to say, by the contract's new door
+`WeaponsModule.rot(state, ctx, enemyId)` ("the strongest unexpired bonus of Rot on this body now ... The door lays no
+bonus and no cap: the asker does").
+
+ONE PICK, marked in the code with its undo (BALANCE-build.md l.90; src/sim/contract/modules.ts, WeaponsModule.rot,
+"Absent = the asker's own stand-in"): where a weapons' module gives no door, a body that shows Rot (Enemy.shown, E14)
+takes the norm `status_rot_damage_taken`. REASON: the norm is low under the evolved Flail's larger row and never
+high, so the stand-in can only under-raise; and the stub's weapons, on which most tests of the field stand, give no
+door. To undo: the words after `??`, once every weapons' module gives the door. The weapons' builder answered the
+door at 0fb756f0b01b32a11585c0a9a87f7912bba143dc (his mail of 6:38 PM MT: "the answer is the raise before any cap;
+l.124's cap is yours to lay"); it is NOT under this head, so every ride on this head stands on the stand-in.
+
+THE TEST FIRST (tests/sim/field/keg-rot.test.ts, 12 clauses, 8 red on abd5d964, 12 green on the cure): the raise on
+each of the four classes; the cap where the raise would pass it; the cap where the plain hit is the cap already; no
+raise without Rot or with every status but Rot; ordinary bodies and helpers killed and sent no hit; a part on the
+pair of the body that holds it; no crit, an area hit from the keg's place; and with a door: the door's number is the
+raise, it is asked of each large body once by its id and of no ordinary body, its word stands over the shown word,
+and the cap holds it. No number of the game is typed.
+
+### MEASURED
+
+- q46, ON abd5d964 WITH THE CURE STAGED (7:10:27 to 7:23:13 PM MT, niced, alone): tsc --noEmit exit 0; `vitest run
+  tests/sim/rider tests/sim/field tests/sim/contract tests/sim/integration/keg-ride.test.ts tests/no-clock.test.ts
+  tests/engine-math.test.ts tests/tools/picks.test.ts tests/tools/picks-unnamed.test.ts tests/tools/skips.test.ts`:
+  274 files, 274 passed; 3,633 tests passed, 1 expected fail, 0 failed. After the comment's last wording: keg-rot,
+  the field's ground test and the two picks tests again, 4 files, 96 passed; tsc clean.
+- THE LANDS AND THE INTEGRATION WHOLE ON ba0ae407, ON THE CONTRACT BUILDER'S SEAT (the lead's rf57: "you may ask a
+  free seat yourself"), his mail of 9:22 PM MT: `npx vitest run tests/lands tests/sim/integration`, alone, niced,
+  8:07:57 to 9:21:25 PM MT, exit 1: 207 files, 199 passed, 8 failed; 3,472 tests: 3,414 passed, 9 failed, 37
+  skipped, 8 expected fail, 4 todo. STATED by me (his run, his counts), not run on my seat.
+- THE NINE REDS OF THAT RIDE, SORTED, EACH WITH ITS MOVER. None is in a file of mine; none is new with the Keg:
+  each stands in the record of d7fd4526 (the entry below and the table of the join under it).
+  | The red | Its mover | Its owner, and where it ends |
+  |---|---|---|
+  | tests/lands/la3/level-4-ride, level-6-ride, level-10-ride: the it.fails EXPECTED FAIL D6 (tests/lands/la3/level.ts l.449) "Expect test to fail" | the rides moved by d7fd4526 (the chest, the Bulwark): "0 of 0 wrong helpers" on the moved ride (g45) | boss_roles_builder: the mark goes out whole with his c0dbd217 at the join |
+  | tests/sim/integration/houndmaster-withdrawal-ride.test.ts l.278, "expected null to be 'Chain-Collar Lash, Houndmaster'" | the ride moved by d7fd4526 | contract_builder: he pins it once on the sixth's join |
+  | tests/lands/la5/boss-cards-ride-2.test.ts (boss-cards.ts l.415), "Ice-Caltrop Toss ... 75.1681316910043 to be greater than 89" | the chest (MEASURED by a control, 2:43 to 2:46 PM, in the record below) | lords_builder: cured in his dd219d48; green in g45 with it laid |
+  | tests/lands/la5/elite-cards.test.ts l.404, the Jarl's Slow step 0.030005575746548503 over 0.030001000000000003 | the chest | lords_builder: his turn dd219d48; green in g45 with it laid (56 of 56) |
+  | tests/lands/la7/countess-echo.test.ts l.340, "{ byDisk: +0, byRing: +0 } to deeply equal { byDisk: 1, byRing: +0 }" | the Bulwark (a pulse the shield turned is spent) | the Land 7 builder (core_math_builder): his turn 3ba762a5; green in g45 with it laid |
+  | tests/lands/la7/giant-pounce.test.ts l.413, seeds 20261202 and 20261203, "the lane told at tick 646 (579): expected +0 to be 1" | the Bulwark | the same turn 3ba762a5; green in g45 with it laid |
+  The movers of the first two rows are STATED (the pins moved with the ride; not measured apart, head by head).
+  The three turns are not under ba0ae407: they come to the sixth on their owners' own lines.
+- THE CONTRACT BUILDER'S JUDGE OF THE ROW, tests/sim/integration/keg-ride.test.ts as it stands at his 97aea4f8 (19
+  clauses; read by gh api, laid untracked over my tree, ridden alone, taken out again; never committed). His
+  line over main caf5e0f3 holds files of the contract and of tests alone (MEASURED: GitHub's compare, 23 files),
+  and bed.ts and limits.ts are the same blobs as mine.
+  - ON d7fd4526 (9:58:34 to 10:03:03 PM MT): 17 passed, 2 expected fail (O2855, O2883), 0 failed.
+  - ON ba0ae407 (10:08:17 to 10:12:39 PM MT): 15 passed, 1 expected fail (O2855), 3 FAILED. (a) the it.fails
+    "EXPECTED FAIL O2883" NO LONGER FAILS: "Error: Expect test to fail". The cure answers the judge; the mark and
+    its row are his to take out. (b) l.528, "at a touch no body off the screen ... takes a hit of the Keg or loses
+    health": "the stage: the step 16980, body 1700, regular, off the screen: its health was 39.94623111111111 and
+    is 16.346231111111113". (c) l.537, "a touch takes from the field as many Kegs as it tells": "the stage: the step
+    11467 (and 31380): the touch told 1 of the Keg; 1 lay loose before it and 1 after".
+  - ON 47b94b98 (this cure and O2842's over it; 9:38:30 to 9:42:58 PM MT): the same three, word for word.
+  - WHAT (b) AND (c) ARE, MEASURED by a probe (the judge's file with one line of printing at those steps, untracked,
+    10:03:29 to 10:07:48 PM MT on 47b94b98, taken out again). The raised hit moves the stage's ride, and the moved
+    ride meets two things the judge's count does not tell apart; neither is a hit of the Keg and neither is new
+    with the cure. (b) The Keg killed a Siege Sapper on the screen; its Dead Fuse went off in the same call
+    (`attackBeat` "Dead Fuse", then `enemyHit` on the body 1700 with weapon null, source 'enemy', amount
+    23.599999999999998, from the Sapper's place): the health the body lost is the Sapper's blast, an enemies' rule;
+    no hit of the Keg names it. (c) A body the Keg killed dropped a Keg in the same call (`itemDropped` keg at the
+    body's place, then `pickupCollected` keg): the Keg 25 was taken and the Keg 26 lies 6.4 L off; one taken, one
+    new, so the count stands still. MY PICK, inside my piece: the field is right in both and I change nothing; a
+    kill by the Keg is a kill and drops as one (the cap of Kegs on the field held: 1). The two clauses are the
+    contract builder's to turn (by the Keg's own hits; by the Kegs' ids): told to him with these lines.
+- BUILD ON ba0ae407: `npm run build`, 10:13:03 to 10:13:49 PM MT, alone: exit 0 (dist/ 1,030 files; 0 paths not
+  relative; 0 outside addresses that could be loaded).
+
+### NOT RUN (named)
+
+- Any stored ride replayed on ba0ae407 itself. MEASURED instead on 1a0391467461b78d737aaca4dfabe5abcda9c9f6 (branch
+  `agent/rider-held-strike`: this cure and the cure of O2842 over it), `node tools/replay.mjs`, 9:01:03 to 9:15:02
+  PM MT, alone: 16 of 23 equal at every checkpoint and at the end; the SAME SEVEN move as on d7fd4526, each at the
+  same checkpoint (the boss's chest; g45 below). So neither cure moves one of the 16; UNKNOWN for the seven past
+  their first difference, until they are stored anew at the sixth's join.
+- The whole test list; bots; the play proof; a browser.
+- tests/sim/integration/keg-ride.test.ts is under neither ba0ae407 nor the door's a9025696 (the contract builder's
+  word of 9:22 PM, MEASURED by his ls-tree and by mine): q46 named it in its list and vitest rode nothing for the
+  name. My mail to him of 8:07 PM said the judge was measured; that was wrong, corrected at 8:09 PM, and the
+  correction's own words ("keg-ride as it stands at a9025696") were wrong too. The judge is MEASURED now, above.
+
+### THE EVENING'S OTHER WORK, FOR THE ONE HISTORY
+
+**g45, THE SCRATCH RUN FOR THE SIXTH ROUND (5:27:42 to 7:08:21 PM MT, alone, niced; a join never pushed: d7fd4526 +
+the lords' dd219d48 + the elites' 3dff4a57 + the Land 7 builder's 3ba762a5).** MEASURED: plan-values 0, tsc 0, build
+0, skips PASS 157 of 157; vitest (tests/sim/rider, field, contract, integration, tests/lands whole and 8 files of
+tools, app and lords): 483 files, 479 passed, 4 failed; 7,086 tests passed, 4 failed, 9 expected fail, 37 skipped, 4
+todo. THE FOUR REDS, each a pin by ride and none a clause of a rule: tests/lands/la3/level-4-ride, level-6-ride,
+level-10-ride (the it.fails EXPECTED FAIL D6 no longer fails; the boss roles builder's, told; his one commit of tests
+goes in at the join) and tests/sim/integration/houndmaster-withdrawal-ride.test.ts l.278 (the contract builder's
+pin; he sets it once at the sixth's laying when I name its word there). STORED RIDES (`node tools/replay.mjs`): 16
+of 23 equal, SEVEN MOVE, each at the first chest of a boss the recorded knight took inside the wait (recorded
+beforeChest, played livePlay): replays/la1-5-all-seed-0 (checkpoint 55 of 143), replays/la7-5-all-seed-0 (51 of
+131), judged/la1-1-none-seed-20261202-phone-upright (60 of 114), judged/la1-10-all-seed-20261203-ipad (130 of 186),
+judged/la1-5-none-seed-20261202-phone-upright (102 of 136), judged/la1-5-none-seed-20261202-wide (50 of 139),
+judged/la1-5-none-seed-20261206-phone-upright (98 of 111). Mailed as rf53 (7:09 PM) to the lead and the landing
+builder. THE LEAD'S RULINGS ON IT: rf54 (7:17 PM), "bf290bc3 STAYS IN the fifth round; d7fd4526 goes in the sixth
+with its four pins"; the stored rides are stored anew once at the join.
+
+**THE SECOND SEAT OF THE SIXTH ROUND (the lead's rf50 and rf52: yes).** Over the sixth's join, on a scratch join that
+never lands: the enemies' new head, my d7fd4526 and the pins as their owners name them; I say what knots, replay the
+stored rides and list which move and whose each is, then tests/sim whole; I mend nothing of another owner. A first
+scratch join (the fifth's cut 6bdbadec + the enemies' f6d80445 + d7fd4526) closed with no knot; plan-values 0, tsc 0.
+The landing builder's word of 7:27 PM: f6d80445 is NOT to be laid; the enemies' builder names a new sha. WAITING for
+it and for the landing builder's head with the rides stored anew.
+
+**THE TWO TURNS OVER THE ENEMIES' HEAD (branch `agent/rider-turns-over-enemies` =
+4f4265d6f5188edce19576ce48305de5fc86b6a7, two commits of tests alone over his f6d80445; the lead's rf57: it comes to
+the sixth inside the enemies' builder's ONE new sha).** His mail of 6:56 PM named four reds of my folder on his head.
+- 5e04d4a1, tests/sim/rider/flanker-glide-ride.test.ts (row O2802, his roundKnight): the reader of the ride now knows
+  the way round the knight (the tangent to the circle of the two body radii about him, no wider than the goal stands
+  from him, on the goal's side; inside that circle, square to the line to him) and counts it apart; the clauses say
+  "straight, or round him". MY PICK, inside my test: a step round him is a step of the ride, not a step elsewhere.
+  REASON: his roundKnight's own head words say that way, and the test holds what it was written for (no step of a
+  ride or a glide heads anywhere but to its goal). No expected count is taken down; three expects are added.
+  MEASURED: 10 of 10; over the 24 rides riding 747 steps straight and 123 round him, 0 elsewhere; the glide 118 and
+  26, 0 elsewhere.
+- 4f4265d6, tests/sim/rider/field-zoom-level.ts (row O2253, his 7f986ea2: the kiter gathers no gems and never draws
+  a second weapon): rideLevel rides the bed's gatherer, `new EveryTickRider(j.seed, true)`. THE LEAD RULED IT (rf55
+  (2)): "YES, the whole-level rides of field-zoom-level may ride the gatherer in place of the kiter, that bed alone,
+  no other." The head of the file says why; it still holds what addendum 032 rule 7 asks (the level ridden to its
+  own end at every value on every judged window). No expect moved. MEASURED: the four windows and
+  field-zoom-ridden, 5 files, 26 of 26, 20 rides of 20 clear.
+- WHERE MEASURED: on the scratch join named above with the two files in the tree (7:38 to 7:56 PM); before the turns
+  tests/sim/rider and tests/sim/field whole there: 138 files, 136 passed, 2 failed (exactly these four clauses),
+  2,603 tests passed, 1 expected fail (7:25:37 to 7:37:45 PM). NOT RUN: the two files on f6d80445 by itself.
+
+**LOT 4 OF 7 OF THE FIFTH ROUND'S WHOLE READ (the lead's rf55 (1), the landing builder's order of 7:51 PM).**
+`npx vitest run --shard=4/7` on the join afdbda1a85a53b47ba82e147de19854bdfb04c4f (tree 013580a8), detached in my
+clone, niced, alone, nothing changed or committed. 7:58:12 to 8:35:58 PM MT; exit 1; 450 files, 407 passed, 43
+failed; 8,051 tests: 7,787 passed, 192 failed, 64 skipped, 5 todo, 3 expected fail. Of the 43: 34 files (173 tests)
+for want of assets-src (my clone holds its json and scripts, none of its pictures); 3 files (11 tests) of the stored
+kind (words-made; small-bar-ride l.208; land1-late-rides-painted l.61, the last STATED); 6 files (8 tests) that name
+no folder and no stored ride: tests/app/unscathed-block l.46, tests/app/lane-chevron-ride l.220 and l.229,
+tests/ui/resume-card-land-bound l.146, tests/sim/cards/outside-rides l.155, tests/lands/la8/called-marks-ride (two
+EXPECTED FAIL D8 that no longer fail), tests/lands/la3/level-6-ride (EXPECTED FAIL D6, the same). One mail to the
+landing builder with every red by file, line and first error line.
+ONE OF THEM MEETS MY OWN LINE: tests/app/unscathed-block.test.ts l.46 (the scaffold builder's measure d60b2caf5)
+expects the answer to a blocked hit to equal { landed: false, taken: 0, waived: false }; my cure 5ec7cfdb8 (inside
+bf290bc3; the contract's word RiderHitResult.blocked, by the lead's ruling of Dec 10, 9:50 AM MT) answers with
+`blocked: true` too. The two met first on the round's cut; my whole run g45 did not hold his file. The expect is his:
+told to him, with my reading (it takes `blocked: true`).
+
+**SAID NO:** floor reader 10's offer of a failing test for O2842 (6:43 PM): the row was covered twice already (the
+contract builder's judge and my own test).
+
+### SLIPS OF MY OWN, SAID
+
+- LOT 4, THE FIRST START (7:57:58 PM): I had moved dist/ and out/ aside by hand to have a clean tree, and out/ holds
+  three tracked files; the run was killed after 10 s, the files restored by `git checkout -- out`, and the lot ridden
+  from 7:58:12 PM on the clean tree (git status empty at its end). No count of the first start is used.
+- TWO STAMPS NOT READ FROM THE CLOCK: my lot's mail to the landing builder says 8:41 PM and its correction 8:43 PM;
+  the clock read 8:38 PM before them and 8:41:32 PM after, so they left at about 8:39 and 8:40 PM. And the sums of
+  that mail's sections A and C were wrong by one (corrected in the second mail: 6 files and 8 tests; 34 and 173).
+- The wrong "MEASURED" of my 8:07 PM mail to the contract builder, named above, corrected at 8:09 PM.
+- A LINE I HAD NOT MEASURED, WITHDRAWN (the lead's rf58 asked): at 9:16 PM I answered the landing builder's red of
+  tests/lands/la5/elite-cards.test.ts l.404 with "green 56 of 56 in lot 4". Lot 4 did not hold the file (no line of
+  it in the lot's log). The 56 of 56 is g45's, on the scratch join; of the fifth's join I had only read that the
+  file's blob equals the lords' turn. Four seats measured 3 red there. Said to the lead (rf59) and to him, 9:44 PM.
+- A THIRD STAMP NOT READ: my mail to the keeper says 9:19 PM and left at about 9:17 to 9:18 PM.
+- g50 (tests/sim/integration and tests/lands on 1a039146) was started at 9:18:02 PM and killed at about 9:18:45 PM
+  on the elites' builder's answer, since the cure under it was faulty: thrown away, no count of it used.
+
+**THE EVENING'S LATER WORK.** The landing builder's order of 9:42 PM, part 6 of 6 of the second list (86 files on
+82a27c9bf61b195c8541768756e095b4bdfadf82, fetched by the full sha, detached; nothing committed): `npm run data` exit
+0 (330 of 330), after I added six json files of 0.6 MB to my sparse set by the script's own line (the first start
+failed in 3 s for want of them: research/round7/compose/list/screens_menus.json, screens_run.json,
+research/round7/compose/rules.json, styles.json, icons.json, references/kit/kit_parts.json); the 86 in one run, alone,
+9:47:26 to 9:56:47 PM: 85 passed, 1 failed; 1,133 tests passed, 10 skipped, 1 expected fail. The one red is my
+clone's (tests/ui/binders/codex_bestiary.test.ts l.502, a beforeAll that wants the pictures of assets-src), red the
+same on aab567c1 with that file alone. Mailed to him at 9:57 PM. The scaffold builder cured tests/app/unscathed-block
+l.46 in his df3eb86d (the landing builder's word of 9:14 PM).
 
 ## Dec 10, 2026, 5:26 PM MT: THE ONE HEAD FOR THE ROUND AFTER (THE LEAD'S rf47 OF 4:40 PM): THE CHEST, THE BULWARK AND THE SECOND SNARE JOINED OVER THE CONTRACTS' cf7dac0d (MAIN caf5e0f3); THE WHOLE RUN OF THE LANDS AND THE INTEGRATION; WHAT IS NOT RUN
 
@@ -5625,6 +6018,7 @@ controller: he rides 0 deg at a tilt of 0.30; let go, the stick is back in 1 tic
 
 He stands: AS BUILT 180.0 deg from the way he rode in his last tenth of a second; W 180.0, S 0.0, T 0.0, T+ 0.0.
 
+
 ## Dec 6, 2026, 8:44 PM MT: THE PIECE FOR T55 OVER THE LANDED MAIN OF T54 (6315bbcc): merged, measured on its own tree
 
 Branch `agent/rider-field-o447`. THE MEASURED HEAD IS d9b959136f934e16caa4f65fc7f57920c29eeba9, the merge of main
@@ -6381,6 +6775,7 @@ The last whole run of mine is 832499f9's, before the merge, on the old main's da
 DISK: 1.6 GB free of 25 after the runs (df, 4:12 AM; said to the lead 3:31 AM, answered: merge in the first
 clone, no new clone). Thrown away for room: my old stills (dk-screens) and the second clone's dist/ and out/; no
 file of the repo. All runs of this entry rode in the first clone.
+
 
 ## Dec 6, 2026, 3:03 AM MT: B T51 1: the bound of the loop, B PIKE 1, and THE BAND OF A RING IS CLEAR
 
@@ -8892,6 +9287,7 @@ Orders: the contract's mail of 1:55 AM (THE FLIP: Hazard.shape and LaidShape.sha
 - THE PROBE (never committed: the contract's two lines turned by a script, `shape: AnyShape` to `shape: HazardShape` in Hazard of src/sim/contract/types.ts and in LaidShape of src/sim/contract/modules.ts, then `git checkout src/sim/contract`). MEASURED 5:10 AM MT: `npx tsc --noEmit -p .` exit 1, 584 lines of error in the whole tree, 0 of them in src/sim/rider, src/sim/field, tests/sim/rider or tests/sim/field (`rg "sim/rider|sim/field"`: no line). The most are the boss's and the enemies' tests (tests/sim/boss/lords/pharaoh-cards.test.ts 65, baron-cards 43, warden-cards 38; src/sim/enemies/elites/play.ts 11; src/sim/enemies/landrule.ts 5): theirs, told to nobody by me but the lead.
 - PICKS: none.
 - NOT DONE: the flip's whole run and hand-in (t39).
+
 
 ## Dec 4, 2026, 5:09 AM MT: 019 rides the walls' trial; its whole run on the union with the landed main; B GATES 1 on top of it, the gates' whole run
 

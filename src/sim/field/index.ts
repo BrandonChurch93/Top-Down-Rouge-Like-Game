@@ -667,7 +667,8 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
     own.flyGemAge = own.flyGems.map((id) => fly.get(id)!);
   } else if (kind === PICKUP.keg) {
     // Kills the visible ordinary enemies, helpers too; an elite, a giant, a boss and a lord take one hit of
-    // min(max health x share, cap) by the pairs of keg_large_hit_by_class (BALANCE-build.md l.124).
+    // min(max health x share, cap) by the pairs of keg_large_hit_by_class, the share raised by the Rot the
+    // body carries and the cap not (BALANCE-build.md l.124).
     const pairs = ctx.data.numbers('keg_large_hit_by_class');
     const largeOrder = ['elite', 'giant', 'boss', 'lord'];
     for (const e of [...state.enemies]) {
@@ -689,7 +690,20 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
       // CONTRACT 2, for a frontal guard: a keg's blast is an area hit and comes from where the keg lay
       // (ENEMIES-behaviours.md l.163, "area hits ... bypass guard"; the manager's ruling of Dec 2, 2026,
       // 10:43 PM MT, Part 1 point 1: "A keg's blast is one too").
-      else ctx.modules.enemies.damage(state, ctx, { enemyId: e.id, amount: Math.min(e.maxHp * pairs[large * 2]!, pairs[large * 2 + 1]!), weapon: PICKUP.keg, crit: false, kind: 'area', from: { x: at.x, y: at.y } });
+      else {
+        // ROW O2883 (BALANCE-build.md l.124, "Rot can amplify up to the same listed HP cap"; l.90, "All
+        // non-scripted damage gains the strongest unexpired bonus"): the share of a body that carries Rot is
+        // raised by its Rot's bonus, and the cap of its class holds the raised hit as it holds the plain one.
+        // The bonus is the weapons' to say (contract, WeaponsModule.rot: "the strongest unexpired bonus of
+        // Rot on this body now ... The door lays no bonus and no cap: the asker does").
+        // PICK (BALANCE-build.md l.90 names the norm, status_rot_damage_taken, and a larger row of the
+        // evolved Flail that only the weapons' bag knows; src/sim/contract/modules.ts, WeaponsModule.rot,
+        // "Absent = the asker's own stand-in"): with a weapons' module that gives no door, a body that shows
+        // Rot (Enemy.shown, E14) takes the norm, which is low under an evolved row and never high. To undo:
+        // the words after `??` below, once every weapons' module gives the door.
+        const bonus = ctx.modules.weapons.rot?.(state, ctx, e.id) ?? ((e.shown ?? []).includes('rot') ? ctx.data.number('status_rot_damage_taken') : 0);
+        ctx.modules.enemies.damage(state, ctx, { enemyId: e.id, amount: Math.min(e.maxHp * pairs[large * 2]! * (1 + bonus), pairs[large * 2 + 1]!), weapon: PICKUP.keg, crit: false, kind: 'area', from: { x: at.x, y: at.y } });
+      }
     }
   } else if (kind === PICKUP.phial) {
     // The Stillwater Phial (BALANCE-build.md l.125; GAME-PLAN-systems.md l.127, "Freezes ordinary enemies on

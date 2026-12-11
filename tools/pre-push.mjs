@@ -55,7 +55,8 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { AS_MARKED_ENDING, asMarkedPathOf } from './lib/as-marked-reporter.mjs';
 import { boundOf, hostOf, NOT_MEASURED, redsOf } from './lib/gate-host.mjs';
 import { testsOf } from './lib/gate2.mjs';
 
@@ -82,6 +83,12 @@ export const PRE_PUSH = {
   left: [
     { file: 'tests/tools/build-same.test.ts', reads: 'build', why: 'one test that bundles the site twice, 40.9 s of the 73 s of tests/tools (MEASURED on b83a273d); only what the bundle takes in can move it' },
   ],
+  /**
+   * The tests that failed as marked (`it.fails`): the reporter that lists them, from the repo's root, how its
+   * list ends after the path of the report by name, and how many of them a line names before it says "and N
+   * more". A working value of this tool; no number of the game.
+   */
+  asMarked: { reporter: 'tools/lib/as-marked-reporter.mjs', ending: AS_MARKED_ENDING, named: 3 },
   /** Where the head names its data set, the folders of the stored rides, and the word that lets a move by. */
   manifest: 'src/data/MANIFEST.json',
   stored: ['replays', 'judged'],
@@ -92,6 +99,28 @@ export const PRE_PUSH = {
 export const READS = ['tree', 'record', 'register', 'stored rides', 'build'];
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** The reporter of the tests failed as marked, by its whole path: the runner takes a reporter of a file so. */
+const AS_MARKED_REPORTER = fileURLToPath(new URL(`../${PRE_PUSH.asMarked.reporter}`, import.meta.url));
+
+/**
+ * The tests of a run that failed as marked, read from the list the reporter wrote beside the report by
+ * name: each with its file from the repo's root and its titles. Where the list is not read `asMarked` is
+ * null and `asMarkedFault` says why. Nothing is run.
+ * @param {string} reportPath @param {string} root
+ * @returns {{ asMarked: { file: string, titles: string[] }[] | null, asMarkedFault: string | null }}
+ */
+export function asMarkedOf(reportPath, root) {
+  const path = asMarkedPathOf(reportPath);
+  const front = root.endsWith('/') ? root : `${root}/`;
+  try {
+    const rows = JSON.parse(readFileSync(path, 'utf8')).asMarked;
+    if (!Array.isArray(rows) || !rows.every((r) => typeof r?.file === 'string' && Array.isArray(r?.titles))) return { asMarked: null, asMarkedFault: `the list ${path} holds no list of tests` };
+    return { asMarked: rows.map((r) => ({ file: r.file.startsWith(front) ? r.file.slice(front.length) : r.file, titles: r.titles.map(String) })), asMarkedFault: null };
+  } catch (e) {
+    return { asMarked: null, asMarkedFault: `the list ${path}: ${e instanceof Error ? e.message.split('\n')[0] : String(e)}` };
+  }
+}
 
 /**
  * The line the step rides: the runner of the tests over one folder, niced, with its own print and a report
@@ -105,7 +134,7 @@ export function commandOf(folder, reportPath, files, left) {
   const without = (left ?? []).flatMap((file) => ['--exclude', file]);
   return {
     program: 'nice',
-    args: ['npx', 'vitest', 'run', ...over, ...without, '--reporter=default', '--reporter=json', `--outputFile.json=${reportPath}`],
+    args: ['npx', 'vitest', 'run', ...over, ...without, '--reporter=default', '--reporter=json', `--outputFile.json=${reportPath}`, `--reporter=${AS_MARKED_REPORTER}`],
     words: `nice npx vitest run ${[...over, ...without].join(' ')}`,
   };
 }
@@ -145,11 +174,18 @@ export function testFilesOf(root, folder) {
  * step also refuses where the report was not read, holds no test, or lacks a test file that stands under
  * the folder, so that a green line is never said of tests that did not ride. Easy to undo: the three
  * refusals so marked below.
- * @param {{ folder: string, files?: string[], left?: string[], code: number | null, report: any, root: string, onDisk: string[], fault?: string | null }} m
+ * The tests that failed as marked (`it.fails`; the report by name calls them passed) are counted apart from
+ * the passed and named, where the caller gives them (`asMarkedOf`): the first line then holds their count
+ * between the passed and the failed, and a line of its own names them. Where none failed as marked the lines
+ * read to the letter as they did; where the caller says the list was not read (null), a line says so and
+ * they stand among the passed. Neither line refuses anything.
+ * @param {{ folder: string, files?: string[], left?: string[], code: number | null, report: any, root: string, onDisk: string[], fault?: string | null, asMarked?: { file: string, titles: string[] }[] | null, asMarkedFault?: string | null }} m
  *   `left` the files of the folder the run was without (leftOf): named in a line, and not held against it;
+ *   `asMarked` the tests that failed as marked, their files from the repo's root (not given: not asked);
  *   `files` the files the run was over where it was not a folder's (the guards); `code` the runner's exit code (null: it did not start or was killed); `report` its parsed JSON report or
  *   null; `onDisk` the test files under the folder; `fault` what kept the run or its report from being read
- * @returns {{ ok: boolean, counts: { files: number, filesFailed: number, tests: number, passed: number, failed: number, skipped: number, todo: number } | null, lines: string[] }}
+ * @returns {{ ok: boolean, counts: { files: number, filesFailed: number, tests: number, passed: number, failed: number, skipped: number, todo: number } | null, lines: string[], asMarked?: { file: string, titles: string[] }[] | null }}
+ *   `asMarked` those of the list that the report holds as passed, in the report's order (null: not read)
  */
 export function verdictOf(m) {
   const left = m.left ?? [];
@@ -160,22 +196,35 @@ export function verdictOf(m) {
     return { ok: false, counts: null, lines: [`${head}; no report by name`, `REFUSED: no report of the tests was read${m.fault ? ` (${m.fault})` : ''}: no push`] };
   }
   const tests = testsOf(m.report, m.root);
+  // A test of the list counts apart only where the report holds it as passed: by its file and its titles.
+  const keyOf = (t) => JSON.stringify([t.file, t.titles]);
+  const listed = new Set((m.asMarked ?? []).map(keyOf));
+  const marked = tests.filter((t) => t.status === 'passed' && listed.has(keyOf(t))).map((t) => ({ file: t.file, titles: t.titles }));
+  const asMarked = m.asMarked === undefined ? undefined : m.asMarked === null ? null : marked;
+  const said = m.folder.replace(/\/+$/, '');
   const files = m.report.testResults;
   const of = (status) => tests.filter((t) => t.status === status).length;
   const counts = {
     files: files.length,
     filesFailed: files.filter((f) => f.status === 'failed').length,
     tests: tests.length,
-    passed: of('passed'),
+    passed: of('passed') - marked.length,
     failed: of('failed'),
     skipped: 0,
     todo: of('todo'),
   };
-  counts.skipped = counts.tests - counts.passed - counts.failed - counts.todo;
+  counts.skipped = counts.tests - counts.passed - marked.length - counts.failed - counts.todo;
   const lines = [
     `${head}; ${plural(counts.files, 'file')} (${counts.files - counts.filesFailed} passed, ${counts.filesFailed} failed); ` +
-      `${plural(counts.tests, 'test')}: ${counts.passed} passed, ${counts.failed} failed, ${counts.skipped} skipped, ${counts.todo} todo`,
+      `${plural(counts.tests, 'test')}: ${counts.passed} passed, ${marked.length > 0 ? `${marked.length} failed as marked (it.fails), ` : ''}${counts.failed} failed, ${counts.skipped} skipped, ${counts.todo} todo`,
   ];
+  if (marked.length > 0) {
+    const names = marked.slice(0, PRE_PUSH.asMarked.named).map((t) => `${t.file} > ${t.titles.join(' > ')}`);
+    lines.push(`${said}: ${plural(marked.length, 'test')} failed as marked (it.fails), counted apart from the passed: ` +
+      `${names.join('; ')}${marked.length > names.length ? ` and ${marked.length - names.length} more` : ''}`);
+  } else if (asMarked === null) {
+    lines.push(`${said}: the tests that failed as marked (it.fails) were NOT READ apart${m.asMarkedFault ? ` (${m.asMarkedFault})` : ''}: they stand among the passed`);
+  }
   if (left.length > 0) {
     lines.push(`${m.folder}: ${plural(left.length, 'test file')} left to the step after a push, not ridden here (${left.join(', ')}): ` +
       `node tools/after-push.mjs <main> --ride rides ${left.length === 1 ? 'it' : 'them'}`);
@@ -193,7 +242,7 @@ export function verdictOf(m) {
   const front = m.root.endsWith('/') ? m.root : `${m.root}/`;
   const rode = new Set(files.map((f) => (String(f.name).startsWith(front) ? String(f.name).slice(front.length) : String(f.name))));
   const lacking = (m.onDisk ?? []).filter((f) => !rode.has(f) && !left.includes(f));
-  const refuse = (words) => { lines.push(`REFUSED: ${words}`); return { ok: false, counts, lines }; };
+  const refuse = (words) => { lines.push(`REFUSED: ${words}`); return { ok: false, counts, lines, ...(asMarked === undefined ? {} : { asMarked }) }; };
   if (reds.length > 0) return refuse(`${plural(reds.length, 'red')} in ${line}, exit code ${m.code ?? 'none'}: no push`);
   if (m.code !== 0) return refuse(`the run ended with exit code ${m.code ?? 'none'} and its report names no red${m.fault ? ` (${m.fault})` : ''}: read its print; no push`);
   // (a refusal of the reading marked above this function)
@@ -202,7 +251,7 @@ export function verdictOf(m) {
   if (lacking.length > 0) return refuse(`${plural(lacking.length, 'test file')} of ${m.folder} did not ride (${lacking.join(', ')}): no push`);
   if (bound.state === NOT_MEASURED) return refuse(`${NOT_MEASURED}: a test that did not run says this host could not ride it, which is no pass: no push`);
   lines.push('PASS: the push may go');
-  return { ok: true, counts, lines };
+  return { ok: true, counts, lines, ...(asMarked === undefined ? {} : { asMarked }) };
 }
 
 /**
@@ -453,7 +502,7 @@ export async function main(argv) {
     } catch (e) {
       fault ??= `the report ${reportPath}: ${e instanceof Error ? e.message : String(e)}`;
     }
-    return { folder, seconds, verdict: (files ? guardsVerdictOf : verdictOf)({ folder, files, left, code: r.status, report, root, onDisk, fault }) };
+    return { folder, seconds, verdict: (files ? guardsVerdictOf : verdictOf)({ folder, files, left, code: r.status, report, root, onDisk, fault, ...asMarkedOf(reportPath, root) }) };
   });
   const ended = new Date();
   rmSync(dir, { recursive: true, force: true });

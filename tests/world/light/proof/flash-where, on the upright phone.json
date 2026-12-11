@@ -1,0 +1,614 @@
+{
+ "made": "python3 tests/world/light/dev/flash-where.py out/work/light/film-upright --of on the upright phone --see tests/world/light/dev/flash-where-seen-upright.txt",
+ "film": "node tests/world/light/dev/light-film.mjs --ride judged/la1-1-none-seed-20261203-phone-upright.json --from 30000 --steps 180 --window phoneUpright --ways today,plain,eased --offers tests/world/light/dev/film-way-a-slower-fall.json,tests/world/light/dev/film-way-b-a-weaker-light.json,tests/world/light/dev/film-way-c-slower-and-weaker.json --out out/work/light/film-upright",
+ "ride": "judged/la1-1-none-seed-20261203-phone-upright.json",
+ "steps": [
+  30000,
+  30179
+ ],
+ "window": [
+  1179,
+  2556
+ ],
+ "drawing": "software (SwiftShader)",
+ "blockPx": 60,
+ "theGameAsItIs": {
+  "pxOfBlocksWithThreeOrMore": 100800,
+  "pxOfBlocksWithMoreThanThree": 57600
+ },
+ "ways": {
+  "plain": {
+   "look": {
+    "weapon": {
+     "colour": [
+      1,
+      0.78,
+      0.5
+     ],
+     "reachL": 3,
+     "gain": 0.3
+    },
+    "most": 0.3,
+    "ease": null
+   },
+   "pxOfBlocksWithThreeOrMore": 129600,
+   "pxOfBlocksWithMoreThanThree": 50400,
+   "pxAddedToTheGamesOwn": 43200,
+   "pxOfTheGamesOwnTakenAway": 14400,
+   "whatTheLightAddsAlone": {
+    "pxOfBlocksWithOneFlashOrMoreInASecond": 900000,
+    "pxOfBlocksWithThreeOrMore": 0,
+    "mostFlashesOfABlockInASecond": 2,
+    "largestSwingOfABlock": 0.211,
+    "pxOfBlocksSwingingATenthOrMore": 1245600
+   },
+   "theAddedBlocks": [
+    {
+     "fromTheViewsMiddlePx": [
+      160,
+      -408
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.216,
+     "itsSwingInTheGameAsItIs": 0.148,
+     "theLightAddsAtTheMost": 0.124,
+     "theLightAddsAtTheLeast": -0.0,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 2
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -19,
+      -348
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 0,
+     "itsSwing": 0.224,
+     "itsSwingInTheGameAsItIs": 0.117,
+     "theLightAddsAtTheMost": 0.136,
+     "theLightAddsAtTheLeast": -0.01,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 2
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      40,
+      -348
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.261,
+     "itsSwingInTheGameAsItIs": 0.183,
+     "theLightAddsAtTheMost": 0.141,
+     "theLightAddsAtTheLeast": -0.0,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 2
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      160,
+      -348
+     ],
+     "flashesInItsWorstSecond": 4,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.28,
+     "itsSwingInTheGameAsItIs": 0.237,
+     "theLightAddsAtTheMost": 0.132,
+     "theLightAddsAtTheLeast": -0.0,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 2
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      220,
+      -348
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.367,
+     "itsSwingInTheGameAsItIs": 0.285,
+     "theLightAddsAtTheMost": 0.127,
+     "theLightAddsAtTheLeast": -0.043,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -379,
+      -228
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.285,
+     "itsSwingInTheGameAsItIs": 0.217,
+     "theLightAddsAtTheMost": 0.139,
+     "theLightAddsAtTheLeast": -0.057,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -139,
+      -228
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.285,
+     "itsSwingInTheGameAsItIs": 0.235,
+     "theLightAddsAtTheMost": 0.147,
+     "theLightAddsAtTheLeast": -0.005,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 2
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -559,
+      -108
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.593,
+     "itsSwingInTheGameAsItIs": 0.603,
+     "theLightAddsAtTheMost": 0.146,
+     "theLightAddsAtTheLeast": -0.002,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      280,
+      132
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.239,
+     "itsSwingInTheGameAsItIs": 0.198,
+     "theLightAddsAtTheMost": 0.14,
+     "theLightAddsAtTheLeast": -0.003,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 2
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -319,
+      372
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 0,
+     "itsSwing": 0.165,
+     "itsSwingInTheGameAsItIs": 0.084,
+     "theLightAddsAtTheMost": 0.143,
+     "theLightAddsAtTheLeast": 0.009,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -79,
+      492
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.283,
+     "itsSwingInTheGameAsItIs": 0.207,
+     "theLightAddsAtTheMost": 0.137,
+     "theLightAddsAtTheLeast": -0.036,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      100,
+      612
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.185,
+     "itsSwingInTheGameAsItIs": 0.151,
+     "theLightAddsAtTheMost": 0.126,
+     "theLightAddsAtTheLeast": -0.01,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    }
+   ]
+  },
+  "eased": {
+   "look": {
+    "weapon": {
+     "colour": [
+      1,
+      0.78,
+      0.5
+     ],
+     "reachL": 3,
+     "gain": 0.3
+    },
+    "most": 0.3,
+    "ease": {
+     "riseS": 0.05,
+     "fallS": 0.1
+    }
+   },
+   "pxOfBlocksWithThreeOrMore": 115200,
+   "pxOfBlocksWithMoreThanThree": 46800,
+   "pxAddedToTheGamesOwn": 28800,
+   "pxOfTheGamesOwnTakenAway": 14400,
+   "whatTheLightAddsAlone": {
+    "pxOfBlocksWithOneFlashOrMoreInASecond": 795600,
+    "pxOfBlocksWithThreeOrMore": 0,
+    "mostFlashesOfABlockInASecond": 2,
+    "largestSwingOfABlock": 0.211,
+    "pxOfBlocksSwingingATenthOrMore": 1170000
+   },
+   "theAddedBlocks": [
+    {
+     "fromTheViewsMiddlePx": [
+      160,
+      -348
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.279,
+     "itsSwingInTheGameAsItIs": 0.237,
+     "theLightAddsAtTheMost": 0.131,
+     "theLightAddsAtTheLeast": -0.0,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -139,
+      -228
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.285,
+     "itsSwingInTheGameAsItIs": 0.235,
+     "theLightAddsAtTheMost": 0.147,
+     "theLightAddsAtTheLeast": -0.005,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      400,
+      -168
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.187,
+     "itsSwingInTheGameAsItIs": 0.163,
+     "theLightAddsAtTheMost": 0.101,
+     "theLightAddsAtTheLeast": -0.002,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -559,
+      -108
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.593,
+     "itsSwingInTheGameAsItIs": 0.603,
+     "theLightAddsAtTheMost": 0.146,
+     "theLightAddsAtTheLeast": -0.002,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      280,
+      132
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.209,
+     "itsSwingInTheGameAsItIs": 0.198,
+     "theLightAddsAtTheMost": 0.132,
+     "theLightAddsAtTheLeast": -0.003,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 2
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -319,
+      372
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 0,
+     "itsSwing": 0.165,
+     "itsSwingInTheGameAsItIs": 0.084,
+     "theLightAddsAtTheMost": 0.143,
+     "theLightAddsAtTheLeast": 0.01,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -79,
+      492
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.271,
+     "itsSwingInTheGameAsItIs": 0.207,
+     "theLightAddsAtTheMost": 0.137,
+     "theLightAddsAtTheLeast": -0.022,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      100,
+      612
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.185,
+     "itsSwingInTheGameAsItIs": 0.151,
+     "theLightAddsAtTheMost": 0.122,
+     "theLightAddsAtTheLeast": -0.01,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    }
+   ]
+  },
+  "film-way-a-slower-fall": {
+   "look": {
+    "weapon": {
+     "colour": [
+      1,
+      0.78,
+      0.5
+     ],
+     "reachL": 3,
+     "gain": 0.3
+    },
+    "most": 0.3,
+    "ease": {
+     "riseS": 0.05,
+     "fallS": 0.4
+    }
+   },
+   "pxOfBlocksWithThreeOrMore": 108000,
+   "pxOfBlocksWithMoreThanThree": 46800,
+   "pxAddedToTheGamesOwn": 21600,
+   "pxOfTheGamesOwnTakenAway": 14400,
+   "whatTheLightAddsAlone": {
+    "pxOfBlocksWithOneFlashOrMoreInASecond": 766800,
+    "pxOfBlocksWithThreeOrMore": 0,
+    "mostFlashesOfABlockInASecond": 2,
+    "largestSwingOfABlock": 0.211,
+    "pxOfBlocksSwingingATenthOrMore": 1188000
+   },
+   "theAddedBlocks": [
+    {
+     "fromTheViewsMiddlePx": [
+      -139,
+      -228
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.256,
+     "itsSwingInTheGameAsItIs": 0.235,
+     "theLightAddsAtTheMost": 0.147,
+     "theLightAddsAtTheLeast": 0.004,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      400,
+      -168
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.192,
+     "itsSwingInTheGameAsItIs": 0.163,
+     "theLightAddsAtTheMost": 0.105,
+     "theLightAddsAtTheLeast": -0.002,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -559,
+      -108
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.593,
+     "itsSwingInTheGameAsItIs": 0.603,
+     "theLightAddsAtTheMost": 0.146,
+     "theLightAddsAtTheLeast": -0.002,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 1
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      280,
+      132
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.221,
+     "itsSwingInTheGameAsItIs": 0.198,
+     "theLightAddsAtTheMost": 0.132,
+     "theLightAddsAtTheLeast": -0.003,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 2
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      -79,
+      492
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.271,
+     "itsSwingInTheGameAsItIs": 0.207,
+     "theLightAddsAtTheMost": 0.137,
+     "theLightAddsAtTheLeast": -0.009,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      100,
+      612
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.185,
+     "itsSwingInTheGameAsItIs": 0.151,
+     "theLightAddsAtTheMost": 0.122,
+     "theLightAddsAtTheLeast": -0.01,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    }
+   ]
+  },
+  "film-way-b-a-weaker-light": {
+   "look": {
+    "weapon": {
+     "colour": [
+      1,
+      0.78,
+      0.5
+     ],
+     "reachL": 3,
+     "gain": 0.2
+    },
+    "most": 0.2,
+    "ease": {
+     "riseS": 0.05,
+     "fallS": 0.1
+    }
+   },
+   "pxOfBlocksWithThreeOrMore": 100800,
+   "pxOfBlocksWithMoreThanThree": 46800,
+   "pxAddedToTheGamesOwn": 10800,
+   "pxOfTheGamesOwnTakenAway": 10800,
+   "whatTheLightAddsAlone": {
+    "pxOfBlocksWithOneFlashOrMoreInASecond": 122400,
+    "pxOfBlocksWithThreeOrMore": 0,
+    "mostFlashesOfABlockInASecond": 1,
+    "largestSwingOfABlock": 0.159,
+    "pxOfBlocksSwingingATenthOrMore": 457200
+   },
+   "theAddedBlocks": [
+    {
+     "fromTheViewsMiddlePx": [
+      -139,
+      -228
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.269,
+     "itsSwingInTheGameAsItIs": 0.235,
+     "theLightAddsAtTheMost": 0.093,
+     "theLightAddsAtTheLeast": -0.02,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      280,
+      132
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.215,
+     "itsSwingInTheGameAsItIs": 0.198,
+     "theLightAddsAtTheMost": 0.083,
+     "theLightAddsAtTheLeast": -0.003,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      100,
+      612
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.165,
+     "itsSwingInTheGameAsItIs": 0.151,
+     "theLightAddsAtTheMost": 0.076,
+     "theLightAddsAtTheLeast": -0.01,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    }
+   ]
+  },
+  "film-way-c-slower-and-weaker": {
+   "look": {
+    "weapon": {
+     "colour": [
+      1,
+      0.78,
+      0.5
+     ],
+     "reachL": 3,
+     "gain": 0.2
+    },
+    "most": 0.2,
+    "ease": {
+     "riseS": 0.05,
+     "fallS": 0.4
+    }
+   },
+   "pxOfBlocksWithThreeOrMore": 104400,
+   "pxOfBlocksWithMoreThanThree": 46800,
+   "pxAddedToTheGamesOwn": 14400,
+   "pxOfTheGamesOwnTakenAway": 10800,
+   "whatTheLightAddsAlone": {
+    "pxOfBlocksWithOneFlashOrMoreInASecond": 118800,
+    "pxOfBlocksWithThreeOrMore": 0,
+    "mostFlashesOfABlockInASecond": 1,
+    "largestSwingOfABlock": 0.159,
+    "pxOfBlocksSwingingATenthOrMore": 432000
+   },
+   "theAddedBlocks": [
+    {
+     "fromTheViewsMiddlePx": [
+      -139,
+      -228
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.249,
+     "itsSwingInTheGameAsItIs": 0.235,
+     "theLightAddsAtTheMost": 0.093,
+     "theLightAddsAtTheLeast": -0.001,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      400,
+      -168
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 2,
+     "itsSwing": 0.178,
+     "itsSwingInTheGameAsItIs": 0.163,
+     "theLightAddsAtTheMost": 0.067,
+     "theLightAddsAtTheLeast": -0.002,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      280,
+      132
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.227,
+     "itsSwingInTheGameAsItIs": 0.198,
+     "theLightAddsAtTheMost": 0.083,
+     "theLightAddsAtTheLeast": -0.003,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    },
+    {
+     "fromTheViewsMiddlePx": [
+      100,
+      612
+     ],
+     "flashesInItsWorstSecond": 3,
+     "inTheGameAsItIs": 1,
+     "itsSwing": 0.165,
+     "itsSwingInTheGameAsItIs": 0.151,
+     "theLightAddsAtTheMost": 0.076,
+     "theLightAddsAtTheLeast": -0.01,
+     "flashesOfWhatTheLightAddsAloneInItsWorstSecond": 0
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - where the light adds a block that flashes, and three offers, on the upright phone - 2424x1873.jpg",
+   "bytes": 1639162,
+   "quality": 90,
+   "size": [
+    2424,
+    1873
+   ]
+  }
+ ],
+ "label": "MEASURED on these pictures: one run of steps, one window, software drawing, JPEG pictures. Relative luminance by the web guide's formula."
+}

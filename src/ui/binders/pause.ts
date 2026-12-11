@@ -12,6 +12,7 @@ import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
 import { layClear } from './g2/prompt-clear';
+import { layPromptLines } from './g2/prompt-lines';
 import { layCells, layLines, topIn } from './g2/row-lines';
 import { STAT_PLATE } from '../strip-words';
 
@@ -280,6 +281,9 @@ const bindPaused: Binder = (elements, { state, screen, file, ui }) => {
   rowLines(elements, file);
   if (screen !== 'pause') bindPrompt(elements, state, ui);
 };
+/** The Pause itself, the first screen of this binder; and the words of the prompts over it that say the gold the ride keeps (`bindPrompt` sets the figure of each). */
+const PAUSE: string = screens[0];
+const GOLD_WORDS: readonly string[] = ['run.pause.leave_end_desc', 'run.pause.restart_desc', 'run.pause.restart_kept'];
 /**
  * THE POINTED RULE (the look sample's lines chest 281 and defeat 98; src/ui/pointed-rule.ts): after the tree is
  * laid, every rule of it that stands in for the kit's pointed divider is the kit's three parts, in its own box.
@@ -289,6 +293,8 @@ const bindPaused: Binder = (elements, { state, screen, file, ui }) => {
  */
 export const bind: Binder = (elements, ctx) => {
   bindPaused(elements, ctx);
+  // The words of a prompt that say the gold the ride keeps stand at their full size on the lines they need (./g2/prompt-lines.ts; row O2284).
+  if (ctx.screen !== PAUSE) layPromptLines(elements, ctx.file, GOLD_WORDS);
   // A prompt over the Pause stands clear of the head of the Pause dimmed under it (./g2/prompt-clear.ts; row O1750 (a)).
   layClear(elements, ctx.file);
   layPointedRules(elements);

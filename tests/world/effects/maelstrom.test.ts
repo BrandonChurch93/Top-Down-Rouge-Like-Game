@@ -50,7 +50,7 @@ const EMBERS = `${FIREBALL_PART}/embers`;
 function framesOf(part: string): Map<string, { wL: number; hL: number; ax: number; ay: number }> {
   const read = readPart(join(ROOT, 'assets-src', part)) as { part: unknown; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
-  const frames = (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
+  const frames = (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
   return new Map(frames.map((f) => [f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay }]));
 }
 const HORN_FRAMES = framesOf(HORN_PART), TRAIL_FRAMES = framesOf(TRAIL_PART);

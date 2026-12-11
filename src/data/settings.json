@@ -5930,6 +5930,19 @@
     "raw": "0.50",
     "value": 0.5
   },
+  "revive_prompt_ring_across_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3 L",
+    "unitInValue": "L",
+    "value": 3
+  },
+  "revive_prompt_ring_points": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "four",
+    "value": 4
+  },
   "revive_push_distance_l": {
     "cell": "3.0, 2.0",
     "kind": "number",

@@ -126,7 +126,8 @@ describe('Breaker Charge (card B1)', () => {
     const start = at(b.pos, aim, hurt);
     expect(h.phase).toBe('tell');
     expect(h.class).toBe('Heavy');
-    expect(h.shape.kind).toBe('capsule');
+    // The lane is told by its card's rectangle, the contract's box (lane.ts, laneTold; the row O779).
+    expect(h.shape.kind).toBe('box');
     expect(own(f).lane).toBeCloseTo(length);
     expect(own(f).toWall).toBe(false);
     // Along the lane, and across it to the body's width.

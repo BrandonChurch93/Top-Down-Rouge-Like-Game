@@ -18,6 +18,7 @@
 // The pages here are made up, a few bytes a picture: nothing of the game is typed.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { at } from '../../tools/lib.mjs';
 import { SAVE_WORD, windowsAsked } from '../../tools/lib/game-page.mjs';
 import { SEAM } from '../../tools/playproof.mjs';

@@ -136,14 +136,47 @@ export function ringLeft(item: WorldItem, sink: Pick<WorldSink, 'now'>): number 
 }
 
 /**
+ * WHICH OF THE SCENE'S TWO LISTINGS AN ITEM IS (kit/REQUESTS.md R192, my request of Dec 6, 2026, 4:04 AM MT;
+ * src/contracts/world.ts, WorldItem.over, the contract builder's 88cec705 and the scene builder's 5606db2d of
+ * Dec 11, 2026: "The FIRST listing lies under the bodies and the knight and says no word; the SECOND lies over
+ * them ... and on it, and on it alone, `over` is true"). Read through a narrow type until the contract's rev
+ * that holds the word stands under this tree; then `item.over` says the same. Never written here.
+ */
+export function isOver(item: WorldItem): boolean {
+  return (item as { readonly over?: true | undefined }).over === true;
+}
+
+/**
  * The painter of the ring. `bandL`: the L one width of the trail's band stands for in its picture
  * (index.ts, trailBandL: the trail's own part.json). `embersPartL`: the radius the Fireball's part is cut for
  * (its part's setting, read by name by whoever names this painter).
+ *
+ * `twice` (R192): the scene lists this ring twice, and the ring is laid in two halves. On the item WITHOUT the
+ * word (under the bodies and the knight): the FAR half, the chords that stand up the screen from the ring's
+ * middle or across its row, and the embers of the birth. On the item WITH the word (over them): the NEAR half,
+ * the chords that lie wholly at or down the screen from the middle. So the knight and a body stand IN the ring: the far flame behind
+ * them, the near flame before their feet. MY PICKS (a gap of the plan inside this file; the lead's rule 24):
+ *  - a chord goes whole to one item: no picture is cut, and the two items together lay each picture of the
+ *    whole ring once (tests/world/effects/pyre.test.ts holds it);
+ *  - the near half is the chords whose WHOLE seam lies at or down the screen from the ring's middle. A chord
+ *    that straddles the middle's row, at the two sides of the ring, stays under the bodies as before. REVISED
+ *    Dec 11, 2026 by the first pictures of the two halves in the game (assets-src/fx-pyre/proof,
+ *    pyre-twice-measures.json): by the seam's middle alone such a chord went to the near half, reached up over
+ *    the row by half its length (26 px at the most on the computer) and lay over the legs of a body standing
+ *    BEHIND the row, while the chord beside it lay under the same body;
+ *  - the embers of the birth, one picture about the knight, go under him: over him they stood as a blot on the
+ *    knight for the first steps of every ring.
+ * Not `twice` (the default): the ring whole on whatever item it is handed, the word unread: a shape the scene
+ * lists once (the Maelstrom's fire ring, maelstrom.ts) is the ring as it was. THE SCENE'S LISTING DECIDES
+ * WHICH: the line of the look `pyre_nova` alone is `twice` (weapons.ts), as the scene lists that ring alone
+ * twice (src/scenes/level/kinds.ts at 5606db2d). The two revs land together: with the scene's alone the whole
+ * ring stood twice, with this alone the near half stood nowhere.
  */
-export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, embersPartL: number): WorldPainter {
+export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, embersPartL: number, twice = false): WorldPainter {
   const FRONT = `${TRAIL_PART}/front`, EMBERS = `${FIREBALL_PART}/embers`;
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'ring') return;
+    const near = twice && isOver(item);
     const outer = item.size, inner = item.size2 ?? 0, band = outer - inner;
     if (!(band > 0) || !(bandL > 0)) return;
     const f = book(FRONT);
@@ -164,7 +197,7 @@ export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, e
     const born = clamp01((seam / reach - PYRE.birth.from) / (PYRE.birth.whole - PYRE.birth.from));
     const e = embersPartL > 0 ? book(EMBERS) : null;
     const lit = flareLaid(sink);
-    if (e && born < 1) {
+    if (e && born < 1 && !near) {
       const k = (outer + inner) / 2 / (PYRE.embers.midOfPart * embersPartL), a = (1 - born) * strength;
       sink.picture(EMBERS, item.x, item.y, e.wL * k, e.hL * k, 0, WHITE, a * PYRE.body, e.ax, e.ay, false);
       // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
@@ -188,6 +221,10 @@ export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, e
       for (let i = 0; i < n; i++) {
         const th = turn + (i * TURN) / n;
         const x = item.x + Math.cos(th) * seam, y = item.y + Math.sin(th) * seam;
+        // R192: the near half on the item over the bodies, the others on the item under them (y grows down the screen: src/contracts/world.ts l.103).
+        // A chord is of the near half where its WHOLE seam lies at or down the screen from the ring's middle: the seam runs along the ring, so it reaches
+        // up the screen from its own middle by half its length times the cosine of its place.
+        if (twice && (Math.sin(th) * seam >= (long / 2) * Math.abs(Math.cos(th))) !== near) continue;
         const odd = i % 2 !== 0;
         const flip = odd ? -1 : 1, tall = high * PYRE.heights[i % PYRE.heights.length]!;
         // the picture's length along the ring, its upper side (the flame) away from the knight

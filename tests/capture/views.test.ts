@@ -2,6 +2,7 @@
 // view lacks, the replay it comes from, its second as a step, the pictures of a clip. The files themselves
 // are written in the machine's Chromium (`node tools/views.mjs <unit>`), not here.
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import {
   CLIP, SCROLLS, SHAPE_NEAR, clipPictures, configWindows, kindOf, replayFitsWindow, replayMoments, replayOfView, secondOfStep, stepOfSecond,
   unitViews, viewFile, viewLacks, viewsOf,
