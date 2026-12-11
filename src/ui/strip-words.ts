@@ -1589,7 +1589,18 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   const whole = kit.window;
   const behindAll = (r: Rect): boolean => whole !== undefined && r.x <= FILL_HAIR_PX && r.y <= FILL_HAIR_PX && r.x + r.width >= whole.width - FILL_HAIR_PX && r.y + r.height >= whole.height - FILL_HAIR_PX;
   const under = (n: number): number => {
-    const mid = midOf(items[n]!.rect);
+    // A WORD A WINDOW CUTS STANDS ON THE THING UNDER THE PART OF IT IN SIGHT (row O2901 of work/OWED.md; tests/ui/list-words-follow.test.ts with the table of widths
+    // come: 6 red of 12 before this). A line of the Armoury's detail, told on two lines and set in the middle of its box, stood on its panel as a block, moved by
+    // the block's 5 to 8.2 px; at the one or two last places of the list's way before it left the window, the middle of its box stood over the window's top, past
+    // the panel: it stood on nothing, was a bare block left as laid, and leapt those 5 to 8.2 px (MEASURED by a probe, the iPad at Text size 150: place 712 on the
+    // panel, place 713 on nothing). The middle of a box that is out of sight is no place a player reads, and what lies there (a tab, a chip over the list) would
+    // count the list's word among its own for a pixel or two of the way.
+    // PICK (the rule of 1:00 PM names "its container" and no word a window cuts): the place a word stands at is the middle of its box brought into the part of it
+    // in sight. To undo: `mid` the middle of the box alone.
+    const self = items[n]!;
+    const part = self.kind === 'text' ? self.clip : undefined;
+    const box = midOf(self.rect);
+    const mid = part === undefined ? box : { x: Math.min(Math.max(box.x, part.x), part.x + part.width), y: Math.min(Math.max(box.y, part.y), part.y + part.height) };
     let first = -1;
     for (let i = n - 1; i >= 0; i -= 1) {
       const it = items[i]!;
