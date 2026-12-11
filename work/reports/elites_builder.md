@@ -2,6 +2,91 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 106: the twenty-second sweep; a row of the keeper's; two asks of other seats answered (Dec 11, 2026, 2:29 AM MT, clock read)
+
+Head: agent/elites-sweep 96975335dfa65dfd511869918ebe621677ad4612 (tree 99f2be02), the one child of d9aa5099;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+251, -1 by git show --stat; the one
+line taken is an import that gained a name); no src.
+
+MEASURED, the sweep (seed 22, 1:51:33 to 2:12:02 AM MT, alone): 40 changes no sweep had made, on lines drawn
+once before (34 of play.ts, 6 of cards.ts), each against the fast folder; 34 caught, 6 stood (all of
+play.ts); the files equal to the kept copies by cmp after it.
+
+HELD, three changes, 5 tests under "the twenty-second sweep" (6 with the fact below); each red with its
+change by /tmp/m3/red22.py, src put back by cmp:
+- l.657, `moved`, the way asked of the host for a rush's leading box ("host.way(e, m.ux * m.lead, m.uy *
+  m.lead)", the second "*" to "/"), red 2:26:30 AM, 2 tests (the rider up the ground's y, and on its
+  diagonal): "Triple Briar Lunge, Alpha Dire Wolf, tick 52: asked ... for a depth of 0.7 along (0, 1):
+  expected false to be true". ENEMIES-elites.md l.111, "Solid tree trunks or walls halt that lunge". The
+  bed's host reads the x of what it is asked and nothing of the y, so the y was held by nothing. The test
+  keeps every asking of the body's and, on each tick a rush is live, wants one of them to be the box's depth
+  along its locked bearing. BLIND where a card's depth is one length exactly (a "*" and a "/" by one are the
+  same): no card's is, by the red above, but nothing holds that it never will be. ONE CARD REFUSES on the
+  diagonal by its own When and is named in the test: the Judicator marches on the four axes alone (l.507).
+- l.1583, `seedPatch`, whose marks close the way round a snag ("h.phase !== 'spent' && !own(h)", the "&&"
+  to "||"), red 2:26:33 AM, 4 tests (a solid on each side, twice): "the other's mark spent on the tick:
+  expected [] to deeply equal [ 239 ]" and "expected +0 to be 1". l.111, "1.63 L to a damage shape". Two
+  halves, each its own red: a mark of another body that ENDS on the tick the snag is laid (the module turns
+  it spent by the clock before any body thinks; it lies in the state to the tick's end) leaves the snag;
+  and a live mark of the cast's own near the rim leaves it. MY FIRST WRITING of the first half was vacuous
+  and passed under the change: I laid the mark already spent, and the bed's step drops a spent mark before
+  the next tick's thought, so no thought ever met it. Found by the red run, written again as above.
+- l.1830, `made`, "a cooldown of 0 is a card never made" ("(bag.cds[at] ?? 0) > 0", to ">="), red 2:26:45
+  AM, 1 test: "Bile-Belly Troll, tick 414 of the beat that ends on 1493: no card: expected 1 to be -1".
+  ENEMIES-behaviours.md l.646 with the lead's ruling of Dec 9, 8:59 PM MT ("where the first card's When
+  holds, the first goes first"). All 37 tests of ./second-card-after-first.test.ts pass with the change:
+  what tells the two apart is a lesson's beat, where the second card is shown, the first never made and not
+  to be shown, the knight where both hold. As built no card begins until the beat is over, and then the
+  first; with the change the second begins in the beat. Each elite with a card that comes in a first's
+  stead is ridden (the count is not typed; the test wants more than none).
+
+CHANGE NOTHING, three; the probe's hash the same with each as without:
+- l.727, `tend`, a mark turned live ("h.phase === 'tell' && tick >= h.liveAt", to "!=="): STATED by reading,
+  no test: `tend` drops what is spent or gone first, and the module turns a tell live on its tick before any
+  body thinks (the bed's step does the same), so the line meets a mark that is live already or a tell not
+  yet due. NOT HELD by a test of its own.
+- l.2128, a root in a travelling strike ("h && h.own['form'] === 'rush'", to "||"): the bag holds rushes
+  alone in a travelling strike. HELD AS A FACT, new, "the twenty-second sweep: what a line of the hand
+  leans on".
+- l.2337, a loosed shot at a wall ("m.k === 'sweep' && m.walls === true", to "||"): every shot is a sweep
+  that walls end. HELD AS A FACT in the same test.
+THE PROBE (no test, committed nowhere, removed): every card of the 32, plain and veteran, the rider on the
+ground's x and on its diagonal, 21 ways (free; held three ticks in eleven; a wall across its way; a solid on
+its line from the card's second tick and from its twentieth; a root begun on twelve ticks; withdrawn at a
+warning on four): 2,646 plays, 1,081,836 readings, one hash, the same without a change and with each of the
+six. So it reached none of the three held above: its host's way reads no y, it lays no mark of another
+body, it has no lesson. A hash that does not move says little where the probe does not go.
+
+MEASURED on 96975335: the fast folder with tests/engine-math.test.ts (ended 2:27:58 AM), 66 files, 3208
+passed, 0 failed, 1 skipped; tsc --noEmit 0; node tools/skips.mjs --check 0; node tools/plan-values.mjs
+--check 0. NOT RUN: the whole npm test, the build, the real-loop and soak files, any ride.
+
+THE KEEPER'S ROW (1:52 AM MT, STATED by him): the glyph's rest after a withdrawal is O3035, rev 287
+(584a7a1f), a gap of the plan for the planning side, mine under the lead, my test on c4ab7ed0 named.
+
+ASKED BY THE BOSS ROLES BUILDER (1:56 AM MT, by the lead's br192 he sweeps the first land's bosses): my
+tool and my rule of CAUGHT. GIVEN: /tmp/m3/sweep/sweep.py and /tmp/m3/red21.py as files, the kinds of
+change, and the tool's weak sides as I know them: it runs no tsc; CAUGHT is the fast folder's exit code
+alone, so a change that breaks a file for another reason counts as caught (most rows name only "(file
+failed)"); a run past 300 s is killed and written TIMEOUT; the twin-line fault it once had, mended; what
+stands is read, probed, then held red and green.
+
+O2998, THE STANDARD UNDER A FREEZE (the lead's el43: "no cure and no failing test tonight"): floor reader 1
+asked my yes at 2:18 AM for a failing test the keeper had named to him, then pushed it: agent/fr1-o2998
+9be1237376c8bbadb3dd5a2dd921f9e0a3d76aab, one new file tests/sim/enemies/elites/standard-cooldown-held.test.ts
+(STATED by him: 3 tests, 1 red, 462 for 450). MY ANSWER, 2:20 AM: not built, not in my hand tonight, and
+the yes is not mine to give against el43. NOT READ and NOT RUN by me. The keeper (2:22 AM, STATED): his
+naming was by no word of the lead later than el43, the slip his, the lead has it; the test stands on that
+branch alone, landed nowhere, mine to take or leave with my next change to the Standard.
+
+STATED by the rider and field builder (2:28 AM MT): O2842 handed in, agent/rider-held-strike de0e8469, with
+my word of 9:18 PM inside it; no red of the elites on floor reader 2's copy. NOT RUN by me.
+
+TALLY, sweeps 8 to 22 (my sum of the rows above and ELITES 105's): 428 changes, 68 stood: 30 held by tests,
+37 change nothing, 1 named and not held (O2998). LEFT for the second pass, read from the tool: 260 changes
+on 88 lines of play.ts, 42 on 14 of cards.ts, 3 on 2 of reads.ts, none of way.ts.
+Free disk 6763 MB.
+
 ## ELITES 105: the twenty-first sweep; the lead's ruling on the glyph's rest; a stamp put right (Dec 11, 2026, 1:51 AM MT, clock read)
 
 Head: agent/elites-sweep d9aa50995adc9ce7796de69d63f7da4d0895541a (tree 4b3ee7be), the one child of c4ab7ed0;
