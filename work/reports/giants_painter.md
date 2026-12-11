@@ -1,3 +1,22 @@
+## Dec 10, 2026, GIANT-LEAN-SHEET r3: THE IRONCLAD CAPTAIN'S LEAN AND HIS BAR, BEFORE, AS HANDED IN FOR THE ROUND, AND NOW (line agent/world-giants-lean; a sheet; no code of the game)
+
+Start: 2:32 AM MT of Dec 3. Written at 7:12 PM MT of Dec 10 (11080 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json DOES NOT MOVE. NO FILE UNDER AN `edge/` OF A BODY is added or changed. No take, no stored ride, no code. ONE WORKING PICTURE (a sheet: no row in ASSETS.md). It rides in no round.
+- THE SHEET: `references/working/Dusk Knight - Working - The Ironclad Captain walking level, down and up, and his raised tell, lean and bar before, as handed in and now, at true size - 1920x1350.jpg` (1263480 B). Four columns of one ride (the wide window, each frame a whole frame of the game at true size, the interface on): walking level (the clip from step 6150, frame 20), down (from step 7836, frame 25), up (from step 6814, frame 12), and the raised tell of his Heavy Cleave (the same clip, frame 55). Three rows: BEFORE (every walk leans the whole share); HANDED IN (8291a632, the lean by the way, the rest measured upright); NOW (c87470f7, the lean by the way, a body that says no way and no speed answered with the whole lean).
+- THE RIDE: the rows BEFORE and HANDED IN are the frames of the sheet of 716b65d7, on my ride of before the merge of main. The row NOW is on the stored ride `replays/la1-1-none-seed-0.json` as main caf5e0f3 holds it, copied under out/ and played by `dev/level-ride.mjs` (exit 0, "the committed ride as it lies"). MEASURED: the two files hold the same inputs, start, steps (42325) and end; the data set's hash and the checkpoints differ. The three clips begin at the same steps as before (6150, 7836, 6814).
+- THE TREE OF THE ROW NOW: c87470f7 with the scene's 441f48b3e2f3b8e083d4553e0d7ba33eb843a42a (12 src files) and the contract's cf7dac0d6f28544800d837f97269ae1530eb968b (4 src files) laid by path for the clips alone and put back after (MEASURED: `git status` named no changed file after). Main's scene writes no way, so without them he would lean as BEFORE in every frame.
+- HIS BAR, MEASURED on the twelve frames (the rows of the red bar in the frame, a run of 60 red pixels or more):
+  - level: BEFORE 125 to 136; HANDED IN 129 to 140; NOW 125 to 136.
+  - down: BEFORE 118 to 128; HANDED IN 121 to 132; NOW 118 to 128.
+  - up: BEFORE 126 to 137; HANDED IN 130 to 141; NOW 126 to 137.
+  - the raised tell: BEFORE 129 to 140; HANDED IN 116 to 127; NOW 129 to 140.
+  - So NOW the bar stands on the rows of BEFORE in all four, and does not rise in the tell.
+- STATED, my eye on the sheet whole: level, BEFORE he leans to the side he faces, HANDED IN and NOW he stands as painted; down and up the three rows differ by little; in the tell the bar of HANDED IN stands higher than the two others; no label is cut and nothing overlaps.
+- NOT RUN for this commit: tests (no file a test reads moved). The whole npm test, a whole build: NOT RUN.
+
 ## Dec 10, 2026, GIANT-LEAN BAR r1: A BIG BODY THAT SAYS NO WAY LEANS AS BEFORE WHERE IT MOVES AND IS UPRIGHT WHERE IT STANDS; AN ELITE'S HEALTH MARK HELD AGAINST THE LEAN (for the sixth round; code of the game and tests; no picture)
 
 Start: 2:32 AM MT of Dec 3. Written at 7:02 PM MT of Dec 10 (11070 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; READ is a file read; UNKNOWN is said so.
