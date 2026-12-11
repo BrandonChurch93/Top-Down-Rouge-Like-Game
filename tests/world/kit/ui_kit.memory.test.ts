@@ -29,6 +29,16 @@
 // plinth and the wide red button of the last step of deleting a save. They are held here as the five above are,
 // but for the hold, which is `menus` and stays so. NOT IN IT, said in the report: the other pictures of the menus
 // the measure finds drawn smaller than cut; I named these two to the lead and no more.
+//
+// KIT 160, THE SAME OF THREE MORE PICTURES HELD OVER A RIDE (row O3095: "a named owner keeps room under the 300 MB line
+// of the pictures' memory for the rounds after the fifth", laid on the kit's builder by the keeper, Dec 11, 2026,
+// 5:33 AM MT; named to the lead before it was begun, the same day, 7:07 AM MT). After KIT 159 the ledger's peak is
+// Land 1's side again (its own tool on 265245a0: 296.0 of 300 megabytes), and a picture held `over` counts whole
+// in it. Three of those no window draws as large as they are cut, by the trim's own measure (`node
+// pipeline/art/ui_kit.trim.mjs --where panel.parchment.frame panel.parchment.ornament tooltip`, the same day): the
+// parchment panel's frame and its corner ornament (the Upgrades' card, buying and refunding) and the tooltip's
+// plate. They are held here as KIT 132's five are. NOT IN IT, each with its reason in the script: the six element
+// marks, tooltip.pointer, the two tracks with a well's mask and plate.boss_name.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -45,6 +55,8 @@ const OVER = 'over';
 /** KIT 159: the two pictures held for the menus, by the part that names each, and their hold, before and after. */
 const MENUS_PARTS = ['plinth', 'button.danger.c.t1'];
 const MENUS = 'menus';
+/** KIT 160: three more held over a ride, by the part that names each. */
+const OVER_PARTS_160 = ['panel.parchment.frame', 'panel.parchment.ornament', 'tooltip'];
 /** What a product of two numbers may be off by in the last place: no px. */
 const HAIR = 1e-9;
 /** The bytes of a decoded pixel. */
@@ -115,3 +127,4 @@ const holds = (title: string, words: string, PARTS: string[], HOLD: string): voi
 
 holds('the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132)', 'held over a ride', OVER_PARTS, OVER);
 holds('two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159)', 'held for the menus', MENUS_PARTS, MENUS);
+holds('three more pictures held over a ride that the page draws smaller than they are cut ship at their widest draw (KIT 160)', 'more held over a ride', OVER_PARTS_160, OVER);
