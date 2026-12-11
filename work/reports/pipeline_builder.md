@@ -2,6 +2,45 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 11:10 PM MT: the sweep of my own rules for untested places (the lead's pb51), test files alone, and WHERE EACH LOT STANDS (the lead's pb56). The data set does not move.
+
+**Why.** STATED (the lead, pb51): a sweep for untested places in my own rules, one line changed at a time in a scratch copy, the one file that should catch it ridden, each gap held by a test; a place that stands on a fault of the game is named and not cured. STATED (the lead, pb56, 11:05 PM): turns of this seat ended on the platform's filter tonight (the last two at 10:53 PM and 10:59 PM); where each lot stands goes into this record and is pushed before the next file is opened, so that another seat can take the open lots.
+
+**What.** One commit over 09be4ac6c7ad2ae618a6a03a0278be2a253e4051 on `agent/pipeline_builder-data-joined`. Test files and this record alone: 73 files of pipeline/tests (59 changed, 14 new), tests/data/seam-names-in-play.test.ts (changed), tests/data/doors-stop-by-name.test.ts (new). No file of src, no file of pipeline/lib, no data made anew. The sweep is NOT whole: this is the head asked by pb56, not the one head of pb51.
+
+**MEASURED, the counts.**
+- The rules of pipeline/lib against their namesake tests of pipeline/tests: 81 files, 7,050 places changed one at a time. On the first ride 4,966 were caught, 22 ended on the time limit, 2,062 stood.
+- Of the 2,062 that stood: 1,545 are now caught by the tests of this head (each ridden again after its test was written); 108 change nothing a reader can tell (the same result by another road; 105 rows of my ledger); 8 are NAMED below (5 rows); 401 are LEFT, in four files.
+- The second measure of 60 places that no test caught (the data made anew in a scratch copy, pb53): 49 move the data, 10 are caught by the tests as they now stand, 1 changes nothing.
+- The readers of src/data against tests/data: 291 places in 8 files, 236 caught, 55 stood (settings.ts 32, views.ts 16, tables.ts 6, attack-cards.ts 1). UNKNOWN whether the tests of this head catch any of the 55: not ridden again.
+- This head's test files, each alone: the 73 files of pipeline/tests, 399 tests, all passed; the two files of tests/data, 20 tests, all passed. `npx tsc --noEmit -p .`: 0. No whole test list, no build.
+
+**WHERE EACH LOT STANDS (11:10 PM MT).**
+- DONE, 77 files: every file of pipeline/lib but the four below has nothing left.
+- LEFT AS IT STANDS by the lead's pb56, not opened again tonight: `pipeline/lib/nocomment.mjs`, 48 of 137 places left (11 of the 22 time limits are here). Nothing of this lot was begun: its test file pipeline/tests/nocomment.test.mjs is as 09be4ac6 holds it.
+- The lot last written before the first of the two turns ended (10:53 PM): `pipeline/lib/wordsunread.mjs`, lot 20, DONE (28 caught, 4 the same, 0 left; 7 tests more in pipeline/tests/wordsunread.test.mjs). Not opened again tonight (pb56).
+- OWED on that file (the lead's pb55), NOT BEGUN: my reader's loose place (a setting whose name ends in a dot is read as parts; against a code file of letters alone the reader does not end; RUN by me before 10:52 PM: 5 s, no end). First a failing test with a time limit, then the cure in pipeline/lib/wordsunread.mjs. It waits on the lead's word, since pb56 closes the file for tonight.
+- OPEN, not begun, in this order:
+- `pipeline/lib/soundtriggers.mjs`, 52 places, by change and line: throw dropped (18): 41, 55, 59, 106, 116, 125, 129, 298, 312, 324, 355, 400, 439, 453, 462, 542, 595, 629; if never (8): 112, 165, 216, 256, 337, 423, 549, 563; op && to || (7): 124, 124, 158, 178, 279, 554, 582; call dropped (6): 281, 299, 423, 549, 561, 563; op > to >= (5): 223, 365, 381, 564, 605; op || to && (3): 116, 152, 298; some to every (2): 240, 256; choice turned (1): 179; op >= to > (1): 210; not dropped (1): 629.
+- `pipeline/lib/verify.mjs`, 118 places, by change and line: op || to && (52): 35, 35, 41, 41, 44, 44, 45, 49, 49, 52, 52, 52, 52, 52, 63, 63, 63, 63, 63, 63, 66, 66, 66, 69, 69, 71, 71, 75, 80, 80, 95, 97, 112, 112, 112, 112, 112, 120, 120, 121, 121, 121, 121, 121, 121, 124, 124, 132, 132, 137, 161, 167; call dropped (28): 35, 41, 44, 49, 52, 63, 66, 69, 71, 75, 80, 95, 112, 120, 121, 124, 128, 132, 137, 149, 161, 162, 167, 168, 169, 170, 170, 171; if never (26): 35, 41, 44, 46, 49, 52, 63, 66, 69, 71, 75, 80, 95, 112, 120, 121, 124, 132, 137, 149, 161, 162, 167, 169, 170, 171; continue dropped (4): 35, 75, 95, 167; op && to || (4): 56, 56, 75, 148; op < to <= (1): 60; some to every (1): 63; op + to - (1): 132; every to some (1): 148.
+- `pipeline/lib/build.mjs`, 183 places, by change and line: throw dropped (135): 179, 199, 199, 210, 210, 220, 220, 241, 241, 291, 291, 298, 298, 326, 345, 345, 361, 366, 382, 382, 398, 398, 406, 406, 415, 415, 428, 438, 438, 446, 446, 460, 460, 465, 473, 473, 479, 485, 485, 492, 494, 499, 505, 505, 511, 520, 520, 525, 531, 531, 536, 542, 542, 550, 550, 554, 560, 560, 565, 570, 570, 581, 587, 587, 603, 603, 617, 617, 632, 632, 647, 648, 648, 658, 659, 664, 664, 675, 679, 679, 692, 698, 698, 712, 712, 732, 732, 751, 751, 764, 764, 783, 785, 799, 799, 810, 810, 812, 826, 826, 841, 843, 843, 845, 861, 863, 879, 881, 900, 907, 907, 925, 925, 926, 947, 947, 962, 962, 975, 975, 984, 986, 986, 1013, 1013, 1014, 1015, 1038, 1051, 1051, 1065, 1079, 1090, 1095, 1208; call dropped (16): 174, 187, 188, 190, 224, 230, 238, 241, 243, 245, 249, 304, 306, 308, 358, 1063; op || to && (7): 428, 494, 812, 1063, 1217, 1217, 1218; op && to || (7): 899, 1217, 1217, 1217, 1217, 1218, 1218; if never (6): 183, 325, 359, 1063, 1216, 1219; op === to !== (6): 326, 1217, 1217, 1217, 1217, 1218; choice turned (2): 134, 326; continue dropped (2): 183, 1216; op !== to === (1): 1216; some to every (1): 1218.
+- These three were ridden against the tests of 09be4ac6 (soundtriggers.test.mjs; data.test.mjs for verify and build) and not again.
+
+**NAMED, not cured (tests alone), not held by a test.**
+- pipeline/lib/settings.mjs l.153, l.156-157 (6 places): my own rule that two values beginning with one number are one value. MEASURED on the real plan: 1,114 settings, 0 differences with the rule and without it. Held wrong; named to the lead.
+- pipeline/lib/elitesummons.mjs l.54: a heading that opens with the comma is read. My reader's loose place; no line of the plan opens so.
+- pipeline/lib/owntables.mjs l.108: a stage cell that opens with the colon is read as a stage with no name. My reader's loose place; no cell of the plan opens so.
+- pipeline/lib/wordsunread.mjs: the loose place above (OWED).
+- No place found stands on a fault of the game.
+
+**How another seat takes an open lot.** The tools and their lists are on this seat alone (/home/user/workspace/mut, not in the head): a place is one node of a file of pipeline/lib changed in one way (a throw dropped, a call dropped, an if made never, a sign turned, a choice turned and the like); the file's namesake test is ridden with a time limit; what stood is the list above by change and line. For each: a test of made-up input that fails with the change and passes without; a change that alters nothing a reader can tell is ledgered as the same.
+
+**Data set and stored rides.** Neither moves: no file of src, no rule, no data.
+
+**What a player sees.** Nothing.
+
+**NOT DONE.** The four files above (401 places). The owed test and cure of pipeline/lib/wordsunread.mjs. The 55 places of src/data not ridden again. The scratch copies of the measure (scratch-mut, scratch-w1 to w5) stand on this seat until the sweep ends and are then deleted (pb53); nothing of them is in this head. Free disk here 2,957 MB.
+
 ## Dec 10, 2026, 6:28 PM MT: the words of the plate of a page that threw with no ride: two marked picks (the keeper's row O1379 and his new row of the words). The data set moves.
 
 **Why.** STATED (the keeper, 5:51 PM; floor reader 8, 6:00 PM): floor reader 8 cures O1379 for the app's builder (a throw with no ride on hand leaves a dead page with no word) on agent/floor_reader_8-throws-doors 27debcd5; his plate has no head and no notice in the words' table, since the ride's plate's words ("stopped this ride") are not true there, so until the data writes them it shows the game's name and no notice (his marked PICK in src/app/fault-no-ride.ts). MEASURED by search on main caf5e0f3, 5:53 PM: no line of game-plan/ says what a player sees at a throw; kit/addenda/024 gives words for a throw in a ride alone and lists the throw outside a ride as UNKNOWN; work/manager/BUILD-57.md l.60 gives none. I wrote no word and asked the lead. RULED by the lead at 6:00 PM MT (pb49): "working words as marked picks until Brandons own. The head: THE GAME STOPPED. The notice: The game hit a fault and stopped. The action: as on the rides plate, BACK TO TITLE, the same key."
