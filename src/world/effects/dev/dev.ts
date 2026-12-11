@@ -1611,8 +1611,11 @@ const effectsDev = {
       // the rot at these deaths (`rot`): the circles the rules would lay about the fallen bodies, in a copy of the list
       const now = sim.state.clock.tick;
       const rotR = settingNumbers('mutation_blight_blightborn')[1] ?? 0;
-      const shown = spreads.length || bursts.length
-        ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...bursts.map((p) => ({ id: Number.MAX_SAFE_INTEGER - 20000 - burstCount++, slot: 0, weapon: HATCHET_LOOK, form: 'evolved', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: p.r } })), ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
+      const burstShapes = bursts.map((p) => ({ id: Number.MAX_SAFE_INTEGER - 20000 - burstCount++, slot: 0, weapon: HATCHET_LOOK, form: 'evolved', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: p.r } }));
+      // the picture of this tick is drawn from the state anew (`shownState0`): the bursts stand in it for their one tick as a stand-in of `flashHere` does
+      if (burstShapes.length) stood = { tick: now, shapes: [...(sim.state.shapes ?? []), ...burstShapes] };
+      const shown = spreads.length || burstShapes.length
+        ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...burstShapes, ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
         : sim.state;
       scene.tick(withWingLast(withReachTwins(shown)), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
