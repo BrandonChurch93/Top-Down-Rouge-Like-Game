@@ -83,15 +83,17 @@ describe('Buy Confirm\'s head portraits, over the Loadout', () => {
     }
   });
 
-  it('bound as the page binds it, every such place names the kit\'s portrait of its own picture, in its own box, and no cut is left', () => {
+  it('bound as the page binds it, every such place keeps its cut for the kit\'s portrait of its own picture, in its own box, and names no part (the lead\'s s2aq; how it is then laid: ./tile-portraits-in-well.test.ts)', () => {
     for (const of of files) {
       const before = new Map([...each(of.file.elements)].map((el) => [el.name, el]));
       const found = asked(of.file.elements, portraitOf);
       const tree = boundOf(bindBuy, BUY, of.file);
-      expect([...asked(tree, portraitOf).keys()], of.name).toEqual([]);
+      // No picture moved: the same places ask the same portraits, bound.
+      expect([...asked(tree, portraitOf)], of.name).toEqual([...found]);
       const laid = new Map([...each(tree)].map((el) => [el.name, el]));
-      for (const [name, part] of found) {
-        expect(laid.get(name)?.part, `${of.name}: ${name}`).toBe(part);
+      for (const name of found.keys()) {
+        expect(laid.get(name)?.part, `${of.name}: ${name}`).toBeUndefined();
+        expect(laid.get(name)?.picture, `${of.name}: ${name}`).toBe(before.get(name)!.picture);
         expect(laid.get(name)?.box, `${of.name}: ${name}`).toEqual(before.get(name)!.box);
       }
     }
