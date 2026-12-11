@@ -173,7 +173,10 @@ export interface WorldItem {
    * (see `lanedAt`). ring, spark: the cause. burst: the
    * id of the data of the body that died (as enemy). ground: the code of the land the level lies in (`LA1`
    * to `LA8`), '' where no level stands behind it. health: the id of the data of the body it is the mark of
-   * (as enemy). rider, arena, arenaWall, chest, shot, trace, number: ''.
+   * (as enemy). shot: as a hazard, the shape `capsule` and the class of its hazard (`capsule.Hit`), by
+   * the lead's ruling ct89 of Dec 10, 2026, 10:25 PM MT: the sentence follows the scene, which writes a
+   * hazard's row on a missile (src/scenes/level/model.ts); before it this list gave a shot the empty
+   * word. To undo: the sentence. rider, arena, arenaWall, chest, trace, number: ''.
    * ring, the look `going` (kit/REQUESTS.md R36): the gold cue of an elite going off at a boss's warning, an
    * item of its own for as long as his body is listed with `leaving`, among the scene's own marks (over the
    * bodies, the knight, the shots and the weapons' shapes): `id` the elite's, `form` his form (elite,
@@ -206,7 +209,9 @@ export interface WorldItem {
   readonly look: string;
   /**
    * enemy: its form (regular, elite, namedElite, giant, boss, helper, event). burst: the form of the body
-   * that died. hazard and warning: the phase (tell, live). arena: warning, fight, dead; arenaWall: as the
+   * that died. hazard and warning: the phase (tell, live). shot: the phase of its hazard, `live`: a
+   * missile is listed while its hazard is live (src/scenes/level/footprint.ts, isShot), by the lead's
+   * ruling ct89, as at `look`. arena: warning, fight, dead; arenaWall: as the
    * `arena` item of the same picture (see `gates`). chest: its source
    * (elite, boss, war). health: the form of the body it is the mark of. status: the form of the body it
    * stands on (the lead's ruling of Dec 5, 2026, 7:43 AM MT), but the ice of a frozen body, which says ''
