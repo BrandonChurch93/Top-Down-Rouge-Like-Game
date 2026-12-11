@@ -30,8 +30,9 @@ brought as the check names it.
 - Three tables. THE ROUND'S TABLE: the check with its own table of looks (`tests/ui/words-middle-looks.json`), the four
   windows by Text 100, 125 and 150. THE WIDE TABLE: the same check with `--looks` of a file of every moment (400 looks
   on the computer, 406 in each of the three other windows; its own note: "THE WHOLE MEASURE AT TEXT 100: every moment, as
-  composed and as the road shows it (scratch, Dec 7, 2026)"). That file is not in the repo; it came to my scratch at
-  9:18 AM by its own stamp, with G3's lend; where I read it from I hold no note of, NOT READ anew. THE RIDES: the ride
+  composed and as the road shows it (scratch, Dec 7, 2026)"). That file is not in the repo and is NOT G3's (his
+  mail of 9:28 PM, STATED: "/tmp/o2487/all-looks.json is NOT mine"); who made it is not known to me; where it came from
+  and the same list made anew from the page are in section 10. THE RIDES: the ride
   check on the 22 stored rides of the four windows (6, 6, 5, 5), at Text 125 and 150; at Text 100 two rides alone, by
   G3's ask of 4:56 PM (the death and revive ride on the computer and the iPad).
 - How: `nice -n 15`; page checks at most two abreast; a ride check alone (it holds two pages of one browser); held off
@@ -424,3 +425,133 @@ The rides (three, on the computer at Text 125; the queue was stopped there for t
 - the computer, Text 125, la1-1-death-revive: wide: pause/pause_build as the ride shows it at step 195: "Greatsword / Evolves with Whetstone / Damage dealt / 0 / Rank 1" on plate.row stands 3 px low
 - the computer, Text 125, la1-1-death-revive: wide: pause/pause_build as the ride shows it at step 5795: "Greatsword / Evolves with Whetstone / Damage dealt / 970 / Rank 2" on plate.row stands 3 px low
 - the computer, Text 125, la1-1-death-revive: wide: pause/pause_build as the ride shows it at step 5795: "Evolves with Grimoire / Damage dealt / 907 / Fireball / Rank 2" on plate.row stands 2.5 px low
+
+### 10. Addendum, 10:07 PM: where the wide table's file of looks came from, and the same list MADE ANEW from the page
+
+By G3's mail of 9:28 PM (STATED: "/tmp/o2487/all-looks.json is NOT mine"; "My pick: it is made anew by you and its making
+(the script, the head, the count of looks) written in your record, so the next table stands on a named source").
+
+- THE OLD FILE (the one table 2 and section 6b were run with), MEASURED: it reached me as a file attached to a mail,
+  kept at `/home/user/.perplexity/attachments/ab786b809f9b4dd09580233b08a3b62f/all-looks.json`, stamped 9:06:33 AM MT,
+  Dec 10; 119,501 bytes; sha256 `c4328feb2036f74bf808faf519f03e6e2b84f929b3890553bcf7fab0453f96cd`; my scratch copy is
+  the same bytes. Its own note: "THE WHOLE MEASURE AT TEXT 100: every moment, as composed and as the road shows it
+  (scratch, Dec 7, 2026)". 1,618 looks (400, 406, 406, 406). Whose mail bore it I cannot say: UNKNOWN. By what rule it
+  marks a look `live` it does not say: UNKNOWN.
+- THE NEW FILE, MEASURED: made 9:51:24 to 10:04:28 PM by the script below, on the built page of G3's head
+  `319048f1019b92db14521d72ce9534f9cd09737b` (the tree and the build of 1:04 PM that tables 1 to 3 were run on; its
+  `dist/index.html` stamped 20:04:53 UTC), exit 0, no error of the page in any window. `/tmp/o2487/all-looks-anew.json`,
+  131,920 bytes, sha256 `91b3a162b2cdc30bf5e3628289976923a52aac4efe691004d30b7597a86d95dc`: 1,895 looks. The script,
+  `/tmp/o2487/make-looks.mjs`, 6,092 bytes, sha256 `d5b8fd80a0b0e858840b3445ac34ebed1ab2325cf16580b68e91b4f713548768`.
+- ITS RULE, mine, typed by nobody else: by judged window, every moment the page lists (`window.game.moments`), in the
+  page's order, as composed (`openScreen`); and after it the same moment `live` (`openLive`) where its screen is not
+  named in `tests/ui/words-middle-road.json` `no_ride`, the page then shows that screen, and what it composes is not
+  the composed file again. The page is opened as the page check opens it, Text as the page first has it.
+- MADE ONCE WHOLE. A first making was stopped by me at 9:45 PM after two windows (the landing builder's lot came); its
+  two windows counted 476 and 482 looks, as the whole making did.
+
+| window | moments the page lists | shown as composed | of a screen with no ride (not asked live) | live composed the file again (not listed) | LIVE | of them under another moment's name | looks | the old file's looks | new, as composed, not in the old | new, live, not in the old | old looks not in the new |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| the computer | 287 | 287 | 8 | 90 | 189 | 6 | 476 | 400 | 5 | 71 | 0 |
+| the iPad | 289 | 289 | 8 | 88 | 193 | 6 | 482 | 406 | 3 | 73 | 0 |
+| the upright phone | 288 | 288 | 8 | 85 | 195 | 6 | 483 | 406 | 3 | 74 | 0 |
+| the sideways phone | 289 | 289 | 8 | 116 | 165 | 6 | 454 | 406 | 3 | 50 | 5 |
+
+- AGAINST THE OLD FILE, look by look (window, screen, moment, live): every look of the old file is in the new but 5,
+  all on the sideways phone, live, of the Settings (`group_save`, `save_browser_scope`, `save_cannot_save`,
+  `save_export_done`, `save_no_run`): on this page the road composes the file again there, so my rule lists them as
+  composed alone. 282 looks of the new file are not in the old: 14 as composed (`chest/chest_lock_in` and
+  `land_view/level_cleared_found_not_approved`, `land_view/level_open_found_not_approved` in each window;
+  `app_icon/icon` and `kit_swatch/swatch` on the computer) and 268 live (76, 76, 77, 53 by window, both kinds together).
+  They are kept apart in `/tmp/o2487/looks-new-only.json`.
+- UNDER ANOTHER MOMENT'S NAME: in each window six moments of the Title, asked live, show another moment of the Title
+  (`first_ride_cannot_save`, `first_ride_other_tab_not_approved`, `first_ride_starting`, `focus_ride` and
+  `returning_cannot_save_not_approved` show `first_ride`; `returning_other_tab_not_approved` shows `returning_main`).
+  They are listed, since their content differs from the composed file; as the road shows them they are the look of
+  the moment shown, not of the moment named.
+- WHAT THIS MOVES: tables 2 and 6b stand on the old file, 1,618 looks. The 282 looks the old file does not hold are in
+  NO table of this record: NOT RUN. No row of tables 1 to 3 is changed by this addendum.
+
+The script, whole:
+
+```js
+// node /tmp/o2487/make-looks.mjs <repo tree> <out.json>
+// THE WIDE TABLE OF LOOKS, MADE ANEW (floor_reader_9, Dec 10, 2026; by the second screens helper's pick of 9:28 PM MT):
+// by judged window of config/showcase.json, every moment the built page lists (window.game.moments), in the page's own
+// order, as composed (window.game.openScreen), and after it the same moment `live` (window.game.openLive) where
+//   (a) its screen is not named in tests/ui/words-middle-road.json `no_ride` (the door opens those with no ride), and
+//   (b) the page then shows that screen, and
+//   (c) what it composes is not the composed file again (the items as tests/ui/words-middle-inpage.js `itemsNow` tells them).
+// The page is opened as tests/ui/words-middle-page-check.mjs opens it (capture mode, the window, scene=game, a fresh
+// context, Text as the page first has it). It reads; it writes the table and nothing in the tree. `kinds` is left empty:
+// the table is there for every look, not for a kind of container.
+import { existsSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const TREE = process.argv[2];
+const OUT = process.argv[3];
+const { launch, serveDist } = await import(pathToFileURL(join(TREE, 'tools', 'browser.mjs')).href);
+const { config } = await import(pathToFileURL(join(TREE, 'tools', 'lib.mjs')).href);
+const noRide = JSON.parse(readFileSync(join(TREE, 'tests', 'ui', 'words-middle-road.json'), 'utf8')).no_ride.map((row) => row.screen);
+const windows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object').map(([name]) => name);
+const VIEW = { width: 1280, height: 720 };
+
+const site = await serveDist(join(TREE, 'dist'));
+// A window already made is kept (the file is written after each window, so a making that was stopped goes on where it stood).
+const before = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : { looks: {}, made: {} };
+const looks = before.looks;
+const told = before.made;
+const write = () => {
+  const total = Object.values(looks).reduce((n, v) => n + v.length, 0);
+  writeFileSync(OUT, JSON.stringify({
+    note: `THE WHOLE MEASURE, MADE ANEW (floor_reader_9, Dec 10, 2026): every moment the built page lists (window.game.moments), as composed, and live where the door openLive shows the screen with other content than the composed file and tests/ui/words-middle-road.json does not name the screen; made by /tmp/o2487/make-looks.mjs (kept in work/reports/floor_reader_9.md) on the tree ${TREE}, dist/index.html of ${statSync(join(TREE, 'dist', 'index.html')).mtime.toISOString()}; ${Object.keys(looks).length} of ${windows.length} windows, ${total} looks.`,
+    looks,
+    made: told,
+  }));
+  return total;
+};
+for (const name of windows) {
+  if (looks[name] !== undefined) { console.log(`make-looks: ${name}: kept as made before, ${looks[name].length} looks`); continue; }
+  const { browser } = await launch({});
+  const context = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+  await page.evaluate(async () => { await window.showcase.ready; });
+  const got = await page.evaluate(async (noRide) => {
+    const itemsNow = () => JSON.stringify(globalThis.__composed.items.map((it) => (it.kind === 'text' ? it : { kind: it.kind, rect: it.rect, piece: it.piece, art: it.art === undefined ? undefined : true, fill: it.fill, alpha: it.alpha, clip: it.clip, turn: it.turn, well: it.well === undefined ? undefined : { piece: it.well.piece, rect: it.well.rect } })));
+    const moments = window.game.moments();
+    const out = [];
+    const count = { moments: moments.length, fixedShown: 0, fixedOther: [], noRide: 0, liveOther: [], liveOtherMoment: [], liveSame: 0, live: 0, text: window.game.textSize?.() ?? null };
+    for (const m of moments) {
+      const cut = m.indexOf('/');
+      const id = m.slice(0, cut), mo = m.slice(cut + 1);
+      window.game.openScreen(id, mo); await window.game.draw();
+      let scr = window.game.screen();
+      if (scr.id !== id || scr.moment !== mo) count.fixedOther.push(`${m} shows ${scr.id}/${scr.moment}`); else count.fixedShown += 1;
+      const fixed = itemsNow();
+      out.push({ screen: id, moment: mo, kinds: [] });
+      if (noRide.includes(id)) { count.noRide += 1; continue; }
+      window.game.openLive(id, mo); await window.game.draw();
+      scr = window.game.screen();
+      if (scr.id !== id) { count.liveOther.push(`${m} shows ${scr.id}/${scr.moment}`); continue; }
+      if (scr.moment !== mo) count.liveOtherMoment.push(`${m} shows ${scr.id}/${scr.moment}`);
+      if (itemsNow() === fixed) { count.liveSame += 1; continue; }
+      count.live += 1;
+      out.push({ screen: id, moment: mo, live: true, kinds: [] });
+    }
+    return { out, count };
+  }, noRide);
+  looks[name] = got.out;
+  told[name] = { ...got.count, pageErrors: errors.length };
+  console.log(`make-looks: ${name}: ${got.count.moments} moments listed by the page; ${got.count.fixedShown} shown as composed, ${got.count.fixedOther.length} showed another; of the road: ${got.count.noRide} of a screen with no ride (not asked), ${got.count.liveOther.length} showed another screen, ${got.count.liveSame} composed the file again, ${got.count.live} LIVE (${got.count.liveOtherMoment.length} of them under another moment's name); ${got.out.length} looks; page errors ${errors.length}`);
+  for (const line of [...got.count.fixedOther.map((t) => `as composed: ${t}`), ...got.count.liveOther.map((t) => `live, another screen: ${t}`), ...got.count.liveOtherMoment.map((t) => `live, another moment: ${t}`)]) console.log(`make-looks:        ${name}: ${line}`);
+  for (const e of errors.slice(0, 5)) console.log(`make-looks:        ${name}: page error: ${e.slice(0, 200)}`);
+  await browser.close();
+  write();
+}
+await site.close();
+const total = write();
+console.log(`make-looks: ${total} looks written to ${OUT}`);
+```
