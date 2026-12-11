@@ -1,0 +1,208 @@
+{
+ "made": "python3 tests/world/light/dev/film-leaf.py out/work/light/film --films --see tests/world/light/dev/film-seen.txt",
+ "film": "node tests/world/light/dev/light-film.mjs --ride replays/la1-1-death.json --from 13240 --steps 180 --window wide; node tests/world/light/dev/light-film.mjs --ride replays/la1-1-death.json --from 13240 --steps 180 --window wide --ways today",
+ "ride": "replays/la1-1-death.json",
+ "steps": [
+  13240,
+  13419
+ ],
+ "window": [
+  1920,
+  1080
+ ],
+ "drawing": "software (SwiftShader)",
+ "box": [
+  600,
+  180,
+  720,
+  720
+ ],
+ "blockPx": 60,
+ "measures": {
+  "today": {
+   "framesWithABlockMovingATenthInOneStep": 64,
+   "largestSuchAreaPx": 50400,
+   "framesWithSuchAreaOverTheGuides": 6,
+   "largestOneStepMoveOfTheBoxMean": 0.0253,
+   "flashesInAnyOneSecond": {
+    "mostOfABlock": 3,
+    "pxOfBlocksWithThreeOrMore": 7200,
+    "pxOfBlocksWithMoreThanThree": 0
+   }
+  },
+  "plain": {
+   "framesWithABlockMovingATenthInOneStep": 67,
+   "largestSuchAreaPx": 75600,
+   "framesWithSuchAreaOverTheGuides": 12,
+   "largestOneStepMoveOfTheBoxMean": 0.0398,
+   "flashesInAnyOneSecond": {
+    "mostOfABlock": 3,
+    "pxOfBlocksWithThreeOrMore": 14400,
+    "pxOfBlocksWithMoreThanThree": 0
+   },
+   "whatTheLightAddsToTheBoxMean": {
+    "least": 0.02,
+    "most": 0.0564,
+    "mean": 0.0371,
+    "largestOneStepMove": 0.0259,
+    "stepsMovingOverAThirdOfItsMost": 7
+   }
+  },
+  "eased": {
+   "framesWithABlockMovingATenthInOneStep": 65,
+   "largestSuchAreaPx": 54000,
+   "framesWithSuchAreaOverTheGuides": 6,
+   "largestOneStepMoveOfTheBoxMean": 0.0293,
+   "flashesInAnyOneSecond": {
+    "mostOfABlock": 3,
+    "pxOfBlocksWithThreeOrMore": 7200,
+    "pxOfBlocksWithMoreThanThree": 0
+   },
+   "whatTheLightAddsToTheBoxMean": {
+    "least": 0.02,
+    "most": 0.0565,
+    "mean": 0.0373,
+    "largestOneStepMove": 0.0102,
+    "stepsMovingOverAThirdOfItsMost": 0
+   }
+  }
+ },
+ "swingsOfTheSword": [
+  {
+   "step": 13263,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0093,
+    "plain": 0.0325,
+    "eased": 0.0192
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0501,
+    "eased": 0.0368
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 2
+  },
+  {
+   "step": 13279,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0111,
+    "plain": 0.037,
+    "eased": 0.0213
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0475,
+    "eased": 0.0318
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 2
+  },
+  {
+   "step": 13317,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0095,
+    "plain": 0.03,
+    "eased": 0.0179
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0457,
+    "eased": 0.0336
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 2
+  },
+  {
+   "step": 13333,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0135,
+    "plain": 0.0302,
+    "eased": 0.0212
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0548,
+    "eased": 0.0458
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 1
+  },
+  {
+   "step": 13371,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0069,
+    "plain": 0.0133,
+    "eased": 0.0112
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0446,
+    "eased": 0.0438
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 13387,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0117,
+    "plain": 0.0308,
+    "eased": 0.0197
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0537,
+    "eased": 0.0433
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 1
+  }
+ ],
+ "strips": [
+  {
+   "what": "THE LARGEST ONE-STEP RISE of the light as it was",
+   "steps": [
+    13277,
+    13284
+   ]
+  },
+  {
+   "what": "A THREAD OF THE CURSE, live for one step of the rules, and the next one",
+   "steps": [
+    13287,
+    13294
+   ]
+  },
+  {
+   "what": "A SWING OF THE SWORD, from the step before it is live (does rule 28 dull it?)",
+   "steps": [
+    13332,
+    13339
+   ]
+  }
+ ],
+ "label": "MEASURED on these pictures: one run of steps, one window, software drawing, JPEG pictures. Relative luminance by the web guide's formula.",
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the light in motion step by step, before and after rule 28, leaf 1 of 2 - 2424x3647.jpg",
+   "bytes": 2617235,
+   "quality": 86,
+   "size": [
+    2424,
+    3647
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - the light in motion step by step, before and after rule 28, leaf 2 of 2 - 2424x2269.jpg",
+   "bytes": 1862858,
+   "quality": 90,
+   "size": [
+    2424,
+    2269
+   ]
+  }
+ ],
+ "films": [
+  {
+   "file": "Dusk Knight - Working - the light in motion, the game as it is, before rule 28 and after, at the rules own speed - 1920x676.mp4",
+   "bytes": 3758040,
+   "picturesASecond": 60,
+   "pictures": 180
+  },
+  {
+   "file": "Dusk Knight - Working - the light in motion, the game as it is, before rule 28 and after, at a quarter of the speed - 1920x676.mp4",
+   "bytes": 4244994,
+   "picturesASecond": 15,
+   "pictures": 180
+  }
+ ]
+}

@@ -280,6 +280,14 @@ const lightDev = {
     return { url: canvas.toDataURL('image/png'), laid, facts: light.facts(), view: viewNow() };
   },
   /**
+   * One picture of a film, the given way, as a JPEG (a film is many pictures: a PNG each would fill the disk);
+   * `quality` is the browser's own word for a JPEG, of no rule of the game. For tests/world/light/dev/light-film.mjs.
+   */
+  jpg(mode: Mode, alpha: number, quality: number): { url: string; lights: number; tick: number } {
+    draw(mode, alpha);
+    return { url: canvas.toDataURL('image/jpeg', quality), lights: light.facts().lights, tick: need().state.clock.tick };
+  },
+  /**
    * The cost of a picture the given way, in milliseconds: `n` pictures of the one state, each laid ONCE, rendered
    * and waited for (finish); the times in the order they were made, and of each the part that is the light's own
    * table (`begin`). One picture is laid before the first is timed, so that the view is known and the stand-in
