@@ -506,6 +506,21 @@
 // no band: nothing sets it to yes for such a body while `backOffToLeastRange` is off. The end of a Recovery,
 // "bag.lock = null;" dropped: every read of the lock is inside a card, and the next card locks anew.
 // way.ts `wayACodes`, ": -1" with ": 1": read only when the plan has no such table, and then it throws.
+// THE FIFTY-SEVENTH SWEEP (seed 57, the third set; 36 changes: 30 of play.ts, 6 of cards.ts; six stood). Two
+// are held at the foot.
+// `recover`, "bag.guard = card.open ? 'down' : 'up';" dropped: his guard stood up through the Recovery of a
+// card that opens him (l.57, "frontal GuardArc drops completely"). No test of this folder asked the pose in
+// a Recovery, only after one: held on every tick of every card.
+// `leave`, "bag.st = 'idle';" dropped: a body that left kept the stage of a card it no longer held. Every
+// read of the stage is behind a card, so no ride parts by it; the hand at rest is held as it stands.
+// Four change nothing, each STATED by reading and by the probe (the same 128 hashes with each as without,
+// the pose and the stage hashed beside the rest).
+// `tend`, "h.phase = 'live';" dropped, and `tick`, the ended shot's "continue;" with ";": the module's pass
+// turns and spends every mark of the enemies by the clock before any hand is asked (src/sim/enemies/index.ts
+// `move`; the bed's step the same), as the seventeenth and the twenty-second sweeps read of these two lines.
+// `beginAct`, "bag.guard = 'up';" dropped: the guard is down only in a Recovery, and no act begins out of
+// one (the test of the pose holds the first half: up on every tick that is no Recovery).
+// cards.ts, the Crystal Hail Fan's one act, ".push(" with ".unshift(": into an empty list.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -6203,5 +6218,83 @@ describe('the fifty-sixth sweep: a rush cut short at a solid (ENEMIES-elites.md 
       }
     }
     expect(rushes, 'the hand holds rushes').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+// THE FIFTY-SEVENTH SWEEP (seed 57).
+
+describe('the fifty-seventh sweep: the pose of his guard over a whole card (ENEMIES-elites.md l.57, Heavy Cleave\'s Recovery: "frontal GuardArc drops completely"; play.ts `recover`, `beginAct`)', () => {
+  // The module asks the hand's bag for the pose on the tick of a hit (src/sim/enemies/index.ts, the frontal
+  // guard: "down in the recovery of a card that opens him, up through his Rally's"). Which cards open him is
+  // the card's own word (`open`, ./cards.ts); here the pose that word gives, on every tick of every card.
+  it('up through every tell, strike and pause; down on every tick of the Recovery of a card that opens him and of no other; up again when the card is over', () => {
+    const UP = 'up';
+    const DOWN = 'down';
+    const opened: string[] = [];
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const at = start(bed, play.heading);
+        let down = 0;
+        let recovered = 0;
+        const look = (): void => {
+          const bag = bed.bag();
+          const card = bed.cards[bag.card];
+          const recovers = card !== undefined && bag.st === 'recover';
+          if (recovers) recovered += 1;
+          const want = recovers && card.open ? DOWN : UP;
+          expect(bag.guard, `${play.heading}${veteran ? ', the veteran' : ''}: ${card ? bag.st : 'no card'} at tick ${bed.state.clock.tick}`).toBe(want);
+          if (bag.guard === DOWN) down += 1;
+        };
+        look();
+        runOut(bed, at, look);
+        expect(bed.bag().card, `${play.heading}: the card is over`).toBeLessThan(0);
+        expect(bed.bag().guard, `${play.heading}: up when the card is over`).toBe(UP);
+        expect(recovered, `${play.heading}: the ride saw its Recovery`).toBeGreaterThan(0);
+        if (bed.cards[at]!.open) {
+          expect(down, `${play.heading}${veteran ? ', the veteran' : ''}: ticks with the guard down`).toBeGreaterThan(0);
+          if (!veteran) opened.push(play.heading);
+        } else if (!bed.cards[at]!.chain) expect(down, `${play.heading}: a card that does not open him`).toBe(0);
+      }
+    }
+    expect(opened.length, 'cards that open him').toBeGreaterThan(0);
+    expect(opened, 'the Captain\'s Cleave is one (l.57)').toContain('Heavy Cleave, Ironclad Captain');
+  }, LIMIT_MS);
+});
+
+describe('the fifty-seventh sweep: a body that leaves holds no card (ENEMIES-elites.md l.19, "cancels any in-progress attack tell"; play.ts `leave`)', () => {
+  it('whatever stage of his card he leaves in, his hand is at rest after it: no card, no stage of one, no lock, the guard up', () => {
+    const CLEAVE = 'Heavy Cleave, Ironclad Captain';
+    /** The hand's word for no card in play (play.ts, `bag.card`): a place before the list's first. */
+    const NO_CARD = -1;
+    const STAGES = ['tell', 'strike', 'recover'] as const;
+    const play = PLAYS.find((p) => p.heading === CLEAVE)!;
+    const left: string[] = [];
+    for (const stage of STAGES) {
+      const n = num(CLEAVE);
+      const bed = makeEliteBed(eliteOf(CLEAVE));
+      const spot = play.rider(n);
+      bed.rider(spot.x, spot.y);
+      play.setup?.(bed, n);
+      start(bed, CLEAVE);
+      const bound = loopBound(bed, `the ${stage} of ${CLEAVE}`);
+      while (bed.bag().st !== stage) {
+        bound();
+        bed.step();
+      }
+      left.push(bed.bag().st);
+      expect(bed.bag().lock, `in his ${stage}: the card's lock`).not.toBeNull();
+      bed.leave();
+      const bag = bed.bag();
+      expect(bag.card, `left in his ${stage}: no card`).toBe(NO_CARD);
+      expect(bag.st, `left in his ${stage}: no stage of one`).toBe('idle');
+      expect(bag.lock, `left in his ${stage}: no lock`).toBeNull();
+      expect(bag.guard, `left in his ${stage}: the guard`).toBe('up');
+    }
+    expect(left).toEqual([...STAGES]);
   }, LIMIT_MS);
 });
