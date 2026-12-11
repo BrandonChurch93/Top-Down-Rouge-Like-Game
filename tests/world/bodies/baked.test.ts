@@ -179,15 +179,24 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   // 1:27 AM MT, the four elite forms and the two tougher forms; "the named elites, the giants, the bosses and the
   // lord are NOT ruled yet"). A part's own scripts write its part.json anew (bake.py, `--again`): a ruled part that
   // lost the word, and a part that says it with no ruling, are both red here.
+  // Dec 11, 2026, 4:17 AM MT (the lead's gp195): body-la1-battering-rammer-tougher, a tougher form of a baked regular follows it.
+  // Dec 11, 2026, 5:28 AM MT (the lead's bod193): body-la1-ironclad-captain, his edge alone, a working pick that brings the tougher
+  // Battering Rammer under the ledger's peak line; the other named elites, the giants, the bosses and the lord stay not ruled.
   const RULED = [
     'body-la1-boar-raider', 'body-la1-gargoyle-hound', 'body-la1-ogre-knight', 'body-la1-siege-sapper', 'body-la1-rookery-gargoyle',
     'body-la1-carrion-crow-swarm', 'body-la1-camp-looter', 'body-la1-brigand-crossbowman', 'body-la1-warhorn-herald', 'body-la1-battering-rammer',
     'body-la1-boar-raider-elite', 'body-la1-gargoyle-hound-elite', 'body-la1-ogre-knight-elite', 'body-la1-brigand-crossbowman-elite',
     'body-la1-brigand-crossbowman-tougher', 'body-la1-warhorn-herald-tougher',
+    'body-la1-battering-rammer-tougher', 'body-la1-ironclad-captain',
   ];
   /** Ruled and not yet baked: another owner's folder. A listed part that says the word is red: its owner takes it off the list in the sha that bakes it. */
   // The knight painter's four folders came off on Dec 6, 2026 (the lead's ruling of 9:58 AM MT): baked in his agent/knight-t53 b2ab5f53, merged into the sha that takes them off.
   const OWED: Record<string, string> = {
+  };
+  /** Ruled and baked, its line of the ledger's record owed: the record (assets-src/body-common/proof/baked-ledger.json) is made of a pack and holds a part only once the sheets' builder has packed it. A listed part the record names is red: its line goes in the sha that makes the record anew. */
+  const RECORD_OWED: Record<string, string> = {
+    'body-la1-battering-rammer-tougher': 'Dec 11, 2026, 4:17 AM MT, the lead\'s gp195: baked by the giants painter; the record anew over the pack that holds it is owed by the bodies builder',
+    'body-la1-ironclad-captain': 'Dec 11, 2026, 5:28 AM MT, the lead\'s bod193: his edge baked by the giants painter; the record anew over the pack that holds it is owed by the bodies builder',
   };
   it('the parts that say the word are the ruled ones, and every ruled part says it but those owed by another owner (OWED)', () => {
     expect(withWordOf.map((p) => p.dir).filter((d) => !RULED.includes(d))).toEqual([]);
@@ -250,7 +259,8 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     expect(existsSync(LEDGER), 'python3 assets-src/body-common/baked-proof.py ledger <two|baked>').toBe(true);
     const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
     // every ruled part but those still owed (OWED): the record is made of the pack, which says the word of the knight painter's four since his bake b2ab5f53
-    expect(Object.keys(led.parts).sort()).toEqual(RULED.filter((d) => OWED[d] === undefined).sort());
+    expect(Object.keys(led.parts).sort()).toEqual(RULED.filter((d) => OWED[d] === undefined && RECORD_OWED[d] === undefined).sort());
+    expect(Object.keys(RECORD_OWED).filter((d) => !RULED.includes(d) || led.parts[d] !== undefined), 'not ruled, or the record names it: its line comes off RECORD_OWED').toEqual([]);
     for (const name of Object.keys(led.parts)) expect(withWordOf.map((p) => p.dir)).toContain(name);
     let two = 0, bakedBytes = 0;
     for (const [name, part] of Object.entries(led.parts)) {
