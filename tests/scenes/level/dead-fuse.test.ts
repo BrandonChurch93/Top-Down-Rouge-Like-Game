@@ -120,13 +120,16 @@ describe('the Dead Fuse\'s pop is listed as two bursts (R195, R197)', () => {
     const at = (o: DrawItem): number => list.indexOf(o);
     const ground = at(popsOf(list, DEAD_FUSE_LOOK)[0]!);
     const smoke = at(popsOf(list, DEAD_FUSE_SMOKE)[0]!);
-    const bodies = list.filter((o) => o.kind === 'enemy').map(at);
+    // A body as the pack lays it: not the struck part of one that winds up, which lies over the knight (model.ts, the wind's part).
+    const bodies = list.filter((o) => o.kind === 'enemy' && o.windPart !== true).map(at);
     const bars = list.filter((o) => o.kind === 'health').map(at);
     const knight = list.findIndex((o) => o.kind === 'rider');
     expect(bodies.length).toBeGreaterThan(0);
     expect(bars.length).toBeGreaterThan(0);
     expect(knight).toBeGreaterThanOrEqual(0);
+    expect(ground).toBeGreaterThanOrEqual(0);
     expect(ground).toBeLessThan(Math.min(...bodies));
+    expect(ground).toBeGreaterThan(Math.max(...list.filter((o) => o.kind === 'hazard' && at(o) < Math.min(...bodies)).map(at)));
     expect(smoke).toBeGreaterThan(Math.max(...bodies));
     expect(smoke).toBeLessThan(Math.min(...bars));
     expect(smoke).toBeLessThan(knight);

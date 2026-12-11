@@ -37,6 +37,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
+import { DEAD_FUSE_KIND, DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE, deadFuseLifeTicks, isDeadFuseLook, isDeadFusePop } from './dead-fuse';
 import { BEAT_STRIKE, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
@@ -2154,6 +2155,19 @@ export class SceneModel {
         // 4:11 PM MT): at the strike of its ring, as the rules say it, with the ring's id, middle and radius.
         // A keg the barrel sets off says its own strike on the barrel's tick and is laid here as every keg is.
         if (e.beat !== BEAT_STRIKE || e.hazard < 0) break;
+        // THE DEAD FUSE'S POP (dead-fuse.ts; kit/REQUESTS.md R195): on the tick the rules say its beat, two
+        // bursts with the hazard's id, its middle and its radius, for the pop's life; `stateSince` the tick
+        // it went off, on the scene's clock. The first lies on the ground, the second over the bodies (list).
+        const pop = state.hazards.find((h) => h.id === e.hazard);
+        if (pop !== undefined && isDeadFusePop(pop) && pop.shape.kind === 'circle') {
+          const born = e.tick + this.stoodBefore;
+          for (const look of DEAD_FUSE_LOOKS_LISTED) {
+            const fx = this.add(DEAD_FUSE_KIND, look, born, deadFuseLifeTicks(), pop.shape.x, pop.shape.y, 0, 0, pop.shape.r, 0, 0, false);
+            fx.itemId = e.hazard;
+            fx.since = born;
+          }
+          break;
+        }
         // The ring as the state holds it; one spent by its first hit is gone from the state on the tick its
         // strike is said (MEASURED on LA1.7, 86 of 601 strikes of a 20-minute ride): then as it stood last.
         let look: ReturnType<typeof burstOf> = null;
@@ -4197,6 +4211,13 @@ export class SceneModel {
     // MT: "They are floor paint: laid under every body"): under every body and the knight, over the ground
     // shapes and outside their one capped layer (view.ts, isGroundLook: a `shape` alone is of it).
     for (const fx of this.effects) if (isFloorPaint(fx)) this.effect(fx, flashNow, a, rx, ry);
+    // THE DEAD FUSE'S FLASH AND GRIT (dead-fuse.ts; the lead's ruling of Dec 6, 2026, 5:39 AM MT: "the flash and
+    // the grit under the bodies' feet"): on the ground, the last thing before the bodies.
+    // PICK (the ruling names no place among the things of the ground): over the marks' fills, the ground
+    // shapes and the floor's paint, so the warm flash is not reddened by a mark it lies in
+    // (game-plan/ENEMIES-behaviours.md l.305, "Never leave red danger fill on this branch"). To undo: move
+    // this one line.
+    for (const fx of this.effects) if (isDeadFuseShown(fx, DEAD_FUSE_LOOK)) this.effect(fx, flashNow, a, rx, ry);
 
     // The ring of the knight's safety, one item more of his kind (kinds.ts, RIDER_FORM; kit/REQUESTS.md R85;
     // the lead's ruling of Dec 4, 2026, 3:45 AM MT: "listed among the floor paint where RING_REVIVE_FLOOR
@@ -4939,6 +4960,14 @@ export class SceneModel {
     // every body, which is laid right above; kit/02-SUBJECT.md l.82 orders what stands and not a mark's
     // line): after those solids too, so the line is the last thing before the health marks, as it is over
     // every solid that stands among the bodies. To undo: move this block above the `layUpTo(true, 0)` over it.
+    // THE DEAD FUSE'S SMOKE (dead-fuse.ts; the ruling of 5:39 AM MT: "the puffs over the bodies (smoke is in
+    // the air)"; kit/REQUESTS.md R197: the health marks "are listed after the Dead Fuse's smoke ..., so that
+    // they are drawn over it: no puff lies over a bar"): over every body, under every health mark, and so
+    // under the knight as the health marks are.
+    // PICK (neither line orders the smoke and a danger mark's pale line): under the line, so no puff hides
+    // a line that warns (kit/addenda/029, rule 5: the line "lies above every body"). To undo: move this one
+    // line below the lines'.
+    for (const fx of this.effects) if (isDeadFuseShown(fx, DEAD_FUSE_SMOKE)) this.effect(fx, flashNow, a, rx, ry);
     for (const i of this.lined) this.lineOf(i, bounds !== undefined);
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
@@ -5416,7 +5445,7 @@ export class SceneModel {
 
     // The scene's own marks, in the order they began; the numbers last, on top of all. But the sparks and
     // the death bursts of the foes, which lie with their bodies (ofBody, above; sparksLie).
-    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
     // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
     // (A screen of the app's own needs no word here: its door drops the numbers at the call, setFieldHalted.)
     const cutNumbers = numbersCut(state);
@@ -6980,6 +7009,19 @@ function riderWord(state: State): (typeof RIDER_STATE)[keyof typeof RIDER_STATE]
 /** The two classes of a walled map's edge in the order they are listed: a gate's opening lies over the wall. */
 const EDGE_PASSES: readonly SolidClass[] = [MAP_WALL, MAP_GATE];
 
+/** The two looks of a Dead Fuse's pop, in the order they are made: the ground's, then the smoke's (dead-fuse.ts). */
+const DEAD_FUSE_LOOKS_LISTED = [DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE] as const;
+
+/** A burst of a Dead Fuse's pop, of either look: laid in its own two places and nowhere else (dead-fuse.ts). */
+function isDeadFuse(fx: { kind: string; look: string }): boolean {
+  return fx.kind === DEAD_FUSE_KIND && isDeadFuseLook(fx.look);
+}
+
+/** A burst of a Dead Fuse's pop of the look `look`, where a painter answers for it (dead-fuse.ts, NO STAND-IN). */
+function isDeadFuseShown(fx: { kind: string; look: string; form: string }, look: string): boolean {
+  return fx.kind === DEAD_FUSE_KIND && fx.look === look && lookFor(DEAD_FUSE_KIND, look, fx.form) !== null;
+}
+
 /** True for a mark of the scene's own that is paint on the floor: listed under every body (list). */
 function isFloorPaint(fx: { kind: string; look: string }): boolean {
   return fx.kind === 'ring' && fx.look === RING_REVIVE_FLOOR;
@@ -7085,7 +7127,7 @@ function burstShown(look: string, form: string): boolean {
  * that is no keg's (kegs.ts), no line's splash (isSplash) and is laid in this picture (burstShown).
  */
 function isOfBody(fx: { kind: string; look: string; form: string; line?: string | undefined }): boolean {
-  return fx.kind === 'spark' || (fx.kind === 'burst' && fx.line === undefined && !isKegLook(fx.look) && burstShown(fx.look, fx.form));
+  return fx.kind === 'spark' || (fx.kind === 'burst' && fx.line === undefined && !isKegLook(fx.look) && !isDeadFuseLook(fx.look) && burstShown(fx.look, fx.form));
 }
 
 /**
