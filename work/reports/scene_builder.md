@@ -138,6 +138,38 @@ MEASURED at the merge:
 
 agent/scene-first-boxes (O3080) is NOT merged here and has no main under it yet; it waits on the still of O3094.
 
+## O3080: the boxes of the clip's walls on the first of every mark (Friday Dec 11, 2026, 4:59 AM MT)
+
+Branch agent/scene-first-boxes over 530db9a9ee92e91b0ddfba204cc60892c94d81d7 (main caf5e0f39584da7758476ae93e2bed3e05424660 lies under). RED 7f211c298e357434903bb80f85dd74cab61d1198, CURE 4626f907706578bad56777a151407613f297d2b0. NOT named for a landing before the still of row O3094 is seen (the lead's sc217).
+
+THE MEASURE FIRST (MEASURED at 530db9a9, stored rides played whole, marks counted once by hazard id):
+- replays/la1-1-none-seed-0.json: 51 marks, 0 at a map's wall.
+- replays/la1-5-all-seed-0.json: 159 without the clip, 6 at a wall, 0 with a box on the first; 3 with the clip, 0 at a wall.
+- replays/la7-5-all-seed-0.json: 812 without the clip, 76 at a wall, 0 with a box on the first; 38 with the clip, 19 at a wall, 19 with boxes.
+- A lane with the clip: on no ride; among the makers read none (STATED); UNKNOWN for callers that pass a shape through.
+
+BUILT:
+- src/scenes/level/model.ts: WallBoxes l.297, boxInto l.302, firstWalls l.643, wallsOf l.6714, boxedLine l.6749; hazard asks it at l.6427; lineOf lays the first's boxes before the map's walls at l.3622.
+- src/scenes/level/kinds.ts l.411: the word of DrawItem.paintCut.
+- tests/scenes/level/wall-shadow.test.ts: describe at l.312 (6 clauses); the R128 clause at l.242 turned (a bare mark and a clipped lane carry no shadow; they carry boxes now).
+
+MEASURED at 4626f907:
+- tests/scenes/level/wall-shadow.test.ts 18 of 18 (red 5 failed of 18). tsc 0 on both commits.
+- The 23 test files that name paintCut: 22 passed, 1 skipped; 663 tests passed, 6 skipped.
+- Whole set (tests/scenes, 3 effects files, 42 readers): 328 files passed, 2 skipped, 3 failed; 2204 tests passed, 11 failed. The 3 failed are the joins with the fifth as before: carried-death-scene 6, death-in-opening 4, giant-chest-after-fall 1.
+- After, rides played whole: la1-5-all-seed-0 162 marks, 6 with boxes alone; la7-5-all-seed-0 850 marks, 76 with boxes alone, 19 with the shadow and boxes; 0 lines with fewer boxes than their first.
+- For the still (O3094): la7-5-all-seed-0 hazard 336, steps 10046 to 10116, a round mark of size 1.2 at x -44.56, y 10.48, 0.68 inside one wall's body; hazards 1388 and 1389 (mark dive), steps 27251 to 27350, at y 10.64, 0.54 inside. la1-5-all-seed-0 hazard 30 (mark stampede), steps 7400 to 7489, at x -11.7, y 8.23, 3 boxes.
+- NOT RUN: the whole test list, the pipeline, the packer, paint (narrowed seat); no still. The skips check is red as at 530db9a9 until main is merged under (the lead's sc215).
+- MANIFEST: not moved. Stored rides: none moved, none stored. Pictures: none.
+
+PICKS:
+- A shot's item carries no boxes, as it carries no fence. Reason: the word is of a mark on the ground. Undo: drop the shot's bar at model.ts l.6427.
+- Nothing is kept for a mark no wall reaches. Reason: 736 of 812 marks on la7-5 reach none. Undo: none needed.
+- A head of its own, agent/scene-dead left at 530db9a9. Reason: the still is not seen. Undo: merge it into agent/scene-dead.
+- NOT DONE, said exactly (the first wording named the warning's alone): no boxes on the Muster Line's band (model.ts l.6030, kind hazard where unpainted) nor on any item of kind warning (a fight's grounds l.5977 to l.5989, the gusts, the trail, the facing mark). MEASURED at 4626f907, la1-5-all-seed-0 and la7-5-all-seed-0 played whole, every third step: 0 items of kind hazard or warning without boxes stand within their `size` of a wall of the clip (a lane's length not counted, so a band's far end is UNKNOWN). PICK: left so until a ride or a still shows one at a wall. Undo: ask wallsOf in those listers as hazard does.
+
+WHAT A PLAYER SEES: where a mark of the ground reaches a wall of the map, the painter is told the wall's body on the mark's fill too, not on its line alone. Whether the fill then ends at the wall is the marks painter's paint and the still's to show; UNKNOWN here.
+
 ## R164 (O722's open half): a boss in its stronger form says the further picture; sc211's answers; the skips check (Dec 11, 2026, 4:11 AM MT, clock read)
 
 Stands on main caf5e0f39584da7758476ae93e2bed3e05424660 (merged under at 1b9dfa0c), over 96a69227533bf1933673b3b8afc1092360a77cfe. RED 72032eded and CURE 68b4e47d3 (short ids; the full ids in the mail), on agent/scene-dead. Taken by my own pick under the lead's sc213 (Dec 11, 3:47 AM MT), named to the keeper 3:51 AM MT.
