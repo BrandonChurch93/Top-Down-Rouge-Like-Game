@@ -67,6 +67,7 @@ import { createDoorways } from './doorways/index';
 import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
+import { asksAtLift, boxPressed, pasteHeard, pasteKeys } from './code-hand';
 import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
 import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
@@ -490,7 +491,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * another screen brings nothing there, though a control of that screen bear the same id.
    */
   let pressed: { id: string; on: string } | null = null;
-  const pressedOn = (id: string | null): void => { pressed = id === null ? null : { id, on: core.screen().id }; };
+  const pressedOn = (id: string | null): void => {
+    pressed = id === null ? null : { id, on: core.screen().id };
+    // PICK, its undo at the function (src/app/code-hand.ts `boxPressed`): a press of the box of Import Save asks
+    // the browser's clipboard for its words, in the press's own task; every press of every device passes here.
+    if (id !== null) void boxPressed(core, id, navigator.clipboard);
+  };
   /** The screen whose places were last stood for its opening (src/app/inputs/lists.ts `openedAt`): once a screen, as it comes. */
   let openedOn = '';
   let scrollOf = '';
@@ -1685,6 +1691,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // PICK (GAME-PLAN-settings.md l.55, "while a keyboard is attached": a page is told of no keyboard but by its
     // keys): a keyboard is attached from its first key pressed on this page.
     if (!keysThere) { keysThere = true; core.setAttached({ keyboard: true }); }
+    // Ctrl+V while the box of Import Save takes words is the browser's own: its paste comes to `onPaste` (src/app/code-hand.ts).
+    if (pasteKeys(core, e)) return;
     const g = ground();
     // A steering key is held on every screen and sent only on the ride (steerFromKeys).
     const held = keys.press(e.code, core.bindings());
@@ -1698,6 +1706,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     steerFromKeys();
   });
   const onKeyUp = caught((e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); liftOf(e.code); });
+  /** The browser's paste on the page: its words go to the box of Import Save while it takes them (src/app/code-hand.ts; GAME-PLAN-settings.md l.69, "Opens paste box"). */
+  const onPaste = caught((e: ClipboardEvent): void => {
+    if (!core.pressed()) return;
+    if (pasteHeard(core, e.clipboardData)) e.preventDefault();
+  });
   const toCanvas = (e: MouseEvent): { x: number; y: number } => {
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
@@ -1804,7 +1817,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The lift answers where the finger stayed on its landing, on the button pressed.
     // PICK (the ruling names the finger): the mouse, the keys and the controller answer the prompt at the press
     // as they did (game-plan/SCREENS-run.md l.1050: "Mouse click, touch tap, keyboard ... or controller `A`").
-    if (!byMouse && hit !== null && prompted()) {
+    // A finger on the box of Import Save answers at its lift too: the browser gives the clipboard to a lift, not to a landing (src/app/code-hand.ts `asksAtLift`, a PICK with its undo there).
+    if (!byMouse && hit !== null && (prompted() || asksAtLift(core, hit.id))) {
       taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
       answer = e.pointerId;
       e.preventDefault();
@@ -2153,6 +2167,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
+    window.addEventListener('paste', onPaste);
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('pointermove', onPointerMove);
@@ -2346,6 +2361,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
+      window.removeEventListener('paste', onPaste);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('wheel', onWheel);
       window.removeEventListener('pointermove', onPointerMove);

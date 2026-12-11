@@ -10,6 +10,7 @@
 // than the calls and the listener (the app's builder's yes of Dec 10, 2026, 7:06 PM MT).
 // No number of the game stands here.
 import { BOX_CONTROL } from '../ui/binders/import_save';
+import type { ImportView } from '../ui/binders/import_save';
 import { CODE_SCREEN } from './code-in';
 
 /** What the hands ask of the core: the screen that stands, its view, and the door of the box. */
@@ -25,13 +26,63 @@ export const PLAIN_WORDS = 'text/plain';
 /** The key of a paste, by its place on the board: with Ctrl, or with the Mac's Command, it is the browser's paste. */
 export const PASTE_KEY = 'KeyV';
 
-/** NOT BUILT IN THIS COMMIT (the red's own stand-in, so that the test fails by what it asks and the line compiles alone). */
-export function boxTakes(core: CodeTaker): boolean { void core; void CODE_SCREEN; return false; }
-/** NOT BUILT IN THIS COMMIT (the red's own stand-in). */
-export function asksAtLift(core: CodeTaker, control: string): boolean { void core; void control; void BOX_CONTROL; return false; }
-/** NOT BUILT IN THIS COMMIT (the red's own stand-in). */
-export function pasteKeys(core: CodeTaker, key: KeyDown): boolean { void core; void key; return false; }
-/** NOT BUILT IN THIS COMMIT (the red's own stand-in): no paste is taken. */
-export function pasteHeard(core: CodeTaker, data: Pasted | null | undefined): boolean { void core; void data; return false; }
-/** NOT BUILT IN THIS COMMIT (the red's own stand-in): no press asks the clipboard. */
-export function boxPressed(core: CodeTaker, control: string, clip: ClipReader | undefined): Promise<boolean> { void core; void control; void clip; return Promise.resolve(false); }
+/** True while the box of Import Save takes words: the screen stands, and its preview does not (`Core.paste` takes none then: what IMPORT brings is what was shown). */
+export function boxTakes(core: CodeTaker): boolean {
+  if (core.screen().id !== CODE_SCREEN) return false;
+  const view = core.view() as Partial<ImportView> | null | undefined;
+  return (view?.facts ?? null) === null;
+}
+
+/**
+ * True where a finger on this control is answered at its lift and not at its landing: the box, while it takes
+ * words.
+ * PICK (no line of the plan says when a finger's press of the box acts; game-plan/SCREENS-menus.md l.547 names
+ * the box alone). WHY: a browser lets a page read the clipboard only in the task of a deed of the player, and
+ * by the browsers' common rule (the HTML standard, "activation triggering input event") a finger's landing is
+ * no such deed and its lift is one; the mouse's press and a key's are. STATED from that rule, NOT MEASURED on
+ * any phone. THE UNDO: this function answers false, and the finger acts at its landing as on every button.
+ */
+export function asksAtLift(core: CodeTaker, control: string): boolean {
+  return control === BOX_CONTROL && boxTakes(core);
+}
+
+/**
+ * True where a key told down is the browser's paste and the box takes words: the page then takes the key for
+ * nothing and stops nothing of it, so that the browser sends its paste (a key the page stops brings none).
+ * Everywhere else the key is the page's as it was.
+ */
+export function pasteKeys(core: CodeTaker, key: KeyDown): boolean {
+  return key.code === PASTE_KEY && (key.ctrlKey || key.metaKey) && boxTakes(core);
+}
+
+/** The words as the box takes them, or null where there are none: a paste of spaces alone is no code, and the box stands as it was. */
+const wordsOf = (text: unknown): string | null => (typeof text === 'string' && text.trim() !== '' ? text : null);
+
+/**
+ * A paste on the page (the browser's `paste`): its plain words go to the box while Import Save stands. True
+ * where the box took them; false, and nothing changed, on every other screen, while the preview stands, and for
+ * a paste that bears no words.
+ */
+export function pasteHeard(core: CodeTaker, data: Pasted | null | undefined): boolean {
+  if (!boxTakes(core) || data === null || data === undefined) return false;
+  const words = wordsOf(data.getData(PLAIN_WORDS));
+  return words !== null && core.paste(words);
+}
+
+/**
+ * A press of a control: where it is the box and the box takes words, the clipboard is asked for its words, in
+ * the press's own task, and they are laid as a paste's are. Answers true where the box took them.
+ * PICK (the app's builder's, Dec 10, 2026, 7:01 PM MT: "on a phone there is no Ctrl+V ... the press asks the
+ * clipboard's text and hands it the same way; a refusal of the browser leaves the box as it was"; the plan
+ * names "a paste box" and no way into it, game-plan/SCREENS-menus.md l.547). A browser that gives no
+ * clipboard, one that refuses or throws, and a clipboard without words leave the box as it was, and so does an
+ * answer that comes after the player left the screen (`Core.paste` refuses it). THE UNDO: this function
+ * answers `Promise.resolve(false)`, and `asksAtLift` false; the paste on the page stays.
+ */
+export function boxPressed(core: CodeTaker, control: string, clip: ClipReader | undefined): Promise<boolean> {
+  const none = Promise.resolve(false);
+  if (control !== BOX_CONTROL || !boxTakes(core) || typeof clip?.readText !== 'function') return none;
+  let asked: Promise<string>;
+  try { asked = clip.readText(); } catch { return none; }
+  return Promise.resolve(asked).then((text) => { const words = wordsOf(text); return words !== null && core.paste(words); }, () => false);
+}
