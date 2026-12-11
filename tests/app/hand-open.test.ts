@@ -29,6 +29,12 @@ import '../ui/fit/limit-loop';
 // WHICH FORM A SHAPE AT A TEXT SIZE IS is read off the carried file of the hand on the screen, never typed:
 // one open where it lays a choice closed (a row of a card with no stat line and no description).
 //
+// A CLOSED CHOICE IS OPENED BY A FINGER'S TAP ALONE (the scaffold builder's yes of Dec 10, 2026, 9:08 PM MT, to
+// the one line of `handLift`, with its bounds, held in the last block below): the lift of a tap on a card marks
+// the very next act as the finger's; a card acted bare (`core.act('card:N')`, as a rider and many a test of
+// the app do, with no finger) is taken as it always was, on every form. On the page no other road reaches a
+// closed choice: keys, a controller, a number key and the mouse tell their focus first, and the focus opens.
+//
 // NOT HELD HERE: the upright phone's open form as drawn, the built page in a browser, and the page's own keys.
 // Nothing of the game is typed: the windows, the Text sizes, the files and the hand are the game's own.
 import { describe, expect, it } from 'vitest';
@@ -376,5 +382,92 @@ describe('one choice of a hand is open: a tap on a closed choice opens it, a tap
       }
     }
     expect(found, found.join('\n')).toEqual([]);
+  });
+});
+
+describe('a closed choice is opened by a finger\'s tap alone: a card acted bare is taken as it always was', () => {
+  /** The way back, by its id (src/app/core.ts `BACK`): on a hand that waits for nothing it does nothing. */
+  const BACK = 'back';
+  /** A finger lands on a control and lifts at once, and nothing is acted: what the page does before its `act`. */
+  function landAndLift(core: Core, on: Control, where: string): void {
+    if (!core.handRest({ id: on.id, name: on.name })) throw new Error(`${where}: ${on.name} takes no finger's rest`);
+    if (core.handLift() !== 'tap') throw new Error(`${where}: a finger lifted at once is no tap`);
+  }
+  /** What the ride was sent by a card acted bare, with no finger, and the step of the page after it. */
+  function bare(core: Core, at: number): InputEvent[] {
+    const before = taken(core).length;
+    core.act(cardControls(core)[at]!.id);
+    core.step();
+    return taken(core).slice(before);
+  }
+  const picked = (sent: InputEvent[], at: number): boolean => sent.length === [at].length && sent[0]!.type === 'pick' && (sent[0] as { position: number }).position === at;
+
+  it('both roads on every one open form: the tap opens a closed choice and takes nothing, a second tap on it takes it; the same choice acted bare is taken at once', () => {
+    const found: string[] = [];
+    let closed = 0;
+    for (const shape of forms().open) {
+      const count = handOf(open(shape.window, shape.scale)).length;
+      for (let at = 1; at < count; at++) {
+        const where = `${said(shape)}, row ${at}`;
+        closed += 1;
+        // The finger's road.
+        const tapped = open(shape.window, shape.scale);
+        const first = tap(tapped, cardControls(tapped)[at]!, where);
+        if (first.length > 0 || saidOpen(tapped) !== at) found.push(`${where}: the tap sent ${JSON.stringify(first)} and the app says ${saidOpen(tapped)} open`);
+        const second = tap(tapped, cardControls(tapped)[at]!, where);
+        if (!picked(second, at)) found.push(`${where}: the second tap sent ${JSON.stringify(second)}`);
+        // The bare road.
+        const acted = open(shape.window, shape.scale);
+        const sent = bare(acted, at);
+        if (!picked(sent, at)) found.push(`${where}: acted bare, the ride was sent ${JSON.stringify(sent)}`);
+      }
+    }
+    expect(closed).toBeGreaterThan(0);
+    expect(found, found.join('\n')).toEqual([]);
+  });
+
+  it('the finger\'s mark is spent by the very next act, whatever it is: a tap landed and lifted on a closed choice, then an act that is no card, then that choice acted bare: it is taken; and a tap on a tool leaves no mark', () => {
+    const found: string[] = [];
+    let asked = 0;
+    for (const shape of forms().open) {
+      const count = handOf(open(shape.window, shape.scale)).length;
+      const last = count - [count].length;
+      const where = `${said(shape)}, row ${last}`;
+      // A tap whose act is no card: the way back, which the hand that waits for nothing answers with nothing.
+      const core = open(shape.window, shape.scale);
+      landAndLift(core, cardControls(core)[last]!, where);
+      expect(core.act(BACK), where).toBe('none');
+      const sent = bare(core, last);
+      asked += 1;
+      if (!picked(sent, last)) found.push(`${where}: after an act that is no card, the choice acted bare sent ${JSON.stringify(sent)}`);
+      // The mark outlives no act: the tap's own act opened the choice; another closed one acted bare is taken.
+      const again = open(shape.window, shape.scale);
+      const opened = tap(again, cardControls(again)[last]!, where);
+      if (opened.length > 0) found.push(`${where}: the tap sent ${JSON.stringify(opened)}`);
+      const other = bare(again, 0);
+      if (!picked(other, 0)) found.push(`${where}: after the tap's own act, the first choice acted bare sent ${JSON.stringify(other)}`);
+      // A tap on a tool leaves no mark: a tool is no card.
+      const tooled = open(shape.window, shape.scale);
+      const tool = composed(tooled).controls.find((c) => c.id === PICK_STEPS[0].tool);
+      if (tool === undefined) { found.push(`${where}: no control of ${PICK_STEPS[0].tool}`); continue; }
+      landAndLift(tooled, tool, where);
+      const after = bare(tooled, last);
+      if (!picked(after, last)) found.push(`${where}: after a tap landed on a tool, the choice acted bare sent ${JSON.stringify(after)}`);
+    }
+    expect(asked).toBeGreaterThan(0);
+    expect(found, found.join('\n')).toEqual([]);
+  });
+
+  it('the mark is in nothing the app hands out: what the app says of the screen and the state of the ride are the same before a tap lands and after it lifts', () => {
+    for (const shape of forms().open) {
+      const core = open(shape.window, shape.scale);
+      const last = handOf(core).length - [core].length;
+      // A first lift, its mark spent by an act that is no card: what a lift itself leaves in the facts is there.
+      landAndLift(core, cardControls(core)[last]!, said(shape));
+      expect(core.act(BACK), said(shape)).toBe('none');
+      const before = JSON.stringify([core.ui(), core.state(), core.screen()]);
+      landAndLift(core, cardControls(core)[last]!, said(shape));
+      expect(JSON.stringify([core.ui(), core.state(), core.screen()]), said(shape)).toBe(before);
+    }
   });
 });

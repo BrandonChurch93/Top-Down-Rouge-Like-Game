@@ -36,7 +36,7 @@ import type { Carried } from './g2-kit';
 
 /** The hand's door, read by cast so that this file compiles before the door stands. */
 type Lay = (pane: LayoutElement, card: HandCard, pad: number) => void;
-const door = hand as unknown as { PANE?: string; PANE_PRESS?: string; handPane?(elements: LayoutElement[], cards: readonly (HandCard | undefined)[], lay: Lay, open?: number | null): LayoutElement | null; oneOpen?(elements: readonly LayoutElement[]): boolean };
+const door = hand as unknown as { PANE?: string; handPane?(elements: LayoutElement[], cards: readonly (HandCard | undefined)[], lay: Lay, open?: number | null): LayoutElement | null; oneOpen?(elements: readonly LayoutElement[]): boolean };
 
 /** The time each walk below may take, in ms: each reads every carried file of two screens; none rides the loop. */
 const READS_PANES_MS = G2_READS_FILES_MS;
@@ -49,7 +49,12 @@ const SCREENS = ['level_up', 'banish_confirm'];
 type Filed = Carried & { screen: string };
 const files = (): Filed[] => SCREENS.flatMap((screen) => carried(screen).map((of) => ({ ...of, screen })));
 const paneOf = (elements: LayoutElement[]): LayoutElement | undefined => elements.find((el) => el.name === door.PANE);
-const rowsOf = (elements: LayoutElement[]): LayoutElement[] => elements.filter((el) => el.role === 'row' && el.name.startsWith('card '));
+/**
+ * The clear thing that takes the pane's press: it bears the pane's own name and is laid after it, so a reader
+ * that leaves the pane out of the hand's count leaves it out too. The pane is the first of the name.
+ */
+const pressOf = (elements: LayoutElement[]): LayoutElement[] => elements.filter((el) => el.name === door.PANE && el !== paneOf(elements));
+const rowsOf = (elements: LayoutElement[]): LayoutElement[] => elements.filter((el) => el.role === 'row' && el.name.startsWith('card ') && el.name !== door.PANE);
 /** The files that lay a pane, and those that lay none. */
 const withPane = (): Filed[] => files().filter((of) => paneOf(of.file.elements) !== undefined);
 /** As many cards as a file has rows, each its own thing: the rules' two cards of supplies by turns, copied. */
@@ -105,7 +110,7 @@ describe('the pane beside the rows is handed the card of the row that wears its 
         if (pane.name !== door.PANE) found.push(`${where}: the pane is named ${pane.name}`);
         if (pane.hidden === true) found.push(`${where}: the pane is hidden`);
         // What the hand may add: the one clear thing that takes the pane's press (the tests of the open choice below).
-        if (JSON.stringify(elements.filter((el) => el.name !== door.PANE_PRESS)) !== JSON.stringify(before)) found.push(`${where}: something of the file was changed`);
+        if (JSON.stringify(elements.filter((el) => !pressOf(elements).includes(el))) !== JSON.stringify(before)) found.push(`${where}: something of the file was changed`);
       }
     }
     expect(found, found.join('\n')).toEqual([]);
@@ -208,8 +213,7 @@ describe('the pane beside the rows is handed the card of the row that wears its 
     expect(found, found.join('\n')).toEqual([]);
   }, READS_PANES_MS);
 
-  it('the pane takes a press: one clear thing is laid after it in the pane\'s own place, in the rows\' role, with no part, picture or words of its own, pressed as the place after the last row shown; none where the pane is hidden', () => {
-    expect(typeof door.PANE_PRESS, 'PANE_PRESS').toBe('string');
+  it('the pane takes a press: one clear thing is laid after it under the pane\'s own name, in the pane\'s own place, in the rows\' role, with no part, picture or words of its own, pressed as the place after the last row shown; none where the pane is hidden', () => {
     const found: string[] = [];
     const panes = withPane();
     expect(panes.length).toBeGreaterThan(0);
@@ -224,7 +228,7 @@ describe('the pane beside the rows is handed the card of the row that wears its 
         const { lay } = recorder();
         door.handPane!(elements, cardsFor(dealt), lay);
         const pane = paneOf(elements)!;
-        const press = elements.filter((el) => el.name === door.PANE_PRESS);
+        const press = pressOf(elements);
         const where = `${of.name}, ${dealt} dealt`;
         if (press.length !== 1) { found.push(`${where}: ${press.length} things take the pane's press`); continue; }
         const [thing] = press;
@@ -241,7 +245,7 @@ describe('the pane beside the rows is handed the card of the row that wears its 
       const none = rimOn(of, null);
       const { lay } = recorder();
       door.handPane!(none, cardsFor(count), lay);
-      if (none.some((el) => el.name === door.PANE_PRESS)) found.push(`${of.name}: a hidden pane takes a press`);
+      if (pressOf(none).length > 0 || none.some((el) => el.control !== undefined && el.name === door.PANE)) found.push(`${of.name}: a hidden pane takes a press`);
     }
     expect(found, found.join('\n')).toEqual([]);
   }, READS_PANES_MS);
