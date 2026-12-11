@@ -1,7 +1,8 @@
 // THE OFFER RIDDEN ANEW, IN ONE CALL: every stretch of tests/world/light/the-offer.json drawn without the light,
-// with the light as the look stands and with the light offered, measured by THE ONE METHOD (the effects painter's
-// tool; the lead's fb48), its places of flashes laid beside (flash-places.py), and the reading said: (a) and (b)
-// of the lead's fb53 (Dec 11, 2026, 7:27 AM MT), stretch by stretch.
+// with the light as the look stands, with the light offered (where a light is offered: the file may name the
+// plan's fallback, no light map) and with each light TRIED that is still ridden, measured by THE ONE METHOD (the
+// effects painter's tool; the lead's fb48), its places of flashes laid beside (flash-places.py), and the reading
+// said: (a) and (b) of the lead's fb53 (Dec 11, 2026, 7:27 AM MT), stretch by stretch and light by light.
 //
 // WHY: the lead's fb54 (Dec 11, 2026, 7:54 AM MT), term 1: "when his cure is named you ride (a) and (b) anew and
 // say whether the place is gone"; and a stored ride is stored anew when the rules move (the effects painter's mail
@@ -13,7 +14,10 @@
 //        [--from 37876]        of those, the stretch that begins at that step alone
 //        [--bar-only]          the places at the bar's block alone (the watched blocks take minutes: a trial)
 //        [--kept <folder>]     no ride: the runs the tool reduced already, in <the tool's tree>/<folder>
-//                              (one stretch alone, with --only where the file names more)
+//                              (one stretch alone, with --only where the file names more); every light of the
+//                              file whose run stands in that folder is measured, one no longer ridden too
+//        [--standing]          nothing is ridden: what the proof folder's records say of each tried light is
+//                              read and said (with --write: written into the offer's file)
 //        [--write]             the mechanical lines of the offer's file are written (see below)
 //        [--offer <file>]      another offer's file in the place of this seat's (a trial file under out/: a stretch
 //                              tried before it is named)
@@ -25,14 +29,18 @@
 //
 // WHAT IT DOES, a stretch at a time, ONE WAY AT A TIME (flash-guide.sh: a PNG a step fills the disk):
 //   1. reads the ride's bytes (sha256, git blob) and stops where the stretch's steps are not in the ride;
-//   2. flash-guide.sh: the game without the light, the light as the look stands (rule28) and the offer;
-//   3. the tool's `measure` on the three, into ONE record; flash-places.py at the bar's block and the watched ones;
+//   2. flash-guide.sh: the game without the light, the light as the look stands (rule28), the light offered and
+//      each tried light that names its lines and is not marked `ridden: false`;
+//   3. the tool's `measure` on them all, into ONE record; flash-places.py at the bar's block and the watched ones;
 //   4. the two records laid into tests/world/light/proof/ under the stretch's name;
 //   5. says the reading: the px of flashing blocks in one field in the worst second at the bar's block, its share
 //      of the guide's safe area, by the moment, whether (a) and (b) hold, the places new and gone.
 // --write puts into the offer's file what a machine can say: each stretch's rideSha256, rideGitBlob, record and
-// places; riddenWith (the tool's rev, the look laid, the light's code); watched.counts; and watched.newPlaces of
-// that stretch as the record of places holds them. A place keeps its `theBlinks` and `cause` only where its
+// places; riddenWith (the tool's rev, the look laid, the light's code); each tried light's lookLaid and its
+// `standing` as the proof folder's records hold it (where it is not measured, where it fails (b), where its
+// places are not counted, each place where it lays more transitions than the game has without it: the lead's
+// fb54, term 2); watched.counts; and watched.newPlaces of that stretch, for the light offered and for each tried
+// light marked `placesNamed`, as the record of places holds them. A place keeps its `theBlinks` and `cause` only where its
 // transitions are those already named; a place that is new or whose blinks moved is written WITHOUT A CAUSE, and
 // tests/world/light/flash-offer.test.ts stays red until its pictures are read one by one (the lead's fb55 (2)).
 // `offered` is NEVER written here: that word is the seat's, after the lead's.
@@ -87,21 +95,61 @@ if (stretches.length === 0) throw new Error(`ride the offer: no stretch of ${a.o
 if (a.kept !== undefined && stretches.length !== 1) throw new Error('ride the offer: --kept is of one stretch: name it with --only');
 
 /** The look laid, as tests/world/light/flash-offer.test.ts reads it: the land's own with the offer's lines over it. */
-const lookLaid = async () => {
+const looksLaid = async (looks) => {
   const { createServer } = await import('vite');
   const server = await createServer({ root: ROOT, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] } });
   try {
     const { landLook } = await server.ssrLoadModule('/src/core/look/index.ts');
-    const own = landLook(offer.land), laid = { ...own };
-    if (offer.light.look !== null) {
-      const lines = JSON.parse(readFileSync(join(ROOT, offer.light.look), 'utf8'));
-      for (const [k, v] of Object.entries(lines)) {
-        const mine = own[k];
-        laid[k] = v !== null && typeof v === 'object' && !Array.isArray(v) && mine !== null && typeof mine === 'object' ? { ...mine, ...v } : v;
+    const own = landLook(offer.land);
+    return looks.map((look) => {
+      const laid = { ...own };
+      if (look != null) {
+        const lines = JSON.parse(readFileSync(join(ROOT, look), 'utf8'));
+        for (const [k, v] of Object.entries(lines)) {
+          const mine = own[k];
+          laid[k] = v !== null && typeof v === 'object' && !Array.isArray(v) && mine !== null && typeof mine === 'object' ? { ...mine, ...v } : v;
+        }
+      }
+      return sha256(JSON.stringify(laid));
+    });
+  } finally { await server.close(); }
+};
+const lookLaid = async () => (await looksLaid([offer.light.look]))[0];
+/** THE LIGHTS: the one offered (where the file offers a light and not the plan's fallback) and each one tried. */
+const tried = offer.tried ?? [];
+const isFallback = offer.light.word === offer.without;
+const lit = [...(isFallback ? [] : [offer.light]), ...tried.filter((t) => t.word !== offer.light.word && t.word !== AS_THE_LOOK_STANDS.word && t.word !== offer.without)];
+const stretchKey = (s) => `${s.level} ${s.window} from step ${s.steps[0]}`;
+
+/**
+ * WHAT THE RECORDS SAY OF EACH TRIED LIGHT, written into the offer's file: tests/world/light/flash-offer.test.ts
+ * counts the same anew from the same records and holds the file to it. `dirs`: where the records lie, the first
+ * that holds a name wins (a trial's folder before the proof folder).
+ */
+const writeStanding = (dirs) => {
+  const read = (name) => { for (const d of dirs) { const f = join(d, name); if (existsSync(f)) return JSON.parse(readFileSync(f, 'utf8')); } return null; };
+  offer.watched ??= {}; offer.watched.counts = {};
+  for (const t of tried) t.standing = { notMeasuredOn: [], atTheBarsBlock: {}, failsBOn: [], placesNotCountedOn: [], blinksTheLightLays: [] };
+  for (const s of offer.stretches) {
+    const rec = read(s.record), pl = s.places === undefined ? null : read(s.places), at = stretchKey(s);
+    const px = (w) => rec.words[w].atCoarserBlocks[key].withinOneField_px / (rec.words[w].deviceScale ** 2);
+    offer.watched.counts[at] = pl === null ? 'no record of places' : {
+      without: pl.atBlocks[key].without.places,
+      with: Object.fromEntries(Object.entries(pl.atBlocks[key].with).map(([w, v]) => [w, { places: v.places, new: v.new, gone: v.gone }])),
+    };
+    for (const t of tried) {
+      if (rec === null || rec.words[t.word] === undefined) { t.standing.notMeasuredOn.push(at); continue; }
+      const bare = px(offer.without), withIt = px(t.word);
+      t.standing.atTheBarsBlock[at] = { withoutCssPx2: bare, withTheLightCssPx2: withIt };
+      if (withIt > bare || (!rec.words[offer.without].byTheMoment.over && rec.words[t.word].byTheMoment.over)) t.standing.failsBOn.push(at);
+      const found = pl?.atBlocks[key]?.with[t.word];
+      if (found === undefined || found.theNewPlaces === undefined) { if (withIt > 0) t.standing.placesNotCountedOn.push(at); continue; }
+      for (const p of found.theNewPlaces) {
+        const n = { without: p.transitionsAtPictures.without.length, with: p.transitionsAtPictures.with.length };
+        if (n.with > n.without) t.standing.blinksTheLightLays.push({ stretch: at, row: p.row, col: p.col, transitionsWithout: n.without, transitionsWithTheLight: n.with });
       }
     }
-    return sha256(JSON.stringify(laid));
-  } finally { await server.close(); }
+  }
 };
 const lightCode = () => {
   const dir = join(ROOT, 'src', 'world', 'light');
@@ -111,6 +159,19 @@ const lightCode = () => {
 if (a.hashes) {
   const today = { lookLaid: await lookLaid(), lightCode: lightCode() };
   for (const k of Object.keys(today)) console.log(`${k}: ${today[k]}${today[k] === offer.riddenWith?.[k] ? ' (as the offer\'s file names it)' : ` (the offer's file names ${offer.riddenWith?.[k]}: ride the stretches anew)`}`);
+  const theirs = await looksLaid(tried.map((t) => t.look));
+  tried.forEach((t, i) => console.log(`tried ${t.word}: lookLaid ${theirs[i]}${theirs[i] === t.lookLaid ? ' (as the offer\'s file names it)' : ` (the offer's file names ${t.lookLaid}: ride it anew)`}`));
+  process.exit(0);
+}
+if (a.standing) {
+  writeStanding([PROOF]);
+  for (const t of tried) console.log(`tried ${t.word}: ${JSON.stringify(t.standing)}`);
+  console.log(`watched.counts: ${JSON.stringify(offer.watched.counts)}`);
+  if (a.write) {
+    if (OFFER !== OWN_OFFER) throw new Error('ride the offer: --standing --write is of this seat\'s own file');
+    writeFileSync(OFFER, `${JSON.stringify(offer, null, 1)}\n`);
+    console.log(`written: ${OFFER} (each tried light's standing and watched.counts, as the proof folder's records hold them)`);
+  }
   process.exit(0);
 }
 
@@ -131,20 +192,27 @@ for (const s of stretches) {
   if (s.steps[1] >= now.steps) throw new Error(`ride the offer: ${here}: the ride ends at step ${now.steps}: the stretch is not in it. Name another stretch in the offer's file first.`);
   if (a.dry) continue;
 
-  const stem = offer.light.look === null ? null : offer.light.look.split('/').pop().replace(/\.json$/, '');
   const name = a.kept ?? `offer-${s.level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${s.window}-${s.steps[0]}`;
   const folder = join(TREE, `guide-${name}`);
   if (a.kept === undefined) {
     const free = freeMb();
     if (free < FLOOR_MB + RIDE_ROOM_MB) throw new Error(`ride the offer: ${free} MB free: under the floor and a stretch's room; nothing ridden`);
     if (s.steps[1] - s.steps[0] + 1 !== 180) throw new Error(`ride the offer: ${here}: flash-guide.sh rides 180 steps, the stretch names ${s.steps[1] - s.steps[0] + 1}`);
-    run('sh', ['tests/world/light/dev/flash-guide.sh', s.window, s.ride, String(s.steps[0]), name], {
-      GUIDE: TOOL, PAIRS: `today:${offer.without} ${AS_THE_LOOK_STANDS.way}:${AS_THE_LOOK_STANDS.word}`, ...(stem === null ? {} : { OFFER: offer.light.look, WORD: offer.light.word }),
-    });
+    // the lights ridden: each that names its lines and is not marked `ridden: false` (one found worse and laid by)
+    const ridden = lit.filter((l) => l.look != null && l.ridden !== false);
+    const asOffer = (l) => ({ OFFER: l.look, WORD: l.word, ...(l.leadSteps === undefined ? {} : { LEAD: String(l.leadSteps) }) });
+    const args = ['tests/world/light/dev/flash-guide.sh', s.window, s.ride, String(s.steps[0]), name];
+    run('sh', args, { GUIDE: TOOL, PAIRS: `today:${offer.without} ${AS_THE_LOOK_STANDS.way}:${AS_THE_LOOK_STANDS.word}`, ...(ridden.length ? asOffer(ridden[0]) : {}) });
+    for (const l of ridden.slice(1)) run('sh', args, { GUIDE: TOOL, THE_THREE: 'no', ...asOffer(l) });
   } else if (!existsSync(folder)) throw new Error(`ride the offer: ${folder}: no such folder of the tool's`);
+  // the lights measured: those whose run stands in the folder (after a ride: the ones ridden; with --kept: every one found)
+  const stands = (word) => existsSync(join(folder, `guide-${word}-${s.window}.f32`));
+  const litHere = lit.filter((l) => stands(l.word));
+  for (const l of lit) if (!stands(l.word)) console.log(`   ${l.word}: no run of it in ${folder}: not measured on this stretch`);
+  if (!isFallback && !stands(offer.light.word)) throw new Error(`ride the offer: ${here}: no run of the light offered (${offer.light.word}) in ${folder}`);
 
-  // the three in ONE record of the method (a file of this script's own name under out/: the tool writes over none)
-  const words = [offer.without, AS_THE_LOOK_STANDS.word, ...(stem === null ? [] : [offer.light.word])];
+  // all of them in ONE record of the method (a file of this script's own name under out/: the tool writes over none)
+  const words = [offer.without, AS_THE_LOOK_STANDS.word, ...litHere.map((l) => l.word)];
   const made = join(folder, `record-${s.window}-of-the-offer.json`);
   rmSync(made, { force: true });
   run('python3', [TOOL, 'measure', '--folder', `guide-${name}`, '--window', s.window, '--words', words.join(','), '--record', `guide-${name}/record-${s.window}-of-the-offer.json`]);
@@ -162,13 +230,18 @@ for (const s of stretches) {
     const p = w === offer.without ? places.atBlocks[key].without : places.atBlocks[key].with[w];
     reading.places[w] = w === offer.without ? { places: p.places } : { places: p.places, new: p.new, gone: p.gone };
   }
-  const lit = offer.light.word, bare = offer.without;
-  reading.a_theGameWithTheLightAtMostTheBar = inOneField(lit) / safe <= share && !record.words[lit].byTheMoment.over;
-  reading.b_byThePlaceNoMoreThanWithout = inOneField(lit) <= inOneField(bare);
-  reading.b_byTheMoment = record.words[bare].byTheMoment.over || !record.words[lit].byTheMoment.over;
-  const found = places.atBlocks[key].with[lit];
-  reading.newPlacesWithTheLight = (found.theNewPlaces ?? []).map((p) => ({ row: p.row, col: p.col, without: p.transitionsAtPictures.without.length, with: p.transitionsAtPictures.with.length,
-    aBlinkTheLightLays: p.transitionsAtPictures.with.length > p.transitionsAtPictures.without.length }));
+  const bare = offer.without;
+  reading.offered = isFallback ? `${bare}: the plan's fallback, no light map; (b) holds of itself and no light is offered` : offer.light.word;
+  reading.byTheLight = {};
+  for (const w of words.slice(1)) {
+    reading.byTheLight[w] = {
+      a_theGameWithTheLightAtMostTheBar: inOneField(w) / safe <= share && !record.words[w].byTheMoment.over,
+      b_byThePlaceNoMoreThanWithout: inOneField(w) <= inOneField(bare),
+      b_byTheMoment: record.words[bare].byTheMoment.over || !record.words[w].byTheMoment.over,
+      newPlacesWithTheLight: (places.atBlocks[key].with[w].theNewPlaces ?? []).map((p) => ({ row: p.row, col: p.col, without: p.transitionsAtPictures.without.length, with: p.transitionsAtPictures.with.length,
+        aBlinkTheLightLays: p.transitionsAtPictures.with.length > p.transitionsAtPictures.without.length })),
+    };
+  }
   said.push(reading);
 
   if (!a.write) continue;
@@ -177,27 +250,33 @@ for (const s of stretches) {
   s.record = `flash-guide of the offer, ${s.level} on ${WINDOW_SAID[s.window] ?? s.window}, ${stepsSaid}.json`;
   s.places = `places of flashes of the offer, ${s.level} on ${WINDOW_SAID[s.window] ?? s.window}, ${stepsSaid}.json`;
   copyFileSync(made, join(TO ?? PROOF, s.record)); copyFileSync(placesMade, join(TO ?? PROOF, s.places));
-  offer.watched ??= {}; offer.watched.counts ??= {}; offer.watched.newPlaces ??= [];
-  offer.watched.counts[`${s.level} ${s.window} from step ${s.steps[0]}`] = { placesWithout: places.atBlocks[key].without.places, placesWithTheLight: found.places, new: found.new, gone: found.gone };
-  // a place is of ONE stretch: two stretches may share a level and a window
-  const ofThis = (n) => n.level === s.level && n.window === s.window && n.stretchBeginsAtStep === s.steps[0];
-  const were = offer.watched.newPlaces.filter(ofThis);
-  offer.watched.newPlaces = offer.watched.newPlaces.filter((n) => !ofThis(n));
-  for (const p of found.theNewPlaces ?? []) {
-    const was = were.find((n) => n.row === p.row && n.col === p.col && JSON.stringify(n.transitionsAtPictures) === JSON.stringify(p.transitionsAtPictures));
-    offer.watched.newPlaces.push({
-      ...(was ?? {}), level: s.level, window: s.window, stretchBeginsAtStep: s.steps[0], row: p.row, col: p.col,
-      where: { blockCssPx: block, cssPxOfItsCorner: [p.col * block, p.row * block], cssPxOfItsFarCorner: [(p.col + 1) * block, (p.row + 1) * block], ofTheWindow: 'a place of the screen, from its top left' },
-      pictureIsStep: `picture 0 is step ${s.steps[0]} of the ride; a transition at picture p falls on step ${s.steps[0]} + p`,
-      transitionsAtPictures: p.transitionsAtPictures,
-      theBlinks: was?.theBlinks ?? '', cause: was?.cause ?? '',
-    });
+  offer.watched ??= {}; offer.watched.newPlaces ??= [];
+  // the lights whose new places are named one by one: the one offered and each tried light marked `placesNamed`
+  for (const l of litHere.filter((x) => x === offer.light || x.placesNamed === true)) {
+    // a place is of ONE stretch and of ONE light: two stretches may share a level and a window
+    const ofThis = (n) => n.light === l.word && n.level === s.level && n.window === s.window && n.stretchBeginsAtStep === s.steps[0];
+    const were = offer.watched.newPlaces.filter(ofThis);
+    offer.watched.newPlaces = offer.watched.newPlaces.filter((n) => !ofThis(n));
+    for (const p of places.atBlocks[key].with[l.word].theNewPlaces ?? []) {
+      const was = were.find((n) => n.row === p.row && n.col === p.col && JSON.stringify(n.transitionsAtPictures) === JSON.stringify(p.transitionsAtPictures));
+      offer.watched.newPlaces.push({
+        ...(was ?? {}), light: l.word, level: s.level, window: s.window, stretchBeginsAtStep: s.steps[0], row: p.row, col: p.col,
+        where: { blockCssPx: block, cssPxOfItsCorner: [p.col * block, p.row * block], cssPxOfItsFarCorner: [(p.col + 1) * block, (p.row + 1) * block], ofTheWindow: 'a place of the screen, from its top left' },
+        pictureIsStep: `picture 0 is step ${s.steps[0]} of the ride; a transition at picture p falls on step ${s.steps[0]} + p`,
+        mostFlashesInASecond: p.mostFlashesInASecond,
+        transitionsAtPictures: p.transitionsAtPictures,
+        theBlinks: was?.theBlinks ?? '', cause: was?.cause ?? '',
+      });
+    }
   }
   wrote = true;
 }
 
 if (a.write && wrote) {
   offer.riddenWith = { tool: a.rev, lookLaid: await lookLaid(), lightCode: lightCode() };
+  const theirs = await looksLaid(tried.map((t) => t.look));
+  tried.forEach((t, i) => { t.lookLaid = theirs[i]; });
+  writeStanding(TO === null ? [PROOF] : [TO, PROOF]);
   const out = TO === null ? OFFER : join(TO, 'the-offer.json');
   writeFileSync(out, `${JSON.stringify(offer, null, 1)}\n`);
   console.log(`\nwritten: ${out} (its mechanical lines; \`offered\` as it stood: ${offer.offered}; a place without a cause keeps the test red until its pictures are read)`);
