@@ -11,7 +11,8 @@
 // the file lays, the rows under the first being lines of the data (the longest names a row shows): every row
 // shown stands whole inside the box, and the box's foot is as far under the last row shown as the file lays it
 // under its rows. Where the binder takes the rows into a window of their own (the two boxes side by side, the
-// box on the page behind the window) the clause does not speak: counted, and fewer than the looks.
+// box on the page behind the window) the two boxes end on one line, as the file lays them: counted, and fewer
+// than the looks.
 // No number of the game is typed: the damage is the test's own digits.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -42,6 +43,17 @@ function boxAndRows(list: LayoutElement[]): { box: LayoutElement; holder: Layout
   const holder = list.find((el) => kids(el).some(isRow));
   if (box?.box !== undefined && holder?.box !== undefined) return { box, holder };
   for (const el of list) { const found = boxAndRows(kids(el)); if (found !== null) return found; }
+  return null;
+}
+const isGold = (el: LayoutElement): boolean => /^gold box /.test(el.name);
+/** The foot of the first thing a list holds that answers `is`, on the page. */
+function footOnPage(list: LayoutElement[], is: (el: LayoutElement) => boolean, y = NONE): number | null {
+  for (const el of list) {
+    if (el.box === undefined) continue;
+    if (is(el)) return y + footOf(el);
+    const found = footOnPage(kids(el), is, y + el.box[Y]!);
+    if (found !== null) return found;
+  }
   return null;
 }
 /** Whether a window that scrolls holds them: a list that cuts what passes its foot. */
@@ -80,8 +92,13 @@ describe('Victory and Defeat: the box of Damage by weapon holds its rows in a li
         const now = boxAndRows(elements);
         const at = `${name}, ${shown} rows`;
         looks += ONE;
-        // The binder took the rows into a window of their own, the box on the page behind it: not this clause's.
-        if (now === null) { apart += ONE; continue; }
+        // The binder took the rows into a window of their own, the box on the page behind it, beside the gold's.
+        if (now === null) {
+          apart += ONE;
+          const [gold, damage] = [footOnPage(elements, isGold), footOnPage(elements, isBox)];
+          if (gold === null || damage === null || Math.abs(gold - damage) > NEAR) faults.push(`${at}: the two boxes side by side end at ${gold} and ${damage}`);
+          continue;
+        }
         const rows = kids(now.holder).filter((row) => isRow(row) && row.hidden !== true);
         expect(rows.length, at).toBe(shown);
         const [top, foot] = [now.box.box![Y]!, footOf(now.box)];
