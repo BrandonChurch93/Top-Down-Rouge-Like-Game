@@ -1,5 +1,52 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O3119 AND O3126 HANDED IN; O3009 STOPPED FOR THE PROBER'S HEAD; THE KNOT OF O3074 WITH 052dd80e. Dec 11, 2026, 7:11 to 7:52 AM MT
+
+### O3119: the play proof brings a card its list cuts into view. HAND-IN agent/tools-o3119 = d3c551bd5c4bede87f3779673a31527cb1289e63 (over O3074's dfa39320)
+
+THE ROW (the keeper, 6:44 AM; turned at 7:20 AM to mine by my own measure): on a chest of three changes the page gives the third card as not enabled, and the proof under --chest-choice last waited 601 steps and failed. Floor reader 6 (7:11 AM) measured that a finger takes that card after one drag inside the list.
+
+THE MEASURE THAT TURNED IT (7:16 AM, a scratch probe typed into the tool and put back, log /tmp/g/q/o3119-probe.log; main 567ee9a4's built page, seed 5 of LA1.1, phone upright, keys): at step 29,013 the list "ready changes" stands at y 646.5, height 1423.5, over 1266, at 0; card:2 at y 2490, under the list's foot, given not enabled. ArrowRight twice: the page's focus is card:2, the list still at 0 (the driven page had drawn no picture). After ONE picture: the list at 1266, card:2 at y 1224 and enabled, card:0 above the box and not enabled; Enter takes it (evolution/evolution_m1). So the page does as src/app/game.ts reads (showScreen: the focus moves its list at a picture; the door `controls`: `enabled: c.enabled && !c.unseen`). No fault of the page in either half; the fault was the proof's.
+
+WHAT IS BUILT (tools/playproof.mjs alone; red c93246ce first, tests/tools/playproof-bring.test.ts, 17 failed of 17, green after):
+- `cutCardOf(live, id, controls)`: the card of the rider's answer that is there and given not enabled, under the word --chest-choice of another answer than the first alone.
+- `cutByList(control, lists)`: the list of the page's door window.game.lists() past whose foot or above whose head the control's middle lies and which can still move that way.
+- `bringBy(control, list)`: the control's middle to the middle of the list's box, no further than the list has left.
+- `fingerRoads(list, by)`: the finger's roads inside the list's box, against the list's way.
+- the devices' `bring`: keys and pad walk the focus to the card and draw one picture (nothing confirmed; a focus that does not come is said by false, not thrown); the finger drags along the roads, eight moves a road, draws one picture and asks the page whether its list moved. `driver` is exported for the test.
+- the ride's loop: where the answer's control is not enabled and the proof has no press of its own, the card is brought, `chestChoices.brought` counted, and the rider answers again; where nothing moves the old wait and its true words stand.
+
+MEASURED, each alone, on the page of main 567ee9a4 (`npm run build` exit 0, 65 s), `node tools/playproof.mjs --live --level LA1.1 --seeds 5 --chest-choice last --pairs <pair>`:
+- phoneUpright-keyboard: exit 0, 179 s, cleared, 41,266 steps, hash bbcf73a83267c16f, the headless replay equal, chestChoices pressed 4, more 2, notFirst 2, brought 1; the focus 8 times not where the proof's presses put it (the same 8 as the rides of seed 0 before this cure).
+- phoneUpright-touch: exit 0, 709 s, cleared, 41,296 steps, hash e4e27c9e05c8a5d7, the headless replay equal, the returning route's chestChoices pressed 4, more 2, notFirst 2, brought 1.
+- `npx vitest run tests/tools` and the 13 test files that name the tool: exit 0, 390 s, 61 files passed, 1,175 tests passed, 7 expected fail, 8 skipped (road-land2's kept runIf). `npx tsc --noEmit` exit 0. `node tools/skips.mjs --check` PASS.
+
+NOT RUN: the whole npm test, the gate, page-opens (no file of src), the pad, another window than the upright phone, a ride without the word after this cure (STATED: without the word no line of the bringing is reached; cutCardOf's null is held by the test).
+
+PICKS, each marked in the tool: (1) the bringing rides with the word alone, so no ride of the gate and no stored ride moves (the lead's term on O3074); (2) the card goes to the middle of its list's box (no plan line says where a brought card stands); (3) the finger lands and lifts in the middle half of the box and a road is eight moves (properties of the proof).
+
+THE KNOT (the landing builder, 7:28 AM): dfa39320 knots in tools/playproof.mjs with the capture builder's agent/capture-o2013 052dd80e, so O3074 is left out of the sixth. READ at GitHub: his part of the file is four lines (the import of refuseDataOnDisk, three lines of main() beside my one). MY PICK, told to him, the landing builder and the lead: when the sixth is on main I lay main under d3c551bd by a merge, keep both, ride the lists again and give ONE joined head for the seventh.
+
+### O3126: rideTests finds a folder of the stored rides named as a path's part. HAND-IN agent/tools-o3126 = 3ad0257e10a3dcb7b0b71689905f4ff331f43f6e (over main 567ee9a4)
+
+THE ROW (the keeper, 7:16 AM; the capture builder's find of 6:51 AM): `rideTests` of tools/lib/quarters.mjs, the list the fourth of the four checks rides, left out tests/ui/hand-pictures-played.test.ts, which plays every stored ride of the folder and names the folder with no slash, as the last word of a resolve(.
+
+BUILT: the red 1128b6f69dbfafe2f8b62d258731a0220a4a9b41 (tests/tools/quarters.test.ts alone: a tree of the test's own making; 1 failed, 10 passed of 11), then tools/lib/quarters.mjs alone: `JOINS_A_RIDE`, the folder's name as an argument of its own of a join( or a resolve( on one line. PICK, marked: those two calls, not the quoted name wherever it stands (a test may expect the word for another reason).
+
+MEASURED: tests/tools/quarters.test.ts 11 of 11; on main 567ee9a4 the list goes from 90 files to 91 and the one added is tests/ui/hand-pictures-played.test.ts; `npx vitest run tests/tools` exit 0, 90 s, 46 files passed, 913 tests passed, 7 expected fail; `npx tsc --noEmit` exit 0; `node tools/skips.mjs --check` PASS; `npm run build` exit 0, 38 s.
+NOT RUN: `node tools/quarters.mjs` itself (it plays the stored rides: a whole of its own), the whole npm test, the gate, page-opens (no file of src).
+
+### O3009, the doors: STOPPED RIGHTLY (the lead's tb211)
+
+MEASURED 7:14 AM: main 567ee9a4 does not hold the prober's 860c6ba1 (GitHub's compare: diverged, behind by 1, base ea82b6ed); fetched by its full sha (exit 0, 2 s) and read under the flag, merging nothing: of its 6 paths, pipeline/PICTURE-MEMORY.page.json and pipeline/PICTURE-MEMORY.tsv moved on main too (the trial's 9d450c8f). A record is not written by hand: the join is the prober's. He makes one head, main under his 860c6ba1, and names it; the doors are built over that head and not before.
+
+### Smaller lines of this stretch
+
+- O2884's head d3e448e8 is under main 567ee9a4 (`git merge-base --is-ancestor`, exit 0).
+- No commit of mine was made at GitHub (pr90); author and committer of my commits read Brandon Church with the noreply address.
+- To K1 (7:10 AM): the fetch of d8b4d870 3 s, its one lacking blob by id 2 s, 0 of 1,345 lacking for the change of head; O3074's merge of main 0 of 1,343 lacking, 3 s; after: 6,251 MB free, count 1172, size 22018, in-pack 191739, packs 72, size-pack 7251490, prune-packable 291. His offer of prune-packed: left, the room is ample.
+- The landing builder (7:22 AM): the whole list rode green on main 567ee9a4 (his figures: 3,155 files, 3,149 passed, 6 skipped; 50,042 tests, 49,698 passed, 0 failed); the seat lent to him is mine again.
+
 ## ROWS O3074 AND O3107 HANDED IN; AFTER-PUSH AND LOT 5 ON MAIN 567ee9a4; THE FIND OF ROW O3119. Dec 11, 2026, 4:30 to 7:11 AM MT
 
 ### O3074: the play proof can be told the last change of a chest's choice. HAND-IN agent/tools-o3074 = dfa39320e73ed0198d22089e0f10d8fba193fd9a
