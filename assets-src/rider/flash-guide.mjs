@@ -102,11 +102,17 @@ try {
   } else {
     if (steps.length < 2) throw new Error(`${key}: fewer than two hits fell on the standing knight`);
     // the stretch, chosen by the ride and no eye: of the stretches of `count` steps in a row that begin `before` steps
-    // before a hit, the one that holds the most hits on him; of equals the earliest
-    const held = (f) => steps.filter((s) => s >= f && s <= f + count - 1).length;
-    const from = steps.map((s) => s - pick.before).reduce((best, f) => (held(f) > held(best) ? f : best));
-    const to = from + count - 1;
+    // before a hit AND HOLD NO END OF THE RUN, the one that holds the most hits on him; of equals the earliest.
+    // (Dec 11, 2026, 2:47 AM MT, the iPad: the stretch of the most hits there holds his fall; a stretch that the
+    // check below would refuse is no candidate. Where no stretch held an end, as in the computer's and the upright
+    // phone's rides, the choice is what it was.)
     const ended = stood.hits.find((h) => h.end !== null);
+    const endsOn = Math.min(ended ? ended.step : Infinity, stood.last.end !== null ? stood.last.step : Infinity);
+    const held = (f) => steps.filter((s) => s >= f && s <= f + count - 1).length;
+    const free = steps.map((s) => s - pick.before).filter((f) => f + count - 1 < endsOn);
+    if (!free.length) throw new Error(`${key}: no stretch of ${count} steps from a hit lies before the end of the run on step ${endsOn}`);
+    const from = free.reduce((best, f) => (held(f) > held(best) ? f : best));
+    const to = from + count - 1;
     if (ended && ended.step <= to) throw new Error(`${key}: the run ends on step ${ended.step}, inside the stretch ${from} to ${to}`);
     if (stood.last.end !== null && stood.last.step <= to) throw new Error(`${key}: the run ends on step ${stood.last.step}, inside the stretch ${from} to ${to}`);
     // the ride anew, with the world's pictures
