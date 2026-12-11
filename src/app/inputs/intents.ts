@@ -106,6 +106,19 @@ export class Focus {
       const at = ends.findIndex((end) => was.endsWith(end));
       const other = at < 0 ? undefined : live.find((c) => ends.some((end, i) => i !== at && c.id === `${was.slice(0, -ends[at]!.length)}${end}`));
       if (other !== undefined) return other.id;
+      // A row that left the screen with its list, on a screen whose tabs show one open (the Settings' groups
+      // by Previous tab and Next tab, or by a tap on a tab while the keys hold the focus): the first control
+      // of the list shown that takes a press, else the open tab (GAME-PLAN-settings.md l.314, "focus starts on
+      // the active tab ..., moves right/down into the content list"; the screens app builder's form of Dec 10,
+      // 2026, 7:27 PM MT: "after a tab switch the focus goes to the new tab's first live row where the old
+      // focus was a row, and stays on the tab where it was a tab"). A tab in focus is still drawn and is kept
+      // above. Without this the focus fell to the first tab of the rail, whichever group was open
+      // (tests/app/tab-switch-keeps-focus-near.test.ts).
+      const open = controls.find((c) => c.role === TAB_ROLE && c.picked === true);
+      if (open !== undefined && !controls.some((c) => c.id === was)) {
+        const row = live.find((c) => c.aside !== true && c.role !== TAB_ROLE) ?? live.find((c) => c.id === open.id);
+        if (row !== undefined) return row.id;
+      }
     }
     // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
     // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
