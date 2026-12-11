@@ -564,6 +564,15 @@
 // O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
 // as its tool writes it, leads the round after and takes the mark and the row out.
 //
+// ADDED (Dec 10, 2026, the boss builder, with form B of the lock of a Runner's ring, work/OWED.md row O2683, by
+// the lead's rule R47 and his bb46 of 3:38 PM MT): 1 place new, an `it.fails` of
+// tests/sim/boss/runner-both-gates-blind (floor reader 3's file, lent by name), written once in a loop over the
+// two Bridge places of the floors' builder (LA2.5 and LA3.5): the knight stands by the Bridge's wall, so one
+// gate is blind at every spot in reach, and the other is free only at a spot with a pocket more for the knight,
+// which addendum 007's order does not buy. The mark and the row go out in the sha of a cure the lead rules.
+// GONE (Dec 10, 2026, the boss builder, by the lead's bb59 of 10:39 PM MT, his working pick on O2683: there
+// the two gates lie left and right): the mark and the row are out, and the two places are plain tests.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 //

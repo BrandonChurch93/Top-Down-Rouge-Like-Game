@@ -1769,6 +1769,144 @@ the knight counts himself stopped).
 - The roles' doubles (the Bombardier, one of the Runner): their owner's, as at J 108.
 - `quakeGaps` to the names of b40708ff (O2480): waits on a main, as before.
 
+## J 136: O2683, THE 17 BRIDGE PLACES: WHERE THE LOCK HAS NO TOP AND NO BOTTOM GATE TO LEAVE BY, A RUNNER'S GATES LIE LEFT AND RIGHT. NO MOVER OVER f9e5be82. NOT TO BE LISTED ALONE
+
+WRITTEN 10:59 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-form-b, this
+record's commit over 43916fad046483b621af1c8e319e5868a1af9ef5 (GREEN) over
+dc0305f412b953a322019f671811e62e70e124cb (RED, tests alone) over f9e5be82 (J 127's line, over the roles'
+builder's c0dbd217). Never rebased, never forced. My listed head agent/boss_builder-sixth 31c421ea is not in
+this line; the two meet in my one merge of main (the lead's bb59 (2)).
+
+HELD OFF THE LIST (the lead's bb60, 10:57 PM MT, my pick (1) of 10:47 PM): this head and the floors' builder's
+side opening land together or not at all. "No rule lands whose picture lies."
+
+THE RULING (the lead's bb59, 10:39 PM MT, a working pick of his, ONLY THERE): "where no spot the lock may take
+has a top or a bottom gate to leave by without a pocket more for the knight, the two gates lie left and
+right. Everywhere else LR277 stands to the letter, and the order of bb46 stands."
+
+THE CURE.
+- src/sim/boss/index.ts (mine). `ringSides(solids, spot, r, gates)` asks the lock's own spot whether its top
+  gate and its bottom gate are each shut or blind (`noGateAt`); `lockOf` hands the spot and that word; on the
+  lock's tick `play` writes `ring.gates = runnerGates(null, true)` before the fight starts. The lock's spot is
+  what it was, bit for bit: no ring moves by this cure. ONE LINE TO UNDO: `GATES_TURN_WHERE_NONE = false`.
+- src/sim/boss/runner.ts (the roles' builder's; LENT by name at 10:43 PM MT, three places and no more:
+  `runnerGatePoints`, `sayGates` with `runnerGates`, the head comment). `runnerGates(open, sides)` lays
+  `[{ dir: half a turn }, { dir: 0 }]`, the left first; `runnerGatesTurned`; `runnerGatePoints` reads the
+  ring's own list and where the gates are turned the key `top` holds the LEFT point and `bottom` the RIGHT
+  (said in its comment, his ask 1); `sayGates` keeps turned gates and names the open one by its side. Top and
+  bottom are bit for bit where the gates are not turned.
+
+MY TWO PICKS (rule 24; each stands until the lead says otherwise).
+1. A gate that is SHUT (the wall of the world across it) counts with a blind one: a spot whose top is shut
+   and whose bottom is blind turns too. UNDO: in `noGateAt` ask `gateBlind` alone.
+2. The gates turn where the ruling says whether or not a side gate is free. MEASURED: at all 17 places both
+   side gates are free, so this pick changes no place of today's 24 levels. UNDO: `ringSides` asks
+   `gateFree` of either side before it says yes.
+
+FILES OF OTHER HANDS, each with its owner's word first.
+- src/sim/boss/runner.ts: the roles' builder, lent 10:43 PM MT (above). His asks 2 and 3: the ONE commit that
+  holds it is 43916fad; tests/sim/boss/runner*.test.ts ridden (26 files: 25 green, 1 skipped whole,
+  runner-chase.measure.test.ts, a measure that runs by its own word alone).
+- tests/sim/boss/runner-both-gates-blind.test.ts: floor reader 3, "YES, change ... the file is yours from
+  here", 10:44 PM MT. The two `it.fails` are plain tests; the one thing held is kept word for word.
+- tests/tools/skips.list.ts: the O2683 row is out with the cure (`node tools/skips.mjs --check` PASS, 146
+  rows). The list is settled once, in my one merge of main.
+
+THE TESTS (failing first: dc0305f4, 6 red and 24 green of the three files on clean src; 30 of 30 on 43916fad).
+- tests/sim/boss/runner-side-gates.test.ts (new, the real loop, every number read by name): LA2.5 and LA3.5
+  from the knight's places of floor reader 3, and twins on the Bridge's middle line; the gate that unbars is
+  a side gate, the Runner leaves by it, the knight has the other side gate to follow by.
+- tests/sim/boss/runner-lock-blind.test.ts (mine): a long prop behind each gate turns the gates; five places
+  ELSEWHERE keep top and bottom.
+- 48 files near the lock: 46 passed, 1 skipped, 1 failed = tests/world/floors/ring-wall.test.ts, 17 red, the
+  thin clone's (the prober's ruling), as on the head before. 986 tests passed, 57 skipped, 2 todo. tsc 0.
+
+THE LEAD'S THREE THINGS (bb59), as they stand at this record.
+(a) NO as it stands. READ by the scene builder on his f8e839cb (not run, not read by me): the scene and the
+    marks' painter read `dir` alone. The floors' ring wall does not: src/world/floors/ring-wall.ts l.176 and
+    l.177 take the gate whose sine is under 0 for the top and the other for the bottom, so two side gates
+    both read as the bottom and none is drawn at the sides. The floors' builder cures it in his piece (his
+    10:50 PM: a failing test first, his coded flat gate `ringGate` as a working stand-in; a side-on picture
+    is a new take and goes to the lead on a sheet). He rides his wall on this head once it is named.
+(b) STILLS: NOT MADE at this record. THE MEASURE is REASONED from the plan, not read from a still
+    (game-plan/BALANCE-feel.md l.59, l.137, l.147, l.176): the upright phone sees 12.23 L across and 22.26 L
+    clear of the HUD at 1.00x and never zooms out; a Runner's ring is 9 L, its band 0.4 L. With the knight at
+    the ring's middle the half width is 6.115 L, so the middle of a side gate lies about 2.89 L OUTSIDE the
+    side edge (the band's outer edge about 3.29 L). The knight rides about 2.9 L to that side to bring it to
+    the edge; the plan gives HUD-safe edge markers for a Runner's gates. A top or a bottom gate (9 L) lies
+    inside the 22.26 L. On the computer (30.00 by 14.85 clear at the 1.25x cap) the side gates are in view
+    and a top or a bottom gate is not always.
+(c) THE COUNT, MEASURED on the floors' builder's sweep (seed 20261202, a grid of 1 L, the 24 levels with a
+    Runner, `BLIND_GATES=all`; the probe is not in the tree): the Bridges 14,612 locks over 7 levels, 17
+    turned (LA2.5 1, LA3.5 7, LA4.5 4, LA6.5 1, LA7.5 4; LA5.5 and LA8.5 none), both side gates free at all
+    17, 0 OF 14,612 BLIND AFTER, turned exactly where dead before (0 mismatches). The Open Fields 88,711: 0
+    turned, 0 blind. The Walled Courtyards 9,544: 0 turned, 0 blind.
+
+NO MOVER OVER f9e5be82, MEASURED on one ride: replays/la7-5-all-seed-0.json, the one stored level with a
+Runner (LA1.1, LA1.5, LA1.8 and LA1.10 hold none), plays to the same hashes on 43916fad as on f9e5be82
+(checkpoint 94 of 129 played 2cb499b6e46f784d at step 32080, end hash 0f0a39308d364d99). That ride differs
+from its record on both, by the roles' builder's c0dbd217 under this line. The other 22 were NOT played anew
+on this head.
+
+## J 127: FORM B OF O2683: THE LOCK OF A RUNNER'S RING KEEPS IT A GATE TO LEAVE BY. NO MOVER OVER THE ROLES' BUILDER'S c0dbd217
+
+WRITTEN 4:06 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-form-b, a line of
+its own (the lead's bb45, 3:28 PM): this record's commit over 096385da2 (GREEN) over 211bf1c1d (RED, my law
+test) over c5b033870 (floor reader 3's red 23445e92 merged) over the roles' builder's c0dbd217, with his yes
+of 3:29 PM. IT STANDS OVER HIS: c0dbd217 is a mover of its own (9 of 23 stored rides differ from main on it,
+by his count) and this head lands with or after it. My listed head agent/boss_builder-la4-marks f0b76724
+(J 126) is NOT in this line and carries nothing of it: this file's top here is J 108's, and J 126 and J 127
+meet at the join (both stay, J 127 over J 126). Never rebased, never forced.
+
+- THE ROW: the keeper's O2683, "where both gates of a Runner's ring are blind by a solid, nothing is built".
+  The fault a player meets is O2653's: the gate that unbars opens onto a prop or the wall.
+- THE FAILING TESTS FIRST. (1) Floor reader 3's tests/sim/boss/runner-both-gates-blind.test.ts (23445e92,
+  lent by name by him and by the roles' builder), merged: RED 3 of 3 on c5b033870. (2) My own law test,
+  tests/sim/boss/runner-lock-blind.test.ts, a new file: RED 211bf1c1d, 6 failed and 10 passed of 16 (tsc is
+  red on that one commit: the file names `RingGates.bandL`, which the cure adds).
+- THE CURE, src/sim/boss/index.ts alone. `ringSpot` runs its search as it was. Where the spot it finds has a
+  gate that is neither shut nor blind (the roles' own `runnerGateBlind`, asked, not copied), that spot
+  stands, bit for bit. Where it has none, the list of spots grows by the edges of the ground a gate is blind
+  on, and the ring slides the shortest way to a spot that has a free gate. `lockSpot` hands the solids that
+  can stand behind a gate (`RingGates.behind`); `ringGates` hands the band (`bandL`).
+- THE ORDER, RULED (the lead's bb46, 3:38 PM: "the order of addendum 007 stands (its rule 4: the fewest
+  pockets first, a confirmed pick): a gate to leave by is not bought with a pocket more for the knight"):
+  fewest pockets, then fewest shut gates, then a gate to leave by, then the nearest.
+  MY PICK inside it, a working pick: a shut gate more is not taken for it either (the ruling names the
+  pocket alone). To undo the whole of form B: hand no `bandL` in `ringGates`, one line.
+- GREEN 096385da2: my law test 16 of 16. Floor reader 3's file: LA1.7 green; the two Bridge places (LA2.5 the
+  knight at (-47, 10), LA3.5 at (36, 10)) are held as `it.fails`, EXPECTED FAIL O2683, with their row in
+  tests/tools/skips.list.ts, as bb46 orders. His file is changed in three places and no more: the two marked
+  places, the solids behind a gate handed to the lock as `lockSpot` hands them, and a note of the turn.
+- WHY THE BRIDGE STAYS (MEASURED, a lattice of a tenth of an L over every spot the lock may take at the two
+  places): the knight stands 1 L from the bottom wall, so the bottom gate is blind at every spot in reach;
+  the top gate is free only at spots where two props make a pocket, and the lock's spot has one.
+- THE COUNT (MEASURED with the floors' builder's own sweep, his 9810a824 test copied as a probe and not
+  committed; seed 20261202, a grid of 1 L, every level that holds a Runner; a lock is counted where neither
+  gate is free, the old law beside form B at the same places):
+  Open Field, 9 levels, 88,711 locks: 335 before, 0 after; all 335 slide, the farthest 6.11 L.
+  Bridge, 7 levels, 14,612 locks: 17 before, 17 after (LA2.5 1, LA3.5 7, LA4.5 4, LA6.5 1, LA7.5 4).
+  Walled Courtyard, 8 levels, 9,544 locks: 0 and 0.
+  No lock that had a free gate moves, on any level.
+- THE CARD AND THE OTHER CURE (asked by bb46). ENEMIES-bosses.md l.540 and LR277 put the Runner's two gates
+  at the top and the bottom of its ring, so a gate along the deck is a change of LR277: the lead's or
+  Brandon's. MEASURED: at all 17 Bridge places a gate at the ring's left is free and one at its right is
+  free. Nothing of that is built.
+- THE STORED RIDES: NO MOVER OVER c0dbd217. All 23 records equal the roles' builder's own record, rode by
+  him on ea3ee94d (STATED by him: c0dbd217 differs from it by his report alone): 23 of 23 equal, 14 pass
+  and 9 differ from the stored hashes in both, the same 9. Mine rode 3:47 to 4:06 PM alone. The GREEN
+  commit's first line calls it a mover "until the stored rides say otherwise": they say otherwise.
+- RUN BESIDE IT, one run, niced: 46 files near the lock (the runner, ring, ringspot, field, way-out and
+  six-rides files of tests/sim/boss, the camera's warning aim, the scene's ring reach, the floors' ring
+  gate, the skips test, engine-math): 45 files pass, 1,015 tests pass, 2 expected fail (the two above).
+  The one red file, tests/world/floors/ring-wall.test.ts (17), is the thin clone's: it asks for
+  `ring_stake_0.png` on the disk, and this clone holds no picture; it reads nothing of the lock.
+  tsc 0. plan-values PASS. skips PASS (147 places, 147 rows). The whole `npm test` is not run.
+- FILES OF OTHER HANDS: tests/sim/boss/runner-both-gates-blind.test.ts (floor reader 3's, lent by name).
+  None of the roles' builder's files is written.
+- NOT DONE: no ride of the real loop through a lock that slides by form B (the fixture's fight holds it, two
+  cases); the scene's drawn ring at such a lock is not looked at.
+
 ## J 108: ONE STRETCH OF OPEN HELD ON EVERY TICK OF THE BOSS'S FIXTURE (THE REST OF en20 / O2473): A GUARD IN `tick`, TWO MORE DOUBLES OF MINE FOUND AND CURED AT THE SOURCE (THE ETTIN'S QUARREL, THE TITAN'S DRUM), THE ROLES' (THE BOMBARDIER, ONE OF THE RUNNER) NAMED TO THEIR OWNER
 
 WRITTEN 12:30 AM, Dec 10, 2026 MT (the clock read: 00:30:38). THE HEAD: agent/boss-39, this report's commit over
