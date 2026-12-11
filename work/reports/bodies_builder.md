@@ -8,6 +8,30 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 5:17 PM MT, ROW O1216, THE STRIP OF THE ICE COMING AND OF A DEATH IN IT. 9823531c over 9dbc362f. Working minutes 10533. Takes none (ice: 3 made, 0 kept).
+
+- OWED BY: work/manager/BUILD-53.md l.36 (point 6 (d)).
+- e3c81698 RED: tests/world/bodies/ice-come.test.ts, 5 tests, 5 failed (no record), MEASURED on 7fee4c8e.
+- 7fee4c8e TOOLS: src/world/bodies/dev/ice-come-still.mjs; assets-src/body-ice/come-proof.py.
+- ea949659: one sheet a window (both on one sheet were 3,736,799 B, limit 3,000,000 B); the test asks for both; assets-src/body-ice/come-faults.txt.
+- 9823531c RECORD: assets-src/body-ice/proof/come-measures.json; wide 2716x2299, 1,756,612 B; upright phone 3276x2694, 2,262,939 B; both "main 57b00891", at 100 and 200 percent.
+- Stills made on 7fee4c8e, no uncommitted file, 4:50 to 5:10 PM, alone, exit 0. The sheets' legend names ea949659 (the proof's tree); the two differ by come-proof.py, the test and come-faults.txt alone.
+- MEASURED, wide, judged/la1-5-none-seed-20261202-wide.json: the Phial touched at step 36155 (tick 35259), hold to tick 35379. Coming: body 3442, Gargoyle Hound, 15 held neighbours, 71 fit. Death: body 3569, Boar Raider, tick 35273, 14 ticks into the hold, 0 living bodies about it, 14 fit.
+- MEASURED, upright phone, judged/la1-5-none-seed-20261202-phone-upright.json: step 29488 (tick 28562), hold to tick 28682. Coming: body 2633, Battering Rammer, 21 held neighbours, 76 fit. Death: body 2708, Boar Raider, tick 28582, 20 ticks into the hold, 0 living bodies about it, 6 fit.
+- MEASURED, middle of the cut, pixels that differ by more than 15 of 255: last free picture against first held one, wide 3,294 of 3,600, upright phone 4,759 of 5,329; last held living picture against the death's first, wide 2,289, upright phone 3,562.
+- PICK (rule 24 (1)): the coming is cut on the regular body with the most held neighbours; the death on the regular body with the fewest living bodies about it. Reason: a trial with the most neighbours for the death (body 3393, wide) hid the death under its neighbours.
+- PICK: only bodies of form `regular` are followed. Reason: on the upright phone the Phial's hold also took the Houndmaster in the trial; a named elite's ice is another look.
+- PICK: no measure of when the ice is whole or gone. Reason: other bodies and weapons pass through a cut; the trial's reading (`iceGoneBy`) gave tick +90 on one window and nothing on the other. Read by eye: whole on tick +0 of the hold, gone on tick +0 of the death.
+- STATED, of the rules: a dead body leaves the state on its death's tick (the strip's word "gone from the rules"); the page draws its death for about 20 ticks more.
+- UNKNOWN: the page's word `frozen` of the coming body reads true from tick +1 (come-measures.json, shownFrozenFrom 1) while the cut of tick +0 already shows the crystals; which of the two lags is not read.
+- FAULTS a fresh eye would name: assets-src/body-ice/come-faults.txt (7 lines, what was not measured and what was not looked at). First: the ice does not come, it is there whole on one picture; on a death it is gone whole on one picture.
+- A WORKING LOOK (the lead's b5): not called finished.
+- MEASURED on 9823531c, 5:13 to 5:16 PM: tsc 0; tests/world/bodies 115 files, 1,888 passed, 52 skipped. NOT RUN: the quick list, the build, the whole npm test.
+- LEFT of O1216: the frame's time on the thaw's tick (BUILD-56 point 1 (e)).
+- BESIDE (the lead's bod184, 4:15 PM): the tools builder's two rides of tools/after-push.mjs on main caf5e0f3, both exit 0, alone: (a) 4:27 to 4:30 PM, 171 s; (b) 4:30 to 4:48 PM, 1,087 s. Prints mailed to him 4:49 PM (bod185); named to him: the tool counts 1 expected fail as passed.
+- PICK: no merge of main caf5e0f3 into this head now. Reason: the next head stands over the landing builder's cut by ONE merge (the lead's bod169, my bod184).
+- Disk 6947 MB free.
+
 ## Dec 10, 2026, 4:05 PM MT, ROW O1216, TWO OF ITS THREE: THE SHEET OF A PACK HALF FROZEN. 91f01f1d over 19cd8987. Working minutes 10461. Takes none (ice: 3 made, 0 kept).
 
 - OWED BY: work/manager/BUILD-53.md l.36 (point 6 (d)); work/manager/BUILD-56.md l.17 (point 2).
