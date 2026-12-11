@@ -42,6 +42,41 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 232, 12:09 AM MT, Dec 11: O2707's CURE ON THE BENCH: THE FADE OF A LINE AT A BODY'S BOX NOW HOLDS ON THE NEW OUTLINE. NOT YET IN THE TREE. THE RECORD ALONE IN THIS COMMIT.
+
+Clock reads: 11:29:58 PM, 11:39:38 PM, 11:46:31 PM, 11:55:09 PM, 11:58:46 PM (Dec 10), 12:00:51 AM, 12:06:27 AM, 12:09:00 AM (Dec 11) MT.
+
+WHAT WAS DONE (all in the shadow s6; the tree is clean at 86916397fe68, src and tests as at MARKS 230)
+- The fade's engine (edge-fade.ts) knows several pointed joins now, and joins of round lines. Before: one join, of two straight lines.
+- Each join has its own strength. A faded join of round lines lays, beside its two triangles, a short piece of ring at the same strength where a line reaches past the band's end.
+- A card whose joins it cannot read (two joins that touch; a line with a shape more or less than the band's) is left to the steps of before, as ever: it says no before it lays anything.
+
+MEASURED
+- edge-fade.test.ts on the bench with the cure: 15 red before the change, then 11, 6, 4, 3, 0: 111 of 111 passed (`out/work/marks/a36/fadeA/run5.log`).
+- Seventeen files about the lines, the fade, the hole and the cone: 1,055 rows passed (`out/work/marks/a36/fadeA/set1.log`).
+- The count of parts moved on one shape alone, the ring with its gap (`fadeA/cost-old.txt`, `cost-new.txt`): its whole lines 16 -> 24 parts; with one body's box on it 44 -> 52; six 188 -> 196; twelve 222 -> 230. One ceiling of edge-fade-cost.test.ts stood under the new count and is raised on the bench, 50 -> 56, said in the file's head.
+
+PICK 189: two changes of the fade's own oracle in edge-fade.test.ts.
+- (1) It now asks the middle of EVERY round piece of the band. Before it asked the card's middle alone, so a fade on a corner's round was never judged. Stricter.
+- (2) A place that lies on a piece is judged by the way along that piece, not by the way of a join that happens to lie nearer. MEASURED on one place: the join's walked place 0.0359 L off, the piece's own 0.0369 L off; ways 0.068 L and 0.106 L; the engine's strength 0.350 agreed with the piece's way, the old lookup asked 0.222 (`fadeA/debug1.txt`). A lookup mended, not a law loosened.
+- Reason: on the new outline a join and a round piece lie within a hair of each other; before the cure no card had that.
+- To undo: lay the two spots back from the tree's file (`fadeA/edge-fade.test.step1.ts` holds the state before).
+
+MY FAULTS
+- At 11:28 PM I tried another way on the bench (moving the cost test's card) before I had told the lead. Withdrawn at 11:30 PM and told in that mail; the trial is kept in `out/work/marks/a36/trialB/`.
+- I held a reckoned time in my head that was 16 minutes wrong. Only read times are written here.
+
+LOOKED AT
+- Step sheets of a body's box walking over two cards, twelve steps each (`out/work/marks/a36/sheet/`): `alone-closing-hole.png`, `alone-closing-notch.png`, `alone-wide.png` (the edges' listing alone on flat ground), `walk-closing.png`, `walk-wide.png` (first listing, body, edges' listing). The line fades to nothing at the box; a join wears one strength; no step or bright end seen.
+- They are my own listing of the painter's parts in my own raster, not a ride of the game: no card of the game meets this row.
+
+NOT
+- Fine spokes show in my raster where the small fading pieces of a round line lie side by side. UNKNOWN whether the game's renderer shows them; a plain ring's fade is built the same way since before.
+- Hand-made wrong changes of the new code: 19 are running as this is written; their count comes with the next block.
+- Not yet done: the lay into the tree, floor reader 2's test first, the chain.
+
+OWED: O2707 stays open with the keeper until the tree holds the cure. The sweep's five files wait behind it (O2699).
+
 ## MARKS 231, 11:22 PM MT, Dec 10: O2707's CURE WAS LAID, THE LIST FAILED 15 ROWS OF THE FADE ON ONE CARD, AND THE CURE WAS TAKEN OUT AGAIN. THE TREE IS AT MARKS 230. THE RECORD ALONE IN THIS COMMIT.
 
 Clock reads: 11:09:30 PM (the sweep stopped), 11:11:10 PM (the chain begun), 11:19:15 PM (ended), 11:21:37 PM (the tree clean, the shadows laid anew) MT.
