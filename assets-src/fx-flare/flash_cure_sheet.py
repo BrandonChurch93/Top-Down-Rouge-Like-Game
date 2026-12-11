@@ -14,10 +14,13 @@ paint under it raised by what the light gave up. The share and the raise are REA
         --guideas cure-after --dim all --dimshare <share> --dimraise <raise> --guidepics ...      (the offer, Flashing on)
         --guideas cure-after-reduced --dim all ... --flashing reduced ; --guideas cure-after-off --dim all ... --flashing off
     and the runs `reduced` and `off` as built (the same command with --flashing alone)
+    for the reading (dev words, nothing of the game): `on-unlit-all` (--unlit all), `noflash-unlit` (--unlit all --calm enemy:noflash),
+        `noflash-built` (--calm enemy:noflash alone), `cure-after-noflash` (the offer with --calm enemy:noflash), `cure-lower` and `cure-lower-noflash`
+        (the offer's looks and raise at a lower share), `trial-lowplain-noflash` (that lower share with --dimraise 0)
   python3 assets-src/fx-flare/flash_cure_sheet.py --folder <folder> --where "Land 1 level 5" --strip 109:116 --pairs 120,143 \
       --faults assets-src/fx-flare/faults/flash-cure.txt --main <sha of main> --head <sha>            (--look <file>: the sheet alone, no proof file)
 
-PROVES BEFORE IT WRITES: the six runs are of the same steps of the same ride; every figure is counted here by the tool's own functions
+PROVES BEFORE IT WRITES: every run is of the same steps of the same ride; every figure is counted here by the tool's own functions
 (flash_guide.py: count, lum, coarser), none typed; every pair of stills set side by side is of the same step and is NOT equal pixel for pixel,
 and how many px differ and how bright each cut-out is are MEASURED on the stills themselves; the offer under `reduced` and under `off` is set
 beside the build block for block (equal or not is said as measured).
@@ -40,7 +43,14 @@ import hit_leaf as H     # noqa: E402
 CELLS = (1, 2, 3, 6)     # the tool's block and its whole multiples, as cells_leaf.py counts them
 RUNS = (('cure-before', 'AS BUILT, Flashing on'), ('reduced', 'AS BUILT, Flashing reduced'), ('off', 'AS BUILT, Flashing off'),
         ('cure-after', 'THE OFFER, Flashing on'), ('cure-after-reduced', 'THE OFFER, Flashing reduced'), ('cure-after-off', 'THE OFFER, Flashing off'))
-READING = (('on-unlit-all', 'FOR THE READING, as built: no added light laid at all'), ('noflash-unlit', 'FOR THE READING: nor the white of a hit body'))
+# the rows for the reading: dev words, nothing of the game. First with the white of a hit body laid as the game lays it, then without it.
+READING = (('cure-lower', 'READING: the light at {lower}, the paint raised'),
+           ('on-unlit-all', 'READING: no added light laid at all'),
+           ('noflash-built', 'READING, NO WHITE OF A HIT BODY: as built'),
+           ('cure-after-noflash', 'READING, NO WHITE OF A HIT BODY: the offer'),
+           ('cure-lower-noflash', 'READING, NO WHITE OF A HIT BODY: the light at {lower}, the paint raised'),
+           ('trial-lowplain-noflash', 'READING, NO WHITE OF A HIT BODY: the light at {lower}, the paint NOT raised'),
+           ('noflash-unlit', 'READING, NO WHITE OF A HIT BODY: no added light laid at all'))
 TWIN = {'cure-after-reduced': 'reduced', 'cure-after-off': 'off'}
 STRIP_BOX = (380, 380)   # a cut-out of the strip, px of the file (the sheet's own, no size of the game)
 PAIR_BOX = (760, 560)    # a cut-out of a pair
@@ -110,6 +120,22 @@ def main():
         H.die('on-unlit-all is not the run of Flashing on with the added light not laid and nothing else')
     if not facts['noflash-unlit'].get('unlit') or not any('noflash' in c for c in facts['noflash-unlit'].get('calm') or []) or facts['noflash-unlit'].get('flashing') != 'on':
         H.die('noflash-unlit is not the run of Flashing on with the added light and the bodies\' hit flash not laid')
+    noflash = lambda word: any('noflash' in c for c in facts[word].get('calm') or [])   # noqa: E731
+    if facts['cure-after-noflash'].get('trialDimmed') != trial or not noflash('cure-after-noflash') or facts['cure-after-noflash'].get('flashing') != 'on':
+        H.die('cure-after-noflash is not the offer with the bodies\' hit flash not laid')
+    lower = facts['cure-lower'].get('trialDimmed') or H.die('the run cure-lower says no trial')
+    if lower['looks'] != trial['looks'] or lower['raise'] != trial['raise'] or not lower['share'] < trial['share'] or facts['cure-lower'].get('calm') or facts['cure-lower'].get('flashing') != 'on':
+        H.die('cure-lower is not the offer\'s looks and raise at a lower share with nothing else')
+    if facts['cure-lower-noflash'].get('trialDimmed') != lower or not noflash('cure-lower-noflash') or facts['cure-lower-noflash'].get('flashing') != 'on':
+        H.die('cure-lower-noflash is not cure-lower with the bodies\' hit flash not laid')
+    plain = facts['trial-lowplain-noflash'].get('trialDimmed') or H.die('the run trial-lowplain-noflash says no trial')
+    if plain['looks'] != lower['looks'] or plain['share'] != lower['share'] or plain['raise'] != 0 or not noflash('trial-lowplain-noflash') or facts['trial-lowplain-noflash'].get('flashing') != 'on':
+        H.die('trial-lowplain-noflash is not cure-lower-noflash with the paint not raised')
+    nb = facts['noflash-built']
+    if nb.get('trialDimmed') or nb.get('unlit') or not noflash('noflash-built') or nb.get('flashing') != 'on':
+        H.die('noflash-built is not the build with the bodies\' hit flash not laid and nothing else')
+    if np.array_equal(blocks['trial-lowplain-noflash'], blocks['cure-lower-noflash']):
+        H.die('the lower share reads the same with the paint raised and not raised: the sheet\'s word of the raise does not hold')
     if np.array_equal(blocks['cure-before'], blocks['cure-after']):
         H.die('the offer\'s blocks equal the build\'s: nothing was changed by the trial')
     same = {word: bool(np.array_equal(blocks[word], blocks[twin])) for word, twin in TWIN.items()}
@@ -174,8 +200,12 @@ def main():
     verdict = [
         f'READ FROM THE TABLE: at {block * 6} CSS px with Flashing on the offer takes the stretch from {at60["cure-before"]} to {at60["cure-after"]}. '
         + (f'THAT IS STILL OVER {bar}: the offer alone does NOT reach the bar. ' if at60['cure-after'] > bar else f'That is at or under {bar}. ')
-        + f'What is left with Flashing on is not the weapons\' added light: with NO added light laid at all the same stretch reads {at60["on-unlit-all"]} at {block * 6} (the run `on-unlit-all`, a dev word, the last rows of the table), '
-        f'and {at60["noflash-unlit"]} with the white of a hit body not laid too. The white of a hit body is not mine and is with the lead (fx119: nothing of it moves yet). '
+        + f'TWO THINGS CARRY THE COUNT AND NEITHER ALONE CLEARS IT (the rows marked READING, dev words; all at {block * 6}). '
+        f'(1) THE WHITE OF A HIT BODY: with it laid, no share of the weapons\' light goes under {at60["on-unlit-all"]} (the light at {lower["share"]} with the paint raised: {at60["cure-lower"]}; no added light at all: {at60["on-unlit-all"]}). '
+        f'It is not mine and is with the lead (fx119: nothing of it moves yet). '
+        f'(2) THE WEAPONS\' LIGHT: with the white of a hit body NOT laid the count follows the light step for step: as built {at60["noflash-built"]}, the offer {at60["cure-after-noflash"]}, '
+        f'the light at {lower["share"]} with the paint NOT raised {at60["trial-lowplain-noflash"]}, no light at all {at60["noflash-unlit"]}; and the light at {lower["share"]} with the paint RAISED reads {at60["cure-lower-noflash"]}'
+        + (': RAISING THE PAINT TAKES THE GAIN BACK below the offer, the paint then swings as bright as the light did. ' if at60['cure-lower-noflash'] > at60['trial-lowplain-noflash'] else '. ')
         + (f'With both gone the stretch reads what the build reads under Flashing reduced, {at60["reduced"]}'
            + (f': that too is over {bar}, though the bar names Flashing on.' if at60['reduced'] > bar else '.') if at60['noflash-unlit'] == at60['reduced']
            else f'Under Flashing reduced the build reads {at60["reduced"]}.'),
@@ -201,13 +231,14 @@ def main():
         d.text((pad, yy), l, font=f, fill=H.DIM)
         yy += 20
     yy += 10
-    col0, colw = pad + 480, 190
+    col0, colw = pad + 640, 190
     d.text((pad, yy), 'the run', font=fbold, fill=H.INK)
     for i, k in enumerate(CELLS):
         d.text((col0 + i * colw, yy), f'{block * k} CSS px' + (' (the bar)' if k == 6 else ' (watched)'), font=fbold, fill=H.INK)
     d.text((col0 + len(CELLS) * colw, yy), 'general flashes in one second, the most (the guide: no more than 3)', font=fbold, fill=H.INK)
     yy += 22
     for word, say in RUNS + READING:
+        say = say.format(lower=lower['share'])
         d.text((pad, yy), say, font=fbold if word in ('cure-before', 'cure-after') else f, fill=H.INK if word in ('cure-before', 'cure-after') else H.DIM)
         for i, k in enumerate(CELLS):
             v = table[word][f'{block * k} css px']['share']
@@ -250,7 +281,7 @@ def main():
         d.text((pad, yy), l, font=f, fill=H.DIM)
         yy += 20
     said = {'steps': [steps[0], steps[-1]], 'safeAreaPx': safe, 'trial': trial, 'shares': table, 'theOfferEqualsTheBuildBlockForBlock': same,
-            'strip': [m for _, _, m in strip_cells], 'pairs': [m for _, _, m in pair_cells]}
+            'lower': lower, 'strip': [m for _, _, m in strip_cells], 'pairs': [m for _, _, m in pair_cells]}
     if a.look:
         im.save(a.look)
         print(json.dumps({'look': a.look, 'size': [im.width, im.height], **said}))
