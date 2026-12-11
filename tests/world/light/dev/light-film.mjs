@@ -8,10 +8,14 @@
 //   --lead <n>         steps before the first that are laid with the light and not kept, so that the first
 //                      picture kept is a picture of a game in play (30 where none is named; the tool's own)
 //   --ways today,plain,eased  which ways (all three where none is named): `today` is the game as it is, no light
+//   --offers <a.json,b.json>  after the ways named, one way more for each offer: the look settings' own with the
+//                      lines of that file laid over it, a line's own parts one by one (an OFFER of this seat for a
+//                      leaf, in no land's look); the way is named by the file's name
 //   --out <dir>        under out/ (never committed): <way>/f-<step>.jpg and FACTS.json (a run of some ways of
 //                      the same steps is laid into the FACTS.json that is there)
 // It reads no clock. FACTS.json says what was laid: STATED by the page until read from the pictures.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { createServer } from 'vite';
 import { args, at, config } from '../../../../tools/lib.mjs';
 import { launch } from '../../../../tools/browser.mjs';
@@ -26,6 +30,9 @@ const FROM = Number(a.from), STEPS = Number(a.steps);
 const LEAD = typeof a.lead === 'string' ? Number(a.lead) : 30;
 const WAYS = typeof a.ways === 'string' ? a.ways.split(',') : ['today', 'plain', 'eased'];
 for (const w of WAYS) if (!['today', 'plain', 'eased'].includes(w)) { console.error(`light film: no such way: ${w}`); process.exit(1); }
+/** The offers: the way's name is the file's, the lines are laid over the land's own look. */
+const OFFERS = new Map((typeof a.offers === 'string' ? a.offers.split(',') : []).map((f) => [basename(f, '.json'), JSON.parse(readFileSync(at(f), 'utf8'))]));
+for (const w of OFFERS.keys()) { if (WAYS.includes(w) || ['today', 'plain', 'eased'].includes(w)) { console.error(`light film: an offer may not be named as a way is: ${w}`); process.exit(1); } WAYS.push(w); }
 const BASE = typeof a.base === 'string' ? a.base : '/assets/';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/light/film';
 /** The browser's own word for a JPEG's quality; of no rule of the game. */
@@ -65,6 +72,11 @@ try {
       // the light as it was before rule 28: the land's own look with its times taken out, and nothing else
       const { ease: _none, ...rest } = own;
       await page.evaluate((l) => window.lightDev.offer(l), rest);
+    }
+    if (OFFERS.has(way)) {
+      const over = OFFERS.get(way), laid = { ...own };
+      for (const [k, v] of Object.entries(over)) laid[k] = v !== null && typeof v === 'object' && !Array.isArray(v) && own[k] !== null && typeof own[k] === 'object' ? { ...own[k], ...v } : v;
+      await page.evaluate((l) => window.lightDev.offer(l), laid);
     }
     const look = await page.evaluate(() => window.lightDev.look());
     const frames = [];
