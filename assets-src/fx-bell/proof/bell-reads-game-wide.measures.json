@@ -1,0 +1,175 @@
+{
+ "window": "wide",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "before": {
+  "commit": "3c605810debaf6824f4b573fb7c6a4a92501f258",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 3:05 PM MT",
+  "window": "wide",
+  "starter": "thunder_bell"
+ },
+ "after": {
+  "commit": "ff94565892460772dcc4fe8ffcaa44fbf97cd694",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 3:13 PM MT",
+  "window": "wide",
+  "starter": "thunder_bell"
+ },
+ "filesOfSrcThatDiffer": [
+  "src/world/effects/falcons.ts",
+  "src/world/effects/open.ts"
+ ],
+ "starter": "thunder_bell",
+ "pealFromTick": 327,
+ "equalBeforeThePealAtTick": 326,
+ "equalAfterItAtTick": 333,
+ "cut": [
+  1035,
+  74,
+  1375,
+  491
+ ],
+ "boltBoxAsLaidPx": {
+  "toEachSide": 46.67,
+  "up": 217.26,
+  "down": 0.0,
+  "room": 3
+ },
+ "cells": [
+  {
+   "tick": 327,
+   "tickOfThePeal": 1,
+   "shareTheSceneSays": 0.0,
+   "pxThatDiffer": 0,
+   "strikesPx": [
+    [
+     1198.79,
+     323.56
+    ],
+    [
+     1211.99,
+     380.57
+    ]
+   ],
+   "pxPerL": 106.66666666666667
+  },
+  {
+   "tick": 328,
+   "tickOfThePeal": 2,
+   "shareTheSceneSays": 0.2,
+   "pxThatDiffer": 0,
+   "strikesPx": [
+    [
+     1204.41,
+     327.93
+    ],
+    [
+     1217.61,
+     384.94
+    ]
+   ],
+   "pxPerL": 106.66666666666667
+  },
+  {
+   "tick": 329,
+   "tickOfThePeal": 3,
+   "shareTheSceneSays": 0.4,
+   "pxThatDiffer": 14060,
+   "strikesPx": [
+    [
+     1209.97,
+     332.37
+    ],
+    [
+     1223.18,
+     389.38
+    ]
+   ],
+   "pxPerL": 106.66666666666667,
+   "boxOfWhatDiffers": [
+    1163,
+    115,
+    1268,
+    389
+   ]
+  },
+  {
+   "tick": 330,
+   "tickOfThePeal": 4,
+   "shareTheSceneSays": 0.6,
+   "pxThatDiffer": 16834,
+   "strikesPx": [
+    [
+     1215.49,
+     336.87
+    ],
+    [
+     1228.7,
+     393.88
+    ]
+   ],
+   "pxPerL": 106.66666666666667,
+   "boxOfWhatDiffers": [
+    1169,
+    120,
+    1274,
+    394
+   ],
+   "bolt": {
+    "highestPxOverTheUpperStrikesPlace": 216.87,
+    "heightAsLaidPx": 217.26,
+    "lowestPxOverTheLowerStrikesPlace": -0.12
+   }
+  },
+  {
+   "tick": 331,
+   "tickOfThePeal": 5,
+   "shareTheSceneSays": 0.8,
+   "pxThatDiffer": 17146,
+   "strikesPx": [
+    [
+     1220.95,
+     341.44
+    ],
+    [
+     1234.16,
+     398.45
+    ]
+   ],
+   "pxPerL": 106.66666666666667,
+   "boxOfWhatDiffers": [
+    1174,
+    124,
+    1279,
+    398
+   ],
+   "bolt": {
+    "highestPxOverTheUpperStrikesPlace": 217.44,
+    "heightAsLaidPx": 217.26,
+    "lowestPxOverTheLowerStrikesPlace": 0.45
+   }
+  },
+  {
+   "tick": 332,
+   "tickOfThePeal": 6,
+   "shareTheSceneSays": 1.0,
+   "pxThatDiffer": 0,
+   "strikesPx": [
+    [
+     1226.36,
+     346.07
+    ],
+    [
+     1239.57,
+     403.08
+    ]
+   ],
+   "pxPerL": 106.66666666666667
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Thunder Bell bolt, in the game, before and after, one peal tick by tick, level 1 from tick 327, the computer, 3c605810 and ff945658 - main 57b00891 - 2112x1291.jpg",
+  "bytes": 1518072
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: the peal's two bolts strike two foes that stand close and fall one over the other: they read as ONE tall bolt. (2) For as long as it stands the bolt hides the foe it strikes and that foe's fall (the body, the blood, the burst lie under it), and it stands longer now. (3) FLICKER OR POP: the bolt is one picture that stands still and is mirrored once; whether it crackles or stands like a post is NOT SEEN, no picture in motion was made. On the peal's last tick nothing of the Bell is drawn, in either: the strike on the ground goes out a tick before the rules let it go (not cured). (4) FLAT: a clean bright shape; it throws no light on the grass beyond the strike's own round. (5) The hit's number stands in the middle of the bolt. (6) DOES NOT MATCH THE APPROVED PICTURE: NOT SET BESIDE the approved FX5-1 on this leaf. The knight is out of the cut, to the lower left (the tip of his lance shows at each cell's corner)."
+}

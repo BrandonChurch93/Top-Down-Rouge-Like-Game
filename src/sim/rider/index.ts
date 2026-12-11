@@ -1790,6 +1790,20 @@ function startSafety(state: State, ctx: Ctx, own: RiderOwn): void {
   if (steer.x !== 0 || steer.y !== 0 || tick >= ctx.ticks(ctx.data.number('teach_ride_caption_s'))) delete own.startSafe;
 }
 
+/**
+ * The clocks a hit starts, rider-wide (ENEMIES-behaviours.md l.27; BALANCE.md l.933, l.934): the safety
+ * after a hit, a lord's grace in its place for a lord's hit, the grace of his motion with it, and the
+ * touch's interval for a touch. Started by a hit that landed and by one the shield turned into 0 (land).
+ */
+function startClocks(state: State, ctx: Ctx, hit: RiderHit, lord: boolean): void {
+  const rider = state.rider;
+  const tick = state.clock.tick;
+  rider.safetyUntil = tick + ctx.ticks(ctx.data.number(lord ? 'lord_hit_grace_s' : 'safety_after_hit_s'));
+  // The post-hit grace of his motion runs as long as the safety this hit started (BALANCE-feel.md l.251).
+  ownOf(state).graceUntil = rider.safetyUntil;
+  if (hit.contact) rider.contactUntil = tick + ctx.ticks(ctx.data.number('contact_damage_interval_s'));
+}
+
 /** Land one hit through the safety windows, the model's way, the armour, its floor and the Crushing cap. */
 function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitResult {
   followMaxHp(state);
@@ -1822,12 +1836,32 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
     count.waived += 1;
     return { landed: false, taken: 0, waived: true };
   }
+  // Contract 3 (H12; ENEMIES-lords.md l.34: "`lord_hit_grace_s` = 0.75 s after a hit prevents another
+  // damaging source from landing immediately"): a lord's landed hit holds him safe for lord_hit_grace_s in
+  // place of safety_after_hit_s. A lord is a body of form 'boss' with hpClass 'Lord' (modules.ts, takeHits).
+  const by = hit.from >= 0 ? enemyById(state, hit.from) : undefined;
+  const lord = by !== undefined && by.form === 'boss' && by.hpClass === 'Lord';
   // Revision 1 of the contract: weapons.block(state, ctx, hit) is asked here (the lead's mail of
-  // Dec 2, 2026, 6:44 PM MT; BALANCE-weapons.md l.573, BALANCE-build.md l.39): a hit it blocks returns
-  // { landed: false, taken: 0, waived: false } from this line. Nothing is spent above it: no health, no
-  // timer, no count of a landed hit, no event; and a hit the timers or the model's way turned away never
-  // reaches it, so a charge is spent only on a hit that would take health.
-  if (ctx.modules.weapons.block?.(state, ctx, hit)) return { landed: false, taken: 0, waived: false };
+  // Dec 2, 2026, 6:44 PM MT; BALANCE-weapons.md l.573, BALANCE-build.md l.39). Nothing is spent above it:
+  // no health, no timer, no count of a landed hit, no event; and a hit the timers or the model's way turned
+  // away never reaches it, so a charge is spent only on a hit that would take health.
+  // A HIT IT TURNS IS A LANDED HIT OF 0 (the lead's ruling of Dec 10, 2026, 11:02 AM MT, row O2720, on
+  // ENEMIES-behaviours.md l.27, BALANCE.md l.933 and l.934, BALANCE-weapons.md l.572: "a hit that the shield
+  // turns into 0 is a landed hit of 0 and starts safety_after_hit_s and contact_damage_interval_s,
+  // rider-wide, as the hit it stopped would have. Nothing else moves"): it starts the timers below as the
+  // hit would have, a lord's grace for a lord's hit, and returns the contract's word `blocked` (the ruling of
+  // 9:50 AM MT that day; modules.ts, RiderHitResult.blocked). No health, no count of a landed hit, no
+  // riderHit event and no flinch go with it (revision 1; the lead's ct61 of that day).
+  // PICK (game-plan/BALANCE-feel.md l.251: "during post-hit grace (`safety_after_hit_s` = 0.50 s, or
+  // `lord_hit_grace_s` = 0.75 s), the knight phases freely through enemy bodies so he can always escape a
+  // surround"; the ruling names the two clocks and not the grace of his motion): the grace runs as long as
+  // the safety the turned hit started, as with a landed hit: the plan times the grace by that safety and
+  // names no second clock, and a knight held safe in a surround is the knight of l.251. To undo: the one
+  // line of `graceUntil` in startClocks goes behind `!blocked`.
+  if (ctx.modules.weapons.block?.(state, ctx, hit)) {
+    startClocks(state, ctx, hit, lord);
+    return { landed: false, taken: 0, waived: false, blocked: true };
+  }
   // BALANCE-build.md l.41: after_armour = max(raw x armour_floor_share, raw - armour); a Crushing attack
   // gives min(after_armour, max_HP x crushing_cap_share).
   let taken = Math.max(hit.raw * ctx.data.number('armour_floor_share'), hit.raw - state.build.derived.armour);
@@ -1838,15 +1872,7 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
   // health does not fall under KEPT_ALIVE_HP by it (health already under it is not raised).
   const least = state.meta.start.keptAlive === true ? Math.min(rider.hp, KEPT_ALIVE_HP) : 0;
   rider.hp = Math.max(least, rider.hp - taken);
-  // Contract 3 (H12; ENEMIES-lords.md l.34: "`lord_hit_grace_s` = 0.75 s after a hit prevents another
-  // damaging source from landing immediately"): a lord's landed hit holds him safe for lord_hit_grace_s in
-  // place of safety_after_hit_s. A lord is a body of form 'boss' with hpClass 'Lord' (modules.ts, takeHits).
-  const by = hit.from >= 0 ? enemyById(state, hit.from) : undefined;
-  const lord = by !== undefined && by.form === 'boss' && by.hpClass === 'Lord';
-  rider.safetyUntil = tick + ctx.ticks(ctx.data.number(lord ? 'lord_hit_grace_s' : 'safety_after_hit_s'));
-  // The post-hit grace of his motion runs as long as the safety this hit started (BALANCE-feel.md l.251).
-  own.graceUntil = rider.safetyUntil;
-  if (hit.contact) rider.contactUntil = tick + ctx.ticks(ctx.data.number('contact_damage_interval_s'));
+  startClocks(state, ctx, hit, lord);
   count.landed += 1;
   state.stats.hitsTaken += 1;
   const lost = state.stats.lostByMinute;
@@ -2425,7 +2451,13 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
           // place on the tick it lands.
           const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class, h.owner);
           const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false, pos: hitPlace(h.shape, r.pos.x, r.pos.y) }, kindOf(state, false, h.ownerId, h.owner));
-          if (result.landed) {
+          // A hit the shield turned is the landed hit of 0 (the lead's rulings of Dec 10, 2026, 9:53 AM MT,
+          // row O2717: "a shot of one hit that the Iron Bulwark blocks is spent as on a landed hit
+          // (ENEMIES-behaviours.md l.246: stopped at first wall or rider impact ...) ... a blocked hit is the
+          // casts one Hit: the marks of its cast after it are spent as on a landed hit" (l.257: "The fan
+          // deals one Hit maximum to the rider, not one per ray"); and of 11:02 AM MT, row O2720): the
+          // hazard's own words run by it as by a hit that landed.
+          if (result.landed || result.blocked === true) {
             // A shot is spent by its first landed hit; a pool stays. One its maker laid to be seen to its
             // end is spent by the word and keeps its phase and its place in the list (spend, ./words.ts).
             if (h.once) spend(h);

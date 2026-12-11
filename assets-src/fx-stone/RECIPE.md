@@ -66,3 +66,13 @@ The three sheets above showed, on land 1, a flat olive ground and a horse withou
 - Then `DK_MAIN=d76bc4f5fa369c3bba11f42389b0def180772ee1 python3 assets-src/fx-stone/sheet_bounce.py` (`DK_LOOK=1` the rows alone to `/tmp/lvl/stone_look4`).
 - The script dies where two stills of a row are equal pixel for pixel, where two stills of a tick differ further than 2.2 L from the corner, where a flash is laid under Flashing off, and where a measured place stands further from the wanted than its own allowance.
 - Tick 1080 of this ride is not used: MEASURED, two stills of that tick differ over the whole picture by a little (1,719,521 pixels, the middle one by 1 of 255): something of the page's own, not looked into (UNKNOWN what).
+
+## ADDED Dec 10, 2026, 3:39 PM MT: THE TRACE THAT IS SEEN (the keeper's row O2742), no take
+
+What stands above on the trace's picks (0.8 of the hit radius long, the bolt at 0.6 of its shape, paint at 0.8) was true until this change.
+
+- THE FAULT: "the Rune Stone reads as a gem at the horse's feet" (the eye's, on the leaf of the arsenal, `assets-src/fx-arsenal/proof`). The stone is a small round blue thing and so is a gem; on one frame the trace behind it is what says it flies, and as built the trace was a hair (about a seventh of the drawn stone wide).
+- PICK CHANGED (`src/world/effects/stones.ts`, `STONE_TRACE`; `tests/world/effects/stone-reads.test.ts`, red first; the plan's words `sheet.py` l.45, "Keep the connecting traces short and broken"): each length is the hit radius long (`bitOfHit` 1, was 0.8), the bolt at its own shape (`thin` 1, was 0.6), whole paint at the stone falling behind it (`fall` 1, 0.75, 0.5; `body` 1; `glow` 0.6), the gap 0.4 of the hit radius (was 0.48) so that the whole stays short: no farther behind the stone than it flies in a fifth of a second, held by the test. Three lengths and the tint as before. The stone, its shadow, its size and its turn are as they were.
+- NO TAKE, no piece changed, the pack untouched: the lengths are the Thunder Bell's kept bolt as before.
+- The leaf of the change, of the game: `python3 assets-src/fx-stone/stone_reads_sheet.py stills stone/before --as <the commit before>` with that commit's painter laid into the tree and taken out again, `... stills stone/after --as <the commit after>`, then `... sheet --before stone/before --after stone/after --main <main> --faults "<what a fresh eye would fault>"` (`--look` first). The script's head says what it proves before it writes; the record is `proof/stone-reads-game-wide.measures.json`.
+- A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.

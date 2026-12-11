@@ -1,0 +1,310 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "head": "1fbb22af613f1d8babfd98c1e6422f7829e0b3e7",
+ "giants": "af1ed6d94c60400e1567290b5572b05f468ea756",
+ "pages": {
+  "before": {
+   "commit": "985f7ed5148dac8ffd662b85e14404d037bf527b",
+   "dirty": false,
+   "made": "Dec 10, 2026, 9:41 AM MT"
+  },
+  "after": {
+   "commit": "d1424f297fab668969e6fd8a2cc2cba3774a74ac",
+   "dirty": false,
+   "made": "Dec 10, 2026, 9:43 AM MT"
+  }
+ },
+ "ride": {
+  "sha256": "9ef137e7c2bb344502f7cf14aa061aa7532e25a5b2b0370d25940930a9c5eb3c",
+  "level": "LA1.1",
+  "seed": 20261202,
+  "window": "phoneSideways"
+ },
+ "picks": {
+  "TIMES": 2,
+  "SEEN": 12,
+  "EDGE": 2,
+  "EVERY": 2,
+  "CELL": [
+   240,
+   260
+  ]
+ },
+ "proofs": {
+  "sameMoments": true,
+  "differOnSteps": [
+   26737,
+   26751
+  ],
+  "differOnTicks": [
+   26516,
+   26530
+  ],
+  "runLength": 15,
+  "lastKeyTicks": 15,
+  "equalBefore": 4,
+  "equalAfter": 4,
+  "boxOfWhatDiffers": [
+   1271,
+   318,
+   1446,
+   540
+  ],
+  "cell": [
+   1238,
+   299,
+   1478,
+   559
+  ],
+  "mostAtStep": 26748
+ },
+ "steps": [
+  {
+   "step": 26733,
+   "tick": 26512,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26734,
+   "tick": 26513,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26735,
+   "tick": 26514,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26736,
+   "tick": 26515,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26737,
+   "tick": 26516,
+   "differs": 3297,
+   "plainly": 1736,
+   "box": [
+    1320,
+    465,
+    1401,
+    540
+   ]
+  },
+  {
+   "step": 26738,
+   "tick": 26517,
+   "differs": 4025,
+   "plainly": 2063,
+   "box": [
+    1315,
+    454,
+    1405,
+    534
+   ]
+  },
+  {
+   "step": 26739,
+   "tick": 26518,
+   "differs": 4929,
+   "plainly": 2524,
+   "box": [
+    1312,
+    443,
+    1409,
+    529
+   ]
+  },
+  {
+   "step": 26740,
+   "tick": 26519,
+   "differs": 6097,
+   "plainly": 3532,
+   "box": [
+    1308,
+    433,
+    1415,
+    522
+   ]
+  },
+  {
+   "step": 26741,
+   "tick": 26520,
+   "differs": 7028,
+   "plainly": 4032,
+   "box": [
+    1306,
+    422,
+    1421,
+    516
+   ]
+  },
+  {
+   "step": 26742,
+   "tick": 26521,
+   "differs": 8086,
+   "plainly": 5068,
+   "box": [
+    1297,
+    412,
+    1425,
+    510
+   ]
+  },
+  {
+   "step": 26743,
+   "tick": 26522,
+   "differs": 9347,
+   "plainly": 5665,
+   "box": [
+    1292,
+    403,
+    1430,
+    507
+   ]
+  },
+  {
+   "step": 26744,
+   "tick": 26523,
+   "differs": 10547,
+   "plainly": 6702,
+   "box": [
+    1286,
+    393,
+    1433,
+    502
+   ]
+  },
+  {
+   "step": 26745,
+   "tick": 26524,
+   "differs": 11804,
+   "plainly": 7501,
+   "box": [
+    1283,
+    380,
+    1437,
+    496
+   ]
+  },
+  {
+   "step": 26746,
+   "tick": 26525,
+   "differs": 12864,
+   "plainly": 8345,
+   "box": [
+    1280,
+    368,
+    1441,
+    490
+   ]
+  },
+  {
+   "step": 26747,
+   "tick": 26526,
+   "differs": 13665,
+   "plainly": 8791,
+   "box": [
+    1274,
+    357,
+    1442,
+    485
+   ]
+  },
+  {
+   "step": 26748,
+   "tick": 26527,
+   "differs": 14288,
+   "plainly": 9110,
+   "box": [
+    1273,
+    345,
+    1444,
+    478
+   ]
+  },
+  {
+   "step": 26749,
+   "tick": 26528,
+   "differs": 14661,
+   "plainly": 9009,
+   "box": [
+    1272,
+    336,
+    1446,
+    472
+   ]
+  },
+  {
+   "step": 26750,
+   "tick": 26529,
+   "differs": 14648,
+   "plainly": 8259,
+   "box": [
+    1271,
+    327,
+    1445,
+    464
+   ]
+  },
+  {
+   "step": 26751,
+   "tick": 26530,
+   "differs": 14023,
+   "plainly": 5896,
+   "box": [
+    1273,
+    318,
+    1444,
+    457
+   ]
+  },
+  {
+   "step": 26752,
+   "tick": 26531,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26753,
+   "tick": 26532,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26754,
+   "tick": 26533,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26755,
+   "tick": 26534,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The spray of a big bodys death in the game before and after, the Giant Boar Raider on level 1 of Borderland Keep, the sideways phone, the page of d1424f29 a local trial over 1fbb22af - main 57b00891 - 3840x3547.jpg",
+  "bytes": 2547480,
+  "quality": 79,
+  "size": [
+   3840,
+   3547
+  ]
+ }
+}

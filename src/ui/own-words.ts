@@ -14,6 +14,7 @@
 // The table is its own chunk of the built game (src/ui/face-table.ts), asked for at the first measure: until it
 // has come nothing is measured, a binder lays its page as composed, and `widthsOwed` tells the app to lay the
 // screen again when it has (the lead, Dec 3, 2026, 5:07 AM MT, point 2).
+import { composeDefault } from '../data/index';
 import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { sizeAt } from './text-size';
@@ -48,8 +49,12 @@ const askForMeasure = (): void => { widths().catch(() => { /* the screen stands 
  */
 export const widthsOwed = (): Promise<void> | null => (owed && faces === null ? asked : null);
 
-/** dk/measure.py l.1497: the line height where the element names none. */
-export const LINE_HEIGHT = 1.2;
+/**
+ * The line height where the element names none (dk/measure.py l.1497), read from the data by name (work/OWED.md
+ * O654; research/round7/compose/SCHEMA.md l.134 and l.270: the data lays the schema's own default as the view
+ * `composeDefaults`, and `composeDefault` of src/data reads it). No number is typed here.
+ */
+export const LINE_HEIGHT = composeDefault('line_height');
 /** dk/measure.py l.54, l.60 (_over): the browser lays out in 64ths of a px, and a line one 64th over still stays. */
 const SUB = 64;
 /** The composed boxes stand on halves of a unit of the layout: a box of words is its lines' height, up to the next half. */

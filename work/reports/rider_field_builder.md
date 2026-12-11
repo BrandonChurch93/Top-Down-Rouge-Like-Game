@@ -1,3 +1,345 @@
+## Dec 10, 2026, 3:13 PM MT: ROWS O2717 AND O2720: A HIT THE IRON BULWARK TURNS IS A LANDED HIT OF 0 (THE LEAD'S RULINGS OF 9:53 AM AND 11:02 AM MT); THE JOIN WITH THE CHEST; EIGHT FILES OF OTHER OWNERS RED ON THE JOIN, EACH NAMED WITH ITS CAUSE; ONE RED OF THE CHEST HEAD I HAD NOT RUN
+
+THE ONE HEAD of my line: branch `agent/rider-field-rows`, this commit, over the join
+18d9d37ede34b687a2496b4d88acf9e8677063bd (tree 4a1776e556148fd9ecac58038652059825ee67ef): the chest's
+ac42d55884dff1047f1c64286cefb4943deab088 and the Bulwark's line joined. THE BULWARK APART: branch
+`agent/rider-bulwark`, 1491d513d100d814097c39f777647199bb2b83d4 (no report in it): the contract builder's
+c7379d63c99da55d890d4212f3c9ed136d22cbf9 (agent/door-cover; his b466c1e5 holds `RiderHitResult.blocked?: true`),
+my red c4a8c12d279cce59859422511007d52ae7883bde, my cure 5ec7cfdb8faabd9fcbb7f7226af813a6df121e58. Main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c is under both. Paths of mine since ac42d558 (MEASURED,
+`git diff --cached --name-status` before each commit): M src/sim/rider/index.ts; M src/sim/rider/words.ts (a comment);
+A tests/sim/rider/block-spends.test.ts (18 tests); M tests/sim/rider/hits.test.ts (one own test turned); this report.
+src/data/MANIFEST.json NOT moved. No line of src/sim/weapons was needed. STORED RIDES: the Bulwark moves NONE of the
+23 (MEASURED); the six the chest moves stand as named in the entry below.
+
+### The rulings and the plan
+
+The lead, 9:53 AM MT (his rf42): "a shot of one hit that the Iron Bulwark blocks is spent as on a landed hit
+(ENEMIES-behaviours.md l.246 ...; BALANCE-weapons.md l.572 ...). And by l.257 ... a blocked hit is the casts one Hit:
+the marks of its cast after it are spent as on a landed hit." The lead, 11:02 AM MT (his rf43, row O2720): "a hit
+that the shield turns into 0 is a landed hit of 0 and starts safety_after_hit_s and contact_damage_interval_s,
+rider-wide, as the hit it stopped would have. Nothing else moves: no wind-up, no share of the push, no gap, no
+recharge." His word of 11:56 AM MT: "O2717 and O2720 as ONE head over b466c1e5: yes."
+The plan: `game-plan/ENEMIES-behaviours.md` l.27, l.246, l.257; `game-plan/BALANCE-weapons.md` l.572 to l.573;
+`game-plan/BALANCE.md` l.933 to l.934; `game-plan/BALANCE-feel.md` l.251.
+
+### What was wrong (STATED from the code, MEASURED by the red)
+
+`land` (src/sim/rider/index.ts) asked the shield and, on a block, returned as for a hit turned away: no clock
+started and `takeHits` spent nothing. So a bolt the shield turned flew on and its next step's touch landed (the
+shield was recharging); a lunge or a pulse the shield turned lay live and hurt him one step later; a body whose touch
+was turned touched again on the next step. A player with the Iron Bulwark saw his shield flash and lost the health
+all the same, one sixtieth of a second later.
+
+### The cure (5ec7cfdb)
+
+- `startClocks(state, ctx, hit, lord)`: the lines that start safety_after_hit_s (lord_hit_grace_s for a lord's hit),
+  contact_damage_interval_s and the grace of his motion, taken out of the landed path into one function; the landed
+  path calls it where the lines stood.
+- `land`: on `weapons.block(...)` true it calls `startClocks` and returns
+  `{ landed: false, taken: 0, waived: false, blocked: true }`. No health, no count of a landed hit, no riderHit
+  event, no flinch (revision 1; the lead's "Nothing else moves").
+- `takeHits`: the block that spends on a landed hit (the shot, the `once` hazard, the cast's group, the `again`
+  clock of a hazard that stays) runs on `result.landed || result.blocked === true`.
+
+### My picks (rule 24), each with its reason
+
+1. THE WHOLE OF THE HAZARD'S WORDS RUNS ON A TURNED HIT, the `again` clock of a pool that stays included, and the
+   cast's marks. Reason: the ruling says "spent as on a landed hit" and "the casts one Hit"; one branch, one rule,
+   and a pool that the shield turned would otherwise graze him on the next step under no safety of its own clock.
+   To undo: the one condition in `takeHits`.
+2. THE GRACE OF HIS MOTION RUNS WITH THE SAFETY A TURNED HIT STARTS (PICK in the code, src/sim/rider/index.ts at
+   `land`, BALANCE-feel.md l.251: the plan times the grace by that safety and names no second clock; the ruling
+   names the two clocks and not the grace). A player feels it: for 0.5 s after his shield turns a blow (0.75 s after
+   a lord's) he passes through bodies, as after a hit that landed. To undo: one line of `startClocks` behind
+   `!blocked`. ASKED of the lead with this pick; built on it.
+3. tests/sim/rider/hits.test.ts, one test of my own turned: the second Heavy of a pair was "blocked again"; it is now
+   turned by the safety the first block started, and the shield is asked once. The old expect read the old rule.
+
+### The tests
+
+RED FIRST, c4a8c12d: tests/sim/rider/block-spends.test.ts, 18 tests, 17 red before the cure (MEASURED between 11:24 and
+11:30 AM; the minute was not kept),
+18 green after. Each clause has its twin with no shield (the hit lands and the same things are spent), so the
+block is held equal to a landed hit in what it spends and unequal in health, count and event.
+
+### MEASURED
+
+Each run alone on this machine, niced, nothing beside it.
+- THE BULWARK APART, 5ec7cfdb (11:30:25 to 11:52:08 AM): tsc 0; 4 files, 80 passed, 0 failed; replay 23 of 23
+  equal at every checkpoint and at the end.
+- THE BULWARK APART over the contract builder's 4e2a0c2f, fb7ab489 (1:47:51 to 2:42:52 PM): tsc 0; tests/sim/rider,
+  tests/sim/field, tests/sim/integration and five land files: 255 files, 250 passed, 5 failed; 4,455 tests passed,
+  6 failed, 6 expected fail, 37 skipped, 4 todo.
+- THE JOIN, a8a72101 (over b466c1e5; 11:53:33 AM to 1:42:53 PM): plan-values 0; tsc 0; build 0; vitest
+  tests/sim/rider, tests/sim/field, tests/sim/integration, tests/lands and 85 named files: 427 files, 419 passed,
+  8 failed; 8,706 tests passed, 9 failed, 10 expected fail, 70 skipped, 4 todo; replay 17 of 23 equal, the same six
+  as the chest alone; skips RED by one place of the contract builder's (below).
+- THE JOIN, f3fb1df8 (the same src, the contract builder's 39883349 under it; 2:47:17 to 3:08:55 PM): plan-values
+  0; tsc 0; build 0; tests/sim/rider, tests/sim/field and 16 named files: 154 files, 147 passed, 7 failed; 3,148
+  tests passed, 8 failed, 3 expected fail: the seven files of the table below that were not yet turned.
+- THE JOIN, 18d9d37e (the same src, the contract builder's c7379d63 under it; 3:09:27 to 3:13:03 PM): tsc 0; six
+  files (his cross-snap-ride and freeze-hold-ride, tests/tools/skips.test.ts, my block-spends, hits and
+  boss-chest-wait): 6 passed; 191 tests passed, 3 expected fail, 0 failed; `node tools/skips.mjs --check` PASS,
+  153 places, 153 rows.
+- CONTROL, the contract builder's rider files with no line of mine (1:43:39 to 1:47:25 PM): the six files that
+  were red and are not known reds, 212 passed, 0 failed.
+- CONTROL, the chest alone, ac42d558 (2:43:23 to 2:46:38 PM): four files, 3 passed, 1 failed (boss-cards-ride-2).
+
+### THE REDS ON THE JOIN: none in a file of mine; each with its cause, MEASURED by the controls above
+
+| The file | The expect's word | Red under | Its owner | State |
+|---|---|---|---|---|
+| tests/lands/la5/elite-cards.test.ts l.404 | 0.030005575746548503 against 0.030001000000000003 | the chest | lords_builder | his turn 9babbb62 (agent/land-5-jarl), STATED by him green on my tree |
+| tests/lands/la5/boss-cards-ride-2.test.ts (boss-cards.ts l.415) | "Ice-Caltrop Toss: a ring, off the sled's heading: expected 75.1681316910043 to be greater than 89" | the chest alone | lords_builder | told 2:48 PM; A RED I HAD NOT RUN at my hand-in of ac42d558 |
+| tests/lands/la2/level-7-ride.test.ts (signs.ts l.178) | "the wall raised on tick 29616: a short wall of one disc has no line to read: expected 1 to be greater than 1" | the join only (green under each alone) | elites_builder | told 2:48 PM |
+| tests/lands/la2/level-3-kiter.test.ts l.65 | "the lob laid on tick 48014, 3 rings of 3, its last never seen live: its clouds: expected 1 to be +0" | the Bulwark | elites_builder | told 2:48 PM |
+| tests/lands/la7/giant-pounce.test.ts l.413, two seeds | "the lane told at tick 646: expected +0 to be 1"; "... tick 579 ..." | the Bulwark | core_math_builder | his turn 3ba762a5 (agent/core_math_builder-o2720-turn, over main), STATED by him green on main and on f3fb1df8; not under this head |
+| tests/lands/la7/countess-echo.test.ts l.340 | "expected { byDisk: +0, byRing: +0 } to deeply equal { byDisk: 1, byRing: +0 }" | the Bulwark | core_math_builder | the same turn 3ba762a5 |
+| tests/sim/integration/cross-snap-ride.test.ts l.216 | "expected 0 to be greater than 0" (no snap left in the watch, seed 20261203) | the Bulwark | contract_builder | TURNED by him (c7379d63), under this head, MEASURED green (46 of 46) |
+| tests/sim/integration/single-bolt-ride.test.ts | "the shot 199 of the body 871, its end 12503, was seen no more on the step 12496 ..." | the Bulwark | contract_builder | TURNED by him (0436df66), green under my lines |
+
+The la7 reds and la2 l.65 read the rule as it was: a lunge, a pulse or a ring the shield turned is now spent and
+hurts no more. The others are pins of rides that moved. No expect of another owner was touched by me.
+ALSO NOT MINE, and cured: `node tools/skips.mjs --check` was RED on the contract builder's heads to 39883349 (three
+places of his with no row); his c7379d63 adds the rows; PASS on 18d9d37e.
+STILL RED UNDER THIS HEAD, seven tests in six files: the two files of Land 5 (the chest), the two of Land 2, and
+the three tests of Land 7's two files till 3ba762a5 is joined. The lead lands the owners' turns; I merged none of them.
+
+### MY MISS, named
+
+At my hand-in of the chest (ac42d558, 11:23 AM) the lists I rode held tests/sim/rider, tests/sim/field and the files
+that name a chest; tests/lands and tests/sim/integration were NOT RUN as wholes, and I named that only as "the whole
+npm test NOT RUN". The whole of both on the join found boss-cards-ride-2 red under the chest alone. From here a
+hand-in of mine that moves a ride rides tests/lands and tests/sim/integration whole before the mail.
+A SECOND, small: four mails of mine to owners stamped 2:49 to 2:52 PM MT were sent at 2:47 and 2:48 PM by the
+clock; the stamps were written and not read.
+
+### NOT RUN, UNKNOWN
+
+- NOT RUN: the whole `npm test` (2,679 files; not feasible on this machine, entry below), the play proof, the bots.
+  The whole page check. On f3fb1df8 and 18d9d37e: tests/lands and tests/sim/integration beyond the files named,
+  and the replay and the build on 18d9d37e (the src of both is a8a72101's, byte for byte: `git diff --stat
+  a8a72101 18d9d37e -- src` is empty, MEASURED; the wholes were ridden there). The land teams' turns 9babbb62 and
+  3ba762a5 under this head: NOT RUN by me.
+- NOT RUN by me: the floor reader 3's tests/sound/block-heard-once.test.ts (his head 26f6e219, not under me): its
+  expected fail of O2720 names me the cure's owner; the cure is 5ec7cfdb. His head is not landed, so there is no
+  mark and no row under my head to take out; when it lands the mark and the row go out in the sha that joins them.
+- UNKNOWN: whether la2 level-7-ride's wall of one disc and la5's ring 75 degrees off the sled are pins alone or a
+  fault of the bosses the moved rides have uncovered; their owners read them.
+- O2748 (the lord's head cut by the wide window's top): RULED NOT A FAULT by the lead (the cards and chests
+  builder's mail of 12:42 PM MT, his ld8ac of 12:40 PM); no cure owed, nothing built.
+
+### What a player sees
+
+With the Iron Bulwark: when the shield turns a blow, the blow is over. A turned bolt or fan is gone; a turned lunge,
+pulse or ring hurts no more; the body whose touch was turned does not land that touch one step later. He is safe for
+0.5 s after it (0.75 s if a lord struck) and passes through bodies for that time, as after a hit that landed. He
+loses no health, is not thrown, and no hit is counted. Without the Bulwark nothing changes.
+
+## Dec 10, 2026, 11:23 AM MT: ROW O2714: A BOSS'S CHEST IS NOT TOUCHED BEFORE IT IS SHOWN (THE LEAD'S YES OF 9:50 AM MT); A RULE MOVES; SIX STORED RIDES MOVE; ONE RED OF ANOTHER OWNER'S TEST NAMED
+
+Branch `agent/rider-field-rows`, over 071aeb327876e35f2b71473c8d36bfc558478bf9 (the second snare, rf42), main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c under it as before. Three commits: the red
+889c5653c2fa24f11fd558f3006808bf5fbaa486 (the test alone), the cure 7407e33f1a8563a9e173f21877a6ef099a9033d5, the one
+place of the figure 3d92348371b4bb8b0c3d130cc6b8ead574fb808d (tree 361f063d5dc99e5aaae3459cf9259ca55081d774). Paths
+since 071aeb32 (MEASURED, `git diff --cached --name-status` before each commit): A src/sim/field/chest-wait.ts;
+M src/sim/field/index.ts; A tests/sim/field/boss-chest-wait.test.ts (13 tests); this report.
+src/data/MANIFEST.json NOT moved. SIX of the 23 stored rides MOVE (named below).
+
+### Where it came from
+
+The scene's builder, 9:29 AM MT, by the lead's sc173 ("a chest that the knight can take must be seen; if the rules let
+it be taken before it is shown, say so and send the owner of the rules one line"): the field noted the touch of any
+unopened chest in reach from the tick of its drop (src/sim/field/index.ts, collect, the chest loop), and the scene
+lists the chest of a boss from the first paler tick of its last death picture. MEASURED by the floors' builder
+(tests/world/floors/giant-chest-after-fall.test.ts of e645f3c4, STATED here): a knight on the giant's place at the
+kill dropped and opened its chest in one step, in no picture. My question to the lead with my pick (rf42, 9:34 AM);
+his YES, 9:50 AM MT: "YES to your pick THE TOUCH WAITS for the chest of a boss or a war chest, a working PICK with
+one function to undo: the chest is not touched before the step at which the scene first shows it". His word of
+9:53 AM MT: "The rules and the scene must read the figure from one place: if the rules may not read that file, say
+so in one line and name where the figure should live; your pick, named." The keeper's row: O2714 (rev 250).
+
+### The plan
+
+`game-plan/GAME-PLAN-systems.md` l.68: "each drops a chest when killed". `game-plan/BALANCE-build.md` l.118: "Drops
+stay until taken". `game-plan/BALANCE-feel.md` l.193: the touch radius of "direct floor pickups (food, chests, magnet
+orb, bomb)". None names a tick from which a dropped chest is touched. `game-plan/ENEMIES-bosses.md` l.223: "A boss's
+death plays 0.12 s of hitstop (a tiny freeze) and a shockwave of dust, then the body falls and fades in 1.0 s";
+l.231: "after the 0.12 s hitstop the four keys take 0.25 s each of the 1.0 s fall and fade"; l.185: the boss that
+ends a level drops no chest.
+
+### The rule as built (src/sim/field/index.ts, heldChest; one PICK mark, l.804)
+
+On each step 9 the field holds back ONE chest at the most: the youngest chest of source `boss` or `war` on the
+ground, while the tick of the world is before the last death of a boss on record (state.stats.bossKillTicks, the
+boss's own record, written on the tick of the drop) plus the wait. The wait is the scene's sum, each term in whole
+ticks: the hitstop, the fall less one key, and the tick after (the data's boss_death_hitstop_s, boss_death_fall_s,
+boss_death_key_s; no number typed). Touched at once, as before: an elite's chest (also one that drops inside a
+boss's wait); an older chest of a fight when a later boss dies; any chest after a Runner that got away (no tick on
+the record) or with no death on record (a chest a test or a save lays: tests/sim/field/pickups.test.ts l.147 and
+l.151 stay green unmoved); any chest after the boss that ends a level (Clock.held `cleared`). The drop is not moved,
+no event is moved, and NOTHING NEW IS KEPT IN THE STATE: a ride in which no chest of a boss was taken inside the
+wait is the ride it was, hash for hash.
+
+PICKS OF MINE INSIDE THE PIECE (rule 24): (1) the death's tick is read from the boss's record and no drop tick is
+noted (rejected: a tick in the field's own bag or on GroundChest, each of which would move the hash of every ride
+with a middle boss, and the second is the contract's); (2) THE ONE PLACE OF THE FIGURE is
+src/sim/field/chest-wait.ts, `bossChestWaitTicks(number = settingNumber, ticks = ticksOf)`: the rules may not read
+src/scenes/ (the scene stands on the rules), so the figure lives with the rules and the scene reads it from there;
+with no argument it is the scene's deadFightLastKeyTicks() to the letter; the field gives its own readers
+(Ctx.data.number, Ctx.ticks) so a run at another step counts its own ticks. To undo the rule: the function heldChest
+and its one line in the loop.
+
+WHAT A PLAYER SEES: after he kills a middle boss or catches the Runner while standing on it, the chest screen no
+longer opens on the blow itself. The boss freezes, falls and pales, the chest appears, and the chest screen opens
+on that first step with the chest, 53 steps (under a second) after the kill at the build's step. If he rides off
+inside that time the chest lies where the boss fell till he comes back. Elite chests open as before.
+
+### The test (tests/sim/field/boss-chest-wait.test.ts), a clause a test
+
+RED FIRST, MEASURED on 889c5653 (the test alone, the old loop): 5 of 10 red (the boss chest and the war chest
+touched on the kill's tick; the knight who comes inside the wait; the older and the younger chest; the real boss).
+GREEN on 3d923483: 13 of 13. The clauses: the wait lies between the hitstop and the hitstop with the whole fall; the
+one place gives the sum and counts by the readers it is given; a boss chest and a war chest under the knight are
+untouched on the kill's tick and on every tick of the wait and touched on the first tick shown; an elite's chest on
+the tick it drops though a boss died on it; an elite's chest that drops inside the wait at once while the boss's
+still waits; a boss chest and a war chest with no death on record at once; a knight who comes inside the wait and
+one who comes after (four arrivals); the older chest at once and the younger waits; after a Runner that got away at
+once; after the boss that ends a level at once; WITH THE REAL BOSS (the boss's builder's helpers, read only: the
+middle boss of the first level killed with the knight on its place): its own record holds the kill's tick, its
+chest lies under him untouched, and the real field notes the touch exactly at the kill's tick and the wait.
+
+### MEASURED on 3d923483 (tree 361f063d), alone on this machine, 10:44:55 to 11:21:59 AM MT, niced
+
+- plan-values --check: exit 0. tsc --noEmit: exit 0. npm run build: exit 0. skips --check: PASS, 149 of 149 rows.
+- vitest, 209 files (my gate list: tests/sim/rider, tests/sim/field, tests/sim/boss/lords/ipad-lord-camera.test.ts,
+  tests/no-clock.test.ts, tests/engine-math.test.ts, the two picks tests; AND the 67 test files outside my folders
+  that name a chest's touch, drop or opening: `rg -l "touchedChests|chestOpened|chestDropped|chests\.open|
+  firstChestTick|field\.chests" tests`): 208 files passed, 1 failed; 4,172 tests passed, 1 expected fail, 1 FAILED;
+  1,273.27 s.
+- THE ONE RED, another owner's, NOT touched: tests/lands/la5/elite-cards.test.ts l.404, "the Jarl, Slow speed: in the
+  view and between his cards no step of his is longer than a Slow stride (l.299)": expected 0.030005575746548503 to
+  be less than or equal to 0.030001000000000003. GREEN with the field of 071aeb32 in the same tree (48 of 48,
+  MEASURED alone 10:41 to 10:44 AM MT, the cure's file put back after); red twice with the cure (the runs of 10:18
+  and 10:44 AM, the same figure). READ: the land's ride passes a middle boss, the chest is now taken later, and in
+  the moved ride one seen step of the Jarl is 0.0000056 L over a Slow stride. The cause in the Jarl's step is
+  UNKNOWN (not probed: the test and the elites are not mine).
+- replay (node tools/replay.mjs, the 23 stored rides): 17 equal at every checkpoint and at the end; SIX MOVE, each at
+  the first chest of a boss the recorded knight took inside the wait (recorded `beforeChest`, played `livePlay`):
+  replays/la1-5-all-seed-0.json (checkpoint 55 of 143); replays/la7-5-all-seed-0.json (51 of 129);
+  judged/la1-1-none-seed-20261202-phone-upright.json (60 of 114); judged/la1-5-none-seed-20261202-phone-upright.json
+  (102 of 136); judged/la1-5-none-seed-20261202-wide.json (50 of 139);
+  judged/la1-5-none-seed-20261206-phone-upright.json (98 of 111). Not recorded again by me (not mine).
+- picks --check: one new mark, src/sim/field/index.ts l.804 (heldChest); the three old ones as before
+  (src/sim/field/solids.ts l.655; src/sim/rider/stand.ts l.63; tests/sim/rider/lord-helper-stand.test.ts l.13).
+- Disk: 12,565 MB free at the end.
+
+THROWN AWAY, both times named: a whole `npx vitest run` on 7407e33f, started 9:42:25, killed 10:18:16 AM MT at 167 of
+2,679 test files (it ran alone; at that pace about nine and a half hours). In its 167 files: tests/sim/integration
+51 files green; 60 files red under tests/world, tests/ui, tests/data, none under tests/sim (READ: files my sparse
+checkout does not hold; not compared with the base). A gate on 7407e33f (10:18:36 to 10:40:15 AM, the same 209
+files, the same one red) was stopped after vitest for the one place of the figure.
+
+### NOT RUN, UNKNOWN
+
+NOT RUN: the whole npm test (2,679 files; see above), so a test outside my 209 files that rides onto a boss's chest
+inside the wait without naming a chest is NOT found by me; tests/world/floors/giant-chest-after-fall.test.ts (on the
+floors' builder's head e645f3c4, not under me: it then says the new rule, his to turn); the scene's head
+9d46a69b on this rule; replay at the other step rates (--all-rates, --twice); bots; the play proof; a browser.
+UNKNOWN: why the Jarl's one step is longer in the moved ride; whether a boss of five or six death keys should give
+its chest by a figure of its own (the scene's builder's own open point, his PICK in bodies.ts).
+
+## Dec 10, 2026, 9:33 AM MT: A SECOND CLAUSE OF ROW O1940 (THE IDLE RULE): A SECOND SNARE OF A DROP AT A LET-GO, HELD ON THE REAL LOOP BY A TEST; TESTS ALONE
+
+Branch `agent/rider-field-rows`, over 0c2aafc0c8740a7914137a88d5ce6a6c67dec552 (the lead point of a gliding knight,
+handed in as rf41), main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it as before. The test:
+5441608fcc37ddaf392515e412e3f0a1e0cb0c14 (tree f39916841241e157ed0f083fa48827672fa02d44). Paths since 0c2aafc0
+(MEASURED, `git diff --cached --name-status` before the commit): A tests/sim/rider/second-snare-ride.test.ts (5 tests);
+this report. No rule moved, no file of src/ touched. WHAT A PLAYER SEES: nothing new. src/data/MANIFEST.json NOT
+moved; no stored ride moved (MEASURED below).
+
+### How the row was chosen (rule 24 (6); the lead's idle rule)
+
+After rf41 my own 13 rows were read again: each waits on another or is not owed. Row O1940 keeps open, in the
+contract's builder's own words (tests/sim/integration/forward-lift-ride.test.ts l.32 to l.35): "the evolved forms
+and the fusions; a second snare of a drop (the first rank drops one); ... a stone's way after its first bounce". The
+rule they read is mine (kit/addenda/046, the way he keeps after a let-go). Asked of him direct at 8:48 AM MT, with my
+pick; his YES, 8:48 AM MT: "the clause "a second snare of a drop" of row O1940 ... is yours, as you laid it: one test
+file of your own under tests/sim/rider/, tests alone, my bed read-only, a red to me and the weapons' builder before
+any cure. The evolved forms, the fusions and a stone's way after its first bounce stay mine." His bed is imported
+read-only; no file of his or of the weapons' is touched.
+
+### The plan
+
+kit/addenda/046, rule 2: "The blade and the forward weapons turn with a roll for its ticks and are back on the kept
+way on the let-go tick"; "a turn of more than rider_stop_s steps is kept, as built". `game-plan/GAME-PLAN-systems.md`
+l.92: "Facing is the last direction ridden; he keeps it while standing still. Forward weapons use it".
+`game-plan/BALANCE-weapons.md` l.637: "Aim: Fixed pattern behind the knight"; l.134: "Ranks: a line straight behind
+the knight, first snare 0.8 L behind, then every 0.9 L"; l.632 and l.634: "two snares per drop", "three snares per
+drop" (the column `w_snares_count`: 1, 1, 2, 2, 3 by rank in src/data, read and not typed).
+
+### The test (tests/sim/rider/second-snare-ride.test.ts), a clause a test, and what it MEASURED
+
+The bed's first level, seed the bed's first, the Iron Snares the run's starter, the knight kept alive, at the data's
+own start and at a view of 1 by name. The ranks ridden are read from the data: the first rank of each count of
+snares over one (rank 3, two a drop; rank 5, three). Each lift rides a way of the eight, rolls a quarter turn or a
+half turn for 1 step or rider_stop_s (4), and lets go; its twin rode the same steps straight. The red control: the
+same with a turn of one step more. MEASURED by the test's own prints in the gate's run on 5441608f, below (and before
+the commit, the same file alone: 5 passed, 55.19 s):
+- 128 lifts not kept and 64 kept, each beside its twin; rank 3: 371 steps a ride, 2 drops read after every let-go;
+  rank 5: 443 steps a ride, 1 to 2 drops read; every drop read holds the rank's count, on the twin's tick;
+- after a roll not kept, every snare of a drop, the first and each after it, lies the twin's way from him: 374
+  snares after the first of their drop were read; the widest gap is 0.136 of what rounding allows;
+- every such snare lies on the plan's line straight behind him along the way he RODE, the first the plan's first
+  length behind and each after it the plan's gap farther: the farthest lies 0.225 of what rounding allows off its
+  place (so none of these rides came to a wall, where a snare is laid at the face);
+- the red control: after a kept turn every such snare lies another way than the twin's, on the line along the
+  TURN's way, and off the line along the ride's;
+- the bed's guards: 0 faults on all the rides.
+
+### My picks inside the piece (rule 24 (1)), each with its reason
+
+1. THE RANK IS GIVEN AT THE START, by a twin of the weapons' module made in the test (the real init, the starter's
+   slot set to the rank, the real rebuild), as tests/sim/weapons/real_ride.ts carries a weapon from the start. The
+   other way, a rank come by cards inside a ride, hangs on the hands a seed deals and makes a ride of minutes for a
+   clause of the facing. The test reads the rank back from the state at his first asking. NOT HELD so: a rank come
+   by cards.
+2. THE DROPS READ OF A PAIR ARE THOSE BOTH RIDES CAME TO. The first wording (the lift drops as often as its twin)
+   was RED in the first run: one lift of rank 5 had one drop after its let-go where its twin had two. The cause,
+   MEASURED by the test as it stands: a ride is a count of steps, and a step with a hand open is no tick of the
+   world; 8 pairs of 192 ended on two ticks of the world, 5 of them a drop apart. That is the bound of the ride and
+   no rule of the weapon or of mine, so it was not mailed as a finding. The clause now: the first so many drops of
+   each, on the same ticks; and a pair that ended on one tick of the world dropped as often (held for the other 184).
+3. THE PLAN'S LINE IS HELD TO ROUNDING, not to a share of the gap: the place is his less the way's share of the
+   length behind him, and the test's own sum of the same lengths lies 0.225 of Number.EPSILON of their size off at
+   the most. A first form (nearer its place than half the gap to the next) would have let a snare 0.4 L off pass.
+4. A snare's way is its place less his at the first asking it is seen: he stands by then, and the rider is asked
+   before he moves, so his place is the one the drop read.
+
+No PICK mark is written: no rule of the game is picked here.
+
+### MEASURED on 5441608f, alone on this machine (nothing beside it), Dec 10, 2026, 8:58:25 to 9:31:41 AM MT
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/boss/lords/ipad-lord-camera.test.ts tests/no-clock.test.ts
+  tests/engine-math.test.ts tests/tools/picks.test.ts tests/tools/picks-unnamed.test.ts`: 141 files, 2,647 passed,
+  1 expected fail, 0 failed, 0 skipped, 748.31 s (the run before: 140 files, 2,642 passed; the 5 more are this file's).
+- `npm run build`: exit 0. `node tools/skips.mjs --check`: PASS, 149 of 149 rows.
+- `node tools/replay.mjs`: 23 of 23 replays equal at every checkpoint and at the end; the 23 end hashes equal those
+  of the run on fdc17cec (a diff of the two logs): no stored ride moved. src/data/MANIFEST.json not moved.
+- `node tools/picks.mjs --check` (read-only): the same 3 marks of this branch as before (src/sim/field/solids.ts l.655;
+  src/sim/rider/stand.ts l.63; tests/sim/rider/lord-helper-stand.test.ts l.13); none new.
+- Disk: 12,583 MB free before and after.
+
+### NOT RUN, NOT HELD, UNKNOWN
+
+NOT RUN: the whole `npm test` (the gate's vitest is my folders and the six named files, as before); the bots; the
+play proof; a browser. NOT HELD by this file: a rank come by cards; a drop inside the roll; a snare laid at a wall or
+at a locked ring's wall; the last drop of the longer ride of a pair that ended a drop apart; the Maw of the Pit's
+ring, the evolved forms, the fusions and a stone's way after its first bounce (the contract's builder's, on the
+row); a real thumb. UNKNOWN: lands 2 to 8.
+
 ## Dec 10, 2026, 8:45 AM MT: ONE CLAUSE OF ROW O1940 (THE IDLE RULE): THE LEAD POINT OF A GLIDING KNIGHT IN A PACK FLANKER'S PURSUIT, HELD ON THE REAL LOOP BY A TEST; TESTS ALONE
 
 Branch `agent/rider-field-rows`, over bf30755968326fb657194ca86566e5e45454a7ae (O2452, listed by the lead 7:54 AM),
