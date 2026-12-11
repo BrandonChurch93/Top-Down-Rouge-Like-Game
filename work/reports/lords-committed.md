@@ -263,3 +263,26 @@ The scene builder said yes to the diff at 9:31 PM MT. Mailed to the lead and the
 Other answers of this hour: yes to the elites builder's e440828c (read, not run); the chevron files are a
 pin of tests alone (the boss builder's e68ac602); keg-ride l.542 is a pin of tests alone, a Dead Fuse in the
 call of a Keg's touch (ENEMIES-behaviours.md l.300 to l.305), not my file.
+
+## The later lands' lords in the short ride (row O1520), Dec 10, 2026, 10:19 PM MT
+
+Journal. The lead's ld9: no order open, so my own next row. Of my rows in the keeper's list (OWED rev 277)
+one waits on nothing: O1520. Its line "lands 2 to 8 are not ridden by this file" is taken.
+The head: agent/lords-ride-lands 5bd1f8f5490fcf01e693bc329af794f2570887aa, one commit over c2196f60, the one
+file tests/sim/boss/lords/lord-ride-by-play.test.ts, tests alone.
+What it holds: each level of the data after the first that holds a lord's fight is ridden by the short ride
+in each judged window; clause (1) from the game and clause (2) are held on each ride (BALANCE-feel.md l.137).
+PICK (row O1520): the later lands are ridden by the short ride alone, no whole ride by play. Reason: a whole
+ride took 190 s a window by the file's own note; 28 more are too long even behind a switch.
+PICK (the same row): what one window's ride may lack is asked of a land's windows together. Reason: a ride
+may have no step out of clear view in one window; a clause of nothing in each window would be bent to pass.
+MEASURED on the head: the file 205 passed, 11 skipped of 216 (before: 30 and 11 of 41), 42 s.
+MEASURED on the tree before a comment's stamp was set: tests/sim/boss/lords 108 files, 107 passed, 1 skipped;
+1835 passed, 19 skipped; tsc 112 lines, all under tests/world/effects.
+CONTROLS (scratch changes of src/ui/edge-marker.ts bossMarker, undone): the line that lays no marker while a
+part of him is in the HUD-safe rectangle taken away, 10 of the new tests red; no marker ever laid, 87 red.
+STATED, by the file's print, held by no clause: the lords of LA4.10 and LA5.10 go no way in the short ride.
+READ: every card of the Pharaoh and the Sovereign says "Any range" (ENEMIES-lords.md), and a lord walks only
+while his card is not ready (frame.ts, the step approach). No fault seen.
+NOT RUN: whole list, build, LORD_RIDE=all. NOT PLAYED: stored rides.
+Left of O1520: clearOfHud; the Text sizes past the first; no picture; the whole rides stand behind the switch.
