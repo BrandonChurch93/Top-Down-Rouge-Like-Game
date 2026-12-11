@@ -263,11 +263,21 @@ function playedUnderWatch(file: ReplayFile): Seen {
  * which no fight stands, or to the run's end. Its guard: twice the level's length, a length of the data.
  * Its file is the loop's own (`Sim.replay`).
  */
+/**
+ * THE SEED of the made ride: a seed of the bed, found by search and no number of the game. Found anew on
+ * Dec 10, 2026 (J 131) over the enemies' builder's f6d80445: at the bed's first seed the kiter dies among
+ * the land's regulars before the giant's mark is reached (read: the run ends by death, no fight named), so
+ * the ride held nothing of a fight; at the bed's second it reaches the fight alive. The clauses are as they
+ * were. If the regulars move again and this ride no longer reaches the fight, the cure is a new search
+ * here and never a softer clause.
+ */
+const MADE_SEED = BED_SEEDS[1];
+
 function madeRide(id: LevelId): { seen: Seen; file: ReplayFile } {
   const kept: ReplayFile[] = [];
   const seen = underWatch(id, (modules, tick) => {
-    const sim = createSim(riderStart('all', { level: id, view: start.view, modelWay: false, data }), BED_SEEDS[0], 'computer', modules);
-    const rider = new EveryTickRider(BED_SEEDS[0]);
+    const sim = createSim(riderStart('all', { level: id, view: start.view, modelWay: false, data }), MADE_SEED, 'computer', modules);
+    const rider = new EveryTickRider(MADE_SEED);
     const state = sim.state;
     const cap = 2 * sim.ctx.ticks(data.level(id).lengthS);
     let stood = false;

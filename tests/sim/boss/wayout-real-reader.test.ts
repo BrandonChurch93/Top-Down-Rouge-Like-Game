@@ -36,8 +36,10 @@
 // frame's bag: it keeps the place the last check found (bossOwn(fight).way), which a blow to come may move
 // with no lock turned (the report of J 92 with the real reader: the kept place alone).
 //
-// THE SEEDS were found by a search (work/reports/boss_builder.md): the bed's Warlords, lands 1 and 3, plain
-// and stronger, ridden and stood still, over thirty seeds after the bed's own. Each is a ride that was met,
+// THE SEEDS were found by a search (work/reports/boss_builder.md), and found anew on Dec 10, 2026 (J 131) over
+// the enemies' builder's f6d80445, whose movers moved both rides off their locks: the first plain and the
+// first stronger Warlord of the data, ridden, each seed on from the bed's first in turn until the clause
+// held whole (the Muster Line at the seventh seed tried, the Reave at the 125th). Each is a ride that was met,
 // not one that was laid: a change of the enemies, the rider or the role that moves this ride may leave it
 // without such a lock, and the clause then says so in its first line; the mend is a new search, never a
 // softer clause. The tick of the lock is found by the test, never typed. Every number of the game is read
@@ -62,8 +64,8 @@ const REAL_RIDE_MS = 240_000;
 vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 /** The seeds of the two rides: so many on from the bed's first. Seeds of the test, no number of the game. */
-const REAVE_SEEDS_ON = 20;
-const MUSTER_SEEDS_ON = 15;
+const REAVE_SEEDS_ON = 124;
+const MUSTER_SEEDS_ON = 6;
 
 /** An asking of the way out, as the watch saw it: whose fight, the shapes handed, the answer. */
 interface Asking {
