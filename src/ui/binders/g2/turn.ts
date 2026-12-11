@@ -21,11 +21,19 @@ export const turnOf = (view: { turn?: number }): number => view.turn ?? 0;
  * names the step and not what a turn is counted from, nor that a pick or a tab sets it back): the turn is
  * counted to the right of the front, a press to the left takes one step off and a press to the right puts
  * one on, round and round; it stays through a pick and a tab, so the same press the other way undoes it.
+ * FROM BETWEEN TWO STEPS (a held key, a drag or the Right Stick turns the plinth smoothly, the same row of the
+ * plan; row O2723, floor reader 4's ask of Dec 10, 2026, 7:06 PM MT) a press goes to the NEXT WHOLE STEP that
+ * way and no further: the plan's "Crisp 45 deg angle snaps on button press" is a snap to a step, and so the
+ * front, the one stand that shows the figure's own picture, is reached again by taps. PICK (the row names no
+ * stand a tap lands on from between): the next whole step that way. To undo: add the step to the turn as it is.
  */
 export function turned(turn: number, control: string): number | null {
   const way = control === TURN.left ? -1 : control === TURN.right ? 1 : 0;
   if (way === 0) return null;
-  return (((turn + way * turnStepDeg()) % WHOLE_TURN_DEG) + WHOLE_TURN_DEG) % WHOLE_TURN_DEG;
+  const step = turnStepDeg(), steps = turn / step;
+  // To the right the first whole step past the turn, to the left the first before it; from a whole step, one step.
+  const to = (way > 0 ? Math.floor(steps) + way : Math.ceil(steps) + way) * step;
+  return ((to % WHOLE_TURN_DEG) + WHOLE_TURN_DEG) % WHOLE_TURN_DEG;
 }
 /** A view after a press on an arrow: the view with its turn; null where the control is neither arrow. */
 export function turnView<V extends { turn?: number }>(view: V, control: string): V | null {
