@@ -1,5 +1,46 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O2899, THE TRAILER CHECK OF THE STEP BEFORE A PUSH, AGAINST MAIN AS THE REMOTE NAMES IT: b6649e9ef4b6dd7b7bf3e6f3f1adbab1443028a8 on agent/tools-trailers. Dec 10, 2026, 10:43 to 10:56 PM MT
+
+THE ORDER (the lead's tb194 (4), 9:58 PM): "the trailer check is typed against the full sha of main, read from GitHub by its one ref, and the line of the step before a push is yours to build: one head, a test with it, for the sixth or the round after."
+
+THE FAULT IT CURES: the check as the standing order typed it, `git log origin/main..HEAD`, reads a ref of the clone. A seat that fetches main by its full sha never moves that ref, so the check printed every commit since an old main.
+
+THE HEAD: 2 commits over main caf5e0f39584da7758476ae93e2bed3e05424660, 0 behind; 5 files, all under tools/ and tests/tools/.
+- f5fb82125c4b4fb1c26592b90978822265ae61f5 RED FIRST: tests/tools/trailers.test.ts alone. MEASURED: 1 file failed, no tests (Cannot find module '../../tools/lib/trailers.mjs').
+- b6649e9ef4b6dd7b7bf3e6f3f1adbab1443028a8 the cure: tools/lib/trailers.mjs (new, 119 lines); tools/pre-push.mjs; tests/tools/pre-push-guards.test.ts (the words of a call now hold `trailers`); tests/tools/pre-push.test.ts (one line: a call with folders says the trailers are not read).
+
+WHAT IT DOES:
+- `node tools/pre-push.mjs --trailers`: the trailers alone, no ride, seconds. It asks the remote `git ls-remote origin refs/heads/main` (one ref, no object comes), asks whether this clone holds that commit (`git cat-file -e <sha>^{commit}`, GIT_NO_LAZY_FETCH=1), reads `git log <sha>..HEAD` (the same bar) and holds each commit to rule 3: the trailer line once, and as the last line that holds a word. Merge commits too. Exit 0 or 1. It fetches nothing.
+- `node tools/pre-push.mjs` with no folder named makes the same check after its rides, says its one line after the data set's, and REFUSES on a fault or on what was not read.
+- A call with folders named reads none and says so in a line (the tests start the step so: no call of the network inside a test).
+- A fault names each commit by nine letters of its sha, its subject and what is wrong: "no trailer", "the trailer N times", "the trailer is not its last line"; over 20 at fault the rest are counted.
+
+MEASURED on b6649e9e's tree (this seat, software, nothing beside unless said):
+- npx vitest run of tests/tools/trailers, pre-push, pre-push-guards, git-hold, git-reads, skips, after-push, picks-unnamed: 8 files, 168 passed (10:50:54 to 10:52:07 PM). trailers.test.ts: 13 tests, in repos of its own making under the temp folder with a bare folder for origin; time limit a named 60,000 ms.
+- npx tsc --noEmit -p .: exit 0.
+- npm run build: exit 0 (10:53:28 to 10:54:24 PM).
+- node tools/pre-push.mjs --trailers on b6649e9e: exit 0, "main caf5e0f3... (read from origin by its one ref refs/heads/main); 2 commits over it, each ends with the trailer once". `--trailers tests/tools`: exit 1 (the word stands alone). `--force`: exit 1.
+- RED CONTROL: the log read from refs/remotes/origin/main in place of the sha: trailers.test.ts 2 failed, 11 passed; restored, 13 passed.
+- The check as typed by hand against main's full sha: 2 lines, no empty middle field.
+
+STATED, a probe of my own and no test (/tmp/g/whole-probe.mjs: the step's own main with its folders set to the one fixture folder, so the whole call's path rode): the trailer's line stood after the data set's line, as above; the call ended REFUSED for the guards alone: tests/world/bodies/boss-flash.test.ts l.42 asks for a picture of assets-src that my cut tree does not hold (NOT RUN for the tree, pr53). The push of the branch went while this probe rode.
+
+PICKS (rule 24), each marked PICK in the code:
+1. What was not read REFUSES (the remote did not answer; the clone does not hold the main it names): "a line that compared nothing is no leave to push", as the data set's NOT READ does. The line then names the one command that holds main: git fetch origin <full sha>.
+2. The check rides on the call with no folder named, and alone by `--trailers`; a call with folders named reads none.
+3. Rule 3 read to the letter: once, and the last line. A commit with the trailer and words after it is at fault; another seat's name under the same key is not this trailer.
+4. No script line in package.json (not mine; not asked).
+
+NOT RUN: the whole npm test, npm run marks, the pack makers (the cut tree); the gate; the whole page check; page-opens (no file of src changed); the step with no folder named on a whole tree; `--trailers` on any other seat's clone or on a trial's tree with merged heads. tests/sim/cards/outside-rides.test.ts on this tree: 43 passed, 8 failed, the same eight files of assets-src the cut tree lacks as on 2f2c6e7c.
+
+STATED: the walk of tests/tools/git-reads.test.ts reads no call in tools/lib/trailers.mjs (git is a hand given to it; the word is not written there in quotes), so it has no row in GIT_READERS; its cat-file asks for a commit under the bar and reads no blob.
+
+ALSO, no rev:
+- The core math builder's mail of 10:50 PM: e50e5aa23bd47cd881a757af5b3d88a937ec1157 (seven commits over the app builder's e9683e01, not over main) is his cure for floor reader 10's page check, which I measured red in all ten cells on main (entry below). He did not ride tests/app/hand-keys-one-open-check.mjs on its built page. MY PICK, said to the lead: I ride it on e50e5aa2's built page next, cell by cell, unless he says no.
+- The scaffold builder's mail of 10:52 PM (low), STATED: he read the five states, builds neither 1b nor 2b before the lead's word, and will ride tools/save-states.mjs on 2f2c6e7c first as the failing proof.
+- Disk at 10:56 PM: 7611 MB free.
+
 ## THE FIVE STATES OF THE SAVE READ AGAIN BY A SCRIPT OF THE TREE (O2898, the lead's tb194 (3)): d4b7a400 CURES 1a, 2a AND 3a; 1b AND 2b STAND THERE; MAIN'S PAGE HOLDS ALL FIVE. And O2894 + O2895 as one head. Dec 10, 2026, 9:58 to 10:41 PM MT
 
 ### O2894 + O2895: agent/tools-rings c6dbf661cf23f2733717d12017c289c395faa75c (mailed 10:07 PM; the lead's tb195: read, listed for the sixth in place of 7c47e911)
