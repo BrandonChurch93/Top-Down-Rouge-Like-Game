@@ -150,6 +150,11 @@ export class Focus {
    * player presses another control than Back. See `peek`.
    */
   private tile: { screen: string; id: string } | null = null;
+  /**
+   * The control the focus stood on when the CONTROLLER LOST prompt came up over its screen. Kept while the
+   * prompt stands, until the screen under it stands again with a control in focus. See `peek`.
+   */
+  private under: { screen: string; id: string } | null = null;
   private fresh = false;
   private stood = '';
   /**
@@ -169,6 +174,19 @@ export class Focus {
     // map, below, stands without them).
     const plaque = MAP_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.picked === true && c.aside !== true) : undefined;
     if (plaque !== undefined) return plaque.id;
+    // AFTER CONTROLLER LOST CLEARS THE FOCUS RETURNS TO WHERE IT WAS (game-plan/LEAD-RULINGS.md l.493, LR370:
+    // "What is under it keeps its choices, its focus and its layout ... Any fresh press on any device clears it
+    // and is used up; focus returns to where it was (exact rules I5)"; game-plan/GAME-PLAN-settings.md l.324:
+    // "open card/chest/pause overlays return intact with no accidental pick or Collect"; the keeper's row O3172;
+    // floor reader 7's tests/app/controller-lost-focus-returns.test.ts). The prompt is a screen of its own to
+    // the focus, so the screen under it was new again once the prompt went and took its first control: a hand
+    // came back with the ring on the first card whichever card he had walked to, the Revive prompt on RISE
+    // AGAIN where he stood on FALL, the Restart confirm on CANCEL where he stood on RESTART, and his next
+    // Confirm took what he had not chosen. The control the focus stood on as the prompt came (`under`, kept by
+    // on()) has the focus back where its screen stands again and it takes a press; where it takes none, the
+    // rules below stand. To undo: these two lines out.
+    const under = this.under;
+    if (under !== null && screen.id === under.screen && live.some((c) => c.id === under.id)) return under.id;
     // PICK (game-plan/SCREENS-menus.md l.580: a land of the World Map, locked or not, is picked on the map and the
     // map stays; no line says where the focus stands after a press that changes the moment of a screen and
     // leaves the screen; the lead's YES of Dec 3, 2026, 4:12 PM MT): a new screen takes its first control that
@@ -357,6 +375,11 @@ export class Focus {
     // holds controls and none that takes a press is read as before. To undo: this line out.
     if (controls.length === 0 && shellOf(screen.id) === shellOf(this.screen)) { this.sees(screen); return null; }
     const id = this.peek(screen, controls);
+    // What CONTROLLER LOST took the focus from (`under`): the control in focus as the prompt comes over its
+    // screen. Gone once another screen than the prompt stands with a control in focus (a picture that waits
+    // tells none and keeps it), or a screen that is neither.
+    if (screen.id === CONTROLLER_LOST) { if (this.screen !== CONTROLLER_LOST) this.under = this.id === null ? null : { screen: this.screen, id: this.id }; }
+    else if (this.under !== null && (id !== null || screen.id !== this.under.screen)) this.under = null;
     // What a prompt took the focus from (`left`): the control that held it, where the same screen still draws
     // it and it takes no press. Gone with its screen, and once the focus stands on it again.
     const was = this.id;
