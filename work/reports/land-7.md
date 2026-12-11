@@ -3,6 +3,86 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 35: THE SWEEP'S LAST HEAD, THE LAND RULE FAE GLAMOUR; THE SWEEP HAS PASSED EVERY FILE OF SRC OF THE LAND (Dec 10 and 11, 2026; written 4:10 AM MT, Dec 11, the clock read)
+
+The orders. The lead's cm204, 2:53 AM MT Dec 11: "The sweep goes on", on the terms of cm186 (2) and cm189 (tests
+alone over main, each living change caught by a test or named). His cm206, 3:14 AM MT: the Queen's head 1a2d6393
+is taken for the sixth; its FINDING 1 (G8's copies say the plain end on the first tick of the open recovery) is
+RULED no cure now, a row with the keeper; finding 2 and the picks stand as working picks.
+
+### The head
+
+daa19dd731902901238d6cb426317277ea22b01d on agent/core_math_builder-la7-sweep, one commit over 1a2d6393, five over
+main caf5e0f3: ONE new file, tests/lands/la7/small-changes-glamour.test.ts (35 tests, six describes). No file of
+src, no stored ride, no file of src/data (MEASURED: git diff --name-only --no-renames against its parent names
+that one file). Mailed to the lead and the keeper at 4:09 AM MT. This record is not under that commit.
+
+### MEASURED (Dec 10 and 11, on main caf5e0f3; the tool is the scratch one of LAND-7 34, outside the repo)
+
+- src/sim/enemies/glamour.ts against its 13 fast files (tests/sim/enemies/glamour.test.ts, glamour.weapon,
+  glamour.hounds, glamour.hold, glamour.giant, glamour.giant.loop; tests/sim/enemies/elites/glamour-pair and
+  glamour-step; tests/sound/glamour.test.ts; tests/lands/la7/giant-loop, giant-pounce, giant-rings, moth-loop):
+  489 changes, 381 DIES, 108 LIVES (glamour.s1.tsv; the run was paused and taken up again on Dec 10; the hour
+  of its end is UNKNOWN: the file's last write, 2:11 AM MT Dec 11, is the hour row 425 was set in it again).
+- Two rows of that run were measured again alone. Id 425 (l.737) was written ENDLESS falsely where the run was taken
+  up again (the limit fired on the resume): run again, it DIES on one test. Id 161 (l.418, `&&` to `||` in the loop
+  over a copy's kept ways) does not end: three workers each held a whole core 881 s after the start (limit 420 s),
+  stopped by hand about 3:20 AM MT; counted with the dead. THE TOOL'S FAULT found by it: its wait stands on the
+  grandchildren that hold the pipe after the limit kills their parent, so a run that never ends hangs the tool.
+- The 108 against the new file alone: a first run on the draft of 34 tests, 3:20 to 3:25 AM MT, 83 DIE, 25 LIVE; a
+  35th test (the note of a body shown no copy yet is at rest) then one run of all 108, 3:27 to 3:32 AM MT: 87 DIE,
+  21 LIVE (glamour.k2.tsv). The tree's glamour.ts was compared with main's after each run: the same.
+- The 21 against the 28 other test files of the repo whose text names the rule and that ride no stored ride (6 of
+  tests/data, 2 of tests/lands/la7, 3 of tests/sim/boss, 3 of tests/sim/contract, 12 of tests/sim/enemies, 2 of
+  tests/sim/weapons; unchanged: 28 files, 2,390 passed, 1 todo, 102 s): 3:32 to 4:07 AM MT, all 21 LIVE
+  (glamour.w1.tsv).
+- The new file alone: 35 passed of 35. `tsc --noEmit`: exit 0. `node tools/skips.mjs --check`: exit 0, 153 rows.
+  Both on the tree of main with the sweep's files (the copy held the pin's text of huntsman-snap.test.ts, not
+  main's: said). The trailer check over caf5e0f3: no empty line of 5.
+- NOT RUN: the whole npm test; npm run build; any of the 108 against tests/lands/la7/fights-ride.test.ts,
+  tests/sim/boss/land-rule-stored.test.ts or a file that does not name the rule.
+
+### The 21 named (the reasons are STATED: read in the src, not run; each stands in the file's head with its line)
+
+- EQUAL (11): l.150, l.157, l.239 (`came`), l.336, l.418 (`<` to `<=`), l.422, l.480, l.485, l.487 (two), l.635.
+- EQUAL IN PLAY (10): l.239 (`seen`; the loop moves the clock before any module is asked), l.267 (two) and l.598
+  (the hazards' ids rise from 1), l.277 (two; the rule lays circles alone), l.484 (two; a side is 1 or -1 from
+  birth), l.575 (state.enemies stands in id order and the sort keeps what it finds equal), l.643 (the hand is
+  asked once more at a point where it has said no on this tick).
+
+### Why the 108 lived (STATED, from the unit files)
+
+The unit files stand the rider on the floor's middle with the view about it and each body on his row: a way lies
+along one axis, the copy's offset along the other, and every sum with the rider's place or the view's middle is a
+sum with nought. The new file stands them off the middle and aslant, moves the view, and asks the edges to the
+touch (a disk that touches the view's edge, a disk that touches the rider), a giant's side, a giant with no seam,
+no health or told no grace, the lesson's cap by who came on screen first, the step's shares and what a blocked
+step, the Root and a solid do to it.
+
+### The sweep whole (STATED: the first five rows are LAND-7 34's table; the sixth is this head)
+
+| file of src | changes | living the fast tests | caught by new tests | named |
+|---|---|---|---|---|
+| runner-la7, warlord-la7, skylord-la7, bombardier-la7 | 418 | 73 | 64 | 9 |
+| marksman-la7-lure.ts | 266 | 60 | 20 | 40 |
+| breaker-la7.ts | 229 | 76 | 60 | 16 |
+| marksman-la7.ts | 226 | 33 | 26 | 7 |
+| lords/queen.ts | 374 | 93 | 73, and 4 dead on a file the first run did not name | 16 |
+| enemies/glamour.ts | 489 | 108 | 87 | 21 |
+| all nine files | 2,002 | 443 | 330, and 4 | 109 |
+
+Of the 109 named, one is a change of the rule that no test tells: marksman-la7-lure.ts l.97, `1 - half * half` to
+`+` (the turn from the mouth to the place read too short); two scenes were tried on Dec 10 and neither told it.
+It is the seat's next piece, a test alone, unless the keeper names a row first (cm174).
+
+### Picks and what stands open
+
+- Picks of this head: none new. The sweep's own picks are told at the head of tests/lands/la7/small-changes.test.ts.
+- No fault of the game was found in this piece.
+- The Queen's FINDING 1 is a row with the keeper by cm206, not cured.
+- cm203's three: the panes' stop and O2996 were taken by the lead's cm204 (the line agent/core_math_builder-o2923);
+  the countess echo is floor reader 5's by my yes (edac390d, STATED, not read by me again).
+
 ## LAND-7 34: THE SWEEP OF SMALL CHANGES OVER THE LAND'S OWN SRC, FOUR HEADS, TESTS ALONE; THE HUNTSMAN'S PIN; THE TURN OF O2720 (Dec 10 and 11, 2026; written 3:03 AM MT, Dec 11, the clock read)
 
 The orders. The lead's cm186 (2) of Dec 10, 3:28 PM MT, and cm189: a sweep of small changes over the src of Land 7
