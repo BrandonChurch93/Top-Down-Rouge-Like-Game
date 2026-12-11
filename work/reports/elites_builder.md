@@ -2,6 +2,59 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 90: a seventh sweep (seed 7) of thirty changes: 25 caught, 5 stood; three now red on their own change, two change nothing (one fact held, one said twice) (Dec 10, 2026, written 7:51 PM Mountain Time, clock read)
+
+The lead's el38: YES to a seventh starting number of play.ts by the same rule; "after the seventh, one line
+with the count that stood". And his word on ELITES 89's pick in the test: it stands as a WORKING PICK. So
+marked here: WORKING PICK (tests alone, the plan names no such list): a mark of no group leaves no record in
+the bag's list of landed groups (ELITES 89), and the list names the cast in hand alone (below). To undo:
+the two tests named so in tests/sim/enemies/elites/sweep-edges.test.ts ("an orb that landed", "the bag's
+list of landed groups at a next cast").
+
+HEAD: agent/elites-sweep 93256c6f4708b7d34bc597466399111f147bf25c (9 over main caf5e0f3, one over 0fee7abf;
+one test file, no src): tests/sim/enemies/elites/sweep-edges.test.ts, 53 tests to 58.
+
+The sweep: 30 places, all of play.ts, the lines of seeds 1 to 6 left out. MEASURED 7:33:09 to 7:44:53 PM on
+agent/elites-sweep 0fee7abf (src = main caf5e0f3): 25 caught, 5 stood, 0 ended by the limit; the tree clean
+after it and play.ts equal to its kept copy.
+
+The five that stood (line numbers of main caf5e0f3):
+
+| # | place | change | what it is | now |
+|---|---|---|---|---|
+| 1 | play.ts 745 tend | `key === rec's key` to `!==` in the line that forgets landed groups | a group of an EARLIER cast would stay in the bag's list while any other mark lies. No reader asks an earlier cast's key (a probe over the 32 plays, plain and veteran, a rider who is hit, 30 s each: no tick with a landed key beside a record of its own group; committed nowhere) | red: "expected [ '1:1 in cast 2', ...(76) ] to deeply equal []" (the Witch's crossed bolts cast twice); the WORKING PICK above |
+| 2 | play.ts 1317 seedPool | `tick < s.until` to `<=` | the last tick of a pool site's rest. CHANGES NOTHING ALONE: said twice (`siteFree`, l.1274); the pair was caught by bile-belly-troll.test.ts (ELITES 88) | green; nothing to add |
+| 3 | play.ts 1884 keepBand's walk | the pace's y, `dir.y * len` to `/` | `Enemy.vel` of a body its band moves: bands.test.ts lays the rider on the ground's x, where the step has no y part | red: "Houndmaster: pace, y: expected ... to be close to ..." on both bearings (the five banded elites) |
+| 4 | play.ts 2136 a rush's step | `step * went` to `/` | the pace on the tick a solid cuts a rush part way (l.177): a whole tick has `went` 1 | red: "move 3, x: expected ... to be close to ..." (Acid Stampede, a solid a tick and a half ahead) |
+| 5 | play.ts 2353 tick | `g > 0 && by` to `\|\|` | a shot of NO group that a wall ends would take for its follower a later mark that follows no shot. CHANGES NOTHING today: no cast has the two | green; the fact held: "no cast flies a shot of no group while a mark of its own, one that follows no shot, is still to be laid" (the 32 plays, plain and veteran) |
+
+Three red, two green. MEASURED on the finished file: rows 3, 4, 5 by prove.py, 7:48:51 to 7:49:07 PM (56
+passed and 2 failed; 57 and 1; 58 and 0); rows 1 and 2, whose lines the tool could not place by their text,
+laid by hand, 7:49:17 to 7:49:27 PM (row 1: 1 failed, 57 passed; row 2: 58 passed). After each, play.ts
+compared equal to its kept copy.
+
+THE HEAD. MEASURED on 93256c6f's tree 7:49:49 to 7:50:32 PM, the folder's fast tests and
+tests/engine-math.test.ts: 64 files, 2962 passed, 0 failed, 1 skipped. tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. The trailer check prints nothing.
+NOT RUN: the whole npm test, the build, the real-loop and soak files of my folder, any page check.
+
+PICKS: none in src.
+
+SEVEN SEEDS TOGETHER: 245 changes; 190 caught; 54 stood (13, 9, 7, 4, 8, 8, 5); 1 never ended (caught by its
+limit). Of the 54: 39 red on their own change now, by tests alone; 15 that change nothing (1 caught by tsc,
+MEASURED; 8 with their facts held; 6 STATED by reading). One gap more by a pair of signs (ELITES 88).
+
+WHAT KIND OF LINE KEEPS STANDING, over the seven: (a) the most, a sign or a factor on the y part of a place,
+or on the body's own place: the beds lay the body on the ground's origin and the rider on its x, so such a
+line is read with a 0 beside it (seed 7 rows 3; seed 6 rows 2, 6, 8; seed 5 rows 1, 8; and so back); (b) the
+edge tick of a clock (`<` for `<=`) on a tick no bed stands on; (c) a guard said twice, or made idle by the
+order of another module; (d) the bag's own lists, which no reader sees wrong.
+
+NEXT, my pick: no eighth seed by chance. Kind (a) is caught whole by ONE test of turning: each of the 32
+plays ridden once as the beds lay it and once with the body moved off the origin and the whole lay turned to
+a bearing off both axes; every hazard's shape, every beat's place and the body's place and pace must be the
+first ride's, moved and turned. Tests alone; begun now.
+
 ## ELITES 89: a sixth sweep (seed 6) of thirty changes: 22 caught, 8 stood; five now red on their own change, three change nothing (two with their facts held); two pairs of signs said twice, both caught (Dec 10, 2026, written 7:32 PM Mountain Time, clock read)
 
 The lead's el32 (2) and el37 ("your pick stands (one more starting number, of play.ts, and the pairs of the
