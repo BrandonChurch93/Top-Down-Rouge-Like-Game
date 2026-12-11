@@ -586,6 +586,22 @@
 // under the same two troubles. Eight tests: the name is made for the four windows and the two troubles. The
 // cure is the app builder's, beside row O3033.
 //
+// ADDED (Dec 11, 2026, the boss roles builder, with lot 3 of the keeper's row O2975, by the lead's rule R47):
+// 1 place new, an `it.fails` of tests/sim/boss/stronger-form-lands-ride.test.ts, EXPECTED FAIL D7: in Land 7
+// the stronger Horse-Thief's shadow stretches twice in one loop where its added attack gives way to its
+// plain one (LA7-gloaming-glade.md l.193, l.194; src/sim/boss/runner-la7.ts, the scaffold builder's). Nothing
+// of src/ moves in this head; the owner of the cure takes the mark and the row out in the sha of the cure.
+// TAKEN OUT (Dec 11, 2026, the boss roles builder, by the lead's order br191 of 1:37 AM MT): the cure is the
+// scaffold builder's b5dfa70a7, held by his 249cff96, merged under this head; the mark is turned to a plain
+// test and the row is gone in the one commit over that merge. 1 place and 1 row fewer.
+//
+// ADDED (Dec 11, 2026, the boss roles builder, by the lead's order br189 of 12:27 AM MT and the keeper's row
+// O3010): 1 place new, an `it.fails` of tests/sim/boss/warlord-la2-guards-face.test.ts, EXPECTED FAIL D8: no
+// file writes the facing of the Wolfmother Thane's guards at their entry (LA2-blackwood-weald.md l.124). The
+// owner of the cure takes the mark and the row out in the sha of the cure.
+// LIFTED (Dec 11, 2026, the cards' and chests' builder, as the signature's owner, in the sha of the cure of
+// src/sim/boss/warlord-la2.ts): that 1, the mark and the row both.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 //

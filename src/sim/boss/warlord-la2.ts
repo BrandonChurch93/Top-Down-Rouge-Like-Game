@@ -18,6 +18,7 @@
 //                    snapping to the rider."
 //   The stronger form (l.144): "W4 above follows W2 and any legal signature continuation".
 //   The kit's table (l.134, W2's recovery): "Use the signature continuation only if its full lane can show".
+//   Her helpers (l.124): "Face each away from an occupied path at entry." (the keeper's row O3010; `called`).
 //
 // What it gives the role (the beat seams of beat.ts): after the Rallying Roar, a beat for each counted wolf, one after the
 // other: the wolf's whole Cut-in lane as the beat's one mark, by the wolf (its `by`), with the count's tell,
@@ -57,6 +58,10 @@ export type HuntOwn = {
   counted: number[];
   /** A hit in the first wolf's recovery blanked what was left of this count. */
   blank: boolean;
+  /** The guards that were faced at their entry (l.124): the id of each, so that none is faced twice. */
+  entered: number[];
+  /** The facings told at an entry that still stand: the guard's id and the way written on it. */
+  faced: { id: number; x: number; y: number }[];
 };
 
 export function huntOwn(fight: BossFight): HuntOwn {
@@ -72,7 +77,7 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
     key: BROKEN_HUNT_COUNT_KEY,
     seams: {
       begin(_state, _ctx, fight) {
-        const own: HuntOwn & Record<string, Json> = { loop: -1, counted: [], blank: false };
+        const own: HuntOwn & Record<string, Json> = { loop: -1, counted: [], blank: false, entered: [], faced: [] };
         laySignOwn(fight, BROKEN_HUNT_COUNT_KEY, own);
       },
 
@@ -93,6 +98,13 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
       beat(state, ctx, fight, body, joint) {
         const own = huntOwn(fight);
         const bag = warlordOwn(fight);
+        // The entry of the guards last called is over (see `called`): the facing told there is taken away,
+        // unless another hand wrote one of its own on the body since.
+        for (const f of own.faced) {
+          const guard = state.enemies.find((e) => e.id === f.id);
+          if (guard && guard.facing !== undefined && guard.facing.x === f.x && guard.facing.y === f.y) delete guard.facing;
+        }
+        own.faced = [];
         // The joint of the rest after W2, and the same joint asked again after each wolf's beat.
         if (joint.next !== 'rest') return null;
         if (joint.last === 'roar') {
@@ -132,6 +144,35 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
             face: null,
             helpers: null,
           };
+        }
+        return null;
+      },
+
+      /**
+       * Her helpers (l.124): "Face each away from an occupied path at entry." Asked by the role on the tick
+       * the guards of a Call to Arms step in, after they are born: each guard not yet faced is told a facing
+       * (the contract's `Enemy.facing`, E4: "its owner writes it"), a unit vector straight away from the rider.
+       * It lays no ground.
+       * PICK (game-plan/boss-cards/LA2-blackwood-weald.md l.124 "an occupied path" names no path): the path is
+       * the rider's, occupied by him, as the test of the row reads it (tests/sim/boss/
+       * warlord-la2-guards-face.test.ts, the boss roles' builder's working reading). To undo: the one line
+       * of `way` below.
+       * PICK (game-plan/boss-cards/LA2-blackwood-weald.md l.124 "at entry" names no length): the entry lasts
+       * to the role's next joint, the end of the recovery of the Call to Arms that called them (`beat` above
+       * takes the facing away there), the one moment after the call at which the role asks this signature
+       * with no new seam. To undo: tell it in `called` alone and take it away where the entry is ruled to end.
+       */
+      called(state, _ctx, fight, body) {
+        const own = huntOwn(fight);
+        const rider: Vec = state.rider.pos;
+        for (const g of warlordOwn(fight).guards) {
+          if (own.entered.includes(g.id)) continue;
+          own.entered.push(g.id);
+          const guard = state.enemies.find((e) => e.id === g.id && !e.gone);
+          if (!guard) continue;
+          const way = unitOf(angleTo(rider, guard.pos, angleTo(body.pos, guard.pos, 0)));
+          guard.facing = { x: way.x + 0, y: way.y + 0 };
+          own.faced.push({ id: g.id, x: guard.facing.x, y: guard.facing.y });
         }
         return null;
       },
