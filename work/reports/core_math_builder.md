@@ -1,5 +1,34 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 56: EVERY READ WORD AND EVERY JOINED WORD OF THE OTHER FILES OF src/sound: 191 CHANGES, 173 DIE ON TESTS OF MAIN, 18 CHANGE NOTHING; NO RULE WITHOUT A TEST, NO NEW FILE, NO FAULT FOUND (Dec 11, 2026; written 11:36 AM MT, the clock read)
+
+Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
+
+THE PICK (the lead's cm209; said to him in my mail of 11:12 AM MT as "the words and tables of the other files of src/sound, the same way"). ITS REASON: SOUND 54 and 55 found rules held by no test only where a word or a table stood, in six files; the tool of SOUND 52 changes no word, so the words of the ten other files that hold one had been asked by no sweep.
+
+NO HEAD: nothing lived that a test should hold, so no file was written and nothing is handed. No file of src, no data, no MANIFEST, no stored ride moved. This note is the whole piece.
+
+THE CHANGES (one at a time on the copy tree /tmp/wt7, the file put back after each; the sixteen files of src/sound the same by sha1 before and after, MEASURED), 191:
+- 169 words: every word in quotes that the code reads, of engine (6), lines (2), loops (2), low (3), pairing (5), session (2), cuts (1), elite (1), ends (1) and signals (146), made the same word with `~` after it. Left out: imports, types, the words of a throw and of a console line, the keys of a table. count, match, tracks and index hold no such word; budget and triggers were SOUND 55 and 54.
+- 1 twin, by hand: the two names of a cover (engine.ts l.84) made one word.
+- 13 joined words: each written part of a word put together from parts (lines.ts l.27, pairing.ts l.82 and l.123, session.ts l.48, signals.ts l.152) given a `~`.
+- 8 holes: each part of those five that is read in, left out.
+
+MEASURED, asked of 23 quick files (the 21 of SOUND 54, tests/sound/told-from.test.ts, tests/sound/plan-groups.test.ts; green before on the tree: 23 files, 279 passed), `NO_COLOR=1 nice -n 15 npx vitest run --bail 1 <the 23>` a change:
+- 170 DIE there: 151 words (two of them at a second asking: the first run ended with no count of failed tests), the twin (2 tests of tests/sound/engine.test.ts and tests/app/sound-door.test.ts), 10 joined words, 8 holes.
+- 3 more DIE on `tests/sound/count.test.ts -t "the cues and their triggers"` (made events only, no ride): signals.ts l.133 `moving` and l.134 `stopped` (the test "every cue of today is fired by made events of the contract"), pairing.ts l.145 `rules` of cuesWaiting (the test "every cue of the sound list has a trigger").
+- 18 LIVE, each read and classed as a change of nothing (STATED, by reading the code on /tmp/wt2):
+  - 5 names handed to readerOf (pairing.ts l.43, low.ts l.33, cuts.ts l.23, elite.ts l.22, ends.ts l.16): src/sound/match.ts reads `what` in the message of its throw alone (l.35).
+  - 2 names of a cover (engine.ts l.84): each is read through COVER by the engine and by src/app/sound-door.ts, no caller types the word; made ONE word they die (the twin above).
+  - 1 mark of a form's count (signals.ts l.82): written and read through the same name, a key of the memory.
+  - 7 names of events with no cue (signals.ts l.418 to l.424): each case goes to the same `break` the switch ends in when no case fits.
+  - 3 of the joined name of a line (lines.ts l.27): a key of a map written and read in the same loop; its two holes left out DIE.
+
+WHAT IT SAYS: with SOUND 52 to 55, every operator, not, boolean, if, pick, dropped statement, number, word, table row and joined word of src/sound has now been changed once and asked of the tests; what lives is classed above or in those notes.
+
+NOT RUN: the whole npm test, npm run build, tsc (no file was written).
+PICKS: none. SLIPS: none seen.
+
 ## SOUND 55: THE WORDS AND TABLES OF src/sound/budget.ts BY HAND: 62 CHANGES, 14 LIVED, ALL DIE ON ONE NEW FILE OF TESTS; THE PLAN'S ORDER OF THE SEVEN GROUPS WAS HELD BY NO TEST ASKED; NO FAULT FOUND (Dec 11, 2026; written 11:12 AM MT, the clock read)
 
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
