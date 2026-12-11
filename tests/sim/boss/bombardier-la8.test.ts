@@ -16,7 +16,7 @@
 // THE TEST'S RIDER: the stub of the rider moves nobody and is hurt by nothing, so a knight who rides is put
 // at his place before every tick.
 import { describe, expect, it, vi } from 'vitest';
-import { bossAttackCards, kitCard, kitCardNumber, soundCues } from '../../../src/data/index';
+import { bossAttackCards, bossSignature, kitCard, kitCardNumber, soundCues } from '../../../src/data/index';
 import { isHoled, touchesHoled } from '../../../src/sim/contract/index';
 import type { AnyShape, Hazard, HazardShape, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
@@ -734,7 +734,103 @@ describe('the haul-back\'s shape, one for the rider and for the picture (the lea
     });
     expect(kind).toBe('box');
     expect(haul(f).shape.kind).toBe(kind);
-    expect(haul(f).mark).toBeUndefined();
+  });
+
+  // The lasting look (the lead's order of Dec 10, 2026, 1:44 PM MT; LA8-dawnreach-terrace.md l.107, the mark:
+  // "then the same lane refills back toward him for the haul-back"; l.113 "the censer is hauled back along
+  // the lane ... and its leading edge hurts"): the lane is printed, and stays printed ahead of the censer.
+  it('is printed as a lane (the contract\'s H7, Hazard.mark): its print is the whole lane, said from its far end toward him, from the tick it is laid', () => {
+    const f = bearer();
+    const laid = bowl(f);
+    const h = haul(f);
+    expect(h.phase).toBe('tell');
+    expect(h.mark).toBeDefined();
+    expect(h.mark!.kind).toBe('lane');
+    expect(h.mark!.shape).toEqual(boxOf(h));
+    expect(h.mark!.from).toBe(laid);
+  });
+
+  it('the print stands whole through the haul while what hurts is the censer\'s leading band alone; and the picture lays the lane from the back of that band to his end, one item on the ground and no missile', () => {
+    const f = bearer();
+    bowl(f);
+    const h = haul(f);
+    const whole = { ...boxOf(h) };
+    const half = Math.hypot(whole.hx, whole.hy);
+    const way = { x: whole.hx / half, y: whole.hy / half };
+    // The lane's far flat end, where the censer starts, and the way from it toward him.
+    const far = { x: whole.x - whole.hx, y: whole.y - whole.hy };
+    const life = h.endAt - h.liveAt;
+    stand(f, h.liveAt);
+    let cut = [].length;
+    for (let k = [f].length; k <= life; k++) {
+      expect(h.phase).toBe('live');
+      expect(h.mark?.shape).toEqual(whole);
+      // What hurts: a part of the lane's own rectangle, as wide, shorter than it until the last of the haul.
+      const band = boxOf(h);
+      const deep = Math.hypot(band.hx, band.hy);
+      expect(band.w).toBeCloseTo(whole.w);
+      expect(deep).toBeLessThanOrEqual(half + NEAR);
+      // The band's back, along the lane from its far end.
+      const back = (band.x - far.x) * way.x + (band.y - far.y) * way.y - deep;
+      expect(back).toBeGreaterThan(-NEAR);
+      // The picture of this tick.
+      const model = new SceneModel();
+      model.tick(f.state, []);
+      const listed = model.list(f.state, [].length).filter((it) => it.id === h.id && (it.kind === 'hazard' || it.kind === 'warning' || it.kind === 'shot'));
+      const items = listed.filter((it) => it.edges !== true);
+      expect(items.map((it) => it.kind), `live tick ${k}`).toEqual(['hazard']);
+      // The row says the rectangle that is left: from the band's back to his flat end, the lane's own way.
+      const left = (half + half - back) / [f, f].length;
+      expect(items[0]!.size2, `live tick ${k}: the half length of the lane left`).toBeCloseTo(left);
+      if (back > NEAR) cut += [f].length;
+      if (left > whole.w) {
+        expect(items[0]!.angle).toBeCloseTo(Math.atan2(whole.hy, whole.hx));
+        const card = cardOf(asWorldItem(items[0]!));
+        if (card.kind !== 'lane') throw new Error(`the painter reads a ${card.kind}; a lane was read`);
+        // Its far end, toward him, is where the whole lane's is: the capsule that lies in the rectangle.
+        expect(card.x2).toBeCloseTo(whole.x + way.x * (half - whole.w));
+        expect(card.y2).toBeCloseTo(whole.y + way.y * (half - whole.w));
+        expect(card.r).toBeCloseTo(whole.w);
+      }
+      rideTo(f, f.state.rider.pos);
+      tick(f);
+    }
+    // The cut bit: on some tick of the haul a part of the lane lay behind the censer and was not laid.
+    expect(cut).toBeGreaterThan([].length);
+    expect(h.phase).toBe('spent');
+  });
+
+  // What the scene's reader of the travelling censer stands on (src/scenes/level/kegs.ts, rollOf; the scene's
+  // builder's ask of Dec 10, 2026, 4:28 PM MT): the hazard is named as the data names the signature, and the
+  // band's half length points the way the censer travels, so its leading edge is its middle and that half.
+  it('the haul-back is named as the data names the signature, and live its band points the way the censer travels: the leading edge, the band\'s middle and its half length, runs from the lane\'s far end to his end and is farther on every tick', () => {
+    const f = bearer();
+    bowl(f);
+    const h = haul(f);
+    expect(h.attack).toBe(bossSignature(f.body.body).name);
+    const l = { ...lane(f) };
+    const toHim = { x: (l.x0 - l.x1) / l.length, y: (l.y0 - l.y1) / l.length };
+    const life = h.endAt - h.liveAt;
+    // Told, the whole lane, said the same way.
+    const whole = boxOf(h);
+    expect(whole.hx * toHim.x + whole.hy * toHim.y).toBeCloseTo(l.length / [f, f].length);
+    stand(f, h.liveAt);
+    let last = -NEAR;
+    for (let k = [f].length; k <= life; k++) {
+      expect(h.phase).toBe('live');
+      const band = boxOf(h);
+      // Along the lane, toward him, and not across it.
+      expect(band.hx * toHim.x + band.hy * toHim.y, `live tick ${k}: toward him`).toBeGreaterThan([].length);
+      expect(Math.abs(band.hx * toHim.y - band.hy * toHim.x), `live tick ${k}: along the lane`).toBeLessThan(NEAR);
+      const front = (band.x + band.hx - l.x1) * toHim.x + (band.y + band.hy - l.y1) * toHim.y;
+      expect(front, `live tick ${k}: its place`).toBeCloseTo((l.length * k) / life);
+      expect(front, `live tick ${k}: farther than the tick before`).toBeGreaterThan(last);
+      last = front;
+      rideTo(f, f.state.rider.pos);
+      tick(f);
+    }
+    expect(last).toBeCloseTo(l.length);
+    expect(h.phase).toBe('spent');
   });
 
   it('the rider\'s reader and the marks\' painter take the same shape from it: the scene says the box\'s rectangle whole, the painter\'s lane is the lane that lies in it with its half width, and the rider is touched just inside the rectangle\'s rim, its four corners with it, and not just outside it', () => {
