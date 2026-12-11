@@ -57,11 +57,14 @@
 //      places are not counted, and each place where it lays more transitions than the game has without it.
 //      All of that is counted anew here from the method's records and the records of places, and the file is
 //      held to it line for line. A light with such a place says where it was said to the lead (his term 2).
-//      What the file offers is then one of two things: THE PLAN'S NAMED FALLBACK, no light map (kit/03-METHOD.md,
-//      "Named fallback: no light map. A grade for each land and the coded shadows alone, the weapons' glow
-//      drawn on the effect itself"), which is the game without the light, lays nothing over it and is never
-//      `offered`; or a light tried that is measured on every stretch, fails (b) on none, has its places
-//      counted wherever it flashes and lays more transitions than the game in no place.
+//      What the file names as standing is then one of two things: NO LIGHT PASS AT ALL, the game as it stands
+//      on main, which lays nothing over the game and is never `offered`; or a light tried that is measured on
+//      every stretch, fails (b) on none, has its places counted wherever it flashes and lays more transitions
+//      than the game in no place.
+//      (CORRECTED Dec 11, 2026, in the head over 681bce6c: until then this file and the offer's called the game without the
+//      light "the plan's named fallback". It is not: kit/03-METHOD.md l.154 names "no light map. A grade for
+//      each land and the coded shadows alone", and the light's code lays that with coded shadows main has not.
+//      The fallback as laid is measured as a thing of its own, held by tests/world/light/flash-fallback.test.ts.)
 //
 // The bar's block and its share are the lead's (fb53), kept in the offer's file with his words, typed in no line
 // here; the guide's own terms (the field, its quarter) are read from each record's terms. No number of the game
@@ -126,8 +129,8 @@ const records = offer.stretches.map((s) => {
   };
 });
 const tried = offer.tried ?? [];
-/** The file offers the plan's named fallback, no light map: the game without the light. */
-const isFallback = offer.light.word === offer.without;
+/** The file names no light pass at all as what stands: the game without the light, as on main. */
+const nothingLaid = offer.light.word === offer.without;
 const stretchKey = (s: Stretch): string => `${s.level} ${s.window} from step ${s.steps[0]}`;
 const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
 /** Whether the ride of a stretch, as it stands in the tree, is the ride the stretch was measured on. */
@@ -240,7 +243,7 @@ describe('the light that is offered, by the one method\'s records (the lead\'s f
     const named = offer.watched?.newPlaces ?? [];
     const faults: string[] = [];
     // the lights whose places are named one by one: the one offered (where a light is offered) and each tried light that says so
-    const lights = [...(isFallback ? [] : [offer.light.word]), ...tried.filter((t) => t.placesNamed === true && t.word !== offer.light.word).map((t) => t.word)];
+    const lights = [...(nothingLaid ? [] : [offer.light.word]), ...tried.filter((t) => t.placesNamed === true && t.word !== offer.light.word).map((t) => t.word)];
     for (const light of lights) {
       for (const { stretch, record, places } of records) {
         if (record === null || record.words[light] === undefined) continue;
@@ -288,7 +291,7 @@ describe('the light that is offered, by the one method\'s records (the lead\'s f
     expect(faults).toEqual([]);
   });
 
-  it('what stands as the offer holds (b), and no light tried is said better than its records: the plan\'s fallback, or a light measured on every stretch that fails (b) on none and lays more transitions than the game in no place', () => {
+  it('what stands as the offer holds (b), and no light tried is said better than its records: no light pass at all, or a light measured on every stretch that fails (b) on none and lays more transitions than the game in no place', () => {
     const faults: string[] = [];
     expect(new Set(tried.map((t) => t.word)).size).toBe(tried.length);
     for (const t of tried) {
@@ -300,10 +303,10 @@ describe('the light that is offered, by the one method\'s records (the lead\'s f
         faults.push(`${t.word}: lays more transitions than the game in a place, and the file does not say where that was said to the lead (fb54, term 2)`);
       }
     }
-    if (isFallback) {
-      // the plan's named fallback: no light map. No look is laid, nothing is laid over the game, and no light is offered
-      expect(offer.light.look, 'the fallback names no look').toBeNull();
-      expect(offer.offered, 'the fallback is no light: the file may not say a light is offered').toBe(false);
+    if (nothingLaid) {
+      // no light pass at all, the game as on main: no look is laid, nothing is laid over the game, and no light is offered
+      expect(offer.light.look, 'the game without the light names no look').toBeNull();
+      expect(offer.offered, 'the game without the light is no light: the file may not say a light is offered').toBe(false);
     } else {
       const own = tried.find((t) => t.word === offer.light.word);
       if (own === undefined) faults.push(`${offer.light.word}: the light offered is not named among the lights tried`);

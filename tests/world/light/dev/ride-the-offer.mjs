@@ -1,6 +1,6 @@
 // THE OFFER RIDDEN ANEW, IN ONE CALL: every stretch of tests/world/light/the-offer.json drawn without the light,
-// with the light as the look stands, with the light offered (where a light is offered: the file may name the
-// plan's fallback, no light map) and with each light TRIED that is still ridden, measured by THE ONE METHOD (the
+// with the light as the look stands, with the light offered (where a light is offered: the file may name no
+// light pass at all, the game as on main) and with each light TRIED that is still ridden, measured by THE ONE METHOD (the
 // effects painter's tool; the lead's fb48), its places of flashes laid beside (flash-places.py), and the reading
 // said: (a) and (b) of the lead's fb53 (Dec 11, 2026, 7:27 AM MT), stretch by stretch and light by light.
 //
@@ -29,6 +29,14 @@
 //                              or the ride was stored anew since: the stretch is asked of its owner anew). With
 //                              --write they BECOME the file's stretches, and the places named of the older ones go
 //        [--dry]               nothing is ridden, measured or written: the rides and the steps are read, and said
+//        [--fallback]          THE PLAN'S NAMED FALLBACK AS THE LIGHT'S CODE LAYS IT (kit/03-METHOD.md l.154; the
+//                              film's way `fallback`: no light map, the land's grade and the coded shadows) in
+//                              the place of the lights: on each stretch of the file it is drawn beside the game
+//                              without the light and the two are measured in a record of their own. With --kept a
+//                              run that stands in that folder is not drawn anew. With --write the two records go
+//                              into the proof folder and the file's `plansFallback` is written (its records, its
+//                              standing, `holdsB`, `laysABlink`: tests/world/light/flash-fallback.test.ts counts
+//                              the same anew). It is no game without the light: it lays shadows main has not.
 //        [--hashes]            nothing is ridden: the look laid and the light's code as they stand today are said
 //                              beside those the offer's file names (the fifth thing the test holds)
 //
@@ -70,6 +78,8 @@ const FLOOR_MB = 900, RIDE_ROOM_MB = 1100;
 /** The watched blocks beside the bar's (the lead's fb53: "blocks of 10, 20 and 30 are watched figures, not a bar"). */
 const WATCHED_CSS = [20, 10];
 const AS_THE_LOOK_STANDS = { way: 'eased', word: 'rule28' };
+/** The plan's named fallback as the light's code lays it: the film's way (light-film.mjs) and its word in the records. */
+const FALLBACK = { way: 'fallback', word: 'fallback' };
 const WINDOW_SAID = { wide: 'the computer', ipad: 'the iPad', phoneUpright: 'the upright phone', phoneSideways: 'the sideways phone' };
 
 const a = {};
@@ -124,10 +134,10 @@ const looksLaid = async (looks) => {
   } finally { await server.close(); }
 };
 const lookLaid = async () => (await looksLaid([offer.light.look]))[0];
-/** THE LIGHTS: the one offered (where the file offers a light and not the plan's fallback) and each one tried. */
+/** THE LIGHTS: the one offered (where the file offers a light and not the game without one) and each one tried. */
 const tried = offer.tried ?? [];
-const isFallback = offer.light.word === offer.without;
-const lit = [...(isFallback ? [] : [offer.light]), ...tried.filter((t) => t.word !== offer.light.word && t.word !== AS_THE_LOOK_STANDS.word && t.word !== offer.without)];
+const nothingLaid = offer.light.word === offer.without;
+const lit = [...(nothingLaid ? [] : [offer.light]), ...tried.filter((t) => t.word !== offer.light.word && t.word !== AS_THE_LOOK_STANDS.word && t.word !== offer.without)];
 const stretchKey = (s) => `${s.level} ${s.window} from step ${s.steps[0]}`;
 
 /**
@@ -186,6 +196,84 @@ if (a.standing) {
 
 const TO = typeof a.to === 'string' ? resolve(ROOT, a.to) : null;
 if (TO !== null) mkdirSync(TO, { recursive: true });
+
+if (a.fallback) {
+  if (onMain) throw new Error('ride the offer: --fallback rides the file\'s own stretches: after a join with main, --main --write first');
+  const fbk = offer.plansFallback ?? {};
+  fbk.word = FALLBACK.word; fbk.records ??= [];
+  const words = [offer.without, FALLBACK.word];
+  const saidOfIt = [];
+  for (const s of stretches) {
+    const here = `${s.level} on ${WINDOW_SAID[s.window] ?? s.window}, steps ${s.steps[0]} to ${s.steps[1]}`;
+    const bytes = readFileSync(join(ROOT, s.ride));
+    const now = { sha256: sha256(bytes), gitBlob: execFileSync('git', ['hash-object', join(ROOT, s.ride)], { cwd: ROOT, encoding: 'utf8' }).trim() };
+    if (now.sha256 !== s.rideSha256) throw new Error(`ride the offer: ${here}: ${s.ride} in this tree is not the ride the stretch was measured on: the stretch first, then its fallback`);
+    const name = a.kept ?? `offer-${s.level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${s.window}-${s.steps[0]}-${now.gitBlob.slice(0, 8)}`;
+    const folder = join(TREE, `guide-${name}`);
+    const stands = (word) => existsSync(join(folder, `guide-${word}-${s.window}.f32`));
+    const owed = [['today', offer.without], [FALLBACK.way, FALLBACK.word]].filter(([, word]) => !stands(word));
+    console.log(`\n== ${here}: the plan's fallback as laid, beside the game without the light; in ${folder}; to draw: ${owed.map(([, w]) => w).join(', ') || 'nothing (both runs stand)'}`);
+    if (a.dry) continue;
+    if (owed.length) {
+      const free = freeMb();
+      if (free < FLOOR_MB + RIDE_ROOM_MB) throw new Error(`ride the offer: ${free} MB free: under the floor and a stretch's room; nothing ridden`);
+      if (s.steps[1] - s.steps[0] + 1 !== 180) throw new Error(`ride the offer: ${here}: flash-guide.sh rides 180 steps, the stretch names ${s.steps[1] - s.steps[0] + 1}`);
+      run('sh', ['tests/world/light/dev/flash-guide.sh', s.window, s.ride, String(s.steps[0]), name], { GUIDE: TOOL, PAIRS: owed.map((p) => p.join(':')).join(' '), MEASURE: 'no' });
+    }
+    const made = join(folder, `record-${s.window}-of-the-fallback.json`), placesMade = join(folder, `places-${s.window}-of-the-fallback.json`);
+    rmSync(made, { force: true }); rmSync(placesMade, { force: true }); // this script's own files of an earlier call
+    run('python3', [TOOL, 'measure', '--folder', `guide-${name}`, '--window', s.window, '--words', words.join(','), '--record', `guide-${name}/record-${s.window}-of-the-fallback.json`]);
+    run('python3', ['tests/world/light/dev/flash-places.py', '--tool', TOOL, '--rev', a.rev, '--folder', folder, '--window', s.window, '--without', offer.without,
+      '--with', FALLBACK.word, '--blocks', (a['bar-only'] ? [block] : [block, ...WATCHED_CSS]).join(','), '--record', placesMade]);
+    const record = JSON.parse(readFileSync(made, 'utf8')), places = JSON.parse(readFileSync(placesMade, 'utf8'));
+    const inOneField = (word) => record.words[word].atCoarserBlocks[key].withinOneField_px / (record.words[word].deviceScale ** 2);
+    const found = places.atBlocks[key].with[FALLBACK.word];
+    saidOfIt.push({
+      stretch: here,
+      atTheBarsBlock: Object.fromEntries(words.map((w) => [w, { inOneFieldCssPx2: inOneField(w), ofTheGuidesBar: Number((inOneField(w) / record.terms.safeAreaCssPx2).toFixed(3)), overByTheMoment: record.words[w].byTheMoment.over }])),
+      places: { [offer.without]: { places: places.atBlocks[key].without.places }, [FALLBACK.word]: { places: found.places, new: found.new, gone: found.gone } },
+      b_byThePlaceNoMoreThanWithout: inOneField(FALLBACK.word) <= inOneField(offer.without),
+      b_byTheMoment: record.words[offer.without].byTheMoment.over || !record.words[FALLBACK.word].byTheMoment.over,
+      newPlaces: (found.theNewPlaces ?? []).map((p) => ({ row: p.row, col: p.col, without: p.transitionsAtPictures.without.length, with: p.transitionsAtPictures.with.length })),
+    });
+    if (!a.write) continue;
+    const stepsSaid = `steps ${s.steps[0]} to ${s.steps[1]}`, on = WINDOW_SAID[s.window] ?? s.window;
+    const kept = { stretch: stretchKey(s), rideSha256: now.sha256, record: `flash-guide of the plan's fallback, ${s.level} on ${on}, ${stepsSaid}.json`, places: `places of flashes of the plan's fallback, ${s.level} on ${on}, ${stepsSaid}.json` };
+    copyFileSync(made, join(TO ?? PROOF, kept.record)); copyFileSync(placesMade, join(TO ?? PROOF, kept.places));
+    fbk.records = [...fbk.records.filter((r) => r.stretch !== kept.stretch), kept];
+  }
+  if (a.write && !a.dry) {
+    // what the records say of it, as tests/world/light/flash-fallback.test.ts counts it anew
+    const dirs = TO === null ? [PROOF] : [TO, PROOF];
+    const read = (n) => { if (n === undefined) return null; for (const d of dirs) { const f = join(d, n); if (existsSync(f)) return JSON.parse(readFileSync(f, 'utf8')); } return null; };
+    const st = { notMeasuredOn: [], atTheBarsBlock: {}, failsBOn: [], placesNotCountedOn: [], blinksTheLightLays: [] };
+    for (const s of offer.stretches) {
+      const at = stretchKey(s), named = fbk.records.find((r) => r.stretch === at), rec = read(named?.record), pl = read(named?.places);
+      if (rec === null || rec.words[fbk.word] === undefined || rec.words[offer.without] === undefined) { st.notMeasuredOn.push(at); continue; }
+      const px = (w) => rec.words[w].atCoarserBlocks[key].withinOneField_px / (rec.words[w].deviceScale ** 2);
+      const bare = px(offer.without), withIt = px(fbk.word);
+      st.atTheBarsBlock[at] = { withoutCssPx2: bare, withTheLightCssPx2: withIt };
+      if (withIt > bare || (!rec.words[offer.without].byTheMoment.over && rec.words[fbk.word].byTheMoment.over)) st.failsBOn.push(at);
+      const found = pl?.atBlocks[key]?.with[fbk.word];
+      if (found === undefined || found.theNewPlaces === undefined) { if (withIt > 0) st.placesNotCountedOn.push(at); continue; }
+      for (const p of found.theNewPlaces) {
+        const n = { without: p.transitionsAtPictures.without.length, with: p.transitionsAtPictures.with.length };
+        if (n.with > n.without) st.blinksTheLightLays.push({ stretch: at, row: p.row, col: p.col, transitionsWithout: n.without, transitionsWithTheLight: n.with });
+      }
+    }
+    fbk.standing = st;
+    fbk.holdsB = st.notMeasuredOn.length === 0 && st.failsBOn.length === 0;
+    fbk.laysABlink = st.blinksTheLightLays.length > 0;
+    fbk.riddenWith = { tool: a.rev, lookLaid: await lookLaid(), lightCode: lightCode() };
+    offer.plansFallback = { word: fbk.word, is: fbk.is ?? '', ...fbk };
+    const out = TO === null ? OFFER : join(TO, 'the-offer.json');
+    writeFileSync(out, `${JSON.stringify(offer, null, 1)}\n`);
+    console.log(`\nwritten: ${out} (\`plansFallback\`: its records, its standing, holdsB ${fbk.holdsB}, laysABlink ${fbk.laysABlink}; \`is\` is the seat's own line)`);
+  }
+  if (saidOfIt.length) console.log(`\nTHE READING OF THE PLAN'S FALLBACK AS LAID (b of the lead's fb53: no more than the game has without it):\n${JSON.stringify(saidOfIt, null, 1)}`);
+  console.log(`free disk: ${freeMb()} MB`);
+  process.exit(0);
+}
 if (a.write && OFFER !== OWN_OFFER && TO === null) throw new Error('ride the offer: a trial offer is written with --to <dir> alone');
 const said = [];
 let wrote = false;
@@ -221,7 +309,7 @@ for (const s of stretches) {
   const stands = (word) => existsSync(join(folder, `guide-${word}-${s.window}.f32`));
   const litHere = lit.filter((l) => stands(l.word));
   for (const l of lit) if (!stands(l.word)) console.log(`   ${l.word}: no run of it in ${folder}: not measured on this stretch`);
-  if (!isFallback && !stands(offer.light.word)) throw new Error(`ride the offer: ${here}: no run of the light offered (${offer.light.word}) in ${folder}`);
+  if (!nothingLaid && !stands(offer.light.word)) throw new Error(`ride the offer: ${here}: no run of the light offered (${offer.light.word}) in ${folder}`);
 
   // all of them in ONE record of the method (a file of this script's own name under out/: the tool writes over none)
   const words = [offer.without, AS_THE_LOOK_STANDS.word, ...litHere.map((l) => l.word)];
@@ -243,7 +331,7 @@ for (const s of stretches) {
     reading.places[w] = w === offer.without ? { places: p.places } : { places: p.places, new: p.new, gone: p.gone };
   }
   const bare = offer.without;
-  reading.offered = isFallback ? `${bare}: the plan's fallback, no light map; (b) holds of itself and no light is offered` : offer.light.word;
+  reading.offered = nothingLaid ? `${bare}: no light pass at all, the game as on main; (b) holds of itself and no light is offered` : offer.light.word;
   reading.byTheLight = {};
   for (const w of words.slice(1)) {
     reading.byTheLight[w] = {

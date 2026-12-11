@@ -1,6 +1,6 @@
 {
  "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
- "what": "What the floors' seat offers for the light, and what it was measured on. Read by tests/world/light/flash-offer.test.ts. A working look under the guard: in no land's look, not on main (the lead's fb44 and fb48). As it stands: NO LIGHT IS OFFERED; the plan's named fallback stands, and the lights tried are kept below with what the records say of each.",
+ "what": "What the floors' seat offers for the light, and what it was measured on. Read by tests/world/light/flash-offer.test.ts. A working look under the guard: in no land's look, not on main (the lead's fb44 and fb48). As it stands: NO LIGHT IS OFFERED. What stands is the game as it is on main, with no light pass at all. The plan's named fallback as this seat's code lays it (the coded shadows) is measured as a thing of its own under `plansFallback` (tests/world/light/flash-fallback.test.ts) and fails (b) too. The lights tried are kept below with what the records say of each.",
  "land": "LA1",
  "bar": {
   "blockCssPx": 60,
@@ -10,8 +10,8 @@
  "light": {
   "word": "nolight",
   "look": null,
-  "is": "THE PLAN'S NAMED FALLBACK, and no light: kit/03-METHOD.md l.154, 'Named fallback: no light map. A grade for each land and the coded shadows alone, the weapons' glow drawn on the effect itself.' It is the game as it stands on main, where the light pass is not laid (the lead's fb48). A PICK of the floors' seat by the lead's fb53 ('Your pick between f, h or a third stands by rule 24, with a failing test first that holds (b)'), in the place of offer h.",
-  "whyThisOne": "(b) of the lead's fb53 is held on EVERY stretch measured, and on the third stretch (level 5's crowd, steps 37876 to 38055 of this tree's ride) every light tried lays more px of flashing blocks in one field than the game has without it at the bar's block: the light as the look stands, offers f and h, and the two slower ones. Offer h, the pick until that stretch was ridden, holds (b) on the two older stretches and fails it on the crowd, where it also lays more transitions in three places than the game has there (the lead's fb54, term 2). No light measured holds (b) on all three; what holds it is no light. The lights stay under `tried`, to be ridden anew on main's rides after the merge and again on the effects painter's cure.",
+  "is": "NO LIGHT PASS AT ALL: the game as it stands on main, where neither the light map, nor the grade, nor a coded shadow of the light's is laid (the lead's fb48). CORRECTED Dec 11, 2026, 10:59 AM MT: until then this line called it 'THE PLAN'S NAMED FALLBACK'. It is not. kit/03-METHOD.md l.154 names 'no light map. A grade for each land and the coded shadows alone, the weapons' glow drawn on the effect itself', and the light's code lays that with coded shadows the game on main has not: see `plansFallback`, where it is measured by the one method and fails (b). A PICK of the floors' seat by the lead's fb53 ('Your pick between f, h or a third stands by rule 24, with a failing test first that holds (b)'), in the place of offer h.",
+  "whyThisOne": "(b) of the lead's fb53 is held on EVERY stretch measured, and on the third stretch (level 5's crowd, steps 37876 to 38055 of this tree's ride) every light tried lays more px of flashing blocks in one field than the game has without it at the bar's block: the light as the look stands, offers f and h, and the two slower ones. Offer h, the pick until that stretch was ridden, holds (b) on the two older stretches and fails it on the crowd, where it also lays more transitions in three places than the game has there (the lead's fb54, term 2). No light measured holds (b) on all three, and the plan's fallback as laid does not either (`plansFallback`); what holds it is no light pass at all. The lights stay under `tried`, to be ridden anew on main's rides after the merge and again on the effects painter's cure.",
   "whatALightMustDoToBeOffered": "Be named under `tried`, be measured on every stretch, fail (b) on none, lay more transitions than the game in no place counted: tests/world/light/flash-offer.test.ts holds the file to that before `light` may name it."
  },
  "tried": [
@@ -176,7 +176,7 @@
    "look": "tests/world/light/dev/film-way-h-a-darker-field-and-the-light-up-to-the-painting.json",
    "placesNamed": true,
    "is": "OFFER h, a darker field and the light up to the painting (rule 28's times kept). The pick of this seat from the lead's fb54 (7:54 AM MT) until the crowd of level 5 was ridden (8:58 AM MT, the red head 661c3453).",
-   "whatTheSeriesShow": "STATED, read from the tool's reduced runs block by block (no test holds it): under the darker field the ground of a place swings with the weapons' light between the field alone and the painting. On this floor that swing is near the guide's change of relative luminance of itself; laid over a dip or a rise of the game's that is under the guide's change alone, it is over it. And what is drawn after the light is not dimmed with the ground (kit/03-METHOD.md l.152), so a rise of the game's that is just under the guide's change over the painting is just over it over the darker field.",
+   "whatTheSeriesShow": "STATED, read from the tool's reduced runs block by block (no test holds it): under the darker field the ground of a place swings with the weapons' light between the field alone and the painting. On this floor that swing is near the guide's change of relative luminance of itself; laid over a dip or a rise of the game's that is under the guide's change alone, it is over it. And what is drawn after the light is not dimmed with the ground (kit/03-METHOD.md l.152), so a rise of the game's that is just under the guide's change over the painting is just over it over the darker field. CORRECTED Dec 11, 2026, 10:59 AM MT: at row 3, column 16 of the crowd the coded shadows alone lay the three transitions (see `plansFallback`); what is said here of the light's swing was not the whole cause at that place.",
    "saidToTheLead": "the mail FB53 of this seat, Dec 11, 2026, that goes with this head",
    "lookLaid": "d227e4bfb426d1aa336bc6dff72aad7b07164ed043dfdb82f9f42439d5f01d8d",
    "standing": {
@@ -351,7 +351,7 @@
  ],
  "without": "nolight",
  "offered": false,
- "whyNotOffered": "No light holds (b) on every stretch (see `tried`), so the fallback stands and `offered` is false by the test. And fb53: 'Until (a) holds the light stays not offered': level 5 reads over the bar with no light at all; that cure is the effects painter's and comes first.",
+ "whyNotOffered": "No light holds (b) on every stretch (see `tried`), so the game as on main stands, with no light pass, and `offered` is false by the test. And fb53: 'Until (a) holds the light stays not offered': level 5 reads over the bar with no light at all; that cure is the effects painter's and comes first.",
  "theRidesAreOlderThanMains": "MEASURED Dec 11, 2026, 8:08 AM MT at the host, after the effects painter's mail of 8:06 AM MT: both stretches below were ridden on the stored rides as they stand in this seat's tree (117 commits over and 1,282 behind main 567ee9a466656a93f6da0c69238ac5473a6f54e5). On that main both files are OTHER rides, stored anew (their git blobs are named with each stretch). So what this file says of (b) holds on the rides named here by their bytes and is NOT MEASURED on main's rides: the page of this tree cannot ride them, its rules are older. The crowd of level 5 that reads over the bar with no light is in no stored ride of that main. To be ridden anew, with main's rules under this seat's page: the first level at steps 11044 to 11223 of main's ride, and level 5 at the stretch the effects painter names (his pick of 8:06 AM MT: steps 19084 to 19263 of main's ride).",
  "toRideOnMain": {
   "what": "The stretches to ride anew once main is under this seat's head (the lead's word for the merge is asked, FB51), with tests/world/light/dev/ride-the-offer.mjs. Named by the effects painter, the owner of the one method, so that the two seats measure one stretch (the lead's fb48). His figures are his own, STATED here; none is measured by this seat.",
@@ -604,7 +604,7 @@
      ]
     },
     "theBlinks": "The game's own, with the light and without it: the burst at pictures 104 to 115 (two rises and two falls), the rise back at 121 to 124, the dark pass that ends the second at 135 to 138, lifted at 149. With the light three transitions more, before them: a fall at picture 45, a rise at 62, a fall at 100. Steps 37921 to 38025 of the ride hold them all.",
-    "cause": "A BLINK THE LIGHT HELPS LAY (the lead's fb54, term 2), read from the reduced runs of the block (STATED). Without the light the ground of the place stands near 0.28 of relative luminance and the game's dip at pictures 41 to 47 goes to 0.20: under the guide's change, no transition. Under the darker field the same ground swings with the weapons' light between 0.17 (the field alone) and 0.25 (lit up to the painting): the light is falling as the game's dip comes (0.25 at picture 38, 0.12 at 47), rises again by 62 to 72 (0.26) and falls by 100 (0.14). Each of the three is over the guide's change only as the light's swing and a change of the game's laid together; one second then holds 4 flashes where the game has 3.",
+    "cause": "A BLINK THE LIGHT HELPS LAY (the lead's fb54, term 2), read from the reduced runs of the block (STATED). Without the light the ground of the place stands near 0.28 of relative luminance and the game's dip at pictures 41 to 47 goes to 0.20: under the guide's change, no transition. Under the darker field the same ground swings with the weapons' light between 0.17 (the field alone) and 0.25 (lit up to the painting): the light is falling as the game's dip comes (0.25 at picture 38, 0.12 at 47), rises again by 62 to 72 (0.26) and falls by 100 (0.14). Each of the three is over the guide's change only as the light's swing and a change of the game's laid together; one second then holds 4 flashes where the game has 3. CORRECTED Dec 11, 2026, 10:59 AM MT: the plan's fallback as laid (no light map, the coded shadows alone; `plansFallback`) lays the same three transitions more at this place (pictures 44, 54 and 102): one large body's coded shadow takes the game's dip from 0.20 to 0.17 and over the guide's change with no light at all. So the light's swing is not the whole cause here; the coded shadows alone suffice.",
     "mostFlashesInASecond": {
      "without": 3,
      "with": 4
@@ -730,5 +730,84 @@
     }
    }
   ]
+ },
+ "plansFallback": {
+  "word": "fallback",
+  "is": "THE PLAN'S NAMED FALLBACK AS THIS SEAT'S CODE LAYS IT (kit/03-METHOD.md l.154: 'Named fallback: no light map. A grade for each land and the coded shadows alone, the weapons' glow drawn on the effect itself'): src/world/light/index.ts with its map off (`setMap(false)`; the player's Graphics quality `low`; the dev page's way `fallback`). On Land 1 the grade is white, so what it lays over the game is THE CODED SHADOWS: a soft dark oval under every body. It is NOT the game as it stands on main, which has no coded shadow of the light's. The weapons' glow on the effect itself is the effects painter's and is not laid here.",
+  "whatTheRecordsSay": "MEASURED Dec 11, 2026, 10:32 to 10:55 AM MT by the one method, on this tree's rides (older than main's): it holds (b) on the first level (nothing flashes with or without it) and FAILS (b) on both stretches of level 5 at the bar's block; at three places it lays more transitions than the game has without it (the lead's fb54, term 2, as ruled in fb57: 'a light that lays more transitions than the game in a place is not offered'). So the fallback as laid is NOT OFFERED either: no coded shadow lands by it.",
+  "whatThePlacesShow": "STATED, read from the tool's reduced runs block by block and from four stills (the leaf `Dusk Knight - Working - the plan's fallback at its new places of flashes, the game as it is and with the coded shadows - 2424x2546.jpg`, its record fallback-places-leaf.json): at each place ONE large body's coded shadow lies in the block and takes its brightness down by 0.04 to 0.08 of relative luminance as the body walks; the game's own change there stays under the guide's change without the oval and passes it with it, or passes it at another picture. No light is laid. On the crowd the place is row 3, column 16, with the same three transitions more (near pictures 44, 54 and 102) that offers f and h lay there: the coded shadows alone suffice for them.",
+  "saidToTheLead": "the mail FB54 of this seat, Dec 11, 2026, that goes with this head",
+  "records": [
+   {
+    "stretch": "LA1.5 wide from step 37876",
+    "rideSha256": "fc1e97c2004a4e95a297f8c5738ab44b876f44850bd9b344a996254e700eaf02",
+    "record": "flash-guide of the plan's fallback, LA1.5 on the computer, steps 37876 to 38055.json",
+    "places": "places of flashes of the plan's fallback, LA1.5 on the computer, steps 37876 to 38055.json"
+   },
+   {
+    "stretch": "LA1.5 wide from step 25595",
+    "rideSha256": "bc09adaf05140ab4f4542831f968c5b446bb456e7ffdf833b056098bc6d5806b",
+    "record": "flash-guide of the plan's fallback, LA1.5 on the computer, steps 25595 to 25774.json",
+    "places": "places of flashes of the plan's fallback, LA1.5 on the computer, steps 25595 to 25774.json"
+   },
+   {
+    "stretch": "LA1.1 wide from step 11044",
+    "rideSha256": "692119f4c7bdfef68226b7f8ba753c6e64681d20db04e0866d82c6257e4bda0c",
+    "record": "flash-guide of the plan's fallback, LA1.1 on the computer, steps 11044 to 11223.json",
+    "places": "places of flashes of the plan's fallback, LA1.1 on the computer, steps 11044 to 11223.json"
+   }
+  ],
+  "standing": {
+   "notMeasuredOn": [],
+   "atTheBarsBlock": {
+    "LA1.1 wide from step 11044": {
+     "withoutCssPx2": 0,
+     "withTheLightCssPx2": 0
+    },
+    "LA1.5 wide from step 25595": {
+     "withoutCssPx2": 32220,
+     "withTheLightCssPx2": 35820
+    },
+    "LA1.5 wide from step 37876": {
+     "withoutCssPx2": 25856,
+     "withTheLightCssPx2": 26160
+    }
+   },
+   "failsBOn": [
+    "LA1.5 wide from step 25595",
+    "LA1.5 wide from step 37876"
+   ],
+   "placesNotCountedOn": [],
+   "blinksTheLightLays": [
+    {
+     "stretch": "LA1.5 wide from step 25595",
+     "row": 11,
+     "col": 19,
+     "transitionsWithout": 6,
+     "transitionsWithTheLight": 8
+    },
+    {
+     "stretch": "LA1.5 wide from step 25595",
+     "row": 12,
+     "col": 14,
+     "transitionsWithout": 16,
+     "transitionsWithTheLight": 17
+    },
+    {
+     "stretch": "LA1.5 wide from step 37876",
+     "row": 3,
+     "col": 16,
+     "transitionsWithout": 7,
+     "transitionsWithTheLight": 10
+    }
+   ]
+  },
+  "holdsB": false,
+  "laysABlink": true,
+  "riddenWith": {
+   "tool": "72872316a2fe81924b5ca302bde942a7a2281723",
+   "lookLaid": "694409fcc86382aee8e411f02dce4883250597ec6dc6dffaaf41d57cb7f2c522",
+   "lightCode": "f2e9cdaacb687d0eb85e49c27f4f54c1bf47af425c34d8e731331339f9e60ac3"
+  }
  }
 }
