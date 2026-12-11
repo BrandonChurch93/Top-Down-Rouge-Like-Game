@@ -2047,6 +2047,7 @@ export class ScreenPainter {
     if (composed === null) return;
     const stood = this.shown;
     this.quiet = true;
+    this.kit.aside?.(true);
     try {
       this.key = AHEAD_KEY;
       this.show(composed, null, null);
@@ -2066,6 +2067,7 @@ export class ScreenPainter {
       this.shown = stood;
     } finally {
       this.quiet = false;
+      this.kit.aside?.(false);
     }
   }
 

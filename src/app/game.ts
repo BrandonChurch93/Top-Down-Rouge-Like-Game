@@ -124,6 +124,7 @@ export interface AppGame extends Game {
    * (src/ui/paint.ts `Kit.late`): none where the ride's list (src/app/ride-list.ts) was true. For the page's check.
    */
   lateAsks(): string[];
+  unheldAsks(): string[];
   /** What the kit did of the item pictures at the hands (src/ui/paint.ts `Kit.handed`): null where the kit tells none. For the page's measure. */
   handed(): Handed | null;
   /**
@@ -2384,6 +2385,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     playback(on) { core.setPlayback(on); },
     world: () => world.report(),
     lateAsks: () => [...(kit.late?.() ?? [])],
+    unheldAsks: () => [...(kit.unheld?.() ?? [])],
     handed: () => kit.handed?.() ?? null,
     kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
     laid: () => (composed === null ? null : laidAs),
