@@ -113,7 +113,7 @@ const FIT_WHOLE = 'contain';
  * (research/round7/compose/SCHEMA.md l.95, `contain`: "whole, keeps its shape") and the share of black laid over
  * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
  */
-export interface Art { address: string; fit: 'contain' | 'cover'; darken: number }
+export interface Art { address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number] }
 
 /**
  * A ground that fades round a middle (a layout's one `radial-gradient`), in device px: the ellipse and its

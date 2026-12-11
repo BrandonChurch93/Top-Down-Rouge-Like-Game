@@ -26,7 +26,12 @@
 // A layout lays these with the fit `cover` (research/round7/compose/SCHEMA.md l.95: "`cover` (default: fills
 // the box, keeps its shape, crops)"). `artLaid` of src/ui/item-art.ts answers the row's file with the fit the element asks, and the
 // painter lays it by `src/ui/art-fill.ts`.
-// NOT BUILT HERE: `stretch`, and an `anchor` other than the middle (no carried place of these names either).
+// THE SPOT THAT STAYS IN VIEW (row O2806; research/round7/compose/SCHEMA.md l.96: "`anchor` | for `cover`: which
+// spot stays in view, as `[fx, fy]` from 0 to 1 (default `[0.5, 0.5]`)"): an element's `anchor` is read here
+// (`spotOf`), handed on by `artLaid` with the picture that fills its box, and kept by `fillOf` of
+// src/ui/art-fill.ts. No place of the menus' pictures names one today: the carried files name it on the foe
+// tiles of the Bestiary alone, which are no place of these (tests/ui/art-fill-anchor.test.ts prints both).
+// NOT BUILT HERE: `stretch`.
 //
 // WORKING LOOKS: the kit's rows say `not approved` and the pack's recipe says of the knight "working pick, not
 // approved" (assets-src/pictures/recipe.json). Nothing here is a finished look.
@@ -144,6 +149,24 @@ export type PictureFit = typeof FIT_WHOLE | typeof FIT_FILLS;
 export function fitOf(el: { fit?: string }): PictureFit | null {
   const fit = el.fit ?? FIT_FILLS;
   return fit === FIT_WHOLE || fit === FIT_FILLS ? fit : null;
+}
+
+/** The spot of a picture that stays in view where the picture fills its box: its shares across and down (SCHEMA.md l.96). */
+export type PictureSpot = readonly [number, number];
+/** The ends of the range a share lies in (SCHEMA.md l.96: "from 0 to 1"). */
+const [SPOT_FROM, SPOT_TO] = [0, 1];
+const isShare = (n: unknown): n is number => typeof n === 'number' && n >= SPOT_FROM && n <= SPOT_TO;
+/**
+ * The spot a word names (an element's `anchor`), or null where it is none of the schema's: two shares, each
+ * inside the range. PICK (research/round7/compose/SCHEMA.md l.96, which names the range and the default and
+ * says nothing of a word outside them; no carried file holds such a word, tests/ui/art-fill-anchor.test.ts):
+ * a word that is no spot is not guessed at and not pulled into the range: the default stands (the middle,
+ * src/ui/art-fill.ts). TO UNDO: answer the word's two numbers held to the range's ends here.
+ */
+export function spotOf(word: unknown): PictureSpot | null {
+  if (!Array.isArray(word)) return null;
+  const [across, down, ...more] = word as unknown[];
+  return more.length === 0 && isShare(across) && isShare(down) ? [across, down] : null;
 }
 
 /**

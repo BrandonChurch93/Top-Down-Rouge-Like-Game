@@ -39,8 +39,11 @@ export type Intent =
    */
   | { kind: 'settings'; pause?: boolean };
 
-/** `role`: the role its element has in the file laid (src/ui/compose.ts, `Control.role`): a tab is told by it. */
-export interface ControlLike { id: string; enabled: boolean; aside?: boolean; role?: string }
+/**
+ * `role`: the role its element has in the file laid (src/ui/compose.ts, `Control.role`): a tab is told by it.
+ * `picked`: the control is drawn as the one picked of its kind (src/ui/compose.ts, `Control.picked`): the tab that is open.
+ */
+export interface ControlLike { id: string; enabled: boolean; aside?: boolean; role?: string; picked?: boolean }
 
 /**
  * The lists' places once the list of the control in focus has been moved to show it whole (a control's `list`
@@ -78,6 +81,11 @@ export class Focus {
   /** While the view of a land that did not load stands: the press that led to it. */
   private back: { screen: string; id: string } | null = null;
   /**
+   * The control a prompt took the focus from: the slot of Remap keys that was in focus when its capture prompt
+   * came up over it (still drawn, taking no press). Kept while its screen stands, until the focus is back on it.
+   */
+  private left: { screen: string; id: string } | null = null;
+  /**
    * What on() would answer now, and nothing stored: the control a Confirm would land on. For a reader that must
    * not move the focus (Game.focus(), the proof's reading): on() is called at a picture and at a press only.
    */
@@ -93,6 +101,42 @@ export class Focus {
     const back = this.back;
     if (back !== null && screen.id === back.screen && live.some((c) => c.id === back.id)) return back.id;
     const kept = screen.id === this.screen && this.id !== null && live.some((c) => c.id === this.id);
+    // THE FOCUS RETURNS WHERE A PROMPT TOOK IT FROM (game-plan/GAME-PLAN-settings.md l.316, of a prompt of the
+    // Settings: "Confirm follows the prompt and Back returns to the focused row"; floor reader 7's fault 10, the
+    // lead's sa73 (2) of Dec 10, 2026): the capture prompt of Remap keys dims the slot that opened it and the
+    // focus goes to CANCEL; when the prompt went, CANCEL was gone and the first control of the list won, RESET
+    // TO DEFAULTS, so the next Confirm took every set key. The control the focus was taken from while it was
+    // still drawn (`left`, kept by on()) has it back once the one that held it since takes no press and it does
+    // again. PICK: kept on the screens whose prompt is laid over their own list (`PROMPT_OVER`: Remap keys in
+    // its two forms), not on every screen: the proof's follower (tools/playproof.mjs `focusFollower`, held equal
+    // to this Focus move by move by tests/capture/playproof.test.ts) keeps the rule of Dec 3 and is the tools'
+    // file. To undo: this line out.
+    const left = this.left;
+    if (!kept && left !== null && left.screen === screen.id && live.some((c) => c.id === left.id)) return left.id;
+    if (!kept && screen.id === this.screen && this.id !== null) {
+      // PICK (game-plan/GAME-PLAN-settings.md l.314 to l.317 name no place for a focus whose control went dim by
+      // its own press; the lead's word of Dec 10, 2026, 7:21 PM MT, "the focus stays on the other arrow of the
+      // same setting ... the rule of Dec 3 for the World Map stays where a row holds no other live control"): a
+      // stepper's arrow that takes no press any more (the row stands at that end) hands the focus to the other
+      // arrow of its row, where that one takes a press. To undo: take this block out, and the first is taken.
+      const was = this.id, ends = STEPPER_ENDS.map((end) => `:${end}`);
+      const at = ends.findIndex((end) => was.endsWith(end));
+      const other = at < 0 ? undefined : live.find((c) => ends.some((end, i) => i !== at && c.id === `${was.slice(0, -ends[at]!.length)}${end}`));
+      if (other !== undefined) return other.id;
+      // A row that left the screen with its list, on a screen whose tabs show one open (the Settings' groups
+      // by Previous tab and Next tab, or by a tap on a tab while the keys hold the focus): the first control
+      // of the list shown that takes a press, else the open tab (GAME-PLAN-settings.md l.314, "focus starts on
+      // the active tab ..., moves right/down into the content list"; the screens app builder's form of Dec 10,
+      // 2026, 7:27 PM MT: "after a tab switch the focus goes to the new tab's first live row where the old
+      // focus was a row, and stays on the tab where it was a tab"). A tab in focus is still drawn and is kept
+      // above. Without this the focus fell to the first tab of the rail, whichever group was open
+      // (tests/app/tab-switch-keeps-focus-near.test.ts).
+      const open = controls.find((c) => c.role === TAB_ROLE && c.picked === true);
+      if (open !== undefined && !controls.some((c) => c.id === was)) {
+        const row = live.find((c) => c.aside !== true && c.role !== TAB_ROLE) ?? live.find((c) => c.id === open.id);
+        if (row !== undefined) return row.id;
+      }
+    }
     // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
     // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
     // its first control that is not of the header (Back, the gear, a panel's X), so Confirm never leaves by Back.
@@ -101,6 +145,11 @@ export class Focus {
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
   on(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
     const id = this.peek(screen, controls);
+    // What a prompt took the focus from (`left`): the control that held it, where the same screen still draws
+    // it and it takes no press. Gone with its screen, and once the focus stands on it again.
+    const was = this.id;
+    if (screen.id !== this.screen || (this.left !== null && id === this.left.id)) this.left = null;
+    else if (PROMPT_OVER.includes(screen.id) && was !== null && id !== was && controls.some((c) => c.id === was)) this.left = { screen: screen.id, id: was };
     this.sees(screen);
     this.id = id;
     this.screen = screen.id;
@@ -132,9 +181,16 @@ export class Focus {
     if (now === null || live.length < 2) return false;
     const i = live.findIndex((c) => c.id === now);
     this.id = live[(i + step + live.length) % live.length]!.id;
+    // A player who walks on while the control the focus was taken from takes a press again has left it himself:
+    // it is forgotten (a step inside a prompt, while that control is still dim under it, keeps it).
+    const left = this.left;
+    if (left !== null && live.some((c) => c.id === left.id)) this.left = null;
     return true;
   }
 }
+
+/** The screens whose prompt is laid over their own list, dimming the control that opened it (src/ui/binders/remap_keys.ts, `RemapView.listening`). */
+const PROMPT_OVER: readonly string[] = REMAP_SCREENS;
 
 /** The controls of the Settings' sliders: the rows of the plan's table that are ranges. */
 const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range').map((r) => settingControl(r.setting));
@@ -206,8 +262,12 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
     case 'tab':
       // GAME-PLAN-settings.md l.297: "`Q`/`E` switch category", "`LB`/`RB` ... switch category": the tab beside the one shown, and no way round.
       if (screen.id === SETTINGS) {
-        const tabs = controls.filter((c) => SETTINGS_TAB.test(c.id));
-        const now = tabs.findIndex((c) => { const group = SETTINGS_TAB.exec(c.id)![1]!; return screen.moment === group || screen.moment?.startsWith(`${group}_`) === true; });
+        // The tab that is open is the one the composed screen draws as open (`picked`), whatever the moment is
+        // named: the Save group is shown under the names of its other forms (src/app/core.ts, `settingsMoment`:
+        // over a paused run, a save in trouble, a save kept in the browser), and by the moment's name no tab
+        // was found open there (tests/app/tabs-from-save-forms.test.ts).
+        const tabs = oneEach(controls.filter((c) => SETTINGS_TAB.test(c.id)));
+        const now = tabs.findIndex((c) => c.picked === true);
         const to = now < 0 ? undefined : tabs[now + intent.step];
         return to === undefined || !to.enabled ? 'none' : core.act(to.id);
       }

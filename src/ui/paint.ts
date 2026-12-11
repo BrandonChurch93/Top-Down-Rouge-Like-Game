@@ -2081,7 +2081,8 @@ export class ScreenPainter {
     const texture = this.kit.texture(art.address);
     if (texture === undefined) { if (!this.quiet) this.kit.ask?.(art.address); return null; }
     this.arts.add(art.address);
-    const drawn = artSprite(texture, item.rect, art.fit === 'cover');
+    // The spot that stays in view where the picture fills its box and its element names one (SCHEMA.md l.96; row O2806).
+    const drawn = artSprite(texture, item.rect, art.fit === 'cover', art.anchor);
     drawn.label = art.address;
     drawn.alpha = item.alpha;
     const level = Math.round((1 - art.darken) * WHITE_LEVEL);

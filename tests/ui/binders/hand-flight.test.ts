@@ -7,6 +7,7 @@ import styles from '../../../src/data/ui/styles.json';
 import type { HandCard, State } from '../../../src/sim/contract/index';
 import { each, kids } from '../../../src/ui/bind';
 import type { RunUi } from '../../../src/ui/flow';
+import { PANE } from '../../../src/ui/binders/hand-detail';
 import { handParts } from '../../../src/ui/binders/hand-parts';
 import type { CardShare, HandFrame, HandShares } from '../../../src/ui/binders/hand-parts';
 import { bind } from '../../../src/ui/binders/level_up';
@@ -59,7 +60,8 @@ function inFile(elements: readonly LayoutElement[], el: LayoutElement, origin: [
 const mid = (b: readonly number[]): [number, number] => [b[X]! + b[W]! / 2, b[Y]! + b[H]! / 2];
 const apart = (a: readonly number[], b: readonly number[]): number => Math.hypot(mid(a)[X] - mid(b)[X], mid(a)[Y] - mid(b)[Y]);
 const near = (a: readonly number[], b: readonly number[]): boolean => a.every((v, i) => Math.abs(v - b[i]!) < DUST);
-const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
+// A whole choice laid a second time, beside its list, is no card of the hand: the hand names it as a pane (src/ui/binders/hand-detail.ts, `PANE`; the keeper's row O2768).
+const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ') && el.name !== PANE;
 const artOf = (card: LayoutElement): LayoutElement | undefined => kids(card).find((k) => k.picture !== undefined && k.name.endsWith(' art'));
 const stem = (picture: string): string => STEM.exec(picture)![0];
 /** The id a card's picture shows: the item's, or its supply's for a fallback. */

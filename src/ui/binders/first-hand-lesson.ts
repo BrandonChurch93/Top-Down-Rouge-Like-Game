@@ -103,7 +103,22 @@
 // and `lowerHandForLesson` reads that on a frame that draws them, the state's on every other
 // (`lessonOfCardsDrawn`). Before it, a pick in a chain drew the going cards by the plan of the hand that
 // follows: they leapt on the frame of the press. To undo: the fact out, the binder reads the state as before.
-// KNOWN, NOT CURED HERE: under the Banish prompt (PICK H3) the hand stands where the prompt's own file lays it.
+// UNDER THE BANISH PROMPT THE HAND STANDS WHERE IT STOOD (the screens and app builder, Dec 10, 2026; the test
+// that held it red: tests/app/prompt-shade-whole.test.ts, "each card of a hand stands under the shade of Banish
+// as it stood before, part for part"): the prompt's own file lays the hand again under its dim, and the hand
+// bound from it is moved by the plan of that hand as that file lays it, so the cards do not leap when the
+// prompt opens or is taken back. PICK H3 stands for the plate alone: no plate is laid under the prompt.
+// PICK H13 (the owner's bound, the screens and app builder, Dec 10, 2026, 6:10 PM MT; the rule,
+// research/round7/compose/look/level_up/RULES.md l.90, 13 (b): "on a first hand, while a pick step is open, the
+// caption stands in the lesson plate's room and the plate is not drawn for that step"): IN A PICK STEP THE
+// PLATE'S OWN ELEMENTS ALONE ARE NOT DRAWN. While the hand waits for the card of Hold or of Banish
+// (`inPickStep`) `layFirstHandLesson` lays no plate in the list and `handLessonLaid` names none, so a lesson
+// that no frame drew is not marked. Nothing else of the step moves: the cards are moved by the same plan
+// (`lowerHandForLesson` is as it was), and the binder is still given the plates of that plan, so what it does
+// not draw under a plate (PICK H10) stays as the step had it. Before, the plate was drawn on the step: on both
+// phones the caption and the lesson's sentence stood in one room, words on words on the sideways phone (the
+// test that held it red: tests/app/first-hand-pick-step-caption.test.ts). His PICK: on every shape; 13 (b)
+// names none. To undo: `inPickStep` out of the two functions.
 import type { State } from '../../sim/contract/types';
 import type { Binder } from '../bind';
 import { pctOf } from '../chest-extras';
@@ -335,14 +350,21 @@ export function handLessonPlan(due: LessonNow | null, hand: Pick<LayoutFile, 'el
 const keysOf = (plates: readonly LessonPlate[], due: LessonNow): string[] => due.keys.filter((key) => plates.some((p) => p.lines.some((line) => line.text_key === key)));
 
 /**
+ * A pick step is open: the hand waits for the card of Hold or of Banish (src/ui/flow.ts `RunUi.handMode`, whose
+ * words these are; `runScreen` lays the step's own file for each). PICK H13.
+ */
+const inPickStep = (ui: RunUi): boolean => ui.handMode === 'hold' || ui.handMode === 'banish';
+
+/**
  * The lessons whose plates are laid on the hand that stands, for the app, which draws nothing: the same answer
  * as the binder's (`layFirstHandLesson`), read from the same two carried files. `screen` is the run's own
  * (src/ui/flow.ts `runScreen`), `family` and `textPct` the window's. None where no hand's own screen stands
- * (PICK H3: the Banish prompt), where no lesson is due, or where a file is not on hand (PICK H2).
+ * (PICK H3: the Banish prompt), where no lesson is due, where a file is not on hand (PICK H2), or while a pick
+ * step is open (PICK H13: no plate is drawn there).
  */
 export function handLessonLaid(state: State, ui: RunUi, screen: { id: string; moment: string | null }, family: Family, textPct: number): string[] {
   const due = firstHandLesson(state, ui);
-  if (due === null || screen.id !== HAND_SCREEN || screen.moment === null) return [];
+  if (due === null || screen.id !== HAND_SCREEN || screen.moment === null || inPickStep(ui)) return [];
   return keysOf(planOn(due, fileOf(HAND_SCREEN, screen.moment, family, textPct), family, textPct).plates, due);
 }
 /** The plan of a lesson due on a hand's file of a family at a Text size: the lessons' two files are read as PICK H2 says. */
@@ -373,14 +395,14 @@ function lessonOfCardsDrawn(state: State, ui: RunUi): LessonNow | null {
  * Move the hand as it is bound by what the lesson due on it asks (`handLessonPlan`): the cards of the list and
  * what stands as high as they do (PICK H9), each as one piece, its size kept. Called by the hand's binder on
  * every frame of a hand, BEFORE a card is bound: `elements` is the list as the file lays it, `file` the hand's
- * file as carried. Returns how far the hand was moved (down: more than nothing): nothing on a file of another
- * screen (PICK H3), where no lesson is due, or where the plan moves nothing.
+ * file as carried, or the Banish prompt's, whose hand is `elements`. Returns how far the hand was moved (down:
+ * more than nothing): nothing where no lesson is due, or where the plan moves nothing.
  */
 export function lowerHandForLesson(elements: LayoutElement[], file: LayoutFile, state: State, ui: RunUi): number {
-  if (file.screen_id !== HAND_SCREEN) return 0;
   const due = lessonOfCardsDrawn(state, ui);
   if (due === null) return 0;
-  const { by } = planOn(due, file, file.shape, pctOf(file.text_scale));
+  // On a file of another screen (the Banish prompt's) the hand is the list handed in, as that file lays it.
+  const { by } = planOn(due, file.screen_id === HAND_SCREEN ? file : { elements }, file.shape, pctOf(file.text_scale));
   if (by !== 0) for (const el of spanOf(elements)?.moved ?? []) el.box = lowered(el.box!, by);
   return by;
 }
@@ -393,6 +415,8 @@ export function lowerHandForLesson(elements: LayoutElement[], file: LayoutFile, 
  * none on a file of another screen (PICK H3: the Banish prompt's), where no lesson is due, where the lessons'
  * file is not on hand or where a plate would meet a card, its tags or a button of the hand as the plan moves
  * it (PICK H1, H5). No part is drawn that the lessons' file does not carry.
+ * IN A PICK STEP (PICK H13) the plates of the plan are returned and none is put in the list: nothing of a plate
+ * is drawn, and the caller still knows what the plates lie over.
  * THE PLAN'S TWO HALVES GO TOGETHER: the plates of a plan that moves the hand stand clear only over a hand that
  * `lowerHandForLesson` has moved; a binder that calls this calls that first, on the same list.
  */
@@ -402,7 +426,8 @@ export function layFirstHandLesson(elements: LayoutElement[], file: LayoutFile, 
   if (due === null) return [];
   const laid = planOn(due, file, file.shape, pctOf(file.text_scale)).plates.map((p) => structuredClone(p.plate));
   show(laid, due);
-  elements.push(...laid);
+  // PICK H13: in a pick step the plates are not drawn; the binder is given them still, for what lies under them.
+  if (!inPickStep(ui)) elements.push(...laid);
   return laid;
 }
 
