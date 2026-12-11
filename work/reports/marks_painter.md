@@ -42,6 +42,44 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 229, 10:57 PM MT, Dec 10: ROW O2707 (a cone wider than a half turn, with a hole, its gap narrower than the paint): THE CURE IS BUILT AND MEASURED IN A SHADOW, NOT YET LAID INTO THE TREE. THE RECORD ALONE IN THIS COMMIT.
+
+Clock read: 10:57:01 PM MT. No painter and no test of the tree is changed by this commit.
+
+PICK 186: the cure is built in the free shadow `out/work/marks/a20/s6` while the sweep rides, and laid into the tree only when the sweep has passed shapes.ts and paint.ts (it stands on sweep.ts, 916 rows).
+- Reason: the seat would wait idle; and the sweep's copies are made from the tree as it stands, so a change under them would spoil their rows.
+- To undo: lay the tree's src and tests over s6 again; nothing else holds it. The changes are kept as patches (below).
+
+WHAT THE CURE IS (forms on the ground)
+- The fill: in the gap, the strip beside each side, the round about each corner of the hole, and the pieces between them, each laid once. Where the hole stays open it keeps its pale and dark rim; where the two strips do not meet, the gap ends in a point on its middle line.
+- The line: runs round each corner and meets in a point on the gap's middle line.
+- The tell: the gap fills behind the head as far as the head stands; the head's line runs round as far as the shape is under all its width, a whole ring where the gap is shut; the brightening is whole rings there.
+- Files: shapes.ts, hole.ts, paint.ts; tests fill-join.test.ts (one row turned, two added), the new cone-gap.test.ts (55 rows, six laws), and floor reader 2's cone-hole-shut.test.ts first.
+
+MEASURED in s6 (prints under `out/work/marks/a35/`)
+- Fill, 8 cards at 2 growths: bare 0, twice 0, past the shape 0 (`cover2.txt`, `cover3.txt`).
+- Line on cards with an open hole: bare 0, past 0; too deep at most 0.0025 L (`line1.txt`).
+- Tell, 6 cards at 96 pictures: bare 0, twice 0, past the shape 0, past the head 0 (`tell3.txt`).
+- Tests: cone-gap, limits, cone-hole-shut (11 of 11), fill-join, cone-fill, notch-fill: 6 files, 359 passed (`stepD-tests.log`). tsc: no error outside my scratch files (`stepD-tsc.log`).
+- 26 wrong changes of the new lines made by hand, each alone: 24 failed a test at once (`hand.txt`); the 2 left were of the head's line, which had no law; law 6 was added and both fail now (`hand2.txt`).
+- FOUND beside the row and cured by the same change: a cone of this kind whose hole the paint shuts and whose strips do not meet was painted past its shape at the point. Gap 120 degrees, hole 0.42 L: 40 places, up to 0.022 L past. Gap 170 degrees, hole 0.45 L: 1,175 places, up to 0.148 L past (`cover1.txt`). After: 0.
+- NOT RUN: THE LIST, the build, skips (nothing of the tree is changed).
+
+LOOKED AT (working pictures, the GUARD): `B3-cb.png` (fill and line, four cards); `C-tell-grid.png`; the step sheets `steps-b.png`, `steps-c.png`, `steps-e.png`, 12 steps each of the tell while the head crosses the gap; `steps-c-zoom.png`. Seen: the joins pointed and clean; the head's ring ends on the side's pale line.
+NOT:
+- A line broader than the rounds reach over the gap's middle is laid narrower at the point there.
+- The brightening ends in a straight step at the cone's own angle and is absent beside the grown sides (as before this change; seen in sheets b and c).
+- A hole left 2 px wide shows as a pale drop with a 1 px dot of floor.
+- The sheets are of my own painter's tell: no card of the game meets this row, so there is no game run to film (mp192).
+
+MY OWN FAULTS
+- My mail of this evening said five commits where four were (told in mp191's answer).
+- The first run of cone-gap.test.ts failed 4 rows by the test's own faults (a card asked at a growth that shuts its hole; whole rings asked of a tell that begins past them); mended.
+
+MAILS READ: mp191, mp192 (the rule on looks that move: a step sheet goes with the head that lays this cure).
+
+OWED, named to the keeper with the head that lays the cure: the over-reach found beside O2707.
+
 ## MARKS 228, 10:08 PM MT, Dec 10: THE SWEEP OF status.ts, FIRST JUDGING: FOUR WRONG SUMS OF THE PIPS' ROOM NOW FAIL A TEST. TESTS ALONE, NO PAINTER IS CHANGED.
 
 Clock read: 10:08:29 PM MT. The step is mp168's sweep of my own files (tests alone).
