@@ -66,6 +66,14 @@ export interface LandLook {
      * shares of the body's radius, its strength as a share of the plan's contact shadow's own. Absent: none.
      */
     readonly pool?: { readonly wideR: number; readonly deepR: number; readonly ofContact: number };
+    /**
+     * Bodies that stand together share one shadow's darkness (the lead's fb41 of Dec 10, 2026, condition 1:
+     * in a thick crowd the shadows of many bodies, one over the other, run into one dark mass). A body stands
+     * together with every other body of the field whose foot is nearer than `reachR` times the sum of the two
+     * radii; each of n that stand together is laid at 1 - (1 - its own) ^ (1 / n): n such, one over the other,
+     * are as dark as one alone. Absent: every shadow at its own strength, however many meet.
+     */
+    readonly together?: { readonly reachR: number };
   };
   /** The side of one cell of the light's table on the ground, in L: the light is no finer than this. */
   readonly cellL: number;
@@ -100,8 +108,12 @@ export interface LandLook {
  *  - reducedShare: PICK, the share the bodies' hit flash is laid at under Flashing reduced (src/world/bodies/
  *    plan.ts, HIT_LOOK.reducedAlpha, ruled in BUILD-47 and BUILD-49: "about a third of on's, never above
  *    half"); no line of the plan gives a share for a light.
- *  - shadow: PICK, by eye from SC1: a soft dark pool as wide as the body and under half as deep, at the feet,
- *    near half as dark as the ground at its middle. Its strength is a share of the plan's contact shadow's own.
+ *  - shadow: THE THIRD WAY of the shadows' leaf (tests/world/light/proof/, "the coded shadow three ways on a
+ *    crowd beside SC1"), the lead's fb41 of Dec 10, 2026, 6:35 PM MT: "YES, the third: the pool at the foot
+ *    holds the body to the ground, and the thrown oval stays pale. A WORKING PICK, not approved". Its values
+ *    are PICKS by eye from SC1 beside the game at the same size; each strength is a share of the plan's
+ *    contact shadow's own (game-plan/BALANCE-feel.md l.216). No `together` yet: offered to the lead on the
+ *    leaf of the thickest crowd, not ruled.
  */
 const LA1: LandLook = {
   ambient: [1, 1, 1],
@@ -111,7 +123,7 @@ const LA1: LandLook = {
   gem: { colour: [0.6, 0.85, 1], reachL: 0.9, gain: 0.1 },
   most: 0.3,
   glow: 0.5,
-  shadow: { longR: 1.8, wideR: 1.1, offR: 0.7, ofContact: 1.5 },
+  shadow: { longR: 1.8, wideR: 1, offR: 0.8, ofContact: 1.2, pool: { wideR: 1.9, deepR: 0.85, ofContact: 2.4 } },
   cellL: 0.5,
   reducedShare: 0.35,
 };

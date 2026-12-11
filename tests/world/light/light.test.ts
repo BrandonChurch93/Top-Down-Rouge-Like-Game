@@ -50,7 +50,7 @@
 //  19. BODIES THAT STAND TOGETHER DO NOT STACK THEIR SHADOWS INTO ONE BLACK MASS (the lead's fb41, condition 1:
 //      "say whether the thrown ovals run into one dark mass, and if they do, offer a cure"; they do, on the
 //      thickest crowd of the first level, tests/world/light/proof/). Where the look names `together`, a body
-//      stands together with every other body in view whose foot is nearer than `reachR` times the sum of the
+//      stands together with every other body of the field whose foot is nearer than `reachR` times the sum of the
 //      two radii; each of n that stand together is laid at the share that makes n such shadows, one over the
 //      other, as dark as one alone: 1 - (1 - its own) ^ (1 / n), the thrown one and the pool alike. A body
 //      that stands alone is laid as before; a look that names none lays all as before.
@@ -307,16 +307,17 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     const pool = { wideR: 0.75, deepR: 0.25, ofContact: 1.25 };
     const before = createLevelLight(() => ({ ...look, shadow: { ...look.shadow, pool } }));
     before.begin(sim.state, 0, view, false);
-    const bodies = [{ id: -1, pos: sim.state.rider.pos, radius: settingNumber('rider_body_radius_L') }, ...inView(sim.state)];
+    const knight = { id: -1, pos: sim.state.rider.pos, radius: settingNumber('rider_body_radius_L') };
+    const bodies = [knight, ...inView(sim.state)], all = [knight, ...sim.state.enemies];
     expect(bodies.length).toBeGreaterThan(1);
     // the reaches of the bed: too short for any two; long enough for the nearest two; long enough for all
-    const gaps = bodies.flatMap((a, i) => bodies.slice(i + 1).map((b) => Math.hypot(a.pos.x - b.pos.x, a.pos.y - b.pos.y) / (a.radius + b.radius))).sort((a, b) => a - b);
+    const gaps = all.flatMap((a, i) => all.slice(i + 1).map((b) => Math.hypot(a.pos.x - b.pos.x, a.pos.y - b.pos.y) / (a.radius + b.radius))).sort((a, b) => a - b);
     for (const reachR of [gaps[0]! / 2, gaps[0]! * 1.001, gaps[gaps.length - 1]! * 2]) {
       const light = createLevelLight(() => ({ ...look, shadow: { ...look.shadow, pool, together: { reachR } } as typeof look.shadow }));
       light.begin(sim.state, 0, view, false);
       let most = 1;
       for (const b of bodies) {
-        const n = bodies.filter((o) => Math.hypot(o.pos.x - b.pos.x, o.pos.y - b.pos.y) < reachR * (o.radius + b.radius)).length;
+        const n = all.filter((o) => Math.hypot(o.pos.x - b.pos.x, o.pos.y - b.pos.y) < reachR * (o.radius + b.radius)).length;
         most = Math.max(most, n);
         const was = before.shadows().filter((q) => q.id === b.id), is = light.shadows().filter((q) => q.id === b.id);
         expect(is.map((q) => q.part)).toEqual(['thrown', 'pool']);
@@ -325,10 +326,9 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
           expect({ ...is[k]!, alpha: 0 }).toEqual({ ...was[k]!, alpha: 0 });
         }
       }
-      // the three reaches bite: none together, some together, all together
+      // the reaches bite: none together at the shortest, all together at the longest
       if (reachR === gaps[0]! / 2) expect(most).toBe(1);
-      else if (reachR === gaps[gaps.length - 1]! * 2) expect(most).toBe(bodies.length);
-      else expect(most).toBeGreaterThan(1);
+      else if (reachR === gaps[gaps.length - 1]! * 2) expect(most).toBe(all.length);
       // a body alone is laid as before (1 - (1 - a) ^ 1 is a), bodies together paler
       if (most > 1) expect(light.shadows().some((q, k) => q.alpha < before.shadows()[k]!.alpha)).toBe(true);
     }

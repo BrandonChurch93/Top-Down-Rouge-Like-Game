@@ -238,8 +238,28 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
       casts.push({ of, part: 'thrown', id, x: x + look.keyTo.x * off, y: y + look.keyTo.y * off, long, wide: r * look.shadow.wideR, rot, colour, alpha });
       if (pool) casts.push({ of, part: 'pool', id, x, y, long: r * pool.wideR, wide: r * pool.deepR, rot: 0, colour, alpha: Math.min(contact * pool.ofContact, 1) });
     };
-    one('rider', -1, state.rider.pos.x, state.rider.pos.y, settingNumber('rider_body_radius_L'));
-    for (const e of state.enemies) one('enemy', e.id, e.pos.x, e.pos.y, e.radius);
+    const together = look.shadow.together;
+    // the feet of every body of the field (a body beyond the view counts too: a shadow does not change as a
+    // neighbour crosses the view's edge), each with the place of its first shadow in `casts`, -1 where none is laid
+    const feet: { x: number; y: number; r: number; first: number }[] = [];
+    const body = (of: CastShadow['of'], id: number, x: number, y: number, r: number): void => {
+      const first = casts.length;
+      one(of, id, x, y, r);
+      if (together) feet.push({ x, y, r, first: casts.length > first ? first : -1 });
+    };
+    body('rider', -1, state.rider.pos.x, state.rider.pos.y, settingNumber('rider_body_radius_L'));
+    for (const e of state.enemies) body('enemy', e.id, e.pos.x, e.pos.y, e.radius);
+    if (!together) return;
+    // bodies that stand together share one shadow's darkness: n shadows at 1 - (1 - a) ^ (1 / n), one over
+    // the other, let through what one at `a` lets through
+    const each = pool ? 2 : 1;
+    for (const a of feet) {
+      if (a.first < 0) continue;
+      let n = 0;
+      for (const b of feet) if (Math.hypot(b.x - a.x, b.y - a.y) < together.reachR * (a.r + b.r)) n += 1;
+      if (n < 2) continue;
+      for (let k = a.first; k < a.first + each; k++) casts[k] = { ...casts[k]!, alpha: 1 - (1 - casts[k]!.alpha) ** (1 / n) };
+    }
   }
 
   function fill(look: LandLook, v: Readonly<LightView>): void {
