@@ -1,5 +1,423 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 1:08 AM MT: SIGNS B, a fault of mine cured: Pin the Shadow stretched twice in a loop
+
+Found by the boss roles' builder (his mail of 12:52 AM MT), not by me. LA7-gloaming-glade.md l.193 "once each loop, in the rest after Pin Flick", l.194 "One stretch a loop"; ENEMIES-bosses.md l.144 (the plain Pin Flick is played in the place of an attack with no way out). My tick in `src/sim/boss/runner-la7.ts` owed a stretch to every flick, so a loop with a stand-in flick stretched twice and held a second rest.
+
+- The test alone, red: 091b711cb, `tests/sim/boss/runner-la7-plain-flick.test.ts` (12 tests: every attack of both forms that is not the flick, refused its way out at its own place once a loop). MEASURED on it before the cure: 6 failed, 6 passed.
+- The cure: b5dfa70a7, one line of the tick and its comment: the stretch is owed by the Pin Flick of its own place in the loop alone (`orderOf(role)[role.step] === role.attack`). The role files are not touched.
+- MEASURED with the cure, on my tree, each ride alone and niced 15: the new file 12 passed; the selection of 33 files (every `tests/sim/boss/runner*`, roles-wired, wayout-others, land-rule-stored, tests/lands/la7 runner-loop, boss-loop, fights-ride, tests/sound acts and owed) 32 files passed and 1 skipped, 1,183 tests passed, 4 skipped, 2 todo, exit 0; the stored ride `replays/la7-5-all-seed-0.json` plays equal at 131 of 131 checkpoints and at the end (`node tools/replay.mjs`, one file, plain rate); tsc exit 0; `node tools/skips.mjs --check` PASS (154 rows); `node pipeline/parts.mjs --check` PASS.
+- TEETH, MEASURED: the clause turned about (`!==`) gives 35 failed of 44 in the two files of the shadow; the old line is the red above.
+- THE MARK D7 of the boss roles' builder (it.fails, `tests/sim/boss/stronger-form-lands-ride.test.ts` on his 4586becfa59c7966533db24b64a0ac9262e5ca60) and its row of the kept list are NOT on my line, so they cannot leave in this sha. MEASURED on a scratch laid with no pack (my tree at the cure plus 55 of his 59 changed paths by blob and hash; the four both of us moved left as mine: dev.ts, marksman-la8.test.ts, skylord-la8.test.ts, skips.list.ts): his file with the mark as he wrote it, 1 failed (D7, "Expect test to fail") and 16 passed; with the mark turned to a plain `it`, 17 passed. Not a git merge. He turns the mark and takes the row out where his head meets this cure, or I do it in one commit once both lie in main.
+- NOT RIDDEN: the whole list, the whole build, the other stored rides, the picture rates of the replay, the walks of the test files' limits. Free disk 1682M.
+
+## Dec 11, 2026, 12:18 AM MT: THE TWO TEST WORDS OF THE BOMBARDIER'S ROLL, capsule to box (the lead's sb42 of 11:56 PM; the boss roles builder's cause 9e1e362129f705ad567caf26855bd08c327493fe of the fifth round; floor reader 2's red of 11:21 PM). ONE commit of tests alone, on a branch of its own beside this line.
+
+MANIFEST not moved. Stored rides not moved; none recorded. No file of src moved. Every count is MEASURED on this machine unless it says STATED.
+
+**The head:** 0a24df6cb062d7c2b5d0a79f1e404ac31e56118f on agent/signs-b-box-words, ONE commit whose parent is c123acdfb898d9bb851a76fdad40fb9ac0b7d00e. Two lines: tests/sim/boss/bombardier-la6-stand-edges.test.ts l.123 `m.kind === 'capsule'` to `'box'`; tests/sim/boss/bombardier-la8-chain-edges.test.ts l.54 `h.shape.kind === 'capsule'` to `'box'`. Nothing else. It is NOT on agent/signs-b-b319 and never goes under it before the fifth is main: over main alone the word is wrong, and the banner's line handed to the app builder stays green. No trial head is merged into any line of mine.
+
+**What rode, each alone, niced 15:**
+| where | word | la6 file (3 tests) | la8 file (13 tests) |
+|---|---|---|---|
+| the fifth 82a27c9bf61b195c8541768756e095b4bdfadf82 with c123acdf laid in (scratch, not pushed) | capsule | 1 failed (l.124) | 12 failed |
+| the same scratch | box | 3 passed | 13 passed: 16 of 16 |
+| my own line (main under) | box | 1 failed | 12 failed: 13 failed, 3 passed of 16 |
+| my own line (the tree of 42bdfe3a, the two files as on c123acdf) | capsule | 3 passed | 13 passed: 16 of 16 |
+
+**The scratch is not a merge made by git, and why.** Free disk was 1,742 MB, under the 4 GB of the disk rule, and the fifth stands 819 commits over the join b147e9bb83f5ded9575d0d9800f584d47980f3b7; a fetch and a merge could have taken the machine under the 1,600 MB where no test rides. So the merged tree was laid with no pack: the trees of the fifth read by the API, each path of config, kit, parts, pipeline, tools, src and tests set beside my line and the join. 694 paths the fifth alone moved: taken from the fifth, each drawn by its blob's name and checked by its own hash. 26 paths my line alone moved: mine. ONE path both moved, tests/tools/skips.list.ts: mine kept (the two files do not read it). Proof of the laying: 10,519 files of the seven folders hashed, every one as the merge would hold it. NOT LAID: assets-src, bots, judged (but the one stored still the fifth's settings name, drawn), public, references, replays, work, ASSETS.md; the settings' check wants eleven paths my thin clone does not hold on disk (it asks git, and the scratch has none), so empty stand-ins were set for them in the scratch. The two files read none of those (their imports: src/data, src/sim/contract, src/sim/boss, their helpers).
+
+**What it does not prove:** the whole of tests/sim/boss over the fifth, or any other file: two files rode. The dry sixth's own ride is floor reader 2's.
+
+## Dec 10, 2026, 11:51 PM MT: THE SAVE'S BANNER LAID (rule BN; the lead's sb40 and sb41; the app builder's lend of 10:59 PM; row O2898, faults 1b and 2b). On the Pause, its prompts and the Victory in the four windows; on the views that give it room; NOT on the World map and the Store but on the upright phone: named, not forced
+
+MANIFEST not moved. Stored rides not moved; none recorded. src/app/core.ts not moved. No button of the Pause touched (O2870); no word of O2851; nothing built on the third finding. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN. Free disk at the end: 1,745 MB.
+
+**The head:** two commits over c123acdfb898d9bb851a76fdad40fb9ac0b7d00e and this report over them. 0645cef11bc41d7fbe55c01f61669a284e72e6b5: the tests alone, RED. 693adf6eef9c1842eaeb242989bc84459c7f083d: the cure. Handed to the screens app builder, who reads it and lays it (his lend). main caf5e0f3 lies under; no merge.
+
+**What is new and where.**
+- src/ui/save-banner.ts (new, the one file under src/ui of the lend): `underSaveBanner(laid, trouble, form)`, `standBanner`, `bannerForm`, `bannerIn`, `ownMoment`. The banner is the notices' own composed part of the window's family and Text size, with its words, icon and buttons; the step a view moves is that part's height and the gap its own form leaves under it (11 on the computer, 8 on the three others: read from the forms, typed nowhere). No new form drawn.
+- src/app/game.ts: the import and two places, after the binder and the review door, the same line at rest of the results. tests/app/helpers.ts `composed`: the same line. Nothing else of game.ts.
+- tests/app/banner-grounds.test.ts (floor reader 6's): the two tests of the Pause turned from `it.fails` to `it`, a note of six lines in its head; their two rows out of tests/tools/skips.list.ts. By the rows' own written word ("the cure that follows it turns the test and takes this row out"). No expect moved. The two tests that ask every screen Main opens stay `it.fails` in the four windows with their two rows.
+
+**The four ways of the law.** OWN: a file that holds the part is left as composed. UNDER, a view: the banner under the header bar's foot and the gap, else in the form's place; what begins at or under that line moves down by the step; a list that scrolls down and a frame that holds one whole get shorter by it; what begins at or under the lowest list's foot is the dock and stays. Laid only where that breaks nothing, and the law checks it itself. OVER, a prompt (a file with a dim layer): the banner last, in the form's place, the prompt not moved (the app builder's own way on the Leave prompt, O2619), never on a control. NONE: the file as it was, with the reason in words.
+
+**THE TABLE, every carried file under each of the two banners: 7,206 cases. own 552, under 548, over 2,050, none 4,056.**
+- OVER in all four families at the three Text sizes: pause, leave_prompt, restart_confirm, end_run_confirm, victory, the buy, refund, abandon and banish confirms, delete_save, import_save, chest, evolution, fusion.
+- UNDER: store, upgrades, outfitter, land_view, loadout on the upright phone alone (store 142 of 184 cases, upgrades 48 of 72, outfitter 40 of 60, land_view 30 of 30, loadout 10 of 12); codex_achievements everywhere; codex_armoury, codex_bestiary and credits in part.
+- NONE, named and not forced: world_map everywhere (no list: its lands lie on a painting, PICK D); store, upgrades, outfitter, land_view, loadout, stable on the computer, the iPad and the sideways phone (reason of the Store: "card preview would end lower than the view ends"); stable on the upright phone too; defeat everywhere (no dim layer; its list has not the height to give, or it has no list); settings everywhere but its own Save group (PICK E).
+
+**FIVE PICKS, each one line to undo, written in the head of src/ui/save-banner.ts.** A: the form is the notices' moment of the first ground that composes one (the Title or Main: the banner at the top of the design box). B: the gap is the least room the form leaves between the banner's foot and a control under it. C: over a prompt it may lie on the panel's crest and head word, never on a control. D: a map (`clip: true`) gives no room. E: a screen the notices compose themselves (the Settings) is left to its binder; the notices' file of that ground holds the Settings whole with the banner inside the panel and the tabs and rows moved down (READ).
+
+**WHAT PICK C COSTS, for the lead to rule, with stills.** The kit's own word in every notice form (`proposals`): "The moment is the parent view built whole with the banner of rule BN on it, and nothing drawn over it. Why: the banner moves the view down by its height, so only the parent can lay it truly." In the form's place the banner reaches into the panel: Pause 23.5 units on the computer, 22 on the iPad, up to 45 on the upright phone, 39 on the sideways phone; Victory 49 on the computer, 32 on the iPad, 61 to 105 on the upright phone, 34 to 39 on the sideways phone. SEEN in the stills of the built page: on the Pause the crest is under the banner and the word PAUSED is whole; on the Victory of BOTH phones the upper half of the word VICTORY is under the banner. No prompt has the room to move down instead (MEASURED: on no file of the Pause, the Victory or the Settings is the room under the panel as great as the reach). A panel composed for the banner is the kit's piece.
+
+**RED FIRST.** On the tree of 0645cef1 (the tests, no law, no hook): tests/app/banner-laid.test.ts 17 failed of 17; tests/ui/save-banner.test.ts does not load (its law is absent). A FIRST DRAFT OF MINE CAUGHT: 5 of the 17 were green before the cure (the press of an offer is the core's half, built already; the Title moves under its own banner), so each got the clause that asks this piece, and went red.
+**A HOLE THE LAW'S TEST FOUND IN THE LAW:** on credits of the computer (12 cases) the moved panel's crest hangs out of it into the banner. The law now refuses a view where any piece, or a piece that hangs out of one, would stand where the banner does.
+**TEETH, 12 changes of the law ridden one by one against tests/ui/save-banner.test.ts: 11 CAUGHT, 1 STOOD.** The one: the check "no two pieces meet that did not meet before" taken out. No carried file fails that check alone today; the test holds the clause on what is laid.
+
+**GREEN on the tree of 693adf6e.** tests/ui/save-banner.test.ts 23 passed. tests/app/banner-laid.test.ts 17 passed. tests/app/banner-grounds.test.ts 12 passed, 8 expected fail (was 8 and 12). A selection of 27 files alone, niced (every test file of tests/app that makes a trouble of the save, with results, view-victory, flow and the law's): 538 passed, 8 expected fail, exit 0. tsc 0. `node tools/skips.mjs --check` PASS (154 places, 154 rows). `node pipeline/parts.mjs --check` PASS.
+**THE BUILT PAGE of 693adf6e, read by the tools builder's tool of 2f2c6e7c (kept in /tmp, the tree untouched).** Window wide: exit 1, "FAULT: 1 of 5 at fault (2b); 4 met" (on c123acdf: 2 at fault, 3 met). 1b MET: "the notice shown, Take over offered". 2b: "the notice on title, main, pause, victory, settings; NOT on map, store". In the three touch windows the tool ends 2 by its own "2b NOT READ: pause was not reached"; in each of them 1b is MET, the Victory holds the two offers, and on the upright phone the Store holds them.
+
+**NOT RIDDEN:** tests/ui whole, tests/app whole, the whole npm test, the page check (no whole run under 2,400 MB, sb40). The other half of 1b (RESUME and RESTART dead on the old tab with no word why) stands: O2870, the lead's.
+
+**TOLD TO ME TONIGHT, not cured on this line.** Floor reader 2 (11:21 PM) and the roles' builder (11:25 PM): tests/sim/boss/bombardier-la8-chain-edges.test.ts (12 of 13) and bombardier-la6-stand-edges.test.ts (1 of 3) are red on the join with the fifth, green on my head; the cause is the fifth's 9e1e3621 (a lane's shape kind 'capsule' turned 'box'); two words in two lines turn them, right over the fifth and red over main. STATED by them; the lead rules where. Floor reader 10 (11:46 PM), row O2978: a red test on 46bf4fbf for the third finding; I answered yes, the red is true, and built nothing (sb40). Floor reader 4 (11:32 PM): a second `let` in core.ts asked; YES under five bounds, to land only on the joined sha after the lead's word on what the confirm does. The core math builder (11:42 PM) and G2 (11:30 PM): lines inside their lends, read.
+
+## Dec 10, 2026, 10:52 PM MT: THE 9 REAL PLACES (the lead's sb36): 7 HELD, 2 NAMED AND LEFT; the clash with the fifth round cured; one count of the sweep corrected. ONE head over 9f143638, tests alone
+
+MANIFEST not moved. Stored rides not moved; none recorded. No line of src moved. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN. Free disk at the end: 1,951 MB.
+
+**The orders:** sb36 of 10:13 PM MT ("hold the 9 real places in a next head, tests alone, a failing change first for each as before; where a place cannot be reached without a piece you did not build, name the owner of that piece and leave it. The three clauses of the bound are ridden again on this head when the disk allows, and the count named."); sb39 of 10:39 PM MT ("YES: make your side of tests/sim/boss/breaker-la8.test.ts letter for letter the fifths in your next head").
+
+**The head:** 5e258a8b0ecd0832ca5bd625ac04d0c30f664c57, ONE commit of tests over 9f14363829807e4a5d410b630b958c88a95e0cc4 (5 files: 1 new, 4 changed), and this report over it. main caf5e0f3 lies under it as before; main was not merged again (the disk warning on a merge of main in a thin clone stands).
+
+**THE 9 PLACES.** Each held place: the one line changed in a scratch copy, the new test ridden against the copy and seen RED, then green on the tree.
+- HELD, bombardier-la6.ts l.125, l.224, l.215 (changes 11, 78, 62): tests/sim/boss/bombardier-la6-stand-edges.test.ts, new, 3 tests. Change 11 reds test 1; 78 reds tests 1 and 2; 62 reds test 3.
+- HELD, runner-la8.ts l.337 (change 284, `p.x - ring.x` turned `p.x + ring.x` in the spoke's offer of `nearest`): one test more in tests/sim/boss/runner-la8-rail-edges.test.ts. WHY IT STOOD (MEASURED by a probe): the older test of the twins carries its chariots off the rails at twelve places AFTER its herded ride, and from its third place on both chariots are `leaving` (phase gone, the ride for the gate): only the north spoke and the first diagonal were truly asked, the east and west spokes never. The new test asks each of the twelve places on a fresh pair, 4 seconds into the fight, and expects `leaving` false on every tick. The older test is left byte for byte as it was (the diff of the file is 73 lines added, 0 taken).
+  A STAGE OF MY OWN FIRST DRAFT, found and mended before the head: with the knight on the ring's middle and the chariot carried onto an exact diagonal, the two ways along the outer circle lead as far from him and the last digit of a sum chooses; the twins parted there (2 of 4 diagonals). No rule names that tie; it is a tie of the test's stage, not a fault of the game. The knight now stands off the ring's lines of evenness and the place leans 3 to 4.
+- HELD, runner-la8.ts l.369 and l.485 (changes 337, 428, `own.up = false` dropped in `leave` and at a visit's end): two tests more in tests/sim/boss/runner-la8.test.ts. I wrote at 10:09 PM that these needed a seam asked out of the role's order. WRONG, and taken back: both are reached through the role as it is built (MEASURED). A chariot tipped on the inner rail with the knight across the ring and carried off it holds `up` true until `leave`; and on the tick it takes the spoke out of a tipped visit the state holds `up` true for one tick under the change. The state is what a save holds on that tick.
+- HELD, warlord-la8.ts l.245 (change 104, the unit of a knight at no distance): one test of four rows in tests/sim/boss/warlord-la8.test.ts (the rings come to stand with the knight on the square's very middle, each side open in turn: the side open now stays, no turn). The change reds 3 of the 4 rows (east, south, west); the north row is green under it, the changed unit pointing south, and stays as the fourth side of the rule.
+- NAMED AND LEFT, the owner the roles' builder (/root/boss_roles_builder, src/sim/boss/bombardier.ts): bombardier-la6.ts l.207 (change 36, `!hammer || loop.phase === 'start'` turned `&&`): the role's start lasts one tick (`begin` lays `until: 0`) and the Hammer Warden is laid on that tick, so a standing Hammer Warden never meets the phase 'start'. And l.212 (change 46, `phase === 'windup'` turned `!==` in `busy`): only the Keg Lob winds up (bombardier.ts l.1030, `kit.lob.windupS`), and no attack of the Hammer Warden's own ever stands in a wind-up. Both lines guard a state the role as built never makes; a test would need a role that does. READ, not proven by a ride of every fight.
+
+**THE CLASH WITH THE FIFTH ROUND (floor reader 2's mail of 10:21 PM, sb39).** tests/sim/boss/breaker-la8.test.ts is now byte for byte the file of the fifth's e3dc185275e7b414e54a43262717b729a55b035a (`cmp` says the same; read at GitHub with no pack). Their `near(got, want)` asks a difference under NEAR (0.001); my `CLOSE = 3` asked under 0.0005. That is a hair WIDER than what I handed at 10:09 PM, said plainly; it is the text the fifth round measured, and the teeth below did not change. src/sim/boss/breaker-la8.ts is byte the same on both heads. The file: 39 passed.
+- Teeth ridden again, all 186 changes of breaker-la8.ts against the four files breaker-la8*.test.ts: CAUGHT 171, STOOD 15 (5 equal, 10 edges). No change my text caught stands under theirs.
+
+**ONE COUNT OF THE 10:09 PM HAND CORRECTED: 347 HELD is 346, 71 EDGES is 72.** breaker-la8 change 64 (l.203, `far + shape.r >= ring.r` turned `>`) was written "caught" by the harness on a ride that ended with a non-zero exit and NO failing test named. Ridden again alone it STANDS: it is an edge (a distance exactly at its bound, a float tie no rule names), of the same kind as the 9 edges of that file. THE CAUSE, mine: the harness wrote "caught" for any non-zero exit. I then read every verdict of the sweep that names no failing test: 7 more (breaker-la7 121, runner-la8 444, skylord-la7 19, breaker-la8 126, marksman-la7 25 and 26, warlord-la8 368). Each ridden again alone: the first three red with a test named; 126 red (37 of 39 tests); 25 and 26 a loop that never ends (2 errors, 40 s); 368 a hang of 400 s. So of 3,043: CAUGHT 2,319 and 3 by a hang as said; STOOD 721 = 346 held + 257 equal + 37 guard + 72 edges + 9 real, and of the 9 real now 7 held and 2 named.
+- A LESSON KEPT: during the ride of the 186 I ran single files beside it, and 8 of its verdicts came back with no test named. All 8 were ridden again ALONE and are red by a named test or a failed file. A ride of teeth is alone too.
+
+**THE BOUND OF PICK (b), ridden again on 9f143638 (mailed 10:22 PM).** tests/app/banner-door.test.ts 48 passed; the bound's three clauses 3 passed. Teeth in a scratch copy of core.ts (no line of core.ts touched), 10 changes: 9 CAUGHT, 1 EQUAL (`landAsked` dropped: never true without `wanted`), 0 stood. Six are caught by the bound's own clauses, three by other tests of the file. My alarm of 10:17 PM ("0 caught of 3") was WRONG: I had ridden three lines that are not the rule's. Taken back by mail at 10:22 PM.
+
+**LENDS OF src/app/core.ts ANSWERED TONIGHT (none written by me).**
+- G2, `exported`, YES at 10:12 PM under five bounds: (1) `if (saveForm() !== null) return;` stays above both ways (row O2812); (2) no name typed: the paused form's name composed of GROUP, FROM_PAUSE, EXPORT_DONE and the build's mark by a named const; (3) the paused way only where `menu.moment` is the paused group's own and the family holds the form; (4) nothing else touched (`sync`, `settingsMoment`, `bannerHere`), banner-door and banner-grounds green on his head; (5) his head owes tests/app whole, tests/ui whole, and `rg -c "slot "` printing nothing.
+- Floor reader 3, six small cures (afterEnd, the `ui.controllerLost` branch of `act`, the Back of four prompts, the first Defeat's hint, the cap row's side): my answer at 10:42 PM was NO, I hold none of those places and no line of core.ts open; write, keep off the lends beside you.
+- Floor reader 4, one line in `handRest` (row O2926): YES at 10:42 PM under five bounds (a `let` of the closure spent in `act`'s `finally`; ONE mark with the core math builder's `tapped`; no name typed; `handRest`'s answers unchanged; a bare act takes the chest as before).
+- Core math builder's head e50e5aa23bd47cd881a757af5b3d88a937ec1157 (STATED by him, 10:50 PM): tests/app whole 234 files, 3,350 passed; tests/ui whole 401 passed, 1 failed on his sixth commit, the seventh mends that one test line and tests/ui whole was NOT ridden again after it. Not read by me.
+
+**THE DISK (sb36 to sb38).** 1,302 MB at 10:12 PM. The logs the sweep's counts stand on packed into /home/user/sweep-sb33-and-kept.tar.gz (4 MB, 189 entries); /tmp/g removed whole; `git prune-packed`; by sb38 dist (157 MB) and out/work/dist-review (154 MB) removed; the pictures of out/work and the browser kept. 1,955 MB at 10:17 PM, 1,951 MB now. The prober's sparse cut of assets-src: YES from me and from the lead (sb39, sa79); it waited on the prober's go naming this head, and at 10:52 PM the prober HELD it (STATED by him: floor readers 10 and 9 do not hold the originals, so the gate would have no seat for a whole run; the lead rules again). Nothing of the list is changed; the 12 lines stand.
+
+**OPEN, not built here.** The tools builder's two faults of 10:42 PM on the saves' line (1b: the old tab after a take over stands on Pause with no notice and dead buttons; 2b: the notice is not on Pause, Victory, the world map, the Store): READ, not ridden by me. 2b is the ground the rows O2851 and O2870 ask the lead to rule; 1b is new to me. Both wait on that ruling and are my next piece if it says so.
+
+**WHAT RAN ON 5e258a8b (MEASURED):** the 17 files tests/sim/boss/{bombardier-la6,runner-la8,warlord-la8,breaker-la8}*.test.ts: 432 passed, 0 failed, exit 0. `tsc --noEmit` exit 0, no line. `node tools/skips.mjs --check` PASS (156 rows). `node pipeline/parts.mjs --check` PASS. `rg -c "slot " src/app/core.ts` prints nothing.
+**WHAT DID NOT RUN:** the whole npm test; tests/app whole; tests/ui whole (no line of src or of core.ts moved); a build; the page check; a browser.
+
+## Dec 10, 2026, 10:09 PM MT: THE SWEEP OF MY OWN RULES (the lead's sb33), the signatures of lands 6 to 8, and the bound of pick (b) of the banner's door (sb35). ONE head over 4b1a6e8d, tests alone
+
+MANIFEST not moved. Stored rides not moved; none recorded. No line of src moved. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN. Free disk at the end: 1371M (1,374 MB at 8:51 PM; no fetch, no build, no whole folder, no merge of main: sb30 to sb35).
+
+**The orders:** sb33 of 6:35 PM MT: "a sweep for untested places in your own rules; change one line at a time in a scratch copy, ride the one file that should catch it, and hold each gap with a test; a place that stands on a fault of the game is named to me and not cured. One head, with the counts of caught and stood." sb35 of 8:51 PM MT: the four picks ruled, the bound on pick (b) "one clause, in your next sha", "Say df."
+
+**The head:** 69e42daa37ac156106c11acf354635f63b9720db, ONE commit of tests over 4b1a6e8de894f48cb2872c2c37ba318f23d1ce8b (the unscathed-block cure, over a9287b53, over b147e9bb; main caf5e0f3 under it, not merged under again: the DISK WARNING). This report is one commit over it and moves no code. 20 files: 17 new test files under tests/sim/boss/ (197 tests), and three of mine changed: tests/app/banner-door.test.ts (3 clauses more), tests/sim/boss/breaker-la8.test.ts and tests/sim/boss/breaker-la7.test.ts (a fault of the tests cured, below).
+
+**THE COUNTS OF THE SWEEP.** What was swept: the 18 signature files of my seat as SIGNS B, src/sim/boss/{bombardier,breaker,marksman,runner,skylord,warlord}-la{6,7,8}.ts. In a scratch copy (the tree's file was never changed; vitest was pointed at the copy), one line was changed at a time: a sign of a sum turned, a relation moved by its tie, a number moved by one, a true turned false, an and turned or, a += turned -=, a floor turned ceil, a line of one statement dropped. For each change the test files of that signature were ridden.
+- 3,043 changes. CAUGHT 2,319 (a test went red), and 3 more caught by a hang (the ride never ended: a loop that no longer ends). STOOD 721 (every test stayed green).
+- Of the 721 that stood: **347 HELD** now, by the 17 new files (each change ridden again against the new file in the scratch copy and seen red); **257 EQUAL** (no test can tell the change from the tree: the reason of each is below); **37 GUARDED BY THE DATA** (the change differs only for a number the game's data does not hold, each named below); **71 EDGES** that are exact ties or unreachable (a > against a >= where two floats would have to agree to the last bit, and the like; no test written, each named below); **9 PLACES LEFT UNHELD**, real, each a stage I did not build (named below, last of this section). Open: 0.
+- **A place that stands on a fault of the game: NONE found.** Every change that stood was read and given its reason (the list below); in none did I find the game doing a wrong thing. That is my reading of 721 places in one evening, not a proof.
+
+**THE 9 LEFT UNHELD (real, named; no cure of the game is owed, a test is):**
+- bombardier-la6.ts: l.125 and l.224, an and turned or (a stand of the Cannon Warden that is not the Slam's wait; the Slam's wait with the Hammer Warden no farther out than the ruling's length); l.207, an or turned and (the start lasts one tick in the fixture); l.212, === turned !== on 'windup' (decides only in the barrel's wind-up, not ridden); l.215, an and turned or (a barrel burst while its attack is still under way and the Hammer Warden in its reach). 5.
+- runner-la8.ts: l.337, p.x - ring.x turned p.x + ring.x (every fixture's ring lies at nought: the sign stands until a twin on a moved ring is ridden); l.369 and l.485, `own.up = false` dropped (a visit to the inner rail that ends and the next begins with the role not asking tips between). 3.
+- warlord-la8.ts: l.245, the unit of a knight at no distance (the knight exactly on the square's middle, where the Hierarch's own body stands). 1.
+The lines of each are in the list below under the words "(not held)". I hold them in a next head if you want them; I did not hold the head for them.
+
+**WHAT THE OLD TESTS DID NOT STAND ON (the kinds of gap, each now held):**
+- the second axis and the ring's own place: nearly every fixture had its ring at 0,0 and its line due east, so a sign on a y-part or on ring.x / ring.y answered the same. Held by twins on a moved ring and by stages askew of both axes (breaker-la7-askew-edges, warlord-la8-moved-edges, bombardier-la6-askew-edges, runner-la8-rail-edges, marksman-la7-arch-edges, skylord-la7-edge-places);
+- the edges of a rule's own measure: a hair inside and a hair outside (every *-edges file);
+- rule 2 of addendum 014 with a solid a hair deep whose spine crosses the square, and one as deep as the rule's width; rule 1's PICK where two places as far lie in one ring of the net (warlord-la8-moved-edges, warlord-la8-mark-shapes);
+- LA8 l.171 "comes in through the open side" at a corner of the square, at both ends of all four sides (warlord-la8-moved-edges);
+- LA7 l.53/l.56, the Standing Stone's strip: asked of the seam with the Boggart at every turn about a stone by the wall and one prop at a time over a net of the whole ring, each answer judged by the test's own look (breaker-la7-askew-edges).
+
+**A FAULT OF TWO TEST FILES OF MINE, found by the sweep and cured (tests only):** tests/sim/boss/breaker-la8.test.ts and tests/sim/boss/breaker-la7.test.ts handed `toBeCloseTo` the helpers' NEAR, which is a LENGTH (a thousandth), where toBeCloseTo takes a COUNT OF DIGITS after the point. Read as a count it is no digit at all, and two lengths half a length apart passed for one. Now a named `CLOSE = 3` in each (three digits: within the helpers' NEAR). Both files green after the cure (39 and 40 passed); in breaker-la8 the cure itself caught one change that had stood. No expect of another owner's test moved.
+**A fault of a stage of my own new test, found and mended before the head:** in warlord-la8-moved-edges a prop stood at an exact tie of the rule's width, so the moved twin differed by one step of the search from the ring at nought (floats); the prop was moved off the tie. And one clause of breaker-la7-askew-edges was green for the wrong reason (no strip for want of room for the knight, not for the corner outside the wall); found when its change still stood, and rewritten as the net of every turn, which sees the corner of each hand alone.
+**A note on bombardier-la7 (no fault):** under the kit's numbers a Cap Lob's ring is in flight from the first throw to the last burst, so l.115 to l.117 decide only in the next lob's wind-up; held there.
+
+**THE BOUND OF PICK (b) (sb35: "from each of the two plates, every press that leads to a screen that is no live play leads to a screen that carries the banner and its cue. If no clause of banner-door holds that yet, one clause, in your next sha"):** no clause held it. tests/app/banner-door.test.ts, describe "the bound of the pick (b), the two plates", 3 clauses; the file 48 passed (48). Teeth: with the door changed in a scratch copy of src/app/core.ts, 2 of the 3 went red and 1 stayed green. That is MEASURED at about 8:55 PM MT when the clauses were written and is carried here from my notes; it was NOT ridden again on this head, and my notes do not say which line of the door was changed, so which clause stayed green and why is UNKNOWN here.
+
+**THE FOUR PICKS OF sb35, each RULED YES by the lead, each undone in `bannerHere` (src/app/core.ts) alone, with its plan line:**
+- (a) Controller lost says none; its one press clears the interruption and the screen under it says the banner again. Exact rules l.193 (I5).
+- (b) The wait for a land, the plate of a land that did not load and the plate of a thrown loop say none, WITH THE BOUND above. Narrower than the letter of GAME-PLAN-systems.md l.576 ("Any screen, but it is not drawn over live play") and of sb34; it stands on the bound, now held by the three clauses.
+- (c) A moment shown from outside (`fixed`) and a stored ride played back take no press and say none. No plan line names these two; the pick stands on the lead's YES of sb35 alone.
+- (d) While Save and leave is on its road to the store the banner stands and its offer takes no press. Exact rules l.103 (G6).
+
+**df (sb35 "Say df"):** 1371M free at 10:09 PM MT. It was 1,374 MB at 8:51 PM (STATED in sb35) and 1,370 MB at 9:38 PM (read then). Under your line of 1,600 MB: no build, no whole folder, no fetch, no merge of main was done.
+
+**Other hands of this stretch:**
+- unscathed-block (the rider's red of 8:43 PM): 4b1a6e8d (one test file over a9287b53), and by the landing builder's ask of 8:46 PM the same file as ONE child of aab567c12d10895effef722df300c27f1e3c8214: df3eb86d5ba4e927c3359e0cba9d9c42bbbf57e4 (tree 41053682a59ed588b977a18567b4c854c15dbc91) on agent/signs-b-unscathed, laid by the git data API with no pack; NOTHING ridden on it by me. The keeper's row for turning its lines exact once main holds the rider's cure: O2942 (rev 277), mine, waits on the landing.
+- the core math builder's ask of 9:07 PM (cm192/cm194, one more line of core.ts in `handLift`): answered YES with four bounds; no line of mine moved.
+
+**MEASURED on 69e42daa, niced 15:** tsc --noEmit 0 errors; `node tools/skips.mjs --check` PASS (156 rows); `node pipeline/parts.mjs --check` exit 0; `rg -c "slot " src/app/core.ts` prints nothing; ONE list of 49 named files (the 48 files tests/sim/boss/*-la[678]*.test.ts, old and new, and tests/app/banner-door.test.ts): 49 passed (49), 1,072 passed and 3 todo (1,075). That list rode with no other test, ride or build beside it on this machine; while it rode I ran a counting script over the sweep's logs and read files. After it one comment of breaker-la7-askew-edges.test.ts was widened: that file ridden again, 38 passed (38), and tsc again 0 errors.
+**NOT RUN, and why:** no build and no page check (under 1,600 MB); no whole folder (tests/app whole and tests/ui whole NOT ridden: this head moves no src, and core.ts least of all); main not merged under again (caf5e0f3 stays under it); tests/data/mutation-pictures.test.ts not ridden (a thin clone's). The rides of the sweep itself rode up to five beside each other and beside my other work: its counts are of single files, none a whole run.
+
+**THE LIST: every change that stood and is not held, by file, with the lines of the file at this head and the reason.** "equal:" no test can tell it; "GUARD": only for data the game does not hold; "EDGE": an exact tie or a place not reached; "(not held)": left, see above.
+
+**bombardier-la6.ts**: 164 changes, 134 caught, 30 stood; of the stood 7 held, 23 written down.
+- held by: bombardier-la6-askew-edges.test.ts (7)
+- l.118, 158, 288, 346 (6): GUARD: a guard of a state the role never hands this line in a fight (no ring or a ring not locked, a warden gone, no second body kept)
+- l.119, 355 (4): GUARD: on the data: the ring's radius less the Slam's length is more than one length, and Walk is more than one length a second
+- l.125, 224 (2): EDGE: decides only in a stand of the Cannon Warden that is not the Slam's wait (#11), or in the Slam's wait with the Hammer Warden no farther out than the ruling's length (#78); neither stage was built (not held)
+- l.166, 218, 224, 228, 351 (5): EDGE: an exact tie of two lengths, a place no ride of the fixture reaches
+- l.207 (1): EDGE: the start is one tick in the fixture, the tick he is laid: no tick of a start finds him standing (not held)
+- l.212 (1): EDGE: decides only in a wind-up of the Ingot Bowl, the Slam or the barrel; the first two have none in the kit and in a rest the attack's name is empty; the barrel's wind-up was not ridden (not held)
+- l.215 (1): EDGE: decides only where a barrel has burst while its attack is still under way and the Hammer Warden stands in its reach; not ridden (not held)
+- l.297 (2): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.358 (1): equal: the role reads that the answer carries the word plain, never its value (bombardier.ts l.1262)
+
+**bombardier-la7.ts**: 124 changes, 93 caught, 31 stood; of the stood 10 held, 21 written down.
+- held by: bombardier-la7-bud-edges.test.ts (10)
+- l.99 (2): GUARD: only a bud_grow_s of nought makes grows equal born; the data's is above it
+- l.115, 116, 117 (10): under the kit's numbers a ring of a Cap Lob is in flight from its first throw to its last burst (throws 24 ticks apart, a ring's life longer), so L115-117 decide only in the next lob's windup, where the lob before is judged a windup late and the wilt falls at the same rest
+- l.186, 207 (2): an empty list: the loop under the guard runs no turn
+- l.224 (2): beatTick makes the wilt a stand on its first tick: the tell and strike seconds of the beat are never read
+- l.232 (1): one signature a land: no other beat of that name; a wilt's began is its own
+- l.234 (3): beatTick is asked on the wilt's first tick alone, where left is all of wilt_open_s, above 1 s
+- l.234 (1): the Bombardier's host spills no coins (beat.ts: coins calls host.spill, the Runner's alone)
+
+**bombardier-la8.ts**: 224 changes, 164 caught, 60 stood; of the stood 33 held, 27 written down.
+- held by: bombardier-la8-chain-edges.test.ts (18); bombardier-la8-file-edges.test.ts (15)
+- l.109, 200, 316, 317, 347, 348, 361 (16): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.152 (1): the first of POINTS is overwritten at the loop's first step: which point starts as best has no reader
+- l.187 (1): room 0 lays no place and answers null either way
+- l.202, 313 (2): EDGE: differs only where a measured length equals another to the last bit (a place exactly on the clearance, a look exactly on the chain's line, a crossing exactly on the chain's far end); no rule names that side; not held
+- l.233 (2): a file's number is a body's id, and ids count from 1 (src/sim/contract/state.ts, nextId): never 0
+- l.311 (1): EDGE: differs only where the last look lay off the chain's line by exactly 1, to the last bit (where it lay on the line both give the look itself); no rule names it; not held
+- l.348 (1): the haul's side is written again on the next line, before any reader
+- l.376 (2): a hazard's id counts from 1 (src/sim/contract/state.ts, nextId): never 0
+- l.379 (1): the haul's hazard is found only where its clock exists: the two words are true and false together
+
+**breaker-la6.ts**: 79 changes, 50 caught, 29 stood; of the stood 22 held, 7 written down.
+- held by: breaker-la6-seam-edges.test.ts (22)
+- l.106, 162 (2): a crack's id has no reader in src: the ids need only differ, from 0 or from 1, counted up or down
+- l.164 (1): the return dropped falls on the next line's return: the attack is the Charge, no Smash
+- l.177, 211 (2): a crack whose hot time ends on this very tick: its hazard ends on this tick by its own endAt and the tick seam spends it; its times are the same either way
+- l.196 (2): a hazard's id is never 0: the state counts them from 1 (contract, state.ts nextId)
+
+**breaker-la7.ts**: 214 changes, 130 caught, 84 stood; of the stood 46 held, 38 written down.
+- held by: breaker-la7-askew-edges.test.ts (46)
+- l.95 (6): equal: the first values of the signature's own bag are written before they are read: armed, x and y by locked in the second place before any plant; passed, tantrum, lee and mark by the Quake's shelter (unsheltered) before its tick; lee is null till then, so mark and passed are not read
+- l.110, 127, 183, 308 (7): equal: armed is put down by plant or by the second Charge's struck before the stone is hauled, and locked writes it anew in the second place before any plant reads it
+- l.120 (4): equal: a place inside the ring has disc over nought; where disc is at most 1 or the way to the circle under 1 the line has too little room behind the stone (the stone's far side lies over 1.2 + 0.75 from the Boggart), so no strip either way
+- l.126 (1): equal: plant is asked on each live tick of the Smash; after the first the stone stands, or no room was found and the same place is asked again with the same answer
+- l.139 (1): GUARD on the data: ring.r less the stone's half is 5.25, over 1
+- l.140 (1): equal: at the exact tie the stone is put where it stands already
+- l.181 (1): equal: lee is not null only from the Quake's own tell to its struck, and no other attack locks between; a Quake with no strip writes a mark the tick does not read (lee null)
+- l.185 (1): GUARD: the second place holds the Smash or the second Charge alone, and a Charge's mark is no circle
+- l.235, 236 (2): equal: both hands are tried, and / side is * side for 1 and -1
+- l.237, 255, 280, 288 (5): EDGE: an exact tie of two lengths (a corner exactly on the wall, the knight exactly on the strip's edge or its near end, a band's edge exactly at the stone's far side, room for exactly the knight's body): differs only where two floats are the same to the last bit (not held)
+- l.274 (2): GUARD: the ids of marks begin at 1 (state.nextId.hazard), so no mark has the id nought
+- l.297, 329 (4): equal: hauled says unsheltered at every loop's opening, before the next Quake's tell, and struck puts lee and mark down
+- l.298 (1): equal: with return dropped the next line returns on the attack (a Quake is no Charge)
+- l.300 (1): equal: a first Charge's struck, or a Smash's, then asks plant with armed false or the stone standing: nothing is planted, and armed is put down as it is
+- l.323 (1): equal (MEASURED in the plain form by a probe, tick for tick the same to the next loop's tell, with a strip and with none): a beat of no seconds whose resolved says null goes on as after the attack (breaker.ts, after)
+
+**breaker-la8.ts**: 186 changes, 112 caught, 74 stood; of the stood 60 held, 14 written down.
+- held by: (a hang) (1); breaker-la8-drum-edges.test.ts (58); breaker-la8.test.ts (1)
+- l.177, 237 (2): way is 1 or -1: a product by it is the quotient by it
+- l.182, 188, 223, 225, 241, 303, 314, 362 (9): EDGE: a body or the ring touched exactly, a distance exactly at its bound, a line exactly between the axes, the fight's end on the very tick a lying drum's time ends: a float tie no rule names
+- l.235 (1): steer 0 gives along 0, which returns on the next line
+- l.236 (1): roll 0 has returned on the line before
+- l.250 (1): under the data's numbers a knight who can push is within the line's distance: shown already
+
+**marksman-la6.ts**: 82 changes, 67 caught, 15 stood; of the stood 7 held, 8 written down.
+- held by: marksman-la6-groove-edges.test.ts (7)
+- l.89, 90, 103, 146, 150 (7): equal: the same answer on every state the role hands this seam (read line by line, sb33 triage)
+- l.150 (1): EDGE: an exact tie of the bolt's bearing with the half arc, a place no ride of the fixture reaches
+
+**marksman-la7.ts**: 213 changes, 180 caught, 33 stood; of the stood 19 held, 14 written down.
+- held by: marksman-la7-arch-edges.test.ts (19)
+- l.201, 229, 230, 338, 339, 340, 341, 342, 343 (10): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.279, 420 (2): EDGE: differs only where a measured length equals a sum to the last bit; no rule names that side; not held
+- l.367 (1): -0 for -1: no body has id 0, ids count from 1 (src/sim/contract/state.ts, nextId)
+- l.421 (1): the return dropped falls on the next case's first line, which returns: every clock set there lies after this tick
+
+**marksman-la8.ts**: 181 changes, 154 caught, 27 stood; of the stood 5 held, 22 written down.
+- held by: marksman-la8-fan-edges.test.ts (5)
+- l.101 (1): a shot owed is never seen with tries of nought: before sets tries with it, or clears the shot
+- l.105 (1): a type's index in an annotation: no code of the ride
+- l.107 (3): GUARD: a step of nought degrees or under one; the data's is an eighth of a turn
+- l.122 (1): GUARD: a step wider than two whole turns
+- l.143, 145, 205 (6): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.180, 216, 217 (4): the shot's name is left stale with tries of nought: the next ask is of another step of the loop and sets both anew; haloOf says turns either way
+- l.199, 202 (2): EDGE: a way exactly the time's walk, a place exactly on the wall's line for the body: the same place but for the rounding
+- l.201, 202 (3): a distance is never under nought, and beyond most it is above 1 in every ring a body fits (GUARD of a ring no wider than the body by a length)
+- l.219 (1): the role reads the answer by 'skip' in it, not by its value
+
+**runner-la6.ts**: 72 changes, 58 caught, 14 stood; of the stood 0 held, 14 written down.
+- l.97, 193 (2): watch is asked twice a tick (tick, shies) and the second look finds what the first left: the same state
+- l.100, 101, 102 (3): GUARD: a data set that names one of greed_coins and greed_window_s and not the other, or neither; the data names both
+- l.112, 113, 115 (3): EDGE: a coin of another's on a puddle's very place (within 1e-9), two puddles on one place, a coin exactly 1e-9 from it
+- l.119 (2): the puddle is laid by cooled after the tick's one look, so its first look is a tick after it hardened, where tick > at holds
+- l.171, 172 (2): GUARD: the data's coin is worth 1 (times and by are one); a puddle of nought coins
+- l.181 (2): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+
+**runner-la7.ts**: 64 changes, 61 caught, 3 stood; of the stood 0 held, 3 written down.
+- l.79 (1): a half turn on is a half turn back: the same unit but for the rounding
+- l.122 (1): where the changed line writes until and the first does not, the next line finds the stretch broken and drops it
+- l.167 (1): EDGE: the knight's middle exactly his body's radius from the shadow's head
+
+**runner-la8.ts**: 459 changes, 339 caught, 120 stood; of the stood 37 held, 83 written down.
+- held by: runner-la8-rail-edges.test.ts (37)
+- l.122, 149, 167, 172, 178, 326, 455, 460, 461, 503 (22): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.147, 156, 167, 172, 217, 239 (6): equal: a leg's way is 1 or -1, so the changed line gives the same number
+- l.158, 170, 178, 312 (6): equal: times against over a number that is 1 or -1
+- l.167, 178, 189, 261, 265, 270, 273, 277, 280, 281, 335, 338, 346, 471 (20): equal: read line by line (sb33 triage): the changed line gives the same answer on every state the seams hand it
+- l.262, 265, 273, 277, 314, 315, 324, 338, 357, 360, 452, 473, 495 (21): EDGE: an exact tie within SAME, or a count one past the last point, a place no ride of the fixture reaches
+- l.337 (1): EDGE: the ring lies at nought in every fixture of this base: a sign of ring.x stands until a twin on a moved ring is ridden (not held)
+- l.369, 485 (2): EDGE: decides only where a visit to the inner rail ends and the next begins with the role not asking tips between the two; no ride of the fixture does it (not held)
+- l.401, 445 (5): GUARD: a guard of a state the seams never hand this line (no ring, no body, off the rails with a leg)
+
+**skylord-la6.ts**: 82 changes, 74 caught, 8 stood; of the stood 4 held, 4 written down.
+- held by: skylord-la6-slab-edges.test.ts (4)
+- l.136 (4): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a mark asks (the + 0 is there to make a -0 a 0)
+
+**skylord-la7.ts**: 99 changes, 78 caught, 21 stood; of the stood 15 held, 6 written down.
+- held by: skylord-la7-edge-places.test.ts (15)
+- l.135 (1): the some() only guards a filter that gives the same list either way
+- l.157, 209 (4): zero-sign
+- l.207 (1): EDGE: a root of exactly nought: the Moth's line touches the wall's line for its body at one place
+
+**skylord-la8.ts**: 90 changes, 83 caught, 7 stood; of the stood 0 held, 7 written down.
+- l.100, 101 (2): with no ring the next line asks for a ring and takes neither number
+- l.102 (1): at out equal to most the place drawn in is the place itself
+- l.102 (2): GUARD: only a ring no wider than its Skylord's body and a length tells them apart; the data holds none
+- l.102 (2): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+
+**warlord-la6.ts**: 65 changes, 62 caught, 3 stood; of the stood 1 held, 2 written down.
+- held by: warlord-la6-back-edges.test.ts (1)
+- l.153 (2): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+
+**warlord-la7.ts**: 97 changes, 78 caught, 19 stood; of the stood 8 held, 11 written down.
+- held by: warlord-la7-feet-edges.test.ts (8)
+- l.96, 97, 109, 141, 142, 143, 144 (10): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.139 (1): the two feet change names; nothing asks which is the first (the rider's stand reads wide alone)
+
+**warlord-la8.ts**: 548 changes, 405 caught, 143 stood; of the stood 73 held, 70 written down.
+- held by: warlord-la8-mark-shapes.test.ts (40); warlord-la8-moved-edges.test.ts (33)
+- l.157, 273, 274 (4): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.202 (1): a capsule of no length: its two ends are one place, so the end the foot is put on (0 or 1 of the way) is the same place
+- l.245 (1): a knight on the place itself: every facing is then not a number, the sort leaves the order as it was, as with every facing nought
+- l.245 (1): EDGE: the knight exactly on the square's middle (d of nought): the Hierarch's own body stands there, and facing is nought on every side either way but by the one made-up unit (not held)
+- l.275, 314, 323, 326, 342, 348, 353, 359, 408, 410, 411, 412, 413, 421, 422 (18): EDGE: an exact tie of two lengths (a place exactly at the rule's width, on the square's very edge, or a stride that ends on a line): > against >= differs only where two floats are the same to the last bit (not held)
+- l.323 (1): equal: crossesSide is called only on the tick the knight comes to be inside the square, so out1 is never over nought there and the bound it is put against never decides
+- l.325 (1): equal: of a side's t.x and t.y one is nought, so the sign between the two parts of along turns the sign of the whole at most, and its size alone is read
+- l.341, 352 (2): GUARD on the data: a spine exactly along an axis (dx or dy of nought): changed to 1, a spine of one length on that axis is read as straight; it then lies within one length of the square, under way_out_clear_L 1.16, and fails by its nearness either way
+- l.379 (1): equal: where the spine crosses the square the gap is put at 1 - r in place of 0 - r; both are under way_out_clear_L (1.16) for every r, so the place fails either way
+- l.420 (1): equal: a round solid's reach made one length longer only widens the net of solids looked at closely; the close look decides the same
+- l.463, 464, 465 (4): equal: room is only an early way out of the search; with it wrong the search runs and finds no place that passes rule 2's own check of the ring
+- l.464, 467 (3): GUARD on the data: half * half against half / half differ only for a square whose half is not 1; with the half of 1.5 the room and the most are larger, a wider net, and no place beyond the true reach passes the check of the ring
+- l.467 (3): equal: a wider net (most too large): the places beyond the true reach fail the check of the ring, and the rings are laid nearest first
+- l.473 (1): equal: a ring of the net of no steps lays the middle alone, which was tried and failed the line before
+- l.479, 480, 481, 482, 483, 484 (26): equal: the whole-number root is mended by the two loops under it whichever way the first guess is off; where one loop is broken the other or the guess itself is already exact for whole numbers this small
+- l.488 (1): equal: at i of nought the one place is pushed twice under one key; the same place tried twice
+- l.591 (1): equal: through is false already whenever no square stands (set false where the square falls)
+
+
+## Dec 10, 2026, 8:23 PM MT: THE BANNER'S DOOR OF THE CORE (the lead's sb34, the fork of fault 2b and the words of fault 1b on Pause). ONE head over b147e9bb, main caf5e0f3 under it. The core's half of the cure; the shell's half is the app builder's
+
+MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN. Free disk at the end: 1373M (1,376 MB at 7:24 PM; no fetch, no build, no whole folder: sb31 to sb34).
+
+**The order:** sb34 of 7:20 PM MT: "both notices ... stand on EVERY screen that is no live play"; "(1) PAUSE IS A GROUND"; "(2) Take over pressed on the old tabs Pause does what your cutOff already does"; "(3) Every screen Main opens and the screens behind them, Settings and what it opens, and the results carry it; over a prompt it stands outside the prompt; a ride that runs never carries it"; the choices inside a ride "stay without it, and the cue comes on the first screen after where the banner stands (LR408 read with LR490 (2))"; "core.ts stays yours: what the page must hand the banner on Pause and in Settings from Pause you build on his word, failing test first." The app builder's word of 7:24 PM MT: ONE part the shell lays; "the same door the four screens read today for which notice stands and its words ... name me the door when it stands."
+
+**The head:** 33d12a0c0540af3000b2aca067756a13f173e283 (code and tests); this report is one commit over it and moves no code. Over b147e9bb it holds:
+- 662a07724, RED: tests/app/banner-door.test.ts, 40 failed (40): 39 for the door that was not there, 1 for the cue told in live play.
+- e6c1c0eb8, GREEN: src/app/core.ts and src/app/trouble.ts; the turns of two tests of floor reader 6 by his word (below); one row out of tests/tools/skips.list.ts.
+- 33d12a0c0, five clauses more in the same test file for places of the door no test held; 45 passed (45).
+
+**THE DOOR: `Core.banner(): Banner | null`** (src/app/core.ts, in the interface under `saveStands`; the rule is `bannerHere`). It answers by the name the Title's and Main's views carry the banner with today (src/ui/binders/g2/trouble.ts, BANNERS: `storage`, `other_tab`), or null. The words and the offers stay the notices' own (src/ui/binders/save_notices.ts, SAYS and OFFERS). A press on an offer goes through `Core.act` with the offer's own id on every screen where the door names a banner; Export code is handed by `Core.onExport` as before.
+- IT STANDS: every screen of the menus (Main and what it opens, the screens behind those, the Settings and every group of them, a prompt of theirs); Pause and its prompts (Restart, Leave, End run); the Settings opened from Pause; the results, and a screen opened over them (Upgrades).
+- NONE: over a ride that runs; on a choice inside a ride (the hand; by the same line the chest, a reveal and the fallen prompt); in the death moment; with no save; while the save is kept.
+- It is read of what the page stands on, not of a screen's name, so a screen added to the menus carries it with no word in core.ts.
+
+**PICKS, each undone in `bannerHere` alone (sb34 names none of these; said to the lead):** (a) Controller lost says none, over live play and over Pause alike: its one press clears the interruption and nothing else (exact rules l.193, I5), so no offer could be pressed there; the screen under it says the banner again once cleared. (b) The wait for a land, the plate of a land that did not load and the plate of a loop that threw say none: each takes its own presses and nothing under it. (c) A moment shown from outside (`fixed`) and a stored ride played back take no press and say none. (d) While Save and leave is on its way to the store the Leave screen is frozen (G6): the banner stands and its offer takes no press until the store has answered.
+
+**The presses:** `offerPressed`, ONE place at the top of `act`, before the ride's and the menus' own ways. The two older places of actInMenu (the Settings' Save group composed for a trouble; the Title and Main) are gone: the same reducer of the notices answers, now on every ground. READ: no reducer of a screen names an offer of a banner (`rg "menu\.save\.(retry|export_btn|take_over)" src` names save_notices.ts and the text table alone), so asking the notice first changes no screen's own press. Take over on the old page's Pause asks the save and nothing of the ride; the ride is left at the next step for Main, with nothing of it written (`cutOff`, unchanged).
+
+**The cue (LR408 with LR490 (2)):** `bannerCued` is what the sound's watch is told in place of the trouble itself: the banner of the last screen that carried one, held while the trouble stands on a screen that carries none, null once the save is kept. So a save that fails in live play is cued on the first ground (Pause, the results), once, and a ride resumed and paused again under the same trouble is not cued twice. Before this the cue was told at the step the save failed, in live play (the 1 red of the 40).
+
+**What moved in tests that are not mine, each by its owner's word:**
+- tests/app/banner-grounds.test.ts (floor reader 6's; his words of 7:25 PM and 7:45 PM MT): with the door alone his clause "Retry save does its work from each of them" passes in the four windows (it asks the press and the store and no word composed), so those 4 are plain tests and their one row left tests/tools/skips.list.ts (157 places to 156; `node tools/skips.mjs --check` PASS). The other 16 ask the words and the offers composed: they stay `it.fails` with their four rows until the shell lays the banner. THE COMMIT THAT TURNS THEM IS THE APP BUILDER'S, over this head: at my disk I may fetch no head, so I cannot hold his to turn them myself; my yes to that turn is given here.
+- tests/app/settings-save-moments.test.ts (floor reader 6's; his yes of 7:45 PM MT), last describe: it said Take over takes no press on the Settings of a page that reads only and holds progress the store lacks, by MY word of 2:14 PM MT, which sb34 (3) overrules. Turned: the press is taken; while the storage still refuses the save cannot take the profile (MEASURED: the page stays `elsewhere`, the other page `saved`); once it takes writes, pressed again, the save stands `saved`. Two comments, as he asked, at the asks that hold only until the shell lays the banner on the Settings (no Take over composed there today; the notice's words once). 44 passed (44).
+
+**MEASURED on e6c1c0eb, niced 15 (8:02 PM MT):** tsc 0 errors; `node tools/skips.mjs --check` PASS (156 places, 156 rows); `node pipeline/parts.mjs --check` exit 0; `rg -c "slot " src/app/core.ts` prints nothing; 59 test files, one list: 59 passed (59), 1,071 passed, 31 expected fail (16 of banner-grounds, 15 of others), 323 s. The list: every test file of tests/app that names the save, a faulty door, a second page or a trouble (57, tests/app/save among them), tests/tools/skips.test.ts, tests/no-clock.test.ts. On 33d12a0c (the test file alone moved): tests/app/banner-door.test.ts 45 passed (45); tsc 0 errors.
+NOT ALONE: the three streams of the sweep (sb33) rode beside every list here; nothing here is a whole run.
+
+**Teeth (15 changes of one line in a scratch copy of core.ts, the tree untouched; tests/app/banner-door.test.ts ridden for each):** 14 red, 1 equal. Red: Pause says none (15 tests red); Controller lost says the banner (1); the death moment says the banner (1); the results say none (9); the wait and the plate of a land say the banner (1); a fixed moment says the banner (1); an offer taken while Save and leave is on its way (1); the cue told at every ground anew (1); the cue told in live play (1); no offer taken (33); the menus say it on the Title and Main alone (20); the door says the trouble everywhere (9); the plate of a loop that threw says the banner (1, after its clause was written: it stood before); a stored ride played back says the banner (1, the same). Equal: `sim === null || aside` with `|| aside` gone: a screen over a ride is opened from Pause or from the results alone, which carry the banner by their own lines.
+
+**The screens of the menus the test reached (by pressing Main's live controls, then the live controls of what opened; printed by the test):** wide 16, ipad 20, phoneUpright 20, phoneSideways 20: the Title, the Settings and five groups of them, the World map, a land's tooltip, the Land view, the Upgrades and one of their plinths, the Store and its tabs and an item, Main under the Stable's and the Codex's tooltips. NOT REACHED by that walk (three presses from Main or more): the Loadout, the Outfitter, a Codex view, Remap keys, Import, Delete, the Credits. The door reads no screen's name, so they carry it by the same line; no test of mine presses there.
+
+**NOT RUN, by sb30 to sb34 (under 1,600 MB):** the build, the whole page check, tests/app whole (205 files; 57 ridden), tests/ui whole, the quick list, the whole `npm test`. core.ts moved, and my own lesson asks tests/ui whole and tests/app whole before such a head: NOT POSSIBLE at this disk, said to the lead. tests/ui: NONE ridden; core.ts is read by no file of src/ui (UNKNOWN whether a test of tests/ui makes a core; not counted).
+
+**Lent tonight in core.ts, for the record (one writer at a time by place):** the app builder, one line of `settingsMoment` (7:24 PM) and one line of `handed` for Remap keys through floor reader 7 (8:13 PM); the core math builder, the Level up's open choice: a fact `handOpen`, the `card:N` branch of the hand, a new file src/app/hand-open.ts of his (7:49 PM, 8:13 PM); floor reader 4, the chest's choice, row O2926, built over the core math builder's head (8:13 PM). Each rides tests/ui whole and tests/app whole on his own head, by my word to him.
+
+**Owed and open:** the shell's half (the app builder: `composed` lays the banner where `Core.banner()` names one; then the 16 of banner-grounds turn with their four rows, and the two marked asks of settings-save-moments); a clause for where the banner lies and what it moves down (sb34 (5): whoever lays it); O2851 and O2870 (the lead's to rule); the sweep of sb33 (riding; its head follows).
+
+## Dec 10, 2026, 5:54 PM MT: R226, `fight.standard` WRITTEN ONCE BY THE HIERARCH'S MODULE (SIGNS B; the keeper's rows O698 and O2861). ONE head over 137d0104, main caf5e0f3 now under it
+
+MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN. Free disk at the end: 1406M (1,428 MB at 5:12 PM; no fetch and no pack since the merge; vitest's cache node_modules/.vitest-cache 10.7 MB and the index).
+
+**The order:** the lead's sb29 of 4:40 PM MT: "write fight.standard once, in begin of src/sim/boss/warlord-la8.ts, where the place is found today ...: the places two numbers, or null. A failing test first." The file is mine by this record (SIGNS B, lands 6 to 8). Row R226 of kit/REQUESTS.md is on no main I can read (READ: main caf5e0f3 holds no R226); I built to the lead's words and to the contract's (src/sim/contract/types.ts, BossFight.standard).
+
+**The head:** 0b0810d2ed602ed7d1224fe7a9a2bcf51bb7da3c (code and test); this report is one commit over it and moves no code. Over 137d0104 it holds:
+- 6bc7e505f, the merge of the contract builder's 1a490624ece936c464c8ab42fd5cbd9bd507010d (his word `standard?: Vec | null` and `standardStray`; main caf5e0f39584da7758476ae93e2bed3e05424660 under it), `-X no-renames`, never a rebase. The fetch drew 548 MB. SEVEN KNOTS, each closed so: parts/PARTS.json by `node pipeline/parts.mjs`; parts/SCREENS.md by its own test with PARTS_SCREENS_WRITE=1; pipeline/PICTURE-MEMORY.tsv by `node src/app/doorways/picture-memory.mjs`; public/assets/ui/pack.json by `node pipeline/art/ui_kit.mjs` (four MADE files, no letter by hand; each `--check` passes after, and the base table's); tests/tools/skips.list.ts (one knot in the comment: both sides kept whole; the nine lines of either side not in the file now were taken out by the other side from the base, MEASURED); work/reports/kit_builder.md and work/reports/weapons_helper.md (both sides whole, no line lost, MEASURED by a count of each side's lines in the file).
+- cc81447a6, RED: tests/sim/boss/warlord-la8-standard.test.ts, 10 failed of 11 (the one that held: the kit's Warlord with no signature writes no key, true before and after).
+- 0b0810d2e, GREEN: one line in `begin` of src/sim/boss/warlord-la8.ts (l.549), under the line that finds the place: `fight.standard = place === null ? null : { x: place.x, y: place.y };`. Two numbers of the fight's own (the bag's place is another object), or null by rule 4; never absent once `begin` has run. The role and the square read the bag as before: no rule, no number and no event moves.
+
+**What the test holds (11, one clause each):** a bare ring says the middle, plain and stronger; where the middle fails, the nearer place `standardPlace` gives; where none passes, null with the key there; the fight's place, the bag's and the seam `place` say one thing; the fight's numbers are its own; the kit's Warlord has no key; through two loops with the field changed under it the contract's `standardStray` is false on every tick, with a place and with null; the file's code writes the key in one place alone; on the real loop (LA8.1, the bed's first seed) no key in the 180 ticks before the lock, the key from the first tick of the fight, equal to the module's place for 600 ticks, no tick strays.
+
+**Teeth (4 of 4 red, the file put back after, 11 of 11):** the null not written (3 red); the bag's own object given (1); a second write at the seam `place` (1); the ring's middle written whatever was found (3).
+
+**MEASURED on 0b0810d2, niced 15, nothing beside each list (the chain of 5:20 to 5:53 PM MT; stopped once at 5:38 PM to read the disk, the list it broke ridden again whole):** tsc 0 errors; tests/sim/boss WHOLE 346 files passed, 5 skipped, 6,050 tests passed, 131 skipped, 9 todo; tests/sim/contract 127 files passed, 1 RED (below); tests/lands/la8 8 files, 99 passed; the reach 13 files, 154 passed, 1 expected fail, 11 skipped; my save files (tests/app/save, old-tab-hand, moved-profile-shows, trouble, doors-earned, old-tab-told, changed-while-blocked, banner-grounds, unscathed-block, deeds-kept) 20 files, 367 passed, 20 expected fail; tests/tools with tests/no-clock and tests/page 45 files, 803 passed; `node tools/skips.mjs --check` PASS, 157 rows; trailers 0 empty.
+
+**THE ONE RED, foreseen by the lead:** tests/sim/contract/writers-named.test.ts, "a word with no writer yet has none" (types.ts l.2233 said "none yet"). Told to the contract builder at 5:20 PM MT, the minute the write stood; he turned the line at 5:22 PM MT: 98d00296067313a0a35737c7bfe8c44a09d673d8 on agent/contract-standard-writer, ONE commit over my 0b0810d2 (STATED by his mail: writers-named 6 of 6, tests/sim/contract whole 128 files, 927 passed, tsc 0). The lead names 98d00296 as the head of R226 (sb31). I did not fetch it.
+
+**Stored rides that hold a Hierarch's fight: NONE, none told anew.** MEASURED by the lists: replays/ holds 6 rides (LA1.1 four, LA1.5, LA7.5), judged/ 17, all of land 1; the Hierarch is land 8's Warlord alone. The riders' tables of tests/lands/la8/rides/ hold no hash of a state. The hash of a state with a Hierarch's fight in it moves (the contract's boss-standard test holds that); no file of the tree stores one.
+
+**NOT RUN, by the lead's sb30 (under 1,600 MB):** the build, the whole page check, tests/app whole, tests/ui whole, the quick list whole, the whole `npm test`. Of tests/app and tests/ui the last whole measure is on d4b7a400 (the entry below); the merge of main since is NOT measured there.
+
+**The landing builder's knot of 5:22 PM MT on 137d0104 (three add/add test files), not mine:** tests/lands/look/hand-name-on-two-lines.test.ts and hand-names-of-the-data.test.ts came in with the app builder's 46b9d954 (commit 7afa99e0), tests/world/sheets/title-rider-stands.test.ts with floor reader 6's 0d591608 (commit fb2a5e16). My side is each file plain, its cure under my head; the owners' side holds the `it.fails` marks. On 0b0810d2 the three ride green: 3 files, 19 passed. The lead's sb31: the sample mapper makes the one head; I touch nothing and merge nothing.
+
+**Owed and open:** the words of 1b on Pause and 2b (the lead's to rule, sb30 (4): "build nothing of them yet"); O2851; the recipe of pipeline/mutation-pictures (the landing builder's at the lay, sb30 (2)).
+
+## Dec 10, 2026, 5:11 PM MT: THE CURES OF THE RULED SAVE FAULTS 1b (the ride) AND 3a, over floor reader 6's reds. ONE head over fe1bf6a5; 2b and the words on Pause wait on the fork
+
+MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The head:** d4b7a4001b6a7e3cee815a2f5511605e5f19988a (code and tests); this report is one commit over it and moves no code. Over the join fe1bf6a51bba99648a55d2f8df9f0b6a85ce4ec4 it holds, by merges alone and never a rebase: b90b3afca (floor reader 6's d0fda10875c4649cdebcdfeb060f3a0a067294e0, his three reds whole), a887dfa34 (RED, my tests alone), 16fb3c5dc (GREEN, the cures and their clauses), d5fa5006c (the app builder's 46b9d95465b9755ff0abe3f645665d0babf10893 under: his cure of the red I told him at 3:06 PM MT, and what his line had merged since 4ed8dd73, STATED by his log: floor reader 8's 1f1688a7, the sound builder's 4ab7aedf, the ladder of O2754 (d); automatic, no knot), d7932f140 (tests alone, two clauses that rode a reading page's ride on), fa1c9249d (floor reader 6's 2753ba804d6b196a31ba511859243c4f90256026 under: the 20 of banner-grounds held as expected to fail with five rows of the kept list, by the tools builder's yes; automatic), 15a018df7 (RED, tests alone), d4b7a4001 (GREEN). No line of floor reader 6's files is touched by me, no expect of his moved.
+
+**WHICH OF THE THREE RULED FAULTS (sb26) THIS HEAD CURES.**
+- **1b, THE RIDE: CURED** (MEASURED at the core here; on the built page of d5fa5006 by the tools builder, 4:02 PM MT, and by floor reader 6, 3:56 PM MT, STATED by their mails). **1b, THE WORDS ON PAUSE: NOT CURED.** No notice and no Take over stand on the old tab's Pause: that is the banner's ground, 2b. I told the tools builder at 3:30 PM MT that the Pause shows the notice: that was WRONG, taken back to him at 4:16 PM MT.
+- **2b: NOT CURED, waits on your fork.** `tests/app/banner-grounds.test.ts` stands as 20 EXPECTED FAIL (floor reader 6's 2753ba80), not as a red.
+- **3a: CURED at the save and at the core**, with the other tab closed (MEASURED on the built page of d5fa5006 by the tools builder, STATED by his mail) and with the other tab still OPEN (his find of 4:02 PM MT on d5fa5006: the banner stayed, no Take over; cured by 15a018df7 RED and d4b7a4001 GREEN, MEASURED at the save and the core here, NOT on a built page). The words lack: O2851 (the keeper's rev 263).
+
+**1b AT THE CORE (H6, l.129: "Losing the claim pauses the run ... resuming is disabled in other tabs"; `src/app/core.ts`).**
+- On a page that reads only, `run.pause.resume`, `run.pause.restart` and the prompt's `run.pause.restart_btn` are drawn dead and take no press (`RIDES_ON`, `rideHeld`, in `actInRun` and in `shut`).
+- No resume reaches the rules, by a control, a key or a body held from before (`stepRules` filters it), and a ride that is not paused is paused at the first step that finds the page reads only: a page that was never told (a listener lost) rides no further either.
+- A FINDING, MEASURED RED before the cure: a claim lost while the CHOICE OF A CARD stood open did not pause the ride at all. The hand-moment player drops a pressed 'pause' in the choice and lets the page's hiding through; `pauseUnpressed` sends the hiding's body there, so the pick goes first and Pause after it.
+- THE RIDE OF MEMORY IS DROPPED WHEN THE PROFILE COMES BACK (`cutOff`; H6: "never merge two runs"). PICK, mine: a ride that stood while its profile was another page's is not the profile's ride any more (the other page may have ridden it on); when this page takes the profile back, the ride on hand is left at the next step, the page stands on Main, nothing of it is written. The stored ride is then the profile's (a new ride asks "Abandon and ride?" first, MEASURED). The old tab's Victory with "already in your purse" and nothing written cannot be reached by play any more: the ride does not go on.
+- NOT TOUCHED, each said by another: the RESUME card on the taker's Main (it is now the one live ride); on the old tab's Pause LEAVE and END THE RUN are live and the prompt's words promise a pay that does not happen, the hint "Esc RESUME" stands under the dead RESUME (floor reader 6's find, sent by him to the keeper; the binders' and the plan's).
+
+**3a AT THE SAVE (H7, l.131; `src/app/save/saves.ts`), the working pick of sb28.** A Retry of a page that could not save (a) finds the stored profile changed at its write, (b) finds a profile in a store that could not be read at launch, or (c) finds the claim held by another open page: it writes nothing and STANDS THE PAGE ASIDE (`standAside`): the page reads only ('elsewhere'), shows the stored profile (wallet, and the settings with it: `profileRead` in the core's Retry), keeps what it held as the temporary code (Settings' Export hands it), and the other-tab notice's Take over is the return; it works with no other page alive and asks an open one to let go. The answer is 'moved' in (a) and (b), said at each Retry until the return, and 'held' in (c). With no claim of the browser's (no Web Locks) the page stays 'cannotSave' as before: there is no Take over to return by, a launch is the return.
+
+**EXPECTS CHANGED BY THE RULING, said plainly; none loosened (each asks the exact new answer where it asked the old one).**
+- Mine, `tests/app/save/tabs.test.ts`: three H7 clauses and the clause "a page whose store took no write at launch ... with the claim another page's" asked that the page stayed 'cannotSave' with its own wallet and that a launch was the return; they ask 'elsewhere', the stored wallet, the temporary code, Take over. One clause is new (the store unreadable at launch).
+- Mine, `tests/app/save/retry-why.test.ts`: "held: ... another page holds the claim" asked 'cannotSave'; it asks 'elsewhere', the stored wallet, the code, told once, Take over.
+- Mine, `tests/app/doors-earned.test.ts`: the clause rode a reading page's ride (a tool's door) to a boss killed and asked no door written; that ride now stands paused at its first step, so it asks that, no fight told, no door, no byte moved.
+- The app builder's, `tests/app/trouble.test.ts`, BY HIS YES of 3:48 PM MT as worded to him: the clause resumed the old page's ride and rode it in memory to Defeat (the fault itself, in a test); it asks Resume 'none', the ride on Pause at its tick with no end.
+- Both of the last two were FOUND RED by the whole of tests/app on d5fa5006 (1 failed of 13 each), and by floor reader 6 at the same time.
+
+**RED FIRST.** a887dfa34, tests alone: 36 failed, 65 passed of 101 (failed: old-tab-told 12 of 16, old-tab-hand 8 of 8, changed-while-blocked 12 of 16, tabs 4 of 50, retry-why 0 of 11). "The profile comes back" was MEASURED RED (4 failed, 8 passed of 12) before `cutOff` was written. 15a018df7, tests alone: 2 failed, 11 passed of 13. The clauses added in 16fb3c5dc after the cure stood (Restart's prompt, the settings shown, no claim, held after the return, halted) pin lines already written: NOT red first; each is shown to bite.
+
+**TEETH: 24 lines of the two cures taken out one at a time, each turns a clause red** (MEASURED on d4b7a4001's tree before its commit; two stayed green at first, the reset of `cutOff` at a ride begun and `cutOff` in `rideHeld`: a clause was added for each, then both red). Floor reader 6's files bite 6 of them.
+
+**MEASURED ON d4b7a4001, THE WHOLE CHAIN, ALONE (nothing beside it on this machine), niced 15, 4:16 to 5:10 PM MT, tree clean before and after (0 status lines):** tsc 0; tests/app WHOLE 226 files passed; 3,247 passed, 35 expected fail, 1 todo; tests/ui WHOLE 390 files: 389 passed, 1 skipped; 3,956 passed, 7 expected fail, 6 skipped; the quick list 79 files, 1,117 passed; the reach 12 files, 148 passed, 11 skipped (tests/sound/callers green here: the app builder's cure of U008 is under); `node tools/build.mjs` exit 0 (0 paths not relative, 0 outside addresses that could be loaded); the five checks exit 0 (skips PASS, 157 rows; parts; picture-memory; ui_kit; the lined well).
+**Earlier heads of this piece, each alone:** d5fa5006c 3:30 to 3:46 PM MT: tsc 0; tests/app whole 226 files, 223 passed, 3 failed; 3,244 passed, 22 failed (banner-grounds 20, trouble 1, doors-earned 1), 15 expected fail, 1 todo; STOPPED by me in tests/ui. fa1c9249d 3:51 to 4:06 PM MT: tsc 0; tests/app whole 226 passed; 3,246 passed, 35 expected fail, 1 todo; STOPPED by me in tests/ui (the tools builder's find moved code).
+**A WORD OF MY OWN THAT WAS NOT EXACT:** the message of commit d4b7a4001 says "MEASURED: 17 files, 343 passed". That run was 342 passed and 1 failed (my tabs clause that then followed the ruling); tabs was then run alone, 50 of 50. The whole of tests/app above is the measure that stands.
+
+**A RED THAT STANDS ON THIS HEAD OUTSIDE MY CHAIN, NOT MINE, NOT MENDED (floor reader 5's whole run on my 1f623985, STATED by his mail of 4:56 PM MT; the fault itself MEASURED here on d4b7a4001):** `node pipeline/mutation-pictures.mjs --check` STOPS: "assets-src/mutations/recipe.json is not what the data, the planning's index and the layouts give now; run node pipeline/mutation-pictures.mjs --recipe, then node pipeline/mutation-pictures.mjs". The recipe says 98 places of src/ui/layouts that crop a mutation's picture; the layouts carried by the screens' line make 131 (STATED by him). `tests/data/mutation-pictures.test.ts` is 2 of 15 red by it in his clone (NOT RUN here: this thin clone fails 5 of 15 of that file for want of the 18 originals, a clone's red). The cure is the script's own and needs a clone that holds the originals; recipe, pack and ledger are not my paths. His other two: tests/sound/callers is GREEN on this head; tests/world/bodies/ice-phial is main's (NOT RUN here).
+
+**NOT RUN on d4b7a4001:** the whole npm test; the whole page check; the gate; the stored rides; tests outside the chain's lists (tests/data, tests/world, tests/sim but the reach's, tests/lands but the reach's); a built page (the tools builder's probe rode d5fa5006, not this head: state changed2 is to ride anew).
+
+**DISK:** 1,976 MB free at 5:10 PM MT; three heads fetched by their full shas (46b9d954, 2753ba80; d0fda108 before), no branch name fetched.
+
+**NEXT (sb29):** R226, `fight.standard` written once in `begin` of src/sim/boss/warlord-la8.ts (mine as SIGNS B), a failing test first, over this head.
+
 ## Dec 10, 2026, 3:07 PM MT: THE JOIN with floor reader 6's line and the app builder's cure, for the tools builder to measure; the measure of Iron Bulwark. NOT a hand-in: ONE RED of the app builder's stands on it
 
 MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.

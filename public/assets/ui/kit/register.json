@@ -2080,17 +2080,32 @@
     "cap.small": {
       "file": "kit/cap.small.webp",
       "size": [
-        386,
-        208
+        190,
+        103
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 386,
-        "h": 208
+        "w": 190,
+        "h": 103
       },
       "kind": "piece",
       "status": "passed",
+      "trimmed": {
+        "from": [
+          386,
+          208
+        ],
+        "of": "assets-src/ui-kit/original/cap.small.cap.webp",
+        "scale": 0.49038461538461536,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "remap_keys/controller_caps_nintendo_computer_t150",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 386 x 208 px at 190 x 103: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/cap.small.cap.webp",
       "asked_by": [
         "remap_keys"
@@ -2135,22 +2150,43 @@
     "cap.trigger.wide": {
       "file": "kit/cap.trigger.wide.webp",
       "size": [
-        1405,
-        462
+        312,
+        102
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1405,
-        "h": 462
+        "w": 312,
+        "h": 102
       },
       "kind": "plate",
       "caps": [
-        232,
-        232
+        52,
+        52
       ],
-      "run": 941,
+      "run": 208,
       "status": "not judged",
+      "trimmed": {
+        "from": [
+          1405,
+          462
+        ],
+        "of": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
+        "scale": 0.22077922077922077,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "loadout/focus_ride_out_computer_t150",
+          "how": "composed"
+        },
+        "before": {
+          "caps": [
+            232,
+            232
+          ],
+          "run": 941
+        },
+        "says": "made of 1405 x 462 px at 312 x 102: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "not_a_part": "references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
       "from": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
       "asked_by": [
@@ -3008,21 +3044,41 @@
     "flourish.rule": {
       "file": "kit/flourish.rule.webp",
       "size": [
-        1185,
-        72
+        791,
+        48
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1185,
-        "h": 72
+        "w": 791,
+        "h": 48
       },
       "kind": "piece",
       "middle": [
-        420,
-        764
+        280,
+        510
       ],
       "status": "not judged",
+      "trimmed": {
+        "from": [
+          1185,
+          72
+        ],
+        "of": "assets-src/ui-kit/original/redraw/flourish.rule.png",
+        "scale": 0.6666666666666666,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "credits/first_viewing_computer",
+          "how": "composed"
+        },
+        "before": {
+          "middle": [
+            420,
+            764
+          ]
+        },
+        "says": "made of 1185 x 72 px at 791 x 48: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/flourish.rule.png",
       "asked_by": [
         "credits"
@@ -6523,34 +6579,64 @@
     "pips.square.empty": {
       "file": "kit/pips.square.empty.webp",
       "size": [
-        236,
-        239
+        40,
+        40
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 236,
-        "h": 239
+        "w": 40,
+        "h": 40
       },
       "kind": "piece",
       "status": "passed",
+      "trimmed": {
+        "from": [
+          236,
+          239
+        ],
+        "of": "assets-src/ui-kit/original/pips.square_empty.webp",
+        "scale": 0.16736401673640167,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "buy_confirm/single_purchase_computer",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 236 x 239 px at 40 x 40: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/pips.square_empty.webp",
       "hold": "over"
     },
     "pips.square.filled": {
       "file": "kit/pips.square.filled.webp",
       "size": [
-        236,
-        238
+        40,
+        40
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 236,
-        "h": 238
+        "w": 40,
+        "h": 40
       },
       "kind": "piece",
       "status": "passed",
+      "trimmed": {
+        "from": [
+          236,
+          238
+        ],
+        "of": "assets-src/ui-kit/original/pips.square_filled.webp",
+        "scale": 0.16806722689075632,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "buy_confirm/upgrade_rank_computer",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 236 x 238 px at 40 x 40: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/pips.square_filled.webp",
       "hold": "over"
     },
