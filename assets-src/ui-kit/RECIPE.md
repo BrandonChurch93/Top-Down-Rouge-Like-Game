@@ -61,6 +61,56 @@ A FOURTH AND LAST TAKE OF THE NOTE'S PLATE, written 12:57 PM MT by the clock, De
 
 HOW A TAKE IS JUDGED BEFORE IT IS LAID: by script (`assets-src/ui-kit/redrawn/make.py`: the made plate laid on the record's block for block, its caps on the record's caps and its run drawn out to the record's run as the painter draws it; the share of the px either draws that both draw, and the mean difference of colour; the test's floors 0.9 and 40 of 255; the take's proportions against the picture passed in within the test's 0.1), then by eye on the game's own stills old beside new, at the widest judged draw and at the Text size the page opens at.
 
+### KIT 165, after the calls (written 1:20 PM MT by the clock, Dec 11, 2026): the takes as they came, MEASURED, and what is done to them. TWO PLATES ARE LAID, THE NOTE'S PLATE IS LEFT AS THE RECORD CUT IT
+
+SEVEN calls of `gpt_image_2_6_flare` in all, between 12:51 PM and 12:58 PM MT: one of the strip, two of the pill, four of the note's plate. Each with `background: 'transparent'` and one picture passed in. KEPT, two; NOT KEPT, five. No other call of the picture tool was made for this section.
+
+| Take | As it came | Bytes | sha256 | What of it |
+|---|---|---|---|---|
+| `original/takes/strip_parchment_t1.png` | 2140 x 735 RGBA | 1,720,234 | `aee01cbacd8578705717d4dd17b4ff291e791ced9bd921bba090f63ddea8e492` | KEPT and laid. Its box [5, 6, 2137, 696]; its proportions 1.0604 of the picture passed in; laid on the record's, shape 0.998, colour 2.78 of 255; off the record's colours 4.04 before the tone rule, 2.89 after |
+| `pill_dark_plain_h160_t1.png` | 1470 x 1070 RGBA | 1,520,058 | `f414f43106a860e51a276f592dd083fc74f1fe3ae46765ec0851ef95bf1132ae` | NOT KEPT: a hole of clear px in its dark face. Not in the tree |
+| `original/takes/pill_dark_plain_h160_t2.png` | 1470 x 1070 RGBA | 1,439,944 | `166af2fcaef9def87a5709560acd5c243e75e4c391fbbbb846fb376f2bc482f5` | KEPT and laid. Its box [2, 1, 1469, 1036]; its proportions 1.0308; shape 0.9984, colour 3.73; off the record's colours 5.89 before, 3.78 after |
+| `plate_note_t1.png` | 870 x 1808 RGBA | 1,269,484 | `c22a04a2c3ea9cc5cf2015624953f89951259c9588dd425ee98f554b10ea08f1` | NOT KEPT: whole, but its rim a flat thin line where the record's is a rounded bead. Not in the tree |
+| `plate_note_t2.png` | 869 x 1810 RGBA | 1,492,015 | `9fa5cba0a5f1e20209aaee04817a02467dd4856fd0feac25cb411d592437b1be` | NOT KEPT: the record's rim, two holes in its face. Not in the tree |
+| `plate_note_t3.png` | 869 x 1810 RGBA | 1,463,605 | `9e15751520012a33506d63a1b5aa528229cc6a21488fc498155308065049bd80` | NOT KEPT: a hole in its face, 252,684 px not whole and not joined to the outside. Not in the tree |
+| `plate_note_t4.png` | 869 x 1810 RGBA | 1,470,203 | `9839da889f4ac2366d5ae09b6882d49288bf75047a831c1b57e9a393f30235ea` | NOT KEPT: a hole in its face, 479,441 px. Not in the tree |
+
+Each of the seven files as it came holds a `caBX` chunk and the words `gpt-image` (MEASURED by reading the bytes of each).
+
+THE NOTE'S PLATE IS LEFT, by the rule this section wrote before the fourth call ("IT IS THE LAST"): `kit/plate.note.png` ships as the record cut it, 1066 x 150, and is still drawn up to 2.63 times its cut at Text size 150 on the upright phone. It is no row of `REDRAW`, no take of it lies in the tree, and `tests/world/kit/ui_kit.redrawn.test.ts` holds both (`TRIED_AND_LEFT`), so that it is not counted as done. For whoever paints it next, two findings:
+1. THE TOOL CLEARS PX OF A FLAT DARK FACE. Four of the six takes of a dark face came with holes (the pill's first, the note's second, third and fourth); the sentences against it in the third and fourth calls did not help. The pill's second take came whole with no change of words. A dark face may want a ground that is not transparent, cut free after (not tried here: it is a method of its own and wants its own proof).
+2. THE TONE RULE OF `redrawn/make.py` (twelve numbers, a least-squares fit of the take's colours to the record's) IS ILL-CONDITIONED ON A PLATE THAT IS NEARLY ONE COLOUR. On the note's first take its weights reached 6.63 and drew the grain of the face out four times: the face came 43 of 255 where the record's is 36.7 (MEASURED on the making that was thrown away). A rule of one line a channel, fitted twice, the second time over the px within 24 of 255 of the first fit, gave 36.2 (a probe under /tmp, not kept, STATED). The rule is NOT changed: on the strip and the pill it holds (their faces within 0.3 of 255 of the record's, below), and the ten older pictures are byte for byte what they were.
+
+WHAT IS MADE (`python3 assets-src/ui-kit/redrawn/make.py`, head (8); `--check` whole, 12 pictures):
+
+| Part | Made file | Size | Bytes | sha256 | Its x lines (record px to made px) | Caps | Clear from | Run |
+|---|---|---|---|---|---|---|---|---|
+| `strip.parchment` | `redrawn/strip.parchment.png` | 758 x 261 | 200,264 (the record's cut shipped 60,850) | `34e37cc4c24ba2dfb63a56fcd4e168fa9fd8c2dbfe4b1ffc1678071a5a793bf5` | [0, 0], [210, 590], [734, 654], [771, 758] | [590, 104] | [17, 17] | 64 |
+| `pill.dark.plain.h160` | `redrawn/pill.dark.plain.h160.png` | 594 x 432 | 220,234 (the record's cut shipped 117,328) | `4f4d98e89adc11881c76222d1b8d5e95c15a30ca1750734afb99ab3ce337ecf8` | [0, 0], [98, 265], [749, 329], [847, 594] | [265, 265] | [54, 54] | 64 |
+
+- HOW A SHORT ROW IS LAID: block for block. The take's left cap, its run and its right cap are each reduced to the plan's px (Lanczos on colour times alpha), no block enlarged (the script stops if one would be). The take's run is the 24 px of the picture passed in, at the take's own scale.
+- THE FACE OF THE RUN, mean colour of the made run against the record's run: the strip [253.1, 230.7, 191.1] against [253.2, 230.9, 191.1]; the pill [26.3, 18.4, 12.6] against [26.0, 18.4, 12.8].
+- NO HOLE: px that are not whole and not joined to the outside, on the made files: the strip 168, the pill 710, none under alpha 248 (the soft inner side of the rim's edge; a script of this section, not kept, STATED).
+- THE FACE INSETS are measured anew on the shipped files (`python3 assets-src/ui-kit/faces/inset.py`, 37 insets, 0 faults): the strip [8, 8] of 93 to [21, 19] of 261; the pill [22, 21] of 160 to [59, 53] of 432.
+- THE ROWS OF `src/ui/part-edges.json` of the two by `python3 tests/ui/fit/part-edges.py` alone (247 parts written; two rows moved, no hand in it).
+
+WHAT THE CHECK SAYS (`node pipeline/art/ui_kit.trim.mjs --check`, MEASURED): "65 trimmed pictures and 7 pieces cut again, the largest drawn at 1.0000 times its cut; 12 painted again larger, the largest drawn at 1.0000 times its cut in a judged window; 115908 places the page gives a picture of the kit compared with them and with the record's: no box moved, whole". In the window of 1290 x 2796, which is not one of the four judged, each of the two is drawn at 1.0941 times its made cut (before: 3.07 and 2.95 times the record's).
+
+WHAT MOVES, MEASURED:
+- The pack (`node pipeline/art/ui_kit.mjs`, a commit of its own): 277 files, 30,288,155 bytes (before 30,042,726; 245,429 more). `--check` whole.
+- The base table (`node pipeline/art/ui_kit.base_table.mjs`): 134 files, 62,846,996 B loaded (before 61,858,104; 988,892 more: the strip 286,812 to 791,352, the pill 542,080 to 1,026,432). Drawn larger than cut in a judged window: 25 files (before 27).
+- THE PEAK of the pictures' memory by the ledger's own tool (`node src/app/doorways/picture-memory.mjs --check`): "peak 296.9 MB of 300 MB" (before 295.9). THE LEAD'S LINE OF 297 HOLDS BY THE TOOL'S ONE DECIMAL, WITH 0.1 MB OF ROOM. The tool's other word, "pipeline/PICTURE-MEMORY.tsv is not current: make it again", is the known one: the ledger is its keeper's, made anew at the join.
+- So nothing more of the kit's base can be painted larger under the line as it stands: the next row of this kind waits on the lead's word on the line, or on a hold for the pictures that open only from a chest (the base table's own line: 6 files, 2,345,392 B, named by evolve_fuse_choice, evolution and fusion alone).
+
+THE SHEETS, working looks, not approved (`assets-src/ui-kit/proof_two_plates.py`, which PROVES before it writes that the two stills of each window and Text size differ, counts the px that differ in the plate's place and outside the two plates' places, and stops on an equal pair):
+- `proof/Dusk Knight - Working look - the parchment strip of the Evolution screen, before and after in the four windows, 100 and 400 percent, not approved - 3304x3810.webp`: eight pairs (four windows, two Text sizes), each whole at 100 percent and its upper left corner at 400. Px outside the two plates' places: 0 in all eight.
+- `proof/Dusk Knight - Working look - the dark pill of the Fusion screen, before and after in the four windows, 100 and 400 percent, not approved - 3722x3008.webp`: six pairs; the layout of `fusion/fusion_m4` holds no such pill on the computer and on the sideways phone at Text size 150 (the two stills there are equal, said on the sheet). Px outside: 0 in all six.
+- The other moments a plate stands in, drawn smaller, counted and not shown: `fusion/fusion_m3`, 8 pairs, 570,974 px differ, 46,028 outside the composer's place; `chest/chest_war_chest`, 4 pairs, 461,489 px differ, 362,700 outside. WHY OUTSIDE, SEEN by eye on the stills old beside new: in `fusion_m3` the strip stands on a card the layout turns and the composer's place is its upright box; in the war chest the strip is drawn again on every row of the list and the composer's place is the first row's. In both the px that differ lie on the strip as drawn; no other thing of the screen was seen to move. NOT MEASURED beyond the eye.
+- ON THE SHEET OF THE STRIP, the last row (the sideways phone at Text size 150): the strip stands half under the foot of its panel. That is the panel's own scroll at that size (its bar stands at the right), the same before and after; not a thing of this section.
+- DID A WORD MOVE ON A PLATE: a probe of the stills (the box of the ink inside the plate's place, by a threshold of mine; under /tmp, not kept, STATED): on the strip 0 px in all eight pairs; on the pill 0 to 3 px in the six (the probe reads the face's own grain with the ink there; the inset's middle moved by under one in a hundred of the plate's height). By eye on the sheets no line of words breaks otherwise and none stands elsewhere.
+
+THE LEAD'S BOUND STANDS: a picture painted again differs in every px, so NOTHING OF THIS RIDES WITHOUT HIS LOOK, and what Brandon has not seen is not approved.
+
 ## KIT 164, THE TITLE'S PAINTED LETTERING AS FOUR ROWS OF THE KIT (the keeper's row O2371; written 11:13 AM MT by the clock, Dec 11, 2026); NO PICTURE MADE, NO CALL OF THE PICTURE TOOL; WORKING LOOKS, NOT APPROVED IN THEIR PLACE
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
