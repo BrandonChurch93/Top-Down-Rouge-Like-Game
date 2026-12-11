@@ -5,7 +5,7 @@
 //
 //   <address>   where the host serves the site, as a visitor types it (the page itself is asked for there,
 //               every other file under it). It is asked by a HEAD of each file of the built site: no file is
-//               taken, nothing is sent but the asking. The address is kept in the record and nowhere else.
+//               taken, nothing is sent but the asking. The address is written nowhere: not in the record, not in what is printed.
 //   --dist      the built site whose files are asked for (default: dist/ of this tree).
 //   --out       the record (default: out/work/host-sends/host-sends.json, a folder git does not keep).
 //
@@ -33,7 +33,7 @@ const say = (text) => console.log(`host-sends: ${text}`);
 const HELP = [
   'node tools/host-sends.mjs <address> [--dist=<folder>] [--out=<file>]',
   '  asks the host at <address>, by a HEAD of each file of the built site, what it sends about keeping it,',
-  '  and writes the record. Then:',
+  '  and writes the record. The address is written nowhere: not in the record, not in what is printed. Then:',
   `  ${SENDS_ENV}=<the record> node <a check or a tool that opens the built page>`,
   '  serves the built site on this machine with the host\'s words. Without the variable nothing changes.',
 ];
@@ -47,7 +47,7 @@ const filesOf = (dir, under = '') => readdirSync(dir).sort().flatMap((name) => (
 
 if (ADDRESS === null || !/^https?:\/\//.test(ADDRESS)) {
   for (const line of HELP) console.log(line);
-  say(`REFUSED: ${ADDRESS === null ? 'no address given' : `${ADDRESS} is no address of a host (http:// or https://)`}; nothing asked, nothing written`);
+  say(`REFUSED: ${ADDRESS === null ? 'no address given' : 'the word given is no address of a host (it begins with neither http:// nor https://)'}; nothing asked, nothing written`);
   process.exit(2);
 }
 let paths = null;
@@ -56,7 +56,7 @@ if (paths === null || !paths.includes(PAGE)) {
   say(`REFUSED: ${DIST} is no built site (no ${PAGE}). Run: npm run build; nothing asked, nothing written`);
   process.exit(2);
 }
-say(`asking ${ADDRESS} for ${paths.length} files of ${DIST}, each by a HEAD`);
+say(`asking the host for ${paths.length} files of ${DIST}, each by a HEAD (its address is printed nowhere and is not in the record)`);
 const record = await measureHost(ADDRESS, paths, { at: mt() });
 for (const line of summary(record)) say(line);
 mkdirSync(dirname(OUT), { recursive: true });

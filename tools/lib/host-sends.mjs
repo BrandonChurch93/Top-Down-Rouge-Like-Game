@@ -13,6 +13,10 @@
 // `node tools/host-sends.mjs <address>`); `serveDist` sends by a record handed to it, or named by the
 // environment variable SHOWCASE_HOST_SENDS. With neither, `serveDist` sends what it always sent. No word a host
 // sends is typed here: every one is read from the host's own answer.
+//
+// THE RECORD NAMES NO HOST (the lead's tb200, 12:51 AM MT: the host's address "is never written into a mail
+// or the repo", and the record is a file handed from seat to seat). The address is in no field of it, and
+// where a reason of `unread` would say it, it says "the host". The command prints no address either.
 import { existsSync, readFileSync } from 'node:fs';
 
 /** The environment variable that names a record for every `serveDist` of a command, the option not given. */
@@ -31,7 +35,7 @@ export const ASKS_AT_ONCE = 8;
 const isRow = (row) => row !== null && typeof row === 'object' && (row.says === null || typeof row.says === 'string') && typeof row.validator === 'boolean';
 
 /**
- * A record, held to its shape: `{ format, measured: { of, at }, files: { <path under the site>: { says,
+ * A record, held to its shape: `{ format, measured: { at }, files: { <path under the site>: { says,
  * validator } }, unread: [paths] }`. `says` is the host's `cache-control` word for word (null where the host
  * sent none), `validator` whether it sent an `etag` or a `last-modified`. Throws by name what is wrong.
  */
@@ -67,9 +71,22 @@ export function addressOf(address, path) {
   return path === PAGE ? base : base + path.split('/').map(encodeURIComponent).join('/');
 }
 
+/** A reason with the host taken out of it: the address asked, the site's address, its origin, its host and its name each say "the host". */
+function unnamed(reason, addresses) {
+  const words = new Set();
+  for (const address of addresses) {
+    words.add(address);
+    try { const u = new URL(address); for (const w of [u.href, u.origin, u.host, u.hostname]) if (w) words.add(w); } catch { /* no address: its own word is already in */ }
+  }
+  let said = reason;
+  for (const word of [...words].sort((a, b) => b.length - a.length)) said = said.split(word).join('the host');
+  return said;
+}
+
 /**
  * Asks a host what it sends with each file, by a HEAD of each (no file is taken), and gives the record. A file
- * the host does not answer with 200 is in `unread` with what it answered, and has no row.
+ * the host does not answer with 200 is in `unread` with what it answered, and has no row. The address is
+ * written nowhere in the record.
  * @param {string} address the host's address of the site
  * @param {string[]} paths the files of the site, each by its path under it
  * @param {{ ask?: typeof fetch, at?: string, atOnce?: number }} [options] `ask` is handed in, so a test rides a host of its own
@@ -82,15 +99,16 @@ export async function measureHost(address, paths, { ask = fetch, at = null, atOn
   const one = async () => {
     while (next < list.length) {
       const path = list[next++];
+      const where = addressOf(address, path);
       try {
-        const answer = await ask(addressOf(address, path), { method: 'HEAD', redirect: 'manual', cache: 'no-store' });
+        const answer = await ask(where, { method: 'HEAD', redirect: 'manual', cache: 'no-store' });
         if (answer.status !== 200) { unread.push(`${path}: the host answered ${answer.status}`); continue; }
         files[path] = { says: answer.headers.get(HEADER), validator: VALIDATORS.some((name) => answer.headers.get(name) !== null) };
-      } catch (e) { unread.push(`${path}: ${String(e?.cause?.code ?? e?.message ?? e).split('\n')[0]}`); }
+      } catch (e) { unread.push(`${path}: ${unnamed(String(e?.cause?.code ?? e?.message ?? e).split('\n')[0], [where, address])}`); }
     }
   };
   await Promise.all(Array.from({ length: Math.max(1, Math.min(atOnce, list.length)) }, one));
-  return { format: SENDS_FORMAT, measured: { of: address, at }, files: Object.fromEntries(list.filter((p) => files[p] !== undefined).map((p) => [p, files[p]])), unread: unread.sort() };
+  return { format: SENDS_FORMAT, measured: { at }, files: Object.fromEntries(list.filter((p) => files[p] !== undefined).map((p) => [p, files[p]])), unread: unread.sort() };
 }
 
 /** The ending of a path, with its dot; '(none)' where it has none. */

@@ -92,6 +92,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
  * With a record each file goes out with the host's own `cache-control`, word for word (with none where the
  * host sent none), and with an `etag` where the host sent a validator; an asker that names that etag is
  * answered 304. A file the record does not hold goes out as by default and is named by `unheld()`.
+ * NOT CARRIED: the host's packing (gzip, brotli): every file goes out unpacked, so a slow-line figure through this tool may still be slower than the host.
  * @param {string} [dir]
  * @param {{ sends?: object | null }} [options]
  */

@@ -156,7 +156,7 @@ describe('the measure of a host', () => {
     expect(JSON.stringify(held)).not.toContain(new URL(hostAddress).host);
     const said = (where: string) => Promise.reject(new Error(`could not reach ${where} (${new URL(where).host}, ${new URL(where).hostname})`));
     const record = await measureHost('http://127.0.0.1:1/', [PAGE, 'assets/script.js'], { ask: said as unknown as typeof fetch });
-    expect(record.unread).toEqual([`${PAGE}: could not reach the host (the host, the host)`, 'assets/script.js: could not reach the host (the host, the host)']);
+    expect(record.unread).toEqual(['assets/script.js: could not reach the host (the host, the host)', `${PAGE}: could not reach the host (the host, the host)`]);
     expect(JSON.stringify(record)).not.toContain('127.0.0.1');
   });
   it('is sent again by serveDist: measured there, the record is the same', async () => {
