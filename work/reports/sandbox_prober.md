@@ -2,6 +2,176 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 7:04 PM (clock read) MT: THE CURE OF THE ROW HELD AT THE MOST (pr50): THE CHECK READS IT WITH THE CANVAS LIBRARY FREEING NOTHING, ONE HEAD 860c6ba1 OVER ea82b6ed; TWO RUNS AT TWO SPEEDS READ THE SAME TO THE BYTE IN FOUR WINDOWS; THE SEATS' DISK MAILS OF THE EVENING AND pr51
+
+### The ruling
+- pr50 (the lead, 5:43 PM): the why is taken as measured (the reading of the row held at the most turns with the speed of the machine, because the canvas library looks every 30 seconds and frees pictures not drawn for 60). BUILD THE CURE, a failing test first, ONE head over ea82b6ed: the check reads that row on a page where the library frees nothing during the showing. Four conditions: (1) the game itself is not touched; (2) the proof is in the test, two runs at two speeds, the same to the byte in all four windows; (3) the bound is asked of the higher readings; (4) the time: if the library's own switch gives the same reading to the byte as the slowed clock, take the cheaper, my pick, said with its minutes MEASURED. One line to the landing builder and the pipeline builder when the head stands.
+
+### The head
+- `860c6ba18be49b5acda5846e03bed081e514cb6c`, branch `agent/packs-menus-most`, ONE commit over `ea82b6ed273d8fabd828fd969a2536bebaf6e4cf`, pushed and read back at origin (ls-remote gave the same sha). Never a rebase, never force.
+- 6 files, 256 lines in, 20 out: tests/doorways/menus-shown.mjs (+80), menus-shown.d.mts (+7), menus-shown.test.ts (+120), picture-memory-check.mjs (51 lines moved), pipeline/PICTURE-MEMORY.page.json (6 lines), pipeline/PICTURE-MEMORY.tsv (3 lines). NO file under src and no file of the play copy: condition (1).
+- WHAT IT IS. `FREEING_SCRIPT` (menus-shown.mjs), laid by the check on its own pages before the page's own scripts: it keeps every renderer the library hands to its own door for tools (`globalThis.__PIXI_RENDERER_INIT__`, READ in pixi.js 8.23.0, utils/global/globalHooks.mjs; the game sets nothing there; a door another script holds is still called). `stop()` turns the library's own switch for its freeing off on each (`renderer.gc.enabled`) and keeps how it stood; `go()` gives each back as it stood and, where it stands on, runs the library's own look once (`gc.run()`); `told()` says how many renderers were taken and how many stand off. `freeingStopped({stopped, ended})` judges that the freeing stood off from before the first moment to after the last on every renderer, none made meanwhile. `sameReading(now, says)` holds two readings to the byte and to the moment.
+- The check: `stop()` before the Title is drawn on the second page, the showing of each screen's first moment and then of every moment, the reading, `told()`, `go()`. A new line a window: "the canvas library freed nothing through the showing: its own switch stood off on 1 renderer from before the first moment to after the last". Under `--slow <ms>` the showing rests so long after every moment and a new line a window holds its reading to the row to the byte and at its moment.
+
+### The failing tests first
+- READ RED before the module and the check were changed (11 failed, before 5:56 PM): 4 of FREEING_SCRIPT (a renderer handed to the door is stopped and given back with one look; a switch off before stays off with no look; a door another script holds is still called and a thing with no switch is not counted; go without a stop changes nothing), 2 of freeingStopped (the green case; five red controls: no telling, no renderer at the door, one not stopped, one turned on meanwhile, one made meanwhile), 2 of sameReading (a byte more, a byte less or another moment is apart, no tenth forgives; a reading that is none is a throw), 3 of the check's own text (it lays the script, stops before and gives back after and judges; --slow rests in that showing and holds to the byte; the check names no door of the library by its letters). GREEN now: tests/doorways/menus-shown.test.ts 19 of 19.
+
+### Condition (4): the switch against the slowed clock (MEASURED 5:45:50 to 5:54:34 PM, alone)
+- `wide-probe.mjs --switch` (whole below), four windows: with the library's own switch off (1 renderer taken at the door, on before, off at the end) every one of the 339 / 339 / 338 / 339 moments reads to the byte what the slowed clock (`--fast=5`, 5:23:44 to 5:32:25 PM) read: 0 moments differ in each window. Dumps /tmp/k1-sw-<window>.json against /tmp/k1-fast-<window>.json.
+- MY PICK: the switch. It needs no second page and no minute more; the page's clock stays true, so the lines after the showing that judge by the clock (the pictures let go at a ride, the 30,000 and 60,000 ms of the heavy ride) are not bent; and it fails aloud: a library that hands no renderer to its door, or names its switch otherwise, makes the line red and the row is not measured and not written.
+- THE MINUTES, MEASURED: the whole check on this head 31 min 8 s; on the head before (ea82b6ed, as its entry of 4:40 PM holds) 30 min 53 s. 15 s apart. ESTIMATE: inside what two runs of one head differ by here; I did NOT run the old head again tonight, so the cost of the cure by itself is NOT MEASURED finer than that.
+
+### Condition (2): two runs at two speeds (MEASURED, this machine, 4 cores, alone: pgrep read 0 before each)
+- AS IT RUNS, `node tests/doorways/picture-memory-check.mjs --write`: 5:58:19 to 6:29:27 PM, 31 min 8 s, exit 0, 128 PASS, 0 FAIL, `picture-memory: PASS` (log /tmp/k1-most-w.log). It wrote pipeline/PICTURE-MEMORY.page.json from 4 of 4 windows.
+- Then `node src/app/doorways/picture-memory.mjs` wrote pipeline/PICTURE-MEMORY.tsv, and its `--check`: `picture-ledger: PASS`.
+- MADE SLOWER, `node tests/doorways/picture-memory-check.mjs --slow 8` (no write): 6:29:52 to 7:00:32 PM, 30 min 40 s, exit 0, 145 PASS, 0 FAIL (log /tmp/k1-most-s.log). The four lines, each `0 apart`:
+
+| window | bytes held in all at the most | at | the row before (ea82b6ed) | moved |
+|---|---|---|---|---|
+| wide | 162,213,196 | world_map/locked_land_tooltip | 162,205,004 at world_map/fog_lifting | +8,192 B |
+| ipad | 198,317,292 | world_map/realm_save_a | 194,595,452 at level_up/hand_tools_used_up | +3,721,840 B (3.7 MB) |
+| phoneUpright | 156,496,004 | resume_panel/discard_prompt | 156,496,004 at resume_panel/discard_prompt | 0 |
+| phoneSideways | 175,733,516 | world_map/realm_save_a | 171,678,884 at resume_panel/discard_prompt | +4,054,632 B (4.1 MB) |
+
+- These are the readings the slowed clock foretold at 5:32 PM, to the byte. (MB here are of 1,000,000 B, the ledger's.)
+- NO OTHER ROW of the record moved (git diff of the page record: 6 lines, the three `held` and their `at`). In the slower run the pictures with the menus shown (27,022,420 / 61,766,740 / 39,969,876 / 56,624,212 B), in a ride begun after them (5,763,096 / 9,441,304 / 8,896,536 / 8,372,248 B) and the heavy ride (119,153,828 / 127,366,300 / 127,149,228 / 127,720,612 B) read 0 apart from their rows: the one look of the library's own at `go()` leaves the page as it was for the lines after.
+
+### Condition (3): the bound
+- Asked of the higher readings, by window: wide 218.0 MB (218,006,684 B), ipad 254.5 MB (254,526,652 B), phoneUpright 215.0 MB (214,966,148 B), phoneSideways 231.5 MB (231,522,268 B), of the tripwire of 290 MB. Before: 218.0 / 250.8 / 215.0 / 227.5. The rows never made, counted as if held: 54 / 56 / 62 / 57 rows, 55.8 / 56.2 / 58.5 / 55.8 MB; the MB are as before (each bound before less its reading before gives the same).
+
+### Picks inside my files (RULE 24)
+- The switch, not the clock (above).
+- `go()` runs the library's own look once: what the library would have freed by then it frees then, so the page goes on as a page whose library was never stopped, or holding less; never more. MEASURED by the rows after it, 0 apart.
+- A showing whose freeing did not stay stopped is red and its row is not measured: the old turning number cannot come back silently.
+- Made slower, the row is held TO THE BYTE and to its moment. A plain run without the write keeps the lead's rule of pr48 (a tenth of a MB more than the row is red; a red by a tenth on the landing builder's clone is mailed to the lead before it is called a fault): nothing changes for a seat that reads a red.
+- The check names no door of the library by its letters: the two names live in the module, and a test holds that.
+
+### Green, and what I did not run
+- `npx vitest run tests/doorways`: 30 files, 231 tests green (7:01 PM). `npx tsc --noEmit`: exit 0, no output.
+- NOT RUN to a reading: tests/data/mutation-pictures.test.ts, tests/world/sheets/items.test.ts, tests/world/sheets/pictures.test.ts (the three files outside doorways that read the ledger). I began them at 7:01 PM; they are red in my tree for what my sparse tree does not hold (the originals under assets-src: `git hash-object` of files not there), which says nothing of the cure. Owed by the landing builder's whole clone, as before. NOT RUN: the whole `npm test`.
+- The lines sent when the head stood (7:02 PM): to the lead the head with its measures; ONE line each to /root/landing_builder and /root/pipeline_builder: the head carries the two record files written anew, so the record is not written twice at a lay.
+
+### A correction of my own
+- At 6:56 PM I wrote to the lead that the slower run was "in its last window" without having looked. Read after: the 104th PASS of the log is the last window's ("phoneSideways: the next ride loads"), so it was so; but I had not measured it when I said it, and I said that to the lead at 7:02 PM.
+
+### The seats' mails of the evening (all STATED by the seats; passed to the lead at once, each)
+- 6:08 PM, giants painter: after a fetch of main caf5e0f3 (1,777 MB free before, 1,460 after) prune-packed on the five terms: count 2436 to 1954, size 128958 to 80670, prune-packable 482 to 0, packs 571, size-pack 11327213; df 1,507 MB free. Under the line of 1,600: no whole build, no whole list. Passed 6:11 PM.
+- 6:10 PM, floor reader 8: 13,660 MB free at 5:16 PM, 9,668 at 6:09 PM: its sparse tree widened for the lead's rides on c51d4a59 with a second worktree, about 3,200 MB; a third worktree 482 MB; one fetch by branch name 0 MB. Passed 6:11 PM.
+- 6:47 PM, floor reader 4: 1,541 MB free, under the line, asked to remove 1,172 MB of its own scratch outside the clone. Passed 6:47 PM as a fault, with my reading; I ruled no removal. 6:48 PM it corrected itself: 1,778 MB free after a checkout of the app builder's tip d9a010f9; the fall on main was main's WORKTREE (about 240 MB more in its sparse folders), not blobs kept (size-pack 7,377,270 to 7,378,618 KB over both fetches); the ask withdrawn. Its prune-packed on the five terms: count 387 to 310, size 7533 to 7113, prune-packable 77 to 0, packs 345; df 1,778 to 1,779. Passed 6:51 PM, the fault struck.
+- 6:51 PM, floor reader 10: it made a worktree /home/user/lot at 5:20 PM; the lead's fr10j: it stays untouched until the third screens helper's 24 rides end, and then it asks me which hand removes it. It asked whether a checkout in the lot (one fetch at depth 1) is inside "untouched". I answered that the reading is the lead's and passed it; and, of the store, which is mine: NO DEPTH, whatever he rules (a fetch with a depth writes a shallow mark into the one store both trees share). Figures: count 6, size 36, in-pack 133317, packs 38, size-pack 416468 KiB; 14,789 MB free; the lot 656 MB, its dist 154 MB.
+- 6:55 PM, boss builder: a second worktree /tmp/wedge/tree6 made 6:14 PM (3,565 to 2,984 MB free); a fetch of agent/enemies-boxes and its checkout there 2,993 to 2,963; free 2,959 MB. Passed 6:56 PM.
+- 7:01 PM, floor reader 7, by the lead's fr7m: four folders of old stills outside the clone removed (439, 146, 27 and 43 MB), its five live heads read back first, nothing running; df 2,321 to 2,975 MB. Passed 7:02 PM.
+- 7:02 PM, floor reader 4, by the lead's word: /home/user/main-dist and /home/user/main-tree removed by hand, those two alone; it looked first (no process, no open file, no link from the clone into either; two links inside main-tree unlinked first, so the removal followed nothing; the clone's node_modules stands); df 1,621 to 2,120 MB. Passed 7:02 PM.
+
+### pr51 (the lead, 7:00 PM), and what I said by it at 7:01 PM
+- (1) Floor reader 4's fault is struck. KEPT AS A RULE: a checkout of main costs that seat about 240 MB of worktree, so a seat near the line reads df before a checkout as before a fetch; said to floor reader 4 and to the giants painter (the two seats I know near the line). The lead wants the room: main-dist and main-tree may go if nothing that runs reads them; the stills of mailed reports stay tonight; .vitest-cache stays. Said to floor reader 4.
+- (2) Floor reader 10: answered by the lead's fr10k: a checkout in the lot between rides is allowed, ONE fetch of the one line by name, blobless, NEVER at depth 1.
+- (3) The boss builder's tree4 and tree6 stay tonight, no third; each removed by git's own hand when its job ends, everything pushed and read back first, df before and after to me. THE RULE IS MINE TO KEEP: a seat asks me before it makes a second tree; it is a rule of room and of the one store. A whole list that needs the 2,400 goes to a seat with room. Said to the boss builder, floor reader 4 and the giants painter.
+
+### Disk (MEASURED, my machine)
+- 11,446 MB free before the first run (5:58 PM), 11,446 after the second and after the commit (7:02 PM). No fetch tonight in this stretch; nothing removed.
+
+### The probe, whole again (it changed after the entry of 5:34 PM: `--switch`)
+`dk-ra/out/work/k1-rows/wide-probe.mjs` (untracked scratch of mine; not in any head):
+
+```js
+// K1 PROBE (a scratch probe, in no commit): WHY ONE WINDOW'S "MOST HELD" READS TWO WAYS (the lead's pr48). The
+// showing of tests/doorways/picture-memory-check.mjs on its second page is made again in one window (the Title,
+// each screen's first moment, then every moment) and after EACH moment the page's count is read with the page's
+// clock: what is held, the page's own peak, how many textures were made and given back so far. A fall of
+// `released` between two moments is a freeing; the canvas library frees by its own clock (GCSystem.defaultOptions:
+// a texture unused for gcMaxUnusedTime, looked for every gcFrequency), so where the freeings fall among the
+// moments depends on how fast the machine draws them.
+//   node out/work/k1-rows/wide-probe.mjs [--window=wide] [--rest=MS] [--fast=N] [--dump=<file>]
+// --rest waits that many ms after each moment (a slower machine, made by hand). --fast makes the page's clock
+// (performance.now, the one clock the library's freeing and its looks read: GCSystem.mjs, SchedulerSystem.mjs)
+// pass N times slower than the wall's, from the page's first script on: a machine N times as fast, as the
+// library sees it; the times printed are then the page's. --switch turns the library's own freeing off through
+// the showing instead (renderer.gc.enabled, its own switch; the renderer is taken at the library's own door for
+// tools, globalThis.__PIXI_RENDERER_INIT__, which it calls as a renderer is made). Judges nothing.
+import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { ensureBuilt, launch, serveDist } from '../../../tools/browser.mjs';
+import { config } from '../../../tools/lib.mjs';
+import { CLOCK_DOOR, TALLY_SCRIPT } from '../../../src/app/doorways/picture-memory.mjs';
+import { clockScript } from '../../../tests/doorways/over-let-go.mjs';
+
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const NAME = arg('window', 'wide');
+const REST = Number(arg('rest', '0'));
+const DUMP = arg('dump', '');
+const FAST = Number(arg('fast', '1'));
+const SWITCH = process.argv.includes('--switch');
+if (!(FAST >= 1)) throw new Error(`--fast asks for a number of 1 or more: ${FAST}`);
+const LIBRARY = (await import(pathToFileURL(resolve('node_modules', 'pixi.js', 'lib', 'rendering', 'renderers', 'shared', 'GCSystem.mjs')).href)).GCSystem.defaultOptions;
+ensureBuilt();
+const win = config().windows[NAME];
+if (!win) throw new Error(`no window ${NAME}`);
+const site = await serveDist();
+const { browser } = await launch({});
+try {
+  const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+  if (FAST > 1) await context.addInitScript(`{ const real = performance.now.bind(performance); const t0 = real(); performance.now = () => t0 + (real() - t0) / ${FAST}; }`);
+  if (SWITCH) await context.addInitScript(`globalThis.__PIXI_RENDERER_INIT__ = (r) => { (window.__k1Renderers ??= []).push(r); };`);
+  await context.addInitScript(clockScript(CLOCK_DOOR));
+  await context.addInitScript(TALLY_SCRIPT);
+  const page = await context.newPage();
+  const faults = [];
+  page.on('pageerror', (e) => faults.push(String(e.message)));
+  await page.goto(`${site.url}?mode=capture&window=${NAME}&scene=game`);
+  const w = await page.evaluate(async ({ rest, off }) => {
+    await window.showcase.ready;
+    const renderers = window.__k1Renderers ?? [];
+    const was = renderers.map((r) => r.gc.enabled);
+    if (off) for (const r of renderers) r.gc.enabled = false;
+    const g = window.game;
+    const m = window.__pictureMemory;
+    const from = performance.now();
+    const rows = [];
+    const show = async (every, pass) => {
+      const seen = new Set();
+      for (const name of g.moments()) {
+        const cut = name.indexOf('/');
+        const id = name.slice(0, cut);
+        if (!every && seen.has(id)) continue;
+        seen.add(id);
+        g.openScreen(id, name.slice(cut + 1));
+        await g.draw();
+        rows.push({ pass, at: name, t: Math.round(performance.now() - from), liveBytes: m.liveBytes, peakBytes: m.peakBytes, textures: m.textures, made: m.made, released: m.released, held: { ...m.held } });
+        if (rest > 0) await new Promise((done) => setTimeout(done, rest));
+      }
+    };
+    g.openScreen('title', 'first_ride');
+    await g.draw();
+    await show(false, 1);
+    await show(true, 2);
+    const stayed = renderers.map((r) => r.gc.enabled);
+    return { rows, ms: Math.round(performance.now() - from), renderers: renderers.length, was, stayed };
+  }, { rest: REST, off: SWITCH });
+  const rows = w.rows;
+  const top = rows.reduce((a, b) => (b.peakBytes > a.peakBytes ? b : a));
+  const live = rows.reduce((a, b) => (b.liveBytes > a.liveBytes ? b : a));
+  console.log(`wide-probe: the library's switch ${SWITCH ? `turned off through the showing (${w.renderers} renderers taken at its door; on before: ${w.was.join(',')}; on at the end: ${w.stayed.join(',')})` : 'not touched'}`);
+  console.log(`wide-probe: window ${NAME}, rest ${REST} ms, the page's clock ${FAST} times slower than the wall's; the library frees a texture unused ${LIBRARY.gcMaxUnusedTime} ms, looking every ${LIBRARY.gcFrequency} ms; ${rows.length} counts in ${w.ms} ms; faults of the page ${faults.length}`);
+  console.log(`wide-probe: the page's peak ${top.peakBytes} B, first read at ${top.at} (pass ${top.pass}, ${top.t} ms); the most held after a moment ${live.liveBytes} B at ${live.at} (pass ${live.pass}, ${live.t} ms)`);
+  // The freeings: each moment after which more textures had been given back than after the one before.
+  const sizes = (a, b) => { const out = []; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const d = (b[k] ?? 0) - (a[k] ?? 0); if (d !== 0) out.push(`${d > 0 ? '+' : ''}${d} of ${k}`); } return out; };
+  let freed = 0;
+  for (let i = 1; i < rows.length; i++) {
+    const d = rows[i].released - rows[i - 1].released;
+    if (d === 0) continue;
+    freed += 1;
+    const lost = sizes(rows[i - 1].held, rows[i].held).filter((s) => s.startsWith('-'));
+    console.log(`  given back\t${d}\tat ${rows[i].t} ms\tpass ${rows[i].pass}\t${rows[i].at}\theld ${rows[i - 1].liveBytes} -> ${rows[i].liveBytes}\t${lost.slice(0, 6).join(', ')}${lost.length > 6 ? `, ... (${lost.length} sizes)` : ''}`);
+  }
+  console.log(`wide-probe: ${freed} moments after which textures had been given back`);
+  for (const at of ['world_map/fog_lifting', 'upgrades/refund_none']) for (const r of rows.filter((x) => x.at === at)) console.log(`  ${at}\tpass ${r.pass}\t${r.t} ms\theld ${r.liveBytes}\tpeak ${r.peakBytes}\ttextures ${r.textures}\tmade ${r.made}\tgiven back ${r.released}`);
+  if (DUMP) writeFileSync(DUMP, JSON.stringify({ window: NAME, rest: REST, fast: FAST, library: LIBRARY, w }, null, 1));
+  await context.close();
+} finally { await browser.close(); await site.close?.(); }
+```
+
 ## Dec 10, 2026, 5:34 PM (clock read) MT: ROW O732 (pr46 a, b): THE STAND-IN CHECK WALKS THE UPGRADES AFTER A FALL AND RIDES A FOURTH RIDE WON BY ITS OWN HAND, ONE HEAD 726f5b87, 127 PASS 0 FAIL IN 7 MIN 13 S; THE WHY OF WIDE'S TWO READINGS FOUND (pr48): THE CANVAS LIBRARY'S LOOK AT 90.5 S
 
 ### The head of row O732
