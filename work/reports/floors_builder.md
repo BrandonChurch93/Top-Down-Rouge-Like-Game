@@ -2,6 +2,36 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 7:52 PM MT: THE FOUR VIEWS OF THE FIRST RULED FORM, MADE AGAIN ON THE LOOK AS IT STANDS (fb41's "the samples four views" after its two conditions; fb42's YES built in)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY: the eight pages of 6:56 and 7:02 PM MT carried a row "THE SAME STATE WITH THE TWO PICKS ... (not in the look)". Since rules 21 and 22 both picks ARE the look, so those words were untrue of this head. The eight pages are made again without that row and the old eight are removed (they stay in the history at 64754800 and before).
+- A WORKING LOOK UNDER THE GUARD (fb8, fb42): nothing here is called finished before Brandon has seen the look sample.
+- THE STILLS (niced, one after the other, both exit 0, 7:47 to 7:51 PM MT): `node tests/world/light/dev/light-still.mjs --hold 20 --view data --cost 15 --out out/work/light/r1` and `node tests/world/light/dev/light-still.mjs --ride replays/la1-1-death.json --to 13300 --cost 15 --out out/work/light/r2`. The pages by `python3 tests/world/light/dev/ruled-sheet.py out/work/light/r1 out/work/light/ref` and the same of r2 with `--late`; the script's words now say the crowd's cure (fb42, a) and that a gem gives no light on this land (fb42, b). The stills are removed after the pages (160 MB).
+- EARLY (seed 20261202, the knight held still 20 s of the rules' clock), ms a picture in software, median of 15 (least to most); STATED until a test holds it; on a real device UNKNOWN:
+  - the wide window: 11 enemies, 3 lights, 20 coded shadows; as is 258.4 (253.0 to 334.5), the light 295.0 (289.3 to 364.0), the fallback 259.5 (254.4 to 345.3)
+  - the iPad: 12 enemies, 2 lights, 22 coded shadows; as is 365.0 (349.5 to 408.0), the light 413.0 (404.8 to 494.9), the fallback 361.3 (355.5 to 477.0)
+  - the upright phone: 11 enemies, 2 lights, 20 coded shadows; as is 400.1 (374.3 to 473.8), the light 438.4 (425.4 to 499.0), the fallback 382.5 (376.2 to 434.9)
+  - the sideways phone: 13 enemies, 3 lights, 24 coded shadows; as is 363.8 (358.2 to 425.0), the light 428.1 (413.8 to 463.0), the fallback 367.2 (362.2 to 406.5)
+- LATE (`replays/la1-1-death.json` to its step 13300):
+  - the wide window: 49 enemies, 4 lights, 60 coded shadows; as is 308.3 (282.6 to 418.4), the light 341.0 (325.8 to 389.3), the fallback 290.0 (285.8 to 372.6)
+  - the iPad: 49 enemies, 4 lights, 58 coded shadows; as is 450.1 (440.8 to 559.4), the light 557.8 (533.0 to 640.1), the fallback 465.3 (459.6 to 542.7)
+  - the upright phone: 49 enemies, 4 lights, 28 coded shadows; as is 482.8 (475.2 to 545.0), the light 604.7 (587.8 to 701.8), the fallback 509.0 (487.0 to 576.2)
+  - the sideways phone: 49 enemies, 4 lights, 60 coded shadows; as is 434.5 (417.6 to 561.6), the light 497.4 (484.1 to 542.0), the fallback 441.7 (427.0 to 550.7)
+- "The game as it is" drawn again after the other two is the same picture px for px in all eight (the record's `todayAgainSame`, MEASURED).
+- THE PAGES (all eight looked at whole by me: no word cut, no picture over another), in `tests/world/light/proof/`:
+  - `Dusk Knight - Working - the light and the grade, the first ruled form, the wide window - 2424x1932.jpg`
+  - `Dusk Knight - Working - the light and the grade, the first ruled form, the iPad - 2424x2078.jpg`
+  - `Dusk Knight - Working - the light and the grade, the first ruled form, the upright phone - 2424x3184.jpg`
+  - `Dusk Knight - Working - the light and the grade, the first ruled form, the sideways phone - 2424x1853.jpg`
+  - `Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the wide window - 2424x1953.jpg`
+  - `Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the iPad - 2424x2099.jpg`
+  - `Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the upright phone - 2424x3205.jpg`
+  - `Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the sideways phone - 2424x1914.jpg`
+- Records: `tests/world/light/proof/ruled-form.json`, `tests/world/light/proof/ruled-form-late.json`.
+- src/data/MANIFEST.json does not move; no stored ride moves; no file of src moves. Disk 1769 MB free at 7:52 PM MT (it stood at 1,626 MB while both folders of stills lay; no whole run or build was beside it).
+
 ## Dec 10, 2026, 7:45 PM MT: THE LIGHTS OF A LATE BUILD WHERE THEY MEET: an offer built (rule 24, `meet: 'strongest'`, in no land's look), a leaf, and my pick: the look stays as it stands
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
