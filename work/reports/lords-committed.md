@@ -530,3 +530,4 @@ Next lot: late.ts and by-name.ts.
   - MEASURED on bddff102: tests/sim/boss/lords with tests/engine-math.test.ts and tests/no-clock.test.ts, 124 files, 123 passed, 1 skipped; 2023 tests passed, 19 skipped, 0 failed. tsc 112 lines, all under tests/world/effects. monarch.ts read the same as before the sweep (cmp).
   - NOT RUN: the whole npm test, the build, tests/capture, tests/lands. NOT PLAYED.
   - Free disk 5232 MB.
+- Dec 11, 2026, 11:24 AM MT. JOURNAL. Lot 12 (pharaoh.ts) runs: 97 changes prepared, 2 red and 1 stood so far, counted from the results file. No test for it is written yet. Free disk 5216 MB.
