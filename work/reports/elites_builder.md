@@ -2,6 +2,52 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 113: the twenty-ninth sweep (Dec 11, 2026, 6:18 AM MT, clock read)
+
+Head: agent/elites-sweep 3c3f032f3124fa7dbfdfa793aa61eb9752bb61b1 (tree ab9a714a), the one child of 77fa41f9;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+69 by git show --stat); no src.
+Free disk 6645 MB.
+
+MEASURED, the sweep (seed 29, 5:54:21 to 6:12:27 AM MT, alone): 40 changes no sweep had made (34 of play.ts,
+6 of cards.ts), each against the fast folder; 38 caught, 2 stood; the files equal to the kept copies by cmp
+after it, and no vitest left running.
+
+HELD, one change, 1 test under "the twenty-ninth sweep", red with its change by /tmp/m3/red29.py (the changed
+line printed with its operator marked), src put back by cmp:
+- play.ts l.628, `lay` ("bag.hz.find((r) => r.cast === cast && r.g === m.group)", to "||"), red 6:15:31 AM:
+  "Crossed Hex-Wands, Elder Briar Witch, veteran, tick 65: casts 1 and 1, groups 1 and 2: expected true to be
+  false". The contract's H2 (src/sim/contract/types.ts, Hazard.group: "The number is its maker's, taken once
+  for the whole cast"; "The rider keeps a group spent"). With the change two groups of one cast carried ONE
+  number on their hazards, so the rider's rule would spend the second group with a hit of the first (a
+  veteran Witch's added bolts lost to a hit of her own two). WHY NO TEST CAUGHT IT: the tests of groups read
+  the card's own group and what my bed takes for landed (the hand's `bag.landed`); none read the number on
+  the hazard. Held: every card, plain and veteran, cast and then cast again as soon as it is over and its
+  "When" lets it (waited for as long as the first cast took); on every tick, two marks of the hand that share
+  a hit carry one number if and only if they are of one cast and one group of it. By a scratch print, STATED:
+  11,061 pairs of one group, 660 of two groups of one cast, 22 of two casts both in play, 50 of the 64 plays
+  cast a second time; the test asks only that each count is above nought.
+  MY TEST'S FIRST TWO FORMS were wrong (one waited for a second cast that a moved body never begins and ran
+  to the loop's bound; one never waited at all): both mine, mended before the commit.
+
+CHANGES NOTHING, one, STATED by reading; the probe's hash (1,614 plays, /tmp/m3/probe29) the same with it as
+without (29968968c454e525); with l.628 it moved (100c947997ec3f3d):
+- play.ts l.2239, `show` ("!bag || !card || !bag.lock || bag.st === 'idle'", the second "||" to "&&"): the
+  card, the lock and the state are written together where a card begins (l.810, l.756, l.758) and where it
+  ends (l.2113 to l.2116, l.2472 to l.2475), so "no card" and "no lock" are one question; as at the
+  seventeenth sweep, and held at the foot ("with no card under way the bag is idle").
+
+MEASURED on 3c3f032f: the fast folder with tests/engine-math.test.ts, 66 files, 3236 passed, 0 failed, 1
+skipped (6:15:56 to 6:16:51 AM); tsc 0; node tools/skips.mjs --check 0; plan-values --check 0.
+NOT RUN: the whole npm test, the build, the real-loop and soak files, any file outside my folder but
+engine-math. READ, not acted on (no answer owed): the sandbox prober's two corrections of 5:56 AM (the noop
+negotiation for a fetch of blobs by id; --no-stat for a merge under the flag); floor reader 5's word of
+6:09 AM that his merged head 6e1b1e9f holds tests/lands/la5/elite-cards.test.ts joined, 56 of 56 by his run.
+
+THE TALLY, sweeps 8 to 29: 690 changes, 590 caught, 1 did not end, 99 stood: 46 held, 51 change nothing, 2
+named and not held (946 rows run in all 29). The third pass so far: 160 changes, 16 stood, 1 did not end.
+LEFT, by the tool's own count on the sweep's branch: 10 lines of play.ts (29 changes on them) and 4 of
+cards.ts (8 changes) no sweep of this pass has drawn; none of reads.ts or way.ts.
+
 ## ELITES 112: the twenty-eighth sweep (Dec 11, 2026, 5:54 AM MT, clock read)
 
 Head: agent/elites-sweep 77fa41f9971c0a788f3cd9d3441cd5939e462a1f (tree d1659cf5), the one child of e624cc3a;
