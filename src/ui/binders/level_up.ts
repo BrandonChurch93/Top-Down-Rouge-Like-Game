@@ -96,7 +96,7 @@ export interface CardFit { card: string; share: number; /** `risen`: with the fo
  * foot picture to the next, and the width of a tag by its words.
  */
 /** The head of a card of the file as the file holds it: its name's box and how the name is set, its element's pill where it has one, its rank words' box. */
-interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined }
+interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined; /** The air the file leaves between the foot of the card's tags and its pill, where the card has both (`underTags`). */ air: number | undefined }
 
 interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; /** The room the file lays for the words of a rank's row beside its pips, by `rankRoomKey`, from any card of it. */ rankRooms: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** How wide an element's own words are on one line at the file's Text size, by the faces' own widths (src/ui/own-words.ts `wordWidth`); null where they are not told. */ told(el: LayoutElement): number | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number; /** What the ribbon's two ends take of a state tag's box, as a share of its height (`ribbonEnds`), where this file's shape lays the kit's ribbon (`RIBBON_SHAPES`); null where the tags stay the file's own. */ ribbon: number | null; /** The rows of tags this laying has made, card by card, for the hand's own check of them (`settleTags`). */ rows: TagRow[] }
 
@@ -134,7 +134,9 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
     const p = cardParts(card);
     const name = boxOf(p['name']);
     const pill = p['kind'];
-    if (name !== undefined) heads.push({ name: [...name], align: p['name']!.align, pill: pill === undefined ? undefined : structuredClone(pill), rankWords: p['rankWords']?.box === undefined ? undefined : [...p['rankWords'].box] as Box });
+    const worn = p.badges.filter((tag) => tag.box !== undefined).map(endOf);
+    const air = pill?.box === undefined || worn.length === 0 ? undefined : pill.box[Y]! - Math.max(...worn);
+    if (name !== undefined) heads.push({ name: [...name], align: p['name']!.align, pill: pill === undefined ? undefined : structuredClone(pill), rankWords: p['rankWords']?.box === undefined ? undefined : [...p['rankWords'].box] as Box, air });
     if (pill?.text_key !== undefined && pill.box !== undefined) pillWidths[pill.text_key] ??= pill.box[WIDTH]!;
     const row = rankRow(p);
     if (row !== null && row.words.text_key !== undefined) rankRooms[rankRoomKey(row.words)] ??= row.words.box![WIDTH]!;
@@ -531,6 +533,25 @@ function layElement(card: LayoutElement, p: ReturnType<typeof cardParts>, key: s
   for (const line of [laid.pill, p['rankWords'], p['rank']]) if (line?.box !== undefined) line.box = line.box.map((v, i) => (i === Y ? v + more / 2 : v));
 }
 
+/**
+ * A PILL LAID BESIDE THE NAME STANDS UNDER THE CARD'S TAGS (the keeper's row O2853; RULES.md of level_up l.110,
+ * "the words of two things crossing is a MISS"; l.60, "the tags of a card stand in one row on its rim"; l.70,
+ * "Sideways phone: the air between badge and name to 2 pt"). The pill is laid from the name of its own card as the
+ * file's card with a pill lays it from its name; in a place whose sample wears no pill the file's name may stand
+ * nearer the tags than a pill can (the sideways phone at the largest Text size: the name begins where the tags
+ * end, and the pill began over that line, under the `Mutation` tag).
+ * PICK (the plan tells the air under the tags for a name, not for a pill laid in a place that had none): the pill
+ * begins no nearer the foot of its card's tags than the nearest pill of the file stands to the tags of its own
+ * card (`HeadSample.air`); it goes down by the difference and nothing else of the card moves. No number is typed.
+ * TO UNDO: return `y` here.
+ */
+function underTags(y: number, badges: LayoutElement[], form: CardForm): number {
+  const worn = badges.filter((tag) => tag.box !== undefined).map(endOf);
+  const airs = form.heads.map((h) => h.air).filter((air): air is number => air !== undefined);
+  if (worn.length === 0 || airs.length === 0) return y;
+  return Math.max(y, Math.max(...worn) + Math.min(...airs));
+}
+
 /** The pill of `layElement`, laid or taken off: the pill that shows (if one does), and whether the head's lines stand one under the other. */
 function layPill(card: LayoutElement, p: ReturnType<typeof cardParts>, key: string | null, form: CardForm): { pill: LayoutElement | undefined; under: boolean } {
   const name = p['name'];
@@ -598,7 +619,7 @@ function layPill(card: LayoutElement, p: ReturnType<typeof cardParts>, key: stri
   if (!under) {
     const gap = sample[X] - (from.name[X] + from.name[WIDTH]);
     const x = nameBox[X] + nameBox[WIDTH] - width;
-    pill.box = [x, nameBox[Y] + sample[Y] - from.name[Y], width, sample[HEIGHT]];
+    pill.box = [x, underTags(nameBox[Y] + sample[Y] - from.name[Y], p.badges, form), width, sample[HEIGHT]];
     name.box = [nameBox[X], nameBox[Y], x - gap - nameBox[X], nameBox[HEIGHT]];
   } else {
     const over = sample[Y] - (from.name[Y] + from.name[HEIGHT]);
