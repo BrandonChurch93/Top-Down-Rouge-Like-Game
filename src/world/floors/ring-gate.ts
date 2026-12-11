@@ -1,8 +1,10 @@
 // A ring's gates (game-plan/ENEMIES-bosses.md l.540: "two gates on opposite sides, at the top and the bottom
 // of the ring (LR277), drawn as barred gaps in the wall"; l.542: "The gate farthest from the knight unbars";
 // the lead's mail of Dec 4, 2026, 12:17 PM MT with work/manager/BUILD-57.md, 1: the floors' builder paints
-// them). A WORKING look by code, on a sheet first (tests/world/floors/dev/ring-gate.ts draws it); NOT in the
-// game: no row of the scene hands a ring's gates to a painter yet, and nothing here is registered.
+// them). A WORKING look by code, on a sheet first (tests/world/floors/dev/ring-gate.ts draws it). Nothing here
+// is registered. WHERE IT IS LAID IN THE BUILD since Dec 10, 2026 (the lead's fb46, his working pick bb59): by
+// the ring's wall alone, for a gate at the ring's LEFT or RIGHT, as a working stand-in until a picture of a
+// gate seen side on stands (ring-wall.ts, note 8). A gate at the top or the bottom is the sheet's picture.
 //
 // One gate is laid over the marks' painter's band (the ring's wall: from the ring's radius outward by the
 // plan's `boss_arena_band_L`), in the plan's two neutral cue colours, read by name:
