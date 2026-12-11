@@ -20,6 +20,7 @@
 // cost of the reading alone (tools/lib/replay-run.mjs loads the page builder). No number of the game is typed here.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
 import { at } from '../lib.mjs';
 
 /** The data's folder, from the repo's top, and the file in it that names the data set. */
@@ -27,6 +28,59 @@ export const DATA_DIR = 'src/data';
 export const DATA_MANIFEST = 'MANIFEST.json';
 /** The words the lead ruled for a ride that is not played on its own data set. */
 export const NOT_JUDGED = 'NOT JUDGED';
+
+/**
+ * The setup of the tests that says it (read before a test file's cases, by the file's own line or by the
+ * runner's `setupFiles` in vite.config.ts), from the repo's top, and the mark it leaves on the globals of the
+ * runner's file where it was read: a test asks it whether the runner read the setup for a file that names it not.
+ */
+export const NOT_JUDGED_SETUP_FILE = 'tests/capture/not-judged.setup.ts';
+export const NOT_JUDGED_SETUP_READ = Symbol.for(NOT_JUDGED_SETUP_FILE);
+/**
+ * The folders a stored ride lies in, from the repo's top (the three the keeper's list tells a test that reads a
+ * stored ride by: tools/lib/quarters.mjs), and the readers of Node's file system by which a file's bytes are
+ * read: of the object `fs` itself and of its `promises`.
+ */
+export const RIDE_FOLDERS = Object.freeze(['replays', 'judged', 'src/world/bodies/dev/rides']);
+export const FILE_READERS = Object.freeze({ fs: Object.freeze(['readFileSync', 'readFile', 'openSync', 'open', 'createReadStream']), promises: Object.freeze(['readFile', 'open']) });
+
+/**
+ * True for the path of a file in a folder of stored rides: a string, a URL or bytes, as a reader takes it;
+ * never for the folder itself, which is listed and not read.
+ * @param {unknown} path
+ * @returns {boolean}
+ */
+export function isStoredRide(path) {
+  const text = typeof path === 'string' ? path : path instanceof URL && path.protocol === 'file:' ? decodeURIComponent(path.pathname) : Buffer.isBuffer(path) ? path.toString() : null;
+  if (text === null) return false;
+  const whole = resolve(text);
+  return RIDE_FOLDERS.some((folder) => whole.startsWith(`${at(folder)}${sep}`));
+}
+
+/**
+ * Lays a watch on the readers of a file system object (Node's `fs`, or one made up for a test): `seen(path)`
+ * is called before a file of a stored ride's folder is read, and what it throws is thrown to the one who
+ * reads. Asking after a file and listing a folder are no reading. Gives the way back: called, the readers
+ * are the ones of before.
+ * @param {Record<string, unknown> & { promises?: Record<string, unknown> }} fs
+ * @param {(path: string) => void} seen
+ * @returns {() => void}
+ */
+export function watchRides(fs, seen) {
+  const undo = [];
+  const watch = (holder, name) => {
+    const real = holder[name];
+    if (typeof real !== 'function') return;
+    holder[name] = function watched(path, ...rest) {
+      if (isStoredRide(path)) seen(String(path));
+      return real.call(this, path, ...rest);
+    };
+    undo.push(() => { holder[name] = real; });
+  };
+  for (const name of FILE_READERS.fs) watch(fs, name);
+  if (fs.promises) for (const name of FILE_READERS.promises) watch(fs.promises, name);
+  return () => { for (const back of undo.splice(0)) back(); };
+}
 /** The part of the data's folder the data set does not cover (MANIFEST.json, `dataSetHashCovers`). */
 const NOT_OF_THE_SET = /^provenance\//;
 /** What stands for the sha256 of a file that is not there. */

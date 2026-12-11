@@ -20,7 +20,7 @@ import { join, relative } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
 import { at, ROOT } from '../../tools/lib.mjs';
-import { DATA_DIR, DATA_MANIFEST, NOT_JUDGED, ReplayDataOnDiskError, SHA_SHOWN, dataFound, dataOnDisk, isNotJudged, notJudgedWhy, refuseDataOnDisk } from '../../tools/lib/judged-data.mjs';
+import { DATA_DIR, DATA_MANIFEST, FILE_READERS, NOT_JUDGED, RIDE_FOLDERS, ReplayDataOnDiskError, SHA_SHOWN, dataFound, dataOnDisk, isNotJudged, isStoredRide, notJudgedWhy, refuseDataOnDisk, watchRides } from '../../tools/lib/judged-data.mjs';
 import * as replayRun from '../../tools/lib/replay-run.mjs';
 import { rideTests } from '../../tools/lib/quarters.mjs';
 import { NOT_JUDGED_IMPORT, NOT_JUDGED_SETUP, NOT_JUDGED_WHY, loadsTheSetup, notJudgedHere } from './not-judged.setup';
@@ -44,6 +44,8 @@ const COMMANDS = ['tools/replay.mjs', 'tools/determinism.mjs', 'tools/playproof.
 const PLAYS_A_RIDE = ['tools/lib/replay-run.mjs', ...COMMANDS];
 /** This folder, from the repo's top, and what ends the name of a test file. */
 const FOLDER = 'tests/capture';
+/** The folder of all tests, from the repo's top. */
+const TESTS = 'tests';
 const TEST_FILE = '.test.ts';
 
 interface Setting { value: unknown; raw: string }
@@ -214,16 +216,98 @@ describe('the test files that play a ride', () => {
   /** True for a test file that names the code a ride is played through, by the file's name from the repo's top. */
   const namesThePlaying = (file: string): boolean => PLAYS_A_RIDE.some((code) => text(file).includes(code));
 
-  it('are skipped by the setup where the data is turned, by their reason: a file of the keeper\'s list, a file that loads the setup, and no other, and none on the MANIFEST\'s data', () => {
+  it('are skipped by the setup where the data is turned, by their reason: a file of the keeper\'s list once it has read a file of a stored ride, a file that loads the setup, and no other, and none on the MANIFEST\'s data', () => {
     const why = `${NOT_JUDGED}: a reason`;
     expect(rides.length).toBeGreaterThan(0);
-    for (const file of rides) expect(notJudgedHere(file, why, rides, false)).toBe(why);
-    for (const file of rides) expect(notJudgedHere(file, null, rides, true)).toBeNull();
-    expect(notJudgedHere('tests/of-no-list.test.ts', why, rides, true)).toBe(why);
-    expect(notJudgedHere('tests/of-no-list.test.ts', why, rides, false)).toBeNull();
+    // The lead's cap67, (3): "a test file that reads no stored ride is not skipped by it". The keeper's list
+    // tells a file by its text; MEASURED Dec 10, 2026, 10:05 to 10:45 PM MT on the MANIFEST's data: of its 62
+    // files of other owners, 24 read no file of a stored ride. So a file of the list is skipped from its
+    // first reading of one on, and before it is run as ever.
+    for (const file of rides) expect(notJudgedHere(file, why, rides, false, true)).toBe(why);
+    for (const file of rides) expect(notJudgedHere(file, why, rides, false, false), file).toBeNull();
+    for (const file of rides) expect(notJudgedHere(file, null, rides, true, true)).toBeNull();
+    // A file that loads the setup by its own line says by it that it plays a ride: skipped, read or not.
+    expect(notJudgedHere('tests/of-no-list.test.ts', why, rides, true, false)).toBe(why);
+    // A file that is neither: never, whatever it reads (a test that walks the whole repo reads the rides too).
+    expect(notJudgedHere('tests/of-no-list.test.ts', why, rides, false, false)).toBeNull();
+    expect(notJudgedHere('tests/of-no-list.test.ts', why, rides, false, true)).toBeNull();
     expect(loadsTheSetup(`import { it } from 'vitest';\n${NOT_JUDGED_IMPORT}\nit('rides', () => {});`)).toBe(true);
     expect(loadsTheSetup(`// ${NOT_JUDGED_IMPORT}\nit('rides', () => {});`)).toBe(false);
     expect(NOT_JUDGED_WHY).toBeNull();
+  });
+
+  it('are known by the reading itself: a watch on the readers of the file system sees a file of a stored ride\'s folder read, and nothing else', () => {
+    expect(RIDE_FOLDERS.length).toBeGreaterThan(0);
+    for (const folder of RIDE_FOLDERS) expect(existsSync(at(folder)), folder).toBe(true);
+    const ride = readdirSync(at(RIDE_FOLDERS[0]!)).find((name) => name.endsWith('.json'));
+    expect(ride).toBeDefined();
+    const inFolder = `${RIDE_FOLDERS[0]}/${ride}`;
+    // What is a stored ride: a file in one of the folders, by any way a reader is given a path; not the
+    // folder, not a file beside it, not a file of the same name elsewhere.
+    expect(isStoredRide(at(inFolder))).toBe(true);
+    expect(isStoredRide(inFolder)).toBe(true);
+    expect(isStoredRide(new URL(`file://${at(inFolder)}`))).toBe(true);
+    expect(isStoredRide(Buffer.from(at(inFolder)))).toBe(true);
+    for (const folder of RIDE_FOLDERS) expect(isStoredRide(at(folder)), folder).toBe(false);
+    expect(isStoredRide(at(`${RIDE_FOLDERS[0]}-not/${ride}`))).toBe(false);
+    expect(isStoredRide(at(`out/work/${inFolder}`))).toBe(false);
+    expect(isStoredRide(at(DATA_DIR, DATA_MANIFEST))).toBe(false);
+    expect(isStoredRide(3)).toBe(false);
+    // The watch, on a file system made up here: every reader is watched, the others are left.
+    const calls: string[] = [];
+    const reader = (name: string) => (path: unknown): string => { calls.push(`${name} ${String(path)}`); return name; };
+    const made: Record<string, unknown> & { promises: Record<string, unknown> } = { promises: {} };
+    for (const name of FILE_READERS.fs) made[name] = reader(name);
+    for (const name of FILE_READERS.promises) made.promises[name] = reader(`promises.${name}`);
+    made['existsSync'] = reader('existsSync');
+    made['readdirSync'] = reader('readdirSync');
+    const before: Record<string, unknown> & { promises: Record<string, unknown> } = { ...made, promises: { ...made.promises } };
+    const seen: string[] = [];
+    const back = watchRides(made, (path: string) => { seen.push(path); });
+    const call = (holder: Record<string, unknown>, name: string, path: string): unknown => (holder[name] as (path: string) => unknown)(path);
+    for (const name of FILE_READERS.fs) { expect(call(made, name, at(inFolder))).toBe(name); expect(call(made, name, at(DATA_DIR, DATA_MANIFEST))).toBe(name); }
+    for (const name of FILE_READERS.promises) expect(call(made.promises, name, at(inFolder))).toBe(`promises.${name}`);
+    expect(seen).toEqual(Array.from({ length: FILE_READERS.fs.length + FILE_READERS.promises.length }, () => at(inFolder)));
+    // Asking after a ride and listing its folder are no reading.
+    call(made, 'existsSync', at(inFolder));
+    call(made, 'readdirSync', at(RIDE_FOLDERS[0]!));
+    expect(seen).toHaveLength(FILE_READERS.fs.length + FILE_READERS.promises.length);
+    expect(made['existsSync']).toBe(before['existsSync']);
+    // What the watcher throws reaches the one who reads, and the file is not read.
+    const stop = watchRides(made, () => { throw new Error('seen'); });
+    const read = calls.length;
+    expect(() => call(made, FILE_READERS.fs[0]!, at(inFolder))).toThrow('seen');
+    expect(calls).toHaveLength(read);
+    stop();
+    // The way back: the readers of before.
+    back();
+    for (const name of FILE_READERS.fs) expect(made[name], name).toBe(before[name]);
+    for (const name of FILE_READERS.promises) expect(made.promises[name], name).toBe(before.promises[name]);
+  });
+
+  it('are, over the whole tree, the only files the setup skips where the data is turned, now that the runner reads it before every test file; and none is skipped on the MANIFEST\'s data', () => {
+    // The lead's cap67 of Dec 10, 2026, 9:59 PM MT, (1) and (3): "on the data of the MANIFEST the setup skips
+    // nothing", "a test file that reads no stored ride is not skipped by it". Every test file of the tree is
+    // asked as the setup asks it before a case: by its place in the keeper's list and by its own text.
+    const why = `${NOT_JUDGED}: a reason`;
+    const all = readdirSync(at(TESTS), { recursive: true, encoding: 'utf8' }).filter((name) => name.endsWith(TEST_FILE)).map((name) => `${TESTS}/${name.split('\\').join('/')}`).sort();
+    expect(all.length).toBeGreaterThan(folder.length);
+    for (const file of rides) expect(all, file).toContain(file);
+    const loads = all.filter((file) => loadsTheSetup(text(file)));
+    // With a stored ride read by every file: the keeper's list and the files that load the setup, no other.
+    const skipped = all.filter((file) => notJudgedHere(file, why, rides, loadsTheSetup(text(file)), true) !== null);
+    expect(skipped).toEqual([...new Set([...rides, ...loads])].sort());
+    // With none read by any: the files that load the setup alone.
+    expect(all.filter((file) => notJudgedHere(file, why, rides, loadsTheSetup(text(file)), false) !== null)).toEqual(loads);
+    // A file that loads the setup by its own line is a file of this folder: no other owner's file is skipped for that.
+    expect(loads.filter((file) => !folder.includes(file))).toEqual([]);
+    // Every other test file of the tree is run as ever on a turned disk.
+    const run = all.filter((file) => !skipped.includes(file));
+    expect(run.length).toBe(all.length - skipped.length);
+    expect(run.length).toBeGreaterThan(skipped.length);
+    for (const file of run) expect(rides.includes(file) || loadsTheSetup(text(file)), file).toBe(false);
+    // On the MANIFEST's data: no file of the tree, whatever it loads.
+    expect(all.filter((file) => notJudgedHere(file, null, rides, loadsTheSetup(text(file)), true) !== null)).toEqual([]);
   });
 
   it('load the setup by one line of their own, every one of this folder that is of the keeper\'s list or names the code a ride is played through', () => {
