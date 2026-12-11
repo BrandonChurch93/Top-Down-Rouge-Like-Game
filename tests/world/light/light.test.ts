@@ -77,6 +77,12 @@
 //      size of the widest table laid before, so the drawing's filter read the same cells at other fractions
 //      of a larger picture). They are as large as a light that laid nothing before makes them, and hold the
 //      same bytes.
+//  24. LIGHTS THAT MEET (an OFFER of this seat, in no land's look until the lead says so; found on the leaves
+//      of a boss's danger mark, tests/world/light/proof/: with the fourteen lights of a late build each
+//      added to the others the light stands at the look's most over a wide flat field, and kit/03-METHOD.md
+//      l.152 asks for the ground and the bodies NEAR the weapons). Where a look says `meet: 'strongest'`, the
+//      table of two lights is, cell by cell and channel by channel, the larger of the tables of each alone;
+//      a look that says nothing adds them, as before.
 // THE PLAYER'S WORDS (game-plan/GAME-PLAN-settings.md; handed to the light by `setWords`, each for itself, as the
 // scene hands them to its painters; null or absent is the setting's own start):
 //  13. `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming ...
@@ -481,6 +487,28 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     }
     expect(stepped, 'the bed bites: the table\'s count stepped as the view moved, at every width').toBe(32);
     expect(moved, 'the widths at which the pictures\' size changed over two cells of the camera\'s way').toEqual([]);
+  }, RIDE_MS);
+
+  it('lights that meet: where the look says so the table of two is the stronger of each alone, cell by cell; a look that says nothing adds them as before', () => {
+    const sim = bed();
+    const state = sim.state, view = viewOfState(state, 1920, 1080);
+    const look = dusk(levelId(state.meta.level))!;
+    const one = state.shapes.find((q) => q.phase === 'live')!;
+    // the bed's own second light: the same live shape once more, half its light's reach to the side
+    const by = look.weapon.reachL / 2;
+    const shape = one.shape.kind === 'capsule' ? { ...one.shape, x0: one.shape.x0 + by, x1: one.shape.x1 + by } : { ...one.shape, x: one.shape.x + by };
+    const two = { ...one, shape } as typeof one;
+    const of = (l: LandLook, shapes: State['shapes']): number[] => {
+      const t = createLightTable(() => l);
+      t.begin({ ...state, shapes }, view);
+      return [...t.bytes()];
+    };
+    const strongest = { ...look, meet: 'strongest' } as LandLook;
+    const a = of(strongest, [one]), b = of(strongest, [two]), both = of(strongest, [one, two]), added = of(look, [one, two]);
+    expect(of(look, [one]), 'one light alone: the same either way').toEqual(a);
+    expect(added.every((v, i) => v >= Math.max(a[i]!, b[i]!)), 'added: no cell under the stronger of the two').toBe(true);
+    expect(added.some((v, i) => v > Math.max(a[i]!, b[i]!)), 'the bed bites: the two lights meet, and added they are more than the stronger').toBe(true);
+    expect(both, 'the strongest alone').toEqual(a.map((v, i) => Math.max(v, b[i]!)));
   }, RIDE_MS);
 
   it('a land with no preset is not lit: white, both nodes hidden', () => {
