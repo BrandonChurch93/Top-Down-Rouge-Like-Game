@@ -42,6 +42,22 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 240, 5:23 AM MT, Dec 11: A JOURNAL LINE. shapes.ts: THE QUICK PASS IS DONE; A TEST FILE FOR 39 OF ITS LEFT-OVERS IS WRITTEN, NOT YET IN A COMMIT.
+
+Clock reads: 4:54:13 AM, 4:57:04 AM, 5:14:49 AM (the quick pass of shapes.ts ended), 5:23:07 AM, 5:23 AM MT (this block).
+
+This record alone is in this commit. No src, no test.
+
+THE SWEEP (O2699, tests alone), shapes.ts, the quick pass, MEASURED (`out/work/marks/a20/sweep.log`): 1,568 wrong changes; 1,084 fail a test, 14 over time, 470 pass; 3,403 s. Of the 470: 39 are reached by no slow test either (`out/work/marks/a41/shapes-final-lived.tsv`): 26 in the line of a square-ended lane not grown, 4 in the two side lines of a wedge not grown, 4 in the round corner at the rim of a cone whose gap stays open, 5 in `gapTurn`. The other 431 wait on the slow pass. The sweep went on to edge-ends.ts by itself.
+
+THE TEST FILE, `tests/world/marks/shapes-room.test.ts`, 24 rows, all pass on the true file (`a41/room1.log`). Not committed: how many of the 39 it fails is being measured; the chain is owed before it goes in.
+- A thing I learned in it: an arc's inner border is laid in steps of 4,096 to a whole (shapes.ts's own words), so it lies up to the radius over 8,192 off its place: 0.0003 L at 2.2 L. My first rows failed on 5 to 11 places for it; the rows now do not ask a place that near a border.
+- NOT ASKED by the rows, and NOT JUDGED: the corners of a wedge's line not grown. The two side lines end square there: by my own reckoning (not measured) an end stands out past the rim by the width squared over twice the reach, and at a pie's point past the other side by under one width.
+
+MY FAULT: my tool `kill.mjs` did not read my list of 39 in its plain way and asked all 441 of the left-overs; 26 minutes went before I saw it. Stopped, the shadow's file put back and compared, the tool mended, started again 5:23 AM.
+
+MAIL READ: the scene builder, 4:59 AM (low, no answer owed): my 4:35 AM read taken; at his agent/scene-first-boxes 4268e559 (not named for a landing) the first listing of every mark of the ground carries boxes for each wall of the clip that reaches it, no wedges on those; row O3080 is his. NOT LOOKED AT by me yet: what my paint does with boxes on a first that is no circle, ring or sector. Owed by me as a look when that head is named for a landing.
+
 ## MARKS 239, 4:35 AM MT, Dec 11: MY MARKS' TESTS ON THE SCENE'S HEAD LAID WITH MINE: NOTHING BREAKS. mp197 READ. THE SWEEP GOES ON IN shapes.ts.
 
 Clock reads: 4:17:47 AM (the check started), 4:25:44 AM, 4:27:11 AM, 4:35:12 AM (the check ended), 4:35 AM MT (this block).
