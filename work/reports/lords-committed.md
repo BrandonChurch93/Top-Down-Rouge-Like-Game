@@ -467,3 +467,14 @@ Next lot: late.ts and by-name.ts.
   - Mail read, for later: the capture builder laid one line of import into my tests/capture/road-land2.test.ts on his agent/capture-o2013 (052dd80e, not on main yet). His hint, UNKNOWN by measure: with the ride switched on and data that is not the MANIFEST's, my beforeAll would still ride. I take the early return of road.test.ts after his line is on main. Floor reader 5's merged head is 6e1b1e9f; my tests/lands/la5/boss-cards.ts is in it byte for byte by his word.
   - NOT RUN: the whole npm test, the build, the capture folder. NOT PLAYED: no stored ride made or moved by me.
   - Free disk 5266 MB.
+
+- Dec 11, 2026, 6:56 AM MT. LOT 8 OF THE SWEEP (src/sim/boss/lords/index.ts, the lords' door), on agent/lords-sweep-door, 9772977d21447de23115075b8f10ca4e5e1813ca, one commit over 1adbcc80. The one file tests/sim/boss/lords/index-edges.test.ts, 8 tests. Tests alone; no line of src.
+  - MEASURED: 24 lines changed one at a time in a scratch copy; 13 went red in the folder; 11 stood. All 11 go red under the new file (each change laid again, the new file run alone, the source compared the same after).
+  - What stood, in the file's words: with no lord's fight on, init, a move, a rest and a hit handed to the plain boss module, whole and once, and its answer handed back (six changes); no warning due, nobody asked; a warning of a fight that is no lord's handed on with the warning still due (two); a lord's warning not handed on as well; a hit on another body than the lord's in his fight handed on.
+  - PICK: the plain boss module's calls are watched by a spy that does nothing, laid by the test and taken off after each. Reason: the door's rule is where a call goes, not what the other module then does; that is the boss builder's to hold, and his file is not touched.
+  - PICK: a fight that is no lord's is a level of the fixture's own land with a fight and no lord's fight, found in the data by the test. Reason: the folder's fixture stands on the lord's level alone.
+  - LATER, named: the boss builder's one lent line of this file (the door for a falling body, row O3029) is not on this head; when it comes with main it wants its own clause here.
+  - Mails answered since the last entry: the landing builder found a knot of two heads in tests/lands/la5/elite-cards.test.ts (mine 1adbcc80 and floor reader 5's 6e1b1e9f). Floor reader 5 holds the join, with 1adbcc80 under his head by one merge; I said yes to both. Asked of him: the 0.67 row for my O3012 clause, or NOT RUN said and I ride it on his sha. My heads after 1adbcc80 do not touch that file.
+  - MEASURED on 9772977d: tests/sim/boss/lords, 117 files, 116 passed, 1 skipped; 1959 tests passed, 19 skipped, 0 failed. tsc 112 lines, all under tests/world/effects.
+  - NOT RUN: the whole npm test, the build, the capture folder. NOT PLAYED: no stored ride made or moved by me.
+  - Free disk 5264 MB.
