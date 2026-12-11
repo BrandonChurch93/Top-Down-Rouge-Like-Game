@@ -70,6 +70,8 @@ function rowAddress(name: string): string | undefined {
   const row = register.parts[name];
   return row?.file === undefined ? undefined : addressOf(row.file);
 }
+/** The addresses of the menus' pack alone. */
+const PACKED = new Set<string>(sheets.map((one) => PICTURES_AT + one.file));
 const MENU_ADDRESSES = new Set<string>([
   ...sheets.map((one) => PICTURES_AT + one.file),
   ...Object.entries(register.parts).flatMap(([name, row]) => ((name.startsWith(WHOLE_ROW) || name.startsWith(CUT_ROW)) && row.file !== undefined ? [addressOf(row.file)] : [])),
@@ -192,10 +194,12 @@ describe('the pictures of the menus that fill their box', () => {
       expect(register.over_screens, screen).toContain(screen);
       for (const one of of(screen)) {
         // The figure is told none (the mount's half of O2591 waits on its reveal painting, O2616). The one picture
-        // told is the land's, at the ground `scene: land painting <land>`, where a pack holds the land's row; over
+        // told is the land's, at the ground `scene: land painting <land>`, where the menus' pack holds the land's
+        // row (the pack alone, never the kit's picture of the Resume card: the lead's ruling pr60 of Dec 10, 2026,
+        // 9:10 PM MT, "the ground of Mount won reads the menus pack alone"); over
         // a ride nothing but that is told (that one ground is laid there as well, though it bleeds: src/ui/compose.ts
         // `overScene`, src/ui/menu-pictures.ts `wonGround`).
-        const lands = laidIn(one.held.file.elements, (el) => el.name.startsWith(WON_GROUND)).flatMap((laid) => (laid.address === undefined ? [] : [laid.address]));
+        const lands = laidIn(one.held.file.elements, (el) => el.name.startsWith(WON_GROUND)).flatMap((laid) => (laid.address === undefined || !PACKED.has(laid.address) ? [] : [laid.address]));
         expect(one.told.map((art) => art.address), `${screen}/${one.held.name}`).toEqual(lands);
         for (const art of one.over) expect(lands, `${screen}/${one.held.name}: over a ride`).toContain(art.address);
         landsTold += lands.length;
