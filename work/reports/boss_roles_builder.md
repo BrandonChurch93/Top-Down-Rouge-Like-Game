@@ -101,6 +101,81 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O2379, THE SAND-KHAN'S OUTRIDERS ARE JACKAL RAIDERS AND HIS REGULAR GUARDS ARE NOT: THE CURE IN `src/sim/boss/warlord-la4.ts` BY THE ROLE'S SEAM `guardAt` (the lead's ruling br202 (4) of 3:50 PM MT, Dec 11, 2026; the keeper's row O2379; the Land 4 team's mark D4; written 4:52 PM MT, Dec 11, 2026, clock read)
+
+**The plan** (`game-plan/boss-cards/LA4-scorched-wastes.md`): l.157 "Each arm delivers one named **Jackal
+Outrider** (a Jackal Raider carrying a small bronze pennant ...) plus one regular guard within
+`boss_helper_cap`"; l.148 names the regular guard a Sand Skitterer or a Sandstone Golem and the call "two
+linked Jackal Outriders and up to two regular guards". The kit's rule (`ENEMIES-bosses.md` l.105, l.107)
+stands for every other land.
+
+**1. The count first, by a script** (STATED: the probe `/tmp/la3/o2379/probe.test.ts`, never committed;
+160 rides of the real loop = the Khan's four levels x 20 seeds x the knight bare and armed, 120 s each).
+BEFORE the cure (4:07 to 4:10 PM): 1,178 calls; in 1,174 of them an Outrider was no Jackal Raider (the
+Outriders named: 964 Jackal Raiders, 1,170 Sand Skitterers, 164 Sandstone Golems); in 671 calls a Jackal
+Raider came as a regular guard. AFTER (4:18 to 4:21 PM): 1,631 calls, 3,079 Outriders, every one a Jackal
+Raider; the regular guards 1,279 Sand Skitterers and 280 Sandstone Golems, no Jackal Raider among them; 183
+calls with one Outrider (the cap, or one arm). The two counts are not of the same fights: with the cure the
+calls bring other bodies, so the fights run otherwise.
+
+**2. The failing tests first** (`e22993a90c83a32ab161feab85165c80888dc9fd`):
+`tests/sim/boss/khan-outrider-bodies.test.ts`, 7 tests, MEASURED 7 failed of 7 on that tree: the first call;
+a second call while four stand; call after call with the Outriders felled between; a fork of one arm; the
+cap short by one; no fork laid; and the real loop (every level of the Khan, three seeds, bare and armed),
+which was red at 101 of 101 calls.
+
+**3. The cure**, in `src/sim/boss/warlord-la4.ts` alone, no line of `warlord.ts`: the land answers the
+seam `guardAt` that the role already asked (THE WARLORD'S SEAM `guardAt`, below). The first mark by an arm
+that has no Outrider of this call takes the roster's Jackal Raider; every other mark a regular guard. `tick`
+names as the arm's Outrider the first Jackal Raider that stands by it. No new key of the state; a land
+whose roster holds no Jackal Raider answers null (the kit's rule).
+
+**PICKS (2 new, both marked in `src/sim/boss/warlord-la4.ts`; the older pick of l.157 that stood at the
+same place, of the rule between the kinds, is replaced by them: the file's count of picks rises by one)**:
+- l.148 "Sand Skitterer or Sandstone Golem" names no rule between the two: of the two the one fewer stand
+  of standing, the Sand Skitterer where they stand even (the kit's own order, `ENEMIES-bosses.md` l.105).
+  To undo: answer null at a regular guard's mark.
+- l.148 with l.157 name no order under the cap: the Outriders' marks come first in the marks' order, so
+  where the cap leaves room for fewer guards than the fork has arms, the first arms laid bring their
+  Outriders and the regular guards are left out.
+
+**A QUESTION for the lead, built on my pick**: a second call while the first call's four stand brings two
+more Outriders (the cap leaves two), so up to four Jackal Raiders stand at once and the kit's even share is
+not held; l.157 says "Each arm delivers one named Jackal Outrider" of every call. My pick: as built.
+
+**The Land 4 team's mark** (rule R47; the lead's br202 (4)): `tests/lands/la4/sandkhan-outriders.test.ts`
+EXPECTED FAIL D4 is a plain `it` in this sha and its row is out of `tests/tools/skips.list.ts`
+(`node tools/skips.mjs --check` exit 0, 153 rows). No place of `tests/lands/la4` is left on the list.
+
+**The stored rides and the data set**: NOT MOVED, by the names: none of my line's 23 stored rides and none
+of main c8fa7029's 23 is of Land 4 (la1-1, la1-5, la1-8, la1-10, la7-5), and the change is in the Land 4
+file alone. No ride was played for it. `src/data/MANIFEST.json` not moved.
+
+**MEASURED** (on the tree of this sha, alone, nothing beside the runs but reads and writes under /tmp):
+- `tests/sim/boss tests/lands/la4 tests/tools/skips.test.ts`, 4:22 to 4:44 PM: 415 files, 7,037 tests,
+  6,897 passed, 0 failed, 131 skipped, 9 todo.
+- `npx tsc --noEmit`, 4:49 PM: exit 0, no line.
+- `tests/world/marks/fork-trail.test.ts`, 4:50 PM: 1 file, 9 passed.
+- `tests/sound/acts.test.ts tests/sound/owed.test.ts` (the act B190 fells an Outrider of the fork), 4:50 to
+  4:51 PM: 2 files, 137 passed.
+- Free disk 3149M.
+
+**NOT RUN**: the whole `npm test`, `npm run build`, the page check, any stored ride, any test outside the
+four lists above.
+
+**The join**: `tests/tools/skips.list.ts` will ask a hand at ONE place: main c8fa7029 changed the rows
+beside the Land 4 row (its l.659 to l.664); take main's side with the Land 4 row out.
+`src/sim/boss/warlord-la4.ts` joins clean with main's (STATED: `git merge-file` exit 0 on the three
+versions); the seam's context is typed from `WarlordSeams` so that the import lines main changed stay.
+
+**WAITS**: no picture draws the Outrider's pennant or the ribbon of l.157 (no file outside
+`warlord-la4.ts` reads the fork's bag for a body); that is the pictures', asked of the keeper.
+
+**WHAT A PLAYER SEES**: when the Sand-Khan blows his horn, the two riders that race in along the sand
+trails are always jackals, one by each trail; the guard that comes with each is a skitterer or a golem,
+never a third jackal. Before, the "Outrider" by a trail was most often a skitterer and a jackal often came
+as the plain guard. When few places are left under the cap, the jackals come and the plain guards do not.
+
 ## J2: THE RECORD OF O1558 SET RIGHT: IT MOVES TWO JUDGED RIDES OF LA1.5 ON THE CUT OF THE SEVENTH, NOT ONE; THE WIDE RIDE OF SEED 20261203 MOVES AT CHECKPOINT 47 (the landing builder's measure, his mail of 4:08 PM MT, Dec 11, 2026; the lead's br202 (1); written 4:11 PM MT, Dec 11, 2026, clock read)
 
 **What my record said** (the section of O1558 below, part 5): one checkpoint moves, the 42nd of 49 of

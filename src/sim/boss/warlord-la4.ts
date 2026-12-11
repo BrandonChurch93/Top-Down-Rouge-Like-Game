@@ -24,7 +24,9 @@
 //                    loop of the stronger form).
 //
 // What it gives the role: at a call's lock, the fork's two entry marks and the neutral trails that run to
-// them (`marksOf`); every tick, which guards of the last call came by which arm, which are its Outriders,
+// them (`marksOf`); at the call's strike, who steps out at each mark, a Jackal Raider as the arm's Outrider
+// and then a regular guard (`guardAt`; the keeper's row O2379); every tick, which guards of the last call
+// came by which arm, which are its Outriders,
 // whether their window stands, and whether one fell in it (`tick`); and, once one fell, the Broken-Flank
 // opening with what the snapped tether takes from the opposite flank (`staggers`).
 // Its state: the arms of the call under way, the guards of the fork by their arm, the Outriders' ids, the
@@ -32,8 +34,8 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 // Where no arm of the fork can be laid clear of the rider the kit's own entry marks stand, the Outriders are
-// the first guards of the call, and a snapped tether opens the Khan and takes the Roar's haste, no flank's
-// glow and no pause (no flank is known).
+// the first Jackal Raiders of the call, as many as the fork has arms, and a snapped tether opens the Khan and
+// takes the Roar's haste, no flank's glow and no pause (no flank is known).
 //
 // What the broken flank's guards do (l.158): the role keeps the fallen glow and the pause in its bag
 // (`noGlow`, `paused`). Since OWED O297 the role writes the pause on each paused guard (warlord.ts, its
@@ -95,12 +97,44 @@ export function forkOwn(fight: BossFight): ForkOwn {
 /** The fork's two arms (l.157 "two ... trails", "left and right of the Khan"). */
 const ARMS = ['left', 'right'] as const;
 
+/** The body of an Outrider, by the card's word (l.157 "a Jackal Raider carrying a small bronze pennant"). */
+const OUTRIDER_BODY = 'Jackal Raider';
+
+/** The bodies of the regular guards, in the card's order (l.148 "Sand Skitterer or Sandstone Golem"). */
+const REGULAR_BODIES = ['Sand Skitterer', 'Sandstone Golem'] as const;
+
+/** What the role hands a seam beside the state: the contract's Ctx, by the seam's own word. */
+type SeamCtx = Parameters<NonNullable<WarlordSeams['guardAt']>>[1];
+
+/**
+ * The roster's word of the behaviour of one of this land's bodies, by its shown name: the word the role
+ * asks the frame for a helper by (warlord.ts, callGuards). Null where the land's roster has no such body.
+ */
+function kindOf(state: State, ctx: SeamCtx, name: string): string | null {
+  const roster = ctx.data.tables.rosters.find((l) => l.number === state.meta.level.land);
+  return roster?.bodies.find((b) => b.name === name)?.fields['Behaviour']?.raw ?? null;
+}
+
 const lives = (state: State, id: number): boolean => state.enemies.some((e) => e.id === id && !e.gone && e.hp > 0);
 
 /** A quarter turn: his left and his right of the way he faces. */
 const QUARTER = PI / 2;
 
 const far = (a: Vec, b: Vec): number => hypot(a.x - b.x, a.y - b.y);
+
+/** The arm of the fork whose entry mark a place lies nearest; -1 where no fork is laid. */
+function armOf(fork: ForkOwn['fork'], p: Vec): number {
+  let arm = -1;
+  let near = Infinity;
+  for (const m of fork) {
+    const away = far(p, m);
+    if (away < near) {
+      near = away;
+      arm = m.arm;
+    }
+  }
+  return arm;
+}
 
 /** How far a place lies from a line between two places. */
 function offLine(p: Vec, a: Vec, b: Vec): number {
@@ -175,13 +209,71 @@ export function outriderFork(): Signature<WarlordSeams> {
       },
 
       /**
+       * Sees (l.157 "Each arm delivers one named Jackal Outrider (a Jackal Raider carrying a small bronze
+       * pennant ...) plus one regular guard within `boss_helper_cap` = 6"; l.148 "two linked Jackal
+       * Outriders and up to two regular guards (Sand Skitterer or Sandstone Golem, cap 6) burst out at the
+       * V-fork marks"): who steps out at a mark. Asked by the role at the call's strike, for each entry mark
+       * in the marks' order while the cap leaves room (warlord.ts, WarlordSeams.guardAt). The fault this
+       * cures (the keeper's row O2379): the role chose every guard by the kit's rule (ENEMIES-bosses.md
+       * l.105, the rule "where a land card does not name a boss's helpers"), and this card names them.
+       * At the first mark of an arm that has brought no Outrider in this call: a Jackal Raider. At every
+       * other mark: a regular guard. The guards of this call are those of the role's bag this signature has
+       * not yet seen (`tick`); one came by the arm whose mark it stands nearest, as `tick` reads it. Where no
+       * fork was laid (the file's head) the first marks asked are the Outriders', as many as the fork has
+       * arms.
+       * PICK (l.148 "Sand Skitterer or Sandstone Golem" names no rule between the two): of the two the one
+       * the Khan has fewer of standing, the Sand Skitterer where they stand even: the kit's own order
+       * (ENEMIES-bosses.md l.105 "one of each kind comes before a second of any, in the order Swarmer, Pack
+       * Flanker, Heavy"). It is named here and not left to the kit's rule, which brings a Pack Flanker, a
+       * second Jackal Raider with no pennant, where two of each regular guard stand. To undo: answer null at
+       * a regular guard's mark.
+       * PICK (l.148 "two linked Jackal Outriders and up to two regular guards (..., cap 6)", l.157 "plus one
+       * regular guard within `boss_helper_cap`" give the cap to the regular guards and name no Outrider it
+       * leaves out): the Outriders come first, in the marks' order; where the cap leaves room for fewer
+       * guards than the fork has arms the first arms laid bring theirs.
+       * A land whose roster has no Jackal Raider answers nothing: the kit's rule stands at every mark.
+       */
+      guardAt(state, ctx, fight, _body, mark) {
+        const outrider = kindOf(state, ctx, OUTRIDER_BODY);
+        if (outrider === null) return null;
+        const own = forkOwn(fight);
+        const bag = warlordOwn(fight);
+        const called = bag.guards.filter((g) => !own.seen.includes(g.id) && g.kind === outrider);
+        let brought: boolean;
+        if (own.fork.length > 0) {
+          const arm = armOf(own.fork, mark);
+          brought = called.some((g) => {
+            const at = state.enemies.find((e) => e.id === g.id);
+            return at !== undefined && armOf(own.fork, at.pos) === arm;
+          });
+        } else {
+          brought = called.length >= ARMS.length;
+        }
+        if (!brought) return outrider;
+        let regular: string | null = null;
+        let fewest = Infinity;
+        for (const name of REGULAR_BODIES) {
+          const kind = kindOf(state, ctx, name);
+          if (kind === null) continue;
+          const have = bag.guards.filter((g) => g.kind === kind).length;
+          if (have < fewest) {
+            fewest = have;
+            regular = kind;
+          }
+        }
+        return regular;
+      },
+
+      /**
        * Sees (l.157), Happens (l.158): the Outriders of the call that just brought its guards, and their
        * window.
-       * PICK (l.157 "Each arm delivers one named Jackal Outrider ... plus one regular guard" names no rule
-       * for which guard is the Outrider): the first guard that came by each arm; a guard came by the arm
-       * whose mark it stands nearest on the tick the role's bag first holds it. Where no fork was laid (the
-       * file's head) the Outriders are the first as many guards of the call as the fork has arms. A new
-       * call's fork takes the last one's place.
+       * The Outrider of an arm (l.157 "one named Jackal Outrider (a Jackal Raider ...)"; the keeper's row
+       * O2379) is the first Jackal Raider that came by it: the guard `guardAt` named for the arm, in the
+       * role's bag under the Jackal Raider's word. A guard came by the arm whose mark it stands nearest on the
+       * tick the role's bag first holds it. Where no fork was laid (the file's head) the Outriders are the
+       * first Jackal Raiders of the call, as many as the fork has arms. A new call's fork takes the last
+       * one's place. In a land whose roster has no Jackal Raider (none of the data) the first guard that
+       * came by each arm, whatever its body, as before the row.
        * PICK (l.158 "within `sandkhan.fork_window_s` ... of arrival"): arrival is the tick the role's bag
        * first holds them.
        * PICK (l.158 "(before W2 fires)" names no moment): W2 fires on the first tick of the Roar's strike;
@@ -198,27 +290,18 @@ export function outriderFork(): Signature<WarlordSeams> {
           own.seen.push(...came);
           own.flank = came.map((id) => {
             const at = state.enemies.find((e) => e.id === id);
-            let arm = -1;
-            let near = Infinity;
-            if (at) {
-              for (const m of own.fork) {
-                const away = far(at.pos, m);
-                if (away < near) {
-                  near = away;
-                  arm = m.arm;
-                }
-              }
-            }
-            return { id, arm };
+            return { id, arm: at ? armOf(own.fork, at.pos) : -1 };
           });
+          const outrider = kindOf(state, ctx, OUTRIDER_BODY);
+          const may = (id: number): boolean => outrider === null || bag.guards.some((g) => g.id === id && g.kind === outrider);
           if (own.fork.length > 0) {
             own.riders = [];
             for (const m of own.fork) {
-              const first = own.flank.find((g) => g.arm === m.arm);
+              const first = own.flank.find((g) => g.arm === m.arm && may(g.id));
               if (first) own.riders.push(first.id);
             }
           } else {
-            own.riders = came.slice(0, ARMS.length);
+            own.riders = came.filter(may).slice(0, ARMS.length);
           }
           own.fork = [];
           own.from = tick;
