@@ -360,6 +360,17 @@
 // the scene builder's (src/scenes/level/model.ts). The owner of the cure takes the mark and the row out in the
 // sha of the cure.
 //
+// LIFTED (Dec 10, 2026, the floors' builder, by the rule above, TO LIFT ONE): the `it.fails` of
+// tests/world/floors/giant-chest-after-fall.test.ts added above (the keeper's row O2702) is a plain test and its
+// row is out: the scene builder cured it in 13f722a8ab357d244c30cb9fa0377fd4e7768699 (agent/scene-dead) and asked
+// at 9:29 AM MT that the mark be turned in a sha of the floors' builder, whose line alone carries the file.
+//
+// LIFTED (Dec 10, 2026, the floors' builder, by the lead's fb28 of 9:50 AM MT and the rule above, TO LIFT ONE): the
+// `it.fails` of tests/scenes/level/gate-leaving-game.test.ts (O1082, the boss's Runner still listed at the step he
+// gets away) is a plain test and its row is out: the scene builder lifted it with its cure (src/scenes/level/
+// gate-leaving.ts) in his line, and the file stands here in his bytes of 13f722a8ab357d244c30cb9fa0377fd4e7768699
+// (blob 31400c035cce11b4211a8fc09f36471bb776a259), so that the two lines merge clean.
+//
 // ADDED (Dec 10, 2026, the team of Land 3, on the join of trial t64, 932aadc7, by the lead's ruling lb66 and his
 // rule R47): 1 place new, an `it.fails` of tests/lands/la3/level.ts, EXPECTED FAIL D6 (the helpers of a fight:
 // a Warlord's call tells an entry mark under a solid of the field on the ring's wall and the guard is born at
@@ -476,7 +487,6 @@ export const KEPT = [
   { file: 'tests/lands/look/land-rows-found-by-reader.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2800 (the reader src/ui/menu-pictures.ts is on the app builder\\\'s line and the rows picture.<land> of lands 2 to 8 on the kit builder\\\'s, neither on main; the join is not ordered): the page\\\'s reader finds, on the saved run\\\'s card, a row and a shipped file for the picture of every land of the data', owner: 'screens_app_builder', lifts: 'O2800 (the keeper\'s row of rev 258: whether the page\'s reader finds the kit\'s rows of the land pictures of lands 2 to 8; lifted by the join of the app builder\'s reader, src/ui/menu-pictures.ts, with the kit\'s rows of KIT 134 over main)' },
   { file: 'tests/lands/look/level-up-card-pieces.test.ts', how: 'it.fails', name: 'EXPECTED FAIL level_up.136 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): the frame of a card of the hand is drawn larger than it is cut in no judged window', owner: 'kit_builder', lifts: 'O1401 (the kit\\\'s list of the pictures drawn larger than cut: the file stands in the table of assets-src/ui-kit/BASE-TABLE.md as drawn over its cut in a judged window; PICK of the keeper of the look sample, no new row asked)' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/scenes/level/gate-leaving-game.test.ts', how: 'it.fails', name: 'EXPECTED FAIL (the cure is scene_builder\\\'s, src/scenes/level/model.ts; O1082\\\'s order read for the boss\\\'s Runner: "he is drawn until he has crossed the threshold"): at the step he gets away the scene still lists him, going off', owner: 'scene_builder', lifts: 'O1082' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/ring-spot.test.ts', how: 'it.runIf', name: 'in a warning in which the would-be spot jumps at a prop, the drawn ring moves between two ticks by no more than the knight\\\'s own move and the glide\\\'s step, lies on the boss\\\'s shown spot on every tick, and does not step at the lock', owner: 'scene_builder', lifts: 'UNKNOWN' },
@@ -592,7 +602,6 @@ export const KEPT = [
   { file: 'tests/world/effects/hatchets.test.ts', how: 'it.fails', name: 'EXPECTED FAIL until Brandon picks a start under field_zoom_start: is never drawn larger than the frame the pack makes of it at the least of field_zoom_start_choices in the sharpest window, with the Area a knight starts with', owner: 'effects_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/effects/mutations.test.ts', how: 'it.fails', name: 'THE CONTROL: with every stamp laid whole the same reading at the same place is over the cap, and the same assertion is red', owner: 'effects_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/effects/strays-order.test.ts', how: 'it.fails', name: 'EXPECTED FAIL UNTIL THE SCENE HANDS IT (kit/REQUESTS.md, the burst look coin_stray): while a Camp Looter sprints in his burst a list of the scene holds a stray coin', owner: 'effects_painter', lifts: 'UNKNOWN' },
-  { file: 'tests/world/floors/giant-chest-after-fall.test.ts', how: 'it.fails', name: 'ROW A (fb27; game-plan/ENEMIES-bosses.md l.223, l.231, the death; exact-rules l.47, D1, the drop): while the giant\\\'s dead body is drawn whole, from the step of the kill to the step before his last death picture begins to fade, his chest is in no picture', owner: 'scene_builder', lifts: 'O2702' },
   { file: 'tests/world/floors/ipad-lord-ring-plan.test.ts', how: 'it.fails', name: 'O1374, the plan (BALANCE-feel.md l.144, the iPad\\\'s lord: 1.21x, fits, no markers; l.176): under the block the app tells the rules for a lord\\\'s fight on the iPad the whole outer ring fits, at the zoom of the plan\\\'s row, and no marker is owed', owner: 'lords_builder', lifts: 'O1374' },
   { file: 'tests/world/floors/playback-weapon-revealed.test.ts', how: 'it.fails', name: 'O2690, the plan (GAME-PLAN-exact-rules.md l.71, E3: "The first revealing run\\\'s results list `Weapon revealed: {weapon}`"): the first revealing run played back from its own file ends on the results the live ride ended on, and they say the weapon revealed', owner: 'screens_app_builder', lifts: 'O2690' },
   { file: 'tests/world/floors/runner-gate-under-bar.test.ts', how: 'it.fails', name: 'O2652, the plan (SCREENS-run.md l.993, "never covers ... arena floor"): on no tick of his ride for the gate does a piece of the boss\\\'s block lie over the Runner\\\'s body or over the open gate\\\'s point, in any window', owner: 'screens_app_builder', lifts: 'O2652' },
