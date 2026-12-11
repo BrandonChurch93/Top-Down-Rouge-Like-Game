@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 7:54 PM MT: RULE 25 OF THE LIGHT, HELD LATE: the picture before a cut (Reduce motion's cross-fade)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE RULE (kit/REQUESTS.md R2; the scene's contract on his head fe4767f0, `src/contracts/level-scene.ts` l.57 to l.61, read by its sha): `begin` with `before` lays the light into `nodeBefore` and leaves the picture's own node as it was; the next picture leaves the kept one as it was laid; `at` answers for the picture of the last `begin`.
+- `6f56e64efe543b5f00e23d860e6959a05a39c65f`: the test alone, in `tests/world/light/light.test.ts`. NOT RED FIRST: it passes at once, for the code held it since the first sheet and no test did. Seen red by hand with the slot turned to the picture's own ("the kept picture's node is laid: expected false to be true"), then restored; no file of src moves (git diff of src: empty, MEASURED).
+- MEASURED on 6f56e64e: `npx vitest run tests/world/light`: 1 file, 24 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0. The whole npm test and the build: NOT RUN (the disk; fb8, fb13, fb42).
+- NOT MEASURED: the cross-fade in play on the scene's own door (his head is not under main; the page's stand-in of R2 lays no picture before a cut).
+- src/data/MANIFEST.json does not move; no stored ride moves. Disk 1768 MB free at 7:54 PM MT.
+
 ## Dec 10, 2026, 7:52 PM MT: THE FOUR VIEWS OF THE FIRST RULED FORM, MADE AGAIN ON THE LOOK AS IT STANDS (fb41's "the samples four views" after its two conditions; fb42's YES built in)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
