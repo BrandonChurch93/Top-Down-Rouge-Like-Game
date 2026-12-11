@@ -55,6 +55,13 @@ export type Intent =
    */
   | { kind: 'heard'; key: string; from?: Device }
   /**
+   * A key pressed while a slot of Remap keys listens that no slot takes (./keyboard, `keyIntent`): the prompt
+   * stays open and answers it in a manner a player sees (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT,
+   * (4), "A KEY THE PROMPT DOES NOT TAKE IS NOT MET WITH SILENCE"; the keeper's rows O3109 and O3117). The
+   * kind is the keys' half; what the view shows for it is the view's. `takeIntent` takes nothing by it.
+   */
+  | { kind: 'refused' }
+  /**
    * Open Settings (game-plan/GAME-PLAN-settings.md l.291, the Title and Main: "`G` opens Settings", "`Menu` opens
    * Settings"). `pause`: the button is Pause's too (the plan's own `Menu`, l.266): where no gear takes a press
    * it is the Pause's.

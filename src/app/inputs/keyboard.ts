@@ -162,6 +162,17 @@ const MOVE_STOPS: readonly { action: string; step: 1 | -1; across: boolean }[] =
  * pad (fixed, l.309)". Floor reader 7's fault 42: the second was heard by nothing.
  */
 const ENTERS: readonly string[] = ['Enter', 'NumpadEnter'];
+/**
+ * THE KEYS HELD WITH ANOTHER, by their `code`, each side: Shift, Ctrl, Alt and the Cmd or Windows key (`OS` is
+ * an older name of the last). Never the key of a slot (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (3)).
+ */
+const HELD_WITH = /^(Shift|Control|Alt|Meta|OS)(Left|Right)$/;
+/**
+ * THE BROWSER'S AND THE SYSTEM'S KEYS, by their `code` (W3C UI Events): the F keys ("which are the browsers",
+ * the same ruling, (3)), the key that takes a picture of the screen, and the keys of a browser, of sound and
+ * of power some keyboards bear. The Remap prompt gives them no intent, so the page prevents nothing of theirs.
+ */
+const NOT_THE_PAGES = /^(F[0-9]+|PrintScreen|Browser.+|Audio.+|Media.+|Launch.+|Power|Sleep|WakeUp|Eject)$/;
 /** Where the keys are read: live play steers; a hand, a chest and a menu take intents; a slot of Remap keys that listens takes the key itself. */
 export type KeyGround = 'ride' | 'hand' | 'page' | 'listen';
 type Played = Exclude<KeyGround, 'listen'>;
@@ -231,6 +242,19 @@ export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
  * neither of them a row of l.303): Space and Tab stay the Confirm and the focus there too, so no row is given
  * a key that every screen but the ride takes before it. A key whose cap this file knows no word of (`codeCap`)
  * is handed to no slot: the prompt stays.
+ * A KEY THE PROMPT DOES NOT TAKE IS NOT MET WITH SILENCE (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT,
+ * (4), on floor reader 7's fault 39, O3109: "the prompt stays open and answers at once in a manner a player
+ * sees ... YOUR HALF: your file hands the view a refusal of its own kind for such a key"): such a key gives
+ * the intent `refused` (./intents; the name has the app builder's yes of Dec 11, 2026, 6:42 AM MT), and what
+ * the view shows for it is the view's (O3117). Shift, Ctrl, Alt and the Cmd or Windows key pressed alone are
+ * refused too, and are asked BEFORE `held`: a page says of three of them that one is held at their own press.
+ * PICK, MARKED: THE BROWSER'S AND THE SYSTEM'S KEYS STAY WITH NO INTENT (`NOT_THE_PAGES`: the F keys, the
+ * picture of the screen, the keys of a browser, of sound and of power). The page prevents the default of every
+ * key that gives an intent (src/app/game.ts `onKeyDown`), so a refusal for F5 or F11 would take the key from
+ * the browser while the prompt stands. A key with no `code`, and another key under Ctrl, Cmd or Alt (`held`,
+ * fault 38), give none either. To undo the pick: `NOT_THE_PAGES` and its clause out. To undo the whole: the
+ * two lines of `refused` out, the kind out of ./intents, and
+ * tests/app/remap-refuses-a-key-not-taken.test.ts with them.
  *
  * ELSEWHERE: on the ride Pause's keys first; off it Esc first, which is Back whoever holds Pause (l.259; l.309,
  * it "backs out"), then Pause's keys; Confirm, the focus; then the rows of the ground.
@@ -257,13 +281,15 @@ export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
  * prevents no default of a key that gave no intent and steers nothing.
  */
 export function keyIntent(code: string, ground: KeyGround, shift = false, bindings?: Bindings, held = false): Intent | null {
+  if (ground === 'listen' && HELD_WITH.test(code)) return { kind: 'refused' };
   if (held) return null;
   if (ground === 'listen') {
     if (code === 'Escape') return { kind: 'back' };
     if (ENTERS.includes(code) || code === 'Space') return { kind: 'confirm' };
     if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
     const cap = codeCap(code);
-    return cap === null ? null : { kind: 'heard', key: cap };
+    if (cap !== null) return { kind: 'heard', key: cap };
+    return code === '' || code === 'Unidentified' || NOT_THE_PAGES.test(code) ? null : { kind: 'refused' };
   }
   if (code === 'Escape' && ground !== 'ride') return { kind: 'back' };
   if (plays(ROW.pause, code, bindings)) return { kind: 'pause' };
