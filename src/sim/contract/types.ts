@@ -1888,8 +1888,22 @@ export type BarrierWhat = (typeof BARRIER_WHATS)[number];
  * a dive ends against as shattered, and the two are both early): two words for an early end, 'lowered'
  * where the owner says nothing and 'shattered' where it says so; what each looks like is the scene's.
  * To undo: the third word here and the fourth word of field.lower.
+ * R181 (the lead's ruling ct84 of Dec 10, 2026, 9:41 PM MT, on the floors' reader's list of the thirteen
+ * calls of field.lower): THE WORDS OF AN END, each owner's to say by the plan's own word for that end.
+ *  - 'lowered', the owner says no word: THE DEFAULT, the barrier's own ending picture (the picture of its
+ *    `what` at an end; a cluster that melts, a ring that is over).
+ *  - 'shattered': ONLY where the plan's word for that end is a break (l.122, "the block shatters"; boss-cards/
+ *    LA6-ashen-citadel.md l.107, "The cracked slab breaks"). NO CALLER SAYS IT ELSE: an early end is no break.
+ *  - 'sunk': where the plan's word for that end is a sinking (it sinks, they sink).
+ *  - 'moved': where NOTHING ENDED: the owner takes the solid off because the thing goes on, raised again
+ *    by its owner in that tick to stand longer or in another place (a block a lane ends at; a lying drum
+ *    pushed, that rolls on). No ending is shown; the event is sent once all the same, since the id left
+ *    the list, and the barrier raised in its place has a new id and is told by no event.
+ * The words ADD: 'spent', 'lowered' and 'shattered' are sent as before, and a reader that knows no 'sunk'
+ * or 'moved' reads what it read of a word it did not know. Which word a call says is its owner's, on its
+ * own line, a failing test first. To undo: the two words here; the callers that say them say none.
  */
-export const BARRIER_ENDS = ['spent', 'lowered', 'shattered'] as const;
+export const BARRIER_ENDS = ['spent', 'lowered', 'shattered', 'sunk', 'moved'] as const;
 export type BarrierEndHow = (typeof BARRIER_ENDS)[number];
 /** T49: the words an owner may say at field.lower: every way of ending but the field's own, 'spent'. */
 export type BarrierLowerHow = Exclude<BarrierEndHow, 'spent'>;

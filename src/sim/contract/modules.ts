@@ -523,6 +523,9 @@ export interface FieldModule {
    * it (barrierEnd of state.ts makes it): here with the owner's word `how` ('shattered' where it broke),
    * 'lowered' where the owner says none; 'spent' where the field takes one off at its `until` in step 15.
    * A barrier that stands sends nothing, and a lowering that finds none sends nothing.
+   * R181 (types.ts, BARRIER_ENDS): the owner's word is the plan's word for that end. No word, 'lowered':
+   * the barrier's own ending picture. 'shattered' ONLY where the plan says a break. 'sunk' where the plan
+   * says a sinking. 'moved' where nothing ended and the owner raises the thing again in that tick.
    */
   lower?(state: State, ctx: Ctx, id: number, how?: BarrierLowerHow): boolean;
   /**
