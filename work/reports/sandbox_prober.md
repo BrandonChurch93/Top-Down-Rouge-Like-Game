@@ -2,6 +2,51 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 11:41 PM (clock read) MT: FLOOR READER 9'S TWO TREES GONE (2,254 MB BACK); THE BRACKET NAMES O1740 BY MEASURE; THE KNIGHT PAINTER'S HAND-IN ON ITS CUT SEAT AND FIVE FILES DRAWN INTO ITS LIST ON MY GO
+
+### Floor reader 9 (MEASURED by it, mailed 11:31 PM)
+- By my word of 10:51 PM, no measure running, under the no-fetch flag: its own node_modules link unlinked, 0 commits not at a remote, 0 status lines, then `git -C dk worktree remove ../dk-boss` and `../dk-keys`, no force. dk-boss (c0dbd217, detached): 8,850 -> 10,057 MB free. dk-keys (agent/floor_reader_9-o2775 at e42cca75; the branch stands in the clone and at the remote): 10,057 -> 11,104 MB. GAIN 2,254 MB. Four trees stand: dk (its record), dk-g3 (319048f1, for the third screens helper), dk-scratch (57b00891, by the lead's word), dk-signs (82a27c9b, for the landing builder).
+- Passed to the lead at 11:38 PM as the one line of his row pr53 (4).
+
+### The bracket of the fifth's picture memory (STATED by floor reader 8, its table fr8r187 of 11:36 PM; nothing of it run by me)
+- f35f29be08689a092e5c3e4ad611e665667fd36f (O1740, `class Ended` in src/ui/paint.ts) is named by measure: on the app builder's line A75 384dcbff is main's weight (56.6 MB sideways / 61.8 ipad, the page's own textures after the last moment) and A74 f42ff3a7, the merge that brings it, is heavy (127.4 / 116.3); the commit alone on its line gives A74's bytes; point 2 of the trial (16454003) with `list_fade` taken out of the kit's register in the working tree falls to main (55.9 / 61.8, ipad to the byte 61,766,740), on the tools builder's seat. That last is the quick proof I offered the lead at 11:17 PM.
+- The app builder's cure head 86463b36c1eeddc72fb972c12ef5f4a075974fb2 (agent/screens-t65-idle-others): 16.6 / 24.6 MB after the last moment, heaviest 53.3 / 63.6. NOT RUN by anyone at that mail: the wide and upright windows, the cure merged into 82a27c9b, the played check and its bound.
+- My reading of 11:17 PM named the same commit from the code and the two prints, without a ride. My ESTIMATE of the bound with O1740 away (ipad about 242 MB, sideways about 230) is not checked by this: the bracket's count is another count than the check's bound.
+
+### The knight painter's hand-in on its cut seat (STATED by it, 11:38 PM)
+- Head 8a7d82649110c762bbfcae280ec2662f244fed14 pushed and read back over 4f4b5cce, no merge, no fetch. By single files: 63 files, 700 tests, 683 passed, 17 failed. Fifteen are the cut's (missing originals): tests/world/bodies/outline-judge.test.ts 13, tests/world/rider/aura.test.ts 1, tests/world/rider/title-rider.test.ts 1; two are what it calls the old named reds of the fox. tsc exit 0; one build exit 0, 1,013 files, dist removed; plain marks under the no-fetch flag exit 0, PASS, 1,229 pictures. 3,709 MB free.
+- All three files stand on my list of 11:27 PM (there, on the standard cut of twelve lines and on 860c6ba1: outline-judge 16 of 25 failed, aura 9 of 47, title-rider 3 of 5).
+
+### Five files drawn into its list, for good (my pick, rule 24; pr57)
+- THE PICK: the two files of its own package become true on its own seat by five lines at the END of its list; outline-judge stays a file of the cut list, for its 13 read other owners' baked folders. Reasons: a seat's own tests should not need a lay-and-remove by hand at every hand-in; the draw is meant, named and small; the blobs stood in its store already.
+- The five lines:
+```
+/assets-src/fx-rings/original/t1_rings.png
+/assets-src/ui-kit/title/art.title.ipad.webp
+/assets-src/ui-kit/title/art.title.sideways.webp
+/assets-src/ui-kit/title/art.title.upright.webp
+/assets-src/ui-kit/title/art.title.wide.webp
+```
+- MEASURED on my seat first, over my own index (dk-ra, 860c6ba1, not its head), 11:38 PM:
+```
+cd /home/user/workspace/dk-ra; export GIT_NO_LAZY_FETCH=1
+git ls-files | git sparse-checkout check-rules --no-cone --rules-file /tmp/k1-kp-new.txt | sort > /tmp/k1-kp-keep0.txt    # 14,121
+cp /tmp/k1-kp-new.txt /tmp/k1-kp-new5.txt; printf '%s\n' <the five lines> >> /tmp/k1-kp-new5.txt                          # 459 lines, md5 e1f7d046961a84902fe62bbb16b2476a
+git ls-files | git sparse-checkout check-rules --no-cone --rules-file /tmp/k1-kp-new5.txt | sort > /tmp/k1-kp-keep5.txt   # 14,126
+comm -13 /tmp/k1-kp-keep0.txt /tmp/k1-kp-keep5.txt        # the five paths
+comm -23 /tmp/k1-kp-keep0.txt /tmp/k1-kp-keep5.txt | wc -l   # 0
+```
+  A file's line at the end of the list wins over the earlier lines that leave its folder out: the finding of the 8:39 PM entry, used here on purpose.
+- ITS READ-FIRST COUNTS (MEASURED by it, 11:39 PM, nothing changed): head 8a7d8264, status 0, 3,709 MB; live list md5 98c0eb1f9a2d384fec3fc866320e95ba; new list 459 lines, md5 e1f7d046961a84902fe62bbb16b2476a; KEPT 13,802; standing 13,797 (13,790 at the cut and seven its head added); NEWLY DRAWN five, those by name; TO LEAVE 0; the five in its store, none missing: 910,563 + 298,924 + 257,822 + 197,018 + 354,070 = 2,018,397 bytes.
+- MY GO, 11:39 PM, naming head 8a7d82649110c762bbfcae280ec2662f244fed14 and that list and no other.
+- AFTER (MEASURED by it, 11:40 PM): reapply exit 0 and silent; 3,709 -> 3,707 MB free; status 0; head unmoved; the list 459 lines at that md5; 13,802 files standing; the five on disk at the store's bytes. Then aura and title-rider by single files: 2 files passed, 52 of 52 tests.
+- For the list of files not true in a cut tree: aura and title-rider stay on it (it speaks of the standard cut); on the knight painter's seat alone they are true.
+
+### Owed and standing
+- After the fifth is on main: one mail naming the ONE seat to keep whole for whole runs, with figures (sa80).
+- The lead's word on term (0) of prune-packed with my four local branches standing: asked 11:27 PM, not yet answered.
+- Floor reader 8's narrowing, floor reader 4's cut, the giants painter's run of tests/world/bodies and its drop of three folders: each mails when it comes.
+
 ## Dec 10, 2026, 11:28 PM (clock read) MT: THE WHOLE RUN OF TESTS IN A CUT TREE HAS ENDED: 168 FILES NOT TRUE THERE (169 WITH A SEAT'S FIND), THE LIST WHOLE; ONE TIMEOUT UNDER LOAD; THE KNIGHT PAINTER'S FILM; PRUNE-PACKED
 
 ### The run (MEASURED)
