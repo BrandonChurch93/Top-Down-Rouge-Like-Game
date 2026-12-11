@@ -1790,13 +1790,13 @@
     "button.gold": {
       "file": "kit/button.gold.png",
       "size": [
-        842,
+        244,
         300
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 842,
+        "w": 244,
         "h": 300
       },
       "kind": "plate",
@@ -1804,7 +1804,7 @@
         90,
         90
       ],
-      "run": 662,
+      "run": 64,
       "clear_from": [
         84,
         84
@@ -1821,6 +1821,32 @@
         39,
         37
       ],
+      "trimmed": {
+        "from": [
+          842,
+          300
+        ],
+        "of": "assets-src/ui-kit/original/redraw/button.gold.normal.png",
+        "scale": 1.08,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "kit_swatch/swatch_computer",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "caps": [
+            90,
+            90
+          ],
+          "run": 662,
+          "clear_from": [
+            84,
+            84
+          ]
+        },
+        "says": "made of 842 x 300 px at 244 x 300: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/button.gold.normal.png",
       "asked_by": [
         "chest",
