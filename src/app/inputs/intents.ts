@@ -5,15 +5,23 @@
 import { LIVE_SCREENS } from '../../ui/flow';
 import type { ScreenNow } from '../../ui/flow';
 import { LAND_REFUSED } from '../../ui/land-refused';
+import { screens as ABANDON_SCREENS } from '../../ui/binders/abandon_confirm';
+import { CONFIRM as PROMPT_BUY, screens as BUY_SCREENS, momentOf as buyMomentOf } from '../../ui/binders/buy_confirm';
 import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
 import { TURN } from '../../ui/binders/g2/turn';
+import { screens as LOADOUT_SCREENS } from '../../ui/binders/loadout';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
 import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
 import type { Device, RemapView } from '../../ui/binders/remap_keys';
+import { screens as REFUND_SCREENS } from '../../ui/binders/refund_confirm';
+import { RESUME, screens as RESUME_SCREENS } from '../../ui/binders/resume_panel';
 import { settingControl } from '../../ui/binders/settings';
+import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
+import { BUY as FORGE_BUY, REFUND as FORGE_REFUND, SINGLES as FORGE_SINGLES, newSaveView as newForge, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
+import { screens as MAP_SCREENS } from '../../ui/binders/world_map';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
 import { BACK, SETTINGS, SETTINGS_TAB } from '../core';
@@ -79,8 +87,11 @@ export class Focus {
   // The lead's ruling of Dec 4, 2026, 6:56 PM MT, (2): "after BACK the keys' focus returns to the control that
   // was pressed". On both doors of today that control is its screen's first stop, where the focus falls
   // anyway; the rule is kept by itself, for a press that is not one.
-  /** The last press on a control, and the screen it stood on. */
-  private pressed: { screen: string; id: string } | null = null;
+  /**
+   * The last press on a control, and the screen it stood on. `stood`: no press on it, the control the focus
+   * stood on when a key or a button that is no control's opened a screen (`opens`).
+   */
+  private pressed: { screen: string; id: string; stood?: boolean } | null = null;
   /** While the view of a land that did not load stands: the press that led to it. */
   private back: { screen: string; id: string } | null = null;
   /**
@@ -89,11 +100,13 @@ export class Focus {
    */
   private left: { screen: string; id: string } | null = null;
   /**
-   * The row of the Settings whose press opened another screen (`into`), kept until the Settings stand again:
-   * see `leaves`. `fresh`: the last press has had no picture since, so the screen that stands next is the one
-   * it led to. `stood`: the screen of the last picture.
+   * The presses that opened another screen (`into`) and have the focus back when their own stands again: a
+   * row of the Settings, and the control that opened the Settings; each kept until its screen stands again,
+   * the last one last (the gear of Main, then the row of the Settings that opened Remap keys): see `leaves`.
+   * `fresh`: the last press has had no picture since, so the screen that stands next is the one it led to.
+   * `stood`: the screen of the last picture.
    */
-  private opened: { screen: string; id: string; into: string } | null = null;
+  private opened: readonly { screen: string; id: string; into: string }[] = [];
   private fresh = false;
   private stood = '';
   /**
@@ -111,11 +124,20 @@ export class Focus {
     // After the view of a land that did not load: the control that was pressed, where its screen stands again.
     const back = this.back;
     if (back !== null && screen.id === back.screen && live.some((c) => c.id === back.id)) return back.id;
-    // After a screen a row of the Settings opened: that row, where the Settings stand again straight after
-    // the screen it opened (`leaves`; a picture told before this reading has set it by `sees` already).
-    const opened = this.opened;
-    if (opened !== null && screen.id === opened.screen && this.stood === opened.into && live.some((c) => c.id === opened.id)) return opened.id;
-    const kept = screen.id === this.screen && this.id !== null && live.some((c) => c.id === this.id);
+    // After a screen a row of the Settings opened, and after the Settings themselves: the control that opened
+    // it, where its screen stands again straight after the screen it opened (`leaves`; a picture told before
+    // this reading has set it by `sees` already).
+    const opened = this.opened[this.opened.length - 1];
+    if (opened !== undefined && screen.id === opened.screen && shellOf(this.stood) === shellOf(opened.into) && live.some((c) => c.id === opened.id)) return opened.id;
+    // THE TABS OF THE CODEX ARE ONE SCREEN TO THE FOCUS (game-plan/SCREENS-menus.md l.586: "its tabs are siblings
+    // ... Tabs are not a chain of screens to back through"; GAME-PLAN-settings.md l.314; floor reader 7's fault
+    // 32, tests/app/codex-tab-keeps-focus.test.ts): its three lists are three screens under one rail (`SHELLS`),
+    // so a tab that opened was read as a new screen and the focus took the first tab, `ARMOURY`, whichever list
+    // was open and whichever tab was pressed. Read as one, the tab pressed keeps the focus (the rule of Dec 3)
+    // and a control that left with its list hands it to the list shown (the tabs' block below). To undo: `same`
+    // back to `screen.id === this.screen` in both lines.
+    const same = shellOf(screen.id) === shellOf(this.screen);
+    const kept = same && this.id !== null && live.some((c) => c.id === this.id);
     // THE FOCUS RETURNS WHERE A PROMPT TOOK IT FROM (game-plan/GAME-PLAN-settings.md l.316, of a prompt of the
     // Settings: "Confirm follows the prompt and Back returns to the focused row"; floor reader 7's fault 10, the
     // lead's sa73 (2) of Dec 10, 2026): the capture prompt of Remap keys dims the slot that opened it and the
@@ -128,7 +150,7 @@ export class Focus {
     // file. To undo: this line out.
     const left = this.left;
     if (!kept && left !== null && left.screen === screen.id && live.some((c) => c.id === left.id)) return left.id;
-    if (!kept && screen.id === this.screen && this.id !== null) {
+    if (!kept && same && this.id !== null) {
       // PICK (game-plan/GAME-PLAN-settings.md l.314 to l.317 name no place for a focus whose control went dim by
       // its own press; the lead's word of Dec 10, 2026, 7:21 PM MT, "the focus stays on the other arrow of the
       // same setting ... the rule of Dec 3 for the World Map stays where a row holds no other live control"): a
@@ -168,6 +190,66 @@ export class Focus {
     // follower keeps the rule of Dec 3). To undo: these two lines out.
     const slot = PROMPT_OVER.includes(screen.id) ? live.find((c) => isRemapSlot(c.id)) : undefined;
     if (slot !== undefined) return slot.id;
+    // THE CONFIRMS OF THE PAUSE THAT THROW THE RIDE OUT OPEN ON CANCEL (game-plan/SCREENS-run.md l.1104, of the
+    // End the run confirm: "with focus on `CANCEL` as it opens"; game-plan/GAME-PLAN-settings.md l.316:
+    // "Destructive modals (`End the run`, `Abandon`, `Delete save`, `Banish carried item`) default focus to
+    // `Cancel`"; LR490 (5), of two buttons stacked: "the confirm above and the cancel at the bottom; the focus
+    // rule does not change"; floor reader 7's fault 22; the screens app builder's form of Dec 10, 2026, 10:04
+    // PM MT: "a rule of the Focus, not the composed order ... the End the run confirm opens with the focus on
+    // its CANCEL in every window"). On the upright phone the two buttons are stacked, the confirm first, and by
+    // the pick above the focus opened on END THE RUN: the Confirm that brought the player there, pressed once
+    // more, ended the run. PICK, the lead's (fr7s, Dec 10, 2026, 10:05 PM MT, a working pick, the plan naming
+    // no opening focus for it): the Restart confirm "opens on CANCEL in all four windows, as it does on three
+    // today". To undo the lead's pick: `restart_confirm` out of `OPENS_ON_CANCEL`; to undo the rule: this line out.
+    const cancel = OPENS_ON_CANCEL.includes(screen.id) ? live.find((c) => c.id === PROMPT_CANCEL) : undefined;
+    if (cancel !== undefined) return cancel.id;
+    // THE RESUME PANEL OPENS ON THE GOLD `RESUME` (a WORKING PICK of the lead, fr7t (4) of Dec 10, 2026, 10:39
+    // PM MT, on floor reader 7's question, the plan naming no opening focus for the panel: "it opens on the
+    // gold RESUME in all four windows; the one press of a returning player takes up his ride and does not
+    // open the prompt that throws it out. Undone by one change"; the screens app builder's yes of the same
+    // day, 10:45 PM MT). The carried files of the panel name `ABANDON` first, and on the sideways phone its
+    // tiles: by the pick above the Confirm that opened the panel, pressed once more, opened the Abandon
+    // confirm, or did nothing. Where `RESUME` takes no press (a ride this build cannot read, LR390) the pick
+    // above stands. To undo the lead's pick: these two lines out.
+    const gold = RESUME_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.id === RESUME) : undefined;
+    if (gold !== undefined) return gold.id;
+    // THE BUY PROMPT OF AN UPGRADE'S RANK OPENS ON `BUY` (game-plan/GAME-PLAN-settings.md l.316: "the Buy prompt
+    // opens with `BUY` in focus for an upgrade, which can be refunded, and with `CANCEL` in focus for a weapon
+    // or a look, which cannot (LR433)"; LR433: "a second press of the button that opened the prompt then never
+    // spends gold that cannot come back"; floor reader 7's fault 24; the screens app builder's yes of Dec 10,
+    // 2026, 11:26 PM MT). The carried files of the prompt name `CANCEL` first in every window, and by the pick
+    // above every Buy prompt opened on it: right for a weapon and a look, and it stays so. A SINGLE PURCHASE
+    // OF THE FORGE TOO (the lead's ruling fr7u of Dec 11, 2026, 12:06 AM MT: "a single purchase of the forge
+    // opens its Buy prompt on BUY": game-plan/GAME-PLAN-systems.md l.486, the Refund "gives back all the gold
+    // spent there: every rank and the three single purchases"; the screens app builder's yes of the same
+    // day, 12:12 AM MT): the rule holds on every moment the prompt has over the forge (`FORGE_PROMPTS`). The
+    // pick of floor reader 7 that kept it to the prompt of a rank is undone. To undo: these two lines out.
+    const buy = BUY_SCREENS.some((id) => id === screen.id) && FORGE_PROMPTS.includes(screen.moment ?? '') ? live.find((c) => c.id === PROMPT_BUY) : undefined;
+    if (buy !== undefined) return buy.id;
+    // THE UPGRADES OPEN ON THE FIRST ROW OF THEIR LIST (game-plan/GAME-PLAN-settings.md l.314: "Focus order:
+    // top-to-bottom, left-to-right matching visual layout ... into the content list or grid, then into the
+    // primary action bar (Buy/Equip/Confirm), and finally Back"; floor reader 7's fault 26; the same yes of
+    // 11:26 PM MT). The carried files of the Upgrades name `BUY`, and `REFUND` once a rank is bought, before
+    // the rows on the tablet and the two phones, where both are drawn lower than the first row: by the pick
+    // above the Upgrades opened on them there, and the Confirm that opened the screen, pressed once more,
+    // opened a prompt. A rule of the Focus, not the composed order: the focus first lands on the first
+    // control that is neither of the header nor of the forge's action bar (`FORGE_BAR`). A return to the
+    // button that opened a prompt is no first landing (`opened`, above). To undo: these two lines out.
+    const row = UPGRADES_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.aside !== true && !FORGE_BAR.includes(c.id)) : undefined;
+    if (row !== undefined) return row.id;
+    // THE WORLD MAP TAKES THE FOCUS ON THE LAND PICKED (game-plan/GAME-PLAN-exact-rules.md, I4: "Land view |
+    // World Map | Returns to map with same land focused"; game-plan/SCREENS-menus.md l.581: "Back returns to
+    // World Map with the same land focused"; floor reader 7's fault 28; the screens app builder's yes of Dec
+    // 11, 2026, 12:02 AM MT: "keep the rule to the World Map's first landing"). The carried files of the map
+    // name the first land first, and by the pick above the map came back from the Land view with the focus on
+    // it, the land entered still picked: one Confirm more picked the first land. On the World Map the focus
+    // first lands on the control that carries the mark of the one picked (src/ui/compose.ts,
+    // `Control.picked`: the plaque of the land picked), where it takes a press. PICK: the same as the map
+    // opens from Main, where the land picked is the land the knight stands on (src/ui/binders/world_map.ts,
+    // `viewOf`), the first land on a new save: a first landing is one rule, and no line names another place
+    // for it. To undo: these two lines out.
+    const land = MAP_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.picked === true && c.aside !== true) : undefined;
+    if (land !== undefined) return land.id;
     return (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
@@ -193,6 +275,18 @@ export class Focus {
     this.fresh = true;
   }
   /**
+   * A key or a button that opens a screen and is a press on no control (Open Settings, game-plan/
+   * GAME-PLAN-settings.md l.291; `takeIntent`, "the focus stays where it is"): the control the focus stands on
+   * is kept as a press is, so that `leaves` has the focus back on it when the screen it opened closes. Told
+   * before the deed, with the controls of the screen that still stands.
+   */
+  opens(screen: ScreenNow, controls: readonly ControlLike[]): void {
+    const id = this.peek(screen, controls);
+    if (id === null) return;
+    this.pressed = { screen: screen.id, id, stood: true };
+    this.fresh = true;
+  }
+  /**
    * THE FOCUS RETURNS TO THE ROW OF THE SETTINGS THAT OPENED A SCREEN (game-plan/GAME-PLAN-settings.md l.316:
    * "Closing a modal restores focus to the exact button or grid tile that opened it", the Delete save confirm
    * and the Import preview named; l.71, of the Credits: "When opened from Settings, Back returns to that
@@ -212,18 +306,54 @@ export class Focus {
    * rule would turn it red, keep the rule to the screens it is about"): the proof's follower
    * (tools/playproof.mjs, the tools' file) takes the first control of every new screen. To undo: the call in
    * `sees` and the line of `peek` out.
+   *
+   * THE FOCUS RETURNS TO THE CONTROL THAT OPENED THE SETTINGS (the lead's ruling of Dec 4, (2), above;
+   * game-plan/GAME-PLAN-exact-rules.md I4: "Settings | Title, Main or Pause | Returns to the exact opener";
+   * floor reader 7's fault 18; the screens app builder's yes of Dec 10, 2026, 9:17 PM MT). The gear of the
+   * Title and of Main and the Pause's row SETTINGS were pressed, the Settings closed, and the focus stood on
+   * the opener's first control: `RIDE` on the Title, the tab `BUILD` on the Pause. The press that opened the
+   * Settings (`RETURNS_TO_OPENER`) is kept as a row's is, under the rows' own: the gear, then the row that
+   * opened Remap keys, each given back in its turn. Opened by their key or their button (`opens`), the
+   * Settings give the focus back to the control it stood on. A screen that stands again by another road
+   * than straight from the one its press opened (the Title after a save was deleted) is new, and what was
+   * kept from it on is dropped.
+   * PICK: the gear is a control of the header, where the focus never FIRST lands (`peek`, below); a return
+   * is no first landing. PICK: kept to the Settings, for the reason above: a press on a card of a hand
+   * leads to another screen too, and the next hand is a new one. To undo: `RETURNS_TO_OPENER` empty, and
+   * the call of `opens` in `takeIntent` out.
    */
   private leaves(screen: ScreenNow): void {
     const from = this.stood, fresh = this.fresh, pressed = this.pressed, opened = this.opened;
     this.stood = screen.id;
     this.fresh = false;
     if (screen.id === from) return;
-    if (opened !== null && screen.id === opened.screen) {
-      if (from === opened.into) { this.id = opened.id; this.screen = screen.id; }
-      this.opened = null;
-    } else if (fresh && pressed !== null && pressed.screen === from && pressed.id !== BACK && RETURNS_TO_ROW.includes(from)) {
-      this.opened = { screen: pressed.screen, id: pressed.id, into: screen.id };
+    // A tab of the Codex takes the place of another (`SHELLS`): the Codex stands on, nothing was left.
+    if (shellOf(screen.id) === shellOf(from)) return;
+    const at = opened.map((o) => o.screen).lastIndexOf(screen.id);
+    if (at >= 0) {
+      const last = opened[at]!;
+      if (at === opened.length - 1 && shellOf(from) === shellOf(last.into)) { this.id = last.id; this.screen = screen.id; }
+      this.opened = opened.slice(0, at);
+    } else if ((fresh || BY_STEP.includes(screen.id)) && pressed !== null && pressed.screen === from && (pressed.id !== BACK || pressed.stood === true)
+      && (RETURNS_TO_ROW.includes(from) || RETURNS_TO_OPENER.includes(screen.id))) {
+      this.opened = [...opened, { screen: pressed.screen, id: pressed.id, into: screen.id }];
+    } else if (screen.id === PAUSE && HAND.includes(from) && this.screen === from && this.id !== null) {
+      // THE FOCUS ON AN OPEN HAND STANDS THROUGH THE PAUSE OF A TURN OF THE WINDOW (game-plan/rulings/LR515.md
+      // (h), l.21: "the game's own Pause shows in the new layout and the player resumes ... nothing lost on an
+      // open hand or prompt: an open page is laid again in the new family at the same moment and focus"; the
+      // keeper's row O2949, floor reader 3's find; the screens app builder's yes of Dec 10, 2026, 10:45 PM
+      // MT). No press opens that Pause: it stands over the hand, or over the asking of its Banish, and the
+      // hand that stood again after Resume was a new screen to the focus, which fell on its first control.
+      // The control the focus stood on is kept as an opener is, with the Pause as the screen it led to, and
+      // has the focus back when its screen stands again straight after the Pause, where it still takes a
+      // press; the Settings opened from that Pause and closed onto it change nothing (the pile above).
+      // PICK: kept to the hand's two screens (`HAND`), the row's own; a chest or another page of the ride
+      // open under such a Pause is not read here. To undo: this branch and the line under it out.
+      this.opened = [...opened, { screen: from, id: this.id, into: screen.id }];
     }
+    // A hand kept so and never stood on again (the ride left from that Pause) is dropped once a ride goes on:
+    // the next hand is a new one.
+    if (LIVE.includes(screen.id) && this.opened.some((o) => HAND.includes(o.screen))) this.opened = this.opened.filter((o) => !HAND.includes(o.screen));
   }
   /**
    * The screen that stands, told at every picture whichever device leads (the keys' own readings tell it too).
@@ -253,16 +383,94 @@ export class Focus {
   }
 }
 
+/** The Pause's prompts (src/ui/flow.ts): the Leave prompt, the End the run confirm, the Restart confirm. */
+const PROMPTS: readonly string[] = ['leave_prompt', 'end_run_confirm', 'restart_confirm'];
 /** The screens whose prompt is laid over their own list, dimming the control that opened it (src/ui/binders/remap_keys.ts, `RemapView.listening`). */
 const PROMPT_OVER: readonly string[] = REMAP_SCREENS;
 /** The screens whose rows open a screen and have the focus back when it closes (`Focus.leaves`). */
 const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
+/**
+ * The screens whose opener has the focus back when they close, whichever screen it stood on (`Focus.leaves`):
+ * the three whose row of the table of I4 names the opener (game-plan/GAME-PLAN-exact-rules.md: "Settings |
+ * Title, Main or Pause | Returns to the exact opener"; "Upgrades | Main, Victory or Defeat | Returns to the
+ * exact opener with new wallet shown"; "Store | Main or calling preview | Returns to caller"). Floor reader
+ * 7's fault 19 (the screens app builder's yes of Dec 10, 2026, 9:39 PM MT): after the Upgrades or the Store
+ * the focus stood on `LEVEL SELECT` at the head of Main, and on the Defeat on `RETRY`, where a Confirm asked
+ * for the ride again. PICK: no other screen is named here; the Stable and the Codex of I4 ("Returns to
+ * caller", "Returns to Main") are locked on the Main a test of today reaches. To undo: the two lists out.
+ * THE PAUSE'S PROMPTS TOO (game-plan/GAME-PLAN-settings.md l.316: "Closing a modal restores focus to the exact
+ * button or grid tile that opened it", the Leave confirm named; I4: "Leave | Pause | Cancels and returns to
+ * Pause"; "End the run or Restart confirm | Leave or Pause respectively"; floor reader 7's fault 20; the
+ * screens app builder's yes of Dec 10, 2026, 10:04 PM MT): RESTART or LEAVE was pressed, the prompt closed by
+ * Back or by CANCEL, and the focus stood on the Pause's first tab, BUILD. The End the run confirm is kept as
+ * the other two are, for the Leave prompt it returns to by LR366 ("its `Cancel` returns to Leave"): the rules
+ * send it to the Pause today (floor reader 7's fault 21, the contract builder's), and the Pause that stands
+ * so is new to the focus. To undo: `PROMPTS` out of this list.
+ * THE ABANDON CONFIRM TOO (the same line of l.316, `Abandon` named among its destructive modals; floor reader
+ * 7's fault 23; the screens app builder's yes of Dec 10, 2026, 10:30 PM MT): on the sideways phone, where the
+ * Resume panel's tiles come before its buttons, `ABANDON` was pressed, the confirm closed by Back or by
+ * CANCEL, and the focus stood on the first weapon's tile. Both roads of the confirm are kept so, the one from
+ * the Loadout's `RIDE OUT` as the one from the panel. To undo: `ABANDON_SCREENS` out of this list.
+ * THE STABLE AND THE CODEX TOO (the lead's ruling of Dec 4, (2), above; I4: "Stable | Main or calling preview |
+ * Returns to caller"; "Codex | Main menu | Returns to Main from the tab shell"; floor reader 7's fault 27; the
+ * screens app builder's yes of Dec 10, 2026, 11:26 PM MT). The pick of fault 19 kept both out as locked on
+ * the Main its test reached; on the Main of a player who has earned them they open, and Back from them left
+ * the focus on `LEVEL SELECT`. The Codex is three screens under one rail (`SHELLS`; game-plan/SCREENS-menus.md
+ * l.586: "Tabs are not a chain of screens to back through"): a tab that takes another's place leaves
+ * nothing, and Back from any of the three is Back from the Codex. To undo: the two lists out of this one,
+ * and `SHELLS` empty.
+ * THE BUY AND THE REFUND PROMPT TOO (l.316 again: "opening any modal (Buy confirm, Refund confirm, ...) ...
+ * Closing a modal restores focus to the exact button or grid tile that opened it"; I4: "Buy or Refund
+ * confirm | Upgrades, Store or Loadout | Cancels without a wallet or item change"; floor reader 7's fault 25;
+ * the same yes of 11:26 PM MT). On a tab of the Store `BUY` was pressed, the prompt closed by Back or by
+ * CANCEL, and the focus stood on the first tab, `WEAPONS`, whichever tab was open; on the Upgrades it stood
+ * on the first control, after `BUY` as after `REFUND`. However the prompt closes, a thing bought too, the
+ * button that opened it has the focus back where it still takes a press (a rank after a rank). To undo:
+ * `BUY_SCREENS` and `REFUND_SCREENS` out of this list.
+ * THE LOADOUT TOO (the lead's ruling of Dec 4, (2), above, and his fr7v of Dec 11, 2026, 12:36 AM MT: "on
+ * Back from the Loadout the focus returns to START, the control pressed"; I4: "Loadout | Land view | Returns
+ * to selected land and level"; the half of the keeper's row O3007 that needs no mark; the screens app
+ * builder's yes of Dec 11, 2026, 12:41 AM MT). START was pressed on the Land view, the Loadout closed by
+ * Back, and the focus stood on the seal of level 1, where a Confirm made level 1 the chosen level. START
+ * has the focus back. PICK: a Loadout opened by another press than START (Next or Retry of a Victory or a
+ * Defeat) closes onto a Land view that press was not on, and nothing is given back there by this line.
+ * To undo: `LOADOUT_SCREENS` out of this list.
+ * THE OUTFITTER TOO (the same ruling; I4: "Outfitter | Loadout | Returns with the chosen look applied"; floor
+ * reader 7's fault 30, the keeper's row O3039; the screens app builder's yes of Dec 11, 2026, 1:47 AM MT).
+ * OUTFITTER was pressed on the Loadout, the Outfitter closed by Back, and the focus stood on RIDE OUT, where
+ * a Confirm began the ride. OUTFITTER has the focus back; and START after it, when the Loadout closes in its
+ * turn. To undo: `OUTFITTER_SCREENS` out of this list.
+ */
+const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS), ...BUY_SCREENS, ...REFUND_SCREENS, ...LOADOUT_SCREENS, ...OUTFITTER_SCREENS];
+/** The screens that stand as one under a rail of tabs, each list one shell: the three of the Codex (src/ui/binders/codex_armoury.ts, `TABS`). */
+const SHELLS: readonly (readonly string[])[] = [Object.values(CODEX_TABS)];
+/** The shell a screen is of, by its first screen; a screen of no shell is its own. */
+const shellOf = (screen: string): string => SHELLS.find((shell) => shell.includes(screen))?.[0] ?? screen;
+/**
+ * The screens that stand only a step of the rules after the press that asked for them: the Pause's prompts
+ * (src/sim/loop/sim.ts, `pausePrompt`: the press is an input of the next step). The page paints by the display
+ * and steps by its own clock (src/app/game.ts, `loop`), so a picture of the screen pressed on may be painted
+ * between the press and the prompt, and the press is then no longer the one "no picture has followed"
+ * (`Focus.leaves`, `fresh`). For these screens the last press on the screen left is the opener without that
+ * asking: nothing but a press on its row opens a prompt of the Pause, and the confirm of End the run opens by
+ * a press on the Leave prompt alone. To undo: this list empty.
+ */
+const BY_STEP: readonly string[] = PROMPTS;
+/** The action bar of the Upgrades (src/ui/binders/upgrades.ts): the buttons that open its two prompts. */
+const FORGE_BAR: readonly string[] = [FORGE_BUY, FORGE_REFUND];
+/**
+ * The Buy prompt's moments over the forge, as the prompt's binder names them (src/ui/binders/buy_confirm.ts,
+ * `momentOf`): of a rank of a kind (the row a new forge has picked) and of each single purchase.
+ */
+const FORGE_PROMPTS: readonly string[] = [...new Set([newForge(), ...FORGE_SINGLES.map((selected) => ({ ...newForge(), selected }))].map((forge) => buyMomentOf({ over: 'upgrades', forge })))];
+/** The confirms that open with the focus on CANCEL (`Focus.peek`), and the CANCEL of the Pause's prompts. */
+const OPENS_ON_CANCEL: readonly string[] = ['end_run_confirm', 'restart_confirm'];
+const PROMPT_CANCEL = 'run.pause.leave_cancel';
 
 /** The controls of the Settings' sliders: the rows of the plan's table that are ranges. */
 const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range').map((r) => settingControl(r.setting));
 
 const HAND = ['level_up', 'banish_confirm'];
-const PROMPTS = ['leave_prompt', 'end_run_confirm', 'restart_confirm'];
 const LIVE = LIVE_SCREENS;
 
 /**
@@ -371,15 +579,31 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // l.291: the key and the button are the tap on the gear, where the screen shows it and it takes a press (the
       // Title and Main; src/app/core.ts opens the Settings from those two alone). Elsewhere a button that is
       // Pause's too is the Pause's, and a key or a button that is Open Settings' alone is nothing.
-      // PICK (l.291 names the deed and no focus): the focus stays where it is, as for the turn.
-      if (has(SETTINGS)) return core.act(SETTINGS);
+      // PICK (l.291 names the deed and no focus): the focus stays where it is, as for the turn; and is there
+      // again when the Settings close (`Focus.opens`).
+      if (has(SETTINGS)) { focus.opens(screen, controls); return core.act(SETTINGS); }
       return intent.pause === true ? takeIntent(core, focus, controls, { kind: 'pause' }) : 'none';
     case 'pause':
     case 'back':
       // Esc or P, Menu or B: Pause from live play; resume from Pause; cancel from its prompts; nothing on a hand or a chest (LR28).
       if (LIVE.includes(screen.id)) return intent.kind === 'pause' && has('pause') ? core.act('pause') : 'none';
       if (screen.id === 'pause') return core.act('run.pause.resume');
-      if (PROMPTS.includes(screen.id)) return core.act('run.pause.leave_cancel');
+      if (PROMPTS.includes(screen.id)) return core.act(PROMPT_CANCEL);
+      // THE PAUSE'S KEY AND BUTTON ARE NO BACK ON THE SCREENS OUTSIDE A RIDE (the lead's ruling fr7u of Dec 11,
+      // 2026, 12:06 AM MT, OPEN TWO: "P and Menu are no Back on the screens outside a ride: Back is Esc, B and
+      // Circle"; game-plan/GAME-PLAN-settings.md l.259, l.266, l.280; floor reader 7's fault 29, the keeper's row
+      // O3027; the screens app builder's yes of Dec 11, 2026, 1:05 AM MT). `P` or `Menu` closed the Upgrades, the
+      // Store, the World Map, the Land view, the Loadout and the Settings as Back does, and `P` on Main led to
+      // the Title. With no ride held the Pause's word is nothing (Esc says Back there: ./keyboard); on the Title
+      // and on Main the controller's `Menu` still opens the Settings (`settings`, above).
+      // PICK: "outside a ride" is read as no ride held (`core.state()`): the Settings opened from a Pause, the
+      // view of a stopped ride (tests/app/ride-fault.test.ts) and the screens after a ride take the Pause's word
+      // as they did. To undo: this line out.
+      // PICK: not in the wait for a land (`core.asking()`), where a test of main takes the Pause's word as the
+      // way back (tests/app/wait-back.test.ts, "Escape, the controller's B and the phone's Back take that
+      // route", written when Esc was said as the Pause); the rule is kept to the screens it is about (the
+      // screens app builder's word). To undo: `!core.asking()` out, and that test's `pause` with it.
+      if (intent.kind === 'pause' && core.state() === null && !core.asking()) return 'none';
       // On a screen of the menus the key, the button and the Back arrow take one route (game-plan/SCREENS-menus.md l.571).
       return core.act(BACK);
     default: return 'none';
