@@ -427,8 +427,13 @@ const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
  * has the focus back. PICK: a Loadout opened by another press than START (Next or Retry of a Victory or a
  * Defeat) closes onto a Land view that press was not on, and nothing is given back there by this line.
  * To undo: `LOADOUT_SCREENS` out of this list.
+ * THE OUTFITTER TOO (the same ruling; I4: "Outfitter | Loadout | Returns with the chosen look applied"; floor
+ * reader 7's fault 30, the keeper's row O3039; the screens app builder's yes of Dec 11, 2026, 1:47 AM MT).
+ * OUTFITTER was pressed on the Loadout, the Outfitter closed by Back, and the focus stood on RIDE OUT, where
+ * a Confirm began the ride. OUTFITTER has the focus back; and START after it, when the Loadout closes in its
+ * turn. To undo: `OUTFITTER_SCREENS` out of this list.
  */
-const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS), ...BUY_SCREENS, ...REFUND_SCREENS, ...LOADOUT_SCREENS];
+const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS), ...BUY_SCREENS, ...REFUND_SCREENS, ...LOADOUT_SCREENS, ...OUTFITTER_SCREENS];
 /** The screens that stand as one under a rail of tabs, each list one shell: the three of the Codex (src/ui/binders/codex_armoury.ts, `TABS`). */
 const SHELLS: readonly (readonly string[])[] = [Object.values(CODEX_TABS)];
 /** The shell a screen is of, by its first screen; a screen of no shell is its own. */
