@@ -1,3 +1,107 @@
+## Dec 11, 2026, 1:45 AM MT: R235 (THE KEEPER'S ROW O3020), THE FIELD'S FOLLOWER OF THE GEM WORD `flies`: A FAILING TEST FIRST AND THE CURE, A FINISHED PIECE
+
+THE HEAD: branch `agent/rider-gem-flies`, this commit, over the contract builder's
+457e72c5cc2bf4b20e72f11ddf516848ded1fbda (the word `flies` on the gem of GroundThing), which stands two commits over
+main caf5e0f39584da7758476ae93e2bed3e05424660. Nothing else is under it: none of my other heads (698ac0c3, bf45b6c5,
+d7fd4526), so this record's history below is main's; the entries of those heads stand on their own branches and join
+at the lead's merge (one file, both kept). The failing test: 3b053c17e2aab5d923af12975a8fb0b50d2b493b. The cure:
+9ac88cbce4649925daa2a67b4fdb9888c76edf88. Files of mine in it: src/sim/field/index.ts,
+tests/sim/field/gem-flies.test.ts, this report. src/data/MANIFEST.json: NOT moved. The stored rides: NONE moves
+(MEASURED below).
+
+THE ORDER: the lead's rf64 of Dec 11, 12:27 AM MT, R235 of kit/REQUESTS.md (b0c28462): "the field reads the word. A
+gem that says it is drawn to the rider from where it is laid and its experience is credited when it reaches him; a
+gem that does not say it lies as today. A failing test before the cure, on your own line over 457e72c5." THE PLAN:
+BALANCE.md l.369, a middle boss pays "1.5 x the experience the rider needs for his next level, paid as one shower of
+gems that all fly to him"; GAME-PLAN-exact-rules.md l.21 (B1), "Apply XP when collected". The reader of the gems is
+mine (field.collect, step 9).
+
+### WHAT A PLAYER SEES
+
+Nothing yet: no body lays such a gem before the bosses' builder lays his payment (row O2979) over this head. Then:
+a middle boss dies and his gems come to the knight from where the boss fell, however far off and whether he sees
+the place or not, as fast as a gem the Rallying Horn pulls; the experience bar fills as each gem lands, and the
+Level up hand opens when the gem that fills it lands, not on the step of the kill. If the ground already holds its
+most gems, the boss's share joins a large gem that lies there and that whole gem comes to him.
+
+### THE CURE (src/sim/field/index.ts)
+
+`placeGem` gives back the id of the gem laid or joined (null where the experience is not above nothing). `place`
+puts the id of a gem that says `flies` among the pulled gems (`pullGem`: the Rallying Horn's own lines, the ids
+sorted, the ages read anew; an id that flies already keeps its age). Nothing else is new: step 9 (collect) was
+already the one mover of a pulled gem and credits it through cards.gainXp with the `pickupCollected` event when it
+is inside the touch radius. A gem that does not say the word takes no new line. The lines were first written by the
+bosses' builder (his mail of 12:31 AM MT, on my yes of 12:06 AM, before rf64 gave the row to me); I took them as
+mine, with my own words over them, and added four clauses to his five.
+
+### THE LEAD'S FOUR QUESTIONS
+
+1. HOW FAST IT FLIES. As every pulled gem (in the knight's reach, or by the Horn): `pullSpeed`, BALANCE-feel.md
+   l.194, "pickup_pull_speed_L_s = 10.0 L/s (PROPOSAL, accelerating to 16.0 L/s after 0.25 s of flight): always
+   overtakes a 4.8 L/s max-speed knight", and l.486. No new number and no new pick: the even rise of the speed is
+   the pick already marked on pullSpeed. From any distance: the plan gives the word no range and a boss can fall
+   out of view. It flies straight, through walls and bodies, as a Horn's gem does.
+2. THE KNIGHT DOWN BEFORE IT LANDS. While his health is at nothing step 9 moves nothing: the gem holds its place
+   and the ticks it has flown, and flies on from there if he stands again (a revive). Held by a clause.
+3. THE RIDE ENDS BEFORE IT LANDS. At the Clear it is settled at once with every dropped gem, once (exact-rules
+   F4, beginClear; the fly-in after it is the picture only). At any other end (death, End the run, Restart, Leave)
+   its experience is not credited: exact-rules G3, "A non-Victory exit does not pull in loose gold or unopened
+   chests", and the field's settleRun pulls nothing loose in. So the run level on a Defeat's receipt does not hold
+   a boss's shower still in the air. Both are as the code stood: held now by clauses.
+4. THE STORED RIDES THAT MOVE: NONE. MEASURED: `node tools/replay.mjs`, 1:25:44 to 1:44:04 AM, exit 0, "23 of 23
+   replays equal at every checkpoint and at the end" (6 of replays/, 17 of judged/). No body of the game lays such
+   a gem on this head.
+
+### MY PICKS, inside my piece
+
+1. PICK, marked in the code with its undo (BALANCE-build.md l.134, "merge new raw XP into the nearest large gem
+   ... No XP is lost", says nothing of a share that flies and joins a gem at the cap of gem_merge_over): THE GEM
+   JOINED FLIES, with all the experience it held before, from wherever it lies. REASON: BALANCE.md l.369 says the
+   gems "all fly to him"; the other reading leaves a boss's payment on the ground. A player sees it: a large gem far
+   off comes to him with the shower, and brings what it held. To undo: `place` pulls the id only where the gem is
+   new. (The bosses' builder wrote the same pick.)
+2. The word is read at `place` alone. The clean-up's own pass (a list another hand filled past the cap: the newest
+   gems are laid anew) does not carry the word over: a flying gem laid anew there joins a gem that lies. REASON: no
+   hand of the game fills the list past the cap (field.place holds the cap itself), so it is no path of play; left
+   as it stood, the least change. To undo: one line in cleanUp.
+3. The flight has no end of its own: a flying gem follows him until it lands, the Clear settles it or the run ends.
+   REASON: the plan gives none, and l.194 says the pull always overtakes the knight.
+4. The speed is the pull's, not a speed of its own. REASON: the contract's own words ("as the Rallying Horn pulls a
+   gem in view"), and no number of the plan names another.
+
+### MEASURED (my machine, niced, alone; clock read)
+
+On 457e72c5 with the test alone (3b053c17), 1:12:32 to 1:12:35 AM: tests/sim/field/gem-flies.test.ts 12 tests, 5
+failed, 7 passed (red: the pull past his reach, the flight equal to a reach's, the flight from out of view, the
+joined gem at the cap, the knight down; green before the cure, as guards: the age kept, the Clear, the four ends,
+the gem of no experience). With the cure (9ac88cbc), 1:13:01 AM: 12 of 12.
+One run on 9ac88cbc (tree 4334110a), 1:13:28 to 1:44:39 AM, nothing beside it but two readings of git's settings
+for the prober's K1 at 1:19 AM (a run begun at 1:13:19 with GIT_NO_LAZY_FETCH exported was killed after nine
+seconds and thrown away):
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/field tests/sim/rider tests/sim/contract tests/sim/chests tests/sim/cards
+  tests/no-clock.test.ts tests/engine-math.test.ts tests/tools/picks.test.ts tests/tools/picks-unnamed.test.ts
+  tests/tools/skips.test.ts`: exit 0; 298 files, 298 passed; 4,213 tests, 4,212 passed, 0 failed, 1 expected fail.
+- `node tools/picks.mjs --check`: exit 1, as on every branch (work/PICKS.md is the lead's): one new pick of mine,
+  src/sim/field/index.ts, over `pullGem`; tests/sim/field/gem-flies.test.ts names the same pick.
+- `node tools/replay.mjs --json`: exit 0, 23 of 23 equal (above).
+- `npm run build`: exit 0 (1:44:04 to 1:44:39 AM).
+STATED, the bosses' builder's (his mail of 12:31 AM, not run by me): three changes of the lines each red on his
+five clauses (the age begun anew; the joined gem not pulled; a pull without the word).
+
+### NOT RUN
+
+The whole list (`npm test`), tests/sim/boss, tests/sim/enemies, tests/sim/weapons, tests/sim/integration,
+tests/sim/loop, tests/sim/director, tests/lands, tests/ui, tests/world, the bots, the play proof, the page check.
+REASON: the one changed call is `place` with a word no caller says yet; the stored rides are the measure that
+nothing else moved.
+
+### UNKNOWN
+
+How the shower looks on the screen (the picture's reader of a flying gem is not mine). Whether the Level up hand
+opening while the next fight has begun reads well to a player: that is the bosses' builder's and the lead's round
+for the pair.
+
 ## Dec 10, 2026, 8:45 AM MT: ONE CLAUSE OF ROW O1940 (THE IDLE RULE): THE LEAD POINT OF A GLIDING KNIGHT IN A PACK FLANKER'S PURSUIT, HELD ON THE REAL LOOP BY A TEST; TESTS ALONE
 
 Branch `agent/rider-field-rows`, over bf30755968326fb657194ca86566e5e45454a7ae (O2452, listed by the lead 7:54 AM),
