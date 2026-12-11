@@ -1,4 +1,4 @@
-## Dec 11, 2026, 2:27 AM MT: ROW O2842, THE HAND-IN: THE RIDE ON FLOOR READER 2'S COPY (THE LEAD'S rf63): THE STORED RIDES, tests/sim, tests/lands; ONE WITNESS OF THE CONTRACT'S MOVED AND TURNED; AND THE NIGHT'S OTHER WORK (R235, THE SLIPS)
+## Dec 11, 2026, 2:26 AM MT: ROW O2842, THE HAND-IN: THE RIDE ON FLOOR READER 2'S COPY (THE LEAD'S rf63): THE STORED RIDES, tests/sim, tests/lands; ONE WITNESS OF THE CONTRACT'S MOVED AND TURNED; AND THE NIGHT'S OTHER WORK (R235, THE SLIPS)
 
 THE HEAD: branch `agent/rider-held-strike`, this commit: the record alone over
 bf45b6c5733fb2307c8af198f4aa89b476008230, which is the code and is what floor reader 2's copy holds. The entry below
@@ -72,7 +72,8 @@ The mover of la7/huntsman-snap l.422 on the copy. Why the first lands ride was k
   me his lines, which R235 holds with his name. (2) The first start of R235's run (1:13:19 AM) had
   GIT_NO_LAZY_FETCH exported in its shell, against the prober's rule; killed after nine seconds, thrown away,
   started clean at 1:13:28 AM. (3) A status line of mine printed a whole log into my own screen twice (a wrong
-  pattern); no file touched.
+  pattern); no file touched. (4) This entry's hour was first written 2:27 AM, a minute ahead of the clock read at
+  its commit (2:26 AM); set right in the next commit.
 
 ## Dec 10, 2026, 10:15 PM MT: ROW O2842, A STRIKE THAT STANDS WITH A BODY THE FREEZE CAUGHT ON THIS VERY STEP DOES NOT LAND: THE TEST FIRST AND THE CURE; NOT YET A HAND-IN (IT WAITS FOR THE SIXTH ROUND'S JOIN)
 
