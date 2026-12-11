@@ -152,12 +152,18 @@ export function isOver(item: WorldItem): boolean {
  * (its part's setting, read by name by whoever names this painter).
  *
  * `twice` (R192): the scene lists this ring twice, and the ring is laid in two halves. On the item WITHOUT the
- * word (under the bodies and the knight): the FAR half, the chords whose seam stands up the screen from the
- * ring's middle, and the embers of the birth. On the item WITH the word (over them): the NEAR half, the chords
- * at the middle's height and down the screen. So the knight and a body stand IN the ring: the far flame behind
+ * word (under the bodies and the knight): the FAR half, the chords that stand up the screen from the ring's
+ * middle or across its row, and the embers of the birth. On the item WITH the word (over them): the NEAR half,
+ * the chords that lie wholly at or down the screen from the middle. So the knight and a body stand IN the ring: the far flame behind
  * them, the near flame before their feet. MY PICKS (a gap of the plan inside this file; the lead's rule 24):
- *  - a chord goes whole to the half its seam's middle stands in: no picture is cut, and the two items together
- *    lay each picture of the whole ring once (tests/world/effects/pyre.test.ts holds it);
+ *  - a chord goes whole to one item: no picture is cut, and the two items together lay each picture of the
+ *    whole ring once (tests/world/effects/pyre.test.ts holds it);
+ *  - the near half is the chords whose WHOLE seam lies at or down the screen from the ring's middle. A chord
+ *    that straddles the middle's row, at the two sides of the ring, stays under the bodies as before. REVISED
+ *    Dec 11, 2026 by the first pictures of the two halves in the game (assets-src/fx-pyre/proof,
+ *    pyre-twice-measures.json): by the seam's middle alone such a chord went to the near half, reached up over
+ *    the row by half its length (26 px at the most on the computer) and lay over the legs of a body standing
+ *    BEHIND the row, while the chord beside it lay under the same body;
  *  - the embers of the birth, one picture about the knight, go under him: over him they stood as a blot on the
  *    knight for the first steps of every ring.
  * Not `twice` (the default): the ring whole on whatever item it is handed, the word unread: a shape the scene
@@ -215,8 +221,10 @@ export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, e
       for (let i = 0; i < n; i++) {
         const th = turn + (i * TURN) / n;
         const x = item.x + Math.cos(th) * seam, y = item.y + Math.sin(th) * seam;
-        // R192: the far half on the item under the bodies, the near half on the item over them (y grows down the screen: src/contracts/world.ts l.103)
-        if (twice && (y >= item.y) !== near) continue;
+        // R192: the near half on the item over the bodies, the others on the item under them (y grows down the screen: src/contracts/world.ts l.103).
+        // A chord is of the near half where its WHOLE seam lies at or down the screen from the ring's middle: the seam runs along the ring, so it reaches
+        // up the screen from its own middle by half its length times the cosine of its place.
+        if (twice && (Math.sin(th) * seam >= (long / 2) * Math.abs(Math.cos(th))) !== near) continue;
         const odd = i % 2 !== 0;
         const flip = odd ? -1 : 1, tall = high * PYRE.heights[i % PYRE.heights.length]!;
         // the picture's length along the ring, its upper side (the flame) away from the knight
