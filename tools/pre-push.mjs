@@ -93,7 +93,7 @@ export const PRE_PUSH = {
    * `why` the case. A row is a file under tests/ still: the whole run of the tests rides it.
    */
   left: [
-    { file: 'tests/tools/build-same.test.ts', reads: 'build', why: 'one test that bundles the site twice, 40.9 s of the 73 s of tests/tools (MEASURED on b83a273d); only what the bundle takes in can move it' },
+    { file: 'tests/tools/build-same.test.ts', reads: 'build', why: 'the tests that bundle the site (twice for a linked node_modules; twice more for a caller that carries NODE_ENV, row O2896), 40.9 s of the 73 s of tests/tools when it was the first alone (MEASURED on b83a273d); only what the bundle takes in can move it' },
   ],
   /**
    * The tests that failed as marked (`it.fails`): the reporter that lists them, from the repo's root, how its
