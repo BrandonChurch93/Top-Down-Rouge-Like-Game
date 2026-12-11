@@ -275,6 +275,17 @@
 // BY THE LEAD'S RULING of Dec 9, 2026, 12:37 PM MT (./cross-snap-on-line.test.ts: "the SENTENCE changes, no
 // code"; "Which side a knight on the line gets is NOT held"): the Cross-Snap's side, "> 0 ? 1 : -1" with
 // ">=", differs for a knight exactly on the first lane's line alone.
+// THE THIRTY-FIFTH SWEEP (seed 35, the last of the fifth pass: the 24 lines of play.ts left, 24 changes no
+// sweep had made; two stood) adds no test to this file. One is held where the window's cases are
+// (./cards-window.test.ts, `strip`): a part of the HUD to the paint's LEFT whose right edge lies on the
+// paint's side hides nothing ("b.x0 - paint < p.x + p.w" with "<="; the twenty-eighth sweep held the part to
+// its right). Beside it, made by hand and not by the tool, the same line's two readings up and down the
+// screen ("b.y1 + paint > p.y" with ">=", "b.y0 - paint < p.y + p.h" with "<="): no test caught either, and
+// a strip above and one below are held there with the one to the left. One changes nothing, as the twentieth sweep's of the first wand: a crossing AT the end of the
+// SECOND wand's line, "t > (b.open ?? b.len)" with ">=" (the same lengths of l.138, l.139, l.147), and here
+// STATED by a probe that is no test as well: the Witch's Crossed Hex-Wands, plain and veteran, on sixteen
+// bearings and six shares of its range, 190 plays, every hazard of 24,320 ticks the same with the change as
+// without, and not the same with the line's reach halved (the probe sees a crossing refused).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
