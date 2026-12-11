@@ -3632,7 +3632,8 @@ export class SceneModel {
         if (seen(sh.x, sh.y, half + sh.r)) this.stand(b);
       }
     }
-    // A ROW THAT WAS ENDED BEFORE ITS TIME sinks where it stood (the lead's ruling of Dec 5, 2026, 9:29 AM MT,
+    // A ROW THAT SINKS (gone-barriers.ts, sinks: told 'sunk' by the rules, R181, or read by the scene as ended
+    // before its time) sinks where it stood (the lead's ruling of Dec 5, 2026, 9:29 AM MT,
     // (4); gone-barriers.ts, sinks; src/world/floors/raised.ts: "the SINKING ... after an early end, from the
     // tick it went (the scene's kept item, `brokenAt`, `state` shattered)"): clumps that sink are upright
     // things, so its kept item stands among the bodies by its ground anchor as it did while it blocked, for
