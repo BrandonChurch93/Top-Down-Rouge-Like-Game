@@ -1,0 +1,279 @@
+# O1666 / O3017, the first ride on a slow line, main caf5e0f3: the 277 files between the press of RIDE and the ride, 44,580,088 B, row by row. address, bytes, asked_ms: MEASURED by floor reader 6, one run (computer 1280x720, 500,000 B/s, 150 ms), STATED to the data builder; lot, drawn, asked_by, owner: the data builder (the lots and the drawing MEASURED on the packs lists and five scratch rides of 60 s; asked_by and owner READ). drawn: YES, NO, LUCK (a hand of the ride may give it; * seen in 5 seeds), PART (some of the lot, not counted), UNKNOWN BY THE LIST (the register names no screen).
+address	bytes	asked_ms_from_the_press	lot	drawn_in_the_first_minute	asked_by	owner_a_cure_would_touch	note
+assets/ui/kit/bar.groove.track.png	98949	1004	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	codex_achievements,save_notices,settings
+assets/ui/kit/bar.groove.track.rim.png	58915	1214	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	codex_achievements,save_notices,settings
+assets/ui/kit/bar.groove.track.well.under.png	336	1728	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	codex_achievements,save_notices,settings
+assets/ui/kit/icon.back.png	5336	1892	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	abandon_confirm,buy_confirm,codex_achievements,codex_armoury,codex_bestiary,credits
+assets/layouts-computer_t125-boss_bar-Bg4XurMJ.js	76842	2031	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	computer_t125 boss_bar
+assets/layouts-computer_t150-boss_bar-DBfP_Xn1.js	76865	2090	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	computer_t150 boss_bar
+assets/layouts-ipad-boss_bar-DZ3Gxslo.js	76451	2102	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	ipad boss_bar
+assets/layouts-ipad_t125-boss_bar-D-aIN2n3.js	76481	2180	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	ipad_t125 boss_bar
+assets/layouts-ipad_t150-boss_bar-CbUVCPDl.js	76494	3003	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	ipad_t150 boss_bar
+assets/layouts-sideways_phone-boss_bar-B6RQs1_0.js	76390	3025	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	sideways_phone boss_bar
+assets/layouts-sideways_phone_t125-boss_bar-DqoRCql1.js	76613	3109	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	sideways_phone_t125 boss_bar
+assets/layouts-sideways_phone_t150-boss_bar-DsPj5sR8.js	76430	3118	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	sideways_phone_t150 boss_bar
+assets/layouts-upright_phone-boss_bar-CrE49eAW.js	68041	3151	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	upright_phone boss_bar
+assets/layouts-upright_phone_t125-boss_bar-BCr7i1V6.js	68069	3941	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	upright_phone_t125 boss_bar
+assets/layouts-upright_phone_t150-boss_bar-C3tg5cbj.js	68256	3997	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	upright_phone_t150 boss_bar
+assets/layouts-computer_t125-hud-cscgSVVl.js	41070	4082	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	computer_t125 hud
+assets/layouts-computer_t150-hud-CRv32rhm.js	41066	4112	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	computer_t150 hud
+assets/layouts-ipad-hud-BrjnOvTm.js	40962	4121	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	ipad hud
+assets/layouts-ipad_t125-hud-BdKwrClb.js	40974	4715	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	ipad_t125 hud
+assets/layouts-ipad_t150-hud-BTu-PUT7.js	40970	4739	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	ipad_t150 hud
+assets/layouts-sideways_phone-hud-Cvtv_gM6.js	40731	4753	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	sideways_phone hud
+assets/layouts-sideways_phone_t125-hud-C8nP9rMj.js	40743	4762	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	sideways_phone_t125 hud
+assets/layouts-sideways_phone_t150-hud-DnkO5zJK.js	40739	4792	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	sideways_phone_t150 hud
+assets/layouts-upright_phone-hud-C1FB26Q-.js	37800	5291	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	upright_phone hud
+assets/layouts-upright_phone_t125-hud-CEZF1PrK.js	37812	5342	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	upright_phone_t125 hud
+assets/layouts-upright_phone_t150-hud-CntTLFC6.js	37808	5375	9	NO	src/app/game.ts l.643, l.532; src/ui/hud-top.ts l.55	screens_app_builder	upright_phone_t150 hud
+assets/ui/kit/bar.boss.dread.well.png	1772	5384	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	boss_bar
+assets/layouts-computer-banish_confirm-BNGYGeAX.js	95107	5395	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer banish_confirm
+assets/layouts-computer-boss_warning-DP3IZh1B.js	18794	5570	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer boss_warning
+assets/layouts-computer-chest-C5gDzHfg.js	192989	5726	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer chest
+assets/layouts-computer-controller_lost-BKdGPMvJ.js	29905	5861	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer controller_lost
+assets/layouts-computer-credits-BJHLneXE.js	18115	5913	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer credits
+assets/layouts-computer-defeat-CZLSce8a.js	37961	5915	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer defeat
+assets/layouts-computer-evolution-IM5O9kfW.js	48378	6293	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer evolution
+assets/layouts-computer-evolve_fuse_choice-xapnAFk2.js	57825	6350	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer evolve_fuse_choice
+assets/layouts-computer-fusion-sLDxEBpf.js	53094	6450	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer fusion
+assets/layouts-computer-land_rules-BZTVGGv8.js	273724	6467	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer land_rules
+assets/layouts-computer-level_up-Bo7BlMIP.js	190693	6941	7	YES	src/app/game.ts l.642; src/app/forms.ts l.157	none	computer level_up
+assets/layouts-computer-pause-Bkuex7Ez.js	38191	7114	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer pause
+assets/layouts-computer-remap_keys-Sr4PYDe6.js	190182	7196	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer remap_keys
+assets/layouts-computer-save_notices-D1quLu_0.js	40331	7715	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer save_notices
+assets/layouts-computer-settings-D9px1HsF.js	163661	7793	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer settings
+assets/layouts-computer-teach_captions-ZwVMrWry.js	109954	8351	7	YES	src/app/game.ts l.642; src/app/forms.ts l.157	none	computer teach_captions
+assets/layouts-computer-victory-LiegNCv8.js	46055	8952	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer victory
+assets/items/blight_curse.webp	64140	9203	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/censer.webp	53328	9476	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/cinder_hatchets.webp	49876	9605	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/comet_flail.webp	59196	9619	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/evolved_aegis_of_the_last_keep.webp	73624	9699	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/evolved_bow_of_the_long_winter.webp	64966	9738	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/evolved_crimson_oath.webp	65076	9905	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/evolved_doom_bell.webp	83502	10061	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/evolved_hellfire_barrage.webp	84758	10232	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/evolved_horn_of_the_long_winter.webp	90118	10364	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/evolved_morning_star_of_ruin.webp	63162	10554	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/evolved_pestilence.webp	76414	10619	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/evolved_sunderlance.webp	46854	10703	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/evolved_thurible_of_judgement.webp	80486	11045	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/fireball.webp	55908	11240	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/frost_horn.webp	58500	11372	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/greatsword.webp	28242	11378	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/iron_bulwark.webp	63256	11429	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/iron_snares.webp	74426	11513	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/knight_lance.webp	25666	11822	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/longbow.webp	24474	11894	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/plague_mire.webp	59410	11921	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/pyre_nova.webp	69030	12077	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_barding.webp	71098	12188	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_fletching.webp	54114	12221	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_gamblers_bones.webp	45496	12272	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_gilded_spurs.webp	49064	12326	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_grimoire.webp	78248	12578	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_hourglass.webp	63862	12870	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_lodestone.webp	69512	12929	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_quiver.webp	50924	12947	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_reliquary.webp	44642	12986	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_scholars_crown.webp	67034	13007	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_trolls_heart.webp	75958	13361	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/relic_whetstone.webp	45364	13592	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/rime_glaive.webp	37160	13634	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/rune_stones.webp	45606	13658	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/saints_ray.webp	53824	13743	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/spiked_flail.webp	48934	13790	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/storm_falcons.webp	68206	14160	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/thunder_bell.webp	50316	14177	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/items/unbroken_charge.webp	52530	14198	6	PART, NOT COUNTED	src/app/game.ts l.651 to l.654; src/app/ride-list.ts l.50	screens_app_builder	
+assets/layouts-computer-end_run_confirm-C9rEFIpA.js	17172	14249	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer end_run_confirm
+assets/layouts-computer-found_banner-CxnjhkSr.js	8234	14332	7	YES	src/app/game.ts l.642; src/app/forms.ts l.157	none	computer found_banner
+assets/layouts-computer-leave_prompt-Ds7qU6s9.js	18223	14342	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer leave_prompt
+assets/layouts-computer-post_revive-4b4w4aR8.js	8104	14566	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer post_revive
+assets/layouts-computer-restart_confirm-BAUEJD4L.js	17115	14584	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer restart_confirm
+assets/layouts-computer-revive_prompt-D6UEVC5e.js	10743	14681	8	NO	src/app/game.ts l.642; src/app/forms.ts l.157, l.60	screens_app_builder	computer revive_prompt
+assets/ui/kit/bar.boss.notch.webp	3254	14729	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud
+assets/ui/kit/bar.boss.track.png	130476	14777	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,defeat
+assets/ui/kit/bar.boss.track.rim.png	71173	14786	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,defeat
+assets/common/common-1.webp	78706	14813	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-cathedral
+assets/common/common-2.webp	262660	14824	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-comet
+assets/common/common-3.webp	61290	14854	5	LUCK *	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-curse
+assets/common/common-4.webp	30222	14888	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-eagle
+assets/ui/kit/bar.boss.track.well.under.png	452	15416	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,defeat
+assets/ui/kit/bar.boss.twin.png	4024	15581	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	boss_bar
+assets/ui/kit/bar.escape.track.png	140275	15659	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	boss_bar
+assets/la1/la1-0.webp	5010902	15692	1	YES	src/app/game.ts l.605, l.684; src/world/index.ts l.931, l.481; src/world/sheets/load.ts l.593, l.323	none	no group
+assets/la1/la1-1.webp	2355718	15760	1	YES	src/app/game.ts l.605, l.684; src/world/index.ts l.931, l.481; src/world/sheets/load.ts l.593, l.323	none	no group
+assets/la1/la1-2.webp	1799296	15769	1	YES	src/app/game.ts l.605, l.684; src/world/index.ts l.931, l.481; src/world/sheets/load.ts l.593, l.323	none	no group
+assets/la1/la1-5.webp	169782	16088	2	YES	src/app/game.ts l.605, l.684; src/world/index.ts l.931, l.481; src/world/sheets/load.ts l.593, l.323	none	group body-la1-boar-raider
+assets/la1/la1-6.webp	1499450	17403	3	NO	src/app/game.ts l.605, l.684; src/world/index.ts l.931, l.481; src/world/sheets/levels.ts l.169	sheets_builder	group body-la1-boar-raider-elite
+assets/la1/la1-17.webp	142524	17777	2	YES	src/app/game.ts l.605, l.684; src/world/index.ts l.931, l.481; src/world/sheets/load.ts l.593, l.323	none	group body-la1-gargoyle-hound
+assets/la1/la1-18.webp	864684	18230	3	NO	src/app/game.ts l.605, l.684; src/world/index.ts l.931, l.481; src/world/sheets/levels.ts l.169	sheets_builder	group body-la1-gargoyle-hound-elite
+assets/la1/la1-20.webp	1685060	19625	3	NO	src/app/game.ts l.605, l.684; src/world/index.ts l.931, l.481; src/world/sheets/levels.ts l.169	sheets_builder	group body-la1-giant-boar-raider
+assets/la1/la1-23.webp	1377874	28749	3	NO	src/app/game.ts l.605, l.684; src/world/index.ts l.931, l.481; src/world/sheets/levels.ts l.169	sheets_builder	group body-la1-ironclad-captain
+assets/la1/la1-28.webp	1856070	35440	3	NO	src/app/game.ts l.605, l.684; src/world/index.ts l.931, l.481; src/world/sheets/levels.ts l.169	sheets_builder	group body-la1-siege-breaker-ogre
+assets/ui/kit/bar.escape.track.rim.png	70152	37314	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	boss_bar
+assets/common/common-0.webp	3202834	38309	4	YES	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	none	
+assets/ui/kit/bar.escape.track.well.under.png	569	39892	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	boss_bar
+assets/ui/kit/bar.health.track.png	108847	40058	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,pause
+assets/common/common-18.webp	105570	41522	5	LUCK *	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-sunder
+assets/common/common-17.webp	10658	42958	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-stone
+assets/ui/kit/bar.health.track.rim.png	54266	43250	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,pause
+assets/ui/kit/bar.health.track.well.under.png	694	43779	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,pause
+assets/ui/kit/bar.xp.track.rim.png	42576	43946	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,pause
+assets/common/common-16.webp	13996	44021	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-snare
+assets/ui/kit/bar.xp.track.webp	53738	44352	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,pause
+assets/ui/kit/bar.xp.track.well.under.png	265	44569	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,pause
+assets/ui/kit/box.block.webp	471924	44738	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	victory,defeat,pause
+assets/common/common-15.webp	1572382	45008	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-mire
+assets/common/common-14.webp	31392	45077	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-maw
+assets/ui/kit/button.disabled.png	439014	45624	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up
+assets/ui/kit/button.disabled.run970.webp	264452	50460	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	save_notices,settings
+assets/common/common-13.webp	2420	51020	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-longbow
+assets/ui/kit/button.iconbox.pause.png	60184	51210	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,pause
+assets/ui/kit/button.iron.png	337647	52100	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	victory,defeat,pause,abandon_confirm,delete_save,end_run_confirm
+assets/ui/kit/button.small.gold.png	172984	53702	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up
+assets/common/common-12.webp	24970	55944	5	LUCK *	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-lance
+assets/ui/kit/button.small.iron.png	161631	56253	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	chest,level_up
+assets/ui/kit/cap.bumper.webp	14226	56376	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	buy_confirm,controller_lost,outfitter,remap_keys,settings,store
+assets/common/common-11.webp	639690	56705	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-horn
+assets/ui/kit/cap.round.webp	11918	57092	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	banish_confirm,buy_confirm,controller_lost,loadout,outfitter,remap_keys
+assets/ui/kit/cap.stick.webp	11830	57401	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	teach_captions
+assets/ui/kit/card.frame.dark.png	8868	57714	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	chest
+assets/ui/kit/card.frame.default.png	13312	57989	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up
+assets/common/common-10.webp	4926	58172	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-hatchet
+assets/ui/kit/card.frame.evolved.webp	73118	58296	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	evolution,fusion
+assets/ui/kit/card.frame.gold.png	17371	58382	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	evolve_fuse_choice
+assets/ui/kit/chest.front.closed.png	935335	58745	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/chest.front.half.not_approved.png	938047	59279	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/chest.front.open.png	1008172	63452	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/coin.edge.not_approved.png	4936	64241	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/common/common-9.webp	5870	64463	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-glaive
+assets/ui/kit/coin.face.not_approved.png	21068	64702	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/divider.arm.png	10628	65120	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/common/common-8.webp	10590	65415	5	LUCK *	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-flail
+assets/common/common-7.webp	282466	65708	5	LUCK *	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-fireball
+assets/ui/kit/divider.plain.png	92379	69261	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/common/common-6.webp	8810	69858	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-falcon
+assets/ui/kit/divider.star.png	5278	70132	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/floor.iron.webp	1617060	70355	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	defeat
+assets/common/common-5.webp	134116	70397	5	LUCK	src/app/game.ts l.607; src/app/world.ts l.307; src/world/index.ts l.846, l.489	sheets_builder	group fx-eaglebolt
+assets/ui/kit/floor.parchment.webp	1745222	70439	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	chest
+assets/ui/kit/frame.ready.webp	14922	72158	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest
+assets/ui/kit/header.plate.png	263593	72503	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up,chest
+assets/ui/kit/icon.banish.png	8745	74197	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up,banish_confirm,teach_captions
+assets/ui/kit/icon.boss_skull.png	22588	74456	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,pause,controller_lost,end_run_confirm
+assets/ui/kit/icon.chevrons.png	6171	74895	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	boss_bar
+assets/ui/kit/icon.close.png	3154	75135	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up,abandon_confirm,banish_confirm,resume_panel
+assets/ui/kit/icon.coin.png	20990	75162	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,victory,defeat,pause
+assets/ui/kit/icon.controller_lost.png	18276	75281	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	controller_lost
+assets/ui/kit/icon.gate.png	10512	75319	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	boss_bar
+assets/ui/kit/icon.guide_arrow.elite.png	10207	75521	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/icon.guide_arrow.png	2289	75573	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,boss_warning,teach_captions
+assets/ui/kit/icon.hits_taken.png	2843	75595	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	pause,controller_lost,end_run_confirm,leave_prompt,restart_confirm
+assets/ui/kit/icon.hold.png	5188	75618	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up,teach_captions,banish_confirm
+assets/ui/kit/icon.horseshoe.png	5403	75740	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up,banish_confirm,teach_captions
+assets/ui/kit/icon.lesson.mouse.png	14132	75750	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	teach_captions
+assets/ui/kit/icon.lesson.mouse_hold.png	13999	75775	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	teach_captions
+assets/ui/kit/icon.pause.png	8573	75811	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,pause,banish_confirm,boss_bar
+assets/ui/kit/icon.quit.png	10086	75934	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	pause,controller_lost,end_run_confirm,leave_prompt,restart_confirm
+assets/ui/kit/icon.reroll.png	6358	76041	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up,teach_captions,chest,banish_confirm
+assets/ui/kit/icon.restart.png	11270	76057	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	pause,controller_lost,end_run_confirm,leave_prompt,restart_confirm
+assets/ui/kit/icon.resume.png	8018	76065	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	pause,controller_lost,end_run_confirm,leave_prompt,restart_confirm
+assets/ui/kit/icon.skip.png	7329	76150	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up,chest,banish_confirm,evolution,fusion,teach_captions
+assets/ui/kit/icon.status.bleed.png	2845	76253	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/icon.status.burn.png	4772	76297	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/icon.status.chill.png	6668	76309	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/icon.status.rot.png	6042	76360	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/icon.status.shock.png	3075	76431	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/icon.step_left.png	5443	76490	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/icon.step_right.png	5540	76515	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/icon.warning.png	12236	76559	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	import_save,main_menu,resume_panel,save_notices,settings,title
+assets/ui/kit/key.square.webp	10846	76615	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up,pause
+assets/ui/kit/key.wide.webp	48092	76682	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	pause,abandon_confirm,banish_confirm,buy_confirm,campaign_ending,credits
+assets/ui/kit/knob.round.png	15415	76707	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/marker.chest.png	17805	76798	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud
+assets/ui/kit/node.badge.webp	14178	76849	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up
+assets/ui/kit/panel.frame.png	149927	77000	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up,victory,defeat,pause
+assets/ui/kit/pill.dark.plain.h160.png	117328	77145	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	evolution,fusion
+assets/ui/kit/pill.dark.plain.png	28110	77150	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,pause
+assets/ui/kit/pill.dark.png	31912	77269	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up,chest,victory,defeat
+assets/ui/kit/pill.dark.riveted.png	126989	77627	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	chest,victory,defeat
+assets/ui/kit/pill.pale.png	13083	77787	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up
+assets/ui/kit/pips.diamond.empty.png	5053	78101	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/pips.diamond.filled.png	5435	78325	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,defeat,pause
+assets/ui/kit/pips.star.filled.png	4785	78550	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/plate.boss_name.png	121654	78565	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud
+assets/ui/kit/plate.lesson.png	179510	78680	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	resume_panel,teach_captions
+assets/ui/kit/plate.lesson.stud.png	1046	78757	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	resume_panel,teach_captions,world_map
+assets/ui/kit/plate.level.png	79370	78930	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest,pause
+assets/ui/kit/plate.note.png	128994	79042	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	chest
+assets/ui/kit/plate.notice.png	154641	80031	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	boss_bar,codex_armoury,found_banner,land_rules,main_menu
+assets/ui/kit/plate.notice.stud.png	357	80061	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	boss_bar,codex_armoury,found_banner,land_rules,main_menu
+assets/ui/kit/plate.row.webp	80554	80231	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	victory,defeat,pause
+assets/ui/kit/ribbon.card.png	32550	80667	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/scroll.thumb.png	6805	80782	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	world_map
+assets/ui/kit/seal.collar.png	31310	81021	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	evolution,fusion
+assets/ui/kit/seal.star.pale.png	6731	81164	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,chest,pause
+assets/ui/kit/section.pill.png	79889	81248	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,victory,defeat
+assets/ui/kit/section.strip.iron.tall.bare.webp	463688	81389	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/section.strip.iron.tall.webp	473948	81483	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/slot.hud.final.png	21911	81783	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up
+assets/ui/kit/slot.hud.png	23817	82226	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest
+assets/ui/kit/slot.webp	52356	82269	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up
+assets/ui/kit/stepper.plate.webp	150262	82675	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/strip.parchment.png	60850	83042	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	chest
+assets/ui/kit/tab.selected.png	127820	83934	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/tab.unselected.png	132289	84589	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	pause,buy_confirm,codex_achievements,codex_armoury,codex_bestiary,controller_lost
+assets/ui/kit/timer.flourish.png	13726	85605	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	hud,level_up,chest
+assets/ui/kit/toggle.track.off.png	38633	85937	11	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register); src/ui/paint.ts	save_notices,settings
+assets/ui/kit/toggle.track.on.png	35466	86280	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/well.art.chosen.lock.png	139728	86527	12	UNKNOWN BY THE LIST	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	kit_builder (register)	
+assets/ui/kit/well.art.png	227623	86764	10	YES	src/app/game.ts l.606, l.678; src/ui/paint.ts l.546 to l.555	none	level_up,pause
+assets/ui/kit/art.defeat.knight.sword.webp	62648	86825	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	defeat
+assets/ui/kit/art.defeat.knight.webp	55336	86967	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	defeat
+assets/ui/kit/cap.small.webp	21974	86985	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	remap_keys
+assets/ui/kit/cap.trigger.wide.webp	27856	87408	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	loadout,outfitter,remap_keys,stable,store
+assets/ui/kit/flourish.rule.webp	22412	87623	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	credits
+assets/ui/kit/frame.page.corners.t2.webp	144302	87745	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	campaign_ending,mount_won
+assets/ui/kit/frame.page.rails.t1.webp	106842	87848	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	campaign_ending,mount_won
+assets/ui/kit/header.bar.webp	211088	88004	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,codex_achievements,codex_armoury,codex_bestiary,land_view,refund_confirm
+assets/ui/kit/icon.element.blight.webp	20120	88054	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	stable
+assets/ui/kit/icon.element.fire.webp	19438	88284	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	stable
+assets/ui/kit/icon.element.frost.webp	33890	88423	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	stable
+assets/ui/kit/icon.element.holy.webp	33006	88659	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	stable
+assets/ui/kit/icon.element.steel.webp	35988	88959	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	stable
+assets/ui/kit/icon.element.storm.webp	11582	89116	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	stable
+assets/ui/kit/icon.single.card_pair.webp	4862	89166	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.single.chest.webp	4446	89186	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.single.winged_heart.webp	3420	89302	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.stat.area.webp	2384	89350	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.stat.armour.webp	2342	89368	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.stat.attack_speed.webp	2716	89384	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.stat.damage.webp	1792	89385	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.stat.gold.webp	2834	89470	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.stat.healing.webp	3190	89511	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.stat.health.webp	2514	89533	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.stat.hourglass.webp	16106	89548	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	victory,defeat
+assets/ui/kit/icon.stat.level.webp	7144	89553	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	victory,defeat
+assets/ui/kit/icon.stat.mount_speed.webp	2966	89590	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.stat.pickup.webp	2054	89632	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/icon.stat.xp.webp	3052	89674	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/panel.parchment.frame.webp	55198	89692	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/panel.parchment.ornament.webp	23242	89737	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,refund_confirm,upgrades
+assets/ui/kit/pennant.victory.webp	125486	89756	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	victory
+assets/ui/kit/pips.square.empty.webp	2542	89759	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	
+assets/ui/kit/pips.square.filled.webp	3196	89796	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	
+assets/ui/kit/plate.name.mount.webp	115156	89836	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	mount_won,stable
+assets/ui/kit/plate.wallet.webp	64022	89935	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	abandon_confirm,buy_confirm,codex_achievements,codex_armoury,codex_bestiary,kit_swatch
+assets/ui/kit/ring.medallion.webp	68484	89983	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	buy_confirm,store
+assets/ui/kit/section.strip.gold.webp	100598	90049	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	
+assets/ui/kit/tooltip.pointer.webp	41804	90142	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	main_menu,resume_panel,settings
+assets/ui/kit/tooltip.webp	111940	90774	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	main_menu,resume_panel,settings
+assets/ui/kit/well.lined.webp	446	90810	13	NO	src/app/game.ts l.606, l.678; src/ui/paint.ts l.554	src/ui/paint.ts; screens_app_builder	
+assets/ui/icon/icon-any-512.png	454285	91935	15	NO	public/manifest.webmanifest l.14 (the browser, no line of the loader)	UNKNOWN	
+assets/ui/kit/badge.iron.webp	4036	91937	14	NO	src/app/ride-fetch.ts l.38; src/ui/paint.ts (bring)	none	
+assets/ui/kit/base.knight.webp	6564	91937	14	NO	src/app/ride-fetch.ts l.38; src/ui/paint.ts (bring)	none	
+assets/ui/kit/button.danger.c.t1.webp	280698	91937	14	NO	src/app/ride-fetch.ts l.38; src/ui/paint.ts (bring)	none	
+assets/ui/kit/button.danger.webp	126226	91938	14	NO	src/app/ride-fetch.ts l.38; src/ui/paint.ts (bring)	none	
+assets/ui/kit/button.dock.webp	196046	91939	14	NO	src/app/ride-fetch.ts l.38; src/ui/paint.ts (bring)	none	

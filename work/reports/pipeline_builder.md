@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 1:15 AM MT: the first load on a slow line, read for rows O1666 and O3017: the 277 files before the first ride, row by row. No build, no file of src touched, no cure.
+
+**Why.** STATED (the lead's pb60 of 12:27 AM MT and pb62 of 1:06 AM MT): one read, as one table, of which files the loader asks before the ride of LA1.1 begins, by which line, which of them the ride draws in its first minute, the bytes of each lot and the owner a cure would touch; the row-by-row file on this record line, not in main.
+
+**The file.** `work/reports/pipeline_builder-o1666-277.tsv`: 277 rows (address, bytes, the moment asked, lot 1 to 15, drawn in the first minute, asked by, owner, note).
+
+**Sums.** 277 files, 44,580,088 B. Drawn in the first minute: 60 files, 15,945,823 B. Not drawn: 131 files, 18,358,077 B. By the hand's luck (the 18 weapon groups of the shared pack): 18 files, 3,280,734 B, of which 5 files, 484,886 B were seen in 5 seeds. Part of the lot, not counted (the ride's 42 item pictures): 2,486,304 B. Not told by the register (26 rows of a ride with no screen named): 4,509,150 B.
+
+**MEASURED.** By floor reader 6, one run on main caf5e0f3 built by the tool, computer 1280x720, 500,000 B/s, 150 ms, STATED to me: the addresses, the bytes, the moments, 92,114 ms from the press of RIDE to the ride. By me: his list sums to 277 files and 44,580,088 B; 232 of 232 files under public/assets are byte-equal main's blobs (the 45 layout scripts are the build's and not in the tree); the groups from public/assets/la1/pack.json and public/assets/common/pack.json; the kit's lots by the register's own functions (computer: 246 pictures, 26,477,007 B; a ride's 127; the time over a ride alone 41; the menus alone 78); the ride's list of single pictures, 42 files, 2,486,304 B, equal to his items lot to the byte; the first minute by scratch rides (rider none, first run, seeds 1 to 5, 60 s; the scratch tests made and removed).
+
+**READ, not run.** Every line in the column asked_by; the screens of the first minute beyond the hands; the owners. UNKNOWN: which cards of the 42 the first hands show (not counted); any other window; the spread of a second run (one run alone).
+
 ## Dec 11, 2026, 12:35 AM MT: a caught Runner's war chest opened first in a first run is asked by exact rules D2, not by the ride's luck; three reads of rows (O1254, O3002) beside it. The data set does not move.
 
 **Why.** STATED (the enemies' builder's mail of 12:00 AM MT, Dec 11; the lead's pb59 of 12:06 AM MT): tests/data/caught-runner-in-play.test.ts is red at l.237 on the enemies' builder's b00cf5153156383c28cbb89c5343ff1ed3133a25; "a read first: say whether it asks a ride's luck as a rule, or a line of the plan that the enemies builders b00cf515 truly breaks; turn it only in the first case, tests alone, on your own line."
