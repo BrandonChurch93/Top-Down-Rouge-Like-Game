@@ -3,6 +3,37 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 43: THE TESTS OF tests/lands/la7 THAT CAN NOT FAIL: THE HUNTSMAN'S SNAP CUT BY A BOSS'S WARNING WAS MET BY NO RIDE; A FIFTH WAY (CUT) HOLDS IT; HEAD a7d2e3e7; TWO MORE NAMED, NOT YET CURED (Dec 11, 2026; written 12:42 PM MT, the clock read)
+
+The la7 side of SOUND 57 (work/reports/core_math_builder.md: the tool and the two runs).
+
+### What never ran (MEASURED by run 2 of SOUND 57; each read on the copy tree, STATED)
+
+Halves of clauses that no ride of main 567ee9a4 meets and no guard asks:
+1. huntsman-snap.test.ts l.401 to l.405, "a Snap cut by a boss's warning is cancelled with him (l.19, LR4)": no Orbit of a STAY ride has a Snap cut. The file's own note says one was met on Dec 10 on the join 01ed7086 (LA7.7, seed 20261202); it was lost on main. CURED, below.
+2. giant-loop.test.ts l.556 to l.561 (addenda 010 rule 4 and 011 rule 3): where the knight is beyond the far end on the third place's first tick and an attack IS told, that it is the added one. Never met. NOT CURED: my next piece.
+3. breaker-loop.test.ts, "LR108: the first place of the first loop begins when the entry ends": the plain Breaker on seed 20261202, near and far, tells nothing at place 1 of loop 1 and runs no expect; seed 20261203 holds it by one. A thin hold, no guard. NOT CURED.
+4. giant-loop.test.ts l.637 (a loop that tells nothing): never met. Small.
+Without a fault: runner-loop l.452, l.453 (a fault path only); giant-pounce l.262 to l.267 and countess-echo l.246 (the hit is turned by the shield instead, and that half is asked); queen-loop l.179, queen-helpers l.227 (the copies stay 0); the paths of a stray, a strange or an ended ride. The 19 tests of la7 that ran no expect in run 1: breaker-loop LR108 (2, above), its Overhead Smash far (4; by design, guarded by `sum.told`), giant-loop addendum 005 rules 1 and 3 (3; guarded by "the rides hold such a loop"), giant-loop addendum 011 rules 3 and 4 (10 of 12; guarded for the Blackthorn Knight's round only, said in the file).
+
+### The head
+
+- **a7d2e3e7384da0bbffeb7636d4352465806fc117** on `agent/core_math_builder-la7-snap-cut`: ONE commit over main 567ee9a466656a93f6da0c69238ac5473a6f54e5, ONE file, tests/lands/la7/huntsman-snap.test.ts (MEASURED: `git diff --name-only --no-renames`; trailer check 0 empty; author and committer Brandon's; `git ls-remote` after the push). No file of src, no data, no MANIFEST, no stored ride.
+- THE FAILING TEST FIRST (MEASURED 12:33 PM MT, on the copy tree, main's file and one line: `expect(<the Snaps cut in the STAY rides>).toBeGreaterThan(0)` in the test of the cut Snap): 1 failed, "expected 0 to be greater than 0". Not handed: a red is never mailed.
+- THE CURE, in the test file alone: a fifth way, CUT. For each level and seed whose STAY ride was told a Snap, the same ride again; on the tick the Snap is told the test's hand puts the wave's clock one tick before the slot of the level's next fight (as `begin` of elite-ride.ts puts it one tick before the Huntsman's), so the warning is due on the tick after, inside the Snap's tell. The ride goes on to the tick the Snap's span would have been over. Five tests: the rides hold such a Snap; up to the tick the Snap is told the ride is the STAY ride (the hand moved nothing before); the warning begins after the Snap is told and no later than its first live tick, and he is withdrawn on the warning's own tick ("The instant", l.19); the mark is gone on that tick and never stands after; the knight stands in the disk through the ticks it would have been live and nothing of the card hurts him.
+- MEASURED on /tmp/wt2 = main and this file (9,187 files of src, tests, bots, tools, game-plan/model alike by hash, 1 unlike: this one; none lacking): `NO_COLOR=1 LA7_SAY=1 nice -n 15 npx vitest run tests/lands/la7/huntsman-snap.test.ts`: 1 file, 23 passed (18 before), 155.84 s. `nice -n 15 npx tsc --noEmit`: exit 0. `node tools/skips.mjs --check`: exit 0 (168 rows; no row added, no `it.fails` in the file).
+- THE FOUR CUT RIDES (MEASURED, printed by the run): LA7.6 seed 20261202 (Snap told 271, warned and withdrawn 272, first live tick 322, ridden to 332, the knight 0.837 L from its middle); LA7.6 seed 20261203 (279, 280, 330, 340, 0.854 L); LA7.7 seed 20261203 (269, 270, 320, 330, 0.905 L); LA7.10 seed 20261202 (262, 263, 313, 323, 0.847 L). Each: no mark of the card after, no hit of the card.
+- THAT THE NEW TESTS CAN FAIL (MEASURED on /tmp/wt7, a change of the copy's src/sim/enemies/elites/play.ts never committed and put back, the same by sha1 after: `leave` no longer spends the marks of a body that leaves): 2 of the 5 fail, "marksAfter: 50" and "bySnap: 1" on LA7.6 seed 20261202. The rules of main cancel the Snap; the test now sees it.
+
+### Picks (addendum 052 rule 24: inside my piece, each with its reason)
+
+- PICK: the cut is met by a hand on the wave's clock, not by a search of seeds or by a way of steering. Reason: the Snap's tell is 51 ticks, and whether the warning falls in it by the bed's steering changes with every drift of a ride (met Dec 10, lost on main); a search would be lost the same way. The hand writes the clock alone, the kind of hand `begin` already is. To undo: the one line `if (way === 'cut') state.clock.wave = ...` of `ride`.
+- PICK: the CUT ride goes on after he is withdrawn, to the end of the Snap's span (the other ways end on the tick he is gone). Reason: "never strikes" is then ridden, not inferred from the mark's absence on one tick.
+- PICK: the guard asks more than 0 CUT rides, and one for each STAY ride that was told a Snap. The STAY test of the cut Snap keeps its reading of the STAY rides; its title now says "where a STAY ride has" one.
+- Unmoved: the file's older PICK that a first live tick on the warning's own tick reads as cut. The CUT rides do not meet that tick (the warning is the tick after the tell begins).
+
+NOT RUN: the whole `npm test`, `npm run build`, any other file of tests. UNKNOWN: whether other owners' loop files have clauses no ride meets; I asked my two folders only.
+
 ## LAND-7 42: THE KEEPER'S ROWS O2980 WITH O3021 (the lead's cm211): THE TERMS BY WHICH A FIRST DEFEAT AT THE FIRST BOSS TIME BANKS LESS THAN LR58 AND BALANCE.md l.113; A MEASURE, NO FILE OF THE REPO MOVED (Dec 11, 2026; written 9:30 AM MT, the clock read)
 
 Not a matter of Land 7: it stands here because this is the seat's record. No test, no file of src, no price and no number of the plan was moved; no stored ride, no MANIFEST. Floor reader 1's failing test (tests/bots/first-defeat-pays.test.ts on ce114d4f24765881aa43aa083f4eaafc903bb295) stands as the row's red; none of mine is added beside it.

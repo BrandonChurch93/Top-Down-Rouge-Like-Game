@@ -1,5 +1,23 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 57: CAN EACH TEST OF tests/sound FAIL AT ALL: THE EXPECTS AND STATEMENTS THAT NEVER RAN, COUNTED; IN tests/sound NO CLAUSE WITHOUT A HOLD; THE la7 SIDE IS LAND-7 43 (Dec 11, 2026; written 12:42 PM MT, the clock read)
+
+Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
+
+THE PICK (the lead's cm209; said to him in my mail of 11:36 AM MT). ITS REASON: SOUND 52 to 56 asked whether a change of src/sound is caught; none asked the other side, whether a test of mine can fail at all: a test that runs no expect, or expects only inside a loop over a list that may be empty, passes whatever the rules do.
+
+NO HEAD FOR tests/sound: nothing there lacks a hold, so no file of it was written. The one head of the piece is a test file of tests/lands/la7 (LAND-7 43 in work/reports/land-7.md).
+
+THE TOOL (on the copy tree /tmp/wt7 = main 567ee9a4 and my four test files of SOUND 52 to 55; never committed, its two files removed from the tree after): a config of vitest of the tree's own with a plugin that numbers every written `expect(` and every statement of tests/sound and tests/lands/la7, and a setup file that counts the expects each test runs.
+
+MEASURED, each of the 46 test files of the two folders alone, `NO_COLOR=1 nice -n 15 npx vitest run --config zz-count.config.ts <file>`:
+- Run 1 (11:37 to 11:55 AM MT): 46 files exit 0, 1,214 tests passed; 20 of them ran no expect, of 5 clauses: 1 of arms.test.ts, "says what is owed" (the owed list is empty today), and 19 of four clauses of tests/lands/la7 (LAND-7 43).
+- Run 2 (11:59 AM to 12:18 PM MT): 46 files exit 0; 5,884 sites in 59 files; 310 never ran: 32 expects and 278 statements.
+
+STATED (each read on the copy tree /tmp/wt2), tests/sound: every expect that never ran is one of four kinds: a switch that writes a kept file (arms l.210, l.213; callers l.152, l.155; deaf l.686 to l.703; owed l.332, l.335); a kept ride under a switch (deaf l.521, l.522, l.582, l.605, l.612, l.614); a list that is empty today (arms l.250; pairing.test l.27, l.28, l.38; pairing-anew l.71); or data that is not there today (elite.test.ts l.200, a fall line: held on made data by small-changes.test.ts). The statements that never ran are fault paths, prints and write switches (buzz.test.ts l.88 is a stand-in no longer reached). No clause of tests/sound was found without a hold.
+
+NOT RUN: the whole `npm test`, `npm run build`. No file of src, no data, no MANIFEST, no stored ride moved.
+
 ## SOUND 56: EVERY READ WORD AND EVERY JOINED WORD OF THE OTHER FILES OF src/sound: 191 CHANGES, 173 DIE ON TESTS OF MAIN, 18 CHANGE NOTHING; NO RULE WITHOUT A TEST, NO NEW FILE, NO FAULT FOUND (Dec 11, 2026; written 11:36 AM MT, the clock read)
 
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
