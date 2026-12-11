@@ -2,6 +2,65 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 129: the fiftieth sweep, the fifth of the second set: 13 of 40 stood, 2 held (Dec 11, 2026, 1:10 PM MT, clock read)
+
+Head: agent/elites-sweep db2a6ad7f770a36d69f5377068c4685b2b5bf852 (tree ece1c0e3, parent 89e720ac; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts, +130; no file of src). Pushed and read back at GitHub.
+Free disk 6396 MB.
+
+MEASURED on that head (1:07 to 1:09 PM): the fast folder with tests/engine-math.test.ts (real-loop and soak
+files left out) 66 files, 3316 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs --check
+exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak files, the whole npm test,
+the build, tests/lands.
+
+THE SWEEP. Seed 50, 12:40:14 PM to 1:01:23 PM, alone: 40 changes of the second set (33 of play.ts, 7 of
+cards.ts), 27 caught, 13 stood, none without an end. Caught, by operator:
+a "!" dropped after "&&" 6 of 6; ".some(" to ".every(" 1 of 1; a "!" dropped after "||" 2 of 2; "= false" to
+"= true" 1 of 2; "continue;" to "break;" 3 of 5; " ?? " to " || " 0 of 7; "+=" to "-=" 1 of 2; ".every(" to
+".some(" 0 of 1; "/" to "*" 3 of 4; a "!" dropped after "return" 3 of 3; a " + 1" dropped 2 of 2; "= true"
+to "= false" 1 of 1; "break;" to "continue;" 1 of 1; a " - 1" dropped 1 of 1; a "!" dropped after "=>" 1 of
+1; a "Math.abs(" dropped 1 of 1.
+The four files equal to the kept copies by cmp after it, no vitest left running.
+
+HELD, two, each red with its change and green without (MEASURED 1:06 PM, the changed line printed with its
+operator marked before the run):
+- play.ts l.1513, `ruleSiteFree`, the passed-over mark's "continue;" with "break;": "a rule's effect on the
+  site, behind a mark of another module: expected { count: 1, order: true } to deeply equal { count: +0,
+  order: true }". The Wolf's snag at its last stop with a rule's effect standing on the site
+  (ENEMIES-behaviours.md l.519), alone and behind a mark that is not the enemies' or one that is spent on the
+  tick the snag is due; the order of the marks in the list is read on that tick.
+- cards.ts l.901, the veteran Alpha Dire Wolf's fourth lunge, "n('boxWide_L') / 2" with "*": "ticks a place
+  past it was hurt: expected 17 to be +0". The PICK of that line (ENEMIES-elites.md l.115 names no leading box
+  for the fourth lunge: the card's own) is what is held. The probe saw this one in 2 of its 128 hashes.
+
+CHANGE NOTHING, eleven. Each STATED by reading and by the probe of ELITES 126 (no test; the same 128 hashes
+with each as without, but for the cast's number below; the held `ruleSiteFree` row gave the same 128 too, so
+the probe is no proof by itself):
+- " ?? " to " || ", seven where the left side is a list, a word, a thing or a number that is nought either
+  way: play.ts l.811 `beginCard` ("(bag.shown ?? [])"), l.1024 `tendZone` ("bodyOf(e.body)?.land ?? null"),
+  l.1443 `seedRidge` ("(bag.sites ?? [])"), l.1740 `packRidges` ("(o.pose ?? 'ground')"), l.1830 `made`
+  ("(bag.cds[at] ?? 0) > 0"); cards.ts l.690 ("pool: c.pool ?? null"), l.1072 ("t.cls ?? cls(g)").
+- play.ts l.812 `beginCard`, "bag.cast += 1" with "-=": the cast's number is a name, read for sameness alone.
+  The probe differs in 22 of its 128 hashes (the eleven its line names are beds that take hits), where the
+  name is spelt in the keys of what landed; a second probe with the name's digits left out of those keys
+  gave the same 128 (MEASURED, a probe of my own, no test).
+- play.ts l.1915 `keepBand`, "bag.back = false" with "= true" where the body has no band: with no band the
+  word is written anew on each tick before it is read (l.1922 to l.1924), and a body's band does not change.
+- play.ts l.715 `tend`, the hidden tell's "continue;" with "break;": leans on ELITES 128's fact (the marks of
+  one act laid later on one tick are alike in having a tell of their own) and on one more, HELD AS A FACT at
+  the foot, green under the change: no card of the 32, plain or veteran, lays marks later in more acts than
+  one. Two casts of one body due on one tick are met by no card (STATED by reading; no test).
+- play.ts l.1189 `inFull`, ".every((shape) => shown(" with ".some(": leans on the forty-eighth sweep's fact
+  (the painted shapes of a mark that keeps a lane are one). Green under the change.
+
+No fault of the game read in this sweep.
+
+TALLY, sweeps 8 to 50 (ELITES 128's figures and this sweep's): 1,183 changes, 978 caught, 2 did not end, 203
+stood: 84 held, 113 change nothing, 6 named and not held; beside them 2 made by hand, held. 1,439 rows.
+
+THE TOOL'S COUNT at seed 51, read on agent/elites-sweep: left of this pass of the second set, play.ts 16 changes
+on 14 lines, cards.ts 0 on 0, reads.ts 0, way.ts 0.
+
 ## ELITES 128: the forty-ninth sweep, the fourth of the second set: 16 of 40 stood, 7 held (Dec 11, 2026, 12:39 PM MT, clock read)
 
 Head: agent/elites-sweep 89e720ac028fb3ee7411bc5fb3ed452ef38585a8 (tree 444b4ec9, parent cffe7def; one file,
