@@ -1,0 +1,143 @@
+{
+ "made": "python3 tests/world/floors/dev/boxes-windows-leaf.py out/work/floors/o3094 --before 530db9a9ee92e91b0ddfba204cc60892c94d81d7 --after 4268e5595a430f329ecde623787ad4f6815aec0f --mark ipad:la1-5-none-seed-20261203-ipad:7450:800,900,700,525:The Crow Sweep's lane (my reading's mark 48, a box without the walls' clip) where it ends at the Bridge's lower wall. --mark phoneSideways:la1-5-none-seed-20261203-phone-sideways:6410:750,650,700,525:The Raking Pair's sector (my reading's mark 31, without the walls' clip) at the Bridge's lower wall. --mark phoneUpright:la1-5-none-seed-20261202-phone-upright:28560:100,2031,700,525:The Crow Sweep's lane (my reading's mark 434, a box without the walls' clip) that lies along the Bridge's lower wall. --seen tests/world/floors/dev/boxes-windows-seen.txt",
+ "row": "O3094 (the still of O3080), the other three windows",
+ "before": "530db9a9ee92e91b0ddfba204cc60892c94d81d7",
+ "after": "4268e5595a430f329ecde623787ad4f6815aec0f",
+ "label": "The pictures are of my dev pages, source served, with the src files of his two heads served over this tree; the pixel counts are this script's. STATED until a test holds them.",
+ "marks": [
+  {
+   "window": "ipad",
+   "size": [
+    2048,
+    1536
+   ],
+   "ride": "judged/la1-5-none-seed-20261203-ipad.json",
+   "step": 7450,
+   "cut": [
+    800,
+    900,
+    700,
+    525
+   ],
+   "mark": "The Crow Sweep's lane (my reading's mark 48, a box without the walls' clip) where it ends at the Bridge's lower wall.",
+   "sharedHead": "caf5e0f39584da7758476ae93e2bed3e05424660",
+   "filesServedOverThisTree": 30,
+   "drawing": "software (SwiftShader)",
+   "browser": "159.0.8154.6",
+   "stills": {
+    "before": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261203-ipad.json --from 7450 --steps 1 --window ipad --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261203-ipad-7450-ipad-before --overlay out/work/floors/overlay/530db9a9ee92e91b0ddfba204cc60892c94d81d7",
+    "before-nowalls": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261203-ipad.json --from 7450 --steps 1 --window ipad --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261203-ipad-7450-ipad-before-nowalls --overlay out/work/floors/overlay/530db9a9ee92e91b0ddfba204cc60892c94d81d7 --no-walls",
+    "after": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261203-ipad.json --from 7450 --steps 1 --window ipad --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261203-ipad-7450-ipad-after --overlay out/work/floors/overlay/4268e5595a430f329ecde623787ad4f6815aec0f",
+    "after-nowalls": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261203-ipad.json --from 7450 --steps 1 --window ipad --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261203-ipad-7450-ipad-after-nowalls --overlay out/work/floors/overlay/4268e5595a430f329ecde623787ad4f6815aec0f --no-walls"
+   },
+   "withTheWall": {
+    "pixels": 4,
+    "rows": [
+     1340,
+     1349
+    ],
+    "of": 3145728
+   },
+   "withNoWall": {
+    "pixels": 4964,
+    "rows": [
+     1340,
+     1388
+    ],
+    "of": 3145728
+   }
+  },
+  {
+   "window": "phoneSideways",
+   "size": [
+    2556,
+    1179
+   ],
+   "ride": "judged/la1-5-none-seed-20261203-phone-sideways.json",
+   "step": 6410,
+   "cut": [
+    750,
+    650,
+    700,
+    525
+   ],
+   "mark": "The Raking Pair's sector (my reading's mark 31, without the walls' clip) at the Bridge's lower wall.",
+   "sharedHead": "caf5e0f39584da7758476ae93e2bed3e05424660",
+   "filesServedOverThisTree": 30,
+   "drawing": "software (SwiftShader)",
+   "browser": "159.0.8154.6",
+   "stills": {
+    "before": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261203-phone-sideways.json --from 6410 --steps 1 --window phoneSideways --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261203-phone-sideways-6410-phoneSideways-before --overlay out/work/floors/overlay/530db9a9ee92e91b0ddfba204cc60892c94d81d7",
+    "before-nowalls": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261203-phone-sideways.json --from 6410 --steps 1 --window phoneSideways --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261203-phone-sideways-6410-phoneSideways-before-nowalls --overlay out/work/floors/overlay/530db9a9ee92e91b0ddfba204cc60892c94d81d7 --no-walls",
+    "after": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261203-phone-sideways.json --from 6410 --steps 1 --window phoneSideways --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261203-phone-sideways-6410-phoneSideways-after --overlay out/work/floors/overlay/4268e5595a430f329ecde623787ad4f6815aec0f",
+    "after-nowalls": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261203-phone-sideways.json --from 6410 --steps 1 --window phoneSideways --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261203-phone-sideways-6410-phoneSideways-after-nowalls --overlay out/work/floors/overlay/4268e5595a430f329ecde623787ad4f6815aec0f --no-walls"
+   },
+   "withTheWall": {
+    "pixels": 0,
+    "rows": null,
+    "of": 3013524
+   },
+   "withNoWall": {
+    "pixels": 6700,
+    "rows": [
+     993,
+     1043
+    ],
+    "of": 3013524
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "size": [
+    1179,
+    2556
+   ],
+   "ride": "judged/la1-5-none-seed-20261202-phone-upright.json",
+   "step": 28560,
+   "cut": [
+    100,
+    2031,
+    700,
+    525
+   ],
+   "mark": "The Crow Sweep's lane (my reading's mark 434, a box without the walls' clip) that lies along the Bridge's lower wall.",
+   "sharedHead": "caf5e0f39584da7758476ae93e2bed3e05424660",
+   "filesServedOverThisTree": 30,
+   "drawing": "software (SwiftShader)",
+   "browser": "159.0.8154.6",
+   "stills": {
+    "before": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261202-phone-upright.json --from 28560 --steps 1 --window phoneUpright --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261202-phone-upright-28560-phoneUpright-before --overlay out/work/floors/overlay/530db9a9ee92e91b0ddfba204cc60892c94d81d7",
+    "before-nowalls": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261202-phone-upright.json --from 28560 --steps 1 --window phoneUpright --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261202-phone-upright-28560-phoneUpright-before-nowalls --overlay out/work/floors/overlay/530db9a9ee92e91b0ddfba204cc60892c94d81d7 --no-walls",
+    "after": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261202-phone-upright.json --from 28560 --steps 1 --window phoneUpright --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261202-phone-upright-28560-phoneUpright-after --overlay out/work/floors/overlay/4268e5595a430f329ecde623787ad4f6815aec0f",
+    "after-nowalls": "node tests/world/light/dev/light-film.mjs --ride judged/la1-5-none-seed-20261202-phone-upright.json --from 28560 --steps 1 --window phoneUpright --ways today --png --out out/work/floors/o3094/la1-5-none-seed-20261202-phone-upright-28560-phoneUpright-after-nowalls --overlay out/work/floors/overlay/4268e5595a430f329ecde623787ad4f6815aec0f --no-walls"
+   },
+   "withTheWall": {
+    "pixels": 383,
+    "rows": [
+     2407,
+     2417
+    ],
+    "of": 3013524
+   },
+   "withNoWall": {
+    "pixels": 7606,
+    "rows": [
+     2407,
+     2417
+    ],
+    "of": 3013524
+   }
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - a mark at a wall of the map, before and after the cure, on the iPad and the two phones - 2424x1946.jpg",
+   "bytes": 1738112,
+   "quality": 90,
+   "size": [
+    2424,
+    1946
+   ]
+  }
+ ]
+}
