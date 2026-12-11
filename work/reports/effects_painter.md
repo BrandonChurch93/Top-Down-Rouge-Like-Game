@@ -1,5 +1,17 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 5:21 AM MT: the merged head handed in (fx108): 91dcb2232504ceddb201c135c43a32c4bc0a9820; the loose files pruned on the prober's word
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+- HANDED IN at 5:20 AM by mail to the lead (fx108 rev 1) and to the landing builder: 91dcb2232504ceddb201c135c43a32c4bc0a9820 of agent/world-effects-looks (the merge 2eefeca6 and one commit of this record), pushed and read back by ls-remote; by GitHub's compare 53 ahead of main 567ee9a4 and 0 behind. The trailer check over main..HEAD: 53 commits, 0 with an empty field. I merge nothing more into that sha; what comes after it here is this record alone.
+- THE LOOSE FILES, on the prober's word of 5:18 AM, after the read back, no job, no other git: before count 2855, size 332939, packs 271, prune-packable 1039 (`git prune-packed -n | wc -l`: 1039); `git prune-packed` with GIT_NO_LAZY_FETCH=1 before it, no flag: exit 0; after count 1816, size 158978, packs 271, size-pack 11327629, prune-packable 0. df 2,169 MB before, 2,339 after. The sparse file's md5 the same. Figures mailed to him at 5:21 AM, with the reads he asked (promisor true, blob:none).
+- SAID TO THE PROBER PLAINLY: the measure's script runs the build straight after the list, so no df was read between the two; 2,183 before the script, 2,169 while the list ran and after.
+- A SLIP, said: fx108 and the landing builder's copy of it say "5:21 AM"; the clock read 5:20 AM as they went. Nothing is rewritten.
+- WHAT WAITS NOW: the landing of 91dcb223; the contract's and the scene's shas not on main (R192, R45, R160: `isOver` in pyre.ts, `aloft`); the planning side's word on the flash measure (no cure built); the look sample for every working look. By rule 24 (6) nothing of my list is open that waits on none of these (read again at 4:48 AM against the keeper's rev 291).
+- MY DISK: 2,339 MB free at 5:21 AM; out/work holds 1,971 MB of scratch (the guide's blocks of six runs, r45c). WORKING MINUTES: 11,539 at 5:21 AM. TAKES: 41 since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 11, 2026, 5:20 AM MT: THE ONE MERGE of main 567ee9a4 (round T65, the fifth) under my work, clean, and measured anew on the merged tree: green
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
