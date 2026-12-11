@@ -3,9 +3,10 @@
 // (the lead's row of Dec 10, 2026, 7:00 PM MT, on floor reader 7's finding: "Settings, Import save code takes no
 // code: the box opens, nothing can enter, CONTINUE never lights").
 //
-// WRITTEN AND NOT RUN BY ITS WRITER (floor reader 6; his disk stood under the line of a build, Dec 10, 2026):
-// no line of this file is MEASURED. The app's builder rides it in his gate. Where it fails at its first ride,
-// look first at THE THINGS NOT KNOWN at the foot of this header.
+// MEASURED BY ITS WRITER, Dec 10, 2026 (the built page, a browser without a head drawing by software, the two
+// windows below): on the commit before the cure (the hands as stand-ins, no listener) 9 FAIL of 24 lines, each
+// "the box holds the clipboard's words", "CONTINUE takes a press" or "the preview stands" of a KEYS or a PRESS
+// round; on the cure 24 PASS of 24.
 //
 // THE PLAN: game-plan/GAME-PLAN-settings.md l.69, Import save code: "Opens paste box, validates ... then shows
 // Import preview ... before Confirm or Cancel (Exact Rules H8)". game-plan/SCREENS-menus.md l.547: "a paste
@@ -33,11 +34,13 @@
 // NOT HELD: typed letters (not built: a fork the app's builder carries to the lead); the controller; Safari and
 // Firefox (their own askings of a reading); a player who has laid V on a key of the page.
 //
-// THE THINGS NOT KNOWN (none measured):
-//   a. whether this browser, without a head, sends a paste to a page whose focus is on no box of words;
-//   b. whether a browser not told to allow the reading refuses it at once or leaves it unanswered: either way
-//      the box must stand as it was, and that is what is asked;
-//   c. whether a page opened this way holds the focus the clipboard asks of it.
+// WHAT THE RIDE SHOWED OF THIS BROWSER (MEASURED by the rounds above passing): without a head it sends a paste
+// to a page whose focus is on no box of words, and a page opened this way holds the focus the clipboard asks.
+// NOT KNOWN: whether a browser not told to allow the reading refuses it at once or leaves it unanswered; either
+// way the box must stand as it was, and that alone is asked. The REFUSED round passes on the commit before the
+// cure too (nothing asks the clipboard there): it guards the cure, it is no red of its own.
+// NOT MEASURED BY THIS FILE: that a phone's browser gives the clipboard to a finger's lift (src/app/code-hand.ts
+// `asksAtLift`): this browser reads the clipboard wherever it was told to allow it.
 // No number of the game is typed: the boxes are read from the page's doors.
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { trueWindow } from './true-window.mjs';
