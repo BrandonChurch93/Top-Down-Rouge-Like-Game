@@ -10,8 +10,15 @@
 //   FIRST, Text 150: the line of the land on button.gold stands 6 px LEFT of the word over it (off);
 //   SAVED, Text 150: the line of the land on button.second2 stands 8 px LEFT of the word over it (off);
 //   FIRST, Text 100 and 125: 0.5 px and 1 px (not off).
-// So a player meets what the fixed looks show, and this check is RED on main: 2 FAIL of 24 lines (clause 3 at
-// Text 150, on both roads), 22 PASS.
+// So a player meets what the fixed looks show: on main 2 of the 24 lines are red (clause 3 at the largest Text
+// size, on both roads), 22 PASS.
+//
+// THOSE TWO LINES ARE OWED, AND MARKED SO (the lead's order as the second screens' helper gives it, his mail of
+// Dec 11, 2026, 12:10 AM MT: the check "must not ride into a landing unmarked: O2902 as an expected fail with its
+// row"). The table OWED below names them with their row. A line named there that is red prints `OWED` with its
+// row and is not counted; a line named there that is GREEN is counted as a FAIL and says that the row is met, so
+// that the mark cannot outlive its fault (as the runner's `it.fails` does). The cure is the painter's (the room
+// after a word, by the second screens' helper's reading of Dec 10, 10:09 PM MT), not this file's.
 //
 // WHY A CHECK OF THE PAGE: the ink of a word is the browser's; the words' judge (tests/ui/words-middle.mjs) reads
 // it from two pictures of the built page, one with its words and one without (tests/ui/words-middle-inpage.js).
@@ -36,7 +43,8 @@
 // land other than the first; a save further than its first ride; up and down (clause (3) of the page check).
 // No number of the game is typed: the sizes are the rules' own, the mark the judge's, the boxes the page's.
 // It is a command, not a test of `npm test`: that has neither a built page nor a browser.
-// Last line: `main-menu-land-line: PASS` or `main-menu-land-line: FAIL`; exit code 0 only on PASS.
+// Last line: `main-menu-land-line: PASS` or `main-menu-land-line: FAIL`; exit code 0 only on PASS. The line before
+// it counts the lines that stand OWED.
 import { readFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at } from '../../tools/lib.mjs';
@@ -58,7 +66,8 @@ const WORDS_LEAST = 2;
 
 const WINDOW = arg('window', 'phoneSideways');
 const J = (...path) => JSON.parse(readFileSync(at(...path), 'utf8'));
-const SIZES = arg('text', null) === null ? J('src', 'data', 'ui', 'rules.json').text_scales.map((s) => Math.round(s * PCT)) : [Number(arg('text', null))];
+const RULES_SIZES = J('src', 'data', 'ui', 'rules.json').text_scales.map((s) => Math.round(s * PCT));
+const SIZES = arg('text', null) === null ? RULES_SIZES : [Number(arg('text', null))];
 const MENU = 'main_menu', BUTTON = 'level_select';
 /** The roads: the page's query, and the doors in their order. `>x` rides until the screen x stands; `?x` rides until the control x takes a press; `~x` gives the page its time until the screen x stands (a save is written, a screen is laid: no step of a ride brings it). */
 const ROADS = {
@@ -66,6 +75,14 @@ const ROADS = {
   saved: { query: '&save=page', doors: ['menu.title.ride', '>hud', 'pause', '>pause', 'run.pause.leave', '?run.pause.leave_save_btn', 'run.pause.leave_save_btn', `~${MENU}`] },
 };
 const roads = Object.keys(ROADS).filter((name) => arg('road', name) === name);
+/**
+ * THE LINES OWED: each stands red on main and is held by a row of work/OWED.md until its owner's cure lands.
+ * PICK (no line of the plan names how a command that is in no list of the runner marks an expected fail; the
+ * order is the lead's, see the head of this file): a table here, read by `say`. Easy to undo: strike a line.
+ * O2902: clause 3, the sideways phone, the largest Text size of the rules, on both roads.
+ */
+const OWED = [{ row: 'O2902', window: 'phoneSideways', clause: 3, text: Math.max(...RULES_SIZES), roads: Object.keys(ROADS) }];
+const owedAt = (road, pct, clause) => OWED.find((o) => o.window === WINDOW && o.clause === clause && o.text === pct && o.roads.includes(road)) ?? null;
 
 const register = J('public', 'assets', 'ui', 'kit', 'register.json').parts, edges = J('src', 'ui', 'part-edges.json').parts, faces = J('src', 'ui', 'face-ink.json').weights;
 const frames = J('src', 'ui', 'frame-faces.json').parts, groups = J('src', 'ui', 'tail-plates.json').groups, together = J('tests', 'ui', 'words-middle-groups.json').groups;
@@ -74,7 +91,14 @@ ensureBuilt();
 const site = await serveDist();
 const { browser } = await launch({});
 let bad = 0;
-const say = (ok, text) => { if (!ok) bad += 1; console.log(`main-menu-land-line: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
+const owedSeen = [];
+/** One line of the proof. A line that the table OWED names is turned about: red is said OWED and not counted, green is a FAIL (the row is met). */
+const say = (ok, text, owed = null) => {
+  if (owed === null) { if (!ok) bad += 1; console.log(`main-menu-land-line: ${ok ? 'PASS' : 'FAIL'}  ${text}`); return; }
+  if (!ok) { owedSeen.push(owed.row); console.log(`main-menu-land-line: OWED  (${owed.row}) ${text}`); return; }
+  bad += 1;
+  console.log(`main-menu-land-line: FAIL  ${text}: THE ROW ${owed.row} IS MET HERE; strike this line from the table OWED of this file`);
+};
 const within = (ms, work, what) => { let timer; return Promise.race([work, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`${what}: not done in ${ms} ms`)), ms); })]).finally(() => clearTimeout(timer)); };
 
 /** One page ridden down a road: the page, what it threw, and the road as it went. */
@@ -138,7 +162,7 @@ for (const name of roads) {
       const words = rows.filter((row) => row.judgedAcross && on(row));
       say(words.length >= WORDS_LEAST, `${title}: (2) ${words.length} words judged across on the button of the Level Select${words.length >= WORDS_LEAST ? '' : ` (at least ${WORDS_LEAST} asked; its box ${JSON.stringify(a.control)})`}`);
       const off = words.filter((row) => row.offAcross);
-      say(off.length === 0, `${title}: (3) ${off.length} of them stand more than ${OFF} px off across${off.length === 0 ? `: ${words.map((row) => `"${row.text}" ${row.across}`).join(', ')}` : ''}`);
+      say(off.length === 0, `${title}: (3) ${off.length} of them stand more than ${OFF} px off across${off.length === 0 ? `: ${words.map((row) => `"${row.text}" ${row.across}`).join(', ')}` : ''}`, owedAt(name, pct, 3));
       for (const row of off) console.log(`main-menu-land-line:        "${row.text}" on ${row.part} (${row.size} px): ${Math.abs(row.across)} px too far ${row.across < 0 ? 'LEFT' : 'RIGHT'} (${Object.entries(row.places).map(([k, v]) => `${k} ${Math.round(v * 10) / 10}`).join(', ')})`);
       say(a.errors.length + b.errors.length === 0, `${title}: (4) the page threw nothing${a.errors.length + b.errors.length === 0 ? '' : `: ${[...a.errors, ...b.errors].join(' | ').slice(0, 300)}`}`);
     } catch (e) {
@@ -150,5 +174,6 @@ for (const name of roads) {
 }
 await browser.close();
 await site.close();
+console.log(`main-menu-land-line: OWED  ${owedSeen.length} ${owedSeen.length === 1 ? 'line stands' : 'lines stand'} red with a row and ${owedSeen.length === 1 ? 'is' : 'are'} not counted${owedSeen.length === 0 ? '' : ` (${[...new Set(owedSeen)].join(', ')})`}`);
 console.log(`main-menu-land-line: ${bad === 0 ? 'PASS' : 'FAIL'}`);
 process.exit(bad === 0 ? 0 : 1);
