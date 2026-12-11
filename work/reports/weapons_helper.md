@@ -2,6 +2,51 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O3086 (the keeper's row of 4:19 AM): THE LOADER'S OWN LIST DOES ASK A STRONGER BOSS'S FURTHER PICTURE; NO FAILING TEST IS OWED. AND LA6.3'S PLAIN FLOOR AND FOES: NO PACK OF LAND 6 (Dec 11, 2026, 4:24 AM MT)
+
+The keeper's row O3086 (by the lead's pm254 (vi), pm255 (5)): does `needsOf` (src/world/sheets/levels.ts) ask the
+further picture of a stronger boss at the start of the level? A read first; a failing test alone if it does not.
+Read on main caf5e0f3 (the file by GitHub's API at that sha; the run on agent/weapons_helper-sweep 9b2ae07b, which
+holds caf5e0f3 and tests alone over it). No file of src touched, NO TEST ADDED, no commit but this record.
+
+**THE ANSWER: YES, IT IS ASKED.** STATED, src/world/sheets/levels.ts at caf5e0f3:
+- l.123: `for (const fight of row.fights) add(fight.lord === true ? land.lord?.name : fight.cardName ?? fight.body, null);`
+  with l.105 `add(name, form, picture = null)`: a fight's need is `{ look, form: null, picture: null }`, which
+  the type's own words (l.21 to l.27) read as every form and every picture the pack holds.
+- l.133 (`pictured`): `if (picture === null) return true;` and l.181 (`groupsFor`): a row of the look in any form
+  and any picture puts its part, and so its group, in the level's list.
+- The list does not read `strongerForm`: the boss's further picture is asked on EVERY level the boss fights on,
+  stronger there or not (it over-asks, it does not under-ask).
+- LA1.10 alone loads in stages (l.198 `STAGED`): there the two stronger fights (Warchief, Ogre) are the fights
+  before the last, the `early` groups by l.208, on the card from the level's start. STATED, not run for LA1.10.
+
+MEASURED (a scratch test of mine, tests/sim/weapons-sweep/_o3086.probe.test.ts, run alone and REMOVED, never
+committed; `npx vitest run tests/sim/weapons-sweep/_o3086.probe.test.ts`: 1 file, 2 tests passed, 2.32 s): for
+every fight of src/data/levels.json with `strongerForm: true`, the look found by the catalogue's `Land` and `Shown
+name`, and a made pack that holds the boss's first picture on a group `b1` and a row `picture: FURTHER_PICTURE`
+(src/scenes/level/kinds.ts l.631) on a group `b2`: **fights 96, named in the list 96, with form null and picture
+null 96, `groupsOf` holds `b2` 96** (0 of the 96 lines without `["b1","b2"]`).
+
+For which levels a stronger boss stands (MEASURED from src/data/levels.json at caf5e0f3, `strongerForm`): 12
+fights a land, 96 in all. LA1, LA2, LA3: levels 5 to 10. LA4, LA5, LA6, LA7, LA8: levels 6 to 10. LA1's: 5 Ogre;
+6 Quarrelmaster; 7 Gargoyle, Fox Plunder-Rider, Powder-Badger; 8 Ogre, Quarrelmaster; 9 Powder-Badger, Gargoyle,
+Warchief; 10 Warchief, Ogre.
+
+What is NOT there yet (MEASURED): no pack holds a boss's further picture. public/assets/la1/pack.json at caf5e0f3:
+7 rows of form `boss`, 0 with a `picture` over 1; la4, la5, la7, la8: 0 boss rows; the same file on
+agent/scene-dead 530db9a9 (GitHub's API): 7 boss rows, 0 further. So today the list asks, and nothing further
+comes because nothing further is packed (l.127 to l.130: "A painter that has no further picture of a body draws
+its first"). UNKNOWN: what R164 draws from on 530db9a9 (not read; the scene's builder's).
+
+### LA6.3's plain grid and red rounds (my line of 4:17 AM): neither the door's road nor the loader's list
+
+MEASURED: `git ls-tree --name-only <sha> public/assets/` on the candidate 48134a75 and on main caf5e0f3 gives the
+same ten folders: common, items, la1, la4, la5, la7, la8, mutations, pictures, ui. There is NO la6 (nor la2, la3);
+the candidate's built dist/assets holds the same five lands. la4, la5, la7, la8 hold 3 rows each (their giants);
+only la1 holds a land's bodies (29 enemy rows), and the one floor is LA1's (assets-src/floor-la1). So on LA6.3
+there is no pack to load by any road: `rideAt` or the Ride screen would show the same stand-ins (levels.ts l.151:
+"nothing is loaded for it and the scene lays its stand-in"). Not a fault of the door, not a fault of the list.
+
 ## THE KEEPER'S DEAL OF 3:15 AM: SIX ROWS OF WEAPONS DRAWN OVER THE KNIGHT, MEASURED ON THE BUILT PAGE OF trial/t65 48134a75 BY PRESSES: 12 OF 12 HOLD (Dec 11, 2026, 4:17 AM MT)
 
 The keeper's deal of Dec 11, 2026, 3:15 AM MT (by the lead's pm247): the cures of the fifth measured on the BUILT
