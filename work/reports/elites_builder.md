@@ -50,8 +50,11 @@ floor: in a phase where a slot of the plain fallback stood empty, its mark is la
 least (by his word seen red with W1 given no placement ever). I said no "no": a clause seen red in place of
 one that never was. How many slots may stand empty is held nowhere; it is the lords' builder's row.
 
-NEXT, said as made: the second pass, seed 19, forty changes (33 of play.ts, 6 of cards.ts, 1 of reads.ts,
-by the lines left: 235, 44, 2), each a change no sweep made on a line drawn once before.
+NEXT, said as made: the second pass, seed 19, forty changes (34 of play.ts, 5 of cards.ts, 1 of reads.ts,
+by the lines left, counted by the tool after the eighteenth: 613 changes on 224 lines of play.ts, 100 on 36
+of cards.ts, 2 on 2 of reads.ts, none of way.ts), each a change no sweep made on a line drawn once before.
+PUT RIGHT in this same record's second commit: its first push (f1060f2e) said "33, 6, 1 ... 235, 44, 2",
+the count of BEFORE the eighteenth sweep, written without reading the count I had just printed.
 
 ## ELITES 101: the seventeenth sweep; the sweep's count put right a second time (Dec 11, 2026, 12:18 AM MT, clock read)
 
