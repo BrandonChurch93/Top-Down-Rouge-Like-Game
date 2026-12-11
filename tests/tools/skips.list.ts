@@ -367,6 +367,13 @@
 // O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
 // as its tool writes it, leads the round after and takes the mark and the row out.
 //
+// ADDED (Dec 10, 2026, the team of Land 7, core_math_builder, on a line of its own over main caf5e0f3, by the
+// lead's rule R47 and the keeper's word of 5:25 PM MT, in the sha of its test): 1 place new, an `it.fails` of
+// tests/lands/la7/lure-bow.test.ts, EXPECTED FAIL O2887 (the keeper's row: a Lure Bolt may bow more than
+// `courtier.lure_bulge_L`, game-plan/boss-cards/LA7-gloaming-glade.md l.76; found by the sweep of small changes
+// over the file). The cure is the Land 7 team's own (src/sim/boss/marksman-la7-lure.ts, lureArc), which takes
+// the mark and the row out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -380,6 +387,7 @@ export const KEPT = [
   { file: 'tests/capture/clip-held.test.ts', how: 'it.skipIf', name: 'holds as many pictures as the source gave before its end, the held ones with them, and plays as long', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/lands/la3/level.ts', how: 'it.fails', name: 'EXPECTED FAIL D6 (game-plan/ENEMIES-bosses.md l.108 with ENEMIES-behaviours.md l.29; the cure is the boss roles builder, src/sim/boss/warlord.ts, entryMarks): the helpers of a fight: never more alive at once than the cap of the fight, each a body of this land, each first seen the clearance from the rider, on a point of an entry mark told before or, in a fight whose kit says the wall or where the rider stood too near its mark, on the wall of the ring', owner: 'boss_roles_builder', lifts: 'the cure of entryMarks in src/sim/boss/warlord.ts (Land 3, D6); its row of the mappers list is the keeper to write' },
   { file: 'tests/lands/la4/sandkhan-outriders.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', owner: 'sandbox_prober', lifts: 'O2379 of the mappers\' list (Land 4, D4)' },
+  { file: 'tests/lands/la7/lure-bow.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2887 (the cure is the Land 7 team\\\'s, src/sim/boss/marksman-la7-lure.ts, lureArc): every bolt the seam bends over the lattice bows courtier.lure_bulge_L at its mid-length, and none bows more', owner: 'core_math_builder', lifts: 'O2887' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/gate-leaving-game.test.ts', how: 'it.fails', name: 'EXPECTED FAIL (the cure is scene_builder\\\'s, src/scenes/level/model.ts; O1082\\\'s order read for the boss\\\'s Runner: "he is drawn until he has crossed the threshold"): at the step he gets away the scene still lists him, going off', owner: 'scene_builder', lifts: 'O1082' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
