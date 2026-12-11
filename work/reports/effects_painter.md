@@ -1,5 +1,76 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 3:10 AM MT: R45, the Hart's pale arrow at the inside end of Bramble Cutoff (a working look, no take); by my own pick under rule 24; and what closed beside it (R192's second question, the flash's four windows, the merge owed)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+- WHY: the scene builder's half of R45 stands at 784f7eb9f4660c76913288b9d7793d17bfa8e5a6 (src/scenes/level/cutoff-arrow.ts): a burst of the look `cutoff_arrow`, x and y the inside end's middle, x2 and y2 the gap's middle, size the radius of the wall's disc, t the share of its life spent. Until a painter answers for the look the scene lists nothing. The plan: game-plan/boss-cards/LA2-blackwood-weald.md l.167 "The inside end shows a pale arrow and a dry snap."; l.168 "Keep a gap on the inside of the Hart's bend". Rule 24 (6): out of rows, the next open row of my unit by my own pick; this one a player meets at Land 2's boss, the next after Land 1.
+- THE HEADS: 87d3d8ae0 (the failing test first: 8 of 8 red, over a stub of names alone) -> 0738652a3f9eb3bb7512a15b5b667752342be1ef (the cure: src/world/effects/cutoff.ts, one line and the count in index.ts) -> 5abb332025ca2e7c564f59eade0b832072debdcb (tests/world/effects/steel.test.ts restated: its pinned run of the index's lines) -> 28aecfe5a981c5fb9fcd9d18eb59d0180432eb3a (the dev page's stand-in: dev.ts arrowView and arrowSeen, still.mjs --arrow, --arrowlife) -> b0c86291f4e828c48c0bd50825f94d805feca197 and 9039c5d02416753239c457a6c4e9d3743ed2a070 (still.mjs alone: the sheet's places) -> f5069497eb935b647abd2a04372816d66a31d723 (the sheet's script, faults, four leaves, RECIPE; no line of src) -> this entry's commit (the record alone).
+- MEASURED on f5069497 (bash /dev/shm/held/measure.sh, 3:07 to 3:10 AM): tsc 0; 83 files, 1,260 passed / 0 failed / 0 skipped, 5 expected failures; build 0. src/data/MANIFEST.json not moved. No stored ride moves (the painter reads the state and changes nothing in it; on this main no scene lists the look); none stored by me. Takes: 41, 0 new.
+
+### THE PICKS (each a gap of the plan inside my file, src/world/effects/cutoff.ts; the plan says "a pale arrow" and no more; to undo, the name in ARROW)
+
+1. WHERE: it begins outside the disc's rim (`off` of the radius beyond it), lies on the line from the inside end to the gap's middle and never reaches past that middle, the nudge's whole reach and the dark line counted in. A near gap gives the same arrow drawn smaller; under `least` of an arrow nothing is laid. Reason: l.168 wants the gap kept; an arrow lying across the gap would cover what it points at.
+2. ITS COLOURS are the neutral cue's two, read by name (game-plan/GAME-PLAN-settings.md l.120: "a neutral graphite #30343C outer and off-white #DEDFDD inner"; settings `neutral_cue_outer_rgb`, `neutral_cue_inner_rgb`); its dark line is that cue's own breadth with its floor in points of the screen (the marks' `widths`, danger false). Reason: "pale" and not a danger: the plan keeps the active danger colour for what harms; the arrow says where to ride.
+3. IT GROWS out of the rim over its first `inBy` of the life (born at `born` of itself) and fades from `fadeFrom`. Reason: a thing whole on its first step pops.
+4. IT NUDGES toward the gap `beats` times a life (six; about one a second at the card's life, read by the scene, not by me). It moves and never changes its light: no flash. Reason: fx99 and the flash's gap (with Partner): what draws the eye here is motion alone.
+5. UNDER REDUCE MOTION it is whole at once and does not nudge; the fade stays. Reason: the tell must still be shown; the fade is a change of strength, not a motion.
+6. THE SHEET: each arrow is laid by the GAME's painter on a stand-in shot, where the scene lays a shot, beside a stand-in disc laid by the game's neutral cue (`lookFor('warning', NEUTRAL_LOOK, '')`) at the card's radius read by name (`kitCardNumber('R1','Tell','radius_L')`). Land 2 level 5 at tick 300 (the scene's stand-in floor and bodies: public/assets holds no la2) and Land 1 level 1 for a painted floor. Reason: the scene of this main lists no arrow and no ride of it reaches the Hart; the stand-in is read back from the DRAWN picture.
+
+### MEASURED on the stills themselves (assets-src/fx-cutoff/sheet.py, which stops unless these hold; proof/arrow-standin.measures.json; stills of 9039c5d0, main 57b00891 under it)
+
+- Five sets (the computer, the iPad, the upright phone, the sideways phone at Land 2 level 5; the computer at Land 1 level 1): in each, the picture with disc and arrow is NOT equal pixel for pixel to its twin with the disc alone, and no pixel changed away from an arrow.
+- Each of the five arrows laid, in every set: the foot where asked (offset 0.64 px at the most; 0 wanted; room 1.5 px), the tip where asked (0.99 px at the most), turned to the gap (0.48 degrees off at the most).
+- On the computer: the foot 8.52 px outside the disc's DRAWN rim; the head 73.0 px broad (73.26 asked); the shaft 29.0 px (29.44 asked); its colours the cue's two and no other.
+- The near gap: the arrow drawn smaller and 9.0 px short of the gap's middle. The gap too near: 0 pixels changed.
+- THE LIFE, 360 steps, each run (the cut of step 210 equal to the whole picture's own pixels). AS THE GAME MOVES IT: whole from step 11, the tip rising 7.28 px a step at the most; 6 nudges of 8.96 px (8.96 asked), the foot moving 0.51 px a step at the most; no step equal to the step before; before the fade every pixel of it is one of the cue's two colours; from step 325 its strength falls at every step (0.9672 to 0.0243 of the whole). UNDER REDUCE MOTION: steps 0 to 324 are ONE picture pixel for pixel; then the same fade. The two runs are equal pixel for pixel at the whole beats (steps 60, 120, 180, 240, 300) and differ half a beat on. Foot and tip where asked at every step held (1.03 px at the most).
+- The leaves (four, each under 3,000,000 B, in assets-src/fx-cutoff/proof, named "Dusk Knight - Working - The pale arrow of Bramble Cutoff, ..."): the stand-in on the computer with its twin and the pixels that differ; EVERY step of the life as the game moves it; under Reduce Motion and the other three windows; over a painted floor. No film was made: the scene lists no arrow to film.
+
+### WHAT A FRESH EYE WOULD FAULT (assets-src/fx-cutoff/faults/arrow.txt; the kinds of kit/FAULTS.md; no number)
+
+1. Flat or plastic material: two flat colours with a hard edge; over a painted floor it reads as a sign laid on the picture, not as a thing of the wood.
+2. One thing reads as another: an arrow of this plain form is also a screen's own sign.
+3. Visible seam or edge: the slanted edges are stepped pixel by pixel (no soft edge, MEASURED); the cue's own discs are the same.
+4. Motion that stutters or floats: the nudge moves about half a pixel a step on hard edges. NOT JUDGED on a strip.
+5. Flicker or pop: born at a third of its length. NOT JUDGED on a strip.
+6. Parts pass through each other: in the game the scene lists it over every body; a body between the inside end and the gap is covered by the head while it stands there.
+7. One thing reads as another: the smaller arrow at a near gap may read as a lesser or farther sign.
+8. Empty or unfinished area: nothing of the card's "dry snap" is drawn; picture and sound out of step UNKNOWN.
+9. Does not match the approved picture: there is none (the guard); how the off-white reads on the Weald's own floor is UNKNOWN.
+- MY PICK: it stays as built, a working look; 1, 2 and 7 on my list for after the look sample; 4 and 5 want a film of a real fight.
+
+### NOT DONE, and NOT SHOWN
+
+- NOT SHOWN: the wall's own five discs, the husks, the Hart, a real fight, the arrow where the scene will lay it (the stand-in lies where the scene lays a shot). A film is owed once main holds the scene's 784f7eb9 and a ride reaches the Hart.
+- THE MERGE (the lead's mail of 2:53 AM, his "fx103"): my head stood 106 over main and 666 behind; ONE merge of main is owed, after the fifth is on main, then the full sha to the lead and to the landing builder. The landing builder, 3:00 AM: the fifth is not on main (main caf5e0f39584da7758476ae93e2bed3e05424660); merge nothing until the sha that holds it is named. At that merge `isOver` reads `item.over` plainly (pyre.ts l.145) if the contract's 88cec705 is in it.
+- R160 `aloft` (scene 407b24418b3d341ba379356f6269e5748db01656 over contract b0cf20ce348839704f65aa748033fbe9ec1bea99): nothing built until it is landed.
+
+### WHAT CLOSED BESIDE IT
+
+- R192, MY QUESTION 2, WITHDRAWN: the mark's `line` over every over-shape is the game's STANDING ORDER (the scene builder, 2:29 AM; the lead's mail of 2:53 AM: "the standing order by my ruling of Dec 6 holds"). The tint of a danger mark's line under the near half (fault 4 of the entry below) stays on my list for after the look sample. QUESTION 1: YES, the two halves land in one round, mine and the scene builder's 5606db2d (the lead, 2:53 AM). fx101 handed b8af388f332618ec6cbd263bf2b01a428fac0b6d.
+- THE FLASH AT A HIT ON THE KNIGHT, by the one tool (assets-src/fx-flare/flash_guide.py), the knight painter's rides and raw records, mine the measure (fx102, taken by the lead). The share of the web guide's bar (25 percent of a field of 10 degrees; not a rule of this game tonight, fx99), the most in any one second:
+
+| window | today | his draft A | his draft B |
+|---|---|---|---|
+| the computer, 1920x1080 | OVER, 2.00 | 2.01 | 2.00 |
+| the iPad, 2048x1536 | 0.431 (9 flashes, 37,600 px in one field, 2 red transitions) | not ridden | not ridden |
+| the upright phone, 1179x2556 | 0.060 | not ridden | not ridden |
+| the sideways phone, 2556x1179 | 0.087 (7 flashes, 17,100 px, 0 red) | not ridden | not ridden |
+| the computer, the scene's Reduce Motion on | 0.192 | 0.183 | 0.170 |
+
+  His correction of 2:41 AM: blocks that rise on a hit 118 to 145 today, 111 to 146 under A, 84 to 138 under B; the computer with the shake 1,973 blocks over three, 1,435 without the flash's pictures; the upright phone 18, 18, 15 and 0, 0, 1. His records at 704e6977d5193ff3a5a9a53a51521dee555743aa of agent/knight-gallop-arc-2 (assets-src/rider/proof/flash-guide.json and flash-guide/). His STATED caveat: a ride with more foes may read higher, UNKNOWN. THE CAUSE on the computer is the shake at a hit, which is the scene builder's; I stay the measurer; NO CURE is built; the gap went to Partner at 1:28 AM (the lead): nothing is built on it until a word comes.
+- THE KEEPER'S ASK, 2:40 AM: my 2:28 AM mail of R192's eight picks was not kept whole and he asked for it "once more as it was". I no longer held it word for word and said so plainly at 2:41 AM; I sent the eight picks as they stand in this record at b8af388f.
+- THE FLOORS BUILDER'S THREE NOTES ON THE TOOL, 3:01 AM (his head dab4fd2a13bd5605724a3223fb5505b0a8664c9e), ON MY LIST, not built: (1) `mark` needs a `control` picture and a folder made by `reduce` holds none: a `reduce --keep <i>`; (2) in a record `thatWithinOneField_px` and `thatSecondBeginsAtStep` are of the second with the most in ONE FIELD while `pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond` is of the second with the most over the WINDOW: the names do not say it; (3) on the computer 378 of 1,173 blocks marked with no light lie far from any weapon (floor detail travelling under the moving view): the tool counts the view's own travel. His figures: LA1.1's death stretch OVER with no light, 2.238; the Bridge 2.393.
+
+### SLIPS OF MINE (said, not hidden)
+
+- The red test's own slip: its clause of the dark line asked it broader than its least at a view where the floor in points does not yet bite; it now asks the floor's own sum at three views and broader at the far one; mended in the cure's commit (0738652a), said in its message.
+- tests/world/effects/steel.test.ts pins a run of the index's lines; my new line turned it red on the first measure of the cure; restated (5abb3320) before the push.
+- The sheet's places were moved twice (still.mjs alone): the first set laid an arrow outside the upright phone's window; the second laid a row of discs on the arena's lower wall at Land 2 level 5, which cut them. The script stopped both times; the two sets are scratch (out/work/r45, r45b).
+- In the script's look mode three leaves were written under one file name; mended before any proof was written.
+- My last push before this one was at 2:44 AM: this push is past the 30 minutes by the sheet's stills.
+
 ## Dec 11, 2026, 2:25 AM MT: R192, the Pyre Nova's ring in two halves (the far half under the knight and the bodies, the near half over them); by my own pick under rule 24; and the flash at a hit on the knight, measured on the knight painter's seat with the one tool
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
