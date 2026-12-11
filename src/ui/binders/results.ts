@@ -165,6 +165,8 @@ export function roomForDamage(rows: LayoutElement[], file: Pick<LayoutFile, 'sha
  * rest: the composer's to cure (tests/ui/binders/results-figures.test.ts, OWED). A value its box holds stays as
  * the file has it.
  */
+/** The value of a stat's plate, by the composed files' own name of it. */
+const STAT_VALUE = /^stat .* value$/;
 function roomForStat(plate: LayoutElement, value: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>): void {
   const list = kids(plate);
   const stem = value.name.replace(/ value$/, '');
@@ -561,7 +563,10 @@ function thingsOf(pane: LayoutElement, apart = false): Thing[] {
     // A plate of several lines of words and no row (the things won): each line is a thing, so the window rests between two.
     // `apart`: so is each part of a block that says or holds words (the gold's sum: its plate, its note).
     const said = rows.length > 0 ? [] : shown.filter(apart ? hasWords : saysWords);
-    const inner = rows.length > 0 ? rows : said.length > 1 ? said : [];
+    // Words that stand side by side in their plate (a stat's label and its value, where the stats stand one
+    // under another in a list) are no two things: the plate is the thing, whole or not at all.
+    const beside = said.some((r, i) => said.slice(i + 1).some((o) => r.box![Y]! < footOf(o) - HAIR && o.box![Y]! < footOf(r) - HAIR));
+    const inner = rows.length > 0 ? rows : said.length > 1 && !beside ? said : [];
     for (const r of inner) out.push({ el: r, holder: k, top: k.box[Y]! + r.box![Y]!, foot: k.box[Y]! + footOf(r) });
     if (inner.length === 0 && hasWords(k)) out.push({ el: k, holder: null, top: k.box[Y]!, foot: footOf(k) });
   }
@@ -638,7 +643,15 @@ function growThings(pane: LayoutElement, things: readonly Thing[], grows: readon
     const mine = all.filter((i) => things[i]!.holder === holder);
     if (holder === null) {
       const moved = new Set(things.map((t) => t.el));
-      for (const k of kids(pane)) if (k.box !== undefined && !moved.has(k) && !things.some((t) => t.holder === k)) k.box = [k.box[X]!, k.box[Y]! + shiftAt(k.box[Y]!, all), k.box[W]!, k.box[H]!];
+      for (const k of kids(pane)) {
+        if (k.box === undefined || moved.has(k) || things.some((t) => t.holder === k)) continue;
+        const down = shiftAt(k.box[Y]!, all);
+        // A ground that stands behind things to its own foot under the last of them (the damage's box in the
+        // one list of the two boxes under the save's banner) is taller by what they grew: its foot stays as
+        // far under the last row as the file laid it.
+        const ground = footOf(k) > was[was.length - 1]!.foot - HAIR && was.some((t) => t.top >= k.box![Y]! - HAIR && t.foot <= footOf(k) + HAIR) && !hasWords(k);
+        k.box = [k.box[X]!, k.box[Y]! + down, k.box[W]!, k.box[H]! + (ground ? after[after.length - 1]! - down : 0)];
+      }
       for (const i of mine) things[i]!.el.box = [things[i]!.el.box![X]!, things[i]!.el.box![Y]! + shifts[i]!, things[i]!.el.box![W]!, things[i]!.el.box![H]!];
       continue;
     }
@@ -776,7 +789,11 @@ function restWhole(pane: LayoutElement, apart = false, endToo = false): void {
     }
   }
   const laid = thingsOf(pane, apart);
-  const over = Math.max(...laid.map((t) => t.foot)) - room;
+  // The list ends on the foot of its last thing, or on the foot of a ground that stands behind it and ends
+  // lower (`growThings`): the composer measures a list by what is drawn in it.
+  const last = Math.max(...laid.map((t) => t.foot));
+  const tail = Math.max(0, ...kids(pane).filter((k) => k.hidden !== true && k.box !== undefined && !hasWords(k) && laid.some((t) => t.top >= k.box![Y]! - HAIR && t.foot <= footOf(k) + HAIR)).map((k) => footOf(k) - last));
+  const over = last + tail - room;
   const cutAtEnd = laid.findIndex((t) => t.top < over - HAIR && t.foot > over + HAIR);
   const next = cutAtEnd < 0 ? undefined : laid[cutAtEnd + 1];
   if (next === undefined) return;
@@ -890,14 +907,24 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   // the three stats and the things won), the first row across stays on the page and what lies under it (the
   // things won) heads the list, at the list's width (the lead's word of Dec 6, 2026, 10:44 AM MT, question 2:
   // "at sideways_phone_t150 those two files drop to the sum beside the list with the things won inside the list").
+  // UNDER THE SAVE'S BANNER (row O3042; the files of pipeline/compose/moments/victory.py and defeat.py) the room
+  // is lower still and more stands across the boxes (a ring's heading and its bar over the stats; the stats
+  // alone in a window little higher than they are). PICK (rule 24 (1); the lead's word above names two rows
+  // across and no more): AS MANY ROWS ACROSS STAY ON THE PAGE AS LEAVE THE SUM ITS ROOM, counted from the top;
+  // every row under them heads the list, the first row too where nothing else gives the room. Things of one
+  // row that head the list (the three stats) stand ONE UNDER ANOTHER there, each as wide as the list, as the
+  // upright phone's files lay stats one under another: the picture and the rule at the plate's left, the
+  // label and the value about the middle of the room beside them; the file's own room under that row between
+  // them. No size changes and no word is laid anew. Where the files above stood built nothing changes: their one row under the first is the first
+  // tried. Undo: `rowTops` back to the one top under the first row.
   let heads: LayoutElement[] = [];
   if (room < sumNeeds) {
-    const firstFoot = Math.min(...across.map(footOf));
-    heads = across.filter((k) => k.box![Y]! >= firstFoot - HAIR);
-    if (heads.length === 0) return;
-    lead = Math.min(...heads.map((k) => k.box![Y]!));
+    const rowTops = [...new Set(across.map((k) => k.box![Y]!))].sort((a, b) => b - a);
+    const from = rowTops.find((top) => pane.box![H]! + lower - top >= sumNeeds);
+    if (from === undefined) return;
+    heads = across.filter((k) => k.box![Y]! >= from - HAIR);
+    lead = from;
     room = pane.box[H]! + lower - lead;
-    if (room < sumNeeds) return;
     for (const k of heads) across.splice(across.indexOf(k), 1);
   }
   const [px, top] = [pane.box[X]!, pane.box[Y]! + lead];
@@ -938,12 +965,31 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   // A list narrower than the lines were: the words of a line give the amounts their way, as far as the list is narrower.
   const gave = more < 0 ? kids(lines).filter((k) => isLine(k) && k.box !== undefined) : [];
   for (const k of gave) k.box = [k.box![X]!, k.box![Y]!, k.box![W]! + more, k.box![H]!];
-  // What heads the list is as wide as the list: its words give way as far as it is narrower.
-  for (const k of heads) {
-    const less = wide - k.box![W]!;
-    k.box = [0, k.box![Y]! - lead, wide, k.box![H]!];
-    for (const t of kids(k)) if (t.box !== undefined) { t.box = [t.box[X]!, t.box[Y]!, t.box[W]! + less, t.box[H]!]; gave.push(t); }
+  // What heads the list is as wide as the list: its words give way as far as it is narrower. Things of one row
+  // (the three stats under the save's banner) stand one under another, their words further right by half of
+  // what the plate is wider.
+  const was = [...heads].sort((x, y) => x.box![Y]! - y.box![Y]! || x.box![X]! - y.box![X]!).map((k) => ({ k, top: k.box![Y]!, foot: footOf(k) }));
+  let stacked = 0;
+  for (const rowTop of [...new Set(was.map((h) => h.top))]) {
+    const row = was.filter((h) => h.top === rowTop);
+    // The room the file keeps under that row: to the next thing under it, or to the two boxes.
+    const rowFoot = Math.max(...row.map((h) => h.foot));
+    const apart = Math.min(boxesTop, ...was.filter((h) => h.top >= rowFoot - HAIR).map((h) => h.top)) - rowFoot;
+    row.forEach(({ k }, n) => {
+      const less = wide - k.box![W]!;
+      const alone = row.length === 1 || less <= 0;
+      k.box = [0, rowTop - lead + stacked, wide, k.box![H]!];
+      for (const t of kids(k)) {
+        if (t.box === undefined) continue;
+        if (alone) { t.box = [t.box[X]!, t.box[Y]!, t.box[W]! + less, t.box[H]!]; gave.push(t); } else if (saysWords(t)) t.box = [t.box[X]! + toHalf(less / HALF), t.box[Y]!, t.box[W]!, t.box[H]!];
+      }
+      // The value has the room of its own words in the wider plate (`roomForStat`: a plate too narrow for it
+      // on the page gave it less than it asks).
+      if (!alone) for (const t of kids(k)) if (STAT_VALUE.test(t.name)) roomForStat(k, t, file);
+      if (n + 1 < row.length) stacked += k.box![H]! + apart;
+    });
   }
+  if (stacked > 0) for (const k of [strip, lines]) k.box = [k.box![X]!, k.box![Y]! + stacked, k.box![W]!, k.box![H]!];
   closeGold(strip, lines, labels, heads, room);
   const down = footOf(lines) + under + under - Math.min(...right.map((k) => k.box![Y]!));
   for (const k of right) k.box = [k.box![X]! - from, k.box![Y]! + down, k.box![W]!, k.box![H]!];
@@ -1203,7 +1249,7 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   setText(named(elements, 'stat KILLS value'), count(end.kills));
   setText(named(elements, 'stat LEVEL value'), count(end.runLevel));
   // Each stat's value has the room of its own words (roomForStat).
-  for (const plate of each(elements)) for (const value of kids(plate)) if (/^stat .* value$/.test(value.name)) roomForStat(plate, value, file);
+  for (const plate of each(elements)) for (const value of kids(plate)) if (STAT_VALUE.test(value.name)) roomForStat(plate, value, file);
   // Damage by weapon: the sample's rows are the places, the run's weapons fill them, the most damage first.
   // A place is the row itself, which holds its parts: its plate (`damage row plate <name>`) is named alike and is
   // no place of its own (counted as one, every second weapon was handed to a plate and never shown).

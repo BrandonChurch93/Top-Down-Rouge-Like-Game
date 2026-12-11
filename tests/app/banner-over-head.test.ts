@@ -36,7 +36,18 @@
 // and OWED 2 are plain tests and their rows are out, and the CONTROL no longer asks that the prompt is not
 // moved: THE ROOM UNDER THE BANNER IS NOW THE PANEL'S OWN. It keeps the PRESENCE: the same words, each as often,
 // and as many pieces of the crest as on the calm page, so a cure that drops a word of the prompt stays red.
-// The Victory is not in `ROOMED` yet: there every clause stands as it stood, red with its row.
+// CURED ON THE VICTORY (Dec 11, 2026, the second screens' helper, rows O3042 and the Victory's half of O3019, by
+// the floor reader's yes of 12:20 PM MT): the Victory is in `ROOMED`. OWED 1 and OWED 2 are plain tests on both
+// screens in every window, named HELD, and their two rows are out of tests/tools/skips.list.ts.
+// THE PRESENCE ON A PAGE WHOSE LIST SCROLLS (PICK, by the floor reader's yes of the same mail, his (a), (b), (c);
+// undo: `said` back to the first view's words alone): under the banner the Victory's lists stand in a lower room,
+// and on the phones the planning's own list holds words under its fold (Damage by weapon and its rows). A WORD
+// UNDER THE FOLD OF THE PLANNING'S OWN LIST IS ON THE SCREEN FOR A PLAYER WHO SCROLLS, and `composed` holds only
+// what the window shows. So where a list of either page scrolls (the composer's own account, `scrolls`), the
+// words of BOTH pages are read the same way, the calm one and the one under the trouble: the first view, then
+// every list run in steps of its window to its end, and the two unions are compared. Where no list of either
+// page scrolls the clause stands as it stood, each word as often (the Pause is held no weaker by this). The
+// clause of no word under the banner stays at the first view.
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -46,7 +57,7 @@ import type { Core } from '../../src/app/core';
 import { firstRideStart } from '../../src/sim/index';
 import { ROOMED } from '../../src/ui/binders/g2/banner-room';
 import { SAYS } from '../../src/ui/binders/save_notices';
-import type { Item } from '../../src/ui/compose';
+import type { Composed, Item } from '../../src/ui/compose';
 import { BANNER_PART } from '../../src/ui/save-banner';
 import { capsOf } from '../../src/ui/strip-words';
 import { words } from '../../src/ui/words';
@@ -70,11 +81,6 @@ const isCrest = (part: string): boolean => part === 'panel.crest' || part === 's
 const ONE_PX = 1;
 /** The screens laid under a trouble from a file composed with the room under the banner: cured (the head of this file). */
 const cured = (screen: Screen): boolean => (ROOMED as readonly string[]).includes(screen);
-/**
- * WHERE OWED 1 IS RED TODAY (MEASURED on 42bdfe3a; the head of this file): the windows in which a word of the
- * screen has its ink under the banner. In every other window, and on a cured screen, the clause is a plain test.
- */
-const WORD_UNDER: Record<Screen, readonly string[]> = { pause: [], victory: ['phoneUpright', 'phoneSideways'] };
 
 type Rect = Item['rect'];
 const foot = (r: Rect): number => r.y + r.height;
@@ -133,8 +139,8 @@ interface Read { banner: Rect | null; words: (Item & { kind: 'text' })[]; crest:
  * prompt are painted after the banner's plate that are not the banner's own (its words and its offers lie
  * inside the plate).
  */
-function read(core: Core): Read {
-  const items = composed(core).items;
+function read(core: Core, scroll?: Record<string, number>): Read {
+  const items = composed(core, scroll).items;
   const win = core.window();
   const whole = (r: Rect): boolean => r.x <= 0 && r.y <= 0 && r.x + r.width >= win.width && foot(r) >= win.height;
   const dim = items.reduce((last, item, i) => (item.kind === 'rect' && partOf(item) === undefined && item.art === undefined && whole(item.rect) ? i : last), -1);
@@ -153,12 +159,32 @@ function read(core: Core): Read {
 const wordsUnder = (r: Read): string[] => r.words.filter((w) => meets(inkOf(w), r.banner!)).map((w) => `"${w.text}" by ${Math.round(Math.min(foot(r.banner!), foot(inkOf(w))) - Math.max(r.banner!.y, inkOf(w).y))} of ${Math.round(inkOf(w).height)} px`);
 const crestUnder = (r: Read): string[] => r.crest.filter((c) => meets(c.rect, r.banner!)).map((c) => `${partOf(c)} by ${Math.round(Math.min(foot(r.banner!), foot(c.rect)) - Math.max(r.banner!.y, c.rect.y))} of ${Math.round(c.rect.height)} px`);
 
+/**
+ * The words of a prompt for a player who scrolls (the head of this file, THE PRESENCE): the first view's, and with
+ * `scrolled` every list that scrolls run in steps of its window to its end, one list at a time, each word once.
+ */
+function said(core: Core, scrolled: boolean): string[] {
+  const first = read(core).words.map((w) => w.text);
+  if (!scrolled) return first.sort();
+  const seen = new Set(first);
+  for (const list of lists(core)) {
+    for (let to = list.rect.height; ; to += list.rect.height) {
+      const moved = Math.min(to, list.over);
+      for (const w of read(core, { [list.name]: moved }).words) seen.add(w.text);
+      if (moved >= list.over) break;
+    }
+  }
+  return [...seen].sort();
+}
+/** The lists of the screen showing that scroll, by the composer's own account. */
+const lists = (core: Core): Composed['scrolls'] => composed(core).scrolls.filter((s) => s.over > 0 && s.rect.height > 0);
+
 describe('a prompt under the save\'s banner: its head word and its crest stand clear of it (row O3019; rule BN, LR365: "outside the prompt")', () => {
   for (const screen of SCREENS) {
     for (const window of WINDOWS) {
       it(`CONTROL, ${screen}, ${window}: the banner stands over the prompt, painted last; the prompt holds its words and its crest, and none on a page with no trouble is under a banner`, async () => {
-        const under = read(await at(window, screen, true));
-        const calm = read(await at(window, screen, false));
+        const [troubled, plain] = [await at(window, screen, true), await at(window, screen, false)];
+        const [under, calm] = [read(troubled), read(plain)];
         expect(calm.banner, 'no banner on a page with no trouble').toBeNull();
         expect(under.banner, `the banner "${words(SAYS[STORAGE]!)}"`).not.toBeNull();
         expect(under.after, 'pieces of the prompt painted over the banner').toBe(0);
@@ -167,7 +193,9 @@ describe('a prompt under the save\'s banner: its head word and its crest stand c
         if (cured(screen)) {
           // The room under the banner is the panel's own: where it stands is its composer's. THE PRESENCE: the
           // same words, each as often, and as many pieces of the crest as on the calm page.
-          expect(under.words.map((w) => w.text).sort()).toEqual(calm.words.map((w) => w.text).sort());
+          // Where a list of either page scrolls, both are read as a player who scrolls reads them (the head of this file).
+          const scrolled = lists(troubled).length + lists(plain).length > 0;
+          expect(said(troubled, scrolled)).toEqual(said(plain, scrolled));
           expect(under.crest.map((c) => partOf(c)).sort()).toEqual(calm.crest.map((c) => partOf(c)).sort());
           return;
         }
@@ -179,14 +207,12 @@ describe('a prompt under the save\'s banner: its head word and its crest stand c
       const noWord = async (): Promise<void> => {
         expect(wordsUnder(read(await at(window, screen, true))), 'words of the prompt whose ink the banner lies on').toEqual([]);
       };
-      if (WORD_UNDER[screen].includes(window)) it.fails(`OWED 1 (row O3019), ${screen}, ${window}: no word of the prompt has its ink under the banner`, noWord, LIMIT_MS[screen]);
-      else it(`HELD, ${screen}, ${window}: no word of the prompt has its ink under the banner`, noWord, LIMIT_MS[screen]);
+      it(`HELD, ${screen}, ${window}: no word of the prompt has its ink under the banner`, noWord, LIMIT_MS[screen]);
 
       const noCrest = async (): Promise<void> => {
         expect(crestUnder(read(await at(window, screen, true))), 'pieces of the crest the banner lies on').toEqual([]);
       };
-      if (cured(screen)) it(`HELD, ${screen}, ${window}: no piece of the prompt's crest lies under the banner`, noCrest, LIMIT_MS[screen]);
-      else it.fails(`OWED 2 (row O3019), ${screen}, ${window}: no piece of the prompt's crest lies under the banner`, noCrest, LIMIT_MS[screen]);
+      it(`HELD, ${screen}, ${window}: no piece of the prompt's crest lies under the banner`, noCrest, LIMIT_MS[screen]);
     }
   }
 });

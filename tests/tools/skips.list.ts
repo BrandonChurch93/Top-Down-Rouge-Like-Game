@@ -622,6 +622,13 @@
 // tests, the second four): on the Pause both clauses are plain tests. The Victory's (and the place of
 // tests/app/banner-over-victory-frame.test.ts, row O3042) are screens helper 2's next piece.
 //
+// LIFTED (Dec 11, 2026, screens helper 2, in the sha of the cure of row O3042 and of the Victory's half of O3019:
+// the Victory and the Defeat under a trouble are laid from files composed with the room under the banner,
+// src/ui/binders/g2/banner-room.ts `ROOMED`, pipeline/compose/moments/victory.py and defeat.py; by floor reader
+// 8's yes of 12:20 PM MT): the two `it.fails` of tests/app/banner-over-head.test.ts and the one of
+// tests/app/banner-over-victory-frame.test.ts are plain tests and their three rows are out. Three places,
+// fourteen tests (two, four and eight).
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 //
@@ -637,9 +644,6 @@
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
-  { file: 'tests/app/banner-over-head.test.ts', how: 'it.fails', name: 'OWED 1 (row O3019), ${screen}, ${window}: no word of the prompt has its ink under the banner', owner: 'screens_helper_2', lifts: 'row O3019 of the keeper\'s list (the save\'s banner over a prompt\'s head word and crest): the room under the banner in the composed forms of the Pause and the Victory takes the mark and the row out' },
-  { file: 'tests/app/banner-over-head.test.ts', how: 'it.fails', name: 'OWED 2 (row O3019), ${screen}, ${window}: no piece of the prompt\'s crest lies under the banner', owner: 'screens_helper_2', lifts: 'row O3019 of the keeper\'s list (the save\'s banner over a prompt\'s head word and crest): the room under the banner in the composed forms of the Pause and the Victory takes the mark and the row out' },
-  { file: 'tests/app/banner-over-victory-frame.test.ts', how: 'it.fails', name: '${window}: under "${words(SAYS[trouble]!)}": OWED (row O3042): the banner stands outside the panel: its plate meets no piece of the Victory\'s frame', owner: 'screens_app_builder', lifts: 'row O3042, beside rows O3033 and O3019: the room under the banner is owed by the composer of the Victory\'s panel (the lead\'s sb43; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },
   { file: 'tests/app/first-hand-lesson-windows.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2673 (${no}. ${cell}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'O2747 of the mappers\' list (KNOWN-ITEMS l.89 cannot hold by the shift alone: the cells the shift of O2673 cannot hold; the lead\'s ruling of Dec 10, 2026, 11:08 AM MT): a cell is lifted when the hand\'s composing gives the room (the composing of level_up.py carried into the build, not ordered) or when the planning carries a file that holds the plate (teach_second_hand_* with a tools\' plate); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
