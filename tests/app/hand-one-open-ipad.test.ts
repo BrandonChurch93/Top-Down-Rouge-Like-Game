@@ -77,13 +77,25 @@ function atRest(scale: number): Core {
  * A finger's tap on a control of the hand, as the page hands it on: landed, lifted before the rest is whole, then
  * acted (src/app/game.ts, the pointer's lift); and the page's next step, which hands the rules what the tap sent.
  */
-function tap(core: Core, id: string): void {
-  const found = composed(core).controls.find((c) => c.id === id);
+function tap(core: Core, id: string, pane = false): void {
+  const found = pane ? paneOf(core) : composed(core).controls.find((c) => c.id === id);
   if (found === undefined) throw new Error(`The hand lays no control ${id}: ${composed(core).controls.map((c) => c.id).join(', ')}`);
   expect(core.handRest({ id: found.id, name: found.name }), `the finger on ${id} is held back`).toBe(true);
   expect(core.handLift(), `the finger lifted from ${id} at once is a tap`).toBe('tap');
   core.act(found.id);
   expect(core.step()).toBe(true);
+}
+/** The hand's controls pressed as a card's place, in the page's own order: the rows of the list, then the choice shown whole where one is laid. */
+const cardControls = (core: Core): { id: string; name: string }[] => composed(core).controls.filter((c) => /^card:\d+$/.test(c.id));
+/**
+ * The pane: the control pressed as a card's place that stands after the hand's rows, one row a card (by its
+ * order among them and not by its id: MEASURED, trial/t65 48134a75 names it the place after the last card, the
+ * core math builder's e50e5aa2 the place of the open choice). Undefined where the hand lays none.
+ */
+function paneOf(core: Core): { id: string; name: string } | undefined {
+  const overlay = core.state()!.run.overlay!;
+  if (overlay.kind !== 'hand') throw new Error('The first overlay of the ride is no hand.');
+  return cardControls(core)[overlay.cards.length];
 }
 
 describe('the hand on the iPad: one choice open where its file lays one open', () => {
@@ -109,5 +121,38 @@ describe('the hand on the iPad: one choice open where its file lays one open', (
     // The tap after it, on the choice now open, takes it.
     tap(core, cardOf(SECOND));
     expect(picked(core), 'a tap on the open choice takes it').toEqual([SECOND]);
+  }, RIDES_LOOP_MS);
+
+  // THE PANE (the keeper's word of Dec 11, 5:08 AM MT; his row O2923; research/round7/compose/look/level_up/
+  // RULES.md l.87, ruling 10: "a tap on the open one takes it"): the choice shown whole beside the list IS the
+  // open one. MEASURED by floor reader 10 on the built page of trial/t65 48134a75: the pane is a control
+  // after the rows, and 4 taps on it in 2 tries took nothing.
+  it.each(textScales().map((scale) => [pctOf(scale), scale] as const))('Text %i: a tap on the choice shown whole beside the list', (_pct, scale) => {
+    const core = atRest(scale);
+    const screen = core.screen();
+    const file = layoutFile(screen.id, screen.moment ?? screen.id, core.layout().family, scale) as unknown as { elements: Row[] };
+    const laid = paneOf(core) !== undefined;
+    if (!oneOpen(file)) {
+      // Every choice open: no choice is laid a second time, and the hand lays no control past its cards.
+      expect(laid, 'every choice open: no pane').toBe(false);
+      return;
+    }
+    expect(laid, 'one open: the choice shown whole is a control after the rows').toBe(true);
+    // The second choice is opened by a tap; the pane shows it then, and a tap on the pane takes it.
+    tap(core, cardOf(SECOND));
+    expect(picked(core), 'one open: a tap on a closed choice takes nothing').toEqual([]);
+    tap(core, 'the pane', true);
+    expect(picked(core), 'a tap on the pane takes the open choice').toEqual([SECOND]);
+  }, RIDES_LOOP_MS);
+
+  it.each(textScales().map((scale) => [pctOf(scale), scale] as const))('Text %i: a tap on the pane as the hand arrives', (_pct, scale) => {
+    const core = atRest(scale);
+    const screen = core.screen();
+    const file = layoutFile(screen.id, screen.moment ?? screen.id, core.layout().family, scale) as unknown as { elements: Row[] };
+    if (!oneOpen(file)) { expect(paneOf(core), 'every choice open: no pane').toBeUndefined(); return; }
+    // "The first choice is open when the hand arrives": the place the page's own first card control names.
+    const first = Number(cardControls(core)[0]!.id.split(':')[1]);
+    tap(core, 'the pane', true);
+    expect(picked(core), 'a tap on the pane takes the first choice, open as the hand arrives').toEqual([first]);
   }, RIDES_LOOP_MS);
 });
