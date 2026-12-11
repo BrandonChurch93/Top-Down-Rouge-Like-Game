@@ -1,5 +1,15 @@
-// node tests/app/notice-tap-check.mjs [--window=<name>|all] [--hand=<finger|mouse>|both] [--text=<100|125|150>]
-// ANY TAP PUTS THE LOCK NOTICE OF THE MAIN MENU AWAY (row O2990). On the BUILT PAGE, with the browser's own pointer
+// node tests/app/notice-tap-hands-check.mjs [--window=<name>|all] [--hand=<finger|mouse>|both] [--text=<100|125|150>]
+// ANY TAP PUTS THE LOCK NOTICE OF THE MAIN MENU AWAY (row O2990), BY BOTH HANDS AND AT THE THREE TEXT SIZES.
+// THE ROW'S CHECK IS NOT THIS FILE: it is floor reader 8's tests/app/notice-tap-check.mjs (ba34b392 on
+// agent/floor_reader_8-o2990), written first. This file is a SECOND measure of the same fault, written by floor
+// reader 9 who did not know of the first (a row taken from a list two hours old), and it bore the first's name
+// until this commit; it is renamed so that the two can lie in one tree. What it rides that the first does not:
+// each window by BOTH hands (the first takes the finger where the window's device is touched and the mouse where
+// it is not), the three Text sizes, a next tap on Settings and on the other locked door. What the first rides
+// and this does not: each of the two doors tapped first, what is PAINTED (`game.drawn`), a tap far from
+// everything, Escape, and the page of a visitor (mode=live) in the window as its device opens it. Where the two
+// differ on a cure, the first is the row's.
+// On the BUILT PAGE, with the browser's own pointer
 // events on the stage, the Main menu is opened as the road shows it with its two doors locked
 // (`main_menu/early_locked`), the locked Stable is tapped so its reason shows, and then ONE more tap is made.
 // THE CLAUSE (game-plan/rulings/LR500.md, (3) Main menu): "A locked door's reason keeps no room of its own: in the
@@ -19,12 +29,14 @@
 // HOW IT WAS FOUND: floor reader 3 READ that the clause is the page's half (src/app/game.ts reads the control under
 // the point) and that no test of tests/app builds the page; the keeper placed it as row O2990, "a measure on the
 // built page first, by a seat that builds it". This file is that measure.
-// RED ON MAIN caf5e0f3 (MEASURED by this check Dec 11, 2026, 2:09 to 2:12 AM MT, software drawing, Text 100, exit
+// RED ON MAIN caf5e0f3 (MEASURED by this check under its first name Dec 11, 2026, 2:09 to 2:12 AM MT, software drawing, Text 100, exit
 // 1): in each of the four windows, by the finger and by the mouse alike, (0) (3) (4) (5) hold and (1) and (2) do
 // not: after the tap on bare ground, and after the tap on the notice, the page still stands at
 // `main_menu/locked_row_tooltip` with the notice drawn. The same at Text 125 and at Text 150 (`--text=<size>`,
 // MEASURED 2:12 to 2:16 AM MT the same night, exit 1 each): 3 of 5 cases in each window by each hand, (1) and (2)
-// the two that do not hold. NOT RUN: this check over a cure (none is written). READ on main, not a cure: `onPointerUp` of src/app/game.ts acts only where `controlAt` gives a control, so
+// the two that do not hold. NOT RUN: this check over a cure (none is written); this check since its renaming (the
+// file's name, these lines and the printed word `notice-tap-hands` alone changed). READ on main, not a cure:
+// `onPointerUp` of src/app/game.ts acts only where `controlAt` gives a control, so
 // a tap on no control reaches no one; `press` of src/ui/binders/main_menu.ts puts the tip away on a press of a
 // control alone. The cure is its owner's to choose.
 // WHAT THIS CHECK DOES NOT DO: it does not judge where the notice stands, nor the focus ring of the tapped door
@@ -61,7 +73,7 @@ ensureBuilt();
 const site = await serveDist();
 const { browser, drawing } = await launch({});
 let bad = 0;
-const say = (ok, text) => { if (!ok) bad += 1; console.log(`notice-tap: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
+const say = (ok, text) => { if (!ok) bad += 1; console.log(`notice-tap-hands: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 
 /** In the page: draw, then where the page stands, its controls, the lock reason drawn (in pixels of the stage), and how the stage lies in the browser's window. */
 const read = (parts) => (async () => {
@@ -146,7 +158,7 @@ try {
       }
       say(opened === CASES.length, `${lead}: (0) the tap on the locked ${DOOR} of ${LOOK.join('/')} shows its reason: ${opened} of ${CASES.length} pages`);
       say(failed.length === 0, `${lead}: (1) to (5) the next tap puts the notice away and does what that tap would do: ${CASES.length - failed.length} of ${CASES.length} cases${failed.length === 0 ? '' : `; ${failed.length} do not hold`}`);
-      for (const line of failed) console.log(`notice-tap:        ${lead}: ${line}`);
+      for (const line of failed) console.log(`notice-tap-hands:        ${lead}: ${line}`);
       say(errors.length === 0, `${lead}: the page threw nothing${errors.length === 0 ? '' : `: ${errors.slice(0, 3).join(' | ')}`}`);
     }
   }
@@ -154,6 +166,6 @@ try {
   await browser.close();
   await site.close();
 }
-console.log(`notice-tap: drawn by ${drawing}`);
-console.log(bad === 0 ? 'notice-tap: PASS' : 'notice-tap: FAIL');
+console.log(`notice-tap-hands: drawn by ${drawing}`);
+console.log(bad === 0 ? 'notice-tap-hands: PASS' : 'notice-tap-hands: FAIL');
 process.exit(bad === 0 ? 0 : 1);
