@@ -78,8 +78,9 @@ no boon's strike (SOUND.md l.473 names the pack it takes hold on); the Rush's Re
 is the PICK already marked at play.ts l.2100 (l.376), now held.
 
 FIVE SEEDS TOGETHER: 185 changes; 143 caught; 41 stood (13, 9, 7, 4, 8); 1 never ended (caught by its limit).
-Of the 41: 31 gaps held by tests alone; 10 that change nothing (1 caught by tsc, MEASURED; 4 with their facts
-held; 5 STATED by reading, two of them with the probe above beside them). One gap more by a pair of signs.
+Of the 41: 31 gaps held by tests alone; 10 that change nothing (1 caught by tsc, MEASURED; 5 with their facts
+held, row 3 above among them; 4 STATED by reading, row 5 above among them; rows 3 and 5 with the probe beside
+them). One gap more by a pair of signs.
 
 NEXT, by my own word of el54 (seed 5 is the last unless it leaves three gaps or more; it left five): a sixth
 seed. The tool finds few fresh places in cards.ts now (4 of 16 asked), so a sixth is of play.ts mostly.
