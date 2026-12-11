@@ -339,6 +339,32 @@
 // shut at its first place leaves no glyph). `tend`, "if (tick >= h.endAt) { ...; continue; }" with "break;":
 // that branch is reached by no mark (the fifth sweep's fact at its foot). And `rallyCard`, "zone = false"
 // with "= true": each of its four calls hands the word.
+// THE FORTY-SEVENTH SWEEP (seed 47, the second set; 40 changes: 30 of play.ts, 8 of cards.ts, 1 of reads.ts,
+// 1 of way.ts; fourteen stood, and one did not end: the pools' places along a rush, "d += pool.spot" with
+// "-=", a loop with no end that the tool's clock cut). Seven are held at the foot. A group that landed with
+// another group's marks behind it in the bag (`tend`, "if (rec.g > 0 && bag.landed.includes(...)) { ...;
+// continue; }" with "break;": the landed group's second mark flew on). A ridge behind another body's mark
+// in the list (`packRidges`, "if (packed === undefined) continue;" with "break;": the ridge was never asked
+// of the field). A ridge behind one that crumbles on the same tick (`packRidges`, the crumble's "continue;"
+// with "break;": the second was not asked on that tick). A land rule that waits with the body's other card
+// ready (`think`, "if (said === 'wait') break;" with "continue;": the Huntsman's Orbit began on a tick the
+// rule had taken). The shards behind one that is gone, under a held
+// caster (`tick`, the flock's "continue;" with "break;": the third shard and those behind it flew on; and the
+// "continue;" of a shot a wall ended with "break;": a shard behind it was not, on that tick, the ground it
+// sweeps). The third site of a summon that names "forward-left" (cards.ts, "FORWARD_LEFT = -PI / 4" with
+// "*": the site lay nought to the left's side).
+// Seven change nothing, each STATED by reading and by a probe that is no test (the 64 plays twice, with this
+// bed's rider and with the real one that takes a hit, each card played out and 600 ticks on with both cards
+// free: every hazard, the bag's lists and counts, the links, the places, the hits and the events' count the
+// same with each change as without). Four of " ?? " to " || " where the left side is a list, a thing or a
+// word of yes or no and never nought: `snap`, "cut ?? bag.rallied.map(...)" (a list or none); the sites at
+// rest, "(bag.sites ?? [])" (a list or none); cards.ts `add`, "c.snaps ?? false" (false either way);
+// reads.ts, "(views.enemyAttacks.cards)[heading] ?? ..." (a card's view or none). Three lean on the cards
+// and the state as they stand, and the facts are held at the foot ("what a line of the hand leans on"):
+// `lay`, "(mate ? ...group : undefined) ?? h.id" with "||" (no mark bears the number nought, for itself or
+// for its group); `tend`, "if (m.k === 'body' && bag.halt === 1) { ...; continue; }" with "break;" (a rush's
+// body mark is the last of the bag while it stands); `think`, "if (after !== null && ...) continue;" with
+// "break;" (a card that comes after another is the last of its hand).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -4465,5 +4491,315 @@ describe('the forty-sixth sweep: what a line of the hand leans on', () => {
       }
     }
     expect(summons).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+// THE FORTY-SEVENTH SWEEP (seed 47).
+
+describe('the forty-seventh sweep: a group that landed, with the marks of another group behind it in the bag (the contract\'s H2; ENEMIES-elites.md l.143, "capped at one Hit total"; play.ts `tend`: "its group lands once")', () => {
+  it('a veteran Witch\'s wands in flight and her second pair in its tell: the first pair\'s group is written landed, and on that tick each wand of it is spent while the second pair stays the bag\'s, in its tell', () => {
+    // A state written by hand: the key of the first pair's group is put among the bag's landed groups, as
+    // `tend` writes it for a mark that went before its end. No ride of this folder brings the hand to a mark
+    // of a landed group that still stands with a mark of another group behind it.
+    const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading), false, true);
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    start(bed, heading);
+    const bag = bed.bag();
+    const toSecond = loopBound(bed, 'the second pair\'s tell');
+    while (new Set(bag.hz.map((r) => r.g)).size < 1 + 1) {
+      toSecond();
+      bed.step();
+    }
+    const first = bag.hz[0]!;
+    expect(first.g, 'the first mark of the bag is of a group of one hit').toBeGreaterThan(0);
+    const mates = bag.hz.filter((r) => r.cast === first.cast && r.g === first.g);
+    const others = bag.hz.filter((r) => !mates.includes(r));
+    expect(mates.length, 'the marks of the first group').toBeGreaterThan(1);
+    expect(others.length, 'the marks of another group').toBeGreaterThan(0);
+    expect(bag.hz.slice(0, mates.length), 'the first group\'s marks lie before the others in the bag').toEqual(mates);
+    const phaseOf = (id: number): string => bed.state.hazards.find((h) => h.id === id)?.phase ?? 'spent';
+    expect(mates.map((r) => phaseOf(r.id)), 'the first pair flies').toEqual(mates.map(() => 'live'));
+    expect(others.map((r) => phaseOf(r.id)), 'the second pair is told').toEqual(others.map(() => 'tell'));
+    bag.landed.push(`${first.cast}:${first.g}`);
+    bed.step();
+    expect(mates.map((r) => phaseOf(r.id)), 'each mark of the landed group').toEqual(mates.map(() => 'spent'));
+    expect(bag.hz.map((r) => r.id), 'the bag keeps the other group\'s marks').toEqual(others.map((r) => r.id));
+    expect(others.map((r) => phaseOf(r.id)), 'and they are told still').toEqual(others.map(() => 'tell'));
+  }, LIMIT_MS);
+});
+
+describe('the forty-seventh sweep: a ridge behind another body\'s mark in the list, and a ridge behind one that crumbles (ENEMIES-behaviours.md l.564, "At tell end recheck ... Otherwise S1 packs into a continuous low crest"; play.ts `packRidges`: every ridge of the hand is tended on every tick)', () => {
+  const heading = 'Horn-Toss Fissure, Obsidian Scarab-Guard';
+  const n = num(heading);
+  type Field = { raise?: (s: unknown, c: unknown, ask: { shape: unknown }) => number | undefined; lower?: (s: unknown, c: unknown, id: number) => boolean };
+  /** The field's two calls are the test's for one run: each ask of a crest is noted and answered by `answer` (the count of asks so far), and nothing is put on the ground. */
+  const fielded = (bed: EliteBed, answer: (asked: number) => number | undefined, run: (asks: unknown[]) => void): void => {
+    const field = bed.ctx.modules.field as Field;
+    const was: Field = { raise: field.raise, lower: field.lower };
+    const asks: unknown[] = [];
+    field.raise = (_s, _c, ask) => {
+      asks.push(ask.shape);
+      return answer(asks.length);
+    };
+    field.lower = () => true;
+    try {
+      run(asks);
+    } finally {
+      for (const key of ['raise', 'lower'] as const) {
+        if (was[key]) Object.assign(field, { [key]: was[key] });
+        else delete field[key];
+      }
+    }
+  };
+  /** The Fissure begun and run to the tick its ridge is laid, in its tell; the rider then far to the side of where it will lie. */
+  const toRidge = (bed: EliteBed): Hazard => {
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    start(bed, heading);
+    bed.rider(0, -(n('reach_L') + n('reach_L') + n('reach_L')));
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    const ridges = (): Hazard[] => bed.state.hazards.filter((h) => h.own['form'] === 'ridge');
+    const bound = loopBound(bed, 'the card\'s ridge');
+    while (ridges().length === 0) {
+      bound();
+      bed.step();
+    }
+    const ridge = ridges()[0]!;
+    expect(ridge.phase, 'the card\'s ridge is in its tell').toBe('tell');
+    expect(ridge.liveAt - bed.state.clock.tick, 'ticks of its tell to go').toBeGreaterThan(1);
+    return ridge;
+  };
+
+  it('a mark of another body lies in the list before the ridge: the ridge is asked of the field on its tick and is written risen', () => {
+    const bed = makeEliteBed(eliteOf(heading));
+    // A mark that is no ridge and none of this hand's, a point's width, off both axes and far from the card.
+    const far = off(n('range_L') + n('reach_L'));
+    const other = addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Hit', phase: 'live', shape: { kind: 'circle', ...far, r: 0 }, liveAt: 0, endAt: NEVER, once: true, own: {} });
+    fielded(bed, (asked) => asked, (asks) => {
+      const ridge = toRidge(bed);
+      const list = bed.state.hazards;
+      expect(list.indexOf(other), 'the other mark is in the list').toBeGreaterThanOrEqual(0);
+      expect(list.indexOf(other), 'before the ridge').toBeLessThan(list.indexOf(ridge));
+      bed.step(ridge.liveAt - bed.state.clock.tick);
+      expect(bed.state.hazards.indexOf(other), 'the other mark lies there still').toBeGreaterThanOrEqual(0);
+      expect(asks.length, 'the ridge\'s crest is asked on its tick').toBe(1);
+      expect(ridge.own['ridge'], 'the ridge is written risen').toBeNull();
+      expect(ridge.own['crest'], 'and keeps the field\'s number of its crest').toBe(asks.length);
+    });
+  }, LIMIT_MS);
+
+  it('two ridges due on one tick, the first refused by the field: it crumbles, and the second is asked on that same tick and is written risen', () => {
+    // A state written by hand, as the forty-sixth sweep's: the second ridge is a copy of the card's own, moved
+    // clear of it down the bearing, as a second Scarab-Guard's would lie in the list after the first's.
+    const bed = makeEliteBed(eliteOf(heading));
+    fielded(bed, (asked) => (asked === 1 ? undefined : asked), (asks) => {
+      const first = toRidge(bed);
+      const packed = first.own['ridge'] as { x: number; y: number; hx: number; hy: number; r: number };
+      if (first.shape.kind !== 'capsule') throw new Error('a ridge is a capsule');
+      const by = cardOf(bed, heading).ridge!.long;
+      const moved = { ...first.shape, x0: first.shape.x0 + by, x1: first.shape.x1 + by };
+      const { id: firstId, ...init } = first;
+      const second = addHazard(bed.state, { ...init, shape: moved, mark: { ...first.mark!, shape: { ...moved } }, own: { ...first.own, ridge: { ...packed, x: packed.x + by } } });
+      expect(second.id, 'the second lies after the first in the list').toBeGreaterThan(firstId);
+      expect(second.liveAt, 'both are due on one tick').toBe(first.liveAt);
+      bed.step(first.liveAt - bed.state.clock.tick);
+      expect(first.phase, 'the first crumbles').toBe('spent');
+      expect(first.own['crest'], 'and has no crest').toBeUndefined();
+      expect(asks.length, 'both crests are asked on the tick').toBe(1 + 1);
+      expect(asks[1], 'the second with its own footprint').toEqual({ kind: 'capsule', x: packed.x + by, y: packed.y, hx: packed.hx, hy: packed.hy, r: packed.r });
+      expect(second.own['ridge'], 'the second is written risen').toBeNull();
+      expect(second.own['crest'], 'and keeps the field\'s number of its crest').toBe(asks.length);
+    });
+  }, LIMIT_MS);
+});
+
+describe('the forty-seventh sweep: a land rule that waits, with the body\'s other card ready (../../../../src/sim/enemies/frame.ts, Host.ruleStart: "\'wait\': a rule took the tick with no place (it waits for one); the hand begins no card on this tick and moves as ever")', () => {
+  it('the Huntsman nearer the rider than his Spear-Vault reaches from, the Chain-Snare Orbit ready in its stead: while the rule says wait no card begins, and when it lets go the Orbit begins', () => {
+    const vault = 'Glamour Spear-Vault, Huntsman of the Glade';
+    const orbit = 'Chain-Snare Orbit, Huntsman of the Glade';
+    const bed = makeEliteBed(eliteOf(vault));
+    const at = bed.cards.findIndex((c) => c.heading === orbit);
+    expect(at, 'the hand holds the Orbit').toBeGreaterThanOrEqual(0);
+    expect(bed.cards[at]!.instead, 'the Orbit comes in the Spear-Vault\'s stead (ENEMIES-elites.md l.450)').toBe(true);
+    // Inside the Orbit's range and nearer than the Spear-Vault's least: from his feet the Spear-Vault may not begin.
+    bed.rider(half(Math.min(num(vault)('rangeFrom_L'), num(orbit)('range_L'))), 0);
+    const bag = bed.bag();
+    bag.cds = bag.cds.map(() => 0);
+    let says: 'none' | 'wait' = 'wait';
+    let asked = 0;
+    bed.host.ruleStart = () => {
+      asked += 1;
+      return says;
+    };
+    // As many ticks as the Orbit's tell is long: a count of the test.
+    const ticks = bed.cards[at]!.acts[0]!.tell;
+    bed.step(ticks, () => {
+      expect(bag.card, `tick ${bed.state.clock.tick}: no card begins`).toBe(-1);
+      expect(bed.says).toBe('free');
+    });
+    expect(asked, 'the rule is asked on every tick').toBe(ticks);
+    expect(bed.hazards()).toEqual([]);
+    expect(bed.places.took).toEqual([]);
+    says = 'none';
+    bed.step();
+    expect(bag.card, 'the rule lets go: the Orbit begins').toBe(at);
+  }, LIMIT_MS);
+});
+
+describe('the forty-seventh sweep: the shards behind one that is gone, under a held caster (ENEMIES-elites.md l.20, "shots already loosed fly on"; l.341, "Hit once maximum", "Clipped individually"; play.ts `tick`)', () => {
+  const heading = 'Crystal Hail Fan, Blizzard Caller';
+  const laid = (): EliteBed => {
+    const play = PLAYS.find((p) => p.heading === heading)!;
+    const bed = makeEliteBed(eliteOf(heading));
+    const spot = play.rider(num(heading));
+    bed.rider(spot.x, spot.y);
+    start(bed, heading);
+    return bed;
+  };
+  const flying = (bed: EliteBed): Hazard[] => bed.hazards().filter((h) => h.own['form'] === 'shot' && h.phase === 'live');
+
+  it('one shard of the flock is spent by another hand: every other shard is gone on the next tick, and not one a tick ("when one of a flock is gone before its end, the rest go")', () => {
+    const bed = laid();
+    const bound = loopBound(bed, 'the shards loosed');
+    while (flying(bed).length === 0) {
+      bound();
+      bed.step();
+    }
+    const flock = flying(bed);
+    expect(flock.length, 'a flock of more than two').toBeGreaterThan(1 + 1);
+    for (const h of flock) expect(h.own['flock'], 'each shard knows its flock\'s count').toBe(flock.length);
+    const flight = Math.max(...flock.map((h) => h.endAt)) - bed.state.clock.tick;
+    expect(flight, 'ticks of flight to go').toBeGreaterThan(1);
+    bed.e.stunUntil = bed.state.clock.tick + 1 + flight;
+    flock[0]!.phase = 'spent';
+    bed.step();
+    expect(flock.map((h) => h.phase), 'the whole flock').toEqual(flock.map(() => 'spent'));
+  }, LIMIT_MS);
+
+  it('a wall risen on the far end of the first shard\'s line alone: that shard ends at the wall, and every other is on every held tick the very ground it sweeps with no wall there', () => {
+    const open = laid();
+    const walled = laid();
+    const bound = loopBound(open, 'the shards loosed');
+    while (flying(open).length === 0) {
+      bound();
+      open.step();
+      walled.step();
+    }
+    const ids = flying(open).map((h) => h.id);
+    expect(flying(walled).map((h) => h.id), 'the two beds are one to here').toEqual(ids);
+    expect(ids.length, 'shards behind the first in the list').toBeGreaterThan(1);
+    const first = flying(walled)[0]!;
+    const m = first.own['m'] as unknown as { x: number; y: number; ux: number; uy: number; len: number; r: number };
+    const wall: Solid = { id: 0, class: 'wall', shape: { kind: 'circle', x: m.x + m.ux * m.len, y: m.y + m.uy * m.len, r: m.r } };
+    walled.state.field.solids = [wall];
+    const flight = Math.max(...flying(open).map((h) => h.endAt)) - open.state.clock.tick;
+    expect(flight, 'ticks of flight to go').toBeGreaterThan(1);
+    open.e.stunUntil = open.state.clock.tick + 1 + flight;
+    walled.e.stunUntil = walled.state.clock.tick + 1 + flight;
+    let ended = -1;
+    let compared = 0;
+    for (let i = 0; i < flight; i++) {
+      open.step();
+      walled.step();
+      const his = walled.hazards().find((h) => h.id === first.id);
+      if (ended < 0 && (!his || his.phase === 'spent') && open.hazards().find((h) => h.id === first.id)?.phase === 'live') ended = i;
+      for (const id of ids.slice(1)) {
+        const was = open.hazards().find((h) => h.id === id);
+        const is = walled.hazards().find((h) => h.id === id);
+        expect(is?.phase, `held tick ${i}, shard ${id}: its phase`).toBe(was?.phase);
+        if (!was || !is || was.phase !== 'live') continue;
+        expect(is.shape, `held tick ${i}, shard ${id}: its shape`).toEqual(was.shape);
+        compared += 1;
+      }
+    }
+    expect(ended, 'the first shard ends at the wall while its line with no wall runs on').toBeGreaterThanOrEqual(0);
+    expect(compared, 'live ticks compared').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the forty-seventh sweep: the third site of a summon that names "forward-left" (ENEMIES-elites.md l.74, "candidate spots 1.10 L to left, right and forward-left of his boots"; l.349, "1.20 L to her left, right and forward-left")', () => {
+  /** The three words of the two lines, in their order. */
+  const SITES = ['left', 'right', 'forward-left'];
+  const WAYS: [string, Vec][] = [['down the ground\'s x', { x: 1, y: 0 }], ...BEARINGS];
+  it.each(['Kennel Call, Houndmaster', 'Drift Summon, Blizzard Caller'])('%s: the first two sites lie across the bearing, one to each side; the third lies as far ahead as to the first\'s side, the card\'s length from the boots, on every bearing', (heading) => {
+    // The hand's reading of "forward-left" (the two lines name no angle): the middle of the quarter turn from
+    // ahead to the left site, so as far ahead as to the left.
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    const summon = cardOf(bed, heading).summon;
+    expect(summon, 'the card holds a summon').not.toBeNull();
+    const o = off(n('spot_L'));
+    for (const [name, u] of WAYS) {
+      const lock = lockOf(o, { x: o.x + u.x * n('range_L'), y: o.y + u.y * n('range_L') });
+      const spots = summon!.spots(lock).map((p) => ({ x: p.x - o.x, y: p.y - o.y }));
+      expect(spots.length, `the rider ${name}: one site a word`).toBe(SITES.length);
+      for (const p of spots) expect(Math.hypot(p.x, p.y), `the rider ${name}: the card's length from the boots`).toBeCloseTo(n('spot_L'), NEAR);
+      const [left, right, third] = spots as [Vec, Vec, Vec];
+      expect(left.x * lock.ux + left.y * lock.uy, `the rider ${name}: the left site, along the bearing`).toBeCloseTo(0, NEAR);
+      expect(left.x + right.x, `the rider ${name}: the right site is the left's opposite`).toBeCloseTo(0, NEAR);
+      expect(left.y + right.y).toBeCloseTo(0, NEAR);
+      const ahead = third.x * lock.ux + third.y * lock.uy;
+      const leftward = (third.x * left.x + third.y * left.y) / n('spot_L');
+      expect(ahead, `the rider ${name}: the third site is ahead`).toBeGreaterThan(0);
+      expect(leftward, `the rider ${name}: and as far to the left site's side as ahead`).toBeCloseTo(ahead, NEAR);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the forty-seventh sweep: what a line of the hand leans on', () => {
+  it('in every card of the 32 played out, plain and veteran: no mark of the hand bears the number nought, for itself or for its group; and a rush\'s body mark is the last of the bag on every tick it stands', () => {
+    // play.ts `lay`, "(mate ? hazardOf(state, mate.id)?.group : undefined) ?? h.id;": a group of nought would be
+    // read as none. `tend`, "if (m.k === 'body' && bag.halt === 1) { ...; continue; }": to leave the loop at a
+    // halted rush's mark is to pass over the marks behind it in the bag.
+    let grouped = 0;
+    let bodies = 0;
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const at = start(bed, play.heading);
+        const bag = bed.bag();
+        const read = (): void => {
+          const name = `${play.heading}${veteran ? ', veteran' : ''}, tick ${bed.state.clock.tick}`;
+          for (const h of bed.hazards()) {
+            expect(h.id, `${name}: a mark's number`).toBeGreaterThan(0);
+            if (h.group === undefined) continue;
+            grouped += 1;
+            expect(h.group, `${name}: a group's number`).toBeGreaterThan(0);
+          }
+          const body = bag.hz.findIndex((r) => (bed.state.hazards.find((h) => h.id === r.id)?.own['m'] as { k?: string } | undefined)?.k === 'body');
+          if (body < 0) return;
+          bodies += 1;
+          expect(body, `${name}: the body's mark in the bag`).toBe(bag.hz.length - 1);
+        };
+        read();
+        runOut(bed, at, read);
+      }
+    }
+    expect(grouped, 'marks of a group read').toBeGreaterThan(0);
+    expect(bodies, 'ticks a rush\'s mark stood').toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('a card that comes after another is the last of its elite\'s hand, plain and veteran', () => {
+    // play.ts `think`, "if (after !== null && !made(bag, cards, after) && !(...)) continue;": to leave the loop
+    // of the hand's cards at one that waits on another is to pass over the cards behind it.
+    const bed = makeEliteBed('Ironclad Captain');
+    let waiting = 0;
+    for (const veteran of [false, true]) {
+      const hands = new Map<string, Card[]>();
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) hands.set(card.elite, [...(hands.get(card.elite) ?? []), card]);
+      for (const [elite, hand] of hands) {
+        hand.forEach((card, i) => {
+          if (card.after === null) return;
+          waiting += 1;
+          expect(i, `${elite}${veteran ? ', veteran' : ''}: ${card.heading}`).toBe(hand.length - 1);
+        });
+      }
+    }
+    expect(waiting, 'cards that come after another').toBeGreaterThan(0);
   }, LIMIT_MS);
 });
