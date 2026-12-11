@@ -4,10 +4,18 @@
 // THE PLAN. game-plan/GAME-PLAN-settings.md l.53: "Enables controller rumble on hits, boss slams, chest opens
 // and evolutions; inactive when hardware has no haptics." l.18: "Every setting takes effect immediately without
 // restarting a run." game-plan/BALANCE-feel.md l.530: "Enables controller rumble on hits, chests, and boss
-// slams". The plan names the four kinds and no strength and no length: those are the WORKING PICKS of `RUMBLES`.
+// slams". The plan names the four kinds and no strength and no length of a controller's shake.
+//
+// NO NUMBER IS TYPED HERE (the app's builder's word of Dec 10, 2026, 8:51 PM MT: no number of the game is typed
+// by hand, a pick or not). A shake reads the rows the CAMERA'S shake reads (src/scenes/level/kinds.ts,
+// `shakeNumbers`, `riderHitShakeL`): its strength is the row's amount as a share of the camera's ceiling
+// (`camera_shake_max_L`), no more than the camera's own most (`camera_shake_trauma_max`), and its length is the
+// camera's decay (`camera_shake_decay_s`). Which row a kind reads is `rumbleRow`.
 //
 // No clock is read here: a length is told to the actuator, which counts it itself, and what still runs is
 // counted in the ticks the events carry.
+import { proseNumber, settingNumber } from '../../data/index';
+import type { ProseValueName } from '../../data/views';
 import { ticksOf } from '../../sim/contract/index';
 import type { SimEvent } from '../../sim/contract/index';
 
@@ -15,21 +23,10 @@ import type { SimEvent } from '../../sim/contract/index';
 export const RUMBLE_SETTING = 'gamepad_vibration';
 
 /** The four kinds the plan names (l.53). */
-export type RumbleKind = 'hit' | 'bossSlam' | 'chestOpen' | 'evolution';
+export const RUMBLE_KINDS = ['hit', 'bossSlam', 'chestOpen', 'evolution'] as const;
+export type RumbleKind = (typeof RUMBLE_KINDS)[number];
 /** A shake asked: `strength` from 0 to 1 as the actuator takes it, `seconds` its length. */
 export interface Shake { kind: RumbleKind; strength: number; seconds: number }
-
-/**
- * THE WORKING PICKS, one row a kind: the plan names no strength and no length of a shake. `strength` is the
- * share of the actuator's whole (0 to 1), given to both of its motors; `seconds` how long it shakes. Each row
- * says how it is undone. To make a kind ask no shake, take its row's kind out of `rumbleKind`.
- */
-export const RUMBLES: Record<RumbleKind, { strength: number; seconds: number; undo: string }> = {
-  hit: { strength: 0.5, seconds: 0.12, undo: 'PICK: a short half shake for a Graze or a Hit on the knight. To undo: the two numbers of this row.' },
-  bossSlam: { strength: 1, seconds: 0.3, undo: 'PICK: the whole strength, the longest of the hits, for a Heavy or a Crushing hit. To undo: the two numbers of this row.' },
-  chestOpen: { strength: 0.4, seconds: 0.2, undo: 'PICK: a soft shake as the lid goes up. To undo: the two numbers of this row.' },
-  evolution: { strength: 0.8, seconds: 0.4, undo: 'PICK: strong and the longest of the four, the ride\'s great moment. To undo: the two numbers of this row.' },
-};
 
 /**
  * The kind of shake an event of the rules asks, or none.
@@ -53,6 +50,37 @@ export function rumbleKind(event: SimEvent): RumbleKind | null {
 }
 
 /**
+ * The row of the data whose amount an event's shake reads (in L, a move of the camera), or none.
+ * - A hit on the knight reads the row the camera's shake reads for the hit's class, row for row as
+ *   `riderHitShakeL` (src/scenes/level/kinds.ts) has it: a Graze and a Hit the rider's amount
+ *   (game-plan/BALANCE-feel.md l.177), a Heavy the low end and a Crushing the high end of a boss's slam
+ *   (game-plan/SOUND.md l.259). tests/app/rumble.test.ts holds the two readers to one answer.
+ * - WORKING PICK OF A ROW (no row of the plan names a shake of a chest or of an evolution, of the camera or of
+ *   a controller): a chest opening and an evolution read the row of a plain hit on the knight. To undo: name
+ *   another row in the two lines below, or, once the plan has rows of their own, those.
+ */
+export function rumbleRow(event: SimEvent): ProseValueName | null {
+  switch (event.type) {
+    case 'riderHit': return event.class === 'Crushing' ? 'camera_shake_boss_slam_max_L' : event.class === 'Heavy' ? 'camera_shake_boss_slam_min_L' : 'camera_shake_rider_hit_L';
+    case 'chestOpened': return 'camera_shake_rider_hit_L';
+    case 'evolved': return 'camera_shake_rider_hit_L';
+    default: return null;
+  }
+}
+
+/**
+ * The shake one event asks, or none: the amount of its row as a share of the camera's ceiling, no more than
+ * the camera's most, for the camera's decay. The share goes to both motors of the actuator (`shakePad`).
+ */
+export function rumbleShake(event: SimEvent): Shake | null {
+  const kind = rumbleKind(event);
+  const row = rumbleRow(event);
+  if (kind === null || row === null) return null;
+  const strength = Math.min(proseNumber(row) / settingNumber('camera_shake_max_L'), proseNumber('camera_shake_trauma_max'));
+  return { kind, strength, seconds: settingNumber('camera_shake_decay_s') };
+}
+
+/**
  * The shake a step's events ask while the setting is on: one, the strongest of the step (PICK: an actuator
  * plays one effect at a time; of two of one strength the first stands). Off asks none.
  */
@@ -60,10 +88,8 @@ export function rumbleOf(events: readonly SimEvent[], on: boolean): Shake | null
   if (!on) return null;
   let best: Shake | null = null;
   for (const event of events) {
-    const kind = rumbleKind(event);
-    if (kind === null) continue;
-    const { strength, seconds } = RUMBLES[kind];
-    if (best === null || strength > best.strength) best = { kind, strength, seconds };
+    const shake = rumbleShake(event);
+    if (shake !== null && (best === null || shake.strength > best.strength)) best = shake;
   }
   return best;
 }

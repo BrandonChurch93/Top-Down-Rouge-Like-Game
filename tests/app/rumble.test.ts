@@ -13,13 +13,15 @@
 // own actuator. Each of the four kinds asks a shake; Off asks none; a controller with no haptics is asked
 // nothing and nothing is thrown.
 // NOT HELD HERE: that a controller in a hand shakes, and how it feels (a built page with a real controller
-// alone shows it; none can be ridden here). The strengths and the lengths are the table's of that file,
-// working picks; none is typed here.
+// alone shows it; none can be ridden here). NO NUMBER IS TYPED, there or here: a strength is a row of the
+// camera's shake as a share of the camera's ceiling, a length the camera's decay (src/data), and this file
+// holds the rows of a hit on the knight to the camera's own reader, class by class.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
-import { RUMBLES, RUMBLE_SETTING, padToShake, rumbleKind, rumbleOf, rumbler, shakePad } from '../../src/app/inputs/rumble';
+import { RUMBLE_KINDS, RUMBLE_SETTING, padToShake, rumbleKind, rumbleOf, rumbleRow, rumbleShake, rumbler, shakePad } from '../../src/app/inputs/rumble';
 import type { RumbleKind, Shake } from '../../src/app/inputs/rumble';
-import { settings } from '../../src/data/index';
+import { proseNumber, settings } from '../../src/data/index';
+import { riderHitShakeL, shakeNumbers } from '../../src/scenes/level/kinds';
 import { ticksOf } from '../../src/sim/contract/index';
 import type { SimEvent } from '../../src/sim/contract/index';
 import { READS_FILES_MS } from '../ui/fit/patience';
@@ -28,7 +30,9 @@ import { READS_FILES_MS } from '../ui/fit/patience';
 const TEST_MS = READS_FILES_MS;
 /** Whole thousandths in a second: a unit, as the Gamepad API counts a length. */
 const MS_PER_S = 1000;
-const KINDS = Object.keys(RUMBLES) as RumbleKind[];
+const KINDS: RumbleKind[] = [...RUMBLE_KINDS];
+/** The classes of a hit on the knight (src/sim/contract/types.ts, DamageClass). */
+const CLASSES = ['Graze', 'Hit', 'Heavy', 'Crushing'] as const;
 const at = (tick: number, body: Record<string, unknown>): SimEvent => ({ ...body, tick }) as unknown as SimEvent;
 /** One event of each kind the plan names, as the rules send it (src/sim/contract/events.ts). */
 const riderHit = (cls: string, tick = 0): SimEvent => at(tick, { type: 'riderHit', class: cls, raw: 1, taken: 1, attack: 'a', from: 0 });
@@ -46,7 +50,8 @@ const OTHERS: SimEvent[] = [
   at(0, { type: 'chestDropped', id: 1, source: 'elite', pos: { x: 0, y: 0 } }),
   at(0, { type: 'riderHealed', amount: 1, source: 'a' }),
 ];
-const shakeOf = (kind: RumbleKind): Shake => ({ kind, strength: RUMBLES[kind].strength, seconds: RUMBLES[kind].seconds });
+/** The shake of a kind's sample, as the file says it. */
+const shakeOf = (kind: RumbleKind): Shake => rumbleShake(SAMPLES[kind]())!;
 
 /** A controller whose actuator notes what it is asked. */
 function padWith(play?: (...asked: unknown[]) => unknown): { pad: { connected: boolean; vibrationActuator: { playEffect: (...asked: unknown[]) => unknown } }; asked: unknown[][] } {
@@ -59,18 +64,42 @@ describe('the controller\'s shake: which is asked', () => {
     expect(Object.keys(settings)).toContain(RUMBLE_SETTING);
   }, TEST_MS);
 
-  it('the table names the four kinds of the plan, each with a strength in the actuator\'s range, a length and its undo', () => {
+  it('the four kinds of the plan, each with a strength in the actuator\'s range and a length', () => {
     expect([...KINDS].sort()).toEqual(['bossSlam', 'chestOpen', 'evolution', 'hit']);
     for (const kind of KINDS) {
-      const row = RUMBLES[kind];
-      expect(row.strength, kind).toBeGreaterThan(0);
-      expect(row.strength, kind).toBeLessThanOrEqual(1);
-      expect(row.seconds, kind).toBeGreaterThan(0);
-      expect(row.undo.length, kind).toBeGreaterThan(0);
+      const shake = rumbleShake(SAMPLES[kind]());
+      expect(shake, kind).not.toBeNull();
+      expect(shake!.kind, kind).toBe(kind);
+      expect(shake!.strength, kind).toBeGreaterThan(0);
+      expect(shake!.strength, kind).toBeLessThanOrEqual(proseNumber('camera_shake_trauma_max'));
+      expect(shake!.seconds, kind).toBeGreaterThan(0);
     }
   }, TEST_MS);
 
-  it.each(KINDS)('%s asks a shake, of the table\'s strength and length', (kind) => {
+  it('a hit on the knight shakes the controller by the row the camera shakes by, class by class, as a share of the camera\'s ceiling, for the camera\'s decay', () => {
+    const n = shakeNumbers();
+    for (const cls of CLASSES) {
+      const event = riderHit(cls);
+      expect(proseNumber(rumbleRow(event)!), cls).toBe(riderHitShakeL(n, cls));
+      const shake = rumbleShake(event)!;
+      expect(shake.strength, cls).toBe(Math.min(riderHitShakeL(n, cls) / n.maxL, n.traumaMax));
+      expect(shake.seconds, cls).toBe(n.decayS);
+    }
+    // The heavier the class, the stronger, and never weaker.
+    const strengths = CLASSES.map((cls) => rumbleShake(riderHit(cls))!.strength);
+    expect([...strengths].sort((a, b) => a - b)).toEqual(strengths);
+    expect(strengths[0]).toBeLessThan(strengths[strengths.length - 1]!);
+  }, TEST_MS);
+
+  it('a chest opening and an evolution read the row of a plain hit on the knight (the working pick of a row), for the same length', () => {
+    const plain = rumbleShake(riderHit('Hit'))!;
+    for (const kind of ['chestOpen', 'evolution'] as const) {
+      expect(rumbleRow(SAMPLES[kind]()), kind).toBe(rumbleRow(riderHit('Hit')));
+      expect(shakeOf(kind), kind).toEqual({ ...plain, kind });
+    }
+  }, TEST_MS);
+
+  it.each(KINDS)('%s asks a shake, of its row\'s strength and length', (kind) => {
     const event = SAMPLES[kind]();
     expect(rumbleKind(event)).toBe(kind);
     expect(rumbleOf([event], true)).toEqual(shakeOf(kind));
@@ -96,7 +125,7 @@ describe('the controller\'s shake: which is asked', () => {
   }, TEST_MS);
 
   it('two kinds in one step ask one shake, the stronger', () => {
-    const strongest = [...KINDS].sort((a, b) => RUMBLES[b].strength - RUMBLES[a].strength)[0]!;
+    const strongest = [...KINDS].sort((a, b) => shakeOf(b).strength - shakeOf(a).strength)[0]!;
     const all = KINDS.map((kind) => SAMPLES[kind]());
     expect(rumbleOf(all, true)).toEqual(shakeOf(strongest));
     expect(rumbleOf([...all].reverse(), true)).toEqual(shakeOf(strongest));
@@ -108,7 +137,7 @@ describe('the controller\'s shake: asked of the controller', () => {
     for (const kind of KINDS) {
       const { pad, asked } = padWith();
       expect(shakePad(pad, shakeOf(kind)), kind).toBe(true);
-      expect(asked, kind).toEqual([['dual-rumble', { startDelay: 0, duration: RUMBLES[kind].seconds * MS_PER_S, weakMagnitude: RUMBLES[kind].strength, strongMagnitude: RUMBLES[kind].strength }]]);
+      expect(asked, kind).toEqual([['dual-rumble', { startDelay: 0, duration: shakeOf(kind).seconds * MS_PER_S, weakMagnitude: shakeOf(kind).strength, strongMagnitude: shakeOf(kind).strength }]]);
     }
   }, TEST_MS);
 
@@ -150,7 +179,7 @@ describe('the controller\'s shake: asked of the controller', () => {
 });
 
 describe('the controller\'s shake, step by step (the page\'s one call)', () => {
-  const [weak, strong] = [...KINDS].sort((a, b) => RUMBLES[a].strength - RUMBLES[b].strength).filter((_, i, list) => i === 0 || i === list.length - 1) as [RumbleKind, RumbleKind];
+  const [weak, strong] = [...KINDS].sort((a, b) => shakeOf(a).strength - shakeOf(b).strength).filter((_, i, list) => i === 0 || i === list.length - 1) as [RumbleKind, RumbleKind];
 
   it('each kind shakes the controller attached; Off shakes none, and On again shakes at the next step (l.18: at once)', () => {
     for (const kind of KINDS) {
@@ -158,7 +187,7 @@ describe('the controller\'s shake, step by step (the page\'s one call)', () => {
       const step = rumbler();
       expect(step([SAMPLES[kind](0)], true, [pad]), kind).toEqual(shakeOf(kind));
       expect(asked.length, kind).toBe(1);
-      const later = ticksOf(RUMBLES[kind].seconds) + 1;
+      const later = ticksOf(shakeOf(kind).seconds) + 1;
       expect(step([SAMPLES[kind](later)], false, [pad]), `${kind}, Off`).toBeNull();
       expect(asked.length, `${kind}, Off`).toBe(1);
       expect(step([SAMPLES[kind](later + 1)], true, [pad]), `${kind}, On again`).toEqual(shakeOf(kind));
@@ -176,10 +205,10 @@ describe('the controller\'s shake, step by step (the page\'s one call)', () => {
   }, TEST_MS);
 
   it('a weaker shake does not cut short a stronger one still running; when that has run out it is asked; a stronger cuts in at once', () => {
-    expect(RUMBLES[weak].strength).toBeLessThan(RUMBLES[strong].strength);
+    expect(shakeOf(weak).strength).toBeLessThan(shakeOf(strong).strength);
     const { pad, asked } = padWith();
     const step = rumbler();
-    const runs = ticksOf(RUMBLES[strong].seconds);
+    const runs = ticksOf(shakeOf(strong).seconds);
     expect(step([SAMPLES[strong](0)], true, [pad])).toEqual(shakeOf(strong));
     expect(step([SAMPLES[weak](runs - 1)], true, [pad]), 'while the strong one runs').toBeNull();
     expect(asked.length).toBe(1);
