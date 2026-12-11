@@ -42,6 +42,23 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 242, 6:31 AM MT, Dec 11: A JOURNAL LINE. THE SLOW PASS OF shapes.ts RUNS, THE CHEAP ONES FIRST. THE SQUARE ENDS OF A WEDGE'S LINE NOT GROWN, MEASURED.
+
+Clock reads: 5:50:37 AM, 6:03:33 AM, 6:21:00 AM, 6:21:52 AM (the slow pass started anew), 6:31:08 AM, 6:31 AM MT (this block).
+
+This record alone is in this commit.
+
+THE SLOW PASS (O2699): 431 wrong changes of shapes.ts wait on it. MEASURED: its ground alone, 20 slow test files, took 632 s; the first 6 changes took 878 s each (5 pass, 1 fails `box-fade-reach.test.ts` alone after 420 s). MY FAULT: I started it in the order of the file, the dearest first; 31 minutes gave 6 rows. Stopped 6:21 AM, shadows laid true, my tool `run.mjs` now takes the cheapest first; the 259 with five slow tests or fewer go first (`out/work/marks/a41/shapes-heavy-few.txt`): 34 rows in the first 7 minutes. Then the other 166, then edge-ends.ts, hole.ts, edge-fade.ts, paint.ts.
+
+PICK 195's open figure, now MEASURED (`out/work/marks/a41/poke.tsv`; a scratch of mine in a shadow, not committed): the line of a wedge NOT GROWN, paint outside the wedge's own shape about its corners, three wedges:
+- at a pie's point (70 degrees): up to 0.0197 L outside with a line 0.06 L wide, 0.0657 L with one 0.2 L wide (a third of the width);
+- at a side's far end on the rim: up to 0.0008 L (0.06 wide) and 0.009 L (0.2 wide);
+- at a side's end on a hole: under 0.00005 L.
+UNKNOWN whether the game ever asks it: a mark's pale line is asked at the outset less the dark line's width, and the dark line's width in L follows the screen's point size (paint.ts, widths, READ); I did not reckon a screen where that is 0 or under. No row asked of the keeper yet: first that reckoning, a short step of its own.
+
+MAILS READ: the sandbox prober, 5:56 AM (low, no answer owed): two things set right in his road for laying main (a switch on the fetch of blobs; --no-stat on a merge). Nothing of it done by me.
+SENT: to the scene builder, 6:05 AM (low): READ in my own code, my paint takes paintCut's boxes on every mark whatever its shape, a lane too (wall-cut.ts l.415 to 418, from paint.ts l.1411); no change of mine is needed for his boxes on a first; its look and cost NOT MEASURED on his head.
+
 ## MARKS 241, 5:36 AM MT, Dec 11: A TEST FILE AFTER THE QUICK PASS OF shapes.ts: 24 ROWS, 32 OF THE 39 LEFT-OVERS FAIL THEM, 7 LAY THE SAME NUMBERS. NO src CHANGED.
 
 Clock reads: 5:27:01 AM (the measure ended), 5:27:41 AM (the chain started), 5:36:11 AM (the chain ended), 5:36:20 AM (the sweep started again), 5:36 AM MT (this block).
