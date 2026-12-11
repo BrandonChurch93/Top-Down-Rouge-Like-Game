@@ -1,5 +1,30 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 53: THE PAIRING LOADED ANEW OVER A FILE AND A VIEW OF THE TEST'S OWN: THE TWELVE CHANGES SOUND 52 DID NOT REACH DIE; NO FAULT FOUND (Dec 11, 2026; written 9:40 AM MT, the clock read)
+
+Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
+
+THE PICK (the lead's cm209; said to him in my mail of 9:31 AM MT): what the sweep of SOUND 52 left of src/sound. ITS REASON: SOUND 52 named twelve small changes of src/sound/pairing.ts NOT REACHED ("the lists are built once at load and take no table of a test's own"), which was wrong as a reason: other folders of the repo load a module anew over a double (`vi.doMock`, `vi.resetModules`; tests/world/marks/numbers-none.test.ts, tests/world/sheets/reach.test.ts), and so can the sound's tests. No file of src is needed.
+
+THE HEAD: 144930370209199a190d3abe83233e855dc8418d on agent/core_math_builder-sound-pairing-anew, ONE commit over main 567ee9a466656a93f6da0c69238ac5473a6f54e5, ONE new file, tests/sound/pairing-anew.test.ts, 12 tests (MEASURED: git diff --name-only --no-renames against main names that one file; the committed blob equals the file measured, by hash; the trailer check over main: 0 lines with an empty field). No file of src, no data, no MANIFEST, no stored ride. Catching tests, green on main: the sweep found no fault, so there is no failing test.
+
+MEASURED at 9:38 to 9:39 AM MT on /tmp/wt2 (a copy tree equal to main): `NO_COLOR=1 nice -n 15 npx vitest run tests/sound/pairing-anew.test.ts`, exit 0, 12 passed of 12, 1.75 s; `nice -n 15 npx tsc --noEmit`, exit 0; `node tools/skips.mjs --check`, exit 0 (the file adds no mark). Before the last change of one line of it (an expectation that today's file holds no cue, taken out: the day the file takes a cue is no red day), with tests/sound/pairing.test.ts and tests/sound/small-changes.test.ts beside it: 3 files, 49 passed.
+NOT RUN: the whole npm test, npm run build.
+
+WHAT THE FILE HOLDS (src/sound/pairing.ts l.3 to l.8, l.61 to l.63), the module loaded anew each time over a file of lines ahead and, where it must, a view of the test's own, every id, trigger and key taken from the data:
+- a cue of the file with the view's lines, line for line, is caught up and ahead of nothing;
+- a cue of the file with a key that is not the view's, a trigger that is not the view's, a line fewer, a line more, or the view's lines in another order is ahead: its lines are the file's, every other cue keeps the view's;
+- a signal fires a cue by the file's line and no more by the view's line the file dropped;
+- a cue of the file that the view does not hold is a throw that names it;
+- two tracks at `*` of one trigger are a throw that names both, one track there twice is none; two tracks named at one key are a throw that names both, one track named there twice is none; a track named at a key with no track at `*` of its trigger takes no one's place;
+- at the place of a track of its own (today S021's) the track at `*` is not fired, and it is fired at every other key.
+
+THE CHANGES (MEASURED on /tmp/wt7, a copy tree equal to main, with the scratch tool of SOUND 52; src/sound/pairing.ts the same by hash before and after): all 51 changes of pairing.ts asked of the new file alone, between 9:34 and 9:37 AM MT: 41 DIE, 10 LIVE; the ten that live are the ten of l.102 to l.117 and l.145 that the other tests of the sound hold (SOUND 52: dead on the quick list, the slow files or tests/sound/small-changes.test.ts). The twelve NOT REACHED of SOUND 52 (seven of l.22, one of l.28, two of l.35, one of l.73, one of l.84) asked again of the final file, 9:39 AM MT: 12 DIE of 12. With SOUND 52 the count of pairing.ts stands: 51 changes, none living, none not reached.
+
+PICKS: none.
+A SLIP OF MINE, said as it was: one `git rev-parse <main>:src/sound/pairing.ts` in the clone was typed without GIT_NO_LAZY_FETCH=1, and one `git hash-object` was typed inside the copy tree /tmp/wt7 (which holds no repo). STATED: the first reads a tree and asks for no blob; the second writes nothing. Free disk before 2,169 MB, after 2,158 MB (MEASURED, df).
+NOT SWEPT STILL: the five files in which the tool finds no change of its kinds (cuts.ts, elite.ts, ends.ts, index.ts, triggers.ts: tables and one-line readers).
+
 ## SOUND 52: THE SWEEP OF SMALL CHANGES OVER src/sound: 646 CHANGES, 61 CAUGHT BY ONE NEW FILE OF TESTS, NO FAULT FOUND (Dec 11, 2026; written 7:49 AM MT, the clock read)
 
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
