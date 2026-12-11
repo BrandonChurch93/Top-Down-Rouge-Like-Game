@@ -10,7 +10,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, clippedAt, enemyById, firstHit, hitGuarded, hitKindTold, hitOrigin, isHoled, moveRound, noteDeparture, placeFree, seenSpent, shapeBox, shapeHoled, solidCircle, solidGap, solidNormal, solidsOf, touchesHoled, wholeOf } from '../contract/index';
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardMark, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
+import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardMark, HazardShape, LaidShape, LandRuleStart, PickupKind, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
 import { PIECE_OF, beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
@@ -3924,6 +3924,20 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
 const SHARED_WORD = 'shared';
 /** The word of such a part that stands open, alone of the two bodies: `true` while it does (the role's to write). */
 const OPEN_WORD = 'open';
+/**
+ * The weapon of the Powder Keg's hit, as the field sends it (field/index.ts, usePickup: the pickup's own kind
+ * of the contract). Such a hit takes no opening's bonus (BALANCE-build.md l.124, the Powder Keg: "Send one
+ * pickup hit of `min(current_max_HP x share, HP cap)` ... No crit, opening, Shock or Smite"; the lead's
+ * ruling bb47 of Dec 10, 2026, 4:40 PM MT, on the contract builder's finding on the real loop: an open boss
+ * took the bonus over the listed cap). So the Keg's hit on an open body is the plain capped hit the field
+ * sent, and whatever is on the body it stays at or under the cap from this module's side.
+ */
+const KEG: PickupKind = 'keg';
+
+/** The opening's bonus a hit takes on an open body: none for the Powder Keg's (KEG). */
+function openingOf(hit: EnemyHit, openBonus: number): number {
+  return hit.weapon === KEG ? 0 : openBonus;
+}
 
 function sharesBar(part: Enemy): boolean {
   return part.ai[SHARED_WORD] === true;
@@ -4659,7 +4673,7 @@ const unsaid: BossModule = {
       const kit = kitFor(state, ctx);
       const own = bossOwn(fight);
       const openBonus = role ? role.kitOf(ctx.data, state.meta.level.land).openBonus : own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus;
-      const dealt = Math.min(body.hp, hit.amount * (1 + (enemy.ai[OPEN_WORD] === true ? openBonus : 0)));
+      const dealt = Math.min(body.hp, hit.amount * (1 + (enemy.ai[OPEN_WORD] === true ? openingOf(hit, openBonus) : 0)));
       body.hp -= dealt;
       shareBar(state, fight, body);
       emitHit(ctx, enemy, hit, dealt);
@@ -4693,7 +4707,8 @@ const unsaid: BossModule = {
     // An open boss takes the opening bonus (BALANCE.md l.1029; ENEMIES-bosses.md l.142).
     const role = roleFor(state, ctx, fight);
     const openBonus = role ? role.kitOf(ctx.data, state.meta.level.land).openBonus : own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus;
-    const bonus = fight.open && !onShield(state, own, enemy, hit) ? openBonus : 0;
+    // The Powder Keg's hit takes none (KEG): on the giant open from behind (onShield) as on every open body.
+    const bonus = fight.open && !onShield(state, own, enemy, hit) ? openingOf(hit, openBonus) : 0;
     // A giant made of the Heavy halves a direct hit on its guard (guards); the event says so, as the regular's.
     const guarded = guards(state, kit, own, enemy, hit);
     const dealt = Math.min(enemy.hp, hit.amount * (1 + bonus) * (guarded ? kit.giant.guard.mult : 1));
