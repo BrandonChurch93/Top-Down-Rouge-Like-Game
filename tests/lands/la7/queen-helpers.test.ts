@@ -84,6 +84,10 @@ interface Pay {
   kills: number;
   /** The events of the step that pay: experience gained, a chest dropped. */
   paid: number;
+  /** The gems and the coins on the field after the step that were not on it before, by their ids. */
+  laid: number;
+  /** The gems and the coins on the field before the step that are not on it after: taken up in it. */
+  taken: number;
 }
 interface Hound {
   id: number;
@@ -136,9 +140,11 @@ function inputs(state: State, firstBorn: Enemy | undefined): InputBody[] | null 
   return steer(lord.pos.x + Math.cos(a) * (ORBIT_L + lord.radius) - at.x, lord.pos.y + Math.sin(a) * (ORBIT_L + lord.radius) - at.y);
 }
 
-const fieldOf = (state: State): { gems: number; coins: number; pickups: number; chests: number; gold: number; kills: number } => ({
+const fieldOf = (state: State): { gems: number; coins: number; pickups: number; chests: number; gold: number; kills: number; ids: Set<string> } => ({
   gems: state.field.gems.length, coins: state.field.coins.length, pickups: state.field.pickups.length, chests: state.field.chests.length,
   gold: state.gold.collected, kills: state.stats.kills,
+  // Each gem and each coin by its own id (a gem and a coin may bear the same number, so the kind is said).
+  ids: new Set([...state.field.gems.map((g) => `gem ${g.id}`), ...state.field.coins.map((c) => `coin ${c.id}`)]),
 });
 
 const payOf = (state: State, before: ReturnType<typeof fieldOf>, events: readonly SimEvent[], e: Extract<SimEvent, { type: 'enemyKilled' }>): Pay => {
@@ -148,6 +154,8 @@ const payOf = (state: State, before: ReturnType<typeof fieldOf>, events: readonl
     gems: now.gems - before.gems, coins: now.coins - before.coins, pickups: now.pickups - before.pickups, chests: now.chests - before.chests,
     gold: now.gold - before.gold, kills: now.kills - before.kills,
     paid: events.filter((x) => x.type === 'xpGained' || x.type === 'chestDropped').length,
+    laid: [...now.ids].filter((id) => !before.ids.has(id)).length,
+    taken: [...before.ids].filter((id) => !now.ids.has(id)).length,
   };
 };
 
@@ -286,7 +294,15 @@ describe('the Queen\'s hounds on the real loop, the knight armed, her fight ridd
       expect(got.pays.length).toBeGreaterThan(0);
       for (const p of got.pays) {
         expect({ helper: p.helper, credit: p.credit }, `tick ${p.tick}`).toEqual({ helper: true, credit: true });
-        expect({ gems: p.gems, coins: p.coins, pickups: p.pickups, chests: p.chests, gold: p.gold, paid: p.paid }, `tick ${p.tick}`).toEqual({ gems: 0, coins: 0, pickups: 0, chests: 0, gold: 0, paid: 0 });
+        // Row O3149, the same count read here (the control below says what was seen): a hound's gem or
+        // coin could hide behind one the knight takes up in the same step, and such a step would read gems
+        // -1 though the hound paid nothing. So what its step laid is read by the ids (`laid`), on every
+        // kill, and the two counts are asked as before wherever nothing was taken up in the step (the core
+        // math builder's word of Dec 11, 2026, 10:02 AM MT). The rest of the clause stands as it was: a step
+        // in which the knight takes up a gem still reads that gem's experience as paid.
+        expect(p.laid, `tick ${p.tick}: the gems and coins the kill's step laid on the field`).toBe(0);
+        if (p.taken === 0) expect({ gems: p.gems, coins: p.coins }, `tick ${p.tick}`).toEqual({ gems: 0, coins: 0 });
+        expect({ pickups: p.pickups, chests: p.chests, gold: p.gold, paid: p.paid }, `tick ${p.tick}`).toEqual({ pickups: 0, chests: 0, gold: 0, paid: 0 });
         expect(p.kills, `tick ${p.tick}`).toBe(1);
       }
     });
@@ -295,7 +311,14 @@ describe('the Queen\'s hounds on the real loop, the knight armed, her fight ridd
       const pay = controls.get(seed)!;
       expect(pay).not.toBeNull();
       expect(pay.helper).toBe(false);
-      expect(pay.gems + pay.coins).toBeGreaterThan(0);
+      // THE VIEW'S ROW 0.83 (row O3149): `gems` and `coins` are the field's counts after the step less
+      // those before it, and a step in which the knight takes up an older gem takes one from what the kill
+      // adds. Seen with the view at 0.83 on seed 20261202, tick 3786: the kill laid the gem 241 and the
+      // knight took up the gem 240 in the same step, so the counts' difference was nought though the pay lay
+      // on the field. What the kill left is therefore read by the ids (`laid`), which no pickup of the step
+      // can hide, on every ride; the counts are asked as before wherever nothing was taken up in the step.
+      expect(pay.laid, 'the gems and coins the kill\'s step laid on the field').toBeGreaterThan(0);
+      if (pay.taken === 0) expect(pay.gems + pay.coins).toBeGreaterThan(0);
       expect(pay.kills).toBe(1);
     });
 
