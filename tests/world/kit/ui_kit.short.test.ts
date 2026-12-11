@@ -37,7 +37,7 @@ const CARDS = ['kit/card.frame.dark.png', 'kit/card.frame.default.png', 'kit/car
  * sheet. A plate whose run is one colour along its length loses nothing the eye can find when the painter draws a
  * short run out: so WHICH plates is held here by a measure of the picture and not by a name alone (`PLAIN_DEV`).
  */
-const PLAIN = ['kit/header.plate.png', 'kit/banner.save.png', 'kit/button.small.iron.png', 'kit/button.gold.png'];
+const PLAIN = ['kit/header.plate.png', 'kit/banner.save.png', 'kit/button.small.iron.png', 'kit/button.gold.png', 'kit/button.small.gold.png'];
 /**
  * HOW PLAIN A RUN IS: over the run of the whole picture (between its two caps), row by row and channel by channel
  * (the colour weighed by its alpha), the mean distance of a px from its row's own mean, of 255. PICK (mine, a figure
