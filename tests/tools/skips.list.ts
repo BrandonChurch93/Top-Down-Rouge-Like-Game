@@ -391,8 +391,9 @@
 // tests/app/banner-over-head.test.ts (the save's banner lies over the head word of the Victory on both phones
 // and of the Pause on the sideways phone, and over the prompt's crest in every window; the banner's law is
 // ruled to stay, the lead's sb43). The first place is three tests, the second eight: the name is made for each
-// screen and window it stands on. The owner is READ, confirmed by no owner: the builder of the build's own
-// composed files (pipeline/compose/README.md), whose room under the banner takes the marks and the rows out.
+// screen and window it stands on. THE OWNER, by screens helper 2's own word (Dec 11, 2026, 12:46 AM MT): the
+// tests of the Pause are his (the binders of the Pause and of the prompts' lines); for the Victory "G2 or G3,
+// to be read on the red" (screens helper 2 or 3). The room under the banner takes the marks and the rows out.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
