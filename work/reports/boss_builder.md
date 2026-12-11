@@ -1,5 +1,40 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 135: O2935'S CHILD: THE WARLORD'S OWN MARKS WHERE NO CALL HAS LAID THEM. NO MOVER OVER J 134 (THE HEAD STAYS A MOVER BY J 134)
+
+WRITTEN 10:23 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sixth, three
+commits over J 134's eb66d850 (red 1 of tests alone, the cure, this record). Never rebased, never forced. By
+the boss roles' builder's word of 10:09 PM on J 134's 85222ae1 (YES; he laid its diff over his aacaf236 and
+rode 46 files, 788 passed, STATED by him), with three things of his file left to me under the same lending.
+
+- (1) THE SEAM `helpers` of src/sim/boss/warlord.ts (A FILE OF ANOTHER HAND, lent). Where a beat of a land's
+  signature calls helpers at the role's own marks and no Call to Arms has laid them, the marks were laid
+  with no place to keep clear of. RED FIRST: clause 4 of tests/sim/boss/call-marks-clear.test.ts, a
+  signature of the test's own, both forms, to both sides: 4 failed of 4 over eb66d850, a helper asked for
+  0.77 L from his feet. THE CURE: the seam names his feet, and his standard's foot where it stands planted.
+  MY PICK inside his word ("the same two kept places"): a standard not planted yet is not named, since it
+  stands nowhere; before the first call the bag's `banner` is his own place anyway. To undo: name both.
+  NO MOVER: no land's signature of today calls helpers at the role's own marks (every `helpers` of
+  warlord-la1.ts to warlord-la8.ts is null, READ), so no ride reaches the line.
+- (2) HIS QUESTION: can the least turn bring a mark within the card's length of the rider, a call of three,
+  where another turn would keep four? NO, AND NOTHING IS BUILT FOR IT. The old laying sets the two nearest
+  marks half a share from the rider's bearing, the farthest they can stand. A turn of any size, to either
+  side, brings the nearest mark that much of a bearing nearer him, and how far a point of the wall is from
+  him grows with its bearing off his. So of all turns that clear the kept places the least leaves the
+  marks farthest from the rider: where it leaves one too near, every other does. Reasoned, not ridden; my
+  test rides no standard planted apart from his feet. It stands in the comment of `entryMarks`.
+- (3) THE COMMENT of `startCall` names O2935 in one clause.
+
+RUNS (niced, one at a time): tests/sim/boss/call-marks-clear.test.ts 14 of 14. Every warlord*, roles-* and
+beat* file of tests/sim/boss with it, 10:13 to 10:22 PM, 525 s: 56 files, 1034 passed, 8 skipped, 1 todo,
+0 failed. tsc --noEmit: 0.
+
+FILES OF ANOTHER HAND IN THIS HEAD: src/sim/boss/warlord.ts (the boss roles' builder's; the seam `helpers`
+and two comments, by his word of 10:09 PM). No test of another hand is changed.
+
+A SMALL THING SET RIGHT: J 134 says the roles builder's list held `roles-ring-elsewhere` and that it is no
+file of this head. He rode it on his own head; it is still no file of this one.
+
 ## J 134: A MOVER. O2935: NO ENTRY MARK OF THE CALL TO ARMS UNDER THE WARLORD OR HIS STANDARD'S FOOT, AND NO GUARD BORN INSIDE HIM
 
 WRITTEN 9:55 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sixth, five commits
