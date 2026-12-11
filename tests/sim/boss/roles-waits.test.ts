@@ -18,6 +18,11 @@
 //      to the toppled standard and while it raises it (kit/addenda/014-the-hierarchs-standard.md, rule 5;
 //      LA1-borderland-keep.md l.149). It is kept, and nothing stands open (the changes: the strike, the
 //      gate and the standard were broken).
+// The second sample of the sweep (br180 of Dec 10, 2026, 5:52 PM MT, "a fourth head, the other three roles"):
+//   4. A HIT'S ANSWER THAT IS A BEAT, TOLD IN THE OPENING, ENDS THE OPENING ON THAT TICK (the hosts' `cut`:
+//      "if (fight.open) setOpen(..., false, ...)"; ENEMIES-bosses.md l.146, a tell is no opening): the role
+//      stands open no more from the tick the beat's tell begins, on every role (the change, on the
+//      Marksman: it stood open into the beat's tell, to the role's next step).
 // No number of the game is typed here: the test's own seconds and lengths are stand-ins.
 import { describe, expect, it, vi } from 'vitest';
 import { hypot } from '../../../src/core/math';
@@ -189,6 +194,21 @@ describe.each(CASES)('3. a hit on the $name its signature answers, told in a str
     expect(bag(f).queued).toEqual(END);
     expect(said(f)).toEqual(before);
     expect(bag(f).inter).toBeNull();
+    expect(f.fight.open).toBe(false);
+  });
+});
+
+describe.each(CASES)('4. a hit on the $name its signature answers with a beat, told in its opening', (c) => {
+  it('ends the opening on that tick: the beat\'s tell begins, and it stands open no more', () => {
+    const seams: BeatSeams = {};
+    const f = fixture(c, seams);
+    run(f, driver(c, f), () => bag(f).phase === 'opening' && f.fight.open, 'the opening');
+    seams.hit = (_state, _ctx, _fight, body) => beatOf(body);
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, ONE);
+    seams.hit = undefined;
+    expect(bag(f).phase).toBe('beat');
+    expect(bag(f).inter).toMatchObject({ name: 'B', part: 'tell' });
+    expect(bag(f).queued).toBeNull();
     expect(f.fight.open).toBe(false);
   });
 });

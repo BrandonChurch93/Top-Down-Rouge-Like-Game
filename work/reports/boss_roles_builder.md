@@ -101,6 +101,119 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: THE FOURTH HEAD OF THE SWEEP, SEED 2 OF THE BOMBARDIER, THE MARKSMAN AND THE SKYLORD; ONE NEW FILE AND FOUR GROWN, NO SRC CHANGED (the lead's br180 of 5:52 PM MT, Dec 10, 2026: "QUESTION 1: YES, a fourth head, the other three roles, until the contract builders word or a row of the keeper outranks it"; written 6:41 PM MT, Dec 10, 2026)
+
+ONE head over 96c85f3c0acd1f5857472af28b631e1d7a9da976: tests alone and this record. No file of `src/` is
+changed, so no stored ride can move by it and none was replayed. The DATA SET did not move. NO FAULT OF THE
+GAME WAS FOUND: every new test is green on the tree as it stands.
+
+**The method** is the three sweeps' before (the entries below): the same probe, never committed. The list
+of a file: the fast files of `tests/sim/boss` that read the role, with the three heads' files. A survivor
+was then tried against the wider list, in the copy. Each new test was run green on the clean tree and then
+PROVEN: the change put into the source, the test run, red read, the source put back (the sources of the
+copy compared byte for byte with this tree's after the last proof: the same; `git status` shows no file
+of `src/` changed).
+
+**MEASURED, what was swept** (a sample of 40 by seed 2 of the places found in the whole file; 6:01 to
+6:11 PM MT, alone):
+
+| File | Found in file | Tried | Caught | Survived | Fell to the wider list | Held now by a new test | Not held |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bombardier.ts` | 723 | 40 | 35 | 5 | 1 | 3 | 1 |
+| `marksman.ts` | 725 | 40 | 34 | 6 | 0 | 3 | 3 |
+| `skylord.ts` | 903 | 40 | 24 | 16 | 3 | 7 | 6 |
+
+**What the wider list caught** (MEASURED, 6:12 to 6:19 PM MT, in the copy): bombardier.ts 531:53 (the
+counted ticks of the Powder Barrel turned about: red in two tests of the lands' moments), skylord.ts
+918:84 (the stride of its flight, a quotient made a product: red in two tests of its seams), skylord.ts
+941:17 (`min` to `max` in the room left under the helpers' cap: red in three tests of a beat's helpers),
+skylord.ts 1798:6 (the blocks of a signature not spent at its end: red in two tests of its seams).
+
+**The tests** (`tests/sim/boss/`; MEASURED on this tree before this record was added, alone, 6:38 to
+6:39 PM MT, with the three heads' files: `tsc --noEmit` exit 0; 15 files, 390 passed, 0 failed, 0
+skipped; 31 tests are new: 10 of the new file, 10 of the Skylord's, 5 of `roles-waits`, 3 of the
+Marksman's, 3 of the Bombardier's; each file names a time limit of its own, 120,000 ms; none types a
+number of the game):
+
+| File | Tests (new) | What the new tests hold | The changes they were proven red on |
+| --- | --- | --- | --- |
+| `roles-ring-elsewhere.test.ts` (new) | 10 (10) | on the five roles, both forms: the fight played twice from one seed, once as the fixture lays it and once with the whole scene (ring, body, rider) laid the test's own length away along both of the world's lines; on every tick of the test's own stretch the role is in the same phase of the same attack, its body, every mark it tells and every entry mark it asks a helper on are where they are in the first fight, moved as the ring is | skylord.ts 1534:40 of the sample; and 19 more sums that take the ring's place away, by hand (the list under THE RING ELSEWHERE below) |
+| `skylord-edges.test.ts` | 14 (10) | 3: the drum rolled askew of both of the world's lines, the long block across its way, behind (stops nothing) and ahead (stops it where the two touch); 4: a beat in the place of the loop's last attack is followed by the opening and the next loop; 5: after a stand before an attack the attack after it is asked again, of each of the four attacks; a Block Drop begun from such a stand on the ground is in the air from its tell's first tick; 6: no mark of its kit is a shot, through a loop of the stronger form and of the lane of a drum that rolls | 685:16, 707:48, 848:95, 990:4, 1063:4, 1072:63; by hand the other arm of l.685 and of l.707, both arms of l.708, `once` of l.1003, l.1012, l.1118, l.1128, l.1172, and the line `own.asked = false` dropped at l.985, l.1106, l.1159 |
+| `marksman-edges.test.ts` | 12 (3) | 6: a leap longer than the ring holds, with the ring laid elsewhere than about the world's middle: the landing spot is the card's length inside that ring's wall; 7: staggered on the tick its marks go live, the lines, the mark beside them and the Landing rings of a Fall Back are live, none is cleared and the bag holds them | 808:77, 898:40; by hand the other arm and the outer sign of l.808, l.897 and l.899 (`<` to `<=`) |
+| `bombardier-edges.test.ts` | 10 (3) | 5: the bag holds a mark a signature answered beside the rings to the tick before its end and not from the tick it ends; 6: a Rise again in the tell spends that mark with the rings and empties the bag; 7: a beat in the place of the loop's first Keg Lob: no keg is thrown through the attack after it | 937:8, 1039:28, 1658:6; by hand `<` to `<=` in the filter of l.937 and the lines l.1656 and l.1657 dropped |
+| `roles-waits.test.ts` | 29 (5) | 4: on the five roles, a hit its signature answers with a beat, told in its opening, ends the opening on that tick: the beat's tell begins and nothing stands open | marksman.ts 909:49; by hand the same line of `cut` in bombardier.ts l.1208, skylord.ts l.908, warlord.ts l.852, runner.ts l.910 |
+
+Test 3 of `marksman-edges.test.ts` was rewritten on a helper it shares with test 6 (`longLeap`); it holds
+what it held.
+
+**THE RING ELSEWHERE, the finding of this head.** The roles' fixture locks every ring about the world's
+middle (`role-helpers.ts`), where a sum that takes the ring's place away and one that adds it are the
+same sum. In the game the ring locks where the rider is. So every sum of the form `- ring.x`, `- ring.y`
+in my files was tried with a plus against the new file (MEASURED, 6:31 to 6:38 PM MT, in the copy, the
+proofs of the other files beside it, so its seconds are not figures): 43 places.
+- RED on the new file, 20: marksman.ts l.798, l.799; skylord.ts l.1534 (both); warlord.ts l.1229 (both);
+  runner.ts l.272 (both); role.ts l.528, l.529, l.592, l.593, l.608 (both), l.611, l.612, l.655, l.656,
+  l.716, l.717.
+- GREEN on the new file and held by test 6 of the Marksman's: marksman.ts l.808 (both).
+- GREEN on the new file, NOT HELD by it, 21: marksman.ts l.1121 (both); warlord.ts l.701 (both), l.1545,
+  l.1823 (both); runner.ts l.337, l.338; beat.ts l.626 (both); role.ts l.704, l.705, l.856 (both), l.858
+  (both), l.1126 (both), l.1230, l.1231. STATED by reading: each is a hold at the ring's wall or a search
+  of the ground with solids on it; the new test's fight has no solid and its rider stays at a share of
+  the ring's reach, so none of them is reached there. They were NOT tried against the wider list: whether
+  a test of a land's ring holds them is UNKNOWN. This is what is left for a head after this one.
+
+**NOT HELD, each named** (STATED by reading and by a probe of the data's ticks, never committed; no test
+stands for any; none is proven either way):
+
+| Place | The change | Why I read it as no change of what the role does |
+| --- | --- | --- |
+| bombardier.ts 1410:50 | `c.count - l.thrown` to `+` | by the data all the kegs of a Keg Lob are thrown inside its tell, so where the line is read both sums give the same tick |
+| marksman.ts 819:13 | `whole > 0` to `>=` | a leap of no length: the quotients are no number, the cut is not less than nought, nothing is written; a test of it was written, was green both ways and was taken out |
+| marksman.ts 1032:108 | a plus to a minus in the burst's last end | the sum is written over on the tick the next line shows, or the burst is cancelled; it differs only where a strike is as long as a tell, and by the data it is not |
+| marksman.ts 1225:28 | `own.burst.cancelled = true` to `false` at a signature's rest | the attack is `''` at rest and the next burst lays its bag anew |
+| skylord.ts 847:4 | `own.attack = ''` dropped | the rest and the next step both write it themselves |
+| skylord.ts 867:10, 907:6 | `own.crashed = false` dropped | the word `crashed` of its bag is written and read by no line of `src/` (tests alone read it); at l.867 the joint is asked only where no crash stands |
+| skylord.ts 987:4 | `own.dive = 0` dropped | the dive is nought wherever a drop begins (tried by hand: green) |
+| skylord.ts 1229:6 | `own.from = ...` dropped | `from` is not read in the flight to the middle |
+| skylord.ts 1348:67 | `!== 'strike'` to `===` | by the data a fall's cue begins inside the tell, before the strike's ticks are reached |
+
+Beside the sample, warlord.ts l.2193 (`setOpen(..., false, ...)` to `true` in its `rest`, a signature's
+rest laid in an opening) was tried by hand against `roles-waits.test.ts`: GREEN, not held. Its sisters in
+the other four roles' `rest` (bombardier.ts l.1663, marksman.ts l.1229, skylord.ts l.1725, runner.ts
+l.1578) and warlord.ts l.1442, runner.ts l.1165 were NOT tried.
+
+**The boss builder's word of 6:30 PM MT, for knowledge** (nothing of this head): his frame's door
+`committedOf` asks `role.committed?.(...)` of my roles and answers false through the whole entry itself;
+in a walk, a rest, a recovery or an opening of a giant or the Breaker his door answers true while a
+hazard of the body's own still stands, where mine answers false in every phase but a tell and a strike.
+The lead's br181 of 6:35 PM MT: the entry is committed, by LR67, laid by the boss builder in the frame's
+door; nothing of mine changes for it.
+
+**NOT RUN, named.** The whole `npm test` and `npm run build` (rule T51; no src changed). The slow files of
+`tests/sim/boss`; every test outside `tests/sim/boss` but the wider list's; every stored ride. So a
+survivor here means "no fast test of the boss folder catches it", not "no test of the repo does". Of the
+three files 120 places of 2,351 are tried by this seed (the first sweep's sample of them is in its own
+entry below); the rest are not swept. `role.ts` and `beat.ts` got the first sweep and the ring's sums
+alone.
+
+**ONE SHEET: what a player would have met, had one of the held changes been made by mistake** (nothing a
+player sees changes by this head):
+- Any of the five, in any fight whose ring is not about the map's middle (every fight): a body sent
+  toward the wrong side of the ring, a wall found where none is, a gate or a mark laid off the ring.
+- Any of the five, struck in its opening where the land answers the blow with a beat: it would have
+  stood open through the beat's tell.
+- The Skylord: a drum that rolls askew stopped by a block behind it, or not by one ahead; no opening
+  after a beat that took the place of its last attack; a second stand asked of nobody after a stand
+  before a Swoop; a block told from the ground; a lane of a dive gone at its first hit.
+- The Marksman: a leap that lands outside the ring; marks cleared by a stagger on the very tick they
+  go live, so a shot told and never fired.
+- The Bombardier: three kegs thrown in the tell of an attack that is no Keg Lob; a mark of the land
+  beside its rings kept in its bag after it is over, or after a Rise again.
+
+**PICKS: 0.** `node tools/picks.mjs --check` names no line of the five files. `node tools/skips.mjs
+--check` exit 0 (146 places, 146 rows): no test of these is skipped, todo or expected to fail.
+
+
 ## J2: THE THIRD HEAD OF THE SWEEP, SEED 2 OF THE WARLORD AND THE RUNNER; ONE NEW FILE AND TWO GROWN, NO SRC CHANGED (the lead's br179 of 5:43 PM MT, Dec 10, 2026: "YES, a third head, the same way, as you laid it out. A fault of the game stays one line to its owner, the keeper and me, never a cure by your hand"; written 5:47 PM MT, Dec 10, 2026)
 
 ONE head over d0c4dc8a1c374fdb0796a87a0d2bcb7610da74fd: tests alone and this record. No file of `src/` is
