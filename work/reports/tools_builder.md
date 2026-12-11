@@ -1,5 +1,45 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O2789: THE ROAD OF THE TWO LOADS RIDDEN AGAIN IN A REAL BROWSER ON MAIN 567ee9a4, AFTER THE CURE 1b49b243: SEVEN RIDES OF SEVEN STAND PAINTED, NONE STOPPED (the lead's tb215). Dec 11, 2026, 2:14 PM to 2:30 PM MT. NO FILE OF THE REPO CHANGED.
+
+THE ORDER. The lead's tb215 (2:14 PM): "O2789: your ride in a real browser first: seven rides on mains built page when your seat is free (the cure 1b49b243 lies under main)." With it: b8e346a5 is taken for the seventh in e797da2c's place; O1934 is CLOSED on tests/tools/after-push.test.ts.
+
+### Laid and built
+
+Main 567ee9a466656a93f6da0c69238ac5473a6f54e5, detached, on K1's road (free 5,830 MB; the cut's md5 d44cde70…; 25 paths apart from my head, every id of main held; checkout under the flag exit 0; the API names the same sha as main). `npm run build`, alone: exit 0, 2:15:51 to 2:16:51 PM, dist/ 1,037 files, 162,328,406 bytes.
+
+### What was ridden
+
+The scratch of Dec 10 was no longer on my seat; written again as `/tmp/g/load/two-loads-ride.mjs` (158 lines, sha256 2a69975970feac4c…, NOT in the repo). As before: dist/ by tools/browser.mjs (`serveDist`, `launch`: chromium 159.0.8154.6, drawing by software, SwiftShader), the page `?mode=live&window=wide` as tests/app/true-window.mjs opens it, a fresh save, every press the mouse's click on the middle of the control's box but the press that leaves a results screen.
+
+1. menu.title.ride: the first ride of LA1.1, ended by Victory; two levels of land 1 are open.
+2. THE PLAIN ROAD to each level (level_select, menu.map.enter, the seal, menu.land.start, menu.loadout.ride_out): the wait from the press until the ride's state stands; ended by Defeat.
+3. THE ROAD: seal_1, START, RIDE OUT (`core.asking()` true); Escape; Escape; seal_2, START, RIDE OUT. Read at once and three seconds on: the screen, `state().meta.start.level`, the tick, `world()`, the page's throws, the console's errors; then a still of the window.
+
+`--slow=3000 --gap=400`: every file of assets/la1/ held 3,000 ms from the road's first RIDE OUT, 400 ms before each press.
+
+### MEASURED, alone on the seat, 2:21:36 to 2:29:03 PM
+
+| ride (start, MT) | line | plain wait LA1.1 / LA1.2 | second RIDE OUT after the first | files of la1 answered of asked by then | second asking answered after its press | three seconds on |
+|---|---|---|---|---|---|---|
+| a1, 2:21:36 PM | unslowed, no gap | 1,144 / 1,194 ms | 925 ms | 11 of 11 | 1,029 ms | LA1.2, tick 68, painted, faults [] |
+| a2, 2:22:37 PM | unslowed, no gap | 1,175 / 1,175 ms | 927 ms | 11 of 11 | 1,035 ms | LA1.2, tick 63, painted, faults [] |
+| a3, 2:23:38 PM | unslowed, no gap | 1,057 / 1,265 ms | 940 ms | 11 of 12 | 1,054 ms | LA1.2, painted, faults []; the page's own Pause at tick 37 |
+| a4, 2:24:36 PM | unslowed, no gap | 1,145 / 1,189 ms | 891 ms | 11 of 11 | 1,107 ms | LA1.2, tick 67, painted, faults [] |
+| a5, 2:25:30 PM | unslowed, no gap | 1,139 / 1,247 ms | 685 ms | 11 of 11 | 1,041 ms | LA1.2, painted, faults []; the page's own Pause at tick 8 |
+| s1, 2:26:29 PM | 3,000 ms a file, gap 400 ms | 1,157 / 1,052 ms | 2,324 ms | 0 of 1 | 16,821 ms | LA1.2, tick 63, painted, faults [] |
+| s2, 2:27:47 PM | 3,000 ms a file, gap 400 ms | 1,161 / 1,210 ms | 2,342 ms | 0 of 1 | 17,026 ms | LA1.2, tick 62, painted, faults [] |
+
+- SEVEN OF SEVEN: the ride of LA1.2 stands and steps, `world()` says `painted: true, faults: []`, the page threw 0 times, the console held 0 errors, in each. No plate of a stopped ride, no field drawn flat. On main before the cure (Dec 10, 57b00891) seven of seven such rides stopped on the plate at tick 0.
+- THE STILLS three seconds on: the five that ride hold 215,614 to 215,642 colours against the plain road's 215,623 and 234,814 (rides a3, a1, a4); the two under the Pause hold 96,068, as the plain road's own stills under a Pause. Sheet: `/tmp/g/load/out/two-loads-on-main-567ee9a4.png` (2,880 x 866, sha256 e9c68085cb24cb62…), SEEN by me; sent to the lead. Not committed.
+- INSIDE THE WINDOW? The slowed two: yes, MEASURED (0 files of the first asking answered at the second press). The unslowed five: the second press came 685 to 940 ms after the first, under the plain wait of LA1.1 in the same sitting (1,057 to 1,175 ms), and the first asking was still asking at the Escape (`core.asking()` true); no door of the page says "the first load has come", so for these five it is an INFERENCE from the two figures, STATED. A trial ride before the seven (r1, 2:20 PM: 492 ms after, 6 of 6 files) stood painted too; thrown out of the count because my still at once made the page pause itself.
+- BESIDE THE ROW, A SIGHT, NOT OF THE TWO LOADS: the page's own Pause ("The game stalled and paused itself", src/app/core.ts l.2944 to l.2962: a single frame over the plan's half second in a running field) stood three seconds on in 7 of 21 rides of the seven sittings: 5 of 14 plain rides and 2 of 7 road rides, with no still taken before it; the frames were 0.52 to 0.57 s, at ticks 8 to 56. Software drawing on this seat; UNKNOWN on a real card. The sight of row O794 (K1's), no new row asked by me.
+- Every figure is of my probe: STATED until a test holds it. The two tests of main that hold the cure (tests/world/sheets/two-loads.test.ts, tests/app/two-rides-one-land.test.ts) were NOT RUN by me.
+
+NOT RUN: `npm test`; the other three windows; a touch window; the graphics card; a player's own line.
+
+After: tree clean at 567ee9a4 detached (`git status --porcelain --no-renames` 0 lines), dist/ is main's; free 5,767 MB.
+
 ## LOT EJ READ (fifteen rows of my unit against main 567ee9a4); A FIND: O2896 and O3018 lay in no round; the one head for the seventh is now b8e346a5. Dec 11, 2026, 12:58 PM to 1:46 PM MT
 
 ### The sixth's new head 2adb5d4b, for the landing builder (12:58 PM to 1:15 PM)
