@@ -616,7 +616,7 @@ export function createCore(options: CoreOptions): Core {
   /** The family of the controller's caps: the setting's, or with the setting on its own the attached controller's (src/app/inputs/gamepad.ts, `promptsFamily`). */
   const capsFamily = (): string => promptsFamily(String(store.setting(GAMEPAD_PROMPTS)), attached.controller ? attached.pad : undefined);
   /** The bindings as the app hands them: the controller's list in the family of caps that stands (`heldIn`). */
-  const handed = (): Bindings => heldIn(bindings, capsFamily());
+  const handed = (): Bindings => ({ ...heldIn(bindings, capsFamily()), attached });
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
   let playback = false;

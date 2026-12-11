@@ -9,7 +9,7 @@ import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
 import { TURN } from '../../ui/binders/g2/turn';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
-import { DEVICES as REMAP_DEVICES, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
+import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
 import type { Device, RemapView } from '../../ui/binders/remap_keys';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
@@ -89,6 +89,14 @@ export class Focus {
    */
   private left: { screen: string; id: string } | null = null;
   /**
+   * The row of the Settings whose press opened another screen (`into`), kept until the Settings stand again:
+   * see `leaves`. `fresh`: the last press has had no picture since, so the screen that stands next is the one
+   * it led to. `stood`: the screen of the last picture.
+   */
+  private opened: { screen: string; id: string; into: string } | null = null;
+  private fresh = false;
+  private stood = '';
+  /**
    * What on() would answer now, and nothing stored: the control a Confirm would land on. For a reader that must
    * not move the focus (Game.focus(), the proof's reading): on() is called at a picture and at a press only.
    */
@@ -103,6 +111,10 @@ export class Focus {
     // After the view of a land that did not load: the control that was pressed, where its screen stands again.
     const back = this.back;
     if (back !== null && screen.id === back.screen && live.some((c) => c.id === back.id)) return back.id;
+    // After a screen a row of the Settings opened: that row, where the Settings stand again straight after
+    // the screen it opened (`leaves`; a picture told before this reading has set it by `sees` already).
+    const opened = this.opened;
+    if (opened !== null && screen.id === opened.screen && this.stood === opened.into && live.some((c) => c.id === opened.id)) return opened.id;
     const kept = screen.id === this.screen && this.id !== null && live.some((c) => c.id === this.id);
     // THE FOCUS RETURNS WHERE A PROMPT TOOK IT FROM (game-plan/GAME-PLAN-settings.md l.316, of a prompt of the
     // Settings: "Confirm follows the prompt and Back returns to the focused row"; floor reader 7's fault 10, the
@@ -143,7 +155,20 @@ export class Focus {
     // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
     // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
     // its first control that is not of the header (Back, the gear, a panel's X), so Confirm never leaves by Back.
-    return kept ? this.id : (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
+    if (kept) return this.id;
+    // REMAP KEYS OPENS ON ITS FIRST SLOT (game-plan/GAME-PLAN-settings.md l.314: "Focus order: top-to-bottom,
+    // left-to-right matching visual layout"; floor reader 7's fault 14; the screens app builder's form of
+    // Dec 10, 2026, 8:19 PM MT: "on Remap keys the focus opens on the first slot of the first row, never on
+    // RESET TO DEFAULTS"). The carried files of the view name `RESET TO DEFAULTS`, the button drawn lowest,
+    // before the list, so by the pick above it was the first: a Confirm given as the view opened, or as a
+    // prompt went whose slot the focus could not go back to, took every set key with no question asked. On
+    // the screens of Remap keys (`PROMPT_OVER`) the first control is the first slot that takes a press, in
+    // the order the list holds its rows; under the capture prompt no slot takes one, and the pick above
+    // stands (CANCEL). PICK: kept to those screens, as the rule of `left` is and for its reason (the proof's
+    // follower keeps the rule of Dec 3). To undo: these two lines out.
+    const slot = PROMPT_OVER.includes(screen.id) ? live.find((c) => isRemapSlot(c.id)) : undefined;
+    if (slot !== undefined) return slot.id;
+    return (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
   on(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
@@ -163,7 +188,42 @@ export class Focus {
    * view of a land that did not load. A press on that view is not the press that led to it.
    */
   press(screen: ScreenNow, id: string): void {
-    if (screen.id !== LAND_REFUSED) this.pressed = { screen: screen.id, id };
+    if (screen.id === LAND_REFUSED) return;
+    this.pressed = { screen: screen.id, id };
+    this.fresh = true;
+  }
+  /**
+   * THE FOCUS RETURNS TO THE ROW OF THE SETTINGS THAT OPENED A SCREEN (game-plan/GAME-PLAN-settings.md l.316:
+   * "Closing a modal restores focus to the exact button or grid tile that opened it", the Delete save confirm
+   * and the Import preview named; l.71, of the Credits: "When opened from Settings, Back returns to that
+   * caller"; the lead's ruling of Dec 4, 2026, 6:56 PM MT, (2), above; floor reader 7's fault 15; the screens
+   * app builder's form of Dec 10, 2026, 8:19 PM MT: "after Back from a screen a row of Settings opened, the
+   * focus is on that row: the `pressed` record of Focus is there for it ... widen it past the view of a land
+   * that did not load"). The Settings, standing again, were a new screen to the focus: it fell on the first
+   * tab of the rail, the player's place was lost, and a Confirm opened another group.
+   * Told at every picture, before the rest of `sees`. A press on a control of the Settings that no picture
+   * has followed, with another screen standing now, is the press that opened that screen: it is kept with
+   * the screen it opened. The way back itself (`BACK`) opens nothing and is not kept. When the Settings stand
+   * again straight after that screen (by Back, by CANCEL, however it closed), the focus is on the control
+   * pressed, where it still takes a press; when they stand again after any other screen (a save deleted, the
+   * Title, the gear) they are new, and nothing is kept either way. A screen opened from that screen and
+   * closed onto it changes nothing: the way to the Settings is still through it.
+   * PICK: kept to the Settings (`RETURNS_TO_ROW`), the screens app builder's word of the same mail ("where a
+   * rule would turn it red, keep the rule to the screens it is about"): the proof's follower
+   * (tools/playproof.mjs, the tools' file) takes the first control of every new screen. To undo: the call in
+   * `sees` and the line of `peek` out.
+   */
+  private leaves(screen: ScreenNow): void {
+    const from = this.stood, fresh = this.fresh, pressed = this.pressed, opened = this.opened;
+    this.stood = screen.id;
+    this.fresh = false;
+    if (screen.id === from) return;
+    if (opened !== null && screen.id === opened.screen) {
+      if (from === opened.into) { this.id = opened.id; this.screen = screen.id; }
+      this.opened = null;
+    } else if (fresh && pressed !== null && pressed.screen === from && pressed.id !== BACK && RETURNS_TO_ROW.includes(from)) {
+      this.opened = { screen: pressed.screen, id: pressed.id, into: screen.id };
+    }
   }
   /**
    * The screen that stands, told at every picture whichever device leads (the keys' own readings tell it too).
@@ -171,6 +231,7 @@ export class Focus {
    * it is the screen of that press, has its focus on the control pressed; and nothing of it is kept after.
    */
   sees(screen: ScreenNow): void {
+    this.leaves(screen);
     if (screen.id === LAND_REFUSED) { this.back = this.pressed; return; }
     if (this.back === null) return;
     if (screen.id === this.back.screen) { this.id = this.back.id; this.screen = screen.id; }
@@ -194,6 +255,8 @@ export class Focus {
 
 /** The screens whose prompt is laid over their own list, dimming the control that opened it (src/ui/binders/remap_keys.ts, `RemapView.listening`). */
 const PROMPT_OVER: readonly string[] = REMAP_SCREENS;
+/** The screens whose rows open a screen and have the focus back when it closes (`Focus.leaves`). */
+const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
 
 /** The controls of the Settings' sliders: the rows of the plan's table that are ranges. */
 const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range').map((r) => settingControl(r.setting));
