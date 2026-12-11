@@ -16,7 +16,8 @@ import type { OutfitView } from '../../ui/binders/outfitter';
 import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
 import type { Device, RemapView } from '../../ui/binders/remap_keys';
 import { screens as REFUND_SCREENS } from '../../ui/binders/refund_confirm';
-import { RESUME, screens as RESUME_SCREENS } from '../../ui/binders/resume_panel';
+import { CANCEL as DISCARD_CANCEL, RESUME, screens as RESUME_SCREENS } from '../../ui/binders/resume_panel';
+import type { ResumeView } from '../../ui/binders/resume_panel';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
@@ -699,6 +700,17 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // with that word of the page (the lead's ruling fr7w; the screens app builder's word of Dec 11, 2026,
       // 2:58 AM MT: "your pick of the wait and wait-back's pause are yours to settle in the same head").
       if (intent.kind === 'pause' && core.state() === null) return 'none';
+      // BACK ON THE DISCARD RUN CONFIRM CANCELS IT, AND THE PANEL STANDS (exact rules I4,
+      // game-plan/GAME-PLAN-exact-rules.md l.147: "On a menu press once to close the deepest open detail first";
+      // its table: "Discard run confirm | Resume panel of a run this build cannot read | Cancels and keeps the
+      // run where it was (LR390)"; tests/app/discard-prompt-back-cancels.test.ts). The confirm is a moment of
+      // the panel's own screen, and the panel's reducer answers Back with nothing while it is open, so Back
+      // went the way of the screen: the confirm and the panel closed together and the Loadout stood. The ride
+      // was kept either way.
+      // PICK: said here, as the Pause's prompts are above (`PROMPT_CANCEL`), and not in the panel's reducer
+      // (src/ui/binders/resume_panel.ts, the screens app builder's): the confirm draws no Back arrow, so every
+      // Back a player has comes by this line. To undo: this line out, and the import of the panel's CANCEL.
+      if (RESUME_SCREENS.includes(screen.id as (typeof RESUME_SCREENS)[number]) && (core.view() as ResumeView).discarding === true && has(DISCARD_CANCEL)) return core.act(DISCARD_CANCEL);
       // On a screen of the menus the key, the button and the Back arrow take one route (game-plan/SCREENS-menus.md l.571).
       return core.act(BACK);
     default: return 'none';
