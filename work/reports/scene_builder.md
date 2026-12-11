@@ -5,6 +5,29 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## R181'S CURE, THREE WORKING PICTURES, TWO ROWS TO CLOSE (the lead's sc70, sc71, sc72; rule 24; written Friday Dec 11, 1:26 PM, 2026 MT)
+
+Main 567ee9a4. This head brings the record alone, over b3c4ac56.
+
+(a) R181, HANDED IN: 18f1273d050e45ef30e11ebb423964f98b5353a9 on agent/scene-r181 (RED 820758aa, MERGE 7ff9cab4 of the contract's 327f8eb7 under 0d63c079). Files: src/scenes/level/gone-barriers.ts, tests/scenes/level/barrier-end-word.test.ts.
+- MEASURED: RED 3 failed, 4 passed of 7, tsc 0. CURE 7 of 7; the scenes' whole set 349 files, 347 passed, 2 skipped, 0 failed; tsc 0.
+- NOT RUN: the whole list, pipeline, packer, paint, the cut 79d1ef0f itself. MANIFEST not moved; no ride moved, none stored.
+- PICK: a row told sunk has the state sunk and sinks where it stood; told shattered it lies flat; told moved, no gone item. Undo: the table BARRIER_END in gone-barriers.ts.
+- PICK (working, sc71): LOWERED_IS_SPENT stays false; it holds today's picture of a lowered row until the lords' rows say sunk, then it is turned. Undo: the switch.
+- PICK: no record commit rode 18f1273d (it would clash at the join); this entry is its record.
+
+(b) THREE WORKING PICTURES (sc70 (2)): working looks, NOT approved, NOT judged.
+- PICK: each is a still of the built scene's own page; no model was called. So no take, no tripwire count, no row of ASSETS.md. Reason: ASSETS.md l.3 asks a row for each generated picture kept. Undo: on the lead's word the leaves go into the tree with rows.
+- Originals and leaves are kept under out/work/scene/ (not in the tree), sha256 by their first 16.
+- O617, the entry marks' neutral cue: stored ride judged/la1-10-all-seed-20261203-ipad.json, world tick 18262, the iPad. Original looks/o617-entry-ipad-tick-18262.png 8177130eff154aae; leaf 73f51a358ea152a0. SEEN: four pale broken rings inside the ring's rim, each in three arcs with a dark edge. MEASURED: 4 marks at once; errors 0, pack faults 0.
+- O945, the chest's ring: stored ride judged/la1-1-none-seed-20261202-wide.json, world tick 26211, the computer; the world stands while the ring lives 39 gate steps. Originals looks/o945-chest-wide-tick-26211.png 05b4df5952d5fdbe, -on-12.png 4ad132fd89226dce, -on-24.png fa8535f964ad5944; leaf cf6c22157fde61cf. SEEN: a green spark at the rider at step 0, smaller and higher at step 12, gone at step 24; no ring shape is read at this size. The cards are the app's and are not on the dev page.
+- O781, a box mark: no box mark was found in the two stored rides of Land 1, so it is laid by hand with src/scenes/level/dev/lane-still.mjs and point-still.mjs, the computer. Originals lane/lane-wide-tell-200.png 8d606bfc72762542, lane-wide-live-quarter-200.png c31cac5b69847b7b, lane-wide-live-three-quarters-200.png 9f1ae0eabd36b7d0 (stand-in ground); point/point-wide-tell-painted-400.png 847cf8405ca127e9, point-wide-live-painted-400.png 32fbe3e368511643 (packs); leaf 8d07cd83c3c93938. SEEN: the lane is a box with square ends, told dark and struck pale; the box with no length is drawn at its own middle only, a round mark within 49.7 px, nothing as wide as the box (the order named at point-still.mjs l.2); the other pale red shapes in that still are the demo state's own marks. MEASURED by point-still.mjs: 7725 pixels differ from no hazard, the farthest 49.7 px from the middle, the box's half width 230.4 px.
+- NOT DONE: no still of the upright or sideways phone; no box mark from a played ride.
+
+(c) O281 (R36) and O333 (R48): my yes to close for the build, said to the keeper at 1:13 PM on floor reader 10's ask.
+
+(d) Rule 24 (6): the keeper holds no further row of mine that waits on nothing (his mail of 10:54 AM). Waiting: LOWERED_IS_SPENT on the lords' rows; O3080 (agent/scene-first-boxes 77bcefaa) on the lead's word on O3094; O3049 on the planning side.
+
 ## O2045: THE MUSTER LINE'S ROW LAID AS A BOX HAS ITS BAND (the boss roles builder's mail of Dec 11, 10:10 AM MT; the lead's sc69; written Friday Dec 11, 10:46 AM, 2026 MT)
 
 Line agent/scene-muster-box over agent/scene-death-fire 215a36f6 (over main 567ee9a4). RED d57c0399a9d0f234d8b991039602d443b3505eb3. CURE 0dc9c82bad3cec0e3cbed640376c8665646c381b.
