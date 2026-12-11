@@ -386,11 +386,21 @@
 // O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
 // as its tool writes it, leads the round after and takes the mark and the row out.
 //
+// ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o3019 over the scaffold builder's 42bdfe3a, by
+// the keeper's row O3019 and the app builder's yes of 12:42 AM MT): 2 places new, the two `it.fails` of
+// tests/app/banner-over-head.test.ts (the save's banner lies over the head word of the Victory on both phones
+// and of the Pause on the sideways phone, and over the prompt's crest in every window; the banner's law is
+// ruled to stay, the lead's sb43). The first place is three tests, the second eight: the name is made for each
+// screen and window it stands on. The owner is READ, confirmed by no owner: the builder of the build's own
+// composed files (pipeline/compose/README.md), whose room under the banner takes the marks and the rows out.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
+  { file: 'tests/app/banner-over-head.test.ts', how: 'it.fails', name: 'OWED 1 (row O3019), ${screen}, ${window}: no word of the prompt has its ink under the banner', owner: 'screens_helper_2', lifts: 'row O3019 of the keeper\'s list (the save\'s banner over a prompt\'s head word and crest): the room under the banner in the composed forms of the Pause and the Victory takes the mark and the row out' },
+  { file: 'tests/app/banner-over-head.test.ts', how: 'it.fails', name: 'OWED 2 (row O3019), ${screen}, ${window}: no piece of the prompt\'s crest lies under the banner', owner: 'screens_helper_2', lifts: 'row O3019 of the keeper\'s list (the save\'s banner over a prompt\'s head word and crest): the room under the banner in the composed forms of the Pause and the Victory takes the mark and the row out' },
   { file: 'tests/app/first-hand-lesson-windows.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2673 (${no}. ${cell}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'O2747 of the mappers\' list (KNOWN-ITEMS l.89 cannot hold by the shift alone: the cells the shift of O2673 cannot hold; the lead\'s ruling of Dec 10, 2026, 11:08 AM MT): a cell is lifted when the hand\'s composing gives the room (the composing of level_up.py carried into the build, not ordered) or when the planning carries a file that holds the plate (teach_second_hand_* with a tools\' plate); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
