@@ -21,6 +21,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { createServer } from 'vite';
+import { overlay, overlayFacts } from '../../floors/dev/overlay.mjs';
 import { args, at, config } from '../../../../tools/lib.mjs';
 import { launch } from '../../../../tools/browser.mjs';
 
@@ -44,17 +45,20 @@ const QUALITY = 0.92;
 const PNG = Boolean(a.png);
 const PAGE = '/tests/world/light/dev/light.html';
 
+/** --overlay <folder>: another's head's src/ served over this tree's (tests/world/floors/dev/overlay.mjs). */
+const OVERLAY = typeof a.overlay === 'string' ? a.overlay : undefined;
 const server = await createServer({
   configFile: false, root: at('.'), logLevel: 'error',
   server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
   optimizeDeps: { entries: ['tests/world/light/dev/light.html'] },
   cacheDir: at('out/work/light/.vite'),
+  plugins: overlay(OVERLAY),
 });
 await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}`;
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 const { width, height } = cfg.windows[name];
-const facts = { made: `node tests/world/light/dev/light-film.mjs ${process.argv.slice(2).join(' ')}`, browser: version, drawing, ride: a.ride, window: name, width, height, from: FROM, steps: STEPS, lead: LEAD, ways: {} };
+const facts = { made: `node tests/world/light/dev/light-film.mjs ${process.argv.slice(2).join(' ')}`, browser: version, drawing, ride: a.ride, overlay: overlayFacts(OVERLAY), window: name, width, height, from: FROM, steps: STEPS, lead: LEAD, ways: {} };
 try {
   for (const way of WAYS) {
     mkdirSync(at(`${OUT}/${way}`), { recursive: true });
@@ -71,6 +75,8 @@ try {
     await page.evaluate((f) => window.lightDev.startRide(f), RIDE);
     const world = await page.evaluate((b) => window.lightDev.world(b), BASE);
     if (!world.stood) throw new Error(`the pack of ${world.level} did not stand: ${world.faults.join('; ')}`);
+    // --no-walls: no wall of the map is painted (the keeper's row O3094: where a mark's paint lies under it)
+    if (a['no-walls']) facts.noWalls = await page.evaluate(() => window.lightDev.noWalls(true));
     await page.evaluate((t) => window.lightDev.rideTo(t, 0), FROM - LEAD - 1);
     const own = await page.evaluate(() => window.lightDev.look());
     if (way === 'plain') {

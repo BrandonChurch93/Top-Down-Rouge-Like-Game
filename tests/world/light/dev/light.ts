@@ -30,8 +30,11 @@ import type { ReplayFile, Sim } from '../../../../src/sim/index';
 import { createLevelScene } from '../../../../src/scenes/level/index';
 import { levelId } from '../../../../src/sim/contract/data';
 import { levels, settingNumber } from '../../../../src/data/index';
-import { install, packOf } from '../../../../src/world/index';
+import { ANY, install, lookFor, packOf, register } from '../../../../src/world/index';
+import * as sceneKinds from '../../../../src/scenes/level/kinds';
+import { MAP_WALL_FOOT } from '../../../../src/world/floors/walls';
 import type { WorldDoor } from '../../../../src/world/index';
+import type { WorldPainter } from '../../../../src/contracts/world';
 import { landLook } from '../../../../src/core/look/index';
 import type { LandLook } from '../../../../src/core/look/index';
 import { createLevelLight } from '../../../../src/world/light/index';
@@ -48,6 +51,8 @@ top.addChild(scene.root);
 scene.resize(width, height);
 let run: Sim | null = null;
 let door: WorldDoor | null = null;
+/** The walls' painters kept while no wall is painted (`noWalls`). */
+let hidWalls: { game: WorldPainter | null; foot: WorldPainter | null; on: boolean } | null = null;
 /** A stored ride in hand: its taps by the step they are given at, and the steps played. */
 let ride: Map<number, ReplayFile['inputs']> | null = null;
 let played = 0;
@@ -237,6 +242,51 @@ const lightDev = {
     }
     return { runs, crowd };
   },
+  /**
+   * Play the stored ride on to its step `to` and say which danger marks reach a wall of the map (the keeper's
+   * row O3094, the scene builder's word of Dec 11, 2026, 4:45 AM MT: "a mark of the ground WITHOUT the walls'
+   * clip whose grown circle reaches a wall of the map"). A reading of this page's own, for finding a step to
+   * draw; it draws nothing and no test holds it. For every hazard that is told or live: its printed footprint
+   * where it carries one, else the shape that hurts (a hole filled); its place and its farthest reach from
+   * there, grown by the plan's outset of the paint (`mark_paint_outset_L`); the bound of the legal ground
+   * (`state.field.bounds`) it passes, by how much at the most, and whether that bound's line crosses the view
+   * beside the mark. One row a hazard and a side: the first and the last step it passed there.
+   */
+  wallMarks(to: number): { marks: number; rows: { id: number; owner: string; attack: string; kind: string; clip: string | null; side: string; from: number; to: number; pastL: number; inView: boolean; phaseAtDeepest: string; step: number; x: number; y: number; reach: number }[] } {
+    const sim = need();
+    if (!ride) throw new Error('No stored ride: call startRide first');
+    const outset = settingNumber('mark_paint_outset_L');
+    const rows = new Map<string, { id: number; owner: string; attack: string; kind: string; clip: string | null; side: string; from: number; to: number; pastL: number; inView: boolean; phaseAtDeepest: string; step: number; x: number; y: number; reach: number }>();
+    const seen = new Set<number>();
+    for (; played < to && sim.state.run.end === null; played++) {
+      scene.tick(sim.state, sim.step(ride.get(played) ?? []).events);
+      const s = sim.state, b = s.field.bounds, v = s.view;
+      for (const h of s.hazards) {
+        if (h.phase === 'spent') continue;
+        seen.add(h.id);
+        if (!b) continue;
+        const q = h.mark !== undefined && h.mark.kind !== 'none' ? h.mark.shape : h.shape.kind === 'holed' ? h.shape.of : h.shape;
+        let x = 0, y = 0, far = 0;
+        if (q.kind === 'circle') { x = q.x; y = q.y; far = q.r; }
+        else if (q.kind === 'ring' || q.kind === 'sector') { x = q.x; y = q.y; far = q.rOuter; }
+        else if (q.kind === 'capsule') { x = (q.x0 + q.x1) / 2; y = (q.y0 + q.y1) / 2; far = Math.hypot(q.x1 - q.x0, q.y1 - q.y0) / 2 + q.r; }
+        else { x = q.x; y = q.y; far = Math.hypot(Math.hypot(q.hx, q.hy), q.w); }
+        const reach = far + outset;
+        const sides: [string, number | null, number][] = [['x0', b.x0, x - (b.x0 ?? 0)], ['x1', b.x1, (b.x1 ?? 0) - x], ['y0', b.y0, y - (b.y0 ?? 0)], ['y1', b.y1, (b.y1 ?? 0) - y]];
+        for (const [side, at, gap] of sides) {
+          if (at === null || gap > reach) continue;
+          const along = side[0] === 'x' ? Math.abs(at - v.x) < v.w / 2 && Math.abs(y - v.y) < v.h / 2 : Math.abs(at - v.y) < v.h / 2 && Math.abs(x - v.x) < v.w / 2;
+          const key = `${h.id} ${side}`;
+          let row = rows.get(key);
+          if (!row) { row = { id: h.id, owner: h.owner, attack: h.attack, kind: q.kind, clip: h.clip ?? null, side, from: played + 1, to: played + 1, pastL: -1, inView: false, phaseAtDeepest: h.phase, step: played + 1, x, y, reach }; rows.set(key, row); }
+          row.to = played + 1;
+          if (along && (!row.inView || reach - gap > row.pastL)) { row.inView = true; row.pastL = reach - gap; row.phaseAtDeepest = h.phase; row.step = played + 1; row.x = x; row.y = y; row.reach = reach; }
+          else if (!row.inView && reach - gap > row.pastL) { row.pastL = reach - gap; row.phaseAtDeepest = h.phase; row.step = played + 1; row.x = x; row.y = y; row.reach = reach; }
+        }
+      }
+    }
+    return { marks: seen.size, rows: [...rows.values()] };
+  },
   /** The added laying on or off (R2's `more`); what it is now. On the scene's own door, off hands it the light without that line. */
   added(on: boolean): boolean { ADDED = on; return ADDED; },
   /** The app's way in, whole: `install(base)` once, then the door's `enter` of the run's own level. */
@@ -246,6 +296,28 @@ const lightDev = {
     const ready = await door.ready;
     const stood = await door.enter(level);
     return { level, pack: packOf(level), ready, stood, faults: [...door.faults()] };
+  },
+  /**
+   * NO WALL OF THE MAP IS PAINTED from here on (the keeper's row O3094: where a mark's paint lies with no
+   * wall's picture over it). After `world`: the walls' painters the door named are kept and a painter that
+   * lays nothing is named over every form of the wall (a named painter stands in the stand-in's place too, so
+   * a land on stand-ins loses its wall as well). `on` false hands the walls back to the painters kept; a land
+   * that had none stays without its wall until the page is loaded again. Says whether a painter was kept.
+   */
+  noWalls(on: boolean): { kept: boolean; foot: boolean } {
+    const wall = (sceneKinds as unknown as { MAP_WALL?: string }).MAP_WALL;
+    if (typeof wall !== 'string') throw new Error('src/scenes/level/kinds.ts has no MAP_WALL on this tree');
+    if (!hidWalls) {
+      hidWalls = { game: lookFor('solid', wall, ''), foot: lookFor('solid', wall, MAP_WALL_FOOT), on: false };
+      const kept = hidWalls;
+      register('solid', wall, ANY, (item, sink) => {
+        if (kept.on) return;
+        const painter = item.form === MAP_WALL_FOOT ? kept.foot : kept.game;
+        if (painter) painter(item, sink);
+      });
+    }
+    hidWalls.on = on;
+    return { kept: hidWalls.game !== null, foot: hidWalls.foot !== null };
   },
   /** Hold still until the rules' clock reads `seconds`, then on, a step at a time, until a shape of a weapon is live (at most a second more). */
   hold(seconds: number): { tick: number; clockS: number; enemies: number; gems: number; shapes: string[]; overlay: string | null; end: string | null } {
