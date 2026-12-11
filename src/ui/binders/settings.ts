@@ -19,7 +19,7 @@ import { layPointedRules } from '../pointed-rule';
 import { laySaveStatus } from '../save-status-row';
 import type { Banner } from './g2/trouble';
 import { viewIn } from './g2/view';
-import { bindDeviceCaps, capHolders } from '../device-caps';
+import { DEVICE_PARTS, bindDeviceCaps, capHolders, deviceMoment } from '../device-caps';
 
 export const screens = ['settings'] as const;
 
@@ -51,8 +51,16 @@ export const SHAKE = {
   setting: 'screen_shake_pct', by: 'reduce_motion', forced: 'slider_forced_zero', plain: 'group_display', words: 'menu.settings.shake_reduced',
   under: ['focus_group_tab', 'focus_rail_and_row'], built: '_forced_zero_not_approved',
 } as const;
-/** The moments that hold the Screen shake row's two forms, pair by pair: [the plain list's, the forced list's]. */
-export const shakePairs = (): (readonly [string, string])[] => [[SHAKE.plain, SHAKE.forced], ...SHAKE.under.map((m) => [m, `${m}${SHAKE.built}`] as const)];
+/**
+ * The moments that hold the Screen shake row's two forms, pair by pair: [the plain list's, the forced list's].
+ * After the screen's own pairs, the pair of each for each device: a screen bound on the moment the data's builder
+ * laid for a device (src/ui/device-caps.ts `screenElements`) takes its forced list from that device's moment of
+ * the forced list (`deviceMoment` names both; a pair whose files are not carried is asked for and not found).
+ */
+export const shakePairs = (): (readonly [string, string])[] => {
+  const own: (readonly [string, string])[] = [[SHAKE.plain, SHAKE.forced], ...SHAKE.under.map((m) => [m, `${m}${SHAKE.built}`] as const)];
+  return [...own, ...(Object.keys(DEVICE_PARTS) as (keyof typeof DEVICE_PARTS)[]).flatMap((by) => own.map(([plain, forced]) => [deviceMoment(plain, by), deviceMoment(forced, by)] as const))];
+};
 /** The row that is dim unless another setting stands at one choice, and its reason line (GAME-PLAN-settings.md l.50, LR399). */
 export const NEEDS = { setting: 'mouse_steer_hold_required', by: 'mouse_control_mode', choice: 'steer', reason: 'menu.settings.needs_steer' } as const;
 const DISABLED = 'disabled';
