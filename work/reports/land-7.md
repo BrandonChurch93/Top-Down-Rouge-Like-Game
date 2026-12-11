@@ -3,6 +3,81 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 37: ROW O3090, THE FAILING TEST: THE WAY OUT IS BY A PATH (Dec 11, 2026; written 4:57 AM MT, the clock read)
+
+The order. The keeper's mail of 4:44 AM MT (high), by the lead's pm259 (1): my next row is the failing test of
+O3090, the boss builder's row: a new file under tests alone, no file of src, red for that cause on main caf5e0f3,
+run alone; the cure stays the boss builder's. The boss builder's yes of 4:44 AM MT (a new file under
+tests/sim/boss, nothing of helpers.ts), and his line of 4:52 AM MT: ask no "no way" where a search of slid rides
+finds none.
+
+### The head
+
+7a5ce6edb82216866abda6ce8440b86834908978 on agent/core_math_builder-red-o3090, one commit over main
+caf5e0f39584da7758476ae93e2bed3e05424660: ONE new file, tests/sim/boss/wayout-by-a-path.test.ts (MEASURED: git
+diff --name-only --no-renames against main names that one file). A red on a line of its own: in no round, not on
+the sweep's line. Mailed at 4:56 AM MT to the keeper, to the lead, and one line to the boss builder. This record
+is not under that commit.
+
+### The cause (STATED: read in src/sim/boss/index.ts on main, placeOf l.1412 and ridesTo l.1476, and their PICK above wayOut)
+
+The plan (game-plan/ENEMIES-bosses.md l.144) asks that the knight can reach a place that counts "by a path clear
+of the ring wall, map walls, solid blocks and every mark live then". The check tries a few named places, and to
+each the straight line or a ride steered straight at that place, the solid sliding him. A knight who leans on
+the long face of a solid and is steered at a place behind it keeps only the part of his stride along the face:
+the ride runs out of ticks. Steered along the face to its end and then at the place, he is out in time. The
+check says no where the path is there: the plain attack is told for the card's own. To the player's side.
+
+### What the file asks
+
+- The proof of a way is a ride by the game's own mover: the contract's moveRound, a no-upgrades stride a tick,
+  the prop and the boss's body the solids, the ring's wall holding, steered at one place alone or at a place
+  beside the prop and then at the place that counts. The search over the test's grid only proposes; the ride
+  proves, to the tick.
+- Where the ride is in a tick before the ticks of his reach are out, at a place that counts with a sixteenth
+  of an L to spare at every measure (the mark, every solid, the ring's wall, his arrival), the check is asked a
+  yes: (2) FRAME.wayOut itself, a round mark of the Warcry's numbers on the boss, in a fight just begun with no
+  other body and no hazard; (3) the giant's Warcry at its lock in the fight, told and not swapped for the Hook.
+- (1) The scenes with no prop: the check says yes. Green.
+- No "no way" is asked anywhere.
+- The scenes: 12 places of the knight from the edge of the giant's body to the mark's edge; a Small prop, a
+  Medium prop, the Long solid across; 7 turns; 2 gaps: 504 scenes.
+
+### MEASURED (Dec 11, 4:54 to 4:55 AM MT, in a tree equal to main caf5e0f3 plus the file; the five files it reads
+of src and tests compared with main's by their hashes: the same)
+
+- `NO_COLOR=1 nice -n 15 npx vitest run tests/sim/boss/wayout-by-a-path.test.ts`: 2 FAILED, 1 PASSED of 3, about
+  27 s. In each of the two reds: 14 of the 456 scenes asked say no (504 scenes). All 14 are of the Long solid
+  across: riders 4 to 7 of 12; twelve with the knight leaning on it (gap 0), two an eighth of an L off it.
+  The proofs are in 34 or 35 ticks of 36.
+- `nice -n 15 npx tsc --noEmit`: exit 0. `node tools/skips.mjs --check`: exit 0. The trailer check over
+  caf5e0f3: no empty line of 1.
+- A probe before it (the roles builder's 360 scenes and his helpers, a copy in a scratch file, not kept), 4:46 AM
+  MT: his five scenes are told the Hook on main (rider 3 with a Small prop at turn 2 and -2, with a Medium at
+  turn -2; rider 6 with the Long solid across at turn 2 and -2, each gap 0), as the boss builder measured.
+- NOT RUN: the whole npm test; npm run build; the file against any cure.
+
+### PICKS (each the test's own measure, no number of the game; the easiest to undo is to change the constant)
+
+1. The spare of the proof: one tick, and two steps of the search's grid (a sixteenth of an L). Reason: the ride
+   is the game's own movement and proves to the tick; the spare keeps a cure from having to find the very
+   shortest path. To undo: SPARE_TICKS, SPARE_L.
+2. My own scene grid, the knight clear of the giant's body: the roles builder's riders 1 and 2 lie over the body
+   (0.72 and 0.87 L from its middle; the body and his are 0.96 L together, MEASURED by the probe's print), which
+   is another rule's ground (addendum 008). So his three round-prop scenes of rider 3 are not among the 14: their
+   proof has no tick to spare (MEASURED by the probe: 36 of 36). Said in the three mails.
+3. The readings of "a place that counts" and of his arrival are the module's own as they stand (half of
+   way_out_clear_L from a solid and the wall and for his arrival, half of boss_safe_gap_L from the mark, the
+   whole strides of his reach): the test contests none of them.
+
+### STATED / UNKNOWN
+
+- STATED: no file of src/data, no MANIFEST, no stored ride moved; nothing was played.
+- STATED, a mend of LAND-7 36: its "a twentieth of the bow's length" for the margins is loose; my notes of that
+  run say about 0.053 L to each side. Not measured again here.
+- UNKNOWN: whether the boss builder's cure turns the file green; it is his to measure.
+- Free disk at the hand-in: 2069 MB.
+
 ## LAND-7 36: THE LURE'S l.97 CAUGHT, THE LAST CHANGE OF THE RULE THE SWEEP HAD LEFT; WHAT WAS READ FOR O3067 (Dec 11, 2026; written 4:23 AM MT, the clock read)
 
 The orders. The lead's cm207, 4:17 AM MT: the glamour's head daa19dd7 is taken and listed for the sixth; the lure's
