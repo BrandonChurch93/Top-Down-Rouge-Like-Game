@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 8:34 PM MT: K1'S CUT REAPPLIED AT 8:27 PM MT: the bodies' originals are out of this tree; 4,053 MB free; my two folders of tests ridden after it
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE CUT (K1's go of 8:26 PM MT, by the lead's row to him), his commands in his order, GIT_NO_LAZY_FETCH=1 on each: no run standing (pgrep 0); df before 1834MB; status 3 (the three files of public/assets, M); the live list equal to my 23 lines; his 14 lines added (37); `git sparse-checkout reapply` exit 0; df after 4251MB (4053 by `df -Pm /` at 8:34 PM MT); status 3, the same three; `du -sm assets-src` 773 (3,077 before); head fdb9184c806ee54f19c28676fc593e69f6321db8, unchanged; the list's md5sum b3845efc909387f797f43cdf32a2a24f, held to before every fetch and checkout. No commit and no branch touched.
+- SAID PLAINLY: his line of 8:28 PM MT asked the read-first check ONCE MORE before the reapply (my head had moved by two commits); it reached me after I had reapplied on his 8:26 PM go. Run after the fact, 8:27 PM MT: KEPT 13,450 (one more: tests/world/light/light-ride.test.ts), standing 13,450, kept and not standing 0, standing and not kept 0; left the tree 9,211, each of them in the list of my first read. Told to him at 8:28 PM MT.
+- WHAT STAYS IN THE TREE under assets-src: floor-la1, walls-la1, props-la1, floor-la2, walls-la2, props-la2 (none today), ui-ribbon-card, body-common and pictures (each without its proof folder, as before), every .json, every proof .tsv. WHAT LEFT: the originals of the bodies, the mount, ui-kit and the rest (they stay in the store; the way back is K1's word).
+- WHAT IT COSTS, his words of 8:15 PM MT: no test or tool that reads an original I did not keep runs true here, so NO WHOLE npm test, NO WHOLE BUILD and NO PACKER in this tree from now on; such a row goes back to the lead.
+- MY OWN TWO FOLDERS RIDDEN AFTER THE CUT, MEASURED 8:28 to 8:33 PM MT, alone, niced (`npx vitest run tests/world/light tests/world/floors`): 38 files, 37 passed, 1 failed; 450 tests, 444 passed, 3 failed, 3 expected fail; 307 s. THE THREE THAT FAIL are those of tests/world/floors/giant-chest-after-fall.test.ts (row A, the bound a, the bound b) that are RED ALONE BY RULE on this line since 11:36 AM MT: green only with the scene's head (13f722a8, now under his fe4767f0) and the rider and field builder's under them. No file fails for a missing original.
+- src/data/MANIFEST.json does not move; no stored ride moves; no file of src moves.
+
 ## Dec 10, 2026, 8:27 PM MT: THE LEAD'S fb43 (8:12 PM MT); THE LIGHT RIDDEN ON THREE WHOLE STORED RIDES, NO FAULT FOUND, ONE NEW TEST; the Smash and the Stomp read again by the printed footprint; K1's offer of a cut taken
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
