@@ -41,6 +41,9 @@
 //              each pair in the boxes its file gives it;
 //     (4)      on both pages no cap and no word of the legend meets a control of the screen or the banner's
 //              plate: the room holds the legend clear of what is pressed.
+//     (6)      (2) and (3) again on the Build tab of a page whose build holds a second thing (the real field,
+//              the first hand's first card of a thing not carried taken): a second row stands in the list.
+//              OWED at the largest Text size under the storage's banner (see MEASURED).
 // MEASURED on the second screens' helper's 1bbb667c (agent/screens-2-chest-show, over main 567ee9a4; the head
 // under this file), Dec 11, 2026, wide screen:
 //   CONTROL, (1), (2), (3), (4) green on both tabs at the three Text sizes under both banners: on the page of
@@ -53,13 +56,16 @@
 //     READ, not proved: src/ui/strip-words.ts `capsOnPlates`, `under`, asks what a word stands on by the
 //     piece's whole box and not by what its pane leaves in sight. Green on the calm file at that size (the
 //     same two rows, the legend 24 px higher) and on every other file of the Pause.
-//   WHAT A PLAYER WOULD SEE WHERE (5) FAILS, NOT MEASURED ON A PAGE: on the computer at the largest Text size,
-//     on the Build tab of a Pause under the storage's banner, with a second row in the list, `Esc RESUME`
-//     standing lower than `Enter CONFIRM` beside it. On the page that lost the profile that pair is left out.
-// (5)'s reds are expected fails with their rows in tests/tools/skips.list.ts; the cure is the composer's
+//   (6) RED ON THE PAGE at the largest Text size under the storage's banner, the build of two things (the
+//     seed's first hand): the cap `Esc` is drawn 7 px under the box its file gives it and the word of RESUME
+//     7.25 px under, `Enter` and the word of CONFIRM in theirs; the second row's plate is cut by its pane as
+//     in (5). WHAT A PLAYER SEES THERE (composed as the page composes it; no browser): `Esc RESUME` standing
+//     lower than `Enter CONFIRM` beside it. Green at the two smaller sizes, and under the other page's banner
+//     at all three (there the pair is left out and the pair left stands in its boxes).
+// (5)'s and (6)'s reds are expected fails with their rows in tests/tools/skips.list.ts; the cure is the composer's
 // owner's (src/ui/strip-words.ts or src/ui/compose.ts) or the files' composer's (the legend's place in the
 // room, pipeline/compose/banner_room.py): which, is theirs and the lead's to say.
-// NOT HELD HERE: a build of more rows than the first ride's on the page; the touch windows (their carried Pause holds no cap); the prompts over the Pause
+// NOT HELD HERE: a build of more than two things on the page; the touch windows (their carried Pause holds no cap); the prompts over the Pause
 // (tests/app/legend-pair-roads.test.ts (1), on the calm files' road); how the legend looks; whether the place
 // the room gives the legend is the right one (the files' composer's, pipeline/compose/banner_room.py); real
 // keys; the built page. No number and no word of the game is typed here.
@@ -80,13 +86,14 @@ import { textScales } from '../../src/ui/window-rule';
 import type { Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { READS_FILES_MS, RIDES_LOOP_MS } from '../ui/fit/patience';
-import { composed, layoutFile, makeCore, quietField, SEED, WINDOW_NAMES, windowOf } from './helpers';
+import { composed, layoutFile, makeCore, quietField, SEED, stepTo, WINDOW_NAMES, windowOf } from './helpers';
 import { faultyDoor, lastingStore } from './save/kit';
 import { browser, openPage, within } from './save/web';
 
 const RIDE = 'menu.title.ride';
 const PAUSE = 'pause';
 const HUD = 'hud';
+const HAND = 'level_up';
 const RESUME = 'run.pause.resume';
 /** The Pause's carried moments, each with the control that turns the Pause to it (src/ui/layouts/pause/: the files' own names; the text table's keys). */
 const TABS = [
@@ -156,19 +163,34 @@ interface At { core: Core; file: LayoutFile; carried: ReadonlySet<string> }
  * A page on its Pause under a trouble of the save, turned to a tab, at a Text size, with the file it is laid
  * from: page A rides the first ride to the HUD; under `other_tab` page B takes the profile over, under
  * `storage` A's storage refuses its next write (tests/app/banner-grounds.test.ts `refuse`); A steps once and
- * stands on its Pause.
+ * stands on its Pause. With `second`, A rides the real field to its first hand and takes the first card of a
+ * thing it does not carry (tests/app/item-binding.test.ts, the same road), so its build holds a second thing.
  */
-async function pauseUnder(window: string, trouble: Banner, at: (typeof TABS)[number], scale: number): Promise<At> {
+async function pauseUnder(window: string, trouble: Banner, at: (typeof TABS)[number], scale: number, second = false): Promise<At> {
   const store = lastingStore();
   const web = browser();
   const door = faultyDoor(store.door());
   const a = await openPage(door, web.tab());
-  const core = createCore({ window: windowOf(window), seed: SEED, saves: a.saves, modules: quietField });
+  const core = createCore({ window: windowOf(window), seed: SEED, saves: a.saves, ...(second ? {} : { modules: quietField }) });
   core.setTextSize(pctOf(scale));
   expect(core.act(RIDE)).not.toBe('none');
-  let steps = 0;
-  while (core.screen().id !== HUD && steps < core.data.stepHz * core.data.stepHz) { core.step(); steps += 1; }
-  expect(core.screen().id).toBe(HUD);
+  if (second) {
+    stepTo(core, HAND);
+    const hand = core.state()!.run.overlay!;
+    if (hand.kind !== 'hand') throw new Error(hand.kind);
+    while (core.state()!.run.gateTick < hand.inputFrom) core.step();
+    const carries = (): (string | null)[] => { const build = core.state()!.build; return [...build.weapons, ...build.relics].map((slot) => slot.item); };
+    const before = carries().length;
+    const card = hand.cards.findIndex((c) => (c.kind === 'weapon' || c.kind === 'relic') && c.item !== null && !carries().includes(c.item));
+    expect(card, 'CONTROL: the first hand offers a thing not carried').toBeGreaterThanOrEqual(0);
+    expect(core.act(`card:${card}`)).not.toBe('none');
+    stepTo(core, HUD);
+    expect(carries().length, 'CONTROL: the build holds a thing more').toBe(before + 1);
+  } else {
+    let steps = 0;
+    while (core.screen().id !== HUD && steps < core.data.stepHz * core.data.stepHz) { core.step(); steps += 1; }
+    expect(core.screen().id).toBe(HUD);
+  }
   core.step();
   if (trouble === 'other_tab') {
     const b = await openPage(store.door(), web.tab());
@@ -200,6 +222,8 @@ function placedBy(file: LayoutFile, pxPerUnit: number): Drawn[] {
 const whole = (file: LayoutFile, core: Core): Composed => compose(file, core.layout(), { overScene: true, words, nameOf, deviceScale: core.window().deviceScale });
 /** (5) is OWED where the room lays the legend under the hidden part of the build list's second row: the Build tab at the largest Text size (MEASURED, the head of this file). */
 const owed = (trouble: Banner | null, tab: (typeof TABS)[number], scale: number): boolean => trouble !== null && tab === TABS[0] && scale === textScales()[textScales().length - 1];
+/** (6) is OWED where the pair (5) finds moved is drawn on the page: at the largest Text size, on the page that holds the claim (under the storage's banner RESUME is live; on the page that lost the profile its pair is left out). */
+const owedOnPage = (trouble: Banner, scale: number): boolean => trouble !== 'other_tab' && scale === textScales()[textScales().length - 1];
 
 describe('row O3034, in the room under the save\'s banner: (5) a file of the Pause composed whole draws each pair of its legend in the boxes the file gives it', () => {
   for (const window of KEYED) for (const trouble of [null, ...BANNERS]) for (const tab of TABS) for (const scale of textScales()) {
@@ -252,8 +276,8 @@ describe('row O3034, in the room under the save\'s banner: the legend\'s pair of
       }, READS_FILES_MS);
     });
 
-    it(`${where}: on the page: ${trouble === 'other_tab' ? '(2) RESUME is refused: the legend less its pair, each pair left where the file lays it' : '(3) RESUME is live: the legend whole, each pair where the file lays it'}; (4) no cap and no word of it meets a control or the banner's plate`, async () => {
-      const at = await pauseUnder(window, trouble, tab, scale);
+    const onThePage = (second: boolean) => async (): Promise<void> => {
+      const at = await pauseUnder(window, trouble, tab, scale, second);
       const page = composed(at.core);
       const resumes = words(RESUME);
       const laid = placedBy(at.file, at.core.layout().pxPerUnit);
@@ -271,6 +295,12 @@ describe('row O3034, in the room under the save\'s banner: the legend\'s pair of
         expect(page.controls.filter((c) => meets(box, c.drawn)).map((c) => c.id), `"${pair.cap} ${pair.word}" meets no control`).toEqual([]);
         expect(plates.filter((plate) => meets(box, plate.rect)), `"${pair.cap} ${pair.word}" meets no plate of the banner`).toEqual([]);
       }
-    }, RIDES_LOOP_MS);
+    };
+    it(`${where}: on the page: ${trouble === 'other_tab' ? '(2) RESUME is refused: the legend less its pair, each pair left where the file lays it' : '(3) RESUME is live: the legend whole, each pair where the file lays it'}; (4) no cap and no word of it meets a control or the banner's plate`, onThePage(false), RIDES_LOOP_MS);
+    if (tab === TABS[0]) {
+      const title = `${where}: on the page with a second thing in the build: ${trouble === 'other_tab' ? '(2)' : '(3)'} and (4) again`;
+      if (owedOnPage(trouble, scale)) it.fails(`OWED (6) (row O3034), ${title}`, onThePage(true), RIDES_LOOP_MS);
+      else it(`(6) ${title}`, onThePage(true), RIDES_LOOP_MS);
+    }
   }
 });
