@@ -280,7 +280,8 @@ describe('the falcon in its dive', () => {
     expect(bird(flown(1)).alpha).toBeLessThan(1);
     expect(bird(flown(1)).alpha).toBeGreaterThan(0);
     expect(last).toBe(1);
-    expect(bird(flown(1, 0, { arc: 0 })).alpha).toBe(1);
+    // not told is `arc` below 0 (kit/REQUESTS.md R228; until then 0 said it, and 0 is nought now: the clause of R228 below)
+    expect(bird(flown(1, 0, { arc: -1 })).alpha).toBe(1);
   });
 
   it('casts the plan\'s shadow of a shot on its ground point (BALANCE-feel.md l.200, by its names), under everything else of it', () => {

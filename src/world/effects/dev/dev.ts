@@ -1240,11 +1240,14 @@ let raysNone = false;
 /** For a sheet alone (`muteShapes`): the weapons' shapes of these looks are painted by nothing, so that a still with and a still without tell what such a painter drew and where. */
 const shapesMuted = new Set<string>();
 /**
- * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` 0 on the item it is handed: "not told",
- * src/contracts/world.ts at `shape`, T55), by the game's own line of weaponLines; the state and the scene's list are not touched. The still with the word set
- * beside the still without tells what reading the word changed (the cure of Dec 10, 2026, stones.ts, layTrace).
+ * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` below 0 on the item it is handed: "not
+ * told", src/contracts/world.ts at `shape`, T55 as kit/REQUESTS.md R228 restates it; 0 is nought there and lays no trace), by the game's own line of weaponLines;
+ * the state and the scene's list are not touched. The still with the word set beside the still without tells what reading the word changed (the cure of Dec 10,
+ * 2026, stones.ts, layTrace).
  */
 let stonesCornerOff = false;
+/** `arc` on a flown circle whose shape says no `sinceTurn`: any length below 0 (the contract at `shape`, T55). No length of the game. */
+const NOT_TOLD = -1;
 function reRing(): void {
   if (raysStill) {
     const rays = smiteSparkPainter(frameInfo);
@@ -1261,7 +1264,7 @@ function reRing(): void {
   for (const look of ringsMuted) register('ring', look, ANY, () => undefined);
   if (stonesCornerOff) {
     const game = weaponLines(frameInfo).find((l) => l.look === STONE_LOOK)!.painter;
-    register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: 0 }, sink));
+    register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: NOT_TOLD }, sink));
   }
   for (const look of shapesMuted) register('shape', look, ANY, () => undefined);
   if (smiteMode === 'off') return;
