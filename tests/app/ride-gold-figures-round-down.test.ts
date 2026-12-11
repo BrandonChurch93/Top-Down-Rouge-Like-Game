@@ -1,7 +1,18 @@
 // OWED O3201 (the keeper's number of 4:24 PM MT, Dec 11, 2026): THE RIDE'S PAGES ROUND THE RIDE'S GOLD TO THE
-// NEAREST COIN WHERE THE SETTLEMENT ROUNDS DOWN, SO THE HUD AND THE PAUSE NAME A COIN THE RESULT DOES NOT GIVE
-// (floor reader 7's walks 266 and 267 of that day). THE CHEST SUMMARY DOES THE SAME AND IS NOT HELD HERE: see
-// NOT HELD.
+// NEAREST COIN WHERE THE SETTLEMENT ROUNDS DOWN, SO THE HUD, THE PAUSE AND THE CHEST SUMMARY NAME A COIN THE
+// RESULT DOES NOT GIVE (floor reader 7's walks 266 and 267 of that day).
+//
+// THE RULING ON THE CHEST SUMMARY (the lead's mail fr7r4 (A) of 4:36 PM MT, Dec 11, 2026): "THE CHEST SUMMARY
+// ROUNDS DOWN ... no page may show gold that the settlement does not pay. The pick at src/ui/binders/chest.ts
+// l.96 to l.97 (the amount shown is what Collect adds to the gold of the HUD) is turned to that amount rounded
+// down."
+// THE TEST OF MAIN THAT TURNS WITH THE CURE: tests/ui/binders/chest.test.ts l.156 on main c8fa7029 (l.155 on
+// the line this file stands on), `expect([...amounts]).toEqual([count(sim.state.gold.collected - before)])`:
+// it holds the summary's amount to the NEAREST coin of what Collect credits, and under the ruled figure it is
+// red (MEASURED with a stand-in: 1 failed | 7 passed). By the ruling the cure and the turned test are the owner's
+// of that file, in one head with the HUD and the Pause.
+// SAID PLAINLY, as the ruling asks: with whole figures on both pages the HUD may rise by one coin more than
+// the summary named, never by less (two chests of 63.6: each summary "+63", the HUD 63 and then 127).
 //
 // THE PLAN. game-plan/GAME-PLAN-exact-rules.md l.97, G3: "Apply the land and Gold gain multipliers at earning,
 // not again at settlement. Sum exact adjusted amounts and take whole gold only once per settlement line; round a
@@ -23,11 +34,9 @@
 //   THE CONTROL, green today: with no rank of Gold gain the ride's gold is whole, and the HUD, the Pause and
 //     the Chest summary say it.
 //   OWED: at the first rank of Gold gain that leaves the gold of one chest nearer the coin above than the coin
-//     below, the HUD and the Pause say the whole coins held and not one more.
-// NOT HELD: THE CHEST SUMMARY'S FIGURE AT SUCH A RANK. It says the nearest coin too ("+64" of 63.6, walk 266),
-// and tests/ui/binders/chest.test.ts of main holds it so, by `count` of what Collect credits (its line "the
-// gold of the HUD rises by the amount every file showed"): a red against a test of main is the lead's to rule,
-// and it is asked of him. The Result's own lines (walk 267: they round down; tests/ui/binders/results.test.ts is theirs);
+//     below, the HUD and the Pause say the whole coins held and not one more, and the Chest summary says the
+//     whole coins it credits and not one more.
+// NOT HELD: the Result's own lines (walk 267: they round down; tests/ui/binders/results.test.ts is theirs);
 // the kept share of the Pause's prompts (rounded down once, walk 267); a ride with many chests; a built page.
 // No number of the game is typed: the gold is the data's `chest_gold`, the ranks are the save's own count of
 // the row `up_gold`, each figure is the ride's own, each sentence the words' own. What is typed: the ids of the
@@ -146,6 +155,12 @@ describe('the gold the pages of a ride name, and the gold the ride holds (exact 
       expect(Math.ceil(held), 'the rig holds whole gold').toBeGreaterThan(Math.floor(held));
       expect(pause, `the ride holds ${held}`).not.toContain(count(Math.ceil(held)));
       expect(pause, `the ride holds ${held}`).toContain(count(Math.floor(held)));
+    });
+    it(`${window}: a rank of Gold gain that leaves a part of a coin: the Chest summary names the whole coins it credits, not one more`, { timeout: GOLD_FIGURES_MS }, async () => {
+      const { credited, summary } = await opened(window, await unevenRank());
+      expect(Math.ceil(credited), 'the rig credits whole gold').toBeGreaterThan(Math.floor(credited));
+      expect(summary, `the chest credits ${credited}`).not.toContain(chestWords(Math.ceil(credited)));
+      expect(summary, `the chest credits ${credited}`).toContain(chestWords(Math.floor(credited)));
     });
   }
 });
