@@ -57,7 +57,11 @@ describe('steering: the three devices give the same steer of the contract\'s gri
     keys.press('ArrowDown');
     const d = Math.round(Math.SQRT1_2 * STEER_GRID);
     expect(keys.steer()).toEqual({ x: d, y: d });
-    expect(reader.read(pad([], [Math.SQRT1_2, Math.SQRT1_2]), true, false).steer).toEqual({ x: d, y: d });
+    // The stick leaned whole on the diagonal: each part up to the grid and never down, as the pointer's is (the
+    // lead's ruling of Dec 11, 2026, 11:57 AM MT, clause (d); src/app/inputs/stick-tilt.ts). The keys and the
+    // d-pad round to the nearest as before; the direction is the same.
+    const up = Math.ceil(Math.SQRT1_2 * STEER_GRID);
+    expect(reader.read(pad([], [Math.SQRT1_2, Math.SQRT1_2]), true, false).steer).toEqual({ x: up, y: up });
     expect(reader.read(pad([PAD.right, PAD.down]), true, false).steer).toEqual({ x: d, y: d });
   });
   it('the dead zones give no steer; opposite keys follow keyboard_socd_mode', () => {
