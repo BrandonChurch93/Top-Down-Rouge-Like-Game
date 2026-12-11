@@ -67,6 +67,27 @@ export interface RiderHitResult {
   taken: number;
   /** True when the riders' "model's way" waived it by a draw (ruling O10; only with RunStart.modelWay on). */
   waived: boolean;
+  /**
+   * The block's word (the lead's rulings of Dec 10, 2026, 9:50 and 9:53 AM MT, on the integration's finding
+   * of 9:21 AM MT; BALANCE-weapons.md l.572: "a charged shield turns the next hit that would remove rider
+   * health into 0"; ENEMIES-behaviours.md l.246: "stopped at first wall or rider impact"): true when
+   * weapons.block turned this hit. The block turns the hit into 0; it does not undo the impact. Nothing
+   * else of the answer moves by it: `landed` is false, `taken` 0 and `waived` false, and of the state no
+   * health, no count of a landed hit and no riderHit event (revision 1; BALANCE-build.md l.41).
+   * The clocks (the lead's ruling of Dec 10, 2026, 11:02 AM MT, row O2720; ENEMIES-behaviours.md l.27):
+   * "A hit that the shield turns into 0 is a landed hit of 0. It starts safety_after_hit_s and
+   * contact_damage_interval_s, both rider-wide, exactly as the hit it stopped would have": the safety by
+   * any blocked hit, the touch's interval by a blocked touch. A hit inside that safety takes no health
+   * and so asks no charge.
+   * Who says it: the rider, on the one answer of a hit, behind `hurt` and behind its own step 10.
+   * Who reads it: the rider's step 10 (takeHits), which spends a hazard of one hit (`Hazard.once`) on it
+   * as on a landed hit, and with it the marks of its cast after it (the ruling of 9:53 AM MT, (b);
+   * ENEMIES-behaviours.md l.257: "The fan deals one Hit maximum to the rider, not one per ray"); a caller
+   * of `hurt` may read it for a blow of its own. A touch is no hazard: its body stands.
+   * Absent when the block turned nothing (a hit that landed, one a safety or the model's way turned, one
+   * that met a rider no hit hurts): never false.
+   */
+  blocked?: true;
 }
 
 /**
