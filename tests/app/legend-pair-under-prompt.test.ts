@@ -11,8 +11,8 @@
 // there, and the key cancels the prompt back to the Pause (l.289) while the ride stays paused. So the page says
 // one thing and the key does another.
 //
-// THE RULE HELD HERE names NO word, so it stands under every cure open today (another word beside the cap, the
-// control made live, the pair left out) and takes no pick from the lead:
+// THE FIRST RULE HELD HERE names NO word, so it stands under every cure (another word beside the cap, the
+// control made live, the pair left out):
 //   for each pair of the legend that the page DRAWS and whose word names a control of the file laid,
 //   (a) that control takes a press, and
 //   (b) the key its cap bears does what a press of that control does.
@@ -26,9 +26,22 @@
 //   (1)-(3)  each prompt over the Pause, each such window: the rule.
 //   (4)      the windows of touch: the rule, on whatever pair is drawn there (none today, which is logged).
 // RED ON MAIN in (1)-(3): the pair is drawn, RESUME takes no press, and the key leaves the page on the Pause.
-// NOT HELD HERE: which word stands beside the cap (the lead's pick); the pairs whose word names no control
-// (Enter CONFIRM); the controller-lost panel over the Pause and over a prompt (rows O2974 and O3091); the
-// caps of a controller; a page that reads only (row O3034); real keys, the built page, a browser.
+//
+// THE SECOND RULE, THE WORD (the lead's word fr8r209 of Dec 11, 2026, 1:12 PM MT: "CANCEL. The plan ...: Esc and
+// P resume or cancel the confirm (settings l.288), and the destructive prompts open with the focus on Cancel
+// (l.316). So under leave_prompt, end_run_confirm and restart_confirm the legend reads Esc CANCEL, and no pair
+// names a control that does nothing"; the lines stand at l.289 and l.316 of game-plan/GAME-PLAN-settings.md on
+// main 567ee9a4):
+//   (5)      under each of the three prompts, each window with its keyboard: the legend draws the cap of Escape
+//            once, and the word drawn beside it is the word of the prompt's own Cancel, which is live there.
+//   Its CONTROL: on the Pause alone the same reader reads the word of RESUME beside that cap.
+// The word is not typed: it is read from the control the three prompts carry (`run.pause.leave_cancel`), and
+// the cap of Escape is the cap the Pause's pair of RESUME bears. A cure that leaves the pair out holds the
+// first rule and fails this one: the lead's word is that the legend reads it.
+// RED ON MAIN in (5): the word beside the cap is RESUME's.
+// NOT HELD HERE: the pairs whose word names no control (Enter CONFIRM); the controller-lost panel over the
+// Pause and over a prompt (rows O2974 and O3091); the caps of a controller; the larger Text sizes; a page that
+// reads only (row O3034); real keys, the built page, a browser.
 // No number and no word of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -36,6 +49,7 @@ import showcase from '../../config/showcase.json';
 import type { Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { capCode, keyIntent } from '../../src/app/inputs/keyboard';
+import { KEY_CAPS } from '../../src/ui/cap-lines';
 import { controlId, takesPress } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import { LIVE_SCREENS } from '../../src/ui/flow';
@@ -53,6 +67,9 @@ const RIDE = 'menu.title.ride';
 const HUD = 'hud';
 const PAUSE = 'pause';
 const RESUME = 'run.pause.resume';
+/** The Cancel the three prompts carry, by its control's name (src/ui/layouts/<prompt>/: the element CANCEL). */
+const CANCEL = 'run.pause.leave_cancel';
+const HALF = 2;
 /** The prompts over the Pause, each by the presses that open it from the Pause (the controls' names). */
 const PROMPTS: Readonly<Record<string, readonly string[]>> = {
   restart_confirm: ['run.pause.restart'],
@@ -96,6 +113,35 @@ function drawnPairs(core: Core): Pair[] {
   const file = carried(core);
   const controls = controlsOf(file);
   return pairsOf(file).filter((pair) => controls.has(pair.key) && drawn(core, words(pair.key)) > 0 && drawn(core, pair.cap.text!) > 0);
+}
+
+type Rect = Item['rect'];
+const midX = (rect: Rect): number => rect.x + rect.width / HALF;
+const midY = (rect: Rect): number => rect.y + rect.height / HALF;
+/** The middle of `inner` stands in `outer`. */
+const within = (inner: Rect, outer: Rect): boolean => midX(inner) >= outer.x && midX(inner) <= outer.x + outer.width && midY(inner) >= outer.y && midY(inner) <= outer.y + outer.height;
+/**
+ * The words the page draws beside a cap: for each cap of the kit (src/ui/cap-lines.ts `KEY_CAPS`) that bears
+ * `cap`, the first word drawn after it on its own row that stands on no cap.
+ */
+function besideCap(core: Core, cap: string): string[] {
+  const all = composed(core).items.filter((item) => item.alpha > 0);
+  const texts = all.filter(isText);
+  const caps = all.filter((item) => !isText(item) && item.piece !== undefined && KEY_CAPS.some((begin) => item.piece!.part.startsWith(begin)));
+  const bearing = caps.filter((plate) => texts.some((word) => word.text === cap && within(word.rect, plate.rect)));
+  return bearing.map((plate) => {
+    const after = texts
+      .filter((word) => !caps.some((other) => within(word.rect, other.rect)))
+      .filter((word) => midY(word.rect) >= plate.rect.y && midY(word.rect) <= plate.rect.y + plate.rect.height && midX(word.rect) > plate.rect.x + plate.rect.width)
+      .sort((a, b) => a.rect.x - b.rect.x);
+    return after[0]?.text ?? '';
+  });
+}
+/** The cap of Escape as the Pause's file carries it: the cap of its pair of RESUME. */
+function capOfResume(window: string): string {
+  const pair = pairsOf(carried(onPrompt(window, null))).find((p) => p.key === RESUME);
+  expect(pair, `${window}: the Pause carries a pair of RESUME`).toBeDefined();
+  return pair!.cap.text!;
 }
 
 /** A core on the Pause of its first ride, a prompt opened over it where one is asked. */
@@ -147,7 +193,7 @@ function holdsRule(window: string, prompt: string | null): string[] {
   return pairs.map((pair) => pair.key);
 }
 
-describe('row O3076: a pair the key legend draws names a control that takes a press, and its key does what that press does', () => {
+describe('row O3076, the first rule: a pair the key legend draws names a control that takes a press, and its key does what that press does', () => {
   it('CONTROL: the showcase has a window with its own keyboard and a window of touch', () => {
     expect(KEYED.length).toBeGreaterThan(0);
     expect(TOUCH.length).toBeGreaterThan(0);
@@ -179,5 +225,23 @@ describe('row O3076: a pair the key legend draws names a control that takes a pr
         console.log(`[O3076] ${window}, ${prompt ?? 'the Pause alone'}: the rule was asked on ${asked.length === 0 ? 'no pair (none is drawn)' : asked.map((key) => `"${words(key)}"`).join(', ')}`);
       }
     }, RIDES_LOOP_MS);
+  }
+});
+
+describe('row O3076, the second rule, the word (fr8r209): under a prompt over the Pause the legend reads the word of the prompt\'s Cancel beside the cap of Escape', () => {
+  for (const window of KEYED) {
+    it(`${window}, the Pause alone (CONTROL): the legend draws the cap of Escape once, and the word read beside it is RESUME's`, () => {
+      expect(besideCap(onPrompt(window, null), capOfResume(window))).toEqual([words(RESUME)]);
+      expect(words(CANCEL), 'the Cancel has a word of its own').not.toBe(words(RESUME));
+    }, RIDES_LOOP_MS);
+
+    for (const prompt of Object.keys(PROMPTS)) {
+      it(`${window}, ${prompt}: the legend draws the cap of Escape once, and the word beside it is the word of the prompt's Cancel, which is live`, () => {
+        const cap = capOfResume(window);
+        const core = onPrompt(window, prompt);
+        expect.soft(composed(core).controls.find((c) => c.id === CANCEL)?.enabled ?? false, `${window}, ${prompt}: the prompt's Cancel ("${words(CANCEL)}") is live`).toBe(true);
+        expect.soft(besideCap(core, cap), `${window}, ${prompt}: the words the legend draws beside "${cap}"`).toEqual([words(CANCEL)]);
+      }, RIDES_LOOP_MS);
+    }
   }
 });
