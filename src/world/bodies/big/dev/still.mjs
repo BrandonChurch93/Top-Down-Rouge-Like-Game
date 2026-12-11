@@ -328,6 +328,7 @@ try {
       // --keys: every step of the fight from its warning, drawn (no picture kept) so that the painter is handed its item, and the key the body's code named in it
       // (with the word and the speed its code was told, and whether the item said `stunned`: a Freeze or a stun holds it)
       // and where the rules place the body in that step (x, y in L; null while the fight has no body): which way it walks, read with no picture made
+      // and the middle of the view (vx, vy in L): whether the body is on the screen in that step
       // the fight's body is picked as the stills pick it (from the first step it stands), its painter told by the rules, and the ride goes to the warning's step again
       const stands = await until(page, info.steps, (f) => f !== null && !!f.body);
       if (stands === null) { failed = true; console.error(`big still: ${name}: fight ${FIGHT} of ${REPLAY} never has a body`); await context.close(); continue; }
@@ -346,7 +347,7 @@ try {
             if (f === null) return { out, over: true };
             await window.showcase.renderGame({ alpha: 1, interface: false });
             const l = window.bigDev.painted();
-            out.push({ step: window.showcase.run().step, says: `${f.stage} ${f.phase} ${f.attack}`.trim(), key: l && l.key ? (l.over ? `${l.key} + ${l.over}` : l.key) : null, now: l ? l.now : null, hitAt: l ? l.hitAt : null, word: l ? l.word : null, speed: l ? l.speed : null, stunned: l ? l.stunned : null, x: f.body ? f.body.x : null, y: f.body ? f.body.y : null });
+            out.push({ step: window.showcase.run().step, says: `${f.stage} ${f.phase} ${f.attack}`.trim(), key: l && l.key ? (l.over ? `${l.key} + ${l.over}` : l.key) : null, now: l ? l.now : null, hitAt: l ? l.hitAt : null, word: l ? l.word : null, speed: l ? l.speed : null, stunned: l ? l.stunned : null, x: f.body ? f.body.x : null, y: f.body ? f.body.y : null, vx: f.view ? f.view.x : null, vy: f.view ? f.view.y : null });
           }
           return { out, over: false };
         }, [Math.min(600, most - rows.length), SAYS]);
