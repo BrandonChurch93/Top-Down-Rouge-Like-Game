@@ -2471,7 +2471,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       });
     },
     moments: () => layoutMoments(core.layout().family),
-    handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
+    handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.options().cardInputDelayS) * core.data.stepHz),
     stick: () => ({ reachPx: stick.reach(), middle: stick.middle(), steer: stick.steer(), drawn: stickShown }),
     taken() {
       refresh();

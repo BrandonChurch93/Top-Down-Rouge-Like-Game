@@ -798,7 +798,16 @@ export function createCore(options: CoreOptions): Core {
    * take it. `arm`: the steps the summary drawn by the app's own end still takes no press (rule 7).
    */
   let chestShow: { chestId: number; reveal: boolean; player: ShowPlayer; owed: readonly ShowCue[]; arm: number } | null = null;
-  const showOf = showData();
+  /**
+   * The show's data, with the guard its own end counts read as the rules hold the player's Card input delay for
+   * the ride that stands (fault 46, the keeper's row O3146): made anew only where that number moved.
+   */
+  let showHeld = showData();
+  function showOf(state: State): typeof showHeld {
+    const guardS = optionNumber(state, data, 'cardInputDelayS');
+    if (showHeld.inputDelayS !== guardS) showHeld = showData(guardS);
+    return showHeld;
+  }
   /**
    * The calm frame's fade (rule 10: "The chest stands as the calm open-chest frame, which fades for
    * `chest_reduce_motion_fade_s` into the next decision"): the share of the frame's steps that has gone, by the
@@ -2546,11 +2555,11 @@ export function createCore(options: CoreOptions): Core {
     const show = chestShow;
     if (show === null || show.player.over) return;
     // The part begins on the settings as they stood at its event; one moved holds from the next step (rule 11).
-    const { player, now } = showAsked(show.player.step === 0 ? show.player : showMoved(show.player, showSettings(state)), showOf);
+    const { player, now } = showAsked(show.player.step === 0 ? show.player : showMoved(show.player, showSettings(state)), showOf(state));
     show.player = player;
     for (const cue of now.cues) sounds.signal(cue);
     // The calm frame's fade: the share of its steps gone on this step, and whole on the step it ends.
-    const to = showSchedule(player.ask, showOf).then.shows;
+    const to = showSchedule(player.ask, showOf(state)).then.shows;
     if (now.moment !== null) calmFade = now.moment.name === CALM && to !== 'reveal' ? { share: now.moment.step / now.moment.steps, to } : null;
     else if (now.end !== null && now.end.by === 'skip' && calmFade !== null) calmFade = { ...calmFade, share: FADED };
     if (now.moment !== null) {
@@ -2561,7 +2570,7 @@ export function createCore(options: CoreOptions): Core {
       // length, the place that locks, the chest's count, the steps since the schedule's newest flash (its own
       // list, Show.flashes: none at or before this step, null), the schedule's word of the rays, and whether
       // nothing moves (Reduce Motion as the part holds it). No rule is worked out here: each is the player's word.
-      const lit = showSchedule(player.ask, showOf).flashes.filter((at) => at <= now.step);
+      const lit = showSchedule(player.ask, showOf(state)).flashes.filter((at) => at <= now.step);
       ui.chestShow = {
         part: name, locked: name === 'lock' && place !== null ? place + 1 : name === 'peak' ? player.ask.places : 0, gold,
         step, steps, place: name === 'lock' ? place : null, count: player.ask.places,
@@ -2623,7 +2632,7 @@ export function createCore(options: CoreOptions): Core {
         // Quick Chests is the rules' word at the touch (src/sim/chests/index.ts): the stage the chest opened on says it.
         quickChests: begun === 'none' ? chest.stage !== 'reveal' : settings.quickChests,
       };
-      chestShow = { chestId: chest.chestId, reveal: chest.stage === 'reveal', player: showBegin(opening, showOf), owed: [], arm: 0 };
+      chestShow = { chestId: chest.chestId, reveal: chest.stage === 'reveal', player: showBegin(opening, showOf(state)), owed: [], arm: 0 };
       ui.chestShow = null;
       calmFade = null;
       showAsk(state);
@@ -2945,9 +2954,18 @@ export function createCore(options: CoreOptions): Core {
     return true;
   }
 
-  /** The moment's lengths, read once a core from their one reader (src/app/hand-moment/data.ts), where a moment is counted. */
+  /**
+   * The moment's lengths, read once a core from their one reader (src/app/hand-moment/data.ts), where a moment
+   * is counted. The guard among them is the rules' for the ride that stands, the player's Card input delay
+   * (fault 46, the keeper's row O3146): the player's lengths are read anew only where that number moved.
+   */
   let handLengths: { moment: ReturnType<typeof momentData>; parts: ReturnType<typeof partsData>; stage: ReturnType<typeof stageData> } | null = null;
-  const handData = (): NonNullable<typeof handLengths> => (handLengths ??= { moment: momentData(), parts: partsData(), stage: stageData() });
+  function handData(state: State): NonNullable<typeof handLengths> {
+    const guardS = optionNumber(state, data, 'cardInputDelayS');
+    handLengths ??= { moment: momentData(guardS), parts: partsData(), stage: stageData() };
+    if (handLengths.moment.guardS !== guardS) handLengths = { ...handLengths, moment: momentData(guardS) };
+    return handLengths;
+  }
   const sameCard = (card: HandCard): HandCard => card;
 
   /**
@@ -2962,7 +2980,7 @@ export function createCore(options: CoreOptions): Core {
    */
   function handAsks(state: State, bodies: InputBody[]): InputBody[] | null {
     if (!moments) return bodies;
-    const answer = handAsked(handPlayer, { seen: seenOf(state, sameCard, ui.controllerLost), bodies, reduceMotion: optionsNow().reduceMotion, stored: playback }, handData().moment);
+    const answer = handAsked(handPlayer, { seen: seenOf(state, sameCard, ui.controllerLost), bodies, reduceMotion: optionsNow().reduceMotion, stored: playback }, handData(state).moment);
     handPlayer = answer.player;
     if (!answer.hold) return answer.send;
     handShows(state);
@@ -3074,7 +3092,7 @@ export function createCore(options: CoreOptions): Core {
   function handShows(state: State): void {
     if (!moments) return;
     const calm = optionsNow().reduceMotion;
-    const lengths = handData();
+    const lengths = handData(state);
     const seen = seenOf(state, sameCard, ui.controllerLost);
     const moment = handShownOf(handPlayer, seen, calm, lengths.moment);
     if (moment === null) { ui.handMoment = null; delete ui.handLessonBefore; return; }
@@ -3605,7 +3623,8 @@ export function createCore(options: CoreOptions): Core {
       // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
       if (waits) { carry = 0; stoodUnder = false; return 0; }
       // The deaf moment is bound in time (the lead's sa90): this picture's time is told before its steps, so the
-      // frame that opens a Pause counts nothing of it. PICK: the length is the hand's own guard, READ of the data.
+      // frame that opens a Pause counts nothing of it. PICK: the length is the hand's own guard, READ of the data:
+      // its start value, never the player's row of the Settings (the lead's sa98: the deaf moment does not follow it).
       deaf.pictured(frameS, data.number('card_input_delay_s'));
       const f = frame(carry, frameS, rules);
       carry = f.carry;
