@@ -1781,7 +1781,14 @@ export function createCore(options: CoreOptions): Core {
         sounds.app('panelOpens');
         return 'screen';
       }
-      if (control === 'run.result.main_menu') { leaveRun(); return 'screen'; }
+      // BACK ON THE VICTORY AND ON THE DEFEAT IS THEIR MAIN MENU (game-plan/GAME-PLAN-exact-rules.md l.147, I4:
+      // "Escape, controller B, the visible Back arrow and Android Back use the same route below"; l.171, "Victory
+      // | Main menu as a return route | Goes to Main; keeps an unread mount or ending continuation"; l.173,
+      // "Defeat | Main menu as a return route | Goes to Main; receipt stays paid"). It is that press and no other
+      // of the result: "Back is never a synonym for Buy, Fall, Abandon, Skip or Collect" (l.147), so it is not
+      // Retry, Next, Continue or Upgrades, and what the ride owes (its receipt, a mount or an ending not yet
+      // read) is the save's as MAIN MENU leaves it.
+      if (control === 'run.result.main_menu' || control === BACK) { leaveRun(); return 'screen'; }
       return 'none';
     }
     if (ui.controllerLost) {
