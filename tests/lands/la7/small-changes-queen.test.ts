@@ -60,7 +60,7 @@ import type { CardCtx } from '../../../src/sim/boss/lords/frame';
 import { along, bearing, dist, inShape } from '../../../src/sim/boss/lords/geometry';
 import { addHazard } from '../../../src/sim/contract/index';
 import type { BossFigure, Hazard, Shape, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, enter, events, hazards, hit, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from '../../sim/boss/lords/helpers';
+import { NEAR, at, enter, events, hazards, hit, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from '../../sim/boss/lords/helpers';
 import type { LordFixture } from '../../sim/boss/lords/helpers';
 import { lasts, toTell } from '../../sim/boss/lords/lord-suite';
 import { take } from '../../sim/boss/lords/plan-lords';
@@ -93,7 +93,14 @@ const ringOf = (f: LordFixture) => f.state.boss!.ring!;
 const now = (f: LordFixture): number => f.state.clock.tick;
 const figures = (f: LordFixture): BossFigure[] => f.state.boss!.figures ?? [];
 const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
-const marked = (f: LordFixture, p: Vec): boolean => hazards(f).some((h: Hazard) => inside(h.shape, p));
+/**
+ * True where a place lies in one of her hazards' shapes, read by the lords' own reader of their marks
+ * (src/sim/boss/lords/geometry.ts `inShape`). Since row O823 a lane is the contract's box (geometry.ts
+ * `laneBox`), and a box of no length is its middle alone to every reader of the rules (`inShape`; src/sim/rider/
+ * geometry.ts, boxTouchesRider's pick). The tests' helper `inside` (tests/sim/boss/helpers.ts) reads such a box
+ * as a round of its half width, which is no reading of the rules: it is not asked here.
+ */
+const marked = (f: LordFixture, p: Vec): boolean => hazards(f).some((h: Hazard) => inShape(h.shape, p));
 /** Put her body at a place by the test's hand (as tests/sim/boss/lords/queen-cards.test.ts, `stand`). */
 function stand(f: LordFixture, p: Vec): void {
   const body = lordBody(f);
