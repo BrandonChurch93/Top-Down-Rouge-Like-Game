@@ -38,17 +38,37 @@
 // to be fed is Brandon's rule. The clauses (9) hold what the plan says; the day it is ruled otherwise they
 // turn with the rule, red first.
 //
+// THE SECOND PART, of Dec 11, 2026 (the lead's word of 5:28 AM MT: "your next piece by rule 24 inside your
+// field"): THE STANDARD BREAKABLES AND THE THREE TACTICAL ITEMS ON THE SAME THREE RIDES. No ride is added:
+// the watch records them beside the food. The plan's lines (game-plan/BALANCE-build.md):
+//  - l.123 to l.125: the Rallying Horn, the Powder Keg, the Stillwater Phial: "`horn_field_cap` = 2
+//    reserved+loose", "`keg_field_cap` = 2 reserved+loose", "`phial_field_cap` = 2 reserved+loose".
+//  - l.130: "Roll and reserve tactical items at prop or carrier spawn. `breakable_every_s` = 25 wave s for
+//    standard props; give each one base gold plus one categorical tactical roll: Horn 8%, Keg 6%, Phial 4%,
+//    no tactical 82%. ... `breakable_gold_pouch_chance` = 2/9; a pouch if true, otherwise a single coin. A
+//    special food breakable gives food only and does not consume the standard prop tick. ... Mark
+//    `tactical_carrier_share` = 1/400 of eligible non-food carriers at spawn, drawing equally among the
+//    three tactics ... Props and carriers carry their original rolls ... No loot opportunity restarts on
+//    leaving view."
+//  - l.132: "A drop at cap loses only the new unearned tactical reservation; it does not remove a live floor
+//    item or reroll into another reward. ... Reserve the slot from spawn to break, death or scripted removal,
+//    then transfer the same reservation to the loose pickup or release it on removal."
+// WHAT THE RIDES SHOW OF PLAY (the clauses 22 and 23; the plan as written and no fault of the build, far
+// lighter than the food's): each tactical item has two places on the field. A breakable that holds one and
+// that he rides away from keeps one of the two to the level's end, and an item he lets lie keeps one too;
+// with both places held, the next roll of that kind is lost.
+//
 // No expected number is typed: every time, size and count is a setting, a field of the level or a sum of
 // them, or the length of a list of the ride.
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/index';
 import type { RunStart } from '../../../src/sim/index';
-import { PICKUP, field } from '../../../src/sim/field/index';
+import { LINE, PICKUP, field } from '../../../src/sim/field/index';
 import { BED_SEEDS, CAP_STEPS, EveryTickRider, StandRider, level, realModules, start } from '../integration/bed';
 import { LEVEL_LIMIT_MS } from '../rider/ride-limit';
 import { fieldFixture, tick } from './helpers';
-import { NO_MARK, dueWave, foodRide } from './food-watch';
+import { NO_MARK, TACTICS, dueWave, foodRide, stdWave } from './food-watch';
 import type { Due, FoodRide } from './food-watch';
 
 // The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts): each
@@ -224,5 +244,186 @@ describe('a Roast Haunch at full health (BALANCE-build.md l.122; BALANCE-feel.md
     const events = f.ctx.takeEvents();
     expect(events.filter((e) => e.type === 'pickupCollected')).toMatchObject([{ kind: PICKUP.food, amount: HEAL }]);
     expect(events.filter((e) => e.type === 'riderHealed')).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The standard breakables and the three tactical items
+
+/** The number of the last standard breakable that falls inside a ride: the whole `breakable_every_s` in its length. */
+const STD_LAST = Math.floor(dueWave(LAST) / stdWave(1));
+/** The field limit of each tactical item, reserved and loose (BALANCE-build.md l.123 to l.125). */
+const LIMIT: Record<string, number> = {
+  [PICKUP.horn]: settingNumber('horn_field_cap'),
+  [PICKUP.keg]: settingNumber('keg_field_cap'),
+  [PICKUP.phial]: settingNumber('phial_field_cap'),
+};
+const three = (): FoodRide[] => [ride('stand', SEED), ...BED_SEEDS.map((seed) => ride('kiter', seed))];
+/** A roll of a tactical item that lost its reservation: a mark not kept, or a breakable whose roll named an item it does not hold. */
+interface Lost { kind: string; tick: number; held: number }
+const lostOf = (r: FoodRide): Lost[] => [
+  ...r.std.marks.filter((m) => !m.kept).map((m) => ({ kind: m.kind, tick: m.tick, held: m.held })),
+  ...r.std.laid.filter((l) => l.rolled !== null && l.item === null).map((l) => ({ kind: l.rolled!, tick: l.tick, held: l.held[l.rolled!]! })),
+].sort((a, b) => a.tick - b.tick);
+/** The breakables of a ride that never broke and hold an item of this kind, laid before this tick. */
+const leftWith = (r: FoodRide, kind: string, before: number): number =>
+  r.std.standing.filter((s) => s.item === kind && r.std.laid.find((l) => l.id === s.id)!.tick < before).length;
+
+describe('the standard breakables and the three tactical items of the same rides (BALANCE-build.md l.123 to l.125, l.130, l.132)', () => {
+  it('(11) the watch moves nothing: the same ride with it and without it, standing and moving, ends on the same hash after the same count of steps', () => {
+    const until = dueWave(1 + 1) + 1;
+    for (const who of ['stand', 'kiter'] as const) {
+      const rider = (): StandRider | EveryTickRider => (who === 'stand' ? new StandRider() : new EveryTickRider(SEED));
+      const watched = foodRide(who, SEED, rider(), FROM, until, CAP_STEPS, PLUNDERER);
+      const bare = foodRide(who, SEED, rider(), FROM, until, CAP_STEPS, PLUNDERER, false);
+      expect(watched.std.laid.length).toBeGreaterThan(0);
+      expect(bare.std.laid).toEqual([]);
+      expect(watched.steps).toBe(bare.steps);
+      expect(watched.hash).toBe(bare.hash);
+    }
+  });
+
+  it('(12) one standard breakable every breakable_every_s of the wave clock: each is laid on the tick the wave clock comes to its time, from the first to the ride\'s last, none twice and none kept waiting', () => {
+    for (const r of three()) {
+      expect(r.std.dues.map((d) => d.n)).toEqual(Array.from({ length: STD_LAST }, (_, i) => i + 1));
+      expect(r.std.dues.map((d) => d.wave)).toEqual(r.std.dues.map((d) => stdWave(d.n)));
+      expect(r.std.dues.map((d) => d.made)).toEqual(r.std.dues.map(() => 'prop'));
+      expect(r.std.laid.map((l) => l.tick)).toEqual(r.std.dues.map((d) => d.tick));
+    }
+  });
+
+  it('(13) a food breakable does not consume the standard prop tick, and a food opportunity skipped takes no standard breakable with it: on a tick of both, both are laid, or the standard one alone', () => {
+    // The kiter of the first seed has a food breakable laid on a tick of a standard one; the stander has a food opportunity skipped on one.
+    const kiter = ride('kiter', SEED);
+    const both = kiter.dues.filter((d) => d.made === 'prop' && kiter.std.dues.some((s) => s.tick === d.tick));
+    expect(both.length).toBeGreaterThan(0);
+    for (const d of both) {
+      expect(kiter.laid.filter((l) => l.tick === d.tick).length).toBe(1);
+      expect(kiter.std.laid.filter((l) => l.tick === d.tick).length).toBe(1);
+    }
+    const stand = ride('stand', SEED);
+    const skipped = stand.dues.filter((d) => d.made === 'none' && stand.std.dues.some((s) => s.tick === d.tick));
+    expect(skipped.length).toBeGreaterThan(0);
+    for (const d of skipped) {
+      expect(stand.laid.filter((l) => l.tick === d.tick)).toEqual([]);
+      expect(stand.std.laid.filter((l) => l.tick === d.tick).length).toBe(1);
+    }
+  });
+
+  it('(14) the standard breakable\'s place: every one of the three rides is laid whole outside the view, its centre the spawn band\'s margin and its own radius past the edge or more, and in no solid', () => {
+    const laid = three().flatMap((r) => r.std.laid);
+    expect(laid.length).toBe(three().length * STD_LAST);
+    for (const l of laid) {
+      expect(l.radius).toBe(settingNumber('prop_small_radius_L'));
+      expect(l.past).toBeGreaterThanOrEqual(PAST - hair(PAST));
+      expect(l.gap).toBeGreaterThanOrEqual(-hair(l.radius));
+    }
+  });
+
+  it('(15) its gold is rolled at its spawn: a pouch where the draw is under breakable_gold_pouch_chance, otherwise a single coin, and the rides lay both', () => {
+    const laid = three().flatMap((r) => r.std.laid);
+    for (const l of laid) expect(l.loot).toBe(l.goldDraw < settingNumber('breakable_gold_pouch_chance') ? LINE.pouch : LINE.coin);
+    expect(laid.filter((l) => l.loot === LINE.pouch).length).toBeGreaterThan(0);
+    expect(laid.filter((l) => l.loot === LINE.coin).length).toBeGreaterThan(0);
+  });
+
+  it('(16) one categorical tactical roll at its spawn: a roll that names an item under its limit is reserved in the breakable, and a roll of no item reserves none', () => {
+    const laid = three().flatMap((r) => r.std.laid);
+    const under = laid.filter((l) => l.rolled !== null && l.held[l.rolled]! < LIMIT[l.rolled]!);
+    const none = laid.filter((l) => l.rolled === null);
+    expect(under.length).toBeGreaterThan(0);
+    expect(none.length).toBeGreaterThan(0);
+    for (const l of under) expect(l.item).toBe(l.rolled);
+    for (const l of none) expect(l.item).toBeNull();
+  });
+
+  it('(17) a roll at a full limit loses only the new reservation: the breakable is laid with its own gold and holds no item, and no other reward is rolled in its place', () => {
+    const laid = three().flatMap((r) => r.std.laid);
+    const full = laid.filter((l) => l.rolled !== null && l.held[l.rolled]! >= LIMIT[l.rolled]!);
+    expect(full.length).toBeGreaterThan(0);
+    for (const l of full) {
+      expect(l.held[l.rolled!]).toBe(LIMIT[l.rolled!]);
+      expect(l.item).toBeNull();
+      expect(l.loot).toBe(l.goldDraw < settingNumber('breakable_gold_pouch_chance') ? LINE.pouch : LINE.coin);
+    }
+  });
+
+  it('(18) a tactical mark is reserved on its carrier at the body\'s spawn where its kind is under the limit and lost where the limit is full; the carriers of a ride are its kept marks', () => {
+    const marks = three().flatMap((r) => r.std.marks);
+    expect(marks.filter((m) => m.kept).length).toBeGreaterThan(0);
+    expect(marks.filter((m) => !m.kept).length).toBeGreaterThan(0);
+    for (const m of marks) expect(m.kept).toBe(m.held < LIMIT[m.kind]!);
+    for (const r of three()) {
+      expect(r.std.carried.map((c) => ({ tick: c.tick, kind: c.kind }))).toEqual(r.std.marks.filter((m) => m.kept).map((m) => ({ tick: m.tick, kind: m.kind })));
+    }
+  });
+
+  it('(19) "from spawn to ... death ... or release it on removal": a carrier he kills lays its item, a carrier that leaves with no kill lays none, and each mark ends once or is still carried', () => {
+    const ended = three().flatMap((r) => r.std.ended);
+    expect(ended.filter((e) => e.how === 'killed').length).toBeGreaterThan(0);
+    expect(ended.filter((e) => e.how !== 'killed').length).toBeGreaterThan(0);
+    for (const e of ended) expect(e.item).toBe(e.how === 'killed');
+    const up = (ids: number[]): number[] => [...ids].sort((a, b) => a - b);
+    for (const r of three()) {
+      expect(up([...r.std.ended.map((e) => e.id), ...Object.keys(r.std.carrying).map(Number)])).toEqual(up(r.std.carried.map((c) => c.id)));
+      for (const e of r.std.ended) expect(e.kind).toBe(r.std.carried.find((c) => c.id === e.id)!.kind);
+    }
+  });
+
+  it('(20) "reserved+loose": the breakables that hold one, the carriers and the loose items of a kind are never more than its limit at the end of any tick, and each kind comes to its limit', () => {
+    for (const r of three()) for (const kind of TACTICS) expect(r.std.most[kind]).toBeLessThanOrEqual(LIMIT[kind]!);
+    for (const kind of TACTICS) expect(Math.max(...three().map((r) => r.std.most[kind]!))).toBe(LIMIT[kind]);
+  });
+
+  it('(21) a breakable carries its original roll to its break: struck or touched it lays one gold object of the breakable\'s line where its things come to lie, a pouch\'s gold or a coin\'s as rolled at its spawn, and the item it holds and no other', () => {
+    // A break in the band of a ring lays its things inside the ring, and a break with the field's gold
+    // objects at `gold_pickup_field_cap` puts its gold into the nearest one: neither is read here.
+    // NOT MET on these rides: a breakable broken that held an item (tests/sim/field/tactical.test.ts holds it on a stage).
+    const checked: string[] = [];
+    for (const r of three()) {
+      for (const b of r.std.broken) {
+        if (b.how === 'band' || b.coins >= settingNumber('gold_pickup_field_cap')) continue;
+        const l = r.std.laid.find((x) => x.id === b.id)!;
+        expect(b.gold).toEqual([{ gold: settingNumber(l.loot === LINE.pouch ? 'pouch' : 'coin'), line: LINE.breakable, pos: b.lie }]);
+        expect(b.items).toEqual(l.item === null ? [] : [l.item]);
+        checked.push(l.loot);
+      }
+    }
+    expect(checked).toContain(LINE.pouch);
+    expect(checked).toContain(LINE.coin);
+  });
+
+  it('(22) "No loot opportunity restarts on leaving view": a standard breakable he does not break stands where it was laid to the ride\'s end, with the item it was laid with', () => {
+    for (const r of three()) {
+      const broken = r.std.broken.map((b) => b.id);
+      const whole = r.std.laid.filter((l) => !broken.includes(l.id));
+      expect(whole.length).toBeGreaterThan(0);
+      expect(r.std.standing).toEqual(whole.map((l) => ({ id: l.id, pos: l.pos, item: l.item })));
+    }
+  });
+});
+
+describe('WHAT THE RIDES SHOW OF PLAY: the two places of a tactical item are held by what he leaves (BALANCE-build.md l.118, l.130, l.132)', () => {
+  for (const seed of BED_SEEDS) {
+    it(`(23) kiter, seed ${seed}: a breakable that holds an item and that he rides away from keeps one of its kind's places to the level's end, and a later roll of that kind is lost that would have been under the limit without it`, () => {
+      const r = ride('kiter', seed);
+      const cost = lostOf(r).filter((x) => leftWith(r, x.kind, x.tick) > 0);
+      expect(cost.length).toBeGreaterThan(0);
+      for (const x of cost) {
+        expect(x.held).toBe(LIMIT[x.kind]);
+        expect(x.held - leftWith(r, x.kind, x.tick)).toBeLessThan(LIMIT[x.kind]!);
+      }
+    });
+  }
+
+  it('(24) the knight who stands: what he lets lie and what stands unbroken fill all three limits, with no carrier among them at the ride\'s end, and after the last reservation of the ride a roll of every kind is lost', () => {
+    const r = ride('stand', SEED);
+    expect(r.std.carrying).toEqual({});
+    for (const kind of TACTICS) {
+      expect(r.std.lying.filter((k) => k === kind).length + r.std.standing.filter((s) => s.item === kind).length).toBe(LIMIT[kind]);
+    }
+    const kept = [...r.std.marks.filter((m) => m.kept).map((m) => m.tick), ...r.std.laid.filter((l) => l.item !== null).map((l) => l.tick)];
+    const after = lostOf(r).filter((x) => x.tick > Math.max(...kept));
+    expect([...new Set(after.map((x) => x.kind))].sort()).toEqual([...TACTICS].sort());
   });
 });
