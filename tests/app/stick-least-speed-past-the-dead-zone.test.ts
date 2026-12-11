@@ -108,7 +108,12 @@ describe('just past its dead zone a stick rides at the plan\'s least speed (BALA
       expect(share(full.x / STEER_GRID)).toBe(1);
     }, LEAN_MS);
 
-    it(`${name}: a lean one step of its row past ${zone} hands a tilt under the dead zone, so the ride is slower than a tilt of the whole dead zone`, () => {
+    // THE TOUCH STICK'S CLAUSE WAITS, expected to fail (the lead's sh3aw of Dec 11, 2026, 10:31 AM MT: "DO NOT
+    // touch the touch stick, its files or tests/app/touch-rows.test.ts until I rule, plan against test ... the
+    // one test of the touch stick ... waits ... and floor reader 7 turns it after my ruling"; tests/app/touch-rows.test.ts
+    // holds the opposite). The controller's is ridden. To undo: `clause` is `it` for both.
+    const clause = zone === TOUCH_ZONE ? it.fails : it;
+    clause(`${name}: a lean one step of its row past ${zone} hands a tilt under the dead zone, so the ride is slower than a tilt of the whole dead zone`, () => {
       const lean = dead + rowStep(zone);
       const handed = tilt(lean);
       expect(handed, `a lean of ${lean}, past the dead zone of ${dead}, steers`).not.toEqual(REST);

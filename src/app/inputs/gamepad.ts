@@ -314,7 +314,16 @@ export class PadReader {
     let x = pad.axes[PAD_AXES.leftX] ?? 0;
     let y = pad.axes[PAD_AXES.leftY] ?? 0;
     let len = Math.sqrt(x * x + y * y);
-    if (len < dead) { x = 0; y = 0; len = 0; } else if (len > 1) { x /= len; y /= len; len = 1; }
+    // THE LEAN IS SCALED PAST THE DEAD ZONE (BALANCE-feel.md l.281: "radial scaled dead zone"; l.261 and l.513:
+    // the tilt "scales speed smoothly from steer_min_speed_ratio ... just outside the dead zone"; floor reader
+    // 7's fault 49, row O3151): the tilt handed rises from nothing at the dead zone's edge to the full tilt at
+    // the full lean, in the lean's own direction, so the least ride is the plan's least speed and not the speed
+    // of a tilt as large as the dead zone. The rider's curve makes the speed of the tilt (src/sim/rider/index.ts
+    // `speedShareOfTilt`: "the tilt already past the device's dead zone"), as it does of the mouse's (./mouse).
+    // PICK (l.281 names the scaling and no formula): a line, (lean - dead zone) / (full lean - dead zone).
+    // NOT HERE: the outer saturation of l.281, which the data does not hold (the lead rules it apart, sh3av);
+    // the right stick's aim, which is a side and no speed; the touch stick (the lead's sh3aw: held).
+    if (len < dead) { x = 0; y = 0; len = 0; } else { const past = Math.min(1, (len - dead) / (1 - dead)); x = (x / len) * past; y = (y / len) * past; len = past; }
     if (len === 0) {
       x = (down(PAD.right) ? 1 : 0) - (down(PAD.left) ? 1 : 0);
       y = (down(PAD.down) ? 1 : 0) - (down(PAD.up) ? 1 : 0);
