@@ -1128,16 +1128,24 @@ describe('the Runner\'s loop (l.550, l.552)', () => {
     }
   });
 
-  it('at a Rise again spends its marks and its caltrops, closes its opening, rests the seconds given and starts the loop again with plain tells; its clock keeps its count', () => {
+  it('at a Rise again spends its marks and leaves its caltrops that landed lying (l.196 "caltrop patches stay"; row O3173), closes its opening, rests the seconds given and starts the loop again with plain tells; its clock keeps its count', () => {
     const f = fixture();
     reach(f, 'flick');
-    // The caltrops of the first place still lie.
-    expect(standing(f).length).toBeGreaterThan(0);
+    // The caltrops of the first place still lie, and nothing else of it stands.
+    const lay = standing(f);
+    expect(lay.length).toBeGreaterThan(0);
+    expect(lay.every((h) => h.phase === 'live' && !h.once)).toBe(true);
+    expect(own(f).patches.map((p) => p.id)).toEqual(lay.map((h) => h.id));
+    const ends = lay.map((h) => h.endAt);
     const seconds = n(f, 'revive_boss_rest_s');
     const lived = own(f).lived;
     f.role.rest(f.state, f.ctx, f.fight, f.body, seconds);
-    expect(standing(f)).toHaveLength(0);
-    expect(own(f).patches).toHaveLength(0);
+    // They lie on, live, with the end they had, and the bag keeps them (tests/sim/boss/rise-lying-ground.test.ts
+    // holds their end, and a spill still in its tell).
+    expect(standing(f)).toEqual(lay);
+    expect(lay.map((h) => h.phase)).toEqual(lay.map(() => 'live'));
+    expect(lay.map((h) => h.endAt)).toEqual(ends);
+    expect(own(f).patches.map((p) => p.id)).toEqual(lay.map((h) => h.id));
     park(f);
     const log = phaseLog(f, () => own(f).phase !== 'rest');
     expect(log[0]!.ticks).toBe(f.ctx.ticks(seconds));

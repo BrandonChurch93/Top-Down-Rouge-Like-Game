@@ -1138,7 +1138,7 @@ describe('a Freeze and a Rise again', () => {
     expect(f.fight.open).toBe(false);
   });
 
-  it('at a Rise again its lines and its caltrops are spent, an opening closes, it rests the seconds given and starts the loop again from the first attack with plain tells (LR34)', () => {
+  it('at a Rise again its lines are spent and its caltrops that lie stay (l.196 "caltrop patches stay"; row O3173), an opening closes, it rests the seconds given and starts the loop again from the first attack with plain tells (LR34)', () => {
     const f = fixture();
     // A Fall Back's caltrops lie, and the first line of a Tracking Burst shows.
     lastTickOf(f, 'recovery', 'fan');
@@ -1149,10 +1149,21 @@ describe('a Freeze and a Rise again', () => {
     expect(own(f)).toMatchObject({ phase: 'tell', attack: 'burst' });
     expect(own(f).patches.length).toBeGreaterThan(0);
     expect(own(f).shots.length).toBeGreaterThan(0);
+    // The caltrops lie live; the lines stand beside them.
+    const lay = standing(f).filter((h) => own(f).patches.some((p) => p.id === h.id));
+    expect(lay.length).toBe(own(f).patches.length);
+    expect(lay.every((h) => h.phase === 'live' && !h.once)).toBe(true);
+    expect(standing(f).length).toBeGreaterThan(lay.length);
+    const ends = lay.map((h) => h.endAt);
     const seconds = n(f, 'revive_boss_rest_s');
     f.role.rest(f.state, f.ctx, f.fight, f.body, seconds);
-    expect(standing(f)).toHaveLength(0);
-    expect(own(f)).toMatchObject({ phase: 'rest', attack: '', shots: [], patches: [], fellBack: false, rose: true });
+    // The caltrops lie on, live, with the end they had, and the bag keeps them; nothing else of it stands
+    // (tests/sim/boss/rise-lying-ground.test.ts holds their end, and caltrops still in their tell).
+    expect(standing(f)).toEqual(lay);
+    expect(lay.map((h) => h.phase)).toEqual(lay.map(() => 'live'));
+    expect(lay.map((h) => h.endAt)).toEqual(ends);
+    expect(own(f).patches.map((p) => p.id)).toEqual(lay.map((h) => h.id));
+    expect(own(f)).toMatchObject({ phase: 'rest', attack: '', shots: [], fellBack: false, rose: true });
     const log = phaseLog(f, () => {
       park(f);
       return own(f).phase !== 'rest';
