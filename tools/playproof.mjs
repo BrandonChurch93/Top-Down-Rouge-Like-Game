@@ -416,6 +416,22 @@ export function countChestChoice(count, input, controls) {
 }
 
 /**
+ * What the proof says when the rider gives the same answer step after step and the page stays as it stands
+ * (playRoute, LIVE_STALL). Two cases, told apart (row O3074; MEASURED on main 567ee9a4, Dec 11, 2026, 6:37 AM
+ * MT: a chest of three changes on the moment choice_many_scrolling, the page's list giving the third card as
+ * not enabled): `waited` null, the proof pressed the answer's control each time and the page did not take it;
+ * `waited` given, the page's list held no enabled control for the answer, so the proof, which presses nothing
+ * the page says takes no press, pressed nothing at all. The second is no word on what the page takes.
+ * @param {{ inputs: object[], screen: { id: string, moment?: string }, again: number, step?: number, waited: { id: string | null, controls: { id: string, enabled: boolean }[] } | null }} o
+ */
+export function stallWords({ inputs, screen, again, step, waited }) {
+  if (waited === null) return `The page does not take the rider's ${JSON.stringify(inputs)} on the screen ${screen.id} (pressed ${again} times, step ${step}).`;
+  const there = waited.controls.find((c) => c.id === waited.id);
+  const list = waited.controls.map((c) => `${c.id}${c.enabled ? '' : ' not enabled'}`).join(', ') || 'none';
+  return `The page gives no control that takes a press for the rider's ${JSON.stringify(inputs)} on the screen ${screen.id}/${screen.moment}: ${waited.id} ${there ? 'not enabled' : 'not there'} in its list (${list}). The proof presses no control the page gives as not enabled, so nothing was pressed for it in ${again} steps (step ${step}).`;
+}
+
+/**
  * What the proof starts its state-reading rider with (playRoute): the facts of buildLiveRider, the run's seed,
  * and what he answers on a chest's choice (CHEST_CHOICES; the first where --chest-choice is not given).
  * @param {{ facts: object, chestChoice?: string }} live
@@ -1243,6 +1259,8 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
       if (r.inputs.length === 0) continue;
       await meet(screen, clock);
       const stoodAt = `${clock.step}`;
+      // The control an answer of this round waited on with nothing pressed (stallWords), or null.
+      let waited = null;
       for (const input of r.inputs) {
         if (input.type === 'steer') { aim = { x: input.x, y: input.y }; asked.push({ step: clock.step, x: aim.x, y: aim.y }); await device.steer(aim.x, aim.y); continue; }
         const controls = await controlsNow(screen);
@@ -1264,7 +1282,7 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
             control = chestOwnPress(controls);
             own = false;
             if (input.prompt === 'chestCollect') collected -= 1;
-            if (control === null) continue;
+            if (control === null) { waited = { id, controls: controls.map((c) => ({ id: c.id, enabled: c.enabled })) }; continue; }
           }
           control ??= controls.find((c) => c.enabled && !SEAM.noFocus.includes(c.id));
           if (!control) throw new Error(`The screen ${screen.id} gives no control for the rider's ${JSON.stringify(input)}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
@@ -1282,7 +1300,7 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
       const said = `${screen.id}/${JSON.stringify(r.inputs.filter((i) => i.type !== 'steer'))}`;
       again = said === lastSaid && r.inputs.some((i) => i.type !== 'steer') ? again + 1 : 0;
       lastSaid = said;
-      if (again > LIVE_STALL) throw new Error(`The page does not take the rider's ${JSON.stringify(r.inputs)} on the screen ${screen.id} (pressed ${again} times, step ${clock?.step}).`);
+      if (again > LIVE_STALL) throw new Error(stallWords({ inputs: r.inputs, screen, again, step: clock?.step, waited }));
       same = `${clock?.step}` === stoodAt ? same + 1 : 0;
       if (same > LIVE_CHUNK) throw new Error(`The page takes no step on the screen ${screen.id} after the rider's ${JSON.stringify(r.inputs)}.`);
     }
