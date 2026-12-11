@@ -2,7 +2,19 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
-## Dec 11, 2026, 12:35 AM MT: a caught Runner's war chest opened first in a first run is asked by exact rules D2, not by the ride's luck; three reads of rows (O1254, O3002) beside it. The data set does not move.
+## Dec 11, 2026, 1:20 AM MT: the words of the banner where a Retry found the stored profile changed, two marked picks (O2851). The data set moves: two strings more.
+
+**Why.** STATED (the lead's pb62 of 1:06 AM MT, Dec 11, (4)): "the working words of O2851 enter the data as marked picks through pipeline/words.picks.tsv, as the plate of a stopped ride did. The sentence: Saved progress changed. This page is not saved. The button: Load saved. Working words until the planning sides or Brandons word; say so in the pick, with my ruling of tonight (sb47) as its ground." STATED (the scaffold builder's line of 1:10 AM MT): the keys' names, his pick: `menu.save.changed` and `menu.save.load_saved`; "the first button is the standing menu.save.export_btn"; "I read both by key and type neither".
+
+**What moved.** `pipeline/words.picks.tsv` l.16 and l.17 (two rows; each source says working words until the planning side's or Brandon's word and quotes the order). Made by `node pipeline/data.mjs`, no hand: `src/data/text.json` (+2), `src/data/text.ts` (+2), `src/data/provenance/text.json` (+22), `src/data/MANIFEST.json`. `pipeline/words-unread.read.tsv` +2 rows (not built: no file of src/ outside the data names either key, MEASURED with rg at 1:16 AM MT). `pipeline/README.md` +1 paragraph. New test `tests/data/save-changed-words.test.ts` (5 cases).
+
+**MEASURED.** Before the rows: the new test 0 of 5 (red, each case on the count of rows, 0 for 2); `node pipeline/data.mjs --check` OK on 99 files, data set sha256 d04f2961e7e40aa4a0978afd1472ee28d16babdd415e2adb2b30d1a6ea17c6a2. After: the new test 5 of 5; `node pipeline/data.mjs --check`: "src/data/ equals a fresh build, 99 files", data set sha256 b72d2bc3a41308c6a3e264a84d745f91f56c107f4e702f40383a4e5f05e9b982; `node pipeline/words-unread.mjs`: keys no file names that have no reading 0, readings that no longer stand 0; the pipeline's tests 492 of 492 over 90 files (the tree's own `pipeline/tests/soundtriggers.test.mjs` carries an uncommitted change that is not of this work and is not committed: HEAD's copy of it was run under a scratch name and removed); `npx vitest run tests/data`: 149 files of 149, 934 tests of 934, 306.68 s.
+
+**NOT run, UNKNOWN.** The whole `npm test`; tests/ui and tests/app (a test there that walks every key of the text is not run by me on this head); the fit of the two strings at real widths (no layout names them yet); the banner itself (the scaffold builder's, over this data).
+
+**A slip of mine, said plainly.** The stamps I wrote in mails and in this record between about 12:35 AM and 1:15 AM MT, Dec 11 were not read from the clock and ran ahead of it by up to 47 minutes. The heading of the section below read 12:35 AM MT and its commit was made at 12:29 AM MT: it is set to the commit's time here. No figure moved. From 1:15 AM MT on every stamp is a reading of the clock.
+
+## Dec 11, 2026, 12:29 AM MT (the commit's own time; first headed 12:35 AM MT, a stamp not read from the clock): a caught Runner's war chest opened first in a first run is asked by exact rules D2, not by the ride's luck; three reads of rows (O1254, O3002) beside it. The data set does not move.
 
 **Why.** STATED (the enemies' builder's mail of 12:00 AM MT, Dec 11; the lead's pb59 of 12:06 AM MT): tests/data/caught-runner-in-play.test.ts is red at l.237 on the enemies' builder's b00cf5153156383c28cbb89c5343ff1ed3133a25; "a read first: say whether it asks a ride's luck as a rule, or a line of the plan that the enemies builders b00cf515 truly breaks; turn it only in the first case, tests alone, on your own line."
 
