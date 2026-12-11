@@ -121,20 +121,25 @@ def main():
     fr = {k: pack['frames'][k] for k in FRAMES}
     file_w, file_h = max(f['w'] for f in fr.values()), max(f['h'] for f in fr.values())
 
+    c = None
     ticks, cells = [], {'before': {}, 'after': {}, 'none': {}, 'ringedBefore': {}, 'ringedAfter': {}}
     for s, b, n in zip(sa, sb, sn):
         if not (s['rider'] == b['rider'] == n['rider']) or not (s['bodies'] == b['bodies'] == n['bodies']):
             S.die(f'tick {s["tick"]}: the three stills are not one moment of one ride')
         cs = [[x for x in f['shapes'] if x['look'] == LOOK] for f in (s, b, n)]
-        if not (cs[0] == cs[1] == cs[2]) or len(cs[0]) != 1 or cs[0][0]['shape'] != 'circle':
+        if not (cs[0] == cs[1] == cs[2]) or len(cs[0]) > 1 or (cs[0] and cs[0][0]['shape'] != 'circle'):
             S.die(f'tick {s["tick"]}: the scene does not list one circle of the Fireball, the same on the three pages')
-        c = cs[0][0]
+        if not cs[0] and not ticks:
+            S.die(f'tick {s["tick"]}: the first still must hold the circle')
+        # a tick after the scene has let the circle go: the cell is cut where the circle was last listed (its place in the window of the tick before)
+        listed = bool(cs[0])
+        c = cs[0][0] if listed else c   # noqa: F821
         if abs(c['sizeL'] - radius_l) > 1e-9:
             S.die(f'tick {s["tick"]}: the circle\'s radius {c["sizeL"]} is not the first rank\'s of {RADII} ({radius_l})')
         per = s['rider']['pxPerL']
         r = c['sizeL'] * per
         pa, pb, pn = pic(s['file']), pic(b['file']), pic(n['file'])
-        row = {'tick': s['tick'], 'circlePx': [round(c['px'], 2), round(c['py'], 2)], 'radiusPx': round(r, 2), 'endAt': c.get('endAt'), 'keptUntil': c.get('keptUntil'),
+        row = {'tick': s['tick'], 'theSceneListsTheCircle': listed, 'circlePx': [round(c['px'], 2), round(c['py'], 2)], 'radiusPx': round(r, 2), 'endAt': c.get('endAt'), 'keptUntil': c.get('keptUntil'),
                'pxBeforeNotAfter': int((pa != pb).any(axis=2).sum())}
         x0, y0 = int(round(c['px'])) - HALF, int(round(c['py'])) - HALF
         if x0 < 0 or y0 < 0 or x0 + 2 * HALF > pa.shape[1] or y0 + 2 * HALF > pa.shape[0]:
@@ -164,6 +169,8 @@ def main():
     land, gone = drawn[0], drawn[-1]
     if [t['tick'] for t in ticks if t['after']['pxNotEqualToNone']] != drawn:
         S.die('AFTER is not drawn on the ticks BEFORE is drawn on')
+    if any(t['theSceneListsTheCircle'] != (t['tick'] <= drawn[-1]) for t in ticks):
+        S.die('the ticks the scene lists the circle on are not the stills\' ticks to the last tick paint is seen')
     by = {t['tick']: t for t in ticks}
     ends = {t['endAt'] for t in ticks if t['endAt'] is not None}
     if len(ends) != 1:
