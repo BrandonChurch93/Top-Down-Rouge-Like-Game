@@ -489,3 +489,7 @@ Next lot: late.ts and by-name.ts.
   - MEASURED on b2a79210: tests/sim/boss/lords, 118 files, 117 passed, 1 skipped; 1967 tests passed, 19 skipped, 0 failed. tsc 112 lines, all under tests/world/effects.
   - NOT RUN: the whole npm test, the build, the capture folder, engine-math and no-clock (no src moved). NOT PLAYED: no stored ride made or moved by me.
   - Free disk 5257 MB.
+- Dec 11, 2026, 8:54 AM MT. JOURNAL. Lot 10, the sweep of src/sim/boss/lords/baron.ts, is under way: 84 lines to change one at a time; the first 28 are run (24 red, 4 stood), the second 28 are running, the last 28 are NOT RUN. Many of the Undertow Mooring's hairs stand, each at three minutes of the folder. Tests follow when the sweep is through.
+  - Mails since the last entry: floor reader 5 handed 512a21f1 (his narrowing of tests/lands/la5/elite-cards.test.ts over f5baa44d). I read the whole diff and said yes to him and to the lead; NOT RUN by me. The prober's pr92 (the two idents): both read Brandon's name and the noreply address here before my last commit; no answer owed.
+  - NOT RUN: the whole npm test, the build, the capture folder. NOT PLAYED.
+  - Free disk 5236 MB.
