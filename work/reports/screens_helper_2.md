@@ -4,6 +4,95 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE BUY PROMPT WITH A SHORT WALLET (O2968), THE LOADOUT UNDER IT (O2969), THE NOTICE OVER EXPORT ON NO WORDS (O2999); FLOOR READER 6'S TWO PAGE CHECKS MARKED (1:48 AM Dec 11, 2026 MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: no look is called finished.
+One head over 23e3b37a6825a0a4dc4014623052ea9cf4d87c74 (listed by the lead, s2ar), over main caf5e0f3 (read
+by `git ls-remote` at 1:47 AM Dec 11; no merge of main was needed); its full sha is in the mail. src/data/MANIFEST.json
+NOT moved; no stored ride moved; public/assets/ui (the pack) NOT moved; no carried layout moved; no made file of
+the kit moved; no file of src/app touched. 13 files against 23e3b37a: 4 of src/ui/binders, 9 of tests (4 of them
+floor readers' own, merged as they wrote them).
+
+### MEASURED ON THIS HEAD'S TREE (Dec 11, 2026)
+- THE WHOLE LIST (the hand-in's list: tests/app WHOLE, tests/ui WHOLE, the kit's, the tools', the cards' and
+  chests' and the others it names), run once on the tree of 6a6dd8396e (every commit of this head but this
+  record's): 612 files, 611 passed, 0 failed, 1 skipped; 7227 tests, 7195 passed, 0 failed,
+  24 expected fail, 7 skipped, 1 todo; exit 0.
+- THE GATES on the same tree: tsc 0; plan-values --check 0; npm run build 0; carry-layouts --check 0;
+  panel_rules --check 0; frame-faces --check 0; the makers' five checks, parts and parts-screens 0; skips
+  --check 0 (155 rows); tests/world/kit with parts-screens and git-reads: 56 files passed, 426 passed, 15 expected
+  fail, 1 skipped.
+- FLOOR READER 6'S TWO PAGE CHECKS (no vitest list holds them), on the built page of the same tree, as he wrote
+  them (the sideways phone): the save status' check PASS, exit 0 (30 lines PASS,
+  none FAIL); the land line's check PASS, exit 0 (22 lines PASS, 2 OWED with O2902 and not counted, none FAIL).
+- A CLONE'S, not main's: none met in this run.
+
+### O2968 (a fault of the first ten minutes; RULED by the lead 10:39 PM Dec 10): BUY DEAD, THE GOLD SHORT SAID
+- RED first: floor reader 3's tests/app/loadout-buy-short.test.ts (9009908d, merged as written), and mine at the
+  binder, tests/ui/binders/g2-buy-short.test.ts (8 tests; taken out, the guard fails: checked).
+- buy_confirm.ts: `shortOf(view)` (the price over the wallet, both read from the view); `showPrompt` turns BUY
+  off (`off = true`: the dead plate, state and label, by compose) and the prompt's line says the Store's own
+  `menu.store.short` with the gold lacking; `press` takes no BUY where short; the focus stands on CANCEL.
+- PICK (rule 24): the line of the gold short stands in the place of the prompt's own line of the refund
+  (`menu.upgrades.buy_final`). Why: the prompt composes one line under its rule and no room for a second; a
+  buy that cannot be made has no refund to speak of; the Store says the same words in the same case.
+- SEEN on stills of the built page (the sheet, row 1; 10 gold, the Knight's Lance at 200): the four windows.
+
+### O2969: THE LOADOUT UNDER THE PROMPT IS THE LOADOUT THAT WAS
+- RED first: floor reader 3's tests/app/loadout-under-buy.test.ts (33c9a369, merged as written).
+- loadout.ts hands its own view with the prompt (`loadout` in `with`); buy_confirm.ts lays the part under the
+  dim by the Loadout's own `show` where the view is given, and `viewOf` remakes it of the account after a buy.
+  tests/ui/binders/loadout-road.test.ts: the expected `with` gains the view.
+
+### O2999 (the lead's finding of 11:40 PM Dec 10): THE NOTICE `Save code copied.` LAY ON WORDS
+- WHAT IT WAS: the planning lays a tip over its button and reads nothing above it (its `tip_over`), so the
+  tip's plate cut the lines under the save status in the planning's own approved files too, the feet of the
+  status' value on the iPad, the end of its label on the sideways phone at Text 125.
+- RED first: tests/ui/binders/g2-tip-clear.test.ts over every carried file with a tip (102 faults of clause 1,
+  12 of clause 2); then by the row, 6 faults on the three sideways files; 6 of 6 with the hand. The guard taken
+  out (`clearTips` not called): clauses 1, 2 and 4 fail: checked.
+- THE HAND: src/ui/binders/g2/tip-clear.ts `clearTips`, called by settings.ts `bind` (three lines there).
+- PICKS (rule 24; the plan keeps the tip over its button, PACKS.md l.183, and names no place for what it
+  covers):
+  (a) the lines of the list on no plate whose row the tip's plate crosses, and the lines that stand with them,
+      are not drawn while the tip stands. Why: the notice then takes the room of the small print whole, in
+      every window alike; a line half under a plate is the fault itself, and one line left alone beside the
+      plate reads as a broken sentence. They are back with the next press.
+  (b) the save status' own label and value are kept whole: the tip moves the least that clears their ink,
+      across along its button (its pointer staying where it points), else down (its pointer's foot no lower
+      than the head of the button's words). Why: the status is what the player came to read.
+  (c) where no move clears it (the reason over the dead Import save code of the sideways phone: a plate as
+      wide as its button under a status as wide as the list) the word gives way as a line does.
+  (d) on the sideways phone at the first Text size the plate stands on the status' row between its label and
+      its value, on no ink: it stays. Why: the room between the row and the button is lower than the plate,
+      and the plan keeps the tip over the button.
+- tests/ui/binders/settings.test.ts and g2-save-forms.test.ts say what the binder leaves of a tip: composed as
+  in the planning's own form; bound, no higher than composed.
+- SEEN on stills of the built page by the road (the sheet, rows 2 and 3: before and after; over a paused
+  ride, the four windows and the sideways phone at Text 150), and from the Title's gear (wide, iPad, sideways
+  phone; not on the sheet): no word under the plate, no line cut.
+- A FINDING, NOT MINE (src/app/core.ts `exported`): the tip stands until the next press. The planning's own
+  note says "a tap or three seconds put it away" (research/round7/compose/screens/settings.py l.733); READ:
+  `exported` sets the moment and I found no clock that takes it back. No line of game-plan/ names the three
+  seconds that I found: UNKNOWN whether it is owed.
+
+### FLOOR READER 6'S TWO PAGE CHECKS (the lead's s2ar: not unmarked into a landing)
+- O2902: marked by its writer, 22642883aab4119fa2e3e4acd758fd62201687e5 (merged as written): the two red lines
+  print OWED with their row and are not counted; green, they fail the check so the mark cannot outlive the cure.
+- O2908: TURNED by its writer, e454341f9e7c36116c8366529331dce128bf699c (merged as written): the tip's own words
+  are left out of the reading of the status' row. His finding: the 6.5 px were the tip's capitals read as the
+  value's ink; the label and the value stand on the same rows before and after Export.
+
+### NOT DONE, AND THE ORDER
+- s2aq (O2977, the head portraits in the tiles' wells): waits on the lead's word naming the kit's head
+  (b01bd1f92406c1ae5bdaa872060179e79e9d0d8e by the kit builder's mail; not on main).
+- Floor reader 1's reds 6ba83a56 (the lock tip beside VIEW VICTORY) and 90697b46 (the Loadout's turned figure);
+  floor reader 3's O3005 (0631dce2): ALREADY CURED on this line by row O2838 (a lock tip beside the Resume card;
+  a head listed and not landed, his red was run on main). MEASURED by a scratch copy of his file on this tree,
+  not committed: 24 of 24. His sha is merged as a guard in my next head.
+- O3019 (floor reader 8's red 4a899a2f, the save's banner over PAUSED and the crest): said yes to the red; the
+  Pause's and the prompts' lines are mine, Victory's to be read.
+
 ## THE STABLE'S BODIES, BUY CONFIRM'S PORTRAITS, EXPORT'S LINE OVER PAUSE CURED; O2902, O2908, O2913 SAID (11:29 PM Dec 10, 2026 MT, clock read)
 
 THE LOOKS ARE NOT APPROVED: the bodies and the head portraits are the kit's working pictures; the paused Save
