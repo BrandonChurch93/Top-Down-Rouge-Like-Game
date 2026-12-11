@@ -1798,3 +1798,30 @@ over main `caf5e0f39584da7758476ae93e2bed3e05424660`, one file `tests/lands/la8/
   the laying's test 13 of 13 on his seat.
 - **O2808.** Its head `94095c79fa9ce110a74f7b2634480e1e3d55f552` is under the fifth round's join (MEASURED
   by ancestry at 8:53 PM MT), not yet under main `caf5e0f3`; sent to the keeper, who held no head for it.
+- **O2925, the head with floor reader 3's guard (9:15 PM MT).** `agent/land-8-o2925-app` is
+  `ab8cb9c2351d0f8b27c3b5f6eafdde34d94680f3`: his one commit over `51e8c0c2`,
+  `tests/lands/la8/hand-one-open-lesson-plate.test.ts`, taken by fast-forward on his asking. MEASURED
+  alone here: the guard 14 of 14 with the laying's test 13 of 13 (27 of 27). The tap's test still waits
+  on the core's line (6 failed, 4 passed at `51e8c0c2`; not run again at this head).
+- **The landing builder's cuts (the lead's cch182 (2)), every ride ALONE on this seat, nothing committed.**
+  Data check exit 0 at each point (`--check: src/data/ equals a fresh build, 99 files`); to run it six
+  named interface-list files were added to this clone's sparse set by the tool's own printed line (said
+  to the sandbox prober, 9:23 PM MT).
+  - POINT 16, `7c3468caed617420560da1cc8253b693fb1a2f35`: `tests/lands/la7/huntsman-snap.test.ts` 17 of
+    17; `tests/sim/integration/keg-ride.test.ts` 18 passed and 1 expected fail of 19;
+    `tests/lands/la5/elite-cards.test.ts` 1 failed, 47 passed of 48 at l.404 (its bringer is the rider
+    and field builder's `bf290bc3`, STATED by the landing builder).
+  - POINT 39, `6763cfadee833014dda256bfbf0e0cf100f4a371`: huntsman-snap RED at l.422, 1 failed of 17
+    ("expected +0 to be 1"); keg-ride RED at l.542, 1 failed, 17 passed, 1 expected fail of 19 ("the
+    stage: the step 19380, body 2083, regular, off the screen: its health was 41.076933333333336 and is
+    17.47693333333334"). The bracket was closed by others at line 33, the weapons helper's `337e410b`
+    (STATED by the landing builder, 9:24 PM MT).
+  - THE LIST part 3 of 4 (86 test files that read the three scene files the lords builder's cure moves),
+    on `c2196f60b096b99b22cf7375ba00a5bc72243b89`: one run, 9:29:18 to 9:34:24 PM MT, 85 files passed
+    and 1 failed of 86; 567 tests passed, 1 failed, 8 skipped (those 8 are
+    `tests/sim/boss/lords/live-shape.measure.test.ts`, skipped by its own making) of 576. The one red:
+    `tests/world/floors/land1-late-rides-painted.test.ts` l.61, "barrier: expected +0 to be 1" (the
+    stored ride `judged/la1-10-all-seed-20261203-ipad.json`), the same when ridden alone. It is red the
+    same way on `aab567c12d10895effef722df300c27f1e3c8214` (ridden alone, 9:38:42 to 9:42:08 PM MT), so
+    it is not of that cure. UNKNOWN: which line of the join brings it. No file failed for want of
+    `references/`, `research/` or `assets-src/`.
