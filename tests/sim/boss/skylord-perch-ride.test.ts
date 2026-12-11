@@ -20,9 +20,14 @@
 // same kiter held in a corner of the Walled Courtyard until the fight's ring has locked, where no ring that
 // holds him lies whole inside the walls (addendum 007, rule 5: the ring gives way), so that a lane's far end can
 // lie beyond a wall of the map. The Bridge is wider than a ring and open along its length: it has no such
-// place, and none is ridden. (A knight who STANDS in the corner is not ridden: MEASURED by a probe of Dec 10,
-// 2026, 9:32 PM MT, never committed, LA2.6, 36,000 ticks of fight a corner: the Swoop was begun once in one
-// corner and never in the next, its place taken by the rest; why is not read here.)
+// place, and none is ridden. (A knight who is left in the corner with no hand on him is not ridden. STATED,
+// by two probes of Dec 10, 2026, 9:32 and 10:24 PM MT, never committed and held by no test, LA2.6, 12,000
+// ticks of fight a corner: left alone he is moved half an L from his place, deeper into the wedge between
+// the ring's wall and the map's corner, and the Swoop is told once in one corner and never in the next, a
+// rest in the air in its place; held on his place on every tick he is dived at 22 to 24 times a corner.
+// STATED, by a reading of skylord.ts: in the wedge the Swoop's check finds him no way out and the card's
+// own ladder takes its place, l.144 the plain attack and l.145 the rest. No fault is named; the kiter is
+// the ride.)
 //
 // Every distance to a wall is the test's own reading, written apart from the role's. No number of the game
 // is typed here: the kit's length is read from the role's kit by name.

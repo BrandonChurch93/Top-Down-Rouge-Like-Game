@@ -101,6 +101,126 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O416 TAKEN IN; THE STILL KNIGHT READ AND CORRECTED; O2935 RIDDEN OVER MY HEAD; THE RAM'S LINE OF LAND 5 READ; THE LIST AT ITS END AND THE COUNT OF THE BOSS CARDS' LINES NO TEST CITES (the lead's br184 of 8:51 PM MT, Dec 10, 2026; written 10:34 PM MT by the machine's clock)
+
+ONE commit over aacaf23613e9bb49f5192c6c1ee5490415dfbaaf: floor reader 8's test of row O416 taken in as
+he wrote it (`tests/sim/boss/runner-helpers-map-walls-ride.test.ts`, new here), a comment of
+`tests/sim/boss/skylord-perch-ride.test.ts` (its head words on the still knight) and this record. No line
+of `src/` is changed. Nothing moved: no stored ride, no data. PICKS: none.
+
+MEASURED on this tree, ALONE on my machine (nothing beside it, by a reading of the processes before),
+10:33:58 to 10:36:45 PM MT, Dec 10, 2026: `tsc --noEmit` 0; vitest 20 files (the nineteen of the head
+before and the one taken in): 469 passed, 0 failed, 0 skipped, 0 todo; `node tools/skips.mjs --check`
+exit 0. NOT RUN: the whole `npm test`, `npm run build`, any file of `tests/` outside those twenty.
+
+### 0. O416: floor reader 8's test taken into my head (the keeper's row: "the taking of floor reader 8's test into his head and its hand-in")
+
+The file is his, bit for bit: git blob 33ca1decd0f12bf457d53e0a8c1ccb7fbcedeaa8, the same on his
+113d3fb2a9e8d91cc918a1750fa7016dfca020eb and on his 28962895edc7fa2797ef83eebba07dc3fbaceeb7 (read by gh
+api, no fetch; the hash read on my tree by `git hash-object`). No line of it is changed by me. What it
+holds (the lead's ruling fr8r177, "(a) stands as built"): the Runner asks its helpers through the ring's
+wall, a place that reads no wall of the map; the enemies' `spawn` gives a ground body the field's nearest
+free place; so no helper is born or stands across a wall of the map. MEASURED on my tree, the test's own
+print, 10:32:56 to 10:33:03 PM MT: LA1.3 fight 1, the bed's first seed, the real loop: 8 rides, 8 locked,
+4 rings reach past a wall; 16 helpers asked, 12 where the body would cross a wall, 8 with the middle
+beyond it; 12 born at another place than asked, 0 born across a wall; the least room of a helper's body to
+a wall on 2,972 steps: 0 L. His figures, and the same. ITS RED, MEASURED by a probe of mine at 10:33 PM MT
+(the one line of `spawn` in `src/sim/enemies/index.ts` that asks the field for the free place set to the
+asked place; the file put back from a kept copy, `git status` clean of it after): 1 of 2 red, "12 born
+across a wall". A first probe of mine changed the wrong line (a child's birth, not `spawn`) and the test
+stayed green; said so that the red is not taken for more than it is.
+
+### 1. The still knight: my finding of 9:51 PM MT is CORRECTED
+
+What I mailed at 9:51 PM ("a knight who STANDS still in a Courtyard corner drew the Swoop once in one corner
+and never in the next; why NOT READ") was true of that probe and not of a knight who stands. STATED (a probe's figures, held by no test), by a
+second probe (10:23:49 to 10:24:06 PM MT, never committed; LA2.6, the bed's first seed, 12,000 ticks of
+fight a corner, two corners, the knight kept alive):
+
+| The knight | Moved from his place, at the most | Swoops told | Drops told | Rests | Hits taken |
+| --- | --- | --- | --- | --- | --- |
+| held on his place every tick, the kiter's hand | 0.14 L | 23, 23 | 23, 24 | 1, 1 | 57, 57 |
+| held on his place every tick, no hand | 0.07, 0.08 L | 23, 22 | 23, 23 | 1, 1 | 57, 56 |
+| set there once, or until the ring locks, and left, no hand (the first probe's knight) | 0.53, 0.55 L | 1, 0 | 24, 24 | 24, 24 | 25, 24 |
+
+So he IS dived at where he stands on his place. Left with no hand he is moved half an L deeper into the
+wedge between the ring's wall and the map's corner, and there a rest in the air stands where each Swoop
+would. STATED, by a reading of `skylord.ts` (l.1060 and l.982) and no test: the Swoop's way-out check finds
+him no way out, the card's ladder plays the plain attack in its place (ENEMIES-bosses.md l.144) and that
+one's own check finds none either, so it rests (l.145). The ladder is the card's own; no fault is named.
+What moved him half an L is NOT READ. A PLAYER'S SIDE OF IT, for the lead's eye and no row of mine: a
+knight who waits in that wedge meets the Talon Drop at its own step and no Swoop.
+
+### 2. O2935, the bosses' builder's cure in my lent `entryMarks`: my YES
+
+His 85222ae1e1 (on eb66d850; a MOVER by his word): its diff of `src/sim/boss/warlord.ts`, read by gh api
+with no fetch, laid over aacaf236; the file then equalled his head's bit for bit. Ridden ALONE, 9:58:22 to
+10:07:29 PM MT: `tsc --noEmit` 0; vitest 46 files (every `warlord*.test.ts` of `tests/sim/boss`, `roles-*`,
+`footing-ring-elsewhere`): 788 passed, 0 failed, 8 skipped, 1 todo (the marks that stand in the skips'
+list). My tree was put back clean; nothing of his is on this branch. A probe of mine (never committed; the
+plain kit's first call on the role fixture, both forms, 1,920 layings: his feet every 3 degrees round the
+wall and at three quarters of it, the rider at four distances), STATED: with his change four marks in all
+1,920 and none nearer his feet than `clearL`; without it 512 of 1,920 held one nearer. My question of a
+call of three was answered by him (10:23 PM MT) by reasoning I hold with: the old laying sets the two
+nearest marks half a share from the rider's bearing, so the least turn is the kindest to the rider. His
+child 67c86f2a (the seam `helpers` of l.947 names his feet and a planted standard's foot; `startCall`'s
+comment names O2935) is READ by me in its diff, NOT RIDDEN by me (his measure: 56 files, 1,034 passed).
+
+### 3. The Ram's Recovery cell of Land 5 (floor_reader_5's line to me): not a fault of `runner.ts`, not red on main
+
+MEASURED 10:20:17 to 10:21:28 PM MT on a scratch tree equal to main caf5e0f3 blob for blob (`src`,
+`tests/lands/la5`, `tests/sim/integration`, `game-plan`, `config`: 5,460 files compared by their git
+hashes; `bots` and `tests/bots` with main's changed files laid over; all by gh api, no fetch; a bare vitest
+config, since the repo's own asks git): `tests/lands/la5/boss-cards-ride-1.test.ts` 61 of 61 green. In that
+ride (LA5.3, the Sled locked at 28613, escaped at 30739) the last Ram is followed by the land's beat and
+the opening, and the bar runs out one tick into the opening. The code: `after()` and `open()` of
+`runner.ts` ride for the gate when the bar has run out ("No opening while it is running for the gate",
+ENEMIES-bosses.md l.550; l.542); `tests/sim/boss/runner.test.ts` l.808 holds it (tell gore, strike gore,
+gate). A move of 0 ticks, not open, straight after the Ram can be nothing else in that code. Whether the
+bar had run out at the reader's ticks on his changed views is NOT READ (I do not hold those trees). The
+line is the clause's: "what follows it is the Recovery cell's" names no leave for l.550. Its cure is the
+owner's of `tests/lands/la5`: told to the keeper and the reader at 10:22 PM MT. The scratch tree is removed.
+
+### 4. The list is at its end
+
+Of the keeper's rows under J2 (OWED rev 275) none is left that I can build without another's word:
+O1137, O730 and O416 are done tonight; O2536, O2537, O2538 and O2579 (cured by cccac6c9, which is on
+main caf5e0f3 by `git merge-base --is-ancestor`) are stale and said so to the keeper; the others wait on a ruling, a look for
+Brandon, or another owner (O113, O114, O120 the enemies' and the contract's; O989, O1644, O1840 the lead's
+and the painter's).
+
+### 5. What of the lands' boss cards no test cites: a count by a script
+
+The script (a probe, never committed) reads the 48 boss cards of `game-plan/boss-cards/LA1..LA8-*.md` and
+takes of each its attack rows and its lines Signature, Sees, Happens, Can do, Never, Stronger form, Escape
+and Helpers: 497 lines. A line is CITED where a file under `tests/` of 9ffe2ffd's tree (the join of the
+fifth round and my D6 turn) names its number (`l.N`, `l.A to l.B`) after the card's file or `LA<N>`, or
+bare in a file whose path names the land. A cited line is not thereby HELD, and a line a test holds by
+reading the cell (Land 5's `boss-cards.ts` reads every row) is not thereby cited: the count is the
+script's and no more.
+
+- 284 of 497 cited; 213 not: 156 attack rows (their cells are poses for the painter, with the Mark and
+  Overrides cells among them), 27 Signature lines (a name alone), and 30 lines of rule.
+- EVERY Sees, Happens, Can do and Never line of the 48 cards is cited by a test.
+- The 30 lines of rule no test cites: 17 Stronger form, 8 Helpers, 5 Escape; 23 on the five roles' cards,
+  7 on the Breaker's (the bosses' builder's).
+
+| Land | Lines of rule no test cites, the five roles |
+| --- | --- |
+| LA1 | Runner l.180 Stronger form, l.182 Escape |
+| LA2 | Helpers: Bombardier l.70, Skylord l.97, Warlord l.124, Runner l.151 |
+| LA3 | Helpers: Bombardier l.69, Warlord l.124, Runner l.152 |
+| LA4 | Stronger form: Marksman l.75, Skylord l.133, Warlord l.162, Runner l.191; Runner l.193 Escape |
+| LA5 | Runner l.165 Escape |
+| LA6 | Runner l.164 Escape |
+| LA7 | Stronger form: Warlord l.170, Runner l.201 |
+| LA8 | Stronger form: Marksman l.89, Bombardier l.118, Runner l.206; Runner l.204 Helpers, l.205 Escape |
+
+The Breaker's seven, for the bosses' builder: Stronger form LA1 l.43, LA2 l.37, LA3 l.36, LA4 l.46, LA5
+l.32, LA6 l.32, LA8 l.61. MY PICK for what comes next, if the lead says go: the five Escape lines of the
+Runner first (LA1, LA4, LA5, LA6, LA8), each read against the tests of its land before a test is written,
+since a line may be held and not cited.
+
 ## J2: THE COUNT OF THE SKYLORD'S PERCHES AT A MAP'S WALL (the keeper's row O730); ONE NEW FILE OF TESTS, NO SRC CHANGED (the lead's br184 of 8:51 PM MT, Dec 10, 2026: "NEXT: the next rows of J2 by your own list, your pick inside your piece, each id told to the keeper before you begin"; written 9:50 PM MT)
 
 ONE head over 8acfec5f084e56a931111a06889a51e01a930814: one new file of tests,
@@ -140,7 +260,7 @@ are cut at a wall of the map and the law holds on each. "A lane too short" was m
 back, `git status` clean of `src/`): the map's bounds taken from the two perch lines of `skylord.ts`
 (l.1260, l.1487): 12 of 30 red, the eleven corner tests and the count.
 
-**A FINDING, not called a fault: a knight who STANDS in a corner is seldom dived at** (MEASURED by a probe
+**A FINDING, not called a fault (CORRECTED in the entry above, 10:30 PM MT: he is dived at where he stands on his place): a knight who STANDS in a corner is seldom dived at** (MEASURED by a probe
 of 9:32 PM MT, never committed; LA2.6, 36,000 ticks of fight a corner, the knight never moved): the Swoop
 began once in the corner (-1, -1) and never in (1, -1); the rest took its place. Why is NOT READ (the
 way-out check of l.144 is my guess, STATED). A still knight is no player's ride, so it is no row of the
