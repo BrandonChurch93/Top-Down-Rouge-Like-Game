@@ -6462,6 +6462,66 @@
    "sha256": "1b24c1228506dd042c6dcd0d21d85ec13504dcaf727268b4ddf8697055ff4ad2",
    "bytes": 31527,
    "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_computer.json": {
+   "sha256": "69b12a46e539b92d6c9c968f0ef3f38ad3c8c5507cc56b915ef866a28f1a7c9a",
+   "bytes": 20205,
+   "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_computer_t125.json": {
+   "sha256": "fc7bdd3620225c704e630d801d500a60242e9237b73a844254f2d9b1c2fd9cc7",
+   "bytes": 20992,
+   "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_computer_t150.json": {
+   "sha256": "56afc069e800076a6622e9797dfb6dc053cdcc52a8df91afc08b37d5fe94478b",
+   "bytes": 20836,
+   "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_ipad.json": {
+   "sha256": "0989aa82849115a1e9c7e960b1d1ffaaff49843680c38fc5bd38cd73fbde6256",
+   "bytes": 21327,
+   "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_ipad_t125.json": {
+   "sha256": "35e36d516b311d54eb50b568e220e9e63a0bed12a9fee755b83037d804b80b0d",
+   "bytes": 20704,
+   "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_ipad_t150.json": {
+   "sha256": "a8fd29592e572a66837deddb84cf536c9943a69f555abde820364a00e43344c5",
+   "bytes": 20845,
+   "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_upright_phone.json": {
+   "sha256": "99abc3d86fc6304e2d3c96b3e42b63aecdb0d760dc5b6d9615ada79ce4a18170",
+   "bytes": 20223,
+   "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_upright_phone_t125.json": {
+   "sha256": "6448d71423db8204ba59d60f12da768948eb437987399804487fe2e535b5bee7",
+   "bytes": 21968,
+   "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_upright_phone_t150.json": {
+   "sha256": "47c445d13105a1fca9c92e440725cb919d2ea27e7d574dcba2b52d0438176af1",
+   "bytes": 20576,
+   "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_sideways_phone.json": {
+   "sha256": "c489e8a1df99629d81c28d31fdbf621852c026fafdf27ef7d402e4bae4b499fe",
+   "bytes": 20589,
+   "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_sideways_phone_t125.json": {
+   "sha256": "417b1b5d6ea369a3933a02aa230c52a3620984f29d64b8925e738c53b1ed18f0",
+   "bytes": 21388,
+   "notApproved": true
+  },
+  "loadout/ride_turned_not_approved_sideways_phone_t150.json": {
+   "sha256": "61d9eac05584933abc01e9e118c7d685a93890b6965830156437fd7b66ed0cac",
+   "bytes": 21388,
+   "notApproved": true
   }
  }
 }
