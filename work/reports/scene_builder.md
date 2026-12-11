@@ -4,6 +4,38 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R128: the walls' shadow of a clipped mark in few wedges (Dec 11, 2026, 2:54 AM MT, clock read)
+
+Stands on main caf5e0f39584da7758476ae93e2bed3e05424660 (merged under at 1b9dfa0c). RED 6f095b77b649758b5448a7833b1afd0f4ce38d8d, CURE 5bbfefad5e602f18aad6748f25342f2848422ab8, on agent/scene-dead.
+
+WHAT A PLAYER SEES: nothing on Borderland Keep level 1 (STATED by the marks' painter, his MARKS 22 of Dec 4: no mark there carries the walls' clip). On a mark with the walls' clip (an elite's nova at a wall) the real painter can now end the fill at the wall's face and leave the ground behind the wall bare; until now it read no cut of the fill. A working look under the guard, not judged.
+
+BUILT
+- src/scenes/level/wall-clip.ts: SHADOW_MOST l.238, wallShadow l.304, seenFrom l.90 (shared with wallCut).
+- src/scenes/level/model.ts: shadowOf l.6609, shadowLine l.6658; read in hazard l.6238 and l.6373, in lineOf.
+- src/scenes/level/kinds.ts l.409: the word of DrawItem.paintCut.
+- tests/scenes/level/wall-shadow.test.ts: 12 clauses. tests/scenes/level/wall-clip.test.ts: 1 clause turned (the keyed row carries the paint's cut too).
+
+THE RULE BUILT (the marks' painter's mail of Dec 11, 2:23 AM MT, STATED): whole wedges joined; at most 32 short ones a mark; a short wedge's r the farthest reach to the first wall in it, never past that wall's far face; the walls' boxes with the wedges on the first listing and on the line.
+
+PICKS
+1. SHADOW_MOST is 32, the painter's ask. Where 32 do not bring every wedge inside its wall, the sliver behind that wall stays: more than hurts, never less. Undo: a larger SHADOW_MOST.
+2. The boxes of the clip's walls stand on the FIRST listing of a mark with the walls' clip, and on no other mark. The lead's word of Dec 6, 12:04 AM MT put the map's walls on the line alone; this is beside it, named to the lead. Undo: leave the boxes off `cut` and `fenced` in shadowOf.
+3. A wall that reaches the grown mark and shortens no way gives one whole wedge, so that its box stands. Undo: answer no shadow there.
+4. The wedge that passes a far face the farthest is halved first. Undo: another order in wallShadow.
+5. The shadow is worked anew at each reading of the walls (a tick) into lists used again. Undo: none needed.
+6. Where the printed middle is not the middle the rules cut from, nothing is said (as clipOf). Undo: with clipOf.
+
+MEASURED
+- tests/scenes/level/wall-shadow.test.ts 12 of 12; at the RED 1 of 12.
+- tests/scenes, the 3 effects files, 4 files of the marks and the contract (paint-cut, cut-weight, world-paint-cut, world-line-walls) and the 42 outside readers of SceneModel: 332 files passed, 2 skipped, 3 failed; 2335 tests passed, 11 failed, 2 expected fail, 17 skipped. The 3 red are the join's with the fifth, as at 1b9dfa0c.
+- tsc 0 at the RED and at the CURE.
+- By a probe since removed (one wall, a mark of 8 hurt radii, places a sixteenth of a hurt radius apart): walls 1 hurt radius deep 7 to 10 short wedges, 0 places behind; 0.5 deep at a slant 16, 0 behind; 0.125 deep at a slant 32, 43 of 72,092 places behind, at most 0.147 of a hurt radius past the far face.
+
+NOT RUN: the whole test list, a build, a picture, the pipeline, the marks' painter's new tests/world/marks/wall-cut-family.test.ts and his `ruled` (not pushed when this was built).
+NOT MEASURED: time in the game's frame; a gate's picture against its body.
+MANIFEST: not moved. Stored rides: none moved. Pictures: none.
+
 ## R160, A SPARK SAYS ITS STRUCK BODY WAS IN THE AIR (kit/REQUESTS.md l.176; on agent/scene-spark-aloft, not on this line; written Dec 11, 2026, 2:14 AM MT)
 
 - MEASURED: RED 6e691a7225bec544e88ba113ca8e6f30a764634c, tests/scenes/level/spark-aloft.test.ts 2 of 5; CURE 407b24418b3d341ba379356f6269e5748db01656, 5 of 5. Two over the contract builder's b0cf20ce348839704f65aa748033fbe9ec1bea99 (the word aloft on kind spark).
