@@ -1,6 +1,7 @@
 // A page on the Main of a returning player who has gold for anything and every door of Main earned, played
 // by one device alone: the helper of floor reader 7's tests of the Upgrades, the Store and their prompts
-// (tests/app/buy-prompt-*.test.ts, tests/app/upgrades-opens-on-first-row.test.ts). No test of its own.
+// (tests/app/buy-prompt-*.test.ts, tests/app/upgrades-opens-on-first-row.test.ts) and of the World Map
+// (tests/app/map-back-keeps-land-focused.test.ts). No test of its own.
 //
 // The page is the app's core with the app's own Focus beside it, told as src/app/game.ts tells it: a picture
 // tells the focus the screen; a key or a button is read by the app's readers and taken by `takeIntent`.
@@ -18,6 +19,7 @@ import { Focus, listens, tabbed, takeIntent } from '../../src/app/inputs/intents
 import type { Intent } from '../../src/app/inputs/intents';
 import { keyIntent } from '../../src/app/inputs/keyboard';
 import { emptyKept } from '../../src/ui/binders/g2/account';
+import type { Kept } from '../../src/ui/binders/g2/account';
 import { EARNED, screens as MAIN_SCREENS } from '../../src/ui/binders/main_menu';
 import type { Device } from '../../src/ui/binders/remap_keys';
 import { composed, makeCore } from './helpers';
@@ -33,9 +35,12 @@ const RICH = Number.MAX_SAFE_INTEGER;
 const pad = (down: readonly number[] = []): PadLike =>
   ({ connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: Math.max(...Object.values(PAD)) + 1 }, (_, i) => ({ pressed: down.includes(i) })) });
 
-/** A page on the Main of a returning player with gold for anything and every door earned, played by one device alone. */
-export function forgePage(window: string, device: Device, at: string) {
-  const core = makeCore(window, undefined, undefined, { ...emptyKept(), gold: RICH, doors: [...EARNED] });
+/**
+ * A page on the Main of a returning player with gold for anything and every door earned, played by one device
+ * alone. `more`: what else the account holds (the levels cleared, for the lands of the World Map).
+ */
+export function forgePage(window: string, device: Device, at: string, more: Partial<Kept> = {}) {
+  const core = makeCore(window, undefined, undefined, { ...emptyKept(), gold: RICH, doors: [...EARNED], ...more });
   core.setAttached({ keyboard: device === KEYBOARD, controller: device === CONTROLLER });
   core.openScreen(TITLE, RETURNING);
   expect(core.act(TO_MAIN), `${at}: the Title's road to Main`).toBe('screen');
