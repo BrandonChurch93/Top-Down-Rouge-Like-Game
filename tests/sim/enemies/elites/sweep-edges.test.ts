@@ -36,6 +36,11 @@
 // landed (no record of a group in the bag). Three of its eight change nothing: a zone with no room asks for
 // none (`slice(0, 0)`), and two lean on facts of the cards held at its foot (no neutral mark waits to be laid;
 // no card ends with a mark of its own still to be laid).
+// A SEVENTH SWEEP (seed 7, Dec 10, 2026: thirty changes, five stood) is held from "the seventh sweep" down:
+// the pace a body bears while its band moves it on a bearing off x, the pace of a rush on the tick a solid
+// cuts it, and the bag's list of landed groups at a next cast. Two of its five change nothing: the last tick
+// of a pool site's rest is said twice (the pair is caught by the Troll's own test), and one leans on a fact
+// of the cards held at its foot (no cast flies a shot of no group with a mark of its own still to be laid).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
@@ -1297,5 +1302,131 @@ describe('the sixth sweep: what a line of the hand leans on', () => {
       }
     }
     expect(played).toBe(PLAYS.length + PLAYS.length);
+  }, LIMIT_MS);
+});
+
+// THE SEVENTH SWEEP (seed 7).
+
+describe('the seventh sweep: the pace a body bears while the hand moves it (CONTRACT, `Enemy.vel`: what it moved this tick, over the tick)', () => {
+  const probe = makeEliteBed('Houndmaster');
+  const banded = [...new Set(eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz).map((c) => c.elite))].filter((name) => eliteBand(name) !== null);
+
+  it.each(BEARINGS)('the band between cards, the rider %s: each of the five steps directly away, and its pace is that step over the tick on both axes', (_name, u) => {
+    // bands.test.ts lays the rider on the ground's x, where the step has no y part to bear.
+    expect(banded.length).toBeGreaterThan(0);
+    for (const name of banded) {
+      const bed = makeEliteBed(name);
+      const d = half(eliteBand(name)!.retreat);
+      bed.rider(-u.x * d, -u.y * d);
+      bed.bag().cds = bed.bag().cds.map(() => NEVER);
+      bed.step();
+      const went = Math.hypot(bed.e.pos.x, bed.e.pos.y);
+      expect(went, `${name}: he stepped`).toBeGreaterThan(0);
+      expect(bed.e.pos.x / went, `${name}: away, x`).toBeCloseTo(u.x, NEAR);
+      expect(bed.e.pos.y / went, `${name}: away, y`).toBeCloseTo(u.y, NEAR);
+      expect(bed.e.vel.x, `${name}: pace, x`).toBeCloseTo(bed.e.pos.x * bed.data.stepHz, NEAR);
+      expect(bed.e.vel.y, `${name}: pace, y`).toBeCloseTo(bed.e.pos.y * bed.data.stepHz, NEAR);
+    }
+  }, LIMIT_MS);
+
+  it('a rush a solid cuts part way through a tick (ENEMIES-elites.md l.177): on every tick the Troll moves, the cut one too, his pace is what he moved over the tick', () => {
+    const heading = 'Acid Stampede, Bile-Belly Troll';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    const at = start(bed, heading);
+    const moves: number[] = [];
+    const bound = loopBound(bed, 'the end of the Stampede');
+    while (bed.bag().card === at) {
+      bound();
+      const was = { ...bed.e.pos };
+      bed.step();
+      const moved = { x: bed.e.pos.x - was.x, y: bed.e.pos.y - was.y };
+      if (moved.x === 0 && moved.y === 0) continue;
+      moves.push(moved.x);
+      expect(bed.e.vel.x, `move ${moves.length}, x`).toBeCloseTo(moved.x * bed.data.stepHz, NEAR);
+      expect(bed.e.vel.y, `move ${moves.length}, y`).toBeCloseTo(moved.y * bed.data.stepHz, NEAR);
+      // A solid rises a tick and a half of the rush ahead of him: the tick after the next is cut in two.
+      if (moves.length === 1) bed.wall = bed.e.pos.x + moved.x + half(moved.x);
+    }
+    const [first, whole, cut, ...more] = moves;
+    expect(more, 'a first tick, a whole one, the cut one, and no move after it').toEqual([]);
+    expect(first!).toBeGreaterThan(0);
+    expect(whole!).toBeCloseTo(first!, NEAR);
+    expect(cut!).toBeCloseTo(half(first!), NEAR);
+    expect(bed.e.pos.x).toBeCloseTo(bed.wall!, NEAR);
+  }, LIMIT_MS);
+});
+
+describe('the seventh sweep: the bag\'s list of landed groups at a next cast ("The groups of casts whose marks are all gone are forgotten", play.ts `tend`)', () => {
+  it('the Witch\'s crossed bolts, cast twice at a rider they strike: the list names the cast in hand alone, on every tick of both', () => {
+    // WORKING PICK of the test, as the sixth sweep's (the plan names no such list): the list is what its
+    // readers take it for, and a group of a cast whose marks are gone is no longer in it.
+    const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading), true);
+    bed.rider(half((eliteHas(heading, 'rangeFrom_L') ? n('rangeFrom_L') : 0) + n('range_L')), 0);
+    const at = start(bed, heading);
+    const first = bed.bag().cast;
+    const landedIn = new Set<number>();
+    const stale: string[] = [];
+    const note = (): void => {
+      for (const key of bed.bag().landed) {
+        if (key.startsWith(`${bed.bag().cast}:`)) landedIn.add(bed.bag().cast);
+        else stale.push(`${key} in cast ${bed.bag().cast}`);
+      }
+    };
+    const one = loopBound(bed, 'the end of the first cast');
+    while (bed.bag().card === at) {
+      one();
+      bed.step(1, note);
+    }
+    bed.bag().cds[at] = 0;
+    const again = loopBound(bed, 'the second cast');
+    while (bed.bag().cast === first) {
+      again();
+      bed.step(1, note);
+    }
+    const two = loopBound(bed, 'the end of the second cast');
+    while (bed.bag().card === at) {
+      two();
+      bed.step(1, note);
+    }
+    expect([...landedIn], 'a bolt of each cast landed').toEqual([first, bed.bag().cast]);
+    expect(stale).toEqual([]);
+  }, LIMIT_MS);
+});
+
+describe('the seventh sweep: what a line of the hand leans on', () => {
+  it('no cast flies a shot of no group while a mark of its own, one that follows no shot, is still to be laid', () => {
+    // ../../../../src/sim/enemies/elites/play.ts `tick`, a shot a wall ended: the marks that follow it are
+    // laid there and then "if (g > 0 && by)". A shot of no group has no follower; were the `g > 0` gone, a
+    // mark still to come that follows NO shot (`ends` 0) would be taken for its follower and laid at once. No
+    // card of the 32, plain or veteran, has the two in one cast: a card that does fails here, and its owner
+    // then holds by a ride that its later mark keeps its tick when a wall ends the shot.
+    let shots = 0;
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        start(bed, play.heading);
+        const bound = loopBound(bed, `the end of ${play.heading}`);
+        while (bed.bag().card >= 0) {
+          bound();
+          bed.step();
+          for (const h of bed.hazards()) {
+            if (h.phase === 'spent' || h.own['form'] !== 'shot') continue;
+            shots += 1;
+            if (h.own['g'] !== 0) continue;
+            const waiting = bed.bag().later.filter((l) => l.cast === h.own['cast'] && bed.cards[l.card]!.acts[l.act]!.marks[l.mark]!.ends === 0);
+            expect(waiting, play.heading).toEqual([]);
+          }
+        }
+      }
+    }
+    expect(shots).toBeGreaterThan(0);
   }, LIMIT_MS);
 });
