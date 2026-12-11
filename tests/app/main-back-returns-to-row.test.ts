@@ -1,0 +1,148 @@
+// BACK FROM A SCREEN A ROW OF MAIN OPENED RETURNS THE FOCUS TO THAT ROW (the lead's order fr7m of Dec 10, 2026,
+// 7:00 PM MT: "a failing test for each fault"; floor reader 7's fault 19, met beside the Settings).
+//
+// WHAT A PLAYER MEETS WHERE THIS FILE FAILS. He plays by the keys or by a controller. On Main he walks the
+// focus down to `UPGRADES` or to `STORE` and presses Confirm; the screen opens; he presses Back. Main stands
+// again and the focus is on `LEVEL SELECT` at the head of the list, not on the row he pressed: he walks down
+// again, each time.
+//
+// THE PLAN AND THE RULING. game-plan/GAME-PLAN-exact-rules.md, the table of I4: "Upgrades | Main, Victory or
+// Defeat | Returns to the exact opener with new wallet shown"; "Store | Main or calling preview | Returns to
+// caller with tab and item focus restored when relevant"; "World Map | Main menu | Returns to Main". The
+// lead's ruling of Dec 4, 2026, 6:56 PM MT, (2), as src/app/inputs/intents.ts keeps its words: "after BACK
+// the keys' focus returns to the control that was pressed".
+// A PICK, MARKED: I4 names the screen that stands again and, of the focus, the Store's "when relevant"
+// alone; this file reads the ruling of Dec 4 as the rule for every row of Main. UNDO: this file out.
+//
+// WHY, by reading (the tree of df83e748): the press that led away is kept and given back for the rows of
+// the Settings and for the control that opened the Settings (`Focus.leaves`, `RETURNS_TO_ROW`,
+// `RETURNS_TO_OPENER`), kept to those so that a hand of cards stays new each time. Main, standing again
+// after another screen, is new to the focus: its first control that is not of the header.
+//
+// WHAT IS HELD HERE, under Node, with no page, on each window of the showcase with a keyboard alone, and on
+// each window with touch with a controller alone, on the Main a returning player's Title leads to: each
+// control of Main that is not of the header and whose Confirm opens another screen (found by pressing, not
+// typed), reached by the focus; Confirm; Back; Main as it stood, and the focus told at that picture.
+// The row at the head of the list is green today (the focus falls there anyway).
+// NOT HELD HERE: the rows that are locked on that Main (the Stable, the Codex: Confirm shows their tooltip
+// and Main stays, I4's "Locked tooltip", green by walk); a Main further on in the game; Victory and Defeat
+// as openers of Upgrades; the tab and the item of the Store (I4, "when relevant"); a pointer or a finger;
+// the ring drawn on a page. The Settings' own way back: tests/app/settings-back-returns-to-opener.test.ts.
+//
+// No control of Main is typed: its rows are found on the composed screen. Typed are the Title's road to Main
+// as the carried Title names it, and the keyboard's own names of keys (W3C UI Events, KeyboardEvent.code).
+import '../ui/fit/limit-loop';
+import { describe, expect, it } from 'vitest';
+import showcase from '../../config/showcase.json';
+import { BACK, SETTINGS } from '../../src/app/core';
+import { PAD, PadReader } from '../../src/app/inputs/gamepad';
+import type { PadLike } from '../../src/app/inputs/gamepad';
+import { Focus, listens, tabbed, takeIntent } from '../../src/app/inputs/intents';
+import type { Intent } from '../../src/app/inputs/intents';
+import { keyIntent } from '../../src/app/inputs/keyboard';
+import { DEVICES } from '../../src/ui/binders/remap_keys';
+import type { Device } from '../../src/ui/binders/remap_keys';
+import { READS_FILES_MS } from '../ui/fit/patience';
+import { WINDOW_NAMES, composed, makeCore, windowOf } from './helpers';
+
+/** The limit of a test of this file: it reads carried files (tests/ui/fit/patience.ts). */
+const TEST_MS = READS_FILES_MS;
+/** The named windows of config/showcase.json (its `windows` also holds a note; tests/app/banish-over-own-hand.test.ts reads them so). */
+const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
+/** The windows with touch, where a controller can be alone (src/app/core.ts, `padAlone`). */
+const TOUCH = WINDOWS.filter((name) => windowOf(name).touch);
+const [KEYBOARD, CONTROLLER] = DEVICES;
+const ENTER = 'Enter', ESCAPE = 'Escape', DOWN = 'ArrowDown';
+/** The Title a returning player has, and its control that leads to Main (the carried Title's; tests/app/settings-rows.test.ts shows it so). */
+const TITLE = 'title', RETURNING = 'returning_main', TO_MAIN = 'menu.title.main_menu';
+
+/** A controller with these buttons down and its sticks at rest (tests/app/remap-pad-alone.test.ts has the same). */
+const pad = (down: readonly number[] = []): PadLike =>
+  ({ connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: Math.max(...Object.values(PAD)) + 1 }, (_, i) => ({ pressed: down.includes(i) })) });
+
+/** A page on Main, played by one device alone. */
+function page(window: string, device: Device, at: string) {
+  const core = makeCore(window);
+  core.setAttached({ keyboard: device === KEYBOARD, controller: device === CONTROLLER });
+  core.openScreen(TITLE, RETURNING);
+  expect(core.act(TO_MAIN), `${at}: the Title's road to Main`).toBe('screen');
+  expect(core.screen().id, `${at}: Main stands, not the Title`).not.toBe(TITLE);
+  const focus = new Focus();
+  const controls = () => composed(core).controls;
+  /** A picture: the page tells the focus the screen (src/app/game.ts). */
+  const picture = (): string | null => focus.on(core.screen(), controls());
+  const take = (intents: readonly (Intent | null)[]): void => {
+    for (const intent of intents) if (intent !== null) takeIntent(core, focus, controls(), intent);
+    picture();
+  };
+  /** What the page's reader of the controller says of a fresh press of a button on the screen that stands (src/app/game.ts, `pollPad`). */
+  const said = (place: number): Intent[] => new PadReader().read(pad([place]), false, tabbed(core.screen().id), core.bindings(), listens(core)).intents;
+  /** The button the reader reads as an intent of this kind on the screen that stands. Found, not typed. */
+  const placeOf = (kind: Intent['kind'], step?: number): number => {
+    const place = Object.values(PAD).find((p) => said(p).some((i) => i.kind === kind && (step === undefined || (i as { step?: number }).step === step)));
+    if (place === undefined) throw new Error(`${at}: the reader reads no button as ${kind}`);
+    return place;
+  };
+  const key = (code: string): void => { picture(); take([keyIntent(code, listens(core) ? 'listen' : 'page', false, core.bindings())]); };
+  const button = (place: number): void => { picture(); take(said(place)); };
+  const confirm = (): void => (device === KEYBOARD ? key(ENTER) : button(placeOf('confirm')));
+  const back = (): void => (device === KEYBOARD ? key(ESCAPE) : button(placeOf('back')));
+  const next = (): void => (device === KEYBOARD ? key(DOWN) : button(placeOf('focus', 1)));
+  /** The focus brought to a control by steps, as many at most as the screen has controls. */
+  const to = (id: string): void => {
+    for (let i = 0; i < controls().length && picture() !== id; i += 1) next();
+    expect(picture(), `${at}: the focus comes to ${id} by steps`).toBe(id);
+  };
+  const stands = (): string => `${core.screen().id}/${core.screen().moment}`;
+  /** The rows of the screen that stands: its controls that take a press and are not of the header. */
+  const rows = (): string[] => [...new Set(controls().filter((c) => c.enabled && c.aside !== true && c.id !== BACK && c.id !== SETTINGS).map((c) => c.id))];
+  return { core, picture, confirm, back, to, stands, rows };
+}
+
+/** The cells: a keyboard alone on every window, a controller alone on every window with touch. */
+const CELLS: readonly { window: string; device: Device }[] = [
+  ...WINDOWS.map((window) => ({ window, device: KEYBOARD })),
+  ...TOUCH.map((window) => ({ window, device: CONTROLLER })),
+];
+
+/** The rows of Main on a window, and of them those whose Confirm opens another screen: found by pressing each on a page of its own. */
+function rowsOf(window: string, device: Device): { rows: string[]; open: string[] } {
+  const at = `${window}, a ${device} alone`;
+  const rows = page(window, device, at).rows();
+  const open = rows.filter((row) => {
+    const p = page(window, device, at), main = p.core.screen().id;
+    p.to(row);
+    p.confirm();
+    return p.core.screen().id !== main;
+  });
+  return { rows, open };
+}
+
+describe('Back from a screen a row of Main opened returns the focus to that row (the lead\'s ruling of Dec 4, (2); GAME-PLAN-exact-rules.md I4)', () => {
+  it('there is a window with touch', () => {
+    expect(TOUCH.length).toBeGreaterThan(0);
+  }, TEST_MS);
+
+  for (const { window, device } of CELLS) {
+    const at = `${window}, a ${device} alone`;
+    const { rows, open } = rowsOf(window, device);
+
+    it(`${at}: Main has rows, and more than one opens a screen`, () => {
+      expect(rows.length).toBeGreaterThan(1);
+      expect(open.length).toBeGreaterThan(1);
+    }, TEST_MS);
+
+    for (const row of open) {
+      it(`${at}: Confirm on ${row}, then Back: Main stands again with the focus on ${row}`, () => {
+        const p = page(window, device, `${at}, ${row}`);
+        const from = p.stands();
+        p.to(row);
+        p.confirm();
+        expect(p.core.screen().id, `${at}, ${row}: Confirm opens another screen`).not.toBe(from.split('/')[0]);
+        p.back();
+        expect(p.stands(), `${at}, ${row}: Back returns to Main as it stood`).toBe(from);
+        expect(p.picture(), `${at}, ${row}: the focus after Back`).toBe(row);
+      }, TEST_MS);
+    }
+  }
+});
