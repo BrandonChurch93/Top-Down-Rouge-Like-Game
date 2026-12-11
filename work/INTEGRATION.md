@@ -3592,3 +3592,20 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - NOT HELD: that the cards' and the chests' guards read the reader, and that the app sends the number (their owners' tests; floor reader 7's red test `e9491a40` on `agent/floor_reader_7-carddelay` holds the whole from the app's side and stays red until both stand).
 - NOT RUN: the whole test list, `tests/sim/integration`, the cards' and chests' folders, the build, the gate, floor reader 7's test.
 - SENT: the names to the cards and chests builder at 10:33 AM MT (he asked), the sha to him, one line to the app builder (`/root/screens_app_builder`), a line for his knowing to floor reader 7, the hand-in to the lead, all at 10:41 AM MT.
+
+### The bit `veteran` of the picture's seam is no longer optional (row O408; `agent/contract-veteran-bit` ea87a627; `src/contracts/world.ts`, `tests/sim/contract/world-veteran.test.ts`; Dec 11, 2026, 11:48 AM MT; the keeper's ask of 10:47 AM MT)
+
+- THE RULING (HEARD from the keeper alone, not read by me: floor reader 2's reading of 8:46 AM MT and the lead's pm268 (1)): the one thing left on the row is the `?` off `veteran` of `WorldFlags`. It changes a word, so by the lead's ct77 it is his to land or leave; I said so in the hand-in.
+- READ on main `567ee9a4`: the sentence said "Optional only until `FLAG` of src/world/index.ts carries the value too"; `FLAG` of `src/world/sheets/words.ts` (which `src/world/index.ts` hands on) carries `veteran`, and the scene's own list in `src/scenes/level/kinds.ts` too.
+- THE TURN: `readonly veteran: 2048` and its sentence turned to what stands. One word of a type; no value, no rule and no state moved. `reduceMotion?` and `hitTint?` stay optional: not asked.
+- THE TEST: written first, red 2 of 3 over main (MEASURED 11:44 AM MT; the third clause, that the two lists say the bit and say the same, was green before, as it should be). Three clauses: the line stands once with no `?` and the word is owed of a list (by tsc); the sentence says no "Optional" more and names the two lists; the two lists say one bit, the same, and no other word of either is that bit. The value is typed nowhere in the test.
+- THE HEAD: `agent/contract-veteran-bit` `ea87a627980bf5a8c581339143ddfd53a404d68b`, one commit over main `567ee9a4`, pushed, read back equal.
+- GREEN, MEASURED (dk-t47, Dec 11, 2026): the file 3 of 3; `npx tsc --noEmit -p .` exit 0, no line (11:44 to 11:45 AM MT); `node tools/skips.mjs --check` PASS; `tests/sim/contract` whole 131 files passed of 131, 941 tests passed of 941.
+- NOT RUN: the whole test list, the scene's and the world's folders, the build, the gate.
+- THIN: `src/world/bodies/regular.ts` l.203 still reads the bit as if it might be absent (`?? 0`); it is right either way and not mine to turn.
+
+### Lot 4 of 5 of the whole test list of the sixth, ridden for the landing builder (`79d1ef0f`; Dec 11, 2026, 11:48 AM MT; his mails of 9:53 and 11:01 AM MT)
+
+- MEASURED (dk-t64, laid by the road: 755 ids of the cut, 713 lacked, one fetch, 0 lack): `npx vitest run` over the 445 files of his list with the json reporter beside the default one, 11:02:19 to 11:43:47 AM MT, 2,488 s, exit 0: 445 files passed of 445; 8,745 tests: 8,732 passed, 0 failed, 9 skipped, 2 expected fail, 2 todo. No red, no file wanting a folder. Free disk 5,565 MB before the fetch, 5,215 MB after the run. Mended nothing. The json went to him with the mail of 11:44 AM MT.
+- HEARD (the landing builder, 11:39 AM MT; screens helper 3's lot 3): the sixth is red at `tests/sim/integration/shield-shove-ride.test.ts` l.310. ANSWERED to him and the lead: a figure of the old ride (a ride's luck asked as a rule), no clause of the card; the fault is the test's, mine; turned already in `bbc4c6cd` of this line, which is not in the sixth (MEASURED by merge-base) and is ruled to the seventh (lb162).
+- A SLIP: that answer bore "11:42 AM" with no clock read before it; the clock read just after showed 11:41:59. Owned to both.
