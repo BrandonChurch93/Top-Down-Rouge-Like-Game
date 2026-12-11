@@ -1258,10 +1258,101 @@ const shapesMuted = new Set<string>();
  * run with the word set beside the run without tells whose light a flash was. The state, the scene's list and the player's setting are not touched.
  */
 const shapesUnlit = new Set<string>();
+/**
+ * ONE copy a sink, kept (the cure of Dec 11, 2026, 11:21 AM MT): the fire trail caps the stamps of one picture as one BY THE SINK it is handed (mutations.ts,
+ * passOf), so a new copy for every item gave every stamp a picture of its own and the trail was laid uncapped. MEASURED by it: a trial's run under Flashing
+ * reduced did not equal the build's own run block for block. A run made with the word before this cure drew the fire trail so; its figure is of that.
+ */
+/**
+ * A painter of a trial SAYS WHAT THE GAME'S PAINTER SAYS (the words a painter carries for the scene, src/contracts/world.ts: `dimInMark`, `wholeOverFoes`),
+ * and a form with a painter of its own is wrapped as its look is (the cure of Dec 11, 2026, 11:27 AM MT). MEASURED before it: a wrapped Censer said no
+ * word, so the scene held its smoke to another cap (weapon_ground_alpha_max, not censer_smoke_alpha_max_outside_mark), and a trial's run under Flashing
+ * reduced did not equal the build's own run block for block round the knight. A run made with `unlightShapes` or `dimShapes` before this cure drew so.
+ */
+function sayingAs(game: WorldPainter, trial: WorldPainter): WorldPainter {
+  return Object.assign(trial, { ...game });
+}
+const unlitOf = new WeakMap<WorldSink, WorldSink>();
 function unlit(sink: WorldSink): WorldSink {
-  const out = Object.create(sink) as WorldSink;
-  Object.defineProperty(out, 'flashing', { value: FLARE_DROPPED[0], enumerable: true });
+  let out = unlitOf.get(sink);
+  if (!out) {
+    out = Object.create(sink) as WorldSink;
+    Object.defineProperty(out, 'flashing', { value: FLARE_DROPPED[0], enumerable: true });
+    unlitOf.set(sink, out);
+  }
   return out;
+}
+/**
+ * For a trial alone (`dimShapes`; the cure of the flashes of level 5, the lead's fx115 of Dec 11, 2026, 7:27 AM MT, and fx119 of 10:42 AM MT: the weapons'
+ * added light under Flashing on at about a third with the paint raised, THE SHEET FIRST, nothing built into the game before he has seen it): the weapons'
+ * and mutations' shapes of these looks are painted by the game's own line, handed a sink that lays every ADDED picture at `share` of its strength, and the
+ * paint laid just before it (the same frame at the same place: a painter lays a piece as paint and then as light, flare.ts) raised by `raise` of what the
+ * light gave up, held at 1. Nothing else of a call is changed, no call is added, dropped or put in another order. The state, the scene's list and the
+ * player's setting are not touched; no painter's file is. What the trial shows is what a painter WOULD lay: the game lays none of it.
+ */
+const shapesDim = new Set<string>();
+const dimWay = { share: 1, raise: 0 };
+type PictureCall = Parameters<WorldSink['picture']>;
+const ALPHA_AT = 7, ADD_AT = 10;
+const dimmedOf = new WeakMap<WorldSink, { sink: WorldSink; flush: () => void }>();
+/** One copy a sink, kept, as `unlit` keeps its own and for its reason. */
+function dimmed(sink: WorldSink): { sink: WorldSink; flush: () => void } {
+  let made = dimmedOf.get(sink);
+  if (!made) { made = dimmedNew(sink); dimmedOf.set(sink, made); }
+  return made;
+}
+function dimmedNew(sink: WorldSink): { sink: WorldSink; flush: () => void } {
+  let held: PictureCall | null = null;
+  const flush = (): void => { if (held) { const h = held; held = null; sink.picture(...h); } };
+  const picture = (...call: PictureCall): void => {
+    if (call[ADD_AT] !== true) { flush(); held = call; return; }
+    if (held && held[0] === call[0] && held[1] === call[1] && held[2] === call[2]) {
+      const paint = [...held] as PictureCall;
+      paint[ALPHA_AT] = Math.min(1, held[ALPHA_AT] + dimWay.raise * (1 - dimWay.share) * call[ALPHA_AT]);
+      held = null;
+      sink.picture(...paint);
+    } else flush();
+    const light = [...call] as PictureCall;
+    light[ALPHA_AT] = call[ALPHA_AT] * dimWay.share;
+    sink.picture(...light);
+  };
+  const out = new Proxy(sink, {
+    get(target, key): unknown {
+      if (key === 'picture') return picture;
+      const v = Reflect.get(target, key) as unknown;
+      return typeof v === 'function' ? (...args: unknown[]): unknown => { flush(); return (v as (...x: unknown[]) => unknown).apply(target, args); } : v;
+    },
+  });
+  return { sink: out, flush };
+}
+/**
+ * For a measure alone (`calmKinds`; the lead's fx115 of Dec 11, 2026, 7:27 AM MT: "If a light that carries the count lies in a file that is not yours, name
+ * its owner to me"): every thing of the KINDS named that the scene lists is painted by the game's own painter of it, handed a sink whose `flashing` reads
+ * `reduced` (how `reduced`: what that painter itself does with the word, all else at the player's own), or by nothing (how `mute`), or, a body, as if no
+ * hit had just landed on it (how `noflash`: the bits FLAG.flash and FLAG.hitTint taken off a copy of its item). The run with a kind calmed set beside the run
+ * without tells whose paint a count was. The state, the scene's list and the player's setting are not touched; no painter's file is.
+ */
+const kindsCalm = new Map<string, string>();
+const CALM_HOWS: readonly string[] = ['reduced', 'mute', 'noflash'];
+const calmPainters = new WeakSet<WorldPainter>();
+/** The painters of the things listed for the picture last drawn, of the kinds to calm, wrapped where they are not yet: how many were wrapped now. */
+function calmListed(): number {
+  if (kindsCalm.size === 0) return 0;
+  const out = (scene as unknown as { model: { out: WorldItem[] } }).model.out;
+  let wrapped = 0;
+  for (const it of out) {
+    const how = kindsCalm.get(String(it.kind));
+    if (!how) continue;
+    const game = lookFor(it.kind, it.look, it.form);
+    if (!game || calmPainters.has(game)) continue;
+    const calm: WorldPainter = how === 'mute' ? () => undefined
+      : how === 'noflash' ? sayingAs(game, (item, sink) => game({ ...item, flags: item.flags & ~(FLAG.flash | FLAG.hitTint) }, sink))
+        : sayingAs(game, (item, sink) => game(item, unlit(sink)));
+    calmPainters.add(calm);
+    register(it.kind, it.look, it.form, calm);
+    wrapped += 1;
+  }
+  return wrapped;
 }
 /**
  * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` below 0 on the item it is handed: "not
@@ -1291,11 +1382,23 @@ function reRing(): void {
     register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: NOT_TOLD }, sink));
   }
   if (shapesUnlit.size) {
-    const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l.painter]));
+    const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l]));
     for (const look of shapesUnlit) {
-      const game = lines.get(look);
-      if (!game) throw new Error(`effects dev: no line of the game paints the look ${look}`);
-      register('shape', look, ANY, (item, sink) => game(item, unlit(sink)));
+      const line = lines.get(look);
+      if (!line) throw new Error(`effects dev: no line of the game paints the look ${look}`);
+      const un = (game: WorldPainter): WorldPainter => sayingAs(game, (item, sink) => game(item, unlit(sink)));
+      register('shape', look, ANY, un(line.painter));
+      for (const [form, painter] of Object.entries(line.forms ?? {})) register('shape', look, form, un(painter));
+    }
+  }
+  if (shapesDim.size) {
+    const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l]));
+    for (const look of shapesDim) {
+      const line = lines.get(look);
+      if (!line) throw new Error(`effects dev: no line of the game paints the look ${look}`);
+      const dim = (game: WorldPainter): WorldPainter => sayingAs(game, (item, sink) => { const d = dimmed(sink); game(item, d.sink); d.flush(); });
+      register('shape', look, ANY, dim(line.painter));
+      for (const [form, painter] of Object.entries(line.forms ?? {})) register('shape', look, form, dim(painter));
     }
   }
   for (const look of shapesMuted) register('shape', look, ANY, () => undefined);
@@ -3345,6 +3448,24 @@ const effectsDev = {
     for (const l of every) shapesUnlit.add(l);
     installEffects(); reRing(); return [...shapesUnlit];
   },
+  /** A trial alone (dimmed above): the looks whose added light is laid at `share` of itself (0 to 1) with the paint under it raised by `raise` (0 to 1) of what the light gave up. `all` as in unlightShapes; an empty list: all as the game lays them. */
+  dimShapes(looks: string[], share: number, raise: number): { looks: string[]; share: number; raise: number } {
+    if (!(share >= 0 && share <= 1) || !(raise >= 0 && raise <= 1)) throw new Error('effects dev: dimShapes wants a share and a raise of 0 to 1');
+    shapesDim.clear();
+    const every = looks.includes('all') ? [...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => l.look) : looks;
+    for (const l of every) shapesDim.add(l);
+    dimWay.share = share; dimWay.raise = raise;
+    installEffects(); reRing(); return { looks: [...shapesDim], share, raise };
+  },
+  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, mute, noflash). Said once, before the stretch is drawn: a run is of one saying. */
+  calmKinds(list: string[]): string[] {
+    for (const word of list) {
+      const [kind, how] = word.split(':');
+      if (!kind || !how || !CALM_HOWS.includes(how)) throw new Error(`effects dev: calmKinds wants kind:how, how one of ${CALM_HOWS.join(', ')}; got ${word}`);
+      kindsCalm.set(kind, how);
+    }
+    return [...kindsCalm].map(([k, h]) => `${k}:${h}`);
+  },
   muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
   /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
   stonesNoCorner(on: boolean): boolean { stonesCornerOff = on; installEffects(); reRing(); return stonesCornerOff; },
@@ -3590,6 +3711,8 @@ const effectsDev = {
    */
   guideBlocks(alpha: number, blockPx: number, png = false): { rows: number; cols: number; b64: string; url: string | null } {
     effectsDev.show(alpha);
+    // a kind to calm (calmKinds) whose painter was first listed for this very picture: wrapped now, and the picture drawn once more
+    if (calmListed() > 0) effectsDev.show(alpha);
     if (!guidePad) { guidePad = document.createElement('canvas'); guidePad.width = width; guidePad.height = height; }
     if (!guideLinear) {
       guideLinear = new Float64Array(256);
@@ -3644,7 +3767,7 @@ const effectsDev = {
    * and look, where it stands on the picture (px) and its size in px, a second place where the scene names one. Read only: a script lays what flashed on the
    * drawn picture beside what stood there. The ground's own items are left out (they fill the view and tell nothing).
    */
-  allListed(): { kind: string; look: string; shape: string; px: number; py: number; sizePx: number; p2x: number; p2y: number }[] {
+  allListed(): { kind: string; look: string; shape: string; px: number; py: number; sizePx: number; p2x: number; p2y: number; id: number; t: number; arc: number; angle: number; facing: number }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -3656,7 +3779,7 @@ const effectsDev = {
     };
     return model.out.filter((it) => it.kind !== 'ground').map((it) => {
       const q = place(it.x2, it.y2);
-      return { kind: String(it.kind), look: String(it.look), shape: String(it.shape), ...place(it.x, it.y), sizePx: Math.round(it.size * k), p2x: q.px, p2y: q.py };
+      return { kind: String(it.kind), look: String(it.look), shape: String(it.shape), ...place(it.x, it.y), sizePx: Math.round(it.size * k), p2x: q.px, p2y: q.py, id: it.id, t: it.t, arc: it.arc, angle: it.angle, facing: it.facing };
     });
   },
   /**
