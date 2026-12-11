@@ -6,7 +6,7 @@ import type { RunStart } from '../../sim/contract/index';
 import { catalogue, levels, unlockOf } from '../../data/index';
 import { NO_VALUE, count, each, kids, named, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
-import type { LayoutElement } from '../layouts';
+import type { LayoutElement, LayoutFile } from '../layouts';
 import { nameOf, words } from '../words';
 import type { Step } from '../road';
 import type { Kept } from './g2/account';
@@ -14,7 +14,7 @@ import { clearedOf, hasRun, levelName, openLevel } from './g2/account';
 import { DEED, OPENS } from './g2/deeds';
 import { firstRide, rideStep } from './g2/ride';
 import { wearPortraits } from './g2/portraits';
-import { turnView } from './g2/turn';
+import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { MOUNTS, mountOf, openWell } from './stable';
@@ -166,9 +166,15 @@ function mountState(view: LoadoutView, id: string): { key: string; vars?: Record
  * PICK (the lead's ruling of 1:37 AM MT on a thing with no composed form: the Loadout is composed with one
  * starter equipped and three priced, none owned and not equipped): `Owned` stands on the line of
  * `Equipped`, the longer word of the same room (game-plan/GAME-PLAN-text.md l.550, l.551).
- * NOT SHOWN: the turn (no file of the Loadout is composed with a turned figure), the found weapons row.
+ * THE TURN (floor reader 1's red (d) of rev 278; game-plan/GAME-PLAN-settings.md l.249, l.295: the Loadout's
+ * figure turns as the Store's): a figure turned from its front shows the build's composed stand-in (the moment
+ * `ride_turned_not_approved`, not approved: no rider is painted turned) in its own box; at the front, its
+ * picture. `sibling` hands a moment's file of the same window; with none at hand (the Loadout under a prompt,
+ * ./buy_confirm.ts) the figure stays as its file lays it.
+ * NOT SHOWN: the found weapons row.
  */
-export function show(elements: LayoutElement[], view: LoadoutView): void {
+export function show(elements: LayoutElement[], view: LoadoutView, sibling: (moment: string) => LayoutFile | null = () => null): void {
+  standTurned(elements, turnOf(view), sibling, STANDS.loadout);
   setText(named(elements, 'wallet'), count(view.gold));
   const land = levels.find((l) => l.code === landOfLevel(view.level));
   if (land !== undefined) setVars(elements, 'menu.main.land_line', { land: land.name, level: numberOfLevel(view.level) });
@@ -203,7 +209,7 @@ const laid: Binder = (elements, ctx) => {
   // The rider's and the mounts' head portraits, from the kit (./g2/portraits.ts; row O1502).
   wearPortraits(elements);
   const view = viewIn<LoadoutView>(ctx);
-  if (view !== undefined) { show(elements, view); return; }
+  if (view !== undefined) { show(elements, view, (moment) => ctx.sibling?.(moment) ?? null); return; }
   // No view of the road: the first ride's start, with no wallet kept (the layouts' mark of no value).
   const start = shownStart();
   const level = buildData().level(start.level);

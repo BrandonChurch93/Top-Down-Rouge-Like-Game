@@ -1,4 +1,4 @@
-// The turn of the figure on its plinth (Store, Outfitter, Stable): a field of the screen's view, stepped by
+// The turn of the figure on its plinth (Store, Outfitter, Loadout, Stable): a field of the screen's view, stepped by
 // the two curved arrows. game-plan/GAME-PLAN-settings.md, the table of bindings by screen (l.276 on), the
 // row "Store, Outfitter, Loadout, Stable | Turn the plinth": "tap the two curved gold arrows (45 deg per
 // tap)", "`[` and `]` (or `J` and `L`) step 45 deg left/right", "`LT` and `RT` step 45 deg left/right".
@@ -65,7 +65,7 @@ export function showTurn(elements: LayoutElement[], turn: number, sibling: (mome
 
 /**
  * The build's own composed stand-ins of a turned figure (pipeline/compose/layouts/, carried as not approved:
- * Brandon has not seen them), for the two screens the planning composed no turn for. `turned` is the moment
+ * Brandon has not seen them), for the three screens the planning composed no turn for. `turned` is the moment
  * that holds the stand-in, `front` the moment it was laid over, `art` the head of the figure's picture's name.
  * `own`: the stand-in takes the box of the picture it stands in for (the Stable's is laid in the mount's own
  * box, pipeline/compose/moments/stable.py); else it keeps the box its file gives it (the Outfitter's is the
@@ -75,6 +75,8 @@ export interface Stand { turned: string; front: string; art: string; own: boolea
 export const STANDS = {
   stable: { turned: 'stall_turned_not_approved', front: 'stall_save_a', art: 'mount art ', own: true },
   outfitter: { turned: 'look_turned_not_approved', front: 'owned_equip', art: 'preview art ', own: false },
+  // The Loadout's (floor reader 1's red (d) of rev 278; pipeline/compose/moments/loadout.py): the figure that rides out, in its own box.
+  loadout: { turned: 'ride_turned_not_approved', front: 'save_a', art: 'preview ', own: true },
 } as const satisfies Record<string, Stand>;
 const PLINTH = 'plinth';
 
