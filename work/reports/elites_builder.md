@@ -2,6 +2,70 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 105: the twenty-first sweep; the lead's ruling on the glyph's rest; a stamp put right (Dec 11, 2026, 1:51 AM MT, clock read)
+
+Head: agent/elites-sweep d9aa50995adc9ce7796de69d63f7da4d0895541a (tree 4b3ee7be), the one child of c4ab7ed0;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+112 by git show --stat); no src.
+
+RULED by the lead (el45, 1:26 AM MT) on ELITES 104's working pick: LEAVE IT AS IT IS. The rest of a glyph's
+site after a withdrawal is a gap of the plan, not a fault (ENEMIES-behaviours.md l.523 says nothing of an
+effect withdrawn before it is live); one line to the keeper for a row marked a gap for the planning side,
+wait the lead (sent 1:30 AM MT, read); no test changed beyond the one that holds it as built.
+
+MY FAULT, the sixth of its kind, named to the lead in el74: el73's "1:25 AM MT read" and its "Free disk
+6,764 MB" were carried from my notes and not read at the sending (the mail went at 1:26 AM by its own stamp).
+
+MEASURED, the sweep (seed 21, 1:25:32 to 1:43:12 AM MT, alone): 40 changes no sweep had made, on lines drawn
+once before (34 of play.ts, 6 of cards.ts), each against the fast folder; 35 caught, 5 stood (all of
+play.ts); the three files equal to the kept copies by cmp after it.
+
+HELD, two changes, 3 tests under "the twenty-first sweep"; each red with its change, src put back by cmp:
+- l.1588, `seedPatch`, the x of the gap asked of the field beside a snag ("p.x + sx * (patch.r +
+  patch.toSolid / 2)", the "*" to "/"), red 1:48:56 AM, 2 tests (the rider up the ground's y, and on its
+  diagonal): "a point on the gap of each side: expected 1 to be +0". ENEMIES-elites.md l.111, "a way round
+  it at `EscapeGap`, the patch counted as a solid (... 1.16 L to a solid or another patch)". The second
+  sweep's solid takes the ground from the snag's rim OUTWARD, so a gap asked anywhere past the rim was
+  refused there and the place it is asked at was held by nothing. Here the solid is a point's (the root of
+  the machine's epsilon wide, a width of the test): on the middle of one side's gap the other side serves;
+  on each, no snag; the same two a little farther out or nearer in, the snag is laid. With the card's
+  numbers the changed place lay near the true one (STATED by my sum, read from src/data: the snag's radius
+  and half the width to a solid are a little over one length together, and the change turned that sum to
+  one over it), which is why a broad solid could not tell them.
+- l.2456, `leave` at a warning, who is living ("e.hp > 0", the ">" to ">="), red 1:48:58 AM, 1 test: "the
+  dead Troll's pool: expected { phase: 'spent', ... } to deeply equal { phase: 'tell', ... }". The hand's
+  pick at that line: "what a dead elite left stands to its own end, the warning or no" (l.19, "every living
+  elite"; ENEMIES-behaviours.md l.517, "not merely because their source gets hit"). The module's kill
+  writes the body's health to nothing before the hand's `died` and `leave` (src/sim/enemies/index.ts, kill),
+  so EVERY killed elite comes to `leave` with exactly that; the beds' kills left the health as it was, and
+  ./field-cleared.test.ts kills its elite before the warning. Held on the hand's bed: the Troll killed while
+  a warning runs leaves his pool in the phase and to the end it had; the Troll who lives and leaves takes
+  his. FOUND ALSO BY THE PROBE (its hash differed with the change). NOT HELD and NOT READ: whether a kill
+  can fall on a tick of a warning in the game (the order of the modules on the warning's first tick).
+
+CHANGE NOTHING, three, each by a fact a test holds; the probe's hash the same with each as without:
+- l.568, `hiddenLate`, "m.tell <= 0" to "<": no mark has a tell of nothing ("every mark of every card warns
+  for a tick at least", the first sweep's foot).
+- l.723, `tend`, "rec.g > 0 &&" to ">=": the bag's list is given no key of group 0 ("the sixth sweep: an orb
+  that landed"). The probe's rider takes no hit, so of this one the probe says little and the fact speaks.
+- l.2353, `tick`, a shot a wall ended, "g > 0 && by" to ">=": no cast flies a shot of no group with a mark
+  of its own, one that follows no shot, still to be laid ("the seventh sweep: what a line of the hand
+  leans on").
+THE PROBE (no test, committed nowhere, removed): every card of the 32, plain and veteran, sixteen ways each:
+free; held three ticks in every eleven; a wall laid across its way after it began; killed at a warning on
+its tenth tick; withdrawn at a warning on twelve ticks of the card. 1,024 plays, 146,944 readings of every
+hazard and of the bag's lists, one hash. Read from its output: the hash without a change and with l.568,
+l.723, l.2353 and l.1588 is the same; with l.2456 it differs. (l.1588 the same: the probe's riders stand on
+the ground's x, where the change is nothing.)
+
+MEASURED on d9aa5099: the fast folder with tests/engine-math.test.ts (1:49:07 to 1:49:54 AM), 66 files, 3200
+passed, 0 failed, 1 skipped; tsc --noEmit 0; node tools/skips.mjs --check 0; node tools/plan-values.mjs
+--check 0. NOT RUN: the whole npm test, the build, the real-loop and soak files, any ride.
+
+TALLY, sweeps 8 to 21 (my sum of the rows above and ELITES 104's): 388 changes, 62 stood: 27 held by tests,
+34 change nothing, 1 named and not held (O2998, by the lead's el43). LEFT for the second pass, read from
+the tool: 351 changes on 122 lines of play.ts, 61 on 20 of cards.ts, none of reads.ts or way.ts.
+Free disk 6778 MB.
+
 ## ELITES 104: the twentieth sweep; a pick of the hand found unheld and held as it stands (Dec 11, 2026, 1:25 AM MT, clock read)
 
 Head: agent/elites-sweep c4ab7ed0759d2d4fdafe2e539fabec3867d7826a (tree de6997a1), the one child of 8efa8f9d;
