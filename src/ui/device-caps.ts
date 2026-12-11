@@ -54,8 +54,14 @@ export interface DeviceCaps { by: 'keys' | 'pad'; words: Readonly<Record<string,
 
 /** The beginnings of the kit's parts of each device's caps (pick 1). */
 export const DEVICE_PARTS: Readonly<Record<DeviceCaps['by'], string>> = { keys: KEY_CAPS[0]!, pad: KEY_CAPS[1]! };
-/** What the name of the moment the data's builder lays for a device ends with, after the moment's own name. */
-export const deviceMoment = (moment: string, by: DeviceCaps['by']): string => `${moment}_${by}_not_approved`;
+/** The end of a moment the build composed itself (pipeline/compose/README.md): not approved. */
+const BUILT = '_not_approved';
+/**
+ * The name of the moment the data's builder lays for a device beside a moment: the moment's own name, the
+ * device, the build's ending. A moment the build composed itself bears that ending already and keeps it once,
+ * after the device (`save_no_run_cannot_save_not_approved` has `save_no_run_cannot_save_keys_not_approved`).
+ */
+export const deviceMoment = (moment: string, by: DeviceCaps['by']): string => `${moment.endsWith(BUILT) ? moment.slice(0, moment.length - BUILT.length) : moment}_${by}${BUILT}`;
 
 /** The lines of a legend that name a fixed button, by their text keys (pick 2): Back's, and Confirm's (the World map's legend words Confirm as the deed it does there, entering the land). */
 const FIXED: Readonly<Record<string, 'back' | 'confirm'>> = { 'menu.common.back': 'back', 'run.pause.resume': 'back', 'menu.common.confirm': 'confirm', 'menu.map.enter': 'confirm' };
