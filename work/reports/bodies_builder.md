@@ -8,6 +8,18 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 11, 2026, 12:29 AM MT, ROW O1995, ITS REST: MY PICKS BY RULE 24 (1) AND (6). No ride made, no file of the game changed. Working minutes 10965. Takes none.
+
+READ from assets-src/body-common/proof/tougher-more.json (on main, made on d4982bf6; held by tests/world/bodies/tougher-more.test.ts), the draws of a body with the word in the 8 cells from LA1.6 on, the three Flashings summed:
+- the Brigand Crossbowman HELD in the ice: met in 3 of 4 cells (81, 6,126 and 13,159 draws, wrong 0); not met in 1: LA1.6, the computer, seed 20261203 (held 0, heldFlash 0, dyingHeld 0). The Warhorn Herald held: met in 4 of 4 (1,059 to 25,012).
+- a body LEAVING: met in 0 of 8 cells. The rides keep the knight alive and end no level with a body of the word on the floor.
+- PICK 1: no further ride for the Crossbowman in the ice under seed 20261203. REASON: the gate is by state, not by cell; the state is met with the word in 3 cells and laid from the further part alone in tests/world/bodies/tougher-states.test.ts l.89 to l.93 (the painter, headless); one seed's chance proves nothing more, and the record is of one tree, so one more cell costs four rides (about 100 minutes of the seat).
+- PICK 2: a body leaving stays held headless alone: tests/world/bodies/tougher-states.test.ts l.72 ("going off", FLAG.leaving) for every body of a further picture. SAID: in a played level it is seen in no record.
+- PICK 3: a still chosen by hand for a clear ground WAITS on the look sample (the lead's b5 of Dec 9, 1:51 PM: no painted look is judged before it); the lead's look of Dec 8 asked no cure of the stills.
+- THE ROWS THAT NEED A TAKE (O421, O1022, O1607's blast keys): PICK: they wait on the look sample by the same guard; no take asked.
+- SO, of my rows: nothing is left that does not wait. Waiting: the ONE pack's sha (O2733, then the ONE hand-in of O1216, O1535, O1534, O1242, O789 test, O1448); the fifth round on main (then the lean in src/world/bodies/clip.ts, the light's door in src/world/bodies/dev/dev.ts, O2587 after floor reader 2's test).
+- DISK: 6,179 MB free.
+
 ## Dec 11, 2026, 12:26 AM MT, THE LEAD'S bod188 OF 8:51 PM: A CUT FOR THE LANDING BUILDER AND THREE iPAD RIDES FOR THE SCREENS HELPER 3. No head of mine: nothing of the game changed, nothing committed but this record. Working minutes 10962. Takes none.
 
 - ROW 1, THE CUT (the landing builder's mail of 8:54 PM), MEASURED 8:55 to 8:58 PM in a scratch tree, never pushed: main caf5e0f3 + 85c3b0ec + 09d37fd7 by two merges, data made, tests/ui/element-line-rules.test.ts alone: RED, 1 failed, 5 passed of 6, l.137. Expected ["banish_carried_ipad_t150.json",0,[["Holy"],["Blight"],[]]], received the same with a fourth entry ["Holy"]; the hand: knight_lance, blight_curse, relic_trolls_heart. On main + 85c3b0ec alone: GREEN, 6 of 6. So the red comes in with 09d37fd7 (src/ui/binders/hand-detail.ts, src/ui/binders/hand-parts.ts lie under the test). Mailed to him 8:59 PM.
