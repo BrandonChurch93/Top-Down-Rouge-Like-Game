@@ -286,6 +286,32 @@ interface Shadow {
   rev: number; x: number; y: number; reach: number; none: boolean;
   made: PaintBox[]; cut: ShadowCut; fenced: ShadowCut; line: ShadowCut;
 }
+/** A mark's paint cut as the scene fills one with the walls' boxes and no shadow (kinds.ts, DrawItem.paintCut; OWED O3080). */
+type BoxCut = { ring: { x: number; y: number; r: number } | undefined; boxes: PaintBox[] };
+/**
+ * The boxes of the clip's walls on one mark that carries no shadow (SceneModel.wallsOf; OWED O3080): where
+ * and at which walls they were worked (`rev`: SceneModel.clipRev), whether no wall reaches the grown mark
+ * (`none`), every box ever made for it (`made`, used again), and the three words its items carry: the first
+ * listing's, the first's inside a locked ring's fence, the line's.
+ */
+interface WallBoxes {
+  rev: number; x: number; y: number; reach: number; none: boolean;
+  made: PaintBox[]; cut: BoxCut; fenced: BoxCut; line: BoxCut;
+}
+/** A solid of the clip said as a box of a paint cut (src/contracts/world.ts, WorldItem.paintCut, `boxes`: the contract's capsule, as `hole` says one), written into `box`. */
+function boxInto(box: PaintBox, w: Solid['shape']): PaintBox {
+  const hx = w.kind === 'capsule' ? w.hx : 0;
+  const hy = w.kind === 'capsule' ? w.hy : 0;
+  const half = Math.hypot(hx, hy);
+  box.x = w.x - hx;
+  box.y = w.y - hy;
+  box.x2 = w.x + hx;
+  box.y2 = w.y + hy;
+  box.size = w.r;
+  box.size2 = half + w.r;
+  box.angle = half > 0 ? Math.atan2(hy, hx) : 0;
+  return box;
+}
 
 /** A box in hand: where bodyBox and knightBox answer (the model's own, used again at the next call). */
 const boxInFrame: Box = { x0: 0, y0: 0, x1: 0, y1: 0 };
@@ -613,6 +639,8 @@ export class SceneModel {
   private clipRev = 0;
   /** Each clipped mark's shadow by the hazard's id (shadowOf): kept while the mark is listed, its lists used again. */
   private readonly shadows = new Map<number, Shadow>();
+  /** Each other mark's boxes of the clip's walls by the hazard's id (wallsOf; OWED O3080): made at the first picture a wall reaches it, kept while it is listed, its lists used again. */
+  private readonly firstWalls = new Map<number, WallBoxes>();
   private readonly clips = new Map<number, { x: number; y: number; r: number; dir: number; half: number; cut: CutPiece[] | null }>();
   /**
    * The weapon's shapes the scene saw (kit/REQUESTS.md R24), by the shape's id: where it lay at the last tick
@@ -1389,6 +1417,7 @@ export class SceneModel {
     this.patchFades.reset();
     this.clips.clear();
     this.shadows.clear();
+    this.firstWalls.clear();
     this.clipTick = -1;
     this.clipSolids = undefined;
     this.shapesSeen.clear();
@@ -3196,6 +3225,7 @@ export class SceneModel {
       this.clips.clear();
       // A shadow no mark asked for since the walls were last read is of a mark that is gone.
       for (const [id, kept] of this.shadows) if (kept.rev !== this.clipRev) this.shadows.delete(id);
+      for (const [id, kept] of this.firstWalls) if (kept.rev !== this.clipRev) this.firstWalls.delete(id);
       this.clipRev++;
     }
   }
@@ -3587,7 +3617,10 @@ export class SceneModel {
     // The locked ring's fence stands on it as on the first (hazard), beside the boxes where both cut.
     if (walled && this.lineWallCut) {
       const walls = this.lineCutOf(first);
-      if (walls !== undefined) it.paintCut = first.paintCut === undefined ? walls : first.paintCut.wedges !== undefined ? this.shadowLine(first, walls) : this.fencedOf(walls);
+      if (walls !== undefined) {
+        const mine = first.paintCut;
+        it.paintCut = mine === undefined ? walls : mine.wedges !== undefined ? this.shadowLine(first, walls) : mine.boxes !== undefined ? this.boxedLine(first, walls) : this.fencedOf(walls);
+      }
     }
     return it;
   }
@@ -3606,9 +3639,10 @@ export class SceneModel {
    * a lane's with square ends (its `x`, `y` lies on its middle line, half its spine from its middle) the way
    * to its farther corners and the outset. Every wall the ground has whose body that circle reaches or
    * touches, shown in the picture or not.
-   * NOT SAID here: a wall that stands among the solids of a field with no legal ground, on a mark without
-   * the walls' clip. The walls' shadow and the boxes of the clip's walls, on both listings of a mark with
-   * the clip: shadowOf (R128). The ring wall's face is said on both listings (hazard, fenceOf).
+   * NOT SAID here: the boxes of the clip's walls as the rules hold them, which stand on both listings of
+   * every mark they reach: with the walls' shadow on a round mark, a ring and a sector with the clip
+   * (shadowOf, R128), alone on every other (wallsOf, OWED O3080). The ring wall's face is said on both
+   * listings (hazard, fenceOf).
    */
   private lineCutOf(first: DrawItem): DrawItem['paintCut'] {
     const reach = this.grownReach(first, hazardLookParts(first.look).shape === 'capsule');
@@ -6389,10 +6423,13 @@ export class SceneModel {
     // PICK (the order says "a mark" and names no owner and no kind; src/contracts/world.ts gives the word to
     // "kinds hazard and warning"): every mark this lists on the ground, a boss's, an enemy's and the field's,
     // a danger and a notice alike. To undo: an owner or a kind asked here.
+    // The boxes of the clip's walls on every other mark of the ground (wallsOf; OWED O3080).
+    const boxed = !shot && shadow === undefined ? this.wallsOf(h, it.x, it.y, this.grownReach(it, shape === 'capsule')) : undefined;
     if (shadow !== undefined) it.paintCut = shadow.cut;
+    else if (boxed !== undefined) it.paintCut = boxed.cut;
     if (!shot && this.fenceStands) {
       const f = this.fence;
-      if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, shape === 'capsule') > f.r) it.paintCut = shadow !== undefined ? shadow.fenced : this.fenceCut;
+      if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, shape === 'capsule') > f.r) it.paintCut = shadow !== undefined ? shadow.fenced : boxed !== undefined ? boxed.fenced : this.fenceCut;
     }
     return it;
   }
@@ -6622,8 +6659,8 @@ export class SceneModel {
    * PICK (the lead's word of Dec 6, 2026, 12:04 AM MT put the MAP's walls on the line alone, "so no pixel
    * of any paint moves"; the contract's `boxes` asks every solid of the clip on a mark, and the marks'
    * painter's measure is that wedges alone end the fill in a stair inside the wall's body): on a mark with
-   * the walls' clip, and on no other, the first listing carries these boxes beside the wedges. To undo:
-   * leave `boxes` empty in `cut` and `fenced` and keep them on `line`.
+   * the walls' clip the first listing carries these boxes beside the wedges. To undo: leave `boxes` empty
+   * in `cut` and `fenced` and keep them on `line`. ("And on no other" stood here until OWED O3080: wallsOf.)
    */
   private shadowOf(h: Hazard, x: number, y: number, reach: number): Shadow | undefined {
     if (this.clipWallsNow.length === 0) return undefined;
@@ -6648,17 +6685,7 @@ export class SceneModel {
           const w = this.clipWallsNow[i]!.shape;
           if (!(solidGap(w, x, y) < reach)) continue;
           const box = kept.made[boxes.length] ?? (kept.made[boxes.length] = { x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0 });
-          const hx = w.kind === 'capsule' ? w.hx : 0;
-          const hy = w.kind === 'capsule' ? w.hy : 0;
-          const half = Math.hypot(hx, hy);
-          box.x = w.x - hx;
-          box.y = w.y - hy;
-          box.x2 = w.x + hx;
-          box.y2 = w.y + hy;
-          box.size = w.r;
-          box.size2 = half + w.r;
-          box.angle = half > 0 ? Math.atan2(hy, hx) : 0;
-          boxes.push(box);
+          boxes.push(boxInto(box, w));
         }
       }
       kept.x = x;
@@ -6667,6 +6694,68 @@ export class SceneModel {
     }
     kept.rev = this.clipRev;
     return kept.none ? undefined : kept;
+  }
+
+  /**
+   * THE BOXES OF THE CLIP'S WALLS ON EVERY OTHER MARK (OWED O3080, the lead's sc216 of Dec 11, 2026; src/
+   * contracts/world.ts, WorldItem.paintCut, `boxes`: "every one that reaches the grown mark, and none that
+   * lies clear of that circle ... They stand on a mark of any shape, with the hazard's clip or without";
+   * `wedges`: "never a capsule or a box, which carry boxes alone"): for a mark of the ground that carries no
+   * shadow (a mark without the walls' clip, of any shape; a lane with it; a round one with it whose printed
+   * middle is not the rules'), the box of every wall of the clip whose body stands nearer its listed place
+   * `x`, `y` than `reach`, the radius of the circle about the grown mark (grownReach). Undefined where no
+   * wall stands that near, and nothing is kept for such a mark.
+   * This takes back the second half of shadowOf's PICK ("and on no other"). MEASURED before it on three
+   * stored rides (the record, O3080): the game lays unclipped marks at a map's wall.
+   * PICK: a shot's item carries none, as it carries no fence (hazard, `shot`): the word is of a mark on the
+   * ground. To undo: drop `!shot` where hazard asks this.
+   * NOT DONE: the marks listed elsewhere than by hazard (a `warning`'s) carry none.
+   */
+  private wallsOf(h: Hazard, x: number, y: number, reach: number): WallBoxes | undefined {
+    const walls = this.clipWallsNow;
+    if (walls.length === 0) return undefined;
+    let kept = this.firstWalls.get(h.id);
+    if (kept !== undefined && kept.rev === this.clipRev && kept.x === x && kept.y === y && kept.reach === reach) return kept.none ? undefined : kept;
+    let first = -1;
+    for (let i = 0; i < walls.length && first < 0; i++) if (solidGap(walls[i]!.shape, x, y) < reach) first = i;
+    if (kept === undefined) {
+      if (first < 0) return undefined;
+      const boxes: PaintBox[] = [];
+      kept = { rev: -1, x: 0, y: 0, reach: 0, none: true, made: [], cut: { ring: undefined, boxes }, fenced: { ring: this.fence, boxes }, line: { ring: undefined, boxes: [] } };
+      this.firstWalls.set(h.id, kept);
+    }
+    const boxes = kept.cut.boxes;
+    boxes.length = 0;
+    if (first >= 0) {
+      for (let i = first; i < walls.length; i++) {
+        const w = walls[i]!.shape;
+        if (!(solidGap(w, x, y) < reach)) continue;
+        boxes.push(boxInto(kept.made[boxes.length] ?? (kept.made[boxes.length] = { x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0 }), w));
+      }
+    }
+    kept.none = first < 0;
+    kept.x = x;
+    kept.y = y;
+    kept.reach = reach;
+    kept.rev = this.clipRev;
+    return kept.none ? undefined : kept;
+  }
+
+  /**
+   * The cut of the LINE of a mark that carries the walls' boxes and no shadow (wallsOf), where a map's walls
+   * cut the line too (lineOf; src/contracts/world.ts, WorldItem.line: "Every box of the first stands on the
+   * second too"): the first's ring, its boxes and after them the map's walls'.
+   */
+  private boxedLine(first: DrawItem, walls: NonNullable<DrawItem['paintCut']>): DrawItem['paintCut'] {
+    const kept = this.firstWalls.get(first.id);
+    const mine = first.paintCut;
+    if (kept === undefined || mine === undefined) return mine;
+    const line = kept.line;
+    line.ring = mine === kept.fenced ? kept.fenced.ring : undefined;
+    line.boxes.length = 0;
+    for (const box of kept.cut.boxes) line.boxes.push(box);
+    if (walls.boxes) for (const box of walls.boxes) line.boxes.push(box);
+    return line;
   }
 
   /**

@@ -237,12 +237,14 @@ describe('a hazard with the walls\' clip in the picture: its paint\'s cut (R128)
     }
   });
 
-  it('a mark without the key, a lane with it, and a mark with it that no wall reaches carry no shadow and no box on the first listing', () => {
+  // Turned by OWED O3080: a mark without the key and a lane with it carry the walls' boxes now (the describe
+  // below); what stands of R128 here is that neither carries the shadow.
+  it('a mark without the key and a lane with it carry no shadow on the first listing, and a mark with it that no wall reaches carries no cut', () => {
     const b = bed(SCENES[0]!.solids);
     const bare = lay(b, { kind: 'circle', x: b.x, y: b.y, r: R });
-    expect(rowsOf(b, bare).first).toBeUndefined();
+    expect(rowsOf(b, bare).first?.wedges).toBeUndefined();
     const lane = lay(b, { kind: 'capsule', x0: b.x, y0: b.y, x1: b.x + R, y1: b.y + R, r: U }, { clip: 'walls' });
-    expect(rowsOf(b, lane).first).toBeUndefined();
+    expect(rowsOf(b, lane).first?.wedges).toBeUndefined();
     const far = bed([wall(0, 12, 12, 1, 0)]);
     const whole = lay(far, { kind: 'circle', x: far.x, y: far.y, r: R }, { clip: 'walls' });
     expect(rowsOf(far, whole).first).toBeUndefined();
