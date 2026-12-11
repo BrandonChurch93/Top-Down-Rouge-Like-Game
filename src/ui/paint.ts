@@ -912,7 +912,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
           const single = asked !== undefined && wanted.has(address);
           // What the ride can show, the rows of a ride and the single pictures of its list, stays on the card through it.
           if (rides.has(address) || (single && !atHand)) {
-            onCard.set(texture, texture.source.autoGarbageCollect);
+            // (Of a picture closed in a ride before, the library's word as it was before the kit first held it.)
+            onCard.set(texture, shut.get(texture) ?? texture.source.autoGarbageCollect);
             texture.source.autoGarbageCollect = false;
           // `ITEMS_AT_THE_HAND`: of the list's single pictures the telling holds there only what the ride left off
           // showing (a screen of over behind a pause was closed): what was told or laid last. The rest go at their hand.
