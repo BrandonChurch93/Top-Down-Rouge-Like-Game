@@ -9,8 +9,9 @@
 // from the second prompt Escape, the phone's Back and the controller's B go straight to the Settings, past
 // the first prompt.
 //
-// HERE, by the page's own route of a key and of a button (src/app/inputs/intents.ts `takeIntent`: Escape and
-// the phone's Back are the intent `pause`, the controller's B off a ride is `back`), in each window of the
+// HERE, by the page's own route of a key and of a button (src/app/inputs/keyboard.ts `keyIntent`: off a ride
+// Escape says `back`, the lead's ruling fr7u, row O3027; the phone's Back and the controller's B say `back`
+// there too, src/app/inputs/intents.ts `takeIntent`), in each window of the
 // showcase:
 //  - on the second prompt Back opens the first prompt, and nothing is deleted;
 //  - a second Back returns to the Settings on the group it was opened from, and a third to the Title of a
@@ -22,6 +23,7 @@ import { describe, expect, it } from 'vitest';
 import { BACK, SETTINGS } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
+import { keyIntent } from '../../src/app/inputs/keyboard';
 import type { Intent } from '../../src/app/inputs/intents';
 import { SETTINGS_OPENS } from '../../src/app/roads';
 import { CANCEL, GO_ON, STEPS, deleteMoment } from '../../src/ui/binders/delete_save';
@@ -35,8 +37,8 @@ const ROW = Object.entries(SETTINGS_OPENS).find(([, screen]) => screen === DELET
 const GROUP = 'menu.settings.group_save';
 /** The Title of a profile that has a save: the way the gate opens it. */
 const TITLE = { id: 'title', moment: 'returning_main' };
-/** The two routes of Back: the key's and the phone's (the intent `pause`), and the controller's B. */
-const ROUTES: readonly [string, Intent][] = [['Escape and the phone\'s Back', { kind: 'pause' }], ['the controller\'s B', { kind: 'back' }]];
+/** The two routes of Back: the key's, as the keyboard says it on a screen off the ride, and the word of the phone's Back and the controller's B. */
+const ROUTES: readonly [string, Intent][] = [['Escape and the phone\'s Back', keyIntent('Escape', 'page')!], ['the controller\'s B', { kind: 'back' }]];
 const [FIRST, SECOND] = [STEPS[0], STEPS[STEPS.length - 1]!];
 
 const press = (core: Core, id: string): void => {

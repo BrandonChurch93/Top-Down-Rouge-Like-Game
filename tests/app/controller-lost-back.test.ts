@@ -141,7 +141,8 @@ describe('the presses that put it away today still do (the guard of the cure)', 
     core.setControllerLost(true);
     expect(core.act('run.ctrl.lost_resume')).toBe('screen');
     const focus = new Focus();
-    takeIntent(core, focus, composed(core).controls, key('Escape')[0]!);
+    // The prompt is gone and the ride plays: the key is read on the ride's ground, where Escape is the row Pause's (row O3027).
+    takeIntent(core, focus, composed(core).controls, keyIntent('Escape', 'ride')!);
     core.step();
     expect(core.screen().id).toBe('pause');
   });

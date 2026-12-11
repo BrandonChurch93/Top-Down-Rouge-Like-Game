@@ -8,8 +8,9 @@
 // controller's B close the confirm AND the panel, to the Loadout. The ride is kept there too; what is not
 // held is the return target. tests/app/resume-road.test.ts holds the confirm's CANCEL and DISCARD.
 //
-// HERE, by the page's own route of a key and of a button (src/app/inputs/intents.ts `takeIntent`: Escape and
-// the phone's Back are the intent `pause`, the controller's B off a ride is `back`), in each window of the
+// HERE, by the page's own route of a key and of a button (src/app/inputs/keyboard.ts `keyIntent`: off a ride
+// Escape says `back`, the lead's ruling fr7u, row O3027; the phone's Back and the controller's B say `back`
+// there too, src/app/inputs/intents.ts `takeIntent`), in each window of the
 // showcase, on a store that holds a ride of a later ride version than the build reads (as
 // tests/app/resume-road.test.ts makes one):
 //  - on the confirm Back closes the confirm alone: the panel stands on its reason, the ride is kept and the
@@ -22,6 +23,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
+import { keyIntent } from '../../src/app/inputs/keyboard';
 import type { Intent } from '../../src/app/inputs/intents';
 import { createSaves, memoryDoor, readSaveRules } from '../../src/app/save/index';
 import type { SaveRules, Saves } from '../../src/app/save/index';
@@ -42,8 +44,8 @@ const CONFIRM = { id: PANEL, moment: 'discard_prompt' };
 const LOADOUT = 'loadout';
 /** The road from Main to the Loadout of the level the map opens on (tests/app/resume-road.test.ts walks the same). */
 const TO_LOADOUT = ['level_select', 'menu.map.enter', 'menu.land.start'];
-/** The two routes of Back: the key's and the phone's (the intent `pause`), and the controller's B. */
-const ROUTES: readonly [string, Intent][] = [['Escape and the phone\'s Back', { kind: 'pause' }], ['the controller\'s B', { kind: 'back' }]];
+/** The two routes of Back: the key's, as the keyboard says it on a screen off the ride, and the word of the phone's Back and the controller's B. */
+const ROUTES: readonly [string, Intent][] = [['Escape and the phone\'s Back', keyIntent('Escape', 'page')!], ['the controller\'s B', { kind: 'back' }]];
 
 interface Page { saves: Saves; core: Core; map: Map<string, string> }
 /** A page on a store: the save opened, and the app's core over it. */
