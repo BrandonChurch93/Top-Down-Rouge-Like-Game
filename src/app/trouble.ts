@@ -13,6 +13,15 @@ export const bannerOf = (status: SaveStatus): Banner | undefined => BANNER_OF[st
 /** The screens a banner lies on, by the ground the notices name them with. */
 export const GROUND_OF: Readonly<Record<string, Ground>> = { title: 'title', main_menu: 'main' };
 
+/**
+ * The ground a press on a banner's offer is told with on a screen that carries the banner in no view of its
+ * own (`Core.banner`: every screen that is no live play carries it). The notices' grounds say which composed
+ * form a notice has; what an offer asks is the trouble's alone (src/ui/binders/save_notices.ts, `press` reads
+ * no ground). The Settings are told by their own; every other such screen by Main's.
+ */
+export const SETTINGS_GROUND: Ground = 'settings';
+export const NO_GROUND: Ground = 'main';
+
 /** A view with the banner that stands now, in place of the one it carried. */
 export function laid<V>(view: V, banner: Banner | undefined): V {
   if (view === null || typeof view !== 'object') return view;
