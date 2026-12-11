@@ -6,6 +6,9 @@
 //   node tests/world/light/dev/light-still.mjs --windows wide,ipad,phoneUpright,phoneSideways --hold 20
 //   --hold <seconds>   the knight holds still so long on the rules' clock (the tool's own way; no number of the game)
 //   --view one|data    the start of the field: the whole window by name (the bed), or the setting's own
+//   --level <n>        the level of the first land (1 where none is named): a later one for a crowd
+//   --ride <file> --to <step>  in place of the hold: a stored ride of replays/ played as stored to that step
+//   --looks <a.json,b.json>    after the three stills, one more with the light for each look offered (a leaf of ways)
 //   --cost <n>         pictures timed each way (0: none)
 //   --look <file.json> an offer of a look for this sheet in place of the look settings' own (a LandLook)
 //   --out <dir>        under out/ (never committed)
@@ -25,6 +28,10 @@ for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object'
 const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
 const HOLD = typeof a.hold === 'string' ? Number(a.hold) : 20;
 const VIEW = a.view === 'data' ? 'data' : 'one';
+const LEVEL = typeof a.level === 'string' ? Number(a.level) : 1;
+const RIDE = typeof a.ride === 'string' ? JSON.parse(readFileSync(at(a.ride), 'utf8')) : null;
+const TO = typeof a.to === 'string' ? Number(a.to) : 0;
+const LOOKS = typeof a.looks === 'string' ? a.looks.split(',').map((f) => ({ file: f, look: JSON.parse(readFileSync(at(f), 'utf8')) })) : [];
 const COST = typeof a.cost === 'string' ? Number(a.cost) : 0;
 const LOOK = typeof a.look === 'string' ? JSON.parse(readFileSync(at(a.look), 'utf8')) : null;
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/light/stills';
@@ -41,7 +48,7 @@ const server = await createServer({
 await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}`;
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
-const facts = { made: `node tests/world/light/dev/light-still.mjs ${process.argv.slice(2).join(' ')}`, browser: version, drawing, seed, holdS: HOLD, view: VIEW, look: null, offered: LOOK !== null, windows: {} };
+const facts = { made: `node tests/world/light/dev/light-still.mjs ${process.argv.slice(2).join(' ')}`, browser: version, drawing, seed, holdS: RIDE ? null : HOLD, ride: typeof a.ride === 'string' ? a.ride : null, toStep: RIDE ? TO : null, view: RIDE ? 'the ride\'s own' : VIEW, levelOfLand: LEVEL, look: null, offered: LOOK !== null, windows: {} };
 let failed = false;
 try {
   mkdirSync(at(OUT), { recursive: true });
@@ -60,10 +67,10 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.lightDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the light page did not start: ${errors.join(' | ') || 'no error was given'}`); });
-    const started = await page.evaluate(([s, v]) => window.lightDev.startRun(s, v), [seed, VIEW]);
+    const started = RIDE ? await page.evaluate((f) => window.lightDev.startRide(f), RIDE) : await page.evaluate(([s, v, l]) => window.lightDev.startRun(s, v, l), [seed, VIEW, LEVEL]);
     const world = await page.evaluate(() => window.lightDev.world('/assets/'));
     if (!world.stood) throw new Error(`${name}: the pack of ${world.level} did not stand: ${world.faults.join('; ')}`);
-    const held = await page.evaluate((s) => window.lightDev.hold(s), HOLD);
+    const held = RIDE ? await page.evaluate((t) => window.lightDev.rideTo(t), TO) : await page.evaluate((s) => window.lightDev.hold(s), HOLD);
     if (held.end !== null) throw new Error(`${name}: the run had ended before the still (${held.end} at ${held.clockS.toFixed(1)} s): hold for less`);
     if (LOOK !== null) await page.evaluate((l) => window.lightDev.offer(l), LOOK);
     facts.look = await page.evaluate(() => window.lightDev.look());
@@ -77,6 +84,17 @@ try {
       stills[mode] = { file, sha256: createHash('sha256').update(bytes).digest('hex'), laid: got.laid, facts: got.facts, view: got.view };
       console.log(`light still: ${name} ${mode}: ${got.laid.by}; ${got.facts.lights} lights, ${got.facts.shadows} shadows, table ${got.facts.cols} by ${got.facts.rows}; ${got.laid.tinted} parts tinted`);
     }
+    const ways = [];
+    for (let k = 0; k < LOOKS.length; k++) {
+      await page.evaluate((l) => window.lightDev.offer(l), LOOKS[k].look);
+      const got = await page.evaluate(() => window.lightDev.png('light', 0.5));
+      const bytes = pngBytes(got.url);
+      const file = `light-${name}-way${k + 1}.png`;
+      writeFileSync(at(`${OUT}/${file}`), bytes);
+      ways.push({ file, of: LOOKS[k].file, look: LOOKS[k].look, sha256: createHash('sha256').update(bytes).digest('hex'), facts: got.facts });
+      console.log(`light still: ${name} way ${k + 1} (${LOOKS[k].file}): ${got.facts.shadows} shadows`);
+    }
+    await page.evaluate((l) => window.lightDev.offer(l), LOOK);
     // the same state drawn again as today: the light left nothing behind in the scene
     const again = createHash('sha256').update(pngBytes((await page.evaluate(() => window.lightDev.png('today', 0.5))).url)).digest('hex');
     if (again !== stills.today.sha256) { failed = true; console.error(`light still: ${name}: the picture as today is not the same after the light was drawn`); }
@@ -90,7 +108,7 @@ try {
         console.log(`light still: ${name} ${mode}: a picture in ${cost[mode].median.toFixed(1)} ms (median of ${COST}; ${cost[mode].least.toFixed(1)} to ${cost[mode].most.toFixed(1)}); of it the light's table ${cost[mode].beginMedian.toFixed(2)} ms`);
       }
     }
-    facts.windows[name] = { width, height, started, world, held, r2: real ? 'the scene\'s own door' : 'the page\'s stand-in', stills, todayAgainSame: again === stills.today.sha256, cost, pageSaid: errors, outside };
+    facts.windows[name] = { width, height, started, world, held, r2: real ? 'the scene\'s own door' : 'the page\'s stand-in', stills, ways, todayAgainSame: again === stills.today.sha256, cost, pageSaid: errors, outside };
     if (errors.length) console.log(`light still: ${name}: the page said: ${errors.join('; ')}`);
     await context.close();
   }

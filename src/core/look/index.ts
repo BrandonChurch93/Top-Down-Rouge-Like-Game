@@ -58,7 +58,15 @@ export interface LandLook {
    * key's side, its half width across, how far its middle lies from the foot; and its strength as a share of the
    * plan's contact shadow's own (so no second number of a shadow's darkness is typed).
    */
-  readonly shadow: { readonly longR: number; readonly wideR: number; readonly offR: number; readonly ofContact: number };
+  readonly shadow: {
+    readonly longR: number; readonly wideR: number; readonly offR: number; readonly ofContact: number;
+    /**
+     * A second coded shadow, a pool at the body's foot (the lead's fb40 of Dec 10, 2026: "On SC1 every body
+     * stands on a small dark pool at its feet"), lying across the screen: its half width and half depth in
+     * shares of the body's radius, its strength as a share of the plan's contact shadow's own. Absent: none.
+     */
+    readonly pool?: { readonly wideR: number; readonly deepR: number; readonly ofContact: number };
+  };
   /** The side of one cell of the light's table on the ground, in L: the light is no finer than this. */
   readonly cellL: number;
   /**

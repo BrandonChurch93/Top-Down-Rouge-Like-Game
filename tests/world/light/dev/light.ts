@@ -23,7 +23,7 @@
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../../src/core/renderer';
 import { ZOOM_NONE, buildModules, createSim, firstRideStart, viewOf } from '../../../../src/sim/index';
-import type { Sim } from '../../../../src/sim/index';
+import type { ReplayFile, Sim } from '../../../../src/sim/index';
 import { createLevelScene } from '../../../../src/scenes/level/index';
 import { levelId } from '../../../../src/sim/contract/data';
 import { levels, settingNumber } from '../../../../src/data/index';
@@ -45,6 +45,9 @@ top.addChild(scene.root);
 scene.resize(width, height);
 let run: Sim | null = null;
 let door: WorldDoor | null = null;
+/** A stored ride in hand: its taps by the step they are given at, and the steps played. */
+let ride: Map<number, ReplayFile['inputs']> | null = null;
+let played = 0;
 /** The look the light is made with: the look settings' own, or an offer the still's tool hands for one sheet. */
 let offer: LandLook | null = null;
 const light = createLevelLight((level) => offer ?? landLook(level));
@@ -135,14 +138,44 @@ function draw(mode: Mode, alpha: number, known = false): { mode: Mode; by: strin
 
 const lightDev = {
   width, height, real: REAL,
-  /** Start a run of the real rules at the first land's level one. `view`: 'one', the whole window BY NAME; 'data', the setting's own start. */
-  startRun(seed: number, view: string = 'one'): { level: string; view: { w: number; h: number; zoom: number } } {
-    const level = levelId({ land: levels[0]!.number, level: 1 });
+  /** Start a run of the real rules at a level of the first land (its first, where none is named). `view`: 'one', the whole window BY NAME; 'data', the setting's own start. */
+  startRun(seed: number, view: string = 'one', levelOfLand: number = 1): { level: string; view: { w: number; h: number; zoom: number } } {
+    const level = levelId({ land: levels[0]!.number, level: levelOfLand });
     const start = { ...firstRideStart(), level, view: viewOf(width / height) };
     run = createSim(view === 'one' ? { ...start, fieldZoomStart: ZOOM_NONE } : start, seed, 'computer', buildModules());
     scene.reset();
     const v = run.state.view;
     return { level, view: { w: v.w, h: v.h, zoom: v.zoom } };
+  },
+  /**
+   * Start a stored ride (a file of replays/, handed whole by the still's tool) as it was stored: its own start,
+   * seed and cap row. For a crowd: a run that holds still is over before twenty bodies stand in the view.
+   */
+  startRide(file: ReplayFile): { level: string; view: { w: number; h: number; zoom: number } } {
+    run = createSim(file.start, file.seed, file.capRow, buildModules(), { buildCommit: file.buildCommit });
+    ride = new Map();
+    for (const input of file.inputs) {
+      const list = ride.get(input.tick);
+      if (list) list.push(input); else ride.set(input.tick, [input]);
+    }
+    played = 0;
+    scene.reset();
+    const v = run.state.view;
+    return { level: levelId(run.state.meta.level), view: { w: v.w, h: v.h, zoom: v.zoom } };
+  },
+  /** Play the stored ride on, to its step `to` (the taps of each step as the file gives them). */
+  rideTo(to: number): { tick: number; clockS: number; enemies: number; inView: number; feet: number[][]; gems: number; shapes: string[]; overlay: string | null; end: string | null } {
+    const sim = need();
+    if (!ride) throw new Error('No stored ride: call startRide first');
+    for (; played < to && sim.state.run.end === null; played++) scene.tick(sim.state, sim.step(ride.get(played) ?? []).events);
+    const s = sim.state, v = s.view;
+    return {
+      tick: s.clock.tick, clockS: s.clock.tick / settingNumber('sim_step_hz'), enemies: s.enemies.length,
+      inView: s.enemies.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length,
+      // the foot and the radius of every body of the field, in L: a leaf counts the bodies its crop holds
+      feet: s.enemies.map((e) => [e.pos.x, e.pos.y, e.radius]),
+      gems: s.field.gems.length, shapes: s.shapes.map((q) => `${q.weapon} ${q.phase} ${q.shape.kind}`), overlay: s.run.overlay === null ? null : JSON.stringify(s.run.overlay), end: s.run.end === null ? null : JSON.stringify(s.run.end),
+    };
   },
   /** The app's way in, whole: `install(base)` once, then the door's `enter` of the run's own level. */
   async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[] }> {

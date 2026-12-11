@@ -87,6 +87,8 @@ export function viewOfState(state: State, widthPx: number, heightPx: number): Li
 /** A coded shadow as it is laid: an oval on the ground, in L. */
 export interface CastShadow {
   readonly of: 'rider' | 'enemy';
+  /** The one thrown to the side of the key light, or the pool at the foot (where the land's look names one). */
+  readonly part: 'thrown' | 'pool';
   /** The body's id; the knight's is -1. */
   readonly id: number;
   readonly x: number;
@@ -218,12 +220,15 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
   function cast(state: State, look: LandLook, v: Readonly<LightView>): void {
     casts = [];
     const colour = lineColour('contact_shadow_rgb');
-    const alpha = Math.min((lineNumber('contact_shadow_alpha_pct') / 100) * look.shadow.ofContact, 1);
+    const contact = lineNumber('contact_shadow_alpha_pct') / 100;
+    const alpha = Math.min(contact * look.shadow.ofContact, 1);
+    const pool = look.shadow.pool;
     const rot = Math.atan2(look.keyTo.y, look.keyTo.x);
     const one = (of: CastShadow['of'], id: number, x: number, y: number, r: number): void => {
       const long = r * look.shadow.longR, off = r * look.shadow.offR;
       if (Math.abs(x - v.x) > v.w / 2 + v.shakeL + long + off || Math.abs(y - v.y) > v.h / 2 + v.shakeL + long + off) return;
-      casts.push({ of, id, x: x + look.keyTo.x * off, y: y + look.keyTo.y * off, long, wide: r * look.shadow.wideR, rot, colour, alpha });
+      casts.push({ of, part: 'thrown', id, x: x + look.keyTo.x * off, y: y + look.keyTo.y * off, long, wide: r * look.shadow.wideR, rot, colour, alpha });
+      if (pool) casts.push({ of, part: 'pool', id, x, y, long: r * pool.wideR, wide: r * pool.deepR, rot: 0, colour, alpha: Math.min(contact * pool.ofContact, 1) });
     };
     one('rider', -1, state.rider.pos.x, state.rider.pos.y, settingNumber('rider_body_radius_L'));
     for (const e of state.enemies) one('enemy', e.id, e.pos.x, e.pos.y, e.radius);

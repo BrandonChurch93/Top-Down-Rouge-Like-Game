@@ -195,4 +195,5 @@ def main():
         json.dump(record, f, indent=1); f.write('\n')
 
 
-main()
+if __name__ == '__main__':
+    main()
