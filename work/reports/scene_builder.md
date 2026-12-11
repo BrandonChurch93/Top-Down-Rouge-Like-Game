@@ -4,6 +4,17 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R160, A SPARK SAYS ITS STRUCK BODY WAS IN THE AIR (kit/REQUESTS.md l.176; on agent/scene-spark-aloft, not on this line; written Dec 11, 2026, 2:14 AM MT)
+
+- MEASURED: RED 6e691a7225bec544e88ba113ca8e6f30a764634c, tests/scenes/level/spark-aloft.test.ts 2 of 5; CURE 407b24418b3d341ba379356f6269e5748db01656, 5 of 5. Two over the contract builder's b0cf20ce348839704f65aa748033fbe9ec1bea99 (the word aloft on kind spark).
+- MEASURED there, a worktree with no assets-src: tests/scenes, 2 effects files and 42 outside readers of SceneModel: 291 files passed, 2 skipped, 6 failed, none of tests/scenes; 1815 tests passed, 12 failed; all 15 errors a missing file of assets-src. tsc 105 lines, the seat's count, none in scenes.
+- FILES there: src/scenes/level/kinds.ts l.376; src/scenes/level/model.ts l.151, l.1978, l.6111; tests/scenes/level/spark-aloft.test.ts.
+- THE GAP OF R160: the row asks a height in L; no source of the rules gives one. The contract builder laid a word and no number (my word to him of 12:36 AM MT). The number waits on a source.
+- PICK: a body the state no longer holds on the hit's tick says none, as it says no form and no radius. Reason: one source for the three. Undo: read BodyMoments.
+- A PLAYER SEES: nothing new until a painter reads the word.
+- MY FAULT, 1:57 AM MT: a worktree made without --no-checkout took the main seat's pattern (assets-src, 3,607 MB), ran out of disk, failed and removed itself; free 2735 MB before and after, nothing lost. Made again with --no-checkout and a pattern without assets-src.
+- NOT RUN: the whole test list, a build, any picture. MANIFEST, stored rides, pictures: none moved.
+
 ## R45, THE HART'S PALE ARROW (kit/REQUESTS.md l.61; written Dec 11, 2026, 1:55 AM MT)
 
 - MEASURED: RED 0550b8c2c41bca0b5f566be9535c8a1d26427b2a, tests/scenes/level/cutoff-arrow.test.ts 1 of 5; the CURE over it, 5 of 5. tsc 0.
