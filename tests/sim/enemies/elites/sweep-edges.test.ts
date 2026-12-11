@@ -286,6 +286,11 @@
 // STATED by a probe that is no test as well: the Witch's Crossed Hex-Wands, plain and veteran, on sixteen
 // bearings and six shares of its range, 190 plays, every hazard of 24,320 ticks the same with the change as
 // without, and not the same with the line's reach halved (the probe sees a crossing refused).
+// THE THIRTY-SIXTH SWEEP (seed 36, the first of a sixth pass: 34 changes no sweep had made, 29 of play.ts and
+// 5 of cards.ts; one stood) is held at the foot: the way round a patch asked of a field that moves the gap
+// along ONE axis alone (`seedPatch`, "free.x !== gap.x || free.y !== gap.y" with "&&"; l.111, "1.16 L to a
+// solid"). Every bed above answers a taken gap with a place moved on both axes; the seventeenth sweep held
+// the like for the Grasp's rings (`clamped`), not for a snag.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -4059,6 +4064,63 @@ describe('the thirty-fourth sweep: the nearer ring of the Belly Belch\'s "When" 
     for (const fresh of [-1, belch]) {
       expect(asked(fresh, n('near_L')), `fresh ${fresh}, AT the nearer ring`).toBe(true);
       expect(asked(fresh, justPast(n('near_L'))), `fresh ${fresh}, a hair past the nearer ring`).toBe(false);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the thirty-sixth sweep: the way round a snag where the field moves the gap along one axis alone (ENEMIES-elites.md l.111, "A way round it at `EscapeGap`, the patch counted as a solid (1.63 L to a damage shape, 1.16 L to a solid"; play.ts `seedPatch`)', () => {
+  // The second sweep's bed above answers a gap that is taken with a place moved on both axes. A wall that lies
+  // along an axis moves a place across it alone: the answer differs from the gap in one number, and the side
+  // is shut the same.
+  const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+  const n = num(heading);
+  type Field = { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+  interface Snag { centre: Vec; u: Vec }
+  const d = half(n('rangeFrom_L') + n('range_L'));
+  const rider: Vec = { x: d * Math.SQRT1_2, y: d * Math.SQRT1_2 };
+  /** One play of the card: the snags it laid, each with the bearing locked as it was first seen; a place `taken` answered by `moved`. */
+  const ride = (taken?: (p: Vec) => boolean, moved?: (p: Vec, r: number) => Vec): Snag[] => {
+    const bed = makeEliteBed(eliteOf(heading));
+    const field = bed.ctx.modules.field as Field;
+    const was = field.freePlace;
+    if (taken && moved) field.freePlace = (_s, _c, p, r) => (taken(p) ? moved(p, r) : p);
+    try {
+      bed.rider(rider.x, rider.y);
+      const seen = new Map<number, Snag>();
+      const note = (): void => {
+        for (const h of bed.hazards()) {
+          if (h.own['form'] !== 'patch' || seen.has(h.id) || h.shape.kind !== 'circle') continue;
+          const lock = bed.bag().lock!;
+          seen.set(h.id, { centre: { x: h.shape.x, y: h.shape.y }, u: { x: lock.ux, y: lock.uy } });
+        }
+      };
+      const at = start(bed, heading);
+      note();
+      runOut(bed, at, note);
+      return [...seen.values()];
+    } finally {
+      if (was) field.freePlace = was;
+      else delete field.freePlace;
+    }
+  };
+
+  it('a solid on both sides leaves no snag, whether the field\'s answer for a gap differs on both axes, on x alone or on y alone; on one side alone it leaves the snag each way', () => {
+    const laid = ride();
+    expect(laid.length, 'in the open the last stop leaves its snag').toBe(1);
+    const open = laid[0]!;
+    const r0 = half(n('snagDiameter_L'));
+    const sideOf = (p: Vec): number => -(p.x - open.centre.x) * open.u.y + (p.y - open.centre.y) * open.u.x;
+    /** A solid that takes the ground from the snag's rim outward on one side. */
+    const solid = (side: number) => (p: Vec): boolean => sideOf(p) * side > r0;
+    const bothSides = (p: Vec): boolean => solid(1)(p) || solid(-1)(p);
+    const ways: [string, (p: Vec, r: number) => Vec][] = [
+      ['on both axes', (p, r) => ({ x: p.x + r + r, y: p.y + r + r })],
+      ['on x alone', (p, r) => ({ x: p.x + r + r, y: p.y })],
+      ['on y alone', (p, r) => ({ x: p.x, y: p.y + r + r })],
+    ];
+    for (const [name, moved] of ways) {
+      expect(ride(bothSides, moved).length, `a solid on both sides, the gap moved ${name}`).toBe(0);
+      for (const side of [1, -1]) expect(ride(solid(side), moved).length, `a solid on side ${side} alone, the gap moved ${name}`).toBe(1);
     }
   }, LIMIT_MS);
 });
