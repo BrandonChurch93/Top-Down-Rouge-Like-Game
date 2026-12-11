@@ -1,5 +1,61 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 152: NO MOVER (TESTS ALONE). THE SWEEP, LOT 7: HOW A PLACE OF THE LOOP BEGINS AND WHAT FOLLOWS AN ATTACK. 39 CHANGES, 2 STOOD GREEN, 1 HELD NOW, 1 NAMED NOT HELD
+
+WRITTEN 11:04 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep4, one commit
+over b9c557db (J 151, the head of agent/boss_builder-o3143). 4955573a stays the head of
+agent/boss_builder-sweep2 and my ONE head for the seventh (the lead's bb74, bb76). No rule line is changed.
+Never rebased, never forced.
+
+### THE ASK (the lead's bb57, standing)
+
+"Run a sweep of your own folders rules ... tests alone, one head over your own, nothing of another hand, no
+stored ride moved."
+
+### WHAT WAS SWEPT
+
+src/sim/boss/index.ts: beginStep (26 changes), afterAttack (7), restBegins (3), restInstead (3). One rule
+line changed at a time in a scratch copy; the saved file laid back after each and compared at the end (the
+same, byte for byte).
+
+### THE MEASURES
+
+- The quick list (95 files, 1,352 tests, green before): 35 of 39 changes turned it red.
+- The 4 left were ridden over the wider list (353 files, 6,149 tests): 2 more turned red, both in
+  tests/sim/boss/land-rule-ask.test.ts (the land's rule asked first, R89).
+- 2 stood green over all of it:
+  1. A Breaker's Smash: `away <= range` read as `away < range`. HELD NOW. New file
+     tests/sim/boss/places-lot7.test.ts, first test: the rider on the very edge of the range, to the last
+     bit, gets the Smash; one float beyond, a second Charge. Red under the change (l.110, "expected 'charge'
+     to be 'smash'"); its other half is red where the Smash is played at any range (l.120).
+  2. A giant's slot: it backs on at the loop's last place too. NOT HELD: no scene shows it. A slot of the
+     last place opens only beyond the far end of the added attack's When (addendum 011, rule 3); only the
+     Pack Flanker has both a lunge for its plain attack and an added attack with a far end; a giant backs on
+     only inside its inherited card's range (backsOn), and the Giant Cut-in's far end lies nearer than the
+     Pounce Chain's. So the mark, were it laid, is taken back by the loop's walk up on the very tick it is
+     laid. The second test of the new file holds the two far ends as the data has them, in every land: if
+     the data ever moves them past each other, that test is red and the guard is live.
+- The new file: 2 tests, green. tsc: no error. The skips' check: 171 rows, PASS.
+- Not run: the whole list (`npm test`), by the standing rule.
+
+### WHAT CAUGHT THE 37 (the first red file of each, as the ride stopped at it)
+
+moments.test.ts 12; giant-lunge-short-lane.test.ts 7; giant-flanker.test.ts 5; open-stretch.test.ts 4;
+kept-turn.test.ts 2; giant-last-resort.test.ts 2; wayout-caught-fights.test.ts 2; land-rule-ask.test.ts 2;
+pace.test.ts 1.
+
+### PICKS, EACH WITH ITS UNDO (rule 24)
+
+- PICK: the change of the giant's slot (2 above) is named not held and no scene is written for it. UNDO: put
+  a scene in tests/sim/boss/places-lot7.test.ts and strike the line "NOT HELD" in its head.
+- PICK: the place on the very edge is sought a little off the axis by steps of one float (the floats of a
+  place far from nought are coarser than the range's, so no place on an axis need be on the edge). The
+  search's slants and steps are limits of the test. UNDO: drop the helper `onTheEdge` and the first test.
+
+### FILES OF ANOTHER HAND
+
+None. One new file of my own, and this record.
+
 ## J 151: NO MOVER (TESTS ALONE). ROW O3143: THE HELPER `inside` READS A BOX OF NO LENGTH AS THE RULES' OWN READER DOES; NO CLAUSE TURNED RED
 
 WRITTEN 10:43 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3143, two commits
