@@ -2,6 +2,224 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE SWEEP OF THE WEAPONS' OWN RULES (wh29): 80 SMALL CHANGES, 53 CAUGHT, 27 STOOD, 27 HELD, ONE HEAD b3f193d8 OVER MAIN caf5e0f3; AND O2886's FAILING TEST 03445df3 (Dec 10, 2026, 6:17 PM MT)
+
+Asked by the lead (wh29, 5:28 PM): "Take a sample of 40 small changes, by a seed you name, of each of the two
+largest files of the weapons rules; ride each change against the fast weapon tests alone; a change that stands
+is a gap: hold it by a test in a NEW file of your own that is red on the change and green on the head, then
+put src back as it was". The weapons' builder was told in one line at 5:29 PM; he keeps longbow.ts alone
+(5:33 PM), and neither of the two largest files is in his hand.
+
+**THE HEAD**: `agent/weapons_helper-sweep` **b3f193d81053f4af28816ac9f9aa74800cf1fdd0**, ONE commit over main
+caf5e0f39584da7758476ae93e2bed3e05424660. Two new files in a new folder of mine, `tests/sim/weapons-sweep/`
+(outside tests/sim/weapons, the weapons' builder's folder): `frame-edges.test.ts` (9 clauses) and
+`mutation-edges.test.ts` (18 clauses). No file of src, no file of another hand. MANIFEST not moved.
+
+| file (lines, places) | tried | caught | stood | held | past the time limit | can change nothing |
+|---|---|---|---|---|---|---|
+| src/sim/weapons/frame.ts (1,665; 695) | 40 | 31 | 9 | 9 | 0 | 0 |
+| src/sim/weapons/mutation.ts (649; 283) | 40 | 22 | 18 | 18 | 0 | 0 |
+| both | 80 | 53 | 27 | 27 | 0 | 0 |
+
+### What is MEASURED
+
+- The fast list on the head before any change: `npx vitest run` of the 93 files, 4,609 tests passed, 0 failed,
+  45 s (caf5e0f3).
+- Each of the 80 changes: `timeout -k 5 180 nice -n 5 npx vitest run <the 93 files> --bail 1`; exit 0 is
+  STOOD, 124 or 137 would be past the limit (none was), any other exit is CAUGHT. The rides took 2,324 s in
+  all. After the last ride: no worker of vitest left (`pgrep -f vitest` empty), both files of src byte for
+  byte as at caf5e0f3 (`cmp` with the copies kept before the first change), `git status --short` empty.
+- Each of the 27 clauses: red on its own change and green on the head, each change laid alone in a scratch
+  copy of the tree (`one.mjs <file> <i> <test file>`): frame #7 gives 3 clauses red (the wall's first sign
+  ends every stretch at no face), #8, #9, #10, #13, #17, #18, #22, #28 one each; mutation #3, #4, #5, #8, #11,
+  #13, #17, #21, #22, #23, #24, #26, #29, #30, #32, #37, #38, #40 each its own clause (#37 also the clause of
+  l.620).
+- On the head in the real tree: `npx vitest run tests/sim/weapons-sweep/`: 2 files, 27 passed, 0.7 s.
+  `npx tsc --noEmit -p tsconfig.json`: exit 0.
+
+### How the sample was drawn
+
+A "small change" is one sign turned: `<` and `<=`, `>` and `>=`, `+` and `-`, `*` and `/`, `&&` and `||`,
+`===` and `!==`, a `!` taken off, a unary `-` taken off, `Math.min` and `Math.max`, `true` and `false` (values,
+not types; a `+` between strings is left out). The places were found with the parser the build already
+carries (rolldown's `parseSync`; the repo's own typescript is the native one and has no door for a script).
+frame.ts has 695 such places and mutation.ts 283. The seed is **20261210** (mulberry32, a shuffle of the
+places, the first 40 taken, then put in the order of their lines). The two files are the two largest of
+src/sim/weapons by lines.
+
+The fast list: the 93 files of tests/sim/weapons that import none of the loop beds (loop, real_ride,
+made_loop, ring_bed, wall_bed, quiver_ball) and are not named real or whole_run. The slow files were NOT
+ridden: a place named below as "stood" stood against the fast list, and may be held by a ride of the slow
+files too (the wall's four places are the likeliest: the fast list holds no file of `wallStop` at all).
+
+### The 27 places that stood, and the clause that holds each
+
+frame.ts (`tests/sim/weapons-sweep/frame-edges.test.ts`):
+
+| line | sign | the rule the clause holds |
+|---|---|---|
+| 238 | `===` to `!==` | wallStop: a stretch straight through a face ends on the face (all four faces) |
+| 250 | `+` to `-` | wallStop: through a face across the width, the place along the height is the share flown |
+| 250 | `*` to `/` | the same clause |
+| 253 | `+` to `-` | wallStop: through a face along the height, the place across the width is the share flown |
+| 411 | `<=` to `<` | aimable: a body exactly on the edge of the view plus aim_view_margin_L is aimed at |
+| 500 | `<` to `<=` | spotsNear: a spot exactly the gap away is not near |
+| 530 | `>` to `>=` | toViewEdge: a direction with no part across the width reads the height alone, from any place |
+| 583 | `<=` to `<` | inSector: a body outside the two edges whose hurt circle just touches an edge is hit |
+| 875 | `+` to `-` | deal: a line's Rot whose ledger has room for a part of its gain: the hit lands with that part ADDED |
+
+Of l.530: the Knight Lance, the one caller, asks from the knight's own place, which lies inside the view; the
+clause asks from a place on the view's edge, by the function's own word ("from a place"). In play as it
+stands the turned sign may change nothing; it is held all the same, since the clause is cheap and the word
+is the function's.
+Of l.875: the fast files clip a mark's gain to nothing, where adding it and taking it off are one number.
+
+mutation.ts (`tests/sim/weapons-sweep/mutation-edges.test.ts`):
+
+| line | the rule the clause holds |
+|---|---|
+| 147 | Fire: the trail is cut at the spine's nearest point where a wall stands in the ride |
+| 276 | the rolling second of the push sum: a pulse exactly one second of ticks after the wings is whole |
+| 297 | Frost: a child of a small class is Frozen |
+| 311 | Steel: one beat for two bodies touched on one tick |
+| 320 | Steel: the pulse's cooldown, tick by tick |
+| 326 | Steel: the pulse reaches its radius times G |
+| 439 | Storm: the first sparks fall on the tick the gallop has lasted its time |
+| 494 | Frost: a small body that cannot be Frozen takes the Chill |
+| 508 | Halo: a dead knight is not healed |
+| 512 | Halo: a heal a whole second old is out of the cap's sum |
+| 513 | Halo: one heal a kill, under the cap |
+| 552 | Holy: the wings are laid from the knight's own place |
+| 554 | Holy: a body on the box's far edge is swept |
+| 569 | Holy: a flash with nobody in view says no beat |
+| 589 | Blight: the mark is the status bonus TIMES f under the crowded clip |
+| 615 | Blight: the spread reaches its range times G |
+| 620 | Blight: the spread's circle is the spread times G |
+| 643 | no Holy line, no heal |
+
+### A fault of the game
+
+None found: at every one of the 27 places the head is right by the plan's word and by the code's own
+comment, and only the test was missing. (Had one been found it would be one line to the weapons' builder,
+the keeper and the lead, never a cure.)
+
+### O2886 (the keeper's row of 5:51 PM): the failing test alone
+
+`agent/weapons_helper-o2886` **03445df3660ac2c347b5b74abc66011a292c302b**, ONE commit over main caf5e0f3, one
+new file `tests/sim/enemies/crowd-ends.test.ts`, no file of src. MEASURED at caf5e0f3
+(`npx vitest run tests/sim/enemies/crowd-ends.test.ts`, 0.7 s): 4 failed, 1 passed. tsc exit 0.
+
+- The case: a body IN ITS TELL (it stands still), laid by the test's hand at an infinite place on +x, -x, +y
+  or -y. `separate` of src/sim/enemies/index.ts (l.2135) reckons its cell as Math.floor(place / cell), which
+  is infinite, and the walk of l.2175 to l.2177 (`gx <= cx + 1; gx++`) never ends. MEASURED: the throw of the
+  test's limit comes from index.ts l.2177, called from l.2350.
+- A body that still MOVES is no case: its step makes the place NaN before the crowd is reckoned and NaN ends
+  the walk at once (MEASURED by a probe: 10 lookups, the tick ends).
+- The bound: every `Map.prototype.get` of the tick is counted and the tick is stopped by a throw at
+  LOOKUPS_MOST (100,000, the test's own). The red takes about 20 ms a clause; nothing hangs.
+- Either cure is green (the enemies' builder, 6:13 PM: "my pick of the cure a guard that throws, so write the
+  clause to either a throw or an end").
+- CAN MAIN REACH IT: no call of main is known to me that lays an infinite place (UNKNOWN beyond that: no
+  search of every sum of a place was made).
+- Named to the keeper and the enemies' builder at 6:15 PM.
+
+### NOT RUN
+
+The whole `npm test`; the build; the slow files of tests/sim/weapons against any change; the rest of
+tests/sim/enemies on 03445df3. The tools of the sweep (sites.mjs, ride.mjs, one.mjs, show.mjs) lived in /tmp
+and are not committed: the tables below are the whole record of the sample.
+
+### The 40 places of src/sim/weapons/frame.ts, by line
+
+| # | line | sign | outcome | first file red (CAUGHT) |
+|---|---|---|---|---|
+| 1 | 97 | `!==` to `===` | CAUGHT | plague_mire.test.ts |
+| 2 | 104 | `===` to `!==` | CAUGHT | every file, at its import |
+| 3 | 132 | `!==` to `===` | CAUGHT | facing_turned.test.ts |
+| 4 | 168 | `===` to `!==` | CAUGHT | facing_turned.test.ts |
+| 5 | 173 | `+` to `-` | CAUGHT | facing_turned.test.ts |
+| 6 | 208 | `true` to `false` | CAUGHT | contract3.test.ts |
+| 7 | 238 | `===` to `!==` | STOOD, held |  |
+| 8 | 250 | `+` to `-` | STOOD, held |  |
+| 9 | 250 | `*` to `/` | STOOD, held |  |
+| 10 | 253 | `+` to `-` | STOOD, held |  |
+| 11 | 377 | `===` to `!==` | CAUGHT | contract3.test.ts |
+| 12 | 409 | `/` to `*` | CAUGHT | rime_glaive_clauses.test.ts |
+| 13 | 411 | `<=` to `<` | STOOD, held |  |
+| 14 | 415 | `-` to `+` | CAUGHT | facing_turned.test.ts |
+| 15 | 461 | `<=` to `<` | CAUGHT | fusions.test.ts |
+| 16 | 462 | `<=` to `<` | CAUGHT | fireball_clauses.test.ts |
+| 17 | 500 | `<` to `<=` | STOOD, held |  |
+| 18 | 530 | `>` to `>=` | STOOD, held |  |
+| 19 | 531 | `/` to `*` | CAUGHT | sunderlance_burst.test.ts |
+| 20 | 550 | `-` to `+` | CAUGHT | plague_mire.test.ts |
+| 21 | 563 | `-` to `+` | CAUGHT | facing_turned.test.ts |
+| 22 | 583 | `<=` to `<` | STOOD, held |  |
+| 23 | 667 | `===` to `!==` | CAUGHT | contract3.test.ts |
+| 24 | 758 | `&&` to `\|\|` | CAUGHT | contract3.test.ts |
+| 25 | 788 | `+` to `-` | CAUGHT | shape_hits.test.ts |
+| 26 | 810 | `===` to `!==` | CAUGHT | contract3.test.ts |
+| 27 | 871 | `min` to `max` | CAUGHT | mutation.test.ts |
+| 28 | 875 | `+` to `-` | STOOD, held |  |
+| 29 | 1019 | `<` to `<=` | CAUGHT | iron_snares.test.ts |
+| 30 | 1040 | `!==` to `===` | CAUGHT | burn.test.ts |
+| 31 | 1077 | `!` to `` | CAUGHT | plague_mire.test.ts |
+| 32 | 1176 | `max` to `min` | CAUGHT | revision.test.ts |
+| 33 | 1323 | `===` to `!==` | CAUGHT | shape_hits.test.ts |
+| 34 | 1371 | `===` to `!==` | CAUGHT | mutation.test.ts |
+| 35 | 1389 | `-` to `+` | CAUGHT | mutation.test.ts |
+| 36 | 1394 | `===` to `!==` | CAUGHT | mutation.test.ts |
+| 37 | 1418 | `*` to `/` | CAUGHT | mutation.test.ts |
+| 38 | 1490 | `<=` to `<` | CAUGHT | revision.test.ts |
+| 39 | 1498 | `max` to `min` | CAUGHT | revision.test.ts |
+| 40 | 1633 | `&&` to `\|\|` | CAUGHT | contract3.test.ts |
+
+### The 40 places of src/sim/weapons/mutation.ts, by line
+
+| # | line | sign | outcome | first file red (CAUGHT) |
+|---|---|---|---|---|
+| 1 | 65 | `-` to `+` | CAUGHT | mutation.test.ts |
+| 2 | 82 | `-` to `+` | CAUGHT | mutation.test.ts |
+| 3 | 147 | `-` to `+` | STOOD, held |  |
+| 4 | 276 | `>` to `>=` | STOOD, held |  |
+| 5 | 297 | `===` to `!==` | STOOD, held |  |
+| 6 | 297 | `\|\|` to `&&` | CAUGHT | mutation.test.ts |
+| 7 | 304 | `>=` to `>` | CAUGHT | mutation.test.ts |
+| 8 | 311 | `true` to `false` | STOOD, held |  |
+| 9 | 313 | `>=` to `>` | CAUGHT | mutation.test.ts |
+| 10 | 317 | `&&` to `\|\|` | CAUGHT | mutation.test.ts |
+| 11 | 320 | `+` to `-` | STOOD, held |  |
+| 12 | 323 | `*` to `/` | CAUGHT | mutation.test.ts |
+| 13 | 326 | `*` to `/` | STOOD, held |  |
+| 14 | 358 | `!` to `` | CAUGHT | shape_hits.test.ts |
+| 15 | 439 | `===` to `!==` | CAUGHT | shape_hits.test.ts |
+| 16 | 439 | `&&` to `\|\|` | CAUGHT | mutation.test.ts |
+| 17 | 439 | `>=` to `>` | STOOD, held |  |
+| 18 | 465 | `<` to `<=` | CAUGHT | shape_hits.test.ts |
+| 19 | 469 | `<` to `<=` | CAUGHT | mutation.test.ts |
+| 20 | 470 | `*` to `/` | CAUGHT | mutation.test.ts |
+| 21 | 494 | `>` to `>=` | STOOD, held |  |
+| 22 | 508 | `\|\|` to `&&` | STOOD, held |  |
+| 23 | 512 | `>` to `>=` | STOOD, held |  |
+| 24 | 513 | `<` to `<=` | STOOD, held |  |
+| 25 | 516 | `*` to `/` | CAUGHT | mutation.test.ts |
+| 26 | 552 | `-` to `+` | STOOD, held |  |
+| 27 | 554 | `&&` to `\|\|` | CAUGHT | mutation.test.ts |
+| 28 | 554 | `&&` to `\|\|` | CAUGHT | mutation.test.ts |
+| 29 | 554 | `<=` to `<` | STOOD, held |  |
+| 30 | 569 | `>` to `>=` | STOOD, held |  |
+| 31 | 573 | `true` to `false` | CAUGHT | mutation.test.ts |
+| 32 | 589 | `*` to `/` | STOOD, held |  |
+| 33 | 589 | `*` to `/` | CAUGHT | mutation.test.ts |
+| 34 | 599 | `&&` to `\|\|` | CAUGHT | mutation.test.ts |
+| 35 | 604 | `*` to `/` | CAUGHT | mutation.test.ts |
+| 36 | 609 | `>=` to `>` | CAUGHT | mutation.test.ts |
+| 37 | 615 | `*` to `/` | STOOD, held |  |
+| 38 | 620 | `*` to `/` | STOOD, held |  |
+| 39 | 642 | `===` to `!==` | CAUGHT | contract3.test.ts |
+| 40 | 643 | `>` to `>=` | STOOD, held |  |
+
+
 ## LENT TO THE ENEMIES' BUILDER (wh28): HIS PIECE, SIX CLAUSES IN FIVE FILES AND TWO FILES LAID ANEW, ONE HEAD 8d4decff OVER HIS b63dd250 (Dec 10, 2026, 5:25 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. No file of src/ touched: tests alone. The whole `npm test` was
