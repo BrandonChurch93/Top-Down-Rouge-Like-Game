@@ -2,6 +2,85 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 101: the seventeenth sweep; the sweep's count put right a second time (Dec 11, 2026, 12:18 AM MT, clock read)
+
+Head: agent/elites-sweep b351b9248eb059c47d9653cef472f4d6d3d4da8b (tree 784b7587), the one child of e85b90e4;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+142 by git show --stat); no src.
+
+MEASURED, the sweep (seed 17, 11:53:08 PM to 12:10:11 AM MT, alone): 36 changes, all of lines of play.ts no
+sweep had drawn, each against the fast folder; 29 caught, 7 stood; play.ts equal to the kept copy by cmp
+after it.
+
+HELD, three changes, 35 tests under "the seventeenth sweep"; each red with its change, src put back by cmp:
+- l.451, `clamped`, whether the field left a place ("got.x === p.x && got.y === p.y", the "&&" to "||"), red
+  12:14:56 AM, 1 test: "moved along x alone: expected [...] to deeply equal [...]". ENEMIES-elites.md l.218,
+  "Clamped to valid clear ground": the folder's stubs answered a place that is not free with one moved on
+  both axes; a place the field moves along x alone, or along y alone (a wall that lies along an axis moves
+  a place across it alone), moves the Mire Grasp's second ring back the same.
+- l.1052, `refresh`, a link that lives ("linked(state, o) && tick < endOf(o)", the "<" to "<="), red
+  12:14:59 AM, 1 test: "expected [ Array(2) ] to deeply equal [ { targets: [ 2 ], until: 297 } ]".
+  ENEMIES-elites.md l.554 "no new links", and the hand's own word there ("a body with none, or one that is
+  over, is no living link of this rally"): a body whose record of her link (`ai.rallyUntil`) is gone, and
+  which the War Banner's own record says is linked still, is laid no link by the pulse of the Harmonic
+  Cadence and bears no tick of it. A state written by hand; no ride reaches it that I know.
+- l.2280, `hold`, a cooldown under a hold ("c > tick ? c + 1 : c", the "+" to "-"), red 12:15:02 AM, 33
+  tests: "expected 274 to be 634" and 31 like it, one a card, and "Heavy Cleave: the Captain held between
+  cards begins his next Cleave the hold's length later". ENEMIES-elites.md l.20, "Freeze ... pauses the
+  elite, all its clocks": no test of the folder held a cooldown that runs under a freeze BETWEEN cards.
+  Each of the 32 cards played out, the body held for half of what is left of that card's cooldown: the
+  tick it is free again is that much later; a count that is over is not moved.
+
+CHANGE NOTHING, four, no test:
+- l.2239 (`show`: "!bag || !card || !bag.lock || bag.st === 'idle'", the last "||" to "&&"), STATED by
+  reading: a card under way has its lock and is not idle; the three are written together where a card
+  begins and where it ends.
+- l.2498 (a hit on the planted thing: "!card || !card.prop" to "&&"), STATED by reading: the thing stands
+  only while the card that planted it is under way.
+- l.727 (the hand's own turn of a mark from tell to live, "tick >= h.liveAt" to ">") and l.2340 (the line of
+  a shot in flight written again, "h.mark && open < (m.open ?? m.len)" to "||"), STATED by a probe that is no
+  test and is committed nowhere: every card of the 32 played plain and veteran on open ground for 900
+  ticks, free and held five ticks from its Strike's first tick, every hazard's phase, ticks, shape, line
+  and motion and the body's state and place read on every tick, the same hash with the change as without
+  (35,685 and 35,842 hazard rows). NOT PROBED: a wall that rises in a shot's path, a second body.
+
+MEASURED on b351b924 (12:15 to 12:16 AM): the fast folder with tests/engine-math.test.ts, 66 files, 3162
+passed, 0 failed, 1 skipped; tsc 0; node tools/skips.mjs --check 0; node tools/plan-values.mjs --check 0.
+NOT RUN: the whole npm test, npm run build, the real-loop and soak files, a ride.
+
+PUT RIGHT, a second fault of my sweep's tool, found 12:20 AM by counting the lines by their NUMBER: ELITES
+100 says the seventeenth sweep draws the last lines no sweep had drawn. It did not. The tool knew a line by
+its TEXT: a line whose text is another line's was counted drawn with its twin. Nineteen lines were never
+drawn: play.ts l.92, 1191, 1233, 1270, 1423, 1443, 1516, 1580, 1949, 2032, 2272, and cards.ts l.831, 897,
+1116, 1302, 1422, 1424, 1452, 1483. The tool now knows a line by its file and number (a row of seed 1,
+whose lines of cards.ts and reads.ts stand three higher since, is read at the nearest line of its text).
+Every "36" and "38" of mine before this was short by these nineteen.
+
+THE MOVES FROM HERE, said as made: (1) an EIGHTEENTH sweep (seed 18) of exactly those nineteen lines, one
+change each; with it every line of the four files that the tool can change (417 of play.ts, 71 of cards.ts,
+9 of reads.ts, 2 of way.ts) has been drawn once. (2) A SECOND PASS from seed 19: a line is drawn again and
+the change made on it is one no sweep made (the same place of the line, the same thing changed). Counted by
+the tool at 12:21 AM: 624 changes not yet made on 235 lines of play.ts, 108 on 44 of cards.ts, 2 on 2 of
+reads.ts, none of way.ts; forty a sweep, one line a change.
+
+TALLY, sweeps 8 to 17, by the tool's own rows: 249 changes, 42 stood: 21 held by tests, 20 change nothing
+(read or probed, each named in its record), 1 named and not held (the Solar Standard under a freeze in its
+Strike, 457 for 450: O2998 of the keeper's list, by the lead's el43 "no cure and no failing test tonight
+... cure it with your next change to the Standard, the failing test first").
+
+MAILS since ELITES 100. The lead's el43 (11:56 PM): e85b90e4 listed for the sixth; the Standard as above;
+the Wolf that lunges again when the solid is gone by the re-check, "no fault by your reading and none by
+mine (l.108)"; "Sweep on; each new head to me in one line, full sha." The keeper (11:57 PM): the row O2998
+is mine, in his rev 282; my one line to him named the place (play.ts, the Standard's cooldown counted from
+the Strike's moved first tick) as STATED. Floor reader 5 (11:58 PM) asked my yes as owner of tests/lands/la2
+on his 4a888f6171204232ffca8149f4ed08bb728d0bb9 (tests alone): (a) ride.ts gains the gatherer and
+level-1-kiter rides him; (b) level-7-kiter rides the gatherer with ends false; (c) level-10-ride steps over
+an empty slot of the Warden's plain fallback W1 (ENEMIES-lords.md l.30). My answer, 12:03 AM, READ at
+GitHub and NOT RUN: (a) yes; (b) yes with ends false, his note to carry both figures (the gatherer ends
+LA2.7 on main at 68,249 of 72,000 and is capped on the enemies builder's src, his figures, unmeasured by
+me); (c) yes on the lords' builder's yes to l.30, with no bound on empty slots named: five empty slots of W1
+in one phase on LA2.10, first red at the enemies builder's 57d8a05c by his reading, are UNMEASURED by me
+and are a lull a player would see; named to the lead in my next mail.
+
 ## ELITES 100: the sixteenth sweep (Dec 10, 2026, 11:52 PM MT, clock read)
 
 Head: agent/elites-sweep e85b90e4a45640938833b2bbed177c040e086f89 (tree 7990ba82), the one child of 10b16885;
