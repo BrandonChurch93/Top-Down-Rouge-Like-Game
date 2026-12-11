@@ -1,0 +1,112 @@
+// A RIDE BEGUN FROM THE MENUS: THE SCREEN THAT IS LEFT DOES NOT FETCH ITS PICTURES BACK (the lead's order of
+// Dec 6, 2026, 5:32 AM MT: "no frame holds both", the menus' pictures and a land's).
+// MEASURED Dec 11, 2026 on the built page (tests/app/pointer-ride-check.mjs, the computer's window, the second
+// ride, RIDE OUT on the Loadout): the kit let the menus' pictures go (31 held, then 0) and the picture after
+// held 10 of them again with the land's 10, to the ride's first step and on: the knight's painting, the
+// knight's head and the eight mounts' heads, the single pictures the Loadout shows. READ in src/ui/paint.ts
+// `hold`: where pictures go the kit has the painters draw again without them (`watch`), the screen drawn is
+// still the menu that was left (the ride's own is laid when its land has come), and what that drawing asks for
+// (`Kit.ask`) is loaded again, inside the ride, where nothing lets it go.
+// WHAT `Kit.hold` DOES NOW: where the word turns to a ride's from the menus', what the painters ask for while
+// they draw the screen left again is not fetched back; a picture a screen asks for after that, inside the
+// ride, is fetched as before (never a hole).
+// The register and the pictures of this file are made up; no number of the game, no screen's name.
+import './fit/limit-files';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { readRegister, type Hold } from '../../src/ui/kit-register';
+import type { Kit, KitIo } from '../../src/ui/paint';
+
+const [RUN, OVER, MENUS]: Hold[] = ['run', 'over', 'menus'];
+const row = (file: string, hold?: string): Record<string, unknown> => ({ file: `kit/${file}.webp`, size: [8, 8], kind: 'piece', ...(hold !== undefined ? { hold } : {}) });
+const RAW = {
+  version: 1,
+  fonts: {},
+  over_screens: ['made_up_one'],
+  parts: { in_run: row('in_run', RUN), in_over: row('in_over', OVER), in_menus: row('in_menus', MENUS) },
+};
+const { register: MADE_UP } = readRegister(RAW);
+const single = (name: string): string => `made_up/singles/${name}.webp`;
+const [ONE, TWO, THREE] = [single('one'), single('two'), single('three')];
+const SINGLES = [ONE, TWO, THREE];
+
+describe('a ride begun from the menus lets the menus\' single pictures go and the screen left does not fetch them back', () => {
+  let pixi: typeof import('pixi.js');
+  let paint: typeof import('../../src/ui/paint');
+
+  beforeAll(async () => {
+    // PixiJS reads the browser's name when it is loaded; the test runs in node, which has none.
+    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+    pixi = await import('pixi.js');
+    paint = await import('../../src/ui/paint');
+  });
+
+  /** A loader that keeps count: every picture loads, each a texture of its own; what happens is written to `log`. A picture named in `slow` loads when `go` is called. */
+  const ioOf = (log: string[], slow: readonly string[] = []): KitIo & { go(): void } => {
+    const waiting: (() => void)[] = [];
+    return {
+      load: (address) => {
+        log.push(`load ${address}`);
+        const made = (): InstanceType<typeof pixi.Texture> => new pixi.Texture({ source: new pixi.TextureSource({ width: 8, height: 8 }) });
+        return slow.includes(address) ? new Promise((done) => { waiting.push(() => done(made())); }) : Promise.resolve(made());
+      },
+      unload: (address) => { log.push(`unload ${address}`); return Promise.resolve(); },
+      go: () => { for (const done of waiting.splice(0)) done(); },
+    };
+  };
+  const since = (log: string[], from: number, what: string): string[] => log.slice(from).filter((line) => line.startsWith(`${what} `)).map((line) => line.slice(what.length + 1)).sort();
+  const kitOf = async (log: string[] = [], slow: readonly string[] = []): Promise<{ kit: Kit; io: ReturnType<typeof ioOf> }> => {
+    const io = ioOf(log, slow);
+    const kit = paint.kitOf(MADE_UP, io);
+    await kit.ready;
+    return { kit, io };
+  };
+  /** The single pictures the kit gives now, of the three. */
+  const given = (kit: Kit): string[] => SINGLES.filter((address) => kit.texture(address) !== undefined);
+
+  it('the menu\'s own picture, asked again by the drawing the kit orders as it goes, is not loaded back into the ride', async () => {
+    const log: string[] = [];
+    const { kit } = await kitOf(log);
+    await kit.hold!(MENUS);
+    // A screen of the menus shows a single picture: its painter asks for it at every drawing.
+    kit.ask!(THREE);
+    await kit.asked!();
+    expect(given(kit)).toEqual([THREE]);
+    kit.watch!(() => { kit.ask!(THREE); });
+    const from = log.length;
+    await kit.hold!(RUN, [ONE]);
+    await kit.asked!();
+    expect(since(log, from, 'unload')).toContain(THREE);
+    expect(since(log, from, 'load').filter((address) => address === THREE)).toEqual([]);
+    expect(given(kit)).toEqual([ONE]);
+    expect(kit.late!()).toEqual([]);
+  });
+
+  it('BOUND, a picture a screen asks for after the ride was told, beside its list, is fetched all the same', async () => {
+    const log: string[] = [];
+    const { kit } = await kitOf(log);
+    await kit.hold!(MENUS);
+    await kit.hold!(RUN, [ONE]);
+    const from = log.length;
+    kit.ask!(TWO);
+    await kit.asked!();
+    expect(since(log, from, 'load')).toEqual([TWO]);
+    expect(given(kit)).toEqual([ONE, TWO]);
+    expect(kit.late!()).toEqual([TWO]);
+  });
+
+  it('BOUND, the menu comes back after the ride and has its picture again when it asks', async () => {
+    const log: string[] = [];
+    const { kit } = await kitOf(log);
+    await kit.hold!(MENUS);
+    kit.ask!(THREE);
+    await kit.asked!();
+    const redraw = (): void => { kit.ask!(THREE); };
+    const stop = kit.watch!(redraw);
+    await kit.hold!(RUN, [ONE]);
+    stop();
+    await kit.hold!(MENUS);
+    kit.ask!(THREE);
+    await kit.asked!();
+    expect(given(kit)).toEqual([THREE]);
+  });
+});

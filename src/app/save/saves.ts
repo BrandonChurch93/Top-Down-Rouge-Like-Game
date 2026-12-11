@@ -9,6 +9,17 @@
 // import confirmed, a profile deleted. The ride's record is written or removed after it; a ride's record
 // whose id is not the account's ride under way is not offered and is removed when next seen, so a page
 // that ends between the two writes never pays twice and never offers a settled ride.
+// THE ONE RECORD THAT STAYS with no ride under way (the keeper's row O2973; exact-rules l.141, I1: "If a
+// result was left open with no active ride, reopening returns to the saved result"; l.127, H5: "reopen the
+// committed result ... without replaying the payout"): the ENDED ride of a result that stands. A settlement
+// that hands the rules' state at the end (`Settlement.state`) has it written in the ride's place in the
+// settlement's own pass, after the account, where the removal was; a page opened again is given it by
+// `result()` alone and never as a ride (no Resume, `run()` none); `leaveResult()`, a ride begun, an import,
+// a delete, a reset and a Take over let it go. It is kept at a page's first reading of the store alone, and
+// only where the newest whole record reads as a ride of this build, the account holds the receipt of its id,
+// its state is an ended one and no torn place lies beside it; every other record with no ride under way is
+// removed when next seen, as above. A page that ends between the two writes leaves the receipt and the ride
+// before its end: the result is lost there, the pay never.
 // PICK (H2 and H5 name the outcome, "together", and no way): that order, on stores that keep one key at a
 // time.
 //
@@ -103,7 +114,7 @@ import type { State } from '../../sim/contract/index';
 import { accountFault, landCode, newAccount, pendingMoved, previewOf, readAccount, ridesBegun } from './account';
 import { pageTimer } from './claim';
 import type { PageTimer, TabLine, WriterClaim } from './claim';
-import type { Account, Preview, Receipt } from './account';
+import type { Account, Evidence, Preview, Receipt } from './account';
 import type { SaveDoor } from './doorway';
 import { exportCode, encodeCode, readCode } from './export-code';
 import type { CodeFault } from './export-code';
@@ -114,7 +125,7 @@ import type { SaveRules } from './numbers';
 import { keysOf, nameOfKey, placesOf, slot } from './record';
 import type { Kept, Placed, Slot } from './record';
 import { readRun, runBody, runIdIn, runIdOf } from './run-save';
-import type { RunRead } from './run-save';
+import type { RideTallies, RunRead } from './run-save';
 import { initialSettings, settingRules, settingsFault } from './setting-rules';
 import type { SettingValue } from './setting-rules';
 
@@ -182,6 +193,14 @@ export interface Settlement {
   mountAwardedId?: string;
   /** The rules' report of the end, kept whole in the receipt. */
   end: Json;
+  /**
+   * The rules' state at the end, where the end leaves a result standing (exact-rules l.141, I1; l.127, H5; the
+   * keeper's row O2973): written in the ride's place in this settlement's pass and kept there until the result
+   * is left (`leaveResult`). Left out, the ride's record goes with the settlement.
+   */
+  state?: State;
+  /** The ride's evidence for the deeds that count over all rides (src/app/save/account.ts, Evidence), kept in the receipt; left out where the settlement tells none. */
+  evidence?: Evidence;
   /** The tallies, result, unlocks and pending presentations of the same commit (H5: "together"). */
   also?: (draft: Account, receipt: Receipt) => void;
 }
@@ -236,6 +255,13 @@ export interface Saves {
   rides(): number;
   /** A ride begins: count it, name it, and keep its first state before play unfreezes (I1). */
   beginRun(state: State): Promise<Saved & { runId: string }>;
+  /**
+   * What the page counted of the ride under way beside the rules' state (OWED O354; ./run-save, `RideTallies`),
+   * as it stands with the state the page hands next: every write of the ride from now on carries it, and the
+   * ride read back (`run`) hands it again. It is copied here; told for no ride, it is kept for none. A ride
+   * begun, settled or discarded holds no count; a ride read from the store holds its record's until told another.
+   */
+  counted(tallies: RideTallies): void;
   /** Keep the rules' state of a checkpoint (the rules' Sim.saved()), with the reason the rules gave. */
   checkpoint(state: State, why: string): Promise<Saved>;
   /**
@@ -257,6 +283,19 @@ export interface Saves {
   discardRun(): Promise<Saved>;
   /** Settle the ride: one receipt for its id, paid once however often this is called. */
   settle(end: Settlement): Promise<Saved & { receipt: Receipt; paid: boolean }>;
+  /**
+   * The result left open (exact-rules l.141, I1; l.127, H5; O2973): the ended ride the store keeps of a
+   * settlement that handed its state, with the id its receipt lies under; null where there is none. It is no
+   * ride: `run()` says none of it, it is not resumed and nothing is paid for it again. Read anew from its
+   * record at every call, so the state handed is the caller's own; ask it when the page opens, not at every
+   * frame. Null on a page that reads only, whose loop has thrown, or that cannot save.
+   */
+  result(): { runId: string; state: State } | null;
+  /**
+   * The result is left: the ended ride goes from memory at the call and from the store with the next commit.
+   * Nothing where none is kept. A write refused does not bring it back in this page.
+   */
+  leaveResult(): Promise<Saved>;
   /** The account as its export code (the account only, never the ride; allowed from Pause, H8). */
   exportCode(): string;
   /** When the local data is invalid or newer: what of it can be read, as a code; null when nothing can (H9). */
@@ -725,6 +764,8 @@ export function createSaves(options: SavesOptions): Saves {
   let accountDirty = false;
   let runPending: string | null = null;
   let runClearPending = false;
+  /** What the page counted of the ride under way (`counted`); undefined where it told none. */
+  let tallies: RideTallies | undefined;
   /** Keys under this page's name that hold a record of another ride than the account's: removed with the next commit (addendum 015, rule 8). */
   let runStrays: string[] = [];
   let devicePending = false;
@@ -895,15 +936,41 @@ export function createSaves(options: SavesOptions): Saves {
     wrote = false;
     const saved = (await commitAccount()) && (await commitRun()) && (await commitDevice());
     if (saved && wrote && status === 'cannotSave') status = 'saved';
-    if (rereadDue) {
-      // The claim was found gone: this page shows what the store holds (H6: "the last saved menu and
-      // settings"), and its ride is paused by whoever hears.
-      rereadDue = false;
-      await readStore();
-      onlyBeyondStore();
-      for (const listener of listeners) void Promise.resolve().then(() => listener('lost')).catch(() => undefined);
-    }
+    // The claim was found gone: this page shows what the store holds (H6: "the last saved menu and
+    // settings"), and its ride is paused by whoever hears.
+    if (rereadDue) await showStore();
     return { saved: saved && status === 'saved' };
+  }
+
+  /** The store is read over memory, a code that says no more than it is dropped, and whoever hears is told the profile is not this page's. */
+  async function showStore(): Promise<void> {
+    rereadDue = false;
+    await readStore();
+    onlyBeyondStore();
+    for (const listener of listeners) void Promise.resolve().then(() => listener('lost')).catch(() => undefined);
+  }
+
+  /**
+   * A Retry found the stored profile changed while this page could not save: until the return to it (`load`)
+   * every Retry of this page answers `moved`.
+   */
+  let movedAway = false;
+  /**
+   * RETRY SAVE FOUND THE STORED PROFILE CHANGED WHILE THIS PAGE COULD NOT SAVE (RULED A FAULT by the lead, Dec
+   * 10, 2026, 2:39 PM MT, 3a of the tools builder's five: "changed while blocked: nothing offers the return to
+   * the existing saved profile and nothing says the progress changed"; exact-rules l.131, H7: "do not overwrite
+   * it automatically; offer export of temporary progress or return to the existing saved profile"). The page
+   * stood on under the banner with a Retry save that could never save. It is now what O1131's page is
+   * (`lose`): it reads only and shows the stored profile, what it held beyond the store is kept as the code of
+   * `temporaryExport`, and whoever hears is told once. The offers are the ones a page that reads only has: Take
+   * over is the return, the Settings' Export hands the code. Nothing is written.
+   * NOT DONE, the words' owner's: the notice such a page shows is the other tab's ("open in another tab"),
+   * true only while that page lives; no line of src/data/text.json says that the progress changed.
+   */
+  async function standAside(why: 'moved' | 'held'): Promise<void> {
+    movedAway = why === 'moved';
+    lose();
+    await showStore();
   }
 
   /** The store answers a write and a read (H7: "Test storage on launch"). */
@@ -959,10 +1026,24 @@ export function createSaves(options: SavesOptions): Saves {
   async function load(got = false): Promise<Opened> {
     // The return to the saved profile (H7): what a page held beyond the store goes with it.
     temporaryCode = null;
+    movedAway = false;
     await stand(got);
     await readStore();
     if (!held) await commitAll();
     return { status, local, run };
+  }
+
+  /** The store was read by this page before: an ended ride is kept as a result at the first reading alone (`readStore`). */
+  let readBefore = false;
+  /**
+   * The ended ride a record's body holds (O2973): a ride of this build whose receipt the account holds and
+   * whose state the rules ended; null for every other body. No notice is made of a body that does not read.
+   */
+  function endedIn(body: string): { runId: string; state: State } | null {
+    const read = readRun(body, rules);
+    if (read.kind !== 'ready' || account.receipts[read.runId] === undefined) return null;
+    const run = (read.state as { run?: { end?: unknown } | null }).run;
+    return run === undefined || run === null || run.end === undefined || run.end === null ? null : { runId: read.runId, state: read.state };
   }
 
   /** Memory is what the store holds. Nothing is written here. */
@@ -970,6 +1051,7 @@ export function createSaves(options: SavesOptions): Saves {
     account = newAccount(rules);
     device = initialSettings(false);
     activeRun = null;
+    tallies = undefined;
     run = { kind: 'none' };
     held = false;
     unread = undefined;
@@ -1025,14 +1107,19 @@ export function createSaves(options: SavesOptions): Saves {
       runKept = ride.kept;
       if (!held) {
         if (activeRun === null || (ride.kept === null && ride.torn.length === 0)) {
-          // No ride under way, or no record of it: nothing to offer. A settled record goes.
-          if (ride.kept !== null || ride.torn.length > 0 || ride.strays.length > 0) runClearPending = true;
+          // No ride under way, or no record of it: nothing to offer. A settled record goes, but for the ended
+          // ride of a result left open (`result`): that one stays, at this page's first reading alone, where it
+          // is the newest whole record and no torn place lies beside it.
+          const stays = !readBefore && activeRun === null && ride.kept !== null && ride.torn.length === 0 && endedIn(ride.kept.body) !== null;
+          if (!stays && (ride.kept !== null || ride.torn.length > 0 || ride.strays.length > 0)) runClearPending = true;
           if (activeRun !== null) { activeRun = null; accountDirty = true; }
         } else {
           // Rule 8: a whole record of the ride the account names is offered whatever else the name holds; a
           // record of another ride is passed over and removed.
           run = ride.kept === null ? { kind: 'corrupt', why: 'the ride\'s record does not read whole' } : readRun(ride.kept.body, rules);
           runStrays = ride.strays;
+          // The count the record holds is the ride's until the page tells another (`counted`).
+          if (run.kind === 'ready') tallies = run.tallies;
         }
       }
     } catch {
@@ -1040,6 +1127,7 @@ export function createSaves(options: SavesOptions): Saves {
       local = 'unreachable';
       held = true;
     }
+    readBefore = true;
   }
 
   /**
@@ -1150,6 +1238,7 @@ export function createSaves(options: SavesOptions): Saves {
   function replaceProfile(next: Account): void {
     account = next;
     activeRun = null;
+    tallies = undefined;
     lastRun = null;
     run = { kind: 'none' };
     held = false;
@@ -1224,22 +1313,33 @@ export function createSaves(options: SavesOptions): Saves {
       account = { ...account, rides: begun + 1, last_land: landCode(state.meta.level.land) ?? account.last_land };
       activeRun = runId;
       accountDirty = true;
+      tallies = undefined;
       runPending = runBody(runId, 'rideStart', state, rules);
       runClearPending = false;
       run = { kind: 'none' };
       return queued(async () => ({ ...(await commitAll()), runId }));
     },
 
+    counted(told) {
+      if (activeRun === null || refuses()) return;
+      tallies = {
+        slain: { ...told.slain },
+        ...(told.kills !== undefined && told.kills > 0 ? { kills: told.kills } : {}),
+        ...(told.evolved !== undefined && told.evolved.length > 0 ? { evolved: [...told.evolved] } : {}),
+        ...(told.fused !== undefined && told.fused.length > 0 ? { fused: [...told.fused] } : {}),
+      };
+    },
+
     checkpoint(state, why) {
       if (activeRun === null || refuses()) return Promise.resolve({ saved: false });
       // The text is made now: the state given may move on before a slow store answers.
-      runPending = runBody(activeRun, why, state, rules);
+      runPending = runBody(activeRun, why, state, rules, tallies);
       return queued(commitAll);
     },
 
     leave(state, why) {
       if (activeRun === null || refuses()) return Promise.resolve({ saved: false });
-      const body = runBody(activeRun, why, state, rules);
+      const body = runBody(activeRun, why, state, rules, tallies);
       // Told twice (by the document and by the window) with the same state: the store has it, or a hiding
       // of this task is handing it over. (The same text waiting in the queue for the browser's answer is
       // not that: it is written here, now.)
@@ -1279,6 +1379,7 @@ export function createSaves(options: SavesOptions): Saves {
     discardRun() {
       if (refuses()) return Promise.resolve({ saved: false });
       activeRun = null;
+      tallies = undefined;
       run = { kind: 'none' };
       accountDirty = true;
       runPending = null;
@@ -1293,7 +1394,7 @@ export function createSaves(options: SavesOptions): Saves {
       if (paidBefore !== undefined) return queued(async () => ({ ...(await commitAll()), receipt: paidBefore, paid: false }));
       const draft = copy(account);
       const gold = Math.max(0, Math.min(end.gold, rules.walletMax - draft.gold));
-      const receipt: Receipt = { run_id: runId, level: end.level, route: end.route, gold, mount_used_id: end.mountUsedId, mount_awarded_id: end.mountAwardedId ?? '', end: copy(end.end) };
+      const receipt: Receipt = { run_id: runId, level: end.level, route: end.route, gold, mount_used_id: end.mountUsedId, mount_awarded_id: end.mountAwardedId ?? '', end: copy(end.end), ...(end.evidence === undefined ? {} : { evidence: { evolved: [...end.evidence.evolved], fused: [...end.evidence.fused], rises: end.evidence.rises } }) };
       // A page that reads only pays nothing (H6: "including a second settlement"): the receipt answered is
       // not kept, the wallet does not move, and `paid` is false.
       if (refuses()) return Promise.resolve({ saved: false, receipt, paid: false });
@@ -1303,12 +1404,31 @@ export function createSaves(options: SavesOptions): Saves {
       mustBeAccount(draft);
       account = draft;
       activeRun = null;
+      tallies = undefined;
       lastRun = runId;
       run = { kind: 'none' };
       accountDirty = true;
-      runPending = null;
-      runClearPending = true;
+      // The ended ride of a result that stands takes the ride's place in this pass, where the removal was
+      // (O2973); with no state handed the record goes, as before.
+      runPending = end.state === undefined ? null : runBody(runId, end.route, end.state, rules);
+      runClearPending = end.state === undefined;
       return queued(async () => ({ ...(await commitAll()), receipt, paid: true }));
+    },
+
+    result() {
+      // What stands with no ride under way and no removal owed: the ended record the store took, or the one on its way.
+      if (refuses() || status !== 'saved' || held || activeRun !== null || runClearPending) return null;
+      const body = runPending ?? (runKept === null ? null : runKept.body);
+      return body === null ? null : endedIn(body);
+    },
+
+    leaveResult() {
+      if (refuses()) return Promise.resolve({ saved: false });
+      if (activeRun === null && !held && (runPending !== null || runKept !== null)) {
+        runPending = null;
+        runClearPending = true;
+      }
+      return queued(commitAll);
     },
 
     exportCode: () => exportCode(account, rules),
@@ -1373,12 +1493,16 @@ export function createSaves(options: SavesOptions): Saves {
     retry() {
       return queued(async (): Promise<Retried> => {
         const not = (why: RetryWhy): Retried => ({ saved: false, why });
-        if (refuses()) return not('held');
+        // A page that a Retry made read only says why it is (`standAside`), each time it is asked.
+        if (refuses()) return not(movedAway && !halted ? 'moved' : 'held');
         if (local === 'unreachable') {
           // The store could not be read at launch. If it now answers and holds a profile, that profile is not
-          // overwritten by the ride in memory (H7): the caller offers the export or opens the stored profile again.
+          // overwritten by the ride in memory (H7): the page shows it and reads only, where the browser gives
+          // the claim a Take over needs for the return (`standAside`); with no claim to take, and over a record
+          // that does not read whole, the banner stays as it was and a launch is the return.
           try {
             const found = await accountShown(tabs === undefined ? null : await door.read(KEY.claim));
+            if (found.kept !== null && tabs !== undefined) await standAside('moved');
             if (found.kept !== null || found.torn) return not('moved');
           } catch {
             return not('shut');
@@ -1392,18 +1516,22 @@ export function createSaves(options: SavesOptions): Saves {
           if (tabs !== undefined && token === null) {
             // The store answers again and the profile may be another page's by now. What this page holds is not
             // written over it and is not thrown away (H7, l.131: "do not overwrite it automatically; offer
-            // export of temporary progress"): without the claim the banner stays.
-            if (!(await tabs.claim.take())) return not('held');
+            // export of temporary progress"). Where another page holds the claim, this page is the page beside
+            // the one that writes (H6, l.129): it reads only on the stored profile, with what it held kept as a
+            // code and Take over the return (`standAside`; fault 3a with the other page still open, MEASURED on
+            // a built page by the tools builder, Dec 10, 2026, 4:02 PM MT: until then the banner stayed, over a
+            // Retry that could not save while that page lived).
+            if (!(await tabs.claim.take())) {
+              await standAside('held');
+              return not('held');
+            }
             try {
               // "If shared progress changed while blocked, do not overwrite it automatically" (H7, l.131):
               // under the browser's claim and before anything is written, the store is compared with what
               // this page last knew it to hold. Where it moved, nothing is written and the claim is let go:
-              // memory and its export stay under the banner, and a launch returns to the stored profile.
-              // PICK (exact-rules l.131, H7: "offer export of temporary progress or return to the existing
-              // saved profile"): the answer is the one of a store still shut, saved false; the offers are
-              // the banner's own, and `open()` is the return.
+              // the page reads only on the stored profile, with what it held kept as a code (`standAside`).
               if (await movedSince()) {
-                tabs.claim.release();
+                await standAside('moved');
                 return not('moved');
               }
               const taken = await seize();

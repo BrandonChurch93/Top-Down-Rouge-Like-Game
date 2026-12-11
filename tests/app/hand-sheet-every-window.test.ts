@@ -104,6 +104,7 @@ describe.each(WINDOWS)('the sheet over the card a finger rests on: %s', (window)
       expect(core.handRest({ id: pane.id, name: pane.name })).toBe(true);
       expect(core.handLift(), `${pane.id}: the lift of a short press is a tap`).toBe('tap');
     }
+    expect(cards.length, 'the hand lays cards').toBeGreaterThan([cards].length);
     for (const card of cards) {
       const at = Number(CARD.exec(card.id)![1]);
       const core = atRest(window, scale);

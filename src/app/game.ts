@@ -13,7 +13,7 @@ import { noInsets } from '../core/window';
 import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
-import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, compose, onBar, takesPress } from '../ui/compose';
+import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, compose, onBar } from '../ui/compose';
 import { KEY_CAPS } from '../ui/cap-lines';
 import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
@@ -56,7 +56,8 @@ import { LiftChoice } from './lift-choice';
 import { listBoxes } from './list-boxes';
 import type { ListBox } from './list-boxes';
 import { frameClock, onePicture } from './frame-clock';
-import { aheadFile, createHandAhead } from './hand-ahead';
+import { createHandAhead } from './hand-ahead';
+import { handAheadFile, LESSONS } from './hand-ahead-dress';
 import { restNow } from './rest-word';
 import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
@@ -79,6 +80,7 @@ import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
 import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
 import { listenPlinth, plinthTurn } from './inputs/plinth-turn';
+import { RUMBLE_SETTING, rumbler } from './inputs/rumble';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
@@ -89,7 +91,7 @@ import type { LevelUpPart, LevelUpShowLayers } from './level-up-show';
 import { crossFade } from '../ui/cross-fade';
 import { CHEST_SHOW_SEATS, chestShowLayers, chestShowPaint, chestShowShares, chestShowShown, coinPictures } from './chest-show-paint';
 import type { ChestShowLayers } from './chest-show-paint';
-import { HAND_DEPTHS, RANK_WORDS } from '../ui/hand-moment';
+import { HAND_DEPTHS } from '../ui/hand-moment';
 import { revivePatch } from '../ui/revive-patch';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
@@ -705,7 +707,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // the bytes at the first step, the level after at the first step after they have come (O1666); with no row
   // to bring, both at the first step.
   const fetches = rideFetch(kit);
-  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); };
+  // The controller's shake (GAME-PLAN-settings.md l.53, `gamepad_vibration`; src/app/inputs/rumble.ts): asked at each
+  // step of its events, the setting read then (l.18, at once), of the first attached controller's own actuator;
+  // a controller with none is asked nothing.
+  const rumble = rumbler();
+  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
   // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
   // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
@@ -713,7 +719,31 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let landAsk = 0;
   /** The rest of the kit was cut short for a press that began a ride (`Kit.short`), and the asking has not been seen answered yet (`refresh`). */
   let cutShort = false;
+  /**
+   * THE ASKING A PRESS OWES, MADE AFTER THE PRESS'S OWN PICTURE (row O3078; the lead's row of Dec 11, 2026, 4:17 AM
+   * MT: "the press is drawn at once, before the heavy work of the page"). MEASURED that day on the built page
+   * (software drawing, the computer's window and the upright phone's): the asking held the press's own turn of
+   * the page 45 and 96 ms (the layouts looked up, the files asked of the net) before any picture could be drawn.
+   * So the press lays its mark and no more; the asking is made at the head of the first picture after one has
+   * been painted since the press (`loop`), when the mark is on the glass. `after`: the pictures painted as the
+   * press came. Null where none is owed.
+   * A DRIVEN PAGE has no loop (its pictures are its caller's): it asks in the press itself, as before.
+   * PICK (the row names no count): one picture. To undo: `asksLand` calls its `ask` at once.
+   */
+  let landOwed: { ask: () => void; after: number } | null = null;
+  /** The pictures the loop has painted: the page's own count, no number of the game. */
+  let painted = 0;
   const asksLand = (level: string, control: string | null = null): void => {
+    const start = core.wantedStart();
+    const list = start === null ? [] : startPictures(start);
+    // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
+    taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
+      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, list, kit: kit.tally?.().come ?? 0 } : null;
+    // Each asking answers its own press alone (`landAsk`, THE WAY BACK OUT OF THE WAIT below): the press is
+    // counted here, in the press, so an answer to an asking before it is none to this one though this one's
+    // own asking is still owed.
+    const mine = ++landAsk;
+    const ask = (): void => {
     // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
     // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
     const laidOut = forms.hold(core.layout().family, core.store.textSizePct(), true) ?? Promise.resolve(forms.state(core.layout().family, core.store.textSizePct()) === 'held');
@@ -726,13 +756,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // or on its way and fetches none again. The ride begins when they have come or failed, with its land: no
     // picture of the list is waited for after the land (a picture that failed is the kit's stand-in, as before,
     // and refuses no ride).
-    const start = core.wantedStart();
-    const list = start === null ? [] : startPictures(start);
     for (const address of list) kit.ask?.(address);
     const pictured = kit.asked?.() ?? Promise.resolve();
-    // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
-    taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
-      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, list, kit: kit.tally?.().come ?? 0 } : null;
     // THE DOOR INTO A RIDE WAITS FOR THE REST OF THE KIT (the lead's order of Dec 6, 2026, 5:32 AM MT: "the door
     // into a ride waits until the menus' fetch is whole or is stopped, so that no menus' file is asked from a
     // ride's beginning on and no frame holds both; the loading bar tells the wait"; MEASURED by the trial of T51,
@@ -764,10 +789,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // or the back control returning to the Title with the load going on behind"): what was asked for here goes
     // on coming after the way back, and its answer is no answer to a press made after it: each asking answers
     // its own press alone (`landAsk`).
-    const mine = ++landAsk;
     const asked = Promise.all([land, formed, pictured]).then(([stands, held]) => { if (mine === landAsk) core.landAnswer(stands && held); });
     pending.add(asked);
     void asked.finally(() => pending.delete(asked));
+    };
+    if (driven) ask(); else landOwed = { ask, after: painted };
   };
   if (dev.standIns !== true) core.onLandAsk = asksLand;
   // THE PLATE OF A SCREEN WHOSE FILES DID NOT COME, ITS TRY AGAIN (row O1494 (C); src/app/core.ts `formAnswer`):
@@ -933,7 +959,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (taken === null) return;
     const lay = core.layout();
     if (lay.family !== taken.family) { taken = null; return; }
-    const share = taken.mark.count(takenParts(taken));
+    // While the asking is still owed (`landOwed`, row O3078) nothing of the wait has been asked for yet: the bar
+    // stands where it stood, at none, and is counted from the asking on (it never goes backward: a share
+    // counted over the files of the screen before would hold it there).
+    const share = landOwed !== null ? taken.mark.share() : taken.mark.count(takenParts(taken));
     const key = JSON.stringify([TAKEN_KEY, taken.mark.control, lay, share]);
     if (key === composedKey) return;
     const view = takenView(taken.on, taken.mark.control, share);
@@ -1422,7 +1451,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (file === null) return;
     // Without its sample numbers (src/app/hand-ahead.ts `aheadFile`): a word that hangs on a number is made when the hand opens, with the hand's own;
     // a control's own word and a card's rank words stay.
-    const ahead = compose(aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name)), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    // What the hand lays that no sample of its file holds is laid with it (src/app/hand-ahead-dress.ts): the lessons' file of
+    // the hand the account still owes, where the page holds it (a ride's own forms, src/app/forms.ts `rideForms`).
+    const lessons = (moment: string): LayoutFile | null => (hasLayout(LESSONS, moment, lay.family, pct) ? forms.get(LESSONS, moment, lay.family, pct) : null);
+    const ahead = compose(handAheadFile(file, core.ui(), lessons), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
     // The widths' table was asked for and has not come: the words would be laid as they are not at the hand. Again at the next picture.
     if (widthsOwed() !== null) return;
     aheadRule.made(told);
@@ -2151,6 +2183,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The frame runs under a catch (O1168; src/app/ride-fault.ts): a throw in a ride is told in the console, the
     // page is halted, and this loop is not asked again: "the loop stops for good" (the lead, Dec 4, 2026, 9:11 PM MT).
     const ran = underCatch({ tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
+      // The page's first picture stands: the audio context is made now, outside every press (src/app/sound-door.ts `ahead`, row O3078).
+      if (painted > 0) soundDoor.ahead();
+      // The asking a press owes, once a picture has been painted since the press: its mark is on the glass (`landOwed`, row O3078).
+      if (landOwed !== null && painted > landOwed.after) { const owed = landOwed; landOwed = null; owed.ask(); }
       // A level that stands and is brought to its ride (Retry, Restart; a land asked for at the press) takes no
       // step until the door has answered and one picture more has passed (src/app/world.ts `renewing`,
       // `pictured`): the picture after it is the clock's first, and the field stays drawn meanwhile.
@@ -2160,7 +2196,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         step: (frameS) => { clocked = true; steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
         idle: () => { clocked = false; pollPad(); },
         // A picture has passed: where the door's answer to a level brought to its ride has come, its hold ends with this one.
-        paint: (alpha) => { paint(alpha); world.pictured(); },
+        paint: (alpha) => { paint(alpha); painted += 1; world.pictured(); },
         wait: () => { if (stage) finish(stage); },
       });
     });
@@ -2255,7 +2291,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // is handed to the save ("from the throw on the page writes no record of the ride").
     stopWatch = watchPageHidden({ hidden: () => document.hidden, document, window, pause: () => { let paused: ReturnType<typeof core.away> = null; guarded(() => { paused = core.away(); }); return paused; }, save: keep });
     // The phone's Back takes Escape's route (exact-rules l.147, I4); its pause is the hidden page's.
-    stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => { guarded(() => { intent({ kind: 'pause' }); }); }, background: () => { guarded(toBackground); } }, doors);
+    stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => { guarded(() => { intent({ kind: 'back', pauses: true }); }); }, background: () => { guarded(toBackground); } }, doors);
     window.addEventListener('resize', onResize);
     window.addEventListener('gamepaddisconnected', onPadGone);
     stopPlinth = listenPlinth(plinth, { window, canvas, under: caught, at: toCanvas, wayOf: (code, shift) => { const i = keyIntent(code, ground(), shift, core.bindings()); return i !== null && i.kind === 'turn' ? i.step : 0; } });

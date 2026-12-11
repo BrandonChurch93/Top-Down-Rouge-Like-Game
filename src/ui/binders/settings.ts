@@ -6,7 +6,7 @@
 // by a helper of its own (src/ui/save-status-row.ts). See src/ui/bind.ts for a binder's shape.
 // The view's `save` is that trouble, as the app tells it; none where the page saves.
 import { strings } from '../../data/index';
-import { each, kids } from '../bind';
+import { bindHud, each, kids } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import { STEPPER_ENDS } from '../compose';
 import type { LayoutElement } from '../layouts';
@@ -196,6 +196,10 @@ function shakeList(elements: LayoutElement[], view: SettingsView, ctx: BindConte
 }
 
 const bindRows: Binder = (elements, ctx) => {
+  // Over a paused ride the Save group's file carries the HUD under its dim (the computer, the iPad, the upright
+  // phone): it says the ride's own readings, by the HUD's own hand, as under Pause (the sample keeper's measure
+  // of Dec 10, 2026; tests/ui/binders/settings-hud.test.ts). A file that holds no HUD is not touched by it.
+  if (ctx.state !== null) bindHud(elements, ctx.state);
   const view = viewIn<SettingsView>(ctx) ?? viewOf({});
   shakeList(elements, view, ctx);
   for (const { row, setting } of rowsOn(elements)) {

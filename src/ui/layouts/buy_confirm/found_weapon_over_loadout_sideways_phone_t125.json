@@ -1,8 +1,9 @@
 {
- "screen": "Buy confirm (shared), found_weapon_over_loadout",
+ "screen": "Buy confirm (shared), found_weapon_over_loadout_seal_clear_not_approved",
  "screen_id": "buy_confirm",
  "shape": "sideways_phone",
  "proposals": [
+  "CURE, sideways_phone at Text size 1.25: the panel is 510 wide, not 470 (the prompt's give-way order).",
   "The prompt's give-way order at a larger Text size: the panel widens first (to the safe box less two pads), then the picture tile lowers toward the least picture. Why: the words and the two buttons keep their size, and the picture is the last thing the player needs to answer the question.",
   "Next's figure is gold and Now's is cream. Why: the gold figure is what the gold buys; the eye lands on it first.",
   "Upright phone, a thing with a picture: no rule under the title, one rule under the tile and the pill. Why: the head part takes no rule where a picture follows at once, and two rules 100 pt apart would cut the panel in three."
@@ -1316,10 +1317,10 @@
   {
    "name": "buy prompt",
    "box": [
-    191.0,
-    42.5,
-    470.0,
-    313.5
+    171.0,
+    76.0,
+    510.0,
+    289.5
    ],
    "part": "panel.frame",
    "effect": "panel_shadow",
@@ -1327,7 +1328,7 @@
     {
      "name": "buy prompt crest",
      "box": [
-      155.5,
+      175.5,
       -17.0,
       159.0,
       42.0
@@ -1384,8 +1385,8 @@
   {
    "name": "thing well",
    "box": [
-    210.0,
-    74.5,
+    190.0,
+    108.0,
     98.0,
     94.0
    ],
@@ -1394,8 +1395,8 @@
   {
    "name": "thing art",
    "box": [
-    212.0,
-    76.5,
+    192.0,
+    110.0,
     94.0,
     90.0
    ],
@@ -1405,9 +1406,9 @@
   {
    "name": "buy prompt title word",
    "box": [
-    318.0,
-    69.5,
-    324.0,
+    298.0,
+    103.0,
+    364.0,
     50.5
    ],
    "style": "title",
@@ -1424,7 +1425,7 @@
    "name": "price",
    "box": [
     384.0,
-    126.0,
+    159.5,
     191.5,
     45.0
    ],
@@ -1444,7 +1445,7 @@
        "name": "price coin",
        "box": [
         27.5,
-        11.0,
+        11.5,
         31.5,
         22.5
        ],
@@ -1484,9 +1485,9 @@
   {
    "name": "price rule",
    "box": [
-    210.0,
-    179.0,
-    432.0,
+    190.0,
+    212.5,
+    472.0,
     8.0
    ],
    "children": [
@@ -1495,7 +1496,7 @@
      "box": [
       0.0,
       3.5,
-      208.0,
+      228.0,
       1.0
      ],
      "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
@@ -1503,9 +1504,9 @@
     {
      "name": "price rule right",
      "box": [
-      224.0,
+      244.0,
       3.5,
-      208.0,
+      228.0,
       1.0
      ],
      "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
@@ -1513,7 +1514,7 @@
     {
      "name": "price rule diamond",
      "box": [
-      212.0,
+      232.0,
       0.0,
       8.0,
       8.0
@@ -1526,24 +1527,23 @@
   {
    "name": "buy prompt line 1",
    "box": [
-    210.0,
-    195.0,
-    432.0,
-    48.0
+    190.0,
+    228.5,
+    472.0,
+    24.0
    ],
    "style": "small_bold",
    "size": 16,
    "scales": true,
    "lines": 4,
-   "break": "sentence",
    "text_key": "menu.store.found_note"
   },
   {
    "name": "buy prompt line 2",
    "box": [
-    210.0,
-    251.0,
-    432.0,
+    190.0,
+    260.5,
+    472.0,
     24.0
    ],
    "style": "small_bold",
@@ -1555,9 +1555,9 @@
   {
    "name": "buy prompt cancel",
    "box": [
-    210.0,
-    285.0,
-    212.0,
+    190.0,
+    294.5,
+    232.0,
     52.0
    ],
    "role": "secondary",
@@ -1571,8 +1571,8 @@
    "name": "buy prompt buy",
    "box": [
     430.0,
-    285.0,
-    212.0,
+    294.5,
+    232.0,
     52.0
    ],
    "role": "primary",

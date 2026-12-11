@@ -162,6 +162,13 @@ const shareGround = (a: string, b: string): boolean => a === b || readOn(a).some
 export function bound(keys: Keys, action: string, slot: number, key: string): Keys {
   const was = keys[action]?.[slot];
   if (was === undefined) return keys;
+  // A slot set on the key it holds already changes no row (src/ui/binders/remap_keys.ts, `heard`: "A key the
+  // slot already holds sets nothing"; the binder holds a slot against the keys the app handed it, and with
+  // nothing set yet the app hands none, so the deed comes here). Without this the row beside it that holds the
+  // same key on a screen both are read on was left empty: Pause, where Open Settings' slot heard the `Menu`
+  // the plan gives to both (l.266, l.291; l.307, "rather than leaving an action unbound";
+  // tests/app/remap-same-button-keeps-rows.test.ts).
+  if (was === key) return keys;
   /** True where the key the slot set held stays, after the set, with a row read on a screen this row is read on. */
   const stays = (other: string): boolean =>
     was !== null && Object.entries(keys).some(([row, caps]) => shareGround(row, other) && caps.some((cap, i) => cap === was && !(row === action && i === slot)));
@@ -189,8 +196,15 @@ export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
  * a key that every screen but the ride takes before it. A key whose cap this file knows no word of (`codeCap`)
  * is handed to no slot: the prompt stays.
  *
- * ELSEWHERE: Pause's keys first, on every ground; then Esc, which is Back whoever holds Pause (l.257; l.309,
- * it "backs out"); Confirm, the focus; then the rows of the ground.
+ * ELSEWHERE: on the ride Pause's keys first; off it Esc first, which is Back whoever holds Pause (l.259; l.309,
+ * it "backs out"), then Pause's keys; Confirm, the focus; then the rows of the ground.
+ * ESC IS BACK'S OWN WORD OFF THE RIDE (the lead's ruling fr7u of Dec 11, 2026, 12:06 AM MT, OPEN TWO: "P and
+ * Menu are no Back on the screens outside a ride: Back is Esc, B and Circle (l.259 there; exact rule I4); P
+ * and Menu pause a ride (l.266, l.280)"; floor reader 7's fault 29, the keeper's row O3027; the screens app
+ * builder's yes of Dec 11, 2026, 1:05 AM MT). Esc is a key of the row Pause too (l.266, "`Esc` or `P`"), and
+ * was said as the Pause on every ground, so the taker (./intents) could not tell it from `P`, and took both
+ * as Back on the screens of the menus. Off the ride Esc says Back; on the ride it is the row's, as it was.
+ * To undo: the line of `Escape` back under the line of the row Pause, for every ground.
  * PICK (l.307, the lender's word of Dec 10, 2026, 2:03 AM MT, "a remapped binding IS read"): Enter, Space, Tab
  * and the arrows stay theirs off the ride whatever row holds them (an arrow set on a row plays it on the ride
  * alone, where the Move rows and Pause are read); on a hand its own rows are asked before the tabs, on a page
@@ -204,6 +218,7 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
     const cap = codeCap(code);
     return cap === null ? null : { kind: 'heard', key: cap };
   }
+  if (code === 'Escape' && ground !== 'ride') return { kind: 'back' };
   if (plays(ROW.pause, code, bindings)) return { kind: 'pause' };
   if (code === 'Escape') return { kind: 'back' };
   if (ground === 'ride') return null;
