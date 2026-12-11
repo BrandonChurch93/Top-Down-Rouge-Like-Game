@@ -3206,6 +3206,56 @@ function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec): Vec | null 
 }
 
 /**
+ * The phases of the frame's own loops that count as attacking: a Freeze holds nothing in them (`frozen`) and
+ * the body is committed in them (`committedOf`). One list for both, so that the two cannot part.
+ * A signature's beat is a tell of its own (breaker.ts, BreakerSeams.after): its timing does not change.
+ * A crouch of a Pounce Chain stands inside its attack, in the next lane's tell: its timing does not change.
+ * The slam of a Wall Breaker is the last of its strike.
+ */
+function attacks(phase: BossPhase): boolean {
+  return phase === 'tell' || phase === 'strike' || phase === 'sign' || phase === 'crouch' || phase === 'slam';
+}
+
+/** The role's own word of LR67's "committed", as the frame asks it (role.ts, Role.committed: the roles' builder's to lay). */
+type RoleSays = { committed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean | undefined };
+
+/**
+ * BossModule.committed, the frame's side (the contract's word, modules.ts; LR67, BALANCE-build.md l.96; the
+ * lead's rulings ct77 (3) and bb48 of Dec 10, 2026: "A WINDUP IS COMMITTED"): is this body of a fight under
+ * way committed to a hostile tell or strike on this tick? It reads; it writes nothing and says nothing.
+ *   - No fight under way, a fight that is not this frame's (a lord's), a body that is not the fight's, gone
+ *     or dead: undefined.
+ *   - The entry of every fight (the frame's own walk in, LR108: "no attack yet"): false.
+ *   - A role's fight: what the role says, and nothing where it says nothing (the hazards are then read by the
+ *     contract's reader, as before the word). A part of a role's fight is the role's to answer for too.
+ *   - A giant's and the Breaker's: true in the phases that count as attacking (`attacks`: the frame holds
+ *     nothing in them); the beat of a land's signature lays no hazard, so the hazards alone could not say it.
+ *     PICK (the word names "false while the fight says the body walks, rests or recovers"; l.96 lets a hard
+ *     Freeze fall "only in a move, rest or recovery without a committed hostile tell or strike"): in a walk,
+ *     a rest, a recovery or an opening the answer is true while a hazard of the body's own still stands in
+ *     its tell or live (a strike that outlasts its phase), as the lead's ruling of Dec 2, 2026 read it and as
+ *     the weapons read it until this word; false where none stands. So nothing that was read committed
+ *     before the word is read free by it. To undo: `false` in the last line.
+ */
+function committedOf(state: State, ctx: Ctx, enemyId: number): boolean | undefined {
+  const fight = state.boss;
+  if (!fight || fight.stage !== 'fight') return undefined;
+  const kind = fight.own['kind'];
+  if (kind !== 'giant' && kind !== 'breaker' && kind !== 'role') return undefined;
+  const enemy = enemyById(state, enemyId);
+  if (!enemy || enemy.gone || enemy.hp <= 0) return undefined;
+  const first = enemy.id === fight.enemyId;
+  if (!first && !isPart(fight, enemy)) return undefined;
+  const own = bossOwn(fight);
+  if (own.phase === 'entry') return first ? false : undefined;
+  const role: (Role & RoleSays) | null = roleFor(state, ctx, fight);
+  if (role) return role.committed?.(state, ctx, fight, enemy);
+  if (!first) return undefined;
+  if (attacks(own.phase)) return true;
+  return state.hazards.some((h) => h.ownerId === enemy.id && h.owner === enemy.owner && (h.phase === 'tell' || h.phase === 'live'));
+}
+
+/**
  * A Freeze on a giant or a boss (lead ruling LR67, game-plan/LEAD-RULINGS.md l.93; BALANCE-build.md l.96): it
  * holds the body "only while it walks, rests or recovers": the body stands and the clock of that rest, recovery
  * or opening stops, so the opening is longer by the hold. "During a tell or a strike ... the attack's timing
@@ -3217,10 +3267,7 @@ function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec): Vec | null 
 function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
-  // A signature's beat is a tell of its own (breaker.ts, BreakerSeams.after): its timing does not change.
-  // A crouch of a Pounce Chain stands inside its attack, in the next lane's tell: its timing does not change.
-  // The slam of a Wall Breaker is the last of its strike.
-  if (own.phase === 'tell' || own.phase === 'strike' || own.phase === 'sign' || own.phase === 'crouch' || own.phase === 'slam') {
+  if (attacks(own.phase)) {
     own.unheld = Math.max(own.unheld, boss.stunUntil);
     return false;
   }
@@ -4742,6 +4789,11 @@ const unsaid: BossModule = {
     shareBar(state, fight, enemy);
     die(state, ctx, fight, enemy, hit, late ? dealt : 0);
     return { dealt, killed: true };
+  },
+
+  /** LR67's "committed", the frame's side (committedOf): a reading alone. */
+  committed(state, ctx, enemyId) {
+    return committedOf(state, ctx, enemyId);
   },
 
   /**
