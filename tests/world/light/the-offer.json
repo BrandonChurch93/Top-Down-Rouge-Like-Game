@@ -1,0 +1,39 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "what": "The light of the floors' seat that is offered for a round, and what it was measured on. Read by tests/world/light/flash-offer.test.ts. A working look under the guard: in no land's look, not on main (the lead's fb44 and fb48).",
+ "land": "LA1",
+ "bar": {
+  "blockCssPx": 60,
+  "atMostOfTheGuidesBar": 0.8,
+  "byTheLead": "fb53, Dec 11, 2026, 7:27 AM MT: 'the bar is the web guides bar BY THE PLACE at blocks of 60 CSS px with Flashing on, the worst second at most 0.8 of it (the 0.8 is my figure for room), in every window and on every level measured; by the moment it must hold too'. A working pick of the lead's, turned if the planning side names another reading."
+ },
+ "light": {
+  "word": "rule28",
+  "look": null,
+  "is": "the land's own look as src/core/look/index.ts holds it (rule 28)"
+ },
+ "without": "nolight",
+ "offered": false,
+ "whyNotOffered": "fb53: 'Until (a) holds the light stays not offered'. Level 5 reads over the bar with no light at all; that cure is the effects painter's and comes first.",
+ "stretches": [
+  {
+   "level": "LA1.1",
+   "ride": "judged/la1-1-none-seed-20261202-wide.json",
+   "steps": [11044, 11223],
+   "window": "wide",
+   "record": "flash-guide at the share 0, the effects painter's window of the first level on the computer, with two lights up to the painting.json"
+  },
+  {
+   "level": "LA1.5",
+   "ride": "judged/la1-5-none-seed-20261202-wide.json",
+   "steps": [25595, 25774],
+   "window": "wide",
+   "record": "flash-guide at the share 0, the effects painter's window of level 5 on the computer, with two lights up to the painting.json"
+  }
+ ],
+ "riddenWith": {
+  "tool": "72872316a2fe81924b5ca302bde942a7a2281723",
+  "lookLaid": "694409fcc86382aee8e411f02dce4883250597ec6dc6dffaaf41d57cb7f2c522",
+  "lightCode": "f2e9cdaacb687d0eb85e49c27f4f54c1bf47af425c34d8e731331339f9e60ac3"
+ }
+}
