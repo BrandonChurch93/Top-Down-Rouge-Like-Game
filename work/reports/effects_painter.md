@@ -1,5 +1,50 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 2:17 PM MT: THE CURE OF THE FLASHES, BUILT: the weapons' added light at a share of itself with Flashing on, the paint under it raised (a head of its own, 1a66f287 on agent/world-effects-flash-cure)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+WHY: the lead's mail stamped 1:12 PM MT (came 1:26 PM) on my sheet of 3126x2356: "as built the Greatswords cut is blown to white; the offer keeps the streaks of the cut. YOUR QUESTION, RULED: YES to your pick. (1) 0.8 at 60 px with Flashing on stays the aim ... (2) BUILD THE OFFER (the weapons added light at 0.33 of itself, the paint raised) as a working look: a failing test first, then ONE head of its own. Name it to me when it is pushed. (3) THE WHITE OF A HIT BODY is not ruled today ... (4) Meanwhile search what lies between reduced and off".
+
+THE HEAD: `1a66f287c87fb321db115b1a14b398cd6360a956`, branch agent/world-effects-flash-cure, three commits over the looks head 1a3f1886 (which it carries under it, over main 567ee9a4):
+- d8dd3a75, THE FAILING TEST FIRST (pushed 1:34 PM): tests/world/effects/flare-share.test.ts. MEASURED on it: 1 file, 1 passed / 2 failed / 0 skipped; the red that speaks: "greatsword, item 1, call 1: the paint under a light: expected 0.75 to be close to 1".
+- 5fc70025, THE CURE (pushed 1:47 PM): src/world/effects/flare.ts gains FLARE { share, raise }, flareShare(sink) and paintUnder(paint, light, share); the painters that lay a paint and then its light ask them: falcons, greatsword, hunt, maelstrom (ring and shatter), mutations (trail, soft ends, the storm sparks), open (`twice`: Fireball, Frost Horn, Iron Bulwark, Thunder Bell, Blight Curse, and the Cinder Hatchets' burst that calls it), pyre, starters (Lance, Sunder), stones (the trace), unbroken; dev/unbroken.ts follows. Under reduced and off nothing moves. The hit flash of a body, the rings, the death flash and the sight glint are not touched.
+- 1a66f287, THE SHEET of the head (pushed 2:13 PM): assets-src/fx-flare/flash_cure_built.py, faults/flash-cure-built.txt, the leaf and its record under proof/, a section of RECIPE.md. No code of the game, no test.
+
+MEASURED on the tree of 1a66f287, 2:16 PM MT: tsc exit 0; tests/world/effects with tests/engine-math.test.ts, tests/no-clock.test.ts and tests/tools/parts: 86 files, 1,280 passed / 0 failed / 0 skipped, 5 expected failures; build exit 0. On 5fc70025, the four tests of other folders that read these painters (tests/scenes/level/fallbacks.test.ts, weapon-trace-fallback.test.ts, fallbacks-by-land.test.ts, tests/world/bodies/big/death-spray.test.ts): 4 files, 15 passed / 0 failed / 0 skipped. NOT RUN: the whole npm test (the rule). src/data/MANIFEST.json does not move. No stored ride is written; none moves by this (the cure is paint: it reads the sink's word and changes nothing of the state).
+
+THE FIGURES, MEASURED by flash_cure_built.py on the stored ride replays/la1-5-all-seed-0.json, steps 37876 to 38055, the computer 1920x1080: the share of the guide's bar in the worst second at blocks of 10 / 20 / 30 / 60 CSS px (the bar of the lead's working pick, fx115 (b): at most 0.8 at 60 with Flashing on):
+- before the cure, Flashing on: 3.814 / 3.057 / 2.386 / 1.971
+- THE CURE AS BUILT, Flashing on: 3.834 / 2.994 / 2.293 / 1.573
+- reduced, before and as built: 3.693 / 2.442 / 1.735 / 0.825
+- off, before and as built: 3.633 / 2.312 / 1.694 / 0.66
+By the moment (the guide's letter, no more than three general flashes in a second): 1 in every run.
+THE HEAD BESIDE THE OFFER OF THE SHEET (the dev trial `dimShapes`), Flashing on: EQUAL, every block of every picture (0 of 3,732,480 blocks differ). THE HEAD BESIDE THE GAME BEFORE, under reduced and under off: EQUAL, every block of every picture. The 26 pairs of stills set one over the other: none equal pixel for pixel. In the cut-out of the Greatsword's fullest step (37989) the px blown to white go from 7,505 to 3,121.
+NOT REACHED: 1.573 is over 0.8. What is left is carried by the white of a hit body (the sheet of the offer: with no hit flash the offer reads 1.485, no added light at all 0.825), which is not of my piece and which the lead holds for Brandon's answer on how the flash is measured. The bar of fx115 (d) (reduced no worse than on at 60) holds; reduced itself stands at 0.825, over 0.8, though the bar names Flashing on.
+
+THE SHEET: `assets-src/fx-flare/proof/Dusk Knight - Working - The weapons added light at 0.33 of itself with the paint raised, AS BUILT, every step of two moments before and after, Land 1 level 5 steps 37876 to 38055, the computer at true size, 5fc70025 - main 567ee9a4 - 3512x3300.jpg` (2,841,936 B); record `flash-guide-5fc70025-main-567ee9a4-la1-5-all-seed-0-wide-cure-built.record.json`. Every step of steps 37984 to 38000 (one cut of the Greatsword over the Pyre Nova's ring) and 38014 to 38022 in a row at true size, before above, the cure below. STATED on the sheet, not read from the runs: the runs before are of the head b956fc2e, the runs of the cure of 5fc70025 with its tree clean.
+
+WHAT A FRESH EYE WOULD FAULT (the sheet's own list, by the kinds of kit/FAULTS.md, no number):
+1. flicker or pop: the cure does not do what it was made for; the cut still comes whole from one step to the next and is gone as fast, and the white of a hit body pulses beside it.
+2. blurry where it should be sharp: before, the heart of the cut is a blank white; the cure shows more of the streaks, yet at its two fullest steps the heart is still a blank white, smaller.
+3. flat or plastic material: the Pyre Nova's ring and the trail's fire lose a little glow; the thin end of the cut is greyer over the fire.
+4. one thing reads as another: the pale cut over the pale smoke of the Censer, in both rows.
+5. empty or unfinished area, not of this piece: the long flat box laid over the knight in the second moment, a stand-in beside painted things.
+
+PICKS (rule 24, inside my piece), each with its reason:
+1. `FLARE.share` 0.33 and `FLARE.raise` 1 (src/world/effects/flare.ts, the block of FLARE): the lead's ruling names the first ("at 0.33 of itself, the paint raised"); the second is the offer's of the sheet he saw (all the light gave up goes into the paint, held at 1). No line of the plan or of the kit sets either: working picks, marked there.
+2. A BRANCH OF ITS OWN CUT FROM THE LOOKS HEAD 1a3f1886, not from main. Reason: the cure writes the same painters the looks line has changed and not yet landed (falcons, open, pyre, stones and others); cut from main it would land a second form of those files against the first. The cost: the head carries the looks line under it and lands after it or with it.
+3. THE CALL SITES THEMSELVES, not a sink wrapped round every painter as the dev trial did. Reason: the game's loop gets no wrapper to pay for on every picture, and each painter says in its own lines what it lays. MEASURED before I chose (a run over every line of weaponLines and mutationLines): every added picture follows its own paint, the same frame at the same place, none stands alone; so the two forms lay the same, and the runs above say so block for block.
+4. THE PAINT IS HELD AT 1. Where the paint and what the light gave up come to more than 1 the raise is cut there: the Storm Falcons' strike and crackle while they stand whole (0.75 and 0.67 of 0.6), the nearest length of the Rune Stones' trace (whole paint already, O2742). The cost, said: the trace's first two lengths are both whole paint with Flashing on, so the fall of the trace is read from its light and from the farther lengths; under reduced and off it falls as before. tests/world/effects/stone-reads.test.ts says it as it is.
+5. THE STORM SPARKS keep their stronger paint where they stand alone (SPARKS.bodyAlone) and are raised from SPARKS.body with Flashing on. Reason: the lead's earlier ruling on the sparks stands; the cure adds to it and changes nothing under reduced and off.
+6. THE OLD CLAUSES ARE RESTATED, NONE DROPPED: sixteen test files pinned the old strengths (44 clauses red after the cure). Where a clause read the paint's own strength it now reads it where the light is not laid, and a clause of the pair holds the paint under a light to it (tests/world/effects/flare-pairs.ts: lightOver, wholeLight, raised, expectPaintStays). The clauses of the player's Effect brightness: the light halves, the paint alone halves, and the paint under the half light is raised from that half; it does not halve exactly where it was held at 1, and the clause says so.
+7. dev/unbroken.ts (the sheet's painter of the Unbroken Charge the game is held to by a test) follows the rule, so that the dev page shows what the game draws. The dev trial word (`still.mjs --dim`) is left as it is: it is the record of how the offer was shown.
+8. THE RECORD IS WRITTEN ON THE LOOKS LINE ONLY, the cure's branch holds no line of this file: so that the cure joins the looks line later with no clash in the record.
+9. ROW O2703 IS PARKED for the cure (the lead's order outranks my own rank of the sixteen; the floors builder and the landing builder wait on the sha). Done of it so far: the computer's ride and its 27 stills with the spray, and `big_game_sheet.py --landed` (1a3f1886).
+
+NOT DONE: the bar itself (above). The search of what lies between reduced (0.825) and off (0.66) at 60, the lead's (4): next. The motion as a film: the sheet's rows of every step stand for it (fx87: "a strip of every step in motion, or a film").
+
 ## Dec 11, 2026, 1:15 PM MT: ROW O400, WHAT WAS LEFT OF IT: the arsenal as the game draws it in the first minutes at the other three windows (six leaves); three answers to the keeper
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
