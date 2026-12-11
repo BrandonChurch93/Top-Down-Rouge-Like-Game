@@ -2144,6 +2144,67 @@
         "frame.ready": {}
       }
     },
+    "kit/header.plate.png": {
+      "of": "assets-src/ui-kit/original/redraw/header.plate.plate.png",
+      "of_sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+      "from": [
+        1390,
+        240
+      ],
+      "scale": 1.2458333333333333,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_burst_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          120
+        ],
+        [
+          1270,
+          184
+        ],
+        [
+          1390,
+          304
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          240,
+          240
+        ]
+      ],
+      "size": [
+        304,
+        240
+      ],
+      "short": 64,
+      "rows": {
+        "header.plate": {
+          "caps": [
+            120,
+            120
+          ],
+          "clear_from": [
+            41,
+            41
+          ],
+          "run": 64
+        }
+      }
+    },
     "kit/icon.back.png": {
       "of": "assets-src/ui-kit/original/redraw/icon.back.png",
       "of_sha256": "8da679dc798d951eb8ed644e8fb574a4fd302a03cb4031f1f037b6586e1a6974",
