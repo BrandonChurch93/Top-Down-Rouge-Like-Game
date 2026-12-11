@@ -5,8 +5,8 @@
 //
 // THE FAULT, measured on main caf5e0f3's driven page by floor reader 6 (Dec 11, 2026, 4:35 AM MT): after EXPORT
 // SAVE CODE the notice's plate (`menu.save.export_done`, "Save code copied.") lies over the line
-// `menu.settings.save_scope` in all four windows at every Text size, and on the sideways phone at Text 125 and 150
-// over letters of `menu.settings.save_version` too. The lead's finding of Dec 10, 2026, 11:40 PM MT (STATED by the
+// `menu.settings.save_scope` in all four windows at Text 125 and 150, and on the sideways phone there over letters
+// of `menu.settings.save_version` too (STATED by the keeper; at Text 100 see the note at the OWED test). The lead's finding of Dec 10, 2026, 11:40 PM MT (STATED by the
 // owner, the head of his src/ui/binders/g2/tip-clear.ts): "the notice Save code copied lies over the line under the
 // save status in every after pane, words over words".
 //
@@ -190,9 +190,12 @@ describe('O2999: the notice of EXPORT SAVE CODE, on the driven core', () => {
         }
       }, READS_CARRIED_FILES_MS);
 
-      // RED ON MAIN caf5e0f3 (MEASURED Dec 11, 2026, in each of the four windows, at each of the three Text sizes: the
-      // line `menu.settings.save_scope`; at Text 100 also the foot of the save status' value on the computer and the
-      // iPad, and the end of `menu.settings.save_version` on both phones). GREEN on the owner's b4c9fb49 (MEASURED).
+      // RED ON MAIN caf5e0f3 (MEASURED Dec 11, 2026): the line `menu.settings.save_scope` in every window at every
+      // Text size but ONE, the sideways phone at Text 100, where the plate stands between the two lines and hides no
+      // letter (that window is red by Text 125 and 150). Beside it: the foot of the save status' value on the
+      // computer and the iPad at Text 100; the end of `menu.settings.save_version` on the upright phone at Text 100
+      // and on the sideways phone at Text 125 and 150; the end of the save status' label on the sideways phone at
+      // Text 125. GREEN on the owner's b4c9fb49 (MEASURED).
       // Its row stands in tests/tools/skips.list.ts; with the cure this `it.fails` turns to `it` and the row goes.
       it.fails(`OWED (O2999): in the window ${window} the plate hides no letter of a word drawn under it, at every Text size`, async () => {
         const out: string[] = [];
