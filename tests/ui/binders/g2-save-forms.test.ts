@@ -65,12 +65,19 @@ const NONE = [].length;
  * then moved by Export's own `reach`). The faults a player would see, and how far the tip's foot stands over
  * Export's top, in whole pixels.
  */
-function afterPress(of: Carried, tipKeys: string[]): { faults: string[]; gap: number | null } {
+function afterPress(of: Carried, tipKeys: string[], composed = false): { faults: string[]; gap: number | null } {
   const elements = boundOf(bind, SCREEN, of, viewOf({}));
   const all = [...each(elements)];
   const button = all.find((el) => el.text_key === EXPORT);
   const tip = all.find((el) => (el.children ?? []).some((child) => child.text_key !== undefined && tipKeys.includes(child.text_key)));
   if (button === undefined || tip === undefined) return { faults: ['no tip or no Export'], gap: null };
+  if (composed) {
+    // The tip where the file itself lays it: the binder's own move of it taken back (src/ui/binders/g2/tip-clear.ts).
+    const its = of.file.elements.find((el) => el.name === tip.name);
+    if (its === undefined) return { faults: ['the tip is not the file\'s own'], gap: null };
+    tip.box = structuredClone(its.box);
+    for (const [i, child] of (tip.children ?? []).entries()) child.box = structuredClone(its.children![i]!.box);
+  }
   const parts = (tip.children ?? []).flatMap((child) => (child.part === undefined ? [] : [child.part]));
   const first = composedOf(of.file, elements).controls.find((c) => c.name === button.name);
   if (first === undefined) return { faults: ['Export is no control'], gap: null };
@@ -154,7 +161,9 @@ describe('the Save group of the Settings has a composed form for every way the s
     expect(tips).toBeGreaterThan(0);
   }, G2_READS_FILES_MS);
 
-  it('THE TIP STANDS OVER EXPORT IN THE PAGE AS IT IS: the list begun at its top and brought to Export by the page\'s own least move, the tip lies on no control but Export, Export is whole in the window, and the tip stands over it as in the planning\'s own form', () => {
+  // "As in the planning's own form" is said of the tip as each file is COMPOSED. The binder then lays a tip clear of
+  // the save status' own words (row O2999; tests/ui/binders/g2-tip-clear.test.ts holds where): never higher than composed.
+  it('THE TIP STANDS OVER EXPORT IN THE PAGE AS IT IS: the list begun at its top and brought to Export by the page\'s own least move, the tip lies on no control but Export, Export is whole in the window, the tip is composed over it as in the planning\'s own form, and bound it stands no higher than composed', () => {
     const faults: string[] = [];
     let seen = NONE;
     for (const { family, size } of WINDOWS) {
@@ -162,14 +171,17 @@ describe('the Save group of the Settings has a composed form for every way the s
       const base = keysOf(fileOf(saveForm(alone({}), held), family, size)!);
       const tipKeys = less(keysOf(fileOf(saveForm(alone({ copied: true }), held), family, size)!), base);
       // The planning's own form with the tip: a ride kept, no trouble, the code copied.
-      const plan = afterPress(carriedOf(saveForm(alone({ copied: true }), held), family, size)!, tipKeys);
-      for (const fault of plan.faults) faults.push(`${family}${size}: the planning's own form: ${fault}`);
+      const planned = carriedOf(saveForm(alone({ copied: true }), held), family, size)!;
+      const plan = afterPress(planned, tipKeys, true);
+      for (const fault of afterPress(planned, tipKeys).faults) faults.push(`${family}${size}: the planning's own form: ${fault}`);
       for (const way of WAYS.filter(tipStands)) {
         const of = carriedOf(saveForm(way, held), family, size);
         if (of === null) { faults.push(`${family}${size}: ${told(way)}: no form`); continue; }
         const found = afterPress(of, tipKeys);
         for (const fault of found.faults) faults.push(`${family}${size}: ${told(way)}: ${fault}`);
-        if (found.gap !== plan.gap) faults.push(`${family}${size}: ${told(way)}: the tip stands ${found.gap} px over Export, ${plan.gap} in the planning's own form`);
+        const made = afterPress(of, tipKeys, true);
+        if (made.gap !== plan.gap) faults.push(`${family}${size}: ${told(way)}: the tip is composed ${made.gap} px over Export, ${plan.gap} in the planning's own form`);
+        if (found.gap === null || made.gap === null || found.gap > made.gap) faults.push(`${family}${size}: ${told(way)}: bound, the tip stands ${found.gap} px over Export, higher than the ${made.gap} it is composed at`);
         seen += 1;
       }
     }

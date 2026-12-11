@@ -13,6 +13,7 @@ import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingR
 import type { ChoiceRow, RangeRow, SettingRow } from '../settings-rows';
 import { hasWords, words } from '../words';
 import { layPointedRules } from '../pointed-rule';
+import { clearTips } from './g2/tip-clear';
 import { viewIn } from './g2/view';
 
 export const screens = ['settings'] as const;
@@ -217,6 +218,8 @@ const bindRows: Binder = (elements, ctx) => {
 export const bind: Binder = (elements, ctx) => {
   bindRows(elements, ctx);
   layPointedRules(elements);
+  // A tip over a button of the list lies on no words (./g2/tip-clear.ts; row O2999).
+  clearTips(elements, ctx.file);
 };
 
 /** The setting and the end a control names; null where it is not a row's. */
