@@ -2,6 +2,318 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE SWEEP, SECOND LOT (wh31): rune_stones, storm_falcons, iron_snares, the_wild_hunt: 160 SMALL CHANGES, 136 CAUGHT, 24 STOOD (4 OF THEM CAUGHT BY A QUICK FILE THE LIST LEFT OUT), 15 HELD, 5 NAMED AS READ; ONE HEAD 1ecd22fc OVER b3f193d8; AND A DISK INCIDENT OF MY MAKING (Dec 10, 2026, 8:27 PM MT)
+
+Asked by the lead (wh31, 7:00 PM): "Next: the sweep on the next files the weapons builder names; ask him in one
+line." Asked at 7:00 PM; his answer of 7:05 PM: "next, in this order: rune_stones.ts, storm_falcons.ts,
+iron_snares.ts, the_wild_hunt.ts", and the six files he keeps (iron_bulwark, longbow, greatsword, pyre_nova,
+frost_horn, rime_glaive) were left alone. The method is wh29's (the section below): 40 places of each file by
+the seed 20261210, each sign turned alone, ridden with `--bail 1`, limit 240 s a change.
+
+**THE HEAD**: `agent/weapons_helper-sweep` **1ecd22fcd0d88769764ca4a32ce9aa6502dc6fb2**, three commits over my
+last head b3f193d8 (68eb9c52, 0164927b, 1ecd22fc: pushed as each pair of files was done, by the 30 minutes'
+rule), main still caf5e0f3. Four new files in my folder `tests/sim/weapons-sweep/`: `rune-stones-edges.test.ts`
+(3 clauses), `storm-falcons-edges.test.ts` (6), `iron-snares-edges.test.ts` (4, one of them on two rows),
+`the-wild-hunt-edges.test.ts` (2). No file of src, no file of another hand. MANIFEST not moved.
+
+| file (places) | tried | caught by the 107 | stood | of the stood: caught by iron_snares_ring | held | named as read |
+|---|---|---|---|---|---|---|
+| src/sim/weapons/rune_stones.ts (173) | 40 | 36 | 4 | 0 | 4 | 0 |
+| src/sim/weapons/storm_falcons.ts (91) | 40 | 33 | 7 | 0 | 6 | 1 |
+| src/sim/weapons/iron_snares.ts (110) | 40 | 31 (one by the time limit) | 9 | 4 | 3 | 2 |
+| src/sim/weapons/the_wild_hunt.ts (75) | 40 | 36 | 4 | 0 | 2 | 2 |
+| all four | 160 | 136 | 24 | 4 | 15 | 5 |
+
+### What is MEASURED
+
+- The list on the head before any change (7:01 PM): `npx vitest run $(cat cand107.txt)`: 107 files, 4,991
+  passed, 57 s. The list is wh29's 93 files and the 14 quick files of its second pass.
+- Each of the 160 changes: `timeout -k 5 240 nice -n 5 npx vitest run <the 107 files> --bail 1`; exit 0 is
+  STOOD, 124 or 137 is TIME, any other exit CAUGHT. The rides took 1,122 s, 1,174 s, 1,478 s and 1,084 s
+  (4,858 s). ONE change ran into the limit: iron_snares l.220, `s.bites < bites && into >= s.bites * gap`
+  turned to `||`, a loop that never ends; it is counted as caught (a red by time, not by a clause).
+- After the last ride (8:23 PM): `pgrep -fc vitest` 0; the four files of src `cmp`-equal to the copies kept
+  before the first change; `git status --short` empty.
+- Each clause red on its own change and green on the head, each change laid alone in a scratch copy of the
+  tree (`one.mjs <file> <i> <test file>`): rune_stones #7, #9, #20, #23 each 1 failed, #0 3 passed;
+  storm_falcons #3, #12, #21, #28, #35, #40 each 1 failed of 6, #38 6 passed (named as read), #0 6 passed;
+  iron_snares #20, #32 each 1 failed, #38 2 failed (its two rows), #0 4 passed; the_wild_hunt #20, #37 each
+  1 failed, #0 2 passed.
+- iron_snares #17, #18, #19, #21 against `tests/sim/weapons/iron_snares_ring.test.ts` (16 tests, 7 s on the
+  head): 10, 7, 3 and 7 failed. #20 stood against it too (16 passed).
+- On the head 1ecd22fc in the real tree: `npx vitest run tests/sim/weapons-sweep/`: 6 files, 42 passed, 1.6 s.
+  `npx tsc --noEmit -p tsconfig.json`: exit 0. The 107 files, iron_snares_ring.test.ts and my folder in one
+  run: 114 files, 5,049 passed, 0 failed, 60 s.
+- The premises of the five places named as read (a query test in the scratch copy, not committed): the Maw's
+  row has 4 jaws and the plan 4 angles (45, 135, 225, 315); `w_snares_armed_after_s` is 18 ticks and the
+  wind-up 6; `f_wildhunt_pierce` is 3; `f_wildhunt_chill_stacks` is 1.
+
+### NOT RUN
+
+The whole `npm test`; the build; the 32 other files of tests/sim/weapons that the list leaves out (the
+`.real` files, the `made_7*` files, whole_run, the loops, the quiver far and spots files,
+stormward_snares_ring). A place named "stood" stood against the 107 files (and, for `inRing`, against
+iron_snares_ring.test.ts); a `.real` file may hold some of them too.
+
+### A fault of my list, found by this lot
+
+`iron_snares_ring.test.ts` and `stormward_snares_ring.test.ts` import `ring_bed.ts`, which my rule of wh29
+names a loop bed, so the list left them out; iron_snares_ring.test.ts runs in 7 s. Four of the nine places
+that stood in iron_snares.ts are held by it. They are not gaps and no clause of mine was written for them.
+
+### The 20 places that stood against every file ridden
+
+rune_stones.ts (`rune-stones-edges.test.ts`):
+
+| line | sign | the rule the clause holds |
+|---|---|---|
+| 128 | `place > hi` to `>=` | a stone whose step ends exactly ON the box's edge is not turned on that tick |
+| 130 | `from <= hi` to `<` | the same clause: it turns on the next tick, and its whole step lies past the turn's place |
+| 207 | `> 0` to `>= 0` | a stone turned by a barrier at the box's edge toward a mate straight up the field ends there; the mate is never hit |
+| 247 | `dy !== s.dy` to `===` | a bounce off a foe on the stone's own line: `bounce` is said, the way is not turned, the word counts from the throw |
+
+storm_falcons.ts (`storm-falcons-edges.test.ts`):
+
+| line | sign | the rule the clause holds |
+|---|---|---|
+| 77 | `<=` to `<` | a foe exactly AT aim_reach_strongest_L is dived at; one at twice the reach is not |
+| 103 | `f.now <= d.flyAt` to `<` | on the tick the flight begins the perch is the knight's place of THAT tick (he rides a step on it) |
+| 149 | `q.id === d.target` to `!==` | a strike hits its target first, before an older foe on the same place |
+| 199 | `k >= count` to `>` | the round turns on the tick its last falcon dives: a falcon gained on the next tick waits for the new round |
+| 222 | `w_falcons_hit_s * scale` to `/` | under a rate laid past every build (PICK, as pyre_nova_anim_scale lays it) the strike is live for the scaled span |
+| 255 | `d.y - d.ry` to `+` | a knight riding up the field's height: the dive's word is the straight way from its perch on every tick |
+| 254 | `d.until < 0` to `<= 0` | NAMED AS READ: `advance` drops a dive at `f.now >= d.until`, so a dive that is shown has until -1 or past its tick, never 0 |
+
+Of l.199: with the sign turned the round turns one tick late; the dives of a flock that does not grow come out
+the same. The clause holds it by a flock that gains Quiver's falcon on that one tick (laid by the test's
+hand), and by the flock's own count (`next` 0, `round` 1) on the tick the last falcon dives.
+Of l.222 and of the_wild_hunt l.185: at the rows' own rates the scale is 1 and the turned sign changes
+nothing; the clause lays the rate so that the cooldown is `cooldown_min_s`, and says so (a PICK of the
+clause, to undo: delete it).
+
+iron_snares.ts (`iron-snares-edges.test.ts`):
+
+| line | sign | the rule the clause holds |
+|---|---|---|
+| 102 | `p.y - ring.y` to `+` | about a locked ring whose middle is off the bed's start on both lines, a snare past the wall lies at the face on its line to THAT middle (eight ways) |
+| 226 | `(s.bites - 1) * gap` to `+ 1` | the Maw: a foe that comes onto the jaw when the first bite's span is over is first hit a bite gap after the jaw sprang |
+| 229 | `Math.max(...) - 1` to `+ 1` | a sprung snare's live circle says one last tick and is listed on it and on none after (rank 1 and the Maw) |
+| 42 | `/ DEG` to `* DEG` | NAMED AS READ: the sum after `??` is for a jaw past the plan's list of angles; the Maw's 4 jaws have 4 angles |
+| 114 | `s.sprungAt < 0` to `<= 0` | NAMED AS READ: a snare springs no sooner than it arms, 18 ticks after it lands, so never on tick 0 |
+| 97, 99, 102, 102 | `=== 'dead'` to `!==`; `ring.r - r` to `+`; `ring.x +` to `-`; `/ d` to `* d` | caught by iron_snares_ring.test.ts (no clause of mine) |
+
+Of l.102: ring_bed.ts lays its ring about the bed's start, where the ring's y is nought, and there adding
+the middle and taking it off are one number. A boss's own ring in play stands where the fight is.
+
+the_wild_hunt.ts (`the-wild-hunt-edges.test.ts`):
+
+| line | sign | the rule the clause holds |
+|---|---|---|
+| 136 | `q[0] === a.shot && q[1] === e.id` to `\|\|` | the cap on Quiver's hits is for ONE foe in one volley: Quiver's arrow hits each foe of its line once |
+| 185 | `w_longbow_windup_s * scale` to `/` | under a rate laid past every build the volley is loosed after the scaled wind-up |
+| 80 | `pierce > 0` to `>= 0` | NAMED AS READ: the fusion's one row has pierce 3, and Pierce adds to it |
+| 144 | `a.chill > 0` to `>= 0` | NAMED AS READ: the fusion's one row lays 1 stack of Chill |
+
+Of l.136: this is the one place of the lot where the turned sign changes what a player with Quiver meets
+(his added arrow would stop hurting after its first foe); the rule as it stands is right, and no fast file
+rode Quiver's arrow through two foes.
+
+No fault of the game was found in this lot.
+
+### THE DISK INCIDENT (mine; 7:02 to 7:03 PM)
+
+To rebuild the scratch copy I ran `git archive HEAD src`. In this sparse, blob-less clone that asked the
+remote for every blob of the tree: about 2.8 GB came into `.git/objects/pack/tmp_pack_If9wyZ`, and the disk
+stood at 0 MB free for about a minute (MEASURED: `df -m /home/user`). The fetch failed for want of room. I
+deleted that one dead temp pack (no gc, no repack) and the disk came back to 2,700 MB free; 2,548 MB now
+with the scratch copy. `git status` and `git rev-parse` work after it. Rides #1 and #2 of rune_stones ran in
+that minute: their logs show assertion failures of the tests and no ENOSPC, so their CAUGHT stands. Whether
+any other agent's command failed in that minute is UNKNOWN to me. LEARNED: never `git archive` here; a
+scratch copy is `cp -r` of the working tree.
+
+### The 40 places of each file
+
+#### rune_stones.ts: the 40 places
+
+| # | line | sign | verdict | s | first red file |
+|---|---|---|---|---|---|
+| 1 | 72 | `-` to `+` | CAUGHT | 28 | rune_stones_box.test.ts |
+| 2 | 73 | `<` to `<=` | CAUGHT | 57 | stops_shots.test.ts |
+| 3 | 74 | `*` to `/` | CAUGHT | 54 | rune_stones.test.ts |
+| 4 | 75 | `-` to `` | CAUGHT | 14 | rune_stones.test.ts |
+| 5 | 93 | `+` to `-` | CAUGHT | 14 | rune_stones.test.ts |
+| 6 | 99 | `*` to `/` | CAUGHT | 13 | rune_stones.test.ts |
+| 7 | 128 | `>` to `>=` | STOOD | 58 |  |
+| 8 | 128 | `&&` to `\|\|` | CAUGHT | 16 | rune_stones_box.test.ts |
+| 9 | 130 | `<=` to `<` | STOOD | 58 |  |
+| 10 | 132 | `<` to `<=` | CAUGHT | 24 | rune_stones_box.test.ts |
+| 11 | 132 | `&&` to `\|\|` | CAUGHT | 17 | rune_stones_box.test.ts |
+| 12 | 132 | `<` to `<=` | CAUGHT | 17 | rune_stones_box.test.ts |
+| 13 | 134 | `-` to `` | CAUGHT | 16 | rune_stones_box.test.ts |
+| 14 | 134 | `/` to `*` | CAUGHT | 51 | rune_stones_since_turn.test.ts |
+| 15 | 159 | `!` to `` | CAUGHT | 13 | rune_stones_since_turn.test.ts |
+| 16 | 163 | `false` to `true` | CAUGHT | 50 | rune_stones.test.ts |
+| 17 | 175 | `>=` to `>` | CAUGHT | 13 | rune_stones.test.ts |
+| 18 | 175 | `false` to `true` | CAUGHT | 13 | rune_stones.test.ts |
+| 19 | 207 | `&&` to `\|\|` | CAUGHT | 14 | rune_stones.test.ts |
+| 20 | 207 | `>` to `>=` | STOOD | 57 |  |
+| 21 | 208 | `&&` to `\|\|` | CAUGHT | 43 | stops_shots.test.ts |
+| 22 | 241 | `>` to `>=` | CAUGHT | 39 | rune_stones_way.test.ts |
+| 23 | 247 | `!==` to `===` | STOOD | 57 |  |
+| 24 | 263 | `*` to `/` | CAUGHT | 49 | rune_stones.test.ts |
+| 25 | 321 | `-` to `+` | CAUGHT | 13 | rune_stones.test.ts |
+| 26 | 322 | `min` to `max` | CAUGHT | 20 | rune_stones_box.test.ts |
+| 27 | 322 | `/` to `*` | CAUGHT | 16 | rune_stones_box.test.ts |
+| 28 | 323 | `-` to `+` | CAUGHT | 16 | rune_stones_box.test.ts |
+| 29 | 324 | `+` to `-` | CAUGHT | 16 | rune_stones_box.test.ts |
+| 30 | 325 | `+` to `-` | CAUGHT | 16 | rune_stones_box.test.ts |
+| 31 | 326 | `-` to `+` | CAUGHT | 16 | rune_stones_box.test.ts |
+| 32 | 326 | `+` to `-` | CAUGHT | 16 | rune_stones_box.test.ts |
+| 33 | 331 | `!==` to `===` | CAUGHT | 41 | rune_stones_way.test.ts |
+| 34 | 331 | `!==` to `===` | CAUGHT | 13 | rune_stones_way.test.ts |
+| 35 | 348 | `min` to `max` | CAUGHT | 50 | rune_stones_since_turn.test.ts |
+| 36 | 349 | `!==` to `===` | CAUGHT | 13 | rune_stones_since_turn.test.ts |
+| 37 | 362 | `>=` to `>` | CAUGHT | 50 | rune_stones.test.ts |
+| 38 | 362 | `&&` to `\|\|` | CAUGHT | 14 | rune_stones.test.ts |
+| 39 | 362 | `>=` to `>` | CAUGHT | 14 | rune_stones.test.ts |
+| 40 | 362 | `+` to `-` | CAUGHT | 13 | rune_stones.test.ts |
+
+#### storm_falcons.ts: the 40 places
+
+| # | line | sign | verdict | s | first red file |
+|---|---|---|---|---|---|
+| 1 | 67 | `&&` to `\|\|` | CAUGHT | 35 | the_wild_hunt.test.ts |
+| 2 | 67 | `&&` to `\|\|` | CAUGHT | 17 | the_wild_hunt.test.ts |
+| 3 | 77 | `<=` to `<` | STOOD | 63 |  |
+| 4 | 78 | `-` to `+` | CAUGHT | 42 | the_wild_hunt.test.ts |
+| 5 | 78 | `-` to `+` | CAUGHT | 16 | the_wild_hunt.test.ts |
+| 6 | 78 | `\|\|` to `&&` | CAUGHT | 17 | the_wild_hunt.test.ts |
+| 7 | 83 | `\|\|` to `&&` | CAUGHT | 45 | storm_falcons.test.ts |
+| 8 | 95 | `+` to `-` | CAUGHT | 20 | facing_turned.test.ts |
+| 9 | 95 | `+` to `-` | CAUGHT | 16 | facing_turned.test.ts |
+| 10 | 95 | `*` to `/` | CAUGHT | 17 | facing_turned.test.ts |
+| 11 | 100 | `false` to `true` | CAUGHT | 22 | contract3.test.ts |
+| 12 | 103 | `<=` to `<` | STOOD | 57 |  |
+| 13 | 110 | `<` to `<=` | CAUGHT | 36 | the_wild_hunt.test.ts |
+| 14 | 115 | `===` to `!==` | CAUGHT | 17 | the_wild_hunt.test.ts |
+| 15 | 120 | `-` to `+` | CAUGHT | 14 | the_wild_hunt.test.ts |
+| 16 | 122 | `-` to `+` | CAUGHT | 13 | the_wild_hunt.test.ts |
+| 17 | 122 | `/` to `*` | CAUGHT | 13 | the_wild_hunt.test.ts |
+| 18 | 131 | `true` to `false` | CAUGHT | 30 | shape_show.test.ts |
+| 19 | 138 | `false` to `true` | CAUGHT | 24 | contract3.test.ts |
+| 20 | 148 | `!` to `` | CAUGHT | 16 | contract3.test.ts |
+| 21 | 149 | `===` to `!==` | STOOD | 57 |  |
+| 22 | 153 | `===` to `!==` | CAUGHT | 34 | the_wild_hunt.test.ts |
+| 23 | 160 | `&&` to `\|\|` | CAUGHT | 16 | the_wild_hunt.test.ts |
+| 24 | 160 | `>` to `>=` | CAUGHT | 16 | the_wild_hunt.test.ts |
+| 25 | 168 | `*` to `/` | CAUGHT | 45 | storm_falcons.test.ts |
+| 26 | 169 | `!` to `` | CAUGHT | 13 | storm_falcons.test.ts |
+| 27 | 177 | `true` to `false` | CAUGHT | 27 | shape_hits.test.ts |
+| 28 | 199 | `>=` to `>` | STOOD | 57 |  |
+| 29 | 207 | `===` to `!==` | CAUGHT | 44 | storm_falcons.test.ts |
+| 30 | 208 | `*` to `/` | CAUGHT | 13 | storm_falcons.test.ts |
+| 31 | 208 | `/` to `*` | CAUGHT | 13 | storm_falcons.test.ts |
+| 32 | 210 | `!` to `` | CAUGHT | 13 | storm_falcons.test.ts |
+| 33 | 216 | `>=` to `>` | CAUGHT | 14 | storm_falcons.test.ts |
+| 34 | 219 | `!` to `` | CAUGHT | 13 | storm_falcons.test.ts |
+| 35 | 222 | `*` to `/` | STOOD | 57 |  |
+| 36 | 252 | `&&` to `\|\|` | CAUGHT | 27 | shape_hits.test.ts |
+| 37 | 252 | `>=` to `>` | CAUGHT | 17 | shape_hits.test.ts |
+| 38 | 254 | `<` to `<=` | STOOD | 56 |  |
+| 39 | 254 | `-` to `+` | CAUGHT | 50 | dive_tell.test.ts |
+| 40 | 255 | `-` to `+` | STOOD | 62 |  |
+
+#### iron_snares.ts: the 40 places
+
+| # | line | sign | verdict | s | first red file |
+|---|---|---|---|---|---|
+| 1 | 42 | `+` to `-` | CAUGHT | 56 | iron_snares.test.ts |
+| 2 | 42 | `*` to `/` | CAUGHT | 23 | iron_snares.test.ts |
+| 3 | 42 | `/` to `*` | STOOD | 77 |  |
+| 4 | 42 | `*` to `/` | CAUGHT | 37 | contract3.test.ts |
+| 5 | 43 | `+` to `-` | CAUGHT | 26 | facing_turned.test.ts |
+| 6 | 43 | `+` to `-` | CAUGHT | 17 | facing_turned.test.ts |
+| 7 | 43 | `*` to `/` | CAUGHT | 17 | facing_turned.test.ts |
+| 8 | 50 | `-` to `+` | CAUGHT | 17 | facing_turned.test.ts |
+| 9 | 85 | `!` to `` | CAUGHT | 17 | facing_turned.test.ts |
+| 10 | 87 | `&&` to `\|\|` | CAUGHT | 46 | iron_snares_wall.test.ts |
+| 11 | 87 | `-` to `+` | CAUGHT | 16 | iron_snares_wall.test.ts |
+| 12 | 88 | `!==` to `===` | CAUGHT | 16 | iron_snares_wall.test.ts |
+| 13 | 88 | `&&` to `\|\|` | CAUGHT | 17 | iron_snares_wall.test.ts |
+| 14 | 88 | `+` to `-` | CAUGHT | 16 | iron_snares_wall.test.ts |
+| 15 | 97 | `===` to `!==` | CAUGHT | 14 | iron_snares_wall.test.ts |
+| 16 | 97 | `\|\|` to `&&` | CAUGHT | 25 | contract3.test.ts |
+| 17 | 97 | `===` to `!==` | STOOD | 58 |  |
+| 18 | 99 | `-` to `+` | STOOD | 57 |  |
+| 19 | 102 | `+` to `-` | STOOD | 57 |  |
+| 20 | 102 | `-` to `+` | STOOD | 57 |  |
+| 21 | 102 | `/` to `*` | STOOD | 58 |  |
+| 22 | 111 | `+` to `-` | CAUGHT | 17 | reads.test.ts |
+| 23 | 114 | `<` to `<=` | STOOD | 58 |  |
+| 24 | 161 | `false` to `true` | CAUGHT | 17 | reads.test.ts |
+| 25 | 164 | `===` to `!==` | CAUGHT | 17 | reads.test.ts |
+| 26 | 164 | `&&` to `\|\|` | CAUGHT | 16 | reads.test.ts |
+| 27 | 164 | `+` to `-` | CAUGHT | 31 | iron_snares.test.ts |
+| 28 | 202 | `<` to `<=` | CAUGHT | 50 | windup_tells.test.ts |
+| 29 | 214 | `&&` to `\|\|` | CAUGHT | 29 | iron_snares.test.ts |
+| 30 | 220 | `&&` to `\|\|` | TIME | 240 |  |
+| 31 | 220 | `*` to `/` | CAUGHT | 17 | iron_snares.test.ts |
+| 32 | 226 | `-` to `+` | STOOD | 58 |  |
+| 33 | 226 | `*` to `/` | CAUGHT | 17 | reads.test.ts |
+| 34 | 227 | `<` to `<=` | CAUGHT | 21 | contract3.test.ts |
+| 35 | 227 | `*` to `/` | CAUGHT | 29 | iron_snares.test.ts |
+| 36 | 227 | `\|\|` to `&&` | CAUGHT | 16 | iron_snares.test.ts |
+| 37 | 229 | `+` to `-` | CAUGHT | 22 | contract3.test.ts |
+| 38 | 229 | `-` to `+` | STOOD | 57 |  |
+| 39 | 234 | `===` to `!==` | CAUGHT | 25 | contract3.test.ts |
+| 40 | 234 | `&&` to `\|\|` | CAUGHT | 17 | contract3.test.ts |
+
+#### the_wild_hunt.ts: the 40 places
+
+| # | line | sign | verdict | s | first red file |
+|---|---|---|---|---|---|
+| 1 | 58 | `===` to `!==` | CAUGHT | 34 | the_wild_hunt.test.ts |
+| 2 | 66 | `false` to `true` | CAUGHT | 59 | aim_hold_windup.test.ts |
+| 3 | 68 | `+` to `-` | CAUGHT | 30 | reads.test.ts |
+| 4 | 69 | `+` to `-` | CAUGHT | 36 | the_wild_hunt.test.ts |
+| 5 | 70 | `<` to `<=` | CAUGHT | 17 | the_wild_hunt.test.ts |
+| 6 | 72 | `>=` to `>` | CAUGHT | 17 | the_wild_hunt.test.ts |
+| 7 | 76 | `-` to `+` | CAUGHT | 35 | the_wild_hunt_wall.test.ts |
+| 8 | 79 | `*` to `/` | CAUGHT | 35 | the_wild_hunt.test.ts |
+| 9 | 79 | `*` to `/` | CAUGHT | 16 | the_wild_hunt.test.ts |
+| 10 | 80 | `>` to `>=` | STOOD | 58 |  |
+| 11 | 95 | `!==` to `===` | CAUGHT | 35 | the_wild_hunt.test.ts |
+| 12 | 95 | `!` to `` | CAUGHT | 17 | the_wild_hunt.test.ts |
+| 13 | 95 | `&&` to `\|\|` | CAUGHT | 16 | the_wild_hunt.test.ts |
+| 14 | 95 | `&&` to `\|\|` | CAUGHT | 17 | the_wild_hunt.test.ts |
+| 15 | 97 | `max` to `min` | CAUGHT | 16 | the_wild_hunt.test.ts |
+| 16 | 97 | `min` to `max` | CAUGHT | 18 | the_wild_hunt.test.ts |
+| 17 | 101 | `*` to `/` | CAUGHT | 13 | the_wild_hunt.test.ts |
+| 18 | 102 | `*` to `/` | CAUGHT | 26 | facing_turned.test.ts |
+| 19 | 132 | `!` to `` | CAUGHT | 17 | facing_turned.test.ts |
+| 20 | 136 | `&&` to `\|\|` | STOOD | 57 |  |
+| 21 | 136 | `===` to `!==` | CAUGHT | 34 | the_wild_hunt.test.ts |
+| 22 | 136 | `>=` to `>` | CAUGHT | 17 | the_wild_hunt.test.ts |
+| 23 | 144 | `>` to `>=` | STOOD | 58 |  |
+| 24 | 146 | `&&` to `\|\|` | CAUGHT | 45 | the_wild_hunt.test.ts |
+| 25 | 146 | `>` to `>=` | CAUGHT | 17 | the_wild_hunt_wall.test.ts |
+| 26 | 151 | `>` to `>=` | CAUGHT | 22 | contract3.test.ts |
+| 27 | 151 | `&&` to `\|\|` | CAUGHT | 17 | contract3.test.ts |
+| 28 | 151 | `===` to `!==` | CAUGHT | 35 | the_wild_hunt.test.ts |
+| 29 | 154 | `===` to `!==` | CAUGHT | 14 | the_wild_hunt.test.ts |
+| 30 | 154 | `&&` to `\|\|` | CAUGHT | 13 | the_wild_hunt.test.ts |
+| 31 | 154 | `&&` to `\|\|` | CAUGHT | 13 | the_wild_hunt.test.ts |
+| 32 | 154 | `!` to `` | CAUGHT | 17 | the_wild_hunt.test.ts |
+| 33 | 181 | `>` to `>=` | CAUGHT | 16 | the_wild_hunt.test.ts |
+| 34 | 181 | `false` to `true` | CAUGHT | 13 | the_wild_hunt.test.ts |
+| 35 | 185 | `&&` to `\|\|` | CAUGHT | 17 | the_wild_hunt.test.ts |
+| 36 | 185 | `+` to `-` | CAUGHT | 16 | the_wild_hunt.test.ts |
+| 37 | 185 | `*` to `/` | STOOD | 57 |  |
+| 38 | 186 | `true` to `false` | CAUGHT | 27 | contract3.test.ts |
+| 39 | 214 | `===` to `!==` | CAUGHT | 54 | the_wild_hunt_mark.test.ts |
+| 40 | 215 | `-` to `+` | CAUGHT | 13 | the_wild_hunt_mark.test.ts |
+
+
 ## THE SWEEP OF THE WEAPONS' OWN RULES (wh29): 80 SMALL CHANGES, 53 CAUGHT, 27 STOOD, 27 HELD, ONE HEAD b3f193d8 OVER MAIN caf5e0f3; AND O2886's FAILING TEST 03445df3 (Dec 10, 2026, 6:16 PM MT)
 
 Asked by the lead (wh29, 5:28 PM): "Take a sample of 40 small changes, by a seed you name, of each of the two
