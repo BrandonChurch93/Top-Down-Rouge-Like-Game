@@ -2,6 +2,77 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 91: the Houndmaster's withdrawal rides pinned anew on the join of the fifth round (a pin, no fault); the lash's strike cut by a warning held on a made ride; the test of turning, and how little of the 54 it catches (Dec 10, 2026, written 8:39 PM Mountain Time, clock read)
+
+HEADS. agent/elites-hound-pin-5 a50bc4a61f90a13c6ad66f039b3fdd3ae9358ef6 (tree 566a5350ff5356302d94136db4fdc5b44f8fed6e;
+one commit, one parent aab567c12d10895effef722df300c27f1e3c8214, one test file). agent/elites-sweep
+d52e0b72a8d8316c7d95d8035a3e52667028e87f (two commits over 93256c6f, 11 over main caf5e0f3; two new test
+files, no src). A LISTED HEAD MOVED: 93256c6f to d52e0b72.
+
+1. THE LANDING BUILDER'S RED of 8:01 PM (tests/sim/integration/houndmaster-withdrawal-ride.test.ts, 1 red of
+20 on the join afdbda1a + aab567c1, l.278, "expected null to be 'Chain-Collar Lash, Houndmaster'").
+MEASURED on aab567c1, the file alone, 8:08:28 to 8:09:33 PM: 1 failed, 19 passed; the red is the first ride
+(LA1.6, seed 20261203). A PIN: he is alive at the warning, in no card; every clause of the rule on both
+rides and the six of the return were green.
+MEASURED by a probe of 24 rides on that tree (a throwaway file, run and removed; 8:09:44 to 8:22:23 PM):
+  stander: LA1.6 first seed dead before the warning; LA1.6 second seed alive in no card (hp 895.63 of
+    1123.93), back 30 steps after the fight with that health; LA1.7 first seed dead; LA1.7 second seed alive
+    in no card, the fight not over in the ride; LA1.8 first seed in the lash's recovery, no hazard; LA1.8
+    second seed in the lash's tell, one hazard (the file's second ride, unmoved); LA1.9 both seeds alive in
+    no card.
+  fighter: dead before the warning on all eight.
+  kiter: alive in no card on all eight, two elites held; on LA1.6 both seeds he is back 60 steps after the
+    fight (the second of two held).
+No ride cuts a lash's strike, none a Kennel Call. So the first ride now says what it meets (alive between
+two cards, no hazard of his standing) and stays the ride of the return; its first clause also asks that he
+is on the field. MEASURED on a50bc4a6's tree, the file alone, 8:29:42 to 8:30:42 PM: 20 passed, 0 failed;
+tsc 0, skips --check 0, plan-values --check 0.
+The pins of this file have now moved twice with a round: Dec 9 (made); the join 932aadc7 (ccc66c5d, the
+weapons' ecc733f9); the join of the fifth round (the rider and field builder's bf290bc3, STATED by him).
+NOT RUN on the new pins: the throwaway reds of Dec 9.
+ONE THING CHASED, NO FAULT: the stander on LA1.9, first seed, was held and did not come back inside the
+ride though the fight was over at tick 17693. MEASURED (the same throwaway file): the tick stands at 17693
+for the ride's last 307 steps under two level-up hands shown at the fight's end (State.run.overlay, hands
+13 and 14); the director's returnAt is 17723, not yet reached. The ride's bound is in steps, the gap in
+ticks.
+
+2. THE LASH'S STRIKE CUT BY A WARNING was on no ride after the pin; el36 (a) did not cover it, since no bed
+held it for his lash. Now held: tests/sim/enemies/elites/lash-strike-withdrawn.test.ts (2 tests, the way of
+field-cleared.test.ts and of kennel-call-withdrawn.test.ts of the join: the first elite made due, the
+knight's weapons taken away, the warning made due on the first tick the lash stands in its strike with a
+live hazard; a view of 1 by name). MEASURED 8:34:53 PM: 2 passed; LA1.2, the strike stood on tick 339 to
+end on 353, the warning began on 340, he withdrew on it, the ring locked 180 ticks after.
+SHOWN RED on the file as it stands (two throwaway changes of src/sim/enemies/index.ts, another owner's
+file, for one run each in my own checkout, committed nowhere, put back and compared equal with a kept
+copy; 8:35:09 and 8:35:12 PM): no leave() at a withdrawal: 1 failed of 2, "he is off the field"; the hand's
+own leave left out: 1 failed of 2, "nothing of his is on the field: expected [ 'live of "Chain-Collar
+Lash"' ] to deeply equal []". The control was green both times.
+NO HIT OF THE KNIGHT IS ASKED there: on the first draft of the ride (the settings' own view) a hound grazed
+him inside the strike and the lash did not hit him; the control is the hazard that stays live.
+
+3. THE TEST OF TURNING, tests/sim/enemies/elites/turned.test.ts (125 tests): each of the 32 plays ridden as
+laid and again moved off the origin and turned (a quarter; a 3-4-5 turn off both axes), plain and veteran;
+the body's place, pace, facing and act, the other bodies, the hazards' shapes and lines compared on every
+tick, the beats or the hits at the end. The Judicator's two cards are the ground's (ENEMIES-elites.md
+l.507, l.508, l.519): a quarter only, matched as a set. The rider is scaled a little inside
+(1 - 2 ** -10) so that no ride stands on an exact edge.
+ITS POWER, MEASURED 7:58:14 to 8:08:03 PM against the 54 changes that stood in the seven sweeps, this file
+alone: 7 turned red (cards.ts 862, 1192, 1397, 1451, 1456; play.ts 1441, 1884), 41 stayed green, 6 were
+not laid by the tool (their line is found 0 or several times). src was put back and compared equal with
+the kept copies after it. So it holds turning; it is weak against the edges and the lists, as the kinds
+named in ELITES 90 said it would be.
+
+MEASURED on d52e0b72's tree, 8:37:12 to 8:37:59 PM: tests/sim/enemies/elites and tests/engine-math.test.ts
+(the real-loop and soak files left out): 66 files, 3089 passed, 0 failed, 1 skipped. tsc 0 (8:37 PM),
+skips --check 0, plan-values --check 0 (8:38 PM).
+
+A BREACH OF MINE: at about 8:02 PM one `git show` of a blob of the join was typed without
+GIT_NO_LAZY_FETCH=1 beside the power measure (one blob fetched lazily). Files of other heads were read by
+gh api after it.
+
+PICKS: none in src. NOT RUN: the whole npm test, the build, the real-loop and soak files of my folder, any
+file of the join but the one named.
+
 ## ELITES 90: a seventh sweep (seed 7) of thirty changes: 25 caught, 5 stood; three now red on their own change, two change nothing (one fact held, one said twice) (Dec 10, 2026, written 7:51 PM Mountain Time, clock read)
 
 The lead's el38: YES to a seventh starting number of play.ts by the same rule; "after the seventh, one line
