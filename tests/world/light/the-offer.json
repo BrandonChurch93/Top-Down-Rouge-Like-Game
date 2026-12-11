@@ -16,10 +16,17 @@
  "without": "nolight",
  "offered": false,
  "whyNotOffered": "fb53: 'Until (a) holds the light stays not offered'. Level 5 reads over the bar with no light at all; that cure is the effects painter's and comes first.",
+ "theRidesAreOlderThanMains": "MEASURED Dec 11, 2026, 8:08 AM MT at the host, after the effects painter's mail of 8:06 AM MT: both stretches below were ridden on the stored rides as they stand in this seat's tree (117 commits over and 1,282 behind main 567ee9a466656a93f6da0c69238ac5473a6f54e5). On that main both files are OTHER rides, stored anew (their git blobs are named with each stretch). So what this file says of (b) holds on the rides named here by their bytes and is NOT MEASURED on main's rides: the page of this tree cannot ride them, its rules are older. The crowd of level 5 that reads over the bar with no light is in no stored ride of that main. To be ridden anew, with main's rules under this seat's page: the first level at steps 11044 to 11223 of main's ride, and level 5 at the stretch the effects painter names (his pick of 8:06 AM MT: steps 19084 to 19263 of main's ride).",
  "stretches": [
   {
    "level": "LA1.1",
    "ride": "judged/la1-1-none-seed-20261202-wide.json",
+   "rideSha256": "692119f4c7bdfef68226b7f8ba753c6e64681d20db04e0866d82c6257e4bda0c",
+   "rideGitBlob": "6ae0d7ada38dcd675479c3d6d200c4098d624cd8",
+   "rideOnMain567ee9a4": {
+    "gitBlob": "100c4fda1354bfdb36a2071f2a6344544a938a8e",
+    "said": "47,742 steps, cleared; on that main another ride of 47,754 steps by the effects painter (STATED), in which steps 11044 to 11223 stand and which he measured"
+   },
    "steps": [
     11044,
     11223
@@ -30,6 +37,12 @@
   {
    "level": "LA1.5",
    "ride": "judged/la1-5-none-seed-20261202-wide.json",
+   "rideSha256": "bc09adaf05140ab4f4542831f968c5b446bb456e7ffdf833b056098bc6d5806b",
+   "rideGitBlob": "1e01226db96a7307596a902637825f2605a536d1",
+   "rideOnMain567ee9a4": {
+    "gitBlob": "519c764c6a3355646e736592d9599109df9b2e40",
+    "said": "44,514 steps, cleared; on that main another ride of 19,321 steps in which the knight dies, by the effects painter (STATED): steps 25595 to 25774 are NOT in it"
+   },
    "steps": [
     25595,
     25774
