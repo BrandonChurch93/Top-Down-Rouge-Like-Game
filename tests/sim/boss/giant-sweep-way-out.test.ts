@@ -1,0 +1,190 @@
+// THE SWEEP OF CHANGES OVER THE GIANT OF LEVEL 1, SWEEP 2 (the keeper's row O3041; the lead's br192 of
+// Dec 11, 2026): three lines of the way-out check (src/sim/boss/index.ts) that a change stood on through
+// the lists, each held here by a scene that turns red with that change (MEASURED, see the record). Tests
+// alone; no line of src. The check is asked through the frame's own hand (FRAME.wayOut), as a role asks it.
+//
+// 1. THE TICK HE SETS OUT AFTER THE SHOVE (kit/addenda/008-a-boss-over-the-knight.md rule 3: the way out of
+//    the body is the shove's own, "the check never counts him clear sooner than the game's own movement
+//    brings him clear"; game-plan/ENEMIES-bosses.md l.144 "by a path clear of ... every mark live then"). A
+//    knight who lies over the boss's body is at the end of the shove's way after the ticks of that way, and
+//    his ride on begins then. The sweep's change counted his ride from that many ticks BEFORE the lock
+//    (`now + shoved` to `-`): a blow that begins to hurt on the end of the shove's way just as he comes there
+//    was ridden out of before he had come. The scenes: no blow, a way; a blow from the tick after he comes
+//    there, none; the same blow begun only after a ride from there is clear of it, a way.
+//
+// 2. A BLOW HE IS CAUGHT IN, WAITED OUT WHERE HE STANDS (the lead's yes of Dec 7, 2026, 12:48 PM MT, Q2, and
+//    his ruling of 8:19 PM MT, as src/sim/boss/index.ts wayOutOf holds them: "he may wait where he stands and
+//    set out on the tick before a shape read by its ticks ends"; a blow he is caught in "refuses neither his
+//    wait in it nor his ride OUT of it"). A knight who needs no ride, under a blow that hurts from the lock
+//    and ends inside his reach: he waits it out, and his stand from the tick it hurts no more is clear. The
+//    sweep's change read his stand from two ticks sooner (`timed.out + i + 1` to `- 1`), the last ticks of
+//    the blow he waited out, and refused him. The scenes: no blow, a way; the blow that ends in his reach, a
+//    way; one that ends a few ticks past his reach, none; one that hurts through the strike, none.
+//
+// 3. THE ROUND OF A FAN'S FAR CORNER (ENEMIES-bosses.md l.144, "at least boss_safe_gap_L ... wide between two
+//    danger marks": the centre of a clear disk keeps half that from the mark). Past a far corner of a fan the
+//    ground nearer the corner than that is neither the arc's nor the side's: the nearest clear place lies on
+//    the round of that corner. The sweep's change laid the round of one corner elsewhere (`e2.x * fan.rOuter`
+//    to `/`), and nothing asked for a knight who stands there. The scenes: at each far corner of a fan turned
+//    three ways, a knight on the line that halves the corner; with the reach that gets him to the round and
+//    not to the next nearest clear place, a way; with less than gets him to the round, none.
+//
+// No number of the game is typed: every size is a share of the reach, of the knight's hurt circle, of the
+// boss's body or of a width of the settings. The angles are the test's own, off the axes so that both parts
+// of every place count.
+import { describe, expect, it, vi } from 'vitest';
+import { FRAME } from '../../../src/sim/boss/index';
+import { NO_MAKER, addHazard } from '../../../src/sim/contract/index';
+import type { BossFight, Ctx, Enemy, Hazard, HazardShape, Shape, State, Vec } from '../../../src/sim/contract/index';
+import { at, bossFixture, enter } from './helpers';
+import type { BossFixture } from './helpers';
+
+/** The limit of a test of this file, in ms: a few fixtures of the real loop on a loaded machine; no number of the game. */
+const SCENES_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: SCENES_LIMIT_MS });
+
+const TURN = 2 * Math.PI;
+/** The tell of a scene with a ride in it, in reach margins: long enough for a ride with ticks to spare. A length of the test. */
+const TELLS = 5;
+/** A few ticks either side of a tick the test works out: what a rounding may move. A slack of the test. */
+const FEW = 3;
+/** The turns of the scenes, in radians: none on an axis or a diagonal. The test's own. */
+const ANGLES = [1 / 3, TURN / 4 + 1 / 5, (TURN * 5) / 8 + 1 / 7] as const;
+
+const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
+
+interface Scene {
+  f: BossFixture;
+  body: Enemy;
+  fight: BossFight;
+  ring: { x: number; y: number; r: number };
+  now: number;
+  stride: number;
+  hurt: number;
+  margin: number;
+  speed: number;
+  /** Half boss_safe_gap_L: what the centre of a clear disk keeps from a mark. */
+  fromDamage: number;
+  /** Half way_out_clear_L: how near that centre his pivot must come. */
+  half: number;
+}
+
+/** The giant's fight of the fixture's level, its ring locked, the boss set at a place. */
+function scene(bossAt: (ring: { x: number; y: number; r: number }) => Vec): Scene {
+  const f = bossFixture();
+  const body = enter(f, 0);
+  const fight = f.state.boss!;
+  const ring = fight.ring!;
+  body.pos = bossAt(ring);
+  body.prev = { ...body.pos };
+  const n = f.data.number;
+  return {
+    f, body, fight, ring, now: f.state.clock.tick, stride: n('knight_ride_speed_L_s') / f.data.stepHz, hurt: n('rider_hurt_radius_L'),
+    margin: n('boss_reach_margin_s'), speed: n('knight_ride_speed_L_s'), fromDamage: n('boss_safe_gap_L') / 2, half: n('way_out_clear_L') / 2,
+  };
+}
+
+/** A shape of another body that hurts on the ticks from `from` up to and not on `to`. */
+function blow(s: Scene, shape: HazardShape, from: number, to: number): Hazard {
+  return addHazard(s.f.state, {
+    ownerId: NO_MAKER, owner: 'enemies', attack: 'a blow of the test', class: 'Graze', phase: from <= s.now ? 'live' : 'tell',
+    shape, liveAt: from, endAt: to, once: false, own: {},
+  });
+}
+
+describe("the way-out check by time: the knight over the boss's body, and the blow he waits out (ENEMIES-bosses.md l.144; addendum 008 rule 3)", () => {
+  it("his ride on from the end of the shove's way begins when he has come there: a blow that hurts there from the tick after refuses him, and the same blow begun after a ride from there is clear of it does not", () => {
+    for (const turn of ANGLES) {
+      const lay = (which: 'no blow' | 'as he comes' | 'after he is clear'): boolean => {
+        const s = scene((ring) => at(ring, turn, ring.r / 4));
+        const tellS = s.margin * TELLS;
+        const reach = (tellS - s.margin) * s.speed;
+        // The handed mark lies across the ring from the boss: he is clear of it where the shove sets him.
+        const far = at(s.ring, turn + TURN / 2, s.ring.r / 2);
+        const mark: Shape = { kind: 'circle', x: far.x, y: far.y, r: reach / 4 };
+        // He lies over the body, half its radius from its middle, on a line off the axes.
+        const knight = at(s.body.pos, turn + TURN / 3, s.body.radius / 2);
+        const way = (s.f.ctx.modules.rider as { shoveWay?: (state: State, ctx: Ctx, body: unknown, from?: Vec) => { at: Vec; far: number } | null }).shoveWay!(s.f.state, s.f.ctx, s.body, knight)!;
+        const ticks = Math.ceil(way.far / s.stride);
+        const r = s.hurt / 4;
+        // The strides of a ride from the blow's middle to where his hurt circle is clear of it.
+        const clearOfIt = Math.ceil((r + s.hurt) / s.stride);
+        // The blow does not lie over him at the lock: he is not caught in it.
+        expect(away(way.at, knight), which).toBeGreaterThan(r + s.hurt + s.stride);
+        // The scene has the ticks for it: the shove's way, the ride clear of the blow and on to a clear place.
+        expect((ticks + clearOfIt + FEW * 2) * s.stride + r + s.fromDamage, which).toBeLessThan(reach);
+        const strike = s.now + s.f.ctx.ticks(tellS);
+        if (which === 'as he comes') blow(s, { kind: 'circle', x: way.at.x, y: way.at.y, r }, s.now + ticks + 1, strike + 1);
+        if (which === 'after he is clear') blow(s, { kind: 'circle', x: way.at.x, y: way.at.y, r }, s.now + ticks + clearOfIt + FEW, strike + 1);
+        return FRAME.wayOut(s.f.state, s.f.ctx, s.fight, knight, tellS, [mark]);
+      };
+      expect(lay('no blow'), `turn ${turn}`).toBe(true);
+      expect(lay('as he comes'), `turn ${turn}`).toBe(false);
+      expect(lay('after he is clear'), `turn ${turn}`).toBe(true);
+    }
+  });
+
+  it('a knight who needs no ride waits out a blow he is caught in where it ends inside his reach, and his stand is read from the tick it hurts no more; one that ends past his reach, or hurts through the strike, refuses him', () => {
+    for (const turn of ANGLES) {
+      const lay = (which: 'no blow' | 'ends in his reach' | 'ends past his reach' | 'through the strike'): boolean => {
+        const s = scene((ring) => at(ring, turn + TURN / 2, ring.r / 2));
+        const middle = at(s.ring, turn, s.ring.r / 4);
+        const mark: Shape = { kind: 'circle', x: middle.x, y: middle.y, r: s.fromDamage };
+        // He stands outside the mark, nearer the nearest clear place than his pivot must come to it: no ride is owed.
+        const knight = at(middle, turn + TURN / 2 + 1 / 7, s.fromDamage * 2 + s.half / 2);
+        // His reach: the ticks of the wait and half a stride, less than one stride of a ride after it.
+        const tellS = s.margin + (FEW + 1 / 2) / s.f.data.stepHz;
+        const on: HazardShape = { kind: 'circle', x: knight.x, y: knight.y, r: s.hurt };
+        if (which === 'ends in his reach') blow(s, on, s.now - 1, s.now + FEW + 1);
+        if (which === 'ends past his reach') blow(s, on, s.now - 1, s.now + FEW + 1 + FEW);
+        if (which === 'through the strike') blow(s, on, s.now - 1, s.now + s.f.ctx.ticks(tellS) + 1);
+        return FRAME.wayOut(s.f.state, s.f.ctx, s.fight, knight, tellS, [mark]);
+      };
+      expect(lay('no blow'), `turn ${turn}`).toBe(true);
+      expect(lay('ends in his reach'), `turn ${turn}`).toBe(true);
+      expect(lay('ends past his reach'), `turn ${turn}`).toBe(false);
+      expect(lay('through the strike'), `turn ${turn}`).toBe(false);
+    }
+  });
+});
+
+describe("the way out past a far corner of a fan (ENEMIES-bosses.md l.144: the centre of a clear disk keeps boss_safe_gap_L / 2 from the mark)", () => {
+  it('a knight past a far corner of a fan, nearer the corner than the clear distance: the nearest clear place lies on the round of that corner; with the reach for it he has a way, with less he has none; both corners, the fan turned three ways', () => {
+    /** The fan of the test: its length in clear distances, its half angle a share of a turn, and how far past the corner he stands, a share of the clear distance. */
+    const LONG = 3;
+    const HALF_ANGLE = TURN / 12;
+    const PAST = 1 / 4;
+    for (const dir of ANGLES) {
+      for (const corner of [-1, 1] as const) {
+        const s = scene((ring) => at(ring, dir + TURN / 2, ring.r / 2));
+        const rOuter = s.fromDamage * LONG;
+        // The fan's point lies behind the ring's middle, the boss behind that: its far corners lie in the open floor.
+        const o = at(s.ring, dir + TURN / 2, rOuter / 2);
+        const fan: Shape = { kind: 'sector', x: o.x, y: o.y, rInner: 0, rOuter, dir, halfAngle: HALF_ANGLE };
+        // The side that ends in this corner, as a line from the point, and the way square to it out of the fan.
+        const along = at({ x: 0, y: 0 }, dir + corner * HALF_ANGLE, 1);
+        const outOf = at({ x: 0, y: 0 }, dir + corner * (HALF_ANGLE + TURN / 4), 1);
+        const tip = { x: o.x + along.x * rOuter, y: o.y + along.y * rOuter };
+        // He stands past the corner on the line that halves it: beyond the arc and beyond the side.
+        const halves = { x: (along.x + outOf.x) / Math.SQRT2, y: (along.y + outOf.y) / Math.SQRT2 };
+        const past = s.fromDamage * PAST;
+        const knight = { x: tip.x + halves.x * past, y: tip.y + halves.y * past };
+        const what = `the fan turned ${dir}, corner ${corner}`;
+        // The ride to the round of the corner, and to the next nearest clear places: the arc's and the side's, each grown by the clear distance.
+        const toRound = s.fromDamage - past - s.half;
+        const toNext = s.fromDamage - past / Math.SQRT2 - s.half;
+        const between = (toNext - toRound) / 2;
+        // The scene is what it says: the round is the nearer by more than a rounding, and a ride is owed for it.
+        expect(between, what).toBeGreaterThan(s.stride / 4);
+        expect(toRound - between, what).toBeGreaterThan(0);
+        // The round's own place lies on the floor and clear of the boss's body.
+        const place = { x: tip.x + halves.x * s.fromDamage, y: tip.y + halves.y * s.fromDamage };
+        expect(away(place, s.ring), what).toBeLessThan(s.ring.r - s.half - s.stride);
+        expect(away(place, s.body.pos), what).toBeGreaterThan(s.body.radius + s.half + s.stride);
+        const asked = (ride: number): boolean => FRAME.wayOut(s.f.state, s.f.ctx, s.fight, knight, s.margin + ride / s.speed, [fan]);
+        expect(asked(toRound + between), what).toBe(true);
+        expect(asked(toRound - between), what).toBe(false);
+      }
+    }
+  });
+});

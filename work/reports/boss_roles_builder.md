@@ -101,6 +101,96 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 2 OVER THE GIANT OF LEVEL 1: 42 CHANGES, 37 CAUGHT, 5 STOOD, FOUR OF THEM HELD NOW BY TESTS; THE SEARCH OF SWEEP 1'S TEST MADE TRUE TO "NO PATH" (the lead's br192 and br195, Dec 11, 2026; written 5:04 AM MT, Dec 11, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (the section below), unchanged but for
+the lists: list 1, 87 files; list 2, 262 files (sweep 1's new test rode in it). The 47 slowest files of the
+folder and every test outside `tests/sim/boss` are NOT RUN under a change: STOOD means stood through 349
+of the folder's files and tsc. With `--bail=1` the catching test of list 2 is not kept.
+
+SWEEP 2, MEASURED, alone on my machine: a run of 4:08 AM MT was stopped by my hand after 2 changes (a list
+of mine had lost a line's end; put right; both rows are whole and are counted), then 4:09:24 to 4:51:52 AM
+MT, 40 changes. After every change the file was put back and compared with the kept copy (cmp); at the end
+`index.ts`, `kit.ts`, `beats.ts` the same bytes, `git status` empty.
+42 changes (index.ts 39, kit.ts 1, beats.ts 2); CAUGHT 37 (list 1: 32; list 2: 4; tsc alone: 1, l.2405
+`||` to `&&`, "Argument of type '\"\"' is not assignable"); timed out 0; STOOD 5.
+
+THE FIVE THAT STOOD (all in `src/sim/boss/index.ts`; each read, each either held by a test shown RED with
+that one change and green without, or probed before "changes nothing" is said).
+1. l.1042, sightLines, `const dy = c.y - from.y;` to `+`: one part of the way from the knight to a prop's
+   round end. It stood because the scenes of sweep 1's test lay on the x axis, where that part is nothing.
+   HELD NOW: the scenes of `giant-sweep-sight-lines.test.ts` test 1 lie on a line turned 5/16 rad off the
+   axis (the test's own angle). RED with the change ("rider 2, a small prop, turn 1, gap 4: expected false
+   to be true"); sweep 1's change of l.1046 is RED on the turned scenes as before.
+2. l.1211, wayOutOf, `const set = now + shoved;` to `-`: the tick a knight who lay over the boss's body
+   sets out from the end of the shove's way. With the change his ride on is counted from that many ticks
+   BEFORE the lock. HELD NOW: `giant-sweep-way-out.test.ts` test 1: a blow on the end of the shove's way
+   that hurts from the tick after he comes there refuses him; the same blow begun after a ride from there
+   is clear of it does not; no blow, a way. RED with the change ("expected true to be false").
+3. l.1449, placeOf, `for (let tick = timed.out + i + 1; ...` to `i - 1`: the first tick of his stand at
+   the ride's end. With the change the two ticks before are read too. HELD NOW: the same file, test 2: a
+   knight who needs no ride, under a blow he is caught in that ends inside his reach, waits it out (the
+   lead's yes of Dec 7, 12:48 PM MT, Q2, as wayOutOf holds it) and has a way; one that ends a few ticks
+   past his reach, or hurts through the strike, refuses him. RED with the change ("expected false to be
+   true").
+4. l.1587, fanMark, `x: o.x + e2.x * fan.rOuter` to `/`: where the round of a fan's far corner lies. HELD
+   NOW: the same file, test 3: a knight past a far corner of a fan, a quarter of the clear distance from
+   it on the line that halves the corner; with the reach that gets him to the round and not to the next
+   nearest clear place, a way; with less, none; both corners, the fan turned three ways. RED with the
+   change ("the fan turned 0.33, corner 1: expected false to be true").
+5. l.606, toward (the ring's shown offset glides to its place), `if (d <= step)` to `<`: CHANGES NOTHING
+   FOUND. It turns only where the way left equals the step to the last bit; there the other branch gives
+   `from + (dx / d) * step`, the same place but for a last bit, and the tick after it is the place itself.
+   PROBED before said: the 24 rides of sweep 1's probe, the hash of the boss (the shown offset in it), the
+   enemies, the hazards, the knight and the events of every tick the same with and without. No test laid:
+   `toward` is not handed out and the plan gives an equality no side. STATED, not proved for every ride.
+
+THE SEARCH OF SWEEP 1'S TEST, MENDED ON THE BOSS BUILDER'S LINE (his mail of 4:52 AM MT). He MEASURED,
+with a first cure of his row O3090 in his tree, that clause (a) of test 1 ("no way at all: the cry is not
+told") would turn red in 8 scenes with the Long solid across, and showed why: my search rode straight at a
+place and was slid by moveRound, which keeps only the part of a stride along the edge; a knight steered
+along the edge loses none. So (a) held "no straight-steered ride", not "no path". His ask was mine to
+pick: (a) by a search that steers along the edge, or (a) off the Long solid.
+MY PICK, with its reason: the first, made stronger. A way round the prop is now counted as short as a line
+drawn taut round the prop grown by his body (96 points on its edge; the shape they make lies inside it, so
+no ride of his, steered how he will, is shorter). "No way" is then no path at all, and (a) can never clash
+with a module that finds a true path. The slid ride is gone from the file. What it costs: (a) is asked
+of fewer scenes. STATED (a probe copy of the file that counts; the test itself asks only that each kind
+is seen): of the 360 scenes, 210 told and 150 not told on the true tree; no way at all in 20 (19 with the
+Long solid across, 1 medium); a straight clear place in 142 (small 63, medium 57, long 22); a way round
+the prop alone in 93. None of his 8 scenes is called shut now, nor open: they lie on the search's edge.
+OF THE 93, THE MODULE DOES NOT TELL THE CRY IN 28 (Long solid across 13, small 10, medium 5): each has a
+way round the prop by more than the search's width of 1/8 L. That is his row O3090 (the lead's ruling "a
+path is any path", cure his, a mover), wider than the 5 I named at 4:08 AM by the weaker search; said to
+him in one line with the list's place. Test 1 asks nothing of them and sets no number to pass over them:
+when his cure lands, clause (c) can be turned into "the cry is told" by its owner's word.
+Test 1 took 5.4 s in the red tool's run of the true tree (MEASURED there, one run).
+
+THE TESTS LAID OR CHANGED (mine; no number of the game typed; each file's time limit a named 240,000 ms):
+- `tests/sim/boss/giant-sweep-way-out.test.ts`, new, 3 tests (changes 2, 3, 4 above).
+- `tests/sim/boss/giant-sweep-sight-lines.test.ts`, changed: the scenes turned off the axis (change 1);
+  the way round a prop by the taut line (the mend above). Still 2 tests.
+MEASURED with my red tool (one change, the two files run, src back by cmp each time): the true tree, 5
+passed, 0 failed; with l.1211 changed, way-out test 1 failed alone; with l.1449, way-out test 2 alone;
+with l.1587, way-out test 3 alone; with l.1042, sight-lines test 1 alone; with sweep 1's l.1046,
+sight-lines test 1 alone.
+
+PICKS of this piece (none a PICK of the plan in code; picks of my tests, said with their reason):
+(1) the taut line for clause (a), above; (2) change 5 is left without a test, as sweep 1's two equalities
+were; (3) the 28 scenes are no expected fail of mine: the row is O3090, its owner has it with a first cure in
+his tree, and a cure of his comes with its own failing test first; a second mark of the same row in my
+file would be one more thing for him to take out in his cure's sha (R47). Offered to him: a mark of mine
+if he wants one; clause (c) turned to "the cry is told" on his word when his cure lands.
+
+MEASURED on this head's tree, alone, 5:02:55 to 5:03:19 AM MT: `tsc --noEmit` 0; the two files, 5 passed,
+0 failed, 0 skipped; `node tools/skips.mjs --check` exit 0 (154 rows). NOT RUN on this head: the whole of
+`tests/sim/boss` (this head holds no merge; it differs from 9b63fffe by the two test files and this
+record), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no stored ride moved;
+no line of `src/`. Free disk: 3,422 MB.
+
+WHAT IS LEFT of the Giant of level 1: 397 of the 480 lines (index.ts 369, kit.ts 12, beats.ts 16). Sweep 3
+draws on; then the Ogre.
+
 ## J2: O3041, THE SWEEP OF CHANGES OVER THE BOSSES OF THE FIRST LAND: SWEEP 1, THE GIANT OF LEVEL 1 (the lead's br192 of 1:54 AM MT, Dec 11, 2026; written 4:08 AM MT, Dec 11, clock read)
 
 WHAT THE LEAD ASKED (br192): "On a scratch copy change one line of a boss module at a time, run the boss
