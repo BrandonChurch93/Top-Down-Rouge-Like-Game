@@ -7,16 +7,24 @@
 // above and inside the badge's box.
 // PICK (game-plan/SCREENS-run.md, Screen 21, names what a card holds and no height; src/ui/layouts stay byte for
 // byte the carry's, so the binder lays it, as the file itself lays the card whose sample tells two lines: the
-// room two lines high, the card taller by a line, the picture in the middle of the card's height still):
-// - the name's room grows to the lines the composer tells its words (src/ui/line-break.ts `linesTold`); what
-//   stands under the name in the card comes down by as much; what has no words and stands in the middle of the
-//   card's height (the picture, the light behind it) stays in the middle; the card is taller by as much;
-// - the cards of one row (one top and one height in the file) take the tallest's height, so a row stays even;
-// - a card under a card that grew comes down by as much;
+// room two lines high):
+// - the name's room grows to the lines the composer tells its words (src/ui/line-break.ts `linesTold`);
+// - the cards of one row (one top and one height in the file) give their names one room, the tallest's, so the
+//   words under the names of a row stand level;
+// - THE ROOM IS TAKEN INSIDE THE CARD FIRST. What the card shows under its name and in the name's column comes
+//   down in its order, each thing only as far as it is pushed: where the binder took a thing off (the mount's
+//   cue on every card, the closing line and its rule on most) the room it stood in is bare, and the push ends
+//   there, less the gap the file leaves under the thing over it; so too at the card's foot, down to the foot of
+//   the last thing the file lays there. SEEN on the built page of the first form, which made every card taller
+//   (the computer, two changes): the name hard under its picture and on the line under it, in a card whose lower
+//   third was bare, because the taller card would have passed NOT NOW;
+// - only what a card still lacks makes it taller, the cards of its row with it; a card under it comes down by as
+//   much; a thing with no words that stands in the middle of the card's height stays in the middle; a thing
+//   beside the name (the picture, where the words stand at its side) stays where it stood;
 // - where a card would then pass the first thing the file lays under the cards, or the foot of the ground that
 //   holds them all (the window's own layer), nothing is moved at all: the look stays the file's.
-// A room is never closed: a name of one line in a room of two stays as the file lays it.
-// With no table of widths yet (the app lays the screen again when it has come) nothing is moved.
+// A room is never closed. With no table of widths yet (the app lays the screen again when it has come) nothing
+// is moved.
 // To undo: return [] before the first line of `layNameRooms`.
 import { kids } from './bind';
 import type { LayoutElement, LayoutFile } from './layouts';
@@ -56,13 +64,47 @@ function needOf(name: Boxed, file: Pick<LayoutFile, 'shape' | 'text_scale'>): { 
   return { lines, by: Math.max(0, room - name.box[H]!) };
 }
 
-/** Give the name of every card of `elements` the room of its own lines; what was moved, for a test. */
+/** Whether a thing stands in the name's column: its middle across lies in the name's width (the light behind a picture beside the name reaches a hair into it, and is not of it). */
+const inColumn = (el: Boxed, name: Boxed): boolean => { const mid = el.box[X]! + el.box[W]! / HALF; return mid >= name.box[X]! - HAIR && mid <= name.box[X]! + name.box[W]! + HAIR; };
+/** What a card lays under its name and in the name's column, shown or taken off, down the card. */
+const underOf = (card: LayoutElement, name: Boxed): Boxed[] =>
+  kids(card).filter((el): el is Boxed => el !== name && boxed(el) && el.box[Y]! >= foot(name) - HAIR && inColumn(el, name)).sort((a, b) => a.box[Y]! - b.box[Y]!);
+
+/**
+ * Where a card finds `by` more room under its name: each thing it shows there with how far it comes down, and what
+ * the card lacks after its own bare room is used. A thing is pushed by the thing over it; the push ends in the room
+ * a thing taken off left bare (less the gap the file leaves under the thing over it) and at the card's foot (down
+ * to the foot of the last thing the file lays under the name).
+ */
+function pushed(card: LayoutElement, name: Boxed, by: number): { moves: { part: Boxed; by: number }[]; lack: number } {
+  const all = underOf(card, name);
+  const gapUnder = (at: number): number => { const next = all.find((el) => el.box[Y]! >= at - HAIR); return next === undefined ? 0 : next.box[Y]! - at; };
+  const moves: { part: Boxed; by: number }[] = [];
+  let over = foot(name), push = by;
+  for (const part of all) {
+    if (part.hidden === true) continue;
+    // A thing beside the one over it (their rooms meet up and down) comes down with it.
+    if (part.box[Y]! >= over - HAIR) push = Math.max(0, push - Math.max(0, part.box[Y]! - over - gapUnder(over)));
+    moves.push({ part, by: push });
+    over = Math.max(over, foot(part));
+  }
+  const last = Math.max(foot(name), ...all.map(foot));
+  return { moves, lack: Math.max(0, push - (last - over)) };
+}
+
+/** Give the name of every card of `elements` the room of its own lines; what was given room, for a test. */
 export function layNameRooms(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, isCard: (el: LayoutElement) => boolean, isBadge: (el: LayoutElement) => boolean): Roomed[] {
   const cards = elements.filter((el): el is Boxed => isCard(el) && el.hidden !== true && boxed(el));
-  const plan = cards.map((card) => { const name = nameOf(card, isBadge); return { card, name, need: name === null ? { lines: 0, by: 0 } : needOf(name, file) }; });
-  if (plan.every((p) => p.need.by <= HAIR)) return [];
-  // A row takes the most of its cards; a card stands lower by all the rows over it in its column.
-  const rowBy = (card: Boxed): number => Math.max(...plan.filter((p) => inRow(p.card, card)).map((p) => p.need.by));
+  const named = cards.map((card) => { const name = nameOf(card, isBadge); return { card, name, need: name === null ? { lines: 0, by: 0 } : needOf(name, file) }; });
+  if (named.every((p) => p.need.by <= HAIR)) return [];
+  // The names of a row have one room, the tallest's; each card finds it inside itself first.
+  const plan = named.map((p) => {
+    const room = Math.max(...named.filter((o) => o.name !== null && inRow(o.card, p.card)).map((o) => o.name!.box[H]! + o.need.by));
+    const by = p.name === null ? 0 : Math.max(0, room - p.name.box[H]!);
+    return { ...p, by, ...(p.name === null || by <= HAIR ? { moves: [], lack: 0 } : pushed(p.card, p.name, by)) };
+  });
+  // A row grows by the most its cards lack; a card stands lower by all the rows over it in its column.
+  const rowBy = (card: Boxed): number => Math.max(...plan.filter((p) => inRow(p.card, card)).map((p) => p.lack));
   const moves = plan.map((p) => {
     const over = plan.filter((o) => o.card !== p.card && meet(o.card, p.card) && foot(o.card) <= p.card.box[Y]! + HAIR);
     const rows = over.filter((o, i) => over.findIndex((q) => inRow(q.card, o.card)) === i);
@@ -78,24 +120,21 @@ export function layNameRooms(elements: LayoutElement[], file: Pick<LayoutFile, '
   const out: Roomed[] = [];
   for (const m of moves) {
     if (m.down > HAIR) down(m.card, m.down);
-    if (m.grows <= HAIR) continue;
     const tall = m.card.box[H]!;
-    if (m.name !== null && m.need.by > HAIR) {
-      const line = foot(m.name);
+    if (m.grows > HAIR) {
+      // What has no words and stands in the middle of the card's height stays in the middle.
+      const below = m.name === null ? [] : underOf(m.card, m.name);
       for (const part of kids(m.card)) {
-        if (part === m.name || !boxed(part)) continue;
-        // What stands under the name comes down with its foot; what has no words and stands in the middle of the card's height stays in the middle.
-        if (part.box[Y]! >= line - HAIR) down(part, m.need.by);
-        else if (part.size === undefined && Math.abs(part.box[Y]! + part.box[H]! / HALF - tall / HALF) <= HAIR) down(part, m.grows / HALF);
+        if (part === m.name || !boxed(part) || below.includes(part) || part.size !== undefined) continue;
+        if (Math.abs(part.box[Y]! + part.box[H]! / HALF - tall / HALF) <= HAIR) down(part, m.grows / HALF);
       }
-      taller(m.name, m.need.by);
-      m.name.lines = Math.max(m.name.lines ?? 1, m.need.lines);
-      out.push({ card: m.card.name, lines: m.need.lines, by: m.need.by });
-    } else {
-      // A card of a row whose fellow grew: as tall as the row, its picture in the middle still.
-      for (const part of kids(m.card)) if (boxed(part) && part.size === undefined && Math.abs(part.box[Y]! + part.box[H]! / HALF - tall / HALF) <= HAIR) down(part, m.grows / HALF);
+      taller(m.card, m.grows);
     }
-    taller(m.card, m.grows);
+    if (m.name === null || m.by <= HAIR) continue;
+    for (const move of m.moves) if (move.by > HAIR) down(move.part, move.by);
+    taller(m.name, m.by);
+    if (m.need.by > HAIR) m.name.lines = Math.max(m.name.lines ?? 1, m.need.lines);
+    out.push({ card: m.card.name, lines: m.need.lines, by: m.by });
   }
   return out;
 }

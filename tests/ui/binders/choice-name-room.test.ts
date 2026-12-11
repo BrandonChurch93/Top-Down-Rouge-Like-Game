@@ -76,10 +76,11 @@ function floorOf(carried: LayoutElement[]): number {
 
 /** A thing of a card that is asked: a word or a picture (a hair line of the file is laid as the kit's rule by the binder, src/ui/plain-rule.ts). */
 const asked = (el: LayoutElement): boolean => el.box !== undefined && (el.size !== undefined || el.picture !== undefined);
-/** What the file lays under a card's name and in its column: every thing with a box, shown or taken off, in the file's order down the card. */
+/** What the file lays under a card's name and in its column (its middle across lies in the name's width): every thing with a box, shown or taken off, in the file's order down the card. */
 const underName = (card: LayoutElement): LayoutElement[] => {
   const name = nameIn(card);
-  return kids(card).filter((el) => el !== name && el.box !== undefined && el.box[Y]! >= foot(name) - HAIR && meetAcross(el, name)).sort((p, q) => p.box![Y]! - q.box![Y]!);
+  const inColumn = (el: LayoutElement): boolean => { const mid = el.box![X]! + el.box![W]! / HALF; return mid >= name.box![X]! - HAIR && mid <= name.box![X]! + name.box![W]! + HAIR; };
+  return kids(card).filter((el) => el !== name && el.box !== undefined && el.box[Y]! >= foot(name) - HAIR && inColumn(el)).sort((p, q) => p.box![Y]! - q.box![Y]!);
 };
 /** The room the file leaves under `at` (a foot in the card) before the next thing of the name's column, shown or not; nought where nothing follows. */
 const gapUnder = (was: LayoutElement, at: number): number => { const next = underName(was).filter((el) => el.box![Y]! >= at - HAIR).map((el) => el.box![Y]!); return next.length === 0 ? 0 : Math.min(...next) - at; };
