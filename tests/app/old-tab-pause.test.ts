@@ -25,7 +25,8 @@
 //   CONTROL  A reads only, stands on the Pause, and the banner with its offer stands on it;
 //   (a)      RESUME and RESTART are drawn dead and take no press: the screen stays, the ride's clock stands;
 //            the banner's sentence is drawn once and no more;
-//   (b)      OWED: the banner's plate meets no piece of the panel's frame (the kit's `panel.frame`);
+//   (b)      held in tests/app/banner-over-frame.test.ts (row O3033, the app builder's, with row O3019): the
+//            banner's plate meets no piece of the panel's frame; moved there so that row has one file;
 //   (c) 1    LEAVE is drawn live;
 //   (c) 2    OWED: one press of LEAVE and the next step show Main, read-only (what H6 shuts there is dead, the
 //            banner stands), with no control of the Leave prompt or of End the run offered and none of their
@@ -36,13 +37,12 @@
 //   (c) 4    and the taker still resumes that ride: its Main offers the card, the panel's RESUME brings its
 //            Pause at the tick the old page stood at, and its RESUME rides on.
 // MEASURED on the scaffold builder's 249cff96 (agent/signs-b-b319; the head under this file), Dec 11, 2026:
-//   (b)   red in all four windows: the banner's foot lies under the top of the panel's frame;
 //   (c) 2 red in all four windows: LEAVE opens the Leave prompt (SAVE AND LEAVE dead, END THE RUN live), END THE
 //         RUN opens "END THE RUN?" with the line of gold kept, and only its confirm goes to Main;
 //   the rest green: plain tests, so a cure that moves the store, pays, or shuts the taker out is caught.
-// Each red is an expected fail with its row in tests/tools/skips.list.ts. The cure of (c) 2 is the scaffold
-// builder's; the cure of (b) is the app builder's, with row O3019: the room under the banner is owed by the
-// composer of the panel (the lead's sb43 and his fr8r192 of Dec 11, 2026, 1:21 AM MT).
+// The red is an expected fail with its row in tests/tools/skips.list.ts. The cure of (c) 2 is the scaffold
+// builder's. (b) is the app builder's, row O3033: the room under the banner is owed by the composer of the
+// panel (the lead's sb43 and his fr8r192 of Dec 11, 2026, 1:21 AM MT).
 // NOT HELD HERE: the hint `Esc RESUME` that still stands under the dead RESUME on the computer (not ruled); the
 // crest and the words of the Pause under the banner (row O3019, tests/app/banner-over-head.test.ts); real taps
 // and keys; the built page. No number of the game is typed here.
@@ -77,18 +77,11 @@ const ASKS = ['run.pause.leave_save_btn', 'run.pause.leave_end_btn', 'run.pause.
 const END_THE_RUN = 'run.pause.leave_end_btn';
 /** The head words of the two prompts (the text table's keys). */
 const ASK_HEADS = ['run.pause.leave_title', 'run.pause.end_title'] as const;
-/** The kit's part of a panel's frame (READ in the carried form of the Pause). */
-const FRAME_PART = 'panel.frame';
 /** The taker's road from its Title to the ride (the controls' names). */
 const TAKER_ROAD = ['menu.title.main_menu', RESUME_CARD, 'menu.resume.resume'] as const;
-/** The painter sets a piece on whole pixels: two edges nearer than one are held as one edge (the test's own number). */
-const ONE_PX = 1;
 /** The presses the road of today takes from LEAVE to Main, and one over (a count of this file: the prompt's END THE RUN, its confirm). */
 const ROAD_PRESSES = ['end the run', 'its confirm', 'one over'].length;
 
-type Rect = Item['rect'];
-const foot = (r: Rect): number => r.y + r.height;
-const meets = (a: Rect, b: Rect): boolean => a.x < b.x + b.width - ONE_PX && a.x + a.width > b.x + ONE_PX && a.y < foot(b) - ONE_PX && foot(a) > b.y + ONE_PX;
 const partOf = (item: Item): string | undefined => (item.kind === 'text' ? undefined : item.piece?.part);
 const texts = (core: Core): string[] => composed(core).items.flatMap((item) => (item.kind === 'text' ? [item.text] : []));
 const controls = (core: Core): Control[] => composed(core).controls;
@@ -159,16 +152,6 @@ describe('row O2870: the Pause of a page that lost the profile to another page',
       for (let n = 0; n < at.core.data.stepHz; n += 1) at.core.step();
       expect(at.core.state()!.clock.tick, 'the ride of the old page stands').toBe(tick);
       expect(texts(at.core).filter((text) => text === SENTENCE), 'DR by LR500: "the sentence is not drawn a second time"').toHaveLength(1);
-    }, RIDES_LOOP_MS);
-
-    it.fails(`${window}: (b) OWED: the banner stands outside the panel: its plate meets no piece of the panel's frame`, async () => {
-      const at = await oldPause(window);
-      const items = composed(at.core).items;
-      const banner = items.find((item) => partOf(item) === BANNER_PART);
-      const frames = items.filter((item) => partOf(item) === FRAME_PART);
-      expect(banner, 'the banner stands').toBeDefined();
-      expect(frames.length, 'the Pause has a panel').toBeGreaterThan(0);
-      for (const frame of frames) expect(meets(banner!.rect, frame.rect), `the banner (foot ${foot(banner!.rect)}) over the panel's frame (top ${frame.rect.y})`).toBe(false);
     }, RIDES_LOOP_MS);
 
     it(`${window}: (c) 1: LEAVE is drawn live`, async () => {
