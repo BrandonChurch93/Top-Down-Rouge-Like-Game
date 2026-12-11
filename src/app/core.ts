@@ -10,8 +10,8 @@ import { mix32 } from '../core/rng';
 import { capRow } from '../core/window';
 import type { WindowSpec } from '../core/window';
 import { capRule } from '../scenes/test/plan';
-import { buildData, firstRideStart, killKind, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
-import type { CapRowName, EndRoute, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
+import { buildData, firstRideStart, killKind, newSaveStart, OPTION_NAMES, OPTION_NUMBERS, optionNumber, optionOn, ticksOf } from '../sim/contract/index';
+import type { CapRowName, EndRoute, HandCard, InputBody, InputEvent, PlayerGiven, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { firstChestCollectLaid, redrawDim, spareGold } from '../ui/binders/chest';
 import { showData } from './chest-show/data';
 import { asked as showAsked, begin as showBegin, moved as showMoved, skipped as showSkipped } from './chest-show/player';
@@ -215,11 +215,12 @@ export interface Core {
   setWindow(spec: WindowSpec): void;
   setTextSize(pct: number): void;
   /**
-   * The player's options that reach the rules (src/sim/contract: PlayerOptions), as they stand: Reduce motion
-   * by the player's word, and by the device where the word is `auto`; Quick Chests. A run started from a screen
+   * The player's options that reach the rules (src/sim/contract: PlayerGiven), as they stand: Reduce motion
+   * by the player's word, and by the device where the word is `auto`; Quick Chests; Card input delay, in seconds,
+   * as its row of the Settings holds it (fault 46, the keeper's row O3146). A run started from a screen
    * is given them in RunStart.options; a change while a run stands goes to the rules as the input `options`.
    */
-  options(): Required<PlayerOptions>;
+  options(): Required<PlayerGiven>;
   setReduceMotion(word: MotionWord): void;
   setQuickChests(on: boolean): void;
   setDeviceReduceMotion(on: boolean): void;
@@ -831,9 +832,12 @@ export function createCore(options: CoreOptions): Core {
    * The options as they stand. PICK (game-plan/BALANCE-feel.md l.467, `reduce_motion = auto`, "Reads OS Reduce
    * Motion on frame 1"; the contract's PICK 3 of CONTRACT OPTIONS): on `auto` the app gives what the device says.
    */
-  function optionsNow(): Required<PlayerOptions> {
+  function optionsNow(): Required<PlayerGiven> {
     const word = store.reduceMotionWord();
-    return { reduceMotion: word === 'on' || (word === 'auto' && deviceCalm), quickChests: store.quickChests() };
+    // THE PLAYER'S NUMBER (fault 46, the keeper's row O3146; the lead's sa98): Card input delay as its row of the
+    // Settings holds it, in seconds, beside the two switches: in RunStart.options at the start of a ride, and by
+    // the input `options` at a change inside one (`step`). The rules' guards read it by their `optionNumber`.
+    return { reduceMotion: word === 'on' || (word === 'auto' && deviceCalm), quickChests: store.quickChests(), cardInputDelayS: store.cardInputDelayS() };
   }
 
   /**
@@ -2869,8 +2873,9 @@ export function createCore(options: CoreOptions): Core {
     // rules as logged input, with the keys that changed. What the rules hold is asked of their one reader.
     if (!playback) {
       const now = optionsNow();
-      const changed: PlayerOptions = {};
+      const changed: PlayerGiven = {};
       for (const name of OPTION_NAMES) if (optionOn(state, data, name) !== now[name]) changed[name] = now[name];
+      for (const name of OPTION_NUMBERS) if (optionNumber(state, data, name) !== now[name]) changed[name] = now[name];
       if (Object.keys(changed).length > 0) bodies.push({ type: 'options', ...changed });
     }
     // The chest's show counts this step (kit/addenda/030): its own end owes the rules the same skip, with no R004.
