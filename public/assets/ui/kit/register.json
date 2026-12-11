@@ -3429,13 +3429,13 @@
     "header.plate": {
       "file": "kit/header.plate.png",
       "size": [
-        1390,
+        304,
         240
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1390,
+        "w": 304,
         "h": 240
       },
       "kind": "plate",
@@ -3443,7 +3443,7 @@
         120,
         120
       ],
-      "run": 1150,
+      "run": 64,
       "clear_from": [
         41,
         41
@@ -3458,13 +3458,39 @@
       "band": [
         77,
         34,
-        1237,
+        151,
         171
       ],
       "face_inset": [
         34,
         35
       ],
+      "trimmed": {
+        "from": [
+          1390,
+          240
+        ],
+        "of": "assets-src/ui-kit/original/redraw/header.plate.plate.png",
+        "scale": 1.2458333333333333,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "chest/chest_burst_computer",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "caps": [
+            120,
+            120
+          ],
+          "run": 1150,
+          "clear_from": [
+            41,
+            41
+          ]
+        },
+        "says": "made of 1390 x 240 px at 304 x 240: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/header.plate.plate.png",
       "asked_by": [
         "level_up",

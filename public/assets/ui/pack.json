@@ -787,8 +787,8 @@
     },
     {
       "file": "kit/header.plate.png",
-      "bytes": 263593,
-      "sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+      "bytes": 76148,
+      "sha256": "98a9039e98633fa9c3075d5322e80bf691b9f1226367ca6d67bd9633562f5953",
       "hold": "run"
     },
     {
@@ -1669,8 +1669,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 397909,
-      "sha256": "d91f7a545f975714dbe0746bb5e72ac0066038d2d0fa966473d04230a1eb0cbb"
+      "bytes": 398830,
+      "sha256": "4de323092ceb02afc7ef7201d06a23639f62025bf78068315fdd24d6eec7a31c"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -2816,7 +2816,7 @@
       "sheet": 92,
       "x": 0,
       "y": 0,
-      "w": 1390,
+      "w": 304,
       "h": 240,
       "from": [
         "assets-src/ui-kit/original/redraw/header.plate.plate.png"
