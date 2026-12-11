@@ -24,9 +24,12 @@
 // control of Main that is not of the header and whose Confirm opens another screen (found by pressing, not
 // typed), reached by the focus; Confirm; Back; Main as it stood, and the focus told at that picture.
 // The row at the head of the list is green today (the focus falls there anyway).
-// NOT HELD HERE: the rows that are locked on that Main (the Stable, the Codex: Confirm shows their tooltip
-// and Main stays, I4's "Locked tooltip", green by walk); a Main further on in the game; Victory and Defeat
-// as openers of Upgrades; the tab and the item of the Store (I4, "when relevant"); a pointer or a finger;
+// And the Defeat of a ride ended by a real death (./helpers `toDefeat`), an opener of the Upgrades by I4:
+// its row that opens a screen a row of Main opens too; Confirm; Back; the Defeat as it stood and the focus.
+// NOT HELD HERE: the Victory as an opener of the Upgrades (a whole level ridden to its Clear: not ridden
+// here; the same row of the results, src/app/core.ts); the rows that are locked on that Main (the Stable,
+// the Codex: Confirm shows their tooltip and Main stays, I4's "Locked tooltip", green by walk); a Main
+// further on in the game; the tab and the item of the Store (I4, "when relevant"); a pointer or a finger;
 // the ring drawn on a page. The Settings' own way back: tests/app/settings-back-returns-to-opener.test.ts.
 //
 // No control of Main is typed: its rows are found on the composed screen. Typed are the Title's road to Main
@@ -42,11 +45,11 @@ import type { Intent } from '../../src/app/inputs/intents';
 import { keyIntent } from '../../src/app/inputs/keyboard';
 import { DEVICES } from '../../src/ui/binders/remap_keys';
 import type { Device } from '../../src/ui/binders/remap_keys';
-import { READS_FILES_MS } from '../ui/fit/patience';
-import { WINDOW_NAMES, composed, makeCore, windowOf } from './helpers';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
+import { WINDOW_NAMES, composed, makeCore, toDefeat, windowOf } from './helpers';
 
-/** The limit of a test of this file: it reads carried files (tests/ui/fit/patience.ts). */
-const TEST_MS = READS_FILES_MS;
+/** The limit of a test of this file: it reads carried files and, for the Defeat, rides to a death (tests/ui/fit/patience.ts). */
+const TEST_MS = RIDES_LOOP_MS;
 /** The named windows of config/showcase.json (its `windows` also holds a note; tests/app/banish-over-own-hand.test.ts reads them so). */
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 /** The windows with touch, where a controller can be alone (src/app/core.ts, `padAlone`). */
@@ -55,18 +58,29 @@ const [KEYBOARD, CONTROLLER] = DEVICES;
 const ENTER = 'Enter', ESCAPE = 'Escape', DOWN = 'ArrowDown';
 /** The Title a returning player has, and its control that leads to Main (the carried Title's; tests/app/settings-rows.test.ts shows it so). */
 const TITLE = 'title', RETURNING = 'returning_main', TO_MAIN = 'menu.title.main_menu';
+/** The Title's road to a ride, as tests/app/results.test.ts presses it on its way to the Defeat. */
+const RIDE = 'menu.title.ride';
+/** The two screens a page of this file begins on. */
+type Where = 'main' | 'defeat';
 
 /** A controller with these buttons down and its sticks at rest (tests/app/remap-pad-alone.test.ts has the same). */
 const pad = (down: readonly number[] = []): PadLike =>
   ({ connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: Math.max(...Object.values(PAD)) + 1 }, (_, i) => ({ pressed: down.includes(i) })) });
 
-/** A page on Main, played by one device alone. */
-function page(window: string, device: Device, at: string) {
+/** A page on Main, or on the Defeat of a ride ended by a real death (./helpers `toDefeat`), played by one device alone. */
+function page(window: string, device: Device, at: string, where: Where = 'main') {
   const core = makeCore(window);
   core.setAttached({ keyboard: device === KEYBOARD, controller: device === CONTROLLER });
-  core.openScreen(TITLE, RETURNING);
-  expect(core.act(TO_MAIN), `${at}: the Title's road to Main`).toBe('screen');
-  expect(core.screen().id, `${at}: Main stands, not the Title`).not.toBe(TITLE);
+  if (where === 'main') {
+    core.openScreen(TITLE, RETURNING);
+    expect(core.act(TO_MAIN), `${at}: the Title's road to Main`).toBe('screen');
+    expect(core.screen().id, `${at}: Main stands, not the Title`).not.toBe(TITLE);
+  } else {
+    expect(core.act(RIDE), `${at}: the ride`).toBe('screen');
+    core.step();
+    toDefeat(core);
+    expect(core.state()?.run.end ?? null, `${at}: the ride ended`).not.toBeNull();
+  }
   const focus = new Focus();
   const controls = () => composed(core).controls;
   /** A picture: the page tells the focus the screen (src/app/game.ts). */
@@ -117,6 +131,13 @@ function rowsOf(window: string, device: Device): { rows: string[]; open: string[
   });
   return { rows, open };
 }
+/** The screens the rows of Main open on the first window by a keyboard: the Upgrades are known among them by the screen Main's row opens. */
+function opensOf(window: string, device: Device, row: string): string {
+  const p = page(window, device, `${window}, a ${device} alone`);
+  p.to(row);
+  p.confirm();
+  return p.core.screen().id;
+}
 
 describe('Back from a screen a row of Main opened returns the focus to that row (the lead\'s ruling of Dec 4, (2); GAME-PLAN-exact-rules.md I4)', () => {
   it('there is a window with touch', () => {
@@ -130,6 +151,31 @@ describe('Back from a screen a row of Main opened returns the focus to that row 
     it(`${at}: Main has rows, and more than one opens a screen`, () => {
       expect(rows.length).toBeGreaterThan(1);
       expect(open.length).toBeGreaterThan(1);
+    }, TEST_MS);
+
+    // I4: "Upgrades | Main, Victory or Defeat | Returns to the exact opener". The Defeat's row of the Upgrades is found, not
+    // typed: the control of the Defeat whose Confirm opens a screen a row of Main opens too, and Back from it shows the Defeat again.
+    it(`${at}: the Defeat: Confirm on its row that opens a screen of Main's, then Back: the Defeat stands again with the focus on that row`, () => {
+      const shared = new Set(open.map((row) => opensOf(window, device, row)));
+      const first = page(window, device, at, 'defeat');
+      const defeat = first.stands();
+      const found = first.rows().filter((row) => {
+        const p = page(window, device, at, 'defeat');
+        p.to(row);
+        p.confirm();
+        if (!shared.has(p.core.screen().id)) return false;
+        p.back();
+        return p.stands() === defeat;
+      });
+      expect(found.length, `${at}: the Defeat has a row that opens a screen of Main's and comes back`).toBeGreaterThan(0);
+      for (const row of found) {
+        const p = page(window, device, at, 'defeat');
+        p.to(row);
+        p.confirm();
+        p.back();
+        expect(p.stands(), `${at}, ${row}: Back returns to the Defeat as it stood`).toBe(defeat);
+        expect(p.picture(), `${at}, ${row}: the focus after Back`).toBe(row);
+      }
     }, TEST_MS);
 
     for (const row of open) {
