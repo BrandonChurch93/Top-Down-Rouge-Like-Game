@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 7:20 AM MT: THE KEEPER'S TWO ROWS OF 7:19 AM MT: O2763 read MET on main, O3127 handed in
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- O2763 (the Carrion Crow-Swarm under the outline judge's gate at one place of the grass; the cure my bound of the dark side of the step of sharpening). The keeper: mine, on nothing, since the fifth landed; floor reader 8 read it MET. MEASURED by me at GitHub, no fetch (7:20 AM MT), on main 567ee9a466656a93f6da0c69238ac5473a6f54e5: (a) 56612ec517d285da5be0f827a7038db5918e7b29 lies under main (compare: behind, 0 ahead) and tests/world/floors/sharp-dark-side.test.ts stands there; (b) main's public/assets/la1/pack.json names for assets-src/floor-la1/base.png the sha256 a5dc49a590ae6eeb..., which is base.png at 56612ec5 (`git show ... | sha256sum`); (c) tests/world/bodies/outline-judge.test.ts l.82 on main reads `const NAMED_WHOLE: string[] = [];`. NOT RUN by me: the judge (the bodies' builder's). Said to the keeper 7:20 AM MT: the row can close.
+- O3127 (the wear's dev tool and Vite's socket; the block of 7:07 AM MT below): handed in to the keeper 7:20 AM MT as 6cbf39cbce51dc619fee25696e6442bd95aa0bd2; it waits on the lead's listing. Not the head for the sixth.
+- The keeper's line of the lead's pm266 (4): no other row is named to this seat while tests/world/floors/floor.test.ts holds it. By fb51 that red is cured by the sheets builder's pack and by no file of mine.
+- No file moved but this report; src/data/MANIFEST.json does not move. Free disk 2624 MB.
+
 ## Dec 11, 2026, 7:14 AM MT: THE LIGHT AS BUILT AGAINST THE SCENE'S CONTRACT ON HIS HEAD, a scratch compile ahead of the landing (an open row of my record: the contract test of `createLevelLight()` waits on fe4767f0 under main)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
