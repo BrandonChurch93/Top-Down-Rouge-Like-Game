@@ -507,8 +507,8 @@
     },
     {
       "file": "kit/button.danger.c.t1.webp",
-      "bytes": 280698,
-      "sha256": "221c702ec2537985cf1495fef69a78d19a7bc0d2c343eb46001fb096e00cae4c",
+      "bytes": 119766,
+      "sha256": "6fb021a88675f9dfac53ccefa74a469938fe452b30cb5d63d180b3f6fe6f3e56",
       "hold": "menus"
     },
     {
@@ -1569,8 +1569,8 @@
     },
     {
       "file": "kit/plinth.webp",
-      "bytes": 873882,
-      "sha256": "e93043d4f3bc4af2180baeb906a741619f1ee53f564e806e7e5ca1b500c0f8c0",
+      "bytes": 347668,
+      "sha256": "191593b7d9b8e3807a967f22fdef95a152d30e0affa359bd38088ab8f14b9d79",
       "hold": "menus"
     },
     {
@@ -1635,8 +1635,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 374918,
-      "sha256": "0982594e2bdfbfa58ecde7390fdfd1ba9123c0947a32860e91302972af4ac972"
+      "bytes": 376391,
+      "sha256": "454f207d70a80bf095d6751d7033b89e2c74efeb599c5e4f1e6ac2e99163f270"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -2332,8 +2332,8 @@
       "sheet": 47,
       "x": 0,
       "y": 0,
-      "w": 1589,
-      "h": 300,
+      "w": 971,
+      "h": 183,
       "from": [
         "assets-src/ui-kit/original/redraw/button.danger.plate_c_t1.webp"
       ]
@@ -4102,8 +4102,8 @@
       "sheet": 224,
       "x": 0,
       "y": 0,
-      "w": 1712,
-      "h": 414,
+      "w": 1034,
+      "h": 251,
       "from": [
         "assets-src/ui-kit/original/redraw/plinth.turning_t1.webp"
       ]
