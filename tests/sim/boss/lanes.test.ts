@@ -437,7 +437,8 @@ describe('the leading edge of a run hurts nowhere behind the lane\'s start (ENEM
   function awayFrom(s: HazardShape, p: Vec): number {
     if (s.kind === 'box') {
       const half = Math.hypot(s.hx, s.hy);
-      if (half === 0) return Math.max(0, Math.hypot(p.x - s.x, p.y - s.y) - s.w);
+      // A box of no length is its middle point alone, as the rules' own readers read it (row O3143).
+      if (half === 0) return Math.hypot(p.x - s.x, p.y - s.y);
       const on = Math.abs(((p.x - s.x) * s.hx + (p.y - s.y) * s.hy) / half);
       const off = Math.abs(((p.x - s.x) * -s.hy + (p.y - s.y) * s.hx) / half);
       return Math.hypot(Math.max(0, on - half), Math.max(0, off - s.w));

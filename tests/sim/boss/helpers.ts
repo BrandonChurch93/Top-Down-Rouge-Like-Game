@@ -445,7 +445,12 @@ export function inside(s: HazardShape, p: Vec): boolean {
     case 'box': {
       // Its middle, its half length along (hx, hy) and its half width across (types.ts, BoxShape).
       const half = Math.hypot(s.hx, s.hy);
-      if (half === 0) return Math.hypot(p.x - s.x, p.y - s.y) <= s.w;
+      // A box of no length (shapeBox of two equal ends makes one) is its middle point alone: its half width
+      // has no side to lie along. Read as the rules' own readers read it (inShape of
+      // src/sim/boss/lords/geometry.ts; src/sim/rider/geometry.ts, boxTouchesRider's pick; the lead's order of
+      // Dec 3, 2026, 4:12 PM MT, BUILD-32B 3 (c)), not as a round of its half width (the keeper's row O3143;
+      // tests/sim/boss/helpers-inside.test.ts holds this helper to inShape, place by place).
+      if (half === 0) return p.x === s.x && p.y === s.y;
       const along = ((p.x - s.x) * s.hx + (p.y - s.y) * s.hy) / half;
       const across = ((p.x - s.x) * -s.hy + (p.y - s.y) * s.hx) / half;
       return Math.abs(along) <= half && Math.abs(across) <= s.w;
@@ -459,6 +464,9 @@ export function inside(s: HazardShape, p: Vec): boolean {
     case 'sector': {
       const d = Math.hypot(p.x - s.x, p.y - s.y);
       if (d < s.rInner || d > s.rOuter) return false;
+      // The sector's own point (a sector with no inner edge) has no bearing: it is in, as inShape has it,
+      // whatever way the sector faces (row O3143).
+      if (d === 0) return true;
       return Math.abs(wrapAngle(Math.atan2(p.y - s.y, p.x - s.x) - s.dir)) <= s.halfAngle;
     }
     case 'capsule': {

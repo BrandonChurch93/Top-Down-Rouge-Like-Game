@@ -1,5 +1,74 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 151: NO MOVER (TESTS ALONE). ROW O3143: THE HELPER `inside` READS A BOX OF NO LENGTH AS THE RULES' OWN READER DOES; NO CLAUSE TURNED RED
+
+WRITTEN 10:43 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3143, two commits
+over 4aba60b2 (J 150, the head of agent/boss_builder-sweep3): 72833aff (the failing test) and this one (the
+cure). 4955573a stays the head of agent/boss_builder-sweep2 and my ONE head for the seventh (the lead's bb74,
+bb76). No rule line is changed. Never rebased, never forced.
+
+### THE ASK (the lead's bb74 (5), 9:12 AM; the keeper's row O3143, 9:15 AM)
+
+"A failing test first, then the helper reads as inShape does, then the list of the clauses that changed their
+answer, each named. A clause that turns red by it is a finding and goes to its owner; you cure none in another
+owners file."
+
+### THE FAILING TEST (72833aff, measured red: 3 of 3)
+
+tests/sim/boss/helpers-inside.test.ts, new. inShape of src/sim/boss/lords/geometry.ts with no grow is the
+measure. Twelve shapes of the test's own (every kind a hazard may carry, two with a hole), each asked at every
+place of a lattice. Before the cure the helper differed at 197 places:
+- 196: a box of no length, read as a round of its half width; the rule says its middle point alone.
+- 1: the point of a sector with no inner edge, answered by the sector's facing; the rule says that point is in.
+held, groundOf and untold stand on the helper and read so too (the second clause).
+
+### THE CURE (this commit; the same file green, 3 of 3)
+
+tests/sim/boss/helpers.ts, `inside`: a box of no length is in at its middle point alone; the point of a sector
+with no inner edge is in. The helper keeps its own arithmetic: it does not call inShape.
+
+### THE LIST OF THE CLAUSES THAT CHANGED THEIR ANSWER (measured, one run with the helper made to write down each ask)
+
+WHICH FILES CAN REACH THE HELPER: 48 test files, found by following the names inside, held, groundOf and untold
+through the imports under tests/ (helpers.ts; the two helper files that use them, can-do-ride.ts and
+lords/close-ride.ts; lords/helpers.ts, which hands `inside` on). 46 of tests/sim/boss (17 of them the lords'),
+2 of tests/world/marks. All 48 run with the cured helper: 47 files passed, 1 skipped whole as it stands on
+main (lords/live-shape.measure.test.ts), 874 tests passed, 8 skipped, NONE RED.
+- A BOX OF NO LENGTH is asked by two clauses alone, both of tests/sim/boss/lords/over-ride-late.test.ts ("land
+  6: the lord over a knight at eight places of the wall ..." 24 asks; "land 7: ..." 8 asks). NONE CHANGED ITS
+  ANSWER: every one was no before and is no now.
+- THE POINT OF A SECTOR is asked once, in tests/sim/boss/lords/beam-mark.test.ts ("F1 Boreal Sweep: what the
+  tell prints covers every place the live beam hurts > on every live tick every place the beam hurts lies in
+  the print of its mark ..."). THAT ONE ASK CHANGED, from no to yes. The clause stays green. The lords' file;
+  nothing changed in it; told to its owner.
+So no clause leaned on the wrong reading of a box of no length, and none turned red.
+
+### FOUND BESIDE IT
+
+- tests/sim/boss/lanes.test.ts (mine), a small `awayFrom` of one block read a box of no length as a round too.
+  Mended in this commit: the distance to its middle point. The file is green (measured).
+- tests/sim/boss/role-helpers.ts l.78 (the roles builder's), `awayFrom`: the same reading, a box of no length
+  as a round of its half width. NOT TOUCHED. Told to its owner as a finding. Whether a clause leans on it is
+  UNKNOWN: not measured by me.
+- THE EDGE TO THE LAST BIT: on the very end edge of a box aslant the helper and the rule differ by the last bit
+  of a root (Math.hypot of three and three against the rule's own root of src/core/math; ten places of my
+  first lattice). No reading of a shape and no fault; the lattice is laid off that edge and the test's head
+  says so.
+
+### PICKS (rule 24, working picks, each with its undo)
+
+1. The sector's point is cured with the box, though the row names the box alone: the row's rule is "the helper
+   reads as inShape does". UNDO: the one line `if (d === 0) return true;` of the sector's case, and the shape
+   "a sector from its point" of the test.
+2. The helper keeps its own arithmetic and is held to inShape by the test, so that a test which asks the
+   helper is no echo of the rule. UNDO: make `inside` a call of inShape with no grow.
+3. The files that can reach the helper were found by their imports, not by running the whole list. UNDO: run
+   every file under tests/ with the writing helper (it is kept at /tmp/q18/o3143/helpers.probe.ts).
+
+### FILES OF ANOTHER HAND
+
+None changed. Read alone: src/sim/boss/lords/geometry.ts, tests/sim/boss/lords/*, tests/sim/boss/role-helpers.ts.
+
 ## J 150: NO MOVER (TESTS ALONE). LOT 6 OF THE SWEEP: HOW A PHASE THAT IS OVER HANDS ON (nextPhase): 102 CHANGES, 15 STOOD GREEN, 4 HELD NOW, 11 NAMED NOT HELD
 
 WRITTEN 10:34 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep3, one commit over
