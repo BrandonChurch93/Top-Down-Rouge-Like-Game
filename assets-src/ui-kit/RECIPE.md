@@ -12,7 +12,7 @@ HOW. One line of `AWAITED` in `pipeline/art/ui_kit.mjs`, as the seven of the bos
 
 | step | what it made | sha256 |
 | --- | --- | --- |
-| `node pipeline/art/ui_kit.mjs --take` | `original/redraw/bar.bestlord.track.track.png`, 2076 x 95, a byte copy of the record's; the row of kit.json and `awaited` | `54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069` |
+| `node pipeline/art/ui_kit.mjs --take` | `original/redraw/bar.bestlord.track.track.png`, 2076 x 95, a byte copy of the record's; the row of kit.json and `awaited`. bar.bestlord.track.track.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) | `54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069` |
 | `python3 assets-src/ui-kit/wells/make.py` | `wells/bar.bestlord.track.well.png`, 2076 x 95: well [26, 16, 25, 17], as the record's; dropped 0, closed 0, cut 0 | `7c74bb24adcdbbd4cbcc14b2467a7d8d541c5807d368f39acf6b07982d1cdaba` |
 | `python3 assets-src/ui-kit/narrow/make.py` | `narrow/bar.bestlord.track.track.png`, 2048 x 95: narrowed by 28 px, the run alone squeezed (1959 to 1931), the two ends px for px | `3e98092d189fa18eb4b090bb9dbda079fcac0f2a762c3b819544ec12b58ba21e` |
 | the same | `narrow/bar.bestlord.track.well.png`, the mask cut by the same 28 px | `83d09f271c194cd44fce7eae8dacf86b529df054289f76de9d0286ea1012bd22` |

@@ -5,6 +5,48 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 152, THE TRACK OF THE BEST LORD'S BAR (O2012): ONE ROW OF THE KIT, THE RECORD'S OWN PICTURE CARRIED, NOTHING GENERATED; BUILT ON MY PICK OF 9:47 PM MT, THE LEAD'S WORD NOT YET READ (written 10:44 PM MT by the clock, Dec 10, 2026); head c925eaa73c243529a58046f726e0889b5b0ba317 and its child with this block; THE MAIN IT HOLDS IS 57b00891
+
+WHAT IT HOLDS, a commit a line (over KIT 150's 973718c3):
+- aec8162d, the red: tests/world/kit/ui_kit.bestlord.test.ts, 4 failed of 4; its output: `assets-src/ui-kit/red/KIT 152 the register holds no row of the best lord's track, 4 failed of 4, before the cure.txt`.
+- b5f025d8, the cure: one line of `AWAITED` in pipeline/art/ui_kit.mjs and the kit's makers by their rules (take, wells, narrow, rims, lossless, base table, owed icons), src/ui/part-edges.json by its helper, RECIPE.md, the sheet and its script.
+- c925eaa7, the pack, public/assets/ui alone: 265 parts on 265 pictures, 270 files, 29,629,829 B; three pictures more.
+- this child: one line of RECIPE.md (the words `tools/marks.mjs` reads for a file with no block) and this block.
+
+THE ROW, for the second screens helper: `bar.bestlord.track`, a plate, `kit/bar.bestlord.track.webp`, 2048 x 95, caps [66, 51], run 1931, well [26, 16, 25, 17], `rim`, `well_under`, `under` 1, "not judged", awaited by land_view, hold `menus`. The record's row holds no `way`: my mail of 9:47 PM said "way 3" of it and that was WRONG; it is carried as the record holds it.
+
+THE FILES THAT SHIP, each with its sha256:
+- public/assets/ui/kit/bar.bestlord.track.webp, 93,184 B, `108ed1c71fa7ed68c8a3e8ade0428ae5c3cfdfe24e50cb0b1db06c7123a8fef0`
+- public/assets/ui/kit/bar.bestlord.track.rim.webp, 48,970 B, `3c87fcf93c67400a7381df8831f0c359acded27b1ec64721000c41ed2361205a`
+- public/assets/ui/kit/bar.bestlord.track.well.under.webp, 124 B, `229abcd21691d02c254d65ad14f4e5b46d3c5563f9cb99fc8fee0ff0e53d0a38`
+- their one original: assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png, 2076 x 95, `54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069`, a byte copy of references/kit/parts/redraw/bar.bestlord.track.track.png; no content credentials (a PNG with no `caBX` chunk, MEASURED).
+
+MEASURED ON EXACTLY c925eaa7, ALONE, 10:14:14 TO 10:40:26 PM MT (nothing beside it on the seat: I polled and did nothing else; two mails came during it, and I answered neither and opened no file for them before its end; outputs in /tmp/k152b):
+- tsc: exit 0.
+- assets-src/ui-kit/join/checks.sh: every maker's --check whole BUT ONE, "picture-memory --check :: picture-ledger: FAIL" (pipeline/PICTURE-MEMORY.tsv is not current: its keeper's, not touched).
+- `npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts`: exit 0: 70 files passed, 471 passed, 18 expected fail, 0 failed, 1027.40 s.
+- `npx vitest run tests/doorways tests/ui/fit`: exit 1: 4 failed, 25 passed (29 files); 4 failed, 240 passed. THE FOUR, WORD FOR WORD, none in my folders:
+  - tests/doorways/picture-memory.test.ts l.47: "pipeline/PICTURE-MEMORY.tsv is current (node src/app/doorways/picture-memory.mjs makes it)".
+  - tests/doorways/picture-forecast.test.ts l.294: the same file not current.
+  - tests/doorways/one-window.test.ts l.214: "expected 391 to be 401".
+  - tests/doorways/rights.test.ts l.22: "408 files ship: expected [ ...(3) ] to deeply equal []": the three pictures above, "its original assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png has no row in ASSETS.md".
+  The first three turn when the keeper makes the table anew; the fourth when the row of ASSETS.md is written (the lead's pen). NOT MEASURED: that they then turn; I made neither file.
+- npm run build: exit 0.
+- npm run marks: exit 1, 2 faults, both of the one original: "carries no block and no line says why" and "has no row in the table Pictures of ASSETS.md". The first is CURED in this child (one line of RECIPE.md that names the file and says "no content credentials"); marks run again on that tree after the run's end (not alone: I opened one picture of a mail beside it; no test, no build): exit 1, 1 fault, its last line begins "marks: FAIL  1238 pictures read of this tree (1202 named by a row of ASSETS.md, 36 with no row)" and ends "1 fault". The one left is the row of ASSETS.md.
+- git status after the run: empty.
+NOT RUN: the whole npm test; a fresh clone; on the child itself only marks.
+
+A ROW OFFERED FOR ASSETS.md, THE LEAD'S PEN, not written by me: "The interface kit of KIT 152 (row O2012; asked by the second screens helper, Dec 10, 2026, 8:38 PM MT). One part more, a byte copy of the planning record's cut by its own name: `assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png` (`bar.bestlord.track`, of `references/kit/parts/redraw/`, sha256 `54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069`); it ships narrowed to 2048 px as `kit/bar.bestlord.track.webp` with its rim and the shape of its well, made by code" and the cells of the row of KIT 6 rev 4 (l.290) for the rest: no take of this build; tool and model UNKNOWN, STATED by the planning record; MEASURED no content credentials; Dec 10, 2026 (copied); kit_builder (Q8).
+
+LANDS WITH: the keeper's `pipeline/PICTURE-MEMORY.tsv` made anew and the row of ASSETS.md. OUTSIDE MY FOLDERS: src/ui/part-edges.json (by `python3 tests/ui/fit/part-edges.py`, one row more) and this file. src/data/MANIFEST.json and the rides' hashes do not move.
+
+THE PICTURE BRANDON MUST SEE: `assets-src/ui-kit/proof/Dusk Knight - kit the track of the best lord's bar carried from the record, whole, as it ships, its two ends, and at the Land view's box under the boss's track that stands in today - 2148x1360.png`. MEASURED by its script before it wrote: the two bars of its last part differ in 130,627 px. They are laid by the sheet, NOT by the game's painter.
+
+NOT BUILT: the diamond mark at the thirds (no row of the record). The binder's line that reads the row (the second screens helper's).
+
+THE PORTRAITS' HARD LEFT EDGE, SEEN NOW on the second screens helper's still (his mail of 10:21 PM MT; the Loadout's Mount tiles on his head 257d68fc): each head is laid whole in a box smaller than the tile's well, and where the body leaves the square it ends in a straight upright cut with the well's brown left of it; the lance is cut on the same line. A FAULT A PLAYER WOULD SEE on the Loadout once that head lands. NOT CURED. Two ways: the picture laid to the well's own edge under the rim (the binder's or the composer's), or a soft edge on the sides the body leaves (the kit's maker, painted px move). A sheet of the second is mine to make for Brandon; no row and no pack before his word.
+
+
 ## KIT 151, THE FIFTH ROUND'S RED AT THE KIT'S HEAD (kt62 TO kt65): THE LINE AT SIGHT, THE TESTS COMMIT FOR THE RESUME CARD (A, HANDED TO THE LANDING BUILDER), THE SEVEN ROWS OUT OF THE PACK AS A HEDGE (B, BUILT AND HELD), AND THE TWO ASKS OF THE SECOND SCREENS HELPER (written 9:48 PM MT by the clock, Dec 10, 2026)
 
 THE RED (the lead's kt62, 9:01 PM MT): the round's join aab567c12d10895effef722df300c27f1e3c8214, which holds my KIT 144 head 8d5ac29f, is red at tests/ui/menu-pictures-fill.test.ts l.200 (the row picture.LA3's `awaited_by` lacks mount_won) and at tests/ui/resume-card-land-bound.test.ts l.146.
