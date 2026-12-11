@@ -52,6 +52,20 @@ module's own place lies on a word, a control or a banner:
    before the column scrolls (P2C-153 (b): first its build slots, then its picture; its lines stay), so that the
    notice has the room over the stack the module asks for. Four files, the storage banner at the two larger texts.
 A file whose notice finds no clean place by these stops the lay.
+
+Laid Dec 11, 2026 (floor reader 1's failing test tests/ui/binders/main-tip-beside-victory.test.ts; the keeper's row
+of rev 278, thing (a); RULE 24, my pick inside the lent composer): the lock tip of a locked door BESIDE VIEW
+VICTORY, six moments (`*view_victory_tooltip*_not_approved` of VICTORY_TIPS): the show of a lord's first fall still
+owed, under no banner and under each of the two, the tooltip of Stable and of Codex. The planning's `victory` holds
+no lock (its VIEWS), so a Main with a show owed had no file with a lock line and a press on a locked door there
+showed nothing, against the same two lines of the plan, which except no Main on which VIEW VICTORY stands. The
+view is the module's own `victory`, told `locked` as its `early` is, handed and taken back as the card's are; the
+tooltip is the module's own, and where its place lies on a word, a control or a banner the PICK of the computer
+and the iPad above holds here too (beside the column, level with the doors' row). Where the module's own TOOLTIP
+(not its notice) lies on a word (the iPad under a banner, the tooltip under Codex on the words that mark the
+painting as owed: MEASURED on the first lay, five files), the module is asked for its own next answer, the notice
+of P2C-147 (g), and that is placed as above. There is no card to give room on the upright phone: a file with no
+clean place there stops the lay.
 """
 
 
@@ -102,6 +116,14 @@ def more(mod):
                    'menu. The tooltip covers no control and no NEW badge; where both sides of the door would cover one, the '
                    'notice of P2C-147 (g).'}
           for head, view, entry, state, twin in CARD_TIPS for door, end, tw in TIPS],
+        *[{'id': f'{head}_tooltip{end}{MARK}',
+           'entry': f'{entry}, the locked {door.capitalize()} selected (SCREENS-menus.md l.576; exact rules I3; the keeper\'s row of rev 278 (a))',
+           'state': {'view': view, **state, 'tip': door},
+           'note': f'NOT APPROVED. PROPOSAL moment (not in the list): `{twin}` with its Stable and Codex locked, as a save that '
+                   f'has earned neither holds them, and the lock tooltip of {door.capitalize()} open, as `{tw}` lays it on the early '
+                   'menu. The tooltip covers no control and no NEW badge; where both sides of the door would cover one, the '
+                   'notice of P2C-147 (g). View victory stands as the twin lays it.'}
+          for head, view, entry, state, twin in VICTORY_TIPS for door, end, tw in TIPS],
         {'id': 'view_victory_not_approved',
          'entry': 'Save B after the first lord clear, the reveal not yet seen (the planning\'s `view_victory`, its seal named by the kit\'s row)',
          'state': {'view': 'victory'},
@@ -162,7 +184,9 @@ NEW_ON = (
 LOCKED = ('stable', 'codex')
 SAVED_LOCKED, UNREAD_LOCKED = 'saved_locked', 'unread_locked'
 # The views handed to the module for this build alone: (the module's view it is laid from, what it is told beside)
-HANDED = {NEW_VIEW: ('early', dict(new=True)), SAVED_LOCKED: ('saved', dict(locked=LOCKED)), UNREAD_LOCKED: ('unread', dict(locked=LOCKED))}
+VICTORY_LOCKED = 'victory_locked'
+HANDED = {NEW_VIEW: ('early', dict(new=True)), SAVED_LOCKED: ('saved', dict(locked=LOCKED)), UNREAD_LOCKED: ('unread', dict(locked=LOCKED)),
+          VICTORY_LOCKED: ('victory', dict(locked=LOCKED))}
 OTHER_TAB = {'banner': 'other_tab', 'read_only': True, 'read_only_line': 'menu.save.other_tab'}
 # (the head of the id, the view, the entry, the state beside the view, the twin that lays it with no lock and no tip)
 CARD_TIPS = (
@@ -174,6 +198,17 @@ CARD_TIPS = (
      'cannot_save_unreadable_not_approved'),
     ('other_tab_unreadable', UNREAD_LOCKED, 'Save A, a saved run this build cannot read, the game open in another tab', OTHER_TAB,
      'other_tab_unreadable_not_approved'),
+)
+
+
+# A Main with a show owed and its two earned doors locked: (the head of the id, the view, the entry, the state beside
+# the view, the twin that lays it with no lock and no tip)
+VICTORY_TIPS = (
+    ('view_victory', VICTORY_LOCKED, 'Save B after the first lord clear, the reveal not yet seen', {}, 'view_victory_not_approved'),
+    ('cannot_save_view_victory', VICTORY_LOCKED, 'Save B after the first lord clear, the reveal not yet seen, then storage refuses a write',
+     {'banner': 'cannot_save'}, 'cannot_save_view_victory_not_approved'),
+    ('other_tab_view_victory', VICTORY_LOCKED, 'Save B after the first lord clear, the reveal not yet seen, the game open in another tab',
+     OTHER_TAB, 'other_tab_view_victory_not_approved'),
 )
 
 
@@ -225,16 +260,22 @@ def build(mod, S, m):
     """_build; then, for a lock tip beside the Resume card whose place by the module lies on a word, a control or a
     banner, the place of the PICKS in the head of this file (`_settle`). Every other moment is _build's, untouched."""
     lay = _build(mod, S, m)
-    if m['state']['view'] not in (SAVED_LOCKED, UNREAD_LOCKED) or not m['state'].get('tip') or not _lies_on(mod, lay): return lay
-    if S.is_upright:                       # the card gives its next step, then the one after
+    if m['state']['view'] not in (SAVED_LOCKED, UNREAD_LOCKED, VICTORY_LOCKED) or not m['state'].get('tip') or not _lies_on(mod, lay): return lay
+    if S.is_upright and m['state']['view'] != VICTORY_LOCKED:                       # the card gives its next step, then the one after
         real = mod.P.card_plan
         for least in CARD_GIVES:
             mod.P.card_plan = lambda S_, width, save, give=0, least=least: real(S_, width, save, max(give, least))
             try: lay = _build(mod, S, m)
             finally: mod.P.card_plan = real
             if not _lies_on(mod, lay): return lay
-    else:                                  # beside the column, level with the doors' row
+    elif not S.is_upright:                 # beside the column, level with the doors' row
         tip, _ = _tip_of(mod, lay)
+        if not tip.get('name', '').startswith(NOTICE):      # the module's own tooltip lies on a word: its own next answer, the notice
+            real = mod.lock_tip; mod.lock_tip = lambda *a, **k: None
+            try: lay = _build(mod, S, m)
+            finally: mod.lock_tip = real
+            if not _lies_on(mod, lay): return lay
+            tip, _ = _tip_of(mod, lay)
         doors = [_box(e) for e in lay['elements'] if str(e.get('name', '')).startswith(DOOR)]
         column = doors + [_box(e) for e in lay['elements'] if e.get('name') in COLUMN]
         if doors and tip.get('name', '').startswith(NOTICE):
