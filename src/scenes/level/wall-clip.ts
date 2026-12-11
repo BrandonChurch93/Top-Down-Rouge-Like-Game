@@ -218,3 +218,11 @@ export function inCut(cut: readonly CutPiece[], cx: number, cy: number, x: numbe
   }
   return false;
 }
+
+/** The most short wedges of one mark's shadow (kit/REQUESTS.md R128): the name alone, the cure says the rest. */
+export const SHADOW_MOST = 32;
+
+/** The walls' shadow of a mark in few wedges (kit/REQUESTS.md R128): not built yet, no mark has one. */
+export function wallShadow(_cx: number, _cy: number, _reach: number, _solids: readonly Solid[], _out: CutPiece[] = []): CutPiece[] | null {
+  return null;
+}
