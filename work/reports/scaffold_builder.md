@@ -1,5 +1,24 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 3:14 AM MT: SIGNS B, the lead's sb48 (a): the changed state's sentence is its first sentence alone, merged and held
+
+THE HEAD: the commit that holds this entry, one commit (this file alone) over 24d60651122a00f44d06ad0e920cd6db3109b75a, over my last head 89af933f. MANIFEST moved by the pipeline builder's ab0cb490 (the text's string), not by a line of mine.
+
+WHAT IS ON IT over 89af933f, first parent, oldest first:
+- cc3dfef93, MERGE of the pipeline builder's ab0cb4904e4d4689582ff1189280300420aecfd8 (ONE commit over his 8f108722: pipeline/words.picks.tsv l.16, src/data/text.json one string, src/data/provenance/text.json, src/data/MANIFEST.json, tests/data/save-changed-words.test.ts, pipeline/README.md, his report). No knot. `menu.save.changed` reads "Saved progress changed."; `menu.save.load_saved` as it was.
+- 24d606511, tests/ui/save-banner-changed.test.ts (mine), ONE test more and its head comment: in every carried file that holds the storage banner, the state's sentence is set no smaller than the storage's own sentence in the same box. The sum is the painter's (src/ui/paint.ts `word`: the least of one, the room over the widest line, and on more lines than one the box's height over the lines' own) with TWO STAND-INS said in the test, since no painter runs there: the icon beside the words as wide as it is high, and the page's own break (the composer tells no lines of this sentence; the test fails if it ever does) as lines filled word by word.
+
+MEASURED on the tree of 24d606511, each ride alone, niced 15:
+- tsc --noEmit: exit 0. `node tools/skips.mjs --check`: PASS. `node pipeline/data.mjs --check`: OK, 99 files.
+- tests/ui/save-banner-changed.test.ts: 9 passed. ITS TOOTH: the two sentences put back in src/data/text.json (and taken out again, by cmp of a kept copy): 1 failed of 9; by the same sum 110 of the 156 files set the state's sentence smaller, the least 0.67 of its size, and the storage's own in none.
+- 77 files (every test file of tests/app, tests/ui, tests/data that names the notices, the banner, the trouble, a Retry, a Take over or the state's key, and tests/tools/skips.test.ts): 77 passed, 1,066 tests passed, 16 expected to fail (banner-grounds 8, banner-over-frame 8: not mine), 0 failed. Ridden before the new test's last change (where it reads the word's weight); that file ridden again after it.
+
+A CORRECTION OF MY OWN FIGURES. My hand-in of 1:49 AM said, by another sum of mine (the record's breaker with the icon's room, a scratch not kept): today's sentence 141 files at size and 15 smaller, least 0.94; the two sentences 46 at size, 110 smaller, least 0.46. This test's sum says: the storage's sentence and the first sentence alone at size in all 156; the two sentences smaller in 110, least 0.67. The two sums agree on WHICH files set the two sentences smaller (110) and that the first sentence alone is set as the storage's is; they differ on how small, and on the 15 files of the upright phone at Text 125 and 150. Which the page draws is UNKNOWN: no page was ridden.
+
+NOT RIDDEN: tests/app whole, tests/ui whole, tests/data whole (the pipeline builder's 149 files are STATED by him on ab0cb490), the whole list, the build, a real page.
+
+READ, not mine: the comment of tests/app/changed-notice-tab-closed.test.ts l.27 (floor reader 10's file) still quotes the two sentences; said to him. Free disk 1663M.
+
 ## Dec 11, 2026, 2:24 AM MT: SIGNS B, the pipeline builder's two rows of O2851 merged under my head
 
 THE HEAD: the commit that holds this entry, one commit (this file alone) over the merge f5794a0e57d6002076e2e3e61408e41c1bb9f86a, which is my O3034 head 14a204061a7ce7ef5e2f10e8c0faec95dfc13531 with the pipeline builder's 8f108722ad3fe3c4902cf67cbfdb058e93ed97c8 (ONE commit over my fa157ebb; pipeline/words-unread.read.tsv -2 rows, pipeline/README.md one sentence, his report; nothing of src/ or tests/). No knot. MANIFEST not moved.
