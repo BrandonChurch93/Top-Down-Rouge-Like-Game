@@ -26,10 +26,13 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { ANY, CUE_IDS, TRIGGER_NAMES, pairing, sourceOf } from '../../src/sound/index';
-import type { Pair, TriggerSource } from '../../src/sound/index';
+import { createCore } from '../../src/app/core';
+import { ANY, CUE_IDS, SoundSession, TRIGGER_NAMES, linesFrom, pairing, sourceOf, unsent } from '../../src/sound/index';
+import type { Pair, Signal, TriggerSource } from '../../src/sound/index';
+import { referenceSize, referenceWindow } from '../../src/ui/window-rule';
 import { ROOT } from './gen/pairing-gen';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { BED_SEEDS } from './ride';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
@@ -140,6 +143,43 @@ describe('the calls of the app and of the scene, read from the source', () => {
     const scene = uncalled(callsIn([{ file: 'a made file', text: 'sounds.scene(view.takeSignals());' }]));
     expect(scene.scene).toEqual([]);
     expect(scene.app).toEqual(none.app);
+  });
+});
+
+/** A count of the sound that keeps what it was sent: the one the real core is handed (`CoreOptions.sounds`). */
+class Heard extends SoundSession {
+  readonly sent: Signal[] = [];
+  override signal(signal: Signal): ReturnType<SoundSession['signal']> {
+    this.sent.push(signal);
+    return super.signal(signal);
+  }
+}
+
+/** The lines of the app, as the list writes them, that a signal sent fits (src/sound/lines.ts, `unsent`: the others). */
+function fitted(sent: readonly Signal[]): string[] {
+  const left = new Set(unsent('app', sent).map((line) => `${line.trigger} ${line.key}`));
+  return linesOf('app').filter(({ pair }) => !left.has(`${pair.trigger} ${pair.key}`)).map(({ line }) => line);
+}
+
+describe('the real core, heard (the map\'s row O2760): what it sends does not wait on a call', () => {
+  // The core is made as tests/sound/session.test.ts makes it, and stepped once: the Title stands, and the core
+  // tells the sound of it. Nothing is played: the count is the sitting's, no engine is made.
+  const ref = referenceSize('computer');
+  const heard = new Heard();
+  const core = createCore({ window: referenceWindow('wide', { width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt }), seed: BED_SEEDS[0]!, sounds: heard });
+  core.step();
+
+  it('the core made and stepped once sends a line of the app, and every signal it sends is a line of the app', () => {
+    expect(heard.sent.length).toBeGreaterThan(0);
+    for (const signal of heard.sent) expect(sourceOf(signal.trigger), `${signal.trigger} ${signal.key}`).toBe('app');
+    expect(fitted(heard.sent).length).toBeGreaterThan(0);
+    expect(unsent('app', heard.sent).length).toBeLessThan(linesFrom('app').length);
+  });
+
+  it('no line the core sent is listed as waiting on a call', () => {
+    const listed = readLists();
+    const faults = fitted(heard.sent).filter((line) => listed.app.includes(line));
+    expect(faults, `lines tests/sound/owed-calls.json lists as sent by no call, sent by the real core here:\n${faults.join('\n')}\n`).toEqual([]);
   });
 });
 
