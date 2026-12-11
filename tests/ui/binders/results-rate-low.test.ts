@@ -19,7 +19,7 @@ import { count, each, kids } from '../../../src/ui/bind';
 import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, G2_READS_FILES_MS, TOTAL_STOP } from './g2-kit';
+import { carried, G2_READS_FILES_MS, TOTAL_STOP, calmOf, inRoomOf } from './g2-kit';
 
 const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
@@ -53,7 +53,7 @@ describe('the damage a second of a weapon that dealt under one a second', () => 
   it('NEVER 0 DPS: a total above nought reads one figure after the full stop under one a second, one tenth at the least, and whole from one up', () => {
     const { state, ui } = ended();
     const all = screens.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
-    const formOf = (family: string, size: string): LayoutFile | null => all.find((c) => c.moment === ROWS_FORM && c.family === family && c.size === size)?.file ?? null;
+    const formOf = (family: string, size: string, like: string): LayoutFile | null => all.find((c) => c.moment === inRoomOf(like, ROWS_FORM) && c.family === family && c.size === size)?.file ?? null;
     const [faults, seen] = [[] as string[], new Map<string, string>()];
     let [files, rates] = [0, 0];
     for (const c of all) {
@@ -68,7 +68,7 @@ describe('the damage a second of a weapon that dealt under one a second', () => 
       own.stats.damageByWeapon = Object.fromEntries(totals.map((total, i) => [IDS[i]!, total]));
       own.build.weapons = totals.map((_, i) => ({ ...structuredClone(slot), item: IDS[i]!, since: end.tick - HELD_S * stepHz() }));
       const elements = structuredClone(c.file.elements);
-      const form = c.moment === RING ? formOf(c.family, c.size) : null;
+      const form = calmOf(c.moment) === RING ? formOf(c.family, c.size, c.moment) : null;
       bindResults(elements, { screen: c.screen, state: own, ui, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
       const shown = rowsOf(elements).filter((row) => row.hidden !== true);
       const at = `${c.screen} ${c.moment} ${c.family}${c.size}`;

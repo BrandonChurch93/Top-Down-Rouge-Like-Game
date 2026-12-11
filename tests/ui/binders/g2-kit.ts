@@ -5,6 +5,8 @@ import type { BindContext, Binder } from '../../../src/ui/bind';
 import { freshRunUi } from '../../../src/ui/flow';
 import { deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
 import type { StoreView } from '../../../src/ui/binders/store';
+import { BANNER_FORM, roomedMoment } from '../../../src/ui/binders/g2/banner-room';
+import type { Banner } from '../../../src/ui/binders/g2/trouble';
 import { layStack } from '../../../src/ui/binders/g2/row-ink';
 import { turnStepDeg, turnedOn } from '../../../src/ui/binders/g2/turn';
 import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgrades';
@@ -72,6 +74,22 @@ export function carried(screen: string): Carried[] {
     return { name, moment: m[1]!, family: m[2]!, size: m[3] ?? '', file: JSON.parse(readFileSync(new URL(name, folder), 'utf8')) as LayoutFile };
   });
 }
+/**
+ * A moment composed with the room under the save's banner (src/ui/binders/g2/banner-room.ts; rows O3019, O3033,
+ * O3042, O2870 (b)): its trouble and the calm moment it is of, by its own name; null of a calm moment. The
+ * name's two ends are `roomedMoment`'s own, read by composing one, none typed here.
+ */
+const ENDS = (Object.keys(BANNER_FORM) as Banner[]).map((trouble) => ({ trouble, ends: roomedMoment('\n', trouble).split('\n') as [string, string] }));
+export function roomOf(moment: string): { trouble: Banner; calm: string } | null {
+  for (const { trouble, ends: [head, tail] } of ENDS) if (moment.startsWith(head) && moment.endsWith(tail) && moment.length > head.length + tail.length) return { trouble, calm: moment.slice(head.length, moment.length - tail.length) };
+  return null;
+}
+/** In how many rooms a moment of a screen in `ROOMED` is carried: the calm one, and one under each of the save's banners that take room. */
+export const ROOMS = ['calm', ...ENDS].length;
+/** The calm moment a carried file is of: a test that asks "is this the ring's file" asks it of this, so a file with the room under a banner is bound as the page binds it. */
+export const calmOf = (moment: string): string => roomOf(moment)?.calm ?? moment;
+/** The moment named `calm` as it is carried in the same room as `like`: under the same banner, or calm (the page's own way, `roomUnderBanner`'s sibling). */
+export const inRoomOf = (like: string, calm: string): string => { const room = roomOf(like); return room === null ? calm : roomedMoment(calm, room.trouble); };
 /** Every file the build composed of a screen (pipeline/compose/layouts/<screen>/, not approved), read where it is laid: the carry into src/ui/layouts is not a binder's. */
 export function laid(screen: string): Carried[] {
   const folder = new URL(`../../../pipeline/compose/layouts/${screen}/`, import.meta.url);

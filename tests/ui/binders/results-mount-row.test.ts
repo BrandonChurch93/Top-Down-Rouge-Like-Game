@@ -20,7 +20,7 @@ import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { needOf, over, widestPiece, widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
-import { carried, G2_READS_FILES_MS } from './g2-kit';
+import { carried, G2_READS_FILES_MS, calmOf, inRoomOf } from './g2-kit';
 
 const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
@@ -49,7 +49,7 @@ describe('Victory and Defeat: the mount\'s row says that it is the mount\'s', ()
     const lines = dataTableIds('mutations');
     expect(lines.length).toBeGreaterThan(1);
     const all = screens.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
-    const formOf = (family: string, size: string): LayoutFile | null => all.find((c) => c.moment === ROWS_FORM && c.family === family && c.size === size)?.file ?? null;
+    const formOf = (family: string, size: string, like: string): LayoutFile | null => all.find((c) => c.moment === inRoomOf(like, ROWS_FORM) && c.family === family && c.size === size)?.file ?? null;
     const faults: string[] = [];
     const seen = new Set<string>();
     let files = 0, rowsHeld = 0, twoLines = 0;
@@ -57,7 +57,7 @@ describe('Victory and Defeat: the mount\'s row says that it is the mount\'s', ()
       const places = rowsOf(file.elements).length;
       if (places < 2) continue;
       files += 1;
-      const form = moment === RING ? formOf(family, size) : null;
+      const form = calmOf(moment) === RING ? formOf(family, size, moment) : null;
       for (let from = 0; from < lines.length; from += places - 1) {
         const some = lines.slice(from, from + places - 1);
         state.stats.damageByWeapon = Object.fromEntries([[weapon, DEALT + 1], ...some.map((line) => [mutationId(line), DEALT] as [string, number])]);

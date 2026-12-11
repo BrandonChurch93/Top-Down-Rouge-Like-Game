@@ -1,16 +1,16 @@
-// THE ROOM UNDER THE SAVE'S BANNER ON THE PAUSE AND ON THE PROMPTS OVER IT (the keeper's rows O3033 and O2870 (b), and the Pause's half of
-// O3019; the lead's sb43: the banner's law "ruled to stay as built for the round, the room under it owed by the
+// THE ROOM UNDER THE SAVE'S BANNER ON THE PAUSE, ON THE PROMPTS OVER IT, ON THE VICTORY AND ON THE DEFEAT (the
+// keeper's rows O3019, O3033, O3042 and O2870 (b); the lead's sb43: the banner's law "ruled to stay as built for the round, the room under it owed by the
 // composer of those panels"; src/ui/binders/g2/banner-room.ts; pipeline/compose/banner_room.py).
 //
 // THE FAULT, as the floor reader's tests of the page held it red (tests/app/banner-over-head.test.ts,
-// banner-over-frame.test.ts): the banner the law lays on a file that holds none lay over the crest of the Pause's
-// panel in every window, over its frame, and over the head's word on the sideways phone.
-// THE CURE is composed: every carried moment of the Pause stands a second and a third time, once under each
-// banner, the panel laid in the room under it; the page lays the Pause under a trouble from that file. The
+// banner-over-frame.test.ts, banner-over-victory-frame.test.ts): the banner the law lays on a file that holds
+// none lay over the crest of the panel in every window, over its frame, and over the head's word on the phones.
+// THE CURE is composed: every carried moment of the Pause, the Victory and the Defeat stands a second and a third
+// time, once under each banner, the panel laid in the room under it; the page lays the screen under a trouble
+// from that file. The
 // three prompts that open over the Pause hold it whole under their dim layer: each stands again under each
 // banner, over the Pause as it stands in that room and with the banner where the Pause holds it, so that
 // nothing hops when a prompt opens or shuts.
-// NOT HERE: the Victory and the Defeat (row O3042 and the Victory's half of O3019); `ROOMED` names what is.
 //
 // HELD HERE:
 //   1  THE FILES: every calm carried moment of the screens of `ROOMED` has, for each banner, its file in every
@@ -18,7 +18,7 @@
 //   2  THE BANNER IS THE FILE'S OWN: one banner, with the trouble's sentence and its offers each once; the
 //      banner's law leaves the file as it is and asks for no form; the storage banner takes its changed state;
 //   3  NOTHING STANDS WHERE THE BANNER DOES, in the file as composed and after its binder's work on the Pause
-//      of the first ride and on each prompt over it: nothing but a ground or a dim layer (the files' `bleed`), a thing that covers the
+//      of the first ride, on each prompt over it and on the two results of an ended ride: nothing but a ground or a dim layer (the files' `bleed`), a thing that covers the
 //      window whole, and the banner itself;
 //   4  NOTHING OF THE PANEL IS LOST: every key of the calm file stands in the file under the banner as often,
 //      save the HUD's count of kills on the upright phone, which the banner covers there as under the Leave
@@ -33,6 +33,10 @@
 //   7  NOR ON THE PAGE: on the real core with the storage refusing, in every window, from the Pause through
 //      each prompt (Leave, End the run, Restart) the banner's plate and every piece of the Pause's panel stand
 //      where they stood on the Pause.
+//   8  ON THE PAGE, THE DEFEAT (the floor reader's tests hold the Pause and the Victory): on the real core, on a
+//      page whose storage refuses, in every window, the banner's plate meets no piece of the kit, no crest and
+//      no word, and is painted last; and the Defeat says the words it says on a calm page, read as a player
+//      who scrolls reads them where a list scrolls.
 // ON THE PAGE the floor reader's tests hold it, on the real core with the storage refusing and with the profile
 // taken by another page, in every window (tests/app/banner-over-head.test.ts, banner-over-frame.test.ts,
 // old-tab-pause.test.ts).
@@ -46,11 +50,13 @@ import { BANNER_FORM, ROOMED, roomUnderBanner, roomedMoment } from '../../../src
 import { BANNERS } from '../../../src/ui/binders/g2/trouble';
 import type { Banner } from '../../../src/ui/binders/g2/trouble';
 import { bind as bindPause, screens as PAUSE_SCREENS } from '../../../src/ui/binders/pause';
+import { ROWS_FORM, bind as bindResults, screens as RESULTS } from '../../../src/ui/binders/results';
 import { CHANGED_SAYS, OFFERS, SAYS } from '../../../src/ui/binders/save_notices';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { BANNER_PART, inChangedState, standBanner, underSaveBanner } from '../../../src/ui/save-banner';
-import type { Item } from '../../../src/ui/compose';
-import { composed, makeCore, quietField, SEED, WINDOW_NAMES, windowOf } from '../../app/helpers';
+import type { Composed, Item } from '../../../src/ui/compose';
+import { capsOf } from '../../../src/ui/strip-words';
+import { composed, makeCore, quietField, SEED, toDefeat, WINDOW_NAMES, windowOf } from '../../app/helpers';
 import { faultyDoor, lastingStore } from '../../app/save/kit';
 import { browser, openPage } from '../../app/save/web';
 import { RIDES_LOOP_MS } from '../fit/patience';
@@ -63,6 +69,9 @@ const [X, Y, W, H] = [NONE, ONE, ONE + ONE, ONE + ONE + ONE];
 /** Less than this of a unit of the layout is the arithmetic's own. */
 const HAIR = 1e-6;
 const [PAUSE] = ROOMED;
+/** The Defeat, by the results' own list of their screens (src/ui/binders/results.ts). */
+const DEFEAT = RESULTS[RESULTS.length - ONE];
+const ofThePause = (screen: string): boolean => (PAUSE_SCREENS as readonly string[]).includes(screen);
 const [, , UPRIGHT] = FAMILIES;
 /** The HUD's count of kills (game-plan/GAME-PLAN-text.md, by its key). */
 const KILLS = 'run.hud.kills';
@@ -119,7 +128,7 @@ function underBanner(elements: LayoutElement[]): string[] {
   return elements.filter((el) => el !== banner && el.bleed !== true).flatMap((top) => placed([top]).filter(({ box }) => !whole(box) && meets(box, banner.box!)).map(({ el }) => el.name));
 }
 
-describe('the room under the save\'s banner on the Pause and the prompts over it (rows O3033 and O2870 (b), and the Pause\'s half of O3019)', () => {
+describe('the room under the save\'s banner on the Pause, the prompts over it, the Victory and the Defeat (rows O3019, O3033, O3042 and O2870 (b))', () => {
   it('1. every calm moment has its file under each banner, in every family and at every Text size, and no other file stands', () => {
     expect(CALM.length).toBeGreaterThan(NONE);
     const owed = CALM.flatMap((c) => BANNERS.map((trouble) => at({ ...c, moment: roomedMoment(c.moment, trouble) })));
@@ -128,7 +137,7 @@ describe('the room under the save\'s banner on the Pause and the prompts over it
     expect(new Set(CALM.map((c) => `${c.family}${c.size}`)).size).toBe(FAMILIES.length * TEXT_SIZES.length);
     for (const screen of ROOMED) expect(CALM.some((c) => c.screen === screen), screen).toBe(true);
     expect(Object.keys(BANNER_FORM).sort()).toEqual([...BANNERS].sort());
-    expect([...ROOMED].sort()).toEqual([...PAUSE_SCREENS].sort());
+    expect([...ROOMED].sort()).toEqual([...PAUSE_SCREENS, ...RESULTS].sort());
   });
 
   it('2. the banner is the file\'s own: one, with the trouble\'s sentence and its offers each once; the law leaves the file as it is; the storage banner takes its changed state', () => {
@@ -150,30 +159,37 @@ describe('the room under the save\'s banner on the Pause and the prompts over it
     expect(UNDER.flatMap((c) => underBanner(c.file.elements).map((name) => `${at(c)}: ${name}`))).toEqual([]);
   });
 
-  it('3b. nor after the binder\'s work on a ride: the Pause of the first ride, and each prompt over it', () => {
+  it('3b. nor after the binder\'s work on a ride: the Pause of the first ride and each prompt over it, an ended ride for the two results', () => {
     const paused = makeCore();
     paused.act(RIDE); paused.step(); paused.act(PAUSE); paused.step();
     expect(paused.screen().id).toBe(PAUSE);
+    const ended = makeCore();
+    ended.act(RIDE); ended.step(); toDefeat(ended);
+    expect(ended.state()!.run.end).not.toBeNull();
     const faults: string[] = [];
+    let results = NONE;
     for (const c of UNDER) {
       const elements = structuredClone(c.file.elements);
       const sibling = (m: string): LayoutFile | null => UNDER.find((k) => k.screen === c.screen && k.trouble === c.trouble && k.calm.moment === m && k.family === c.family && k.size === c.size)?.file ?? null;
-      bindPause(elements, { screen: c.screen, state: structuredClone(paused.state()!), ui: paused.ui(), file: { ...c.file, elements }, sibling });
+      if (ofThePause(c.screen)) bindPause(elements, { screen: c.screen, state: structuredClone(paused.state()!), ui: paused.ui(), file: { ...c.file, elements }, sibling });
+      // The results borrow the form of their rows from the same room (src/ui/binders/results.ts `ROWS_FORM`).
+      else { results += ONE; bindResults(elements, { screen: c.screen, state: structuredClone(ended.state()!), ui: ended.ui(), file: { ...c.file, elements }, sibling: (m: string) => (m === ROWS_FORM ? sibling(m) : null) }); }
       if (banners(elements).length !== ONE) faults.push(`${at(c)}: the binder left ${banners(elements).length} banners`);
       else faults.push(...underBanner(elements).map((name) => `${at(c)}: ${name}`));
     }
+    expect(results).toBeGreaterThan(NONE);
     expect(faults).toEqual([]);
   });
 
   it('4. nothing of the panel is lost: every key of the calm file stands as often, save the kills under the banner on the upright phone; the banner\'s keys are added, and over the Pause a word of the Pause alone', () => {
     const faults: string[] = [];
     for (const c of UNDER) {
-      const gone = c.family === UPRIGHT ? [KILLS] : [];
+      const gone = ofThePause(c.screen) && c.family === UPRIGHT ? [KILLS] : [];
       const calm = keysOf(c.calm.file.elements).filter((k) => !gone.includes(k));
       const added = [SAYS[c.trouble]!, ...OFFERS[c.trouble]];
       // A prompt's calm file may leave out a word of the Pause's head that its seal would cut (row O2659); in the
       // room under the banner the Pause stands lower and may keep it: a word of the Pause of that room, no other.
-      const ofPause = c.screen === PAUSE ? [] : UNDER.filter((k) => k.screen === PAUSE && k.trouble === c.trouble && k.family === c.family && k.size === c.size).flatMap((k) => keysOf(k.file.elements));
+      const ofPause = c.screen === PAUSE || !ofThePause(c.screen) ? [] : UNDER.filter((k) => k.screen === PAUSE && k.trouble === c.trouble && k.family === c.family && k.size === c.size).flatMap((k) => keysOf(k.file.elements));
       const more = keysOf(c.file.elements);
       const lost: string[] = [];
       for (const key of [...calm, ...added]) { const i = more.indexOf(key); if (i < NONE) lost.push(key); else more.splice(i, ONE); }
@@ -214,7 +230,7 @@ describe('the room under the save\'s banner on the Pause and the prompts over it
 
   it('6. nothing hops when a prompt opens, in the files: a prompt under the banner holds every piece of the Pause of that room where the Pause holds it, and the banner in the same box with the same words', () => {
     const told = (list: LayoutElement[]): string[] => placed(list).map(({ el, box }) => `${el.name} ${el.part ?? ''} ${box.join(' ')}`);
-    const prompts = UNDER.filter((c) => c.screen !== PAUSE);
+    const prompts = UNDER.filter((c) => c.screen !== PAUSE && ofThePause(c.screen));
     expect(new Set(prompts.map((c) => c.screen)).size).toBe(PROMPTS.length);
     const faults: string[] = [];
     for (const c of prompts) {
@@ -289,3 +305,75 @@ describe('7. nothing hops on the page when a prompt opens over the Pause under t
   }
 });
 
+const footOf = (r: Rect): number => r.y + r.height;
+const lapping = (a: Rect, b: Rect): boolean => a.x < b.x + b.width - ONE_PX && a.x + a.width > b.x + ONE_PX && a.y < footOf(b) - ONE_PX && footOf(a) > b.y + ONE_PX;
+/** The ink of a word, up and down: the band of its capitals where it is set by them on one line, else its box (tests/app/banner-over-head.test.ts, the same measure). */
+function inkOf(item: Item & { kind: 'text' }): Rect {
+  const caps = item.caps === true && item.lines === ONE ? capsOf(item.sizePx, item.weight) : null;
+  if (caps === null) return item.rect;
+  return { ...item.rect, y: item.rect.y + (item.rect.height - caps) / (ONE + ONE) - (item.lift ?? NONE), height: caps };
+}
+/** The Defeat of the first ride on a page that saves, its storage refusing or not (tests/app/banner-over-head.test.ts `fresh`, the same making). */
+async function defeated(window: string, refuses: boolean): Promise<Core> {
+  const door = faultyDoor(lastingStore().door());
+  const page = await openPage(door, browser().tab());
+  if (refuses) {
+    door.failWrites = true;
+    expect((await page.saves.changeAccount((draft) => { draft.gold += ONE; })).saved).toBe(false);
+  }
+  const core = createCore({ window: windowOf(window), seed: SEED, saves: page.saves, modules: quietField });
+  expect(core.act(RIDE)).not.toBe('none');
+  core.step();
+  toDefeat(core);
+  for (let wait = NONE; core.screen().id !== DEFEAT && wait < core.data.stepHz * core.data.stepHz; wait += ONE) core.step();
+  expect(core.screen().id).toBe(DEFEAT);
+  return core;
+}
+/** The lists of the screen showing that scroll, by the composer's own account. */
+const lists = (core: Core): Composed['scrolls'] => composed(core).scrolls.filter((s) => s.over > NONE && s.rect.height > NONE);
+/** The words of the screen that are not the banner's: those painted before its plate, all of them where none stands. */
+function wordsOf(items: Item[]): string[] {
+  const plate = items.findIndex((item) => partOf(item) === BANNER_PART);
+  return items.slice(NONE, plate < NONE ? items.length : plate).flatMap((item) => (item.kind === 'text' && item.text.trim() !== '' ? [item.text] : []));
+}
+/**
+ * What the screen says to a player who scrolls: the first view's words, each as often; with `scrolled` every list
+ * that scrolls is run in steps of its window to its end, one list at a time, and each word is told once (a word
+ * under the fold of a list is on the screen for the player who scrolls it; `composed` holds what the window shows).
+ */
+function said(core: Core, scrolled: boolean): string[] {
+  const first = wordsOf(composed(core).items);
+  if (!scrolled) return first.sort();
+  const seen = new Set(first);
+  for (const list of lists(core)) {
+    for (let to = list.rect.height; ; to += list.rect.height) {
+      const moved = Math.min(to, list.over);
+      for (const word of wordsOf(composed(core, { [list.name]: moved }).items)) seen.add(word);
+      if (moved >= list.over) break;
+    }
+  }
+  return [...seen].sort();
+}
+
+describe('8. the Defeat on a page whose storage refuses: the banner stands outside the panel (rule BN), as on the Pause and the Victory', () => {
+  for (const window of WINDOWS) {
+    it(`${window}: the banner stands, painted last, over no piece of the kit, no crest and no word; with no trouble no banner stands and the Defeat says the same words`, async () => {
+      const [under, plain] = [await defeated(window, true), await defeated(window, false)];
+      const [troubled, calm] = [composed(under).items, composed(plain).items];
+      expect(calm.some((item) => partOf(item) === BANNER_PART)).toBe(false);
+      const plate = troubled.findIndex((item) => partOf(item) === BANNER_PART);
+      expect(plate).toBeGreaterThanOrEqual(NONE);
+      const banner = troubled[plate]!.rect;
+      const inside = (r: Rect): boolean => r.x >= banner.x - ONE_PX && r.y >= banner.y - ONE_PX && r.x + r.width <= banner.x + banner.width + ONE_PX && footOf(r) <= footOf(banner) + ONE_PX;
+      expect(troubled.slice(plate + ONE).filter((item) => !inside(item.rect)).length, 'pieces painted over the banner that are not its own').toBe(NONE);
+      const before = troubled.slice(NONE, plate);
+      expect(before.filter((item) => partOf(item) !== undefined && lapping(item.rect, banner)).map((item) => partOf(item)), 'the kit\'s parts the banner lies on').toEqual([]);
+      const texts = before.filter((item): item is Item & { kind: 'text' } => item.kind === 'text' && item.text.trim() !== '');
+      expect(texts.filter((w) => lapping(inkOf(w), banner)).map((w) => w.text), 'words whose ink the banner lies on').toEqual([]);
+      // The same words as on the calm page: nothing of the panel is lost under the banner. Where no list of
+      // either page scrolls, each as often; where one does, both pages are read as a player who scrolls reads them.
+      const scrolled = lists(under).length + lists(plain).length > NONE;
+      expect(said(under, scrolled)).toEqual(said(plain, scrolled));
+    }, RIDES_LOOP_MS);
+  }
+});

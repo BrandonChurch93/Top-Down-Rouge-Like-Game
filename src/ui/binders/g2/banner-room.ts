@@ -22,16 +22,17 @@
 // storage's banner a prompt opens from the Pause; on a page that lost the profile to another page none opens
 // (row O2870 (a), (c)), but one that stood open stays and shuts onto the Pause of that room.
 //
-// NOT YET IN `ROOMED`: the Victory and the Defeat (row O3042 and the Victory's half of O3019: their lists are
-// laid by their binder for the room the calm files give, and are to be held in the shorter room first). There
-// the banner's law stands as it stood.
+// THE VICTORY AND THE DEFEAT (row O3042 and the Victory's half of O3019) stand in `ROOMED` too: their files of
+// that room are composed by the planning's own module, handed the lower room (pipeline/compose/moments/
+// victory.py, defeat.py), and their lists are laid by their binder in it as in the calm room
+// (src/ui/binders/results.ts `sumOutside`, `restWhole`).
 //
 // No word and no number of the game is typed here: the moments are named of the files' own names.
 import type { LayoutFile } from '../../layouts';
 import type { Banner } from './trouble';
 
 /** The screens whose carried moments are composed again under each banner (src/ui/layouts/CARRY.json `build`): the Pause, then the prompts over it. */
-export const ROOMED = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm'] as const;
+export const ROOMED = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm', 'victory', 'defeat'] as const;
 /** The name of a banner's form in the composed files (research/round7/compose/dk/chrome.py `_BANNERS`), by its trouble. */
 export const BANNER_FORM: Readonly<Record<Banner, string>> = { storage: 'cannot_save', other_tab: 'other_tab' };
 /** How a moment composed by the build and not yet approved ends its name (pipeline/compose/README.md). */

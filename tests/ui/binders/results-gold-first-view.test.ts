@@ -22,7 +22,7 @@ import { each, kids } from '../../../src/ui/bind';
 import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import { widths } from '../../../src/ui/own-words';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
-import { carried, FAMILIES, G2_READS_FILES_MS } from './g2-kit';
+import { carried, FAMILIES, G2_READS_FILES_MS, calmOf, inRoomOf } from './g2-kit';
 
 const [, , , SIDEWAYS] = FAMILIES;
 const RING = 'defeat_boss_ring';
@@ -53,7 +53,7 @@ describe('the list beside the sum, at rest', () => {
     const ui = core.ui();
     expect(state.run.end).not.toBeNull();
     const all = screens.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
-    const formOf = (family: string, size: string): LayoutFile | null => all.find((c) => c.moment === ROWS_FORM && c.family === family && c.size === size)?.file ?? null;
+    const formOf = (family: string, size: string, like: string): LayoutFile | null => all.find((c) => c.moment === inRoomOf(like, ROWS_FORM) && c.family === family && c.size === size)?.file ?? null;
     const faults: string[] = [];
     let [beside, asked] = [0, 0];
     for (const c of all.filter((o) => o.family === SIDEWAYS)) {
@@ -64,7 +64,7 @@ describe('the list beside the sum, at rest', () => {
       own.stats.damageByWeapon = Object.fromEntries(IDS.slice(0, most).map((id, i) => [id, (most - i) * HELD_S]));
       own.build.weapons = IDS.slice(0, most).map((id) => ({ ...structuredClone(slot), item: id, since: end.tick - HELD_S * stepHz() }));
       const elements = structuredClone(c.file.elements);
-      const form = c.moment === RING ? formOf(c.family, c.size) : null;
+      const form = calmOf(c.moment) === RING ? formOf(c.family, c.size, c.moment) : null;
       bindResults(elements, { screen: c.screen, state: own, ui, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
       // The sum beside the list: one window on the page whose own things hold the strip and the gold's lines.
       const pane = elements.find((el) => isPane(el) && seen(el) && kids(el).some(isStrip) && kids(el).some(isLines));

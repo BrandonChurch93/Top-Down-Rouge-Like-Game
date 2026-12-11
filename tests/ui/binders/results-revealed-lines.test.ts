@@ -22,7 +22,7 @@ import { bind, screens } from '../../../src/ui/binders/results';
 import { ITEMS } from '../../../src/ui/binders/store';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { panesOf, widths } from '../../../src/ui/own-words';
-import { G2_READS_FILES_MS, carried, composedOf, said } from './g2-kit';
+import { G2_READS_FILES_MS, carried, composedOf, said, calmOf, roomOf } from './g2-kit';
 import { RULE_PX, painter, rowsRead } from './g2-row-lines';
 import type { Paint } from './g2-row-lines';
 
@@ -37,15 +37,20 @@ const NONE = [].length;
 const HALF = 2;
 /** The place of a box's height in its four lengths (src/ui/layouts/SCHEMA.md: x, y, width, height). */
 const TALL = 3;
+/** The place of a box's top in them, and less than this of a unit is the arithmetic's own. */
+const DOWN = 1;
+const HAIR = 1e-3;
 /** How many faults a red test shows of all it found. */
 const SHOWN = 8;
 /** Every weapon the Store sells at a price over nought, of the Store's own list (src/ui/binders/store.ts): each name takes its own lines. */
 const SOLD = ITEMS.filter((i) => i.price !== null && i.price > NONE && Object.keys(weapons).includes(i.id)).map((i) => i.id);
 
-interface Read { where: string; window: string; off: number | null }
+interface Read { where: string; window: string; off: number | null; parted: boolean }
 const READ: Read[] = [];
 const UNREAD: string[] = [];
 const CUT: string[] = [];
+/** The looks whose row is not whole in its list's first view and is read with the list moved to it. */
+const UNDER: { where: string; file: string; moment: string }[] = [];
 let files = NONE;
 let paint: Paint;
 
@@ -74,7 +79,7 @@ describe('the two lines of a weapon revealed, taken together, on their row of De
     const { state, ui: at } = ended();
     for (const screen of screens) {
       for (const of of carried(screen)) for (const revealedNow of SOLD) {
-        if (!REVEALED.test(of.moment)) continue;
+        if (!REVEALED.test(calmOf(of.moment))) continue;
         files += [of].length;
         const where = `${screen} ${of.name} ${revealedNow}`;
         const ui = { ...at, revealedNow };
@@ -86,24 +91,46 @@ describe('the two lines of a weapon revealed, taken together, on their row of De
         const pane = panesOf(elements).find((p) => kids(p).some((k) => lines.every((line) => line !== null && kids(k).includes(line))));
         const holder = pane === undefined ? undefined : kids(pane).find((k) => lines.every((line) => line !== null && kids(k).includes(line)));
         if (pane?.box !== undefined && holder?.box !== undefined && holder.box[TALL]! > pane.box[TALL]!) { CUT.push(where); continue; }
-        const row = rowsRead(paint, composedOf(of.file, elements).items)?.find((r) => lines.every((line) => line !== null && r.texts.includes(said(line))));
+        // A row its window holds, not whole in the first view (under the save's banner the three stats stand over it
+        // in the list, row O3042: the fold at rest stands over the row, or between its two lines, neither cut through
+        // its words): read with the list moved till the row's top is the window's, as a player's scroll brings it.
+        let moved: Record<string, number> | undefined;
+        if (pane?.box !== undefined && holder?.box !== undefined && holder.box[DOWN]! + holder.box[TALL]! > pane.box[TALL]! + HAIR) {
+          const scroll = composedOf(of.file, elements).scrolls.find((s) => s.name === pane.name);
+          if (scroll !== undefined) { moved = { [pane.name]: Math.min(scroll.over, holder.box[DOWN]! * (scroll.rect.height / pane.box[TALL]!)) }; UNDER.push({ where, file: of.name, moment: of.moment }); }
+        }
+        const row = rowsRead(paint, composedOf(of.file, elements, moved === undefined ? {} : { scroll: moved }).items)?.find((r) => lines.every((line) => line !== null && r.texts.includes(said(line))));
         if (row === undefined) { UNREAD.push(where); continue; }
-        READ.push({ where, window: `${screen} ${of.family}${of.size}`, off: row.off });
+        // PARTED: the window's foot at rest stands between the two lines, the upper whole over it and the lower whole
+        // under it (src/ui/binders/results.ts `restWhole`: each line of the things won is a thing, the room the
+        // rest asks stands under the upper). They are read, and not taken together: the room between them is the rest's.
+        const [upper, lower] = lines;
+        const parted = pane?.box !== undefined && holder?.box !== undefined && upper?.box !== undefined && lower?.box !== undefined && holder.box[DOWN]! + upper.box[DOWN]! + upper.box[TALL]! <= pane.box[TALL]! + HAIR && holder.box[DOWN]! + lower.box[DOWN]! >= pane.box[TALL]! - HAIR;
+        READ.push({ where, window: `${screen} ${of.family}${of.size}`, off: row.off, parted });
       }
     }
   }, G2_READS_FILES_MS);
 
   it('the row is read: every file of a weapon revealed shows the two lines on one row plate, and the tables tell their letters', () => {
-    console.log(`results-revealed-lines: ${files} looks (every file of a weapon revealed with each of the ${SOLD.length} weapons sold), the two lines read on their row in ${READ.filter((r) => r.off !== null).length}; the row higher than its list's window, not read: ${CUT.join(', ')}; not read: ${[...UNREAD, ...READ.filter((r) => r.off === null).map((r) => r.where)].slice(NONE, SHOWN).join(', ')}`);
+    console.log(`results-revealed-lines: ${files} looks (every file of a weapon revealed with each of the ${SOLD.length} weapons sold), the two lines read on their row in ${READ.filter((r) => r.off !== null).length}; the row higher than its list's window, not read: ${CUT.join(', ')}; read with the list moved to the row: ${UNDER.length} looks of ${[...new Set(UNDER.map((p) => p.file))].join(', ')}; not read: ${[...UNREAD, ...READ.filter((r) => r.off === null).map((r) => r.where)].slice(NONE, SHOWN).join(', ')}`);
     expect(SOLD.length).toBeGreaterThan(NONE);
     expect(files).toBeGreaterThan(NONE);
-    expect(READ.length).toBeGreaterThan(CUT.length);
+    expect(READ.length).toBeGreaterThan(CUT.length + UNDER.length);
+    // A row under the fold of its list is the room's under the save's banner alone: every calm file shows it in its first view.
+    expect(UNDER.filter((p) => roomOf(p.moment) === null).map((p) => p.where)).toEqual([]);
     expect(UNREAD.slice(NONE, SHOWN)).toEqual([]);
     expect(READ.filter((r) => r.off === null).map((r) => r.where).slice(NONE, SHOWN)).toEqual([]);
   });
 
   it('the middle of the two lines\' body stands within the rule of the middle of the row\'s painted face', () => {
-    const read = READ.filter((r): r is Read & { off: number } => r.off !== null);
+    // PICK (rule 24 (1), row O3042; undo: the filter on `parted`): a row the fold parts at rest is not held to the
+    // middle. Its two lines stand apart by the room the rest gave the upper one, so the pair is not "taken
+    // together" (the lead's order of Dec 9, 2026, 6:47 AM MT, (1)); MEASURED as built: such a row stands up to 2.19 px
+    // off where the same row of the calm file stands 1.44 px off. Counted, and under the save's banner alone (above).
+    const apart = READ.filter((r) => r.parted);
+    console.log(`results-revealed-lines: ${apart.length} rows the fold parts at rest, read and not held to the middle${apart.length === NONE ? '' : `; the furthest ${Math.max(...apart.map((r) => Math.abs(r.off ?? NONE))).toFixed(HALF)} px`}`);
+    expect(apart.every((r) => UNDER.some((u) => u.where === r.where))).toBe(true);
+    const read = READ.filter((r): r is Read & { off: number } => r.off !== null && !r.parted);
     const off = read.filter((r) => Math.abs(r.off) > RULE_PX);
     console.log(`results-revealed-lines: ${off.length} of ${read.length} rows stand more than ${RULE_PX} px off the middle of their face (under nought is high); the furthest by window and Text size:${furthest(read)}`);
     expect(off.slice(NONE, SHOWN).map((r) => `${r.where}: ${r.off.toFixed(HALF)} px`)).toEqual([]);

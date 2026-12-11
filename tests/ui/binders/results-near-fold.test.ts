@@ -32,7 +32,7 @@ import { widths } from '../../../src/ui/own-words';
 import { ITEMS } from '../../../src/ui/binders/store';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, composedOf, G2_READS_FILES_MS } from './g2-kit';
+import { carried, composedOf, G2_READS_FILES_MS, calmOf, inRoomOf } from './g2-kit';
 
 const RING = 'defeat_boss_ring';
 /** The moments of a weapon revealed, by the ending of their names (victory_weapon_revealed, defeat_weapon_revealed). */
@@ -64,14 +64,20 @@ const SOLD = ITEMS.find((i) => i.price !== null && IDS.includes(i.id))!.id;
 interface Box { x: number; y: number; w: number; h: number }
 const boxOf = (el: LayoutElement, dx = 0, dy = 0): Box => ({ x: (el.box?.[0] ?? 0) + dx, y: (el.box?.[1] ?? 0) + dy, w: el.box?.[2] ?? 0, h: el.box?.[3] ?? 0 });
 /** A line of a window: the things that share a height of it (a name and its amount stand beside each other), a row of the damage whole. */
-interface Line { names: string[]; row: boolean; top: number; foot: number }
+interface Line { names: string[]; row: boolean; top: number; foot: number; gives: number }
+/**
+ * What a row of the damage gives of its own frame: half a unit, and nothing where a box of its words stands from
+ * the row's top to its foot (the rows of one line the composer lays under the save's banner, row O3042): THE WORDS
+ * KEEP THEIR BOX, the lines of a name ask it whole (src/ui/binders/results.ts, `shorterRow`, `givesOf`).
+ */
+const givesOfRow = (row: LayoutElement): number => (kids(row).some((k) => worded(k) && k.box !== undefined && k.box[1]! <= HAIR && k.box[1]! + k.box[3]! >= row.box![3]! - HAIR) ? 0 : 1 / HALF);
 /** The lines of a window from its top down, in the window's own units. */
 function linesIn(pane: LayoutElement): Line[] {
   const things: Line[] = [];
   const walk = (el: LayoutElement, dy: number): void => {
     if (el.hidden === true) return;
     const box = boxOf(el, 0, dy);
-    if (isRow(el) || worded(el)) { things.push({ names: [el.name], row: isRow(el), top: box.y, foot: box.y + box.h }); return; }
+    if (isRow(el) || worded(el)) { things.push({ names: [el.name], row: isRow(el), top: box.y, foot: box.y + box.h, gives: isRow(el) ? givesOfRow(el) : 0 }); return; }
     for (const k of kids(el)) walk(k, box.y);
   };
   for (const k of kids(pane)) walk(k, 0);
@@ -95,8 +101,8 @@ function nearCut(lines: readonly Line[], room: number): { cut: number; lack: num
   if (cut <= 0 || lines[cut]!.top >= room - HAIR) return null;
   const lack = lines[cut]!.foot - room;
   if (lack > (lines[cut]!.foot - lines[cut]!.top) * LAST_ROW_SHOWS + HAIR) return null;
-  let gives = lines[cut]!.row ? 1 / HALF : 0;
-  for (let i = 0; i < cut; i++) gives += lines[i]!.row ? 1 / HALF : Math.max(0, Math.floor(lines[i + 1]!.top - lines[i]!.foot) / HALF);
+  let gives = lines[cut]!.row ? lines[cut]!.gives : 0;
+  for (let i = 0; i < cut; i++) gives += lines[i]!.row ? lines[i]!.gives : Math.max(0, Math.floor(lines[i + 1]!.top - lines[i]!.foot) / HALF);
   return lack <= gives + HAIR ? { cut, lack } : null;
 }
 
@@ -104,7 +110,7 @@ interface Bound { at: string; family: string; elements: LayoutElement[]; compose
 function boundAll(): Bound[] {
   const { state, ui } = ended();
   const all = screens.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
-  const formOf = (family: string, size: string): LayoutFile | null => all.find((c) => c.moment === ROWS_FORM && c.family === family && c.size === size)?.file ?? null;
+  const formOf = (family: string, size: string, like: string): LayoutFile | null => all.find((c) => c.moment === inRoomOf(like, ROWS_FORM) && c.family === family && c.size === size)?.file ?? null;
   return all.map((c) => {
     const most = [...each(c.file.elements)].filter(isRow).length;
     const own = structuredClone(state);
@@ -113,10 +119,10 @@ function boundAll(): Bound[] {
     own.stats.damageByWeapon = Object.fromEntries(IDS.slice(0, most).map((id, i) => [id, (most - i) * HELD_S]));
     own.build.weapons = IDS.slice(0, most).map((id) => ({ ...structuredClone(slot), item: id, since: end.tick - HELD_S * stepHz() }));
     const elements = structuredClone(c.file.elements);
-    const form = c.moment === RING ? formOf(c.family, c.size) : null;
+    const form = calmOf(c.moment) === RING ? formOf(c.family, c.size, c.moment) : null;
     // A file of a weapon revealed is bound to a ride that revealed one the Store sells, as the page asks for it
     // (src/ui/flow.ts): both lines of the things won stand, the name and the price.
-    const told = REVEALED.test(c.moment) ? { ...ui, revealedNow: SOLD } : ui;
+    const told = REVEALED.test(calmOf(c.moment)) ? { ...ui, revealedNow: SOLD } : ui;
     bindResults(elements, { screen: c.screen, state: own, ui: told, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
     return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements), composedAs: [c.file.elements, ...(form === null ? [] : [form.elements])] };
   });

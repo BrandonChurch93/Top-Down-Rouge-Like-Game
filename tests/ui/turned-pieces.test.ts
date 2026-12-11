@@ -62,8 +62,12 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * tab of the Pause with the caps of a keyboard or of a controller, and under each banner of the save (the
  * keeper's row O3043; pipeline/compose/moments/pause.py `caps`; `pause` in CARRY.json's `build`) hold 216 more
  * (the turned pieces of the planning's Stats tab they are composed of).
+ * Counted anew by G2 on Dec 11, 2026 with one carry, none with children: the build's own 144 files of the Victory
+ * and of the Defeat, composed under each banner of the save (the keeper's row O3042 and the Victory's half of
+ * O3019; pipeline/compose/moments/victory.py, defeat.py; `victory` and `defeat` in CARRY.json's `build`) hold
+ * 216 more (the turned pieces of the planning's own results they are composed of).
  */
-const TURNED = 5668;
+const TURNED = 5884;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

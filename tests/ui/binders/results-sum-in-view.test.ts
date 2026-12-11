@@ -23,7 +23,7 @@ import { widths } from '../../../src/ui/own-words';
 import { ITEMS } from '../../../src/ui/binders/store';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, composedOf, FAMILIES, G2_READS_FILES_MS } from './g2-kit';
+import { carried, composedOf, FAMILIES, G2_READS_FILES_MS, calmOf, inRoomOf } from './g2-kit';
 
 const RING = 'defeat_boss_ring';
 /** The moments of a weapon revealed, by the ending of their names (victory_weapon_revealed, defeat_weapon_revealed). */
@@ -58,6 +58,9 @@ const isArt = (el: LayoutElement): boolean => /^damage art /.test(el.name) && el
 const isLine = (el: LayoutElement): boolean => /^line /.test(el.name) && !/ amount$/.test(el.name);
 const isPane = (el: LayoutElement): boolean => el.clip === 'y' || el.clip === true;
 const isSum = (el: LayoutElement): boolean => /^total gold: /.test(el.name);
+const isStat = (el: LayoutElement): boolean => /^stat plate /.test(el.name) && el.box !== undefined;
+/** The stats a results screen shows: TIME, KILLS and LEVEL (a count of this file). */
+const STATS = ['TIME', 'KILLS', 'LEVEL'].length;
 const isButton = (el: LayoutElement): boolean => el.role === 'primary' || el.role === 'secondary';
 const worded = (el: LayoutElement): boolean => el.text_key !== undefined || el.text !== undefined || el.name_id !== undefined;
 const IDS = Object.keys(weapons).sort();
@@ -83,7 +86,7 @@ interface Bound { at: string; family: string; elements: LayoutElement[]; compose
 function boundAll(): Bound[] {
   const { state, ui } = ended();
   const all = screens.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
-  const formOf = (family: string, size: string): LayoutFile | null => all.find((c) => c.moment === ROWS_FORM && c.family === family && c.size === size)?.file ?? null;
+  const formOf = (family: string, size: string, like: string): LayoutFile | null => all.find((c) => c.moment === inRoomOf(like, ROWS_FORM) && c.family === family && c.size === size)?.file ?? null;
   return all.map((c) => {
     const most = [...each(c.file.elements)].filter(isRow).length;
     const own = structuredClone(state);
@@ -92,10 +95,10 @@ function boundAll(): Bound[] {
     own.stats.damageByWeapon = Object.fromEntries(IDS.slice(0, most).map((id, i) => [id, (most - i) * HELD_S]));
     own.build.weapons = IDS.slice(0, most).map((id) => ({ ...structuredClone(slot), item: id, since: end.tick - HELD_S * stepHz() }));
     const elements = structuredClone(c.file.elements);
-    const form = c.moment === RING ? formOf(c.family, c.size) : null;
+    const form = calmOf(c.moment) === RING ? formOf(c.family, c.size, c.moment) : null;
     // A file of a weapon revealed is bound to a ride that revealed one the Store sells, as the page asks for it
     // (src/ui/flow.ts): both lines of the things won stand, the name and the price.
-    const told = REVEALED.test(c.moment) ? { ...ui, revealedNow: SOLD } : ui;
+    const told = REVEALED.test(calmOf(c.moment)) ? { ...ui, revealedNow: SOLD } : ui;
     bindResults(elements, { screen: c.screen, state: own, ui: told, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
     return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements), composedAs: [c.file.elements, ...(form === null ? [] : [form.elements])] };
   });
@@ -125,6 +128,26 @@ describe('the lists of Victory and of Defeat where they scroll', () => {
     console.log(`the sum always in view: ${seen} files of the computer, the iPad and the sideways phone; the sum in a window that scrolls or under a button in ${faults.length}: ${faults.join(', ')}`);
     expect(seen).toBeGreaterThan(0);
     expect(faults).toEqual(NOT_BUILT);
+  }, G2_READS_FILES_MS);
+
+  // My own find of Dec 11, 2026 (row O3042, the room under the save's banner): where the three stats head the
+  // list beside the sum (a defeat inside a ring on the sideways phone under the banner) they were laid one on
+  // another, each as wide as the list. Held in every carried file, as bound: the three stand in one list of the
+  // file (the page's, or a window's) and no two of them meet.
+  it('THE THREE STATS STAND APART: wherever the binder lays them, on the page or at the head of a list, no two of them meet', () => {
+    const faults: string[] = [];
+    let files = 0;
+    for (const b of bound()) {
+      const homes = [b.elements, ...[...each(b.elements)].map(kids)].map((list) => list.filter((el) => isStat(el) && el.hidden !== true)).filter((list) => list.length > 0);
+      files++;
+      if (homes.length !== 1) { faults.push(`${b.at}: the stats stand in ${homes.length} lists`); continue; }
+      const stats = homes[0]!;
+      if (stats.length !== STATS) faults.push(`${b.at}: ${stats.length} stats`);
+      stats.forEach((a, i) => stats.slice(i + 1).forEach((o) => { if (laps(boxOf(a), boxOf(o))) faults.push(`${b.at}: ${a.name} [${a.box!.join(', ')}] meets ${o.name} [${o.box!.join(', ')}]`); }));
+    }
+    console.log(`the three stats stand apart: ${files} files, ${faults.length} faults`);
+    expect(files).toBeGreaterThan(0);
+    expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
   }, G2_READS_FILES_MS);
 
   // In every window (the lead's word of Dec 6, 2026, 4:12 PM MT, on two rows of reader 6: "by my rule of 8:50 AM

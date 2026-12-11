@@ -202,6 +202,22 @@
     "restart_confirm": [
       "cannot_save_restart_confirm_not_approved",
       "other_tab_restart_confirm_not_approved"
+    ],
+    "victory": [
+      "cannot_save_victory_first_clear_not_approved",
+      "other_tab_victory_first_clear_not_approved",
+      "cannot_save_victory_unopened_chests_not_approved",
+      "other_tab_victory_unopened_chests_not_approved",
+      "cannot_save_victory_weapon_revealed_not_approved",
+      "other_tab_victory_weapon_revealed_not_approved"
+    ],
+    "defeat": [
+      "cannot_save_defeat_standard_not_approved",
+      "other_tab_defeat_standard_not_approved",
+      "cannot_save_defeat_boss_ring_not_approved",
+      "other_tab_defeat_boss_ring_not_approved",
+      "cannot_save_defeat_weapon_revealed_not_approved",
+      "other_tab_defeat_weapon_revealed_not_approved"
     ]
   },
   "_in_place_note": "Moments of the build's own composed files (pipeline/compose/layouts/) that stand IN PLACE of a planning's moment, by screen: the planning's moment, then the build's. In each window (family and text size) for which the build's source holds a file of the build's moment, the copy under the planning's name is that file's bytes, and its ledger names it `notApproved` and, under `inPlaceOf`, the build's file; in every other window the copy is the planning's, byte for byte. The build's moment is carried under no name of its own and is no moment of a list. No file of the planning is changed. The day the planning composes those windows anew the line is taken out and the screen carried again. (The keeper's row O2659; the lead's ruling s2ao of Dec 10, 2026, 1:57 PM MT, a working pick: none of these is approved.)",

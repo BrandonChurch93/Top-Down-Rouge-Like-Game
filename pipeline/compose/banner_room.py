@@ -82,11 +82,15 @@ def held(lay, S, box):
     return lay
 
 
-def build(mod, S, m, room=None, shape=None, drop=0):
+def build(mod, S, m, room=None, shape=None, drop=0, holds=None, short=None):
     """The module's layout of the moment in the room under the banner, the banner last.
     room(S): the room the banner stands at the top of (left out: the page).
     shape(S, top): the shape handed the module for a room begun at `top` (left out: its design box and its page begun there).
-    drop: how much lower than S.gap under the banner the room begins (left out: nothing)."""
+    drop: how much lower than S.gap under the banner the room begins (left out: nothing).
+    holds(lay): a screen's own word on a layout its module did lay: False where the module took a step the head can
+                pay for instead (left out: every layout the module lays holds). The head then gives up its rule, then
+                its seal, as where the module lays nothing; where no view holds, the last stands (the head given up:
+                the room is the panel's). short: the screen's words for that step, written into the file's proposals."""
     from dk import chrome
     from dk.box import Box
     from dk.chrome import Screen
@@ -106,14 +110,16 @@ def build(mod, S, m, room=None, shape=None, drop=0):
     kept = {k: copy.deepcopy(v) for k, v in vars(mod).items() if k.startswith('_') and k[1:].isupper() and isinstance(v, dict)}
     hud, scr, w = chrome.hud, mod.Screen, mod.w
     chrome.hud = lambda s, *a, **k: hud(full(s), *a, **k); mod.Screen = Whole
-    lay = err = None
+    lay = err = None; took = False
     try:
         for view, said in ((w, None), (lower.Bare(w), RULE_GONE), (NoSeal(w), SEAL_GONE)):
             mod.w = chrome.w = view
-            try: lay = mod.build((shape or low)(S, top), m)
+            try: got = mod.build((shape or low)(S, top), m)
             except LayoutError as e: err = err or e; continue
-            if said: lay['proposals'] = [said] + list(lay.get('proposals', []))
-            break
+            lay, stepped = got, holds is not None and not holds(got)
+            if said: lay['proposals'] = [said + (' ' + short if short and (stepped or took) else '')] + list(lay.get('proposals', []))
+            if not stepped: break
+            took = True
     finally:
         mod.w = chrome.w = w; chrome.hud, mod.Screen = hud, scr
         for k, v in kept.items(): d = getattr(mod, k); d.clear(); d.update(v)

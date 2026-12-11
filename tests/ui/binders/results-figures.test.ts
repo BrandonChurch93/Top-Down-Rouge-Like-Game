@@ -28,7 +28,7 @@ import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { lineMeasure, needOf, over, widestPiece, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
 import { layoutsOf } from '../fit/walk';
-import { FAMILIES, composedOf } from './g2-kit';
+import { FAMILIES, ROOMS, composedOf } from './g2-kit';
 
 /** A ride ended by a death (`toDefeat` of tests/app/helpers.ts): a state with its end, for the binder. */
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
@@ -190,7 +190,8 @@ describe('the results: the figures that grow', () => {
     }
     console.log(`damage by weapon: ${files} files (${ring} of the ring), ${held} figures laid, ${narrow.length} narrower than their words (${narrow.filter(inRing).length} in the ring)${narrow.length > 0 ? `; the first: ${narrow.slice(0, 3).join(' | ')}` : ''}; ${moved.length} off the list's one edge; ${met.length} meeting what stands beside${met.length > 0 ? `; the first: ${met.slice(0, 3).join(' | ')}` : ''}; ${wrapped} names on a line more; OWED, a name of one piece drawn smaller beside a figure of more than ${sampled} digits at a larger Text size: ${owed.length}`);
     expect(files).toBeGreaterThan(0);
-    expect(ring).toBe(FAMILIES.length * SCALES.length);
+    // The ring's files: one a window and a Text size, in the calm room and under each of the save's banners (row O3042).
+    expect(ring).toBe(FAMILIES.length * SCALES.length * ROOMS);
     expect(held).toBeGreaterThan(files);
     expect(moved).toEqual([]);
     expect(met).toEqual([]);
@@ -201,7 +202,8 @@ describe('the results: the figures that grow', () => {
     const { files, ring, held, narrow, met } = stats();
     console.log(`stats: ${files} files (${ring} of the ring), ${held} values laid, ${narrow.length} narrower than their words (${narrow.filter((n) => inRing(n.said)).length} in the ring)${narrow.length > 0 ? `; the first: ${narrow.slice(0, 3).map((n) => n.said).join(' | ')}` : ''}; ${met.length} out of place${met.length > 0 ? `; the first: ${met.slice(0, 3).join(' | ')}` : ''}`);
     expect(files).toBeGreaterThan(0);
-    expect(ring).toBe(FAMILIES.length * SCALES.length);
+    // The ring's files: one a window and a Text size, in the calm room and under each of the save's banners (row O3042).
+    expect(ring).toBe(FAMILIES.length * SCALES.length * ROOMS);
     expect(held).toBeGreaterThan(files);
     expect(met).toEqual([]);
     // What is narrower is OWED alone: KILLS of the most digits, at the largest Text size, where label and value share a line.

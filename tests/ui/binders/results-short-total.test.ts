@@ -38,7 +38,7 @@ import { needOf, over, panesOf, widths, wordWidth } from '../../../src/ui/own-wo
 import { layoutWindow, referenceInsets, referenceSize } from '../../../src/ui/window-rule';
 import { words } from '../../../src/ui/words';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, FAMILIES, G2_READS_FILES_MS, plain, TEXT_SIZES, TOTAL_FIGURES, TOTAL_SHORT_KEYS, TOTAL_STOP, TOTAL_WHOLE_TO, totalReads } from './g2-kit';
+import { carried, FAMILIES, G2_READS_FILES_MS, plain, TEXT_SIZES, TOTAL_FIGURES, TOTAL_SHORT_KEYS, TOTAL_STOP, TOTAL_WHOLE_TO, totalReads, calmOf, inRoomOf } from './g2-kit';
 
 const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
@@ -88,8 +88,8 @@ interface Held { screen: Screen; name: string; moment: string; family: string; s
 /** Every carried file of the two screens that holds rows, a defeat inside a ring with the form of its family and Text size. */
 function files(): Held[] {
   const all = screens.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
-  const formOf = (family: string, size: string): LayoutFile | null => all.find((c) => c.moment === ROWS_FORM && c.family === family && c.size === size)?.file ?? null;
-  return all.filter((c) => rowsOf(c.file.elements).length > 0).map((c) => ({ ...c, form: c.moment === RING ? formOf(c.family, c.size) : null }));
+  const formOf = (family: string, size: string, like: string): LayoutFile | null => all.find((c) => c.moment === inRoomOf(like, ROWS_FORM) && c.family === family && c.size === size)?.file ?? null;
+  return all.filter((c) => rowsOf(c.file.elements).length > 0).map((c) => ({ ...c, form: calmOf(c.moment) === RING ? formOf(c.family, c.size, c.moment) : null }));
 }
 /** A file bound with weapons of the data, each with its own total, each held as long as gives the plan's longest damage a second. */
 function bound(state: State, ui: ReturnType<typeof ended>['ui'], held: Held, ids: string[], totals: number[]): LayoutElement[] {
