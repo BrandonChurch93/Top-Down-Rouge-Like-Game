@@ -34,9 +34,9 @@ left gate's point at x -54.798, the right at x -36.798).
 - THE COMPUTER (1920 by 1080): the view is 30.000 L by 16.875 L at 1.25x, on the ring's middle across; both
   side gates lie 6.00 L inside the side edges and the gap is in view from the middle.
 REASONED from these: "the gate farthest from the knight unbars" (game-plan/ENEMIES-bosses.md l.542), so
-across, the gate that unbars is the ring's width less the knight's own way from it; on the upright phone a
-side gate is out of view at the tick it unbars unless the knight stands within 3.2 L or so of that same
-gate, which the farthest gate seldom is.
+of two side gates the one that unbars lies the ring's 9 L or more from the knight across, and the upright
+phone's view reaches 6.11 L across from him: where the view follows the knight across, a side gate is NEVER
+in view at the tick it unbars. Not measured at the map's ends, where the view may be held.
 
 WHAT THE PLAN GIVES A PLAYER TO FIND IT BY, READ: game-plan/ENEMIES-bosses.md l.542, "The gate farthest from
 the knight unbars, an edge marker points to it, and the Runner rides for it"; l.127 (LR83), "the Runner's
