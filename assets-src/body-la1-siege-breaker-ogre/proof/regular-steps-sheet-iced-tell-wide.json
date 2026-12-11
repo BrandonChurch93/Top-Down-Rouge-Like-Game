@@ -1,0 +1,440 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Siege-Breaker Ogre BEGINS THE TELL OF HIS CHARGE UNDER ICE, wide window, his Charge at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2110x4018.jpg",
+ "bytes": 2879672,
+ "sha256": "cbbf17de8ac4a94a867f2847b2263f8d574e646884ae27f4a2984d72f295c10b",
+ "main": "main caf5e0f3",
+ "tree": "0c796dae851c46ce75f50d5b34659d43c3a053f2",
+ "notTheBuild": true,
+ "ride": "the tenth level of the first land, rider all, seed 20261202, the wide window, recorded by this seat on Dec 11",
+ "replay": {
+  "file": "out/work/giants/part/la1-10-all-seed-20261202-wide.json",
+  "sha256": "de641a57e735454a5eab39e1dcc092ab7b132a0677b1b0bb0bb86bb3fcf3d45c",
+  "steps": 69322,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_siege_breaker_ogre",
+ "play": {
+  "nth": 0,
+  "of": 5,
+  "enemy": 3133,
+  "form": "boss",
+  "tougher": false,
+  "card": "B1",
+  "spans": "tell 43722 to 43799 (78), strike 43800 to 43859 (60), recover 43860 to 43901 (42)",
+  "shownFrozen": [
+   43722,
+   43723,
+   43724,
+   43725,
+   43726,
+   43727,
+   43728,
+   43729,
+   43730,
+   43731,
+   43732,
+   43733,
+   43734,
+   43735,
+   43736,
+   43737,
+   43738,
+   43739,
+   43740
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --window wide --look enemy_la1_siege_breaker_ogre --nth 0 --every 2 --lead 6 --tail 6 --follow 400x340:200:250 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/ogreice-w10",
+ "every": {
+  "walk": 2,
+  "tell": 4,
+  "strike": 10,
+  "recover": 14
+ },
+ "close": [
+  "tell",
+  6
+ ],
+ "cutPx": [
+  100,
+  100,
+  240,
+  40
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 6,
+   "every": 2,
+   "cells": [
+    {
+     "step": 43716,
+     "sha256": "bd5ee66284d76b87eebdf417d2a788ba1a6d1546d8d8ef49f0a406f8eed1cd93",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43718,
+     "sha256": "38364ae79d8a3bb375e98f2c41353735b13b0d6d2c6553580378c5761abbabf0",
+     "shown": [
+      "frozen",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43720,
+     "sha256": "9ff0af80b23f5f143f959cbda91327a24b62e7f37f3899ea3bb1a1b338d2bd42",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 78,
+   "every": 4,
+   "cells": [
+    {
+     "step": 43722,
+     "sha256": "8d5869533b7f62199d0508a51ed705c9a2312871836c0f916ac719323ab346d7",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 43726,
+     "sha256": "5c05d69d3699cbfa2a8f7096b17b04ae76f76f904c9e7c96a21cff2d882b871c",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 43730,
+     "sha256": "aa7d9c59a265e17b8eba515430b2c9caca23d6be62e76028585d7334a1bffb09",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 43734,
+     "sha256": "b73fba32912d11bde645e607fb4acd9beb096c3d36bf1aa4b5b28bcee1531368",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 43738,
+     "sha256": "6d82144f1544e0e68d319eeb3ba896eb0b47315f89e1b3275e28c43bdec3f9af",
+     "shown": [
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 43742,
+     "sha256": "fb626072ae1b29e038c33f8efa8bf61ece9443017bf805d55767908956adf8b2",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 43746,
+     "sha256": "0ce2d26b41601d1b10b3b6fda7e340e4ed71340b514f9c6d084b32ab4288ab63",
+     "shown": [
+      "rot"
+     ]
+    },
+    {
+     "step": 43750,
+     "sha256": "d4c9624d2d76dc700a14ea3982e5d6b57a6b0add86d098192b705fe4a2b1f325",
+     "shown": [
+      "chill",
+      "rot"
+     ]
+    },
+    {
+     "step": 43754,
+     "sha256": "d1f08a97689822222c91c0ab500984be97c70da105e81404461d27480eb5605d",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43758,
+     "sha256": "21cd4abaf1f8d087bb361c31206d1d0a51c48551b42bf3fe64758a2b8fd68ea1",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43762,
+     "sha256": "c0b91112a05f6c7a8ac10df6fe61a84d2a0385452a260afcd37b9a09db6ab189",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43766,
+     "sha256": "9b5f37348a5f4603e76e36c98ccca81f13580ef464bb4af0b2f208aebee8bd7a",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43770,
+     "sha256": "a44b8e707b076fef7e8c007b79a4788a3c7751e5c32679a6164098e263821e36",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43774,
+     "sha256": "fed1818388f553f5311a2c99dd7502d6663f86dbf17eec462577f6bf59da5baf",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43778,
+     "sha256": "85e614c4fce5be33d0be5557d17bce3d250e5019b631f563052c56230054aecc",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43782,
+     "sha256": "c0b6c109a29e8c952bef5dfe27b054551eb20be9399f3fda4bf983d1fba8e4f9",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43786,
+     "sha256": "8500cd1db8a1791009f493fd6185b7426c9de83af4db912d546567d65fbe883c",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43790,
+     "sha256": "0a010b57059aceac7aff9605e722e4cc4c227628a655d1e2cda8f6e2aae535fd",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43794,
+     "sha256": "73d4fb177acea9f141d78478177724dfc9d79f89271dc84645ed9731185a1309",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43798,
+     "sha256": "ab14d45234f0e83a03457636425f2dabc46511eb76daf9cb76abfeab6015cdff",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 60,
+   "every": 10,
+   "cells": [
+    {
+     "step": 43800,
+     "sha256": "3954db573cfc163620148800317c0ead7514be4a1f026135ab78eb4e28076b33",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43810,
+     "sha256": "b95539656aa598c1c695b2357bb82c4b7b4360eb5749d76b6f74b573f82165fe",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43820,
+     "sha256": "ca7d9801f5f82011df6d6c6950a043a15441246b6f71b8faa19c655be5847e02",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43830,
+     "sha256": "ac559db57f7fadaed0ebcd298c8acbf634df37ccfa24466e796d3f09735dce10",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43840,
+     "sha256": "8fcb55ed0e4e54b6ef22fd154a7a6e632bc677cdd975ed04641a9c3f3e91a2fd",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43850,
+     "sha256": "79aff1eeaa395a1c8e22be47ce2febc749220c9db78617f7b47603869d8824f7",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 42,
+   "every": 14,
+   "cells": [
+    {
+     "step": 43860,
+     "sha256": "8da50820063c503668cfa26a48ded5e90f48f73af1d760548617adb008e693f2",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43874,
+     "sha256": "428c0439a039537126bc7b40d11bbaa0d906903fbf9481e732440b45d66bf840",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43888,
+     "sha256": "4612c90a76ea8c02ae3c32fc8f3534d420462af36054b5ee4acff83fba866f5d",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "walk out",
+   "steps": 6,
+   "every": 2,
+   "cells": [
+    {
+     "step": 43902,
+     "sha256": "5b9540ea9ee321353880bbc0d1c3831d9946a88fc33a83ba60de797fe78d773f",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43904,
+     "sha256": "2deaaab817ed52928f8be7a9eb0068ec56d954af660050de0c37aeb8b2be7be1",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 43906,
+     "sha256": "309ded6b7d699171282e1417a7afff733735392a4d3dd44965f726af11f359e3",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  }
+ ],
+ "seen": "By this seat's eye on this sheet: at the two frozen steps of his arrival's walk a tall ice stands over him and he is pale blue under it. From the first step of the tell he stands in full colour in the tell's keys, which run on; the tall ice is gone and only low panes and a thin row stand at his feet, the same through the 19 frozen steps of the tell, with the Charge's lane mark under him; the shards of the thaw fall at the step after the last. The Charge strikes and ends on its time.",
+ "strikeIs": "HIS CHARGE",
+ "heldBy": "HE IS NOT HELD HERE: the entry walk is not held and a freeze that falls in a boss's tell or strike holds nothing; the attack's timing does not change (game-plan/LEAD-RULINGS.md, LR67; src/sim/boss/index.ts, frozen), so his keys run on (src/world/bodies/big/big.ts, FREE_OF_A_HOLD). The ice is laid by the scene's own item round the box the body tells of the key it stands in (src/world/bodies/ice.ts, noteBody); the keys under it are this body's. MEASURED on this ride: the ice is laid round the told box at every frozen step, and from the tell's first step that box lies over his own Charge's danger mark, where the tall cluster of the ice gives way and the row is thinned (src/world/bodies/ice.ts, iceOverMark: the lead's ruling of Dec 4, 2026, 3:14 PM MT). RULED A FAULT by the lead on Dec 11, 2026, 11:57 AM MT (gp207): the cure is on the rules' side, the shown state says the slow and not frozen; no cure by this seat.",
+ "pictureEvery": 2
+}
