@@ -173,10 +173,23 @@ export function layoutPath(id: string, moment: string, family: Family, textPct: 
 
 export const hasLayout = (id: string, moment: string, family: Family, textPct: number): boolean => layoutPath(id, moment, family, textPct) in files;
 
-/** Every screen moment that has a layout, as "id/moment". */
+/** The lists `layoutMoments` has made, by family: a list is made once (the names of the carried files do not change while the page stands). */
+const momentLists = new Map<Family, readonly string[]>();
+
+/**
+ * Every screen moment that has a layout, as "id/moment". Made once for a family and handed as a copy at each
+ * asking, which its holder may change: it is asked for every control of a composing where the page has no
+ * save (src/app/core.ts `shut`, through `where`), and going through every carried file's name each time was
+ * a fault (tests/ui/moments-once.test.ts).
+ */
 export function layoutMoments(family: Family = 'computer'): string[] {
-  const tail = `_${family}.json`;
-  return Object.keys(files).filter((p) => p.endsWith(tail)).map((p) => p.slice('./layouts/'.length, -tail.length)).sort();
+  let made = momentLists.get(family);
+  if (made === undefined) {
+    const tail = `_${family}.json`;
+    made = Object.keys(files).filter((p) => p.endsWith(tail)).map((p) => p.slice('./layouts/'.length, -tail.length)).sort();
+    momentLists.set(family, made);
+  }
+  return [...made];
 }
 
 /**
