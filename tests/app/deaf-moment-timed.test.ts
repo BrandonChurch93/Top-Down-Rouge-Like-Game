@@ -71,7 +71,7 @@ function under(core: Core, p: Place): string | null {
 const outlasted = (core: Core): void => { pictured(core); pictured(core); pictured(core); };
 
 describe('the deaf moment of a Pause the player did not ask for is bound in time (the lead\'s sa90)', () => {
-  it('RED UNTIL THE CURE: every landing in the stick\'s zone is dropped until the length has passed after the Pause\'s first picture, and the first after it is taken', () => {
+  it('every landing in the stick\'s zone is dropped until the length has passed after the Pause\'s first picture, and the first after it is taken', () => {
     expect(TOUCHED.length).toBeGreaterThan([].length);
     const lies: string[] = [];
     for (const window of TOUCHED) for (const [why, lay] of UNASKED) {
@@ -98,7 +98,7 @@ describe('the deaf moment of a Pause the player did not ask for is bound in time
     expect(lies).toEqual([]);
   }, RIDES_REAL_LOOP_MS);
 
-  it('RED UNTIL THE CURE: a thumb that was off the glass taps once: with no landing dropped before it, the first tap after the length is taken', () => {
+  it('a thumb that was off the glass taps once: with no landing dropped before it, the first tap after the length is taken', () => {
     const lies: string[] = [];
     for (const window of TOUCHED) for (const [why, lay] of UNASKED) {
       const core = riding(window);
@@ -110,7 +110,7 @@ describe('the deaf moment of a Pause the player did not ask for is bound in time
     expect(lies).toEqual([]);
   }, RIDES_REAL_LOOP_MS);
 
-  it('RED UNTIL THE CURE: a key and a tap outside the zone answer at once and end nothing: a landing in the zone within the length is dropped after them', () => {
+  it('a key and a tap outside the zone answer at once and end nothing: a landing in the zone within the length is dropped after them', () => {
     const lies: string[] = [];
     for (const window of TOUCHED) for (const [why, lay] of UNASKED) {
       const core = riding(window);
@@ -125,7 +125,7 @@ describe('the deaf moment of a Pause the player did not ask for is bound in time
     expect(lies).toEqual([]);
   }, RIDES_REAL_LOOP_MS);
 
-  it('RED UNTIL THE CURE: each such Pause has its own time: the next one the ride lays is deaf anew, and for the same length', () => {
+  it('each such Pause has its own time: the next one the ride lays is deaf anew, and for the same length', () => {
     const lies: string[] = [];
     for (const window of TOUCHED) {
       const [[why, lay]] = UNASKED as [[string, (core: Core) => void]];

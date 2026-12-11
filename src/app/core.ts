@@ -272,7 +272,8 @@ export interface Core {
    * lost context ends with it.
    * THE DEAF MOMENT (src/app/deaf-moment.ts; the keeper's row O1365): `finger` is the place a finger landed at,
    * told by the page for a finger alone; a key, a button of the controller and the mouse tell none. False too
-   * for the first landing in the stick's zone after a Pause the player did not ask for has opened: dropped.
+   * for every landing in the stick's zone from the opening of a Pause the player did not ask for until the
+   * moment's length has passed after that Pause's first picture (`frame`): dropped.
    */
   pressed(finger?: { x: number; y: number }): boolean;
   /** True from a context lost until the first press after it has come back: `frame` steps nothing. */
@@ -3216,7 +3217,7 @@ export function createCore(options: CoreOptions): Core {
     contextBack() { gone = false; },
     pressed(finger) {
       if (gone) return false;
-      // The deaf moment's one landing is dropped whole: nothing of the page is told of it (src/app/deaf-moment.ts).
+      // A landing the deaf moment drops is dropped whole: nothing of the page is told of it (src/app/deaf-moment.ts).
       if (!deaf.hears(finger, win.height, sim !== null && sim.state.run.pause !== null)) return false;
       waits = false;
       return true;
@@ -3330,6 +3331,9 @@ export function createCore(options: CoreOptions): Core {
       if (sim === null || halted) return 0;
       // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
       if (waits) { carry = 0; stoodUnder = false; return 0; }
+      // The deaf moment is bound in time (the lead's sa90): this picture's time is told before its steps, so the
+      // frame that opens a Pause counts nothing of it. PICK: the length is the hand's own guard, READ of the data.
+      deaf.pictured(frameS, data.number('card_input_delay_s'));
       const f = frame(carry, frameS, rules);
       carry = f.carry;
       // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the
