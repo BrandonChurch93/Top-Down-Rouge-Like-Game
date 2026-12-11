@@ -1,5 +1,58 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 12:19 AM MT: the flashes of a ride read and measured (the lead's fx95): the plan's lines, the count and the area at Flashing on, reduced and off, what flashes; nothing built
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+- Mails sent at 11:41 PM: fx96 to the lead (head 516221f2, three films and three strips); picks 10 to 13 to the keeper. Scratch of the films removed after it (out/work/burstfilm). STATED by the lead (fx97, 12:06 AM): 516221f2 is LISTED for the sixth in the place of b1aa3842; R231 to R233 are written; the word `by` on a shot is built by the contract builder and the scene builder and not landed; the burst's longer life is ordered of the scene builder. The films and strips are kept for his look.
+- STATED by the scene builder (11:54 PM): R161 is built on his branch agent/scene-dead (f03a5bb3): the leg of the Runner's knives is listed release - 15 to release - 1, t = ticks spent / 15, NOT on the release tick. MY ANSWER (11:58 PM): YES, not gainsaid; READ in strays.ts l.166 to 183: the painter lays nothing at t = 0 and paces evenly, so its last picture stands 14/15 of the way and the rules' shot takes the root on the next tick. MINE WHEN HIS BRANCH IS ON MAIN: the comment at src/world/effects/index.ts l.558 ("1 on the release tick") turned to his pick, and my painter named in the bed of strays-order.test.ts l.82 (R162).
+
+### (1) THE PLAN'S LINES THAT BOUND A FLASH (READ, game-plan at main 57b00891)
+
+- GAME-PLAN-settings.md l.36: Flashing `on`, `reduced`, `off`: "`reduced` caps luminance pulses and drops bright strike flares; `off` removes all flashes and uses steady outlines. Defaults to `reduced` under Reduce Motion unless set `off`."
+- GAME-PLAN-settings.md l.96: under `on`: "0.05 s local warm-white hit pulse, strike rim flares, boss warning edge vignette pulse (up to 1/s)"; under Reduce Motion the rim flares and vignette pulses go, steady outline highlights stand in. l.97: an enemy's `HitFlash` is 0.05 s; under Reduce Motion "a gentle 0.05 s opacity tint with no bright pulse".
+- GAME-PLAN-systems.md l.608: "with flashing Off no cue is a bright flash"; l.300: with reduce motion or flashing Off the chest's strobe and wheel of rays are left out; l.591: the comfort settings. BALANCE-feel.md l.466: the setting's row.
+- THE ONLY COUNT IN A SECOND the plan gives is the boss warning's edge pulse, "up to 1/s" (l.96). NO count in a second and NO area is given for a weapon's light or paint, in game-plan, PLAN.md or kit (searched for flash, strobe, flicker, pulse, luminance, the web guide's name). "Three in a second" and 21,824 px are the web's accessibility guide (WCAG 2.3.1, general flash: more than three in any one second, over an area of a quarter of ten degrees of sight, 21,824 px at 1024 by 768), typed in the floors' builder's tool; they are not the plan's.
+- RULED by the lead earlier and built: under `reduced` and `off` a blow's ADDED LIGHT is not laid, "the paint stays in both" (src/world/effects/flare.ts).
+
+### (2) MEASURED ON THE DRAWN PICTURES (head 057532ba = main 57b00891 with my working looks; one picture a step, at the step's own tick, PNG; assets-src/fx-flare/flashes.py)
+
+The floors' builder's way, written anew: blocks of 60 px, the mean relative luminance of a block, a turn is a move of a tenth against the block's last such move, a flash is two turns, the most in any run of one second of steps. Added: the most px over the count in ONE AND THE SAME second.
+
+| ride, window, steps | Flashing | most flashes of a block in a second | px of blocks with MORE THAN three, any second laid together | the same in one and the same second | px of blocks with three or more, any second |
+| --- | --- | --- | --- | --- | --- |
+| the Bridge (replays/la1-5-all-seed-0.json as recorded), the computer 1920x1080, steps 41230 to 41409 | on | 5 | 32,400 (1.56% of the window) | 14,400 | 147,600 |
+| | reduced | 4 | 7,200 (0.35%) | 3,600 | 46,800 |
+| | off | 4 | 3,600 (0.17%) | 3,600 | 46,800 |
+| level 1 (judged/la1-1-none-seed-20261203-phone-upright.json as recorded), the upright phone 1179x2556, steps 30000 to 30179 | on | 5 | 54,000 (1.79%) | 36,000 | 122,400 |
+| | reduced | 4 | 21,600 (0.72%) | 7,200 | 75,600 |
+| | off | 4 | 21,600 (0.72%) | 7,200 | 75,600 |
+
+- The floors' builder STATED 43,200 px (most of a block 6) for the Bridge and 57,600 px for the phone; his pictures are drawn half a step on and stored as JPEG at his head, mine at the step and as PNG at mine: one kind of figure, not one number.
+- THE SETTING WORKS, MEASURED: every one of the 180 pictures under `reduced` and under `off` differs from its picture under `on`, in both rides; the area over the count falls to a fifth and a ninth on the Bridge, to two fifths on the phone. What is left is paint, kept by the lead's ruling.
+- Records: assets-src/fx-flare/proof/flashes-of-a-ride-057532ba.measures.json and flashes-of-a-ride-057532ba-phoneUpright.measures.json. Strips (eight steps in a row at the window's own px about the block that flashes most; no two tiles equal pixel for pixel, MEASURED): the Bridge steps 41259 to 41266 (1772x764, 2,185,815 B), level 1 on the phone steps 30049 to 30056 (1172x764, 1,949,946 B).
+
+### WHAT FLASHES (the strips looked at; the tally by geometry is in the records)
+
+- NOT A STROBE. Each count is a bright picture of a weapon passing over a place about the knight, and going: nothing is switched on and off in place.
+- The Bridge, the worst block (row 10, column 18): the Greatsword's cut begins there over the Censer's smoke and the Pyre's ring, with the Flail's ball passing; its value goes 0.305, 0.495, 0.382, 0.505, 0.386, 0.459, 0.588, 0.622 on eight steps: four turns in four steps. Under `reduced` the same steps read 0.305, 0.464, 0.375, 0.373, 0.295, 0.361, 0.466, 0.520: the one-step see-saw is ADDED LIGHT, the cut's by the strip's look and not parted from the Pyre's and the Flail's by a twin (it adds 0.03, 0.01, 0.13, 0.09, 0.10, 0.12, 0.10 on the seven steps), the rest is the white arc's paint sweeping through.
+- Level 1 on the phone: the Comet Flail's burning ball and its tail (paint, bright orange), the Greatsword's white arc, the Thunder Bell's bolt; all about the knight. By geometry a Greatsword's sector stood at every one of the 261 turns of the blocks over the count (its reach covers them all); that alone does not say the sword made them.
+- WHAT THE TALLY CANNOT DO: tell the sword from the Pyre's ring and the Censer where all three stand about the knight. A twin with one painter off would; none was made.
+
+### (3) IS IT OVER, AND THE CURE
+
+- OVER THE PLAN'S LINE: NO. The plan has no count or area for a weapon's light, and its words for `reduced` and `off` are kept as ruled.
+- OVER THREE IN A SECOND AT `on`: YES, on small places about the knight: under 2% of the window in both rides. Against the web guide's area: in one and the same second the Bridge stands at 14,400 px, UNDER 21,824; level 1 on the phone at 36,000 px, OVER 21,824 as typed, and under it if the guide's area is carried to the window by its share of the screen (2.78%, 83,600 px of that window). How the guide's area carries to a phone held in the hand is UNKNOWN to me (it is a share of what the eye sees, not of the px).
+- THE OWNER of every weapon's light and paint named above is me (Q7). The floor's light is the floors' builder's and is not in these figures (not on main).
+- MY PICK: NO CURE BUILT NOW. It is over no line of the plan; the looks are working looks under the guard; a bar of the web guide would be a new rule of the game a player feels in every weapon, so it is the lead's to rule. If it is ruled, the first cure in my files, a failing test first: the Greatsword's added light eased in over the cut's first ticks in place of whole on the third (the worst block's see-saw), then the Comet Flail's ball and tail measured the same way. Floor reader 3's failing test (the keeper's O2983): my pick is that it waits for that ruling, since without a bound it has nothing to fail on.
+
+### Picks (named to the keeper)
+
+- 14. The measure is the floors' builder's way written anew in my folder (nothing of his read into the tree or written), so that his figure and mine are of one kind; the most px in one and the same second added, since the web guide speaks of flashes at one time.
+- 15. `reduced` and `off` are measured as the setting alone (the scene's Reduce Motion off), as the lead asked "at each setting".
+- 16. The upright phone's ride of level 1 measured beside the Bridge, unasked: it is the first ten minutes, and the floors' builder had named it.
+
 ## Dec 10, 2026, 11:38 PM MT: the burst's films at true speed and at a quarter (the lead's fx94), made and proven by a script; three strips of eight ticks; fx95 taken up next
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
