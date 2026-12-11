@@ -3,6 +3,72 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BS: THE WORD `--seed-from K` OF bots/run.mjs (ROW O2938); A RIDE'S WAVE CLOCK AND GOLD IN run.json (ROW O2964); THE PICKS LAID (THE LEAD'S RB16) (Dec 10, 2026, 11:08 PM MT)
+
+The lead's RB16 (9:41 PM MT): "Your pick (the main a tree holds is the newest commit of mains first line of
+parents under HEAD) STANDS; lay it in work/PICKS.md on your next head. ... O2938 (the riders table of a level
+named by the lead, floor reader 1 the hand) has no owner named ... is the row yours, yes or no?" Answered YES
+for the part of `bots/` at 9:43 PM MT (to the lead and the keeper). This sha is that part. The word on O2416
+(lands 4 and 5) is NOT in it: land 4 of the campaign is still riding (begun 9:25:21 PM MT), land 5 after it.
+
+### 1. `--seed-from K` (row O2938)
+
+Floor reader 1's word of 10:39 PM MT: "`--seed-from K` riding seeds K to K+N-1 of each rider, the head saying
+the seeds, nothing else moving, is all my table of LA1.5 asks."
+
+- `bots/command.ts`: `Args.seedFrom?: number`, absent unless asked. `parseArgs` takes `--seed-from` with a
+  whole number, 0 or above; it needs `--level` (it names no level of its own) and is refused beside `--check`
+  (every committed table and every ride of the gate is of the model's seeds). `runCommand` rides seeds K to
+  K + N - 1 of each rider; the replay played again from its file is the first of them; the table's head says
+  "N seeds a rider (seeds K to K+N-1)" as it always did, by `seedFrom` of the table's input.
+- `bots/run.mjs`: the usage; `--seed-from` is one of the words of a ride that is not the gate's (no M10).
+- Nothing else moves: without the word every ride, table and record is as before (held by the test: named as
+  the model's own first seed, the table is equal text for text to the table without the word).
+- No stored ride, no table of `bots/out/` and no MANIFEST moved. RIDES_WITH is as it was.
+
+### 2. A ride's wave clock and banked gold in `out/work/bots/<level>/run.json` (row O2964)
+
+Floor reader 1, same mail: "the record run.json holds of a ride its end, steps and hash; the wave clock at the
+end and the gold banked (RunRecord.waveS, goldBanked) are in the table's medians alone ... Two more fields a
+ride would serve it." Taken: `Ride` of `bots/command.ts` holds `waveS` and `goldBanked` on a ride that reached
+an end; a ride that threw holds neither (so the line of the test that holds such a ride whole stands as it
+was). The gate's reader of the record (`tools/gate.mjs`, not mine, not touched) reads a ride's end, error and
+hash by name: STATED from its text, and MEASURED by tests/tools/gate.test.ts below.
+
+### 3. The picks laid
+
+`node tools/picks.mjs` wrote `work/PICKS.md` from this tree, on the lead's word of RB16 alone (the file is
+his): 3,438 picks before, 3,446 now, in 745 files; the 8 new are all of `bots/` (bots/campaign-ride.ts 1,
+bots/main-held.ts 1, bots/policy.ts 5, bots/riders.ts 1; "bots (87)" to "bots (95)"); other rows changed in
+their line numbers alone. `node tools/picks.mjs --check`: exit 0, "work/PICKS.md equals a fresh writing, 3446
+picks in 745 files". This sha adds no pick of its own.
+
+### 4. MEASURED on the tree of the commit before this file's (6b27c6e95133fd627783474571bcc53012efc08e; this sha adds this section alone)
+
+The campaign of land 4 stood still by SIGSTOP 11:02:46 to 11:05:31 PM MT (2 min 45 s), so these ran alone:
+
+- `npx tsc --noEmit`: exit 0.
+- vitest of 13 files (tests/bots: main-held, run, check, record, table-data, campaign, own-campaign, levels,
+  limits, tsc-all; tests/tools: picks, picks-unnamed, gate): exit 0, 253 passed of 253, 113.89 s.
+  tests/bots/run.test.ts: 29 of 29 (27 before; the 2 new: the word, and the two fields of a ride). No line
+  of a test that stood was changed.
+- `node tools/picks.mjs --check`: exit 0. `node tools/skips.mjs --check`: exit 0 ("skips: PASS").
+- `node bots/run.mjs --level LA1.1 --seeds 1 --rider none --seed-from 1 --out tmp/...`: exit 0, 33.0 s; the
+  head says "1 seeds a rider (seeds 1 to 1)"; the one replay written is `none/seed-1.json`; run.json says of
+  it end death, 13,599 steps, `waveS` 222.65, `goldBanked` 57, and the replay's own end says tick 13,359 and
+  bankedGold 57 (13,359 ticks of the wave clock are 222.65 s at the data's step rate).
+- NOT RUN: the whole npm test, the whole build, the other files of tests/bots and tests/tools, the gate. Run
+  beside the campaign before the pause and not counted: the two new tests by name, and the tests of "the
+  command" once (one red of my own new test, an expect on a number the made-up run does not bank; set right
+  before any commit).
+
+### 5. Not done, said plainly
+
+- O2416, lands 4 and 5: riding. Lands 1, 2 and 3 are ridden (exit 0 each); their table comes with the word
+  on lands 4 and 5 in one section, not here.
+- The pause is the campaign's third (7:48:56 to 8:13:57 PM, land 3; 9:25:32 to 9:30:33 PM, land 4; this one,
+  land 4): each moves wall time alone, no ride (the rides read no clock).
+
 ## RIDERS-BR: THE MOVER OF THE TWO STORED RIDES OF LA1.1 IN THE FIFTH ROUND NAMED; THE HEAD'S WORD ON THE MAIN A TREE HOLDS CURED (THE LEAD'S RB15) (Dec 10, 2026, 9:31 PM MT)
 
 The lead's RB15 (8:51 PM MT): "(1) NAME THE MOVER of the two stored rides of Level 1 for which no head is
