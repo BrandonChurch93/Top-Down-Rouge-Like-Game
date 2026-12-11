@@ -38,6 +38,7 @@ import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { DEAD_FUSE_KIND, DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE, deadFuseLifeTicks, isDeadFuseLook, isDeadFusePop } from './dead-fuse';
+import { STRAY_COIN_KIND, STRAY_COIN_LOOK, StrayCoins, isStrayCoinLook } from './stray-coins';
 import { BEAT_STRIKE, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
@@ -1030,6 +1031,8 @@ export class SceneModel {
   private readonly runner: BodyCircle = { x: 0, y: 0, r: 0 };
   /** The moment of every body, for a painter of src/world/ (bodies.ts): its steady facing, its last hit, the dead. */
   private readonly moments = new BodyMoments();
+  /** The Camp Looters' running bursts and the stray coins each has dropped (stray-coins.ts; kit/REQUESTS.md R162). */
+  private readonly strayCoins = new StrayCoins();
   private readonly props = new PropSounds();
   private readonly brokenProps = new BrokenProps();
   private readonly goneBarriers = new GoneBarriers();
@@ -1303,6 +1306,7 @@ export class SceneModel {
     this.tickCount = 0;
     this.fadeHeld = false;
     this.effects = [];
+    this.strayCoins.reset();
     this.nextEffectId = 1;
     this.flashAt.clear();
     this.moments.reset();
@@ -1762,6 +1766,16 @@ export class SceneModel {
       const fx = this.add('ring', RING_HOOF_DUST, flashTick, this.hoofLife, r.pos.x, r.pos.y, 0, 0, this.riderR, 0, 0, false);
       fx.since = now;
       fx.faced = r.facing;
+    }
+    // THE CAMP LOOTER'S STRAY COINS (stray-coins.ts; kit/REQUESTS.md R162): a burst of the look `coin_stray`
+    // on each tick of his Sprint burst the painter names, at his ground point, with his radius and his way,
+    // none moved after, for the painter's count of ticks. Asked once of a tick of the rules, as the hoof dust.
+    // At the cap of the marks (add) the oldest mark gives way, as for every mark of the scene.
+    if (worldNew) {
+      this.strayCoins.tick(state.enemies, now, (e, way) => {
+        const fx = this.add(STRAY_COIN_KIND, STRAY_COIN_LOOK, flashTick, this.strayCoins.lifeTicks(), e.pos.x, e.pos.y, 0, 0, e.radius, 0, 0, false);
+        fx.angle = way;
+      });
     }
     // The rings of the kegs and of the Great Barrel as they stand after this tick (kegs.ts): what a strike
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
@@ -4256,6 +4270,11 @@ export class SceneModel {
     // map's edge is. To undo: move this one call.
     if (ringStands) this.wallOf(ringStands, state);
 
+    // The Camp Looter's stray coins (stray-coins.ts; the lead's word of Dec 5, 2026, 3:36 PM MT: "the scene
+    // lists the coin_stray item BEFORE the gems (after the hazards under bodies), so that it lies under gems,
+    // coins, pickups, chests and bodies"): the last thing before the gems.
+    for (const fx of this.effects) if (isStrayCoinShown(fx)) this.effect(fx, flashNow, a, rx, ry);
+
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
       this.item('gem', g.id, g.pos.x, g.pos.y, this.loose).look = gemLook(g.tier);
@@ -5445,7 +5464,7 @@ export class SceneModel {
 
     // The scene's own marks, in the order they began; the numbers last, on top of all. But the sparks and
     // the death bursts of the foes, which lie with their bodies (ofBody, above; sparksLie).
-    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && !isStrayCoin(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
     // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
     // (A screen of the app's own needs no word here: its door drops the numbers at the call, setFieldHalted.)
     const cutNumbers = numbersCut(state);
@@ -7012,6 +7031,16 @@ const EDGE_PASSES: readonly SolidClass[] = [MAP_WALL, MAP_GATE];
 /** The two looks of a Dead Fuse's pop, in the order they are made: the ground's, then the smoke's (dead-fuse.ts). */
 const DEAD_FUSE_LOOKS_LISTED = [DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE] as const;
 
+/** True for a stray coin of a Camp Looter (stray-coins.ts): listed in its own place, before the gems, and nowhere else. */
+function isStrayCoin(fx: { kind: string; look: string }): boolean {
+  return fx.kind === STRAY_COIN_KIND && isStrayCoinLook(fx.look);
+}
+
+/** A stray coin where a painter answers for it (NO STAND-IN, as the Dead Fuse's pop: with no painter the scene lays none). */
+function isStrayCoinShown(fx: { kind: string; look: string; form: string }): boolean {
+  return isStrayCoin(fx) && lookFor(STRAY_COIN_KIND, STRAY_COIN_LOOK, fx.form) !== null;
+}
+
 /** A burst of a Dead Fuse's pop, of either look: laid in its own two places and nowhere else (dead-fuse.ts). */
 function isDeadFuse(fx: { kind: string; look: string }): boolean {
   return fx.kind === DEAD_FUSE_KIND && isDeadFuseLook(fx.look);
@@ -7127,7 +7156,7 @@ function burstShown(look: string, form: string): boolean {
  * that is no keg's (kegs.ts), no line's splash (isSplash) and is laid in this picture (burstShown).
  */
 function isOfBody(fx: { kind: string; look: string; form: string; line?: string | undefined }): boolean {
-  return fx.kind === 'spark' || (fx.kind === 'burst' && fx.line === undefined && !isKegLook(fx.look) && !isDeadFuseLook(fx.look) && burstShown(fx.look, fx.form));
+  return fx.kind === 'spark' || (fx.kind === 'burst' && fx.line === undefined && !isKegLook(fx.look) && !isDeadFuseLook(fx.look) && !isStrayCoinLook(fx.look) && burstShown(fx.look, fx.form));
 }
 
 /**

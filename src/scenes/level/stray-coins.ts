@@ -61,8 +61,26 @@ export class StrayCoins {
   }
 
   tick(enemies: readonly Enemy[], tick: number, drop: (e: Enemy, way: number) => void): void {
-    // RED: the drops are not yet kept (the cure fills this in).
-    void enemies; void tick; void drop; void this.drops; void strayCoinDropTicks;
+    const drops = (this.drops ??= strayCoinDropTicks());
+    for (const e of enemies) {
+      const left = e.gone ? 0 : burstLeft(e, tick);
+      if (left <= 0) continue;
+      let run = this.runs.get(e.id);
+      // A burst begins: none ran the tick before, or more is left than a freeze can leave.
+      if (run === undefined || left > run.last) {
+        run = { left0: left, last: left, next: 0, seen: tick, way: run?.way ?? 0 };
+        this.runs.set(e.id, run);
+      }
+      run.last = left;
+      run.seen = tick;
+      if (e.vel.x !== 0 || e.vel.y !== 0) run.way = Math.atan2(e.vel.y, e.vel.x);
+      const spent = run.left0 - left;
+      while (run.next < drops.length && drops[run.next]! <= spent) {
+        run.next++;
+        drop(e, run.way);
+      }
+    }
+    for (const [id, run] of this.runs) if (run.seen !== tick) this.runs.delete(id);
   }
 
   reset(): void {

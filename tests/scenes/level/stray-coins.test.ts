@@ -6,7 +6,9 @@
 // typed. The burst is the rules' own (src/sim/enemies/plunderer.ts, playOf: `burstUntil`), read by the scene by
 // name with the enemies' builder's yes of Dec 10, 2026, 10:33 PM MT: the first test holds both names against
 // playOf. The bed is that of tests/world/effects/strays-order.test.ts, which holds the order for the painter.
-import { describe, expect, it } from 'vitest';
+// NO STAND-IN: the scene lists a coin where a painter is named for the look and none where no painter is (as the
+// Dead Fuse's pop, src/scenes/level/dead-fuse.ts); the ride names one of this test's own, and the last test none.
+import { afterEach, describe, expect, it } from 'vitest';
 import { playOf, plunderer } from '../../../src/sim/enemies/plunderer';
 import { num } from '../../../src/sim/enemies/reads';
 import type { Enemy } from '../../../src/sim/contract/index';
@@ -15,6 +17,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { LOOTER_BAG, LOOTER_BURST_UNTIL, STRAY_COIN_KIND, STRAY_COIN_LOOK, StrayCoins, burstLeft } from '../../../src/scenes/level/stray-coins';
 import { strayCoinDropTicks, strayCoinLifeTicks } from '../../../src/world/effects/index';
 import { STRAY_KIND, STRAY_LOOKS } from '../../../src/world/effects/strays';
+import { ANY, register, unregister } from '../../../src/world/index';
 import { makeHandBed } from '../../sim/enemies/handbed';
 import { copy } from './run';
 
@@ -26,10 +29,17 @@ const OVER_IT = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'rider'];
 
 interface Step { k: number; tick: number; x: number; y: number; way: number; radius: number; left: number; same: boolean; list: DrawItem[] }
 
+let named = false;
+afterEach(() => {
+  if (named) unregister(STRAY_COIN_KIND, STRAY_COIN_LOOK, ANY);
+  named = false;
+});
+
 const isStray = (it0: DrawItem): boolean => it0.kind === STRAY_COIN_KIND && it0.look === STRAY_COIN_LOOK;
 
 /** A Camp Looter the rules put into his Sprint burst: every tick from the burst's first to the tick the first burst's coins are listed no more. `k` counts the first burst's ticks from 0 and is -1 after it. */
-function ride(): { steps: Step[]; coins: number[] } {
+function ride(painted = true): { steps: Step[]; coins: number[] } {
+  if (painted) { register(STRAY_COIN_KIND, STRAY_COIN_LOOK, ANY, () => {}); named = true; }
   const bed = makeHandBed([plunderer]);
   const { state } = bed;
   const back = num(KICK, 'range_L') / 2;
@@ -64,7 +74,7 @@ function ride(): { steps: Step[]; coins: number[] } {
       k: over ? -1 : k, tick, x: e.pos.x, y: e.pos.y, way: Math.atan2(e.vel.y, e.vel.x), radius: e.radius, left: burstLeft(e, tick),
       same: e.ai[LOOTER_BAG] === playOf(e) && LOOTER_BURST_UNTIL in playOf(e), list,
     });
-    if (over && !list.some((it0) => coins.includes(it0.id) && isStray(it0))) break;
+    if (over && !list.some((it0) => coins.includes(it0.id) && isStray(it0)) && (painted || steps.length > strayCoinLifeTicks() * 2)) break;
   }
   return { steps, coins };
 }
@@ -126,6 +136,12 @@ describe('the Camp Looter\'s stray coins', () => {
       });
     }
     expect(seen).toBeGreaterThan(0);
+  });
+  it('NO STAND-IN: with no painter named for the look the same ride lists no stray coin on any tick', () => {
+    const { steps, coins } = ride(false);
+    expect(steps.filter((s) => s.k >= 0).length).toBeGreaterThan(1);
+    expect(coins).toHaveLength(0);
+    for (const s of steps) expect(s.list.some(isStray), `tick ${s.tick}`).toBe(false);
   });
   it('THE KEEPER OF THE DROPS: a freeze, which adds one a tick to a running burst, drops nothing while it lasts and begins no burst; a rest and a new burst drop anew; a body with no bag or gone drops none', () => {
     const drops = strayCoinDropTicks();
