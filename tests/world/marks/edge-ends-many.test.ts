@@ -861,3 +861,50 @@ describe('the sweep: a ramp that passes the place where a second box becomes the
     }
   });
 });
+
+describe('the cure of rows 19 and 21 of the sweep: the place where another box becomes the nearest, sought beside a covered place and more than once over', () => {
+  // rampsOf: "between two asked places the place where another box becomes the nearest and the place where the
+  // way comes to the fade's length are found by halving"; KINK_ROUNDS: "How many times over the places where
+  // another box becomes the nearest are sought between two asked places."
+  const level = bar(1, 0, 2, 0);
+  const H = WIDE / 2 + PAD;
+  const ask = (boxes: readonly LaidBox[], k: number): PieceEnds => edgeEnds([turnBar(level, k)], boxes.map((b) => turnBox(b, k)), LENGTH, PAD)[0]!;
+  const TURNS = [0, 1, 2, 3];
+
+  it('two boxes across a level bar with less than an eighth of the length between them: the bar rises from nothing to half the gap over the length at the middle, and falls again', () => {
+    // The first gap holds none of the even places an eighth of the length apart, the second holds one.
+    for (const [a, b] of [[1.014, 1.045], [1.02, 1.05]] as const) {
+      const boxes = [{ x0: 0.8, y0: -0.3, x1: a, y1: 0.3 }, { x0: b, y0: -0.3, x1: 1.3, y1: 0.3 }];
+      const top = (b - a) / 2 / LENGTH;
+      for (const k of TURNS) same(rowsOf(ask(boxes, k)).filter((r) => r[0]! > a - 1e-6 && r[1]! < b + 1e-6), [[a, (a + b) / 2, 0, top], [(a + b) / 2, b, top, 0]], `${a} to ${b}, turn ${k}`);
+    }
+  });
+
+  it('a box across a level bar and a box 0.008 L beside it: past the first the bar rises to the second one\'s gap over 0.008 L, and is flat from there', () => {
+    const gap = 0.008;
+    const boxes = [{ x0: 0.8, y0: -0.3, x1: 1, y1: 0.3 }, { x0: 0.9, y0: H + gap, x1: 1.5, y1: 0.5 }];
+    for (const k of TURNS) same(rowsOf(ask(boxes, k)).filter((r) => r[0]! > 1 - 1e-6 && r[1]! < 1.5 + 1e-6), [[1, 1 + gap, 0, gap / LENGTH], [1 + gap, 1.5, gap / LENGTH, gap / LENGTH]], `turn ${k}`);
+  });
+
+  it('four boxes, the nearest of them changing three times within 0.021 L, in SHIFTS settings a hair apart: a ramp ends and the next begins at the middle change, with the gap there', () => {
+    // Two boxes end before the stretch (at 0.97 and 0.975, gaps 0.002 and 0.01136) and two begin after it (at
+    // 1.016 and 1.021, the same gaps the other way about): the nearest changes at 0.985, at 0.9955, the middle,
+    // where the gap is greatest, and at 1.006. SHIFTS and HAIR_OFF are the test's own.
+    const SHIFTS = 40;
+    const HAIR_OFF = 1.37e-6;
+    const top = Math.hypot(0.0205, 0.01136) / LENGTH;
+    for (let i = 0; i < SHIFTS; i++) {
+      const d = i * HAIR_OFF;
+      const boxes: LaidBox[] = [
+        { x0: 0.5, y0: H + 0.002, x1: 0.97 + d, y1: 0.4 }, { x0: 0.5, y0: -0.4, x1: 0.975 + d, y1: -H - 0.01136 },
+        { x0: 1.016 + d, y0: -0.4, x1: 1.5, y1: -H - 0.01136 }, { x0: 1.021 + d, y0: H + 0.002, x1: 1.5, y1: 0.4 },
+      ];
+      const rows = rowsOf(ask(boxes, 0));
+      const before = rows.filter((r) => Math.abs(r[1]! - (0.9955 + d)) < 1e-6);
+      const after = rows.filter((r) => Math.abs(r[0]! - (0.9955 + d)) < 1e-6);
+      expect([before.length, after.length], `shift ${i}: ${JSON.stringify(rows.filter((r) => r[1]! > 0.97 && r[0]! < 1.02))}`).toEqual([1, 1]);
+      expect(before[0]![3], `shift ${i}`).toBeCloseTo(top, HAIR);
+      expect(after[0]![2], `shift ${i}`).toBeCloseTo(top, HAIR);
+    }
+  });
+});
