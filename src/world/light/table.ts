@@ -220,8 +220,11 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
     const share = (Math.max(brightnessPct ?? settingNumber('vfx_brightness_pct'), 0) / 100)
       * (flashing === FLASHING_OFF ? 0 : flashing === FLASHING_REDUCED ? look.reducedShare : 1);
     const weapon: LightOf = share === 1 ? look.weapon : { ...look.weapon, gain: look.weapon.gain * share };
-    for (const s of state.shapes) if (s.phase === 'live') spots.push({ shape: s.shape, of: weapon });
-    for (const g of state.field.gems) spots.push({ shape: { kind: 'circle', x: g.pos.x, y: g.pos.y, r: 0 }, of: look.gem });
+    // a light that gives nothing is not a light: not read, not counted (a day land's gems; a weapon under
+    // Flashing off or an Effect brightness of nothing)
+    const gives = (of: LightOf): boolean => of.gain > 0 && of.reachL > 0;
+    if (gives(weapon)) for (const s of state.shapes) if (s.phase === 'live') spots.push({ shape: s.shape, of: weapon });
+    if (gives(look.gem)) for (const g of state.field.gems) spots.push({ shape: { kind: 'circle', x: g.pos.x, y: g.pos.y, r: 0 }, of: look.gem });
   }
 
   /** The coded shadows of this picture: the knight's and each body's of the field whose foot is in or near the view. */

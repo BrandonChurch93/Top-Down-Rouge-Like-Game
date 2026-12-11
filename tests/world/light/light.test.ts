@@ -99,12 +99,14 @@ beforeAll(async () => {
 /**
  * THE BED'S DUSK. The first land's own ambient light may be white (its floor holds its day already), and under a
  * white ambient no tint tells a lit place from an unlit one. The rules of the mechanism are held on the land's
- * own look with its ambient alone set under white: a value of this bed, of no land and of no rule of the game.
+ * own look with its ambient set under white: a value of this bed, of no land and of no rule of the game. And
+ * its gems give a light, a share of a weapon's (the first land's own give none, rule 21; the rules of a gem's
+ * light are held for the dark lands): the bed's own share, of no land.
  */
 const DUSK: readonly [number, number, number] = [0.5, 0.5, 0.5];
 const dusk = (level: string): ReturnType<typeof landLook> => {
   const look = landLook(level);
-  return look === null ? null : { ...look, ambient: DUSK };
+  return look === null ? null : { ...look, ambient: DUSK, gem: { ...look.gem, gain: look.weapon.gain / 3 } };
 };
 
 const SEED = 20261202;

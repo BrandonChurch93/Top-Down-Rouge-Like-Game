@@ -102,7 +102,11 @@ export interface LandLook {
  *  - temperature, read and not yet used by any value: LA1's lit stone is a little warm (red over blue 1.09) and
  *    its shaded stone warmer still (1.21): a near white key and warm shades, no cool fill.
  *  - weapon: PICK, a warm light (FX7-1's steel and embers; ACE2: "fire lights the ground and the enemies near it").
- *  - gem: PICK (the same file: "gems give small cool lights").
+ *  - gem: PICK: ON THIS DAY LAND A GEM GIVES NO LIGHT (gain nothing; asked of the lead in FB36 of Dec 10, 2026,
+ *    7:04 PM MT, built on until he says no). ACE2 says "gems give small cool lights", and early in a level each
+ *    has a small halo; late, with hundreds lying, the halos meet into a pale veil over the ground and the glow
+ *    grows to the whole view, the dear part of the light's cost (tests/world/light/proof/, the gems' leaf).
+ *    kit/03-METHOD.md l.152 names the player's weapons alone. The colour and the reach stay for a dark land.
  *  - most, glow, cellL: PICKS, mine; no file names them. The glow's ceiling is the plan's (game-plan/
  *    BALANCE-weapons.md l.1211, `weapon_ground_alpha_max`), read by its name where the glow is made.
  *  - reducedShare: PICK, the share the bodies' hit flash is laid at under Flashing reduced (src/world/bodies/
@@ -120,7 +124,7 @@ const LA1: LandLook = {
   grade: [1, 1, 1],
   keyTo: { x: 0.352, y: 0.936 },
   weapon: { colour: [1, 0.78, 0.5], reachL: 3, gain: 0.3 },
-  gem: { colour: [0.6, 0.85, 1], reachL: 0.9, gain: 0.1 },
+  gem: { colour: [0.6, 0.85, 1], reachL: 0.9, gain: 0 },
   most: 0.3,
   glow: 0.5,
   shadow: { longR: 1.8, wideR: 1, offR: 0.8, ofContact: 1.2, pool: { wideR: 1.9, deepR: 0.85, ofContact: 2.4 } },
