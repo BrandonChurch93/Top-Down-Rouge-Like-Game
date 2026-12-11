@@ -129,7 +129,13 @@ singlePrice; `src/ui/binders/store.ts`: ITEMS, stateOf, newSaveView), over `src/
 ## What was not done
 
 - No rider but `none` was ridden (the rider `all` holds ranks a new save has not).
-- No test stands with this record. LR58 gives a line a test can hold (the pay of a defeat at the first boss
-  time over rank 1 of two or more kinds, the model's own measure); one is drafted on my seat and not yet run,
-  and comes on a head of its own if the lead does not say no.
+- ADDED 11:05 PM MT, with the commit over this record's first: the failing test of LR58's line,
+  `tests/bots/first-defeat-pays.test.ts` (tests alone). It rides the rider `none` as the command does and lays
+  his health at nothing, with no Revive, from the step the wave clock first stands at the first boss time (as
+  `tests/app/helpers.ts`, toDefeat, ends a ride), so that the rules themselves settle the defeat; held: the
+  banked gold stands over rank 1 of two or more kinds. Run once, 5 tests: 3 pass, 2 RED at l.115, of the kind
+  of a real fault and not of a stored ride or a time limit: starting number 0 banks 71 and starting number 2
+  banks 76, the very figures reckoned above for them; starting number 4 banks over 180 and passes, and the
+  guard (starting number 20 left to itself, dead at 06:19) passes. So the reckoning above is what the rules
+  bank.
 - The whole test list was not run; no stored ride was moved; `bots/out/` is untouched.
