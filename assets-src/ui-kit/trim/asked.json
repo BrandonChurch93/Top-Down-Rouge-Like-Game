@@ -1219,6 +1219,78 @@
         }
       }
     },
+    "kit/button.small.iron.png": {
+      "of": "assets-src/ui-kit/original/redraw/button.small.iron.normal.png",
+      "of_sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+      "from": [
+        1115,
+        192
+      ],
+      "scale": 1.1197916666666667,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "chest/chest_summary_one_ipad",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          1019,
+          160
+        ],
+        [
+          1115,
+          256
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          192,
+          192
+        ]
+      ],
+      "size": [
+        256,
+        192
+      ],
+      "short": 64,
+      "rows": {
+        "button.small": {
+          "caps": [
+            96,
+            96
+          ],
+          "clear_from": [
+            17,
+            17
+          ],
+          "run": 64
+        },
+        "button.small.iron": {
+          "caps": [
+            96,
+            96
+          ],
+          "clear_from": [
+            17,
+            17
+          ],
+          "run": 64
+        }
+      }
+    },
     "kit/cap.bumper.webp": {
       "of": "assets-src/ui-kit/original/cap.bumper.cap.webp",
       "of_sha256": "5968f801a6dea6cf2780caa1af1e49aad4610b6c6ed735310f135e3b5a66976b",

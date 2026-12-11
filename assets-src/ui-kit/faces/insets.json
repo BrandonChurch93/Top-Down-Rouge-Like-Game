@@ -294,9 +294,9 @@
     },
     "button.small": {
       "file": "kit/button.small.iron.png",
-      "sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+      "sha256": "16ae85c254dc04d629b3ae03a947ddfa59f6f1cd6139c94c291ea0e0504c8589",
       "size": [
-        1115,
+        256,
         192
       ],
       "inset": [
@@ -306,9 +306,9 @@
     },
     "button.small.iron": {
       "file": "kit/button.small.iron.png",
-      "sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+      "sha256": "16ae85c254dc04d629b3ae03a947ddfa59f6f1cd6139c94c291ea0e0504c8589",
       "size": [
-        1115,
+        256,
         192
       ],
       "inset": [
