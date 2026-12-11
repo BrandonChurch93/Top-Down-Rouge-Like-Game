@@ -1,0 +1,258 @@
+{
+ "made": "python3 tests/world/light/dev/compare-leaf.py out/work/light/cm-early out/work/light/cm-late out/work/light/cmp tests/world/light/dev/see-compare.txt",
+ "by": "node tools/compare.mjs (npm run compare): it judges nothing",
+ "stills": {
+  "early": "node tests/world/light/dev/light-still.mjs --windows wide --hold 20 --view data --cost 0 --out out/work/light/cm-early",
+  "late": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 13300 --cost 0 --out out/work/light/cm-late"
+ },
+ "painting": {
+  "file": "assets-src/pictures/original/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+  "key": null,
+  "sha256": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0",
+  "measures": {
+   "width": 1672,
+   "height": 941,
+   "luminance": {
+    "mean": 0.2317,
+    "p5": 0.056,
+    "p95": 0.479,
+    "deviation": 0.1346
+   },
+   "colour": {
+    "red": 142.5,
+    "green": 125.5,
+    "blue": 58.7
+   },
+   "dark": 0.1225,
+   "light": 0.0028
+  }
+ },
+ "frames": {
+  "early": {
+   "today": {
+    "sha256": "cb272ab77d8734ebab276e937ec1fd7c943bdf5f86c49ebc0e1c40d76b8b2728",
+    "measures": {
+     "width": 1920,
+     "height": 1080,
+     "luminance": {
+      "mean": 0.2308,
+      "p5": 0.111,
+      "p95": 0.374,
+      "deviation": 0.0991
+     },
+     "colour": {
+      "red": 145,
+      "green": 128.6,
+      "blue": 53
+     },
+     "dark": 0.0362,
+     "light": 0.0042
+    },
+    "drift": {
+     "luminance": {
+      "mean": -0.0009,
+      "p5": 0.055,
+      "p95": -0.105,
+      "deviation": -0.0355
+     },
+     "colour": {
+      "red": 2.5,
+      "green": 3.1,
+      "blue": -5.7
+     },
+     "dark": -0.0863,
+     "light": 0.0014
+    }
+   },
+   "light": {
+    "sha256": "f8652c1ae683ac01626d4e6ecdc8ee7b4ba1c97ab3bfb585c92fb75458c2de42",
+    "measures": {
+     "width": 1920,
+     "height": 1080,
+     "luminance": {
+      "mean": 0.2556,
+      "p5": 0.116,
+      "p95": 0.452,
+      "deviation": 0.1156
+     },
+     "colour": {
+      "red": 152,
+      "green": 134.1,
+      "blue": 56.6
+     },
+     "dark": 0.0329,
+     "light": 0.0048
+    },
+    "drift": {
+     "luminance": {
+      "mean": 0.0239,
+      "p5": 0.06,
+      "p95": -0.027,
+      "deviation": -0.019
+     },
+     "colour": {
+      "red": 9.5,
+      "green": 8.6,
+      "blue": -2.1
+     },
+     "dark": -0.0896,
+     "light": 0.002
+    }
+   },
+   "fallback": {
+    "sha256": "6b4fd25f83a1138c0fb7cf64e29d48ec7fb01de1b7116ea4b086abfff9940d22",
+    "measures": {
+     "width": 1920,
+     "height": 1080,
+     "luminance": {
+      "mean": 0.2298,
+      "p5": 0.108,
+      "p95": 0.374,
+      "deviation": 0.0997
+     },
+     "colour": {
+      "red": 144.5,
+      "green": 128.3,
+      "blue": 52.9
+     },
+     "dark": 0.0399,
+     "light": 0.0042
+    },
+    "drift": {
+     "luminance": {
+      "mean": -0.0019,
+      "p5": 0.052,
+      "p95": -0.105,
+      "deviation": -0.0349
+     },
+     "colour": {
+      "red": 2,
+      "green": 2.8,
+      "blue": -5.8
+     },
+     "dark": -0.0826,
+     "light": 0.0014
+    }
+   }
+  },
+  "late": {
+   "today": {
+    "sha256": "1a810628c43ec1f80239e16556ff8bd8647adc1c010bb907ac6af33d480e08cb",
+    "measures": {
+     "width": 1920,
+     "height": 1080,
+     "luminance": {
+      "mean": 0.2272,
+      "p5": 0.096,
+      "p95": 0.367,
+      "deviation": 0.0901
+     },
+     "colour": {
+      "red": 145.9,
+      "green": 126.2,
+      "blue": 53.8
+     },
+     "dark": 0.0538,
+     "light": 0.0006
+    },
+    "drift": {
+     "luminance": {
+      "mean": -0.0045,
+      "p5": 0.04,
+      "p95": -0.112,
+      "deviation": -0.0445
+     },
+     "colour": {
+      "red": 3.4,
+      "green": 0.7,
+      "blue": -4.9
+     },
+     "dark": -0.0687,
+     "light": -0.0022
+    }
+   },
+   "light": {
+    "sha256": "6128bb071468ae0a376f748564da0d8f02befd2cac327134b0c834d0a5609d30",
+    "measures": {
+     "width": 1920,
+     "height": 1080,
+     "luminance": {
+      "mean": 0.2367,
+      "p5": 0.093,
+      "p95": 0.392,
+      "deviation": 0.0979
+     },
+     "colour": {
+      "red": 148.6,
+      "green": 128.3,
+      "blue": 55.2
+     },
+     "dark": 0.0558,
+     "light": 0.0009
+    },
+    "drift": {
+     "luminance": {
+      "mean": 0.005,
+      "p5": 0.037,
+      "p95": -0.087,
+      "deviation": -0.0367
+     },
+     "colour": {
+      "red": 6.1,
+      "green": 2.8,
+      "blue": -3.5
+     },
+     "dark": -0.0667,
+     "light": -0.0019
+    }
+   },
+   "fallback": {
+    "sha256": "e7bc5e53221aa185c56987376d891b4c153b1be939b087f70144babd9d176eba",
+    "measures": {
+     "width": 1920,
+     "height": 1080,
+     "luminance": {
+      "mean": 0.2254,
+      "p5": 0.087,
+      "p95": 0.366,
+      "deviation": 0.0912
+     },
+     "colour": {
+      "red": 145.2,
+      "green": 125.6,
+      "blue": 53.5
+     },
+     "dark": 0.0609,
+     "light": 0.0006
+    },
+    "drift": {
+     "luminance": {
+      "mean": -0.0063,
+      "p5": 0.031,
+      "p95": -0.113,
+      "deviation": -0.0434
+     },
+     "colour": {
+      "red": 2.7,
+      "green": 0.1,
+      "blue": -5.2
+     },
+     "dark": -0.0616,
+     "light": -0.0022
+    }
+   }
+  }
+ },
+ "label": "MEASURED by the kit's own command on these stills: one window, two states of one level, software drawing. The frame is a view of the game in play, the painting a view of the land with its ruins and water: what each holds differs, so the measures are a reading, not a judgement.",
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the first land's stills beside its land painting, as it is, lit and in the fallback, early and late - 2424x1935.jpg",
+   "bytes": 1574959,
+   "quality": 90,
+   "size": [
+    2424,
+    1935
+   ]
+  }
+ ]
+}
