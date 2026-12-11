@@ -1,3 +1,151 @@
+## Dec 11, 2026, 8:14 AM MT: THE KNIGHT WHO TURNS TO HIS FOOD, THE ONE WHO SEES AND THE ONE WHO KNOWS, ON FOUR RIDES OF THE LEVEL (RULE 24, MY OWN PIECE, FOR BRANDON'S ONE QUESTION OF THE FOOD); TESTS ALONE
+
+THE HEAD: branch `agent/rider-food-held`, this commit, over 40b9ef38ea50c5db0542b38e8de01630761748f7 (the tests;
+tree 06c6712e8b96e721fe391ec18bf36f2613e0a44e), over 7e8c10bb0d9ab629e5500c90156664188cd7386d (the breakables,
+taken by the lead in rf69 and rf70 for the seventh round), on main caf5e0f39584da7758476ae93e2bed3e05424660. The
+lead's rf69 of 7:27 AM MT: "Merge nothing of main"; none merged, none fetched. TESTS ALONE: three files,
+tests/sim/field/food-seeker.ts (new), tests/sim/field/food-watch.ts, tests/sim/field/food-held-ride.test.ts (8
+tests more: 36); no file of src moved (MEASURED: `git diff --quiet 7e8c10bb..HEAD -- src`, exit 0); MANIFEST not
+moved; no stored ride moved. FOUR RIDES OF A WHOLE LEVEL ARE ADDED to the file (about 80 s each on my machine):
+the file alone took 233 s before (5:51 AM MT) and takes 553 s now (7:19 AM MT).
+
+THE LEAD'S WORDS SINCE THE LAST ENTRY, written here as he asked:
+- rf69, 7:27 AM MT, on my question of rf72 (the two places of a tactical item held by what he leaves): "YOUR PICK
+  STANDS, as a working pick: NO. For a standard breakable the plans line stands as written
+  (game-plan/BALANCE-build.md l.132 ...). The food barrel alone is before Brandon ... as built stands until he
+  says." Nothing is built on either.
+- rf70, 7:31 AM MT: "7e8c10bb goes to THE SEVENTH as it is, with the gem line under it" (the two paths of src
+  under that head are the gem word `flies`, agent/rider-gem-flies f58a1e0a, R235 with the contract builder's
+  O2979; my rf73). "The showing clauses 9, 23 and 24 stay UNKNOWN on main until the dry cut of the seventh rides
+  them": SO IT IS: the clauses 9, 23 and 24, and with them the clauses 28 and 29 of this entry, hold what the
+  rides of THIS tree show (main caf5e0f3 with the gem line); on main 567ee9a4 they are UNKNOWN, NOT RUN by me.
+
+WHY THIS PIECE (rule 24 (1), (6), MY PICK; no open row of mine in the keeper's rev 295 waited on nothing at
+7:08 AM): the food's finding (clauses 9) was shown on two knights who never turn to a food, the stander and the
+kiter. My rf71 said of the cure the lead recommends (a food breakable left behind out of view gives its place
+back) that it feeds only a rider who turns to the breakable; that line had no measure under it. Brandon's ruling
+is better served by the two ends of what a player who WANTS his food can have, measured on the same level.
+
+THE RIDER (tests/sim/field/food-seeker.ts; a rider of tests, no rule of the game): `FoodSeeker(seed, knows)` is
+the bed's kiter (EveryTickRider of the same seed, asked on every tick so that his stream stands where the
+kiter's own would) while there is no food for him; while there is he rides to the nearest at full tilt, round a
+solid in his way (the bed's clearSteer), whatever bodies stand about. Inside a locked ring only a food within
+the wall counts. Two of him:
+- THE ONE WHO SEES (`knows` false) rides only to a food breakable or a loose food that reaches the view
+  (BALANCE-feel.md l.404, the logical screen): a player who reads the screen. The plan gives him no more: its
+  optional edge arrows are "for dropped chests and off-screen Elites only" (BALANCE-feel.md l.128, STATED), and a
+  breakable is laid past the edge of the view (l.398; clause 8).
+- THE ONE WHO KNOWS (`knows` true) rides to any food on the field, seen or not, as no player can: the most the
+  food of a level gives.
+MY PICKS inside my files, each the easiest to undo: he is the kiter and not the stander (a knight in motion is
+the finding's case); he ignores bodies while he rides to food (the upper end of wanting it; the rides are kept
+alive, RunStart.keptAlive, as the food's other rides are); "sees" is the circle of the thing reaching the view's
+rectangle, the field's own measure of in view. The watch (food-watch.ts) gets one list more, `viewed`: each
+food breakable with the first tick whose end found it in the view, which is the state the rider is asked on next.
+
+WHAT IS HELD NOW (a clause a test; both seeds of the bed where a seed is named):
+25. He is the bed's kiter while no food is laid: to the tick of the first opportunity the one who sees, the one
+    who knows and the kiter come to the same hash in the same steps, and neither rode a tick to food; over the
+    whole level each rode to food and ends on another hash than the kiter's.
+26. THE ONE WHO KNOWS, two tests: he is fed through the whole level: no opportunity is skipped, every breakable
+    laid for him is broken and none stands, every food laid (by a breakable broken or a carrier killed) is taken
+    and none lies, and the field never comes to `food_field_cap`.
+27. "`food_heal` = 30 HP of missing health, not a percent" (BALANCE-build.md l.122) ON THE REAL LOOP, for the
+    first time on a ride of mine (the stander and the kiter never ate): each food the four rides take heals
+    `food_heal`, or all that is missing where less is; the rides hold a food of each.
+28. THE ONE WHO SEES, two tests: each breakable is laid whole outside his view and seen, if ever, on a later
+    tick; the breakables he broke are exactly those that reached his view; those that stand at the level's end
+    are exactly those that never reached it; every food laid is taken and none lies.
+29. WHAT THESE RIDES SHOW, two tests: of the same count of breakables laid for both, the one who sees leaves
+    standing what never reached his view and eats fewer foods than the one who knows; and no opportunity of his
+    is skipped: it is not the limit that keeps them from him.
+No expected number is typed: counts are lengths of the rides' lists, the heal is `food_heal`, the place is
+`spawn_ring_margin_L` + `prop_small_radius_L`.
+
+### WHAT A PLAYER SEES
+
+Nothing new: no rule moved. What the four rides say of a player who wants his food, Borderland Keep level 1,
+560 s of waves, eight food opportunities (the SHAPES are held by the clauses; the counts and seconds below are
+STATED off the scout's files /tmp/o-box/food/seek-*.json, the same rides as the tests'):
+- Four of the eight opportunities lay a breakable (the odd ones), each a little past the screen's edge; four
+  mark a regular as carrier (the even ones).
+- THE ONE WHO KNOWS broke all four on both seeds, each 1.6 to 3.2 s after it was laid (97 to 190 ticks), and
+  ate 4 and 5 foods; the field never held more than one food at a time.
+- THE ONE WHO SEES broke 2 of 4 on seed 20261202 and 3 of 4 on seed 20261203, each 1.7 to 4.1 s after it was
+  laid; the other 2 and 1 never came onto his screen on the way he rode, and at the level's end the nearest of
+  them stood 220 L and 114 L from him. He ate 2 and 3 foods. So a player who turns to every food he can see still loses 3 of 8
+  breakables over the two levels, and nothing on the screen tells him one was laid.
+- THE CARRIERS: of 13 marks given on the four rides, one carrier was killed and laid its food (the one who
+  knows, seed 20261203, a Pack Flanker); 11 left with no kill and took their food with them (clause 7's rule);
+  one was still carried at the end. A knight who rides on is fed by the breakables, hardly by the carriers.
+- THE LIMIT: no opportunity of the four rides was skipped. The one who sees came to `food_field_cap` on seed
+  20261202 (two breakables unseen and a third reservation), but never on the tick of an opportunity: one
+  breakable more unseen and his food would have stopped for the rest of the level.
+- One food was taken at full health and healed none (the one who sees, seed 20261203, 100 of 100): the pick of
+  clause 10 met on the real loop.
+
+### WHAT IT MEANS FOR THE ONE QUESTION BEFORE BRANDON (my reading; his to rule, nothing built)
+
+1. The cure the lead recommends (a food breakable left behind out of view gives its place back) changes nothing
+   for these two knights in this level: no opportunity of theirs is skipped (clauses 26, 29). It serves the
+   knight between them and the kiter, who breaks some and leaves enough to fill the limit, and every knight over
+   a longer stay: three breakables unseen and the food stops for good (clauses 9).
+2. "OUT OF VIEW" ALONE CANNOT BE THE CURE'S WORD: every food breakable is laid out of view (clause 8). The cut
+   k7 (a food breakable out of the view is taken off at the clean-up) takes each off on the tick it is laid, and
+   the one who knows eats nothing (clause 26 red). The word has to be "left behind": MY PICK when it is ruled,
+   the easiest to undo and a rule the plan already has: the plan's single far-recycle rule (BALANCE-feel.md
+   l.400: `despawn_far_margin_L` past the screen's edge continuously for `despawn_far_delay_s`), read for the
+   food breakable. The cut k8 tried its margin without its delay: clauses 28 and 29 turn (nothing stands at the
+   end), clause 26 stays green (the one who knows is fed as before). NOT BUILT; red first when ruled.
+3. WHAT THE CURE DOES NOT REACH: the breakable he never saw. A second light cure, beyond my piece (the screens
+   and the plan's l.128), named only: the optional edge arrow for a food breakable, as for a dropped chest.
+   With it the one who sees is the one who knows. NOT MINE TO BUILD; a rule of the game a player would feel.
+
+### THE CUTS (MEASURED, 7:30:52 to 7:58:34 AM MT; `/tmp/o-box/sw/seek.mjs`, log `/tmp/o-box/seek/cuts.log`; niced, alone)
+
+10 cuts, 10 red; `git diff --quiet -- src` exit 0 after them. Each cut is one exact change, the clauses of the
+seed 20261202 run against it (27 on all four rides; 25 alone for k9):
+| cut | the change | red |
+|---|---|---|
+| k1 | src/sim/field/index.ts: a food heals twice `food_heal` | 27 |
+| k1b | the same line: a food heals `food_heal` as a percent of what is missing | 27 |
+| k2 | the breakable is laid its radius past the edge, the margin dropped | 28, 29 |
+| k3 | a food breakable broken lays no food | 26, 28 |
+| k4 | an opportunity is skipped two under the limit | 29 |
+| k5 | food-seeker.ts: every food is seen (the one who sees is the one who knows) | 28, 29 |
+| k6 | food-seeker.ts: the one who knows rides only to what he sees | 26, 29 |
+| k7 | a cure tried: a food breakable out of the view is taken off at the clean-up | 26, 28, 29 |
+| k8 | a cure tried: a food breakable `despawn_far_margin_L` past the view is taken off at the clean-up | 28, 29 |
+| k9 | food-seeker.ts: he rides to a standard breakable too | 25 |
+
+### MEASURES (my machine, niced, each run alone)
+
+- THE FILE ALONE, tests/sim/field/food-held-ride.test.ts, 7:19:37 to 7:28:53 AM MT (`npx vitest run` of the
+  one file): 36 of 36 passed, 0 failed, 0 skipped (553 s). The clauses 25 to 29 were green on their first run:
+  no clause was red by itself.
+- THE GATE on 40b9ef38 (tree 06c6712e), 7:58:52 to 8:14:24 AM MT (`/tmp/o-box/g74.sh`, nothing beside it):
+  `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/field
+  tests/sim/rider tests/no-clock.test.ts tests/engine-math.test.ts tests/tools/picks.test.ts
+  tests/tools/picks-unnamed.test.ts tests/tools/skips.test.ts`: 143 files; 2,702 passed, 0 failed, 0 skipped,
+  1 expected fail (880.9 s); `node tools/skips.mjs --check` PASS (153 rows); `node tools/picks.mjs --check`
+  exit 1, as on every branch, its page equal to the one of the last gate (7:07 AM MT); `npm run build` exit 0.
+  Disk 11,677 MB free after it.
+- Git's own names read at 8:03 AM MT on the prober's word (git var GIT_AUTHOR_IDENT, GIT_COMMITTER_IDENT): both
+  Brandon Church and the noreply address; no commit of mine was made at GitHub itself.
+
+NOT RUN: the whole `npm test`; tests/lands, tests/sim/integration, the stored rides (no file of src moved);
+anything on main 567ee9a4; the play proof. This record's own commit is not gated (a file of work/ alone).
+UNKNOWN: whether the showing clauses 9, 23, 24, 28 and 29 stand on main 567ee9a4 (the lead's rf70: the dry cut
+of the seventh rides them). If a ride of main moved so that one turns, the clause says what the ride shows and
+turns with it, by its owner (me), red first.
+
+PICKS (the word PICK in a comment of src): none new; no file of src moved. The picks of this piece are in my
+test files and written above.
+
+NEXT (rule 24 (6); the keeper's rev 296, 7:18 AM MT: O2717 and O2720 wait on nothing and are mine): O2717 is
+read MET on main by floor reader 2; O2720 is PART: no test of main rides a block and hears the plan's W026 once
+with no sound over it. That test next, tests alone.
+
 ## Dec 11, 2026, 7:07 AM MT: THE STANDARD BREAKABLES AND THE THREE TACTICAL ITEMS ON THE SAME THREE RIDES AS THE FOOD (RULE 24, MY OWN PIECE); TESTS ALONE
 
 THE HEAD: branch `agent/rider-food-held`, this commit, over c328feb13af17552f647e7d9c17d9146409f6ba4 (the tests), over
