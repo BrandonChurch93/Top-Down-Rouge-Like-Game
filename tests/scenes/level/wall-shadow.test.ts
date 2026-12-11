@@ -300,3 +300,131 @@ describe('a hazard with the walls\' clip in the picture: its paint\'s cut (R128)
     expect(less.first!.boxes!.length).toBeLessThan(one.first!.boxes!.length);
   });
 });
+
+// OWED O3080 (the keeper's row of Dec 11, 2026, 4:21 AM MT, by the lead's sc216): the contract's `boxes`
+// "stand on a mark of any shape, with the hazard's clip or without" (src/contracts/world.ts,
+// WorldItem.paintCut): "every one that reaches the grown mark, and none that lies clear of that circle", the
+// circle "about the item's `x`, `y` whose radius is the grown mark's farthest reach from there"; a capsule or
+// a box with the clip "carry boxes alone". MEASURED before this test on three stored rides (the record): the
+// game lays unclipped marks at a map's wall, and their first listing carried none.
+describe('the boxes of the clip\'s walls on the first listing of every mark (O3080)', () => {
+  const HOLE = R / 4;
+  const centred = (b: Bed): { name: string; shape: Shape }[] => [
+    { name: 'a round mark', shape: { kind: 'circle', x: b.x, y: b.y, r: R } },
+    { name: 'a ring', shape: { kind: 'ring', x: b.x, y: b.y, rInner: HOLE, rOuter: R } },
+    { name: 'a sector', shape: { kind: 'sector', x: b.x, y: b.y, dir: QUARTER / 3, halfAngle: QUARTER / 2, rInner: 0, rOuter: R } },
+  ];
+  /** The boxes the word asks about a place: every wall of the state's clip nearer than `reach`, in the clip's order. */
+  const boxesAbout = (state: State, x: number, y: number, reach: number): NonNullable<Cut['boxes']> =>
+    clipWalls(state).filter((w) => solidGap(w.shape, x, y) < reach).map(boxOf);
+  /** A lane of the test: from the bed's place, as long as the mark's size, a unit wide, the way asked. */
+  const laneOfBed = (b: Bed, way: number): Extract<Shape, { kind: 'capsule' }> =>
+    ({ kind: 'capsule', x0: b.x, y0: b.y, x1: b.x + Math.cos(way) * R, y1: b.y + Math.sin(way) * R, r: U });
+  /** The first listing of a hazard: where it is listed, and its cut copied out. */
+  function firstOf(b: Bed, h: Hazard): { x: number; y: number; cut: Cut | undefined } {
+    b.model.tick(b.state, []);
+    const rows = b.model.list(b.state, 0).filter((it) => it.kind === 'hazard' && it.id === h.id && it.line !== true);
+    expect(rows.length).toBe(1);
+    return { x: rows[0]!.x, y: rows[0]!.y, cut: cutOf(rows[0]!) };
+  }
+  /** The farthest reach of a lane's grown paint from a place: to its farther end, its radius and the outset. */
+  const laneReach = (l: Extract<Shape, { kind: 'capsule' }>, x: number, y: number): number =>
+    Math.max(Math.hypot(l.x0 - x, l.y0 - y), Math.hypot(l.x1 - x, l.y1 - y)) + l.r + OUTSET;
+
+  it('a round mark, a ring and a sector without the key: the box of every wall that reaches the grown mark, and no wedge', () => {
+    for (const scene of SCENES) {
+      for (let k = 0; k < 3; k++) {
+        const b = bed(scene.solids);
+        const { name, shape } = centred(b)[k]!;
+        const rows = rowsOf(b, lay(b, shape));
+        const want = boxesAbout(b.state, b.x, b.y, rows.size + OUTSET);
+        expect(want.length, `${scene.name}, ${name}`).toBeGreaterThan(0);
+        expect(rows.first, `${scene.name}, ${name}`).toEqual({ boxes: want });
+      }
+    }
+  });
+
+  it('a lane, with the key and without: the boxes of the walls inside the circle about its listed place, alone', () => {
+    let some = 0;
+    for (const scene of SCENES) {
+      for (const way of [0, QUARTER, QUARTER / 2, 0 - QUARTER]) {
+        for (const clip of [true, false]) {
+          const b = bed(scene.solids);
+          const lane = laneOfBed(b, way);
+          const first = firstOf(b, lay(b, lane, clip ? { clip: 'walls' } : {}));
+          const want = boxesAbout(b.state, first.x, first.y, laneReach(lane, first.x, first.y));
+          const what = `${scene.name}, a lane the way ${way}, the key ${clip}`;
+          expect(first.cut, what).toEqual(want.length > 0 ? { boxes: want } : undefined);
+          some += want.length;
+          // Never a wall that the grown lane itself touches left out.
+          for (const w of clipWalls(b.state)) {
+            let near = Infinity;
+            for (let i = 0; i <= 64; i++) near = Math.min(near, solidGap(w.shape, lane.x0 + ((lane.x1 - lane.x0) * i) / 64, lane.y0 + ((lane.y1 - lane.y0) * i) / 64));
+            if (near < lane.r + OUTSET) expect(first.cut!.boxes, what).toContainEqual(boxOf(w));
+          }
+        }
+      }
+    }
+    expect(some).toBeGreaterThan(0);
+  });
+
+  it('a mark that no wall reaches carries none, with the key or without, a lane or round', () => {
+    for (const clip of [true, false]) {
+      const far = bed([wall(0, 24, 12, 1, 0)]);
+      const more: Partial<Hazard> = clip ? { clip: 'walls' } : {};
+      expect(rowsOf(far, lay(far, { kind: 'circle', x: far.x, y: far.y, r: R }, more)).first).toBeUndefined();
+      expect(firstOf(far, lay(far, laneOfBed(far, 0), more)).cut).toBeUndefined();
+    }
+  });
+
+  it('inside a locked ring\'s fence that the grown mark passes, the first carries the fence beside its boxes, and the line the same', () => {
+    const b = bed(SCENES[0]!.solids);
+    const fight = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state.boss;
+    if (!fight || !fight.ring) throw new Error('the demo state holds no fight with a ring');
+    const ring = { x: b.x, y: b.y, r: R / 2 };
+    fight.ring = { ...ring, locked: true };
+    b.state.boss = fight;
+    const rows = rowsOf(b, lay(b, { kind: 'circle', x: b.x, y: b.y, r: R }, { owner: 'enemies' }));
+    const want = boxesAbout(b.state, b.x, b.y, rows.size + OUTSET);
+    expect(want.length).toBeGreaterThan(0);
+    expect(rows.first).toEqual({ ring, boxes: want });
+    expect(rows.lined).toBe(true);
+    expect(rows.line).toEqual({ ring, boxes: want });
+  });
+
+  it('on a walled map the line carries the first\'s boxes and, after them, the map\'s walls that cut a line; the first carries its own alone', () => {
+    for (const round of [true, false]) {
+      const b = bed(SCENES[4]!.solids);
+      const v = b.state.view;
+      // The test's own ground: one wall's line through the mark, the others a view away.
+      b.state.field.bounds = { x0: v.x - v.w, y0: v.y - v.h, x1: v.x + v.w, y1: b.y + R / 2 };
+      const lane = laneOfBed(b, 0);
+      const rows = rowsOf(b, lay(b, round ? { kind: 'circle', x: b.x, y: b.y, r: R } : lane, { owner: 'enemies' }));
+      const want = boxesAbout(b.state, b.x, b.y, round ? rows.size + OUTSET : laneReach(lane, b.x, b.y));
+      expect(want.length).toBeGreaterThan(0);
+      expect(rows.first).toEqual({ boxes: want });
+      expect(rows.lined).toBe(true);
+      expect(rows.line!.wedges).toBeUndefined();
+      expect(rows.line!.boxes!.length).toBeGreaterThan(want.length);
+      expect(rows.line!.boxes!.slice(0, want.length)).toEqual(want);
+    }
+  });
+
+  it('the word is the same in the next picture and at the next tick, and follows the walls when they change and when they go', () => {
+    const b = bed(SCENES[6]!.solids);
+    const h = lay(b, { kind: 'circle', x: b.x, y: b.y, r: R }, { owner: 'enemies' });
+    const one = rowsOf(b, h);
+    expect(one.first!.boxes!.length).toBeGreaterThan(1);
+    expect(rowsOf(b, h)).toEqual(one);
+    b.state.clock.tick++;
+    expect(rowsOf(b, h)).toEqual(one);
+    b.state.field.solids = (b.state.field.solids ?? []).slice(0, 1);
+    b.state.clock.tick++;
+    const less = rowsOf(b, h);
+    expect(less.first).toEqual({ boxes: boxesAbout(b.state, b.x, b.y, less.size + OUTSET) });
+    expect(less.first!.boxes!.length).toBeLessThan(one.first!.boxes!.length);
+    b.state.field.solids = [];
+    b.state.clock.tick++;
+    expect(rowsOf(b, h).first).toBeUndefined();
+  });
+});
