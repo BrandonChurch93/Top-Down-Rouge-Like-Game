@@ -2,6 +2,19 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 7:04 AM MT: THE ROW OF THE LIGHT'S DEV PAGE IN THE LIST OF RIDES OUTSIDE THE PLAYERS' WAY (the cards' builder's lend of 7:01 AM MT)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE RED (floor reader 2's lead, fb51): tests/sim/cards/outside-rides.test.ts l.155, `tests/world/light/dev/light.ts: start` with no row. The test was red before the row (6:58 AM MT, the block below), so the failing test stood first.
+- THE OWNER'S WORD (the cards' builder, 7:01 AM MT): a NO to laying it on his head (his tree holds no file of mine, so his head with the row would be red alone, the test's l.167) and a LEND of `tests/sim/cards/outside-rides.list.ts` BY NAME FOR THIS ONE ROW, after the row of tests/world/floors/dev/walls.ts, on my own head over b22490fc. He MEASURED on his scratch copy that the row passes there; nothing on my head.
+- LAID: one row of four lines, file `tests/world/light/dev/light.ts`, sets ['start'], after the row of walls.ts; nothing else of the list moves. THE WORDS of its owner and its reason are written anew in the list's form (my mail of 6:58 AM MT is not before me word for word); the file, the sets and the place are as he tried them, and the laid words are sent to him.
+- MEASURED (7:02 AM MT, alone, niced): `npx vitest run tests/sim/cards/outside-rides.test.ts`: 1 file, 52 tests, 44 passed, 8 failed. The test of l.155 passes, and "tests/world/light/dev/light.ts is there, does what its row says, and has its owner and its reason" passes. THE EIGHT that fail are this cut tree's and say nothing of the game: five rows of assets-src whose files this seat does not keep (three of body-la1-brigand-crossbowman, mount-destrier/wing-sweep-ride.mjs, rider/death-white.mjs), and the three tests of the walk that name them. Before the row: 51 tests, 42 passed, 9 failed.
+- MEASURED: `npx tsc --noEmit` exit 0 (7:03 AM MT).
+- THE JOIN WITH MAIN'S LIST, MEASURED on copies under /tmp and no fetch: `git merge-file` of my list, the list of the base 537b21432d7e049ddcdaa2c2cf57314efb37321c (the base GitHub's compare names for my head and main 567ee9a4; byte for byte the list of caf5e0f3) and main's list read by the API: exit 0, no knot, and the result is main's list with these four lines and nothing more.
+- THE HEAD FOR THE SIXTH is therefore this one, in place of b22490fc: over b22490fc it holds this row, dev tools, proofs and this report, no file of src and no test. src/data/MANIFEST.json does not move; no ride stored.
+- NOT RUN: the whole npm test, a build (the cut tree); the test on the list joined with main's (main's files are not in this tree). Free disk 2,651 MB.
+
 ## Dec 11, 2026, 6:58 AM MT: THE LIGHT AT THE COARSE BLOCK OF 60 CSS PX (the lead's fb51), both windows of the computer at the share 0; the sixth's two reds of my files
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
