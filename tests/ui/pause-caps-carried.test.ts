@@ -80,7 +80,7 @@ describe.each(DEVICES)('the Pause\'s arrangement with the caps of the $device is
     expect(moments.length).toBeGreaterThan(0);
     expect(list.families.length).toBeGreaterThan(1);
     expect(list.textSizes.length).toBeGreaterThan(0);
-  });
+  }, READS_CARRIED_FILES_MS);
 
   it.each(places)('$family at $size%: some carried moment of the Pause holds the caps', ({ family, size }) => {
     const holding = moments.filter((moment) => caps(nameOf(moment, family, size), head).length > 0);
