@@ -895,9 +895,28 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       handedSo.freed += 1;
     }
   };
+  // THE ROWS ASKED FOR AND NOT HELD (`Kit.unheld`): what a painter asked for under a ride's holding that the
+  // holding does not name. `rows`: every row of the window and the land at the telling that stands; `named`:
+  // those of them its holding keeps; `counted`: those counted since that telling; `tellings`: the tellings
+  // begun and not yet carried out (an asking meanwhile is not counted).
+  const unheld: string[] = [];
+  let rows: ReadonlySet<string> = new Set();
+  let named: ReadonlySet<string> = new Set();
+  let counted = new Set<string>();
+  let tellings = 0;
+  const give = (address: string): Texture | undefined => {
+    const texture = textures.get(address);
+    if (texture === undefined && io !== null && tellings === 0 && at !== null && at !== MENUS && rows.has(address) && !named.has(address) && !counted.has(address)) {
+      counted.add(address);
+      unheld.push(address);
+    }
+    return texture;
+  };
   const hold = (word: Hold, asked?: readonly string[]): Promise<void> => {
     // What the kit has or has on its way at the telling itself, before the page draws on (`quiet`).
     const had = new Set([...textures.keys(), ...wanted.keys()]);
+    // A telling begun: until it is carried out, a row asked for is not counted (`Kit.unheld`).
+    tellings += 1;
     // A call that failed (a loader that threw) does not stop the calls after it.
     last = last.catch(() => undefined).then(async () => {
       const turned = word !== at;
@@ -920,6 +939,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const mine = family();
       const here = land();
       const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
+      // What this telling's holding names of the rows of the window and the land, and a new count of the rows asked for beside it (`Kit.unheld`).
+      rows = new Set(addressesOf(register, mine, here));
+      named = held;
+      counted = new Set();
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
@@ -987,6 +1010,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         sendAll();
       }
     });
+    // The telling carried out, or failed: a row asked for from now is counted again.
+    const done = (): void => { tellings -= 1; };
+    void last.then(done, done);
     return last;
   };
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
@@ -1030,7 +1056,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, again, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, texture: give, face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, unheld: () => unheld, card, again, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
