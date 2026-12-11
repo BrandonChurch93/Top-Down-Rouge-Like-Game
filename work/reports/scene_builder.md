@@ -4,6 +4,15 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O1282: THE TWO PHONE WINDOWS; FOUR WINDOWS OF FOUR ON THE SOFTWARE CARD (written Dec 10, 2026, 6:54 PM MT)
+
+- Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over fe4767f0d0f28b805d214f7a6e33cda5199c0a9d. Nothing of src or tests moved.
+- MEASURED: `node src/scenes/level/dev/mark-edges-cost.mjs --of line --built --window phoneUpright --ride judged/la1-5-none-seed-20261206-phone-upright.json`, exit 0: 1179x2556, from the tick 27604, 600 steps (570 timed), bodies 61 to 95, hazards 0 to 4; draw calls most 219 / 219, most more on a step 0; the edges' parts most 130 on 443 steps; a picture's median 843.446 / 842.44 ms, 95th 1039.408 / 1048.534, worst 1119.29 / 1109.997; px differ on 23 of 30 steps read (most 2960). out/work/scene/line/COST-phoneUpright.json (scratch).
+- MEASURED: the same with `--window phoneSideways --ride judged/la1-5-none-seed-20261203-phone-sideways.json`, exit 0: 2556x1179, from the tick 5950, 600 steps (570 timed), bodies 22 to 32, hazards 0 to 2; draw calls most 174 / 174, most more on a step 0; the edges' parts most 48 on 52 steps; a picture's median 790.924 / 788.101 ms, 95th 862.026 / 863.116, worst 928.205 / 1013.775; px differ on 3 of 30 steps read (most 311). out/work/scene/line/COST-phoneSideways.json (scratch).
+- THE FOUR TOGETHER (without the line / with): wide 197 / 197 draw calls, median 483.108 / 483.191 ms; ipad 203 / 203, 857.042 / 857.297; phoneUpright 219 / 219, 843.446 / 842.44; phoneSideways 174 / 174, 790.924 / 788.101. On no step of any window one draw call more.
+- UNKNOWN: the cost on a real card. This machine has none; the ms above are of software drawing and say nothing of a device. The row cannot be closed from this seat.
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none moved.
+
 ## R2, ONE LINE MORE: THE LIGHT A WEAPON ADDS (more) AND THE PLAYER'S THREE WORDS TOLD TO THE LIGHT (setWords) (the lead's sc189 of 5:52 PM MT and sc190 of 6:00 PM MT; written Dec 10, 2026, 6:17 PM MT)
 
 Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 07a8363dc8bd49b70b0e680de739414aa9c2b119. Main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged (sc186).
