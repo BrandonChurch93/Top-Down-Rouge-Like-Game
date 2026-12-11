@@ -980,7 +980,7 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   handPane(elements, laid, (pane, c, pad) => {
     bindCard(pane, c, state.meta.level.land, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c));
     if (pane.role !== undefined && pane.role === cards[0]?.role) pane.control = `card:${laid.indexOf(c)}`;
-  });
+  }, (ui as RunUiFacts).handOpen);
   // THE NAMES OF THE HAND STEP DOWN ONE LIST OF SIZES TOGETHER where one is told on more lines than its room
   // holds (row O2754 (d); the second screens helper's src/ui/binders/g2/hand-names.ts; the call lent by the app's builder).
   handNames(elements, file);

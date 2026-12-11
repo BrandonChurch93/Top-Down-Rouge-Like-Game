@@ -519,6 +519,10 @@ function footAir(row: LayoutElement): number | null {
 
 /** The name a hand's file gives the element that lays its open choice beside its rows (the sideways phone at Text 125 and 150: research/round7/compose/look/level_up/RULES.md l.72, l.74). */
 export const PANE = 'card pane';
+/** The name of the clear thing laid over a pane by name so that it takes a press (`handPane`, PICK P5). */
+export const PANE_PRESS = 'pane press';
+/** How a card's control is pressed, before its place (src/ui/compose.ts `controlId`: "a card by its place"). */
+const PLACE = 'card:';
 
 /**
  * THE PANE BESIDE THE ROWS SAYS THE PLAYER'S OWN CARD (the keeper's row O2755, Dec 10, 2026; lent by the second
@@ -571,17 +575,51 @@ export const PANE = 'card pane';
  *   undo: `pad` is the whole choice's own `footAir`;
  * - NOT HELD here: a hand of more cards than the list has rows is given the whole choice's place by the
  *   binder's own walk, as before.
+ *
+ * THE OPEN CHOICE IS THE APP'S, AND THE RIM GOES TO IT (the lead's cm192 of Dec 10, 2026, 7:34 PM MT, on RULES.md
+ * l.87, ruling 10: "The first choice is open when the hand arrives. A tap on a closed choice opens it; a tap on
+ * the open one takes it (in a pick step: picks it); with a controller or keys, moving the focus opens and
+ * confirm takes"; ruled: "the open one is the whole choice at the right AND the row that wears its rim: a tap
+ * on either takes the choice it shows"; lent a third time by the second screens helper, 7:47 PM MT). Until then
+ * the rim stood where the file's sample has it, on the first row, whatever the player did.
+ * - `open` is the visible place of the open choice, the app's own fact (src/ui/run-moments.ts `handOpen`, kept
+ *   by src/app/core.ts). Where it names a shown row that holds a card of the hand, that row takes the rim of
+ *   the pane (or of the whole choice) and every other row that wore it wears none, before the pane is read: so
+ *   the pane says that row's card by the read above. Null, absent, or a place with no card: nothing is moved,
+ *   and the rim stands where the file lays it;
+ * - PICK P4 (no line says what a row that closes wears): a row that loses the rim wears no state, as every
+ *   closed row of every carried file does but the held one, whose state is its own and is not touched. A row
+ *   that is held and opens wears the rim while it is open (the file is read anew at each laying, so it is held
+ *   again when it closes). Easiest to undo: `rimTo`;
+ * - THE PANE TAKES A PRESS: the two halves lay the whole choice as a row, so it is a control already, pressed
+ *   as the place after the last row shown (src/ui/compose.ts `controlId`: "a card by its place"), which the
+ *   core reads as the open choice. A pane by name has no role in its file and no finger reached it. PICK P5
+ *   (no file says how a pane is pressed): the pane itself is left as the file lays it, no role given it (a
+ *   role would draw its plate another way, and every reader that counts a hand's cards by their rows would
+ *   count it); one thing is laid after it in the page's elements, `PANE_PRESS`, in the pane's own place, with
+ *   no part, no picture and no words, in the rows' role, pressed as the same place: the id the whole choice
+ *   has. Easiest to undo: the one line that lays it.
  * Returns the pane, or the whole choice, where it says a card, else null.
  * One line calls it from the hand's binder, after the rows are bound.
  */
-export function handPane(elements: LayoutElement[], cards: readonly (HandCard | undefined)[], lay: (pane: LayoutElement, card: HandCard, pad: number) => void): LayoutElement | null {
+export function handPane(elements: LayoutElement[], cards: readonly (HandCard | undefined)[], lay: (pane: LayoutElement, card: HandCard, pad: number) => void, open?: number | null): LayoutElement | null {
   // Every row of the hand in the file's order, a hidden one too: a card's place among them is its place in the hand.
   const rows = elements.filter((el) => el.role === 'row' && el.name.startsWith('card '));
   /** The place of the first shown row that wears the holder's rim; -1 where none does. */
   const rimOf = (holder: LayoutElement): number => (holder.state === undefined ? -1 : rows.findIndex((row) => row.hidden !== true && row.state === holder.state));
+  /** The rim of the holder goes to the row of the open choice, where that row is shown and holds a card of the hand (PICK P4). */
+  const rimTo = (holder: LayoutElement): void => {
+    const to = open === null || open === undefined ? undefined : rows[open];
+    if (holder.state === undefined || to === undefined || to === holder || to.hidden === true || cards[open!] === undefined) return;
+    for (const row of rows) {
+      if (row === holder) continue;
+      if (row === to) row.state = holder.state; else if (row.state === holder.state) delete row.state;
+    }
+  };
   const pane = elements.find((el) => el.name === PANE);
   if (pane === undefined) {
     const whole = rows.find((row, i) => cards[i] === undefined && rimOf(row) >= 0);
+    if (whole !== undefined) rimTo(whole);
     const card = whole === undefined ? undefined : cards[rimOf(whole)];
     if (whole === undefined || card === undefined) return null;
     const airs = rows.map(footAir).filter((air): air is number => air !== null);
@@ -590,13 +628,38 @@ export function handPane(elements: LayoutElement[], cards: readonly (HandCard | 
     whole.name = PANE;
     return whole;
   }
+  rimTo(pane);
   const at = rimOf(pane);
   const card = at < 0 ? undefined : cards[at];
   if (card === undefined) { pane.hidden = true; return null; }
+  // The pane takes a press (PICK P5): one clear thing over it, after it in the file, pressed as the place after the last row shown.
+  if (pane.box !== undefined) elements.splice(elements.indexOf(pane) + 1, 0, { name: PANE_PRESS, role: 'row', box: [...pane.box], control: `${PLACE}${rows.filter((row) => row.hidden !== true).length}` });
   const tops = kids(pane).filter((k) => k.box !== undefined).map((k) => k.box![Y]!);
   lay(pane, card, tops.length === 0 ? 0 : Math.max(0, Math.min(...tops)));
   pane.name = PANE;
   return pane;
+}
+
+/** A line of a choice's body, by the composing's own names (`<name> stat <n>`, `<name> description`): what a choice laid closed leaves out. */
+const BODY = / (stat \d+|description)$/;
+
+/**
+ * WHETHER A HAND'S FILE IS ONE OPEN (RULES.md l.87, ruling 10: "the hand is shown one open. Every choice stays
+ * on the screen with its picture, name, kind pill, rank words, pips and badges; the choice in focus also shows
+ * its stat lines and foot lines"; l.88, ruling 11: "one open on both phones at 125% and 150% and on the iPad at
+ * 150%; on the computer never; never at 100% on any shape. The upright form, the two halves of the iPad and
+ * the sideways list and pane"; the lead's cm192 and cm194: one rule of the tap for every form that is one
+ * open). Read off the file as it is carried, with no hand: it lays a choice CLOSED, a row of a card with no
+ * line of its body (no stat line and no description: a card laid whole holds one or the other, the supplies'
+ * cards their description). All three forms do: the sideways list's rows and the iPad's stacked choices, whose
+ * bodies stand in the pane and the whole choice, and the upright phone's choices after its first.
+ * MEASURED on the carried files (Dec 10, 2026, 8:16 PM MT, every file of level_up and of banish_confirm, 144):
+ * true on every file of the two phones at the second and third Text size and of the iPad at the third, 60, and
+ * on no other, 84; so each file of a shape at a size says the same, and one of them answers for the shape
+ * (src/app/hand-open.ts). A pane by name is no choice of the list and is not asked.
+ */
+export function oneOpen(elements: readonly LayoutElement[]): boolean {
+  return elements.some((el) => el.role === 'row' && el.name.startsWith('card ') && el.name !== PANE && !kids(el).some((kid) => BODY.test(kid.name)));
 }
 
 /**

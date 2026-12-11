@@ -98,6 +98,19 @@ export interface RunFacts {
    */
   handFocus?: { card: number } | { tool: string } | null;
   /**
+   * THE OPEN CHOICE OF THE HAND (research/round7/compose/look/level_up/RULES.md l.87, ruling 10: "The first
+   * choice is open when the hand arrives. A tap on a closed choice opens it; a tap on the open one takes it (in
+   * a pick step: picks it); with a controller or keys, moving the focus opens and confirm takes"; the lead's
+   * cm192 of Dec 10, 2026, 7:34 PM MT): the visible place of the choice that is open, in the count of
+   * `handFocus`, of the cards laid (the hand before it through a choice). The app's alone (src/app/core.ts
+   * `handOpens`): no state of the rules, in no save. Kept while a hand's cards are laid on a shape at a Text
+   * size whose hand is one open (src/app/hand-open.ts `oneOpenAt`: the two phones past the first Text size and
+   * the iPad at the last); read where the hand's file lays a list and a pane (src/ui/binders/hand-detail.ts
+   * `handPane`: the rim and the pane follow it). Null or absent: no hand is laid or the hand is not one open,
+   * the rim stands where the file lays it and a tap takes a card at once.
+   */
+  handOpen?: number | null;
+  /**
    * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (the lead's ruling of Dec 6, 2026, 10:23 PM MT: "CANCEL the cap
    * of Back always, BANISH the cap of the confirm key only in focus"; game-plan/SCREENS-run.md l.1050 to l.1051;
    * "by the finger no cap is drawn"): `by` is the device whose caps are drawn, the keyboard's or the

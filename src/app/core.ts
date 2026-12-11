@@ -67,6 +67,8 @@ import { momentData, partsData, restData, stageData } from './hand-moment/data';
 import { asked as handAsked, shown as handShownOf, start as handStart } from './hand-moment/index';
 import type { Player as HandPlayer } from './hand-moment/index';
 import { partsOf } from './hand-moment/parts';
+import { oneOpenAt } from './hand-open';
+import { laysNew } from '../ui/binders/hand-parts';
 import { seenOf } from './hand-moment/seen';
 import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
@@ -1831,7 +1833,16 @@ export function createCore(options: CoreOptions): Core {
       }
       const card = HAND_CARD.exec(control);
       if (card) {
-        const position = Number(card[1]);
+        let position = Number(card[1]);
+        // ONE OPEN (RULES.md l.87, ruling 10: "A tap on a closed choice opens it; a tap on the open one takes it
+        // (in a pick step: picks it)"; the lead's cm194: for every form that is one open by the count, the
+        // upright phone, the iPad's two halves and the sideways list and pane; his cm192: "the open one is the
+        // whole choice at the right AND the row that wears its rim: a tap on either takes the choice it shows").
+        // The pane is the control after the last card (src/ui/binders/hand-detail.ts `handPane`). On every
+        // other form a card is taken as it was, and a place past the hand answers nothing.
+        const open = openNow(state);
+        if (open !== null && position >= overlay.cards.length) position = open;
+        else if (open !== null && position !== open) { ui.handOpen = position; return 'screen'; }
         if (position >= overlay.cards.length) return 'none';
         const mode = ui.handMode;
         if (mode === 'hold') { ui.handMode = 'pick'; return send({ type: 'hold', position }); }
@@ -2329,6 +2340,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) handLessonStep(state);
     if (sim !== null) ruleStep(state, report.events);
     if (sim !== null) handShows(state);
+    if (sim !== null) handOpens(state);
     cues.note(state, report.events);
     rowsUnder.note(state, optionsNow().reduceMotion, { lay, textPct: store.textSizePct(), screen: () => runScreen(state, ui) });
     core.onStep?.(state, report.events);
@@ -2356,6 +2368,7 @@ export function createCore(options: CoreOptions): Core {
     handPlayer = answer.player;
     if (!answer.hold) return answer.send;
     handShows(state);
+    handOpens(state);
     return null;
   }
 
@@ -2386,7 +2399,45 @@ export function createCore(options: CoreOptions): Core {
   /** What a control of the hand is to the detail on demand: a card by its visible position, a tool by its name in the layout; null for any other. */
   function handOn(control: { id: string; name: string }): { card: number } | { tool: string } | null {
     const card = HAND_CARD.exec(control.id);
-    return card !== null ? { card: Number(card[1]) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
+    return card !== null ? { card: paneAs(Number(card[1])) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
+  }
+  /**
+   * THE OPEN CHOICE OF THE HAND (`RunFacts.handOpen`; RULES.md l.87, ruling 10: "The first choice is open when
+   * the hand arrives ... with a controller or keys, moving the focus opens"). Counted beside the moment's frame,
+   * of the cards the frame lays, as the hand's binder reads them (src/ui/binders/level_up.ts `laid`: through a
+   * choice and a swap's first half the hand before it): the first place wherever those cards are not the cards
+   * it was counted for (a hand arrives, or is dealt anew by a Reroll, a Hold, a Banish or the next of a chain),
+   * so the rim stays on the chosen card while it is taken; null where no cards are laid, and on a shape at a
+   * Text size whose hand is not one open (./hand-open.ts), where the binders lay the file as it is.
+   * PICK (ruling 10 says "when the hand arrives" and names no tool): a hand dealt anew is a hand that arrives.
+   */
+  let openFor: string | null = null;
+  function handOpens(state: State): void {
+    const overlay = state.run.overlay;
+    const moment = ui.handMoment ?? null;
+    const laid = moment !== null && moment.before !== null && !laysNew(moment.parts) ? moment.before : overlay !== null && overlay.kind === 'hand' ? overlay.cards : null;
+    // Counted for the cards and for the form they are laid in: a Text size or a window changed under a hand lays it anew.
+    const now = laid === null || !oneOpenAt(lay.family, store.textSizePct()) ? null : `${lay.family}/${store.textSizePct()}/${JSON.stringify(laid)}`;
+    if (now === openFor) return;
+    openFor = now;
+    ui.handOpen = now === null ? null : 0;
+  }
+  /**
+   * The open choice where a tap on a closed one opens it: the hand of this shape at this Text size is shown one
+   * open (./hand-open.ts `oneOpenAt`: "fixed by the count, never by the hand", read off the carried layouts),
+   * and the open place holds a card; else null, and the hand is taken as it was before the rule.
+   */
+  function openNow(state: State): number | null {
+    const overlay = state.run.overlay;
+    const open = ui.handOpen ?? null;
+    if (overlay === null || overlay.kind !== 'hand' || open === null || open >= overlay.cards.length) return null;
+    return oneOpenAt(lay.family, store.textSizePct()) ? open : null;
+  }
+  /** A place past the hand's cards is the pane's (src/ui/binders/hand-detail.ts `handPane`): the open choice's. */
+  function paneAs(position: number): number {
+    const overlay = sim === null ? null : sim.state.run.overlay;
+    const open = ui.handOpen ?? null;
+    return overlay !== null && overlay.kind === 'hand' && open !== null && position >= overlay.cards.length ? open : position;
   }
   /**
    * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, "wherever a card or a tool has the focus",
@@ -2396,6 +2447,8 @@ export function createCore(options: CoreOptions): Core {
   function handFocus(control: { id: string; name: string } | null): void {
     const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
     if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
+    // Ruling 10: "with a controller or keys, moving the focus opens". The mouse's focus is a focus (rule 4 above).
+    if (on !== null && 'card' in on && (ui.handOpen ?? null) !== null && ui.handOpen !== on.card) ui.handOpen = on.card;
   }
   /** The fact of the prompt's caps stands only while the Banish prompt does (`Core.promptCaps`). */
   function promptCaps(caps: RunUiFacts['promptCaps']): void {
