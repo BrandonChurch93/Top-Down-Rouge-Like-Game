@@ -1,5 +1,14 @@
 {
  "source": "research/round7/compose/layouts",
+ "build": {
+  "source": "pipeline/compose/layouts",
+  "moments": [
+   "step1_keys_not_approved",
+   "step1_pad_not_approved",
+   "step2_keys_not_approved",
+   "step2_pad_not_approved"
+  ]
+ },
  "moments": [
   "step1",
   "step2"
@@ -28,6 +37,111 @@
   "step1_ipad_t150.json": {
    "sha256": "baced00b347372d62d7156be7d84605ffa39bc6cce54af8304367c3cfb5e740b",
    "bytes": 12292
+  },
+  "step1_keys_not_approved_ipad.json": {
+   "sha256": "967305ec241b83e57bffa848d97329eb13eb9e82ecfb5de57475a229dcdd2ea2",
+   "bytes": 13733,
+   "notApproved": true
+  },
+  "step1_keys_not_approved_ipad_t125.json": {
+   "sha256": "4b6ddadd2d754ad57ab0d58669a12c16ad06e3888a378b81ee944caec21be035",
+   "bytes": 13733,
+   "notApproved": true
+  },
+  "step1_keys_not_approved_ipad_t150.json": {
+   "sha256": "1daf93d719ba6a28a483e498719fd079cdc773f87ae7895157fd207a53ffbdf8",
+   "bytes": 13854,
+   "notApproved": true
+  },
+  "step1_keys_not_approved_sideways_phone.json": {
+   "sha256": "630150b02dd5625a54f087f2a4224196120ff60c19978b2d1070f31168c6b579",
+   "bytes": 13193,
+   "notApproved": true
+  },
+  "step1_keys_not_approved_sideways_phone_t125.json": {
+   "sha256": "5685642cda46306bb0708671c3224ea10372b575b10a09f4f090304a87b3c79a",
+   "bytes": 13218,
+   "notApproved": true
+  },
+  "step1_keys_not_approved_sideways_phone_t150.json": {
+   "sha256": "a0b22c981f69ffb20f922e8908857d892defd65c71013fa6f6318bb621a1433f",
+   "bytes": 13221,
+   "notApproved": true
+  },
+  "step1_keys_not_approved_upright_phone.json": {
+   "sha256": "d103983ecfdf39c1c2864d9dc9def3f7d4323e0dc7ca59ed84feeaa447e2c16c",
+   "bytes": 13731,
+   "notApproved": true
+  },
+  "step1_keys_not_approved_upright_phone_t125.json": {
+   "sha256": "d6c6312a5435698721c292db27f725235809ada4bb8e9644d2c2b20fc51e119a",
+   "bytes": 13734,
+   "notApproved": true
+  },
+  "step1_keys_not_approved_upright_phone_t150.json": {
+   "sha256": "2316c3311ff2460e13090f826cd8bdef4caca70df2eef6e9197944ad67304ff2",
+   "bytes": 13869,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_computer.json": {
+   "sha256": "0c0053f373b9191c64b08fdc53dd3d0d5165b5940de7d6742842c2f7726e8c9e",
+   "bytes": 13778,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_computer_t125.json": {
+   "sha256": "da97a9fe7a4e2a20c2878a21c406025c3cf97d21850516a1dbc222e564dd5158",
+   "bytes": 13792,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_computer_t150.json": {
+   "sha256": "22e09d07507e2ad586c872582e9c44a406cf12b117d78d480dbf5795c2742c63",
+   "bytes": 13784,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_ipad.json": {
+   "sha256": "ee1d631ed2ede68bbcc3c4ae72ee721fc8666e5d5d71e3ab8ee1ebd41426106c",
+   "bytes": 13733,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_ipad_t125.json": {
+   "sha256": "808bc02fcd482b32adc528d2a904b6d5be73c1b413b844c185fa76a8a6171887",
+   "bytes": 13733,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_ipad_t150.json": {
+   "sha256": "733df9828d1f1c63c91ca24dab264ed7ffa4ed3434c3afb8f91da722e78a3b81",
+   "bytes": 13854,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_sideways_phone.json": {
+   "sha256": "9ab17466d71dd38b54baef717ecf2e683d6077a3ea814b7689cdf47f3bcf8cfb",
+   "bytes": 13193,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_sideways_phone_t125.json": {
+   "sha256": "3adc1d5cbf13d75bb91e40ff03fb1dd4106d0433d55446596e65a55fbe8049db",
+   "bytes": 13218,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_sideways_phone_t150.json": {
+   "sha256": "87c46bc77f0d3b1bf613c702f855041805ff13418e7b12abe2627ec8515080d1",
+   "bytes": 13221,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_upright_phone.json": {
+   "sha256": "16b8a0b358fd2e7e41999d3616280e29041f728012d90b59dd184b2d6bf8eeaa",
+   "bytes": 13731,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_upright_phone_t125.json": {
+   "sha256": "8b787c67b5bbecd8722b03c38d1652f08448ab644721e79ddea0fda7d2912ce0",
+   "bytes": 13867,
+   "notApproved": true
+  },
+  "step1_pad_not_approved_upright_phone_t150.json": {
+   "sha256": "100ffd57f20005219c3f58e51bbedcab40772625764fd327f3fb2cd312d5031d",
+   "bytes": 13869,
+   "notApproved": true
   },
   "step1_sideways_phone.json": {
    "sha256": "568d82c4ef1d05f2101995fa35a27baaf546334f8be6c5b5bb925a8bb0499fc7",
@@ -76,6 +190,111 @@
   "step2_ipad_t150.json": {
    "sha256": "96ae0c3d16c492080dbc5c625ebea714914e2b3863aebd23b5985ddda6992fab",
    "bytes": 12303
+  },
+  "step2_keys_not_approved_ipad.json": {
+   "sha256": "4b4892ea153528a147dbb09834215cc88a6f72c3feb68f8fdf1991b2bf21e968",
+   "bytes": 13744,
+   "notApproved": true
+  },
+  "step2_keys_not_approved_ipad_t125.json": {
+   "sha256": "06be60ec99eadd7f849d3187cd1c3be9c0324b0923064c0709efdd38d72a26b2",
+   "bytes": 13768,
+   "notApproved": true
+  },
+  "step2_keys_not_approved_ipad_t150.json": {
+   "sha256": "a675041eba512927b798296f16a33f132de30d76972ad6eaf5bbcfc8ea678271",
+   "bytes": 13865,
+   "notApproved": true
+  },
+  "step2_keys_not_approved_sideways_phone.json": {
+   "sha256": "d0b6f2231d0bb005b531c9f78c8bac2fe9b3088825cbfe683db4e49d0fa96481",
+   "bytes": 13228,
+   "notApproved": true
+  },
+  "step2_keys_not_approved_sideways_phone_t125.json": {
+   "sha256": "b31f4fcf264997d793226ff4051f5ed2aa9b3a3ceb45ca2bf4dc2b68a015b127",
+   "bytes": 13230,
+   "notApproved": true
+  },
+  "step2_keys_not_approved_sideways_phone_t150.json": {
+   "sha256": "aa51df637b3c65f9d07627fb73b72a999199ed041d27a75b420cea10e15d96c2",
+   "bytes": 13233,
+   "notApproved": true
+  },
+  "step2_keys_not_approved_upright_phone.json": {
+   "sha256": "3a09d27f4bdd5ac26f1f1c837d93646638012a6e8fd6affe9759142f1beb2076",
+   "bytes": 13738,
+   "notApproved": true
+  },
+  "step2_keys_not_approved_upright_phone_t125.json": {
+   "sha256": "05aaf6c7420be991430bb18dd23e955bb057b49cc4e5676cd19829832a549ffe",
+   "bytes": 13839,
+   "notApproved": true
+  },
+  "step2_keys_not_approved_upright_phone_t150.json": {
+   "sha256": "d5f904f24e1af459ff6db94a677795f3fc8229010d7d873d5283bed672e86b47",
+   "bytes": 13876,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_computer.json": {
+   "sha256": "4639b15a634f50d5aa3c92a5f43cdd83afb43cce44fcd38754d0191f866619f8",
+   "bytes": 13795,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_computer_t125.json": {
+   "sha256": "dbcb52e4f41cb018a16d0c842f7d7127a1229e5d8abaffc8fa33a5aa9fd88b63",
+   "bytes": 13803,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_computer_t150.json": {
+   "sha256": "26a37ae5cb92faf47583e4bcd3a80e42b6a595e5e2853a39910517c7f17b4a4e",
+   "bytes": 13795,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_ipad.json": {
+   "sha256": "b2d3cd5dccd83518e5a7ca4319e5f0950a2b7e77d437ad3f442e6cde178cbb53",
+   "bytes": 13744,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_ipad_t125.json": {
+   "sha256": "f0a20d9a2bc702b209d2e7aa06c362f0c19dca6b4e77b9dd51058a3dc25378dd",
+   "bytes": 13768,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_ipad_t150.json": {
+   "sha256": "013f188e1b0286d1f917208844dec5d474fa20d1b50aa6c7c47309225f42fd47",
+   "bytes": 13865,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_sideways_phone.json": {
+   "sha256": "e5ee8905243acd5a46fbd87c835de07618722f4404b6727f6f09b7aeec0438a5",
+   "bytes": 13228,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_sideways_phone_t125.json": {
+   "sha256": "aaa7dc44a78de8e34aaaad6cb11caeadfe46494294152ce5daf91818761a977f",
+   "bytes": 13230,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_sideways_phone_t150.json": {
+   "sha256": "e0132b0aa181231c6dc3a9c7a75a35fc1fae1c1851615b9828b96eecb9f7a468",
+   "bytes": 13233,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_upright_phone.json": {
+   "sha256": "7e3338c0bfc73921506811966ef291e0ccc2e1939f0a3c366d354b1dfdcc194f",
+   "bytes": 13738,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_upright_phone_t125.json": {
+   "sha256": "f5189a0fd3436c663ba8fc476865eb33c3237441cf6eeb1a47e3ad9ea2dbf9fe",
+   "bytes": 13972,
+   "notApproved": true
+  },
+  "step2_pad_not_approved_upright_phone_t150.json": {
+   "sha256": "ec9f97f09df5b0d323a4bdbcdc5e01735d6d1df2bf03217fefa5c97da503a80c",
+   "bytes": 13876,
+   "notApproved": true
   },
   "step2_sideways_phone.json": {
    "sha256": "15fd808fa99f4d4f6389463e0b4d3831732c9bee4d43b7caaa5c28e8a5c28b69",

@@ -1,5 +1,12 @@
 {
  "source": "research/round7/compose/layouts",
+ "build": {
+  "source": "pipeline/compose/layouts",
+  "moments": [
+   "ending_keys_not_approved",
+   "ending_pad_not_approved"
+  ]
+ },
  "moments": [
   "ending"
  ],
@@ -27,6 +34,111 @@
   "ending_ipad_t150.json": {
    "sha256": "e888d6cf6d0ebbcfc27c5fb31021b11987d7bf518940228853a9c17e1b2f0658",
    "bytes": 9142
+  },
+  "ending_keys_not_approved_ipad.json": {
+   "sha256": "9a55c7a6d5529696851f02301f419389945513db9602c910ca169e4c36e3573e",
+   "bytes": 10645,
+   "notApproved": true
+  },
+  "ending_keys_not_approved_ipad_t125.json": {
+   "sha256": "190ae48e0bc7b4ef2b863367141521fffc34fe83c07b7281f7e5c99ab7db1485",
+   "bytes": 10648,
+   "notApproved": true
+  },
+  "ending_keys_not_approved_ipad_t150.json": {
+   "sha256": "ae13737abfc0d8c4b9e9cc570de3811d4d4067d583dfeab3f82989984ec2fe5f",
+   "bytes": 10647,
+   "notApproved": true
+  },
+  "ending_keys_not_approved_sideways_phone.json": {
+   "sha256": "780f5e141fd7141c7a053accb28269812ce82a17bff81eacd352450975e257ae",
+   "bytes": 3303,
+   "notApproved": true
+  },
+  "ending_keys_not_approved_sideways_phone_t125.json": {
+   "sha256": "7d47783a860d9aa9556ae666d0a648ebb48acb323fc6eb9e50697fe02bf3e0f0",
+   "bytes": 3304,
+   "notApproved": true
+  },
+  "ending_keys_not_approved_sideways_phone_t150.json": {
+   "sha256": "5160f453d910194c131e7ee1aef2ee5ca7e95839c533d4a49f552f031ff2c388",
+   "bytes": 3303,
+   "notApproved": true
+  },
+  "ending_keys_not_approved_upright_phone.json": {
+   "sha256": "0a31d90d803643a87491f67e5ef2d12c64073bdc989c53b88c364de081a07159",
+   "bytes": 3299,
+   "notApproved": true
+  },
+  "ending_keys_not_approved_upright_phone_t125.json": {
+   "sha256": "60339676eee09f653275711ea4d89b6045436e2c057525ea8df48032c7e73699",
+   "bytes": 3300,
+   "notApproved": true
+  },
+  "ending_keys_not_approved_upright_phone_t150.json": {
+   "sha256": "8696328904c1ce3dc816c4b0b4bad9ca474896b2e0bfcf72d4c5b20056c6309b",
+   "bytes": 3299,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_computer.json": {
+   "sha256": "5986ca79c92bb6244a99d92a7e512e3d1a605de5e9d227d0c2d212c8fd60cb4f",
+   "bytes": 11777,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_computer_t125.json": {
+   "sha256": "d4dcc547c8cf9dee25bd1bb824de7f4c40aa3ccfb18cfcd0bad40566a31ad450",
+   "bytes": 11778,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_computer_t150.json": {
+   "sha256": "cf626dee0aece5a2bca6f99c46b841fcce64e93a4920e0c7889094c475e5b853",
+   "bytes": 11778,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_ipad.json": {
+   "sha256": "5611becc419e6ba1a537f44be447c113fa5b2784c63167f371cb954721dafc3e",
+   "bytes": 10367,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_ipad_t125.json": {
+   "sha256": "c62f799566c88b3031192244f57ab94f9abf6d72897301c6e2bc87464a80a479",
+   "bytes": 10636,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_ipad_t150.json": {
+   "sha256": "5628e11549c291c42d00421ef8c82b7d281b9b0a1c7eade6879dda8d0ae25cb5",
+   "bytes": 10636,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_sideways_phone.json": {
+   "sha256": "4bc374d3f32e7ed711c4556e684c9e70da0ed4d299452ba5f868b6f07f17790a",
+   "bytes": 3292,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_sideways_phone_t125.json": {
+   "sha256": "43197985b477cbc500f1b43d70fb192ede222ed7ea7de188e787b64e7bb00aa6",
+   "bytes": 3293,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_sideways_phone_t150.json": {
+   "sha256": "415801f45b33a26276d21c68b8a95dfbba05a8961d74f08a6d48155618fbbc51",
+   "bytes": 3292,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_upright_phone.json": {
+   "sha256": "f189c1cc4ecfd412954fe6a31f8f1ba25862ea6cfd4fa75b476c813cde4498b8",
+   "bytes": 3288,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_upright_phone_t125.json": {
+   "sha256": "466218ed5ae0405334f2d593593d1436132010e4cc1037797301006658e593e9",
+   "bytes": 3289,
+   "notApproved": true
+  },
+  "ending_pad_not_approved_upright_phone_t150.json": {
+   "sha256": "87eb8d9d421fe04d403548ff4b9aab0cb5089f628ecfc0b5a0643c65ea4b2d27",
+   "bytes": 3288,
+   "notApproved": true
   },
   "ending_sideways_phone.json": {
    "sha256": "1e0fde443d47a8517b3b5fccca829e2c2dd3f3bf345f467af904dc7ae5b1f1b3",

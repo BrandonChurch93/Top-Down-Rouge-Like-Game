@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 5980 carried files, 246698 pieces listed, 246698 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 6490 carried files, 258410 pieces listed, 258410 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | evolve_fuse_choice | 48 | 1975 of 1975 | 0 | 0 | every listed piece painted | - |
 | evolution | 48 | 3021 of 3021 | 0 | 0 | every listed piece painted | - |
 | fusion | 48 | 3566 of 3566 | 0 | 0 | every listed piece painted | - |
-| pause | 48 | 2188 of 2188 | 0 | 0 | every listed piece painted | - |
+| pause | 96 | 4276 of 4276 | 0 | 0 | every listed piece painted | - |
 | leave_prompt | 12 | 704 of 704 | 0 | 0 | every listed piece painted | - |
 | end_run_confirm | 12 | 694 of 694 | 0 | 0 | every listed piece painted | - |
 | restart_confirm | 12 | 697 of 697 | 0 | 0 | every listed piece painted | - |
@@ -34,9 +34,9 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | resume_panel | 66 | 6256 of 6256 | 0 | 0 | every listed piece painted | - |
 | abandon_confirm | 36 | 3703 of 3703 | 0 | 0 | every listed piece painted | - |
 | settings | 794 | 22060 of 22060 | 0 | 0 | every listed piece painted | - |
-| remap_keys | 156 | 4237 of 4237 | 0 | 0 | every listed piece painted | - |
-| import_save | 72 | 2205 of 2205 | 0 | 0 | every listed piece painted | - |
-| delete_save | 24 | 660 of 660 | 0 | 0 | every listed piece painted | - |
+| remap_keys | 177 | 4853 of 4853 | 0 | 0 | every listed piece painted | - |
+| import_save | 198 | 6268 of 6268 | 0 | 0 | every listed piece painted | - |
+| delete_save | 66 | 1900 of 1900 | 0 | 0 | every listed piece painted | - |
 | save_notices | 84 | 1786 of 1786 | 0 | 0 | every listed piece painted | - |
 | world_map | 216 | 8552 of 8552 | 0 | 0 | every listed piece painted | - |
 | land_view | 60 | 3832 of 3832 | 0 | 0 | every listed piece painted | - |
@@ -50,8 +50,8 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | codex_armoury | 66 | 3263 of 3263 | 0 | 0 | every listed piece painted | - |
 | codex_bestiary | 140 | 4369 of 4369 | 0 | 0 | every listed piece painted | - |
 | codex_achievements | 42 | 1561 of 1561 | 0 | 0 | every listed piece painted | - |
-| mount_won | 96 | 720 of 720 | 0 | 0 | every listed piece painted | - |
-| campaign_ending | 12 | 90 of 90 | 0 | 0 | every listed piece painted | - |
-| credits | 48 | 1101 of 1101 | 0 | 0 | every listed piece painted | - |
+| mount_won | 264 | 2232 of 2232 | 0 | 0 | every listed piece painted | - |
+| campaign_ending | 33 | 279 of 279 | 0 | 0 | every listed piece painted | - |
+| credits | 132 | 3105 of 3105 | 0 | 0 | every listed piece painted | - |
 | kit_swatch | 3 | 171 of 171 | 0 | 0 | every listed piece painted | - |
 | app_icon | 3 | 0 of 0 | 0 | 0 | no file of it lists a piece | - |
