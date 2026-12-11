@@ -1,3 +1,130 @@
+## Dec 11, 2026, 10:51 AM MT: THE GROUND'S LEDGER, ON THE REAL LOOP: SIX RIDES OF THE FIRST LEVEL, EVERY GEM AND EVERY COIN FOLLOWED FROM THE BODY THAT FELL TO HIS EXPERIENCE AND HIS PURSE (RULE 24 (6), MY OWN PIECE, OUT OF ROWS); TESTS ALONE
+
+THE HEAD: branch `agent/field-ledger-ride`, this commit, over 283ca24331c3311373adf1573ebb9898087c54be (the
+test; tree c82a018709c2dbc59f605765362220a96631c284), over `agent/rider-hits-ride`
+48d43b34c8081304c6e23793b02718a4dc9ce905 (the entry below), on main caf5e0f39584da7758476ae93e2bed3e05424660.
+Nothing of main merged or fetched.
+TESTS ALONE: one new file, tests/sim/field/ledger-ride.test.ts (79 tests). No file of src moved (MEASURED:
+`git diff --quiet 5e1723f0 HEAD -- src`, exit 0); MANIFEST not moved; no stored ride moved; no PICK.
+
+WHY THIS PIECE (rule 24 (6): out of rows at 9:25 AM, my own pick, noted here; the keeper's O1949 came at 9:31 AM
+and is taken next, the entry to come). What a body leaves, the merge at the cap, the flight, the credit and the
+settlement are each held on a stage of stubs (ground.test.ts, first-ten.test.ts, purse.test.ts,
+settle-held.test.ts), and the end's sums are held in play against the settings by the data's builder
+(tests/data/first-level-end-in-play.test.ts, first-level-defeat-in-play.test.ts). No test followed one gem or
+one coin through a whole ride. This one keeps the books of the ground on every tick of six real rides: nothing
+that fell is lost, nothing is his that did not fall, and what the ride TELLS (the events a screen and a sound
+hear) is what he holds.
+
+THE RIDES: as the hits' (the entry below): `at`, `kept` (to the Clear, through elites, props, chests and two
+fights), `kiter`; both seeds of the bed; the first level; the real modules; till the run ends. The watch reads
+the state before and after each step and the step's events and writes nothing.
+
+THE TWELVE CLAUSES, each on each ride (BALANCE-build.md l.126, l.127, l.134, l.118; exact-rules G3 l.97, F4 and
+F5 l.85, l.87):
+1. No gem vanishes from the ground: on every tick the experience that lies and what he took are no less than
+   what lay.
+2. On every tick with no clearing what comes to the ground is the gems of the bodies he felled, priced from
+   the data by form and class (none of a helper, a giant, a boss, a part; an elite's `xp_elite`; else
+   `xp_<class>`): no more, and no less where a gem joins another at the cap ("no ... disappearing XP").
+3. A warning's clearing lays no more than the gems of the bodies that stood.
+4. Each gem told as taken (`pickupCollected`) is experience gained (`xpGained`), its amount by his Experience
+   gain, in its order, on its tick.
+5. The purse rises on a tick by what the tick tells and no more: gold taken from the ground, a chest opened, a
+   chest left closed at the Clear.
+6. No loose gold vanishes from the ground.
+7. On a tick with no prop broken, no fight won and no clearing what comes to the ground is the pouch of an
+   elite, the coin of a carrier and the purse of a caught runner: no more and no less.
+8. Beside that a broken prop lays a coin's or a pouch's (a food prop none), a fight won its `boss_gold_pile`, a
+   clearing no more than the bodies carried.
+9. The ground is never over its caps (`gem_merge_over`, `gold_pickup_field_cap`).
+10. At the end: a Clear leaves the lists bare with every gem and coin his; a fall leaves what he did not take,
+    and no chest left closed is paid (G3).
+11. The receipt holds what the ride told: each line of the ground its sum, the gold collected their whole sum
+    rounded down once, the kills those told as his.
+12. The end is told once, on its tick, with the gold the receipt banks.
+A thing of the model, said in the file: from the Clear on (phases `settling`, `victory`) what the lists hold is
+paid and only flies to him (F4, F5: "not a second payout"), so it is no thing of the books; a fall leaves the
+lists unpaid. A body that comes and falls within one step stands in no list to be priced: an elite's is its
+form's, any other's tick is held to a bound (no more than the ride's largest gem, a coin and a purse); the six
+rides meet none (a cut ride met one, below).
+
+WHAT THE RIDES SHOWED (STATED: the file's own rides written out by a probe line at 9:42 AM MT,
+/tmp/o-box/ledger/dump.jsonl; the test holds the clauses, not these counts):
+| ride | seed | ticks | end | experience laid / taken / left lying | loose gold laid / taken | chests opened, left closed | most gems, loose gold lying | gems joined at the cap | banked |
+|---|---|---|---|---|---|---|---|---|---|
+| at | 20261202 | 2,422 | death | 128 / 93 / 35 | 3 / 2 | 0, 0 | 37, 1 | 0 | 11 |
+| at | 20261203 | 1,516 | death | 63 / 50 / 13 | 2 / 2 | 0, 0 | 15, 1 | 0 | 11 |
+| kept | 20261202 | 39,671 | clear | 9,977 / 9,977 / 0 | 299 / 299 | 360, 0 | 400, 32 | 2,625 ticks | 1,084 |
+| kept | 20261203 | 39,473 | clear | 9,667 / 9,667 / 0 | 289 / 289 | 390, 60 | 400, 25 | 2,203 ticks | 1,164 |
+| kiter | 20261202 | 31,681 | death | 93 / 17 / 76 | 1 / 0 | 0, 0 | 52, 1 | 0 | 60 |
+| kiter | 20261203 | 26,177 | death | 431 / 75 / 356 | 19 / 10 | 0, 0 | 261, 9 | 0 | 67 |
+The kept rides fill the ground to `gem_merge_over` (400) and merge on thousands of ticks: the plan's "no
+disappearing XP" is ridden, not only staged. They meet two clearings, two piles, 9 and 10 broken props, a
+Horn, a Keg (one seed), a Phial, and an Experience gain of 1.05 (one seed). The gold cap (128) is NOT met by
+any ride (most 32): clause 9 holds the gems' cap on the ride and the gold's only as far as the ride goes.
+NO FAULT FOUND: every clause is green on every ride as built. My test was red twice on the way, both its own
+fault and cured in it: it read the lists of the fly-in as unpaid ground (they are paid at the Clear), and it
+read a gem's told amount as the experience gained (a gem is told raw; the cards multiply).
+
+### WHAT A PLAYER SEES
+
+Nothing new: no rule moved. What the test now holds of what he MEETS on any ride: every body he fells leaves
+its gem and its gold where the plan says and nothing else does; a gem or a coin he has not reached is still
+there when he comes back, on a crowded field too (at 400 gems the new experience joins a gem that lies, and
+not one point of it is lost); the number that rises on his bar and in his purse is the number of the thing he
+picked up; at the Clear all that lay is his, once; at a fall what he left is not. A knight who rides at the
+bodies and never turns for his gems leaves the field full: at the Clear of the kept rides 4,089 and 6,079
+experience lay and were paid at once (STATED, the first run's faults of 9:36 AM).
+
+### MEASURED
+
+Each run alone on this machine, niced, nothing beside it but where said.
+- The file alone, 9:37:11 to 9:40 AM, the six rides: 1 file, 79 passed, 0 failed (182.9 s). Again with the
+  probe line, 9:42 AM: 79 passed (176.1 s). After the last change of the file (the bound for a body not seen,
+  the titles of 1, 2, 6, 7; 10:35 AM) it ran in the gate alone.
+- THE CUTS of src/sim/field/index.ts (/tmp/o-box/sw/ledger.mjs, logs /tmp/o-box/ledger/cuts.log, cuts2.log;
+  each on one kept ride, seed 20261203, or the two `at` rides; the file put back each time, `src clean: true`),
+  9:44 to 10:33 AM: 24 cuts and one double cut; 21 red, 1 GREEN that stays, 2 with no verdict.
+  | cut | reds |
+  |---|---|
+  | a gem taken is not told | 1, 2, 4 |
+  | a gem is laid with twice its experience | 2, 3 |
+  | the merge at the cap loses the new experience | 2 |
+  | a gem taken gives one more than it tells | 2, 4 (and the ride's end) |
+  | a credit goes to the purse twice | 5 |
+  | a coin taken is credited and not told | 5, 6, 7, 11 |
+  | a carried coin falls as a pouch | 7, 8 |
+  | a broken prop lays a purse | 8 |
+  | the Clear pays no coin that lies | 6, 8 |
+  | the Clear pays no gem that lies; the Clear leaves the last gem unpaid | 1, 2 |
+  | a fall pulls the loose gold into the purse (`at` rides) | 5, 6, 7, 11 |
+  | the receipt counts one kill more; holds the gold rounded up; drops the coins' line | 11 |
+  | the end tells the gold kept, not banked | 12 |
+  | a chest left closed is paid and not written apart | 5 |
+  | an elite leaves no pouch | 7 |
+  | a clearing lays each gem twice | 3 |
+  | the settling leaves the paid gems in the list | 10 |
+  | a fall pays a chest left closed (`at` rides) | 10 |
+  | the gem cap held one gem late AND the clean-up's too (a double cut, by hand) | 9 (401 gems lie), 2 |
+  GREEN and stays: "a helper leaves a gem" (the field's own line out): the enemies hand no helper to the field
+  (src/sim/enemies/index.ts, paysNothing), so the field's line is a second guard and one cut cannot show it.
+  NO VERDICT (two): the gem cap not held, and held one gem late, each alone: the clean-up of step 15 lays the
+  newest gem anew by the same rule and never ends (a hang of the cut, not of the build; killed at its limit and
+  by hand). The double cut above is their verdict.
+- THE GATE (/tmp/o-box/g77.sh), alone and niced, 10:35:52 to 10:50:31 AM, on the working tree of 283ca243 (the
+  file was committed while it ran, no file of the tree moved; `git status` bare at its end): plan-values exit 0;
+  tsc exit 0; vitest of tests/sim/field, tests/sim/rider, tests/no-clock.test.ts, tests/engine-math.test.ts and
+  tests/tools/picks.test.ts, picks-unnamed.test.ts, skips.test.ts: 147 files, 2,834 passed, 0 failed, 0 skipped,
+  1 expected fail (831.8 s); skips --check PASS (157 rows); picks --check exit 1 (as on every branch: the list
+  is the lead's); `npm run build` exit 0. Disk 11,648 MB free before and after.
+- The trailer check over caf5e0f3..HEAD: 44 commits, 0 without the trailer.
+
+NOT RUN: the whole `npm test`; tests/lands, tests/sound, tests/sim/integration, tests/data, the stored rides
+(no file of src moved), the play proof, the page check.
+UNKNOWN: whether the gold cap is ever met on a real ride of the first level (not by these six); the clauses on
+any level but the first.
+
 ## Dec 11, 2026, 9:24 AM MT: THE HITS HE TAKES, ON THE REAL LOOP: SIX RIDES OF THE FIRST LEVEL AGAINST THE PLAN'S LINES OF A HIT TAKEN (RULE 24 (6), MY OWN PIECE, OUT OF ROWS); TESTS ALONE
 
 THE HEAD: branch `agent/rider-hits-ride`, this commit, over 8a8c1ce9a3b99e5f7a0a993c628d0778e942db12 (the test;
