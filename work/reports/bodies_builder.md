@@ -8,6 +8,19 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 11, 2026, 11:16 AM MT, THE MEASURES OF 5c42bcf7 (rows O421 and O2504), on its own tree. Working minutes 11,612. Takes none.
+
+- HEAD: 5c42bcf761bde2f3095081663e1d032935ba04d9, over 50958757 on `agent/world-bodies-hold-end`; main under my line 57b00891; no main laid under it.
+- MEASURED 11:03 to 11:15 AM, alone, niced, tree clean before and after:
+  - tsc 0.
+  - tests/world/bodies: 117 files, 1,895 passed, 0 failed, 52 skipped.
+  - quick list (tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts): 26 files, 341 passed, 2 failed: tests/world/sheets/held.test.ts and passed.test.ts, 219 lines each, every line of `body-la1-brigand-crossbowman-elite` (the pack of this tree is behind my chain f1fbd113; the two reds named in the lead's bod199; the sheets builder says both green on the sixth's pack cb9f6ffe, STATED by him).
+  - four scene files (seam-marks, status-row-rest, lord-mark-under-body, bar-over-body): 4 files, 17 passed, 0 failed.
+  - build exit 0.
+- NOT RUN: the whole npm test; tests/scenes whole; the packer; the outline judge; a level played.
+- MANIFEST and stored rides: nothing of them touched (no key, no pack, no rule of the game changed).
+- DISK 5,652 MB free; packs 70, size-pack 4,738,866 KiB.
+
 ## Dec 11, 2026, 11:02 AM MT, ROW O421 READ ANEW AT THE GAME'S SIZE, AND THE TEST OF ROW O2504 (the lead's bod203 of 10:27 AM: thirteen rows, O421 first). Working minutes 11,598. Takes none.
 
 - THE ROWS: the keeper's `work/OWED.md` rev 298 at `agent/phase2-map` 47e0541d, section 2.1: O421, O789, O1022, O1216, O1242, O1534, O1607, O1995, O2445, O2504, O2587, O2764, O2833.
