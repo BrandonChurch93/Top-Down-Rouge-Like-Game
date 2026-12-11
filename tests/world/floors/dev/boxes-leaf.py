@@ -3,7 +3,8 @@
 Dec 11, 2026, the still of O3080; what it must show is the scene builder's word of 4:45 and 4:59 AM MT).
 
   python3 tests/world/floors/dev/boxes-leaf.py <folder of the stills> --ride <name> --step <n> --window <name> \\
-      --cut x,y,w,h --made-cut x,y,w,h --before <full sha> --after <full sha> [--seen <a text file>]
+      --cut x,y,w,h --made-cut x,y,w,h --before <full sha> --after <full sha> \\
+      [--also <ride>:<step>:x,y,w,h] [--seen <a text file>]
 
 It lays what light-film.mjs (--overlay, with and without --no-walls) and boxes-still.mjs (--overlay) wrote for
 the two heads, and measures one thing itself: how many pixels of the two heads' pictures differ (any channel).
@@ -45,15 +46,24 @@ def main():
     made_box = [int(v) for v in arg('--made-cut').split(',')]
     before, after = arg('--before'), arg('--after')
     seen = arg('--seen')
-    game = {}
-    for head in ('before', 'after'):
-        for walls in ('', '-nowalls'):
-            folder = os.path.join(root, f'{ride}-{step}-{window}-{head}{walls}')
-            facts = json.load(open(os.path.join(folder, 'FACTS.json')))
-            sha = before if head == 'before' else after
-            assert facts['overlay']['folder'].endswith(sha), (folder, facts['overlay']['folder'])
-            assert bool(facts.get('noWalls')) == bool(walls), folder
-            game[head + walls] = (Image.open(glob.glob(os.path.join(folder, 'today', '*.png'))[0]).convert('RGB'), facts)
+    def four(ride, step):
+        got = {}
+        for head in ('before', 'after'):
+            for walls in ('', '-nowalls'):
+                folder = os.path.join(root, f'{ride}-{step}-{window}-{head}{walls}')
+                facts = json.load(open(os.path.join(folder, 'FACTS.json')))
+                sha = before if head == 'before' else after
+                assert facts['overlay']['folder'].endswith(sha), (folder, facts['overlay']['folder'])
+                assert bool(facts.get('noWalls')) == bool(walls), folder
+                got[head + walls] = (Image.open(glob.glob(os.path.join(folder, 'today', '*.png'))[0]).convert('RGB'), facts)
+        return got
+    game = four(ride, step)
+    # --also <ride>:<step>:x,y,w,h : a second mark of the game, a row of three cuts
+    also = arg('--also')
+    if also:
+        also_ride, also_step, also_box = also.split(':')
+        also_box = [int(v) for v in also_box.split(',')]
+        second = four(also_ride, int(also_step))
     made = {}
     for head in ('before', 'after'):
         folder = os.path.join(root, f'made-{head}')
@@ -73,6 +83,8 @@ def main():
         'madeMarks': {'ring': made['before']['ring'], 'lane': made['before']['lane'], 'level': made['before-tree'][1]['level'], 'tick': made['before-tree'][1]['tick'],
                       'shapes': made['before-tree'][1]['marks'],
                       'withTheWall': differ(made['before-tree'][0], made['after-tree'][0]), 'withNoWall': differ(made['before-marks'][0], made['after-marks'][0])},
+        'second': None if not also else {'ride': second['before'][1]['ride'], 'step': int(also_step), 'cut': also_box,
+                                           'withTheWall': differ(second['before'][0], second['after'][0]), 'withNoWall': differ(second['before-nowalls'][0], second['after-nowalls'][0])},
         'label': 'The pictures are of my dev pages, source served, with the src files of his two heads served over this tree; the pixel counts are this script\'s. STATED until a test holds them.',
         'pages': [],
     }
@@ -92,6 +104,14 @@ def main():
         ('AFTER, the same cut, NO WALL PAINTED', cut(game['after-nowalls'][0], box), [f"{g['withNoWall']['pixels']} pixels differ from BEFORE, rows {g['withNoWall']['rows']}"]),
         ('AFTER, the whole window, NO WALL PAINTED', sheet.fit(game['after-nowalls'][0]), ['the same picture, whole']),
     ])
+    if also:
+        z = said['second']
+        page.text(f"1b. A MARK OF THE GAME AT A PAINTED WALL: {z['ride']}, step {z['step']}, the Bridge's lower wall (Land 1 is painted). Two round marks without the walls' clip. The cuts are {also_box[2]}x{also_box[3]} px from ({also_box[0]}, {also_box[1]}).", 16, True)
+        page.row([
+            ('BEFORE, as the game paints it', cut(second['before'][0], also_box), ['as BEFORE names it: no wall on the first listing of the mark']),
+            ('AFTER, as the game paints it', cut(second['after'][0], also_box), [f"{z['withTheWall']['pixels']} pixels of {z['withTheWall']['of']} differ from BEFORE, rows {z['withTheWall']['rows']}"]),
+            ('AFTER, NO WALL PAINTED', cut(second['after-nowalls'][0], also_box), [f"{z['withNoWall']['pixels']} pixels differ from BEFORE with no wall painted, rows {z['withNoWall']['rows']}"]),
+        ])
     page.text(f"2. TWO MARKS MADE BY MY PAGE, NOT THE GAME'S ({m['level']}, the Walled Courtyard's upper wall, tick {m['tick']}; Land 1 is painted). Left, a round mark WITHOUT the walls' clip; right, a LANE THAT CARRIES "
               "the walls' clip and runs out over the wall. No rule made them, they hurt nobody, and the scene builder found a clipped lane on no stored ride.", 16, True)
     page.row([

@@ -1,5 +1,5 @@
 {
- "made": "python3 tests/world/floors/dev/boxes-leaf.py out/work/floors/o3094 --ride la7-5-all-seed-0 --step 10080 --window wide --cut 1100,640,600,440 --made-cut 480,0,700,440 --before 530db9a9ee92e91b0ddfba204cc60892c94d81d7 --after 4268e5595a430f329ecde623787ad4f6815aec0f --seen tests/world/floors/dev/boxes-seen.txt",
+ "made": "python3 tests/world/floors/dev/boxes-leaf.py out/work/floors/o3094 --ride la7-5-all-seed-0 --step 10080 --window wide --cut 1100,640,600,440 --made-cut 480,0,700,440 --before 530db9a9ee92e91b0ddfba204cc60892c94d81d7 --after 4268e5595a430f329ecde623787ad4f6815aec0f --also la1-5-all-seed-0:22412:699,750,600,330 --seen tests/world/floors/dev/boxes-seen.txt",
  "row": "O3094 (the still of O3080)",
  "before": "530db9a9ee92e91b0ddfba204cc60892c94d81d7",
  "after": "4268e5595a430f329ecde623787ad4f6815aec0f",
@@ -119,15 +119,41 @@
    "of": 2073600
   }
  },
+ "second": {
+  "ride": "replays/la1-5-all-seed-0.json",
+  "step": 22412,
+  "cut": [
+   699,
+   750,
+   600,
+   330
+  ],
+  "withTheWall": {
+   "pixels": 91,
+   "rows": [
+    974,
+    1056
+   ],
+   "of": 2073600
+  },
+  "withNoWall": {
+   "pixels": 2221,
+   "rows": [
+    974,
+    1075
+   ],
+   "of": 2073600
+  }
+ },
  "label": "The pictures are of my dev pages, source served, with the src files of his two heads served over this tree; the pixel counts are this script's. STATED until a test holds them.",
  "pages": [
   {
-   "file": "Dusk Knight - Working - a mark at a wall of the map, before and after the cure - 2424x2807.jpg",
-   "bytes": 1652341,
+   "file": "Dusk Knight - Working - a mark at a wall of the map, before and after the cure - 2424x3352.jpg",
+   "bytes": 2130639,
    "quality": 90,
    "size": [
     2424,
-    2807
+    3352
    ]
   }
  ]
