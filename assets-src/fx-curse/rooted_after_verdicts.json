@@ -1,0 +1,33 @@
+{
+ "by": "the effects' painter's eye on every cell at true size, Dec 10, 2026 (STATED, not measured); the page is the scene builder's listing of the pairs laid under this line, a local trial handed in nowhere",
+ "rows": {
+  "knight_lance|LA1.1|evolved|capsule": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Sunderlance, the knight and the horse read whole over the couch's fire in all four ways; up the screen it rises from behind his plume, left and right it runs out from under the horse. What a fresh eye may fault, slight: the fire leaves from the hooves and not from the lance's point (one thing reads as another)."
+  },
+  "knight_lance|LA1.3|evolved|capsule": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: whole in all four ways on both windows; a ruin on the ground stands before the fire where the fire runs behind it, as a thing of the ground should."
+  },
+  "frost_horn|LA1.3|evolved|sector": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Horn of the Long Winter, the knight and the horse read whole over the cone of ice in all four ways on both windows; up the screen the cone rises from behind him. Slight: the cone's point lies at the hooves (one thing reads as another)."
+  },
+  "greatsword|LA1.1|evolved|sector": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Crimson Oath, the white cut stands beyond the knight and the horse in all four ways; where it is up the screen his plume and the lance stand before it. ['greatsword','sector'] is not in the list and none is wanted, as the plain form's line of the first sweep says: the pale reach lies on the ground and the bright edge stands at the reach's end, beyond him."
+  },
+  "greatsword|LA1.3|evolved|sector": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: whole in all four ways on both windows. ['greatsword','sector'] is not in the list and none is wanted, as the plain form's line of the first sweep says: the pale reach lies on the ground and the bright edge stands at the reach's end, beyond him."
+  },
+  "greatsword|LA1.1|evolved|turn": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: the whole turn, the pale round of the cut lies on the ground about him and does not wash him; the bright edge stands beyond him; he reads whole. Not in the list and none wanted."
+  },
+  "greatsword|LA1.3|evolved|turn": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: the whole turn on both windows, he reads whole over the pale round, the bright edge beyond him. Not in the list and none wanted."
+  }
+ }
+}
