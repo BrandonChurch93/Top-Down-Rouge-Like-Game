@@ -35,6 +35,13 @@ export const HATCHET_PART_SETTING = 'w_hatchets_radius_L';
 export const HATCHET_FRAME = `${HATCHET_PART}/flight`;
 /** The Fireball's ball (assets-src/fx-fireball, `ball`): its anchor is its bright head. */
 export const HATCHET_TONGUE = 'fx-fireball/ball';
+/**
+ * WILDFIRE VOLLEY'S BURST (game-plan/BALANCE-weapons.md l.379, l.393): the setting of its radius, and the frames
+ * laid on its circle, the Fireball's own blast and embers, which the common pack holds for this weapon already
+ * (held-by.json, `fx-fireball`): no take and no frame more. The fit is `hatchetsOf` of weapons.ts.
+ */
+export const HATCHET_BURST_SETTING = 'w_hatchets_burst_radius_L_evolved';
+export const HATCHET_BURST_FRAMES: readonly string[] = ['fx-fireball/blast', 'fx-fireball/embers'];
 
 /**
  * The picture's own facts, MEASURED by the cut (assets-src/fx-hatchet/pieces/flight.json; held to it by

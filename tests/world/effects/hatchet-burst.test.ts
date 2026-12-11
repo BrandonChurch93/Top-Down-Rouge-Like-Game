@@ -1,0 +1,146 @@
+// WILDFIRE VOLLEY'S BURST, the evolved Cinder Hatchets (game-plan/BALANCE-weapons.md l.379: "Wildfire Volley
+// widens the fan and each hatchet bursts at its last hit."; l.393: "`w_hatchets_burst_radius_L_evolved` ...
+// Wildfire Volley's burst radius, at the point where the hatchet ends after it has hit at least one foe.";
+// game-plan/SOUND.md l.290, the beat `burst`). The rules lay it as a circle of ONE tick
+// (src/sim/weapons/cinder_hatchets.ts, burst: `flash(f, 'burst<n>', { kind: 'circle', ... r: radius })`) and the
+// scene lists it on for its own short time with `endAt` and `keptUntil` (src/contracts/world.ts at `shape`).
+// Until this file the line of the weapon laid NOTHING on that circle and, since a painter answers the look, the
+// scene's stand-in line was gone with it: a hit and its sound with nothing to see.
+// What the line lays now (hatchets.ts, the fit `hatchetsOf` of weapons.ts): THE FIREBALL'S OWN BLAST AND EMBERS,
+// which the common pack holds already and holds for this weapon (held-by.json, `fx-fireball`), at the burst's
+// own radius, from the tick the circle was laid to the last tick the scene lists it. No take, no frame more.
+import { join } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import heldBy from '../../../src/world/effects/held-by.json';
+import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { settingNumber } from '../../../src/data/index';
+import { HATCHET_BURST_FRAMES, HATCHET_BURST_SETTING, HATCHET_FRAME, HATCHET_LOOK, HATCHET_PART, HATCHET_PART_SETTING, HATCHET_TONGUE } from '../../../src/world/effects/hatchets';
+import { fireballBlastPainter, weaponLines } from '../../../src/world/effects/index';
+import { FIREBALL_PART, FIREBALL_PART_SETTING } from '../../../src/world/effects/open';
+import type { FrameBook } from '../../../src/world/effects/steel';
+import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
+
+// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
+const OWN_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: OWN_LIMIT_MS });
+
+type Pic = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number | undefined; ay: number | undefined; add: boolean };
+function sink(now: number): { pics: Pic[]; shapes: number; sink: WorldSink } {
+  const out = { pics: [] as Pic[], shapes: 0, sink: null as unknown as WorldSink };
+  out.sink = {
+    now,
+    add: () => { out.shapes++; },
+    picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { out.pics.push({ frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add: add === true }); },
+  };
+  return out;
+}
+// The frames as the pack's own script makes them of the two parts (pipeline/art/pack.mjs), at the sharpest window's pixels a L.
+const PX = sharpest().pxPerL;
+const FRAMES = (() => {
+  const all = new Map<string, { wL: number; hL: number; ax: number; ay: number; wPx: number; hPx: number }>();
+  for (const part of [FIREBALL_PART, HATCHET_PART]) {
+    const read = readPart(join(ROOT, 'assets-src', part)) as { part: unknown; faults: string[] };
+    if (read.faults.length) throw new Error(read.faults.join('; '));
+    const frames = (buildPart(read.part, PX) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number; img: { width: number; height: number } }[] }).frames;
+    for (const f of frames) all.set(f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay, wPx: f.img.width, hPx: f.img.height });
+  }
+  return all;
+})();
+const book: FrameBook = (name) => { const f = FRAMES.get(name); return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
+
+const R = settingNumber(HATCHET_BURST_SETTING);
+const LAID = 400;
+/** The ticks the scene lists the circle on after its one tick, as a test's own stand-in for the scene's short time: any whole number does. */
+const KEPT = 6;
+const AT = { x: 5, y: 6 };
+/** The burst's circle as the scene hands it: on its one tick of the rules (`age` 0), then kept, with `endAt` and `keptUntil`. */
+const circle = (age: number, over: Partial<WorldItem> = {}): WorldItem => ({
+  kind: 'shape', id: 9, x: AT.x, y: AT.y, x2: AT.x - 3, y2: AT.y - 1, size: R, size2: 0, angle: 0, arc: 0, facing: 1, look: HATCHET_LOOK, form: 'evolved',
+  t: age > 0 ? 1 : 0, value: 0, shape: 'circle', stateSince: LAID, until: LAID, state: 'live', ...(age > 0 ? { endAt: LAID, keptUntil: LAID + KEPT } : {}), ...over,
+} as WorldItem);
+const line = (b: FrameBook = book) => {
+  const l = weaponLines(b).find((x) => x.look === HATCHET_LOOK);
+  if (!l) throw new Error('no line for the Cinder Hatchets');
+  return l.painter;
+};
+const lay = (age: number, over: Partial<WorldItem> = {}, b: FrameBook = book): Pic[] => { const s = sink(LAID + age); line(b)(circle(age, over), s.sink); return s.pics; };
+/** The Fireball's own blast as its own painter lays it on a circle of that radius at that share of its life. */
+const fireball = (t: number, size = R): Pic[] => { const s = sink(LAID); fireballBlastPainter(book)({ ...circle(0), size, t }, s.sink); return s.pics; };
+/** The share of the burst's life at `age`: from the tick it was laid over every tick the scene lists it, both ends counted. */
+const share = (age: number): number => age / (KEPT + 1);
+
+describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one tick is drawn', () => {
+  it('the frames it lays are the Fireball\'s blast and embers, which the pack makes and the common pack holds for this weapon already; its radius is the data\'s by name', () => {
+    expect(HATCHET_BURST_SETTING).toBe('w_hatchets_burst_radius_L_evolved');
+    expect(R).toBeGreaterThan(0);
+    expect([...HATCHET_BURST_FRAMES]).toEqual([`${FIREBALL_PART}/blast`, `${FIREBALL_PART}/embers`]);
+    for (const f of HATCHET_BURST_FRAMES) expect(FRAMES.get(f), f).toBeDefined();
+    expect((heldBy as Record<string, unknown>)[FIREBALL_PART]).toContain(HATCHET_LOOK);
+  });
+
+  it('ON THE TICK THE RULES LAY THE CIRCLE the burst is laid at its middle: the Fireball\'s blast as its own painter lays it on that circle at the first share of its life, and no shape of the code', () => {
+    const got = lay(0);
+    expect(got.length).toBeGreaterThan(0);
+    expect(got).toEqual(fireball(0));
+    expect(got.some((p) => p.frame === `${FIREBALL_PART}/blast`)).toBe(true);
+    for (const p of got) { expect(p.x).toBe(AT.x); expect(p.y).toBe(AT.y); }
+    const s = sink(LAID); line()(circle(0), s.sink);
+    expect(s.shapes).toBe(0);
+  });
+
+  it('IT LIVES AS LONG AS THE SCENE LISTS IT: on each kept tick the share of its life is the ticks since it was laid over the ticks from there to `keptUntil`, both ends counted; so no time is typed here and it never stands whole on its last tick', () => {
+    for (let age = 1; age <= KEPT; age++) {
+      const got = lay(age);
+      expect(got, `age ${age}`).toEqual(fireball(share(age)));
+      expect(got.length, `age ${age}`).toBeGreaterThan(0);
+    }
+    // the blast itself thins toward the end: on the last listed tick it is fainter than on the first
+    const blastAlpha = (pics: Pic[]): number => Math.max(...pics.filter((p) => p.frame === `${FIREBALL_PART}/blast`).map((p) => p.alpha));
+    expect(blastAlpha(lay(KEPT))).toBeLessThan(blastAlpha(lay(0)));
+    // a scene that keeps it longer shows it longer: the same age is then an earlier share
+    expect(lay(3, { keptUntil: LAID + 2 * KEPT })).toEqual(fireball(3 / (2 * KEPT + 1)));
+  });
+
+  it('after the last tick the scene lists it, and before the tick it was laid, nothing is laid', () => {
+    expect(lay(KEPT + 1)).toEqual([]);
+    expect(lay(KEPT + 5)).toEqual([]);
+    const before = sink(LAID - 1); line()(circle(0), before.sink);
+    expect(before.pics).toEqual([]);
+  });
+
+  it('Area grows it: a circle twice as wide lays every picture twice as large on the same middle', () => {
+    const one = lay(2), two = lay(2, { size: 2 * R });
+    expect(two.length).toBe(one.length);
+    expect(two).toEqual(fireball(share(2), 2 * R));
+    two.forEach((p, i) => { expect(p.sx).toBeCloseTo(2 * one[i]!.sx, 9); expect(p.sy).toBeCloseTo(2 * one[i]!.sy, 9); expect(p.x).toBe(one[i]!.x); expect(p.y).toBe(one[i]!.y); });
+  });
+
+  it('a circle that says no tick it was laid, or no size, lays nothing; so does a pack that holds no blast', () => {
+    expect(lay(0, { stateSince: undefined })).toEqual([]);
+    expect(lay(0, { size: 0 })).toEqual([]);
+    expect(lay(0, {}, (name) => (HATCHET_BURST_FRAMES.includes(name) ? null : book(name)))).toEqual([]);
+  });
+
+  it('NEVER DRAWN LARGER THAN ITS FILE: at the cap of Area, in the sharpest window, no picture of the burst is wider or taller than the pack\'s own frame of it, on any tick of its life', () => {
+    const most = R * settingNumber('area_mult_cap');
+    expect(most).toBeLessThanOrEqual(settingNumber(FIREBALL_PART_SETTING));
+    for (let age = 0; age <= KEPT; age++) {
+      for (const p of lay(age, { size: most })) {
+        const f = FRAMES.get(p.frame)!;
+        expect(p.sx * PX, `${p.frame} age ${age}`).toBeLessThanOrEqual(f.wPx);
+        expect(p.sy * PX, `${p.frame} age ${age}`).toBeLessThanOrEqual(f.hPx);
+      }
+    }
+  });
+
+  it('the hatchet in flight is laid as it was: the same line lays the capsule\'s hatchet and its tongue, and no blast on it; the plan does not hold the weapon down inside a danger mark (BALANCE-weapons.md l.1208)', () => {
+    const step = settingNumber('w_hatchets_speed_L_s') / settingNumber('sim_step_hz');
+    const s = sink(LAID + 12);
+    line()({ ...circle(0), shape: 'capsule', form: 'evolved', size: settingNumber(HATCHET_PART_SETTING), x: AT.x + step * 12, y: AT.y, x2: AT.x + step * 13, y2: AT.y, until: LAID + 12 } as WorldItem, s.sink);
+    expect(s.pics.filter((p) => p.frame === HATCHET_FRAME).length).toBe(1);
+    expect(s.pics.some((p) => p.frame === HATCHET_TONGUE)).toBe(true);
+    expect(s.pics.some((p) => HATCHET_BURST_FRAMES.includes(p.frame))).toBe(false);
+    expect(DIM_IN_MARK).not.toContain(HATCHET_LOOK);
+  });
+});
