@@ -28,6 +28,9 @@
 //      the keyboard draws there (fails on both windows);
 //   3. there too (holds today): the family's Back button leaves the screen, so the button is right;
 //   4. touch last used, on the iPad: no cap is drawn (holds today: the bound on a cure).
+//   5. the reader of this file itself (holds today): two caps of a PlayStation controller are marks drawn by
+//      code, no words (src/ui/compose.ts `CODE_MARKS`); on every carried file that bears one the reader reads
+//      the mark as the cap, so a right cap is not called wrong.
 // NOT HELD HERE: the Main menu, the levels of a land and their panel, the Upgrades, the three tabs of the Codex,
 // Victory and Defeat. They draw no cap under any device on either window, and no carried file of theirs holds
 // one (MEASURED by a walk, Dec 11): whether a legend is owed there is the lead's to say. Also not held: the two
@@ -46,8 +49,14 @@ import { PLAN_KEYS, capsIn, planKeyRows } from '../../src/app/inputs/keyboard';
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import { EARNED } from '../../src/ui/binders/main_menu';
 import { KEY_CAPS } from '../../src/ui/cap-lines';
+import { CODE_MARKS, compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
+import type { LayoutFile } from '../../src/ui/layouts';
 import { settingRow } from '../../src/ui/settings-rows';
+import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
+import type { Family } from '../../src/ui/window-rule';
+import { nameOf, words } from '../../src/ui/words';
+import { everyElement, layoutsOf, screenFolders } from '../ui/fit/walk';
 import { composed, makeCore, windowOf } from './helpers';
 
 /** The two windows of the order: the wide window (the computer) and the iPad, by their names in config/showcase.json. */
@@ -59,6 +68,8 @@ const BY_CONTROLLER = 'controller';
 type Device = typeof BY_TOUCH | typeof BY_KEYS | typeof BY_CONTROLLER;
 const NOT_TAKEN: Taken = 'none';
 const HALF = 2;
+/** The parts of a pixel a product of floats may lose: a tool's tolerance (tests/ui/code-marks.test.ts). */
+const EPS = 1e-6;
 /** The limit of a test of this file, in ms: a test's patience, not a number of the game. */
 const WALK_MS = 60_000;
 
@@ -88,11 +99,40 @@ const within = (inner: Rect, outer: Rect): boolean => {
   const [x, y] = [inner.x + inner.width / HALF, inner.y + inner.height / HALF];
   return x >= outer.x && x <= outer.x + outer.width && y >= outer.y && y <= outer.y + outer.height;
 };
-/** The words on the caps the screen draws: each cap of the kit, and the word drawn on it. */
-function capsDrawn(core: Core): string[] {
-  const all = composed(core);
-  const caps = all.items.filter((item) => item.kind !== 'text' && item.piece !== undefined && item.alpha > 0 && KEY_CAPS.some((begin) => item.piece!.part.startsWith(begin)));
-  return caps.map((cap) => all.items.filter((item): item is Item & { kind: 'text' } => item.kind === 'text' && item.alpha > 0 && within(item.rect, cap.rect)).map((word) => word.text).join(' '));
+/** `inner` lies whole in `outer`. */
+const inside = (inner: Rect, outer: Rect): boolean => inner.x >= outer.x - EPS && inner.y >= outer.y - EPS && inner.x + inner.width <= outer.x + outer.width + EPS && inner.y + inner.height <= outer.y + outer.height + EPS;
+/**
+ * The mark drawn by code in a cap that bears no word (src/ui/compose.ts `CODE_MARKS`, read as
+ * tests/ui/code-marks.test.ts reads them): a ring; or squares that fill the two lines from corner to corner
+ * and nothing else. '' where the cap bears neither. Two caps of a PlayStation controller are such marks, so a
+ * reader of words alone would call a right cap wrong (screens helper 3's find of Dec 11, 2026, 12:38 PM MT).
+ */
+function markIn(items: readonly Item[], cap: Rect): string {
+  const bare = items.filter((item) => item.kind !== 'text' && item.piece === undefined && item.alpha > 0 && inside(item.rect, cap));
+  if (bare.some((item) => item.kind === 'ring')) return CODE_MARKS.ring;
+  const squares = bare.filter((item) => item.kind === 'rect' && item.rect.width === item.rect.height);
+  const order = (at: (rect: Rect) => number): number[] => [...new Set(squares.map((square) => at(square.rect)))].sort((a, b) => a - b);
+  const [xs, ys] = [order((rect) => rect.x), order((rect) => rect.y)];
+  const last = xs.length - 1;
+  const cells = new Set(squares.map((square) => `${xs.indexOf(square.rect.x)} ${ys.indexOf(square.rect.y)}`));
+  const lines = new Set(xs.flatMap((_, i) => [`${i} ${i}`, `${i} ${last - i}`]));
+  return squares.length > 0 && xs.length === ys.length && cells.size === lines.size && [...cells].every((cell) => lines.has(cell)) ? CODE_MARKS.cross : '';
+}
+/** What stands on each cap of the kit among `items`: the word drawn on it; where it bears no word, the mark drawn by code in it. */
+function capsOn(items: readonly Item[]): string[] {
+  const caps = items.filter((item) => item.kind !== 'text' && item.piece !== undefined && item.alpha > 0 && KEY_CAPS.some((begin) => item.piece!.part.startsWith(begin)));
+  return caps.map((cap) => {
+    const word = items.filter((item): item is Item & { kind: 'text' } => item.kind === 'text' && item.alpha > 0 && within(item.rect, cap.rect)).map((it) => it.text).join(' ');
+    return word === '' ? markIn(items, cap.rect) : word;
+  });
+}
+/** What stands on the caps the screen draws. */
+const capsDrawn = (core: Core): string[] => capsOn(composed(core).items);
+/** A carried file composed on its own shape's reference window (as tests/ui/code-marks.test.ts composes it). */
+function made(file: LayoutFile): Item[] {
+  const family = file.shape as Family, ref = referenceSize(family);
+  const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
+  return compose(file, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale }).items;
 }
 
 /** A controller as the browser gives it, with the buttons at `down` pressed. */
@@ -142,6 +182,20 @@ describe('the plan is read, and the windows', () => {
     expect(planKeys(), 'the keys of the table').not.toEqual([]);
     expect(WINDOWS.map((name) => windowOf(name).touch).sort(), 'touch, by window').toEqual([false, true]);
   });
+
+  it('the reader of this file reads a mark drawn by code as its cap: on every carried file that bears one, each mark is read and no cap reads empty', () => {
+    const marks: string[] = Object.values(CODE_MARKS);
+    const read: string[] = [];
+    for (const screen of screenFolders()) for (const { name, file } of layoutsOf(screen)) {
+      const borne = everyElement(file).map(({ el }) => el.text).filter((text): text is string => text !== undefined && marks.includes(text));
+      if (borne.length === 0) continue;
+      const drawn = capsOn(made(file));
+      expect(drawn.filter((cap) => cap === ''), `${screen}/${name}: the caps read empty`).toEqual([]);
+      expect(drawn.filter((cap) => marks.includes(cap)).sort(), `${screen}/${name}: the marks read`).toEqual([...borne].sort());
+      read.push(...borne);
+    }
+    expect([...new Set(read)].sort(), 'the marks met in carried files').toEqual([...marks].sort());
+  }, WALK_MS);
 });
 
 for (const screen of SCREENS) describe(`${screen.name}: its caps are the caps of the device last used (l.254; LR402)`, () => {
