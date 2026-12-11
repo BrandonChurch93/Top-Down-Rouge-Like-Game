@@ -1,5 +1,100 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 10, 2026, 8:03 PM MT (clock read 8:03:02). After en47 to en51: f6d80445 struck; the ONE NEW HEAD over it
+
+Branch agent/enemies-boxes. The sha and the MEASURE stand in the hand-in mail (measured anew ALONE on the one
+sha, as en51 asks). src/data/MANIFEST.json NOT MOVED. NO RIDE STORED: all 23 stored rides move (0 of 23 equal
+on f6d80445; the src of the new head is f6d80445's and the one guard of O2886, which no ride meets) and are
+made anew ONCE by the capture and replay builder at the laying together of the sixth round (en48).
+
+WHY f6d80445 WAS STRUCK (en49, en50). tests/sim/rider/field-zoom-level-wide "a start of 1" (field-zoom-level.ts
+l.205): the ride of the bed's kiter on LA1.1 never ended inside the bed's cap. The cause is my own 7f986ea2
+(O2253, the sides of a pack by the order of its arrivals), found by floor reader 2's halving (parent 1bdf3402
+clears at step 68,643; 7f986ea2 does not). O2253 makes no body stronger: it moves which side each Flanker
+takes, so the ride is another ride. My reading ended at THE TEST, and the lead ruled so (en51): the
+whole-level rides of field-zoom-level ride the bed's gatherer, that bed alone; the rider and field builder owns
+the test and turned it (4f4265d6, rf55).
+
+THE NEW HEAD over f6d80445, a row a line, oldest first:
+ 1. e61d1bf1 (the elites' builder's, fast-forward): tests/sim/enemies/elites/second-card-real-loop.test.ts
+    alone; the Troll's stead on the real loop is said, not asked (the lead's el24). It cures the red l.213
+    of my own folders' measure on f6d80445.
+ 2. b2b06ee1 MERGE of the boss builder's 392f0ad1 (tests alone, over f6d80445, named to me by en48):
+    tests/sim/boss/wayout-real-reader.test.ts and land-rule-stored.test.ts, their seeds found anew; his
+    record work/reports/boss_builder.md rides the merge.
+ 3. d664489a MERGE of the rider and field builder's 4f4265d6 (two test commits over f6d80445):
+    5e04d4a1 tests/sim/rider/flanker-glide-ride.test.ts reads the way round the knight (O2802);
+    4f4265d6 tests/sim/rider/field-zoom-level.ts rides the gatherer (en51).
+ 4. 542e414e MERGE of the weapons helper's 03445df3: tests/sim/enemies/crowd-ends.test.ts alone, the failing
+    test of O2886.
+ 5. 8496bb80 O2886, THE CURE (src/sim/enemies/index.ts `separate`): a body whose place is no finite number
+    has no cell of the crowd's grid; the walk over the cells beside an infinite one never ended (an infinite
+    number plus one is itself), so one such body hung the tick for good. The guard throws an Error that
+    names the body's id, its body and its place before the grid is walked. RED FIRST on this worktree: the
+    helper's crowd-ends.test.ts 4 failed, 1 passed without the guard, 5 passed with it; my
+    tests/sim/enemies/crowd-ends-throw.test.ts (the words of the refusal; the NaN clause; its loop bounded
+    by a count of Map lookups) 4 failed, 1 passed without, 5 passed with.
+    PICK (BALANCE-feel.md l.248 names "enemy centres" and no body that stands nowhere): a throw, not the
+    body left out of the crowd. Reason: no call of the game lays a body with no place, so it is a broken
+    state; a throw tells it on the tick it is made, and the rides hold that nothing is thrown; left out, a
+    run would go on beside it unseen. A place that is NaN ended the tick silently before and is refused by
+    the same rule now. To undo: leave the body out of `bodies` in place of the throw.
+ 6. This record.
+
+FILES OUTSIDE MY FOLDERS in the head: none by my hand. tests/sim/enemies/elites/, tests/sim/boss/,
+tests/sim/rider/, work/reports/boss_builder.md came in by merges of their owners' own commits.
+
+WHAT A PLAYER SEES of this head beyond f6d80445: nothing, as far as the tests ride: the guard of O2886 throws
+only at a body with no finite place, and whether any ride of the lists throws it is the measure of the
+hand-in mail (a throw would be a red there, by name).
+
+THE PROBES OF THE FAULT. Every figure of this paragraph is a PROBE of mine and STATED (en51), held by no
+test; scratch copies of main's src (/tmp/wtp) and of f6d80445's (/tmp/wtq), probe files in /tmp/zz126/fz/.
+ - Seed 20261202, LA1.1 wide, view 1: main's kiter has 8 xp at tick 18,070, levels to 2 (110 ticks before
+   the first ring locks at 18,180) and takes Blight Curse; on my head it reaches the ring with 2 xp, has 6
+   in the ring and never 8, so it fights the first giant with the Greatsword alone.
+ - The six helpers that trail him are Boar Raider Swarmers at 2.40 L/s, 2 to 5 L behind: the same on main
+   (seed 20261205, ticks 19,050 to 19,500). They are not the cause.
+ - The gatherer on my head: level 7 by tick 23,880, the level ended before step 54,000.
+ - THE KITER AT THE BED'S CAP (72,000 steps), kept alive, seeds 20261202 to 20261213, MAIN against MINE:
+     main clears 4 of 12 (20261202 at 67,581; ..04 at 57,200; ..05 at 60,773; ..10 at 60,059), capped 8;
+     mine clears 3 of 12 (..04 at 55,230; ..05 at 52,297; ..10 at 58,412), capped 9.
+   Of the capped rides most never fell the first giant (main 6 of 8, mine 7 of 9): the knight ends at
+   level 1 to 4 with one to three weapons. So the kiter does not clear LA1.1 inside that cap on MAIN either
+   in two rides of three: the one seed of the test stood on a ride's luck, which is why the turn to the
+   gatherer is a rule and not a second lucky seed. tests/lands/la2/level.ts l.136 to l.141 already knows
+   a kiter may not clear.
+ - NAMED TO THE LEAD as a thing seen, not a fault of this head: a knight who reaches the first ring at
+   level 1 with the Greatsword alone seldom fells the first giant in these rides. Whether a player of the
+   first ten minutes meets that is the riders builder's measure and the lead's to weigh; I measured a bot.
+
+THE WHOLE RUN ON f6d80445 (Dec 10): stages plan, tsc, skips, own folders at both views, build, the rides
+tool, sim and boss were MEASURED ALONE (figures in the record below and in my mails of 6:12 PM and 7:12 PM).
+From 7:27 PM my probes ran BESIDE the run: the lands stage (6:59:58 to 7:32:08 PM; 86 files, 10 failed;
+1,555 passed, 23 failed, 1 expected fail; 1,927.18 s) was worked beside for its last 5 minutes and every
+stage after it wholly; the run was KILLED at 7:59:37 PM in the integration stage (40 of 116 files done) and
+is THROWN AWAY as a measure from the lands stage on. Its reds are hints, not measures; the whole run is made
+anew alone on the new sha.
+
+OTHERS' HEADS that hold tests of my rows, NOT in this head (their owners hand them):
+ - floor reader 5: 9fa3179e (O35 + O2004, tier-health.test.ts turned to en36; 12 red on main until the
+   tougher tier is built, which rides no list before the riders builder's measure and the lead's yes);
+   his one head of the tests/lands/la5 turns over my sha (en48): not handed yet.
+ - floor reader 3: 47d0fbc0 (O575's rest, tests/sim/enemies/toad-pool-place-book.test.ts).
+ - floor reader 10: d7432038 (O2916, tests/sim/enemies/elite-boar-strike.test.ts). His found 1 (an elite
+   Boar's strike seldom lands under the touch's safety; on my head his fighter was never struck): NOT TRACED.
+ - the boss roles' builder: 41550241 (warlord-la7-ride l.294 turned; and the D6 marks of tests/lands/la3).
+
+SLIPS of this stretch: stamps a minute ahead of the clock at 5:36, 6:13 and 6:56 PM (the clock is now read
+immediately before each stamp); a line of O969 (c) to the keeper at 5:59 PM written from memory, corrected
+6:02 PM; probes run beside a whole run (said to the lead at 7:42 PM; the run thrown away as above).
+
+NOT DONE, by name: the tougher tier (en35, en36); plan.ts `shoveCap` stand-in until the pipeline's c13dbf19
+is on main; O559's rest, siteFree, the Splitter's Small Child's form, O2333 (not ruled); the contract
+builder's (2b) trace and the weapons helper's 5.7e-14 of attackBeat (NOT TRACED); the lands places beyond
+floor reader 5's first reading (la2/level-1-kiter, level-7-kiter, level-10-ride, la5/giants-added-move,
+la7/huntsman-snap), which he reads to their cause after the landing builder's lot.
+
 ## Dec 10, 2026, 5:29 PM MT (clock read 5:28:41). After en38 to en46: the ONE head of all my movers over main caf5e0f3
 
 Branch agent/enemies-boxes. The sha and the MEASURE stand in the hand-in mail (en46: tsc, build, the skips
