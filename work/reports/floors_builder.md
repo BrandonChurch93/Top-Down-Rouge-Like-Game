@@ -2,6 +2,23 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 7:45 PM MT: THE LIGHTS OF A LATE BUILD WHERE THEY MEET: an offer built (rule 24, `meet: 'strongest'`, in no land's look), a leaf, and my pick: the look stays as it stands
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY: on the leaves of the boss's marks (the block below) the ground about the knight looked paler and flatter under fourteen lights. The look ADDS every light to the others up to its most; kit/03-METHOD.md l.152 asks for "the ground and the bodies near them". So I looked for a wide flat field and built the other way to lay beside it.
+- RULE 24, an OFFER, in no land's look: RED `3874bd9a0ab8e84019b630306972afe4d0ab5402`, CURE `e2e71513e2acb12f8b933c091188a8ed59327502`. `LandLook.meet?: 'strongest'` (`src/core/look/index.ts`): where lights meet, the strongest alone, channel by channel (`src/world/light/table.ts`); absent, added as before. The first land's look does not name it: no picture of the game moves by it. The offered look: `tests/world/light/dev/lights-strongest.json`.
+- THE LEAF (looked at whole by me): `tests/world/light/proof/Dusk Knight - Working - the lights of a late build where they meet, added or the strongest alone, and the cost - 2424x2473.jpg`, by `tests/world/light/dev/lights-leaf.py`, record `tests/world/light/proof/lights-leaf.json`.
+- MEASURED on the stills (the wide window, software drawing):
+  - at the boss (`replays/la1-5-all-seed-0.json` to step 41620, level LA1.5, 14 lights, 12 of them the fire's ring about the knight): the px within 2 of 255 of the most light are 9.1% of the view with the lights added and 3.6% with the strongest alone; brighter by 8 or more: 21.0% and 19.9%; 302,639 px differ between the two, the most by 25 of 255.
+  - late in the first level (`replays/la1-1-death.json` to step 13300, 4 lights): 2.3% and 0.5%; brighter by 8 or more 12.9% and 11.5%; the most by 24 of 255.
+  - THE COST at the boss's state (ms a picture, median of 15, software drawing, a run each; STATED until a test holds it, no device's figure): the game as it is 612.7 and 612.1; the light 636.7 added, 645.7 the strongest alone; the fallback 628.2 and 611.1. The same within the spread of the runs (the light: 622.9 to 676.3 and 623.2 to 737.6).
+- WHAT I SEE: the flat field is smaller than I feared, and in the game's own px the two read nearly alike; the strongest alone ends the light a little nearer the weapons. MY PICK: the look stays as it stands, the lights added; the word stays in the look's vocabulary for a dark land, used by none. On a no, the two commits are reverted.
+- THE IN-PLAY CHECK ON RULE 23'S CURE, THE WIDE WINDOW (not measured in the block of 7:30 PM MT): MEASURED 7:37 PM MT, `replays/la1-1-death.json` to step 13300, a still after 30 pictures against a fresh page's: 0 px in the three stills. In the record `tests/world/light/proof/in-play.json`.
+- THE SCENE'S CONTRACT ON HIS HEAD fe4767f0 (one file read by its sha, `src/contracts/level-scene.ts`): `LevelLight` asks `node`, `nodeBefore`, `begin`, `at`, `more?`, `setShown`, `setWords?`; `createLevelLight()` answers each by reading, STATED; a test holds it when his head is under main.
+- MEASURED on `e2e71513` and after (no file of src moved since): `npx vitest run tests/world/light`: 1 file, 23 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0; `node tools/skips.mjs --check` PASS (151 rows); six files of tests/tools (picks, picks-unnamed, status, skips, keep, review): 105 passed, 0 failed. No other file of src or tests reads `src/core/look/` or `src/world/light/` (rg -l, MEASURED). The whole npm test and the build: NOT RUN (the disk; fb8, fb13, fb42).
+- src/data/MANIFEST.json does not move; no stored ride moves. Disk 1783 MB free at 7:45 PM MT.
+
 ## Dec 10, 2026, 7:35 PM MT: THE GLOW UNDER A BOSS'S DANGER MARK, LOOKED AT AGAIN AS FB42 ASKS: two leaves; my pick stays, left as it is; a cure named and not built
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
