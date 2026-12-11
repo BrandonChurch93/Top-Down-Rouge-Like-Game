@@ -50,8 +50,12 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * Counted anew by G2 on Dec 10, 2026 with one carry, none with children: the build's own twelve files of the
  * Settings' paused Save group with Export's tip (floor reader 3's finding; `save_from_pause_export_done`)
  * hold 36 more (the turned pieces of the group, as its twins without the tip hold them, and the tip's pointer).
+ * Counted anew by G2 on Dec 11, 2026 with one carry, none with children: the build's own 72 files of Main with a
+ * locked door's tip beside VIEW VICTORY (the keeper's row of rev 278, thing (a); floor reader 1's failing test
+ * tests/ui/binders/main-tip-beside-victory.test.ts; `main_menu` in CARRY.json's `build`) hold 28 more (the
+ * tip's pointer where it stands turned).
  */
-const TURNED = 5064;
+const TURNED = 5092;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

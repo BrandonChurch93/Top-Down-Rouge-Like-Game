@@ -142,6 +142,12 @@ export const VICTORY_BUILT = 'view_victory_not_approved';
  * file of the card and the tip together (row O2838; pipeline/compose/moments/main_menu.py, not approved).
  */
 type CardHead = 'saved' | 'cannot_save_saved' | 'second_tab' | 'saved_unreadable' | 'cannot_save_unreadable' | 'other_tab_unreadable';
+/**
+ * The heads of the files that hold VIEW VICTORY, by the save's trouble (none, the storage banner, the other
+ * tab's). With a lock tip open each names the build's own file of VIEW VICTORY and the tip together (the keeper's
+ * row of rev 278, thing (a); pipeline/compose/moments/main_menu.py, not approved).
+ */
+type VictoryHead = 'view_victory' | 'cannot_save_view_victory' | 'other_tab_view_victory';
 const CARD_FILE: Readonly<Record<CardHead, MainMoment>> = {
   saved: 'saved', cannot_save_saved: 'cannot_save_saved_not_approved', second_tab: 'second_tab',
   saved_unreadable: 'saved_unreadable', cannot_save_unreadable: 'cannot_save_unreadable_not_approved', other_tab_unreadable: 'other_tab_unreadable_not_approved',
@@ -150,6 +156,7 @@ export type MainMoment =
   | 'saved' | 'second_tab' | 'cannot_save_saved_not_approved'
   | 'saved_unreadable' | 'cannot_save_unreadable_not_approved' | 'other_tab_unreadable_not_approved'
   | `${CardHead}_tooltip${'' | '_codex'}_not_approved`
+  | `${VictoryHead}_tooltip${'' | '_codex'}_not_approved`
   | 'view_victory' | typeof VICTORY_BUILT | `locked_row_tooltip${'' | '_codex'}` | 'early_locked'
   | 'other_tab_not_approved' | `other_tab_tooltip${'' | '_codex'}_not_approved` | 'other_tab_view_victory_not_approved'
   | 'cannot_save_not_approved' | `cannot_save_tooltip${'' | '_codex'}_not_approved` | 'cannot_save_view_victory_not_approved'
@@ -178,8 +185,9 @@ export const WITH_NEW: Readonly<Partial<Record<MainMoment, MainMoment>>> = {
  * Main shows stand together, so no order between them is picked. A lock tip that is open stands beside the
  * Resume card too, the gold card and the dark one, under each banner and under none (row O2838;
  * game-plan/SCREENS-menus.md l.576 and exact rules I3 except no Main that holds a ride): the build's own files,
- * not approved. NOT SHOWN, for no file of Main is composed with them: VIEW VICTORY beside the Resume card, and
- * a lock tip beside VIEW VICTORY (there VIEW VICTORY is shown, as the gold control, and the tip is not). A
+ * not approved. So it stands beside VIEW VICTORY, under each banner and under none (the keeper's row of rev 278,
+ * thing (a); the same two lines except no Main with a show owed): the build's own files, not approved. NOT
+ * SHOWN, for no file of Main is composed with it: VIEW VICTORY beside the Resume card. A
  * receipt of an abandoned ride stands on the Resume card's file, in the card's room (`layReceipt`), with the
  * lock tip that file holds, and what is not shown beside the card is not shown beside it. Where the planning's `view_victory` is
  * asked for and `moments`, the moments the screen holds in this window, has the build's copy of it
@@ -205,6 +213,8 @@ function listed(view: MainView): MainMoment {
     : view.run || receiptOf(view) !== null ? (readOnly(view) ? 'second_tab' : view.trouble === UNSAVED ? 'cannot_save_saved' : 'saved') : null;
   // The card and an open lock tip together: the build's own file of the two (row O2838).
   if (card !== null) return tip !== null ? `${card}_tooltip${tip}_not_approved` : CARD_FILE[card];
+  // VIEW VICTORY and an open lock tip together: the build's own file of the two (rev 278 (a)).
+  if (view.victory !== undefined && tip !== null) return `${readOnly(view) ? 'other_tab_view_victory' : view.trouble === UNSAVED ? 'cannot_save_view_victory' : 'view_victory'}_tooltip${tip}_not_approved`;
   if (readOnly(view)) return view.victory !== undefined ? 'other_tab_view_victory_not_approved' : tip !== null ? `other_tab_tooltip${tip}_not_approved` : 'other_tab_not_approved';
   if (view.trouble === UNSAVED) return view.victory !== undefined ? 'cannot_save_view_victory_not_approved' : tip !== null ? `cannot_save_tooltip${tip}_not_approved` : 'cannot_save_not_approved';
   return view.victory !== undefined ? 'view_victory' : tip !== null ? `locked_row_tooltip${tip}` : 'early_locked';
