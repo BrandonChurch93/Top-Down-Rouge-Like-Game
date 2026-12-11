@@ -59,6 +59,9 @@
 //   the rest green: plain tests, so a cure that moves the store, pays, or shuts the taker out is caught.
 // (c) 2 IS CURED (the scaffold builder, src/app/core.ts `leftAtOnce`, in the sha that made it a plain test and
 // took its row out): what is said of (c) 2 as OWED and red, above and below, is of the head before that cure.
+// (d) IS CURED (the scaffold builder, src/ui/compose.ts `shutPairs`, lines lent by the screens and app builder,
+// in the sha that made it a plain test and took its row out): what is said of (d) as OWED and red, above and
+// below, is of the head before that cure.
 // Each red is an expected fail with its row in tests/tools/skips.list.ts. The cures of (c) 2 and of (d) are the
 // scaffold builder's (the line of (d) is the Pause's laying in src/ui: he asks its owner's yes). (b) is the app
 // builder's, row O3033: the room under the banner is owed by the composer of the panel (the lead's sb43 and his
@@ -268,7 +271,7 @@ describe('row O2870: the Pause of a page that lost the profile to another page',
       expect(pairs.filter((pair) => pair.word !== RESUMES).length, 'the other pairs').toBeGreaterThan(0);
     }, RIDES_LOOP_MS);
 
-    it.fails(`${window}: (d) OWED (row O3034): while RESUME takes no press the legend's pair of the key that resumes is left out; the other pairs stand as on a page that holds the claim`, async () => {
+    it(`${window}: (d) OWED (row O3034): while RESUME takes no press the legend's pair of the key that resumes is left out; the other pairs stand as on a page that holds the claim`, async () => {
       const calm = legend((await oldPause(window, { taken: false })).core);
       const key = calm.find((pair) => pair.word === RESUMES)!.cap;
       const at = await oldPause(window);
