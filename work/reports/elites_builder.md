@@ -2,6 +2,72 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 114: the thirtieth sweep, the end of the third pass (Dec 11, 2026, 6:35 AM MT, clock read)
+
+Head: agent/elites-sweep 65dd6a39494db835df34c5614117de7f70802427 (tree 1b27b869), the one child of 3c3f032f;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+133 by git show --stat); no src.
+Free disk 6636 MB.
+
+MEASURED, the sweep (seed 30, 6:18:20 to 6:26:36 AM MT, alone): 14 changes no sweep had made (10 of play.ts,
+4 of cards.ts: every line the third pass had not drawn), each against the fast folder; 10 caught, 4 stood;
+the files equal to the kept copies by cmp after it, and no vitest left running.
+
+HELD, two changes, 2 tests under "the thirtieth sweep", each red with its change by /tmp/m3/red30b.py (the
+changed line printed with its operator marked), src put back by cmp:
+- play.ts l.1577, `seedPatch` ("h.ownerId === e.id && h.own['elite'] === true && h.own['cast'] === bag.cast",
+  the FIRST "&&" to "||"), red 6:31:43 AM: "expected [] to deeply equal [ { x: 3.4, y: +0, at: 55 } ]". With
+  the change a mark of ANOTHER named elite that bore the same number of cast was read as this cast's own:
+  the Witch's `crossing` then had three shots and gave no place, and her Hex-Cross Root Glyph (l.143) was
+  not laid. Two named elites on one field each count their casts from one, so the numbers meet. WHY NO TEST
+  CAUGHT IT: every test of the patches lays one body. Held: the Witch's card played in the open and played
+  with a shot of another body in flight far off (no id of hers, her number of cast, written as `lay` writes
+  one): the same one glyph, at the same place, on the same tick.
+  MY SLIP, caught before a test was written: I first took the second "&&" for the changed one; the changed
+  line printed with its operator marked showed the first.
+- cards.ts l.1568, `births` ("hypot(p.x - l.ax, p.y - l.ay) >= s.clear", to ">"), red 6:31:41 AM: "Kennel
+  Call, Houndmaster: expected [] to deeply equal [ { x: 1.5, y: +0 } ]". ENEMIES-elites.md l.21: "valid sites
+  at least 1.50 L from the rider". WHY NO TEST CAUGHT IT: the test of the clear length lays the rider ON a
+  site, no site at the length to the last bit. Held on every card with a summon, plain and veteran: of two
+  sites, one the clear length from the rider to the last bit and one the float's least step nearer, the
+  first bears a child and the second none.
+
+CHANGES NOTHING, two, STATED by reading, each green with its change (6:31:46 and 6:31:48 AM) and each with
+the fact it stands on held by a test at the foot. A probe of mine before the tests (every card with a patch
+cast over and over on one body: 56 plays, 280 casts, 152 patches, /tmp/m3/probe30) gave one hash with each
+of the four changes and with none (f5c2d2563e8383da), STATED from my notes of 6:27 AM; it lays one body, so
+it could not see l.1577.
+- play.ts l.568, `hiddenLate` ("m.cls === null || m.tell <= 0 || hid.includes(l.cast) || spentBefore(...)",
+  the third "||" to "&&"): `hid` is read by `includes` alone (l.710, l.715) and `shown` writes nothing, so
+  asking a cast twice changes nothing; a spent mark asked of the window could only hide a mark of its cast
+  that is due with it and not spent, or keep the frame from being asked for a mark that asks. Held: on every
+  card, plain and veteran, the marks of one act laid later on one tick with a tell wait on one and the same
+  group or on none (the Sun-Priestess's split rays, a veteran Warlock's ring), and no mark that asks waits
+  on a group (the Jarl's splinters). A card that breaks this fails there and its owner then holds the line.
+- play.ts l.1663, `crossing` ("s < 0" to "s <= 0"): differs only where two bolts cross AT the first one's
+  origin. Held: the Witch's two wands begin a side's length (above nought) off her bearing and each is
+  locked through the rider, who lies at least that length along it.
+
+MEASURED on 65dd6a39: the fast folder with tests/engine-math.test.ts, 66 files, 3240 passed, 0 failed, 1
+skipped (6:32:39 to about 6:33:27 AM); tsc 0; node tools/skips.mjs --check 0; plan-values --check 0.
+NOT RUN: the real-loop and soak tests of the folder, the whole npm test, npm run build, tests/lands.
+
+THE THIRD PASS IS OVER (seeds 26 to 30): 174 changes, 153 caught, 1 did not end, 20 stood. The tool's count
+after it, read on the sweep's branch: every line that bears a change has been drawn three times (play.ts 417
+lines, cards.ts 71, reads.ts 9, way.ts 2); the changes no sweep has made are 243 on 94 lines of play.ts and
+36 on 19 lines of cards.ts, none of reads.ts or way.ts. THE TOOL IS MENDED for a fourth pass (PASS_ENDS
+[18, 25, 30]: a line the fourth pass has not drawn, and on it a change no sweep made); the copy before it is
+/tmp/m3/sweep/sweep.before-pass4.py. Scratch, committed nowhere.
+
+THE TALLY, sweeps 8 to 30: 704 changes, 600 caught, 1 did not end, 103 stood: 50 held by a test, 51 change
+nothing (each stated, most with a fact held at the foot), 2 named and not held. 960 rows in /tmp/m3/sweep.
+
+READ, no answer owed: the lead's el50 (6:20 AM): Q1, the place of a held body one step late, LEAVE stands;
+Q2, O3067 is mine, a failing test first, behind O2998, and no file of src before floor reader 4 has read
+whether the plan means it. K1's line of 5:56 AM (a blob fetch by ids takes the noop negotiation; a merge
+under the flag takes --no-stat). Floor reader 5's line of 6:09 AM (his merged head 6e1b1e9f holds
+tests/lands/la5/elite-cards.test.ts as prepared, and la2's level-1-kiter and level-10-ride green on it, by
+his measure; STATED).
+
 ## ELITES 113: the twenty-ninth sweep (Dec 11, 2026, 6:18 AM MT, clock read)
 
 Head: agent/elites-sweep 3c3f032f3124fa7dbfdfa793aa61eb9752bb61b1 (tree ab9a714a), the one child of 77fa41f9;
