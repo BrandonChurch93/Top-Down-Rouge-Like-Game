@@ -1731,3 +1731,45 @@ over main `caf5e0f39584da7758476ae93e2bed3e05424660`, one file `tests/lands/la8/
   owners' places; this seat asked for it and writes in neither before the lead names the owner.
 - NOT RUN: the built page; keys and controller; a pick step of Hold or Banish on a closed choice; the
   sideways phone and the iPad (rows O2923 and O2924 to be, the sound's builder's).
+
+### O2925, the binder's half: the upright hand laid with the choice told open (Dec 10, 2026, 8:27 PM MT)
+
+- **Head.** `51e8c0c2d977a43009baf73639800fd45f000746`, branch `agent/land-8-o2925-app`, four commits over
+  the app builder's pushed tip `e9683e013aec73768f8af420914bb91f8e5217cd` (his word: "over my pushed tip,
+  not over main"): the tap's red, the laying's red, the laying test's mend, the cure. Mailed to the app
+  builder as one sha at 8:25 PM MT, and to the core math builder; one wrong figure of that mail (26 files)
+  was put right at 8:27 PM MT (28 files, 24 served).
+- **The line.** Main `caf5e0f3` and the app builder's tip do not merge clean in this clone: 5 conflicts,
+  none in a file of this seat (`parts/PARTS.json`, `parts/SCREENS.md`, `pipeline/PICTURE-MEMORY.tsv`,
+  `work/reports/kit_builder.md`, `work/reports/weapons_helper.md`); the merge was backed out. So this line
+  stands over his tip alone and the two reds were carried onto it by cherry-pick; `agent/land-8-o2925` over
+  main keeps the first hand-in `bcee2bd2` and the laying's red `9897880d`.
+- **The cure (lent by the app builder, 8:07 PM MT; the lead's ld8ak (2)).** In `src/ui/binders/level_up.ts`,
+  ONE call line in `bindHand` between the cards' line and `formOf`, and ONE new function, `layOneOpen`
+  (42 lines added, none taken). On a file that is one open by its own count (first card holds lines under
+  its head, no later one does), told a place past the first by the app's fact `handOpen` (the core math
+  builder's name; read by a cast until his head names the field), the file's open form is laid in that
+  place and its closed forms in the others in the file's order, stacked from the first row's top with the
+  file's gaps; the cards change places in their list and in the binder's own, so the presses and the cards
+  go by the row. Told the first place or nothing, or on any other file: nothing is changed.
+- **PICK O1 (marked in the function; RULES.md of level_up l.85, l.88).** A closed choice is as high as the
+  file's closed form it is laid in, the file's closed forms in their order; none is hugged anew to the
+  card's own words. To undo: the call line.
+- **The test's mend (`f7219ab8`).** `tests/lands/la8/hand-one-open-lay.test.ts` awaits the table of the
+  faces' widths before a hand is laid, and deals the open choice first with the others in their order (not
+  the first in its place). MEASURED why: run beside six files the table had come and one clause read a
+  name at another size than alone (the names of a hand step down together). Red without the cure, alone:
+  6 failed, 7 passed of 13.
+- **MEASURED 8:23 to 8:24 PM MT, alone, one run of seven files on the cure's tree.** The laying 13 of 13;
+  the app builder's five: `tests/app/hand-sheet-every-window` 12, `hand-rank-row` 13, `hand-title-seal`
+  38, `banish-pill-element` 13, `tests/ui/element-line-rules` 6, all passed; the tap 6 failed, 4 passed
+  (it waits on the core's line). tsc: exit 1, 105 lines, none outside `tests/world/effects`.
+- **MEASURED, a count over `src/ui/layouts` on that tree.** 28 files are one open by the function's count,
+  each an upright phone file at Text 125 or 150: `level_up` 16, `banish_confirm` 8, `teach_captions` 4.
+  `bindHand` serves the first 24; the 4 of `teach_captions` are another binder's and are not served.
+- **HAND-SET probe (scratch, removed).** The binder told `handOpen` by the test's hand over the first hand
+  of a first ride, both larger Text sizes: no lesson plate and no other element meets a part of the cards
+  with choice 1 or 2 open; the detail sheet told on the open card lies over that card alone.
+- NOT RUN: the whole `npm test`; the build and the page; floor reader 3's
+  `tests/app/hand-one-open-pick-step` (not under this line); the six of the tap with the core's line (the
+  core math builder's head is not named yet). `src/data/MANIFEST.json` does not move; no stored ride moves.
