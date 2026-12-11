@@ -34,8 +34,9 @@
 //      (rule 1, "it reads the state and changes nothing in it", on a whole ride).
 //   And the test bites: lights, shadows and a shake are seen on the ride.
 // NOT HELD HERE, said so: no picture is drawn (PixiJS under Node lays no canvas); the scene's own door is not
-// ridden (it is not on main); the looks between two samples are not read. `LIGHT_RIDES=all` rides two rides
-// more (the first level whole and the Bridge) and prints the tally of each.
+// ridden (it is not on main); the looks between two samples are not read. `LIGHT_RIDES=all` rides four rides
+// more (the first level whole and the Bridge of replays/; of judged/ the lord's level on the iPad and the Bridge
+// on the upright phone, two of the unit land-1's fixed views' rides) and prints the tally of each.
 // No number of the game is typed.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Sprite } from 'pixi.js';
@@ -66,8 +67,8 @@ const ALL = process.env.LIGHT_RIDES === 'all';
 
 /** The ride every run rides (the shortest stored ride of the first land: a death in its first level). */
 const SHORT = 'replays/la1-1-death.json';
-/** The two more of `LIGHT_RIDES=all`: the first level whole and the Bridge, each with every pick. */
-const MORE = ['replays/la1-1-all-seed-0.json', 'replays/la1-5-all-seed-0.json'];
+/** The four more of `LIGHT_RIDES=all`: the first level whole and the Bridge, each with every pick; the lord's level in the iPad's window and the Bridge in the upright phone's (config/showcase.json, units.land-1.views, still3 and still1). */
+const MORE = ['replays/la1-1-all-seed-0.json', 'replays/la1-5-all-seed-0.json', 'judged/la1-10-all-seed-20261203-ipad.json', 'judged/la1-5-none-seed-20261202-phone-upright.json'];
 
 interface Ridden {
   steps: number;
@@ -192,7 +193,7 @@ function judge(r: Ridden): void {
 }
 
 describe('the light on the stored rides of the first land, as the scene will call it before every picture (kit/REQUESTS.md R2)', () => {
-  // One test a ride: the short one always, the two more where `LIGHT_RIDES=all` asks for them (no test is skipped: the list is the run's own).
+  // One test a ride: the short one always, the four more where `LIGHT_RIDES=all` asks for them (no test is skipped: the list is the run's own).
   for (const path of ALL ? [SHORT, ...MORE] : [SHORT]) {
     it(`${path}: nothing throws, the map covers the shaken view, no picture is made anew but where the view's size changed, nothing is darker than the land's own light, the shadows are the bodies' own, the marks are left, and the ride is the ride as stored`, { timeout: LONG_RIDE_MS }, () => {
       judge(ride(path));

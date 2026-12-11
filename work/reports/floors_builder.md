@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 9:03 PM MT: the ride test rides two of the unit's own rides as well (the lord's level on the iPad, the Bridge on the upright phone): no fault found
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- tests/world/light/light-ride.test.ts: `LIGHT_RIDES=all` now rides FOUR rides beside the short one: the two of replays/ as before, and of judged/ `la1-10-all-seed-20261203-ipad.json` (the lord's level, the iPad's window) and `la1-5-none-seed-20261202-phone-upright.json` (the Bridge, the upright phone's window): two windows and one level the test had not ridden. Written to find a fault; it found none.
+- MEASURED 8:55 to 9:01 PM MT, niced, alone (`LIGHT_RIDES=all npx vitest run tests/world/light/light-ride.test.ts`): 1 file, 5 passed, 0 failed, 0 skipped, 394 s. The tallies it prints: the death ride 13,620 steps, 1,362 looks, most lights 7, most shadows 100, 116 shaken looks, 2 new pictures, 43 checkpoints; the first level 39,357, 3,936, 12, 176, 16, 7, 124; the Bridge 41,988, 4,199, 19, 230, 21, 9, 143; THE LORD'S LEVEL ON THE IPAD 61,134 steps, 6,114 looks, most lights 23, most shadows 218, 52 shaken looks, 7 new pictures, 186 checkpoints; THE BRIDGE ON THE UPRIGHT PHONE 45,299, 4,530, 22, 230, 205, 2, 136; 0 faults each.
+- MEASURED on this head, 9:02 PM MT, each alone: `npx vitest run tests/world/light`: 2 files, 26 passed, 0 failed, 0 skipped (20 s); `npx tsc --noEmit` exit 0; `node tools/skips.mjs --check` PASS (the test adds no skip).
+- src/data/MANIFEST.json does not move; no stored ride moves (the rides of judged/ are read, never written); no file of src moves. Whole npm test and build NOT RUN (the cut tree). Free disk 4040 MB.
+
 ## Dec 10, 2026, 8:54 PM MT: MY FAULT, CORRECTED: the unit's replays ARE on main (in `judged/`, not `replays/judged/`); the leaf laid at the unit land-1's FOUR FIXED VIEWS
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
