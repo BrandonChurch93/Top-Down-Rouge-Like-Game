@@ -29,6 +29,7 @@ import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
 import { bigTimes, bossMovePoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from './plan';
+import { leanOf } from './way';
 
 /** The part of assets-src/ that holds his keys. Its id, pack and form are the part's own (keys.json). */
 export const WARCHIEF_PART: PartName = 'body-la1-skull-banner-warchief';
@@ -198,9 +199,10 @@ export function warchiefBody(part: PartName = WARCHIEF_PART): BigBody {
     // the bag's first tick: the entry's last key, the standard still in his hand
     if (at.state === START) return shown({ frame: '', clip: IN_HAND, key: 0, t: since, squash: breathing(since), tilt: 0, alpha: 1 });
     // THE RUN TO THE FALLEN STANDARD (the signature's pose 2): the one key of the lunge, leaning into the run
-    // as the walk leans (./big.ts, BIG_SHARES.walkLean), bobbing with his steps.
+    // as the walk leans (./big.ts, BIG_SHARES.walkLean): by the share of his way that goes up or down the
+    // screen (./way.ts; upright on a level run and where the item says no way), bobbing with his steps.
     if (at.state === TO_BANNER) {
-      return shown({ frame: '', clip: LUNGE, key: 0, t: since, squash: m.squashShare * BIG_SHARES.breath * Math.sin((TURN * 2 * since) / clips.move.ticks), tilt: m.tiltRad * BIG_SHARES.walkLean, alpha: 1 });
+      return shown({ frame: '', clip: LUNGE, key: 0, t: since, squash: m.squashShare * BIG_SHARES.breath * Math.sin((TURN * 2 * since) / clips.move.ticks), tilt: m.tiltRad * BIG_SHARES.walkLean * leanOf(at.way), alpha: 1 });
     }
     return undefined;
   };
@@ -226,7 +228,8 @@ export function warchiefBody(part: PartName = WARCHIEF_PART): BigBody {
     if (t < times.deathHitstop) return { ...living(blowMoment(at), at.deadAt), clip: 'hitstop', t };
     return bigPoseAt(clips, at, now);
   };
-  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt };
+  // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.138): "a short dark-red spray, the banner settling last"
+  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, spray: true };
 }
 
 /** The raising over the time he stands open: the heave held, the stamp that ends it. */
