@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## Dec 11, 2026, 9:59 AM MT: THE TOOL FOR THE RIDE ON MAIN made ready (`ride-the-offer.mjs --main`); the prober's road for my one merge taken; my scratch named to him
+## Dec 11, 2026, 9:58 AM MT (the head of this block read 9:59 in commit 3b198d9f: my stamp was a minute ahead of the clock, set right here): THE TOOL FOR THE RIDE ON MAIN made ready (`ride-the-offer.mjs --main`); the prober's road for my one merge taken; my scratch named to him
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
