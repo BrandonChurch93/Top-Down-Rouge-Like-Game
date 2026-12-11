@@ -2,6 +2,21 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 7:17 PM MT: THE TWO PICKS OF FB36 BUILT INTO THE FIRST LAND'S LOOK (rules 21 and 22), each undone by one revert; NOTHING OF src HANDS THE LIGHT TO THE SCENE YET
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY BUILT BEFORE THE WORD: the standing rule, a question goes to the lead with my pick and I build on the pick unless he says no. Both are A WORKING PICK, NOT APPROVED; nothing lands before the lead's look (fb38, fb39).
+- RULE 21, a gem gives no light on the first land (a day land; question (b) of FB36, pick: none): RED `7fb44b45efa84148f35ee5a1d48e009ddf6ad35c`, CURE `9ca790e0305caec09266b8c9c88772bf95b7b1d4`. The look's `gem.gain` is 0; `src/world/light/table.ts` reads and counts no light that gives nothing (`gives()`), so 217 gems lying cost no light; the tests' own dusk look gives its gems a third of a weapon's gain so that the gems' rules stay held. PICK: kit/03-METHOD.md l.152 (the player's weapons light the ground: it names no gem).
+- RULE 22, the first land's own look names the cure of the crowd, `together: { reachR: 1 }` (question (a) of FB36, pick: yes): RED `4298235f02d262009f8dcbf2cf62a213e9b6593f`, CURE `707f9df05cc4604f64cbd3b506508cab5bed7cb8`. PICK: the reach of 1 radius, by the crowd leaf of 6:50 PM (kit/03-METHOD.md l.153, the coded shadows).
+- ON A NO: `git revert` of the cure and of the red of that rule, four commits at most, no force; the look is then the one of FB36's pages.
+- THE PAGES OF 6:56 PM AND 7:02 PM say "(not in the look)" over the two picks: true when they were made, NOT TRUE of this head. MEASURED at 7:16 PM MT: the stored ride `replays/la1-1-death.json` to step 13300, the wide window, the look as it stands against `--look tests/world/light/dev/ruled-form-with-the-two-picks.json`: 0 px differ in each of the three stills (the game as it is, the light, the fallback); laid: 4 lights, 60 shadows (221 lights before rule 21).
+- THE COST on this head, the wide window, that state (ms a picture, median of 15, software drawing; STATED until a test holds it, no device's figure): the game as it is 289.2, the light 340.4, the fallback 298.8.
+- MEASURED on `707f9df0`: `npx vitest run tests/world/light`: 1 file, 21 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0 (alone, niced). The whole npm test and the build: NOT RUN (the disk; fb8, fb13).
+- THE GAP, for kit/REQUESTS.md, to be asked of the lead in one line: no file of src outside `src/world/light/` calls `setLight` or `createLevelLight`, so the game a player opens draws no light even after the light lands. The line: after `const scene = createLevelScene();` (`src/app/game.ts` l.316) the app calls `scene.setLight?.(createLevelLight())`, once the scene's head fe4767f0 is under main. My pick: the app's builder's row.
+- PUSHED 7:17 PM MT: `707f9df05cc4604f64cbd3b506508cab5bed7cb8` on `agent/floors_builder-o2702-turn` (read back by ls-remote); main `caf5e0f39584da7758476ae93e2bed3e05424660`, an ancestor. src/data/MANIFEST.json does not move; no stored ride moves.
+- Disk 1794 MB free at 7:17 PM MT.
+
 ## Dec 10, 2026, 7:10 PM MT: FB36 MAILED 7:04 PM MT; A CHECK THAT A GAME IN PLAY LAYS WHAT A STILL LAYS (the class of rule 20)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
