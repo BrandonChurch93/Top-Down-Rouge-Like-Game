@@ -1,5 +1,15 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 2:24 AM MT: SIGNS B, the pipeline builder's two rows of O2851 merged under my head
+
+THE HEAD: the commit that holds this entry, one commit (this file alone) over the merge f5794a0e57d6002076e2e3e61408e41c1bb9f86a, which is my O3034 head 14a204061a7ce7ef5e2f10e8c0faec95dfc13531 with the pipeline builder's 8f108722ad3fe3c4902cf67cbfdb058e93ed97c8 (ONE commit over my fa157ebb; pipeline/words-unread.read.tsv -2 rows, pipeline/README.md one sentence, his report; nothing of src/ or tests/). No knot. MANIFEST not moved.
+
+MEASURED on f5794a0e5, tree clean, each alone, niced 15: `node pipeline/words-unread.mjs` ends "Readings of a key a file of the game now names (0)"; `node pipeline/data.mjs --check`: "src/data/ equals a fresh build, 99 files", OK; tests/data/save-changed-words.test.ts and tests/tools/skips.test.ts: 2 files, 19 passed; pipeline/tests/wordreadings.test.mjs and nocomment.test.mjs by node --test: 11 passed, 0 failed. NOT RIDDEN: the pipeline's tests whole (his 492, STATED by him on 8f108722), anything else; no file of src/ or tests/ moved since the rides of 14a20406.
+
+LENT to J2 (2:23 AM MT): the two words `'capsule'` of tests/sim/boss/bombardier-la8-chain-edges.test.ts l.54 and bombardier-la6-stand-edges.test.ts l.123, to turn to the contract's box in one commit of his over 7e88db8e (O783 made the lane a box); bounds: those words and a comment line each, no expect moved, both files and each tooth measured by him.
+
+DISK: the fetch and merge took the free disk from 1,616 MB to 1,599 MB; I dropped scratch of my own under /tmp/g (old logs, 64 MB; nothing of the clone, of out/work or of the browser): 1665M now.
+
 ## Dec 11, 2026, 2:19 AM MT: SIGNS B, O3034 (the keeper's row, my pick by the lead's fr8r192 (2)): the key legend's pair of a control that takes no press is left out
 
 THE HEAD: the commit that holds this entry, on agent/signs-b-b319, one commit (this file alone) over the cure 4cd4d24dbf80b55fb6637e4cc9f6ae694b7524bc, over my O2870 head 3ca0dd81; its full sha is in my mail to the lead. MANIFEST not moved by these three commits.
