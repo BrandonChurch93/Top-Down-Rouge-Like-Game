@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 6:22 PM MT: more() ON THE SCENE'S OWN DOOR (his head fe4767f0), ITS COST BESIDE THE THREE COLUMNS (the lead's condition sc190, by the scene builder's mail of 6:18 PM MT)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE SCENE BUILDER'S HEAD: fe4767f0d0f28b805d214f7a6e33cda5199c0a9d (his mail of 6:18 PM MT: `more?` and `setWords?` in the contract's LevelLight, both optional; each picture once more over itself, added, own colour times the answer; in the view `light` the shape in tint plus the answer). Read by me: `src/contracts/level-scene.ts` l.60 to l.89 and view.ts's lines that call `more` and `setWords`, single files at that sha.
+- THE RUN: the twelve files of src his head changes laid over this tree, two runs of the still tool on the SAME state as the added laying's leaf (the stored ride to step 8400, tick 8220, the wide window, shadows of way 3), with `more` and with the light handed to the scene without it (`--more off`; `tests/world/light/dev/light.ts` does that on the door now), niced, one after the other, both exit 0; then `git checkout --` of the twelve (git status: none of his left). The record: `tests/world/light/proof/more-on-the-scenes-door.json`.
+- MEASURED (ms a picture, median of 15, software drawing): ON THE DOOR as it is 214.3 with and 215.6 without (the same px); THE LIGHT 272.8 WITH more, 263.0 WITHOUT; the fallback 222.7 and 225.2. So the added laying costs about 10 ms of a software picture on the door (about 18 on the page's stand-in, 278.9 against 261.3), and the whole light with it about 58 over the game as it is. Between two runs the columns that draw the same px differ by 1 to 7 ms: the 10 is not far outside that. STATED until a test holds it; no device's figure.
+- MEASURED on the stills: with more against without, 42,992 px brighter, the most by 33 of 255, none darker; the game as it is and the fallback the same px in both runs; the page said nothing. Against the page's stand-in: beyond the 2,404 px his head draws otherwise as today (an older main under it), the lit pictures differ in 2 and 3 px.
+- NOT DONE: a test that `createLevelLight()` holds the contract's LevelLight (the contract of main has no LevelLight until his head lands; to write then); the bodies' outline judge with the shadows and the laying on.
+- DISK: 1,598 MB free at 6:21 PM MT, under the 1,600; my own scratch stills of the first sheet, the shadows' leaf and a failed probe removed (out/work/light/s2, s3, w1, j; all remade by their commands), 1,788 MB free after.
+
 ## Dec 10, 2026, 6:17 PM MT: THE ADDED LAYING, more(): THE BODIES NEAR A WEAPON ARE LIT (fb40 (a)); RULE 17 RED THEN CURED; ITS LEAF AND ITS COST
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

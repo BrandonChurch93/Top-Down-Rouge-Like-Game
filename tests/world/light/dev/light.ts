@@ -75,6 +75,8 @@ const ADD_AT = 10;
 const CALLS = ['add', 'wash', 'picture', 'shapeOf', 'part'] as const;
 /** The added laying on or off (off: the light as the first sheet showed it), for a sheet that lays both. */
 let ADDED = true;
+/** The light without its line `more`, made once (one object, so the scene is not handed a new light a picture). */
+let plain: Record<string, unknown> | null = null;
 const mul = (a: number, b: number): number => {
   if (b === 0xffffff) return a;
   const ch = (s: number): number => Math.round((((a >> s) & 255) * ((b >> s) & 255)) / 255);
@@ -110,7 +112,8 @@ function draw(mode: Mode, alpha: number, known = false): { mode: Mode; by: strin
   light.setShown(true);
   light.setMap(mode === 'light');
   if (REAL) {
-    inner.setLight!(light);
+    // the added laying off: the scene is handed the light without its line `more` (absent in the contract: nothing added)
+    inner.setLight!(ADDED ? light : (plain ??= { ...light, more: undefined }));
     scene.draw(state, alpha);
     stage.renderer.render(top);
     finish(stage);
@@ -195,7 +198,7 @@ const lightDev = {
       gems: s.field.gems.length, shapes: s.shapes.map((q) => `${q.weapon} ${q.phase} ${q.shape.kind}`), overlay: s.run.overlay === null ? null : JSON.stringify(s.run.overlay), end: s.run.end === null ? null : JSON.stringify(s.run.end),
     };
   },
-  /** The added laying of the stand-in on or off (R2's `more`); what it is now. No use on the scene's own door. */
+  /** The added laying on or off (R2's `more`); what it is now. On the scene's own door, off hands it the light without that line. */
   added(on: boolean): boolean { ADDED = on; return ADDED; },
   /** The app's way in, whole: `install(base)` once, then the door's `enter` of the run's own level. */
   async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[] }> {
