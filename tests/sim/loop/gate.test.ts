@@ -475,7 +475,7 @@ describe('the order of the rewards (exact-rules F1)', () => {
     sim.step([{ type: 'pick', position: 0 }]);
     expect(sim.state.run.overlay?.kind).toBe('hand');
     expect(sim.state.clock.tick).toBe(both);
-    // (Ahead of each hand the loop asks whether a middle boss falls: BossModule.falling, Dec 11, 2026.)
+    // (Ahead of each chest and each hand the loop asks whether a middle boss falls: BossModule.falling, Dec 11, 2026.)
     expect(log).toEqual(['chests.overlayInput', 'boss.falling', 'cards.openHand', 'cards.overlayInput', 'boss.falling', 'cards.openHand']);
     log.length = 0;
     const report = sim.step([{ type: 'pick', position: 0 }]);
@@ -567,7 +567,8 @@ describe('the order of the rewards (exact-rules F1)', () => {
     expect(order).toEqual(['revive', 'chest', 'hand', 'hand', 'none']);
     expect(sim.state.clock.tick).toBe(at + 1);
     expect(sim.state.run.phase).toBe('live');
-    expect(log.slice(0, 2)).toEqual(['rider.overlayInput', 'chests.open']);
+    // (Ahead of the chest, as of each hand, the loop asks whether a middle boss falls: BossModule.falling, Dec 11, 2026.)
+    expect(log.slice(0, 3)).toEqual(['rider.overlayInput', 'boss.falling', 'chests.open']);
   });
 
   it('Fall at the revive prompt ends the run by death and opens nothing', () => {

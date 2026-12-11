@@ -859,16 +859,19 @@ export interface BossModule {
    */
   rest?(state: State, ctx: Ctx, seconds: number): void;
   /**
-   * For the loop, asked at step 13 and at the gate after a closed overlay, ahead of the hand's arm (the
-   * lead's bb64 of Dec 11, 2026, 1:06 AM MT, his working pick by rule 24: the fall of a middle boss is seen
-   * whole; game-plan/ENEMIES-bosses.md l.223, the settings boss_death_hitstop_s and boss_death_fall_s):
-   * true while a middle boss's death plays. While it says true the loop opens no hand: an earned hand
-   * stays on xp.handQueue and opens on the first step it says false, as many as wait one after the other
-   * with no live tick between. A touched chest opens as ever (the ruling names hands alone), the world's
-   * ticks go on, and rider.rewardsClosed is called after a chest that closes with a hand still held back.
-   * It reads the state and writes nothing: no word of the state is its own, so no stored hash moves by it.
-   * Absent, or false: the loop opens hands as it did before the word. The stub says false. Not for the
-   * last boss, a lord or a Runner's escape: the ruling names none of them.
+   * For the loop, asked at step 13 and at the gate after a closed overlay, ahead of the chest's arm and
+   * the hand's, only where a chest or a hand waits (the lead's bb64 of Dec 11, 2026, 1:06 AM MT, and his
+   * bb66 and ct96 of 1:24 AM MT that widened it to the chest, his working picks by rule 24: the fall of a
+   * middle boss is seen whole; game-plan/ENEMIES-bosses.md l.223, the settings boss_death_hitstop_s and
+   * boss_death_fall_s): true while a middle boss's death plays. While it says true the loop opens no hand
+   * and no chest: an earned hand stays on xp.handQueue and a touched chest stays on field.touchedChests,
+   * the world's ticks going on, and both open on the first step it says false, the chest first, then the
+   * hands (game-plan/GAME-PLAN-exact-rules.md D8), one after the other with no live tick between.
+   * rider.rewardsClosed is called after a reward that closes with a hand or a chest still held back.
+   * It reads the state and writes nothing: no word of the state is its own, so no stored hash moves by it
+   * but where a chest or a hand is held back. Absent, or false: the loop opens chests and hands as it did
+   * before the word. The stub says false. Not for the last boss, a lord or a Runner's escape, and not for
+   * a chest touched outside a fall: the rulings name none of them.
    */
   falling?(state: State, ctx: Ctx): boolean;
 }
