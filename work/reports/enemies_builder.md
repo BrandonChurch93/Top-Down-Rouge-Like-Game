@@ -18,7 +18,34 @@ THE HEAD, a row a line, oldest first:
  3. da1edde5 THE TURN (by the lead's lend, en54): fuse-ride.test.ts, the two `it.fails` are plain `it`, their
     titles say CURED, the two constants are ONE_MIDDLE and FIRST_BLAST; skips.list.ts, his two rows out and a
     TAKEN OUT line beside his ADDED. No expect of his is moved.
- 4. this record.
+ 4. 26949696 this record's first writing.
+ 5. 7c098d4d MERGE of the contract builder's bbc4c6cd (agent/contract-rides-b00cf, two over 15dce61a: e20c6c5e
+    the Ram's ride, bbc4c6cd eleven rides turned over my b00cf515). It came to me at 1:16 AM, after the turn
+    was made over 15dce61a. TWO CLASHES with the turn, both kept turned: skips.list.ts (his two rows stay
+    out; the keeper's numbers O2991, the push, and O2992, the first blast, stand in the TAKEN OUT line beside
+    his note) and the head comment of fuse-ride.test.ts (his new lines of the two faults say them cured and
+    name the two plain clauses). His file on the join: 79 of 79.
+ 6. this record's second writing (2:31 AM MT, clock read 2:31:33).
+
+A MEASURE THROWN AWAY, both times named. On 26949696 the own tests at a view of 1.00 were ended by a signal 21
+s in (1:15:30 AM to 1:15:51 AM; EXIT 143; the cause NOT FOUND: no command of mine names a kill; its vitest
+lived on with no parent). The stages that then ran beside it (the fuse at 1.00, the build, the start of the
+integration) are thrown away; all were run again alone from 1:20:07 AM. The push of 26949696 (12:54:00 to
+12:54:03 AM) fell on the last second of tsc, the skips check and the first two seconds of the own tests at
+0.75: said, not hidden. One stamp slip: my line to the sandbox prober reads 1:20 AM and was sent near 1:19.
+
+THE JOIN'S REDS on 26949696 (my head and the cure with 15dce61a, before bbc4c6cd), MEASURED alone 1:41:51 to
+2:27:16 AM: tests/sim/integration 126 files, 17 failed; 1,950 passed, 38 failed, 1 expected fail, 37 skipped,
+4 todo. tests/sim/contract 131 files, 1 failed; 948 passed, 1 failed (revision1, "a blocked hit takes no
+health ... and starts the clocks the hit it stopped would have started"). By file: bulwark-block-ride 9;
+shield-shove-ride 5 (four are marks of O2718 that fail to fail); freeze-hold-ride 4 (three are marks of ct65
+and ct69 that fail to fail, one "the rides are whole"); run-clear 3; flanker-miss-ride 2; hook-ride 2;
+houndmaster-withdrawal-ride 2; stub-beside-real 2 (weapons, boss); and 1 each of captain-cleave-ride,
+captain-rally-link-ride, chest-lift-ride, hounds-cleared-ride, keg-ride, push-table-ride, ring-pocket-ride,
+ring-walled-ride, stored-rides. Eleven of these files are turned in bbc4c6cd; what stays red on the final
+head stands in the hand-in mail and is named to the contract builder, whose folder it is. None of them
+rides a level with a Sapper but ring-walled-ride (LA1.3), so none is of this piece's cure by the roster;
+READ, not traced one by one.
 
 FAULT 1 (en54; ENEMIES-behaviours.md l.280, l.281, l.291). A push moved a regular Sapper in its fuse while its
 ring stayed. CURE: the hand says `planted` for a body in its tell (sapper.ts l.177), which the module reads as a
