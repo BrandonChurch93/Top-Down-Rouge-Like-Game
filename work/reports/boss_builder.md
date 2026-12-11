@@ -1,5 +1,42 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 147: NO MOVER, TESTS ALONE. NINE LINES OF breaker-la7.test.ts HELD A LENGTH TO HALF A LENGTH UNIT; NOW TO `NEAR` (THE KEEPER'S ROW O2712)
+
+WRITTEN 8:47 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep2, one commit over
+1b8605f7 (J 146, agent/boss_builder-stun-marks, itself over sweep1 024731e7). One test file of mine and this
+record; no source line. Never rebased, never forced. By the lead's bb57 (the next open row of my own).
+
+THE FAULT (the Land 8 builder's find, Dec 10): nine lines of tests/sim/boss/breaker-la7.test.ts said
+`toBeCloseTo(want, NEAR)`. The second word of `toBeCloseTo` is a count of digits; NEAR is a length. Read as a
+count it let two lengths about half an L apart pass.
+
+THE MEND: a helper `near(got, want)` in the file, the same as in tests/sim/boss/breaker-la8.test.ts: the two
+are no farther apart than NEAR. The nine lines call it. No other line is changed.
+
+MEASURED, each of the nine lines alone, its length put a quarter of an L off:
+- the old line: the file passes, 40 of 40, nine times of nine. The fault is shown.
+- the mended line: 1 red of 40, nine times of nine.
+- the mended file as it is: 40 passed. tsc clean; `node tools/skips.mjs --check` PASS.
+The test file was put back after the measure and proved the same by `cmp`.
+
+READ, no fault: no other file under tests/sim/boss hands a length to `toBeCloseTo` (the other second words
+are counts of digits by their names and values).
+
+### THE OTHER FOUR NOT HELD OF LOT 5 (J 143; the lead's bb73: mine by rule 24)
+
+MY PICK: they stand as they are, not held and not changed. Each is a line that nothing reads today: what
+`stuns` gives back; the lee after a stun in a tell; `recovers` asked with no attack (a guard); `from` in a
+signature's beat. A test of one would hold a value no rule and no reader uses. UNDO: none is needed; if a
+reader of one comes, its test comes with it.
+
+### THE UNDO
+
+Revert this commit: the nine lines are loose again.
+
+### FILES OF ANOTHER HAND
+
+None changed.
+
 ## J 146: NO MOVER BY THE MEASURE. A STUN CLEARS THE BREAKER'S MARKS NOT YET LIVE IN ANY PLACE OF ITS LOOP (THE KEEPER'S ROW O3140, THE LEAD'S bb73 (3))
 
 WRITTEN 8:39 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-stun-marks, two commits
