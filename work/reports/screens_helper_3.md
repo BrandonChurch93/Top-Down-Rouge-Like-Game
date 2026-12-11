@@ -31,7 +31,15 @@ LENT: to the second screens' helper, 4:05 PM MT, the one line `COPIED_RULES` of 
 
 MAILS READ AND NOT ANSWERED (none owed): floor reader 9's O2487 of 3:08 PM (three rows of Pause at Text 125 on plate.row 2.5 to 3 px low in a ride; mine to judge, after this piece); floor reader 10's tables of 3:30 and 3:50 PM (la7-5 step 14792 boss_bar long twice, cause UNKNOWN; step 26430 evolve_fuse_choice not steady); the lead's g3p25 (piece 14 HELD for the app builder's one head) and g3p26.
 
-MEASURES: below, after the run.
+MEASURES, ALONE (nothing beside the run on my machine; niced; during it I read files and sent one mail, no other run), on 35651a5d4edcc82c41715a0350658b324b01e355 (this entry's commit over the cure 03d46cbad; the commit after it holds these lines alone), 4:55:47 to 5:39:39 PM MT, 1,696 MB free at the start and 1,694 at the end:
+ - plan-values --check 0; tsc --noEmit 0; npm run build 0; node tools/skips.mjs --check 0 (no skip, todo or fails added).
+ - tests/ui and tests/app whole: 591 files: 589 passed, 1 failed, 1 skipped; 7,006 tests: 6,975 passed, 2 failed, 21 expected fail, 6 skipped, 2 todo.
+ - THE ONE RED, NOT THIS PIECE'S, the same as under piece 14 (the app builder's, cured in his 4ed8dd734d47468891619538eb80036f505b7e25, which is not under this line): tests/app/prompt-shade-whole.test.ts, 2 of 9: "wide: over the shade stand the prompt and what the carried file lays beside it, nothing of the page beneath" ("wide at 100%, Banish over the hand of a level up: card:0: the card under the shade: expected [ 'rect 272,739,422,1', ...(27) ] to deeply equal [ ...(23) ]") and the same clause of the iPad ("ipad at 125%, Banish over the hand of a level up: card:0: ... expected [ 'rect 72,1024,584,2', ...(16) ] to deeply equal [ ...(21) ]").
+ - tests/tools: 41 files, 752 passed, 0 failed. The piece's own files beside (the list of /tmp/b/h9/whole.sh): 25 files, 476 passed, 2 expected fail, 0 failed.
+ - The piece's files alone, read before the cure's commit: 5 files, 55 passed; the Armoury's other tests, the page's lists and own-words: 10 files, 118 passed.
+ - The built page (dist of 03d46cbad, 4:51 PM MT), one browser, nothing beside: the stills above.
+ - NOT RUN: tests/bots, capture, config.test.ts, core, data, doorways, engine-math.test.ts, mode.test.ts, no-clock.test.ts, packs, page, rng.test.ts, scene.test.ts, scenes, sim, sound, time.test.ts, window.test.ts, world, lands; no ride check; no page measure.
+ - MANIFEST.json does not move; no stored ride is touched; src/ui/layouts byte for byte.
 
 ## Dec 10, 2026, 3:52 PM MT: PIECE 15: THE ROW'S WORD OF ITS LAND, the loader's half (R225 of kit/REQUESTS.md, the lead's g3p24 of 2:39 PM MT) (over piece 14, bf1c550a81dad4e340328cb5f230b573786cdbe4; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
 
