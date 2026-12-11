@@ -64,6 +64,14 @@ The whole `npm test`; `npm run build`; the files of tests/sim/weapons outside th
 `.real` files); any test outside tests/sim/weapons and tests/sim/weapons-sweep (so: whether a test of the run, the
 contract or the enemies holds l.42 of index.ts is UNKNOWN).
 
+ADDED 3:14 AM MT, Dec 11, after the hand-in, a measure alone (src put back, `cmp` "same", `git status --short`
+empty): the UNKNOWN above is ended for the 11 test files outside tests/sim/weapons that name the weapons' module
+(`rg -l "sim/weapons/index|sim/weapons'" tests`, the two weapons folders left out). MEASURED, `npx vitest run` of the
+11: on the head 339 passed; with l.42's `!` taken away 3 failed of 339, all in
+tests/sim/integration/stub-beside-real.test.ts (so a file outside the weapons' folder DOES see a run that begins with
+no weapon); with l.42's `===` turned to `!==` 339 passed (it stands there too; held by index-edges.test.ts alone, as
+far as was ridden). Every other test of the game: NOT RUN against either change.
+
 ### THE SWEEP AS A WHOLE (six lots, Dec 10 and 11)
 
 Swept, 21 of the 33 files of src/sim/weapons: frame, mutation (wh29, b3f193d8); rune_stones, storm_falcons,
