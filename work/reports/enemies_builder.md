@@ -1,5 +1,56 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 10:49 AM MT (clock read). THE DIRECTOR'S FILE ASKS THE DATA FOR ITS BODY BY NAME: the read of the card's When out of src/sim/director/file.ts (owed by me in this record since Dec 10)
+
+THE ROW (mine, by RULE 24 (6); this record's own line "fileBody (file.ts l.31 to l.35, the body's NAME read
+off the card's When) ... OWED BY ME after that rev lands: the swap in file.ts, the null on a level whose
+waves send no such body kept"). The data's builder named the word on main 567ee9a4: views.landRuleWords,
+`landRuleAttackWord(card, 'fileBody')` (src/data/views.ts l.1506; tests/data/land-rule-words.test.ts, his).
+
+THE LINE: agent/enemies-filebody, over 1908588ec349cd558fcf197045cd52c4a1614bc0 (agent/enemies-cutin, the head
+the lead named for the seventh in his en63 of 10:27 AM MT), unchanged beneath.
+ 1. src/sim/director/file.ts l.9 and l.18 to l.29: `fileBody` asks `landRuleAttackWord(FILE_CARD, 'fileBody')`;
+    the helper `when` and the sentence matched against the card's When (and its throw) are out. The null on
+    a level whose waves send no body of that name stands as it stood.
+ 2. tests/sim/director/file-body-name.test.ts, NEW, 3 clauses, by the deed in the form of
+    reads-by-name.test.ts: the card's own word of another of its bodies (`boltBody`) stands in the place of
+    the asked word; (1) the basis (the data's own word is the body the card's When names first: the swap
+    moves nothing of the game); (2) on every level of the data the file's body is the body of the word that
+    stands in the data's place where the waves send one, null where they send none, with both kinds met;
+    (3) a card whose words are gone leaves the file's body as it was on every level. Limit named, 240,000 ms.
+ 3. This section.
+
+RED FIRST, MEASURED before the swap: 2 of 3 red ((2) "LA8.1: expected { name: 'Marble Acolyte' ... } to deeply
+equal null"; (3) the old throw "names no body of the column budget in its When"); after: 3 of 3.
+No PICK added. No PICK taken out. No skip, todo or expected fail added.
+
+MEASURE T, MEASURED alone (nothing beside it on this machine) on the code sha
+5cd88457e6ba87aefc756745e087f18c055205b5, 9:55:25 AM to 10:49:10 AM MT, 0.9 h; this section's commit over it
+holds this record alone:
+ - plan-values --check 0; tsc 0; skips PASS; build 0.
+ - own (tests/sim/enemies, tests/sim/director), view 0.75: 313 files, 2 failed; 7,184 passed, 2 failed,
+   1 expected fail, 1 skipped, 1 todo. View 1.00: 313 files, 1 failed; 7,182 passed, 1 failed, 1 expected
+   fail, 2 skipped, 1 todo.
+ - the known reds, word for word, the same as measure S and no other:
+   "WALLS: the stored ride replays/la1-1-death.json of LA1.1 plays equal at every checkpoint and at its end"
+   (walls-ride.test.ts, view 0.75);
+   "judged/la1-5-none-seed-20261203-phone-sideways.json: played from its file to its last checkpoint, equal
+   to the file's; its tells are counted and printed" (rally-under-strip-count.test.ts, both views).
+   Both replay a stored ride; they turn at the one recording of the round.
+ - fuse-ride, freeze-hold-ride, shield-shove-ride: 224 of 224 at each view.
+ - the stored rides (tools/replay.mjs, 23 files): 23 of 23 rows equal to the play of 78f97789 (measure S):
+   THE SWAP MOVES NO HASH. Against main the 23 of 23 move as before, by the movers beneath.
+NOT RUN on it: tests/sim/integration but the three named, tests/sim/contract, tests/lands, weapons, boss,
+rider, ui, scenes, sound, bots, tests/data, tests/tools.
+MANIFEST not moved. No file outside my folders but this record.
+
+WHAT A PLAYER SEES: nothing new. The files of Land 8 come of the same body on the same levels.
+
+STILL OPEN OF THIS FILE (mine, a later head): the unread argument of `fileGapL` and `fileMost`
+(tests/sim/boss/bombardier-la8-files.test.ts l.99 calls it: another owner's test, asked first).
+NOTED, the lead's en63 of 10:27 AM MT (STATED): 1908588e is named to the landing builder for the seventh in
+place of a4d92141; this head is one piece more over it and waits its own word.
+
 ## Dec 11, 2026, 9:52 AM MT (clock read). O2670: THE CUT-IN'S BOX HURTS CORNER TO CORNER: the row's own failing test; the cure is O778's, in the head of my movers
 
 THE ROW (the keeper's line of 9:31 AM MT, the lead's pm268 of 7:54 AM MT, STATED): "O2670 RULED YES, the box
