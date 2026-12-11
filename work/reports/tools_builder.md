@@ -1,5 +1,51 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE ONE HEAD FOR THE SEVENTH: e797da2c on agent/tools-seventh (the lead's tb214); O3009's yes; the lot called. Dec 11, 2026, 9:10 to 10:41 AM MT
+
+THE ORDERS. K1 (9:10 AM): "YES. NAME 386a5638… TO THE LANDING BUILDER AND THE LEAD as the head of the doors of O3009"; named to both 9:11 AM with its term (pr91). The lead's tb213 (9:21 AM): the seventh lays it; what neither of us ran on it the landing builder runs on the laid tree. The landing builder (9:53 AM): stand ready for LOT 5 of 5 of the sixth's whole list (445 files, /tmp/g/q/t66.lot5.txt) and, before it, node tests/ui/programs-page-check.mjs after npm run build; YES said 9:53 AM; its head not named yet at this writing. The lead's tb214 (10:27 AM): (2) which of 2f2c6e7c and b6649e9e rides and in which order, in one line; (3) the rows that wait on nothing, O3126 first, then O3119, O2895 as one commit, "No main laid under your line without the probers word. ONE head named to me."
+
+### The head
+
+agent/tools-seventh **e797da2c5f1bd04acf1ffbc13c4588d9ce3d2e31**, pushed, read back by ls-remote 10:40 AM, mailed to the lead 10:40 AM. Over main 567ee9a4, 0 behind, 22 commits, 21 files, none of src. In order:
+
+1. 3ad0257e10a3dcb7b0b71689905f4ff331f43f6e, O3126 (the branch starts there).
+2. 74baa16edaf25a1b26f56b5d0b0d6e11850284df, a merge of d3c551bd (O3119, O3074 under it).
+3. 5f2b00f33c8e654bc6e94ca89a2d901309320ece RED FIRST and 6ca5cd5b6871b297355b02d13c3d952c5717215d, the cure of the clash with the capture builder's 052dd80e.
+4. 7b33fdee9b1462c0a2826df2112cb3ac850c7712, O2895 as one commit: package.json, tests/tools/page-opens.test.ts, tools/lib/git-hold.mjs, tools/page-opens.mjs taken from c6dbf661 (MEASURED before: main's four ids are those of 240a71be, the commit under O2895's red, so the result is c6dbf661's files byte for byte).
+5. e8a5e6a91ebc26b4c6ebb1c7d4f12dc9746bcaad, O2897 as one commit: tests/ui/O573-held.test.ts from 79d86f6b (main holds the file as that commit's parent did, 3a14de4d).
+6. a merge of 2f2c6e7c (O2898), then e797da2c, a merge of b6649e9e (O2899; "Auto-merging tools/pre-push.mjs", no knot).
+
+Trailer check over 567ee9a4..HEAD: 22 commits, none without the trailer.
+
+### The clash at tools/playproof.mjs, cured on my side
+
+The capture builder's 052dd80e adds three lines right after the knownWords line of main(); rows O3074 and O3119 had `const chestChoice = chestChoiceOf(a);` in the same place. The line now stands BEFORE the knownWords line, with a comment saying why.
+
+- RED (5f2b00f3): tests/tools/playproof-chest-choice.test.ts, one case more, read from the command's own text: 1 failed, 15 passed of 16. Cure (6ca5cd5b): 16 of 16.
+- MEASURED: `git merge-tree --write-tree` of d3c551bd with his side: exit 1, "CONFLICT (content): Merge conflict in tools/playproof.mjs"; of the cured head with his side: exit 0, and the joined file holds my line, knownWords, then his three lines.
+- STATED: "his side" is a scratch commit of my clone (16f0dad1, never pushed): main's file with the two hunks of /tmp/g/q/capture-052-tools.patch, my copy of his patch. Nothing of his was fetched; if his head has moved the file since, this measure does not hold it.
+- PICK: what moves for a caller: given both a word the command does not know and a misuse of --chest-choice, the misuse is said first. Undone by moving the line back.
+
+### MEASURED on e797da2c, alone on my machine, 10:32:03 to 10:40:09 AM
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `npx vitest run tests/tools $(cat /tmp/g/q/o3119-names.txt) tests/ui/O573-held.test.ts`: 64 files passed, 1,204 tests passed, 7 expected fail, 8 skipped, 0 failed, 393.38 s.
+- `node tools/skips.mjs --check`: PASS.
+- `npm run build`: exit 0.
+- `npm run page-opens -- 567ee9a466656a93f6da0c69238ac5473a6f54e5` (the script O2895 adds): exit 0, "PASS: this head moves no read of the page: nothing built, no page opened".
+- `git merge-tree --write-tree` of main 567ee9a4 with each of 2f2c6e7c, b6649e9e, c6dbf661, before the build: exit 0 each.
+- O2884's d3e448e8: under main (`git merge-base --is-ancestor`, exit 0).
+
+### NOT RUN
+
+The whole npm test, the gate, marks, the pack makers, a live ride of the proof on this head (the rides of O3119 were on d3c551bd; the moved line plays nothing), a whole tree, the played check.
+
+### Kept for later
+
+The knight's painter (10:34 AM, low, no answer owed): the seven expected fails of Castellan Vane in tests/tools/keys-laid.test.ts (row O2758) are explained by two tests on his ff3a1a18bba3358309a70d089e3152c85602c256 (agent/knight-gallop-arc-2, not on main): tests/world/rider/vane-keys-table.test.ts and vane-keys-no-road.test.ts. His pick, put to the lead: once that head is on main I take the seven expected fails out, keep the clause that the never-laid keys are those seven and no other, and name the two tests. STATED, nothing done.
+
+O1932: the 22 owners' mails still wait for the sixth on main (567ee9a4 at 10:40 AM).
+
 ## O3009, THE DOORS, SECOND HEAD: 386a5638 on agent/tools-o3009, the prober's two asks on 24858f3f. Dec 11, 2026, 8:27 to 8:42 AM MT
 
 THE ORDERS. K1 (8:30 AM), on 24858f3f read and run on his seat: "NOT YET my word for the landing builder: TWO THINGS FIRST, both small, then ONE new head to me." What he measured holds (the six terms met; treeNamed 430 ms on his cut clone, no fetch; the ledger's check exit 0 with "1 line said, not judged"; a record naming this tree leaves the tsv main's to the byte). The keeper (8:27 AM): my pick for O1932 stands, "send them when the sixth has landed, not into its trial, and wait on no yes"; no other row named before it.
