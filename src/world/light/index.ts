@@ -66,8 +66,11 @@ class Slot {
       this.glow.texture.destroy(true);
       this.mapSource = new BufferImageSource({ resource: new Uint8Array(this.capCols * this.capRows * 4), width: this.capCols, height: this.capRows, alphaMode: 'no-premultiply-alpha' });
       this.glowSource = new BufferImageSource({ resource: new Uint8Array(this.capCols * this.capRows * 4), width: this.capCols, height: this.capRows, alphaMode: 'no-premultiply-alpha' });
-      this.map.texture = new Texture({ source: this.mapSource, frame: new Rectangle(0, 0, f.cols, f.rows) });
-      this.glow.texture = new Texture({ source: this.glowSource, frame: new Rectangle(0, 0, f.cols, f.rows) });
+      // `dynamic`: the frame of each moves from picture to picture, and a quad follows its picture's frame
+      // only where the picture says so (pixi.js, Sprite: it listens to a texture's update where it is dynamic);
+      // without it the quad keeps the corners of the picture before and the glow lies beside its lights
+      this.map.texture = new Texture({ source: this.mapSource, frame: new Rectangle(0, 0, f.cols, f.rows), dynamic: true });
+      this.glow.texture = new Texture({ source: this.glowSource, frame: new Rectangle(0, 0, f.cols, f.rows), dynamic: true });
     }
     for (const [sprite, source, from] of [[this.map, this.mapSource, bytes], [this.glow, this.glowSource, glow]] as const) {
       const into = source.resource as Uint8Array;
