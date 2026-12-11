@@ -387,12 +387,18 @@
 // as its tool writes it, leads the round after and takes the mark and the row out.
 //
 // ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o2870 over the scaffold builder's 249cff96, by the
-// lead's fr8r191): 2 places new, the two `it.fails` of tests/app/old-tab-pause.test.ts, row O2870, the Pause of
-// a page that lost the profile to another page: (b) the banner's plate meets the frame of the Pause's panel, and
-// (c) LEAVE opens the Leave prompt and End the run before it reaches Main. Two places, eight tests: each name is
-// made for the four windows. The cure of (c) is the scaffold builder's; the cure of (b) is the app builder's, with
-// row O3019 (the lead's fr8r192 of Dec 11, 2026, 1:21 AM MT: the room under the banner is owed by the composer of
-// the panel, his sb43). Each takes his mark and its row out in the sha of his cure.
+// lead's fr8r191 and fr8r192 and the keeper's rows O2870 and O3033): 2 places new. (1) The `it.fails` of
+// tests/app/old-tab-pause.test.ts, row O2870, the Pause of a page that lost the profile to another page: LEAVE
+// opens the Leave prompt and End the run before it reaches Main; the cure is the scaffold builder's. (2) The
+// `it.fails` of tests/app/banner-over-frame.test.ts, row O3033: the save banner's plate meets the frame of the
+// Pause's panel, under the storage that refuses and on the page that lost the profile; the cure is the app
+// builder's, with row O3019 (the room under the banner is owed by the composer of the panel, the lead's sb43).
+// Two places, twelve tests: each name is made for the four windows, the second for the two troubles too. Each
+// owner takes his mark and its row out in the sha of his cure.
+// (3) By the keeper's row O3034 and the scaffold builder's pick (the lead's fr8r192 (2)): 1 place more, the
+// `it.fails` (d) of tests/app/old-tab-pause.test.ts: the key legend still draws the pair of the key that resumes
+// under a RESUME that takes no press. One test: the name is made for the windows that have their own keyboard,
+// and the computer is the one. The cure is the scaffold builder's.
 //
 // LIFTED (Dec 11, 2026, 1:51 AM MT, the scaffold builder, in the sha of the cure of O2870 (c), src/app/core.ts
 // `leftAtOnce`): the `it.fails` of (c) 2 of tests/app/old-tab-pause.test.ts is a plain test and its row is out:
@@ -404,9 +410,10 @@
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
+  { file: 'tests/app/banner-over-frame.test.ts', how: 'it.fails', name: '${window}: under "${words(SAYS[trouble]!)}": OWED (row O3033): the banner stands outside the panel: its plate meets no piece of the panel\'s frame', owner: 'screens_app_builder', lifts: 'row O3033, with row O3019: the room under the banner is owed by the composer of the Pause\'s panel (the lead\'s sb43 and fr8r192; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },
   { file: 'tests/app/first-hand-lesson-windows.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2673 (${no}. ${cell}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'O2747 of the mappers\' list (KNOWN-ITEMS l.89 cannot hold by the shift alone: the cells the shift of O2673 cannot hold; the lead\'s ruling of Dec 10, 2026, 11:08 AM MT): a cell is lifted when the hand\'s composing gives the room (the composing of level_up.py carried into the build, not ordered) or when the planning carries a file that holds the plate (teach_second_hand_* with a tools\' plate); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/app/old-tab-pause.test.ts', how: 'it.fails', name: '${window}: (b) OWED: the banner stands outside the panel: its plate meets no piece of the panel\'s frame', owner: 'screens_app_builder', lifts: 'row O2870 (b), with row O3019: the room under the banner is owed by the composer of the Pause\'s panel (the lead\'s sb43 and fr8r192; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },
+  { file: 'tests/app/old-tab-pause.test.ts', how: 'it.fails', name: '${window}: (d) OWED (row O3034): while RESUME takes no press the legend\'s pair of the key that resumes is left out; the other pairs stand as on a page that holds the claim', owner: 'scaffold_builder', lifts: 'row O3034, the scaffold builder\'s pick of Dec 11, 2026 (the lead\'s fr8r192 (2)): on the Pause of the page that lost the profile the cap and the word of the key that resumes are left out of the key legend; the cure takes the mark and the row out in its sha' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'asks for one picture at a time, the next only when the one before is with the encoder', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
