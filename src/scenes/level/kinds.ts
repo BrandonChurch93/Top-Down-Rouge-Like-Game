@@ -1,6 +1,6 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, dataTableIds, enemyCards, soundCues, fusions, hitFlashMostPerS as planHitFlashMostPerS, levels, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
+import { catalogue, dataTableIds, elitePartPlanters, enemyCards, soundCues, fusions, hitFlashMostPerS as planHitFlashMostPerS, levels, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import type { FlashingWord, SoundCueId } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
@@ -921,11 +921,13 @@ const PART_BEARERS: Readonly<Record<string, readonly string[]>> = {
  * planted Chime-Staff (src/sim/enemies/elites/cards.ts l.1433; game-plan/ENEMIES-elites.md l.538). So that
  * body is listed with a part beside its own form, whatever its kind word.
  * Held by tests/scenes/level/forms-narrow.test.ts, which asks the cards by code (eliteCards, plain and veteran).
- * PICK (Rule 24; the row of a Named elite is the scene's): the name is written here and not asked of the
- * cards at the scene's start, as PART_BEARERS writes the roles. To undo: the name off this list; the list of
- * land 8 then lacks a pair the rules can field.
+ * THE NAMES ARE THE DATA'S (the keeper's row O2257, Dec 11, 2026): elitePartPlanters of src/data/views.ts,
+ * the named elites whose own card plants a part, held to the plan by tests/data/elite-planters.test.ts. The
+ * scene types no name; tests/scenes/level/part-planters.test.ts stands in for the data's list and reads the
+ * rows. PICK (Rule 24; the row of a Named elite is the scene's): the list is read once, where this file is
+ * loaded, as the data is. To undo: the names typed here again; a card the data gains is then not listed.
  */
-const PART_PLANTERS: readonly string[] = ['Chime Caller'];
+const PART_PLANTERS: readonly string[] = elitePartPlanters();
 
 /**
  * The shown names of the Regulars an elite slot of the land names, over every level of it (the director's
