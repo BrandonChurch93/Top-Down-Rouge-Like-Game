@@ -77,7 +77,13 @@ describe('with no ride kept the Settings\' Save group says "No saved run." (SCRE
   it('the line has words', () => { expect(NO_RUN.length).toBeGreaterThan(0); });
 
   for (const window of WINDOWS) for (const size of SIZES) {
-    it(`${window}, Text ${size}: a profile with no ride: the Save group opened from the Title says it, once`, async () => {
+    // EXPECTED FAIL, the keeper's row O2799 (what is left of it): no line of src opens the form composed with
+    // the line (`save_no_run`). It waits for the call of the second screens' helper's `saveForm`
+    // (src/ui/binders/g2/save-forms.ts), whose forms hold the line and "Save code copied." both (the app's
+    // builder's word of Dec 10, 2026, 6:23 PM MT: "mark that red's cells expected fail with the row's name").
+    // MEASURED on the commit that wrote this file, 9f29d804: these twelve failed (said 0 times). The commit
+    // that opens the form turns these to `it` and takes the row out of tests/tools/skips.list.ts.
+    it.fails(`EXPECTED FAIL O2799 (${window}, Text ${size}): a profile with no ride: the Save group opened from the Title says it, once`, async () => {
       const at = await page(window, size);
       expect(at.saves.hasRun()).toBe(false);
       expect(at.core.act(GEAR)).toBe('screen');
