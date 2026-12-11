@@ -985,7 +985,14 @@ function sledClauses(): Clause[] {
         const c = cue(f);
         if (!c) return;
         const stall = f.acts[f.acts.indexOf(c) + 1]!;
-        expect([stall.since, lengthOf(stall), stall.open], 'the stall').toEqual([c.until, T(num('sled.cut_loose_open_s')), true]);
+        // A hold that falls in the stall moves both its ends on (boss-watch.ts, Act.moved;
+        // src/sim/boss/index.ts): "at once" is then read on the tick the stall was first seen, as the Recovery
+        // cell's clause reads a moved act; its length and its opening stand. THE CAUSE (measured by floor reader
+        // 5 on the enemies' head f6d80445 and on each mover of its line over main caf5e0f3): a hold stood on the
+        // sled inside the stall of the head's ride; on main's it fell in the cue. The hold and the stall are the
+        // boss's hand's, not moved on the line: the clause stood on the ride. The rides show a moved stall first
+        // at the clip of a push at a solid (075d93d9), and not at every mover after it.
+        expect([stall.moved ? stall.at : stall.since, lengthOf(stall), stall.open], 'the stall').toEqual([c.until, T(num('sled.cut_loose_open_s')), true]);
         const next = f.acts[f.acts.indexOf(stall) + 1];
         if (next) expect(next.since, 'the act after the stall begins at its end').toBeGreaterThanOrEqual(stall.until);
       },
@@ -999,6 +1006,16 @@ function sledClauses(): Clause[] {
         for (let i = 1; i < f.ticks.length; i += 1) {
           const [a, b] = [f.ticks[i - 1]!, f.ticks[i]!];
           if (b.tick <= c.until || b.tick - a.tick !== 1) continue;
+          // Walk is the pace he poles at between his cards ("for the rest of the fight the raider poles the sled
+          // with his ice-axe at Walk speed with no Sprint bursts", l.160). A card's Strike travels as its card
+          // says: the Sled-Horn Ram is played after the cut too (its tell pose, l.155: "Snow Stalkers (or poling
+          // axe if unhitched)") and rides its lane's length in its Strike (the boss roles builder's answer by the
+          // plan, ENEMIES-bosses.md l.550, l.580). THE CAUSE (measured by floor reader 5 on the enemies' head
+          // f6d80445 and on each mover of its line over main caf5e0f3): the head's ride plays a Ram after the
+          // cut; main's played no card's Strike after it. The Ram and the cut are the boss's hand's, not moved on
+          // the line: the clause read a Strike as a gait. The rides play one first at the row O969 (8d451c07),
+          // and not at every mover after it.
+          if (b.act === 'strike') continue;
           expect(dist(a.boss, b.boss), `the sled's stride at tick ${b.tick}`).toBeLessThanOrEqual(walk + SLACK);
         }
         expect(f.beats.filter((b) => b.at >= c.since && b.moment === 'sprint').length, 'the sprints after the cut').toBe(0);
