@@ -1,8 +1,9 @@
 {
- "screen": "Leave prompt, leave_prompt",
+ "screen": "Leave prompt, leave_prompt_seal_clear_not_approved",
  "screen_id": "UI26",
  "shape": "sideways_phone",
  "proposals": [
+  "CURE (row O2659): the room under the dimmed head does not hold the prompt by its own give-way order, so the prompt stands where the module lays it and the view under it is told the box of the prompt's seal as a cover: it leaves out whole the word of its head that the seal would cut, and the word's rule with it, by its own rule for a notice over it.",
   "The focus opens on Save and leave. Why: it is the choice that loses nothing, so a press made by habit is safe; the plan names no default for this prompt (the End the run confirm opens on Cancel).",
   "The prompt is as wide as its longest line asks on one line, up to the plain prompt's named value (SHARED S7 names no width for the Leave prompt). Why: one rule for every prompt that is words and buttons; each choice's line then stands on one line under its button where the shape allows.",
   "The prompt is sized and placed for the room under the Progress cannot be saved banner whether the banner is up or not. Why: when a save fails the banner appears and no button moves under the thumb."
@@ -529,62 +530,6 @@
          "bleed": true
         }
        ]
-      }
-     ]
-    },
-    {
-     "name": "Pause panel head word",
-     "box": [
-      303.0,
-      31.5,
-      128.0,
-      32.0
-     ],
-     "style": "title",
-     "size": 32.0,
-     "scales": false,
-     "line_height": 1.0,
-     "text_key": "run.pause.title"
-    },
-    {
-     "name": "Pause panel head rule",
-     "box": [
-      287.0,
-      58.0,
-      160.0,
-      8.0
-     ],
-     "children": [
-      {
-       "name": "Pause panel head rule left",
-       "box": [
-        0.0,
-        3.5,
-        72.0,
-        1.0
-       ],
-       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
-      },
-      {
-       "name": "Pause panel head rule right",
-       "box": [
-        88.0,
-        3.5,
-        72.0,
-        1.0
-       ],
-       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
-      },
-      {
-       "name": "Pause panel head rule diamond",
-       "box": [
-        76.0,
-        0.0,
-        8.0,
-        8.0
-       ],
-       "part": "pips",
-       "state": "diamond filled"
       }
      ]
     }

@@ -1,6 +1,7 @@
 // node src/app/doorways/picture-memory.mjs            writes the ledger pipeline/PICTURE-MEMORY.tsv
 // node src/app/doorways/picture-memory.mjs --check    exit 1 when the ledger is not current, a sheet is too
 //                                                     wide, or the peak stands at or over the danger line
+//                                                     (the lands' side), or a played row at its tripwire
 //
 // The ledger of picture memory of game-plan/STORES.md section 4, the eighth line: "Sprite sheets are ... px a
 // side at most, loaded per land and released. A written ledger of picture memory, with a danger line at about
@@ -63,6 +64,13 @@
 // here: the row names them so). The row moves no sum and no peak. It is judged of its own: the record must
 // hold it, with the window of the tripwire, and that window's bytes with the ledger's heaviest land must stand
 // under the tripwire.
+// THE TWO SIDES SINCE DEC 10, 2026 (RULED, the lead's mails of 2:39 PM MT, pr44, and 2:48 PM MT, pr45; the words
+// stand at `MENUS_ROW` below): wherever the lines above say "the heavier of the menus and each land", the PEAK
+// that the danger line judges is now the LANDS' side alone (the base, the pictures marked over and asked, the
+// kept bytes, the heaviest land, what the page makes in a ride), and the menus' side by rule is a told line.
+// The menus' side is judged by a played row of its own, as the lands' side is by `played`: what the page held
+// with every moment of every screen shown, and the bytes of every row of the menus that showing made no
+// picture of, by window, under the tripwire. The lands' side keeps both its judges.
 //
 // A LAND'S ROW IN THE PEAK IS ITS HEAVIEST LEVEL (the lead's ruling of Dec 5, 2026, 8:40 AM MT: "a lands row in
 // the ledgers peak is its HEAVIEST LEVEL by pipeline/art/LEVELS.tsv, read by name; a land without the table
@@ -204,19 +212,139 @@ export function playedJudged(m, codes = landCodes()) {
   return { window: TRIPWIRE.window, of, land, bytes, tripBytes, faults };
 }
 
+// THE MENUS' SIDE IS JUDGED BY A PLAYED ROW (RULED, the lead's mails of Dec 10, 2026. pr44, 2:39 PM MT: "the menus
+// side is judged as the lands side is, by a played row (held in all with every screen of the menus shown, by
+// window, the tripwire of 290 judging it), and the sum by rule stays a told line on that side ... the sum by rule
+// is still printed for both sides, and the lands side keeps both judges as today". pr45, 2:48 PM MT: "the judge
+// of the menus side is THE BOUND, by window: the most held with every moment of every screen shown, plus the
+// bytes of every menus row of which the showing never made a picture, against the tripwire of 290. A row never
+// made does not fail by itself: its bytes count against the line as if held, so no row passes by a screen not
+// shown ... The rows never made are printed by name with their bytes in each run and written into the checks
+// record"). WHY (MEASURED Dec 10, 2026, 2:26 PM MT): the sum by rule holds every picture of the menus at once,
+// which no page does (a screen's pictures are let go when another stands), so it stood 8 MB under the danger
+// line with a third of the menus still to be painted; the page with every moment shown held 187 MB at the most.
+// THE ROW: the record holds, under `menus`, by judged window: `held`, the most the page held IN ALL (every
+// texture and render buffer, the base's too) through a showing of every moment of every screen; `at`, the
+// moment that count stood after; `moments`, how many were shown; `family`, the window's family of the window
+// rule as the page laid it; `made`, the files of the menus that showing made a picture of (asked of the site
+// AND a texture of the file's own picture on the card; a fetch alone is none: the kit fetches the bytes of its
+// whole register at the start); `never`, those it made none of, each with its bytes.
+// THE JUDGE (`menusJudged`): of each window, its `held` and the bytes of every row the ledger marks menus FOR
+// THAT WINDOW (the rows without the word of a window, and its own family's) that is not named in `made`, under
+// the tripwire. PICK (RULE 24): the ledger reckons the rows never made from its OWN rows and the record's
+// `made`, not from the record's `never`: a picture marked menus after the record was written is in neither
+// list and so counts as if held, at once, with no played check run between (the record's `never` is what that
+// run saw, for a reader). PICK: EVERY window measured is judged and the tripwire's window must be among them:
+// a window lays its own family's pictures and its own layouts, so the iPad stands for no other (MEASURED at
+// one moment a screen, 2:24 PM MT: the wide window held 9 MB more than the iPad). Of the rows that bear the
+// word of a land (LAND_FIELD) one land's alone can stand: of those never made the heaviest land's count.
+// The row moves no sum and no peak. The menus' sum by rule (`menusBytes`) is a told line and judges nothing.
+export const MENUS_ROW = 'menus';
+export const MENUS_STATE = 'held';
+/** The line of a row never made in the ledger's file. */
+export const NEVER_MADE = 'never made';
+
+/**
+ * The menus' played row, from the record's parsed text: by window its family, the bytes held in all at the
+ * most, the moment of that count, the moments shown, the files made and the files never made with their bytes.
+ * Null where the record holds no such row. A row that names no window, or a window without one of these, is a
+ * throw: what was not measured is not under the tripwire.
+ */
+export function menusRow(record) {
+  const windows = record?.[MENUS_ROW];
+  if (windows === undefined || windows === null) return null;
+  const names = typeof windows === 'object' ? Object.keys(windows) : [];
+  if (names.length === 0) throw new Error(`${PAGE_RECORD}: \`${MENUS_ROW}\` names no window.`);
+  const row = { windows: {} };
+  for (const name of names) {
+    const of = windows[name];
+    const lacks = (what) => new Error(`${PAGE_RECORD}: \`${MENUS_ROW}\`, window ${name} names no ${what}.`);
+    const bytes = of?.[MENUS_STATE];
+    if (!Number.isFinite(bytes) || bytes < 0) throw lacks(`bytes of \`${MENUS_STATE}\``);
+    if (typeof of.at !== 'string' || of.at === '') throw lacks('moment of its highest count (`at`)');
+    if (!(Number.isInteger(of.moments) && of.moments > 0)) throw lacks('count of the moments shown (`moments`)');
+    if (!(of.family === null || (typeof of.family === 'string' && of.family !== ''))) throw lacks('family of the window rule (`family`: its name, or null where the page told none)');
+    if (!Array.isArray(of.made) || !of.made.every((f) => typeof f === 'string')) throw lacks('list of the files it made a picture of (`made`)');
+    const never = of.never;
+    if (never === null || typeof never !== 'object' || Array.isArray(never) || !Object.values(never).every((b) => Number.isFinite(b) && b >= 0)) throw lacks('list of the files it made no picture of, each with its bytes (`never`)');
+    row.windows[name] = { family: of.family, [MENUS_STATE]: bytes, at: of.at, moments: of.moments, made: [...of.made], never: { ...never } };
+  }
+  return row;
+}
+
+/** The menus' played row as the tree's record gives it; null where no record stands or it holds no such row. */
+export function readMenusRow(file = join(ROOT, PAGE_RECORD)) {
+  return existsSync(file) ? menusRow(JSON.parse(readFileSync(file, 'utf8'))) : null;
+}
+
+/**
+ * The rows of the menus one window can hold, of a measure's rows: those without the word of a window and the
+ * family's own (`family` null: every one, the heavy side).
+ */
+export function menusOfWindow(rows, family, families = familiesOf()) {
+  return rows.filter((r) => r.group === MENUS && (family === null || (wordOf(r, families)?.includes(family) ?? true)));
+}
+
+/**
+ * Of rows never made, the bytes that count against the line: every row without the word of a land, and of
+ * those that bear it one land's alone, the heaviest (a word that is no land's code counts with every land).
+ */
+function neverBytesOf(never, codes) {
+  const plain = never.filter((r) => landWordOf(r, codes) === null).reduce((n, r) => n + (r.bytes ?? 0), 0);
+  const lands = [...new Set(never.flatMap((r) => landWordOf(r, codes) ?? []))];
+  return plain + lands.reduce((most, land) => Math.max(most, never.filter((r) => landWordOf(r, codes)?.includes(land)).reduce((n, r) => n + (r.bytes ?? 0), 0)), 0);
+}
+
+/** How many of the rows never made a fault names; the rest are counted (the ledger's file names every one). */
+const NEVER_NAMED = 5; // a count of a line's own length, no number of the game
+
+/**
+ * The judging of the menus' played row (the rule above). `m` is a measure with its `menus` row (null: none).
+ * By window: what it held, its rows of the menus, those never made (by name, sorted) and their bytes that
+ * count, and the bound; the heaviest window; the tripwire in bytes; and the faults: no row, no window of the
+ * tripwire in it, or a window's bound at or over the tripwire. The families and the codes are those the
+ * measure was summed with (`sum` hands them on), or the data's.
+ */
+export function menusJudged(m, families = m.families === undefined ? familiesOf() : m.families, codes = m.codes ?? landCodes()) {
+  const tripBytes = TRIPWIRE.bytes;
+  const faults = [];
+  const windows = Object.entries(m.menus?.windows ?? {}).map(([window, of]) => {
+    const mine = menusOfWindow(m.rows, of.family, families);
+    const made = new Set(of.made);
+    const lacking = mine.filter((r) => !made.has(r.file)).sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
+    const neverBytes = neverBytesOf(lacking, codes);
+    return { window, family: of.family, [MENUS_STATE]: of[MENUS_STATE], at: of.at, moments: of.moments, files: mine.length, never: lacking.map((r) => ({ file: r.file, bytes: r.bytes ?? 0 })), neverBytes, bytes: of[MENUS_STATE] + neverBytes };
+  });
+  if (!m.menus) faults.push(`${PAGE_RECORD} holds no row \`${MENUS_ROW}\`: what the page holds with every moment of every screen of the menus shown is not measured (node tests/doorways/picture-memory-check.mjs --write makes it)`);
+  else if (!windows.some((w) => w.window === TRIPWIRE.window)) faults.push(`${PAGE_RECORD}: \`${MENUS_ROW}\` names no window ${TRIPWIRE.window}: the tripwire of ${TRIPWIRE.mb} MB is that window's, and it was not measured`);
+  for (const w of windows) {
+    if (w.bytes < tripBytes) continue;
+    const heavy = [...w.never].sort((a, b) => b.bytes - a.bytes).slice(0, NEVER_NAMED);
+    faults.push(`the menus' played row: ${w.window} held ${mb(w[MENUS_STATE])} MB in all at ${w.at} with every moment shown${w.never.length === 0 ? '' : `, and the showing made no picture of ${w.never.length} of its ${w.files} rows of the ${MENUS}, ${mb(w.neverBytes)} MB counted as if held (${heavy.map((r) => `${r.file} ${mb(r.bytes)} MB`).join(', ')}${w.never.length > heavy.length ? `, and ${w.never.length - heavy.length} more: the lines \`${NEVER_MADE}\` of ${LEDGER}` : ''})`}: ${mb(w.bytes)} MB, at or over the tripwire of ${TRIPWIRE.mb} MB`);
+  }
+  const heaviest = windows.reduce((a, b) => (a === null || b.bytes > a.bytes ? { window: b.window, bytes: b.bytes } : a), null);
+  return { windows, heaviest, tripBytes, faults };
+}
+
 /**
  * The record's text for the bytes measured, by window (what the played check writes with --write). `played`
  * is the played row by window (`beside`, `at`, `canvas`); without it the record holds the page's row alone.
+ * `menus` is the menus' played row by window (`family`, `held`, `at`, `moments`, `made`, `never`), written where it is given.
  */
-export function pageRecordText(windows, played = null) {
+export function pageRecordText(windows, played = null, menus = null) {
   const row = pageRow({ windows });
   const ride = played === null ? null : playedRow({ [PLAYED]: played });
+  const shown = menus === null ? null : menusRow({ [MENUS_ROW]: menus });
   return JSON.stringify({
     what: `The textures the page makes itself (the words, and whatever else is of no picture file), in bytes, by judged window: \`${PAGE_STATES[0]}\` while the menus stand with every screen shown, \`${PAGE_STATES[1]}\` in a ride begun after that. Made by \`node tests/doorways/picture-memory-check.mjs --write\` on the built page; never edited by hand. ${LEDGER} counts the heaviest window of each state.`,
     windows: row.windows,
     ...(ride === null ? {} : {
       [`${PLAYED}_what`]: `What a ride begun after the menus were shown holds beside its land's own sheets, in bytes, at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), by judged window: \`${PLAYED_STATE}\`, the moment of that count (\`at\`) and the canvas's size in px. The canvas's own buffers are the browser's and are NOT in the count. Made by the same command; never edited by hand. ${LEDGER} prints it as a row and judges the window ${TRIPWIRE.window} with the heaviest land against the tripwire of ${TRIPWIRE.mb} MB; it moves no sum and no peak.`,
       [PLAYED]: ride.windows,
+    }),
+    ...(shown === null ? {} : {
+      [`${MENUS_ROW}_what`]: `What the page holds IN ALL (every texture and render buffer on the card, the base's too), in bytes, at the most through a showing of every moment of every screen (window.game.moments()), by judged window: \`${MENUS_STATE}\`, the moment that count stood after (\`at\`), how many moments were shown, the window's family as the page laid it, the files of the ${MENUS} the showing made a picture of (\`made\`: asked of the site and a texture of the file's own picture on the card) and those it made none of, each with its bytes (\`never\`). The ledger judges each window's \`${MENUS_STATE}\` and the bytes of its rows of the ${MENUS} that \`made\` does not name against the tripwire of ${TRIPWIRE.mb} MB. Made by \`node tests/doorways/picture-memory-check.mjs --write\`; never edited by hand.`,
+      [MENUS_ROW]: shown.windows,
     }),
   }, null, 2) + '\n';
 }
@@ -387,6 +515,41 @@ function wordOf(row, families) {
   return list;
 }
 
+// A PICTURE OF ONE LAND IS COUNTED WITH ITS LAND ALONE (RULED, the lead's mail of Dec 10, 2026, 2:39 PM MT, pr44,
+// for row R225 of kit/REQUESTS.md, the kit builder's ask: "a word land on a packs row, read as the word window is
+// read ... the ledgers half, that of rows bearing the word land the ledger counts those of ONE land alone; the
+// loaders half goes to the third screens helper (src/ui/kit-register.ts, src/ui/paint.ts)"). A row of a pack's
+// `sheets[]` may carry `land`: a land's code (src/data/levels.json), or a list of codes where lands share a
+// picture. It is a picture a screen of the menus shows of one land at a time (a land's own view on the map),
+// so no page holds two lands' together. THE RULE, as the window's: of the pictures that carry the word, the
+// sums count those of ONE land, the one that stands highest (of equals the heavier rows, then the first by
+// name); every picture keeps its row, and the rows in no sum are named in lines of their own. The word puts no
+// picture into a land's group: a land's own sheets are told by their path, as before, and are held in a ride;
+// these are held as their `hold` says. The KEPT bytes count every file, whatever its land (PICK, the sure worst,
+// as the window's: what was fetched is kept). A word that is no land's code is a fault, and its picture is
+// counted with every land (the heavy side). UNTIL THE LOADER'S HALF IS BUILT the page may hold more than one
+// land's: the played check measures what it holds, and the menus' played row judges it.
+export const LAND_FIELD = 'land';
+export const OTHER_LAND = 'another land\'s';
+export const LAND_WHY = `a screen shows the pictures of one land at a time (a pack's \`${LAND_FIELD}\`), so of the pictures that carry the word the sums count those of the land that stands highest; these rows are another land's and are in no sum; their files' kept bytes are counted (what was fetched is kept)`;
+
+/**
+ * The word of its land each picture's pack names: every pack.json under a folder, each row of its `sheets[]`
+ * that carries the field, by the picture's path from that folder, as the pack says it (a code, or a list).
+ */
+export function landsOf(dir, read = (p) => readFileSync(p)) {
+  return fieldOf(dir, read, LAND_FIELD);
+}
+
+/** The lands a row's word names; null where the row carries none or the word is no code and no list of codes. */
+function landWordOf(row, codes) {
+  const word = row[LAND_FIELD];
+  if (word === undefined || word === null) return null;
+  const list = typeof word === 'string' ? [word] : word;
+  if (!Array.isArray(list) || list.length === 0 || !list.every((c) => typeof c === 'string' && (codes === null || codes === undefined || codes.includes(c)))) return null;
+  return list;
+}
+
 // THE BROWSER'S OWN PICTURES ARE LEFT OUT (the lead's ruling of Dec 5, 2026, 1:53 AM MT: the six exports of
 // the app's icon that the page never draws "leave the base's count ... by a rule that names why (a file the
 // browser fetches for itself, never a texture)"; MEASURED the same night by name in the four judged windows,
@@ -443,14 +606,14 @@ export function treeLevels(codes = landCodes()) {
 }
 
 /** The ledger's rows and sums of the pictures under a folder (`levels`: the heaviest level of each land the table names, or null). */
-export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), windows = windowsOf(dir, read), families = familiesOf(), forecasts = resolve(dir) === join(ROOT, SHIPS) ? forecastsOf(ROOT, codes) : [], page = resolve(dir) === join(ROOT, SHIPS) ? readPageRow() : null, played = resolve(dir) === join(ROOT, SHIPS) ? readPlayedRow() : null, own = resolve(dir) === join(ROOT, SHIPS) ? browsersOwn() : [], levels = resolve(dir) === join(ROOT, SHIPS) ? treeLevels(codes) : null } = {}) {
+export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), windows = windowsOf(dir, read), lands = landsOf(dir, read), families = familiesOf(), forecasts = resolve(dir) === join(ROOT, SHIPS) ? forecastsOf(ROOT, codes) : [], page = resolve(dir) === join(ROOT, SHIPS) ? readPageRow() : null, played = resolve(dir) === join(ROOT, SHIPS) ? readPlayedRow() : null, menus = resolve(dir) === join(ROOT, SHIPS) ? readMenusRow() : null, own = resolve(dir) === join(ROOT, SHIPS) ? browsersOwn() : [], levels = resolve(dir) === join(ROOT, SHIPS) ? treeLevels(codes) : null } = {}) {
   const all = pictureFiles(dir).map((file) => {
     const packed = new Uint8Array(read(join(dir, file)));
     const size = pictureSize(packed);
     const hold = holds.get(file) ?? null;
     const group = groupOf(file, codes, hold);
     // What the kit keeps of a picture of the menus, or of one marked over or asked, while it is released: the file itself, byte for byte.
-    return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: KEPT.includes(group) ? packed.length : 0, ...(windows.has(file) ? { [WINDOW_FIELD]: windows.get(file) } : {}) };
+    return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: KEPT.includes(group) ? packed.length : 0, ...(windows.has(file) ? { [WINDOW_FIELD]: windows.get(file) } : {}), ...(lands.has(file) ? { [LAND_FIELD]: lands.get(file) } : {}) };
   });
   // The browser's own pictures that no pack holds are left out of every count (the rule above).
   const byOf = (r) => (r.hold === null ? own.find((o) => o.file === r.file)?.by : undefined);
@@ -458,19 +621,27 @@ export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = la
   const leftOut = all.filter((r) => byOf(r) !== undefined).map((r) => ({ file: r.file, width: r.width, height: r.height, bytes: r.bytes, by: byOf(r) }));
   // The forecast of each land whole (src/app/doorways/picture-forecast.mjs) rides with the measure and judges
   // nothing: it is no part of a sum, of the peak or of a fault. Only the shipped folder itself has one.
-  // The played row rides with the measure too and moves no sum: playedJudged judges it of its own.
-  return { ...sum(rows, plan, codes, page, families, levels), leftOut, forecasts, played };
+  // The played row rides with the measure too and moves no sum: playedJudged judges it of its own. So does the
+  // menus' played row: menusJudged judges it.
+  return { ...sum(rows, plan, codes, page, families, levels), leftOut, forecasts, played, menus };
 }
 
-/** The sums and the faults of a list of rows (kept apart from the files, so a test can hand it rows). */
+/**
+ * The sums and the faults of a list of rows (kept apart from the files, so a test can hand it rows).
+ * THE TWO SIDES (the lead's ruling of Dec 10, 2026, 2:39 PM MT, pr44): the menus and a land are never held
+ * together. THE PEAK is the LANDS' side: the base, the pictures marked over and asked, the kept bytes, the
+ * heaviest land and what the page makes in a ride; the danger line judges it. THE MENUS' side by rule
+ * (`menusBytes`: the same beside the menus and what the page makes while they are shown) holds every picture
+ * of the menus at once, which no page does: it is a told line and judges nothing; the menus' played row
+ * judges that side (`menusJudged`). Until that ruling the peak was the heavier of the two.
+ */
 export function sum(rows, plan = planLine(), codes = landCodes(), page = null, families = familiesOf(), levels = null) {
   const [shown, ride] = PAGE_STATES.map((state) => page?.[state]?.bytes ?? 0);
-  const made = (g) => (g.group === MENUS ? shown : ride);
   // The kept bytes (the menus' files, and the files marked over and asked) are held beside whichever of them
-  // stands; every file's, whatever its window (a window that changes its family keeps what it fetched).
+  // stands; every file's, whatever its window or its land (what was fetched is kept).
   const keptBytes = rows.reduce((n, r) => n + (KEPT.includes(r.group) ? r.kept ?? 0 : 0), 0);
   const keptOf = (group) => rows.reduce((n, r) => n + (r.group === group ? r.kept ?? 0 : 0), 0);
-  /** The sums and the peak of the rows one window can hold. */
+  /** The sums and the two sides of the rows one window can hold with one land's pictures. */
   const reckon = (counted) => {
     const groups = [BASE, OVER, ASKED, MENUS, ...codes].map((group) => {
       const mine = counted.filter((r) => r.group === group);
@@ -482,22 +653,35 @@ export function sum(rows, plan = planLine(), codes = landCodes(), page = null, f
     const of = (group) => groups.find((g) => g.group === group);
     // The pictures marked over and asked can stand beside the menus and beside a land: counted whole with either.
     const beside = { [OVER]: of(OVER).bytes, [ASKED]: of(ASKED).bytes };
-    // The menus and a land are never held together: the heavier of the menus and of each land stands beside the
-    // base, each weighed with what the page itself makes in its state (the menus shown; a ride).
-    const heaviest = [MENUS, ...codes].map(of).reduce((a, b) => (b.bytes + made(b) > a.bytes + made(a) ? b : a));
-    const pageBytes = made(heaviest);
-    return { groups, beside, heaviest, pageBytes, peakBytes: of(BASE).bytes + beside[OVER] + beside[ASKED] + keptBytes + heaviest.bytes + pageBytes };
+    // The heaviest land (the first of equals) stands beside the base in a ride; the menus stand there while they are shown.
+    const heaviest = codes.map(of).reduce((a, b) => (a === null || b.bytes > a.bytes ? b : a), null) ?? { group: null, files: 0, bytes: 0 };
+    const common = of(BASE).bytes + beside[OVER] + beside[ASKED] + keptBytes;
+    const peakBytes = common + heaviest.bytes + ride;
+    const menusBytes = common + of(MENUS).bytes + shown;
+    return { groups, beside, heaviest, pageBytes: ride, peakBytes, menusBytes, standBytes: Math.max(peakBytes, menusBytes) };
   };
-  // The pictures of one window alone (the rule above): each family named is weighed with the rows without the
-  // word and its own, and the one that stands highest is counted (of equals the heavier rows, then the first by name).
-  const named = [...new Set(rows.flatMap((r) => wordOf(r, families) ?? []))].sort();
+  // The pictures of one window alone and of one land alone (the rules above): each family named and each land
+  // named is weighed with the rows without the word and its own, and the pair that stands highest is counted
+  // (by the heavier of its two sides; of equals the heavier rows, then the first by name).
+  const familiesNamed = [...new Set(rows.flatMap((r) => wordOf(r, families) ?? []))].sort();
+  const landsNamed = [...new Set(rows.flatMap((r) => landWordOf(r, codes) ?? []))].sort();
+  const ofFamily = (family) => (r) => family === null || (wordOf(r, families)?.includes(family) ?? true);
+  const ofLand = (land) => (r) => land === null || (landWordOf(r, codes)?.includes(land) ?? true);
+  const worded = (r) => wordOf(r, families) !== null || landWordOf(r, codes) !== null;
+  const bytesOf = (list) => list.reduce((n, r) => n + (r.bytes ?? 0), 0);
+  const tried = (familiesNamed.length > 0 ? familiesNamed : [null]).flatMap((family) => (landsNamed.length > 0 ? landsNamed : [null]).map((land) => {
+    const counted = rows.filter((r) => ofFamily(family)(r) && ofLand(land)(r));
+    return { window: family, land, bytes: bytesOf(counted.filter(worded)), ...reckon(counted) };
+  }));
+  const best = tried.reduce((a, b) => (b.standBytes > a.standBytes || (b.standBytes === a.standBytes && b.bytes > a.bytes) ? b : a));
+  const { groups, beside, heaviest, pageBytes, peakBytes, menusBytes } = best;
   const ownOf = (family) => rows.filter((r) => wordOf(r, families)?.includes(family));
-  const tried = named.map((family) => ({ window: family, files: ownOf(family).length, bytes: ownOf(family).reduce((n, r) => n + (r.bytes ?? 0), 0), ...reckon(rows.filter((r) => wordOf(r, families)?.includes(family) ?? true)) }));
-  const best = tried.length === 0 ? { window: null, ...reckon(rows) } : tried.reduce((a, b) => (b.peakBytes > a.peakBytes || (b.peakBytes === a.peakBytes && b.bytes > a.bytes) ? b : a));
-  const { groups, beside, heaviest, pageBytes, peakBytes } = best;
-  const windows = tried.length === 0 ? null : { counted: best.window, of: tried.map((t) => ({ window: t.window, files: t.files, bytes: t.bytes, peakBytes: t.peakBytes })) };
+  const windows = familiesNamed.length === 0 ? null : { counted: best.window, of: familiesNamed.map((family) => ({ window: family, files: ownOf(family).length, bytes: bytesOf(ownOf(family)), peakBytes: Math.max(...tried.filter((t) => t.window === family).map((t) => t.standBytes)) })) };
+  const ownOfLand = (land) => rows.filter((r) => landWordOf(r, codes)?.includes(land));
+  const lands = landsNamed.length === 0 ? null : { counted: best.land, of: landsNamed.map((land) => ({ land, files: ownOfLand(land).length, bytes: bytesOf(ownOfLand(land)) })) };
   const levelOf = (group) => groups.find((g) => g.group === group)?.level;
   const words = (peakWith) => besideWords(keptBytes, peakWith, { beside, keptOnlyMenus: keptOf(MENUS) === keptBytes, pageBytes, level: levelOf(peakWith) });
+  const menusWords = besideWords(keptBytes, groups.find((g) => g.group === MENUS).files > 0 ? MENUS : null, { beside, keptOnlyMenus: keptOf(MENUS) === keptBytes, pageBytes: shown });
   const faults = [];
   // The table must be of these packs: its whole of a land is the ledger's sum of the land, and no level weighs more.
   const leveled = levels === null || levels === undefined ? null : groups.filter((g) => g.level !== undefined).map((g) => ({ land: g.group, level: g.level, bytes: g.bytes, whole: g.whole }));
@@ -519,12 +703,15 @@ export function sum(rows, plan = planLine(), codes = landCodes(), page = null, f
     if (r[WINDOW_FIELD] !== undefined && r[WINDOW_FIELD] !== null && wordOf(r, families) === null) faults.push(`${r.file}: its pack's ${WINDOW_FIELD} is ${JSON.stringify(r[WINDOW_FIELD])}; the word is a family of the window rule or a list of them (${(families ?? []).join(', ')}): the picture is counted in every window`);
   }
   for (const r of rows) {
+    if (r[LAND_FIELD] !== undefined && r[LAND_FIELD] !== null && landWordOf(r, codes) === null) faults.push(`${r.file}: its pack's ${LAND_FIELD} is ${JSON.stringify(r[LAND_FIELD])}; the word is a land's code or a list of them (${codes.join(', ')}): the picture is counted with every land`);
+  }
+  for (const r of rows) {
     if (r.bytes === null) faults.push(`${r.file}: its header names no size this ledger can read`);
     else if (Math.max(r.width, r.height) > plan.sideMax) faults.push(`${r.file}: ${r.width} by ${r.height} px, wider than the ${plan.sideMax} px a side of ${PLAN} l.${plan.line}`);
   }
   if (peakBytes >= plan.dangerBytes) faults.push(`the peak, ${mb(peakBytes)} MB (${words(heaviest.files > 0 ? heaviest.group : null)}), stands at or over the danger line of ${plan.dangerMb} MB (${PLAN} l.${plan.line})`);
   const peakWith = heaviest.files > 0 ? heaviest.group : null;
-  return { plan, rows, groups, keptBytes, page, pageBytes, peakBytes, peakWith, peakLand: peakWith === MENUS ? null : peakWith, peakWords: words(peakWith), windows, levels: leveled, faults };
+  return { plan, rows, groups, keptBytes, page, pageBytes, peakBytes, peakWith, peakLand: peakWith, peakWords: words(peakWith), menusBytes, menusPageBytes: shown, menusWords, windows, lands, levels: leveled, families, codes, faults };
 }
 
 export const mb = (bytes) => (bytes / BYTES_A_MB).toFixed(1);
@@ -554,6 +741,8 @@ function besideWords(keptBytes, peakWith, { beside = {}, keptOnlyMenus = true, p
 
 /** The rows that carry the word of a window and are not the counted window's: in no sum. */
 const otherWindows = (m) => (m.windows ? m.rows.filter((r) => { const of = wordOf(r, m.windows.of.map((w) => w.window)); return of !== null && !of.includes(m.windows.counted); }) : []);
+/** The rows that carry the word of a land and are not the counted land's: in no sum. */
+const otherLands = (m) => (m.lands ? m.rows.filter((r) => { const of = landWordOf(r, m.lands.of.map((l) => l.land)); return of !== null && !of.includes(m.lands.counted); }) : []);
 const keptRows = (m, group) => m.rows.filter((r) => r.group === group && (r.kept ?? 0) > 0);
 const keptSum = (m, group) => keptRows(m, group).reduce((n, r) => n + r.kept, 0);
 
@@ -567,6 +756,18 @@ function playedLines(m) {
   const canvases = Object.entries(m.played.windows).map(([name, of]) => `${name} ${of.canvas.width} by ${of.canvas.height} px, ${mb(canvasBytes(of.canvas))} MB a buffer`).join(', ');
   const out = [`# ${PLAYED}\twhat a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (${PAGE_RECORD}); it moves no sum and no peak\t${each}\tNOT COUNTED: the canvas's own buffers, the browser's (${canvases}, at ${BYTES_A_PIXEL} bytes a pixel; how many of them the browser holds is UNKNOWN)`];
   if (judged.of !== null) out.push(`# ${PLAYED}\tjudged: ${judged.window} ${mb(judged.of[PLAYED_STATE])} MB beside its land, with the heaviest land (${landWords(judged.land)})\t${mb(judged.bytes)} MB\tof the tripwire of ${TRIPWIRE.mb} MB`);
+  return out;
+}
+
+/** The menus' played row's lines of the ledger: the windows as measured, each judged against the tripwire, and every row never made by name. */
+function menusLines(m) {
+  const judged = menusJudged(m);
+  const each = judged.windows.map((w) => `${w.window} ${mb(w[MENUS_STATE])} MB at ${w.at} (${w.moments} moments)`).join(', ');
+  const out = [`# ${MENUS} ${PLAYED}\twhat the page holds in all at the most with every moment of every screen of the ${MENUS} shown, as the played check measured it (${PAGE_RECORD}); it moves no sum and no peak\t${each}\tJUDGED by window against the tripwire of ${TRIPWIRE.mb} MB: what it held, and the bytes of every row of the ${MENUS} of that window the showing made no picture of (the lines \`${NEVER_MADE}\`), counted as if held: no row passes by a screen not shown`];
+  for (const w of judged.windows) out.push(`# ${MENUS} ${PLAYED}\tjudged: ${w.window} ${mb(w[MENUS_STATE])} MB held in all, and ${w.never.length} of its ${w.files} rows of the ${MENUS} never made, ${mb(w.neverBytes)} MB\t${mb(w.bytes)} MB\tof the tripwire of ${TRIPWIRE.mb} MB`);
+  const never = new Map();
+  for (const w of judged.windows) for (const r of w.never) never.set(r.file, { bytes: r.bytes, windows: [...(never.get(r.file)?.windows ?? []), w.window] });
+  for (const file of [...never.keys()].sort()) out.push(`# ${NEVER_MADE}\t${file}\t${never.get(file).bytes}\t${never.get(file).windows.join(', ')}`);
   return out;
 }
 
@@ -587,15 +788,18 @@ export function ledgerText(m) {
     ...m.rows.map((r) => [r.group, r.file, r.width ?? 'UNKNOWN', r.height ?? 'UNKNOWN', r.bytes ?? 'UNKNOWN', r.kept ?? 0].join('\t')),
     ...(m.leftOut?.length ? [...m.leftOut.map((r) => `# ${LEFT_OUT}\t${r.file}\t${r.width ?? 'UNKNOWN'}\t${r.height ?? 'UNKNOWN'}\t${r.bytes ?? 'UNKNOWN'}\t${r.by}`), `# ${LEFT_OUT}\t${m.leftOut.length} files\t${mb(m.leftOut.reduce((n, r) => n + (r.bytes ?? 0), 0))} MB\t${LEFT_OUT_WHY}`] : []),
     ...(m.windows ? [...otherWindows(m).map((r) => `# ${OTHER_WINDOW}\t${r.file}\t${r.width ?? 'UNKNOWN'}\t${r.height ?? 'UNKNOWN'}\t${r.bytes ?? 'UNKNOWN'}\t${[r[WINDOW_FIELD]].flat().join(', ')}`), `# ${OTHER_WINDOW}\t${otherWindows(m).length} files\t${mb(otherWindows(m).reduce((n, r) => n + (r.bytes ?? 0), 0))} MB\t${WINDOW_WHY}`, ...m.windows.of.map((w) => `# ${WINDOW_FIELD}\t${w.window}\t${w.files} files\t${mb(w.bytes)} MB\t${w.window === m.windows.counted ? 'counted: the heaviest' : 'in no sum'}`)] : []),
+    ...(m.lands ? [...otherLands(m).map((r) => `# ${OTHER_LAND}\t${r.file}\t${r.width ?? 'UNKNOWN'}\t${r.height ?? 'UNKNOWN'}\t${r.bytes ?? 'UNKNOWN'}\t${[r[LAND_FIELD]].flat().join(', ')}`), `# ${OTHER_LAND}\t${otherLands(m).length} files\t${mb(otherLands(m).reduce((n, r) => n + (r.bytes ?? 0), 0))} MB\t${LAND_WHY}`, ...m.lands.of.map((l) => `# ${LAND_FIELD}\t${l.land}\t${l.files} files\t${mb(l.bytes)} MB\t${l.land === m.lands.counted ? 'counted: the heaviest' : 'in no sum'}`)] : []),
     ...m.groups.map((g) => `# sum\t${g.group}\t${g.files} files\t${mb(g.whole ?? g.bytes)} MB`),
     ...(m.levels ?? []).map((l) => `# ${LEVEL_LINE}\t${l.land}\t${l.level}\t${mb(l.bytes)} MB\tthe land's heaviest level by ${LEVELS} (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its ${mb(l.whole)} MB whole`),
     `# kept\tthe files of the ${MENUS}, as fetched\t${keptRows(m, MENUS).length} files\t${mb(keptSum(m, MENUS))} MB`,
     ...[OVER, ASKED].filter((word) => keptRows(m, word).length > 0).map((word) => `# kept\tthe files marked ${word}, as fetched\t${keptRows(m, word).length} files\t${mb(keptSum(m, word))} MB`),
     ...(m.page ? [`# page\tthe textures the page makes itself, as the played check measured them (${PAGE_RECORD})\twith the menus shown ${mb(m.page[PAGE_STATES[0]].bytes)} MB (${m.page[PAGE_STATES[0]].window})\tin a ride ${mb(m.page[PAGE_STATES[1]].bytes)} MB (${m.page[PAGE_STATES[1]].window})`] : []),
     `# peak\t${m.peakWords}\t${mb(m.peakBytes)} MB\tof ${m.plan.dangerMb} MB`,
+    ...(m.menusBytes === undefined ? [] : [`# ${MENUS}\t${m.menusWords}\t${mb(m.menusBytes)} MB\tTOLD, not judged: the sum by rule of the ${MENUS}' side holds every picture of the ${MENUS} at once, which no page does; that side is judged by its played row (the lines \`${MENUS} ${PLAYED}\`), the peak above is the lands' side`]),
     ...(m.played ? playedLines(m) : []),
-    // What the ledger counts beside a land: its peak less the heavier of the menus and a land.
-    ...(m.forecasts ?? []).flatMap((f) => forecastLines(f, { besideBytes: m.peakBytes - (m.groups.find((g) => g.group === m.peakWith)?.bytes ?? 0), dangerMb: m.plan.dangerMb, played: playedOfTripwire(m) })),
+    ...(m.menus ? menusLines(m) : []),
+    // What the ledger counts beside a land: its peak (the lands' side) less the land counted in it.
+    ...(m.forecasts ?? []).flatMap((f) => forecastLines(f, { besideBytes: m.peakBytes - (m.groups.find((g) => g.group === m.peakLand)?.bytes ?? 0), dangerMb: m.plan.dangerMb, played: playedOfTripwire(m) })),
   ];
   return out.join('\n') + '\n';
 }
@@ -731,6 +935,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const faults = [...m.faults];
   if (m.page === null) faults.push(`${PAGE_RECORD} does not exist: the textures the page makes itself are not measured (node tests/doorways/picture-memory-check.mjs --write makes it)`);
   faults.push(...playedJudged(m).faults);
+  faults.push(...menusJudged(m).faults);
   if (check) {
     if (!existsSync(file)) faults.push(`${LEDGER} does not exist`);
     else if (readFileSync(file, 'utf8') !== text) faults.push(`${LEDGER} is not current: make it again`);
@@ -742,6 +947,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const beside = m.peakWith === null ? `the base alone${kept}${own}` : `the base ${mb(of(BASE).bytes)} MB${kept}${own} and ${m.peakWith === MENUS ? 'the menus' : of(m.peakWith).level === undefined ? m.peakWith : `${m.peakWith} by its heaviest level ${of(m.peakWith).level}`} ${mb(of(m.peakWith).bytes)} MB${of(m.peakWith).whole === undefined ? '' : ` (whole ${mb(of(m.peakWith).whole)} MB)`}`;
   console.log(`picture-ledger: ${m.rows.length} pictures under ${SHIPS}/${m.leftOut.length ? ` and ${m.leftOut.length} left out (the browser's own, ${mb(m.leftOut.reduce((n, r) => n + (r.bytes ?? 0), 0))} MB)` : ''}; peak ${mb(m.peakBytes)} MB of ${m.plan.dangerMb} MB (${beside}; the menus ${of(MENUS).files} pictures, ${mb(of(MENUS).bytes)} MB${m.windows ? `, of the pictures of one window alone those of ${m.windows.counted}, the heaviest; ${otherWindows(m).length} of another window in no sum, ${mb(otherWindows(m).reduce((n, r) => n + (r.bytes ?? 0), 0))} MB` : ''}); sheet side at most ${m.plan.sideMax} px (${PLAN} l.${m.plan.line})`);
   { const j = playedJudged(m); if (j.bytes !== null) console.log(`picture-ledger: played: ${j.window} held ${mb(j.of[PLAYED_STATE])} MB beside its land at ${j.of.at}; with the heaviest land (${landWords(j.land)}) ${mb(j.bytes)} MB of the tripwire of ${TRIPWIRE.mb} MB`); }
+  console.log(`picture-ledger: the ${MENUS}' side by rule ${mb(m.menusBytes)} MB (${m.menusWords}; told, not judged)`);
+  { const j = menusJudged(m); for (const w of j.windows) console.log(`picture-ledger: the ${MENUS} played: ${w.window} held ${mb(w[MENUS_STATE])} MB in all at ${w.at} (${w.moments} moments shown); ${w.never.length} of its ${w.files} rows of the ${MENUS} never made, ${mb(w.neverBytes)} MB counted as if held: ${mb(w.bytes)} MB of the tripwire of ${TRIPWIRE.mb} MB`); }
   console.log(`picture-ledger: ${faults.length === 0 ? 'PASS' : 'FAIL'}`);
   process.exit(faults.length === 0 ? 0 : 1);
 }

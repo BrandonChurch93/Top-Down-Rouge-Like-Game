@@ -1,0 +1,47 @@
+{
+  "note": "The fog layer of the World Map (KIT 143, O1425), A WORKING PICTURE, NOT APPROVED: made by code from one take (white on black), made to repeat across and down; its colour runs between the two greys the carried files name for the fog, and its mean cover is theirs. NO ROW OF THE KIT AND NOTHING IN THE PACK: no layout names it; the laying is the screens'. Written by assets-src/ui-kit/fog/make.py; no hand in it.",
+  "take": "original/takes/fog_layer_t1.png",
+  "take_sha256": "3c0aba939479263f651d6c28a6f5d678fa8308acf273469bb8e7a433d78d82f8",
+  "model": "gpt_image_2_6_flare",
+  "status": "not approved",
+  "layer": "fog.layer.png",
+  "size": [
+    1463,
+    824
+  ],
+  "bytes": 906443,
+  "sha256": "9ae2b4b84aceafa95b9904e665e168afe57bd3b43f5234f2fcc85559666686b4",
+  "carried": {
+    "what": "every box `fog layer (white on black) over <land>` of src/ui/layouts/world_map",
+    "boxes": 450,
+    "flat": [
+      126,
+      134,
+      146
+    ],
+    "cover": 0.74,
+    "patches": [
+      172,
+      180,
+      192
+    ]
+  },
+  "cover": {
+    "mean": 0.74,
+    "least": 0.1059,
+    "whole_share": 0.1885,
+    "by": 1.5469
+  },
+  "repeats": {
+    "band": "1 part in 8 of each side",
+    "seam_at_most": 2.0,
+    "rows": {
+      "seam": 0.00801,
+      "inside": 0.00919
+    },
+    "columns": {
+      "seam": 0.00619,
+      "inside": 0.00625
+    }
+  }
+}

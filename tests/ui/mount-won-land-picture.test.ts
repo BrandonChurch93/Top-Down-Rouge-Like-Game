@@ -14,7 +14,10 @@
 //
 // HELD HERE:
 //  1. the seam: the one answer the composer asks (src/ui/item-art.ts `artLaid`) gives the ground of every
-//     carried file of Mount won whose land's row the site holds that row's file, filling its box;
+//     carried file of Mount won whose land's row the MENUS' PACK holds that row's file, filling its box (the
+//     pack alone since the lead's ruling pr60 of Dec 10, 2026, 9:10 PM MT: "the ground of Mount won reads the
+//     menus pack alone"; "lands 2 to 8 keep the stand-in there": since KIT 134 the kit holds `picture.LA2` to
+//     `picture.LA8`, the Resume card's pictures at the card's size, awaited by the card's screens alone);
 //  2. bound and drawn, no ride on hand (as VIEW VICTORY of Main opens it): in the four windows, on the real core,
 //     Mount won of the mount Land 1's lord gives, bound by its binder, tells the painter that file once, filling its box, at the
 //     size its file gives that box (the whole window where the file says `bleed`: the computer, the iPad and
@@ -27,8 +30,8 @@
 //     there src/ui/compose.ts l.1519 leaves out a bleeding ground that holds a picture: so the seam's one line
 //     alone does not draw the land on this road in the three families whose file bleeds it (MEASURED below).
 //  3. guards: the land's row is read from the menus' pack and its file stands on the site; a ground whose row
-//     neither the pack nor the kit holds is told none (the stand-in stays); the mount's own figure on Mount won
-//     is told none (the mount's half: no red).
+//     the pack does not hold is told none (the stand-in stays), the kit holding that row or not (pr60); the
+//     mount's own figure on Mount won is told none (the mount's half: no red).
 // ON 54008e81 BY THE LINES: src/ui/menu-pictures.ts knows the ground of the Land view alone (`GROUND`: the screen
 // `land_view`, the name `backdrop (painted art)`) and says of Mount won "is told neither", so 1 and 2 are red
 // and 3 holds. The cure turns one line of a test of the builder's own, tests/ui/menu-pictures-laid.test.ts ("the
@@ -96,6 +99,8 @@ function rowAddress(name: string): string | undefined {
   const row = register.parts[name];
   return row?.file === undefined ? undefined : addressOf(row.file);
 }
+/** The address of a row's file in the menus' pack alone: what the ground of Mount won reads (the lead's ruling pr60 of Dec 10, 2026, 9:10 PM MT). */
+const packAddress = (name: string): string | undefined => { const sheet = sheets.find((one) => one.name === name); return sheet === undefined ? undefined : PICTURES_AT + sheet.file; };
 const rowOf = (el: LayoutElement): string | undefined => { const id = PICTURED.exec(el.picture ?? '')?.[1]; return id === undefined ? undefined : WHOLE_ROW + id; };
 /** The ground of a file of Mount won: the one thing at its top named as the land's painting. */
 const groundsOf = (elements: readonly LayoutElement[]): LayoutElement[] => elements.filter((el) => el.name.startsWith(GROUND) && el.picture !== undefined);
@@ -189,14 +194,16 @@ describe('OWED O2591, the land\'s half: the guards', () => {
     }
   });
 
-  it('a ground whose row neither the pack nor the kit holds is told none: the stand-in stays; and the mount\'s own figure is told none (the mount\'s half)', () => {
+  it('a ground whose row the menus\' pack does not hold is told none, the kit holding that row or not: the stand-in stays (pr60); and the mount\'s own figure is told none (the mount\'s half)', () => {
     const lacking: Record<string, number> = {};
+    const inKit = new Set<string>();
     let figures = 0;
     for (const held of layoutsOf(SCREEN)) {
       for (const el of groundsOf(held.file.elements)) {
         const row = rowOf(el)!;
-        if (rowAddress(row) !== undefined) continue;
+        if (packAddress(row) !== undefined) continue;
         expect(artLaid(el, held.file.screen_id), `${held.name} ${el.name}`).toBeNull();
+        if (rowAddress(row) !== undefined) inKit.add(row);
         lacking[row] = (lacking[row] ?? 0) + 1;
       }
       for (const el of held.file.elements.filter((one) => one.name.startsWith(FIGURE) && one.picture !== undefined)) {
@@ -205,13 +212,13 @@ describe('OWED O2591, the land\'s half: the guards', () => {
       }
     }
     expect(figures).toBeGreaterThan(0);
-    console.log(`mount-won-land-picture: grounds with no row on the site, told none: ${JSON.stringify(lacking)}; figures told none: ${figures}`);
+    console.log(`mount-won-land-picture: grounds with no row in the menus' pack, told none: ${JSON.stringify(lacking)}; of these rows the kit holds: ${[...inKit].sort().join(', ')}; figures told none: ${figures}`);
   });
 });
 
 describe('OWED O2591, the land\'s half: Mount won draws the picture of its land where the site holds one', () => {
-  it('the seam: the ground of every carried file of Mount won whose land\'s row the site holds is answered that row\'s file, filling its box', () => {
-    const held = layoutsOf(SCREEN).flatMap((one) => groundsOf(one.file.elements).map((el) => ({ one, el, address: rowAddress(rowOf(el)!) }))).filter(({ address }) => address !== undefined);
+  it('the seam: the ground of every carried file of Mount won whose land\'s row the menus\' pack holds is answered that row\'s file, filling its box', () => {
+    const held = layoutsOf(SCREEN).flatMap((one) => groundsOf(one.file.elements).map((el) => ({ one, el, address: packAddress(rowOf(el)!) }))).filter(({ address }) => address !== undefined);
     expect(held.some(({ el }) => rowOf(el) === ROW), `a file of Mount won names ${ROW}`).toBe(true);
     for (const { one, el, address } of held) expect(artLaid(el, one.file.screen_id), `${one.name} ${el.name}`).toEqual({ address, fit: FILLS });
   });

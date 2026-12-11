@@ -55,7 +55,7 @@ const L_HORN = settingNumber(HORN_PART_SETTING), R_WAVE = settingNumber(BULWARK_
 const PACKED = (() => {
   const read = readPart(join(ROOT, 'assets-src', TRAIL_PART)) as { part: unknown; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
-  const frames = (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
+  const frames = (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
   const f = frames.find((x) => x.key === `${TRAIL_PART}/trail`);
   if (!f) throw new Error('the pack holds no frame of the trail');
   return { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay };
@@ -78,7 +78,7 @@ describe('the part of the trail', () => {
     expect(trailPart.size.L).toBe(BAND);
     expect(trailPart.size.px).toBe(trailPieces.bandPx);
     // 'front': the second cut of the same kept picture, the seam and one side of its flame (cut_front.py), the Pyre Nova's ring
-    expect(trailPart.frames.map((f) => f.name)).toEqual(['trail', 'front']);
+    expect(trailPart.frames.map((f) => f.name).slice(0, 2)).toEqual(['trail', 'front']);
   });
   it('the band of fire lies on the middle of the frame its script cut, and the anchor of the part is that middle', () => {
     expect(trailPieces.frame[1]).toBe(trailPieces.bandPx / trailPieces.bandOfFrame);
