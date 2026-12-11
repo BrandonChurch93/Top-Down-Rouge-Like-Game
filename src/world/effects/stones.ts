@@ -188,14 +188,17 @@ function layBolt(sink: WorldSink, f: FrameFacts, x: number, y: number, way: numb
  * the word (`size2`, the step the scene tells): the scene lists the stone "back by the share of its last move
  * not yet shown" (src/scenes/level/model.ts, at the shapes), up to a whole step behind its place, the word is
  * to its place ON the tick, and no share is told here; so in no picture of the tick does a length pass the
- * corner, and in the tick's last picture it ends up to a step short of it. `arc` 0 is "not told or
- * nought": nought is the tick the stone stands on its turn, and `angle` is then still the way it came by, so
- * the trace is laid as before the word. CURED Dec 10, 2026: the word stood in the contract since Dec 6 and
- * this painter did not read it (seen on the strip of the stones in motion: the trace swung whole to the new
- * way a tick after a bounce). What is NOT cured by it: on the tick an edge SETS the stone on itself the rules
- * say nought (src/sim/weapons/rune_stones.ts) and the stone's last move is the set itself, so for that one
- * tick the whole trace lies against that move, on no way the stone flew; and the trace of the way before the corner is gone at once
- * (this painter is told no way but the last), and comes back growing. EACH LENGTH GROWS IN (Dec 10, 2026; kit/FAULTS.md, flicker or pop:
+ * corner, and in the tick's last picture it ends up to a step short of it. THE WORD RESTATED (kit/REQUESTS.md
+ * R228, Dec 10, 2026; the contract at `shape`, T55): `arc` 0 is NOUGHT, the tick of a turn or of the release,
+ * and NO trace is laid behind the stone on that tick; `arc` BELOW 0 is NOT TOLD (its shape says no
+ * `sinceTurn`) and the trace is laid as before the word, by the ticks since the scene first listed it alone.
+ * (Until R228 one value stood for both, "not told or nought", and the trace was laid as before the word on
+ * both; so on the tick an edge SETS the stone on itself, where the rules say nought, src/sim/weapons/
+ * rune_stones.ts, and the stone's last move is the set itself, the whole trace lay against that move, on no
+ * way the stone flew. That tick now lays none.) CURED Dec 10, 2026: the word stood in the contract since
+ * Dec 6 and this painter did not read it (seen on the strip of the stones in motion: the trace swung whole
+ * to the new way a tick after a bounce). What is NOT cured by it: the trace of the way before the corner is
+ * gone at once, now on the tick of the turn itself (this painter is told no way but the last), and comes back growing. EACH LENGTH GROWS IN (Dec 10, 2026; kit/FAULTS.md, flicker or pop:
  * a length stood whole on the tick it first fitted and was not there the tick before): from its near end on it is laid as long as the ground
  * flown gives it, the bolt's own shape at that length (layBolt: its breadth with its length), its foot where the whole length's foot lies and
  * its far end on that ground's end; whole, it is the length it was. Under `flashing` reduced and off no light is added: the paint of each
@@ -206,6 +209,8 @@ function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | un
   if (!bolt || !(item.size2 > 0) || !(strength > 0) || item.stateSince === undefined || sink.now === undefined) return;
   const listed = (sink.now - item.stateSince) * item.size2;
   // one step short of the word: the scene draws the stone up to a step behind its place between two ticks, and the word is to its place ON the tick
+  // R228: nought (the tick of a turn or of the release) lays no trace; below 0 is not told, the trace as before the word
+  if (item.arc === 0) return;
   const told = item.arc > 0 ? Math.max(0, item.arc - item.size2) : listed;
   const flown = told < listed ? told : listed;
   const cos = Math.cos(item.angle), sin = Math.sin(item.angle);

@@ -35,6 +35,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
+import { NOT_JUDGED_WHY } from './not-judged.setup';
 import { SEAM } from '../../tools/playproof.mjs';
 import { checkFile, differenceWords } from '../../tools/lib/replay-run.mjs';
 import { configWindows } from '../../tools/lib/views-read.mjs';
@@ -269,6 +271,9 @@ interface Road {
 let road: Road;
 
 beforeAll(async () => {
+  // On data that is not the MANIFEST's the road is not ridden: its rides would be refused when played again
+  // (row O2013), and every case of this file is skipped with that reason (tests/capture/not-judged.setup.ts).
+  if (NOT_JUDGED_WHY !== null) return;
   const kept = new Map<string, string>();
   const saves = createSaves({ door: memoryDoor(kept) });
   await saves.open();

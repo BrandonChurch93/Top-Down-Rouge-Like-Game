@@ -27,7 +27,7 @@ vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 const SEEN_OF_STONE = 1 / 4;
 // THE CORNER (T55; src/contracts/world.ts at `shape`: "on a flown circle `arc` how far it has flown since its way last turned, in L, to its place on this tick
 // ..., so that a trace behind it lies on no ground past its corner; `arc` 0: not told or nought, as on a circle of no flight, and the trace is then drawn as
-// before the word"). The rules say it on every tick a stone is listed (src/sim/weapons/rune_stones.ts, the word sinceTurn) and the scene hands it on
+// before the word"; so it stood until kit/REQUESTS.md R228, see the clauses of R228 below: 0 is nought now and below 0 is not told). The rules say it on every tick a stone is listed (src/sim/weapons/rune_stones.ts, the word sinceTurn) and the scene hands it on
 // (src/scenes/level/model.ts, at the circle). SEEN on the strip of the stones in motion (assets-src/fx-stone/proof, Dec 10, 2026): the trace swung whole to
 // the new way on the tick after a bounce, over ground the stone had not flown.
 // THE STONE IS DRAWN BEHIND ITS PLACE between two ticks: the scene lists it "back by the share of its last move not yet shown" (src/scenes/level/model.ts, at the
@@ -125,12 +125,32 @@ describe('the Rune Stone\'s trace lies on no ground past the stone\'s last corne
     expect(paint(fly({ arc: FOOT + 2 * STEP * 0.999, size2: 2 * STEP })).length).toBe(0);
     expect(paint(fly({ arc: FOOT + 2 * STEP * 1.001, size2: 2 * STEP })).length).toBe(1);
   });
-  it('`arc` 0 (not told, or nought on the tick the stone stands on its turn, when `angle` is still the way it came by): the trace as before the word; and a stone listed two ticks lays no more than it has flown in them, however far the word says', () => {
-    expect(paint(fly({ arc: 0 })).length).toBe(STONE_TRACE.bits);
-    expect(paint(fly({ arc: 0 }))).toEqual(paint(fly({ arc: 99 })));
+  it('`arc` below 0 (not told; restated for R228, which takes nought out of this clause: nought is held below): the trace as before the word; and a stone listed two ticks lays no more than it has flown in them, however far the word says', () => {
+    expect(paint(fly({ arc: NOT_TOLD })).length).toBe(STONE_TRACE.bits);
+    expect(paint(fly({ arc: NOT_TOLD }))).toEqual(paint(fly({ arc: 99 })));
     expect(paint(lay(line(), stone({ arc: 99 }), BORN + 2))).toEqual(paint(lay(line(), stone(), BORN + 2)));
     expect(reach(lay(line(), stone({ arc: 99 }), BORN + 2), stone().x)).toBeLessThanOrEqual(2 * STEP + 1e-9);
     expect(paint(lay(line(), stone({ arc: 99 }), BORN)).length).toBe(0);
+  });
+});
+// THE WORD RESTATED (kit/REQUESTS.md R228, Dec 10, 2026; src/contracts/world.ts at `shape`, T55: "`arc` 0 on a flown circle: nought, the tick of a turn or of
+// the release, and no trace is laid behind it on that tick. `arc` below 0 on a flown circle: not told (its shape says no `sinceTurn`), and the trace is then
+// drawn as before the word"). Before it one value stood for both ("`arc` 0: not told or nought") and this painter laid the trace as before the word on both; so
+// on the one tick an edge SETS a stone on itself (the rules say nought there, src/sim/weapons/rune_stones.ts) the whole trace lay against the move of that set,
+// on no way the stone flew.
+describe('R228: on a flown stone `arc` 0 is nought and `arc` below 0 is not told', () => {
+  it('`arc` BELOW 0 (not told): the trace is drawn as before the word: whole behind a stone long in flight, the same lengths as behind one told a way longer than the trace; and no more than it has flown since it was listed', () => {
+    expect(paint(fly({ arc: -1 })).length).toBe(STONE_TRACE.bits);
+    expect(paint(fly({ arc: -1 }))).toEqual(paint(fly({ arc: 99 })));
+    expect(paint(lay(line(), stone({ arc: -1 }), BORN + 2))).toEqual(paint(lay(line(), stone({ arc: 99 }), BORN + 2)));
+    expect(paint(lay(line(), stone({ arc: -1 }), BORN)).length).toBe(0);
+  });
+  it('`arc` 0 (NOUGHT: the tick of a turn or of the release): NO length of the trace is laid behind the stone on that tick, paint or light, however long it has been listed; the stone itself is laid as on any other tick', () => {
+    const nought = fly({ arc: 0 });
+    expect(nought.filter((p) => p.frame === BOLT)).toEqual([]);
+    const told = fly({ arc: 99 });
+    expect(told.filter((p) => p.frame === BOLT).length).toBeGreaterThan(0);
+    expect(nought).toEqual(told.filter((p) => p.frame !== BOLT));
   });
 });
 /** PICK: "short" (sheet.py l.45): the whole trace reaches no farther behind the stone than the stone flies in this many of the rules' ticks, a fifth of a second. */
@@ -162,7 +182,9 @@ const R = settingNumber(STONE_PART_SETTING);
 const STEP = settingNumbers('w_runestones_speed_L_s')[0]! / ticksOf(1);
 const BORN = 400;
 const BOLT = STONE_LIGHT_FRAMES.bolt;
-const stone = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'shape', id: 2, x: 5, y: 6, x2: 1, y2: 1, size: R, size2: STEP, angle: 0, arc: 0, facing: 1, look: STONE_LOOK, form: 'base', t: 0.1, value: 0, shape: 'circle', stateSince: BORN, ...over } as WorldItem);
+/** `arc` on a flown circle whose shape says no `sinceTurn` (the contract at `shape`, T55, as kit/REQUESTS.md R228 restates it): any length below 0. The stone of these clauses is not told unless a clause tells it. Until R228 the 0 it carried said the same. */
+const NOT_TOLD = -1;
+const stone = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'shape', id: 2, x: 5, y: 6, x2: 1, y2: 1, size: R, size2: STEP, angle: 0, arc: NOT_TOLD, facing: 1, look: STONE_LOOK, form: 'base', t: 0.1, value: 0, shape: 'circle', stateSince: BORN, ...over } as WorldItem);
 const line = (): WorldPainter => {
   const l = weaponLines(book).find((x) => x.look === STONE_LOOK);
   if (!l) throw new Error('no line for the Rune Stones');

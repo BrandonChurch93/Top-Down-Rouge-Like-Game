@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { ALL, LAND_BEYOND_RIDER, LAND_PLAN, PLAN, apartOf, askOf, firstBossRowOf, landOf, landOfUnit, levelOfWord, levelWordOf, levelsOfUnit, planOf, plannedUnits, unitsAsked, windowsOfUnit } from '../../tools/judged.mjs';
 import * as sim from '../../src/sim/index';
 import { levelFactsOf } from '../../bots/command';

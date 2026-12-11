@@ -75,3 +75,40 @@ The Pyre Nova left `WAITS_ON_A_LOOK` in c0df73e5413f198d2abcdaa5214c36a02a4e26a5
 - `python3 assets-src/fx-pyre/pyre_same.py --out out/work/pyre/cells` on the build of that commit (`node tools/build.mjs` first): it reads `proof/pyre-in-game.measures.json`, draws each of its 112 stills anew on the built page from the sheet's own ride (held by sha256), step and cut, and says a cell SAME or CHANGED by the sha256 of its pixels; it writes the cells and their records in pyre_stills.py's form. MEASURED: SAME 0, CHANGED 112 (the head holds the scene's and the packer's work since the morning).
 - So the sheet was made anew: `python3 assets-src/fx-pyre/pyre_sheet.py out/work/pyre/cells --main 988badfc --rev 2 --head c0df73e5413f198d2abcdaa5214c36a02a4e26a5 --out assets-src/fx-pyre/proof`: eight leaves named "..., rev 2, ..." and `proof/pyre-in-game-rev2.measures.json`. `--rev` and `--head` are new; without them the script writes rev 1's names as before. MEASURED by it: 126 of 128 rings read on 112 stills; the middle's offset from the knight's place worst 17.51 px, mean 3.79 px (0 wanted); covered 0 of 64 (computer), 1 of 48 (phone); against the morning's record the floor's light moved by 0.08 of 255 at the most and a ring's middle by 0.33 px at the most.
 - The cells (177 MB) were removed after the sheet; the rides stand in out/work/pyre/rides (not committed; pyre_ride.mjs makes them again).
+
+## Dec 11, 2026: the ring in two halves (kit/REQUESTS.md R192), `sheet_twice.py`
+
+The scene lists the look pyre_nova's ring twice (the scene builder's 5606db2d8c70d715be5ad53c53f71db285c5ab1c over the contract builder's 88cec70575a9bf4ee7c50d18a04582297dc766f0: the first listing under the marks, the bodies and the knight, the second over them with the contract's word `over`). The painter (`src/world/effects/pyre.ts`, `pyreRing(..., twice)`) lays the far half on the first and the near half on the second. Those two heads do not stand under this branch (781 commits over its main), so the pictures were made with their diff LAID UNCOMMITTED and taken out again; no line of src/scenes or src/contracts is committed here.
+
+- The ride (the old rides of out/work/pyre/rides are of an older data set and are refused): `node assets-src/fx-pyre/pyre_ride.mjs --level LA1.1 --window wide --until 14000 --out out/work/r192/rides` (seed 20261202; the scan's `from` and `until` are the world's ticks, not steps).
+- The two diffs, in a scratch folder: the cure, `git diff 487e35067054e26d22367b89547d53584078338f ffab725d9c75add4b68f6fba50f7cbbaf120b113 -- src > cure2.diff` (md5 deb6afe8605bb28c446e539ce9138bf7); the scene's and the contract's, src and tests of 5606db2d over the main they stand on (dc9fd02d), 325 lines over six files, of which `--include='src/*'` lays three: src/contracts/world.ts, src/scenes/level/kinds.ts, src/scenes/level/model.ts.
+- BEFORE and AFTER, one job after another, never beside a tsc or a packer (the script as it ran for the third ring; the first two rings ran the same with the steps 16 to 57 and 4532 to 4573 into out/work/r192/before and out/work/r192/after, and a `npx tsc --noEmit -p .` with the scene's diff laid: exit 0):
+
+```
+#!/bin/bash
+# R192, a ring with a foe's mark across it: BEFORE (the cure out, uncommitted) and AFTER (the scene's diff laid, uncommitted), one job after another.
+cd /home/user/workspace/dusk-knight
+RIDE=out/work/r192/rides/pyre-la1-1-wide-seed-20261202-none-until-14000.json
+STEPS=$(seq -s, 6492 6533)
+say() { echo "[$(TZ=America/Boise date +%H:%M:%S)] $*"; }
+say "before: the cure out"; git apply -R /tmp/gs/r192/cure2.diff || { say "FAIL apply -R cure"; exit 1; }
+node tools/build.mjs > /tmp/gs/r192/build-before.log 2>&1; B=$?
+if [ $B -eq 0 ]; then node assets-src/fx-pyre/pyre_views.mjs --replay $RIDE --window wide --steps $STEPS --out out/work/r192/before-mark > /tmp/gs/r192/views-before.log 2>&1; V=$?; else V=99; fi
+git apply /tmp/gs/r192/cure2.diff || { say "FAIL apply cure back"; exit 1; }
+say "before: build $B views $V; the cure back in"
+[ $B -eq 0 ] && [ $V -eq 0 ] || exit 1
+say "after: the scene's diff in"; git apply --include='src/*' /tmp/gs/r192/scene-over.diff || { say "FAIL apply scene"; exit 1; }
+node tools/build.mjs > /tmp/gs/r192/build-after.log 2>&1; B=$?
+if [ $B -eq 0 ]; then node assets-src/fx-pyre/pyre_views.mjs --replay $RIDE --window wide --steps $STEPS --out out/work/r192/after-mark > /tmp/gs/r192/views-after.log 2>&1; V=$?; else V=99; fi
+git apply -R --include='src/*' /tmp/gs/r192/scene-over.diff || { say "FAIL apply -R scene"; exit 1; }
+say "after: build $B views $V; the scene's diff out"
+node tools/build.mjs > /tmp/gs/r192/build-clean.log 2>&1; say "clean build $?"
+git -c status.renames=false status --short | cut -c1-100
+say "DONE"
+```
+
+- It must end with the tree clean but for `dist` (`git -c status.renames=false status --short`), and `dist` holding the build of the head itself.
+- Look first: `python3 -u assets-src/fx-pyre/sheet_twice.py --ride out/work/r192/rides/pyre-la1-1-wide-seed-20261202-none-until-14000.scan.json --before out/work/r192/before,out/work/r192/before-mark --after out/work/r192/after,out/work/r192/after-mark --rings "16:the knight alone,4532:the knight at the gallop among bodies,6492:a foe's mark across the ring" --head ffab725d --scene 5606db2d --main 57b00891 --look <a scratch folder>`; then write `faults/twice.txt` (the script refuses to write a sheet without it); then the same without `--look`: six leaves and `proof/pyre-twice-measures.json`.
+- The script proves before it writes: every still at the ride's own step and tick; the two sets not one; where they differ measured on the stills (the px that changed, how many at or under the row of the ring's middle, the highest over it, the px in the knight's own circle); the line of a foe's danger mark by the plan's own colour (the column `Bright interior motion` of the row `default` of the plan's table of `danger_mark_palette`, read from src/data/plan-tables/GAME-PLAN-settings.json): how many px of it no longer hold the colour AFTER and by how much.
+- The stills (out/work/r192, not committed) can go once the round has landed.
+
