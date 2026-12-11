@@ -385,6 +385,16 @@
 // (Dec 10, 2026, 11:57 PM MT, the keeper's mail: their rows are O2991, FAIL_APART, and O2992, FAIL_FIRST, the
 // owner of both the enemies' builder by the lead's pm238 (g); `lifts` is set to them.)
 //
+// ADDED (Dec 11, 2026, the contract builder, on agent/contract-rides-b00cf over e508bb28, by the rule above, TO ADD
+// A SKIP): 2 places new, two `it.fails` of tests/sim/integration/crow-sweep-ride.test.ts, both a fault of the
+// Carrion Crow-Swarm's hand on the real loop against the contract's E15 of a body's act ("`until` the tick it
+// ends", src/sim/contract/types.ts, EnemyAct), mailed to the lead and to the enemies' builder; their row of
+// work/OWED.md is the keeper's to write, so `lifts` is UNKNOWN until it has a number. FAIL_TELL: a crow's tell
+// names the step its band goes live as its end and its strike begins on the band's launch, steps before
+// (src/sim/enemies/crow.ts, `think`, the tell's `k.until = band.liveAt`). FAIL_PAST: after its band's last step
+// a crow's recovery goes on naming that step as its end, a step already past (the same hand: no `until` is
+// written where the recovery begins). Whoever cures one takes its mark and its row out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -453,6 +463,8 @@ export const KEPT = [
   { file: 'tests/sim/enemies/elites/glamour-pair.test.ts', how: 'describe.runIf', name: 'the pair: the Huntsman carries the land\\\'s Fae Glamour (ENEMIES-elites.md l.437 to l.441)', owner: 'enemies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/enemies/elites/glamour-pair.test.ts', how: 'describe.runIf', name: 'until the rule names him (src/sim/enemies/glamour.ts, its owner\\\'s list): the Spear-Vault is the plain rush', owner: 'enemies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/enemies/mark-none.test.ts', how: 'it.todo', name: 'ENEMIES-behaviours.md l.169: a body of the form giant with the Shield Shove lays the cone of l.169 as its mark, if a giant ever comes through bodyDef', owner: 'enemies_builder', lifts: 'none: no open row and no event of the contract lifts it; it turns into a test on a lead\'s order that gives a body of the form giant to the enemies\' module, spawned through enemies.spawn (the enemies builder\'s word by mail, Dec 6, 2026, 10:09 PM MT; today every giant is added and played by the boss\'s own kit)' },
+  { file: 'tests/sim/integration/crow-sweep-ride.test.ts', how: 'it.fails', name: 'it.fails(FAIL_TELL, () => {', owner: 'contract_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/integration/crow-sweep-ride.test.ts', how: 'it.fails', name: 'it.fails(FAIL_PAST, () => {', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/events-held.test.ts', how: 'it.todo', name: 'when the director\'s rev has landed: by level of the first land on the real field, an open level holds every event (not held 0)', owner: 'enemies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/events-held.test.ts', how: 'it.todo', name: 'when the director\'s rev has landed: on a walled level the gold runner\'s event starts 0 times and is said not held, \'walled\'', owner: 'enemies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005: the rider reaches the fight and meets more than one opening', owner: 'contract_builder', lifts: 'UNKNOWN' },
