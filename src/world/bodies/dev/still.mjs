@@ -8,6 +8,7 @@
 //                                                      and of its elite alone at the window's size
 //   --windows wide,ipad   only the windows named     --seed 2   another seed (1 where none is given)     --at 60   another second
 //   --out out/work/x      another folder under out/ for what it writes
+//   --packed              the packs under <out>/pack are of this tree already: the packer is not run again (a second run of one tree)
 //   --row computer        the run in that cap row and not in the window's own (dev/rows.mjs: the wide window rides
 //                         computer, the iPad ipad, both phones phone, as the game's own run does): a control
 //   --probe 30,45,60      only says, for each second named, how many of each painted body stand in the view, which way
@@ -103,7 +104,9 @@ const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
 // The packs: the sheets' packer (pipeline/art/pack.mjs, /root/sheets_builder's), told to write under out/work/.
 const PACKER = 'pipeline/art/pack.mjs';
 if (!existsSync(at(PACKER))) { console.error(`bodies still: ${PACKER} is not in this tree yet (it is on agent/world-sheets); the stills need the packs it makes`); process.exit(1); }
-const packed = spawnSync(process.execPath, [at(PACKER), '--src', 'assets-src', '--out', `${OUT}/pack`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
+// --packed: the packs under <out>/pack are of this tree already (a run before this one made them): the packer is not run again
+if (a.packed !== undefined && !existsSync(at(`${OUT}/pack/la1/pack.json`))) { console.error(`bodies still: --packed, and there is no pack under ${OUT}/pack`); process.exit(1); }
+const packed = a.packed !== undefined ? { status: 0, stdout: `pack: --packed, the packs of ${OUT}/pack as they lie\n`, stderr: '' } : spawnSync(process.execPath, [at(PACKER), '--src', 'assets-src', '--out', `${OUT}/pack`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 process.stdout.write(packed.stdout);
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
 
@@ -206,7 +209,8 @@ try {
       const b = (await page.evaluate(() => window.bodiesDev.bodies)).find((x) => x.part === a.part);
       if (!b) throw new Error(`--play: "${a.part}" is no painted body`);
       const win = { widthPx: width, heightPx: height, capRow: row };
-      // --tick walk,burst: those clips are stilled at every tick (a gait judged tick by tick), the others every --every
+      // --tick walk,burst: those clips are stilled at every tick (a gait judged tick by tick; `card` for an attack
+      // with a key that stands under --every ticks: the Boar Raider's strike-3, row O421), the others every --every
       const byTick = typeof a.tick === 'string' ? a.tick.split(',') : [];
       const steps = (total, clip) => { const e = byTick.includes(clip) ? 1 : every; return Array.from({ length: Math.ceil(total / e) }, (_, i) => i * e); };
       const card = b.hook.tell + b.hook.strike + b.hook.recovery;
@@ -217,11 +221,11 @@ try {
         ...(b.clips.burst > 0 ? { burst: [...steps(b.clips.burst, 'burst'), b.clips.burst].map((t) => ({ burst: t })) } : {}),
         // --tell: the card's stills stop at the release (a body whose part holds no key of the strike: the Siege
         // Sapper, whose body is gone at the blast; tests/world/bodies/keys.test.ts, BLAST_OWED)
-        card: [...new Set(a.tell === true ? [...steps(b.hook.tell), b.hook.tell - 2, b.hook.tell - 1] : [...steps(card), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
-        death: [...steps(b.clips.death), b.clips.death - 1].map((t) => ({ death: t })),
-        hit: steps(b.clips.hit).map((t) => ({ hit: t })),
-        arrival: steps(b.clips.arrival).map((t) => ({ arrival: t })),
-        idle: steps(b.clips.idle).map((t) => ({ idle: t })),
+        card: [...new Set(a.tell === true ? [...steps(b.hook.tell, 'card'), b.hook.tell - 2, b.hook.tell - 1] : [...steps(card, 'card'), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
+        death: [...steps(b.clips.death, 'death'), b.clips.death - 1].map((t) => ({ death: t })),
+        hit: steps(b.clips.hit, 'hit').map((t) => ({ hit: t })),
+        arrival: steps(b.clips.arrival, 'arrival').map((t) => ({ arrival: t })),
+        idle: steps(b.clips.idle, 'idle').map((t) => ({ idle: t })),
       };
       const GROUNDS = [['flat', null], ...Object.keys(floors).map((f) => [f, f])];
       if (typeof a.clips === 'string') {

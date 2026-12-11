@@ -8,6 +8,44 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 11, 2026, 11:02 AM MT, ROW O421 READ ANEW AT THE GAME'S SIZE, AND THE TEST OF ROW O2504 (the lead's bod203 of 10:27 AM: thirteen rows, O421 first). Working minutes 11,598. Takes none.
+
+- THE ROWS: the keeper's `work/OWED.md` rev 298 at `agent/phase2-map` 47e0541d, section 2.1: O421, O789, O1022, O1216, O1242, O1534, O1607, O1995, O2445, O2504, O2587, O2764, O2833.
+- MY LINES TO THE KEEPER, sent 10:33 AM: O2764, O2445, O2833, O2587 close; O789, O1216, O1242, O1534 close when the sixth lands; O1995: my picks of Dec 11, 12:29 AM stand; O2504: the pick stands, its test on this head; O421: this entry; O1022 and O1607 need takes.
+- MY SLIPS: that mail to the keeper was stamped "10:40 AM" while the clock read 10:33 AM; and it wrote "1:3x AM" for my O2833 line (this record, the entry of that row). No clock was read before the stamp. Both said to the keeper with my next line.
+- BUILT, no take, no picture generated:
+  - `src/world/bodies/dev/still.mjs`: `--packed` (the packer is not run again where `<out>/pack/la1/pack.json` stands); `--tick` takes every clip (`card`: an attack with a key that stands under `--every` ticks).
+  - `assets-src/body-common/keys-read-proof.py`: every key of a part once, as its painter draws it, 100 percent on land 1's painted floor at its palest and its darkest place, the palest again at 300 percent; stops where a body reaches the side of its still or a sheet is over 3 MB (pages); names the keys the play never laid.
+  - `tests/world/bodies/ice-tint.test.ts` (O2504), 2 tests: the tint is `iceBlock().rgb` whole; a level drawn in it is never lighter than itself nor than the wash at `ICE.fill * GLASS.wash` and `ICE.fill * GLASS.washOnMark`. RED CONTROL, MEASURED: `iceTint` set to white: 1 failed, 1 passed; restored: 2 passed.
+- SHEETS, 9, JPEG 92, each under 3 MB, main 57b00891 in each name (the main under my line), seed 20261202:
+  - `assets-src/body-la1-boar-raider/proof/`: computer 2922x1368 (989,687 B), upright phone 2912x1939 (1,310,485 B).
+  - `assets-src/body-la1-gargoyle-hound/proof/`: computer 2887x1414 (959,311 B), upright phone 2772x1934 (1,241,895 B).
+  - `assets-src/body-la1-boar-raider-elite/proof/`: computer, 3 pages, 2392x4454, 2392x4454, 2392x3024 (2,661,934 B, 2,610,181 B, 1,620,261 B).
+  - `assets-src/body-la1-gargoyle-hound-elite/proof/`: computer, 2 pages, 2282x4564 each (2,526,245 B, 2,377,351 B).
+  - each folder: `keys-read.json` (the keys, their clip and tick, the sha256 of each still).
+- MEASURED by the script: keys laid 23 (Boar Raider), 23 (Gargoyle Hound), 31 and 31 (their elites); keys of part.json never laid 0 (the 109 of each elite's parts apart are laid together as the whole key); no still is the still of the key before it. The Boar Raider's `strike-3` stands under 3 ticks: laid only with `--tick card`.
+- THE READING: computer window, 100 and 300 percent, every key. STATED (my eye; no test holds a look). Kinds of `kit/FAULTS.md`.
+- SEEN AT 100 PERCENT, each sits in a painted key and needs a take:
+  1. Gargoyle Hound elite `strike-4` (card ticks 63 to 68): the tail lies on the haunch; at 100 percent the hound has no tail for those ticks, between `strike-3` and `recovery-1`. Flicker or pop.
+  2. Gargoyle Hound elite `windup-4` (ticks 42 to 50): the tail is a straight rod as long as the body. One thing reads as another.
+  3. Gargoyle Hound elite `hit-2`: the tail stands upright, as tall as the body. Flicker or pop.
+  4. Boar Raider elite `strike-2` to `strike-3` (tick 48 to 49): the buckler goes from before the hip to behind the shoulder in 1 tick. Flicker or pop. The regular the same between `strike-1` and `strike-2` (tick 42 to 44).
+  5. Boar Raider elite walk: `move-4`, `move-5`, `move-6` are `move-1`, `move-2`, `move-3` again to the eye; the same leg leads both strides. Motion that stutters.
+  6. Boar Raider elite `hit-2`: a leg lifted to the hip and the buckler over the head; reads as a kick. One thing reads as another, mild.
+  7. Gargoyle Hound elite `arrival-3`: stands taller than `arrival-2` and `arrival-4`. Flicker or pop, mild.
+- SEEN AT 300 PERCENT ONLY:
+  8. Gargoyle Hound elite `death-1`: a dark line from the wing's root across the shoulder. Visible seam.
+  9. Boar Raider elite `move-5`, `move-6`: the rim's outer dark line breaks along the straight side of the buckler. Visible seam. NEW.
+  10. The elites' walk keys are softer than their idle keys. Blurry.
+- NOT SEEN AS A FAULT at either size: the Gargoyle Hound's `death-3` and `death-4` close (one body that settles); the Boar Raider elite's `death-4` buckler (the heap reads as a fallen boar on its buckler); the hind foot of `strike-4`; the smear under the snout of `windup-2`; a leg that ends in a closed stump; the hound's attack wings larger or paler; the regulars' walk keys soft (a regular is evenly soft at its size).
+- WITHDRAWN: I saw the Boar Raider elite's `death-1` paler than its neighbours. MEASURED mean of the key 87.0, 55.5, 43.6; the 31 keys run 79.2 to 95.6 in red: inside the range. No fault of tone.
+- MOOT: the ivory edge that whitens the hound's tail (no pale line on a regular body since the black outline).
+- NO CURE BY CODE FOUND for 1 to 10. 9 is a line of 1 px between pixels: not cured, a player does not see it.
+- NOT LOOKED AT: the upright phone key by key (the regulars' sheets seen reduced only; the elites' phone pages, 7, made in scratch and not kept: 15.6 MB); iPad, sideways phone; anything that moves (the head that slides, the rim while a body fades, the second cut's tell, the stand-in marks over a body: these need a level played on today's main); the keys beside EN1-1 and EN1-2.
+- PICKS (RULE 24, inside my piece): one still a key, at the first tick its clip lays it; the elites' phone pages not committed (the disk); O2504 the tint stays (the lead's ruling of Dec 6, 6:58 AM: "the veil laid so that the edge stays dark").
+- TAKES TO ASK OF THE LEAD, model `gpt_image_2_6_flare`, 6 at most: Gargoyle Hound elite strike, windup, hit (faults 1, 2, 3); Boar Raider elite strike, walk, hit (4, 5, 6). Made so far, kept: Hound elite 17, 8; Boar elite 7, 6. With them O1022 (Chime-Staff) and O1607 (Siege Sapper's blast keys).
+- NOT RUN: the whole npm test; a level played. The measures of this head: the entry over this one.
+
 ## Dec 11, 2026, 9:20 AM MT, THE TWO NAMES OF RULED GO WITH THE GIANTS PAINTER'S HEAD (the lead's bod201 of 9:12 AM). Working minutes 11,494. Takes none.
 
 - RULED (bod201): body-la1-battering-rammer-tougher (gp195, Dec 11, 4:17 AM MT) and body-la1-ironclad-captain (bod193, Dec 11, 5:28 AM MT) come into RULED of tests/world/bodies/baked.test.ts by ONE commit of the giants painter on his line, in the cut of the seventh. I write nothing of it on my line. It amends bod199 for the two names alone.
