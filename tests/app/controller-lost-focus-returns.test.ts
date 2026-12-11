@@ -15,26 +15,28 @@
 // second. His controller dies: CONTROLLER LOST. He presses a button to clear it. The hand is there again and
 // the ring stands on the FIRST card; his next Confirm picks a card he did not choose. The same on the Pause
 // (the focus stood on SETTINGS, it stands on the tab BUILD), on the Restart confirm (it stood on RESTART, it
-// stands on CANCEL), on the Leave prompt, the End the run confirm and the Banish confirm.
+// stands on CANCEL), on the Leave prompt, the End the run confirm and the Banish confirm. And on the Revive
+// prompt: he had walked to FALL, the ring stands on RISE AGAIN, and his next Confirm spends a revive.
 //
 // WHAT IS ASKED, in each cell of tests/app/pause-page.ts (a keyboard alone on every window of the showcase, a
 // controller alone on every window with touch), over a Level Up hand, the Banish confirm of that hand, the
-// Pause, the Leave prompt, the End the run confirm and the Restart confirm, the prompt cleared by Confirm
-// and, on a page of its own, by Back:
+// Pause, the Leave prompt, the End the run confirm, the Restart confirm and the Revive prompt (l.322 names it
+// among the overlays a controller is lost over), the prompt cleared by Confirm and, on a page of its own, by
+// Back:
 //   the focus is walked a step at a time through the screen; at each stop that is not the control the focus
 //   first stood on, the controller is lost and the prompt cleared by one fresh press: the focus is owed to
 //   the control it stood on before.
 // THE CONTROLS, green before and after: under the prompt RESUME alone has the focus; the one press clears it;
 // the very screen that stood stands again (its id and its moment) and the rules have not moved (the state's
 // hash); and each screen was walked to a stop or more.
-// NOT HELD HERE: a chest, an evolution, a fusion and the Revive prompt (one control or none takes the focus
-// there today); a click or a tap; what is attached changing at the loss (the page's own telling of a
+// NOT HELD HERE: a chest, an evolution and a fusion (one control takes the focus there); a click or a tap; what is attached changing at the loss (the page's own telling of a
 // controller gone and come back, src/app/game.ts, is not reached under Node: here the same device walks,
 // loses and clears); the Settings, Remap keys and the Credits opened from a Pause, where no prompt shows
 // until the Pause stands again; the ring drawn; a built page.
 //
 // No control is typed but the roads: the Pause's rows and the tool of the hand as tests/app/prompt-over.ts and
-// tests/app/controller-lost-freeze.test.ts press them, and the prompt's own RESUME. The keys are the keyboard's
+// tests/app/controller-lost-freeze.test.ts press them, the lethal hit by this test's hand with the revives of
+// the data left (tests/app/revive-patch-follows.test.ts), and the prompt's own RESUME. The keys are the keyboard's
 // own names (W3C UI Events, KeyboardEvent.code); the buttons are those the app's reader reads as the intent.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -44,11 +46,12 @@ import type { PadLike } from '../../src/app/inputs/gamepad';
 import { Focus, listens, tabbed, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';
 import { keyIntent } from '../../src/app/inputs/keyboard';
+import { settingNumber } from '../../src/data/index';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { composed, makeCore, stepTo, toHand } from './helpers';
 import { CELLS, CONTROLLER, KEYBOARD, PAUSE } from './pause-page';
 
-/** The limit of a test of this file: it rides the loop to a hand twice and to a Pause four times, and loses the controller at every stop of each. */
+/** The limit of a test of this file: it rides the loop to a hand twice, to a Pause four times and to a Revive prompt once, and loses the controller at every stop of each. */
 const TEST_MS = RIDES_LOOP_MS;
 type Device = (typeof CELLS)[number]['device'];
 const LOST = 'controller_lost';
@@ -63,6 +66,19 @@ type Clear = (typeof CLEARS)[number];
 
 const hand = (window: string): Core => { const core = makeCore(window); toHand(core); return core; };
 const paused = (window: string): Core => { const core = makeCore(window); core.act(RIDE); core.step(); core.act(PAUSE); stepTo(core, PAUSE); return core; };
+/** The Revive prompt of a ride just begun, its buttons taking a press (the overlay's own `inputFrom`, as `toHand` waits a hand's). */
+const fallen = (window: string): Core => {
+  const core = makeCore(window);
+  core.act(RIDE);
+  core.step();
+  const state = core.state()!;
+  state.rider.reviveLeft = settingNumber('revive_charges');
+  state.rider.hp = 0;
+  stepTo(core, 'revive_prompt');
+  const overlay = core.state()!.run.overlay!;
+  while (core.state()!.run.gateTick < overlay.inputFrom) core.step();
+  return core;
+};
 const then = (core: Core, control: string, screen: string): Core => { core.act(control); stepTo(core, screen); return core; };
 const firstCard = (core: Core): string => composed(core).controls.find((c) => c.enabled && c.id.startsWith(CARD))!.id;
 /** The screens a controller is lost over, each with the road to it. */
@@ -73,6 +89,7 @@ const UNDER: readonly { name: string; screen: string; make: (window: string) => 
   { name: 'the Leave prompt', screen: 'leave_prompt', make: (w) => then(paused(w), 'run.pause.leave', 'leave_prompt') },
   { name: 'the End the run confirm', screen: 'end_run_confirm', make: (w) => then(then(paused(w), 'run.pause.leave', 'leave_prompt'), 'run.pause.leave_end_btn', 'end_run_confirm') },
   { name: 'the Restart confirm', screen: 'restart_confirm', make: (w) => then(paused(w), 'run.pause.restart', 'restart_confirm') },
+  { name: 'the Revive prompt', screen: 'revive_prompt', make: fallen },
 ];
 const pad = (down: readonly number[] = []): PadLike =>
   ({ connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: Math.max(...Object.values(PAD)) + 1 }, (_, i) => ({ pressed: down.includes(i) })) });
