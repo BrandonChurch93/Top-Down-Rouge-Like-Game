@@ -113,13 +113,14 @@ const bowling = (f: F) => own(f).attack === 'roll' && (own(f).phase === 'tell' |
  * The loop as it stands, to the tick the next Censer Bowl has burst at its lane's end: the knight in the
  * ring's middle until the lane locks on him, then beside the lane's middle, clear of it (on its left, or
  * with a `side` below nothing on its right). `each` is called on every tick. Gives the tick of the burst (the first tick of the bowl's recovery).
+ * `wait`: where the knight waits for the lock instead of the middle (the lane then runs from him to there).
  */
-function bowl(f: F, each: () => void = () => {}, side = CLEAR): number {
+function bowl(f: F, each: () => void = () => {}, side = CLEAR, wait: (f: F) => Vec = middle): number {
   const from = bowls(f).length;
   until(f, () => {
     if (bowls(f).length > from && own(f).attack === 'roll' && own(f).phase === 'recovery') return true;
     each();
-    rideTo(f, bowling(f) && lane(f).length > [].length ? by(f, HALF, side) : middle(f));
+    rideTo(f, bowling(f) && lane(f).length > [].length ? by(f, HALF, side) : wait(f));
     return false;
   }, 'the burst of a Censer Bowl');
   return now(f);
@@ -776,5 +777,135 @@ describe('the haul-back\'s shape, one for the rider and for the picture (the lea
         expect(touched(off(NEAR)), `share ${share}, side ${side}: just outside`).toBe(false);
       }
     }
+  });
+});
+
+// What follows was found by turning lines of the signature (the sweep of Dec 10, 2026): with the knight in
+// the ring's middle the lane lies down one axis of the floor, and every scene above asked a chain that lay so.
+describe('Snag the Chain, with the chain lying as the fight leaves it: off the floor\'s axes, crossed in long strides, at its very end, in a second loop', () => {
+  /** A place to wait for the lock that is off both of the floor's axes through him: aside of the middle by two shares of the ring that differ. */
+  const aside = (f: F): Vec => ({ x: middle(f).x + f.fight.ring!.r * HALF * HALF, y: middle(f).y + f.fight.ring!.r * HALF });
+  /** The Bearer after a Censer Bowl whose lane lies off both axes. */
+  function slanted(side = CLEAR): F {
+    const f = bearer();
+    bowl(f, () => {}, side, aside);
+    const l = lane(f);
+    expect(Math.abs(l.x1 - l.x0)).toBeGreaterThan(END);
+    expect(Math.abs(l.y1 - l.y0)).toBeGreaterThan(END);
+    return f;
+  }
+
+  it('a chain off the floor\'s axes is crossed as any: one stride over its middle snags, from either side', () => {
+    for (const side of [CLEAR, -CLEAR]) {
+      const f = slanted(side);
+      const h = haul(f);
+      rideTo(f, by(f, HALF, side));
+      tick(f);
+      expect(sign(f).snags, `side ${side}`).toBe([].length);
+      expect(chainOf(f.fight), `side ${side}`).toEqual({ x0: lane(f).x0, y0: lane(f).y0, x1: lane(f).x1, y1: lane(f).y1 });
+      rideTo(f, by(f, HALF, -side));
+      tick(f);
+      expect(sign(f).snags, `side ${side}`).toBe([f].length);
+      expect(h.phase, `side ${side}`).toBe('spent');
+    }
+  });
+
+  it('a chain off the floor\'s axes: riding its whole length on one side, round the censer\'s end, and behind his hand cross nothing', () => {
+    for (const side of [CLEAR, -CLEAR]) {
+      const along = slanted(side);
+      rideTo(along, by(along, [].length, side * NEAR));
+      tick(along);
+      ride(along, by(along, [along].length, side * NEAR));
+      expect(sign(along).snags, `along, side ${side}`).toBe([].length);
+      expect(haul(along).phase, `along, side ${side}`).toBe('tell');
+      for (const past of [[NAME].length + HALF / FEW, -HALF / FEW]) {
+        const f = slanted(side);
+        const h = haul(f);
+        ride(f, by(f, past, side));
+        ride(f, by(f, past, -side));
+        ride(f, by(f, HALF, -side));
+        expect(now(f), `past ${past}, side ${side}`).toBeLessThan(h.liveAt);
+        expect(sign(f).snags, `past ${past}, side ${side}`).toBe([].length);
+        expect(h.phase, `past ${past}, side ${side}`).toBe('tell');
+      }
+    }
+  });
+
+  it('a long stride is judged where it meets the chain\'s line: from behind his hand to far along the other side it meets the chain and snags; from beside the chain to far past the censer on the other side it meets the line past the censer and snags nothing', () => {
+    const short = HALF / FEW;
+    const wide = CLEAR + CLEAR;
+    const straight = (): F => {
+      const f = bearer();
+      bowl(f);
+      return f;
+    };
+    for (const make of [straight, () => slanted()]) {
+      // From behind his hand, a little, to nearly the lane's whole length along: the meeting lies well inside the chain.
+      const inside = make();
+      rideTo(inside, by(inside, -short, wide));
+      tick(inside);
+      expect(sign(inside).snags).toBe([].length);
+      rideTo(inside, by(inside, [NAME].length - short, -wide));
+      tick(inside);
+      expect(sign(inside).snags).toBe([inside].length);
+      // From beside the chain, just short of the censer, to well past it: the meeting lies past the censer.
+      const outside = make();
+      rideTo(outside, by(outside, [NAME].length - short, wide));
+      tick(outside);
+      rideTo(outside, by(outside, [NAME].length + short + short + short, -wide));
+      tick(outside);
+      expect(sign(outside).snags).toBe([].length);
+      expect(haul(outside).phase).toBe('tell');
+    }
+  });
+
+  it('a knight who stops on the chain\'s far end, where the censer lies, and rides on to its other side has crossed it: the censer\'s end is the chain\'s', () => {
+    const f = bearer();
+    bowl(f);
+    const on = { x: lane(f).x1, y: lane(f).y1 };
+    rideTo(f, on);
+    tick(f);
+    rideTo(f, on);
+    tick(f);
+    expect(sign(f).snags).toBe([].length);
+    rideTo(f, by(f, [NAME].length - NEAR, -NEAR));
+    tick(f);
+    expect(sign(f).snags).toBe([f].length);
+  });
+
+  it('a Rise again while the lane is filling: a stride over the chain on the very next tick snags nothing and leaves him not open', () => {
+    const f = bearer();
+    bowl(f);
+    const h = haul(f);
+    rideTo(f, f.state.rider.pos);
+    tick(f);
+    expect(sign(f).haul).not.toBeNull();
+    f.role.rest(f.state, f.ctx, f.fight, f.body, n(f, TELL));
+    expect(h.phase).toBe('spent');
+    rideTo(f, by(f, HALF, -CLEAR));
+    tick(f);
+    expect(sign(f)).toMatchObject({ haul: null, snags: [].length, owed: false });
+    expect(f.fight.open).toBe(false);
+  });
+
+  it('a second loop: after a snag the next Censer Bowl leaves a haul-back of its own, found as the hazard laid for it and no older one, and a crossing snags it too', () => {
+    const f = bearer();
+    bowl(f);
+    const first = haul(f);
+    ride(f, by(f, HALF, -CLEAR));
+    expect(sign(f).snags).toBe([f].length);
+    expect(first.phase).toBe('spent');
+    bowl(f);
+    const second = haul(f);
+    expect(second.id).not.toBe(first.id);
+    expect(second.phase).toBe('tell');
+    rideTo(f, by(f, HALF, CLEAR));
+    tick(f);
+    expect(sign(f).haul).toMatchObject({ id: second.id, liveAt: second.liveAt, endAt: second.endAt });
+    expect(chainOf(f.fight)).not.toBeNull();
+    rideTo(f, by(f, HALF, -CLEAR));
+    tick(f);
+    expect(sign(f).snags).toBe([first, second].length);
+    expect(second.phase).toBe('spent');
   });
 });
