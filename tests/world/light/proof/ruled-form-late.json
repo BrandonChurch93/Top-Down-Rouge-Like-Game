@@ -337,24 +337,24 @@
    "cost": {
     "today": {
      "n": 15,
-     "median": 308.2999999523163,
-     "least": 282.60000002384186,
-     "most": 418.40000009536743,
+     "median": 293.2999999523163,
+     "least": 283.60000002384186,
+     "most": 339.89999997615814,
      "beginMedian": 0
     },
     "light": {
      "n": 15,
-     "median": 341,
-     "least": 325.7999999523163,
-     "most": 389.2999999523163,
-     "beginMedian": 0.40000009536743164
+     "median": 337.60000002384186,
+     "least": 328.10000002384186,
+     "most": 381.89999997615814,
+     "beginMedian": 0.5
     },
     "fallback": {
      "n": 15,
-     "median": 290,
-     "least": 285.7999999523163,
-     "most": 372.60000002384186,
-     "beginMedian": 0.20000004768371582
+     "median": 292.10000002384186,
+     "least": 286.89999997615814,
+     "most": 359.2000000476837,
+     "beginMedian": 0.2999999523162842
     }
    },
    "todayAgainSame": true,
@@ -366,8 +366,8 @@
     "cellL": 0.5,
     "cols": 48,
     "rows": 28,
-    "mostCols": 48,
-    "mostRows": 29,
+    "mostCols": 49,
+    "mostRows": 30,
     "lights": 4,
     "shadows": 60,
     "plain": true,
@@ -380,7 +380,7 @@
    },
    "sha256": {
     "today": "1a810628c43ec1f80239e16556ff8bd8647adc1c010bb907ac6af33d480e08cb",
-    "light": "1537620a0a5f09e5274660f96f91e92011459004888e41f85d017b6d9086c603",
+    "light": "6128bb071468ae0a376f748564da0d8f02befd2cac327134b0c834d0a5609d30",
     "fallback": "e7bc5e53221aa185c56987376d891b4c153b1be939b087f70144babd9d176eba"
    }
   },
@@ -659,23 +659,23 @@
    "cost": {
     "today": {
      "n": 15,
-     "median": 450.10000002384186,
-     "least": 440.8000000715256,
-     "most": 559.3999999761581,
+     "median": 451.3000000715256,
+     "least": 438.1999999284744,
+     "most": 514.2000000476837,
      "beginMedian": 0
     },
     "light": {
      "n": 15,
-     "median": 557.7999999523163,
-     "least": 533,
-     "most": 640.0999999046326,
+     "median": 530.6000000238419,
+     "least": 521.3999999761581,
+     "most": 664,
      "beginMedian": 0.3999999761581421
     },
     "fallback": {
      "n": 15,
-     "median": 465.2999999523163,
-     "least": 459.60000002384186,
-     "most": 542.7000000476837,
+     "median": 475.5,
+     "least": 449.89999997615814,
+     "most": 519.3999999761581,
      "beginMedian": 0.2999999523162842
     }
    },
@@ -688,8 +688,8 @@
     "cellL": 0.5,
     "cols": 36,
     "rows": 28,
-    "mostCols": 37,
-    "mostRows": 29,
+    "mostCols": 38,
+    "mostRows": 30,
     "lights": 4,
     "shadows": 58,
     "plain": true,
@@ -981,24 +981,24 @@
    "cost": {
     "today": {
      "n": 15,
-     "median": 482.8000000715256,
-     "least": 475.2000000476837,
-     "most": 545,
+     "median": 480.39999997615814,
+     "least": 471.7000000476837,
+     "most": 542.2999999523163,
      "beginMedian": 0
     },
     "light": {
      "n": 15,
-     "median": 604.7000000476837,
-     "least": 587.7999999523163,
-     "most": 701.8000000715256,
+     "median": 596.8000000715256,
+     "least": 581.8999999761581,
+     "most": 644.2999999523163,
      "beginMedian": 0.3999999761581421
     },
     "fallback": {
      "n": 15,
-     "median": 509,
-     "least": 487,
-     "most": 576.2000000476837,
-     "beginMedian": 0.2999999523162842
+     "median": 494.89999997615814,
+     "least": 487.60000002384186,
+     "most": 540.8999999761581,
+     "beginMedian": 0.20000004768371582
     }
    },
    "todayAgainSame": true,
@@ -1010,8 +1010,8 @@
     "cellL": 0.5,
     "cols": 16,
     "rows": 28,
-    "mostCols": 16,
-    "mostRows": 29,
+    "mostCols": 17,
+    "mostRows": 30,
     "lights": 4,
     "shadows": 28,
     "plain": true,
@@ -1303,24 +1303,24 @@
    "cost": {
     "today": {
      "n": 15,
-     "median": 434.5,
-     "least": 417.60000002384186,
-     "most": 561.6000000238419,
+     "median": 430.1999999284744,
+     "least": 415.39999997615814,
+     "most": 501.89999997615814,
      "beginMedian": 0
     },
     "light": {
      "n": 15,
-     "median": 497.39999997615814,
-     "least": 484.10000002384186,
-     "most": 542,
-     "beginMedian": 0.5
+     "median": 496.40000009536743,
+     "least": 481.7000000476837,
+     "most": 636.5,
+     "beginMedian": 0.3999999761581421
     },
     "fallback": {
      "n": 15,
-     "median": 441.7000000476837,
-     "least": 427,
-     "most": 550.7000000476837,
-     "beginMedian": 0.2999999523162842
+     "median": 460.5,
+     "least": 428.7999999523163,
+     "most": 508.60000002384186,
+     "beginMedian": 0.3999999761581421
     }
    },
    "todayAgainSame": true,
@@ -1332,8 +1332,8 @@
     "cellL": 0.5,
     "cols": 48,
     "rows": 24,
-    "mostCols": 48,
-    "mostRows": 25,
+    "mostCols": 49,
+    "mostRows": 26,
     "lights": 4,
     "shadows": 60,
     "plain": true,
@@ -1346,7 +1346,7 @@
    },
    "sha256": {
     "today": "b2324adf6e78de738c4f2805bbee463281565a91b2aed61e6c8dcb68dd4af789",
-    "light": "abb6006b7254c9bcb45bd579ad02c8e9c67b8b6dfb5b735a89e4d6d04818a184",
+    "light": "dafc481e9010e1fa77fea4f39b84251565d8649aa00012c458d7dd427fdea08a",
     "fallback": "3bbc6216a2fe8aabf8ddff85a0e7c8524625c30678de4cbb256cedeeb2dea2e9"
    }
   }
@@ -1354,7 +1354,7 @@
  "pages": [
   {
    "file": "Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the wide window - 2424x1953.jpg",
-   "bytes": 2065815,
+   "bytes": 2065826,
    "quality": 90,
    "size": [
     2424,
@@ -1363,7 +1363,7 @@
   },
   {
    "file": "Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the iPad - 2424x2099.jpg",
-   "bytes": 2156666,
+   "bytes": 2156602,
    "quality": 90,
    "size": [
     2424,
@@ -1372,7 +1372,7 @@
   },
   {
    "file": "Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the upright phone - 2424x3205.jpg",
-   "bytes": 2792520,
+   "bytes": 2792550,
    "quality": 90,
    "size": [
     2424,
@@ -1381,7 +1381,7 @@
   },
   {
    "file": "Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the sideways phone - 2424x1914.jpg",
-   "bytes": 1946479,
+   "bytes": 1946666,
    "quality": 90,
    "size": [
     2424,
