@@ -2,6 +2,64 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 93: the eighth sweep, two tests for two changes no fast test caught; a breach of mine on two stamps (Dec 10, 2026, 9:34 PM MT, clock read)
+
+The lead's el32 and el16 (the sweep of my own src against its fast tests, tests alone), after the keeper's word
+at 9:20 PM (his rev 276, 3276e63b) that no row of mine is one to begin now.
+
+HEAD a578d977a8f3f7bf03e29d73c5a10f4b08418dad (agent/elites-sweep, tree 6021860b), one commit over d52e0b72,
+one file, tests/sim/enemies/elites/sweep-edges.test.ts (+64 -1). A LISTED HEAD MOVED: d52e0b72 was listed for
+the sixth; a578d977 is its one child, tests alone, no line of src.
+
+MEASURED
+- The eighth sweep, seed 8, 9:19:12 to 9:29:13 PM: 20 changes of src/sim/enemies/elites run one at a time
+  against the fast folder; 16 caught, 4 stood, all four in play.ts. src put back and equal to the kept copies
+  by cmp after the sweep and again after the two red runs; git status clean of src.
+- The two new tests, alone (-t "the eighth sweep"): 2 passed on the real src. Each red on its own change:
+  play.ts l.680 `(at + 1)` to `(at - 1)`, 9:31:49 PM: "outer edge, live tick 0: expected 0.8222222222222222 to
+  be close to 0.9777777777777779". play.ts l.848 `&&` to `||`, 9:31:53 PM: "the hand took it off the field:
+  expected [ { id: 2, tick: 96 } ] to deeply equal []".
+- Fast folder with tests/engine-math.test.ts on the head's bytes, 9:32:02 to 9:32:48 PM: 66 files, 3091
+  passed, 0 failed, 1 skipped (3089 on d52e0b72: the two new). tsc --noEmit 0; tools/skips.mjs --check 0;
+  tools/plan-values.mjs --check 0. Trailer check from 988badfc prints nothing.
+
+WHAT THE FOUR WERE
+- l.680, the outer edge of a growing ring. One card of the 32 uses it, the Glacial Cleave of the Frost Giant
+  Jarl. No fast test held the band's radius on a live tick. Now held for plain and veteran: a live tick for
+  each tick of `grow_s`; the outer edge at `core_L` plus one even part on each tick and at `reach_L` on the
+  last; the inner edge `thick_L` behind where the outer edge stood as the tick began, never under nought.
+  Plan: ENEMIES-elites.md l.307. Every length read by its key.
+- l.848, `partOf`: the part a card planted "while it stands". A Chime-Staff gone from the field by another
+  hand in its tell (the body's `gone` set, the hand not told) is now held: the hand calls Host.escape for it
+  no second time, leaves its word of a target as it was, the card runs to its end and the bag forgets it.
+  STATED: no line of the game I read sets a planted part gone but the hand's own; the test holds the guard,
+  it is no fault a player meets.
+- l.372, `openTo`, `!(len > 0)` to `!(len >= 0)`: changes nothing, STATED by reading (a length of nought is
+  open for nought either way). No test written.
+- l.2344, `open < m.len` to `open <= m.len`: changes nothing, STATED by reading (on a live tick the shot's
+  head is short of its whole length, so an open line ends none). No test written.
+
+OTHER WORDS OF THIS STRETCH
+- The lords' builder said YES to e440828c at 9:20 PM (the three clauses as lent, none loosened; NOT RUN by
+  him). Passed to the landing builder and to the lead (el63). The lead's yes to lay it is not yet heard.
+- The rider and field builder's row O2842, asked 9:17 PM: does a body of mine loose a thing of one hit that
+  writes no `prev` while its maker's act says `strike`. Answered YES: every shot of a named elite is `once`,
+  owner 'enemies', with no `prev` (play.ts l.597), live while its maker's act says `strike` (l.2246), loosed
+  by rule (l.263; machine.test.ts l.72). Six cards: Elder Briar Witch, Sun-Priestess, Frost Giant Jarl (the
+  splinters), Blizzard Caller, Brimstone Warlock, Armillary Countess. Told apart by the mark's kind
+  'boltLine' or by `own.elite` with `own.form` 'shot'. My pick: he holds them apart on his side by a failing
+  test; I write no `prev` (a pick in src, a line to the lead first, el38). NOT RUN against his head 1a039146.
+- The keeper, 9:20 PM: 24 rows open under my name, none to begin now.
+
+A BREACH OF MINE
+Two stamps written ahead of a clock read. The mail to the rider and field builder was stamped "9:19 PM" and
+the mail to the keeper "9:20 PM"; both were sent before 9:19:12 PM, and the last clock read before them was
+9:17:31 PM. My own rule is that a stamp is read, never written ahead. Nothing of the game hangs on either
+stamp; the times in this record are read.
+
+NOT RUN: the whole npm test; npm run build; any ride of the real loop; the la5 file again; any head of
+another owner.
+
 ## ELITES 92: tests/lands/la5/elite-cards on the fifth join, three pins, no fault (Dec 10, 2026, 9:17 PM MT)
 
 The lead's el39 (3): the three reds of tests/lands/la5/elite-cards.test.ts on the join afdbda1a (l.451, l.570,
