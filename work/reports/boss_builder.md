@@ -1,5 +1,55 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 155: NO MOVER BY THE MEASURES OF ITS TWO SIDES. THE ONE HEAD FOR THE SEVENTH (THE LEAD'S bb80 (1)): FORM B OF O2683 JOINED OVER SWEEP2; AND MY RED OF field-option.test.ts CURED, TESTS ALONE (bb80 (4))
+
+WRITTEN 2:25 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-seventh: this record's
+commit over afb69421a5471af36123489924c07b01220da6c9 (the join) over 4955573a (agent/boss_builder-sweep2,
+J 145 to J 149) and e34ef0fd (form B of O2683 and the 17 Bridge places, J 127 and J 136). No main under it.
+Never rebased, never forced.
+
+### THE ASK (the lead's bb80, 2:14 PM)
+
+(1) "ONE head for the seventh: e34ef0fd laid over the head of agent/boss_builder-sweep2, no main under it,
+pushed and read back, named to me with your counts." (4) "tests/sim/boss/field-option.test.ts l.217 is red
+at the view of 0.67 on mains src ... whether the test or the game is wrong there; if the test, turn it on
+your one head."
+
+### THE JOIN (afb69421)
+
+- The two sides part at the roles' builder's c0dbd217: form B is 9 commits over it. A merge on my seat.
+- Git joined src/sim/boss/index.ts and tests/tools/skips.list.ts by itself. One clash, this report: both
+  sides added records at the same place; both are kept whole, sweep2's on top, J 136 and J 127 under them.
+- MEASURED on the join: tsc ENDED 0; skips PASS; 359 files (the 352 of my wider list that stand here and
+  every runner file of tests/sim/boss, 31 of them): 358 passed, 1 skipped; 6,203 tests passed, 31 skipped,
+  6 todo; no red.
+- THE STORED RIDES: `node tools/replay.mjs replays/*.json judged/*.json` refuses all 23 on this base (made
+  on another data set), so the join itself is not played against them here. Each side was named NO MOVER by
+  its own measure (J 127, J 136, J 146, J 149). NOT DONE: no play of the join over a main; that is the scratch
+  join the lead asks once the sixth is main.
+
+### THE RED OF field-option.test.ts (the file is mine: J 98, row O2097)
+
+- THE TEST WAS WRONG, the game is right. It read "the window holds its walls" at the fixture's making. The
+  window is the solids near the view (solidsWindow), so that held only by the size of the view.
+- MEASURED on the first walled level of the data (LA1.3; the walls 18 L from the middle, where the knight and
+  the view start): at the rows of field_zoom_start_choices 0.75, 0.83 and 1 the window holds 8 walls; at 0.67
+  it holds none. This base's field_zoom_start is 0.75 (green here); main's is 0.67 (red there).
+- THE RED SHOWN: a probe holding the old claim at every row fails at 0.67 (not kept; /tmp/q18).
+- THE CURE, tests alone: the test lays the view's edge on a wall of the bounds, as wide as each row of the
+  choices makes it, and the fixture's field step writes the window there; a wall is in it at every row. The
+  rows are read by name (fieldZoomChoices). The file: 21 passed, as before. tsc ENDED 0; skips PASS.
+
+### PICKS (rule 24)
+
+- The view is widened in the test by the row over the view's own zoom (w, h and zoom together), the
+  fixture having no door for a start row. UNDO: give bossFixture a start row and make one fixture a row.
+- The cure is on this head, the one for the seventh, as the lead's words "your one head" are read by me.
+  UNDO: the one commit is tests/sim/boss/field-option.test.ts alone and can be laid on another head.
+
+### FILES OF ANOTHER HAND
+
+None. (tests/tools/skips.list.ts is joined by git from my own two sides.)
+
 ## J 149: NO MOVER BY THE MEASURE. ROW O3140'S SECOND DOOR: A STUN THAT WAITED OUT THE FIRST RUN OF A TWIN CHARGE CLEARS THE MARKS NOT YET LIVE TOO
 
 WRITTEN 9:03 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep2, two commits over
