@@ -2,6 +2,40 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 121: the thirty-sixth sweep, the first of a sixth pass (Dec 11, 2026, 9:05 AM MT, clock read)
+
+Head: agent/elites-sweep ee1734cdfacfbc56c0fa0703e443e4ee8256abbe (tree a8fab931), the one child of 4095de35;
+tests alone, one file (sweep-edges.test.ts +62: a note and one case); no src. Pushed and read back. Free
+disk 6505 MB.
+
+THE TOOL: mended for a sixth pass before the sweep (a list of where each pass ended, 18, 25, 30, 33, 35; the
+copy before is kept in scratch). Its count read on agent/elites-sweep before the sweep: play.ts 91 changes
+left on 29 lines, cards.ts 11 on 5 lines, reads.ts and way.ts none.
+
+MEASURED, the sweep (seed 36, 8:44:41 to 9:01:24 AM MT, alone): 34 changes no sweep had made (29 of play.ts,
+5 of cards.ts), each against the fast folder; 33 caught, 1 stood; play.ts equal to the kept copy by cmp after
+it, no vitest left running.
+
+THE ONE, HELD: play.ts l.1590, `seedPatch`, the way round a patch ("free.x !== gap.x || free.y !== gap.y",
+to "&&"; ENEMIES-elites.md l.111, "1.16 L to a solid"): a gap the field answers with a place moved along ONE
+axis alone is taken as much as one moved on both. Every bed of the folder answered a taken gap with a place
+moved on both axes, so the change read a shut side as open only where a wall lies along an axis, which no
+case laid. The seventeenth sweep held the like for the Grasp's rings (`clamped`); the like lines of the site
+(l.1267) and of the ridge's way out (l.1456) were caught in the eighth and ninth. The case (the foot of
+sweep-edges.test.ts, "the thirty-sixth sweep"): the Wolf's last lunge on the ground's diagonal; a solid from
+the snag's rim outward on both sides leaves no snag, the gap moved on both axes, on x alone, on y alone; on
+one side alone it leaves the snag each way. One line holds the Witch's glyph too (the same function).
+RED PROVEN (9:02:47 AM, the changed line printed with its operator marked before it was read): "a solid on
+both sides, the gap moved on x alone: expected 1 to be +0"; play.ts put back, equal by cmp.
+
+MEASURED on ee1734cd (9:02 to 9:04 AM, alone): the fast folder with tests/engine-math.test.ts, 66 files, 3269
+passed, 0 failed, 1 skipped, 49 s; tsc --noEmit exit 0; node tools/skips.mjs --check exit 0; plan-values
+--check exit 0. NOT RUN: the real-loop and soak files, the whole npm test, the build, tests/lands.
+
+TALLY, sweeps 8 to 36: 915 changes, 790 caught, 1 did not end, 124 stood: 58 held, 61 change nothing, 5 named
+and not held; beside them 2 made by hand, held. 1,171 rows in the tool's files (the cut one of sweep 5 among
+them). The sixth pass so far: 34 changes, 1 stood, held.
+
 ## ELITES 120: the thirty-fifth sweep, the end of the fifth pass (Dec 11, 2026, 8:44 AM MT, clock read)
 
 Head: agent/elites-sweep 4095de35bea55ff9f3cee49b15c16ab73ff22814 (tree 1c84334b), the one child of 449c4183;
