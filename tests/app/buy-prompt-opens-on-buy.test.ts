@@ -23,16 +23,20 @@
 //      thing picked, BUY pressed: the prompt stands with the focus on CANCEL. The tabs and the things are
 //      found on the composed Store, none is typed; a weapon and a look are both met (the prompt's moments
 //      are more than one).
-// NOT HELD HERE: the single purchases of the forge (revive, reroll, redraw; the prompt's moment of a single):
-// LR433 names "an upgrade, which can be refunded", and which the plan means for a single is asked of the
-// lead, not answered here; the prompt over the Loadout (a weapon: CANCEL by the same line, not walked); a
+//  (3) THE SINGLE PURCHASES OF THE FORGE (the lead's ruling fr7u of Dec 11, 2026, 12:06 AM MT: "a single
+//      purchase of the forge opens its Buy prompt on BUY": l.316 gives BUY to an upgrade, which can be
+//      refunded, and game-plan/GAME-PLAN-systems.md l.486 says the Refund "gives back all the gold spent
+//      there: every rank and the three single purchases"). Each single of the forge picked, BUY pressed: the
+//      prompt of a single stands with the focus on its BUY. RED on the tree of 43180fdb, where the rule of
+//      fault 24 was kept to the prompt of a rank by a pick of floor reader 7, undone by that ruling.
+// NOT HELD HERE: the prompt over the Loadout (a weapon: CANCEL by the same line; walked, sound, no test); a
 // pointer or a finger; the ring drawn on a page.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { CANCEL, CONFIRM, momentOf, screens as PROMPT_SCREENS } from '../../src/ui/binders/buy_confirm';
 import { STORE, UPGRADES } from '../../src/ui/binders/main_menu';
 import { BUY as STORE_BUY, ITEMS, screens as STORE_SCREENS, tileControl } from '../../src/ui/binders/store';
-import { BUY, KINDS, newSaveView, rowControl, screens as UPGRADES_SCREENS } from '../../src/ui/binders/upgrades';
+import { BUY, KINDS, SINGLES, newSaveView, rowControl, screens as UPGRADES_SCREENS } from '../../src/ui/binders/upgrades';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { forgePage } from './forge-page';
 import { CELLS } from './pause-page';
@@ -42,6 +46,8 @@ const TEST_MS = RIDES_LOOP_MS;
 const [PROMPT] = PROMPT_SCREENS;
 /** The prompt's moment of a rank of the forge, as the prompt's binder names it. */
 const RANK = momentOf({ over: 'upgrades', forge: newSaveView() });
+/** The prompt's moment of a single purchase of the forge, as the prompt's binder names it. */
+const singleMoment = (single: string): string => momentOf({ over: 'upgrades', forge: { ...newSaveView(), selected: single } });
 /** The role of a tab in the file laid (src/app/inputs/intents.ts reads the same). */
 const TAB = 'tab';
 /** The tiles of the Store's things. */
@@ -60,6 +66,21 @@ describe('The Buy prompt opens with the focus on BUY for an upgrade and on CANCE
       expect(`${p.screen()}/${p.moment()}`, `${at}: the prompt of a rank stands`).toBe(`${PROMPT}/${RANK}`);
       expect(p.live().map((c) => c.id), `${at}: the prompt has CANCEL and BUY`).toEqual(expect.arrayContaining([CANCEL, CONFIRM]));
       expect(p.picture(), `${at}: the focus as the prompt opens`).toBe(CONFIRM);
+    }, TEST_MS);
+
+    it(`${at}: the Upgrades, each single purchase picked, BUY: the prompt of a single opens with the focus on its BUY`, () => {
+      expect(SINGLES.length, `${at}: the forge has single purchases`).toBeGreaterThan(0);
+      for (const single of SINGLES) {
+        const p = forgePage(window, device, `${at}, ${single}`);
+        p.press(UPGRADES);
+        expect(UPGRADES_SCREENS, `${at}, ${single}: the Upgrades stand`).toContain(p.screen());
+        p.press(rowControl(single));
+        p.press(BUY);
+        expect(`${p.screen()}/${p.moment()}`, `${at}, ${single}: the prompt of a single stands`).toBe(`${PROMPT}/${singleMoment(single)}`);
+        expect(singleMoment(single), `${at}, ${single}: the prompt of a single is not the prompt of a rank`).not.toBe(RANK);
+        expect(p.live().map((c) => c.id), `${at}, ${single}: the prompt has CANCEL and BUY`).toEqual(expect.arrayContaining([CANCEL, CONFIRM]));
+        expect(p.picture(), `${at}, ${single}: the focus as the prompt opens`).toBe(CONFIRM);
+      }
     }, TEST_MS);
 
     it(`${at}: the Store, each tab with a thing to buy: the prompt opens with the focus on CANCEL`, () => {
