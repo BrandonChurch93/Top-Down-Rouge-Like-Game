@@ -161,8 +161,8 @@ interface Seen {
   touches: number[]; bodies: Map<string, number>;
   /** Ordinary bodies on the screen at a touch that could be aimed at; bodies of the four classes there, by class; of their hits those of the plain size, above it and under it; those that died of it. */
   ordinary: number; large: Map<string, number>; plainHit: number; above: number; under: number; died: number;
-  /** Bodies off the screen at a touch, and of them those gone in the step; bodies on it that could not be aimed at; parts on it; touches that told more than one Keg; the most Kegs the field held, reserved and loose. */
-  off: number; offGone: number; warded: number; parts: number; twice: number; most: number;
+  /** Bodies off the screen at a touch, and of them those gone in the step and those another's hit told in the call hurt (no hit of the Keg); bodies on it that could not be aimed at; parts on it; touches that told more than one Keg; the most Kegs the field held, reserved and loose. */
+  off: number; offGone: number; offOther: number; warded: number; parts: number; twice: number; most: number;
   /** Kegs that were not on the field before a call of `collect` and lie loose after it (a drop of that call: a carrier the call killed, a prop the knight's touch broke), and the steps of the touches whose call left one. */
   born: number; bornAt: number[];
   /** Hits of the Keg on the body of a fight that stood open at the touch, and of them those on a body whose health stood above what the field sent; hits that took the last of a body's health, less than the plain hit. */
@@ -183,7 +183,7 @@ function watched(): { modules: Modules; seen: Seen } {
   const real = buildModules();
   const seen: Seen = {
     touches: [], bodies: new Map(), ordinary: NONE, large: new Map(), plainHit: NONE, above: NONE, under: NONE, died: NONE,
-    off: NONE, offGone: NONE, warded: NONE, parts: NONE, twice: NONE, most: NONE, born: NONE, bornAt: [], openMet: NONE, openRoom: NONE, last: NONE, rotMet: NONE, rotAbove: NONE, rotRoom: NONE,
+    off: NONE, offGone: NONE, offOther: NONE, warded: NONE, parts: NONE, twice: NONE, most: NONE, born: NONE, bornAt: [], openMet: NONE, openRoom: NONE, last: NONE, rotMet: NONE, rotAbove: NONE, rotRoom: NONE,
     kills: [], hits: [], size: [], openSize: [], openTook: [], rotPlain: [], sent: [], plain: [], left: [], friend: [], terrain: [], taken: [], lies: [], cap: [],
   };
   /** The loose Kegs after the last call; the Keg's hits the field sent within the call that runs, by the body's id. */
@@ -258,7 +258,20 @@ function watched(): { modules: Modules; seen: Seen } {
             }
             bump(seen.bodies, `${b.form} ${b.on ? 'on the screen, not to be aimed at' : 'off the screen'}: ${gone ? 'gone in the step' : 'left'}`);
             if (blows.length > NONE) seen.left.push(`${who}, ${b.on ? 'not to be aimed at' : 'off the screen'}: ${blows.length} hits of the Keg`);
-            else if (!gone && e.hp < b.hp) seen.left.push(`${who}, ${b.on ? 'not to be aimed at' : 'off the screen'}: its health was ${b.hp} and is ${e.hp}`);
+            else if (!gone && e.hp < b.hp) {
+              // SET RIGHT Dec 10, 2026, 9:28 PM MT (the landing builder's red of the fifth round's join, l.542; the
+              // clause was wider than the plan and stood by the ride's luck): the Keg's hit is not for this body, and
+              // ANOTHER'S hit told in the same call is no hit of the Keg. A Sapper the Keg kills on the screen pops at
+              // once (game-plan/ENEMIES-behaviours.md l.300-305, Dead Fuse: "On lethal damage ... Works even if
+              // unarmed", "no wait for the first blast", "Heavy to enemies only"), and its blast reaches a body off the
+              // screen. So the find is health lost BEYOND the hits told to this body in the call that are not the Keg's.
+              const others = news.flatMap((event) => (event.type === 'enemyHit' && event.id === b.id && event.weapon !== PICKUP.keg ? [event] : []));
+              // What its health is by the told hits alone, taken in their order; a hair of the floats' own, no number of the game.
+              const rest = others.reduce((hp, blow) => hp - blow.amount, b.hp);
+              const hair = Number.EPSILON * b.maxHp * (others.length + ONCE);
+              if (others.length > NONE && !b.on) seen.offOther += ONCE;
+              if (e.hp < rest - hair) seen.left.push(`${who}, ${b.on ? 'not to be aimed at' : 'off the screen'}: its health was ${b.hp} and is ${e.hp}${others.length > NONE ? `; the hits told to it in the call that are not the Keg's: ${others.map((blow) => blow.amount).join(', ')}` : ''}`);
+            }
           } else if (b.form === 'part') {
             seen.parts += ONCE;
             bump(seen.bodies, `part on the screen: ${gone ? 'gone in the step' : `${blows.length} hits`}`);
@@ -538,7 +551,9 @@ describe('the Powder Keg on the real loop: its touch kills the ordinary bodies o
     expect(finds((s) => s.plain)).toBe('');
   });
 
-  it('l.124, "visible", "Warded/untargetable bodies ignore the hit": at a touch no body off the screen and none that may not be aimed at takes a hit of the Keg or loses health', () => {
+  it('l.124, "visible", "Warded/untargetable bodies ignore the hit": at a touch no body off the screen and none that may not be aimed at takes a hit of the Keg, and none loses health beyond the hits told to it in that call that are not the Keg\'s (ENEMIES-behaviours.md l.300-305: the Dead Fuse of a Sapper the Keg killed)', () => {
+    // Told, asked of no clause: a ride meets such a blast by luck.
+    console.log(`the stage's bodies off the screen that another's hit hurt in the call of a touch: ${STAGE.seen.offOther}`);
     expect(finds((s) => s.left)).toBe('');
   });
 
