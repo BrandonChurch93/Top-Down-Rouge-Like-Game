@@ -200,6 +200,20 @@ describe('what the build refuses', () => {
     expect([r.packs.size, r.parts.map((p) => p.name)]).toEqual([0, ['b']]);
   });
 
+  it('a tree whose config names no window of a width and a height: the pack has no size to cut at, said once, and nothing is cut', () => {
+    const word = 'config/showcase.json names no window of a width and a height: the pack has no size to cut at';
+    const { src } = tree([['a', one('t'), { 'p.png': PAINTED }], ['b', one('t'), { 'p.png': PAINTED }]]);
+    for (const config of [{ windows: {} }, { windows: { narrow: { width: W } } }, { repo: {} }]) {
+      const bare = realpathSync(mkdtempSync(join(tmpdir(), 'build-words-bare-')));
+      try {
+        put(join(bare, 'config/showcase.json'), JSON.stringify(config));
+        put(join(bare, 'src/data/settings.json'), readFileSync(join(ROOT, 'src/data/settings.json')));
+        const r = buildAll({ src, format: 'png', root: bare }) as Built;
+        expect([r.faults, r.packs.size], JSON.stringify(config)).toEqual([[word], 0]);
+      } finally { rmSync(bare, { recursive: true, force: true }); }
+    }
+  });
+
   it('no folder of sources, and a folder with no part.json in it: no part, no pack, no fault', () => {
     const none = buildAll({ src: join(root, 'not-there'), format: 'png', root }) as Built;
     expect([none.faults, none.warnings, none.packs.size, none.parts.length]).toEqual([[], [], 0, 0]);

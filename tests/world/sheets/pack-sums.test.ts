@@ -4,11 +4,12 @@
 // by one road: its four windows all lie inside the two aspects, its start is above 0, its table is well
 // written. Here the other roads are walked, on a tree THE TEST MAKES.
 // No number of the game is typed: every window, area, aspect and start here is the test's own.
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { SHARED_ALWAYS, SHARED_GROUPS, closeView, cutOf, sharedGroupsOf, sharpest, startOf } from '../../../pipeline/art/pack.mjs';
+import { MAX_SIDE, PLAN_SIDE, ROOT, SHARED_ALWAYS, SHARED_GROUPS, closeView, cutOf, sharedGroupsOf, sharpest, startOf } from '../../../pipeline/art/pack.mjs';
 
 type Sharp = { name: string; pxPerL: number; windows: Record<string, number> };
 type Close = { start: number; cut: number; windows: Record<string, { pxPerL: number; times: number }>; most: { name: string; times: number } };
@@ -80,6 +81,12 @@ describe('the pixels of 1 L in each window, and the most of them', () => {
   it('a tree of no window: no name and no pixel', () => {
     expect(sharpest(tree({}))).toEqual({ name: '', pxPerL: 0, windows: {} });
   });
+
+  it('a config that says no "windows" at all is a tree of no window too, and throws nothing', () => {
+    const root = tree({});
+    put(root, 'config/showcase.json', JSON.stringify({ repo: {} }));
+    expect(sharpest(root)).toEqual({ name: '', pxPerL: 0, windows: {} });
+  });
 });
 
 describe('what the closest view asks of the pack', () => {
@@ -117,6 +124,16 @@ describe('what the closest view asks of the pack', () => {
   it('refuses a start that shows nothing, by its figure', () => {
     const root = tree(WINDOWS);
     for (const zoom of [0, -1, Number.NaN]) expect(() => closeView(root, zoom), String(zoom)).toThrow(`closeView: a zoom of ${zoom} shows nothing`);
+  });
+
+  it('a tree whose data holds no start, with none handed in: refused by the name of what is not there; with one handed in, answered', () => {
+    const root = tree(WINDOWS);
+    const file = join(root, 'src/data/settings.json');
+    const settings = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    delete settings.field_zoom_start;
+    writeFileSync(file, JSON.stringify(settings));
+    expect(() => closeView(root)).toThrow('closeView: src/data/settings.json holds no field_zoom_start, and no start was handed in');
+    expect((closeView(root, START) as Close).start).toBe(START);
   });
 });
 
@@ -179,5 +196,45 @@ describe('the table of the shared pack\'s groups, as it is read', () => {
 
   it('refuses a table that is no JSON, by the file\'s name and the parser\'s word', () => {
     expect(thrown(() => sharedGroupsOf(tree(WINDOWS, '{ "fx-a": [')))).toMatch(new RegExp(`^${SHARED_GROUPS.replaceAll('.', '\\.')} is not JSON \\(.+\\)$`));
+  });
+});
+
+describe('a number the packer reads by name as it starts (the sheets\' two sides)', () => {
+  // The packer reads its numbers from ITS OWN tree as it is loaded, so the clause loads a copy of it: the packer's
+  // scripts and the three files of the picture ledger they read from, in a tree of the test's with the game's data.
+  const copy = realpathSync(mkdtempSync(join(tmpdir(), 'pack-named-')));
+  made.push(copy);
+  for (const file of ['pack.mjs', 'items.mjs', 'pictures.mjs']) cpSync(join(ROOT, 'pipeline/art', file), join(copy, 'pipeline/art', file), { recursive: true });
+  cpSync(join(ROOT, 'pipeline/art/lib'), join(copy, 'pipeline/art/lib'), { recursive: true });
+  for (const file of readdirSync(join(ROOT, 'src/app/doorways'))) if (file.endsWith('.mjs')) cpSync(join(ROOT, 'src/app/doorways', file), join(copy, 'src/app/doorways', file), { recursive: true });
+  const SETTINGS = join(copy, 'src/data/settings.json');
+  const game = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8')) as Record<string, Record<string, unknown>>;
+  /** Load the copy with the data changed: what it says of its two sides, or the word it stops on. */
+  const loaded = (change: (s: Record<string, Record<string, unknown> | undefined>) => void): { status: number | null; out: string; err: string } => {
+    const settings = structuredClone(game) as Record<string, Record<string, unknown> | undefined>;
+    change(settings);
+    put(copy, 'src/data/settings.json', JSON.stringify(settings));
+    // the copy's place goes by the environment: as the first word after the script it would be taken for the command itself
+    const script = 'import(process.env.PACK_COPY).then((m) => console.log(JSON.stringify([m.MAX_SIDE, m.PLAN_SIDE])), (e) => { console.error(e.message); process.exit(3); })';
+    const r = spawnSync(process.execPath, ['-e', script], { encoding: 'utf8', env: { ...process.env, PACK_COPY: join(copy, 'pipeline/art/pack.mjs') } });
+    return { status: r.status, out: r.stdout.trim(), err: r.stderr.trim() };
+  };
+  const SIDE = 'shipped_picture_side_max_px';
+  const PLAN = 'sprite_sheet_side_max_px';
+
+  it('with the game\'s data the copy loads and says the game\'s two sides', () => {
+    expect(loaded(() => undefined)).toEqual({ status: 0, out: JSON.stringify([MAX_SIDE, PLAN_SIDE]), err: '' });
+    expect(readFileSync(SETTINGS, 'utf8')).toBe(JSON.stringify(game));
+  });
+
+  it('a side that is not there, that is no number, or whose value is none, stops the packer by the number\'s name', () => {
+    const cases: [string, string, (s: Record<string, Record<string, unknown> | undefined>) => void][] = [
+      ['not there', SIDE, (s) => { delete s[SIDE]; }],
+      ['the plan\'s not there', PLAN, (s) => { delete s[PLAN]; }],
+      ['of another kind', SIDE, (s) => { s[SIDE] = { ...s[SIDE], kind: 'text' }; }],
+      ['a value in quotes', SIDE, (s) => { s[SIDE] = { ...s[SIDE], value: String(MAX_SIDE) }; }],
+      ['no value', SIDE, (s) => { s[SIDE] = { kind: 'number' }; }],
+    ];
+    for (const [what, name, change] of cases) expect(loaded(change), what).toEqual({ status: 3, out: '', err: `pack: src/data/settings.json holds no number ${name}` });
   });
 });
