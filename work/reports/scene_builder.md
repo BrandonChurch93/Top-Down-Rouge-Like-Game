@@ -5,6 +5,22 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## THE DEV STILLS: A LINE'S NAME WITH A SLASH, AND THE FOX'S TRAIL IN THE UPRIGHT PHONE (rule 24; written Friday Dec 11, 8:32 AM, 2026 MT)
+
+Line agent/scene-dev-stills over agent/scene-haul-ride 9712c8aa (which stands over main 567ee9a4). RED b311af09d92893a769410b90d42eaaa29a429bdc, CURE cc71ec64deb29c460415ac648dd55cebc946b999.
+Taken by rule 24 (6): the knight's painter's two finds of Dec 11 in src/scenes/level/dev/fox-trail-still.mjs, a file of mine.
+
+- FAULT 1, STATED by the knight's painter, MEASURED in the test: a line's name with a slash went whole into a still's file name and the write fell (ENOENT). CURE: src/scenes/level/dev/still-asks.mjs l.10 lineWord, each slash a dash; used by fox-trail-still.mjs l.50, hoof-step.mjs l.67, ash-film.mjs l.59, muster-still.mjs l.40.
+- FAULT 2, STATED by him, MEASURED: in the window phoneUpright (1179x2556), seed 1, the ride found no trail in 6000 steps. MEASURED why: the trail stood with 45 places or more on 1800 ticks, the Runner inside on 243, the far end on 158, both on 0. CURE: src/scenes/level/dev/fox-ride.ts l.39 foxRideOf, two rides (l.64, l.66); src/scenes/level/dev/dev.ts l.1827 foxRide calls it; fox-trail-still.mjs l.113 writes wholeTrail into the facts.
+- MEASURED: tests/scenes/level/dev-stills.test.ts (describe l.48; l.49, l.60, l.70) 3 of 3; at RED 2 failed, 1 passed. Per window, seed 1: wide, ipad, phoneSideways 241 steps, whole trail (as before); phoneUpright 445 steps, not the whole trail.
+- MEASURED: the scenes' set with the readers: 343 files passed, 2 skipped, 0 failed; 2325 tests passed. tsc 0. tests/sim/cards/outside-rides.test.ts and tests/scenes/level/standins.test.ts pass.
+- MEASURED, a clone's and not this line's: tests/world/rider/hand-set.test.ts 1 failed of 5 (proof/wing-sweep.json page: the narrowed seat holds no sheet).
+- NOT RUN: the four tools themselves (a browser and the packs; the seat is narrowed), the whole test list, the page check.
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none.
+- PICKS: (1) the dash; undo: the name whole and the folder made before the write. (2) two rides, not one lesser rule for all, so that no still of a window that holds the whole trail moves; undo: drop the second ride. (3) the tools' asks (FOX_SEED, FOX_PLACES, FOX_EDGE, FOX_MOST) in still-asks.mjs l.15 to l.18, read by the tool and the test; undo: back into the tool. (4) the sim is made by the caller of foxRideOf, so tests/sim/cards/outside-rides.list.ts takes no new entry; undo: make it inside and list the file.
+- WHAT A PLAYER SEES: nothing; dev tools only.
+- Free at the writing: 2257 MB.
+
 ## O2882: THE BEARER'S CENSER RIDDEN BY THE REAL RULES, AND THE TICK OF ITS BURST (rule 24; written Friday Dec 11, 2026, 7:57 AM MT)
 
 Stands on agent/scene-dead 0d63c079c604f3f3f441dcb69354a67ce9eef3c4 (main 567ee9a466656a93f6da0c69238ac5473a6f54e5 under it). Line: agent/scene-haul-ride.
