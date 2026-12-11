@@ -56,8 +56,16 @@ type F = ReturnType<typeof lordFixture>;
 type Vec = { x: number; y: number };
 
 // PICKS OF THIS TEST, no numbers of the game.
-/** The grid's step, in the knight's own radius: two places to a radius, four to his width. */
-const GRID_STEP_IN_RADII = 1 / 2;
+/** The grid's step the test holds, in the knight's own radius: two places to a radius, four to his width. */
+const HELD_STEP_IN_RADII = 1 / 2;
+/**
+ * A finer probe of the same clauses, asked by hand and never by the test list:
+ *   VANE_SEVENTH_STEP=0.25 npx vitest run tests/world/rider/vane-seventh-key.test.ts
+ * The step in the knight's radius; only a step finer than the held one is taken. A probe's figure is STATED in the
+ * recipe; what the test holds is the step above.
+ */
+const PROBE_STEP_IN_RADII = Number(process.env.VANE_SEVENTH_STEP);
+const GRID_STEP_IN_RADII = PROBE_STEP_IN_RADII > 0 && PROBE_STEP_IN_RADII < HELD_STEP_IN_RADII ? PROBE_STEP_IN_RADII : HELD_STEP_IN_RADII;
 /** The loops of the phase whose locks are scanned. */
 const LOOPS = 2;
 /** Where the outside place lies, in shares of the room the ring leaves his body: outside, where no player rides. */

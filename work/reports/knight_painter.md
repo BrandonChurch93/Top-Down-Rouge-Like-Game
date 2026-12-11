@@ -31,6 +31,10 @@ WHAT THE TEST HOLDS (MEASURED, 12:08 PM MT, the file alone and niced: 31 passed,
 - At the lock of V6 (the Banner, no danger mark in its tell) the rules ask no way out and tell V6 outside the ring too. What I had STATED of V6 on Dec 10 is now MEASURED: of the table's five moments for this key, the two in V6's place never come.
 - A copied state rides on as the one it was copied from (the first clause; the scan stands on it).
 
+A FINER PROBE, ADDED 12:23 PM MT, ONE COMMIT OVER `11e80d521b9af7478f14ecffc16f14ba02c36668` (the head of this entry as first pushed at 12:16 PM; not yet named to the lead):
+- The test's step is now named `HELD_STEP_IN_RADII` (half the knight's radius, as before) and a finer step can be asked by hand: `VANE_SEVENTH_STEP=<step in the knight's radius> npx vitest run tests/world/rider/vane-seventh-key.test.ts`; only a finer step than the held one is taken, and the test list never sets it. MEASURED after the change: the file alone 31 passed, 0 failed, 24 s; with `VANE_SEVENTH_STEP=0.25` 31 passed, 0 failed, 82 s (12:22 PM); tsc 0. My list and the build NOT RUN AGAIN for this one change of a test's own lines.
+- STATED (a probe of mine, on a scratch copy since removed, held by no test): at a quarter of his radius all six scans, 22,785 places a lock, 820,260 place-ticks: none without a way out. At an eighth of his radius the two scans of the knight kept at the ring's middle, 90,863 places a lock, 1,090,356 place-ticks: none.
+
 RED FIRST, AND THE TEST SHOWN NOT BLIND:
 - First run, 12:03 PM: 19 passed, 6 failed of 25. All six were my own not-blind clause, which asked the fallback outside the ring at V6's lock as well: a wrong premise of mine, not a fault of the rules. The clause was split in two by what the rules told (a card that lays a mark; a card that lays none). No clause of the scan inside the ring was red at any time: no code of the lords was touched, so there was no red of the rules to come first.
 - TWO CHANGES OF THE TEST ALONE, each run and taken back (the file's sha256 the same before and after, then 31 of 31): the grid widened past the ring turns `AT EVERY PLACE` RED; the outside place moved inside the ring turns the not-blind clause RED in all four scans run.
@@ -42,7 +46,7 @@ MEASURED ON THIS TREE (12:10 to 12:15 PM MT):
 - `tests/world/rider/vane-keys-table.test.ts` 11 passed and `vane-keys-no-road.test.ts` 8 passed, each alone, after the comment.
 
 NOT RUN: the whole npm test (the lead's rule: named NOT RUN); the whole page check; any ride; `npm run marks` (no picture and no row is added by this head); `node tools/keys-laid.mjs --check`.
-NOT DONE: no merge of any main or cut under this head (the prober's word first). No finer grid than half the knight's radius.
+NOT DONE: no merge of any main or cut under this head (the prober's word first). No finer grid than half the knight's radius HELD by the test (the finer ones are probes, STATED).
 UNKNOWN: places between the grid's; a fight in which the rules were brought to a state these three histories do not reach (a hold of marks, a prop left in the ring, a lord off his stand); a ride of the game; whether the sixth's main, when it lands, is the cut I read.
 MANIFEST: unmoved. No stored ride moved, none stored. TAKES: none in this entry (Vane 54 made, 40 kept; pikes 2, 2; rider keys 8, 7; Title's rider 4; Destrier 18; the Fox at the lead's `no 25th`).
 QUESTION 18, NAMED AGAIN (the lead's yes in kp53): once the head that carries my tests is on main the tools' builder takes his seven expected fails out; his file and his deed.
