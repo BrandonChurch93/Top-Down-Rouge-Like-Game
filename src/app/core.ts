@@ -5,9 +5,11 @@ import { frameStallPauseS } from '../data/index';
 import { boughtOf } from './bought';
 import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
+import { capRow } from '../core/window';
 import type { WindowSpec } from '../core/window';
+import { capRule } from '../scenes/test/plan';
 import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
-import type { CapRowName, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
+import type { CapRowName, EndRoute, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { firstChestCollectLaid, redrawDim, spareGold } from '../ui/binders/chest';
 import { showData } from './chest-show/data';
 import { asked as showAsked, begin as showBegin, moved as showMoved, skipped as showSkipped } from './chest-show/player';
@@ -51,7 +53,9 @@ import type { SettingsView } from '../ui/binders/settings';
 import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
-import { DEED } from '../ui/binders/g2/deeds';
+import { DEED, INTO } from '../ui/binders/g2/deeds';
+import type { BuyView } from '../ui/binders/buy_confirm';
+import { STARTERS } from '../ui/binders/loadout';
 import { TURN } from '../ui/binders/g2/turn';
 import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
 import type { Bindings, RemapView } from '../ui/binders/remap_keys';
@@ -73,6 +77,10 @@ import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
 import { deafMoment } from './deaf-moment';
 import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
+import type { FirstBuy } from '../ui/binders/results';
+import { FOUND_TAB, ITEMS as STORE_ITEMS, stateOf as stockState, viewOf as storeOf } from '../ui/binders/store';
+import type { Lock, TileState } from '../ui/binders/store';
+import { KINDS as UPGRADE_KINDS, pays as forgePays, priceOf as forgePrice, viewOf as forgeOf } from '../ui/binders/upgrades';
 import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
 import { screens as ENDING_SCREENS } from '../ui/binders/campaign_ending';
 import { OPENS } from '../ui/binders/g2/deeds';
@@ -91,7 +99,8 @@ import type { SaveScope, SaveScopeView } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT } from './fault-no-ride';
 import { ABANDONED } from '../ui/binders/main_menu';
-import { UNREADABLE } from '../ui/binders/resume_panel';
+import { CANCEL as RESUME_CANCEL, UNREADABLE, screens as RESUME_SCREENS } from '../ui/binders/resume_panel';
+import { CANCEL as DELETE_CANCEL, screens as DELETE_SCREENS } from '../ui/binders/delete_save';
 import type { SavedRun } from '../ui/binders/fixtures/account';
 import { rideDeed } from '../ui/binders/g2/ride';
 import type { Ride } from '../ui/binders/g2/ride';
@@ -158,6 +167,17 @@ export interface CoreOptions {
    * screen stands whole on its first picture (a still's page, a tool, a test that reads the screen at rest).
    */
   resultsRise?: boolean;
+  /**
+   * Whether this core opens on the result its save kept (the keeper's row O2973; game-plan/GAME-PLAN-exact-rules.md
+   * l.141, I1: "If a result was left open with no active ride, reopening returns to the saved result"): `true`,
+   * the first screen of a page whose save holds an ended ride is that ride's Defeat or Victory, with the ended
+   * state on hand (`openResult`).
+   * OFF WHERE ABSENT (the screens app builder's word of Dec 11, 2026, 12:39 AM MT): the page that gives the word
+   * must itself be told of the run on hand (`onRun` is set after the making, src/app/game.ts), and that side is
+   * the page's own. A core without the word hands the save no ended ride, opens as before, and lets go one that
+   * another page kept, so the store holds what a launch of before left it.
+   */
+  resultLeftOpen?: boolean;
   /** The count of the sitting's sound, where the page brings its own (src/app/sound-door.ts, HeardSession: the one its engine hears). Absent: one that counts and is not heard. */
   sounds?: SoundSession;
   /** The role of a control among those the page drew last, by the id it is pressed by (src/app/sound-signals.ts, roleAmong). Absent: read off the carried file, where it is held. */
@@ -497,10 +517,27 @@ interface Stop { at: ScreenNow; view: unknown }
 const stop = (id: string, moment: string | null): Stop => ({ at: at(id, moment), view: undefined });
 /** The Settings' button of Pause (game-plan/SCREENS-menus.md l.588: Settings go back to their exact opener, "Title gear, Main gear, Pause"). */
 export const PAUSE_SETTINGS = 'run.pause.settings';
+/**
+ * THE PROMPTS WHOSE BACK IS THEIR CANCEL, each screen with its binder's own CANCEL (the screens' helper 3's pick,
+ * laid by the screens and app builder's lend of Dec 10, 2026, 10:40 PM MT: "the app presses Back as the
+ * prompt's CANCEL"). game-plan/GAME-PLAN-exact-rules.md l.185: "Delete save confirm | Previous confirm step,
+ * then Settings | Backs out of one confirmation without deleting"; l.181: "Discard run confirm | Resume panel
+ * of a run this build cannot read | Cancels and keeps the run where it was (LR390)". Their reducers answer Back
+ * with null (src/ui/binders/delete_save.ts, resume_panel.ts `press`), which is the opener's way back: past the
+ * first prompt of Delete, past the panel under the Discard confirm.
+ */
+const PROMPT_CANCEL: Readonly<Record<string, string>> = { [DELETE_SCREENS[0]]: DELETE_CANCEL, [RESUME_SCREENS[0]]: RESUME_CANCEL };
 /** The deed of Delete Save's second step (src/ui/binders/delete_save.ts). */
 const DELETE_ALL = 'delete_all';
 /** The least rides a returning profile has begun: one. A count, no number of the game. */
 const ONE_RIDE = 1;
+/** The rules' word for the route of a death (src/sim/contract/types.ts, EndRoute), as a receipt keeps it. */
+const DEATH: EndRoute = 'death';
+/** The Store's words for a thing gold buys from the start and for a tile that shows its price (src/ui/binders/store.ts, Lock, TileState). */
+const FOR_SALE: Lock['kind'] = 'none';
+const PRICED: TileState = 'priced';
+/** The beginning the id of every kind of upgrade has in the data (`up_<kind>`): the Defeat's binder names a kind by what follows it (src/ui/binders/results.ts, `KIND_NAME`, `FirstBuy`: "the last part of `menu.upgrades.up_<kind>`"). */
+const KIND_ID = 'up_';
 /** The save's word for a page that reads only: another page writes the profile (src/app/save/saves.ts, SaveStatus). */
 const ELSEWHERE = 'elsewhere';
 /** The Settings' own Export, by its control (GAME-PLAN-text.md `menu.settings.export`; game-plan/SCREENS-menus.md l.577). */
@@ -609,6 +646,8 @@ export function createCore(options: CoreOptions): Core {
   let toldAt: { mark: number; run: SavedRun | typeof UNREADABLE | null } | null = null;
   /** The run last settled by this page: the id of its receipt, where the save wrote one. The Victory showing is its. */
   let settledRun: string | null = null;
+  /** The facts of the ride that run was (`ui` as it stood at its end): a later ride's are another's, and are told nothing of it (`firstBuy`). */
+  let settledUi: RunUiFacts | null = null;
   /** The Victory whose earned presentation is being shown (the mount's reveal stands): the id of its run. */
   let showing: string | null = null;
   /** What is attached beside the window's own touch (setAttached). */
@@ -882,10 +921,16 @@ export function createCore(options: CoreOptions): Core {
     }
   }
 
-  /** LR515 (i) and the cap rows of the data: no touch, computer; else by the family the window got. */
+  /**
+   * The cap row of the window as it stands, by the plan's one rule (game-plan/rulings/LR515.md (i); BALANCE.md
+   * l.303: "a window with no touch takes the Computer row; a touch window whose shorter side is 600 pt or more
+   * the iPad row; any other the Phone row"; src/core/window.ts `capRow`). It is the WINDOW's and not the
+   * family's the window got: LR515 (d) gives an iPad held upright and a tall fold the upright phone's family,
+   * larger, and their figures are a tablet's ("the caps follow how large the figures are drawn"). The line is
+   * read where src holds it, the row rule's number of the plan's values (src/scenes/test/plan.ts `capRule`).
+   */
   function capRowOfWindow(): CapRowName {
-    if (lay.family === 'computer') return 'computer';
-    return lay.family === 'ipad' ? 'ipad' : 'phone';
+    return capRow(win, capRule);
   }
   /**
    * The kind of the boss's bar the rules are told the strip of (src/ui/hud-top.ts; the lead's ruling C of
@@ -1131,6 +1176,31 @@ export function createCore(options: CoreOptions): Core {
   /** Save and leave may be pressed: the ride on hand is the profile's and this page writes it (l.129, H6). */
   const leaveSaves = (): boolean => saves !== null && ours && sim !== null && !readsOnly();
   /**
+   * WHAT THE FIRST DEFEAT'S GOLD CAN BUY (work/OWED.md O2964; game-plan/LEAD-RULINGS.md LR58; game-plan/
+   * GAME-PLAN-exact-rules.md l.143, I2: "On a first defeat, highlight an actual upgrade rank or starter the
+   * wallet can buy, if any, using current costs, not a sample number"). The fact the Defeat's binder shows its
+   * line by (src/ui/binders/results.ts, `FirstBuy`, `firstBuyName`: which level, which time of the wave clock
+   * and which name are the binder's), told of the save as it stands at the asking; null where it is not told.
+   * Told of the ride this page settled, once the save has written its receipt: the save's first defeat is this
+   * ride's receipt where it is of a death and the save holds no other receipt of one; the wallet is the save's after that
+   * receipt, as the Defeat's own pill shows it. What it covers, in the order the binder asks: the kinds of
+   * upgrade whose next rank the wallet pays, as Upgrades lists them, then the starters gold buys that it pays,
+   * as the Store lists them (the lead's word of Dec 6, 2026, 12:56 PM MT: "the one the shop lists first among
+   * those covered").
+   * Not told: on a page with no save (nothing there holds whether a defeat came before), on a ride that is not
+   * the profile's or is played back (it is never settled), and before the save has answered.
+   */
+  function firstBuy(): FirstBuy | null {
+    if (saves === null || sim === null || settledRun === null || settledUi !== ui || sim.state.run.end?.route !== DEATH) return null;
+    const own = saves.account();
+    const mine = own.receipts[settledRun];
+    const firstDefeat = mine !== undefined && mine.route === DEATH && !Object.values(own.receipts).some((receipt) => receipt.route === DEATH && receipt.run_id !== mine.run_id);
+    const forge = forgeOf(own), stock = storeOf(own);
+    const kinds = UPGRADE_KINDS.filter((kind) => kind.id.startsWith(KIND_ID) && forgePays(forge, forgePrice(forge, kind.id))).map((kind) => kind.id.slice(KIND_ID.length));
+    const starters = STORE_ITEMS.filter((item) => item.tab === FOUND_TAB && item.lock.kind === FOR_SALE && stockState(stock, item) === PRICED && forgePays(forge, item.price)).map((item) => item.id);
+    return { firstDefeat, covers: [...kinds, ...starters] };
+  }
+  /**
    * SAVE AND LEAVE (l.103, G6: "writes the current paused checkpoint and opens Main without banking or ending
    * anything"). PICK (the same line: "If that write fails, stay frozen on the Leave screen ... and a route
    * back to Pause; do not claim the run is saved or discard it"): the rules are told nothing, so the Leave
@@ -1180,6 +1250,42 @@ export function createCore(options: CoreOptions): Core {
     steering = { x: 0, y: 0 };
     facing = undefined;
     held.push(viewInput(), { type: 'steer', x: 0, y: 0 }, { type: 'face' });
+  }
+  /**
+   * THE RESULT LEFT OPEN (the keeper's row O2973; l.141, I1: "If a result was left open with no active ride,
+   * reopening returns to the saved result or unresolved presentation as in H5"; l.127, H5: "reopen the committed
+   * result ... without replaying the payout"; game-plan/SCREENS-menus.md l.575: "Application launch with an
+   * unresolved result follows that saved result instead"). At the page's making: the ended state the save
+   * kept (`Saves.result`) is the state on hand, wrapped by the rules' own door as a ride taken up is, and the
+   * result stands as the flow reads it of that state (src/ui/flow.ts `runScreen`): the Defeat with no death
+   * moment before it, or the Victory. It is no ride: none is begun or counted, the rules take no step of an
+   * ended state (`stepRules`), nothing is settled again (`ours` stays false), and the run of its receipt is the
+   * one the result's own doors read (`settledRun`). A page that reads only or cannot save is given none by the
+   * save and opens as before; so does a page with no save, and a core not given the word (CoreOptions.resultLeftOpen).
+   * NOT DONE, said to their owners: the page is told of no run (`onRun` is the page's and is not yet set at the
+   * making, src/app/game.ts); the sounds are told of none; what the ride showed of the page's own (the weapon
+   * revealed in it, RunFacts.revealedNow) is not kept, so the result's moment is the one of the state alone.
+   */
+  function openResult(): void {
+    if (saves === null || readsOnly()) return;
+    const kept = saves.result();
+    if (kept === null) return;
+    // A core not given the word opens as before, and the ride kept goes as a settled record went (CoreOptions.resultLeftOpen).
+    if (options.resultLeftOpen !== true) { void saves.leaveResult(); return; }
+    let ended: Sim;
+    try { ended = resumeSim(kept.state, modules(), { data }); } catch { return; }
+    const { start, capRow } = ended.state.meta;
+    sim = ended;
+    takenUp = true;
+    ours = false;
+    last = { start: structuredClone(start), capRow: capRow.name };
+    ui = runUi();
+    bar = { told: barKindAhead(data.level(start.level).fights, ended.state.boss === null ? null : ended.state.boss.fight, ended.state.fightsDone), owedSince: null };
+    // The scene's count and the result's first picture, as the step that ended the ride lays them (`stepRules`).
+    sinceEnd = 0;
+    settledRun = kept.runId;
+    settledUi = ui;
+    riseStep(ended.state);
   }
   /**
    * The saved ride is ended and paid (l.115: "Abandon | Death share only ... | Main menu with receipt, or a
@@ -1311,6 +1417,9 @@ export function createCore(options: CoreOptions): Core {
     stand('main_menu', road, seen('main_menu', road, undefined), null);
   }
   function leaveRun(): void {
+    // A result left is no result left open (O2973; l.141, I1): the save lets the ended ride go. A page that reads
+    // only is refused there and leaves all the same.
+    if (options.resultLeftOpen === true && sim !== null && sim.state.run.end !== null && saves !== null) void saves.leaveResult();
     sim = null;
     endPacksRun();
     aside = false;
@@ -1474,8 +1583,28 @@ export function createCore(options: CoreOptions): Core {
     }
     return false;
   }
-  /** A deed handed on: the account's change, or the app's own. False where it is refused. */
-  function done(deed: Deed): boolean {
+  /**
+   * A STARTER BOUGHT AT THE LOADOUT IS PUT ON AT ONCE; BOUGHT IN THE STORE IT IS NOT (the keeper's row O3000).
+   * PICK (the lead's ruling of Dec 10, 2026, 11:56 PM MT, fr3r187 (2), marked by his word of Dec 11, 2:53 AM MT,
+   * fr3r188; the plan has no line: game-plan/GAME-PLAN-systems.md l.186, game-plan/SCREENS-menus.md l.21 and
+   * l.36 read by him): "a starter bought at the Loadout IS PUT ON at once; bought in the Store it is not."
+   * The deed that equips the thing a purchase bought, where the purchase is confirmed on the prompt that stands
+   * over the Loadout (src/ui/binders/buy_confirm.ts, `BuyView`: `over`) and the thing is one of the Loadout's
+   * starters as the data tells them (src/ui/binders/loadout.ts, `STARTERS`); none for every other purchase.
+   * `done` lays it in the purchase's own change of the account: one change, one write, and nothing where the
+   * purchase is refused.
+   */
+  function putOn(screen: string, deed: Deed, view: unknown): Deed | undefined {
+    if (screen !== OPENS.buy || deed.type !== DEED.buy || deed.into !== INTO.weapon) return undefined;
+    const thing = deed.thing;
+    if (typeof thing !== 'string' || !STARTERS.includes(thing)) return undefined;
+    return (view as BuyView | null | undefined)?.over === 'loadout' ? { type: DEED.equipStarter, starter: thing } : undefined;
+  }
+  /**
+   * A deed handed on: the account's change, or the app's own. False where it is refused. `also`: a second deed
+   * of the account laid in the same change where the first is taken (`putOn`).
+   */
+  function done(deed: Deed, also?: Deed): boolean {
     if (deed.type === DELETE_ALL) {
       // Delete Save: the profile is gone and the Title is a fresh profile's (game-plan/GAME-PLAN-exact-rules.md l.133, H8).
       if (saves !== null) {
@@ -1513,8 +1642,9 @@ export function createCore(options: CoreOptions): Core {
       bindings = rest;
       return true;
     }
-    const after = change(account(), deed);
-    if (after === null) return false;
+    const first = change(account(), deed);
+    if (first === null) return false;
+    const after = also === undefined ? first : change(first, also) ?? first;
     if (saves === null) { kept = after; return true; }
     // The save has the change at once and commits it (exact-rules l.121, H2); a page that reads only changes nothing (l.129, H6).
     if (readsOnly()) return false;
@@ -1576,7 +1706,7 @@ export function createCore(options: CoreOptions): Core {
           shown(showing, 'ending');
           return toMap(null);
         }
-        if (!done(step.deed)) return 'none';
+        if (!done(step.deed, putOn(id, step.deed, view))) return 'none';
         heard.deed(step.deed);
         if (step.then === 'back') return back();
         if (step.then === 'stay') {
@@ -1743,13 +1873,26 @@ export function createCore(options: CoreOptions): Core {
         sounds.app('panelOpens');
         return 'screen';
       }
-      if (control === 'run.result.main_menu') { leaveRun(); return 'screen'; }
+      // BACK ON THE VICTORY AND ON THE DEFEAT IS THEIR MAIN MENU (game-plan/GAME-PLAN-exact-rules.md l.147, I4:
+      // "Escape, controller B, the visible Back arrow and Android Back use the same route below"; l.171, "Victory
+      // | Main menu as a return route | Goes to Main; keeps an unread mount or ending continuation"; l.173,
+      // "Defeat | Main menu as a return route | Goes to Main; receipt stays paid"). It is that press and no other
+      // of the result: "Back is never a synonym for Buy, Fall, Abandon, Skip or Collect" (l.147), so it is not
+      // Retry, Next, Continue or Upgrades, and what the ride owes (its receipt, a mount or an ending not yet
+      // read) is the save's as MAIN MENU leaves it.
+      if (control === 'run.result.main_menu' || control === BACK) { leaveRun(); return 'screen'; }
       return 'none';
     }
     if (ui.controllerLost) {
       // I5: "Consume that action, flush steering": the press clears the prompt and nothing else, and what was
       // steered or faced before it is not carried into the ride.
-      if (control === 'run.ctrl.lost_resume') { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; return 'screen'; }
+      // A FRESH BACK CLEARS IT TOO, AND IS NOT SENT ON (game-plan/GAME-PLAN-exact-rules.md l.189, the Back table:
+      // "Controller lost | Previously visible in-run screen | The first fresh available Back input only clears
+      // this interruption; it is not forwarded"; game-plan/SCREENS-run.md l.1175: "Back (`Escape`, controller
+      // `B`, Back arrow, Android Back) clears the interruption cleanly and returns to the underlying screen
+      // without leaking a second Back action into Pause or menus"). The keys' taker sends Escape, the
+      // controller's Start and its B here as BACK (src/app/inputs/intents.ts `takeIntent`).
+      if (control === 'run.ctrl.lost_resume' || control === BACK) { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; return 'screen'; }
       return 'none';
     }
     if (run.pause !== null) {
@@ -2138,6 +2281,11 @@ export function createCore(options: CoreOptions): Core {
     const view = menuView ?? seen(menu.id, road, undefined);
     const step = road.press(view, control, where(menu.id));
     if (step !== null) return take(road, step, view);
+    // Back on a prompt is pressed as its CANCEL (`PROMPT_CANCEL`); where the prompt has none standing (the
+    // Resume panel with no confirm over it) its reducer answers null again, and Back is the opener's below.
+    const cancel = control === BACK ? PROMPT_CANCEL[menu.id] : undefined;
+    const cancelled = cancel === undefined ? null : road.press(view, cancel, where(menu.id));
+    if (cancelled !== null) return take(road, cancelled, view);
     // A banner's offer is the notices' reducer's (src/ui/binders/save_notices.ts; the view's own answered null).
     const ground = GROUND_OF[menu.id], trouble = troubleNow();
     const offer = ground !== undefined && trouble !== undefined ? pressNotice({ trouble, ground }, control) : null;
@@ -2620,8 +2768,16 @@ export function createCore(options: CoreOptions): Core {
     // The level's Longest survived and the land's best lord fight are written with the receipt (./settle.ts `recordsOf`; OWED O2012).
     const end = withRecords(settlementOf(state, state.run.end), state, state.run.end, data);
     settledRun = null;
+    settledUi = ui;
     // The receipt's run is kept where the save commits one: the Victory's CONTINUE reads what that run is owed.
-    void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
+    // THE ENDED RIDE GOES TO THE SAVE WITH ITS RECEIPT (the keeper's row O2973; game-plan/GAME-PLAN-exact-rules.md
+    // l.141, I1: "If a result was left open with no active ride, reopening returns to the saved result"; l.127,
+    // H5): the state of the ride on hand, which the save keeps until the result is left (`leaveRun`, or a ride
+    // begun). An end that leaves no result standing (End the run, a Restart: `afterEnd`, in this same step) lets
+    // it go before the save's pass is written, so the store never holds it; a saved ride abandoned (`settleKept`)
+    // hands none, and so does a core not given the word (CoreOptions.resultLeftOpen): its ride's record goes with
+    // the settlement, as before.
+    void saves.settle({ ...end, ...(options.resultLeftOpen === true ? { state } : {}), also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
   }
 
   function afterEnd(route: string, banked: number): void {
@@ -2639,6 +2795,15 @@ export function createCore(options: CoreOptions): Core {
       // Restart: a window turned or a Text size changed in the ride before would else stand stale in the new one.)
       const seed = mix32(options.seed + begun());
       const start = structuredClone(last.start);
+      // WHAT THE ACCOUNT BOUGHT IS THE NEW RIDE'S (the lead's ruling of Dec 10, 2026, 10:25 PM MT, fr3r185: "I8
+      // HOLDS ... a saved ride keeps its snapshot; a new ride uses the changed account; my ruling of Dec 9, 12:32
+      // AM yields on that one point"; exact-rules l.199, I8; l.103, G6: "Restart is a fresh ride"): the ranks,
+      // the single purchases and the bought card-pool unlocks, as `startOf` lays them for a ride a screen begins.
+      Object.assign(start, boughtOf(account()));
+      // And its loan is laid anew of that pool, by the cards' one function, as at every Ride (exact-rules l.75,
+      // E5: "Before purchase, every later Ride on this reveal level lends it again"; BUY ends "its entry banner
+      // and guaranteed trial on the reveal level"): a found weapon bought since the ride before is not lent.
+      start.loan = loanAt(start.level, start.poolUnlocks);
       start.firstRun = false;
       // The strip of the level's first bar, as `startOf` lays it for a ride a screen begins.
       start.view = viewNow(barMemoAtStart(data.level(start.level).fights).told);
@@ -2961,8 +3126,11 @@ export function createCore(options: CoreOptions): Core {
     ui: () => {
       // Save and leave may be pressed (src/ui/binders/pause.ts lays the button live by it): told as the save
       // stands at the asking, and no key where it may not.
-      const facts = ui as RunUiFacts & { leaveSaves?: boolean };
+      const facts = ui as RunUiFacts & { leaveSaves?: boolean; firstBuy?: FirstBuy };
       if (leaveSaves()) facts.leaveSaves = true; else delete facts.leaveSaves;
+      // What the first defeat's gold can buy (`firstBuy`): told as the save stands at the asking, and no key where it is not.
+      const buys = firstBuy();
+      if (buys !== null) facts.firstBuy = buys; else delete facts.firstBuy;
       return ui;
     },
     fading,
@@ -2987,5 +3155,7 @@ export function createCore(options: CoreOptions): Core {
   });
   const walk = core.act;
   core.act = (control, along) => watch.press(control, () => walk(control, along));
+  // The first screen of a page whose save holds a result left open is that result (O2973; `openResult`).
+  openResult();
   return core;
 }
