@@ -896,6 +896,139 @@
       "file": "redrawn/pill.dark.plain.h160.png",
       "sha256": "4f4d98e89adc11881c76222d1b8d5e95c15a30ca1750734afb99ab3ce337ecf8"
     },
+    "kit/plate.note.png": {
+      "take": "original/takes/plate_note_t5.png",
+      "take_sha256": "8c4e125aa0f9a69548bcb5b35133817fd5d307f6a61ae7f2ec7e66c7cfed737f",
+      "of": "assets-src/ui-kit/original/redraw/plate.note.plate.png",
+      "of_sha256": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+      "from": [
+        1066,
+        150
+      ],
+      "scale": 2.63,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "import_save/focus_cancel_upright_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          28,
+          74
+        ],
+        [
+          1046,
+          138
+        ],
+        [
+          1066,
+          191
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          150,
+          395
+        ]
+      ],
+      "size": [
+        191,
+        395
+      ],
+      "short": 64,
+      "take_run": 24,
+      "ground": [
+        0,
+        0,
+        255
+      ],
+      "tone_by": "channel",
+      "rows": {
+        "plate.note": {
+          "caps": [
+            74,
+            53
+          ],
+          "clear_from": [
+            16,
+            16
+          ],
+          "run": 64
+        }
+      },
+      "box": [
+        117,
+        115,
+        815,
+        1562
+      ],
+      "cut_free": {
+        "ground": [
+          1,
+          2,
+          252
+        ],
+        "near": 24,
+        "band": 3,
+        "clear_px": 613199,
+        "edge_px": 9380
+      },
+      "stretch": 1.005,
+      "tone": {
+        "rule": [
+          [
+            0.9549,
+            0.0,
+            0.0,
+            0.922007
+          ],
+          [
+            0.0,
+            0.910942,
+            0.0,
+            5.191439
+          ],
+          [
+            0.0,
+            0.0,
+            0.800141,
+            7.570934
+          ]
+        ],
+        "before": [
+          77.2,
+          60.2,
+          28.3
+        ],
+        "after": [
+          74.5,
+          60.1,
+          30.2
+        ],
+        "record": [
+          52.2,
+          42.1,
+          25.8
+        ],
+        "off_before": 4.83,
+        "off_after": 2.68
+      },
+      "same": {
+        "shape": 0.9935,
+        "colour": 2.61
+      },
+      "file": "redrawn/plate.note.png",
+      "sha256": "9c88dee87f306544a4158e22f0abefa3ca22a63ce19b29e5d4bcc6135c8f2ba0"
+    },
     "kit/strip.parchment.png": {
       "take": "original/takes/strip_parchment_t1.png",
       "take_sha256": "aee01cbacd8578705717d4dd17b4ff291e791ced9bd921bba090f63ddea8e492",

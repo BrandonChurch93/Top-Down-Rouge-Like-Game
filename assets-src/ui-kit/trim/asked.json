@@ -628,6 +628,76 @@
         }
       }
     },
+    "kit/plate.note.png": {
+      "take": "original/takes/plate_note_t5.png",
+      "take_sha256": "8c4e125aa0f9a69548bcb5b35133817fd5d307f6a61ae7f2ec7e66c7cfed737f",
+      "of": "assets-src/ui-kit/original/redraw/plate.note.plate.png",
+      "of_sha256": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+      "from": [
+        1066,
+        150
+      ],
+      "scale": 2.63,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "import_save/focus_cancel_upright_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          28,
+          74
+        ],
+        [
+          1046,
+          138
+        ],
+        [
+          1066,
+          191
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          150,
+          395
+        ]
+      ],
+      "size": [
+        191,
+        395
+      ],
+      "short": 64,
+      "take_run": 24,
+      "ground": [
+        0,
+        0,
+        255
+      ],
+      "tone_by": "channel",
+      "rows": {
+        "plate.note": {
+          "caps": [
+            74,
+            53
+          ],
+          "clear_from": [
+            16,
+            16
+          ],
+          "run": 64
+        }
+      }
+    },
     "kit/strip.parchment.png": {
       "take": "original/takes/strip_parchment_t1.png",
       "take_sha256": "aee01cbacd8578705717d4dd17b4ff291e791ced9bd921bba090f63ddea8e492",

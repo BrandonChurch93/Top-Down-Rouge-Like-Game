@@ -390,14 +390,14 @@
     },
     "plate.note": {
       "file": "kit/plate.note.png",
-      "sha256": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+      "sha256": "9c88dee87f306544a4158e22f0abefa3ca22a63ce19b29e5d4bcc6135c8f2ba0",
       "size": [
-        1066,
-        150
+        191,
+        395
       ],
       "inset": [
-        6,
-        9
+        17,
+        17
       ]
     },
     "strip.parchment": {

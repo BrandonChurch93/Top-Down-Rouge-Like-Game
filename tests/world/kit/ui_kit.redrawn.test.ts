@@ -107,7 +107,7 @@ type Sides = { left: number; top: number; right: number; bottom: number };
 type Line = [number, number];
 type Numbers = { caps?: [number, number]; well?: number[]; clear_from?: [number, number]; run?: number };
 type Asked = { short?: number; take_run?: number; ground?: [number, number, number]; tone_by?: string; take: string; take_sha256: string; of: string; of_sha256: string; from: [number, number]; scale: number; widest: { window: string; layout: string; how: string }; by: string; x: Line[]; y: Line[]; size: [number, number]; rows: Record<string, Numbers> };
-type Made = Asked & { file: string; sha256: string; box: number[]; stretch: number; same: { shape: number; colour: number }; tone?: { rule: number[][]; off_before: number; off_after: number }; mask?: { file: string; sha256: string; size: [number, number]; well: number[] } };
+type Made = Asked & { file: string; sha256: string; box: number[]; stretch: number; same: { shape: number; colour: number }; tone?: { rule: number[][]; off_before: number; off_after: number }; cut_free?: { ground: number[]; near: number; band: number; clear_px: number; edge_px: number }; mask?: { file: string; sha256: string; size: [number, number]; well: number[] } };
 type Part = { file: string; kind: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; slice?: Sides; caps?: [number, number]; well?: number[]; well_mask?: string; run?: number; clear_from?: [number, number]; from?: string; status?: string; take?: string; hold?: string; asked_by?: string[];
   redrawn?: { from: [number, number]; of: string; of_sha256: string; scale: number; widest: unknown; before: Record<string, unknown>; says: string }; trimmed?: unknown };
 type Built = { register: { parts: Record<string, Part>; originals: Record<string, string> }; files: Map<string, Uint8Array>; faults: string[] };
@@ -130,7 +130,7 @@ const whole = (v: number): number => Math.max(1, Math.ceil(v - HAIR));
 const fileOf = (name: string): string => parts[name]!.file;
 
 describe('the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the long plates of KIT 165 and KIT 166)', { timeout: READS_MS }, () => {
-  it('have a plan, written from the measure: the five the lead names, the two of KIT 163, the two long plates of KIT 165 and no other, each with its kept take', () => {
+  it('have a plan, written from the measure: the five the lead names, the two of KIT 163, the two long plates of KIT 165, the one of KIT 166 and no other, each with its kept take', () => {
     expect(Object.keys(REDRAW_SHORT).sort(), 'the plates painted again with a short run').toEqual(SHORT_PLATES);
     for (const name of TRIED_AND_LEFT) {
       expect(Object.keys(REDRAW), `${name} was tried and is left as the record cut it`).not.toContain(name);
@@ -171,7 +171,15 @@ describe('the pictures a judged window draws larger than they were cut, painted 
       let clear = 0;
       for (let i = 3; i < take.data.length; i += 4) if (take.data[i]! < 255) clear++;
       expect(clear, `${name}: px of ${a.take} that are not whole`).toBe(0);
+      // What the maker read as it cut the take free: the take's own ground, which stands near the plan's, and the
+      // weights of its rule of colour, one line a channel (no channel is made of another).
+      const m = index!.rows[fileOf(name)]!;
+      expect(m.cut_free, `${name}: what the maker read of the take's ground`).toBeDefined();
+      for (let c = 0; c < 3; c++) expect(Math.abs(m.cut_free!.ground[c]! - a.ground![c]!), `${name}: the take's own ground beside the plan's, channel ${c}`).toBeLessThanOrEqual(m.cut_free!.near);
+      expect(m.cut_free!.clear_px, `${name}: px of the ground cleared`).toBeGreaterThan(0);
+      for (let c = 0; c < 3; c++) for (let k = 0; k < 3; k++) if (c !== k) expect(m.tone!.rule[c]![k], `${name}: the weight of channel ${k} in channel ${c}`).toBe(0);
     }
+    for (const [file, m] of Object.entries(index!.rows)) if (!ON_A_GROUND.map(fileOf).includes(file)) expect(m.cut_free, `${file}: cut free of no ground`).toBeUndefined();
     // A HOLE: px under half alpha that no walk from the picture's border reaches over px under half alpha.
     // (The long plates alone: a track's well is clear by design, the row's own `well`.)
     for (const name of SHORT_PLATES) {

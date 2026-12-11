@@ -2,12 +2,12 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 134 files, 62,846,996 B (62.8 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 134 files, 62,509,176 B (62.5 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
 | LIVE: the ride goes on under it | 55 | 12,882,628 | 12.9 |
-| OPENS OUT OF PLAY: in one step, the ride standing still under it | 72 | 47,244,880 | 47.2 |
+| OPENS OUT OF PLAY: in one step, the ride standing still under it | 72 | 46,907,060 | 46.9 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
 | OUTSIDE A RIDE ALONE: no moment of a ride names it | 6 | 1,478,208 | 1.5 |
@@ -53,7 +53,7 @@ The widest draw of a file is its own width times the largest scale it is drawn a
 
 CUT WIDER THAN ANY USE: 23 files, 10,699,288 B loaded (10.7 MB). REASONED from the measure, nothing cut: each at its widest draw would load 8,608,752 B, 2,090,536 B less (2.1 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
 
-DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 25. AT ITS OWN SIZE: 38. NOT DRAWN by the page: 21.
+DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 24. AT ITS OWN SIZE: 38. NOT DRAWN by the page: 21.
 
 The largest free trims, by the bytes a cut to the widest draw would give back:
 
@@ -82,11 +82,10 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 
 ## Drawn larger than cut
 
-The 52 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more; of a picture shipped with a short run (the plan of the trim) the ends alone are drawn, and its original holds the px only where each end is that many times longer there than in the file. REASONED, nothing made: every one cut at its widest draw would load 52,617,492 B more than now; each of the 25 that a judged window draws larger, cut at its widest draw in a judged window, 29,661,164 B more.
+The 52 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more; of a picture shipped with a short run (the plan of the trim) the ends alone are drawn, and its original holds the px only where each end is that many times longer there than in the file. REASONED, nothing made: every one cut at its widest draw would load 48,014,960 B more than now; each of the 24 that a judged window draws larger, cut at its widest draw in a judged window, 25,870,444 B more.
 
 | File | px | Drawn at, times its cut (window; layout) | In a judged window, times its cut (window) | The kept original | Its px | Holds the px of the widest draw |
 |---|---|---|---|---|---|---|
-| `kit/plate.note.png` | 1066 x 150 | 2.88 (1290 x 2796; import_save/focus_cancel_upright_phone_t150) | 2.63 (1179 x 2556) | `original/redraw/plate.note.plate.png` | 1066 x 150 | no |
 | `kit/box.block.webp` | 2048 x 229 | 2.61 (3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 1.97 (1179 x 2556) | `original/plate.stat.plate.webp` | 2078 x 229 | no |
 | `kit/pill.dark.plain.png` | 381 x 72 | 2.54 (3840 x 2160; evolution/evolution_m4_computer) | 1.42 (2556 x 1179) | `original/redraw/pill.dark.plain.png` | 381 x 72 | no |
 | `kit/bar.boss.dread.floor.png` | 1909 x 38 | 2.00 (3840 x 2160; boss_bar/bar_dread_computer) | 1.26 (2048 x 1536) | `original/drafts/Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png` | 1909 x 38 | no |
@@ -132,6 +131,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/plate.lesson.stud.png` | 18 x 18 | 1.09 (1290 x 2796; resume_panel/boss_note_upright_phone) | 1.00 (2556 x 1179) | `original/redraw/plate.lesson.stud.png` | 18 x 18 | no |
 | `kit/plate.notice.stud.png` | 9 x 9 | 1.09 (1290 x 2796; boss_bar/bar_runner_got_away_upright_phone) | 1.00 (2556 x 1179) | `original/redraw/plate.notice.stud.png` | 9 x 9 | no |
 | `kit/strip.parchment.png` | 758 x 261 | 1.09 (1290 x 2796; evolution/evolution_m4_upright_phone_t150) | 1.00 (1179 x 2556) | `original/takes/strip_parchment_t1.png` | 2140 x 735 | YES |
+| `kit/plate.note.png` | 191 x 395 | 1.09 (1290 x 2796; import_save/focus_cancel_upright_phone_t150) | 1.00 (1179 x 2556) | `original/takes/plate_note_t5.png` | 932 x 1688 | YES |
 | `kit/button.gold.png` | 842 x 300 | 1.08 (3840 x 2160; kit_swatch/swatch_computer) | 0.86 (1179 x 2556) | `original/redraw/button.gold.normal.png` | 842 x 300 | no |
 | `kit/section.pill.png` | 800 x 120 | 1.06 (2752 x 2064; abandon_confirm/abandon_and_ride_ipad_t150) | 0.82 (1179 x 2556) | `original/redraw/section.pill.pill.png` | 800 x 120 | no |
 | `kit/bar.xp.track.rim.png` | 2048 x 52 | 1.04 (3840 x 2160; banish_confirm/banish_carried_computer) | 0.65 (2048 x 1536) | `original/redraw/bar.xp.track.track.webp` | 2056 x 52 | no |
@@ -218,7 +218,6 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/button.small.iron.png` | 1115 x 192 | 856,320 | 1249 (1.120; 2752 x 2064; chest/chest_summary_one_ipad) | 976 | -134 |  | chest, evolution, fusion, level_up, save_notices, teach_captions | remap_keys, settings |  |  |
 | `kit/strip.parchment.png` | 758 x 261 | 791,352 | 830 (1.094; 1290 x 2796; evolution/evolution_m4_upright_phone_t150) | 758 | -72 |  | chest, evolution, fusion, teach_captions |  |  |  |
 | `kit/button.small.gold.png` | 1146 x 172 | 788,448 | 1146 (1.000; 2752 x 2064; banish_confirm/banish_carried_ipad) | 1040 | 0 |  | banish_confirm, level_up, teach_captions | save_notices, settings |  |  |
-| `kit/plate.note.png` | 1066 x 150 | 639,600 | 3068 (2.878; 1290 x 2796; import_save/focus_cancel_upright_phone_t150) | 2804 | -2002 |  | chest |  | refund_confirm |  |
 | `kit/card.frame.evolved.webp` | 410 x 382 | 626,480 | 410 (1.000; 1290 x 2796; evolution/evolution_m3_upright_phone) | 375 | 0 |  | evolution, fusion |  |  |  |
 | `kit/well.art.chosen.lock.png` | 400 x 383 | 612,800 | not drawn by the page |  |  |  | chest (awaited) |  |  |  |
 | `kit/stepper.plate.webp` | 1146 x 132 | 605,088 | 1140 (0.995; 1290 x 2796; save_notices/controller_lost_menu_upright_phone) | 1042 | 6 |  | save_notices | settings |  |  |
@@ -230,6 +229,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/bar.groove.track.png` | 1254 x 73 | 366,168 | 2216 (1.767; 3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1254 | -962 |  | save_notices | settings |  |  |
 | `kit/bar.groove.track.rim.png` | 1254 x 73 | 366,168 | 2216 (1.767; 3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1254 | -962 |  | save_notices | settings |  |  |
 | `kit/divider.plain.png` | 1840 x 44 | 323,840 | not drawn by the page |  |  |  | evolve_fuse_choice (awaited) |  | defeat (awaited), victory (awaited) |  |
+| `kit/plate.note.png` | 191 x 395 | 301,780 | 209 (1.093; 1290 x 2796; import_save/focus_cancel_upright_phone_t150) | 191 | -18 |  | chest |  | refund_confirm |  |
 | `kit/ribbon.card.png` | 555 x 108 | 239,760 | not drawn by the page |  |  |  | level_up (awaited) |  |  |  |
 | `kit/slot.webp` | 227 x 227 | 206,116 | 227 (1.000; 3840 x 2160; abandon_confirm/abandon_computer) | 174 | 0 |  | banish_confirm, level_up, teach_captions |  |  |  |
 | `kit/badge.gold.png` | 652 x 72 | 187,776 | 978 (1.500; 3840 x 2160; codex_achievements/one_done_computer_t150) | 815 | -326 |  | evolve_fuse_choice, fusion |  |  |  |

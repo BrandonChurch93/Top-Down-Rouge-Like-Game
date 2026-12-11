@@ -65,6 +65,30 @@ WHAT IS DONE TO A TAKE, in this order, and nothing else. No size is worked out h
     `take_run` px of run between them, over the record's height); and where the made plate is laid on the
     record's (`tone`, `same`), it is laid BLOCK FOR BLOCK, each cap reduced onto the record's cap and the short
     run drawn out along the record's run, as the painter draws it. A block of the take is never enlarged.
+(9) A TAKE ON A FLAT GROUND OF ONE COLOUR, CUT FREE BY CODE (KIT 166; a row of the plan with `ground`,
+    pipeline/art/ui_kit.trim.mjs `REDRAW_HOW`). The picture tool, asked for a clear ground, tears holes into a
+    flat dark face (KIT 165, RECIPE.md): so such a take is asked WHOLE, the plate standing on one flat colour,
+    and its alpha is made HERE, by code and by no net, before anything of (4) is done. In this order:
+    (a) the take must be whole in every px (a take with an alpha of the tool's is refused);
+    (b) THE TAKE'S OWN GROUND is read: the middle value, channel for channel, of the outermost ring of its px.
+        It must stand within `GROUND_NEAR` of the plan's `ground` on every channel, or the make stops;
+    (c) THE GROUND is every px within `GROUND_NEAR` of the take's own ground on every channel THAT IS JOINED TO
+        THE PICTURE'S BORDER through such px. A px of that colour shut in by the plate is the plate's and stays
+        whole: nothing is cleared inside the plate, so this step can tear no hole. Every px of the ground is
+        clear (so the unevenness of the ground, which stays within `GROUND_NEAR`, draws nothing);
+    (d) every px farther than `BAND` px from the ground is the plate's, whole (alpha 255), its colour untouched;
+    (e) THE EDGE, the px between that are not the ground's: each is a mix of the plate's colour just inside (F, spread outward from the
+        whole px of (d), the mean of the nearest ones) and of the ground (G, of (b)). Its alpha is the share of F
+        in it, read along the line from G to F: ((c - G) . (F - G)) / ((F - G) . (F - G)), held to 0 and 1; and
+        its colour is UNMIXED, the ground taken out of it ((c - (1 - alpha) G) / alpha), or F itself where less
+        than half of it is the plate's. So no px that is drawn holds the ground's colour.
+    Then `tone_by: 'channel'` sets its colours to the record's by ANOTHER rule than (5)'s twelve numbers, which
+    are ill-conditioned on a plate that is nearly one colour (MEASURED in KIT 165 on the note's plate: weights up
+    to 6.63, the face's grain drawn out four times): EACH CHANNEL OF THE RECORD A STRAIGHT LINE OF THE SAME
+    CHANNEL of the made picture and of nothing else (a gain and a constant, six numbers), found by least squares
+    over the px both hold whole and FOUND TWICE: the second time over the px alone that the first line brought
+    within `TONE_NEAR` of the record's, so that the px along an edge that lies a part of a px elsewhere do not
+    tilt the line. It stands in the index as (5)'s rule stands, its other weights 0.
 
 BY CODE (KIT 136; the lead's mail kt44 of Dec 10, 2026, 11:09 AM MT: "take the next open row of the kit ... among
 them the light icons of the spent tools under O1401"): A ROW OF THE PLAN WITH NO TAKE (`by_code`,
@@ -116,6 +140,13 @@ WHOLE = 250
 DRAWN = 8
 # A pixel at least this strong is of the shape, where two shapes are laid on each other (`same`).
 HALF = 128
+# A TAKE ON A FLAT GROUND (the head, (9)). Figures of this maker, no size and no colour of the game.
+# How near, of 255 on every channel, a px stands to the ground to be the ground's, and the take's ground to the plan's.
+GROUND_NEAR = 24
+# The px on either side of the ground's edge that are read as the edge.
+BAND = 3
+# The rule of colour 'channel', its second finding: over the px the first line brought this near the record's, of 255.
+TONE_NEAR = 24
 # The steps of a channel: a value is one of this many.
 STEPS = 256
 # The rule of colour is held to this many places, so that the index says the rule that was laid.
@@ -209,6 +240,104 @@ def toned(made, record, xs=None):
     there = a[..., 3] > 0
     full = np.concatenate([a[..., :3].astype(float), np.ones(a.shape[:2] + (1,))], axis=2) @ rule
     a[..., :3] = np.where(there[..., None], np.rint(full).clip(0, STEPS - 1).astype('uint8'), a[..., :3])
+    before = float(np.abs(small[both][:, :3] - r[both][:, :3]).mean())
+    after = float(np.abs((x @ rule).clip(0, STEPS - 1) - r[both][:, :3]).mean())
+    return Image.fromarray(a, 'RGBA'), rule.T.tolist(), round(before, 2), round(after, 2)
+
+
+def joined(seed):
+    """The px of `seed` that are joined to the picture's border through px of `seed` (by its sides, not its corners)."""
+    reach = np.zeros_like(seed)
+    reach[0], reach[-1], reach[:, 0], reach[:, -1] = seed[0], seed[-1], seed[:, 0], seed[:, -1]
+    h, w = seed.shape
+    lines = (np.arange(h)[:, None], np.arange(w)[None, :])
+    while True:
+        before = int(reach.sum())
+        for axis in (1, 0):
+            # A run of the seed along a line: every px of it is reached where one is.
+            run = np.cumsum(~seed, axis=axis) + lines[1 - axis] * (seed.shape[axis] + 1)
+            hit = np.zeros(int(run.max()) + 1, dtype=bool)
+            hit[run[reach]] = True
+            reach = seed & hit[run]
+        if int(reach.sum()) == before:
+            return reach
+
+
+def grown(mask, px):
+    """`mask` with every px within `px` of it (a square of that reach)."""
+    from PIL import ImageFilter
+    return np.asarray(Image.fromarray(mask.astype('uint8') * 255, 'L').filter(ImageFilter.MaxFilter(2 * px + 1))) > 0
+
+
+def cut_free(take, ground, name):
+    """A take that stands on a flat ground, cut free of it by code (the head, (9)). -> (the picture with its
+    alpha, what was read: the take's own ground, the px cleared, the px of the edge)"""
+    a = np.asarray(take.convert('RGBA')).astype(float)
+    if int((a[..., 3] < STEPS - 1).sum()):
+        raise SystemExit(f'{name}: a take on a flat ground must be whole in every px, and {int((a[..., 3] < STEPS - 1).sum())} are not: its alpha is made here, by code')
+    c = a[..., :3]
+    ring = np.concatenate([c[0], c[-1], c[1:-1, 0], c[1:-1, -1]])
+    own = np.median(ring, axis=0)
+    if float(np.abs(own - np.asarray(ground, dtype=float)).max()) > GROUND_NEAR:
+        raise SystemExit(f'{name}: the take stands on {own.tolist()}, the plan says {list(ground)}: farther than {GROUND_NEAR}')
+    of_ground = joined(np.abs(c - own).max(axis=2) <= GROUND_NEAR)
+    if not of_ground.any() or of_ground.all():
+        raise SystemExit(f'{name}: no ground, or nothing but ground, in the take')
+    inside = ~grown(of_ground, BAND)
+    edge = ~inside & ~of_ground
+    # F: the plate's colour just inside, spread outward px by px from the whole px (the mean of those beside it).
+    f = np.where(inside[..., None], c, 0.0)
+    have = inside.copy()
+    for _ in range(BAND + 1):
+        total, count = np.zeros_like(f), np.zeros(have.shape)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if dy or dx:
+                    total += np.roll(np.roll(f * have[..., None], dy, axis=0), dx, axis=1)
+                    count += np.roll(np.roll(have, dy, axis=0), dx, axis=1)
+        new = ~have & (count > 0)
+        f[new] = total[new] / count[new][:, None]
+        have |= new
+    line = f - own
+    alpha = np.where(inside, 1.0, 0.0)
+    at = edge & have
+    share = ((c - own) * line).sum(axis=2)[at] / np.maximum(1e-9, (line * line).sum(axis=2)[at])
+    alpha[at] = share.clip(0, 1)
+    out = np.zeros(a.shape, dtype='uint8')
+    colour = c.copy()
+    mixed = at & (alpha < 1)
+    most = mixed & (alpha >= 0.5)
+    colour[most] = (c[most] - (1 - alpha[most])[:, None] * own) / alpha[most][:, None]
+    colour[mixed & ~most] = f[mixed & ~most]
+    out[..., :3] = np.rint(colour).clip(0, STEPS - 1)
+    out[..., 3] = np.rint(alpha * (STEPS - 1))
+    out[out[..., 3] == 0] = 0
+    return Image.fromarray(out, 'RGBA'), {'ground': [int(v) for v in np.rint(own)], 'near': GROUND_NEAR, 'band': BAND, 'clear_px': int((out[..., 3] == 0).sum()), 'edge_px': int(mixed.sum())}
+
+
+def toned_by_channel(made, record, xs=None):
+    """The made picture's colours set to the record's, EACH CHANNEL BY A LINE OF ITS OWN (the head, (9)): laid on
+    the record's as `toned` lays it, each channel of the record a gain of the same channel of the made picture
+    and a constant, found by least squares over the px both hold whole, and found a second time over the px the
+    first line brought within `TONE_NEAR` of the record's. Nothing is sharpened, blurred or moved, no alpha is
+    touched. -> as `toned` (the rule in its form, the weights of the other channels 0)"""
+    small = np.asarray(laid_on(made, record, xs)).astype(float)
+    r = np.asarray(record).astype(float)
+    both = (small[..., 3] >= WHOLE) & (r[..., 3] >= WHOLE)
+    rule = np.zeros((4, 3))
+    for ch in range(3):
+        x, y = small[both][:, ch], r[both][:, ch]
+        fit = np.polyfit(x, y, 1)
+        near = np.abs(np.polyval(fit, x) - y) <= TONE_NEAR
+        if int(near.sum()) >= 2 and float(np.ptp(x[near])) > 0:
+            fit = np.polyfit(x[near], y[near], 1)
+        rule[ch, ch], rule[3, ch] = fit[0], fit[1]
+    rule = np.round(rule, PLACES)
+    a = np.asarray(made).copy()
+    there = a[..., 3] > 0
+    full = np.concatenate([a[..., :3].astype(float), np.ones(a.shape[:2] + (1,))], axis=2) @ rule
+    a[..., :3] = np.where(there[..., None], np.rint(full).clip(0, STEPS - 1).astype('uint8'), a[..., :3])
+    x = np.concatenate([small[both][:, :3], np.ones((int(both.sum()), 1))], axis=1)
     before = float(np.abs(small[both][:, :3] - r[both][:, :3]).mean())
     after = float(np.abs((x @ rule).clip(0, STEPS - 1) - r[both][:, :3]).mean())
     return Image.fromarray(a, 'RGBA'), rule.T.tolist(), round(before, 2), round(after, 2)
@@ -319,6 +448,12 @@ def make(encoded=True):
             rows[out] = row
             continue
         take = Image.open(io.BytesIO(raw)).convert('RGBA')
+        # A take on a flat ground is cut free of it by code first (the head, (9)).
+        freed = None
+        if ('ground' in a) != ('tone_by' in a) or a.get('tone_by', 'channel') != 'channel':
+            raise SystemExit(f'{out}: a take on a flat ground says its ground and the rule of its colours (\'channel\'), both or neither')
+        if 'ground' in a:
+            take, freed = cut_free(take, a['ground'], out)
         alpha = take.getchannel('A').point(lambda v: 255 if v >= WHOLE else v)
         take.putalpha(alpha)
         box = alpha.point(lambda v: 255 if v > DRAWN else 0).getbbox()
@@ -351,12 +486,14 @@ def make(encoded=True):
         name = os.path.basename(out)
         row = dict(a)
         row['box'] = list(box)
+        if freed is not None:
+            row['cut_free'] = freed
         row['stretch'] = round((take.width / take.height) / ((xs[1][0] + a['take_run'] + W - xs[2][0] if short else W) / H), 4)
         plate = len(xs) > 2
         on_record = xs if short else None
         if plate:
             before = mean_of(made)
-            made, rule, off, near = toned(made, record, on_record)
+            made, rule, off, near = (toned_by_channel if a.get('tone_by') == 'channel' else toned)(made, record, on_record)
             row['tone'] = {'rule': rule, 'before': before, 'after': mean_of(made), 'record': mean_of(record), 'off_before': off, 'off_after': near}
         row['same'] = same_of(made, record, on_record)
         file = f'{FOLDER}/{name}'

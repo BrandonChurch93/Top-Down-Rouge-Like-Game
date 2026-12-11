@@ -140,8 +140,11 @@ export const REDRAW = {
   'icon.hits_taken': 'original/takes/icon_hits_taken_t1.png',
   'icon.warning': 'original/takes/icon_warning_t1.png',
   // KIT 165 (O1401 again; RECIPE.md, KIT 165): two long plates of the six KIT 163 left, each with a short run
-  // (`REDRAW_SHORT`, below). (The third, plate.note, was tried and is NOT here: four takes, none that can be laid.)
+  // (`REDRAW_SHORT`, below).
   'pill.dark.plain.h160': 'original/takes/pill_dark_plain_h160_t2.png',
+  // KIT 166 (O1401; RECIPE.md, KIT 166): the third long plate. KIT 165 tried four takes of it on a clear ground and
+  // none could be laid; this take stands on a flat ground and is cut free of it by code (`REDRAW_HOW`, below).
+  'plate.note': 'original/takes/plate_note_t5.png',
   'strip.parchment': 'original/takes/strip_parchment_t1.png',
 };
 /**
@@ -164,7 +167,25 @@ export const REDRAW = {
  */
 export const REDRAW_SHORT = {
   'pill.dark.plain.h160': { run: 64, take_run: 24 },
+  'plate.note': { run: 64, take_run: 24 },
   'strip.parchment': { run: 64, take_run: 24 },
+};
+/**
+ * A TAKE THAT STANDS ON A FLAT GROUND OF ONE COLOUR, CUT FREE BY CODE, AND ITS COLOURS SET BY A RULE OF ONE LINE A
+ * CHANNEL (KIT 166; the keeper's row O1401; named to the lead in one line at 2:29 PM MT, Dec 11, 2026, before the work).
+ * WHY A GROUND: the picture tool, asked for a clear ground, tears holes into a flat dark face (KIT 165: four of six
+ * takes of a dark face; RECIPE.md). A take named here is asked WHOLE, on a ground of the colour `ground` (red,
+ * green, blue of 255), and assets-src/ui-kit/redrawn/make.py makes its alpha of that colour by code: no net, and
+ * no alpha of a tool's lies in the tree. The colour is one no px of the record's plate comes near (MEASURED on the
+ * note's plate: in every whole px blue stands under the greater of red and green by 7 of 255 or more).
+ * WHY ANOTHER RULE OF COLOUR (`tone`: 'channel'): the one rule of twelve numbers that sets a plate's colours to the
+ * record's is ill-conditioned on a plate that is nearly one colour (MEASURED in KIT 165 on the note: its weights
+ * reached 6.63 and drew the face's grain out four times). 'channel': each channel of the record a straight line of
+ * the same channel of the made picture and of nothing else, fitted twice (make.py, its head, (9)).
+ * Figures of the pipeline: no size and no colour of the game. Easy to undo: an empty table and the row of REDRAW out.
+ */
+export const REDRAW_HOW = {
+  'plate.note': { ground: [0, 0, 255], tone: 'channel' },
 };
 /**
  * THE PICTURES MADE AGAIN LARGER BY CODE (KIT 136; O1401; the lead's mail kt44 of Dec 10, 2026, 11:09 AM MT):
@@ -383,6 +404,7 @@ export async function planOfKit(root = ROOT) {
   const redrawn = {};
   for (const name of ENLARGE) if (Object.hasOwn(REDRAW, name)) throw new Error(`${name}: painted again from a take and made again by code, one of the two`);
   for (const [name, s] of Object.entries(REDRAW_SHORT)) if (!Object.hasOwn(REDRAW, name) || parts[name]?.kind !== 'plate' || ![s.run, s.take_run].every((v) => Number.isInteger(v) && v >= 1)) throw new Error(`${name}: painted again with a short run (REDRAW_SHORT): a plate of REDRAW, its run and its take's run whole px`);
+  for (const [name, h] of Object.entries(REDRAW_HOW)) if (!Object.hasOwn(REDRAW, name) || parts[name]?.kind !== 'plate' || h.ground?.length !== 3 || !h.ground.every((v) => Number.isInteger(v) && v >= 0 && v <= 255) || h.tone !== 'channel') throw new Error(`${name}: a take on a flat ground (REDRAW_HOW): a plate of REDRAW, its ground three whole numbers of 255, its rule of colour 'channel'`);
   for (const [name, take] of [...Object.entries(REDRAW), ...ENLARGE.map((n) => [n, null])]) {
     const row = parts[name];
     const d = row ? draws.get(row.file) : undefined;
@@ -394,10 +416,11 @@ export async function planOfKit(root = ROOT) {
     const [W, H] = sizeOf(bytes, row.file);
     const scale = d.judged.scale;
     const short = Object.hasOwn(REDRAW_SHORT, name) ? REDRAW_SHORT[name] : undefined;
+    const how = Object.hasOwn(REDRAW_HOW, name) ? REDRAW_HOW[name] : undefined;
     const plan = planOf(W, H, f.rows, scale, { larger: true, short: short?.run });
     if (plan === null) throw new Error(`${name}: a picture painted again larger, and no judged window draws it larger than it is cut (${scale})`);
     if (take === null && (plan.x.length !== 2 || plan.y.length !== 2)) throw new Error(`${name}: made again larger by code, and the plan cuts it: a whole flat picture is made so`);
-    redrawn[row.file] = { ...(take === null ? { by_code: BY_CODE } : { take, take_sha256: sha256(readFileSync(join(root, SRC, take))) }), of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.judged.window, layout: d.judged.layout, how: d.judged.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, ...(short !== undefined ? { short: short.run, take_run: short.take_run } : {}), rows: plan.rows };
+    redrawn[row.file] = { ...(take === null ? { by_code: BY_CODE } : { take, take_sha256: sha256(readFileSync(join(root, SRC, take))) }), of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.judged.window, layout: d.judged.layout, how: d.judged.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, ...(short !== undefined ? { short: short.run, take_run: short.take_run } : {}), ...(how !== undefined ? { ground: how.ground, tone_by: how.tone } : {}), rows: plan.rows };
   }
   for (const file of Object.keys(SHORT)) if (!of.has(file) || !draws.get(file)) throw new Error(`${file}: named with a short run (SHORT), and the kit ships no picture of that name that the page draws`);
   const rows = {};
@@ -517,7 +540,7 @@ async function main(argv) {
   if (bare(asked.rows) !== bare(index.rows)) faults.push(`${SRC}/${TRIM} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/trim/make.py)`);
   // (A redrawn row of the index holds, past the plan, its file, its mask and what was done to the take: the plan's own keys are held.)
   const plain = (rows, keys) => JSON.stringify(Object.fromEntries(Object.entries(rows ?? {}).map(([f, r]) => [f, Object.fromEntries(keys.map((k) => [k, k === 'rows' ? Object.fromEntries(Object.entries(r.rows ?? {}).map(([n, v]) => { const { well: _well, ...numbers } = v; return [n, numbers]; })) : r[k]]))])));
-  const PLAN = ['take', 'take_sha256', 'by_code', 'of', 'of_sha256', 'from', 'scale', 'widest', 'by', 'x', 'y', 'size', 'short', 'take_run', 'rows'];
+  const PLAN = ['take', 'take_sha256', 'by_code', 'of', 'of_sha256', 'from', 'scale', 'widest', 'by', 'x', 'y', 'size', 'short', 'take_run', 'ground', 'tone_by', 'rows'];
   if (plain(asked.redrawn, PLAN) !== plain(again.rows, PLAN)) faults.push(`${SRC}/${REDRAWN} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/redrawn/make.py)`);
   const made = build(ROOT, { lossless: false });
   for (const f of made.faults) faults.push(f);
