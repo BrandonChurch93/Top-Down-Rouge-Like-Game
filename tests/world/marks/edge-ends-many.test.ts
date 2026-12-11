@@ -569,3 +569,22 @@ describe('joints (edge-ends.ts, Joint): said by name, said wrongly, and ends tha
     same(rowsOf(e[2]!), [[0, LENGTH - 0.1, third, 1]], 'backward, bar 2');
   });
 });
+
+// THE SWEEP'S OWN ROWS (MARKS 248): each asks one place that a changed copy of edge-ends.ts passed every
+// other row at. The record names the changes each catches.
+describe('the sweep: a breadth exactly one L across', () => {
+  // edge-ends.ts, covered: "the ways along its middle where the line's breadth across it ... meets the inside
+  // of a box". The breadth across such a bar is exactly 1 long, level or upright: a figure that is no law.
+  it('a bar one L broad, level and laid a quarter turn back: a small box within its breadth covers it from the box\'s first side to its last', () => {
+    const level: EdgePiece = { kind: 'bar', x: 0, y: 0, len: 4, wide: 1, rot: 0 };
+    const one = covered(level, [{ x0: 0.25, y0: 0.125, x1: 0.75, y1: 0.25 }], 0);
+    expect(one.length).toBe(1);
+    expect(one[0]![0]).toBeCloseTo(2.25, 9);
+    expect(one[0]![1]).toBeCloseTo(2.75, 9);
+    const back: EdgePiece = { kind: 'bar', x: 0, y: 0, len: 4, wide: 1, rot: -Math.PI / 2 };
+    const two = covered(back, [{ x0: 0.125, y0: -0.25, x1: 0.25, y1: 0.25 }], 0);
+    expect(two.length).toBe(1);
+    expect(two[0]![0]).toBeCloseTo(1.75, 9);
+    expect(two[0]![1]).toBeCloseTo(2.25, 9);
+  });
+});

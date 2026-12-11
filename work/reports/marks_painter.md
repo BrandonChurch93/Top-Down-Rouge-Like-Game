@@ -58,6 +58,8 @@ THE ROWS OF THE SWEEP (newest last; each line is written when its row is green):
 
 - 12:08 PM: ROW 1, pieceOf: "a box broader than tall is a bar along its own turn, a square one too; a taller one is a bar a quarter turn on". Catches n71 (l.76, `>` to `>=`) and n73 (l.76, `+` to `-`): MEASURED, `ONLY=71,73 node kill.mjs`, 2 of 2 fail. STATED: which end of an upright bar is first is the file's own choice; a joint names ends by number, so the row holds it as it stands. 308 left.
 
+- 12:10 PM: ROW 2, covered: "a bar one L broad, level and laid a quarter turn back: a small box within its breadth covers it". Catches n129 (l.112, `dx === 0` to `dx === 1`) and n152 (l.121, the same of dy): MEASURED, 2 of 9 of `through` fail. The other 7 of `through` LAY THE SAME PICTURE (STATED, by reading; not run past this row): n127, n150 (a division by nothing gives the same yes and no as the test it replaces: within, both ends infinite; on a side, no number, and no number is never greater); n133, n135, n156, n158, n171 (the breadth lying on a side or touching at one place: `covered` asks only half way between two marks and never there, and `apart` says nothing for a touch by its corners all the same). 299 left to read.
+
 ## MARKS 247, 10:06 AM MT, Dec 11: A JOURNAL LINE. A NEW TEST FILE FOR edge-ends.ts STANDS ON MY DISK, NOT COMMITTED: 22 ROWS, AND ONLY 30 OF THE 375 FAIL ON IT. SHARPER ROWS COME NEXT.
 
 Clock reads: 9:20:57 AM, 9:22:25 AM (the measure started), 9:36:26 AM, 9:41:07 AM, 9:54:22 AM, 10:03:18 AM, 10:03:54 AM (the measure ended, its own print), 10:05:16 AM, 10:06:52 AM (this block).
