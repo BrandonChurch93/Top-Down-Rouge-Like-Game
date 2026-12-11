@@ -22,9 +22,16 @@
 //      one mark stands at just that length, and no lesser turn, to either side, clears the two;
 //   2. the knight so placed that the old laying is clear of the two: the marks stand on the old points, not
 //      turned;
-//   3. the real ride of the first fight of the data of that form, from a starting number at which the fault
-//      showed: on every call each told mark is at least the card's length from his feet and from the
+//   3. the real rides of the first fight of the data of that form, from the starting numbers at which the
+//      faults showed: on every call each told mark is at least the card's length from his feet and from the
 //      standard's foot, and no guard is born inside his body.
+//
+// THE SECOND CAUSE OF A GUARD BORN INSIDE HIM (found by the measure of the cure, Dec 10, 2026, 9:28 PM MT; the
+// bosses' builder's working pick in his own file): where the knight has come within the helpers' clearance of
+// a mark by the time the tell ends, the frame moves that guard along the wall to a point at the clearance
+// from him (src/sim/boss/index.ts, entryOf; l.108 "Helpers enter at least 2 L from the rider through the ring
+// wall or on an entry mark"), and of the two such points it took the nearer to the mark though it lay in the
+// Warlord's body. The pick: the nearer of the two at which the helper's body does not overlap the boss's.
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { warlord, warlordKit, warlordOwn } from '../../../src/sim/boss/warlord';
@@ -50,8 +57,13 @@ const TURN = TWICE * Math.PI;
 const TRIED = 200;
 /** The share of the reach of the Warlord's keep-clear, along the wall, that the old mark is laid off his point by: a part of the test, to the one side and to the other; no number of the game. */
 const OFF_SHARE = 1 / 4;
-/** Which of the bed's starting numbers the real ride takes, counted on from its first: the first at which the fault showed in both forms (the measure of Dec 10, 2026). A choice of the test. */
-const SHOWS = 2;
+/**
+ * Which of the bed's starting numbers the real rides take, counted on from its first (the measure of Dec 10,
+ * 2026, over the first eight): the first at which the fault of the marks showed in both forms, where in the
+ * stronger form, the marks cured, a guard moved off its mark for the knight's sake was still born inside the
+ * Warlord; and the one at which the same showed in the plain form. A choice of the test.
+ */
+const SHOWS = [2, 3];
 
 type F = RoleFixture<WarlordKit>;
 const own = (f: F) => warlordOwn(f.fight);
@@ -168,12 +180,12 @@ describe('O2935: no entry mark of the Warlord\'s Call to Arms lies under him or 
       for (let k = NONE; k < told.length; k += ONE) expect(far(told[k]!, old[k]!), `mark ${k} stands on its old point`).toBeLessThan(HAIR);
     });
 
-    it(`3. ${form}, the real ride of the first fight of the data of that form: on every call each told mark is at least the card's length from his feet and from the standard's foot, and no guard is born inside his body`, () => {
+    for (const shows of SHOWS) it(`3. ${form}, the real ride of the first fight of the data of that form, the bed's first starting number counted on by ${shows}: on every call each told mark is at least the card's length from his feet and from the standard's foot, and no guard is born inside his body`, () => {
       const where = fightOf('Warlord', strong);
       const row = data.level(where.level);
       const who = where.fight;
       const clear = warlordKit(data, where.land).call.clearL;
-      const seed = BED_SEEDS[NONE]! + SHOWS;
+      const seed = BED_SEEDS[NONE]! + shows;
       const sim = createSim({ ...start, level: where.level, firstRun: false }, seed, 'computer', buildModules());
       sim.state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < who);
       sim.state.clock.wave = ticksOf(row.fights[who]!.atS) - ONE;
