@@ -1,8 +1,9 @@
-// SIX WEAPONS' SHAPES THAT WERE DRAWN OVER THE HORSE AND RIDER ARE LISTED UNDER HIM ON THE REAL LOOP, AND A
+// SEVEN WEAPONS' SHAPES THAT WERE DRAWN OVER THE HORSE AND RIDER ARE LISTED UNDER HIM ON THE REAL LOOP, AND A
 // FIRST RIDE MEETS THEM INSIDE ITS FIRST TEN MINUTES: A MEASURE AND NO LOOK (rows O2595, O2635, O2636, O2637,
-// O2638 and O2676 of work/OWED.md, the scene's builder's, each marked a fault of the first ten minutes by its
-// finder, the effects' painter: "parts pass through each other, and a first ride meets it"; taken by the look
-// sample's keeper as his own pick of the list, the ids told to the list's keeper on Dec 10, 2026, 8:29 PM MT).
+// O2638, O2656 and O2676 of work/OWED.md, the scene's builder's, each marked a fault of the first ten minutes
+// by its finder, the effects' painter: "parts pass through each other, and a first ride meets it"; taken by
+// the look sample's keeper as his own pick of the list, the ids told to the list's keeper on Dec 10, 2026,
+// 8:29 PM MT and, for O2656, 8:48 PM MT).
 //
 // WHAT WAS THERE BEFORE THIS FILE: the cures and their tests, the scene's builder's
 // (tests/scenes/level/curse-thread-under.test.ts, sweep-under.test.ts), each on a scene MADE BY HAND: a shape
@@ -13,14 +14,14 @@
 // the world's tick. THE RIDES OF THIS FILE (my PICK, by what a probe of mine met on each, said in the log):
 //   two rides of a new save's first Ride, on the bed's second seed and on the seed after it (a seed is no
 //     number of the game): on them the rider is dealt the Spiked Flail, the Comet Flail it fuses to, the
-//     mount's Storm line, and the Blight Curse;
+//     Thunder Bell, the mount's Storm line, and the Blight Curse;
 //   ONE RIDE THAT IS NOT A NEW SAVE'S: the same rider on the same level with the Saint's Ray his starter in
 //     the place of the first weapon of the Armoury, on the bed's first seed. On the four seeds my probe rode,
 //     the new save's rider was dealt neither the Ray nor the Cathedral of Dawn it fuses to: WHETHER A FIRST
 //     RIDE OF A NEW SAVE MEETS THOSE TWO INSIDE TEN MINUTES IS UNKNOWN, and this ride says only how the rules'
 //     own beams are listed.
 // Held, one clause a test:
-//   the row: each pair of the six rows stands in the scene's own row (kinds.ts, SHAPES_UNDER_THE_KNIGHT), each
+//   the row: each pair of the seven rows stands in the scene's own row (kinds.ts, SHAPES_UNDER_THE_KNIGHT), each
 //     weapon found in the data's catalogue by the id that is its look;
 //   on each ride, on every tick of the world, in the scene's own list (model.ts, SceneModel, as the game's
 //     page ticks and reads it): the knight is listed; every shape of a pair of the scene's row is listed
@@ -32,14 +33,14 @@
 // PRINTED AND NOT JUDGED: every look of shape the ride listed, with its counts under and over him.
 // NOT HELD: anything painted (the painter lays the Flail's chain from his place to the ball with the one
 // item: paint.ts and the page are not read); a page, a window of the game (the view is the fixture's square);
-// a place between two ticks other than the tick itself; a picture; an eye; any other seed. The Fireball's and
-// the Thunder Bell's pairs are of the same row and are judged with it where a ride met them, and are of no row
-// measured here.
+// a place between two ticks other than the tick itself; a picture; an eye; any other seed; the other half of
+// row O2656, "his horse reads dark blue under the lightning", which is paint. The Fireball's pair is of the
+// same row of the scene and is judged with it where a ride met it, and is of no row of the list measured here.
 // No number of the game is typed: the looks are the scene's own names, the weapons are found in the
 // catalogue, the seeds are the bed's and the next, and every count is of what the ride met.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { catalogue } from '../../../src/data/index';
-import { CATHEDRAL_LOOK, COMET_LOOK, CURSE_LOOK, FLAIL_LOOK, RAY_LOOK, SHAPES_UNDER_THE_KNIGHT, isKnight, isShapeUnderTheKnight } from '../../../src/scenes/level/kinds';
+import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, CURSE_LOOK, FLAIL_LOOK, RAY_LOOK, SHAPES_UNDER_THE_KNIGHT, isKnight, isShapeUnderTheKnight } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import type { RunStart } from '../../../src/sim/index';
 import { firsts } from '../../scenes/level/run';
@@ -64,8 +65,9 @@ const RAY: Pair = { row: 'O2635', look: RAY_LOOK, kind: 'box', group: ARMOURY, w
 const CATHEDRAL: Pair = { row: 'O2636', look: CATHEDRAL_LOOK, kind: 'box', group: FUSIONS, what: 'the Cathedral of Dawn\'s beams' };
 const FLAIL: Pair = { row: 'O2637', look: FLAIL_LOOK, kind: 'circle', group: ARMOURY, what: 'the Spiked Flail\'s ball' };
 const COMET: Pair = { row: 'O2638', look: COMET_LOOK, kind: 'circle', group: FUSIONS, what: 'the Comet Flail\'s ball' };
+const BELL: Pair = { row: 'O2656', look: BELL_LOOK, kind: 'circle', group: ARMOURY, what: 'the Thunder Bell\'s strike' };
 const STORM: Pair = { row: 'O2676', look: STORM_LOOK, kind: 'circle', group: null, what: 'the Storm line\'s scan that sparked' };
-const PAIRS: readonly Pair[] = [CURSE, RAY, CATHEDRAL, FLAIL, COMET, STORM];
+const PAIRS: readonly Pair[] = [CURSE, RAY, CATHEDRAL, FLAIL, COMET, BELL, STORM];
 
 /** The seeds: the bed's first and second, and the seed after the bed's last. */
 const FIRST_SEED = SEEDS[NONE]!;
@@ -77,8 +79,8 @@ const RAY_START: RunStart = { ...structuredClone(START), loadout: { ...START.loa
 /** A ride of this file: its name, its seed, its start, whether it is a new save's first Ride, and the pairs it is to meet. */
 interface Plan { name: string; seed: number; start: RunStart; newSave: boolean; meets: readonly Pair[] }
 const RIDES: readonly Plan[] = [
-  { name: 'a new save\'s first Ride, the bed\'s second seed', seed: SECOND_SEED, start: START, newSave: true, meets: [FLAIL, COMET, STORM] },
-  { name: 'a new save\'s first Ride, the seed after the bed\'s', seed: NEXT_SEED, start: START, newSave: true, meets: [CURSE, STORM] },
+  { name: 'a new save\'s first Ride, the bed\'s second seed', seed: SECOND_SEED, start: START, newSave: true, meets: [FLAIL, COMET, BELL, STORM] },
+  { name: 'a new save\'s first Ride, the seed after the bed\'s', seed: NEXT_SEED, start: START, newSave: true, meets: [CURSE, BELL, STORM] },
   { name: 'NOT a new save\'s: the Saint\'s Ray his starter, the bed\'s first seed', seed: FIRST_SEED, start: RAY_START, newSave: false, meets: [RAY, CATHEDRAL] },
 ];
 
@@ -132,7 +134,7 @@ function ofPair(met: Met, pair: Pair): Seen | null {
   return all;
 }
 
-describe(`six weapons' shapes are listed under the knight on the real loop, and a first ride meets them (rows ${PAIRS.map((p) => p.row).join(', ')})`, () => {
+describe(`seven weapons' shapes are listed under the knight on the real loop, and a first ride meets them (rows ${PAIRS.map((p) => p.row).join(', ')})`, () => {
   it('the rider is the plan\'s own and the save a new one; the one ride that is not a new save\'s differs from it by its starter alone', () => {
     expect(planRiderStart()).toEqual(START);
     expect(START.firstRun).toBe(true);
@@ -142,13 +144,13 @@ describe(`six weapons' shapes are listed under the knight on the real loop, and 
     expect(new Set(RIDES.map((r) => `${r.seed} ${r.start.loadout.starter}`)).size).toBe(RIDES.length);
   }, READ_MS);
 
-  it('the row: each pair of the six rows stands in the scene\'s own row, once, and each weapon is one of the data\'s catalogue by the id that is its look', () => {
+  it('the row: each pair of the seven rows stands in the scene\'s own row, once, and each weapon is one of the data\'s catalogue by the id that is its look', () => {
     for (const pair of PAIRS) {
       expect(SHAPES_UNDER_THE_KNIGHT.filter(([look, kind]) => look === pair.look && kind === pair.kind).length, `${pair.row}: ${pair.what}`).toBe(ONE);
       expect(isShapeUnderTheKnight(pair.look, pair.kind), pair.row).toBe(true);
       if (pair.group !== null) expect(catalogue[pair.group]!.order, `${pair.row}: ${pair.look} in "${pair.group}"`).toContain(pair.look);
     }
-    // Every pair of the six is asked of a ride.
+    // Every pair of the seven is asked of a ride.
     for (const pair of PAIRS) expect(RIDES.some((r) => r.meets.includes(pair)), pair.row).toBe(true);
   }, READ_MS);
 
