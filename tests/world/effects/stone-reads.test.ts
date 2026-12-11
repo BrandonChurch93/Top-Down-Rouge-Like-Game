@@ -133,6 +133,26 @@ describe('the Rune Stone\'s trace lies on no ground past the stone\'s last corne
     expect(paint(lay(line(), stone({ arc: 99 }), BORN)).length).toBe(0);
   });
 });
+// THE WORD RESTATED (kit/REQUESTS.md R228, Dec 10, 2026; src/contracts/world.ts at `shape`, T55: "`arc` 0 on a flown circle: nought, the tick of a turn or of
+// the release, and no trace is laid behind it on that tick. `arc` below 0 on a flown circle: not told (its shape says no `sinceTurn`), and the trace is then
+// drawn as before the word"). Before it one value stood for both ("`arc` 0: not told or nought") and this painter laid the trace as before the word on both; so
+// on the one tick an edge SETS a stone on itself (the rules say nought there, src/sim/weapons/rune_stones.ts) the whole trace lay against the move of that set,
+// on no way the stone flew.
+describe('R228: on a flown stone `arc` 0 is nought and `arc` below 0 is not told', () => {
+  it('`arc` BELOW 0 (not told): the trace is drawn as before the word: whole behind a stone long in flight, the same lengths as behind one told a way longer than the trace; and no more than it has flown since it was listed', () => {
+    expect(paint(fly({ arc: -1 })).length).toBe(STONE_TRACE.bits);
+    expect(paint(fly({ arc: -1 }))).toEqual(paint(fly({ arc: 99 })));
+    expect(paint(lay(line(), stone({ arc: -1 }), BORN + 2))).toEqual(paint(lay(line(), stone({ arc: 99 }), BORN + 2)));
+    expect(paint(lay(line(), stone({ arc: -1 }), BORN)).length).toBe(0);
+  });
+  it('`arc` 0 (NOUGHT: the tick of a turn or of the release): NO length of the trace is laid behind the stone on that tick, paint or light, however long it has been listed; the stone itself is laid as on any other tick', () => {
+    const nought = fly({ arc: 0 });
+    expect(nought.filter((p) => p.frame === BOLT)).toEqual([]);
+    const told = fly({ arc: 99 });
+    expect(told.filter((p) => p.frame === BOLT).length).toBeGreaterThan(0);
+    expect(nought).toEqual(told.filter((p) => p.frame !== BOLT));
+  });
+});
 /** PICK: "short" (sheet.py l.45): the whole trace reaches no farther behind the stone than the stone flies in this many of the rules' ticks, a fifth of a second. */
 const SHORT_TICKS = ticksOf(1) / 5;
 
