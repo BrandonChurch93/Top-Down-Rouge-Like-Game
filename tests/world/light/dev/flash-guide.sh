@@ -1,0 +1,37 @@
+#!/bin/sh
+# THE FLOORS' LIGHT MEASURED BY THE ONE METHOD (the lead's fb48 and fx99 of Dec 11, 2026: "you measure the floors
+# light with his tool and his terms, so that the two give one number"). The tool is the effects painter's,
+# assets-src/fx-flare/flash_guide.py; it reads one PNG a step, the whole window at its own size.
+#   sh tests/world/light/dev/flash-guide.sh <window> <stored ride> <first step> <a name of the run>
+# 180 steps, three ways, ONE WAY AT A TIME (a PNG a step fills the disk): the film of that way as PNGs
+# (light-film.mjs --png), the tool's `reduce` on them, the pictures removed; then the tool's `measure` on the
+# three: nolight (the game as it is), asitwas (the light before rule 28), rule28 (the light as the look stands).
+# GUIDE is where the tool lies (its own folder's tree is where it writes, and where it reads by name
+# src/data/settings.json, src/scenes/test/plan-values.json and the plan's line of the window). Until his head is
+# under main the tool is laid as a copy under out/ (never committed) with links to those three:
+#   GUIDE=out/work/flash/assets-src/fx-flare/flash_guide.py sh tests/world/light/dev/flash-guide.sh ...
+# The record is <the tool's tree>/guide-<name>/record-<window>.json. Nothing here is a number of the game.
+set -e
+W=$1; RIDE=$2; FROM=$3; NAME=$4
+GUIDE=${GUIDE:-assets-src/fx-flare/flash_guide.py}
+# THE_THREE=no: the three ways stand in the folder already, the offer alone is made
+for pair in $([ "$THE_THREE" = no ] || echo today:nolight plain:asitwas eased:rule28); do
+  way=${pair%%:*}; word=${pair##*:}
+  rm -rf "out/work/light/png-$NAME"
+  node tests/world/light/dev/light-film.mjs --ride "$RIDE" --from "$FROM" --steps 180 --window "$W" --ways "$way" --png --out "out/work/light/png-$NAME"
+  python3 "$GUIDE" reduce --pictures "out/work/light/png-$NAME/$way" --folder "guide-$NAME" --window "$W" --word "$word"
+  rm -rf "out/work/light/png-$NAME"
+  df -Pm / | tail -1
+done
+[ "$THE_THREE" = no ] || python3 "$GUIDE" measure --folder "guide-$NAME" --window "$W" --words nolight,asitwas,rule28 --record "guide-$NAME/record-$W.json"
+# AN OFFER BESIDE THEM (a look's lines laid over the land's own, light-film.mjs --offers; of this seat, in no
+# land's look): OFFER=<file.json> WORD=<its name in the record> adds one way more, in a record of its own
+# beside the first (record-<window>-and-<word>.json: the tool writes over no record).
+if [ -n "$OFFER" ]; then
+  stem=$(basename "$OFFER" .json)
+  rm -rf "out/work/light/png-$NAME"
+  node tests/world/light/dev/light-film.mjs --ride "$RIDE" --from "$FROM" --steps 180 --window "$W" --ways none --offers "$OFFER" --png --out "out/work/light/png-$NAME"
+  python3 "$GUIDE" reduce --pictures "out/work/light/png-$NAME/$stem" --folder "guide-$NAME" --window "$W" --word "$WORD"
+  rm -rf "out/work/light/png-$NAME"
+  python3 "$GUIDE" measure --folder "guide-$NAME" --window "$W" --words "nolight,asitwas,rule28,$WORD" --record "guide-$NAME/record-$W-and-$WORD.json"
+fi

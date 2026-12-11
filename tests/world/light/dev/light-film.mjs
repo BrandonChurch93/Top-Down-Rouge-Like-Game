@@ -8,9 +8,13 @@
 //   --lead <n>         steps before the first that are laid with the light and not kept, so that the first
 //                      picture kept is a picture of a game in play (30 where none is named; the tool's own)
 //   --ways today,plain,eased  which ways (all three where none is named): `today` is the game as it is, no light
+//                      (`none`: the offers alone)
 //   --offers <a.json,b.json>  after the ways named, one way more for each offer: the look settings' own with the
 //                      lines of that file laid over it, a line's own parts one by one (an OFFER of this seat for a
 //                      leaf, in no land's look); the way is named by the file's name
+//   --png              each picture a PNG in place of a JPEG (the one method of measuring flashes reads PNGs,
+//                      assets-src/fx-flare/flash_guide.py; a PNG a step fills the disk: one way at a time, and
+//                      its pictures removed once they are read)
 //   --out <dir>        under out/ (never committed): <way>/f-<step>.jpg and FACTS.json (a run of some ways of
 //                      the same steps is laid into the FACTS.json that is there)
 // It reads no clock. FACTS.json says what was laid: STATED by the page until read from the pictures.
@@ -28,7 +32,7 @@ if (typeof a.ride !== 'string' || typeof a.from !== 'string' || typeof a.steps !
 const RIDE = JSON.parse(readFileSync(at(a.ride), 'utf8'));
 const FROM = Number(a.from), STEPS = Number(a.steps);
 const LEAD = typeof a.lead === 'string' ? Number(a.lead) : 30;
-const WAYS = typeof a.ways === 'string' ? a.ways.split(',') : ['today', 'plain', 'eased'];
+const WAYS = a.ways === 'none' ? [] : typeof a.ways === 'string' ? a.ways.split(',') : ['today', 'plain', 'eased'];
 for (const w of WAYS) if (!['today', 'plain', 'eased'].includes(w)) { console.error(`light film: no such way: ${w}`); process.exit(1); }
 /** The offers: the way's name is the file's, the lines are laid over the land's own look. */
 const OFFERS = new Map((typeof a.offers === 'string' ? a.offers.split(',') : []).map((f) => [basename(f, '.json'), JSON.parse(readFileSync(at(f), 'utf8'))]));
@@ -37,6 +41,7 @@ const BASE = typeof a.base === 'string' ? a.base : '/assets/';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/light/film';
 /** The browser's own word for a JPEG's quality; of no rule of the game. */
 const QUALITY = 0.92;
+const PNG = Boolean(a.png);
 const PAGE = '/tests/world/light/dev/light.html';
 
 const server = await createServer({
@@ -83,9 +88,13 @@ try {
     for (let step = FROM - LEAD; step < FROM + STEPS; step++) {
       const held = await page.evaluate((t) => window.lightDev.rideTo(t, 0), step);
       if (held.end !== null) throw new Error(`the run had ended before step ${step}`);
-      const got = await page.evaluate(([m, q]) => window.lightDev.jpg(m, 0.5, q), [way === 'today' ? 'today' : 'light', QUALITY]);
+      const got = await page.evaluate(([m, q, png]) => {
+        if (!png) return window.lightDev.jpg(m, 0.5, q);
+        const g = window.lightDev.png(m, 0.5);
+        return { url: g.url, lights: g.facts.lights, tick: null };
+      }, [way === 'today' ? 'today' : 'light', QUALITY, PNG]);
       if (step < FROM) continue;
-      const file = `${way}/f-${String(step).padStart(6, '0')}.jpg`;
+      const file = `${way}/f-${String(step).padStart(6, '0')}.${PNG ? 'png' : 'jpg'}`;
       writeFileSync(at(`${OUT}/${file}`), Buffer.from(got.url.slice(got.url.indexOf(',') + 1), 'base64'));
       frames.push({ step, tick: got.tick, lights: got.lights, shapes: held.shapes.filter((s) => s.includes(' live ')), overlay: held.overlay, file });
     }
