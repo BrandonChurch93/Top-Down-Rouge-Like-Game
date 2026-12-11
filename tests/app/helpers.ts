@@ -19,6 +19,7 @@ import type { RunUi, ScreenNow } from '../../src/ui/flow';
 import { LAND_REFUSED, PLATE_FORM, plateView } from '../../src/ui/land-refused';
 import type { LayoutFile } from '../../src/ui/layouts';
 import { revivePatch } from '../../src/ui/revive-patch';
+import { underSaveBanner } from '../../src/ui/save-banner';
 import { referenceWindow, textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 
@@ -63,7 +64,9 @@ function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunU
   // The review door of the play copy lays over the binder's work, as the page does (src/app/game.ts).
   // The clear patch under the fallen prompt stands on the rider, as the page lays it (src/app/game.ts; O1381).
   const patched = (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null ? { ...bare, elements: revivePatch(bare.elements, state.rider.pos, state.view, lay) } : bare;
-  const laid = !core.fixed() && core.review !== null ? core.review.lay(patched, screen, sibling) : patched;
+  const doored = !core.fixed() && core.review !== null ? core.review.lay(patched, screen, sibling) : patched;
+  // The save's banner on a screen whose file holds none, as the page lays it (src/app/game.ts; src/ui/save-banner.ts).
+  const laid = underSaveBanner(doored, core.banner(), (id, moment) => layoutFile(id, moment, lay.family, scale))!;
   return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });
 }
 
