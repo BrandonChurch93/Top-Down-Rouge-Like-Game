@@ -2,6 +2,28 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 6:57 PM MT: THE FIRST RULED FORM IN THE FOUR WINDOWS, A SHEET OF FOUR PAGES (fb40, fb41), THE TWO PICKS THAT WAIT BESIDE IT
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- A WORKING PICK, NOT APPROVED. Made AFTER the two conditions of fb41 were answered (the block below); the cure of the crowd and the gems' light wait for the lead's word and are NOT in the look: each page shows the ruled form as the look stands, and under it the same state with the two picks (the look offered: `tests/world/light/dev/ruled-form-with-the-two-picks.json`).
+- THE STILLS: `node tests/world/light/dev/light-still.mjs --hold 20 --view data --cost 15 --out out/work/light/r1` and the same with `--look tests/world/light/dev/ruled-form-with-the-two-picks.json --out out/work/light/r1p`, niced, one after the other, both exit 0; the state of the first sheet (the knight held still 20 s of the rules' clock), each window on a page of its own; R2 by the page's stand-in. On the cure of rule 20.
+- THE PAGES, by `python3 tests/world/light/dev/ruled-sheet.py out/work/light/r1 out/work/light/ref --picks out/work/light/r1p`, record `tests/world/light/proof/ruled-form.json`:
+  - `tests/world/light/proof/Dusk Knight - Working - the light and the grade, the first ruled form, the wide window - 2424x2652.jpg` (2,501,817 B)
+  - `tests/world/light/proof/Dusk Knight - Working - the light and the grade, the first ruled form, the iPad - 2424x2798.jpg` (2,556,216 B)
+  - `tests/world/light/proof/Dusk Knight - Working - the light and the grade, the first ruled form, the upright phone - 2424x3904.jpg` (2,991,707 B)
+  - `tests/world/light/proof/Dusk Knight - Working - the light and the grade, the first ruled form, the sideways phone - 2424x2573.jpg` (2,349,881 B)
+- LOOKED AT BY ME, each whole: all four pages.
+- WHERE A PLAYER SEES IT (fb40, c; the line stands on each page): in every level of the first land, from the first step: under every body its shadow thrown down and to the right and a pool at its foot; about the knight, while a weapon of his is live, the ground and the bodies near it a little warmer and brighter.
+- THE COST (ms a picture, median of 15, software drawing; STATED until a test holds it, no device's figure):
+  - the wide window 1920x1080 (11 enemies, 18 gems; 21 lights, 20 shadows): the game as it is 256.0, the ruled form 293.4, the fallback 257.2; with the two picks (a second run) 257.8, 291.8, 258.0; the picks move 146,543 of 2,073,600 px (0 brighter, 146,543 darker).
+  - the iPad 2048x1536 (12 enemies, 18 gems; 20 lights, 22 shadows): the game as it is 358.3, the ruled form 409.4, the fallback 359.1; with the two picks (a second run) 360.3, 410.1, 356.8; the picks move 242,482 of 3,145,728 px (4,426 brighter, 242,355 darker).
+  - the upright phone 1179x2556 (11 enemies, 19 gems; 21 lights, 20 shadows): the game as it is 378.4, the ruled form 433.0, the fallback 384.9; with the two picks (a second run) 388.1, 436.7, 388.0; the picks move 248,401 of 3,013,524 px (12,230 brighter, 242,451 darker).
+  - the sideways phone 2556x1179 (13 enemies, 19 gems; 22 lights, 24 shadows): the game as it is 360.5, the ruled form 428.5, the fallback 373.6; with the two picks (a second run) 371.2, 421.4, 367.3; the picks move 251,345 of 3,013,524 px (0 brighter, 251,345 darker).
+- WHAT I SEE, not a ruling: early in a level, with few bodies and few gems, the two picks change little (no body stands in another's reach in the wide window: nothing brighter); they matter late (the blocks below).
+- NOT DONE: the same four on a state late in a level; the scene's own door (his head is not under main); the bodies' outline judge and the marks' paint checks with the light on; a device's figure.
+- Disk 1,678 MB free at 6:55 PM MT; my own scratch of the leaves made before (out/work/light/c, c2, c3, g, g1, k, t, p-before, p-after, his, his2) removed, each remade by its command.
+
 ## Dec 10, 2026, 6:50 PM MT: A FAULT OF MY OWN LIGHT FOUND ON A STILL AND CURED (rule 20), AND THE GEMS' LIGHT ON A DAY LAND, A QUESTION WITH ITS LEAF
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
