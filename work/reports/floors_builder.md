@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 7:10 AM MT: THE OLDER RECORDS OF FLASHES ARE MARKED AS NOT THE METHOD'S, each in itself (the lead's fb51 on question 11)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE RULING (fb51): "question 11, YES your pick: the older figures stay, marked as not the methods". Until now the mark stood in this report alone (the block of 5:54 AM MT: every figure before it was ridden at the share 0.5); a reader who opened a record in tests/world/light/proof/ found no word of it.
+- RED FIRST (7:09 AM MT): a new test alone, `tests/world/light/flash-records.test.ts`: every `flash-*.json` of the proof folder either names the share of the tick in its terms (as the method's tool's `measure` writes it) or carries the mark `notTheMethods` with its reason, never both; a mark names a record of the method that stands in the folder; the folder holds both kinds. 3 tests, 2 passed, 1 failed: 20 records unmarked. Red commit `b07c73b859fc34969518c5207930b744bd54d02b` (local until the cure).
+- THE CURE: one key, `notTheMethods`, in each of the 20 (14 of the tool's older `measure`, 2 `flash-guide-brighter`, 2 `flash-guide-mark`, 2 `flash-where`), by a script typed once (it asserts that each record without the key is the record as it was). The line says: made before the share was a term, on films that drew each step at the share 0.5 of the tick, where the method's is 0; by which tool; kept by fb51; and the names of the two records of the method. MEASURED that the films of then drew at 0.5: `git show a1fb6df9:tests/world/light/dev/light-film.mjs` l.98 to l.99. NOT A FIGURE CHANGED. The two records at the share 0 are untouched.
+- MEASURED (7:09 AM MT): the file 3 passed of 3; `npx tsc --noEmit` exit 0 (7:10 AM MT).
+- No file of src; src/data/MANIFEST.json does not move; no ride stored. NOT RUN: the whole npm test, a build (the cut tree). NOT the head for the sixth (cce3a1e5 stays). Free disk 2640 MB.
+
 ## Dec 11, 2026, 7:07 AM MT: A DEV TOOL OF THE FLOORS BESIDE ANOTHER VITE IN MIDDLEWARE MODE (the tools builder's lead of 7:03 AM MT, the cause of row O3107); the lead's fb52
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
