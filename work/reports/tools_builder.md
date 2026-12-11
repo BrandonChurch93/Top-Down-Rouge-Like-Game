@@ -1,5 +1,55 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O3009, THE DOORS, SECOND HEAD: 386a5638 on agent/tools-o3009, the prober's two asks on 24858f3f. Dec 11, 2026, 8:27 to 8:42 AM MT
+
+THE ORDERS. K1 (8:30 AM), on 24858f3f read and run on his seat: "NOT YET my word for the landing builder: TWO THINGS FIRST, both small, then ONE new head to me." What he measured holds (the six terms met; treeNamed 430 ms on his cut clone, no fetch; the ledger's check exit 0 with "1 line said, not judged"; a record naming this tree leaves the tsv main's to the byte). The keeper (8:27 AM): my pick for O1932 stands, "send them when the sixth has landed, not into its trial, and wait on no yes"; no other row named before it.
+
+### The head
+
+agent/tools-o3009 **386a5638c0d488fc77df6e52f9a4aa1ce6e4b3ce**, pushed and read back by ls-remote. Three commits over 24858f3f, no merge:
+
+- d95adce0b42bd7f2d5b21452cb0d4d5ea30253ab: the one call that may fetch takes the no-fetch word out of its settings.
+- 5be36f3b8831167f891b75d4b88de0f7726b831c: RED FIRST, four cases more and one widened.
+- 386a5638: the cure in src/app/doorways/picture-memory.mjs.
+
+Against 24858f3f it moves two files (`git diff --numstat --no-renames`): src/app/doorways/picture-memory.mjs +22/-7, tests/tools/picture-record-tree.test.ts +76/-10. tests/doorways/picture-memory-check.mjs is not touched.
+
+### First thing: a red of my test on a seat whose shell holds the flag
+
+K1: 23 of 24 with GIT_NO_LAZY_FETCH=1 exported, 24 of 24 unset. MEASURED here (8:31:32 AM, the flag exported): 1 failed, 23 passed; "fatal: could not fetch 0d7cb766… from promisor remote" at the making of the cut clone. The cause: `call(false)` spread process.env, so the shell's word rode into the one call that may fetch. The cure: `unbarred()`, this machine's settings without the word, under every call; the barred calls add it back. MEASURED after: 24 of 24 exported, 24 of 24 unset. WHAT I DID NOT RUN at the first hand-in: the test with the flag exported in the shell; my road has me export it for git's own calls and I ran the test from a shell without it.
+
+### Second thing: "git says no" read as a clean tree, and a status that searches renames
+
+In the prober's file, by his yes in the same mail.
+
+- RED, MEASURED (5be36f3b): 5 failed, 23 passed of 28. (a) a cut clone, `git update-index --force-remove` of a file of src the clone holds no blob of, a new file of src staged beside it: plain `git status` exit 128 under the flag (a scratch of mine under /tmp/g/o3009b showed the same "could not fetch … from promisor remote", and exit 0 with --no-renames), and treeNamed said [] where ["src"] is true. (b) an index git cannot read: status says no, treeNamed said []. (c) readPlayedOn of a record whose list holds the word. (d), (e) the two lines of the check.
+- THE CURE (386a5638): the status call takes `--no-renames`; where status says no, `uncommitted` is `[NOT_READ]`, the word exported: `(not read: git status said no)`; recordTreeSaid says a line of its own for this tree and one for the record's tree, and prints the word under no "under"; the note the record carries (played_on_what) names the word.
+- PICK, marked at the word in the file: a word IN the list and not a field beside it. A reader that knows no new field would read an empty list as a clean tree; with the word in the list every reader that asks "is the list empty" is told no. Undone in one line. No line of the plan settles it; the prober left the form to me.
+- No record on main holds played_on, so no byte of a record or of the ledger moves.
+
+### MEASURED on 386a5638, alone on my machine, 8:35:56 to 8:41:31 AM
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `npx vitest run tests/tools/picture-record-tree.test.ts`: 28 of 28, with the flag exported and with it unset (8:34:52 AM, before the commit of the cure, the same files).
+- `npx vitest run tests/tools $(cat /tmp/g/q/o3009-names.txt)`: 73 files, 1,262 passed, 9 expected fail, 35 failed in 4 files (tests/data/mutation-pictures 6, tests/world/sheets/pictures 7, items 6, tests/world/bodies/baked 16). The same 35 by name as on 24858f3f (`cmp` of the two sorted lists of FAIL lines: the same). ENOENT under assets-src on my cut tree: NOT RUN FOR THE TREE, by K1's word; the landing builder's whole seat judges them.
+- `node tools/skips.mjs --check`: PASS, 168 rows.
+- `npm run build`: exit 0.
+- `node tools/page-opens.mjs 567ee9a466656a93f6da0c69238ac5473a6f54e5`: exit 0, "PASS: this head moves no read of the page: nothing built, no page opened".
+- `node src/app/doorways/picture-memory.mjs --check`: exit 0, PASS, "1 line said, not judged" (main's record names no tree yet).
+- treeNamed() here: 335 ms, name 3c2d6c91d6c4…, nothing uncommitted. (24858f3f's name was 9adf83e5bdd8…, as K1 read it: src moved by the cure.)
+
+### STATED, not changed
+
+One more "git says no" stands in treeNamed: the ls-tree of a star's folder (`?? ''`). A no there leaves that path with no name, so the tree's name differs from the true one and the check SAYS another tree: it errs loud, not clean. Left as it is and named to K1.
+
+### NOT RUN
+
+The played check (K1 rides it on 24858f3f on his seat, about 32 minutes from 8:30 AM), the write, the whole npm test, the gate, marks, the pack makers, a whole tree.
+
+### O1932, sized, nothing sent
+
+By the keeper's word the mails wait for the sixth on main. A scratch (/tmp/g/o1932/owners.mjs) reads the two lists of the tree at hand: 168 rows of tests/tools/skips.list.ts and 4 of tests/tools/guards.list.ts, 24 owners; two of them are I and the sheets' builder (his two guards confirmed by his yes), so 22 mails, not 25. The lists are made again from main when the sixth is on it. main read 567ee9a4 at 8:28 AM.
+
 ## O3009, THE DOORS: 24858f3f on agent/tools-o3009 over the prober's join 5715a795; AND O3028 RIDDEN AGAIN ON MAIN 567ee9a4. Dec 11, 2026, 7:53 to 8:25 AM MT
 
 THE ORDERS: the keeper (7:57 AM): next rows O3028, then O2897, then O2895. The lead's tb212 (7:58 AM): O3126 read and named for the seventh; "Build the doors of O3009 over his head on your own line when he names it; it lands only with that write." K1 (8:01 AM): the one head 5715a79529601e8292ef2f3f223c913c43f033fc on agent/packs-menus-most (860c6ba1 first parent, main 567ee9a4 second; the two records as main holds them).
