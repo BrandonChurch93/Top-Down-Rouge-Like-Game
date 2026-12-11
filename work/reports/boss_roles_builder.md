@@ -101,6 +101,42 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3010 CURED BY ITS OWNER: THE CARDS AND CHESTS BUILDER'S HEAD MERGED UNDER MINE (the lead's br193 of 2:53 AM MT, Dec 11, 2026; written 3:20 AM MT, Dec 11, clock read)
+
+WHAT THE LEAD RULED (br193): "Merge the cards and chests builders head 213b2123
+(agent/land-8-o3010-guards-face) under your head by ONE merge, no rebase, as with D7; measure the whole of
+tests/sim/boss, tsc and the skips check; send ONE full sha to me, to the landing builder and to him. That
+one head then stands in the list for both of you."
+
+WHAT WAS DONE. Said to the lead before the fetch (3,491 MB free, under 4 GB). Fetched
+213b212328a56df6c76a4edf15893a3f572f1af6 by its full sha alone (one commit over my own 4586becf). ONE
+merge under 73fa5f08e4017a041db6ba4030a49ab4c67ec39e: f26975940e1ba9f5df74fb38eae4b8de5bbd7830. His side
+brings four files: `src/sim/boss/warlord-la2.ts` (the cure, his), `tests/sim/boss/warlord-la2.test.ts`
+(his), `tests/sim/boss/warlord-la2-guards-face.test.ts` (mine: the mark D8 turned to a plain `it`, two
+header paragraphs turned to the past, by his hand as the owner of the cure, R47) and
+`tests/tools/skips.list.ts` (the row of D8 out).
+
+ONE KNOT, in `tests/tools/skips.list.ts`: the two sides each took one row out next to the other's (D7 on
+mine at 7e88db8e, D8 on his). Laid by taking both out; nothing else of the file touched. So the join holds
+neither mark beside its cure (R53) and no expected fail of mine stands on this head. No other file
+knotted; `src/data/MANIFEST.json` not moved by this merge; no stored ride moved.
+
+MEASURED on f2697594's tree, ALONE on my machine (no run beside it by a reading of the processes before;
+while it ran, readings of files alone), 2:57:31 to 3:19:01 AM MT, Dec 11, 2026: `tsc --noEmit` 0; vitest
+the whole of `tests/sim/boss`, 395 files: 6808 passed, 0 failed, 131 skipped, 9 todo (6 more passed than
+on 73fa5f08: his); `tests/sim/boss/warlord-la2-guards-face.test.ts` 2 of 2 as plain tests,
+`tests/sim/boss/warlord-la2.test.ts` 30 of 30; `node tools/skips.mjs --check` exit 0, 154 rows. This
+head differs from the measured tree by this file alone. NOT RUN: the whole `npm test`, `npm run build`,
+any file of `tests/` outside `tests/sim/boss`. Free disk: 3,475 MB.
+
+A CORRECTION of the record below (73fa5f08): it says "Free disk: 3,498 MB"; that was the reading of 2:21
+AM MT. The reading at the commit, 2:45 AM MT, was 3,494 MB.
+
+THE SWEEP O3041 (the lead's br192) was started at 2:47:58 AM MT and stopped by my hand at 2:55 AM MT to
+leave the tree whole and the machine alone for this merge: `src/` back and proved by cmp on the three
+files it may change; one change finished and kept (it stood; it is answered with the sweep). It goes on
+after this hand-in; nothing of it is in this head.
+
 ## J2: MY MERGED HEAD WAS RED IN TWO FILES I HAD NOT RUN; THE KNOT OF O783 TURNED BY THE OWNER'S LOAN (found 2:20 AM MT, Dec 11, 2026; the scaffold builder's loan of 2:23 AM MT; written 2:45 AM MT, clock read)
 
 WHAT I HANDED WRONG. 7e88db8e02264aaf73b1a5130737074f2bdc5a5a (the merge of the scaffold builder's 249cff96 under
