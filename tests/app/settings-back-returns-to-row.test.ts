@@ -27,6 +27,10 @@
 // each window with touch with a controller alone: each row of the Settings that opens a screen
 // (src/app/roads.ts, `SETTINGS_OPENS`), reached by the focus in the group that shows it; Confirm; the way
 // back by Esc or by the controller's Back; the focus told at each picture as the page tells it.
+// HELD BESIDE IT, with the cure (src/app/inputs/intents.ts, `Focus.leaves`), so the row kept is not given to
+// Settings that are new: after the row's screen is closed and the Settings are left by Back (the key or the
+// button; and by Confirm on the Back arrow itself, a press on a control of the Settings that opens nothing),
+// the Settings opened again by the gear have the focus where a page that never left them has it.
 // NOT HELD HERE: the ring drawn on the page; the Settings over a paused run; a way back by a pointer or a
 // finger (the focus is then the pointer's); a screen left by another road than Back (a save deleted, a code
 // imported).
@@ -37,7 +41,7 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
-import { SETTINGS } from '../../src/app/core';
+import { BACK, SETTINGS } from '../../src/app/core';
 import { PAD, PadReader } from '../../src/app/inputs/gamepad';
 import type { PadLike } from '../../src/app/inputs/gamepad';
 import { Focus, listens, tabbed, takeIntent } from '../../src/app/inputs/intents';
@@ -101,7 +105,16 @@ function page(window: string, device: Device, row: string) {
   /** The focus brought to the row by steps, as many at most as the screen has controls. */
   for (let i = 0; i < controls().length && picture() !== row; i += 1) next();
   expect(picture(), `${window}: the focus comes to ${row} by steps`).toBe(row);
-  return { core, settings, group: group!, controls, picture, confirm, back };
+  /** The gear, as a press tells the focus of it (src/app/game.ts: the press, then the deed). */
+  const gear = (): void => { picture(); focus.press(core.screen(), SETTINGS); expect(core.act(SETTINGS), `${window}: the gear again`).toBe('screen'); };
+  /** The focus brought to a control by steps, as many at most as the screen has controls. */
+  const to = (id: string): void => {
+    for (let i = 0; i < controls().length && picture() !== id; i += 1) next();
+    expect(picture(), `${window}: the focus comes to ${id} by steps`).toBe(id);
+  };
+  /** Where a focus that has seen nothing stands on the screen showing. */
+  const anew = (): string | null => new Focus().on(core.screen(), controls());
+  return { core, settings, group: group!, controls, picture, confirm, back, gear, to, anew };
 }
 
 /** The cells: a keyboard alone on every window, a controller alone on every window with touch. */
@@ -126,6 +139,34 @@ describe('Back from a screen a row of the Settings opened returns the focus to t
       expect(p.core.screen().id, `${at}: Back returns to the Settings`).toBe(p.settings);
       expect(p.controls().some((c) => c.id === p.group && c.picked === true), `${at}: the group ${p.group} is open again`).toBe(true);
       expect(p.picture(), `${at}: the control in focus after Back`).toBe(row);
+    }, TEST_MS);
+  }
+
+  for (const { window, device } of CELLS) {
+    const [row, opens] = ROWS[0]!;
+    const at = `${window}, a ${device} alone, ${row}`;
+
+    it(`${at}: Settings left by Back and opened again by the gear are new to the focus`, () => {
+      const p = page(window, device, row);
+      p.confirm();
+      expect(p.core.screen().id, `${at}: Confirm on the row opens its screen`).toBe(opens);
+      p.back();
+      expect(p.picture(), `${at}: the control in focus after Back`).toBe(row);
+      p.back();
+      expect(p.core.screen().id, `${at}: Back leaves the Settings`).not.toBe(p.settings);
+      p.gear();
+      expect(p.core.screen().id, `${at}: the gear opens the Settings`).toBe(p.settings);
+      expect(p.picture(), `${at}: the control in focus on the Settings opened again`).toBe(p.anew());
+    }, TEST_MS);
+
+    it(`${at}: Settings left by Confirm on the Back arrow and opened again by the gear are new to the focus`, () => {
+      const p = page(window, device, row);
+      p.to(BACK);
+      p.confirm();
+      expect(p.core.screen().id, `${at}: Confirm on the Back arrow leaves the Settings`).not.toBe(p.settings);
+      p.gear();
+      expect(p.core.screen().id, `${at}: the gear opens the Settings`).toBe(p.settings);
+      expect(p.picture(), `${at}: the control in focus on the Settings opened again`).toBe(p.anew());
     }, TEST_MS);
   }
 });
