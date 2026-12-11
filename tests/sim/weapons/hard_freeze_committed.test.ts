@@ -8,16 +8,21 @@
 //      the slow for its remaining time and the ice ends there; the immunity keeps its end.
 //  (4) the entry of a giant, a boss or a lord and a lord's break take no hard Freeze: the slow, as if
 //      committed. A dying body: nothing is laid and nothing is shown.
+// THE POSE WORDS (the lead's ruling of Dec 11, 2026, 1:12 PM MT, wb82: "your frame reads BossFight.pose ... of
+// the fight whose enemyId is the body: - pose entry, break, graft or sign: no hard Freeze, the slow, as if
+// committed; - pose dying: nothing is laid and nothing is shown; - everything else by act.state"; "you export
+// the words your frame reads as ONE list"): frame.ts, FREEZE_POSES.
 // The fights are the bosses' builder's and the lords' builder's own beds (tests/sim/boss/helpers.ts,
 // tests/sim/boss/lords/helpers.ts); the bodies laid by hand stand on the weapons' bed at the view of 1 by name
 // (helper.ts, BED_VIEW). No number of the game is typed here: every expected tick is read from the settings
 // or from the same fight left alone.
 import { describe, expect, it, vi } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { levels, settingNumber } from '../../../src/data/index';
+import { crossedGraft, graftOwn } from '../../../src/sim/boss/breaker-la2';
 import { addHazard } from '../../../src/sim/contract/index';
 import type { Ctx, Enemy, EnemyAct, LevelId, State } from '../../../src/sim/contract/index';
-import { freeze, showStatuses, tickStatuses } from '../../../src/sim/weapons/frame';
-import { body as bodyAt, bossBody, bossFixture, enter, tick, until } from '../boss/helpers';
+import { FREEZE_POSES, freeze, showStatuses, tickStatuses } from '../../../src/sim/weapons/frame';
+import { body as bodyAt, bossBody, bossFixture, enter, own, rideTo, tick, until } from '../boss/helpers';
 import type { BossFixture } from '../boss/helpers';
 import { enter as lordEnters, kit as lordKit, lordBody, lordFixture, tick as lordTick, toGate, toPhase, until as lordUntil, untilStep, warn as lordWarns } from '../boss/lords/helpers';
 import type { LordFixture } from '../boss/lords/helpers';
@@ -354,6 +359,172 @@ describe('O3162 (4), by hand on the Ogre\'s fight: whose pose is read, and the w
     expect(body.stunUntil).toBe(f.state.clock.tick);
     expect(body.status['slow']).toBeUndefined();
     expect(body.status['freezeImmuneUntil']).toBe(thaw + immunity(f));
+  });
+});
+
+// THE LIST AND THE BREAKER'S BEAT (wb82).
+/** The ruling's own words (wb82, as quoted at the head of this file), in the ruling's order. */
+const RULED: { pose: string; takes: 'slow' | 'nothing' }[] = [
+  { pose: 'entry', takes: 'slow' },
+  { pose: 'break', takes: 'slow' },
+  { pose: 'graft', takes: 'slow' },
+  { pose: 'sign', takes: 'slow' },
+  { pose: 'dying', takes: 'nothing' },
+];
+
+describe('O3162, the words of BossFight.pose the frame reads: ONE list, exported (frame.ts, FREEZE_POSES)', () => {
+  /** The Ogre's fight in his rest: his act says neither tell nor strike, and no hazard is his. */
+  function ogreRests(): BossFixture {
+    const f = bossFixture();
+    enter(f, ONE);
+    until(f, () => f.state.boss!.pose === 'rest', 'the rest');
+    const act = bossBody(f).act?.state;
+    expect(act === 'tell' || act === 'strike').toBe(false);
+    expect(marks(f, bossBody(f))).toBe(0);
+    return f;
+  }
+
+  it('the list is the ruling\'s, word for word and no word more, each word once', () => {
+    expect(FREEZE_POSES).toEqual(RULED);
+    expect(new Set(FREEZE_POSES.map((p) => p.pose)).size).toBe(FREEZE_POSES.length);
+  });
+
+  it('the rest is on no row of the list: the control of the rows below is a hard Freeze', () => {
+    const f = ogreRests();
+    expect(FREEZE_POSES.some((p) => p.pose === f.state.boss!.pose)).toBe(false);
+    const body = bossBody(f);
+    const from = f.state.clock.tick;
+    seven(f, () => freezeNow(f, body));
+    expect(body.status['frozenUntil']).toBe(from + resisted(f));
+    expect(body.shown).toEqual([ICE]);
+  });
+
+  for (const { pose, takes } of RULED) {
+    if (takes === 'slow') {
+      it(`the pose ${pose}, laid by hand on the Ogre's fight in his rest: a Freeze attempt lays the slow and the immunity, no ice`, () => {
+        const f = ogreRests();
+        const body = bossBody(f);
+        f.state.boss!.pose = pose;
+        const from = f.state.clock.tick;
+        const stun = body.stunUntil;
+        seven(f, () => freezeNow(f, body));
+        expectResisted(f, body, from, stun);
+        expect(iced(body)).toBe(false);
+        // The slow is what is shown, from the statuses' next turn.
+        expect(resisted(f)).toBeGreaterThan(ONE);
+        f.state.clock.tick += ONE;
+        seven(f);
+        expect(iced(body)).toBe(false);
+        expect(body.shown).toEqual([SLOW]);
+      });
+
+      it(`a hard Freeze that runs when the fight's pose turns to ${pose}: from that step the slow for its remaining time, no ice, and the immunity keeps its end`, () => {
+        const f = ogreRests();
+        const body = bossBody(f);
+        seven(f, () => freezeNow(f, body));
+        const thaw = f.state.clock.tick + resisted(f);
+        expect(body.status['frozenUntil']).toBe(thaw);
+        f.state.clock.tick += ONE;
+        expect(thaw).toBeGreaterThan(f.state.clock.tick);
+        f.state.boss!.pose = pose;
+        seven(f);
+        expect(iced(body)).toBe(false);
+        expect(body.stunUntil).toBe(f.state.clock.tick);
+        expect(body.status['slow']).toEqual({ until: thaw, loss: hardSlow() });
+        expect(body.status['freezeImmuneUntil']).toBe(thaw + immunity(f));
+        expect(body.shown).toEqual([SLOW]);
+      });
+    } else {
+      it(`the pose ${pose}, laid by hand on the Ogre's fight in his rest, his body with health left: a Freeze attempt lays nothing and nothing is shown`, () => {
+        const f = ogreRests();
+        const body = bossBody(f);
+        expect(body.hp).toBeGreaterThan(0);
+        f.state.boss!.pose = pose;
+        const stun = body.stunUntil;
+        seven(f, () => freezeNow(f, body));
+        expect(body.status).toEqual({});
+        expect(body.stunUntil).toBe(stun);
+        expect(body.shown).toBeUndefined();
+      });
+    }
+  }
+});
+
+// THE BREAKER'S SIGNATURE BEAT, A REAL ONE: the fill of Land 2's Crossed Graft (src/sim/boss/breaker-la2.ts;
+// game-plan/boss-cards/LA2-blackwood-weald.md l.31 to l.37), "the one signature of the data that has a beat"
+// (tests/sim/boss/breaker-sign-held.test.ts l.3, the bosses' builder's, whose bed this is: the first plain
+// Breaker of the signature's land, the seam offered two body widths west of the ring's middle).
+/** How many of its own breadths (twice its radius) the Sentinel is laid west of the ring's middle: the bed's, no number of the game. */
+const WIDTHS_WEST = 2;
+
+/** The Hollow Sentinel on the first tick of the fill of Crossed Graft. */
+function sentinelFills(): BossFixture {
+  const land = crossedGraft().land;
+  for (const lv of levels.find((l) => l.number === land)!.levels) {
+    const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && x.strongerForm !== true);
+    if (fight < 0) continue;
+    const f = bossFixture({ level: `LA${land}.${lv.level}` as LevelId });
+    enter(f, fight);
+    const ring = f.state.boss!.ring!;
+    until(f, () => own(f).phase === 'recovery' && own(f).attack === 'quake' && own(f).until - f.state.clock.tick <= ONE, 'the last tick of the Quake Stomp\'s recovery');
+    const b = bossBody(f);
+    const at = { x: ring.x - WIDTHS_WEST * (b.radius + b.radius), y: ring.y };
+    b.pos = { ...at };
+    b.prev = { ...at };
+    rideTo(f, { x: ring.x, y: ring.y });
+    tick(f);
+    expect(own(f).phase).toBe('sign');
+    return f;
+  }
+  throw new Error(`land ${land} has no plain Breaker`);
+}
+
+describe('O3162 (4), the Breaker\'s signature beat on the bosses\' bed: the fill of Crossed Graft', () => {
+  it('the fight\'s pose says graft through the fill and the body\'s act says neither tell nor strike: what holds the ice off there is the pose', () => {
+    const f = sentinelFills();
+    const fill = graftOwn(f.state.boss!).until;
+    expect(fill).toBeGreaterThan(f.state.clock.tick);
+    // Bound: the ticks of the fill.
+    for (let t = f.state.clock.tick; t < fill - ONE; t++) {
+      expect(f.state.boss!.pose).toBe('graft');
+      const act = bossBody(f).act?.state;
+      expect(act === 'tell' || act === 'strike').toBe(false);
+      tick(f);
+    }
+  });
+
+  it('a Freeze attempt on each step of the fill lays the slow and the immunity; no ice at any step of the fill, and the fill ends on its own tick', () => {
+    const first = sentinelFills();
+    const fill = graftOwn(first.state.boss!).until;
+    const steps = fill - first.state.clock.tick - ONE;
+    expect(steps).toBeGreaterThan(0);
+    // Bound: the steps of the fill, read from the signature's own bag.
+    for (let at = 0; at < steps; at++) {
+      const [cold, plain] = [sentinelFills(), sentinelFills()];
+      for (let i = 0; i < at; i++) {
+        tick(cold);
+        tick(plain);
+      }
+      const body = bossBody(cold);
+      expect(cold.state.boss!.pose).toBe('graft');
+      const from = cold.state.clock.tick;
+      const stun = body.stunUntil;
+      seven(cold, () => freezeNow(cold, body));
+      expectResisted(cold, body, from, stun);
+      expect(iced(body)).toBe(false);
+      for (let t = from + ONE; t < fill; t++) {
+        tick(cold);
+        tick(plain);
+        seven(cold);
+        expect(cold.state.clock.tick).toBe(t);
+        expect(iced(bossBody(cold))).toBe(false);
+        // The slow is what is shown, from the statuses' next turn to the last tick before its end.
+        expect(bossBody(cold).shown).toEqual(t < from + resisted(cold) ? [SLOW] : undefined);
+        expect(cold.state.boss!.pose).toBe(plain.state.boss!.pose);
+        expect(own(cold).phase).toBe(own(plain).phase);
+      }
+      expect(graftOwn(cold.state.boss!).until).toBe(fill);
+    }
   });
 });
 

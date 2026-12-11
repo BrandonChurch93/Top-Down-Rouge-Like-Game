@@ -1177,39 +1177,52 @@ export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number
 }
 
 /**
- * The words of BossFight.pose under which a hard body takes no hard Freeze though its act says `move` (the
- * lead's ruling of Dec 11, 2026, 12:41 PM MT, point (4), row O3162: "The entry of a giant, a boss or a lord
- * (LR108) ... and a lords break take no hard Freeze: the slow, as if committed"; the words are the bosses'
- * builder's, his mail of 12:46 PM MT: "for entry and break read BossFight.pose of the fight whose enemyId is
- * the body ('entry', 'break'); written today").
- * NOT HELD HERE: a Breaker's signature beat (the same point (4)). Its act says `move` and its pose is a word
- * of each land; the bosses' builder writes its act `tell` on the lead's word, and `committed` reads it then.
+ * THE WORDS OF BossFight.pose THIS FRAME READS, ONE LIST (row O3162; the lead's rulings of Dec 11, 2026,
+ * 12:41 PM MT, point (4), and 1:12 PM MT: "your frame reads BossFight.pose (contract B11 ...) of the fight
+ * whose enemyId is the body: - pose entry, break, graft or sign: no hard Freeze, the slow, as if committed;
+ * - pose dying: nothing is laid and nothing is shown; - everything else by act.state"; "you export the words
+ * your frame reads as ONE list"). The pose is a free string each owner of a role writes: the bosses' builder
+ * sorts every word his frames write against this list (tests/sim/boss/pose-words.test.ts, his), and a word
+ * of another owner comes onto it by the lead's word alone.
+ *  - `slow`: an entry (a giant's, a boss's, a lord's entrance), a lord's break, a Breaker's signature beat
+ *    (`graft` in Land 2, `sign` elsewhere): the body's act says `move` there and it counts as committed.
+ *  - `nothing`: a body that dies.
  */
-const NO_HOLD_POSES: readonly string[] = ['entry', 'break'];
-/** The word of BossFight.pose of a body that dies (the same ruling: "A dying body: nothing is laid and nothing is shown"). */
-const DYING_POSE = 'dying';
+export const FREEZE_POSES: readonly { pose: string; takes: 'slow' | 'nothing' }[] = [
+  { pose: 'entry', takes: 'slow' },
+  { pose: 'break', takes: 'slow' },
+  { pose: 'graft', takes: 'slow' },
+  { pose: 'sign', takes: 'slow' },
+  { pose: 'dying', takes: 'nothing' },
+];
 
-/** The pose of the fight whose body this is (BossFight.enemyId, or one of the bodies of its one bar); '' for a body of no fight. */
-function fightPose(state: State, e: Enemy): string {
+/**
+ * What the pose of the body's fight says of a Freeze (`FREEZE_POSES`); undefined for a pose that is not on
+ * the list and for a body of no fight.
+ * PICK (the ruling says "the fight whose enemyId is the body"; BossFight.enemyIds, B10, "every body that
+ * shares the fight's one bar", the Twin Forge-Wardens): a body of the fight's one bar is read as the body of
+ * `enemyId` is. To undo: the clause of `enemyIds`.
+ */
+function poseTakes(state: State, e: Enemy): 'slow' | 'nothing' | undefined {
   const fight = state.boss;
-  if (!fight || (fight.enemyId !== e.id && !(fight.enemyIds ?? []).includes(e.id))) return '';
-  return fight.pose ?? '';
+  if (!fight || (fight.enemyId !== e.id && !(fight.enemyIds ?? []).includes(e.id))) return undefined;
+  return FREEZE_POSES.find((p) => p.pose === fight.pose)?.takes;
 }
 
 /** True for a body that dies: no health left while it still stands, or the dying of the fight it is the body of. */
 function dying(state: State, e: Enemy): boolean {
-  return e.hp <= 0 || fightPose(state, e) === DYING_POSE;
+  return e.hp <= 0 || poseTakes(state, e) === 'nothing';
 }
 
 /**
  * True while a hard body has a committed hostile tell or strike (LR67, BALANCE-build.md l.96; LEAD-RULINGS.md
  * l.93). The lead's ruling of Dec 11, 2026, 12:41 PM MT, point (1), row O3162: a hazard of its own that is in
  * its tell or live (his ruling of Dec 2, 2026, 7:44 PM MT) OR its act says tell or strike (EnemyAct.state),
- * whether or not a danger mark is drawn (the Skull-Banner Warchief's Roar draws none). Point (4): its entry
- * and a lord's break count as committed (`NO_HOLD_POSES`).
+ * whether or not a danger mark is drawn (the Skull-Banner Warchief's Roar draws none). Point (4): a pose of
+ * its fight that takes the slow counts as committed (`FREEZE_POSES`).
  */
 function committed(state: State, e: Enemy): boolean {
-  if (e.act?.state === 'tell' || e.act?.state === 'strike' || NO_HOLD_POSES.includes(fightPose(state, e))) return true;
+  if (e.act?.state === 'tell' || e.act?.state === 'strike' || poseTakes(state, e) === 'slow') return true;
   return state.hazards.some((h) => h.ownerId === e.id && h.owner === e.owner && (h.phase === 'tell' || h.phase === 'live'));
 }
 
@@ -1243,7 +1256,7 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
  * step a tell or a strike of that body begins: from that step it is the slow for its remaining time and the
  * ice ends there. The tell is not slid and the immunity keeps its end." Read in the statuses' turn of step 7,
  * after the bosses' move of the tick wrote the act: the ice ends on the very tick the act says tell or strike
- * (or the fight's pose says entry or break), before anything of that tick is shown. A hard body that dies
+ * (or the fight's pose is one that takes the slow), before anything of that tick is shown. A hard body that dies
  * under the ice: the ice ends and no slow is laid (point (4), "nothing is laid and nothing is shown").
  * PICK (the ruling names the ice and the slow, not the body's stop; Enemy.stunUntil is one tick for every
  * hand that stops a body): the stop ends on this tick where it is the Freeze's own (stunUntil = the thaw); a
