@@ -46,27 +46,30 @@ describe('the warning (ENEMIES-bosses.md l.53 to l.61)', () => {
     const f = bossFixture();
     warn(f, 0);
     const r = f.data.number('boss_arena_radius_L');
-    expect(f.state.boss!.ring).toEqual({ x: f.state.rider.pos.x, y: f.state.rider.pos.y, r, locked: false });
+    // The entry side stands on the ring from the first tick (row O3030; tests/sim/boss/ring-gate.test.ts holds the angle).
+    const gate = f.state.boss!.ring!.gate;
+    expect(typeof gate).toBe('number');
+    expect(f.state.boss!.ring).toEqual({ x: f.state.rider.pos.x, y: f.state.rider.pos.y, r, locked: false, gate });
     const n = f.ctx.ticks(f.data.number('boss_warning_s'));
     // The rider rides on through the warning: a step of the test each tick.
     for (let i = 1; i < n; i++) {
       rideTo(f, { x: f.state.rider.pos.x + r / n, y: f.state.rider.pos.y - r / n });
       tick(f);
       expect(f.state.boss!.stage).toBe('warning');
-      expect(f.state.boss!.ring).toEqual({ x: f.state.rider.pos.x, y: f.state.rider.pos.y, r, locked: false });
+      expect(f.state.boss!.ring).toEqual({ x: f.state.rider.pos.x, y: f.state.rider.pos.y, r, locked: false, gate });
       expect(f.state.clock.held).toBe('warning');
     }
     const lockedAt = { ...f.state.rider.pos };
     tick(f);
     expect(f.state.boss!.stage).toBe('fight');
-    expect(f.state.boss!.ring).toEqual({ x: lockedAt.x, y: lockedAt.y, r, locked: true });
+    expect(f.state.boss!.ring).toEqual({ x: lockedAt.x, y: lockedAt.y, r, locked: true, gate });
     expect(events(f, 'ringLocked')).toEqual([{ type: 'ringLocked', fight: 0, role: 'giant', tick: f.state.clock.tick }]);
     expect(f.state.clock.held).toBe('fight');
     expect(f.state.stats.bossStartTicks).toEqual([f.state.clock.tick]);
     // The ring stays where it locked.
     rideTo(f, { x: lockedAt.x - r / 2, y: lockedAt.y });
     ticks(f, n);
-    expect(f.state.boss!.ring).toEqual({ x: lockedAt.x, y: lockedAt.y, r, locked: true });
+    expect(f.state.boss!.ring).toEqual({ x: lockedAt.x, y: lockedAt.y, r, locked: true, gate });
   });
 
   it("the boss's body stands inside the ring wall, boss_entry_min_L or more from the rider, owned by the boss", () => {

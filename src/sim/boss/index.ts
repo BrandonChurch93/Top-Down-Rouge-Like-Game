@@ -4602,7 +4602,13 @@ const unsaid: BossModule = {
       warningUntil: tick + ctx.ticks(kit.warningS),
       // Through the warning the rules' ring is where it would lock on this tick (l.78; addendum 007, rule 6);
       // what is drawn faint is own.ringShown.
-      ring: { x: spot.x, y: spot.y, r: ringR, locked: false },
+      // The entry side stands on the ring from this tick (row O3030, the lead's bb65 of Dec 11, 2026; the
+      // contract's B6, BossRing.gate; SCREENS-run.md l.943, the "always-on entry-edge directional marker
+      // showing where the boss will ride in"; ENEMIES-bosses.md l.79): the angle from the ring's middle to the
+      // side picked above, as a sector's `dir`. It is written once: the ring moves with the knight through
+      // the warning and slides at its lock, and "if the ring slid, the marker moves with it" (l.79), the side
+      // staying the side. The body then enters by entryPlace, which begins at that same point of the wall.
+      ring: { x: spot.x, y: spot.y, r: ringR, locked: false, gate: atan2(0, own.side) },
       open: false,
       openUntil: 0,
       own,
