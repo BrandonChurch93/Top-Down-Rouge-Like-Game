@@ -368,6 +368,13 @@ export interface DrawItem {
    */
   line: true | undefined;
   /**
+   * kind spark: THE STRUCK BODY WAS IN THE AIR (kit/REQUESTS.md R160; src/contracts/world.ts, WorldItem.aloft):
+   * true on the spark of a hit whose struck body's Enemy.pose was 'air' on the hit's tick, the same on every
+   * tick the spark is listed. Undefined where it was not, where the state held no body of that hit, and on
+   * every other kind; there is no false and no height.
+   */
+  aloft: true | undefined;
+  /**
    * kind shape: OUTSIDE THE CAP. True on a shape of a ground look (GROUND_SHAPE_LOOKS) that is NOT laid in
    * the ground looks' one capped layer (view.ts, isGroundLook): the light of the wing sweep (WING_LOOK,
    * below), which the lead's row of Dec 7, 2026, 5:29 AM MT lists "in the layer under the marks, outside
@@ -645,7 +652,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, aloft: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined,
   };
 }
 
