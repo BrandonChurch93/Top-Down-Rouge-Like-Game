@@ -403,6 +403,17 @@ export interface WorldItem {
    * the scene saw it; `state` 'down' from the end of a run by death, with `stateSince` the tick of that
    * end and no `until`; no `state` at any other time, and never a `card`. Whether a tell is the card's
    * first is the painter's to reckon (`until` less `stateSince` beside the card's tell).
+   * WHERE A BODY RUNS, apart from its walk (kit/REQUESTS.md R100, the giants' painter: "A body's item
+   * says that the body runs, apart from its walk, so that a painter can lay a run's keys"; the enemies'
+   * builder's word of Dec 11, 2026, 12:36 AM MT: "my pick for your sentence is the state and the card,
+   * not the speed"): NO NEW KEY. A Battering Rammer runs only in the strike of its Ram: its item says
+   * `state` 'strike' with `card` 'Ram, Telegraphed Charger' (the elite's: 'Turnback Ram, elite
+   * Telegraphed Charger'; src/sim/enemies/charger.ts, RAM and TURNBACK), from `stateSince` to `until`.
+   * Outside it: `state` absent or 'move' is the walk; 'tell' and 'recover', it stands. A painter lays
+   * the run's keys by the two words together and by no speed: the item tells none. Another body that
+   * runs is told the same way, by its own card, when its owner names it; this sentence names the Rammer
+   * alone. A sentence over words the scene already writes: nothing new is written by it. To undo: the
+   * sentence.
    * ON AN ITEM OF A HAZARD (kinds warning, hazard and shot: a mark's row; row O2565 of work/OWED.md, the
    * lead's ct44 of Dec 10, 2026, 1:08 AM MT): `card` is the code its maker wrote on the hazard
    * (src/sim/contract/types.ts, Hazard.card: the rules' one word for it, never the maker's own bag), absent
