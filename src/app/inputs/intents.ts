@@ -93,6 +93,17 @@ export class Focus {
     const back = this.back;
     if (back !== null && screen.id === back.screen && live.some((c) => c.id === back.id)) return back.id;
     const kept = screen.id === this.screen && this.id !== null && live.some((c) => c.id === this.id);
+    if (!kept && screen.id === this.screen && this.id !== null) {
+      // PICK (game-plan/GAME-PLAN-settings.md l.314 to l.317 name no place for a focus whose control went dim by
+      // its own press; the lead's word of Dec 10, 2026, 7:21 PM MT, "the focus stays on the other arrow of the
+      // same setting ... the rule of Dec 3 for the World Map stays where a row holds no other live control"): a
+      // stepper's arrow that takes no press any more (the row stands at that end) hands the focus to the other
+      // arrow of its row, where that one takes a press. To undo: take this block out, and the first is taken.
+      const was = this.id, ends = STEPPER_ENDS.map((end) => `:${end}`);
+      const at = ends.findIndex((end) => was.endsWith(end));
+      const other = at < 0 ? undefined : live.find((c) => ends.some((end, i) => i !== at && c.id === `${was.slice(0, -ends[at]!.length)}${end}`));
+      if (other !== undefined) return other.id;
+    }
     // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
     // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
     // its first control that is not of the header (Back, the gear, a panel's X), so Confirm never leaves by Back.
