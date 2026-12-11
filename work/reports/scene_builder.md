@@ -33,7 +33,7 @@ PICKS:
 - A shot's item carries no boxes, as it carries no fence. Reason: the word is of a mark on the ground. Undo: drop the shot's bar at model.ts l.6427.
 - Nothing is kept for a mark no wall reaches. Reason: 736 of 812 marks on la7-5 reach none. Undo: none needed.
 - A head of its own, agent/scene-dead left at 530db9a9. Reason: the still is not seen. Undo: merge it into agent/scene-dead.
-- NOT DONE: marks listed elsewhere than by hazard (a warning's) carry no boxes.
+- NOT DONE, said exactly (the first wording named the warning's alone): no boxes on the Muster Line's band (model.ts l.6030, kind hazard where unpainted) nor on any item of kind warning (a fight's grounds l.5977 to l.5989, the gusts, the trail, the facing mark). MEASURED at 4626f907, la1-5-all-seed-0 and la7-5-all-seed-0 played whole, every third step: 0 items of kind hazard or warning without boxes stand within their `size` of a wall of the clip (a lane's length not counted, so a band's far end is UNKNOWN). PICK: left so until a ride or a still shows one at a wall. Undo: ask wallsOf in those listers as hazard does.
 
 WHAT A PLAYER SEES: where a mark of the ground reaches a wall of the map, the painter is told the wall's body on the mark's fill too, not on its line alone. Whether the fill then ends at the wall is the marks painter's paint and the still's to show; UNKNOWN here.
 
