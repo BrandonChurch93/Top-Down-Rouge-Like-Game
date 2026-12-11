@@ -82,6 +82,8 @@ HOW TO RUN IT
   Any owner's own pictures (one PNG a step, the whole window at its own size, named so that they sort in the order of the steps):
     python3 assets-src/fx-flare/flash_guide.py reduce  --pictures <folder> --folder <out> --window wide --word <a name of the run>
     python3 assets-src/fx-flare/flash_guide.py measure --folder <out> --window wide --words <name>[,<name>]
+  Where it flashes, for an eye (the blocks over the bar in the worst second, outlined on a stored picture of that second):
+    python3 assets-src/fx-flare/flash_guide.py mark --folder out/work/guide --window wide --word on --out <a PNG>
   The tool held to plots, fields and pictures made by hand:
     python3 assets-src/fx-flare/flash_guide.py selftest
 """
@@ -430,6 +432,40 @@ def measure(a):
         print(out, flush=True)
 
 
+def mark(a):
+    """WHERE IT FLASHES, for an eye: the blocks that each flash more than OVER times in the worst one-second period (BY THE PLACE), drawn as
+    outlines on a stored picture of that second (the control's), cut to the place with a margin. A picture of a measure, no sheet of looks."""
+    from PIL import Image, ImageDraw
+    folder = ROOT / a.folder
+    facts, S, w = load(folder, a.word, a.window)
+    scale, block = w['scale'], facts['blockPx']
+    fw, fh = FIELD_CSS[0] * scale, FIELD_CSS[1] * scale
+    got = count(lum(S), hz(), block, fw, fh, round(fw * fh * QUARTER), scale)
+    s, m = got['thatSecond'], got['over'][got['thatSecond']]
+    if not m.any():
+        die('no block flashes more than the bar in any second: nothing to mark')
+    inside = [c for c in facts.get('control') or [] if s <= c['i'] < s + hz()]
+    if not inside:
+        die(f'no stored picture lies in the worst second (pictures {s} to {s + hz() - 1})')
+    c = inside[0]
+    im = Image.open(ROOT / c['file']).convert('RGB')
+    d = ImageDraw.Draw(im)
+    ys, xs = np.nonzero(m)
+    for y, x in zip(ys, xs):
+        d.rectangle([x * block, y * block, x * block + block - 1, y * block + block - 1], outline=(0, 255, 255), width=scale)
+    margin = 15 * block
+    box = (max(0, int(xs.min()) * block - margin), max(0, int(ys.min()) * block - margin),
+           min(w['width'], (int(xs.max()) + 1) * block + margin), min(w['height'], (int(ys.max()) + 1) * block + margin))
+    cut = im.crop(box)
+    out = Path(a.out) if Path(a.out).is_absolute() else ROOT / a.out
+    if out.exists():
+        die(f'{out.name} stands: a picture is never written over')
+    cut.save(out)
+    print(json.dumps({'picture': str(out), 'size': list(cut.size), 'bytes': out.stat().st_size, 'theSecondBeginsAtStep': facts['steps'][s],
+                      'thePictureIsOfStep': facts['steps'][c['i']], 'blocksMarked': int(m.sum()), 'pxMarked': int(m.sum()) * block * block,
+                      'cutFromTheWindowAt': list(box)}), flush=True)
+
+
 def selftest(a):
     """Plots made by hand, and what the guide's words give for each: the tool is held to them before it is trusted on a ride."""
     def tr(v):
@@ -488,7 +524,7 @@ def selftest(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('stage', choices=('reduce', 'control', 'measure', 'selftest', 'terms'))
+    ap.add_argument('stage', choices=('reduce', 'control', 'measure', 'mark', 'selftest', 'terms'))
     ap.add_argument('--folder')
     ap.add_argument('--term', choices=('BLOCK_CSS', 'STRETCH_STEPS', 'CONTROL_EVERY'))
     ap.add_argument('--window', choices=tuple(WINDOWS))
@@ -496,10 +532,11 @@ def main():
     ap.add_argument('--words')
     ap.add_argument('--pictures')
     ap.add_argument('--record')
+    ap.add_argument('--out')
     ap.add_argument('--main')
     ap.add_argument('--head')
     a = ap.parse_args()
-    {'reduce': reduce, 'control': control, 'measure': measure, 'selftest': selftest, 'terms': lambda a: print(globals()[a.term])}[a.stage](a)
+    {'reduce': reduce, 'control': control, 'measure': measure, 'mark': mark, 'selftest': selftest, 'terms': lambda a: print(globals()[a.term])}[a.stage](a)
 
 
 if __name__ == '__main__':

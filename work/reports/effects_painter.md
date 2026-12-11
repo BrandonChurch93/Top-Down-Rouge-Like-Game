@@ -1,5 +1,84 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 1:35 AM MT: ONE METHOD of measuring flashes (the lead's fx99; the keeper's row O3022): the guide's terms read at their source and typed into one tool, the four windows measured at on, reduced and off; nothing of the game built
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+- STATED by the lead (fx99, 12:27 AM): the plan has no count and no area for a weapon's light at Flashing on, so the web guide's bar is NOT a rule of this game tonight and NO CURE is ordered; my picks 14 to 16 stand; the gap goes to the planning side; FIRST, mine: ONE METHOD, one tool for the floors' builder and me, the four windows on the judged rides at on, reduced and off. (b) YES: floor reader 3's failing test O2983 waits for the bound: told him in one line at 12:50 AM.
+- THE TOOL: `assets-src/fx-flare/flash_guide.py` (stages selftest, reduce, control, measure, mark, terms) and `assets-src/fx-flare/flash_guide_ride.sh` (a whole ride at one window, one job after another). The dev page reads each drawn picture back in the page: `src/world/effects/dev/dev.ts` `guideBlocks`, `busiest`; `src/world/effects/dev/still.mjs` `--guide`, `--busiest`. No file the game loads moves.
+
+### (1) THE GUIDE'S TERMS AS READ AT THEIR SOURCE (Dec 11, 2026)
+
+- [W] WCAG 2.2, https://www.w3.org/TR/WCAG22/ ; [U] Understanding 2.3.1, https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html ; [G] Technique G176, https://www.w3.org/WAI/WCAG22/Techniques/general/G176
+- THE BAR [W 2.3.1]: "Web pages do not contain anything that flashes more than three times in any one second period, or the flash is below the general flash and red flash thresholds."
+- BELOW THE THRESHOLD [W] if any is true: "there are no more than three general flashes and / or no more than three red flashes within any one-second period; or the combined area of flashes occurring concurrently occupies no more than a total of .006 steradians within any 10 degree visual field on the screen (25% of any 10 degree visual field on the screen) at typical viewing distance".
+- A FLASH BY RELATIVE LUMINANCE [W]: "a pair of opposing changes in relative luminance of 10% or more of the maximum relative luminance (1.0) where the relative luminance of the darker image is below 0.80"; a transition is the change "between adjacent peaks and valleys in a plot of relative luminance ... against time. A flash consists of two opposing transitions." (Note 2). Relative luminance L = 0.2126 R + 0.7152 G + 0.0722 B, each channel from its byte over 255: at or under 0.04045 divided by 12.92, else ((c + 0.055) / 1.055) ^ 2.4.
+- A RED FLASH [W, Note 3]: a pair of opposing transitions where one is to or from a state with R / (R + G + B) at 0.8 or more and the states differ by more than 0.2 in the CIE 1976 UCS chromaticity diagram.
+- THE AREA AS A PART OF THE VIEW [W, Note 1]: "a 341 x 256 pixel rectangle anywhere on the displayed screen area when the content is viewed at 1024 x 768 pixels will provide a good estimate of a 10 degree visual field for standard screen sizes and viewing distances (e.g., 15-17 inch screen at 22-26 inches)"; a quarter of it [G]: "a contiguous area of 21,824 sq pixels (any shape)".
+- HOW IT CARRIES TO A PHONE IN THE HAND [U]: "On a mobile screen, the image may take up most or all of the screen; however, the mobile screen itself takes up a smaller portion of the user's visual field. So the same dimension of the flashing content, represented in CSS pixels can still provide a consistent means of assessment. Substituting CSS pixels for the original pixel block means that the combined area of flashing becomes 341 x 256 CSS pixels, or a flashing area of 87,296 CSS pixels." So: the field is 341 by 256 CSS px on every screen; by the plan's device scale (game-plan/BALANCE-feel.md l.57 to l.60, read by name through src/scenes/test/plan-values.json `windows`: @1x the computer, @2x the iPad, @3x the phones) the quarter of the field is 21,824 device px on the computer, 87,296 on the iPad, 196,416 on the phones.
+- A KNOWN SCREEN AND DISTANCE [G, Formula 2]: the field is the viewing distance times 0.1745 wide and times 0.1309 high; the tool says beside each figure the distance of the eye from which on the worst second's whole area is under a quarter of that field, by the plan's own mm a L and px a L.
+- WHAT THE GUIDE CANNOT SAY [U]: "The specification cannot account for the actual viewing distance that a person chooses. Users that are closer to their screens than the idealized viewing distance will be affected by flashing areas that normatively pass."
+
+### (2) WHAT THE GUIDE LEAVES OPEN: MY PICKS, each a term of the tool (file assets-src/fx-flare/flash_guide.py, its head a. to h.)
+
+- PICK 17, THE RIDES AND THE STRETCH (h): judged/la1-1-none-seed-20261202-{wide,ipad,phone-upright,phone-sideways}.json, the one level and seed of judged/ that holds all four windows; beside them level 5 of the same seed at the two windows judged/ holds (wide, phone-upright). A ride is some 47,000 pictures at 0.37 s a picture (MEASURED, wide): about 5 hours a word a window; so the measure takes 180 steps in a row, those on which the rules reported the most events (dev.ts `busiest`), chosen by the ride and by no eye. MEASURED after the fact: in all six rides that stretch begins 251 steps before the ride's end: it is the end of the boss fight each time. What lies outside it is NOT MEASURED.
+- PICK 18, THE CELL (a): the guide names none. Blocks of 10 CSS px (10, 20, 30 device px), a block's state the mean of its px' linear R, G, B; the same counts at 20 and 60 CSS px stand beside. THE ANSWER HANGS ON THIS PICK (see 4).
+- PICK 19, PEAKS AND VALLEYS (b, c): a rise or fall is a transition once it holds 0.10 between adjacent extremes and its darker state is under 0.80; a move back of less than 0.10 ends no peak; a flash is a whole pair, the odd transition dropped; a one-second period is `sim_step_hz` pictures in a row.
+- PICK 20, "OCCURRING CONCURRENTLY" (d), read two ways, over the bar if either is: BY THE PLACE (the blocks that each flash more than three times within one and the same second, their area within one field against a quarter of it); BY THE MOMENT (the blocks making a transition of one direction on one picture; over a quarter of a field it is a large transition of the screen; more than three pairs of those in a second).
+- PICK 21, THE FIELD (e): the guide's rectangle, never turned with the phone, laid where it holds the most.
+- PICK 22, RED (f): a block makes a red transition where its state stands more than 0.2 in the UCS diagram from the state it last settled in and one of the two is a saturated red; states darker than one step of a byte have no colour. The sRGB matrix to X, Y, Z is STATED (the standard's; not read at its source by me; its Y row is the guide's).
+- PICK 23, THE READING: the picture is read back in the page (megabytes, not gigabytes); every 60th picture is stored as a PNG too and the tool's own reading of that PNG is held against the page's.
+
+### (3) WHAT HOLDS THE TOOL TO THE GUIDE (MEASURED)
+
+- `selftest`: six plots made by hand (four flashes; moves under a tenth; a rise in small steps; no flash at 0.80 or more; a late fall; a still picture and one flash), the field at device scales 1, 2, 3, two squares farther apart than a field, a square flashing five times, a whole picture flashing four times, a red square flashing four times and two reds standing close: each counted as the guide's words give it.
+- `control`: at every window and ride measured, three pictures: the largest difference of a block's mean between the page's reading and the tool's reading of the stored PNG 0.0 (0 wanted), blocks whose count of red px differs 0.
+- TWO MACHINES: the bodies' builder's seat (lent by the lead's bod191) ran the iPad, the sideways phone and, as a control, the computer at `on`: his record of the computer at `on` equals mine in every figure. `reduce` (the path for any owner's own film) on three stored pictures gives the page's reading to 0.0.
+
+### (4) THE TABLE (MEASURED at head 8bceeb8e over main 57b00891; 180 steps a cell; blocks of 10 CSS px; the safe area is a quarter of the field)
+
+| ride, window | steps | Flashing | most flashes of one block in a second | px of the blocks over three flashes in one same second, within one field | in CSS px | of the safe area | by the moment: of the safe area / large transitions | red flashes, most | over the guide's bar |
+|---|---|---|---|---|---|---|---|---|---|
+| level 1, the computer 1920x1080 | 47491 to 47670 | on | 7 | 11,100 | 11,100 | 0.509 | 1.640 / 3 | 1 | no |
+| | | reduced | 7 | 10,100 | 10,100 | 0.463 | 1.407 / 3 | 1 | no |
+| | | off | 7 | 10,300 | 10,300 | 0.472 | 1.407 / 2 | 1 | no |
+| level 1, the iPad 2048x1536 (his seat) | 48303 to 48482 | on | 6 | 12,400 | 3,100 | 0.142 | 0.678 / 0 | 0 | no |
+| | | reduced | 6 | 10,000 | 2,500 | 0.115 | 0.674 / 0 | 0 | no |
+| | | off | 6 | 9,600 | 2,400 | 0.110 | 0.669 / 0 | 0 | no |
+| level 1, the upright phone 1179x2556 | 47236 to 47415 | on | 5 | 11,700 | 1,300 | 0.060 | 0.431 / 0 | 0 | no |
+| | | reduced | 5 | 6,300 | 700 | 0.032 | 0.440 / 0 | 0 | no |
+| | | off | 5 | 6,300 | 700 | 0.032 | 0.440 / 0 | 0 | no |
+| level 1, the sideways phone 2556x1179 (his seat) | 48787 to 48966 | on | 5 | 6,300 | 700 | 0.032 | 0.115 / 0 | 0 | no |
+| | | reduced | 5 | 1,800 | 200 | 0.009 | 0.115 / 0 | 0 | no |
+| | | off | 5 | 1,800 | 200 | 0.009 | 0.092 / 0 | 0 | no |
+| level 5, the computer | 44263 to 44442 | on | 9 | 29,640 | 29,640 | 1.358 | 0.974 / 0 | 1 | YES, by the place |
+| | | reduced | 9 | 28,940 | 28,940 | 1.326 | 0.897 / 0 | 1 | YES, by the place |
+| | | off | 9 | 28,940 | 28,940 | 1.326 | 0.897 / 0 | 1 | YES, by the place |
+| level 5, the upright phone | 45048 to 45227 | on | 7 | 60,300 | 6,700 | 0.307 | 0.367 / 0 | 0 | no |
+| | | reduced | 6 | 48,600 | 5,400 | 0.247 | 0.362 / 0 | 0 | no |
+| | | off | 6 | 45,000 | 5,000 | 0.229 | 0.316 / 0 | 0 | no |
+
+- BY THE MOMENT no cell is over: the most large flashes of the screen in one second is 1 (level 1, the computer), 0 elsewhere.
+- THE CELL DECIDES level 5 on the computer: at blocks of 20 CSS px the same second holds 14,400 px (on; 0.66 of the safe area) and 10,800 (reduced, off; 0.49); at 60 CSS px 3,600 (on) and 0. Over the bar at 10, under it at 20 and 60. The guide names no cell; which cell is the game's is a ruling beyond my piece (question 1).
+- BY THE SCREEN AND THE EYE (G176 Formula 2, the plan's 24 in computer, l.57): the worst second of level 5 on the computer is under a quarter of the field only from 636 mm (on) and 634 mm (reduced, off) of the eye on; the guide's own example is 22 to 26 inches, 559 to 660 mm. Level 1 on the computer: from 385 mm on. The phones and the iPad: from 58 to 180 mm on.
+- WHAT FLASHES THERE (READ on the two marked pictures, a look and no measure): the blocks over the bar lie on and beside the rider, where the paint of the weapons stands and passes (the flail's balls and chain, the lance, a pale burst, a fire burst), with the boss beside. `reduced` and `off` take the lights and leave the paint (the standing rule), and the count hardly moves between the three: 30,300 px in that second at on, 30,100 at reduced and at off. So what is over the guide's bar here is not the light my fx98 measured but the weapons' own paint in a crowd of weapons; a dark ball passing over bright ground counts by the guide's words like a light that blinks.
+- AGAINST MY fx98 (the old tool, flashes.py, blocks of 60 px, picture to picture): another ride, another stretch, another kind of count; its figures are not carried into this table and are not to be set beside it.
+
+### (5) THE PROOFS (assets-src/fx-flare/proof/)
+
+- Seven records as the tool wrote them: `flash-guide-8bceeb8e-main-57b00891-la1-1-seed-20261202-{wide,phoneUpright}.record.json`, `...-la1-5-seed-20261202-{wide,phoneUpright}.record.json`, and of the bodies' builder's seat `...-la1-1-seed-20261202-{ipad,phoneSideways,wide-on}-the-bodies-builders-seat.record.json`.
+- Two pictures by `mark` (the blocks over the bar in the worst second, outlined on the stored picture of step 44383, cut to the place): `Dusk Knight - Working - the blocks that flash more than three times in one second, Flashing on, level 5 step 44383, the computer, 8bceeb8e - main 57b00891 - 620x600.png` (823,996 B; 303 blocks, 30,300 px) and `... Flashing off ... - 600x610.png` (811,390 B; 301 blocks, 30,100 px). Each a single still with marks, no sheet of two states.
+
+### (6) NOT DONE, and what a fresh eye would fault
+
+- NOT MEASURED: any stretch but the last boss fight's; the other eleven judged rides; a whole ride; level 5 on the iPad and the sideways phone (judged/ holds them at another seed); the rider `all`.
+- NO CURE built (none ordered). No number of the game moved; no stored ride moves; src/data/MANIFEST.json does not move.
+- A fresh eye on the two marked pictures (kit/FAULTS.md): one thing reads as another (the outlines hide what flashes beneath them); nothing else is claimed of them.
+- The twins of fx98 (a weapon's light unlit, the old tool) stand at commit 0a254163 for greatsword and pyre_nova, unrecorded: the one method replaces that tool; my pick is to carry no figure of the old tool further.
+- Slips of mine: a time typed in a mail before the clock was read (1:13 AM typed, 1:10 to 1:16 by the clock); a second still job started for some seconds beside an orphan of the first (both stopped, the file removed, the job run anew alone).
+- NEXT: R192 of the scene builder (the Pyre Nova's ring as two items, the far half and the near half by the word `over`; his head 5606db2d): a failing test first, built over my own chain with no merge of his branch.
+
 ## Dec 11, 2026, 12:19 AM MT: the flashes of a ride read and measured (the lead's fx95): the plan's lines, the count and the area at Flashing on, reduced and off, what flashes; nothing built
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
