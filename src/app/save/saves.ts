@@ -1015,12 +1015,26 @@ export function createSaves(options: SavesOptions): Saves {
     }
   }
 
+  /**
+   * THE RETURN FROM THE CHANGED STATE IS ON ITS WAY (`standChanged`; `load`): the claim is taken and the store
+   * is read over several answers of the browser. Until memory is the store's the page is, to whoever asks, the
+   * page it was: one that cannot save, in the changed state (`Saves.status`, `Saves.changed`). So it never says
+   * that it saves, or that it reads only, while it still holds the wallet it held in memory alone. What the
+   * save itself goes by (the claim, a claim lost meanwhile) is the true standing all the while.
+   */
+  let returning = false;
+
   async function load(got = false): Promise<Opened> {
     // The return to the saved profile (H7): what a page held beyond the store goes with it.
     temporaryCode = null;
+    returning = movedAway && status === 'cannotSave';
     movedAway = false;
-    await stand(got);
-    await readStore();
+    try {
+      await stand(got);
+      await readStore();
+    } finally {
+      returning = false;
+    }
     if (!held) await commitAll();
     return { status, local, run };
   }
@@ -1238,7 +1252,7 @@ export function createSaves(options: SavesOptions): Saves {
 
   return {
     open: () => queued(() => load()),
-    status: () => status,
+    status: () => (returning ? 'cannotSave' : status),
     local: () => local,
     account: () => account,
 
@@ -1529,7 +1543,7 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     changed() {
-      return movedAway && status === 'cannotSave';
+      return returning || (movedAway && status === 'cannotSave');
     },
 
     takeOver() {

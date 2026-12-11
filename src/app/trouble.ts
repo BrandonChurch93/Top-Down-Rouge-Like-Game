@@ -32,5 +32,9 @@ export function laid<V>(view: V, banner: Banner | undefined): V {
 /** The banner a view carries. */
 export const carried = (view: unknown): Banner | undefined => (view !== null && typeof view === 'object' ? (view as { trouble?: Banner }).trouble : undefined);
 
-/** The deeds a banner's offers ask (src/ui/binders/save_notices.ts, ASKS; tests/app/trouble.test.ts holds the two equal). */
-export const NOTICE_DEED = { retry: 'retry_save', exportCode: 'export', takeOver: 'take_over' } as const;
+/**
+ * The deeds a banner's offers ask (src/ui/binders/save_notices.ts, ASKS; tests/app/trouble.test.ts holds the two
+ * equal). `loadSaved` is the return to the saved profile, the storage banner's in its changed state alone
+ * (`CHANGED_OFFERS` there; exact rules l.131, H7; the lead's ruling sb47).
+ */
+export const NOTICE_DEED = { retry: 'retry_save', exportCode: 'export', takeOver: 'take_over', loadSaved: 'load_saved' } as const;

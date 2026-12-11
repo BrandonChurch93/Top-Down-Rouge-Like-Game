@@ -299,6 +299,15 @@ export interface Core {
   /** How the save stands (its own word; none without a save): what `shut` answers by, so a screen is composed again when it changes. */
   saveStands(): string | null;
   /**
+   * The banner that stands here (`banner`) is the storage's in its CHANGED STATE (exact rules l.131, H7; the
+   * lead's ruling sb47 of Dec 11, 2026, the keeper's rows O2851 with O2978): a Retry found the stored profile
+   * changed while this page could not save, and no other page holds it. The page writes nothing over it and
+   * keeps what it holds in memory; the banner says so in one sentence and offers Export code and the return to
+   * the saved profile, and no Retry save (src/ui/binders/save_notices.ts `CHANGED_OFFERS`; laid by
+   * src/ui/save-banner.ts `inChangedState`). False where no banner stands, and once the return was taken.
+   */
+  saveChanged(): boolean;
+  /**
    * THE BANNER'S DOOR (the lead's ruling sb34 of Dec 10, 2026, 7:11 PM MT, the fork of fault 2b and the words of
    * fault 1b on Pause; game-plan/GAME-PLAN-systems.md l.576, l.577; game-plan/LEAD-RULINGS.md l.447, BN; LR365;
    * LR408 with LR490 (2)): the notice of the save that stands on the screen showing, by the name the Title's and
@@ -913,6 +922,20 @@ export function createCore(options: CoreOptions): Core {
   /** The banner of the save as it stands now; none while it saves, and none without a save. */
   const troubleNow = (): Banner | undefined => (saves === null ? undefined : bannerOf(saves.status()));
   /**
+   * THE STORAGE BANNER'S CHANGED STATE (`Core.saveChanged`): a Retry found the stored profile changed while this
+   * page could not save, and no other page holds it (the save's word, src/app/save/saves.ts `changed`). The
+   * banner is the storage's still; its offers are then Export code and the return (`offerPressed`, `offered`).
+   */
+  const changedNow = (): boolean => saves !== null && saves.changed();
+  /**
+   * LOAD SAVED WAS PRESSED WITH A RIDE ON HAND (`offered`). PICK (the ruling names no ride): the ride, under way
+   * or ended, is of the progress this page held in memory alone, which the return drops (exact rules l.131, H7;
+   * the lead's sb47 (3): "the store read again, this pages temporary progress dropped"). It is left at the next
+   * step, for Main, with nothing of it settled and nothing written, as the ride of a page whose profile came
+   * back by a Take over is (`cutOff`; H6: "never merge two runs").
+   */
+  let returned = false;
+  /**
    * THE BANNER THAT STANDS ON THE SCREEN SHOWING (`Core.banner`, where the rule and its picks are written): the
    * trouble of the save on every screen that is no live play, none elsewhere. Read of what the page stands on,
    * not of a screen's name: a screen added to the menus carries it with no word here.
@@ -946,7 +969,7 @@ export function createCore(options: CoreOptions): Core {
     const banner = bannerHere();
     if (banner === undefined) return null;
     const ground = sim !== null && !aside ? NO_GROUND : GROUND_OF[menu.id] ?? (menu.id === SETTINGS ? SETTINGS_GROUND : NO_GROUND);
-    const offer = pressNotice({ trouble: banner, ground }, control);
+    const offer = pressNotice(changedNow() ? { trouble: banner, ground, changed: true } : { trouble: banner, ground }, control);
     if (offer === null) return null;
     if (parting !== null) return 'none';
     return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
@@ -1012,6 +1035,7 @@ export function createCore(options: CoreOptions): Core {
     wanted = null; landAsked = false; plate = false;
     sinceEnd = null;
     cutOff = false;
+    returned = false;
     riseSteps = null;
     chestLessonStood = false;
     slain = {};
@@ -1528,15 +1552,25 @@ export function createCore(options: CoreOptions): Core {
   function offered(deed: Deed): boolean {
     if (saves === null) return false;
     if (deed.type === NOTICE_DEED.retry) {
-      // A Retry that finds the stored profile changed, or another page holding it, makes the page read only on
-      // that profile (fault 3a; src/app/save/saves.ts, `retry`): its settings and keys are then the store's, as
-      // after a Take over.
+      // A Retry that finds another page holding the profile makes the page read only on that profile (fault 3a;
+      // src/app/save/saves.ts, `retry`): its settings and keys are then the store's, as after a Take over. One
+      // that finds the stored profile changed and no page holding it leaves the page as it is, in memory, with
+      // the banner in its changed state (`changedNow`; sb47).
       void saves.retry().then((got) => { if (!got.saved && readsOnly()) profileRead(); });
       return true;
     }
     if (deed.type === NOTICE_DEED.takeOver) {
       // The profile is read again when the claim is this page's: its settings are then the store's.
       void saves.takeOver().then(() => { profileRead(); });
+      return true;
+    }
+    if (deed.type === NOTICE_DEED.loadSaved) {
+      // The return to the saved profile, the changed state's alone (l.131, H7; sb47 (3): "The return asks nothing
+      // first"): the store is read again as at a launch, so what this page held in memory alone is dropped, and
+      // its settings and keys are then the store's. A ride on hand is of that memory: left at the next step.
+      if (!changedNow()) return false;
+      returned = sim !== null;
+      void saves.open().then(() => { profileRead(); });
       return true;
     }
     if (deed.type === NOTICE_DEED.exportCode) {
@@ -2283,6 +2317,8 @@ export function createCore(options: CoreOptions): Core {
       parting = null;
       if (saved) { ours = false; leaveRun(); return false; }
     }
+    // Load saved was pressed over this ride (`returned`): it is dropped, with nothing settled and nothing written.
+    if (returned) { returned = false; ours = false; leaveRun(); return false; }
     const state = sim.state;
     // The ride of a page that reads only is marked, and dropped when the profile is this page's again (`cutOff`).
     if (ours && !playback && state.run.end === null) {
@@ -2924,6 +2960,7 @@ export function createCore(options: CoreOptions): Core {
     face(side) { facing = side; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
+    saveChanged: () => bannerHere() !== undefined && changedNow(),
     banner: () => bannerHere() ?? null,
     bindings: () => handed(),
     paste(text) {
