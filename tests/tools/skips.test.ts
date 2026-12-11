@@ -189,3 +189,42 @@ describe('the kept list of skips: this tree', () => {
     expect(lines.at(-1)).toBe('PASS: the kept list holds every one, and every row of it stands in the code');
   });
 });
+
+// THE OWNERS' OWN WORD (row O1932 of work/OWED.md; the keeper's word of Dec 11, 2026, 8:27 AM MT: "one LOW mail
+// to each of the 25 owners with his rows by file, the answers written into the two lists' heads, red first").
+// Each owner the list named was asked in one LOW mail on main c8fa7029 (2:38 PM MT) whether his rows are his:
+// the builder "who answers for it", who takes the mark and the row out in the sha of the cure. Held here: what
+// an owner said is NOT his. A row of that place names him no more, whoever it names after: so a row handed on
+// later, by its new owner's word or by the lead's ruling, turns nothing here red.
+// PICK (the keeper's word says "red first" and names no test; tests/tools/skips.list.ts l.7, "`owner` is the
+// builder who answers for it"): the no of an owner is what is held, not the yes of the next one, because a yes
+// pinned here would part at a joining the day a row is handed on. To undo: take this group out.
+const SAID_NOT_MINE: readonly { file: string; starts: string | null; not: string; said: string }[] = [
+  { file: 'tests/lands/la4/sandkhan-outriders.test.ts', starts: null, not: 'sandbox_prober', said: 'Dec 11, 2026, 2:39 PM MT' },
+  { file: 'tests/ui/binders/wallet-room-others.test.ts', starts: null, not: 'floor_reader_9', said: 'Dec 11, 2026, 2:39 PM MT' },
+  { file: 'tests/sim/enemies/elites/glamour-pair.test.ts', starts: null, not: 'enemies_builder', said: 'Dec 11, 2026, 2:50 PM MT' },
+  { file: 'tests/sim/integration/events-held.test.ts', starts: null, not: 'enemies_builder', said: 'Dec 11, 2026, 2:50 PM MT' },
+  { file: 'tests/lands/look/land-badges-larger-than-cut.test.ts', starts: null, not: 'kit_builder', said: 'Dec 11, 2026, 2:39 PM MT' },
+  { file: 'tests/lands/look/level-up-card-pieces.test.ts', starts: null, not: 'kit_builder', said: 'Dec 11, 2026, 2:39 PM MT' },
+  { file: 'tests/world/floors/ipad-lord-ring-plan.test.ts', starts: null, not: 'lords_builder', said: 'Dec 11, 2026, 2:40 PM MT' },
+  { file: 'tests/app/banner-grounds.test.ts', starts: null, not: 'floor_reader_6', said: 'Dec 11, 2026, 2:40 PM MT' },
+  { file: 'tests/sim/boss/still-knight.test.ts', starts: 'the Runner and a knight who stands still', not: 'boss_builder', said: 'Dec 11, 2026, 2:39 PM MT' },
+  { file: 'tests/world/bodies/big/top.test.ts', starts: null, not: 'bodies_builder', said: 'Dec 11, 2026, 2:42 PM MT' },
+  { file: 'tests/sim/integration/gates.test.ts', starts: null, not: 'rider_field_builder', said: 'Dec 11, 2026, 2:46 PM MT' },
+  { file: 'tests/sim/integration/walls.test.ts', starts: null, not: 'rider_field_builder', said: 'Dec 11, 2026, 2:46 PM MT' },
+  { file: 'tests/ui/binders/hud-figures.test.ts', starts: null, not: 'screens_helper_2', said: 'Dec 11, 2026, 2:42 PM MT' },
+];
+
+describe('the kept list of skips: the owners\' own word (row O1932)', () => {
+  it('names no builder as the owner of a row he has said is not his', () => {
+    const still = SAID_NOT_MINE.flatMap(({ file, starts, not, said }) => KEPT
+      .filter((row) => row.file === file && (starts === null || row.name.startsWith(starts)) && row.owner === not)
+      .map((row) => `${row.file} ${row.how} "${row.name.slice(0, 60)}": the list names ${not}, who said on ${said} that it is not his`));
+    expect(still).toEqual([]);
+  });
+
+  it('holds a no only of a place the list knows or has let go: a file named here is a file of tests/', () => {
+    expect(SAID_NOT_MINE.filter(({ file }) => !file.startsWith('tests/')).map(({ file }) => file)).toEqual([]);
+    expect(new Set(SAID_NOT_MINE.map(({ file, starts }) => `${file}|${starts ?? ''}`)).size).toBe(SAID_NOT_MINE.length);
+  });
+});
