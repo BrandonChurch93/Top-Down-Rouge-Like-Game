@@ -101,6 +101,35 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: MY MERGED HEAD WAS RED IN TWO FILES I HAD NOT RUN; THE KNOT OF O783 TURNED BY THE OWNER'S LOAN (found 2:20 AM MT, Dec 11, 2026; the scaffold builder's loan of 2:23 AM MT; written 2:45 AM MT, clock read)
+
+WHAT I HANDED WRONG. 7e88db8e02264aaf73b1a5130737074f2bdc5a5a (the merge of the scaffold builder's 249cff96 under
+my head, D7 lifted) was measured on my own 26 files and handed at 1:46 AM MT with everything else named NOT
+RUN. It was RED: MEASURED on its tree, alone, 1:58:37 to 2:19:55 AM MT, the whole of `tests/sim/boss`
+(run to time it for the sweep, row O3041): 395 files, 6789 passed, 13 failed, 131 skipped, 9 todo. The 13:
+`tests/sim/boss/bombardier-la8-chain-edges.test.ts` 12 and `tests/sim/boss/bombardier-la6-stand-edges.test.ts`
+1, "never reached"; run again alone, the same 13. Said to the lead at 2:22 AM MT.
+
+THE CAUSE is the knot named on Dec 10 at 11:25 PM MT (below, "Beside the lot"): my O783 (9e1e3621: a lane
+is told and hurts as the contract's box) against two words of those files, which looked for `capsule`.
+His head over main lacks O783 and is green as written; 7e88db8e is the first head that holds both.
+
+THE TURN, by the owner's loan (his mail of 2:23 AM MT: "the two words ... turned to the contract's box in
+ONE commit of yours over 7e88db8e, by your hand"; his bounds: those two words and one comment line by
+each, no expect moved, no test dropped or marked): l.54 of the first, `h.shape.kind === 'capsule'` to
+`'box'`; l.123 of the second, `m.kind === 'capsule'` to `'box'`; a comment line over each naming O783 and
+9e1e3621. Nothing else of his files. No line of `src/`.
+
+MEASURED on this head's tree, ALONE on my machine (no run beside it by a reading of the processes
+before, and nothing done while it ran), 2:22:59 to 2:44:38 AM MT, Dec 11, 2026: `tsc --noEmit` 0; vitest
+the whole of `tests/sim/boss`, 395 files: 6802 passed, 0 failed, 131 skipped, 9 todo; the two files whole
+and green (13 and 3 tests); `node tools/skips.mjs --check` exit 0. THE TOOTH of each turn is the measure
+above on 7e88db8e, which is this tree with the old word in each place: 12 red and 1 red. NOT RUN: the
+whole `npm test`, `npm run build`, any file of `tests/` outside `tests/sim/boss`. Free disk: 3,498 MB.
+
+MY RULE FROM NOW: a head of mine that holds a merge is measured on the whole of `tests/sim/boss` before
+it is handed, not on my own list alone.
+
 ## J2: D7 CURED BY ITS OWNER: HIS HEAD MERGED UNDER MINE, THE MARK TURNED AND THE ROW TAKEN OUT (the lead's br191 of 1:37 AM MT, Dec 11, 2026; written 1:46 AM MT, Dec 11, clock read)
 
 TWO commits over 8355d120e5a5cd638a918bda4439ba20e730e6c6, by the lead's ruling ("merge 249cff96 under
