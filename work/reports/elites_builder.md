@@ -2,6 +2,72 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 128: the forty-ninth sweep, the fourth of the second set: 16 of 40 stood, 7 held (Dec 11, 2026, 12:39 PM MT, clock read)
+
+Head: agent/elites-sweep 89e720ac028fb3ee7411bc5fb3ed452ef38585a8 (tree 444b4ec9, parent cffe7def; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts, +366; no file of src). Pushed and read back at GitHub.
+Free disk 6412 MB.
+
+MEASURED on that head (12:37 to 12:38 PM): the fast folder with tests/engine-math.test.ts (real-loop and soak
+files left out) 66 files, 3313 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs --check
+exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak files, the whole npm test,
+the build, tests/lands.
+
+THE SWEEP. Seed 49, 11:56:50 AM to 12:22:43 PM, alone: 40 changes of the second set (31 of play.ts, 8 of
+cards.ts, 1 of reads.ts), 24 caught, 16 stood, none without an end. By operator: "/" to "*" 11 of 13 caught;
+"+=" to "-=" 2 of 2; a " + 1" dropped 2 of 2; ".some(" to ".every(" 2 of 4; a "!" dropped after "||"
+3 of 3; "= true" to "= false" 1 of 1; "= false" to "= true" 0 of 1; "continue;" to "break;" 3 of 5;
+"break;" to "continue;" 0 of 1; " ?? " to " || " 0 of 8. The four files equal to the kept copies by cmp
+after it, no vitest left running.
+
+HELD, seven, each red with its change and green without (MEASURED 12:35 PM, the changed line printed with its
+operator marked before the run):
+- play.ts l.383, `shotOpen`, "m.open ?? m.len" with "||": "ticks the cut bolt was seen in flight: expected 39
+  to be +0". A solid that ends a shot on the first wand's tip at the lock, gone in the tell: the bolt is
+  warned with a length of nought, and under the change it stood in flight for its whole time, of no length.
+- play.ts l.906, `strikeBegins`, "let called = false" with "= true": "Kennel Call, Houndmaster: with every
+  birth refused: expected { said: 1, born: +0 } to deeply equal { said: +0, born: +0 }". Every card of the 32
+  that calls, plain and veteran, with a host that bears each child and with one that bears none.
+- play.ts l.977, `groundZone`, ".some(" with ".every(": "tick 56: expected 2 to be 1". The Solar Standard
+  with a mark of another body on the ground: the zone's own hazard was laid under the ring of the tell.
+  Tests alone, green on the head; no cure and no failing test of the Standard (O2998 stands as it is).
+- play.ts l.1269, `siteFree`, the spent mark's "continue;" with "break;": "a thing that stays, behind the
+  spent mark: expected { count: 1, at: 55, order: true } to deeply equal { count: +0, at: -1, order: true }".
+- play.ts l.1662, `crossing`, "t = (...) / det" with "*": "a wall on the second line: expected 1 to be +0".
+  ./patches.test.ts held the first wand's line alone.
+- play.ts l.2197, `think`, the "break;" of a rule that says `step`, with "continue;": "no card begins:
+  expected 1 to be -1" (the Orbit began on the tick of the step). The rule's double takes the place as
+  ./glamour-step.test.ts's does, and the tick is thought without the bed's own check of the place, as there.
+- cards.ts l.1120, the veteran Scarab-Guard's Turnback Lance, "eliteNumber(h, 'boxWide_L') / 2" with "*":
+  "ticks a place past it was hurt: expected 36 to be +0". The PICK of that line (l.247 names no leading box
+  for the return lane: the card's own) is what is held.
+
+CHANGE NOTHING, nine. Each STATED by reading and by the probe of ELITES 126 (no test; the same 128 hashes with
+each of the sixteen as without but cards.ts l.1120, which gave 4 others; six of the seven held gave the same
+128, so the probe is no proof by itself):
+- " ?? " to " || ", four where the left side is a number that is nought either way, a word or a thing:
+  play.ts l.2027 `playOn` ("(was[at] ?? 0)"), l.2317 `tick` ("flying.get(key(h)) ?? 0"); cards.ts l.621
+  `mark` ("m.from ?? 'tell'"); reads.ts l.140 ("classes?.['speed'] ?? classes?.['gait']").
+- play.ts l.2340 `tick`, "open < (m.open ?? m.len)" with "||": a line warned at nought is written at nought
+  once more. The bed of the bolt of no length is green under the change (MEASURED 12:35 PM).
+- play.ts l.568 `hiddenLate`, the passed-over mark's "continue;" with "break;": the marks of one act laid
+  later on one tick are alike in what passes one over. HELD AS A FACT at the foot, green under the change.
+  Two casts of one body due on one tick are met by no card (STATED by reading; no test).
+- play.ts l.944 `strikeBegins`, "card.rally.pushCap ?? undefined" with "||": no rally names a cap of nought.
+  HELD AS A FACT, green under the change.
+- play.ts l.1112 `inSight`, ".some((m) => m.form === 'shot')" with ".every(": a first act that asks for
+  sight is all shots or none. HELD AS A FACT, green under the change.
+- play.ts l.2060 `playOn`, "next.rest ?? card.rest" with "||": an act that names a rest of no tick stands in
+  a card whose own rest is none. HELD AS A FACT, green under the change.
+
+No fault of the game read in this sweep.
+
+TALLY, sweeps 8 to 49 (ELITES 127's figures and this sweep's): 1,143 changes, 951 caught, 2 did not end, 190
+stood: 82 held, 102 change nothing, 6 named and not held; beside them 2 made by hand, held. 1,399 rows.
+
+THE TOOL'S COUNT at seed 50, read on agent/elites-sweep: left of the second set, play.ts 59 changes on 47
+lines, cards.ts 22 on 7, reads.ts 0, way.ts 0.
+
 ## ELITES 127: the forty-eighth sweep, the third of the second set: 16 of 40 stood, 6 held (Dec 11, 2026, 11:56 AM MT, clock read)
 
 Head: agent/elites-sweep cffe7def2a43ec0ef91b00d555bedbaa1cf8f2c8 (tree 56c51c27, parent 45c8fccd; one file,
