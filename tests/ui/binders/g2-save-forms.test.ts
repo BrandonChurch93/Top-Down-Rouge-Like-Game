@@ -13,18 +13,28 @@
 //      form of a code copied.
 //   4. A FORM THE BUILD COMPOSED IS NAMED SO: its moment ends as the build's do and the carry's list names
 //      each of its files not approved.
+//   5. THE TIP STANDS OVER EXPORT IN THE PAGE AS IT IS (the planning's own rule at its tooltips,
+//      screens/settings.py: "a tip never lies on a control other than the one it speaks of"). The page begins a
+//      list at its top on a new moment and brings the pressed row whole into view by the least move
+//      (src/ui/compose.ts, a control's `reach`). With the list there: the tip's plate lies on no control but
+//      Export's button, Export's button is whole in the list's window, and the tip stands as far over Export as
+//      in the planning's own form of the same window. Found on the sideways phone under the storage banner:
+//      the forms were laid for a place further down the list than the page's, so the tip stood apart from
+//      Export, and at Text 125 and 150 it lay on the tabs.
 // No name of a moment and no number of the game is typed; one text key is (Export's button).
 import { describe, expect, it } from 'vitest';
 import { each } from '../../../src/ui/bind';
 import { BUILT, PLAIN, saveForm, saveFormName, tipStands } from '../../../src/ui/binders/g2/save-forms';
 import type { SaveStands } from '../../../src/ui/binders/g2/save-forms';
 import { BANNERS } from '../../../src/ui/binders/g2/trouble';
+import { bind, screens, viewOf } from '../../../src/ui/binders/settings';
 import { BUILT as BUILT_END } from '../../../src/ui/binders/remap_keys';
 import list from '../../../src/ui/carry/settings.json';
 import type { LayoutFile } from '../../../src/ui/layouts';
-import { carried, FAMILIES, G2_READS_FILES_MS, TEXT_SIZES } from './g2-kit';
+import { boundOf, carried, composedOf, FAMILIES, G2_READS_FILES_MS, laps, TEXT_SIZES } from './g2-kit';
+import type { Carried } from './g2-kit';
 
-const SCREEN = 'settings';
+const SCREEN = screens[0];
 const DISABLED = 'disabled';
 /** The words of Export's button, by their key. */
 const EXPORT = 'menu.settings.export';
@@ -41,6 +51,32 @@ const fileOf = (moment: string | null, family: string, size: string): LayoutFile
 /** The text keys a file shows. */
 const keysOf = (file: LayoutFile): Set<string> => new Set([...each(file.elements)].filter((el) => el.hidden !== true && el.text_key !== undefined).map((el) => el.text_key!));
 const less = (a: Set<string>, b: Set<string>): string[] => [...a].filter((k) => !b.has(k));
+const carriedOf = (moment: string | null, family: string, size: string): Carried | null => FILES.find((c) => c.moment === moment && c.family === family && c.size === size) ?? null;
+const NONE = [].length;
+/**
+ * A carried form in the page as it is after Export's press: its list where the page brings it (begun at its top,
+ * then moved by Export's own `reach`). The faults a player would see, and how far the tip's foot stands over
+ * Export's top, in whole pixels.
+ */
+function afterPress(of: Carried, tipKeys: string[]): { faults: string[]; gap: number | null } {
+  const elements = boundOf(bind, SCREEN, of, viewOf({}));
+  const all = [...each(elements)];
+  const button = all.find((el) => el.text_key === EXPORT);
+  const tip = all.find((el) => (el.children ?? []).some((child) => child.text_key !== undefined && tipKeys.includes(child.text_key)));
+  if (button === undefined || tip === undefined) return { faults: ['no tip or no Export'], gap: null };
+  const parts = (tip.children ?? []).flatMap((child) => (child.part === undefined ? [] : [child.part]));
+  const first = composedOf(of.file, elements).controls.find((c) => c.name === button.name);
+  if (first === undefined) return { faults: ['Export is no control'], gap: null };
+  const page = composedOf(of.file, elements, first.list === undefined ? {} : { scroll: { [first.list]: first.reach ?? NONE } });
+  const pressed = page.controls.find((c) => c.name === button.name)!;
+  const plates = page.items.flatMap((item) => (item.kind === 'rect' && item.piece !== undefined && parts.includes(item.piece.part) ? [item.rect] : []));
+  const faults: string[] = [];
+  if (plates.length === NONE) faults.push('no plate of the tip is drawn');
+  const on = page.controls.filter((c) => c.name !== button.name && plates.some((plate) => laps(plate, c.drawn))).map((c) => c.name);
+  if (on.length > NONE) faults.push(`the tip lies on ${on.join(', ')}`);
+  if (pressed.unseen || pressed.reach !== undefined) faults.push('Export is not whole in the list\'s window');
+  return { faults, gap: plates.length === NONE ? null : Math.round(pressed.drawn.y - Math.max(...plates.map((plate) => plate.y + plate.height))) };
+}
 /** The way of one thing alone, a ride kept and nothing else: the planning composed each. */
 const alone = (more: Partial<SaveStands>): SaveStands => ({ kept: true, copied: false, ...more });
 
@@ -109,6 +145,29 @@ describe('the Save group of the Settings has a composed form for every way the s
     }
     expect(faults.slice(0, SHOWN), `${faults.length} faults`).toEqual([]);
     expect(tips).toBeGreaterThan(0);
+  }, G2_READS_FILES_MS);
+
+  it('THE TIP STANDS OVER EXPORT IN THE PAGE AS IT IS: the list begun at its top and brought to Export by the page\'s own least move, the tip lies on no control but Export, Export is whole in the window, and the tip stands over it as in the planning\'s own form', () => {
+    const faults: string[] = [];
+    let seen = NONE;
+    for (const { family, size } of WINDOWS) {
+      const held = heldIn(family, size);
+      const base = keysOf(fileOf(saveForm(alone({}), held), family, size)!);
+      const tipKeys = less(keysOf(fileOf(saveForm(alone({ copied: true }), held), family, size)!), base);
+      // The planning's own form with the tip: a ride kept, no trouble, the code copied.
+      const plan = afterPress(carriedOf(saveForm(alone({ copied: true }), held), family, size)!, tipKeys);
+      for (const fault of plan.faults) faults.push(`${family}${size}: the planning's own form: ${fault}`);
+      for (const way of WAYS.filter(tipStands)) {
+        const of = carriedOf(saveForm(way, held), family, size);
+        if (of === null) { faults.push(`${family}${size}: ${told(way)}: no form`); continue; }
+        const found = afterPress(of, tipKeys);
+        for (const fault of found.faults) faults.push(`${family}${size}: ${told(way)}: ${fault}`);
+        if (found.gap !== plan.gap) faults.push(`${family}${size}: ${told(way)}: the tip stands ${found.gap} px over Export, ${plan.gap} in the planning's own form`);
+        seen += 1;
+      }
+    }
+    expect(faults.slice(NONE, SHOWN), `${faults.length} faults`).toEqual([]);
+    expect(seen).toBe(WINDOWS.length * WAYS.filter(tipStands).length);
   }, G2_READS_FILES_MS);
 
   it('A FORM THE BUILD COMPOSED IS NAMED SO: its moment ends as the build\'s moments end, and the carry\'s list names every file of it not approved', () => {
