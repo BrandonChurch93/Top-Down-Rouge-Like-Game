@@ -1,5 +1,26 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THREE RIDES FOR OTHER SEATS, NO REV: floor reader 10's page check on main (the lead's tb193), the landing builder's cut at points 31 and 46, one row's reason. Dec 10, 2026, 8:37 to 9:53 PM MT
+
+1. FLOOR READER 10'S PAGE CHECK, AS WRITTEN, ON A BUILT PAGE OF MAIN (tb193; rows O2923 to O2925): tests/app/hand-keys-one-open-check.mjs at 548c4edb942c80c63eb4948edab0971b8cb6dba0 (main caf5e0f3 and that one file; fetched by its full sha, nothing changed in it). MEASURED, software drawing, each cell alone: ALL TEN CELLS RED (exit 1), on the same lines; the page threw nothing in any.
+- In every cell: "THE CONTROL: the hand at rest says its first choice open (the fact says null)" and "the focus on a closed choice opens it: 0 of 2".
+- On the upright phone alone a third, which he had not expected: "THE DRAWN: the choice in focus stands higher than each other, 0 of 2" ([[637.5,294,240],[637.5,294,240]] at 125%; [[772.5,339,250.5],[772.5,339,250.5]] at 150%).
+- Every other line PASS (12 of each cell's own). Seconds, cell alone: phoneUpright 125 keys 149, pad 205; phoneUpright 150 keys 154, pad 206; phoneSideways 125 keys 188, pad 273; phoneSideways 150 keys 194, pad 277; the two of the iPad at 150 ended inside the bare command.
+- HOW: one cell alone at 8:52 PM; the bare command from 8:55:08 PM ended three cells and WAS STOPPED BY ME at 9:05:40 PM in its fourth (632 s in) for the landing builder's cut, which the lead's tb193 puts before my other rows; the seven left rode 9:28 to 9:52 PM, each a command of its own, after a fresh build of main's src (exit 0, 82 s). Named cell by cell to floor reader 10, the core math builder and the keeper at 9:53 PM.
+
+2. THE LANDING BUILDER'S CUT OF THE FIFTH ROUND (his mails of 9:03 and 9:15 PM), each file ALONE, the data made at each point (node pipeline/data.mjs exit 0; --check before it "src/data/ equals a fresh build, 99 files"):
+- POINT 31, 58288b69d1ec8b522eabb7033f021d807d5e4909: tests/lands/la7/huntsman-snap.test.ts GREEN 17 of 17 (115.55 s); tests/sim/integration/keg-ride.test.ts GREEN 18 passed and 1 expected fail of 19 (269.50 s); tests/lands/la5/elite-cards.test.ts GREEN 56 of 56 (177.53 s).
+- POINT 46, 459a18df5858f3ac77e4221b3daa629f292b530f: huntsman-snap RED 1 failed, 16 passed (l.422, "expected +0 to be 1"; 143.12 s); keg-ride RED 1 failed, 17 passed, 1 expected fail (l.542: "the stage: the step 19380, body 2083, regular, off the screen: its health was 41.076933333333336 and is 17.47693333333334"; 267.67 s). The first error line of keg-ride went to the contract builder too.
+- STATED (his word of 9:24 PM): the bracket closed at line 33, the weapons helper's 337e410b; no more points. His dry merge of the two rows moved in tests/tools/skips.list.ts (9ffe2ffd, 90892dac) joins clean; he mails me only if its test is red.
+
+3. THE ROW'S REASON for tools/keys-laid.mjs in tests/sim/cards/outside-rides.list.ts (the landing builder's ask of 8:37 PM: my 25dae110 turned tests/sim/cards/outside-rides.test.ts red on the join, 1 of 51, for want of a row): sent to the cards and chests builder and to him at 8:38 PM (sets 'start': the first ride's start laid in the lord's own level with the knight kept alive, ridden to the lord's death, to count the ticks each key is laid; HAND-SET). STATED by him at 8:59 PM: the row stands in my words at e2adcf0d104c0bedc7f978e04cc6a40a2fbcad6d. MY FAULT, named: the row should have come with 25dae110. A red that a whole run would have found: the whole npm test was NOT RUN on 25dae110 (said in its entry, Dec 10, 12:15 PM), and tests/sim/cards/outside-rides.test.ts, which walks tools/ for a sim made outside the players' way, was not among the files ridden.
+
+ALSO, no rev:
+- The app builder's open line (8:51 PM): the follower of tools/playproof.mjs is not taught three Focus rules of his head. Answered, STATED from main's text and not from a ride: the proof names no control of Remap keys, no row of the Settings and no capture prompt; where the page gives its focus the walk takes the page's word (l.889 to l.897) and a rule the follower does not know raises the printed count focusApart alone, which fails nothing. Nothing owed for the sixth.
+- TWO FAULTS OF MY MAILS, said: the row's reason first went to the scaffold builder by a wrong name (set right in the next mail, 8:39 PM); and my mail to the app builder was stamped 8:58 PM without the clock read: the clock said 8:56 PM.
+- The lead's tb193 (8:51 PM), read: O2896 26a19ac1 is listed for the sixth round; O2897 79d86f6b comes with the app builder's head (his word of 8:51 PM: it is in his 5cd29e739c1b09d5c1914e66d84254a291a53b17).
+- Disk at 9:53 PM: 7815 MB free.
+
 ## O2896, A TEST BUNDLES THE SITE FOR A CALLER THAT CARRIES NODE_ENV=development: 26a19ac17b32c78362c8ac3446c253b9043daa48 on agent/tools-o2896. Dec 10, 2026, 8:05 to 8:41 PM MT
 
 THE ROW (the keeper's O2896, what the closed row O2562 left): "no test builds the site under the development variable, tests/tools/build-same.test.ts still takes it out by its own hand; what else of the development pages rides with the build tool's flag was not looked at."
