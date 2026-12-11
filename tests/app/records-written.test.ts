@@ -51,6 +51,8 @@
 //    Save and leave writes none (l.112: "no terminal records or grants"), and the Abandon of the ride it saved
 //    writes it (l.115: "G4, G5 and G7 through the last good checkpoint"; SCREENS-menus.md l.483, "Level 4 now
 //    reads `Longest survived 04:30`").
+//  - (1) The time is the wave clock's: a ride that stood longer in all and ran less of the wave clock (the lord
+//    called early: his warning and his fight hold that clock still) does not raise the record (G4; l.487).
 //  - (2) End the run inside the lord's ring writes his record as a fall does (G7: "On voluntary loss routes";
 //    l.113: "G4, G5 and G7 through the pause"); a fall inside the ring of a boss that is no lord writes the
 //    level's Longest survived and no lord's record (G7: "Update the level's lord record").
@@ -311,6 +313,26 @@ describe('O2012 (1), the other routes that end a ride (exact-rules l.108 to l.11
     await settled(saves);
     expect(saves.canResume() && core.state()!.clock.wave >= FIRST_S * stepHz(), 'the ride on hand is the new one, not the one saved').toBe(false);
     expect(longest(saves, level), `records.longest of ${level} after the Abandon of a ride saved at ${FIRST_S} s of the wave clock`).toBeTypeOf('number');
+  }, RIDES_LOOP_MS);
+});
+
+describe('O2012 (1), the time is the wave clock\'s, not the ride\'s whole (exact-rules l.99, G4; SCREENS-menus.md l.487)', () => {
+  it('a ride that stood longer in all, with less of the wave clock run, does not raise it', async () => {
+    const at = await lordPage(ONE_WINDOW);
+    const { saves, core, lord } = at;
+    const level = await rideFromMain(at);
+    if (level !== lord.level) throw new Error(`the test's own road: the map opened on ${level}, not on the lord's level ${lord.level}`);
+    rideFor(core, LONG_S);
+    const first: Ended = { wave: core.state()!.clock.wave, tick: core.state()!.clock.tick };
+    await endTheRun(at);
+    const kept = longest(saves, level);
+    expect(kept, `records.longest of ${level} after End the run`).toBeTypeOf('number');
+
+    // The lord is called early: his warning and his fight hold the wave clock still while the ride goes on.
+    const ended = await fallInRing(at, MOST_LEFT);
+    expect(ended.wave, 'the test\'s own rides: the second ran less of the wave clock than the first').toBeLessThan(first.wave);
+    expect(ended.tick, 'the test\'s own rides: the second stood longer in all than the first').toBeGreaterThan(first.tick);
+    expect(longest(saves, level), `records.longest of ${level} after a ride that stood longer in all and ran less of the wave clock`).toBe(kept);
   }, RIDES_LOOP_MS);
 });
 
