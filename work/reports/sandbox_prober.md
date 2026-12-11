@@ -2,6 +2,134 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 2:09 AM (clock read) MT: THE RED OF THE STAND-IN CHECK ON THE FIFTH'S CANDIDATE 48134a75 IS THE GAME'S: ELEVEN PICTURES OF THE LOADOUT ARE ASKED AGAIN INSIDE THE RIDE AND HELD THROUGH IT; ONE RED, FIFTEEN FOLLOWERS
+
+### WHAT CAME (STATED by the seats, their mails)
+
+- The landing builder, 1:51 AM (high): on the fifth's candidate `48134a751e519e41ee13a3d457dd3d83fe8d057f` (trial/t65) `node tests/doorways/stand-in-check.mjs` ended exit 1 after 960.3 s (on main `caf5e0f39584da7758476ae93e2bed3e05424660`: exit 0 in 304.4 s; on T63 445.0 s); 25 PASS, 16 FAIL; the seven other commands of the seams PASS (picture-memory-check exit 0, 1,841.3 s). "I mend nothing and hand no head while it stands." 1:56 AM: its two files, `t65.standin.txt` (43 lines) and `t65.standin.check.json` (587,548 bytes); the check rode 1:34 to 1:50 AM, load 2.92 on 4 cores, chromium-1255 headless, software drawing; 5,021 MB free; it does not run the check again.
+- The tools builder, 1:55 AM: its seat is lent to me for the red by the lead's tb202 (6,974 MB free). 1:58 AM, THE CONTROL on `645c0eb7e1e2de0a33a2e1114ad74862e9013664` (main's game and check), wide alone with trace: exit 0 in 70 s, 24 lines all PASS; ride 2 let go 1.3 s after in hand, 9 of 9 frames hold none.
+- The giants painter, 1:36, 1:49, 1:52 AM: df 2,183 -> 2,138 MB; two rides of its own (273,069 B, 277,337 B), four stills of the Fox (about 35 MB) and one of the Ogre, dropped after their sheet. No answer owed.
+- Floor reader 10, 1:38 AM: a fetch of agent/screens-3-p21 (head 5b3d7e3c) in /home/user/game, 14,463 MB before and after, packs 23 -> 24; then a detached checkout and ONE build. 2:01 AM: a meant checkout back to its own branch brought blobs by itself (packs 24 -> 25, prune-packable 5), 14,332 MB free, one build of 5b3d7e3c (dist only), nothing removed, both settings stand. No answer owed.
+- The knight painter, 1:59 AM (high): room asked for the effects painter's count of flashes on its seat (the lead's kp41): 3,422 MB free; a probe with no picture, then six runs of 180 whole-window PNGs, each run reduced to one file and its pictures removed by its hand before the next. MY GO 1:59 AM, on its terms, the first run as the measure, a stop under 2,000 MB free. 2:05 AM: the first run MEASURED 942 MB (180 PNGs of 1920x1080, 5.4 MB each), df 3,422 -> 2,480, after the removal 3,365; the upright phone by its arithmetic about 1,370 MB a run, so it asks to ride each phone run in two halves of 90 (the two halves reduced apart and laid end to end ARE the whole run's file, cmp, PROVEN by it on the computer's run). MY GO 2:05 AM for the halves, bound 800 MB a half, the first half the measure.
+
+### MY FIRST READING, AND ITS SLIP
+
+1:53 AM (high) to the lead and the landing builder, READ from the check's source and not played: ONE red (wide, ride 2) and the rest followers, because the check keeps one sum of patience (`PATIENCE_MS` 900000, `patienceLeft`) for all windows and a wait that gives up lays it to 0. That stands. THE SLIP: I wrote that the ride "came to its first Level up (539 steps) before the menus' pictures had been let go", as if the Level up were the cause. It is where the ride stood. Set right at 2:08 AM to the lead, the landing builder and the tools builder.
+
+### WHAT I DID ON MY SEAT (MEASURED, alone)
+
+1. Fetched `48134a751e519e41ee13a3d457dd3d83fe8d057f` by its full sha: df 11,784 -> 11,783 MB, packs 64 -> 65. Checked it out DETACHED in `dk-ra`: 11,783 -> 11,732 MB; the sparse list unchanged (md5 b64c2e2ba5c04e4af6cb1da36bb31bb0); status 0.
+2. `node tests/doorways/stand-in-check.mjs --window=wide trace` (it built dist for the candidate first). Its trace: 13.1 s the page is asked; 26.0 press menu.title.ride; 28.8 the ride is in hand; 33.0 let go true; 78.6 the menu stands; 79.6 to 81.1 the road of the menus; 81.2 the ride is in hand; NO "let go" after. I ended it by hand at 273 s (the check and its browser; nothing left alive, read). THE HANG REPRODUCED.
+3. READ in the landing builder's json, wide ride 2: textures of the menus' own sizes 32 at loadout/save_a, then 10 on the first frame of the ride (teach_captions/teach_ride, steps 0) and 10 on every later frame to the end (hud at steps 305; level_up from steps 539 on, where the ride takes no step). In ride 1 (begun from the Title) 0 on every frame of the ride.
+4. The probe below, twice. Second run (with the page's word `lateAsks`):
+   - the menu after ride 1: 8 of the menus' own sizes; before Ride out (loadout/save_a): 32; late asks 0.
+   - ride 2 in hand (steps 0): 0 of the menus' own sizes; late asks 11: `assets/pictures/knight.webp`, `assets/ui/kit/portrait.knight.webp`, and `portrait.mount_` destrier, giant_boar, war_wolf, aurochs, sabre_cat, war_bear, wingless_drake, ninth, gryphon.
+   - 3 s on (steps 32): 10 held: `portrait.knight` 251x251, eight mounts' portraits (187, 205, 184, 195, 170, 238, 209, 177 square), `pictures/knight.webp` 710x501. 12 s on (steps 227): the same 10.
+   - First run (without `lateAsks`): the same 10 already held at "in hand", and at 3 s and 12 s.
+   - The eleventh, `portrait.mount_ninth` 227x227, shares its size with `base assets/ui/kit/slot.webp`, so it is none of the menus' OWN sizes and the check does not count it (READ in the ledger; that it is held is NOT MEASURED, only that it was asked).
+   - By the ledger's own bytes the eleven are 3,118,676 bytes decoded (the ten: 2,912,560).
+5. The register (`public/assets/ui/kit/register.json`) says `hold menus` of all of `portrait.*` on the candidate and on main (rows 264 and 257; by hold menus 94 / 87, over 41 / 41, run 129 / 129). The ledger's rows of the eleven are the same on both. So neither the ledger made anew nor the check's count brings the red.
+6. Put `dk-ra` back on `agent/packs-menus-most` at 860c6ba18be49b5acda5846e03bed081e514cb6c: df 11,729 -> 11,746 MB, status 0, the sparse list unchanged. `git count-objects -v`: count 898, packs 66, prune-packable 1 (nothing to prune). dist in `dk-ra` is still the candidate's: to be built again when next needed.
+
+### THE CAUSE (READ in the candidate's source)
+
+- `src/ui/paint.ts`, the kit's `hold`: at a telling it lets go what the new time does not hold and has the standing screen drawn again (`for (const redraw of [...watchers]) redraw()`). The flag `leaving` keeps that drawing from fetching back what went ("what that drawing asks for is not fetched back"); it is set from `left`, which is true only when the word turns to the menus from a ride. At a ride's telling it is false.
+- `src/ui/paint.ts` l.2130, `art()`: `if (texture === undefined) { if (!this.quiet) this.kit.ask?.(art.address); return null; }`. `ask` then loads it, and while the time is a ride's it writes it among the late asks.
+- `src/ui/menu-pictures.ts`, new since main: 6e1dfd5c60331ef816a7e25e9512b25fab7ad72e ("The pictures of the menus are drawn: the plinth's knight, the knight's marker, the Stable's tiles (O1501, O2114, O1502)") and 28ce04ca892e43a1559244f12889acebb7ee2562 ("The pictures of the menus that fill their box, at the seam (O1503, O1598, O1502)"). Since them the Loadout lays its knight and its tiles through `art()`.
+- So: Ride out is pressed; the ride is told; the menus' pictures go; the Loadout, still laid until the land stands, is drawn again and asks for its eleven; the kit takes them as a ride's late asks; nothing lets them go until the ride is left. Main's Loadout lays no picture by that door, so main is green.
+- THE CHECK IS TRUE and the GAME IS AT FAULT. Mailed 2:08 AM (high) to the lead and the landing builder; the tools builder told (low), its seat not needed.
+- NOT PLAYED: a cure (both files are another owner's; I build nothing there). UNKNOWN: whether the Land view or the World Map bring the same by another road (every road of the check begins a ride from the Loadout). UNKNOWN: why in 2 of my 3 probe runs ride 1 stood paused (pause/pause_build, 25 and 31 steps) with nothing pressed; the check's own trace did not show it; not looked into.
+
+### OWED BY ME, NOT BUILT (my own file; by pr50 for the round after, on the lead's word)
+
+(a) the red line names the pictures still held, by size and file, not a count; (b) a window not played because another window spent the patience says NOT PLAYED and why, not FAIL (16 FAIL lines read as 16 faults; there was one). A failing test first, ONE head.
+
+### THE PROBES, WHOLE
+
+`/tmp/k1-held-probe.mjs`, run in the tree with dist built (`node /tmp/k1-held-probe.mjs`); it reads and writes nothing:
+
+```js
+// K1 probe: which textures of the menus' own sizes stand in a ride begun THROUGH THE MENUS, on the tree it is run in.
+// node /tmp/k1-held-probe.mjs   (run in the tree, dist built; it plays the page in the wide window, reads, writes nothing)
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+const here = (p) => pathToFileURL(resolve(p)).href;
+const { launch, serveDist } = await import(here('tools/browser.mjs'));
+const { at } = await import(here('tools/lib.mjs'));
+const { LEDGER, MENUS, TALLY_SCRIPT } = await import(here('src/app/doorways/picture-memory.mjs'));
+const { openedAs } = await import(here('tests/doorways/window-opened.mjs'));
+const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')).map(([group, file, width, height]) => ({ group, file, size: `${width}x${height}` }));
+const menus = rows.filter((r) => r.group === MENUS);
+const others = new Set(rows.filter((r) => r.group !== MENUS).map((r) => r.size));
+const own = new Set(menus.map((r) => r.size).filter((s) => !others.has(s)));
+const site = await serveDist();
+const { browser } = await launch({});
+const context = await browser.newContext(openedAs('wide').context);
+await context.addInitScript(TALLY_SCRIPT);
+const page = await context.newPage();
+await page.goto(site.url);
+await page.evaluate(async () => { await window.showcase.ready; });
+const laid = () => page.evaluate(() => { const g = window.game; return String(g.laid ? g.laid() : `${g.screen().id}/`); });
+const press = async (screen, id) => {
+  const on = [screen].flat();
+  for (let i = 0; i < 600; i++) {
+    const ok = await page.evaluate(([o, c]) => { const g = window.game; const l = String(g.laid ? g.laid() : `${g.screen().id}/`); if (!o.some((s) => l.startsWith(`${s}/`))) return false; try { return g.controls().some((b) => b.id === c) && g.pressControl(c); } catch { return false; } }, [on, id]);
+    if (ok) return true;
+    await new Promise((d) => setTimeout(d, 100));
+  }
+  console.log(`NOT PRESSED ${id} on ${on.join(' or ')}: ${await laid()} is laid`); return false;
+};
+const wait = (ms) => new Promise((d) => setTimeout(d, ms));
+const held = async (word) => {
+  const h = await page.evaluate(() => ({ held: { ...window.__pictureMemory.held }, steps: window.game.state()?.clock?.tick ?? null }));
+  const mine = Object.entries(h.held).filter(([s]) => own.has(s));
+  console.log(`${word}: laid ${await laid()}, steps ${h.steps}, textures in all ${Object.values(h.held).reduce((a, b) => a + b, 0)}, of the menus' own sizes ${mine.reduce((a, [, n]) => a + n, 0)}`);
+  // What a screen asked for inside a ride that the kit neither held nor had on its way (the page's own word, `lateAsks`).
+  const late = await page.evaluate(() => (window.game.lateAsks ? window.game.lateAsks() : null));
+  console.log(`   late asks: ${late === null ? 'no such word on this page' : `${late.length}${late.length ? `: ${late.join(', ')}` : ''}`}`);
+  for (const [s, n] of mine) console.log(`   ${n} x ${s}: ${menus.filter((r) => r.size === s).map((r) => r.file).join(', ')}`);
+};
+const { standInRoads } = await import(here('tests/doorways/stand-in-roads.mjs'));
+const { liveScreens } = await import(here('tests/doorways/live-screens.mjs'));
+const ROADS = standInRoads(liveScreens());
+const riding = async () => { for (let i = 0; i < 600 && !(await page.evaluate(() => window.game.state() !== null)); i++) await wait(100); };
+// As the check walks: a press whose later screen is laid already is not made.
+const walk = async (road) => {
+  for (let i = 0; i < road.length; i++) {
+    const later = road.slice(i + 1).flatMap(([on]) => on);
+    const l = await laid();
+    if (later.some((f) => l.startsWith(`${f}/`))) { console.log(`   (${l} is laid already, ${road[i][1]} is not pressed)`); continue; }
+    if (!(await press(road[i][0], road[i][1]))) process.exit(1);
+    await wait(300);
+  }
+};
+// Ride 1, from the Title, left for the Main menu: as the check rides it.
+await walk(ROADS[0].in); await riding(); await held('ride 1 in hand');
+await wait(6000); await held('ride 1, 6 s on');
+await walk(ROADS[0].out); await wait(4000); await held('the menu after ride 1');
+// Ride 2, through the menus.
+await walk(ROADS[1].in.slice(0, -1)); await wait(3000); await held('before Ride out');
+await walk(ROADS[1].in.slice(-1)); await riding(); await held('ride 2 in hand');
+await wait(3000); await held('ride 2, 3 s on');
+await wait(9000); await held('ride 2, 12 s on');
+await context.close(); await browser.close(); await site.close?.();
+process.exit(0);
+```
+
+`/tmp/k1-hold-of.mjs` (`node /tmp/k1-hold-of.mjs < public/assets/ui/kit/register.json`, and the same fed by `git show caf5e0f3:public/assets/ui/kit/register.json`):
+
+```js
+// K1: the word `hold` of the ten rows on a register.json read from stdin.
+let t=''; process.stdin.on('data',d=>t+=d).on('end',()=>{ const r=JSON.parse(t); const rows=Object.entries(r.parts).map(([name,p])=>({...p,name}));
+const c={}; for(const p of rows){const k=String(p.hold); c[k]=(c[k]||0)+1;} console.log('rows',rows.length,'by hold',JSON.stringify(c));
+for(const p of rows.filter(p=>/^portrait\.|^picture\./.test(p.name))) console.log(p.name, 'hold', p.hold, 'file', p.file, p.land!==undefined?'land '+p.land:'', p.window!==undefined?'window '+JSON.stringify(p.window):''); });
+```
+
+### STILL STANDING
+
+The bodies builder's settings row (idle); the pipeline builder's seven rested clones NOT READ; floor reader 4's joined sha and two commands for the tools builder's seat (main had not moved); the prune-packed offers NOT DONE (sixteen seats, pr36's five terms); after the fifth is on main: the ONE seat kept whole (sa80), the line on the sheets builder's finding (pr69 (4)), the tools builder's head for src/app/doorways.
+
 ## Dec 11, 2026, 1:34 AM (clock read) MT: THE THIRD SCREENS HELPER'S SEAT CUT BY TWENTY LINES (1,651 -> 7,525 MB, THE PROOF GREEN; pr69 (2) DONE); THE SETTINGS COUNT AT 40 OF 41 SEATS; FLOOR READER 4'S FIRST PAIR WHOLE AND GREEN
 
 ### THE CUT OF THE THIRD SCREENS HELPER'S SEAT (all figures MEASURED by it, STATED to me; its mails of 1:32 and 1:33 AM)
