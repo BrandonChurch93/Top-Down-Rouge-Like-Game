@@ -101,6 +101,68 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 5, THE OGRE'S OWN LINES TO THEIR END: 46 CHANGES, 38 CAUGHT, 1 HUNG, 7 STOOD; THREE MORE HELD BY TESTS, THE OGRE'S FACING AMONG THEM (the lead's br192 and br195, Dec 11, 2026; written 7:49 AM MT, Dec 11, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files (sweep 4's
+new file rode in it); list 2, 262 files. NOT RUN under a change: the 47 slowest files of the folder and
+every test outside `tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept.
+
+SWEEP 5, MEASURED, alone on my machine, 6:50:58 to 7:43:31 AM MT: 46 changes on the 46 lines of the
+Ogre's own set that sweep 4 left (index.ts 40, breaker-la1.ts 6); CAUGHT 38 (list 1: 36; list 2: 2,
+l.900 and l.3880); HUNG 1; STOOD 7. After every change the file was put back and compared with the kept
+copy (cmp); at the end the three files the same bytes, `git status` empty. EVERY ONE OF THE 86 LINES OF
+THE OGRE'S OWN SET HAS NOW BEEN CHANGED ONCE (76 second changes of lines already changed are not drawn).
+
+THE ONE THAT HUNG: `index.ts` l.1764, quakeGap, `if (off <= 0) return null` to `<`: list 1 was killed at
+its 300 seconds. By reading, an endless loop: `off` is never under nothing, so where no place of the gap
+gives a way out the search never ends. Counted beside the caught (the list did not pass), named apart.
+
+THE SEVEN THAT STOOD.
+THREE HELD NOW, by three tests more in `tests/sim/boss/ogre-sweep-wrong-foot.test.ts` (now 6 tests):
+1. `index.ts` l.3406, `earns`, `atan2(rider.y - boss.pos.y, ...)` to `+`: THE OGRE'S FACING in a rest or a
+   recovery. With the change it faced a place as far to the other side of the ring's middle line as it
+   stood from that line. It stood because every fixture's Ogre stands on that line, where both are the
+   same, and no ride of the lists reads which way it is shown facing. PROBED: all 24 rides hash otherwise
+   with the change. HELD: test 4 (the Charge ended off both middle lines; in its recovery the rider rides
+   round it and on every tick `act.dir`, what the Ogre is shown facing, points at him). RED with the
+   change, green without.
+2. `breaker-la1.ts` l.123, `if (Math.abs(turned) <= limit) return null` to `<`: a trip at the limit itself,
+   where the card says "more than". HELD: test 5 (the watch begun straight east of it; a place whose
+   bearing by the game's own atan2 is the limit to the last bit: no trip; a small turn more: the trip).
+   RED with the change ("expected 'earned' to be 'rest'"), green without. PROBED: the same hash on the 24.
+3. `breaker-la1.ts` l.112, `while (Math.abs(own.stepped) >= stride)` to `>`: no shuffle step at the stride
+   itself. HELD: test 6 (as 5 with the stride: one step said on that tick, nothing left over). RED with
+   the change, green without. PROBED: the same hash on the 24.
+FOUR WITH NO TEST, each with its fact (all PROBED: the same hash on the 24 rides):
+4. `index.ts` l.3522, `recovers`, `if (more <= 0) return` to `<`: CHANGES NOTHING, by reading: where `more`
+   is nothing the two lines under it add nothing. And no line of this Ogre: the function returns above it
+   where the signature names no longer recovery (Wrong Foot names none).
+5. `index.ts` l.206 and 6. `breaker-la1.ts` l.54, the two `wrap`s' other edge: A TIE'S SIDE, a half turn to
+   the last bit named by its other sign, as l.205 and l.55 of sweep 4. My file is green with l.54 changed.
+7. `index.ts` l.757, leadingEdge, `if (ran < kit.leadingEdgeL)` to `<=`: A TIE'S SIDE: on a tick the front
+   has run the band's depth to the last bit, whether the lane so long or the band is laid. STATED: the tie
+   was not met on the 24 rides. NOT DONE: a test of it (the run would have to be reckoned to a meeting of
+   two sums of floats).
+
+MEASURED with my red tool (the file run, src back by cmp each time): the true tree 6 passed; each of
+l.3406, l.123, l.112 changed, its own test failed alone; sweep 4's l.117 and l.3411 failed their tests
+alone as before; sweep 4's l.89 fails its own test and tests 5 and 6 too (their watch begins straight east).
+
+MEASURED on this head's tree, alone, 7:48:46 to 7:49:08 AM MT: `tsc --noEmit` 0; the three sweep files, 11
+passed, 0 failed, 0 skipped; `node tools/skips.mjs --check` exit 0 (154 rows). NOT RUN on this head: the
+whole of `tests/sim/boss` (no merge in this head; it differs from 85b449fc by one test file and this
+record), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no stored ride moved;
+no line of `src/`. Free disk: 3,347 MB.
+
+WHAT A PLAYER SEES: nothing new; no line of the game is changed. Held now, as he sees it: the Ogre turns
+to face him wherever in the ring it stands.
+
+THE FIVE SWEEPS TOGETHER: 209 changes; 179 caught, 1 hung, 29 stood; of the 29, 12 held now by tests, 3
+by the fact they lean on, 12 equalities or ties probed, 2 no line of the first land's bosses.
+WHAT IS LEFT: of the Ogre's own lines none; of the lines both bosses run, by the Giant's set, 357 of 480
+(index.ts 332, kit.ts 11, beats.ts 14).
+MY PICK for what comes next: those 357, in sweeps of 40, the same lists.
+
 ## J2: O3041, SWEEP 4, THE OGRE OF LEVEL 1, ITS OWN LINES: 40 CHANGES, 31 CAUGHT, 9 STOOD; THREE HELD NOW BY TESTS OF WRONG FOOT (the lead's br192 and br195, Dec 11, 2026; written 6:50 AM MT, Dec 11, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below), unchanged but for the lists:
