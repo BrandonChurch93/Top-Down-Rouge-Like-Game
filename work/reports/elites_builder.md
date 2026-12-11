@@ -2,6 +2,80 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 108: the twenty-fourth sweep; the la5 pins carried over the lords' line (Dec 11, 2026, 3:51 AM MT, clock read)
+
+Heads: agent/elites-sweep dc3f69adf82bf6308c0766188fa227c59f784410 (tree c16f56d8), the one child of 1ab76ef0;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+90 by git show --stat); no src.
+agent/elites-la5-cards-pin-6 4f851b06818f74607eb790906db0c526bfef266f (tree b3cc3421), one commit over the
+lords' builder's a1e3122aed9c880a52b3caa5135931b66a942e90 (agent/lords-sweep-late), the one file
+tests/lands/la5/elite-cards.test.ts (+83 -13); no src. Free disk 6732 MB.
+
+MEASURED, the sweep (seed 24, 3:03:47 to 3:22:00 AM MT, alone): 40 changes no sweep had made (34 of play.ts,
+6 of cards.ts), each against the fast folder; 38 caught, 2 stood (both of play.ts); the files equal to the
+kept copies by cmp after it.
+
+HELD, one change, 2 tests under "the twenty-fourth sweep" (3 with the fact below), both red with the change
+at 3:27:29 AM by /tmp/m3/red24.py, src put back by cmp:
+- l.276, `inPlay` ("bag.later.some((l) => l.card === at)", to "!=="): "Sunburst Split-Orb, Sun-Priestess,
+  tick 1: no cast while its mark waits: expected 1 to be -1" and "Solar Standard, Sun-Priestess begins:
+  expected -1 to be +0". ENEMIES-elites.md l.144, l.287, l.342 ("next cast" waits) and the PICK at the
+  function ("the next cast of that card; the body's other card is not held by it"). NO RIDE REACHES THE
+  CLAUSE: on every card of the 32, plain and veteran, no mark waits to be laid once its card is over (held
+  as a fact in the first test; six cards lay one late while they run: the Split-Orb and the Glacial Cleave
+  in both trims, the Tri-Orb Barrage and the Fairy Ring Snare in veteran). So the two tests ask it of a mark
+  PUT BACK BY HAND into the bag of a fresh bed (the mark the card's own ride laid late, its tick set to
+  never): the card does not begin for as long as its own cooldown, and begins on the tick the mark is taken
+  away; the body's other card begins on its own "When" while the mark waits. What the tests hold is the
+  function's word, not a thing a player meets today.
+
+CHANGES NOTHING, one, STATED by reading; the probe's hash the same with it as without:
+- l.745, `tend`, the groups that are forgotten ("if (bag.landed.length > 0) bag.landed = bag.landed.filter(",
+  to ">="): a list of none, sifted, is a list of none. No test.
+THE PROBE (no test, committed nowhere, removed from the tree; /tmp/m3/probe23): 1,614 plays, 407,499
+readings, one hash, the same with l.276 and l.745 as without. A second probe (/tmp/m3/probe24) counted the
+ticks a mark waited: 83 to 98 while the six cards ran, none after any card.
+
+MEASURED on dc3f69ad: the fast folder with tests/engine-math.test.ts (3:27:44 to 3:28:32 AM), 66 files, 3222
+passed, 0 failed, 1 skipped; tsc --noEmit 0; node tools/skips.mjs --check 0; node tools/plan-values.mjs
+--check 0. NOT RUN: the whole npm test, the build, the real-loop and soak files, any ride.
+
+THE TALLY, sweeps 8 to 24: 507 changes, 79 stood: 35 held, 43 change nothing, 1 named and not held (O2998,
+el43). LEFT for the second pass by the tool's count, read on the sweep's branch: 76 changes on 20 lines of
+play.ts, 4 on 3 of cards.ts, none of reads.ts or way.ts; a sweep draws one change a line, so the
+twenty-fifth is the second pass's last (23 changes at the most).
+
+THE LA5 QUESTION (the lead's el48, 3:14 AM, STATED: three lines of tests/lands/la5/elite-cards.test.ts red
+under the lords' line and green on main; "read which change carried by his line turns them, and say in one
+line to him and the keeper whether the test or the change is to move").
+The lords' builder's figures (3:19 AM, STATED): on d9fd07b3, 56 tests, 53 passed, 3 failed (l.451 the Jarl,
+0.13742834399199558 for 0.030001; l.570 the Caller's band, 25 for 0; l.585 the Caller come back, 31 for
+24); on main caf5e0f3, 48 of 48; the same three on his 6b8d5ef5 and a1e3122a.
+MEASURED by me (bytes read from GitHub by sha): the file on d9fd07b3 is byte for byte the file of aab567c1,
+the fifth join's test commit; the three prints are, to the last digit, the three of ELITES 92. So the file
+there is the join's WITHOUT my three pins of e440828c (ELITES 92; his yes of 9:20 PM Dec 10), which are on
+neither main nor his line. MY ANSWER (3:23 AM, to him and the keeper): THE TEST IS TO MOVE; no change of
+src. WHICH CARRIED CHANGE TURNS THEM: UNKNOWN to the commit and NOT RUN; none is under
+src/sim/enemies/elites (his list of 328 files holds none); what each red is was read in ELITES 92.
+e440828c does not lay clean over a1e3122a (3 of its 7 hunks meet his O3012 lines), so I carried it:
+- 4f851b06: the three pins beside his O3012 lines (his planNumber import kept, mine dropped; Step holds
+  edged, grace and pushed), his O3012 clause untouched.
+- A FOURTH READING, found by the ride at a view of 1.00: with the three pins alone the file was red once
+  (3:33:53 to 3:37:20 AM, 55 passed, 1 failed: "the Caller, her band ... never faster than Slow", expected
+  0.15424845010486446 to be <= 0.030001). A probe (a copy of the file with one print, removed) read five
+  steps of the Caller a weapon's push of 0.15 L waited on, 0.124 to 0.154 L long, of 2,820 seen; at 0.75
+  the ride has none. It is pin (1), the Jarl's (BALANCE-build.md l.103, l.112; ENEMIES-elites.md l.20), met
+  by the other body at the other view. Read the same for her: one helper, pushedHold, holds every seen
+  step a push waited on to the stride and the push (and the parting's most where a body of the same weight
+  stood by) and the push to the named elite's share of the cap; her band, the two "in the crowd" tests and
+  "the Caller come back" read the steps no push waited on. No value loosened; the tests' names unchanged.
+MEASURED on 4f851b06's bytes, alone and niced: view 0.75 (the data's own), 56 passed, 0 failed (3:43:01 to
+3:46:08 AM; the three pins alone before it, 3:30:42 to 3:33:43 AM, 56 passed); view 1.00 by an overlay on
+src/data/settings.json, committed nowhere and put back, 56 passed, 0 failed (3:46:16 to 3:49:37 AM); tsc
+--noEmit 0; node tools/skips.mjs --check 0. NOT RUN: his a1e3122a bytes at 1.00 (that the fourth red stands
+on his line as it is, is by reading: the same clause over the same ride); the views 0.67 and 0.83; the
+whole npm test; the build; e440828c's bytes at 1.00 on the fifth join (ELITES 92 rode 0.75 alone: MY GAP of
+that record, named here). His yes on 4f851b06 is ASKED (3:50 AM) and not yet given.
+
 ## ELITES 107: the twenty-third sweep; a count of ELITES 106 put right (Dec 11, 2026, 3:03 AM MT, clock read)
 
 Head: agent/elites-sweep 1ab76ef0e7143d3e3473d3d57658b2ddf3a8a9bd (tree f35901ec), the one child of 96975335;
