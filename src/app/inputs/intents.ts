@@ -175,6 +175,19 @@ export class Focus {
     // follower keeps the rule of Dec 3). To undo: these two lines out.
     const slot = PROMPT_OVER.includes(screen.id) ? live.find((c) => isRemapSlot(c.id)) : undefined;
     if (slot !== undefined) return slot.id;
+    // THE CONFIRMS OF THE PAUSE THAT THROW THE RIDE OUT OPEN ON CANCEL (game-plan/SCREENS-run.md l.1104, of the
+    // End the run confirm: "with focus on `CANCEL` as it opens"; game-plan/GAME-PLAN-settings.md l.316:
+    // "Destructive modals (`End the run`, `Abandon`, `Delete save`, `Banish carried item`) default focus to
+    // `Cancel`"; LR490 (5), of two buttons stacked: "the confirm above and the cancel at the bottom; the focus
+    // rule does not change"; floor reader 7's fault 22; the screens app builder's form of Dec 10, 2026, 10:04
+    // PM MT: "a rule of the Focus, not the composed order ... the End the run confirm opens with the focus on
+    // its CANCEL in every window"). On the upright phone the two buttons are stacked, the confirm first, and by
+    // the pick above the focus opened on END THE RUN: the Confirm that brought the player there, pressed once
+    // more, ended the run. PICK, the lead's (fr7s, Dec 10, 2026, 10:05 PM MT, a working pick, the plan naming
+    // no opening focus for it): the Restart confirm "opens on CANCEL in all four windows, as it does on three
+    // today". To undo the lead's pick: `restart_confirm` out of `OPENS_ON_CANCEL`; to undo the rule: this line out.
+    const cancel = OPENS_ON_CANCEL.includes(screen.id) ? live.find((c) => c.id === PROMPT_CANCEL) : undefined;
+    if (cancel !== undefined) return cancel.id;
     return (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
@@ -257,7 +270,7 @@ export class Focus {
       const last = opened[at]!;
       if (at === opened.length - 1 && from === last.into) { this.id = last.id; this.screen = screen.id; }
       this.opened = opened.slice(0, at);
-    } else if (fresh && pressed !== null && pressed.screen === from && (pressed.id !== BACK || pressed.stood === true)
+    } else if ((fresh || BY_STEP.includes(screen.id)) && pressed !== null && pressed.screen === from && (pressed.id !== BACK || pressed.stood === true)
       && (RETURNS_TO_ROW.includes(from) || RETURNS_TO_OPENER.includes(screen.id))) {
       this.opened = [...opened, { screen: pressed.screen, id: pressed.id, into: screen.id }];
     }
@@ -290,6 +303,8 @@ export class Focus {
   }
 }
 
+/** The Pause's prompts (src/ui/flow.ts): the Leave prompt, the End the run confirm, the Restart confirm. */
+const PROMPTS: readonly string[] = ['leave_prompt', 'end_run_confirm', 'restart_confirm'];
 /** The screens whose prompt is laid over their own list, dimming the control that opened it (src/ui/binders/remap_keys.ts, `RemapView.listening`). */
 const PROMPT_OVER: readonly string[] = REMAP_SCREENS;
 /** The screens whose rows open a screen and have the focus back when it closes (`Focus.leaves`). */
@@ -303,14 +318,34 @@ const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
  * the focus stood on `LEVEL SELECT` at the head of Main, and on the Defeat on `RETRY`, where a Confirm asked
  * for the ride again. PICK: no other screen is named here; the Stable and the Codex of I4 ("Returns to
  * caller", "Returns to Main") are locked on the Main a test of today reaches. To undo: the two lists out.
+ * THE PAUSE'S PROMPTS TOO (game-plan/GAME-PLAN-settings.md l.316: "Closing a modal restores focus to the exact
+ * button or grid tile that opened it", the Leave confirm named; I4: "Leave | Pause | Cancels and returns to
+ * Pause"; "End the run or Restart confirm | Leave or Pause respectively"; floor reader 7's fault 20; the
+ * screens app builder's yes of Dec 10, 2026, 10:04 PM MT): RESTART or LEAVE was pressed, the prompt closed by
+ * Back or by CANCEL, and the focus stood on the Pause's first tab, BUILD. The End the run confirm is kept as
+ * the other two are, for the Leave prompt it returns to by LR366 ("its `Cancel` returns to Leave"): the rules
+ * send it to the Pause today (floor reader 7's fault 21, the contract builder's), and the Pause that stands
+ * so is new to the focus. To undo: `PROMPTS` out of this list.
  */
-const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS];
+const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS];
+/**
+ * The screens that stand only a step of the rules after the press that asked for them: the Pause's prompts
+ * (src/sim/loop/sim.ts, `pausePrompt`: the press is an input of the next step). The page paints by the display
+ * and steps by its own clock (src/app/game.ts, `loop`), so a picture of the screen pressed on may be painted
+ * between the press and the prompt, and the press is then no longer the one "no picture has followed"
+ * (`Focus.leaves`, `fresh`). For these screens the last press on the screen left is the opener without that
+ * asking: nothing but a press on its row opens a prompt of the Pause, and the confirm of End the run opens by
+ * a press on the Leave prompt alone. To undo: this list empty.
+ */
+const BY_STEP: readonly string[] = PROMPTS;
+/** The confirms that open with the focus on CANCEL (`Focus.peek`), and the CANCEL of the Pause's prompts. */
+const OPENS_ON_CANCEL: readonly string[] = ['end_run_confirm', 'restart_confirm'];
+const PROMPT_CANCEL = 'run.pause.leave_cancel';
 
 /** The controls of the Settings' sliders: the rows of the plan's table that are ranges. */
 const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range').map((r) => settingControl(r.setting));
 
 const HAND = ['level_up', 'banish_confirm'];
-const PROMPTS = ['leave_prompt', 'end_run_confirm', 'restart_confirm'];
 const LIVE = LIVE_SCREENS;
 
 /**
@@ -428,7 +463,7 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // Esc or P, Menu or B: Pause from live play; resume from Pause; cancel from its prompts; nothing on a hand or a chest (LR28).
       if (LIVE.includes(screen.id)) return intent.kind === 'pause' && has('pause') ? core.act('pause') : 'none';
       if (screen.id === 'pause') return core.act('run.pause.resume');
-      if (PROMPTS.includes(screen.id)) return core.act('run.pause.leave_cancel');
+      if (PROMPTS.includes(screen.id)) return core.act(PROMPT_CANCEL);
       // On a screen of the menus the key, the button and the Back arrow take one route (game-plan/SCREENS-menus.md l.571).
       return core.act(BACK);
     default: return 'none';
