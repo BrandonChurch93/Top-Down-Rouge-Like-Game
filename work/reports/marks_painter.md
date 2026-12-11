@@ -42,6 +42,34 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 245, 8:27 AM MT, Dec 11: A NEW TEST FILE FOR shapes.ts: 61 ROWS THAT ASK THE FORMS WHOLE. OF THE 166 DEAR CHANGES 100 FAIL NOW, 66 LAY THE SAME PICTURE. NO src CHANGED.
+
+Clock reads: 8:18:21 AM (the sweep stopped, the chain started), 8:27:22 AM (the chain ended), 8:27:51 AM (the sweep started again; this block).
+
+WHAT IS IN THIS COMMIT: `tests/world/marks/shapes-whole.test.ts` (new, 61 rows), this record. No src. (O2699, the sweep, tests alone.) The chain's list has 293 files now (`out/work/marks/a32/list-files.txt`, not committed).
+
+THE ROWS, each form asked on a grid of 0.013 L by how far a place lies outside the card's own shape:
+- The fill of a form grown: nine forms (a small pie, a band, a pie of a half turn, a ring, a small disc, a short round-ended lane, one of no length, two square-ended lanes), a cone wider than a half turn with no hole, a band drawn in: once on every place nearer than the growth, on none farther, no part that shows nothing. 11 rows.
+- The line of a form grown, no wider than the growth: the nine forms, lines 0.06 to 0.2 L wide: on every place within the line's width of the grown outline, on no other. 16 rows, and one for a wedge not grown.
+- A wedge that is a round (a whole turn; a gap the growth shuts at the rim): its fill and its line are the ring's own parts. 4 rows.
+- A form drawn in to nothing, a line of no width: nothing is laid. 13 rows.
+- `padOf` (2 rows), `squareAcross` (8), a part of a square-ended lane that ends at the card's own end (3), `arcOff` and `arcLine` (3).
+
+MEASURED
+- On the true file: 61 of 61 pass at the first run (`out/work/marks/a41/whole1.log`).
+- Of the 166 dear changes: 100 fail the two files of mine, 66 pass (`out/work/marks/a20/results/shapes.ts.kill-166b.jsonl`, `a41/kill166b.log`, `a41/shapes-dear-live2.tsv`).
+- The chain, 8:18:21 to 8:27:22 AM: tsc exit 0; THE LIST 293 files, 5,067 rows pass, 504 s; skips PASS; build exit 0, dist removed (`out/work/marks/a36/chk/`).
+
+STATED (my own read of each, not run): the 66 lay the same picture. 14 put `/` for `*` by a side or an end that is 1 or -1. 7 put `- pi` for `+ pi` in a turn. 27 put `>` for `>=` or the like where a hairline case differs or none. 12 change a test already settled, or one that only a form no card has would meet. 6 change a number: three of these are tuning figures moved by a hair (a cut corner in 33 slices for 32; two slacks of a sum doubled): there the picture is a hair other, and no words of the file give the figure.
+
+A PLACE NO CARD REACHES, for the keeper's list (no cure asked): shapes.ts l.311, the `else` of `fill` for a wedge whose reach is not beyond where its sides' strips begin. It is met only by a wedge whose hole is not within its reach. The same test stands at l.320 and at l.587 of `stroke`. I built no such card; UNKNOWN whether a card is refused before it comes here.
+
+WHERE shapes.ts STANDS (O2699): 1,568 changes. 1,084 fail a quick test, 14 run past the limit. Of the 470 that passed: 32 + 37 + 100 fail rows of mine written tonight, 192 fail a cheap slow test, 7 + 36 + 66 are read as the same picture. 0 wait. The dear slow tests were NOT run on the 166 (PICK 197).
+
+LOOKED AT: each of the 66 in the code. NOT: whether the dear slow tests would catch what my rows catch; `printFill` and `printStroke` beyond the rows of MARKS 243.
+
+OWED: one line to the keeper, the place no card reaches.
+
 ## MARKS 244, 8:17 AM MT, Dec 11: A JOURNAL LINE. THE ORDER OF THE SWEEP TURNED: THE QUICK PASSES FIRST, THE 166 DEAR CHANGES OF shapes.ts ASKED BY CHEAP ROWS OF MY OWN.
 
 Clock reads: 7:21:22 AM (the sweep started again), 7:22:02 AM (the order turned), 7:43:28 AM, 7:53:53 AM, 8:02:44 AM, 8:17:01 AM, 8:17:46 AM (this block).
