@@ -74,6 +74,16 @@ export async function launch({ gpu = false } = {}) {
   return { browser, found, version: browser.version(), drawing: gpu ? 'the graphics card (--gpu)' : 'software (SwiftShader)' };
 }
 
+/**
+ * A browser on a profile folder of the caller's own (its Preferences as the caller wrote them, so a setting of
+ * the browser itself can be set before it starts): one context, the fixed arguments of `launch`, software drawing.
+ * Closing the context closes the browser. tools/save-states.mjs opens the browser that blocks all site data so.
+ */
+export async function launchProfile(dir, context = {}) {
+  const found = findBrowser();
+  return chromium.launchPersistentContext(dir, { executablePath: found.path, headless: true, args: [...FIXED_ARGS, ...SOFTWARE_ARGS], ...context });
+}
+
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 
 /** Serves dist/ on this machine alone. The server lives as long as the command that asked for it. */

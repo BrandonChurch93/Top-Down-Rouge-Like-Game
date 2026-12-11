@@ -39,7 +39,7 @@ function met(): any {
     tab: {
       settings: look('settings/a', [WORDS.otherTab], [CONTROLS.takeOver]),
       lost: look('pause/a', [WORDS.otherTab], [CONTROLS.takeOver, CONTROLS.resume]),
-      resume: { pressed: true, tickBefore: 1, tickAfter: 1, pausedAfter: true },
+      resume: { live: false, pressed: true, tickBefore: 1, tickAfter: 1, pausedAfter: true, noticeAfter: true },
     },
     refused: {
       ...Object.fromEntries(SCREENS_2B.asked.map((n: string) => [n, look(`${n}/a`, banner, [CONTROLS.retry, CONTROLS.exportCode])])),
@@ -77,7 +77,7 @@ describe('the five ruled faults of the save, judged from a reading (row O2898)',
   });
 
   it('1b: a Pause of the tab that lost the claim with no notice is a fault, whatever RESUME did', () => {
-    for (const resume of [null, { pressed: true, tickBefore: 1, tickAfter: 2, pausedAfter: false }]) {
+    for (const resume of [null, { live: true, pressed: true, tickBefore: 1, tickAfter: 2, pausedAfter: false, noticeAfter: true }]) {
       const r = met(); r.tab.lost = look('pause/a', [OTHER], [CONTROLS.resume]); r.tab.resume = resume;
       expect(states(r)).toEqual({ ...ALL_MET, '1b': FAULT });
     }
@@ -98,7 +98,7 @@ describe('the five ruled faults of the save, judged from a reading (row O2898)',
   it('2b: every asked screen without the notice is named, and the notice over live play is a fault', () => {
     for (const n of SCREENS_2B.asked) {
       const r = met(); r.refused[n] = look(`${n}/a`, [OTHER], [CONTROLS.retry]);
-      const cell = judge(r).find((c: any) => c.id === '2b');
+      const cell = judge(r).find((c: any) => c.id === '2b')!;
       expect(cell.state, n).toBe(FAULT);
       expect(cell.says, n).toContain(`NOT on ${n}`);
     }
@@ -113,7 +113,7 @@ describe('the five ruled faults of the save, judged from a reading (row O2898)',
     expect(states(over)).toEqual({ ...ALL_MET, '3a': FAULT });
     const offer = met(); offer.changed.after = look('main/a', offer.changed.before.texts, [CONTROLS.retry, CONTROLS.exportCode, CONTROLS.takeOver]);
     expect(states(offer)).toEqual(ALL_MET);
-    expect(judge(offer).find((c: any) => c.id === '3a').says).toContain(CONTROLS.takeOver);
+    expect(judge(offer).find((c: any) => c.id === '3a')!.says).toContain(CONTROLS.takeOver);
   });
 
   it('says NOT READ, never MET, for a screen the rider did not reach, and ends 2', () => {
