@@ -101,9 +101,14 @@ describe('a press on a slider\'s knob, where the knob stands, leaves the value w
         const steps = stepsOf(row);
         for (let i = 0; i <= steps; i++) {
           // The first press: on the groove, at the place of the row's value number i (the page's reading of a press).
+          // TURNED BY THE SCREENS APP BUILDER WITH THE CURE (Dec 11, 2026; the reader's own second door, "the
+          // knob's travel told to `alongOf`"): the place of value i is where the knob's middle stands at it, half
+          // a knob in from the groove's end and i of `steps` along the rest (src/app/inputs/lists.ts `Groove.knob`;
+          // with no knob told it is the reader's line as he wrote it, i of `steps` along the whole width).
           const first = live(core, id);
           const d = first.control.drawn;
-          pressAt(core, first.view, first.control, d.x + (i / steps) * d.width);
+          const knobWide = lists.sliderOf(first.view.items, first.control)?.knob ?? 0;
+          pressAt(core, first.view, first.control, d.x + knobWide / HALF + (i / steps) * (d.width - knobWide));
           const set = Number(core.store.setting(row.setting));
           expect(set, `${id}: the press at ${i} of ${steps} along the groove`).toBe(atShare(row, i / steps));
           // The second: on the middle of the knob, where the first left it.

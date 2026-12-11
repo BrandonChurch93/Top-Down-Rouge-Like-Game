@@ -2,7 +2,7 @@
 // windows a drag and a wheel move and by how much, and where the lists stand once the one that holds a control
 // has been moved to show it whole. A window moves one way (a list up and down, a row sideways) or both (a map
 // that names `content_h` and `content_w`: src/ui/compose.ts `ACROSS`, row O68). No number of the game is here.
-import { ACROSS, SLIDER_TRACK, barDrag, barOf, barTo } from '../../ui/compose';
+import { ACROSS, ROUND_KNOB, SLIDER_TRACK, barDrag, barOf, barTo } from '../../ui/compose';
 import type { Item, Scroll } from '../../ui/compose';
 import type { Rect } from '../../ui/window-rule';
 import { listsFor } from './intents';
@@ -163,20 +163,27 @@ export function secondFinger(held: { pointer: number } | null, taps: { other(poi
   return !primary && ((held !== null && held.pointer !== pointer) || taps.other(pointer));
 }
 
+/** A slider's groove, and how wide its knob is drawn where the composer drew one on it (`sliderOf`; `alongOf` reads a place along the knob's travel). */
+export type Groove = Rect & { knob?: number };
+
 /**
  * THE GROOVE OF THE SLIDER A CONTROL IS (row O1523: a finger drags a slider that lies in a list;
  * game-plan/GAME-PLAN-settings.md l.297: "drag a slider or tap its groove"): the track the composer drew for
  * it (src/ui/compose.ts `roledPieces`, the piece SLIDER_TRACK: as wide as the control and on its row), or null
  * for a control that is no slider. A control carries no role, so the slider is told by its own drawn piece.
  */
-export function sliderOf(items: readonly Item[], control: { drawn: Rect }): Rect | null {
+export function sliderOf(items: readonly Item[], control: { drawn: Rect }): Groove | null {
   const d = control.drawn;
   const near = (a: number, b: number): boolean => Math.abs(a - b) <= 1 / 2;
   for (const item of items) {
     if (item.kind !== 'rect' || item.piece?.part !== SLIDER_TRACK) continue;
     const r = item.rect;
     // As wide as the control and on its row; a slider half under its list's edge keeps its whole track.
-    if (near(r.x, d.x) && near(r.width, d.width) && r.y < d.y + d.height && r.y + r.height > d.y) return r;
+    if (near(r.x, d.x) && near(r.width, d.width) && r.y < d.y + d.height && r.y + r.height > d.y) {
+      // Its knob: the round knob whose middle lies along this track and on its row (`roledPieces` draws one).
+      const knob = items.find((k) => k.kind === 'rect' && k.piece?.part === ROUND_KNOB && k.rect.x + k.rect.width / 2 >= r.x && k.rect.x + k.rect.width / 2 <= r.x + r.width && k.rect.y < r.y + r.height && k.rect.y + k.rect.height > r.y);
+      return knob === undefined ? r : { ...r, knob: knob.rect.width };
+    }
   }
   return null;
 }
@@ -194,10 +201,22 @@ export function slides(dx: number, dy: number): boolean {
 
 /**
  * Where along a groove a pointer stands, none to all and never past an end: as a press on the groove is read
- * (src/app/game.ts: the share of the control's width), so a tap and a drag to the same place set the same value.
+ * (src/app/game.ts reads a press on a slider by this function), so a tap and a drag to the same place set the
+ * same value.
+ * READ ALONG THE KNOB'S TRAVEL (floor reader 7's fault 50 of Dec 11, 2026, the keeper's row O3159; his failing
+ * test tests/app/press-on-the-slider-knob-keeps-its-value.test.ts): the composer stands the knob's middle half
+ * a knob inside the groove's end at none and half a knob inside the other end at all (src/ui/compose.ts
+ * `roledPieces`: side / 2 + value x (width - side)), and a press was read as its share of the groove's whole
+ * width, so a press on the knob's own middle, where the knob stood, moved the value at every place but the
+ * middle. The place is now read the way the knob is drawn: its share of the way the knob's middle can go, about
+ * the groove's middle. A press between an end of the groove and the knob's middle at that end is that end.
+ * A groove with no knob told is read by its whole width, as it was. To undo: `knob` is not read.
  */
-export function alongOf(groove: Rect, x: number): number {
-  return groove.width > 0 ? Math.max(0, Math.min(1, (x - groove.x) / groove.width)) : 0;
+export function alongOf(groove: Groove, x: number): number {
+  if (!(groove.width > 0)) return 0;
+  const travel = groove.width - (groove.knob ?? 0);
+  if (groove.knob === undefined || !(travel > 0)) return Math.max(0, Math.min(1, (x - groove.x) / groove.width));
+  return Math.max(0, Math.min(1, 1 / 2 + (x - (groove.x + groove.width / 2)) / travel));
 }
 
 /**

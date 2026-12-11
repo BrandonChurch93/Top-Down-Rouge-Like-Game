@@ -1914,7 +1914,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // by the mouse stays the bar's.
     const hit = on ?? (bar ? null : skipAnywhere());
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
-    const along = on !== null && on.drawn.width > 0 ? (p.x - on.drawn.x) / on.drawn.width : undefined;
+    // A slider is read along its knob's travel, as a drag of it is (src/app/inputs/lists.ts `alongOf`; floor reader 7's fault 50, row O3159).
+    const grooveAt = on !== null && composed !== null ? sliderOf(composed.items, on) : null;
+    const along = on === null ? undefined : grooveAt !== null ? alongOf(grooveAt, p.x) : on.drawn.width > 0 ? (p.x - on.drawn.x) / on.drawn.width : undefined;
     // A finger on a control inside a list that scrolls does not act at the press: it may be the start of a drag
     // of the list (the lead's ruling of Dec 5, 2026, 4:14 AM MT; src/app/inputs/tap.ts). The press waits for
     // the lift; the list is the finger's once it leaves its landing. With a mouse, and on a control of no list or
