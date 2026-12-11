@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
+import { underBanner } from '../../src/app/leave-banner';
 import { buildModules, stepHz, stubBoss, stubDirector, stubEnemies } from '../../src/sim/index';
 import type { Modules, State } from '../../src/sim/index';
 import type { Kept } from '../../src/ui/binders/g2/account';
@@ -63,7 +64,9 @@ function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunU
   // The review door of the play copy lays over the binder's work, as the page does (src/app/game.ts).
   // The clear patch under the fallen prompt stands on the rider, as the page lays it (src/app/game.ts; O1381).
   const patched = (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null ? { ...bare, elements: revivePatch(bare.elements, state.rider.pos, state.view, lay) } : bare;
-  const laid = !core.fixed() && core.review !== null ? core.review.lay(patched, screen, sibling) : patched;
+  // The banner of a store that refuses stands over the Leave prompt, as the page lays it (src/app/game.ts; O2619).
+  const bannered = core.fixed() ? patched : underBanner(screen.id, core.saveStands(), patched, (id, moment) => layoutFile(id, moment, lay.family, scale))!;
+  const laid = !core.fixed() && core.review !== null ? core.review.lay(bannered, screen, sibling) : bannered;
   return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });
 }
 
