@@ -120,7 +120,7 @@ describe('Crossfire, the Hammer Warden through the Cannon Warden\'s stands (LA6 
     // The way-out check is answered no for the Ingot Bowl's lane alone: the Keg Lob takes its place
     // (ENEMIES-bosses.md l.144, "the plain attack ... in the place of"), thrown on the knight, who stands in
     // the ring's middle with the Hammer Warden's body on his: its ring bursts on the Hammer Warden.
-    f.answer = (marks) => !marks.some((m) => m.kind === 'capsule');
+    f.answer = (marks) => !marks.some((m) => m.kind === 'box');
     until(f, () => waits(f), 'the wait at the Slam\'s joint');
     expect(rings(f, 'roll')).toEqual([]);
     expect(sign(f).struck).toBe(hammer(f).id);

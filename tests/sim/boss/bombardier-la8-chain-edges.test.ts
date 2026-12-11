@@ -51,7 +51,7 @@ const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name
 const now = (f: F) => f.state.clock.tick;
 const middle = (f: F): Vec => ({ x: f.fight.ring!.x, y: f.fight.ring!.y });
 const hauls = (f: F): Hazard[] => f.state.hazards.filter((h) => h.ownerId === f.body.id && h.attack === NAME);
-const bowls = (f: F): Hazard[] => f.state.hazards.filter((h) => h.ownerId === f.body.id && h.attack === ROLL && h.shape.kind === 'capsule');
+const bowls = (f: F): Hazard[] => f.state.hazards.filter((h) => h.ownerId === f.body.id && h.attack === ROLL && h.shape.kind === 'box');
 const lane = (f: F) => own(f).roll;
 /** A place by the lane: a share of its length from his end, and a way off its middle (to its left, or with a minus to its right). */
 function by(f: F, share: number, off: number): Vec {
