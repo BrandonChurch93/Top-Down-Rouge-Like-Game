@@ -36,7 +36,8 @@ MY TWO PICKS (rule 24; each stands until the lead says otherwise).
 
 FILES OF OTHER HANDS, each with its owner's word first.
 - src/sim/boss/runner.ts: the roles' builder, lent 10:43 PM MT (above). His asks 2 and 3: the ONE commit that
-  holds it is 43916fad; tests/sim/boss/runner*.test.ts ridden (26 files, all green).
+  holds it is 43916fad; tests/sim/boss/runner*.test.ts ridden (26 files: 25 green, 1 skipped whole,
+  runner-chase.measure.test.ts, a measure that runs by its own word alone).
 - tests/sim/boss/runner-both-gates-blind.test.ts: floor reader 3, "YES, change ... the file is yours from
   here", 10:44 PM MT. The two `it.fails` are plain tests; the one thing held is kept word for word.
 - tests/tools/skips.list.ts: the O2683 row is out with the cure (`node tools/skips.mjs --check` PASS, 146
