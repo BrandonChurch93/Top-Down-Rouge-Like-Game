@@ -308,3 +308,24 @@ place through phase I. A lord walks only while his card is not ready (frame.ts, 
 their cards say "Any range". ENEMIES-lords.md l.34 says "Walk or Slow between marks unless listed".
 NOT RUN: whole list, build, LORD_RIDE=all. NOT PLAYED: stored rides.
 Left of O1520: clearOfHud; no picture; the whole rides stand behind the switch.
+
+## The sweep of geometry.ts, lot 1 of the folder's sweep, Dec 10, 2026, 11:13 PM MT
+
+Journal. The lead's ld11 listed e4a508b8 for the sixth and said: on with the sweep, one head a sweep.
+The way: in a scratch copy one rule line of src/sim/boss/lords/geometry.ts was changed at a time; first the
+five files that test the geometry straight were run, then, if they stayed green, tests/sim/boss/lords whole
+with a stop at the first red. The file was laid back after each change and is the same as before.
+MEASURED: 24 changes. 15 went red (9 by the straight files, 6 by the folder). 9 stood.
+The 9 that stood: wrap's two ends; toWall where the aim never meets the circle; a length under nothing in
+lane and in laneBox; a front behind the start in head; in a fan of inShape the straight edge with nothing
+grown, the place behind the point within the grow, and the place behind the point beyond the grow.
+The head: agent/lords-sweep-geometry 486c702b50352037ab2e0a481e886099491cdb2a, one commit over e4a508b8,
+the one new file tests/sim/boss/lords/geometry-edges.test.ts, tests alone, 9 tests.
+MEASURED: 8 of the 9 changes go red under the new file. The ninth (wrap's upper end) changes nothing that
+can be read: the next line brings half a turn back. Its clause holds the words and kills no change.
+MEASURED on the head: the file 9 of 9; tests/sim/boss/lords 109 files, 108 passed, 1 skipped; 1902 passed,
+19 skipped; tsc 112 lines, all under tests/world/effects.
+PICK (the file's own words, no plan line names these edges): each clause holds what the file says of
+itself, as built. Reason: no case was found where the built edge is wrong; a test of the words keeps it.
+No fault of the game found. NOT RUN: whole list, build. NOT PLAYED: stored rides.
+Next lot: numbers.ts.
