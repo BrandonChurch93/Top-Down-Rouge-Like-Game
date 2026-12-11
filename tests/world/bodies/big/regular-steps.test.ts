@@ -1,0 +1,91 @@
+// A REGULAR'S CARD AT PLAY, STEP BY STEP: THE SHEET KEPT BESIDE THE BODY (src/world/bodies/big/dev/regular-steps.mjs
+// makes the pictures on the dev page, dev/regular-steps-sheet.py lays the sheet and its record
+// `proof/regular-steps-sheet.json`). The lead's guard of Dec 10, 2026: "no look that moves is listed on stills alone;
+// a short film or a step by step sheet of the games own motion goes with the head." What is held of every such
+// record under assets-src/: the sheet it names stands beside it with the record's bytes and sha256, under the size a
+// mail carries; it says it is not the build; its ride was played again equal and the line that makes the pictures
+// again names the tool, the ride, the play and the window; the play holds a tell, a strike and a recovery of the
+// rules, one after another without a gap; and every row's cells are steps of that row's state, in order, a cell
+// every so many. No picture is opened and no number of the game is typed.
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+/** The most bytes a picture of a mail holds (the lead's rule of the hand-in: each attached picture under it). */
+const MOST = 3_000_000;
+const RECORD = 'regular-steps-sheet.json';
+interface Row { state: string; steps: number; every: number; cells: { step: number; sha256: string }[] }
+interface Rec {
+  sheet: string; bytes: number; sha256: string; notTheBuild: boolean; again: string; look: string;
+  replay: { file: string; sha256: string; steps: number; playedAgainEqual: boolean };
+  window: { name: string; width: number; height: number };
+  play: { nth: number; of: number; enemy: number; form: string; card: string; spans: string };
+  rows: Row[];
+}
+const kept = readdirSync('assets-src').filter((p) => existsSync(`assets-src/${p}/proof/${RECORD}`)).map((part) => ({ part, rec: JSON.parse(readFileSync(`assets-src/${part}/proof/${RECORD}`, 'utf8')) as Rec }));
+/** The play's spans as the tool says them: `tell 1 to 5 (5), strike 6 to 9 (4), recover 10 to 12 (3)`. */
+const spansOf = (words: string): { state: string; from: number; to: number; n: number }[] =>
+  [...words.matchAll(/(tell|strike|recover) (\d+) to (\d+) \((\d+)\)/g)].map((m) => ({ state: m[1]!, from: Number(m[2]), to: Number(m[3]), n: Number(m[4]) }));
+
+describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BODIES', () => {
+  it('the regular Battering Rammer has one', () => {
+    expect(kept.map((k) => k.part)).toContain('body-la1-battering-rammer');
+  });
+
+  it('each record names a sheet that stands beside it with its bytes and its sha256, small enough for a mail, and says it is not the build', () => {
+    for (const { part, rec } of kept) {
+      const file = `assets-src/${part}/proof/${rec.sheet}`;
+      expect(existsSync(file), file).toBe(true);
+      expect(statSync(file).size, file).toBe(rec.bytes);
+      expect(rec.bytes, file).toBeLessThanOrEqual(MOST);
+      expect(createHash('sha256').update(readFileSync(file)).digest('hex'), file).toBe(rec.sha256);
+      expect(rec.sheet.startsWith('Dusk Knight - Work In Progress - '), file).toBe(true);
+      expect(rec.sheet.includes('NOT THE BUILD'), file).toBe(true);
+      expect(rec.notTheBuild, file).toBe(true);
+    }
+  });
+
+  it('its ride was played again equal, and the line that makes the pictures again names the tool, the ride, the look, the play and the window', () => {
+    const windows = (JSON.parse(readFileSync('config/showcase.json', 'utf8')) as { windows: Record<string, { width: number; height: number }> }).windows;
+    for (const { part, rec } of kept) {
+      expect(rec.replay.playedAgainEqual, part).toBe(true);
+      expect(windows[rec.window.name], part).toMatchObject({ width: rec.window.width, height: rec.window.height });
+      for (const word of ['node src/world/bodies/big/dev/regular-steps.mjs ', `--replay ${rec.replay.file} `, `--window ${rec.window.name} `, `--look ${rec.look} `, `--nth ${rec.play.nth} `]) expect(rec.again, part).toContain(word);
+      expect(existsSync('src/world/bodies/big/dev/regular-steps.mjs')).toBe(true);
+      expect(rec.play.nth, part).toBeLessThan(rec.play.of);
+    }
+  });
+
+  it('the play holds a tell, a strike and a recovery of the rules, one after another without a gap, inside the ride', () => {
+    for (const { part, rec } of kept) {
+      const spans = spansOf(rec.play.spans);
+      expect(spans.map((s) => s.state), part).toEqual(['tell', 'strike', 'recover']);
+      for (const [i, s] of spans.entries()) {
+        expect(s.to - s.from + 1, `${part} ${s.state}`).toBe(s.n);
+        if (i > 0) expect(s.from, `${part} ${s.state}`).toBe(spans[i - 1]!.to + 1);
+      }
+      expect(spans[spans.length - 1]!.to, part).toBeLessThanOrEqual(rec.replay.steps);
+    }
+  });
+
+  it('every row of a state shows steps of that state alone, in order, a cell every so many from its first, and no picture twice', () => {
+    for (const { part, rec } of kept) {
+      const spans = spansOf(rec.play.spans);
+      const seen = new Set<string>();
+      for (const row of rec.rows) {
+        const span = spans.find((s) => s.state === row.state);
+        expect(row.cells.length, `${part} ${row.state}`).toBe(Math.ceil(row.steps / row.every));
+        for (const [i, c] of row.cells.entries()) {
+          if (i > 0) expect(c.step - row.cells[i - 1]!.step, `${part} ${row.state}`).toBe(row.every);
+          expect(seen.has(c.sha256), `${part} ${row.state} ${c.step}`).toBe(false);
+          seen.add(c.sha256);
+        }
+        if (!span) continue;
+        expect(row.steps, `${part} ${row.state}`).toBe(span.n);
+        expect(row.cells[0]!.step, `${part} ${row.state}`).toBe(span.from);
+        expect(row.cells[row.cells.length - 1]!.step, `${part} ${row.state}`).toBeLessThanOrEqual(span.to);
+      }
+      expect(rec.rows.map((r) => r.state).filter((s) => ['tell', 'strike', 'recover'].includes(s)), part).toEqual(['tell', 'strike', 'recover']);
+    }
+  });
+});
