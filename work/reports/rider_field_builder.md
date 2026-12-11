@@ -1,3 +1,105 @@
+## Dec 11, 2026, 5:15 AM MT: ROW O1940, THE FOOD ON THE REAL LOOP: WHAT THE CONTRACT'S FOOD-RIDE LEFT THIN OR NOT HELD, AND THE FINDING IT SHOWS (A KNIGHT WHO DOES NOT GO TO HIS FOOD GETS NO MORE); TESTS ALONE
+
+THE HEAD: branch `agent/rider-food-held`, this commit, over 16dbe0d87edfa8a6ec65e0be994467cab6c3178e (the tests),
+made from f58a1e0a1fd09effc31c67b041e74e39d9b3b269 (`agent/rider-gem-flies`, row O3062) on main
+caf5e0f39584da7758476ae93e2bed3e05424660. TESTS ALONE: two new files, tests/sim/field/food-held-ride.test.ts (13
+tests) and its helper tests/sim/field/food-watch.ts; no file of src moved (MEASURED: `git diff --quiet
+f58a1e0a..HEAD -- src`, exit 0); MANIFEST not moved; no stored ride moved.
+
+WHY (rule 24 (6), out of rows): the keeper's rev 291 held no open row of mine that waits on nothing. I asked the
+contract builder for the Food pickup of O1940; his word of 3:59 AM MT: NO to the role as a whole (he rides it:
+tests/sim/integration/food-ride.test.ts on f9accdab), YES "to what my file left THIN or NOT HELD, in a file of
+your own under tests/sim/field/". The lead's word of 4:18 AM MT (rf67) on my rf69: "your pick stands, as built by
+the words of the plan; you build no cure, only the test that holds what the plan says and that shows the finding".
+
+THE RIDES: level 1 of land 1 on the modules the game holds (buildModules, createSim), the bed's own start with
+`keptAlive` (a test's switch: the ride is the level's whole length), to the tick after the level's last food
+opportunity. Three: the knight who stands (StandRider, seed 20261202) and the bed's kiter (EveryTickRider, seeds
+20261202 and 20261203). The watch (food-watch.ts) wraps four calls of the field (collect, hitProp, drop, cleanUp),
+each going on to the field's own function, and reads the food before and after the call; it writes nothing.
+
+WHAT IS HELD NOW ON THE REAL LOOP (a clause a test; plan lines in the file's head):
+1. One opportunity every `food_every_s` of the wave clock, on the tick the clock comes to its time, first to last.
+2. Under the limit: odd lays a breakable, even sets a mark that waits `food_carrier_fallback_s`.
+3. "reserved+loose" is never over `food_field_cap`, and both riders come to it.
+4. Food due at the full limit is skipped: nothing laid, marked or kept; the count goes on; none is made up for.
+5. The mark goes to the next body that may carry, on a later tick, inside the wait; the reservation stays one.
+6. A carrier the knight kills lays its food where it fell (at the free place of its fall): the reservation goes over.
+7. A carrier that leaves with no kill lifts its reservation and lays no food.
+8. The breakable's place: whole outside the view, its centre `spawn_ring_margin_L` + `prop_small_radius_L` past
+   the edge or more, in no solid (all three rides).
+9. THE FINDING, three tests (stand; kiter, both seeds): what he left stands and lies, fills the limit, and every
+   opportunity from then to the level's last is skipped; nothing is laid, marked or taken in that time.
+10. MY PICK, held: a Roast Haunch at full health is taken at the touch and heals none (fixture).
+
+THE FINDING, AS A PLAYER MEETS IT (one sheet). MEASURED by the rides of this file (the figures below are read off
+the watch of a scout of the same rides, 4:22 to 4:28 AM MT, not committed; the tests hold the shape, not the
+seconds, so a second here is STATED of the scout and the shape is MEASURED by the tests):
+- He never sees a food breakable come. It is laid just off the screen (its centre 1.30 L past the edge on
+  these rides, up to 3.9 L where a solid stood in its place). If he does not ride that way it stays there for the level.
+- A knight who STANDS and fights what comes (seed 20261202): a breakable at 70 s, a carrier at 140 s that he
+  kills (its food lies where it fell, some 3 L from his start; he does not walk to it), a breakable at 210 s. The limit of three is
+  full. The opportunities of 280, 350, 420, 490 and 560 s are skipped: five of the level's eight.
+- A knight who KEEPS MOVING (the kiter): seed 20261202, breakables at 70, 210 and 350 s left 170 L and more
+  behind him, the carriers of 140 and 280 s outrun (reservation lifted, no food); 420, 490 and 560 s skipped.
+  Seed 20261203: breakables at 70 and 210 s, the carrier of 280 s killed far off (food left), one breakable
+  broken by his weapon in passing and its food left; 350, 420, 490 and 560 s skipped.
+- So on all three rides no new food comes in the last three to five and a half minutes of the ten. On the
+  probe of 4:02 AM the kiter stood at 1 HP of 100 from 350 s (seed 20261202) and from 490 s (seed 20261203),
+  kept alive by the test's switch alone (STATED: a probe, another start of the zoom; no test holds it).
+- It is the plan as written: l.122 "`food_field_cap` = 3 reserved+loose", l.132 "Food due while its limit is
+  full skips that scheduled opportunity", l.118 "Drops stay until taken", l.130 "No loot opportunity restarts on
+  leaving view". No fault of the build. MY PICK, the lead's yes: as built; no cure by me. The rule is Brandon's.
+  A cure he might weigh (not built, one tried as a throwaway cut only, f11 below): a food breakable left out of
+  the view gives its slot back, or the limit counts loose food alone, or the breakable is laid in his way.
+
+PICKS (1, in tests/sim/field/food-held-ride.test.ts, marked):
+- BALANCE-build.md l.122 ("`food_heal` = 30 HP of missing health"): the plan does not say whether a food touched
+  with no health missing is taken or left lying. Taken at the touch, as every direct floor pickup
+  (BALANCE-feel.md l.193), healing none. To undo: one line of the field's step 9. The lead's yes, rf67. The
+  contract builder MEASURED it 68 times on his stage and named it mine to say.
+
+THE CUTS (probe /tmp/o-box/sw/mut.mjs, list food.mjs, not committed; niced, alone; `src clean: true` at each
+end), 13 over src/sim/field/index.ts, 4:35:14 to 5:00:33 AM MT, against this file (13 tests):
+- f1 (the skip at the cap dropped): red 6. f9 (a breakable not counted to the limit): red 6.
+- f2 (the mark waits a tick longer): red 1, clause 2. f3 (odd and even changed places): red 1, clause 2.
+- f4 (an opportunity falls a tick late): red 2, clauses 1 and 4.
+- f6 (a carrier killed lays no food): red 1, clause 6. f6b (it lays its food at the knight): red 1, clause 6.
+- f5b (the mark and its carrier both counted): red 2, clauses 5 and 7. f7 (a carrier that left keeps its
+  reservation): red 1, clause 7.
+- f8 (the margin dropped from the breakable's place): red 1, clause 8.
+- f10 (a food at full health is left lying, the pick's undo): red 1, clause 10.
+- f11 (a cure tried: a food breakable out of the view is taken off): red 4, clause 3 and the three of 9. So the
+  day the rule changes, those are the clauses that turn with it.
+- f5 (the mark goes to the LAST that came, not the first): GREEN here; red 5 of 67 in ground.test.ts,
+  carrier-natural.test.ts and tactical.test.ts (5:00:51 AM MT). On these rides the bodies that may carry come one
+  to a tick while a mark waits, so "in stable order" among several of one tick is NOT HELD on the real loop; it
+  is held on the fixture. Said so in the clause's own comment.
+
+NOT DONE, named:
+- The fallback to a breakable for want of a carrier: never met on a ride (a regular came within half a
+  second of every mark); held on the fixture alone (ground.test.ts, schedule-held.test.ts).
+- A food breakable broken at the knight's TOUCH on the loop: none on these rides nor on the scout's fight rides
+  (a weapon reached each first); held on the fixture alone (ground.test.ts).
+- A food in the band of a locked ring: met once on the probe of 4:02 AM (another start of the zoom), not on
+  these rides; held on the fixture alone (ring-band.test.ts, first-ten.test.ts).
+- The on-kill cap ("no spend against an on-kill cap", l.122): not looked at.
+- "in stable order" among several bodies of one tick, on the loop: see f5.
+
+MEASURED (my machine, niced, alone, nothing beside it), on 16dbe0d87edfa8a6ec65e0be994467cab6c3178e (tree 8da38a10),
+5:01:33 to 5:14:57 AM MT: `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npx vitest run
+tests/sim/field tests/sim/rider tests/no-clock.test.ts tests/engine-math.test.ts tests/tools/picks.test.ts
+tests/tools/picks-unnamed.test.ts tests/tools/skips.test.ts`: 143 files; 2,679 passed, 0 failed, 0 skipped, 1
+expected fail (752 s); `node tools/skips.mjs --check` PASS (153 rows); `node tools/picks.mjs --check` exit 1 (as
+on every branch: work/PICKS.md is the lead's); `npm run build` exit 0. The new file alone, 4:31 to 4:35 AM MT:
+13 of 13 in 212 s. Disk 11,770 MB free.
+
+NOT RUN: the whole `npm test` (tests/lands, tests/sim/integration, the other folders), the stored rides, the play
+proof, `npm run bots`. This commit (the record alone) not run. UNKNOWN: whether a loaded whole run keeps each
+ride under its limit (LEVEL_LIMIT_MS, 900 s; a ride took 56 to 81 s alone).
+
+THE COST, said plainly: the file adds three whole-level rides, about 3.5 minutes of a machine alone, to the list.
+
 ## Dec 11, 2026, 3:52 AM MT: ROW O3062, THE LAST OF IT: THE CUTS OF MY TWO TESTS-ALONE PIECES SINCE BATCH X (O2452, THE ONE CLAUSE OF O1940): 11 CUTS, NONE FREE; NOTHING BUILT
 
 The entry below named them NOT DONE. Both pieces are tests alone over code that older sweeps had cut; what was not
