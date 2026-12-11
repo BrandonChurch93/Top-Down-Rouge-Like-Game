@@ -16,11 +16,29 @@ import { asMarkedOf, commandOf, joinedOf, leftOf, PRE_PUSH, READS, testFilesOf, 
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
- * (the lead's rule of Dec 4, 1:22 AM MT). No test of this file rides the real loop or reads a pack; three of
- * them wait on a run of the test runner over one small file, and two on two such runs one after the other,
- * all started beside each other in beforeAll, which carries the same limit.
+ * (the lead's rule of Dec 4, 1:22 AM MT). No test of this file rides the real loop or reads a pack, and none
+ * waits on a run: the runs of the real script are all started beside each other in the one beforeAll of the
+ * last group, which carries a limit of its own, RIDES_LIMIT_MS.
  */
 const FILE_LIMIT_MS = 120 * 1000;
+/**
+ * The time limit of the one beforeAll that starts the real script, in milliseconds: nine calls of it beside
+ * each other, each of which rides the runner of the tests over one small folder or two, NICED, as the lead
+ * ordered of the step. A niced run gets the cores only when nothing that is not niced wants them: so beside a
+ * whole list of tests (`npx vitest run tests/tools`, the whole `npm test`) the nine wait for the list, and
+ * the hook's time is the list's, not theirs.
+ * MEASURED by the tools' builder on main c8fa7029, Dec 11, 2026, on a seat of four cores: the file alone,
+ * 11.5 s (three runs); in a green whole run of tests/tools, 95.4 s (47 files, 196 s) and 63.8 s (65 files,
+ * 438 s); in one whole run of tests/tools, 3:05 PM MT, the hook was OVER 120,000 ms, the limit it then shared
+ * with the tests, and the run was red by that alone. A probe of the same day (STATED: no test holds it): the
+ * file ridden beside 8 loops that are not niced, 86.9 s; beside 16, the hook over 120,000 ms, red, and with
+ * the limit below 197.4 s, green.
+ * PICK (the lead's rule above names floors, "at least 240,000 for a test that rides the real loop", and no
+ * limit for a hook that waits on niced runs): ten minutes, which is longer than the longest whole run of
+ * tests/tools measured (438 s) and the file's own time alone together, since the nine cannot wait longer
+ * than the list beside them rides. To undo: set it to FILE_LIMIT_MS again.
+ */
+const RIDES_LIMIT_MS = 600 * 1000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -318,7 +336,7 @@ describe('the step before a push: the script itself, on a folder of one small te
       ride(null, FIXTURE, SECOND), ride('second', FIXTURE, SECOND), ride(null, FIXTURE, 'tests/tools/no-such-folder'),
       ride('marked', MARKED), ride(null, MARKED),
     ]);
-  });
+  }, RIDES_LIMIT_MS);
 
   it('ends with exit code 0 on a green folder and says the line it rode, the counts and the two hours', () => {
     expect(green.code, green.out).toBe(0);
