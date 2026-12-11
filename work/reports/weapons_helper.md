@@ -2,6 +2,55 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## FRAME.TS, THE STATUSES' TURN AND THEIR READS, CLAUSE BY CLAUSE (wh39's second part, my pick under rule 24)
+
+Head: `agent/weapons_helper-frame-status` at 4af9dceec00ae8fa969ac86e84a8b93cbe8e9526, ONE head over my
+last (909b5fbd, the made case of O2832), which is one over main 567ee9a4. One new file:
+tests/sim/weapons/frame_status_clauses.test.ts. No file of src/ moved. MANIFEST not moved.
+
+THE PARTING (the weapons builder, 10:33 AM, so that no cut is written twice): his, src/sim/weapons/frame.ts
+l.951 to l.1418, in tests/sim/weapons/frame_clauses.test.ts; mine, l.1443 to l.1652 (tickStatuses, endDots,
+statusRow, showStatuses, ownNumber, ownList), in a file of my own by the name he gave. He lent his cuts5.py
+(103 hand-written changes of those lines, "written, NOT RUN") and his mut2.py. MEASURED `probe.py check`
+on main's frame.ts: 103 cuts, each matches its line once.
+
+WHAT IS HELD: 65 tests. tickStatuses: which bodies it tends; the Bleed (first tick a period after it is
+laid, the amount basis x share x period, the tick at the expiry, none past the end, none on a body its own
+tick killed or one at no health); the Burn (the same, and the first unexpired Burn pays); the gate (a
+tick that crosses it ends the dots inside the loop that stands over them); the ends of the seven marks and
+of a Freeze and its immunity, each on its tick; the slow written (stacks add, the greatest single slow, a
+root all, never under none, a weakened stack its share). endDots by itself. statusRow at each mark's last
+tick and its end, a gone body, the count of Chill. showStatuses: each mark alone, the order, a gone body,
+a slow, a mark that ended, Smite on its tick alone, the status told laid once and under whom.
+ownNumber and ownList.
+
+MEASURED:
+- `npx vitest run tests/sim/weapons/frame_status_clauses.test.ts`: Test Files 1 passed, Tests 65 passed.
+- `npx tsc --noEmit -p .`: no line of output.
+- THE PROBE (`python3 /tmp/fs/probe.py tests/sim/weapons/frame_status_clauses.test.ts p1`: the builder's
+  mut2.py on my seat, each cut against this file alone, frame.ts put back by its own text after each):
+  at 64 tests, 98 RED and 5 GREEN of 103. The fifth green (l.1536, ` && s.frozenUntil === undefined` of
+  `bare`) was a hole of my file: a Freeze leaves an empty list of stacks in the bag until the next turn,
+  which hid it. One test more (a Freeze laid before the statuses' turn of its tick, as another step's
+  is), and that cut alone run again: RED (1 failed, 64 passed of 65). So 99 of 103. The whole 103 were
+  not run again at 65 tests: a test more cannot turn a red green.
+- After the probe `git status --short --no-renames`: the new test file alone; frame.ts as main's.
+
+THE FOUR THAT STAY GREEN, each read (STATED) to change nothing a caller can see; no test written:
+- l.1446 `if (empty(s))` to `if (false)`: the whole reading of an empty bag gives the same, no slow.
+- l.1483 `!s.chill ||` taken off: a Chill list that ended leaves an empty list of shares, which `every` passes.
+- l.1517 `s.burn.shots.length = 0` taken off: the Burn is taken off the bag on the next line, and no loop
+  stands over that list (the turn holds the Burn by a name of its own and writes nothing back).
+- l.1617 the passing-by of the common body in showStatuses taken off: the whole reading shows and tells nothing.
+
+WHERE THE TEST'S HAND DOES WHAT THE LOOP DOES NOT (said at each test): a turn that comes late (two clauses
+are reached only so: `d.next <= d.until` of the Bleed and the `find` of the Burn's payer), and a mark read
+on the tick of its end before the turn took it off (the `> now` of statusRow and of showStatuses).
+
+NOT RUN: the whole `npm test`; the 103 cuts against the tests that stood before (so how many of them were
+held before this file is UNKNOWN); l.1419 to l.1442 (Books, dotTick) has no cut: what dotTick sends
+(amount, weapon, no crit, kind 'status') is read in the Bleed's and the Burn's tests.
+
 ## O2832 (the lead's wh39 of Dec 11, 10:27 AM MT): the cause named, the case made and held
 
 Head: `agent/weapons_helper-o2832` at 909b5fbda4f6f6644a4a271004985e6739e537a7, ONE head over main
