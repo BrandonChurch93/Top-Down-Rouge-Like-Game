@@ -27,6 +27,8 @@ import { chargerGiantBody, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_LANCER_PART,
 import { ogreBody } from '../../../../src/world/bodies/big/ogre';
 import { badgerBody } from '../../../../src/world/bodies/big/badger';
 import { warchiefBody } from '../../../../src/world/bodies/big/warchief';
+import { STRONGER_PICTURE, attackOf } from '../../../../src/world/bodies/big/big';
+import { FIST, holdsPaintedStandard } from '../../../../src/world/bodies/big/carried';
 import { foxBody } from '../../../../src/world/bodies/big/fox';
 import { quarrelmasterBody } from '../../../../src/world/bodies/big/quarrelmaster';
 
@@ -75,5 +77,37 @@ describe('a big body killed where its fight is open and it stands, the word of i
       const m: BigMoment = { ...before(), open: true, diedIn: 'opening' };
       for (let now = DIED; now < DIED + b.clips.times.deathHitstop; now++) expect(b.key(m, now).startsWith('open-'), `${b.part}, tick ${now}: ${b.key(m, now)}`).toBe(true);
     }
+  });
+});
+
+// THE WARCHIEF KILLED IN A CARD THAT HOLDS THE STANDARD (src/world/bodies/big/warchief.ts, poseAt, THE DEAD HOLD
+// NOTHING). THE FAULT (the landing builder's cuts of Dec 10, 2026, 6:13 PM MT, the scene's head in them):
+// tests/world/bodies/big/carried-death-scene.test.ts l.150, 6 of 6, "tick 0 of his death: roar-tell-1: expected
+// true to be false": the word `diedIn` read him into the Roar's key through the freeze, his fist raised and empty,
+// the dead part's painter laying the standard on the ground beside him. THE CURE: a word that reads to a key of the
+// Roar's or the Muster Line's tell or strike is not read; he shows the death of before. The scene's own path is
+// held by carried-death-scene.test.ts; here the dead moment is made by hand, red without the scene's head too.
+describe('the Warchief killed in his Roar or his Muster Line, the word of his last state on his dead item', () => {
+  const b = whole(warchiefBody());
+  it.each(['roar', 'muster'].flatMap((card) => ['tell', 'strike'].flatMap((word) => [false, true].map((strong) => [card, word, strong] as const))))('died in the %s, its %s, the stronger picture %s: no key of the freeze holds the standard, and every tick shows the key of the death of before', (card, word, strong) => {
+    const names = attackOf(b.clips, card)!.names;
+    for (const name of names) {
+      const picture = strong ? { picture: STRONGER_PICTURE } : {};
+      const now = keysOf(b, { ...worded(word), card: name, ...picture });
+      for (let i = 0; i < b.clips.times.deathHitstop; i++) {
+        expect(now[i]! in FIST, `${name}, tick ${i} after the blow: ${now[i]}`).toBe(false);
+        expect(holdsPaintedStandard(now[i]!), `${name}, tick ${i} after the blow: ${now[i]}`).toBe(false);
+      }
+      expect(now, name).toEqual(keysOf(b, { ...before(), ...picture }));
+    }
+  });
+
+  it('red control: alive in the Roar\'s tell he shows a key of FIST, and killed in a card that holds no standard the word is read as before this cure', () => {
+    const roar = attackOf(b.clips, 'roar')!, reave = attackOf(b.clips, 'reave')!;
+    const alive: BigMoment = { id: 0, speed: 0, since: 0, open: false, state: 'tell', card: roar.names[0]!, stateSince: DIED - BEGAN, until: DIED + LEFT };
+    expect(b.key(alive, DIED) in FIST, b.key(alive, DIED)).toBe(true);
+    const inReave = keysOf(b, { ...worded('tell'), card: reave.names[0]! });
+    expect(inReave[0], 'the freeze holds the key he showed at the blow').toBe(b.key({ ...alive, card: reave.names[0]! }, DIED));
+    expect(inReave[0]).not.toBe(keysOf(b, before())[0]);
   });
 });
