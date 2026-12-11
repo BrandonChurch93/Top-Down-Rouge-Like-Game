@@ -1,7 +1,8 @@
 // A page on the Main of a returning player who has gold for anything and every door of Main earned, played
 // by one device alone: the helper of floor reader 7's tests of the Upgrades, the Store and their prompts
 // (tests/app/buy-prompt-*.test.ts, tests/app/upgrades-opens-on-first-row.test.ts) and of the World Map
-// (tests/app/map-back-keeps-land-focused.test.ts). No test of its own.
+// (tests/app/map-back-keeps-land-focused.test.ts) and of the Store's grid
+// (tests/app/store-grid-steps-by-rows.test.ts). No test of its own.
 //
 // The page is the app's core with the app's own Focus beside it, told as src/app/game.ts tells it: a picture
 // tells the focus the screen; a key or a button is read by the app's readers and taken by `takeIntent`.
@@ -26,6 +27,17 @@ import { composed, makeCore } from './helpers';
 import { CONTROLLER, KEYBOARD } from './pause-page';
 
 const ENTER = 'Enter', ESCAPE = 'Escape', DOWN = 'ArrowDown';
+/**
+ * The four arrows: the keyboard's key of each, and what the readers say of it: a step back or on, and whether
+ * the press was Left or Right (src/app/inputs/intents.ts, `Intent`, `across`; src/app/inputs/keyboard.ts).
+ */
+const WAYS = {
+  up: { code: 'ArrowUp', step: -1, across: false },
+  down: { code: DOWN, step: 1, across: false },
+  left: { code: 'ArrowLeft', step: -1, across: true },
+  right: { code: 'ArrowRight', step: 1, across: true },
+} as const;
+export type Way = keyof typeof WAYS;
 const TITLE = 'title', RETURNING = 'returning_main', TO_MAIN = 'menu.title.main_menu';
 const [MAIN] = MAIN_SCREENS;
 /** Gold for anything (tests/app/open-tab-press-sound.test.ts has the same). */
@@ -56,8 +68,8 @@ export function forgePage(window: string, device: Device, at: string, more: Part
   /** What the page's reader of the controller says of a fresh press of a button on the screen that stands (src/app/game.ts, `pollPad`). */
   const said = (place: number): Intent[] => new PadReader().read(pad([place]), false, tabbed(core.screen().id), core.bindings(), listens(core)).intents;
   /** The button the reader reads as an intent of this kind on the screen that stands. Found, not typed. */
-  const placeOf = (kind: Intent['kind'], step?: number): number => {
-    const place = Object.values(PAD).find((p) => said(p).some((i) => i.kind === kind && (step === undefined || (i as { step?: number }).step === step)));
+  const placeOf = (kind: Intent['kind'], step?: number, across?: boolean): number => {
+    const place = Object.values(PAD).find((p) => said(p).some((i) => i.kind === kind && (step === undefined || (i as { step?: number }).step === step) && (across === undefined || ((i as { across?: boolean }).across === true) === across)));
     if (place === undefined) throw new Error(`${at}: the reader reads no button as ${kind}`);
     return place;
   };
@@ -66,6 +78,8 @@ export function forgePage(window: string, device: Device, at: string, more: Part
   const confirm = (): void => (device === KEYBOARD ? key(ENTER) : button(placeOf('confirm')));
   const back = (): void => (device === KEYBOARD ? key(ESCAPE) : button(placeOf('back')));
   const next = (): void => (device === KEYBOARD ? key(DOWN) : button(placeOf('focus', 1)));
+  /** One press of an arrow: the keyboard's arrow key, or the controller's button the reader reads as that step of the focus. */
+  const step = (way: Way): void => (device === KEYBOARD ? key(WAYS[way].code) : button(placeOf('focus', WAYS[way].step, WAYS[way].across)));
   /** The focus brought to a control by steps, as many at most as the screen has controls. */
   const to = (id: string): void => {
     for (let i = 0; i < controls().length && picture() !== id; i += 1) next();
@@ -77,5 +91,5 @@ export function forgePage(window: string, device: Device, at: string, more: Part
   const moment = (): string => core.screen().moment ?? '';
   /** The controls of the screen that stands that take a press, one of each, in the order composed. */
   const live = () => [...new Map(controls().filter((c) => c.enabled).map((c) => [c.id, c] as const)).values()];
-  return { core, picture, confirm, back, to, press, screen, moment, live };
+  return { core, picture, confirm, back, step, to, press, screen, moment, live };
 }
