@@ -200,8 +200,8 @@
       "parts": 268,
       "by_state": {
         "built": 44,
-        "stand-in": 223,
-        "fallback": 1
+        "stand-in": 222,
+        "fallback": 2
       }
     },
     {
@@ -377,8 +377,8 @@
     },
     "by_state": {
       "built": 323,
-      "stand-in": 1969,
-      "fallback": 12
+      "stand-in": 1968,
+      "fallback": 13
     }
   },
   "parts": [
@@ -1301,7 +1301,7 @@
     {"id":"level.rider","kind":"scene_stand_in","row":"rider","unit":"rider","state":"fallback","file":null,"hash":null,"sample":true},
     {"id":"level.enemy","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
     {"id":"level.enemy.form","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
-    {"id":"level.enemy.health","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.enemy.health","kind":"scene_stand_in","row":"bodies","unit":"game","state":"fallback","file":null,"hash":null},
     {"id":"level.enemy.flash","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
     {"id":"level.elite.going","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
     {"id":"level.hazard","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},

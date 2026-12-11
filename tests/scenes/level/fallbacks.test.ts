@@ -73,10 +73,11 @@ afterEach(() => {
 /** The fallbacks the list names as asking no pack, read as they come: a list that names none reads as none. */
 const NO_PACK: readonly string[] = (list as { FALLBACKS_NO_PACK?: readonly string[] }).FALLBACKS_NO_PACK ?? [];
 /**
- * The line that leaves with these painters too and is not yet said (the lead's sc46: nine rows; the health
- * mark is the field's with the digits, and its owner has not asked). When its owner asks, it leaves this list
- * for the fallbacks, as the shots did (the effects' painter's yes of Dec 9, 2026, 3:10 PM MT: his line of
- * src/world/effects/index.ts names a painter for every shot of every look).
+ * The lines that leave with these painters too and are not yet said: none now. The health mark
+ * (level.enemy.health) was the first held here (the lead's sc46: nine rows; it is the field's with the digits);
+ * it has left this list for FALLBACKS of standins.ts (the keeper's row O534, Dec 11, 2026;
+ * tests/scenes/level/health-fallback.test.ts holds it there). The shots left it before (the effects' painter's
+ * yes of Dec 9, 2026, 3:10 PM MT).
  *
  * The weapons' trace (level.weapon.trace) was the second, from the join 932aadc73663e2912df2035289db7c95cc6d1c49
  * on (the landing builder's lb66 of Dec 10, 2026, 11:24 AM MT): the effects' painter's line there names a painter
