@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 5:46 PM MT: THE LIGHT ON THE SCENE'S OWN DOOR (R2, his head ccd498f8), ONE RUN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHAT WAS RUN: the twelve files of src that ccd498f8fc12124424edb8d2220d8dd20a4f56b0 changes (src/contracts/level-scene.ts and eleven of src/scenes/level/), read one by one from GitHub (no fetch of a tree), laid over this tree for ONE run of `node tests/world/light/dev/light-still.mjs --windows wide --hold 20 --view data --cost 15`, and restored by `git checkout --` after it (git status clean of them). Nothing of his is committed here. His head stands 741 behind main, so this is his scene over today's main, a mix no head holds: a look, not a hand-in.
+- MEASURED (record: `tests/world/light/proof/on-the-scenes-door.json`; STATED until a test holds it): the dev page found `setLight` and handed the light to the scene; the page said no error; the picture as today was the same after the light was drawn. Of the 2,064,284 px the two heads draw alike as today, the lit picture differs from the stand-in's of the first sheet in 444 px by at most 2 of 255, the fallback in none. So the sheet's stand-in drew what R2 draws.
+- THE COST on his door, software, median of 15: 267.7 ms as today, 307.2 with the light, 268.7 the fallback (the stand-in's: 261.2, 284.8, 260.4).
+- THE DEV PAGE'S VIEW WAS WRONG AND IS SET RIGHT: `viewNow()` read the world box's pivot as the camera's middle; the pivot is not it wherever the box's own place is off the canvas's middle. The first sheet's stills are not moved by it (the same bytes, sha256 by sha256, in the wide window and the upright phone after the cure): the table is laid a cell wider than the view and the knight stood near the origin. The scene's own door hands the view itself.
+
 ## Dec 10, 2026, 5:38 PM MT: THE LIGHT AND THE GRADE, THE FIRST SHEET (fb38, fb39); THE GIANT'S CHEST TEST CURED FOR THE JOIN (537b2143)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

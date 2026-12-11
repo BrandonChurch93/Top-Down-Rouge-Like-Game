@@ -71,10 +71,16 @@ const mul = (a: number, b: number): number => {
   return (ch(16) << 16) | (ch(8) << 8) | ch(0);
 };
 
+/**
+ * The view of the picture last laid, read from the scene's world box: the world's point that lies at the
+ * canvas's middle (the box's pivot, moved by how far the box's own place stands from the middle; a roll of the
+ * box is not read: the shake's, small, and the table is laid a cell wider than the view).
+ */
 function viewNow(): LightView {
   const box = inner.world.box;
   const pxPerL = box.scale.x;
-  return { x: box.pivot.x, y: box.pivot.y, w: width / pxPerL, h: height / pxPerL, pxPerL, widthPx: width, heightPx: height, shakeL: 0 };
+  const x = box.pivot.x + (width / 2 - box.position.x) / pxPerL, y = box.pivot.y + (height / 2 - box.position.y) / box.scale.y;
+  return { x, y, w: width / pxPerL, h: height / pxPerL, pxPerL, widthPx: width, heightPx: height, shakeL: 0 };
 }
 
 /**
