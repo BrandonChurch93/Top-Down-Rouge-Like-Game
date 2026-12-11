@@ -3,6 +3,446 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BV: THE LEAD'S rb21: THE PLAIN TEST RIDER ON LA1.1, MAIN AGAINST THE LAYING OF bbc4c6cd WITH b00cf515; THE BED'S GATHERER ON THE SAME TREES (Dec 11, 2026, 2:36 AM MT)
+
+The lead's rb21 of 1:37 AM MT Dec 11: "on the scratch laying of bbc4c6cd with the enemies builders b00cf515,
+neither of the two seeds of run-clear that cleared before clears; the knight dies with one boss of two killed
+... YOURS: the plain test rider on the first level of the first land, the same starts on main and on that
+laying ..., as many starts as your table of the first level holds: on each side how many clear, where the
+others die (the step and which boss), the health at the Clear, and the gold kept at a death. If your rides
+show which lines of b00cf515 the difference comes from, say so; if they do not, say that. No setting moved, no
+file of src." Mailed at 2:35 AM to the lead, the contract builder and the enemies builder; this section holds
+the tables. No setting moved, nothing of src committed; all of it rode in scratch worktrees.
+
+### 1. What was ridden
+
+- MAIN: caf5e0f39584da7758476ae93e2bed3e05424660 (data 5193a76820d3), detached.
+- THE LAYING, made as the contract builder said by mail at 1:41 AM: a worktree at detached
+  bbc4c6cd4884a1e30358c0542c3908861ec34129, `git merge --no-commit --no-ff
+  b00cf5153156383c28cbb89c5343ff1ed3133a25`, its one conflict (work/reports/boss_builder.md) left as it stood.
+  Both heads hold main caf5e0f3. bots/ and package.json of the laying are main's. b00cf515 moves 13 files of
+  src against main: src/sim/director/index.ts and, of src/sim/enemies/, burrower, charger, clip, crow, hand,
+  index, lands/shared, plan, reads, skirmisher, splitter, summoner (.ts).
+- THE RIDER: the plain test rider of bots/ (rider none, a fresh save, the wide window), LA1.1, seeds 0 to 19:
+  the count of bots/out/LA1.1.md ("20 seeds a rider (seeds 0 to 19)"). A scratch driver watches and changes
+  nothing. 20 rides a side, 0 failures. Main rode 1:42 to 2:11 AM, the laying 1:43 to 2:12 AM, beside each
+  other and beside land 5 of RIDERS-BT (game steps; no ride reads a clock).
+- The harm these rows count is that of a test rider who is blind to a wind-up with no mark.
+
+### 2. The plain test rider, a seed a line (MEASURED)
+
+| Seed | Main caf5e0f3 | Its two boss fights, s | The laying (bbc4c6cd + b00cf515) | Its two boss fights, s |
+|---|---|---|---|---|
+| 0 | CLEAR, step 41,616; health 120 of 120; banked 1105 | 52.3, 34.1 | CLEAR, step 41,625; health 110 of 110; banked 1031 | 53.1, 33.4 |
+| 1 | DEATH, step 13,380 (3:43.0), before the first boss's fight, 0 bosses killed; kept 28 of 38 gathered; banked 63 | none | DEATH, step 15,263 (4:14.4), before the first boss's fight, 0 bosses killed; kept 12 of 17 gathered; banked 47 | none |
+| 2 | CLEAR, step 43,820; health 100 of 100; banked 1102 | 102.2, 20.9 | CLEAR, step 42,527; health 92 of 100; banked 1138 | 79.2, 22.4 |
+| 3 | DEATH, step 8,851 (2:27.5), before the first boss's fight, 0 bosses killed; kept 8 of 11 gathered; banked 18 | none | DEATH, step 7,483 (2:04.7), before the first boss's fight, 0 bosses killed; kept 3 of 4 gathered; banked 13 | none |
+| 4 | CLEAR, step 38,841; health 110 of 110; banked 1512 | 25.8, 14.3 | CLEAR, step 38,901; health 130 of 130; banked 1559 | 25.8, 15.4 |
+| 5 | CLEAR, step 41,231; health 22 of 100; banked 1227 | 40.3, 39.7 | CLEAR, step 40,595; health 100 of 100; banked 1229 | 46.6, 22.8 |
+| 6 | CLEAR, step 40,481; health 100 of 100; banked 1175 | 39.5, 27.9 | CLEAR, step 39,819; health 81 of 100; banked 1162 | 30.3, 26.2 |
+| 7 | CLEAR, step 41,789; health 56 of 100; banked 1024 | 53.1, 36.2 | CLEAR, step 41,226; health 100 of 100; banked 1051 | 51.3, 28.6 |
+| 8 | CLEAR, step 38,991; health 88 of 100; banked 1255 | 22.1, 20.5 | CLEAR, step 39,179; health 95 of 100; banked 1301 | 24.9, 20.9 |
+| 9 | CLEAR, step 47,826; health 25 of 110; banked 700 | 106.4, 83.5 | CLEAR, step 49,495; health 88 of 120; banked 804 | 146.8, 71.0 |
+| 10 | CLEAR, step 45,763; health 78 of 100; banked 1100 | 117.5, 38.1 | CLEAR, step 43,400; health 100 of 100; banked 1123 | 78.4, 37.7 |
+| 11 | CLEAR, step 47,602; health 150 of 150; banked 1061 | 100.1, 86.0 | CLEAR, step 47,913; health 125 of 150; banked 1067 | 129.1, 62.3 |
+| 12 | CLEAR, step 41,921; health 95 of 110; banked 1074 | 60.1, 31.3 | CLEAR, step 42,560; health 110 of 110; banked 1057 | 71.1, 31.1 |
+| 13 | CLEAR, step 41,005; health 82 of 100; banked 1231 | 44.0, 32.2 | CLEAR, step 41,344; health 96 of 100; banked 1222 | 54.6, 27.3 |
+| 14 | CLEAR, step 42,219; health 90 of 100; banked 1189 | 70.0, 26.5 | CLEAR, step 42,505; health 100 of 100; banked 1208 | 78.6, 22.6 |
+| 15 | CLEAR, step 38,421; health 110 of 110; banked 1273 | 18.8, 14.3 | CLEAR, step 38,615; health 100 of 100; banked 1271 | 20.4, 16.0 |
+| 16 | CLEAR, step 38,588; health 94 of 100; banked 1442 | 21.7, 14.2 | CLEAR, step 38,814; health 110 of 110; banked 1431 | 20.5, 19.2 |
+| 17 | CLEAR, step 42,431; health 79 of 100; banked 1150 | 49.0, 51.0 | CLEAR, step 44,145; health 80 of 100; banked 1144 | 79.1, 49.4 |
+| 18 | DEATH, step 17,860 (4:57.7), before the first boss's fight, 0 bosses killed; kept 33 of 45 gathered; banked 68 | none | CLEAR, step 40,813; health 111 of 120; banked 1172 | 49.3, 23.7 |
+| 19 | CLEAR, step 39,912; health 78 of 100; banked 1379 | 29.4, 28.6 | CLEAR, step 40,301; health 100 of 100; banked 1375 | 30.6, 33.9 |
+
+| Measure | Main caf5e0f3 | The laying |
+|---|---|---|
+| Rides that clear, of 20 | 17 | 18 |
+| Rides that die, of 20 | 3 | 2 |
+| Health at the Clear (least / median / most) | 22 / 90 / 150 | 80 / 100 / 130 |
+| The same as a share of full health, % | 22 / 88 / 100 | 73 / 100 / 100 |
+| Clears with under half of full health | 2 | 0 |
+| Gold banked at a Clear (least / median / most) | 700 / 1175 / 1512 | 804 / 1167 / 1559 |
+| The first boss's fight in the clears, s | 18.8 / 49.0 / 117.5 | 20.4 / 52.2 / 146.8 |
+| The second boss's fight in the clears, s | 14.2 / 31.3 / 86.0 | 15.4 / 26.7 / 71.0 |
+| Life lost from 1:30 on, the 20 rides together | 1880 | 1748 |
+| First elite dead before 5:00, rides of 20 | 2 | 1 |
+
+- Every death on both sides falls BEFORE the first boss's fight (5:00), with no boss killed; none falls in a
+  boss's fight. Seeds 1 and 3 die on both sides; seed 18 dies on main (4:57.7) and clears on the laying.
+- All 20 rides differ in their steps between the sides: b00cf515 is a mover. The plain rider is NOT worse for
+  it on these 20 starts: 17 clears against 18, and the two boss fights are as long.
+- "Life lost from 1:30 on" is the driver's count from the first elite's arrival (it counts nothing before).
+
+### 3. The bed's gatherer of tests/sim/integration/run-clear.test.ts on the same trees (MEASURED)
+
+A scratch test beside run-clear.test.ts (the same rider `EveryTickRider(seed, true)`, the same wide window and
+start, `bedRun`), three seeds: the two the lead names and the one seated in the file as it stands on all four
+trees. Ridden 2:13 to 2:32 AM.
+
+| Tree | Seed 20261216 | Seed 20261229 | Seed 20261237 (seated in run-clear.test.ts) |
+|---|---|---|---|
+| Main caf5e0f3 alone | CLEAR, step 71,710; fights begun 18,180, 59,601; kills 41,421, 71,478; lowest health 12.75 of 100; end hash f9b1e6ed3aea36a7 | CLEAR, step 52,731; fights begun 18,180, 45,920; kills 27,740, 52,458; lowest health 15.00 of 100; end hash 880eb370ac686e05 | CLEAR, step 54,929; fights begun 18,180, 44,531; kills 26,351, 54,737; lowest health 42.23 of 120; end hash e037f74c1890074f |
+| bbc4c6cd alone | CLEAR, step 71,710; fights begun 18,180, 59,601; kills 41,421, 71,478; lowest health 12.75 of 100; end hash f9b1e6ed3aea36a7 | CLEAR, step 52,731; fights begun 18,180, 45,920; kills 27,740, 52,458; lowest health 15.00 of 100; end hash 880eb370ac686e05 | CLEAR, step 54,929; fights begun 18,180, 44,531; kills 26,351, 54,737; lowest health 42.23 of 120; end hash e037f74c1890074f |
+| b00cf515 alone | DEATH, step 70,914; fights begun 18,180, 61,189; kills 43,009; lowest health 0.00 of 100; end hash 38b3691171524ef0 | DEATH, step 40,922; fights begun 18,180; kills 27,817; lowest health 0.00 of 100; end hash b86ccf7a705fd907 | DEATH, step 50,955; fights begun 18,180, 45,207; kills 27,027; lowest health 0.00 of 110; end hash 3f5328005460295f |
+| The laying (bbc4c6cd + b00cf515) | DEATH, step 70,914; fights begun 18,180, 61,189; kills 43,009; lowest health 0.00 of 100; end hash 38b3691171524ef0 | DEATH, step 40,922; fights begun 18,180; kills 27,817; lowest health 0.00 of 100; end hash b86ccf7a705fd907 | DEATH, step 50,955; fights begun 18,180, 45,207; kills 27,027; lowest health 0.00 of 110; end hash 3f5328005460295f |
+
+- The whole difference is b00cf515's and none of it bbc4c6cd's: bbc4c6cd alone ends each ride with main's end
+  hash, and b00cf515 alone ends each with the laying's.
+- The contract builder's figures of the laying (steps 70,914 and 40,922, one boss of two killed) are met
+  step for step; that the two seeds cleared before (71,710 and 52,731 steps) is now MEASURED on main caf5e0f3.
+- The seated seed 20261237 dies on b00cf515 and on the laying as well, one boss of two killed.
+
+### 4. Which lines of b00cf515 (MEASURED: the rides do not show it)
+
+Seed 20261229 of the gatherer, two halves of b00cf515's 13 files of src, each alone over main:
+
+| Tree | Seed 20261229 |
+|---|---|
+| Main caf5e0f3 with b00cf515's src/sim/enemies/index.ts alone | DEATH, step 42,680; fights begun 18,180; kills 27,817; lowest health 0.00 of 100; end hash ce7edfcf5bcf0ad2 |
+| b00cf515 with main's src/sim/enemies/index.ts (his other 12 files of src alone) | DEATH, step 55,466; fights begun 18,180, 46,370; kills 28,190; lowest health 0.00 of 100; end hash 2b5c878ac74c91ad |
+
+Each half turns the ride to a death by itself, each at a step of its own, so no one line is shown by it. With
+index.ts alone the first boss is killed at the step of the whole b00cf515 (27,817); with the other 12 files
+alone at 28,190 (main: 27,740).
+
+READ (STATED): the gatherer's Clear is a narrow seat. The head of run-clear.test.ts says that 3 of 60 seeds
+end by a Clear and that "the gatherer is the bed's rider and no measure of balance (R50)"; on main his lowest
+health in the three clears above is 12.75 of 100, 15 of 100 and 42.23 of 120 (MEASURED).
+
+### 5. NOT RUN, UNKNOWN
+
+- NOT RUN: any other seed of the gatherer on either side; a bisect of b00cf515 by commit or by hunk; the
+  first step at which a ride of the two sides differs; the plain rider on bbc4c6cd alone or on b00cf515 alone
+  (only on main and on the laying); the whole npm test; a build.
+- UNKNOWN: which line of b00cf515 the gatherer's deaths come from; whether another seed of the gatherer
+  clears on b00cf515.
+
+## RIDERS-BT: (b) O2416, THE RIDERS' OWN CAMPAIGN OF LANDS 1 TO 5, EACH LAND COME TO WITH THE GOLD THE RIDERS BANKED BEFORE IT (8 RIDES AN ATTEMPT, MAIN 57b00891) (Dec 11, 2026, 2:36 AM MT)
+
+The lead's rb8 (b) and rb14 ("Go on with (b) O2416 as you ride it, each land alone"), rb16 ("Your word on
+O2416 (lands 4 and 5) is awaited"). This section is that word, with lands 1 to 3 beside it. No code moved for
+it: the five records and their rows of bots/README.md are all this sha adds beside this file.
+
+One line set right first: the head of RIDERS-BS below says 11:08 PM MT; its commit was made at 11:06 PM and
+mailed at 11:07 PM (the stamp was written before the clock was read; the figures under it stand).
+
+### 1. What was ridden, and on what
+
+- The tree: a986615222edcf8fcfb56b3456fa4199605fcbef, the riders' line over main
+  57b00891ece29f0883179de1aeb3f2093a1a3a6c (the third round), data set 13368c2d699c. NOT main as it stands
+  (caf5e0f3, data 5193a768, the fifth round): the chain was begun before that round landed and a chain is of
+  one data set (`--after` refuses a record of another). Every table's head names main 57b00891.
+- The command, a land at a time, each alone but for what section 4 names:
+  `node bots/campaign.mjs --land N --seeds 8 --jobs 4 --keep 2026-12-10 [--after bots/records/campaign-la(N-1)-13368c2d-2026-12-10.json]`
+  (land 1 without `--after`: a new save). Each land past the first is come to with the gold the riders' own
+  campaign had banked by the end of the land before, read from that land's record, and not the model's.
+- 8 rides an attempt (attempt k rides the k-th run of 8 seeds from seed 0), where the model rides its own
+  count: the PICK of RIDERS-BO, taken so that five lands fit a day; an interval of 8 rides is wide, and every
+  share below stands with its 95% interval.
+- The harm these rows count is that of a test rider who is blind to a wind-up with no mark (the lead's ruling
+  of Dec 6, 2026, 3:56 PM MT); each table says so in its head. No lever is pulled or proposed here.
+- RIDES_WITH is empty; no stored ride, no table of bots/out/ and no MANIFEST moved.
+
+### 2. The five lands (MEASURED; the bands are game-plan/BALANCE.md l.45 to l.48; the model is research/round8/model/balance_model_corrected_output.txt l.11 to l.15)
+
+| Land | Began | Ended | Exit | Wall time, s | Ranks on arrival (the model) | Levels 5 to 9, first attempts together | Word | Gold banked after level 10 | The model, corrected copy | Riders against the model |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 8:27:28 AM | 10:37:48 AM | 0 | 7,816.9 | 0 (0) | 45% (18 of 40 rides, 95% 30.7 to 60.2) | at the edge | 14,858.3 | 15,584 | 95.3% |
+| 2 | 3:44:45 PM | 6:00:49 PM | 0 | 8,161.5 | 14 (14) | 57.5% (23 of 40 rides, 95% 42.2 to 71.5) | met | 33,130.9 | 34,412 | 96.3% |
+| 3 | 6:33:19 PM | 9:25:21 PM | 0 | 10,319.0 | 19 (20) | 55.0% (22 of 40 rides, 95% 39.8 to 69.3) | met | 56,610.7 | 59,155 | 95.7% |
+| 4 | 9:25:21 PM | 11:36:03 PM | 0 | 7,839.8 | 25 (25) | 52.5% (21 of 40 rides, 95% 37.5 to 67.1) | at the edge | 83,906.2 | 87,749 | 95.6% |
+| 5 | 11:36:03 PM | 2:20:40 AM | 0 | 9,874.0 | 30 (31) | 47.5% (19 of 40 rides, 95% 32.9 to 62.5) | at the edge | 117,341.1 | 122,606 | 95.7% |
+
+Land 1 (the table's head: main 57b00891):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA1.1 | 0 | 0 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 100% | 90% or more (l.45) | at the edge | 2 | 0% |
+| LA1.2 | 1183.1 | 4 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA1.3 | 2322.4 | 7 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 100%; the plan's file: 98% | 80 to 100% (l.46) | met | 2 | 0% |
+| LA1.4 | 3801.5 | 10 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 100% | 80 to 100% (l.46) | met | 2 | 0% |
+| LA1.5 | 5181.5 | 10 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 88% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 1.6% |
+| LA1.6 | 6675.6 | 10 | no | 37.5% (3 of 8 rides, 95% 13.7 to 69.4) | 82%; the plan's file: 95% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 0% |
+| LA1.7 | 8020.2 | 11 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 92% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 0.6% |
+| LA1.8 | 9412.6 | 11 | no | 25% (2 of 8 rides, 95% 7.1 to 59.1) | 75% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 9 | 0.9% |
+| LA1.9 | 11201.0 | 12 | no | 12.5% (1 of 8 rides, 95% 2.2 to 47.1) | 80% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 9 | 1.1% |
+| LA1.10 | 12841.5 | 13 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 42% | 25 to 50% (l.48) | at the edge | 5 | 0.4% |
+
+Land 2 (the table's head: main 57b00891):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA2.1 | 14858.3 | 14 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 100% | 90% or more (l.45) | at the edge | 3 | 0% |
+| LA2.2 | 16392.0 | 14 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 100% | 80 to 100% (l.46) | met | 2 | 0% |
+| LA2.3 | 18002.2 | 14 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 98% | 80 to 100% (l.46) | at the edge | 3 | 1.2% |
+| LA2.4 | 19583.2 | 15 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 98%; the plan's file: 100% | 80 to 100% (l.46) | at the edge | 2 | 0% |
+| LA2.5 | 21333.0 | 15 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 98% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 0.8% |
+| LA2.6 | 22977.4 | 16 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 88% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 6 | 1.6% |
+| LA2.7 | 24934.7 | 16 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 95% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 0% |
+| LA2.8 | 26463.7 | 17 | no | 50% (4 of 8 rides, 95% 21.5 to 78.5) | 82% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 7 | 1.1% |
+| LA2.9 | 28529.1 | 18 | no | 25% (2 of 8 rides, 95% 7.1 to 59.1) | 78% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 8 | 1.1% |
+| LA2.10 | 30556.5 | 18 | no | 37.5% (3 of 8 rides, 95% 13.7 to 69.4) | 48% | 25 to 50% (l.48) | met | 5 | 1.4% |
+
+Land 3 (the table's head: main 57b00891):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA3.1 | 33130.9 | 19 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 98%; the plan's file: 100% | 90% or more (l.45) | met | 1 | 0% |
+| LA3.2 | 35139.4 | 20 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 98% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA3.3 | 37056.7 | 20 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 100% | 80 to 100% (l.46) | at the edge | 4 | 0.6% |
+| LA3.4 | 39224.6 | 21 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 98%; the plan's file: 95% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA3.5 | 41391.2 | 21 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 90% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 0% |
+| LA3.6 | 43801.8 | 22 | no | 50% (4 of 8 rides, 95% 21.5 to 78.5) | 92% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 6 | 0.4% |
+| LA3.7 | 46290.8 | 22 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 90% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 0% |
+| LA3.8 | 48281.1 | 23 | no | 37.5% (3 of 8 rides, 95% 13.7 to 69.4) | 68% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 7 | 1.2% |
+| LA3.9 | 50727.7 | 23 | no | 25% (2 of 8 rides, 95% 7.1 to 59.1) | 72% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 12 | 1.6% |
+| LA3.10 | 53606.7 | 24 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 32% | 25 to 50% (l.48) | not met | 3 | 0% |
+
+Land 4 (the table's head: main 57b00891):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA4.1 | 56610.7 | 25 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 95%; the plan's file: 100% | 90% or more (l.45) | met | 1 | 0% |
+| LA4.2 | 58950.7 | 25 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA4.3 | 61180.9 | 26 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 95% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA4.4 | 63546.9 | 26 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 98%; the plan's file: 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA4.5 | 66081.5 | 26 | owned | 50% (4 of 8 rides, 95% 21.5 to 78.5) | 85% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 1.6% |
+| LA4.6 | 68429.1 | 27 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 92%; the plan's file: 88% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 1 | 0% |
+| LA4.7 | 70924.8 | 27 | owned | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 72% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 0% |
+| LA4.8 | 72961.7 | 28 | owned | 12.5% (1 of 8 rides, 95% 2.2 to 47.1) | 65%; the plan's file: 70% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 7 | 0.9% |
+| LA4.9 | 76104.1 | 29 | owned | 12.5% (1 of 8 rides, 95% 2.2 to 47.1) | 57% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 8 | 1.5% |
+| LA4.10 | 79962.0 | 30 | owned | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 45% | 25 to 50% (l.48) | at the edge | 3 | 0% |
+
+Land 5 (the table's head: main 57b00891):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA5.1 | 83906.2 | 30 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 90% or more (l.45) | met | 1 | 0% |
+| LA5.2 | 86674.0 | 31 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 100%; the plan's file: 98% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA5.3 | 89172.0 | 31 | owned | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 100% | 80 to 100% (l.46) | met | 2 | 0% |
+| LA5.4 | 93006.5 | 32 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 98%; the plan's file: 95% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA5.5 | 96011.2 | 32 | owned | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 75% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 0% |
+| LA5.6 | 99172.2 | 33 | owned | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 70%; the plan's file: 82% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 4 | 0.9% |
+| LA5.7 | 102605.5 | 33 | owned | 50% (4 of 8 rides, 95% 21.5 to 78.5) | 70% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 4 | 0.9% |
+| LA5.8 | 105408.9 | 34 | owned | 25% (2 of 8 rides, 95% 7.1 to 59.1) | 62%; the plan's file: 70% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 9 | 1.7% |
+| LA5.9 | 109533.8 | 34 | owned | 12.5% (1 of 8 rides, 95% 2.2 to 47.1) | 50% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 11 | 1.1% |
+| LA5.10 | 113239.9 | 35 | owned | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 38%; the plan's file: 42% | 25 to 50% (l.48) | not met | 2 | 0% |
+
+"Attempts ridden" is how many attempts the level took until every one of the 8 was through or the campaign's
+own rule let it go on; "Share still stuck" is the table's own column. The word of a row is the table's own
+(LR93: met, at the edge, not met), not mine.
+
+### 3. Read against the plan
+
+- LA1.1 against its band (R50): 75% (6 of 8 rides, 95% 40.9 to 92.9) against "90% or more" (l.45): AT THE EDGE (under the band by the
+  share, inside it by the interval), the same word as the table of 20 seeds in RIDERS-BO (85%, 17 of 20). Read
+  on main 57b00891, before B2's successor rounds; the table that R50 names is taken anew after the landing, at
+  the lead's word, not here.
+- The first level of each land (l.45, 90% or more): land 1 75% (at the edge), land 2 75% (at the edge), land 3 100% (met), land 4 100% (met), land 5 100% (met).
+- Levels 5 to 9, the first attempts of the five levels together (l.47, 55 to 85%): land 1 45% (18 of 40 rides, 95% 30.7 to 60.2): at the edge;
+  land 2 57.5% (23 of 40 rides, 95% 42.2 to 71.5): met; land 3 55.0% (22 of 40 rides, 95% 39.8 to 69.3): met; land 4 52.5% (21 of 40 rides, 95% 37.5 to 67.1): at the edge;
+  land 5 47.5% (19 of 40 rides, 95% 32.9 to 62.5): at the edge. In every land the mean hides a slope: levels 5 to 7 are cleared by
+  half or more of the first attempts (but LA1.6, 37.5%), level 8 by half or fewer and level 9 by a quarter or fewer (level 9: land 1 12.5%, land 2 25%, land 3 25%, land 4 12.5%, land 5 12.5%), and those two levels take the most attempts.
+- The lord's level (l.48, 25 to 50%): land 1 62.5% (at the edge; the model 42%); land 2 37.5% (met; the model 48%); land 3 87.5% (not met; the model 32%); land 4 75% (at the edge; the model 45%); land 5 87.5% (not met; the model 38%).
+  Where the riders stand over the band the rider has come to the lord with the ranks that levels 8 and 9
+  made him buy on the way (attempts there bank gold too): he comes to LA3.10 with 24 ranks where the land was
+  come to with 19. WHY the lords of lands 3 and 5 fall to 7 of 8 first attempts is UNKNOWN
+  beyond that: no ride of them was read step by step.
+- Gold: the riders bank less than the model by every land's end, by a near-constant share
+  (land 1 95.3%, land 2 96.3%, land 3 95.7%, land 4 95.6%, land 5 95.7% of the model's), so the ranks on arrival are
+  the model's or one under (land 2: 14 against 14, land 3: 19 against 20, land 4: 25 against 25, land 5: 30 against 31).
+  The answer to O2416's question (does a rider who carries his own gold come to a land weaker than the
+  model's): by one rank at most over five lands, at 8 rides an attempt.
+- Not read from these tables: how hard a level is for a player (the rider is blind to a wind-up with no mark),
+  and anything of lands 6 to 8 (not ridden).
+
+### 4. How it was ridden: times, what ran beside, what failed
+
+- Wall times (the campaign's own count, pauses in it): land 1 8:27:28 AM to 10:37:48 AM, 7,816.9 s, exit 0; land 2 3:44:45 PM to 6:00:49 PM, 8,161.5 s, exit 0; land 3 6:33:19 PM to 9:25:21 PM, 10,319.0 s, exit 0; land 4 9:25:21 PM to 11:36:03 PM, 7,839.8 s, exit 0; land 5 11:36:03 PM to 2:20:40 AM, 9,874.0 s, exit 0.
+  Land 1 was begun by hand; land 2 and the failed first try of land 3 by one script; lands 3, 4 and 5 one
+  after another by a second.
+- A FAILED FIRST TRY of land 3: begun 6:00:59 PM, it died at 6:31:20 PM with "LA3.5, attempt 2: the share 1/4 did
+  not end well: no table is made." Cause UNKNOWN (the share's own error was not kept); the same attempt went
+  through on the ride begun 6:33:19 PM (6 of 8 cleared), which is the one in the table. Nothing was changed
+  between the two, and attempt 1 of LA3.1 to LA3.5 gave the same clears and the same gold on both (MEASURED
+  from the two logs: 8, 8, 5, 8, 7 of 8; 33,131 to 41,391 gold banked before).
+- The campaign stood still by SIGSTOP three times, for tests that had to run alone: 7:48:56 to 8:13:57 PM
+  (25 min 1 s, land 3), 9:25:32 to 9:30:33 PM (5 min 1 s, land 4), 11:02:46 to 11:05:31 PM (2 min 45 s,
+  land 4). A pause moves wall time alone: the rides read no clock.
+- Run beside the rides, so the wall times above are not clean measures of speed: the stepping of the stored
+  rides for RB15 (8:54 to 9:12 PM) and for the landing builder's line (9:52 to 9:54 PM), `node tools/picks.mjs
+  --check` twice, a vitest of one file (9:16 PM), two named tests (10:48 and 10:52 PM), one `tools/picks.mjs`
+  writing. During the first pause the six stored rides were recorded on the fifth round's join in another
+  worktree (RIDERS-BR). Beside land 5, from 12:33 AM to its end: the scratch rides of RIDERS-BU and RIDERS-BV
+  in two other worktrees (the lead's rb18, rb19, rb21), up to eight rides at once on four cores, so land 5's
+  wall time is slowed by them. What ran beside lands 1 and 2 is not whole in my notes: UNKNOWN, and no wall time of
+  theirs is offered as a measure of speed either. The rides' results do not depend on it (each ride is its
+  seed's): STATED, and MEASURED only as far as the two tries of land 3 agree.
+- The records: bots/records/campaign-la1-13368c2d-2026-12-10.json to campaign-la5-13368c2d-2026-12-10.json
+  (records, not fixtures: no test and no code reads them; `--after` refuses them on a main of another data set).
+
+### 5. NOT RUN, NOT DONE
+
+- NOT RUN on this sha: the whole npm test, the whole build, the gate. What ran on it is in the mail's line
+  and under this list.
+- NOT DONE: the campaign on main caf5e0f3 (the stored rides and the tables are taken anew once, after the
+  landing, at the lead's GO: rb10, rb13); lands 6 to 8; any reading of a ride step by step; 20 rides an
+  attempt.
+- The four scratch tables of (d) O2553 and its five picks stay in my record (rb14), not stored.
+- RAN ALONE (no ride alive) on the tree of this sha less these four lines, 2:36:59 to 2:39:13 AM MT Dec 11:
+  `npx tsc --noEmit` exit 0; vitest of the 13 files of RIDERS-BS (ten of tests/bots, three of tests/tools):
+  13 files passed, 253 of 253 tests; `node tools/picks.mjs --check` exit 0 (3446 picks in 745 files, work/PICKS.md
+  not written); `node tools/skips.mjs --check` exit 0 (PASS).
+
+## RIDERS-BU: THE LEAD'S rb18 AND rb19, THE FIRST ELITE OF LA1.1 AND WHAT A FIRST DEFEAT BANKS (O2980): A MEASURE, NO CURE (Dec 11, 2026, 2:36 AM MT)
+
+The lead's rb18 (12:27 AM MT Dec 11): "for each rider kind you hold that plays as a new player might ... when
+the first elite arrives and when it dies, when the first chest is opened, what is gathered by 5:00 term by
+term ..., and what a death in the first bosss fight banks; least, median, most. THEN SAY, with the measure
+behind it: is the lateness of the first elites death the riders ... or the games ... No cure, no setting moved."
+The measure was mailed at 12:57 AM MT Dec 11, one part of it withdrawn at 1:25 AM (section 5) and ridden again
+with the lead's rb19 (a weaving rider), mailed at 1:42 AM (the clock read 1:41 AM); this section holds the tables. Nothing of it is committed but this
+text: no code, no table of bots/out/, no stored ride and no setting moved.
+
+### 1. What was ridden (MEASURED)
+
+- Main caf5e0f39584da7758476ae93e2bed3e05424660, data set 5193a76820d3, LA1.1, no upgrades, a fresh save, the
+  starting numbers 0 to 11 (the core math builder's twelve), started as bots/ starts a ride (`runCommand` of
+  bots/command.ts with `--level LA1.1 --seeds 12 --rider none`), by a scratch driver that wraps each sim's
+  `step` and reads its events and its state; 12 rides a column, 0 failures. The driver is not in the tree.
+- The rider kinds that play as a new player might: ONE. `none` and `expected` start alike on a fresh save at
+  LA1.1 (no rank is owned), so they are one rider here; `all` owns every rank and is no new player. That rider
+  gathers the nearest free loose thing first, fights an elite only when nothing free is in sight (the PICK of
+  bots/policy.ts l.649), opens a chest at the touch, and is blind to a wind-up with no mark.
+- SCRATCH PROBES of mine, none a rider of bots/, none committed. HUNT: bots/policy.ts with one line added in
+  `goalOf`, so that an elite in sight is fought before anything loose is gathered; the mind steers as ever.
+  The others take the STEERING alone from the mind, from the first elite's arrival to its death (every other
+  input, and the steering before and after, is the rider none's), on the grid of STEER_GRID at a whole tilt:
+  CHARGE rides straight at it and holds 0.5 to 1 L off its body, heeding nothing; WEAVE does the same and
+  rides out of the elite's marks (the lead's rb19), or out of every enemy's mark; the last WEAVE takes, each
+  step, of sixteen headings and standing still, the place 0.75 L ahead that no enemy's mark reaches by the
+  rider's own margin and no body touches, nearest a ring about the elite. It reads every mark at once, with no
+  reaction draw, as no rider of BALANCE.md does.
+- The rides ran beside the campaign of land 5 (12:36 AM to 1:40 AM MT Dec 11); every figure is in game
+  seconds, none in wall time. NOT RUN: rider `all`, any other level, a second data set, any test of the tree.
+
+### 2. The rider of bots/ beside the HUNT probe (MEASURED; least / median / most over the rides named)
+
+| Measure (least / median / most) | Rider `none` of bots/ | HUNT probe (scratch) |
+|---|---|---|
+| First elite arrives | 1:30.0 in 12 of 12 | 1:30.0 in 12 of 12 |
+| First elite dies, s (rides in which it died) | 218.0 / 365.3 / 541.3 (10 rides) | 177.1 / 320.8 / 525.6 (10 rides) |
+| First elite dead before 5:00 | 1 of 12 | 3 of 12 |
+| Second elite (arrives 3:00.0) dead before 5:00 | 3 of 12 | 7 of 12 |
+| First chest opened, s | 209.9 / 300.5 / 316.9 (10 rides) | 206.8 / 277.3 / 300.6 (11 rides) |
+| First chest opened before 5:00 | 2 of 12 | 7 of 12 |
+| Rides dead before 5:00 | 2 of 12 | 3 of 12 |
+| By 5:00, coins | 2 / 12 / 28 | 0 / 11 / 19 |
+| By 5:00, breakables | 4 / 14 / 24 | 2 / 13 / 34 |
+| By 5:00, pouches | 0 / 0 / 10 | 0 / 10 / 20 |
+| By 5:00, purses | 0 / 0 / 0 | 0 / 0 / 0 |
+| By 5:00, elite chests | 0 / 0 / 150 | 0 / 60 / 120 |
+| By 5:00, gathered in all | 13 / 23 / 201 | 3 / 90 / 172 |
+| A death at the first boss's warning banks | 69 / 77 / 210 (10 rides) | 62 / 127 / 189 (9 rides) |
+| That bank under 160 (the cheapest rank); under 280 (BALANCE.md l.113) | 9 of 10; 10 of 10 | 8 of 9; 9 of 9 |
+| First elite in sight, % of its time by 5:00 | 80 / 94 / 98 | 83 / 97 / 100 |
+| Rider within 3 L of its body, % of its time by 5:00 | 7 / 14 / 34 | 7 / 19 / 64 |
+| Damage the first elite takes a second by 5:00 | 0.0 / 1.3 / 8.1 | 0.1 / 1.5 / 10.7 |
+| Damage the knight deals a second to all bodies, 1:30 to 5:00 | 19.5 / 68.8 / 113.7 | 18.0 / 79.2 / 111.7 |
+| 718.25 over that, s | 6.3 / 11.2 / 36.9 | 6.4 / 9.6 / 40.0 |
+
+"By 5:00" rows are of the rides alive at the first boss's warning. A death there banks the kept share of what
+was gathered, the bonus of the two quarters passed and the floor (src/sim/field/index.ts l.700 to l.725).
+The core math builder's twelve rides agree with these in every figure he mailed (the two deaths at 147.5 s and
+223.0 s, the kills at 200 s and 215 s, the chests at 209.9 s and 256.4 s, 69 / 77 / 210 banked) but one: he
+says under 160 in 8 of 10; seed 5 banks 141, so 9 of 10 here.
+
+### 3. Each ride of the rider `none` (MEASURED)
+
+| Seed | End (clock, banked) | Weapons at 1:30 | First elite dies | Second elite dies | First chest opened (from) | By 5:00: coins / breakables / pouches / purses / elite chests = gathered | A death at 5:00 banks (kept + quarters + floor) | First elite by 5:00: damage taken; in sight; within 3 L; mean distance | Knight deals a second, 1:30 to 5:00 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | clear 10:00.0, 1105 | greatsword 2, longbow 2, censer 1, knight_lance 1 | 9:01.3 | 7:29.2 | 5:16.9 (boss) | 9 / 6 / 0 / 0 / 0 = 15 | 71 (11 + 50 + 10) | 169; 96%; 11%; 6.0 L | 51.1 |
+| 1 | death 3:43.0, 63 | greatsword 2, fireball 2, blight_curse 3 | 3:38.0 | 3:41.8 | none | died before | - | 716; 94%; 20%; 5.4 L | 104.8 |
+| 2 | clear 10:00.0, 1102 | greatsword 1, knight_lance 3, spiked_flail 2 | 6:10.5 | 5:40.5 | 5:00.4 (boss) | 7 / 15 / 0 / 0 / 0 = 22 | 76 (16 + 50 + 10) | 70; 81%; 9%; 7.3 L | 42.3 |
+| 3 | death 2:27.5, 18 | greatsword 1, fireball 2, spiked_flail 3 | never | not come | none | died before | - | 468; 98%; 34%; 4.1 L | 94.5 |
+| 4 | clear 10:00.0, 1512 | greatsword 2, blight_curse 1, spiked_flail 5 | 5:05.1 | 3:20.0 | 3:29.9 (elite) | 28 / 13 / 10 / 0 / 150 = 201 | 210 (150 + 50 + 10) | 518; 97%; 25%; 4.9 L | 113.7 |
+| 5 | clear 10:00.0, 1227 | greatsword 2, spiked_flail 3, knight_lance 1 | 6:56.4 | 3:35.0 | 4:16.4 (elite) | 15 / 24 / 10 / 0 / 60 = 109 | 141 (81 + 50 + 10) | 311; 95%; 16%; 5.4 L | 89.7 |
+| 6 | clear 10:00.0, 1175 | greatsword 1, longbow 4, frost_horn 1 | 5:17.9 | 5:08.9 | 5:00.5 (boss) | 16 / 23 / 0 / 0 / 0 = 39 | 89 (29 + 50 + 10) | 373; 92%; 11%; 6.0 L | 86.5 |
+| 7 | clear 10:00.0, 1024 | greatsword 3, knight_lance 1, blight_curse 1 | 7:30.1 | 5:18.1 | 5:00.5 (boss) | 14 / 17 / 0 / 0 / 0 = 31 | 83 (23 + 50 + 10) | 238; 83%; 14%; 6.9 L | 50.5 |
+| 8 | clear 10:00.0, 1255 | greatsword 4, iron_bulwark 2, longbow 1 | 5:14.9 | 5:08.6 | 5:00.5 (boss) | 16 / 4 / 0 / 0 / 0 = 20 | 75 (15 + 50 + 10) | 559; 98%; 15%; 5.1 L | 86.9 |
+| 9 | clear 10:00.0, 700 | greatsword 1, censer 1, knight_lance 2 | never | never | 5:02.2 (boss) | 9 / 4 / 0 / 0 / 0 = 13 | 69 (9 + 50 + 10) | 6; 83%; 11%; 7.4 L | 19.5 |
+| 10 | clear 10:00.0, 1100 | greatsword 1, knight_lance 2, iron_bulwark 2 | 6:00.2 | 5:20.2 | 5:00.2 (boss) | 11 / 13 / 0 / 0 / 0 = 24 | 78 (18 + 50 + 10) | 129; 80%; 7%; 7.3 L | 40.9 |
+| 11 | clear 10:00.0, 1061 | greatsword 2, knight_lance 1, censer 1 | 7:01.8 | 6:11.8 | 5:01.8 (boss) | 2 / 16 / 0 / 0 / 0 = 18 | 73 (13 + 50 + 10) | 15; 95%; 13%; 6.3 L | 21.7 |
+
+### 4. Each ride of the HUNT probe (MEASURED)
+
+| Seed | End (clock, banked) | Weapons at 1:30 | First elite dies | Second elite dies | First chest opened (from) | By 5:00: coins / breakables / pouches / purses / elite chests = gathered | A death at 5:00 banks (kept + quarters + floor) | First elite by 5:00: damage taken; in sight; within 3 L; mean distance | Knight deals a second, 1:30 to 5:00 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | clear 10:00.0, 1129 | greatsword 2, longbow 2, censer 1, knight_lance 1 | 8:45.6 | 5:20.8 | 5:00.6 (boss) | 8 / 34 / 0 / 0 / 0 = 42 | 91 (31 + 50 + 10) | 230; 100%; 17%; 5.2 L | 59.1 |
+| 1 | death 3:50.5, 106 | greatsword 2, fireball 2, blight_curse 3 | 3:25.6 | 3:43.0 | 3:41.7 (elite) | died before | - | 708; 93%; 26%; 4.9 L | 105.6 |
+| 2 | clear 10:00.0, 1097 | greatsword 1, knight_lance 3, spiked_flail 2 | 5:29.4 | 4:39.7 | 4:53.8 (elite) | 7 / 13 / 10 / 0 / 60 = 90 | 127 (67 + 50 + 10) | 102; 83%; 16%; 6.7 L | 52.6 |
+| 3 | death 2:33.2, 46 | greatsword 1, fireball 2, spiked_flail 3 | never | not come | none | died before | - | 677; 98%; 52%; 3.3 L | 101.2 |
+| 4 | death 3:57.9, 173 | greatsword 2, blight_curse 1, spiked_flail 5 | 2:57.1 | 3:43.3 | 3:26.8 (elite) | died before | - | 708; 100%; 64%; 2.9 L | 106.5 |
+| 5 | clear 10:00.0, 1247 | greatsword 2, spiked_flail 3, knight_lance 1 | 5:21.6 | 3:25.3 | 3:52.7 (elite) | 18 / 15 / 10 / 0 / 60 = 103 | 137 (77 + 50 + 10) | 376; 98%; 30%; 4.5 L | 98.3 |
+| 6 | clear 10:00.0, 1154 | greatsword 1, longbow 4, frost_horn 1 | 4:17.0 | 3:55.0 | 4:10.0 (elite) | 19 / 13 / 20 / 0 / 120 = 172 | 189 (129 + 50 + 10) | 703; 99%; 27%; 4.7 L | 111.7 |
+| 7 | clear 10:00.0, 1029 | greatsword 3, knight_lance 1, blight_curse 1 | 5:20.1 | 4:18.6 | 4:37.3 (elite) | 11 / 13 / 10 / 0 / 60 = 94 | 130 (70 + 50 + 10) | 225; 97%; 13%; 5.6 L | 60.0 |
+| 8 | clear 10:00.0, 1264 | greatsword 4, iron_bulwark 2, longbow 1 | 5:02.7 | 3:57.2 | 4:08.3 (elite) | 18 / 2 / 10 / 0 / 60 = 90 | 127 (67 + 50 + 10) | 593; 100%; 21%; 4.2 L | 107.9 |
+| 9 | clear 10:00.0, 741 | greatsword 1, censer 1, knight_lance 2 | never | never | 5:00.1 (boss) | 8 / 3 / 0 / 0 / 0 = 11 | 68 (8 + 50 + 10) | 25; 86%; 13%; 7.0 L | 18.0 |
+| 10 | clear 10:00.0, 1085 | greatsword 1, knight_lance 2, iron_bulwark 2 | 5:50.6 | 5:07.0 | 5:00.6 (boss) | 11 / 13 / 0 / 0 / 0 = 24 | 78 (18 + 50 + 10) | 247; 96%; 15%; 5.5 L | 49.7 |
+| 11 | clear 10:00.0, 1066 | greatsword 2, knight_lance 1, censer 1 | 6:50.5 | 5:30.5 | 5:00.5 (boss) | 0 / 3 / 0 / 0 / 0 = 3 | 62 (2 + 50 + 10) | 22; 88%; 7%; 7.8 L | 20.5 |
+
+### 5. The probes that steer at the first elite (MEASURED; 12 rides a column)
+
+| Measure (least / median / most) | CHARGE | WEAVE, out at the first elite's marks (the lead's rb19) | WEAVE, out at every enemy's mark | WEAVE out of marks and out of touch, ring 0.7 to 1.0 L | the same, ring 1.2 to 1.6 L |
+|---|---|---|---|---|---|
+| Rides dead before 5:00 | 12 of 12 | 11 of 12 | 12 of 12 | 5 of 12 | 3 of 12 |
+| Rides that clear | 0 of 12 | 0 of 12 | 0 of 12 | 7 of 12 | 9 of 12 |
+| First elite dead before 5:00 | 1 of 12 | 1 of 12 | 0 of 12 | 10 of 12 | 10 of 12 |
+| First elite dies, s | 116.2 / 116.2 / 116.2 (rides: 1) | 117.0 / 117.0 / 117.0 (rides: 1) | none (rides: 0) | 117.7 / 128.9 / 192.3 (rides: 10) | 128.3 / 143.5 / 185.4 (rides: 10) |
+| From its arrival to its death, s | 26.2 / 26.2 / 26.2 | 27.0 / 27.0 / 27.0 | none | 27.7 / 38.9 / 102.3 | 38.3 / 53.5 / 95.4 |
+| Second elite dead before 5:00 (fought by the rider none) | 0 of 12 | 1 of 12 | 0 of 12 | 6 of 12 | 7 of 12 |
+| First chest opened, s | 119.8 / 119.8 / 119.8 (rides: 1) | 117.2 / 117.2 / 117.2 (rides: 1) | none (rides: 0) | 123.9 / 139.7 / 196.8 (rides: 9) | 128.8 / 155.0 / 193.6 (rides: 10) |
+| First chest opened before 5:00 | 1 of 12 | 1 of 12 | 0 of 12 | 9 of 12 | 10 of 12 |
+| Life lost to the first elite's touch (no mark) | 0 / 0 / 0 | 10 / 30 / 50 | 20 / 55 / 90 | 0 / 15 / 50 | 0 / 5 / 30 |
+| Life lost to its marked attacks (Heavy Cleave) | 0 / 0 / 40 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| Life lost to other bodies, from 1:30 to the ride's end | 65 / 98 / 120 | 45 / 68 / 97 | 15 / 38 / 60 | 45 / 102 / 180 | 55 / 108 / 195 |
+| By 5:00 gathered in all | none (rides: 0) | 166 / 166 / 166 (rides: 1) | none (rides: 0) | 84 / 169 / 366 (rides: 7) | 96 / 178 / 350 (rides: 9) |
+| A death at the first boss's warning banks | none (rides: 0) | 184 / 184 / 184 (rides: 1) | none (rides: 0) | 123 / 186 / 334 (rides: 7) | 132 / 193 / 322 (rides: 9) |
+| That bank under 160; under 280 | 0 of 0; 0 of 0 | 0 of 1; 1 of 1 | 0 of 0; 0 of 0 | 3 of 7; 6 of 7 | 2 of 9; 8 of 9 |
+| Hits on the first elite cut by its guard, % (by 5:00) | 2 / 4 / 6 | 2 / 4 / 5 | 2 / 4 / 10 | 2 / 5 / 8 | 4 / 5 / 7 |
+| Damage the guard kept off it (by 5:00) | 11 / 57 / 108 | 14 / 28 / 70 | 13 / 29 / 51 | 54 / 131 / 196 | 52 / 164 / 254 |
+
+A FAULT OF MINE, set right before these rows: the CHARGE figures of my mail of 12:57 AM MT Dec 11 were ridden
+with a tilt of 1 where a whole tilt is STEER_GRID (bots/policy.ts l.1093), so that knight rode at the least
+speed (1.0 L a second in a trace, against the elite's 2.4) and could not get away. Those figures and the
+sentence built on them ("the game's is the greater") were WITHDRAWN by mail at 1:25 AM and went to no one (the
+lead's rb20). Every row above is ridden with the steering right (4.0 L a second in a trace). The rider none
+and HUNT were never touched by the fault: there the mind steers and the driver only watches.
+
+### 6. The reading
+
+- NOT the health against the damage (MEASURED): the whole starter build's damage a second would empty 718.25
+  in the seconds of the last row of section 2, were all of it to land on the elite.
+- The damage does not LAND on it under the rider of bots/ (MEASURED): the elite is in sight nearly all its
+  time, the rider is within 3 L of it a small share of that time, and what it takes a second is a small part
+  of what the knight deals.
+- THE LATENESS IS THE RIDER'S (MEASURED): the weaving probe that keeps out of marks and out of touch kills
+  the first elite before 5:00 in 10 and 10 of 12, with the same starter builds, and opens the first chest at a
+  median of 139.7 s and 155.0 s (the plan: about two minutes). The rider of bots/ gathers first (HUNT, which
+  only fights first, lifts 1 to 3 of 12) and keeps off.
+- Reading the marks is not what it takes (MEASURED): the marks cost a knight who reads them nothing or
+  nearly; the touch, the elite's and the crowd's, has no mark and kills CHARGE and both plain WEAVES.
+- THE GAME'S part (MEASURED): the Captain's frontal guard (READ: game-plan/ENEMIES-behaviours.md l.163 and
+  ENEMIES-elites.md l.35, a direct frontal hit is cut to half while he moves, rallies and winds up) cut the
+  share of hits in the last rows of section 5; and the weaver pays the crowd in life: more of its rides are
+  dead before 5:00 than the rider none's.
+- STILL TRUE with the elite dead in time (MEASURED): a death at the first boss's warning banks under 280 in
+  14 of 16 weaving rides (game-plan/BALANCE.md l.113 and l.757 say at least 280).
+- READ, not measured (STATED): research/round8/model/balance_model_corrected.py l.596 to l.610 takes the
+  single-target damage x ELITE_EFF off the first elite in EVERY second from its arrival, and both elites are
+  dead by 5:00 in its 200 runs (the core math builder's figure, his and not mine).
+- UNKNOWN: a real player. No cure is proposed and no setting was moved.
+
 ## RIDERS-BS: THE WORD `--seed-from K` OF bots/run.mjs (ROW O2938); A RIDE'S WAVE CLOCK AND GOLD IN run.json (ROW O2964); THE PICKS LAID (THE LEAD'S RB16) (Dec 10, 2026, 11:08 PM MT)
 
 The lead's RB16 (9:41 PM MT): "Your pick (the main a tree holds is the newest commit of mains first line of
