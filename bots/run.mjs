@@ -29,10 +29,13 @@ function commit() {
   }
 }
 
+/** How long a word of git may take, in ms: one of them asks the remote where main stands (bots/main-held.ts, FAR) and waits on the net; a word that takes longer says nothing. This command's own wait: it reaches neither a rule nor a pixel. */
+const GIT_WAIT_MS = 30_000;
+
 /** One word of git, or '' when git does not say. The head's line on the main this tree holds and the last commit of each module is read by it (bots/main-held.ts, rulesLine). */
 function gitWord(...words) {
   try {
-    return execFileSync('git', words, { cwd: ROOT, encoding: 'utf8' }).trim();
+    return execFileSync('git', words, { cwd: ROOT, encoding: 'utf8', timeout: GIT_WAIT_MS }).trim();
   } catch {
     return '';
   }
