@@ -47,7 +47,8 @@
 //     the card's whole time ends the lane's length from the origin; a strike cut short ends on the lane,
 //     no further than it had come and one step's share;
 //   l.208, "Move the front of a 0.75 L deep hurtbox along the lane, using the full width and clipping its
-//     rear edge at the locked origin": on every step of the strike until its hit the body has one lane
+//     rear edge at the locked origin": on every step of the strike until its hit (landed, or turned by a
+//     carried shield: the landed hit of nothing, row O2717) the body has one lane
 //     of the card and after its hit none (the lane hits once and leaves the list at that step's
 //     clean-up, READ in src/sim/rider/words.ts, spend); the lane's mark is a rectangle of
 //     the lane's width whose leading edge is the front, whose rear edge is never behind the origin, no
@@ -241,8 +242,8 @@ interface Seen {
   gone: Set<string>;
   /** The clauses' finds, each a line. */
   unhit: string[]; stray: string[];
-  /** The steps a carried shield turned the Ram on, each with the weapon that said the block: told, asked by no clause. */
-  shield: string[];
+  /** The steps a carried shield turned the Ram on, each with the weapon that said the block: told; and each as the step and the lane's body, by which a lane is read as spent (the clause of the strike's front). */
+  shield: string[]; turns: { tick: number; from: number }[];
 }
 
 /** True where a push waits in a body's status (the contract's SharedStatus.push), read by its three keys. */
@@ -256,7 +257,7 @@ const IN_CARD: readonly string[] = ['tell', 'strike', 'recover'];
 /** The real modules with the watch on their doors. It calls the real ones with what it was given and writes nothing of the state. */
 function watched(): { modules: Modules; seen: Seen } {
   const real = buildModules();
-  const seen: Seen = { charges: [], beats: [], hurts: [], bodies: new Map(), most: NONE, mostAll: NONE, held: NONE, last: NONE, landed: NONE, other: NONE, blocked: NONE, safe: NONE, gone: new Set(), shield: [], unhit: [], stray: [] };
+  const seen: Seen = { charges: [], beats: [], hurts: [], bodies: new Map(), most: NONE, mostAll: NONE, held: NONE, last: NONE, landed: NONE, other: NONE, blocked: NONE, safe: NONE, gone: new Set(), shield: [], turns: [], unhit: [], stray: [] };
   const open = new Map<number, Charge>();
   const known = new Set<number>();
   /** The knight's place before he moved on this step, and as the enemies moved; the bodies a push waited on as they moved. */
@@ -354,6 +355,7 @@ function watched(): { modules: Modules; seen: Seen } {
           // (A carried weapon's shield turns one to nothing and says its beat `block`: src/sim/weapons/index.ts, block.)
           else if (sent.slice(from).some((e) => e.type === 'weaponFired' && e.beat === 'block')) {
             seen.blocked += ONCE;
+            seen.turns.push({ tick, from: l.owner });
             seen.shield.push(`the step ${tick}, by ${sent.slice(from).flatMap((e) => (e.type === 'weaponFired' && e.beat === 'block' ? [e.weapon] : [])).join(' and ')}`);
           }
           else seen.unhit.push(`the step ${tick}: the knight stands ${fromBox(him, him, l.hurt)} from what hurts of the live lane ${l.hz} of the body ${l.owner}; his reach is ${REACH}, his safety ran to ${safe}, and no hit is told on this step (told in the taking: ${sent.slice(from).map((e) => (e.type === 'weaponFired' ? `${e.weapon} ${e.beat}` : e.type)).join(', ') || 'nothing'}; the model's way ${state.meta.start.modelWay === true ? 'on' : 'off'})`);
@@ -526,12 +528,14 @@ describe.each(RIDES)(`the Ram of ${ID} beside a knight who $how, seed $seed`, ({
     }), 'a strike that is not a straight advance');
   });
 
-  it('l.208, "Move the front of a 0.75 L deep hurtbox along the lane, using the full width and clipping its rear edge at the locked origin": on every step of the strike until its hit the body has one lane of the card and after its hit none; the lane\'s mark is a rectangle of the lane\'s width whose leading edge is the front, its rear edge never behind the origin, no nearer the front than the card\'s depth or the origin, no further than that and one step\'s share; and what hurts lies in it', () => {
+  it('l.208, "Move the front of a 0.75 L deep hurtbox along the lane, using the full width and clipping its rear edge at the locked origin": on every step of the strike until its hit, landed or turned by a carried shield, the body has one lane of the card and after it none; the lane\'s mark is a rectangle of the lane\'s width whose leading edge is the front, its rear edge never behind the origin, no nearer the front than the card\'s depth or the origin, no further than that and one step\'s share; and what hurts lies in it', () => {
     none(charges.flatMap((c) => rowsOf(c, 'strike').flatMap((r) => {
       const who = `the body ${c.id}, the step ${r.tick} of its strike`;
       const live = r.lanes.filter((l) => l.phase !== 'spent');
-      // (The lane hits once: after its hit it is spent, and gone from the list at that step's clean-up.)
-      const hit = seen.hurts.some((h) => h.from === c.id && h.tick >= first(c).tick && h.tick < r.tick);
+      // (The lane hits once: after its hit it is spent, and gone from the list at that step's clean-up. A hit a
+      // carried shield turned is the landed hit of nothing and spends the lane as one that landed: the lead's
+      // ruling of Dec 10, 2026, 9:53 AM MT, row O2717; src/sim/rider/index.ts, takeHits.)
+      const hit = [...seen.hurts, ...seen.turns].some((h) => h.from === c.id && h.tick >= first(c).tick && h.tick < r.tick);
       if (r.lanes.length !== (hit ? NONE : ONCE)) return [`${who}: ${r.lanes.length} lanes of the card${hit ? ', after its hit' : ''}`];
       if (live.length === NONE) return [];
       const l = live[NONE]!;

@@ -1,196 +1,425 @@
 # J, the bosses (boss_builder): reports, newest on top
 
-## J 131: NO MOVER, TESTS ALONE: THE SEEDS OF TWO OF MY TESTS FOUND ANEW OVER THE ENEMIES' BUILDER'S f6d80445
+## J 130: A FILE OF LAND 8 IS READ BY ITS FILE IN THE GIANTS' MARKS TEST (THE LANDING BUILDER'S lb-98)
 
-WRITTEN 7:19 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-wayout-seeds, one
-commit over the enemies' builder's f6d804452c1d51a3811ff239b7b71edd3d46bd25 (agent/enemies-boxes, main
-caf5e0f3 merged in it once). Never rebased, never forced. By the lead's bb50 (3), 7:00 PM: "a new search of
-starting numbers, never a softer clause; ONE head over f6d80445, the tests numbers and your record alone, for
-the sixth round". This record on this head stands over J 120: J 121 to J 130 lie on my other heads.
+WRITTEN 6:29 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-la4-marks, this
+commit over f0b76724 (J 126). A test and this record alone: no line of the game is touched. NO MOVER.
+Never rebased, never forced.
 
-### WHAT WAS RED ON f6d80445 (3 clauses of 2 files, both mine)
+THE RED (the landing builder, 6:13 PM MT; measured again here on main caf5e0f3 + f0b76724, log
+/tmp/q18/gmf-red.log): tests/sim/boss/giant-marks-free.test.ts, clause 3, 2 red of 19: LA8.4, fight 0, seed
+20261202 (4 lines) and seed 20261203 (5 lines), each "enemy_la8_marble_acolyte ... stands 0.8 L (or 1.6 L)
+off the nearest told mark". On f0b76724 alone the file was 19 of 19.
 
-- tests/sim/boss/wayout-real-reader.test.ts, 2 of 2 (l.144, l.186): each ride no longer met its lock.
-- tests/sim/boss/land-rule-stored.test.ts, 1 of 4 (l.330, "expected 0 to be greater than 0", the fights
-  seen): named to me by the enemies' builder at 7:12 PM.
+THE CAUSE: THE TEST'S, NOT THE GAME'S. Main holds since my head was cut the land's rule for the called of
+Land 8 (src/sim/enemies/formation.ts, `called`; the keeper's row O2391; the lead's bb15): the Giant Marble
+Acolyte's card says by name (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219) "the six arrive in files
+of up to three, 0.80 L apart", and the rule's owner's PICK sets the first of a file on its mark and the
+others behind it, outside the wall. My clause 3 read every helper against a told mark and so named the
+second and third of a file as off their marks. Every mark told was a free place in both rides (42 of 42).
 
-Neither is a fault of the rules. Each test rides a real ride found by a search, and says in its head that a
-change of the enemies moves such a ride and that the mend is a new search. His head moves the enemies.
+THE CURE (the test alone): the first body of a file (the one farthest along the file's bearing among those
+born with it) is held to a told mark as every helper is; each other body of the file is held to stand
+straight behind its first, against the bearing. How far apart is the rule's own and is not read.
 
-### THE SEARCH AND WHAT IT FOUND
+RAN: the file on main caf5e0f3 + f0b76724 with the cure: 19 of 19 (LA8.4: 2 helpers on marks and 4 behind
+them, seed 20261202; 6 and 5, seed 20261203; log /tmp/q18/gmf-green.log); tsc 0 there; the file on this
+head alone: 19 of 19 (no file is set there: 0 behind). NOT RAN: any other file; the stored rides (no line
+of the game moved).
 
-wayout-real-reader: the same two fights (the first plain and the first stronger Warlord of the data), each
-seed on from the bed's first tried in turn until the whole clause held.
-- The Muster Line (the stronger): seeds on 0 to 5 no; 6 HOLDS. It was 15.
-- The Reave (the plain): seeds on 0 to 59 the way out was never refused with the Reave told; 62 was refused
-  once, with no attack named; 124 HOLDS. It was 20.
-- Read beside it, the same on main and on his head: the plain Warlord tells a Reave 1 to 8 times in a level
-  and the way out is refused 0 to 2 times a ride, so a lock under a told Reave is a rare ride. The clause is
-  not softened for it.
+## J 126: THE OUTRIDER FORK TELLS NO ENTRY MARK WHERE A GUARD CANNOT STAND (O2753 FOR LAND 4). NO MOVER
 
-land-rule-stored: the ride made on the data's first level with a carrier giant.
-- At the bed's first seed the kiter dies among the land's regulars before the giant's mark (the run ends by
-  death, no fight was ever named). READ, the cause of the death not traced: the kiter is the bed's, held to
-  nothing.
-- At the bed's second seed the fight is reached alive and every clause holds, the file played anew reading
-  the same. The test now names its seed (`MADE_SEED`, the bed's second). The watch's own clause keeps the
-  bed's first: it stops at the first body in the field.
+WRITTEN 3:23 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-la4-marks, this
+record's commit over the GREEN over 1b3782d34 (RED) over my listed head agent/boss_builder-giant-marks
+4387d3f54, which it holds whole. ONE head over my newest (the lead's bb43, 2:39 PM). No stored ride moves by
+it beyond the four that 4387d3f54 moves. Never rebased, never forced.
 
-### WHAT CHANGED
+- THE ROW: the lead's bb43 (3), in the Land 4 seat's stead; that seat's yes for src/sim/boss/warlord-la4.ts
+  came at 2:41 PM by its stamp. The keeper's rev 261 holds the same fault as O2823 too: floor reader 2 began
+  a test on it at 2:59 PM, I said STOP at 3:00 PM, he stopped at 3:01 PM with nothing pushed.
+- THE FAULT: `marksOf` laid each arm's mark at the card's length to his left and his right and asked the
+  field nothing. A mark was told on a solid and the guard was born at the field's nearest free place beside
+  it.
+- THE FAILING TEST FIRST: tests/sim/boss/warlord-la4-marks-free.test.ts, a new file, in the form of the
+  roles' builder's tests/sim/boss/warlord-marks-free.test.ts (whose clause 3 leaves Land 4 out). Clauses 1
+  and 2 ask the signature by hand on the role's fixture with one round post; clause 3 is played by the role;
+  clause 4 is the ridden game, Land 4's two fights of the Warlord (LA4.4, LA4.8), both bed seeds.
+  RED 1b3782d34: 8 failed, 4 passed. The ridden red: LA4.8, seed 20261202, the call of tick 9744 tells one
+  covered place, given twice, moved 0.19 L by the field for a body of 0.34 L. The other three rides: 0 wrong.
+  Floor reader 2's own test on main 57b00891 read the same place (his mail of 3:01 PM, MEASURED by him).
+  GREEN: 12 passed.
+- THE CURE, src/sim/boss/warlord-la4.ts alone: `marksOf` and a new `largestGuard`. It imports `namedOrNull`
+  from ./role and `warlordKit` from ./warlord (the roles' builder's files, read, not written).
+- MY PICK, a working pick (LA4 l.157 "4.0 L left and right of the Khan" names no cure for a covered point;
+  ENEMIES-behaviours.md l.29 "Skip blocked or unsafe points"): an arm whose own point is no free place for
+  the land's largest guard walks round him at the card's length, that guard's body at a step, to the nearest
+  place of its own side that is free and whose trail is clear of the rider. The way to the wall behind him
+  is tried before the way to the rider. Its own side is its half of the turn about him, less a step at each
+  end. With no such place the arm is left out whole, mark and trail, as an arm not clear of the rider is;
+  with no arm left the kit's own marks stand. An arm on a free point is laid as it always was. TO UNDO: take
+  the walk out and leave a covered arm out (one loop in `marksOf`).
+- WHAT IT DOES NOT TOUCH: an arm whose own point is not clear of the rider is left out as before and walks
+  nowhere. A call with no arm laid tells the kit's own marks; those are the roles' builder's cure
+  (c0dbd2175 on agent/boss-2-rows), not on this head.
+- CHECKS on this head (each run alone, niced): tsc 0; the new file 12 passed; 44 files near it (every
+  tests/sim/boss/warlord*.test.ts, tests/lands/la4, roles-wired, entry-call, giant-marks-free, engine-math,
+  enemy-sent-paused) 646 passed, 1 expected fail, 8 skipped, 2 todo; plan-values --check 0; skips --check 0.
+  NOT RUN: the whole `npm test`, the whole build, the page check.
+- THE STORED RIDES (tools/replay.mjs, all 23, 2:54 PM to 3:11 PM; /tmp/q18/la4-replay.json): every one of
+  the 23 records is equal, field by field, to that of 4387d3f54 (/tmp/q18/gm-replay.json). 14 equal, the
+  eight of the box unequal as before, and the four that the giants' cure moves. No ride is named anew.
+- THE COUNT (a probe, not committed; /tmp/q18/zz-la4-marks-count.test.ts, la4-count.log): the real loop,
+  LA4.4 and LA4.8, 20 seeds each, up to 7 calls a ride, read from outside the signature. 257 calls, 514 arms:
+  496 laid, 16 of them walked (the farthest 1.35 L from its own point), 18 left out because the rider stood
+  near the mark or its trail (as before the cure), 0 LEFT OUT FOR WANT OF A FREE PLACE. 5 calls laid no arm
+  and told the kit's own marks. No arm walked from a point the probe read free.
+- No file of another hand is changed. No test of another hand is changed.
 
-- tests/sim/boss/wayout-real-reader.test.ts: the two seeds and the head's paragraph of the search.
-- tests/sim/boss/land-rule-stored.test.ts: `MADE_SEED` and its words; `madeRide` rides it.
-- this record. No source, no data, no card, no other hand's file.
+## J 125: A MOVER. A GIANT'S ENTRY MARKS STAND WHERE A HELPER CAN STAND (A SEAM OF THE KEEPER'S O2753)
 
-### RAN, AND NOT RAN
+WRITTEN 2:07 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-giant-marks, this
+record's commit over b0fa777f0 (GREEN) over 4e42f15f9 (RED) over my ONE head agent/boss-39 3408e8285, which
+it does not move. A MOVER of stored rides, beyond the box. Never rebased, never forced. It rides only on the
+lead's word (the lead's bb41, 1:31 PM: "Take your next row by your own order").
 
-- RAN on this head: wayout-real-reader 2 of 2; land-rule-stored 4 of 4, 3 skipped (its measure, ridden only
-  when asked); tsc 0.
-- RAN before, on f6d80445 plain: wayout 2 of 2 red; land-rule-stored 1 red of 4.
-- NOT RAN: the whole list, the replay, the measure of every carrier level at the new seed. The seeds were
-  not tried on main without his head: this head is for the round his lands in.
+- THE FAULT, named to me by the roles' builder (1:26 PM, READ by him, beside his cure of the keeper's O2753):
+  a giant's Warcry Rally laid its six marks at even steps of the ring wall and asked the field nothing
+  (src/sim/boss/index.ts, startTell, the case 'warcry'). A mark was told on a solid, and the helper was born
+  at the field's nearest free place beside it.
+- MEASURED on 3408e8285, the real loop, every fight of a Swarmer's giant in the data (LA1.1, LA2.2, LA3.1,
+  LA4.2, LA5.1, LA6.2, LA7.1, LA8.4), both bed seeds, 7 calls a ride: 8 rides of 16 red, 34 lines. The
+  field moved a told mark 0.02 to 0.78 L; a helper was born 0.08 to 0.78 L off its told mark in LA3.1,
+  LA5.1, LA6.2 and LA8.4. Named to the lead at 1:37 PM. NOT MEASURED: whether a rider sees it at play size.
+- THE FAILING TEST FIRST: tests/sim/boss/giant-marks-free.test.ts, a new file, in the form of the roles'
+  builder's tests/sim/boss/warlord-marks-free.test.ts. Clauses 1 and 2 on the boss's fixture with one round
+  post; clause 3 the ridden game above. RED 4e42f15f9: 10 failed, 9 passed. GREEN b0fa777f0: 19 passed.
+- THE CURE, src/sim/boss/index.ts alone: `callMarks` and `calledRadius`; the case 'warcry' asks them. The
+  first import of `namedOrNull` from ./role (the roles' builder's file, read, not written).
+- MY PICK, a working pick (the roles' builder's of O2753, taken by his word; ENEMIES-bosses.md l.628 and
+  l.108 name no rule for a solid on a mark's point; ENEMIES-behaviours.md l.29 "Skip blocked or unsafe
+  points"): a mark whose point is no free place for the body of the regular the giant calls walks round the
+  wall inside its own share, that body's radius of wall at a step, to the first free point; with none in
+  its share it is left out and the call brings one helper fewer. A mark on a free point stands where it
+  always stood. TO UNDO: lay every mark on its point again (one loop in `callMarks`).
+- ANOTHER FORM, NOT BUILT, the lead's to pick if the cost below is too high: tell the mark where the helper
+  is born today (the field's free place of the point). No body moves and the rides' ends stand; the mark
+  may stand up to 0.78 L off the wall, which departs from l.628 "six points of the ring wall".
+- WHAT MOVES, MEASURED 1:48 to 2:05 PM by `node tools/replay.mjs`, plain, all 23 stored rides, against the
+  record of the box of 10:34 AM (J 124): 14 of 23 equal, as under the box. FOUR MOVE BY THIS CURE:
+  - judged/la1-1-none-seed-20261203-wide.json: equal under the box; now unequal at checkpoint 56 of 119,
+    and NO END is reached (stored: a clear at tick 38440). config/showcase.json names this ride.
+  - judged/la1-1-none-seed-20261202-phone-sideways.json: checkpoint 46 of 122 (the box: 119); THE END
+    DIFFERS, a death at tick 32841 (stored: a clear at tick 48070).
+  - judged/la1-1-none-seed-20261202-phone-upright.json: checkpoint 44 of 114 (the box: 52); THE END
+    DIFFERS, a death at tick 29989 (stored: a clear at tick 46581).
+  - replays/la1-1-none-seed-0.json: checkpoint 52 of 115 (the box: 113); it ends the same.
+  The other five of the box's eight show the same first checkpoint and the same end hash as under the box.
+  No ride is changed by my hand. The tests that read a stored ride were not run: they are red where they
+  read one of the nine until it is stored anew.
+- THE LEAD'S bb42 (2:14 PM): "RULED (a): this cure ... LISTED for the round after in place of 3408e828 as a
+  MOVER ... In your record: how many marks are left out for want of a free point in the rings of the levels
+  as built; I expect none". ADDED 2:16 PM, a record alone, no line of code or test.
+  NONE IS LEFT OUT. MEASURED on b0fa777f0 by a probe of the test's own form (kept at
+  /tmp/q18/zz-giant-marks-count.test.ts, not committed; log gm-count.log), the real loop, the eight levels
+  of a Swarmer's giant, 20 seeds each from the bed's first seed on, 7 calls a ride: 1,120 calls, 6,720
+  marks, 0 left out, 176 walked (LA1.1 21, LA2.2 31, LA3.1 18, LA4.2 17, LA5.1 39, LA6.2 25, LA7.1 24,
+  LA8.4 1), the farthest 1.40 L from its point in a straight line. In the 16 rides of the committed test:
+  112 calls, 672 marks, 0 left out. NOT MEASURED: a ring locked where the bed's rider does not stand; the
+  rings are as many as the places a knight may lock one, and these are 160 of them.
+- THE ONE MAIL of bb42 to the landing builder and the capture builder, sent 2:14 PM: the four rides by
+  name, what each does now, and the lead's term ("made anew at the lay of the round after and not before";
+  the showcase's ride the capture builder's to make anew).
+- RUNS, niced, one at a time, each log ending `ENDED <exit>` (/tmp/q18): gm-red.log (10 failed, 9 passed),
+  gm-green.log (19 passed), gm-set.log (44 files near the call, the marks and the giants, with
+  tests/engine-math.test.ts: 749 passed, 1 expected fail, 43 skipped, exit 0), gm-tsc.log (0), gm-pv.log
+  (plan-values 0), gm-skips.log (skips 0), gm-replay.log and gm-replay.json. The whole `npm test` was not run.
+- NO TEST OF ANOTHER HAND IS CHANGED. No number of the game is typed in the new test.
+- NOT MEASURED: the roles' fixtures and rides (bombardier, warlord, skylord, runner, lords), which do not
+  play the giant's call; tests/world and the page.
 
-### MY PICKS, EACH WITH ITS UNDO (rule 24)
+### THE STRETCH BEFORE IT, 12:34 TO 1:37 PM: TWO FAILING TESTS ALONE, AND MY FAULTS
 
-- The made ride takes the bed's second seed, not a seed sought beyond the bed. Undo: one line, `MADE_SEED`.
-- The Reave's seed lies 124 on from the bed's first: a far seed, since nearer ones hold no such lock. Undo:
-  one line, `REAVE_SEEDS_ON`.
+- agent/boss_builder-hunt-lane-red 8685181da (over 3408e8285): tests/sim/boss/warlord-la2-lane-box.test.ts,
+  3 red. The Thane's Broken Hunt Count lane must be the contract's box (LA2 card l.140 to l.141). Of the
+  four lanes of the lead's bb37 (3), three swept discs stay (skylord-la6.ts Slab Shard, skylord-la2.ts
+  Bare-Wing Volley, warlord-la5.ts Platform Crew). The cure is the elites' builder's, agent/land-2-hunt-lane-box
+  86f48c7f1 (the lead's bb39), READ by me, not run.
+- agent/boss_builder-giant-death-red 84f83203f (over main 57b00891e): tests/sim/boss/giant-death-land-rule.test.ts,
+  1 red, 1 holding. A Giant Snow Stalker killed inside the tell of his Shatter Shards keeps them: MEASURED on
+  the giants' painter's ride LA5.2, seed 20261202, wide (the giant killed at tick 20559, the rays live 20579
+  to 20609). The lead's bb40 (1:16 PM) ruled it a FAULT and gave the cure to the lords' builder. Its commit
+  message names the enemies' builder for the cure: wrong, not amended.
+- O2664 and O2665: FINDINGS, no failing test owed (the lead's bb38).
+- MY FAULTS, each owned to the lead when it showed: two mails stamped with a clock I had not read; a false
+  line, "the box reaches farther at far corners", taken back; a slow first probe of the stored rides
+  (18 minutes, no fault found by it); the cure of the giant's death named to the wrong hand; one probe file
+  of mine removed by hand (`rm`), told to the prober at 1:17 PM.
 
-## J 129: THE FRAME SAYS "COMMITTED" THROUGH ITS ENTRY, TELLS AND STRIKES (THE LEAD'S ct77 (3), bb48 AND bb49 (3); THE CONTRACT'S WORD `BossModule.committed`). NO MOVER ALONE; A MOVER AT THE JOIN
+## J 124: A RECORD ALONE. THE STORED RIDES OF replays/ AND judged/ THAT THE BOX MOVES, BY NAME (THE LEAD'S bb36)
 
-WRITTEN 6:50 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-committed, this
-report's commit over the entry's GREEN over the entry's RED over 49ced9d2 (GREEN) over 2665d356 (RED) over
-the contract builder's 04b2966a (agent/contract-committed). ONE line of my own over his head, as his words
-and the lead's say. Never rebased, never forced. NO MOVER BY THIS SIDE ALONE: on this head nobody asks the
-door (`rg committedNow src`: its own line in state.ts and no caller), and 23 of 23 stored rides were equal
-at every checkpoint and at the end on 49ced9d2 (/tmp/q18/cmt-replay.json); the replay was NOT run again
-after the entry's one word. A MOVER AT THE JOIN, where the weapons ask: said below, measured.
-By the lead's bb49 (2) this line does not carry my 721e64ec (the keg test's row number): the lords' builder
-turns that mark plain at his join, and I lay nothing over those lines.
+WRITTEN 11:57 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this record's commit
+over 728676b20 (J 123). A MOVER, by the box. No line of code and no test moves in it. The lead's bb36
+(11:56 AM): "YES: add the eight stored rides by name as a record-only commit over 728676b2".
 
-### THE RULING AND THE WORD
+- MY MISS IN J 121: its list of what moves names Land 1's levels as MAY MOVE and names no file of replays/
+  or judged/. They are named here.
+- MEASURED, 10:15 to 10:57 AM, by `node tools/replay.mjs`, plain, on 728676b20 alone (the nine that moved
+  on the join of the three) and on the join of the three (all 23): EIGHT STORED RIDES MOVE BY THE BOX, each
+  at one `livePlay` checkpoint inside a fight, and each ENDS THE SAME (the end's hash and tick equal the
+  file's). All eight are equal on the lords' head 7b22d3873 alone, which holds main and not the box.
+  - replays/la1-1-all-seed-0.json: checkpoint 123 of 125.
+  - replays/la1-1-none-seed-0.json: checkpoint 113 of 115.
+  - judged/la1-1-none-seed-20261202-ipad.json: checkpoint 108 of 111.
+  - judged/la1-1-none-seed-20261202-phone-sideways.json: checkpoint 119 of 122.
+  - judged/la1-1-none-seed-20261202-phone-upright.json: checkpoint 52 of 114.
+  - judged/la1-1-none-seed-20261202-wide.json: checkpoint 44 of 116.
+  - judged/la1-1-none-seed-20261203-phone-upright.json: checkpoint 56 of 120.
+  - judged/la1-5-none-seed-20261202-wide.json: checkpoint 137 of 139.
+- EQUAL on this head (played on the join of the three, which holds it): the other 14 of the 23, among them
+  replays/la1-5-all-seed-0.json and replays/la7-5-all-seed-0.json. A ninth ride moves on the join and not
+  by the box: judged/la1-10-all-seed-20261203-ipad.json, by the lords' f5d088e9 (his record names it).
+- NOT MEASURED: which lane of which fight stands in the state at each of the eight checkpoints (read by the
+  rule of J 121 alone: a lane told as a box where a capsule stood). The test files that read the stored
+  rides were not run: they are red where they read one of the eight until it is stored anew. No ride is
+  changed by my hand.
+- A FILE OF ANOTHER HAND THE BOX REDDENED, found by its owner and not by my runs: the Land 8 builder's
+  tests/sim/enemies/formation.giant.loop.test.ts, 3 of its 4 on 728676b20 (MEASURED by him, 11:26 AM): his
+  rides knew the giant's Ram by the hazard's capsule. Mended by him in his test alone on
+  agent/land-8-d8-plain c15a449db. My runs of J 121 did not hold tests/sim/enemies.
 
-LR67 (game-plan/BALANCE-build.md l.96): "A giant, boss or lord may hard-freeze only in a move, rest or
-recovery without a committed hostile tell or strike." The lead, 5:43 PM and 5:52 PM MT: A WINDUP IS
-COMMITTED. The word (the contract builder's, src/sim/contract/modules.ts): `committed?(state, ctx, enemyId):
-boolean | undefined`; its one reader `committedNow` (state.ts) gives the fight's yes or no, and reads the
-hazards where the fight says nothing.
+## J 123: THE JOIN. ONE HEAD: THE BOX (J 121, A MOVER) AND D8 OF LAND 8 (J 122), BY THE LEAD'S bb33
 
-### WHAT A PLAYER SEES (once the weapons ask the word, at the join)
+WRITTEN 10:08 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
+over e7686dab6, the one merge of agent/boss-d8 89d8363b7 (J 122) into the box 0fbaa7767 (J 121). A MOVER, by
+the box. Never rebased, never forced. The lead's bb33 (9:50 AM): "join agent/boss-d8 89d8363b and the box
+0fbaa776 by one merge and name me ONE head".
 
-A Freeze that falls on a boss or a giant while it walks in, or on the Breaker while it beats out its land's
-signature, slows it and does not hold it: it is not shown frozen while it walks in or goes on to strike. Before, the hazards alone were read, the beat lays none, so
-the Breaker was shown frozen and struck on its step all the same, and a boss was shown frozen while it walked
-in. Nothing else of a giant or the Breaker changes.
+- THE MERGE: src/sim/boss/index.ts joined by git with no conflict (the box's lanes and D8's `marksAtBirth`
+  stand in other lines). One conflict, the top of this file: both reports kept whole, J 122 above J 121.
+  No line of code was written in the merge.
+- MEASURED on the merge, 9:50 to 10:06 AM: my folder with the two guards (`tests/sim/boss
+  tests/tools/skips.test.ts tests/engine-math.test.ts`): 340 files, 335 passed, 5 skipped; 5,662 tests
+  passed, 131 skipped, 10 todo; 0 failed; 950 s. tsc --noEmit: 0. build: 0 (3,787 MB free). plan-values
+  --check: 0. skips --check: 0. mathcheck: 0.
+- NOT RUN on the merge: the other hands' files measured on the box alone (J 121, MEASURED); the Land 8
+  team's ride (measured on D8 alone, J 122, and by them at 9:53 AM); the whole `npm test`.
+- WHAT GOES WITH THIS HEAD, each by its owner, none of it in this head: the lords' Land5Stall
+  (agent/land-5-stall 7b22d3873: the two readings of the Sled-Robber rows; until it is joined
+  tests/lands/la5/boss-cards-ride-1.test.ts is 59 of 61 here, under his name); the Land 8 team's
+  agent/land-8-d8-plain 3d15cc4db (its two rows plain, D8 out of the skips list; red without this head).
+- THE CAUSE OF THE 2 OF 61 (J 121, LEFT RED), now known and agreed by the lead: the test's reading, both
+  rows. On the box ride a Freeze of the rider's weapon stands on the sled 22 ticks inside the stall, so the
+  opening is longer by the hold (LR67) and the act's `since` is moved on: the clause read the moved `since`.
+  And the third Caltrop Spill ends into the ride for the gate, an act with no end, whose way the clause
+  measured from one tick to itself. No fault of the Runner, none of the box.
+- THE PICKS of J 121 (two) and of J 122 (two) stand as they are written below, each with its undo.
+  `lungeBody` is untouched: the lead's ruling follows.
 
-### WHAT THE FRAME ANSWERS (src/sim/boss/index.ts, `committedOf`; the door `committed` on the module)
+## J 122: LAND 8, THE ROW D8: A GIANT'S ENTRY MARKS, FROM THE STEP ITS HELPERS ARE BORN, STAND ONLY WHERE A BODY OF THE CALL STANDS
 
-| The body, in a fight under way | The answer |
-|---|---|
-| A giant's or the Breaker's, in a tell, a strike, a signature's beat (`sign`), a crouch of a Pounce Chain, a slam of a Wall Breaker | true |
-| The same, in a walk, a rest, a recovery, an opening, a wall stun | true while a hazard of its own stands in its tell or live; false where none stands (THE PICK below) |
-| Any fight's body in the frame's `entry` (a giant's, the Breaker's, a role's) | true (the lead's bb49 (3), br181: "The entry of a boss is committed") |
-| A role's fight after the entry (its body and its parts) | what the role says (`Role.committed`, the roles' builder's word), nothing where it says nothing |
-| A lord's fight; no fight; the warning; a body not the fight's, gone, dead or unknown | undefined |
+WRITTEN 9:41 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-d8, this report's commit
+over 4176472c5 (J 122, the cure), over 91c7c45ef (red first: the test alone), over 44db89eff (J 120, listed by
+the lead's bb29). Never rebased, never forced. NOT A MOVER: no stored ride moves (see WHAT MOVES).
+THE BOX (J 121, a MOVER) is NOT in this head: it stands alone at agent/boss-39 0fbaa7767, for the round after
+(the lead's bb32). This head is laid beside it so that D8 can land without it.
 
-`attacks(phase)` is one list for `frozen` (what the frame does not hold) and for the door, so the two cannot
-part. The door reads: no state, no event, no stream, no hashed key.
+### WHY THIS PIECE
 
-THE PICK (rule 24; mine, it stands as a working pick): in a phase the frame holds, a hazard of the body's
-own that still stands reads committed. WHY: l.96 lets a hard Freeze fall "only in a move, rest or recovery
-WITHOUT a committed hostile tell or strike"; the lead's ruling of Dec 2 read a standing hazard as such; the
-word's form says "true ... to the end of its strike". So nothing that was read committed before the word is
-read free by it. WHERE IT DEPARTS: the form's next line, "false while the fight says the body walks, rests
-or recovers", read by the phase alone, would answer false there. TO UNDO: `false` in the last line of
-`committedOf`. THE ROLES' SIDE DIFFERS (J2's word of 5:53 PM: "false in every other phase"); the lead may
-want one form for both.
+The row D8 of the team of Land 8 under my name (their mail of 8:04 AM; tests/lands/la8/called-marks-ride.test.ts
+at 55d73f01b on agent/land-8-door, two rows EXPECTED FAIL). The lead's ruling ld8y of 7:54 AM: "from the step
+of the birth on a mark is drawn only where a body stands on it or enters by it; the marks of the followers
+that left for their places behind their first end at the birth step, so that no empty mark stands and
+promises an entry".
 
-### THE LIST THE LEAD ASKED FOR: EVERY WINDUP NOT HELD TODAY, AGAINST THE HAZARDS (MEASURED)
+### WHAT A PLAYER SEES
 
-Every fight of the data once a land, card and form, a still knight, 90 s a fight; a tick is counted in the
-phase it ends in (/tmp/q18/cmt-probe.log, cmt-probe2.log). "Not held" = the fight counts the phase as
-attacking and a Freeze holds nothing in it. "With a hazard" = the old reading said committed.
+A giant's Warcry Rally is told by its dashed grey marks as before, all of them, through the tell. On the step
+the helpers are born, a mark with no helper on it goes out; a mark a helper stands on stays to the strike's
+end, as before. Before, every mark stood on through the strike, empty or not. In Land 8, where the Acolytes
+come in files, the marks of the followers go out as the files are born.
 
-THE FRAME'S (mine):
+### THE CURE (one file of mine)
 
-| The fight, the phase | Ticks | With a hazard | Read before the word |
+src/sim/boss/index.ts: a new function `marksAtBirth`, asked once in `callHelpers` after the land's rule has
+been told of the born. It keeps in `BossFight.entryMarks` the marks a body of this call stands on, in their
+order, with the call's ticks; with none left the key is deleted (the contract: never an empty list). The
+points the call was told by (`own.marks`) and `keepMarks` are untouched. No setting is new.
+
+### RED FIRST
+
+tests/sim/boss/entry-marks.test.ts, five tests more (every body on its mark; a rule that takes every other
+body off; a rule that takes every body off; the rider beside a mark, so its helper enters through the wall;
+a call that bears no helper). On 91c7c45ef, before any line of src changed (9:21 AM): 4 failed, 5 passed.
+On 4176472c5: 9 passed.
+
+### MEASURED
+
+- My folder with the two guards (`tests/sim/boss tests/tools/skips.test.ts tests/engine-math.test.ts`),
+  9:22 to 9:38 AM: 340 files, 335 passed, 5 skipped; 5,662 tests passed, 131 skipped, 10 todo; 0 failed;
+  950 s.
+- The Land 8 team's ride, on a scratch join of this head with their 55d73f01b (one clean merge, never
+  pushed, the branch deleted): tests/lands/la8/called-marks-ride.test.ts, 4 tests: the two plain rows pass
+  on both bed seeds, and the two EXPECTED FAIL rows now hold, so `it.fails` reports "Expect test to fail".
+  That is the cure seen on the real loop. Theirs to do: the two rows turned plain and the row D8 struck from
+  tests/tools/skips.list.ts.
+- That ride on this head alone means nothing: main 57b00891e does not hold their files of three (formation.ts,
+  `called`), so every helper stands on its own mark there.
+- tsc --noEmit: 0. build: 0 (3,797 MB free). plan-values --check: 0. skips --check: 0. mathcheck: 0.
+  picks --check: exit 1 as on a branch; the two picks below are new at index.ts l.3174 and l.3177.
+- NOT RUN: the whole `npm test`; the other files of tests/lands/la8 on this head; any other land's rides.
+
+### WHAT MOVES
+
+No stored ride: the key `entryMarks` is read by the paint alone (entryMarksOf); no body, no hazard, no time
+and no draw of the rider's is changed by it. NOT MEASURED by two rides of each stored file; said from the
+code: `marksAtBirth` writes `fight.entryMarks` and nothing else.
+
+### WORKING PICKS, EACH WITH ITS UNDO (rule 24)
+
+1. "Stands on it" has no measure in the ruling: a body stands on a mark where its middle is no farther from
+   the mark than its own radius, the measure of the Land 8 team's ride. UNDO: another measure in `on`, one
+   line.
+2. The ruling names the followers of a file. I hold its term of every mark no body of the call stands on at
+   the birth, whatever emptied it: a follower gone behind its first; a helper that entered through the wall
+   off its mark because the rider stood within boss_helper_clearance_L of it; a mark whose helper the cap
+   left unborn. UNDO: keep the marks of the last two kinds.
+
+### NOT DONE
+
+- "Or enters by it" after the birth step: a first that walks off its mark while its followers still come in
+  by it keeps the mark to the strike's end (the mark was kept at the birth). No step after the birth is
+  asked again. The Land 8 team's test holds the birth step alone, by its own pick.
+- The join with the box: this report and J 121's both stand on top of this file, so the two heads meet in
+  a conflict in work/reports/boss_builder.md alone. I join them by one merge on the lead's word.
+## J 121: A MOVER. THE KEEPER'S ROWS O779 AND O842: A LANE OF THE BOSSES HURTS BY ITS CARD'S RECTANGLE, THE CONTRACT'S BOX, IN THE PLACE OF THE STAND-IN CAPSULE
+
+WRITTEN 8:59 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
+over ba0d2ca05 (J 121, the cure), over 250acd4de (red first: the test
+alone), over 44db89eff (J 120, listed by the lead's bb29). Never rebased, never forced.
+A MOVER by the lead's bb30 (6:51 AM): rides move, and tests of four other hands are changed on their reading.
+
+### WHY THIS PIECE
+
+The keeper's rows O779 and O842: the stand-in of the ruling BUILD-36 (the lead's words of Dec 3, 5:01 PM:
+"where a reader cannot take a box yet ... a capsule as wide as the lane ... it leaves the rectangle's four
+corners unhurt ... is a STAND-IN ... the box is where it ends"). Every reader takes the box now (the lead's
+bb29, 6:19 AM; his run of tests/sim/integration/box-readers.test.ts on main). The lead's bb30: "Your pick
+stands as a working pick on agent/boss-39, red first, on two terms".
+
+### WHAT A PLAYER SEES
+
+- The Breaker's Charge and the Twin's two lanes: the painted rectangle is the hurt ground, its four corners
+  with it. Before, a rider in a corner of the band at the body's front was not hit. Now he is.
+- Cracked Step Plates (land 6): the crack that burns is the rectangle, corners with it.
+- A giant's lunge (Cut-in, Ram, Pounce Chain, Wall Breaker): the lane is told by the rectangle, and a lane a
+  wall cuts shorter than the body is deep hurts as that short rectangle. The round body that travels a long
+  lane is as it was (see NOT DONE).
+- Nothing is painted anew: the paint read the rectangle from the hazard's mark before and reads it now.
+
+### THE CURE (three files of mine)
+
+- src/sim/boss/lane.ts, `laneTold`: gives `laneBox(lane)` for every lane of some length. The capsule drawn in
+  at the two ends is gone, and with it the pick for a lane shorter than it is wide (a capsule laid across).
+  A lane of no length is still its one place with no width.
+- src/sim/boss/index.ts: `leadingEdge` is a box as wide as the lane and boss_leading_edge_L deep at the
+  body's front, no deeper than the front has run (the ruling's point one stays). `lungeTold` is
+  `laneTold(lungeLane(...))`. Four types widened to the contract's HazardShape.
+- src/sim/boss/breaker-la6.ts: one comment (the crack is the box).
+- No setting is new. The way-out check (`laneMark`, `laneKept`) is untouched: it read the rectangle before.
+  The roles' own `laneTold` (role.ts) and the lords' lanes are not mine and are untouched: still capsules.
+
+### RED FIRST
+
+tests/sim/boss/lanes.test.ts, a new holder `expectIsCard` (the told shape IS the card's box, five numbers)
+asked of the Charge long and short, the crack, a giant's lunge long and short, and `laneTold` itself; the
+leading band's four corners asked to hurt. Before any line of src changed (7:29 AM): 10 failed, 5 passed.
+After the cure: 15 passed.
+
+### MEASURED
+
+- My folder with the two guards (`tests/sim/boss tests/tools/skips.test.ts tests/engine-math.test.ts`), the
+  last run of all, 8:41 to 8:57 AM: 340 files, 335 passed, 5 skipped; 5,657 tests passed, 131 skipped,
+  10 todo; 0 failed; 947 s. The run before my mends: 4 failed (four expects of my own that held the capsule,
+  in breaker-la6, breaker, giant-flanker and twin .test.ts; each now holds the box).
+- Other hands' tests, first run on the cure (123 files: tests/sim/integration all 105, tests/bots/lane*,
+  tests/scenes/level lane-ride and charge-seams, tests/capture/barrier-rides, tests/lands la2 level-1 and
+  level-7, la5 twin-second-lane and boss-cards*, la7 giant-pounce and signatures): 6 files failed, 117
+  passed; 65 tests failed. Every one but two was a reader of the test that throws on a box.
+- After the changes below, the second run (15 files, 8:33 to 8:39 AM): 14 files passed, 1 failed; 411 tests
+  passed, 2 failed. By file: la7 giant-pounce 52 of 52; la5 twin-second-lane 28 of 28, boss-cards-ride-2 69,
+  -3 70, -4 37, -5 18, boss-cards-cover 4, frostbow-rebound 29, boss-cards-ride-1 59 of 61; la2 level-1-kiter
+  13, level-6-kiter 7, level-7-kiter 11; scenes lane-ride 2, stampede 2, charge-seams 10.
+- tsc --noEmit: 0. build: 0 (3,807 MB free). plan-values --check: 0. skips --check: 0 (149 rows, mine 16).
+  mathcheck: 0. picks --check: exit 1 as on a branch; by this head index.ts l.746 is new (the band) and
+  l.745 and lane.ts l.67 are no more in the code (the two picks of the stand-in).
+- NOT RUN: the whole `npm test`; the other lands' ride tests not named above.
+
+### TESTS OF OTHER HANDS CHANGED, EACH BY ITS OWNER'S YES, ON THE READING ALONE (term 1 of bb30)
+
+No expect of a count, a time or a place is moved or made looser in any of them.
+
+| File | Owner | His yes | What is changed |
 |---|---|---|---|
-| The Breaker, `sign` (a signature's beat) | 948 | 0 | NOT committed: THE SEAM, closed by this head |
-| The Breaker, tell | 22,763 | 22,763 | committed |
-| The Breaker, strike | 16,858 | 16,858 | committed |
-| A giant, tell | 38,936 | 38,936 | committed |
-| A giant, strike | 12,874 | 12,874 | committed |
-| A giant, slam (Wall Breaker) | 9 | 9 | committed |
-| A giant, crouch (Pounce Chain) | not met by a still knight | | true by the door now |
-| The entry (held by nobody) | 960 the Breaker, 1,080 a giant | 0 | NOT committed: ruled committed by bb49 (3), closed by this head |
+| tests/lands/la7/giant-pounce.test.ts | Land 7, core_math_builder | 8:10 AM | a lane's hurt shape is read as a box or a capsule; the gap to a box is a rectangle's |
+| tests/lands/la5/boss-cards.ts | Land 5, lords_builder | 8:32 AM | `capsule(m)` reads a box as the capsule that lies in it (new word `laneLine`) |
+| tests/lands/la5/twin-second-lane.test.ts | Land 5, lords_builder | 8:32 AM | l.119, the steering reads the lane through `laneLine` |
+| tests/lands/la2/level-1-kiter.test.ts | Land 2, elites_builder | 8:32 AM | the Pounce Chain test alone reads a lane by its own length, width and two ends (`runOf`), a capsule or a box and nothing else; the Fan Volley and signs.ts untouched |
+| tests/scenes/level/lane-read.ts | scene_builder | no word by 8:59 AM; written to at 8:31 AM: "without a word I change it and list it" | `backOf` gives a box's back edge as the scene's own keptLane does |
 
-Held phases in which a strike's hazard still stood (the PICK's ground): the Breaker's recovery 1,611 of
-12,687 ticks, rest 629 of 8,155, opening 159 of 11,366, wall stun 685 of 9,799; a giant's: none.
+The lords' builder sharpens his reading after the landing (a box read as a box), by his own word.
 
-THE ROLES' (J2's files; read by the `held(…, attacking)` form of role.ts and measured, his to cure):
+### LEFT RED, UNDER ITS OWNER'S NAME: A FAULT THAT SHOWS ON THE MOVED RIDE, NOT IN MY FILES
 
-| The role, the phase it counts as attacking | Ticks | With a hazard |
-|---|---|---|
-| The Bombardier, `windup` | 3,732 | 33 |
-| The Bombardier, a beat's tell | 8 | 0 |
-| The Warlord, tell | 14,611 | 4,562 |
-| The Warlord, strike | 19,275 | 10,724 |
-| The Warlord, a beat's tell | 4,259 | 1,074 |
-| The Warlord, a beat's strike | 451 | 19 |
-| The Skylord, a beat's tell | 1,717 | 1,686 |
+tests/lands/la5/boss-cards-ride-1.test.ts, the ride of LA5.3: 2 of 61 fail on this head and pass on 44db89eff
+(61 of 61 there, measured). Both are rows of the Draugr Sled-Robber, a Runner, whose fight follows the
+Ettin's on that level: "Ice-Caltrop Toss ... the way ridden after it: expected 0 to be greater than 0.001",
+and "the stall: expected [30339, 108, true] to deeply equal [30317, 108, true]" (the stall of the cut-loose
+begins 22 ticks after its cue ends). The Runner reads no line of mine (runner.ts takes `laneTold` from
+role.ts). The Ettin's fight goes otherwise on the box, so the ride reaches the Runner otherwise. Runner or
+reading: UNKNOWN. The lords' builder holds both sides (src/sim/boss/runner-la5.ts and the test) and took it
+at 8:32 AM: he fetches this head and looks, failing test first if the Runner is at fault. Named to the lead
+at 8:31 AM.
 
-The Marksman, the Skylord's tell and strike and the Bombardier's tell and strike always stood with a hazard;
-the Runner never counts as attacking.
+### WHAT MOVES: THE STORED RIDES (term 2 of bb30)
 
-### WHICH STORED RIDES MOVE
+MEASURED BY A RULE, NOT BY TWO RIDES OF EACH: a ride can move only where a changed lane is laid, and that is
+a fight of a Breaker or of a giant Pack Flanker or giant Charger (src/data/levels.json). Two rides of all
+123 stored files were not made: the five levels of one land took about 70 minutes this morning. Measured by
+a ride: the test rider's ride of LA5.3 moved (above).
 
-By this head alone: none (nobody asks the door here).
-AT THE JOIN, MEASURED (a probe, /tmp/q18/zz-committed-stored.test.ts, log /tmp/q18/cmt-stored.log, rows
-/tmp/q18/cmt-stored.rows): the 23 stored rides played anew on 49ced9d2; every Freeze attempt of a weapon on
-a fight's own body told with the fight's phase, before and after the step, and whether a hazard of the
-body's stood. 53 attempts in 9 rides; 14 rides hold none and cannot move by this word.
+MAY MOVE, by name (a `-none` or `-met` ride that never meets such a fight does not move: UNKNOWN by file):
+- tests/lands/la2/rides: LA2.1, LA2.2, LA2.5, LA2.7, LA2.9, LA2.10, each -all.md and -none.md.
+- tests/lands/la3/rides: LA3.2.md, LA3.3.md, LA3.5.md, LA3.7.md, LA3.8.md, LA3.10.md.
+- tests/lands/la4/rides: LA4.1, LA4.4, LA4.6, LA4.8, LA4.10, each .md and read-*.json.
+- tests/lands/la5/rides: LA5.2, LA5.3, LA5.4, LA5.5, LA5.6, LA5.8, LA5.10, each -all.md and -none.md.
+- tests/lands/la6/rides: LA6.1.md, LA6.3.md, LA6.4.md, LA6.6.md, LA6.7.md, LA6.9.md, LA6.10.md.
+- tests/lands/la7/rides: LA7.2, LA7.6, LA7.7, LA7.9, LA7.10, each .md and -met.md.
+- tests/lands/la8/rides: LA8.1.md, LA8.2.md, LA8.3.md, LA8.6.md, LA8.8.md, LA8.9.md, LA8.10.md.
+- The tables that sum them move with their rows: la2 kept-alive-4-windows.md; la3 levels-all.md,
+  levels-kept-alive.md, levels-kept-alive-windows.md; la4 levels-kept-alive.md; la5 levels-la5.md; la6
+  levels.md; la7 LA7-kept-alive.md, LA7-rider-all.md, LA7-rider-none.md; la8 levels-kept-alive.md.
 
-| The ride | Attempts | What the word changes |
-|---|---|---|
-| replays/la7-5-all-seed-0.json | 15 | MOVES, BY MY DOOR: tick 42786, a hard Freeze on the Bombardier in its entry (no hazard): now the slow. Also tick 30367, a slow on the Runner in its `rest` with a hazard standing: the roles' builder's to say (his word answers no in a rest) |
-| judged/la1-10-all-seed-20261203-ipad.json | 13 | all on the lord: the lords' builder's to say |
-| replays/la1-1-all-seed-0.json | 7 | nothing: a giant's approach, recovery and opening, the Breaker's recovery, earned and wall stun, no hazard: a hard Freeze before and after |
-| replays/la1-1-none-seed-0.json | 8 | nothing: the Breaker's tell and strike with a hazard (the slow), opening and recovery with none (the hard Freeze) |
-| judged/la1-1-none-seed-20261202-ipad.json, -phone-upright.json, -wide.json | 1, 1, 2 | nothing: the Breaker's tell with a hazard, recovery with none |
-| judged/la1-5-none-seed-20261203-ipad.json | 1 | nothing: the Bombardier's strike with a hazard |
-| judged/la1-5-none-seed-20261206-phone-upright.json | 5 | nothing by the phases read: the Skylord's tell with a hazard, perch, rest and toMiddle with none (the roles' builder's word) |
+CANNOT MOVE (no such fight on the level): LA2.3, 2.4, 2.6, 2.8; LA3.1, 3.4, 3.6, 3.9; LA4.2, 4.3, 4.5, 4.7,
+4.9 (with read-LA4.3-none-loan.json and read-LA4.9-ipad.json); LA5.1, 5.7, 5.9; LA6.2, 6.5, 6.8; LA7.1, 7.3,
+7.4, 7.5, 7.8; LA8.4, 8.5, 8.7. tests/lands holds no rides folder of Land 1; its levels 1, 2, 3, 4, 5, 8, 10 may move, 6, 7,
+9 cannot.
 
-No stored ride lays a Freeze in a signature's beat of the Breaker, in a crouch, or in the entry of a giant
-or the Breaker. NOT MEASURED: a Freeze on a part of a fight that is not its body; the rides replayed on
-the joined head (the contract builder's to run).
+### WORKING PICKS, EACH WITH ITS UNDO (rule 24)
 
-### SEAMS NAMED, NOT CURED HERE
+1. The box in the stand-in's place (the lead's bb30). UNDO: `laneTold` in lane.ts back to the capsule, one
+   function.
+2. The Charge's leading band is a box (ENEMIES-bosses.md l.155 gives the depth and the width and no shape).
+   Marked PICK at index.ts l.746. UNDO: `leadingEdge` back to a capsule across the lane, one function.
 
-1. THE REAL MODULE IS THE LORDS' (src/sim/boss/lords/index.ts, `lords`): the lords' builder laid the door on
-   it (205b80a2, 6:45 PM MT): a lord's fight is his, every other ask is handed to `boss.committed`.
-2. A crouch of a Pounce Chain was not met by a still knight: the door says true there by the phase; whether
-   a hazard stood there before is NOT MEASURED.
+### NOT DONE
 
-### RAN, AND NOT RAN
-
-RAN: tests/sim/boss/committed.test.ts, RED 13 of 13 on 2665d356 ("boss.committed is not a function"), GREEN
-13 of 13 on 49ced9d2; for the entry RED 11 of 13 ("entry : expected false to be true", every kind of fight)
-and GREEN 13 of 13, with tests/sim/contract/boss-committed.test.ts 9 of 9: a test for each kind of fight (the giant of the Swarmer, the Pack Flanker, the
-Charger, the Heavy; the Breaker; the Marksman, the Runner, the Bombardier, the Skylord, the Warlord), every
-fight of the data, the knight still and the knight riding round, every tick; the seam (the beat lays no
-hazard and the door says yes); the undefined answers; that it writes nothing. 92 files near it (every file
-of tests/sim/boss, tests/sim/contract and tests/sim/weapons that names a Freeze, a stun or the word, and the
-Breaker's, the giants', the keg's and the rest's) on 49ced9d2: 92 passed, 3,957 tests, 1 expected fail (the
-keg's on the lord). tsc 0 on the head. `node tools/skips.mjs --check` PASS. `node tools/plan-values.mjs
---check` pass. The 23 stored rides on 49ced9d2.
-NOT RAN: the 92 files and the stored rides again after the entry's one word (a door nobody asks on this
-head); the whole test list; the whole build; the page; the contract builder's stage
-(tests/sim/integration/freeze-windup-ride.test.ts, not on this head).
-
-### FILES
-
-src/sim/boss/index.ts (`attacks`, `committedOf`, the door `committed`; `frozen` asks `attacks`);
-tests/sim/boss/committed.test.ts (new); this report. No test of another hand is changed.
+- The round body that travels a giant's long lunge lane (`lungeBody`, its own listed pick: "a round body,
+  half the depth its radius ... kept inside the lane's two ends") is untouched: it lies in the told box and
+  does not reach the lane's four corners. To make it a box is one function; it is not O779's stand-in, so it
+  waits on a word.
+- The roles' lanes (role.ts `laneTold`) and the lords' are not in my hands: capsules still.
+- Form B and the lip on the other half of the rim of land 3 wait on the lead (bb29).
+- The row D8 of Land 8 (the called marks at the birth step) is next.
 
 ## J 128: THE POWDER KEG ON AN OPEN BOSS TAKES NO OPENING'S BONUS (THE LEAD'S bb47; THE KEEPER'S ROW O2855)
 

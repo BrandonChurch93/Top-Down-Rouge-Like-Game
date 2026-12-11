@@ -237,7 +237,8 @@
       "parts": 85,
       "by_state": {
         "built": 46,
-        "stand-in": 39
+        "stand-in": 38,
+        "fallback": 1
       }
     },
     {
@@ -376,8 +377,8 @@
     },
     "by_state": {
       "built": 323,
-      "stand-in": 1970,
-      "fallback": 11
+      "stand-in": 1969,
+      "fallback": 12
     }
   },
   "parts": [
@@ -1315,7 +1316,7 @@
     {"id":"level.solid.medium","kind":"scene_stand_in","row":"ground","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"level.solid.long","kind":"scene_stand_in","row":"ground","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"level.prop","kind":"scene_stand_in","row":"ground","unit":"game","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
-    {"id":"level.weapon.trace","kind":"scene_stand_in","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"level.weapon.trace","kind":"scene_stand_in","row":"weapons","unit":"arsenal","state":"fallback","file":null,"hash":null},
     {"id":"level.weapon.spark","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
     {"id":"level.guard.spark","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
     {"id":"level.burst","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},

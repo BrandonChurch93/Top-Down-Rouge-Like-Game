@@ -34,12 +34,12 @@
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, Mesh, MeshGeometry, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
-import { artSize } from './art-size';
+import { artSprite } from './art-fill';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
+import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
-import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellOf, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { wholeBox } from './whole-px';
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
@@ -380,7 +380,7 @@ export interface Words { textures: number; bytes: number }
  * screen was shown the page held the lettering of all of them (MEASURED by the prober, the iPad: 52.9 MB in
  * 188 textures). Here the idle textures are counted (`idleWords`, `wordsHeld`), let go all at a turn of the
  * holding (`Kit.hold`, and a painter's first new screen after it), and between two turns once those of words
- * weigh more than `IDLE_WORDS_BYTES` (`spillWords`). A word's texture is made by the library in the frame the
+ * weigh more than `IDLE_WORDS_BYTES` (`spillWords`; the other users' idle textures by `spillOthers`). A word's texture is made by the library in the frame the
  * word is first drawn; none is made ahead but those of a screen the caller has laid ahead (`ScreenPainter.ahead`),
  * which lie in no pool: they are counted with the words held, and are let go on the caller's word alone.
  * The pool as this file reads it: `_buckets`, its idle textures by size, and `_dropTextures`, its own letting
@@ -421,6 +421,48 @@ export function spillWords(most: number): Words {
     POOL._dropTextures(gone, true);
   }
   return idle;
+}
+
+/** A texture the library has not drawn through yet, or has unloaded from the card: its own mark (`TextureSource._gcLastUsed`). */
+const NEVER_DRAWN = -1;
+/**
+ * The picture a texture was last drawn through, READ in pixi.js 8.23.0: the library stamps a texture's source at
+ * each binding with its renderer's stamp of the picture being drawn (GlTextureSystem.bindSource and getGlSource,
+ * GpuTextureSystem), one stamp a picture, each later than the last. Read here for the ORDER alone: which idle
+ * textures the latest picture was drawn through and which an earlier one.
+ */
+const drawnAt = (texture: Texture): number => (texture.source as unknown as { _gcLastUsed?: number })._gcLastUsed ?? NEVER_DRAWN;
+
+/**
+ * THE OTHER USERS' IDLE TEXTURES (a filter's, a soft mask's; the mappers' row "the idle filter textures spilled",
+ * floor reader 8's failing test, tests/ui/paint-idle-others.test.ts). A part in a state of the styles is drawn
+ * through textures of the library's pool (`inState`: a glow's colour and blur, a state's colour matrix; an icon's
+ * ink), each the part's box in the window's pixels with each side rounded up to a power of two; the pool keeps
+ * them when the picture is drawn, for the next. The menus are one holding, so every such part ever shown there
+ * left its textures in the pool until a ride began (MEASURED by floor reader 8 on the fifth round's page: 44.6 to
+ * 94.6 MB in 26 to 33 textures after every moment was shown once).
+ * Here: where they weigh more than `most` bytes together, those the latest picture was NOT drawn through are let
+ * go; those it was drawn through stay, so a screen that changes every picture (a list that scrolls, a count that
+ * runs) keeps its own and makes none anew. Gives what was let go.
+ */
+export function spillOthers(most: number): Words {
+  const idle = idleLists().flat().filter((texture) => !isWords(texture));
+  const bytes = idle.reduce((sum, texture) => sum + pixelBytes(texture), 0);
+  if (bytes <= most || POOL._dropTextures === undefined) return { textures: 0, bytes: 0 };
+  const latest = idle.reduce((at, texture) => Math.max(at, drawnAt(texture)), NEVER_DRAWN);
+  const stale = (texture: Texture): boolean => !isWords(texture) && (drawnAt(texture) === NEVER_DRAWN || drawnAt(texture) < latest);
+  const out: Words = { textures: 0, bytes: 0 };
+  for (const list of idleLists()) {
+    const gone = list.filter(stale);
+    if (gone.length === 0) continue;
+    const stay = list.filter((texture) => !stale(texture));
+    list.length = 0;
+    list.push(...stay);
+    out.textures += gone.length;
+    out.bytes += gone.reduce((sum, texture) => sum + pixelBytes(texture), 0);
+    POOL._dropTextures(gone, true);
+  }
+  return out;
 }
 
 /** Lets every idle texture of the library's pool go, a word's and a filter's: at a turn of the holding, when what is drawn changes whole. */
@@ -466,12 +508,36 @@ const SHADOW_STEPS = 12;
 export type WindowTeller = () => Family | null;
 
 /**
+ * THE ROW'S WORD OF ITS LAND (R225 of kit/REQUESTS.md; the lead's mail g3p24 of Dec 10, 2026, 2:39 PM MT: "a row
+ * bearing the word land is loaded only while that land is the one the standing screen shows, and is let go at a
+ * change of land ... the eight whole land pictures ... cannot stand in the menus all at once"). The teller gives
+ * the `code` of the land the standing screen shows (src/data/levels.json), or null where it shows none. The kit
+ * reads it at boot and at EVERY telling (`Kit.hold`), as the window's family: a row of another land is not asked
+ * of the loader, so it is neither fetched nor decoded; one held from a land the screen has since left is let go
+ * at the next telling; and a row of a land that is not the one told is not taken ahead, not named among what a
+ * screen lacks and not fetched at a screen's asking (`Kit.take`, `Kit.lacks`, `Kit.ask`).
+ * PICKS (the form mailed to the kit builder and the prober, Dec 10, 2026, 3:07 PM MT): a kit given no teller of
+ * the land, and one whose teller names none, fetches NO row with the word: not as the window's word, where no
+ * teller loads all, for the reason of this word is the memory. ONE LAND'S ROWS ALONE STAND AT EVERY INSTANT (the
+ * prober's word of Dec 10, 2026, 3:12 PM MT, whose ledger counts the rows of one land alone: "let the left land
+ * go first (the stand-in ground until the new has come)"): at a telling the rows of a land that is not the one
+ * told go BEFORE the told land's are fetched, not after as a window that turned, and the screen that stands is
+ * drawn again on its stand-in until the new painting has come; a row of a left land still on its way at the
+ * change is not held when it comes. To undo: give the kit no teller and write no row with the word.
+ * NOT DONE HERE: the telling. The app says which land the standing screen shows and tells the kit again when
+ * it changes (src/app, not this file's); until it does a row with the word stays its stand-in.
+ */
+export type LandTeller = () => string | null;
+
+/**
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null): Kit {
   // THE ROW'S WORD OF ITS WINDOW (`WindowTeller`): the family now, read at boot and at every telling; null where none is told.
   const family = (): Family | null => (teller === null ? null : teller());
+  // THE ROW'S WORD OF ITS LAND (`LandTeller`): the land the standing screen shows now; null where none is told or none is shown.
+  const land = (): string | null => (lands === null ? null : lands());
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
@@ -479,6 +545,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const faults: string[] = [];
   const watchers = new Set<() => void>();
   const own = new Set(addressesOf(register));
+  // THE ROW'S WORD OF ITS LAND: the register's pictures that the land told now leaves the kit (a row without the
+  // word, a row of that land; by address, whatever the window: a picture another row reads too is among them).
+  // Worked out once a land: it is asked at every picture that comes and at every asking of a screen.
+  let landedOf: string | null | undefined;
+  let landedNow = new Set<string>();
+  const landed = (): Set<string> => {
+    const here = land();
+    if (here !== landedOf) { landedOf = here; landedNow = new Set(addressesOf(register, null, here)); }
+    return landedNow;
+  };
   // The pictures on their way, each once: a picture asked again while it comes is that same coming.
   const coming = new Map<string, Promise<void>>();
   const load = (from: KitIo, address: string): Promise<void> => {
@@ -488,6 +564,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       coming.delete(address);
       // A single picture let go while it was on its way (`hold` with a ride's list) is not held when it comes.
       if (!own.has(address) && !wanted.has(address)) { void from.unload(address).catch(() => undefined); return; }
+      // Nor is a row of a land the screen left while it was on its way (`LandTeller`: one land's rows alone).
+      if (own.has(address) && !landed().has(address)) { void from.unload(address).catch(() => undefined); return; }
       textures.set(address, texture);
       stamp += 1;
       const failed = faults.indexOf(address);
@@ -497,7 +575,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     return comes;
   };
   // THE KIT IN TWO PARTS (`Kit.take`): a kit made behind asks for nothing here; its pictures are taken, and the rest told.
-  if (io !== null && !behind) for (const address of addressesOf(register, family())) waits.push(load(io, address));
+  if (io !== null && !behind) for (const address of addressesOf(register, family(), land())) waits.push(load(io, address));
   // THE FACE OF THE WORDS, on its way from here: `faced` when it has come or failed (true where none is asked for).
   let faced = true;
   let faceComes: Promise<void> = Promise.resolve();
@@ -549,10 +627,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   /** The list of the first telling: the rows of a ride first, then every other of the window. */
   const begin = (): void => {
     const mine = family();
-    const first = heldIn(register, RIDE, mine);
+    const here = land();
+    const first = heldIn(register, RIDE, mine, here);
     const seen = new Set(first);
-    rides = new Set(heldIn(register, OVER_RIDE, mine));
-    queue = [...first, ...addressesOf(register, mine).filter((address) => !seen.has(address))];
+    rides = new Set(heldIn(register, OVER_RIDE, mine, here));
+    queue = [...first, ...addressesOf(register, mine, here).filter((address) => !seen.has(address))];
   };
   const rest = (): Promise<void> => {
     if (!behind || io === null) return ready;
@@ -600,13 +679,18 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   const take = (addresses: readonly string[]): Promise<void> => {
     if (io === null) return Promise.resolve();
+    const open = landed();
     // The face is waited for with them: a screen laid on what it took is laid in the face of its words.
-    return Promise.all([faceComes, ...addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
+    return Promise.all([faceComes, ...addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
   };
-  const lacks = (addresses: readonly string[]): string[] => (io === null ? [] : addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)));
+  const lacks = (addresses: readonly string[]): string[] => {
+    if (io === null) return [];
+    const open = landed();
+    return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address));
+  };
   const tally = (): { asked: number; come: number } => {
     // While the rest is cut short (`Kit.short`) the rows left are not asked for and are not counted: the count is of what the wait waits for.
-    const all = addressesOf(register, family()).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
+    const all = addressesOf(register, family(), land()).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
     return { asked: all.length, come: all.filter((address) => textures.has(address) || faults.includes(address)).length };
   };
   let last = ready;
@@ -667,11 +751,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }
   };
   const hold = (word: Hold, asked?: readonly string[]): Promise<void> => {
+    // What the kit has or has on its way at the telling itself, before the page draws on (`quiet`).
+    const had = new Set([...textures.keys(), ...wanted.keys()]);
     // A call that failed (a loader that threw) does not stop the calls after it.
     last = last.catch(() => undefined).then(async () => {
       const turned = word !== at;
       // A RIDE LEFT (`RIDE_LEFT_FREES_SINGLES`): the word turns to the menus' from a ride's time.
       const left = RIDE_LEFT_FREES_SINGLES && turned && word === MENUS && at !== null;
+      // A RIDE BEGUN WHILE ANOTHER TIME'S SCREEN STANDS (`quiet`, below): the word turns to the ride's.
+      const begun = turned && word === RIDE;
       // THE MENUS TOLD AT THE MENUS, or first (a window that turned to another family): what the family left
       // held stays until the new family's has come, so the screen that stands is never drawn without its painting.
       const stays = left || (word === MENUS && (at === null || at === MENUS));
@@ -685,7 +773,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (io === null) { if (turned) spillAll(); return; }
       // A ride told with no list keeps the pictures of the time over it (the pick at `Kit.hold`).
       const mine = family();
-      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
+      const here = land();
+      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
@@ -701,9 +790,21 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         stamp += 1;
         // The screen that is left is drawn again without them; what that drawing asks for is not fetched back.
         leaving = left;
-        try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; }
+        // The screen a ride begins under is drawn again without them too, and asks for none of them back (`quiet`).
+        quiet = begun ? new Set(gone.filter((address) => had.has(address))) : null;
+        try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; quiet = null; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       };
+      // ONE LAND'S ROWS ALONE (`LandTeller`): what a land that is not the one told left held goes before the
+      // told land's is fetched, whatever stays beside it; the screen that stands is drawn again on its stand-in.
+      const open = landed();
+      const leftLand = [...textures.keys()].filter((address) => own.has(address) && !open.has(address));
+      if (leftLand.length > 0) {
+        for (const address of leftLand) textures.delete(address);
+        stamp += 1;
+        for (const redraw of [...watchers]) redraw();
+        await Promise.all(leftLand.map((address) => io.unload(address).catch(() => undefined)));
+      }
       if (!stays) await letGo();
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
@@ -721,7 +822,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const list = word === RIDE && asked !== undefined ? new Set(asked) : null;
       listed = list;
       if (word === RIDE) {
-        const rides = new Set(heldIn(register, RIDE, mine));
+        const rides = new Set(heldIn(register, RIDE, mine, here));
         for (const [address, texture] of textures) {
           if (texture.destroyed) continue;
           const single = asked !== undefined && wanted.has(address);
@@ -747,8 +848,30 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const late: string[] = [];
   // True while the painters draw the screen a ride is left from, its single pictures gone (`hold`).
   let leaving = false;
+  /**
+   * A RIDE TOLD WHILE A SCREEN OF THE TIME BEFORE IT STANDS (the lead's order of Dec 11, 2026, 2:36 AM MT, the
+   * red of the fifth round; tests/ui/paint-ride-from-menu.test.ts). The telling lets go what the ride neither
+   * holds nor lists and has every painter draw again; the screen that still stands (the Loadout a ride is begun
+   * from, the screen of a ride's end) then lacks its own single pictures and asked for them, the word held was
+   * the ride's already, and each was counted a late ask, fetched back and held through the ride. So: while the
+   * painters draw again at a telling that TURNS to the ride, an asking for a picture that this telling has just
+   * let go AND that the kit had, or had on its way, when the ride was told (`had`, read in the telling's own
+   * turn) is not heard: it is not counted, not fetched and not held. Every other asking is heard as before,
+   * in that drawing too (a screen of the ride laid after the telling, in the page's same turn, that lacks a
+   * picture: counted and served) and at every drawing after it (the Pause, a Level up, the Treasure show).
+   * A ride LEFT is `leaving`, as it was.
+   * PICK (the order names what must hold and leaves the cure to this file's owner): the pictures go where they
+   * went, before the ride's own are waited for, so no picture of a menu is held beside a ride's any longer than
+   * before (the lead's order of Dec 6, 2026, 5:32 AM MT: "no frame holds both"); the screen under the telling
+   * is drawn without them exactly as it was drawn without its ROWS before this cure (`heldIn`), in the same
+   * drawing. NOT HELD by this rule: a screen of the ride that draws a picture the time BEFORE the telling had
+   * asked for and the list does not name asks for it at its next drawing, not in this one (it is counted then).
+   */
+  let quiet: ReadonlySet<string> | null = null;
   const ask = (address: string): void => {
-    if (io === null || leaving || wanted.has(address)) return;
+    if (io === null || leaving || quiet?.has(address) === true || wanted.has(address)) return;
+    // A row of a land that is not the one told is not fetched at a screen's asking (`LandTeller`).
+    if (own.has(address) && !landed().has(address)) return;
     if (at === RIDE) late.push(address);
     wanted.set(address, load(io, address));
   };
@@ -801,8 +924,8 @@ function browserIo(register: KitRegister): KitIo {
 
 let committed: Kit | null = null;
 /** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`), `behind` (heard then alone as well) makes it in two parts (`Kit.take`), and `atHand` (heard then alone too) is the switch of the item pictures where the page says it (`ITEMS_AT_THE_HAND`; unsaid: the switch's own word). */
-export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND): Kit {
-  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand);
+export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null): Kit {
+  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand, lands);
   return committed;
 }
 
@@ -1006,6 +1129,12 @@ export class Shaped extends Container {
     this.by = new AlphaMask({ mask: shape });
     this.addEffect(this.by);
   }
+  /** The shape, out of this holder and no longer its mask: the well of a bar is kept (`ScreenPainter.wellOver`); the holder is then let go. */
+  release(): Container {
+    this.removeEffect(this.by);
+    this.removeChild(this.shape);
+    return this.shape;
+  }
 }
 
 /**
@@ -1028,8 +1157,11 @@ export class Guested extends Container {
   }
 }
 
-/** A band of a fade's mask: its box, and how much of the row shows at its left and at its right edge (0 none, 1 all). */
-export interface Band { rect: Rect; from: number; to: number }
+/**
+ * A band of a fade's mask: its box, and how much of the row shows at its left and at its right edge (0 none, 1 all);
+ * with `down`, a band of a list's soft ends (`endBands`), at its top and at its foot.
+ */
+export interface Band { rect: Rect; from: number; to: number; down?: true }
 
 /**
  * The bands of the mask of a row that fades at its window's sides (src/ui/compose.ts, `Fade`; research/round7/
@@ -1050,6 +1182,33 @@ export function fadeBands(fade: Fade, top: number, height: number): Band[] {
   return bands;
 }
 
+/**
+ * THE SOFT END OF A CUT LIST (row O1740 of work/OWED.md; src/ui/compose.ts, `SoftEnds`; the lead's ruling of Dec 6,
+ * 2026, 4:21 AM MT, as the row holds it: "a soft fade over the last 24 px at a cut edge"; of 4:27 AM MT: "a rule
+ * of the painter, drawn by code"): the bands of the mask of a list that scrolls up and down, from `left` across
+ * `width`. At an edge that cuts a thing of the list, a straight ramp `length` long (the kit's length at the
+ * list's scale, public/assets/ui/kit/register.json `list_fade.pt`; no number of it is typed here), clear at the
+ * window's edge and whole at that length inward, so that none of the list stands on its last row (the kit's own
+ * measure of it: tests/world/kit/lay_measure.mjs, `softEnd`); the whole middle between. An edge that cuts nothing
+ * has no ramp, and the whole band reaches one length past it (what the painter lays past a box there, a shadow
+ * or a glow, stays as it was). Two ramps longer than the window between them meet in its middle.
+ */
+export function endBands(ends: SoftEnds, length: number, left: number, width: number): Band[] {
+  const { y, height } = ends.rect;
+  const long = Math.max(0, length);
+  const asked = (ends.top ? long : 0) + (ends.bottom ? long : 0);
+  const fit = asked > height && asked > 0 ? height / asked : 1;
+  const top = ends.top ? long * fit : 0;
+  const foot = ends.bottom ? long * fit : 0;
+  const start = ends.top ? y + top : y - long;
+  const end = ends.bottom ? y + height - foot : y + height + long;
+  const bands: Band[] = [];
+  if (top > 0) bands.push({ rect: { x: left, y, width, height: top }, from: 0, to: 1, down: true });
+  if (end - start > 0) bands.push({ rect: { x: left, y: start, width, height: end - start }, from: 1, to: 1, down: true });
+  if (foot > 0) bands.push({ rect: { x: left, y: y + height - foot, width, height: foot }, from: 1, to: 0, down: true });
+  return bands;
+}
+
 /** The mask's two inks: none of the row shows under the first, all of it under the second (Pixi's mask reads the red). */
 const CLEAR = 0x000000;
 const WHOLE = 0xffffff;
@@ -1060,16 +1219,36 @@ const bytesOf = (ink: number): number[] => [(ink >> 16) & 0xff, (ink >> 8) & 0xf
  * The two ramps of a mask, as pictures: one row of three dots (clear, whole, clear), and of it the stretch from the
  * middle of a dot to the middle of the next. Stretched over a band, the picture's own smoothing is the straight
  * ramp from the one ink to the other, edge to edge. Made of bytes, so it asks no canvas; one for every mask.
+ * `down`: the same three dots one under another, for the ramps of a list's soft ends (`endBands`), which run down.
  */
-let rampPictures: { rise: Texture; fall: Texture } | null = null;
-function rampsOf(): { rise: Texture; fall: Texture } {
+interface Ramps { rise: Texture; fall: Texture }
+let rampPictures: (Ramps & { down: Ramps }) | null = null;
+function rampsOf(): Ramps & { down: Ramps } {
   if (rampPictures === null) {
     const dots = [CLEAR, WHOLE, CLEAR];
-    const source = new BufferImageSource({ resource: new Uint8Array(dots.flatMap(bytesOf)), width: dots.length, height: 1, scaleMode: 'linear', addressMode: 'clamp-to-edge' });
+    const bytes = (): Uint8Array => new Uint8Array(dots.flatMap(bytesOf));
+    const source = new BufferImageSource({ resource: bytes(), width: dots.length, height: 1, scaleMode: 'linear', addressMode: 'clamp-to-edge' });
+    const upright = new BufferImageSource({ resource: bytes(), width: 1, height: dots.length, scaleMode: 'linear', addressMode: 'clamp-to-edge' });
     const half = 1 / 2;
-    rampPictures = { rise: new Texture({ source, frame: new Rectangle(half, 0, 1, 1) }), fall: new Texture({ source, frame: new Rectangle(1 + half, 0, 1, 1) }) };
+    rampPictures = {
+      rise: new Texture({ source, frame: new Rectangle(half, 0, 1, 1) }), fall: new Texture({ source, frame: new Rectangle(1 + half, 0, 1, 1) }),
+      down: { rise: new Texture({ source: upright, frame: new Rectangle(0, half, 1, 1) }), fall: new Texture({ source: upright, frame: new Rectangle(0, 1 + half, 1, 1) }) },
+    };
   }
   return rampPictures;
+}
+/** The pieces of a mask, one a band on the band's box: a ramp's picture where the band's two edges differ, a plain shape where they do not. */
+function layBands(ramp: Container, bands: readonly Band[]): void {
+  for (const band of bands) {
+    const { x, y, width, height } = band.rect;
+    if (band.from === band.to) { ramp.addChild(new Graphics().rect(x, y, width, height).fill(inkOf(band.from))); continue; }
+    const ramps = band.down === true ? rampsOf().down : rampsOf();
+    const piece = new Sprite(band.from < band.to ? ramps.rise : ramps.fall);
+    piece.position.set(x, y);
+    piece.width = width;
+    piece.height = height;
+    ramp.addChild(piece);
+  }
 }
 
 /**
@@ -1105,15 +1284,49 @@ export class Faded extends Container {
   close(): void {
     const reach = this.fade.rect.height;
     this.bands = fadeBands(this.fade, this.top - reach, this.bottom - this.top + reach + reach);
-    for (const band of this.bands) {
-      const { x, y, width, height } = band.rect;
-      if (band.from === band.to) { this.ramp.addChild(new Graphics().rect(x, y, width, height).fill(inkOf(band.from))); continue; }
-      const ramp = new Sprite(band.from < band.to ? rampsOf().rise : rampsOf().fall);
-      ramp.position.set(x, y);
-      ramp.width = width;
-      ramp.height = height;
-      this.ramp.addChild(ramp);
-    }
+    layBands(this.ramp, this.bands);
+    this.addChild(this.ramp);
+    this.addEffect(this.by);
+  }
+}
+
+/**
+ * The holder of the things a list that scrolls up and down keeps where its window cuts a thing of it (`Item.ends`,
+ * the same object on each of them; row O1740 of work/OWED.md): one mask a list, laid as a fading row's is
+ * (`Faded`): the things are drawn as they would be without it, each cut word or part in its own `Cut`; the mask
+ * is the holder's last child (`ramp`), a piece a band of `bands` (`endBands`), laid on the holder by its light
+ * (`by`), so nothing is laid over the ground and what lies under the list shows through as it is. `length`: the
+ * kit's length of a soft end at this list's scale, in px.
+ * PICK (research/round7/compose/SCHEMA.md l.627 names no reach for what hangs out, and its fade is a row's; the
+ * ruling of the row names the length alone): the mask is as wide as the things it holds and the window, and one
+ * soft end's length more at each side, for a shadow or a glow the painter lays past a box. Not the window's own
+ * width, which a fading row's holder takes of its height: Pixi draws the mask into a picture of its own size on
+ * every frame, and a list is most of a page wide. Cost: what the painter lays further than that past a row of a
+ * list is cut there. To undo: `reach` below.
+ * NOT MEASURED: what the one more masked picture a list costs a frame on a phone (the page was not ridden).
+ */
+export class Ended extends Container {
+  readonly ramp = new Container();
+  readonly by: AlphaMask;
+  bands: Band[] = [];
+  private left: number;
+  private right: number;
+  constructor(readonly ends: SoftEnds, readonly length: number) {
+    super();
+    this.left = ends.rect.x;
+    this.right = ends.rect.x + ends.rect.width;
+    this.by = new AlphaMask({ mask: this.ramp });
+  }
+  /** One more thing of the list is held: the mask reaches as far to each side as its box. */
+  keep(item: Item): void {
+    this.left = Math.min(this.left, item.rect.x);
+    this.right = Math.max(this.right, item.rect.x + item.rect.width);
+  }
+  /** The mask laid, after the last thing of the list. */
+  close(): void {
+    const reach = this.length;
+    this.bands = endBands(this.ends, this.length, this.left - reach, this.right - this.left + reach + reach);
+    layBands(this.ramp, this.bands);
     this.addChild(this.ramp);
     this.addEffect(this.by);
   }
@@ -1138,7 +1351,9 @@ const CHANNELS = 4;
  * The picture of a ground that fades round a middle (compose.ts `Radial`), over the item's rect: a square of
  * dots, each the gradient's colour at the dot's middle, as a page draws it (the colours are mixed with their
  * strength laid in, so a clear stop pulls no colour of its own into the fade). The bytes carry the strength laid
- * in; made of bytes, so it asks no canvas.
+ * in; made of bytes, so it asks no canvas. A ground that is held off an oval (compose.ts `Radial.hold`) lays
+ * nothing on a dot whose middle is inside the oval's clear radii, is whole at and past its whole radii, and
+ * comes in evenly between the two along the line from the oval's middle.
  */
 export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): Uint8Array {
   const bytes = new Uint8Array(side * side * CHANNELS);
@@ -1155,7 +1370,8 @@ export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): U
       if (t >= last.at) { from = last; to = last; }
       else if (t > first.at) for (let i = 1; i < laid.length; i += 1) if (t <= laid[i]!.at) { from = laid[i - 1]!; to = laid[i]!; break; }
       const share = to.at > from.at ? (t - from.at) / (to.at - from.at) : 0;
-      const mix = (a: number, b: number): number => a + (b - a) * share;
+      const kept = glow.hold === undefined ? 1 : keptBy(glow.hold, rect.x + ((col + 1 / 2) / side) * rect.width, rect.y + ((row + 1 / 2) / side) * rect.height);
+      const mix = (a: number, b: number): number => (a + (b - a) * share) * kept;
       const at = (row * side + col) * CHANNELS;
       bytes[at] = Math.round(mix(from.r, to.r));
       bytes[at + 1] = Math.round(mix(from.g, to.g));
@@ -1164,6 +1380,19 @@ export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): U
     }
   }
   return bytes;
+}
+
+/**
+ * The share of a held ground's strength a point keeps (compose.ts `HeldOff`): nothing inside the clear oval, all of
+ * it at and past the whole one, and between them the share of the way from the one to the other along the line
+ * from the middle (the point is `inner` clear radii and `outer` whole radii out, so the clear oval's edge lies
+ * 1 / inner of the way to the point and the whole one's 1 / outer).
+ */
+function keptBy(hold: HeldOff, x: number, y: number): number {
+  const inner = Math.hypot((x - hold.centre.x) / hold.clear.x, (y - hold.centre.y) / hold.clear.y);
+  if (inner <= 1) return 0;
+  const outer = Math.hypot((x - hold.centre.x) / hold.whole.x, (y - hold.centre.y) / hold.whole.y);
+  return outer >= 1 || outer >= inner ? 1 : (outer * (inner - 1)) / (inner - outer);
 }
 
 type Laid4 = { at: number; a: number; r: number; g: number; b: number };
@@ -1232,7 +1461,8 @@ function inBox(rect: Rect, ground: Radial | Wash): string {
   const DIGITS = 6;
   const near = (n: number): number => Number(n.toFixed(DIGITS));
   const px = (p: { x: number; y: number }) => [near((p.x - rect.x) / rect.width), near((p.y - rect.y) / rect.height)];
-  const one = (layer: Radial | Sweep) => ('radii' in layer ? ['r', px(layer.centre), near(layer.radii.x / rect.width), near(layer.radii.y / rect.height), layer.stops] : ['s', px(layer.from), px(layer.to), layer.stops]);
+  const held = (hold: HeldOff | undefined) => (hold === undefined ? [] : [px(hold.centre), near(hold.clear.x / rect.width), near(hold.clear.y / rect.height), near(hold.whole.x / rect.width), near(hold.whole.y / rect.height)]);
+  const one = (layer: Radial | Sweep) => ('radii' in layer ? ['r', px(layer.centre), near(layer.radii.x / rect.width), near(layer.radii.y / rect.height), layer.stops, ...held(layer.hold)] : ['s', px(layer.from), px(layer.to), layer.stops]);
   return JSON.stringify('layers' in ground ? [ground.layers.map(one), ground.ground] : one(ground));
 }
 
@@ -1265,9 +1495,9 @@ export class Moved extends Container {
   }
 }
 
-/** What a painter has laid, in its order, with the things a fading row's holder and a moved depth's holder keep in the holder's place. */
+/** What a painter has laid, in its order, with the things a fading row's holder, a soft-ended list's holder and a moved depth's holder keep in the holder's place. */
 export function laidOf(root: Container): Container[] {
-  return root.children.flatMap((child) => (child instanceof Moved ? laidOf(child) : child instanceof Faded ? child.children.filter((inner) => inner !== child.ramp) : [child]));
+  return root.children.flatMap((child) => (child instanceof Moved ? laidOf(child) : child instanceof Faded || child instanceof Ended ? child.children.filter((inner) => inner !== child.ramp) : [child]));
 }
 
 /**
@@ -1424,6 +1654,76 @@ function warm(renderer: unknown): void {
   });
 }
 
+/**
+ * A MASK OF LIGHT INSIDE A HOLDER UNDER A MASK OF LIGHT (the kit builder's sight of Dec 10, 2026, 6:09 AM MT:
+ * the Achievements of the Codex on the computer and the iPad stood with their rows over the header and the
+ * tabs; the Settings' rows the same). A list that is cut keeps its things in one holder under a mask of light
+ * (`Ended`); a bar's fill in it is held in its well by a second (`Shaped`, its shape no Sprite). The library
+ * draws such a shape into a picture of its own first, and when that is done it goes back to the surface at
+ * the top of its own stack, the canvas, and not to the picture the outer holder is being drawn into: its
+ * filters bind their picture and put nothing on that stack (READ in pixi.js 8.23.0: lib/filters/
+ * FilterSystem.mjs, `renderTarget.bind`; lib/rendering/mask/alpha/AlphaMaskPipe.mjs, `renderTarget.push` and
+ * `pop`; lib/rendering/renderers/shared/renderTarget/RenderTargetSystem.mjs, `pop`). So every thing of the
+ * list after its first fill was drawn straight on the canvas, cut by nothing and shifted by the holder's own
+ * corner. MEASURED on the built page (tests/app/page-check.mjs `only=cut`): 22 screens of 81 in the four
+ * windows drew outside their lists.
+ * THE MEND: on a renderer that draws a painter's root, what stood bound before a `push` is noted (the
+ * library's own `getBindState`), and after the matching `pop` it is bound again where the library went back
+ * to something else. Where the two are the same, as they are for every drawing that is not inside a filter,
+ * nothing more is done than the library does. Once a renderer; a renderer without these four calls is left
+ * as it is.
+ * PICK (no line of the plan names it; it is the painter's own): the library's fault is mended where it lies,
+ * for every holder under a mask in a holder under a mask, and the soft end of a list (row O1740) stays. The
+ * other way, a list with a fill in it cut hard as before O1740, would take the soft end from the Settings
+ * and the Achievements. To undo: this word; the 22 screens then stand as measured.
+ */
+export const TARGETS_MENDED = true;
+
+/** The library's keeper of the surface it draws into, as far as the mend reads it. */
+interface Targets {
+  readonly renderSurface: unknown;
+  getBindState(): { target: unknown };
+  bind(options: { target: unknown }): unknown;
+  push(...told: unknown[]): unknown;
+  pop(): unknown;
+  renderStart(...told: unknown[]): unknown;
+}
+
+/** The keepers that are mended: each once. */
+const MENDED = new WeakSet<object>();
+
+/** The mend of `TARGETS_MENDED`, laid on a renderer's keeper of its surfaces. */
+export function mendTargets(renderer: unknown): void {
+  if (!TARGETS_MENDED || typeof renderer !== 'object' || renderer === null) return;
+  const targets = (renderer as { renderTarget?: Targets | null }).renderTarget;
+  if (typeof targets !== 'object' || targets === null || MENDED.has(targets)) return;
+  MENDED.add(targets);
+  const { push, pop, bind, getBindState, renderStart } = targets;
+  if ([push, pop, bind, getBindState, renderStart].some((call) => typeof call !== 'function')) return;
+  /** What stood bound before each push that waits for its pop; null where nothing was bound yet. */
+  const stood: ({ target: unknown } | null)[] = [];
+  // A picture begins: the library empties its stack and pushes the root, which no pop follows.
+  targets.renderStart = function started(this: Targets, ...told: unknown[]): unknown {
+    stood.length = 0;
+    return renderStart.apply(this, told);
+  };
+  targets.push = function pushed(this: Targets, ...told: unknown[]): unknown {
+    stood.push(this.renderSurface === null || this.renderSurface === undefined ? null : getBindState.call(this));
+    return push.apply(this, told);
+  };
+  targets.pop = function popped(this: Targets): unknown {
+    const back = pop.call(this);
+    const was = stood.pop() ?? null;
+    return was !== null && was.target !== this.renderSurface ? bind.call(this, was) : back;
+  };
+}
+
+/** The first drawing of a renderer that draws a painter's root: its surfaces mended, its programs made. */
+function first(renderer: unknown): void {
+  mendTargets(renderer);
+  warm(renderer);
+}
+
 /** The layer's name of a word's copy that a guest is cut to, and its one whole colour (a mask is read by its light). */
 const SHAPE_LAYER = 'shape';
 const SHAPE_PAINT: Paint = { color: 0xffffff, alpha: 1 };
@@ -1443,6 +1743,18 @@ export class ScreenPainter {
   /** The pictures of the grounds that fade round a middle, by rect and gradient; one not used by the screen shown is let go. */
   private glows = new Map<string, Texture>();
   private glowsUsed = new Set<string>();
+  /**
+   * THE WELL OF A BAR IS PUT TOGETHER ONCE AND KEPT (row O1664 of work/OWED.md; tests/ui/bar-well-kept.test.ts,
+   * floor reader 4's red): the shapes of the wells of the screen that stands, each in its holder (`wellsOn`),
+   * and between a screen let go and the one laid after it the shapes taken out of their holders, by the well
+   * they are the shape of (`wellsIdle`: the register's laying of it, whole, so a well in another place or of
+   * another size is another well). A bar that stands in the screen laid after takes its own shape again
+   * (`wellOver`); a shape no bar took is let go (`drain`).
+   */
+  private wellsOn: Shaped[] = [];
+  private wellsIdle = new Map<string, Container[]>();
+  /** The well a kept shape is the shape of, and the picture it was made with: a picture loaded anew makes a new shape. */
+  private readonly wellKept = new WeakMap<Container, { key: string; texture: Texture }>();
   /**
    * WHAT WAS MADE AHEAD OF A SCREEN (`ahead`): every word made then, on the stage or off it (`aheadWords`);
    * those of them that lie off the stage, by their label (`aheadIdle`); the fading grounds, by their keys of
@@ -1484,20 +1796,27 @@ export class ScreenPainter {
     this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
     this.turn = kit.turn?.() ?? 0;
     PAINTERS.add(this);
-    // The renderer that draws this root makes the painter's programs at its first drawing (`PROGRAMS_BEFORE_A_RIDE`).
-    this.root.onRender = warm;
+    // The renderer that draws this root has its surfaces mended (`TARGETS_MENDED`) and makes the painter's programs
+    // (`PROGRAMS_BEFORE_A_RIDE`) at its first drawing.
+    this.root.onRender = first;
   }
 
   /**
    * The idle textures after a screen was laid: the first new screen after a turn of the holding lets every one
    * go (the words of the screen that stood at the turn lie idle only now); any other lets the words' go once
-   * they weigh more than the cap.
+   * they weigh more than the cap, and a new screen the other users' by the same cap (`spillOthers`: those the
+   * latest picture was not drawn through).
+   * PICK: the others are held to the words' own cap, `IDLE_WORDS_BYTES`, the one figure this file holds for idle
+   * textures (the plan gives the filters no share of its line, game-plan/STORES.md l.175). UNDO: a figure of
+   * their own in the call below.
    */
   private spill(laid: string): void {
     const turn = this.kit.turn?.() ?? this.turn;
     const fresh = laid !== this.laid;
     this.laid = laid;
-    if (turn !== this.turn && fresh) { this.turn = turn; spillAll(); } else spillWords(IDLE_WORDS_BYTES);
+    if (turn !== this.turn && fresh) { this.turn = turn; spillAll(); return; }
+    spillWords(IDLE_WORDS_BYTES);
+    if (fresh) spillOthers(IDLE_WORDS_BYTES);
   }
 
   /** A word that lies idle under a label, taken out of where it lay: one of the screen before, else one made ahead; none where none lies. */
@@ -1644,9 +1963,18 @@ export class ScreenPainter {
       // A cut word goes back to the pool as any other; its holder and the holder's window are let go.
       if (child instanceof Cut) { child.mask = null; for (const inner of child.removeChildren()) put(inner); }
       // So do the words of a row that fades, and the row's cut words: its holder and the holder's mask are let go.
-      if (child instanceof Faded) { child.removeEffect(child.by); for (const inner of child.removeChildren()) free(inner); }
+      if (child instanceof Faded || child instanceof Ended) { child.removeEffect(child.by); for (const inner of child.removeChildren()) free(inner); }
       put(child);
     };
+    // The wells come out of their holders before the holders are let go with what they hold (O1664).
+    for (const holder of this.wellsOn) {
+      const shape = holder.release();
+      const key = this.wellKept.get(shape)!.key;
+      const idle = this.wellsIdle.get(key) ?? [];
+      idle.push(shape);
+      this.wellsIdle.set(key, idle);
+    }
+    this.wellsOn = [];
     for (const child of this.root.removeChildren()) free(child);
     this.holders = [];
     this.used.clear();
@@ -1710,11 +2038,16 @@ export class ScreenPainter {
     /** Where the items are laid: the root, or the holder of the moved depth that stands open (`hold`). */
     let base: Container = this.root;
     let into: Container = this.root;
-    let row: Faded | null = null;
-    const turn = (fade: Fade | undefined): void => {
-      if ((row?.fade ?? undefined) === fade) return;
+    let row: Faded | Ended | null = null;
+    // THE SOFT END OF A CUT LIST (`Ended`): the kit's length, by name. A kit that names none leaves the hard cut of before.
+    const softPt = this.kit.register.list_fade?.pt;
+    const turn = (fade: Fade | undefined, ends?: SoftEnds): void => {
+      // A row that fades at its sides keeps its own holder; a list cut at no edge, or a kit with no length, has none.
+      const soft = fade === undefined && ends !== undefined && softPt !== undefined && (ends.top || ends.bottom) ? ends : undefined;
+      const now = row instanceof Faded ? row.fade : row instanceof Ended ? row.ends : undefined;
+      if (now === (fade ?? soft)) return;
       if (row !== null) row.close();
-      row = fade === undefined ? null : new Faded(fade);
+      row = fade !== undefined ? new Faded(fade) : soft !== undefined && softPt !== undefined ? new Ended(soft, softPt * soft.unit) : null;
       if (row !== null) base.addChild(row);
       into = row ?? base;
       g = null;
@@ -1745,7 +2078,9 @@ export class ScreenPainter {
       // multiplies the holder by the shape's alpha, so the two are made clear as one picture (a fill made clear
       // alone under a whole rim, or each made clear by itself, shows the track's dark row by the share it is clear).
       if (shape !== null && rim !== null) shape.alpha = item.alpha;
-      const inWell = shape !== null ? [new Shaped(shape, rim !== null ? [...made, rim.over()] : made)] : made;
+      const held = shape !== null ? new Shaped(shape, rim !== null ? [...made, rim.over()] : made) : null;
+      if (held !== null) this.wellsOn.push(held);
+      const inWell = held !== null ? [held] : made;
       const flipped = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
       const drawn = item.turn !== undefined ? [turned(item.about ?? { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 }, item.turn, flipped)] : flipped;
       if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
@@ -1759,8 +2094,8 @@ export class ScreenPainter {
       seat(i);
       const begins = open === null ? moving.find((d) => i >= d.from && i < d.to) : undefined;
       if (begins !== undefined) hold(begins);
-      turn(item.fade);
-      (row as Faded | null)?.keep(item);
+      turn(item.fade, item.ends);
+      (row as Faded | Ended | null)?.keep(item);
       if (item.kind === 'text') {
         const made = item.icon !== undefined ? this.seated(item, item.icon, items, i) ?? this.beside(item, item.icon) : this.dressed(item, this.underSeat(item, items, i) ?? this.word(item));
         // The word itself, where a guest is cut to its letters: the last of its layers (its shadows lie under it).
@@ -1778,10 +2113,12 @@ export class ScreenPainter {
       // A ground that fades round a middle: its own picture, made of bytes.
       if (item.kind === 'rect' && item.glow !== undefined) { add(item, [this.glow(item.rect, item.glow, item.alpha)]); continue; }
       if ((item.kind === 'rect' || item.kind === 'ellipse') && item.wash !== undefined) { add(item, [this.glow(item.rect, item.wash, item.alpha)]); continue; }
-      // A fill under its track's rim is painted whole in its grown box; the rim goes into its holder with it.
-      const rim = item.kind === 'rect' ? this.rimOver(item) : null;
-      const painted = item.kind === 'rect' ? this.painted(rim !== null ? { ...item, rect: rim.rect, alpha: 1 } : item) : null;
-      if (painted !== null) { add(item, painted, rim); continue; }
+      // A fill lies in its track as the track is drawn (`inTrack`), and under its track's rim it is painted whole
+      // in its grown box; the rim goes into its holder with it.
+      const fill = item.kind === 'rect' ? this.inTrack(item) : item;
+      const rim = fill.kind === 'rect' ? this.rimOver(fill) : null;
+      const painted = fill.kind === 'rect' ? this.painted(rim !== null ? { ...fill, rect: rim.rect, alpha: 1 } : fill) : null;
+      if (painted !== null) { add(fill, painted, rim); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
       const stroked = item.kind === 'rect' ? this.stroked(item, items[i + 1]) : null;
       if (stroked !== null) { add(item, [stroked.drawn]); if (stroked.ring) i += 1; continue; }
@@ -1818,11 +2155,8 @@ export class ScreenPainter {
     const texture = this.kit.texture(art.address);
     if (texture === undefined) { if (!this.quiet) this.kit.ask?.(art.address); return null; }
     this.arts.add(art.address);
-    const drawn = new Sprite(texture);
-    const size = artSize(item.rect, texture);
+    const drawn = artSprite(texture, item.rect, art.fit === 'cover');
     drawn.label = art.address;
-    drawn.setSize(size.width, size.height);
-    drawn.position.set(item.rect.x + (item.rect.width - drawn.width) / 2, item.rect.y + (item.rect.height - drawn.height) / 2);
     drawn.alpha = item.alpha;
     const level = Math.round((1 - art.darken) * WHITE_LEVEL);
     drawn.tint = (level << 16) | (level << 8) | level;
@@ -2055,11 +2389,19 @@ export class ScreenPainter {
       this.aheadIdle.set(label, kept);
     }
     this.pool.clear();
+    // A well no bar of the screen laid took again is let go (O1664: kept while its bar stands, no longer).
+    for (const list of this.wellsIdle.values()) for (const shape of list) shape.destroy({ children: true });
+    this.wellsIdle.clear();
     for (const [key, crop] of this.crops) {
       if (this.used.has(key)) continue;
       crop.destroy(false);
       this.crops.delete(key);
     }
+  }
+
+  /** A fill in its track as the track is drawn (`fillDrawn`), by the register this painter draws by. */
+  private inTrack<T extends Exclude<Item, { kind: 'text' }>>(item: T): T {
+    return fillDrawn(this.kit.register, item);
   }
 
   /**
@@ -2076,8 +2418,19 @@ export class ScreenPainter {
     const texture = laid === null ? undefined : this.kit.texture(laid.address);
     const rim = rimOf(this.kit.register, track.piece, on);
     if (laid === null || texture === undefined || (rim !== null && this.kit.texture(rim.address) === undefined)) return null;
+    // The well this bar had in the screen let go, made with the picture that stands, is its well again (O1664).
+    const key = JSON.stringify(laid);
+    const idle = this.wellsIdle.get(key);
+    const at = idle?.findIndex((one) => this.wellKept.get(one)!.texture === texture) ?? -1;
+    if (idle !== undefined && at !== -1) {
+      const [kept] = idle.splice(at, 1);
+      // The strength a fill under a rim laid on it is the laying's, not the well's (`add`).
+      kept!.alpha = 1;
+      return kept!;
+    }
     const shape = pictureOf(laid, texture);
     shape.label = `${laid.part}:well`;
+    this.wellKept.set(shape, { key, texture });
     return shape;
   }
 
@@ -2549,6 +2902,8 @@ export class ScreenPainter {
     // A guest is its owner's: taken out before the root is let go with all it holds.
     for (const { layer } of this.guests.values()) layer.parent?.removeChild(layer);
     this.guests.clear();
+    // The wells that stand are let go with the root, in their holders.
+    this.wellsOn = [];
     this.root.destroy({ children: true });
   }
 }
@@ -2598,6 +2953,29 @@ function boxDrawn(register: KitRegister, piece: Piece | undefined, rect: Rect): 
   if (lay(register, piece, rect).kind !== 'slices') return rect;
   const to = wholeBox(rect);
   return to === rect || lay(register, piece, to).kind !== 'slices' ? rect : to;
+}
+
+/**
+ * A FILL LIES IN ITS TRACK AS THE TRACK IS DRAWN (tests/ui/fill-whole-px.test.ts, tests/ui/fill-in-track-walk.test.ts;
+ * the kit builder's finding of Dec 10, 2026: one dark row of the track's floor under a full slider's fill, since
+ * the tracks stand on whole pixels). The composer gives a fill the well of its track's box as the box came
+ * (./compose.ts); the track, the shape of its well and its rim are drawn on the box of whole pixels
+ * (`boxDrawn`). So the fill is laid from the one well into the other, side for side: a side on the well's wall
+ * stands on the wall as drawn (and is grown under the rim there, `fillUnder`), and a bar's own end stands at
+ * its own share of the run. The item itself where it names no track, or its track is drawn on its box as it came.
+ */
+export function fillDrawn<T extends Exclude<Item, { kind: 'text' }>>(register: KitRegister, item: T): T {
+  const track = trackOf(item);
+  if (track === undefined) return item;
+  const on = boxDrawn(register, track.piece, track.rect);
+  if (on === track.rect) return item;
+  const from = wellOf(register, track.piece, track.rect);
+  const to = wellOf(register, track.piece, on);
+  if (!(from.width > 0) || !(from.height > 0)) return item;
+  const across = (x: number): number => to.x + ((x - from.x) / from.width) * to.width;
+  const down = (y: number): number => to.y + ((y - from.y) / from.height) * to.height;
+  const [x, y] = [across(item.rect.x), down(item.rect.y)];
+  return { ...item, rect: { x, y, width: across(item.rect.x + item.rect.width) - x, height: down(item.rect.y + item.rect.height) - y } };
 }
 
 /** A picture laid as the register lays it: by its slices or whole, turned where the row is. */

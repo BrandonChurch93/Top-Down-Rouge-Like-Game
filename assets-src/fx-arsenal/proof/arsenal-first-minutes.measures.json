@@ -1,0 +1,829 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "57b00891",
+ "head": "5532ac16167393bda23f80513f01c94db036aadb",
+ "seed": 20261202,
+ "level": "LA1.1",
+ "window": "wide",
+ "cell": 440,
+ "reach": 100,
+ "lift": 0.4,
+ "after": 3,
+ "proved": {
+  "cells": 18,
+  "noTwoEqual": true,
+  "everyCellAsLargeAsItsCut": true,
+  "everyPageCleanAndOfTheHead": true,
+  "theLinesOfTheTwins": "worked from the rules' shape and the view of the step, not measured on the still"
+ },
+ "weaponsWithNoLiveShape": [],
+ "cells": [
+  {
+   "number": 1,
+   "weapon": "greatsword",
+   "shown": "Greatsword",
+   "span": "the starter alone",
+   "picked": 623,
+   "show": 623,
+   "run": [
+    619,
+    627
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "greatsword:base/1",
+   "kinds": [
+    "sector/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 1619,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    674,
+    276,
+    440,
+    440
+   ],
+   "knightAt": [
+    291.2330666666667,
+    308.26666666666665
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:57 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "2fd7fecac9b90d4a69663bb75aac7c3dc601c62308b5522832c3aa040d190fae",
+   "verdict": "THE EYE'S: the sweep fills the rules' cone and reads as a cut. The knight's own picture holds a lance while a sword's cut is drawn: one thing reads as another (his picture is not this part's)."
+  },
+  {
+   "number": 2,
+   "weapon": "knight_lance",
+   "shown": "Knight's Lance",
+   "span": "the starter alone",
+   "picked": 5951,
+   "show": 5951,
+   "run": [
+    5947,
+    5954
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "knight_lance:base/1",
+   "kinds": [
+    "capsule/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 537,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    734,
+    274,
+    440,
+    440
+   ],
+   "knightAt": [
+    219.80175898322716,
+    310.85005846776755
+   ],
+   "per": 84.87253206590351,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:57 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "8c0d5bf8049e092ea72b5fd0c57d2150d31a5f11ea17f4cd24715a97425b7ebe",
+   "verdict": "THE EYE'S: the thrust is a jet of gold fire up the screen from over his helm while his painted lance points to the right: one thing reads as another. It begins over his head, the rules' line at his place on the ground."
+  },
+  {
+   "number": 3,
+   "weapon": "spiked_flail",
+   "shown": "Spiked Flail",
+   "span": "the starter alone",
+   "picked": 405,
+   "show": 405,
+   "run": [
+    1,
+    808
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "spiked_flail:base/1",
+   "kinds": [
+    "circle/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 5874,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    744,
+    408,
+    440,
+    440
+   ],
+   "knightAt": [
+    219.19786666666664,
+    177.90933333333328
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:58 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "2fa9759dceabc71e4daf46dd3fd7e95d5fd7bfce4a3339cdfc102a13013c1f7a",
+   "verdict": "THE EYE'S: ball and chain read as iron and the ball fills the rules' circle. Nothing faulted here but the dead foe's burst beside it, brighter than the weapon."
+  },
+  {
+   "number": 4,
+   "weapon": "longbow",
+   "shown": "Longbow",
+   "span": "the starter alone",
+   "picked": 376,
+   "show": 376,
+   "run": [
+    375,
+    377
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "longbow:base/1",
+   "kinds": [
+    "capsule/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 3513,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    740,
+    314,
+    440,
+    440
+   ],
+   "knightAt": [
+    220.21013333333337,
+    264.5397333333333
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:58 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "1a43bf38a20207942d7876482fc7b04d37cae7bf8cb8a82682d230d4b8aaf66e",
+   "verdict": "THE EYE'S: the arrow is born on the horse's shoulder and lies across it on its first steps (parts pass through each other); it is about twice as long as the rules' line. The dead foe's white burst is the brightest thing in the cell."
+  },
+  {
+   "number": 5,
+   "weapon": "fireball",
+   "shown": "Fireball",
+   "span": "the starter alone",
+   "picked": 393,
+   "show": 393,
+   "run": [
+    390,
+    395
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "fireball:base/1",
+   "kinds": [
+    "circle/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 742,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    839,
+    228,
+    440,
+    440
+   ],
+   "knightAt": [
+    124.14880000000005,
+    355.78026666666665
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:58 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "5f42260bdcc52a08d7e6808b2dbc3456c963b0e4e3493eef7f91e04f6c1df6dc",
+   "verdict": "THE EYE'S: the blast fills the rules' circle; grey flecks of the dead foes' bursts lie over the fire and read as flies. UNDER IT THE MOUNT'S FIRE TRAIL (this part's): flat brown patches with straight hard edges, a notch at the turn, a pale line down the middle: visible edge, flat material, it does not read as fire. A fire starter meets it in the first seconds."
+  },
+  {
+   "number": 6,
+   "weapon": "cinder_hatchets",
+   "shown": "Cinder Hatchets",
+   "span": "the starter alone",
+   "picked": 1525,
+   "show": 1525,
+   "run": [
+    1507,
+    1542
+   ],
+   "liveShapes": 3,
+   "shapesListed": 3,
+   "whollyIn": 3,
+   "form": "base",
+   "rank": 1,
+   "held": "cinder_hatchets:base/1",
+   "kinds": [
+    "capsule/live"
+   ],
+   "how": "the live shapes whole, the knight not whole in the cell",
+   "stepsWithALiveShape": 3559,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    783,
+    460,
+    440,
+    440
+   ],
+   "knightAt": [
+    177.67257269938398,
+    120.64853085732568
+   ],
+   "per": 106.58838342062107,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:58 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "39d8e63586ec0c0d3d98fd23181ed611718b1d9171fedd4038146acf237027f7",
+   "verdict": "THE EYE'S: three small hatchets with a lick of flame, each drawn about a third of a length up the screen from the rules' line (its flight over the ground), its shadow faint: an eye cannot tell where it will hit. At this size they read as scraps until they move."
+  },
+  {
+   "number": 7,
+   "weapon": "pyre_nova",
+   "shown": "Pyre Nova",
+   "span": "the starter alone",
+   "picked": 412,
+   "show": 412,
+   "run": [
+    400,
+    424
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "pyre_nova:base/1",
+   "kinds": [
+    "ring/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 1114,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    735,
+    361,
+    440,
+    440
+   ],
+   "knightAt": [
+    220.47946666666667,
+    220.2746666666667
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:58 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "baa16972b828e495085d4a74f02674b3331a82da0543f6b5c86f0d63828bd685",
+   "verdict": "THE EYE'S: the ring of fire fills the rules' ring, its tongues a little beyond the outer line; the knight and his horse stand over it. Nothing new faulted."
+  },
+  {
+   "number": 8,
+   "weapon": "frost_horn",
+   "shown": "Frost Horn",
+   "span": "the starter alone",
+   "picked": 5900,
+   "show": 5900,
+   "run": [
+    5893,
+    5907
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "frost_horn:base/1",
+   "kinds": [
+    "sector/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 750,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    740,
+    260,
+    440,
+    440
+   ],
+   "knightAt": [
+    219.89016667077487,
+    339.39482533243904
+   ],
+   "per": 89.295389613923,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:58 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "7c1163f679aa27aa574ac298e6c458a76c50b153aa9fe7eaa6db4f7367678f12",
+   "verdict": "THE EYE'S: the gust fills the rules' cone as a fan of ice shards with a straight far edge and square corners (visible edge); it lies over the ruin's pillar, which reads as frozen through it."
+  },
+  {
+   "number": 9,
+   "weapon": "rime_glaive",
+   "shown": "Rime Glaive",
+   "span": "the starter alone",
+   "picked": 503,
+   "show": 503,
+   "run": [
+    498,
+    507
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "rime_glaive:base/1",
+   "kinds": [
+    "circle/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 3913,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    746,
+    375,
+    440,
+    440
+   ],
+   "knightAt": [
+    215.19039999999995,
+    211.8842666666667
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:59 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "be3c71c9deb6b3cc970ba54c66885442e05cbc3247b8576ede3b93aff32bd547",
+   "verdict": "THE EYE'S: what is seen is a thin pale line from his place to the hit circle; the glaive itself lies under the dead foe's burst. The line reads as a needle, not as a glaive's flight."
+  },
+  {
+   "number": 10,
+   "weapon": "iron_bulwark",
+   "shown": "Iron Bulwark",
+   "span": "the starter alone",
+   "picked": 556,
+   "show": 556,
+   "run": [
+    547,
+    564
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "iron_bulwark:base/1",
+   "kinds": [
+    "circle/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 681,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    735,
+    362,
+    440,
+    440
+   ],
+   "knightAt": [
+    219.81386666666674,
+    219.6021333333333
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:59 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "24d4aa835c3a2f7c9507085cc8ded56bae85760f361409c79c7e8f6a1d787713",
+   "verdict": "THE EYE'S: the wave is a bright white hoop on the rules' circle, even all the way round (flat material); it lies over the stump and over the dead."
+  },
+  {
+   "number": 11,
+   "weapon": "iron_snares",
+   "shown": "Iron Snares",
+   "span": "the starter alone",
+   "picked": 627,
+   "show": 627,
+   "run": [
+    625,
+    629
+   ],
+   "liveShapes": 1,
+   "shapesListed": 2,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "iron_snares:base/1",
+   "kinds": [
+    "circle/armed",
+    "circle/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 297,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    789,
+    445,
+    440,
+    440
+   ],
+   "knightAt": [
+    174.00373333333334,
+    140.15200000000004
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:59 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "25b51924db15f4e9ee5a85fa2e33981a32f6b176996284b31c414daec58c102b",
+   "verdict": "THE EYE'S: nothing of the snare is seen: four death bursts fill the rules' circle and the trap and its snap lie under them. One thing reads as another: the kill is seen, what made it is not."
+  },
+  {
+   "number": 12,
+   "weapon": "thunder_bell",
+   "shown": "Thunder Bell",
+   "span": "the starter alone",
+   "picked": 330,
+   "show": 330,
+   "run": [
+    327,
+    332
+   ],
+   "liveShapes": 2,
+   "shapesListed": 2,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "thunder_bell:base/1",
+   "kinds": [
+    "circle/live"
+   ],
+   "how": "the live shapes as the window holds them, the knight not whole in the cell; the cell held in by the window's edge",
+   "stepsWithALiveShape": 387,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    737,
+    0,
+    440,
+    440
+   ],
+   "knightAt": [
+    219.50880000000006,
+    586.4480000000001
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:59 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "69cb2d565230e9eb29d3d5b4b3192359ff7be73de00c263a6fcdf2c23d7cfbf4",
+   "verdict": "THE EYE'S: two strikes. One lies half under the top bar and the clock (the rules strike where the foe is, at the edge of the view). The other is a small blue-white spark on the foe with gold splinters: it reads as a hit spark, not as a bolt from above."
+  },
+  {
+   "number": 13,
+   "weapon": "rune_stones",
+   "shown": "Rune Stones",
+   "span": "the starter alone",
+   "picked": 1436,
+   "show": 1436,
+   "run": [
+    1433,
+    1439
+   ],
+   "liveShapes": 3,
+   "shapesListed": 3,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "rune_stones:base/1",
+   "kinds": [
+    "circle/live"
+   ],
+   "how": "the knight whole, the live shapes larger than the cell",
+   "stepsWithALiveShape": 5707,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    699,
+    290,
+    440,
+    440
+   ],
+   "knightAt": [
+    266.6239084546162,
+    292.0401081163286
+   ],
+   "per": 106.65481613154094,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:59 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "7cd87330d120a8d5ba85da2c26a947ce93fe64d94fddc3b4cad971766061e8fb",
+   "verdict": "THE EYE'S: one stone at the horse's forefeet, as small as the gems beside it and of their blue: one thing reads as another. The other two are out of the cell (they fly farther than a cell is wide)."
+  },
+  {
+   "number": 14,
+   "weapon": "storm_falcons",
+   "shown": "Storm Falcons",
+   "span": "the starter alone",
+   "picked": 593,
+   "show": 593,
+   "run": [
+    582,
+    604
+   ],
+   "liveShapes": 1,
+   "shapesListed": 2,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "storm_falcons:base/1",
+   "kinds": [
+    "circle/live",
+    "circle/tell"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 1714,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    707,
+    446,
+    440,
+    440
+   ],
+   "knightAt": [
+    247.48000000000002,
+    135.2757333333334
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:59 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "1c01d21605e906c9b15b5cdbe2940e6b45c7e9e949ee828e65c9accd6eed9f6a",
+   "verdict": "THE EYE'S: the falcon stoops down its trail, its shadow under it on the rules' circle. It reads. Nothing new faulted."
+  },
+  {
+   "number": 15,
+   "weapon": "censer",
+   "shown": "Censer",
+   "span": "the starter alone",
+   "picked": 1608,
+   "show": 1608,
+   "run": [
+    1090,
+    2125
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 1,
+   "held": "censer:base/1",
+   "kinds": [
+    "circle/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 5916,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    743,
+    361,
+    440,
+    440
+   ],
+   "knightAt": [
+    220.32894416050272,
+    220.07331502218472
+   ],
+   "per": 106.62857656959207,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 10:59 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "c80cd954fcfcbfd69650d7d62454c2bc5bb1de629bb3ce44d3a686396754adcb",
+   "verdict": "THE EYE'S: six pale curls on the rules' circle; on the grass they are faint (the setting and the cap are ruled and stay)."
+  },
+  {
+   "number": 16,
+   "weapon": "saints_ray",
+   "shown": "Saint's Ray",
+   "span": "the starter alone",
+   "picked": 523,
+   "show": 523,
+   "run": [
+    514,
+    532
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 0,
+   "form": "base",
+   "rank": 1,
+   "held": "saints_ray:base/1",
+   "kinds": [
+    "box/live"
+   ],
+   "how": "the knight whole, the live shapes larger than the cell",
+   "stepsWithALiveShape": 3357,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    834,
+    350,
+    440,
+    440
+   ],
+   "knightAt": [
+    120.49599999999998,
+    234.8352
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 11:00 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "8c727428fee1e39dc5141e960da1634ac92820e246f8c7b82335405d47dc143b",
+   "verdict": "THE EYE'S: a hard white bar far narrower than the rules' box, in a faint warm glow that fills the box: an eye takes the bar for what hits and the ground beside it for safe. One even bar from end to end (flat material)."
+  },
+  {
+   "number": 17,
+   "weapon": "blight_curse",
+   "shown": "Blight Curse",
+   "span": "the starter alone",
+   "picked": 1082,
+   "show": 1085,
+   "run": [
+    1082,
+    1082
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 2,
+   "held": "blight_curse:base/2",
+   "kinds": [
+    "capsule/live"
+   ],
+   "how": "the knight and the live shapes whole",
+   "stepsWithALiveShape": 262,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    684,
+    282,
+    440,
+    440
+   ],
+   "knightAt": [
+    274.02559999999994,
+    295.92959999999994
+   ],
+   "per": 106.66666666666667,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 11:00 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "8995029de09618be10a1d638ad83e584851ed82a2f0c64f524d3696d63e1ceae",
+   "verdict": "THE EYE'S: the thread is a short vine wholly inside a green burst on the foe, the hit's gold sparks over it: it reads as a poison hit. The dead foe's red-brown spurt stands over it."
+  },
+  {
+   "number": 18,
+   "weapon": "plague_mire",
+   "shown": "Plague Mire",
+   "span": "the starter alone",
+   "picked": 1482,
+   "show": 1482,
+   "run": [
+    1099,
+    1864
+   ],
+   "liveShapes": 1,
+   "shapesListed": 1,
+   "whollyIn": 1,
+   "form": "base",
+   "rank": 2,
+   "held": "plague_mire:base/2",
+   "kinds": [
+    "circle/live"
+   ],
+   "how": "the live shapes whole, the knight not whole in the cell",
+   "stepsWithALiveShape": 5839,
+   "stepsOfTheRide": 6000,
+   "cut": [
+    1087,
+    400,
+    440,
+    440
+   ],
+   "knightAt": [
+    -125.8577865615282,
+    188.8794528501994
+   ],
+   "per": 106.64924728960938,
+   "page": {
+    "commit": "5532ac16167393bda23f80513f01c94db036aadb",
+    "dirty": false,
+    "made": "Dec 10, 2026, 11:00 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "sha256": "c6c3df6215b3776864ba669f3b8dcfaf085d0e175a2b6fe9721ee66471d3dd02",
+   "verdict": "THE EYE'S: a dull pool with yellow-green veins and a mauve rim on the rules' circle, faint on the grass; the foes' green marks beside it are brighter than the pool that gave them."
+  }
+ ],
+ "leaves": [
+  {
+   "file": "Dusk Knight - The arsenal as the game draws it in the first minutes, each weapon as the starter, weapons 1 to 9, Borderland Keep level 1, the computer - main 57b00891 - 2718x2034.jpg",
+   "bytes": 2858494,
+   "quality": 91
+  },
+  {
+   "file": "Dusk Knight - The arsenal as the game draws it in the first minutes, each weapon as the starter, weapons 10 to 18, Borderland Keep level 1, the computer - main 57b00891 - 2718x2052.jpg",
+   "bytes": 2822858,
+   "quality": 92
+  }
+ ]
+}

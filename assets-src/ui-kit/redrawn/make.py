@@ -57,6 +57,27 @@ WHAT IS DONE TO A TAKE, in this order, and nothing else. No size is worked out h
     the rim kept a one-row gap of 16 px in its lower inner edge. With `last` named the well ends on the whole
     row over it.
 
+BY CODE (KIT 136; the lead's mail kt44 of Dec 10, 2026, 11:09 AM MT: "take the next open row of the kit ... among
+them the light icons of the spent tools under O1401"): A ROW OF THE PLAN WITH NO TAKE (`by_code`,
+pipeline/art/ui_kit.trim.mjs `ENLARGE`) IS MADE OF THE RECORD'S OWN PICTURE AND OF NOTHING ELSE. NOTHING IS
+GENERATED. It is for a flat shape of one ink (the hand's three tools: Reroll, Hold, Banish), whose whole design is
+its edge, and the record's picture holds that edge to a part of a px in the soft px along it. In this order:
+(a) the record's whole canvas is enlarged once to the plan's size (Lanczos; its colour and its alpha each by
+    itself, the clear px given the mean colour of the whole ones first, so that no colour of a clear px is drawn
+    into the edge); nothing is cut away, so the made picture lies canvas on canvas with the record's (`box` is the
+    record's canvas, `stretch` 1);
+(b) THE EDGE IS BROUGHT BACK TO THE RECORD'S SHARPNESS: an enlarged edge is as many times softer as it was
+    enlarged, so the alpha is steepened about its half (alpha' = 1/2 + (alpha - 1/2) x gain, held to 0 and 1) by
+    the LEAST gain at which the made picture holds no more soft px (neither clear nor whole: over `DRAWN`, under
+    `WHOLE`) than the record's times the scale of its height. A shape enlarged and left soft holds the square of
+    the scale as many soft px; one whose edge is as sharp, px for px, as the record's holds the scale as many.
+    The gain is found by halving between `GAIN` (1, nothing steepened, and its upper bound) `HALVINGS` times, and
+    stands in the index (`gain`) with the soft px of the record's and of the made picture (`soft`);
+(c) no colour is touched after (a): the made picture's colours are the record's own.
+The edge moves nowhere by this: a steepening about the half leaves the line of the half alpha where the enlarged
+record's lay. A PICK OF MINE, said with the rev: by code and not by a take, because a take of a line icon is told
+from the old by the width of its stroke (four takes of the close icon, RECIPE.md) and this is not.
+
 The record's file is read and never written. Needs Pillow and numpy. Reads no clock and no random number: the
 same sources give the same pixels.
 """
@@ -90,6 +111,10 @@ HALF = 128
 STEPS = 256
 # The rule of colour is held to this many places, so that the index says the rule that was laid.
 PLACES = 6
+# BY CODE: the gain that steepens an enlarged edge is sought between these two (1: nothing steepened), by this many
+# halvings; it is held to PLACES places in the index. Figures of this script, of no size of the game.
+GAIN = (1.0, 8.0)
+HALVINGS = 12
 NOTE = ('Written by `python3 assets-src/ui-kit/redrawn/make.py`; never by hand. Every picture of trim/asked.json `redrawn` painted '
         'again larger: `file` in this folder with its sha256, made of the kept take `take` (the tool\'s file, untouched) for the '
         'record\'s picture `of` (untouched). `box`: the drawn box of the take, in its px. `stretch`: the take\'s width over its '
@@ -99,7 +124,9 @@ NOTE = ('Written by `python3 assets-src/ui-kit/redrawn/make.py`; never by hand. 
         'and after, of 255. `same`: how near the made picture stands to the record\'s, laid on it at the record\'s size: `shape`, '
         'the px both draw over the px either draws; `colour`, the mean difference of a channel where both are whole, of 255. `mask`: the well of a track, read on the made picture by the record\'s '
         'measure (wells/wells.json `measure`), with its bounds. `rows` are the numbers of each row that draws the picture, in the '
-        'made file\'s px. The rest is the plan\'s own (pipeline/art/ui_kit.trim.mjs).')
+        'made file\'s px. A row with no `take` (`by_code`) is made of the record\'s own picture by code and of nothing else: `gain`, how far its '
+        'enlarged edge was steepened about its half; `soft`, the px neither clear nor whole of the record\'s and of the made picture. '
+        'The rest is the plan\'s own (pipeline/art/ui_kit.trim.mjs).')
 
 
 def sha256(b):
@@ -173,6 +200,47 @@ def same_of(made, record):
     return {'shape': round(float((a & b).sum() / max(1, (a | b).sum())), 4), 'colour': round(float(np.abs(small[both][:, :3] - r[both][:, :3]).mean()), 2)}
 
 
+def soft_of(alpha):
+    """The soft px of a shape: neither clear nor whole (over DRAWN, under WHOLE). They lie along its edge."""
+    return int(((alpha > DRAWN) & (alpha < WHOLE)).sum())
+
+
+def enlarged(record, size):
+    """The record's own picture made larger by code (the head, BY CODE). -> (the picture, the gain laid on its
+    alpha, the soft px of the record's, the soft px of the made picture)"""
+    r = np.asarray(record).astype(float)
+    alpha = r[..., 3]
+    whole = alpha >= WHOLE
+    if not whole.any():
+        raise SystemExit('a picture made larger by code holds no whole px: no flat shape')
+    rgb = r[..., :3].copy()
+    rgb[alpha == 0] = r[whole][:, :3].mean(axis=0)
+    def up(channel):
+        return np.asarray(Image.fromarray(channel.astype('float32'), 'F').resize(tuple(size), Image.LANCZOS)).astype(float)
+    colour = [np.rint(up(rgb[..., i])).clip(0, STEPS - 1) for i in range(3)]
+    wide = up(alpha / (STEPS - 1))
+    was = soft_of(alpha)
+    most = was * (size[1] / record.size[1])
+    def at(gain):
+        made = np.rint((0.5 + (wide - 0.5) * gain).clip(0, 1) * (STEPS - 1))
+        return made, soft_of(made)
+    low, high = GAIN
+    if at(high)[1] > most:
+        raise SystemExit(f'a gain of {high} leaves {at(high)[1]} soft px, over the record\'s {was} times its scale: no flat shape of one edge')
+    if at(low)[1] <= most:
+        high = low
+    else:
+        for _ in range(HALVINGS):
+            mid = (low + high) / 2
+            if at(mid)[1] <= most:
+                high = mid
+            else:
+                low = mid
+    gain = round(high, PLACES)
+    made, now = at(gain)
+    return Image.fromarray(np.dstack(colour + [made]).astype('uint8'), 'RGBA'), gain, was, now
+
+
 def mean_of(img):
     a = np.asarray(img)
     there = a[..., 3] > DRAWN
@@ -189,8 +257,10 @@ def make(encoded=True):
     rows, files = {}, {}
     for out in sorted(asked):
         a = asked[out]
-        raw = open(os.path.join(SRC, a['take']), 'rb').read()
-        if sha256(raw) != a['take_sha256']:
+        if ('take' in a) == ('by_code' in a):
+            raise SystemExit(f'{out}: a row of the plan is made of a take or by code, one of the two')
+        raw = open(os.path.join(SRC, a['take']), 'rb').read() if 'take' in a else None
+        if raw is not None and sha256(raw) != a['take_sha256']:
             raise SystemExit(f'{out}: {a["take"]} is not the file trim/asked.json holds (sha256: run pipeline/art/ui_kit.trim.mjs)')
         of = open(os.path.join(ROOT, a['of']), 'rb').read()
         if sha256(of) != a['of_sha256']:
@@ -203,6 +273,26 @@ def make(encoded=True):
             raise SystemExit(f'{out}: the plan\'s lines do not span the record\'s picture and the made size')
         if len(ys) != 2:
             raise SystemExit(f'{out}: the plan cuts it across its height: a whole picture or a plate is painted again, no frame')
+        if raw is None:
+            # BY CODE (the head): a whole picture of the record's own, no take.
+            if len(xs) != 2 or any(isinstance(kit.get(n, {}).get('well'), list) for n in a['rows']):
+                raise SystemExit(f'{out}: made larger by code, and the plan cuts it or a row of it has a well: a whole flat picture is made so')
+            made, gain, was, now = enlarged(record, a['size'])
+            row = dict(a)
+            row['box'] = [0, 0, record.size[0], record.size[1]]
+            row['stretch'] = 1
+            row['gain'] = gain
+            row['soft'] = {'record': was, 'made': now}
+            row['same'] = same_of(made, record)
+            file = f'{FOLDER}/{os.path.basename(out)}'
+            data = encode(made) if encoded else None
+            if encoded and not np.array_equal(pixels(data), np.asarray(made)):
+                raise SystemExit(f'{file}: the file read back is not the picture made')
+            files[file] = (data, np.asarray(made))
+            row['file'] = file
+            row['sha256'] = sha256(data) if encoded else None
+            rows[out] = row
+            continue
         take = Image.open(io.BytesIO(raw)).convert('RGBA')
         alpha = take.getchannel('A').point(lambda v: 255 if v >= WHOLE else v)
         take.putalpha(alpha)
@@ -311,6 +401,9 @@ def main(argv):
         with open(index_path, 'w', encoding='utf8') as o:
             o.write(json.dumps(index, indent=2) + '\n')
     for out, r in index['rows'].items():
+        if 'take' not in r:
+            print(f'redrawn: {out} {r["from"][0]} x {r["from"][1]} made larger by code at {r["size"][0]} x {r["size"][1]} of {r["of"]} (its edge steepened by {r["gain"]}: {r["soft"]["record"]} soft px in the record\'s, {r["soft"]["made"]} in the made picture; laid on the record\'s: shape {r["same"]["shape"]}, colour {r["same"]["colour"]} of 255)')
+            continue
         print(f'redrawn: {out} {r["from"][0]} x {r["from"][1]} painted again at {r["size"][0]} x {r["size"][1]} from {r["take"]} (its box {r["box"]}, its proportions {r["stretch"]} of the record\'s)'
               + (f', its colours set to the record\'s (mean {r["tone"]["before"]} to {r["tone"]["after"]}, the record\'s {r["tone"]["record"]}; off the record by {r["tone"]["off_before"]} before, {r["tone"]["off_after"]} after)' if 'tone' in r else '')
               + (f', its well {r["mask"]["well"]}' + (f', {r["mask"]["closed_px"]} px of holes closed' if r['mask']['closed_px'] else '') + (f', {r["mask"]["dropped_px"]} px dropped' if r['mask']['dropped_px'] else '') if 'mask' in r else ''))

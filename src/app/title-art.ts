@@ -30,7 +30,37 @@
 // ruling and GAME-PLAN-exact-rules.md l.131, H7: the screen stands on the stopped run): there the landscape's
 // placeholder, a violet field with no words that the composer does not know for a ground it leaves out
 // (src/ui/compose.ts `overScene` leaves out a ground that holds words or a picture), is left out here (`overRide`).
+//
+// THE RIDER IS PINNED TO THE PAINTING (work/OWED.md O1615; the screens' app builder's word to the knight's painter
+// of Dec 9, 2026, 3:44 PM MT, work/reports/screens_app_builder.md title.101: "the rider is pinned to the PAINTING
+// (assets-src/rider/title/rider.json `on_painting` per family)"; 7:56 PM MT: "the rider's box is made from
+// `on_painting` on the painting AS LAID (covering the window), and `lay` puts the picture in that box with your
+// `bleed`"; lent to floor reader 6, Dec 10, 2026, 10:34 AM MT). The painter painted him for ONE place of each
+// family's painting and wrote it in shares of that painting; the kit carries the shares on his row
+// (`art.title.rider` `on_painting`, pipeline/art/ui_kit.mjs `ON_PAINTING`). The carried files give his layer a box
+// of their own, which stands higher or lower from file to file (the Main menu, the Resume panel, a banner of the
+// save, the larger Text sizes) while the painting behind him does not move: laid in that box he stood over the
+// mist or sunk in the bank in 336 files of 381 (the sheets' builder's measure, tests/world/sheets/
+// title-rider-stands.test.ts). So where BOTH are laid, his box is written here: the painting is laid in its
+// place's box by the painter's own rule (src/ui/kit-register.ts `lay`), and his inner box is the row's shares of
+// the painting as it lies there: `width` and `foot_middle` of its width, `height` and `foot_line` of its height.
+// The place's box and his are both the ground's in the composer (top pieces marked `bleed`: one transform, scaled
+// to cover; src/ui/compose.ts, LR515 (e)), so what is pinned in the file's units is pinned in every window. No
+// number is typed: the shares are the row's, the painting's size its row's, the place's box the file's.
+// PICK (floor reader 6; game-plan/SCREENS-menus.md l.515, the row "Title and Main": "Art right; actions and Resume
+// left" on the computer, "Art above stacked actions" on the upright phone, "Rider to one side" on the sideways
+// one): the plan places the ART, and the art is one painting with one place for him, so he stands on that place
+// in every file and the controls stand as composed, over him where they reach him; the file's own box of the
+// layer is no longer read where the painting is laid. Easiest to undo: `pinned` below gives null and every file
+// lays him in its own box as before.
+// PICK (floor reader 6; the same line): he is pinned only where the painting is laid too. A register that holds
+// his row and not the painting's (no page today) lays him in the file's own box, on the placeholder, as before.
+// PICK (floor reader 6; the same line): the shares are read from the register committed in the tree
+// (`COMMITTED`, the one the page's kit is made of, src/ui/paint.ts `committedKit`), so `withPaintings` is asked
+// as before by what the page holds; another register is given as its third word.
 import rules from '../data/ui/rules.json';
+import { COMMITTED, lay } from '../ui/kit-register';
+import type { KitRegister } from '../ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { FAMILIES } from '../ui/window-rule';
 
@@ -74,12 +104,52 @@ function rowOf(el: LayoutElement, family: string): string | null {
   return el.name === LANDSCAPE_AT ? paintingOf(family) : null;
 }
 
+/** The shares of a family's painting the pin reads, of those the rider's row carries (the kit's `ON_PAINTING`). */
+interface Stand { foot_line: number; foot_middle: number; height: number; width: number }
+/** A box of a layout: left, top, width, height. */
+const BOX = ['x', 'y', 'width', 'height'] as const;
+/** His middle is half his width from his left. */
+const HALF = 2;
+/** The painting is laid in the file's own units: one unit of the answer is one of the box given. */
+const UNIT = 1;
+const NOTHING = 0;
+const isShare = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > NOTHING;
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
+/** Where the rider stands in a family's painting by his row of the register, or null where the row says none that can be read. */
+function standOf(kit: KitRegister, family: string): Stand | null {
+  const row: unknown = kit.parts[RIDER_ROW];
+  const all = isRecord(row) ? row.on_painting : undefined;
+  const said = isRecord(all) && Object.hasOwn(all, family) ? all[family] : undefined;
+  if (!isRecord(said)) return null;
+  const { foot_line, foot_middle, height, width } = said;
+  return isShare(foot_line) && isShare(foot_middle) && isShare(height) && isShare(width) ? { foot_line, foot_middle, height, width } : null;
+}
+/**
+ * The rider's box in a file, pinned to the file's painting: the painting laid in its place's box as the painter
+ * lays it, and his inner box by the shares of his row. Null where the file holds no place of its family's
+ * painting with a box, where the page does not hold that painting, where the row says no place for the family,
+ * or where the painter would not lay the painting as one whole picture: he then keeps the file's own box.
+ */
+function pinned(file: LayoutFile, has: (part: string) => boolean, kit: KitRegister): number[] | null {
+  const painting = paintingOf(file.shape);
+  const place = file.elements.find((el) => rowOf(el, file.shape) === painting && el.part === undefined && el.box !== undefined && el.box.length === BOX.length);
+  const stand = standOf(kit, file.shape);
+  if (place === undefined || stand === null || !has(painting)) return null;
+  const [x, y, width, height] = place.box as [number, number, number, number];
+  const art = lay(kit, { part: painting, pt: UNIT }, { x, y, width, height });
+  if (art.kind !== 'whole') return null;
+  const wide = stand.width * art.width;
+  const high = stand.height * art.height;
+  return [art.x + stand.foot_middle * art.width - wide / HALF, art.y + stand.foot_line * art.height - high, wide, high];
+}
+
 /**
  * A file with the Title's painting and its rider where the register holds them (`has`: a part of that name is
  * in the register). The file given is not changed: the answer is a copy where anything was laid, the same file
- * where nothing was. A file that names neither comes back as it is.
+ * where nothing was. A file that names neither comes back as it is. Where both are laid the rider's box is his
+ * place on the painting (`pinned`, by the shares of his row in `kit`), not the file's.
  */
-export function withPaintings(file: LayoutFile, has: (part: string) => boolean): LayoutFile {
+export function withPaintings(file: LayoutFile, has: (part: string) => boolean, kit: KitRegister = COMMITTED): LayoutFile {
   let laid = false;
   const elements = file.elements.map((el): LayoutElement => {
     const part = rowOf(el, file.shape);
@@ -89,7 +159,10 @@ export function withPaintings(file: LayoutFile, has: (part: string) => boolean):
     // The layer keeps its `picture`: what reads the file after (the review door's bands) still knows it for a
     // picture; where an element names a part the part is what is drawn (src/ui/compose.ts).
     const { fill: _fill, stroke: _stroke, stroke_w: _width, children: _words, ...rest } = el;
-    return { ...rest, part };
+    // The rider's layer: its box is his place on the painting where the painting is laid too (`pinned`), and
+    // the file's own where it is not.
+    const box = part === RIDER_ROW ? pinned(file, has, kit) : null;
+    return box === null ? { ...rest, part } : { ...rest, box, part };
   });
   return laid ? { ...file, elements } : file;
 }

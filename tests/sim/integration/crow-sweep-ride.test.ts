@@ -65,16 +65,17 @@
 //     flock standing on that step, or one that left on that very step.
 // And of the four rides together, so that no clause above is asked of nothing: sweeps, a band that ran
 // its live time out, the sweep on the knight, a body that left with no kill told.
-// TWO FAULTS FOUND, held as `it.fails` over the four rides together (their rows in
-// tests/tools/skips.list.ts; the row of work/OWED.md is the keeper's to write; the cure is the enemies'
-// builder's, in src/sim/enemies/crow.ts, `think`), both of the contract's E15 of a body's act ("`since` is
-// the first tick of that state and `until` the tick it ends", src/sim/contract/types.ts, EnemyAct):
-//   FAULT 1 (FAIL_TELL): a crow's tell names the step its band goes live as its end, and its strike begins
+// TWO FAULTS FOUND AND CURED, both of the contract's E15 of a body's act ("`since` is the first tick of
+// that state and `until` the tick it ends", src/sim/contract/types.ts, EnemyAct); the keeper's rows O3046
+// and O3047; the cure is the enemies' builder's b8134773 (src/sim/enemies/crow.ts: the tell's `until` is
+// the launch; a flight's and a recovery's are their own ends):
+//   FAULT 1 (TELL_ENDS): a crow's tell named the step its band goes live as its end, and its strike began
 //     on the band's launch, steps before it;
-//   FAULT 2 (FAIL_PAST): after its band's last step a crow's recovery goes on naming that step as its end,
+//   FAULT 2 (NONE_PAST): after its band's last step a crow's recovery went on naming that step as its end,
 //     through the flight out and the rest, a step already past.
-// On the cure each reports "Expect test to fail": that is the cure's green, and `it.fails` then turns to
-// `it` with its row taken out in the sha of the cure.
+// They were held as `it.fails` over the four rides together. TURNED to plain clauses (Dec 11, 2026) on the
+// join of this line with the head that holds the cure (agent/enemies-sapper f47b09c7), where the two
+// clauses pass on the four rides; their two rows are out of tests/tools/skips.list.ts in the same commit.
 // NOT HELD HERE: "when its wave calls for a sweep and a safe crossing is available", "One sweep per wave
 // block", "not in the middle of a crowd"; the first eligible time and the lesson's beat (l.121); "an edge
 // marker showing a silhouette and entry direction", the chevrons, the caws, the frames; "No vulnerability
@@ -405,8 +406,8 @@ function within(b: Band, d: Pair, box: { rear: number; front: number; left: numb
   return b.hurt !== null && b.hurt.every((p) => along(p, d) >= box.rear - ROOM && along(p, d) <= box.front + ROOM && across(p, d) >= box.left - ROOM && across(p, d) <= box.right + ROOM);
 }
 /** A sweep whose band ran its live time out: seen live on the step before the one it names as its last. */
-const FAIL_TELL = 'EXPECTED FAIL (mailed to the lead and to the enemies\' builder; the row is the keeper\'s to write; the cure is the enemies\' builder\'s, in src/sim/enemies/crow.ts, `think`): the contract\'s E15 of a body\'s act, "`until` the tick it ends": on the four rides the strike of a crow begins on the step its tell named as its end';
-const FAIL_PAST = 'EXPECTED FAIL (mailed to the lead and to the enemies\' builder; the row is the keeper\'s to write; the cure is the enemies\' builder\'s, in src/sim/enemies/crow.ts, `think`): the contract\'s E15 of a body\'s act, "`until` the tick it ends": on the four rides no crow\'s act names as its end a step that is past on the step it is read';
+const TELL_ENDS = 'CURED (O3046; the enemies\' builder\'s b8134773, src/sim/enemies/crow.ts): the contract\'s E15 of a body\'s act, "`until` the tick it ends": on the four rides the strike of a crow begins on the step its tell named as its end';
+const NONE_PAST = 'CURED (O3047; the enemies\' builder\'s b8134773, src/sim/enemies/crow.ts): the contract\'s E15 of a body\'s act, "`until` the tick it ends": on the four rides no crow\'s act names as its end a step that is past on the step it is read';
 
 /** The crows whose strike did not begin on the step their tell named as its end (FAULT 1). */
 function tellStrays(seen: Seen): string[] {
@@ -603,13 +604,13 @@ describe('the four rides together', () => {
     expect(sum((s) => s.sweeps.reduce((n, w) => n + [...w.crows.values()].filter((c) => c.left === 'away').length, NONE))).toBeGreaterThan(NONE);
   });
 
-  it.fails(FAIL_TELL, () => {
+  it(TELL_ENDS, () => {
     const lines = all.flatMap(tellStrays);
     console.log(`FAULT 1, a tell that does not end where it says: ${lines.length} crows of ${sum((s) => s.sweeps.reduce((n, w) => n + w.crows.size, NONE))}; the first: ${lines[NONE] ?? 'none'}`);
     none(lines, 'a tell that does not end where it says');
   });
 
-  it.fails(FAIL_PAST, () => {
+  it(NONE_PAST, () => {
     const lines = all.flatMap(pastStrays);
     const by = new Map<string, number>();
     for (const seen of all) for (const s of seen.sweeps) for (const c of s.crows.values()) for (const r of c.rows) if (r.until < r.tick) by.set(r.state, (by.get(r.state) ?? NONE) + ONCE);

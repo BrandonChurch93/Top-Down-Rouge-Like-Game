@@ -46,6 +46,12 @@
 // MY READING, one test to undo: "Hit once" is read as the head ending on its hit, seen as the count of the
 // hits he took (State.stats.hitsTaken) rising on the step its hazard is first gone or spent. A head that
 // hits on its first step is never seen live: it is held by this clause and has no step for the sweep's.
+// A hit a carried weapon's shield turned is the landed hit of nothing and spends the head as one that
+// landed (the lead's ruling of Dec 10, 2026, 9:53 AM MT, row O2717; READ in src/sim/rider/index.ts,
+// takeHits): no hit is counted on that step, and the shield says its beat `block` in that taking, which
+// the test's hand behind the rider's `takeHits` counts. MEASURED on the join of this line with main
+// 567ee9a4, Dec 11, 2026: the bed's fighter, seed 20261203, the lash of the step 7844, its head live 4
+// steps and gone on a step of no hit.
 // NOT HELD HERE: "with clear line of sight and safe escape route"; "Reserves one elite warning place";
 // where the lane is aimed; that the hit is the head's own and how much it takes (the bed hands a rider
 // the state and no event, and the state names no hit's maker); "Clips at solid masonry"; the recovery's push; the Cross-Snap of the veteran (l.92: not
@@ -55,8 +61,8 @@
 import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { rosters, views } from '../../../src/data/index';
-import { NO_TICK, ZOOM_NONE, levelId, ticksOf } from '../../../src/sim/index';
-import type { InputBody, LevelId, RunStart, State } from '../../../src/sim/index';
+import { NO_TICK, ZOOM_NONE, buildModules, levelId, ticksOf } from '../../../src/sim/index';
+import type { Ctx, InputBody, LevelId, Modules, RunStart, SimEvent, State } from '../../../src/sim/index';
 import { BED_SEEDS, FightRider, StandRider, bedRun, data, start } from './bed';
 import type { BedRider } from './bed';
 import { rideLimit } from './limits';
@@ -120,15 +126,37 @@ interface Head { tick: number; back: number; front: number; wide: number; off: n
 /** The steps his own act showed each word of the card on, whether the act ended in the ride while he lived, and whether a weapon held him in it. */
 interface Act { tell: number; strike: number; recover: number; over: boolean; held: boolean }
 /** One lash: its hazard, its owner, its first step, how far the knight was from his boots on it, its lane, its head's steps, the last step its hazard was seen unspent, the hits the knight took on the step it was first gone (null till then), how far he strayed from his boots while he told and struck, and his own act. */
-interface Lash { id: number; master: number; first: number; range: number; boots: { x: number; y: number }; lane: Lane | null; ux: number; uy: number; heads: Head[]; last: number; hitAtEnd: number | null; strayed: number; act: Act }
+interface Lash { id: number; master: number; first: number; range: number; boots: { x: number; y: number }; lane: Lane | null; ux: number; uy: number; heads: Head[]; last: number; hitAtEnd: number | null; turnedAtEnd: number | null; strayed: number; act: Act }
+
+/** What the loop has told so far in this tick (the loop's own list, read and never written). */
+const eventsOf = (ctx: Ctx): readonly SimEvent[] => (ctx as Ctx & { events?: readonly SimEvent[] }).events ?? [];
+/** The blocks a carried weapon's shield has said in the rider's takings of the ride so far. */
+interface Turns { blocks: number }
+/** The real modules, with the test's hand behind the rider's `takeHits`: it counts the beat `block` a carried shield says in that taking, and changes nothing. */
+function counted(turns: Turns): Modules {
+  const real = buildModules();
+  return {
+    ...real,
+    rider: {
+      ...real.rider,
+      takeHits(state: State, ctx: Ctx): void {
+        const sent = eventsOf(ctx);
+        const from = sent.length;
+        real.rider.takeHits(state, ctx);
+        turns.blocks += sent.slice(from).filter((e) => e.type === 'weaponFired' && e.beat === 'block').length;
+      },
+    },
+  };
+}
 
 /** A rider of the bed and the watch of the lashes. */
 class Watcher implements BedRider {
   private lastTick: number = NO_TICK;
   private hits: number = NONE;
+  private blocks: number = NONE;
   readonly lashes: Lash[] = [];
 
-  constructor(private readonly rider: BedRider) {}
+  constructor(private readonly rider: BedRider, private readonly turns: Turns) {}
 
   inputs(state: State): InputBody[] {
     const tick = state.clock.tick;
@@ -150,7 +178,7 @@ class Watcher implements BedRider {
             id: h.id, master: h.ownerId, first: tick, range: hypot(him.x - boots.x, him.y - boots.y), boots,
             lane: box === null ? null : { near: Math.abs(mid - half), far: mid + half, long: TWO * half, wide: TWO * box.w },
             ux: box === null ? NaN : box.hx / half, uy: box === null ? NaN : box.hy / half,
-            heads: [], last: tick, hitAtEnd: null, strayed: NONE, act: { tell: NONE, strike: NONE, recover: NONE, over: false, held: false },
+            heads: [], last: tick, hitAtEnd: null, turnedAtEnd: null, strayed: NONE, act: { tell: NONE, strike: NONE, recover: NONE, over: false, held: false },
           };
           this.lashes.push(lash);
         }
@@ -164,11 +192,15 @@ class Watcher implements BedRider {
           lash.heads.push({ tick, back: along - half, front: along + half, wide: TWO * h.shape.w, off: Math.abs(dx * lash.uy - dy * lash.ux) });
         }
       }
-      // The hazard first gone or spent: the hits the knight took on this step.
+      // The hazard first gone or spent: the hits the knight took on this step, and the blocks a carried shield said in it.
       for (const l of this.lashes) {
-        if (l.hitAtEnd === null && l.last !== tick) l.hitAtEnd = state.stats.hitsTaken - this.hits;
+        if (l.hitAtEnd === null && l.last !== tick) {
+          l.hitAtEnd = state.stats.hitsTaken - this.hits;
+          l.turnedAtEnd = this.turns.blocks - this.blocks;
+        }
       }
       this.hits = state.stats.hitsTaken;
+      this.blocks = this.turns.blocks;
       // His own act: the last lash of each owner, until its act is over or he is gone.
       for (const l of this.lashes) {
         if (l.act.over || this.lashes.some((o) => o.master === l.master && o.first > l.first)) continue;
@@ -199,8 +231,9 @@ const RIDERS: readonly (readonly [string, () => BedRider])[] = [
 
 /** The rides: each rider on each seed of the bed. */
 const RIDES = RIDERS.flatMap(([how, make]) => BED_SEEDS.map((seed) => {
-  const watcher = new Watcher(make());
-  const run = bedRun(`the Chain-Collar Lash on ${AT}, he ${how}, seed ${seed}`, seed, watcher, { start: START, capSteps: WATCH });
+  const turns: Turns = { blocks: NONE };
+  const watcher = new Watcher(make(), turns);
+  const run = bedRun(`the Chain-Collar Lash on ${AT}, he ${how}, seed ${seed}`, seed, watcher, { start: START, capSteps: WATCH, modules: counted(turns) });
   return { how, seed, watcher, run };
 }));
 
@@ -272,9 +305,12 @@ describe.each(RIDES)(`the Chain-Collar Lash on ${AT} beside a knight who $how, s
     }
   });
 
-  it('l.88, "Hit once": a head gone before the strike\'s end is gone on a step the knight takes a hit', () => {
-    const off = watcher.over().filter((l) => l.heads.length < STRIKE && l.hitAtEnd !== ONCE);
-    expect(said(off.map((l) => `the lash of the step ${l.first}: its head is live ${l.heads.length} steps, and the knight takes ${String(l.hitAtEnd)} hits on the step it is gone`))).toBe('');
+  it('l.88, "Hit once": a head gone before the strike\'s end is gone on a step the knight takes a hit, or takes none and a carried shield says its block (the landed hit of nothing, row O2717)', () => {
+    const short = watcher.over().filter((l) => l.heads.length < STRIKE);
+    const turned = short.filter((l) => l.hitAtEnd === NONE && (l.turnedAtEnd ?? NONE) > NONE);
+    console.log(`  "Hit once", ${run.name}: ${short.length} heads gone before the strike's end, ${turned.length} of them turned by a carried shield${turned.length > NONE ? ` (the lashes of the steps ${turned.map((l) => l.first).join(', ')})` : ''}`);
+    const off = short.filter((l) => l.hitAtEnd !== ONCE && !turned.includes(l));
+    expect(said(off.map((l) => `the lash of the step ${l.first}: its head is live ${l.heads.length} steps, and the knight takes ${String(l.hitAtEnd)} hits on the step it is gone, with ${String(l.turnedAtEnd)} blocks of a carried shield said in it`))).toBe('');
   });
 
   it('l.88, "0.65 L deep": on no step is the head deeper than that and one step\'s travel, nor shallower than that once its back is clear of his boots', () => {

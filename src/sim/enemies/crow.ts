@@ -30,6 +30,23 @@ function playOf(e: Enemy): Play {
   return bagOf<Play>(e, 'crow', () => ({ sweep: -1, fly: 0, flown: 0, rest: -1 }));
 }
 
+/**
+ * The steps a body that still flies has left to the last step of its crossing: the flight's own sum, step
+ * for step as `think` flies it, so that the count is the one the flight will make.
+ */
+function stepsLeft(ctx: Ctx, play: Play): number {
+  const perTick = sweepSpeed() / ctx.data.stepHz;
+  let flown = play.flown;
+  let steps = 0;
+  while (flown < play.fly) {
+    const stepLen = Math.min(perTick, play.fly - flown);
+    if (!(stepLen > 0)) break;
+    flown += stepLen;
+    steps += 1;
+  }
+  return steps;
+}
+
 /** The flock's speed in L a second: `crow_sweep_travel_rate`, "8.00 L per 1.15 s regardless of viewport" (l.117). */
 export function sweepSpeed(): number {
   return num(SWEEP, 'travelReach_L') / num(SWEEP, 'travelTime_s');
@@ -222,7 +239,11 @@ export const crowSweep: Hand = {
       band = bandOf(state, play.sweep);
     }
     if (k.st === 'tell') {
-      k.until = band ? band.liveAt : tick;
+      // The tell ends on the step the body is launched (contract 3, E15, "`until` the tick it ends"; the
+      // keeper's row O3046), which is the band's `launch` and not the step the band goes live: the head row
+      // leaves early by the time it needs to reach the entry edge. A flock that waits for its lane names
+      // this step: its end is not known before the lane is marked.
+      k.until = band ? (band.own['launch'] as number) : tick;
       if (!band) {
         e.vel = { x: 0, y: 0 };
         return 'busy';
@@ -277,11 +298,16 @@ export const crowSweep: Hand = {
       play.flown = play.fly;
       k.st = 'recover';
       play.rest = tick + ctx.ticks(num(SWEEP, 'recovery_s'));
+      k.until = play.rest;
+    } else if (k.st === 'recover') {
+      // The flight out past the far edge, after the band's end: the recovery ends on the step the body is
+      // gone, its flight's last step and the Recovery's time after it (E15; the keeper's row O3047).
+      k.until = tick + stepsLeft(ctx, play) + ctx.ticks(num(SWEEP, 'recovery_s'));
     }
     return 'busy';
   },
 
-  hold(_state: State, _ctx: Ctx, e: Enemy): void {
+  hold(state: State, _ctx: Ctx, e: Enemy): void {
     // RULED, the reading stands (the manager's BUILD-57, point 10 (c), work/manager/BUILD-57.md l.62, "The
     // other two picks stand", of the lead's mail 43, point 7: "a crow frozen before the launch falls
     // behind"). The lane and the band (ENEMIES-behaviours.md l.112 to l.121) are one mark of the whole
@@ -292,6 +318,14 @@ export const crowSweep: Hand = {
     // A bird's own clock, its recovery, stands with it (LR80).
     const play = playOf(e);
     if (play.rest >= 0) play.rest += 1;
+    // What the body's act names as its end (contract 3, E15; the keeper's row O3046). The frame has moved
+    // it a step on with every other clock of the body (./index.ts, standStill), which is the truth of the
+    // strike, of the flight out and of the rest: each is the body's own and stands with it. The tell's end
+    // is not the body's: it is launched on the band's `launch`, or on the step its hold ends when that is
+    // later (the ruling above: the band goes on and the held bird falls behind).
+    const k = keysOf(e);
+    const band = k.st === 'tell' ? bandOf(state, play.sweep) : undefined;
+    if (band) k.until = Math.max(band.own['launch'] as number, e.stunUntil);
   },
 
   leave(): void {
