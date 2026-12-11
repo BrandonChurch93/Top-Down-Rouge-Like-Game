@@ -28,7 +28,9 @@
 // (`core.replay().inputs`). No name and no number of the game is typed.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
+import { rideForms } from '../../src/app/forms';
 import { chestOf } from '../../src/ui/binders/chest';
+import { pctOf } from '../../src/ui/chest-extras';
 import { textScales } from '../../src/ui/window-rule';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { CELLS, SCREEN, answers, atChoice, cardId, cardOf, cells, fileOf, said, tap, usesOf } from './closed-choice';
@@ -169,6 +171,18 @@ describe('a tap on a closed choice of the chest\'s choice (row O2926)', () => {
       seen += 1;
     }
     expect(seen).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+
+  // In the built page the core reads that file where the page holds it (src/app/chest-open.ts; a file not held
+  // says "not one open", and the tap takes). The page holds every layout of `rideForms` before a ride steps
+  // (src/app/forms.ts), so the file must be one of them.
+  it('the file that says whether one choice stands open is among the layouts the page holds before a ride steps, in every cell', () => {
+    for (const cell of CELLS) {
+      const core = atChoice(cell.window, cell.scale, cell.lot);
+      const moment = core.screen().moment;
+      const held = rideForms(core.layout().family, pctOf(cell.scale)).some(([id, at]) => id === SCREEN && at === moment);
+      expect(held, `${cell.at}: ${SCREEN}/${moment}`).toBe(true);
+    }
   }, RIDES_LOOP_MS);
 
   it('the core holds no finger back on the chest\'s choice: asked of every control laid there, where one choice stands open and where all stand whole, it answers as it did, no', () => {
