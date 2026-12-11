@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## Dec 11, 2026, 8:05 AM MT: THE LEAD'S fb54: question 1 YES as built; his terms 1 and 2 held by a sixth test that failed first; 4325fa13 named for the seventh
+## Dec 11, 2026, 8:04 AM MT: THE LEAD'S fb54: question 1 YES as built; his terms 1 and 2 held by a sixth test that failed first; 4325fa13 named for the seventh
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -12,6 +12,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - WHAT THE TEST CANNOT TELL: a blink the light lays that takes the place of one of the game's (the same count) would not be seen by the count alone. On this place the pictures were read one by one (the block of 7:41 AM MT): the four rises and falls are the game's in both.
 - K1's line of 8:02 AM MT (one reading of `git var GIT_AUTHOR_IDENT` and `GIT_COMMITTER_IDENT`): both read Brandon's name and the noreply address here, MEASURED 8:03 AM MT, with the shell's variables and by the config alone. One low line to K1 at 8:04 AM MT that I had set the clone's config at 7:43 AM MT, before his line. A FAULT OF THAT LINE, said here: it speaks of "three commits since"; at 8:04 two stood (f4f9d0b2 and 7fcf60de), this one is the third.
 - MEASURED 8:02 to 8:03 AM MT: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/light`: 4 files, 37 passed, 0 failed, 0 skipped. Whole npm test and build NOT RUN (the cut tree). Free disk 2622 MB. src/data/MANIFEST.json does not move; no stored ride moves; no file of src moves.
+- TWO STAMPS OF MINE SET RIGHT (8:04 AM MT, the clock read): this block was first headed 8:05 AM MT and committed at 8:03 AM MT (53fa6e10a1b5d5f7795b1dfed97e44d564575422; its message says "the report's block of 8:05 AM MT"), a stamp typed ahead of the clock; and my line to K1 is headed 8:04 AM MT and was sent at 8:03. The readings themselves (8:02 to 8:03 AM MT) stand as read.
 - NOT DONE: (a) and (b) ridden anew on the effects painter's cure and whether the place is gone then (his head is not named yet); the other windows; the film of h on level 5 (owed before the light is listed).
 
 ## Dec 11, 2026, 7:44 AM MT: K1'S LINE OF 7:42 AM MT (the lead's pr90): no commit of this seat was made at GitHub
