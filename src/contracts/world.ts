@@ -540,6 +540,14 @@ export interface WorldItem {
    * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
    * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
    * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
+   * A SECOND SORT is listed on those same ticks of a burst (kit/REQUESTS.md R233; the lead's ruling of
+   * Dec 10, 2026, 11:11 PM MT, on the effects' painter's ask of 10:36 PM MT): the circle of the Wildfire
+   * Volley's burst, a circle of `cinder_hatchets` in its evolved form which the rules lay for one tick
+   * (src/sim/weapons/cinder_hatchets.ts, the flash laid with the beat `burst`), with `endAt`, `keptUntil`
+   * and `t` as the first sort says them. Which circle of the weapon's that is, is the scene's to tell (model.ts,
+   * keptAfter); a painter reads its kept life from `endAt` and `keptUntil` and knows neither sort. From the
+   * rev of the scene that keeps it; before it the circle is listed on for the short time, as any shape. To
+   * undo: this sentence, and the scene's line.
    * TWO SHAPES OF THE SCENE'S OWN, EACH FROM A BEAT OF THE RULES (row O2500 of work/OWED.md; the lead's ruling
    * of Dec 9, 2026, 9:20 PM MT, one row for both). The rules send the beat (weaponFired of
    * src/sim/contract/events.ts) and lay no shape for it; the scene lists an item of the kind shape that is
