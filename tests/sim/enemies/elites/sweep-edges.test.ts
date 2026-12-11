@@ -411,6 +411,24 @@
 // ".some((m) => m.form === 'shot')" with ".every(" (a first act that asks for sight is all shots or none);
 // `playOn`, "next.rest ?? card.rest" with "||" (an act that names a rest of no tick stands in a card whose own
 // rest is none).
+// THE FIFTIETH SWEEP (seed 50, the second set; 40 changes: 33 of play.ts, 7 of cards.ts; thirteen stood). Two
+// are held at the foot. A rule's effect on the Wolf's last stop, behind a mark that is no part of the question
+// (`ruleSiteFree`, the passed-over mark's "continue;" with "break;": the snag was laid on the standing
+// effect). How wide the veteran Alpha's fourth lunge hurts (cards.ts, "n('boxWide_L') / 2" with "*": the
+// probe saw it in 2 of its 128 hashes).
+// Eleven change nothing, each STATED by reading and by that probe (the same 128 hashes with each as without,
+// but for the cast's number below). Seven of " ?? " to " || " where the left side is a list, a word, a thing
+// or a number that is nought either way: `beginCard`, "(bag.shown ?? [])"; `tendZone`, "bodyOf(e.body)?.land
+// ?? null"; `seedRidge`, "(bag.sites ?? [])"; `packRidges`, "(o.pose ?? 'ground')"; `made`, "(bag.cds[at] ??
+// 0) > 0"; cards.ts, "pool: c.pool ?? null" and "t.cls ?? cls(g)". The cast's number counted down for up
+// (`beginCard`, "bag.cast += 1" with "-="):
+// the number is a name, read for sameness alone; the probe differs in 22 of its 128 hashes, each by the name
+// spelt in what landed, and in none with the name left out of them. A body with no band (`keepBand`, "bag.back
+// = false" with "= true"): with no band the word is written anew on each tick before it is read. Two lean on
+// the cards as they stand: `tend`, the hidden tell's "continue;" with "break;" (the forty-ninth's fact, and
+// one more at the foot: no card lays marks later in more acts than one; two casts of one body due on one tick
+// are met by no card); `inFull`, ".every((shape) => shown(" with ".some(" (the forty-eighth's fact: the
+// painted shapes of a mark that keeps a lane are one).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -5474,5 +5492,117 @@ describe('the forty-ninth sweep: what a line of the hand leans on', () => {
     });
     expect(named, 'acts that name a rest of their own').toBeGreaterThan(0);
     expect(nought, 'of them, those of no tick').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+// THE FIFTIETH SWEEP (seed 50).
+
+describe('the fiftieth sweep: a rule\'s effect on the Wolf\'s last stop, behind a mark that is no part of the question (ENEMIES-behaviours.md l.519, "Newly placed rule effects may not overlap another pending or live rule footprint"; play.ts `ruleSiteFree`: a mark that is not the enemies\' or is spent is passed over, and the list is read on)', () => {
+  const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+  const n = num(heading);
+  const rider: Vec = { x: half(n('rangeFrom_L') + n('range_L')), y: 0 };
+  const r0 = half(n('snagDiameter_L'));
+  interface Open { centre: Vec; at: number; rule: string }
+  type Lay = (bed: EliteBed, open: Open) => Hazard;
+  // Far off the Wolf's ground and of no size: where the two marks lie is no part of what is asked.
+  const far = off(n('reach_L') + n('reach_L') + n('reach_L'));
+  /** A mark of a body that is not the enemies'. */
+  const others: Lay = (bed) => addHazard(bed.state, { ownerId: NEVER, owner: 'boss', attack: '', class: 'Hit', phase: 'live', shape: { kind: 'circle', x: far.x, y: far.y, r: 0 }, liveAt: 0, endAt: NEVER, once: true, own: {} });
+  /** A mark of the enemies' whose time is over on the tick the snag is due: spent when the hand plays, in the list still. */
+  const spent: Lay = (bed, open) => addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Hit', phase: 'live', shape: { kind: 'circle', x: far.x, y: far.y, r: 0 }, liveAt: 0, endAt: open.at, once: true, own: {} });
+  /** A rule's effect that stands, a rim's touch from the snag's site (as ./patches.test.ts lays it), or clear of it. */
+  const effect = (clear: boolean): Lay => (bed, open) => addHazard(bed.state, {
+    ownerId: NEVER, owner: 'enemies', attack: open.rule, class: 'Graze', phase: 'live', shape: { kind: 'circle', x: open.centre.x + (clear ? r0 + r0 + r0 : r0), y: open.centre.y, r: r0 },
+    liveAt: 0, endAt: NEVER, once: false, raw: 0, effect: 'none', own: { rule: open.rule },
+  });
+  /** One play, the marks put down in their order before the card begins: the snags laid, where and when the first, and whether each mark lay in the list in its order on the tick the snag was due. */
+  const snags = (lays: Lay[], open: Open | null): { count: number; first: Open | null; order: boolean } => {
+    const bed = makeEliteBed(eliteOf(heading));
+    // From the level the rule's cap grows at: a rule's effect on the ground does not fill it (as ./patches.test.ts, `later`).
+    bed.state.meta.level = { ...bed.state.meta.level, level: n('snagCapLaterFromLevel') };
+    bed.rider(rider.x, rider.y);
+    const marks = open ? lays.map((lay) => lay(bed, open)) : [];
+    const seen = new Set<number>();
+    let first: Open | null = null;
+    let order = true;
+    const card = start(bed, heading);
+    runOut(bed, card, () => {
+      for (const h of bed.hazards()) {
+        if (h.own['form'] !== 'patch' || h.shape.kind !== 'circle') continue;
+        if (seen.size === 0) first = { centre: { x: h.shape.x, y: h.shape.y }, at: bed.state.clock.tick, rule: String(h.own['rule']) };
+        seen.add(h.id);
+      }
+      if (!open || bed.state.clock.tick !== open.at) return;
+      const places = marks.map((m) => bed.state.hazards.indexOf(m));
+      order = places.every((p, i) => p >= 0 && (i === 0 || p > places[i - 1]!));
+    });
+    return { count: seen.size, first, order };
+  };
+
+  it('a mark of another module and a spent mark each leave the snag; a rule\'s effect on the site holds it back, alone and behind either of them; clear of the site it does not', () => {
+    const open = snags([], null).first;
+    expect(open, 'in the open the last stop leaves its snag').not.toBeNull();
+    if (!open) return;
+    const laid = (lays: Lay[]): { count: number; order: boolean } => {
+      const s = snags(lays, open);
+      return { count: s.count, order: s.order };
+    };
+    expect(laid([others]), 'a mark of another module alone').toEqual({ count: 1, order: true });
+    expect(laid([spent]), 'a spent mark alone').toEqual({ count: 1, order: true });
+    expect(laid([effect(true)]), 'a rule\'s effect clear of the site').toEqual({ count: 1, order: true });
+    expect(laid([effect(false)]), 'a rule\'s effect on the site').toEqual({ count: 0, order: true });
+    expect(laid([others, effect(false)]), 'a rule\'s effect on the site, behind a mark of another module').toEqual({ count: 0, order: true });
+    expect(laid([spent, effect(false)]), 'a rule\'s effect on the site, behind a spent mark').toEqual({ count: 0, order: true });
+  }, LIMIT_MS);
+});
+
+describe('the fiftieth sweep: how wide the veteran Alpha\'s fourth lunge hurts (ENEMIES-elites.md l.111, "leading 0.65 L wide by 0.70 L deep hurtbox clipped inside lane"; l.115 names no leading box for the fourth lunge; cards.ts, the PICK of the Fourth Snapping Lunge: "the card\'s own box, as its three lunges")', () => {
+  const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+  const n = num(heading);
+
+  it('on every tick of the fourth lunge\'s Strike a place on the box\'s side edge beside the body is hurt, and one further out by half the box\'s width and a rider\'s reach is not', () => {
+    const bed = makeEliteBed(eliteOf(heading), false, true);
+    // He lunges over the rider, who stays, and back (as ./trims.test.ts, `stay`).
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    const at = start(bed, heading);
+    const fourth = cardOf(bed, heading).acts.length - 1;
+    expect(fourth, 'the veteran\'s card has an act more than the plain one\'s').toBe(cardOf(makeEliteBed(eliteOf(heading)), heading).acts.length);
+    const reach = bed.data.number('rider_hurt_radius_L');
+    let strikes = 0;
+    let edge = 0;
+    let out = 0;
+    runOut(bed, at, () => {
+      const bag = bed.bag();
+      if (bag.act !== fourth || bag.st !== 'strike' || !bag.lock) return;
+      strikes += 1;
+      // Across the lane from where the body stands: the box's side edge, and past it.
+      const side: Vec = { x: -bag.lock.uy, y: bag.lock.ux };
+      const by = (d: number): Vec => ({ x: bed.e.pos.x + side.x * d, y: bed.e.pos.y + side.y * d });
+      if (bed.touched(by(half(n('boxWide_L'))))) edge += 1;
+      if (bed.touched(by(n('boxWide_L') + reach))) out += 1;
+    });
+    expect(strikes, 'ticks of the fourth lunge\'s Strike').toBe(cardOf(bed, heading).acts[fourth]!.strike);
+    expect(edge, 'ticks the box\'s side edge was hurt').toBe(strikes);
+    expect(out, 'ticks a place past it was hurt').toBe(0);
+  }, LIMIT_MS);
+});
+
+describe('the fiftieth sweep: what a line of the hand leans on', () => {
+  it('no card of the 32, plain or veteran, lays marks later in more acts than one', () => {
+    // play.ts `tend`, "if (m.tell > 0 && hid.includes(l.cast)) continue;": to leave the loop at a mark of a tell
+    // the window hides is to pass over the marks due behind it. The marks of one act due on one tick are alike
+    // in having a tell of their own (the forty-ninth sweep's fact); here, that the marks of a card due later
+    // are of one act.
+    const bed = makeEliteBed('Ironclad Captain');
+    let late = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) {
+        const acts = card.acts.filter((act) => act.marks.some((m) => (m.from === 'strike' ? act.tell : 0) + m.lay > 0)).length;
+        if (acts === 0) continue;
+        late += 1;
+        expect(acts, `${card.heading}${veteran ? ', veteran' : ''}: acts that lay a mark later`).toBe(1);
+      }
+    }
+    expect(late, 'cards that lay a mark later').toBeGreaterThan(0);
   }, LIMIT_MS);
 });
