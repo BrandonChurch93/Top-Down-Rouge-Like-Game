@@ -92,4 +92,15 @@ describe('WorldItem.moveAngle: the way an enemy moves on the ground on this tick
       'A painter that does not read it lays the body as before the word',
     ]) expect(said, bound).toContain(bound);
   });
+
+  it('the sentence of a dead body (the lead\'s sc192): its item says the word its living item said last, and none where that one said none', () => {
+    const said = sentenceOver(LINE);
+    for (const bound of [
+      'On a dead body (an item with deadAt',
+      'the lead\'s sc192 of Dec 10, 2026, 7:20 PM MT',
+      'the word its living item said at the last tick the scene saw it alive; absent where that item said none',
+      'the way the body moved on its last step alive, and none where it stood',
+      'Written by the scene from the sha of that order on; before it a dead body\'s item says none',
+    ]) expect(said, bound).toContain(bound);
+  });
 });
