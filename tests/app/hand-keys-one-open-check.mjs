@@ -18,6 +18,17 @@
 //      on that is not the open one, the fact says that card from the next pictures on, nothing is chosen (the
 //      same hand at rest, the same cards and charges, no pick sent to the ride), and every card but the first
 //      open one was landed on so;
+//      THE PANE'S OWN PRESS IS NO CHOICE OF THE HAND (mended Dec 11, 2026, after the tools builder's ride of
+//      this file on c722a735, 11:31 to 11:56 PM MT, Dec 10: the four cells of the sideways phone red on this
+//      line alone, "3 of 4 ... {focus 3, open 2}", a hand of 3 cards). On the forms with a pane the page lays
+//      one more thing that takes a press, by the id of the place AFTER the hand's last card (src/ui/binders/
+//      hand-detail.ts `handPane`, PICK P5: "pressed as the place after the last row shown ... which the core
+//      reads as the open choice"; the lead's cm192 of Dec 10, 2026, 7:34 PM MT: "the open one is the whole
+//      choice at the right AND the row that wears its rim"). The focus stops on it in its turn. It is the
+//      open choice said again, not a closed one: a landing on a place the hand holds no card for is not
+//      counted among the closed choices, and is held by a line of its own: the open choice stays as it was
+//      and nothing is taken. Where no such thing is laid (a page before that pick, or the pick undone) the
+//      line is not said.
 //   3. THE DRAWN (the upright phone alone, where the open choice stands in its row): the card in focus stands
 //      higher than each other card; on the forms with a pane what is drawn is NOT HELD here;
 //   4. Confirm (Enter; the lower face button) pressed on a card that was closed when the hand opened chooses
@@ -223,6 +234,8 @@ async function cell({ window: name, pct, family, by }) {
 
     // 2 and 3. The focus walked once round the hand's controls.
     const landed = [];
+    /** The landings on the pane's own press (a place after the hand's last card): the open choice said again. */
+    const onPane = [];
     let now = first;
     let lost = null;
     for (let n = 0; first !== null && lost === null && n < first.controls; n++) {
@@ -234,7 +247,7 @@ async function cell({ window: name, pct, family, by }) {
         await lever('next', false);
         const card = CARD.exec((await read()).focus ?? '');
         // The fact comes with the page's next step; the wait ends too where the hand did not stay as it was.
-        if (card !== null && Number(card[1]) !== (before.open ?? openAtFirst)) await until(`the open choice ${card[1]}`, ({ place, hand }) => {
+        if (card !== null && Number(card[1]) < first.count && Number(card[1]) !== (before.open ?? openAtFirst)) await until(`the open choice ${card[1]}`, ({ place, hand }) => {
           const g = window.game;
           const s = g.state();
           return (g.core.ui().handOpen ?? null) === place || s === null || s.run.pause !== null || s.run.overlay === null || s.run.overlay.handNo !== hand;
@@ -244,7 +257,9 @@ async function cell({ window: name, pct, family, by }) {
         after = { before, told, card: card === null ? null : Number(card[1]) };
       }
       if (after === null) { lost = lost ?? `the page paused itself under the press ${TRIES} times`; break; }
-      if (after.card !== null && after.card !== (after.before.open ?? openAtFirst)) landed.push(after);
+      // A place the hand holds no card for is the pane's own press, the open choice said again: no closed choice.
+      if (after.card !== null && after.card >= first.count) onPane.push(after);
+      else if (after.card !== null && after.card !== (after.before.open ?? openAtFirst)) landed.push(after);
       now = after.told;
     }
     say(first !== null && lost === null, `${tag}: the focus was walked once round the ${first?.controls ?? 0} controls of the hand by ${by === 'keys' ? KEY.next : 'the D-pad\'s Down'} (${lost ?? `${landed.length} landings on a closed choice: ${landed.map((l) => l.card).join(', ')}`})`);
@@ -252,6 +267,10 @@ async function cell({ window: name, pct, family, by }) {
     say(first !== null && places.length > 0 && places.every((place) => landed.some((l) => l.card === place)), `${tag}: the focus landed on every choice but the first open one (${JSON.stringify(places)}; landed on ${JSON.stringify(landed.map((l) => l.card))})`);
     const opened = landed.filter((l) => l.told.open === l.card);
     say(landed.length > 0 && opened.length === landed.length, `${tag}: the focus on a closed choice opens it: ${opened.length} of ${landed.length} (the fact after each: ${JSON.stringify(landed.map((l) => ({ focus: l.card, open: l.told.open })))})`);
+    if (onPane.length > 0) {
+      const stays = onPane.filter((l) => l.told.open === (l.before.open ?? openAtFirst) && l.told.part === 'rest' && same(first, l.told));
+      say(stays.length === onPane.length, `${tag}: the focus on the pane's own press (the place after the hand's ${first.count} cards) leaves the open choice as it was and takes nothing: ${stays.length} of ${onPane.length} (${JSON.stringify(onPane.map((l) => ({ focus: l.card, before: l.before.open, open: l.told.open, part: l.told.part })))})`);
+    }
     const kept = landed.filter((l) => l.told.part === 'rest' && same(first, l.told));
     say(landed.length > 0 && kept.length === landed.length, `${tag}: and takes nothing: the same hand at rest, the same cards and charges, no pick sent, ${kept.length} of ${landed.length} (${JSON.stringify(landed.map((l) => ({ part: l.told.part, hand: l.told.hand, picks: l.told.picks })))})`);
     if (first !== null && first.heights.length === first.count) {
