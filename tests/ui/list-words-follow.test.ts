@@ -40,12 +40,14 @@
 //   other ten.
 // No word and no number of the game is typed: the numbers below are the test's own.
 import './fit/limit-files';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { pctOf } from '../../src/ui/chest-extras';
 import type { Composed, Item, Scroll } from '../../src/ui/compose';
+import { widths } from '../../src/ui/own-words';
 import { textScales } from '../../src/ui/window-rule';
 import { WINDOWS, roadTo, walked } from '../app/bestiary-chips';
 import { composed } from '../app/helpers';
+import { READS_FILES_MS } from './fit/patience';
 
 /** The screen the row names: the Armoury of the Codex, as its carried files are named. */
 const SCREEN = 'codex_armoury';
@@ -108,6 +110,13 @@ function walkedList(core: ReturnType<typeof walked>, name: string): { places: nu
   }
   return { places: seen.length, followed: followed.size, strays: [...strays.values()] };
 }
+
+// THE TABLE OF WIDTHS HAS COME BEFORE ANY LIST IS WALKED (added by the screens helper 3, Dec 10, 2026, to floor reader 1's file; no expect of it is moved).
+// As written the file awaited no table: a measure asks for it and nobody waits, so it came when the machine let it. Run alone it never came within the file
+// (12 green of 12); in the whole list of tests/ui and tests/app it came after the fifth test, and six of the seven after it were red: with the table a block
+// is told its lines, and a line of the detail's description leaps 5 to 8.2 px at one or two places of the list's way. A player reads the screen with the
+// table, so the file holds that state.
+beforeAll(async () => { await widths(); }, READS_FILES_MS);
 
 describe('O2901: a word of a list that scrolls goes with its list, step for step (the Armoury of the Codex)', () => {
   for (const window of WINDOWS) for (const scale of textScales()) {
