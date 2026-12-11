@@ -101,6 +101,114 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O1558, A MOVER BY ITS KIND: THE POWDER-BADGER'S STUN OF ITS OWN BLAST SAYS ITS OWN WORD, `blasted` (the keeper's row O1558; the lead's br196 "O1558 as you say" and br198 "NEXT as you name it"; written 11:17 AM MT, Dec 11, 2026, clock read)
+
+**The row**: the giants' painter painted the stun of the Bombardier's own blast in four keys (`blast`) and
+found no state of the game that shows them (his line in `src/world/bodies/big/badger.ts`: "A `beat` of his
+is the singed paw of Hold Still OR the stun of a blast of his own ... play under a word of their own
+(`blasted` ...), which no item says today"). The contract builder (7:30 AM MT): the door stands
+(`BossFight.pose`, written by the frame from the role's `LoopOwn.pose`, role.ts), the Bombardier writes no
+pose, "the word is yours to write".
+
+### 0. What a player sees (one sheet)
+
+- BEFORE: a keg of its own that bursts on the Powder-Badger takes its share of health and stuns it, open
+  (ENEMIES-bosses.md l.362); through that stun the fight said `beat`, and the body's painter showed the
+  singed paw of Hold Still: the same picture for a blast in its face as for a burnt paw.
+- NOW, by the rules: on every tick of that stun the fight says `blasted`; the painter's own table plays
+  the four `blast` keys under that word (`clips.own.blasted`, badger.ts l.232; the scene hands
+  `fight.pose` to the body's item, body-box.ts l.142). Nothing else moves: the stun's seconds, the open
+  flag, the share of health, every mark, every other phase's word, Hold Still's singed paw (`beat`).
+- NOT SEEN BY ME: I painted nothing and rendered nothing. A LOOK IS OWED before the row is called
+  finished, and it is the giants' painter's and the scene's: the Badger blasted by its own keg on the
+  dev page or in a ride. Two things for the painter's eye, UNKNOWN to me: (a) a signature's blast inside
+  the stun may lengthen the stand (`staggersInStand`), so the clip may be asked past its kit's seconds;
+  (b) in a fight of two bodies (the signature's twin) the scene hands the fight's word to both bodies, as
+  it does for every phase word today.
+
+### 1. The count first, by a script (a probe test, never committed; STATED)
+
+Of this tree's 23 stored rides, 8 are of a level with a Bombardier's fight (LA1.5, LA7.5); 4 hold stuns
+of its own blast: `judged/la1-5-none-seed-20261202-phone-upright` 2 stuns / 180 steps,
+`...20261202-wide` 3 / 270, `...20261203-ipad` 1 / 90, `...20261205-wide` 2 / 180: 8 stuns, 720 steps,
+and `fight.pose` read `beat` on every one of the 720. So a player met it: in 4 of the 5 judged rides
+of LA1.5 that reached the fight.
+
+### 2. The failing tests first (MEASURED RED on the tree before the cure, 10:26:55 AM MT)
+
+`tests/sim/boss/bombardier.test.ts` (a new describe of six, "the word of the stun of its own blast") and
+the new `tests/sim/boss/bombardier-blasted-pose.test.ts` (the real loop): 5 failed, 71 passed. The two of
+the six that passed before the cure hold "no word" (a blast that stuns not; a signature's stagger). The
+real loop's first words: "tick 349: the fight's pose is "beat" and the role's phase "beat", in the stand
+of its own blast: "blasted" is owed".
+
+- The role alone: the word on every tick of the stun and no key after it, by the kit's seconds and by a
+  signature's (`blasted` seam); a kit with no stun says none; a whole loop and its opening with a rider
+  who rides at it before every attack (word exactly on the stun's ticks, `said = stands x ticks of the
+  stun`); a signature's stagger with a blast's share and without says none; a Rise again inside the stun
+  ends the word with the stand (l.196).
+- The real loop (`fightOf('Bombardier', false)`: LA1.3, fight 2; every real module; named limit 300,000
+  ms): a rider who rides round it against its body until three stuns were seen, then stands still until
+  Hold Still stood once. MEASURED with the cure: 1,555 ticks of the fight, 3 stuns, 270 ticks of the
+  word; 90 ticks of Hold Still's stand, which say `beat`; wrong 0.
+
+### 3. The cure (src/sim/boss/bombardier.ts alone; 33 lines in, 2 out)
+
+`sayPose(own)` (l.749) keeps one rule: the bag says `pose: 'blasted'` exactly while `phase === 'beat'`
+and the stand under way is the one `selfBlast` laid (`inter.next === 'blasted'`), and holds no key `pose`
+on any other tick. It is called where that stand begins or may have ended: after `selfBlast` lays it
+(l.730), at the end of every tick of `move` (l.1672, a held tick too), after `rest` (Rise again, l.1707)
+and after `hit` (l.1729). The word is one constant (`BLASTED`, l.51), used by the stand, by `go` and by
+the pose. No rule reads a pose; `phase`, `from`, `until`, `open` and `Enemy.act` are as they were.
+
+PICK (l.362 "stunned for 1.5 s, open" names the stun of its OWN blast; the painter's line names that
+stand alone): the stagger of a land's signature (the seam `staggers`, with a blast's share or without)
+and every beat say no word; the phase is the pose there as before. To undo: say the word in `move` where
+`stagger.blast === true`.
+
+### 4. MEASURED on this tree (alone each; clock read at each end)
+
+- `tsc --noEmit` 0. `node tools/skips.mjs --check` exit 0.
+- THE WHOLE of `tests/sim/boss`, 10:27:51 to 10:49:03 AM MT, alone, niced: 400 files passed, 0 failed;
+  6,969 tests: 6,829 passed, 0 failed, 131 skipped, 9 todo (the skipped and todo are the files' own
+  marks, as on 822b148c: 6,962 tests then, 7 more now).
+- OUTSIDE, 106 files (every test file outside tests/sim/boss that names the Bombardier or the Badger,
+  47, and every one of tests/scenes, tests/world/bodies, tests/capture, tests/app that names a pose),
+  10:49:43 to 10:55:53 AM MT: 81 files passed, 25 not; 2,061 tests: 1,790 passed, 209 failed, 62
+  skipped. THE 25 ARE A CLONE'S, NOT THE CURE'S: every one is a file this thin clone does not hold
+  (`research/round8/...`, `assets-src/body-la1-*`, `assets-src/fx-hoof`), and the same 25 files run on
+  the tree before the cure (bombardier.ts put back, then restored and proved by cmp, 10:56 AM MT) fail
+  the same 217 (209 tests, 8 files not loaded): 0 more, 0 fewer. `tests/world/bodies/big/badger.test.ts`
+  and `badger-stronger.test.ts` passed.
+
+### 5. The stored rides: A MOVER BY ITS KIND; on this tree's set one checkpoint of one ride
+
+The bag holds one key more on the ticks of the stun and `fight.pose` another word; after the stun the
+state is what it was. So a stored ride moves only where a checkpoint (or the end) falls on a tick of
+such a stun.
+
+- MEASURED by `node tools/replay.mjs` on the 8 rides of a Bombardier's level, with the cure, 11:03 to
+  11:09 AM MT: 1 equal (`judged/la1-5-none-seed-20261203-phone-sideways`), 7 not, each at the same
+  checkpoint with the same played hash as before the cure (the record of O2045 below: this line's set is
+  round D's and was unequal before; not main's).
+- STATED by a probe of my own (the tool's `playFile`, every played checkpoint written; never committed),
+  the 8 rides played with the cure and without it (bombardier.ts put back, restored, cmp): 782 played
+  checkpoints, 781 the same and all 8 ends the same; ONE moves: the 42nd of 49 of
+  `judged/la1-5-none-seed-20261203-ipad.json` (tick 13,800), which falls inside its one stun. The other
+  15 rides hold no Bombardier (src/data/levels.json), so `sayPose` never runs in them.
+- MAIN'S SET IS NOT MEASURED (this line stands 823 commits behind main 567ee9a4 and its 23 rides are
+  other blobs than main's). It rides the movers' round; the stored rides are made anew on the lead's
+  join. `src/data/MANIFEST.json` not moved; no data moved.
+
+### 6. NOT RUN, and what is not mine
+
+- NOT RUN: the whole `npm test`, `npm run build`, the page check; no file outside the 106 and
+  tests/sim/boss; nothing on main's tree.
+- The picture is the giants' painter's; `lost` (Hold Still's sniff, the keeper's row O1779) is another
+  row and untouched.
+- Free disk 3,288 MB at 11:16 AM MT.
+
+
 ## J2: O2045, A MOVER OF THE REAL LOOP: THE MUSTER LINE'S ROW IS LAID AS A BOX FROM THE AISLE'S EDGE TO THE WALL; THE ROW HURTS INTO ITS CORNERS (the lead's order br196 of 7:54 AM MT and his term br197 of 9:12 AM MT, Dec 11, 2026; written 10:08 AM MT, Dec 11, clock read)
 
 **The order** (br196): "ENEMIES-bosses.md l.524: the row hurts along its whole length, between the guards as
