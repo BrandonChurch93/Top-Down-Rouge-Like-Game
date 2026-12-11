@@ -101,6 +101,120 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O2975 LOT 2, THE HELPERS OF A LAND'S BOSS RIDDEN ON THE REAL LOOP (the lead's br186 of 10:39 PM MT and br187 of 11:11 PM MT, Dec 10, 2026; written 11:56 PM MT, clock read)
+
+ONE commit over 9c6192b7867bbdb8d2f5f61a43c654c79fd33515: one new test,
+`tests/sim/boss/helpers-lands-ride.test.ts`, and this record. Tests alone: no line of `src/` is
+changed. Nothing moved: no stored ride, no data. PICKS: none. No fault of the game was found.
+
+MEASURED on this tree, ALONE on my machine (no run beside it by a reading of the processes before, and
+nothing done while it ran), 11:52:33 to 11:55:21 PM MT, Dec 10, 2026: `tsc --noEmit` 0; vitest 22 files
+(the twenty-one of the head before and the new one): 492 passed, 0 failed, 0 skipped, 0 todo;
+`node tools/skips.mjs --check` exit 0. The new file: 13 tests, 60 s. A measure of 11:48:39 to 11:51:21 PM MT gave the same counts; three
+line numbers of ENEMIES-bosses.md in the file's comments and its title were corrected after it (l.105 to
+l.107), and the measure was made again. NOT RUN: the whole `npm test`,
+`npm run build`, any file of `tests/` outside those twenty-two. Free disk: 3,561 MB.
+
+### 0. The lines and what stood before
+
+By the count of the head before, the Helpers lines of eight cards of my roles were cited by no test:
+`game-plan/boss-cards/LA2-blackwood-weald.md` l.70 (Bombardier), l.97 (Skylord), l.124 (Warlord), l.151
+(Runner); `LA3-blighted-mire.md` l.69 (Bombardier), l.124 (Warlord), l.152 (Runner);
+`LA8-dawnreach-terrace.md` l.204 (Runner). Read against each land's tests first: the call of each role
+is held on a fixture, whose enemies are the contract's stubs and have no kind of a land
+(`bombardier-calls.test.ts`, `skylord.test.ts`, `warlord.test.ts`, `runner.test.ts`); the clauses of
+those lines that speak of the land's signature are held in the land's own files (below, NOT HELD HERE).
+No test named the kind of a helper of these fights, and none read on the real loop what a helper does
+in them.
+
+### 1. The test
+
+Every fight of those eight (a land and a role) that the data lays, 29 of them, the real loop with every
+real module, from one tick before the fight's mark, two seeds of the bed, two knights (the bed's kiter
+and the bed's knight who keeps away), the knight's health filled on every tick: 116 rides. A Runner is
+ridden to its escape; the others through three loops of the role (they do not end of themselves against
+a knight who does not strike the boss down; three is the test's own count). The card's line is READ
+OUT OF THE CARD, under the heading of the boss the data names for that role, and the names of the bodies
+are found in it by the land's roster; where a line is reworded the test reads the new words.
+
+- WHO: every helper born is, by the catalogue's shown name of its body, a body of the land's roster the
+  line names; every body the line names is born in some ride.
+- WHEN: the Bombardier's on the tick a loop begins, and at every such tick where the cap leaves room
+  ("the kit's opening call each loop"); the Skylord's while its attack is its Call ("S3 admits"); the
+  Warlord's while its attack is its Call ("W1 fills"); the Runner's on one tick alone, when the escape
+  bar has run `runner.helpers_at_s` ("the kit's timed reinforcement"). For LA8 l.204 the seconds and
+  the count the line itself says ("at 15 s it lets loose 2") are the data's and the ride's.
+- HOW MANY: never more alive than `boss_helper_cap` of the role; the Warlord's no more of one kind than
+  the cap shared among the kinds the line names ("the kit's split"); the Skylord's no more at one Call
+  than card S3's count.
+- WHAT THEY DO: a kind of helper tells one attack alone through a ride, and every mark that is a
+  helper's own carries that attack's name or the name of the boss's Signature on its card. For LA2
+  l.151 the one name is the one the line says ("ordinary Cut-in only"); for LA3 l.124 no tell and no
+  mark of a guard carries the name the line forbids ("no second Lingering Bile tell").
+- NO OTHER: in a Runner's fight of Land 3 nothing stands in the ring but the Runner and its helpers
+  (l.152, "R1's drawn leech-spawn are part of the patch, not helpers").
+
+THE WEIGHT, printed and held above nought (the print of my run of 11:34 PM MT, before the probes; the
+test's code as committed but for those line numbers; the measure above prints nothing): "29 fights of 8 lines, 2 seeds, 2 knights: 116 rides, 0
+with a clause broken; 875 helpers born on 333 ticks; a call filled the cap in 116 rides; helpers told
+an attack in 111 and laid a mark of their own in 106; the names told: Cut-in, Dive, Hook, Shield Shove;
+the marks: Broken Hunt Count, Cut-in, Dive, Hook, Shield Shove; ends: 36 away, 0 killed, 80 ridden
+through 3 loops".
+
+### 2. The probes (STATED: each a change of `src/` in my tree alone, the new file run, the file put back from a kept copy; `git status` clean of `src/` after; none committed)
+
+| Probe | The change | The new file |
+| --- | --- | --- |
+| A | `helperOn` (index.ts, the boss builder's) takes the first body of another behaviour | 9 of 13 red: "a helper is a Dire Wolf; the card's line names Briar Thrall", and the like in every line; the Cut-in test red |
+| B1 | the Bombardier calls on every second loop only | 2 red: "loop N begins with N helpers alive of N and none is called" |
+| B2 | the Bombardier calls at its second step, not at the loop's start | 2 red: "helpers are born in loop N at step N (roll, tell), on no tick a loop begins" |
+| C | the Skylord's fliers come at the Swoop's strike | 1 red: "helpers are born while its attack is swoop, not its Call" |
+| D | the Warlord's guards come at every other attack's strike too | 2 red: "... while its attack is roar, not its Call", "... muster ..." |
+| E | the Runner's helpers half a second late | 3 red: "the helpers are born when the bar has run N ticks, not runner.helpers_at_s" |
+| E2 | the Runner lets loose on every tick after the time | 2 red: "helpers are born on a second tick of the fight" (2 rides, where a knight had killed one; LA8 green: none died there) |
+| F1 | the Bombardier's cap one more | 2 red: "N helpers alive, the cap is N" |
+| F2 | the Skylord's cap one more | 1 red, the same words |
+| F3 | the Runner's cap one more | GREEN: it has as many flank marks as the cap and calls once, so no ride can show it |
+| F3b | F3 with E2 | 4 red: "N helpers alive, the cap is N" in all three lands; LA8's count red |
+| F4H | the Warlord's cap one more and its share of a kind one more | 2 red: the cap's words and "N of Briar Thrall alive, the split of N among N kinds" |
+| G | `carries` (enemies/lands/shared.ts, the enemies builder's) lets a helper carry its land's rule | 5 red: "a mark of a Marsh Leech is named Lingering Bile: no attack it told, and not the card's Signature"; "... Briar Thrall is named Briar Snags ..."; the Lingering Bile test red |
+
+Not probed: a helper that tells a second attack of its own (no one change of a line makes one).
+
+### 3. NOT HELD HERE, and where it is
+
+- "Puffball blasts hurt her own side under the kit rule; only the warned last-lob cloud adds the
+  signature effect" (LA2 l.70): `bombardier.test.ts` ("Its blasts hurt its own side"), `bombardier-la2.test.ts`.
+- "Jar and pocket blasts kill helpers under the kit rule; only the jars deal normal self-blast damage
+  to the Ferryman" (LA3 l.69): `bombardier-la3.test.ts`.
+- "Only her own neutral W2 gust can cue the ordered wolf signature" (LA2 l.124): `warlord-la2.test.ts`.
+- "The signature moves only guards that finished their entry" (LA3 l.124): `warlord-la3.test.ts`.
+- One of each kind before a second of any; the entry at least `boss_helper_clearance_L` from the
+  knight: `warlord.test.ts`, `bombardier-calls.test.ts`, `warlord-marks-free.test.ts`.
+- "they do not use the rails" (LA8 l.204): UNKNOWN to a ride, which cannot tell a helper that does not
+  use a rail from one that chanced to stand off it; `runner-la8.ts` names no helper.
+- "Face each away from an occupied path at entry" (LA2 l.124) and "the regular Flier art" (LA2 l.97):
+  no file of `src/sim` and no test names a facing of a guard at its entry, and the contract's enemy
+  holds none; read as the painter's. Whether the scene turns a guard so is UNKNOWN to me: asked of the
+  lead in the mail of this head, my pick the scene's row, and named to the keeper.
+
+### 4. Beside the lot
+
+- The boss builder's 43916fad046483b621af1c8e319e5868a1af9ef5 (the Runner's gates turned, three places
+  of `runner.ts` lent 10:43 PM MT): ridden over 9c6192b7 by his six files laid by `gh api`, the tree put
+  back (STATED, 11:10:23 to 11:12:22 PM MT): tsc 0; `tests/sim/boss/runner*` 31 files, 1058 passed, 0
+  failed, 1 skipped, 2 todo; skips 0; my escape test green with the same print. YES mailed 11:14 PM MT.
+- The scaffold's two new files red on the lead's dry join with the fifth (the floor reader's mail of
+  11:22 PM MT): the cause is my 9e1e3621 of the fifth (a lane is told as the contract's `box`, O783);
+  his `bombardier-la6-stand-edges.test.ts` l.123 and `bombardier-la8-chain-edges.test.ts` l.54 look for
+  `capsule`. STATED on 9ffe2ffd: 13 of 16 red as written, 16 of 16 green with `box` in those two lines.
+  The turn is his; mailed to him and the lead 11:25 PM MT.
+- The scene builder's R161 (11:35 PM MT): YES to his reading by name of the Runner's bag (`attack`,
+  `phase`, `until`, `knives[0].x0`, `knives[0].y0`), with three guards said (no bag before the first
+  step; `knives` empty after the flick; another attack in the flick's place). Answered 11:41 PM MT.
+- The scaffold's two guards of `bombardier-la6.ts` (10:52 PM MT): nothing of my `bombardier.ts` makes
+  either state today (said in my mail of 11:25 PM MT).
+
 ## J2: O2975 LOT 1, THE RUNNER'S ESCAPE LINE OF EVERY LAND RIDDEN ON THE REAL LOOP (the lead's br186 of 10:39 PM MT, Dec 10, 2026; written 11:08 PM MT, clock read)
 
 ONE commit over 1f66ba3296c8c7d3e2924ec54e4e19583d382179: one new test,
