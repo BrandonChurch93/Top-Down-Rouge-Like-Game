@@ -13,7 +13,7 @@ import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/role';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { BROKEN_HUNT_COUNT, BROKEN_HUNT_COUNT_KEY, brokenHuntCount, huntOwn } from '../../../src/sim/boss/warlord-la2';
-import { at, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
+import { at, loopOf, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 /**
@@ -200,7 +200,7 @@ describe('Broken Hunt Count, Can do (LA2 l.142)', () => {
     t.hit(now(t, 'recovery'));
     const kept = t.f.fight.own[BROKEN_HUNT_COUNT_KEY];
     expect(JSON.parse(JSON.stringify(kept))).toEqual(kept);
-    expect(Object.keys(kept as object).sort()).toEqual(['blank', 'counted', 'loop']);
+    expect(Object.keys(kept as object).sort()).toEqual(['blank', 'counted', 'entered', 'faced', 'loop']);
   });
 });
 
@@ -399,5 +399,94 @@ describe('the role with no signature handed in is unchanged', () => {
     expect(a).not.toContain(`${BROKEN_HUNT_COUNT}:beat`);
     expect(b.filter((k) => k !== `${BROKEN_HUNT_COUNT}:beat`)).toEqual(a);
     expect(b[b.indexOf(`${BROKEN_HUNT_COUNT}:beat`) - 1]).toBe('roar:recovery');
+  });
+});
+
+describe('her helpers at their entry (LA2 l.124 "Face each away from an occupied path at entry")', () => {
+  /** How many digits after the point a told facing is held to: the test's own measure of a unit vector. */
+  const DIGITS = 9;
+  const bag = (f: F) => warlordOwn(f.fight);
+  const bodies = (f: F): Enemy[] => bag(f).guards.map((g) => f.state.enemies.find((e) => e.id === g.id)!);
+  const inCallRecovery = (f: F) => loopOf(f).phase === 'recovery' && loopOf(f).attack === 'call';
+  /** The Weald's Warlord on the tick the guards of her first Call to Arms step in. */
+  function called(strong = false): { f: F; guards: Enemy[] } {
+    const f: F = roleFixture((frame) => warlord(frame, [brokenHuntCount()]), 'Warlord', strong, LAND);
+    f.answer = () => true;
+    untilPhase(f, 'recovery', 'call');
+    const guards = bodies(f);
+    expect(guards.length).toBeGreaterThan(0);
+    return { f, guards };
+  }
+
+  it('on the tick the guards of a Call to Arms step in, each is told a facing of length one, straight away from the rider', () => {
+    for (const strong of [false, true]) {
+      const { f, guards } = called(strong);
+      const rider = f.state.rider.pos;
+      for (const g of guards) {
+        expect(g.facing).toBeDefined();
+        const away = { x: g.pos.x - rider.x, y: g.pos.y - rider.y };
+        const far = Math.hypot(away.x, away.y);
+        expect(far).toBeGreaterThan(0);
+        expect(Math.hypot(g.facing!.x, g.facing!.y)).toBeCloseTo(1, DIGITS);
+        expect(g.facing!.x).toBeCloseTo(away.x / far, DIGITS);
+        expect(g.facing!.y).toBeCloseTo(away.y / far, DIGITS);
+      }
+      expect(huntOwn(f.fight).entered).toEqual(guards.map((g) => g.id));
+      expect(huntOwn(f.fight).faced.map((x) => x.id)).toEqual(guards.map((g) => g.id));
+    }
+  });
+
+  it('the facing stands for the whole recovery of the call and is taken away at her next joint, on every guard at once', () => {
+    const { f, guards } = called();
+    const told = guards.map((g) => ({ x: g.facing!.x, y: g.facing!.y }));
+    const began = f.state.clock.tick;
+    while (inCallRecovery(f)) {
+      expect(guards.map((g) => g.facing)).toEqual(told);
+      tick(f);
+    }
+    expect(f.state.clock.tick - began).toBe(f.ctx.ticks(f.kit.call.recoveryS));
+    expect(guards.map((g) => g.facing)).toEqual(guards.map(() => undefined));
+    expect(guards.every((g) => !('facing' in g))).toBe(true);
+    expect(huntOwn(f.fight).faced).toEqual([]);
+  });
+
+  it('a facing another hand wrote on a guard since its entry is left where it is', () => {
+    const { f, guards } = called();
+    const first = guards[0]!;
+    const other = { x: -first.facing!.x, y: -first.facing!.y };
+    first.facing = { ...other };
+    until(f, () => !inCallRecovery(f), 'the recovery of the call ends');
+    expect(first.facing).toEqual(other);
+    expect(guards.slice(1).map((g) => g.facing)).toEqual(guards.slice(1).map(() => undefined));
+  });
+
+  it('a guard is faced once: at a later call the new guards are told and those of the first are not told again', () => {
+    const { f, guards } = called();
+    const old = guards.map((g) => g.id);
+    until(f, () => !inCallRecovery(f), 'the recovery of the call ends');
+    until(f, () => inCallRecovery(f) && bag(f).guards.some((g) => !old.includes(g.id)), 'a later call brings new guards');
+    const now = bodies(f);
+    const fresh = now.filter((g) => !old.includes(g.id));
+    expect(fresh.length).toBeGreaterThan(0);
+    expect(fresh.every((g) => g.facing !== undefined)).toBe(true);
+    expect(now.filter((g) => old.includes(g.id)).map((g) => g.facing)).toEqual(now.filter((g) => old.includes(g.id)).map(() => undefined));
+    expect(huntOwn(f.fight).faced.map((x) => x.id)).toEqual(fresh.map((g) => g.id));
+  });
+
+  it('the seam lays no ground, and its state is plain data that survives a save', () => {
+    const { f } = called();
+    const sign = brokenHuntCount();
+    expect(sign.seams.called!(f.state, f.ctx, f.fight, f.body, [])).toBeNull();
+    const own = f.fight.own[BROKEN_HUNT_COUNT_KEY];
+    expect(JSON.parse(JSON.stringify(own))).toEqual(own);
+  });
+
+  it('in another land the same Warlord faces no guard', () => {
+    const f: F = roleFixture((frame) => warlord(frame, [brokenHuntCount()]), 'Warlord');
+    expect(f.state.meta.level.land).not.toBe(LAND);
+    untilPhase(f, 'recovery', 'call');
+    const guards = bodies(f);
+    expect(guards.length).toBeGreaterThan(0);
+    expect(guards.map((g) => g.facing)).toEqual(guards.map(() => undefined));
   });
 });
