@@ -586,7 +586,11 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // PICK: "outside a ride" is read as no ride held (`core.state()`): the Settings opened from a Pause, the
       // view of a stopped ride (tests/app/ride-fault.test.ts) and the screens after a ride take the Pause's word
       // as they did. To undo: this line out.
-      if (intent.kind === 'pause' && core.state() === null) return 'none';
+      // PICK: not in the wait for a land (`core.asking()`), where a test of main takes the Pause's word as the
+      // way back (tests/app/wait-back.test.ts, "Escape, the controller's B and the phone's Back take that
+      // route", written when Esc was said as the Pause); the rule is kept to the screens it is about (the
+      // screens app builder's word). To undo: `!core.asking()` out, and that test's `pause` with it.
+      if (intent.kind === 'pause' && core.state() === null && !core.asking()) return 'none';
       // On a screen of the menus the key, the button and the Back arrow take one route (game-plan/SCREENS-menus.md l.571).
       return core.act(BACK);
     default: return 'none';
