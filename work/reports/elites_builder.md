@@ -2,6 +2,127 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 136: the Captain's false snap cured in ONE head, a MOVER: 17 of the 23 stored rides move, each named here; the Chime Caller's two cases of the same fault cured with it (Dec 11, 2026, 4:45 PM MT, clock read)
+
+THE STORED RIDES THAT MOVE WITH THE CURE, 17 of 23, MEASURED, each by its path (node tools/replay.mjs, a
+FAIL at a checkpoint):
+- replays/la1-1-all-seed-0.json
+- replays/la1-1-death-revive.json
+- replays/la1-1-death.json
+- replays/la1-1-none-seed-0.json
+- replays/la1-5-all-seed-0.json
+- judged/la1-1-none-seed-20261202-ipad.json
+- judged/la1-1-none-seed-20261202-phone-sideways.json
+- judged/la1-1-none-seed-20261202-phone-upright.json
+- judged/la1-1-none-seed-20261202-wide.json
+- judged/la1-1-none-seed-20261203-phone-upright.json
+- judged/la1-1-none-seed-20261203-wide.json
+- judged/la1-10-all-seed-20261203-ipad.json
+- judged/la1-5-none-seed-20261202-phone-upright.json
+- judged/la1-5-none-seed-20261202-wide.json
+- judged/la1-5-none-seed-20261203-ipad.json
+- judged/la1-5-none-seed-20261205-wide.json
+- judged/la1-5-none-seed-20261206-phone-upright.json
+
+THE STORED RIDES THAT DO NOT MOVE, 6 of 23, MEASURED (equal at every checkpoint and at the end):
+- replays/la7-5-all-seed-0.json
+- judged/la1-5-none-seed-20261203-phone-sideways.json
+- judged/la1-8-none-seed-20261203-ipad.json
+- judged/la1-8-none-seed-20261203-phone-upright.json
+- judged/la1-8-none-seed-20261204-wide.json
+- judged/la1-8-none-seed-20261205-phone-sideways.json
+
+None of the 17 says "the end differs" (route, tick, banked gold, run level, kills): 0 such lines in the two
+logs. src/data/MANIFEST.json does not move: no file of data is touched, node tools/plan-values.mjs --check
+exit 0, and replays/, judged/ and MANIFEST.json are equal to a3b82842 by git diff. I stored no ride anew: by
+the lead's el53 the capture builder stores them in the lot after the seventh.
+
+Head: agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f (tree 0539d45f, parent
+aa6005c7, the red; two files: src/sim/enemies/elites/play.ts +19 and -0;
+tests/sim/enemies/elites/snap-not-his.test.ts +172 and -23). Pushed and read back by git ls-remote. Free
+disk 6316 MB.
+
+THE RUNS OF THE RIDES. With the cure, the first 10 (3:55 PM to 4:06 PM, stopped by me at 10 of 23): 9 moved,
+1 equal. The same 10 without the cure (the play.ts of a3b82842 put in my checkout for that run and the cure
+put back, equal by cmp; 4:06 PM to 4:16 PM): 10 equal, so the move is the cure's. The other 13 of judged/
+with the cure, on the prober's go of 4:34 PM by the lead's el53 (4:35 PM to 4:44 PM, 542 s, alone, niced,
+exit 1): 8 moved, 5 equal; free disk 6288 MB before and 6288 MB after; git status --short --no-renames 0
+lines before and 0 after. NOT RUN: the 13 without the cure (they are the stored rides of the line, equal
+there by the line's own trials, STATED); replay --twice --all-rates; determinism.
+
+WHY THEY MOVE. The hand's list of whom he linked (`bag.rallied`) lies in the body's `ai`, which the hash of
+the state takes whole (src/sim/contract/hash.ts); the cure empties it when a link runs out, where it stood
+on before. MEASURED on two rides (replays/la1-1-all-seed-0.json and replays/la1-5-all-seed-0.json), the hash
+taken without that list for the one run (hash.ts changed in my checkout, committed nowhere, put back equal
+by cmp; 4:26 PM to 4:30 PM): the ride with the cure and the ride without end on one final hash, the recorded
+one, and on one end. MEASURED on every ride that moves, the hash whole: 16 of the 17 end on the end hash
+their file records (the last checkpoint, "end"), with the file's count of steps and of checkpoints. ONE does
+not: judged/la1-5-none-seed-20261203-ipad.json, a death at tick 14882, ends on 338fd021662882df where its
+file records 5cbdc61ce9c78e84, with the file's route, tick, banked gold, run level and kills, its 15544
+steps and its 49 checkpoints. STATED, not measured: an elite with a list lives at that death, so the list is
+in the end's hash; whether anything else of that end differs is UNKNOWN until that ride is played both ways
+with the list left out. STATED from the whole for the rest: the list in the hashed state moves the rides and
+the play does not move. The checkpoints between the first that differs and the end were not compared.
+
+THE FAULT AND THE CURE. ENEMIES-elites.md l.57, Heavy Cleave's Recovery: "active Shield-Wall Rally links
+snap immediately". play.ts `snap` asks, of each body in the hand's list, whether it is linked "whoever laid
+it" (src/sim/enemies/hand.ts `linked`), and the list was emptied by a snap alone. So a link of his ran out,
+the War Banner of his land linked the same body, and his next Recovery said 'linksSnap' for a link that was
+not his (ELITES 135). THE CURE, on the lead's line el52 (3:50 PM: "the hand takes a body off its list on the
+first think it bears no living link ... ONE head"): play.ts `shed`, asked in the hand's own `tick` for every
+body with a list: a body that is gone, or bears no living link, is taken off.
+
+PICK 1 (l.57 names no tick; wider than the lead's word "first think"; the lead's el53: "PICK 1 STANDS"): the
+body is taken off in the hand's own tick, before any body thinks, and not in his think. Reason: a held elite
+does not think while his links run on, and a Banner that thinks before him on the tick his link ends would
+link the body first. Exact because a rally links only a body with no link, so none is laid between the end
+of his and the shed. Held: with the shed in his think and not in the tick 3 of the file's 8 tests fail (4:30
+PM). To undo: the one line of `tick` and the function `shed`.
+
+THE CHIME CALLER, probed after the cure by the lead's el52 (3): TWO CASES of the same fault, each red
+without the cure and green with it, held in the same file. (a) His broken staff (the plan's line as this
+checkout reads it, l.543: "any active `Harmonic Cadence` rally links on LA8 statues snap instantly"): his
+link run out and the Standard of Dawn's laid on the body (ENEMIES-rosters.md l.895, the War Banner of LA8),
+the broken staff said 'linksSnap' before 'staffBroken'. (b) His pulse (l.554: "refreshes the next-Graze
+boost on each living linked statue ... (no new links ...)"): the Caller held past the end of his link, a
+Banner linking the body before he thaws, his late pulse laid a link of his own over the Banner's to the
+Banner's end, wrote rallyRefreshedAt on the body and said 'cadence'. In the real module that link takes the
+body from the Banner (src/sim/enemies/index.ts, Host.link writes the caster): STATED by reading, the bed's
+host keeps no caster.
+
+THE SUN-PRIESTESS: no case, STATED by reading and probed by no test (the lead's el53: "stays STATED until a
+test probes her: a row at the keeper"). Her zone makes the list anew of the living links on every tick it
+lies (`tendZone`), her links end with the zone, and nothing of hers reads the list once the zone is over;
+the next cast writes the list whole.
+
+MEASURED on the head: the fast folder with tests/engine-math.test.ts (real-loop and soak files left out;
+4:20 PM to 4:21 PM) 67 files, 3342 passed, 0 failed, 1 skipped; the four real-loop and soak files of the
+folder (4:22 PM to 4:26 PM, alone) 4 files, 72 passed, 0 failed; tsc --noEmit exit 0; node tools/skips.mjs
+--check exit 0; node tools/plan-values.mjs --check exit 0. THE REDS: the file's 8 tests on the play.ts
+without the cure 5 failed, 3 passed (4:20 PM), each for its own reason ("no snap of a link that is not his:
+expected 1 to be +0", twice; "the list, his link over: expected [ 2 ] to deeply equal []"; "expected [
+'linksSnap', 'staffBroken' ] to deeply equal [ 'staffBroken' ]"; "he lays no link over the Banner's:
+expected 2 to be 1"); with the cure 8 passed. NOT RUN: the whole npm test, the build, tests/lands.
+
+THE LEAD. el52 (3:50 PM): the pick stands, ONE head over the red, the first line of the mail says whether a
+stored ride or MANIFEST moves; probing the Chime Caller and the Sun-Priestess: yes. el53 (4:33 PM), to my
+el106 (4:31 PM): NOT the seventh round, which is cut and on trial; the head goes to the lot after the
+seventh as a mover, the capture builder stores the rides anew, I store none; the other 13 of judged played
+with the cure on the prober's go, every ride that moves named by its path in the first lines of this record;
+the one final hash MEASURED for the two rides and STATED for the rest; PICK 1 stands; the Sun-Priestess a
+row at the keeper.
+
+THE PROBER (K1), read and kept, nothing asked of me but the go: 3:19 PM, node_modules/.vitest-cache may be
+cleared of files older than two hours by a seat's own hand while no test runs (NOT TAKEN); 3:47 PM, his
+bound for a fetch of main was too small: free the size of one's own pictures and 1,600 MB over; 3:50 PM, tsc
+--noEmit once after a join of main and before the push; 4:30 PM, a seat whose type check cannot end at exit
+0 runs it before and after the join and sends him the new lines (mine ends at exit 0: the rule of 3:50 PM
+stands for me); 4:33 PM, NO call of the GitHub API until 5:02 PM, the pool of the shared token being nearly
+empty (I made none: my read backs are git ls-remote); 4:34 PM, GO for the run of the 13.
+
+THE FIFTY-SEVENTH SWEEP is run and its tests are not yet a head: seed 57, 3:32:02 PM to 3:49:41 PM, alone:
+36 changes, 30 caught, 6 stood. Its record is the next.
+
 ## ELITES 135: the fifty-sixth sweep, the first of a third set: 8 of 37 stood, two held, six change nothing; and a RED of the Captain's snap (Dec 11, 2026, 3:31 PM MT, clock read)
 
 Head: agent/elites-sweep a3b82842440f8e67c3125a9312dfc2f1b3f1491e (tree 496d52ae, parent f11a1443; one file,
