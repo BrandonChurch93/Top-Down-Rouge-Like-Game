@@ -1,6 +1,23 @@
 # Reports of tools (/root/tools_builder), newest on top
 
-## A NEW ROW OF THE TOOLS' UNIT (the keeper numbers it): THE VERDICTS LINE NAMES THE TESTS FAILED AS MARKED APART FROM THE PASSED (the lead's tb189). Dec 10, 2026, 4:58 to 5:10 PM MT
+## WHAT THE TOOLS STILL OWE THAT THE KEEPER'S LIST DID NOT HOLD: SEVEN LINES MAILED TO HIM (the lead's tb190). Dec 10, 2026, 5:11 to 5:15 PM MT
+
+No rev: nothing committed but this report. Nothing was ridden: the disk stands 17 MB over the line (1,617 MB free). The lead's tb190 (5:11 PM): d3e448e8 read at GitHub, YES, named to the landing builder; both picks stand; the landing builder rides tests/tools whole and tests/world/bodies on his cut. The keeper's mail of 5:12 PM: the row is O2884, laid in his rev 266.
+
+HOW IT WAS READ: the NOT DONE, NOT HELD and owed lines of today's entries of this file, each sought in the keeper's list at GitHub (work/OWED.md on agent/phase2-map, rev 264, written 4:34 PM; read by `gh api` with the raw header through a filter, nothing fetched into the clone, nothing kept on the disk). MEASURED: no row of rev 264 holds the words page-opens, NODE_ENV, tools-rings, 7c47e911, d4b7a400 or "mutation run of the seven". MEASURED by `git merge-base --is-ancestor` against main caf5e0f39584da7758476ae93e2bed3e05424660: 7c47e911, 1f680f2c, 57fc3fce, 487c3493 and 25dae110 are NOT under it; de2c973c and ca95c053 are.
+
+THE SEVEN LINES (mailed to the keeper at 5:14 PM, low priority):
+1. The giants' painter's two rows of kit/REQUESTS.md (tb174) are built and on no main: tools/lib/import-rings.mjs and tools/page-opens.mjs at 7c47e91147c4adbdce772a99996ae9226e04e326 on agent/tools-rings (red 0269d25b first). The lead's tb175 has each builder run page-opens before a hand-in that changes src; no builder can run it from main. Whether it is listed for a landing: UNKNOWN to me.
+2. The script line of page-opens in package.json is owed by the lead (his word in tb175, STATED); it waits on line 1's landing.
+3. What O2562 left: no test builds the site under NODE_ENV=development (the cure is held by four builds by hand); what else of the dev pages rides with Vite's DEV true was not looked at (the sheets builder's UNKNOWN); tests/tools/build-same.test.ts still takes NODE_ENV out by its own hand.
+4. The seven *-held tests lent to the app's builder (O207, O539, O844 at 974b0ca8; O499, O572, O573, O904 at 791638a5) were never seen red: no mutation run.
+5. The probe of the five save states is a scratch on my seat (/tmp/g/save/save-states.mjs) and in no tree: its figures are STATED until a test holds them; the scaffold builder's later head d4b7a4001b6a7e3cee815a2f5511605e5f19988a is measured by no one. PICK: the script goes under tools/ only if the lead orders the states read again.
+6. The trailer check before a push reads `origin/main..HEAD`; a seat that fetches main by its full sha never moves that ref. MEASURED at 5:09 PM in my clone: the line printed every commit since an old main (about 240,000 tokens; my two commits were clean). PICK: the line is typed against main's full sha, as I did after (`git log caf5e0f3..HEAD`, two lines, both with the trailer); a line of the step before a push that makes the check is mine to build if the lead says.
+7. One fact, two means: the gate's M1 reads the tests failed as marked from the runner's print (a count, no name), the two steps from the new reporter (names, O2884). No fault measured; not owed unless the lead wants one means.
+
+NOT NEW ROWS: O1934's NOT HELD parts (the lead names them in its row, tb189); the heads 57fc3fce (O328, O1255), 487c3493 (O1932) and 25dae110 (O2758), which the keeper's rows already say are handed in and not landed.
+
+## O2884 (the keeper's number, his mail of 5:12 PM MT), A NEW ROW OF THE TOOLS' UNIT: THE VERDICTS LINE NAMES THE TESTS FAILED AS MARKED APART FROM THE PASSED (the lead's tb189). Dec 10, 2026, 4:58 to 5:10 PM MT
 
 HEAD: d3e448e8d73d849838f06b8e718f9e5ba44852bf, branch agent/tools-as-marked, two commits over main caf5e0f39584da7758476ae93e2bed3e05424660: the red ca83ef96afc903648981f857c13953124220278c, then the cure. src/data/MANIFEST.json does not move; no file of src moves.
 
