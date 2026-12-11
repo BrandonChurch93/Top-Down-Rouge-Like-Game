@@ -101,6 +101,131 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O2975 LOT 4, A RUNNER OUT OF REACH AND ITS SPILLED GOLD RIDDEN ON THE REAL LOOP; LOT 3'S ONE LINE HELD CUT SHORT IS HELD WHOLE (the lead's br186 of 10:39 PM MT, Dec 10, and br190 of 1:06 AM MT, Dec 11, 2026; written 1:31 AM MT, Dec 11, clock read)
+
+ONE head over 4586becfa59c7966533db24b64a0ac9262e5ca60: one new test,
+`tests/sim/boss/runner-reach-gold-lands-ride.test.ts`; lot 3's test
+`tests/sim/boss/stronger-form-lands-ride.test.ts` made stricter in one line of the plan; this record.
+Tests alone: no line of `src/` is changed. Nothing moved: no stored ride, no data, no MANIFEST. PICKS: 0.
+No new expected fail; D7 and D8 stand as they stood (see 5).
+
+MEASURED on this head's tree, ALONE on my machine (no run beside it by a reading of the processes
+before, and nothing done while it ran), 1:28:28 to 1:31:15 AM MT, Dec 11, 2026: `tsc --noEmit` 0; vitest
+25 files (the twenty-four of 4586becf and the new one): 516 passed, 0 failed, 0 skipped, 0 todo, the two
+expected fails (D7, D8) counted among the passed by vitest's own tally; `node tools/skips.mjs --check`
+exit 0 (148 rows, every one standing in the code). The new file: 5 tests, 37 s. Lot 3's file: 17 tests
+(16 passed, 1 expected fail), 102 s. (The same list ran alone at 1:23:46 to 1:26:39 AM MT with the same
+figures; one comment of lot 3's file was then reworded, so it was run again and this is the one that counts.) NOT RUN: the whole `npm test`, `npm run build`, any file of `tests/`
+outside those twenty-five. Free disk: 3,549 MB.
+
+CORRECTED: my mail of 12:50 AM MT said NEXT "Entry, Never". By the count of 0 below every Never line of
+my five roles was already cited by a test; I took the four lines of LR63 instead and told the keeper so
+at 12:56 AM MT before I began (his answer of 12:59 AM MT: a fourth lot of O2975, no new id).
+
+### 0. The count, by a script, and the lines
+
+The count of 1f66ba32 took in the Sees, Happens, Can do, Never, Escape, Helpers and Stronger form lines.
+A second script (not committed) reads EVERY line of every boss card of whatever kind and asks whether a
+file of `tests/` names its card and its line: 982 lines, 645 named by no test. Of the 645: 158 rows of the
+attacks' tables (poses), and the lines Death, Body and gait, Entry, Opening pose, Picture, Painted apart,
+Rest and Flinch at 46 to 48 each, Sounds needed 39, Signature 26, and the key-pose lines: what a painter
+or the sound's maker reads, with no rule of the game in them that a ride can be asked. On 4586becf every
+Sees, Happens, Can do, Never, Escape, Helpers and Stronger form line of my five roles is cited. FOUR
+lines that do hold rules of the game stood uncited, the Runner's "Out of reach and spilled gold (lead
+ruling LR63)": `game-plan/boss-cards/LA4-scorched-wastes.md` l.194, `LA5-frostfell-reach.md` l.164,
+`LA7-gloaming-glade.md` l.198, `LA8-celestial-citadel.md` l.203. Two more of the same kind are a
+painter's and are NOT tested, said by name: LA1 l.78 (Supply) and LA8 l.143 (the Headless poses).
+
+WHAT STOOD BEFORE (read first, each land's own tests): the dive, its time out of reach and the standing
+bar on a fixture (`runner-la4.test.ts`); the collapse's coins there too; the cap and the count of the
+fifths on a fixture (`runner.test.ts`, `runner-la1.test.ts`, `runner-spill-count.test.ts`); the names of
+what the stronger form spills as data (`tests/data/runner-stronger-spill.test.ts`); Land 5's names as its
+card's (`tests/lands/la5/boss-cards.ts`). No test rode a whole fight of these four on the real loop and
+asked what lay on the ground after each step, and three of the four names of the stronger forms' spills
+(the sledge thump, the coffer thump, the lid slam) were named by no test.
+
+### 1. The test
+
+THE LINES ARE READ, NOT TYPED: every name in backticks of each line is a name of the data, every
+"`name` = N" of it equals the data's number, and "15 gold before the land factor" and "coin 1, pouch 10"
+are worked out of the data's own names and compared with the line's words.
+
+THE RIDES: every fight of a Runner the data lays in the four lands, 12 fights (6 stronger), with every
+real module, from one tick before the fight's mark, the knight's health filled on every tick, to the
+Runner's escape. Three seeds (the bed's two and 11), a knight who rides at the body, and for Land 4 a
+second who trails it (so that the pit is dug and dived, not collapsed); each ride twice, once as it
+falls and once with THE HAND. 90 rides.
+
+THE HAND, an instrument of the test, said in its header: the bed's knights take 5 to 13 parts in a
+hundred of a Runner's health in a whole fight (STATED, my probe), so no ride of its own crosses a fifth.
+The hand lays the body's health a hair above the mark of its next fifth, never the last, so that the
+knight's own next blow carries it across: the spill itself is the game's, by the game's blow.
+
+WHAT IS ASKED AFTER EVERY STEP OF EVERY RIDE, by a tap on the field's own door of laying a thing:
+- THE GROUND: the pouches and coins laid in the step are the fifths crossed in it times the land's
+  spill, and the recoveries of the stronger form's added attack (told by the game under the kit card's
+  name) times its coins, and Land 4's collapses times the collapse's coins: these and nothing else, at the
+  data's worth and on the data's lines; nothing is laid at the entry.
+- THE COUNT: the role's count of spilled gold rises by the gold laid, and never passes the cap.
+- OUT OF REACH: Lands 5, 7 and 8: the body can be hit on every step and the bar falls by one on every
+  step it moved. Land 4: the stretches it cannot be hit are each `goldthief.dive_s` in ticks, never more
+  than `goldthief.unreachable_max_s`; the bar stands on every step the body begins out of reach, as many
+  as the stretch; its health does not fall while under; the breach's strike is told of class Hit on the
+  step it comes up; the least wait from a breach to the next tell is the breach's strike and recovery.
+
+Figures printed by the test (a working run of the same tree): LA4 36 rides, 72 fifths crossed, 42 spills
+of the stronger form, 96 collapses, 64 dives, the most gold in a ride 100 of the cap's 120; LA5 18, 36,
+18, 75; LA7 18, 36, 12, 70; LA8 18, 36, 22, 80; steps past the cap 0 in all four.
+
+### 2. NOT HELD, by name
+
+- "a spill past the cap drops nothing", ON THE REAL LOOP: no ride comes to the cap (the nearest 100 of
+  120). It stays held on fixtures (`runner.test.ts`, `runner-la1.test.ts`, `runner-spill-count.test.ts`).
+  The test counts the steps that would pass the cap and prints 0, so a ride that ever reaches it is seen.
+- The death's ring of gold (another line of the card); the painted sprays ("painted effects only": the
+  test holds only that nothing that can be picked up is laid at the entry or outside the three causes);
+  the land factor (the chests' and the field's).
+
+### 3. The probes (STATED: a change made, the file run, the tree put back from a kept copy)
+
+Fourteen, fourteen red in the clause meant. In `runner.ts` (mine): a fifth lays a pouch more; a coin
+fewer; the thump a coin more; no thump; the spill not counted; a coin's worth changed; a coin at the
+first live tick; the bar stopping in a recovery; the bar running while under; a coin on another line. In
+`runner-la4.ts` (another owner's: a probe only, nothing kept): the collapse a coin more; the breach's
+recovery doubled ("expected 72 to be 42"); the breach of class Heavy; the dive shorter (stretches of 84,
+not 90). After the last one `git status` showed the new test alone.
+
+### 4. Lot 3's one line held cut short is held whole
+
+Lot 3 held LA4 l.191 (the stronger Gold-Thief's loop) only as far as its added attack, and said so by
+name (CUT SHORT): the knights who ride at it collapse its pit in every loop, and "if collapsed, goes to
+opening and restarts loop" (l.192), so no attack past the added one was seen. Lot 4's trailing knight
+cures that. He is added to that line's rides (he keeps half-way between the swirl's reach, by the name
+the card's own Sees line gives, and the nearest "within" of the kit's first two attacks). Now the check
+is the same for all ten lines (the stronger rides' last told place is the plain rides' plus one), and
+for this line also: the Signature is told at the added attack's place alone, and every trailing ride
+tells the last place of its form. 213 rides and 36 catches (204 before). No check is taken away: the
+exception's weaker check is replaced by the rule's own. Two probes on it (STATED), both red on LA4 l.191
+with the other three Runner lines: the stronger order without its last attack ("expected 2 to be 3";
+D7's mark turns red with it too, the shadow's fault not showing without that attack); the stronger order
+played by the plain form too.
+
+### 5. D7 and D8
+
+D7 (the stronger Horse-Thief's shadow, keeper's row O3026): the owner mailed at 1:09 AM MT that it is
+cured on his 249cff96733d0200554481305892676f50f9d24a (cure b5dfa70a7; STATED by him: with it my test's
+D7 fails as an expected fail and passes as a plain test). My mark and my row are not on his line. They
+stay on this head, which does not hold his cure: taken out here the list would be red. My pick, for the
+lead: I turn the mark and take the row out in ONE commit over the main he names that holds b5dfa70a7,
+or the join does it (R53). D8 (O3010): its cure is the cards and chests builder's; unchanged.
+
+### 6. What a player sees
+
+Nothing new: no line of the game is changed. What is now held by rides of the whole game: a Runner of
+Lands 4, 5, 7 and 8 drops one pouch and five coins at each fifth of its health and five coins at the end
+of its stronger form's added attack (and Land 4's at each collapsed pit), nothing at its entry; only
+Land 4's can go where it cannot be hit, for a second and a half, and its escape bar waits while it does.
+
 ## J2: O3010, THE WOLFMOTHER'S GUARDS ARE FACED BY NO FILE AT THEIR ENTRY: THE FAILING TEST FIRST, EXPECTED FAIL D8 (the lead's br189 of 12:27 AM MT, Dec 11, 2026; written 12:50 AM MT, clock read)
 
 ONE commit over the head of lot 3 (below): one new test,

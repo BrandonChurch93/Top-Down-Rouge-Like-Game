@@ -49,9 +49,11 @@
 //     in exactly the fights the data's levels mark so.
 //   ADDED: the stronger form tells the added attack, at one place of its loop alone, and the plain form
 //     never tells it; the stronger form tells attacks at one place more of its loop than the plain form.
-//     ONE LINE IS CUT SHORT THERE (LA4 l.191): the knights who ride at the Gold-Thief collapse its pit in
-//     every loop of its stronger form, and "if collapsed, goes to opening and restarts loop" (LA4 l.192), so
-//     these rides see no attack of it past the added one. The check says so by name and holds that much.
+//     ONE LINE HAS A FOURTH KNIGHT FOR IT (LA4 l.191): the knights who ride at the Gold-Thief collapse its
+//     pit in every loop, and "if collapsed, goes to opening and restarts loop" (LA4 l.192), so their rides
+//     see no attack of its stronger form past the added one. The fourth trails it beyond the reach of the
+//     swirl (the name the card's own Sees line gives, l.186), the pit is dug and dived, and the loop is
+//     played whole: the line is held as the other nine (on 4586becf it was held cut short).
 //   SLOTTED: "after X": X is told at the place before it. "between X and the second Y": X at the place
 //     before it, Y at the place after it and at an earlier place too. "after the second X's perch before the
 //     opening": X is told at two places and the later is the place before it; no attack is told at a later
@@ -78,9 +80,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { bossCards, kitCards, levels } from '../../../src/data/index';
+import type { SettingName } from '../../../src/data/index';
 import { bombardierOwn } from '../../../src/sim/boss/bombardier';
 import { marksmanOwn } from '../../../src/sim/boss/marksman';
-import { runnerOwn } from '../../../src/sim/boss/runner';
+import { runnerKit, runnerOwn } from '../../../src/sim/boss/runner';
 import { skylordOwn } from '../../../src/sim/boss/skylord';
 import { warlordOwn } from '../../../src/sim/boss/warlord';
 import { STEER_GRID, ticksOf } from '../../../src/sim/contract/index';
@@ -128,10 +131,11 @@ const LINES: readonly { land: number; role: Role; cited: string }[] = [
   { land: 8, role: 'Runner', cited: 'LA8-dawnreach-terrace.md l.206' },
 ];
 /**
- * The one line whose stronger rides tell no attack past the added one: its Signature, told at the added
- * attack's place and collapsed by the knight in every loop, sends the loop to its opening (LA4 l.192).
+ * The one line whose Runner's pit the knights who ride at it collapse in every loop (LA4 l.192): its
+ * Signature is told at the added attack's place, and a fourth knight trails it so that the loop goes on.
  */
-const CUT_SHORT = 'LA4-scorched-wastes.md l.191';
+const PIT = 'LA4-scorched-wastes.md l.191';
+const PIT_LAND = 4;
 /** The land whose Runner's signature the expected fail is of (LA7 l.193, l.194). */
 const SHADOW_LAND = 7;
 
@@ -230,8 +234,9 @@ for (const land of levels) {
 }
 
 /** The knights: the bed's two, and those who ride at a Runner, each by his lead in ticks. */
-type Way = 'kiter' | 'far' | number;
-const waysOf = (role: Role): readonly Way[] => (role === 'Runner' ? [0, AHEAD, CUT] : ['kiter', 'far']);
+type Way = 'kiter' | 'far' | 'trail' | number;
+const LEADS: readonly Way[] = [0, AHEAD, CUT];
+const waysOf = (role: Role, land: number): readonly Way[] => (role !== 'Runner' ? ['kiter', 'far'] : land === PIT_LAND ? [...LEADS, 'trail'] : LEADS);
 const seedsOf = (role: Role): readonly number[] => (role === 'Runner' ? [...BED_SEEDS, OWN_SEED] : BED_SEEDS);
 
 /** A steer toward a place, on the contract's grid; null where he stands on it. */
@@ -287,6 +292,14 @@ function rideOnce(where: Where, seed: number, way: Way, caught: boolean): Seen {
   state.clock.wave = ticksOf(row.fights[where.fight]!.atS) - 1;
   const kiter = new EveryTickRider(seed);
   const far = new AwayRider(seed, 'far');
+  // The knight who trails: half-way between the swirl's reach and the nearest "within" of the kit's first two attacks.
+  let keep = 0;
+  if (way === 'trail') {
+    const sees = cardOf(where.land, where.role).find((l) => l.startsWith('- Sees'));
+    if (sees === undefined) throw new Error(`the card of the ${where.role} of Land ${where.land} has no Sees line`);
+    const kit = runnerKit(data, where.land);
+    keep = (data.number(said(sees, /reaching `([A-Za-z_.]+)`/) as SettingName) + Math.min(kit.caltrop.withinL, kit.flick.withinL)) / 2;
+  }
   const seen: Seen = {
     tag: `${where.level} fight ${where.fight} (${where.role}${where.strong ? ', stronger' : ''}), seed ${seed}, ${typeof way === 'number' ? `a lead of ${way}` : way}${caught ? ', the catch' : ''}`,
     strong: where.strong, said: null, told: new Map(), next: [], signature: 0, loops: 0, end: 'ridden', chests: [], opened: null,
@@ -310,7 +323,11 @@ function rideOnce(where: Where, seed: number, way: Way, caught: boolean): Seen {
     if (state.run.overlay === null) {
       if (chest !== null) inputs = steerTo(state, chest);
       else if (body !== undefined && way === 'far') inputs = far.inputs(state);
-      else if (body !== undefined && typeof way === 'number') {
+      else if (body !== undefined && way === 'trail') {
+        // No nearer than `keep`: at it from beyond, straight away from it from within.
+        const near = Math.hypot(body.pos.x - state.rider.pos.x, body.pos.y - state.rider.pos.y) <= keep;
+        inputs = steerTo(state, near ? { x: 2 * state.rider.pos.x - body.pos.x, y: 2 * state.rider.pos.y - body.pos.y } : body.pos);
+      } else if (body !== undefined && typeof way === 'number') {
         inputs = steerTo(state, stood === null ? body.pos : { x: body.pos.x + (body.pos.x - stood.x) * way, y: body.pos.y + (body.pos.y - stood.y) * way });
       }
     }
@@ -369,10 +386,10 @@ function rideOnce(where: Where, seed: number, way: Way, caught: boolean): Seen {
 
 /** The rides of a line: every fight of it, every seed and knight of its role. */
 const ridesOf = (land: number, role: Role): Seen[] =>
-  FIGHTS.filter((w) => w.land === land && w.role === role).flatMap((w) => seedsOf(role).flatMap((seed) => waysOf(role).map((way) => ride(w, seed, way))));
+  FIGHTS.filter((w) => w.land === land && w.role === role).flatMap((w) => seedsOf(role).flatMap((seed) => waysOf(role, land).map((way) => ride(w, seed, way))));
 /** THE CATCH of a land's stronger Runner. */
 const catchesOf = (land: number): Seen[] =>
-  FIGHTS.filter((w) => w.land === land && w.role === 'Runner' && w.strong).flatMap((w) => seedsOf('Runner').flatMap((seed) => waysOf('Runner').map((way) => ride(w, seed, way, true))));
+  FIGHTS.filter((w) => w.land === land && w.role === 'Runner' && w.strong).flatMap((w) => seedsOf('Runner').flatMap((seed) => LEADS.map((way) => ride(w, seed, way, true))));
 
 /** The two rides of the expected fail. */
 const shadowRides = (): Seen[] => {
@@ -417,10 +434,15 @@ describe('the stronger form of a land\'s boss on the real loop: which levels, th
     expect(at.length, `the places at which ${slot.added} is told`).toBe(1);
     const place = at[0]!;
     expect(placesOf(plain, slot.added)).toEqual([]);
-    if (l.cited === CUT_SHORT) {
+    expect(lastPlace(strong)).toBe(lastPlace(plain) + 1);
+    // The pit's line: its Signature is told at the added attack's place alone, and the knight who trails
+    // sees attacks of both forms told past it.
+    if (l.cited === PIT) {
       expect(placesOf(strong, signatureOf(l.land, l.role))).toEqual([place]);
-      expect(lastPlace(strong)).toBe(place);
-    } else expect(lastPlace(strong)).toBe(lastPlace(plain) + 1);
+      const trail = rides.filter((s) => s.tag.endsWith(', trail'));
+      expect(trail.length).toBeGreaterThan(0);
+      for (const s of trail) expect(Math.max(...s.told.keys()), s.tag).toBe(s.strong ? place + 1 : place);
+    }
     // SLOTTED.
     const after = placesOf(strong, slot.after);
     expect(after, `${slot.after} before ${slot.added}`).toContain(place - 1);
