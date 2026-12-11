@@ -9,10 +9,16 @@
 // result navigation when earned reveals or the ending remain unseen"). The seam with the save
 // (src/app/save/account.ts, `pending`): who adds a Victory adds it at the end; who has shown one takes it out.
 //
+// THE ENDING (OWED O2600; l.89, F6: "On the first Dawn Archon clear, Next plays the Gryphon reveal, the ending
+// and credits, then opens the fully open World Map"; "Lord replays go straight to the World Map without
+// awarding the mount or auto-playing the ending again"). The lord whose first fall is followed by the ending
+// is the one who opens no land: every other lord's first fall "opens the revealed land" (F6), and the data
+// gives the last lord none to open (src/sim/boss/lords/numbers.ts, `lordSection`: `opensLand` null). So his
+// first Clear is owed with its ending, and the road that shows it is the core's (src/app/core.ts, `ending`).
+//
 // NOT DONE here, each owed with the screens that show it: the tallies (the Bestiary's counts, the records,
-// the deeds), the doors of Main earned, the ending owed after the last lord (the ending and the credits of
-// the finale are on no road yet, and a Victory owed that nothing can show would keep VIEW VICTORY on Main
-// for good), the NEW badge of a mount won (`fresh`: no screen takes a mount out of it yet).
+// the deeds), the doors of Main earned, the NEW badge of a mount won (`fresh`: no screen takes a mount out
+// of it yet).
 import type { RunEnd, State } from '../sim/contract/index';
 import { landCode } from './save/index';
 import type { Json, Settlement } from './save/index';
@@ -26,6 +32,7 @@ export function settlementOf(state: State, end: RunEnd): Settlement {
   const land = landCode(state.meta.level.land);
   const level = state.meta.level.level;
   const won = lordWon(state, end);
+  const ending = endingOwed(state, end);
   return {
     level: String(start.level),
     route: end.route,
@@ -42,7 +49,7 @@ export function settlementOf(state: State, end: RunEnd): Settlement {
           if (won === null) return;
           if (won.mount !== '' && !draft.unlocks.mounts.includes(won.mount)) draft.unlocks.mounts.push(won.mount);
           // Owed at the end of the list: the save keeps it oldest first (F6: "If several are deferred, show the oldest first").
-          if ((won.mount !== '' || won.land !== '') && !draft.pending.some((e) => e.run_id === receipt.run_id)) draft.pending.push({ run_id: receipt.run_id, mount: won.mount, land: won.land, ending: false });
+          if ((won.mount !== '' || won.land !== '' || ending) && !draft.pending.some((e) => e.run_id === receipt.run_id)) draft.pending.push({ run_id: receipt.run_id, mount: won.mount, land: won.land, ending });
         },
       }
       : {}),
@@ -59,4 +66,12 @@ export function lordWon(state: State, end: RunEnd): { mount: string; land: strin
   const lord = state.stats.lordKilled;
   if (end.route !== CLEAR || lord === undefined || state.meta.start.clearedBefore) return null;
   return { mount: lord.mount ?? '', land: lord.opensLand === null ? '' : landCode(lord.opensLand) ?? '' };
+}
+
+/**
+ * Whether an end owes the campaign's ending: the first win over the lord who opens no land (l.89, F6; the
+ * head of this file). A land the lord names that the data does not hold is no ending: only no land at all is.
+ */
+export function endingOwed(state: State, end: RunEnd): boolean {
+  return lordWon(state, end) !== null && state.stats.lordKilled?.opensLand === null;
 }

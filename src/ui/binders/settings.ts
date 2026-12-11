@@ -12,6 +12,7 @@ import type { Step } from '../road';
 import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingRows, shareOf } from '../settings-rows';
 import type { ChoiceRow, RangeRow, SettingRow } from '../settings-rows';
 import { hasWords, words } from '../words';
+import { layLinedWells } from '../lined-well';
 import { layPointedRules } from '../pointed-rule';
 import { viewIn } from './g2/view';
 
@@ -209,10 +210,12 @@ const bindRows: Binder = (elements, ctx) => {
  * PICK (rule 24; the list names the line on the chest and on Defeat, and names none for the heads of Pause, its
  * prompts and Settings, which hold the same rule by code): every screen G2 binds lays it alike, so that a head's
  * rule is one look from the Pause to the Defeat of one ride.
+ * THE LINED WELL (the look sample's line settings 172; src/ui/lined-well.ts): every well by code of the tree is the kit's row, in its own box.
  */
 export const bind: Binder = (elements, ctx) => {
   bindRows(elements, ctx);
   layPointedRules(elements);
+  layLinedWells(elements);
 };
 
 /** The setting and the end a control names; null where it is not a row's. */
