@@ -36,7 +36,7 @@ import { PAD, PadReader, ownButtons, padPlace } from '../../src/app/inputs/gamep
 import type { PadLike } from '../../src/app/inputs/gamepad';
 import { Focus, listens, tabbed, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';
-import { capCode, keyIntent, ownKeys } from '../../src/app/inputs/keyboard';
+import { capCode, codeCap, keyIntent, ownKeys } from '../../src/app/inputs/keyboard';
 import { SETTINGS_OPENS } from '../../src/app/roads';
 import { DEVICES, slotControl } from '../../src/ui/binders/remap_keys';
 import type { Keys, RemapView } from '../../src/ui/binders/remap_keys';
@@ -81,13 +81,15 @@ const take = (core: Core, intents: readonly (Intent | null)[]): void => { for (c
 /**
  * Each slot of a list that shows a cap hears that cap, each on a view opened anew with nothing set; what the
  * rows hold after it, where it is not what they held: one line a slot. `own`: the rows with nothing set;
- * `held`: what the app holds of the list, or none; `press`: the cap pressed as the page reads it.
+ * `held`: what the app holds of the list, or none; `press`: the cap pressed as the page reads it; `fixed`: a
+ * cap that is no slot a player sets and opens no prompt, which is passed by (the cap of Esc in Pause's row, the
+ * lead's ruling fr7zh (c) of Dec 11, 2026, 8:07 AM MT), or none.
  */
-function walked(open: () => Core, own: Keys, held: (core: Core) => Keys | undefined, press: (core: Core, cap: string) => void, at: string): string[] {
+function walked(open: () => Core, own: Keys, held: (core: Core) => Keys | undefined, press: (core: Core, cap: string) => void, at: string, fixed: string | null = null): string[] {
   const changed: string[] = [];
   let slots = 0;
   for (const [action, caps] of Object.entries(own)) for (const [slot, cap] of caps.entries()) {
-    if (cap === null) continue;
+    if (cap === null || cap === fixed) continue;
     const core = open();
     if (!live(core, slotControl(action, slot))) continue;
     slots += 1;
@@ -133,7 +135,7 @@ describe('a slot of Remap keys that hears what it already shows takes no row\'s 
         if (code === null) throw new Error(`${at}: the cap ${cap} is on no key the reader knows`);
         take(core, [keyIntent(code, 'listen', false, core.bindings())]);
       };
-      expect(walked(open, ownKeys(), (core) => core.bindings().keyboard, press, at), `${at}: the rows that changed`).toEqual([]);
+      expect(walked(open, ownKeys(), (core) => core.bindings().keyboard, press, at, codeCap('Escape')), `${at}: the rows that changed`).toEqual([]);
     }, TEST_MS);
   }
 });
