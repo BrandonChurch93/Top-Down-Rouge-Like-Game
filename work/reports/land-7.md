@@ -3,6 +3,53 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 40: THE KEEPER'S THREE ROWS OF 7:51 AM MT: O3131 A FAILING TEST ALONE, O3124 AND O3078 NONE WRITTEN (Dec 11, 2026; written 8:03 AM MT, the clock read)
+
+No file of Land 7 or of the sound moved. No MANIFEST, no stored ride, no file of src. The keeper's word (7:51 AM
+MT, by the lead's cm174): three rows, a failing test alone over main 567ee9a4 for each, the owner told in one
+line before I write, his yes asked and not waited on; I close none.
+
+- O3131 (owner the app's builder; told 7:57 AM MT): RED 72eed3eaec745dd26cab3bbc570a52f377ea067b on
+  agent/core_math_builder-red-o3131, one commit over main 567ee9a466656a93f6da0c69238ac5473a6f54e5, one new file
+  tests/app/pane-foot-lines.test.ts. In no round.
+  MEASURED 8:01 AM MT on /tmp/wt2 (a plain copy equal to main), alone: `NO_COLOR=1 nice -n 15 npx vitest run
+  tests/app/pane-foot-lines.test.ts` exit 1, 1 failed, 2 passed of 3, 3 s; `nice -n 15 npx tsc --noEmit` exit 0;
+  `node tools/skips.mjs --check` exit 0; the trailer check 0 lines; author and committer Brandon's; the blob of
+  the commit equals the measured file by hash. NOT RUN: the whole npm test, the build.
+  What the measure says (each of the sixteen files of src/ui/layouts/level_up of the sideways phone at Text 125
+  and 150, bound to made hands whose first card the door tells a stage for): TEN (the five moments the flow
+  names for a hand of items) lay two feet in the pane and say the mount's line once; the FOUR of a short hand lay
+  one foot, the partner's, and no card of such a file holds a line of the mount, so the binder has no pattern of
+  it (src/ui/binders/level_up.ts `formOf`, `mountFoot`) and the pane LOSES the line: 12 of 42 bindings; the TWO
+  of supplies alone lay no foot. So the row's "twelve and four" reads ten, four and two.
+  Not a first-ten-minutes fault by the flow: src/ui/flow.ts `runScreen` names the plain moment for a hand of one
+  item with supplies (MEASURED: the file's second test, green, rides that path on every shape and Text size that
+  lays a pane), and no line of src names a moment of a short hand (STATED: rg over src). The four files are
+  carried and bound and shown by no route of the flow today.
+  STATED beside it: tests/app/hand-told.test.ts still says the pane "is bound by no binder yet" and asks no line
+  of the mount there; before this file no test held the line in any pane.
+  PICK (mine, inside the test): the file stands in tests/app, the owner's folder, though it reads a binder of
+  src/ui. Reason: the row's owner is the app's builder and his is the yes I asked. Easiest to undo: the file
+  moves by one rename.
+  PICK: the red is asked of every carried file whose pane lays a partner's foot, the four the flow shows nowhere
+  among them. Reason: a carried file is bound as every file is (src/ui/bound.ts), and the row names those four. Which cure (the four composed with the mount's foot; the pattern found
+  elsewhere; the four not carried) is the owner's.
+- O3124 (owner the sheets' builder; told 7:52 AM MT): NONE WRITTEN. His word of 7:52 AM MT: his line
+  agent/world-sheets-table holds the failing clause 244ddc020945359d834a0f5aeb6976da8a7c5473
+  (tests/world/sheets/tools.test.ts) and the cure cf1872cc9edc4a1419eaff08ddf020db285d6064 (`ws: false` in
+  src/world/sheets/dev/acts.mjs); his measures, not mine. STATED by me: both commits and the one file of each,
+  read by gh, not run. One run of acts.mjs I began at 7:53 AM MT to time it was killed by me at 7:56 AM MT when
+  his word came; it left nothing under out/work/sheets (ls).
+- O3078 (owner the app's builder): NONE WRITTEN, by the keeper's own word ("write none if it does"). STATED (read
+  by gh, not run): 3e2a9558d4ae56c26950e688503a639be5dce79a, the parent of the cure
+  76c3656f0728771c2baedc7e1a760501a21d1d34, is named "RED (row O3078)" and holds
+  tests/app/ride-press-drawn-check.mjs and tests/app/sound-door.test.ts beside src/app/sound-door.ts. The head
+  stands 260 commits over and 1,513 behind main (gh compare).
+- The prober's pr92 (8:02 AM MT): `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` both begin with
+  Brandon's name and the noreply address in my clone (MEASURED); no answer owed. pr89 and pr90 read and kept; no
+  commit of mine was made at GitHub.
+- Mailed: the keeper and the lead (8:02 AM MT, high), the app's builder (the sha, low). Free disk 2,216 MB.
+
 ## LAND-7 39: THE SEAT'S NOTES OF 6:12 TO 7:47 AM MT: A COPY TREE REMOVED, THE PIN NAMED TO THE LANDING BUILDER, THE CURES OF O3090 AND O3107 OVER MY FAILING TESTS, THE SOUND'S SWEEP HANDED IN (Dec 11, 2026; written 7:49 AM MT, the clock read)
 
 No file of Land 7 moved in these hours. The piece built was the sound's sweep: its record is SOUND 52 of
