@@ -34,10 +34,18 @@
  *      his body circle for the crowd's collision, `rider_body_radius_L`): the body's CENTRE inside that
  *      circle is the crossing. It is the least that can be asked: two soft circles may still overlap by their
  *      rims. To undo: another radius in `through` below.
+ *      THE WALK OUT (the clause turned on the cure's head 9b595cec by the enemies' builder's pick, his mail
+ *      of Dec 10, 2026, 5:00 PM MT; the ruling's (2b): "In a strike whose card carries the body down a lane,
+ *      YES, as the card writes it"): a card's travel may leave the body inside his circle, and it stands
+ *      there its recovery (l.134 and l.141, the landed feet). A pursuit that BEGINS there is a walk out and
+ *      no crossing: on each of its ticks inside the circle the centre lies farther from his than the tick
+ *      before, and once it is out it is never inside again. Every other tick inside is the crossing, as
+ *      before. His measure on that head, STATED: the LA7 Gloam Hound, regular, alone; its Cut-in carries it
+ *      to 0.185 L past his centre and ticks 170 to 175 are its walk out, square to the line to him.
  *   2. GREEN today, and to stay green under the cure (the ruling's "stops no flanker short of his side
  *      point"): in the same watch it comes to its assigned half and begins a card there.
  * WHAT IS NOT HELD: the strike, the tell and the recovery (the card carries the body, l.133, l.144); how far
- * round him its way goes, and by which side; a knight who rides; the real loop.
+ * round him its way goes, and by which side; how long a walk out takes; a knight who rides; the real loop.
  *
  * THE VIEW: not a test of the view; the bed stands at a view of 1 BY NAME (./driver VIEW_OF_ONE). No number
  * of the game is typed: the radii, the distances and the times are the data's by name. The loops are bounded.
@@ -115,20 +123,44 @@ describe('the Pack Flanker goes to its side of a knight who stands and not throu
     expect(halfOfLine(bed.state, e.pos), 'it begins on its assigned half').toBe(side);
   }, RIDE_LIMIT_MS);
 
-  it.each(FLANKERS)('$land $name, $form: on no tick of its walk or run is its centre inside the knight\'s body circle', (f) => {
+  it.each(FLANKERS)('$land $name, $form: on no tick of its walk or run is its centre inside the knight\'s body circle, but on its walk out from where a card\'s travel left it', (f) => {
     const { bed, e } = bedWith(f);
     let pursued = 0;
     const inside: number[] = [];
+    // The walk out: the ticks of it, and those of them that came no farther from his centre than the tick before.
+    const out: number[] = [];
+    const notOut: number[] = [];
+    let leaving = false;
     let nearest = gap(bed, e);
     for (let i = 0; i < watch(bed) && !e.gone; i++) {
+      const before = gap(bed, e);
+      const wasInside = through(bed, e);
+      const wasPursuit = inPursuit(e);
       bed.step();
-      if (!inPursuit(e) || safe(bed)) continue;
+      if (!inPursuit(e)) {
+        leaving = false;
+        continue;
+      }
+      // A pursuit that begins inside his circle, where the card's travel left the body.
+      if (!wasPursuit && wasInside) leaving = true;
+      if (safe(bed)) continue;
       pursued += 1;
       nearest = Math.min(nearest, gap(bed, e));
-      if (through(bed, e)) inside.push(bed.state.clock.tick);
+      if (!through(bed, e)) {
+        // Out: never inside again in this pursuit.
+        leaving = false;
+        continue;
+      }
+      if (!leaving) inside.push(bed.state.clock.tick);
+      else {
+        out.push(bed.state.clock.tick);
+        if (!(gap(bed, e) > before)) notOut.push(bed.state.clock.tick);
+      }
     }
     // The clause is asked of something: the body was in pursuit in the watch.
     expect(pursued).toBeGreaterThan(0);
     expect(inside, `its centre was inside his body circle (${bed.data.number('rider_body_radius_L')} L) on ${inside.length} ticks of ${pursued} in pursuit, nearest ${nearest.toFixed(3)} L`).toEqual([]);
+    expect(notOut, `on ${notOut.length} of the ${out.length} ticks of its walk out it came no farther from his centre than the tick before`).toEqual([]);
+    if (out.length > 0) console.log(`${f.land} ${f.name}, ${f.form}: a walk out from where its card left it, ticks ${out[0]} to ${out[out.length - 1]} (${out.length}), each farther from his centre than the one before`);
   }, RIDE_LIMIT_MS);
 });
