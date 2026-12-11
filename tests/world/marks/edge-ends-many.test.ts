@@ -701,6 +701,10 @@ describe('the sweep: boxes that reach from far within a ring out across it, and 
       const got = covered(ring, [box], 0);
       const side = Math.asin(half / inner);
       same(got, [[(round - side) * mid, (round + side) * mid]], what);
+      // And with a length and no pad: the inner rim's end of the breadth is the nearest to the box's long
+      // side, so the ring is taken as far round as the inner rim lies nearer that side than the length.
+      const reach = Math.asin((half + LENGTH) / inner);
+      same(edgeEnds([ring], [box], LENGTH, 0)[0]!.cut, [[(round - reach) * mid, (round + reach) * mid]], `${what}, with a length`);
     }
   });
 
@@ -709,5 +713,70 @@ describe('the sweep: boxes that reach from far within a ring out across it, and 
     same(covered(upright, [{ x0: 1, y0: -0.5, x1: 1.2, y1: 0.5 }], 0), [[1.5, 2.5]], 'upright');
     const level: EdgePiece = { kind: 'bar', x: 0, y: 0, len: 4, wide: 3, rot: 0 };
     same(covered(level, [{ x0: -0.5, y0: 1, x1: 0.5, y1: 1.2 }], 0), [[1.5, 2.5]], 'level');
+  });
+});
+
+describe('the sweep: a box that stands nearly the length off, with a broad pad', () => {
+  // The law's "how far the line's breadth across it lies from the nearest box", the breadth BROAD_PAD more a
+  // side (edgeEnds: "how much broader than the piece the line is taken to be on either side"). BROAD_PAD and
+  // OFF are this row's own: a box OFF from the padded breadth, where OFF is under the length by less than
+  // two pads. LOOSE: how many digits a strength between two asked places is held to (the ramps lie within
+  // a thirty-second of the law at asked places: edge-ends.ts, NEAR_LAW).
+  const BROAD_PAD = 0.05;
+  const OFF = 0.2;
+  const LOOSE = 1;
+  const mid = 1.5 - WIDE / 2;
+  const ring = arc(0, 0, 1.5, -Math.PI, Math.PI);
+
+  it('beside a level bar: one flat run along the box at OFF over the length, taken as far beyond the box as its corner is the length off', () => {
+    const e = edgeEnds([bar(1, 0, 2, 0)], [{ x0: 0.8, y0: WIDE / 2 + BROAD_PAD + OFF, x1: 1.1, y1: 0.6 }], LENGTH, BROAD_PAD)[0]!;
+    const beyond = Math.sqrt(LENGTH * LENGTH - OFF * OFF);
+    same(e.cut, [[0.8 - beyond, 1.1 + beyond]], 'taken');
+    same(rowsOf(e).filter((r) => r[0]! >= 0.8 - 1e-9 && r[1]! <= 1.1 + 1e-9), [[0.8, 1.1, OFF / LENGTH, OFF / LENGTH]], 'along the box');
+  });
+
+  it('outside a whole ring: the ring facing the box is OFF over the length strong', () => {
+    const e = edgeEnds([ring], [{ x0: 1.5 + BROAD_PAD + OFF, y0: -0.3, x1: 2.2, y1: 0.3 }], LENGTH, BROAD_PAD)[0]!;
+    expect(e.cut.length).toBe(1);
+    expect(said(e, Math.PI * mid)).toBeCloseTo(OFF / LENGTH, LOOSE);
+  });
+
+  it('within a whole ring, a square about its middle whose corners lie OFF from the padded inner rim: the ring is weakest toward a corner, OFF over the length', () => {
+    const half = (1.5 - WIDE - BROAD_PAD - OFF) / Math.SQRT2;
+    const e = edgeEnds([ring], [{ x0: -half, y0: -half, x1: half, y1: half }], LENGTH, BROAD_PAD)[0]!;
+    expect(e.cut.length).toBe(4);
+    expect(Math.min(...e.ramps.map((r) => Math.min(r.at, r.end)))).toBeCloseTo(OFF / LENGTH, HAIR);
+    expect(said(e, Math.PI * 1.25 * mid)).toBeCloseTo(OFF / LENGTH, HAIR);
+  });
+
+  // A box 2 L broad and 0.11 L deep whose far side stands 0.1 L within the inner rim, on each of the four
+  // sides of the ring's middle; its two ends cross the ring. The ring is laid so that the box faces its half
+  // way place: there the breadth's inner end lies 0.1 L from the box, between two covered stretches.
+  it('a long box within a whole ring about (4, 4) that crosses the ring at both its ends, on each side of the middle: between the two covered stretches the ring rises to 0.1 L over the length', () => {
+    const rows: readonly (readonly [string, number, LaidBox])[] = [
+      ['under', -Math.PI / 2, { x0: 3, y0: 4 - 1.31, x1: 5, y1: 4 - 1.2 }],
+      ['over', Math.PI / 2, { x0: 3, y0: 5.2, x1: 5, y1: 5.31 }],
+      ['left', Math.PI, { x0: 4 - 1.31, y0: 3, x1: 4 - 1.2, y1: 5 }],
+      ['right', 0, { x0: 5.2, y0: 3, x1: 5.31, y1: 5 }],
+    ];
+    const inner = 1.5 - WIDE;
+    for (const [what, way, box] of rows) {
+      const ringed = arc(4, 4, 1.5, way - Math.PI, way + Math.PI);
+      // Covered where the inner rim has passed the box's far side and the outer has not passed its near one.
+      const first = Math.acos(1.31 / inner);
+      const last = Math.acos(1.2 / 1.5);
+      same(covered(ringed, [box], 0), [[(Math.PI - last) * mid, (Math.PI - first) * mid], [(Math.PI + first) * mid, (Math.PI + last) * mid]], `${what}, covered`);
+      const e = edgeEnds([ringed], [box], LENGTH, 0)[0]!;
+      expect(said(e, Math.PI * mid), what).toBeCloseTo(0.1 / LENGTH, LOOSE);
+    }
+  });
+
+  it('a part of a ring counted from more than a turn back of the start answers as the same part counted a turn on', () => {
+    const K: LaidBox = { x0: 1.2, y0: 1.9, x1: 1.5, y1: 2.4 };
+    const back = edgeEnds([arc(1, 1, 1.5, -6.5, -4)], [K], LENGTH, PAD)[0]!;
+    const on = edgeEnds([arc(1, 1, 1.5, -6.5 + Math.PI * 2, -4 + Math.PI * 2)], [K], LENGTH, PAD)[0]!;
+    expect(on.ramps.length).toBe(2);
+    same(back.cut, on.cut, 'taken');
+    same(rowsOf(back), rowsOf(on), 'ramps');
   });
 });
