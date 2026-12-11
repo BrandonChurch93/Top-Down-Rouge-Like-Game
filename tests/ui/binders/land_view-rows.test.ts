@@ -19,7 +19,7 @@ import type { LayoutElement } from '../../../src/ui/layouts';
 import { each, kids, named } from '../../../src/ui/bind';
 import { needOf, widths, wordWidth } from '../../../src/ui/own-words';
 import { judge } from '../fit/measure';
-import { G2_READS_FILES_MS, boundOf, carried, rulesClosed, said } from './g2-kit';
+import { G2_READS_FILES_MS, boundOf, carried, g2Patience, rulesClosed, said } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -100,7 +100,7 @@ describe('the level panel\'s rows composed to the level\'s own words', () => {
         }
       }
     }
-  }, G2_READS_FILES_MS);
+  }, g2Patience('landRowsLaid'));
 
   it('reads files whose panes end where their rows end or at their own foot, whose boss rows hold their sample names with less than a line over, and levels of fewer bosses than the rows', () => {
     expect(FILES.length).toBeGreaterThan(NONE);

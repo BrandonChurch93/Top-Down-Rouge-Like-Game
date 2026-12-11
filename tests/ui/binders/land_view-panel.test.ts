@@ -51,7 +51,7 @@ import { linesTold } from '../../../src/ui/line-break';
 import { LINE_HEIGHT, needOf, widths } from '../../../src/ui/own-words';
 import { ascentOf, baseUnder, capsOf, hangOf } from '../../../src/ui/strip-words';
 import { sizeAt } from '../fit/measure';
-import { G2_READS_FILES_MS, boundOf, carried, said } from './g2-kit';
+import { G2_READS_FILES_MS, boundOf, carried, g2Patience, said } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -308,7 +308,7 @@ describe('the level panel laid by the plan\'s own rules, every level of the game
         }
       }
     }
-  }, G2_READS_FILES_MS);
+  }, g2Patience('landPanelsLaid'));
 
   it('reads every level in each state it can stand in, on a file of each window at each Text size, and the planning\'s own files hold every sentence by this reading', () => {
     const all = levels.reduce((sum, land) => sum + land.levels.length, NONE);

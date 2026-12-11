@@ -25,7 +25,7 @@ import type { Kept } from '../../../src/ui/binders/g2/account';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
-import { G2_READS_FILES_MS, boundOf, carried, said } from './g2-kit';
+import { G2_READS_FILES_MS, boundOf, carried, said, g2Patience } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -98,7 +98,7 @@ describe('the records of a level on the land\'s screen (O2012, the binder\'s hal
         }
       }
     }
-  }, G2_READS_FILES_MS);
+  }, g2Patience('landRecordsLaid'));
 
   it('reads every level of every land in four stands, each on every window and Text size of its moment; levels with an event and without, levels that hold a weapon and levels that hold none', () => {
     const whole = new Set(FILES.map((f) => `${f.family} ${f.size}`)).size;

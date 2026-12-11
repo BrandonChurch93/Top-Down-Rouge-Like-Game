@@ -34,6 +34,21 @@ export const G2_WALK_TOOK_MS = {
   remapSlotListens: 1_909,
   /** settings: the forced Screen shake row on every file that has a sibling. */
   shakeForcedRow: 1_676,
+  /**
+   * land_view (row O2012: the Land view's carried files went from 60 to 96). Each of these is the time of its
+   * test FILE by vitest's own line, inside one run of all of tests/ui/binders with tests/ui/carry.test.ts,
+   * tests/world/kit and tests/tools/parts-screens.test.ts on this machine's four cores (Dec 10, 2026, about 8:20
+   * to 8:31 PM MT); the walk named is the most of its file. landPanelsLaid ran out of the limit of a test that
+   * reads files there (its file alone: 23,879).
+   */
+  /** land_view-panel: every level of the game in each state on every file, laid once before the tests. */
+  landPanelsLaid: 65_486,
+  /** land_view-rows: every level of every land on every file, laid once before the tests. */
+  landRowsLaid: 54_418,
+  /** land_view-records: every level of every land in four stands on every file of its moment. */
+  landRecordsLaid: 47_797,
+  /** land_view-rule: the event with every rule's name, as the page lays it, in every window at every Text size. */
+  landRuleNames: 57_207,
 } as const;
 /** The time limit of a walk, in ms, for the last argument of its `it`: its measured time, as many times over as tests/ui/fit/patience.ts gives its own, and never under the limit of a test that reads files (G2_READS_FILES_MS below). */
 export const g2Patience = (walk: keyof typeof G2_WALK_TOOK_MS): number => Math.max(G2_READS_FILES_MS, G2_WALK_TOOK_MS[walk] * TIMES_OVER);
