@@ -39,6 +39,13 @@
 //      lies, with the pictures of its blinks as the record holds them and with its cause in words; and no such
 //      place holds more transitions over the stretch with the light than without it (one that does holds a blink
 //      the game has not without the light: that is the lead's, and this goes red).
+//   7. THE RIDE A STRETCH WAS MEASURED ON IS NAMED BY ITS BYTES. A stored ride is stored anew when the rules move
+//      (the effects painter's mail of Dec 11, 2026, 8:06 AM MT: the stored ride of level 5 on main is another
+//      ride than the one both seats measured, and the steps of its stretch are not in it). So each stretch
+//      names the sha256 of the ride's file as it was ridden, and the file says `offered` only where every
+//      stretch's ride, as it stands in the tree, is that ride. Where it is another the measure is of an older
+//      ride: the light is not offered until the stretches are ridden anew. (This is no red of a join with main:
+//      a stretch whose ride moved keeps the file from saying offered, and nothing else.)
 //
 // The bar's block and its share are the lead's (fb53), kept in the offer's file with his words, typed in no line
 // here; the guide's own terms (the field, its quarter) are read from each record's terms. No number of the game
@@ -53,7 +60,7 @@ const HERE = import.meta.dirname;
 const ROOT = join(HERE, '..', '..', '..');
 const PROOF = join(HERE, 'proof');
 
-type Stretch = { level: string; ride: string; steps: [number, number]; window: string; record: string; places?: string };
+type Stretch = { level: string; ride: string; rideSha256?: string; steps: [number, number]; window: string; record: string; places?: string };
 type Blinks = { without: string[]; with: string[] };
 type NewPlace = { level: string; window: string; row: number; col: number; transitionsAtPictures: Blinks; cause: string };
 type Places = {
@@ -89,6 +96,11 @@ const records = offer.stretches.map((s) => {
   return { stretch: s, record: existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as Record_ : null };
 });
 const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
+/** Whether the ride of a stretch, as it stands in the tree, is the ride the stretch was measured on. */
+const rideStands = (s: Stretch): boolean => {
+  const file = join(ROOT, s.ride);
+  return existsSync(file) && createHash('sha256').update(readFileSync(file)).digest('hex') === s.rideSha256;
+};
 
 /** The px of flashing blocks one field holds in the worst second, at the bar's block, in CSS px2 (the guide's bar is in CSS px). */
 const inOneField = (r: Record_, word: string): number => {
@@ -137,6 +149,11 @@ describe('the light that is offered, by the one method\'s records (the lead\'s f
       && inOneField(record, offer.light.word) / record.terms.safeAreaCssPx2 <= offer.bar.atMostOfTheGuidesBar
       && !record.words[offer.light.word].byTheMoment.over);
     if (offer.offered) expect(holds, 'the file says offered, and a stretch reads over the bar with the light').toBe(true);
+  });
+
+  it('each stretch names the bytes of the ride it was measured on, and the file says `offered` only where every such ride is the ride that stands in the tree', () => {
+    expect(offer.stretches.filter((s) => !/^[0-9a-f]{64}$/.test(s.rideSha256 ?? '')).map((s) => `${s.level} ${s.window}: names no sha256 of its ride`)).toEqual([]);
+    if (offer.offered) expect(offer.stretches.filter((s) => !rideStands(s)).map((s) => `${s.level} ${s.window}: the file says offered, and ${s.ride} is another ride than the one measured`)).toEqual([]);
   });
 
   it('the measure is of this light: the look laid and the light\'s code are those the stretches were ridden with', () => {
