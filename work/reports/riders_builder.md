@@ -3,6 +3,124 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BR: THE MOVER OF THE TWO STORED RIDES OF LA1.1 IN THE FIFTH ROUND NAMED; THE HEAD'S WORD ON THE MAIN A TREE HOLDS CURED (THE LEAD'S RB15) (Dec 10, 2026, 9:31 PM MT)
+
+The lead's RB15 (8:51 PM MT): "(1) NAME THE MOVER of the two stored rides of Level 1 for which no head is
+named ... (2) YES to the cure of bots/main-held.ts in your next sha." Answered by mail at 9:13 PM MT; this
+section is the record, and the cure is this sha.
+
+### 1. The six stored rides on the joined head of T65 (the landing builder's order of 7:47 PM MT)
+
+MEASURED. The child is 300fac79c4dfa7ce3ba8a192fd5b9ad74c417600 (tree 0260cbb8798ae586e233585d057ad0a2c7f1c3ea,
+line `agent/riders-replays-t65`), ONE child of the join afdbda1a85a53b47ba82e147de19854bdfb04c4f, replays/
+alone: `node bots/run.mjs --record replays` alone, 8:01:02 to 8:11:23 PM MT, exit 0, 6 of 6, 618.4 s, data
+d04f2961e7e4, build afdbda1a8. A first record (7:49:03 to 7:59:21 PM MT, 614.9 s, beside a table ride that
+the landing builder took back and I stopped at 7:58:50 PM with no file made) gave the six .json byte for
+byte. Four files of tests on that tree exit 0, 28 passed, 6 skipped (tests/bots/replays, courtier-ride,
+tests/sim/boss/skylord-block-what, tests/sim/integration/stored-rides). NOT RUN there:
+tests/capture/players-ride.test.ts, tools/replay.mjs --all-rates, tools/determinism.mjs --replays-only, the
+whole npm test, the whole build.
+
+| Stored ride | Moved against the join's file |
+| --- | --- |
+| la1-1-death | the stamp alone (death 13380) |
+| la1-1-death-revive | the stamp alone (death 13869) |
+| la1-5-all-seed-0 | checkpoint 54 beforeChest 15096 to 15142; the first other input at tick 15478; 143 to 145 checkpoints; clear 40874 to 40882 |
+| la7-5-all-seed-0 | checkpoint 50 beforeChest 16875 to 16900; the first other input at tick 17156; 131 to 134 checkpoints; clear 45303 to 44459 |
+| la1-1-all-seed-0 | checkpoint 122 bossDeath 38376 to 38351; the first other input at step 38187; clear 38448 to 38423 |
+| la1-1-none-seed-0 | inputs alone, from step 41209; every checkpoint's tick equal |
+
+Every checkpoint's hash differs from the first on, in every ride: the state's meta holds the data hash and
+the build commit.
+
+### 2. The mover of la1-1-all-seed-0 and la1-1-none-seed-0 (RB15, 1)
+
+How it was measured (the lead's measure (a)): the OLD stored inputs of each ride (main caf5e0f3's file) played
+through the loop on main caf5e0f39584da7758476ae93e2bed3e05424660 and on the join's tree, the whole state
+compared at every step with meta's data hash and build commit left out, and the whole state written out one
+step before and at the first step of each stretch that differs. 8:54 to 9:12 PM MT, BESIDE my campaign of
+land 3 (state compares alone; no time is read from it).
+
+MEASURED:
+
+- With the old inputs both trees end alike: all, 39,357 steps, clear tick 38448; none, 42,325 steps, clear
+  tick 41616. Outside the stretches below the two states are equal step for step.
+- **The mover of both rides' inputs is ba0d2ca058739fec71206ef3c8726780a99e3b2c**, "J 121, a MOVER: a lane of
+  the bosses hurts by its card's box, the stand-in capsule ended (O779, O842)", src/sim/boss/lane.ts,
+  `laneTold`; it came into the join with the boss builder's head fa642f05245dd41bef9b39e481450471708b66f4
+  (the trial's merge 25da07e3). In the game: the charge lane of the Siege-Breaker Ogre (the second fight of
+  LA1.1) is a hazard of shape box where main has a capsule drawn in at its two ends; the four corners hurt
+  now, the rider reads a hazard by its shape and steers round them.
+  - all: the state differs at steps 38185 to 38322 and 39081 to 39184, and the one difference is that
+    hazard's shape (ids 117 and 120; 0 differences at step 38184). His first other input is step 38187, two
+    steps into the first stretch.
+  - none: steps 40268 to 40405, 41121 to 41216 and 41802 to 41927, the same one difference (ids 356, 359,
+    362). His first other input is step 41209, inside the second: there the lane is shorter than it is wide,
+    main's capsule lies across it (r 0.5) and the join's is the short box.
+- **A second head moved state and no input**, in none alone, steps 19344 to 19859, 19914 to 19943 and 20385
+  to 20913 (the first fight, the Giant Boar Raider, its `warcry`): ea3ee94d92fbe9ada006983d37766eeab2d4550f,
+  "GREEN: the Warlord's entry marks stand where a guard can stand (O2753)", src/sim/boss/warlord.ts,
+  `entryMarks`, with the boss roles builder's head 96c85f3c0acd1f5857472af28b631e1d7a9da976 (merge 7cfda2bf).
+  At step 19344 four values differ: mark 3 of the fight's entry marks, (-26.79076, 2.20004) on main and
+  (-26.97379, 2.28065) on the join, in the two places the state holds it; the guard born on it stands
+  elsewhere until it is dead. The new record's inputs are the old ones through all of it.
+- NOT the mover of these two, by the same compare: the data 09be4ac6, the core math, the weapons.
+- STATED, not ridden apart: bots/policy.ts moved on the join by my switch `keepsWhen` alone (RIDERS-BP), off
+  in every stored ride.
+- NOT MEASURED: the movers of la1-5-all-seed-0 and la7-5-all-seed-0.
+
+### 3. The cure of bots/main-held.ts (RB15, 2)
+
+Two faults, MEASURED Dec 10: (i) the fourth landing moved main to caf5e0f3, a commit of the trial line
+taken as it stood, with no landing's words; in a clone whose `origin/main` ref stood behind, the head of a
+table named 57b00891 for a tree that held caf5e0f3 (the README of the first record of section 1 said so; I
+moved the ref by hand before the second). (ii) A head that main has since taken in has itself for its merge
+base with main: `git merge-base a9866152 caf5e0f3` is a9866152, a commit of my own line, and with the ref
+at caf5e0f3 the head of a table ridden on it would have named that (the campaign of section RIDERS-BS to
+come rode with the ref held at 988badfc for this reason, and its tables name 57b00891).
+
+The cure, a PICK (bots/main-held.ts, its head; no line of PLAN.md, the lead's word leaves the how to me):
+**the main a tree holds is the newest commit of main's first line of parents that lies under HEAD**
+(`heldOn`: git counts the commits of that line not under HEAD, `rev-list --first-parent --count TIP ^HEAD`,
+and the commit that many first parents down from the tip is held). Main's tip is read from the remote
+(`git ls-remote origin refs/heads/main`: nothing is fetched; its answer counts only where the clone holds
+that commit, and every question on it carries `--no-lazy-fetch`) and from the clone's own ref; the newest
+landing by its words stands beside them as before, and the newest of the three is named. Where git says
+nothing to a new question (no net, an old git, a clone without main's tip) the answer is the one the ref and
+the words gave before. bots/run.mjs, levels.mjs and campaign.mjs bound every word of git by `GIT_WAIT_MS`
+(the one word that waits on the net must not hold a table). To undo: drop `byFar` and `heldOn` from
+`mainHeld`.
+
+What it costs, said plainly: the head of a table now asks the net once; with no net it falls back, so two
+tables of one tree can name two mains, one with and one without the net. The gate's comparison reads the
+line commits apart, as before. A commit of the trial line that main took in by a landing with no merge is
+on main's first line of parents and can be named as "main" though it was never main's tip.
+
+MEASURED on this sha's tree but for this file (the campaign of land 4 stood still by SIGSTOP 9:25:32 to
+9:30:33 PM MT, so these ran alone):
+
+- `npx tsc --noEmit`: exit 0.
+- vitest of 12 files (tests/bots: main-held, run, check, record, table-data, campaign, own-campaign, levels,
+  limits, tsc-all; tests/tools: picks, picks-unnamed): exit 0, 212 passed of 212, 117.89 s.
+  tests/bots/main-held.test.ts: 8 passed of 8 (4 of main's, every line as it stands on main; 4 new on a made
+  history: the landing without words under a stale ref, the head main took in, the fall back with no net
+  and without the tip, and that every question on the remote's tip forbids a fetch).
+- `node bots/run.mjs --level LA1.1 --seeds 1 --rider none --out tmp/...`: exit 0, 130.8 s; its head says
+  "The tree holds main 57b00891ece29f0883179de1aeb3f2093a1a3a6c" (this line left main there).
+- By the real git of this clone (ref at 988badfc), `mainHeld` asked from three trees: c67c0c22 holds
+  57b00891; a9866152 holds 57b00891; 300fac79 holds caf5e0f3, and with no net 57b00891.
+- NOT RUN: the whole npm test, the whole build, the other files of tests/bots and tests/tools, the gate.
+
+Who else reads the words "Land round ... on main: merge": no file but bots/main-held.ts and
+tests/bots/main-held.test.ts (rg over my sparse checkout, .md left out). Tools that read the clone's own
+`origin/main` ref, stale in a clone that fetches by sha, none of them mine: tools/review.mjs l.38,
+tools/known-items.mjs l.89, src/packs/carry.mjs l.24, src/world/marks/dev/proof.mjs l.150,
+src/world/bodies/dev/flash-in-pack.mjs l.32, src/scenes/level/dev/aim-stills.mjs l.164, line-wall.mjs l.56,
+ground-textures.mjs l.191, tests/ui/stills/lit-sheet.py and rows3.py, tests/ui/breaks/record-lines.py,
+assets-src/body-common/rim-proof.py.
+
+One new PICK (bots/main-held.ts, the cure above): work/PICKS.md is the lead's and does not hold it yet.
+
 ## RIDERS-BP: (d) ROW O2553, A SECOND RIDER WHO KEEPS THE WHEN OF A GIANT'S ADDED ATTACK (THE SWITCH keepsWhen, OFF IN EVERY RIDE A FILE OF bots/ MAKES); LA6.1 AND LA6.4 RIDDEN WITH IT OFF AND ON (Dec 10, 2026, 3:44 PM MT)
 
 By the lead's ruling on O2553, as the row holds it: "the standing rider stays as he is, and a second ride of the
