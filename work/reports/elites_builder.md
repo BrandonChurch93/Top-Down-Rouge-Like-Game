@@ -2,6 +2,67 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 87: two reds of other owners' cuts cured, tests alone: the giants' death test reads the box on the joined heads; the Troll's stead on the real loop dropped to the bed (Dec 10, 2026, written 6:38 PM Mountain Time, clock read)
+
+1. THE LANDING BUILDER'S RED BETWEEN TWO HEADS OF MINE (his mail of 6:13 PM, his lb-98).
+HEAD: agent/elites-giant-death-box 830122afd53c14b2fb6f813d4f0841196cac7388 = main caf5e0f3 + a merge of
+86f48c7f (agent/land-2-hunt-lane-box) + a merge of fa329ad2 (agent/elites-o2796-probe) + one commit
+(tests/sim/boss/giant-death-land-rule-la6-la8.test.ts alone). Named by the lead in place of the two (el35).
+- CAUSE, MEASURED: fa329ad2's test (l.283) read the Giant Dawn Lancer's Ram lane as a capsule; 86f48c7f
+  lays the boss's lanes as the contract's box (rows O779, O842). A fault of my test, written against a main
+  without the box; no fault of the src.
+- RED FIRST on the two merged over caf5e0f3, 6:17:51 to 6:18:08 PM: that file, 2 failed, 8 passed
+  ("expected 'box' to be 'capsule'", at both views): the landing builder's own red.
+- CURE: the test asks the box and reads the lane's start and bearing from it (its middle less its half
+  vector). It asks one kind, the one the joined tree lays.
+- MEASURED on 830122af's tree, 6:18:42 to 6:19:01 PM: that file, 10 passed, 0 failed; tsc --noEmit exit 0;
+  skips --check 0; plan-values --check 0. NOT RUN on it: any other file.
+- A SLIP on the way, mended before any push: my first two merges were made with git's own message and no
+  trailer. The branch was not pushed; I laid it again from caf5e0f3 and made both merges with the trailer.
+- SEED 5 OF THE SWEEP was stopped for this at 6:17 PM (9 of 27 changes laid; one line of play.ts stood
+  changed, put back by a checkout of the file and compared to my copy of main's: the same). Its nine rows
+  are set aside and not counted; it rides again whole.
+
+2. THE ENEMIES' BUILDER'S RED ON HIS HEAD OF MOVERS (his mail of 6:13 PM): second-card-real-loop.test.ts.
+HEAD: agent/elites-troll-pin-bed e61d1bf15ecd74f9f2257cd633fc1b4c0d6edede = his agent/enemies-boxes f6d80445
+(main caf5e0f3 merged in it) + one commit (tests/sim/enemies/elites/second-card-real-loop.test.ts alone).
+- MEASURED, the file alone, niced: on main caf5e0f3, 6:20:09 to 6:23:57 PM, 2 passed (the knight on LA3.5,
+  the first seed: the Belly Belch on tick 10137, the rider 0.06 L of the Troll, no Stampede before it).
+  On f6d80445, 6:24:06 to 6:30:11 PM, 1 failed, 1 passed: on both of the bed's seeds the Acid Stampede goes
+  first (tick 9975, the rider 3.07 L of him; tick 10010, 1.68 L), each inside the Stampede's own range, which
+  the test holds of each ride before it walks on. His red, the same words.
+- READ: no fault of the cards and none of his code that I can see in it: "where the first card's When holds,
+  the first goes first" is the ruling, and it held. His movers bring the knight and the Troll together by
+  another way, and the Troll's first card is not held back until the knight is at his feet. WHICH mover
+  moved the ride is NOT MEASURED.
+- THE LEAD'S el24: "the knights real-loop clause stays as a pin on LA3.5. If it moves once more with a
+  change of weapons, drop it to the test of the bed without asking and say so in your record." SAID HERE:
+  the clause "one ride of the walk or more shows the stead" is dropped from the file. MY READING, a pick:
+  the change that moved it is of the bodies' ways and not of a weapon; I read the leave as of any change
+  that moves a seeded ride, since the reason is the same (a ride moves, the rule does not). To undo: the
+  last expect of the knight's test, as main has it.
+- WHAT HOLDS THE STEAD NOW: tests/sim/enemies/elites/second-card-after-first.test.ts (the bed of one elite,
+  the knight put tick by tick, all four second cards and a veteran of each). WHAT THE WALK HOLDS STILL: every
+  ride ends by a Clear under the guards with no fault, the knight is ridden at the Troll, and the first of
+  the Troll's two cards is lawful on each ride (the first with its range held, or the second in its stead,
+  held whole). Which half a ride shows is printed, not asked.
+- MEASURED on e61d1bf1's tree, 6:31:12 to 6:37:28 PM: the file, 2 passed, 0 failed ("0 of the rides walked
+  showed the Belly Belch in the Acid Stampede's stead"); tsc --noEmit exit 0; skips --check 0; plan-values
+  --check 0. NOT RUN on it: any other file.
+
+3. A PICK, by the lead's el35 (2): "closes inside" is read two ways in my src and both are left as they are:
+the Belly Belch's 1.80 L takes the rider AT that length (ENEMIES-elites.md l.185; cards.ts, `look.d <=
+n('near_L')`), the Blizzard Caller's 2.00 L does not (l.331; play.ts, `d < begin`, held by the third
+sweep's test). A place a rider stands on for no time. To undo: either sign.
+
+4. THE KEEPER'S LINE on row O502 (6:25 PM): answered (low): the Wolf's half is mine and built on main; the
+test of the two hands in the real module stands on 3dff4a57 (ELITES 74).
+
+OWNED UP: el54's stamp "6:11 PM" was written with the clock last read at 6:10:30 PM; my line to the keeper
+of about 6:34 PM says itself that the clock was not read for it.
+
+Free disk 7081 MB.
+
 ## ELITES 86: a fourth sweep (seed 4) of thirty-nine changes: 35 caught, 4 stood; three gaps now held, one equal in play with its fact held (Dec 10, 2026, written 6:10 PM Mountain Time, clock read)
 
 The lead's el32 (2) and el34 ("The fourth sweep: go"). Seeds 1 to 3 are ELITES 83 to 85.
