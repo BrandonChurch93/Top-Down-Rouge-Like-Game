@@ -97,21 +97,19 @@ describe('a big body killed in the tell, the strike or the recovery of a card, i
     let seen = 0, held = 0;
     for (const [word, card, ticks, died] of blows(b)) {
       const alive = b.pose(living(word, card, ticks, died), died);
-      // THE WARCHIEF IN A KEY THAT HOLDS THE STANDARD (the Roar's and the Muster Line's tell and strike): the dead
-      // hold nothing, so that word is not read and he shows the death of before (src/world/bodies/big/warchief.ts,
-      // poseAt, THE DEAD HOLD NOTHING; Dec 10, 2026; tests/world/bodies/big/death-word-stands.test.ts).
+      // (THE WARCHIEF IN A KEY THAT HOLDS THE STANDARD, the Roar's and the Muster Line's tell and strike, is no
+      // exception since Dec 10, 2026: he holds that pose through the freeze and his painter lays the standard in
+      // his fist, src/world/bodies/big/carried.ts, THE FREEZE; tests/world/bodies/big/carried.test.ts.)
       const clip = alive.frame.slice(0, alive.frame.lastIndexOf('-'));
-      const inHands = b.part === WARCHIEF_PART && (clip in PLAIN || Object.values(PLAIN).includes(clip));
-      if (inHands) held += 1;
+      if (b.part === WARCHIEF_PART && (clip in PLAIN || Object.values(PLAIN).includes(clip))) held += 1;
       for (let now = died; now < died + b.clips.times.deathHitstop; now++) {
-        expect(bared(b.pose(dead(word, card, ticks, died), now)), `${word} ${card}, died ${died}, tick ${now}`).toEqual(bared(inHands ? b.pose(bare(died), now) : alive));
+        expect(bared(b.pose(dead(word, card, ticks, died), now)), `${word} ${card}, died ${died}, tick ${now}`).toEqual(bared(alive));
         seen += 1;
       }
     }
     expect(seen).toBeGreaterThan(0);
-    // red control of the clause above: it is met on the Warchief and on no other, and not on all his blows
-    expect(held > 0, b.part).toBe(b.part === WARCHIEF_PART);
-    if (b.part === WARCHIEF_PART) expect(held).toBeLessThan([...blows(b)].length);
+    // red control of the note above: the blows asked hold some in which the Warchief has the standard in his hands, and some in which he has not
+    if (b.part === WARCHIEF_PART) { expect(held).toBeGreaterThan(0); expect(held).toBeLessThan([...blows(b)].length); }
   });
 
   it.each(GIANTS.map((b) => [b.part, b] as const))('%s red control: the dead item that says no word shows no key of the card through the freeze, as before', (_part, b) => {
