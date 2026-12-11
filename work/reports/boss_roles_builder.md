@@ -101,7 +101,7 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
-## J2: O3041, SWEEP 10, THE LINES BOTH BOSSES RUN: 39 CHANGES, 37 CAUGHT, 2 STOOD: 1 HELD NOW BY A TEST (THE REACH A SHOVE TOOK, GIVEN BACK BY A BLOW THAT ENDS DURING THE SHOVE), 1 AN EQUALITY (the lead's br192 and br201, Dec 11, 2026; written 2:55 PM MT, Dec 11, clock read)
+## J2: O3041, SWEEP 10, THE LINES BOTH BOSSES RUN: 39 CHANGES, 37 CAUGHT, 2 STOOD: 1 HELD NOW BY A TEST (THE REACH A SHOVE TOOK, GIVEN BACK BY A BLOW THAT ENDS DURING THE SHOVE), 1 AN EQUALITY (the lead's br192 and br201, Dec 11, 2026; written 2:53 PM MT, Dec 11, clock read; the stamp first stood as 2:55, typed and not read, and is set right in the commit after)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
 262 files. NOT RUN under a change: the 47 slowest files of the folder and every test outside
