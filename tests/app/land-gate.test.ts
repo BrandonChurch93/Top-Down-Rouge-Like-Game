@@ -24,6 +24,7 @@ import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
 import { firstRideStart, stepHz } from '../../src/sim/index';
 import { emptyKept } from '../../src/ui/binders/g2/account';
+import { ACTION as ABANDON_GO, CANCEL as ABANDON_CANCEL } from '../../src/ui/binders/abandon_confirm';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import { BACK_LEADS, LAND_REFUSED, TRY_AGAIN } from '../../src/ui/land-refused';
 import { words } from '../../src/ui/words';
@@ -258,8 +259,13 @@ describe('R119, the second ruling, 4: a refusal loses nothing; one test a door',
     expect(at.saves.run().kind).toBe('ready');
     for (const id of TO_LOADOUT) expect(at.core.act(id), id).toBe('screen');
     expect(at.core.screen().id).toBe('loadout');
-    await refusedAt(at, RIDE_OUT);
+    // A new ride over a saved one is asked first (G6 l.103, O2563): RIDE OUT opens Abandon-and-ride, and the land is asked at its confirm.
+    expect(at.core.act(RIDE_OUT)).toBe('screen');
+    expect(at.core.screen().id).toBe('abandon_confirm');
+    await refusedAt(at, ABANDON_GO);
     expect(at.saves.run().kind).toBe('ready');
+    expect(at.core.act(ABANDON_CANCEL)).toBe('screen');
+    expect(at.core.screen().id).toBe('loadout');
     // The way back of the Loadout is the one it had: the Land view.
     expect(at.core.act(BACK)).toBe('screen');
     expect(at.core.screen().id).toBe('land_view');

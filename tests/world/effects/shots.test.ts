@@ -107,6 +107,26 @@ describe('an enemy\'s shot in the game', () => {
     expect(parts.filter((p) => OWN.includes(p.colour)).length).toBe(3);
   });
 
+  it('THE DISK SITS UNDER THE MIDDLE OF THE MISSILE, whatever its breadth and its way: the point leads the lifted disk by half the missile\'s length less the disk\'s radius and no more (BALANCE-feel.md l.203 "The disk sits under the middle of the missile, and a painted missile is at most `shot_body_max_len_L` long, so its tip leads the disk"; the boss roles\' builder\'s row of Dec 10, 2026, 12:52 AM MT: a knife\'s point seen beyond its mark\'s end at a wall)', () => {
+    const lift = settingNumber('shot_flight_height_L'), most = settingNumber('shot_body_max_len_L');
+    for (const r of [R, R * 1.25, R * 2]) for (const way of [0, Math.PI / 2, -Math.PI / 2, Math.PI, WAY]) {
+      const { sink, parts } = sinkOf(RELEASE + 5);
+      shotPainter(none)(shot({ size: r, angle: way, from: { x: AT.x - Math.cos(way) * 3, y: AT.y - Math.sin(way) * 3 }, flown: 3 } as Partial<WorldItem>), sink);
+      const own = parts.filter((p) => OWN.includes(p.colour));
+      const head = own.find((p) => p.shape === 'tri' && p.colour === QUARREL.head)!, shaft = own.find((p) => p.shape === 'box')!, vane = own.find((p) => p.shape === 'tri' && p.colour === QUARREL.vane)!;
+      const along = (x: number, y: number): number => (x - AT.x) * Math.cos(way) + (y - (AT.y - lift)) * Math.sin(way);
+      const across = (x: number, y: number): number => -(x - AT.x) * Math.sin(way) + (y - (AT.y - lift)) * Math.cos(way);
+      // every part lies on the missile's axis through the lifted disk's middle
+      for (const p of own) expect(across(p.x, p.y)).toBeCloseTo(0, 12);
+      // the point and the nock stand as far before and behind the disk's middle: half the missile each way
+      const point = along(head.x, head.y) + head.sx / 2, nock = Math.min(along(vane.x, vane.y) - vane.sx / 2, along(shaft.x, shaft.y) - shaft.sx / 2);
+      expect(point).toBeCloseTo(-nock, 12);
+      expect(point - nock).toBeLessThanOrEqual(most + 1e-12);
+      // so the point leads the disk's own front by half the length less the radius: the same for a knife as for a bolt of one breadth
+      expect(point - r).toBeCloseTo(most * QUARREL.len / 2 - r, 12);
+    }
+  });
+
   it('holds its lines to whole device pixels: the dark never under two, the bright never fewer than the plain dark (the lead\'s rulings of Dec 5, 4:27 AM and 5:11 AM MT)', () => {
     for (const pixelL of [1 / 60, 1 / 97, 1 / 131]) {
       const { sink, parts } = sinkOf(RELEASE + 5, pixelL);

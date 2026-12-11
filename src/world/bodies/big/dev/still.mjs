@@ -50,6 +50,30 @@
 //                                      more by the page (dev.ts, wall): the side away from the rider and how far the
 //                                      ring's wall stands on that side. No rules and no scene write them on this tree:
 //                                      such a picture shows the painter at the wall and is no claim at play
+//   --into pounce:2:10:10               also an attack's RECOVERY AND THE OPENING the loop plays after it (dev.ts, into): as built, and by the
+//                                      page's two trials of which keys the recovery shows (so many kept; no code of the game draws them),
+//                                      a cell every so many ticks, so many cells a row: into-<way>-<window>-1x.png
+//   --as-before on                  a body that names a recovery into its opening (big.ts, BigClips.openInto) is drawn by the page WITH NO COUNT
+//                                      NAMED, as the painter drew it before (dev.ts, before): the stills, the strips and the clip of BEFORE, for a
+//                                      sheet or a film of before beside after from one tree; the facts say `asBefore`
+//                                      (and a pose laid away from its aim, big.ts, BigPose.away, is drawn on the item's own side as before:
+//                                      O1840, fox.ts; the clip's facts say for each frame the item's `facing` and the `side` it was drawn to)
+//   --into-all 4:la1+la6                also, of EVERY giant the page holds whose pack is entered (of the lands named alone; all where none is),
+//                                      its ADDED ATTACK'S RECOVERY INTO THE OPENING KEY BY KEY, AS BUILT (dev.ts, giants, intoKeys): a cell a key of
+//                                      the recovery, so many of the opening, one of the walk: <out>/into-all/<look>-<window>-1x.png (into-all-sheet.py)
+//   --fall open:0.33:13 --tints death-2=ffe3ca   also the body's FALL TICK BY TICK (killed in its opening, or `standing`),
+//                                      a strip each at 1x: as built, and by the page's own three trials of an ease
+//                                      through that share of a key's time (dev.ts, fall: cross, over, tint; no code of
+//                                      the game draws them), so many cells a row; `--tints` the tint trial's colour by key;
+//                                      `--through 626e24` each strip on that second ground too (fall-sheet.py measures by the two what of the ground shows through)
+//   --closing 0.5:3:14               also a giant KILLED AS ITS OPENING CLOSES (dev.ts, closing; big.ts, blowOf), the blow at that share of the
+//                                      closing keys' time, so many ticks alive before it, so many cells a row: closing-before-<window>-1x.png (the
+//                                      dead item as the scene lays it under this tree) and closing-now-<window>-1x.png (as the contract builder's
+//                                      clause has it laid). No rules and no scene: the painter told those words, no claim at play (closing-sheet.py)
+//   --blow tell:pounce:0.5,strike:pounce:0.5   also the body KILLED INSIDE A CARD (dev.ts, blow; big.ts, blowMoment), the blow at that share of
+//                                      the card's tell, strike or recovery: blow-<n>-before-<window>-1x.png (the dead item as the scene lays it
+//                                      under this tree) and blow-<n>-now-<window>-1x.png (as the contract builder's head has it laid), for each
+//                                      death named. No rules and no scene: the painter told those words, no claim at play (blow-sheet.py)
 //   --out out/work/x                another folder under out/ for what it writes
 //   --pack committed                no pack is made of assets-src/: the page enters the packs the tree holds
 //                                      (public/assets/, the sheets' painter's, as the game itself enters them)
@@ -153,11 +177,52 @@ const SAYS = ELITE ? 'elite' : 'fight';
 /** The name of what this run writes: the fight's number, or the elite's moment. */
 // --reduce-motion on: the browser says the device asks for reduced motion, which the game's `reduce_motion` at `auto` reads before its first frame (src/app/game.ts)
 const CALM = a['reduce-motion'] === 'on';
+/** --as-before on: every body the page shows is drawn with no recovery into its opening named (dev.ts, before). */
+const AS_BEFORE = a['as-before'] === 'on';
 const TAG = ELITE ? `elite-${M_PHASE}` : `fight${FIGHT}`;
 /** The ground of the strips: the page's own flat colour (the median of FX7-1's grass, as /root/bodies_builder's strips have it). */
 const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
 /** The page's own: figures in one row of a strip. */
 const PER_ROW = 8;
+/** The page's own: the L of clear ground more under each row of a fall's strip, so that no shadow of a row lies in the cells of the next (fall-sheet.py cuts them one by one; its cells are of whole pixels, so that two ticks of one key are the same pixels and a change from tick to tick can be measured). */
+const FALL_ROOM = 0.5;
+/** --fall: the body's fall tick by tick too (dev.ts, fall), killed in its opening or standing, an ease through that share of a key's time, the tints of the 'tint' trial by key. */
+const FALL = typeof a.fall === 'string' ? (() => {
+  const [where, share, row] = a.fall.split(':');
+  if (where !== 'open' && where !== 'standing') throw new Error('still: --fall open:<share of a key\'s time>[:<cells a row>] or standing:...');
+  const tints = Object.fromEntries((typeof a.tints === 'string' ? a.tints.split(',') : []).map((t) => { const [k, hex] = t.split('='); return [k, parseInt(hex, 16)]; }));
+  return { open: where === 'open', share: Number(share ?? 0.33), perRow: Number(row ?? 13), tints, through: typeof a.through === 'string' ? parseInt(a.through, 16) : null };
+})() : null;
+
+/** --closing <share of the closing keys' time past at the blow>[:<ticks alive before the blow>[:<cells a row>]]: a giant killed as its opening closes (dev.ts, closing), the dead item as the scene lays it under this tree and as the contract builder's clause has it laid, a strip each at 1x. */
+const CLOSING = typeof a.closing === 'string' ? (() => {
+  const [gone, lead, row] = a.closing.split(':');
+  if (!(Number(gone) > 0 && Number(gone) < 1)) throw new Error('still: --closing <share of the closing keys\' time past at the blow, between 0 and 1>[:<ticks alive before the blow>[:<cells a row>]]');
+  return { gone: Number(gone), lead: Number(lead ?? 3), perRow: Number(row ?? 14) };
+})() : null;
+
+/** --blow <state>:<card>:<share>[,<state>:<card>:<share>...]: the body killed inside a card (dev.ts, blow), the dead item as the scene lays it under this tree and as the contract builder's head has it laid, a strip each at 1x for each death named. */
+const BLOW = typeof a.blow === 'string' ? a.blow.split(',').map((one) => {
+  const [state, card, share] = one.split(':');
+  if (!['tell', 'strike', 'recovery'].includes(state) || !card || !(Number(share) > 0 && Number(share) < 1)) throw new Error('still: --blow <tell|strike|recovery>:<card>:<share of it past at the blow, between 0 and 1>[,...]');
+  return { state, card, share: Number(share) };
+}) : null;
+/** The page's own: the ticks alive before the blow and the cells a row of a strip of --blow. */
+const BLOW_LEAD = 1, BLOW_ROW = 14;
+
+/** --into <attack>:<keys kept>[:<a cell every so many ticks>[:<cells a row>]]: the attack's recovery and the opening the loop plays after it too (dev.ts, into), as built and by the page's two trials, a strip each at 1x. */
+const INTO = typeof a.into === 'string' ? (() => {
+  const [card, kept, every, row] = a.into.split(':');
+  if (!card || !(Number(kept) >= 1)) throw new Error('still: --into <attack>:<keys of its recovery kept>[:<a cell every so many ticks>[:<cells a row>]]');
+  return { card, kept: Number(kept), every: Number(every ?? 10), perRow: Number(row ?? 10) };
+})() : null;
+
+/** --into-all <moments of the opening>[:<lands, split by +>]: of EVERY giant the page holds whose pack is entered (of those lands alone where named), its added attack's recovery into the opening key by key, as built (dev.ts, giants, intoKeys), a strip each at 1x under <out>/into-all/. */
+const INTO_ALL = typeof a['into-all'] === 'string' ? (() => {
+  const [open, lands] = a['into-all'].split(':');
+  if (!(Number(open) >= 1)) throw new Error('still: --into-all <moments of the opening>[:<lands, split by +>]');
+  return { open: Number(open), lands: lands ? lands.split('+') : null };
+})() : null;
 
 /** The packs the page enters: made here of assets-src/, or the committed ones of public/assets/ (`--pack committed`). */
 const COMMITTED = a.pack === 'committed';
@@ -229,6 +294,7 @@ try {
     // the fight asked: step to its warning (a fight stands, its number is the one asked)
     let seen = -1;
     let warning = null;
+    if (AS_BEFORE) await page.evaluate(() => window.bigDev.before(true));
     if (ELITE) await page.evaluate(([id]) => window.bigDev.pick(id), [ELITE]);
     for (let k = 0; k <= (ELITE ? 0 : FIGHT); k++) {
       if (k > 0) await until(page, info.steps, (f) => f === null);
@@ -381,6 +447,80 @@ try {
       facts.push({ file: out, window: name, body: giant.id, width: s.width, height: s.height, pxPerL, zoom, perRow: PER_ROW, cellW: s.cellW, cellH: s.cellH, labels: moments.map((m) => m.label), frames: s.frames, sha256 });
     }
     console.log(`big still: ${name}: strips of ${moments.length} moments at 1x and 4x of ${giant.id}`);
+    // --fall: the body's fall tick by tick, as built and by the page's own trials of an ease (dev.ts, fall), a strip each at 1x
+    if (FALL) {
+      // 'plain' (the body less the ease its clips name) only where the body names one: elsewhere it is 'built'
+      for (const way of [...(giant.eases ? ['plain'] : []), 'built', 'cross', 'over', 'tint']) {
+        const f = await page.evaluate(([w, o, sh, t]) => window.bigDev.fall(w, o, sh, t), [way, FALL.open, FALL.share, FALL.tints]);
+        // each strip on the strips' ground and, where --through names one, on a second ground too: what of the ground shows through a body is measured from the two (fall-sheet.py)
+        for (const [ground, tag] of [[GROUND, ''], ...(FALL.through === null ? [] : [[FALL.through, '-through']])]) {
+          const s = await page.evaluate(([m, px, g, n, room]) => window.bigDev.strip(m, px, 1, g, n, 1, room, true), [f.moments, pxPerL, ground, FALL.perRow, FALL_ROOM]);
+          const out = `${OUT}/fall-${way}${tag}-${name}-1x.png`;
+          const sha256 = save(out, s.url);
+          facts.push({ file: out, window: name, body: giant.id, fall: way, second: tag !== '', open: FALL.open, share: FALL.share, tints: FALL.tints, ground, hitstop: f.hitstop, stand: f.stand, fallTicks: f.fall, ease: f.ease, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: FALL.perRow, cellW: s.cellW, cellH: s.cellH, labels: f.moments.map((m) => m.label), frames: s.frames, sha256 });
+          console.log(`big still: ${out}  ${s.width}x${s.height}  the fall ${way}, ${f.moments.length} ticks (hitstop ${f.hitstop}, a key ${f.stand}, the fall ${f.fall}, an ease ${f.ease})`);
+        }
+      }
+    }
+    // --closing: a giant killed as its opening closes, before and now (dev.ts, closing), a strip each at 1x
+    if (CLOSING) {
+      const f = await page.evaluate(([g, l]) => window.bigDev.closing(g, l), [CLOSING.gone, CLOSING.lead]);
+      for (const way of ['before', 'now']) {
+        const s = await page.evaluate(([m, px, g, n, room]) => window.bigDev.strip(m, px, 1, g, n, 1, room, true), [f[way], pxPerL, GROUND, CLOSING.perRow, FALL_ROOM]);
+        const out = `${OUT}/closing-${way}-${name}-1x.png`;
+        const sha256 = save(out, s.url);
+        facts.push({ file: out, window: name, body: giant.id, closing: way, gone: CLOSING.gone, lead: f.lead, tail: f.tail, left: f.left, opening: f.opening, hitstop: f.hitstop, fallTicks: f.fall, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: CLOSING.perRow, cellW: s.cellW, cellH: s.cellH, labels: f[way].map((m) => m.label), frames: s.frames, sha256 });
+        console.log(`big still: ${out}  ${s.width}x${s.height}  killed as the opening closes, ${way}: ${f[way].length} cells (${f.lead} alive, the closing keys ${f.tail} ticks, ${f.left} left at the blow, hitstop ${f.hitstop}, the fall ${f.fall})`);
+      }
+    }
+    // --blow: the body killed inside a card, before and now (dev.ts, blow), a strip each at 1x for each death named
+    if (BLOW) {
+      for (const [k, one] of BLOW.entries()) {
+        const f = await page.evaluate(([st, c, sh, l]) => window.bigDev.blow(st, c, sh, l), [one.state, one.card, one.share, BLOW_LEAD]);
+        for (const way of ['before', 'now']) {
+          const s = await page.evaluate(([m, px, g, n, room]) => window.bigDev.strip(m, px, 1, g, n, 1, room, true), [f[way], pxPerL, GROUND, BLOW_ROW, FALL_ROOM]);
+          const out = `${OUT}/blow-${k}-${way}-${name}-1x.png`;
+          const sha256 = save(out, s.url);
+          facts.push({ file: out, window: name, body: giant.id, blow: way, of: k, state: f.state, card: f.card, share: one.share, ticks: f.ticks, past: f.past, lead: f.lead, hitstop: f.hitstop, fallTicks: f.fall, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: BLOW_ROW, cellW: s.cellW, cellH: s.cellH, labels: f[way].map((m) => m.label), frames: s.frames, sha256 });
+          console.log(`big still: ${out}  ${s.width}x${s.height}  killed in the ${f.state} of ${f.card}, ${way}: ${f[way].length} cells (${f.lead} alive, ${f.past} of ${f.ticks} ticks past at the blow, hitstop ${f.hitstop}, the fall ${f.fall})`);
+        }
+      }
+    }
+    // --into: an attack's recovery and the opening the loop plays after it, as built and by the page's own trials (dev.ts, into), a strip each at 1x
+    if (INTO) {
+      // the page's trials are of a body that names no count (dev.ts, into): one that names its own is shown as built alone
+      for (const way of giant.into === null ? ['built', 'low', 'late'] : ['built']) {
+        const f = await page.evaluate(([w, c, k, e]) => window.bigDev.into(w, c, k, e), [way, INTO.card, INTO.kept, INTO.every]);
+        const s = await page.evaluate(([m, px, g, n, room]) => window.bigDev.strip(m, px, 1, g, n, 1, room, true), [f.moments, pxPerL, GROUND, INTO.perRow, FALL_ROOM]);
+        const out = `${OUT}/into-${way}-${name}-1x.png`;
+        const sha256 = save(out, s.url);
+        facts.push({ file: out, window: name, body: giant.id, into: way, card: INTO.card, kept: f.kept, keys: f.keys, every: f.every, recovery: f.recovery, opening: f.opening, leftOut: f.leftOut, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: INTO.perRow, cellW: s.cellW, cellH: s.cellH, labels: f.moments.map((m) => m.label), frames: s.frames, sha256 });
+        console.log(`big still: ${out}  ${s.width}x${s.height}  the recovery of ${INTO.card} into the opening, ${way}: ${f.moments.length} cells, one every ${f.every} ticks (the recovery ${f.recovery}, the opening ${f.opening}, ${f.kept} of ${f.keys} keys kept, the keys left out ${f.leftOut} ticks)`);
+      }
+    }
+    // --into-all: of every giant of an entered pack, its added attack's recovery into the opening key by key, as built (dev.ts, giants, intoKeys), a strip each at 1x
+    if (INTO_ALL) {
+      const all = await page.evaluate(() => window.bigDev.giants());
+      const can = all.filter((g) => g.entered && (!INTO_ALL.lands || INTO_ALL.lands.includes(g.pack)));
+      console.log(`big still: ${name}: --into-all: the page holds ${all.length} giants of two attacks; drawn ${can.length}; not drawn: ${all.filter((g) => !can.includes(g)).map((g) => `${g.look} (${g.entered ? 'its land not asked' : `the pack ${g.pack} does not stand`})`).join(', ') || 'none'}`);
+      // the door loads of a pack only the groups the level's bodies lie in: each giant is asked for by name (dev.ts, besideEnter), then none stands beside
+      await page.evaluate(([l]) => window.bigDev.beside(l), [can.map((g) => ({ look: g.look, dx: 0, dy: 0, state: 'rest' }))]);
+      const brought = await page.evaluate(() => window.bigDev.besideEnter());
+      await page.evaluate(() => window.bigDev.beside([]));
+      console.log(`big still: ${name}: --into-all: brought into the picture memory: ${brought.length} bodies`);
+      mkdirSync(at(`${OUT}/into-all`), { recursive: true });
+      for (const g of can) {
+        await page.evaluate(([l]) => window.bigDev.pick(l), [g.look]);
+        const f = await page.evaluate(([o]) => window.bigDev.intoKeys(o), [INTO_ALL.open]);
+        const s = await page.evaluate(([m, px, gr, n, room]) => window.bigDev.strip(m, px, 1, gr, n, 1, room, true), [f.moments, pxPerL, GROUND, f.moments.length, FALL_ROOM]);
+        const out = `${OUT}/into-all/${g.look}-${name}-1x.png`;
+        const sha256 = save(out, s.url);
+        facts.push({ file: out, window: name, body: g.look, part: g.part, land: g.pack, intoAll: true, card: f.card, prefix: f.prefix, keys: f.keys, before: f.before, closing: f.closing, closingTicks: f.closingTicks, named: f.named, recovery: f.recovery, opening: f.opening, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: f.moments.length, cellW: s.cellW, cellH: s.cellH, labels: f.moments.map((m) => m.label), frames: s.frames, sha256 });
+        console.log(`big still: ${out}  ${s.width}x${s.height}  ${g.look}: the recovery of ${f.card} (${f.keys} keys, ${f.before} shown in its ${f.recovery} ticks) into the opening (${f.opening} ticks, ${f.closing} keys of the recovery in its last ${f.closingTicks}), ${f.moments.length} cells`);
+      }
+      // the fight's own body is the page's again
+      await page.evaluate(([l]) => window.bigDev.pick(l), [giant.id]);
+    }
     // (the clip of the wide window, or of the one window named: a ride begun in that window's own shape)
     if (clipS > 0 && (name === 'wide' || names.length === 1)) {
       const dir = name === 'wide' ? `${OUT}/clip` : `${OUT}/clip-${name}`;
@@ -424,7 +564,7 @@ try {
           // the key the body's code named for the item its painter was handed in this frame (dev.ts, painted); null where it was not painted
           const l0 = window.bigDev.painted();
           // with the sink's own `now` of that call: a frame in which the body was not painted carries the `now` of the frame before
-          const key = l0 && l0.key ? { key: l0.over ? `${l0.key} + ${l0.over}` : l0.key, now: l0.now } : null;
+          const key = l0 && l0.key ? { key: l0.over ? `${l0.key} + ${l0.over}` : l0.key, now: l0.now, facing: l0.facing, side: l0.side } : null;
           return { url, now: `${f ? `${f.phase} ${f.attack}` : 'no fight'}${part}`, tick: f ? f.tick : w0 ? w0.tick : -1, at, cut, key };
         }, [SAYS, clipBox, pxPerL, width, height, clipFace]);
         // where the body stands in each frame (the window follows the knight): the proof's strip is cut about it
@@ -448,7 +588,7 @@ try {
   }
   if (probeS <= 0 && keysS === 0) {
     const pack = JSON.parse(readFileSync(at(`${PACK_DIR}/la1/pack.json`), 'utf8'));
-    writeFileSync(at(`${OUT}/FACTS-${TAG}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, wall: WALL, fight: ELITE ? null : FIGHT, elite: ELITE || null, moment: [M_PHASE, M_ATTACK, M_SHARE], nth: NTH, seen: seenSaid, topStrip: SEEN ? TOP : null, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
+    writeFileSync(at(`${OUT}/FACTS-${TAG}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, wall: WALL, fight: ELITE ? null : FIGHT, elite: ELITE || null, moment: [M_PHASE, M_ATTACK, M_SHARE], asBefore: AS_BEFORE, nth: NTH, seen: seenSaid, topStrip: SEEN ? TOP : null, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
   }
   console.log(`big still: ${version}, ${drawing}`);
 } finally {

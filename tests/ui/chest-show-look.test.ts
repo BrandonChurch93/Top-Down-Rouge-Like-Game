@@ -9,6 +9,7 @@
 // item has risen before the burst ends, for a chest of every count; the lists it gives are whole.
 //
 // No number of the game is typed: the windows, the boxes and the lengths below are made up for the test.
+import './fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { settings } from '../../src/data/index';

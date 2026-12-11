@@ -2,6 +2,33 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 132, THE PICTURE MEMORY: FIVE PICTURES HELD OVER A RIDE SHIP AT THEIR WIDEST DRAW, BY THE KIT'S OWN TRIM; PAINTED PIXELS MOVE, SO NOTHING IS HANDED BEFORE THE LEAD'S WORD (written 3:22 AM MT by the clock, Dec 10, 2026); nothing generated, no take, no model
+
+The lead's mail kt31, Dec 10, 2026, 2:18 AM MT: the picture memory has little room, and two cures are the kit's: (1) cap.trigger.wide and five small pieces cut to what is drawn, (2) the two tall chest ribbons kept as one; "A failing test first, the picture memory measured before and after, no painted pixel moves; if one would, stop and say so."
+
+CURE 2 IS DROPPED, nothing built: the second screens helper's answer of 3:13 AM MT (STATED by him, read in code, no probe): his binder lays only the bare ribbon (`layBareRibbons`, src/ui/binders/chest.ts); the riveted `section.strip.iron.tall` is laid after every binder in the composer (`tallKinds` of src/ui/strip-words.ts, called from src/ui/compose.ts), and rivets laid as pieces of their own at a scale that is no whole number can move a rim by a shade. By the lead's term the cure is dropped.
+
+CURE 1, by the trim the kit has had since Dec 5 (`pipeline/art/ui_kit.trim.mjs`), which cuts a picture once to the widest any of its seven windows draws it (the widest here is 3840 x 2160 for all five):
+1. THE RED, written before the cure: `assets-src/ui-kit/red/KIT 132 five pictures held over a ride ship as cut and not at their widest draw, 3 failed of 4 on b8a3a66a, before the cure.txt` (tests/world/kit/ui_kit.memory.test.ts).
+2. `pipeline/art/ui_kit.trim.mjs`: `HELD_OVER`, the five files, spread into `BESIDE_THE_BASE`; and `--only <files>`, which writes the rows of the named files alone into the plan as it stands. A WHOLE PLAN IS NOT WRITTEN: made whole today it would move `kit/plate.boss_name.png` (1021 x 147 to 736 x 106) and drop the row of `kit/panel.frame.webp`, and neither is this round's.
+3. `node pipeline/art/ui_kit.trim.mjs --only kit/cap.trigger.wide.png kit/pips.square.empty.webp kit/pips.square.filled.webp kit/cap.small.webp kit/flourish.rule.png`, `python3 assets-src/ui-kit/trim/make.py`, `node pipeline/art/ui_kit.lossless.mjs`, `python3 tests/ui/fit/part-edges.py` (the helper's tool, no hand in it), `node pipeline/art/ui_kit.mjs --take` (THE PACK, a commit of its own, public/assets/ui alone).
+
+| file | as cut | at its widest draw | by |
+|---|---|---|---|
+| kit/cap.trigger.wide.png | 1405 x 462 | 312 x 102 | the height of a plate, loadout/focus_ride_out_computer_t150 |
+| kit/pips.square.empty.webp | 236 x 239 | 40 x 40 | buy_confirm/single_purchase_computer |
+| kit/pips.square.filled.webp | 236 x 238 | 40 x 40 | buy_confirm/upgrade_rank_computer |
+| kit/cap.small.webp | 386 x 208 | 190 x 103 | remap_keys/controller_caps_nintendo_computer_t150 |
+| kit/flourish.rule.png | 1185 x 72 | 791 x 48 | credits/first_viewing_computer |
+
+MEASURED: 3,709,160 B loaded as cut, 370,248 B after (3,338,912 fewer). `node pipeline/art/ui_kit.mjs --check`: 257 parts on 255 pictures, 7 by code, 0 lacking, 260 files, 28,969,083 B, whole. `node pipeline/art/ui_kit.trim.mjs --check`: 60 trimmed pictures, 115,908 places, no box moved, whole. The memory test: 4 passed of 4. The base table does not move (133 files, 59,826,956 B). `node src/app/doorways/picture-memory.mjs --check` (the keeper's tool, and it says FAIL before and after for a file that is his: "pipeline/PICTURE-MEMORY.tsv is not current: make it again"): peak 293.7 MB of 300 before, 289.6 MB after (the pictures marked over 22.3 to 19.0, the kept bytes of the let-go files 19.5 to 18.8); played 248.5 of 290, unmoved. These are this head's figures (main c0a13e39), not the 298.4 of the lead's mail, which is of a newer head.
+
+LEFT OUT, my pick: `tooltip.pointer` (207,452 B loaded). Its `rotate` is not among the parts the composer turns today (`TURNING_PARTS`, src/ui/compose.ts), so what the plan would read as its widest draw is not what a turned pointer will be.
+
+PAINTED PIXELS MOVE, MEASURED by `assets-src/ui-kit/proof_memory.py` on the game's own stills, the red's commit 06c55184 against the pack's 1398b8c1: 16 pairs of stills, every one differs, 146,369 px in all; the most in one still 17,636 px (Upgrades, the sideways phone), the largest step of a channel 158 of 255 (the trigger cap, the iPad, Text 150). On the sideways phone the panel of Buy confirm covers every pip (no px of that still differs), so Upgrades stands in that cell. BY EYE, mine and not a judgement of Brandon's: as cut, the thin gold rim inside the caps is drawn from many px a px of the screen and sparkles and steps; at the widest draw it is an even, slightly dimmer line; shapes and letters stand where they stood. The sheet, NOT JUDGED: `proof/Dusk Knight - five pictures held over a ride as cut and at their widest draw, four windows, not judged - 1920x2086.png`.
+
+SO THE CURE STOPS HERE, by the lead's own term: the branch `agent/world-kit-memory` is pushed and NOT handed in; nothing of it is measured alone.
+
 ## KIT 122: THE TITLE'S RIDER IS THE KNIGHT PAINTER'S PICTURE, WITH ITS BLEED AND WHERE IT STANDS ON EACH PAINTING; NO `least_pt` ON THE PLAIN RULE (written 8:41 PM MT by the clock, Dec 9, 2026); nothing generated by the kit, no take made, no model called by the kit
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
@@ -95,6 +122,19 @@ WHAT IS MADE, by code alone:
 | `public/assets/ui/kit/icon.guide_arrow.elite.png` | `4057ab00d6d5c54e2433a1dfcea2b126f8769f898deb05572e4be9289f56d6db` | 10,207 |
 
 NOT WRITTEN BY ME: pipeline/PICTURE-MEMORY.* (its keeper's, made anew at the join; two rows of it name the WebP that leave); a row of ASSETS.md.
+
+## KIT 131: THE TWO GLYPHS BY CODE THE LEAD KEEPS BY CODE SAY SO IN THE REGISTER, UNDER A RULING OF THEIR OWN (written 2:16 AM MT by the clock, Dec 10, 2026); no picture made or moved, nothing generated
+
+The lead's mail kt29, Dec 10, 2026, 2:04 AM MT, on the sheet of KIT 130 (`assets-src/ui-kit/proof_glyphs.py`): "icon.arrow and icon.plus are kept as drawn by code, as the five of KIT 120b; a working pick under the guard, not called finished before the look sample is approved".
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 131 the register does not say the two glyphs kept by code, 2 failed of 7 on e72b4a87, before the cure.txt` (tests/world/kit/ui_kit.kept_by_code.test.ts).
+
+WHAT IS MADE, by code alone, in the form of KIT 120b below:
+1. `pipeline/art/ui_kit.mjs`: `KEPT_GLYPHS` (the same `status` as `KEPT_BY_CODE`, `ruled` the lead's words of kt29 with their hour, `names` the two), `KEPT_RULINGS` (both lists, the oldest first) and `keptBy(name)`. The five's ruling is not laid on the two: each row says the ruling that names it. Each of the two rows of the register's `by_code` says `status`, `ruled` and `record_status` ("placeholder", the record's own word; the record is not edited). Nothing a painter reads moves.
+2. `node pipeline/art/ui_kit.mjs --take`, THE PACK, a commit of its own: 257 parts on 255 pictures, 7 by code, 260 files, 29,679,348 B (674 B more, all of the register; no picture moves). kit.json does not move.
+3. THE KEEPER'S FILES, WITH HIS YES OF 2:13 AM MT AND BY HIS TOOL ALONE (no hand in them): `npm run parts` (no row moved); `npx vitest run tests/tools/parts`: 3 failed of 63, kept as it came in `assets-src/ui-kit/red/KIT 131 the keeper's parts tests after the two glyphs are kept, 3 failed of 63 on 9b7964b3, before his tool is run.txt`; the two lines the red tests printed, `npm run parts -- --state icon:marks.plus=built icon:marks.arrow=built` and `npm run parts -- --state screen:resume_panel=built screen:codex_armoury=built`; `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts`. After it `npm run parts -- --check` exits 0 and tests/tools/parts: 8 files, 63 passed.
+
+NOT SAID BY THE WORD: that the two are finished, or that Brandon has seen them. The keeper's table counts resume_panel and codex_armoury built by the kept word; the ruling itself calls the two a working pick under the guard.
 
 ## KIT 120b: THE FIVE ROWS BY CODE THE LEAD KEEPS BY CODE SAY SO IN THE REGISTER (written 3:17 PM MT by the clock, Dec 9, 2026); no picture made or moved, nothing generated
 
