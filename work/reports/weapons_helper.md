@@ -2,6 +2,36 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## LOT AD (the keeper's deal of 7:41 AM): TWELVE OLD ROWS READ AGAINST MAIN, EACH TEST RUN ALONE (7:59 AM, clock read)
+
+Rows read whole in work/OWED.md rev 296 (2ca91935b4d88c8e9efd45ccb8581b5293090de7). Main
+567ee9a466656a93f6da0c69238ac5473a6f54e5 laid detached under GIT_NO_LAZY_FETCH=1; every file below run ALONE,
+niced, one after another, 7:41 AM to 7:58 AM (2,176 MB free the run long). No build, no page script, no whole
+list. A head is "not under main" by `git merge-base --is-ancestor` (exit 1) or, where my clone lacks the sha, by
+the API's compare of the sha against main (the count of its commits main lacks). I close none.
+O778 and O780 are two of the enemies' builder's four movers: READ and RUN alone, no hand laid on them.
+
+| Row | | The test of main, its line, the run alone | What is left |
+|---|---|---|---|
+| O778 | PART | tests/sim/integration/box-readers.test.ts l.189: 13 passed (13) (the readers); tests/sim/enemies/card-marks.test.ts l.59: 4 passed (4), and it holds the stand-in itself ("what hurts is the capsule that lies in it") | The boxes in the stand-ins' place. On main `laneStandIn` stands (src/sim/enemies/hand.ts l.55; charger.ts l.77, l.138; crow.ts l.111, l.188), the Burrower's strip is a capsule (burrower.ts l.89 to l.95, comment l.249) and the Stampede's lane hurts as a capsule with a box for its mark (src/sim/director/index.ts l.793, l.800). BUILT ON HEADS NOT MAIN: agent/enemies-boxes b00cf5153156383c28cbb89c5343ff1ed3133a25 (65 commits main lacks; the branch's head still, ls-remote) and my lent part agent/weapons_helper-lanebox f4903e0bbb56ca48f92f2bd4ee781fd92e534f1a (exit 1; tests/sim/director/stampede-lane-box.test.ts no file of main). |
+| O780 | PART | (1) tests/sim/enemies/site-box.test.ts l.28: 12 passed (12); box-readers.test.ts 13 passed (13); `waveDamageMult` is called on main (src/sim/enemies/index.ts l.847, READ) | burrower.ts l.131 knows a strip by `kind === 'capsule'` still (it goes with the strip laid as a box); skirmisher.ts l.290, l.316 as their owner said (own shots alone). tests/sim/enemies/box-readers-held.test.ts is no file of main (28f3b4ba exit 1). Built on agent/enemies-boxes b00cf515, not main. |
+| O789 | PART | tests/world/bodies/page-rows.test.ts l.16 to l.27: 4 passed (4): the dev page rides its window's cap row, both phones the row phone, every run of still.mjs | The other tools: tests/world/bodies/page-rows-all-tools.test.ts stands on agent/pipeline_builder-o789 9be17e29503772d72395c51e543bcfededd7300d (5 commits main lacks), no file of main; its owner takes it under his next head. |
+| O1069 | PART | tests/app/teach-flow.test.ts l.44 and l.103: 26 passed (26) | The finger's ride on the built page (the capture's), the played checks on the handed sha (K1's), the lesson's key against the data's text in the save (offered, not asked): no test of main holds any. The owner's tip of rev 274, e9683e01, is not under main (154 commits main lacks). |
+| O1218 | NONE | tests/doorways/rights.test.ts l.19: 5 passed (5) (every font its licence file beside it) | The row Licences is not built on main: no word licence or license in src/data/text.json (rg, 0), the word in src/app/doorways/rights.mjs and its .d.mts alone. Nothing to fail until it is built. |
+| O1242 | PART | tests/world/bodies/ice-mark-proof.test.ts l.46: 5 passed (5); tests/world/bodies/ice-turn-proof.test.ts l.29: 5 passed (5) | The turn's record made anew by window: BUILT ON A HEAD NOT MAIN, ec9960018b50b9c42ff475c3fcc93d6c4bbd434f (7 commits main lacks; agent/world-bodies-hold-end stands at f1fbd113 now, 43 commits main lacks). Brandon has seen none of it. |
+| O1281 | PART | tests/ui/paint-card.test.ts l.66 and l.124: 9 passed (9); tests/ui/ride-list.test.ts: 30 passed (30), fifteen minutes alone (7:41:54 to 7:57:02 AM) | The named fault (a picture freed and drawn again is not freed a second time, a long ride's holding climbs): no test of main holds it. tests/app/ride-memory-check.mjs is a page script: NOT RUN. |
+| O1477 | PART | tests/world/bodies/big/standard.test.ts l.64, l.219, l.243: 33 passed (33), no red here (floor reader 9's two reds were pictures his clone lacked) | The stronger standard: in no pack until a scene shows the stronger form (the test's own comment l.62). |
+| O1487 | PART | tests/world/kit/ui_kit.element_marks.test.ts l.35 to l.56: 3 passed (3) (the kit's half, on main now) | The binder's half: src/ui/binders/results.ts l.1257 hides the picture still (`else if (k.picture !== undefined && !ITEM_IDS.has(shown)) k.hidden = true;`, moved from l.1211), l.525 "NOT BUILT HERE"; its comment l.1256 says hold "menus", stale. |
+| O1534 | NONE | Of main and green, none holds what is left: tests/world/bodies/heavy.test.ts 19 passed (19); keys.test.ts 71 passed, 20 skipped (91); tests/world/sheets/held.test.ts 3 passed (3) | The armour's mean colour and the walk at the iPad and the sideways phone: BUILT ON A HEAD NOT MAIN, 0ada503bb603299f83697e4ad16e1716c6068d42 (agent/world-bodies-hold-end; 6 commits main lacks; its names by the API: armour-colour.json, armour-colour.py, three sheets, two measures); assets-src/body-la1-ogre-knight-elite/armour-colour.json is no file of main (ls). |
+| O1607 | PART | tests/world/bodies/outline-judge.test.ts l.34: 25 passed (25); tests/world/bodies/sapper.test.ts l.47 to l.104: 7 passed (7) | The blast's keys: tests/world/bodies/keys.test.ts l.23 `BLAST_OWED` names body-la1-siege-sapper still, and sapper.test.ts l.104 holds that nothing is laid at the blast while they are owed. A painter's hand-in. |
+| O1615 | PART | tests/world/sheets/title-rider-stands.test.ts l.189 (no coarser than the painting), l.203 and l.207 (THE PIN): 14 passed (14); tests/lands/look/title-rider-px.test.ts l.146: 4 passed (4). d550e7fd, b22cf787, ab47e34b are each under main (exit 0); no row of the rider in tests/tools/skips.list.ts (rg) | "Hangs clear of the ground": no expect holds it (title-rider-px.test.ts l.177 prints the figure alone); a look on a still of main and a real device, its owner's. |
+
+NOT RUN: the whole npm test, a build, tests/app/ride-memory-check.mjs, any page.
+
+K1's line of 7:42 AM (the lead's pr90): I have made no commit and no merge at GitHub itself; every commit of mine
+is made on this seat. MEASURED: `git config user.name` and `user.email` read Brandon Church and his noreply
+address, and a8a354fc carries them as author and committer both (`git log -1 --format`). No answer owed.
+
 ## LOT Y (the keeper's deal of 7:32 AM, the lead's pm267 (a)): TWELVE ROWS THAT WAIT ON THE LEAD'S RULING, EACH WITH THE PLAN'S LINE AND A PROPOSED RULING (7:38 AM, clock read)
 
 Rows read whole in work/OWED.md rev 296 (2ca91935b4d88c8e9efd45ccb8581b5293090de7, by the API). The plan and the
