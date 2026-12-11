@@ -62,12 +62,20 @@ const REPORT = 'work/reports/someone.md';
 
 const scratch: string[] = [];
 afterAll(() => { for (const dir of scratch) rmSync(dir, { recursive: true, force: true }); });
+/** The word of git's setting that bars a fetch of what a clone does not hold. */
+const NO_FETCH = 'GIT_NO_LAZY_FETCH';
+/**
+ * This machine's settings without that word: the shell a seat runs this file from may hold it (the prober's
+ * road has every seat export it), and the one call that may fetch must not take it from there (his red of
+ * Dec 11, 2026, 8:30 AM MT: 23 of 24 with the word exported, the clone's checkout stopped at its first blob).
+ */
+const unbarred = () => Object.fromEntries(Object.entries(process.env).filter(([key]) => key !== NO_FETCH));
 /** A call of git in a folder, with no fetch for what the clone does not hold and under no setting of this machine's user. */
 const call = (bar: boolean) => (cwd: string, ...words: string[]) => execFileSync('git', ['-c', 'user.name=a test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', '-c', 'protocol.file.allow=always', ...words], {
-  cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...(bar ? { GIT_NO_LAZY_FETCH: '1' } : {}), GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null', GIT_TERMINAL_PROMPT: '0' },
+  cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...unbarred(), ...(bar ? { [NO_FETCH]: '1' } : {}), GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null', GIT_TERMINAL_PROMPT: '0' },
 }).trim();
 const git = call(true);
-/** The one call that may fetch: the making of the cut clone itself, which asks its origin for the files it writes out. */
+/** The one call that may fetch, whatever the shell holds: the making of the cut clone itself, which asks its origin for the files it writes out. */
 const gitMaking = call(false);
 const put = (root: string, path: string, words: string) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), words); };
 const commit = (root: string, what: string) => { git(root, 'add', '-A'); git(root, 'commit', '-q', '-m', what); return git(root, 'rev-parse', 'HEAD'); };
