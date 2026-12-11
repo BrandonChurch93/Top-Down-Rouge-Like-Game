@@ -825,6 +825,67 @@
         }
       }
     },
+    "kit/banner.save.png": {
+      "of": "assets-src/ui-kit/original/redraw/banner.save.plate.png",
+      "of_sha256": "ab3f3ccfa1d2c8a3f2c23a4fa325fc2a7be129781e47d3953623a30e531ba5e0",
+      "from": [
+        1337,
+        285
+      ],
+      "scale": 1.4742199008972812,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "main_menu/cannot_save_not_approved_upright_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          1307,
+          94
+        ],
+        [
+          1337,
+          124
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          285,
+          285
+        ]
+      ],
+      "size": [
+        124,
+        285
+      ],
+      "short": 64,
+      "rows": {
+        "banner.save": {
+          "caps": [
+            30,
+            30
+          ],
+          "clear_from": [
+            14,
+            14
+          ],
+          "run": 64
+        }
+      }
+    },
     "kit/bar.boss.notch.webp": {
       "of": "assets-src/ui-kit/original/bar.boss.notch.notch.webp",
       "of_sha256": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
