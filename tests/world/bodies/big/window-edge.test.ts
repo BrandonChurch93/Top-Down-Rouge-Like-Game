@@ -7,7 +7,9 @@
 // of that window's shape; its stretches follow one another without a gap and add up to the fight's steps and to
 // its steps outside; the fight's least distance is the least of its stretches'; a stretch says steps outside
 // exactly where its least distance is not inside; and the wide reading of the first level is of the STORED ride
-// (its sha256 is the file's under replays/).
+// (its sha256 is the file's under replays/); and every reading says its ride was played whole and equal to its
+// own checkpoints and end, which the tool requires before it reads (a ride that does not is refused: Dec 11, 2026,
+// two rides of an older data hash were first read short of their end and mailed as measured).
 // NOT HELD: that the rules read today say the same (the tool is run again by the line each reading carries: a
 // whole ride through the rules, too long for this list); anything of an own ride's file, which is not committed.
 // No number of the game is typed.
@@ -24,7 +26,7 @@ const SHAPE_SLACK = 1 / 1000;
 
 interface Least { step: number; edge: string; px: number; l: number }
 interface Stretch { word: string; card: string; from: number; to: number; steps: number; outside: number; least: Least }
-interface Reading { replay: string; replaySha256: string; again: string; window: { width: number; height: number }; look: string; fight: number; viewL: { w: number; h: number }; steps: number; outside: number; least: Least; stretches: Stretch[] }
+interface Reading { replay: string; replaySha256: string; playedEqual: { steps: number; checkpoints: number }; again: string; window: { width: number; height: number }; look: string; fight: number; viewL: { w: number; h: number }; steps: number; outside: number; least: Least; stretches: Stretch[] }
 
 const kept = PARTS.map((part) => ({ part, file: JSON.parse(readFileSync(resolve(ROOT, 'assets-src', part, 'proof/window-edge.json'), 'utf8')) as { windows: Record<string, Reading> } }));
 
@@ -63,12 +65,23 @@ describe('THE FEET OF A BIG BODY AGAINST THE WINDOW\'S EDGES: THE READINGS KEPT 
     for (const { part, file } of kept) for (const [name, r] of Object.entries(file.windows)) {
       if (!r.replay.startsWith('replays/')) continue;
       expect(existsSync(resolve(ROOT, r.replay)), `${part} ${name}: ${r.replay}`).toBe(true);
-      expect(createHash('sha256').update(readFileSync(resolve(ROOT, r.replay), 'utf8')).digest('hex'), `${part} ${name}`).toBe(r.replaySha256);
+      const text = readFileSync(resolve(ROOT, r.replay), 'utf8');
+      expect(createHash('sha256').update(text).digest('hex'), `${part} ${name}`).toBe(r.replaySha256);
+      const ride = JSON.parse(text) as { steps: number; checkpoints: unknown[] };
+      expect(r.playedEqual, `${part} ${name}`).toEqual({ steps: ride.steps, checkpoints: ride.checkpoints.length });
       stored += 1;
     }
     for (const part of ['body-la1-giant-boar-raider', 'body-la1-siege-breaker-ogre']) {
       expect(kept.find((k) => k.part === part)!.file.windows['wide']?.replay.startsWith('replays/'), part).toBe(true);
     }
     expect(stored).toBeGreaterThanOrEqual(2);
+  });
+
+  it('every reading says its ride was played whole and equal, and its last stretch ends inside the ride', () => {
+    for (const { part, file } of kept) for (const [name, r] of Object.entries(file.windows)) {
+      expect(r.playedEqual.steps, `${part} ${name}`).toBeGreaterThan(0);
+      expect(r.playedEqual.checkpoints, `${part} ${name}`).toBeGreaterThan(0);
+      expect(r.stretches[r.stretches.length - 1]!.to, `${part} ${name}`).toBeLessThanOrEqual(r.playedEqual.steps);
+    }
   });
 });

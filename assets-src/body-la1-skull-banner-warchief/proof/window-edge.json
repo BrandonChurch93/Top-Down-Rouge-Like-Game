@@ -4,6 +4,10 @@
   "wide": {
    "replay": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
    "replaySha256": "385bbdc074f45d938f4ec81c58e8895034964e8a4cdbd5ae08bfb607f64cadc8",
+   "playedEqual": {
+    "steps": 43559,
+    "checkpoints": 132
+   },
    "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --window wide --parts 2:body-la1-skull-banner-warchief",
    "window": {
     "width": 1920,
@@ -549,6 +553,10 @@
   "phoneUpright": {
    "replay": "out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json",
    "replaySha256": "a58f71ea5d342fa47ff5d6b3740eea5b73ea630cb5df5e5176ab963a6be494ca",
+   "playedEqual": {
+    "steps": 43825,
+    "checkpoints": 132
+   },
    "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --window phoneUpright --parts 2:body-la1-skull-banner-warchief",
    "window": {
     "width": 1179,

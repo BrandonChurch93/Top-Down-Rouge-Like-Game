@@ -4,6 +4,10 @@
   "wide": {
    "replay": "replays/la1-1-all-seed-0.json",
    "replaySha256": "fca3ef480c481440b3919b61277eb04eee603f49b2adc787ef276b88d48bbf2d",
+   "playedEqual": {
+    "steps": 39357,
+    "checkpoints": 124
+   },
    "again": "node src/world/bodies/big/dev/window-edge.mjs --replay replays/la1-1-all-seed-0.json --window wide --parts 0:body-la1-giant-boar-raider,1:body-la1-siege-breaker-ogre",
    "window": {
     "width": 1920,
@@ -397,6 +401,10 @@
   "ipad": {
    "replay": "out/work/giants/part/la1-1-all-seed-20261202-ipad.json",
    "replaySha256": "ba9ac5c1d902bc805875f2b1d78d1d9575ada4acff83198592ec2d6b84f17565",
+   "playedEqual": {
+    "steps": 39372,
+    "checkpoints": 120
+   },
    "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-ipad.json --window ipad --parts 0:body-la1-giant-boar-raider,1:body-la1-siege-breaker-ogre",
    "window": {
     "width": 2048,
@@ -942,6 +950,10 @@
   "phoneSideways": {
    "replay": "out/work/giants/part/la1-1-all-seed-20261202-phone-sideways.json",
    "replaySha256": "7a9e7cd1c2ca2ad1e7e27af5b4598198602a0b8eba21ef3f641b6d09fe5c27a7",
+   "playedEqual": {
+    "steps": 39473,
+    "checkpoints": 123
+   },
    "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-sideways.json --window phoneSideways --parts 0:body-la1-giant-boar-raider,1:body-la1-siege-breaker-ogre",
    "window": {
     "width": 2556,
@@ -1506,6 +1518,10 @@
   "phoneUpright": {
    "replay": "out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json",
    "replaySha256": "b6255285b91170abb88284f1b994801cb0f3e9a501cda39ef48de0fe303324ef",
+   "playedEqual": {
+    "steps": 39633,
+    "checkpoints": 123
+   },
    "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --window phoneUpright --parts 0:body-la1-giant-boar-raider,1:body-la1-siege-breaker-ogre",
    "window": {
     "width": 1179,
