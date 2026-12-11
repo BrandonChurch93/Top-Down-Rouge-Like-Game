@@ -57,6 +57,7 @@ import { GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily } from './inputs/ga
 import { bound, ownKeys } from './inputs/keyboard';
 import type { Deed, Step } from '../ui/road';
 import { ENDING_SEEN, NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
+import { reasonForm } from './paused-reason';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
 import { momentData, partsData, restData, stageData } from './hand-moment/data';
@@ -1559,6 +1560,20 @@ export function createCore(options: CoreOptions): Core {
     const scope = scopeNow();
     return scope === undefined || troubleNow() !== undefined ? null : SCOPE_MOMENT[scope];
   }
+  /**
+   * A press on a row of the Save group that takes none over a paused ride (the keeper's row O2852;
+   * game-plan/rulings/LR508.md l.23 (h): "On the sideways phone it is not drawn: a tap on a dead button, or the
+   * focus on it, shows it"): the form composed with that row's reason is shown, where this window's family holds
+   * one (src/app/paused-reason.ts). The press itself is not taken. Only over a paused ride: the dead rows of a
+   * page that reads only have their banner for a reason (rule DR as LR500 changes it, LEAD-RULINGS.md l.445).
+   * The form stands until the group is opened anew or the other dead row is pressed, as the "copied" line does.
+   */
+  function askReason(control: string): void {
+    if (!aside || menu.id !== SETTINGS) return;
+    const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
+    const form = reasonForm(control, `${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`, menu.moment, held);
+    if (form !== null) menu = at(SETTINGS, form);
+  }
   /** The moment of a group of the Settings that this window's family has a layout of; null when it has none. */
   function settingsMoment(group: string): string | null {
     const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
@@ -1985,7 +2000,8 @@ export function createCore(options: CoreOptions): Core {
       if (offer !== null) return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
       // A row that opens a screen: Remap keys, Import, Delete, the Credits. Import and Delete take no press over a paused run.
       const opens = SETTINGS_OPENS[control];
-      if (opens !== undefined) return (aside || readsOnly()) && NOT_IN_RUN.includes(control) ? 'none' : openTo(opens, undefined, true, undefined);
+      if (opens !== undefined && (aside || readsOnly()) && NOT_IN_RUN.includes(control)) { askReason(control); return 'none'; }
+      if (opens !== undefined) return openTo(opens, undefined, true, undefined);
       // Export, the Settings' own: the code of the account as the page holds it, handed over as the banner's is
       // (exact-rules l.131, H7: "Settings says what is available and can export the in-memory account snapshot";
       // l.133, H8). A page that reads only exports nothing (l.129, H6), and a page with no save has no code.
