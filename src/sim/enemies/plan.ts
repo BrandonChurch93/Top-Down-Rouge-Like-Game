@@ -1,7 +1,7 @@
 // The values the plan words in prose, read through the typed views of src/data/ (proseNumber, proseNumbers).
 // Every such read of the enemies goes through this file.
 import { pickWord, proseNumber, proseNumbers, settingNumber } from '../../data/index';
-import { COUNT_WORDS, ORDER_WORDS, cardOf } from './reads';
+import { num } from './reads';
 
 const READS = {
   flank_near_L: () => proseNumber('flank_near_L'),
@@ -69,19 +69,12 @@ export const SHOVE_CARD = 'Shield Shove, Heavy Shieldbearer';
 /**
  * The Shield Shove's cap (ENEMIES-behaviours.md l.167, the card's When: "one active, with a second allowed
  * from LA6 onward only on a different rider approach angle"; the lead's en33 of Dec 10, 2026, point 2): the
- * count through the early lands, the count from the later land on, and that land.
- * PICK (ENEMIES-behaviours.md l.167; the data names no measure of this sentence, as it names the Hook's in
- * the prose view and the hands' in behaviourAttacks: cap, capLater, capLaterFromLand): the three are read at
- * their places in the card's own sentence, a count in words as the land rules read theirs (./reads.ts,
- * COUNT_WORDS). To undo: the data's named measures here, asked of the data's builder.
+ * count through the early lands, the count from the later land on, and that land. The data's three named
+ * measures of the sentence, in the hands' view behaviourAttacks (`cap`, `capLater`, `capLaterFromLand`; the
+ * data's builder's c13dbf19, asked by me on Dec 10, 2026): no place in a sentence is read here.
  */
 export function shoveCap(): { cap: number; later: number; fromLand: number } {
-  const m = /(\w+) active, with a (\w+) allowed from LA(\d+) onward/.exec(cardOf(SHOVE_CARD).fields['When']?.raw ?? '');
-  const cap = COUNT_WORDS.findIndex((w) => w === m?.[1]);
-  const later = ORDER_WORDS.findIndex((w) => w === m?.[2]);
-  const fromLand = Number(m?.[3]);
-  if (cap < 0 || later < 0 || !Number.isInteger(fromLand)) throw new Error(`The card "${SHOVE_CARD}" names no cap in its When`);
-  return { cap, later, fromLand };
+  return { cap: num(SHOVE_CARD, 'cap'), later: num(SHOVE_CARD, 'capLater'), fromLand: num(SHOVE_CARD, 'capLaterFromLand') };
 }
 
 /**
