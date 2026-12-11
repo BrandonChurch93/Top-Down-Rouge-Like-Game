@@ -607,8 +607,8 @@
     },
     {
       "file": "kit/button.small.gold.png",
-      "bytes": 172984,
-      "sha256": "09c79391c85703306d295a1e1fc82253d2f13ef1c702bf798f185e2cf7e3fade",
+      "bytes": 48796,
+      "sha256": "72fd5154959d4bd75c30754bccdecd8d3e5caa957e623d24df05692fa7d600f9",
       "hold": "run"
     },
     {
@@ -1669,8 +1669,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 402538,
-      "sha256": "49ac7033e8f7eddf50c3480bd044cc8c08f71f22bda79f568666dbf1c259fc27"
+      "bytes": 402647,
+      "sha256": "4d38c7cdbb576c2593d54f6941b73bed68283aed025b85c3c309f90fb1ea8b51"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -2516,7 +2516,7 @@
       "sheet": 62,
       "x": 0,
       "y": 0,
-      "w": 1146,
+      "w": 262,
       "h": 172,
       "from": [
         "assets-src/ui-kit/original/redraw/button.small.gold.normal.png"

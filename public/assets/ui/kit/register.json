@@ -2163,13 +2163,13 @@
     "button.small.gold": {
       "file": "kit/button.small.gold.png",
       "size": [
-        1146,
+        262,
         172
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1146,
+        "w": 262,
         "h": 172
       },
       "kind": "plate",
@@ -2177,7 +2177,7 @@
         99,
         99
       ],
-      "run": 948,
+      "run": 64,
       "clear_from": [
         13,
         12
@@ -2195,6 +2195,7 @@
           "layout": "banish_confirm/banish_carried_ipad",
           "how": "composed"
         },
+        "short": 64,
         "before": {
           "caps": [
             110,
@@ -2206,7 +2207,7 @@
             13
           ]
         },
-        "says": "made of 1278 x 192 px at 1146 x 172: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1278 x 192 px at 262 x 172: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/button.small.gold.normal.png",
       "asked_by": [
