@@ -52,6 +52,9 @@
 // Swarmer Hook's count). The clause is the last of each ride and is expected to fail; when the cure lands
 // it goes green, the expectation goes red, and the word `fails` is taken off it. The land a second may
 // stand from is read from the card's own words. How many stood at once is printed.
+// TURNED (Dec 11, 2026, the enemies' builder, by R47 and R53, on the join of this file's line with his b00cf515,
+// the head that holds the cure of O2718, the Shield Shove's own cap): the clause is plain, and its row is out
+// of tests/tools/skips.list.ts. MEASURED on that join before the turn: "Expect test to fail" on each ride.
 // NOT HELD HERE: the second "on a different rider approach angle" from that land on; the guard (l.163:
 // the `GuardArc`, the half damage from the front, "guard down" in the recovery); "class-table push" (in
 // how many recoveries the body was moved is printed); "No forced rider movement"; that the knight who
@@ -410,7 +413,7 @@ describe.each(RIDES)(`the Shield Shoves of ${ID} beside a knight who $how, seed 
     expect(run.faults).toEqual([]);
   });
 
-  it.fails('EXPECTED FAIL O2718 (the lead\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; the row by the keeper\'s mail of 10:10 AM MT; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', () => {
+  it('CURED O2718, an expected failure until the enemies\' builder\'s b00cf515 (the lead\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; the row by the keeper\'s mail of 10:10 AM MT; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', () => {
     expect(watcher.most).toBeLessThanOrEqual(ONCE);
   });
 });

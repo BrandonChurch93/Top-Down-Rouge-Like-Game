@@ -120,6 +120,11 @@
 // first step it is not held.
 // On the cure each reports "Expect test to fail": that is the cure's green, and `it.fails` then turns to
 // `it` in the head that carries it.
+// TURNED (Dec 11, 2026, the enemies' builder, by R47 and R53, on the join of this file's line with his b00cf515,
+// the head that holds the three cures (src/sim/enemies/index.ts: `separate`, `holdStrikes`, `holdGap`):
+// the three are plain clauses, and their rows are out of tests/tools/skips.list.ts. MEASURED on
+// that join before the turn: each reported "Expect test to fail"; the stage met 30 pairs closer than the
+// separation keeps them, 85 bodies of an event and 47 bodies in a strike with a live hazard at its layings.
 // THE STAGE (added Dec 10, 2026, 1:36 PM MT, a fault of my own design set right: the four rides met (a)
 // on one ride alone, by one Phial, and under another seat's cure that ride changed and met none, so the
 // expected failure passed with the fault uncured). A fifth ride, the first level on the bed's first seed,
@@ -856,8 +861,8 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
     });
   });
 
-  const EXPECTED = 'EXPECTED FAIL (the lead\'s ruling ct65 of Dec 10, 2026, 1:16 PM MT, on LR80; the keeper\'s row not yet numbered; the cure is the enemies\', in src/sim/enemies/index.ts';
-  const EVENT = 'EXPECTED FAIL (the lead\'s ruling ct69 of Dec 10, 2026, 1:57 PM MT, on LR80 and BALANCE.md l.325; the keeper\'s row not yet numbered; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, `holdGap`, and stands on the cure of (a), `separate`, too)';
+  const EXPECTED = 'CURED, an expected failure until the enemies\' builder\'s b00cf515 (the lead\'s ruling ct65 of Dec 10, 2026, 1:16 PM MT, on LR80; the keeper\'s row not yet numbered; the cure is the enemies\', in src/sim/enemies/index.ts';
+  const EVENT = 'CURED, an expected failure until the enemies\' builder\'s b00cf515 (the lead\'s ruling ct69 of Dec 10, 2026, 1:57 PM MT, on LR80 and BALANCE.md l.325; the keeper\'s row not yet numbered; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, `holdGap`, and stands on the cure of (a), `separate`, too)';
   /** The first finds of a clause on each of the four rides and on the stage, each with its ride. */
   const all = (of: (seen: Seen) => readonly string[], staged: readonly string[]): string => [...RIDES.map((ride) => ({ level: ride.level, seed: ride.seed, said: of(ride.seen) })), { level: STAGE.level, seed: STAGE.seed, said: staged }]
     .flatMap((ride) => ride.said.slice(NONE, SAID).map((line) => `${ride.level}, seed ${ride.seed}, ${line}`)).join('\n');
@@ -892,15 +897,15 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
     expect(first(watch.beats), 'the beats').toBe('');
   });
 
-  it.fails(`${EXPECTED}, \`separate\`): (a) "the enemy-to-enemy separation moves no frozen body": on the four rides a frozen body in no part of a card, and on the stage every body it froze, with no push waiting on it, stands after the move where it stood`, () => {
+  it(`${EXPECTED}, \`separate\`): (a) "the enemy-to-enemy separation moves no frozen body": on the four rides a frozen body in no part of a card, and on the stage every body it froze, with no push waiting on it, stands after the move where it stood`, () => {
     expect(all((s) => s.crowd, STAGE.seen.crowd)).toBe('');
   });
 
-  it.fails(`${EXPECTED}, the strike of a card): (b) "a frozen body lands no strike": on the four rides and on the stage no hit on the knight names a body that stands frozen on that step with an attack that is no touch`, () => {
+  it(`${EXPECTED}, the strike of a card): (b) "a frozen body lands no strike": on the four rides and on the stage no hit on the knight names a body that stands frozen on that step with an attack that is no touch`, () => {
     expect(all((s) => s.struck, STAGE.watch.struck)).toBe('');
   });
 
-  it.fails(`${EVENT}: "the body of an event is what its class says, a regular for LR80": on the stage a body of an event it froze, with no push waiting on it, stands after the move where it stood`, () => {
+  it(`${EVENT}: "the body of an event is what its class says, a regular for LR80": on the stage a body of an event it froze, with no push waiting on it, stands after the move where it stood`, () => {
     expect(STAGE.seen.ring.slice(NONE, SAID).join('\n')).toBe('');
   });
 
