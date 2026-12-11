@@ -1925,6 +1925,21 @@ function quakeGap(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Ki
   }
 }
 
+
+/**
+ * Lingering ground of the boss, which a Rise again leaves lying (ENEMIES-bosses.md l.196; LR34; the lead's
+ * ruling of Dec 11, 2026, 2:14 PM MT: "A floor that burns on the clock of lingering ground is lingering
+ * ground; the plan keeps it and takes only its hurt, for the safety window; attacks in flight and marks alone
+ * are cleared"): a mark that is live, stays, and lands again by a clock of its own (the contract's H3,
+ * Hazard.again `{ every }`: ENEMIES-bosses.md l.158, "one Graze at most once a second, on one shared clock").
+ * In the frame's kits one maker lays such a floor today: the Cracked Step Plates of Land 6 (breaker-la6.ts).
+ * A mark in its tell, a strike that lands once, and one that stays without that clock (a lane that is run)
+ * are none.
+ */
+function lingers(h: Hazard): boolean {
+  return h.phase === 'live' && !h.once && typeof h.again === 'object';
+}
+
 /**
  * The plain attack of a role fails the check itself (l.145 "If the plain attack itself would fail the check
  * (the knight pinned against a wall by a block), the boss takes its rest instead"): the rest of the land takes
@@ -5046,6 +5061,9 @@ const unsaid: BossModule = {
    * Wrong Foot already tripped in it stays used.
    * PICK (l.196 "returns to its rest pose"): the rest is the loop's own rest, in which the boss walks up and
    * the Ogre may be wrong-footed, from an empty log.
+   * Lingering ground stays (l.196, "Lingering pools, clouds and caltrop patches stay but cannot hurt during
+   * the safety window"; LR34; the lead's ruling of Dec 11, 2026, 2:14 PM MT, the keeper's row O3173): see
+   * `lingers`. Its hurt in the window is turned away by the rider (rider.hurt, the safety windows).
    */
   rest(state, ctx, seconds) {
     const fight = state.boss;
@@ -5063,7 +5081,7 @@ const unsaid: BossModule = {
       return;
     }
     const tick = state.clock.tick;
-    for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
+    for (const h of state.hazards) if (h.owner === 'boss' && !lingers(h)) h.phase = 'spent';
     own.hazard = -1;
     own.lee = null;
     if (fight.open) setOpen(state, ctx, fight, false, tick);

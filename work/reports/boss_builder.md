@@ -1,5 +1,69 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 156: A MOVER BY THE RULE, NO STORED RIDE MOVED. ROW O3173 (THE LEAD'S bb80 (3)): AT A RISE AGAIN THE BURNING CRACK OF THE BREAKER OF LAND 6 STAYS; THE FRAME'S REST LEAVES LINGERING GROUND LYING
+
+WRITTEN 2:38 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3173: this record's
+commit (GREEN) over 7760f7148ce79c825e47d87b375dec3984ee8026 (RED, tests alone) over dc332f41 (J 155, the
+head for the seventh). Never rebased, never forced.
+
+### THE ASK (the lead's bb80 (3), 2:14 PM)
+
+"RULED: (a) YES: the burning cracks of the Breaker of Land 6 STAY at a Rise again. A floor that burns on the
+clock of lingering ground is lingering ground; the plan keeps it and takes only its hurt, for the safety
+window; attacks in flight and marks alone are cleared. The PICK turns. (b) The roles are the boss roles
+builders to cure. YOURS: a failing test first, then the one change in your rest and the Land 6 piece, your
+own test of l.415 turned with it, on ONE head of its own; with it, whether any stored ride moves."
+
+### THE RED FIRST (7760f714, tests alone)
+
+tests/sim/boss/breaker-la6.test.ts: 3 failed, 19 passed, each of the 3 at the crack's mark found spent:
+1. (my test of l.415, turned) a Rise again leaves the burning crack lying: its mark is live, its hot time and
+   its cooling are the ones it had, and it burns to that end and cools as a crack no rise met.
+2. A mark in its tell, an attack in flight (lands once) and a strike that stays without the clock of
+   lingering ground are spent all the same; the crack alone stays. The three marks are the test's own.
+3. With the real rider: he is felled by the test's hand, rises by rider.rise (which calls the boss's rest),
+   and each Graze of the crack handed to rider.hurt until its hot time ends is turned away; his health does
+   not move.
+
+### THE CHANGE (this commit)
+
+- src/sim/boss/index.ts, the frame's `rest`: it spends every hazard of the boss but lingering ground. New
+  helper `lingers`: a mark that is live, stays (`once` false) and lands again by a clock of its own
+  (Hazard.again `{ every }`, the contract's H3).
+- src/sim/boss/breaker-la6.ts, `rose`: the PICK is out. A hot crack is no longer spent and no longer cools
+  from the rise; the told Smash's lane, the shatter's word and the flashes are cleared as before.
+- Its hurt in the window is the rider's to turn away (rider.hurt, the safety windows): nothing new there.
+
+### THE MEASURES
+
+- breaker-la6.test.ts: 22 passed. tsc ENDED 0; skips PASS.
+- 359 files (my wider list and every runner file): 358 passed, 1 skipped; 6,205 tests passed, 31 skipped,
+  6 todo; no red (J 155's count and these two tests more).
+- Ridden beside, files of other hands, none changed: tests/sim/rider/rise.test.ts and seen-spent.test.ts,
+  the three of tests/lands/la6, tests/sim/integration/stub-beside-real, run-clear and stored-rides: 8 files
+  passed; 187 tests passed, 5 skipped.
+- THE STORED RIDES: none moves. The 23 of replays/ and judged/ are of Lands 1 and 7 alone (read by name, on
+  this tree and on main 567ee9a4); the one maker of such a floor in the frame is Land 6. Not played: the
+  tool refuses all 23 on this base (another data set), as at J 155.
+- WHAT MOVES: a ride of Land 6 in which the knight rises while a crack of the Behemoth burns. No such ride
+  is stored. NOT MEASURED: the land's judged rides and the bots' rides of Land 6 (not mine; not ridden).
+
+### PICKS (rule 24)
+
+- "The clock of lingering ground" is read off the mark: `again` with an `every`. In the frame a mark that
+  is live and stays without it is an attack in flight (a Charge's run lane), so "live and stays" alone would
+  keep those. The roles' builder keeps "live and `once` false" in his roles (his line of 2:28 PM); told to
+  him 2:29 PM. UNDO: a word of the signature's own that names its floor, asked by the frame.
+- The head stands over the head for the seventh (dc332f41), not over my sweeps 3 to 6. UNDO: the two
+  commits touch three files and can be laid over another head.
+- The crack's hot time and the safety window are the same length in the data, so a crack that lay at the
+  rise is out before the window is. A Graze after the window from a crack laid before it is therefore not
+  reachable and not held.
+
+### FILES OF ANOTHER HAND
+
+None changed. Read: src/sim/rider/index.ts (the rise).
+
 ## J 155: NO MOVER BY THE MEASURES OF ITS TWO SIDES. THE ONE HEAD FOR THE SEVENTH (THE LEAD'S bb80 (1)): FORM B OF O2683 JOINED OVER SWEEP2; AND MY RED OF field-option.test.ts CURED, TESTS ALONE (bb80 (4))
 
 WRITTEN 2:25 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-seventh: this record's
