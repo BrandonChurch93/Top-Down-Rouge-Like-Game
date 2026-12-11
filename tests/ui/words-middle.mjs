@@ -103,6 +103,7 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
   const kept = new Set(look.between === undefined || look.between === null ? [] : sharedWords(items, look.between));
   const unread = [];
   const NOT_READ = 'not read: the screen shown between holds the same word';
+  const TOUCHED = "ink that touches another word's lines outside that word's room";
   /** The kit's seat: the word `seat` of the one row of the register that carries it (the plates it stands on, the icons it is for, its lengths as shares of the plate's height). */
   const seat = Object.values(register).find((row) => row?.seat !== undefined)?.seat;
   const kindOf = (it) => {
@@ -203,6 +204,8 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     if (cont === null || area(items[cont[0]].rect) >= GROUND_SHARE * W * H) { count('bare words'); continue; }
     if (items[cont[0]].turn || t.turn) { count('on a tilted thing'); continue; }
     if (k.edge) { lose(cont, t); count('ink at the edge of where it was looked for'); continue; }
+    // Row O2967: its ink touches ink that the measure left to another word's lines outside that word's room; whose ink it is the pictures do not say.
+    if (k.touched) { lose(cont, t); count(TOUCHED); continue; }
     if (inks.some((o) => o.n !== n && o.ink !== undefined && o.ink[0] < k.ink[2] && o.ink[2] > k.ink[0] && o.ink[1] < k.ink[3] && o.ink[3] > k.ink[1]
       && (Math.max(o.ink[1], k.ink[1]) < tr.y || Math.min(o.ink[3], k.ink[3]) > tr.y + tr.height || Math.max(o.ink[0], k.ink[0]) < tr.x || Math.min(o.ink[2], k.ink[2]) > tr.x + tr.width))) { count('ink outside its room where another word\'s ink stands'); continue; }
     const high = k.ink[3] - k.ink[1]; const wide = k.ink[2] - k.ink[0];

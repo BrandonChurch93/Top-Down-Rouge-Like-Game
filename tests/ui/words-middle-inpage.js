@@ -40,6 +40,28 @@
   globalThis.__wordsOf = async (id, mo) => { await open(id, mo, false, false); return wordsNow(); };
   /** The page's composed items as the measure keeps them: a word whole, another thing by its kind, its box and what the judge reads of it. */
   const itemsNow = () => JSON.parse(JSON.stringify(globalThis.__composed.items.map((it) => (it.kind === 'text' ? it : { kind: it.kind, rect: it.rect, piece: it.piece, art: it.art === undefined ? undefined : true, fill: it.fill, alpha: it.alpha, clip: it.clip, turn: it.turn, well: it.well === undefined ? undefined : { piece: it.well.piece, rect: it.well.rect } }))));
+  /**
+   * WHAT OF A WORD'S LINES STANDS OUTSIDE ITS ROOM, over it and under it (row O2967): the boxes, none where its lines stand inside. Known of a word whose
+   * lines the composer TOLD (`told`: the painter draws those lines and breaks none itself, src/ui/paint.ts `layingOf`): they stand one line's height apart
+   * (`lineHeight` of its size, never less than its size), a word of many lines (`lines` over one) drawn no taller than its room or its size a line (the
+   * painter's `fit`), and set in its room by its `valign` (`wordPlace`). The letters of a line stand inside its em (the middle of the line's height, as
+   * high as the word's size), so the first line's over-reach begins at its em's top and the last line's ends at its em's foot. NOT KNOWN, and left as it
+   * was: a word the page breaks itself (no `told`), and a word past its room ACROSS (the painter draws none: it shrinks a word to its room's width).
+   */
+  const spillOf = (it) => {
+    const r = it.rect, lines = it.told?.length ?? 0;
+    if (lines < 1 || !(it.sizePx > 0)) return [];
+    const line = Math.max(it.lineHeight ?? 1, 1) * it.sizePx;
+    let block = lines * line, em = it.sizePx;
+    if (it.lines > 1) { const most = Math.max(r.height, it.sizePx * it.lines); if (block > most) { em *= most / block; block = most; } }
+    const high = block - (block / lines - em);
+    if (high <= r.height) return [];
+    const top = it.valign === 'top' ? r.y + (block / lines - em) / 2 : it.valign === 'bottom' ? r.y + r.height - (block / lines - em) / 2 - high : r.y + r.height / 2 - high / 2;
+    const out = [];
+    if (top < r.y) out.push({ x: r.x, y: top, width: r.width, height: r.y - top });
+    if (top + high > r.y + r.height) out.push({ x: r.x, y: r.y + r.height, width: r.width, height: top + high - r.y - r.height });
+    return out;
+  };
   /** THE INK AND THE FACE OF EVERY WORD of `items`, from the picture with its words (`A`) and the same picture with none (`B`): the measure itself, whoever drew the two. */
   const inksOf = (A, B, items) => {
     const W = A.width, H = A.height, a = A.data, b = B.data;
@@ -59,6 +81,9 @@
       if (x1 <= x0 || y1 <= y0) { inks.push({ n, out: true }); continue; }
       // The rooms of the other words that reach into the margin: their ink is not this word's.
       const others = texts.filter((t) => t.n !== n).map((t) => t.it.rect).filter((r) => r.x < x1 && r.x + r.width > x0 && r.y < y1 && r.y + r.height > y0);
+      // WHERE ANOTHER WORD'S LINES LEAVE ITS ROOM (row O2967: a name told on two lines in a room one line high, its first line over its room on the plate of
+      // the badge word above it, read as that word's ink): what of its lines stands over and under its room (`spillOf`), where it reaches into the margin.
+      const spills = texts.filter((t) => t.n !== n).flatMap((t) => spillOf(t.it)).filter((r) => r.x < x1 && r.x + r.width > x0 && r.y < y1 && r.y + r.height > y0);
       const own = it.rect;
       // A WORD LAID OVER OTHER WORDS (a tooltip over the rows it tells of): where its room reaches past the thing it stands on (the last thing drawn
       // before it that holds the middle of its room), the ink of a word drawn before that thing, in that word's own room, is not this word's.
@@ -86,8 +111,16 @@
       const overl = others.filter((r) => r.x < own.x + own.width && r.x + r.width > own.x && r.y < own.y + own.height && r.y + r.height > own.y).length;
       let max = [0, 0], cnt = [0, 0], ground = 0;
       const d = new Uint8Array((x1 - x0) * (y1 - y0)), cls = new Uint8Array((x1 - x0) * (y1 - y0));
+      // The pixels left to another word's lines outside its room that hold ink (`spills`): whose ink it is the pictures do not say.
+      const spilt = spills.length > 0 ? new Uint8Array((x1 - x0) * (y1 - y0)) : null;
       for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) {
         if (!inOwn(x + 0.5, y + 0.5) && others.some((r) => x + 0.5 >= r.x && x + 0.5 < r.x + r.width && y + 0.5 >= r.y && y + 0.5 < r.y + r.height)) continue;
+        // In this word's own room too: the other word's lines stand there, drawn by the painter where its room ends.
+        if (spilt !== null && spills.some((r) => x + 0.5 >= r.x && x + 0.5 < r.x + r.width && y + 0.5 >= r.y && y + 0.5 < r.y + r.height)) {
+          const p = (y * W + x) * 4;
+          if (Math.max(Math.abs(a[p] - b[p]), Math.abs(a[p + 1] - b[p + 1]), Math.abs(a[p + 2] - b[p + 2])) > thr) spilt[(y - y0) * (x1 - x0) + (x - x0)] = 1;
+          continue;
+        }
         if (under.length > 0 && off(x + 0.5, y + 0.5)) continue;
         if (later.length > 0 && later.some((r) => x + 0.5 >= r.x && x + 0.5 < r.x + r.width && y + 0.5 >= r.y && y + 0.5 < r.y + r.height)) continue;
         const p = (y * W + x) * 4;
@@ -105,11 +138,17 @@
       const k = mine >= 0 && cnt[mine] > 0 ? mine : cnt[0] >= cnt[1] ? 0 : 1;
       if (cnt[k] === 0) { inks.push({ n, none: true, overl }); continue; }
       const cut = Math.max(thr, SHARE * max[k]);
-      let ix0 = 1e9, iy0 = 1e9, ix1 = -1, iy1 = -1, px = 0;
+      let ix0 = 1e9, iy0 = 1e9, ix1 = -1, iy1 = -1, px = 0, touched = false;
       for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) {
         const q = (y - y0) * (x1 - x0) + (x - x0);
         if (cls[q] !== k + 1 || d[q] < cut) continue;
         px += 1; if (x < ix0) ix0 = x; if (x > ix1) ix1 = x; if (y < iy0) iy0 = y; if (y > iy1) iy1 = y;
+        // THIS WORD'S INK MEETS INK LEFT TO ANOTHER WORD'S LINES (a pixel of the one beside a pixel of the other, corners counted): the two are not told
+        // apart there, and the word is said `touched` (the judge sets it aside and says nothing of it, tests/ui/words-middle.mjs).
+        if (spilt !== null && !touched) for (let j = -1; j <= 1 && !touched; j += 1) for (let i = -1; i <= 1 && !touched; i += 1) {
+          const sx = x + i, sy = y + j;
+          if (sx >= x0 && sx < x1 && sy >= y0 && sy < y1 && spilt[(sy - y0) * (x1 - x0) + (sx - x0)] === 1) touched = true;
+        }
       }
       // The rows of the capitals' top and of the line the letters stand on, as the kit's measure takes them (tests/world/kit/lay_measure.mjs `inkOf`: the first row
       // with CAP_SHARE of the fullest row's ink, the last with BASE_SHARE of it).
@@ -197,7 +236,7 @@
         const least = STUD_SHARE * ends.length;
         for (let y = Math.max(top, cap); y <= Math.min(foot, base); y += 1) { const i = y - top; if (Math.min(above[i], below[i]) - ends[i] > least && (stud === undefined || ends[i] < stud)) stud = ends[i]; }
       }
-      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, foot: foot + 1, px, light: k === 0, lit: light, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face, icon, stud });
+      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, foot: foot + 1, px, light: k === 0, lit: light, overl, touched, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face, icon, stud });
     }
     return { inks, W, H };
   };

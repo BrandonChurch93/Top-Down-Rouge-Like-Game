@@ -1,14 +1,17 @@
 // THE INK OF ANOTHER WORD IS NOT THIS WORD'S (row O2967), on pictures made here: the page's measure of the words
-// (tests/ui/words-middle-inpage.js, `inksOf`) leaves the ink of another word out of a word's reading only INSIDE that
-// other word's own room, and not at all inside this word's own room. A word whose ink runs past its room into the room
-// of the next word (a name told on two lines in a room one line high; a word wider than its room) is so read as the ink
-// of the word it reaches, and the judge (tests/ui/words-middle.mjs) says of a word that stands in the middle of its
-// plate that it stands off. The case that showed it: the evolution and fusion choice (evolve_fuse_choice), the badge
+// (tests/ui/words-middle-inpage.js, `inksOf`) LEFT the ink of another word out of a word's reading only INSIDE that
+// other word's own room, and not at all inside this word's own room. A word whose ink ran past its room into the room
+// of the next word (a name told on two lines in a room one line high; a word wider than its room) was so read as the ink
+// of the word it reaches, and the judge (tests/ui/words-middle.mjs) said of a word that stands in the middle of its
+// plate that it stands off. THE CURE: the measure's `spillOf`; its own clauses in tests/ui/words-middle-spill.test.ts. The case that showed it: the evolution and fusion choice (evolve_fuse_choice), the badge
 // word "Evolution" said 17 px low by the ink of the card's name (the record of the screens helper 3, piece 19, "THE
 // JUDGE'S OWN FAULT"). NOT HELD HERE: two rooms with air between them (the judge sets such a word aside by its own line,
-// "ink outside its room where another word's ink stands", and says nothing false of it).
+// "ink outside its room where another word's ink stands", and says nothing false of it); a word past its room ACROSS: the
+// painter draws none (it shrinks a word to its room's width, src/ui/paint.ts `fit`), so the case of it that stood here was
+// struck by the screens helper 3 with floor reader 9's yes of 1:36 AM MT Dec 11, 2026.
 // The measure is run as the page runs it, in a made window with no browser: its two pictures (with the words, and with
 // none) are handed to it as it asks the canvas for them. Every number below is the test's own; none is the game's.
+import './fit/limit-files';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
@@ -112,9 +115,6 @@ const oneLine = (room: Box): Ink[] => [[110, room.y + 10, 290, room.y + 30]];
  * line begins 7 px over the room, the last ends 7 px under it. Between the badge word's ink and the name's there are 10 px of the plate's face.
  */
 const twoLines = (room: Box): Ink[] => [[130, room.y - 7, 270, room.y + 13], [150, room.y + 27, 250, room.y + 47]];
-/** A word beside the plate, its room beginning where the plate ends, wider than its room: 12 px of its ink stand on the plate, 8 px of the face from the badge word's. */
-const BESIDE: Box = { x: BOX.x + BOX.width, y: BOX.y, width: 40, height: BOX.height };
-const BESIDE_INK: Ink = [288, 137, 352, 159];
 
 describe("the measure of a word's ink where another word's ink reaches past that word's own room into this word's (row O2967)", () => {
   it('reads the made pictures as they are made: with the name on one line inside its room, the badge word has its own ink and is judged in the middle', async () => {
@@ -132,11 +132,6 @@ describe("the measure of a word's ink where another word's ink reaches past that
 
   it('the name over the plate, told on two lines in its room of one line: its last line, under its room, is not the ink of the badge word', async () => {
     const got = await read(word('Sunderlance Reborn', OVER, 28, 0xffec9c, ['Sunderlance', 'Reborn']), twoLines(OVER));
-    expect({ read: got.read, verdict: got.verdict }).toEqual(OWN);
-  });
-
-  it('a word beside the plate, wider than its room: its ink that runs past its room onto the plate is not the ink of the badge word', async () => {
-    const got = await read(word('Rank 12', BESIDE, 32, 0xffec9c), [BESIDE_INK]);
     expect({ read: got.read, verdict: got.verdict }).toEqual(OWN);
   });
 });
