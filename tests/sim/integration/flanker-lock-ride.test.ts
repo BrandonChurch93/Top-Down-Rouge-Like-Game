@@ -7,7 +7,7 @@
 //   l.129: "Lock toward the predicted intercept, clipped to the lane length, when the tell starts";
 //   l.133: "**Strike**: ..., ... L long by ... L wide, Hit." and "A solid obstacle ends travel and starts
 //     Recovery, without a second impact.";
-//   l.135: "Turn when it crouches, across the line its head points along".
+//   l.136: "Turn when it crouches, across the line its head points along".
 // The lesson of the role stands on the lock: what is fixed at the crouch cannot follow a knight who turns
 // after it. THE CONTRACT'S WORD of it, src/sim/contract/types.ts, EnemyAct: "`dir` is the locked bearing of
 // the attack, a unit vector." Every clause here reads that word and the places of the state, and no file of
@@ -18,7 +18,7 @@
 // the first Cut-in whose wind-up begins once he has ridden his way for longer than the look back, THE
 // CROUCH, he gives his ANSWER at his very next sample, inside that wind-up:
 //   he rides on (the steady line of l.125);
-//   he turns a quarter turn and rides it (l.135, the rider's answer);
+//   he turns a quarter turn and rides it (l.136, the rider's answer);
 //   he lets go and stands (kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md, rule 1);
 //   he rolls a quarter turn for one sample and lets go (the same rule: a roll that is not kept).
 // Every Cut-in of every Pack Flanker is watched from the first step of its wind-up to the last of its

@@ -304,6 +304,10 @@
     "death-3": 16
    },
    "looseAtMostHow": "A key not named here may hold the run's three coins at most (over.coinsAtMost). The card asks a spray in these: headoff-3 `coins flying` (six asked), entry-1 `a spray of coins` (six asked), flinch-3 `a coin spurt` (five asked), death-2 `the fox tumbles off` (the fox and the chest are loose of the boar, five coins asked), death-3 `the chest bursts open` (ten coins asked, the two crowns, the goblet, the lid and the planks: sixteen pieces is the take's own count).",
+   "looseTakenOut": [
+    "death-4"
+   ],
+   "looseTakenOutHow": "A baked key named here keeps no loose piece: the cut takes out every piece of paint but the body, with its faint rim, and writes how many into keys/index.json (`looseTakenOut`). Row O1497 of the list, `the last keys hanging coins`, and the lead's ruling of Dec 5, 2026, 7:52 AM MT (`the Fox Plunder-Rider's loose coins come out of every key and are hung by the laying code when the Fox's laying is written; until then the keys keep them`). PICK, the knight's painter's (Dec 10, 2026): the death's last key alone today. It stands and fades to the fall's end, so a coin painted into it hangs still in the air for as long; it needs no layer of the laying, because nothing is hung in its place. Every other key keeps its coins until the laying hangs them: a key named here before that would show the Fox with no coin behind the chest.",
    "inTheAirAs": "move-5"
   }
  },

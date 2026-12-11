@@ -3,6 +3,264 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BO: (c) THE TABLE OF R50 AND O1888 ON MAIN 57b00891 (LA1.1 AND LA1.10, 20 SEEDS, THREE RIDERS); (b) O2416, THE CODE OF THE RIDERS' OWN CAMPAIGN FROM LAND TO LAND, AND LAND 1 OF IT RIDDEN ON THE MAIN BEFORE (Dec 10, 2026, 8:29 AM MT)
+
+By the lead's rb8 (4:10 AM): (a) the ride to a Runner's flight was sent to the floors builder at 4:23 AM
+(LA1.6, rider `all`, seed 20261202, wide, step 13144, world tick 12944; MEASURED on main 817cc4b7); the keeper's
+row of the deaths on level 5 was sent at 4:14 AM. This section is (c) whole and (b) in part.
+
+### (c) The table, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c
+
+Main 57b00891 is merged under the riders' line by ONE merge (a986615222edcf8fcfb56b3456fa4199605fcbef); every
+figure of (c) is MEASURED on that tree, each command alone on this machine. Data set 13368c2d699c (it moved
+with the third round; B2's was 1a4744002388).
+
+`node bots/run.mjs --level LA1.1 --seeds 20` (6:35:23 to 7:12:26 AM, 2,220.4 s, exit 0, "PASS 60 of 60 rides
+reached an end without error") and `node bots/run.mjs --level LA1.10 --seeds 20` (7:12:48 to 8:27:03 AM,
+4,451.9 s, exit 0, "PASS 60 of 60"). Seeds 0 to 19, the wide window, cap row computer.
+
+| Level, row of game-plan/BALANCE.md | Rider | Band | Riders, 20 seeds (95% interval) | The model, corrected copy | Word (LR93) |
+|---|---|---|---|---|---|
+| LA1.1, clear rate of level 1 (l.45) | none | 85% or more | 85% (17 of 20; 64.0 to 94.8) | 97% | met |
+| LA1.1, l.45 | expected | 90% or more | 85% (17 of 20; 64.0 to 94.8) | 97% | at the edge |
+| LA1.1, l.45 | all | 95% or more | 100% (20 of 20; 83.9 to 100) | 100% | met |
+| LA1.10, clear rate of the lord (l.48) | none | 20% or less | 15% (3 of 20; 5.2 to 36.0) | 7% | met |
+| LA1.10, l.48 | all | 85% or more | 100% (20 of 20; 83.9 to 100) | 100% | met |
+
+**LA1.1 against its band (the lead's R50).** The plan's expected rider holds no rank on the first level of the
+game, so his runs are the rider none's: 17 clears of 20, under the band's 90% by the share and inside it by the
+interval: AT THE EDGE, not "not met". The three defeats (seeds not named by the table) all fall before 5:00,
+one each in the minutes 2:00 to 3:00, 3:00 to 4:00 and 4:00 to 5:00, before the first boss; what takes the
+health there is the touch of the Gargoyle Hound first (121 of the 149 hits that took health in those three
+minutes over the 20 runs), then the Boar Raider's touch. The gold banked on a defeat is 57 (median of the three). The table is, row for row, the one main
+holds as bots/out/LA1.1.md (made on the joined tree of the round, commit f7bb40c13): MEASURED by diff, the two
+differ in the names of commits in their heads and in nothing else. The test rider is blind to a wind-up with no
+mark, so a player who reads the Hound's cut-in loses less than he does; twenty rides do not move a lever.
+
+**LA1.10 (O1888).** `node bots/run.mjs` starts the rider expected on a new save at every level of Land 1, so his
+rows on LA1.10 are the rider none's and the table says so in its head; the plan's expected rider on LA1.10 is
+the campaign's (below). Rider none: 3 clears of 20; of his 17 defeats 15 fall in the first boss's warning and
+fight at 5:00 (the Ogre Knights' touch and Shield Shove, the Skull-Banner Warchief's Scimitar Reave), 1 before
+it and 1 in the minute 6:00 to 7:00. The lord (Castellan Vane) killed no one: no defeat falls in his fight, and
+the 3 runs of none that won it took 165.1 s (median of 3); every run of `all` won (74.3 s, median of 20). So on this main
+too the wall of LA1.10 for a rider with few ranks is the first boss's crowd, not the lord.
+
+### (b) O2416: the code (30261114faaf73d42974e100d8090615b336e513), test first
+
+`node bots/campaign.mjs --land N --after RECORD`: the land is come to with the gold the riders' own campaign of
+the land before banked by its last level, read from that campaign's record, on a save that rode before. The head
+of the table says the riders' gold and the model's of the same arrival side by side; the record now holds
+`arrival` (where the land came from), which the land after it reads.
+
+- bots/campaign-ride.ts: `CampaignArgs.after`, `CampaignArrival` (a LandArrival with `own`: the record's seeds,
+  commit and tree, or null), `ownArrivalOf(recordText, file, data, land)`, `arrivalWords(arrival, model)`,
+  `campaignRecordOf` writes `arrival`. bots/campaign.mjs, bots/README.md: the word and what it does.
+- A record is REFUSED when it is not the land before's, not of this data set, not ridden to its land's end, or,
+  when it is of a land past the first, itself come to with the model's gold: the chain is the riders' own from the first land on.
+- Without `--after` a land is come to as before (the model's gold); the tables of a level (bots/run.mjs,
+  bots/levels.mjs), the stored rides and the judged list still start `expected` with the model's gold
+  (RIDERS-BM). Whether they should take the riders' gold instead is the lead's to say once the five lands are
+  ridden; nothing is moved for it.
+- ONE NEW PICK (bots/campaign-ride.ts, at `ownArrivalOf`): no line of the plan says how the riders' campaign
+  goes from land to land (game-plan/BALANCE.md l.39 has one campaign of 80 levels in order); the lands are
+  ridden a command each, each reading the record of the one before it; the trees the lands were ridden on are
+  not held equal by the code, the head names the record's commit. To undo: ride without `--after`.
+- tests/bots/own-campaign.test.ts (new, 6 tests, every ride made up, every number read from the data, the model's
+  files or the record the test makes). RED FIRST: 6 of 6 failed before the cure (MEASURED, 4:25 AM).
+
+MEASURED on 30261114 (over main 817cc4b7): `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/bots` 42 files,
+472 of 472 passed, exit 0 (4:26:55 to 4:32:06 AM); `node tools/skips.mjs --check` exit 0.
+MEASURED on a9866152 (the merge of main 57b00891): tsc exit 0; `npx vitest run tests/bots` 42 files, 472 of 472
+passed, exit 0 (6:29:45 to 6:35:03 AM); `node tools/skips.mjs --check` exit 0.
+
+### (b) Land 1 of the campaign, ridden on the main BEFORE the third round
+
+`node bots/campaign.mjs --land 1 --seeds 8 --jobs 4 --keep 2026-12-10` on 30261114 (main 817cc4b7, B2's main; data
+1a4744002388), alone, 4:33:23 to 6:28:45 AM, 6,918.9 s, exit 0: 33 attempts of 8 rides (seeds from 0). The record
+is kept as bots/records/campaign-la1-1a474400-2026-12-10.json (a record, not a fixture). PICK of the ride, not of
+the code: 8 rides an attempt and not the gate's 20 (20 was 12,145 s for this land on Dec 7 and would be about
+17 hours for five lands); the head says the count and every share carries its interval.
+
+| Level | Gold on arrival | Ranks bought | First attempt, clears (95%) | The model | The plan's band | Attempts ridden |
+|---|---|---|---|---|---|---|
+| LA1.1 | 0 | 0 | 75% (6 of 8; 40.9 to 92.9) | 100% | 90% or more (l.45): at the edge | 2 |
+| LA1.2 | 1,184 | 4 | 100% (8 of 8) | 100% | 80 to 100% (l.46): met | 1 |
+| LA1.3 | 2,345 | 7 | 87.5% (7 of 8) | 100% | l.46: met | 2 |
+| LA1.4 | 3,797 | 10 | 87.5% (7 of 8) | 100% | l.46: met | 2 |
+| LA1.5 | 5,197 | 10 | 87.5% (7 of 8) | 88% | land mean (l.47) | 2 |
+| LA1.6 | 6,689 | 10 | 37.5% (3 of 8; 13.7 to 69.4) | 82% | land mean | 3 |
+| LA1.7 | 7,965 | 11 | 87.5% (7 of 8) | 92% | land mean | 2 |
+| LA1.8 | 9,185 | 11 | 25% (2 of 8; 7.1 to 59.1) | 75% | land mean | 9 |
+| LA1.9 | 11,127 | 12 | 12.5% (1 of 8; 2.2 to 47.1) | 80% | land mean | 6 |
+| LA1.10 | 12,732 | 13 | 50% (4 of 8; 21.5 to 78.5) | 42% | 25 to 50% (l.48): met | 4 |
+
+Levels 5 to 9, first attempts together: 50% (20 of 40 rides; 35.2 to 64.8) against "55 to 85% for the land mean"
+(l.47): at the edge. Gold banked after LA1.10: 14,766 (the model's corrected copy: 15,584; the plan's file:
+16,029). The model's first attempts on LA1.8 and LA1.9 (75% and 80%) lie over the riders' intervals: on eight
+rides those two levels are harder for the riders than the model holds; LA1.10 is not. These are rides of B2's
+main: THE DATA SET MOVED with the third round, so this record cannot start land 2 on main 57b00891 (the code
+refuses it) and the levels are not judged by it on this main.
+
+### What is not done, and what runs
+
+- (b) The five lands on main 57b00891: land 1 is being ridden now on a9866152 (began 8:27:28 AM, 8 rides an
+  attempt), lands 2 to 5 after it, each `--after` the record before; about two hours a land by land 1's time.
+  The table of each land (the plan's expected rider on LA1.2 to LA1.9 and on the lord, l.46 to l.48) comes with it.
+- (d) O2553 after it. O211 (bots/out/levels.md of Dec 8, `node bots/run.mjs --check`): floor reader 1 rides both
+  on main 57b00891 at my yes and tells me; a new levels.md is mine to commit.
+- NOT RUN: the whole `npm test`, a build, tests/lands, tests/tools, `node bots/levels.mjs`, `node bots/run.mjs
+  --check`, the table of any level but LA1.1 and LA1.10 on this main, any ride of Lands 2 to 8.
+- No stored ride, no MANIFEST and no file of replays/ moves; RIDES_WITH is empty; no lever is pulled.
+
+## RIDERS-BN: LENT TO THE CAPTURE BUILDER (rb6, order 2): HIS CURE OF THE JUDGED RIDER'S START READ, AND HIS SEVEN TRIALS OF LANDS 2 TO 8 RIDDEN, 7 OF 7 PASS (Dec 10, 2026, 3:57 AM MT)
+
+The record alone: no file of the game, of bots/ or of a test moves in this commit. The lead took RIDERS-BM
+6007f3d468c6d3dbf1f3ae6d5389377dcac6aad2 at 2:12 AM (rb7) "for the round after the third".
+
+**The cure read (STATED, not run by me).** 16312517c43941c30ae3346e65870d2a6ded122b on agent/capture-cures,
+read by the diff of tools/lib/judged-ride.mjs to main 817cc4b7 and the head of tests/capture/judged-rider.test.ts
+(`gh api ... contents/PATH?ref=SHA`). THE RIDER'S START IS RIGHT: a new `expectedGold(bots, io, data, level)`
+hands riderStart, for the rider `expected` alone, the banked gold of readLandArrival (the corrected copy's
+output, the land of levelFactsOf), the buy order of readBuyOrder and rodeBefore true, and `{}` at the first
+land: the same three values from the same two files and readers as bots/command.ts and riderStartOfLand
+(RIDERS-BM). It is the only call of riderStart under tools/ (MEASURED by rg). Open and his: the line after it
+sets `firstRun = true` when asked, after the start is made; no tool of his asks it today (his word, STATED) and
+he makes it a refusal. Said in one line to him and to the lead at 2:11 AM.
+
+**Also seen, not mine and not his (STATED, by rg on main).** src/scenes/level/dev/ground-cap.mjs l.67,
+ground-textures.mjs l.209 and dim-proof.mjs l.58 call `bots.riderStart(riderAsk, ...)` with no gold; their
+rider is `all` unless `--rider` names another, so only a hand that asks `--rider expected` past Land 1 would
+meet the old fault there. `bots.riderStartOfLand(riderAsk, {...}, read)` is the one-line cure when its owner wants it.
+
+**The trials he asked (MEASURED).** His tree 16312517 fetched by its id alone and checked out detached; each
+command alone on this machine (4 cores), nothing else of mine beside it; `git status` clean after; my line
+checked out again at 3:56 AM. `node tools/judged.mjs --set land-N --tries 20 --jobs 4 --trial out/work/lands/land-N`
+(a trial: the replays and the views file go under out/, which git ignores). Data 1a4744002388, first seed
+20261202. Each unit rides LA<N>.5 in phoneUpright and in wide and LA<N>.1 in phoneUpright by the rider
+`expected` on one seed, and LA<N>.10 on the ipad by the rider `all` apart.
+
+| Unit | Began | Exit | Seconds | Last line | LA.5 phoneUpright, expected | LA.5 wide, expected | LA.1 phoneUpright, expected | LA.10 ipad, all |
+|---|---|---|---|---|---|---|---|---|
+| land-7 | 2:11:15 AM | 0 | 969 | PASS, 1 unit set from 4 rides | clear, step 55211 | clear, step 55683 | clear, step 47141 | clear, step 65874 |
+| land-2 | 2:27:24 AM | 0 | 656 | PASS, 1 unit set from 4 rides | death, step 22902 | death, step 19771 | clear, step 47827 | clear, step 62108 |
+| land-3 | 2:38:20 AM | 0 | 833 | PASS, 1 unit set from 4 rides | death, step 19298 | death, step 19377 | clear, step 49872 | clear, step 61601 |
+| land-4 | 2:52:13 AM | 0 | 870 | PASS, 1 unit set from 4 rides | death, step 20108 | death, step 24876 | clear, step 46854 | clear, step 63084 |
+| land-5 | 3:06:43 AM | 0 | 894 | PASS, 1 unit set from 4 rides | clear, step 56124 | clear, step 57385 | clear, step 46815 | clear, step 64101 |
+| land-6 | 3:21:37 AM | 0 | 978 | PASS, 1 unit set from 4 rides | death, step 25266 | clear, step 54945 | clear, step 44445 | clear, step 64400 |
+| land-8 | 3:37:55 AM | 0 | 1096 | PASS, 1 unit set from 4 rides | clear, step 53203 | clear, step 53782 | clear, step 42318 | clear, step 65083 |
+
+Every ride of `expected` is on seed 20261202 (no seed passed over in any land); every LA.10 of `all` is on
+20261203, the first seed after it; every ride's checkpoints play equal from its file (the command's own words).
+The last ended at 3:56:11 AM. Before the cure, by the head of his test (STATED): on LA7.1 7 rides of 7 and on
+LA7.5 32 of 32 ended in death and no seed of 20 held the unit.
+
+**What these 28 rides (21 by `expected`, 7 by `all`) are and are not.** They are ONE seed a level and window, ridden to set
+views: no clear rate, and no reading against a band of game-plan/BALANCE.md. What they show: with the gold of
+the model's arrival the rider `expected` clears the first level of every land from 2 to 8 on the first seed,
+and the fifth level in lands 5, 7 and 8; he dies on the fifth level in both windows in lands 2, 3 and 4 (near
+320 to 415 s of the level) and in the upright phone in land 6. Why the lands with fewer ranks lose LA.5 and the
+lands with more do not is UNKNOWN here (one seed; the model's own first-attempt clear of L5 is 98, 90, 85, 75,
+92, 72, 78 per cent for lands 2 to 8, its table l.12 to l.18); it is a row for the table of R50, after the
+lead's word. The test rider's blindness to a wind-up with no mark holds for these riders as for every rider of bots/.
+
+**NOT RUN:** his tests (tests/capture/**), the whole `npm test`, a build, `--check`, any ride of a land twice.
+
+Kept on this machine, not in the repo: /tmp/t66/land-N.log (15 lines each), /tmp/t66/run.log, and
+out/work/lands/land-N/ (8 MB in all). Free disk 3,795 MB.
+
+## RIDERS-BM: ROW O2419, THE RIDER EXPECTED STARTS EVERY LEVEL RIDDEN ALONE WITH THE GOLD HIS LAND IS COME TO WITH (Dec 10, 2026, 2:08 AM MT)
+
+The lead's rb6 of 1:53 AM MT: "(1) your one row that waits on nothing by the keepers rev 235
+(7a6e7afedd246f03a9fffd2e6efa83d799fc1f7f ...)". Rev 235 was fetched by its id alone and read by git show, no
+merge (STATED from the file). Its one row under my name that says "on nothing" is O2551 (the rider who looks for
+the door): done as RIDERS-BL 6c1de1b4, which the lead took at 1:40 AM. MY PICK of the row: **O2419**, whose wait
+was "the lead: the landing of B2, after which it is the riders' builder's own", and B2 is on main since 12:51 AM
+(the lead's RB4): "`bots/levels-ride.ts` and `bots/record.ts` hand the rider expected the gold his land is come
+to with, both in his first sha of `bots/` after B2 is on main, with a test that the start of every stored ride
+that stands is equal before and after". It is the same fault the lead found in the capture builder's
+tools/lib/judged-ride.mjs l.74 (order (2) of rb6), so the cure is ONE function both can call.
+
+Two commits over RIDERS-BL: the merge of main and this piece.
+
+1. **Main laid under my line** (the lead's RB4: "merge it under your line only where ... your next piece needs
+   it"; row O2419 says "after B2 is on main"): merge commit 7c85a5809b13db435e2135d9deec1b73311b1258, parents
+   6c1de1b4 and main 817cc4b7e9933ebde92fd85ac76a8306f95982e7, automatic, no conflict (MEASURED). Before it my
+   line differed from main by tests/bots/solids.test.ts and this report alone. `git diff --stat` between
+   739d5cdb and 817cc4b7 over src/, bots/ and tools/ is empty (MEASURED), so the measure of RIDERS-BL stands
+   for the rules of main as it stood for the trial head.
+
+2. **The cure.**
+   - `bots/riders.ts`, two new functions and one type. `expectedGoldOf(correctedText, modelText, data, land)`
+     gives `{ arrival, gold }`: `gold` is `{}` at the first land, else `{ banked, buyOrder, rodeBefore: true }`
+     from readLandArrival and readBuyOrder (bots/plan.ts), the reading bots/command.ts already had in two lines
+     of its own. `riderStartOfLand(rider, { level, view, modelWay, data }, read)` is riderStart with that gold
+     for the rider expected; for another rider it reads no file and is riderStart as it was.
+   - `bots/command.ts`: its two lines are that one call now (the same values; its tests of
+     tests/bots/arrival.test.ts pass unchanged).
+   - `bots/levels-ride.ts`: levelsSetup holds, for the rider `expected` alone, the two files read once
+     (LevelsSetup.read); levelRide starts every rider by riderStartOfLand. The test rider and the riders none
+     and all read nothing more and start as before. The table's head says, for the rider expected, with what
+     gold each land ridden is come to, what it buys, and on which levels he is "NOT ridden as the plan means
+     him" (expectedLandsNote; the words of bots/command.ts).
+   - `bots/record.ts`: a line of replays/README.md that names the rider expected is started by riderStartOfLand.
+   - Exported by bots/index.ts as every name of bots/riders.ts is, so the capture builder's tool can call
+     `bots.riderStartOfLand(ask.rider, { level, view, modelWay: false, data }, io.read)`.
+   - No new file of bots/, no new maker of a sim (Signs A owes no row). No stored ride and no MANIFEST moved;
+     no table re-ridden; RIDES_WITH untouched.
+
+**PICK (one, new; in the comment of riderStartOfLand, bots/riders.ts).** game-plan/BALANCE.md l.39 ("before
+every attempt, spends 75% of all gold earned so far on upgrades") gives the rider expected of a level past the
+first of its land the gold of the land's levels before it too; a level ridden alone has no ride of them. He
+starts every level of a land with the gold of the land's START alone, as bots/command.ts has started him since
+row O2356, and the table says he is not the plan's there. To undo: hand riderStart the gold a campaign of the
+land banked before the level. The older PICK it stands on (readLandArrival, bots/plan.ts: the gold is the
+MODEL's campaign's by the end of the land before, not gold the riders banked) is unchanged; row O2416 (the
+riders' own campaign of Lands 1 to 5) is what would replace it, and waits on the lead.
+
+**What the gold is (STATED from research/round8/model/balance_model_corrected_output.txt l.11 to l.18, the
+table the helper reads).** Ranks on arrival, lands 1 to 8: 0, 14, 20, 25, 31, 36, 42, 48; gold banked by the
+end of lands 1 to 7: 15,584, 34,412, 59,155, 87,749, 122,606, 165,392, 214,217. The test holds, for every land,
+that the share of the gold buys exactly the count of "Ranks on arrival" in the model's order, and that the
+Revive is owned where ownsRevive says so (MEASURED, below).
+
+**The test, written first: tests/bots/land-start.test.ts, 15 tests.**
+- The helper: nothing at the first land; the model's gold and order at each land after it; a start equal to
+  riderStart with that gold at all 8 lands; no file read for the riders none and all.
+- The ride of the levels on a double of the loop: the rider expected at the first and the second level of
+  every land past the first starts with the model's ranks, firstRun false; in the first land on a new save;
+  the riders none, all and the test rider at lands 1, 2 and 8 start exactly as riderStart with no gold gives
+  (the test rider with keptAlive); the campaign table is read for the rider expected alone; the words of the head.
+- The recording: a made-up line of the rider expected at lands 2 and 8 starts with the gold; the other riders as before.
+- **The stored rides that stand**: every .json of replays/ has its one line, and for each of the 6 the start
+  the recording makes from its line today is deep-equal to the `start` its stored file holds (level, ranks,
+  purchases, loan, firstRun, the view the app tells). None of the 6 names the rider expected (3 none, 3 all).
+- RED FIRST (MEASURED, 2:01 AM): with the two call sites put back to the start without gold the file is 2
+  failed, 13 passed (the two tests of the rider expected past the first land, one of the ride of the levels and
+  one of the recording); with the cure 15 of 15.
+
+**MEASURED on this tree, each alone (no other process of mine beside it but one `sed` of a file):**
+- `npx tsc --noEmit -p .`: exit 0 (2:01 AM).
+- `NO_COLOR=1 npx vitest run tests/bots`: 41 files, 465 tests, 465 passed, exit 0, 2:01:57 AM to 2:07:14 AM
+  (314.69 s).
+- `node tools/skips.mjs --check`: exit 0, PASS, 160 places and 160 rows (I added none).
+
+**NOT RUN:** the whole `npm test`; `npm run build`; the tests of the lands (tests/lands/**, whose rides call
+levelsSetup with the test rider: their path reads nothing new, STATED from the code); tests/tools; any ride of
+the real loop by the rider expected past the first land (the starts are measured on doubles; how hard the lands
+are with the gold is the table of R50, after the lead's word); `node bots/run.mjs --record replays` (no stored
+ride moves by my hand in this round).
+
+**UNKNOWN:** whether a stored table of another hand was made by `bots/levels.mjs --rider expected` at a land
+past the first (such a table would hold rides of no rank; by `rg "rider .expected. of|--rider expected"` over
+tests/lands and work/reports I found none, only words that say the old fault, as work/reports/land-3.md l.524;
+STATED).
+
+**Owed elsewhere (order (2) of rb6).** The capture builder is told by mail of `riderStartOfLand` and of one
+thing to mind in his tool: tools/lib/judged-ride.mjs l.75 sets `start.firstRun = true` when asked, after the
+start is made, which would undo the "rode before" of a land past the first. I read his cure when he names its head.
+
+Free disk at the hand-in: 3,804 MB.
+
 ## RIDERS-BL: THE THIRD MEASURE OF O623 AGAIN, WITH A RIDER OF THE PROBE WHO LOOKS FOR THE DOOR: 726 OF 746 SQUARES BROKEN BY RIDING (Dec 10, 2026, 1:29 AM MT)
 
 The lead's rb1 of 11:53 PM MT Dec 9: "the third measure of row O623 again with a rider of the probe WHO LOOKS FOR
