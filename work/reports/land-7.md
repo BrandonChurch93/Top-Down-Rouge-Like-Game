@@ -3,6 +3,51 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 41: THE SIXTH'S ONE RED IN MY HEAD a351c8f5: THE QUEEN'S CLAUSE OF l.332 WAS STALE AGAINST MAIN; THE NEW HEAD 80688333 (Dec 11, 2026; written 8:21 AM MT, the clock read)
+
+The landing builder's lb-142 (8:16 AM MT) and the lead's cm210 (8:17 AM MT): in the trial of the sixth's cut over
+main 567ee9a4 my tests/lands/la7/small-changes-queen.test.ts read 28 of 29, red at l.392 ("l.332: G6 with her
+front foot past the wall: no floor before her foot is in the line"); the head went back to me. Asked by a
+measure: is the clause stale, or are main's files at fault.
+
+- THE ANSWER, MEASURED on /tmp/wt2 (a plain copy equal to main 567ee9a466656a93f6da0c69238ac5473a6f54e5): the
+  clause was stale; main's src/sim/boss/lords/frame.ts and geometry.ts are not at fault.
+  a351c8f5's file alone on main: exit 1, 1 failed, 28 passed of 29 (the red reproduced).
+  A probe of that clause on main: her one hazard is `{kind: 'box', hx: 0, hy: 0, w: 0.5}`. Since row O823 (main,
+  Dec 10) a lane is the contract's box (geometry.ts `laneBox`; frame.ts `layLane`), and G6's line with her
+  front foot past the wall has no length. At the three places the clause asks before her foot the rules' reader
+  (`inShape`) says not in, three of three; the tests' helper `inside` (tests/sim/boss/helpers.ts l.448) says in
+  at two of three: it reads a box of no length as a round of its half width, where every reader of the rules
+  reads its middle alone (inShape; src/sim/rider/geometry.ts l.297). My clause asked the helper. On my base
+  d64e4764 the lane was a capsule, and the two read alike.
+- THE CURE, tests alone: `marked` of that file reads by `inShape`, the lords' own reader of their marks; the
+  helper's `inside` is no longer imported there. Head 80688333145293f387236a1e8472397758cf89ee on
+  agent/core_math_builder-la7-sweep: one commit over a351c8f5c0cce9455fc898f362a9d1b130e1cd0f, one file, merged
+  with nothing (6 commits over its base; main was not laid under it).
+  PICK (mine): the cure changes the reader for the file's four uses of `marked` and not the clause alone.
+  Reason: one reader in a file, and for a box of some length the two read alike (MEASURED: the other three
+  uses stay green on main and on the base). Easiest to undo: the one line.
+  The failing test first: a351c8f5 itself is the red over main; no new red was written.
+- MEASURED with 80688333's file (8:18 to 8:20 AM MT): on main alone exit 0, 29 of 29, 1 s; the five test files of
+  the head together on main (small-changes, -breaker, -glamour, -marksman, -queen) exit 0, 121 of 121, 2 s;
+  `nice -n 15 npx tsc --noEmit` exit 0 on main with the five; `node tools/skips.mjs --check` exit 0; on /tmp/wt3
+  (the head's own src and tests) alone exit 0, 29 of 29, and tsc exit 0. The change the clause is for (queen.ts
+  l.332, `Math.max(0,` to `Math.max(1,`) asked again on main: DIES by that one test (1 failed, 28 passed);
+  queen.ts set back and equal to main's by hash. The trailer check 0 lines; author and committer Brandon's; the
+  commit's blob equals the measured file by hash. NOT RUN: the whole npm test, the build.
+  /tmp/wt2 afterwards: the four files of my head taken out, small-changes.test.ts set back from /tmp/wt7; its
+  names under tests/lands/la7 equal main's, and that file equals main's by hash.
+- THE SEAT: /tmp/wt3 could not start a run (vite's config check: config/showcase.json of the old head names
+  judged/la1-5-none-seed-20261205-wide.json, and wt3's judged was a link to the clone's folder, whose names are
+  main's). A fault of the copy tree, not of code. I pointed wt3/judged at /tmp/snd/q/judged3: links to the same
+  files and that one ride, read by gh at a351c8f5 with no pack and equal to the head's blob by hash.
+- A FINDING BEYOND MY PIECE, said to the lead: tests/sim/boss/helpers.ts `inside` l.448 reads a box of no
+  length otherwise than the rules. 123 files of tests name `inside(` (rg); whether one leans on that case is
+  UNKNOWN. Not my file; not touched.
+- Mailed: the lead and the landing builder (8:20 AM MT, high), the new head by its full sha. The rider and field
+  builder's line of 8:20 AM MT (O2720: block-heard-once carried into tests/sim/rider, importing tests/sound/arms.ts
+  and read.ts): no answer owed; no helper of mine is about to move.
+
 ## LAND-7 40: THE KEEPER'S THREE ROWS OF 7:51 AM MT: O3131 A FAILING TEST ALONE, O3124 AND O3078 NONE WRITTEN (Dec 11, 2026; written 8:03 AM MT, the clock read)
 
 No file of Land 7 or of the sound moved. No MANIFEST, no stored ride, no file of src. The keeper's word (7:51 AM
