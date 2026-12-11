@@ -110,9 +110,12 @@ describe('Land 8: the entry marks of the Giant Marble Acolyte\'s Warcry Rally on
     expect(birth!.away).toBeGreaterThan([].length);
   });
 
-  // The frame's (src/sim/boss/index.ts, callHelpers and keepMarks, the boss builder's): the key stands as
-  // the tell wrote it through the call's strike, whatever the rule made of the helpers born.
-  it.fails.each(cases)('EXPECTED FAIL D8 (the lead\'s ruling ld8y of Dec 10, 2026, 7:54 AM MT; game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, game-plan/ENEMIES-bosses.md l.108; the cure is the boss builder\'s, the frame\'s key of a giant\'s call): $card, seed $seed: on the step of the birth no mark is told that no body of the call stands on', (c) => {
+  // The frame's (src/sim/boss/index.ts, callHelpers and keepMarks, the boss builder's). Before his cure the
+  // key stood as the tell wrote it through the call's strike, whatever the rule made of the helpers born, and
+  // this was an expected fail. MET by his J 122 (4176472c59fa67e519b810aa3cff6af57e049a0e, joined as
+  // agent/boss-d8 89d8363b706c25bf9684347a18f62e58ce85dce7): the mark was struck on the join of the fifth
+  // round, where both seeds passed.
+  it.each(cases)('D8 (the lead\'s ruling ld8y of Dec 10, 2026, 7:54 AM MT; game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, game-plan/ENEMIES-bosses.md l.108; met by the boss builder\'s J 122, the frame\'s key of a giant\'s call): $card, seed $seed: on the step of the birth no mark is told that no body of the call stands on', (c) => {
     const birth = birthOf(c);
     expect(birth).not.toBeNull();
     expect(birth!.empty).toEqual([]);
