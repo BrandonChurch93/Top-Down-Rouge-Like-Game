@@ -1583,7 +1583,9 @@ levels were ridden two and three side by side.
   of ded58768. The red 4b94b8d5 lands nowhere. NOT RUN: anything else of ded58768, the whole `npm test`.
 - THE APP BUILDER'S LOT, THE CHEST'S SHOW AND THE REVEALS (his mail of 5:18 PM MT, Dec 10, by the lead's
   ld8ah of 5:16 PM MT: "ask the app builder for a lot of his"): six rows, each first said by a measure on his
-  tip 46b9d95465b9755ff0abe3f645665d0babf10893 (`agent/screens-t64-slot`). Written Dec 10, 2026, 6:35 PM MT.
+  tip 46b9d95465b9755ff0abe3f645665d0babf10893 (`agent/screens-t64-slot`). Written Dec 10, 2026, 6:34 PM MT (the clock read; a first writing said 6:35 PM, typed and not read).
+  THE OWNER'S WORD (the app builder's mail of 6:34 PM MT, STATED): "YES to your lines of `revealLoan` in src/app/core.ts";
+  "c9024708 taken: I read it and lay it in the next batch"; the pick "goes to the lead marked"; "The lot is closed".
   Every run alone on my machine. `src/data/MANIFEST.json` does not move.
   FIVE DO NOT STAND ON THE TIP (no test and no cure written):
   O1549, built. MEASURED at 5:19 PM MT: `tests/app/chest-show/` (player 119, schedule 66, wiring 18, words
