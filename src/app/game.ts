@@ -22,6 +22,7 @@ import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SO
 import { SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
+import { STANDS, TURNED } from '../ui/binders/g2/turn';
 import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
 import { thinUnder } from '../ui/slots-thin';
 import { markerBodies, smallBarParts } from '../ui/small-bar-part';
@@ -1033,6 +1034,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (held === null) owed = true;
       return held;
     };
+    // THE TURNED FIGURE'S FILE IS ASKED AHEAD (row O2786 of work/OWED.md; tests/app/turn-twice-check.mjs): the first
+    // turn of a plinth from its front makes the screen's binder take the stand-in of a turned figure from a sibling
+    // (src/ui/binders/g2/turn.ts `showTurn`, `standTurned`). Asked for at that press alone it was owed, the screen
+    // stood unlaid until it had come and told no control, and a second tap inside that moment fell on nothing. So
+    // it is asked for as the screen is laid, at the front too, on every screen that holds such a moment; this asking
+    // holds nothing (no `owed`). A tap made before it has come is taken as before: the figure turns, and no
+    // control is told until the file is there.
+    if (!plated) for (const turnedOf of [TURNED.moment, ...Object.values(STANDS).map((stand) => stand.turned)]) if (hasLayout(screen.id, turnedOf, lay.family, pct)) borrow(screen.id, turnedOf, pct);
     // Whether the widths' table was owed before this screen's binder was called: an asking that stands already
     // is the composer's (below), or another screen's, and is not this binder's.
     const owedBefore = widthsOwed() !== null;
