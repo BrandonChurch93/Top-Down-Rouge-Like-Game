@@ -1,5 +1,15 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 7:43 PM MT: fx82 listed by the lead; lot 4 of 7 of the whole read NOT STARTED for want of room
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+- HANDED IN at 5:56 PM by fx82: bcd4149bfc8d6564fbc1ba77ab71b0b873d3feef (4 ahead of ba4ee1a9, tests alone and the record). STATED by the lead (fx83, 6:00 PM): read at GitHub and named to the landing builder in place of ba4ee1a9, with my order (the sheets builder's refusal of a target that is no number lies with or after it); my two picks stand.
+- STATED by the landing builder (7:42 PM, by the lead's lb107 and lb108 (3)): my lot of the whole read of the fifth round is shard 4 of 7 on the join's own tree (trial/t65-join afdbda1a85a53b47ba82e147de19854bdfb04c4f, tree 013580a84d8c88e2839e40885d88d71bd92f7e7b), checked out whole in a clean clone or worktree; 2,400 MB free for a lot, under it say so and do not start.
+- NOT STARTED, a blocker, said to him and to the lead (fx84) at 7:42 PM. MEASURED: free disk 2,188 MB of 25,189; my .git 10,454 MB; my sparse tree 5,206 MB; the join's tree read by the API (no fetch) names 49,833 files of 15,354 MB in a listing GitHub cut short (assets-src 6,988, references 6,701, research 1,387, pipeline 156, public 100 MB). Nothing fetched, nothing changed, no job run. PICK (mine, offered, not begun): shard 4/7 on the join's sha in my own sparse cut only on his word, every red of a folder left out named as the clone's; else the lot goes to a seat with room.
+- Takes: 41 in all since Dec 3, 2026, 2:32 AM MT (0 new). Working minutes 11,007 at 7:43 PM.
+
 ## Dec 10, 2026, 5:55 PM MT: the lead's fx81; the scene's yes read at its head; the nine tests hand the packer a number
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
