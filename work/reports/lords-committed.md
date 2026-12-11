@@ -498,3 +498,10 @@ Next lot: late.ts and by-name.ts.
   - Said yes to floor reader 5's e0c4fe55 (one term in tests/lands/la5/boss-cards.ts for the Sled-Horn Ram's ride for the gate, row O2962); READ the whole diff; NOT RUN by me.
   - NOT RUN: the whole npm test, the build, the capture folder. NOT PLAYED.
   - Free disk 5231 MB.
+- Dec 11, 2026, 9:57 AM MT. TWO SIGHTS OF RIDES NARROWED, on agent/la5-ride-sights 151d81f16b702c00f1844cf9ce32b21bd3340837, one commit over b2a79210. Tests alone, three paths: tests/lands/la5/frostbow-rebound.test.ts, tests/lands/la5/twin-second-lane.test.ts, tests/sim/boss/marksman-la5.test.ts.
+  - What fell (floor reader 5's rows over the enemies builder's line f6d80445, STATED to me): frostbow-rebound l.186 at the data's own view, twin-second-lane l.272 with the view at 0.83. In both the rule's own expect stood on every case the ride showed.
+  - PICK (mine, in my piece; no plan line names what a ride must show): each of the two rides asks that it shows the case at all, and holds each kind where it shows it. To undo: put the two expects of each back. The kind a ride may not show stands in a test of its own: new, "a shard that reaches him in a stagger already begun" in marksman-la5.test.ts (MEASURED red once under a change of the signature's asking, put back); the Twin's two ends in tests/sim/boss/twin.test.ts (not mine; MEASURED green today, 11 tests).
+  - MEASURED on 151d81f1 (the data's own view, main 567ee9a4's src): the four files, 94 tests passed, 0 failed (marksman-la5 26, twin 11, frostbow-rebound 29, twin-second-lane 28). tsc 112 lines, all under tests/world/effects. tools/skips.mjs --check exit 0.
+  - NOT RUN: the two rides at 0.67 and 0.83, and anything over f6d80445; the rest of tests/lands/la5; the whole npm test, the build, the capture folder. NOT PLAYED. NOT READ: why the steers meet no such case on that line.
+  - Lot 10 (baron.ts) is swept through: 84 changed, 50 red, 34 stood. Its tests are written in scratch, NOT RUN; next.
+  - Free disk 5245 MB.
