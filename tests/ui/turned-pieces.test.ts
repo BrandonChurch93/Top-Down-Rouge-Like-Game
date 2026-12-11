@@ -42,8 +42,13 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * Counted anew by G2 on Dec 10, 2026 with the build's own 72 files of Main with the NEW badge over STORE (the
  * keeper's row O2418, LEAD-RULINGS.md LR430 (2); `main_menu` in CARRY.json's `build`): they hold 24 more (the
  * pointer of the lock tooltip where it stands turned, as their twins without the badge do), none with children.
+ * Counted anew by G2 on Dec 10, 2026 with three carries of the app builder's lot, none with children: the build's
+ * own 144 files of Main with a locked door's tip beside the Resume card (row O2838; `main_menu` in CARRY.json's
+ * `build`) hold 11 more (the tip's pointer where it stands turned); the planning's twelve files of the Land view
+ * after an Abandon (row O2012; `level_after_abandon` in `screens`) hold 226 more and the build's own 24 of a
+ * level's records (`land_view` in `build`) 452 more (the dashes of the land's way, as the others of the screen).
  */
-const TURNED = 4339;
+const TURNED = 5028;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 
