@@ -8,6 +8,18 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 11, 2026, 1:10 AM MT, THE LEAD'S bod191 OF 12:36 AM: MY SEAT LENT. THE EFFECTS PAINTER'S fx99, THREE RIDES. No head of mine. Working minutes 11006. Takes none.
+
+- THE RIDERS BUILDER (rb18), offered 12:37 AM: NOT NEEDED, by his mail of 12:40 AM (his rides run on his own seat).
+- THE EFFECTS PAINTER (fx99), offered 12:41 AM, taken: on 8bceeb8ed4626d73cd32b632a3b2806433aee2d5, `sh assets-src/fx-flare/flash_guide_ride.sh <window> <ride>`, alone, niced, MEASURED, each exit 0:
+  1. ipad, on, reduced, off: 12:50:10 to 12:59:02 AM. Busiest 180 steps from step 48303. Most flashes 6, 6, 6; OVER False in each.
+  2. phoneSideways, on, reduced, off: 12:59:02 to 1:06:58 AM. Busiest from step 48787. Most flashes 5, 5, 5; OVER False in each.
+  3. wide, on alone (the control of my machine): 1:06:58 to 1:09:53 AM. Busiest from step 47491. Most flashes 7; large transitions 3; OVER False.
+- The control of each: 3 pictures compared, largest difference 0.0, blocks differing 0, equal true. Browser 159.0.8154.6, software drawing.
+- The three records and the three logs went to him whole, 1:10 AM. Nothing judged by me, nothing committed; the scratch out/work/guide (315 MB) stays until he says it may go.
+- The lead told in one line at 12:50 AM (bod192).
+- DISK: 6,171 MB free before, 5,896 MB after.
+
 ## Dec 11, 2026, 12:29 AM MT, ROW O1995, ITS REST: MY PICKS BY RULE 24 (1) AND (6). No ride made, no file of the game changed. Working minutes 10965. Takes none.
 
 READ from assets-src/body-common/proof/tougher-more.json (on main, made on d4982bf6; held by tests/world/bodies/tougher-more.test.ts), the draws of a body with the word in the 8 cells from LA1.6 on, the three Flashings summed:
