@@ -35,7 +35,7 @@ export const BARRIER_GONE_TICKS = CLEARED_SHOW_TICKS;
 export const BARRIER_SINK_TICKS: number = PIKE_SINK_TICKS;
 
 /** How a barrier went (DrawItem.state on its last listing). */
-export const BARRIER_END = { shattered: 'shattered', spent: 'spent' } as const;
+export const BARRIER_END = { shattered: 'shattered', spent: 'spent', sunk: 'sunk' } as const;
 export type BarrierEnd = (typeof BARRIER_END)[keyof typeof BARRIER_END];
 
 /**
