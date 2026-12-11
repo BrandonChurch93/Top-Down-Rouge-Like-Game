@@ -2,6 +2,39 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 98: the thirteenth sweep, two stood and both change nothing: no head (Dec 10, 2026, 10:47 PM MT, clock read)
+
+NO HEAD MOVED: agent/elites-sweep stands at 1e95e0f137ac4c5c7d0059d11117d537b30edfff.
+
+MEASURED
+- The thirteenth sweep, seed 13, 10:37:45 to 10:46:22 PM: 19 changes of src/sim/enemies/elites, one at a
+  time against the fast folder of 1e95e0f1; 17 caught, 2 stood, both in play.ts. src equal to the kept copy
+  by cmp after the sweep; git status clean.
+
+WHAT THE TWO WERE, both STATED by reading, no test
+- l.701, `if (bag.later.length > 0)` to `>= 0`: changes nothing. With no mark waiting the block makes two
+  empty lists of an empty one, `hiddenLate` loops over nothing and writes nothing, no mark asks, and the loop
+  that lays runs over nothing.
+- l.1663, `t < 0` to `t <= 0` in `crossing` (where the two bolts of Crossed Hex-Wands cross): changes nothing
+  a card can reach. `t` is nought only where the crossing lies on the second wand's own tip. The bolts are
+  aimed through the rider's locked ground point (ENEMIES-elites.md l.139, "angled inward so both rays
+  intersect at the rider's locked ground point"), the card begins with the rider no nearer than 2.00 L
+  (l.138, `rangeFrom_L`), and a tip is 0.70 L from her torso (`originSide_L`; the veteran's 0.95 L, l.147).
+  No test: a bed that set the rider on a wand's tip would stand outside the card's own "When".
+
+OF MAIL, not of the sweep: the lead's el42 (10:39 PM) names floor reader 5 the hand that settles the clash of
+his 17d4356d with the fifth in tests/lands/la5/elite-cards.test.ts, in his one merge of main once the fifth
+is on it. My pick went to him in one line at 10:46 PM and he said YES at 10:44 PM by his clock (the two mails
+crossed in the reading; his answers mine): the fifth's side stands where both read the same clause (his 4a,
+his 4c, the Caller's standing beyond her band), his 4b and his `barred` clause of 4d are added beside it; he
+rides the two la5 files each alone at both views on that merge and names the sha. Nothing of it is run by me.
+
+THE SWEEPS SO FAR, as the rows of /tmp/m3/sweep/res-8..13.tsv have them: 115 changes, 23 stood: thirteen held
+by tests, nine change nothing, one named and not held (a rider at nought from a ridge, ELITES 94).
+
+NOT RUN: the whole npm test; npm run build; any ride of the real loop; any la5 file; any head of another
+owner.
+
 ## ELITES 97: the twelfth sweep, five tests for two changes no fast test caught (Dec 10, 2026, 10:36 PM MT, clock read)
 
 HEAD 1e95e0f137ac4c5c7d0059d11117d537b30edfff (agent/elites-sweep), one commit over 85b2b5a2, one file,
