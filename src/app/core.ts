@@ -1845,7 +1845,9 @@ export function createCore(options: CoreOptions): Core {
         if (position >= overlay.cards.length) return 'none';
         const open = openNow(state);
         // A closed choice is opened by a finger's tap alone (`tapped`); acted bare, a card is taken as it was.
-        if (tapped && open !== null && position !== open) { opens(position); return 'screen'; }
+        if (tapped && open !== null && position !== open) { opens(position); mixed = 'finger'; return 'screen'; }
+        // THE MIXED ORDER (`mixed`, the lead's cm201 (2)): the first confirm after a finger opened a choice takes nothing.
+        if (!tapped && mixed === 'shown' && open !== null && position === open) return 'screen';
         const mode = ui.handMode;
         if (mode === 'hold') { ui.handMode = 'pick'; return send({ type: 'hold', position }); }
         if (mode === 'banish') return send({ type: 'banish', position });
@@ -2436,11 +2438,38 @@ export function createCore(options: CoreOptions): Core {
    */
   let openFor: string | null = null;
   let opened = 0;
+  /**
+   * THE MIXED ORDER (the keeper's row O2996; the lead's cm201 (2) of Dec 10, 2026, 11:56 PM MT, fr4r188: "after
+   * a finger opened a choice, the first confirm of keys or controller takes nothing and shows the ring; the next
+   * one takes"; the chest's half is floor reader 4's `chestShown`, and the two read alike). `finger`: the choice
+   * that stands open was opened by a finger's tap (the `card:N` branch of `actInRun`). `shown`: the focus of
+   * keys, a controller or a mouse has since come to another choice and opened it, at this step of the page: a
+   * card acted on that choice before the next step takes nothing. A step of the page spends `shown`
+   * (`handOpens`, which every step that could reach a hand calls); the focus told on a card spends `finger`;
+   * a hand dealt anew spends both.
+   * WHY THE FACT OF THE FOCUS IS NOT SAID AT THAT ONE TELLING (`handFocus`): the page holds a confirm on a card
+   * of a hand for the lift of its key (src/app/game.ts `liftCard`, `liftOf`; the lead's ruling of Dec 7, 2026,
+   * 3:33 AM MT: "A key chooses at its lift, on the card that had the focus at its press"), and it knows a card
+   * of a hand by this fact alone (`onHandCard`). Steps of the page pass between a press and its lift, so a mark
+   * a step spends could not hold that lift back.
+   * PICK (cm201 (2) says what the first confirm does and not by which line; the ruling of Dec 7 above): at the
+   * press that follows a finger no card HAD the focus, the ring was not shown, so the fact is not said at the
+   * telling that shows it; the page then takes the press at once (its `intent`), where the mark stands, and
+   * nothing waits for a lift. Easiest to undo: say the fact at that telling too, and the page's line holds the
+   * press back instead.
+   * PICK (cm201 (2) names "the first confirm"; a number key tells the core the focus of its card as a confirm
+   * does, and no plan line says what it does after a finger; game-plan/GAME-PLAN-settings.md l.276 to l.295):
+   * a number key is held to the same rule; its first press after a finger opens its card and takes nothing.
+   * A `let` of this closure (the scaffold builder's yes of Dec 10, 2026, 11:33 PM MT, for "takes nothing"
+   * alone): no state, in no model handed out, in no save.
+   */
+  let mixed: 'finger' | 'shown' | null = null;
   function handOpens(state: State): void {
     const overlay = state.run.overlay;
     const moment = ui.handMoment ?? null;
     const laid = moment !== null && moment.before !== null && !laysNew(moment.parts) ? moment.before : overlay !== null && overlay.kind === 'hand' ? overlay.cards : null;
     const now = laid === null ? null : JSON.stringify(laid);
+    if (mixed === 'shown' || now !== openFor) mixed = null;
     if (now !== openFor) { openFor = now; opened = 0; }
     ui.handOpen = now === null || !oneOpenAt(lay.family, store.textSizePct()) ? null : opened;
   }
@@ -2467,9 +2496,14 @@ export function createCore(options: CoreOptions): Core {
    */
   function handFocus(control: { id: string; name: string } | null): void {
     const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
-    if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
     // Ruling 10: "with a controller or keys, moving the focus opens". The mouse's focus is a focus (rule 4 above).
-    if (on !== null && 'card' in on && (ui.handOpen ?? null) !== null && ui.handOpen !== on.card) opens(on.card);
+    const moves = on !== null && 'card' in on && (ui.handOpen ?? null) !== null && ui.handOpen !== on.card;
+    // THE MIXED ORDER (`mixed`): the focus that comes to another choice than the one a finger opened shows it,
+    // and at that one telling no card is said to have the focus.
+    const shows = moves && mixed === 'finger';
+    if (on !== null && 'card' in on && mixed === 'finger') mixed = shows ? 'shown' : null;
+    if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = shows ? null : on;
+    if (moves) opens(on.card);
   }
   /** The fact of the prompt's caps stands only while the Banish prompt does (`Core.promptCaps`). */
   function promptCaps(caps: RunUiFacts['promptCaps']): void {

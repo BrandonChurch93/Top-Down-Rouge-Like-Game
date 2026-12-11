@@ -901,6 +901,57 @@ describe('the mixed order\'s mark: what tells no focus takes as before, and a st
     expect(seen).toBeGreaterThan(0);
   });
 
+  // THE SCAFFOLD BUILDER'S BOUNDS of Dec 11, 2026, 1:13 AM MT, (3): "At that ONE telling the fact is SET null,
+  // never left as it stood (a tool's fact left standing would paint the strip on the wrong control); the very
+  // next telling on the same card says the true fact. One test: tell twice, the second gives { card }."
+  // PICK, said to the app's builder (his (4)): the page tells the focus before the steps of every picture
+  // (src/app/game.ts `tellHandFocus`), so a mouse that comes over another choice, or a key's move to one,
+  // after a finger opened a choice, paints ONE picture with that choice open and no strip of the focus.
+  it('the focus told on another choice after a finger: at that one telling the choice opens and the fact of the focus is null, a tool\'s fact gone with it; told again on the same card the fact is that card', () => {
+    let seen = 0;
+    for (const shape of forms().open) {
+      for (const tooled of [false, true]) {
+        const core = open(shape.window, shape.scale);
+        const where = `${said(shape)}${tooled ? ', a tool\'s focus told first' : ''}`;
+        fingerOpens(core, new Focus(), where);
+        const fact = (): unknown => core.ui().handFocus ?? null;
+        expect(fact(), `${where}: under the finger no focus is said`).toBeNull();
+        if (tooled) {
+          const tool = composed(core).controls.find((c) => c.id === PICK_STEPS[FIRST].tool);
+          expect(tool, `${where}: the tool ${PICK_STEPS[FIRST].tool}`).toBeDefined();
+          core.handFocus({ id: tool!.id, name: tool!.name });
+          expect(fact(), `${where}: the tool's focus is said`).toEqual({ tool: tool!.name });
+        }
+        const row = cardControls(core)[FIRST]!;
+        core.handFocus({ id: row.id, name: row.name });
+        expect(saidOpen(core), `${where}: the choice the focus came to is open`).toBe(FIRST);
+        expect(fact(), `${where}: at that one telling no focus is said`).toBeNull();
+        core.handFocus({ id: row.id, name: row.name });
+        expect(fact(), `${where}: told again, the card has the focus`).toEqual({ card: FIRST });
+        expect(taken(core), `${where}: a focus told takes nothing`).toEqual([]);
+        seen += 1;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('a finger is never held back: after a finger opened a choice and the focus came to another, a finger\'s tap on that open choice at the same step of the page takes it (ruling 10: "a tap on the open one takes it")', () => {
+    let seen = 0;
+    for (const shape of forms().open) {
+      const core = open(shape.window, shape.scale);
+      const where = said(shape);
+      fingerOpens(core, new Focus(), where);
+      const before = taken(core).length;
+      const row = cardControls(core)[FIRST]!;
+      core.handFocus({ id: row.id, name: row.name });
+      expect(saidOpen(core), `${where}: the choice the focus came to is open`).toBe(FIRST);
+      expect(pickOf(tap(core, cardControls(core)[FIRST]!, where)), `${where}: the tap takes the open choice`).toBe(FIRST);
+      expect(taken(core).length - before, `${where}: one choice`).toBe([core].length);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
   // PICK (the ruling names "the first confirm of keys or controller"; a number key names its card itself,
   // game-plan/GAME-PLAN-settings.md l.276 to l.295, and no line says what it does after a finger): the core
   // cannot tell a number key's press from a confirm's (both tell it the focus of a card), so the number key
