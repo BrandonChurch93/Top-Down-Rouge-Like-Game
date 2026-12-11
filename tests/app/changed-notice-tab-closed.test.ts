@@ -125,8 +125,18 @@ async function retried(window: string, closed: boolean): Promise<At> {
   const before = { live: live(core), texts: texts(core) };
   expect(before.live).toContain(RETRY);
   expect(before.texts, 'before the Retry the page says nothing of another tab').not.toContain(OTHER_TAB);
-  /** The wallet the store holds: read by a page opened now. */
-  const stored = async (): Promise<number> => (await openPage(store.door(), web.tab())).saves.account().gold;
+  /**
+   * The wallet the store holds: read by a page opened now and ENDED after its read. A reading page left open
+   * takes the claim this page let go, and is then another tab that lives: the return would rightly leave this
+   * page beside it (H6), and clause 3 would be red for this file's fault (FOUND by the scaffold builder on his
+   * cure, Dec 11, 2026, 1:31 AM MT: clause 3 red in 4 of 4 windows, "It never came", green with this line).
+   */
+  const stored = async (): Promise<number> => {
+    const page = await openPage(store.door(), web.tab());
+    const gold = page.saves.account().gold;
+    page.tab.end();
+    return gold;
+  };
   expect(core.act(RETRY), 'the press is taken').toBe('screen');
   expect(await b.saves.retry(), '(a) the save did not write over the stored profile').toMatchObject({ saved: false });
   expect(await stored(), '(a) the store is as the other page left it').toBe(MEANWHILE);
