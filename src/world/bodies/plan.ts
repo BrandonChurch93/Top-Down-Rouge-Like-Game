@@ -124,7 +124,9 @@ export function regularClipTable(): RegularClips {
   const t = table('ENEMIES-behaviours', ['Clip', 'Regular', 'Elite', 'Flier']);
   const of = (row: string) => cell(t, row, 'Regular');
   const [moveKeys] = numbers(of('Move'), /^(\d+) frames:/, 'the count of walk keys');
-  const rates = numbers(of('Move'), /`regular_move_pose_rate_per_s` (\d+) frames\/s Slow, (\d+) Walk, (\d+) Run, (\d+) Sprint/, 'the pose rates of the gaits');
+  // the pose rates of the gaits are the data's view of the Move row (src/data/views.ts, RegularMovePoseRate; the keeper's
+  // row O1448): asked by gait, no pattern over the cell's words here
+  const rate = views.regularMovePoseRate.perS;
   const [idleKeys, idlePoseRate] = numbers(of('Idle'), /^(\d+) poses at (\d+) frames\/s/, 'the idle poses and their rate');
   const [arrivalKeys] = numbers(of('Arrival'), /^(\d+) frames over `arrival_grace_s`/, 'the count of arrival keys');
   const [tellKeys, strikeKeys, recoveryKeys] = numbers(of('Wind-up'), /^(\d+) \/ (\d+) \/ (\d+),/, 'the keys of wind-up, strike and recovery');
@@ -132,7 +134,7 @@ export function regularClipTable(): RegularClips {
   const [deathKeys, deathS] = numbers(of('Death'), /^(\d+) over ([\d.]+) s/, 'the death keys and their time');
   regularClips = {
     moveKeys: moveKeys!,
-    movePoseRate: { Slow: rates[0]!, Walk: rates[1]!, Run: rates[2]!, Sprint: rates[3]! },
+    movePoseRate: { Slow: rate.Slow, Walk: rate.Walk, Run: rate.Run, Sprint: rate.Sprint },
     idleKeys: idleKeys!, idlePoseRate: idlePoseRate!,
     arrivalKeys: arrivalKeys!, arrivalS: settingNumber('arrival_grace_s'),
     tellKeys: tellKeys!, strikeKeys: strikeKeys!, recoveryKeys: recoveryKeys!,
