@@ -4,6 +4,30 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R162, THE CAMP LOOTER'S STRAY COINS; AND THE RED OF WILDFIRE VOLLEY'S BURST (sc199, sc203; written Dec 10, 2026, 11:33 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over f5bd8b892d3da55478f3c42ab2a089713fa13ab8, on agent/scene-dead.
+RED (the Volley) 092222454e43576a7fadf951a9c328014718e23f; RED (R162) a6184334eb0f717cfa92d199ed17931641d92a2c; CURE (R162) 72d5dd0c0710e1fc327d607360514171b44f2eb8.
+
+- THE ROW. kit/REQUESTS.md l.178, R162: the scene lists a burst of the look coin_stray. What the item says: src/world/effects/strays.ts, StrayItem.
+- THE FAULT. No list of the scene held the item. RED: tests/scenes/level/stray-coins.test.ts 4 failed, 1 passed of 5.
+- THE CURE. src/scenes/level/stray-coins.ts (new: the names l.19 to l.24, burstLeft l.31, class StrayCoins l.52). src/scenes/level/model.ts l.41 (import), l.1035 (the keeper), l.1309 (reset), l.1775 (a mark made at each drop), l.4276 (listed, the last thing before the gems), l.5467 and l.7159 (kept out of the other passes), l.7035 and l.7040 (the two readings).
+- THE READING OF Enemy.ai. The bag `plunderer`, its number `burstUntil`, by name, with the enemies' builder's yes of 10:33 PM MT. The test's first case holds both names against playOf (src/sim/enemies/plunderer.ts l.25, l.27).
+- THE PAINTER'S COUNTS, read and not typed: src/world/effects/index.ts l.625 (the drop ticks), l.630 (the life).
+- PICK 1. The ticks spent of a burst are what was left at its beginning less what is left now, both off the rules' bag: a freeze holds the count, and a burst first seen half spent drops the coins of the ticks seen. Reason: no clock of the scene's own beside the rules'. To undo: count the scene's ticks since the beginning (stray-coins.ts, tick).
+- PICK 2. His way at the drop is the angle of his velocity, as the scene lists it on his body; where he stands, his last way in this burst. To undo: stray-coins.ts, the line that writes run.way.
+- PICK 3. A body that is gone drops none. To undo: drop the reading of `gone` in stray-coins.ts, tick.
+- PICK 4. NO STAND-IN: a coin is listed where a painter answers for the look, and none where no painter is named, as the Dead Fuse's pop. Reason: the lead's word of Dec 8, 5:37 AM. To undo: model.ts l.4276, isStrayCoinShown to isStrayCoin.
+- PICK 5. A coin is a mark of the scene and counts in the cap of the marks (model.ts, add): at the cap the oldest mark gives way. To undo: a list of its own.
+- PICK 6. The share `t` is 0 on the tick of the drop and stays below 1 on the last tick listed, as every mark's. To undo: model.ts, effect.
+- MEASURED. stray-coins.test.ts 6 passed of 6. tests/scenes with tests/world/effects/strays.test.ts, strays-order.test.ts, steel.test.ts: 283 files passed, 1 failed (volley-burst-kept.test.ts, the red below); 1688 tests passed, 1 failed, 1 expected fail, 3 skipped. The 33 other files that name SceneModel: 31 passed, 2 skipped; 345 tests passed, 2 expected fail, 14 skipped. tsc 0.
+- NOT RUN. The whole test list, the build, any picture (the narrowed seat).
+- THE PAINTER'S TEST. tests/world/effects/strays-order.test.ts l.82 stays an expected fail: its bed names no painter, so the scene lists none there. With his painter named in the bed it passes and his order test bites. His file, told to him.
+- MANIFEST, stored rides, pictures. None moves.
+- WHAT A PLAYER SEES. A Camp Looter in his Sprint burst leaves four small coins behind him, one at the burst's start and three more evenly through it; each stays where it fell for one and a half bursts and lies under gems, gold, pickups, chests and bodies. The look is the effects' painter's; no picture was made here.
+
+THE RED OF WILDFIRE VOLLEY'S BURST (the lead's ruling of 11:11 PM MT, sc203). tests/scenes/level/volley-burst-kept.test.ts: 1 failed, 2 passed of 3 (the burst's last tick 68, a line's 79). The cure is one line in model.ts, keptAfter, and waits on the number of the row of kit/REQUESTS.md.
+
 ## THE WORD `by` ON A SHOT: WHOSE MISSILE IT IS (the lead's sc201 of 10:39 PM MT, his ct86; written Dec 10, 2026, 10:59 PM MT)
 
 A branch of its own, agent/scene-shot-by, 2 over the contract builder's 7558f2fc4fb9c83127f4506b52581ec8c6077838 (which stands over caf69e98, over main caf5e0f39584da7758476ae93e2bed3e05424660). Not on agent/scene-dead.
