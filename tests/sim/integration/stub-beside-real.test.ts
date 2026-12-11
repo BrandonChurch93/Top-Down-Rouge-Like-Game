@@ -1557,11 +1557,9 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
  * contract ahead of its builder. A row comes out in the head that follows the builder's (it does no harm
  * while it stands: the clause asks only that no other door of the stub is missing from the real module).
  */
-const OWED: Readonly<Partial<Record<keyof Modules, Readonly<Record<string, string>>>>> = {
-  boss: {
-    falling: 'the bosses\' builder builds it over this head (his mail of Dec 11, 2026, 1:08 AM MT, on the lead\'s bb64; the keeper\'s row O3029): until then the real loop opens hands as it did',
-  },
-};
+// TAKEN OUT (Dec 11, 2026, the contract builder, on the bosses' builder's mail of 2:54 AM MT): the row
+// `boss.falling`. His head de838905 holds the real door (src/sim/boss/index.ts, `falling`), so nothing is owed.
+const OWED: Readonly<Partial<Record<keyof Modules, Readonly<Record<string, string>>>>> = {};
 
 function doors(module: object): string[] {
   return Object.entries(module).filter(([, door]) => typeof door === 'function').map(([name]) => name).sort();
