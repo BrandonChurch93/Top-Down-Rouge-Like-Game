@@ -258,12 +258,17 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
     }
   });
 
-  it('A RING OF FLAME RIDES OUT TO THE CIRCLE, which no spark of a hit does: the ring is laid on every tick of its life, wider on each than on the one before, on its first tick no more than half its last size, and on its last tick its own farthest paint lies within a tenth inside the circle the rules hurt in', () => {
+  it('A RING OF FLAME RIDES OUT TO THE CIRCLE, which no spark of a hit does: the ring is laid on every tick of its life, over the flame, wider on each than on the one before, on its first tick no more than half its last size, and on its last tick its own farthest paint lies within a tenth inside the circle the rules hurt in', () => {
     for (const kept of LIVES) {
       const rings = Array.from({ length: kept + 1 }, (_, age) => lay(age, { keptUntil: LAID + kept }).filter((p) => p.frame === RING));
       for (let age = 0; age <= kept; age++) {
         expect(rings[age]!.length, `kept ${kept}, age ${age}`).toBeGreaterThan(0);
         if (age > 0) expect(rings[age]![0]!.sx, `kept ${kept}, age ${age}`).toBeGreaterThan(rings[age - 1]![0]!.sx);
+      }
+      // over the flame, never under it: its thin strands are seen to ride (the first stills of the burst's own painter, 3753915a, laid it under and it was not seen)
+      for (let age = 0; age <= kept; age++) {
+        const frames = lay(age, { keptUntil: LAID + kept }).map((p) => p.frame);
+        if (frames.includes(FLAME)) expect(frames.indexOf(RING), `kept ${kept}, age ${age}`).toBeGreaterThan(frames.lastIndexOf(FLAME));
       }
       const first = rings[0]![0]!, last = rings[kept]![0]!;
       expect(first.sx / last.sx, `kept ${kept}`).toBeLessThanOrEqual(0.5);

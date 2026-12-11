@@ -71,15 +71,19 @@ export const HATCHET_BURST = {
   from: 0.45,
   fullBy: 0.3,
   /** From this share of the life on the flame thins; the ring from `ringFadeFrom`. Both are nothing at the life's end. */
-  fadeFrom: 0.3,
-  ringFadeFrom: 0.45,
-  /** How they thin: what is left of the way to the end, to this power. Over 1, so the most goes first and the least last: the last step to nothing is the smallest. */
-  fall: 1.7,
+  fadeFrom: 0.25,
+  ringFadeFrom: 0.5,
+  /** How they thin: what is left of the way to the end, to this power. Over 1, so the most goes first and the least last: the last step to nothing is the smallest. The flame goes sooner than the ring: the body it struck shows again while the ring still rides. */
+  flameFall: 2,
+  ringFall: 1.7,
   /** THE RING RIDES OUT, which no spark of a hit does: this share of its last size on the first tick, fast first, whole at the life's end, where its farthest paint ends with the flame's. */
   ringFrom: 0.4,
   /** Under the whole flame a body still shows: the paint is see-through (the Fireball's own two). */
   body: 0.6,
   glow: 0.4,
+  /** The ring is laid OVER the flame and at its whole strength: thin strands, which under the flame or see-through were not seen to ride (the first stills of this painter, 3753915a). */
+  ringBody: 1,
+  ringGlow: 0.6,
 } as const;
 
 /**
@@ -220,15 +224,15 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
 /** Fast first, then slowing to its end. */
 const flung = (t: number): number => { const u = 1 - clamp01(t); return 1 - u * u * u; };
 /** What is left of a thing that thins from `from` of the life to nothing at its end. */
-const left = (t: number, from: number): number => Math.pow(1 - clamp01((t - from) / (1 - from)), HATCHET_BURST.fall);
+const left = (t: number, from: number, power: number): number => Math.pow(1 - clamp01((t - from) / (1 - from)), power);
 
 /**
  * WILDFIRE VOLLEY'S BURST. It reads: x, y = the burst's middle; size = the radius the rules hurt in, Area in it;
  * t = the share of its life (the fit counts it over the ticks the scene lists the circle). `radiusL`: the radius
  * the Fireball's pieces were painted for (assets-src/fx-fireball/part.json).
  * What it lays, of the Fireball's two pictures and no other: THE FLAME, flung to its whole size in the first
- * third of the life and thinning from there; THE RING, riding out from the middle to the circle through the whole
- * life and thinning in its second half. Both are laid so much smaller than the Fireball lays them that their
+ * third of the life and thinning from there; over it THE RING, riding out from the middle to the circle through
+ * the whole life and thinning in its second half. Both are laid so much smaller than the Fireball lays them that their
  * farthest paint ends at HATCHET_BURST_ENDS_AT of the circle (the lead's fx90: within a tenth of the circle that
  * hurts); nothing is cut. Under the player's `flashing` reduced and off the light is not laid and the paint
  * stays (open.ts, twice).
@@ -243,9 +247,9 @@ export function hatchetBurst(book: FrameBook, settings: SettingsOf, radiusL: num
     const { brightness } = settings(sink);
     const ends = (item.size * HATCHET_BURST_ENDS_AT) / radiusL;
     const rot = turnOf(item.x, item.y);
-    const e = (ends / HATCHET_BURST_RING_REACH) * (HATCHET_BURST.ringFrom + (1 - HATCHET_BURST.ringFrom) * flung(t));
-    twice(sink, ringName, ring, item.x, item.y, ring.wL * e, ring.hL * e, rot, left(t, HATCHET_BURST.ringFadeFrom) * brightness, HATCHET_BURST.body, HATCHET_BURST.glow);
     const s = (ends / HATCHET_BURST_PAINT_REACH) * (HATCHET_BURST.from + (1 - HATCHET_BURST.from) * flung(t / HATCHET_BURST.fullBy));
-    twice(sink, flameName, flame, item.x, item.y, flame.wL * s, flame.hL * s, rot, left(t, HATCHET_BURST.fadeFrom) * brightness, HATCHET_BURST.body, HATCHET_BURST.glow);
+    twice(sink, flameName, flame, item.x, item.y, flame.wL * s, flame.hL * s, rot, left(t, HATCHET_BURST.fadeFrom, HATCHET_BURST.flameFall) * brightness, HATCHET_BURST.body, HATCHET_BURST.glow);
+    const e = (ends / HATCHET_BURST_RING_REACH) * (HATCHET_BURST.ringFrom + (1 - HATCHET_BURST.ringFrom) * flung(t));
+    twice(sink, ringName, ring, item.x, item.y, ring.wL * e, ring.hL * e, rot, left(t, HATCHET_BURST.ringFadeFrom, HATCHET_BURST.ringFall) * brightness, HATCHET_BURST.ringBody, HATCHET_BURST.ringGlow);
   };
 }
