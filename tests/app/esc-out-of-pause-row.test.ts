@@ -34,9 +34,14 @@
 //         Move row), or says that row's own word on the ground the row is read on;
 //      2. Esc steers no rider;
 //      3. Esc pauses the ride, as in B.
-// NOT HELD HERE: what the row that held the key shows after the set (an empty slot, its old key, or a refusal
-// at the prompt: the lead's to rule; this file is green under each); the caps of the view; a controller,
-// whose `B` is in no slot (l.309).
+// UNDER THE LEAD'S RULING fr7zh of Dec 11, 2026, 8:07 AM MT ("THE RULING IS (c) ... the cap of Esc in the row
+// of Pause is the fixed binding shown, not a slot a player sets. Selecting it opens no prompt and no key takes
+// its place"; the view's half, the app builder's: tests/app/pause-esc-cap-is-no-slot.test.ts): where the cap
+// of Esc opens no prompt, nothing is set, and B and C hold what is left of them: the row keeps Esc, no row is
+// left with a cap that does not play it, Esc steers no rider and Esc pauses the ride. As first written this
+// file asked for the prompt, and would have been red under (c).
+// NOT HELD HERE: what the row that held the key shows after the set (an empty slot today, the keys' file's
+// working pick until (c) stands); the caps of the view; a controller, whose `B` is in no slot (l.309).
 // No key of the game is typed: the rows are the keys' file's own names of them. What is typed is the
 // keyboard's own name of a key (W3C UI Events, KeyboardEvent.code).
 import '../ui/fit/limit-loop';
@@ -81,23 +86,29 @@ const OTHERS: readonly { action: string; ground: KeyGround }[] = [
 /** The word a row says on its ground with nothing set: what its own key says there. */
 const ownWord = (action: string, ground: KeyGround): string | undefined => keyIntent(first(action), ground)?.kind;
 
-/** A page whose player set Pause's slot of Esc on a key through Remap keys, as a player sets it, and went back to the Title; with no key, nothing is set. */
-function page(window: string, code: string | null): Core {
+/**
+ * A page whose player selected Pause's cap of Esc in Remap keys and pressed a key, as a player does it, and
+ * went back to the Title; with no key, nothing is done. `set`: the prompt opened and took the key (false
+ * under the lead's ruling fr7zh (c), where the cap is no slot).
+ */
+function page(window: string, code: string | null): { core: Core; set: boolean } {
   const core = makeCore(window);
   core.setAttached({ keyboard: true });
   expect(core.screen().id, `${window}: the first screen`).toBe(TITLE);
-  if (code === null) return core;
+  if (code === null) return { core, set: false };
   expect(core.act(SETTINGS), `${window}: the gear`).toBe('screen');
   expect(core.act(CONTROLS), `${window}: the Controls tab`).toBe('screen');
   expect(core.act(REMAP_ROW), `${window}: the row REMAP KEYS`).toBe('screen');
-  expect(core.act(slotControl(ROW.pause, ESC_SLOT)), `${window}: Pause's slot of Esc`).toBe('screen');
-  expect(listens(core), `${window}: the prompt is up`).toBe(true);
-  takeIntent(core, new Focus(), composed(core).controls, keyIntent(code, LISTEN)!);
+  const cap = slotControl(ROW.pause, ESC_SLOT);
+  if (composed(core).controls.some((c) => c.id === cap && c.enabled)) core.act(cap);
+  const set = listens(core);
+  if (set) takeIntent(core, new Focus(), composed(core).controls, keyIntent(code, LISTEN)!);
   expect(listens(core), `${window}: the prompt after ${code}`).toBe(false);
+  expect((core.bindings().keyboard ?? OWN)[ROW.pause]![ESC_SLOT], `${window}: Pause's slot after ${code} (the prompt ${set ? 'opened' : 'did not open'})`).toBe(codeCap(set ? code : ESCAPE));
   // Back out of the Settings to the Title: as many Backs as the road is deep, and no more than the screens passed.
   for (const _ of [REMAP, SETTINGS, TITLE]) if (core.screen().id !== TITLE) core.act(BACK);
   expect(core.screen().id, `${window}: back on the Title`).toBe(TITLE);
-  return core;
+  return { core, set };
 }
 /** Onto a ride from the Title, a step in. */
 function rides(core: Core, at: string): void {
@@ -131,33 +142,31 @@ describe('Esc stays the Back of the ride when it is taken out of Pause\'s row, a
 
   for (const window of WINDOWS) {
     it(`${window}: THE CONTROL: with nothing set, Esc pauses the ride and Esc takes it up again`, { timeout: PAGES_MS }, () => {
-      const core = page(window, null);
+      const { core } = page(window, null);
       rides(core, window);
       pausesAndResumes(core, ESCAPE, `${window}, nothing set`);
     });
 
     it(`${window}: Pause's slot of Esc set on a key no row holds: that key pauses the ride, and Esc pauses it too`, { timeout: PAGES_MS }, () => {
-      const core = page(window, FREE);
+      const { core, set } = page(window, FREE);
       const at = `${window}, Pause on ${codeCap(FREE)}`;
-      expect(core.bindings().keyboard?.[ROW.pause]?.[ESC_SLOT], `${at}: the slot`).toBe(codeCap(FREE));
       rides(core, at);
-      pausesAndResumes(core, FREE, at);
+      if (set) pausesAndResumes(core, FREE, at);
       pausesAndResumes(core, ESCAPE, at);
     });
 
     for (const { action, ground } of OTHERS) {
       const code = first(action);
       it(`${window}: Pause's slot of Esc set on ${codeCap(code)} of ${action}: no row is left with a cap that does not play it, Esc steers no rider, and Esc pauses the ride`, { timeout: PAGES_MS }, () => {
-        const core = page(window, code);
+        const { core, set } = page(window, code);
         const at = `${window}, Pause on ${codeCap(code)} of ${action}`;
         const bindings = core.bindings();
-        expect(bindings.keyboard?.[ROW.pause]?.[ESC_SLOT], `${at}: the slot`).toBe(codeCap(code));
         const caps = (bindings.keyboard?.[action] ?? OWN[action]!).filter((cap): cap is string => cap !== null);
         const dead = caps.filter((cap) => (ground === 'ride' ? !new KeySteer().press(capCode(cap)!, bindings) : keyIntent(capCode(cap)!, ground, false, bindings)?.kind !== ownWord(action, ground)));
         expect(dead, `${at}: the caps of ${action} (${JSON.stringify(caps)}) that do not play it on ${ground}`).toEqual([]);
         expect(new KeySteer().press(ESCAPE, bindings), `${at}: Esc steers the rider`).toBe(false);
         rides(core, at);
-        pausesAndResumes(core, code, at);
+        if (set) pausesAndResumes(core, code, at);
         pausesAndResumes(core, ESCAPE, at);
       });
     }
