@@ -367,6 +367,13 @@
 // O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
 // as its tool writes it, leads the round after and takes the mark and the row out.
 //
+// ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o3029 over main caf5e0f3, by the keeper's row
+// O3029 and the lead's bb64): 3 places new in tests/sim/boss/middle-boss-fall-no-hand.test.ts: two `it.fails`
+// (no hand opens on a tick of a middle boss's fall; a level earned in it opens its hand on the tick the fall
+// ends) and the `describe.skipIf` that bounds them to the stored rides of this tree's data set. Three places,
+// twelve tests: each stands once for each of the four rides. The cure is the bosses' builder's with the loop's
+// one line by the contract's builder; it turns the two marks to `it` and takes their rows out.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -403,6 +410,9 @@ export const KEPT = [
   { file: 'tests/sim/boss/lords/section.test.ts', how: 'it.skipIf', name: 'land ${land}, ${section.name}: the built lord\'s helpers are the section\'s', owner: 'lords_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/marks-in-window.measure.test.ts', how: 'describe.runIf', name: 'a measure: the warning marks of the bosses of the first land in the window under the top strip', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/marksman-la7-lure.test.ts', how: 'it.todo', name: 'on the real loop, in her fight of a level, her burst is bent bolts (a ride of the Courtier\\\'s fight by the riders: the lead\\\'s word of Dec 6, 2026, 12:19 PM MT; asked of the riders\\\' builder)', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/middle-boss-fall-no-hand.test.ts', how: 'describe.skipIf', name: 'row O3029 on ${RIDE}, played anew on the real loop', owner: 'floor_reader_8', lifts: 'none: a bound of the tree (each group rides where its stored ride of replays/ stands in the tree and is of this tree\'s data set; the lead\'s ruling of Dec 6, 2026, 9:24 AM MT: a ride of another data set is skipped by name)' },
+  { file: 'tests/sim/boss/middle-boss-fall-no-hand.test.ts', how: 'it.fails', name: 'OWED 1 (row O3029): no hand opens on a tick of a middle boss\\\'s fall, from the kill\\\'s tick up to the tick the fall ends (ENEMIES-bosses.md l.223; the lead\\\'s bb64)', owner: 'boss_builder', lifts: 'row O3029 (the lead\'s bb64): the bosses\' builder\'s cure in src/sim/boss/index.ts (the word `falling`) with the loop\'s one line by the contract\'s builder, A MOVER; the test is turned to `it` and this row taken out in that hand-in' },
+  { file: 'tests/sim/boss/middle-boss-fall-no-hand.test.ts', how: 'it.fails', name: 'OWED 2 (row O3029): a level earned on a tick of a middle boss\\\'s fall opens its hand on the tick the fall ends (the lead\\\'s bb64)', owner: 'boss_builder', lifts: 'row O3029 (the lead\'s bb64): the bosses\' builder\'s cure in src/sim/boss/index.ts (the word `falling`) with the loop\'s one line by the contract\'s builder, A MOVER; the test is turned to `it` and this row taken out in that hand-in' },
   { file: 'tests/sim/boss/middle-boss-payment-flies.test.ts', how: 'describe.skipIf', name: 'row O2979 on ${RIDE}, played anew on the real loop', owner: 'floor_reader_8', lifts: 'none: a bound of the tree (the group rides where the row\'s stored ride replays/la1-1-all-seed-0.json stands in the tree and is of this tree\'s data set; the lead\'s ruling of Dec 6, 2026, 9:24 AM MT: a ride of another data set is skipped by name)' },
   { file: 'tests/sim/boss/middle-boss-payment-flies.test.ts', how: 'it.fails', name: 'OWED (row O2979): on the step a middle boss is killed nothing of the fight\\\'s payment is credited (it is paid as a shower of gems that fly to him, BALANCE.md l.369; experience is applied when collected, exact-rules B1) and no hand opens over his fall', owner: 'boss_builder', lifts: 'row O2979 of the mappers\' list (the keeper\'s rev 280; the giants painter\'s find gp186): the boss builder\'s cure in src/sim/boss/index.ts (`die`: the fight\'s payment laid as gems that fly, not credited on the kill\'s tick), A MOVER, if the lead rules it; the test is turned to `it` and this row taken out in that hand-in' },
   { file: 'tests/sim/boss/quake-ticks.test.ts', how: 'describe.runIf', name: 'MEASURE (QUAKE_RIDES=1): the stored rides that hold a Quake', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by QUAKE_RIDES=1 (the head of the file says so)' },
