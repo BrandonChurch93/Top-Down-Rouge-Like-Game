@@ -247,25 +247,38 @@ function lightSection(elements: LayoutElement[], section: Section | undefined): 
 
 /**
  * WHAT A SECTION'S CHIP BRINGS (RULES.md of codex_armoury l.22: "The chips jump the list"; rule 25, l.63: "Four
- * chips jump the one list"; game-plan/LEAD-RULINGS.md l.666, LR507 (3); found by floor reader 8, Dec 10, 2026,
- * on the built page: after a press of a chip the list stood where it was). Each chip of the sections' row names
- * the first tile of its section, as that tile is named after the binding (`LayoutElement.brings`,
- * src/ui/layouts.ts); the composer hands the page that tile's control and the page stands the list where the
- * tile is whole (src/app/inputs/lists.ts `pressedAt`). Where the list stands is the page's; the binder says
+ * chips jump the one list; a `rules` section head stands before a section inside the list"; game-plan/
+ * LEAD-RULINGS.md l.666, LR507 (3); found by floor reader 8, Dec 10, 2026, on the built page: after a press of
+ * a chip the list stood where it was). Each chip of the sections' row names the element that OPENS its section
+ * in the list (`LayoutElement.brings`, src/ui/layouts.ts): of what stands between the last tile of the section
+ * before and the section's first tile (its head: a rule, the head's word, a rule) the WORD, which carries the
+ * chip's own key (the rules stand at its sides and begin lower than it: the head's top is its word's), and the
+ * first tile itself where nothing stands before it (rule 26, l.64: "The first section carries no head"). The composer
+ * works out where the list stands for it (src/ui/compose.ts `Control.bringsTo`: the head where the list's first
+ * row stands at rest, the first row under it whole, the list's end for the last section) and the page stands
+ * the list there (src/app/inputs/lists.ts `pressedAt`). Where the list stands is the page's; the binder says
  * only what a chip brings, and only with the road's view (`bindView`): `show` alone lays a file as its account,
  * element for element, and a file opened from outside stands as written.
- * PICK (rule 17 of the same RULES.md is the place's own rule and names no place after a jump): the least move
- * that shows the section's first row whole, as the focus is followed; the section's head over that row may
- * stand above the list's sight. To undo: lay nothing here.
+ * PICK, the second piece (the screens app builder's yes of Dec 10, 2026, 3:07 PM MT; the first piece named the
+ * section's first tile and the page moved the list the least that showed it whole, so from above the row stood
+ * at the list's foot with its head over it, one row of the section in sight): the section BEGINS the list's
+ * sight. To undo: name the first tile again (the first piece), or lay nothing here.
  */
 function bringSections(elements: LayoutElement[], tiles: readonly { tile: LayoutElement; id: string }[]): void {
   const keys = Object.keys(SECTION_CHIPS);
+  const isTile = new Set(tiles.map((t) => t.tile));
+  // The tiles' own list: its children are the tiles and the sections' heads between them.
+  const rows = [...each(elements)].find((el) => tiles.length > 0 && (el.children ?? []).includes(tiles[0]!.tile))?.children ?? [];
   for (const el of each(elements)) {
     const chips = (el.children ?? []).filter((kid) => kid.text_key !== undefined && SECTION_CHIPS[kid.text_key] !== undefined);
     if (!keys.every((key) => chips.some((chip) => chip.text_key === key))) continue;
     for (const chip of chips) {
       const first = tiles.find((t) => sectionOf(t.id) === SECTION_CHIPS[chip.text_key!]);
-      if (first !== undefined) chip.brings = first.tile.name;
+      if (first === undefined) continue;
+      // Back from the section's first tile over what is no tile: the section's head, and of it the word.
+      let word: LayoutElement | null = null;
+      for (let at = rows.indexOf(first.tile) - 1; at >= 0 && !isTile.has(rows[at]!); at -= 1) if (rows[at]!.text_key === chip.text_key) word = rows[at]!;
+      chip.brings = (word ?? first.tile).name;
     }
     return;
   }
