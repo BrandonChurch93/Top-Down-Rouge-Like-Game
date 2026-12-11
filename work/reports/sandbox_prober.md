@@ -2,6 +2,297 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 3:57 AM (clock read) MT: THE BLACK FIELD AT A RIDE'S START IS THE TOOL'S PRESS: 24 OF 24 RIDES BLACK BY window.game.pressControl, 0 OF 12 BY THE MOUSE, ON MAIN caf5e0f3 AND ON THE CURE 9e461318 ALIKE (pr79)
+
+### WHAT CAME (STATED by the seats)
+
+- The giants painter, 3:33 AM (low): four sets of the phone's step pictures wrote 199 MB under /tmp/wt/out/work/giants/regular-steps/; 53 MB dropped; 219 MB stay in five sets until the lead's word; df /tmp 1,877 MB free. Next a new part folder in his tree, 35 to 45 MB expected. No ride, no fetch of main.
+- The lead, pr79, 3:39 AM: two readings that do not agree (mine of 3:20 and 3:21 AM: black on the cure and on the older main, from the Title and the Loadout; floor reader 8's of 3:25 AM, the Loadout's ride, three runs each: main NOT, the cure NOT, the old candidate DOES). ASK: (a) build main caf5e0f3 on my seat; (b) main and the cure by ONE method, both roads, a new browser and a kept one, three runs each; (c) floor reader 8's method asked in one line and read once by it; (d) what makes the difference. HIS RULING: the black field holds the fifth only if main does not do it and the cure does. One mail. The sha of trial/t65b goes first if it comes.
+- The bodies builder, 3:43 AM (low): his one clone `/home/user/workspace/dusk-knight` (worktree /tmp/wt-x shares its config): gc.auto 0 and maintenance.auto false stood already; packs 62, loose 3,488, in-pack 150,830, size-pack 4,646,530 KiB, prune-packable 327; 6,169 MB free. The settings row of pr73 is whole with him (tally `/tmp/k1-settings-tally.tsv`).
+- Floor reader 10, 3:43 AM (low): the keeper gave him row O3068 (the HUD over a black field) as a third measure; he asked where my probe lies and what I count. 3:46 AM: after his fetch of 9e461318 13,477 MB free (470 MB of it three built pages under /tmp/pages), packs 29, prune-packable 5.
+- Floor reader 8, 3:44 AM (high): his method and his tool (`roads.mjs` as of 3:44 AM, 322 lines, here `/tmp/roads/roads-0344.mjs`, md5 0259ff1bbf26d59d4887ce471d173dbc; HIS tool, not copied here), road `frames`: a fresh page, the Title's ride ridden 3 s and left by the END_ROAD, the menus, the Loadout stands 3 s, the recording on, 0.5 s, RIDE; a new browser a run; an init script wraps `window.requestAnimationFrame` so each callback of the page is followed by a read of `#stage` into 480 by 270, the LAST read of a frame kept (the page asks three callbacks a frame and one draws); black = the share of the WHOLE picture under 10 of 255 and the mean; counted from the first row laid as the ride; stop at step 30 or a Pause. His three pages built in /home/user/work/dk: main caf5e0f3, the candidate 48134a75, the cure 9e461318. Since: main no black, the cure no black, the candidate black, 4 of 4 plain and 1 of 1 with each fetch held back 1,500 ms. Screens helper 3 read the cure BLACK on this road on his own seat, 2 of 2 (his mail of 3:27 AM to fr8, NOT SEEN by me). 3:51 AM (low): his run under load gave nothing usable; all his presses are the mouse's or real touches; he goes on with the phones' windows on 9e461318.
+- The knight painter, 3:48 AM (high): asks my word for `git fetch origin main` and `git merge origin/main` (the lead's kp45 (1)); his head 3d66526b stands 737 behind main; 1,081 paths of his checkout changed or new on main, 382.6 MB as they lie; his bound 800 MB; df /tmp 3,389 MB free; nine files to merge by hand.
+- The scaffold builder, 3:50 AM (low): 1,661 MB free; a fetch by sha and a merge of 49 commits (58cce96d, O2618) may take him under 1,600; single files only on his seat.
+
+### (a) MAIN BUILT ON MY SEAT (MEASURED)
+
+- The cure's dist (built 3:01 AM in dk-ra on 9e461318) copied to `/tmp/k1-pages/cure-9e461318` (1,037 files, 157 MB). dk-ra: `git checkout --detach caf5e0f39584da7758476ae93e2bed3e05424660` (status 0 after; 11,718 -> 11,570 MB free), `npm run build` exit 0, 55.6 s; its dist copied to `/tmp/k1-pages/main-caf5e0f3`. dk-ra stands DETACHED at main with main's dist. Every run below used the tools of that tree (main's `tools/browser.mjs`, `tests/doorways/*.mjs`) and the page named by `--dist=`.
+
+### (b) ONE METHOD, BOTH ROADS, A NEW AND A KEPT BROWSER, THREE RUNS EACH (MEASURED, in series, nothing else on the seat)
+
+- The probe: `/tmp/k1-first-picture-3.mjs` (md5 7de716a1aa7e01e3bdca70f75a2fc136; WHOLE under this entry). The eight legs by the tool's door ran as `/tmp/k1-first-picture-2.mjs` (md5 00540b12aa4c39163366a4e2e400d8ee), which is probe 3 without the `--press` option (its counted press was the door's always); the four legs by the mouse ran as probe 3 with `--press=mouse`. Scripts `/tmp/k1-pages/all.sh` and `/tmp/k1-pages/mouse.sh`, under this entry.
+- BLACK: a picture that `game.laid()` names as a live screen whose middle of the field (x 25 to 75 %, y 30 to 75 % of 480 by 270) has a mean light under 10 of 255. Columns: page, road, browser (and press), rides black, black pictures a run, ms from the first ride picture to the first with the land, the field's light on the FIRST ride picture, `world().painted` on it, ms from the press to the first ride picture, ms from the press to the land.
+
+| page | road | browser and press | rides black | black pictures | ms to the land | field on the first ride picture | painted on it | ms press to ride | ms press to land |
+|---|---|---|---|---|---|---|---|---|---|
+| main-caf5e0f3 | title | new | 3 of 3 | 8 8 6 | 1161 1154 1024 | 2.6 2.6 2.6 | false false false | 1839 3301 1264 | 3000 4455 2288 |
+| main-caf5e0f3 | title | kept | 3 of 3 | 7 7 8 | 995 969 1948 | 2.6 2.6 2.6 | false false false | 1305 1206 1476 | 2300 2175 3424 |
+| main-caf5e0f3 | title | new-mouse | 0 of 3 | 0 0 0 | 0 0 0 | 121.3 121.3 121.3 | true true true | 2816 2632 2818 | 2816 2632 2818 |
+| main-caf5e0f3 | loadout | new | 3 of 3 | 10 9 7 | 1003 919 850 | 2.6 2.6 2.6 | false false false | 305 454 295 | 1308 1373 1145 |
+| main-caf5e0f3 | loadout | kept | 3 of 3 | 9 7 7 | 863 724 750 | 2.6 2.6 2.6 | false false false | 736 328 645 | 1599 1052 1395 |
+| main-caf5e0f3 | loadout | new-mouse | 0 of 3 | 0 0 0 | 0 0 0 | 121.3 121.3 121.3 | true true true | 2615 2451 2398 | 2615 2451 2398 |
+| cure-9e461318 | title | new | 3 of 3 | 8 7 8 | 1316 1278 1706 | 2.6 2.6 2.6 | false false false | 3170 1134 1325 | 4486 2412 3031 |
+| cure-9e461318 | title | kept | 3 of 3 | 7 8 7 | 1148 1288 1133 | 2.6 2.6 2.6 | false false false | 1195 1224 1199 | 2343 2512 2332 |
+| cure-9e461318 | title | new-mouse | 0 of 3 | 0 0 0 | 0 0 0 | 122 122 122 | true true true | 5171 5417 5392 | 5171 5417 5392 |
+| cure-9e461318 | loadout | new | 3 of 3 | 10 9 10 | 868 889 941 | 2.6 2.6 2.6 | false false false | 297 671 291 | 1165 1560 1232 |
+| cure-9e461318 | loadout | kept | 3 of 3 | 9 8 8 | 798 749 736 | 2.6 2.6 2.6 | false false false | 285 558 253 | 1083 1307 989 |
+| cure-9e461318 | loadout | new-mouse | 0 of 3 | 0 0 0 | 0 0 0 | 122 122 122 | true true true | 2992 2813 2555 | 2992 2813 2555 |
+
+- On every first picture with the land: painted true, step 0. Late asks 0 before and after in all 36 rides. Faults of the page 0 in all twelve legs; every probe exit 0 (legs 36 to 83 s).
+- 24 of 24 rides black by the tool's door (main 12 of 12, the cure 12 of 12; 6 to 10 pictures, 724 to 1,948 ms). 0 of 12 by the mouse: the first ride picture holds the land.
+- A new browser or a kept one moves nothing; the road moves nothing but the ms; the head moves nothing.
+
+### (c) FLOOR READER 8'S METHOD, ONCE A PAGE (MEASURED)
+
+- `node /tmp/roads/roads-0344.mjs frames --dist=/tmp/k1-pages/<page> --frames=<folder>` in dk-ra: main exit 0, 26.6 s: the row before the ride `loadout/save_a` dark 0.1 %, mean 46.6; the first ride row `teach_captions/teach_ride` step 0, dark 0.1 %, mean 117.0: NO black. The cure exit 0, 25.4 s: first ride row dark 0.1 %, mean 117.7: NO black. As on his seat.
+
+### (d) WHAT MAKES THE DIFFERENCE: THE PRESS (READ at main caf5e0f3, and MEASURED above)
+
+- A player's press that starts a level asks the land at the press and the ride begins when it has answered: `src/app/core.ts` `atPress` (l.850-856: `if (ask === null) { go(); return; }` ... `ask(level, acting)`), `src/app/game.ts` `asksLand` (l.684-688: `world.ask(level, beside)`, then `core.landAnswer`), `src/app/world.ts` `ask` (l.552-: it awaits `this.enter(level)`).
+- `window.game.pressControl` sets that asking aside for its press: `src/app/game.ts` l.2092-2102, the pick written there: "a tool's press is a tool's door, as `startRun` is. It waits for no land, so the ride stands when the call returns, as every check that presses and reads at once has it"; `core.onLandAsk = early() ? toolWaits : null`. The ride then begins at once, `core.onRun` (l.724) calls `world.begin`, and until the door answers `world.entering()` is true.
+- `paint` (l.1186-1187): `const shown = state !== null && !world.entering() && !world.returning(); scene.root.visible = shown;` and the screen (the HUD) is laid over it by `showScreen()`. The loop takes no step meanwhile (l.1866). That is the HUD over a black field at step 0, for as long as the land takes to come.
+- So the two readings are both true and differ by the press alone: floor reader 8 presses with `page.mouse.click` (his l.96), I pressed with `pressControl`. With the press alone changed in my method, black goes from 24 of 24 to 0 of 12, and the wait moves onto the menu (press to first ride picture 253 to 736 ms by the door from the Loadout, 2,398 to 2,992 ms by the mouse).
+- BY THE LEAD'S RULING (the black field holds the fifth only if main does not do it and the cure does): main does it and the cure does it under a tool's press; neither under a player's press. On my reading it does not hold the fifth, and no player sees it on main or the cure by what was measured.
+- MY SLIP: my lines of 3:20 and 3:21 AM named no press. They were the tool's door. Said to the lead, the landing builder, floor reader 8 and the keeper in the mails of 3:45 and 3:56 AM.
+- SEEN BESIDE, not asked: under the mouse from the Title, press to first ride picture 2,816 2,632 2,818 ms on main and 5,171 5,417 5,392 ms on the cure's page (from the Loadout 2,398 to 2,615 against 2,555 to 2,992). Whether the fifth or the cure brings it is UNKNOWN (no page of a519630c here); what stands on the Title meanwhile NOT LOOKED AT (the last menu picture's field read 90 there against 39.5 by the door).
+
+### BOUNDS
+
+- One seat; software pictures 45 to 850 ms apart, so a count of pictures is not a device's; three runs a cell; the wide window alone; the old candidate 48134a75 NOT READ by me; which press screens helper 3 used UNKNOWN; the kept browser is the one the probe's head describes (for the Title a new context in one browser, for the Loadout the same page ridden once before).
+
+### MAILS OF THIS STRETCH
+
+- 3:40 AM, high, to floor reader 8: the one line of (c), six questions, and my own method beside.
+- 3:43 AM, low, to floor reader 10: both probes attached, what I count as the first ride picture and as black, my page of 3:20 AM.
+- 3:45 AM, high to the lead, low to floor reader 8, the landing builder, the keeper: the early word on (d), the press, with main black 8 of 8 so far.
+- 3:51 AM, high, to the knight painter: YES to the fetch of main and the one merge on six terms: (1) the machine quiet; (2) df before the fetch, after it, after the merge is committed, stop under 1,900 MB before a step; (3) the two commands as he wrote them without the no-fetch flag, the flag on every other call, a merge and no other joining, the sparse list's md5 after; (4) pushed and read back, then `git count-objects -v`, and `git prune-packed` on the five terms if prune-packable reads over some hundreds; (5) the build against the lead's line, no list holding tests/world/kit/ui_kit.lay.test.ts under 2,400 MB; (6) one mail with the figures. MY PICK (RULE 24): 1,900 and not 1,600 as the stop, since nine files are merged by hand after and a build follows.
+- 3:56 AM, high to the lead, low to the landing builder, floor reader 8, the keeper: the whole of pr79 in one mail, with the two lines of pr37 (the knight painter's ask and my yes; the scaffold builder's 1,661 MB). ONE FIGURE WRONG IN IT: "295 to 736 ms by the door from the Loadout" is 253 to 736 ms (the cure's kept browser read 285 558 253). Set right in the hand-in of this record.
+
+### WHAT STANDS
+
+- dk-ra DETACHED at main caf5e0f3 with main's dist; its branch `agent/packs-menus-most` at 860c6ba1. 11,402 MB free at 3:56 AM. The built pages under /tmp/k1-pages (two, 157 MB each) and the readings under /tmp/k1-black2 stay until the lead has ruled; none of it stands in a tree.
+- The sha of trial/t65b has not come (the landing builder named about 4:02 AM for the end of his played check): then df, fetch by sha, detached checkout, build, `node tests/doorways/picture-memory-check.mjs` without `--write`, alone, timed.
+- prune-packable 327 on the bodies builder's clone: under the some hundreds that make an offer worth a quiet machine; no offer made.
+- Owed and NOT DONE as in the entry of 3:22 AM.
+
+### THE SCRIPTS (`/tmp/k1-pages/all.sh`, `/tmp/k1-pages/mouse.sh`, `/tmp/k1-pages/table.py`)
+
+```sh
+#!/bin/bash
+# every reading of pr79 (b), in series, alone: two pages x two roads x two browsers, three runs each
+cd /home/user/workspace/dk-ra
+for page in main-caf5e0f3 cure-9e461318; do for road in title loadout; do for b in new kept; do
+  S=$(date +%s.%N)
+  node /tmp/k1-first-picture-2.mjs --dist=/tmp/k1-pages/$page --road=$road --browser=$b --runs=3 --out=/tmp/k1-black2/$page > /tmp/k1-black2/$page-$road-$b.out 2> /tmp/k1-black2/$page-$road-$b.err
+  echo "exit $? $(echo "$(date +%s.%N) - $S" | bc) s" >> /tmp/k1-black2/$page-$road-$b.out
+done; done; done
+echo ALL DONE > /tmp/k1-black2/done
+```
+
+```sh
+#!/bin/bash
+# pr79 (c), (d): the same method with the counted press by the MOUSE (new browser, three runs), then floor reader 8's own tool once a page
+cd /home/user/workspace/dk-ra
+for page in main-caf5e0f3 cure-9e461318; do for road in title loadout; do
+  S=$(date +%s.%N); o=/tmp/k1-black2/$page-$road-new-mouse
+  node /tmp/k1-first-picture-3.mjs --dist=/tmp/k1-pages/$page --road=$road --browser=new --press=mouse --runs=3 --out=/tmp/k1-black2/$page > $o.out 2> $o.err
+  echo "exit $? $(echo "$(date +%s.%N) - $S" | bc) s" >> $o.out
+done; done
+for page in main-caf5e0f3 cure-9e461318; do
+  S=$(date +%s.%N); o=/tmp/k1-black2/$page-fr8-frames
+  node /tmp/roads/roads-0344.mjs frames --dist=/tmp/k1-pages/$page --frames=/tmp/k1-black2/$page-fr8-stills > $o.out 2> $o.err
+  echo "exit $? $(echo "$(date +%s.%N) - $S" | bc) s" >> $o.out
+done
+echo ALL DONE > /tmp/k1-black2/mouse-done
+```
+
+```python
+import json,glob,os,re
+rows=[]
+for page in ('main-caf5e0f3','cure-9e461318'):
+    for road in ('title','loadout'):
+        for b in ('new','kept','new-mouse'):
+            p=f'/tmp/k1-black2/{page}/{road}-{b}-rows.json'
+            if not os.path.exists(p): print('| %s | %s | %s | NOT READ |'%(page,road,b)); continue
+            r=json.load(open(p))
+            blk=[x['black'] for x in r]; ms=[x['blackMs'] for x in r]; ptr=[x['pressToRide'] for x in r]; ptl=[x['pressToLand'] for x in r]
+            fp=[x['firstPainted'] for x in r]; ff=[x['firstField'] for x in r]
+            print('| %s | %s | %s | %d of %d | %s | %s | %s | %s | %s | %s |'%(page,road,b,sum(1 for x in blk if x>0),len(r),' '.join(map(str,blk)),' '.join(map(str,ms)),' '.join(map(str,ff)),' '.join(str(x).lower() for x in fp),' '.join(map(str,ptr)),' '.join(map(str,ptl))))
+```
+
+### THE PROBE, WHOLE (`/tmp/k1-first-picture-3.mjs`, md5 7de716a1aa7e01e3bdca70f75a2fc136)
+
+```js
+// K1 probe 3 (the lead's pr79; probe 2 with the press named): THE FIRST PICTURES OF A RIDE, ONE METHOD FOR ANY BUILT PAGE, both roads, a new browser or a kept one.
+// node /tmp/k1-first-picture-3.mjs --dist=<built page> --road=title|loadout --browser=new|kept [--press=door|mouse] [--runs=3] --out=<folder> [--shots]
+//   (run in a tree for its tools alone: tools/browser.mjs, tests/doorways/*.mjs; the page is the folder named; the wide window)
+// HOW A PICTURE IS READ: a callback of the page's own animation frames is laid AFTER the game's (it asks for its next frame at its own
+// end, so it stays behind the game's in every frame). In it the game's canvas, as the game has just drawn it, is laid into a 480x270
+// canvas of the probe's own and read: the screen laid, the ride's step, world().painted, the mean light (0 to 255) of the whole and of
+// the middle of the field (x 25 to 75 %, y 30 to 75 %). EVERY picture the page draws is read from 400 ms before the last press.
+// BLACK: a picture that game.laid() names as a live screen whose middle of the field has a mean light under 10.
+// THE ROADS: title = the page opens on the Title, RIDE is pressed. loadout = the Title's ride is ridden and left for the Main menu
+//   first (a new save has no other way to the Loadout), then Main, the map, the land, the Loadout, RIDE.
+// THE BROWSERS: new = a browser launched for the run and closed after it. kept = ONE browser for all runs, and one run made in it
+//   before the counted ones: for title a new context each run (a new save, so the Title stands again; the browser's process is the
+//   kept thing); for loadout the SAME page, never loaded again: the Loadout's ride ridden once and left, then the counted rides.
+// THE PRESS that begins the counted ride, --press=door (the default): window.game.pressControl, a tool's door, which begins the ride
+//   at once and waits for no land (src/app/game.ts, at `pressControl`); --press=mouse: page.mouse.click on the middle of the control's
+//   box as window.game.controls() gives it, a player's press, which asks the land at the press and begins the ride when it has
+//   answered (src/app/game.ts `asksLand`). Every press before the counted one is the door's, on both.
+// --shots: beside the reading, page.screenshot() is taken as fast as it comes from the press on (for a second method's side).
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve, join } from 'node:path';
+const here = (p) => pathToFileURL(resolve(p)).href;
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? `--${k}=${d}`).split('=').slice(1).join('=');
+const DIST = resolve(arg('dist', 'dist')); const ROAD = arg('road', 'title'); const KEPT = arg('browser', 'new') === 'kept';
+const MOUSE = arg('press', 'door') === 'mouse';
+const RUNS = Number(arg('runs', '3')); const OUT = arg('out', '/tmp/k1-black2'); const SHOTS = process.argv.includes('--shots');
+mkdirSync(OUT, { recursive: true });
+const { launch, serveDist } = await import(here('tools/browser.mjs'));
+const { openedAs } = await import(here('tests/doorways/window-opened.mjs'));
+const { standInRoads } = await import(here('tests/doorways/stand-in-roads.mjs'));
+const { liveScreens } = await import(here('tests/doorways/live-screens.mjs'));
+const LIVE = liveScreens();
+const ROADS = standInRoads(LIVE);
+const site = await serveDist(DIST);
+const wait = (ms) => new Promise((d) => setTimeout(d, ms));
+const faults = [];
+const open = async (browser) => {
+  const context = await browser.newContext(openedAs('wide').context);
+  const page = await context.newPage();
+  page.on('pageerror', (e) => faults.push(String(e.message)));
+  await page.goto(site.url);
+  await page.evaluate(async () => { await window.showcase.ready; });
+  await page.evaluate(() => {
+    const K = (window.__k1 = { on: false, frames: [], n: 0 });
+    const small = document.createElement('canvas'); small.width = 480; small.height = 270;
+    const pen = small.getContext('2d', { willReadFrequently: true });
+    const light = (d, x0, y0, x1, y1) => { let s = 0, c = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = (y * 480 + x) * 4; s += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; c += 1; } return Math.round((s / c) * 10) / 10; };
+    const turn = () => {
+      K.n += 1;
+      if (K.on && K.frames.length < 900) {
+        const all = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height);
+        const g = window.game;
+        pen.clearRect(0, 0, 480, 270);
+        pen.drawImage(all[0], 0, 0, 480, 270);
+        const d = pen.getImageData(0, 0, 480, 270).data;
+        K.frames.push({ n: K.n, t: Math.round(performance.now()), laid: String(g.laid ? g.laid() : `${g.screen().id}/`), steps: g.state()?.clock?.tick ?? null, painted: g.world?.().painted ?? null, whole: light(d, 0, 0, 480, 270), field: light(d, 120, 81, 360, 202), late: g.lateAsks ? g.lateAsks().length : null });
+      }
+      requestAnimationFrame(turn);
+    };
+    requestAnimationFrame(turn);
+  });
+  return { context, page };
+};
+const laidOf = (page) => page.evaluate(() => { const g = window.game; return String(g.laid ? g.laid() : `${g.screen().id}/`); });
+const press = async (page, screen, id) => {
+  const on = [screen].flat();
+  for (let i = 0; i < 600; i++) {
+    const ok = await page.evaluate(([o, c]) => { const g = window.game; const l = String(g.laid ? g.laid() : `${g.screen().id}/`); if (!o.some((s) => l.startsWith(`${s}/`))) return false; try { return g.controls().some((b) => b.id === c) && g.pressControl(c); } catch { return false; } }, [on, id]);
+    if (ok) return true;
+    await wait(100);
+  }
+  console.log(`NOT PRESSED ${id} on ${on.join(' or ')}: ${await laidOf(page)} is laid`); return false;
+};
+const walk = async (page, road) => {
+  for (let i = 0; i < road.length; i++) {
+    const later = road.slice(i + 1).flatMap(([on]) => on);
+    const l = await laidOf(page);
+    if (later.some((f) => l.startsWith(`${f}/`))) continue;
+    if (!(await press(page, road[i][0], road[i][1]))) process.exit(1);
+    await wait(300);
+  }
+};
+const leave = async (page, road) => {
+  await walk(page, road.out);
+  for (let i = 0; i < 300 && !(await laidOf(page)).startsWith(`${road.menu}/`); i++) await wait(100);
+  await wait(2500);
+};
+// A ride begun and not read (the ride before a counted one): it goes some steps, then is left for its menu.
+const plain = async (page, road) => {
+  await walk(page, road.in);
+  for (let i = 0; i < 150; i++) { if ((await page.evaluate(() => window.game.state()?.clock?.tick ?? -1)) >= 12) break; await wait(100); }
+  await wait(500);
+  await leave(page, road);
+};
+const rows = [];
+// One ride read: every picture from 400 ms before its last press until the ride has gone 12 steps (or 15 s), and 600 ms more.
+const watch = async (page, road, name) => {
+  await walk(page, road.in.slice(0, -1));
+  await wait(2500);
+  await page.evaluate(() => { window.__k1.frames = []; window.__k1.on = true; });
+  await wait(400);
+  const shots = [];
+  const tPress = await page.evaluate(() => Math.round(performance.now()));
+  if (!MOUSE) await walk(page, road.in.slice(-1));
+  else {
+    const [on, id] = road.in.at(-1);
+    const p = await page.evaluate(([o, c]) => {
+      const g = window.game; const l = String(g.laid ? g.laid() : `${g.screen().id}/`);
+      if (![o].flat().some((s) => l.startsWith(`${s}/`))) return null;
+      const all = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height);
+      const cv = all[0]; const r = cv.getBoundingClientRect();
+      const k = g.controls().find((b) => b.id === c && b.enabled !== false && !b.unseen);
+      return k ? { x: r.left + ((k.x + k.width / 2) / cv.width) * r.width, y: r.top + ((k.y + k.height / 2) / cv.height) * r.height } : null;
+    }, [on, id]);
+    if (p === null) { console.log(`NO BOX of ${id}: ${await laidOf(page)} is laid`); process.exit(1); }
+    await page.mouse.click(p.x, p.y);
+  }
+  for (let i = 0; i < 150; i++) {
+    if (SHOTS && shots.length < 12) { const at = await page.evaluate(() => Math.round(performance.now())); const png = await page.screenshot({ type: 'jpeg', quality: 70 }); shots.push({ at, back: await page.evaluate(() => Math.round(performance.now())), png }); }
+    if ((await page.evaluate(() => window.game.state()?.clock?.tick ?? -1)) >= 12) break;
+    if (!SHOTS) await wait(100);
+  }
+  await wait(600);
+  const frames = await page.evaluate(() => { window.__k1.on = false; return window.__k1.frames; });
+  const first = frames.findIndex((f) => LIVE.some((s) => f.laid.startsWith(`${s}/`)));
+  const ride = first < 0 ? [] : frames.slice(first);
+  const lit = ride.findIndex((f) => f.field >= 10);
+  const black = lit < 0 ? ride.length : lit;
+  const row = { name, frames: frames.length, first, black, blackMs: lit > 0 ? ride[lit].t - ride[0].t : lit === 0 ? 0 : null, pressToRide: first < 0 ? null : frames[first].t - tPress, pressToLand: lit < 0 ? null : ride[lit].t - tPress,
+    firstField: ride[0]?.field ?? null, firstPainted: ride[0]?.painted ?? null, firstSteps: ride[0]?.steps ?? null, litPainted: lit < 0 ? null : ride[lit].painted, litSteps: lit < 0 ? null : ride[lit].steps, litField: lit < 0 ? null : ride[lit].field,
+    lateFirst: ride[0]?.late ?? null, lateEnd: frames.at(-1)?.late ?? null, menuField: first > 0 ? frames[first - 1].field : null,
+    gaps: ride.slice(0, Math.max(black, 0) + 1).map((f, i, a) => (i ? f.t - a[i - 1].t : 0)).slice(1).join(' ') };
+  rows.push(row);
+  console.log(`${name}: pictures read ${row.frames}; last menu picture's field ${row.menuField}; FIRST RIDE PICTURE field ${row.firstField} painted ${row.firstPainted} steps ${row.firstSteps}; BLACK PICTURES ${row.black}, ${row.blackMs} ms to the land (painted ${row.litPainted}, steps ${row.litSteps}, field ${row.litField}); press to ride ${row.pressToRide} ms, press to land ${row.pressToLand} ms; ms between the black pictures: ${row.gaps}; late asks ${row.lateFirst} -> ${row.lateEnd}`);
+  writeFileSync(join(OUT, `${name}-frames.json`), JSON.stringify({ tPress, frames }, null, 1) + '\n');
+  if (SHOTS) {
+    shots.forEach((s, i) => writeFileSync(join(OUT, `${name}-shot-${String(i).padStart(2, '0')}.jpg`), s.png));
+    console.log(`   shots (asked at ms after the press -> back at): ${shots.map((s) => `${s.at - tPress}->${s.back - tPress}`).join(', ')}`);
+  }
+};
+const label = `${ROAD}-${KEPT ? 'kept' : 'new'}${MOUSE ? '-mouse' : ''}`;
+console.log(`# page ${DIST}; road ${ROAD}; browser ${KEPT ? 'kept' : 'new'}; the counted press by ${MOUSE ? 'the mouse' : "the tool's door"}; runs ${RUNS}; tools of ${process.cwd()}`);
+if (!KEPT) {
+  for (let r = 1; r <= RUNS; r++) {
+    const { browser } = await launch({});
+    const { context, page } = await open(browser);
+    if (ROAD === 'loadout') await plain(page, ROADS[0]);
+    await watch(page, ROAD === 'title' ? ROADS[0] : ROADS[1], `${label}-${r}`);
+    await context.close(); await browser.close();
+  }
+} else {
+  const { browser } = await launch({});
+  if (ROAD === 'title') {
+    { const { context, page } = await open(browser); await plain(page, ROADS[0]); await context.close(); }
+    for (let r = 1; r <= RUNS; r++) { const { context, page } = await open(browser); await watch(page, ROADS[0], `${label}-${r}`); await context.close(); }
+  } else {
+    const { context, page } = await open(browser);
+    await plain(page, ROADS[0]);
+    await plain(page, ROADS[1]);
+    for (let r = 1; r <= RUNS; r++) { await watch(page, ROADS[1], `${label}-${r}`); await leave(page, ROADS[1]); }
+    await context.close();
+  }
+  await browser.close();
+}
+console.log(`faults of the page: ${faults.length}${faults.length ? `: ${faults.join(' | ').slice(0, 300)}` : ''}`);
+writeFileSync(join(OUT, `${label}-rows.json`), JSON.stringify(rows, null, 1) + '\n');
+await site.close?.();
+process.exit(0);
+```
+
 ## Dec 11, 2026, 3:22 AM (clock read) MT: THE FIRST PICTURE OF A RIDE IS THE HUD OVER A BLACK FIELD, ON THE CURE 9e461318 AND ON AN OLDER MAIN (57b00891) ALIKE: 8 TO 11 PICTURES, ABOUT A SECOND, ON MY SOFTWARE-DRAWN PAGE
 
 ### WHAT CAME (STATED by the seats)
