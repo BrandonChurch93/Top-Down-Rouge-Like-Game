@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## Dec 11, 2026, 10:13 AM MT: PIECE 22, AFTER THE MERGE OF fad39a94: FIVE CURES, RED FIRST EACH (head 80c55c35ef08701e9c39f67761567cf06c1d29e5 on origin agent/screens-3-p22; over 62d78847, the record of the entry below; main 567ee9a4 under it). NOT A HAND-IN: the app builder's next green head is still to be merged under it and ridden whole.
+## Dec 11, 2026, 10:12 AM MT: PIECE 22, AFTER THE MERGE OF fad39a94: FIVE CURES, RED FIRST EACH (head 80c55c35ef08701e9c39f67761567cf06c1d29e5 on origin agent/screens-3-p22; over 62d78847, the record of the entry below; main 567ee9a4 under it). NOT A HAND-IN: the app builder's next green head is still to be merged under it and ridden whole.
 
 BY WHOSE WORD: the lead's sh3au (9:12 AM MT): "YOUR PICK STANDS: both reds are the app builders [...] you merge his next head that he names green, ride whole once more, and name THAT head to the landing builder and to me. The slow composing where the store is refused is a fault a player meets: it is cured with a failing test first that measures it, by him or lent to you with his yes". The app builder's lend of 9:00 AM MT: "I LEND you `layoutMoments` (those lines alone) [...] Make it on your line as a commit of its own and name me its sha". The keeper's mail of 9:31 AM MT on O2001: "one count more beside late for a part of a row not held in a ride, a failing test first, by the owner of src/ui/paint.ts" (the lead's pm268); "your next after what you hold". Rule 24 (6) for the rest.
 
