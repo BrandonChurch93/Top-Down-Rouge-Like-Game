@@ -2,6 +2,241 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 11:28 PM (clock read) MT: THE WHOLE RUN OF TESTS IN A CUT TREE HAS ENDED: 168 FILES NOT TRUE THERE (169 WITH A SEAT'S FIND), THE LIST WHOLE; ONE TIMEOUT UNDER LOAD; THE KNIGHT PAINTER'S FILM; PRUNE-PACKED
+
+### The run (MEASURED)
+- `npx vitest run --reporter=json --outputFile=/tmp/k1-cut.json` in dk-ra on 860c6ba18be49b5acda5846e03bed081e514cb6c over main caf5e0f3, the standard cut of twelve lines (md5 b64c2e2ba5c04e4af6cb1da36bb31bb0), 7:50:05 PM to 11:25:16 PM, exit 1. NOT alone in its last half hour: at 11:11 PM I fetched 82a27c9b into the same store, read blobs by `git show` and ran small python over two prints while it went (the entry below). No measure of time is taken from this run.
+- 2,818 test files: 2,649 passed, 169 failed. 44,894 tests: 43,784 passed, 850 failed, 245 skipped, 15 todo. The files' own seconds summed: 25,532. (My notes said 2,890 test files before the run: the count the run gives is 2,818.)
+- NOT the fifth's join: the fifth's new test files were not in it.
+- tests/world/kit/ui_kit.lay.test.ts PASSED in the cut tree (42 tests, 86.4 s); df at the run's end 11,283 MB, 11,831 a minute later.
+
+### The 169 failed files
+- ONE is no file of the list: tests/scenes/level/coming-field.test.ts, 2 of 7 tests "Test timed out in 5000ms" in the whole run; alone at 11:26 PM, the machine quiet, `npx vitest run tests/scenes/level/coming-field.test.ts`: 7 of 7 passed, 12.69 s. A file near its limit under load; mailed to the lead as that, not as a fault.
+- 168 are the list, by class (the reader below gives the class): P 114, a failure names a path under assets-src; M 15, a failure speaks of a missing file or a false "exists" and names no path; N 39, neither. Of the N: 29 of tests/world/kit and tests/ui/paint-title.test.ts say the kit's script builds its register with faults (`expect(KIT_FAULTS).toEqual([])`, READ at tests/ui/paint-title.test.ts l.86); 6 of tests/world/bodies and 2 of tests/world/sheets read an empty table; tests/ui/binders/codex_bestiary.test.ts fails as a file with none of its 35 tests failed. For M and N the cause is READ from the words; the same run on a whole tree was NOT RUN, so that each is green there is NOT SHOWN.
+- By folder: tests/world/kit 51, tests/world/bodies 43, tests/world/rider 28, tests/world/effects 24, tests/world/floors 11, tests/world/sheets 6; five outside tests/world.
+- Against the seats' finds: 13 of the 14 known are in it. tests/world/bodies/tougher-more.test.ts (the giants painter's find, on its own head) PASSED here (7 tests); it stays on the list by its find: 169.
+- Mailed 11:27 PM to the landing builder and the lead with the list attached (/tmp/k1-not-true-in-a-cut-tree.tsv, md5 2590d7d49998e65f0c5741bc2052295f).
+
+The list, whole (file, class, tests failed, tests in the file):
+```
+file	class	failed	tests
+tests/data/mutation-pictures.test.ts	P	5	15
+tests/data/weapon-mark-colour-in-play.test.ts	P	1	2
+tests/sim/cards/outside-rides.test.ts	P	8	51
+tests/ui/binders/codex_bestiary.test.ts	N	0	35
+tests/ui/paint-title.test.ts	N	24	28
+tests/world/bodies/baked.test.ts	P	16	27
+tests/world/bodies/big/badger-keg.test.ts	P	3	6
+tests/world/bodies/big/carried.test.ts	P	2	27
+tests/world/bodies/big/crank-down.test.ts	P	3	4
+tests/world/bodies/big/crank-knuckle.test.ts	P	3	4
+tests/world/bodies/big/crank-shaft.test.ts	P	4	4
+tests/world/bodies/big/crank-wind.test.ts	P	1	10
+tests/world/bodies/big/flash.test.ts	P	65	94
+tests/world/bodies/big/great-barrel.test.ts	P	2	6
+tests/world/bodies/big/houndmaster.test.ts	P	4	6
+tests/world/bodies/big/keys.test.ts	P	53	158
+tests/world/bodies/big/pale-line.test.ts	N	1	2
+tests/world/bodies/big/prepared.test.ts	P	4	7
+tests/world/bodies/big/quarrelmaster.test.ts	P	6	26
+tests/world/bodies/big/regular.test.ts	P	3	6
+tests/world/bodies/big/standard.test.ts	M	2	33
+tests/world/bodies/big/stronger.test.ts	P	1	7
+tests/world/bodies/big/top.test.ts	P	108	222
+tests/world/bodies/big/tops-every-part.test.ts	P	31	33
+tests/world/bodies/big/warchief-stronger.test.ts	P	1	11
+tests/world/bodies/boss-flash.test.ts	M	1	6
+tests/world/bodies/crest-stays.test.ts	P	1	6
+tests/world/bodies/crowd-edge.test.ts	M	1	4
+tests/world/bodies/flash-made.test.ts	P	7	9
+tests/world/bodies/flash-out.test.ts	N	1	6
+tests/world/bodies/giant-hit.test.ts	M	1	4
+tests/world/bodies/heavy.test.ts	N	1	19
+tests/world/bodies/held-strip.test.ts	M	1	7
+tests/world/bodies/ice-turn-proof.test.ts	M	1	5
+tests/world/bodies/keys.test.ts	P	22	91
+tests/world/bodies/outline-guard.test.ts	N	2	7
+tests/world/bodies/outline-judge.test.ts	P	16	25
+tests/world/bodies/pale-line.test.ts	P	5	6
+tests/world/bodies/rammer-line.test.ts	N	1	9
+tests/world/bodies/reduced-hit.test.ts	P	0	0
+tests/world/bodies/rookery.test.ts	P	2	11
+tests/world/bodies/sweep.test.ts	P	2	30
+tests/world/bodies/timeline.test.ts	P	3	18
+tests/world/bodies/tougher-level.test.ts	M	1	8
+tests/world/bodies/tougher-states.test.ts	M	1	16
+tests/world/bodies/tougher.test.ts	M	1	11
+tests/world/bodies/two-lines.test.ts	N	2	18
+tests/world/bodies/warm-hit.test.ts	M	1	6
+tests/world/effects/cathedral.test.ts	P	0	0
+tests/world/effects/censer-curls.test.ts	P	0	0
+tests/world/effects/censer-setting.test.ts	P	0	0
+tests/world/effects/comet.test.ts	P	0	0
+tests/world/effects/crank-glint.test.ts	P	0	0
+tests/world/effects/deadfuse.test.ts	P	0	0
+tests/world/effects/falcons.test.ts	P	0	0
+tests/world/effects/flashes.test.ts	P	0	0
+tests/world/effects/glaive.test.ts	P	0	0
+tests/world/effects/hatchets.test.ts	P	0	0
+tests/world/effects/hoof-dust.test.ts	P	0	0
+tests/world/effects/keys.test.ts	P	0	0
+tests/world/effects/maelstrom.test.ts	P	0	0
+tests/world/effects/mire.test.ts	P	0	0
+tests/world/effects/mutations.test.ts	P	0	0
+tests/world/effects/pyre.test.ts	P	0	0
+tests/world/effects/shatter.test.ts	P	0	0
+tests/world/effects/shuffle-dust.test.ts	P	0	0
+tests/world/effects/snares.test.ts	P	0	0
+tests/world/effects/status.test.ts	P	0	0
+tests/world/effects/stone-bounce.test.ts	P	0	0
+tests/world/effects/stones.test.ts	P	0	0
+tests/world/effects/stormward.test.ts	P	0	0
+tests/world/effects/swing.test.ts	P	0	0
+tests/world/floors/block-shadow.test.ts	P	1	1
+tests/world/floors/floor.test.ts	P	3	32
+tests/world/floors/props.test.ts	P	5	11
+tests/world/floors/raised.test.ts	P	23	28
+tests/world/floors/ring-wall.test.ts	P	18	20
+tests/world/floors/sharp.test.ts	P	5	6
+tests/world/floors/solids.test.ts	P	3	10
+tests/world/floors/stand.test.ts	P	3	4
+tests/world/floors/status-line.test.ts	P	2	3
+tests/world/floors/wall-foot.test.ts	P	3	4
+tests/world/floors/walls.test.ts	P	4	25
+tests/world/kit/ui_kit.badge.test.ts	N	4	5
+tests/world/kit/ui_kit.bands.test.ts	P	0	0
+tests/world/kit/ui_kit.bare.test.ts	P	5	5
+tests/world/kit/ui_kit.caps_asked.test.ts	N	3	4
+tests/world/kit/ui_kit.chevrons.test.ts	N	5	5
+tests/world/kit/ui_kit.close_light.test.ts	N	3	3
+tests/world/kit/ui_kit.contrast.test.ts	N	0	0
+tests/world/kit/ui_kit.dead.test.ts	M	4	5
+tests/world/kit/ui_kit.element_marks.test.ts	N	3	3
+tests/world/kit/ui_kit.elite_arrow.test.ts	N	4	4
+tests/world/kit/ui_kit.face_inset.test.ts	N	7	8
+tests/world/kit/ui_kit.faces.test.ts	N	7	8
+tests/world/kit/ui_kit.fade.test.ts	N	1	4
+tests/world/kit/ui_kit.field.test.ts	P	4	6
+tests/world/kit/ui_kit.floors.test.ts	N	3	3
+tests/world/kit/ui_kit.hands.test.ts	P	6	8
+tests/world/kit/ui_kit.hold.test.ts	N	8	15
+tests/world/kit/ui_kit.icon.test.ts	P	8	8
+tests/world/kit/ui_kit.kept_by_code.test.ts	N	2	7
+tests/world/kit/ui_kit.land_badges.test.ts	P	6	6
+tests/world/kit/ui_kit.landscape.test.ts	P	4	7
+tests/world/kit/ui_kit.leaves.test.ts	N	1	4
+tests/world/kit/ui_kit.let_go.test.ts	N	5	10
+tests/world/kit/ui_kit.lit.test.ts	P	6	6
+tests/world/kit/ui_kit.lock.test.ts	N	4	5
+tests/world/kit/ui_kit.lossless.test.ts	N	5	6
+tests/world/kit/ui_kit.memory.test.ts	N	4	4
+tests/world/kit/ui_kit.no_run.test.ts	N	3	3
+tests/world/kit/ui_kit.offered.test.ts	P	10	10
+tests/world/kit/ui_kit.owed.test.ts	P	2	3
+tests/world/kit/ui_kit.portraits.test.ts	P	5	6
+tests/world/kit/ui_kit.proof.test.ts	P	2	2
+tests/world/kit/ui_kit.ramp.test.ts	N	1	4
+tests/world/kit/ui_kit.redrawn.test.ts	P	8	8
+tests/world/kit/ui_kit.redrawn_well.test.ts	P	4	5
+tests/world/kit/ui_kit.repeat.test.ts	N	1	3
+tests/world/kit/ui_kit.rider.test.ts	P	6	6
+tests/world/kit/ui_kit.rims.test.ts	M	5	8
+tests/world/kit/ui_kit.roled.test.ts	N	1	4
+tests/world/kit/ui_kit.seat.test.ts	N	10	11
+tests/world/kit/ui_kit.short.test.ts	N	4	4
+tests/world/kit/ui_kit.side.test.ts	P	7	11
+tests/world/kit/ui_kit.status.test.ts	N	5	5
+tests/world/kit/ui_kit.tall.test.ts	N	10	10
+tests/world/kit/ui_kit.test.ts	P	22	29
+tests/world/kit/ui_kit.thumb.test.ts	N	2	3
+tests/world/kit/ui_kit.title.test.ts	P	7	8
+tests/world/kit/ui_kit.treasure.test.ts	N	5	5
+tests/world/kit/ui_kit.trim.test.ts	P	8	10
+tests/world/kit/ui_kit.wells.test.ts	P	13	15
+tests/world/kit/ui_kit.words_tall.test.ts	N	1	4
+tests/world/rider/aura.test.ts	P	9	47
+tests/world/rider/bodies-baked.test.ts	P	12	28
+tests/world/rider/bodies-lift.test.ts	P	2	3
+tests/world/rider/bodies-pale-line.test.ts	P	0	0
+tests/world/rider/bodies-part.test.ts	M	2	14
+tests/world/rider/bodies-quarrel-edge.test.ts	P	5	9
+tests/world/rider/bodies-release.test.ts	P	4	10
+tests/world/rider/bodies-tougher.test.ts	P	8	22
+tests/world/rider/closer-cut.test.ts	M	1	4
+tests/world/rider/contrast.test.ts	P	1	6
+tests/world/rider/flash-shape.test.ts	P	2	8
+tests/world/rider/fox-last-key.test.ts	P	3	3
+tests/world/rider/fox-reach-kept.test.ts	P	1	1
+tests/world/rider/frost.test.ts	P	1	13
+tests/world/rider/hand-set.test.ts	P	3	5
+tests/world/rider/holy-three.test.ts	P	1	16
+tests/world/rider/keys.test.ts	P	1	5
+tests/world/rider/lance.test.ts	P	1	11
+tests/world/rider/muzzle.test.ts	P	1	10
+tests/world/rider/outline.test.ts	P	0	0
+tests/world/rider/plinth.test.ts	P	0	0
+tests/world/rider/title-rider.test.ts	P	3	5
+tests/world/rider/vane-cure1.test.ts	P	3	4
+tests/world/rider/vane-cure2.test.ts	P	3	5
+tests/world/rider/vane-mirror.test.ts	P	2	4
+tests/world/rider/vane-singles-cut.test.ts	P	4	10
+tests/world/rider/vane-singles.test.ts	M	1	5
+tests/world/rider/wing.test.ts	P	2	21
+tests/world/sheets/held.test.ts	N	1	3
+tests/world/sheets/items.test.ts	P	6	23
+tests/world/sheets/passed.test.ts	N	1	3
+tests/world/sheets/pictures.test.ts	P	7	11
+tests/world/sheets/status-marks.test.ts	P	4	8
+tests/world/sheets/status-pip.test.ts	P	4	6
+```
+
+The reader of the run's json, whole (/tmp/k1-cut-read.py; it writes /tmp/k1-cut-failed.tsv, and the list above is that table less the timeout, with the class P where the fourth cell is over 0, M where the fifth is True, N otherwise):
+```python
+# K1: reads the json of the whole vitest run in the cut tree; bounded output
+import json, re, sys, collections
+d = json.load(open('/tmp/k1-cut.json'))
+root = '/home/user/workspace/dk-ra/'
+print('files total', d.get('numTotalTestSuites'), 'failed suites', d.get('numFailedTestSuites'),
+      'tests total', d.get('numTotalTests'), 'passed', d.get('numPassedTests'), 'failed', d.get('numFailedTests'),
+      'pending', d.get('numPendingTests'), 'todo', d.get('numTodoTests'), 'success', d.get('success'))
+res = d['testResults']
+print('test files', len(res), 'by status', dict(collections.Counter(r['status'] for r in res)))
+pat = re.compile(r"assets-src/[^\s'\"`)\]]*")
+rows = []
+for r in res:
+    if r['status'] == 'passed': continue
+    name = r['name'].replace(root, '')
+    fails = [a for a in r.get('assertionResults', []) if a.get('status') == 'failed']
+    msgs = [m for a in fails for m in a.get('failureMessages', [])]
+    if r.get('message'): msgs.append(r['message'])
+    blob = '\n'.join(msgs)
+    names = sorted(set(pat.findall(blob)))
+    enoent = bool(re.search(r'ENOENT|No such file|no such file|does not exist|not found|expected false to be true', blob))
+    rows.append((name, len(fails), len(r.get('assertionResults', [])), len(names), enoent, names[:1], (msgs[0] if msgs else '')[:160].replace('\n', ' | ')))
+rows.sort()
+out = open('/tmp/k1-cut-failed.tsv', 'w')
+out.write('file\tfailed\ttests\tassets_src_paths_named\tmissing_file_words\tfirst_path\tfirst_words\n')
+for x in rows:
+    out.write('\t'.join(str(v) for v in (x[0], x[1], x[2], x[3], x[4], (x[5][0] if x[5] else ''), x[6])) + '\n')
+out.close()
+print('not passed files', len(rows), '| name an assets-src path in the failure', sum(1 for x in rows if x[3]),
+      '| missing-file words but no path', sum(1 for x in rows if not x[3] and x[4]), '| neither', sum(1 for x in rows if not x[3] and not x[4]))
+by = collections.Counter('/'.join(x[0].split('/')[:3]) for x in rows)
+for k, v in by.most_common(14): print('  ', v, k)
+print('NEITHER (first 25):')
+for x in [x for x in rows if not x[3] and not x[4]][:25]: print('  ', x[0], x[1], '/', x[2], '::', x[6][:110])
+```
+
+### Three things passed to the lead in the same mail
+- THE KNIGHT PAINTER'S FILM (STATED, its mail of 11:27 PM): three rides, not the one my go named, each begun after the one before had ended; the first two exit 1 by the driver's own rule (a foe stood inside the cut), the third exit 0. df 3,702 MB before, the lowest read 3,307, 3,719 after its scratch was removed. The third ride wrote 198 whole pictures, 212,375,734 bytes, removed by the driver. The two films: 8,012,048 bytes (198 steps, 3.3 s) and 24,871,298 bytes (four times slower, 13.2 s), in out/work/rider/film, not committed.
+- THE GIANTS PAINTER (STATED): an own ride and 24 still runs of the upright phone wrote 575 MB under /tmp/wt/out/work/giants, 2,226 -> 1,654 MB free; one whole run of tests/world/bodies is meant only at or over 1,600 MB, then the three folders are dropped. I did not stop it.
+- PRUNE-PACKED after the fetch of 82a27c9b (pr38; MEASURED 11:27 PM, the machine quiet, no other git): `git count-objects -v` before: count 890, size 18542, in-pack 149292, packs 63, size-pack 803647, prune-packable 24; `git prune-packed -n` 24 lines; `git prune-packed` exit 0; after: count 866, size 18378, packs 63, prune-packable 0; df 11,831 MB before and after. TERM (0), said to the lead as it stands: the record and the cure are pushed and read back; four local branches stand unpushed by design (scratch/l2, scratch/l2b, local/row-86ef8dca, k1-tmp-work: nine commits). I ran it as at 4:04 PM today with the same branches standing, and asked him to say if he reads the term otherwise.
+
+### Owed and standing
+- After the fifth is on main: one mail naming the ONE seat to keep whole for whole runs, with figures (sa80).
+- Floor reader 8's proof of my reading (the laid head with the kit's list_fade taken out, a throwaway copy): its result is his to mail.
+- Floor reader 9's two trees, floor reader 8's narrowing, floor reader 4's cut: as the entry below says.
+
 ## Dec 10, 2026, 11:22 PM (clock read) MT: THE FIFTH HELD BY THE PLAYED CHECK OF PICTURE MEMORY: MY READING OF THE LANDING BUILDER'S PRINT (THE BOUND IS RIGHT, THE WEIGHT IS THE PAGE'S OWN TEXTURES OF THE CUT LISTS), THE PROBES WHOLE; THE CUT SINCE 8:39 PM (SIX SEATS MORE), THREE FINDINGS, MY SLIPS
 
 How to read this entry: MEASURED is what I ran or read on my own seat tonight; STATED is a seat's own figure from its mail; READ is read in a file or a print and not ridden; ESTIMATE, UNKNOWN, NOT RUN, NOT DONE as they say. The part of the evening between 8:39 PM and 11:03 PM is written from my notes of it, not from the mails themselves, which I no longer hold word for word: where a figure of that part is not one I can look at again tonight it is marked FROM MY NOTES.
