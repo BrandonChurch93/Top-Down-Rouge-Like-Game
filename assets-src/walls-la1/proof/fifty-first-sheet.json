@@ -1,0 +1,847 @@
+{
+ "made": "python3 assets-src/walls-la1/proof51.py",
+ "tree": "58cc813c24f1afde6a1b6cc548c30e50c75ad4c5",
+ "main": "main d84a114e (the newest main under the tree)",
+ "the_datas_start_of_the_view": 0.75,
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "the_page": "the game's own page served from the source (tests/world/floors/dev/source-site.mjs): no built site",
+ "the_folder_of_packs": "out/work/floors/assets",
+ "packs_answered_from_the_folder": [
+  "common",
+  "la1"
+ ],
+ "packs_left_to_public_assets_as_it_lay_on_this_machine": [
+  "items",
+  "ui"
+ ],
+ "nothing_of_the_game_moves": true,
+ "windows": {
+  "wide": {
+   "upper": {
+    "folder": "out/work/floors/gate/page-upper",
+    "ride": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --along 0 --in 2.4 --wait 1.5 --interface off --source --pack out/work/floors/assets --windows wide,ipad,phoneUpright,phoneSideways --out out/work/floors/gate/page-upper",
+    "tick": 322,
+    "clock_s": 5.37,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": -15.833016740142675,
+     "w": 18,
+     "h": 10.125,
+     "zoom": 0.75,
+     "hudTop": 2.594
+    },
+    "px_a_L": 106.67,
+    "the_gate_as_the_rules_hold_it": {
+     "id": 16,
+     "x": 0,
+     "y": -18.75,
+     "shape": {
+      "kind": "capsule",
+      "x": 0,
+      "y": -18.75,
+      "hx": 1.75,
+      "hy": 0,
+      "r": 0.75
+     }
+    },
+    "the_gates_middle_on_the_still_px": [
+     960.0,
+     228.9
+    ],
+    "the_items_half_breadth_px": 186.7,
+    "the_iron_read_from_the_picture_without_the_interface": {
+     "first_column": 869,
+     "last_column": 1050,
+     "breadth_px": 182,
+     "breadth_L": 1.706,
+     "first_row": 167,
+     "last_row": 270,
+     "height_px": 104,
+     "height_L": 0.975,
+     "px_of_iron_between_the_piers": 5082,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 0,
+     "rows_of_the_window_under_the_irons_foot": 809,
+     "rows_of_the_window_over_the_irons_top": 167
+    },
+    "the_walls_line_read_from_the_picture_without_the_interface": {
+     "row": 225,
+     "rows_band_by_band": [
+      224.84,
+      224.85,
+      224.8,
+      224.82,
+      224.99,
+      225.08
+     ],
+     "the_rules_wall_line_row": 308.86,
+     "from_the_rules_line_L": -0.7861,
+     "from_the_rules_line_px": -84.01,
+     "left_to_right_px": 0.28,
+     "off_the_first_windows_distance_px": 0.0
+    },
+    "px_in_which_the_interface_changes_the_picture": 165994,
+    "of_them_over_the_gates_iron": 0,
+    "the_interfaces_family": "computer",
+    "the_knight_L": {
+     "x": 0,
+     "y": -15.427999999999967
+    },
+    "the_knights_health": 89.4,
+    "the_tick_his_safety_of_a_hit_ended": 194,
+    "bodies": 13,
+    "still": {
+     "file": "game-LA1.3-wide.png",
+     "sha256": "34938c031e0cdf70dab07467660a35e277161f4397c5362ba3ae71c64b9cc418"
+    },
+    "the_still_without_the_interface": {
+     "file": "game-LA1.3-wide-plain.png",
+     "sha256": "32cc69b0f4d7d53ba1ba4764dcd4cd03d301e4208909ed150b1eabf1ba298e51"
+    }
+   },
+   "lower": {
+    "folder": "out/work/floors/gate/page-lower",
+    "ride": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --along 0 --in 2.4 --wait 1.5 --lower --interface off --source --pack out/work/floors/assets --windows wide,ipad,phoneUpright,phoneSideways --out out/work/floors/gate/page-lower",
+    "tick": 322,
+    "clock_s": 5.37,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": 14.4375,
+     "w": 18,
+     "h": 10.125,
+     "zoom": 0.75,
+     "hudTop": 2.594
+    },
+    "px_a_L": 106.67,
+    "the_gate_as_the_rules_hold_it": {
+     "id": 18,
+     "x": 0,
+     "y": 18.75,
+     "shape": {
+      "kind": "capsule",
+      "x": 0,
+      "y": 18.75,
+      "hx": 1.75,
+      "hy": 0,
+      "r": 0.75
+     }
+    },
+    "the_gates_middle_on_the_still_px": [
+     960.0,
+     1000.0
+    ],
+    "the_items_half_breadth_px": 186.7,
+    "the_iron_read_from_the_picture_without_the_interface": {
+     "first_column": 854,
+     "last_column": 1064,
+     "breadth_px": 211,
+     "breadth_L": 1.978,
+     "first_row": 945,
+     "last_row": 1037,
+     "height_px": 93,
+     "height_L": 0.872,
+     "px_of_iron_between_the_piers": 5143,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 0,
+     "rows_of_the_window_under_the_irons_foot": 42,
+     "rows_of_the_window_over_the_irons_top": 945
+    },
+    "the_walls_line_read_from_the_picture_without_the_interface": {
+     "row": 921,
+     "rows_band_by_band": [
+      920.62,
+      920.63,
+      920.64,
+      920.68,
+      920.71,
+      920.6
+     ],
+     "the_rules_wall_line_row": 920.0,
+     "from_the_rules_line_L": 0.0094,
+     "from_the_rules_line_px": 0.63,
+     "left_to_right_px": 0.11,
+     "off_the_first_windows_distance_px": 0.0
+    },
+    "px_in_which_the_interface_changes_the_picture": 166246,
+    "of_them_over_the_gates_iron": 0,
+    "the_interfaces_family": "computer",
+    "the_knight_L": {
+     "x": 0,
+     "y": 15.426666666666632
+    },
+    "the_knights_health": 84.10000000000001,
+    "the_tick_his_safety_of_a_hit_ended": 300,
+    "bodies": 12,
+    "still": {
+     "file": "game-LA1.3-lower-wide.png",
+     "sha256": "b9cd498fffc590f7f9e71e859cd32b6b249872327be60c7565fb2b26fc328afe"
+    },
+    "the_still_without_the_interface": {
+     "file": "game-LA1.3-lower-wide-plain.png",
+     "sha256": "eaa6e7ffa16869ccc972016cad536e64ad1e9ec1eb1daa28e07c052d069e1fde"
+    }
+   }
+  },
+  "ipad": {
+   "upper": {
+    "folder": "out/work/floors/gate/page-upper-w1.0",
+    "ride": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --along 0 --in 2.4 --wait 1.0 --interface off --source --pack out/work/floors/assets --windows ipad,phoneSideways --out out/work/floors/gate/page-upper-w1.0",
+    "tick": 292,
+    "clock_s": 4.87,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": -15.890568526327247,
+     "w": 15.588750000000001,
+     "h": 11.690999999999999,
+     "zoom": 0.75,
+     "hudTop": 3.207
+    },
+    "px_a_L": 131.38,
+    "the_gate_as_the_rules_hold_it": {
+     "id": 16,
+     "x": 0,
+     "y": -18.75,
+     "shape": {
+      "kind": "capsule",
+      "x": 0,
+      "y": -18.75,
+      "hx": 1.75,
+      "hy": 0,
+      "r": 0.75
+     }
+    },
+    "the_gates_middle_on_the_still_px": [
+     1024.0,
+     392.3
+    ],
+    "the_items_half_breadth_px": 229.9,
+    "the_iron_read_from_the_picture_without_the_interface": {
+     "first_column": 912,
+     "last_column": 1135,
+     "breadth_px": 224,
+     "breadth_L": 1.705,
+     "first_row": 316,
+     "last_row": 443,
+     "height_px": 128,
+     "height_L": 0.974,
+     "px_of_iron_between_the_piers": 7692,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 0,
+     "rows_of_the_window_under_the_irons_foot": 1092,
+     "rows_of_the_window_over_the_irons_top": 316
+    },
+    "the_walls_line_read_from_the_picture_without_the_interface": {
+     "row": 388,
+     "rows_band_by_band": [
+      387.51,
+      387.49,
+      387.35,
+      387.59,
+      387.54,
+      387.86
+     ],
+     "the_rules_wall_line_row": 490.87,
+     "from_the_rules_line_L": -0.783,
+     "from_the_rules_line_px": -103.34,
+     "left_to_right_px": 0.51,
+     "off_the_first_windows_distance_px": 0.13
+    },
+    "px_in_which_the_interface_changes_the_picture": 264549,
+    "of_them_over_the_gates_iron": 0,
+    "the_interfaces_family": "ipad",
+    "the_knight_L": {
+     "x": 0,
+     "y": -15.422666666666634
+    },
+    "the_knights_health": 89.4,
+    "the_tick_his_safety_of_a_hit_ended": 202,
+    "bodies": 12,
+    "still": {
+     "file": "game-LA1.3-ipad.png",
+     "sha256": "f85c0c5cd4203bec629704fe00cb9494c45c087e3f556cc928771d2088972317"
+    },
+    "the_still_without_the_interface": {
+     "file": "game-LA1.3-ipad-plain.png",
+     "sha256": "a62f511c9ee006699178d7a0167bb1f6e185d481bcdea35585768c78d7c0ff1d"
+    }
+   },
+   "lower": {
+    "folder": "out/work/floors/gate/page-lower",
+    "ride": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --along 0 --in 2.4 --wait 1.5 --lower --interface off --source --pack out/work/floors/assets --windows wide,ipad,phoneUpright,phoneSideways --out out/work/floors/gate/page-lower",
+    "tick": 322,
+    "clock_s": 5.37,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": 13.6545,
+     "w": 15.588750000000001,
+     "h": 11.690999999999999,
+     "zoom": 0.75,
+     "hudTop": 3.207
+    },
+    "px_a_L": 131.38,
+    "the_gate_as_the_rules_hold_it": {
+     "id": 18,
+     "x": 0,
+     "y": 18.75,
+     "shape": {
+      "kind": "capsule",
+      "x": 0,
+      "y": 18.75,
+      "hx": 1.75,
+      "hy": 0,
+      "r": 0.75
+     }
+    },
+    "the_gates_middle_on_the_still_px": [
+     1024.0,
+     1437.4
+    ],
+    "the_items_half_breadth_px": 229.9,
+    "the_iron_read_from_the_picture_without_the_interface": {
+     "first_column": 893,
+     "last_column": 1153,
+     "breadth_px": 261,
+     "breadth_L": 1.987,
+     "first_row": 1370,
+     "last_row": 1484,
+     "height_px": 115,
+     "height_L": 0.875,
+     "px_of_iron_between_the_piers": 8246,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 0,
+     "rows_of_the_window_under_the_irons_foot": 51,
+     "rows_of_the_window_over_the_irons_top": 1370
+    },
+    "the_walls_line_read_from_the_picture_without_the_interface": {
+     "row": 1340,
+     "rows_band_by_band": [
+      1340.01,
+      1340.02,
+      1340.01,
+      1340.05,
+      1340.03,
+      1340.02
+     ],
+     "the_rules_wall_line_row": 1338.9,
+     "from_the_rules_line_L": 0.0084,
+     "from_the_rules_line_px": 1.12,
+     "left_to_right_px": 0.04,
+     "off_the_first_windows_distance_px": 0.34
+    },
+    "px_in_which_the_interface_changes_the_picture": 265184,
+    "of_them_over_the_gates_iron": 0,
+    "the_interfaces_family": "ipad",
+    "the_knight_L": {
+     "x": 0,
+     "y": 15.422666666666634
+    },
+    "the_knights_health": 89.4,
+    "the_tick_his_safety_of_a_hit_ended": 194,
+    "bodies": 12,
+    "still": {
+     "file": "game-LA1.3-lower-ipad.png",
+     "sha256": "d5f0eea1254a4bd358a1bca559452c88f7c9f78d5b7c1c719ccde75291ffc184"
+    },
+    "the_still_without_the_interface": {
+     "file": "game-LA1.3-lower-ipad-plain.png",
+     "sha256": "54151db61259afc791358f32b05e3d1c1dde3f89cbd04cebf4db209f576c7e41"
+    }
+   }
+  },
+  "phoneUpright": {
+   "upper": {
+    "folder": "out/work/floors/gate/page-upper",
+    "ride": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --along 0 --in 2.4 --wait 1.5 --interface off --source --pack out/work/floors/assets --windows wide,ipad,phoneUpright,phoneSideways --out out/work/floors/gate/page-upper",
+    "tick": 322,
+    "clock_s": 5.37,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": -14.029125,
+     "w": 9.16875,
+     "h": 19.87725,
+     "zoom": 0.75,
+     "hudTop": 5.957
+    },
+    "px_a_L": 128.59,
+    "the_gate_as_the_rules_hold_it": {
+     "id": 16,
+     "x": 0,
+     "y": -18.75,
+     "shape": {
+      "kind": "capsule",
+      "x": 0,
+      "y": -18.75,
+      "hx": 1.75,
+      "hy": 0,
+      "r": 0.75
+     }
+    },
+    "the_gates_middle_on_the_still_px": [
+     589.5,
+     670.9
+    ],
+    "the_items_half_breadth_px": 225.0,
+    "the_iron_read_from_the_picture_without_the_interface": {
+     "first_column": 480,
+     "last_column": 698,
+     "breadth_px": 219,
+     "breadth_L": 1.703,
+     "first_row": 596,
+     "last_row": 720,
+     "height_px": 125,
+     "height_L": 0.972,
+     "px_of_iron_between_the_piers": 7405,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 0,
+     "rows_of_the_window_under_the_irons_foot": 1835,
+     "rows_of_the_window_over_the_irons_top": 596
+    },
+    "the_walls_line_read_from_the_picture_without_the_interface": {
+     "row": 666,
+     "rows_band_by_band": [
+      666.02,
+      666.13
+     ],
+     "the_rules_wall_line_row": 767.39,
+     "from_the_rules_line_L": -0.7885,
+     "from_the_rules_line_px": -101.31,
+     "left_to_right_px": 0.11,
+     "off_the_first_windows_distance_px": 0.04
+    },
+    "px_in_which_the_interface_changes_the_picture": 172701,
+    "of_them_over_the_gates_iron": 0,
+    "the_interfaces_family": "upright_phone",
+    "the_knight_L": {
+     "x": 0,
+     "y": -15.427999999999967
+    },
+    "the_knights_health": 94.7,
+    "the_tick_his_safety_of_a_hit_ended": 232,
+    "bodies": 13,
+    "still": {
+     "file": "game-LA1.3-phoneUpright.png",
+     "sha256": "4fb7f280165ed7a5e8ddc051fa7bac9a7765f7dfe444ddd2cea1b17a5d8a1f27"
+    },
+    "the_still_without_the_interface": {
+     "file": "game-LA1.3-phoneUpright-plain.png",
+     "sha256": "118345f950348c41dcd92a064a27d24fee5beeac326a92b26e4ca4611b908088"
+    }
+   },
+   "lower": {
+    "folder": "out/work/floors/gate/page-lower-w1.0",
+    "ride": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --along 0 --in 2.4 --wait 1.0 --lower --interface off --source --pack out/work/floors/assets --windows phoneUpright --out out/work/floors/gate/page-lower-w1.0",
+    "tick": 292,
+    "clock_s": 4.87,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": 9.561375,
+     "w": 9.16875,
+     "h": 19.87725,
+     "zoom": 0.75,
+     "hudTop": 5.957
+    },
+    "px_a_L": 128.59,
+    "the_gate_as_the_rules_hold_it": {
+     "id": 18,
+     "x": 0,
+     "y": 18.75,
+     "shape": {
+      "kind": "capsule",
+      "x": 0,
+      "y": 18.75,
+      "hx": 1.75,
+      "hy": 0,
+      "r": 0.75
+     }
+    },
+    "the_gates_middle_on_the_still_px": [
+     589.5,
+     2459.6
+    ],
+    "the_items_half_breadth_px": 225.0,
+    "the_iron_read_from_the_picture_without_the_interface": {
+     "first_column": 462,
+     "last_column": 715,
+     "breadth_px": 254,
+     "breadth_L": 1.975,
+     "first_row": 2393,
+     "last_row": 2505,
+     "height_px": 113,
+     "height_L": 0.879,
+     "px_of_iron_between_the_piers": 7981,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 1,
+     "rows_of_the_window_under_the_irons_foot": 50,
+     "rows_of_the_window_over_the_irons_top": 2393
+    },
+    "the_walls_line_read_from_the_picture_without_the_interface": {
+     "row": 2364,
+     "rows_band_by_band": [
+      2364.09,
+      2364.11
+     ],
+     "the_rules_wall_line_row": 2363.11,
+     "from_the_rules_line_L": 0.0069,
+     "from_the_rules_line_px": 0.99,
+     "left_to_right_px": 0.02,
+     "off_the_first_windows_distance_px": 0.23
+    },
+    "px_in_which_the_interface_changes_the_picture": 172916,
+    "of_them_over_the_gates_iron": 0,
+    "the_interfaces_family": "upright_phone",
+    "the_knight_L": {
+     "x": 0,
+     "y": 15.427999999999967
+    },
+    "the_knights_health": 94.7,
+    "the_tick_his_safety_of_a_hit_ended": 198,
+    "bodies": 12,
+    "still": {
+     "file": "game-LA1.3-lower-phoneUpright.png",
+     "sha256": "28337ccc9ca51d7ea5a87494e966ac54f99bc791a32426ff02af98c2bd0fe05e"
+    },
+    "the_still_without_the_interface": {
+     "file": "game-LA1.3-lower-phoneUpright-plain.png",
+     "sha256": "09cfd4cd7683fc7914433db9b2bf62da70042c7471797c18ff886f1b7699cf5c"
+    }
+   }
+  },
+  "phoneSideways": {
+   "upper": {
+    "folder": "out/work/floors/gate/page-upper-w0.5",
+    "ride": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --along 0 --in 2.4 --wait 0.5 --interface off --source --pack out/work/floors/assets --windows phoneSideways --out out/work/floors/gate/page-upper-w0.5",
+    "tick": 262,
+    "clock_s": 4.37,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": -15.798846178216262,
+     "w": 19.87725,
+     "h": 9.16875,
+     "zoom": 0.75,
+     "hudTop": 2.94
+    },
+    "px_a_L": 128.59,
+    "the_gate_as_the_rules_hold_it": {
+     "id": 16,
+     "x": 0,
+     "y": -18.75,
+     "shape": {
+      "kind": "capsule",
+      "x": 0,
+      "y": -18.75,
+      "hx": 1.75,
+      "hy": 0,
+      "r": 0.75
+     }
+    },
+    "the_gates_middle_on_the_still_px": [
+     1278.0,
+     210.0
+    ],
+    "the_items_half_breadth_px": 225.0,
+    "the_iron_read_from_the_picture_without_the_interface": {
+     "first_column": 1168,
+     "last_column": 1387,
+     "breadth_px": 220,
+     "breadth_L": 1.711,
+     "first_row": 134,
+     "last_row": 260,
+     "height_px": 127,
+     "height_L": 0.988,
+     "px_of_iron_between_the_piers": 7504,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 0,
+     "rows_of_the_window_under_the_irons_foot": 918,
+     "rows_of_the_window_over_the_irons_top": 134
+    },
+    "the_walls_line_read_from_the_picture_without_the_interface": {
+     "row": 205,
+     "rows_band_by_band": [
+      205.26,
+      205.15,
+      205.1,
+      205.25,
+      205.61,
+      205.56
+     ],
+     "the_rules_wall_line_row": 306.46,
+     "from_the_rules_line_L": -0.789,
+     "from_the_rules_line_px": -101.2,
+     "left_to_right_px": 0.51,
+     "off_the_first_windows_distance_px": 0.07
+    },
+    "px_in_which_the_interface_changes_the_picture": 240972,
+    "of_them_over_the_gates_iron": 625,
+    "the_interfaces_family": "sideways_phone",
+    "the_knight_L": {
+     "x": 0,
+     "y": -15.427999999999967
+    },
+    "the_knights_health": 89.4,
+    "the_tick_his_safety_of_a_hit_ended": 189,
+    "bodies": 11,
+    "still": {
+     "file": "game-LA1.3-phoneSideways.png",
+     "sha256": "ec724a940cc04252637fd57f11f7ff07124ab6c4e2b044201c8d4d19f16ff7fb"
+    },
+    "the_still_without_the_interface": {
+     "file": "game-LA1.3-phoneSideways-plain.png",
+     "sha256": "3cf1ec8a9bd42f26a4f4933daa15de4525ef277d1b9f7838445442de021d5b6a"
+    }
+   },
+   "lower": {
+    "folder": "out/work/floors/gate/page-lower",
+    "ride": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --along 0 --in 2.4 --wait 1.5 --lower --interface off --source --pack out/work/floors/assets --windows wide,ipad,phoneUpright,phoneSideways --out out/work/floors/gate/page-lower",
+    "tick": 322,
+    "clock_s": 5.37,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": 14.915625,
+     "w": 19.87725,
+     "h": 9.16875,
+     "zoom": 0.75,
+     "hudTop": 2.94
+    },
+    "px_a_L": 128.59,
+    "the_gate_as_the_rules_hold_it": {
+     "id": 18,
+     "x": 0,
+     "y": 18.75,
+     "shape": {
+      "kind": "capsule",
+      "x": 0,
+      "y": 18.75,
+      "hx": 1.75,
+      "hy": 0,
+      "r": 0.75
+     }
+    },
+    "the_gates_middle_on_the_still_px": [
+     1278.0,
+     1082.6
+    ],
+    "the_items_half_breadth_px": 225.0,
+    "the_iron_read_from_the_picture_without_the_interface": {
+     "first_column": 1150,
+     "last_column": 1404,
+     "breadth_px": 255,
+     "breadth_L": 1.983,
+     "first_row": 1016,
+     "last_row": 1128,
+     "height_px": 113,
+     "height_L": 0.879,
+     "px_of_iron_between_the_piers": 8252,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 0,
+     "rows_of_the_window_under_the_irons_foot": 50,
+     "rows_of_the_window_over_the_irons_top": 1016
+    },
+    "the_walls_line_read_from_the_picture_without_the_interface": {
+     "row": 987,
+     "rows_band_by_band": [
+      987.06,
+      987.07,
+      987.14,
+      987.1,
+      987.06,
+      987.01
+     ],
+     "the_rules_wall_line_row": 986.12,
+     "from_the_rules_line_L": 0.0069,
+     "from_the_rules_line_px": 0.95,
+     "left_to_right_px": 0.13,
+     "off_the_first_windows_distance_px": 0.19
+    },
+    "px_in_which_the_interface_changes_the_picture": 241450,
+    "of_them_over_the_gates_iron": 0,
+    "the_interfaces_family": "sideways_phone",
+    "the_knight_L": {
+     "x": 0,
+     "y": 15.411999999999969
+    },
+    "the_knights_health": 78.80000000000001,
+    "the_tick_his_safety_of_a_hit_ended": 291,
+    "bodies": 12,
+    "still": {
+     "file": "game-LA1.3-lower-phoneSideways.png",
+     "sha256": "59b380495e4ba3c2c2bf6dbc80afeb96194dcc543e1a58122f8cc1c0d877e73f"
+    },
+    "the_still_without_the_interface": {
+     "file": "game-LA1.3-lower-phoneSideways-plain.png",
+     "sha256": "6b1a95c783f8e7bc26e1f601fffc6d370da9b242d506f86c893ea7aed3d09ff9"
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The two gates of land 1 on the game's own page under its interface, LA1.3, at true size, fifty-first sheet, page 1 of 4, the wide window, main d84a114e under the tree - 1970x4417.jpg",
+   "bytes": 2673881,
+   "quality": 92,
+   "size": [
+    1970,
+    4417
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The two gates of land 1 on the game's own page under its interface, LA1.3, at true size, fifty-first sheet, page 2 of 4, the iPad, main d84a114e under the tree - 1970x4674.jpg",
+   "bytes": 2690332,
+   "quality": 92,
+   "size": [
+    1970,
+    4674
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The two gates of land 1 on the game's own page under its interface, LA1.3, at true size, fifty-first sheet, page 3 of 4, the upright phone, main d84a114e under the tree - 1970x5252.jpg",
+   "bytes": 2489903,
+   "quality": 92,
+   "size": [
+    1970,
+    5252
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The two gates of land 1 on the game's own page under its interface, LA1.3, at true size, fifty-first sheet, page 4 of 4, the sideways phone, main d84a114e under the tree - 1970x4214.jpg",
+   "bytes": 2507545,
+   "quality": 92,
+   "size": [
+    1970,
+    4214
+   ]
+  }
+ ],
+ "fault": "(1) PARTS PASS THROUGH EACH OTHER, THE SIDEWAYS PHONE: with the knight under the upper wall the run's clock is drawn across the upper gate's spikes (the script counts the px of the interface over the gate's iron on each page: none but there). In the other three windows the clock stands clear above the gate. Not the walls' to mend alone: whatever stands at the field's top passes under the interface. (2) ONE THING READS AS ANOTHER: in the wide window, on the iPad and on the sideways phone the interface's two rows of dark slots lie over the upper wall's left part; the wall's run reads as cut off by a dark block left of the gate. (3) THE LOWER GATE READS AS A GRILLE IN THE WALL'S FACE, not as a way through (my fault of the fiftieth sheet, the same here): bars across stone, no threshold seen, nothing seen beyond it. (4) EMPTY OR UNFINISHED AREA: the lower wall sits at the window's foot, a few tens of rows of the window under the iron's foot in every window, and its top is one pale band (flat material). (5) FLAT OR PLASTIC MATERIAL: the iron is one even blue grey in both gates; no rust, no light on a bar. (6) DOES NOT MATCH ITSELF: the upper wall stands in the dusk at the window's top and the lower wall in full light; the two walls of one courtyard read as lit by two lights. (7) NOT SHOWN, so not judged: a built site, a device, motion (a gate under a hit's shake; the interface as it moves).",
+ "seen": "Looked at by me at page px, every panel of the four pages. Both gates stand whole in each of the four windows on the game's own page, between their piers, no seam at a pier, no part of a gate cut by the window's edge; the upper gate shows its worn threshold, the lower gate none. The interface is drawn over the field in every still (its bar, the level and health plate, the clock, the coins and kills, the pause, the slots). The knight's swing, his health bar, the pointer to the gate and the enemies are the game's own at that tick and no matter of this sheet. Five stills were thrown away because the picture was rolled or moved by a hit's shake (the wall's line not level, or not where the rules' wall line puts it): of the first run the iPad's and the sideways phone's of the upper gate and the upright phone's of the lower gate, then two more of the sideways phone's upper gate at other stands; each window was made again at another stand until its still lay outside a hit, and the script holds every still of the sheet to the wall's line. A WORKING look under the guard: no painted look is called finished here.",
+ "the_panels_cuts": {
+  "wide": {
+   "upper": {
+    "at_100_percent": [
+     410,
+     0,
+     1510,
+     620
+    ],
+    "at_200_percent": [
+     760,
+     112,
+     1160,
+     392
+    ]
+   },
+   "lower": {
+    "at_100_percent": [
+     410,
+     460,
+     1510,
+     1080
+    ],
+    "at_200_percent": [
+     759,
+     800,
+     1159,
+     1080
+    ]
+   }
+  },
+  "ipad": {
+   "upper": {
+    "at_100_percent": [
+     474,
+     82,
+     1574,
+     702
+    ],
+    "at_200_percent": [
+     824,
+     273,
+     1224,
+     553
+    ]
+   },
+   "lower": {
+    "at_100_percent": [
+     474,
+     916,
+     1574,
+     1536
+    ],
+    "at_200_percent": [
+     823,
+     1256,
+     1223,
+     1536
+    ]
+   }
+  },
+  "phoneUpright": {
+   "upper": {
+    "at_100_percent": [
+     40,
+     361,
+     1140,
+     981
+    ],
+    "at_200_percent": [
+     389,
+     552,
+     789,
+     832
+    ]
+   },
+   "lower": {
+    "at_100_percent": [
+     40,
+     1936,
+     1140,
+     2556
+    ],
+    "at_200_percent": [
+     388,
+     2276,
+     788,
+     2556
+    ]
+   }
+  },
+  "phoneSideways": {
+   "upper": {
+    "at_100_percent": [
+     728,
+     0,
+     1828,
+     620
+    ],
+    "at_200_percent": [
+     1078,
+     91,
+     1478,
+     371
+    ]
+   },
+   "lower": {
+    "at_100_percent": [
+     728,
+     559,
+     1828,
+     1179
+    ],
+    "at_200_percent": [
+     1077,
+     899,
+     1477,
+     1179
+    ]
+   }
+  }
+ }
+}

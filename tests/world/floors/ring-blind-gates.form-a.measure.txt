@@ -1,0 +1,281 @@
+THE BLIND GATES OF A RUNNER'S RING WITH FORM A LAID OVER: THE WHOLE MEASURE, AS PRINTED
+Made by: BLIND_GATES=all npx vitest run tests/world/floors/ring-blind-gates.test.ts (niced, the machine otherwise idle), Dec 10, 2026, 6:27 to 6:31 AM MT: 1 file, 3 passed, 0 failed, 0 skipped, 196 s.
+The tree: the floors' lent line over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, with ONE file laid over the working tree for the run and taken away after it, committed nowhere by me: src/sim/boss/runner.ts as the boss roles builder's agent/boss-2-rows holds it at 487a99c2c6a3375205797533d3f00cc42f6800b1 (blob 6f34acd0ab50f0b18611c056f6202d2262bbdb74; pushed by him, NOT handed in and NOT on main at this writing). role.ts and index.ts of src/sim/boss are main's at that sha.
+The figures of today's rule beside these: ring-blind-gates.measure.txt in this folder. The count after form A has LANDED is owed to the lead in one mail (his fb21) and is not this file.
+The lines are the test's own print; none is pinned by the test. What the test holds is said at its head.
+
+BLIND GATES the measure: seed 20261202; a gate is blind with less than 1.60 L behind it (boss_arena_band_L + twice enemy_boss_body_radius_L); the knight on a grid of 1 L, an open way swept 50 L to each side; form B's spot sought on a grid of 0.25 L within 7.00 L of the knight (the slide's reach) and within 8.64 L (his whole body held); the rule of the unbarring is a COPY of runner.ts toGate: the rule WITH form A (this tree's runner.ts exports runnerGateBlind): a shut gate 2, a blind one by the rule's own word 1, neither 0; the other gate where its rank is less than the farthest's
+BLIND GATES LA1.3, Walled Courtyard, with its props: locks 1193; the top gate blind 408 (34.2%), the bottom 386 (32.4%), either 794 (66.6%), both 0 (0.0%); of the blind gates 676 by the map's wall (48 of them with the gate's point on the wall or beyond it), 118 by a solid; the ground behind a gate: least 0.00 L, median 5.22 L | unbarrings 282625: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 2386 gates read, blind by the rule 794; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA1.6, Walled Courtyard, with its props: locks 1193; the top gate blind 408 (34.2%), the bottom 386 (32.4%), either 794 (66.6%), both 0 (0.0%); of the blind gates 676 by the map's wall (48 of them with the gate's point on the wall or beyond it), 118 by a solid; the ground behind a gate: least 0.00 L, median 5.22 L | unbarrings 282625: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 2386 gates read, blind by the rule 794; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA1.7, Open Field, with its props: locks 9854; the top gate blind 629 (6.4%), the bottom 596 (6.0%), either 1191 (12.1%), both 34 (0.3%); of the blind gates 0 by the map's wall (0 of them with the gate's point on the wall or beyond it), 1225 by a solid; the ground behind a gate: least 0.00 L, median 9.00 or more L | unbarrings 2307337: the unbarred gate blind 8013 (0.3%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 8013 (100.0%; 8013 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 19708 gates read, blind by the rule 1225; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA2.3, Walled Courtyard, with its props: locks 1193; the top gate blind 408 (34.2%), the bottom 386 (32.4%), either 794 (66.6%), both 0 (0.0%); of the blind gates 676 by the map's wall (48 of them with the gate's point on the wall or beyond it), 118 by a solid; the ground behind a gate: least 0.00 L, median 5.22 L | unbarrings 282625: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 2386 gates read, blind by the rule 794; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA2.5, Bridge, with its props: locks 2086; the top gate blind 985 (47.2%), the bottom 674 (32.3%), either 1658 (79.5%), both 1 (0.0%); of the blind gates 1658 by the map's wall (0 of them with the gate's point on the wall or beyond it), 1 by a solid; the ground behind a gate: least 0.00 L, median 2.00 L | unbarrings 494414: the unbarred gate blind 237 (0.0%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 0 (0.0%; 0 within the reach that holds his whole body), both forms 0, neither 237 | the rule's own word beside the ruler: 4172 gates read, blind by the rule 1659; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA2.7, Open Field, with its props: locks 9852; the top gate blind 601 (6.1%), the bottom 591 (6.0%), either 1157 (11.7%), both 35 (0.4%); of the blind gates 0 by the map's wall (0 of them with the gate's point on the wall or beyond it), 1192 by a solid; the ground behind a gate: least 0.00 L, median 9.00 or more L | unbarrings 2308068: the unbarred gate blind 8277 (0.4%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 8277 (100.0%; 8277 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 19704 gates read, blind by the rule 1192; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA3.3, Walled Courtyard, with its props: locks 1193; the top gate blind 408 (34.2%), the bottom 386 (32.4%), either 794 (66.6%), both 0 (0.0%); of the blind gates 676 by the map's wall (48 of them with the gate's point on the wall or beyond it), 118 by a solid; the ground behind a gate: least 0.00 L, median 5.22 L | unbarrings 282625: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 2386 gates read, blind by the rule 794; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA3.5, Bridge, with its props: locks 2076; the top gate blind 731 (35.2%), the bottom 838 (40.4%), either 1562 (75.2%), both 7 (0.3%); of the blind gates 1562 by the map's wall (0 of them with the gate's point on the wall or beyond it), 7 by a solid; the ground behind a gate: least 0.00 L, median 2.00 L | unbarrings 489709: the unbarred gate blind 1661 (0.3%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 0 (0.0%; 0 within the reach that holds his whole body), both forms 0, neither 1661 | the rule's own word beside the ruler: 4152 gates read, blind by the rule 1569; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA3.7, Open Field, with its props: locks 9869; the top gate blind 568 (5.8%), the bottom 576 (5.8%), either 1128 (11.4%), both 16 (0.2%); of the blind gates 0 by the map's wall (0 of them with the gate's point on the wall or beyond it), 1144 by a solid; the ground behind a gate: least 0.00 L, median 9.00 or more L | unbarrings 2313525: the unbarred gate blind 3785 (0.2%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 3785 (100.0%; 3785 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 19738 gates read, blind by the rule 1144; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA4.2, Open Field, with its props: locks 9854; the top gate blind 604 (6.1%), the bottom 651 (6.6%), either 1203 (12.2%), both 52 (0.5%); of the blind gates 0 by the map's wall (0 of them with the gate's point on the wall or beyond it), 1255 by a solid; the ground behind a gate: least 0.00 L, median 9.00 or more L | unbarrings 2306749: the unbarred gate blind 12289 (0.5%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 12289 (100.0%; 12289 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 19708 gates read, blind by the rule 1255; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA4.5, Bridge, with its props: locks 2094; the top gate blind 896 (42.8%), the bottom 827 (39.5%), either 1719 (82.1%), both 4 (0.2%); of the blind gates 1719 by the map's wall (0 of them with the gate's point on the wall or beyond it), 4 by a solid; the ground behind a gate: least 0.34 L, median 2.00 L | unbarrings 497136: the unbarred gate blind 948 (0.2%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 0 (0.0%; 0 within the reach that holds his whole body), both forms 0, neither 948 | the rule's own word beside the ruler: 4188 gates read, blind by the rule 1723; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA4.7, Open Field, with its props: locks 9892; the top gate blind 524 (5.3%), the bottom 559 (5.7%), either 1064 (10.8%), both 19 (0.2%); of the blind gates 0 by the map's wall (0 of them with the gate's point on the wall or beyond it), 1083 by a solid; the ground behind a gate: least 0.00 L, median 9.00 or more L | unbarrings 2322090: the unbarred gate blind 4452 (0.2%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 4452 (100.0%; 4452 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 19784 gates read, blind by the rule 1083; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA5.3, Walled Courtyard, with its props: locks 1193; the top gate blind 408 (34.2%), the bottom 386 (32.4%), either 794 (66.6%), both 0 (0.0%); of the blind gates 676 by the map's wall (48 of them with the gate's point on the wall or beyond it), 118 by a solid; the ground behind a gate: least 0.00 L, median 5.22 L | unbarrings 282625: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 2386 gates read, blind by the rule 794; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA5.5, Bridge, with its props: locks 2083; the top gate blind 879 (42.2%), the bottom 671 (32.2%), either 1550 (74.4%), both 0 (0.0%); of the blind gates 1550 by the map's wall (0 of them with the gate's point on the wall or beyond it), 0 by a solid; the ground behind a gate: least 0.40 L, median 2.00 L | unbarrings 492092: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 4166 gates read, blind by the rule 1550; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA5.7, Open Field, with its props: locks 9854; the top gate blind 593 (6.0%), the bottom 613 (6.2%), either 1148 (11.7%), both 58 (0.6%); of the blind gates 0 by the map's wall (0 of them with the gate's point on the wall or beyond it), 1206 by a solid; the ground behind a gate: least 0.00 L, median 9.00 or more L | unbarrings 2310607: the unbarred gate blind 13686 (0.6%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 13686 (100.0%; 13686 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 19708 gates read, blind by the rule 1206; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA6.3, Walled Courtyard, with its props: locks 1193; the top gate blind 408 (34.2%), the bottom 386 (32.4%), either 794 (66.6%), both 0 (0.0%); of the blind gates 676 by the map's wall (48 of them with the gate's point on the wall or beyond it), 118 by a solid; the ground behind a gate: least 0.00 L, median 5.22 L | unbarrings 282625: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 2386 gates read, blind by the rule 794; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA6.5, Bridge, with its props: locks 2096; the top gate blind 776 (37.0%), the bottom 937 (44.7%), either 1712 (81.7%), both 1 (0.0%); of the blind gates 1712 by the map's wall (0 of them with the gate's point on the wall or beyond it), 1 by a solid; the ground behind a gate: least 0.40 L, median 2.00 L | unbarrings 497782: the unbarred gate blind 240 (0.0%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 0 (0.0%; 0 within the reach that holds his whole body), both forms 0, neither 240 | the rule's own word beside the ruler: 4192 gates read, blind by the rule 1713; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA6.7, Open Field, with its props: locks 9840; the top gate blind 608 (6.2%), the bottom 549 (5.6%), either 1112 (11.3%), both 45 (0.5%); of the blind gates 0 by the map's wall (0 of them with the gate's point on the wall or beyond it), 1157 by a solid; the ground behind a gate: least 0.00 L, median 9.00 or more L | unbarrings 2301922: the unbarred gate blind 10633 (0.5%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 10633 (100.0%; 10633 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 19680 gates read, blind by the rule 1157; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA7.3, Walled Courtyard, with its props: locks 1193; the top gate blind 408 (34.2%), the bottom 386 (32.4%), either 794 (66.6%), both 0 (0.0%); of the blind gates 676 by the map's wall (48 of them with the gate's point on the wall or beyond it), 118 by a solid; the ground behind a gate: least 0.00 L, median 5.22 L | unbarrings 282625: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 2386 gates read, blind by the rule 794; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA7.5, Bridge, with its props: locks 2090; the top gate blind 777 (37.2%), the bottom 907 (43.4%), either 1681 (80.4%), both 3 (0.1%); of the blind gates 1681 by the map's wall (0 of them with the gate's point on the wall or beyond it), 3 by a solid; the ground behind a gate: least 0.26 L, median 2.00 L | unbarrings 495722: the unbarred gate blind 947 (0.2%); of those the other gate not blind (form A) 236 (24.9%), a spot in the slide's reach with neither blind (form B) 0 (0.0%; 237 within the reach that holds his whole body), both forms 0, neither 711 | the rule's own word beside the ruler: 4180 gates read, blind by the rule 1684; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA7.7, Open Field, with its props: locks 9836; the top gate blind 571 (5.8%), the bottom 607 (6.2%), either 1163 (11.8%), both 15 (0.2%); of the blind gates 0 by the map's wall (0 of them with the gate's point on the wall or beyond it), 1178 by a solid; the ground behind a gate: least 0.00 L, median 9.00 or more L | unbarrings 2301326: the unbarred gate blind 3571 (0.2%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 3571 (100.0%; 3571 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 19672 gates read, blind by the rule 1178; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA8.3, Walled Courtyard, with its props: locks 1193; the top gate blind 408 (34.2%), the bottom 386 (32.4%), either 794 (66.6%), both 0 (0.0%); of the blind gates 676 by the map's wall (48 of them with the gate's point on the wall or beyond it), 118 by a solid; the ground behind a gate: least 0.00 L, median 5.22 L | unbarrings 282625: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 2386 gates read, blind by the rule 794; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA8.5, Bridge, with its props: locks 2087; the top gate blind 903 (43.3%), the bottom 747 (35.8%), either 1650 (79.1%), both 0 (0.0%); of the blind gates 1650 by the map's wall (0 of them with the gate's point on the wall or beyond it), 0 by a solid; the ground behind a gate: least 0.40 L, median 2.00 L | unbarrings 494493: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 4174 gates read, blind by the rule 1650; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES LA8.7, Open Field, with its props: locks 9860; the top gate blind 587 (6.0%), the bottom 602 (6.1%), either 1128 (11.4%), both 61 (0.6%); of the blind gates 0 by the map's wall (0 of them with the gate's point on the wall or beyond it), 1189 by a solid; the ground behind a gate: least 0.00 L, median 9.00 or more L | unbarrings 2312866: the unbarred gate blind 14441 (0.6%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 14441 (100.0%; 14441 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 19720 gates read, blind by the rule 1189; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES Walled Courtyard, 8 levels (LA1.3 LA1.6 LA2.3 LA3.3 LA5.3 LA6.3 LA7.3 LA8.3), with their props: locks 9544; the top gate blind 3264 (34.2%), the bottom 3088 (32.4%), either 6352 (66.6%), both 0 (0.0%); of the blind gates 5408 by the map's wall (384 of them with the gate's point on the wall or beyond it), 944 by a solid; the ground behind a gate: least 0.00 L, median 5.22 L | unbarrings 2261000: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 19088 gates read, blind by the rule 6352; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES Walled Courtyard, 8 levels, bare: locks 9800; the top gate blind 2800 (28.6%), the bottom 2800 (28.6%), either 5600 (57.1%), both 0 (0.0%); of the blind gates 5600 by the map's wall (384 of them with the gate's point on the wall or beyond it), 0 by a solid; the ground behind a gate: least 0.00 L, median 9.00 or more L | unbarrings 2357960: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 19600 gates read, blind by the rule 5600; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES Open Field, 9 levels (LA1.7 LA2.7 LA3.7 LA4.2 LA4.7 LA5.7 LA6.7 LA7.7 LA8.7), with their props: locks 88711; the top gate blind 5285 (6.0%), the bottom 5344 (6.0%), either 10294 (11.6%), both 335 (0.4%); of the blind gates 0 by the map's wall (0 of them with the gate's point on the wall or beyond it), 10629 by a solid; the ground behind a gate: least 0.00 L, median 9.00 or more L | unbarrings 20784490: the unbarred gate blind 79147 (0.4%); of those the other gate not blind (form A) 0 (0.0%), a spot in the slide's reach with neither blind (form B) 79147 (100.0%; 79147 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 177422 gates read, blind by the rule 10629; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES Open Field, 9 levels, bare: locks 91809; the top gate blind 0 (0.0%), the bottom 0 (0.0%), either 0 (0.0%), both 0 (0.0%); of the blind gates 0 by the map's wall (0 of them with the gate's point on the wall or beyond it), 0 by a solid; the ground behind a gate: least 9.00 L, median 9.00 or more L | unbarrings 22125969: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 183618 gates read, blind by the rule 0; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES Bridge, 7 levels (LA2.5 LA3.5 LA4.5 LA5.5 LA6.5 LA7.5 LA8.5), with their props: locks 14612; the top gate blind 5947 (40.7%), the bottom 5601 (38.3%), either 11532 (78.9%), both 16 (0.1%); of the blind gates 11532 by the map's wall (0 of them with the gate's point on the wall or beyond it), 16 by a solid; the ground behind a gate: least 0.00 L, median 2.00 L | unbarrings 3461348: the unbarred gate blind 4033 (0.1%); of those the other gate not blind (form A) 236 (5.9%), a spot in the slide's reach with neither blind (form B) 0 (0.0%; 237 within the reach that holds his whole body), both forms 0, neither 3797 | the rule's own word beside the ruler: 29224 gates read, blind by the rule 11548; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES Bridge, 7 levels, bare: locks 14847; the top gate blind 7070 (47.6%), the bottom 7070 (47.6%), either 14140 (95.2%), both 0 (0.0%); of the blind gates 14140 by the map's wall (0 of them with the gate's point on the wall or beyond it), 0 by a solid; the ground behind a gate: least 0.40 L, median 2.00 L | unbarrings 3578127: the unbarred gate blind 0 (0.0%); of those the other gate not blind (form A) 0 (none), a spot in the slide's reach with neither blind (form B) 0 (none; 0 within the reach that holds his whole body), both forms 0, neither 0 | the rule's own word beside the ruler: 29694 gates read, blind by the rule 14140; blind by the rule alone 0, by the ruler alone 0
+BLIND GATES ridden LA1.3, Walled Courtyard, seed 1: got away by the bottom gate of a ring at 8.60, -3.77; behind it 2.53 L to a solid
+BLIND GATES ridden LA1.3, Walled Courtyard, seed 2: got away by the bottom gate of a ring at 7.31, -8.60; behind it 6.57 L to a solid
+BLIND GATES ridden LA1.3, Walled Courtyard, seed 3: got away by the bottom gate of a ring at -4.72, 1.64; behind it 7.36 L to the wall
+BLIND GATES ridden LA1.3, Walled Courtyard, seed 4: got away by the bottom gate of a ring at -8.60, -8.60; behind it 7.36 L to a solid
+BLIND GATES ridden LA1.3, Walled Courtyard, seed 5: got away by the top gate of a ring at 8.60, -1.99; behind it 7.01 L to the wall
+BLIND GATES ridden LA1.3, Walled Courtyard, seed 6: got away by the bottom gate of a ring at 6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.3, Walled Courtyard, seed 7: got away by the top gate of a ring at -1.61, 4.65; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.3, Walled Courtyard, seed 8: got away by the bottom gate of a ring at -6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.3, Walled Courtyard, seed 9: got away by the top gate of a ring at 8.60, 6.34; behind it 5.11 L to a solid
+BLIND GATES ridden LA1.3, Walled Courtyard, seed 10: got away by the bottom gate of a ring at 8.36, -8.60; behind it 6.94 L to a solid
+BLIND GATES ridden LA1.6, Walled Courtyard, seed 1: got away by the bottom gate of a ring at 8.60, -3.77; behind it 2.53 L to a solid
+BLIND GATES ridden LA1.6, Walled Courtyard, seed 2: got away by the bottom gate of a ring at 7.31, -8.60; behind it 6.57 L to a solid
+BLIND GATES ridden LA1.6, Walled Courtyard, seed 3: got away by the bottom gate of a ring at -4.72, 1.64; behind it 7.36 L to the wall
+BLIND GATES ridden LA1.6, Walled Courtyard, seed 4: got away by the bottom gate of a ring at -8.60, -8.60; behind it 7.36 L to a solid
+BLIND GATES ridden LA1.6, Walled Courtyard, seed 5: got away by the top gate of a ring at 8.60, -1.99; behind it 7.01 L to the wall
+BLIND GATES ridden LA1.6, Walled Courtyard, seed 6: got away by the bottom gate of a ring at 6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.6, Walled Courtyard, seed 7: got away by the top gate of a ring at -1.61, 4.65; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.6, Walled Courtyard, seed 8: got away by the bottom gate of a ring at -6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.6, Walled Courtyard, seed 9: got away by the top gate of a ring at 8.60, 6.34; behind it 5.11 L to a solid
+BLIND GATES ridden LA1.6, Walled Courtyard, seed 10: got away by the bottom gate of a ring at 8.36, -8.60; behind it 6.94 L to a solid
+BLIND GATES ridden LA1.7, Open Field, seed 1: got away by the bottom gate of a ring at 3.92, -23.84; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.7, Open Field, seed 2: got away by the bottom gate of a ring at 3.54, 2.67; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.7, Open Field, seed 3: got away by the top gate of a ring at -0.79, 19.32; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.7, Open Field, seed 4: got away by the top gate of a ring at 5.51, 1.91; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.7, Open Field, seed 5: got away by the top gate of a ring at 12.58, -18.05; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.7, Open Field, seed 6: got away by the top gate of a ring at 2.49, 5.15; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.7, Open Field, seed 7: got away by the top gate of a ring at -4.85, 22.79; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.7, Open Field, seed 8: got away by the top gate of a ring at 7.84, 0.38; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA1.7, Open Field, seed 9: got away by the bottom gate of a ring at 12.17, -11.00; behind it 1.48 L to a solid: BLIND
+BLIND GATES ridden LA1.7, Open Field, seed 10: got away by the bottom gate of a ring at 1.56, -2.30; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.3, Walled Courtyard, seed 1: got away by the bottom gate of a ring at 8.60, -3.77; behind it 2.53 L to a solid
+BLIND GATES ridden LA2.3, Walled Courtyard, seed 2: got away by the bottom gate of a ring at 7.31, -8.60; behind it 6.57 L to a solid
+BLIND GATES ridden LA2.3, Walled Courtyard, seed 3: got away by the bottom gate of a ring at -4.72, 1.64; behind it 7.36 L to the wall
+BLIND GATES ridden LA2.3, Walled Courtyard, seed 4: got away by the bottom gate of a ring at -8.60, -8.60; behind it 7.36 L to a solid
+BLIND GATES ridden LA2.3, Walled Courtyard, seed 5: got away by the top gate of a ring at 8.60, -1.99; behind it 7.01 L to the wall
+BLIND GATES ridden LA2.3, Walled Courtyard, seed 6: got away by the bottom gate of a ring at 6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.3, Walled Courtyard, seed 7: got away by the top gate of a ring at -1.61, 4.65; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.3, Walled Courtyard, seed 8: got away by the bottom gate of a ring at -6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.3, Walled Courtyard, seed 9: got away by the top gate of a ring at 8.60, 6.34; behind it 5.11 L to a solid
+BLIND GATES ridden LA2.3, Walled Courtyard, seed 10: got away by the bottom gate of a ring at 8.36, -8.60; behind it 6.94 L to a solid
+BLIND GATES ridden LA2.5, Bridge, seed 1: got away by the top gate of a ring at 22.83, -0.19; behind it 1.81 L to the wall
+BLIND GATES ridden LA2.5, Bridge, seed 2: got away by the bottom gate of a ring at 6.21, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA2.5, Bridge, seed 3: got away by the bottom gate of a ring at -15.50, -1.30; behind it 3.30 L to the wall
+BLIND GATES ridden LA2.5, Bridge, seed 4: got away by the bottom gate of a ring at -29.71, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA2.5, Bridge, seed 5: got away by the bottom gate of a ring at 30.79, -0.21; behind it 2.21 L to the wall
+BLIND GATES ridden LA2.5, Bridge, seed 6: got away by the top gate of a ring at 9.05, -0.32; behind it 1.68 L to the wall
+BLIND GATES ridden LA2.5, Bridge, seed 7: got away by the bottom gate of a ring at -9.80, 0.28; behind it 1.72 L to the wall
+BLIND GATES ridden LA2.5, Bridge, seed 8: got away by the top gate of a ring at -24.06, -0.33; behind it 1.67 L to the wall
+BLIND GATES ridden LA2.5, Bridge, seed 9: got away by the top gate of a ring at 28.58, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA2.5, Bridge, seed 10: got away by the bottom gate of a ring at 13.31, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA2.7, Open Field, seed 1: got away by the top gate of a ring at 3.90, -24.11; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.7, Open Field, seed 2: got away by the top gate of a ring at 5.00, 2.51; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.7, Open Field, seed 3: got away by the bottom gate of a ring at -1.85, 20.37; behind it 3.58 L to a solid
+BLIND GATES ridden LA2.7, Open Field, seed 4: got away by the bottom gate of a ring at 6.24, 1.87; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.7, Open Field, seed 5: got away by the bottom gate of a ring at 11.82, -16.93; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.7, Open Field, seed 6: got away by the top gate of a ring at 2.34, 4.19; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.7, Open Field, seed 7: got away by the bottom gate of a ring at -4.53, 21.68; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.7, Open Field, seed 8: got away by the bottom gate of a ring at 7.74, 0.10; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.7, Open Field, seed 9: got away by the top gate of a ring at 12.49, -11.87; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA2.7, Open Field, seed 10: got away by the top gate of a ring at 2.10, -0.98; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.3, Walled Courtyard, seed 1: got away by the bottom gate of a ring at 8.60, -3.77; behind it 2.53 L to a solid
+BLIND GATES ridden LA3.3, Walled Courtyard, seed 2: got away by the bottom gate of a ring at 7.31, -8.60; behind it 6.57 L to a solid
+BLIND GATES ridden LA3.3, Walled Courtyard, seed 3: got away by the bottom gate of a ring at -4.72, 1.64; behind it 7.36 L to the wall
+BLIND GATES ridden LA3.3, Walled Courtyard, seed 4: got away by the bottom gate of a ring at -8.60, -8.60; behind it 7.36 L to a solid
+BLIND GATES ridden LA3.3, Walled Courtyard, seed 5: got away by the top gate of a ring at 8.60, -1.99; behind it 7.01 L to the wall
+BLIND GATES ridden LA3.3, Walled Courtyard, seed 6: got away by the bottom gate of a ring at 6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.3, Walled Courtyard, seed 7: got away by the top gate of a ring at -1.61, 4.65; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.3, Walled Courtyard, seed 8: got away by the bottom gate of a ring at -6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.3, Walled Courtyard, seed 9: got away by the top gate of a ring at 8.60, 6.34; behind it 5.11 L to a solid
+BLIND GATES ridden LA3.3, Walled Courtyard, seed 10: got away by the bottom gate of a ring at 8.36, -8.60; behind it 6.94 L to a solid
+BLIND GATES ridden LA3.5, Bridge, seed 1: got away by the bottom gate of a ring at 23.49, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA3.5, Bridge, seed 2: got away by the bottom gate of a ring at 9.40, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA3.5, Bridge, seed 3: got away by the top gate of a ring at -13.82, 0.24; behind it 2.24 L to the wall
+BLIND GATES ridden LA3.5, Bridge, seed 4: got away by the bottom gate of a ring at -29.29, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA3.5, Bridge, seed 5: got away by the top gate of a ring at 30.70, 1.27; behind it 3.27 L to the wall
+BLIND GATES ridden LA3.5, Bridge, seed 6: got away by the bottom gate of a ring at 5.46, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA3.5, Bridge, seed 7: got away by the top gate of a ring at -9.88, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA3.5, Bridge, seed 8: got away by the bottom gate of a ring at -25.88, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA3.5, Bridge, seed 9: got away by the top gate of a ring at 30.51, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA3.5, Bridge, seed 10: got away by the bottom gate of a ring at 13.31, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA3.7, Open Field, seed 1: got away by the bottom gate of a ring at 3.62, -24.00; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.7, Open Field, seed 2: got away by the bottom gate of a ring at 6.51, 2.09; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.7, Open Field, seed 3: got away by the bottom gate of a ring at -1.79, 20.04; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.7, Open Field, seed 4: got away by the top gate of a ring at 5.51, 1.91; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.7, Open Field, seed 5: got away by the top gate of a ring at 13.02, -18.51; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.7, Open Field, seed 6: got away by the top gate of a ring at 2.32, 4.65; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.7, Open Field, seed 7: got away by the top gate of a ring at -5.14, 22.38; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.7, Open Field, seed 8: got away by the top gate of a ring at 7.42, 0.27; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.7, Open Field, seed 9: got away by the top gate of a ring at 11.53, -13.31; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA3.7, Open Field, seed 10: got away by the bottom gate of a ring at 1.76, -1.17; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.2, Open Field, seed 1: got away by the top gate of a ring at 3.90, -24.12; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.2, Open Field, seed 2: got away by the top gate of a ring at 5.17, 2.52; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.2, Open Field, seed 3: got away by the top gate of a ring at -1.52, 19.67; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.2, Open Field, seed 4: got away by the top gate of a ring at 5.51, 1.91; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.2, Open Field, seed 5: got away by the top gate of a ring at 12.76, -18.81; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.2, Open Field, seed 6: got away by the top gate of a ring at 2.36, 5.37; behind it 5.20 L to a solid
+BLIND GATES ridden LA4.2, Open Field, seed 7: got away by the bottom gate of a ring at -5.33, 24.18; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.2, Open Field, seed 8: got away by the top gate of a ring at 7.32, 0.25; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.2, Open Field, seed 9: got away by the bottom gate of a ring at 12.41, -11.94; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.2, Open Field, seed 10: got away by the top gate of a ring at 1.60, -1.23; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.5, Bridge, seed 1: got away by the bottom gate of a ring at 23.60, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA4.5, Bridge, seed 2: got away by the bottom gate of a ring at 8.29, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA4.5, Bridge, seed 3: got away by the top gate of a ring at -14.57, 0.59; behind it 2.59 L to the wall
+BLIND GATES ridden LA4.5, Bridge, seed 4: got away by the bottom gate of a ring at -29.59, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA4.5, Bridge, seed 5: got away by the top gate of a ring at 30.29, 0.93; behind it 2.93 L to the wall
+BLIND GATES ridden LA4.5, Bridge, seed 6: got away by the top gate of a ring at 8.70, -0.33; behind it 1.67 L to the wall
+BLIND GATES ridden LA4.5, Bridge, seed 7: got away by the top gate of a ring at -9.31, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA4.5, Bridge, seed 8: got away by the bottom gate of a ring at -21.63, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA4.5, Bridge, seed 9: got away by the top gate of a ring at 29.38, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA4.5, Bridge, seed 10: got away by the bottom gate of a ring at 13.11, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA4.7, Open Field, seed 1: got away by the bottom gate of a ring at 4.52, -24.42; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.7, Open Field, seed 2: got away by the top gate of a ring at 5.10, 2.46; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.7, Open Field, seed 3: got away by the bottom gate of a ring at -0.63, 19.70; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.7, Open Field, seed 4: got away by the top gate of a ring at 5.51, 1.91; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.7, Open Field, seed 5: got away by the bottom gate of a ring at 13.90, -16.25; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.7, Open Field, seed 6: got away by the bottom gate of a ring at 0.92, 5.98; behind it 8.33 L to a solid
+BLIND GATES ridden LA4.7, Open Field, seed 7: got away by the top gate of a ring at -5.13, 22.38; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.7, Open Field, seed 8: got away by the bottom gate of a ring at 7.62, 0.05; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.7, Open Field, seed 9: got away by the top gate of a ring at 11.44, -12.15; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA4.7, Open Field, seed 10: got away by the top gate of a ring at 2.73, -0.95; behind it 3.19 L to a solid
+BLIND GATES ridden LA5.3, Walled Courtyard, seed 1: got away by the bottom gate of a ring at 8.60, -3.77; behind it 2.53 L to a solid
+BLIND GATES ridden LA5.3, Walled Courtyard, seed 2: got away by the bottom gate of a ring at 7.31, -8.60; behind it 6.57 L to a solid
+BLIND GATES ridden LA5.3, Walled Courtyard, seed 3: got away by the bottom gate of a ring at -4.72, 1.64; behind it 7.36 L to the wall
+BLIND GATES ridden LA5.3, Walled Courtyard, seed 4: got away by the bottom gate of a ring at -8.60, -8.60; behind it 7.36 L to a solid
+BLIND GATES ridden LA5.3, Walled Courtyard, seed 5: got away by the top gate of a ring at 8.60, -1.99; behind it 7.01 L to the wall
+BLIND GATES ridden LA5.3, Walled Courtyard, seed 6: got away by the bottom gate of a ring at 6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA5.3, Walled Courtyard, seed 7: got away by the top gate of a ring at -1.61, 4.65; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA5.3, Walled Courtyard, seed 8: got away by the bottom gate of a ring at -6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA5.3, Walled Courtyard, seed 9: got away by the top gate of a ring at 8.60, 6.34; behind it 5.11 L to a solid
+BLIND GATES ridden LA5.3, Walled Courtyard, seed 10: got away by the bottom gate of a ring at 8.36, -8.60; behind it 6.94 L to a solid
+BLIND GATES ridden LA5.5, Bridge, seed 1: got away by the top gate of a ring at 22.83, -0.19; behind it 1.81 L to the wall
+BLIND GATES ridden LA5.5, Bridge, seed 2: got away by the bottom gate of a ring at 9.06, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA5.5, Bridge, seed 3: got away by the top gate of a ring at -14.35, 0.01; behind it 2.01 L to the wall
+BLIND GATES ridden LA5.5, Bridge, seed 4: got away by the bottom gate of a ring at -29.71, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA5.5, Bridge, seed 5: got away by the bottom gate of a ring at 30.45, 0.18; behind it 1.82 L to the wall
+BLIND GATES ridden LA5.5, Bridge, seed 6: got away by the top gate of a ring at 9.73, -0.19; behind it 1.81 L to the wall
+BLIND GATES ridden LA5.5, Bridge, seed 7: got away by the bottom gate of a ring at -9.98, 0.24; behind it 1.76 L to the wall
+BLIND GATES ridden LA5.5, Bridge, seed 8: got away by the bottom gate of a ring at -22.94, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA5.5, Bridge, seed 9: got away by the top gate of a ring at 30.16, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA5.5, Bridge, seed 10: got away by the bottom gate of a ring at 13.31, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA5.7, Open Field, seed 1: got away by the bottom gate of a ring at 5.45, -23.49; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA5.7, Open Field, seed 2: got away by the top gate of a ring at 5.26, 2.49; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA5.7, Open Field, seed 3: got away by the bottom gate of a ring at -0.61, 18.78; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA5.7, Open Field, seed 4: got away by the top gate of a ring at 5.67, 1.29; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA5.7, Open Field, seed 5: got away by the bottom gate of a ring at 13.11, -19.15; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA5.7, Open Field, seed 6: got away by the bottom gate of a ring at 1.58, 5.97; behind it 8.94 L to a solid
+BLIND GATES ridden LA5.7, Open Field, seed 7: got away by the bottom gate of a ring at -4.90, 22.33; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA5.7, Open Field, seed 8: got away by the top gate of a ring at 7.62, 0.43; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA5.7, Open Field, seed 9: got away by the bottom gate of a ring at 12.68, -11.63; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA5.7, Open Field, seed 10: got away by the bottom gate of a ring at 1.74, -0.69; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.3, Walled Courtyard, seed 1: got away by the bottom gate of a ring at 8.60, -3.77; behind it 2.53 L to a solid
+BLIND GATES ridden LA6.3, Walled Courtyard, seed 2: got away by the bottom gate of a ring at 7.31, -8.60; behind it 6.57 L to a solid
+BLIND GATES ridden LA6.3, Walled Courtyard, seed 3: got away by the bottom gate of a ring at -4.72, 1.64; behind it 7.36 L to the wall
+BLIND GATES ridden LA6.3, Walled Courtyard, seed 4: got away by the bottom gate of a ring at -8.60, -8.60; behind it 7.36 L to a solid
+BLIND GATES ridden LA6.3, Walled Courtyard, seed 5: got away by the top gate of a ring at 8.60, -1.99; behind it 7.01 L to the wall
+BLIND GATES ridden LA6.3, Walled Courtyard, seed 6: got away by the bottom gate of a ring at 6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.3, Walled Courtyard, seed 7: got away by the top gate of a ring at -1.61, 4.65; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.3, Walled Courtyard, seed 8: got away by the bottom gate of a ring at -6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.3, Walled Courtyard, seed 9: got away by the top gate of a ring at 8.60, 6.34; behind it 5.11 L to a solid
+BLIND GATES ridden LA6.3, Walled Courtyard, seed 10: got away by the bottom gate of a ring at 8.36, -8.60; behind it 6.94 L to a solid
+BLIND GATES ridden LA6.5, Bridge, seed 1: got away by the bottom gate of a ring at 23.63, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA6.5, Bridge, seed 2: got away by the bottom gate of a ring at 8.78, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA6.5, Bridge, seed 3: got away by the bottom gate of a ring at -15.62, -0.72; behind it 2.72 L to the wall
+BLIND GATES ridden LA6.5, Bridge, seed 4: got away by the bottom gate of a ring at -26.95, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA6.5, Bridge, seed 5: got away by the top gate of a ring at 30.29, 0.93; behind it 2.93 L to the wall
+BLIND GATES ridden LA6.5, Bridge, seed 6: got away by the bottom gate of a ring at 8.22, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA6.5, Bridge, seed 7: got away by the top gate of a ring at -8.84, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA6.5, Bridge, seed 8: got away by the bottom gate of a ring at -26.98, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA6.5, Bridge, seed 9: got away by the top gate of a ring at 31.23, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA6.5, Bridge, seed 10: got away by the bottom gate of a ring at 11.69, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA6.7, Open Field, seed 1: got away by the bottom gate of a ring at 4.05, -23.96; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.7, Open Field, seed 2: got away by the bottom gate of a ring at 4.28, 2.19; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.7, Open Field, seed 3: got away by the top gate of a ring at -0.72, 19.83; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.7, Open Field, seed 4: got away by the top gate of a ring at 5.17, 2.91; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.7, Open Field, seed 5: got away by the top gate of a ring at 12.87, -18.77; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.7, Open Field, seed 6: got away by the top gate of a ring at 2.57, 4.79; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.7, Open Field, seed 7: got away by the top gate of a ring at -4.69, 22.57; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.7, Open Field, seed 8: got away by the top gate of a ring at 7.86, 0.45; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.7, Open Field, seed 9: got away by the top gate of a ring at 13.54, -11.97; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA6.7, Open Field, seed 10: got away by the bottom gate of a ring at 2.94, -1.16; behind it 5.45 L to a solid
+BLIND GATES ridden LA7.3, Walled Courtyard, seed 1: got away by the bottom gate of a ring at 8.60, -3.77; behind it 2.53 L to a solid
+BLIND GATES ridden LA7.3, Walled Courtyard, seed 2: got away by the bottom gate of a ring at 7.31, -8.60; behind it 6.57 L to a solid
+BLIND GATES ridden LA7.3, Walled Courtyard, seed 3: got away by the bottom gate of a ring at -4.72, 1.64; behind it 7.36 L to the wall
+BLIND GATES ridden LA7.3, Walled Courtyard, seed 4: got away by the bottom gate of a ring at -8.60, -8.60; behind it 7.36 L to a solid
+BLIND GATES ridden LA7.3, Walled Courtyard, seed 5: got away by the top gate of a ring at 8.60, -1.99; behind it 7.01 L to the wall
+BLIND GATES ridden LA7.3, Walled Courtyard, seed 6: got away by the bottom gate of a ring at 6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA7.3, Walled Courtyard, seed 7: got away by the top gate of a ring at -1.61, 4.65; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA7.3, Walled Courtyard, seed 8: got away by the bottom gate of a ring at -6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA7.3, Walled Courtyard, seed 9: got away by the top gate of a ring at 8.60, 6.34; behind it 5.11 L to a solid
+BLIND GATES ridden LA7.3, Walled Courtyard, seed 10: got away by the bottom gate of a ring at 8.36, -8.60; behind it 6.94 L to a solid
+BLIND GATES ridden LA7.5, Bridge, seed 1: got away by the bottom gate of a ring at 23.07, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA7.5, Bridge, seed 2: got away by the bottom gate of a ring at 7.32, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA7.5, Bridge, seed 3: got away by the top gate of a ring at -15.64, 1.51; behind it 3.51 L to the wall
+BLIND GATES ridden LA7.5, Bridge, seed 4: got away by the bottom gate of a ring at -29.71, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA7.5, Bridge, seed 5: got away by the bottom gate of a ring at 30.55, 0.07; behind it 1.93 L to the wall
+BLIND GATES ridden LA7.5, Bridge, seed 6: got away by the bottom gate of a ring at 8.77, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA7.5, Bridge, seed 7: got away by the top gate of a ring at -7.29, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA7.5, Bridge, seed 8: got away by the bottom gate of a ring at -28.00, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA7.5, Bridge, seed 9: got away by the top gate of a ring at 30.74, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA7.5, Bridge, seed 10: got away by the bottom gate of a ring at 11.95, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA7.7, Open Field, seed 1: got away by the top gate of a ring at 3.99, -24.06; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA7.7, Open Field, seed 2: got away by the top gate of a ring at 5.00, 2.51; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA7.7, Open Field, seed 3: got away by the bottom gate of a ring at -1.76, 20.22; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA7.7, Open Field, seed 4: got away by the top gate of a ring at 5.87, 2.15; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA7.7, Open Field, seed 5: got away by the top gate of a ring at 13.14, -20.22; behind it 4.23 L to a solid
+BLIND GATES ridden LA7.7, Open Field, seed 6: got away by the top gate of a ring at 2.86, 3.71; behind it 7.67 L to a solid
+BLIND GATES ridden LA7.7, Open Field, seed 7: got away by the bottom gate of a ring at -3.51, 22.29; behind it 5.74 L to a solid
+BLIND GATES ridden LA7.7, Open Field, seed 8: got away by the top gate of a ring at 7.29, 0.23; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA7.7, Open Field, seed 9: got away by the top gate of a ring at 11.67, -11.74; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA7.7, Open Field, seed 10: got away by the top gate of a ring at 1.76, -1.17; behind it 3.02 L to a solid
+BLIND GATES ridden LA8.3, Walled Courtyard, seed 1: got away by the bottom gate of a ring at 8.60, -3.77; behind it 2.53 L to a solid
+BLIND GATES ridden LA8.3, Walled Courtyard, seed 2: got away by the bottom gate of a ring at 7.31, -8.60; behind it 6.57 L to a solid
+BLIND GATES ridden LA8.3, Walled Courtyard, seed 3: got away by the bottom gate of a ring at -4.72, 1.64; behind it 7.36 L to the wall
+BLIND GATES ridden LA8.3, Walled Courtyard, seed 4: got away by the bottom gate of a ring at -8.60, -8.60; behind it 7.36 L to a solid
+BLIND GATES ridden LA8.3, Walled Courtyard, seed 5: got away by the top gate of a ring at 8.60, -1.99; behind it 7.01 L to the wall
+BLIND GATES ridden LA8.3, Walled Courtyard, seed 6: got away by the bottom gate of a ring at 6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA8.3, Walled Courtyard, seed 7: got away by the top gate of a ring at -1.61, 4.65; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA8.3, Walled Courtyard, seed 8: got away by the bottom gate of a ring at -6.34, -8.60; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA8.3, Walled Courtyard, seed 9: got away by the bottom gate of a ring at 8.60, 6.34; behind it 2.66 L to the wall
+BLIND GATES ridden LA8.3, Walled Courtyard, seed 10: got away by the bottom gate of a ring at 8.36, -8.60; behind it 6.94 L to a solid
+BLIND GATES ridden LA8.5, Bridge, seed 1: got away by the bottom gate of a ring at 23.24, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA8.5, Bridge, seed 2: got away by the top gate of a ring at 8.77, -0.32; behind it 1.68 L to the wall
+BLIND GATES ridden LA8.5, Bridge, seed 3: got away by the top gate of a ring at -14.42, 0.46; behind it 2.46 L to the wall
+BLIND GATES ridden LA8.5, Bridge, seed 4: got away by the bottom gate of a ring at -29.71, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA8.5, Bridge, seed 5: got away by the top gate of a ring at 28.23, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA8.5, Bridge, seed 6: got away by the bottom gate of a ring at 7.05, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA8.5, Bridge, seed 7: got away by the top gate of a ring at -6.82, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA8.5, Bridge, seed 8: got away by the bottom gate of a ring at -24.19, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA8.5, Bridge, seed 9: got away by the top gate of a ring at 25.75, 1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA8.5, Bridge, seed 10: got away by the bottom gate of a ring at 13.18, -1.60; behind it 3.60 L to the wall
+BLIND GATES ridden LA8.7, Open Field, seed 1: got away by the top gate of a ring at 4.28, -24.10; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA8.7, Open Field, seed 2: got away by the top gate of a ring at 5.71, 1.76; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA8.7, Open Field, seed 3: got away by the bottom gate of a ring at -1.74, 19.62; behind it 7.53 L to a solid
+BLIND GATES ridden LA8.7, Open Field, seed 4: got away by the top gate of a ring at 5.64, 1.96; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA8.7, Open Field, seed 5: got away by the bottom gate of a ring at 13.06, -18.97; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA8.7, Open Field, seed 6: got away by the top gate of a ring at 2.35, 5.57; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA8.7, Open Field, seed 7: got away by the bottom gate of a ring at -3.02, 22.08; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA8.7, Open Field, seed 8: got away by the bottom gate of a ring at 7.27, 0.23; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA8.7, Open Field, seed 9: got away by the top gate of a ring at 11.91, -12.11; behind it 9.00 or more L to nothing
+BLIND GATES ridden LA8.7, Open Field, seed 10: got away by the top gate of a ring at 1.36, -1.36; behind it 9.00 or more L to nothing
+BLIND GATES ridden Walled Courtyard: 80 fights, 80 got away (23 by the top gate, 57 by the bottom); the gate blind in 0 (0.0%); the ground behind it: least 2.53 L, median 7.01 L
+BLIND GATES ridden Open Field: 90 fights, 90 got away (54 by the top gate, 36 by the bottom); the gate blind in 1 (1.1%); the ground behind it: least 1.48 L, median 9.00 or more L
+BLIND GATES ridden Bridge: 70 fights, 70 got away (28 by the top gate, 42 by the bottom); the gate blind in 0 (0.0%); the ground behind it: least 1.67 L, median 3.60 L
+BLIND GATES ridden, the copy (with form A) beside the rule on the tick a gate unbars: the same gate in 240 of 240

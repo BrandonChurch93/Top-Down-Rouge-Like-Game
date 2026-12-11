@@ -9,9 +9,9 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 
 | Interface | File | Seams |
 | --- | --- | --- |
-| `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit`, `beatLaid` (SEAMS A, below: the role's word on the tick a beat is laid), `groundLaid` (THE DOORS AFTER HOOK 2, below: told of every Ground asked for, its ids and clock, or null) |
-| `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf` |
-| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard` (may answer `lieL?` since the wall, O1810: the lying pole's far end from the standard's place, in L; none named: the wall is not asked), `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`), `guardAt` (asked by Land 4, O2379: who steps out at an entry mark of a Call to Arms, by the roster's word of a behaviour; null or none named: the kit's rule; THE WARLORD'S SEAM `guardAt` below) |
+| `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit`, `beatLaid` (SEAMS A, below: the role's word on the tick a beat is laid), `groundLaid` (THE DOORS AFTER HOOK 2, below: told of every Ground asked for, its ids and clock, or null); `hit` takes one more word since THE HIT ITSELF, below, 99c49e7e: the `EnemyHit` the frame handed, absent where it hands none) |
+| `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf`, `quiet` (since THE THREE ROWS, below, a993e530: while it answers true the role holds every living helper of the fight from beginning an attack, by `Enemy.holdAttackUntil` at the helper's next step; absent or false: the role writes nothing) |
+| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard` (may answer `lieL?` since the wall, O1810: the lying pole's far end from the standard's place, in L; none named: the wall is not asked), `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf` (may answer `ground?` since THE THREE ROWS, below, 16a8116c: the look's word of the trails; the role shows each trail as a ground of `BossFight.grounds` while the word is given), `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`), `guardAt` (asked by Land 4, O2379: who steps out at an entry mark of a Call to Arms, by the roster's word of a behaviour; null or none named: the kit's rule; THE WARLORD'S SEAM `guardAt` below) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill` (may answer `what?`, the contract's word of the wall, since T50's child 97ef27f6; none named: `bramble`), `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2); the answer of `lines` may hold `pieceOf?: number[]` (THE LURE BOLTS' ARC, below: the bolt each answered line is a piece of; consecutive lines of one number are ONE bolt; the role writes the contract's `Hazard.pieceOf`, the first piece's id, on every further piece it lays: FOR T54, below) |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below; `{ skip: true }`; `{ plain: true }` since THE PLAIN ANSWER, below, f2973803: the Keg Lob takes the attack's place at once, l.144, l.145, the attack not asked again), `rings`, `locked`, `calls` and `called` (THE CALL'S TWO SEAMS, below: asked at a call of helpers for the marks; told each helper born), `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
@@ -99,6 +99,514 @@ so by name. On a role without `entryPoints` (the Bombardier, the Runner, the Mar
 the beat names its places in `at`, or the beat throws on its first tick. The signature writes the one word
 and never the key. The Bombardier's own loop-start helpers and land 5's Runner's Cut Loose tell no mark and
 write no key (the lead's ruling of 2:37 AM MT).
+
+
+## J2: A CUE'S NUMBERS BY THE DATA'S NAME; THE STALE TODO OF O1988 OUT (the keeper's rows O2536, O2537, O2538, O2579, O1988; written Dec 10, 2026, 8:03 AM MT)
+
+Two commits over 1852d4a26707c8207472e60441534db38d750d82 (listed by the lead's br170 of 7:54 AM MT), no
+merge of main into it. The head that holds this record takes its place.
+
+| sha | what |
+| --- | --- |
+| 78a4e3db | RED: `tests/sim/boss/cue-numbers-by-name.test.ts`, 1 passed, 4 failed of 5 |
+| cccac6c9 | GREEN: the three places read by `cueNumber`; the todo of O1988 and its row out; head words of `tests/lands/la3/first-meetings.test.ts` |
+
+### What was there (READ on 1852d4a2, the same on main 57b00891)
+
+- `src/sim/boss/role.ts`, `momentCount(moment, pattern)`: the count word of a cue's NAME by a pattern typed at
+  the asker (`runner.ts`: "last (\w+) seconds"), and a nought where the name read no more so.
+- `src/sim/boss/role.ts`, `entryKeyOf(cue)`: the entry key out of the words of when a cue plays, by two
+  patterns, and a nought where neither read. THE DATA BUILDER'S FINDING (1:32 AM MT): it read none of B219 and
+  B262 (the plan writes "Entry pose" and a figure there) and a key of B613, whose row says UNKNOWN. MEASURED
+  by my red test: those three and no other. No place of the code asked those three cues, so no player met it.
+- `src/sim/boss/skylord-la7.ts`, `keyAfter(phrase)`: the two key poses of Lost in the Dust out of the same
+  words, over every row of the sound list, and a nought where none read.
+
+### What stands now
+
+- `entryKeyOf(cue)`: the data's `entryKey` of the cue (views.cueNumbers); none (0) where the row names none.
+- `entryKeyBegins(ctx, cue, tick, from)`: `cue` is typed a cue of the view, and a cue whose row names no
+  entry key stops aloud (`cueNumber` throws). Both askers (`skylord.ts`, the scream and the eye-spots) name
+  cues that hold one.
+- `momentCount(moment, name)`: the number the data names by `name` for the cue keyed to the moment of every
+  body; it stops aloud where no such cue names it. `runner.ts` asks `lastSeconds`.
+- `skylord-la7.ts`: `cueNumber` of the eye-spots' cue and of the fan's cue by `lostInTheDustKey`; `keyAfter`
+  is gone. The two patterns and the two word lists of `role.ts` are gone.
+- PICK (no line of the plan; the lead's pb13: "the two places that fall back to a typed 0 first"): the two
+  readers a role asks of a FIXED cue stop aloud where the data names no number; `entryKeyOf` alone still
+  answers none, since it is asked of every cue of the sound list and "this row names no entry key" is the
+  data's own word. To undo: the `throw` of `momentCount`, and `cueNumber` for `entryKeyOf` in `entryKeyBegins`.
+- The numbers a role asks are the same. MEASURED: the red test names three cues read otherwise before, and
+  neither cue a role asks is among them; the folder's tests of the Sky-Lord and of the Runner pass unchanged
+  and no stored ride moves by this head (below). STATED, not held by a test of the tree before: that
+  `keyAfter` and the old `momentCount` read the numbers the data names (the data's builder's test held the
+  second on his head).
+
+### O1988
+
+`tests/sim/boss/warlord.test.ts`: the todo "no guard may cut off the rider's way out" is out; the clause is
+held in a ridden game by `tests/sim/boss/warlord-guards-way-out.test.ts` (on main). Its row is out of
+`tests/tools/skips.list.ts` in the same sha (R47). The list holds 146 rows (147 before).
+
+### The data's builder's test (his word asked for)
+
+His `tests/data/seam-names-in-play.test.ts` is not on main 57b00891. MEASURED with his form of 6dfddae1 laid
+on cccac6c9 and taken off again: 4 passed, 1 failed (its last clause hands `momentCount` a pattern). He
+cured his side at 3bc86cfee4fc98cb54fe3616a078d7fd4fb28a6f on `agent/data-views-words` (STATED by him, 7:21 AM
+MT: 5 of 5 with my `role.ts`). HIS WARNING, STATED: his OLD form rides under the weapons' helper's 1344fdf2;
+joined with this head and without his 3bc86cfe it is red twice (the clause, and tsc). So 3bc86cfe lands with
+or before this head.
+
+### MEASURED on cccac6c94dcdc16a6765fb1b15a5e6366e0fa2ec's tree (7:18:50 AM to 8:02:28 AM MT, Dec 10, 2026; niced; one after another)
+
+| what | result |
+| --- | --- |
+| `npx tsc --noEmit -p .` | exit 0 |
+| `npm run build` | exit 0; dist/ 1,013 files, 160,878,974 B (removed after) |
+| `node tools/replay.mjs` | 22 of 23 equal; `replays/la7-5-all-seed-0.json` fails at checkpoint 95 of 129, the gate's MOVER of 487a99c2 and no other |
+| the same, beside 487a99c2's run | the 23 results of the two records are equal field for field (compared by a script): THIS HEAD MOVES NO RIDE of its own |
+| vitest `tests/sim/boss tests/lands/la3 tests/tools/skips.test.ts` | 353 files (348 passed, 5 skipped); 5,945 passed, 0 failed, 131 skipped, 9 todo; 1,421.94 s |
+| `node tools/skips.mjs --check` | exit 0, PASS, 146 rows |
+| MANIFEST, stored rides | not touched (no file of `src/data/`, `replays/` or `bots/` in the two commits) |
+
+- ALONE, with one thing said: a `git log -S` of mine ran about twelve seconds beside the build's first half
+  minute (begun in one call with a read, stopped when seen). No test and no ride ran then; the build has no
+  time limit and ended exit 0. Nothing else ran beside the run but reads of files and one mail.
+- NOT RUN: the whole `npm test` (the lead's T51); `tests/data/` beyond `seam-names.test.ts` (green among six
+  files, 154 passed and 2 todo, on the first green tree before the commit); the two files of other folders that need paths outside my sparse
+  checkout (as in the entry below).
+- A SLIP OF MINE: my word to the data's builder was stamped "7:20 AM MT" with no clock read; the clock read
+  7:19:48 AM just after it.
+- Free disk 5,119 MB at 8:02 AM MT.
+
+### NOT DONE, next on this line
+
+- O783, the capsule to box of `bandOn`: the lead's YES of 7:54 AM MT (br170: "after the three places of the
+  cue, failing test first, named A MOVER if a ride moves"). The next head over this one.
+- Form B (both gates blind): the boss' builder's, a row of its own, not for this round (br170).
+
+## J2: THE GATE THAT OPENS ONTO A WALL (the keeper's row O2653; the lead's br168 of 5:43 AM MT, Dec 10, 2026: "a fault a player meets ... the ring stands against the lower wall of the level, its lower opening unbars, and the Fox Plunder-Rider rides out straight at the stone wall and is gone there"). A MOVER: `replays/la7-5-all-seed-0.json` moves. Written 7:10 AM MT, Dec 10, 2026.
+
+ONE head over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c by ONE merge of main (5c085897; one conflict,
+`tests/tools/skips.list.ts`: main's rows stand, my two lifted rows stay out). It takes the place of c780d347
+(the lead's br169) and holds it whole.
+
+| sha | what |
+| --- | --- |
+| 5c085897 | the merge of main 57b00891 under my line |
+| 62344d59 | RED: `tests/sim/boss/runner-gate-blind.test.ts`, 49 passed, 80 failed of 129 |
+| 9b54f20d | GREEN: `runnerGateBlind`, `RunnerKit.bandL`, `toGate` by three ranks; the hunt's clause turned |
+| 382434fd | RED: the lock's own touch (the floors' builder's finding), 242 passed, 32 failed of 274 |
+| 487a99c2 | GREEN: the way out is asked from the gate's point, not from the stand |
+
+### The fault, as read
+
+- Found by the floors' builder on the iPad, the riders' ride of LA1.6, rider all, seed 20261202 (his FB16,
+  8d228cb8e757bb5b9c1aa88e3aecbd13c5821c40 on `agent/floors_builder-lent`, page 8; looked at by the lead at true size).
+- WHY (READ on main 57b00891): rule 5 of kit/addenda/007 locks a ring "whole inside the map's walls, measured
+  at the outer edge of its band" (`src/sim/boss/index.ts`, `ringSpot`), so a knight who stands within the
+  ring's radius and the band of a wall at the lock gets a ring whose gate on that side has the band's width
+  of ground behind it and no more. The fight then runs its escape time; the knight moves; where he stands in
+  the half of the ring away from that wall when the time runs out, the gate at the wall is "the gate farthest
+  from the knight" (ENEMIES-bosses.md l.542) and unbars. `runnerGateShut` asked only of the Runner's stand
+  INSIDE the wall, which is free there. So it is the rule, as the floors' builder read it, and no painter's slip.
+- It does not show with the knight where he stood at the lock (he is then in the half toward the wall, and the
+  far gate is the other one): my hunt, which rides the knight's own place at the lock, counts 0 on the
+  Walled Courtyard for that reason (below).
+
+### The cure (FORM A of the floors' builder's two; the boss' builder's word of 5:47 AM MT: "FORM A: yes, yours ... it crosses nothing of mine")
+
+All in `src/sim/boss/runner.ts`; no word of the plan or of the addendum is changed.
+
+- `runnerGateBlind(g, ring, r, bandL, gate)`, exported: a gate is BLIND to a body of radius `r` where the
+  ground behind it holds no room for that whole body beyond the ring's band. Asked from the gate's point on
+  (the body's middle on the wall's line), straight out along the line from the ring's middle through the
+  gate's point, by `toSolid` (role.ts): a wall of the map or a solid that stops the body before it has gone
+  its own radius and the band. Against a wall that is: less than `boss_arena_band_L` + twice
+  `enemy_boss_body_radius_L` of ground behind the gate's point. Bare ground: never blind.
+- `RunnerKit.bandL`: `proseNumber('boss_arena_band_L')`, by its name.
+- `toGate` picks by three ranks: a SHUT gate (2: `runnerGateShut`, as before), a BLIND one (1), neither (0).
+  The other gate unbars only where it ranks better than the farthest; alike, the farthest unbars (l.542).
+  So: farthest blind, other neither -> the other (the cure); farthest shut, other blind -> the other (as before
+  this head: the ruling of Dec 4 stands whole); farthest blind, other shut -> the farthest; both blind -> the
+  farthest (form B's ground, the boss' builder's).
+- Where a ring locks is not touched: `index.ts` (`shutGates`, `ringSpot`) is the boss' builder's and reads
+  `runnerLeaves` as before.
+
+### PICKS (2, both in `src/sim/boss/runner.ts`, each opens a comment's sentence with its plan line and its undo)
+
+1. The room behind a gate (at `runnerGateBlind`; ENEMIES-bosses.md l.543 "it rides through the gate and is
+   gone", l.540 "drawn as barred gaps in the wall"; kit/addenda/007 rule 5 and rule 8, which "does not rule" a
+   gate that faces a wall; BALANCE-feel.md l.132, the band is the ring's "outer stake/wall band"): "through
+   the gate" is read as his whole body beyond that band: the band and his body's own width. Why not less:
+   with less than his own width the scene's fade (O2632: "gone one radius past the line") draws him into the
+   stone; with less than this he fades inside the wall's band. Asked from the gate's point and not from the
+   stand (the second half of the pick, after the floors' builder's finding, below).
+   To undo: `toGate`'s word `blind(gate)` read as false.
+2. A blind gate gives way as a shut one does, and a shut one stays the worst (at `toGate`; the lead's ruling of
+   Dec 4, 2026, 10:11 PM MT on l.542: "a body gone at a wall where no gap is drawn reads as a fault of the
+   game, and that weighs more than the longest last chance"; his br168: "a cure that keeps the words of the
+   plan and of the addendum is yours to build"). To undo: the same word.
+
+### A FAULT OF MY FIRST WORD, FOUND BY THE FLOORS' BUILDER BEFORE THE HAND-IN (his mail of 6:21 AM MT; MEASURED by him)
+
+9b54f20d asked the way out from the Runner's STAND (the gate's point drawn in by his body). He laid that
+blob over his count: the lock slides a ring until the stand is free by a hair, so a prop often touches the
+stand from beside; the body's circle ridden out from the stand grazed such a prop by about 0.01 L in its
+first 0.15 L and the gate read blind with 3.60 L of clear ground behind it (LA2.5, seed 20261202, the knight
+at -10, 8, the ring at -10.838, 1.6). Both gates then ranked alike and the gate at the wall unbarred as
+before: 161 gates of his Bridge lattice, 18,464 unbarrings, and one ridden fight of 70 (LA7.5, seed 10).
+Cured the same hour, failing test first (382434fd, 32 red; 487a99c2): the way is asked from the gate's
+point; a solid that touches the stand from beside is none in the way, one that the body with its middle on
+the gate's point lies over is. The bound against a wall is the same to the letter.
+
+### THE COUNT (the lead: "first a count by a script of how often the opened side of a ring meets a wall over the levels")
+
+STATED, the floors' builder's, MEASURED by him (`tests/world/floors/ring-blind-gates.test.ts` and
+`ring-blind-gates.measure.txt` at 0b11330f773984f5ea7391ab47213ed7c504bbdc on `agent/floors_builder-lent`,
+over main 57b00891; `BLIND_GATES=all`, 3 passed, 182 s; a lattice of the knight's places of 1 L, seed
+20261202, the levels' own props; blind = the same bound as my word):
+
+| map (levels with a Runner) | locks | a gate blind | both | unbarrings | the unbarred gate blind (main's rule) | form A cures | a spot of form B | neither |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Walled Courtyard (8) | 9,544 | 6,352 (66.6%) | 0 | 2,261,000 | 737,720 (32.6%) | 737,720 | 461,736 | 0 |
+| Bridge (7) | 14,612 | 11,532 (78.9%) | 16 | 3,461,348 | 1,391,039 (40.2%) | 1,387,242 | 881,217 | 3,797 |
+| Open Field (9) | 88,711 | 10,294 (11.6%) | 335 | 20,784,490 | 1,241,188 (6.0%) | 1,162,041 | all | 0 |
+
+Bare of props: Courtyard 57.1% of locks and 28.1% of unbarrings, Bridge 95.2% and 47.6%, Open Field none:
+"on the walled maps it is the wall, not the props". Ridden (my hand of `runner-ring.test.ts`, seeds 1 to 10,
+240 fights, every one got away): by a blind gate in 39 of 80 Courtyard, 34 of 70 Bridge, 4 of 90 Open Field.
+His count with 9b54f20d laid over it (6:16 to 6:20 AM MT): the unbarred gate blind, main's rule -> form A:
+Courtyard 737,720 -> 0; Bridge 1,391,039 -> 22,261 (18,464 by the fault above, 3,797 with both blind); Open
+Field 1,241,188 -> 79,147, every one with both blind. Ridden: 39 -> 0 of 80, 34 -> 1 of 70, 4 -> 1 of 90.
+His count with 487a99c2 laid over it (6:27 to 6:31 AM MT, 3 passed, 196 s): my word and his ruler agree at
+every gate (blind by the rule alone 0, by the ruler alone 0, of 19,088 gates of the Courtyard, 177,422 of the
+Open Field and 29,224 of the Bridge with props, and of 19,600, 183,618 and 29,694 bare). The unbarred gate
+blind, main's rule -> 487a99c2: Courtyard 737,720 -> 0; Bridge 1,391,039 -> 4,033 (3,797 with both gates
+blind, 236 where the other gate has room and is SHUT, rank 2); Open Field 1,241,188 -> 79,147, every one with
+both blind; bare ground none. Ridden: Courtyard 0 of 80, Bridge 0 of 70 (the least ground behind a gate
+ridden 1.67 L), Open Field 1 of 90 (LA1.7, seed 9, 1.48 L to a solid). His copy of `toGate` and the rule name
+the same gate in 240 of 240 rides.
+MINE, MEASURED on this head (`runner-gap-hunt.test.ts`, the knight where he stands AT THE LOCK, seed 1 a
+level): the nearer gate unbarred because the farthest was open and blind and the nearer was not: Walled
+Courtyard 0 of 952 rides, Open Field 28 of 1,059, Bridge 23 of 537 (of 31 where the nearer unbarred), made
+ground 1 of 192, 2 of 192, 4 of 744; a shut gate unbarred with the other open 0; a blind gate unbarred with
+the other open and not blind 0; the nearer one with the farthest open and not blind 0.
+
+WHAT FORM A LEAVES (said to the boss' builder at 6:08 AM MT with the levels): both gates blind at 16 Bridge
+locks and 335 Open Field locks of the lattice, each with a solid in it. That is form B (the ring keeps more
+room on a gated side, `index.ts`), the boss' builder's; his pick: it waits on this head and on the count, it
+is a MOVER, he carries it to the lead before a line of it is written. The lead rules it on the count after
+form A has landed (the floors' builder's fb21, STATED by him).
+
+### What the tests hold
+
+`tests/sim/boss/runner-gate-blind.test.ts` (new; 274 tests; FILE_MS 240,000), in every land that holds a
+Runner and with the knight in either half of the ring:
+- the ring at rule 5's limit beside a wall, open ground behind the other gate: the other gate unbars, the
+  ring's word of its gates (which the edge marker reads) names it, the Runner is through on that gate's own place;
+- the same on maps as wide as `bridge_width_L` and `courtyard_size_L`, read by name;
+- THE BOUND: a wall that leaves just the room (band + twice his body's radius) shuts nothing; a hair less does;
+- a medium prop in his way out behind the farthest gate: the other; the same prop beside the way, clear of
+  his body: the farthest; no room behind either: the farthest;
+- A SHUT GATE STAYS THE WORST, both ways round;
+- THE LOCK'S OWN TOUCH: a small prop that just touches his stand at the other gate from beside is no solid in
+  his way: that gate unbars; `runnerGateShut` says not shut there;
+- the word itself on a ring alone: bare ground, a wall on the other side, the bound to a hair either way, a
+  solid in the way, beside it, behind the other gate, just beyond the room, at the stand beside and straight ahead.
+`tests/sim/boss/runner-gap-hunt.test.ts`: THE ROLE'S OWN CHOICE turned by the same ruling (the nearer gate
+with the farthest open is a fault only where the farthest is not blind or both are; a blind gate unbarred
+with the other open and not blind is a fault); two counts more in its line. No check taken away: the old
+clause stands wherever no gate is blind.
+
+### MEASURED
+
+On the tree of 487a99c2c6a3375205797533d3f00cc42f6800b1, clean (`git status` empty), one run after another
+by one script, niced, nothing else of vitest, tsc or a build on the machine; beside it I read files with rg,
+sed, git and the contents API, wrote under /tmp and wrote mails. Stamps by the machine's clock.
+
+| what | result | when (MT, Dec 10) |
+| --- | --- | --- |
+| `npx tsc --noEmit` | exit 0 | before the run, on the same tree's `runner.ts` |
+| `npm run build` | exit 0; `dist/` 1,013 files, 160,879,239 B | 6:26:30 to 6:27:45 AM |
+| `node tools/replay.mjs` (plain) | exit 1: 22 of 23 equal; `replays/la7-5-all-seed-0.json` moves (below) | 6:27:45 to 6:45:51 AM |
+| vitest `tests/sim/boss tests/lands/la3 tests/tools/skips.test.ts` | 352 files (347 passed, 5 skipped), 6,081 tests (5,940 passed, 0 failed, 131 skipped, 10 todo), 1,428.13 s | 6:45:51 to 7:09:42 AM |
+| `node tools/skips.mjs --check` | exit 0 (147 rows) | 7:09:42 AM |
+| `node tools/plan-values.mjs --check` | exit 0 | 5:57 AM, before the last two commits (no file it reads moved since) |
+| six files of other folders that read the gates or that ride: `tests/bots/got-away.test.ts`, `tests/world/floors/ring-gate.test.ts`, `tests/world/marks/boss-row-rides.test.ts`, `status-bar-order.test.ts`, `status-bar-moves.test.ts`, `tests/sim/integration/stored-rides.test.ts` | 6 files, 26 passed, 0 failed | 7:10:08 to 7:10:22 AM |
+
+The five skipped files are the `.measure` files, as before. Of the 131 skipped tests none is of this head (it
+adds no skip and no todo); which they are I did not break down. Free disk after it: 4,968 MB.
+THE RED FIRST, MEASURED: 62344d59, `runner-gate-blind.test.ts` 49 passed, 80 failed of 129; 382434fd, 242
+passed, 32 failed of 274. An earlier run of `tests/sim/boss/runner*` on 9b54f20d's tree before the hunt's
+clause was turned: 2 failed (the hunt's old clause, 7 faults in 6,768 rides on made ground and 59 in 15,360
+on the levels' fields, each "the nearer one, with the farthest open"): that is the ruling turned, not hidden;
+the turned clause counts them (ASIDE, above).
+
+### THE DATA SET AND THE STORED RIDES
+
+`src/data/MANIFEST.json`: not touched. No file of `replays/` or `judged/` is touched.
+A MOVER, MEASURED: `node tools/replay.mjs` on this head: 22 of 23 stored rides equal at every checkpoint
+and at the end; `replays/la7-5-all-seed-0.json` FAILS at checkpoint 95 of 129: "recorded runnerExit at step
+32451 (world tick 31866) hash 8b2867e0d097db69, played runnerExit at step 32310 (world tick 31725) hash
+ee5f200afefe05ac; the end differs: played null". The same on 9b54f20d's tree (6:01:01 to 6:19:53 AM MT).
+On the tree before the cure (the merge 5c085897's `runner.ts` laid in for the one play, 6:20:07 to 6:21:53 AM
+MT, then put back and compared equal): that ride PASS, 129 of 129 checkpoints equal, clear at tick 45610.
+So the ride's Runner of LA7.5 (the Bridge) left by a blind gate; with the cure he leaves by the other one,
+141 steps sooner, and the recorded inputs no longer fit the rest. The ride is to be made anew (the lead's, on
+his join). Readers of that ride by name that I found (rg; none run by me): `tests/world/marks/boss-row-rides.json`
+l.958 (the marks' painter's carried figures of it, with the file's sha256) and its three readers
+`tests/world/marks/boss-row-rides.test.ts`, `status-bar-order.test.ts`, `status-bar-moves.test.ts`,
+`tools/lib/quarters.mjs`; two comments (`src/sim/boss/index.ts` l.1365, `tests/sim/boss/wayout-others.test.ts`
+l.554: a figure "measured Dec 7" on that ride). UNKNOWN whether those tests go red before the ride is made anew.
+The 22 other stored rides: equal; none of them starts in a level with a Runner (they start in LA1.1, LA1.5, LA1.8 and LA1.10).
+
+### NOT DONE, NOT RUN
+
+- NOT RUN: the whole `npm test` (T51); `npm run replay` with `--twice --all-rates` (the plain replay ran).
+- COULD NOT RUN in my sparse clone (each dies on a file that is not checked out, ENOENT, before a clause of
+  it is asked): `tests/lands/la7/runner-loop.test.ts` (`research/round8/model/...`) and
+  `tests/world/floors/ring-wall.test.ts` (`assets-src/walls-la1/*.png`). Both read the Runner's ring; UNKNOWN
+  whether either moves by this head. The floors' builder's own count ran green over this head's `runner.ts`.
+- NOT BUILT, not mine: form B (both gates blind), `src/sim/boss/index.ts`, the boss' builder's, the lead's to rule.
+- NOT DONE, mine, the next head on this line: the cue's three places and `entryKeyOf` (O2536, O2537, O2538,
+  O2579); the stale todo of `tests/sim/boss/warlord.test.ts` l.1026 with its row of the skips' list (O1988,
+  met by `warlord-guards-way-out.test.ts`); the capsule to box of `bandOn` (O783); the stale head words of
+  `tests/lands/la3/first-meetings.test.ts` l.14 to l.20.
+- A SLIP OF MINE: my mail to the lead stamped "5:45 AM" was typed with no clock read (the clock read
+  5:43:46 just before it).
+
+### WHAT A PLAYER SEES
+
+- BEFORE: he fights the Runner (the Fox Plunder-Rider on LA1.6) in a ring that locked against the level's
+  wall. The time runs out; the gap in the ring's wall on the side of the stone unbars, the edge marker points
+  at it, the fox rides into that gap and fades with the stone wall a hand's breadth behind it. It reads as a
+  boss lost into a wall. On the Walled Courtyards that was about one leaving in three, on the Bridges two in
+  five (the floors' builder's lattice, STATED).
+- AFTER: where the gap farthest from the knight has no room behind it for the fox's whole body beyond the
+  ring's stakes, the OTHER gap unbars, the marker points at that one and the fox rides through it onto open
+  ground. That gate is the nearer one to the knight: his last chance is shorter there (the Runner has less
+  far to ride past him), which the ruling of Dec 4 already weighed for a gate beyond a wall.
+- UNCHANGED: where both gaps have room the farthest unbars as the plan says; where neither has (a prop behind
+  one and the wall or a prop behind the other: 16 of 14,612 Bridge locks and 335 of 88,711 Open Field locks
+  of the lattice) the farthest unbars as before and the fault can still be met: form B, the boss' builder's.
+- The marker, the bars and the gap are drawn from the same word of the ring's gates as before; no look is
+  new, so no look sample is owed for this head.
+
+
+## J2: ROW O2632, THE RUNNER GONE INSIDE THE RING'S LINE: READ, NOT A FAULT OF THE RULES AS THEY STAND; PASSED TO THE SCENE (written Dec 10, 2026, 4:36 AM MT)
+
+The keeper's row O2632 (his mail of 4:33 AM MT, Dec 10; OWED rev 240): on LA1.6 the Runner is gone while his
+middle is still inside the ring's line. Found by the floors' builder, `assets-src/walls-la1/proof/fifty-second-sheet.json`
+at dc113642 on `agent/floors_builder-lent` (read by me by the contents API, no fetch): ride A, the wide
+window, the Fox Plunder-Rider's fight: "his_middle_inside_the_rings_line_L" 0.604 on the last tick before he
+was gone, "the_radius_of_his_body_L" 0.8. STATED by him; no test of his holds it.
+
+WHAT I READ, on c780d347 (no test run, no code moved):
+- The rules take the Runner out on the tick his body stands at the ring's wall in his gate: `src/sim/boss/runner.ts`
+  l.264 (`gateStand`: the gate's point drawn in by the body's radius), l.1308 to l.1340 (the ride for the
+  gate; `through` sets `escaped`), `src/sim/boss/index.ts` l.3707 (`gotAway`, `leave`), which removes the body
+  as `faded` and sends `bossEscaped` with `pos`, "where the body left the ring". Held since 11311504 by
+  `tests/sim/boss/runner-gate-prop.test.ts` l.285 ("the gate's point drawn in by the body, and the ride ends on it").
+- The radius he stands by is the body's, `enemy_boss_body_radius_L` (BALANCE-feel.md l.499), not the hurt
+  radius `enemy_boss_hurt_radius_L` (l.500) that the sheet names: so the sheet's figure agrees with the rules
+  to a stride: his middle is one body radius inside the line when he is gone. It is the rule, not a slip of it.
+- It was my pick, said to the manager with the lock's questions (this file, "May a gate face a prop?": "the
+  Runner is gone on the tick it stands in its gate ... the frame takes the body out there, so a prop behind
+  the gate stops nothing; the scene fades it in the gate"), and BUILD-57 (c) ruled the lock on it. The reason
+  stands: the ground behind a gate may be a map's wall or a prop (the Bridge's gates face its walls, by that
+  same record, STATED there), so the rules cannot ride him on beyond the ring's line on every ground.
+
+WHAT A PLAYER SEES: the boar fades with his feet on the inside of the gate; the plan says "it rides through
+the gate and is gone" (ENEMIES-bosses.md l.543), and Land 4's card "darts through the gate" (game-plan/boss-cards/LA4-scorched-wastes.md l.193).
+
+PICK (ENEMIES-bosses.md l.543; rule 24): the rules stay; the cure is the look of the leaving, the scene's: a
+body removed `faded` on the tick of `bossEscaped` is carried on through the gap as it fades, along the line
+from the ring's middle through `bossEscaped.pos` (which is the gate's own line on a ground with no prop
+there), not along his last heading, which may lie aslant to the gap. No stored ride moves by it. The other
+way, the rules riding him on by his own length where the ground is free, is not built: it moves every stored
+ride in which a Runner gets away, gives two rules for one gate (free ground and the Bridge), and a moved
+stored ride is the lead's row. To undo the pick: the lead's word.
+Passed on: one line to the keeper, one to the scene's builder. If the scene needs a word of the contract for
+it (the way out said by the rules in place of reckoned), that is the contract's builder's and the lead's.
+NOT DONE by me: no ride of LA1.3 or LA1.6 made; whether LA1.3's Runner shows the same is not measured, but
+the rule is one for every Runner.
+
+## J2: THE THREE ROWS AFTER THE HIT: the Queen's helpers keep out of her Feeding Reach (D4 of Land 3, row O2447); the Sand-Khan's trails stand among the fight's grounds (row O2238, asked by the marks' painter); a cluster with no solid says none (row O1987) (the lead's ld3r of 1:48 AM MT, Dec 10, 2026: "NEXT by your own order: D4 (O2447), the trails as grounds (O2238), O1987"; written 2:36 AM MT, Dec 10, 2026)
+
+ONE HEAD, THREE PIECES, each with its red first. The head is `f9012560ffa38d3b6acfb592380f0c7f59423473` over
+`62666c8e013d3f7a75a5c0bb9516bf647b91e128` (taken for the round after the third); the commit of this record
+stands over it and moves words only. Under the line, as the order of ld3b asks before a boss land file is
+edited (skylord-la3.ts, warlord-la4.ts, bombardier-la5.ts): main `817cc4b7e9933ebde92fd85ac76a8306f95982e7`,
+which holds round B; it came under with 62666c8e, and nothing is merged anew here.
+
+THE MEASURE OF THE HEAD (MEASURED on f9012560's tree, 2:09:57 to 2:34:13 AM MT; no other run on the machine;
+beside it I read files with rg, sed and git diff, wrote /tmp and two mails, nothing more): tsc exit 0; vitest
+tests/sim/boss + tests/lands/la3 + tests/lands/la4/sandkhan-outriders.test.ts +
+tests/lands/la5/sign-hit-place.test.ts + tests/tools/skips.test.ts: 343 files (338 passed, 5 skipped), 5550
+tests (5439 passed, 0 failed, 3 expected fail, 98 skipped, 10 todo), 1396.03 s; `node tools/skips.mjs --check`
+exit 0 (159 rows); `npm run build` exit 0; free 5,334 MB. The three expected fails are not of this head: D3
+of Land 3 (the enemies' builder's cure) and D4 of Land 4 (the Land 4 team's cure, below).
+NOT RUN: the whole `npm test` (T51); tests/lands/la4 and la5 but the files named; `npm run replay`.
+THE DATA SET AND THE STORED RIDES: not moved. No file of src/data, replays/ or judged/ is touched;
+tests/sim/boss/warlord-stored-rides.test.ts is among the files of the measure and passed. STATED, not
+measured by a replay: the new keys (`holdAttackUntil` on a Skylord's helper, `BossFight.grounds` and
+`trails.grounds` of a Warlord) are written only where a land's signature gives the seam, which are Land 3
+and Land 4, and the stored rides are of Land 1 and LA7.5.
+
+### 1. D4 of Land 3 (O2447): the Queen's helpers keep out of her Feeding Reach
+
+WHAT A PLAYER SEES: the Plague Mosquitoes of a Rookery Call circle and begin no Dive from the moment they
+arrive until the Feeding Reach and its opening are over; after that they dive as Fliers do.
+THE FAULT (the Land 3 team's D4, LA3-blighted-mire.md l.96, l.116): the Skylord's role held its helpers back
+from nothing, so a called helper's Dive was told and struck while the cone was told.
+RED FIRST: `1a0d3f1bbb48892db2481e9bca4a64da8b5ddb85`, tests/sim/boss/skylord-quiet.test.ts, 7 holds.
+MEASURED on that tree (run again at 2:35 AM MT for this record): 7 tests, 4 failed, 3 passed.
+THE CURE: `a993e530cb8cec94c0b5459ecb1e5c7a983588ef`.
+- src/sim/boss/skylord.ts: one seam, `SkylordSeams.quiet?(state, ctx, fight, body): boolean`. While it
+  answers true the role writes `Enemy.holdAttackUntil` on every living helper of the fight, at the helper's
+  next step (in a tick the enemies move before the boss), each tick anew; a longer hold of another's is never
+  shortened and never taken off; with no such seam nothing is written. No land's `if` in the role.
+- src/sim/boss/skylord-la3.ts: the Mire's signature answers true through the Rookery Call (tell, strike,
+  recovery) and through the Feeding Reach with its opening.
+- By R47 mark and row go out in the cure's sha: tests/lands/la3/queen-call-ride.test.ts is `it` again, its
+  row is out of tests/tools/skips.list.ts (159 rows).
+A CHECK OF MINE CHANGED, SAID PLAINLY (no check is taken away, one is put in the place of another): the
+ride's first test asked "her helpers made a mark" to show the ride is a case of the fault. With the cure no
+helper of this ride makes a mark at all, so that line can no longer hold; in its place the ride now counts,
+tick by tick, the askings a living helper stood on while a Feeding Reach was told or live (it must be over
+none) and those among them held by no hold (it must be none). The head words of the test say why.
+MEASURED on the real loop (tests/lands/la3/queen-call-ride.test.ts, alone, 1:54 to 1:56 AM MT, the tree of
+a993e530; and again inside the measure of the head): 4 passed, 119.99 s; LA3.2, 43126 steps, 4 of the
+Rookery Call, each followed by a Feeding Reach, 12 helpers, 0 marks of theirs, 606 askings a living helper
+stood on under a Feeding Reach, 0 of them held by no hold. BEFORE THE CURE (the same ride, the tree of
+62666c8e): 42352 steps, 3 calls, 9 helpers, 8 marks of theirs on ticks of a Feeding Reach.
+SEEN ON THAT RIDE, FOR THE LEAD'S EYE, NOT A FAULT BY MY READING: "of 12 helpers seen living in her fight 0
+lived a tick free of the hold" (MEASURED). The knight of this ride fells every helper before the hold ends,
+so on it a called mosquito never attacks. STATED by a probe that is not in the sha: the hold from a
+helper's arrival to the beat's end is 318 ticks where the opening is earned; the longest-lived helper of the
+ride lived 209. A helper that outlives the hold dives again: hold 6 of skylord-quiet.test.ts holds the
+lapse on a fixture; NOT SHOWN on the real loop. My pick: left as the card says.
+PICKS (2), both in src/sim/boss/skylord-la3.ts at `quiet`:
+- PICK (LA3-blighted-mire.md l.116 says what may not overlap the beat and names no moment the hold begins):
+  the hold begins on the first tick of the Rookery Call, not of the Feeding Reach, since a Dive told during
+  the call's strike or recovery would still stand when the cone is told (hold 7 of the test reads the three
+  lengths from the data).
+- PICK (l.114, l.96): the hold stands through the feeding opening too, the opening being the beat's own end.
+
+### 2. The trails as grounds (O2238): the Sand-Khan's entry trails stand in `BossFight.grounds`
+
+WHAT A PLAYER SEES: nothing yet. The scene lists a ground only where a painter names a line for its look
+(src/scenes/level/model.ts, `fightGrounds`, by `lookFor('warning', kind, '')`), and no line names
+`forkTrail` today; the marks' painter asked for the word so that he can.
+THE FAULT (READ): the Warlord kept the trails of a call in its own bag (`WarlordOwn.trails`) and no scene
+could read them.
+RED FIRST: `a751a1bb5d8ec4f0c1ed2bf5532dd822c9d7113e`, tests/sim/boss/warlord-trail-grounds.test.ts.
+MEASURED on that tree (run again at 2:35 AM MT): 9 tests, 8 failed, 1 passed.
+THE CURE: `16a8116cbb8d634e93809b04328dde4b8a0c551c`, and `0ffdc5d6309f792a5ce4e62d49a2bd85f8f5d6d4` (hold
+10, the real loop; hold 6 mended: a default parameter of the test had handed the word where it meant none).
+- src/sim/boss/warlord.ts: `WarlordSeams.marksOf` may answer `ground?: string`, the look's word. At the
+  call's lock each trail of one of the four first shapes joins `BossFight.grounds` as one FightGround: `kind`
+  the word, `shape` a copy of the trail's, `since` the lock's tick, `until` the trails' own end, `id` the
+  lowest whole number free in the list. They are taken out where the trails are: at `until`, at a new call's
+  lock, at a stagger in the tell, at Rise again, and at his death (the last is new: the bag was left as it
+  stood before).
+- src/sim/boss/warlord-la4.ts: `FORK_TRAIL_KIND = 'forkTrail'`, answered by `marksOf`.
+MEASURED (tests/sim/boss/warlord-trail-grounds.test.ts, run again alone at 2:35 AM MT on f9012560): 10
+passed; hold 10: "the Sand-Khan on LA4.4, the real loop: 3600 ticks of his fight, 4 grounds of the look
+forkTrail seen, 0 faults of the contract's guard".
+PICKS (3):
+- PICK (LA4-scorched-wastes.md l.157 names the trails and no word of the picture's): 'forkTrail', after the
+  data's name of their length, `sandkhan.fork_trail_s`; the land gives the word, the role shows.
+  src/sim/boss/warlord-la4.ts, at `FORK_TRAIL_KIND`.
+- PICK (FightGround: "no two grounds of one list say the same" id, "a whole number its owner gives"): the
+  lowest whole number free in the fight's list, so that a ground of the signature's own keeps its id.
+  src/sim/boss/warlord.ts, at `showTrails`.
+- PICK (FightGround.shape is one of the four first shapes): a trail of a box or of a holed shape is shown by
+  no ground; none is laid today. Same place.
+
+### 3. O1987: a cluster of Ice-Spike Box-In that the field raised no solid for says no solid
+
+WHAT A PLAYER SEES: nothing. STATED: the game's field always has `raise`; the fault stood only where a field
+without it is handed in (a test's field).
+THE FAULT (READ, then held red): `Spike.solid` took minus one where the field raised none, and `ended`
+lowered every spike's id unread. The field's barrier ids lie under zero and minus one is the id of a level's
+first barrier (types.ts, Barrier, THE SIGN OF THE ID), so the signature's end would lower a barrier that was
+never its own.
+RED FIRST: `3b3f48c2603c222e046d558cbddb25cf73661e4f`, tests/sim/boss/bombardier-la5-no-solid.test.ts.
+MEASURED on that tree (run again at 2:35 AM MT): 3 tests, 2 failed, 1 passed.
+THE CURE: `f9012560ffa38d3b6acfb592380f0c7f59423473`, src/sim/boss/bombardier-la5.ts: the key `solid` is
+absent where the field raised none, `ended` lowers only a solid that is there; a cluster with its solid is
+written with its keys in the order they stood in.
+MEASURED before the measure of the head, not in it: tests/lands/la5/spike-cluster-what.test.ts 1 passed on the real
+loop (66 s, alone, about 2:08 AM MT, the cure's tree; the file reads
+research/round8/model/balance_model_corrected_output.txt, which my sparse clone does not hold: written by
+`git show HEAD:<path>` for the run and taken away after, the tree clean again).
+PICK (1): PICK (no line of the plan; the lead's yes of Dec 8, 2026, 2:20 AM MT to "the absent key, as the
+five"): the absent key, no number for "none". src/sim/boss/bombardier-la5.ts, at `Spike.solid`.
+READ, NOT OF THE ROW'S FAULT, NOT TOUCHED: `NO_LOB = -1`, `gave: -1`, `glint: -1` in the same file are minus
+one as none of a count or of a tick, never an id of the field. The row's other places (`lords/frame.ts`
+`BODY_AS_SOLID`, `index.ts`) are other owners' files.
+
+NOT DONE, by name: the cue's three places (`cueNumber`) and the finding on `entryKeyOf` wait for the main of
+the third round, one head (the lead's ld3r); the doubles of `bossOpen` in the Bombardier and the Runner of
+Land 3.
+SEEN BESIDE THE WORK, NOT MINE: tests/lands/la4/sandkhan-outriders.test.ts stands as EXPECTED FAIL D4 of Land
+4 "once the seam of src/sim/boss/warlord.ts ... names the helpers of a land card". That seam stands:
+`WarlordSeams.guardAt` is on main 817cc4b7 (src/sim/boss/warlord.ts l.212; THE WARLORD'S SEAM `guardAt`
+below). The cure in warlord-la4.ts is the Land 4 team's; one line sent to it.
+
+## J2: THE HIT ITSELF: a signature's seam `hit` is told the hit the frame handed (the keeper's row O2432; the difference D5 of Land 5; the lead's ld3p of 1:08 AM MT, Dec 10, 2026: "Go on by your own picks"; written 1:44 AM MT, Dec 10, 2026)
+
+ONE PIECE, ONE HEAD. Under the line, said as the order asks: main `817cc4b7e9933ebde92fd85ac76a8306f95982e7`
+(round B2; merge `2ddfdbf0`, no conflict) and my own Land 3 r6 `cc5e44c50551683e0087bf9f8d466e6d3210fa6b`
+(merge `6a180d3d`, no conflict), so that tests/lands/ stands in this line and a cure can take its mark out.
+
+WHAT A PLAYER SEES: nothing yet. The two signatures of Land 5 (the Crag Wyvern Matriarch's breath, the Rime
+Mammoth's crew) still take the rider's place for the blow's until the Land 5 team reads the new word; then a
+hatchet that turns back into her from behind counts as a blow from behind.
+
+THE FAULT (READ): the frame hands a role's `hit` the contract's `EnemyHit` (role.ts, `Role.hit`); the beats
+told a signature's seam `hit` the damage and the beat under way and dropped the hit, so no signature could
+read where a blow came from (`EnemyHit.from`).
+
+RED FIRST: `557b6618fd`, tests/sim/boss/hit-word.test.ts, every role that plays beats (Skylord, Warlord,
+Bombardier, Marksman, Runner) with a signature of the test's own. MEASURED on that tree: 15 tests, 5 failed
+(hold 1 of each role: six words told, the hit not among them), 10 passed (holds 2 and 3).
+
+THE CURE: `99c49e7ee8e7a775304c0ffa83d32af5d77208b2`, src/sim/boss/beat.ts alone of src: `BeatSeams.hit` takes
+one more word after the beat under way, `hit?: EnemyHit`, the very words the frame handed, absent where it
+hands none. A status's tick is told to no signature, as before. No role file, no land file.
+By R47 mark and row go out in the cure's sha: tests/lands/la5/sign-hit-place.test.ts is `it.each` again
+(its head words say so), its row is out of tests/tools/skips.list.ts.
+
+MEASURED on 99c49e7e's tree (1:27:31 to 1:43:49 AM MT; no other run on the machine; beside it I read files
+with rg, sed and python and wrote /tmp, nothing more): tsc exit 0; vitest tests/sim/boss +
+tests/lands/la5/sign-hit-place.test.ts + tests/tools/skips.test.ts: 325 files (320 passed, 5 skipped), 5365
+tests (5257 passed, 0 failed, 98 skipped, 10 todo), 900.87 s; `node tools/skips.mjs --check` exit 0 (160
+rows); `npm run build` exit 0; free 5,337 MB.
+NOT RUN: the whole `npm test` (T51); tests/lands/la5 but the one file; no ride on the real loop (the seam
+moves no play: a signature that reads none of the word rides as before).
+THE DATA SET AND THE STORED RIDES: not moved (no file of src/data, replays/ or judged/ is touched; the cure
+writes nothing into the state).
+
+PICKS (2):
+- PICK (LA5-frostpeak-pass.md l.107, l.133 ask where the blow fell and name no way the role says it): the
+  whole `EnemyHit` is handed on as it came, not its place alone, so that a signature reads the weapon and
+  the kind by the same word and no second seam is owed for them. src/sim/boss/beat.ts, at `BeatSeams.hit`.
+- PICK (no line of the plan): the word stands last, after `now`, so that every signature written before it
+  compiles and rides unchanged. Same place.
+
+TWO PICKS OF THIS HOUR THAT BUILD NOTHING (the lead's ld3q of 1:39 AM MT):
+- The cue's three places (role.ts `momentCount`, `entryKeyOf`; skylord-la7.ts `keyAfter`): THEY WAIT for the
+  main of the third round, where `cueNumber` stands. Not built over the pipeline's d732d089 now: the move is
+  a change of reading that no player meets, and a head of mine with his under it is one knot more at the
+  landing for no gain.
+- The data builder's finding of 1:32 AM MT on `entryKeyOf` (B219 and B262 read nought, B613 reads 3; no place
+  of the code asks those three, his measure): NOT cured alone. It goes with the cue's three places, where
+  `entryKeyOf` becomes `cueNumber(cue, 'entryKey')` behind `cueNumberHas` and the two patterns leave role.ts.
+
+NOT DONE of the order, next in this line: D4 (O2447), the trails as grounds (O2238), O1987.
 
 ## J2: THE LOOK OF THE BOLT LINE'S MARK, READ BY FLOOR READER 7 (his sheet fr7a of 12:28 AM MT, Dec 10, 2026, on b92e5fbb, seed 0; the lead's ld3o: "A LOOK IS OWED before the piece is called finished"; written written 12:51 AM MT)
 

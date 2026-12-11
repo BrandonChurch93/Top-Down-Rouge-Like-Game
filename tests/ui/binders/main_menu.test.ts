@@ -16,7 +16,7 @@ import { OPENS } from '../../../src/ui/binders/g2/deeds';
 import { BANNERS } from '../../../src/ui/binders/g2/trouble';
 import { GROUNDS, OFFERS, SAYS, TROUBLES, press as pressNotice } from '../../../src/ui/binders/save_notices';
 import { hasWords, nameOf } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, boundOf, carried, composedOf, laid, laps, look, plain, pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, boundOf, carried, composedOf, laid, laps, look, plain, pressable, ruled, unanswered, G2_READS_FILES_MS } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -66,13 +66,13 @@ describe('the binder of the Main menu', () => {
   it('is found by its file; with no view of the road every file stands as composed', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     expect(FILES.length).toBeGreaterThan(NONE);
-    for (const of of FILES) expect(boundOf(bind, SCREEN, of), of.name).toEqual(of.file.elements);
+    for (const of of FILES) expect(boundOf(bind, SCREEN, of), of.name).toEqual(ruled(of.file.elements));
   });
   it('each composed moment is its own view shown: the wallet, the open level, the doors', () => {
     for (const of of FILES) {
       const view = viewOn(of.file.elements);
       expect(momentOf(view), of.name).toBe(of.moment);
-      expect(look(boundOf(bind, SCREEN, of, view)), of.name).toEqual(look(of.file.elements));
+      expect(look(boundOf(bind, SCREEN, of, view)), of.name).toEqual(look(ruled(of.file.elements)));
     }
     expect([...new Set(FILES.map((f) => viewOn(f.file.elements).doors.length))].sort()).toEqual([NONE, EARNED.length]);
     // Under each banner and under none: the menu alone, each lock tip, VIEW VICTORY, the Resume card and the dark card, each a moment of its own, composed in every window.
@@ -293,7 +293,7 @@ describe('the road of the Main menu', () => {
       const view = viewOn(of.file.elements);
       expect(view).toEqual(viewOn(plan.file.elements));
       expect(momentOf(view, HELD), of.name).toBe(of.moment);
-      expect(look(boundOf(bind, SCREEN, of, view)), of.name).toEqual(look(of.file.elements));
+      expect(look(boundOf(bind, SCREEN, of, view)), of.name).toEqual(look(ruled(of.file.elements)));
       expect(pressable(of.file), of.name).toEqual(pressable(plan.file));
       expect(pressable(of.file), of.name).toContain(VIEW_VICTORY);
       expect(unanswered(pressable(of.file), (id) => press(view, id), DEAD), of.name).toEqual([]);
