@@ -1,5 +1,81 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 154: NO MOVER (TESTS ALONE). THE SWEEP, LOT 9: WHAT STOPS THE OGRE'S RUN AND WHAT IT RUNS THROUGH. 48 CHANGES, 11 STOOD GREEN, 6 HELD NOW, 5 NAMED NOT HELD
+
+WRITTEN 2:13 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep6, one commit
+over 9334228f (J 153, the head of agent/boss_builder-sweep5). 4955573a stays the head of
+agent/boss_builder-sweep2 and my ONE head for the seventh (the lead's bb74, bb76). No rule line is changed.
+Never rebased, never forced.
+
+### THE ASK (the lead's bb57, standing)
+
+"Run a sweep of your own folders rules ... tests alone, one head over your own, nothing of another hand, no
+stored ride moved."
+
+### WHAT WAS SWEPT
+
+src/sim/boss/index.ts: solidsFor (2 changes), runSolids (3), runMeets (3), endOnRim (3), leansOnWall (2),
+runLane (15), secondRun (11) and the run's strike step (9). One rule line changed at a time in a scratch
+copy; the saved file laid back after each and compared at the end (the same, byte for byte).
+
+### THE MEASURES
+
+- The quick list (108 files, 1,605 tests, green before): 37 of 48 changes turned it red; 11 stood green.
+- Of the 11, 6 are HELD NOW by the new file tests/sim/boss/runs-lot9.test.ts (6 tests, green; each of the 6
+  changes turns it red, run one by one):
+  1. A barrier any body passes is passed by the Ogre (1 change). Scene: the Ogre stands in a barrier of its
+     own passing; a second barrier, passed by another body alone, stands in its lane and stops the Charge.
+  2. A barrier the Ogre itself passes stops its run (1): the Charge from inside such a barrier is told and
+     run as in the bare ring.
+  3. A solid beyond the ring's wall makes the lane longer than the wall leaves it (1): a prop outside the
+     ring, in the lane's line and within the Charge's length.
+  4. A wall at the very length of the Charge is no wall (1): the Ogre's front stands the card's whole length
+     from the wall; the lane is the length to the bit and the run ends in the Wall Stun.
+  5. The body is set on the rim on every tick of the run, not on its last alone (1): a prop that lies in the
+     Ogre's flank by less than the lane is asked with; the body keeps its line on every tick.
+  6. The second run of a Twin Charge does not turn the body's face (1): the act's `dir` on the tick the
+     second lane is told is the way to the rider of that moment.
+- 5 are NAMED NOT HELD, each the same game by reading (no scene tells the two apart):
+  a. a low thing of any class, and a soft solid of any class, in the place of a barrier (2): the ids a
+     signature names are the field's ids of barriers it raised, and the contract's S1 gives a barrier an id
+     under zero that no solid of the level has (types.ts, Barrier, THE SIGN OF THE ID);
+  b. a soft solid that the body meets beyond the wall still ends the run with no stun (1): the one soft
+     solid is Land 7's planted stone, which is planted wholly inside the ring (breaker-la7.ts l.136 to
+     l.144), and by the numbers of today (ring 6 L, body 0.6 L, hurt radius 0.8 L, stone 0.75 L, MEASURED)
+     the body meets such a stone before its front meets the wall wherever it stands;
+  c. a lane of exactly the front that hurts is no run (1): the lane a solid leaves carries the slack of the
+     arithmetic it is asked with, so a prop set at the front's length leaves a lane a hair over it
+     (MEASURED: 1.0000000009313224 L where the front is 1 L), told either way; only a lane equal to the
+     front in every bit tells the two apart;
+  d. the second run does not tell the land's signature (1): one signature answers that seam (Wrong Foot,
+     Land 1), it empties a log that the first tell emptied, and nothing is watched in a tell or a strike, so
+     the log is empty at the second run with the call or without.
+- The wider list (354 files): ridden under each of the 5 named not held, one by one: 6,151 passed | 30 skipped
+  | 6 todo each time, no red file. The new file by itself: 6 passed.
+- tsc: no error. The skips' check: 171 rows, PASS.
+- Not run: the whole list (`npm test`), by the standing rule.
+
+### WHAT CAUGHT THE 37 (the first red file of each, as the ride stopped at it)
+
+breaker-la7.test.ts 8; run-stop.test.ts 8; twin.test.ts 7; lanes.test.ts 6; still-knight.test.ts 3;
+breaker-la8.test.ts 2; charge-short-lane.test.ts 2; wayout.test.ts 1.
+
+### PICKS, EACH WITH ITS UNDO (rule 24)
+
+- PICK: the 5 changes above are named not held and no scene is written for them. UNDO: a scene for one in
+  tests/sim/boss/runs-lot9.test.ts, and strike its line here.
+- PICK (b above rests on the data): if the ring, the Boggart's body or its stone change size so that a stone
+  inside the ring can be met after the wall, the change is no longer the same game. UNDO: a scene then.
+- PICK: the scene of 3 lays a prop outside the ring by hand; the fixture's field lays none there. UNDO: drop
+  the test.
+- PICK: the scene of 5 lays a prop in the Ogre's flank by 1/2^34 L, a size of the test; the test holds by
+  its own first lines that this is under the slack the lane is asked with (the lane is told whole). UNDO:
+  drop the test.
+
+### FILES OF ANOTHER HAND
+
+None. One new file of my own, and this record.
+
 ## J 153: NO MOVER (TESTS ALONE). THE SWEEP, LOT 8: HOW A TELL BEGINS AND THE MARK IT LAYS. 88 CHANGES, 19 STOOD GREEN, 11 HELD NOW, 1 HELD ALREADY, 7 NAMED NOT HELD
 
 WRITTEN 12:30 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep5, one commit
