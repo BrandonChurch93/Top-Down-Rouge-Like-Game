@@ -216,6 +216,18 @@
 // by a probe that is no test: `show`, "!bag || !card || !bag.lock || bag.st === 'idle'" with the second "||"
 // to "&&" (the card, the lock and the state are written together where a card begins and where it ends, as
 // at the seventeenth sweep; held at the foot: with no card under way the bag is idle).
+// A THIRTIETH SWEEP (seed 30, Dec 11, 2026: fourteen changes, the last lines of the third pass; four stood)
+// is held from "the thirtieth sweep" down. Two are held: whose marks a patch reads as its cast's own
+// (`seedPatch`, "h.ownerId === e.id && h.own['elite'] === true && ..." with the first "&&" to "||": a shot of
+// another named elite that bore the same number of cast was then counted with the Witch's two bolts, and her
+// glyph was not laid; the tests of the patches lay one body); and the edge of a summon's clear length (./cards.ts
+// `births`, ">=" to ">": "at least 1.50 L from the rider", l.21; the test above lays no site at the length to the
+// last bit). Two change nothing, STATED by reading and by a probe that is no test, each with the fact it
+// stands on held at the foot: `hiddenLate`, "... || hid.includes(l.cast) || spentBefore(...)" with the last
+// "||" to "&&" (`hid` is read by `includes` alone and `shown` writes nothing; the marks of one act due on one
+// tick with a tell wait on one group or on none, and none that asks the frame waits on one, so a spent mark
+// asked of the window hides nothing that would be laid); `crossing`, "s < 0" to "s <= 0" (the Witch's two
+// bolts begin a side's length off her bearing and are locked through the rider: none crosses at its origin).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -3619,5 +3631,126 @@ describe('the twenty-ninth sweep: the number the marks of one hit carry (the con
     expect(apartInCast, 'pairs of two groups of one cast').toBeGreaterThan(0);
     expect(again, 'the plays whose card began a second time').toBeGreaterThan(0);
     expect(apartByCast, 'pairs of two casts, both in play').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the thirtieth sweep: whose marks a patch reads as its cast\'s own (ENEMIES-elites.md l.143, the glyph lies where the Witch\'s two bolts cross; play.ts `seedPatch`: "h.ownerId === e.id && h.own[\'elite\'] === true && h.own[\'cast\'] === bag.cast")', () => {
+  const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+  const n = num(heading);
+  /** Where and when the Witch's glyph is laid in one play of the card; `other` puts a thing on the field once the card has begun. */
+  const glyphs = (other?: (bed: EliteBed) => void): { x: number; y: number; at: number }[] => {
+    const play = PLAYS.find((p) => p.heading === heading)!;
+    const bed = makeEliteBed(eliteOf(heading));
+    const spot = play.rider(n);
+    bed.rider(spot.x, spot.y);
+    play.setup?.(bed, n);
+    const at = start(bed, heading);
+    other?.(bed);
+    const seen = new Map<number, { x: number; y: number; at: number }>();
+    const turn = loopBound(bed, heading);
+    while (bed.bag().card === at) {
+      turn();
+      bed.step(1, () => {
+        for (const h of bed.hazards()) {
+          if (h.own['form'] !== 'patch' || seen.has(h.id)) continue;
+          if (h.shape.kind !== 'circle') throw new Error('a patch is a circle');
+          seen.set(h.id, { x: h.shape.x, y: h.shape.y, at: bed.state.clock.tick });
+        }
+      });
+    }
+    return [...seen.values()];
+  };
+
+  it('a shot of another named elite in flight far off, one that bears the same number of cast: the glyph is laid where her own two bolts cross, as in the open', () => {
+    const open = glyphs();
+    expect(open.length, 'in the open the Witch leaves her one glyph').toBe(1);
+    const flying = (bed: EliteBed): void => {
+      // Another body's shot, as this hand writes one (`lay`, own): no id of the Witch, the number of cast hers.
+      addHazard(bed.state, {
+        ownerId: NEVER, owner: 'enemies', attack: '', class: 'Hit', phase: 'live', shape: { kind: 'circle', x: NEVER, y: NEVER, r: 0 },
+        liveAt: 0, endAt: NEVER, once: true, own: { elite: true, form: 'shot', harm: true, g: 0, cast: bed.bag().cast, flock: 0, m: { k: 'stand' } },
+      });
+    };
+    expect(glyphs(flying)).toEqual(open);
+  }, LIMIT_MS);
+});
+
+describe('the thirtieth sweep: the edge of a summon\'s clear length (ENEMIES-elites.md l.21, "valid sites at least 1.50 L from the rider")', () => {
+  it('a site the clear length from the rider, to the last bit, bears a child; a site the float\'s least step nearer bears none', () => {
+    const bed = makeEliteBed('Ironclad Captain');
+    let asked = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) {
+        const s = card.summon;
+        if (!s) continue;
+        // The rider on the ground's origin, so that a site's distance from him is the site's own length.
+        const o = off(s.clear);
+        const lock = lockOf(o, { x: 0, y: 0 });
+        const at: Vec = { x: s.clear, y: 0 };
+        const nearer: Vec = { x: 0, y: justInside(s.clear) };
+        expect(Math.hypot(at.x, at.y), card.heading).toBe(s.clear);
+        expect(Math.hypot(nearer.x, nearer.y), card.heading).toBeLessThan(s.clear);
+        const born = births({ ...s, spots: () => [nearer, at] }, lookOf(bed, Math.hypot(o.x, o.y), lock), lock);
+        expect(born, card.heading).toEqual([at]);
+        asked += 1;
+      }
+    }
+    expect(asked, 'a card with a summon was asked').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the thirtieth sweep: what a line of the hand leans on', () => {
+  it('the marks of one act that are laid later on one tick with a tell of their own wait on one and the same group, or on none', () => {
+    // ../../../../src/sim/enemies/elites/play.ts `hiddenLate`: "if (m.cls === null || m.tell <= 0 ||
+    // hid.includes(l.cast) || spentBefore(bag, m, l.cast)) continue;": a mark whose group has landed is not
+    // asked of the window, and so hides no other mark of its cast that is due with it. Were one such mark due
+    // with another that waits on another group, or on none, the line's last clause would decide whether the
+    // other is laid behind a window that hides the first, and whether a mark that asks the frame is asked of
+    // it (`tend`, "!hid.includes(asks.cast) && !hasRoom(...)"). No card of the 32, plain or veteran, has the
+    // two: a card that does fails here, and its owner then holds what the line does of it.
+    const bed = makeEliteBed('Ironclad Captain');
+    let late = 0;
+    let waiting = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) {
+        card.acts.forEach((act, i) => {
+          const due = new Map<number, Set<string>>();
+          for (const m of act.marks) {
+            const after = (m.from === 'strike' ? act.tell : 0) + m.lay;
+            if (after <= 0 || m.cls === null || m.tell <= 0) continue;
+            late += 1;
+            if (m.unless > 0 || m.ends > 0) waiting += 1;
+            // A mark that asks the frame for its way out (`asks`) waits on no group: the frame is not asked of a spent mark.
+            if (m.asks === true) expect(m.unless + m.ends, `${card.heading}${veteran ? ', veteran' : ''}, act ${i}, a mark that asks`).toBe(0);
+            due.set(after, (due.get(after) ?? new Set<string>()).add(`${m.unless}:${m.ends}`));
+          }
+          for (const [after, waits] of due) expect([...waits].length, `${card.heading}${veteran ? ', veteran' : ''}, act ${i}, the marks due ${after} ticks in`).toBe(1);
+        });
+      }
+    }
+    expect(late, 'marks laid late with a tell of their own').toBeGreaterThan(0);
+    expect(waiting, 'of them, marks that wait on a group').toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('the Witch\'s two wands begin a length above nought to either side of her bearing', () => {
+    // play.ts `crossing`: "if (s < 0 || t < 0 || ...) return null;": the two bolts are locked through the
+    // rider from origins a side's length off the bearing to him (./cards.ts `wand`), so they cross no nearer
+    // either origin than that length, and a crossing AT an origin (nought along a bolt) is asked of no cast.
+    const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+    const n = num(heading);
+    expect(n('side_L')).toBeGreaterThan(0);
+    const bed = makeEliteBed(eliteOf(heading));
+    const o = off(n('range_L'));
+    const rider: Vec = { x: o.x + n('range_L'), y: o.y };
+    const lock = lockOf(o, rider);
+    const shots = cardOf(bed, heading).acts[0]!.marks.map((m) => m.make(lock));
+    expect(shots.length).toBe(1 + 1);
+    for (const shot of shots) {
+      const m = shot.motion;
+      if (m.k !== 'sweep') throw new Error('a bolt of the wands is a sweep');
+      // How far its origin lies off her bearing, and how far along its own line the rider is.
+      expect(Math.abs((m.x - o.x) * -lock.uy + (m.y - o.y) * lock.ux)).toBeCloseTo(n('side_L'), NEAR);
+      expect((rider.x - m.x) * m.ux + (rider.y - m.y) * m.uy).toBeGreaterThanOrEqual(n('side_L'));
+    }
   }, LIMIT_MS);
 });
