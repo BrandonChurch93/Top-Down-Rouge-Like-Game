@@ -18,11 +18,12 @@ const MOST = 3_000_000;
 /** A record's name: `regular-steps-sheet.json`, or a further sheet's `regular-steps-sheet-<a word>.json` (the sheet's `name=`). */
 const RECORD = /^regular-steps-sheet(-[a-z0-9-]+)?\.json$/;
 interface Row { state: string; steps: number; every: number; cells: { step: number; sha256: string; shown?: string[] }[] }
+interface Play { lastLivingStep?: number }
 interface Rec {
   sheet: string; bytes: number; sha256: string; notTheBuild: boolean; again: string; look: string;
   replay: { file: string; sha256: string; steps: number; playedAgainEqual: boolean };
   window: { name: string; width: number; height: number };
-  play: { nth: number; of: number; enemy: number; form: string; tougher: boolean; card: string; spans: string; shownFrozen?: number[] };
+  play: { nth: number; of: number; enemy: number; form: string; tougher: boolean; card: string; spans: string; shownFrozen?: number[] } & Play;
   rows: Row[];
   /** What the strike of the card is and who lays the ice, where the sheet's line gave them (`strikeis=`, `heldby=`). */
   strikeIs?: string; heldBy?: string;
@@ -30,6 +31,8 @@ interface Rec {
   pictureEvery?: number; close?: [string, number] | null;
   /** The pictured steps at which the rules show the body frozen OUTSIDE the play (its walk in or out), where there are any (a sheet of Dec 11, 2026 or later); the steps of `close=frozen`. */
   frozenOutsidePlay?: number[]; closeSteps?: number[];
+  /** A BODY FELLED IN THE PLAY (a run with `--after`): the first and the last pictured step after its last living step, and what the rules showed of it at that last living step. */
+  goneSteps?: [number, number]; felledShown?: string[];
 }
 const kept = readdirSync('assets-src').filter((p) => existsSync(`assets-src/${p}/proof`)).flatMap((p) => readdirSync(`assets-src/${p}/proof`).filter((f) => RECORD.test(f)).map((f) => ({ part: p, rec: JSON.parse(readFileSync(`assets-src/${p}/proof/${f}`, 'utf8')) as Rec })));
 /** The play's spans as the tool says them: `tell 1 to 5 (5), strike 6 to 9 (4), recover 10 to 12 (3)`. */
@@ -44,7 +47,12 @@ const spansOf = (words: string): { state: string; from: number; to: number; n: n
  */
 const WHOLE = ['tell', 'strike', 'recover'];
 const cutShort = (rec: Rec): boolean => /\brecover none\b/.test(rec.play.spans);
-const statesOf = (rec: Rec): string[] => (cutShort(rec) ? WHOLE.slice(0, 2) : WHOLE);
+/**
+ * A card of the rules may hold NO STRIKE: its tell runs straight into its recovery (FOUND Dec 11, 2026: a card of the
+ * Skull-Banner Warchief; the tool says `strike none` and a recovery after it). Such a play holds its tell and its recovery.
+ */
+const noStrike = (rec: Rec): boolean => /\bstrike none\b/.test(rec.play.spans) && !cutShort(rec);
+const statesOf = (rec: Rec): string[] => (cutShort(rec) ? WHOLE.slice(0, 2) : noStrike(rec) ? [WHOLE[0]!, WHOLE[2]!] : WHOLE);
 
 describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BODIES', () => {
   it('the regular Battering Rammer has one, and no two records name one sheet', () => {
@@ -189,11 +197,41 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
     expect(walked.some((k) => k.rec.close?.[0] === 'frozen')).toBe(true);
   });
 
-  it('a named elite has such sheets too: the record says what the strike of his card is and who lays his ice, and the rows before and after the play hold no step of it', () => {
+  it('a body felled in the play says so: the steps after its last living step are a row of their own (`gone`) that begins at the very next step and stays inside the ride, no row of a living state reaches past that step, and where the rules showed it frozen at its last living step `close=frozen` shows that step and steps of the fall after it; a big body felled while frozen has such a sheet', () => {
+    const felled = kept.filter((k) => k.rec.goneSteps !== undefined);
+    for (const { part, rec } of felled) {
+      const lastLiving = rec.play.lastLivingStep!;
+      expect(rec.again, part).toMatch(/ --after \d+ /);
+      const gone = rec.rows.filter((r) => r.state === 'gone');
+      expect(gone.length, part).toBe(1);
+      expect(rec.rows[rec.rows.length - 1]!.state, part).toBe('gone');
+      expect(gone[0]!.cells[0]!.step, part).toBe(lastLiving + 1);
+      expect(rec.goneSteps![0], part).toBe(lastLiving + 1);
+      expect(rec.goneSteps![1], part).toBeLessThanOrEqual(rec.replay.steps);
+      for (const c of gone[0]!.cells) { expect(c.step, part).toBeGreaterThan(lastLiving); expect(c.step, part).toBeLessThanOrEqual(rec.goneSteps![1]); expect(c.shown, part).toBeUndefined(); }
+      for (const row of rec.rows.filter((r) => r.state !== 'gone')) for (const c of row.cells) expect(c.step, `${part} ${row.state}`).toBeLessThanOrEqual(lastLiving);
+      // the play's last state of the rules ends at the last living step: it is cut by the death
+      const spans = spansOf(rec.play.spans);
+      expect(spans[spans.length - 1]!.to, part).toBe(lastLiving);
+      if (rec.felledShown!.includes('frozen')) {
+        expect(rec.play.shownFrozen, part).toContain(lastLiving);
+        expect(rec.close?.[0], part).toBe('frozen');
+        expect(rec.closeSteps, part).toContain(lastLiving);
+        expect(rec.closeSteps!.filter((s) => s > lastLiving).length, part).toBeGreaterThan(1);
+      }
+    }
+    // every other record names no step after the play as `gone`
+    for (const { part, rec } of kept.filter((k) => k.rec.goneSteps === undefined)) expect(rec.rows.some((r) => r.state === 'gone'), part).toBe(false);
+    expect(felled.filter((k) => k.rec.felledShown!.includes('frozen')).map((k) => k.part)).toContain('body-la1-skull-banner-warchief');
+  });
+
+  it('a named elite has such sheets too: the record says what the strike of his card is (where the card has one) and who lays his ice, and the rows before and after the play hold no step of it', () => {
     const elites = kept.filter((k) => k.rec.play.form !== 'regular');
     expect(elites.map((k) => k.part)).toContain('body-la1-ironclad-captain');
     for (const { part, rec } of elites) {
-      expect((rec.strikeIs ?? '').length, part).toBeGreaterThan(0);
+      // a card with no strike has no strike to say (noStrike, above): its sheet lays no row of one
+      if (!noStrike(rec)) expect((rec.strikeIs ?? '').length, part).toBeGreaterThan(0);
+      else expect(rec.rows.some((r) => r.state === 'strike'), part).toBe(false);
       if ((rec.play.shownFrozen ?? []).length > 0) expect((rec.heldBy ?? '').length, part).toBeGreaterThan(0);
       const spans = spansOf(rec.play.spans), from = spans[0]!.from, to = spans[spans.length - 1]!.to;
       for (const row of rec.rows.filter((r) => !WHOLE.includes(r.state))) {

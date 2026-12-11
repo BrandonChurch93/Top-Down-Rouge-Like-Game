@@ -9,6 +9,11 @@
 //   --nth 3                         the pictures of that play (its place in the list above, from 0)
 //   --every 2                       a picture every second step (1 where none is given)
 //   --lead 12 --tail 12             so many steps before its tell and after its recovery too (the walk in and out)
+//   --after 70                      A BODY FELLED IN THE PLAY: so many steps after its last living step too (to the
+//                                   ride's end at most). The rules hold no such enemy any more; what the game draws
+//                                   there is the dead item the scene keeps of it, and the box stays round the place
+//                                   of the floor where its feet last stood (the camera may move on). Such a picture's
+//                                   record says `gone`. Refused where the body lives on after the last step shown.
 //   --follow 300x260:150:200        each picture cut to a box of that size round the enemy's feet (its feet that far
 //                                   from the box's left and top). Where none is given the box is ONE for the whole
 //                                   play: the window's part that holds the enemy's whole path and --margin px round it
@@ -44,8 +49,9 @@ const NTH = a.nth === undefined ? null : Number(a.nth);
 const EVERY = a.every === undefined ? 1 : Number(a.every);
 const LEAD = a.lead === undefined ? 0 : Number(a.lead), TAIL = a.tail === undefined ? 0 : Number(a.tail);
 const MARGIN = a.margin === undefined ? 160 : Number(a.margin);
+const AFTER = a.after === undefined ? 0 : Number(a.after);
 const FOLLOW = typeof a.follow === 'string' ? (([size, left, above]) => { const [w, h] = size.split('x').map(Number); return { w, h, left: Number(left), above: Number(above) }; })(a.follow.split(':')) : null;
-if (!(EVERY >= 1) || !(LEAD >= 0) || !(TAIL >= 0) || (FOLLOW && !(FOLLOW.w > 0 && FOLLOW.h > 0))) stop('--every, --lead, --tail take whole numbers; --follow takes WxH:left:above in px');
+if (!(EVERY >= 1) || !(LEAD >= 0) || !(TAIL >= 0) || !(AFTER >= 0) || (FOLLOW && !(FOLLOW.w > 0 && FOLLOW.h > 0))) stop('--every, --lead, --tail, --after take whole numbers; --follow takes WxH:left:above in px');
 const PACK_DIR = typeof a.pack === 'string' ? a.pack : 'out/work/giants/la6/pack';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/giants/regular-steps';
 if (!OUT.startsWith('out/')) stop('--out is a folder under out/');
@@ -60,6 +66,8 @@ const replay = JSON.parse(text);
 const rules = await openRules();
 /** id -> the steps it lives: { step, state, card, x, y } (x, y: px of the window from its left and top). */
 const lives = new Map();
+/** step -> the view of that step (L of the floor: its middle, its width and height), for a place of the floor after its body is gone (--after). */
+const views = new Map();
 let unequal = null, wrongShape = null;
 try {
   const { sim, data } = rules;
@@ -70,12 +78,13 @@ try {
   for (let s = 1; s <= replay.steps; s++) {
     run.step(by.get(s - 1) ?? []);
     const st = run.state, v = st.view;
+    if (AFTER > 0) views.set(s, { x: v.x, y: v.y, w: v.w, h: v.h });
     for (const e of st.enemies) {
       if (e.body !== a.look) continue;
       if (Math.abs((v.w / v.h) / (WIN.width / WIN.height) - 1) > SHAPE_SLACK) { wrongShape = `step ${s}: the view is ${v.w} L by ${v.h} L, the window ${WIN.width} px by ${WIN.height} px`; break; }
       const pxL = WIN.width / v.w;
       if (!lives.has(e.id)) lives.set(e.id, []);
-      lives.get(e.id).push({ step: s, form: e.form ?? null, tougher: e.tougher === true, state: e.act?.state ?? null, card: e.act?.card ?? null, shown: Array.isArray(e.shown) ? [...e.shown] : [], x: (e.pos.x - (v.x - v.w / 2)) * pxL, y: (e.pos.y - (v.y - v.h / 2)) * pxL });
+      lives.get(e.id).push({ step: s, form: e.form ?? null, tougher: e.tougher === true, state: e.act?.state ?? null, card: e.act?.card ?? null, shown: Array.isArray(e.shown) ? [...e.shown] : [], at: { x: e.pos.x, y: e.pos.y }, x: (e.pos.x - (v.x - v.w / 2)) * pxL, y: (e.pos.y - (v.y - v.h / 2)) * pxL });
     }
     if (wrongShape !== null) break;
   }
@@ -122,7 +131,16 @@ const play = plays[NTH];
 if (!play) stop(`the ride holds ${plays.length} plays of a card by the look, none numbered ${NTH}`);
 if (!existsSync(at(`${PACK_DIR}/la1/pack.json`))) stop(`no pack stands in ${PACK_DIR}`);
 const life = lives.get(play.id);
-const shown = [...life.slice(Math.max(0, play.at - LEAD), play.at), ...play.steps, ...life.slice(play.at + play.steps.length, play.at + play.steps.length + TAIL)];
+const living = [...life.slice(Math.max(0, play.at - LEAD), play.at), ...play.steps, ...life.slice(play.at + play.steps.length, play.at + play.steps.length + TAIL)];
+// AFTER ITS LAST LIVING STEP (--after): the rules hold no such enemy; the place of the floor where it last stood, in each later step's view
+const fell = life[life.length - 1];
+if (AFTER > 0 && living[living.length - 1].step !== fell.step) stop(`--after: enemy ${play.id} lives on to step ${fell.step}, after the last step shown (${living[living.length - 1].step}); it is for a body felled in the play`);
+const gone = [];
+for (let s = fell.step + 1; AFTER > 0 && s <= Math.min(replay.steps, fell.step + AFTER); s++) {
+  const v = views.get(s), pxL = WIN.width / v.w;
+  gone.push({ step: s, form: fell.form, tougher: fell.tougher, state: null, card: null, shown: [], gone: true, x: (fell.at.x - (v.x - v.w / 2)) * pxL, y: (fell.at.y - (v.y - v.h / 2)) * pxL });
+}
+const shown = [...living, ...gone];
 const taken = shown.filter((p, i) => i % EVERY === 0);
 // the one box of the whole play: the window's part that holds the path and the margin round it, kept inside the window
 const xs = shown.map((p) => p.x), ys = shown.map((p) => p.y);
@@ -181,16 +199,16 @@ try {
     if (shot.step !== p.step) throw new Error(`the page stands at step ${shot.step} where the rules' step ${p.step} was asked`);
     const name = `${String(p.step).padStart(6, '0')}.png`, bytes = pngBytes(shot.url);
     writeFileSync(at(`${OUT}/${name}`), bytes);
-    frames.push({ file: name, sha256: createHash('sha256').update(bytes).digest('hex'), step: p.step, state: p.state, card: p.card, shown: p.shown, feet: [R(p.x - box.x0), R(p.y - box.y0)], box: [box.x0, box.y0, box.w, box.h] });
+    frames.push({ file: name, sha256: createHash('sha256').update(bytes).digest('hex'), step: p.step, state: p.state, card: p.card, shown: p.shown, ...(p.gone ? { gone: true } : {}), feet: [R(p.x - box.x0), R(p.y - box.y0)], box: [box.x0, box.y0, box.w, box.h] });
   }
   if (errors.length) { failed = true; console.error(`regular steps: errors of the page: ${errors.join(' | ')}`); }
   if (outside.length) { failed = true; console.error(`regular steps: the page asked ${outside.length} addresses outside this machine`); }
   writeFileSync(at(`${OUT}/STEPS.json`), `${JSON.stringify({
     what: 'A regular\'s card at play, step by step: the dev page\'s own pixels (the game playing the ride, served from the source: NOT THE BUILD), cut in the page; the state of each step is the rules\' word of that enemy.',
-    again: `node src/world/bodies/big/dev/regular-steps.mjs --replay ${a.replay} --window ${a.window} --look ${a.look} --nth ${NTH} --every ${EVERY} --lead ${LEAD} --tail ${TAIL}${FOLLOW ? ` --follow ${a.follow}` : ` --margin ${MARGIN}`} --pack ${PACK_DIR} --out ${OUT}`,
+    again: `node src/world/bodies/big/dev/regular-steps.mjs --replay ${a.replay} --window ${a.window} --look ${a.look} --nth ${NTH} --every ${EVERY} --lead ${LEAD} --tail ${TAIL}${AFTER > 0 ? ` --after ${AFTER}` : ''}${FOLLOW ? ` --follow ${a.follow}` : ` --margin ${MARGIN}`} --pack ${PACK_DIR} --out ${OUT}`,
     replay: { file: a.replay, sha256: createHash('sha256').update(text).digest('hex'), steps: replay.steps, playedAgainEqual: true },
-    window: { name: a.window, width: WIN.width, height: WIN.height }, look: a.look, play: { nth: NTH, of: plays.length, enemy: play.id, form: play.form, tougher: play.tougher, card: play.card, spans: spans(play), shownFrozen: iced(play).map((p) => p.step) },
-    every: EVERY, lead: LEAD, tail: TAIL, browser: version, drawing, packs: loaded.entered, frames,
+    window: { name: a.window, width: WIN.width, height: WIN.height }, look: a.look, play: { nth: NTH, of: plays.length, enemy: play.id, form: play.form, tougher: play.tougher, card: play.card, spans: spans(play), shownFrozen: iced(play).map((p) => p.step), ...(AFTER > 0 ? { lastLivingStep: fell.step, felledShown: fell.shown } : {}) },
+    every: EVERY, lead: LEAD, tail: TAIL, ...(AFTER > 0 ? { after: AFTER } : {}), browser: version, drawing, packs: loaded.entered, frames,
   }, null, 1)}\n`);
   say(`${frames.length} pictures in ${OUT}, with STEPS.json; packs entered ${loaded.entered.join(', ')}; ${version}, ${drawing}`);
   await context.close();
