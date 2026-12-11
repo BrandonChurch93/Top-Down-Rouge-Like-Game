@@ -2,6 +2,48 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 133: the fifty-fourth sweep, five lines' pass of the second set: 3 of 5 stood, none held, one named (Dec 11, 2026, 2:33 PM MT, clock read)
+
+Head: agent/elites-sweep 9b2e40f244770cfd324bd505a66229ba2696efec (tree 8959c0b3, parent d5b68044; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts, +6, a note at its head alone: no test and no file of src).
+Pushed and read back at GitHub. Free disk 6354 MB.
+
+MEASURED on that head (2:31 PM to 2:31 PM): the fast folder with tests/engine-math.test.ts (real-loop and
+soak files left out) 66 files, 3328 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs
+--check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak files, the whole
+npm test, the build, tests/lands.
+
+THE SWEEP. Seed 54, 2:26:50 PM to 2:29:30 PM, alone: 5 changes of the second set that no sweep had made (1
+of play.ts, 4 of cards.ts), one on each line that still had one, 2 caught, 3 stood, none without an end.
+Caught, by operator: a "!" dropped after "&&" 1 of 1; " ?? " to " || " 0 of 3; a "Math.abs(" dropped 1 of 1.
+The four files equal to the kept copies by cmp after it, no vitest left running. It used up its pass.
+
+CHANGE NOTHING, two. Each STATED by reading and by the probe of ELITES 126 (no test; the same 128 hashes
+with each as without):
+- " ?? " to " || " where the left side is a number that is nought either way or a thing: cards.ts l.621
+  ("ends: m.ends ?? 0"), l.690 ("ridge: c.ridge ?? null").
+
+NOT HELD, one, named: cards.ts l.689, `build`, "whole: c.whole ?? c.acts.some(...)" with "||". The two part
+only for a card that says `whole: false` over a mark that hurts: the undo the note at `whole` offers ("To
+undo for one card: `whole: false` on it") would be lost. No card names `whole` (MEASURED: grep of cards.ts
+finds the word in the type, the two notes and `build` alone), and `build` is not handed a card from outside,
+so no test of my folder can reach it. The probe gave the same 128 hashes with it.
+
+No fault of the game read in this sweep.
+
+TALLY, sweeps 8 to 54 (ELITES 132's figures and this sweep's): 1,262 changes, 1,029 caught, 2 did not end,
+231 stood: 93 held, 130 change nothing, 8 named and not held; beside them 2 made by hand, held. 1,518 rows.
+
+THE TOOL'S COUNT at seed 55, read on agent/elites-sweep, 54 written into the tool as a pass's end: cards.ts
+15 changes on 3 lines; play.ts, reads.ts, way.ts none. They are the last of the second set, on three lines
+of cards.ts `build` (l.621, l.689, l.690): fourteen of " ?? " to " || " and the outer ".some(" of `whole`.
+
+THE TOOL IS MENDED for them (scratch, committed nowhere): a pass makes one change a line, which would be
+five sweeps of three; with EVERY=1 a sweep makes every change left of a file, each alone, in the order of
+the file. Sweep 55 is that one.
+
+Every git of this head and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 132: the fifty-third sweep, the end of the new pass of the second set: 4 of 13 stood, 1 held (Dec 11, 2026, 2:26 PM MT, clock read)
 
 Head: agent/elites-sweep d5b680446c28f343c8d9771badcba720b12b0921 (tree e7aa788d, parent 1d705f93; one file,
