@@ -7,13 +7,21 @@
 // the body's own place, of a bearing's y or of the rider's x changed nothing a test read: these stand off both.
 // Four of the thirteen change nothing while a fact of the data or of the module holds; the two facts of the
 // cards are held at the foot, so that a card that ends one says so here.
+// A SECOND SWEEP (seed 2, Dec 10, 2026: thirty-nine changes, nine stood) is held from "the second sweep" down:
+// two more edges of a range, the tick a cooldown ends (for the band and for the card), a way round a snag on a
+// bearing off the x axis, a body of no cards, and the bag after a staff breaks. Its HUD part beside a shape
+// is held where the window's cases are (./cards-window.test.ts, `windowCases`). Two of its nine change
+// nothing: `spentBefore` asks the bag for a landed group "m.ends > 0 &&" and the bag is given a key of a group
+// above 0 alone (`tend`, "rec.g > 0"; the stopped shot's, "g > 0"), STATED by reading; `bodyOf` takes an item
+// with a shown name AND a land, and every body of a land's bestiary bears both (held at the foot).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
-import { eliteTrimMeasures } from '../../../../src/data/index';
-import type { Vec } from '../../../../src/sim/contract/index';
-import { births, eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
+import { addHazard } from '../../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyHit, Vec } from '../../../../src/sim/contract/index';
+import { births, eliteBand, eliteCards, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index';
-import { half, loopBound, makeEliteBed, NEVER, start } from './bed';
+import { half, loopBound, makeEliteBed, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
 
 /** A test of this file reads the data's views through a bed: the rule's least for one that reads a carried file. */
@@ -250,5 +258,181 @@ describe('what a line of the hand leans on', () => {
       }
     }
     expect(marks).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+// THE SECOND SWEEP (seed 2).
+
+describe('the second sweep: two more edges of a range (ENEMIES-elites.md l.450, l.518)', () => {
+  // "Rider within 3.10 L" (l.450), "Rider within 2.60 L" (l.518): the same word as every other range. `d` is
+  // all these two read of the rider's place.
+  it.each([
+    'Chain-Snare Orbit, Huntsman of the Glade',
+    'Judgement Halberd-Cross, Judicator of the Gate',
+  ])('%s is asked with the rider AT its range, and not a hair past it', (heading) => {
+    const n = num(heading);
+    for (const veteran of [false, true]) {
+      const bed = makeEliteBed(eliteOf(heading), false, veteran);
+      const card = cardOf(bed, heading);
+      const lock = lockOf({ x: 0, y: 0 }, { x: n('range_L'), y: 0 });
+      expect(card.when(lookOf(bed, n('range_L'), lock)), veteran ? 'a veteran' : 'plain').not.toBeNull();
+      expect(card.when(lookOf(bed, justPast(n('range_L')), lock)), veteran ? 'a veteran' : 'plain').toBeNull();
+    }
+  }, LIMIT_MS);
+});
+
+describe('the second sweep: the tick a cooldown ends (ENEMIES-elites.md l.67; l.450, \"`Cooldown` 4.40 s after Recovery\")', () => {
+  it('a card whose \"When\" holds begins ON the tick its cooldown ends: not on the tick before, and not a tick late', () => {
+    const heading = 'Chain-Snare Orbit, Huntsman of the Glade';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(half(n('range_L')), 0);
+    const at = bed.cards.findIndex((c) => c.heading === heading);
+    const bag = bed.bag();
+    // A count of the test, not of the game: the cooldown ends this many ticks from now.
+    const AHEAD = 3;
+    const ends = bed.state.clock.tick + AHEAD;
+    bag.cds = bag.cds.map((_, i) => (i === at ? ends : NEVER));
+    bed.step(AHEAD - 1, () => expect(bag.card, `the tick ${bed.state.clock.tick}, before the cooldown's end`).toBe(-1));
+    bed.step();
+    expect(bed.state.clock.tick).toBe(ends);
+    expect(bag.card, 'the card is begun on the tick its cooldown ends').toBe(at);
+    expect(bed.e.act?.since, 'and its tell is said from that tick').toBe(ends);
+  }, LIMIT_MS);
+
+  it('the Houndmaster holds his band \"when both moves are on cooldown\" (l.67), and is the module\'s ON the tick one\'s cooldown ends', () => {
+    // The line the sweep changed (../../../../src/sim/enemies/elites/play.ts `ready`): a card is ready from
+    // the tick its cooldown ends on. The host lets no card start (the land's count is full), so the move that
+    // is ready is held and what the hand says of the body is all that shows it.
+    const name = 'Houndmaster';
+    const band = eliteBand(name);
+    expect(band, `${name} holds a band`).not.toBeNull();
+    const bed = makeEliteBed(name);
+    bed.rider(-half(band!.from + band!.to), 0);
+    bed.may = false;
+    const bag = bed.bag();
+    // A count of the test, not of the game: the cooldown ends this many ticks from now.
+    const AHEAD = 3;
+    const ends = bed.state.clock.tick + AHEAD;
+    bag.cds = bag.cds.map((_, i) => (i === 0 ? ends : NEVER));
+    bed.step(AHEAD - 1, () => expect(bed.says, `the tick ${bed.state.clock.tick}: both on cooldown, he holds the band`).toBe('busy'));
+    bed.step();
+    expect(bed.state.clock.tick).toBe(ends);
+    expect(bed.says, 'a move is ready: the module takes him').toBe('free');
+    expect(bag.card, 'and it is held, not begun').toBe(-1);
+  }, LIMIT_MS);
+});
+
+describe('the second sweep: a way round the Wolf\'s Briar Snag on a bearing off the x axis (ENEMIES-elites.md l.111)', () => {
+  // ./patches.test.ts holds the way round with the rider on the ground's x, where the two sides of the snag
+  // differ in y alone. Here the last lunge is locked up the ground's y, and on its diagonal: the two sides lie
+  // ACROSS that bearing, each with the gap asked of the field on its own side and the rim on the same side.
+  const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+  const n = num(heading);
+  type Field = { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+  interface Snag { centre: Vec; u: Vec }
+  /** One play of the card with the rider at `rider`: the snags it laid, each with the bearing locked as it was first seen. */
+  const ride = (rider: Vec, o: { taken?: (p: Vec) => boolean; setup?: (bed: EliteBed) => void } = {}): Snag[] => {
+    const bed = makeEliteBed(eliteOf(heading));
+    const field = bed.ctx.modules.field as Field;
+    const was = field.freePlace;
+    const taken = o.taken;
+    if (taken) field.freePlace = (_s, _c, p, r) => (taken(p) ? { x: p.x + r + r, y: p.y + r + r } : p);
+    try {
+      bed.rider(rider.x, rider.y);
+      o.setup?.(bed);
+      const seen = new Map<number, Snag>();
+      const note = (): void => {
+        for (const h of bed.hazards()) {
+          if (h.own['form'] !== 'patch' || seen.has(h.id) || h.shape.kind !== 'circle') continue;
+          const lock = bed.bag().lock!;
+          seen.set(h.id, { centre: { x: h.shape.x, y: h.shape.y }, u: { x: lock.ux, y: lock.uy } });
+        }
+      };
+      const at = start(bed, heading);
+      note();
+      runOut(bed, at, note);
+      return [...seen.values()];
+    } finally {
+      if (was) field.freePlace = was;
+      else delete field.freePlace;
+    }
+  };
+  const d = half(n('rangeFrom_L') + n('range_L'));
+
+  it.each([
+    ['up the ground\'s y', { x: 0, y: d }],
+    ['on the diagonal', { x: d * Math.SQRT1_2, y: d * Math.SQRT1_2 }],
+  ] as [string, Vec][])('the rider %s: one open side is enough; a solid on one side and a damage shape near the other rim, or a solid on both, leave no snag', (_name, rider) => {
+    const laid = ride(rider);
+    expect(laid.length, 'in the open the last stop leaves its snag').toBe(1);
+    const open = laid[0]!;
+    expect(Math.abs(open.u.y), 'the bearing leaves the ground\'s x').toBeGreaterThan(half(1));
+    const r0 = half(n('snagDiameter_L'));
+    const beside = (side: number, far: number): Vec => ({ x: open.centre.x - side * open.u.y * far, y: open.centre.y + side * open.u.x * far });
+    const sideOf = (p: Vec): number => -(p.x - open.centre.x) * open.u.y + (p.y - open.centre.y) * open.u.x;
+    /** A solid that takes the ground from the snag's rim outward on one side. */
+    const solid = (side: number) => (p: Vec): boolean => sideOf(p) * side > r0;
+    /** A mark of another body that hurts, a point's width, this far outside the rim on one side. */
+    const mark = (side: number, gap: number) => (bed: EliteBed): void => {
+      addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Hit', phase: 'live', shape: { kind: 'circle', ...beside(side, r0 + gap), r: 0 }, liveAt: 0, endAt: NEVER, once: true, own: {} });
+    };
+    for (const side of [1, -1]) {
+      expect(ride(rider, { taken: solid(side) }).length, `a solid on side ${side}`).toBe(1);
+      expect(ride(rider, { setup: mark(side, half(n('snagToDamage_L'))) }).length, `a mark near the rim of side ${side}`).toBe(1);
+      expect(ride(rider, { taken: solid(side), setup: mark(-side, half(n('snagToDamage_L'))) }).length, `a solid on side ${side}, a mark near the other rim`).toBe(0);
+      expect(ride(rider, { taken: solid(side), setup: mark(side, half(n('snagToDamage_L'))) }).length, `a solid and a mark both on side ${side}, the other open`).toBe(1);
+    }
+    expect(ride(rider, { taken: (p) => solid(1)(p) || solid(-1)(p) }).length, 'a solid on both sides').toBe(0);
+  }, LIMIT_MS);
+});
+
+describe('the second sweep: what a line of the hand leans on', () => {
+  it('the hand plays a named elite whose body holds cards, and no other: not one with a walker\'s body, not one of a body the catalogue does not know', () => {
+    const bed = makeEliteBed('Ironclad Captain');
+    expect(elites.plays(bed.e)).toBe(true);
+    const walker = bed.regular(off(bed.e.radius).x, off(bed.e.radius).y);
+    expect(elites.plays(walker), 'a walker').toBe(false);
+    const dressed: Enemy = { ...walker, form: 'namedElite' };
+    expect(elites.plays(dressed), 'a named elite with a walker\'s body: the catalogue knows it, and it holds no card').toBe(false);
+    expect(elites.plays({ ...dressed, body: 'no.body.of.the.catalogue' as DataId }), 'a named elite of no known body').toBe(false);
+  }, LIMIT_MS);
+
+  it('a staff broken in its tell: the bag keeps no record of a mark of that cast (l.542, \"cancels immediately\")', () => {
+    // `shatter` spends the cast's marks and drops their records. As the cards stand no other cast's mark is
+    // in the bag when a staff breaks, so no ride differs by which records go; the bag is read here.
+    const heading = 'Resonant Chime-Staff, Chime Caller';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    const card = bed.cards[start(bed, heading)]!;
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    bed.step(half(card.acts[0]!.tell));
+    expect(bed.keys().st).toBe('tell');
+    const staff = bed.state.enemies.find((o) => o.form === 'part' && o.parent === bed.e.id && !o.gone);
+    expect(staff, 'the staff is planted').toBeDefined();
+    const cast = bed.bag().cast;
+    const ofCast = (): number => bed.bag().hz.filter((rec) => rec.cast === cast).length;
+    expect(ofCast(), 'the arc of the tell is in the bag').toBeGreaterThan(0);
+    const hit: EnemyHit = { enemyId: staff!.id, amount: staff!.maxHp, crit: false, weapon: 'test.weapon' as DataId };
+    expect(elites.partHit!(bed.state, bed.ctx, bed.e, staff!, staff!.maxHp, hit, bed.host)).toBe(staff!.maxHp);
+    expect(bed.keys().st).toBe('recover');
+    expect(ofCast(), 'none of the broken cast is left').toBe(0);
+    expect(bed.hazards().filter((h) => h.phase !== 'spent').length, 'and no mark of it stands').toBe(0);
+  }, LIMIT_MS);
+
+  it('every body of a land\'s bestiary bears a shown name and a land', () => {
+    // ../../../../src/sim/enemies/elites/play.ts `bodyOf` takes an item with both; one with a name and no land
+    // would be a body of no land to every line that asks its land (the walker a rally links, a summon's child).
+    let bodies = 0;
+    for (const [group, list] of Object.entries(catalogue)) {
+      if (!/^Bestiary \/ LA\d/.test(group)) continue;
+      for (const [id, item] of Object.entries(list.items)) {
+        bodies += 1;
+        expect(Boolean(item?.['Shown name']?.raw), `${id} bears a shown name`).toBe(true);
+        expect(Boolean(item?.['Land']?.raw), `${id} bears a land`).toBe(true);
+      }
+    }
+    expect(bodies).toBeGreaterThan(0);
   }, LIMIT_MS);
 });
