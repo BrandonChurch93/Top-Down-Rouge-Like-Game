@@ -136,6 +136,28 @@ const OUTER = TRIM.n('trimOuter_L');
 const AFTER = ticksOf(TRIM.n('trimAfter_s'));
 const TELL = ticksOf(TRIM.n('trimTell_s'));
 const LIVE = ticksOf(TRIM.n('trimStrike_s'));
+/**
+ * THE WAIT FOR A LATER SNARE (row O3108, the keeper's, at the merge of main of Dec 11, 2026; the clause it
+ * narrows is one of row O3013's). A veteran's Snare is its disk
+ * and its ring (src/sim/enemies/elites/cards.ts: the echo is a mark of the card's one act), and a card whose
+ * shape does not lie whole in the window does not begin (ENEMIES-behaviours.md l.37; play.ts, `inFull`). So a
+ * Countess whose knight stands OVER her first disk may make no second Snare before she withdraws, and that is
+ * the gate and no fault: MEASURED Dec 11, 2026 on that merge, seed 20261202, the row 0.67 on the window wide:
+ * the first Snare is told at tick 145 as before the merge; the knight's own fireball strikes her at ticks
+ * 714, 1853, 2322 and 2523 and each strike carries her a little way from him down the window; from each of
+ * her places the ring of a Snare locked toward him lay over the window's lower edge with the paint's outset
+ * on every tick she stood ready (nearest at tick 2255, by less than a twentieth of an L); she made the
+ * Ring-Volley eight times and withdrew at tick 2701, one Snare made. Before the merge no fireball moved her
+ * and the window, growing from its row, held the ring of her second Snare at tick 1505.
+ *
+ * What is counted, so that a Snare she could have begun and did not is still said: `open`, the ticks after
+ * the last Snare of the ride on which the card could begin again by the data's own times (its recovery and
+ * its cooldown after the disk's end, in the ticks she was not held) and the ring of a Snare locked from her
+ * place toward the knight would lie whole in the window. The reading is this file's own (./elite-ride.ts,
+ * wholeIn), not the hand's. It counts a tick she spends in her other card too: that errs toward saying so.
+ */
+const AHEAD = eliteNumber(SNARE, 'ahead_L');
+const AGAIN = ticksOf(eliteNumber(SNARE, 'recovery_s')) + ticksOf(eliteNumber(SNARE, 'cooldown_s'));
 /** Where the knight stands to the disk's middle, and how near his place is near enough: parts of the card's own lengths. */
 /**
  * The rim: the middle of the part of the ring's band in which his hurt circle is clear of the disk, so that
@@ -238,6 +260,10 @@ interface Ride {
   stray: number;
   /** Her tells from her arrival on, counted by the attack's name and the beat's class. */
   tells: Record<string, number>;
+  /** The tick the rules told that she withdrew (`eliteWithdrawn`), or null. */
+  withdrew: number | null;
+  /** THE WAIT FOR A LATER SNARE, above: the ticks on which she could have begun one whose ring the window held whole. */
+  open: number;
 }
 
 /**
@@ -270,7 +296,7 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
   const { level } = at;
   const { sim, bed, cap, turned } = begin(at, seed, win === 'wide' ? WIDE : undefined, zoom ?? undefined);
   const state = sim.state;
-  const out: Ride = { seed, level, way, win, zoom, steps: 0, end: 'level', held: [], arrived: -1, veteran: false, snares: [], classes: [], hits: [], stray: 0, tells: {} };
+  const out: Ride = { seed, level, way, win, zoom, steps: 0, end: 'level', held: [], arrived: -1, veteran: false, snares: [], classes: [], hits: [], stray: 0, tells: {}, withdrew: null, open: 0 };
   const seen = new Set<number>();
   let id = -1;
   /** Her Enemy.stunUntil as the step before left it: what her own move reads this tick (A HOLD ON HER, above). */
@@ -310,6 +336,7 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
         out.arrived = tick;
         out.veteran = e.veteran === true;
       }
+      if (e.type === 'eliteWithdrawn' && e.id === id) out.withdrew = tick;
       if (e.type === 'attackBeat' && e.id === id && e.beat === 'tell') {
         const said = `${e.attack}, ${e.class}`;
         out.tells[said] = (out.tells[said] ?? 0) + 1;
@@ -373,6 +400,12 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
         end = 'snares';
         break;
       }
+    }
+    // THE WAIT FOR A LATER SNARE (above): a tick on which the card could begin again and the window held its ring whole.
+    if (her !== undefined && now !== undefined && now.over && unheld(out, now.ended, tick) >= AGAIN) {
+      const to = { x: state.rider.pos.x - her.pos.x, y: state.rider.pos.y - her.pos.y };
+      const d = Math.hypot(to.x, to.y);
+      if (d > 0 && wholeIn(state, her.pos.x + (to.x / d) * AHEAD, her.pos.y + (to.y / d) * AHEAD, OUTER)) out.open += 1;
     }
     if (her === undefined) {
       end = 'gone';
@@ -530,16 +563,28 @@ describe(`THE GATE'S TWO BRANCHES on the window ${WIDE_NAME}, ${VETERAN.level} (
   });
 
   describe.each(SEEDS)('$name', ({ seed }) => {
-    it('at every row she arrives in veteran trim and lives when each ring is due; OVER meets the Snares this file rides to, UNDER at least the one he rides under', () => {
+    it('at every row she arrives in veteran trim and lives when each ring is due; OVER meets the Snares this file rides to, or she withdrew with the gate shut through her whole wait; UNDER at least the one he rides under', () => {
       for (const zoom of ROWS) {
         const [o, u] = [over(seed, zoom), under(seed, zoom)];
         for (const r of [o, u]) expect(r.veteran, `${rowName(zoom)}, ${r.way}: veteran`).toBe(true);
-        expect(o.snares.length, rowName(zoom)).toBe(TIMES);
+        // Row O3108, at the merge of main (THE WAIT FOR A LATER SNARE, above): a ride short of the Snares is one
+        // she withdrew from, a Snare made, with no tick on which she could have begun another whose ring the
+        // window held; one such tick with no Snare is red. Before it the clause asked the count alone, and was
+        // red on the gate's own work. MEASURED Dec 11, 2026: seed 20261202, the row 0.67: one Snare, told at tick
+        // 145; his fireball struck her at ticks 714, 1853, 2322 and 2523; she withdrew at tick 2701; no such tick.
+        if (o.snares.length !== TIMES) {
+          expect(o.snares.length, `${rowName(zoom)}, over: a Snare was made`).toBeGreaterThan(0);
+          expect(o.withdrew, `${rowName(zoom)}, over: short of the Snares only where she withdrew`).not.toBeNull();
+          expect(o.open, `${rowName(zoom)}, over: the ticks of her wait on which a later Snare's ring lay whole in the window`).toBe(0);
+        }
         for (const s of o.snares) expect(s.lived, `${rowName(zoom)}, over: she lives when the ring of the Snare of tick ${s.told} is due`).toBe(true);
         expect(u.snares.length, rowName(zoom)).toBeGreaterThan(0);
         // Row O3013: a later Snare of the UNDER ride that its count of steps cut before the due tick says nothing; one cut any other way does.
         u.snares.forEach((s, i) => expect(s.lived ?? (i > 0 && u.end === 'steps'), `${rowName(zoom)}, under: she lives when the ring of the Snare of tick ${s.told} is due`).toBe(true));
       }
+      // THE FLOOR of that turn: the rows at which OVER meets the Snares are more than the rows it falls short at.
+      const met = ROWS.filter((zoom) => over(seed, zoom).snares.length === TIMES);
+      expect(met.length, `the rows at which OVER meets the Snares, of ${ROWS.map(rowName).join(', ')}`).toBeGreaterThan(ROWS.length - met.length);
     });
 
     it('the gate, at every row: a ring is told where it lies whole in the window on the tick it is due, and only there, both ways', () => {
