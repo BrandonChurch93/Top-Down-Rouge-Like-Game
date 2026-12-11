@@ -2,6 +2,20 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 6:13 AM MT: THE METHOD'S SHARE IS 0 (its owner's pick, 5:57 AM MT): the light of the computer's first level ridden anew at it
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+The light stays a WORKING LOOK, NOT offered (fb48, fb50). No file of src/, no test, no setting moved; src/data/MANIFEST.json does not move; no ride stored. The figures are my page's by his tool, STATED until a test holds them.
+
+- THE EFFECTS PAINTER'S WORD (5:57 and 6:08 AM MT): the method's share of the tick is 0, a term of the tool from his head 72872316a2fe81924b5ca302bde942a7a2281723 (`reduce --share`, `measure --beside`, term k). HIS PAGE on the window of the block below (la1-1, steps 11044 to 11223, the computer), his head over main 567ee9a4: 51,330 px = 2.352 at the share 0; 45,880 = 2.102 at 0.5; 51,070 = 2.34 at 1. MY PAGE: 51,650 at 0 and 45,980 at 0.5. So at one share the two pages stand 320 and 100 px apart (three blocks and one): the share was the cause, and what is left is the trees and my local pack.
+- WHY THE SHARE MOVES IT (his reading, not proven; the lines read by me): the app draws at whatever share its loop leaves (src/app/frame-clock.ts l.70 to l.73: `alpha = does.step(frameS)`), so no share is the game's own; a half lays every eased thing at the mean of two ticks' places.
+- MY FIRST LEVEL AT THE SHARE 0 (replays/la1-1-death.json, steps 13240 to 13419, the computer, blocks of 10 CSS px; 5:54 to 6:11 AM MT, alone, niced, one way at a time; his tool at bc93e05a, which says no share in its facts: the share stands in my film's own facts, `out/work/flash/guide-wide-first-s0/FACTS-<word>.json`). By the place, px in one field and the share of the bar; in brackets the same window at the share 0.5 (the block of 4:26 AM MT):
+  NO LIGHT 50,840 px, 2.330 (2.238); THE LIGHT OF RULE 28 66,160 px, 3.032 (2.912); OFFER f, the light up to the painting 45,310 px, 2.076 (2.052); OFFER h, a darker field and the light up to the painting 42,490 px, 1.947 (1.955). The most flashes of a block 9, 11, 9, 9; the worst second from step 13360 in each. At blocks of 20 CSS px: 14,400 / 23,600 / 12,400 / 11,200 px.
+- WHAT IT SAYS, not a ruling: the order of the four is the same at both shares (rule 28 over no light; f and h under it), and every figure is over the guide's bar with no light of mine at all, as the effects painter's own records say of the game as it stands.
+- TOOLS THAT MOVED: `flash-guide.sh` reads the share from the tool's own term (`terms --term SHARE_OF_TICK`), hands it to the film and to the tool's `reduce --share`; `SHARE=` and `BESIDE=yes` ride and measure another share beside the method's.
+- NOT DONE at this stamp: the same four on HIS window with the tool at 72872316 (running); the Bridge, the iPad and the phones at the share 0. NOT RUN: any test, the whole npm test, a build. Free disk 2,655 MB at 6:12 AM MT.
+
 ## Dec 11, 2026, 5:36 AM MT: THE ONE METHOD ON THE EFFECTS PAINTER'S OWN WINDOW: my page and his do not yet give one number
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
