@@ -47,7 +47,9 @@
 //   (d) CONTROL  in a window that has its keyboard (not a touch window: src/app/core.ts l.1338), the Pause of
 //            a page that holds the claim draws the legend: the pair of RESUME and one pair more at the least;
 //   (d) OWED there the old page draws no cap of the key that resumes and no legend word of RESUME; the other
-//            pairs are the ones a page that holds the claim draws, each as far across as there;
+//            pairs are the ones a page that holds the claim draws, the same caps and words in their order
+//            (not how far across: since Dec 11, 2026 the old page is laid from the Pause's file composed with
+//            the room under the banner, src/ui/binders/g2/banner-room.ts, and the holder's from the calm file);
 //   (d) touch    in a touch window told of a keyboard (`setAttached`) the old page draws no pair of RESUME.
 // MEASURED on the scaffold builder's 249cff96 (agent/signs-b-b319; the head under this file), Dec 11, 2026:
 //   (c) 2 red in all four windows: LEAVE opens the Leave prompt (SAVE AND LEAVE dead, END THE RUN live), END THE
@@ -279,7 +281,11 @@ describe('row O2870: the Pause of a page that lost the profile to another page',
       const old = legend(at.core);
       expect(old.filter((pair) => pair.word === RESUMES), `no legend word "${RESUMES}"`).toEqual([]);
       expect(old.filter((pair) => pair.cap === key), `no cap "${key}"`).toEqual([]);
-      expect(old, 'the other pairs: the same caps and words, each as far across').toEqual(calm.filter((pair) => pair.word !== RESUMES));
+      // The old page is laid from the Pause's file composed with the room under the banner (src/ui/binders/g2/
+      // banner-room.ts), the holder's page from the calm file: where a pair stands is each file's composer's. That
+      // no pair moves into the place of the one left out is held on the files (tests/app/legend-pair-shut.test.ts (1)).
+      const said = (pairs: Pair[]): string[] => pairs.map((pair) => `${pair.cap} ${pair.word}`);
+      expect(said(old), 'the other pairs: the same caps and words, in their order').toEqual(said(calm.filter((pair) => pair.word !== RESUMES)));
     }, RIDES_LOOP_MS);
   }
 });

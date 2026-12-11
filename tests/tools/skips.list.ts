@@ -614,6 +614,14 @@
 // tests of the Pause are his (the binders of the Pause and of the prompts' lines); for the Victory "G2 or G3,
 // to be read on the red" (screens helper 2 or 3). The room under the banner takes the marks and the rows out.
 //
+// LIFTED (Dec 11, 2026, 5:43 AM MT, screens helper 2, in the sha of the cure of rows O3033 and O2870 (b) and of the
+// Pause's half of O3019: the Pause under a trouble is laid from a file composed with the room under the banner,
+// src/ui/binders/g2/banner-room.ts and pipeline/compose/banner_room.py; by floor reader 8's yes of 4:56 AM MT):
+// the `it.fails` of tests/app/banner-over-frame.test.ts is a plain test and its row is out. One place, eight
+// tests. Of tests/app/banner-over-head.test.ts the two places STAY, each for the Victory alone now (the first two
+// tests, the second four): on the Pause both clauses are plain tests. The Victory's (and the place of
+// tests/app/banner-over-victory-frame.test.ts, row O3042) are screens helper 2's next piece.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 //
@@ -629,7 +637,6 @@
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
-  { file: 'tests/app/banner-over-frame.test.ts', how: 'it.fails', name: '${window}: under "${words(SAYS[trouble]!)}": OWED (row O3033): the banner stands outside the panel: its plate meets no piece of the panel\'s frame', owner: 'screens_app_builder', lifts: 'row O3033, with row O3019: the room under the banner is owed by the composer of the Pause\'s panel (the lead\'s sb43 and fr8r192; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },
   { file: 'tests/app/banner-over-head.test.ts', how: 'it.fails', name: 'OWED 1 (row O3019), ${screen}, ${window}: no word of the prompt has its ink under the banner', owner: 'screens_helper_2', lifts: 'row O3019 of the keeper\'s list (the save\'s banner over a prompt\'s head word and crest): the room under the banner in the composed forms of the Pause and the Victory takes the mark and the row out' },
   { file: 'tests/app/banner-over-head.test.ts', how: 'it.fails', name: 'OWED 2 (row O3019), ${screen}, ${window}: no piece of the prompt\'s crest lies under the banner', owner: 'screens_helper_2', lifts: 'row O3019 of the keeper\'s list (the save\'s banner over a prompt\'s head word and crest): the room under the banner in the composed forms of the Pause and the Victory takes the mark and the row out' },
   { file: 'tests/app/banner-over-victory-frame.test.ts', how: 'it.fails', name: '${window}: under "${words(SAYS[trouble]!)}": OWED (row O3042): the banner stands outside the panel: its plate meets no piece of the Victory\'s frame', owner: 'screens_app_builder', lifts: 'row O3042, beside rows O3033 and O3019: the room under the banner is owed by the composer of the Victory\'s panel (the lead\'s sb43; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },

@@ -30,6 +30,13 @@
 //   OWED 2 red in all four windows on both screens.
 // Each red is an expected fail with its row in tests/tools/skips.list.ts. The cure is the composer's of the two
 // panels (room under the banner in the carried forms); the banner's law is ruled to stay (the lead's sb43).
+// CURED ON THE PAUSE (Dec 11, 2026, the second screens' helper, by the floor reader's yes of 4:56 AM MT): the
+// Pause under a trouble is laid from a file composed with the room under the banner and the banner in it
+// (src/ui/binders/g2/banner-room.ts `ROOMED`; pipeline/compose/banner_room.py). On a screen of `ROOMED` OWED 1
+// and OWED 2 are plain tests and their rows are out, and the CONTROL no longer asks that the prompt is not
+// moved: THE ROOM UNDER THE BANNER IS NOW THE PANEL'S OWN. It keeps the PRESENCE: the same words, each as often,
+// and as many pieces of the crest as on the calm page, so a cure that drops a word of the prompt stays red.
+// The Victory is not in `ROOMED` yet: there every clause stands as it stood, red with its row.
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -37,6 +44,7 @@ import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { firstRideStart } from '../../src/sim/index';
+import { ROOMED } from '../../src/ui/binders/g2/banner-room';
 import { SAYS } from '../../src/ui/binders/save_notices';
 import type { Item } from '../../src/ui/compose';
 import { BANNER_PART } from '../../src/ui/save-banner';
@@ -60,11 +68,13 @@ type Screen = (typeof SCREENS)[number];
 const isCrest = (part: string): boolean => part === 'panel.crest' || part === 'seal' || part.startsWith('seal.');
 /** The painter sets a word and a piece on whole pixels: two edges nearer than one are held as one edge (the test's own number). */
 const ONE_PX = 1;
+/** The screens laid under a trouble from a file composed with the room under the banner: cured (the head of this file). */
+const cured = (screen: Screen): boolean => (ROOMED as readonly string[]).includes(screen);
 /**
  * WHERE OWED 1 IS RED TODAY (MEASURED on 42bdfe3a; the head of this file): the windows in which a word of the
- * screen has its ink under the banner. In every other window the clause is a plain test.
+ * screen has its ink under the banner. In every other window, and on a cured screen, the clause is a plain test.
  */
-const WORD_UNDER: Record<Screen, readonly string[]> = { pause: ['phoneSideways'], victory: ['phoneUpright', 'phoneSideways'] };
+const WORD_UNDER: Record<Screen, readonly string[]> = { pause: [], victory: ['phoneUpright', 'phoneSideways'] };
 
 type Rect = Item['rect'];
 const foot = (r: Rect): number => r.y + r.height;
@@ -154,6 +164,13 @@ describe('a prompt under the save\'s banner: its head word and its crest stand c
         expect(under.after, 'pieces of the prompt painted over the banner').toBe(0);
         expect(under.words.length).toBeGreaterThan(0);
         expect(under.crest.length).toBeGreaterThan(0);
+        if (cured(screen)) {
+          // The room under the banner is the panel's own: where it stands is its composer's. THE PRESENCE: the
+          // same words, each as often, and as many pieces of the crest as on the calm page.
+          expect(under.words.map((w) => w.text).sort()).toEqual(calm.words.map((w) => w.text).sort());
+          expect(under.crest.map((c) => partOf(c)).sort()).toEqual(calm.crest.map((c) => partOf(c)).sort());
+          return;
+        }
         // The prompt is not moved by the banner (PICK C): the same words and the same crest, where they stood.
         expect(under.words.map((w) => `${w.text} ${JSON.stringify(w.rect)}`)).toEqual(calm.words.map((w) => `${w.text} ${JSON.stringify(w.rect)}`));
         expect(under.crest.map((c) => JSON.stringify(c.rect))).toEqual(calm.crest.map((c) => JSON.stringify(c.rect)));
@@ -165,9 +182,11 @@ describe('a prompt under the save\'s banner: its head word and its crest stand c
       if (WORD_UNDER[screen].includes(window)) it.fails(`OWED 1 (row O3019), ${screen}, ${window}: no word of the prompt has its ink under the banner`, noWord, LIMIT_MS[screen]);
       else it(`HELD, ${screen}, ${window}: no word of the prompt has its ink under the banner`, noWord, LIMIT_MS[screen]);
 
-      it.fails(`OWED 2 (row O3019), ${screen}, ${window}: no piece of the prompt's crest lies under the banner`, async () => {
+      const noCrest = async (): Promise<void> => {
         expect(crestUnder(read(await at(window, screen, true))), 'pieces of the crest the banner lies on').toEqual([]);
-      }, LIMIT_MS[screen]);
+      };
+      if (cured(screen)) it(`HELD, ${screen}, ${window}: no piece of the prompt's crest lies under the banner`, noCrest, LIMIT_MS[screen]);
+      else it.fails(`OWED 2 (row O3019), ${screen}, ${window}: no piece of the prompt's crest lies under the banner`, noCrest, LIMIT_MS[screen]);
     }
   }
 });

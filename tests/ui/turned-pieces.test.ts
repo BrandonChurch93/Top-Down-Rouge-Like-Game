@@ -54,8 +54,12 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * locked door's tip beside VIEW VICTORY (the keeper's row of rev 278, thing (a); floor reader 1's failing test
  * tests/ui/binders/main-tip-beside-victory.test.ts; `main_menu` in CARRY.json's `build`) hold 28 more (the
  * tip's pointer where it stands turned).
+ * Counted anew by G2 on Dec 11, 2026 with one carry, none with children: the build's own 120 files of the Pause
+ * and of the three prompts over it, composed under each banner of the save (the keeper's rows O3019, O3033 and
+ * O2870 (b); pipeline/compose/banner_room.py; `pause`, `leave_prompt`, `end_run_confirm` and `restart_confirm`
+ * in CARRY.json's `build`) hold 360 more (the turned pieces of the calm files they are composed of).
  */
-const TURNED = 5092;
+const TURNED = 5452;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

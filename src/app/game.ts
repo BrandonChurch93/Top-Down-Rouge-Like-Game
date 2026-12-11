@@ -86,6 +86,7 @@ import { CHEST_SHOW_SEATS, chestShowLayers, chestShowPaint, chestShowShares, che
 import type { ChestShowLayers } from './chest-show-paint';
 import { HAND_DEPTHS, RANK_WORDS } from '../ui/hand-moment';
 import { revivePatch } from '../ui/revive-patch';
+import { roomUnderBanner } from '../ui/binders/g2/banner-room';
 import { underSaveBanner } from '../ui/save-banner';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
@@ -1042,7 +1043,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // frame fades into is laid from the facts the core gives for it (`fades`).
     const told = fades ? fade.ui : core.ui();
     const facts = state !== null && state === wholeFor ? atRest(told) : told;
-    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing());
+    // THE ROOM UNDER THE SAVE'S BANNER (rows O3019, O3033, O2870 (b); src/ui/binders/g2/banner-room.ts, the second
+    // screens' helper's lines here, lent by the app builder): under a trouble a screen of that file's `ROOMED` is laid
+    // from its file composed with the banner and the panel in the room under it, where such a file is carried; until one
+    // asked for has come the screen is not laid (`sibling`). The banner the core names for the screen showing
+    // (`Core.banner`: none over live play).
+    const troubled = plated ? null : core.banner();
+    const room = roomUnderBanner(screen.id, whole, screen.moment, troubled, sibling);
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, room.file, state, facts, !core.fixed(), room.sibling, core.view(), core.flashing());
     // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
     // 7's; SCREENS-run.md l.1129): the carried ground's clear patch is written with its middle on the rider's ground
     // pivot as the view shows it, after the binder's work. The ride stands still under the prompt, so the place
@@ -1060,10 +1068,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!plated && !core.fixed() && core.review !== null) laid = core.review.lay(laid, screen, sibling);
     // THE SAVE'S BANNER ON A SCREEN WHOSE FILE HOLDS NONE (rule BN, game-plan/SCREENS-menus.md l.511; the tools
     // builder's faults 1b and 2b; src/ui/save-banner.ts, where the three ways it is laid are written): the banner
-    // the core names for the screen showing (`Core.banner`: none over live play), from the notices' own composed
+    // the core names for the screen showing (`troubled`, above), from the notices' own composed
     // form of this window's family and Text size, last of all that is laid. Until that form has come the screen
-    // is not laid, as with a sibling's file.
-    const troubled = plated ? null : core.banner();
+    // is not laid, as with a sibling's file. A file that holds its own banner (above) is left as it is.
     const changedState = troubled !== null && core.saveChanged();
     const bannerForm = (id: string, from: string): LayoutFile | null => { const held = borrow(id, from, pct); if (held === null) owed = true; return held; };
     if (troubled !== null) laid = underSaveBanner(laid, troubled, bannerForm, changedState) ?? laid;
@@ -1162,7 +1169,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!plated && !core.fixed() && state !== null && ((facts as RunUiFacts).resultsRise ?? null) !== null) {
       const [resting, view, flashing, review, over] = [atRest(facts), core.view(), core.flashing(), core.review, core.state() !== null];
       risen = () => {
-        let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing);
+        let rest = bound(screen.id, room.file, state, resting, true, room.sibling, view, flashing);
         if (review !== null) rest = review.lay(rest, screen, sibling);
         // The save's banner stands on the results at rest as on their rise (above).
         rest = underSaveBanner(rest, troubled, bannerForm, changedState) ?? rest;
