@@ -399,3 +399,13 @@ Next lot: late.ts and by-name.ts.
   - MEASURED with the data's own disk: the seven other readers of boss-cards.ts, 7 files, 232 passed, 0 failed. tsc 112 lines, all under tests/world/effects, as on the base.
   - NOT RUN: the whole npm test, the build, the lords folder (no file of it moved), the capture folder, the capture builder's tree f995c3f9. His six other reds were not seen on my head. NOT PLAYED: no stored ride.
   - Free disk 5292 MB.
+
+- Dec 11, 2026, 2:29 AM MT. SWEEP, lot 4 (late.ts and by-name.ts), head agent/lords-sweep-late a1e3122aed9c880a52b3caa5135931b66a942e90, one commit over 6b8d5ef5, tests alone: tests/sim/boss/lords/late-edges.test.ts, 9 tests.
+  - MEASURED: 30 lines changed one at a time in a scratch copy; 19 went red in the folder; 11 stood. All 11 go red under the new file (each change laid again, the new file run alone, the sources compared the same after).
+  - What stood, in the file's words: a card's call word on its heading; a kept mark counted with a placement of no mark; a wedge wider than its fan; a share before and past the crossing (two); the handles of a timing curve on the edges of the time (three); the end of the time; a heading the view of the numbers does not hold; the same for the words.
+  - PICK: the call word is held over every heading of the view that the shared maker answers for. Reason: the view also names sections and cards made whole by their own hand, and the maker refuses those.
+  - PICK: the kept mark of the test is laid by hand in the frame's two lists. Reason: no fight of the folder came to a placement of no mark beside a kept mark with no room.
+  - MEASURED: tests/sim/boss/lords, 112 files, 111 passed, 1 skipped; 1930 tests passed, 19 skipped, 0 failed. tsc 112 lines, all under tests/world/effects, as the base.
+  - J asked one line of src/sim/boss/lords/index.ts for row O3029 (a door handed on to his module). Lent by name in answer to his mail of 2:06 AM MT; READ, not run by me; he runs my folder's rule on his head.
+  - NOT RUN: the whole npm test, the build, the capture folder. NOT PLAYED: no stored ride. No src moved.
+  - Free disk 5289 MB.
