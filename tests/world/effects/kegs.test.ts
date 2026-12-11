@@ -10,6 +10,7 @@ import { kitCardNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { PACK, installEffects, kegBlastLifeTicks, kegFacts } from '../../../src/world/effects/index';
 import { KEGS, KEG_FLASH, KEG_KIND, KEG_LOOKS, KEG_PART, KEG_SHADOW_FORM, kegPainter, KEG_PUFFS, KEG_ROLL_FRAMES, KEG_SPLINTERS, blastSeed, blastSplinters, kegBlast, kegBlastLife, kegLob, kegLobAt, kegRoll, kegRollAt, kegRollBroadest, kegRollScale, kegRollView, kegSet } from '../../../src/world/effects/kegs';
+import { CHAIN_KIND, CHAIN_LOOK } from '../../../src/world/effects/haulchain';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/effects/steel';
 
@@ -380,7 +381,8 @@ describe('the kegs in the game: the lines of index.ts and the facts read by name
     expect(n).toBe(lines.length);
     expect(KEG_KIND).toBe('burst');
     expect([...KEG_LOOKS]).toEqual(['keg_lob', 'keg_set', 'keg_blast', 'keg_roll']);
-    expect(lines.filter((l) => l.includes('|keg_'))).toEqual(KEG_LOOKS.map((l) => `${PACK}|${KEG_KIND}|${l}|*`));
+    // RESTATED Dec 10, 2026 for the chain of the censer hauled back (haulchain.test.ts; the keeper's row O2857): one line more on the kind, a look of its own after the kegs' four and none of KEG_LOOKS
+    expect(lines.filter((l) => l.includes('|keg_'))).toEqual([...KEG_LOOKS.map((l) => `${PACK}|${KEG_KIND}|${l}|*`), `${PACK}|${CHAIN_KIND}|${CHAIN_LOOK}|*`]);
     // and the death's line of every look stands beside them, so a keg's own line is the more exact one
     expect(lines).toContain(`${PACK}|burst|*|*`);
   });

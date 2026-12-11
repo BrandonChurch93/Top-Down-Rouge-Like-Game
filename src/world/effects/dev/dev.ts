@@ -118,12 +118,13 @@ import { planWord } from '../../../sim/weapons/plan_words';
 import { DEG, LEFT, TURN, facingAngle, wayForward } from '../../../sim/weapons/frame';
 import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
 import { KEG_PUFFS } from '../kegs';
+import { CHAIN as CHAIN_LOOKS, haulChain } from '../haulchain';
 import { DEAD_FUSE_CARD, deadFusePainter } from '../deadfuse';
 import { deadFuseFacts, deadFuseLifeTicks } from '../index';
 import { swingPaintedForL, wingArcDeg } from '../index';
 import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
-import { codeMotionOfRegular, paintedAs, regularClipTable, stepHz } from '../../bodies/plan';
+import { codeMotionOfRegular, lineNumber, paintedAs, regularClipTable, stepHz } from '../../bodies/plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -2662,6 +2663,51 @@ const effectsDev = {
     });
     const size = kegSize(frameInfo);
     return { tick: now, pxPerL: k, kegL: size, kegPx: size ? [Math.round(size.girthL * k * 100) / 100, Math.round(size.lengthL * k * 100) / 100] : null, things: said };
+  },
+  /**
+   * THE CHAIN OF THE CENSER HAULED BACK, A SHEET'S STAND-IN, NOTHING OF IT LISTED BY THE GAME YET (../haulchain.ts; the keeper's row O2857; the scene lists the
+   * item when its builder builds it). Each chain is laid by the GAME's painter (haulChain, the one `installEffects()` names) on a stand-in shot shown to the scene
+   * in a copy of the state: x, y the censer's ground point, x2, y2 his, in L from the middle of the window. `censer`: the game's rolling keg at the censer's end
+   * (the scene's stand-in for the censer today, its keg_roll item). A stand-in shot is laid by the scene where it lays a shot, NOT where it will lay the chain.
+   */
+  chainView(opts: null | { chains: { dx: number; dy: number; dx2: number; dy2: number; censer?: boolean }[] }): Record<string, unknown> {
+    if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
+    kegged = null;
+    if (!opts) return {};
+    const st = need().state;
+    const now = st.clock.tick, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const px = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const q: Kegged = { tick: now, hazards: [], shotWas: lookFor('shot', '', ''), kegs: true, flights: new Map(), blasts: new Map(), rolls: new Map(), strays: new Map() };
+    const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
+    const ticks = ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s'));
+    const step = behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticks;
+    const chain = haulChain(), roll = gameKegPainter('keg_roll', frameInfo, kegFacts);
+    const edge = lineNumber('edge_dark_L');
+    const said: Record<string, unknown>[] = [];
+    opts.chains.forEach((c, i) => {
+      const at = { x: v.x + c.dx, y: v.y + c.dy }, root = { x: v.x + c.dx2, y: v.y + c.dy2 };
+      const id = Number.MAX_SAFE_INTEGER - 900 - i;
+      q.hazards.push({
+        id, ownerId: -1, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+        shape: { kind: 'capsule', x0: at.x - step, y0: at.y, x1: at.x, y1: at.y, r }, liveAt: now, endAt: now + ticks, once: true, raw: 0,
+        prev: { x: at.x - step, y: at.y }, own: { hand: BOLT_HAND, vx: step, vy: 0, group: id, rays: 1, stays: false, free: true, ox: at.x - step, oy: at.y },
+      });
+      q.strays!.set(id, (sink) => {
+        chain({ x: at.x, y: at.y, x2: root.x, y2: root.y }, sink);
+        // the censer comes back toward him: its heading is from the censer to his point
+        if (c.censer) roll({ id, x: at.x, y: at.y, x2: 0, y2: 0, size: 0, angle: Math.atan2(root.y - at.y, root.x - at.x), t: 0, flown: 0 }, sink);
+      });
+      said.push({ i, censerPx: px(at.x, at.y), rootPx: px(root.x, root.y), longPx: Math.round(Math.hypot(at.x - root.x, at.y - root.y) * k * 100) / 100, linePx: Math.round(edge * CHAIN_LOOKS.line * k * 100) / 100,
+        linkPx: [Math.round(edge * CHAIN_LOOKS.linkLong * k * 100) / 100, Math.round(edge * CHAIN_LOOKS.linkWide * k * 100) / 100], linkEveryPx: Math.round(edge * CHAIN_LOOKS.linkEvery * k * 100) / 100, hole: CHAIN_LOOKS.hole, most: CHAIN_LOOKS.most, censer: c.censer === true });
+    });
+    kegged = q;
+    register('shot', ANY, ANY, (item, sink) => {
+      const f = q.strays!.get(item.id);
+      if (!f) { q.shotWas?.(item, sink); return; }
+      f(sink);
+    });
+    return { tick: now, pxPerL: k, chains: said };
   },
   /** By whose painters the stills of `kegsHere` and `kegsRide` are laid from the next call on: `draft` (dev/kegs.ts, sheets 1 to 4) or `game` (src/world/effects/kegs.ts, the painters `installEffects()` names). */
   kegsAs(by: 'draft' | 'game'): string { kegsBy = by === 'game' ? 'game' : 'draft'; return kegsBy; },

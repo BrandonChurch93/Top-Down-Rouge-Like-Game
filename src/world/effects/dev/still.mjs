@@ -633,6 +633,44 @@ try {
       await w.context.close();
     }
   }
+  // THE CHAIN OF THE CENSER HAULED BACK, A SHEET'S STILLS (dev.ts, chainView; ../haulchain.ts; the keeper's row O2857): --chain 900[,..] makes two stills of
+  // each tick: `bare` (this main) and `chain` (the sheet's chains, each laid by the game's painter on a stand-in shot). --chainat dx,dy moves them all (in L).
+  // The chains: four ways from one root (a censer at each end), and one short, as a chain nearly hauled in. Nothing of it is listed by the game yet.
+  if (typeof a.chain === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const ticks = a.chain.split(',').map(Number).sort((x, y) => x - y);
+    const off = typeof a.chainat === 'string' ? a.chainat.split(',').map(Number) : [0, 0];
+    const by = 'the dev page: stand-in shots shown to the scene in a copy of the state, each laid as one chain by the GAME\'s painter (src/world/effects/haulchain.ts; dev.ts, chainView), with the game\'s rolling keg at its end where said; not of a ride, the scene lists no chain yet';
+    const chains = [
+      { tag: 'right', dx: 5.5, dy: -1.6, dx2: -1, dy2: -1.6, censer: true },
+      { tag: 'down-right', dx: 4.2, dy: 2.6, dx2: -1, dy2: -0.4, censer: true },
+      { tag: 'down', dx: -2.4, dy: 3.1, dx2: -2.4, dy2: -1, censer: true },
+      { tag: 'left-up', dx: -6.2, dy: -2.9, dx2: -3.2, dy2: -1.2, censer: true },
+      { tag: 'short', dx: -4.6, dy: 1.6, dx2: -5.6, dy2: 1.6, censer: true },
+      { tag: 'no-censer', dx: 5.5, dy: -3, dx2: 1, dy2: -3, censer: false },
+    ].map((t) => ({ ...t, dx: t.dx + off[0], dy: t.dy + off[1], dx2: t.dx2 + off[0], dy2: t.dy2 + off[1] }));
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const shoot = async (what, opts) => {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.chainView(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [opts]);
+          const file = save(`chain-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, tags: opts ? chains.map((c) => c.tag) : [], laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        };
+        await shoot('bare', null);
+        await shoot('chain', { chains });
+        await w.page.evaluate(() => window.effectsDev.chainView(null));
+      }
+      writeFileSync(`${OUT}/chain-${name}.json`, JSON.stringify(facts));
+      await w.context.close();
+    }
+  }
   // THE KEGS' SHEET 3, THE VIEW AND THE FUSE (the lead's two doubts of Dec 5, 8:51 AM MT; dev.ts, kegsView; dev/kegs.ts, kegView): --kegsview 3000[,..]
   // makes three stills of each tick: `bare` (this main), `view` (the sheet's things) and `alone` (each thing's own picture and nothing else of
   // it: what a size and a place are measured on). --kegsat dx,dy moves them all (in L). Nothing of it in the game.
