@@ -19,8 +19,10 @@ import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
+import { MAIN_MENU } from '../ui/binders/abandon_confirm';
 import { SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
+import type { MainView } from '../ui/binders/main_menu';
 import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
 import { STANDS, TURNED } from '../ui/binders/g2/turn';
 import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
@@ -497,6 +499,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * asked for its place, once (rows O65 and O2663; src/app/inputs/lists.ts `pressedAt`): a press that opens
    * another screen brings nothing there, though a control of that screen bear the same id.
    */
+  /** Main's lock notice stands open (src/ui/binders/main_menu.ts `MainView.tip`): off a ride, on Main, a locked door's tip named. */
+  const noticeOpen = (): boolean => core.state() === null && core.screen().id === MAIN_MENU && (core.view() as Partial<MainView> | null | undefined)?.tip != null;
   let pressed: { id: string; on: string } | null = null;
   const pressedOn = (id: string | null): void => {
     pressed = id === null ? null : { id, on: core.screen().id };
@@ -1987,6 +1991,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       e.preventDefault();
       return;
     }
+    // ANY TAP PUTS MAIN'S LOCK NOTICE AWAY, ALSO ONE UNDER NO CONTROL (row O2990; game-plan/rulings/LR500.md (3):
+    // "any tap puts the notice away and does what that tap would do"; game-plan/SCREENS-menus.md l.587: "closes
+    // on the next tap or by Back, Escape or B"). A tap on a control is the binder's (src/ui/binders/main_menu.ts
+    // `press`: the tip is shut and the press taken). A tap under none does nothing else, so it goes the way Back
+    // goes with a notice open, which shuts it and leaves Main standing (`press`, 'back'), and ends here: no
+    // drag of a list, no hold of the mouse, no waiting stick begins by it.
+    // PICK (LR500 (3) names no device): the mouse's click counts as the finger's tap; the left button only.
+    // To undo: `!byMouse` in the condition.
+    if (noticeOpen() && (!byMouse || e.button === MOUSE_LEFT)) { core.act(BACK); e.preventDefault(); return; }
     if (list !== null) {
       // A second finger on a list drags nothing (row O1523); the mouse presses as it did.
       if (!byMouse && secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) { e.preventDefault(); return; }
