@@ -336,3 +336,26 @@ that test the numbers straight, 20 by the folder). 3 stood: the lever lord_land_
 (the lever is off today), the kit's hurt radius read from the body's name, the kit's open bonus read from
 the bosses' name (the two say the same today). Tests for the three: not yet written.
 The knight painter's line on Vane's keys answered (READ, not run). Floor reader 5's two asks: open.
+
+SWEEP LOT 2, Dec 11, 2026, 12:11 AM MT. agent/lords-sweep-numbers 2e47686c8294b0326203d5b65dab6a2b6b3ab925, one commit
+over 486c702b, tests alone, one new file tests/sim/boss/lords/numbers-names.test.ts (13 tests).
+MEASURED: 44 changes of src/sim/boss/lords/numbers.ts; 41 red (21 straight, 20 by the folder); 3 stood;
+all 3 go red under the new file. On the head: tests/sim/boss/lords 110 files, 109 passed, 1 skipped;
+1915 tests passed, 19 skipped; tsc 112 lines, all under tests/world/effects.
+What stood, and what it says:
+- the kit's hurt radius read by the body's name. The two names say two numbers today, and the kit's hurt
+  radius goes to the lord's body (frame.ts l.814). So before this file no test of the folder held how wide
+  a lord is to a weapon. Held now by name; no ride of a hit at the rim is added.
+- the kit's open bonus read by the bosses' name: the two say the same today. Held by name.
+- the lever lord_land_step out of a lord's health: the lever is off today. Held with a lever of the test.
+PICK (no plan line names the way of the test): the data is asked through a stand-in that says another
+figure for one name. Reason: two names that say the same number today cannot be told apart by the data
+as it stands, and a name is the plan's word (BALANCE-feel.md l.501, l.502; ENEMIES-lords.md l.40;
+BALANCE.md l.1022).
+No fault of the game found. NOT RUN: whole list, build. NOT PLAYED: stored rides.
+Beside the lot: tests/lands/la5/giants-added-move.test.ts lent to floor reader 5 as at 4a888f61 (READ;
+MEASURED on 486c702b with his file laid in scratch: 7 of 7). A new row told to the keeper, under me: the
+Horned Warden's plain fallback lays no mark five times in phase III on the enemies' merge 57d8a05c
+(floor reader 5's figures, STATED); cause not read; ENEMIES-lords.md l.30 says "and flag the map or card",
+the frame flags nothing.
+Next lot: beats.ts, or the Warden's row first.
