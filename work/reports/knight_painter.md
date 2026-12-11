@@ -21,7 +21,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
   - `assets-src/rider/flash-guide.py` and `assets-src/rider/proof/flash-guide.json`: one record of the tool's figures (copied from its three raw records in `assets-src/rider/proof/flash-guide/`, beside the two probes) and of my own reading with the tool's functions.
   - `tests/world/rider/flash-guide.test.ts`, 10 clauses, seen red 10 of 10 before the record was made; the section of `assets-src/rider/RECIPE.md`.
 - MEASURED, the tool's figures (the raw records went to the effects painter at 2:11, 2:24 and 2:33 AM MT; he read each figure for figure):
-  - THE FEWEST STEPS THE RULES LEAVE BETWEEN TWO HITS ON HIM: 30 in every standing ride (the gaps ran 30 to 49): the rules' `safety_after_hit_s` at the rules' steps a second, laid in `src/sim/rider/index.ts` where a hit lands (a lord's hit sets `lord_hit_grace_s` in its place). HELD by the test, read by name.
+  - THE FEWEST STEPS THE RULES LEAVE BETWEEN TWO HITS ON HIM: 30 in every standing ride (inside the three stretches the gaps ran 30 to 90): the rules' `safety_after_hit_s` at the rules' steps a second, laid in `src/sim/rider/index.ts` where a hit lands (a lord's hit sets `lord_hit_grace_s` in its place). HELD by the test, read by name.
   - THE COMPUTER, the shake as shipped (steps 4383 to 4562, five hits): today most flashes of a block in one second 17; 43,680 CSS px in one field = 2.001 of the safe area; OVER. A 43,880 = 2.011; OVER. B 43,680 = 2.001; OVER.
   - THE UPRIGHT PHONE, the shake as shipped (steps 353 to 532, five hits, ridden in two halves): today 0.06 of the safe area, A 0.055, B 0.05; most flashes 5; NOT OVER.
   - THE COMPUTER WITH REDUCE MOTION ON (ANOTHER RIDE: `?reduce=on` is the rules' own option; steps 5845 to 6024, four hits): today 0.192 of the safe area, A 0.183, B 0.17; most flashes 5; NOT OVER.
@@ -36,6 +36,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - NOT RUN: the whole npm test (the lead's rule); `npm run marks` (no picture and no row of ASSETS.md is added: three scripts, six JSON records, one test, two documents); the iPad and the sideways phone; Flashing reduced and off; the phone with Reduce Motion on (the effects painter: not wanted); a lord's hit; any other ride.
 - UNKNOWN: whether another ride sets more foes on him at once; how the shake's count reads on a real device's screen (the tool's figures are of pictures drawn by a headless browser).
 - MANIFEST: `src/data/MANIFEST.json` does not move. No stored ride moved, none stored. Takes: 0 made, 0 kept. No picture added.
+- THE SEAT AFTER HIM: offered to the riders' builder at 2:41 AM MT; his answer of 2:41 AM MT: `I NEED NO HANDS ... Go to the keeper for a row.` The keeper is asked next.
 - NAMED AGAIN: both flash sheets, the wing's sheet and the two model sheets go to Brandon with the look sample, A named mine, B named the weaker with my figures, nothing cut in before his word; no film before the lead asks; the six keys stay; the glint's still on the tougher Crossbowman is owed after the landing; the lance that turns stays a sheet.
 
 ## Dec 11, 2026, 1:13 AM MT (the clock read before this was written): THE SCRATCH OF THE kp39 RIDES IS GONE, BY THE PROBER'S WORD AND THE LEAD'S pr72 (1). A REPORT LINE ALONE, NO CODE MOVED
