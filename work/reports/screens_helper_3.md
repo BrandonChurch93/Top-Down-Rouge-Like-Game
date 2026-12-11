@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## Dec 10, 2026, 8:11 PM MT: PIECE 19: A WORD OF A LIST GOES WITH ITS LIST (O2901); A CARD'S NAME HAS THE ROOM OF ITS LINES (O2912) (over the app builder's tip e9683e013aec73768f8af420914bb91f8e5217cd by ONE merge, as his mail of 7:57 PM MT asks; that tip holds piece 18; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no merge of main)
+## Dec 10, 2026, 8:11 PM MT (grown 9:28 PM MT): PIECE 19: A WORD OF A LIST GOES WITH ITS LIST (O2901); A CARD'S NAME HAS THE ROOM OF ITS LINES (O2912); THE CHIPS' THREE ROWS AT THE MIDDLE TEXT SIZE (O2928) (over the app builder's tip e9683e013aec73768f8af420914bb91f8e5217cd by ONE merge, as his mail of 7:57 PM MT asks; that tip holds piece 18; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no merge of main)
 
 BY WHOSE WORD: the lead's g3p27 (5:52 PM MT): the find "a piece of its own, a failing test first", next by my own order. Both reds are floor reader 1's, written at my yes (7:26 and 7:34 PM MT) and taken byte for byte.
 
@@ -30,7 +30,22 @@ THE JUDGE'S OWN FAULT, NOT CURED HERE (mine; floor reader 1 named the lines): te
 
 FILES OUTSIDE MY FOLDERS: src/ui/strip-words.ts (lent: the lead's standing ruling); src/ui/compose.ts, the lines named above (the app builder's yes of 7:57 PM MT). MANIFEST.json does not move; no file of src/ui/layouts moves; no stored ride is touched. No skip, todo or fails added.
 
-MEASURES: this entry is committed BEFORE the whole run; the run's figures follow in a record-only commit, under this line.
+THE FIRST WHOLE RUN FOUND A RED OF MINE, AND IT IS CURED (9:28 PM MT). MEASURED alone on 3bd39ea7a90f9b86e71a53c9dd624bc4b7a58341, 8:12:31 to 9:01:42 PM MT (beside it: files read, one mail to floor reader 10 at 8:52 PM): plan-values 0, tsc 0, build 0, skips 0; my 29 files 504 passed, 2 expected fail; tests/ui and tests/app 639 files: 637 passed, 1 failed, 1 skipped (7,539 passed, 6 failed); tools 41 files, 752 passed. THE RED: tests/ui/list-words-follow.test.ts, 6 of 12, though the same file was 12 green of 12 alone and among my 29 on the same head.
+ - WHY: floor reader 1's file awaited no table of widths. A measure asks for the table and nobody waits, so it came when the machine let it: never within the file where it ran alone, after the fifth test in the whole list. With the table a block is told its lines; without it none is.
+ - RED 59eb72fa7: the file awaits the table in a beforeAll (no expect moved; said to floor reader 1): 6 failed of 12. A line of the detail's description ("Cuts left, then right, across your front. Bleeds.") stood 5.00 to 8.20 px ahead at one or two places of the detail's way (iPad 150; upright phone 125 and 150; sideways phone 100, 125 and 150).
+ - A HYPOTHESIS OF MINE THAT WAS WRONG, checked before it was committed and thrown away: that the block was "the one word on its panel" at those places. PROBED: the word is set in the middle of its box and is a block wherever it stands on a thing; at place 713 (iPad 150) the middle of its box had passed the window's top and stood on nothing.
+ - CURE b996d29ba, src/ui/strip-words.ts `capsOnPlates`, `under`. PICK J16 (the rule of 1:00 PM names "its container" and no word a window cuts): the place a word stands at is the middle of its box brought into the part of it in sight (`clip`, which the composer writes only on a word a window cuts). Reason: the middle of a box out of sight is no place a player reads, and the tab or chip over a list would count the list's word among its own for a pixel or two. MEASURED alone: 12 of 12 with the table; the file as first written (no table; run once from a copy, not kept): 12 of 12.
+ - WHAT I DID NOT RUN before I called O2901 green the first time: the file with the table come. The whole run found it; no sha with it was handed.
+
+O2928, THE CHIPS' THREE ROWS AT THE MIDDLE TEXT SIZE (my own row of piece 18's NOT DONE; the keeper's number; floor reader 1's red at my yes of 7:55 PM MT).
+ - RED fb7c658b2: tests/ui/chips-rest-word.test.ts, floor reader 1's file byte for byte from his 8e0e8ace2a87454517a28eb70c6c04da1560da23 (3 failed, 15 passed of 18: 17 rows; I had said 3 of 138, he read 17 of 138, his count is the right one: a row stands in every moment's file); tests/ui/chips-rest.test.ts clauses 8 and 9, mine (2 failed).
+ - CURE dfff64152, src/ui/chips-rest.ts `restCut`. PICK J17 (LR247 (19) names no move; the files stay the carry's): where no move of the gaps alone gives pick J8, every gap and the room of every plate at each side of its word moves by the same whole number of units, closer or wider, the least, the closer of two as small. Closer while a gap is no less than one unit and every word keeps its line and its plate's inset as the composer measures it (`linesTold`; rules.json `label_inset_pt`, read by name); wider by no more than the least gap, so a gap at most doubles. With no measure of the words: the gaps alone, as before (J10).
+ - A PICK OF MINE THAT THE BUILT PAGE THREW OUT: I first bound the closing by "a plate's room no less than half the file's" and committed the red clauses so. SEEN on the built page (the phones at Text 125, closer by 4 and 5 units): "Evolved Forms" on TWO lines in its plate, worse than main. The bound is the composer's own now; where it ends the row is drawn wider. The cure's commit says so and moves my two clauses.
+ - WHAT MOVES (the test's own print, bound): the Armoury, phone held sideways, Text 125: wider by 8 units (gaps 8 to 16, each plate 16 wider), "Evolved Forms" is the cut chip; the Armoury, upright phone, Text 125: wider by 6; the Bestiary, upright phone, Text 125: closer by 3 (gaps 8 to 5, each plate 6 narrower), "Blackwood Weald" begun. No other row moves.
+ - MY OWN EXPECTS MOVED (two, both mine): tests/ui/own-words.test.ts and tests/ui/binders/codex_armoury.test.ts held the Armoury's binder to the carried row; they take the row `rested` now.
+ - SEEN on the built page (WORKING PICTURE): sheet "Dusk Knight - chip rows at rest on the phones at Text 125, before and after, piece 19 over main 57b00891.jpg" (the script proves each pair differs: 33,397, 34,945 and 38,879 of 247,590 pixels), mailed, not committed.
+
+MEASURES: the second whole run's figures follow in a record-only commit, under this line.
 
 ## Dec 10, 2026, 7:04 PM MT: PIECE 18: THE APP BUILDER'S LOT sa68, LISTS, CHIPS AND THE CUT (over piece 17, a6373480f8ef496571260a0b1c68de274d82a836; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
 
