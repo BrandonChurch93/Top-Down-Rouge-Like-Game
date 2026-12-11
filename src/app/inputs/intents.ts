@@ -19,7 +19,7 @@ import { settingControl } from '../../ui/binders/settings';
 import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
-import { newSaveView as newForge, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
+import { BUY as FORGE_BUY, REFUND as FORGE_REFUND, newSaveView as newForge, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
 import { BACK, SETTINGS, SETTINGS_TAB } from '../core';
@@ -214,6 +214,17 @@ export class Focus {
     // lead's. To undo: these two lines out.
     const buy = BUY_SCREENS.some((id) => id === screen.id) && screen.moment === RANK_PROMPT ? live.find((c) => c.id === PROMPT_BUY) : undefined;
     if (buy !== undefined) return buy.id;
+    // THE UPGRADES OPEN ON THE FIRST ROW OF THEIR LIST (game-plan/GAME-PLAN-settings.md l.314: "Focus order:
+    // top-to-bottom, left-to-right matching visual layout ... into the content list or grid, then into the
+    // primary action bar (Buy/Equip/Confirm), and finally Back"; floor reader 7's fault 26; the same yes of
+    // 11:26 PM MT). The carried files of the Upgrades name `BUY`, and `REFUND` once a rank is bought, before
+    // the rows on the tablet and the two phones, where both are drawn lower than the first row: by the pick
+    // above the Upgrades opened on them there, and the Confirm that opened the screen, pressed once more,
+    // opened a prompt. A rule of the Focus, not the composed order: the focus first lands on the first
+    // control that is neither of the header nor of the forge's action bar (`FORGE_BAR`). A return to the
+    // button that opened a prompt is no first landing (`opened`, above). To undo: these two lines out.
+    const row = UPGRADES_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.aside !== true && !FORGE_BAR.includes(c.id)) : undefined;
+    if (row !== undefined) return row.id;
     return (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
@@ -407,6 +418,8 @@ const shellOf = (screen: string): string => SHELLS.find((shell) => shell.include
  * a press on the Leave prompt alone. To undo: this list empty.
  */
 const BY_STEP: readonly string[] = PROMPTS;
+/** The action bar of the Upgrades (src/ui/binders/upgrades.ts): the buttons that open its two prompts. */
+const FORGE_BAR: readonly string[] = [FORGE_BUY, FORGE_REFUND];
 /** The Buy prompt's moment of a rank of the forge, as the prompt's binder names it (src/ui/binders/buy_confirm.ts, `momentOf`). */
 const RANK_PROMPT = buyMomentOf({ over: 'upgrades', forge: newForge() });
 /** The confirms that open with the focus on CANCEL (`Focus.peek`), and the CANCEL of the Pause's prompts. */
