@@ -791,3 +791,14 @@ describe('the sweep: a joint between the third piece and the fifth, among pieces
     for (const i of [0, 1, 3]) expect(e[i], `${i}`).toEqual({ cut: [], ramps: [] });
   });
 });
+
+describe('the sweep: a pad that is no number, with a length', () => {
+  // As covered's row above ("a pad that is no number, or under nothing: none"), asked of edgeEnds with a length.
+  it('a pad that is no number, or under nothing: every answer is that of no pad', () => {
+    const upright = bar(1, 2, 2, Math.PI / 2);
+    const boxes: LaidBox[] = [{ x0: 0.5, y0: 1.75, x1: 1.5, y1: 2.5 }, { x0: 1.2, y0: 1.1, x1: 1.6, y1: 1.3 }];
+    const want = edgeEnds([upright], boxes, LENGTH, 0);
+    expect(want[0]!.ramps.length).toBeGreaterThan(0);
+    for (const pad of [NaN, -0.5, Infinity, -Infinity]) expect(edgeEnds([upright], boxes, LENGTH, pad), `${pad}`).toEqual(want);
+  });
+});
