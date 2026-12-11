@@ -25,8 +25,10 @@ The one clause of O1940 (tests/sim/rider/flanker-glide-ride.test.ts, 10 tests; t
   lift-measure.test.ts and face-told.test.ts together (3:51:31 to 3:51:37 AM). The let-go's count is those files'.
 
 SO: of the 11, 9 red in the piece's own file and 2 held by the test that owns the line. Nothing free, nothing
-built. Row O3062 is whole on my side: 57 cuts in all (45 and the p2a of the entry below, and these 11); six lines
-or picks held now that no test held (five of the cures, one pick).
+built. Row O3062 is whole on my side: 58 cuts in all (the 46 of the entry of 3:18 AM, the p2a of the entry of
+3:42 AM, and these 11); held now that no test held: five lines of the cures and two picks of R235 (the third and
+the second). (Set right in place at 3:54 AM MT: I had first written 57 and "six", a slip of my count; no measure
+moved.)
 
 NOT RUN: the whole `npm test`, tests/lands, the stored rides, the play proof. UNKNOWN: nothing.
 
