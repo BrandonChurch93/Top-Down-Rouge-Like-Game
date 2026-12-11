@@ -2,6 +2,18 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 5:02 PM MT: THE PAVING'S CUT RUNS OUT SOFT (pick c of FB32, the lead's yes in fb38); THE LIGHT AND THE GRADE TAKEN (fb38, fb39), ITS FORM AGREED WITH THE SCENE'S BUILDER
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE SLAB'S RIM. Red first: 5fbfda3d2a0d31cda472b0a039482dab47a3f147 (`tests/world/floors/paving-cut-end.test.ts`: 30 findings in 23 of 35 pieces; pushed 4:29 PM). The cure and all it moves are one commit over it; what was run, what moved and the trade are in `assets-src/floor-la1/RECIPE.md`, its top section, not typed twice here. PICK: `FADE_PX = 2` (pieces.py; no line of the plan or the kit names it). src/data/MANIFEST.json does not move. No stored ride moves by my files (no file of src but src/world/floors/frames.json, which the rules do not read: STATED, not ridden).
+- MEASURED on the cure: `python3 assets-src/floor-la1/make.py --check` exit 0; `nice -n 15 npx vitest run tests/world/floors`, alone, 4:56 to 5:01 PM MT: 36 files, 35 passed, 1 failed; 418 passed, 3 failed, 3 expected fails; 291 s; the three reds are giant-chest-after-fall.test.ts's, the join's. NOT RUN on it: tsc (no .ts of src moved; the new test is typed by vitest alone), a whole npm test, a build (the disk stood at 1,877 to 1,922 MB; a whole run of my head alone is red by the join).
+- THE PACK IS BEHIND THE SOURCES: the pieces are larger by 2 to 4 px a side, so on a tree with the committed pack floor.test.ts's "every frame is drawn at the sides the pack keeps" is red until land 1 is cut again. Said to the sheets' builder, the landing builder and the keeper in one line each.
+- THE LIGHT AND THE GRADE (seat Q5, piece P6; fb38 of 4:40 PM, fb39 of 4:46 PM). Taken at 4:42 PM (FB33). Folders: `src/core/look/` (the look settings), `src/world/light/`; my pick for its tests and its dev page: `tests/world/light/`. First a sheet, three columns (the game as it is; the light, the grade and the coded shadows; the named fallback), nothing landing before the lead's look.
+- R2'S FORM, AGREED with the scene's builder (his mail of 4:48 PM, my yes with two changes at 4:50 PM, his type at 4:54 PM): three classes by the item's kind; ONE slot of mine right after the ground item, my quads multiply over the floor alone; every other thing of FIELD and BODIES takes the light as one tint, asked by `at(x, y, kind)`, a number; AFTER is never asked. `interface LevelLight { node; nodeBefore; begin(state, alpha, view: LevelLightView, before); at(x, y, kind): number; setShown(on) }`, handed by `setLight` of src/contracts/level-scene.ts (his file). His head over 441f48b3e2f3b8e083d4553e0d7ba33eb843a42a is owed; till it is named I build on my own tree.
+- A STAMP OF MINE WAS WRONG: my first mail to the scene's builder said "4:50 PM (clock read)" without a read; the clock stood near 4:43 PM. Corrected to him in one line at 4:44 PM.
+- THE DISK: 1,921 MB free at 5:01 PM MT.
+
 ## Dec 10, 2026, 4:11 PM MT: MAIN caf5e0f3 (THE ROUND OF t64) MERGED UNDER MY ONE HEAD, ONCE; THE JOIN WITH THE SCENE'S AND THE RIDER'S HEADS MEASURED ON IT; THE COUNT OF BLIND GATES WITH FORM A LANDED (fb21)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
