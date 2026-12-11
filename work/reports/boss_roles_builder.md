@@ -101,6 +101,64 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: THE MEASURE OF O1558 ON THE CUT OF THE SEVENTH: YES, OF THE KIND: AT THE WIDE RIDE'S 47TH CHECKPOINT AND THE IPAD RIDE'S 42ND THE BOMBARDIER STANDS IN THE STUN OF ITS OWN BLAST AND THE POSE WORD ALONE DIFFERS (the lead's br203 of 4:30 PM MT, Dec 11, 2026; MEASURED by the landing builder on his laid cut, 4:47 to 4:52 PM MT; written 4:53 PM MT, Dec 11, 2026, clock read)
+
+**Asked** (br203): on the cut a4b1bcea6047c096b69453704b403cc9cf878c50 (trial/t67b-cut) play the wide ride of
+seed 20261203 with the cut's `src/sim/boss/bombardier.ts` and with main c8fa7029's, and say for the 47th
+checkpoint (a) whether the Bombardier stands in the stun of its own blast at that tick and (b) every word
+of the rules' state that differs between the two plays there; the same for the iPad ride at its 42nd.
+
+**My pick, with the prober told**: my seat does not lay the cut (blob-less, 1,410 behind main, 3,157 MB
+free), so I handed the landing builder a probe to run on his laid cut. I RAN NOTHING ON THE CUT: every
+figure of the cut below is MEASURED BY THE LANDING BUILDER (his mail of 4:52:25 PM MT) and copied as it
+stood.
+
+**The probe** (`o1558-state-probe.mjs`, 193 lines, sha256 begins 64bf7b3d3405b3c4; never committed; it
+writes no file of the tree): it plays a ride as `tools/lib/replay-run.mjs` playFile does (refuseReplay,
+createSim, step by step), and on the step that makes the named checkpoint writes the whole rules' state
+flat, a path a value (every part but `log`, which the hash leaves out too), and the Bombardier's bag on
+every step of 240 round it; a second call compares two such outs. "In the stun of its own blast" is read
+from the bag, in a way either file of the role answers: `phase === 'beat'` and `inter.next === 'blasted'`.
+
+**The measure on the cut** (the landing builder's seat, each step alone; the cut plus his two children of
+the played rows, head 9475073e, no src; A = the cut's bombardier.ts, blob 1b89542c; B = main c8fa7029's
+laid over it, then the cut's back: cmp 0, status 0 paths; play A 40 s, play B 39 s, all exit 0):
+
+| Ride of LA1.5, seed 20261203 | Checkpoint | Step, world tick | (a) In the stun, A / B | The stun | (b) Paths that differ | Stored / A played / B played |
+| --- | --- | --- | --- | --- | --- | --- |
+| wide | 47 of 71 | 14469, 13849 | YES / YES | steps 14417 to 14506 (90), until tick 13887 | 2 of 1,433 | 2bc11203b7e7d96a / 0cd9fe1507fac84c / 2bc11203b7e7d96a |
+| ipad | 42 of 49 | 14380, 13800 | YES / YES | steps 14376 to 14465 (90), until tick 13886 | 2 of 2,031 | 6b3f60ec2f0f3412 / 41d0eb8d9099925f / 6b3f60ec2f0f3412 |
+
+The two paths, the same on both rides: `boss.pose` ("blasted" with the cut's file, "beat" with main's) and
+`boss.own.bombardier.pose` ("blasted" with the cut's, absent with main's). Nothing else of the state
+differs on that step. On each ride the only checkpoint that differs between the two plays is that one;
+play A leaves the stored record at that one alone and play B nowhere; the ends and the end hashes of the
+two plays are the same (wide 84bb234e3c33c2f0, ipad f1a02c444746a7b9; both end by death as stored).
+
+**THE WORD, sent to the lead and the landing builder at 4:53 PM MT: YES, of the kind of O1558**: the pose
+word alone, inside such a stun, as the commit 3a5058e5 says of the kind.
+
+**The probe's own test on my seat** (MEASURED, alone, 4:45 to 4:46 PM, on MY line's tree, e22993a9 with the
+cure of O2379 not yet committed, with my line's rides, not the cut's): A = my bombardier.ts, B = the same
+with `sayPose` emptied (put back, cmp 0). The ipad ride of seed 20261203 at its 42nd checkpoint: in the
+stun in both plays (steps 14376 to 14465); the same two paths differ, nothing else, of 2,031; the only
+checkpoint that differs between the two plays is the 42nd. The wide ride of seed 20261205 at its 40th: no
+stun there, no path differs, no checkpoint differs between the two plays.
+
+**One thing more the test showed, and what it is** (MEASURED on my line, alone, 4:48 to 4:49 PM): in both
+plays the ipad ride's checkpoint 41 (step 13780, played 61f90e85a7a2ef63, stored b5d3d099db12c34b) and the
+wide ride of seed 20261205's checkpoint 42 (step 14477) leave my line's stored record. With the seven role
+files laid as they stood before my three cures of Dec 11 (822b148c^: before O2045, O1558 and O3173; put
+back, cmp 0) they leave it all the same, at the same played hashes. So it is not of my cures: my line's
+rides are round D's (883a71d3) and its tree holds other owners' cures joined under it since. WHICH cure it
+is: UNKNOWN, not sought. It says nothing of the cut, where play B is as stored on every checkpoint.
+
+**The record of 4:11 PM set right in one place** (the section below, "Why my count missed it"): my line's
+set holds no wide ride of seed 20261203; the sentence that said it held one with no such stun was a cause
+written without looking. The slip named: I check a cause before I write it.
+
+Nothing of src, of a test or of the data moves by this section: the record alone. Free disk 3149M.
+
 ## J2: O2379, THE SAND-KHAN'S OUTRIDERS ARE JACKAL RAIDERS AND HIS REGULAR GUARDS ARE NOT: THE CURE IN `src/sim/boss/warlord-la4.ts` BY THE ROLE'S SEAM `guardAt` (the lead's ruling br202 (4) of 3:50 PM MT, Dec 11, 2026; the keeper's row O2379; the Land 4 team's mark D4; written 4:52 PM MT, Dec 11, 2026, clock read)
 
 **The plan** (`game-plan/boss-cards/LA4-scorched-wastes.md`): l.157 "Each arm delivers one named **Jackal
@@ -198,8 +256,12 @@ exit 0, 5 of 5: both play as stored. The wide rides of seeds 20261202 and 202612
 **Why my count missed it** (by reading my own part 5; nothing new run): the probe played the 23 rides of MY
 line's set, which was round D's and not main's (part 5 says so: "MAIN'S SET IS NOT MEASURED"), and 7 of
 its 8 rides of a Bombardier's level were already unequal on that line before the cure, at an earlier
-checkpoint. My part 1 found no stun of its own blast in that set's wide ride of seed 20261203; main's ride
-of that name is another blob and holds one at a checkpoint. A count on a set that is not main's says
+checkpoint. My line's set holds NO wide ride of seed 20261203 at all (its rides of LA1.5 are 20261202
+phone-upright and wide, 20261203 ipad and phone-sideways, 20261205 wide, 20261206 phone-upright, by
+`git ls-files judged`); main's set holds one, and it has a checkpoint inside such a stun. (SET RIGHT at
+4:53 PM MT, Dec 11, 2026, clock read: this sentence first read "My part 1 found no stun of its own blast in that set's wide
+ride of seed 20261203; main's ride of that name is another blob and holds one at a checkpoint", a cause I
+wrote without looking: false.) A count on a set that is not main's says
 nothing of main's: the figure stood as STATED on my set and was never a word about main's, and the piece
 should have said in its hand-in that the rides of LA1.5 of main's set that reach the fight were UNKNOWN,
 each by name.
