@@ -94,7 +94,7 @@
 //  15. `graphics_quality` (l.41, a cosmetic layer scaled by the tier): `low` is the named fallback (no light
 //      map; the grade and the coded shadows stay), `medium` and `high` lay the map. A PICK.
 //  27. A WORD TAKES ITS SHARE WHERE THE LIGHTS STAND AT THE LOOK'S MOST TOO (found on the leaf of the player's
-//      words, tests/world/light/proof/words-leaf.json, Dec 10, 2026, 9:16 PM MT: at the low end of Effect
+//      words, tests/world/light/proof/words-leaf.json, Dec 10, 2026, 9:14 PM MT: at the low end of Effect
 //      brightness the light still added more than the slider's share of what it adds with no word. MEASURED
 //      cause: the share was taken from each weapon's light BEFORE the lights of a place were held under the
 //      look's `most`, so where they stood at the most together the slider took nothing away). The plan's line

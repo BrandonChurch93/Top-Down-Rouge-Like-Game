@@ -217,7 +217,11 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
   let bytes = new Uint8Array(0), glow = new Uint8Array(0);
   let sum = new Float32Array(0);
   let casts: CastShadow[] = [];
+  /** The lights of this picture: the weapons' first, `weapons` of them, then the gems'. */
   const spots: Spot[] = [];
+  let weapons = 0;
+  /** The share of the weapons' light the player's words leave (1 with no word). */
+  let share = 1;
 
   /** The lights of this picture, from the state alone. */
   function read(state: State, look: LandLook): void {
@@ -225,13 +229,16 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
     // a shape of a weapon of the player's that is live: it hurts now, and it is what the eye sees burn
     // times the player's Effect brightness (the plan: "multiplies weapon rendering by this slider") and his
     // Flashing's share; a gem's light is neither a weapon's nor a pulse, and is left
-    const share = (Math.max(brightnessPct ?? settingNumber('vfx_brightness_pct'), 0) / 100)
+    // The share is taken in `fill` from the weapons' light of a place as it is laid with no word, after the
+    // look's most (game-plan/BALANCE-weapons.md l.1209: what is drawn is multiplied by the slider): taken
+    // from each weapon's light before, it took nothing away where the lights stood at the most together.
+    share = (Math.max(brightnessPct ?? settingNumber('vfx_brightness_pct'), 0) / 100)
       * (flashing === FLASHING_OFF ? 0 : flashing === FLASHING_REDUCED ? look.reducedShare : 1);
-    const weapon: LightOf = share === 1 ? look.weapon : { ...look.weapon, gain: look.weapon.gain * share };
     // a light that gives nothing is not a light: not read, not counted (a day land's gems; a weapon under
     // Flashing off or an Effect brightness of nothing)
     const gives = (of: LightOf): boolean => of.gain > 0 && of.reachL > 0;
-    if (gives(weapon)) for (const s of state.shapes) if (s.phase === 'live') spots.push({ shape: s.shape, of: weapon });
+    if (share > 0 && gives(look.weapon)) for (const s of state.shapes) if (s.phase === 'live') spots.push({ shape: s.shape, of: look.weapon });
+    weapons = spots.length;
     if (gives(look.gem)) for (const g of state.field.gems) spots.push({ shape: { kind: 'circle', x: g.pos.x, y: g.pos.y, r: 0 }, of: look.gem });
   }
 
@@ -292,7 +299,21 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
     let gc0 = cols, gc1 = -1, gr0 = rows, gr1 = -1;
     if (mapOn) {
       const strongest = look.meet === 'strongest';
-      for (const spot of spots) {
+      // between the weapons' lights and the gems': the player's share of the weapons' light, as it would be
+      // laid with no word (held under the look's most, the hue kept). With no word nothing is done here, and
+      // the bytes are those of before.
+      const worded = (): void => {
+        if (share === 1 || weapons === 0) return;
+        for (let i = 0; i < n; i++) {
+          const top = Math.max(sum[i * 3]!, sum[i * 3 + 1]!, sum[i * 3 + 2]!);
+          const by = (top > look.most ? look.most / top : 1) * share;
+          sum[i * 3] *= by; sum[i * 3 + 1] *= by; sum[i * 3 + 2] *= by;
+        }
+      };
+      for (let at = 0; at <= spots.length; at++) {
+        if (at === weapons) worded();
+        if (at === spots.length) break;
+        const spot = spots[at]!;
         const reach = spot.of.reachL, [bx0, by0, bx1, by1] = boxOf(spot.shape, reach);
         const c0 = Math.max(Math.ceil((bx0 - x0) / cell), 0), c1 = Math.min(Math.floor((bx1 - x0) / cell), cols - 1);
         const r0 = Math.max(Math.ceil((by0 - y0) / cell), 0), r1 = Math.min(Math.floor((by1 - y0) / cell), rows - 1);
