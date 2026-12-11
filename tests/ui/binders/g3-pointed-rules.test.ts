@@ -13,6 +13,11 @@
 //      O2373, and the lettering's is no one's by his word of 12:23 AM). A rule of theirs is by code in my file
 //      where their binder leaves it by code on their own, read here from their binders and not typed: the day
 //      they lay it this clause turns red, and the cure is mine (drop the leaving-out of src/ui/own-rules.ts).
+//      THE CLAUSE JUDGED WRONGLY UNTIL DEC 11 (the keeper's row O2885, the second helper's find): it asked by the
+//      rule's NAME alone, and Main and the Title hold the rule under the game's name by one name; Main lays the
+//      kit's since row O2373, the Title does not, so the name stood "by code" and a copy of Main that kept it
+//      by code passed. It asks now of the screen the copy is a copy of: the one that holds the rule where the
+//      copy holds it, in the same family at the same text size.
 //   4. IN THE FOUR WINDOWS the composer hands the painter the arm twice for each star.
 // The choice of a change holds the same in tests/ui/binders/change-pointed-rule.test.ts. No name and no number
 // of the game is typed: the star's shape is the kit's register's own.
@@ -57,6 +62,25 @@ const namesOf = (rules: LayoutElement[]): string[] => rules.filter(fits).map((el
 /** The names of the pointed rule's stand-ins in those screens' carried files, and of those their own binders leave by code. */
 const THEIR_RULES = new Set(THEIR_FILES.flatMap(({ file }) => namesOf(standIns(file.elements))));
 const THEIRS_BY_CODE = new Set(THEIR_FILES.flatMap(({ screen, bind, file }) => namesOf(standIns(boundBy(bind, screen, file)))));
+/** Where a rule stands: its file's family and text size, its name and its box. */
+const place = (family: string, size: string, el: LayoutElement): string => `${family}${size} ${el.name} ${el.box!.join(' ')}`;
+/**
+ * WHERE EACH RULE OF THEIRS STANDS, and whether the binder of the screen that holds it there leaves it by code
+ * (the keeper's row O2885): Main and the Title both hold the rule under the game's name by one name, and a copy
+ * is a copy of the one that holds it where the copy does, in the same family at the same text size.
+ */
+const THEIR_PLACES = new Map<string, { screen: string; byCode: boolean }[]>();
+for (const { screens, bind } of THEIRS) {
+  for (const screen of screens) {
+    for (const { family, size, file } of everyFile(screen)) {
+      const left = namesOf(standIns(boundBy(bind, screen, file)));
+      for (const el of standIns(file.elements).filter(fits)) {
+        const at = place(family, size, el);
+        THEIR_PLACES.set(at, [...(THEIR_PLACES.get(at) ?? []), { screen, byCode: left.includes(el.name) }]);
+      }
+    }
+  }
+}
 const SEED = 1;
 const [W, H] = [2, 3] as const;
 /** Less than this of a unit of the layout is the arithmetic's own. */
@@ -113,24 +137,28 @@ describe('the pointed rule is laid from the kit on the screens G3 binds', () => 
     expect(seen).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
 
-  it('A COPY OF ANOTHER OWNER\'S SCREEN LOOKS AS THAT SCREEN LOOKS: a rule of the Loadout, of Main or of the Title that a file of mine carries behind a prompt is by code where that screen\'s own binder leaves it by code, and the kit\'s where it lays the kit\'s', () => {
+  it('A COPY OF ANOTHER OWNER\'S SCREEN LOOKS AS THAT SCREEN LOOKS: a rule of the Loadout, of Main or of the Title that a file of mine carries behind a prompt is by code where the screen it is a copy of leaves it by code, and the kit\'s where that screen lays the kit\'s (the keeper\'s row O2885: the screen is told by where the rule stands, not by its name alone)', () => {
     const faults: string[] = [];
+    const [kept, laid] = [new Set<string>(), new Set<string>()];
     let copies = 0;
     for (const { screen, bind } of ALL) {
       for (const { moment, family, size, file } of everyFile(screen)) {
-        const carried = namesOf(standIns(file.elements)).filter((name) => THEIR_RULES.has(name));
+        const carried = standIns(file.elements).filter(fits).filter((el) => THEIR_RULES.has(el.name));
         if (carried.length === 0) continue;
-        const bound = boundBy(bind, screen, file);
-        const left = namesOf(standIns(bound));
-        for (const name of new Set(carried)) {
-          const [was, is] = [carried.filter((n) => n === name).length, left.filter((n) => n === name).length];
-          const want = THEIRS_BY_CODE.has(name) ? was : 0;
-          if (is !== want) faults.push(`${screen} ${moment} ${family}${size}, ${name}: ${is} of ${was} by code, where its own screen ${want === 0 ? 'lays the kit\'s' : 'leaves it by code'}`);
-          copies += was;
+        const left = new Set(standIns(boundBy(bind, screen, file)).filter(fits).map((el) => place(family, size, el)));
+        for (const el of carried) {
+          const at = `${screen} ${moment} ${family}${size}, ${el.name}`;
+          const theirs = THEIR_PLACES.get(place(family, size, el)) ?? [];
+          const byCode = new Set(theirs.map((t) => t.byCode));
+          copies += 1;
+          if (byCode.size !== 1) { faults.push(`${at}: ${theirs.length === 0 ? 'stands where no file of theirs holds it' : `the screens it may be a copy of do not agree (${[...new Set(theirs.map((t) => t.screen))].join(', ')})`}`); continue; }
+          const [want, is] = [byCode.has(true), left.has(place(family, size, el))];
+          (want ? kept : laid).add(theirs[0]!.screen);
+          if (is !== want) faults.push(`${at}: ${is ? 'by code' : 'the kit\'s'}, where ${theirs[0]!.screen}, the screen it is a copy of, ${want ? 'leaves it by code' : 'lays the kit\'s'}`);
         }
       }
     }
-    expect(faults.slice(0, SHOWN), `${faults.length} faults`).toEqual([]);
+    expect(faults.slice(0, SHOWN), `${faults.length} faults of ${copies} copies (kept by code as ${[...kept].join(', ')}; the kit's as ${[...laid].join(', ')})`).toEqual([]);
     expect(copies).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
 
