@@ -2,6 +2,65 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 89: a sixth sweep (seed 6) of thirty changes: 22 caught, 8 stood; five now red on their own change, three change nothing (two with their facts held); two pairs of signs said twice, both caught (Dec 10, 2026, written 7:32 PM Mountain Time, clock read)
+
+The lead's el32 (2) and el37 ("your pick stands (one more starting number, of play.ts, and the pairs of the
+lines said twice)"). Seeds 1 to 5 are ELITES 83 to 86 and 88.
+
+HEAD: agent/elites-sweep 0fee7abf10ba8707d487645ae4109197160a3462 (8 over main caf5e0f3, one over the
+8c07ae4b the lead listed for the sixth round; one test file, no src):
+tests/sim/enemies/elites/sweep-edges.test.ts, 44 tests to 53.
+
+The sweep. The same tool (scratch), the lines of seeds 1 to 5 left out: 30 places (28 play.ts, 1 cards.ts,
+1 reads.ts). MEASURED 7:08:41 to 7:22:46 PM on agent/elites-sweep 8c07ae4b (src = main caf5e0f3): 22 caught,
+8 stood, 0 ended by the limit; the tree clean after it and the two src files equal to their kept copies.
+
+The eight that stood (line numbers of main caf5e0f3):
+
+| # | place | change | what it is | now |
+|---|---|---|---|---|
+| 1 | play.ts 276 inPlay | `return true` to `return false` | a card's next cast is held while a mark of it is still to be laid (l.144, l.287, l.342). CHANGES NOTHING on any ride: the hazards' line below it answers alone, since no card ends with a mark of its own still to come | green; the fact held: "no card of the 32, plain or veteran, ends in the open with a mark of its own still to be laid" (the bed's PLAYS, both) |
+| 2 | play.ts 295 placeOf | a fan's `(s.rInner + s.rOuter) / 2` to `-` | where a cone's tell and strike are HEARD: behind the body, not half way down its axis (CONTRACT 3 V1, "`pos` at 'strike' is where the strike lands"; the PICK marked at the line) | red: "tell, y: expected ... to be close to ..." on both bearings (Heavy Cleave) |
+| 3 | play.ts 568 hiddenLate | `m.cls === null \|\| m.tell <= 0 \|\|` to `&&` | the window would be asked of a neutral mark due later. CHANGES NOTHING: every mark warns (the first sweep's fact) and no neutral mark is due later | green; the fact held: "no mark that never hurts waits to be laid" (act 0, from 'tell', lay 0; the five rallies' rings today) |
+| 4 | play.ts 694 tend | `rec.g > 0` to `>=` | a mark of NO group that lands would write a key of group 0 into the bag's list of landed groups. Alone no reader reads it (each asks a group above 0); with either reader's sign beside it, it is read (the pairs, below) | red: "expected [ '1:0' ] to deeply equal []" (a Warlock's orb on a rider who is hit) |
+| 5 | play.ts 1023 tendZone | `room <= 0` to `<` | a zone with no room. CHANGES NOTHING, STATED by reading: `.slice(0, 0)` is empty and the next line returns on it | green; not held |
+| 6 | play.ts 1108 inSight | `state.rider.pos.x - e.pos.x` to `+` | a card's sight (BUILD-31 7c; l.85, l.140) from a body off the ground's origin: the third sweep's case lays the rider level with the body, where the wrong x only lengthens the same line | red: "Chain-Collar Lash, Houndmaster: a wall on the line: expected true to be false" (the rider straight up y) |
+| 7 | play.ts 2296 hold | `tick < h.liveAt` to `<=` | a mark that went live the tick BEFORE a freeze is set back to its tell on every held tick: "its marks in place until thaw" (l.20) | red: "held tick 0: expected 'tell' to be 'live'" (the Cleave's fan and the Grasp's second ring) |
+| 8 | cards.ts 1540 Resonant Chime-Staff | the arc's `l.oy + l.uy * n('plant_L')` to `-` | "centred on the planted Chime-Staff" (l.541, l.543): the Bell-Arc's point on a bearing off x; every bed heads her down x | red: "arc, y: expected ... to be close to ..." |
+
+Five red, three green. MEASURED by prove.py on the finished file, 7:26:35 to 7:27:07 PM: rows 2, 4, 6, 7 red
+on their own change (51 passed and 2 failed for rows 2 and 7; 52 and 1 for rows 4 and 6), rows 1, 3, 5 green
+(53 passed); row 8, whose line the tool could not find by its cut text, laid by hand at 7:27 PM (not
+stamped): 1 failed, 52 passed. After each the src compared equal to its kept copy.
+
+THE PAIRS OF THE LINES SAID TWICE (my pick, the lead's yes in el37). The lines of my src that the six seeds
+found green because a second line says the same thing: (a) l.1274 with l.1317, l.1443, l.1580, done in
+ELITES 88 (one gap, held); (b) l.694 with its two readers l.543 `m.unless > 0` and l.544 `m.ends > 0`
+(seed 2's row 2, "STATED by reading; not held", and row 4 above); (c) the hand's two reads of a hazard's
+last tick, l.728 and l.2331, each green alone because the module spends first. MEASURED 7:28:10 to 7:30:14
+PM, the folder's fast tests with both signs changed, the file put back and compared equal after each:
+- l.544 + l.694: 4 failed, 2939 passed (places.test.ts twice, trims-marks.test.ts, and row 4's new test).
+- l.543 + l.694: the same 4 failed, 2939 passed.
+- l.728 + l.2331: 0 failed, 2943 passed: together they change nothing either, for the one reason of each
+  (src/sim/enemies/index.ts l.2314 spends the hazard before any hand's tick; not my file, not held).
+NOT PAIRED: lines whose second saying is in another owner's file (l.1237 with clip.ts; l.511 with
+`clearLane`'s caller), and row 5 (its second saying is no sign).
+
+THE HEAD. MEASURED on 0fee7abf's tree 7:30:44 to 7:31:27 PM, the folder's fast tests and
+tests/engine-math.test.ts: 64 files, 2957 passed, 0 failed, 1 skipped. tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the whole npm test, the
+build, the real-loop and soak files of my folder, any page check.
+
+PICKS: none in src. In the tests: a mark of no group leaves no record in the bag's list (the list is what
+its readers take it for; the plan names no such list).
+
+SIX SEEDS TOGETHER: 215 changes; 165 caught; 49 stood (13, 9, 7, 4, 8, 8); 1 never ended (caught by its
+limit). Of the 49: 36 red on their own change now, by tests alone; 13 that change nothing (1 caught by tsc,
+MEASURED; 7 with their facts held; 5 STATED by reading). One gap more by a pair of signs (ELITES 88).
+
+NEXT, my pick: the count that stands does not fall (8 of 27, 8 of 30), and each seed has left three gaps a
+ride reads or more, so a seventh seed of play.ts by the same rule, behind any row of the keeper's.
+
 ## ELITES 88: a fifth sweep (seed 5) of twenty-seven changes: 19 caught, 8 stood; five gaps now held and a sixth found beside them; three change nothing a ride reads (Dec 10, 2026, written 7:07 PM Mountain Time, clock read)
 
 The lead's el32 (2) and el35 (4) ("Then your fifth sweep again, whole"). Seeds 1 to 4 are ELITES 83 to 86.
