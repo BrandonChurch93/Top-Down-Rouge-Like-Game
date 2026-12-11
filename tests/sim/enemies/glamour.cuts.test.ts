@@ -4,12 +4,12 @@
 // run, the file put back; nothing of src committed; six heavier files that ride the rule were not run
 // through, so a test of theirs may hold a line too). Each test here says the line of the plan it holds and the line
 // of the module whose cut it turns red. No fault of the module was found: the tests hold what is.
-// The last group (Dec 11, 2026, 1:04 to 1:11 AM MT) is of the Giant Gloam Hound, stood off the floor's axes.
+// The last group (Dec 11, 2026, 1:04 to 1:15 AM MT) is of the Giant Gloam Hound, stood off the floor's axes.
 // Every number is read from the data: the card's measures, the settings, the bodies' own cards. A share
 // (a half, nine parts in ten) is the test's own and no number of the game.
 import { describe, expect, it, vi } from 'vitest';
 import { proseNumber } from '../../../src/data/index';
-import { CLOCKWISE, addEnemy, addHazard } from '../../../src/sim/contract/index';
+import { CLOCKWISE, addEnemy, addHazard, sharedStatus, solidCircle } from '../../../src/sim/contract/index';
 import type { Ctx, DataId, Enemy, Hazard, LaidShape, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
 import { COPY, GLAMOUR_CARRIERS, GLAMOUR_GIANTS, GLAMOUR_RULE, copyOf, copyOffset, formed, glamour, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
@@ -17,6 +17,7 @@ import { keysOf } from '../../../src/sim/enemies/hand';
 import { ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
 import { VIEW_OF_ONE, makeBed } from './driver';
 import type { Bed } from './driver';
+import type { Host } from '../../../src/sim/enemies/frame';
 
 /**
  * The time limit of one test of this file, in the machine's milliseconds (the lead's rule of Dec 4, 2026,
@@ -629,9 +630,35 @@ describe('Fae Glamour on the Giant Gloam Hound, off the floor\'s axes (ENEMIES-b
     expect(copies(bed, e)).toHaveLength(1);
   });
 
-  it('the giant\'s step walks the straight way to the copy\'s locked point off both axes, the same share of it on each tick of `GlamourStep` (l.596, "Do not teleport")', () => {
-    // glamour.ts l.766, `stride`: the giant's feet on each axis. The older test of the walk stands the
-    // giant on the knight's row, where the copy is square off it and the walk has no travel on x.
+  it('a giant inside its grace is shown no copy under the module\'s host, and is shown it at the rule\'s tick under a host that hands no word of a body\'s grace (frame.ts, Host.graceOver: "optional as the frame\'s later words are, for a bed\'s stand-in host")', () => {
+    // glamour.ts l.593, the `?? true`: such a host has no grace to speak of, and every giant's reads as over
+    // there. Held as it stands; the module's own host always hands the word.
+    const bed = bedAt();
+    const e = giant(bed, aslant(bed, 1 / 4));
+    stand(bed, e, ['the tick it is seen', 'the tick the rule sees it'].length);
+    const host = hostOf(bed.state, bed.ctx);
+    expect(host.graceOver?.(e)).toBe(false);
+    expect(copies(bed, e)).toHaveLength(0);
+    glamour.tick!(bed.state, bed.ctx, host);
+    expect(copies(bed, e)).toHaveLength(0);
+    const bare: Host = { ...host };
+    delete bare.graceOver;
+    glamour.tick!(bed.state, bed.ctx, bare);
+    expect(copies(bed, e)).toHaveLength(1);
+    expect(glamourStage(e)).toBe('copy');
+  });
+
+  /** The card's own When from where the body stands, as the boss hands it: the knight in its range, and the lane it would lay. */
+  function readyOf(bed: Bed, e: Enemy): readonly LaidShape[] | null {
+    const rider = bed.state.rider.pos;
+    const d = gap(e.pos, rider);
+    if (d > reach() || d === 0) return null;
+    const tick = bed.state.clock.tick;
+    return [{ shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: rider.x, y1: rider.y, r: e.radius }, from: tick + 1, to: tick + 2 }];
+  }
+
+  /** A giant off both axes of the knight whose step has begun on this tick: its copy whole, its feet planted, the copy's point off both axes of them. */
+  function stepping(): { bed: Bed; e: Enemy; copy: Hazard; point: Vec; feet: Vec; carry: () => boolean } {
     const bed = bedAt();
     const far = reach() / 2;
     const e = giant(bed, { x: far * Math.SQRT1_2, y: far * Math.SQRT1_2 });
@@ -643,25 +670,86 @@ describe('Fae Glamour on the Giant Gloam Hound, off the floor\'s axes (ENEMIES-b
     const feet = { ...e.pos };
     expect(Math.abs(point.x - feet.x)).toBeGreaterThan(e.radius / 100);
     expect(Math.abs(point.y - feet.y)).toBeGreaterThan(e.radius / 100);
-    /** The card's own When from where the body stands, as the boss hands it: the knight in its range, and the lane it would lay. */
-    const ready = (): readonly LaidShape[] | null => {
-      const rider = bed.state.rider.pos;
-      const d = gap(e.pos, rider);
-      if (d > reach() || d === 0) return null;
-      const tick = bed.state.clock.tick;
-      return [{ shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: rider.x, y1: rider.y, r: e.radius }, from: tick + 1, to: tick + 2 }];
-    };
     expect(gap(point, bed.state.rider.pos)).toBeLessThan(reach());
     const mod = bed.ctx.modules.enemies;
-    expect(mod.landRuleStart!(bed.state, bed.ctx, e, ready)).toBe('step');
+    expect(mod.landRuleStart!(bed.state, bed.ctx, e, () => readyOf(bed, e))).toBe('step');
     expect(e.pos).toEqual(feet);
+    expect(stepTicks(bed)).toBeGreaterThan(['the tick it walks', 'the tick it is stopped', 'a tick left'].length);
+    return { bed, e, copy: copy!, point, feet, carry: () => mod.landRuleCarry!(bed.state, bed.ctx, e) };
+  }
+
+  it('the giant\'s step walks the straight way to the copy\'s locked point off both axes, the same share of it on each tick of `GlamourStep`, at that tick\'s own speed, and stands at no speed on the tick it lands (l.596, "Do not teleport")', () => {
+    // glamour.ts l.766, `stride`: the giant's feet on each axis; l.812: its speed on the tick it lands. The
+    // older test of the walk stands the giant on the knight's row, where the copy is square off it and the
+    // walk has no travel on x, and reads no speed.
+    const { bed, e, copy, point, feet, carry } = stepping();
     const n = stepTicks(bed);
+    const hz = bed.ctx.data.stepHz;
     for (let i = 1; i <= n; i++) {
       stand(bed, e, 1);
-      expect(mod.landRuleCarry!(bed.state, bed.ctx, e), `the tick ${i} of ${n}`).toBe(i < n);
+      expect(carry(), `the tick ${i} of ${n}`).toBe(i < n);
       expect(e.pos.x, `x on the tick ${i}`).toBeCloseTo(feet.x + ((point.x - feet.x) * i) / n, 9);
       expect(e.pos.y, `y on the tick ${i}`).toBeCloseTo(feet.y + ((point.y - feet.y) * i) / n, 9);
+      if (i < n) {
+        expect(e.vel.x, `speed on x on the tick ${i}`).toBeCloseTo((e.pos.x - e.prev.x) * hz, 9);
+        expect(e.vel.y, `speed on y on the tick ${i}`).toBeCloseTo((e.pos.y - e.prev.y) * hz, 9);
+        expect(Math.min(Math.abs(e.vel.x), Math.abs(e.vel.y)), `speed on the tick ${i}`).toBeGreaterThan(0);
+      }
     }
-    expect(copy!.own['out']).toBe('used');
+    expect(e.vel).toEqual({ x: 0, y: 0 });
+    expect(copy.own['out']).toBe('used');
+  });
+
+  it('a root on the giant while its step runs ends the step where it stands, and the card is the boss\'s to try on that same tick: the carry answers false (l.597, "Root stops the carrier\'s travel ... end the step at the last legal foot point. Try the plain attack from there")', () => {
+    // glamour.ts l.797: the answer on the tick the root is met. The older tests root a regular, whose own
+    // hand thinks next; none asks the giant's seam what it answers.
+    const { bed, e, copy, carry } = stepping();
+    stand(bed, e, 1);
+    expect(carry()).toBe(true);
+    const feet = { ...e.pos };
+    sharedStatus(e).rootUntil = bed.state.clock.tick + stepTicks(bed);
+    stand(bed, e, 1);
+    expect(carry()).toBe(false);
+    expect(copy.own['out']).toBe('end');
+    expect(glamourStage(e)).toBe('over');
+    expect(e.pos).toEqual(feet);
+  });
+
+  it('a solid that rises in the way of the giant\'s step stops it on the straight way, its disk at the solid\'s, at no speed, and the card is the boss\'s to try on that same tick (l.597, "a new obstruction ... end the step at the last legal foot point"; l.596, "Do not ... phase through solids")', () => {
+    // glamour.ts l.766 (the feet on each axis at a share of the tick's travel), l.803 (the speed) and l.805
+    // (the answer). The older test of the solid reads that the copy ended and the giant is short of the point.
+    const { bed, e, copy, point, feet, carry } = stepping();
+    const whole = gap(feet, point);
+    const way = { x: (point.x - feet.x) / whole, y: (point.y - feet.y) / whole };
+    // A small round solid beside the middle of the way, nine parts in ten of the two radii off it: clear of
+    // the giant's disk where it stands and of the copy's where it is, and in the path of the giant's disk.
+    const r = e.radius / 10;
+    const reachOf = e.radius + r;
+    const aside = (reachOf * 9) / 10;
+    const mid = { x: feet.x + (way.x * whole) / 2 - way.y * aside, y: feet.y + (way.y * whole) / 2 + way.x * aside };
+    expect(gap(mid, feet)).toBeGreaterThan(reachOf);
+    expect(gap(mid, point)).toBeGreaterThan(reachOf);
+    bed.state.field.solids = [{ id: 0, class: 'small', shape: solidCircle(mid.x, mid.y, r) }];
+    let walked = 0;
+    let before = { ...e.pos };
+    for (let i = 0; i < stepTicks(bed); i++) {
+      before = { ...e.pos };
+      stand(bed, e, 1);
+      if (!carry()) break;
+      walked += 1;
+      expect(Math.hypot(e.vel.x, e.vel.y), `the tick ${i}`).toBeGreaterThan(0);
+    }
+    expect(walked).toBeGreaterThan(0);
+    expect(walked).toBeLessThan(stepTicks(bed) - 1);
+    expect(copy.own['out']).toBe('end');
+    expect(glamourStage(e)).toBe('over');
+    expect(e.vel).toEqual({ x: 0, y: 0 });
+    // The last legal feet: gone on this very tick, on the straight way, the two disks touching, short of the point.
+    const gone = gap(e.pos, before);
+    expect(gone).toBeGreaterThan(0);
+    expect(gone).toBeLessThan(whole / stepTicks(bed));
+    expect((e.pos.x - feet.x) * way.y - (e.pos.y - feet.y) * way.x).toBeCloseTo(0, 6);
+    expect((e.pos.x - feet.x) * way.x + (e.pos.y - feet.y) * way.y).toBeLessThan(whole / 2);
+    expect(gap(e.pos, mid)).toBeCloseTo(reachOf, 6);
   });
 });
