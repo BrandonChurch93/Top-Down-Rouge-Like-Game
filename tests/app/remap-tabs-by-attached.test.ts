@@ -72,13 +72,38 @@ function opened(window: string, attached: { keyboard: boolean; controller: boole
   return core;
 }
 
+/**
+ * THE EXPECTED FAILS (the screens app builder's word of Dec 10, 2026, 7:56 PM MT: "what only a carried file can
+ * cure is NOT yours and not mine: name me the file and the row and mark those cells expected fails with a row of
+ * the kept list ... so no unmarked red rides"). `OWED` names each cell that is an expected fail (`it.fails`),
+ * with what it is short of; the one place has its row in tests/tools/skips.list.ts. A cell that comes to hold
+ * fails to fail: its name then goes out of `OWED`, and with the last of them the place and its row.
+ * READ, not run: no carried file of the keyboard's list names a tab (src/ui/layouts/remap_keys: `list`,
+ * `capture`, `key_caps`, `swap`, `after_reset`, every family and Text size), and every carried file of the
+ * controller's list names both (`controller_caps`, `controller_caps_nintendo`, `controller_caps_playstation`,
+ * `capture_pad`); the binder is told the bindings and not what is attached (src/app/core.ts, `handed`;
+ * src/app/roads.ts, `remap_keys.view`).
+ */
+const NO_TABS_FORM = 'the keyboard\'s list has no carried form under the two tabs, and the view is not told what is attached';
+const TABS_FORM = 'the controller\'s list has no carried form without its tabs, and the view is not told what is attached';
+const OWED: Record<string, string> = {
+  ...Object.fromEntries(WINDOWS.map((window) => [`${window}, both`, NO_TABS_FORM])),
+  ...Object.fromEntries(TOUCH.map((window) => [`${window}, a controller alone`, TABS_FORM])),
+};
+/** A test of a cell: an expected fail where `OWED` names the cell. */
+function cell(name: string, title: string, body: () => void): void {
+  const owed = OWED[name];
+  if (owed === undefined) it(title, body, TEST_MS);
+  else it.fails(`EXPECTED FAIL fault 11 (${name}: ${owed}): ${title}`, body, TEST_MS);
+}
+
 describe('Remap keys bears its two tabs where a keyboard and a controller are attached, and none where one is (l.309)', () => {
   it('there is a window with touch, where a controller can be alone', () => {
     expect(TOUCH.length).toBeGreaterThan(0);
   }, TEST_MS);
 
   for (const window of WINDOWS) {
-    it(`${window}, a keyboard and a controller: the view opens with both tabs, and each leads to the other's list and back`, () => {
+    cell(`${window}, both`, `${window}, a keyboard and a controller: the view opens with both tabs, and each leads to the other's list and back`, () => {
       const at = `${window}, a keyboard and a controller`;
       const core = opened(window, { keyboard: true, controller: true }, at);
       const first = view(core).device;
@@ -90,7 +115,7 @@ describe('Remap keys bears its two tabs where a keyboard and a controller are at
         expect(tabsOn(core).sort(), `${at}: the tabs on the list of the ${device}`).toEqual([...TABS].sort());
         expect(openOn(core), `${at}: the tab drawn open on the list of the ${device}`).toEqual([CONTROL.tab[device]]);
       }
-    }, TEST_MS);
+    });
 
     it(`${window}, a keyboard alone: the keyboard's list and no tab`, () => {
       const at = `${window}, a keyboard alone`;
@@ -101,11 +126,11 @@ describe('Remap keys bears its two tabs where a keyboard and a controller are at
   }
 
   for (const window of TOUCH) {
-    it(`${window}, a controller alone: the controller's list and no tab`, () => {
+    cell(`${window}, a controller alone`, `${window}, a controller alone: the controller's list and no tab`, () => {
       const at = `${window}, a controller alone`;
       const core = opened(window, { keyboard: false, controller: true }, at);
       expect(view(core).device, at).toBe(CONTROLLER);
       expect(tabsOn(core), `${at}: the tabs`).toEqual([]);
-    }, TEST_MS);
+    });
   }
 });
