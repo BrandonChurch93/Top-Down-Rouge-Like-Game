@@ -29,6 +29,9 @@
 // of a returning player; Main; the Pause of a ride): the opener's control reached by
 // the focus; Confirm; the Settings; Back by Esc or by the controller's Back; the screen that stands again and
 // the focus told at that picture as the page tells it.
+// HELD WITH IT: the opener's press kept under a row's (the gear; the Settings; the row of Remap keys or of the
+// Credits; that screen; Back: the row; Back: the gear); the Settings left by Confirm on their Back arrow; the
+// Settings opened a second time, new to the focus.
 // HELD BESIDE IT: opened by the row's own key or button from the Title or from Main
 // (game-plan/GAME-PLAN-settings.md l.291: "`G` opens Settings", "`Menu` opens Settings"), Back leaves the
 // focus on the control it stood on, not on the gear nobody pressed (src/app/inputs/intents.ts, of that key:
@@ -36,7 +39,7 @@
 // landed this is green before a cure (the guard of a cure); with the focus a step on it is the same fault:
 // the opener, standing again, is a new screen to the focus, and the place the player walked to is lost.
 // NOT HELD HERE: the ring drawn on the page; a pointer or a finger (the focus is then the pointer's); the
-// Settings left by another road than Back; the other screens of the game that Back leaves (the Store, the
+// Settings left by another road than Back (a save deleted, a code taken); the other screens of the game that Back leaves (the Store, the
 // Codex, the World Map): NOT READ by this reader.
 //
 // No control of the game is typed but the gear and the Pause's row of the Settings, as the app names them
@@ -47,12 +50,13 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
-import { SETTINGS } from '../../src/app/core';
+import { BACK, SETTINGS } from '../../src/app/core';
 import { PAD, PadReader } from '../../src/app/inputs/gamepad';
 import type { PadLike } from '../../src/app/inputs/gamepad';
 import { Focus, listens, tabbed, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';
 import { keyIntent } from '../../src/app/inputs/keyboard';
+import { NOT_IN_RUN, SETTINGS_OPENS } from '../../src/app/roads';
 import { DEVICES } from '../../src/ui/binders/remap_keys';
 import type { Device } from '../../src/ui/binders/remap_keys';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
@@ -74,6 +78,10 @@ const RIDE = 'menu.title.ride', PAUSE = 'pause';
 const TITLE = 'title', TO_MAIN = 'menu.title.main_menu';
 /** The Pause's row of the Settings (the carried Pause's control). */
 const PAUSE_SETTINGS = 'run.pause.settings';
+/** The rows of the Settings that open a screen from every opener, the Pause too (src/app/roads.ts: Import and Delete take no press over a paused run). */
+const ROWS = Object.entries(SETTINGS_OPENS).filter(([row]) => !NOT_IN_RUN.includes(row));
+/** The role of a tab in a composed file (src/ui/compose.ts, `Control.role`). */
+const TAB_ROLE = 'tab';
 /** How many steps of a ride a press of Pause may take to show the panel. */
 const PAUSE_STEPS = WINDOWS.length + TOUCH.length;
 
@@ -146,7 +154,15 @@ function page(window: string, device: Device, opener: (typeof OPENERS)[number], 
     expect(picture(), `${at}: the focus comes to ${id} by steps`).toBe(id);
   };
   const stands = (): string => `${core.screen().id}/${core.screen().moment}`;
-  return { core, picture, confirm, back, shortcut, to, step: next, stands };
+  /** On the Settings: the group opened that shows a row (the first tab of the rail under which the row takes a press), as a tap on its tab opens it. */
+  const group = (row: string): void => {
+    const tabs = controls().filter((c) => c.role === TAB_ROLE && c.enabled).map((c) => c.id);
+    expect(tabs.find((tab) => { core.act(tab); return controls().some((c) => c.id === row && c.enabled); }), `${at}: a group of the Settings shows ${row}`).toBeDefined();
+    picture();
+  };
+  /** Where a focus that has seen nothing stands on the screen showing. */
+  const anew = (): string | null => new Focus().on(core.screen(), controls());
+  return { core, picture, confirm, back, shortcut, to, step: next, stands, group, anew };
 }
 
 /** The cells: a keyboard alone on every window, a controller alone on every window with touch. */
@@ -172,6 +188,53 @@ describe('Back from the Settings returns the focus to the control that opened th
       expect(p.core.screen().id, `${at}: Confirm on ${opener.control} opens the Settings`).toBe(SETTINGS);
       p.back();
       expect(p.stands(), `${at}: Back returns to the exact opener`).toBe(from);
+      expect(p.picture(), `${at}: the focus after Back`).toBe(opener.control);
+    }, TEST_MS);
+  }
+
+  // The opener's press is kept under a row's: the gear, then the row that opened a screen, each given back in its turn.
+  for (const { window, device } of CELLS) for (const opener of OPENERS) for (const [row, opens] of ROWS) {
+    const at = `${window}, a ${device} alone, ${opener.name}, ${row}`;
+
+    it(`${at}: the row opens ${opens}; Back returns the focus to the row, and Back again to ${opener.control}`, () => {
+      const p = page(window, device, opener, at);
+      const from = p.stands();
+      p.to(opener.control);
+      p.confirm();
+      expect(p.core.screen().id, `${at}: Confirm on ${opener.control} opens the Settings`).toBe(SETTINGS);
+      p.group(row);
+      p.to(row);
+      p.confirm();
+      expect(p.core.screen().id, `${at}: Confirm on the row opens its screen`).toBe(opens);
+      p.back();
+      expect(p.core.screen().id, `${at}: Back returns to the Settings`).toBe(SETTINGS);
+      expect(p.picture(), `${at}: the focus after Back`).toBe(row);
+      p.back();
+      expect(p.stands(), `${at}: Back again returns to the exact opener`).toBe(from);
+      expect(p.picture(), `${at}: the focus after Back again`).toBe(opener.control);
+    }, TEST_MS);
+  }
+
+  for (const { window, device } of CELLS) for (const opener of OPENERS) {
+    const at = `${window}, a ${device} alone, ${opener.name}`;
+
+    it(`${at}: left by Confirm on the Back arrow of the Settings, the focus is on ${opener.control}; opened again, the Settings are new to the focus`, () => {
+      const p = page(window, device, opener, at);
+      const from = p.stands();
+      p.to(opener.control);
+      p.confirm();
+      expect(p.core.screen().id, `${at}: Confirm on ${opener.control} opens the Settings`).toBe(SETTINGS);
+      const first = p.picture();
+      expect(first, `${at}: the Settings are new to the focus`).toBe(p.anew());
+      p.step();
+      p.to(BACK);
+      p.confirm();
+      expect(p.stands(), `${at}: Confirm on the Back arrow returns to the exact opener`).toBe(from);
+      expect(p.picture(), `${at}: the focus after the Back arrow`).toBe(opener.control);
+      p.confirm();
+      expect(p.core.screen().id, `${at}: Confirm opens the Settings again`).toBe(SETTINGS);
+      expect(p.picture(), `${at}: the Settings opened again are new to the focus`).toBe(first);
+      p.back();
       expect(p.picture(), `${at}: the focus after Back`).toBe(opener.control);
     }, TEST_MS);
   }
