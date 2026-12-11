@@ -109,6 +109,10 @@
 // src/sim/enemies/formation.ts): 1 place new, D8 of tests/lands/la8/called-marks-ride.test.ts (on the step
 // the Giant Marble Acolyte's called Acolytes are born the fight still tells marks no body stands on, through
 // the call's strike; the frame's key, src/sim/boss/index.ts). 1 of Land 8 stands.
+// LIFTED (Dec 10, 2026, the team of Land 8, on the join of the fifth round over aab567c1, by the landing
+// builder's word of 8:56 PM MT on the lead's lb115 (vi)): that one, D8 of
+// tests/lands/la8/called-marks-ride.test.ts, met by the boss builder's J 122
+// (4176472c59fa67e519b810aa3cff6af57e049a0e): its mark and its row go out together. None of Land 8 stands.
 // ADDED (Dec 9, 2026, the team of Land 3, by the lead's rule R47 of 3:41 PM MT: "a land head rides a round only
 // green ... each place has its row in tests/tools/skips.list.ts in the same sha (owner: the owner of the cure;
 // lifts: the row of the keeper)"): 4 places new, the expected fails of Land 3's differences D1 (the Giant Marsh
@@ -594,7 +598,6 @@ export const KEPT = [
   { file: 'tests/lands/la4/sandkhan-outriders.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', owner: 'sandbox_prober', lifts: 'O2379 of the mappers\' list (Land 4, D4)' },
   { file: 'tests/lands/look/land-badges-larger-than-cut.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2051 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): no land badge is drawn larger than it is cut in a judged window', owner: 'kit_builder', lifts: 'O2051' },
   { file: 'tests/lands/look/level-up-card-pieces.test.ts', how: 'it.fails', name: 'EXPECTED FAIL level_up.136 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): the frame of a card of the hand is drawn larger than it is cut in no judged window', owner: 'kit_builder', lifts: 'O1401 (the kit\\\'s list of the pictures drawn larger than cut: the file stands in the table of assets-src/ui-kit/BASE-TABLE.md as drawn over its cut in a judged window; PICK of the keeper of the look sample, no new row asked)' },
-  { file: 'tests/lands/la8/called-marks-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D8 (the lead\\\'s ruling ld8y of Dec 10, 2026, 7:54 AM MT; game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, game-plan/ENEMIES-bosses.md l.108; the cure is the boss builder\\\'s, the frame\\\'s key of a giant\\\'s call): $card, seed $seed: on the step of the birth no mark is told that no body of the call stands on', owner: 'boss_builder', lifts: 'the keeper\'s row O2695 (Land 8\'s difference D8): the cure of the frame\'s key of a giant\'s call (src/sim/boss/index.ts, callHelpers and keepMarks), by the lead\'s ruling ld8y of Dec 10, 2026, 7:54 AM MT; work/reports/land-8.md' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
