@@ -2228,7 +2228,11 @@ try {
       if (sceneReduce || word !== 'on') await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, word === 'on' ? null : word]);
       const unlit = typeof a.unlit === 'string' ? a.unlit.split(',').filter(Boolean) : [];
       const unlitLooks = unlit.length ? await w.page.evaluate(([l]) => window.effectsDev.unlightShapes(l), [unlit]) : [];
-      const tag = `${word}${sceneReduce ? '-reduce' : ''}${unlit.length ? `-unlit-${unlit.join('+')}` : ''}`;
+      // --guideshare <0 to 1>: the share of the tick each picture is drawn at (scene.draw's second word: what moves is eased between its last place and this
+      // tick's by it); left out, 0, as every measure before Dec 11, 2026, 5:50 AM MT was drawn. For setting this page beside a page that draws at another share.
+      const share = a.guideshare !== undefined ? Number(a.guideshare) : 0;
+      if (!(share >= 0 && share <= 1)) throw new Error('--guideshare wants a share of the tick, 0 to 1');
+      const tag = `${word}${sceneReduce ? '-reduce' : ''}${unlit.length ? `-unlit-${unlit.join('+')}` : ''}${share !== 0 ? `-share-${share}` : ''}`;
       const file = `${OUT}/guide-${tag}-${name}.f32`;
       rmSync(at(file), { force: true });
       mkdirSync(at(`${OUT}/guide-control`), { recursive: true });
@@ -2238,7 +2242,7 @@ try {
         const got = await w.page.evaluate(([s]) => window.effectsDev.rideToStep(s), [s0 + i]);
         if (got.end !== 'reached' || got.step !== s0 + i) { failed = true; console.error(`effects still: ${name}: step ${s0 + i} was not reached (${got.end}, step ${got.step}, tick ${got.tick})`); break; }
         const withPng = every > 0 && i % every === 0;
-        const g = await w.page.evaluate(([b, p]) => window.effectsDev.guideBlocks(0, b, p), [blockPx, withPng]);
+        const g = await w.page.evaluate(([b, p, sh]) => window.effectsDev.guideBlocks(sh, b, p), [blockPx, withPng, share]);
         rows = g.rows; cols = g.cols; pxPerL = got.pxPerL;
         appendFileSync(at(file), Buffer.from(g.b64, 'base64'));
         steps.push(got.step); ticks.push(got.tick);
@@ -2248,7 +2252,7 @@ try {
           control.push({ i, file: png });
         }
       }
-      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
+      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, shareOfTheTick: share, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
       console.log(`effects still: ${file}: ${steps.length} pictures from step ${s0}, ${rows} by ${cols} blocks of ${blockPx} px`);
       if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
       await w.context.close();

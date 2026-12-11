@@ -79,6 +79,15 @@ WHAT THE GUIDE LEAVES OPEN, AND THIS TOOL'S PICK FOR EACH (each a term of the to
      changes a block and is counted, as the guide counts whatever the screen shows (the floors builder, Dec 11, 2026, 3:01 AM, STATED by him:
      on the computer 378 of 1,173 blocks marked with no light lay far from any weapon). The tool cannot tell a light's block from the
      travel's; the same steps ridden with the light off and measured beside it do.
+  k. THE SHARE OF THE TICK. The game draws a picture between two ticks of its rules by a share (scene.draw's second word): what is eased (the
+     bodies, the knight, the shake) lies so far between its last place and this tick's; what is laid by the tick does not move with it. The
+     guide names no such thing. Every picture of a run is drawn at SHARE_OF_TICK, the tick's start: the capture's film draws there unless told
+     (src/app/game.ts, `drawOptions.alpha ?? 0`), the app itself at whatever share its loop leaves (src/app/core.ts), so no share is the game's
+     one. MEASURED Dec 11, 2026, 5:52 to 5:57 AM MT, one window and stretch on two pages (the effects' and the floors'): at 0 and at 1 a
+     tenth more px over the bar than at 0.5 (51,330 and 51,070 against 45,880; the most flashes of a block 12, 12 and 10), and at one share
+     the two pages within three blocks of each other. A run says its share (`reduce --share`; the effects' page writes it; a run of that
+     page from before this term was drawn at 0). `measure` takes a run of another share, or of none said, only with --beside, and the
+     record then names it: a figure is the method's only at the method's share.
 
 HOW TO RUN IT
   A whole ride at one window, every step below in its order (assets-src/fx-flare/flash_guide_ride.sh):
@@ -90,8 +99,9 @@ HOW TO RUN IT
     python3 assets-src/fx-flare/flash_guide.py control --folder out/work/guide --window wide --word on
     python3 assets-src/fx-flare/flash_guide.py measure --folder out/work/guide --window wide --words on,reduced,off [--record <file>]
   Any owner's own pictures (one PNG a step, the whole window at its own size, named so that they sort in the order of the steps):
-    python3 assets-src/fx-flare/flash_guide.py reduce  --pictures <folder> --folder <out> --window wide --word <a name of the run> [--keep worst]
-    python3 assets-src/fx-flare/flash_guide.py measure --folder <out> --window wide --words <name>[,<name>]
+    python3 assets-src/fx-flare/flash_guide.py reduce  --pictures <folder> --folder <out> --window wide --word <a name of the run> --share 0 [--keep worst]
+    python3 assets-src/fx-flare/flash_guide.py measure --folder <out> --window wide --words <name>[,<name>] [--beside]
+    (--share: the share of the tick YOUR page drew them at, k; the method's is 0. --beside: a run of another share is measured and named so.)
     (--keep worst stores, beside the blocks, the first picture of the worst second, so that `mark` can draw once your own pictures are gone;
      --keep 0,60,120 stores those pictures. Asked for by the floors builder, Dec 11, 2026, 3:01 AM.)
   Where it flashes, for an eye (the blocks over the bar in the worst second, outlined on a stored picture of that second):
@@ -127,6 +137,7 @@ COARSER = (2, 6)                         # a: the same counts at blocks so many 
 DARK = 1 / 255 / SLOPE                   # f: one step of a byte, linear
 STRETCH_STEPS = 180                      # h: the steps in a row measured of a ride, the busiest by the rules' events
 CONTROL_EVERY = 60                       # the control: every so many-th picture stored as a PNG too
+SHARE_OF_TICK = 0                        # k: the share of the tick every picture of a run is drawn at
 XYZ = ((0.4124, 0.3576, 0.1805), LUM, (0.0193, 0.1192, 0.9505))   # f: STATED, the sRGB matrix; its middle row is the guide's 5
 WINDOWS = {'wide': 'the computer', 'ipad': 'the iPad', 'phoneUpright': 'the upright phone', 'phoneSideways': 'the sideways phone'}
 WHICH_SECOND = ('TWO SECONDS, WHICH MAY NOT BE ONE: `thatWithinOneField_px`, `thatWithinOneField_cssPx2`, `shareOfTheSafeArea`, `thatSecondBeginsAtStep` and '
@@ -185,6 +196,13 @@ def blocks_of_picture(file, width, height, block):
     return out
 
 
+def share_of(facts):
+    """The share of the tick a run was drawn at (k): what its facts say; the effects' page before the term (its facts name `fromStep`) drew at 0; else not said."""
+    if 'shareOfTheTick' in facts:
+        return facts['shareOfTheTick']
+    return 0 if 'fromStep' in facts else None
+
+
 def load(folder, word, window):
     facts = json.loads((folder / f'guide-{word}-{window}.json').read_text())
     if facts['blockCss'] != BLOCK_CSS:
@@ -216,7 +234,7 @@ def reduce(a):
     rows, cols = w['height'] // block, w['width'] // block
     facts = {'window': a.window, 'width': w['width'], 'height': w['height'], 'deviceScale': w['scale'], 'blockCss': BLOCK_CSS, 'blockPx': block, 'rows': rows,
              'cols': cols, 'pictures': len(files), 'hz': hz(), 'steps': list(range(len(files))), 'from': 'stored pictures, read by the tool',
-             'first': files[0].name, 'last': files[-1].name}
+             'first': files[0].name, 'last': files[-1].name, 'shareOfTheTick': getattr(a, 'share', None)}
     keep = getattr(a, 'keep', None)
     if keep:
         # --keep: pictures stored beside the blocks, so that `mark` has one to draw on once the owner's own pictures are gone
@@ -410,11 +428,18 @@ def measure(a):
         'G': 'https://www.w3.org/WAI/WCAG22/Techniques/general/G176'},
         'terms': {'changeOfRelativeLuminance': CHANGE, 'theDarkerStateBelow': DARKER_BELOW, 'flashesInASecondOver': OVER, 'fieldCssPx': FIELD_CSS,
                   'shareOfTheField': QUARTER, 'safeAreaCssPx2': round(FIELD_CSS[0] * FIELD_CSS[1] * QUARTER), 'saturatedRedShare': RED_SHARE, 'redDifferenceInTheUcsDiagramOver': RED_UCS,
-                  'blockCssPx': BLOCK_CSS, 'stretchSteps': STRETCH_STEPS, 'stepsInASecond_byName_sim_step_hz': per_s},
+                  'blockCssPx': BLOCK_CSS, 'stretchSteps': STRETCH_STEPS, 'stepsInASecond_byName_sim_step_hz': per_s, 'shareOfTheTick': SHARE_OF_TICK},
         'whatTravelsUnderTheView': TRAVEL,
-        'window': a.window, 'main': a.main, 'head': a.head, 'words': {}}
+        'window': a.window, 'main': a.main, 'head': a.head, 'wordsNotAtTheMethodsShare': [], 'words': {}}
+    beside = bool(getattr(a, 'beside', False))
     for word in a.words.split(','):
         facts, S, w = load(folder, word, a.window)
+        share = share_of(facts)
+        if share != SHARE_OF_TICK:
+            if not beside:
+                die(f'{word}: drawn at the share {share} of the tick (None: its facts say none); the method\'s is {SHARE_OF_TICK}. With --beside it is measured, '
+                    f'and the record names it as no figure of the method')
+            said['wordsNotAtTheMethodsShare'].append(word)
         scale, block = w['scale'], facts['blockPx']
         fw, fh = FIELD_CSS[0] * scale, FIELD_CSS[1] * scale
         safe = round(fw * fh * QUARTER)
@@ -425,7 +450,7 @@ def measure(a):
         css = scale * scale
         m = {
             'replay': facts.get('replay'), 'rideAs': facts.get('rideAs'), 'flashing': facts.get('flashing'), 'sceneReduce': facts.get('sceneReduce'), 'looksWhoseAddedLightIsNotLaid': facts.get('unlit') or [],
-            'pictures': n, 'steps': [facts['steps'][0], facts['steps'][-1]], 'ticks': [facts['ticks'][0], facts['ticks'][-1]] if facts.get('ticks') else None,
+            'shareOfTheTick': share, 'pictures': n, 'steps': [facts['steps'][0], facts['steps'][-1]], 'ticks': [facts['ticks'][0], facts['ticks'][-1]] if facts.get('ticks') else None,
             'windowPx': [w['width'], w['height']], 'deviceScale': scale, 'blockPx': block, 'fieldPx': [fw, fh], 'safeAreaPx': safe,
             'mostFlashesOfABlockInAOneSecondPeriod': got['mostFlashes'],
             'byThePlace': {
@@ -475,7 +500,8 @@ def measure(a):
               f'{b["thatWithinOneField_px"]} px in one field = {b["thatWithinOneField_cssPx2"]} css px2 = {b["shareOfTheSafeArea"]} of the safe area (step {b["thatSecondBeginsAtStep"]}); '
               f'moment: {m["byTheMoment"]["shareOfTheSafeArea"]} of the safe area, large transitions {m["byTheMoment"]["largeTransitions"]}; '
               f'red: states {red_states}, transitions {rd["transitions"]}, most flashes {rd["mostFlashes"]}, {m["red"]["shareOfTheSafeArea"]} of the safe area; eye {m.get("byTheScreenAndTheEye", {}).get("underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm")} mm; '
-              f'coarser {json.dumps(m["atCoarserBlocks"])}; OVER {m["overTheGuidesBar"]}', flush=True)
+              f'coarser {json.dumps(m["atCoarserBlocks"])}; OVER {m["overTheGuidesBar"]}'
+              + ('' if share == SHARE_OF_TICK else f'; BESIDE THE METHOD: drawn at the share {share} of the tick, the method\'s is {SHARE_OF_TICK}'), flush=True)
     if a.record:
         out = Path(a.record) if Path(a.record).is_absolute() else ROOT / a.record
         if out.exists():
@@ -615,6 +641,29 @@ def selftest(a):
         kept = json.loads((tmp / 'out' / 'guide-two-wide.json').read_text()).get('control') or []
         if [c['i'] for c in kept] != [3, 40]:
             bad.append(f'reduce --keep 3,40: kept {[c["i"] for c in kept]}')
+        # k. THE SHARE OF THE TICK: a run says the share it was drawn at; a record holds the method's share alone unless a run is asked for BESIDE it
+        def measured(words, beside, name):
+            try:
+                measure(argparse.Namespace(folder=str(tmp / 'out'), window='wide', words=words, main=None, head=None, record=str(tmp / name), beside=beside))
+            except SystemExit:
+                return None
+            return json.loads((tmp / name).read_text())
+        reduce(argparse.Namespace(keep=None, share=SHARE_OF_TICK, **dict(base, word='atthetick')))
+        reduce(argparse.Namespace(keep=None, share=0.5, **dict(base, word='half')))
+        reduce(argparse.Namespace(keep=None, share=None, **dict(base, word='unsaid')))
+        got = [json.loads((tmp / 'out' / f'guide-{name}-wide.json').read_text()).get('shareOfTheTick', 'no key') for name in ('atthetick', 'half', 'unsaid')]
+        if got != [SHARE_OF_TICK, 0.5, None]:
+            bad.append(f'reduce --share: the facts say {got}; wanted [{SHARE_OF_TICK}, 0.5, None]')
+        r = measured('atthetick', False, 'r1.json')
+        if not r or r['terms'].get('shareOfTheTick') != SHARE_OF_TICK or r['words']['atthetick'].get('shareOfTheTick') != SHARE_OF_TICK or r.get('wordsNotAtTheMethodsShare') != []:
+            bad.append('measure: a run at the method\'s share: the record does not say the term, the run\'s share and no word beside it')
+        if measured('atthetick,half', False, 'r2.json') is not None:
+            bad.append('measure: a run at the share 0.5 was taken into a record without --beside')
+        if measured('unsaid', False, 'r3.json') is not None:
+            bad.append('measure: a run that says no share was taken into a record without --beside')
+        r = measured('atthetick,half,unsaid', True, 'r4.json')
+        if not r or r.get('wordsNotAtTheMethodsShare') != ['half', 'unsaid'] or r['words']['half'].get('shareOfTheTick') != 0.5 or r['words']['unsaid'].get('shareOfTheTick') is not None:
+            bad.append('measure --beside: the record does not name the runs that are not at the method\'s share, each with its own')
     if bad:
         die('selftest: ' + ' | '.join(bad))
     print('flash guide: selftest: the hand-made plots, fields and pictures are counted as the guide\'s words give them', flush=True)
@@ -624,7 +673,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('stage', choices=('reduce', 'control', 'measure', 'mark', 'selftest', 'terms'))
     ap.add_argument('--folder')
-    ap.add_argument('--term', choices=('BLOCK_CSS', 'STRETCH_STEPS', 'CONTROL_EVERY'))
+    ap.add_argument('--term', choices=('BLOCK_CSS', 'STRETCH_STEPS', 'CONTROL_EVERY', 'SHARE_OF_TICK'))
     ap.add_argument('--window', choices=tuple(WINDOWS))
     ap.add_argument('--word')
     ap.add_argument('--words')
@@ -634,6 +683,8 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--main')
     ap.add_argument('--head')
+    ap.add_argument('--share', type=float, help='reduce: the share of the tick the pictures were drawn at (k); left out, the facts say none')
+    ap.add_argument('--beside', action='store_true', help='measure: runs of another share of the tick than the method\'s are taken, and named in the record')
     a = ap.parse_args()
     {'reduce': reduce, 'control': control, 'measure': measure, 'mark': mark, 'selftest': selftest, 'terms': lambda a: print(globals()[a.term])}[a.stage](a)
 
