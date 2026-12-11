@@ -1071,6 +1071,13 @@ export class SceneModel {
   private readonly boltPaths = new BoltPaths();
   /** The bodies that left through a gate and are drawn on (gate-leaving.ts; O1082). */
   private readonly gateLeavers = new GateLeavers();
+  /**
+   * The bodies a fight named as its boss in the stronger form (pictureOf; kit/REQUESTS.md R164): each one's
+   * id from the first tick the scene saw its fight say so (tick), kept until the model is made anew (reset),
+   * since the rules end the fight on the tick of his death (src/sim/boss/index.ts) and his dead body, his
+   * blast, his ash and his leaving through the gate are listed after it. One id a fight; nothing a picture.
+   */
+  private readonly strongerSeen = new Set<number>();
   /** The side a living body is drawn with at the tick in hand (bodies.ts), as an elite's kept place reads it; the tick and the rider's x it is asked with. */
   private sideAt = 0;
   private sideRiderX = 0;
@@ -1349,6 +1356,7 @@ export class SceneModel {
     this.shotBy.reset();
     this.boltPaths.reset();
     this.gateLeavers.reset();
+    this.strongerSeen.clear();
     this.riderFlashUntil = 0;
     this.worldTickSeen = -1;
     this.gateAtWorldTick = 0;
@@ -1704,6 +1712,8 @@ export class SceneModel {
   /** After each tick of the rules, with the events of that tick. */
   tick(state: State, events: readonly SimEvent[]): void {
     const now = state.clock.tick;
+    // A boss in its stronger form keeps his further picture after his fight is gone (strongerSeen; pictureOf).
+    if (state.boss !== null && state.boss.stronger === true && state.boss.role !== LORD_ROLE) this.strongerSeen.add(state.boss.enemyId);
     // True on the first telling of a tick of the rules: a held world tells the same tick again.
     const worldNew = now !== this.worldTickSeen;
     if (worldNew) {
@@ -3694,8 +3704,15 @@ export class SceneModel {
    *    world.ts). To undo: `tougher && form === 'regular'` in the first line below.
    *  - A lord's body (the fight's own, the fight's role the lord's): the fight's phase from the second on
    *    (BossFight.phase; absent = the first). No boss takes the word, so the two never meet.
-   * NOT DONE: a boss that is no lord in its stronger form (BossFight.stronger, the contract's key, which
-   * is not on main yet).
+   *  - A boss that is no lord, in its stronger form (kit/REQUESTS.md R164; src/sim/contract/types.ts,
+   *    BossFight.stronger: "The scene reads it for the body's further picture"; game-plan/ENEMIES-bosses.md
+   *    l.202): the further picture, on the fight's own body alone, while the fight says so and after the
+   *    fight is gone from the state (strongerSeen: the rules end the fight on the tick of his death), so
+   *    that he dies, bursts, lies in ash and leaves through his gate in the picture he lived with.
+   *    PICK: a lord reads his phase alone and never this word. To undo: drop the role's test in tick and
+   *    ask the word before the lord's branch below.
+   *    PICK: the id is kept until the model is made anew (reset), not until his last item is gone; a
+   *    body's id is of one run (State.nextId). To undo: take the id out where his last record ends.
    */
   private pictureOf(tougher: boolean, id: number, fight: BossFight | null): number | undefined {
     if (tougher) return FURTHER_PICTURE;
@@ -3703,6 +3720,8 @@ export class SceneModel {
       const phase = fight.phase;
       return phase !== undefined && phase > FIRST_PICTURE ? phase : undefined;
     }
+    if (this.strongerSeen.has(id)) return FURTHER_PICTURE;
+    if (fight && fight.enemyId === id && fight.stronger === true) return FURTHER_PICTURE;
     return undefined;
   }
 
