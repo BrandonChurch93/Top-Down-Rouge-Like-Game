@@ -1,0 +1,220 @@
+// THE LIGHT AND THE GRADE (seat Q5, piece P6 of work/SAMPLE-MAP.md, section 1.9; the lead's fb38 of Dec 10, 2026,
+// 4:40 PM MT; kit/03-METHOD.md l.152 to l.154; kit/04-LOOK.md, sections 3 and 5). What src/world/light/ lays and
+// answers, held on a run of the real rules at the first level of the first land (no level's number is typed: the
+// first land of the data, its level one by the contract's own count). No picture is drawn here: the light is a
+// small table of colours the floor is multiplied by and the figures are tinted by, so its values are read as
+// numbers. Not about the view: the bed lays its view at 1 BY NAME (the contract's ZOOM_NONE), and the one test
+// that is about the view rides at the data's `field_zoom_start` as it stands and at the whole view.
+// THE RULES HELD (each from a line of the kit or of the form agreed with the scene's builder on Dec 10, 2026,
+// 4:48 to 4:54 PM MT, kit/REQUESTS.md R2):
+//   1. it reads the state and changes nothing in it; the same state gives the same light (no clock, no random number);
+//   2. set off, every answer is white and both nodes are hidden: the picture is today's;
+//   3. the floor and a figure standing on it are given ONE light: the tint asked at a place is the colour the
+//      floor's map holds there;
+//   4. where no weapon lights, the light is the land's ambient light times its grade, on floor and figure alike;
+//   5. a live shape of a weapon of the player's lights the ground and the bodies near it (kit/03-METHOD.md l.152):
+//      brighter at the shape than far from it, never darker than without it, never above white;
+//   6. the kinds that give light themselves, and the kinds drawn after the light (marks, shots, the bars), are
+//      answered white whatever the light: they are "not changed by it" (l.152) even if asked;
+//   7. the named fallback (l.154): no light map; the grade alone on floor and figures, and the coded shadows stay;
+//   8. the coded shadows: one for the knight and one for each body of the field in view, in the plan's own
+//      contact-shadow colour (read by its name), each falling to the side the land's key light throws it;
+//   9. a land with no preset is not lit: white, as set off;
+//  10. the map covers the whole view at the closer start and at the whole view.
+import { describe, expect, it } from 'vitest';
+import { levels, settingNumber } from '../../../src/data/index';
+import { ZOOM_NONE, buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
+import type { Sim, State } from '../../../src/sim/index';
+import { levelId } from '../../../src/sim/contract/data';
+import { lineColour } from '../../../src/world/bodies/plan';
+import { landLook } from '../../../src/core/look/index';
+import { AFTER_LIGHT, GIVES_LIGHT, WHITE, createLevelLight, viewOfState } from '../../../src/world/light/index';
+import { holdUntil } from '../floors/dev/courtyard-ride';
+
+const SEED = 20261202;
+/** The window of the bed: the wide one's sides over each other (config/showcase.json); no number of the game. */
+const ASPECT = 1920 / 1080;
+/** The longest the bed waits for a live shape of a weapon, in seconds of the rules: the test's own patience. */
+const WAIT_S = 30;
+const RIDE_MS = 120_000;
+
+function start(view: 'one' | 'data'): Sim {
+  const level = levelId({ land: levels[0]!.number, level: 1 });
+  const s = { ...firstRideStart(), level, view: viewOf(ASPECT) };
+  return createSim(view === 'one' ? { ...s, fieldZoomStart: ZOOM_NONE } : s, SEED, 'computer', buildModules());
+}
+
+/** The run held still until a shape of a weapon is live and a body of the field stands in the view. */
+function bed(view: 'one' | 'data' = 'one'): Sim {
+  const sim = start(view);
+  const hz = settingNumber('sim_step_hz');
+  for (let s = 1; s <= WAIT_S; s++) {
+    holdUntil(sim, s);
+    for (let k = 0; k < hz && !ready(sim.state); k++) sim.step([]);
+    if (ready(sim.state)) return sim;
+  }
+  throw new Error(`no step of the first ${WAIT_S} s holds a live shape of a weapon and a body in view`);
+}
+function ready(state: State): boolean {
+  return state.run.overlay === null && state.shapes.some((s) => s.phase === 'live') && inView(state).length > 0;
+}
+function inView(state: State): State['enemies'] {
+  const v = state.view;
+  return state.enemies.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2);
+}
+const rgb = (c: number): [number, number, number] => [(c >> 16) & 255, (c >> 8) & 255, c & 255];
+const luma = (c: number): number => rgb(c).reduce((a, b) => a + b, 0);
+/** A place of the view far from every live shape: the corner of the view farthest from them all. */
+function farPlace(state: State): { x: number; y: number } {
+  const v = state.view;
+  const corners = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => ({ x: v.x + (sx! * v.w) / 2, y: v.y + (sy! * v.h) / 2 }));
+  const mids = state.shapes.filter((s) => s.phase === 'live').map((s) => middleOf(s.shape));
+  return corners.map((c) => ({ c, d: Math.min(...mids.map((m) => Math.hypot(m.x - c.x, m.y - c.y))) })).sort((a, b) => b.d - a.d)[0]!.c;
+}
+function middleOf(shape: State['shapes'][number]['shape']): { x: number; y: number } {
+  if (shape.kind === 'capsule') return { x: (shape.x0 + shape.x1) / 2, y: (shape.y0 + shape.y1) / 2 };
+  return { x: shape.x, y: shape.y };
+}
+
+describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; kit/REQUESTS.md R2)', () => {
+  it('reads the state and changes nothing in it; the same state gives the same light, twice', () => {
+    const sim = bed();
+    const before = JSON.stringify(sim.state);
+    const a = createLevelLight(), b = createLevelLight();
+    a.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
+    expect(JSON.stringify(sim.state)).toBe(before);
+    b.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
+    a.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
+    expect(a.facts()).toEqual(b.facts());
+    expect([...a.mapBytes()]).toEqual([...b.mapBytes()]);
+    expect(a.shadows()).toEqual(b.shadows());
+  }, RIDE_MS);
+
+  it('set off: every answer is white and both nodes are hidden', () => {
+    const sim = bed();
+    const light = createLevelLight();
+    light.setShown(false);
+    light.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
+    const m = middleOf(sim.state.shapes.find((s) => s.phase === 'live')!.shape);
+    expect(light.at(m.x, m.y, 'enemy')).toBe(WHITE);
+    expect(light.at(sim.state.view.x, sim.state.view.y, 'solid')).toBe(WHITE);
+    expect(light.node.visible).toBe(false);
+    expect(light.nodeBefore.visible).toBe(false);
+  }, RIDE_MS);
+
+  it('gives the floor and a figure on it one light: the tint asked at a place is the colour the map holds there; far from every weapon it is the land\'s ambient light times its grade', () => {
+    const sim = bed();
+    const light = createLevelLight();
+    const view = viewOfState(sim.state, 1920, 1080);
+    light.begin(sim.state, 0, view, false);
+    const look = landLook(levelId(sim.state.meta.level))!;
+    expect(look, 'the first land has a preset').not.toBeNull();
+    const far = farPlace(sim.state);
+    // a little inside the view, so that the place is the map's own
+    const p = { x: far.x + (sim.state.view.x - far.x) / 100, y: far.y + (sim.state.view.y - far.y) / 100 };
+    expect(light.at(p.x, p.y, 'enemy')).toBe(light.mapAt(p.x, p.y));
+    const still = rgb(light.at(p.x, p.y, 'enemy'));
+    const want = look.ambient.map((a, k) => Math.round(Math.min(a * look.grade[k]!, 1) * 255));
+    expect(still).toEqual(want);
+    // every kind of the field and of the bodies that gives no light of its own is given the same
+    for (const kind of ['solid', 'prop', 'arenaWall', 'gem', 'coin', 'pickup', 'chest', 'rider']) expect(light.at(p.x, p.y, kind), kind).toBe(light.at(p.x, p.y, 'enemy'));
+  }, RIDE_MS);
+
+  it('a live shape of a weapon lights the ground and the bodies near it: brighter at the shape than far from it, nowhere darker than the ambient light, nowhere above white', () => {
+    const sim = bed();
+    const light = createLevelLight();
+    light.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
+    const m = middleOf(sim.state.shapes.find((s) => s.phase === 'live')!.shape);
+    const far = farPlace(sim.state);
+    const inside = { x: far.x + (sim.state.view.x - far.x) / 100, y: far.y + (sim.state.view.y - far.y) / 100 };
+    const near = light.at(m.x, m.y, 'enemy'), away = light.at(inside.x, inside.y, 'enemy');
+    expect(luma(near), 'at the shape').toBeGreaterThan(luma(away));
+    for (const [k, c] of rgb(near).entries()) expect(c, `channel ${k} at the shape`).toBeGreaterThanOrEqual(rgb(away)[k]!);
+    const bytes = light.mapBytes();
+    const ambient = rgb(away);
+    for (let i = 0; i < bytes.length; i += 4) {
+      for (let k = 0; k < 3; k++) {
+        if (bytes[i + k]! < ambient[k]!) throw new Error(`the map's cell ${i / 4} is darker than the ambient light: ${bytes[i + k]} < ${ambient[k]}`);
+      }
+      expect(bytes[i + 3]).toBe(255);
+    }
+    // and the floor there is the figure's light: one table
+    expect(light.mapAt(m.x, m.y)).toBe(near);
+  }, RIDE_MS);
+
+  it('answers white for the kinds that give light themselves and for the kinds drawn after the light, whatever the light there', () => {
+    const sim = bed();
+    const light = createLevelLight();
+    light.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
+    const far = farPlace(sim.state);
+    const p = { x: far.x + (sim.state.view.x - far.x) / 100, y: far.y + (sim.state.view.y - far.y) / 100 };
+    expect(light.at(p.x, p.y, 'enemy'), 'the bed bites: a figure there is not white').not.toBe(WHITE);
+    expect(GIVES_LIGHT.length).toBeGreaterThan(0);
+    expect(AFTER_LIGHT.length).toBeGreaterThan(0);
+    for (const kind of [...GIVES_LIGHT, ...AFTER_LIGHT]) expect(light.at(p.x, p.y, kind), kind).toBe(WHITE);
+    // the words of kit/03-METHOD.md l.152: marks, enemy shots and the outline pair are not changed by the light
+    for (const kind of ['arena', 'warning', 'hazard', 'ring', 'shot']) expect(AFTER_LIGHT, kind).toContain(kind);
+  }, RIDE_MS);
+
+  it('the named fallback: no light map, the grade alone on floor and figures, the coded shadows as with the light', () => {
+    const sim = bed();
+    const light = createLevelLight();
+    const view = viewOfState(sim.state, 1920, 1080);
+    light.begin(sim.state, 0, view, false);
+    const withLight = light.shadows();
+    light.setMap(false);
+    light.begin(sim.state, 0, view, false);
+    const look = landLook(levelId(sim.state.meta.level))!;
+    const grade = (Math.round(look.grade[0] * 255) << 16) | (Math.round(look.grade[1] * 255) << 8) | Math.round(look.grade[2] * 255);
+    const m = middleOf(sim.state.shapes.find((s) => s.phase === 'live')!.shape);
+    expect(light.at(m.x, m.y, 'enemy')).toBe(grade);
+    expect(light.mapAt(m.x, m.y)).toBe(grade);
+    expect(light.facts().map).toBe(false);
+    expect(light.shadows()).toEqual(withLight);
+    expect(withLight.length).toBeGreaterThan(0);
+  }, RIDE_MS);
+
+  it('the coded shadows: the knight\'s and one for each body of the field in view, in the plan\'s contact-shadow colour, each thrown to the side of the land\'s key light', () => {
+    const sim = bed();
+    const light = createLevelLight();
+    light.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
+    const look = landLook(levelId(sim.state.meta.level))!;
+    const shadows = light.shadows();
+    const bodies = [{ id: -1, pos: sim.state.rider.pos }, ...inView(sim.state)];
+    expect(Math.hypot(look.keyTo.x, look.keyTo.y)).toBeCloseTo(1, 6);
+    for (const b of bodies) {
+      const s = shadows.find((q) => q.of === (b.id < 0 ? 'rider' : 'enemy') && q.id === b.id);
+      if (!s) throw new Error(`no shadow of the body ${b.id}`);
+      expect(s.colour).toBe(lineColour('contact_shadow_rgb'));
+      expect(s.alpha).toBeGreaterThan(0);
+      expect(s.alpha).toBeLessThanOrEqual(1);
+      // its middle lies from the body's foot toward where the key throws it, and nowhere else
+      const dx = s.x - b.pos.x, dy = s.y - b.pos.y, far = Math.hypot(dx, dy);
+      expect(far).toBeGreaterThan(0);
+      expect((dx * look.keyTo.x + dy * look.keyTo.y) / far).toBeCloseTo(1, 6);
+    }
+  }, RIDE_MS);
+
+  it('a land with no preset is not lit: white, both nodes hidden', () => {
+    const sim = bed();
+    const light = createLevelLight(() => null);
+    light.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
+    expect(light.at(sim.state.view.x, sim.state.view.y, 'enemy')).toBe(WHITE);
+    expect(light.node.visible).toBe(false);
+    expect(light.shadows()).toEqual([]);
+  }, RIDE_MS);
+
+  it('the map covers the whole view, at the closer start of the field and at the whole view', () => {
+    for (const view of ['data', 'one'] as const) {
+      const sim = bed(view);
+      const light = createLevelLight();
+      const v = viewOfState(sim.state, 1920, 1080);
+      light.begin(sim.state, 0, v, false);
+      const f = light.facts();
+      expect(f.x0, `${view}: left`).toBeLessThanOrEqual(v.x - v.w / 2 - v.shakeL);
+      expect(f.y0, `${view}: top`).toBeLessThanOrEqual(v.y - v.h / 2 - v.shakeL);
+      expect(f.x0 + (f.cols - 1) * f.cellL, `${view}: right`).toBeGreaterThanOrEqual(v.x + v.w / 2 + v.shakeL);
+      expect(f.y0 + (f.rows - 1) * f.cellL, `${view}: bottom`).toBeGreaterThanOrEqual(v.y + v.h / 2 + v.shakeL);
+    }
+  }, 2 * RIDE_MS);
+});
