@@ -1,7 +1,8 @@
 // Fae Glamour, the land rule of LA7 (game-plan/ENEMIES-behaviours.md l.592 to l.601): the lines of
 // src/sim/enemies/glamour.ts that a probe of cuts of Dec 10, 2026, 10:20 to 11:32 PM MT found held by no
-// test of the 37 files of tests/ that name the rule (each cut laid in the working tree, the files run, the
-// file put back; nothing of src committed). Each test here says the line of the plan it holds and the line
+// test of the 24 files of tests/ it ran every cut against (each cut laid in the working tree, the files
+// run, the file put back; nothing of src committed; six heavier files that ride the rule were not run
+// through, so a test of theirs may hold a line too). Each test here says the line of the plan it holds and the line
 // of the module whose cut it turns red. No fault of the module was found: the tests hold what is.
 // Every number is read from the data: the card's measures, the settings, the bodies' own cards. A share
 // (a half, nine parts in ten) is the test's own and no number of the game.
