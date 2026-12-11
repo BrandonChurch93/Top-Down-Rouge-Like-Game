@@ -1583,7 +1583,9 @@ export function createCore(options: CoreOptions): Core {
           // is sent nothing; a press on the open one takes it (the lead's ruling of Dec 10, 2026, 8:06 PM MT,
           // row O2926; `chestOpen`, src/ui/run-moments.ts). Where every choice is laid whole, a press takes.
           // A closed choice is opened by a finger's tap alone (`chestTap`); acted bare, a card is taken as it was.
-          if (chestTap && chestOneOpenNow(state) && at !== (ui.chestOpen ?? 0)) { ui.chestOpen = at; return 'screen'; }
+          if (chestTap && chestOneOpenNow(state) && at !== (ui.chestOpen ?? 0)) { ui.chestOpen = at; chestFinger = 'opened'; return 'screen'; }
+          // No press takes a choice no picture has shown open, nor the first confirm after a finger opened one (`chestFinger`).
+          if (!chestTap && chestFinger !== null && chestOneOpenNow(state)) return 'screen';
           return send({ type: 'prompt', prompt: 'chestChoice', choice });
         }
         if (control === 'run.chest.not_now') return send({ type: 'prompt', prompt: 'chestChoice', choice: null });
@@ -2090,6 +2092,7 @@ export function createCore(options: CoreOptions): Core {
     if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
     // The chest's choice where one choice stands open (row O2926): the choice the focus moves to opens.
     const choice = control === null || sim === null || !chestOneOpenNow(sim.state) ? null : HAND_CARD.exec(control.id);
+    if (choice !== null && (chestFinger === 'opened' || Number(choice[1]) !== (ui.chestOpen ?? 0))) chestFinger = 'told';
     if (choice !== null && Number(choice[1]) !== (ui.chestOpen ?? 0)) ui.chestOpen = Number(choice[1]);
   }
   /**
@@ -2105,6 +2108,29 @@ export function createCore(options: CoreOptions): Core {
    */
   let chestTap = false;
   /**
+   * NO PRESS TAKES A CHOICE THAT STOOD CLOSED WHEN THE PRESS BEGAN, AND AFTER A FINGER OPENED A CHOICE THE FIRST
+   * CONFIRM BY KEYS OR CONTROLLER TAKES NOTHING AND SHOWS THE RING (rows O2926 and O2995; the lead's word for
+   * this `let`, Dec 11, 2026, 12:51 AM MT). His ruling of Dec 10, 2026, 11:56 PM MT: "after a finger opened a
+   * choice, the first confirm of keys or controller takes nothing and shows the ring; the next one takes.
+   * Ground: a chest change cannot be taken back"; and of Dec 11, 2026, 12:36 AM MT, of the mark: it "stays
+   * until the first picture that shows a ring, or until the chest leaves".
+   * 'opened': a finger's tap opened a closed choice (the chest's 'choice' branch of `actInRun`); it stands
+   * through every picture that tells no choice as the focus (a finger has no focus and tells none).
+   * 'told': a choice was told as the focus (`handFocus`) while 'opened' stood, or the focus told moved the
+   * open choice. The page tells it in the very press of a confirm or of a mouse's button (src/app/game.ts
+   * `liftCard`, `onPointerDown`, both by `onHandCard`) and at each picture (`tellHandFocus`), so the picture
+   * of the step that follows shows the ring, or the mouse's choice, open; that step lets the mark go
+   * (`chestOpenStep`, the one place it is let go, which lets it go too whenever the chest is not at its choice).
+   * While it stands, an act on a choice that is no finger's takes nothing; a finger's own taps go as before.
+   * The door is `handFocus`, told by the page, and not a reading of a picture: no look at the core has an
+   * effect on it. MEASURED (tests/app/closed-choice-mixed.test.ts): two confirms with no picture between take
+   * nothing both, the ruling's own cost, and the confirm after one picture takes; a move of the keys and a
+   * confirm inside one picture takes nothing and shows the choice open, and the next confirm takes it. A
+   * rider, a test and the play proof tell no focus and take as before. A `let` of this closure: no state, in
+   * no model handed out, in no save, in no stored ride.
+   */
+  let chestFinger: 'opened' | 'told' | null = null;
+  /**
    * Whether the chest stands at its choice on a screen that lays one choice open and the others closed, in
    * the window's family at the Text size as they stand now (src/app/chest-open.ts reads the carried file).
    */
@@ -2116,6 +2142,7 @@ export function createCore(options: CoreOptions): Core {
   }
   /** The open choice's fact goes with the chest's choice, untold: a chest that comes after begins at its first. */
   function chestOpenStep(): void {
+    if (chestFinger === 'told' || sim?.state.run.overlay?.kind !== 'chest' || sim.state.run.overlay.stage !== 'choice') chestFinger = null;
     if ((ui.chestOpen ?? null) === null) return;
     const overlay = sim === null ? null : sim.state.run.overlay;
     if (overlay === null || overlay.kind !== 'chest' || overlay.stage !== 'choice') ui.chestOpen = null;
