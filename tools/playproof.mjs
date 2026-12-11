@@ -57,6 +57,11 @@
 //                         start's Pause is gone on a real machine is UNKNOWN by this leg (the lead's ruling, Dec 3, 9:56 PM MT).
 //       --throttle RATE   with --frames alone: the legs under the browser's own CPU throttle (the page's thread RATE times slower)
 //   --text-change PCT     with --live: the Text size set to PCT once inside each run (the app then sends the input 'view')
+//   --chest-choice last   with --live: the rider answers a chest's choice of more changes than one with the LAST change
+//                         on show, not the first (bots/policy.ts answers the first alone): a choice that is opened
+//                         and then taken is met by a ride of the proof (row O3074). Not with --gate. Each
+//                         route of the record says `chestChoices` { pressed, more, notFirst }: the choices the
+//                         rider's answer pressed, those with more cards than one, those not answered by the first.
 //   --options a,b         with --live: reduceMotion (on from the first step) and, or quickChests (changed after the
 //                         first chest is collected), given as the contract's input 'options' through queueInputs
 //   --measure             only measure advance(): a minute of ticks with no picture, and with a picture every N ticks
@@ -362,6 +367,61 @@ export function chestOwnPress(controls) {
   }
   return null;
 }
+
+/**
+ * What the proof's state-reading rider can be told to answer on a chest's choice (--chest-choice): `first`, the
+ * rider's own answer (bots/policy.ts `answerChest`: the first change on show, the one that stands open when the
+ * chest arrives), and `last`, the last change on show where more than one stands: a choice that is opened and
+ * then taken (game-plan/rulings/LR487.md l.213 (f): "A tap on a closed choice opens it; a tap on the open one
+ * takes it [...]; with a controller or keys, moving the focus opens and confirm takes").
+ * PICK (row O3074; game-plan/rulings/LR487.md l.213 names no choice a rider of the proof takes, and
+ * tests/capture/playproof-choice-rider.test.ts l.21 leaves it: "Which rider, by which seed or by which option of
+ * the proof, is the cure's pick"): the LAST on show, told by an option of the proof's own. It is another than
+ * the first on every chest of more changes than one, needs no seed and no number, and touches nothing of bots/,
+ * so no stored ride and no ride of the gate moves. To undo: drop the option, the second word here and the two
+ * lines of the rider's text that read it.
+ */
+export const CHEST_CHOICES = ['first', 'last'];
+
+/**
+ * The word of --chest-choice, or undefined where it is not given. It goes with --live, never with --gate (the
+ * gate rides the rider as it stands), and names one of CHEST_CHOICES.
+ * @param {{ [word: string]: unknown }} a the words of the command line
+ */
+export function chestChoiceOf(a) {
+  const word = a['chest-choice'];
+  if (word === undefined) return undefined;
+  if (a.gate !== undefined) throw new Error('--chest-choice does not go with --gate: the gate plays the built site by the state-reading rider, as it stands.');
+  if (!a.live) throw new Error('--chest-choice goes with --live.');
+  if (!CHEST_CHOICES.includes(String(word))) throw new Error(`--chest-choice takes one of ${CHEST_CHOICES.join(', ')}, not "${String(word)}".`);
+  return String(word);
+}
+
+/**
+ * One answer of the rider's laid into a ride's count of its chest's choices (playRoute; row O3074): `pressed`,
+ * the choices his own answer pressed; `more`, those that stood with more cards than one on show; `notFirst`,
+ * those that pressed another card than the first. Counts of the ride, no number of the game: a record whose
+ * `notFirst` is 0 has shown no choice answered otherwise than by the first, whatever word it was started with.
+ * An answer that is no chest's choice changes nothing.
+ * @param {{ pressed: number, more: number, notFirst: number }} count
+ * @param {{ type: string, prompt?: string, position?: number }} input the rider's answer
+ * @param {readonly { id: string }[]} controls the controls on show when it is pressed
+ */
+export function countChestChoice(count, input, controls) {
+  if (!(input.type === 'prompt' && input.prompt === 'chestChoice')) return count;
+  count.pressed += 1;
+  if (controls.filter((c) => SEAM.controls.isCard(c.id)).length > 1) count.more += 1;
+  if (input.position > 0) count.notFirst += 1;
+  return count;
+}
+
+/**
+ * What the proof starts its state-reading rider with (playRoute): the facts of buildLiveRider, the run's seed,
+ * and what he answers on a chest's choice (CHEST_CHOICES; the first where --chest-choice is not given).
+ * @param {{ facts: object, chestChoice?: string }} live
+ * @param {number | null} seed
+ */
+export const riderStartOf = (live, seed) => ({ ...live.facts, seed, chestChoice: live.chestChoice ?? CHEST_CHOICES[0] });
 
 /** The inputs of an open reward (a hand, a chest, a prompt): what a rider answers with, and what a press on a wrong control sends. */
 export const ANSWER_KINDS = ['pick', 'reroll', 'banish', 'hold', 'skip', 'confirm', 'cancel', 'prompt'];
@@ -1111,6 +1171,8 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
   let next = 0;
   let picked = 0;
   let collected = 0;
+  // The chest's choices the rider's own answer pressed (row O3074, countChestChoice).
+  const chestChoices = { pressed: 0, more: 0, notFirst: 0 };
   let aim = { x: 0, y: 0 };
   let steered = false;
   let minute = clock.minute;
@@ -1142,7 +1204,7 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
   let textChanged = false;
   if (live) {
     await page.addScriptTag({ path: live.script });
-    await page.evaluate((o) => window.__proofRider.start(o), { ...live.facts, seed: tape.seed });
+    await page.evaluate((o) => window.__proofRider.start(o), riderStartOf(live, tape.seed));
     let same = 0;
     asked = [];
     let again = 0;
@@ -1207,6 +1269,7 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
           control ??= controls.find((c) => c.enabled && !SEAM.noFocus.includes(c.id));
           if (!control) throw new Error(`The screen ${screen.id} gives no control for the rider's ${JSON.stringify(input)}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
           if (own && answer !== null) answers.push(answer);
+          if (own) countChestChoice(chestChoices, input, controls);
           await device.press(control, controls, screen, look);
         }
         // A finger that pressed left the stick: the heading he holds is given again once the ride shows
@@ -1307,7 +1370,7 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
   const view = { start: file.start?.view ?? null, inputs: viewInputs.length, withHudTop: viewInputs.filter((i) => i.hudTop !== undefined).length, list: viewInputs.slice(0, 4).map((i) => ({ ...i })) };
   return {
     route: routeName, words: route.words, seeded, screens: met, stills, end: run.end, steps: run.step, tick: run.tick, hash: run.hash, view, options,
-    picked, collected, steers, answers: taken, askedSteers: process.env.PROOF_DEBUG ? asked : undefined, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
+    picked, collected, chestChoices, steers, answers: taken, askedSteers: process.env.PROOF_DEBUG ? asked : undefined, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
   };
 }
 
@@ -1381,9 +1444,11 @@ export function liveRiderEntry(up) {
 import { buildData } from '${up}/src/sim/index';
 const data = buildData();
 let mind = null;
+// --chest-choice last (tools/playproof.mjs, CHEST_CHOICES): the last change on show is answered, not the rider's first.
+let last = false;
 const key = (show) => { const s = show.screen(); const c = show.clock(); return c === null ? 'none' : [s.id, s.moment, c.minute, c.handNo, c.overlay, c.paused, c.ended].join('/'); };
 window.__proofRider = {
-  start(o) { mind = makeMind({ ...RIDES_WITH, data, seed: o.seed, score: o.score, recipes: o.recipes, modelWay: false, lord: o.lord }); },
+  start(o) { last = o.chestChoice === ${JSON.stringify(CHEST_CHOICES[1])}; mind = makeMind({ ...RIDES_WITH, data, seed: o.seed, score: o.score, recipes: o.recipes, modelWay: false, lord: o.lord }); },
   // Steps until the rider has something to send, or the screen, the open reward or the minute changes.
   ride(max) {
     const show = window.showcase;
@@ -1397,7 +1462,11 @@ window.__proofRider = {
       if (inputs.length) {
         // A chest's choice is pressed by its place among the choices on show.
         const overlay = state.run.overlay;
-        inputs = inputs.map((i) => (i.type === 'prompt' && i.prompt === 'chestChoice' && overlay && overlay.kind === 'chest' ? { ...i, position: i.choice === null ? -1 : overlay.choices.findIndex((c) => JSON.stringify(c) === JSON.stringify(i.choice)) } : i));
+        inputs = inputs.map((i) => {
+          if (!(i.type === 'prompt' && i.prompt === 'chestChoice' && overlay && overlay.kind === 'chest')) return i;
+          const choice = last && i.choice !== null && overlay.choices.length > 1 ? overlay.choices[overlay.choices.length - 1] : i.choice;
+          return { ...i, choice, position: choice === null ? -1 : overlay.choices.findIndex((c) => JSON.stringify(c) === JSON.stringify(choice)) };
+        });
         break;
       }
       show.advanceUntil(1);
@@ -1887,12 +1956,13 @@ export const WORDS = {
   fake: 'alone', windows: 'value', inputs: 'value', rider: 'value', 'hand-rider': 'alone', 'first-launch': 'value', live: 'alone',
   level: 'value', seeds: 'value', seed: 'value', gate: 'value', 'side-by-side': 'alone', routes: 'value', lands: 'either',
   levels: 'value', window: 'value', 'kept-alive': 'alone', pairs: 'value', frames: 'either', throttle: 'value',
-  'text-change': 'value', options: 'value', measure: 'alone', every: 'value', json: 'value', gpu: 'alone',
+  'text-change': 'value', 'chest-choice': 'value', options: 'value', measure: 'alone', every: 'value', json: 'value', gpu: 'alone',
 };
 
 /** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
   knownWords(a, WORDS, { tool: 'node tools/playproof.mjs', head: 'tools/playproof.mjs' });
+  const chestChoice = chestChoiceOf(a);
   if (a.lands !== undefined) return lands(a);
   if (a['side-by-side'] !== undefined) return sideBySide(a);
   const fake = Boolean(a.fake);
@@ -1935,6 +2005,10 @@ export async function main(a = args()) {
     // --seed N: another seed for the runs the routes start (the riders' seeds are the model's, from 0).
     if (a.seed !== undefined) tape.seed = Number(a.seed);
     const live = a.live ? await buildLiveRider(rules, tape.level) : null;
+    if (chestChoice !== undefined && live) {
+      live.chestChoice = chestChoice;
+      if (chestChoice !== CHEST_CHOICES[0]) console.log(`playproof: CHEST CHOICE ${chestChoice}: on a chest's choice of more changes than one the rider answers the last change on show, not his own first (bots/policy.ts, answerChest); the proof presses its card`);
+    }
     if (a['text-change'] !== undefined) {
       if (!live) throw new Error('--text-change goes with --live.');
       live.textChange = Number(a['text-change']);
@@ -2127,7 +2201,7 @@ export async function main(a = args()) {
         console.log(line);
       }
     }
-    writeJson(out, record({ made: mt(), fake, site: relative(at('.'), site), browser: launched.version, drawing: launched.drawing, rider: { path: rider.path, byHand, seed: tape.seed, level: tape.level, steps: tape.steps, notTurned: tape.notTurned }, seam: { routes: SEAM.routes, screens: SEAM.screens }, results }));
+    writeJson(out, record({ made: mt(), fake, site: relative(at('.'), site), browser: launched.version, drawing: launched.drawing, rider: { path: rider.path, byHand, seed: tape.seed, level: tape.level, steps: tape.steps, notTurned: tape.notTurned, ...(chestChoice !== undefined && chestChoice !== CHEST_CHOICES[0] ? { chestChoice } : {}) }, seam: { routes: SEAM.routes, screens: SEAM.screens }, results }));
     console.log(`playproof: ${failed ? (stoppedAt !== null || results.some((r) => r.pastTime) ? 'NOT GREEN' : 'FAIL') : stoppedAt !== null ? 'NOT GREEN' : 'PASS'}  ${results.length - failed} of ${results.length} windows and inputs played to results with the headless replay equal${fake ? ' (FAKE PAGE)' : ''}; record: ${out}`);
     if (gate !== null) {
       // The record the gate reads (npm run gate -- --phase N, the line PLAY). The site's sum is taken before

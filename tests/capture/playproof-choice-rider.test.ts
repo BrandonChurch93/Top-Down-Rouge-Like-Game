@@ -38,7 +38,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { liveRiderEntry, riderDir } from '../../tools/playproof.mjs';
+import { CHEST_CHOICES, liveRiderEntry, riderDir, riderStartOf } from '../../tools/playproof.mjs';
 import * as bots from '../../bots/index';
 import { fusions, settingNumber } from '../../src/data/index';
 import { ALWAYS_OPEN, partnerRelic } from '../../src/sim/cards/pool';
@@ -159,6 +159,9 @@ const SEEDS = Array.from({ length: model.seeds }, (_, i) => model.from + i);
  */
 const RIDERS: { name: string; start(rider: ProofRider, seed: number): void }[] = [
   { name: 'the state-reading rider', start: (rider, seed) => rider.start({ ...facts, seed }) },
+  // THE CURE'S LINE (row O3074, the tools' builder; the list is lent by its file's head): the same rider started
+  // as `playRoute` starts him under `--live --chest-choice last` (tools/playproof.mjs, riderStartOf, CHEST_CHOICES).
+  { name: 'the state-reading rider told the last change (--chest-choice last)', start: (rider, seed) => rider.start(riderStartOf({ facts, chestChoice: CHEST_CHOICES.at(-1) }, seed)) },
 ];
 
 /** The places the proof's riders answered on a lot's chest, one a rider and a seed, each checked against the choices on show. */
