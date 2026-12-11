@@ -315,11 +315,30 @@
 // src/sim/enemies/glamour.ts, `fileMost` and `parallelLancers` of src/sim/enemies/formation.ts ask the data by
 // name): the three marks are plain tests and the three rows are out. No place of that file is left here.
 //
+// ADDED (Dec 10, 2026, floor reader 9, lent to the screens app builder, by the rule above, TO ADD A SKIP): 1
+// place new, a todo of tests/app/remap-pad-alone: with one of the two devices attached the Remap view bears no
+// tabs, with both the two (GAME-PLAN-settings.md l.309). The tabs are the binder's (src/ui/binders/remap_keys.ts)
+// and the carried files' (src/ui/layouts/remap_keys), in neither of which this hand writes (the screens app
+// builder's word of 4:06 AM MT: "touch neither"). The todo of tests/app/remap-pad-played that stood without a
+// row since 4da65418 (this hand's slip: the check was not run on that hand-in) is lifted into remap-pad-alone,
+// which holds it as a test; it never had a row, so none goes out.
+//
 // ADDED (Dec 10, 2026, screens helper 3, with the measure of the keeper's row O1992, by the lead's ruling of
 // Dec 7, 9:56 AM MT: "where the main of today already breaks it, the test names those cases as expected to
 // fail, with the figure"): 1 place new, a fails of tests/ui/clear-in-strip: `Level clear` under the bar of a
 // boss that is no lord hangs under the strip the rules and the camera hold (known: src/ui/hud-top.ts at
 // `barKindOf`, "on Brandon's list, not the build's to mend").
+//
+// LIFTED (Dec 10, 2026, floor reader 9, by the rule above, TO LIFT ONE): the todo of tests/app/remap-pad-alone
+// is gone and its row with it: it is written as tests of its own, tests/app/remap-tabs-attached (the keeper's
+// O2640), red until the binder and the carried files show the tabs by what is attached.
+//
+// ADDED (Dec 10, 2026, floor reader 1, lent to the screens app builder for row O2673, by the rule above, TO ADD
+// A SKIP; the lead's ruling of 11:08 AM MT: "The cells where the line cannot hold by the shift ..., each with
+// its shortfall in points, stay in your test as expected fails under ONE row at the keeper that names them"):
+// 1 place new, the fails EXPECTED FAIL O2673 of tests/app/first-hand-lesson-windows.test.ts. The one place
+// stands for 15 tests, each named in the file's `OWED` with what it is short of: the first card's plate not
+// laid (4 cells), laid nearer the cards than at Text 100 (2 cells), the tools' plate on neither hand (9 cells).
 //
 // ADDED (Dec 10, 2026, the floors' builder, on agent/floors_builder-lent over main 57b00891, by the rule above, TO
 // ADD A SKIP, and the lead's rule R47; both were owed with the places and are added late, found by
@@ -370,6 +389,12 @@
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
+  { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
+  { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: Retry save does its work from each of them: once the storage takes writes the store holds what the page held, and the banner goes with no press', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
+  { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: a ride paused under it: Pause is no live play, and says it with its two offers', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
+  { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
+  { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: a ride that loses the profile stands on Pause, which says it and offers "${words(TAKE_OVER)}"; pressed there, this page writes again and the notice goes', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
+  { file: 'tests/app/first-hand-lesson-windows.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2673 (${no}. ${cell}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'O2747 of the mappers\' list (KNOWN-ITEMS l.89 cannot hold by the shift alone: the cells the shift of O2673 cannot hold; the lead\'s ruling of Dec 10, 2026, 11:08 AM MT): a cell is lifted when the hand\'s composing gives the room (the composing of level_up.py carried into the build, not ordered) or when the planning carries a file that holds the plate (teach_second_hand_* with a tools\' plate); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
@@ -463,8 +488,6 @@ export const KEPT = [
   { file: 'tests/ui/binders/results-figures.test.ts', how: 'it.fails', name: 'OWED: KILLS of five digits is never wider than its box at the largest Text size', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/results-short-total.test.ts', how: 'it.fails', name: 'NOTHING SCROLLS AT TEXT 100 at seven digits in the iPad\\\'s window (RULED Dec 6, 2026, 8:25 AM MT: left as it is, no total of a won level reaches seven digits by the plan\\\'s model)', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/wallet-room-others.test.ts', how: 'it.fails', name: 'OWED: on the Abandon prompt and the Resume panel the grown pill meets no word and no control at all', owner: 'floor_reader_9', lifts: 'UNKNOWN (the two places wallet-room.test.ts holds as owed: the header\'s title on the upright phone, Main\'s lettering on the sideways phone)' },
-  { file: 'tests/ui/binders/wallet-room-others.test.ts', how: 'it.fails', name: 'OWED: the Armoury draws a wallet of one digit up to the most a wallet keeps at the size of its row', owner: 'floor_reader_9', lifts: 'O69 of the mappers\' list (the cure is of the binder\'s owner: the binder sizes the wallet\'s pill)' },
-  { file: 'tests/ui/binders/wallet-room-others.test.ts', how: 'it.fails', name: 'OWED: the Bestiary draws a wallet of one digit up to the most a wallet keeps at the size of its row', owner: 'floor_reader_9', lifts: 'O69 of the mappers\' list (the cure is of the binder\'s owner: the binder sizes the wallet\'s pill)' },
   { file: 'tests/ui/binders/wallet-room.test.ts', how: 'it.fails', name: 'OWED: the grown pill meets no word and no control at all', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/words-with-gold.test.ts', how: 'it.fails', name: 'OWED: with a figure as long as the most a wallet keeps, the same', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/boxed-plates.test.ts', how: 'describe.skipIf', name: 'a plate laid by its word\\\'s box holds the stems and a tail\\\'s room in the middle of its lit flat face', owner: 'screens_helper_3', lifts: 'UNKNOWN' },

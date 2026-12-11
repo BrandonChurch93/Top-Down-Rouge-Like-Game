@@ -136,7 +136,13 @@
       "other_tab_tooltip_codex_not_approved",
       "cannot_save_view_victory_not_approved",
       "other_tab_view_victory_not_approved",
-      "view_victory_not_approved"
+      "view_victory_not_approved",
+      "early_new_not_approved",
+      "tooltip_new_not_approved",
+      "tooltip_codex_new_not_approved",
+      "cannot_save_new_not_approved",
+      "cannot_save_tooltip_new_not_approved",
+      "cannot_save_tooltip_codex_new_not_approved"
     ],
     "banish_confirm": [
       "banish_carried_not_approved",
