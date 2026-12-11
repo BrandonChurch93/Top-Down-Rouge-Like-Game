@@ -42,6 +42,13 @@ export const HATCHET_TONGUE = 'fx-fireball/ball';
  */
 export const HATCHET_BURST_SETTING = 'w_hatchets_burst_radius_L_evolved';
 export const HATCHET_BURST_FRAMES: readonly string[] = ['fx-fireball/blast', 'fx-fireball/embers'];
+/**
+ * THE PICTURE'S OWN FACT, MEASURED on the packer's frames (tests/world/effects/hatchet-burst.test.ts holds it to
+ * them): the Fireball's blast and embers, as their painter lays them over their life (open.ts, fireballBlast),
+ * paint to this many times the radius of the circle they are laid on, where a player still sees paint (the
+ * picture's alpha times the opacity laid, 9 of 255 or more). No length of the game: a share of a radius.
+ */
+export const HATCHET_BURST_PAINT_REACH = 1.398;
 
 /**
  * The picture's own facts, MEASURED by the cut (assets-src/fx-hatchet/pieces/flight.json; held to it by
