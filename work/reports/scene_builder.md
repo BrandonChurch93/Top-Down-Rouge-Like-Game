@@ -4,6 +4,37 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R2, ONE LINE MORE: THE LIGHT A WEAPON ADDS (more) AND THE PLAYER'S THREE WORDS TOLD TO THE LIGHT (setWords) (the lead's sc189 of 5:52 PM MT and sc190 of 6:00 PM MT; written Dec 10, 2026, 6:17 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 07a8363dc8bd49b70b0e680de739414aa9c2b119. Main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged (sc186).
+RED b1a5c5ab9c3d824ad83f9fd24eeab612eccc3928. CURE 0dfc515cfb098a8d39b3441238e846e10d9d150c.
+
+- THE PLAN: kit/03-METHOD.md l.152 ("the player's weapons light the ground and the bodies near them").
+- THE FORM (the floors builder's mail of 5:53 PM MT, my yes of 5:55 PM MT): src/contracts/level-scene.ts l.86 `more?(x, y, kind): number`, l.88 `setWords?(words)`. Both optional.
+- THE CURE: src/scenes/level/view.ts l.1250 (asked right after at), l.554 (each picture once more, added, own colour times the answer), l.527 (hush: the added laying notes no box of a body, a cover, the knight or a standing solid twice), l.787, l.804, l.835, l.2244 (setWords). src/scenes/level/kinds.ts l.66 litPlus.
+- PICK 1: each picture is laid again right over ITSELF, not the whole item again. Reason: after the whole item, the hidden share of an under picture would light the picture that covers it. To undo: lay the item a second time through a sink that adds.
+- PICK 2: a picture that is itself laid added is not laid again; a flat shape (the sink's add and wash: a stand-in, a coded shadow) is not laid again. Reason: a glow is light already; a flat shape has no added blend. To undo: view.ts l.554.
+- PICK 3 (changed after my mail of 5:55 PM MT): in the view `light` an item is flat shapes in its tint, so each shape is laid in the tint and the answer together (their sum, each channel held at full), not as a second part. To undo: kinds.ts l.66.
+- PICK 4: `more` is optional in the contract. Reason: a light that lands before it has the line stays whole. To undo: drop the question mark.
+- PICK 5: when the scene takes a light it tells it all three words, null for one never said. To undo: view.ts l.2244.
+- LIMIT, STATED: the outline pair is baked into a body's picture (src/world/bodies/regular.ts l.360) and takes the added colour with it; the cap is the light's.
+- MEASURED: tests/scenes/level/light-more.test.ts RED 6 of 8 fail, CURE 8 of 8. tests/scenes/level/light-layers.test.ts 10 of 10 (its lights have neither line). tests/scenes/level, tests/capture/game-interface.test.ts, tests/capture/view.test.ts: 279 files, 1652 passed, 3 skipped. `npx tsc --noEmit -p .` 0 on RED and on CURE.
+- THE LEAD'S TWO CONDITIONS (sc190): (1) absent lines move no picture: held by light-more.test.ts, its second test, and by light-layers.test.ts; (2) the cost of the added laying: the floors builder's to read beside his three columns; NOT READ yet.
+- NOT RUN: the whole test list, the build, a ride, a still.
+- MANIFEST: src/data/MANIFEST.json not moved. STORED RIDES: none moved, none stored. PICTURES: none moved: no light of main has `more` yet.
+- WHAT A PLAYER SEES, once the light's owner answers `more`: a body or a prop near a burning weapon is brighter in the weapon's colour.
+
+## O1282: THE IPAD WINDOW (written Dec 10, 2026, 6:17 PM MT)
+
+- MEASURED: `node src/scenes/level/dev/mark-edges-cost.mjs --of line --built --window ipad --ride judged/la1-5-none-seed-20261203-ipad.json`, exit 0: from the tick 14578, 365 steps (346 timed); draw calls most 203 / 203, most more on a step 0; the edges' parts most 41 on 86 steps; a picture's median 857.042 / 857.297 ms, 95th 1000.753 / 1015.78, worst 1189.357 / 1166.404; px differ on 5 of 19 steps read (most 514). out/work/scene/line/COST-ipad.json (scratch).
+- LEFT: phoneUpright, phoneSideways, a real card.
+
+## O2752 LENT TO THE TOOLS' BUILDER; A RED AT THE JOIN THAT IS NOT THE SCENE'S (written Dec 10, 2026, 6:17 PM MT)
+
+- O2752, by the keeper's ask of 5:52 PM MT: the cure lent at 5:56 PM MT with src/scenes/level/standins.ts, tests/scenes/level/fallbacks.test.ts and, at 6:00 PM MT, src/scenes/level/STAND-INS.md. His head, STATED by his mail of 6:03 PM MT: bf21c2ed8a359e281612b6d5951b6975520c7ce1 on agent/tools-o2752, over floor reader 6's 52280c0747f1b1a62ab353a62211bc792056881b; 25 files, 216 passed, tsc 0. READ by me: the diff of my three files. Named to the lead at 6:16 PM MT.
+- The other 16 rows of the keeper's rev 266 are kept; none is a test's for a seat over main (said to the keeper at 5:56 PM MT).
+- THE JOIN'S RED (the landing builder's mail of 6:13 PM MT): tests/world/bodies/big/carried-death-scene.test.ts l.150 and death-in-opening.test.ts l.260. MEASURED on this line: the two files, 102 passed. STATED from main caf5e0f3 by `git show`: src/world/bodies/big/big.ts l.632 (blowMoment reads `diedIn`), src/contracts/world.ts l.420 to l.431 (the clause the scene lays by, model.ts l.4371). PICK: no cure of mine; the tests' owner's. My undo, on the lead's word alone: the block at model.ts l.4371.
+
 ## O2857: THE CHAIN OF SNAG THE CHAIN IS LISTED (my own pick of row, rule 24 (6); the effects' painter's ask of 5:22 PM MT; written Dec 10, 2026, 5:47 PM MT)
 
 Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over ccd498f8fc12124424edb8d2220d8dd20a4f56b0. Main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged (sc186).
