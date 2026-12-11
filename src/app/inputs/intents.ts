@@ -8,6 +8,7 @@ import { LAND_REFUSED } from '../../ui/land-refused';
 import { screens as ABANDON_SCREENS } from '../../ui/binders/abandon_confirm';
 import { CONFIRM as PROMPT_BUY, screens as BUY_SCREENS, momentOf as buyMomentOf } from '../../ui/binders/buy_confirm';
 import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
+import { screens as BESTIARY_SCREENS } from '../../ui/binders/codex_bestiary';
 import { TURN } from '../../ui/binders/g2/turn';
 import { screens as LOADOUT_SCREENS } from '../../ui/binders/loadout';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
@@ -117,6 +118,12 @@ export class Focus {
    * a screen a press on it opened (the Buy and the Refund prompts); dropped with it, and by Back. See `thing`.
    */
   private deeds: { screen: string; ids: readonly string[] } | null = null;
+  /**
+   * The tile whose page took the place of its grid (`PAGE_IN_PLACE`): the control pressed last, gone with its
+   * list at the picture after the press. Kept while its screen stands, until the focus is back on it or the
+   * player presses another control than Back. See `peek`.
+   */
+  private tile: { screen: string; id: string } | null = null;
   private fresh = false;
   private stood = '';
   /**
@@ -146,6 +153,21 @@ export class Focus {
     // was open and whichever tab was pressed. Read as one, the tab pressed keeps the focus (the rule of Dec 3)
     // and a control that left with its list hands it to the list shown (the tabs' block below). To undo: `same`
     // back to `screen.id === this.screen` in both lines.
+    // BACK FROM A PAGE LAID IN THE PLACE OF ITS GRID RETURNS THE FOCUS TO THE TILE THAT OPENED IT
+    // (game-plan/GAME-PLAN-settings.md l.316: "Closing a modal restores focus to the exact button or grid tile
+    // that opened it"; game-plan/SCREENS-menus.md l.586: "Back from a detail restores the same tab and scroll";
+    // exact rules I4, the table, "entry Back returns to exact tab and scroll"; the lead's ruling fr7w of Dec 11,
+    // 2026, 2:53 AM MT, (b): such a page "IS a detail that opens"; floor reader 7's fault 33, the
+    // keeper's row O3061; tests/app/bestiary-entry-back-returns-to-tile.test.ts). On the two phones a body's page of the Bestiary
+    // takes the place of the grid: the tile pressed is gone, the focus goes to the tab open, and when Back laid
+    // the grid again the focus stayed on the rail, the player's place in the grid lost. The tile has the focus
+    // back as soon as it takes a press again, before the control that held it since.
+    // PICK: kept to the screens whose page takes the place of their grid (`PAGE_IN_PLACE`: the Bestiary); where
+    // the page stands beside the grid the tile never leaves and nothing is kept. PICK: a press on another
+    // control than Back while the page stands (a tab) forgets the tile: the control pressed keeps the focus
+    // (the rule of Dec 3). To undo: `PAGE_IN_PLACE` empty.
+    const tile = this.tile;
+    if (tile !== null && tile.screen === screen.id && live.some((c) => c.id === tile.id)) return tile.id;
     const same = shellOf(screen.id) === shellOf(this.screen);
     const kept = same && this.id !== null && live.some((c) => c.id === this.id);
     // THE FOCUS RETURNS WHERE A PROMPT TOOK IT FROM (game-plan/GAME-PLAN-settings.md l.316, of a prompt of the
@@ -275,6 +297,11 @@ export class Focus {
     const was = this.id;
     if (screen.id !== this.screen || (this.left !== null && id === this.left.id)) this.left = null;
     else if (PROMPT_OVER.includes(screen.id) && was !== null && id !== was && controls.some((c) => c.id === was)) this.left = { screen: screen.id, id: was };
+    // The tile whose page took its grid's place (`tile`): the control in focus, pressed last on this screen,
+    // that the screen bears no more. Gone with its screen, and once the focus stands on it again.
+    const pressed = this.pressed;
+    if (this.tile !== null && (screen.id !== this.tile.screen || id === this.tile.id)) this.tile = null;
+    else if (PAGE_IN_PLACE.includes(screen.id) && screen.id === this.screen && was !== null && id !== was && pressed !== null && pressed.screen === screen.id && pressed.id === was && !controls.some((c) => c.id === was)) this.tile = { screen: screen.id, id: was };
     // A button of a deed that is gone has given the focus away: it is no press to return from any more.
     const deeds = this.deeds;
     if (deeds !== null && deeds.screen === screen.id && id !== null && deeds.ids.length > 0 && !controls.some((c) => c.id === deeds.ids[deeds.ids.length - 1] && c.enabled)) {
@@ -318,6 +345,7 @@ export class Focus {
     if (screen.id === LAND_REFUSED) return;
     this.pressed = { screen: screen.id, id };
     this.fresh = true;
+    if (id !== BACK) this.tile = null;
     if (DEED_SCREENS.includes(screen.id)) {
       const ids = this.deeds !== null && this.deeds.screen === screen.id ? this.deeds.ids : [];
       this.deeds = id === BACK ? null : { screen: screen.id, ids: [...ids.filter((was) => was !== id), id] };
@@ -400,6 +428,7 @@ export class Focus {
       // open under such a Pause is not read here. To undo: this branch and the line under it out.
       this.opened = [...opened, { screen: from, id: this.id, into: screen.id }];
     }
+    if (this.tile !== null && screen.id !== this.tile.screen) this.tile = null;
     // The deeds of a screen go with it, unless it lies under a screen a press on it opened (`deeds`).
     const deeds = this.deeds;
     if (deeds !== null && screen.id !== deeds.screen && !this.opened.some((o) => o.screen === deeds.screen)) this.deeds = null;
@@ -539,6 +568,8 @@ const PAUSE = 'pause';
 const TAB_ROLE = 'tab';
 /** The screens whose tabs open a stock of the Store's kind: the view names the tab open (`StoreView.tab`, `OutfitView.tab`). */
 const STOCK_SCREENS: readonly string[] = [...STORE_SCREENS, ...OUTFITTER_SCREENS];
+/** The screens whose detail is a page laid in the place of their grid, on the windows where it is (`Focus.peek`, `tile`): the Bestiary on the two phones (src/ui/binders/codex_bestiary.ts, `PAGED`). */
+const PAGE_IN_PLACE: readonly string[] = BESTIARY_SCREENS;
 /** The screens where a deed takes its own button away (`Focus.thing`): `EQUIP` in the Outfitter and the Stable, `BUY` on the Upgrades and in the Store. */
 const DEED_SCREENS: readonly string[] = [...OUTFITTER_SCREENS, ...STABLE_SCREENS, ...UPGRADES_SCREENS, ...STORE_SCREENS];
 /**
