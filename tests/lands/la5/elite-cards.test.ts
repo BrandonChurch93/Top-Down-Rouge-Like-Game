@@ -48,10 +48,47 @@
 //     src/sim/enemies/index.ts, the far return, sets Enemy.onScreenTick to -1, on main as on the join), so the
 //     Caller 683 that came back from a withdrawal had two graces (12 and 19 steps seen) and the Caller 2301
 //     five. The steps of EACH grace are held to the grace's ticks, not the stay's steps together.
+//
+// THE VIEW'S ROWS 0.67 AND 0.83 (floor reader 5, Dec 11, 2026; the lead's fr5zc; the keeper's rows: O3012 for
+// (A), (C) and (D), the watch's own readings at a turned view, and the new row O3136 for (B)): four
+// readings of the watch narrowed, no value of the game changed and no line of src. The rides of the two rows
+// of `field_zoom_start_choices` this file's own row is not, on the enemies' head f6d80445 under main 567ee9a4,
+// were red at six clauses; with main's thirteen files of src/sim/director and src/sim/enemies laid they were
+// green, so the rides moved, and each red was read step by step (MEASURED 7:12 to 7:29 AM MT):
+// (A) A HELD BODY PARTS ITS NEIGHBOUR WHOLLY, WHATEVER THEIR WEIGHTS. The lead's ruling of Dec 10, 2026, 1:16
+//     PM MT under BALANCE-build.md l.94, LR80 (src/sim/enemies/index.ts, `separate`: "the separation moves no
+//     frozen body, the neighbour takes the whole parting under the same cap"). The watch counted as a body
+//     that may have parted him one of his weight or more alone (ENEMIES-behaviours.md l.26). Seen: the Caller
+//     inside her retreat on the plain ride at 0.67, ticks 12020 to 12041, eight steps (she strode a whole Slow
+//     stride away and two held Rime Javelineers and a held Frost Draugr behind her parted her back: her middle
+//     went 0.003 L and less); the Caller standing in her band on the veteran ride at 0.83, ticks 11326 to
+//     11340, fifteen steps of 0.0006 L and less; the Jarl on the veteran ride at 0.83, tick 27457, one step of
+//     his stride and 0.0000038 L by a held Icebound Huskarl.
+//     Now a held body by him is one of `pressers`, and a step inside the retreat with a held body by her
+//     (`Step.frozen`) is held to her own stride away (`Step.own`) and the parting's most (`Step.parted`).
+// (B) A SOLID AT HER BACK. The hand steps the Caller "directly away" by Host.step, "stopped where a push along
+//     it would be ..., with no slide" (src/sim/enemies/elites/play.ts, keepBand; src/sim/enemies/index.ts,
+//     Host.way; src/sim/enemies/clip.ts: "pushed into it, it takes nothing"; the same on main 567ee9a4). The
+//     plan (ENEMIES-elites.md l.331) names no solid. Seen: the plain ride at 0.67, ticks 13858 to 13888,
+//     thirty-one steps with the rider 1.17 to 1.77 L from her, a solid touching her straight behind, and no
+//     step taken. Such a step (`Step.walled`) may stand and is held to no way toward him. ROW O3136: a gap of
+//     the plan, under the lead for the planning side; this narrowing is a working pick until it is ruled.
+// (C) A FROST-SPLINTER STOPPED AT THE WALL. "a shot ... ends where its disk first meets a wall" (the manager's
+//     BUILD-28, 2e; ENEMIES-elites.md l.20; play.ts, `openTo`). Seen: the veteran ride at 0.83, the Cleave of
+//     tick 27815, one splinter of five 2.132859 L long, its end's disk on the boundary wall. A splinter is
+//     `splinter_L` long, or shorter with its end's disk on a solid that stops shots (`Mark.stopped`).
+// (D) NO DRAG FREE OF A HOLD. The veteran ride at 0.83 has two Frost-Wake Drags: one held 22 ticks in its tell
+//     (76 ticks told), one under way at the ride's end. Where a ride shows no cast free of a hold, the lengths
+//     are read on its whole casts with the hold's slide taken off (`Phase.slid`, `told`): "At the thaw the
+//     body, clocks and marks resume from the same point" (BALANCE-build.md l.94, LR80).
+// SEEN RED ONCE, each new clause on a change of its own in a copy never committed (7:42 to 7:48 AM MT): (A) her
+// stride turned (8 steps), the parting's most taken to nought (8 steps), the band's parting taken to nought,
+// the Jarl's crowd without the parting; (B) the standing steps asked to back off (34 steps); (C) the end read
+// by the line's middle; (D) the slide left in (76 against the card's ticks).
 import { beforeAll, describe, expect, it } from 'vitest';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import type { DamageClass, Enemy, HazardShape, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
-import { firstHit, solidGap, solidsOf } from '../../../src/sim/contract/index';
+import { firstHit, solidGap, solidsOf, stopsShot } from '../../../src/sim/contract/index';
 import { hudOverGround } from '../../../src/sim/contract/state';
 import { eliteBand, eliteClass, eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
 import { planNumber } from '../../../src/sim/enemies/index';
@@ -101,8 +138,10 @@ const sorted = (list: number[]): number[] => [...list].sort((a, b) => a - b);
 // ---------------------------------------------------------------------------------------------------
 // What the watch writes down
 
-interface Phase { state: string; since: number; until: number; held: boolean }
-interface Mark { id: number; at: number; cls: DamageClass; liveAt: number; endAt: number; group: number | null; effect: string | null; shape: HazardShape }
+/** `slid`: the ticks the phase's end moved while the watch saw it run (a hold slides the act's end with the body's clocks, EnemyAct.until). */
+interface Phase { state: string; since: number; until: number; held: boolean; slid: number }
+/** `stopped`, of a line: on the step it was first seen its end's disk lay on the edge of a solid that stops shots (the contract's `stopsShot`). */
+interface Mark { id: number; at: number; cls: DamageClass; liveAt: number; endAt: number; group: number | null; effect: string | null; shape: HazardShape; stopped: boolean }
 /** A body born of a cast. `hpClass` null: it fell within the step of its birth, and was read from the step's events alone. */
 interface Child { id: number; at: number; body: string; hpClass: string | null; pos: Vec; touchAt: number | null }
 /**
@@ -113,8 +152,9 @@ interface Child { id: number; at: number; body: string; hpClass: string | null; 
 interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phases: Phase[]; marks: Mark[]; born: Child[]; beat: boolean; open: boolean; ends: boolean | null; fit: boolean | null }
 /**
  * One step of a body between its cards: where the rider stood, and how the body moved. `pressed`: at the
- * step's end a body of the crowd no lighter than he stood so near him that the crowd's parting may have
- * moved him on this step (see `pressers`). `crowded`: at the step's end a body of the crowd of ANY weight
+ * step's end a body of the crowd no lighter than he, or a held one of any weight, stood so near him that
+ * the crowd's parting may have moved him on this step (see `pressers`). `crowded`: at the step's end a body
+ * of the crowd of ANY weight
  * stood so near him that the pack may have left him no room for his stride (see `crowders`). `resuming`: a body that came back, on a step before the fresh
  * grace of its return is over (ENEMIES-elites.md l.18, "re-enters ... with ... fresh `arrival_grace_s`"; the
  * grace counts from the first tick it is on screen again). `edged`: at the step's end a solid of the floor
@@ -125,9 +165,14 @@ interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phase
  * SharedStatus.push, "The body's owner applies it whole, in one tick, at the top of its next move"), nought
  * where none waited. `barred`, read of a
  * step that went from the rider: a solid of the field stood in the body's straight way to him, its width and
- * a Slow stride swept (the rider's place before the step or after it).
+ * a Slow stride swept (the rider's place before the step or after it). `frozen`: one of the bodies that may
+ * have parted him was held (this file's head, the view's rows, (A)). `walled`: a solid of the field stood in
+ * the body's straight way FROM the rider within a Slow stride, and the body was not leaving it (the solids'
+ * rule of a step, src/sim/enemies/clip.ts; the head, (B)). `own`: the way toward the rider of the step the
+ * body's hand laid (Enemy.vel over the step: the hand writes the step it took there). `parted`: how far the
+ * body's middle ended from where that step alone would have set it.
  */
-interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; crowded: boolean; resuming: boolean; edged: boolean; grace: number; pushed: number; barred: boolean }
+interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; crowded: boolean; resuming: boolean; edged: boolean; grace: number; pushed: number; barred: boolean; frozen: boolean; walled: boolean; own: number; parted: number }
 /** One stay of an elite on the field: from its arrival or its return to its death, its withdrawal or the ride's end. */
 interface Stay {
   id: number; name: string; from: number; returned: boolean; veteran: boolean; arrived: boolean;
@@ -150,6 +195,15 @@ function arrivalSlot(seen: Pick<Seen, 'came' | 'left' | 'back'>, b: Seen['back']
   const first = seen.came.find((c) => c.id === left.id);
   if (first) return first.slot;
   return arrivalSlot(seen, seen.back.find((r) => r.id === left.id)!);
+}
+
+/**
+ * True for a line whose end's disk lies on the edge of a solid that stops shots: "a shot ... ends where its
+ * disk first meets a wall" (the manager's BUILD-28, 2e; src/sim/enemies/elites/play.ts, `openTo`; the solids
+ * by the contract's own word, `stopsShot`). The head, the view's rows, (C); row O3012.
+ */
+function endsOnWall(state: State, s: Extract<HazardShape, { kind: 'capsule' }>): boolean {
+  return solidsOf(state).some((w) => stopsShot(w) && Math.abs(solidGap(w.shape, s.x1, s.y1, s.r)) <= SLACK);
 }
 
 /** A Slow stride, the gait of both named elites of the land (l.299, l.331). */
@@ -190,8 +244,19 @@ function ride(level: LevelId): Seen {
   const push = landData.number('enemy_sep_push_L_s') / landData.stepHz;
   const light = Math.max(landData.number('enemy_fodder_body_radius_L'), landData.number('enemy_light_body_radius_L'), landData.number('enemy_medium_body_radius_L'));
   const weight = (radius: number): number => Math.max(radius, light);
-  const pressers = (state: State, e: Enemy): Enemy[] => state.enemies.filter((o) => o !== e && !o.gone && weight(o.radius) >= weight(e.radius)
+  // A HELD BODY is one of them whatever its weight (this file's head, the view's rows, (A): the lead's ruling
+  // of Dec 10, 2026, 1:16 PM MT under BALANCE-build.md l.94, LR80, "the separation moves no frozen body, the
+  // neighbour takes the whole parting under the same cap"; the hold is Enemy.stunUntil over the tick, as
+  // `separate` reads it). Row O3012.
+  const holds = (state: State, o: Enemy): boolean => o.stunUntil > state.clock.tick;
+  const pressers = (state: State, e: Enemy): Enemy[] => state.enemies.filter((o) => o !== e && !o.gone && (weight(o.radius) >= weight(e.radius) || holds(state, o))
     && dist(o.pos, e.pos) < (o.radius + e.radius) * sep + push + push + SLACK);
+  // The solids' rule of a step (src/sim/enemies/clip.ts, as Host.way reads it): a solid met on the line stops
+  // the body, but one it touches and leaves (met at the line's start, its face turned along the step).
+  const stops = (state: State, e: Enemy, from: Vec, ux: number, uy: number): boolean => solidsOf(state).some((s) => {
+    const hit = firstHit([s], from.x, from.y, from.x + ux * SLOW_STRIDE, from.y + uy * SLOW_STRIDE, e.radius);
+    return hit !== null && (hit.t > 0 || !(hit.nx * ux + hit.ny * uy > 0));
+  });
 
   // THE PACK (src/sim/enemies/pack.ts, on BALANCE-feel.md l.248 and the lead's ruling quoted at its head: "a
   // follower with no room ahead stops"; "Every body of the crowd counts, whatever it is doing"). A stride is
@@ -242,9 +307,10 @@ function ride(level: LevelId): Seen {
           stay.casts.push(cast);
         }
         const last = cast.phases.at(-1);
-        if (!last || last.state !== act.state || last.since !== act.since) cast.phases.push({ state: act.state, since: act.since, until: act.until, held: e.stunUntil > tick });
+        if (!last || last.state !== act.state || last.since !== act.since) cast.phases.push({ state: act.state, since: act.since, until: act.until, held: e.stunUntil > tick, slid: 0 });
         else {
           if (last.until !== act.until || e.stunUntil > tick) last.held = true;
+          last.slid += act.until - last.until;
           last.until = act.until;
         }
         if (cast.card === CLEAVE) {
@@ -262,8 +328,15 @@ function ride(level: LevelId): Seen {
         const step = { x: e.pos.x - before.pos.x, y: e.pos.y - before.pos.y };
         const toward = step.x * to.x + step.y * to.y;
         const from = before.pos;
+        // Straight from the rider, by his place before the step or after it (as `barred` reads his way to him).
+        const walled = [rider, state.rider.pos].some((r) => {
+          const far = dist(from, r);
+          return far > 0 && stops(state, e, from, (from.x - r.x) / far, (from.y - r.y) / far);
+        });
+        // The step his hand laid: it writes the step it took as his speed (play.ts, keepBand, `walk` and `stand`).
+        const lay = { x: e.vel.x / landData.stepHz, y: e.vel.y / landData.stepHz };
         const barred = toward < 0 && [rider, state.rider.pos].some((r) => firstHit(solidsOf(state), from.x, from.y, r.x, r.y, e.radius + SLOW_STRIDE) !== null);
-        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, crowded: crowders(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace), edged: edged(state, e), grace: e.onScreenTick, pushed: before.pushed, barred });
+        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, crowded: crowders(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace), edged: edged(state, e), grace: e.onScreenTick, pushed: before.pushed, barred, frozen: pressers(state, e).some((o) => holds(state, o)), walled, own: lay.x * to.x + lay.y * to.y, parted: Math.hypot(step.x - lay.x, step.y - lay.y) });
       }
       const waits = sharedStatus(e).push;
       was.set(e.id, { pos: { ...e.pos }, acting: act !== null, seen: inView(e.pos), tick, pushed: waits ? Math.hypot(waits.x, waits.y) : 0 });
@@ -275,7 +348,7 @@ function ride(level: LevelId): Seen {
       if (!stay) continue;
       marks.add(h.id);
       const cast = stay.casts.filter((c) => c.card === `${h.attack}, ${stay.name}`).at(-1);
-      cast?.marks.push({ id: h.id, at: tick, cls: h.class, liveAt: h.liveAt, endAt: h.endAt, group: h.group ?? null, effect: h.effect ?? null, shape: structuredClone(h.shape) });
+      cast?.marks.push({ id: h.id, at: tick, cls: h.class, liveAt: h.liveAt, endAt: h.endAt, group: h.group ?? null, effect: h.effect ?? null, shape: structuredClone(h.shape), stopped: h.shape.kind === 'capsule' && endsOnWall(state, h.shape) });
     }
     for (const c of state.enemies) {
       if (c.parent === undefined) continue;
@@ -350,6 +423,17 @@ const clean = (c: Cast): boolean => !c.open && c.phases.length > 0 && c.phases[0
 const lengthOf = (p: Phase): number => p.until - p.since;
 /** The lengths of a phase over the clean casts of a card, each once. */
 const lengths = (casts: Cast[], state: string): number[] => [...new Set(casts.filter(clean).map((c) => lengthOf(phase(c, state)!)))];
+/** True for a cast that ran from its tell to the end of its Recovery, held or not. */
+const whole = (c: Cast): boolean => !c.open && c.phases.length > 0 && c.phases[0]!.state === 'tell' && c.phases.at(-1)!.state === 'recover';
+/**
+ * The lengths of a phase as the card told them: over the clean casts where the ride has one (`lengths`, as
+ * ever); where it has none, over its whole casts with the hold's slide taken off each (`Phase.slid`), for
+ * "At the thaw the body, clocks and marks resume from the same point" (BALANCE-build.md l.94, LR80). The
+ * head, the view's rows, (D); row O3012. A ride with no whole cast gives none, and its test is red as before.
+ */
+const told = (casts: Cast[], state: string): number[] => casts.some(clean)
+  ? lengths(casts, state)
+  : [...new Set(casts.filter(whole).map((c) => phase(c, state)!).map((p) => lengthOf(p) - p.slid))];
 /** The ticks from the end of a card's Recovery to its next tell by the same body, the least over a ride. */
 function leastRest(seen: Seen, card: string): number | null {
   let least: number | null = null;
@@ -478,7 +562,10 @@ function jarl(seen: () => Seen): void {
         expect(m.at).toBe(phase(c, 'strike')!.until);
         expect(m.at).toBeGreaterThanOrEqual(ring.endAt);
         expect(dist({ x: m.shape.x0, y: m.shape.y0 }, spot)).toBeLessThanOrEqual(SLACK);
-        expect(lengthOfLine(m.shape)).toBeCloseTo(n(CLEAVE, 'splinter_L'), 6);
+        // Row O3012 (the head, the view's rows, (C)): a splinter is a shot, and a shot ends where its disk first
+        // meets a wall. One that is not whole ends there, and none is longer than the card's.
+        if (m.stopped) expect(lengthOfLine(m.shape)).toBeLessThanOrEqual(n(CLEAVE, 'splinter_L') + SLACK);
+        else expect(lengthOfLine(m.shape)).toBeCloseTo(n(CLEAVE, 'splinter_L'), 6);
         expect(m.shape.r).toBe(n(CLEAVE, 'splinterShot_L') / 2);
         expect(m.endAt - m.liveAt).toBe(ticksOf(n(CLEAVE, 'splinter_s')));
       }
@@ -534,12 +621,13 @@ function jarl(seen: () => Seen): void {
       if (!clean(c)) continue;
       expect([m.liveAt - c.at, m.endAt - m.liveAt]).toEqual([ticksOf(n(DRAG, 'tell_s')), ticksOf(n(DRAG, 'strike_s'))]);
     }
-    expect(lengths(casts, 'tell')).toEqual([ticksOf(n(DRAG, 'tell_s'))]);
-    expect(lengths(casts, 'strike')).toEqual([ticksOf(n(DRAG, 'strike_s'))]);
+    // Row O3012 (the head, the view's rows, (D)): a ride with no Drag free of a hold is read on its whole casts.
+    expect(told(casts, 'tell')).toEqual([ticksOf(n(DRAG, 'tell_s'))]);
+    expect(told(casts, 'strike')).toEqual([ticksOf(n(DRAG, 'strike_s'))]);
   });
 
   it('Frost-Wake Drag, Recovery and Cooldown: recovery_s of Recovery and no Drag again before cooldown_s after it (l.317, l.321)', () => {
-    expect(lengths(castsOf(seen(), DRAG), 'recover')).toEqual([ticksOf(n(DRAG, 'recovery_s'))]);
+    expect(told(castsOf(seen(), DRAG), 'recover')).toEqual([ticksOf(n(DRAG, 'recovery_s'))]);
     const rest = leastRest(seen(), DRAG);
     if (rest !== null) expect(rest).toBeGreaterThanOrEqual(ticksOf(n(DRAG, 'cooldown_s')));
   });
@@ -554,6 +642,8 @@ function jarl(seen: () => Seen): void {
   // "0.25 x while moving"; ENEMIES-elites.md l.20). Such a step is no longer than his stride and the push
   // that waited, and no push that waited on him is longer than that share of the most a player may ask of one
   // body in one tick (`control_push_cap_L`, BALANCE-build.md l.112).
+  // A held body of any weight by him is a body that may have parted him (the lead's ruling under LR80, at
+  // `pressers`; the head, the view's rows, (A); row O3012: at 0.83 one step of his stride and 0.0000038 L).
   it('the Jarl, Slow speed: in the view and between his cards no step of his own is longer than a Slow stride (l.299); a step a weapon\'s push waited on is no longer than the stride and the push, and the push no longer than a named elite\'s share of the cap (BALANCE-build.md l.103, l.112)', () => {
     const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
     const all = staysOf(seen(), JARL).flatMap((s) => s.steps).filter((s) => s.seen);
@@ -694,11 +784,23 @@ function caller(seen: () => Seen): void {
     // solid is not moved on the line: the clause stood on the ride. The rides show such steps first at the Shield
     // Shove's cap (df65d0b9), and not at every mover after it.
     expect(far.filter((s) => s.toward < -stride / 2 && !s.barred).length, 'steps beyond the band straight away from the rider, her way to him clear').toBe(0);
-    expect(near.filter((s) => s.toward >= 0).length, 'steps inside the retreat that did not back off').toBe(0);
+    // Inside the retreat she backs off. Two steps of it are not hers to take (the head, the view's rows):
+    // (A), row O3012: a held body by her (`Step.frozen`) parts her wholly (the lead's ruling under LR80, at
+    // `pressers`); she strode away (`Step.own`) and her middle ended no farther from that stride's end than
+    // the parting's most of one step (`Step.parted`);
+    // (B), row O3136, a working pick: a solid straight at her back (`Step.walled`) stops her stride with no
+    // slide; she may stand, and goes no way toward him.
+    const most = landData.number('enemy_sep_push_L_s') / landData.stepHz;
+    expect(near.some((s) => !s.frozen && !s.walled), 'steps inside the retreat with no held body by her and no solid at her back').toBe(true);
+    expect(near.filter((s) => !s.frozen && !s.walled && s.toward >= 0).length, 'steps inside the retreat that did not back off').toBe(0);
+    expect(near.filter((s) => !s.frozen && s.walled && s.toward > SLACK).length, 'steps inside the retreat, a solid at her back, toward the rider').toBe(0);
+    expect(near.filter((s) => s.frozen && s.toward >= 0 && !(s.walled ? s.own <= SLACK : s.own < 0)).length, 'steps inside the retreat, a held body by her, on which she did not stride away').toBe(0);
+    expect(near.filter((s) => s.frozen && s.toward >= 0 && s.parted > most + SLACK).length, 'steps inside the retreat, a held body by her, parted farther than the parting\'s most').toBe(0);
     // In the band she stands. A step of it toward him on which a body of her weight or more may have parted her
     // (`Step.pressed`) is the crowd's parting and none of hers (this file's head, the fifth join, (2)): it is
     // no longer than the parting's most of one step (BALANCE-feel.md l.248), with no stride of hers in it.
-    const most = landData.number('enemy_sep_push_L_s') / landData.stepHz;
+    // A held body of any weight is such a body (the lead's ruling under LR80, at `pressers`; the head, the
+    // view's rows, (A); row O3012).
     expect(held.some((s) => !s.pressed), 'steps in the band with no body of her weight by her').toBe(true);
     expect(held.filter((s) => !s.pressed && s.toward > SLACK).length, 'steps in the band toward the rider').toBe(0);
     for (const s of held.filter((t) => t.pressed && t.toward > SLACK)) expect(s.moved, 'a step in the band the crowd parted her on toward the rider').toBeLessThanOrEqual(most + SLACK);
