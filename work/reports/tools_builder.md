@@ -1,5 +1,73 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## ROW O3028, A MEASURE: what a late load of the 131 files would save and cost at 4 megabits (nothing built, nothing pushed to src). Dec 11, 2026, 1:06 to 1:49 AM MT
+
+THE ORDER: the lead's tb201 (2), 1:06 AM: "what would a late load cost and save? On the built page of main caf5e0f3, at 4 megabits a second, through your option of O3018 with a record made by hand from my stated words of the host (tb199 (3)) ... (a) as built: the seconds from the press of RIDE to the first step of the first ride ... (b) With the 131 files that a rides first minute does not draw held back until the first ride has begun and then let through: the same seconds ... (c) In (b): the ten longest steps of the first two minutes of the ride in milliseconds, beside the same ride with nothing held back, on the computer and the upright phone." The keeper's number, 1:07 AM: O3028 (beside O3017, on O1666).
+
+EVERY FIGURE BELOW IS THAT: the built page of main's src (dist built 12:56 AM on 645c0eb7, whose src, config and pipeline are main caf5e0f3's), served by `serveDist(dist, { sends })` of O3018 (645c0eb7) with A RECORD MADE BY HAND from the lead's stated words of the host, not read off the host; the line by floor reader 6's method (his fr14o, fr14p): CDP network conditions on the page's own session before the page is asked for, latency 150 ms, 500,000 B/s down, 125,000 up; live page, a fresh context each run, software drawing (SwiftShader, Chromium 159); computer 1280x720 at 1 with a mouse, upright phone 393x852 at 1.5 with touch; a real press at the middle of `menu.title.ride` after `window.showcase.ready`; "the ride stands" = the first `window.game.state() !== null`, read each 250 ms; "the first step" = the first `state().clock.tick >= 1`, read each 50 ms after that. Each run ALONE on the machine, nothing beside it.
+
+### (a) AS BUILT. MEASURED.
+
+| run (tag, ended) | window | press to ride stands | press to first step | asked between press and ride |
+|---|---|---|---|---|
+| a-computer-hand, 1:17:07 AM | computer | 92,625 ms | 93,267 ms | 279 asks, 44,810,007 B |
+| c-computer-built, 1:25:50 AM | computer | 92,686 ms | 93,326 ms | the same |
+| c-computer-built2, 1:41:48 AM | computer | 92,793 ms | 93,455 ms | the same |
+| c-phone-built, 1:33:48 AM | upright phone | 92,217 ms | 92,841 ms | 279 asks, 44,691,912 B |
+| a-computer-none, 1:48:25 AM (serveDist as by default, no-store; NOT the record) | computer | 128,362 ms | 129,069 ms | 290 asks, 62,565,159 B |
+
+- BESIDE FLOOR READER 6: his 92.1 s (a store that keeps) and 91.7 s (phone) and 127.7 s (no-store) are met: 92.6 to 92.8 s, 92.2 s and 128.4 s. The first step comes 0.62 to 0.71 s after the ride stands.
+- WHY no-store costs 35.7 s, MEASURED in a-computer-none: between the press and the ride the page asks for `assets/la1/pack.json` and TEN sheets of land 1 a SECOND time (la1-0, 1, 2, 5, 6, 17, 18, 20, 23, 28; 17,755,152 B asked again = 35.5 s of the line). With the hand record (sheets and scripts kept 4 hours, the pack 1 hour) no file was asked of the server twice in any run (0 of 279). STATED: so on the true host the second asking is met by the browser's store, IF the host sends what the lead's words say.
+- Before the press: the title is ready 24.3 to 25.7 s after the page is asked for (67 asks, 13,319,794 B on the computer). Not asked for by the order; here because a player pays it first.
+- With no slow line (trial-fast): press to ride 2,763 ms. So of the 92.7 s, 89.6 s is the line (44,810,007 B / 500,000 = 89.6 s).
+
+### (b) THE 125 OF THE 131 THAT THE PAGE WAITS FOR, NOT PAID FOR BEFORE THE RIDE. MEASURED, by an emulation (see the picks).
+
+| run (tag, ended) | window | press to ride stands | press to first step | saved against as built |
+|---|---|---|---|---|
+| c-computer-late, 1:29:26 AM | computer | 57,507 ms | 58,149 ms | 35.2 s |
+| c-computer-late2, 1:45:21 AM | computer | 57,580 ms | 58,208 ms | 35.2 s |
+| c-phone-late, 1:37:38 AM | upright phone | 56,996 ms | 57,628 ms | 35.2 s |
+
+- The arithmetic agrees: 17,290,222 B / 500,000 B/s = 34.6 s.
+- WHAT IS STILL WAITED FOR after the 125 are out (computer): 154 files, 27,519,785 B = 55.0 s of the line: assets/la1 5 sheets 9,478,222 B; assets/ui/kit 83 pictures 8,164,921 B; assets/common 20 files 6,627,172 B; assets/items 42 files 2,486,304 B; the icon 454,285 B; 3 layout scripts 308,881 B. A late load of the 131 takes the wait from 93 s to 58 s, not under it.
+- THE COST ON THE LINE, MEASURED: let through all at once at the first step, the 125 took 38.9 to 39.3 s to come (17,290,222 B, 0 failed). THE PAGE AS BUILT ALREADY LOADS LATE: after the ride stands it asks for 79 files of its own, 15,055,043 B (70 kit pictures, 7 sheets of land 1, 2 layouts at the fall). As built half of them are in 7.8 s after the ride stands, and the 7 sheets are asked for at +18.0 s and in by +32.4 s. With the 125 beside them on the same line, half are in only at +40.8 s, the kit pictures asked in the ride's first 6 s wait 34 s in the middle (as built 0.5 s), and the 7 sheets are asked for at +50.9 s and in by +65.4 s: THE RIDE'S OWN LATE FILES COME 33 s LATER. Whether the ride draws a thing of those 7 sheets or 70 pictures before then: UNKNOWN (`window.game.lateAsks()` read 0 in every run, but in my emulation the page's own kit held all 125 before the ride, so that 0 says nothing of a true late loader). STATED: a true late loader that queues behind the ride's own 79 would not move them; it would end about 30 s + 35 s after the ride stands.
+
+### (c) THE RIDE'S FIRST TWO MINUTES, with and without the 125 coming in beside it. MEASURED.
+
+A "step" is read here as THE GAP BETWEEN TWO FRAMES of the page (`requestAnimationFrame`), and beside it the browser's own count of LONG TASKS on the page's thread (50 ms and over). The same ride each time: seed 7, the keys D, S, A, W held 1.5 s each in turn, the first card pressed at a level-up; 120 s from the moment the ride stands. The knight fell at +101.8 to +117.1 s in every run, so the last seconds are the defeat screen and the two screens my hand pressed on to. The rides are the same seed and hand but NOT the same step for step (the hand's keys fall by the wall clock): the fall came at ticks 4,322 to 5,159.
+
+THE TEN LONGEST GAPS, ms (@ seconds after the ride stood):
+- COMPUTER, nothing held back, run 1: 283.4 @101.7; 283.2 @48.7; 266.7 @52.9; 250 @9.2; 250 @20.1; 250 @117.9; 233.4 @15.4; 233.3 @2.2; 233.3 @103.9; 233.2 @33.4.
+- COMPUTER, nothing held back, run 2: 300 @82.7; 300 @116.0; 266.7 @97.0; 250 @11.3; 249.9 @8.7; 249.9 @114.7; 233.4 @66.7; 233.4 @94.3; 233.3 @8.2; 233.3 @25.1.
+- COMPUTER, the 125 late, run 1: 466.6 @104.1; 316.6 @97.6; 266.6 @98.1; 266.6 @103.6; 250 @49.4; 250 @98.7; 233.4 @19.4; 233.3 @5.1; 233.3 @30.0; 233.3 @37.8.
+- COMPUTER, the 125 late, run 2: 300 @59.2; 283.3 @7.5; 283.3 @111.0; 266.7 @110.8; 250 @10.6; 250 @18.5; 250 @31.7; 250 @58.9; 250 @69.1; 250 @79.1.
+- UPRIGHT PHONE, nothing held back: 350 @14.4; 333.3 @43.3; 283.3 @102.4; 266.7 @31.2; 250.1 @78.6; 249.9 @102.0; 233.4 @13.0; 233.3 @42.5; 216.7 @13.9; 216.7 @23.7.
+- UPRIGHT PHONE, the 125 late: 300 @107.7; 250 @12.5; 250 @17.4; 233.3 @15.8; 233.3 @33.6; 233.3 @107.2; 216.7 @16.0; 216.7 @16.4; 216.7 @33.8; 216.7 @35.2.
+
+| run | gaps in 120 s | middle | 95 in 100 under | 99 in 100 under | over 250 ms | long tasks in 120 s | of them in the first 45 s |
+|---|---|---|---|---|---|---|---|
+| computer built 1 | 940 | 116.7 ms | 183.3 | 233.2 | 3 | not counted in that run | |
+| computer built 2 | 950 | 116.7 ms | 183.3 | 233.3 | 3 | 6, 535 ms in all, longest 137 | 2, 107 ms |
+| computer late 1 | 977 | 116.7 ms | 183.3 | 233.3 | 4 | not counted in that run | |
+| computer late 2 | 957 | 116.7 ms | 183.3 | 250 | 4 | 5, 514 ms in all, longest 173 | 2, 118 ms |
+| phone built | 1126 | 100 ms | 183.4 | 216.7 | 5 | 4, 363 ms in all, longest 124 | 0 |
+| phone late | 1161 | 100 ms | 183.3 | 216.7 | 1 | 7, 600 ms in all, longest 163 | 3, 183 ms |
+
+- THE READING: no step is longer for the late files that this drawing can show. The one 466.6 ms gap (computer late 1, @104.1) lies 65 s after the last late file had come, at the knight's fall, and did not come again in run 2 (longest 300, as in built run 2). The long tasks of over 100 ms all lie at the fall and the screens after it, in both kinds of run.
+- THE LIMIT, and it is a wide one: software drawing gives a frame each 100 to 117 ms in the middle (9 to 10 a second), so a stutter under about 100 ms is hidden in every figure of (c). On a true graphics card and a true phone: UNKNOWN.
+- WHAT THE EMULATION DOES NOT PAY: the late files were taken by the browser's own loading (a script by `import()`, a picture by `fetch` and `createImageBitmap`) and kept, never handed to the page's kit or laid on the card. A true late loader lays each picture on the graphics card on the page's thread; the page's own word on that (src/ui/paint.ts l.187, READ not run: "56.5 ms on the iPad") is of another measure. UNKNOWN here.
+
+### THE PICKS (each the easiest to undo: all are in a scratch probe, none in the repo)
+
+1. PICK, the hand record's reach. The lead's words name three things (the page no-store; a script and a sheet of land 1 `public, max-age=14400`; a land's pack `max-age=3600`). I laid: every .html no-store; EVERY .js, .webp and .png `public, max-age=14400`; every .json `max-age=3600`; no validator anywhere; 1,026 rows of 1,030 files. The one file asked that the record does not hold: assets/ui/fonts/Vollkorn-wght.ttf (it falls to the default, asked once). If the host keeps kit pictures or common sheets for less, the figures of (a) do not move within one visit (nothing is asked twice but the land's pack and sheets).
+2. PICK, no scratch change of src. The pipeline builder's mail (1:22 AM): the boot list holds none of the 131; the page waits for 125 of them (17,290,222 B) in four places of src (src/world/index.ts l.481 and l.931; src/app/game.ts l.642, l.643, l.678) and not for 6 (lot 14: 5 files asked at the ride's first step; lot 15 the icon). Holding the asks back at the server would have blocked the browser's six connections, so (b) is measured as "the 125 come with no slowing, every other file by the line" (CDP `Network.emulateNetworkConditionsByRule`, the first rule that matches wins; the by-rule call alone gives the plain call's figure: 92,686 against 92,625 ms), and the late load as "the same 125 asked again under a new address through the line from the first step". All 125 were asked before the ride stood and each came 1 to 10,325 ms after its asking (middle 1.2 to 1.3 s: they queue for connections); the 35.2 s saved is the line's 34.6 s for their bytes and about 0.6 s of its latency.
+3. PICK, the phone's list. The pipeline builder's 131 are of the computer's window. For the upright phone I took lot 8 as the same 20 screens' `upright_phone` layouts and lot 9 with the computer's plain hud and boss_bar in place of the phone's own: 125 files, 17,220,935 B. MEASURED: all 125 were asked before the ride stood in the phone's as-built run. Whether the phone's true list of "not drawn in a first minute" is those: STATED by me, not his.
+4. PICK, the hand on the ride and the seed (above), and floor reader 6's windows and line.
+5. PICK, "step" = the gap between two frames, with the long tasks beside it.
+
+NOT DONE: no late loader built; nothing painted late; no change of src, of the boot list, or of any file of the repo; lots 14 and 15 (6 files, not waited for) not touched; the phone one run of each kind, the computer two; no true graphics card, no true phone, no true host (the record is by hand). The probe (`late.mjs`, 18 KB, floor reader 6's `slow.mjs` grown) and the eight runs' logs and records stand on my seat under /tmp/g/o3028, in no branch. NOT RUN for this row: any test, the build, the gate (nothing of the repo moved).
+
 ## ROW O3018, SECOND HEAD 645c0eb7: the record names no host; the head of serveDist says what is not carried. Dec 11, 2026, 12:51 to 12:56 AM MT
 
 THE ORDER: the lead's tb200 (12:51 AM): c6aeec4b taken for the round after the fifth; "the fourth [pick] ... is written at the head of serveDist in one line if it is not there yet"; "THE RECORD OF THE TRUE HOST: I hold the address and it is never written into a mail or the repo; I run node tools/host-sends.mjs once, when your head is on main, and give you the record file. If the record itself would carry the address, say so before then and name a form that does not."
