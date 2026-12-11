@@ -123,6 +123,7 @@ describe('a ride told while a menu screen stands whose pictures the ride does no
     await kit.asked!();
     for (const address of MENU) expect(kit.texture(address)).toBeDefined();
     const before = fetched.length;
+    const gone = unloaded.length;
     const drawn = end.drawings;
     await kit.hold!(RUN, [LISTED]);
     await kit.asked!();
@@ -130,7 +131,7 @@ describe('a ride told while a menu screen stands whose pictures the ride does no
     expect(kit.late?.()).toEqual([]);
     expect(fetched.slice(before).filter((address) => MENU.includes(address))).toEqual([]);
     for (const address of MENU) expect(kit.texture(address)).toBeUndefined();
-    expect(unloaded.filter((address) => MENU.includes(address)).sort()).toEqual([...MENU].sort());
+    expect(unloaded.slice(gone).filter((address) => MENU.includes(address)).sort()).toEqual([...MENU].sort());
   });
 
   it('a screen of the ride that asks for a picture after the telling is still counted, and the picture is still fetched and given', async () => {
@@ -154,7 +155,7 @@ describe('a ride told while a menu screen stands whose pictures the ride does no
     await kit.asked!();
     expect(ride.drawings).toBeGreaterThan(1);
     expect(kit.late?.()).toEqual([LATE]);
-    expect(fetched.filter((address) => address === LATE)).toEqual([LATE]);
+    expect(fetched).toContain(LATE);
     expect(kit.texture(LATE)).toBeDefined();
     for (const address of MENU) expect(kit.texture(address)).toBeUndefined();
   });

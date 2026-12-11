@@ -751,11 +751,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }
   };
   const hold = (word: Hold, asked?: readonly string[]): Promise<void> => {
+    // What the kit has or has on its way at the telling itself, before the page draws on (`quiet`).
+    const had = new Set([...textures.keys(), ...wanted.keys()]);
     // A call that failed (a loader that threw) does not stop the calls after it.
     last = last.catch(() => undefined).then(async () => {
       const turned = word !== at;
       // A RIDE LEFT (`RIDE_LEFT_FREES_SINGLES`): the word turns to the menus' from a ride's time.
       const left = RIDE_LEFT_FREES_SINGLES && turned && word === MENUS && at !== null;
+      // A RIDE BEGUN WHILE ANOTHER TIME'S SCREEN STANDS (`quiet`, below): the word turns to the ride's.
+      const begun = turned && word === RIDE;
       // THE MENUS TOLD AT THE MENUS, or first (a window that turned to another family): what the family left
       // held stays until the new family's has come, so the screen that stands is never drawn without its painting.
       const stays = left || (word === MENUS && (at === null || at === MENUS));
@@ -786,7 +790,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         stamp += 1;
         // The screen that is left is drawn again without them; what that drawing asks for is not fetched back.
         leaving = left;
-        try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; }
+        // The screen a ride begins under is drawn again without them too, and asks for none of them back (`quiet`).
+        quiet = begun ? new Set(gone.filter((address) => had.has(address))) : null;
+        try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; quiet = null; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       };
       // ONE LAND'S ROWS ALONE (`LandTeller`): what a land that is not the one told left held goes before the
@@ -842,8 +848,28 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const late: string[] = [];
   // True while the painters draw the screen a ride is left from, its single pictures gone (`hold`).
   let leaving = false;
+  /**
+   * A RIDE TOLD WHILE A SCREEN OF THE TIME BEFORE IT STANDS (the lead's order of Dec 11, 2026, 2:36 AM MT, the
+   * red of the fifth round; tests/ui/paint-ride-from-menu.test.ts). The telling lets go what the ride neither
+   * holds nor lists and has every painter draw again; the screen that still stands (the Loadout a ride is begun
+   * from, the screen of a ride's end) then lacks its own single pictures and asked for them, the word held was
+   * the ride's already, and each was counted a late ask, fetched back and held through the ride. So: while the
+   * painters draw again at a telling that TURNS to the ride, an asking for a picture that this telling has just
+   * let go AND that the kit had, or had on its way, when the ride was told (`had`, read in the telling's own
+   * turn) is not heard: it is not counted, not fetched and not held. Every other asking is heard as before,
+   * in that drawing too (a screen of the ride laid after the telling, in the page's same turn, that lacks a
+   * picture: counted and served) and at every drawing after it (the Pause, a Level up, the Treasure show).
+   * A ride LEFT is `leaving`, as it was.
+   * PICK (the order names what must hold and leaves the cure to this file's owner): the pictures go where they
+   * went, before the ride's own are waited for, so no picture of a menu is held beside a ride's any longer than
+   * before (the lead's order of Dec 6, 2026, 5:32 AM MT: "no frame holds both"); the screen under the telling
+   * is drawn without them exactly as it was drawn without its ROWS before this cure (`heldIn`), in the same
+   * drawing. NOT HELD by this rule: a screen of the ride that draws a picture the time BEFORE the telling had
+   * asked for and the list does not name asks for it at its next drawing, not in this one (it is counted then).
+   */
+  let quiet: ReadonlySet<string> | null = null;
   const ask = (address: string): void => {
-    if (io === null || leaving || wanted.has(address)) return;
+    if (io === null || leaving || quiet?.has(address) === true || wanted.has(address)) return;
     // A row of a land that is not the one told is not fetched at a screen's asking (`LandTeller`).
     if (own.has(address) && !landed().has(address)) return;
     if (at === RIDE) late.push(address);
