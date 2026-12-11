@@ -346,18 +346,23 @@ describe('the trace behind a stone in flight', () => {
     }
     expect(STONE_TRACE.gapOfHit).toBeGreaterThan(0);
   });
-  it('reaches no farther back than the stone has flown since the scene first listed it, by the step the scene tells: none on its first tick, a length more as each is flown', () => {
+  // Each length GROWS IN from its near end (Dec 10, 2026; tests/world/effects/stone-reads.test.ts, NO LENGTH POPS IN WHOLE): this clause said "a length more as
+  // each is flown" and counted a length from the tick it fitted whole; it now counts it from the tick the stone has flown past its near end.
+  it('reaches no farther back than the stone has flown since the scene first listed it, by the step the scene tells: none on its first tick, a length more as the stone has flown past the near end of each', () => {
     expect(bolts(fly({}, 0))).toEqual([]);
     let d = R * STONES.share * STONE_TRACE.fromStone;
     for (let j = 0; j < STONE_TRACE.bits; j++) {
-      const far = d + STONE_TRACE.bitOfHit * R;
-      const short = Math.ceil(far / STEP) - 1, enough = Math.ceil(far / STEP);
-      expect(bolts(fly({}, short)).length).toBe(j * 2);
-      expect(bolts(fly({}, enough)).length).toBe((j + 1) * 2);
-      d = far + STONE_TRACE.gapOfHit * R;
+      const short = Math.floor(d / STEP), enough = Math.floor(d / STEP) + 1;
+      expect(bolts(fly({}, short)).length, `length ${j + 1}, not yet`).toBe(j * 2);
+      expect(bolts(fly({}, enough)).length, `length ${j + 1}, begun`).toBe((j + 1) * 2);
+      // and no bolt's far end lies farther behind the stone than it has flown (the bolt's length is its drawn height times its anchor's share)
+      for (const ticks of [short, enough]) for (const p of bolts(fly({}, ticks))) expect(stone().x - p.x + p.sy * FRAMES.get(BOLT)!.ay).toBeLessThanOrEqual(ticks * STEP + 1e-9);
+      d += (STONE_TRACE.bitOfHit + STONE_TRACE.gapOfHit) * R;
     }
     // a faster stone (Fletching, a later rank) has it sooner, by the step told and no speed typed here
-    expect(bolts(fly({ size2: STEP * 2 }, Math.ceil((R * STONES.share * STONE_TRACE.fromStone + STONE_TRACE.bitOfHit * R) / (STEP * 2)))).length).toBe(2);
+    const foot = R * STONES.share * STONE_TRACE.fromStone;
+    expect(bolts(fly({ size2: STEP * 2 }, Math.floor(foot / (STEP * 2)) + 1)).length).toBe(2);
+    expect(Math.floor(foot / (STEP * 2)) + 1).toBeLessThanOrEqual(Math.floor(foot / STEP) + 1);
   });
   it('is never drawn larger than the frame the pack makes of the bolt, at the closest start view in the sharpest window, with Area at its cap', () => {
     const f = FRAMES.get(BOLT)!;

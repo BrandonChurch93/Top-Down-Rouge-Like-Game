@@ -7,8 +7,8 @@
 // T49: the rules now have the two words (types.ts, Hazard.mouth, Hazard.flown); where a shot's maker writes
 // them the scene hands those on (model.ts, hazard) and this memory is for a shot whose maker writes none.
 // Everything here moves in ticks of the rules: the same run gives the same list at any picture rate.
-import type { State } from '../../sim/contract/index';
-import { isShot } from './footprint';
+import type { BoxShape, State } from '../../sim/contract/index';
+import { isShot, laneOf } from './footprint';
 
 /** What the scene holds of one missile in flight. */
 export interface ShotFlight {
@@ -20,6 +20,9 @@ export interface ShotFlight {
   behind: number;
   /** The length of this tick's step, in L. */
   step: number;
+  /** Of a box that is a shot alone (front, below): the front at the tick before this one and the front now, in L. */
+  was?: { readonly x: number; readonly y: number };
+  front?: { readonly x: number; readonly y: number };
   /** The last tick the scene saw it. */
   seenAt: number;
 }
@@ -49,6 +52,10 @@ export class ShotFlights {
     for (const h of state.hazards) {
       if (h.phase === 'spent' || !isShot(h)) continue;
       const s = h.shape;
+      if (s.kind === 'box') {
+        this.front(h.id, s, now);
+        continue;
+      }
       if (s.kind !== 'capsule') continue;
       const dx = s.x1 - s.x0;
       const dy = s.y1 - s.y0;
@@ -66,6 +73,33 @@ export class ShotFlights {
       f.seenAt = now;
     }
     if (this.flights.size > 0) for (const [id, f] of this.flights) if (f.seenAt !== now) this.flights.delete(id);
+  }
+
+  /**
+   * A box that is a shot (footprint.ts, isShot: the front of a bolt line that travels; lent to the lords'
+   * builder by the scene's builder, Dec 10, 2026, 9:00 PM MT). A box says no place it was, so the scene keeps
+   * one: THE FRONT is the far end of the capsule that lies in the box (laneOf), and the tick's step runs from
+   * the front the scene saw at the tick before to the front now.
+   * PICK (no line of the plan says where a front's shot lies or where it came from): at the first tick the
+   * mouth is that capsule's first end and the way behind is the capsule's own length, so the way flown is the
+   * way from the mouth to the front; the front stood there, with no step. Its way is the box's own.
+   */
+  private front(id: number, box: BoxShape, now: number): void {
+    const lane = laneOf(box);
+    if (lane === null) return;
+    const f = this.flights.get(id);
+    if (f === undefined) {
+      this.flights.set(id, { mouth: { x: lane.x0, y: lane.y0 }, way: lane.way ?? 0, behind: Math.hypot(lane.x1 - lane.x0, lane.y1 - lane.y0), step: 0, seenAt: now, was: { x: lane.x1, y: lane.y1 }, front: { x: lane.x1, y: lane.y1 } });
+      return;
+    }
+    if (f.seenAt !== now) {
+      f.behind += f.step;
+      f.was = f.front;
+    }
+    f.front = { x: lane.x1, y: lane.y1 };
+    f.step = f.was === undefined ? 0 : Math.hypot(lane.x1 - f.was.x, lane.y1 - f.was.y);
+    f.way = lane.way ?? 0;
+    f.seenAt = now;
   }
 
   /** The flight of the missile `id`, or undefined where the scene has not seen it at a tick. */

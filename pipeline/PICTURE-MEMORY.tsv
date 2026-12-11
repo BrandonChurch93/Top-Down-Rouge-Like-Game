@@ -3,7 +3,7 @@
 # sheet side at most	4096 px
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded	bytes_kept
-base	assets/common/common-0.webp	1736	1796	12471424	0
+base	assets/common/common-0.webp	1992	1644	13099392	0
 base	assets/common/common-1.webp	524	520	1089920	0
 base	assets/common/common-10.webp	64	52	13312	0
 base	assets/common/common-11.webp	327	1492	1951536	0
@@ -83,10 +83,10 @@ LA1	assets/la1/la1-1.webp	1176	1640	7714560	0
 LA1	assets/la1/la1-10.webp	704	1536	4325376	0
 LA1	assets/la1/la1-11.webp	232	736	683008	0
 LA1	assets/la1/la1-12.webp	304	260	316160	0
-LA1	assets/la1/la1-13.webp	2020	1808	14608640	0
-LA1	assets/la1/la1-14.webp	1996	1944	15520896	0
-LA1	assets/la1/la1-15.webp	264	700	739200	0
-LA1	assets/la1/la1-16.webp	1788	1512	10813824	0
+LA1	assets/la1/la1-13.webp	2036	1968	16027392	0
+LA1	assets/la1/la1-14.webp	1944	1948	15147648	0
+LA1	assets/la1/la1-15.webp	500	184	368000	0
+LA1	assets/la1/la1-16.webp	1372	1956	10734528	0
 LA1	assets/la1/la1-17.webp	196	616	482944	0
 LA1	assets/la1/la1-18.webp	1496	640	3829760	0
 LA1	assets/la1/la1-19.webp	1088	2036	8860672	0
@@ -451,7 +451,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	3 files	20.2 MB
 # sum	LA8	3 files	20.6 MB
-# level	LA1	LA1.10	124.5 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 182.4 MB whole
+# level	LA1	LA1.10	125.2 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 183.0 MB whole
 # level	LA4	LA4.4	8.7 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 20.3 MB whole
 # level	LA5	LA5.1	7.9 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 19.6 MB whole
 # level	LA7	LA7.1	7.4 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 20.2 MB whole
@@ -497,7 +497,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA1	MEASURED	giant	Giant Battering Rammer	70 frames	8.1 MB	body-la1-giant-battering-rammer
 # forecast	LA1	MEASURED	boss	Siege-Breaker Ogre	106 frames	8.5 MB	body-la1-siege-breaker-ogre
 # forecast	LA1	MEASURED	boss	Brigand Quarrelmaster	52 frames	3.9 MB	body-la1-brigand-quarrelmaster
-# forecast	LA1	MEASURED	boss	Fox Plunder-Rider	108 frames	9.9 MB	body-la1-fox-plunder-rider
+# forecast	LA1	MEASURED	boss	Fox Plunder-Rider	110 frames	9.9 MB	body-la1-fox-plunder-rider
 # forecast	LA1	MEASURED	boss	Powder-Badger	90 frames	8.3 MB	body-la1-powder-badger
 # forecast	LA1	MEASURED	boss	Battlement Gargoyle	80 frames	8.4 MB	body-la1-battlement-gargoyle
 # forecast	LA1	MEASURED	boss	Skull-Banner Warchief	84 frames	9.7 MB	body-la1-skull-banner-warchief

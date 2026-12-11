@@ -63,12 +63,12 @@ import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerLand, runnerStrongerSpill } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
-import type { AnyShape, BarrierWhat, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, boltMark, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -815,11 +815,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       const length = toFirstWall(state.field.bounds ?? null, ring, from, a);
       knives.push({ x0: from.x + 0, y0: from.y + 0, x1: from.x + d.x * length + 0, y1: from.y + d.y * length + 0, length });
     }
-    // A knife's line as it is told and checked: as wide as the card, past neither of its ends (BUILD-36; the
-    // STAND-IN of role.ts, bandOn). No box in a mark: a Bolt's track is painted with round ends (LR490 l.45).
+    // A knife's line as it is told and checked: as wide as the card, past neither of its ends (BUILD-36;
+    // role.ts, boltOn). No box, told or in a mark: a Bolt's track is painted with round ends (LR490 l.45).
     // Each knife says its line as its printed footprint, a Bolt line ("three Bolt lines in a fan", l.568; the
     // keeper's row O2442; role.ts, boltMark, has the why): a thing of the mark's own, from this tick.
-    const marks: Shape[] = knives.map((l) => laneTold(l, k2.wideL));
+    const marks: Shape[] = knives.map((l) => boltTold(l, k2.wideL));
     const tellS = tellSeconds(ctx.data, own, k2.tellS);
     // The knives lock together and are checked as one mark: "the gaps between them are too tight to count as
     // a way out" (l.572; LR471 (3) point 2).
@@ -942,10 +942,9 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
    * Card R3, Wheel and Gore (l.575 to l.583): it plants its feet and wheels round; a Charge lane of the
    * card's width and length from the front edge of its body toward the rider, drawn only up to the ring wall
    * (l.153, l.154).
-   * PICK (l.578 "Charge lane 1.4 L wide and 5 L long" names no shape of its ends): a capsule whose round
-   * ends lie inside the lane's length, so that the mark is no longer than the card's lane. It is the
-   * STAND-IN of role.ts (bandOn, laneTold) until every reader takes a box; the card's rectangle rides in
-   * the hazard's mark as a box for the paint (laneBox; BUILD-36 1 (e)).
+   * What is told and checked is the card's rectangle, square at its ends and no longer than the card's lane
+   * (l.578 "Charge lane 1.4 L wide and 5 L long"; role.ts, laneTold: the contract's box, the keeper's row
+   * O783); the same rectangle rides in the hazard's mark for the paint (laneBox; BUILD-36 1 (e)).
    */
   function startGore(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
@@ -959,8 +958,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     // The lane is drawn up to the ring wall or a solid block, and the boar stops there (l.154).
     const length = toSolid(footingOf(state), body.pos, u.x, u.y, body.hurtRadius, body.radius, Math.min(g.longL, toRingWall(ring, from, aim)));
     const lane: Line = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
-    // The lane as it is told and checked: the STAND-IN of role.ts (bandOn), past neither end of the card.
-    const mark: Shape = laneTold(lane, g.wideL);
+    // The lane as it is told and checked: the card's rectangle (role.ts, laneTold), past neither end of the card.
+    const mark: BoxShape = laneTold(lane, g.wideL);
     const tellS = tellSeconds(ctx.data, own, g.tellS);
     if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return plainInstead(state, ctx, fight, body);
     // The land's signature may lay a ring at the lane's end (RunnerSeams.landing): lane and ring are one

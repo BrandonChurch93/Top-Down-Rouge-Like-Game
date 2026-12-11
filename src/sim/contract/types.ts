@@ -2230,7 +2230,7 @@ export interface BossFight {
    * key holds what it was given, the same null or the same two numbers (standardStray of state.ts, asked
    * with the fight a step before). The module's own bag keeps its own copy for its rules; this word is for
    * the readers: the bed's line of rule 4, and whoever paints the planted standard.
-   * WRITER of BossFight.standard: none yet (`fight.standard = `).
+   * WRITER of BossFight.standard: `fight.standard = ` in src/sim/boss/warlord-la8.ts.
    * It is not the Warlord's `own.standard` of src/sim/boss/warlord.ts, which is the id of a standard's body
    * in that module's own bag.
    * Hashed with the fight (the hash takes the fight whole): a Hierarch's fight hashes anew once the boss

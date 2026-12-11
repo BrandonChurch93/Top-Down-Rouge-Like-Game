@@ -60,7 +60,7 @@ const beads = (f: F): Hazard[] => f.state.hazards.filter((h) => h.ownerId === f.
 const lineOf = (h: Hazard) => h.shape as Extract<Shape, { kind: 'capsule' }>;
 const bearingOf = (h: Hazard) => bearing({ x: lineOf(h).x0, y: lineOf(h).y0 }, { x: lineOf(h).x1, y: lineOf(h).y1 });
 /**
- * A line's two ends, from the bow to the wall: the two rims of the capsule it is told as (role.ts, bandOn:
+ * A line's two ends, from the bow to the wall: the two rims of the capsule it is told as (role.ts, boltOn:
  * the capsule is as wide as the card and drawn in at both ends by its own radius; BUILD-36).
  */
 function rimsOf(h: Hazard): { x0: number; y0: number; x1: number; y1: number } {

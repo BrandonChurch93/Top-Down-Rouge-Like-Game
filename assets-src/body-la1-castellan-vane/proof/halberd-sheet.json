@@ -1,0 +1,81 @@
+{
+ "made_by": "halberd-sheet.py",
+ "was": "9b52cb980ebe93145d48b4aa8840c95d6e3b46b2",
+ "tree": "the working tree of agent/knight-gallop-arc-2 over 8037d6ee",
+ "window": "wide",
+ "pxPerL": 80.0,
+ "keyToGame": 0.289,
+ "ground": [
+  104,
+  98,
+  92
+ ],
+ "changed": [
+  "p1-v1-tell-1",
+  "p1-v1-tell-2",
+  "p1-v1-tell-3",
+  "p1-v1-tell-4"
+ ],
+ "halberd": {
+  "what": "the halberd from the blade's tip to the butt's cap by the points keys.json names (`longer`), px of the key; set by eye, STATED",
+  "yardstick": {
+   "key": "p1-guard-1",
+   "length": 723.9
+  },
+  "keys": {
+   "p1-v1-tell-1": {
+    "was": 492.3,
+    "by": 159,
+    "cut": 651.3,
+    "over": 1.1114,
+    "differPx": 35155,
+    "movedPx": 17408,
+    "vector": [
+     -123,
+     -101
+    ]
+   },
+   "p1-v1-tell-2": {
+    "was": 601.6,
+    "by": 50,
+    "cut": 651.6,
+    "over": 1.1109,
+    "differPx": 27594,
+    "movedPx": 17535,
+    "vector": [
+     -50,
+     -7
+    ]
+   },
+   "p1-v1-tell-3": {
+    "was": 475.0,
+    "by": 190,
+    "cut": 665.0,
+    "over": 1.0885,
+    "differPx": 36547,
+    "movedPx": 17287,
+    "vector": [
+     -189,
+     20
+    ]
+   },
+   "p1-v1-tell-4": {
+    "was": 465.1,
+    "by": 186,
+    "cut": 651.1,
+    "over": 1.1118,
+    "differPx": 35581,
+    "movedPx": 17079,
+    "vector": [
+     -186,
+     0
+    ]
+   }
+  }
+ },
+ "gameStills": "NOT RUN: they wait for the pack",
+ "sheet": {
+  "file": "Dusk Knight - Castellan Vane Phase I, the halberd of the first sweep's tell made as long as the guard's by code, no take, as it was and as cut, wide window at 100 and 300 percent - 3416x4443.jpg",
+  "bytes": 1722055
+ }
+}
