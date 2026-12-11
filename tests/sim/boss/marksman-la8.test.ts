@@ -642,4 +642,99 @@ describe('Fixed Angles (LA8-dawnreach-terrace.md l.83 to l.88), the Arbiter of R
     }
     expect(walked[[walked].length]!).toBeLessThan(walked[[].length]!);
   });
+
+  // THE SWEEP BY CHANGED LINES (work/reports/land-8.md, the sweep's piece 3). The fixture's ring stands on the
+  // floor's origin and the Arbiter in its middle, so a place or a bearing reckoned from the floor's origin
+  // in the ring's or the body's stead passed every test above; so did a bound moved by its own edge, and the
+  // guards of the two seams the role asks a line by. The tests below hold those.
+  /** The ring is moved off the floor's origin, the Arbiter with it, before the fight's first tick. */
+  function moved<T extends F>(f: T): T {
+    const ring = f.fight.ring!;
+    ring.x += ring.r + ring.r;
+    ring.y -= ring.r;
+    centred(f);
+    expect(middle(f).x).not.toBe([].length);
+    expect(middle(f).y).not.toBe([].length);
+    return f;
+  }
+
+  it('with the ring off the floor\'s origin the halo clicks to the bearing of the Fan\'s own middle line, and a sidestep at the wall stays inside the wall of the ring where it stands', () => {
+    const f = moved(arbiter());
+    first(f, BESIDE);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fan' });
+    expect(sign(f).bearing).toBe(POINT);
+    const before = fixedAngles().seams.before!;
+    const g = moved(arbiter());
+    const most = g.fight.ring!.r - g.body.radius;
+    g.body.pos = at(middle(g), POINT * step(g), most);
+    g.body.prev = { ...g.body.pos };
+    rideTo(g, at(g.body.pos, (POINT + COMPASS.length / [g, g].length + BETWEEN) * step(g), n(g, 'marksman.keep_L')));
+    const a = before(g.state, g.ctx, g.fight, g.body, 'fan') as { at: Vec; openS: number; waitS: number };
+    // The foot lies beyond the wall: the place is the body's own radius inside it, no nearer the middle.
+    expect(Math.abs(far(a.at, middle(g)) - most)).toBeLessThan(NEAR);
+    expect(far(a.at, g.body.pos)).toBeGreaterThan(NEAR);
+  });
+
+  it('Sees: a bearing whose line passes the knight at arbiter.bearing_tolerance_L itself counts ("within" holds its bound); half the tolerance farther it does not', () => {
+    const before = fixedAngles().seams.before!;
+    const scene = (beyond: number): F => {
+      const f = arbiter();
+      f.fight.ring!.x = [].length;
+      f.fight.ring!.y = [].length;
+      centred(f);
+      // East of the Arbiter, its keeping length away, and so far to the side of the east bearing's line.
+      const tolerance = n(f, 'arbiter.bearing_tolerance_L');
+      const to = { x: n(f, 'marksman.keep_L'), y: tolerance + beyond * tolerance };
+      rideTo(f, to);
+      expect(f.state.rider.pos).toEqual(to);
+      return f;
+    };
+    const on = scene([].length);
+    expect(before(on.state, on.ctx, on.fight, on.body, 'fan')).toBeNull();
+    expect(sign(on).sidesteps).toBe([].length);
+    const off = scene([on].length / [on, on].length);
+    expect(before(off.state, off.ctx, off.fight, off.body, 'fan')).toMatchObject({ openS: [].length });
+    expect(sign(off).sidesteps).toBe([off].length);
+  });
+
+  it('the first Bearing Shot is given its line though no bearing is within the tolerance (the sidestep before it is the one answer to that, l.85); the next is not, and is counted', () => {
+    const lines = fixedAngles().seams.lines!;
+    const f = arbiter();
+    hold(f, BETWEEN);
+    const shot = lines(f.state, f.ctx, f.fight, f.body, 'burst', [].length, []);
+    expect(shot?.lines.length).toBe([f].length);
+    expect(sign(f).cancelled).toBe([].length);
+    expect(lines(f.state, f.ctx, f.fight, f.body, 'burst', [f].length, [])).toEqual({ lines: [] });
+    expect(sign(f).cancelled).toBe([f].length);
+  });
+
+  it('the halo\'s click is the Fan\'s and the Bearing Shots\' alone, and of a line that lies: told of a Bolt Wall\'s line, or of no line, the bearing it names stays', () => {
+    const locked = fixedAngles().seams.locked!;
+    const lines = fixedAngles().seams.lines!;
+    const f = arbiter(true);
+    hold(f, BESIDE);
+    const line = lines(f.state, f.ctx, f.fight, f.body, 'burst', [].length, [])!.lines[[].length]!;
+    const was = sign(f).bearing;
+    expect(was).not.toBe(POINT);
+    locked(f.state, f.ctx, f.fight, f.body, 'wall', [].length, [line]);
+    expect(sign(f).bearing).toBe(was);
+    for (const attack of ['fan', 'burst'] as const) {
+      expect(() => locked(f.state, f.ctx, f.fight, f.body, attack, [].length, [])).not.toThrow();
+      expect(sign(f).bearing).toBe(was);
+    }
+    // The control: the same line told of a Bearing Shot is clicked to.
+    locked(f.state, f.ctx, f.fight, f.body, 'burst', [].length, [line]);
+    expect(sign(f).bearing).toBe(POINT);
+  });
+
+  it('the halo grinds through the sidestep alone: once the role\'s phase is no beat of the signature\'s it turns, whatever the signature still holds of the shot (l.84, l.85)', () => {
+    const f = arbiter();
+    first(f, BETWEEN);
+    expect(steps(f)).toBe(true);
+    expect(haloOf(f.fight)).toBe('grinds');
+    // The beat is broken off by another hand of the role's (a Rise again): the shot owed stays written.
+    own(f).phase = 'rest';
+    expect(sign(f).shot).not.toBe('');
+    expect(haloOf(f.fight)).toBe('turns');
+  });
 });

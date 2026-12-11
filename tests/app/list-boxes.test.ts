@@ -138,4 +138,34 @@ describe('the lists of the screen laid and their boxes', () => {
     console.log(`lists that carry a bar, by screen: ${found.join(', ')}`);
     expect(bars, 'a list of the three screens carries a bar').toBeGreaterThan(0);
   }, READS_FILES_MS);
+
+  // THE SOFT END'S LENGTH (`soft`): how far past its box the painter's mask of a cut list reaches at an end
+  // that cuts nothing (src/ui/paint.ts `endBands`). The whole page check reads the canvas by it (the part
+  // `cut`). The length is the kit's (`list_fade.pt`) at the list's own unit, as the composing tells the
+  // painter on the things the list keeps (src/ui/compose.ts `SoftEnds`).
+  it('says the length of a cut list\'s soft end, the kit\'s at the list\'s own unit, and none where no thing of the list is cut or the kit names no length', () => {
+    const pt = COMMITTED.list_fade?.pt;
+    expect(pt, 'the committed kit names the length of a soft end').toBeGreaterThan(0);
+    const found: string[] = [];
+    let soft = 0;
+    let bare = 0;
+    for (const screen of BARRED) {
+      for (const held of layoutsOf(screen)) {
+        const laid = composedFile(held.file);
+        expect(listBoxes(laid).every((l) => l.soft === undefined), `${held.name}: no length where none is given`).toBe(true);
+        for (const [i, list] of listBoxes(laid, pt).entries()) {
+          const sc = laid.scrolls[i]!;
+          const ends = laid.items.find((item) => item.ends !== undefined && item.ends.rect.x === sc.rect.x && item.ends.rect.y === sc.rect.y && item.ends.rect.width === sc.rect.width && item.ends.rect.height === sc.rect.height)?.ends;
+          if (ends === undefined) { expect(list.soft, `${held.name}: ${sc.name}: no thing of it is cut`).toBeUndefined(); bare += 1; continue; }
+          expect(ends.top || ends.bottom, `${held.name}: ${sc.name}: an edge of it cuts a thing`).toBe(true);
+          expect(list.soft, `${held.name}: ${sc.name}: the kit's length at the list's unit`).toBe(pt! * ends.unit);
+          expect(list.soft!, `${held.name}: ${sc.name}: a length`).toBeGreaterThan(0);
+          soft += 1;
+        }
+      }
+      found.push(screen);
+    }
+    console.log(`lists of ${found.join(', ')}: ${soft} with a soft end's length, ${bare} with no thing cut`);
+    expect(soft, 'a list of the three screens is cut by its window').toBeGreaterThan(0);
+  }, READS_FILES_MS);
 });

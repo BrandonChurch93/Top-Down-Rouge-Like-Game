@@ -22,7 +22,7 @@ interface Ring extends JsonObject { at: Tick; no: number; hit: number[] }
 export function bandAt(last: number, into: number, span: number): { inner: number; outer: number } {
   const start = Math.min(planWord('w_pyre_ring_from_L'), last);
   const outer = start + ((last - start) * (into + 1)) / span;
-  return { inner: Math.max(0, outer - num('w_pyre_ring_band_L')), outer };
+  return { inner: Math.max(0, Math.min(outer - num('w_pyre_ring_band_L'), start + ((last - start) * into) / span)), outer };
 }
 
 function tick(f: Fire): void {
@@ -83,3 +83,12 @@ export const pyreNova: WeaponDef = {
   id: 'pyre_nova', key: 'pyre', prefix: 'w', tick,
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
 };
+
+// NOTE to bandAt, l.25 (the keeper's row O2410; tests/sim/weapons/pyre_nova_anim_scale.test.ts, clauses 6 and 7):
+// the inner edge is the outer edge less `w_pyre_ring_band_L`, and never past the outer edge of the tick
+// before (`start` before the first tick). Where the outer edge steps further in a tick than the band is thick
+// (BALANCE-weapons.md l.79 at a period under `w_pyre_anim_s`), the band of a tick so begins where the last
+// tick's ended and no ground between `w_pyre_ring_from_L` and the last radius is left out (l.130, l.424).
+// Where the step is no longer than the band, the second term is the larger and the band is as before: at the
+// row's own rate, on every row, at the row's own Area and at the cap (clause 8 of that file). PICK (l.79
+// names times, no band): the smallest change that leaves no ground out. To undo: the `Math.min` of l.25.

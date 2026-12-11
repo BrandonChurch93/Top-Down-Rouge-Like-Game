@@ -321,6 +321,47 @@ describe('Keep the Head, Happens (LA8 l.142)', () => {
     expect(plainly.at).toEqual({ x: inner.x, y: inner.y });
   });
 
+  // The sweep by changed lines (work/reports/land-8.md, the sweep's piece 3): the ring of every fixture
+  // stands on the floor's origin, so a place reckoned from the floor's origin in the ring's stead passed
+  // the two tests above. Here the ring, the Seraph and the knight are moved off it together.
+  it('with the ring off the floor\'s origin that place is reckoned from the ring\'s middle: its own radius inside the wall, on the line from the middle to the head', () => {
+    const f = seraph();
+    const ring = f.fight.ring!;
+    const by = { x: ring.r + ring.r, y: 0 - ring.r };
+    ring.x += by.x;
+    ring.y += by.y;
+    for (const p of new Set([f.body.pos, f.body.prev, f.state.rider.pos])) {
+      p.x += by.x;
+      p.y += by.y;
+    }
+    const m = mid(f);
+    expect(m.x).not.toBe(0);
+    expect(m.y).not.toBe(0);
+    const w = onWall(f, 1 / 2);
+    const share = (ring.r - n(f, 'rider_body_radius_L')) / ring.r;
+    const head = dropped(f, { x: m.x + (w.x - m.x) * share, y: m.y + (w.y - m.y) * share });
+    const most = ring.r - f.body.radius;
+    expect(far(head, m)).toBeGreaterThan(most);
+    rideTo(f, beside(f, head, n(f, 'seraph.guard_range_L') / 2));
+    const given = keepTheHead().seams.before!(f.state, f.ctx, f.fight, f.body, 'swoop');
+    if (!given || !('at' in given) || !given.at) throw new Error('the signature gave no stand with a place');
+    expect(far(given.at, m)).toBeCloseTo(most, 9);
+    expect(far(given.at, head)).toBeCloseTo(far(head, m) - most, 9);
+  });
+
+  it('the place given is never a negative nought: a head whose place holds one is reached at the plain nought (a place is hashed as it is written)', () => {
+    for (const part of ['x', 'y'] as const) {
+      const g = seraph();
+      const inner = dropped(g);
+      inner[part] = -0;
+      expect(far(inner, mid(g)), part).toBeLessThanOrEqual(g.fight.ring!.r - g.body.radius);
+      rideTo(g, beside(g, inner, n(g, 'seraph.guard_range_L') / 2));
+      const plainly = keepTheHead().seams.before!(g.state, g.ctx, g.fight, g.body, 'swoop');
+      if (!plainly || !('at' in plainly) || !plainly.at) throw new Error('the signature gave no stand with a place');
+      expect(Object.is(plainly.at[part], 0), part).toBe(true);
+    }
+  });
+
   it('after the reach it fights on: the Swoop is told with its full tell, on its diameter, and the head lies on', () => {
     const p = plain();
     rideTo(p, offLanes(p));

@@ -8,20 +8,23 @@
 //   two built bosses read too (speed_walk, knight_ride_speed_L_s, boss_reach_margin_s, boss_safe_gap_L,
 //   way_out_clear_L, rider_body_radius_L);
 // - the named measures of the lords' cards (enemyCardNumber: V1's Strike angle_deg, to_L ...);
-// - THE SEAM OF THE DATA (one place, `measure` below): a measure of a card that enemy-card-measures.json does
-//   not name yet is read from enemy-cards.json by its card, its field, its unit and its place among the
-//   measures of that unit in the field. Asked of the data agent by name (work/reports/lords_builder.md, "The
-//   measures asked"); when a name lands, the one call here moves to enemyCardNumber and nothing else moves.
-//   tests/sim/boss/lords/numbers.test.ts reads each of these again off its own line of game-plan/, so a read
-//   that lands on another number of the same field fails there;
+// - the measures of a lord's card that enemy-card-measures.json does not name, by the key the data's view of
+//   the lords' cards gives each (`keyed` below; views.lordNumbers, lordNumber(card, key), laid from
+//   pipeline/lord-numbers.where.tsv and held on the plan's own lines by tests/data/lord-numbers.test.ts).
+//   The six files of the keeper's row O397 (this one, cards.ts, vane.ts, warden.ts, baron.ts, pharaoh.ts)
+//   read so and by no place (tests/sim/boss/lords/reads-by-name.test.ts);
+// - THE SEAM OF THE DATA (one place, `measure` below), which stands for the later lords' four files alone
+//   (the row O375): a measure read from enemy-cards.json by its card, its field, its unit and its place
+//   among the measures of that unit in the field. tests/sim/boss/lords/numbers.test.ts reads these again
+//   off their own lines of game-plan/, so a read that lands on another number of the same field fails there;
 // - the lords' rest by land and the shares of health at their gates: the data's view of the lords' shared
 //   sentences (DV17: lordBaseRest, lordGateShare; ENEMIES-lords.md l.767, l.38);
 // - a lord's fight order, helpers, mount and land: the data's view of the lords' fights (DV16,
 //   lordFightOfLand), where the pipeline has read his section card's words.
 // - what a lord's strike is multiplied by in his land, lord_hit_land_mult: the data's view of the plan's row
 //   by all eight lands (DV17, landMult; BALANCE.md l.254, l.263), land 1's own note in it.
-import { enemyCardNumber, enemyCards, landMult, levels, lordBaseRest, lordFightOfLand, lordGateShare, proseNumber, views } from '../../../data/index';
-import type { SettingName } from '../../../data/index';
+import { enemyCardNumber, enemyCards, landMult, levels, lordBaseRest, lordFightOfLand, lordGateShare, lordNumber, lordNumberHas, proseNumber, views } from '../../../data/index';
+import type { LordNumberCard, LordNumberName, SettingName } from '../../../data/index';
 import type { DataId, SimData } from '../../contract/index';
 
 const SHARED_SPACE = 'Fight, space and warnings';
@@ -63,6 +66,25 @@ export function measure(heading: string, field: string, unit: string, nth: numbe
 export function measureCount(heading: string, field: string, unit: string): number {
   const f = cardOf(heading).fields[field];
   return f ? f.measures.filter((m) => m.unit === unit).length : 0;
+}
+
+/** True when the heading is a card of the data's view of the lords' cards (views.lordNumbers). */
+function isLordCard(heading: string): heading is LordNumberCard {
+  return (views.lordNumbers.order as readonly string[]).includes(heading);
+}
+
+/**
+ * A measure of a card of the lords' file by the key the data gives it (views.lordNumbers; lordNumber). Throws
+ * when the view holds no such card, or the card no such key.
+ */
+export function keyed(heading: string, key: LordNumberName): number {
+  if (!isLordCard(heading)) throw new Error(`the data's view of the lords' cards holds no card "${heading}"`);
+  return lordNumber(heading, key);
+}
+
+/** True when the data's view of the lords' cards holds the key on the card. */
+export function hasKey(heading: string, key: LordNumberName): boolean {
+  return isLordCard(heading) && lordNumberHas(heading, key);
 }
 
 /** A measure the data names (enemyCardNumber). */
@@ -137,22 +159,22 @@ export function lordKit(data: SimData, land: number): LordKit {
     land,
     warningS: n('lord_entry_warning_s'),
     // Arrival: "`lord_arrival_s` = 900 s ... `lord_entry_warning_s` = 3.0 s ... At 1.0 s into the warning".
-    clearAtS: measure(SHARED_SPACE, 'Arrival', 's', THIRD),
+    clearAtS: keyed(SHARED_SPACE, 'clearAt_s'),
     // Arena: "at least 2 L inside (LR29) ... Radius is 8 L unless a card changes it".
-    insideL: measure(SHARED_SPACE, 'Arena', 'L', FIRST),
-    ringR: measure(SHARED_SPACE, 'Arena', 'L', SECOND),
+    insideL: keyed(SHARED_SPACE, 'inside_L'),
+    ringR: keyed(SHARED_SPACE, 'ring_L'),
     standL: named(SHARED_SPACE, 'Arena', 'to_L'),
     // BALANCE-feel.md l.132: "plus a `0.40 L` outer stake/wall band on each side ... lord ring `8 L` (`16.0 L`
     // floor / `16.8 L` outer)" (the data's view of the plan's words, DV15).
     bandL: proseNumber('boss_arena_band_L'),
     // Tell floors: "0.90 to 1.05 s ... never below 1.20 s. Add 0.20 s to every tell in the first pass".
-    firstLoopExtraS: measure(SHARED_SPACE, 'Tell floors', 's', THIRD),
+    firstLoopExtraS: keyed(SHARED_SPACE, 'firstLoopExtra_s'),
     hitGraceS: n('lord_hit_grace_s'),
     headDepthL: n('lord_moving_head_depth_L'),
     phases: n('lord_phases'),
     breakS: n('lord_phase_break_s'),
     // Loops: "last 0.50 to 1.00 s ... Approach at Walk up to 1.2 s if needed".
-    approachS: measure(SHARED_PHASES, 'Loops', 's', SECOND),
+    approachS: keyed(SHARED_PHASES, 'approach_s'),
     // "Use the exact evenly stepped base rest ... The table rounds the durations only for display" (l.767).
     restS: lordBaseRest(land),
     openBonus: n('open_bonus_lord'),

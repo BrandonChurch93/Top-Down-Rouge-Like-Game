@@ -20,6 +20,7 @@ import { WINDOWS, asCarried, boundBy, everyFile, fileOf, inWindow, momentsOf, sa
 import { BACK, FOUND_KIND, SECTION_CHIPS, TABS as TAB_SCREENS, closed, controlOf, linkOf, press } from '../../../src/ui/binders/codex_armoury';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
+import { ruled } from './g3-rules';
 
 // The table of widths is its own chunk of the game: it is here before anything is measured.
 await widths();
@@ -155,7 +156,7 @@ describe('the binder of the Armoury', () => {
       expect(named(laid(file.elements, { ...view, bought: [chosen] }), 'revealed')!.hidden).toBe(true);
       expect(() => laid(file.elements, { ...view, revealed: view.revealed.filter((id) => id !== chosen) })).toThrow();
       // Until the save exists the account is Save A, which has not met this entry: the file stays as composed.
-      expect(boundBy(bind, SCREEN, file)).toEqual(asCarried(file.elements));
+      expect(boundBy(bind, SCREEN, file)).toEqual(ruled(asCarried(file.elements)));
     }
   });
 

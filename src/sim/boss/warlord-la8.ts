@@ -541,6 +541,12 @@ export function breakTheSquare(): Signature<WarlordSeams> {
         // Addendum 014, rule 1: the standard's place, found here once, at the ring's lock, and never again.
         const ring = fight.ring;
         const place = ring === null ? null : standardPlace(ctx, ring, solidsIn(state, ctx, ring), state.field.bounds ?? null);
+        // The contract's word for it (types.ts, BossFight.standard; the lead's row R226, the keeper's O698):
+        // the place's two numbers, or null where none passes (rule 4), written on the fight here and nowhere
+        // else, so that a reader outside this file (the bed's line of rule 4, the standard's painter) need
+        // not reach into this module's own bag. Numbers of its own: the bag's place below is another object.
+        // To undo: the line (the role and the square read the bag, never this).
+        fight.standard = place === null ? null : { x: place.x, y: place.y };
         const own: SquareOwn & Record<string, Json> = {
           place: place === null ? null : { x: place.x, y: place.y },
           formed: false, open: 0, next: state.clock.tick + ctx.ticks(ctx.data.number('hierarch.align_every_s')),

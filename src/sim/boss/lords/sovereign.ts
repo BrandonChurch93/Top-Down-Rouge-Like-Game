@@ -8,16 +8,16 @@
 // signature (F7), his mount and the land he opens are read from his section of the plan (numbers.ts,
 // lordSection). He calls no helpers (l.380 "Helpers: None").
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
-// data, read by its place in the plan's words (THE SEAM OF THE DATA: the data names none of them).
+// data, asked there by its name (by-name.ts: the data's view of the lords' numbers; the map's row O375).
 import { sin } from '../../../core/math';
 import { wholeOf } from '../../contract/index';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
+import { byName } from './by-name';
 import { classOf } from './cards';
 import { followedBy, frontFoot, heldMarks, hold, holdInRing, holdMend, laid, lay, layLane, printLane, seenToItsEnd, shield, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, boxRound, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, steerOf } from './late';
-import { PLACE, measure } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const SOVEREIGN_LAND = 5;
@@ -31,12 +31,12 @@ const WEDGE_STEPS = 32;
  * pace; only the beam hurts."
  */
 function borealSweep(code: string, heading: string): LordCard {
-  const left = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
-  const right = rad(measure(heading, 'When', 'degree', PLACE.SECOND));
-  const full = rad(measure(heading, 'Tell', 'degree', PLACE.FIRST));
-  const reach = measure(heading, 'Tell', 'L', PLACE.FIRST);
-  const wide = measure(heading, 'Strike', 'L', PLACE.FIRST);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  const left = rad(byName(heading, 'left_deg'));
+  const right = rad(byName(heading, 'right_deg'));
+  const full = rad(byName(heading, 'full_deg'));
+  const reach = byName(heading, 'reach_L');
+  const wide = byName(heading, 'wide_L');
+  const strikeS = byName(heading, 'strike_s');
   if (Math.abs(left + right - full) > rad(1) / 2) throw new Error(`${code}: the beam's two edges do not make the Tell's cone`);
   return {
     ...base(code, heading),
@@ -105,11 +105,11 @@ function borealSweep(code: string, heading: string): LordCard {
  * 0.22 s icicles hit all legal rings; the rain ... within the same disks stays active to 0.76 s, still one hit."
  */
 function needles(code: string, heading: string): LordCard {
-  const r = measure(heading, 'Tell', 'L', PLACE.FIRST);
-  const aside = measure(heading, 'When', 'L', PLACE.FIRST);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
-  const hitS = measure(heading, 'Strike', 's', PLACE.SECOND);
-  const endS = measure(heading, 'Strike', 's', PLACE.THIRD);
+  const r = byName(heading, 'radius_L');
+  const aside = byName(heading, 'aside_L');
+  const strikeS = byName(heading, 'strike_s');
+  const hitS = byName(heading, 'hit_s');
+  const endS = byName(heading, 'end_s');
   return {
     ...base(code, heading),
     ready: () => true,
@@ -169,8 +169,8 @@ function arrive(c: CardCtx): void {
 }
 
 function glacier(code: string, heading: string): LordCard {
-  const rim = measure(heading, 'Tell', 'L', PLACE.FIRST);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  const rim = byName(heading, 'rim_L');
+  const strikeS = byName(heading, 'strike_s');
   if (classOf(heading) !== null) throw new Error(`${code} hurts nobody: its Strike names a damage class`);
   const band = (c: CardCtx): Shape => {
     const ring = c.fight.ring!;
@@ -228,14 +228,14 @@ function glacier(code: string, heading: string): LordCard {
  * glide at 5.5 L per 0.82 s. Clip each at the first rim stop and cut it off on arrival."
  */
 function lowDiamonds(code: string, heading: string): LordCard {
-  const wide = measure(heading, 'When', 'L', PLACE.FIRST);
-  const long = measure(heading, 'When', 'L', PLACE.SECOND);
-  const spread = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
-  const apart = measure(heading, 'When', 'L', PLACE.THIRD);
-  const depth = measure(heading, 'Strike', 'L', PLACE.FIRST);
+  const wide = byName(heading, 'wide_L');
+  const long = byName(heading, 'long_L');
+  const spread = rad(byName(heading, 'spread_deg'));
+  const apart = byName(heading, 'apart_L');
+  const depth = byName(heading, 'depth_L');
   // "glide at 5.5 L per 0.82 s": the Strike's second length over its third time (its first time is the
   // longest strike and its second the onset).
-  const pace = measure(heading, 'Strike', 'L', PLACE.SECOND) / measure(heading, 'Strike', 's', PLACE.THIRD);
+  const pace = byName(heading, 'pace_L') / byName(heading, 'pace_s');
   interface Cut { from: Vec; dir: number; travel: number }
   const cuts = (c: CardCtx, side: number): Cut[] => {
     const ring = c.fight.ring!;
@@ -306,11 +306,11 @@ function lowDiamonds(code: string, heading: string): LordCard {
  */
 function glassFaults(code: string, heading: string, followUp: string): LordCard {
   // "When followed by F2, both arms stay live for 1.30 s after strike end" (l.437).
-  const holdS = measure(heading, 'What changes', 's', PLACE.FIRST);
-  const wide = measure(heading, 'When', 'L', PLACE.FIRST);
-  const long = measure(heading, 'When', 'L', PLACE.SECOND);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
-  const liveS = measure(heading, 'Strike', 's', PLACE.SECOND);
+  const holdS = byName(heading, 'hold_s');
+  const wide = byName(heading, 'wide_L');
+  const long = byName(heading, 'long_L');
+  const strikeS = byName(heading, 'strike_s');
+  const liveS = byName(heading, 'live_s');
   /** A ridge from the corner: the joint is whole (l.436 "it never becomes a gap"), its far end inside its length. */
   const arm = (c: CardCtx, corner: Vec, dir: number): Shape & { kind: 'capsule' } => {
     const r = wide / 2;
@@ -370,12 +370,12 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
  * radius 6 L to 3.2 L at 2.8 L per 1.45 s". The radii are from the ring's middle.
  */
 function avalancheGate(code: string, heading: string): LordCard {
-  const arc = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
-  const outer = measure(heading, 'When', 'L', PLACE.FIRST);
-  const inner = measure(heading, 'When', 'L', PLACE.SECOND);
-  const gap = rad(measure(heading, 'When', 'degree', PLACE.SECOND));
-  const depth = measure(heading, 'Strike', 'L', PLACE.FIRST);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  const arc = rad(byName(heading, 'arc_deg'));
+  const outer = byName(heading, 'outer_L');
+  const inner = byName(heading, 'inner_L');
+  const gap = rad(byName(heading, 'gap_deg'));
+  const depth = byName(heading, 'depth_L');
+  const strikeS = byName(heading, 'strike_s');
   /** The two banks to either side of the gate, as [direction, half angle]; a bank of no width is none. */
   const banks = (mid: number, gate: number): [number, number][] => {
     const list: [number, number][] = [];
@@ -437,15 +437,15 @@ function avalancheGate(code: string, heading: string): LordCard {
  * through 1.50 s ... The wedge and refuge never fill."
  */
 function crownOfRime(code: string, heading: string): LordCard {
-  const refuge = measure(heading, 'When', 'L', PLACE.FIRST);
-  const wedge = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
-  const split = measure(heading, 'When', 'L', PLACE.SECOND);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  const refuge = byName(heading, 'refuge_L');
+  const wedge = rad(byName(heading, 'wedge_deg'));
+  const split = byName(heading, 'split_L');
+  const strikeS = byName(heading, 'strike_s');
   // "Four body keys: outer snap at 0.00 s, hip recoil at 0.45 s, staff plant at 0.90 s, wrist release at 1.50 s".
-  const outerOn = measure(heading, 'Keys', 's', PLACE.FIRST);
-  const outerOff = measure(heading, 'Keys', 's', PLACE.SECOND);
-  const innerOn = measure(heading, 'Keys', 's', PLACE.THIRD);
-  const innerOff = measure(heading, 'Keys', 's', PLACE.FOURTH);
+  const outerOn = byName(heading, 'outerOn_s');
+  const outerOff = byName(heading, 'outerOff_s');
+  const innerOn = byName(heading, 'innerOn_s');
+  const innerOff = byName(heading, 'innerOff_s');
   return {
     ...base(code, heading),
     ready: () => true,
@@ -513,7 +513,7 @@ export const F3_WAIT_HOLDS_MEND: boolean = true;
 
 export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
-  const rim = measure(h['F3']!, 'Tell', 'L', PLACE.FIRST);
+  const rim = byName(h['F3']!, 'rim_L');
   // The phase F3 opens, from 1: the place of his one-time entry card in the plan's order.
   const rimPhase = section.entry.indexOf('F3') + 1;
   if (rimPhase < 1) throw new Error(`${section.name}: the Fight order names F3 the entry card of no phase`);
