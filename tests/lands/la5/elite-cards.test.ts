@@ -34,7 +34,9 @@
 //     2330 took the Greatsword's push on tick 35491 (0.167 L waiting from the tick before; his middle went
 //     0.137 L away from the rider). The plan: game-plan/BALANCE-build.md l.103, "Named elite ... Push 0.25 x
 //     while moving"; ENEMIES-elites.md l.20, "push scales by state (0.25x moving ...)". Such a step is held to
-//     his stride and the push that waited, and the push to the table's share of the cap.
+//     his stride and the push that waited, and the push to the table's share of the cap. The Caller's steps
+//     are read the same way (Dec 11, 2026): at a view of 1.00 the veteran ride has five steps of hers a push
+//     of 0.15 L waited on, 0.124 to 0.154 L long, and at 0.75 none.
 // (2) The Caller's band: a step toward the rider in her band on which a body of her weight or more may have
 //     parted her (`Step.pressed`) is the crowd's parting, not her walking in. The Caller 2301 stood in her band
 //     on ticks 32193 to 32195 and was moved on ticks 32196 to 32220 by the elite Javelineer 2303 that walked
@@ -49,8 +51,9 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import type { DamageClass, Enemy, HazardShape, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
+import { solidGap, solidsOf } from '../../../src/sim/contract/index';
 import { eliteBand, eliteClass, eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
-import { planNumber } from '../../../src/sim/enemies/plan';
+import { planNumber } from '../../../src/sim/enemies/index';
 import { ticksOf } from '../../../src/sim/index';
 import { RIDE_LIMIT_MS, landData, rideLevel } from './ride';
 
@@ -108,13 +111,15 @@ interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phase
  * moved him on this step (see `pressers`). `crowded`: at the step's end a body of the crowd of ANY weight
  * stood so near him that the pack may have left him no room for his stride (see `crowders`). `resuming`: a body that came back, on a step before the fresh
  * grace of its return is over (ENEMIES-elites.md l.18, "re-enters ... with ... fresh `arrival_grace_s`"; the
- * grace counts from the first tick it is on screen again). `grace`: the tick the body's grace counts from on
- * this step (Enemy.onScreenTick): a body left far behind comes back to the edge with a fresh one (l.18), so
- * the steps of one grace are the steps of one such tick. `pushed`: the length in L of the push that waited on
- * the body as the step began (the contract's SharedStatus.push, "The body's owner applies it whole, in one
- * tick, at the top of its next move"), nought where none waited.
+ * grace counts from the first tick it is on screen again). `edged`: at the step's end a solid of the floor
+ * stood within the pursuit's feelers of his body (see `edged`), so the step may be a walk along its edge.
+ * `grace`: the tick the body's grace counts from on this step (Enemy.onScreenTick): a body left far behind
+ * comes back to the edge with a fresh one (l.18), so the steps of one grace are the steps of one such tick.
+ * `pushed`: the length in L of the push that waited on the body as the step began (the contract's
+ * SharedStatus.push, "The body's owner applies it whole, in one tick, at the top of its next move"), nought
+ * where none waited.
  */
-interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; crowded: boolean; resuming: boolean; grace: number; pushed: number }
+interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; crowded: boolean; resuming: boolean; edged: boolean; grace: number; pushed: number }
 /** One stay of an elite on the field: from its arrival or its return to its death, its withdrawal or the ride's end. */
 interface Stay {
   id: number; name: string; from: number; returned: boolean; veteran: boolean; arrived: boolean;
@@ -172,6 +177,11 @@ function ride(level: LevelId): Seen {
   const crowders = (state: State, e: Enemy): Enemy[] => state.enemies.filter((o) => o !== e && !o.gone
     && dist(o.pos, e.pos) < (o.radius + e.radius) * sep + room + room + push + push + SLACK);
 
+  // A body in pursuit that met a solid walks along its edge, and comes no nearer to it, until the goal opens
+  // (ENEMIES-behaviours.md l.25; src/sim/enemies/index.ts, `wayRound`): it met it by a feeler, so it stands
+  // within a feeler's length of it for as long as it keeps that turn.
+  const edged = (state: State, e: Enemy): boolean => solidsOf(state).some((s) => solidGap(s.shape, e.pos.x, e.pos.y, e.radius) <= planNumber('feeler_ahead_L'));
+
   const stayOf = (state: State, e: Enemy, events: readonly SimEvent[]): Stay => {
     let stay = stays.get(e.id);
     if (!stay) {
@@ -219,7 +229,7 @@ function ride(level: LevelId): Seen {
         const away = dist(before.pos, rider);
         const to = away > 0 ? { x: (rider.x - before.pos.x) / away, y: (rider.y - before.pos.y) / away } : { x: 0, y: 0 };
         const step = { x: e.pos.x - before.pos.x, y: e.pos.y - before.pos.y };
-        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, crowded: crowders(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace) , grace: e.onScreenTick, pushed: before.pushed });
+        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, crowded: crowders(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace), edged: edged(state, e), grace: e.onScreenTick, pushed: before.pushed });
       }
       const waits = sharedStatus(e).push;
       was.set(e.id, { pos: { ...e.pos }, acting: act !== null, seen: inView(e.pos), tick, pushed: waits ? Math.hypot(waits.x, waits.y) : 0 });
@@ -350,6 +360,23 @@ function body(seen: () => Seen, name: string, veteran: boolean): void {
   });
 }
 
+/**
+ * The steps of a named elite between his cards on which a weapon's push waited (`Step.pushed`; this file's
+ * head, the fifth join, (1)): the plan gives him a share of a push (BALANCE-build.md l.103, "0.25 x while
+ * moving"; ENEMIES-elites.md l.20). Such a step is no longer than his stride and the push that waited (and
+ * the crowd's parting of one step where a body of his weight or more stood by him, BALANCE-feel.md l.248),
+ * and no push that waited on him is longer than that share of the most a player may ask of one body in one
+ * tick (`control_push_cap_L`, BALANCE-build.md l.112).
+ */
+function pushedHold(seenSteps: readonly Step[], stride: number): void {
+  const share = planNumber('named_elite_push_share_moving') * landData.number('control_push_cap_L');
+  const most = landData.number('enemy_sep_push_L_s') / landData.stepHz;
+  for (const s of seenSteps.filter((t) => t.pushed > 0)) {
+    expect(s.moved, 'a step a push waited on').toBeLessThanOrEqual(stride + s.pushed + (s.pressed ? most : 0) + SLACK);
+    expect(s.pushed, 'the push that waited on a named elite between his cards').toBeLessThanOrEqual(share + SLACK);
+  }
+}
+
 /** The Jarl's two cards but the splinters' count and tell, which the trim changes (l.304 to l.324). */
 function jarl(seen: () => Seen): void {
   it('Glacial Cleave, When: the rider is within the card\'s range (l.306)', () => {
@@ -478,22 +505,18 @@ function jarl(seen: () => Seen): void {
   // body in one tick (`control_push_cap_L`, BALANCE-build.md l.112).
   it('the Jarl, Slow speed: in the view and between his cards no step of his own is longer than a Slow stride (l.299); a step a weapon\'s push waited on is no longer than the stride and the push, and the push no longer than a named elite\'s share of the cap (BALANCE-build.md l.103, l.112)', () => {
     const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
-    const open = staysOf(seen(), JARL).flatMap((s) => s.steps).filter((s) => s.seen && !s.pressed);
-    const steps = open.filter((s) => s.pushed === 0);
+    const all = staysOf(seen(), JARL).flatMap((s) => s.steps).filter((s) => s.seen);
+    const steps = all.filter((s) => !s.pressed && s.pushed === 0);
     expect(steps.length).toBeGreaterThan(0);
     expect(Math.max(...steps.map((s) => s.moved))).toBeLessThanOrEqual(stride + SLACK);
     expect(steps.some((s) => s.moved > stride - SLACK)).toBe(true);
-    const share = planNumber('named_elite_push_share_moving') * landData.number('control_push_cap_L');
-    for (const s of open.filter((t) => t.pushed > 0)) {
-      expect(s.moved, 'a step a push waited on').toBeLessThanOrEqual(stride + s.pushed + SLACK);
-      expect(s.pushed, 'the push that waited on a named elite between his cards').toBeLessThanOrEqual(share + SLACK);
-    }
+    pushedHold(all, stride);
   });
 
   it('the Jarl in the crowd: a step a body of his weight or more may have parted him on is no longer than a Slow stride and the parting\'s most of one step (l.299; BALANCE-feel.md l.248)', () => {
     const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
     const most = landData.number('enemy_sep_push_L_s') / landData.stepHz;
-    for (const s of staysOf(seen(), JARL).flatMap((t) => t.steps).filter((t) => t.seen && t.pressed)) expect(s.moved).toBeLessThanOrEqual(stride + most + SLACK);
+    for (const s of staysOf(seen(), JARL).flatMap((t) => t.steps).filter((t) => t.seen && t.pressed && t.pushed === 0)) expect(s.moved).toBeLessThanOrEqual(stride + most + SLACK);
   });
 }
 
@@ -582,7 +605,11 @@ function caller(seen: () => Seen): void {
   it('the Caller, her band: beyond its far edge she walks on at Slow and nears him; with the rider inside the distance she backs off at she steps away from him; in the band and not on her way back she takes no step toward him (the grace of a return apart: the test after this one); never faster than Slow (l.331)', () => {
     const band = eliteBand(CALLER)!;
     const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
-    const steps = staysOf(seen(), CALLER).flatMap((s) => s.steps).filter((s) => s.seen);
+    // A step a weapon's push waited on is no step of her own (`Step.pushed`; this file's head, the fifth join,
+    // (1), as the Jarl's): it is held to her stride and the push, and none of her band's clauses reads it.
+    const all = staysOf(seen(), CALLER).flatMap((s) => s.steps).filter((s) => s.seen);
+    pushedHold(all, stride);
+    const steps = all.filter((s) => s.pushed === 0);
     const far = steps.filter((s) => Math.min(s.before, s.after) > band.to + stride);
     const near = steps.filter((s) => Math.max(s.before, s.after) < band.retreat - stride);
     // Her band is held from the tick she may begin a card. A Caller that came back is the shared pursuit's
@@ -597,13 +624,16 @@ function caller(seen: () => Seen): void {
     // Beyond the band she is the shared pursuit's (ENEMIES-behaviours.md): it may take her round a solid, a
     // step across the rider's bearing, so the clause is held over the steps together and no step is a retreat
     // (a retreat is a stride straight away; half a stride is this file's own line between the two).
+    // O3012: a round solid kept between her and a rider who rides round it has her walk its edge more than
+    // that line away from him (`Step.edged`; MEASURED on the ride of another row of field_zoom_start_choices,
+    // 68 steps at one distance from one solid): those are the pursuit's steps and no retreat.
     // She stands beyond her band only where the pack leaves her no room (`Step.crowded`; the veteran ride of
     // the rider and field's f3fb1df8 under this head has her walk out of a block of her own Draugr, the
     // Huskarls and the Jarl, and stand on four steps of it).
     expect(far.filter((s) => !s.crowded && s.moved === 0).length, 'steps beyond the band on which she stood with no body of the crowd by her').toBe(0);
     expect(far.some((s) => !s.crowded), 'steps beyond the band with no body of the crowd by her').toBe(true);
     expect(far.reduce((sum, s) => sum + s.toward, 0), 'the way she made toward the rider beyond the band').toBeGreaterThan(0);
-    expect(far.filter((s) => s.toward < -stride / 2).length, 'steps beyond the band straight away from the rider').toBe(0);
+    expect(far.filter((s) => !s.edged && s.toward < -stride / 2).length, 'steps beyond the band straight away from the rider, by no solid\'s edge').toBe(0);
     expect(near.filter((s) => s.toward >= 0).length, 'steps inside the retreat that did not back off').toBe(0);
     // In the band she stands. A step of it toward him on which a body of her weight or more may have parted her
     // (`Step.pressed`) is the crowd's parting and none of hers (this file's head, the fifth join, (2)): it is
@@ -617,7 +647,7 @@ function caller(seen: () => Seen): void {
   it('the Caller in the crowd: a step a body of her weight or more may have parted her on is no longer than a Slow stride and the parting\'s most of one step (BALANCE-feel.md l.248)', () => {
     const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
     const most = landData.number('enemy_sep_push_L_s') / landData.stepHz;
-    for (const s of staysOf(seen(), CALLER).flatMap((t) => t.steps).filter((t) => t.seen && t.pressed)) expect(s.moved).toBeLessThanOrEqual(stride + most + SLACK);
+    for (const s of staysOf(seen(), CALLER).flatMap((t) => t.steps).filter((t) => t.seen && t.pressed && t.pushed === 0)) expect(s.moved).toBeLessThanOrEqual(stride + most + SLACK);
   });
 
   // A stay may hold more than one grace (this file's head, the fifth join, (3)): the return's own, and one
@@ -633,7 +663,8 @@ function caller(seen: () => Seen): void {
       const graces = new Map<number, number>();
       for (const s of steps) graces.set(s.grace, (graces.get(s.grace) ?? 0) + 1);
       for (const [from, count] of graces) expect(count, `the steps seen in the grace of ${stay.id} that counts from the tick ${from}`).toBeLessThanOrEqual(grace);
-      for (const s of steps) expect(s.moved).toBeLessThanOrEqual(stride + SLACK);
+      // A step of it a weapon's push waited on is held by the test of her band (`pushedHold`).
+      for (const s of steps.filter((t) => t.pushed === 0)) expect(s.moved).toBeLessThanOrEqual(stride + SLACK);
     }
   });
 }

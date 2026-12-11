@@ -14,6 +14,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { RIDES_OUT, RIDES_RECORD, WORDS, keptLine, main, rideAsk, rideKept, ridesRecord } from '../../tools/judged.mjs';
 import { barriersOf, chestShowOf, factsOf, firstChestFault, raiseBook, raiseWords, raisesOf, replayName } from '../../tools/lib/judged-ride.mjs';
 import { REPLAY_DIRS, checkFile } from '../../tools/lib/replay-run.mjs';

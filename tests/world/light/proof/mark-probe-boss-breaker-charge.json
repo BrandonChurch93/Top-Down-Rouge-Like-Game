@@ -1,0 +1,163 @@
+{
+ "made": "python3 tests/world/light/dev/mark-probe.py out/work/light/bc --as a boss's danger mark, the Breaker Charge told, --slug boss-breaker-charge --see tests/world/light/dev/see-boss-breaker-charge.txt",
+ "stills": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-5-all-seed-0.json --to 41080 --cost 0 --out out/work/light/bc",
+ "ride": "replays/la1-5-all-seed-0.json",
+ "toStep": 41080,
+ "tick": 39966,
+ "window": [
+  1920,
+  1080
+ ],
+ "look": {
+  "ambient": [
+   1,
+   1,
+   1
+  ],
+  "grade": [
+   1,
+   1,
+   1
+  ],
+  "keyTo": {
+   "x": 0.352,
+   "y": 0.936
+  },
+  "weapon": {
+   "colour": [
+    1,
+    0.78,
+    0.5
+   ],
+   "reachL": 3,
+   "gain": 0.3
+  },
+  "gem": {
+   "colour": [
+    0.6,
+    0.85,
+    1
+   ],
+   "reachL": 0.9,
+   "gain": 0
+  },
+  "most": 0.3,
+  "glow": 0.5,
+  "shadow": {
+   "longR": 1.8,
+   "wideR": 1,
+   "offR": 0.8,
+   "ofContact": 1.2,
+   "pool": {
+    "wideR": 1.9,
+    "deepR": 0.85,
+    "ofContact": 2.4
+   },
+   "together": {
+    "reachR": 1
+   }
+  },
+  "cellL": 0.5,
+  "reducedShare": 0.35
+ },
+ "more": true,
+ "r2": "the page's stand-in",
+ "bandL": 0.5,
+ "marks": [
+  {
+   "mark": "boss Breaker Charge tell",
+   "kind": "box",
+   "footprintPx": 52412,
+   "bandPx": 78662,
+   "bandTheSameInAllThree": 8481,
+   "ofThoseDark": 5652,
+   "ofThoseBright": 2824,
+   "against the game as it is": {
+    "light": {
+     "footprint": {
+      "moved": 51813,
+      "darker": 0,
+      "brighter": 51813,
+      "mostDarkerOf255": 0,
+      "mostBrighterOf255": 38
+     }
+    },
+    "fallback": {
+     "footprint": {
+      "moved": 482,
+      "darker": 482,
+      "brighter": 0,
+      "mostDarkerOf255": 13,
+      "mostBrighterOf255": 0
+     }
+    }
+   },
+   "rimAgainstTheBand": {
+    "the game as it is": 4.51,
+    "light": 5.41,
+    "fallback": 4.51
+   },
+   "lineAgainstTheBand": {
+    "the game as it is": 2.14,
+    "light": 1.79,
+    "fallback": 2.14
+   },
+   "fillAgainstTheGroundBeside": {
+    "the game as it is": {
+     "fill": [
+      206,
+      91,
+      77
+     ],
+     "ground": [
+      181,
+      136,
+      75
+     ],
+     "dE76": 36.0,
+     "chromaOfTheFill": 54.0
+    },
+    "light": {
+     "fill": [
+      221,
+      103,
+      85
+     ],
+     "ground": [
+      214,
+      164,
+      91
+     ],
+     "dE76": 38.8,
+     "chromaOfTheFill": 55.2
+    },
+    "fallback": {
+     "fill": [
+      206,
+      91,
+      77
+     ],
+     "ground": [
+      180,
+      134,
+      74
+     ],
+     "dE76": 35.3,
+     "chromaOfTheFill": 54.0
+    }
+   }
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - a boss's danger mark, the Breaker Charge told, under the light, as it is, lit and in the fallback, and what moves - 2424x1517.jpg",
+   "bytes": 1135149,
+   "quality": 90,
+   "size": [
+    2424,
+    1517
+   ]
+  }
+ ],
+ "label": "MEASURED on these stills by their px: one state of one ride, one window, software drawing. Not the marks' paint checks (the marks' painter's). A body, its bar or an effect standing in the footprint is counted with it."
+}

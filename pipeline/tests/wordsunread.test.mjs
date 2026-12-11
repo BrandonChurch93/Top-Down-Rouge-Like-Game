@@ -3,7 +3,7 @@
 // red. The keys are made up too; no key and no word of the game is typed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HOW, howNamed, howRead, patternsOf, readTree, standsAsName, standsWhole, templatesOf } from '../lib/wordsunread.mjs';
+import { HOW, howNamed, howRead, notTold, patternsOf, readTree, standsAsName, standsWhole, templatesOf } from '../lib/wordsunread.mjs';
 
 const code = (path, text) => ({ path, text, kind: 'code' });
 const carried = (path, text) => ({ path, text, kind: 'carried' });
@@ -157,4 +157,69 @@ test('the tree: other folders than src are read when named, with their tests whe
   assert.deepEqual(readTree(io, { roots: ['tools', 'tests'], tests: true }).files.map((f) => `${f.path} ${f.kind}`), ['tools/check.mjs code', 'tools/check.test.ts code', 'tests/app/page.test.ts code']);
   assert.deepEqual(readTree(io, { roots: ['tools', 'tests'] }).files.map((f) => f.path), ['tools/check.mjs']);
   assert.deepEqual(readTree(io).files.map((f) => f.path), ['src/a.ts']);
+});
+
+// A comment is no reader: a file of the game's code that may hold comments (.ts, .mjs, .js) is read without them.
+test('words unread: a key that only a comment of the code names is not read by the code, and the comment is told beside it; a key the code reads gets no such note; a page and a file of the data are read whole', () => {
+  const keys = ['a.b.said', 'a.b.read', 'a.b.viewed', 'a.b.page', 'a.b.longer'];
+  const files = [
+    code('src/a.ts', "// once this read a.b.said\nwords('a.b.read');\n/* and a.b.read is told here too */\nwords('a.b.longer_key');\n"),
+    code('src/b.ts', '/* a.b.said, and a.b.read */\nexport const n = 1;\n'),
+    code('src/page.html', '<p>// a.b.page</p>'),
+    data('src/data/views.ts', '// a.b.viewed\nexport const v = 1;\n'),
+  ];
+  assert.deepEqual(howRead(keys, files), {
+    'a.b.said': { how: HOW.none, where: [], comment: ['src/a.ts', 'src/b.ts'] },
+    'a.b.read': { how: HOW.code, where: ['src/a.ts'] },
+    'a.b.viewed': { how: HOW.data, where: ['src/data/views.ts'] },
+    'a.b.page': { how: HOW.code, where: ['src/page.html'] },
+    // the start of a longer key is no reading of this one
+    'a.b.longer': { how: HOW.none, where: [] },
+  });
+});
+
+test('words unread: the files told as read whole are the files of the code that may hold comments and whose marks do not close, and no other', () => {
+  const open = '/* a mark that never closes\nexport const n = 1;\n', closed = '/* closed */\nexport const n = 1;\n';
+  const files = [code('src/open.ts', open), code('src/closed.ts', closed), code('src/open.html', open), carried('src/open.json', open), data('src/data/open.ts', open), data('src/data/closed.ts', closed), code('src/open.mjs', open)];
+  assert.deepEqual(notTold(files), ['src/open.ts', 'src/open.mjs']);
+});
+
+test('words unread: a pattern is kept once, and two patterns that share a start or an end are two', () => {
+  assert.deepEqual(patternsOf("'a.b.' + x; 'a.b.' + y; 'a.c.' + z; `a.b.${x}.z`; `a.d.${x}.z`; `a.b.${y}.z`; `a.b.${y}.w`"),
+    [{ start: 'a.b.', end: '' }, { start: 'a.c.', end: '' }, { start: 'a.b.', end: '.z' }, { start: 'a.d.', end: '.z' }, { start: 'a.b.', end: '.w' }]);
+});
+
+test('settings unread: a name that only a comment of the code names is not named by the code, and the comment is told beside it; a file of a kind not known stops by name', () => {
+  const files = [code('src/a.ts', "// plain_s was read here once\nsettingNumber('read_s');\n// read_s, as said\n")];
+  assert.deepEqual(howNamed(['plain_s', 'read_s'], files), {
+    plain_s: { how: HOW.none, where: [], comment: ['src/a.ts'] },
+    read_s: { how: HOW.code, where: ['src/a.ts'] },
+  });
+  assert.throws(() => howNamed(['plain_s'], [{ path: 'src/x.ts', text: '', kind: 'other' }]), (e) => e instanceof Error && e.message === 'src/x.ts: the kind "other" is none of code, carried, data');
+});
+
+test('settings unread: a brace after the mark that follows a name is no hole of a template; a template is kept once; words between two holes are a sentence and no name', () => {
+  assert.equal(standsAsName('const t = { plain_s:{ value: 1 } };', 'plain_s'), true);
+  assert.deepEqual(templatesOf('a(`up_${a}`); b(`up_${b}`); c(`up_${a}_most`); d(`on_${a}_most`); e(`in_${a} and ${b}_all`);'),
+    [{ start: 'up_', end: '' }, { start: 'up_', end: '_most' }, { start: 'on_', end: '_most' }]);
+});
+
+test('settings unread: a name with nothing before its dot has no parts; of the ways a name splits into pieces the first that holds is told; a piece of no letters is no piece', () => {
+  assert.deepEqual(howNamed(['.field_L'], [code('src/a.ts', "const c = cardOf('card'); c.field_L;")]), { '.field_L': { how: HOW.none, where: [] } });
+  const files = [code('src/q.ts', "const none = ''; const p = { prefix: 'w', key: 'bell' }; row(f, 'damage'); row(f, 'damage_most'); row(g, 'bell_damage', 'most');")];
+  assert.deepEqual(howNamed(['w_bell_damage_most', '_bell_damage', 'w__damage', 'w_bell_'], files), {
+    w_bell_damage_most: { how: HOW.pieces, where: ['src/q.ts'], by: "'w', 'bell' and 'damage_most'" },
+    _bell_damage: { how: HOW.none, where: [] },
+    w__damage: { how: HOW.none, where: [] },
+    w_bell_: { how: HOW.none, where: [] },
+  });
+});
+
+test('the tree: a folder is walked and never read as a file, whatever its name ends with; a file of just the most bytes is read, one byte more is left', () => {
+  const dirs = { src: [{ name: 'vendor.js', dir: true }, { name: 'ten.ts', dir: false }, { name: 'eleven.ts', dir: false }], 'src/vendor.js': [{ name: 'inner.ts', dir: false }] };
+  const io = { readdir: (rel) => dirs[rel], read: () => '', size: (rel) => (rel === 'src/eleven.ts' ? 11 : 10) };
+  assert.deepEqual(readTree(io, { mostBytes: 10 }), {
+    files: [{ path: 'src/vendor.js/inner.ts', text: '', kind: 'code' }, { path: 'src/ten.ts', text: '', kind: 'code' }],
+    left: ['src/eleven.ts (over 10 bytes)'],
+  });
 });
