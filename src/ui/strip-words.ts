@@ -1497,6 +1497,10 @@ export interface PlateWords {
   wide?(item: Item): number | null;
   /** Where a piece's picture is drawn across, as the register lays it in its box. */
   across(item: Item): { left: number; right: number };
+  /** The window that moves the item, by its name (a list that scrolls; the innermost where one lies in another); null where no window moves it. */
+  moving?(item: Item): string | null;
+  /** What the window that moves the item leaves of it in sight, up and down, where that is less than the whole of it; null where it is whole. `whole` is false where the item's own box was cut down to that part (a plain plate), so that its whole is not told. */
+  seen?(item: Item): { top: number; foot: number; whole: boolean } | null;
 }
 
 /**
@@ -2063,6 +2067,14 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     // A block's ink: the first line's capitals' top to the last line's baseline (the pass of the blocks above set its middle on the box's).
     const caps = blocks.get(word)?.ink ?? capsOf(word.sizePx, word.weight);
     if (plate === null || plate.kind === 'text' || count.get(on) !== 1 || caps === null || asLaid.has(word) || (!blocks.has(word) && (word.told?.length ?? 1) > 1)) continue;
+    // A WORD OF A LIST THAT SCROLLS GOES WITH ITS LIST (row O2901 of work/OWED.md; floor reader 1's tests/ui/list-words-follow.test.ts, red 12 of 12 before this). The
+    // head of a section of the Armoury stands on the panel BEHIND its list, between the tile rows over and under it: while both rows were in sight it was set in the
+    // middle between them, and once the window had cut the row above away its room ran up to the chips outside the list, which stand still: the head stood still over
+    // some twenty pixels of the list's way and then went all of them at once (MEASURED by the test, before: 13.03 px on the computer to 24.25 px on the phones).
+    // PICK (no line of the plan names a word of a list on a thing outside it; the rule of 1:00 PM names "a container", and a panel that does not move is none of a word
+    // that does): a word a window moves is given a room only on a thing the same window moves; on any other it keeps its own box, its capitals in the box's middle, as
+    // the file lays it (between the two rules beside it, which are laid on the box's middle too). To undo: this line.
+    if ((kit.moving?.(word) ?? null) !== null && kit.moving!(plate) !== kit.moving!(word)) continue;
     // The middle of the word's ink: of its box; of a block, the middle its box had before the pass of the blocks moved it.
     const mid = { x: midOf(word.rect).x, y: midOf(word.rect).y - (blocks.get(word)?.over ?? 0) };
     const [top, base] = [mid.y - caps / HALF, mid.y + caps / HALF];
@@ -2100,6 +2112,14 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     }
     const dy = (room.top + room.foot) / HALF - mid.y;
     if (panel || (!shared && blocks.has(word)) || room.foot - room.top < caps || Math.abs(dy) >= caps / HALF) continue;
+    // A ROOM THE LIST'S WINDOW CUTS IS NO ROOM (the same row O2901; the same test, the iPad at Text size 100: the name in the detail of the Armoury stood 2 px lower
+    // over the two places of the list's way where the line under it, its fellow on the panel, was still under the window's foot: taken there for a word alone on its
+    // panel, in a room that ran down into what the window had cut away). What the window has cut off the word's thing may hold a fellow word or a picture, and the
+    // middle of a face half out of sight is none a player reads.
+    // PICK (the rule of 1:00 PM judges "the painted face of its container", and names no face a window cuts): a word a window moves is given a room on a thing the
+    // window cuts only where the whole room is in sight; where the thing's own box was cut down to its part in sight (a plain plate), never. To undo: these two lines.
+    const cutTo = kit.moving?.(word) != null ? kit.seen?.(plate) ?? null : null;
+    if (cutTo !== null && (!cutTo.whole || room.top < cutTo.top - FILL_HAIR_PX || room.foot > cutTo.foot + FILL_HAIR_PX)) continue;
     if (dy !== 0) shift(word, dy);
   }
   // THE WORDS OF A ROW OVER ITS SLIDER STAND TOGETHER IN THE MIDDLE OF THE ROOM THE SLIDER LEAVES (the same ruling (C); the rule of 1:00 PM: "where a plate carries two

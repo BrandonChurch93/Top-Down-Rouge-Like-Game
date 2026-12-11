@@ -1481,6 +1481,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; across?: { list: string; reach: number }; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
   const scrolls: Scroll[] = [];
+  /** The window that moves a thing, by its name: the innermost (a window inside tells first). Read by the words' pass alone (`PlateWords.moving`; row O2901). */
+  const movedBy = new Map<Item, string>();
+  /** What a window that moves a thing has left of it in sight, where that is not all of it (`PlateWords.seen`); `whole` false where the thing's box was cut down to it. */
+  const seenOf = new Map<Item, { top: number; foot: number; whole: boolean }>();
   /** Every element as it is walked: where its top stands before any list moved it, and how many controls were found before it (`Control.bringsTo`). */
   const stood: { el: LayoutElement; y: number; next: number }[] = [];
   /** The place of each element of a list that scrolls, by its name, the first of a name (`Control.bringsTo`). */
@@ -1863,6 +1867,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     /** The list's own bar where this is a list that scrolls, and null where it is none: what its soft ends are told by (`SoftEnds`). */
     let listBar: Set<Item> | null = null;
+    const windowsBefore = scrolls.length;
     if (el.clip === 'y') {
       let bottom = rect.y + rect.height;
       for (let i = from; i < items.length; i++) bottom = Math.max(bottom, items[i]!.rect.y + items[i]!.rect.height);
@@ -1995,7 +2000,18 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     if (el.clip !== undefined && el.clip !== false) {
       // The soft ends of a list that scrolls, read before the window cuts its things (a plain plate is shrunk to the window and a thing out of sight is dropped).
       const ends = listBar !== null && !banded.has(el) ? softEnds(items, from, listBar, rect, scale) : null;
+      // The boxes as they stand before the window cuts them, where the window moves its things (told the words' pass below).
+      const uncut = scrolls.length > windowsBefore ? new Map(items.slice(from).map((item) => [item, item.rect])) : null;
       cut(items, from, rect, el.clip !== 'x', el.clip !== 'y');
+      // What this window moves, and what it has cut of it, is told the words' pass: a word of a list is given no room on a thing that stands still, and none on a
+      // thing the window cuts but where the whole room is in sight (row O2901 of work/OWED.md; `PlateWords.moving`, `PlateWords.seen`).
+      if (uncut !== null) for (let i = from; i < items.length; i++) {
+        const item = items[i]!;
+        if (!movedBy.has(item)) movedBy.set(item, scrolls[scrolls.length - 1]!.name);
+        const was = uncut.get(item);
+        const part = item.clip ?? (was !== undefined && (was.height - item.rect.height > HAIR || was.width - item.rect.width > HAIR) ? item.rect : null);
+        if (part !== null && !seenOf.has(item)) seenOf.set(item, { top: part.y, foot: part.y + part.height, whole: item.clip !== undefined });
+      }
       // Told to the painter on each thing the list keeps but its bar (`SoftEnds`); a thing a window inside told first keeps that word.
       if (ends !== null && (ends.top || ends.bottom)) for (let i = from; i < items.length; i++) if (!listBar!.has(items[i]!)) items[i]!.ends ??= ends;
       // The fade of a window whose row scrolls sideways, told to the painter on each thing the window keeps (Fade).
@@ -2096,6 +2112,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     frame: (item) => (item.kind !== 'text' && item.piece !== undefined ? frameRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
     toggle: (item) => item.kind !== 'text' && item.piece?.part === TOGGLE_TRACK,
     wide: (item) => wides.get(item) ?? null,
+    moving: (item) => movedBy.get(item) ?? null,
+    seen: (item) => seenOf.get(item) ?? null,
     rows: (item) => {
       const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
       return drawn !== null && drawn.kind === 'whole' ? { top: drawn.y, foot: drawn.y + drawn.height } : null;
