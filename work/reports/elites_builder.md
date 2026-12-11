@@ -58,8 +58,9 @@ lines, cards.ts 71, reads.ts 9, way.ts 2); the changes no sweep has made are 243
 [18, 25, 30]: a line the fourth pass has not drawn, and on it a change no sweep made); the copy before it is
 /tmp/m3/sweep/sweep.before-pass4.py. Scratch, committed nowhere.
 
-THE TALLY, sweeps 8 to 30: 704 changes, 600 caught, 1 did not end, 103 stood: 50 held by a test, 51 change
-nothing (each stated, most with a fact held at the foot), 2 named and not held. 960 rows in /tmp/m3/sweep.
+THE TALLY, sweeps 8 to 30: 704 changes, 600 caught, 1 did not end, 103 stood: 48 held by a test, 53 change
+nothing (each stated, most with a fact held at the foot), 2 named and not held (MENDED in the commit after
+this record's: I had written 50 and 51, a slip of my sum; sweeps 8 to 29 stood at 46, 51 and 2). 960 rows in /tmp/m3/sweep.
 
 READ, no answer owed: the lead's el50 (6:20 AM): Q1, the place of a held body one step late, LEAVE stands;
 Q2, O3067 is mine, a failing test first, behind O2998, and no file of src before floor reader 4 has read
