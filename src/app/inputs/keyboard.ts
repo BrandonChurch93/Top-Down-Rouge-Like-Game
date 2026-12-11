@@ -89,11 +89,29 @@ export function turnCaps(way: TurnWay, held: Keys | undefined, column: string): 
  * pad, the keys held with another (Shift, Ctrl, Alt), the F keys and the rest are not here either: which of
  * them a slot may take, and the minus, is the lead's to rule. To undo: the line of the eight out, and
  * tests/app/remap-hears-a-mark-key.test.ts with it.
+ * RULED (the lead's fr7za of Dec 11, 2026, 6:20 AM MT, (3)): "Backspace, Delete, Home, End, Insert and the
+ * number pads figures and marks are OPEN to you as the owner of the file, each only with a cap word of its own
+ * (a figure of the number pad must not read as the figure of the top row)", the word to fit "the cap of the
+ * slot at Text 100, 125 and 150 in the four windows by the cap styles own table". THE TWENTY ARE HERE. PICK
+ * (the words): the five of the editing block bear the word a keyboard prints on them in full; a key of the
+ * number pad bears `Num`, a space and its figure or its mark, so `Num 4` is not `4` and `Num -` is neither
+ * the minus nor the empty cap. MEASURED Dec 11, 2026, 6:53 AM MT on the four windows at the three Text sizes
+ * (walk 115, the words handed to a slot as a key heard, the cap the binder lays judged by the lint's rule of
+ * fit): every one fits, with no character the table of widths lacks, and every one is narrower than
+ * `PageDown`, the widest word a composed cap bears; tests/app/remap-hears-the-open-keys.test.ts holds it.
+ * NEVER HERE, by the same ruling: the Enter of the number pad (it is Enter: `ENTERS`), Shift, Ctrl, Alt, the
+ * Cmd or Windows key, CapsLock and the F keys; the minus waits on the keeper's row O3116. To undo: the three
+ * lines of the twenty and `PAD_WORD` out, and that test with them.
  */
+/** The word a cap of the number pad bears before its figure or its mark. */
+const PAD_WORD = 'Num';
 const NAMED_KEYS: Readonly<Record<string, string>> = {
   '[': 'BracketLeft', ']': 'BracketRight', Esc: 'Escape', Enter: 'Enter', Space: 'Space', Tab: 'Tab', PageUp: 'PageUp', PageDown: 'PageDown',
   '\u2191': 'ArrowUp', '\u2193': 'ArrowDown', '\u2190': 'ArrowLeft', '\u2192': 'ArrowRight',
   ',': 'Comma', '.': 'Period', '/': 'Slash', ';': 'Semicolon', "'": 'Quote', '\\': 'Backslash', '=': 'Equal', '`': 'Backquote',
+  Backspace: 'Backspace', Delete: 'Delete', Home: 'Home', End: 'End', Insert: 'Insert',
+  ...Object.fromEntries([...'0123456789'].map((figure) => [`${PAD_WORD} ${figure}`, `Numpad${figure}`])),
+  [`${PAD_WORD} +`]: 'NumpadAdd', [`${PAD_WORD} -`]: 'NumpadSubtract', [`${PAD_WORD} *`]: 'NumpadMultiply', [`${PAD_WORD} /`]: 'NumpadDivide', [`${PAD_WORD} .`]: 'NumpadDecimal',
 };
 /** The `code` of the key that bears a cap's word: a letter and a figure are their own keys; null for a word no key bears. */
 export function capCode(cap: string): string | null {
