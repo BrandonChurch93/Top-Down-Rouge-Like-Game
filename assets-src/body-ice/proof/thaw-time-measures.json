@@ -1,0 +1,411 @@
+{
+ "tree": "69693d7cf987e9cbd359f64e585f1a9ae908182c, no uncommitted file of src/ or assets-src/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "page": "Vite's dev server, not the built site",
+ "picturesTimed": 60,
+ "freeze": "A STAND-IN OF THE PAGE: every living body shown frozen in a copy of the state; the thaw is the scene's own, of the stand-in lifted",
+ "cases": {
+  "wide": {
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "ride": "judged/la1-1-none-seed-20261202-wide.json",
+   "seed": 20261202,
+   "capRow": "computer",
+   "step": 36874,
+   "states": {
+    "free": {
+     "tick": 36273,
+     "inView": 161,
+     "heldInView": 0,
+     "drawCalls": 5,
+     "pictures": 60,
+     "aCallIntoThePage": 1.013,
+     "median": 265.553,
+     "ninetyFifth": 322.189,
+     "worst": 339.38
+    },
+    "held": {
+     "tick": 36273,
+     "inView": 161,
+     "heldInView": 161,
+     "heldAll": 162,
+     "drawCalls": 5,
+     "pictures": 60,
+     "aCallIntoThePage": 1.008,
+     "median": 283.365,
+     "ninetyFifth": 341.791,
+     "worst": 357.748
+    },
+    "thawFirst": {
+     "tick": 36274,
+     "inView": 161,
+     "heldInView": 0,
+     "drawCalls": 5,
+     "pictures": 60,
+     "aCallIntoThePage": 1.019,
+     "median": 267.124,
+     "ninetyFifth": 309.911,
+     "worst": 339.084,
+     "stepsOn": 1,
+     "thawedItems": 161,
+     "thawPictures": 408,
+     "thawShapes": 0
+    },
+    "thawMiddle": {
+     "tick": 36281,
+     "inView": 161,
+     "heldInView": 0,
+     "drawCalls": 5,
+     "pictures": 60,
+     "aCallIntoThePage": 0.912,
+     "median": 274.289,
+     "ninetyFifth": 316.608,
+     "worst": 340.918,
+     "stepsOn": 8
+    },
+    "thawAfter": {
+     "tick": 36289,
+     "inView": 159,
+     "heldInView": 0,
+     "drawCalls": 11,
+     "pictures": 60,
+     "aCallIntoThePage": 1.014,
+     "median": 302.875,
+     "ninetyFifth": 366.681,
+     "worst": 384.465,
+     "stepsOn": 16
+    },
+    "thawFirstReduced": {
+     "tick": 36274,
+     "inView": 161,
+     "heldInView": 0,
+     "drawCalls": 5,
+     "pictures": 60,
+     "aCallIntoThePage": 0.99,
+     "median": 277.33,
+     "ninetyFifth": 324.495,
+     "worst": 340.796,
+     "thawedItems": 161,
+     "thawPictures": 409,
+     "thawShapes": 0
+    }
+   },
+   "thawTicks": 15,
+   "cap": 300,
+   "mostPicturesABody": 3,
+   "pxPerL": 80,
+   "thawOverHeld": {
+    "median": 0.943,
+    "ninetyFifth": 0.907
+   },
+   "thawOverFree": {
+    "median": 1.006,
+    "ninetyFifth": 0.962
+   }
+  },
+  "ipad": {
+   "window": "ipad",
+   "width": 2048,
+   "height": 1536,
+   "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+   "seed": 20261202,
+   "capRow": "ipad",
+   "step": 43897,
+   "states": {
+    "free": {
+     "tick": 43195,
+     "inView": 137,
+     "heldInView": 0,
+     "drawCalls": 11,
+     "pictures": 60,
+     "aCallIntoThePage": 0.848,
+     "median": 402.807,
+     "ninetyFifth": 451.796,
+     "worst": 469.482
+    },
+    "held": {
+     "tick": 43195,
+     "inView": 137,
+     "heldInView": 137,
+     "heldAll": 139,
+     "drawCalls": 11,
+     "pictures": 60,
+     "aCallIntoThePage": 0.806,
+     "median": 426.42,
+     "ninetyFifth": 484.089,
+     "worst": 532.092
+    },
+    "thawFirst": {
+     "tick": 43196,
+     "inView": 137,
+     "heldInView": 0,
+     "drawCalls": 11,
+     "pictures": 60,
+     "aCallIntoThePage": 0.862,
+     "median": 410.267,
+     "ninetyFifth": 459.296,
+     "worst": 467.811,
+     "stepsOn": 1,
+     "thawedItems": 138,
+     "thawPictures": 337,
+     "thawShapes": 0
+    },
+    "thawMiddle": {
+     "tick": 43203,
+     "inView": 135,
+     "heldInView": 0,
+     "drawCalls": 17,
+     "pictures": 60,
+     "aCallIntoThePage": 0.888,
+     "median": 428.896,
+     "ninetyFifth": 480.007,
+     "worst": 489.327,
+     "stepsOn": 8
+    },
+    "thawAfter": {
+     "tick": 43211,
+     "inView": 135,
+     "heldInView": 0,
+     "drawCalls": 15,
+     "pictures": 60,
+     "aCallIntoThePage": 0.78,
+     "median": 407.297,
+     "ninetyFifth": 461.027,
+     "worst": 492.046,
+     "stepsOn": 16
+    },
+    "thawFirstReduced": {
+     "tick": 43196,
+     "inView": 137,
+     "heldInView": 0,
+     "drawCalls": 11,
+     "pictures": 60,
+     "aCallIntoThePage": 0.787,
+     "median": 414.374,
+     "ninetyFifth": 467.404,
+     "worst": 521.907,
+     "thawedItems": 138,
+     "thawPictures": 338,
+     "thawShapes": 0
+    }
+   },
+   "thawTicks": 15,
+   "cap": 220,
+   "mostPicturesABody": 3,
+   "pxPerL": 98.53444594169613,
+   "thawOverHeld": {
+    "median": 0.962,
+    "ninetyFifth": 0.949
+   },
+   "thawOverFree": {
+    "median": 1.019,
+    "ninetyFifth": 1.017
+   }
+  },
+  "phoneUpright": {
+   "window": "phoneUpright",
+   "width": 1179,
+   "height": 2556,
+   "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "seed": 20261202,
+   "capRow": "phone",
+   "step": 15524,
+   "states": {
+    "free": {
+     "tick": 15384,
+     "inView": 140,
+     "heldInView": 0,
+     "drawCalls": 9,
+     "pictures": 60,
+     "aCallIntoThePage": 0.833,
+     "median": 369.3,
+     "ninetyFifth": 427.667,
+     "worst": 465.279
+    },
+    "held": {
+     "tick": 15384,
+     "inView": 140,
+     "heldInView": 140,
+     "heldAll": 147,
+     "drawCalls": 9,
+     "pictures": 60,
+     "aCallIntoThePage": 0.888,
+     "median": 398.156,
+     "ninetyFifth": 478.341,
+     "worst": 542.498
+    },
+    "thawFirst": {
+     "tick": 15385,
+     "inView": 140,
+     "heldInView": 0,
+     "drawCalls": 9,
+     "pictures": 60,
+     "aCallIntoThePage": 0.862,
+     "median": 373.231,
+     "ninetyFifth": 424.177,
+     "worst": 478.661,
+     "stepsOn": 1,
+     "thawedItems": 142,
+     "thawPictures": 359,
+     "thawShapes": 0
+    },
+    "thawMiddle": {
+     "tick": 15392,
+     "inView": 136,
+     "heldInView": 0,
+     "drawCalls": 17,
+     "pictures": 60,
+     "aCallIntoThePage": 0.98,
+     "median": 399.062,
+     "ninetyFifth": 458.626,
+     "worst": 471.636,
+     "stepsOn": 8
+    },
+    "thawAfter": {
+     "tick": 15400,
+     "inView": 137,
+     "heldInView": 0,
+     "drawCalls": 15,
+     "pictures": 60,
+     "aCallIntoThePage": 1.253,
+     "median": 377.027,
+     "ninetyFifth": 436.485,
+     "worst": 482.626,
+     "stepsOn": 16
+    },
+    "thawFirstReduced": {
+     "tick": 15385,
+     "inView": 140,
+     "heldInView": 0,
+     "drawCalls": 9,
+     "pictures": 60,
+     "aCallIntoThePage": 1.138,
+     "median": 393.774,
+     "ninetyFifth": 445.905,
+     "worst": 476.555,
+     "thawedItems": 142,
+     "thawPictures": 360,
+     "thawShapes": 0
+    }
+   },
+   "thawTicks": 15,
+   "cap": 150,
+   "mostPicturesABody": 3,
+   "pxPerL": 96.44169222903548,
+   "thawOverHeld": {
+    "median": 0.937,
+    "ninetyFifth": 0.887
+   },
+   "thawOverFree": {
+    "median": 1.011,
+    "ninetyFifth": 0.992
+   }
+  },
+  "phoneSideways": {
+   "window": "phoneSideways",
+   "width": 2556,
+   "height": 1179,
+   "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+   "seed": 20261202,
+   "capRow": "phone",
+   "step": 16115,
+   "states": {
+    "free": {
+     "tick": 15975,
+     "inView": 150,
+     "heldInView": 0,
+     "drawCalls": 7,
+     "pictures": 60,
+     "aCallIntoThePage": 0.784,
+     "median": 391.442,
+     "ninetyFifth": 448.872,
+     "worst": 503.972
+    },
+    "held": {
+     "tick": 15975,
+     "inView": 150,
+     "heldInView": 150,
+     "heldAll": 150,
+     "drawCalls": 7,
+     "pictures": 60,
+     "aCallIntoThePage": 0.893,
+     "median": 415.848,
+     "ninetyFifth": 467.097,
+     "worst": 473.64
+    },
+    "thawFirst": {
+     "tick": 15976,
+     "inView": 150,
+     "heldInView": 0,
+     "drawCalls": 9,
+     "pictures": 60,
+     "aCallIntoThePage": 0.81,
+     "median": 403,
+     "ninetyFifth": 436.521,
+     "worst": 468.503,
+     "stepsOn": 1,
+     "thawedItems": 150,
+     "thawPictures": 375,
+     "thawShapes": 0
+    },
+    "thawMiddle": {
+     "tick": 15983,
+     "inView": 147,
+     "heldInView": 0,
+     "drawCalls": 13,
+     "pictures": 60,
+     "aCallIntoThePage": 0.833,
+     "median": 421.091,
+     "ninetyFifth": 493.47,
+     "worst": 501.181,
+     "stepsOn": 8
+    },
+    "thawAfter": {
+     "tick": 15991,
+     "inView": 145,
+     "heldInView": 0,
+     "drawCalls": 21,
+     "pictures": 60,
+     "aCallIntoThePage": 0.82,
+     "median": 418.601,
+     "ninetyFifth": 470.939,
+     "worst": 518.544,
+     "stepsOn": 16
+    },
+    "thawFirstReduced": {
+     "tick": 15976,
+     "inView": 150,
+     "heldInView": 0,
+     "drawCalls": 9,
+     "pictures": 60,
+     "aCallIntoThePage": 0.874,
+     "median": 419.155,
+     "ninetyFifth": 486.495,
+     "worst": 630.21,
+     "thawedItems": 150,
+     "thawPictures": 376,
+     "thawShapes": 0
+    }
+   },
+   "thawTicks": 15,
+   "cap": 150,
+   "mostPicturesABody": 3,
+   "pxPerL": 96.44169222903547,
+   "thawOverHeld": {
+    "median": 0.969,
+    "ninetyFifth": 0.935
+   },
+   "thawOverFree": {
+    "median": 1.03,
+    "ninetyFifth": 0.972
+   }
+  }
+ },
+ "sources": {
+  "src/world/bodies/clip.ts": "0cc64e19f33e9047f000e66a3d387d73a2f39d1d4226b3f68060db8e1e8b76ba",
+  "src/world/bodies/ice.ts": "4e462836ffec81157e807da9fa09b7940f8a869a0a2c12aab2fd8acba85e6c7d",
+  "src/world/bodies/regular.ts": "5549029ad58928921025d361a615c73ca70cedbbe07a02b00c309d95bfd8d37b"
+ }
+}
