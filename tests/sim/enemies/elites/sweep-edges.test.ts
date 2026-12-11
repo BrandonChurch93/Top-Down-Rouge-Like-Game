@@ -133,9 +133,23 @@
 // sixth sweep's; the probe's rider takes no hit, so here the fact speaks alone), and the marks that follow
 // a shot a wall ended "g > 0 && by" (no cast flies a shot of no group with a mark of its own still to be
 // laid, the seventh sweep's).
+// A TWENTY-SECOND SWEEP (seed 22, Dec 11, 2026: the second pass, forty changes; six stood) is held from "the
+// twenty-second sweep" down: the way asked of the host for a rush's leading box on a bearing off the
+// ground's x, whose marks close the way round a snag, and a second card that came in its first's stead, in a
+// lesson's beat where the first card's When holds. Three change nothing: a mark of the bag turned live "if
+// (h.phase === 'tell' && tick >= h.liveAt)" with "!==" (STATED by reading: a mark that is spent or gone was
+// dropped at the head of `tend`, so the line meets a mark in its tell or live, and the module turns a tell
+// live on its tick before any body thinks, as the bed does); and two that lean each on a fact held at the
+// foot: a root in a travelling strike clears "h && h.own['form'] === 'rush'" (in a travelling strike the
+// bag holds rushes alone), and a shot is ended at a wall "m.k === 'sweep' && m.walls === true" (every shot
+// is a sweep that walls end). A probe that is no test read the same with each of the six changes as
+// without, every card of the 32 plain and veteran, the rider on the ground's x and on its diagonal: free,
+// held, a wall across its way, a solid on its line from the card's second tick and from its twentieth, a
+// root begun on twelve ticks of the card, withdrawn at a warning on four. It reached none of the three
+// held below: its host's way reads no y, it lays no mark of another body, and it has no lesson.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
-import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
+import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { addHazard, enemyById } from '../../../../src/sim/contract/index';
 import type { Barrier, BossFight, DataId, Enemy, EnemyHit, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
@@ -2574,5 +2588,241 @@ describe('the twenty-first sweep: what an elite killed while a warning runs leav
     const living = scene();
     elites.leave(living.bed.state, living.bed.ctx, living.bed.e);
     expect(living.his.phase, 'the living Troll\'s pool').toBe('spent');
+  }, LIMIT_MS);
+});
+
+describe('the twenty-second sweep: the way asked of the host for a rush\'s leading box on a bearing off the ground\'s x (ENEMIES-elites.md l.111, "Solid tree trunks or walls halt that lunge without extra wall damage")', () => {
+  // ../../../../src/sim/enemies/elites/play.ts `moved`: the box reaches its depth ahead of the body "and no
+  // further than the way is clear", asked of the host along the locked bearing. The bed's own host reads the
+  // x of what it is asked and nothing of the y: here every asking is kept.
+  it.each(BEARINGS)('the rider %s: on every tick a rush is live the host is asked the way of the box\'s own depth along the bearing it is locked on', (_name, v) => {
+    const near = (a: number, b: number): boolean => Math.abs(a - b) < Math.sqrt(Number.EPSILON);
+    const rushed: string[] = [];
+    const refused: string[] = [];
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        if (!bed.cards.find((c) => c.heading === play.heading)!.acts.some((act) => act.rush > 0)) continue;
+        const spot = play.rider(n);
+        const d = Math.hypot(spot.x, spot.y);
+        bed.rider(d * v.x, d * v.y);
+        play.setup?.(bed, n);
+        const way = bed.host.way;
+        let asks: Vec[] = [];
+        bed.host.way = (b, dx, dy) => {
+          if (b === bed.e) asks.push({ x: dx, y: dy });
+          return way(b, dx, dy);
+        };
+        // The card begins on the next tick, or its own When does not hold on this bearing.
+        const at = bed.cards.findIndex((c) => c.heading === play.heading);
+        bed.bag().cds = bed.bag().cds.map((_, i) => (i === at ? 0 : NEVER));
+        bed.step();
+        if (bed.bag().card !== at) {
+          refused.push(play.heading);
+          continue;
+        }
+        const bound = loopBound(bed, `the end of ${play.heading}`);
+        let live = 0;
+        while (bed.bag().card >= 0) {
+          bound();
+          asks = [];
+          bed.step();
+          for (const h of bed.hazards()) {
+            const m = h.own['m'] as unknown as { k: string; ux: number; uy: number; lead: number } | undefined;
+            if (h.phase !== 'live' || !m || m.k !== 'body') continue;
+            live += 1;
+            expect(Math.abs(m.uy), `${play.heading}: the bearing leaves the ground\'s x`).toBeGreaterThan(half(1));
+            expect(asks.some((a) => near(a.x, m.ux * m.lead) && near(a.y, m.uy * m.lead)), `${play.heading}${veteran ? ', a veteran' : ''}, tick ${bed.state.clock.tick}: asked ${JSON.stringify(asks)} for a depth of ${m.lead} along (${m.ux}, ${m.uy})`).toBe(true);
+          }
+        }
+        expect(live, `${play.heading}: ticks its rush was live`).toBeGreaterThan(0);
+        rushed.push(play.heading);
+      }
+    }
+    expect(rushed.length, 'cards that rush').toBeGreaterThan(0);
+    // One rush is no rush on every bearing: the Judicator marches on the four axes alone (l.507, "inside
+    // `axis_L` of an axis"), so on the ground's y he marches and on its diagonal he does not.
+    expect([...new Set(refused)], 'the rushes whose own When does not hold on this bearing').toEqual(v.x === 0 ? [] : ['Cardinal Bastion March, Judicator of the Gate']);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-second sweep: whose marks close the way round a snag (ENEMIES-elites.md l.111, "a way round it at `EscapeGap` ... (1.63 L to a damage shape ...)")', () => {
+  // ../../../../src/sim/enemies/elites/play.ts `seedPatch`: the marks asked are those "not spent" and not
+  // the cast's own. "The second sweep" lays a live mark of another body near a rim; here the mark near the rim
+  // is one that ends on the tick the snag is laid (the module turns it spent by the clock before any body
+  // thinks, and it lies in the state until the tick's end), and one of the cast's own.
+  const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+  const n = num(heading);
+  type Field = { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+  interface Snag { centre: Vec; u: Vec; tick: number }
+  /** One play of the card: the snags it laid. `each` is called once the card has begun and after every tick. */
+  const ride = (rider: Vec, taken?: (p: Vec) => boolean, each?: (bed: EliteBed) => void): Snag[] => {
+    const bed = makeEliteBed(eliteOf(heading));
+    const field = bed.ctx.modules.field as Field;
+    const was = field.freePlace;
+    if (taken) field.freePlace = (_s, _c, p, r) => (taken(p) ? { x: p.x + r + r, y: p.y + r + r } : p);
+    try {
+      bed.rider(rider.x, rider.y);
+      const seen = new Map<number, Snag>();
+      const note = (): void => {
+        for (const h of bed.hazards()) {
+          if (h.own['form'] !== 'patch' || seen.has(h.id) || h.shape.kind !== 'circle') continue;
+          const lock = bed.bag().lock!;
+          seen.set(h.id, { centre: { x: h.shape.x, y: h.shape.y }, u: { x: lock.ux, y: lock.uy }, tick: bed.state.clock.tick });
+        }
+        each?.(bed);
+      };
+      const at = start(bed, heading);
+      note();
+      runOut(bed, at, note);
+      return [...seen.values()];
+    } finally {
+      if (was) field.freePlace = was;
+      else delete field.freePlace;
+    }
+  };
+  const rider = { x: half(n('rangeFrom_L') + n('range_L')), y: 0 };
+  const r0 = half(n('snagDiameter_L'));
+  /** The scene: the snag as it is laid in the open, a solid on one side, and a place near the other rim. */
+  const scene = (side: number): { solid: (p: Vec) => boolean; near: Vec } => {
+    const laid = ride(rider);
+    expect(laid.length, 'in the open the last stop leaves its snag').toBe(1);
+    const open = laid[0]!;
+    const sideOf = (p: Vec): number => -(p.x - open.centre.x) * open.u.y + (p.y - open.centre.y) * open.u.x;
+    const far = r0 + half(n('snagToDamage_L'));
+    return { solid: (p) => sideOf(p) * side > r0, near: { x: open.centre.x + side * open.u.y * far, y: open.centre.y - side * open.u.x * far } };
+  };
+  /** A mark that hurts, a point's width, kept in the state from the card's first tick: laid again whenever the state has dropped it. */
+  const kept = (init: (bed: EliteBed) => Omit<Hazard, 'id'>) => {
+    let id = -1;
+    return (bed: EliteBed): void => {
+      if (!bed.state.hazards.some((h) => h.id === id)) id = addHazard(bed.state, init(bed)).id;
+    };
+  };
+  const point = (at: Vec): Pick<Hazard, 'owner' | 'attack' | 'class' | 'shape' | 'liveAt' | 'endAt' | 'once'> => ({ owner: 'enemies', attack: '', class: 'Hit', shape: { kind: 'circle', ...at, r: 0 }, liveAt: 0, endAt: NEVER, once: true });
+
+  it.each([1, -1])('a solid on side %s: a live mark of another body near the other rim leaves no snag; the same mark, ended on the tick the snag is laid, leaves it', (side) => {
+    const { solid, near } = scene(side);
+    const beside = ride(rider, solid);
+    expect(beside.length, 'beside the solid alone the snag is laid').toBe(1);
+    const other = (endAt: number) => (): Omit<Hazard, 'id'> => ({ ...point(near), endAt, ownerId: NEVER, phase: 'live', own: {} });
+    expect(ride(rider, solid, kept(other(NEVER))).length, 'the other\'s mark live').toBe(0);
+    // Laid once: live through the tick before, spent by the clock on the snag's own tick.
+    let laid = false;
+    const once = (bed: EliteBed): void => {
+      if (!laid) addHazard(bed.state, other(beside[0]!.tick)());
+      laid = true;
+    };
+    expect(ride(rider, solid, once).map((snag) => snag.tick), 'the other\'s mark spent on the tick').toEqual([beside[0]!.tick]);
+  }, LIMIT_MS);
+
+  it.each([1, -1])('a solid on side %s: a live mark of the cast\'s own near the other rim leaves the snag', (side) => {
+    const { solid, near } = scene(side);
+    // The cast's own: the Wolf's number, his card's heading and name, the hand's word, the number of the cast under way.
+    const own = (bed: EliteBed): Omit<Hazard, 'id'> => ({ ...point(near), ownerId: bed.e.id, card: heading, attack: bed.cards.find((c) => c.heading === heading)!.name, phase: 'live', own: { elite: true, cast: bed.bag().cast } });
+    expect(ride(rider, solid, kept(own)).length).toBe(1);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-second sweep: a second card that came in its first\'s stead, in a lesson\'s beat (ENEMIES-behaviours.md l.646, "cannot ... debut another unlearned move during the beat"; the lead\'s ruling of Dec 9, 2026, 8:59 PM MT, "where the first card\'s When holds, the first goes first")', () => {
+  // ../../../../src/sim/enemies/elites/play.ts `made`: "a cooldown of 0 is a card never made". ./second-card-
+  // after-first.test.ts holds the second card in the first's stead where the first's When does not hold, and
+  // the first going first where it does; ./lesson.test.ts holds the beat. Neither has the two together: the
+  // second card shown, the first never made and not to be shown in the beat, the knight where both hold. As
+  // built the body begins no card until the beat ends, and then its first.
+  /** The least range a card names, or none; and how far its own When reaches (./second-card-after-first.test.ts). */
+  const least = (heading: string): number => (eliteHas(heading, 'rangeFrom_L') ? eliteNumber(heading, 'rangeFrom_L') : 0);
+  const reach = (heading: string): number => eliteNumber(heading, eliteHas(heading, 'near_L') ? 'near_L' : 'range_L');
+
+  it('each of the cards that come in a first card\'s stead: shown at the feet with the first never made, it does not begin in the beat where the first card\'s When holds; the first begins when the beat is over', () => {
+    const held: string[] = [];
+    for (const name of [...new Set(PLAYS.map((play) => eliteOf(play.heading)))]) {
+      const bed = makeEliteBed(name);
+      const second = bed.cards.findIndex((c) => c.instead);
+      if (second < 0) continue;
+      const first = bed.cards[second]!.after!;
+      const h1 = bed.cards[first]!.heading;
+      const h2 = bed.cards[second]!.heading;
+      const beside = (off: number): void => bed.rider(bed.e.pos.x + off, bed.e.pos.y);
+      const feet = half(least(h1) + least(h2));
+      const both = half(least(h1) + Math.min(eliteNumber(h1, 'range_L'), reach(h2)));
+      const away = eliteNumber(h1, 'range_L') + reach(h2) + eliteNumber(h2, 'range_L');
+      expect(least(h1), `${h1} names a least range the second card reaches inside of`).toBeGreaterThan(least(h2));
+      const bag = bed.bag();
+      const toSecond = loopBound(bed, `${h2} begins at the feet`);
+      while (bag.card < 0) {
+        toSecond();
+        beside(feet);
+        bed.step();
+      }
+      expect(bed.cards[bag.card]!.heading, 'the card that begins at the feet, no card made before').toBe(h2);
+      const toEnd = loopBound(bed, `${h2} ends and its cooldown is over`);
+      while (bag.card >= 0 || bed.state.clock.tick < (bag.cds[second] ?? 0)) {
+        toEnd();
+        beside(bag.card >= 0 ? feet : away);
+        bed.step();
+      }
+      expect(bag.shown, `${name}: the cards he has shown`).toEqual([second]);
+      expect(bag.cds[first], `${h1} was never made`).toBe(0);
+      // The beat begins on this tick, as the director writes it (./lesson.test.ts).
+      const until = (bed.state.director.own['lessonUntil'] = bed.state.clock.tick + bed.ctx.ticks(proseNumber('lesson_beat_s'))) as number;
+      while (bed.state.clock.tick < until - 1) {
+        beside(both);
+        bed.step();
+        expect(bag.card, `${name}, tick ${bed.state.clock.tick} of the beat that ends on ${until}: no card`).toBe(-1);
+      }
+      expect(bag.cds[first], `${h1} is still never made`).toBe(0);
+      // The beat's last tick is over: where both hold, the first goes first.
+      for (const _ of [0, 1]) {
+        void _;
+        if (bag.card < 0) beside(both);
+        bed.step();
+      }
+      expect(bed.cards[bag.card]?.heading, `${name}: the card that begins when the beat is over`).toBe(h1);
+      held.push(h2);
+    }
+    expect(held.length, 'cards that come in a first card\'s stead').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-second sweep: what a line of the hand leans on', () => {
+  it('in a travelling strike the bag holds rushes alone, and every shot is a sweep that walls end', () => {
+    // ../../../../src/sim/enemies/elites/play.ts, a root in a travelling strike: "if (h && h.own['form'] ===
+    // 'rush') h.phase = 'spent'" over the bag's marks: were a mark of another form among them, the test of the
+    // form would be all that spares it ("clears the unreached mark immediately", ENEMIES-elites.md l.20). And
+    // `tick`, a loosed shot: "if (m.k === 'sweep' && m.walls === true)" ends it at a wall: were a shot no
+    // sweep, or one no wall ends, the two tests would part. No card of the 32, plain or veteran, has either:
+    // a card that does fails here, and its owner then holds what the line does of it.
+    let shots = 0;
+    let strikes = 0;
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        start(bed, play.heading);
+        const bound = loopBound(bed, `the end of ${play.heading}`);
+        while (bed.bag().card >= 0 || bed.bag().later.length > 0) {
+          bound();
+          bed.step();
+          const bag = bed.bag();
+          for (const h of bed.hazards()) {
+            if (h.own['form'] !== 'shot') continue;
+            shots += 1;
+            const m = h.own['m'] as unknown as { k: string; walls?: boolean };
+            expect({ k: m.k, walls: m.walls }, `${play.heading}: a shot`).toEqual({ k: 'sweep', walls: true });
+          }
+          if (bag.card < 0 || bag.st !== 'strike' || bed.cards[bag.card]!.acts[bag.act]!.rush <= 0) continue;
+          strikes += 1;
+          const forms = bag.hz.map((rec) => bed.state.hazards.find((h) => h.id === rec.id)?.own['form']);
+          expect(forms, `${play.heading}, tick ${bed.state.clock.tick}: the bag's marks in a travelling strike`).toEqual(forms.map(() => 'rush'));
+        }
+      }
+    }
+    expect(shots).toBeGreaterThan(0);
+    expect(strikes).toBeGreaterThan(0);
   }, LIMIT_MS);
 });
