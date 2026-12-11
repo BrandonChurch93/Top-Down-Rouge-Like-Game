@@ -614,6 +614,35 @@ export interface WorldItem {
    */
   readonly keptUntil?: number | undefined;
   /**
+   * kind shape, on a shape the scene lists TWICE (kit/REQUESTS.md R192; the lead's ruling of Dec 6, 2026,
+   * 4:07 AM MT on the effects' painter's request of 4:04 AM MT; the scene builder's ask of Dec 10, 2026,
+   * 11:55 PM MT, by the lead's sc199). R192: "The scene lists the Pyre Nova's ring twice, once under the
+   * bodies and the knight and once over them, with a word that tells the two, as R123 lists a hazard's line
+   * twice; the painter lays the far half on the under item and the near half on the over one".
+   * The FIRST listing lies under the bodies and the knight and says no word; the SECOND lies over them,
+   * where the kind lay before the word, and on it, and on it alone, `over` is true.
+   * The second item is the first with this word: every field of the shape stands on it as on the first,
+   * the same `id` and the same numbers of the same picture (its places and sizes, `look`, `form`, `t`,
+   * `value`, `shape`, `state`, `endAt`, `keptUntil`), so a painter keeps no memory of the first to paint
+   * the second. A painter that keeps a thing by an item's `id` tells the two by the word.
+   * What of the shape is laid on the under item and what on the over one is the painter's (R192 names the
+   * far half and the near half of the Pyre Nova's ring); the word says only which of the two an item is.
+   * Absent: on the first listing, on a shape listed once (it lies over the bodies and is laid whole, as
+   * before the word), and on every other kind; there is no false. Which shapes are listed twice, in which
+   * pictures, and where under the bodies the first lies among the things there, is the scene's to say by
+   * the ruling. A painter of the kind shape reads the word from the rev that lists a second item: one that
+   * does not would lay the whole shape twice, under the bodies and over them.
+   * Not the word `line`: that one is the hazard's, the pale edge alone of a mark listed once more; this one
+   * names no part of the shape.
+   * Written by the scene from the rev that lists a second item; before it no shape says one. A reader
+   * reads it and never writes it.
+   * PICK (the scene builder's two offers: this word, or `line` widened to the kind; the lead's ct77: an
+   * additive word is the contract builder's pick, one that changes a word waits for the lead's yes): a
+   * word of its own, so that no sentence of `line` moves and no painter of a hazard reads a new meaning.
+   * To undo: the key and the clause; the scene then lists such a shape once, over the bodies.
+   */
+  readonly over?: true | undefined;
+  /**
    * kinds hazard and warning: the kind of the printed footprint the mark is drawn from, as the rules' contract
    * says it (src/sim/contract/types.ts, Hazard.mark, H7: `cone`, `lane`, `ring`, `boltLine`, `fissure`,
    * `clamp`, `stampede`); the item's places and sizes are then that footprint's, not the shape that hurts.
