@@ -4,6 +4,28 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R161, THE LEG OF THE RUNNER'S KNIVES (sc199; written Dec 10, 2026, 11:53 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 8326dd533545dbb7164037acbe4e52f3f7c8950d, on agent/scene-dead.
+RED 3fdaf56485feafac745207f8d23f0d18c2a235ff; CURE 3344a9e1ed10b8cd8c289466fb548f8e94646543.
+
+- THE ROW. kit/REQUESTS.md l.177, R161: the scene lists a burst of the look flick_leg; the hand at his place on the leg's first tick. What the item says: src/world/effects/strays.ts, StrayItem.
+- THE FAULT. No list of the scene held the item. RED: tests/scenes/level/flick-leg.test.ts 3 failed, 2 passed of 5.
+- THE CURE. src/scenes/level/flick-leg.ts (new: the names l.21 to l.27, flickTold l.36, flickLegHalfWide l.51, class FlickLegs l.69). src/scenes/level/model.ts at 3344a9e1: l.42 (import), l.1038 (the keeper), l.1313 (reset), l.1787 (told on every tick), l.5478 to l.5484 (listed).
+- THE READINGS OF fight.own. Under RUNNER_KEY: attack, phase, until, knives[0].x0, knives[0].y0, by name, with the boss roles' builder's yes of 11:41 PM MT (his J2) and his three guards: no bag before the role's first step; the knives read while the phase is tell alone; no leg where another attack takes the flick's place. The test's first case holds the names against runnerOwn.
+- THE PAINTER'S COUNT, read and not typed: src/world/effects/index.ts, flickLegTicks. The knife's breadth: kit card R2, Tell, wide_L, read by name from src/data, halved.
+- MEASURED OF THE RULES (a probe, removed): the scene sees the phase tell up to the tick before `until` and the phase strike on the tick `until`, where the hazard is live and its mouth written.
+- PICK 1. The leg is listed on the tell's last ticks, as many as the painter counts, and not on the tick of the release, where the rules' shot stands at the root; its share is 0 on its first tick and below 1 on its last. Reason: src/world/effects/index.ts, flickLegTicks, says "the last ticks of the tell". To undo: flick-leg.ts, shown, the bound below the release.
+- PICK 2. A tell that ends early ends the leg on that tick. To undo: flick-leg.ts, tick.
+- PICK 3. A leg first seen after its first tick takes the hand of the tick it is first seen. To undo: list none then.
+- PICK 4. NO STAND-IN: listed where a painter answers for the look alone. To undo: model.ts, the reading of lookFor in the block of l.5478.
+- PICK 5. Its place in the order: over every body, after the keg in the air. Reason: R161 names no place; a shot in flight lies over the bodies. To undo: move the block.
+- PICK 6. The share runs by the rules' clock, not the marks': while the world stands the leg stands. To undo: make it a mark (add).
+- MEASURED. flick-leg.test.ts 5 passed of 5. tests/scenes with the files outside it that name SceneModel or the two looks: 314 files passed, 2 skipped, 1 failed (volley-burst-kept.test.ts, the red whose cure waits on its row); 2035 tests passed, 1 failed, 2 expected fail, 17 skipped. tsc 0.
+- NOT RUN. The whole test list, the build, any picture (the narrowed seat).
+- MANIFEST, stored rides, pictures. None moves.
+- WHAT A PLAYER SEES. In the last quarter second of the Fox's Knife Flick warning his knives leave the place he stood and reach the point the three warned lines start from, just as the knives fly. The look is the effects' painter's; no picture was made here.
+
 ## R162, THE CAMP LOOTER'S STRAY COINS; AND THE RED OF WILDFIRE VOLLEY'S BURST (sc199, sc203; written Dec 10, 2026, 11:33 PM MT)
 
 Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over f5bd8b892d3da55478f3c42ab2a089713fa13ab8, on agent/scene-dead.
@@ -11,7 +33,7 @@ RED (the Volley) 092222454e43576a7fadf951a9c328014718e23f; RED (R162) a6184334eb
 
 - THE ROW. kit/REQUESTS.md l.178, R162: the scene lists a burst of the look coin_stray. What the item says: src/world/effects/strays.ts, StrayItem.
 - THE FAULT. No list of the scene held the item. RED: tests/scenes/level/stray-coins.test.ts 4 failed, 1 passed of 5.
-- THE CURE. src/scenes/level/stray-coins.ts (new: the names l.19 to l.24, burstLeft l.31, class StrayCoins l.52). src/scenes/level/model.ts l.41 (import), l.1035 (the keeper), l.1309 (reset), l.1775 (a mark made at each drop), l.4276 (listed, the last thing before the gems), l.5467 and l.7159 (kept out of the other passes), l.7035 and l.7040 (the two readings).
+- THE CURE. src/scenes/level/stray-coins.ts (new: the names l.19 to l.24, burstLeft l.31, class StrayCoins l.52). src/scenes/level/model.ts at 72d5dd0c: l.41 (import), l.1035 (the keeper), l.1309 (reset), l.1775 (a mark made at each drop), l.4276 (listed, the last thing before the gems), l.5467 and l.7159 (kept out of the other passes), l.7035 and l.7040 (the two readings).
 - THE READING OF Enemy.ai. The bag `plunderer`, its number `burstUntil`, by name, with the enemies' builder's yes of 10:33 PM MT. The test's first case holds both names against playOf (src/sim/enemies/plunderer.ts l.25, l.27).
 - THE PAINTER'S COUNTS, read and not typed: src/world/effects/index.ts l.625 (the drop ticks), l.630 (the life).
 - PICK 1. The ticks spent of a burst are what was left at its beginning less what is left now, both off the rules' bag: a freeze holds the count, and a burst first seen half spent drops the coins of the ticks seen. Reason: no clock of the scene's own beside the rules'. To undo: count the scene's ticks since the beginning (stray-coins.ts, tick).
