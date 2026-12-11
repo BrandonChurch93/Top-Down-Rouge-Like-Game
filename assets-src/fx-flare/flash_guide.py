@@ -57,13 +57,22 @@ WHAT THE GUIDE LEAVES OPEN, AND THIS TOOL'S PICK FOR EACH (each a term of the to
        field is over a quarter of the field the SCREEN makes a large transition on that picture; a large flash is a pair of opposing
        large transitions, and more than OVER of them in a one-second period is over the bar.
   e. THE FIELD is the guide's rectangle, 341 wide and 256 high in CSS px, never turned with the phone, laid wherever it holds the most.
-  f. RED. Counted by the block's state (6). Where no block's state is ever a saturated red no red flash is possible by the block; the
-     record then says so, with the most px of saturated red on one picture. Where a block's state is, the record says RED NOT COUNTED.
+  f. RED. Counted by the block's state (6): its share R / (R + G + B) of the mean linear R, G, B, and its place in the CIE 1976 UCS
+     diagram, u' = 4X / (X + 15Y + 3Z), v' = 9Y / (X + 15Y + 3Z), X, Y, Z from linear R, G, B by the sRGB matrix (STATED: the standard's
+     own, IEC 61966-2-1, not read at its source here; its Y row is the guide's 5). A block makes a RED TRANSITION on the picture where
+     its state stands more than RED_UCS from the state it last settled in and one of the two is a saturated red; it then settles in the
+     new state (and settles anew, with no transition, where it has moved as far and neither is a saturated red). A red flash is a
+     whole pair (c); the area is counted BY THE PLACE (d). A state darker than DARK in every channel has no colour to measure and is
+     never a saturated red (this tool's pick: under it the share is the noise of the last bit).
   g. THE DISTANCE. The plan names no distance of the eye. The record says, by 9 and the plan's own mm a L and px a L of the window, the
      distance of the eye from which on the whole area of the worst second, laid in one field, is under a quarter of the field: nearer
      than that the guide's area may be passed; the guide's own carry (8) stands beside it.
+  h. THE STRETCH. A whole ride is some 47,000 pictures; the measure takes STRETCH_STEPS steps in a row of it, those on which the rules
+     reported the most events (src/world/effects/dev/dev.ts, busiest): chosen by the ride, by no eye. What lies outside is NOT MEASURED.
 
 HOW TO RUN IT
+  A whole ride at one window, every step below in its order (assets-src/fx-flare/flash_guide_ride.sh):
+    sh assets-src/fx-flare/flash_guide_ride.sh <wide|ipad|phoneUpright|phoneSideways> <the stored ride>
   The effects' dev page reads each drawn picture back in the page (src/world/effects/dev/still.mjs --guide; dev.ts, guideBlocks):
     node src/world/effects/dev/still.mjs --windows wide --packed public/assets --out out/work/guide --replay <ride> --busiest 180
     node src/world/effects/dev/still.mjs --windows wide --packed public/assets --out out/work/guide --replay <ride> --guide <step>:180 \
@@ -96,10 +105,15 @@ OVER = 3                                 # 1, 2
 FIELD_CSS = (341, 256)                   # 7, 8
 QUARTER = 0.25                           # 2
 RED_SHARE = 0.8                          # 6
+RED_UCS = 0.2                            # 6
 FIELD_RAD = (0.1745, 0.1309)             # 9
 # the tool's own picks
 BLOCK_CSS = 10                           # a
 COARSER = (2, 6)                         # a: the same counts at blocks so many times as wide
+DARK = 1 / 255 / SLOPE                   # f: one step of a byte, linear
+STRETCH_STEPS = 180                      # h: the steps in a row measured of a ride, the busiest by the rules' events
+CONTROL_EVERY = 60                       # the control: every so many-th picture stored as a PNG too
+XYZ = ((0.4124, 0.3576, 0.1805), LUM, (0.0193, 0.1192, 0.9505))   # f: STATED, the sRGB matrix; its middle row is the guide's 5
 WINDOWS = {'wide': 'the computer', 'ipad': 'the iPad', 'phoneUpright': 'the upright phone', 'phoneSideways': 'the sideways phone'}
 LINE = ('Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a '
         'copyright line before Brandon\'s word in writing.')
@@ -294,6 +308,45 @@ def count(L, per_s, block, fw, fh, safe, scale):
             'mostPxOfOneMomentInOneField': most_moment, 'largeTransitions': len(big), 'largeFlashesInASecond': large_flashes}
 
 
+def red_transitions(S):
+    """By picture and block: 1 where the block makes a red transition (f of the picks), else 0."""
+    R, G, B = S[..., 0].astype(np.float64), S[..., 1].astype(np.float64), S[..., 2].astype(np.float64)
+    X, Y, Z = (m[0] * R + m[1] * G + m[2] * B for m in XYZ)
+    d = X + 15 * Y + 3 * Z
+    lit = np.maximum(np.maximum(R, G), B) >= DARK
+    dd = np.where(lit, d, 1.0)
+    u, v = np.where(lit, 4 * X / dd, 0.0), np.where(lit, 9 * Y / dd, 0.0)
+    red = lit & (R / np.where(lit, R + G + B, 1.0) >= RED_SHARE)
+    tr = np.zeros(R.shape, np.int8)
+    au, av, ared, alit = u[0].copy(), v[0].copy(), red[0].copy(), lit[0].copy()
+    for t in range(1, R.shape[0]):
+        far = lit[t] & alit & (np.hypot(u[t] - au, v[t] - av) > RED_UCS)
+        tr[t][far & (red[t] | ared)] = 1
+        settle = far | (lit[t] & ~alit)
+        au, av = np.where(settle, u[t], au), np.where(settle, v[t], av)
+        ared, alit = np.where(settle, red[t], ared), alit | lit[t]
+    return tr, red
+
+
+def count_red(S, per_s, block, fw, fh, scale):
+    tr, red = red_transitions(S)
+    n, rows, cols = tr.shape
+    c = np.concatenate([np.zeros((1, rows, cols), np.int32), tr.astype(np.int32).cumsum(0)])
+    starts = max(1, n - per_s + 1)
+    flashes = (c[per_s:per_s + starts] - c[:starts]) // 2 if n >= per_s else (c[-1:] - c[:1]) // 2
+    over = flashes > OVER
+    px_all = over.sum((1, 2)) * block * block
+    in_field, at = 0, 0
+    for s in np.argsort(-px_all):
+        if px_all[s] <= in_field:
+            break
+        got = most_in_field(over[s], block, fw, fh, scale)
+        if got > in_field:
+            in_field, at = got, int(s)
+    return {'states': int(red.sum()), 'transitions': int(tr.sum()), 'mostFlashes': int(flashes.max()), 'pxOverInOneSecond': int(px_all.max()),
+            'pxOverInOneSecondInOneField': in_field, 'thatSecond': at}
+
+
 def coarser(S, k):
     n, rows, cols, _ = S.shape
     r, c = rows // k, cols // k
@@ -312,8 +365,8 @@ def measure(a):
         'U': 'https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html',
         'G': 'https://www.w3.org/WAI/WCAG22/Techniques/general/G176'},
         'terms': {'changeOfRelativeLuminance': CHANGE, 'theDarkerStateBelow': DARKER_BELOW, 'flashesInASecondOver': OVER, 'fieldCssPx': FIELD_CSS,
-                  'shareOfTheField': QUARTER, 'safeAreaCssPx2': round(FIELD_CSS[0] * FIELD_CSS[1] * QUARTER), 'saturatedRedShare': RED_SHARE,
-                  'blockCssPx': BLOCK_CSS, 'stepsInASecond_byName_sim_step_hz': per_s},
+                  'shareOfTheField': QUARTER, 'safeAreaCssPx2': round(FIELD_CSS[0] * FIELD_CSS[1] * QUARTER), 'saturatedRedShare': RED_SHARE, 'redDifferenceInTheUcsDiagramOver': RED_UCS,
+                  'blockCssPx': BLOCK_CSS, 'stretchSteps': STRETCH_STEPS, 'stepsInASecond_byName_sim_step_hz': per_s},
         'window': a.window, 'main': a.main, 'head': a.head, 'words': {}}
     for word in a.words.split(','):
         facts, S, w = load(folder, word, a.window)
@@ -322,8 +375,8 @@ def measure(a):
         safe = round(fw * fh * QUARTER)
         n = S.shape[0]
         got = count(lum(S), per_s, block, fw, fh, safe, scale)
-        share = S[..., 0] / np.maximum(S[..., :3].sum(-1), 1e-12)
-        red_states = int(((share >= RED_SHARE) & (S[..., 0] > 0)).sum())
+        rd = count_red(S, per_s, block, fw, fh, scale)
+        red_states = rd['states']
         css = scale * scale
         m = {
             'replay': facts.get('replay'), 'rideAs': facts.get('rideAs'), 'flashing': facts.get('flashing'), 'sceneReduce': facts.get('sceneReduce'),
@@ -344,11 +397,15 @@ def measure(a):
                 'shareOfTheSafeArea': round(got['mostPxOfOneMomentInOneField'] / safe, 3),
                 'largeTransitions': got['largeTransitions'], 'mostLargeFlashesInAOneSecondPeriod': got['largeFlashesInASecond'],
                 'over': bool(got['largeFlashesInASecond'] > OVER)},
-            'red': {'blockStatesOfSaturatedRed': red_states, 'mostPxOfSaturatedRedOnOnePicture': int(S[..., 3].sum((1, 2)).max()),
-                    'redFlashes': 'none possible by the block: no state of any block is a saturated red' if red_states == 0 else 'RED NOT COUNTED'},
+            'red': {'blockStatesOfSaturatedRed': rd['states'], 'mostPxOfSaturatedRedOnOnePicture': int(S[..., 3].sum((1, 2)).max()),
+                    'redTransitions': rd['transitions'], 'mostRedFlashesOfABlockInAOneSecondPeriod': rd['mostFlashes'],
+                    'pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond': rd['pxOverInOneSecond'],
+                    'thatWithinOneField_px': rd['pxOverInOneSecondInOneField'],
+                    'shareOfTheSafeArea': round(rd['pxOverInOneSecondInOneField'] / safe, 3),
+                    'over': bool(rd['pxOverInOneSecondInOneField'] > safe)},
             'atCoarserBlocks': {},
         }
-        m['overTheGuidesBar'] = bool(m['byThePlace']['over'] or m['byTheMoment']['over'])
+        m['overTheGuidesBar'] = bool(m['byThePlace']['over'] or m['byTheMoment']['over'] or m['red']['over'])
         if w['mmPerPx']:
             area_mm2 = got['pxOverInOneSecond'] * w['mmPerPx'] ** 2
             m['byTheScreenAndTheEye'] = {'mmPerPx_fromThePlan': round(w['mmPerPx'], 4), 'planLine': w['planLine'],
@@ -363,7 +420,7 @@ def measure(a):
         print(f'{a.window} {word}: most flashes {m["mostFlashesOfABlockInAOneSecondPeriod"]}; place: {b["pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond"]} px in one second, '
               f'{b["thatWithinOneField_px"]} px in one field = {b["thatWithinOneField_cssPx2"]} css px2 = {b["shareOfTheSafeArea"]} of the safe area (step {b["thatSecondBeginsAtStep"]}); '
               f'moment: {m["byTheMoment"]["shareOfTheSafeArea"]} of the safe area, large transitions {m["byTheMoment"]["largeTransitions"]}; '
-              f'red states {red_states}, red px {m["red"]["mostPxOfSaturatedRedOnOnePicture"]}; eye {m.get("byTheScreenAndTheEye", {}).get("underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm")} mm; '
+              f'red: states {red_states}, transitions {rd["transitions"]}, most flashes {rd["mostFlashes"]}, {m["red"]["shareOfTheSafeArea"]} of the safe area; eye {m.get("byTheScreenAndTheEye", {}).get("underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm")} mm; '
               f'coarser {json.dumps(m["atCoarserBlocks"])}; OVER {m["overTheGuidesBar"]}', flush=True)
     if a.record:
         out = Path(a.record) if Path(a.record).is_absolute() else ROOT / a.record
@@ -415,13 +472,25 @@ def selftest(a):
     g = count(L, 60, BLOCK_CSS, FIELD_CSS[0], FIELD_CSS[1], round(FIELD_CSS[0] * FIELD_CSS[1] * QUARTER), 1)
     if g['mostFlashes'] != 4 or g['largeFlashesInASecond'] != 4 or g['pxOverInOneSecondInOneField'] <= round(FIELD_CSS[0] * FIELD_CSS[1] * QUARTER):
         die(f'selftest: the flashing picture: {g["mostFlashes"]} flashes, {g["largeFlashesInASecond"]} large flashes')
+    # a square between grey and a saturated red four times in a second: four red flashes; between two reds that stand close: none
+    S = np.zeros((120, 30, 40, 4), np.float32)
+    S[..., :3] = 0.2
+    for k in range(4):
+        S[10 + 12 * k:16 + 12 * k, 10:13, 10:13, :3] = (0.5, 0.02, 0.02)
+        S[10 + 12 * k:16 + 12 * k, 20:23, 10:13, :3] = (0.5, 0.2, 0.2)
+    S[:, 2:5, 30:33, :3] = (0.5, 0.02, 0.02)
+    S[10:16, 2:5, 30:33, :3] = (0.6, 0.03, 0.02)
+    g = count_red(S, 60, BLOCK_CSS, FIELD_CSS[0], FIELD_CSS[1], 1)
+    if g['mostFlashes'] != 4 or g['transitions'] != 8 * 9 or g['pxOverInOneSecondInOneField'] != 9 * BLOCK_CSS * BLOCK_CSS:
+        die(f'selftest: the red square: {g["mostFlashes"]} red flashes, {g["transitions"]} red transitions, {g["pxOverInOneSecondInOneField"]} px')
     print('flash guide: selftest: the hand-made plots, fields and pictures are counted as the guide\'s words give them', flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('stage', choices=('reduce', 'control', 'measure', 'selftest'))
+    ap.add_argument('stage', choices=('reduce', 'control', 'measure', 'selftest', 'terms'))
     ap.add_argument('--folder')
+    ap.add_argument('--term', choices=('BLOCK_CSS', 'STRETCH_STEPS', 'CONTROL_EVERY'))
     ap.add_argument('--window', choices=tuple(WINDOWS))
     ap.add_argument('--word')
     ap.add_argument('--words')
@@ -430,7 +499,7 @@ def main():
     ap.add_argument('--main')
     ap.add_argument('--head')
     a = ap.parse_args()
-    {'reduce': reduce, 'control': control, 'measure': measure, 'selftest': selftest}[a.stage](a)
+    {'reduce': reduce, 'control': control, 'measure': measure, 'selftest': selftest, 'terms': lambda a: print(globals()[a.term])}[a.stage](a)
 
 
 if __name__ == '__main__':
