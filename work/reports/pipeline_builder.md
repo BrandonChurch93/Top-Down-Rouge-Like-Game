@@ -2,7 +2,7 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
-## Dec 11, 2026, 1:15 AM MT: the first load on a slow line, read for rows O1666 and O3017: the 277 files before the first ride, row by row. No build, no file of src touched, no cure.
+## Dec 11, 2026, 1:07 AM MT (the commit's own time; first headed 1:15 AM MT, a stamp not read from the clock): the first load on a slow line, read for rows O1666 and O3017: the 277 files before the first ride, row by row. No build, no file of src touched, no cure.
 
 **Why.** STATED (the lead's pb60 of 12:27 AM MT and pb62 of 1:06 AM MT): one read, as one table, of which files the loader asks before the ride of LA1.1 begins, by which line, which of them the ride draws in its first minute, the bytes of each lot and the owner a cure would touch; the row-by-row file on this record line, not in main.
 
@@ -14,7 +14,9 @@ Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = n
 
 **READ, not run.** Every line in the column asked_by; the screens of the first minute beyond the hands; the owners. UNKNOWN: which cards of the 42 the first hands show (not counted); any other window; the spread of a second run (one run alone).
 
-## Dec 11, 2026, 12:35 AM MT: a caught Runner's war chest opened first in a first run is asked by exact rules D2, not by the ride's luck; three reads of rows (O1254, O3002) beside it. The data set does not move.
+**Added 1:22 AM MT (clock read), for the 5 groups of la1 not drawn in the first minute (7,283,138 B).** STATED (the riders' builder's mail of 1:15 AM MT, MEASURED by him on main caf5e0f3, 12 rides of LA1.1 on a fresh save): the first elite arrives at 90 s and is `enemy_la1_ironclad_captain` (12 of 12; la1-23, 1,377,874 B); `enemy_la1_boar_raider` as an elite first at 180 s (la1-6, 1,499,450 B); `enemy_la1_gargoyle_hound` as an elite first at 375 s (la1-18, 864,684 B). READ (src/data/levels.json): the giant falls due at 300 s (la1-20, 1,685,060 B), the last boss at 600 s (la1-28, 1,856,070 B). So none of the 5 is drawn in the first minute and the first is due 90 s in. A slip of mine: the stamps I wrote between about 12:35 AM and 1:15 AM MT were not read from the clock and ran ahead of it; the two headings are set to their commits' times; no figure moved.
+
+## Dec 11, 2026, 12:29 AM MT (the commit's own time; first headed 12:35 AM MT, a stamp not read from the clock): a caught Runner's war chest opened first in a first run is asked by exact rules D2, not by the ride's luck; three reads of rows (O1254, O3002) beside it. The data set does not move.
 
 **Why.** STATED (the enemies' builder's mail of 12:00 AM MT, Dec 11; the lead's pb59 of 12:06 AM MT): tests/data/caught-runner-in-play.test.ts is red at l.237 on the enemies' builder's b00cf5153156383c28cbb89c5343ff1ed3133a25; "a read first: say whether it asks a ride's luck as a rule, or a line of the plan that the enemies builders b00cf515 truly breaks; turn it only in the first case, tests alone, on your own line."
 
