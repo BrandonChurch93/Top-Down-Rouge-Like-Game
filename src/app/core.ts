@@ -1813,7 +1813,13 @@ export function createCore(options: CoreOptions): Core {
     if (ui.controllerLost) {
       // I5: "Consume that action, flush steering": the press clears the prompt and nothing else, and what was
       // steered or faced before it is not carried into the ride.
-      if (control === 'run.ctrl.lost_resume') { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; return 'screen'; }
+      // A FRESH BACK CLEARS IT TOO, AND IS NOT SENT ON (game-plan/GAME-PLAN-exact-rules.md l.189, the Back table:
+      // "Controller lost | Previously visible in-run screen | The first fresh available Back input only clears
+      // this interruption; it is not forwarded"; game-plan/SCREENS-run.md l.1175: "Back (`Escape`, controller
+      // `B`, Back arrow, Android Back) clears the interruption cleanly and returns to the underlying screen
+      // without leaking a second Back action into Pause or menus"). The keys' taker sends Escape, the
+      // controller's Start and its B here as BACK (src/app/inputs/intents.ts `takeIntent`).
+      if (control === 'run.ctrl.lost_resume' || control === BACK) { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; return 'screen'; }
       return 'none';
     }
     if (run.pause !== null) {
