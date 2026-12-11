@@ -9,6 +9,7 @@ import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { layLights } from '../change-light';
+import { layNameRooms } from '../choice-name-room';
 import { layPlainRule } from '../plain-rule';
 import { layPointedRules } from '../pointed-rule';
 import { hasWords, nameOf } from '../words';
@@ -91,6 +92,9 @@ export function titleKey(changes: readonly Change[]): string {
 }
 
 const isCard = (el: LayoutElement): boolean => el.name.startsWith('card ');
+/** The badge of a card: the word that says the kind of its change. */
+const KEY_BADGE = 'run.chest.choice_badge_';
+const isBadge = (el: LayoutElement): boolean => el.text_key?.startsWith(KEY_BADGE) === true;
 /** How the files name the cue of the mount's stage on a card. */
 const CUE = 'mount cue';
 const put = (el: LayoutElement, line: Line): void => { el.text_key = line.key; el.vars = { ...line.vars }; };
@@ -113,7 +117,7 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
       if (inner.picture !== undefined) { inner.picture = inner.picture.replace(/[^/]+(?=\.\w+$)/, change.into); delete inner.crop; }
       if (inner.name_id !== undefined) setText(inner, changeName(change));
       else if (inner.text_key === undefined) continue;
-      else if (inner.text_key.startsWith('run.chest.choice_badge_')) inner.text_key = `run.chest.choice_badge_${change.kind}`;
+      else if (isBadge(inner)) inner.text_key = `${KEY_BADGE}${change.kind}`;
       else if (inner.text_key.startsWith('run.chest.choice_uses_')) put(inner, usesLine(change));
       else if (/^card\.(evolved|fusion)\..+\.desc$/.test(inner.text_key)) { if (does === null) inner.hidden = true; else inner.text_key = does; }
       else if (KEY_CLOSES.includes(inner.text_key)) {
@@ -140,7 +144,7 @@ function dressSample(card: LayoutElement): void {
   layLights(card, (picture) => !isCue(picture));
 }
 
-export const bind: Binder = (elements, { state }) => {
+export const bind: Binder = (elements, { state, file }) => {
   // The rule under the title (the look sample's line 145): the files lay it by code, two hair lines and a
   // diamond; it is the kit's pointed rule, arm, star, arm mirrored, in the same box (src/ui/pointed-rule.ts).
   // Laid before all else, so that a file shown with no run on hand wears it too.
@@ -176,6 +180,8 @@ export const bind: Binder = (elements, { state }) => {
     layLights(card);
     card.control = `card:${at}`;
   }
+  // The name of a card takes the lines its own words tell (row O2912; src/ui/choice-name-room.ts).
+  layNameRooms(elements, file, isCard, isBadge);
   // The new names are given last, so that a file's own two names of one card were still told apart above.
   for (const card of [...each(elements)].filter(isCard)) {
     const at = place.get(card.name);
