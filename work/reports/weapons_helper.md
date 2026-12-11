@@ -97,6 +97,25 @@ mutation.ts (`tests/sim/weapons-sweep/mutation-edges.test.ts`):
 | 620 | Blight: the spread's circle is the spread times G |
 | 643 | no Holy line, no heal |
 
+### The four places of the wall, ridden again against the five wall files (6:19 PM)
+
+My rule of the fast list left out every file that imports wall_bed. Five of those are quick (MEASURED on the
+head: longbow_wall, the_wild_hunt_wall, cinder_hatchets_wall, rime_glaive_wall, foe_at_wall: 48 passed,
+14 s), so the four places of `wallStop` were ridden against them, each change alone, src put back and
+compared after each (`/tmp/sweep/wall4.sh`):
+
+| line | sign | against the five wall files |
+|---|---|---|
+| 238 | `===` to `!==` | CAUGHT: 27 of 48 red |
+| 250 | `+` to `-` | CAUGHT: 2 of 48 red |
+| 250 | `*` to `/` | STOOD: 48 of 48 green |
+| 253 | `+` to `-` | CAUGHT: 4 of 48 red |
+
+So three of the nine places of frame.ts were held already by a file outside my fast list, and are now held
+twice; l.250 `*` to `/` stood against those too. The other slow files (the loop beds) were not ridden
+against any change: the count "stood" is against the fast list, as the lead asked, and is an upper bound of
+the places that no test of the folder holds.
+
 ### A fault of the game
 
 None found: at every one of the 27 places the head is right by the plan's word and by the code's own
