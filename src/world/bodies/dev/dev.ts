@@ -1796,6 +1796,8 @@ const row = new Container();
 type StripMoment = ({ hook: number } | { walk: number } | { burst: number } | { idle: number } | { arrival: number } | { hit: number } | { death: number }) & {
   /** The body is frozen at this moment (the item carries `stunned`); the word of the player's `flashing` handed with it. */
   frozen?: boolean; flashing?: string;
+  /** The way the body goes at this moment, the item's `moveAngle` (../big/way.ts, wayOf); absent: it says none. */
+  way?: number;
 };
 /** What a strip's sink hands beside the width: the window's height and its cap row, as the scene's does (kit/REQUESTS.md R77). */
 interface StripWindow { widthPx: number; heightPx?: number; capRow?: WorldSink['capRow'] }
@@ -1947,7 +1949,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         if (HEAD_LAYER.test(name)) { const p = pageInfo(name); if (p) heads.push({ name, shiftL: [(p.ax - ax) * p.wL, (p.ay - ay) * p.hL] }); }
       },
     };
-    const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: (flash ? FLAG.flash : 0) | (m.frozen === true ? FLAG.stunned : 0), ...at } as WorldItem;
+    const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: (flash ? FLAG.flash : 0) | (m.frozen === true ? FLAG.stunned : 0), ...at, ...(m.way !== undefined ? { moveAngle: m.way } : {}) } as WorldItem;
     if (m.frozen === true && !frozenOf(item)) throw new Error('the strip asked a frozen body and the painter would not hold it one');
     (veteran ? b.veteran! : b.real)(item, worded(sink));
   });

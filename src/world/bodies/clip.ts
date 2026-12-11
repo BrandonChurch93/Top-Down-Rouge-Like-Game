@@ -14,6 +14,7 @@ import type { BodyOfPlan, CardTicks, ClipTable, CodeMotion } from './plan';
 import { cardTicks, codeMotionOfRegular, gaitSpeedL, regularClipTable, stepHz, sweepClipTable } from './plan';
 import { ticksOf } from '../../sim/contract/ticks';
 import { enemyCardNumber } from '../../data/index';
+import { leanOf } from './big/way';
 
 export type ClipName = 'move' | 'idle' | 'arrival' | 'windup' | 'strike' | 'recovery' | 'hit' | 'death';
 
@@ -222,6 +223,11 @@ export interface Moment {
    * in one key with no motion of the code's until it thaws or dies. Absent: it is not.
    */
   readonly held?: boolean | undefined;
+  /**
+   * The way it goes on the ground this tick, in radians as the item's `angle` is (the item's `moveAngle`, read
+   * by `wayOf` of ./big/way.ts). Absent: it says none, and a walk leans as it did before the way was told.
+   */
+  readonly way?: number | undefined;
 }
 
 /** A pose: the key to show and what the code adds. */
@@ -296,6 +302,20 @@ const BREATH_SHARE = 1 / 2;
 const PLANTED_BOB_SHARE = 0;
 /** The lean of a walking body toward where it goes: half the limit. PICK (ENEMIES-animation.md l.29). */
 const WALK_LEAN_SHARE = 1 / 2;
+/**
+ * THE SHARE OF ITS WALK'S LEAN A REGULAR BODY SHOWS GOING ITS WAY: the rule of the big bodies (./big/way.ts,
+ * `leanOf`; row O2633 of work/OWED.md, the lead's ruling gp173 of Dec 10, 2026, 2:14 PM MT), read here and not
+ * written a second time: the whole lean going straight down the screen, none on a level way (the mirror alone
+ * tells the side), the whole lean backward going straight up. Never above the lean it had, so no top stands
+ * higher than its law (./top.ts).
+ * PICK (a moment that says no way: a proof's still, a top's measure, a tree whose scene writes none): the WHOLE
+ * lean, as before the way was told. The big bodies' pick is no lean (./big/way.ts l.21); here the walk with no
+ * way is the measure the tops and the stored proofs were made by, and in the game a body that walks always says
+ * its way (src/scenes/level/model.ts l.4756). To undo: answer `leanOf(way)` for every way, none included.
+ */
+function walkLeanShare(way: number | undefined): number {
+  return way === undefined ? 1 : leanOf(way);
+}
 /** How deep the tell crouches at its loaded pose, and what is left of the limit for the tremble. PICK (l.47, l.72). */
 const LOAD_SHARE = 3 / 4;
 const TREMBLE_SHARE = 1 - LOAD_SHARE;
@@ -571,7 +591,7 @@ function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
   // (a body in a burst plays the same keys by the faster gait's clock: BodyClips.burst)
   const c = clips.burst !== undefined && at.speed !== undefined && at.speed > clips.burst.aboveL ? clips.burst.clip : clips.move, t = phased(now, at.id, c.ticks);
   // (the loop's own name is the frame's: a sweep's bird moves on its strike's loop, sweepClipsOf)
-  return { clip: c.name, key: keyAt(c, t), t, squash: sq * (clips.planted ? PLANTED_BOB_SHARE : BREATH_SHARE) * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+  return { clip: c.name, key: keyAt(c, t), t, squash: sq * (clips.planted ? PLANTED_BOB_SHARE : BREATH_SHARE) * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE * walkLeanShare(at.way), alpha: 1 };
 }
 
 /** The name of a pose's frame within its part: `<clip>-<key from 1>`. */

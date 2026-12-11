@@ -66,6 +66,9 @@
 //   --tell                 with --play: the card's stills stop at the release (a part with no key of the strike)
 //   --cell 2.4             with --play: the least width of a still in L (a strike that reaches past the page's cell)
 //   --clips walk,idle      with --play: only those of its clips (walk, card, death, hit, arrival, idle); all where none
+//   --way down             with --play: the walk's and the burst's stills are of a body that goes that way (down, level or
+//                          up: the item's `moveAngle` a quarter turn down the screen, none, a quarter turn up; src/world/bodies/big/way.ts);
+//                          where none is given the item says no way, as a proof's still did before the way was told
 //   --tick walk,burst      with --play: those clips are stilled at every tick; `burst` is the clip of a body that bursts (its walk at the burst gait's rate)
 //                          is given. For a part whose other clips are not cut yet (an elite's first sheet of the walk)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
@@ -213,12 +216,16 @@ try {
       // with a key that stands under --every ticks: the Boar Raider's strike-3, row O421), the others every --every
       const byTick = typeof a.tick === 'string' ? a.tick.split(',') : [];
       const steps = (total, clip) => { const e = byTick.includes(clip) ? 1 : every; return Array.from({ length: Math.ceil(total / e) }, (_, i) => i * e); };
+      // --way: the way the walking body goes (the item's moveAngle, in radians as its angle is: 0 to the right, a quarter turn down)
+      const WAYS = { down: Math.PI / 2, level: 0, up: -Math.PI / 2 };
+      if (typeof a.way === 'string' && !(a.way in WAYS)) throw new Error(`--way: "${a.way}" is no way of --play (${Object.keys(WAYS).join(', ')})`);
+      const goes = typeof a.way === 'string' ? { way: WAYS[a.way] } : {};
       const card = b.hook.tell + b.hook.strike + b.hook.recovery;
       const snap = [b.hook.tell - 2, b.hook.tell - 1, b.hook.tell, b.hook.tell + 1];
       const CLIPS = {
-        walk: [...steps(b.clips.move, 'walk'), b.clips.move].map((t) => ({ walk: t })),
+        walk: [...steps(b.clips.move, 'walk'), b.clips.move].map((t) => ({ walk: t, ...goes })),
         // a body that bursts (the Camp Looter's Sprint): its walk's keys at the burst gait's rate, one turn and its first key again
-        ...(b.clips.burst > 0 ? { burst: [...steps(b.clips.burst, 'burst'), b.clips.burst].map((t) => ({ burst: t })) } : {}),
+        ...(b.clips.burst > 0 ? { burst: [...steps(b.clips.burst, 'burst'), b.clips.burst].map((t) => ({ burst: t, ...goes })) } : {}),
         // --tell: the card's stills stop at the release (a body whose part holds no key of the strike: the Siege
         // Sapper, whose body is gone at the blast; tests/world/bodies/keys.test.ts, BLAST_OWED)
         card: [...new Set(a.tell === true ? [...steps(b.hook.tell, 'card'), b.hook.tell - 2, b.hook.tell - 1] : [...steps(card, 'card'), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
@@ -514,7 +521,7 @@ try {
   const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
   if (typeof a.probe === 'string') writeFileSync(at(`${OUT}/PROBE.json`), JSON.stringify({ browser: version, drawing, seed, rider: RIDER, keptAlive: MEET, seconds: probes }, null, 2) + '\n');
   else if (a.floor !== undefined) writeFileSync(at(`${OUT}/FLOOR${a.floor === 'painted' ? '-PAINTED' : ''}.json`), JSON.stringify({ browser: version, drawing, seed, painted: a.floor === 'painted', stills: floorStills, over: floorOver }, null, 2) + '\n');
-  else if (typeof a.play === 'string') writeFileSync(at(`${OUT}/PLAY.json`), JSON.stringify({ browser: version, drawing, seed, part: a.part, every: typeof a.every === 'string' ? Number(a.every) : 3, floors: `${a.play}/floors.json`, packPxPerL: pack.pxPerL, stills: plays }, null, 2) + '\n');
+  else if (typeof a.play === 'string') writeFileSync(at(`${OUT}/PLAY.json`), JSON.stringify({ browser: version, drawing, seed, part: a.part, way: typeof a.way === 'string' ? a.way : null, every: typeof a.every === 'string' ? Number(a.every) : 3, floors: `${a.play}/floors.json`, packPxPerL: pack.pxPerL, stills: plays }, null, 2) + '\n');
   else if (typeof a.rim === 'string') writeFileSync(at(`${OUT}/RIM.json`), JSON.stringify({ browser: version, drawing, thin: String(a.thin), floors: `${a.rim}/floors.json`, packPxPerL: pack.pxPerL, stills: rims }, null, 2) + '\n');
   else if (typeof a.frozen === 'string') writeFileSync(at(`${OUT}/FROZEN.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.frozen), packPxPerL: pack.pxPerL, stills: frozen }, null, 2) + '\n');
   else if (typeof a.act === 'string') writeFileSync(at(`${OUT}/ACT.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.act), rider: RIDER, keptAlive: MEET, packPxPerL: pack.pxPerL, stills: acts }, null, 2) + '\n');

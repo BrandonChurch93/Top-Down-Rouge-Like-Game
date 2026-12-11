@@ -91,6 +91,11 @@ describe('a regular body leans by the way it goes, never past the lean it had', 
       // against the same item saying no way (a tree whose scene writes none, a proof's still: the lean it had),
       // so that a turn the painter adds of its own (a bird's heading) falls out of the sum
       const whole = poseAt(clips, walk(), 0).tilt, none = rotOf({}), noneLeft = rotOf({ facing: -1 });
+      if (body.turned === true) {
+        // a body turned to its heading (the Crow-Swarm's bird): its turn tells its way whole; it keeps the lean it had
+        for (const way of [DOWN, UP, RIGHT, LEFT]) expect(rotOf({ moveAngle: way }) - none).toBeCloseTo(0, 12);
+        return;
+      }
       expect(rotOf({ moveAngle: DOWN }) - none).toBeCloseTo(0, 12);
       expect(rotOf({ moveAngle: UP }) - none).toBeCloseTo(-2 * whole, 12);
       expect(rotOf({ moveAngle: RIGHT }) - none).toBeCloseTo(-whole, 12);

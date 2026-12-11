@@ -1,0 +1,495 @@
+{
+ "what": "The regular bodies' lean by the way they go, a still a way (python3 assets-src/body-common/lean-way-proof.py).",
+ "main": "567ee9a4",
+ "seed": 20261202,
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "windows": {
+  "wide": [
+   {
+    "part": "body-la1-boar-raider",
+    "key": "body-la1-boar-raider/move-1",
+    "tick": 0,
+    "pxPerL": 106.66666666666667,
+    "stillPx": [
+     118,
+     107
+    ],
+    "boxPx": [
+     21,
+     19,
+     92,
+     97
+    ],
+    "differingPx": {
+     "flat": {
+      "downFromNone": 0,
+      "levelFromNone": 2382,
+      "upFromNone": 2549,
+      "upFromLevel": 2418
+     },
+     "palest": {
+      "downFromNone": 0,
+      "levelFromNone": 2393,
+      "upFromNone": 2557,
+      "upFromLevel": 2430
+     },
+     "darkest": {
+      "downFromNone": 0,
+      "levelFromNone": 2388,
+      "upFromNone": 2549,
+      "upFromLevel": 2418
+     }
+    },
+    "sha256": {
+     "none": {
+      "flat": "82fdfbc77204f9a0f994065b0fb085a0b35b75ee7a43ee3b9634242b7026d2f6",
+      "palest": "672348c0dd1a8c882ec9a47d31f8ca12794e80ad2dec6af6484bd1e5a124e46b",
+      "darkest": "7eb8f02b16cc421f49a1f0ab2558664ba6ac149b0c9efdbcfa942f160b10681a"
+     },
+     "down": {
+      "flat": "82fdfbc77204f9a0f994065b0fb085a0b35b75ee7a43ee3b9634242b7026d2f6",
+      "palest": "672348c0dd1a8c882ec9a47d31f8ca12794e80ad2dec6af6484bd1e5a124e46b",
+      "darkest": "7eb8f02b16cc421f49a1f0ab2558664ba6ac149b0c9efdbcfa942f160b10681a"
+     },
+     "level": {
+      "flat": "967fc66d92f50719ec0175b11757111df2b6e6173ce0ae92d8bbd28a205c4e99",
+      "palest": "b1508401e28aa5c87eabc958a3829e5465500606b61145f2f2de9ec4708b7b5e",
+      "darkest": "73de5defb12bf62672f132eb9d9a76404b7852ad534dab9a418441aa0196a736"
+     },
+     "up": {
+      "flat": "4143f128744dfac76da3c207fb24633b1af3deb19e00bf8ec41a3950539f4ab8",
+      "palest": "717d826bc9e77876c70c218fb9f8105de69e3818c649f89644591fd2c3647007",
+      "darkest": "4cbe920c18ab90e3c3fc0c9e3dbde32d85f85af0bb54e7862dd2c88fbad57253"
+     }
+    }
+   },
+   {
+    "part": "body-la1-gargoyle-hound",
+    "key": "body-la1-gargoyle-hound/move-1",
+    "tick": 0,
+    "pxPerL": 106.66666666666667,
+    "stillPx": [
+     118,
+     107
+    ],
+    "boxPx": [
+     7,
+     38,
+     100,
+     97
+    ],
+    "differingPx": {
+     "flat": {
+      "downFromNone": 0,
+      "levelFromNone": 1954,
+      "upFromNone": 2062,
+      "upFromLevel": 1956
+     },
+     "palest": {
+      "downFromNone": 0,
+      "levelFromNone": 1960,
+      "upFromNone": 2067,
+      "upFromLevel": 1956
+     },
+     "darkest": {
+      "downFromNone": 0,
+      "levelFromNone": 1963,
+      "upFromNone": 2062,
+      "upFromLevel": 1952
+     }
+    },
+    "sha256": {
+     "none": {
+      "flat": "09aea6cfec5cc108b27752c4a11d35f26ea7f0c0b252e333f108d6dbe3ff792b",
+      "palest": "6eef3a85705a8d7c65ff77bcd7eb9306614abe7277b38b2e092e37a30a443ee1",
+      "darkest": "b564f232e55ab5db82abaff10670a3371f9b0f90cee38051da792c26b5ca9ce8"
+     },
+     "down": {
+      "flat": "09aea6cfec5cc108b27752c4a11d35f26ea7f0c0b252e333f108d6dbe3ff792b",
+      "palest": "6eef3a85705a8d7c65ff77bcd7eb9306614abe7277b38b2e092e37a30a443ee1",
+      "darkest": "b564f232e55ab5db82abaff10670a3371f9b0f90cee38051da792c26b5ca9ce8"
+     },
+     "level": {
+      "flat": "d062c2dc392e462d6eb433df28a47f867e37626e6f2a8bfeee8d202201cfb1cc",
+      "palest": "6f2e97a22f4e866bdf00640c0dc9d6ffd02379323b60da13f93f2a9c11d2ff65",
+      "darkest": "c402cb1fccec38be868ee8b24e269ee4d6cd2474106fb737034e87ed9b161c79"
+     },
+     "up": {
+      "flat": "f9ab24432c633f042e36c063cf5a08d0f141a52e94b7fa6f98a6a7175cc96cf3",
+      "palest": "0bc8b200771d3546deced2c9da260e250fdc796c55455966a206c3be5e40bade",
+      "darkest": "5ade4c19a6834038966dd05c0b87190fda74b74eecb716fe1dc2cd0133aef4e0"
+     }
+    }
+   },
+   {
+    "part": "body-la1-boar-raider-elite",
+    "key": "body-la1-boar-raider-elite/move-1",
+    "tick": 0,
+    "pxPerL": 106.66666666666667,
+    "stillPx": [
+     289,
+     262
+    ],
+    "boxPx": [
+     48,
+     49,
+     236,
+     242
+    ],
+    "differingPx": {
+     "flat": {
+      "downFromNone": 0,
+      "levelFromNone": 15795,
+      "upFromNone": 16609,
+      "upFromLevel": 15808
+     },
+     "palest": {
+      "downFromNone": 0,
+      "levelFromNone": 15884,
+      "upFromNone": 16690,
+      "upFromLevel": 15885
+     },
+     "darkest": {
+      "downFromNone": 0,
+      "levelFromNone": 15829,
+      "upFromNone": 16647,
+      "upFromLevel": 15847
+     }
+    },
+    "sha256": {
+     "none": {
+      "flat": "b8f2a4f539288e91a10dca54218c49e44c77ddc7afb4fce89ab46b71570239b6",
+      "palest": "2a1b2e5de90de248838c14ef89722b895dd94e09e24571e87b5f6c6ec14d34f3",
+      "darkest": "51da2a2e1b5e3a987ee97e29f646ad9b6371219914a9b33a302f354ce4a83b39"
+     },
+     "down": {
+      "flat": "b8f2a4f539288e91a10dca54218c49e44c77ddc7afb4fce89ab46b71570239b6",
+      "palest": "2a1b2e5de90de248838c14ef89722b895dd94e09e24571e87b5f6c6ec14d34f3",
+      "darkest": "51da2a2e1b5e3a987ee97e29f646ad9b6371219914a9b33a302f354ce4a83b39"
+     },
+     "level": {
+      "flat": "f656f245a1722a5cf3e64543b631d13134fbc1e3f5863d7e88826d73987c3658",
+      "palest": "3ad49df8e0dfd8a19d9c4a8a3a733e4862973742abf31ef32fd05155eb37eed9",
+      "darkest": "4c2da1e947f98028017f8123da99fc385abf98c6caf22a2af31ae6eb0173f3b9"
+     },
+     "up": {
+      "flat": "076c33d5621eff5263447c9610732bf2e25f0e0a68ad18400f60ed00c8049a48",
+      "palest": "86da397136c2656cb3921a32299355f39f45edcc66f3e32de03a5c1ac60bd823",
+      "darkest": "68e596e4e08d90053d30c21aea403b2d8d76b719aace2a0ad051c5313b31fd08"
+     }
+    }
+   },
+   {
+    "part": "body-la1-gargoyle-hound-elite",
+    "key": "body-la1-gargoyle-hound-elite/move-1",
+    "tick": 0,
+    "pxPerL": 106.66666666666667,
+    "stillPx": [
+     227,
+     206
+    ],
+    "boxPx": [
+     16,
+     75,
+     193,
+     190
+    ],
+    "differingPx": {
+     "flat": {
+      "downFromNone": 0,
+      "levelFromNone": 7940,
+      "upFromNone": 8276,
+      "upFromLevel": 7945
+     },
+     "palest": {
+      "downFromNone": 0,
+      "levelFromNone": 7989,
+      "upFromNone": 8339,
+      "upFromLevel": 8012
+     },
+     "darkest": {
+      "downFromNone": 0,
+      "levelFromNone": 7955,
+      "upFromNone": 8304,
+      "upFromLevel": 7975
+     }
+    },
+    "sha256": {
+     "none": {
+      "flat": "c45d40ac3aac742c60f7724315f4ce6def8666b9dacbb414bca0d6a2db5e0b75",
+      "palest": "90d8bc1fca9a6178e12a39d0a575981f991d84901eb4974c933b82db762972bc",
+      "darkest": "32c2036234e96ca0172a010fd9a703177a239e4b1e79871bb9428efd2605f68d"
+     },
+     "down": {
+      "flat": "c45d40ac3aac742c60f7724315f4ce6def8666b9dacbb414bca0d6a2db5e0b75",
+      "palest": "90d8bc1fca9a6178e12a39d0a575981f991d84901eb4974c933b82db762972bc",
+      "darkest": "32c2036234e96ca0172a010fd9a703177a239e4b1e79871bb9428efd2605f68d"
+     },
+     "level": {
+      "flat": "0eac839ab2c78dd40d30688911c02eff2a0e68d1d0073a0e832b05326a7a7403",
+      "palest": "f06e59d286265b13c3ba41170dcbaef72da472449b8d66eb7f76f2911146d1ed",
+      "darkest": "2463e2914a0551f95b2e19ecf596e97a8b7f5f4765ef527a12c16bdddcd081bb"
+     },
+     "up": {
+      "flat": "493a28bb801a1bd84a8af73a0022a654cbaf7ee466f66000ab992bb0a67b60a9",
+      "palest": "1fab3ddeae0c9d5df38657b6b1387fd11ca4a98ce8c6ede2eaee63e12bf14a4b",
+      "darkest": "90ebd22782afa693a35651321d70488c802b538a35c4ef235dea30f8f72f92b1"
+     }
+    }
+   }
+  ],
+  "phoneUpright": [
+   {
+    "part": "body-la1-boar-raider",
+    "key": "body-la1-boar-raider/move-1",
+    "tick": 0,
+    "pxPerL": 128.5889229720473,
+    "stillPx": [
+     142,
+     129
+    ],
+    "boxPx": [
+     25,
+     23,
+     112,
+     118
+    ],
+    "differingPx": {
+     "flat": {
+      "downFromNone": 0,
+      "levelFromNone": 3494,
+      "upFromNone": 3711,
+      "upFromLevel": 3480
+     },
+     "palest": {
+      "downFromNone": 0,
+      "levelFromNone": 3492,
+      "upFromNone": 3718,
+      "upFromLevel": 3490
+     },
+     "darkest": {
+      "downFromNone": 0,
+      "levelFromNone": 3487,
+      "upFromNone": 3708,
+      "upFromLevel": 3475
+     }
+    },
+    "sha256": {
+     "none": {
+      "flat": "aa304f5c310e4dd2ff84e94a5541c73aa78718edca310fde924f27e6f19186bc",
+      "palest": "c7c9f7463a167c9a8f62a5544d78619ae3b6cda24ec1dfe62c951ee0b4bb2047",
+      "darkest": "158b54dee2ca5ff8881a3f18ef52038654dc65e079a3645617936003c3871d12"
+     },
+     "down": {
+      "flat": "aa304f5c310e4dd2ff84e94a5541c73aa78718edca310fde924f27e6f19186bc",
+      "palest": "c7c9f7463a167c9a8f62a5544d78619ae3b6cda24ec1dfe62c951ee0b4bb2047",
+      "darkest": "158b54dee2ca5ff8881a3f18ef52038654dc65e079a3645617936003c3871d12"
+     },
+     "level": {
+      "flat": "cb0416535ea891e0d95142f90636452a5786cf145cec0b3075ffecef380bd187",
+      "palest": "40c6222016aa812c625550539a2b8b927f9074a33619da5418bc579719e0ffa3",
+      "darkest": "1004b51ba1aecbb88ac57fa93d6c0db91593739652081a9dc3fc9ca5fccb0f3f"
+     },
+     "up": {
+      "flat": "4c2347f27793117cf7f6ea5ed683eb70de25ddce21da812ce6439264b22715c4",
+      "palest": "fe36a090ae7ee33ac88f43f634b75a63228b9fd10b950e2d90944e17a02b1194",
+      "darkest": "f95abd750c4f9255b25c975f8f067e4f16e658aa062a9a171576717876006bf5"
+     }
+    }
+   },
+   {
+    "part": "body-la1-gargoyle-hound",
+    "key": "body-la1-gargoyle-hound/move-1",
+    "tick": 0,
+    "pxPerL": 128.5889229720473,
+    "stillPx": [
+     142,
+     129
+    ],
+    "boxPx": [
+     8,
+     45,
+     121,
+     117
+    ],
+    "differingPx": {
+     "flat": {
+      "downFromNone": 0,
+      "levelFromNone": 2833,
+      "upFromNone": 2984,
+      "upFromLevel": 2836
+     },
+     "palest": {
+      "downFromNone": 0,
+      "levelFromNone": 2847,
+      "upFromNone": 3005,
+      "upFromLevel": 2850
+     },
+     "darkest": {
+      "downFromNone": 0,
+      "levelFromNone": 2843,
+      "upFromNone": 2995,
+      "upFromLevel": 2845
+     }
+    },
+    "sha256": {
+     "none": {
+      "flat": "bc1618130adddbd1c18fd693d6070c14cded9d24e4dc26b03b5fc1ff7dda9a92",
+      "palest": "d78751522757652fd5100260ac0492e1da53cfd752b36654be4a9afd64821d9a",
+      "darkest": "6ea6390a6c569a8f91137d2f6f41be0f67dad72bc416570bb47f6bf3288dc12f"
+     },
+     "down": {
+      "flat": "bc1618130adddbd1c18fd693d6070c14cded9d24e4dc26b03b5fc1ff7dda9a92",
+      "palest": "d78751522757652fd5100260ac0492e1da53cfd752b36654be4a9afd64821d9a",
+      "darkest": "6ea6390a6c569a8f91137d2f6f41be0f67dad72bc416570bb47f6bf3288dc12f"
+     },
+     "level": {
+      "flat": "1ef1151da226ffc720a1404b32a641099df494e91ce5e11333642f471c7d3b88",
+      "palest": "f4fd7b78c4c24d5f07571141428ce5145e38628b88ef6db94a5fe8fc7219c962",
+      "darkest": "49fb9dfff491e4662a7723c05df7959f196ffac13a6ef9c246bccd405ef288a8"
+     },
+     "up": {
+      "flat": "90071a3d329f936d82c80ce13f41889c48a015b72b6b489e8d124f47b7e40a1c",
+      "palest": "59ed118f38e78412679e67a620d3398e1c6ac7da7752109bb0bb727b079b0e27",
+      "darkest": "e2d317b9428ad0adc71e3293056f9025e7de7fa51bf3615c7cf44ff891ab8917"
+     }
+    }
+   },
+   {
+    "part": "body-la1-boar-raider-elite",
+    "key": "body-la1-boar-raider-elite/move-1",
+    "tick": 0,
+    "pxPerL": 128.5889229720473,
+    "stillPx": [
+     348,
+     316
+    ],
+    "boxPx": [
+     59,
+     60,
+     284,
+     291
+    ],
+    "differingPx": {
+     "flat": {
+      "downFromNone": 0,
+      "levelFromNone": 22555,
+      "upFromNone": 23750,
+      "upFromLevel": 22567
+     },
+     "palest": {
+      "downFromNone": 0,
+      "levelFromNone": 22648,
+      "upFromNone": 23820,
+      "upFromLevel": 22658
+     },
+     "darkest": {
+      "downFromNone": 0,
+      "levelFromNone": 22637,
+      "upFromNone": 23798,
+      "upFromLevel": 22613
+     }
+    },
+    "sha256": {
+     "none": {
+      "flat": "4502ef93facb2fa90359ca2a1db45f5eb7a1400943a111062a2410aeef2407c8",
+      "palest": "7c80fc4bb77ee0833ba897c79820e48c32830adb4837c2bb117ee819424c5501",
+      "darkest": "337714541012043100c77c36e20c0bdf9ed4dd5a3b47acc9272c6cd65baf4fb3"
+     },
+     "down": {
+      "flat": "4502ef93facb2fa90359ca2a1db45f5eb7a1400943a111062a2410aeef2407c8",
+      "palest": "7c80fc4bb77ee0833ba897c79820e48c32830adb4837c2bb117ee819424c5501",
+      "darkest": "337714541012043100c77c36e20c0bdf9ed4dd5a3b47acc9272c6cd65baf4fb3"
+     },
+     "level": {
+      "flat": "e170c3704fbfbc5fc55f1f636a112e2e82d744d4ea847620b1a75abd6766879d",
+      "palest": "b835e817969edc97dfb207fcf77901188928299648a9b38920911229552fd0da",
+      "darkest": "f940704f6fd0d37bfb74434ae3bad4b71d6fca33a606d704effa0b8e426f830b"
+     },
+     "up": {
+      "flat": "131c2f16a11aa3337ce325eac86016d0fc9ec37318f6dd395731d39d5cef255f",
+      "palest": "99a0fa225e9e0427c38fa6491b8c0a32194950cca46b359c5dae0d2124a08737",
+      "darkest": "62b653555d8ca200888195fc62c56bea007c2c4d0a92d844129615f889dcade5"
+     }
+    }
+   },
+   {
+    "part": "body-la1-gargoyle-hound-elite",
+    "key": "body-la1-gargoyle-hound-elite/move-1",
+    "tick": 0,
+    "pxPerL": 128.5889229720473,
+    "stillPx": [
+     273,
+     248
+    ],
+    "boxPx": [
+     20,
+     91,
+     232,
+     228
+    ],
+    "differingPx": {
+     "flat": {
+      "downFromNone": 0,
+      "levelFromNone": 11252,
+      "upFromNone": 11781,
+      "upFromLevel": 11236
+     },
+     "palest": {
+      "downFromNone": 0,
+      "levelFromNone": 11310,
+      "upFromNone": 11831,
+      "upFromLevel": 11281
+     },
+     "darkest": {
+      "downFromNone": 0,
+      "levelFromNone": 11265,
+      "upFromNone": 11809,
+      "upFromLevel": 11278
+     }
+    },
+    "sha256": {
+     "none": {
+      "flat": "7163540438e6199f59a802c5fe60d1db97426ef1dfc446c5f1c437e391a6658d",
+      "palest": "a5d8d9964579fa62e42b84bfd6f1b8d0e4d60d59bc0f091f01a6b1ac56ba8554",
+      "darkest": "408d3702358b935c2cdb39c22d3510d66bd085c2c47416bcb6e1d0bee37d91dc"
+     },
+     "down": {
+      "flat": "7163540438e6199f59a802c5fe60d1db97426ef1dfc446c5f1c437e391a6658d",
+      "palest": "a5d8d9964579fa62e42b84bfd6f1b8d0e4d60d59bc0f091f01a6b1ac56ba8554",
+      "darkest": "408d3702358b935c2cdb39c22d3510d66bd085c2c47416bcb6e1d0bee37d91dc"
+     },
+     "level": {
+      "flat": "f16b9a0611b2c4e49924a296fe9096e79c4571a89aa5dd9d9be93b558fc22935",
+      "palest": "8b873fcf816bb7391924e6f31ad023d4a505a0ddab653386f8860a89ca660239",
+      "darkest": "4dd745a82e344a44a5b32d5425d449b7626fcb4115e6b40497edae465b709460"
+     },
+     "up": {
+      "flat": "ea557275514bf723a59810d9fda665cfc5a7b84dcb0579373087eabca7fb9853",
+      "palest": "cd898137879d2e20335e400f9257c5fe0262388e2b38b28c1d5acf969251b2ab",
+      "darkest": "9e5ceb655bba69ef3a8b56aa75b61c67b2332478f0829d4ca337a01dfb820b81"
+     }
+    }
+   }
+  ]
+ },
+ "sheets": [
+  {
+   "window": "wide",
+   "file": "Dusk Knight - Working - Regular bodies' lean by the way they go, computer, 100 and 300 percent (main 567ee9a4) - 3932x1815.jpg",
+   "bytes": 1471696,
+   "widthPx": 3932,
+   "heightPx": 1815,
+   "quality": 92
+  },
+  {
+   "window": "phoneUpright",
+   "file": "Dusk Knight - Working - Regular bodies' lean by the way they go, upright phone, 100 and 300 percent (main 567ee9a4) - 4672x2085.jpg",
+   "bytes": 1865656,
+   "widthPx": 4672,
+   "heightPx": 2085,
+   "quality": 92
+  }
+ ]
+}

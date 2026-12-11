@@ -13,6 +13,7 @@ import { FLASH, flashFrom } from './flash';
 import { glassStands, holdEndAt, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 import { sightOver } from './sight';
+import { wayOf } from './big/way';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 /**
@@ -32,7 +33,7 @@ const WHITE = 0xffffff;
 export function momentOf(item: WorldItem): Moment {
   // The contract's item carries every one of these since T34's main (src/contracts/world.ts l.150 to l.207); its
   // `state` is a plain word there and one of the four here, so that one is narrowed.
-  return { id: item.id, state: item.state as Moment['state'], until: item.until, card: item.card, since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt };
+  return { id: item.id, state: item.state as Moment['state'], until: item.until, card: item.card, since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt, way: wayOf(item) };
 }
 
 /**
@@ -273,7 +274,11 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
   const tint = reducedHitTint();
   return (item: WorldItem, sink: WorldSink): void => {
     const frozen = frozenOf(item);
-    const pose = poseAt(body.clips, frozen ? { ...momentOf(item), held: true } : momentOf(item), sink.now ?? 0);
+    // PICK (a body turned to its heading, the Crow-Swarm's bird): it says no way to its pose and keeps the lean
+    // it had. Its heading is its way, told whole by the turn (`headingOf`, below); and the hang of its shadow was
+    // measured with that lean (clip.ts, LEVEL_HANG; tests/world/bodies/sweep.test.ts). To undo: `momentOf(item)`.
+    const moment: Moment = body.turned === true ? { ...momentOf(item), way: undefined } : momentOf(item);
+    const pose = poseAt(body.clips, frozen ? { ...moment, held: true } : moment, sink.now ?? 0);
     // A DEAD BODY WHOSE OWN DEATH IS SPENT LAYS NOTHING (src/contracts/world.ts, WorldItem.deadAt: "A painter draws
     // nothing of it once its own death is spent"; the lead's word of Dec 7, 2026, 9:35 PM MT). The scene lists every
     // dead regular for the longest death of the plan's table (src/scenes/level/bodies.ts, deadBodyListedTicks); a
