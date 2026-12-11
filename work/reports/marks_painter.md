@@ -42,9 +42,9 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
-## MARKS 248, 12:08 PM MT, Dec 11: edge-ends-many.test.ts IS COMMITTED AND PUSHED, 52 ROWS (TESTS ALONE). OF THE 375, 310 STILL PASS. THE SWEEP GOES ON ROW BY ROW, EACH ROW WRITTEN HERE AS IT IS MADE.
+## MARKS 248, 12:06 PM MT, Dec 11: edge-ends-many.test.ts IS COMMITTED AND PUSHED, 52 ROWS (TESTS ALONE). OF THE 375, 310 STILL PASS. THE SWEEP GOES ON ROW BY ROW, EACH ROW WRITTEN HERE AS IT IS MADE.
 
-Clock reads: 12:04:25 PM (the file run), 12:06 PM (the push read back), 12:08 PM (this block).
+Clock reads: 12:04:25 PM (the file run), 12:05:03 PM (before the commit), 12:06:38 PM (this block).
 
 THE COMMIT: 503d175115, `tests/world/marks/edge-ends-many.test.ts` alone, 562 lines. No src changed.
 
@@ -55,6 +55,8 @@ MY OWN FAULT: at 12:05 PM I ran `node tools/clock.mjs` for the hour; it wrote `k
 STILL RUNNING: the quick pass of hole.ts (`sweep6.sh`), started before this block; not read here.
 
 THE ROWS OF THE SWEEP (newest last; each line is written when its row is green):
+
+- 12:08 PM: ROW 1, pieceOf: "a box broader than tall is a bar along its own turn, a square one too; a taller one is a bar a quarter turn on". Catches n71 (l.76, `>` to `>=`) and n73 (l.76, `+` to `-`): MEASURED, `ONLY=71,73 node kill.mjs`, 2 of 2 fail. STATED: which end of an upright bar is first is the file's own choice; a joint names ends by number, so the row holds it as it stands. 308 left.
 
 ## MARKS 247, 10:06 AM MT, Dec 11: A JOURNAL LINE. A NEW TEST FILE FOR edge-ends.ts STANDS ON MY DISK, NOT COMMITTED: 22 ROWS, AND ONLY 30 OF THE 375 FAIL ON IT. SHARPER ROWS COME NEXT.
 

@@ -186,6 +186,15 @@ describe('pieceOf: which shape is a piece of a line', () => {
       expect(pieceOf('sector', 1, 2, 3, 3, 0.5, 0.25, bad)).toBeNull();
     }
   });
+
+  // edge-ends.ts, pieceOf: "a `box` (its length is its longer side)". Which end of an upright bar is its first
+  // is edge-ends.ts's own choice (a quarter turn ON from the box's turn); a joint names an end by its number
+  // (Joint: "its first end even, its last odd"), so the choice is held here as it stands.
+  it('a box broader than tall is a bar along its own turn, a square one too; a taller one is a bar a quarter turn on', () => {
+    expect(pieceOf('box', 1, 2, 3, 0.5, 0.25)).toEqual({ kind: 'bar', x: 1, y: 2, len: 3, wide: 0.5, rot: 0.25 });
+    expect(pieceOf('box', 1, 2, 3, 3, 0.25)).toEqual({ kind: 'bar', x: 1, y: 2, len: 3, wide: 3, rot: 0.25 });
+    expect(pieceOf('box', 1, 2, 0.5, 3, 0.25)).toEqual({ kind: 'bar', x: 1, y: 2, len: 3, wide: 0.5, rot: 0.25 + Math.PI / 2 });
+  });
 });
 
 describe('covered, and a fade of no length', () => {
