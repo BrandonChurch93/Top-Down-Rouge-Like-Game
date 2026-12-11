@@ -392,6 +392,16 @@ export function tallKinds<F extends { screen_id: string; elements: LayoutElement
   return elements === file.elements ? file : { ...file, elements };
 }
 
+/** What `boxedPlates` asks about the word a plate carries: its letters, how large they are drawn in the window's own pixels, and their weight. */
+export interface BoxedWord { said: string; sizePx: number; weight: number }
+
+/**
+ * A PLATE LAID BY ITS WORD'S BOX (src/ui/tail-plates.json `boxed`). NOT BUILT YET: the file is given back as it is.
+ */
+export function boxedPlates<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, _wordOf: (plate: LayoutElement) => BoxedWord | null, _unitPx: number): F {
+  return file;
+}
+
 /** A boxed control of the strip: the part its files name for the Pause box, and any of its family. */
 export const BOXED_CONTROL = 'button.iconbox.';
 /** The wordless pieces of the strip that stand on no plate, by the parts their files name: the experience bar across the window's head, and the clock's flourishes. */

@@ -11,7 +11,7 @@ import { artAddress, artLaid } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { wonGround } from './menu-pictures';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
+import { besideInk, besideRows, boxedPlates, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { headTitles } from './head-room';
 import { seatOf } from './seat';
@@ -1359,6 +1359,17 @@ function crosses(part: Rect, box: Rect): boolean {
  * here and not on the file: a screen opened from outside is its file as it stands (src/ui/bound.ts).
  */
 export const CHEST_GROUND = { screen: 'chest', says: 'play', lays: 'chest' } as const;
+
+/**
+ * A FILE WITH ITS BOXED PLATES LAID (src/ui/strip-words.ts `boxedPlates`; src/ui/tail-plates.json `boxed`), as `compose` lays it in a window before anything else:
+ * the word of a plate is the file's own (its key's words in the game's text, its size at the file's Text size in the window's pixels, its style's weight).
+ */
+export function boxedIn<F extends LayoutFile>(carried: F, lay: WindowLayout, options: Pick<ComposeOptions, 'words' | 'nameOf'>): F {
+  return boxedPlates(carried, (el) => {
+    const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
+    return said === null || el.size === undefined ? null : { said, sizePx: sizeAt(el, carried) * lay.pxPerUnit, weight: textPaint(el.style).weight };
+  }, lay.pxPerUnit);
+}
 
 export function compose(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
