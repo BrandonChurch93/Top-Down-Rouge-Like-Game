@@ -436,3 +436,76 @@ describe('Rails (LA8 l.198 to l.201): on a ring that does not lie on the map\'s 
     expect(seen.glints).toBeGreaterThan(POINTS);
   });
 });
+
+/** A lean off the junction's line that is no diagonal of the ring: a unit way, three parts along to four aside over five. */
+const LEAN = { along: 3 / 5, side: 4 / 5 };
+
+/** What a ride of twins stood on: ticks on the rails and off them, the rails ridden, the ticks a glint was lit. */
+type Seen = { on: number; off: number; rails: Set<string>; glints: number };
+const nothingSeen = (): Seen => ({ on: 0, off: 0, rails: new Set<string>(), glints: 0 });
+
+/**
+ * Twins ridden tick for tick: the chariot of the moved ring is where its twin is, on the same leg, with the
+ * same glint. The stage holds on every tick: neither has begun its ride for the gate, where the role rides
+ * it off the rails itself and the signature is asked nothing (l.201).
+ */
+function rideTwins(a: F, b: F, seen: Seen, ticks: number, what: string): void {
+  for (let i = 0; i < ticks; i++) {
+    tick(a);
+    tick(b);
+    const at = `${what}, tick ${a.state.clock.tick}`;
+    expect(runnerOwn(a.fight).leaving, at).toBe(false);
+    expect(runnerOwn(b.fight).leaving, at).toBe(false);
+    expect(b.body.pos.x - SHIFT.x, at).toBeCloseTo(a.body.pos.x, CLOSE);
+    expect(b.body.pos.y - SHIFT.y, at).toBeCloseTo(a.body.pos.y, CLOSE);
+    expect(rl(b), at).toEqual(rl(a));
+    const leg = rl(a).leg;
+    if (rl(a).on) seen.on += 1;
+    else seen.off += 1;
+    if (leg !== null) seen.rails.add(leg.rail);
+    if (rl(a).glint !== null) seen.glints += 1;
+  }
+}
+
+describe('Rails (LA8 l.198 to l.201): carried off the rails of a ring that does not lie on the map\'s middle, the chariot comes back as its twin does', () => {
+  // HELD BY THE LEAD'S sb36 (Dec 10, 2026, 10:13 PM MT). The test before this one carries its chariots off
+  // the rails at twelve places after its herded ride, and ten of the twelve prove nothing there (MEASURED:
+  // from its third place on both chariots ride for the gate, off the rails by the role's own hand, and the
+  // signature is asked for no way back; only the north spoke and the first diagonal are truly asked). So a
+  // ring's place put on where it is taken off, in the foot of a place on the east spoke or the west, stood
+  // against it. Each place is asked here on a fresh pair, long before the ride for the gate, and the stage
+  // is held on every tick (`rideTwins`). That test is left as it was.
+  it('carried off the rails beside each spoke, between the circles and outside the outer circle by each junction, the chariot of the moved ring rolls back as its twin does, to the same rail', () => {
+    const places: { what: string; at: (f: F, k: number) => P; rail: Leg['rail'] }[] = [
+      { what: 'beside spoke', at: (f, k) => by(f, k, (outer(f) + inner(f)) / 2, walk(f) * 3), rail: 'spoke' },
+      { what: 'between the circles', at: (f, k) => by(f, k, (outer(f) - walk(f) * 5) * LEAN.along, (outer(f) - walk(f) * 5) * LEAN.side), rail: 'outer' },
+      { what: 'outside junction', at: (f, k) => by(f, k, outer(f) + walk(f) * 4, walk(f) * 9), rail: 'outer' },
+    ];
+    for (let k = 0; k < POINTS; k++) {
+      for (const place of places) {
+        const [a, b] = twins();
+        const both = (fn: (f: F) => void): void => {
+          fn(a);
+          fn(b);
+        };
+        both((f) => stand(f, middle(f)));
+        const second = a.ctx.ticks(1);
+        const what = `${place.what} ${k}`;
+        rideTwins(a, b, nothingSeen(), second * 4, `onto the rails, ${what}`);
+        expect(rl(a).on, what).toBe(true);
+        // The knight stands off every line of the ring's own evenness, so that no two ways along a rail lead
+        // as far from it: on such a tie the last digit of a sum would choose, and the twins could part there.
+        both((f) => stand(f, by(f, k, inner(f) / 2, inner(f) / 3)));
+        both((f) => { f.body.pos = place.at(f, k); });
+        const carried = nothingSeen();
+        rideTwins(a, b, carried, second, what);
+        // No empty proof: it was off the rails, and it came back onto them, on the rail that lay nearest.
+        expect(carried.off, what).toBeGreaterThan(0);
+        expect(carried.on, what).toBeGreaterThan(0);
+        expect([...carried.rails], what).toContain(place.rail);
+        expect(rl(b).on, what).toBe(true);
+        expect(railAt(b), what).not.toBeNull();
+      }
+    }
+  });
+});
