@@ -13,6 +13,7 @@
 //   --scan on          with --ride and --to: no still; the runs of steps in which the rules hold a danger mark, and the step of the thickest crowd in the view, for choosing a step
 //   --more off         the page's stand-in of R2 lays no added picture (R2's `more`): the light as the first sheet showed it
 //   --cost <n>         pictures timed each way (0: none)
+//   --warm <n>         with --ride: on the way n pictures with the light at steps spread over it, and one after each of the last n steps (a game in play); the stills after it must be those of a run without it
 //   --look <file.json> an offer of a look for this sheet in place of the look settings' own (a LandLook)
 //   --out <dir>        under out/ (never committed)
 // It reads the machine's clock only to say how long a picture took. FACTS.json says what was laid: STATED by the
@@ -39,6 +40,7 @@ const RIDE = typeof a.ride === 'string' ? JSON.parse(readFileSync(at(a.ride), 'u
 const TO = typeof a.to === 'string' ? Number(a.to) : 0;
 const LOOKS = typeof a.looks === 'string' ? a.looks.split(',').map((f) => ({ file: f, look: JSON.parse(readFileSync(at(f), 'utf8')) })) : [];
 const COST = typeof a.cost === 'string' ? Number(a.cost) : 0;
+const WARM = typeof a.warm === 'string' ? Number(a.warm) : 0;
 const LOOK = typeof a.look === 'string' ? JSON.parse(readFileSync(at(a.look), 'utf8')) : null;
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/light/stills';
 const PAGE = '/tests/world/light/dev/light.html';
@@ -85,7 +87,7 @@ try {
       await context.close();
       break;
     }
-    const held = RIDE ? await page.evaluate((t) => window.lightDev.rideTo(t), TO) : await page.evaluate((s) => window.lightDev.hold(s), HOLD);
+    const held = RIDE ? await page.evaluate(([t, w]) => window.lightDev.rideTo(t, w), [TO, WARM]) : await page.evaluate((s) => window.lightDev.hold(s), HOLD);
     if (held.end !== null) throw new Error(`${name}: the run had ended before the still (${held.end} at ${held.clockS.toFixed(1)} s): hold for less`);
     if (LOOK !== null) await page.evaluate((l) => window.lightDev.offer(l), LOOK);
     facts.more = await page.evaluate((on) => window.lightDev.added(on), MORE);

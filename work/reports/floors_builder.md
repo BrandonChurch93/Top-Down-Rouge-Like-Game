@@ -2,6 +2,18 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 7:10 PM MT: FB36 MAILED 7:04 PM MT; A CHECK THAT A GAME IN PLAY LAYS WHAT A STILL LAYS (the class of rule 20)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- FB36 to the lead, 7:04 PM MT: head `84fe1e0b9e9b2804f780f9cda748ac94faa51815`; the fifth round for fe4767f0's cost; the two answers of fb41; the fault of rule 20; five questions with picks (the crowd's cure, the gems' light, the faint added light, the glow under a mark, the paving's one px). Ten pictures attached. After it the three late pages not yet looked at whole (the iPad's and both phones') were looked at by me, each whole: they read.
+- WHY THIS CHECK: every still of mine was the FIRST picture of its page, and rule 20's fault shows only from the second picture on. So no still could have shown a fault of that class, and play is nothing but second pictures.
+- THE CHECK: the still tool learnt `--warm <n>` (with `--ride`): on the way n pictures with the light at steps spread over the ride and one after each of the last n steps, with ONE light; the stills after it against those of a run without it, px for px. Record: `tests/world/light/proof/in-play.json`.
+- MEASURED: the stored ride `replays/la1-1-death.json` to step 13300, the wide window, `--warm 30`: 0 px differ in each of the three stills. IT BITES: the same with the cure of rule 20 taken out by hand for one run (restored by git checkout after it; git status clean of it): 1,305,189 px of the lit still differ, the most by 38 of 255; the two others 0.
+- MEASURED: the thickest crowd (`replays/la1-1-none-seed-0.json` to step 39866), the upright phone, the look with the two picks: 0 px in the game as it is and in the fallback; 17 of 3,013,524 px of the lit still differ, each by 1 of 255, scattered; what was laid is the same by FACTS.json. THE CAUSE IS UNKNOWN, not looked for; nothing a player sees.
+- NOT MEASURED: the scene's own door in play (his head is not under main); a cut with Reduce motion's cross-fade in play (the picture before, `nodeBefore`); the other windows.
+- Disk 1,795 MB free at 7:10 PM MT.
+
 ## Dec 10, 2026, 7:02 PM MT: THE SAME FOUR WINDOWS LATE IN A LEVEL (49 enemies, 217 gems lying), WHERE THE TWO PICKS BITE
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

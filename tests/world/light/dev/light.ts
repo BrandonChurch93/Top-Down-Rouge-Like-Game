@@ -184,11 +184,21 @@ const lightDev = {
     const v = run.state.view;
     return { level: levelId(run.state.meta.level), view: { w: v.w, h: v.h, zoom: v.zoom } };
   },
-  /** Play the stored ride on, to its step `to` (the taps of each step as the file gives them). */
-  rideTo(to: number): { tick: number; clockS: number; enemies: number; inView: number; feet: number[][]; marks: string[]; gems: number; shapes: string[]; overlay: string | null; end: string | null } {
+  /**
+   * Play the stored ride on, to its step `to` (the taps of each step as the file gives them). `warm`: on the
+   * way that many pictures WITH THE LIGHT are laid at steps spread over the way, and one more after each of the
+   * last that many steps, as a game in play lays them one after the other with one light; a still after it
+   * must be the still of a page that laid none (a picture is of its state, never of the pictures before it:
+   * rule 20 of the light's tests was found by a second picture of one page).
+   */
+  rideTo(to: number, warm = 0): { tick: number; clockS: number; enemies: number; inView: number; feet: number[][]; marks: string[]; gems: number; shapes: string[]; overlay: string | null; end: string | null } {
     const sim = need();
     if (!ride) throw new Error('No stored ride: call startRide first');
-    for (; played < to && sim.state.run.end === null; played++) scene.tick(sim.state, sim.step(ride.get(played) ?? []).events);
+    const every = warm > 0 ? Math.max(1, Math.floor((to - played) / warm)) : 0;
+    for (; played < to && sim.state.run.end === null; played++) {
+      scene.tick(sim.state, sim.step(ride.get(played) ?? []).events);
+      if (warm > 0 && (to - played <= warm || (to - played) % every === 0)) draw('light', 0);
+    }
     const s = sim.state, v = s.view;
     return {
       tick: s.clock.tick, clockS: s.clock.tick / settingNumber('sim_step_hz'), enemies: s.enemies.length,

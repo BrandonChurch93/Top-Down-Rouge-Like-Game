@@ -1,0 +1,44 @@
+{
+ "what": "A still after a game in play against the still of a page that laid no picture before it: the same state, the same window, px for px. `--warm 30` of tests/world/light/dev/light-still.mjs lays 30 pictures with the light at steps spread over the ride and one after each of the last 30 steps, with ONE light, as play does.",
+ "runs": [
+  {
+   "state": "replays/la1-1-death.json to step 13300, the wide window 1920x1080, the look as it stands",
+   "head": "the cure of rule 20 (44fde4a6 and after)",
+   "pxDiffer": {
+    "today": 0,
+    "light": 0,
+    "fallback": 0
+   }
+  },
+  {
+   "state": "the same",
+   "head": "the same tree with the cure of rule 20 taken out by hand for this one run (`dynamic: true` removed twice from src/world/light/index.ts, restored by git checkout after it)",
+   "pxDiffer": {
+    "today": 0,
+    "light": 1305189,
+    "fallback": 0
+   },
+   "mostOf255": 38,
+   "says": "the check bites: without the cure a game in play lays the glow beside its lights"
+  },
+  {
+   "state": "replays/la1-1-none-seed-0.json to step 39866 (the thickest crowd), the upright phone 1179x2556, the look offered tests/world/light/dev/ruled-form-with-the-two-picks.json",
+   "head": "the cure of rule 20",
+   "pxDiffer": {
+    "today": 0,
+    "light": 17,
+    "fallback": 0
+   },
+   "mostOf255": 1,
+   "ofPx": 3013524,
+   "says": "17 scattered px by 1 of 255; what laid was the same by FACTS.json (table, glow's box, lights, shadows, view); the cause is UNKNOWN (not looked for)"
+  }
+ ],
+ "commands": [
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 13300 --cost 0 --out out/work/light/wc",
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 13300 --cost 0 --warm 30 --out out/work/light/ww",
+  "node tests/world/light/dev/light-still.mjs --windows phoneUpright --ride replays/la1-1-none-seed-0.json --to 39866 --cost 0 [--warm 30] --look tests/world/light/dev/ruled-form-with-the-two-picks.json --out out/work/light/xc|xw"
+ ],
+ "drawing": "software (SwiftShader)",
+ "label": "MEASURED on the stills by this seat; no test holds it (a test of this kind draws no picture)"
+}
