@@ -101,6 +101,67 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 6, THE LINES BOTH BOSSES RUN: 40 CHANGES, 37 CAUGHT, 3 STOOD; TWO HELD NOW BY TESTS, THE PLACES OF THE CRY'S MARKS AMONG THEM (the lead's br192, br195 and br196, Dec 11, 2026; written 8:30 AM MT, Dec 11, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
+262 files. NOT RUN under a change: the 47 slowest files of the folder and every test outside
+`tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept.
+
+SWEEP 6, MEASURED, alone on my machine, 7:50:29 to 8:23:43 AM MT: 40 changes drawn by seed 6 from the 357
+lines of the Giant's set that the first three sweeps left, the lines the Ogre runs too (index.ts 37,
+kit.ts 1, beats.ts 2); CAUGHT 37 (list 1: 32; list 2: 5, index.ts l.1495, l.2361, l.2661, l.3908 and
+beats.ts l.257); STOOD 3. After every change the file was put back and compared with the kept copy (cmp);
+at the end the three files the same bytes, `git status` empty.
+
+THE THREE THAT STOOD.
+TWO HELD NOW, by a new file `tests/sim/boss/giant-sweep-cry-marks.test.ts` (3 tests):
+1. `index.ts` l.2743, the Warcry's tell, `own.marks.push({ x: ring.x + cos(a) * ring.r, ...` to `-`: THE
+   PLACES WHERE THE CRY'S HELPERS ARE TOLD, every mark laid on the other side of the ring's middle, east
+   for west. It stood because the marks were still on the wall, as many and evenly, and the scenes that
+   read the marks (`giant.test.ts`) have the rider due west of the giant, where the six points are the
+   same six in another order. PROBED:
+   all 24 rides of the Giant hash otherwise with the change. HELD: test 1 (the rider off the axes and off
+   every twelfth of a turn; each mark at its own point of the wall, the first half a step round from the
+   line to him, the others at even steps on; none on a point's twin across the middle). RED with the
+   change ("mark 0, east and west: expected 4.139... to be close to -4.139..."), green without.
+   SEEN IN THE MAKING, its cause NOT READ: with the rider across the giant from where the older scenes
+   have him (a turn of 2/7 of a radian from east), the fixture's giant never came to the tell of his cry
+   ("never reached: warcry tell"). UNKNOWN whether that is the way-out check refusing the cry there, as
+   l.2734 has it, or another thing; a fixture's scene, no ride of the game.
+2. `index.ts` l.4645, `damage`, `if (enemy.gone || enemy.hp <= 0 || hit.amount <= 0) return` to `&&` of
+   the last two: a hit of less than nothing went on and ADDED to the giant's health; a hit on a body with
+   no health left and not yet gone went on to his death a second time. PROBED: the same hash on the 24
+   rides of the Giant and on the 24 of the Ogre (no weapon sends either there). HELD: tests 2 and 3 (a hit
+   of nothing and of less than nothing on the living giant: nothing dealt, his health as it was, nothing
+   said; a hit on a giant whose health the test's own hand set to nothing: nothing dealt, nobody killed,
+   nothing said, the fight still on). RED with the change (2: "a hit of -10: expected { dealt: -10 ...";
+   3: "expected { dealt: +0, killed: true }"), green without.
+ONE WITH NO TEST:
+3. `index.ts` l.1715, the mark of a contract's shape, `return shape.rInner > 0 ? pieceMark(shape) :
+   fanMark(shape)` to `>=`: CHANGES NOTHING, by reading: a piece whose inner edge is its point keeps the
+   very ground a fan keeps (`counts` of the two, line for line, with the inner edge nothing) and lays the
+   fan's edges, the round at the point twice. PROBED: the same hash on the 24 rides of the Giant and on the
+   24 of the Ogre; the three scenes of `giant-sweep-way-out.test.ts`, the fan's far corner among them, pass
+   with the change.
+
+MEASURED with my red tool (the file run, src back by cmp each time): the true tree 3 passed; l.2743
+changed, test 1 failed alone; l.4645 changed, tests 2 and 3 failed, test 1 passed.
+
+MEASURED on this head's tree, alone, 8:29:05 to 8:29:26 AM MT: `tsc --noEmit` 0; the four sweep files, 14
+passed, 0 failed, 0 skipped; `node tools/skips.mjs --check` exit 0 (154 rows). NOT RUN on this head: the
+whole of `tests/sim/boss` (no merge in this head; it differs from b41159f5 by one new test file and this
+record), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no stored ride moved;
+no line of `src/`. Free disk: 3,312 MB.
+
+WHAT A PLAYER SEES: nothing new; no line of the game is changed. Held now, as he sees it: the six marks of
+the Giant's cry stand where the card counts them from the line to him.
+
+THE SIX SWEEPS TOGETHER: 249 changes; 216 caught, 1 hung, 32 stood; of the 32, 14 held now by tests, 3 by
+the fact they lean on, 13 equalities or ties probed, 2 no line of the first land's bosses.
+WHAT IS LEFT: of the Ogre's own lines none; of the lines both bosses run, by the Giant's set, 317 of 480
+(index.ts 295, kit.ts 10, beats.ts 12).
+NEXT, by the lead's br196: row O2045 (the Muster row laid as a box, a mover) before sweep 7.
+
 ## J2: O3041, SWEEP 5, THE OGRE'S OWN LINES TO THEIR END: 46 CHANGES, 38 CAUGHT, 1 HUNG, 7 STOOD; THREE MORE HELD BY TESTS, THE OGRE'S FACING AMONG THEM (the lead's br192 and br195, Dec 11, 2026; written 7:49 AM MT, Dec 11, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files (sweep 4's
