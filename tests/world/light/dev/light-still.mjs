@@ -10,6 +10,7 @@
 //   --ride <file> --to <step>  in place of the hold: a stored ride of replays/ played as stored to that step
 //   --looks <a.json,b.json>    after the three stills, one more with the light for each look offered (a leaf of ways)
 //   --base <url>       the packs' folder as the page is served it (/assets/, the page's own, where none is named)
+//   --scan on          with --ride and --to: no still; the runs of steps in which the rules hold a danger mark, for choosing a step
 //   --more off         the page's stand-in of R2 lays no added picture (R2's `more`): the light as the first sheet showed it
 //   --cost <n>         pictures timed each way (0: none)
 //   --look <file.json> an offer of a look for this sheet in place of the look settings' own (a LandLook)
@@ -33,6 +34,7 @@ const VIEW = a.view === 'data' ? 'data' : 'one';
 const LEVEL = typeof a.level === 'string' ? Number(a.level) : 1;
 const BASE = typeof a.base === 'string' ? a.base : '/assets/';
 const MORE = a.more !== 'off';
+const SCAN = a.scan === true || a.scan === 'on';
 const RIDE = typeof a.ride === 'string' ? JSON.parse(readFileSync(at(a.ride), 'utf8')) : null;
 const TO = typeof a.to === 'string' ? Number(a.to) : 0;
 const LOOKS = typeof a.looks === 'string' ? a.looks.split(',').map((f) => ({ file: f, look: JSON.parse(readFileSync(at(f), 'utf8')) })) : [];
@@ -74,6 +76,14 @@ try {
     const started = RIDE ? await page.evaluate((f) => window.lightDev.startRide(f), RIDE) : await page.evaluate(([s, v, l]) => window.lightDev.startRun(s, v, l), [seed, VIEW, LEVEL]);
     const world = await page.evaluate((b) => window.lightDev.world(b), BASE);
     if (!world.stood) throw new Error(`${name}: the pack of ${world.level} did not stand: ${world.faults.join('; ')}`);
+    if (SCAN) {
+      // no still: where the ride holds danger marks, for choosing a step
+      const runs = await page.evaluate((t) => window.lightDev.scan(t), TO);
+      for (const r of runs) console.log(`light scan: steps ${r.from} to ${r.to}: most ${r.most} at once: ${r.whose.join('; ')}`);
+      facts.scan = runs;
+      await context.close();
+      break;
+    }
     const held = RIDE ? await page.evaluate((t) => window.lightDev.rideTo(t), TO) : await page.evaluate((s) => window.lightDev.hold(s), HOLD);
     if (held.end !== null) throw new Error(`${name}: the run had ended before the still (${held.end} at ${held.clockS.toFixed(1)} s): hold for less`);
     if (LOOK !== null) await page.evaluate((l) => window.lightDev.offer(l), LOOK);
