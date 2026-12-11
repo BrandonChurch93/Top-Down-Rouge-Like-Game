@@ -74,6 +74,16 @@
 // two bolts on a wand's own tip; `show` asked of a body with no card, twice), and two change nothing with the
 // cards as they are, STATED by a probe that is no test: a ring of the Mire Grasp stepped back never lands
 // exactly on its floor, and every mark that never hurts names its look while no mark that hurts names one.
+// A SIXTEENTH SWEEP (seed 16, Dec 10, 2026: forty changes of lines no sweep had drawn, seven stood) is held
+// from "the sixteenth sweep" down: a Sand Ridge's whole spine on open floor on a bearing off the ground's x;
+// a patch of another body that bears the number of this body's cast; and a rush a solid cut, once the solid
+// is gone. Four of the seven change nothing. Two STATED by reading: a refresh is counted "targets.length > 0
+// && card.rally.refresh > 0", and one counted for a rally that linked nobody finds no link when it comes and
+// says nothing; the count that is moved on a held tick "if (bag.refreshAt >= 0)" is none or a tick after the
+// clock's first, never nought. Two with the cards as they are, STATED by a probe that is no test: every card
+// that asks a sight asks the rider no nearer than its range's near edge at its first act, and at a later act
+// it begins on open ground with him on the body's very middle with the change as without; and when the
+// Chime-Staff breaks the bag holds the marks of that one cast alone.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
@@ -2033,5 +2043,129 @@ describe('the fifteenth sweep: a freeze and the counts made from a Strike\'s fir
     expect(plain.free - plain.zone, 'unfrozen: the cooldown from the zone\'s end').toBe(probe.ctx.ticks(n('cooldown_s')));
     // The zone is the staff's and runs on while she is held (the hand's pick at `tendZone`): its end does not move.
     expect(played(held)).toEqual(plain);
+  }, LIMIT_MS);
+});
+
+describe('the sixteenth sweep: a Sand Ridge\'s whole spine on open floor (ENEMIES-behaviours.md l.562, "the whole shape and both tips on visible, open floor, clear of current marks and solids")', () => {
+  // ./obsidian-scarab-guard.test.ts holds a solid under one tip with the rider on the ground's x and the solid
+  // as wide as the ridge is deep. Here the solid is a spot at the very tip, less than half the ridge's depth
+  // across, at each tip in turn, the rider on the ground's x, up its y and on its diagonal.
+  const heading = 'Horn-Toss Fissure, Obsidian Scarab-Guard';
+  const n = num(heading);
+  type Field = { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+  /** The ridges the card laid, the rider on the bearing `way`, the field saying a place is not free where `taken` says so. */
+  const ridges = (way: Vec, taken?: (p: Vec, r: number) => boolean): Hazard['shape'][] => {
+    const bed = makeEliteBed(eliteOf(heading));
+    const field = bed.ctx.modules.field as Field;
+    const was = field.freePlace;
+    if (taken) field.freePlace = (_s, _c, p, r) => (taken(p, r) ? { x: p.x + r + r, y: p.y + r + r } : p);
+    try {
+      const d = half((eliteHas(heading, 'rangeFrom_L') ? n('rangeFrom_L') : 0) + n('range_L'));
+      bed.rider(way.x * d, way.y * d);
+      const at = start(bed, heading);
+      const seen = new Map<number, Hazard['shape']>();
+      const note = (): void => {
+        for (const h of bed.hazards()) if (h.own['form'] === 'ridge' && !seen.has(h.id)) seen.set(h.id, h.shape);
+      };
+      note();
+      runOut(bed, at, note);
+      return [...seen.values()];
+    } finally {
+      if (was) field.freePlace = was;
+      else delete field.freePlace;
+    }
+  };
+
+  it.each([['down the ground\'s x', { x: 1, y: 0 }], ...BEARINGS] as [string, Vec][])('the rider %s: one ridge on open floor; a spot that is not free AT either tip of it leaves none', (_name, way) => {
+    const open = ridges(way);
+    expect(open.length, 'one ridge on open floor').toBe(1);
+    const shape = open[0]!;
+    expect(shape.kind).toBe('capsule');
+    if (shape.kind !== 'capsule') return;
+    const tips: Vec[] = [{ x: shape.x0, y: shape.y0 }, { x: shape.x1, y: shape.y1 }];
+    // The two tips lie apart by more than the ridge is deep: a spot at one is none at the other.
+    expect(Math.hypot(tips[1]!.x - tips[0]!.x, tips[1]!.y - tips[0]!.y)).toBeGreaterThan(shape.r + shape.r);
+    for (const tip of tips) {
+      // Not free: a circle asked whose middle lies within half its own reach of the tip.
+      const at = (p: Vec, r: number): boolean => Math.hypot(p.x - tip.x, p.y - tip.y) < half(r);
+      expect(ridges(way, at).length, `a spot at the tip ${tips.indexOf(tip)}`).toBe(0);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the sixteenth sweep: a patch of another body that bears this body\'s cast number (ENEMIES-elites.md l.143, "no overlap"; play.ts `seedPatch`: "a hand\'s cast number is one body\'s own count, alike on two bodies")', () => {
+  const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+  const n = num(heading);
+  const rider: Vec = { x: half(n('rangeFrom_L') + n('range_L')), y: 0 };
+  const r0 = half(n('glyphAcross_L'));
+  /** The glyphs of one play, with a slow patch of a body that is not hers at `at`, live, bearing the number of her cast. */
+  const glyphs = (at: Vec | null): number => {
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(rider.x, rider.y);
+    const card = start(bed, heading);
+    if (at) {
+      addHazard(bed.state, {
+        ownerId: NEVER, owner: 'enemies', attack: '', class: 'Graze', phase: 'live', shape: { kind: 'circle', x: at.x, y: at.y, r: r0 },
+        liveAt: 0, endAt: NEVER, once: false, raw: 0, effect: 'slow', share: bed.data.number('BriarSpeedShare'), own: { cast: bed.bag().cast },
+      });
+    }
+    const seen = new Set<number>();
+    const note = (): void => {
+      for (const h of bed.hazards()) if (h.own['form'] === 'patch') seen.add(h.id);
+    };
+    note();
+    runOut(bed, card, note);
+    return seen.size;
+  };
+
+  it('with none she lays her glyph where her bolts cross; with one far off she lays it still; with one on that place she lays none', () => {
+    expect(glyphs(null)).toBe(1);
+    expect(glyphs({ x: NEVER, y: NEVER })).toBe(1);
+    expect(glyphs({ x: rider.x + r0, y: rider.y })).toBe(0);
+  }, LIMIT_MS);
+});
+
+describe('the sixteenth sweep: a rush a solid cut stays cut (ENEMIES-elites.md l.111, "Solid tree trunks or walls halt that lunge"; the hand\'s pick at its strike: "the body stands out the rest of the strike and then recovers")', () => {
+  const RUSHES = PLAYS.filter((play) => cardOf(makeEliteBed(eliteOf(play.heading)), play.heading).acts[0]!.rush > 0);
+
+  it('the cards whose first act is a rush are found', () => {
+    expect(RUSHES.length).toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  // What comes after that strike is the card's own: a card of one act recovers there; a chain's next lunge is
+  // asked anew with its own lane (l.108, "with clear straight lane"), and is no part of what is held here.
+  it.each(RUSHES.map((play) => play.heading))('%s: halted half way down its lane by a solid that is gone on the next tick, the body stands where it was halted through every tick left of that act, plain and veteran', (heading) => {
+    const play = RUSHES.find((p) => p.heading === heading)!;
+    const n = num(heading);
+    for (const veteran of [false, true]) {
+      const bed = makeEliteBed(eliteOf(heading), false, veteran);
+      const spot = play.rider(n);
+      bed.rider(spot.x, spot.y);
+      play.setup?.(bed, n);
+      const at = start(bed, heading);
+      bed.bag().cds = bed.bag().cds.map(() => NEVER);
+      const rush = bed.cards[at]!.acts[0]!.rush;
+      bed.wall = bed.e.pos.x + half(rush);
+      const bound = loopBound(bed, 'the halt');
+      while (bed.bag().halt === 0) {
+        bound();
+        bed.step();
+        expect(bed.bag().card, 'the card is under way').toBe(at);
+      }
+      expect(bed.bag().act, 'in its first act').toBe(0);
+      const stood = { ...bed.e.pos };
+      expect(stood.x).toBeCloseTo(bed.wall, NEAR);
+      bed.wall = null;
+      const strike = bed.bag().until;
+      const cut = bed.state.clock.tick;
+      expect(strike, 'the strike has ticks left').toBeGreaterThan(cut + 1);
+      bed.step(strike - cut - 1, () => expect(bed.e.pos, 'through the strike').toEqual(stood));
+      const rest = loopBound(bed, 'the act\'s end');
+      while (bed.bag().card === at && bed.bag().act === 0) {
+        rest();
+        expect(bed.e.pos, 'to the act\'s end').toEqual(stood);
+        bed.step();
+      }
+    }
   }, LIMIT_MS);
 });
