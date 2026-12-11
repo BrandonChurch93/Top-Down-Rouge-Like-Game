@@ -22,8 +22,11 @@ import { ROOT, ROWS, WINDOWS, elementsOf, measureCell, rowOf } from './lay_measu
 /** Every test here decodes pictures: the named limit of a test that does (the lead's rule of Dec 4, 2026). */
 const READS_MS = 60_000;
 /** The drawing before the tests: two runs of the stills tool at one time. MEASURED Dec 10, 2026, 7:52 PM MT, alone:
- * this file whole in 121.05 s. Nine times that. */
-const DRAWS_MS = 1_200_000;
+ * this file whole in 121.05 s. Nine times that.
+ * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so this limit
+ * holds the wait behind the four other files of the folder that draw as well as the drawing: the five files' own
+ * drawing, one after another, is the most a file can wait. */
+const DRAWS_MS = 2_400_000;
 /** The row of the lay test whose measure is asked, and the Text size it is asked at. */
 const ROW = 'w';
 const TEXT = '125';

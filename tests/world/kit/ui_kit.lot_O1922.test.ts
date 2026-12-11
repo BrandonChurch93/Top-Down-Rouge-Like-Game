@@ -24,8 +24,11 @@ import { FAMILY, ROOT, WINDOWS, elementsOf, inkOf, linesOf, stillOf } from './la
 /** Every test here decodes pictures: the named limit of a test that does (the lead's rule of Dec 4, 2026). */
 const READS_MS = 60_000;
 /** The drawing before the tests: two runs of the stills tool at one time. MEASURED Dec 10, 2026, 7:50 PM MT, alone:
- * this file whole in 233.99 s (176 stills). Five times that. */
-const DRAWS_MS = 1_200_000;
+ * this file whole in 233.99 s (176 stills). Five times that.
+ * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so this limit
+ * holds the wait behind the four other files of the folder that draw as well as the drawing: the five files' own
+ * drawing, one after another, is the most a file can wait. */
+const DRAWS_MS = 2_400_000;
 /** The element's name in the carried layouts. */
 const NAME = 'boss name';
 /** The lines a boss's name may take. */

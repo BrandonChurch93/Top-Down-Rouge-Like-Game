@@ -48,8 +48,12 @@ import { FAMILY, ROOT, WINDOWS, WITHIN_PX, elementsOf, faceOf, inkOf, stillOf } 
 
 /** Every test here decodes pictures: the named limit of a test that does (the lead's rule of Dec 4, 2026). */
 const READS_MS = 60_000;
-/** The drawing before the tests: two runs of the stills tool at one time. */
-const DRAWS_MS = 1_200_000;
+/** The drawing before the tests: two runs of the stills tool at one time. MEASURED Dec 10, 2026, alone: this file
+ * whole in 106.67 s.
+ * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so this limit
+ * holds the wait behind the four other files of the folder that draw as well as the drawing: the five files' own
+ * drawing, one after another, is the most a file can wait. */
+const DRAWS_MS = 2_400_000;
 /** The rows of the face that stay clear over a capital and under a foot (the lead's ruling of 7:21 AM MT; the
  * kit's TAIL_CLEAR, which lay_measure.mjs does not hand out). */
 const CLEAR_ROWS = 2;
