@@ -101,6 +101,89 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: THE SWEEP GOES ON, THE WARLORD AND THE RUNNER FIRST; FOUR MORE FILES OF TESTS, NO SRC CHANGED (the lead's br178 of 4:46 PM MT, Dec 10, 2026: "go on with the sweep as a second head of tests alone over faaff977, the Warlord and the Runner first; a hole that proves to be a fault of the game comes to me at once in one line with its place"; written 5:19 PM MT, Dec 10, 2026)
+
+ONE head over faaff97766dd709d8cea6fd282b73271c30e0e9c: tests alone and this record. No file of `src/` is
+changed, so no stored ride can move by it and none was replayed. The DATA SET did not move. NO FAULT OF THE
+GAME WAS FOUND: every new test is green on the tree as it stands.
+
+**The method** is the first sweep's (the entry below): the same probe, never committed. The list of a
+file this time: its fast list of the first sweep, the tests of the beats, and the first head's new files
+(the Warlord 33 files, the Runner 27). A survivor was then tried against a wider list of 20 files of
+`tests/sim/boss` that the fast list did not hold and that run in seconds. Each new test was run green on
+the clean tree and then PROVEN: the change put into the source, the test run, red read, the source put
+back (`git status` read after each proof: no file of `src/` changed).
+
+**MEASURED, what was swept** (a sample of 40 by seed 1 of the places found in the whole file):
+
+| File | Found in file | Tried | Caught | Survived | Fell to the wider list | Held now by a new test | Not held |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `warlord.ts` | 1044 | 40 | 31 | 9 | 2 | 4 | 3 |
+| `runner.ts` | 683 | 40 | 29 | 11 | 0 | 6 | 5 |
+
+Beside the samples, 13 places of the same kinds were tried by hand against the new files alone, because
+a survivor showed the line had sisters in the other roles: the nine lines `bt.fresh(fight)` of the five
+roles, four more lines of the Warlord's raising after a broken opening (l.1418, l.1419, l.1421, l.1441),
+and the word of `cut` in the four roles beside the Runner. 12 are red on a new test; one (warlord.ts
+l.1418) is named below. Of the five `fresh` lines at the opening's own end, three stood green against
+their role's old fast list before (warlord.ts l.1403, runner.ts l.1248, bombardier.ts l.1240) and two
+were caught by it already (skylord.ts l.1520, marksman.ts l.951).
+
+**The four new files** (`tests/sim/boss/`; MEASURED on this tree, alone, 5:18 PM MT, together with the
+first head's nine: 13 files, 337 passed, 0 failed, 0 skipped; the four alone 30 tests; each names a time
+limit of its own, 120,000 ms; none types a number of the game):
+
+| File | Tests | What it holds | The changes it was proven red on |
+| --- | --- | --- | --- |
+| `warlord-edges.test.ts` | 7 | a stand that breaks a recovery leaves a planted banner where it stood; a stagger in a tell with the banner up plants it where the Warlord stands; a standard lost with its bar at nothing, toppled by no signature, stands again full; a Rise again gives the guards back the glow a stagger took, stands a toppled standard up and tells its signature `raised` once; the Warlord's own raising tells `raised` once, at its end; a standard toppled in the opening: after the raising the land's rest and then the next loop, nothing played in it | warlord.ts 848:10, 1677:37, 2190:6, 2203:8; by hand l.1419, l.1420, l.1421, l.1441 |
+| `runner-edges.test.ts` | 2 | the Cart Fishtail's cone ends the card's strike time after it goes live; the escape bar says nothing while its clock stands on a whole second and the Runner cannot be struck | runner.ts 1049:27, 1049:30, 1520:21 |
+| `roles-stand-recovery.test.ts` | 6 | on the five roles, a hit its signature answers with a stand in a recovery: the stand begins at once and after it the loop goes on with what follows that attack, as the recovery's own end leads to; the Runner's bag holds no knife of a Knife Flick whose recovery a stand broke | runner.ts 901:120, 909:6; by hand the word of `cut` in marksman.ts l.893, bombardier.ts l.1189, warlord.ts l.837, skylord.ts l.894 |
+| `roles-loop-fresh.test.ts` | 15 | on the five roles, the loop after the first begins with nothing played in it (the first joint it asks at names no attack played last and a count of nought): where the opening ends of itself, where a beat of the signature is played in the opening's place, and where a stand breaks the opening off | runner.ts 891:10; by hand warlord.ts l.826, l.1403; skylord.ts l.883, l.1520; bombardier.ts l.1240; runner.ts l.1248; marksman.ts l.951 |
+
+**What the wider list caught** (MEASURED, 5:02 to 5:13 PM MT, in the copy): warlord.ts 1053:33 (the side's
+mark of the Muster Line; red in `warlord-muster-mark.test.ts`) and 1390:10 (`own.walked = 0` at the step
+back; red in the test of the Warlord's step back toward the banner). None of the Runner's 11.
+
+**NOT HELD, each named** (STATED by reading; no test was written, none is proven either way):
+
+| Place | The change | Why I read it as no change of what the role does |
+| --- | --- | --- |
+| warlord.ts 1316:10 | `own.until = tick` dropped at the walk to the standard's place | `toPlace` is one of the three phases whose end the clock does not make (l.2150): the walk ends where the body arrives |
+| warlord.ts 2045:18 | `away < kit.keepL` to `<=` | at the tie the step is the lesser of the stride and nothing: no step |
+| warlord.ts 2094:22, l.1418 | `brokeOpening` true in the first bag; its `false` dropped after the raising | every topple writes it anew (l.1441) before the raising reads it (l.1417) |
+| runner.ts 272:41 | named in the first sweep | as there |
+| runner.ts 387:4 | `cache.set` dropped | a cache of a table read from the data: the table is made again each call, the same |
+| runner.ts 901:106 | `own.phase === 'run' \|\| own.attack === ''` to `&&` | `cut` is reached in no busy phase (start, tell, strike, gate, gone); in `run` the attack is always `''` (l.1061, l.1063) and in a recovery never, so both arms answer alike |
+| runner.ts 1235:10 | `own.until = tick + 1` dropped where the signature holds the rest | the clock left at the rest's end is past already, so the next tick asks again (l.1530) |
+| runner.ts 1626:25 | `own.spills < parts` to `<=` | with every part spilt the next would need more health lost than the body has, while its health is not below nothing |
+
+**NOT RUN, named.** The whole `npm test` and `npm run build` (rule T51; no src changed). The slow files of
+`tests/sim/boss` in a sweep: `warlord-marks-free` (488 s), `warlord-guards-turns` (347 s),
+`warlord-guards-way-out` (61 s), `runner-gate-prop` (49 s), `runner-gap-hunt` (30 s), and the five slow
+of the first sweep; every test outside `tests/sim/boss`; every stored ride. So a survivor here means
+"no fast test of the boss folder catches it", not "no test of the repo does". In the copy
+`runner-wall-what.test.ts` fails 1: the copy holds no stored rides; a copy's, not the tree's. Of the two
+files 80 places of 1,727 were tried in this sample; the rest of them are not swept. The other three
+roles got no second sample.
+
+**ONE SHEET: what a player would have met, had one of the held changes been made by mistake** (nothing a
+player sees changes by this head):
+- The Warlord, struck open in a recovery a way off its banner: the banner would have leapt to its feet.
+- A Rise again after a stagger: guards would have stayed without their glow after it, and a land's
+  signature would not have heard that its standard stands again.
+- A standard cut down in the opening: the Warlord would have gone on in the old loop, or begun the new one
+  with the old one's count, so a beat a land plays once a loop would have come no more.
+- The Runner's Cart Fishtail: a cone that ends before it is live, or a tick after.
+- The Runner's escape bar: it would have said the same last second again on every tick its clock stood.
+- Any of the five, struck open in a recovery: what follows that attack (the land's rest, the loop's next
+  place) would have gone wrong after the stand.
+- Any of the five, after a beat or a stand in the opening's place: the next loop would have carried the
+  last loop's count of what was played.
+
+**PICKS: 0.** `node tools/picks.mjs --check` names no line of the four files. `node tools/skips.mjs
+--check` exit 0 (146 places, 146 rows): no test of these is skipped, todo or expected to fail.
+
+
 ## J2: A SWEEP OF SMALL CHANGES OVER MY OWN SRC; NINE FILES OF TESTS, NO SRC CHANGED (the lead's br176 of 3:28 PM MT, Dec 10, 2026: "a sweep of small changes over your own src against its fast tests: name each change no test catches and write the missing test, tests alone"; written 4:42 PM MT, Dec 10, 2026)
 
 ONE head over c0dbd21757efdd2c5a604a77b83813241d01aea9: tests alone and this record. No file of `src/` is
