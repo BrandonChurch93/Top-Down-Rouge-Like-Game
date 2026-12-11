@@ -1264,6 +1264,35 @@ function unlit(sink: WorldSink): WorldSink {
   return out;
 }
 /**
+ * For a measure alone (`calmKinds`; the lead's fx115 of Dec 11, 2026, 7:27 AM MT: "If a light that carries the count lies in a file that is not yours, name
+ * its owner to me"): every thing of the KINDS named that the scene lists is painted by the game's own painter of it, handed a sink whose `flashing` reads
+ * `reduced` (how `reduced`: what that painter itself does with the word, all else at the player's own), or by nothing (how `mute`), or, a body, as if no
+ * hit had just landed on it (how `noflash`: the bits FLAG.flash and FLAG.hitTint taken off a copy of its item). The run with a kind calmed set beside the run
+ * without tells whose paint a count was. The state, the scene's list and the player's setting are not touched; no painter's file is.
+ */
+const kindsCalm = new Map<string, string>();
+const CALM_HOWS: readonly string[] = ['reduced', 'mute', 'noflash'];
+const calmPainters = new WeakSet<WorldPainter>();
+/** The painters of the things listed for the picture last drawn, of the kinds to calm, wrapped where they are not yet: how many were wrapped now. */
+function calmListed(): number {
+  if (kindsCalm.size === 0) return 0;
+  const out = (scene as unknown as { model: { out: WorldItem[] } }).model.out;
+  let wrapped = 0;
+  for (const it of out) {
+    const how = kindsCalm.get(String(it.kind));
+    if (!how) continue;
+    const game = lookFor(it.kind, it.look, it.form);
+    if (!game || calmPainters.has(game)) continue;
+    const calm: WorldPainter = how === 'mute' ? () => undefined
+      : how === 'noflash' ? (item, sink) => game({ ...item, flags: item.flags & ~(FLAG.flash | FLAG.hitTint) }, sink)
+        : (item, sink) => game(item, unlit(sink));
+    calmPainters.add(calm);
+    register(it.kind, it.look, it.form, calm);
+    wrapped += 1;
+  }
+  return wrapped;
+}
+/**
  * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` below 0 on the item it is handed: "not
  * told", src/contracts/world.ts at `shape`, T55 as kit/REQUESTS.md R228 restates it; 0 is nought there and lays no trace), by the game's own line of weaponLines;
  * the state and the scene's list are not touched. The still with the word set beside the still without tells what reading the word changed (the cure of Dec 10,
@@ -3345,6 +3374,15 @@ const effectsDev = {
     for (const l of every) shapesUnlit.add(l);
     installEffects(); reRing(); return [...shapesUnlit];
   },
+  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, mute, noflash). Said once, before the stretch is drawn: a run is of one saying. */
+  calmKinds(list: string[]): string[] {
+    for (const word of list) {
+      const [kind, how] = word.split(':');
+      if (!kind || !how || !CALM_HOWS.includes(how)) throw new Error(`effects dev: calmKinds wants kind:how, how one of ${CALM_HOWS.join(', ')}; got ${word}`);
+      kindsCalm.set(kind, how);
+    }
+    return [...kindsCalm].map(([k, h]) => `${k}:${h}`);
+  },
   muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
   /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
   stonesNoCorner(on: boolean): boolean { stonesCornerOff = on; installEffects(); reRing(); return stonesCornerOff; },
@@ -3590,6 +3628,8 @@ const effectsDev = {
    */
   guideBlocks(alpha: number, blockPx: number, png = false): { rows: number; cols: number; b64: string; url: string | null } {
     effectsDev.show(alpha);
+    // a kind to calm (calmKinds) whose painter was first listed for this very picture: wrapped now, and the picture drawn once more
+    if (calmListed() > 0) effectsDev.show(alpha);
     if (!guidePad) { guidePad = document.createElement('canvas'); guidePad.width = width; guidePad.height = height; }
     if (!guideLinear) {
       guideLinear = new Float64Array(256);
