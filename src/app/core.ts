@@ -2685,6 +2685,15 @@ export function createCore(options: CoreOptions): Core {
       // Restart: a window turned or a Text size changed in the ride before would else stand stale in the new one.)
       const seed = mix32(options.seed + begun());
       const start = structuredClone(last.start);
+      // WHAT THE ACCOUNT BOUGHT IS THE NEW RIDE'S (the lead's ruling of Dec 10, 2026, 10:25 PM MT, fr3r185: "I8
+      // HOLDS ... a saved ride keeps its snapshot; a new ride uses the changed account; my ruling of Dec 9, 12:32
+      // AM yields on that one point"; exact-rules l.199, I8; l.103, G6: "Restart is a fresh ride"): the ranks,
+      // the single purchases and the bought card-pool unlocks, as `startOf` lays them for a ride a screen begins.
+      Object.assign(start, boughtOf(account()));
+      // And its loan is laid anew of that pool, by the cards' one function, as at every Ride (exact-rules l.75,
+      // E5: "Before purchase, every later Ride on this reveal level lends it again"; BUY ends "its entry banner
+      // and guaranteed trial on the reveal level"): a found weapon bought since the ride before is not lent.
+      start.loan = loanAt(start.level, start.poolUnlocks);
       start.firstRun = false;
       // The strip of the level's first bar, as `startOf` lays it for a ride a screen begins.
       start.view = viewNow(barMemoAtStart(data.level(start.level).fights).told);
