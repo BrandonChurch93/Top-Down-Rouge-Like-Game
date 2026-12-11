@@ -59,7 +59,7 @@ import { wallCut, wallShadow } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, STONE_FOOT_CLASSES, STONE_FOOT_FORM, WALL_FOOT_FORM } from './wall-foot';
 import { crankSpinOf } from './crank-wind';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
-import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterSide, musterWay } from './muster-band';
+import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterRowSlot, musterSide, musterWay } from './muster-band';
 import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
 import { reachesBand } from './wall-solids';
@@ -6004,11 +6004,14 @@ export class SceneModel {
 
   /**
    * THE MUSTER LINE'S ROW, SEEN WHERE IT HURTS (muster-band.ts; card W4, game-plan/ENEMIES-bosses.md l.524):
-   * for each side that is live, ONE band, the capsule that hurts on this tick as the rules hold it: a plain
+   * for each side that is live, ONE band, the capsule or the box that hurts on this tick as the rules hold it: a plain
    * live danger capsule with no word of a printed mark, under the hazard's own id. Its printed mark, the
    * floor still to be struck, is listed before it among the marks (hazard). A STAND-IN, never shown as art.
    * The locked ring's fence is said on it as on every mark of the ground (hazard, fenceOf).
    */
+  /** The row of a side that is a box, written anew for each (muster-band.ts, musterRowOf). */
+  private readonly musterRow = musterRowSlot();
+
   private musterBands(state: State, now: number, a: number): void {
     // THE BAND AS THE EFFECTS' PAINTER'S PICTURE (muster-band.ts, MUSTER_BAND_LOOK; the scene's answers to him
     // of Dec 6, 2026, 4:16 PM MT and his ask of 4:50 PM MT): where a painter answers it, the band is listed
@@ -6023,7 +6026,7 @@ export class SceneModel {
     const painted = painter !== null && painter !== lookFor(MUSTER_BAND_KIND, '', MUSTER_BAND_FORM);
     const ring = state.boss?.ring;
     for (const h of state.hazards) {
-      const row = musterRowOf(h);
+      const row = musterRowOf(h, this.musterRow);
       if (row === null) continue;
       const it = this.item(painted ? MUSTER_BAND_KIND : 'hazard', h.id, row.x0, row.y0, row.r);
       it.x2 = row.x1;
@@ -6041,6 +6044,11 @@ export class SceneModel {
         it.form = h.phase;
         it.t = 1;
         it.look = hazardLook('capsule', h.class);
+        // A row that is a box says its rectangle, as a box's lane does (hazard): its half length and its way.
+        if (row.half !== undefined && row.way !== undefined) {
+          it.size2 = row.half;
+          it.angle = row.way;
+        }
         // Seen and hurting no more (WorldItem.seen, on the rows hazard and warning): the band says it as the side's mark does.
         if (seenSpent(h)) it.seen = 'spent';
       }

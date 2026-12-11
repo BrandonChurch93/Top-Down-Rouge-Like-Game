@@ -5,7 +5,7 @@
 import { Container, Point } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { levels, settingNumber, settingNumbers } from '../../../data/index';
-import { STEER_GRID, addHazard, solidCapsule, solidCircle, wayForward } from '../../../sim/contract/index';
+import { STEER_GRID, addHazard, shapeBox, solidCapsule, solidCircle, wayForward } from '../../../sim/contract/index';
 import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf, wholeOf } from '../../../sim/index';
 import { HEAD_OFF_KEY, headOff } from '../../../sim/boss/runner-la1';
@@ -2093,8 +2093,11 @@ function foxTrailProof(): { differ: number; x0: number; y0: number; x1: number; 
  * way-out lanes, the marks from the start wall); else the strike, the row's front that share of the way
  * across. The aisle's place and breadth and the row's depth are the page's own, in shares of the ring's
  * radius, no number of the game. Gives the two bands' box in px of the canvas.
+ * `asBox` (the mapper's row O2045): the live row is laid as the contract's box, as rowOf lays it on the boss
+ * roles' builder's head 822b148c: its first end on the aisle's edge, its far end on the wall on the row's
+ * line nearest the ring's middle, its half width half the row's depth.
  */
-function loadMuster(row: string, share: number, guards = false): Record<string, number | string> {
+function loadMuster(row: string, share: number, guards = false, asBox = false): Record<string, number | string> {
   load('demo', row, 0);
   const state = need();
   const ring = state.boss?.ring;
@@ -2118,7 +2121,13 @@ function loadMuster(row: string, share: number, guards = false): Record<string, 
     const wide = ring.r - edge;
     const across = side * (ring.r - wide / 2);
     const back = live ? from : -ring.r;
-    const rowShape = { kind: 'capsule' as const, x0: ring.x + along, y0: ring.y + side * (edge + r), x1: ring.x + along, y1: ring.y + side * far, r };
+    const inner = Math.min(Math.max(0, from), to);
+    const widest = Math.sqrt(Math.max(0, ring.r * ring.r - inner * inner));
+    const boxed = asBox && r > 0 && edge < widest;
+    const ends = { x: ring.x + along, y0: ring.y + side * (edge + r), y1: ring.y + side * (boxed ? widest - r : far) };
+    const rowShape = boxed
+      ? shapeBox(ends.x, ring.y + side * edge, ends.x, ring.y + side * widest, r)
+      : { kind: 'capsule' as const, x0: ends.x, y0: ends.y0, x1: ends.x, y1: ends.y1, r };
     const lane = { kind: 'capsule' as const, x0: ring.x - ring.r, y0: ring.y + side * (edge + ring.r), x1: ring.x + ring.r, y1: ring.y + side * (edge + ring.r), r: ring.r };
     // THE GUARDS (`guards`; Hazard.figures; row-figures.ts): three a side, side by side from the aisle's edge to
     // the wall, on the row's middle line; in the tell at the start wall's side, where the row forms. The
@@ -2136,8 +2145,8 @@ function loadMuster(row: string, share: number, guards = false): Record<string, 
       mark: { kind: 'stampede', shape: { kind: 'box', x: ring.x + (back + ring.r) / 2, y: ring.y + across, hx: (ring.r - back) / 2, hy: 0, w: wide / 2 }, from: live ? tick - span * 3 : tick - span },
       ...(figures ? { figures } : {}),
     });
-    box.x0 = Math.min(box.x0, rowShape.x0 - r); box.x1 = Math.max(box.x1, rowShape.x0 + r);
-    box.y0 = Math.min(box.y0, rowShape.y0, rowShape.y1); box.y1 = Math.max(box.y1, rowShape.y0, rowShape.y1);
+    box.x0 = Math.min(box.x0, ends.x - r); box.x1 = Math.max(box.x1, ends.x + r);
+    box.y0 = Math.min(box.y0, ends.y0, ends.y1); box.y1 = Math.max(box.y1, ends.y0, ends.y1);
   }
   state.clock.tick++;
   scene.tick(state, []);
