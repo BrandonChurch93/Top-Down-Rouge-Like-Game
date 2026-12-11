@@ -26,7 +26,7 @@ import { keyIntent } from '../../src/app/inputs/keyboard';
 import { chestOf } from '../../src/ui/binders/chest';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { SCREEN, answers, cardId, cells, usesOf } from './closed-choice';
-import { composed } from './helpers';
+import { composed, handLimit } from './helpers';
 
 /** A controller with the buttons named held down and its sticks at rest. */
 const pad = (down: readonly number[]): PadLike => ({ connected: true, axes: [], buttons: Array.from({ length: Math.max(...Object.values(PAD)) + 1 }, (_, i) => ({ pressed: down.includes(i) })) });
@@ -62,6 +62,8 @@ function pressed(core: Core, focus: Focus, intents: Intent[]): string | null {
   for (const intent of intents) takeIntent(core, focus, composed(core).controls, intent);
   return told(core, focus);
 }
+/** The control that leaves the chest's choice with nothing taken (src/app/core.ts, the chest's 'choice' branch). */
+const NOT_NOW = 'run.chest.not_now';
 const texts = (core: Core): string[] => (core.state()!.run.overlay === null ? [] : composed(core).items.flatMap((item) => (item.kind === 'text' ? [item.text] : [])));
 
 describe.each(DEVICES)('$name on the chest\'s choice where one choice stands open (row O2926)', ({ make }) => {
@@ -156,6 +158,23 @@ describe('the picture of the chest\'s choice with another choice opened (row O29
   const rows = (core: Core) => chestOf(core.state()!)!.choices.map((_, place) => composed(core).controls.find((c) => c.id === cardId(place))!);
   /** As near as the same place: under a thousandth of a pixel (a unit of the comparison, no number of the game). */
   const NEAR = 0.001;
+  /** How many digits after the point two lengths agree in (a unit of the comparison). */
+  const DIGITS = 6;
+  type Box = { x: number; y: number; width: number; height: number };
+  /** The room between a card and the next along the run. */
+  const gapOf = (a: Box, b: Box, down: boolean): number => (down ? b.y - (a.y + a.height) : b.x - (a.x + a.width));
+  /**
+   * The mark of a row's frame, or none; null where the row is out of sight. The frame is the smallest part drawn
+   * that holds the row's box (a row cut by the window of its list is the part of its frame in sight); its mark
+   * is the `state` the file gives that part.
+   */
+  const markOf = (core: Core, row: { hit: Box; unseen?: boolean }): string | null | undefined => {
+    if (row.unseen) return null;
+    const holds = (r: Box): boolean => r.x <= row.hit.x && r.y <= row.hit.y && r.x + r.width >= row.hit.x + row.hit.width && r.y + r.height >= row.hit.y + row.hit.height;
+    const frames = composed(core).items.filter((item) => item.kind === 'rect' && (item as { piece?: unknown }).piece !== undefined && holds(item.rect));
+    frames.sort((a, b) => a.rect.width * a.rect.height - b.rect.width * b.rect.height);
+    return (frames[0] as { piece?: { state?: string } } | undefined)?.piece?.state;
+  };
   const lapped = (a: { x: number; y: number; width: number; height: number }, b: { x: number; y: number; width: number; height: number }): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
   it('every choice opened in turn: each choice still has its card, in the choices\' order along the run, none over another, and one choice\'s lines alone are drawn', () => {
@@ -174,6 +193,8 @@ describe('the picture of the chest\'s choice with another choice opened (row O29
         expect(now.every((c) => c !== undefined), `${cell.at}, choice ${place} opened: every choice has a card`).toBe(true);
         const hits = now.map((c) => c.hit);
         for (let i = 1; i < hits.length; i++) {
+          // Two cards in sight stand as far apart as the file lays its first two.
+          if (!now[i - 1]!.unseen && !now[i]!.unseen) expect(gapOf(hits[i - 1]!, hits[i]!, down), `${cell.at}, choice ${place} opened: the gap between cards ${i - 1} and ${i}`).toBeCloseTo(gapOf(first[0]!, first[1]!, down), DIGITS);
           expect(lapped(hits[i - 1]!, hits[i]!), `${cell.at}, choice ${place} opened: cards ${i - 1} and ${i} lie over each other`).toBe(false);
           expect(down ? hits[i]!.y >= hits[i - 1]!.y + hits[i - 1]!.height : hits[i]!.x >= hits[i - 1]!.x + hits[i - 1]!.width, `${cell.at}, choice ${place} opened: card ${i} stands after card ${i - 1}`).toBe(true);
         }
@@ -186,6 +207,44 @@ describe('the picture of the chest\'s choice with another choice opened (row O29
         expect(answers(core), cell.at).toEqual([]);
         seen += 1;
       }
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+
+  it('the mark the file gives the row of its open choice stands on the row opened and on no other', () => {
+    let seen = 0;
+    for (const { cell, core, open, closed } of cells(true)) {
+      const before = rows(core);
+      const [mark, plain] = [markOf(core, before[open]!), markOf(core, before[closed[0]!]!)];
+      // A file that marks no row has no mark to move.
+      if (mark === plain || mark === null || plain === null) continue;
+      for (const place of [...closed, open]) {
+        const card = composed(core).controls.find((c) => c.id === cardId(place))!;
+        core.handFocus({ id: card.id, name: card.name });
+        core.step();
+        const now = rows(core);
+        if (now[place]!.unseen) continue;
+        expect(now.map((row) => markOf(core, row)), `${cell.at}, choice ${place} opened`).toEqual(now.map((row, i) => (row.unseen ? null : i === place ? mark : plain)));
+        seen += 1;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+
+  it('the open choice is forgotten when the chest leaves its choice: the fact is told while the chest asks and gone after NOT NOW', () => {
+    let seen = 0;
+    for (const { cell, core, closed } of cells(true)) {
+      const place = closed[0]!;
+      const card = composed(core).controls.find((c) => c.id === cardId(place))!;
+      core.handFocus({ id: card.id, name: card.name });
+      core.step();
+      expect(core.ui().chestOpen, `${cell.at}: the fact while the chest asks`).toBe(place);
+      core.act(NOT_NOW);
+      for (let n = 0; n < handLimit() && chestOf(core.state()!)?.stage === 'choice'; n++) core.step();
+      expect(chestOf(core.state()!)?.stage === 'choice', `${cell.at}: the chest has left its choice`).toBe(false);
+      core.step();
+      expect(core.ui().chestOpen ?? null, `${cell.at}: the fact after the chest left its choice`).toBeNull();
+      seen += 1;
     }
     expect(seen).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
