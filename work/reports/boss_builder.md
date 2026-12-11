@@ -1,5 +1,84 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 153: NO MOVER (TESTS ALONE). THE SWEEP, LOT 8: HOW A TELL BEGINS AND THE MARK IT LAYS. 88 CHANGES, 19 STOOD GREEN, 11 HELD NOW, 1 HELD ALREADY, 7 NAMED NOT HELD
+
+WRITTEN 12:30 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep5, one commit
+over 8190ad23 (J 152, the head of agent/boss_builder-sweep4). 4955573a stays the head of
+agent/boss_builder-sweep2 and my ONE head for the seventh (the lead's bb74, bb76). No rule line is changed.
+Never rebased, never forced.
+
+### THE ASK (the lead's bb57, standing)
+
+"Run a sweep of your own folders rules ... tests alone, one head over your own, nothing of another hand, no
+stored ride moved."
+
+### WHAT WAS SWEPT
+
+src/sim/boss/index.ts: startTell (66 changes) and layTell (22). One rule line changed at a time in a scratch
+copy; the saved file laid back after each and compared at the end (the same, byte for byte).
+
+### THE MEASURES
+
+- The quick list (106 files, 1,566 tests, green before): 69 of 88 changes turned it red; 19 stood green.
+- Of the 19, 11 are HELD NOW by the new file tests/sim/boss/tells-lot8.test.ts (9 tests, green; each of the
+  11 changes turns it red, run one by one):
+  1. A giant's inherited card told in the place of its added attack: a card the land's rule bars begins all
+     the same; the rule's turned aim is not taken; a barred card does not rest (3 changes). Scene: a Wall
+     Breaker whose end ring alone shuts the way out, so the Ram is told there and asks the rule (R89).
+  2. The Wall Breaker checked without its end ring; the Wall Breaker gives way to the rest, not to the Ram (2).
+  3. The Pounce Chain with no way out gives way to the rest, not to the Cut-in (1): the Cut-in asks the
+     land's rule on that tick, and the rest follows.
+  4. The Twin Charge: its first run is not numbered again (1). The Twin of the second loop then has one run.
+  5. The Quake Stomp with the land's own gaps (Land 8) and no way out gives way to the rest, not to the
+     Charge (1).
+  6. A strike of no tick (1): a Charge whose front stands on the ring's wall has a lane of no length; its
+     mark still hurts for a tick.
+  7. What a recovery was made longer by is kept into the next tell (1): the lip of Land 3's sinkhole then
+     lengthens the Smash's recovery in the first loop and not in the second.
+  8. The key of a call's entry marks is written with no mark in it (1): a field that leaves no point of the
+     wall free.
+- 1 was HELD ALREADY by a file of mine that stood in neither of my lists: the Twin Charge with no lane never
+  gives ground. tests/sim/boss/still-knight.test.ts is red under it (1 failed of 31).
+- 7 are NAMED NOT HELD, each the same game by reading (no scene tells the two apart):
+  a. the land's rule is asked of any inherited card, not the giant's own alone: a giant is told no inherited
+     card but its own (its loop's table and plainOf);
+  b. a card the rule aimed, a lunge that came checked, and a fan that came checked are checked again (3):
+     the same check, on the same tick, of the same mark, gives the same answer;
+  c. the Twin Charge with no way out gives way to the rest, not to the Charge: the Charge is the same lane
+     with a tell no longer (card B4, "never shorter than B1"; the two tells are equal in the data), so it
+     fails the same check and the rest follows either way;
+  d. with the land's gaps the old strip of shelter is kept: no land's signature answers both the gaps
+     (Land 8) and the shelter (Land 7);
+  e. the key of the entry marks is written at any attack's tell: the same step takes it off again
+     (keepMarks, asked on every tick of a giant's fight after the loop has run), so no reader sees it.
+- The wider list (354 files, 6,151 tests): all 7 named not held were ridden over it, one by one, and it stood green under
+  each (6,151 passed, 30 skipped, 6 todo). The new file is not in that list.
+- tsc: no error. The skips' check: 171 rows, PASS.
+- Not run: the whole list (`npm test`), by the standing rule.
+
+### WHAT CAUGHT THE 69 (the first red file of each, as the ride stopped at it)
+
+land-rule-ask.test.ts 13; breaker-la7.test.ts 11; quake-ticks.test.ts 8; wayout.test.ts 7; lanes.test.ts 5;
+giant-charger.test.ts 4; kept-turn.test.ts 3; giant-heavy.test.ts 3; pace.test.ts 2; giant.test.ts 2;
+giant-flanker.test.ts 2; entry-marks.test.ts 2; breaker.test.ts 2; twin.test.ts 1; open-stretch.test.ts 1;
+moments.test.ts 1; land-rule-real.test.ts 1; charge-short-lane.test.ts 1.
+
+### PICKS, EACH WITH ITS UNDO (rule 24)
+
+- PICK: the 7 changes above are named not held and no scene is written for them. UNDO: a scene for one in
+  tests/sim/boss/tells-lot8.test.ts, and strike its line here.
+- PICK (c above rests on the data): if the Twin Charge's tell is ever made longer than the Charge's, the
+  Charge may pass where the Twin fails, and the change is no longer the same game. UNDO: a scene then.
+- PICK: the scene of 6 puts the knight nearer the Ogre's middle than the two bodies' radii, between it and
+  the wall: the only place from which a front on the wall is aimed straight at the wall. The fixture's
+  rider is pushed by nobody. UNDO: drop the last test of the file.
+- PICK: the scenes of 5 and 6 clear the field's solids for the tick, so that the ring's wall alone ends the
+  lane. UNDO: lay the solids back and place the two clear of them.
+
+### FILES OF ANOTHER HAND
+
+None. One new file of my own, and this record.
+
 ## J 152: NO MOVER (TESTS ALONE). THE SWEEP, LOT 7: HOW A PLACE OF THE LOOP BEGINS AND WHAT FOLLOWS AN ATTACK. 39 CHANGES, 2 STOOD GREEN, 1 HELD NOW, 1 NAMED NOT HELD
 
 WRITTEN 11:04 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep4, one commit
