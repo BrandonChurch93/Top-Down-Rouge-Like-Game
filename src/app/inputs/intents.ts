@@ -155,6 +155,11 @@ export class Focus {
    * prompt stands, until the screen under it stands again with a control in focus. See `peek`.
    */
   private under: { screen: string; id: string } | null = null;
+  /**
+   * The tab that Previous tab or Next tab opened (`tabOpened`), and the screens it is a tab of: kept until the
+   * picture that draws it open has been read, a step of the focus, a press, or another screen. See `peek`.
+   */
+  private tabTo: { shell: string; id: string } | null = null;
   private fresh = false;
   private stood = '';
   /**
@@ -223,6 +228,23 @@ export class Focus {
     // (the rule of Dec 3). To undo: `PAGE_IN_PLACE` empty.
     const tile = this.tile;
     if (tile !== null && tile.screen === screen.id && live.some((c) => c.id === tile.id)) return tile.id;
+    // AFTER A CHANGE OF TAB THE FOCUS STANDS ON THE PLATE OF THE TAB NOW OPEN (the keeper's row O3165; the
+    // lead's ruling fr7zw of Dec 11, 2026, 12:41 PM MT, a working pick on game-plan/GAME-PLAN-settings.md
+    // l.314, "focus starts on the active tab or category rail": "after a change of tab by Q, E, LB, RB ... the
+    // focus stands on the plate of the tab that is now open, wherever it stood before; a Confirm there never
+    // opens another tab than the one shown. Where the focus stood inside the old list, it goes to the open
+    // tabs plate too (l.317: the focus never rests on a hidden thing)"; narrowed by his ruling fr7zy of 1:12
+    // PM MT, (a): "Where it stood on a control that is still drawn and live after the change and is the same
+    // control, it KEEPS the focus"; floor reader 7's tests/app/tab-change-focus-on-open-tab.test.ts). The ring
+    // stayed on the tab that had been open, and Confirm sent the player back to the list he had just left; a
+    // row that left with its list gave the focus to a row of the new one. Once the picture draws the tab
+    // opened as the open one (`picked`), its plate has the focus where the control that held it is a tab's
+    // plate or takes no press any more; a control that is no tab and still takes a press keeps it (`kept`,
+    // below). The pick of Dec 10, 7:27 PM (the tabs' block below) gives way for these keys and stands for a
+    // tap on a tab. To undo: these three lines out.
+    const tabTo = this.tabTo;
+    const held = this.id === null ? undefined : live.find((c) => c.id === this.id);
+    if (tabTo !== null && this.drawsOpen(screen, controls, tabTo) && live.some((c) => c.id === tabTo.id) && (held === undefined || held.role === TAB_ROLE)) return tabTo.id;
     const same = shellOf(screen.id) === shellOf(this.screen);
     const kept = same && this.id !== null && live.some((c) => c.id === this.id);
     // THE FOCUS RETURNS WHERE A PROMPT TOOK IT FROM (game-plan/GAME-PLAN-settings.md l.316, of a prompt of the
@@ -380,6 +402,8 @@ export class Focus {
     // tells none and keeps it), or a screen that is neither.
     if (screen.id === CONTROLLER_LOST) { if (this.screen !== CONTROLLER_LOST) this.under = this.id === null ? null : { screen: this.screen, id: this.id }; }
     else if (this.under !== null && (id !== null || screen.id !== this.under.screen)) this.under = null;
+    // The tab a key opened (`tabTo`): read once its picture draws it open; gone with its screen.
+    if (this.tabTo !== null && (shellOf(screen.id) !== this.tabTo.shell || this.drawsOpen(screen, controls, this.tabTo))) this.tabTo = null;
     // What a prompt took the focus from (`left`): the control that held it, where the same screen still draws
     // it and it takes no press. Gone with its screen, and once the focus stands on it again.
     const was = this.id;
@@ -434,10 +458,32 @@ export class Focus {
     this.pressed = { screen: screen.id, id };
     this.fresh = true;
     if (id !== BACK) this.tile = null;
+    this.tabTo = null;
     if (DEED_SCREENS.includes(screen.id)) {
       const ids = this.deeds !== null && this.deeds.screen === screen.id ? this.deeds.ids : [];
       this.deeds = id === BACK ? null : { screen: screen.id, ids: [...ids.filter((was) => was !== id), id] };
     }
+  }
+  /**
+   * Previous tab or Next tab opened a tab of the screen showing (`takeIntent`, the row O3165): a press on no
+   * control, told after the deed. The tile of a page laid in its grid's place is forgotten, as by a press on a
+   * tab (`tile`). See `peek`.
+   */
+  tabOpened(screen: ScreenNow, id: string): void {
+    this.tabTo = { shell: shellOf(screen.id), id };
+    this.tile = null;
+  }
+  /** The picture of one of the screens of `tabTo` that draws its tab as the one open. */
+  private drawsOpen(screen: ScreenNow, controls: readonly ControlLike[], tabTo: { shell: string; id: string }): boolean {
+    return shellOf(screen.id) === tabTo.shell && controls.some((c) => c.id === tabTo.id && c.role === TAB_ROLE && c.picked === true);
+  }
+  /**
+   * The focus set on a control of the screen it stands on, by the taker and by no step: a plate of the rail of
+   * the Settings, the open group's or the one a step along the rail opens (`takeIntent`, the row O3167).
+   */
+  stand(id: string): void {
+    this.id = id;
+    this.tabTo = null;
   }
   /**
    * A key or a button that opens a screen and is a press on no control (Open Settings, game-plan/
@@ -536,14 +582,16 @@ export class Focus {
     if (screen.id === this.back.screen) { this.id = this.back.id; this.screen = screen.id; }
     this.back = null;
   }
-  move(screen: ScreenNow, controls: readonly ControlLike[], step: 1 | -1): boolean {
+  move(screen: ScreenNow, controls: readonly ControlLike[], step: 1 | -1, past?: (c: ControlLike) => boolean): boolean {
     // One stop for a control, however many places it is pressed at: a step by the id's place in the list would
-    // else land on the second place of the same control and never leave it.
-    const live = oneEach(controls.filter((c) => c.enabled && c.id !== 'pause'));
+    // else land on the second place of the same control and never leave it. `past`: the controls that are no
+    // stop of this step (the plates of the Settings' rail that are not open: `takeIntent`, the row O3167).
+    const live = oneEach(controls.filter((c) => c.enabled && c.id !== 'pause')).filter((c) => past === undefined || !past(c));
     const now = this.on(screen, controls);
     if (now === null || live.length < 2) return false;
     const i = live.findIndex((c) => c.id === now);
     this.id = live[(i + step + live.length) % live.length]!.id;
+    this.tabTo = null;
     // A player who walks on while the control the focus was taken from takes a press again has left it himself:
     // it is forgotten (a step inside a prompt, while that control is still dim under it, keeps it).
     const left = this.left;
@@ -742,6 +790,12 @@ function mapStep(controls: readonly ControlLike[], on: string | null, step: 1 | 
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
   const screen = core.screen();
   const has = (id: string): boolean => controls.some((c) => c.id === id && c.enabled);
+  /** Previous tab and Next tab: the tap on a tab, and the focus told of the tab that opened (the row O3165). */
+  const opensTab = (id: string): Taken => {
+    const took = core.act(id);
+    if (took !== 'none') focus.tabOpened(screen, id);
+    return took;
+  };
   // UNDER CONTROLLER LOST ANY FRESH PRESS CLEARS THE PROMPT AND IS NOT PASSED ON (game-plan/SCREENS-run.md,
   // Screen 24: "Keyboard: any fresh key press (`Enter`, `Space`, `Escape`) clears the interruption cleanly
   // without leaking"; "Back (`Escape`, controller `B`, Back arrow, Android Back) clears the interruption
@@ -797,6 +851,44 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // GAME-PLAN-settings.md l.297: "`Left`/`Right` adjust sliders in single-press steps"; the D-pad's too.
       const on = intent.across === true ? focus.peek(screen, controls) : null;
       if (on !== null && sliderIds().includes(on)) return core.act(`${on}:${STEPPER_ENDS[intent.step > 0 ? 1 : 0]}`);
+      // ON THE RAIL OF THE SETTINGS THE GROUP OPENS AS THE FOCUS PASSES ALONG IT (the keeper's row O3167; the
+      // lead's ruling fr7zy of Dec 11, 2026, 1:12 PM MT, (b), by the letter of game-plan/GAME-PLAN-settings.md
+      // l.297, "Arrows/`Q`/`E` switch category", "`LB`/`RB` or D-pad switch category": "on the rail of the
+      // Settings the group opens as the focus passes along it, by the arrows and by the D-pad, and the focus
+      // on that rail never stands on a tab that is not open. The Store, the Outfitter, the Codex and the Pause
+      // keep their rule"; floor reader 7's tests/app/settings-rail-arrows-open-the-group.test.ts). The ring
+      // went to the next group's plate and the rows under the rail stayed another group's.
+      // THE RAIL IS ONE STOP OF THE FOCUS, THE PLATE OF THE GROUP THAT IS OPEN, AND TWO WAYS LEAD FROM IT:
+      //   - Left and Right (the keys', the D-pad's, the stick's: `across`) with the focus on the rail are the
+      //     tap on the plate beside the open one, and the focus goes with it; at an end of the rail, nothing
+      //     (no way round, as Previous tab and Next tab);
+      //   - every other step keeps the order of the list with the rail as that one stop (l.314: "focus starts
+      //     on the active tab or category rail, moves right/down into the content list"): a step on from the
+      //     rail comes to the first control after it, and a step that comes onto the rail, from under it or
+      //     from before it, lands on the open group's plate.
+      // WHY TWO WAYS: the focus steps through one list, the rail first. Were every step along the rail a
+      // change of group, a step on from a plate would open the next group and never reach the rows of its
+      // own: no group but the last could be played by the keys.
+      // PICK (the ruling names the arrows and no way; the plates are laid down the side on the computer and
+      // the iPad, in a row on the sideways phone, in two rows on the upright one): Left and Right in every
+      // window, read from the word and not from the picture. To undo: `along` read another way.
+      // PICK (the ruling names no place for a step that comes onto the rail): the open group's plate.
+      // To undo the rule whole: this block out.
+      if (screen.id === SETTINGS) {
+        const tabs = oneEach(controls.filter((c) => SETTINGS_TAB.test(c.id)));
+        const open = tabs.find((c) => c.picked === true && c.enabled);
+        const from = focus.on(screen, controls);
+        if (open !== undefined && from !== null) {
+          const plate = (id: string): boolean => tabs.some((c) => c.id === id);
+          const along = intent.across === true && plate(from);
+          if (plate(from) && from !== open.id) focus.stand(open.id);
+          if (!along) return focus.move(screen, controls, intent.step, (c) => plate(c.id) && c.id !== open.id) ? 'screen' : 'none';
+          const to = tabs[tabs.indexOf(open) + intent.step];
+          if (to === undefined || !to.enabled || core.act(to.id) === 'none') return 'none';
+          focus.stand(to.id);
+          return 'screen';
+        }
+      }
       return focus.move(screen, controls, intent.step) ? 'screen' : 'none';
     }
     case 'quick': return HAND.includes(screen.id) ? core.act(`card:${intent.position}`) : 'none';
@@ -827,21 +919,21 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
         const tabs = oneEach(controls.filter((c) => SETTINGS_TAB.test(c.id)));
         const now = tabs.findIndex((c) => c.picked === true);
         const to = now < 0 ? undefined : tabs[now + intent.step];
-        return to === undefined || !to.enabled ? 'none' : core.act(to.id);
+        return to === undefined || !to.enabled ? 'none' : opensTab(to.id);
       }
-      if (screen.id === PAUSE) return core.act(intent.step > 0 ? 'run.pause.tab_stats' : 'run.pause.tab_build');
+      if (screen.id === PAUSE) return opensTab(intent.step > 0 ? 'run.pause.tab_stats' : 'run.pause.tab_build');
       {
         // l.294 ("`Q` (previous tab), `E` (next tab), or click tab", "`LB` (previous tab), `RB` (next tab)") and
         // l.296 ("`Q`/`E` switch tab", "`LB`/`RB` switch tab"): the key and the shoulder are the tap on the tab
         // beside the one open, in the order the file lays them, where the screen shows it and it takes a press.
-        // PICK (l.294 and l.296 name the switch and neither an end nor a focus): no way round, as on the
-        // Settings (l.297, above); the focus stays where it is, the press being on no control in focus.
+        // PICK (l.294 and l.296 name the switch and no end): no way round, as on the Settings (l.297, above).
+        // The focus after the change is the lead's (fr7zw, fr7zy (a), the row O3165: `Focus.tabOpened`).
         const open = openTab(core, screen);
         if (open === undefined) return 'none';
         const tabs = oneEach(controls.filter((c) => c.role === TAB_ROLE));
         const now = tabs.findIndex((c) => c.id === open);
         const to = now < 0 ? undefined : tabs[now + intent.step];
-        return to === undefined || !to.enabled ? 'none' : core.act(to.id);
+        return to === undefined || !to.enabled ? 'none' : opensTab(to.id);
       }
     case 'turn': {
       // GAME-PLAN-settings.md l.295, "Store, Outfitter, Loadout, Stable | Turn the plinth": the key and the
