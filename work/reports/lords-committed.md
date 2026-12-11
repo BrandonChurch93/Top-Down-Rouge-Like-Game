@@ -558,3 +558,7 @@ Next lot: late.ts and by-name.ts.
   - Free disk 5195 MB.
 - Dec 11, 2026, 3:11 PM MT. JOURNAL, after a turn that was ended at about 3:07 PM (the step: a draft of one more test written into scratch, and a wait on the sweep). Nothing lost: the draft is whole in scratch, the sweep of lot 13 runs on (87 changes read), no file of the tree was touched by the ended step.
   - Free disk 5194 MB.
+- Dec 11, 2026, 4:04 PM MT. JOURNAL, after a turn that was ended at about 4:02 PM (the step: a wait on the third batch of the sweep). Nothing lost. The sweep of lot 13 is done: 141 changes, 53 stood. The file is as it was (compared with the scratch copy). Tests for the ones that stood lie in scratch; 24 ran green at 3:23 PM, the later ones are not run yet.
+  - Read: ld189 (after lot 13 the next hand on O3163 is mine, a failing test first); ld190.
+  - NEXT: the last tests, the second run under each change that stood, the folder, tsc, the head of lot 13. Then O3163.
+  - Free disk 5188 MB.
