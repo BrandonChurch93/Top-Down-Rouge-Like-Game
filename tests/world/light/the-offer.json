@@ -11,7 +11,7 @@
   "word": "nolight",
   "look": null,
   "is": "THE PLAN'S NAMED FALLBACK, and no light: kit/03-METHOD.md l.154, 'Named fallback: no light map. A grade for each land and the coded shadows alone, the weapons' glow drawn on the effect itself.' It is the game as it stands on main, where the light pass is not laid (the lead's fb48). A PICK of the floors' seat by the lead's fb53 ('Your pick between f, h or a third stands by rule 24, with a failing test first that holds (b)'), in the place of offer h.",
-  "whyThisOne": "(b) of the lead's fb53 is held on EVERY stretch measured, and on the third stretch (level 5's crowd, steps 37876 to 38055 of this tree's ride) every light tried lays more px of flashing blocks in one field than the game has without it at the bar's block: the light as the look stands, offer h, and the two slower ones. Offer h, the pick until that stretch was ridden, holds (b) on the two older stretches and fails it on the crowd, where it also lays more transitions in three places than the game has there (the lead's fb54, term 2). No light measured holds (b) on all three; what holds it is no light. The lights stay under `tried`, to be ridden anew on main's rides after the merge and again on the effects painter's cure.",
+  "whyThisOne": "(b) of the lead's fb53 is held on EVERY stretch measured, and on the third stretch (level 5's crowd, steps 37876 to 38055 of this tree's ride) every light tried lays more px of flashing blocks in one field than the game has without it at the bar's block: the light as the look stands, offers f and h, and the two slower ones. Offer h, the pick until that stretch was ridden, holds (b) on the two older stretches and fails it on the crowd, where it also lays more transitions in three places than the game has there (the lead's fb54, term 2). No light measured holds (b) on all three; what holds it is no light. The lights stay under `tried`, to be ridden anew on main's rides after the merge and again on the effects painter's cure.",
   "whatALightMustDoToBeOffered": "Be named under `tried`, be measured on every stretch, fail (b) on none, lay more transitions than the game in no place counted: tests/world/light/flash-offer.test.ts holds the file to that before `light` may name it."
  },
  "tried": [
@@ -137,12 +137,10 @@
    "word": "uptopainting",
    "look": "tests/world/light/dev/film-way-f-the-light-up-to-the-painting.json",
    "is": "OFFER f, the light up to the painting: a field a little darker, the weapons' light lifting the ground back to the painting and no further.",
-   "saidToTheLead": "ruled on by the lead already, as tests/world/light/flash-offer.test.ts quotes him: 'offer h (960 px less on level 5) meets (b) today and offer f (3,600 px more) does not'",
+   "saidToTheLead": "ruled on by the lead for its px (as tests/world/light/flash-offer.test.ts quotes him: 'offer f (3,600 px more) does not' meet (b)); its one place of more transitions (the crowd, row 3 col 16, found Dec 11, 2026, 9:55 AM MT) goes in the next mail of this seat to the lead, FB54",
    "lookLaid": "7d658aabeecee0d13d26eccb9444d2d736f5e1ee1646a71691ff56e293cfe851",
    "standing": {
-    "notMeasuredOn": [
-     "LA1.5 wide from step 37876"
-    ],
+    "notMeasuredOn": [],
     "atTheBarsBlock": {
      "LA1.1 wide from step 11044": {
       "withoutCssPx2": 0,
@@ -151,13 +149,26 @@
      "LA1.5 wide from step 25595": {
       "withoutCssPx2": 32220,
       "withTheLightCssPx2": 35820
+     },
+     "LA1.5 wide from step 37876": {
+      "withoutCssPx2": 25856,
+      "withTheLightCssPx2": 32400
      }
     },
     "failsBOn": [
-     "LA1.5 wide from step 25595"
+     "LA1.5 wide from step 25595",
+     "LA1.5 wide from step 37876"
     ],
     "placesNotCountedOn": [],
-    "blinksTheLightLays": []
+    "blinksTheLightLays": [
+     {
+      "stretch": "LA1.5 wide from step 37876",
+      "row": 3,
+      "col": 16,
+      "transitionsWithout": 7,
+      "transitionsWithTheLight": 10
+     }
+    ]
    }
   },
   {
@@ -459,6 +470,11 @@
       "places": 26,
       "new": 10,
       "gone": 10
+     },
+     "uptopainting": {
+      "places": 26,
+      "new": 1,
+      "gone": 1
      },
      "darkerfield": {
       "places": 28,

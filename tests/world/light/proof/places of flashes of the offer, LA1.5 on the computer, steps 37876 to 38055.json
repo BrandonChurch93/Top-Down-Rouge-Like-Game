@@ -563,6 +563,61 @@
       }
      ]
     },
+    "uptopainting": {
+     "places": 26,
+     "new": 1,
+     "gone": 1,
+     "mostNewInOneAndTheSameSecond": 3,
+     "withinOneField_px": 32400,
+     "mostFlashes": 5,
+     "theNewPlaces": [
+      {
+       "row": 3,
+       "col": 16,
+       "cssPxOfItsCorner": [
+        960,
+        180
+       ],
+       "mostFlashesInASecond": {
+        "without": 3,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+104",
+         "-110",
+         "+112",
+         "-115",
+         "+121",
+         "-135",
+         "+149"
+        ],
+        "with": [
+         "-45",
+         "+62",
+         "-102",
+         "+105",
+         "-110",
+         "+112",
+         "-115",
+         "+122",
+         "-136",
+         "+149"
+        ]
+       }
+      }
+     ],
+     "theGonePlaces": [
+      {
+       "row": 2,
+       "col": 16,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      }
+     ]
+    },
     "darkerfield": {
      "places": 28,
      "new": 3,

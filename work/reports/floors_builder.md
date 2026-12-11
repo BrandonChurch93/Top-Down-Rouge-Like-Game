@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 9:56 AM MT: OFFER f RIDDEN ON THE CROWD TOO (the one thing the block below left not done for it): it fails (b) there; the lead's fb57
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE LEAD'S fb57 (9:46 AM MT, STATED from it): both questions of FB53 YES; 5202782f named to the landing builder in the place of 2901beb2 for the seventh (my line to him of 9:48 AM MT); "a light that lays more transitions than the game in a place is not offered"; the fallback stands until a light holds (b) on main's stretches; no fourth light before the effects painter's cure is named.
+- MEASURED 9:43 to 9:50 AM MT (one way, niced, nothing beside; `flash-guide.sh` with `THE_THREE=no`, the offer f, into the crowd's kept folder): offer f on level 5's crowd (steps 37876 to 38055 of this tree's older ride), the one tool at rev 72872316a2fe81924b5ca302bde942a7a2281723, share 0, the computer, 60 CSS px: 32,400 px in one field in the worst second against 25,856 without the light (the same figure as offer h there). By the moment not over. Places at 60 CSS px: 26 against 26, 1 new, 1 gone.
+- So offer f is now measured on all three stretches and fails (b) on both stretches of level 5. The crowd's two records in `tests/world/light/proof/` were made anew from the kept runs with it (`ride-the-offer.mjs --only LA1.5 --from 37876 --kept offer-la1-5-wide-37876 --bar-only --write`, exit 0, 9:55 AM MT); f's `standing` in the offer's file is the machine's.
+- ONE PLACE WHERE f LAYS MORE TRANSITIONS THAN THE GAME (the lead's fb54, term 2; ruled in fb57: such a light is not offered): the crowd, row 3 col 16 at 60 CSS px, 10 against 7, the same place as h's first. Owed to the lead in my next mail (FB54); f's `saidToTheLead` in the file says so.
+- RAN (niced, nothing beside, 9:55 AM MT): `npx vitest run tests/world/light/flash-offer.test.ts tests/world/light/flash-records.test.ts`: 2 files, 11 passed, 0 failed, 0 skipped. NOT RUN: tsc (no .ts file moved since 9:39 AM MT), the whole npm test, a build. No file of src moved; src/data/MANIFEST.json does not move; no ride stored.
+- Free disk 2,276 MB at 9:55 AM MT.
+
 ## Dec 11, 2026, 9:41 AM MT: A CORRECTION OF THE PICK: OFFER h FAILS (b) ON LEVEL 5's CROWD; no light tried holds (b) on all three stretches; the offer's file names the plan's fallback (no light map) and every light tried with what the records say of it (an eighth test)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

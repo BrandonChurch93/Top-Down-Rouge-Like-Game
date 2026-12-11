@@ -215,6 +215,99 @@
     "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2937
    }
   },
+  "uptopainting": {
+   "replay": null,
+   "rideAs": null,
+   "flashing": null,
+   "sceneReduce": null,
+   "looksWhoseAddedLightIsNotLaid": [],
+   "shareOfTheTick": 0.0,
+   "pictures": 180,
+   "steps": [
+    0,
+    179
+   ],
+   "ticks": null,
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "deviceScale": 1,
+   "blockPx": 10,
+   "fieldPx": [
+    341,
+    256
+   ],
+   "safeAreaPx": 21824,
+   "mostFlashesOfABlockInAOneSecondPeriod": 11,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 771800,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 335400,
+    "thatWithinOneField_px": 75480,
+    "thatWithinOneField_cssPx2": 75480,
+    "shareOfTheSafeArea": 3.459,
+    "thatSecondBeginsAtStep": 1,
+    "whichSecond": "TWO SECONDS, WHICH MAY NOT BE ONE: `thatWithinOneField_px`, `thatWithinOneField_cssPx2`, `shareOfTheSafeArea`, `thatSecondBeginsAtStep` and `over` are of the one-second period with the most px of such blocks within ONE FIELD (the bar is held to that one); `pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond` is of the period with the most over the WHOLE WINDOW. Each is said whole below.",
+    "theSecondWithTheMostInOneField": {
+     "beginsAtStep": 1,
+     "withinOneField_px": 75480,
+     "overTheWholeWindow_px": 279600
+    },
+    "theSecondWithTheMostOverTheWholeWindow": {
+     "beginsAtStep": 102,
+     "overTheWholeWindow_px": 335400
+    },
+    "over": true
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 50270,
+    "thatInCssPx2": 50270,
+    "shareOfTheSafeArea": 2.303,
+    "largeTransitions": 8,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 16552,
+    "mostPxOfSaturatedRedOnOnePicture": 39798,
+    "redTransitions": 43,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 2,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "theSecondWithTheMostInOneField": {
+     "beginsAtStep": 0,
+     "withinOneField_px": 0,
+     "overTheWholeWindow_px": 0
+    },
+    "theSecondWithTheMostOverTheWholeWindow": {
+     "beginsAtStep": 0,
+     "overTheWholeWindow_px": 0
+    },
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 9,
+     "pxOverInOneSecond": 121600,
+     "withinOneField_px": 55496,
+     "largeTransitions": 9
+    },
+    "60 css px": {
+     "mostFlashes": 5,
+     "pxOverInOneSecond": 36000,
+     "withinOneField_px": 32400,
+     "largeTransitions": 16
+    }
+   },
+   "overTheGuidesBar": true,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.2761,
+    "planLine": "game-plan/BALANCE-feel.md l.57",
+    "theWholeAreaOfTheWorstSecond_mm2": 25572.6,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2116
+   }
+  },
   "darkerfield": {
    "replay": null,
    "rideAs": null,
