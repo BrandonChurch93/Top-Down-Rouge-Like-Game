@@ -1,5 +1,57 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 8:47 AM MT (clock read). O1344 MEASURED ON THE REAL LOOP: THE HORDE IS NOT ONE TIGHT BLOCK IN SECONDS 40 TO 60 (a test alone, no src)
+
+WHY THIS ROW: out of rows after the hand-in of b29a1637, the next open row of my unit by my own pick (the
+lead's RULE 24 (6)). The keeper's row O1344 ("the horde as one tight block by 40 to 60 s") was read as met on
+main by floor reader 4 on tests/sim/enemies/pack.test.ts and kept open for one thing: "no figure of the same
+ride (seconds 40-60) after the rule is measured". O1041, O2014, O2333 wait on the lead's word and were passed.
+
+THE LINE: agent/enemies-horde, cut over the handed head b29a16374aaf0d4c22d56b51123058128e3e8fae (my seat lays
+no main by a plain checkout). The handed head stands as handed: nothing of it is changed.
+ 1. tests/sim/enemies/horde-block-ride.test.ts, NEW, 24 clauses: the first Ride's level from its first step on
+    the real loop (createSim, buildModules, cap row `computer`, RunStart.keptAlive), three riders of the
+    integration bed (StandRider, FightRider, EveryTickRider; bed.ts read, not changed), the bed's two seeds,
+    the view of 1 by name and every closer view the data names (0.67, 0.75, 0.83). Held, each ride: the ride
+    is whole (no end, every step of the window read, no step with an empty field, pairs met); no pair of
+    walking bodies stays closer than enemy_sep_factor times its radii longer than the cap needs to part two
+    bodies on one spot. Time limit RIDE_LIMIT_MS (240,000) by name; the loop bound 4 calls a step of the window.
+ 2. This section. Nothing of src/, of data, of another hand's file.
+
+THE FIGURES, MEASURED (the test's own prints, 24 rides each):
+ - on this head's rules: most alive 15 to 56 a ride; 10,528,513 pairs of walking bodies read; 27 pair-steps
+   closer than the rule keeps them in all 24 rides together, at most 7 in one ride; the longest run of one
+   pair 3 steps; the least share of the radii 0.349; a body's nearest neighbour stood at a mean of 1.634 to
+   7.564 times the radii's sum (the kiter's hordes of 40 to 56 bodies at 1.634 to 2.645).
+ - under main's text (567ee9a4) of the 29 src files in which this head differs from main, the test files it
+   reads being equal on both (bed.ts and its seven helpers, driver.ts): 24 of 24; 10,516,389 pairs; 29
+   pair-steps, at most 7 a ride; the longest run 3 steps; the least share 0.310; nearest 1.634 to 7.478.
+ - the pairs met closer are two Boar Raiders in every ride that has one, both walking: two bodies born close
+   (the run starts at 0.31 to 0.89 of the radii and ends within 3 steps). STATED, read off the prints, not
+   held by a clause of its own.
+ - BEFORE THE RULE, for the same window, by src/sim/enemies/pack.ts's own header: "26 to 41 pursuing pairs
+   under the 0.90 at every tick of seconds 40 to 60, the least 0.63" (STATED there; not ridden again by me).
+
+SHOWN RED, each a throwaway change restored at once (8:41 to 8:44 AM MT):
+ - packStep made to hand the stride back as laid: 12 of 24 red; all eight rides of the kiter: 40,120 to
+   50,373 pair-steps closer, one pair for 263 to 915 steps.
+ - separate made to return at once: 8 of 24 red; one pair for up to 98 steps.
+
+PICK (1), tests/sim/enemies/horde-block-ride.test.ts, the header and `runMost`: BALANCE-feel.md l.248 names
+the distance and the cap and no time, and "soft" allows a pair closer for a while. Taken: the longest time the
+cap alone can need, the pair's whole distance at enemy_sep_push_L_s. Reason: it is the one time the plan's two
+settings give, and it is the loosest reading, so the clause is red only for a block that holds. To undo: runMost.
+OTHER PICKS OF MINE INSIDE THE PIECE: the window is the row's words (40 and 60 s, bounds of the test); only
+pairs of two walking bodies are held (a body in a card is anchored by l.248 itself, a held body is not moved).
+
+MEASURED on the sha of this section's commit: see the mail (tsc, the skips' check, the plan's check, the file).
+NOT RUN on it: the whole of tests/sim/enemies and tests/sim/director, the build, integration, contract, the
+stored rides: it differs from b29a1637 by one new test file and this record (measure Q of the section below).
+MANIFEST not moved. No ride's hash moves by it. No skip, todo or expected fail added.
+
+WHAT A PLAYER SEES: nothing new. The sheet of the row: in seconds 40 to 60 of the first level the raiders
+stand apart, each its own body, about two bodies' breadth from the nearest when a kiter gathers fifty of them.
+
 ## Dec 11, 2026, 8:35 AM MT (clock read 8:34:55). en56 to en58: MAIN 567ee9a4 MERGED UNDER THE SAPPER'S HEAD; THE CROW'S ACT CURED (O3046, O3047); THE CONTRACT BUILDER'S ONE COMMIT LAID OVER IT
 
 THE HEAD: agent/enemies-sapper, this record over a06ef93a062392917bff9415243238d4c98b2e0e. A row a line, oldest
