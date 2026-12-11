@@ -75,10 +75,11 @@ NOTE 2, what "falls back" does not prove. That a door hands the player's value o
 every painter behind the door then uses it and not its fallback was read at the lines named and no further.
 Floor reader 7's walk by play is the proof of that half.
 
-## The correction of 10:40 AM MT, Dec 11
+## The correction, Dec 11
 
 The first laying of this record (765f616d) said of "none found" that it was one `git grep`, MEASURED. That
-sentence was written BEFORE the grep was made. The grep was made after (10:36 to 10:40 AM), and it found what
+sentence was written BEFORE the grep was made. The grep was made after the first laying was pushed (10:33 AM MT, clock read) and before 10:37 AM (clock
+read), and it found what
 the reading had missed:
 
 - `src/app/inputs/touch.ts` l.26 is a reader of the start value of all four rows of the touch stick. It is the
@@ -99,3 +100,7 @@ NOT looked for: a name built from parts at run time, and any file of src that is
 
 NOT DONE: no test written, none run; no page opened. Floor reader 7 answered at 10:34 AM that a red test stands
 on a head of his for each of the three NONE (rows O3151, O3146, O2917), so none is written here.
+
+A second correction: the laying before this one (de1dd064) headed this part "of 10:40 AM" and gave the grep the
+minutes "10:36 to 10:40 AM"; no clock was read for either, and the clock read 10:37 AM after its push. The two
+minutes above are read ones.
