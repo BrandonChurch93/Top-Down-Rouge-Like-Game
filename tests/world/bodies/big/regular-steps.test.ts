@@ -52,7 +52,13 @@ const cutShort = (rec: Rec): boolean => /\brecover none\b/.test(rec.play.spans);
  * Skull-Banner Warchief; the tool says `strike none` and a recovery after it). Such a play holds its tell and its recovery.
  */
 const noStrike = (rec: Rec): boolean => /\bstrike none\b/.test(rec.play.spans) && !cutShort(rec);
-const statesOf = (rec: Rec): string[] => (cutShort(rec) ? WHOLE.slice(0, 2) : noStrike(rec) ? [WHOLE[0]!, WHOLE[2]!] : WHOLE);
+/**
+ * A PLAY MAY BE CUT SHORT IN ITS TELL: the body is felled before any strike; the tool then says `strike none, recover
+ * none`, and the play holds its tell alone (FOUND Dec 11, 2026: the Houndmaster felled 28 steps into his Kennel Call on
+ * the stored ride of the fifth level).
+ */
+const cutInTell = (rec: Rec): boolean => cutShort(rec) && /\bstrike none\b/.test(rec.play.spans);
+const statesOf = (rec: Rec): string[] => (cutInTell(rec) ? WHOLE.slice(0, 1) : cutShort(rec) ? WHOLE.slice(0, 2) : noStrike(rec) ? [WHOLE[0]!, WHOLE[2]!] : WHOLE);
 
 describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BODIES', () => {
   it('the regular Battering Rammer has one, and no two records name one sheet', () => {
@@ -131,11 +137,21 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
     }
   });
 
-  it('a play cut short shows no step after its strike, and the Rammer keeps a whole play beside it', () => {
-    for (const { part, rec } of kept.filter((k) => cutShort(k.rec))) {
+  it('a play cut short shows no step after its strike, and the Rammer keeps a whole play beside it; a play cut short in its tell shows no living step after its tell, and the steps after it are the fall alone', () => {
+    for (const { part, rec } of kept.filter((k) => cutShort(k.rec) && !cutInTell(k.rec))) {
       const last = spansOf(rec.play.spans).find((s) => s.state === 'strike')!.to;
       for (const row of rec.rows) for (const c of row.cells) expect(c.step, `${part} ${row.state}`).toBeLessThanOrEqual(last);
       expect(rec.rows[rec.rows.length - 1]!.state, part).toBe('strike');
+    }
+    // cut short in the tell: the tell's last step is the body's last living step; no row of a strike or a recovery; the
+    // last row of a living state is the tell, and after it stands the row of the fall (`gone`) or nothing
+    for (const { part, rec } of kept.filter((k) => cutInTell(k.rec))) {
+      const last = spansOf(rec.play.spans).find((s) => s.state === 'tell')!.to;
+      expect(rec.rows.some((r) => r.state === 'strike' || r.state === 'recover'), part).toBe(false);
+      const living = rec.rows.filter((r) => r.state !== 'gone');
+      for (const row of living) for (const c of row.cells) expect(c.step, `${part} ${row.state}`).toBeLessThanOrEqual(last);
+      expect(living[living.length - 1]!.state, part).toBe('tell');
+      if (rec.goneSteps !== undefined) expect(rec.play.lastLivingStep, part).toBe(last);
     }
     expect(kept.filter((k) => k.part === 'body-la1-battering-rammer' && !cutShort(k.rec)).length).toBeGreaterThan(0);
     expect(kept.filter((k) => cutShort(k.rec)).map((k) => k.part)).toContain('body-la1-battering-rammer');

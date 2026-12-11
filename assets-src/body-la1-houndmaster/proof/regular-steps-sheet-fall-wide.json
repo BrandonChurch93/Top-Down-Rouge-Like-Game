@@ -1,0 +1,204 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Houndmaster's FALL, wide window, his Kennel Call cut short and his fall at play step by step on a stored ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 1710x3286.jpg",
+ "bytes": 2138725,
+ "sha256": "b29519f66792214adf9835d94f532cfd9d9be380e87aab7ff6cef6e67e83ef8c",
+ "main": "main caf5e0f3",
+ "tree": "df9821dbe70b6a9e389037a77a7664c8e96d72f7",
+ "notTheBuild": true,
+ "ride": "the fifth level of the first land, rider all, seed 0, the wide window: the stored ride replays/la1-5-all-seed-0.json",
+ "replay": {
+  "file": "replays/la1-5-all-seed-0.json",
+  "sha256": "fc1e97c2004a4e95a297f8c5738ab44b876f44850bd9b344a996254e700eaf02",
+  "steps": 41988,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_houndmaster",
+ "play": {
+  "nth": 4,
+  "of": 5,
+  "enemy": 3007,
+  "form": "namedElite",
+  "tougher": false,
+  "card": "Kennel Call, Houndmaster",
+  "spans": "tell 26944 to 26971 (28), strike none, recover none",
+  "shownFrozen": [],
+  "lastLivingStep": 26971,
+  "felledShown": [
+   "burn"
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay replays/la1-5-all-seed-0.json --window wide --look enemy_la1_houndmaster --nth 4 --every 1 --lead 12 --tail 0 --after 60 --follow 320x300:160:225 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/ogre-trial",
+ "every": {
+  "walk": 6,
+  "tell": 7,
+  "strike": 2,
+  "recover": 4,
+  "gone": 5
+ },
+ "close": [
+  "gone",
+  2
+ ],
+ "cutPx": [
+  80,
+  80,
+  185,
+  40
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 12,
+   "every": 6,
+   "cells": [
+    {
+     "step": 26932,
+     "sha256": "6d830a79d0003cef8d8fcc5ceea857b663c75b063141b436c5e4eb211e7d60f5",
+     "shown": [
+      "burn"
+     ]
+    },
+    {
+     "step": 26938,
+     "sha256": "2f70f28a258690a7f5d6f7140a63704f5c39284f6391aa98ab5769ab837693fb",
+     "shown": [
+      "burn"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 28,
+   "every": 7,
+   "cells": [
+    {
+     "step": 26944,
+     "sha256": "c2720432ed68761a129a36a99230bfb1193588f2099e907dbd2b7b47f4f58d1a",
+     "shown": [
+      "burn"
+     ]
+    },
+    {
+     "step": 26951,
+     "sha256": "4ff861b9f84a94320d901748b1b1a23be802d21ecb98cb19ed94d75af249e7ad",
+     "shown": [
+      "burn"
+     ]
+    },
+    {
+     "step": 26958,
+     "sha256": "64d3d887aa5158892eaf3d0c9c06131f528d38d8b525f8f6beed3568fb68ea37",
+     "shown": [
+      "burn"
+     ]
+    },
+    {
+     "step": 26965,
+     "sha256": "2bde5b8057ceb692103e1000bdf3d9e78fb4db1d9ff822756c0ad050f4323d89",
+     "shown": [
+      "burn"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "gone",
+   "steps": 60,
+   "every": 5,
+   "cells": [
+    {
+     "step": 26972,
+     "sha256": "7d1443d2422720b9ba07d3faf85f0e83e813a2ab0ee6e56296df8270a5431b35"
+    },
+    {
+     "step": 26977,
+     "sha256": "5557eca8b0ae2e679d414d3dab46dfad24fd5494fffbef2fa31220024d95c555"
+    },
+    {
+     "step": 26982,
+     "sha256": "88d2eb0260b7236f76be4de5322f355ed13f8ac0d039ef6810420ad8cc696e6d"
+    },
+    {
+     "step": 26987,
+     "sha256": "a1a5db1ab79d43cd8c78c8eb7ae1c255f70f80f477eee475c39b5a734c84abae"
+    },
+    {
+     "step": 26992,
+     "sha256": "4c5695231318927060f1d8c9b68fa077dd49a2317bf2e1b0e178b1cb8e34b4ef"
+    },
+    {
+     "step": 26997,
+     "sha256": "dda7ceb0c5d344d59cd92f5d6f8a93345a8905d06fca9d2af3b59df6db3a2d30"
+    },
+    {
+     "step": 27002,
+     "sha256": "8538f799c59a993f28a7151cdf950d9793f63a0b9ed746da6fb99c9b483504e0"
+    },
+    {
+     "step": 27007,
+     "sha256": "7936e420f0df5ff64c2027687cea2d8338a72ff9a3c0ef197a62eba2eaa5de16"
+    },
+    {
+     "step": 27012,
+     "sha256": "cc9b55c5153fab971cd75de80ebc23eb8154fc99f475e8aab184ac6a60af6640"
+    },
+    {
+     "step": 27017,
+     "sha256": "3cac6be138b2bed364feaea098b1b35fbbee80ad83fcf48c6f1f8dbb880ffaed"
+    },
+    {
+     "step": 27022,
+     "sha256": "c8c8fc2d83b5ae536a8814850656aff44a7a95708af1fa754e222616db8e531b"
+    },
+    {
+     "step": 27027,
+     "sha256": "086865cc1864cdbdfd221183809fb1fddf1bba169ab6bd30dab1d28b7e3f3a18"
+    }
+   ]
+  }
+ ],
+ "seen": "On these pictures at 100 and 200 percent, by the painter's eye: he stands in the tell of his Kennel Call inside a crowd of regulars and is felled 28 steps into it (26971). 26972 to 26974 he is a WHITE shape, and a BRIGHT STAR about as wide as he is tall stands over his head and chest with the number of the blow in it; 26976 to about 26984 he goes down under the star, a dark shape low between the bodies of the crowd; from about 26988 I cannot make him out, the crowd walks over the place. THE STAR STANDS FULL BRIGHT at one place from 26972 to 27002, fades and is gone at 27006: it outlasts everything I can see of his fall. By the rules no other body dies and no blow lands within 1.5 world units of the place in those steps: the star is his death's own. A chest stands at the place from about 26994. No screen of the game covers the fall.",
+ "closeSteps": [
+  26972,
+  26974,
+  26976,
+  26978,
+  26980,
+  26982,
+  26984,
+  26986,
+  26988,
+  26990,
+  26992,
+  26994,
+  26996,
+  26998,
+  27000,
+  27002,
+  27004,
+  27006
+ ],
+ "goneSteps": [
+  26972,
+  27031
+ ],
+ "felledShown": [
+  "burn"
+ ],
+ "strikeIs": "HIS KENNEL CALL"
+}
