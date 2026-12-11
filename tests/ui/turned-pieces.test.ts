@@ -48,8 +48,13 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * And with the planning's twelve files of the Pause with the controller's caps in the carry the same day
  * (`pause_focus_tab` of `pause`; the same row, the lead's ruling of 6:20 AM MT): 36 more, the same tiles in nine
  * files, none with children.
+ * Counted anew by the data's builder on Dec 11, 2026 with the build's own 570 files of the caps of each device
+ * (the keeper's row O3150, the lead's mail of 10:27 AM MT; `level_up` in CARRY.json's `build`, the Settings'
+ * twins of src/ui/carry/settings.json): the hand's 192 hold 576 more, Settings' 378 hold 96 more (the four
+ * corner tiles of the field, as the planning's moment each twin is laid from), none with children; no cap is
+ * turned.
  */
-const TURNED = 4411;
+const TURNED = 5083;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 
