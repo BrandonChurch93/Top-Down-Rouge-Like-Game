@@ -3,6 +3,57 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## The new main under the Land 2 tests: the call of Bramble Cutoff back on level 3; rides 3, 5 and 7 (Dec 10, 2026, 5:55 AM MT, clock read)
+
+Main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (the lead's el12) merged once into agent/elites-o2449 over
+0668bc48. One conflict, tests/lands/la2/level-3-ride.test.ts: the landed file (the enemies' builder's
+4cf8f568, by my yes of 12:26 AM) had the import and the call of brambleCutoff out with a comment that the
+card is not held on this ride; settled to this line's side: `import { brambleCutoff } from './signs';` and
+`brambleCutoff(THIRD);` stand, under the comment that the case asks no wall of a ride. From the main the
+merge also brings tests/lands/la2/relic-stag-left-behind.test.ts with its D9 mark out (the enemies' cure).
+MEASURED on the merged tree, each file a run of its own, alone, niced:
+- level-3-ride.test.ts, 5:44:07 to 5:45:48 AM: 12 passed, 0 failed. LA2.3: 6 chests dropped, opened and
+  collected; the Hart's R1 played 4 times in a fight of 1,683 ticks, 0 walls, 4 plain spills (20 rings):
+  "NO WALL LINKED ON THIS RIDE". So what the enemies' builder said of the ride is measured here, and the
+  call stands on it green.
+- level-5-ride.test.ts, 5:45:48 to 5:47:59 AM: 11 passed. LA2.5: R1 4 times in a fight of 2,227 ticks: 1
+  wall (3 discs of 5, short at the ring's wall, on tick 27368), 3 plain spills (15 rings).
+- level-7-ride.test.ts, 5:47:59 to 5:50:13 AM: 11 passed. LA2.7: R1 4 times in a fight of 2,257 ticks: 0
+  walls, 4 plain spills (20 rings).
+SEEN, not a fault: of the fighter's three rides that meet the Hart, one alone (level 5) draws a wall on this
+main. The card's wall itself is held on the roles' own beds (tests/sim/boss, the boss roles' builder's);
+what a ride of the land holds of it is every R1 it plays, wall or spill.
+ALSO MEASURED, on 0668bc48 before the merge: finds-app-save.test.ts at a view of 1.00 (an overlay on
+src/data/settings.json, committed nowhere and put back), 4:12:35 to 4:15:26 AM: 3 passed. NOT RUN at 1.00 on
+the merged tree.
+NOT RUN on the merged tree: the other files of tests/lands/la2 (levels 1, 2, 4, 6, 8, 9, 10, the kiter's
+rides, the finds, the relic stag's two), the whole npm test, the build.
+What a player sees: nothing; tests and comments only.
+
+## After the third round: the D8 mark lifted, the call of Bramble Cutoff on level 3, the top of signs.ts (Dec 10, 2026, 3:56 AM MT, clock read)
+
+- THE D8 MARK IS OUT (the landing builder's asking of 2:57 AM): 1ccebdf8, one commit over c3e82d13, takes
+  `it.fails` and "EXPECTED FAIL D8" out of tests/lands/la2/relic-stag-purse.test.ts and its row out of
+  tests/tools/skips.list.ts; the cure is the rider and field builder's dca60c03, in the join. MEASURED on the
+  join with it, 2:59 AM: relic-stag-purse.test.ts 2 passed; node tools/skips.mjs --check exit 0, 146 places;
+  tsc 0. Its merge with the join conflicts in tests/tools/skips.list.ts alone, settled by the landing builder
+  (the lead's LB42). 1ccebdf8 is TAKEN as the one Land 2 head of the round (the landing builder, 3:04 AM; the
+  lead's el7, 3:06 AM).
+- THE CALL ON LEVEL 3 (the lead's el8), on agent/elites-o2449 over 1ccebdf8: on this tree
+  level-3-ride.test.ts still calls brambleCutoff(THIRD); the enemies' builder took the call out in his
+  4cf8f568 (in the join; by my yes of 12:26 AM), because that ride draws no wall since the ruling en22. Since
+  c3e82d13 the case asks no wall of a ride, so the call stands on a ride that draws none. Here the comment over
+  the call says so. AT THE MERGE of the new main the lead will name, the file conflicts or his removal wins:
+  the call is put back there, and levels 3, 5 and 7 are ridden again.
+  MEASURED on this tree, alone, niced, 3:54:08 to 3:55:55 AM: level-3-ride.test.ts 12 passed, 0 failed.
+  LA2.3: R1 played 4 times in a fight of 1,656 ticks: 1 wall (3 discs of 5, short at the ring's wall, on tick
+  12936), 3 plain spills (15 rings). On the join the same ride draws no wall (STATED by the enemies'
+  builder on bf076112; not ridden by me on the join with the call in place: NOT MEASURED).
+- THE TOP OF signs.ts said three levels' rides draw the wall alike. It says now what is held: each R1 the
+  Hart plays on the three rides, the linked wall where a ride draws one and the plain spill where it draws
+  none.
+What a player sees: nothing; tests and comments only.
+
 ## The red at the join of round C cured: Bramble Cutoff asks no wall of a ride (2:29 AM MT Dec 10, clock read)
 
 THE RED (the landing builder's mail of 2:13 AM, the lead's el6 of 2:18 AM): on trial/t63-join 01ed7086 (main

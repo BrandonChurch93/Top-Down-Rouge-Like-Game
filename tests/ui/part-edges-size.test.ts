@@ -7,6 +7,7 @@
 // the wrong height: on the round's joined head 797e7172 the ribbon's picture (section.strip.iron.webp, made
 // anew by the kit at another size) stood under rows of the old one, and the names on the chest's cards stood
 // 1 to 2 px lower than their plate's lit face lets them (the sixth reader's table 14, rows C25, P25, C26, P26).
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { COMMITTED } from '../../src/ui/kit-register';
 import edges from '../../src/ui/part-edges.json';

@@ -18,12 +18,12 @@
 // state already. What the method writes in a helper's bag then stands in it. A call that bears no helper (the
 // cap is full) tells nothing. With no such method the call is as it was.
 // The method is the family of EnemiesModule.landRuleAim, landRuleStart, landRuleCarry and landRuleEnded
-// (src/sim/contract/modules.ts, R89); the contract does not carry it yet and the frame reads it guarded
-// (index.ts, callHelpers, OWED).
+// (src/sim/contract/modules.ts, R89) and the contract's own, optional there: the frame calls it guarded
+// (index.ts, callHelpers) and the test sets it by the contract's name and type.
 //
 // No number of the game is typed: the cap is the plan's (card G1), read by name.
 import { describe, expect, it, vi } from 'vitest';
-import type { Ctx, Enemy, State } from '../../../src/sim/contract/index';
+import type { Ctx, Enemy, Modules, State } from '../../../src/sim/contract/index';
 import { bossBody, bossFixture, enter, hookMeasure, own, planNumber, rideRound, tick, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -31,8 +31,8 @@ import type { BossFixture } from './helpers';
 const FIXTURE_TEST_MS = 60_000;
 vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
-/** The method's name on the enemies' module. */
-const SEAM = 'landRuleCalled';
+/** The method's name on the enemies' module (the contract's: EnemiesModule.landRuleCalled). */
+const SEAM = 'landRuleCalled' satisfies keyof Modules['enemies'];
 /** A key of the test's own in a helper's bag: what a land's rule would write there (its file's word). */
 const WORD = 'testWord';
 
@@ -42,7 +42,7 @@ type Told = { tick: number; body: number; born: number[]; inState: boolean; form
 function giantWatched(): { f: BossFixture; told: Told[] } {
   const f = bossFixture();
   const told: Told[] = [];
-  (f.ctx.modules.enemies as unknown as Record<string, unknown>)[SEAM] = (state: State, _ctx: Ctx, body: Enemy, born: readonly Enemy[]): void => {
+  f.ctx.modules.enemies[SEAM] = (state: State, _ctx: Ctx, body: Enemy, born: readonly Enemy[]): void => {
     told.push({
       tick: state.clock.tick, body: body.id, born: born.map((e) => e.id),
       inState: born.every((e) => state.enemies.includes(e)), forms: born.map((e) => e.form),

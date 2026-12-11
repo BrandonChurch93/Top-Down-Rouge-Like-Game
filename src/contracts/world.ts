@@ -141,9 +141,24 @@ export interface WorldItem {
    * (-pi, pi]; not mirrored by `facing`. It stands in every state of an act: for a boss of a role the
    * fight's frame writes the way on every tick from its bag's aim, so at rest and walking it is the last
    * aim. 0 where the body has no act or its way has no length: an aim straight to the right and no aim
-   * read the same.
+   * read the same. On a dead body (the lead's ct48 of Dec 10, 2026, 2:57 AM MT): the `angle` its living
+   * item said at the last tick the scene saw it alive, so that a body turned to its heading falls the way
+   * it flew (src/world/bodies/regular.ts, headingOf) and one that says `diedIn` (see `state`) keeps the aim
+   * it had at the blow. Written by the scene from the sha of that order on; before it a dead body's is 0.
+   * To undo: this sentence.
    */
   readonly angle: number;
+  /**
+   * kind enemy (kit/REQUESTS.md R224; asked by the giants' painter for row O2633; the lead's ruling ct70 of
+   * Dec 10, 2026, 2:14 PM MT, YES as a working pick): the way the body moves on the ground on this tick, in
+   * radians as `angle` is: atan2(dy, dx) on the state's ground, 0 to the right of the screen, a quarter turn
+   * down it; not mirrored by `facing`. Written by the scene from the same step of the body it reckons
+   * `facing` from; a reader reads it and never writes it. It is the way of the MOVE, not of the aim:
+   * `angle` stays what it was before the word. Absent: the body stands on this tick, and every other kind.
+   * A move straight to the right is told as 0, so a painter asks whether the word is there, never whether
+   * it is nought. A painter that does not read it lays the body as before the word.
+   */
+  readonly moveAngle?: number | undefined;
   readonly arc: number;
   /**
    * 1: it looks to the right; -1: to the left. On a ring of the look `shuffleDust` (see `look`): the sign of
@@ -374,7 +389,7 @@ export interface WorldItem {
    * the body's own `act.state` ('move', 'tell', 'strike', 'recover'). `stateSince` and `until`: the first
    * tick of the body's `act` state and the tick it ends; `card`: the code of the card it plays, '' where it
    * plays none. Each is absent where the rules do not write it, on a dead body but for the one word 'aloft'
-   * (below) and on one going off, and
+   * and what `diedIn` brings (below) and on one going off, and
    * on every other kind but shape (below), which says its own phase and ticks by `state`, `stateSince`
    * and `until`, status (R104, the last paragraph here), the warning of a fight's neutral ground (the
    * ground's own `state`, `stateSince` and `until` and never a `card`; the last paragraph at `since`),
@@ -383,6 +398,14 @@ export interface WorldItem {
    * the scene saw it; `state` 'down' from the end of a run by death, with `stateSince` the tick of that
    * end and no `until`; no `state` at any other time, and never a `card`. Whether a tell is the card's
    * first is the painter's to reckon (`until` less `stateSince` beside the card's tell).
+   * ON AN ITEM OF A HAZARD (kinds warning, hazard and shot: a mark's row; row O2565 of work/OWED.md, the
+   * lead's ct44 of Dec 10, 2026, 1:08 AM MT): `card` is the code its maker wrote on the hazard
+   * (src/sim/contract/types.ts, Hazard.card: the rules' one word for it, never the maker's own bag), absent
+   * where the maker wrote none and never ''; no `state`, `stateSince` or `until` comes with it. By it a
+   * painter knows which card a mark is of: a mark that strikes on more than one beat says no `strikeBeat`
+   * and its signs are laid by its card (B5 The Toll Returns,
+   * game-plan/ENEMIES-lords.md l.264, "both visible from lock"). Written by the scene from the sha of that
+   * row on; before it no item of a hazard says one. To undo: the clause.
    * On a `burst` (the manager's BUILD-47, 2, the burst at a death; the effects' painter's line of Dec 4,
    * 2026, 6:22 AM MT, agreed with the scene): `state` is the id of the mutation line whose circle the rules
    * laid about the fallen body on the tick of its death (today 'mutation_blight', the Blightborn spread,
@@ -399,16 +422,31 @@ export interface WorldItem {
    * 'falling', with `stateSince` and `until` as the sentence at `lanedAt` says them for each listing.
    * On a dead body (an item with `deadAt`; the scene's ask of Dec 5, 2026, 6:06 PM MT, the lead's row of
    * 6:00 PM MT): `state` 'aloft' where its owner said the body aloft (Enemy.pose 'air') at the last tick
-   * the scene saw it alive, with no `stateSince`, `until` or `card`; a body that died on the ground says no
-   * state, as before. The word is the scene's own (src/scenes/level/bodies.ts, DEAD_ALOFT). A dead body's
-   * item says the bit `open` of `flags` where, at the last tick the scene saw it alive, its fight was open
-   * on it and its living item's `state` was the word `opening` (the fight's own body: a giant, a boss, a
-   * lord; a death in an open recovery or a wall stun says none); it says no word of `state` for it.
+   * the scene saw it alive, with no `stateSince`, `until` or `card` of its own (those `diedIn` brings
+   * aside); a body that died on the ground says no state, as before. The word is the scene's own
+   * (src/scenes/level/bodies.ts, DEAD_ALOFT). A dead body's item says the bit `open` of `flags` where, at
+   * the last tick the scene saw it alive, its fight was open on it and its living item's `state` was the
+   * word `opening` (the fight's own body: a giant, a boss, a lord; a death in an open recovery or a wall
+   * stun says none); it says no word of `state` for it.
+   * WHAT A FIGHT'S BODY DID AS IT DIED (the lead's ct46 and ct47 of Dec 10, 2026, 2:02 and 2:38 AM MT): the
+   * dead item of a body of a fight (its `enemyId` or one of its `enemyIds`) says `diedIn`, the word of
+   * `state` its living item said at the last tick the scene saw it alive, and with it `stateSince`,
+   * `until` and `card` as that item said them: the first tick of the state it stood in, the tick that
+   * state was to end, the code of the card it played; and its `angle`, as every dead body's (see
+   * `angle`), is that item's: the aim it had at the blow. With `deadAt` a painter reckons the picture the
+   * body showed at the blow, `until` less `deadAt` as `until` less the picture's tick of a living body
+   * (game-plan/ENEMIES-bosses.md l.223, "a tiny freeze", which holds the picture of the blow). `diedIn` is
+   * absent where the living item said no state, and on every other dead body; the three are absent
+   * without it, and each where the living item said none. `state` itself stays the one word 'aloft' or
+   * none: no living word stands in it on a dead body. `spin` stays absent: a count that runs is not kept.
+   * An item that says the bit `open` says `diedIn` 'opening'. Written by the scene from the sha of that
+   * order on; before it no dead item says any of them. To undo: the key and the clause.
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
   readonly until?: number | undefined;
   readonly card?: string | undefined;
+  readonly diedIn?: string | undefined;
   /**
    * Where a living body of the form `boss` is (kind enemy; the scene's ask of Dec 5, 2026, 7:08 PM MT for
    * the bodies' builder, the lead's row of 6:57 PM MT), in the body's own word as its owner wrote it
@@ -478,10 +516,13 @@ export interface WorldItem {
    * step's length in L; `size2` 0: not told, and `angle` is then 0, so a painter reads `size2` before
    * `angle`. A circle of no flight carries 0 in both, as before the words.
    * T55 (the lead's loan of Dec 6, 2026, 6:01 PM MT; the effects' painter's pick and the scene builder's,
-   * 5:46 PM MT): on a flown circle `arc` how far it has flown since its way last turned, in L, to its place
-   * on this tick (WeaponShape.sinceTurn of src/sim/contract/types.ts, handed on as the rules say it), so
-   * that a trace behind it lies on no ground past its corner; `arc` 0: not told or nought, as on a circle
-   * of no flight, and the trace is then drawn as before the word.
+   * 5:46 PM MT; restated Dec 10, 2026, by the lead's ct75 on the effects' painter's ask): on a flown circle
+   * `arc` how far it has flown since its way last turned, in L, to its place on this tick
+   * (WeaponShape.sinceTurn of src/sim/contract/types.ts, handed on as the rules say it), so that a trace
+   * behind it lies on no ground past its corner. `arc` 0 on a flown circle: nought, the tick of a turn or of
+   * the release, and no trace is laid behind it on that tick. `arc` below 0 on a flown circle: not told (its
+   * shape says no `sinceTurn`), and the trace is then drawn as before the word; a circle of no flight
+   * carries 0 in `arc`, as before the word.
    * `t` = (now less `from`) over (`until` less `from`), 0 to 1, between two ticks; `state` its phase (tell,
    * armed, live); `stateSince` = `from` and `until` = `until`, the rules' ticks.
    * `facing`: the sense of a sector's sweep, 1 = clockwise as the player sees it, -1 = against the clock

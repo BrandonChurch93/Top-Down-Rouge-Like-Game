@@ -128,8 +128,16 @@ export const FALCONS = {
   /** REV 2. PICK: a wide faint halo under the trace's line: its width in strike radii, and its share of the line's strength. */
   haloWide: 0.6,
   haloAlpha: 0.35,
-  /** REV 2. PICK: the Eagles' own strike is this share of the size its part is cut at on its first tick and whole on its last (never larger than its file); the rest of its life is the Thunder Bell's (open.ts, BELL). */
+  /** REV 2. PICK: the Eagles' own strike is this share of the size its part is cut at on its first tick and whole on its last (never larger than its file); its thinning and its flip are the Thunder Bell's (open.ts, BELL). */
   flashFrom: 0.7,
+  /**
+   * The Eagles' bolt stands whole until this share of its SHOWN life and is gone at `boltGone`: the two shares the Thunder Bell's
+   * bolt had until Dec 10, 2026, kept here as the Eagles' own when the Bell's moved (open.ts, BELL; the keeper's row O2743 faults
+   * the Bell's bolt alone). The Eagles' lightning is a strike of ONE tick, shown on after it has hit: its bolt is a flash, gone
+   * before its strike's light is (tests/world/effects/falcons.test.ts), and no time it can hit is left for it to stand through.
+   */
+  boltUntil: 0.3,
+  boltGone: 0.55,
 } as const;
 
 const WHITE = 0xffffff;
@@ -224,7 +232,7 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
         const u = clamp01(t);
         const s = k * (FALCONS.flashFrom + (1 - FALCONS.flashFrom) * u);
         twice(sink, EAGLE_STRIKE, round, item.x, item.y, round.wL * s, round.hL * s, turnOf(item.id), (1 - clamp01((u - BELL.fadeFrom) / (1 - BELL.fadeFrom))) * bright);
-        const stands = 1 - clamp01((u - BELL.boltUntil) / (BELL.boltGone - BELL.boltUntil));
+        const stands = 1 - clamp01((u - FALCONS.boltUntil) / (FALCONS.boltGone - FALCONS.boltUntil));
         twice(sink, EAGLE_BOLT, sky, item.x, item.y, sky.wL * k * (u < BELL.flip ? 1 : -1), sky.hL * k, 0, stands * bright);
         return;
       }
