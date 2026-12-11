@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## Dec 10, 2026, 6:51 PM MT: A FAULT OF MY OWN LIGHT FOUND ON A STILL AND CURED (rule 20), AND THE GEMS' LIGHT ON A DAY LAND, A QUESTION WITH ITS LEAF
+## Dec 10, 2026, 6:50 PM MT: A FAULT OF MY OWN LIGHT FOUND ON A STILL AND CURED (rule 20), AND THE GEMS' LIGHT ON A DAY LAND, A QUESTION WITH ITS LEAF
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -15,7 +15,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - MY PICK, not built before the lead's word: on a day land a gem gives no light (LA1's gem gain at nothing; the look keeps the line for the dark lands). The look as it stands still lights the gems.
 - MEASURED on this tree: `npx vitest run tests/world/light` 1 file, 19 passed (6:48 PM MT). Disk 1,667 MB free at 6:49 PM MT.
 
-## Dec 10, 2026, 6:51 PM MT: fb41: THE FIRST RULED FORM STANDS ON THE THIRD WAY; THE THICKEST CROWD OF LEVEL 1; A CURE OFFERED; THE COST
+## Dec 10, 2026, 6:50 PM MT: fb41: THE FIRST RULED FORM STANDS ON THE THIRD WAY; THE THICKEST CROWD OF LEVEL 1; A CURE OFFERED; THE COST
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -29,7 +29,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - fe4767f0 (the scene builder's more and setWords): its cost columns stand since 6:22 PM MT (block of that hour, record `tests/world/light/proof/more-on-the-scenes-door.json`): THE FIFTH ROUND.
 - NOT DONE: the four judged views of the look sample with the light; the cure in the look (the lead's word); the other three windows on the crowd; a device's figure; the bodies' outline judge with the shadows on.
 
-## Dec 10, 2026, 6:51 PM MT: A NOTE TO MYSELF OF THE CARDS' BUILDER'S LINE (6:33 PM MT): O2690
+## Dec 10, 2026, 6:50 PM MT: A NOTE TO MYSELF OF THE CARDS' BUILDER'S LINE (6:33 PM MT): O2690
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
