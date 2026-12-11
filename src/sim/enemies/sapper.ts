@@ -21,7 +21,10 @@ const DEAD = 'Dead Fuse, Sapper killed by the player or by another Sapper before
 const BLAST = 'sapper.blast';
 const DEAD_FUSE = 'sapper.dead';
 
-/** The hand's bag on a body: armed (its one fuse is lit) and the tick a blast of another Sapper reached it. */
+/**
+ * The hand's bag on a body: armed (its one fuse is lit) and the tick a blast of another Sapper felled it
+ * (-1 on a body no blast has felled: a blast that hits it and leaves it alive leaves no tick).
+ */
 interface Play extends JsonObject { armed: boolean; blastAt: number }
 
 function playOf(e: Enemy): Play {
@@ -87,10 +90,16 @@ function blastBodies(state: State, ctx: Ctx, host: Host, centre: Vec, by: Enemy 
   for (const o of bodiesIn(state, centre, outer.r, but)) {
     if (shadowed(o)) continue;
     const zone = zoneOf(o);
-    // A Sapper this blast kills pops in its turn after the chain's delay (l.302): its hand reads the tick.
-    if (o.role === ROLE) playOf(o).blastAt = tick;
+    // A Sapper this blast kills pops in its turn after the chain's delay (l.302): its hand reads the tick
+    // in `died`, which the module calls from inside this hit when the hit is the lethal one (Host.hurt).
+    // A Sapper the blast hits and does not fell keeps no tick (the lead's ruling en54 of Dec 10, 2026, 11:56
+    // PM MT; l.303, "no wait for the first blast"; l.304, "None for the direct kill"): felled by the knight
+    // later on this step, it is the first of a chain and no link.
+    const sapper = o.role === ROLE;
+    if (sapper) playOf(o).blastAt = tick;
     // R113: the blow comes from the blast's middle, also where no body is left to have dealt it (a Dead Fuse).
-    host.hurt(o, zone.cls, by, centre);
+    const felled = host.hurt(o, zone.cls, by, centre);
+    if (sapper && !felled) playOf(o).blastAt = -1;
   }
   for (const o of struck) {
     if (o.gone || o.hp <= 0) continue;
@@ -159,6 +168,13 @@ export const sapper: Hand = {
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },
+
+  // "Once armed it stays rooted and targetable" (l.280); "outer outline stays fixed" (l.281): no push moves
+  // a body in its fuse (the lead's ruling en54 of Dec 10, 2026, 11:56 PM MT: "rooted means no push moves an
+  // armed Sapper"; BALANCE-build.md l.112, "A pose written as planted has zero movement"), so the ring, the
+  // strike's beat and the blast that hits the wave keep one middle. The elite's fuse (l.291) is planted by
+  // its class (index.ts, planted). The module asks this of a body in its tell or its strike alone.
+  planted: (e: Enemy): boolean => keysOf(e).st === 'tell',
 
   tick(state: State, ctx: Ctx, host: Host): void {
     const tick = state.clock.tick;
@@ -289,9 +305,22 @@ export const sapper: Hand = {
     }
   },
 
-  /** The body leaves: a ring whose blast never came goes with it; a blast that is live, and a pop, stay. */
+  /**
+   * The body leaves: a ring whose blast never came goes with it; a blast that came, and a pop, stay.
+   * The blast came when the body itself went off (`think` writes the stage 'strike' before it perishes).
+   * A ring is live by its own clock from the step its fuse names as its end, whether or not its body came
+   * to that step alive: a link's pop goes off at the top of the move (`tick`), before any body thinks, and
+   * may fell a Sapper on the very step its own blast was due. "It cannot hurt the rider if killed before
+   * detonation" (l.286); "One blast per dead Sapper" (l.302).
+   * PICK (ENEMIES-behaviours.md l.302 ranks "an already queued lethal player hit before a live detonation
+   * at an equal time" and names no rank for a blast's hit at that time; l.298 says of the elite that a lethal
+   * hit before release "replaces this entire rider threat"): a body felled on that step by a blast is dead
+   * before its detonation, as one the player's hit felled is: its ring goes with it, live or not, and its
+   * Dead Fuse is its one blast. To undo: spend only a ring in its tell, as before.
+   */
   leave(state: State, _ctx: Ctx, e: Enemy): void {
     spendOwn(state, e);
-    for (const h of state.hazards) if (h.ownerId === e.id && h.own['hand'] === BLAST && h.phase === 'tell') h.phase = 'spent';
+    const came = keysOf(e).st === 'strike';
+    for (const h of state.hazards) if (h.ownerId === e.id && h.own['hand'] === BLAST && h.phase !== 'spent' && (h.phase === 'tell' || !came)) h.phase = 'spent';
   },
 };
