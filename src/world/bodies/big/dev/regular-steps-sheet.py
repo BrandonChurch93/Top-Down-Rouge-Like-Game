@@ -12,6 +12,11 @@ with its STEPS.json: a picture a step of ONE enemy through one play of its card,
 `walk=`, `tell=`, `strike=`, `recover=`: a cell every so many steps of that state (walk: the steps before the tell
 and after the recovery, where the rules say no state of a card); the sheet's own where none is given (6, 6, 2, 4).
 `close=strike:3`: that state again with each pixel twice (nearest), a cell every so many steps.
+A RUN THAT TOOK A PICTURE EVERY SECOND STEP (`--every 2` of regular-steps.mjs; STEPS.json's `every`): every count of
+this sheet is still in STEPS OF THE RIDE, so each of the numbers above must be a multiple of the run's own and each
+state's first picture must be its first step, or no sheet is written; the row's head says how many steps the state
+ran and that a picture was taken every so many of them, and the record holds it (`pictureEvery`). (Until Dec 11,
+2026 the counts were of pictures, and a sheet of such a run would have said `27 steps` of a tell of 54.)
 `strikeis=`: what the strike of THIS card is, in words, for the row's head (`HIS RUN` where none is given: the Ram's).
 `heldby=`: who lays the ice and the pose of THIS body while it is held, for the head's line of a frozen play (a
 regular's where none is given: ice.ts and clip.ts). A body that is no regular (a named elite) is said by its form
@@ -107,6 +112,10 @@ def main():
     if sha(os.path.join(ROOT, facts['replay']['file'])) != facts['replay']['sha256']:
         sys.exit('regular steps sheet: the ride\'s file is not the one the pictures were made of')
     frames = facts['frames']
+    took = int(facts.get('every', 1))   # the run took a picture every so many steps of the ride
+    for k, n in list(every.items()) + ([('close', close[1])] if close else []):
+        if n % took:
+            sys.exit(f'regular steps sheet: `{k}={n}` is no multiple of the run\'s own --every {took}: a cell every so many STEPS cannot be laid')
     for f in frames:
         if sha(os.path.join(ROOT, folder, f['file'])) != f['sha256']:
             sys.exit(f"regular steps sheet: {f['file']} is not the facts' own")
@@ -130,7 +139,12 @@ def main():
         x0, y0 = min(max(fx - cut[0], 0), im.width - cut[0] - cut[1]), min(max(fy - cut[2], 0), im.height - cut[2] - cut[3])
         return im.crop((x0, y0, x0 + cut[0] + cut[1], y0 + cut[2] + cut[3]))
 
-    rows = [(name, of[::n], n, len(of)) for name, of, n in groups if of]
+    for name, of, _ in groups:
+        if of and name in span and of[0]['step'] != span[name][0]:
+            sys.exit(f"regular steps sheet: the first picture of `{name}` is step {of[0]['step']}, not its first step {span[name][0]} (the run's --every {took} and --lead do not meet it)")
+    # a row's count is of STEPS OF THE RIDE: the state's own where the rules name one, else the pictures' reach
+    rows = [(name, of[::n // took], n, span[name][1] - span[name][0] + 1 if name in span else len(of) * took) for name, of, n in groups if of]
+    taken = f' (a picture every {took} of them)' if took > 1 else ''
     cw, ch = cell(frames[0]).size
     per_close = max(1, (per_row * (cw + GAP)) // (cw * TIMES + GAP))
     width = per_row * cw + (per_row - 1) * GAP + 2 * PAD
@@ -149,7 +163,7 @@ def main():
         head.insert(2, f"BY THE RULES THE BODY IS SHOWN FROZEN (src/sim/contract/types.ts, Enemy.shown) at {len(iced)} steps of this play, {iced[0]} to {iced[-1]}: a cell of such a step says FROZEN after the state's word. {held_by}")
     head_lines = [(l, i) for i, t in enumerate(head) for l in wrap(probe, t, small, width - 2 * PAD)]
     title = f'DUSK KNIGHT, WORK IN PROGRESS: {body_name}, {card_words} at play, step by step'
-    close_cells = [f for f in frames if mine(f) and f['state'] == close[0]][::close[1]] if close else []
+    close_cells = [f for f in frames if mine(f) and f['state'] == close[0]][::close[1] // took] if close else []
     n_rows = sum((len(c) + per_row - 1) // per_row for _, c, _, _ in rows)
     n_close = (len(close_cells) + per_close - 1) // per_close
     height = PAD + 34 + len(head_lines) * 19 + 12 + len(rows) * 24 + n_rows * (ch + LABEL + GAP) + (30 + n_close * (ch * TIMES + LABEL + GAP) if close else 0) + PAD
@@ -162,7 +176,7 @@ def main():
         y += 19
     y += 12
     for name, cells, n, of in rows:
-        d.text((PAD, y), f'{words_of[name]}: {of} steps, a cell every {n}; each pixel once', font=font, fill=INK)
+        d.text((PAD, y), f'{words_of[name]}: {of} steps{taken}, a cell every {n}; each pixel once', font=font, fill=INK)
         y += 24
         for i, f in enumerate(cells):
             x = PAD + (i % per_row) * (cw + GAP)
@@ -197,6 +211,8 @@ def main():
               'look': facts['look'], 'play': facts['play'], 'pack': facts['packs'], 'browser': facts['browser'], 'again': facts['again'], 'every': every, 'close': list(close) if close else None, 'cutPx': cut,
               'rows': [{'state': name, 'steps': of, 'every': n, 'cells': [dict({'step': f['step'], 'sha256': f['sha256']}, **({'shown': f['shown']} if f.get('shown') else {})) for f in cells]} for name, cells, n, of in rows], 'seen': seen}
     record.update(given)
+    if took > 1:
+        record['pictureEvery'] = took
     with open(os.path.join(ROOT, proof, f"regular-steps-sheet{'-' + slug if slug else ''}.json"), 'w') as f:
         json.dump(record, f, indent=1)
         f.write('\n')

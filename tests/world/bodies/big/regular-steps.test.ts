@@ -26,6 +26,8 @@ interface Rec {
   rows: Row[];
   /** What the strike of the card is and who lays the ice, where the sheet's line gave them (`strikeis=`, `heldby=`). */
   strikeIs?: string; heldBy?: string;
+  /** Every so many steps of the ride the run took a picture, where that is more than one (the run's `--every`); the state shown again large and a cell every so many steps. */
+  pictureEvery?: number; close?: [string, number] | null;
 }
 const kept = readdirSync('assets-src').filter((p) => existsSync(`assets-src/${p}/proof`)).flatMap((p) => readdirSync(`assets-src/${p}/proof`).filter((f) => RECORD.test(f)).map((f) => ({ part: p, rec: JSON.parse(readFileSync(`assets-src/${p}/proof/${f}`, 'utf8')) as Rec })));
 /** The play's spans as the tool says them: `tell 1 to 5 (5), strike 6 to 9 (4), recover 10 to 12 (3)`. */
@@ -136,6 +138,20 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
 
   // FOUND Dec 11, 2026 on the first trial of the Captain's sheet: a named elite plays card on card, so the pictures
   // after his recovery hold the tell of his NEXT play, and a row made of every step of a state held six steps too many.
+  // Dec 11, 2026: the first sheet of a run that took a picture every SECOND step (the Warchief shown in ice while his
+  // Roar runs on) would have said `27 steps` of a tell of 54: the tool counted pictures. Its counts are steps of the ride.
+  it('a run that took a picture every so many steps says so, and its rows still count steps of the ride: the record holds `pictureEvery`, the run\'s own --every, and every row\'s `every` is a multiple of it', () => {
+    const sparse = kept.filter((k) => k.rec.pictureEvery !== undefined);
+    expect(sparse.map((k) => k.part)).toContain('body-la1-skull-banner-warchief');
+    for (const { part, rec } of kept) {
+      const took = Number(/ --every (\d+) /.exec(rec.again)?.[1]);
+      expect(took, part).toBeGreaterThanOrEqual(1);
+      expect(rec.pictureEvery ?? 1, part).toBe(took);
+      for (const row of rec.rows) expect(row.every % took, `${part} ${row.state}`).toBe(0);
+      if (rec.close) expect(rec.close[1] % took, part).toBe(0);
+    }
+  });
+
   it('a named elite has such sheets too: the record says what the strike of his card is and who lays his ice, and the rows before and after the play hold no step of it', () => {
     const elites = kept.filter((k) => k.rec.play.form !== 'regular');
     expect(elites.map((k) => k.part)).toContain('body-la1-ironclad-captain');
