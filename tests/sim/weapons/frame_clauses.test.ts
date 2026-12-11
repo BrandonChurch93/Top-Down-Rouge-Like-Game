@@ -1,0 +1,319 @@
+// The clauses of src/sim/weapons/frame.ts l.95 to l.254 that no test seen held, found by a probe of hand-made
+// changes of that file, one at a time (work/reports/weapons_builder.md). Tests alone: frame.ts is not touched.
+//
+// The beds stand on the view of 1 BY NAME (helper.ts, weaponFixture: BED_VIEW). Every loop is a count of
+// ticks or of a list. No number of the game is typed: every name, time, length and place is read from the
+// data, from the level's own walls or from the build the game made. A test that lays a thing by hand no build
+// of the game reaches says so.
+import { describe, expect, it, vi } from 'vitest';
+import { catalogue, settingNumber, settings, weapons as weaponRows } from '../../../src/data/index';
+import { WEAPON_BEATS } from '../../../src/sim/contract/index';
+import type { Bounds, Vec } from '../../../src/sim/contract/index';
+import { cycle, num, nums, periodS, row, rowFlag, rowHas, wallStop } from '../../../src/sim/weapons/frame';
+import type { Fire } from '../../../src/sim/weapons/frame';
+import { WEAPONS } from '../../../src/sim/weapons/registry';
+import { weaponFixture } from './helper';
+import type { Form, WeaponFixture } from './helper';
+import { SIDES, fixtureOn, walledLevels } from './wall_bed';
+import type { Side } from './wall_bed';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37). The
+// tests read the data and ask the frame's own functions on a bed, not the real loop. No number of the game.
+const FILE_MS = 120_000;
+vi.setConfig({ testTimeout: FILE_MS });
+
+const cap = settingNumber('rank_cap');
+const all = Object.entries(settings as Record<string, { value: unknown }>).map(([name, s]) => ({ name, value: s.value }));
+const pool = catalogue['Armoury and build IDs']!.order.filter((id) => WEAPONS[id] !== undefined);
+/** The weapons of the pool that have rows of their own. */
+const bases = pool.filter((id) => weaponRows[id] !== undefined);
+
+/** The test's own factors and shares. No number of the game. */
+const TWICE = 2;
+const HALF = 1 / 2;
+const THIRD = 1 / 3;
+const FIFTH = 1 / 5;
+const SEVENTH = 1 / 7;
+/** The decimal places two places are held equal to. The test's own. */
+const DIGITS = 9;
+/** One (a rank, a tick, an event), and none. */
+const ONE = 1;
+const NONE = 0;
+/** The rank under the first and the rank over the last: no build of the game carries either. */
+const UNDER = ONE - ONE;
+const OVER = cap + ONE;
+/** A stat no row of the data names. The test's own word. */
+const NO_ROW = 'no_row_of_this_name';
+const EVOLVED = '_evolved';
+
+/** What the weapons' step hands a weapon for the tick that stands (src/sim/weapons/index.ts l.17). */
+function fireOf(fx: WeaponFixture): Fire {
+  const def = WEAPONS[fx.slot.item]!;
+  return {
+    state: fx.state, ctx: fx.ctx, slot: fx.slot, own: fx.slot.own, id: fx.slot.item, key: def.key, prefix: def.prefix,
+    now: fx.state.clock.tick, d: fx.state.build.derived, evolved: fx.slot.form !== 'base',
+  };
+}
+
+/** A weapon's settings by its key (w_<key>_<stat>): the stat's name and its value, the longest key first so a key that begins another takes none of its rows. */
+const keys = bases.map((id) => ({ id, head: `${WEAPONS[id]!.prefix}_${WEAPONS[id]!.key}_` })).sort((a, b) => b.head.length - a.head.length);
+interface Stat { id: string; stat: string; name: string; value: unknown }
+const stats: Stat[] = all.flatMap((s) => {
+  const k = keys.find((x) => s.name.startsWith(x.head));
+  return k ? [{ id: k.id, stat: s.name.slice(k.head.length), name: s.name, value: s.value }] : [];
+});
+const isNumbers = (v: unknown): v is number[] => Array.isArray(v) && v.every((x) => typeof x === 'number');
+const isFlags = (v: unknown): v is boolean[] => Array.isArray(v) && v.length > NONE && v.every((x) => typeof x === 'boolean');
+const bed = (id: string, rank: number, form: Form = 'base'): Fire => fireOf(weaponFixture(id, rank, form));
+
+describe('frame.ts l.95 to l.107: a setting by a name built in code is the kind it is asked as', () => {
+  it('l.97: num of a setting that is not one number throws with the setting\'s name, for every such setting of the data', () => {
+    const others = all.filter((s) => typeof s.value !== 'number');
+    expect(others.length).toBeGreaterThan(NONE);
+    for (const s of others) expect(() => num(s.name), s.name).toThrow(`The setting ${s.name} is not one number`);
+    // And a name the data does not hold.
+    expect(() => num(NO_ROW)).toThrow(`The setting ${NO_ROW} is not one number`);
+  });
+
+  it('l.104: nums of a setting that is one number, or a list that holds a thing that is no number, throws with the setting\'s name, for every such setting of the data', () => {
+    const single = all.filter((s) => !Array.isArray(s.value));
+    const mixed = all.filter((s) => Array.isArray(s.value) && !isNumbers(s.value));
+    expect(single.length).toBeGreaterThan(NONE);
+    expect(mixed.length).toBeGreaterThan(NONE);
+    for (const s of [...single, ...mixed]) expect(() => nums(s.name), s.name).toThrow(`The setting ${s.name} is no list of numbers`);
+    // The keep: a list of numbers is given as the data holds it.
+    const lists = all.filter((s) => isNumbers(s.value));
+    expect(lists.length).toBeGreaterThan(NONE);
+    for (const s of lists) expect(nums(s.name), s.name).toEqual(s.value);
+  });
+});
+
+describe('frame.ts l.113 to l.144: a weapon\'s row for its rank', () => {
+  /** The rows of a weapon that hold one number a rank. */
+  const ranked = stats.filter((s) => isNumbers(s.value) && s.value.length === cap && !s.stat.endsWith(EVOLVED));
+
+  it('l.123, AS BUILT, laid by hand (no build carries a rank under 1 or over rank_cap): a rank over the rows reads the last rank\'s number and a rank under them the first rank\'s', () => {
+    expect(ranked.length).toBeGreaterThan(NONE);
+    // The case bites: a row whose first and last numbers differ.
+    expect(ranked.some((s) => (s.value as number[])[NONE] !== (s.value as number[])[cap - ONE])).toBe(true);
+    for (const id of bases) {
+      const over = bed(id, OVER);
+      const under = bed(id, UNDER);
+      for (const s of ranked.filter((x) => x.id === id)) {
+        const list = s.value as number[];
+        expect(row(over, s.stat), s.name).toBe(list[cap - ONE]);
+        expect(row(under, s.stat), s.name).toBe(list[NONE]);
+      }
+    }
+  });
+
+  it('l.132: row throws, with the weapon, the stat, the rank and the form, for a stat no row names and for a row that is a yes or no', () => {
+    const flags = stats.filter((s) => isFlags(s.value) && s.value.length === cap);
+    expect(flags.length).toBeGreaterThan(NONE);
+    for (const id of bases) {
+      for (let rank = ONE; rank <= cap; rank++) {
+        const f = bed(id, rank);
+        expect(() => row(f, NO_ROW), id).toThrow(`The row of ${id} holds no number ${NO_ROW} (rank ${rank}, base)`);
+        for (const s of flags.filter((x) => x.id === id)) expect(() => row(f, s.stat), s.name).toThrow(`The row of ${id} holds no number ${s.stat} (rank ${rank}, base)`);
+      }
+    }
+  });
+
+  it('l.138, l.143: a row that is a yes or no is no number: rowHas says no at every rank and in the evolved form, where rowFlag says what the data holds', () => {
+    const flags = stats.filter((s) => isFlags(s.value) && s.value.length === cap);
+    const evolved = stats.filter((s) => typeof s.value === 'boolean' && s.stat.endsWith(EVOLVED));
+    expect(flags.some((s) => (s.value as boolean[]).includes(true))).toBe(true);
+    expect(evolved.some((s) => s.value === true)).toBe(true);
+    for (const s of flags) {
+      const list = s.value as boolean[];
+      for (let rank = ONE; rank <= cap; rank++) {
+        const f = bed(s.id, rank);
+        expect(rowFlag(f, s.stat), `${s.name} rank ${rank}`).toBe(list[rank - ONE]);
+        expect(rowHas(f, s.stat), `${s.name} rank ${rank}`).toBe(false);
+      }
+    }
+    for (const s of evolved) {
+      const stat = s.stat.slice(NONE, -EVOLVED.length);
+      const f = bed(s.id, cap, 'evolved');
+      expect(rowFlag(f, stat), s.name).toBe(s.value);
+      expect(rowHas(f, stat), s.name).toBe(false);
+    }
+    // The keep: a row that holds a number a rank is one, and a stat no row names is none.
+    const numbered = stats.find((s) => isNumbers(s.value) && s.value.length === cap && !s.stat.endsWith(EVOLVED))!;
+    expect(rowHas(bed(numbered.id, ONE), numbered.stat)).toBe(true);
+    expect(rowHas(bed(numbered.id, ONE), NO_ROW)).toBe(false);
+    expect(rowFlag(bed(numbered.id, ONE), NO_ROW)).toBe(false);
+  });
+});
+
+describe('frame.ts l.150 to l.180: the period and the cooldown', () => {
+  const min = settingNumber('cooldown_min_s');
+  /** A row's period of the test's own: twice the least period (seconds of the setting, no number of the game). */
+  const rowS = min * TWICE;
+  /** The first weapon of the pool: the clauses are the frame's, the same for every weapon. */
+  const any = (): WeaponFixture => weaponFixture(bases[NONE]!, ONE);
+
+  it('l.151 (game-plan/BALANCE-build.md l.35): a row\'s period over an attack rate that brings it under cooldown_min_s is cooldown_min_s; at it or over it, the row\'s over the rate (the rate laid by hand)', () => {
+    const fx = any();
+    const f = fireOf(fx);
+    const at = (rate: number): number => {
+      fx.state.build.derived.attackRateMult = rate;
+      return periodS(f, rowS);
+    };
+    expect(at(ONE)).toBe(rowS);
+    expect(at(TWICE)).toBe(min);
+    // The case: the row over this rate is under the least period.
+    expect(rowS / (TWICE * TWICE)).toBeLessThan(min);
+    expect(at(TWICE * TWICE)).toBe(min);
+    expect(at(TWICE * TWICE * TWICE)).toBe(min);
+  });
+
+  it('l.151, l.172: the attacks of a cooldown brought under cooldown_min_s start cooldown_min_s apart, in whole ticks', () => {
+    const fx = any();
+    fx.state.build.derived.attackRateMult = TWICE * TWICE;
+    const every = fx.ctx.ticks(min);
+    // The case: the row over the rate would start them sooner.
+    expect(fx.ctx.ticks(rowS / fx.state.build.derived.attackRateMult)).toBeLessThan(every);
+    const first = fx.state.clock.tick;
+    const starts: number[] = [];
+    for (let i = NONE; i <= TWICE * every; i++) {
+      if (cycle(fireOf(fx), rowS)) starts.push(fx.state.clock.tick);
+      fx.state.clock.tick += ONE;
+    }
+    expect(starts).toEqual([first, first + every, first + TWICE * every]);
+  });
+
+  it('l.178: the beat of an attack\'s start is said at the place the knight stands on that tick, off his start', () => {
+    const fx = any();
+    const r = fx.state.rider;
+    const start = { ...r.pos };
+    // He stands a second's ride off his start along x and half of it back along y (the build's own speed).
+    const ride = fx.state.build.derived.mountSpeed;
+    r.pos = { x: start.x + ride, y: start.y - ride * HALF };
+    r.prev = { ...r.pos };
+    expect(r.pos).not.toEqual(start);
+    fx.ctx.takeEvents();
+    expect(cycle(fireOf(fx), rowS)).toBe(true);
+    const said = fx.ctx.takeEvents().filter((e) => e.type === 'weaponFired');
+    expect(said.length).toBe(ONE);
+    expect(said[NONE]).toMatchObject({ weapon: fx.slot.item, beat: 'fire', pos: { x: start.x + ride, y: start.y - ride * HALF } });
+  });
+
+  it('l.167, l.178: a weapon that names its own beat for its clock\'s start has that beat said and no other, for every beat of the contract; one that names none has none said', () => {
+    for (const name of WEAPON_BEATS) {
+      const fx = any();
+      fx.ctx.takeEvents();
+      expect(cycle(fireOf(fx), rowS, true, name), name).toBe(true);
+      const said = fx.ctx.takeEvents().filter((e) => e.type === 'weaponFired');
+      expect(said.map((e) => (e.type === 'weaponFired' ? e.beat : null)), name).toEqual([name]);
+    }
+    const fx = any();
+    fx.ctx.takeEvents();
+    expect(cycle(fireOf(fx), rowS, true, null)).toBe(true);
+    expect(fx.ctx.takeEvents().filter((e) => e.type === 'weaponFired').length).toBe(NONE);
+  });
+});
+
+describe('frame.ts l.233 to l.255: where a shot\'s middle ends on a wall of the map', () => {
+  /** The first walled level of the data whose four sides have a wall, and a weapon's bed on it. */
+  const walled = (): { f: Fire; b: Bounds } => {
+    for (const w of walledLevels()) {
+      const fx = fixtureOn(bases[NONE]!, { label: '', rank: ONE, form: 'base', one: NONE, crowd: NONE, unit: NONE }, w.level);
+      if (SIDES.every((s) => s.face(fx.bounds) !== null)) return { f: fireOf(fx), b: fx.bounds };
+    }
+    throw new Error('no level of the data has a wall on all four sides');
+  };
+  const xSides = SIDES.filter((s) => s.way.x !== NONE);
+  const ySides = SIDES.filter((s) => s.way.y !== NONE);
+  /** The middle of the walls, and the lesser of the two spans between facing walls: the test's lengths are shares of it. */
+  const middle = (b: Bounds): Vec => ({ x: (b.x0! + b.x1!) * HALF, y: (b.y0! + b.y1!) * HALF });
+  const span = (b: Bounds): number => Math.min(b.x1! - b.x0!, b.y1! - b.y0!);
+  /** The shares of the span the test's places lie off a face: uneven fractions, so the place on a face is no round sum. */
+  const OFFS = [THIRD, FIFTH, SEVENTH];
+
+  it('l.238, l.245: a stretch that ends exactly on a face, or on two in a corner, ends nowhere short of its end (null), as one that ends inside the walls', () => {
+    const { f, b } = walled();
+    const m = middle(b);
+    for (const s of SIDES) {
+      const face = s.face(b)!;
+      const end = s.way.x !== NONE ? { x: face, y: m.y + span(b) * FIFTH } : { x: m.x + span(b) * FIFTH, y: face };
+      expect(wallStop(f, m.x, m.y, end.x, end.y), s.name).toBeNull();
+    }
+    for (const sx of xSides) for (const sy of ySides) expect(wallStop(f, m.x, m.y, sx.face(b)!, sy.face(b)!), `${sx.name} ${sy.name}`).toBeNull();
+    expect(wallStop(f, m.x, m.y, m.x + span(b) * FIFTH, m.y - span(b) * SEVENTH)).toBeNull();
+  });
+
+  /** A stretch along both axes that passes the face of `first` and, farther on, the face of `then`: where its middle meets the first. */
+  const passes = (b: Bounds, first: Side, then: Side, near: number, far: number): { from: Vec; to: Vec; at: Vec } => {
+    const sx = first.way.x !== NONE ? first : then;
+    const sy = first.way.x !== NONE ? then : first;
+    const offX = (sx === first ? near : far) * span(b);
+    const offY = (sy === first ? near : far) * span(b);
+    const from = { x: sx.face(b)! - sx.way.x * offX, y: sy.face(b)! - sy.way.y * offY };
+    // It flies as far along each axis: twice the farther face's distance, so its end lies past both faces.
+    const fly = TWICE * far * span(b);
+    const to = { x: from.x + sx.way.x * fly, y: from.y + sy.way.y * fly };
+    // As far along each axis, so at the nearer face it has gone the nearer face's distance along the other.
+    const gone = near * span(b);
+    const at = sx === first ? { x: sx.face(b)!, y: from.y + sy.way.y * gone } : { x: from.x + sx.way.x * gone, y: sy.face(b)! };
+    return { from, to, at };
+  };
+
+  it('l.248 to l.254: a stretch that passes one face and, farther on, the next ends on the first: on the face itself along that axis, and along the other where it then is, short of the corner; toward each corner, either face first', () => {
+    const { f, b } = walled();
+    for (const sx of xSides) {
+      for (const sy of ySides) {
+        for (const [first, then] of [[sx, sy], [sy, sx]] as [Side, Side][]) {
+          for (let i = NONE; i < OFFS.length - ONE; i++) {
+            const near = OFFS[i + ONE]!;
+            const far = OFFS[i]!;
+            expect(near).toBeLessThan(far);
+            const { from, to, at } = passes(b, first, then, near, far);
+            const end = wallStop(f, from.x, from.y, to.x, to.y)!;
+            const label = `${first.name} then ${then.name}, ${i}`;
+            expect(end, label).not.toBeNull();
+            if (first.way.x !== NONE) {
+              // The face itself, to the last bit; the other axis by the test's own sum, and short of its face.
+              expect(end.x, label).toBe(first.face(b));
+              expect(end.y, label).toBeCloseTo(at.y, DIGITS);
+              expect((then.face(b)! - end.y) * then.way.y, label).toBeGreaterThan(NONE);
+            } else {
+              expect(end.y, label).toBe(first.face(b));
+              expect(end.x, label).toBeCloseTo(at.x, DIGITS);
+              expect((then.face(b)! - end.x) * then.way.x, label).toBeGreaterThan(NONE);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it('l.248: a stretch that meets two faces at once, in their corner, ends in the corner', () => {
+    const { f, b } = walled();
+    for (const sx of xSides) {
+      for (const sy of ySides) {
+        for (const off of OFFS) {
+          const d = off * span(b);
+          const from = { x: sx.face(b)! - sx.way.x * d, y: sy.face(b)! - sy.way.y * d };
+          const end = wallStop(f, from.x, from.y, from.x + sx.way.x * TWICE * d, from.y + sy.way.y * TWICE * d)!;
+          expect(end, `${sx.name} ${sy.name}`).not.toBeNull();
+          expect(end.x, `${sx.name} ${sy.name}`).toBeCloseTo(sx.face(b)!, DIGITS);
+          expect(end.y, `${sx.name} ${sy.name}`).toBeCloseTo(sy.face(b)!, DIGITS);
+        }
+      }
+    }
+  });
+
+  it('l.239, l.251, l.254, AS BUILT, laid by hand (frame.ts l.231: none does today): a stretch that begins past one face and flies on outward, slanted, its end inside the walls along the other axis, ends where it began', () => {
+    const { f, b } = walled();
+    const m = middle(b);
+    for (const s of SIDES) {
+      const out = span(b) * FIFTH;
+      const slant = span(b) * SEVENTH;
+      const face = s.face(b)!;
+      const from = s.way.x !== NONE ? { x: face + s.way.x * out, y: m.y } : { x: m.x, y: face + s.way.y * out };
+      const to = s.way.x !== NONE ? { x: from.x + s.way.x * out, y: from.y + slant } : { x: from.x - slant, y: from.y + s.way.y * out };
+      expect(wallStop(f, from.x, from.y, to.x, to.y), s.name).toEqual(from);
+    }
+  });
+});
