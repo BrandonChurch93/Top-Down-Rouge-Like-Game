@@ -1606,6 +1606,13 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
       const it = items[i]!;
       if (it.kind === 'text' || (it.piece === undefined && it.fill === null) || behindAll(it.rect)) continue;
       if (!(mid.x >= it.rect.x && mid.x <= it.rect.x + it.rect.width && mid.y >= it.rect.y && mid.y <= it.rect.y + it.rect.height)) continue;
+      // A THING ITS PANE HIDES AT THE WORD'S PLACE IS NOT UNDER THE WORD (row O3034 of work/OWED.md, found by floor reader 8 and reckoned by the second screens' helper;
+      // tests/ui/hidden-plate-no-word.test.ts, red before this). A row of a list that its pane cuts keeps its whole box and carries the part of it in sight (`clip`); the
+      // box of the second row of the Pause's build ran on under the legend below the pane, its middle 7 px under the legend's, and the legend's cap and word were taken for
+      // the hidden row's own and moved with it (the wide window at Text 150, under a save's banner).
+      // PICK (the same rule as for the word, above: the middle of a box that is out of sight is no place a player reads): a thing counts only where the part of it in
+      // sight holds the word's place. To undo: drop this line.
+      if (it.clip !== undefined && !(mid.x >= it.clip.x && mid.x <= it.clip.x + it.clip.width && mid.y >= it.clip.y && mid.y <= it.clip.y + it.clip.height)) continue;
       if (first < 0) { if (isPlate(it)) return i; first = i; continue; }
       if (kit.well(it) && inside(items[first]!.rect, it.rect)) return i;
     }
