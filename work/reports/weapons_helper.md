@@ -2,6 +2,141 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE SWEEP, LAST LOT (wh33, wh35): index.ts, shape_hits.ts, registry.ts; AND THE SWEEP IS DONE (Dec 11, 2026, 1:41 AM MT)
+
+The lead's wh33 of Dec 10, 2026, 10:39 PM MT (the standing row) and wh35 of Dec 11, 1:24 AM ("The last lot as you plan
+it ..., then the sweep is done: one mail"); the weapons' builder's word of 1:25 AM ("index.ts, shape_hits.ts,
+registry.ts yours; shapes.ts and plan_words.ts left"). Seed 20261210; each of the three has fewer than 40 places, so
+EVERY place was ridden. Main caf5e0f3. Branch `agent/weapons_helper-sweep`, head
+**9b2ae07b83edbc5823bfdb2acd44d87795349e34**: 2 commits over 122ee083 (28dcd546, 9b2ae07b), 2 new files, tests
+alone; src is as it was (MEASURED: `cmp` of each of the three with its copy taken before the ride, three times
+"same"; `git status --short` empty).
+
+| file | places | tried | caught | TIME | stood | held | named as read | ridden against |
+|---|---|---|---|---|---|---|---|---|
+| index.ts | 9 | 9 | 7 | 0 | 2 | 2 | 0 | 109 files |
+| shape_hits.ts | 18 | 18 | 16 | 0 | 2 | 2 | 0 | 109 files |
+| registry.ts | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 109 files |
+| all | 28 | 28 | 24 | 0 | 4 | 4 | 0 | |
+
+The 109 files: every file of tests/sim/weapons that rides no long loop bed, iron_snares_ring.test.ts and
+stormward_snares_ring.test.ts. NO FAULT OF THE GAME in this lot, no fault of a test, no PICK, no TIME.
+
+### What stood, and what holds it now
+
+index.ts (tests/sim/weapons-sweep/index-edges.test.ts, 3 tests), both on l.42, the guard that lays the starter weapon
+as a run begins (`if (!state.build.weapons.some((s) => s.item === starter))`):
+- `!` taken away: EVERY run begins with no weapon at all. No fast file of tests/sim/weapons saw it: each lays its own
+  weapon over whatever `init` left (STATED: tests/sim/weapons/helper.ts l.76, `weaponFixture`). Whether a file
+  outside tests/sim/weapons sees it: UNKNOWN (not ridden). Held: a run that begins with no weapon carries the starter
+  of its loadout, alone, at its first rank (the first row of its own table), in its base form, from the first tick.
+- `===` turned to `!==`: a build that carries the starter already was given a second one, and a build that carries
+  another weapon and no starter was given none. Held (2 tests; both are red on the `!` taken away too, the first by
+  its premise).
+
+shape_hits.ts (tests/sim/weapons-sweep/shape-hits-edges.test.ts, 7 tests), both on l.70, the guard on the names the
+frame keeps (`ids === null || typeof ids !== 'object' || Array.isArray(ids)`):
+- each `||` turned to `&&`: a state that keeps NO names goes on to `Object.keys` of nothing, which throws. STATED
+  (src/sim/weapons/frame.ts l.388, l.389): the frame takes the key away with the last shape, so the state is a real
+  one: a rule that kept a shape of an earlier tick and asks of it when the list stands empty. The builder's file asks
+  only while names are kept. Held, every row of the Blight Curse: a thread kept from an earlier tick, asked of when no
+  shape stands and no names are kept (both MEASURED as the clause's premise), is answered by the word of its phase
+  (live: true; tell, armed: false), nothing thrown. One clause more for the first `||`: names laid as a null.
+
+registry.ts: one place (l.56, `!def` to `def`), caught in 4 s by foe_at_wall.test.ts. No file of clauses.
+
+### MEASURED
+
+- Each held clause red on its own change and green on the head: `node /tmp/sweep/one.mjs <name> <i> <file>` in a
+  scratch copy: shape_hits 2 red (7 failed of 7), 4 red (6 failed, the null clause green as it should be), 0 green (7
+  passed); index 4 red (3 failed of 3), 5 red (2 failed, the first clause green as it should be), 0 green (3 passed),
+  all on the files as committed.
+- `npx vitest run tests/sim/weapons-sweep/` in the real tree: 19 files, 213 tests passed.
+- `npx tsc --noEmit -p tsconfig.json`: tsc=0.
+- `npx vitest run $(cat /tmp/sweep/cand109.txt) tests/sim/weapons-sweep/` on the clean head 9b2ae07b, alone: 128 files,
+  5,226 tests passed, 60 s.
+- The trailer check over 57b00891..HEAD: 0 commits without the trailer.
+- Disk: 2,453 MB free at 1:39 AM (`df -m /home/user`), with the scratch copy.
+
+### NOT RUN
+
+The whole `npm test`; `npm run build`; the files of tests/sim/weapons outside the 109 (the long loop beds, the
+`.real` files); any test outside tests/sim/weapons and tests/sim/weapons-sweep (so: whether a test of the run, the
+contract or the enemies holds l.42 of index.ts is UNKNOWN).
+
+### THE SWEEP AS A WHOLE (six lots, Dec 10 and 11)
+
+Swept, 21 of the 33 files of src/sim/weapons: frame, mutation (wh29, b3f193d8); rune_stones, storm_falcons,
+iron_snares, the_wild_hunt (wh31, 1ecd22fc); censer, saints_ray, plague_mire, blight_curse (wh32, 5443eaa7);
+knight_lance, spiked_flail, cathedral_of_dawn, stormward_snares (wh33, c30975a2); cinder_hatchets, fireball, stats,
+recipes (122ee083); index, shape_hits, registry (9b2ae07b). NOT swept, by the weapons' builder's word: his own ten
+(iron_bulwark, longbow, greatsword, pyre_nova, frost_horn, rime_glaive, thunder_bell, unbroken_charge, comet_flail,
+frostfire_maelstrom) and shapes.ts (5 places; "held through my clauses files", STATED by him, not ridden by me).
+plan_words.ts has no place to turn. 21 + 10 + 1 + 1 = 33.
+
+| lot | tried | caught | TIME | stood | held | named as read | caught by a ring file |
+|---|---|---|---|---|---|---|---|
+| wh29: frame, mutation | 80 | 53 | 0 | 27 | 27 | 0 | 0 |
+| wh31: four files | 160 | 136 | 0 | 24 | 15 | 5 | 4 |
+| wh32: four files | 124 | 90 | 0 | 34 | 25 | 9 | 0 |
+| lot 4: four files | 143 | 113 | 0 | 30 | 15 | 15 | 0 |
+| lot 5: four files | 160 | 133 | 1 | 26 | 17 | 9 | 0 |
+| last: three files | 28 | 24 | 0 | 4 | 4 | 0 | 0 |
+| all | 695 | 549 | 1 | 145 | 103 | 38 | 4 |
+
+(The figures of the five lots before are each lot's own record below, added here; 549 + 1 + 145 = 695 and
+103 + 38 + 4 = 145.) What the sweep leaves: tests/sim/weapons-sweep/, 19 files, 213 tests, 17 commits over main
+caf5e0f3, tests alone. One fault of a TEST found (the loops with no bound of tests/sim/weapons/revision.test.ts l.136
+and l.145: the keeper's row O3031; the weapons' builder took it at 1:25 AM, "cured in my next head"). No fault of
+the game in the five lots after the first (STATED: each lot's own record below says so); the first lot's record
+has its own part, "A fault of the game".
+The scratch copy /tmp/sweep/tree is removed now that the sweep is done.
+
+### The changes, one by one
+
+index.ts:
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 21 | `!==` to `===` | CAUGHT | 45 | spiked_flail.test.ts |
+| 2 | 32 | `true` to `false` | CAUGHT | 25 | contract3.test.ts |
+| 3 | 34 | `false` to `true` | CAUGHT | 53 | iron_bulwark.test.ts |
+| 4 | 42 | `!` to `(none)` | STOOD | 60 |  |
+| 5 | 42 | `===` to `!==` | STOOD | 59 |  |
+| 6 | 76 | `===` to `!==` | CAUGHT | 53 | part_thing.test.ts |
+| 7 | 82 | `===` to `!==` | CAUGHT | 57 | gate_dots.test.ts |
+| 8 | 84 | `&&` to `\|\|` | CAUGHT | 13 | gate_dots.test.ts |
+| 9 | 84 | `!` to `(none)` | CAUGHT | 13 | gate_dots.test.ts |
+
+shape_hits.ts:
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 70 | `===` to `!==` | CAUGHT | 26 | shape_hits.test.ts |
+| 2 | 70 | `\|\|` to `&&` | STOOD | 58 |  |
+| 3 | 70 | `!==` to `===` | CAUGHT | 26 | shape_hits.test.ts |
+| 4 | 70 | `\|\|` to `&&` | STOOD | 59 |  |
+| 5 | 72 | `===` to `!==` | CAUGHT | 25 | shape_hits.test.ts |
+| 6 | 72 | `&&` to `\|\|` | CAUGHT | 17 | shape_hits.test.ts |
+| 7 | 88 | `!==` to `===` | CAUGHT | 14 | shape_hits.test.ts |
+| 8 | 88 | `false` to `true` | CAUGHT | 13 | shape_hits.test.ts |
+| 9 | 91 | `===` to `!==` | CAUGHT | 14 | shape_hits.test.ts |
+| 10 | 91 | `true` to `false` | CAUGHT | 14 | shape_hits.test.ts |
+| 11 | 93 | `===` to `!==` | CAUGHT | 13 | shape_hits.test.ts |
+| 12 | 93 | `true` to `false` | CAUGHT | 17 | shape_hits.test.ts |
+| 13 | 95 | `===` to `!==` | CAUGHT | 14 | shape_hits.test.ts |
+| 14 | 95 | `true` to `false` | CAUGHT | 17 | shape_hits.test.ts |
+| 15 | 96 | `===` to `!==` | CAUGHT | 13 | shape_hits.test.ts |
+| 16 | 96 | `&&` to `\|\|` | CAUGHT | 13 | shape_hits.test.ts |
+| 17 | 96 | `!==` to `===` | CAUGHT | 17 | shape_hits.test.ts |
+| 18 | 96 | `true` to `false` | CAUGHT | 16 | shape_hits.test.ts |
+
+registry.ts:
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 56 | `!` to `(none)` | CAUGHT | 4 | foe_at_wall.test.ts |
+
 ## THE SWEEP, FIFTH LOT (wh33, wh34): cinder_hatchets.ts, fireball.ts, stats.ts, recipes.ts
 
 The lead's wh33 of Dec 10, 2026, 10:39 PM MT (the standing row) and wh34 of Dec 11, 12:06 AM ("The next lot as you
