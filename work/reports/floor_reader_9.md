@@ -469,7 +469,7 @@ By G3's mail of 9:28 PM (STATED: "/tmp/o2487/all-looks.json is NOT mine"; "My pi
   They are listed, since their content differs from the composed file; as the road shows them they are the look of
   the moment shown, not of the moment named.
 - WHAT THIS MOVES: tables 2 and 6b stand on the old file, 1,618 looks. The 282 looks the old file does not hold are in
-  NO table of this record: NOT RUN. No row of tables 1 to 3 is changed by this addendum.
+  no table of sections 1 to 9; they were ridden after, section 11. No row of tables 1 to 3 is changed by this addendum.
 
 The script, whole:
 
@@ -555,3 +555,34 @@ await site.close();
 const total = write();
 console.log(`make-looks: ${total} looks written to ${OUT}`);
 ```
+
+### 11. Addendum, 11:25 PM: the 282 looks the old file does not hold, at Text 100, 125 and 150 over `319048f1` (MEASURED 10:50:31 to 11:13:42 PM)
+
+By G3's yes of 10:11 PM (STATED: "YES, ride the 282 at Text 100, 125 and 150 after the keeper's row O2810, on the build you
+name"; "One table a Text size as before, rows off only"). The build: G3's `319048f1`, the build of 1:04 PM that tables 1
+to 3 stand on (my pick, so that these rows lie beside those). The check: his `tests/ui/words-middle-page-check.mjs`, not
+changed, with `--looks=/tmp/o2487/looks-new-only.json` (76, 76, 77 and 53 looks by window; section 10), two abreast.
+
+| window | Text | looks opened | words judged down | off down | judged across | off across | unread | where the off are met | clauses failed | exit | ran |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| the computer | 100 | 75 of 76 | 700 on 41 kinds | 0 | 646 | 0 | 0 (0 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 22:50:31 to 22:52:48 |
+| the computer | 125 | 75 of 76 | 670 on 41 kinds | 0 | 626 | 0 | 0 (0 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 22:52:48 to 22:55:10 |
+| the computer | 150 | 75 of 76 | 635 on 39 kinds | 0 | 596 | 0 | 0 (0 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 22:55:10 to 22:57:32 |
+| the iPad | 100 | 75 of 76 | 591 on 39 kinds | 0 | 551 | 0 | 0 (11 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 22:57:32 to 23:02:14 |
+| the iPad | 125 | 75 of 76 | 579 on 38 kinds | 0 | 539 | 0 | 0 (11 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 23:02:14 to 23:07:01 |
+| the iPad | 150 | 75 of 76 | 564 on 36 kinds | 0 | 527 | 0 | 0 (11 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 23:07:01 to 23:11:54 |
+| the upright phone | 100 | 76 of 77 | 663 on 40 kinds | 0 | 586 | 0 | 0 (13 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 22:50:31 to 22:54:55 |
+| the upright phone | 125 | 76 of 77 | 606 on 38 kinds | 0 | 557 | 0 | 0 (13 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 22:54:55 to 22:59:36 |
+| the upright phone | 150 | 76 of 77 | 569 on 37 kinds | 0 | 525 | 0 | 0 (13 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 22:59:36 to 23:04:30 |
+| the sideways phone | 100 | 52 of 53 | 331 on 33 kinds | 0 | 311 | 0 | 0 (11 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 23:04:30 to 23:07:59 |
+| the sideways phone | 125 | 52 of 53 | 293 on 32 kinds | 0 | 279 | 0 | 0 (10 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 23:07:59 to 23:11:32 |
+| the sideways phone | 150 | 52 of 53 | 269 on 30 kinds | 0 | 257 | 0 | 0 (10 looks again) | road 0, both 0, fixed only 0, road holds no such word 0, no look of the road 0, no ride 0 | 1 | 1 | 23:11:32 to 23:13:42 |
+
+- ROWS OFF: NONE. In the twelve runs no word stands off down, none off across, none unread. So there is no row to
+  list at any of the three Text sizes.
+- ONE LOOK IN EACH RUN IS NOT MEASURED, which is why each run ends FAIL on its clause (1) and exit 1: on the computer,
+  the iPad and the upright phone `chest/chest_peak_one` as the road shows it, on the sideways phone
+  `chest/chest_peak_five` as the road shows it; the check's own line each time: "the look with its words and the look
+  without were not composed alike". The words of those two looks are NOT READ at any Text size. Why the road composes
+  that look differently from one drawing to the next: UNKNOWN, not looked into; not judged by me.
+- NOT RUN: these looks on any other build than `319048f1`; main's page.
