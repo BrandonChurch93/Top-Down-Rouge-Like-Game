@@ -131,7 +131,7 @@ export function sharpest(root = ROOT) {
   const area = settings.view_area_L2.value, lo = settings.view_min_aspect.value, hi = settings.view_max_aspect.value;
   let best = { name: '', pxPerL: 0 };
   const all = {};
-  for (const [name, w] of Object.entries(windows)) {
+  for (const [name, w] of Object.entries(windows ?? {})) {
     if (!w || typeof w !== 'object' || !(w.width > 0) || !(w.height > 0)) continue;
     const ar = w.width / w.height;
     const clamped = Math.min(hi, Math.max(lo, ar));
@@ -157,8 +157,8 @@ export function sharpest(root = ROOT) {
  */
 export function closeView(root = ROOT, start) {
   const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
-  const zoom = start ?? settings.field_zoom_start.value;
-  if (!(zoom > 0)) throw new Error(`closeView: a zoom of ${zoom} shows nothing`);
+  const zoom = start ?? settings.field_zoom_start?.value;
+  if (zoom === undefined) throw new Error('closeView: src/data/settings.json holds no field_zoom_start, and no start was handed in'); if (!(zoom > 0)) throw new Error(`closeView: a zoom of ${zoom} shows nothing`);
   const cut = sharpest(root);
   /** @type {Record<string, { pxPerL: number, times: number }>} */
   const windows = {};
@@ -452,7 +452,7 @@ export function buildPart(part, target, root = ROOT) {
  */
 export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad = PAD, shared = null }) {
   const faults = [], warnings = [];
-  const target = sharpest(root);
+  const target = sharpest(root); if (!(target.pxPerL > 0)) faults.push('config/showcase.json names no window of a width and a height: the pack has no size to cut at');
   const parts = [];
   // the parts passed by whole are left out by their folder's name (`passed`: a list given in the place of the file's, for a test)
   let by = [];
