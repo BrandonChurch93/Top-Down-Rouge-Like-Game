@@ -30,10 +30,9 @@ import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore, PAUSE_SETTINGS, SETTINGS, SETTINGS_TAB } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
-import * as reasons from '../../src/app/paused-reason';
+import { REASON_FORM, tipOverPage } from '../../src/app/paused-reason';
 import { pctOf } from '../../src/ui/chest-extras';
 import { layoutMoments } from '../../src/ui/layouts';
-import type { LayoutElement } from '../../src/ui/layouts';
 import type { Moves } from '../../src/sound/count';
 import { SoundSession } from '../../src/sound/session';
 import type { Signal } from '../../src/sound/triggers';
@@ -48,10 +47,6 @@ const SCALES = textScales();
 const TEXT_SIZE = 'text_size_pct';
 const EXPORT = 'menu.settings.export', IMPORT = 'menu.settings.import', DELETE = 'menu.settings.delete';
 const GEAR = 'settings';
-
-/** The door and the word this file asks for: read as they may not stand yet (the red), so the file is typed either way. */
-const tipLeaves = (core: Core): boolean | undefined => (core as unknown as { tipLeaves?: () => boolean }).tipLeaves?.();
-const tipOverPage = (elements: readonly LayoutElement[]): boolean | undefined => (reasons as unknown as { tipOverPage?: (e: readonly LayoutElement[]) => boolean }).tipOverPage?.(elements);
 
 /** A count of the sound that keeps what it was sent (tests/app/resume-road.test.ts has the same). */
 class Kept extends SoundSession {
@@ -86,7 +81,7 @@ function pausedSave(window: string, size: number): { core: Core; sounds: Kept } 
 /** The moments of the Settings this window's family carries. */
 const held = (core: Core): string[] => layoutMoments(core.layout().family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
 /** The form composed with the reason of a dead row, as the paused group names it (src/app/paused-reason.ts). */
-const formOf = (paused: string, control: string): string => `${paused}${reasons.REASON_FORM[control]!}`;
+const formOf = (paused: string, control: string): string => `${paused}${REASON_FORM[control]!}`;
 
 describe('a reason\'s tip leaves when its list is moved: the core\'s door (LR508 l.23 (h); the keeper\'s row O2852)', () => {
   let asked = 0;
@@ -104,17 +99,17 @@ describe('a reason\'s tip leaves when its list is moved: the core\'s door (LR508
         expect(core.screen()).toEqual({ id: SETTINGS, moment: formOf(paused, row) });
         const sent = sounds.sent.length;
         const tick = core.state()!.clock.tick;
-        expect(tipLeaves(core), 'the door answers that a form was put away').toBe(true);
+        expect(core.tipLeaves(), 'the door answers that a form was put away').toBe(true);
         expect(core.screen()).toEqual(before);
         expect(sounds.sent.length, 'no sound').toBe(sent);
         expect(core.state()!.clock.tick, 'the ride held').toBe(tick);
-        expect(tipLeaves(core), 'asked again').toBe(false);
+        expect(core.tipLeaves(), 'asked again').toBe(false);
         expect(core.screen()).toEqual(before);
       }, TEST_MS);
     }
     it(`${window}, Text ${size}: by the carried files a tip lies over the page in the form of Import's reason alone`, () => {
       const family = probe.layout().family;
-      const of = (moment: string): boolean | undefined => tipOverPage(layoutFile(SETTINGS, moment, family, scale).elements);
+      const of = (moment: string): boolean => tipOverPage(layoutFile(SETTINGS, moment, family, scale).elements);
       expect(of(formOf(paused, IMPORT)), 'Import\'s reason: a tip outside every window that moves').toBe(true);
       expect(of(formOf(paused, DELETE)), 'Delete\'s reason: a row of the list').toBe(false);
       expect(of(paused), 'the paused group').toBe(false);
@@ -127,7 +122,7 @@ describe('a reason\'s tip leaves when its list is moved: the core\'s door (LR508
       const core = createCore({ window: windowOf(window), seed: SEED });
       const stands = (what: string): void => {
         const before = core.screen();
-        expect(tipLeaves(core), what).toBe(false);
+        expect(core.tipLeaves(), what).toBe(false);
         expect(core.screen(), what).toEqual(before);
       };
       stands('the Title');
@@ -136,11 +131,11 @@ describe('a reason\'s tip leaves when its list is moved: the core\'s door (LR508
       stands('the Save group from the Title');
       const paused = pausedSave(window, pctOf(SCALES[0]!)).core;
       const before = paused.screen();
-      expect(tipLeaves(paused), 'the paused Save group').toBe(false);
+      expect(paused.tipLeaves(), 'the paused Save group').toBe(false);
       expect(paused.screen()).toEqual(before);
       expect(paused.act('back')).not.toBe('none');
       const pause = paused.screen();
-      expect(tipLeaves(paused), 'Pause').toBe(false);
+      expect(paused.tipLeaves(), 'Pause').toBe(false);
       expect(paused.screen()).toEqual(pause);
     }, TEST_MS);
   }

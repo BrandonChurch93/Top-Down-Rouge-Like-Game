@@ -69,7 +69,7 @@ import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
 import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
-import { reasonPress } from './paused-reason';
+import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -1188,15 +1188,31 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const lead = sc.lead === undefined ? undefined : composed?.scrolls.find((other) => other.name === sc.lead);
     return lead === undefined || sc.over <= 0 ? { name: sc.name, over: sc.over, per: 1 } : { name: lead.name, over: lead.over, per: lead.over / sc.over };
   }
+  /**
+   * The hand stands a list at a place (the wheel, a drag, the bar). A TIP LEAVES BEFORE ITS LIST MOVES (the keeper's
+   * row O2852; game-plan/rulings/LR508.md l.23 (h): "a tip never lies on a control other than the one it speaks
+   * of"): where the screen laid holds a tip outside every window that moves and the list would stand elsewhere than
+   * it stands, the core is asked to put the tip's form away (`Core.tipLeaves`: the reason of a dead row of the
+   * Settings' Save group, and nothing else today). The form that then stands is another moment of the same screen
+   * with the same list: the list keeps its place and the drag its hold (a new moment would begin each at its top).
+   */
+  function standAt(name: string, at: number): void {
+    if ((scrollAt[name] ?? 0) === at) return;
+    if (laidNow !== null && tipOverPage(laidNow.laid.elements) && core.tipLeaves()) {
+      const now = core.screen();
+      scrollOf = `${now.id}/${now.moment ?? now.id}`;
+    }
+    scrollAt = { ...scrollAt, [name]: at };
+  }
   /** Stand a list at a place of its own pixels, never past an end. */
   function scrollTo(sc: Scroll, at: number): void {
     const kept = keptUnder(sc);
-    scrollAt = { ...scrollAt, [kept.name]: Math.min(kept.over, Math.max(0, at * kept.per)) };
+    standAt(kept.name, Math.min(kept.over, Math.max(0, at * kept.per)));
   }
   /** Move a list by pixels: down the list is positive. It stops at its top and at its last row. */
   function scrollBy(sc: Scroll, by: number): void {
     const kept = keptUnder(sc);
-    scrollAt = { ...scrollAt, [kept.name]: Math.min(kept.over, Math.max(0, (scrollAt[kept.name] ?? 0) + by * kept.per)) };
+    standAt(kept.name, Math.min(kept.over, Math.max(0, (scrollAt[kept.name] ?? 0) + by * kept.per)));
   }
 
   /**

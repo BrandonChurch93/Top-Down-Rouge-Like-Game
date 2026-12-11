@@ -14,6 +14,7 @@
 // one, and it says yes only here (the app's builder's word of Dec 10, 2026, 5:36 PM MT: "Only where the plan says
 // a dead press shows a thing: a dead control anywhere else still answers nothing"). No number of the game stands here.
 import { layoutMoments } from '../ui/layouts';
+import type { LayoutElement } from '../ui/layouts';
 import type { Family } from '../ui/window-rule';
 
 /** The screen of the Settings and the name of its Save group as composed over a paused ride (src/app/core.ts SETTINGS, `settingsMoment`; tests/app/dead-press.test.ts holds the two against the core). */
@@ -36,6 +37,26 @@ export function reasonForm(control: string, paused: string, showing: string | nu
   const forms = [paused, ...Object.values(REASON_FORM).map((end) => `${paused}${end}`)];
   const form = `${paused}${ending}`;
   return forms.includes(showing) && showing !== form && held.includes(form) ? form : null;
+}
+
+/**
+ * The form to go back to when a reason's form is put away (`Core.tipLeaves`): the paused group, where the screen
+ * shows the form of a dead row's reason; null where it shows none.
+ */
+export function reasonLeft(paused: string, showing: string | null): string | null {
+  return showing !== null && Object.values(REASON_FORM).some((end) => showing === `${paused}${end}`) ? paused : null;
+}
+
+/** The kit's part a tip is laid in (LR508 l.23 (h): "in the `tooltip` part over it"). */
+const TIP_PART = 'tooltip';
+/**
+ * THE PAGE'S WORD FOR A TIP THAT A MOVED LIST WOULD LEAVE BEHIND (src/app/game.ts): whether a laid screen holds a
+ * tip outside every window that moves (a part with `clip` holds what moves with it). LR508 l.23 (h): "a tip never
+ * lies on a control other than the one it speaks of": such a tip is laid over a row of a list as the list stood,
+ * and stays where it is laid when the rows move. A reason laid as a row of the list (Delete's) moves with it.
+ */
+export function tipOverPage(elements: readonly LayoutElement[]): boolean {
+  return elements.some((el) => el.part === TIP_PART || ((el.clip === undefined || el.clip === false) && tipOverPage(el.children ?? [])));
 }
 
 /**

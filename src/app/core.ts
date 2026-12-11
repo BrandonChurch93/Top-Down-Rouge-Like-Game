@@ -57,7 +57,7 @@ import { GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily } from './inputs/ga
 import { bound, ownKeys } from './inputs/keyboard';
 import type { Deed, Step } from '../ui/road';
 import { ENDING_SEEN, NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
-import { reasonForm } from './paused-reason';
+import { reasonForm, reasonLeft } from './paused-reason';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
 import { momentData, partsData, restData, stageData } from './hand-moment/data';
@@ -292,6 +292,14 @@ export interface Core {
   saveStands(): string | null;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
+  /**
+   * A REASON'S TIP LEAVES (the keeper's row O2852; game-plan/rulings/LR508.md l.23 (h): "a tip never lies on a
+   * control other than the one it speaks of"): the page asks it before a wheel, a drag or the bar moves a list
+   * while a tip lies over the page (src/app/paused-reason.ts `tipOverPage`). Where the Settings show the form of a
+   * dead row's reason over a paused ride, the form is put away, the paused group stands, and the answer is true;
+   * false everywhere else, and nothing moves. Quiet: no sound, no press, no step of the ride.
+   */
+  tipLeaves(): boolean;
   /**
    * A FINGER LANDED ON A CONTROL OF THE OPEN HAND (kit/addenda/037, rule 4: "the sheet over the card, wherever a
    * finger rests on a card for `level_up_long_press_s`, on every shape. A long press never chooses, and lifting
@@ -1574,6 +1582,14 @@ export function createCore(options: CoreOptions): Core {
     const form = reasonForm(control, `${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`, menu.moment, held);
     if (form !== null) menu = at(SETTINGS, form);
   }
+  /** `Core.tipLeaves`: the form of a dead row's reason is put away and the paused group stands; true where one was. */
+  function tipLeaves(): boolean {
+    if (!aside || menu.id !== SETTINGS) return false;
+    const back = reasonLeft(`${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`, menu.moment);
+    if (back === null) return false;
+    menu = at(SETTINGS, back);
+    return true;
+  }
   /** The moment of a group of the Settings that this window's family has a layout of; null when it has none. */
   function settingsMoment(group: string): string | null {
     const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
@@ -2761,6 +2777,7 @@ export function createCore(options: CoreOptions): Core {
       if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
     },
     setRideDevice(device) { deviceTold = device; },
+    tipLeaves,
     handRest,
     handRested,
     handLift,
