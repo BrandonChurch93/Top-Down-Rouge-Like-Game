@@ -101,6 +101,72 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: THE COUNT OF THE SKYLORD'S PERCHES AT A MAP'S WALL (the keeper's row O730); ONE NEW FILE OF TESTS, NO SRC CHANGED (the lead's br184 of 8:51 PM MT, Dec 10, 2026: "NEXT: the next rows of J2 by your own list, your pick inside your piece, each id told to the keeper before you begin"; written 9:50 PM MT)
+
+ONE head over 8acfec5f084e56a931111a06889a51e01a930814: one new file of tests,
+`tests/sim/boss/skylord-perch-ride.test.ts`, and this record. No file of `src/` is changed, so no stored
+ride can move by it and none was replayed. The DATA SET did not move. NO FAULT OF THE GAME WAS FOUND.
+PICKS: none. WHAT A PLAYER SEES: nothing new; the game is as it was.
+
+**What was owed.** THE ROC BEYOND A MAP'S WALL (below) cured the perch at a map's wall on Dec 3 and left
+"How many are left by the ring's reach alone" UNKNOWN: `skylord-map-wall.test.ts` holds the law on a
+fixture whose walls the test sets itself, and no test rode the real fights for it.
+
+**What the new file does.** It rides the real loop with every real module through every fight of the
+Skylord the data lays on a walled level (17 fights: 11 on the Walled Courtyard, 6 on the Bridge), the
+knight kept alive, each ride to 16 perches (a number of the file's own), and holds on every tick that the
+body's circle is through no wall of the map, and on every perch taken after a dive on the kit's line that
+it stands the kit's length inside the nearer wall along its lane, the ring's or the map's, held inside
+both walls by its circle (ENEMIES-bosses.md l.435; the lead's word of Dec 3, 2:49 PM MT; BUILD-55 point
+3). Every distance is the test's own reading, written apart from the role's. Two kinds of ride:
+
+| Ride | Rides | The ring reached beyond a wall of the map | Perches | At a wall of the map | Held by its circle at the map's wall | At the ring's | Set by a land's card |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| The bed's kiter from the start's own place, both seeds of the bed | 34 | 0 | 544 | 0 | 0 | 56 | 27 |
+| The kiter held in a corner of the Courtyard until the ring has locked, four corners, the bed's first seed | 44 | 44 (by 1.287 L at the most) | 704 | 263 | 42 | 11 | 23 |
+
+MEASURED, printed by the file's last test on the tree of this head (9:47:24 to 9:49:43 PM MT, alone; 30
+of 30 green). Of these sums the test HOLDS: the law on every one of the 1,248 perches; that the ring of
+all 44 corner rides reaches beyond a wall of the map; that the perches at a wall of the map are more than
+none. The sums themselves are printed, not held by a line of their own (they would move with any honest
+change of the role, and no number of the game is typed).
+
+**What it says.** For the bed's kiter the cure of Dec 3 has nothing to do on main as it stands: the ring's
+law lays the ring whole inside the walls in all 34 rides, so no lane's far end lies beyond a wall. A knight
+who is in a corner when the ring locks is the case the cure is for: there 263 of 704 perches (37 of 100)
+are cut at a wall of the map and the law holds on each. "A lane too short" was met by no ride.
+
+**That the file bites** (MEASURED by a probe, 9:42:36 to 9:43:34 PM MT, never committed, the source put
+back, `git status` clean of `src/`): the map's bounds taken from the two perch lines of `skylord.ts`
+(l.1260, l.1487): 12 of 30 red, the eleven corner tests and the count.
+
+**A FINDING, not called a fault: a knight who STANDS in a corner is seldom dived at** (MEASURED by a probe
+of 9:32 PM MT, never committed; LA2.6, 36,000 ticks of fight a corner, the knight never moved): the Swoop
+began once in the corner (-1, -1) and never in (1, -1); the rest took its place. Why is NOT READ (the
+way-out check of l.144 is my guess, STATED). A still knight is no player's ride, so it is no row of the
+first ten minutes; it is named to the lead with this head.
+
+**Other words of this evening, no code of mine:**
+- O1137, a READING on 9ffe2ffd's tree, given to the keeper at 9:00 PM MT: none of the four reads of a
+  solid in `runner-la2.ts` (l.127, l.214), `skylord-la4.ts` (l.89) and `warlord-la8.ts` (l.509) meant a
+  prop alone; the five of the Breaker's files are the bosses' builder's word.
+- The landing builder's cut for the fifth round (MEASURED, each file alone, the data made anew): at point
+  23 (8c8f5f97) huntsman-snap 17 of 17, keg-ride 19 of 19, elite-cards 56 of 56 green; at point 36
+  (ea347a3c) huntsman-snap RED 16 of 17 (l.422), keg-ride RED 18 of 19 (l.542); the bracket was closed by
+  the landing builder at line 33.
+- br185 (the Muster Line's sides show no entry chevron): YES at 9:08 PM MT, my file does not move.
+- `entryMarks` of `warlord.ts` and its one call in `startCall` are LENT by name to the bosses' builder
+  (8:59 PM MT; his row O2935, for the sixth round): the rider's `kit.call.clearL` and the free place
+  (O2753) stay whole, a land's marks are not turned unless the lead's row says, my mark tests ride over his
+  sha when he names it.
+
+**MEASURED on this head's tree, alone, 9:44:15 to 9:47:04 PM MT:** `tsc --noEmit` exit 0; vitest, 19 files
+(the 18 of the fifth head and the new one): 467 passed, 0 failed, 0 skipped; `node tools/skips.mjs --check`
+exit 0. Free disk 3,596 MB.
+
+**NOT RUN:** the whole `npm test`, `npm run build`, the page check, any replay of a stored ride, the other
+files of `tests/sim/boss` (no source moved).
+
 ## J2: THE FIFTH HEAD OF THE SWEEP, THE 21 RING SUMS AND THE REST LINES; ONE NEW FILE AND THREE GROWN, NO SRC CHANGED (the lead's br182 of 7:00 PM MT, Dec 10, 2026: "YES to a fifth head: the 21 ring sums and the rest lines, tests alone, after the D6 commit"; written 8:13 PM MT, Dec 10, 2026)
 
 ONE head over 18fecbc03bddafec3b5ad616e32e6080c29061f7: tests alone and this record. No file of `src/` is
