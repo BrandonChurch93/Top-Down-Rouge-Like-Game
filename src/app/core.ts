@@ -1842,7 +1842,8 @@ export function createCore(options: CoreOptions): Core {
         // other form a card is taken as it was, and a place past the hand answers nothing.
         const open = openNow(state);
         if (open !== null && position >= overlay.cards.length) position = open;
-        else if (open !== null && position !== open) { ui.handOpen = position; return 'screen'; }
+        // A closed choice is opened by a finger's tap alone (`tapped`); acted bare, a card is taken as it was.
+        else if (tapped && open !== null && position !== open) { ui.handOpen = position; return 'screen'; }
         if (position >= overlay.cards.length) return 'none';
         const mode = ui.handMode;
         if (mode === 'hold') { ui.handMode = 'pick'; return send({ type: 'hold', position }); }
@@ -2377,6 +2378,17 @@ export function createCore(options: CoreOptions): Core {
    * and the page steps it has rested since. Null: no finger rests.
    */
   let resting: { on: { card: number } | { tool: string }; steps: number; read: boolean; bare: boolean } | null = null;
+  /**
+   * THE VERY NEXT ACT IS A FINGER'S TAP ON A CARD (the lead's cm192 and cm194 on RULES.md l.87, ruling 10; the
+   * scaffold builder's yes of Dec 10, 2026, 9:08 PM MT): set by the lift of a tap that landed on a card
+   * (`handLift`), read by the `card:N` branch of `actInRun`, and spent by the act that follows the lift,
+   * whatever that act is (`act`). So a closed choice is opened only by a finger's tap, the page's road
+   * (`handRest`, `handLift` saying `tap`, `act`); a card acted bare, by a rider or a test, is taken as it always
+   * was. On the page nothing else reaches a closed choice: keys, a controller, a number key and the mouse tell
+   * their focus first, and the focus opens (`handFocus`). A `let` of this closure: no state, in no model handed
+   * out, in no save.
+   */
+  let tapped = false;
   /** The rest is whole: a read, and the fact of its sheet where one is laid (not for the whole choice beside the list, `bare`). */
   function rested(): void {
     if (resting === null) return;
@@ -2503,6 +2515,8 @@ export function createCore(options: CoreOptions): Core {
     if (resting === null) return 'none';
     if (seconds !== undefined) handRested(seconds);
     const read = resting.read;
+    // The lift of a tap on a card: the act that follows is the finger's (`tapped`).
+    tapped = !read && 'card' in resting.on;
     resting = null;
     ui.handDetail = null;
     return read ? 'read' : 'tap';
@@ -2944,7 +2958,7 @@ export function createCore(options: CoreOptions): Core {
       if (playback && sim !== null) return 'none';
       // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
       acting = control;
-      try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; }
+      try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; tapped = false; }
     },
     turn(deg) {
       // Where `act`, above, hands a press to a menu's road, and nowhere else: not under the plate of a loop that

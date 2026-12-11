@@ -519,8 +519,6 @@ function footAir(row: LayoutElement): number | null {
 
 /** The name a hand's file gives the element that lays its open choice beside its rows (the sideways phone at Text 125 and 150: research/round7/compose/look/level_up/RULES.md l.72, l.74). */
 export const PANE = 'card pane';
-/** The name of the clear thing laid over a pane by name so that it takes a press (`handPane`, PICK P5). */
-export const PANE_PRESS = 'pane press';
 /** How a card's control is pressed, before its place (src/ui/compose.ts `controlId`: "a card by its place"). */
 const PLACE = 'card:';
 
@@ -596,9 +594,12 @@ const PLACE = 'card:';
  *   core reads as the open choice. A pane by name has no role in its file and no finger reached it. PICK P5
  *   (no file says how a pane is pressed): the pane itself is left as the file lays it, no role given it (a
  *   role would draw its plate another way, and every reader that counts a hand's cards by their rows would
- *   count it); one thing is laid after it in the page's elements, `PANE_PRESS`, in the pane's own place, with
- *   no part, no picture and no words, in the rows' role, pressed as the same place: the id the whole choice
- *   has. Easiest to undo: the one line that lays it.
+ *   count it); one thing is laid after it in the page's elements, in the pane's own place, with no part, no
+ *   picture and no words, in the rows' role, pressed as the same place: the id the whole choice has. It bears
+ *   the pane's own name, `PANE`: it is the pane under a finger, so every reader that leaves the pane out of
+ *   the hand's count leaves it out, and a finger resting on it is a finger on the pane (src/app/core.ts
+ *   `handRest`: no sheet over a pane). The pane is the first thing of the name, its press the one after it.
+ *   Easiest to undo: the one line that lays it.
  * Returns the pane, or the whole choice, where it says a card, else null.
  * One line calls it from the hand's binder, after the rows are bound.
  */
@@ -633,7 +634,7 @@ export function handPane(elements: LayoutElement[], cards: readonly (HandCard | 
   const card = at < 0 ? undefined : cards[at];
   if (card === undefined) { pane.hidden = true; return null; }
   // The pane takes a press (PICK P5): one clear thing over it, after it in the file, pressed as the place after the last row shown.
-  if (pane.box !== undefined) elements.splice(elements.indexOf(pane) + 1, 0, { name: PANE_PRESS, role: 'row', box: [...pane.box], control: `${PLACE}${rows.filter((row) => row.hidden !== true).length}` });
+  if (pane.box !== undefined) elements.splice(elements.indexOf(pane) + 1, 0, { name: PANE, role: 'row', box: [...pane.box], control: `${PLACE}${rows.filter((row) => row.hidden !== true).length}` });
   const tops = kids(pane).filter((k) => k.box !== undefined).map((k) => k.box![Y]!);
   lay(pane, card, tops.length === 0 ? 0 : Math.max(0, Math.min(...tops)));
   pane.name = PANE;
