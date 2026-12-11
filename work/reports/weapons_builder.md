@@ -1,3 +1,54 @@
+## THE CLAUSES OF src/sim/weapons/comet_flail.ts (BALANCE-weapons.md l.1134 to l.1139; BALANCE-build.md l.36; SOUND.md l.353) HELD BY NO TEST SEEN, EACH HELD NOW (one test file, no file of src; my pick by rule 24 (6), the lead's wb74)
+
+Written at 01:24:57 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
+
+- THE HEAD: this commit, over 4cfd22d4f472c241bb29969d84b34105c93e020d (the measured tree), on agent/weapons-comet-clauses. Under it ad6f808ff1ef684fceb5d4201e75988feaabf350 (handed in wb73). It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today is NOT laid under it (the lead's disk warning).
+- 4cfd22d4: tests/sim/weapons/comet_flail_clauses.test.ts, new, 17 tests.
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/cf/mut.py, on ad6f808f): 56 hand-made changes of comet_flail.ts l.19 to l.52, one at a time, comet_flail.ts put back after each.
+- Against 37 light files (clean: 1,333 passed; 00:09:26 to 00:33:50): 43 red, 13 green.
+- The 13 against 7 files beyond (comet_flail_quiver_spots, tests/sim/contract/world-beat-shapes, tests/world/effects/flare-flashing, whole_run, since_turn_keep, hits_before, foe_at_wall; 00:34:23 to 00:50:32; the new test file lay in the tree, not in the list): 0 red, 13 green.
+- The 13 green by cut and line of comet_flail.ts: 1 (l.22); 3, 4, 5 (l.23); 7, 8 (l.24); 10 (l.25); 12 (l.28); 14 (l.29); 24 (l.38); 29 (l.39); 36 (l.47); 49 (l.52).
+- NOT PROBED: the 13 against made_7e_grid.test.ts, made_7d_share_zero.test.ts, tests/world/effects/open.test.ts, reach.test.ts and every other heavy or outside file, so a cut called green here may be red there. UNKNOWN.
+
+THE BITE (MEASURED, /tmp/reads/cf/c.out, 00:51:44 to 00:52:16, the 13 cuts against comet_flail_clauses.test.ts alone as committed, comet_flail.ts put back after each, status after: the one new file): 10 red, 3 green (12, 29, 36: PICK AB5). The file was green at its first run; no second bite was owed.
+
+WHAT comet_flail_clauses.test.ts HOLDS (by the plan's file and line; the words stand in the plan):
+- The premise, 5 tests of the data against the test's own counts: the last row of `w_flail_rot_s` is not the first in ticks, `f_comet_damage` is not `f_comet_blast_damage`, `f_comet_push_L` is under `control_push_cap_L`, `w_fireball_windup_s` is a whole count of ticks; under 3 builds a blast ends before the next circle is whole and the lone body stands past the comet; the most Area and the most Damage are over none.
+- BALANCE-weapons.md l.1136 and BALANCE-build.md l.36, 2 tests (2 builds): one circle and no other on each tick, at the chain's length under the build from the knight's place; a body on it takes the comet (comet_flail.ts l.23; cut 4).
+- BALANCE-weapons.md l.1137 and BALANCE-build.md l.36, 2 tests (2 builds): the comet's radius under the build; a body inside the reach on either side of the chain is hit, a body past it on either side on no tick (l.23; cut 5).
+- BALANCE-build.md l.36, 1 test, the window laid by hand: the comet circles at `area_local_short_side_share` of the window's short side, not at the chain under the build (l.23; cut 3).
+- BALANCE-weapons.md l.1137, 2 tests (2 builds): on the tick of the comet's first hit the body holds one Burn of the fusion, basis `f_comet_damage` under the build, for the ticks of `status_burn_s` (l.24; cuts 7, 8).
+- BALANCE-weapons.md l.1136, 1 test: on that tick one Rot of the fusion, `status_rot_damage_taken`, for the ticks of the last row of `w_flail_rot_s` (l.20 to l.22, l.25; cuts 1, 10).
+- SOUND.md l.353, 1 test: `fire` is at the knight's place, the knight and his view laid off his start (l.38; cut 24).
+- BALANCE-weapons.md l.1137 and BALANCE-build.md l.36, 2 tests (2 builds): the blast's circle has `f_comet_blast_radius_L` under the build; of two bodies laid while the ball flies, the one inside takes the area hit on the landing tick from the blast's centre, the one past it none (l.29, l.52; cut 14).
+- BALANCE-weapons.md l.1137, 1 test: the body the blast takes is asked a push of `f_comet_push_L` along the line from the blast's centre on the landing tick (l.52; cut 49).
+
+MEASURED, the whole measure ALONE on my machine (/tmp/reads/px/run3.sh on 4cfd22d4, status empty at the start and at the end; beside it no command ran; during it I read 4 mails (the keeper 12:59 AM, the bosses' builder 1:03 AM, the prober 1:17 AM, the weapons helper 1:20 AM) and sent 1 (to the bosses' builder), and read the run's own end mark):
+- 180 files (the 179 of the measure of 5a8b7a88 and the one new) at `field_zoom_start` 0.75: 180 of 180, 7,140 passed, 4 expected fail, exit 0, 260.95 s (00:52:57 to 00:57:20).
+- The same 180 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back: 180 of 180, 7,137 passed, 4 expected fail, exit 0, 255.38 s (00:57:20 to 01:01:38).
+- `npx tsc --noEmit` exit 0 (01:01:38 to 01:01:52); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (01:01:52 to 01:02:20).
+- `npx vitest run tests/sim/weapons` at 0.75: 150 of 150 files, 6,233 passed, 1 skipped, exit 0, 1,289.78 s (01:02:20 to 01:23:52). Free disk after: 1,812 MB; at this writing 1812 MB.
+- The new file alone, as committed: 17 of 17 with the one line 1.00 laid and put back, then 17 of 17 at 0.75 (about 00:52 to 00:53, after the bite). Its first run, before 2 lines were cured for `npx tsc --noEmit` (an import not read, a cast): 17 of 17 at 0.75.
+
+NOT RUN: `npm test` whole (the lists stand for it: 180 files, not every file of tests/); the folder at 1.00; the page check; bots; any stored ride; anything on the main of today; the 3 green cuts against any file but the new one and the 44; the 13 against the heavy files named above.
+
+PICKS (named to the keeper):
+- AB1: the Rot of the comet is the last row of `w_flail_rot_s` with `status_rot_damage_taken` (comet_flail.ts l.20 to l.22, that file's own PICK), held as built. BALANCE-weapons.md l.1136 names Rot and no time. What a player sees: a body the comet hits takes more damage for that time. Easiest to undo: one test.
+- AB2: the comet's Burn takes the basis of the comet's hit under the build's Damage, not the blast's (comet_flail.ts l.24), held as built under 2 builds. BALANCE-weapons.md l.1137 names Burn and no basis. Two tests.
+- AB3: the blast's push and its area hit fall on the tick the ball lands, the wind-up and the lob of the Fireball after `fire` (comet_flail.ts l.33, l.34, that file's own PICK; l.39 by the lead's NO CURE), held as built. One test each.
+- AB4: the test of the hold of BALANCE-build.md l.36 stands on a window laid by hand (on the bed the hold is over the chain under the most Area); the test of SOUND.md l.353 on the knight and the view laid off the start by hand.
+- AB5: 3 cuts have no test, each the same outcome on the data (STATED, by reading): 12 (l.28: `CLOCKWISE` is 1, src/sim/contract/ground.ts l.24, so `flailStep` is over 0); 29 (l.39: `w_fireball_windup_s` is a whole count of ticks, held by the premise test, so the two counts sum to the count of the sum); 36 (l.47: `quiverHitShare` is always written, stats.ts l.75).
+
+READ, NOT BUILT (STATED):
+- The weapons helper's mail of 1:20 AM MT (lot 5, his head 122ee083): tests/sim/weapons/revision.test.ts l.136 and l.145 are loops with no bound, and l.133 lays its body at `derived.pickupRadius`; under stats.ts l.92 `min` turned to `max` the file does not end. A FAULT OF MY TEST, not of the game. NOT CURED in this head (the measure stood on 4cfd22d4 when the mail came): the bound of l.118 is laid on both loops in the next head, red first by that cut.
+- The bosses' builder's bb30 (1:03 AM MT): by O2979 he moves one expect of tests/sim/weapons/unseen_ticks.test.ts l.294 and `paid` in his head agent/boss_builder-o2979. My yes given on 3 lines (the two deaths still compared one to the other; no credit of source 'boss' on any step and no gem of it later; no other expect moved). Not read by me in his tree: UNKNOWN until his head is measured.
+- The keeper's O3016 (rev 284): a note, nothing to build.
+
+FAULTS OF THE GAME FOUND: none. No cure was owed.
+
+NEXT (rule 24 (6), my own pick): the bound of revision.test.ts l.136, l.145; then the clauses of src/sim/weapons/frostfire_maelstrom.ts by the same probe, tests alone.
+
 ## THE CLAUSES OF src/sim/weapons/unbroken_charge.ts (BALANCE-weapons.md l.1097 to l.1102, l.193, l.125, l.133, l.79; BALANCE-build.md l.35, l.36; SOUND.md l.277 to l.279, l.346) HELD BY NO TEST SEEN, EACH HELD NOW (one test file, no file of src; my pick by rule 24 (6), the lead's wb72)
 
 Written at 00:04:58 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
