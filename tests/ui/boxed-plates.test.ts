@@ -14,6 +14,14 @@
 // what stands right under it down with its foot, each as one block as far as the first empty room that holds that
 // half; where one side has no such room it grows to the other side alone. No piece is made smaller, none is laid on
 // another.
+// A CLEAR ROW IS A WHOLE ROW OF THE STILL (the lead's word of Dec 6, 2026, 6:44 PM MT): under the flat of such a plate
+// stands a darker row, so a row that is part the face's and part that row's is no row of the face (MEASURED on the
+// iPad's Level Up of 7816229a, the kit's row (v): the face read to y785 where the share's rule counted y786).
+// AND ACROSS: the face of such a plate is cut at its four corners, so its lit flat is narrower at its first and its
+// last row than in its middle. A plate made higher is made wider with it, about its middle, until the word's letters
+// stand between the face's ends at those rows too (MEASURED on the computer's Level Up at Text 150 of 7816229a: the
+// corners stood in the letters' columns from the fifth row over the face's foot, and the kit read the face 3 rows
+// short). Where it has no room across it keeps its width.
 // WHICH PLATES: src/ui/tail-plates.json `boxed`, by screen (the carried file's `screen_id`), the parts. The faces
 // are src/ui/part-edges.json's, the letters' heights src/ui/face-ink.json's: no size, part or word is typed here.
 // WHAT IS READ: every carried layout file of the screens so named: the file as `boxedIn` lays it beside the file as
@@ -25,6 +33,7 @@ import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
 import { canTail, capsOf, deepTail, litRows, TAIL_CLEAR_PX, TAIL_LIFT_MOST_PX, tailOf, tailRow } from '../../src/ui/strip-words';
 import tailPlates from '../../src/ui/tail-plates.json';
+import { lineMeasure } from '../../src/ui/own-words';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words as said } from '../../src/ui/words';
@@ -37,13 +46,32 @@ const HALF = 2;
 const SAME = 1e-6;
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 const BOXED = (tailPlates as unknown as { boxed: Record<string, string[]> }).boxed;
-const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; flat?: [number, number] }> }).parts;
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; flat?: [number, number]; flat_ends?: [number, number]; face?: [number, number, number, number]; face_rows?: [number, number][] }> }).parts;
+
+/**
+ * How far in from a side of its picture the lit flat face of a part begins at its narrowest row, the first or the last of its flat, in the
+ * picture's own pixels: the face's end there (the table's runs of rows that the row's two halves reach; a run that tells no cut tells the
+ * middle's end) and the shade the rim throws inside it (the table's `flat_ends` less its `face`).
+ */
+function cornerOf(part: string, side: 0 | 1): number {
+  const edge = EDGES[part]!;
+  const [face, bands, flat] = [edge.face!, edge.face_rows, edge.flat!];
+  const plain = side === 0 ? face[0] : face[2];
+  const shade = (edge.flat_ends?.[side] ?? plain) - plain;
+  if (bands === undefined) return plain + shade;
+  const run = (edge.size[1] - face[1] - face[3]) / bands.length;
+  const at = (row: number): number => Math.max(...bands.filter((_, k) => face[1] + (k + 1) * run > row && face[1] + k * run < row + 1).map((band) => band[side]), plain);
+  return Math.max(at(flat[0]), at(edge.size[1] - flat[1] - 1)) + shade;
+}
+
 
 /** A word that stands on a named plate, composed: the rows the line rule counts over its capitals and under the deepest tail of its size, and how far it is lifted. */
-interface Word { file: string; part: string; text: string; over: number; under: number; lift: number; tail: boolean }
+interface Word { file: string; part: string; text: string; over: number; under: number; lift: number; tail: boolean; /** How far the word's letters stand inside the face's ends at the flat's first and last row, the lesser side, in px; null where the word's width is not told. */ beside: number | null }
 const words: Word[] = [];
 /** A named plate of a file that carries a word of small letters: how far its top went up and its foot down, in the file's units. */
-interface Grown { file: string; part: string; text: string; up: number; down: number }
+interface Grown { file: string; part: string; text: string; up: number; down: number; wider: number; /** The empty room it keeps across as it is laid, the lesser side: to the nearest piece of its list in its rows, or to the edge of the piece that holds it; in the file's units. */ room: number }
+/** The style of the word a named plate carries, by its file and its letters. */
+const styles = new Map<string, { style: string | undefined; tracking: number | undefined }>();
 const plates: Grown[] = [];
 /** What the laid file does that the rule forbids, in words. */
 const faults: string[] = [];
@@ -66,14 +94,20 @@ function judge(file: string, parts: readonly string[], before: readonly LayoutEl
     if (was === undefined || now === undefined) { if (was !== now) faults.push(`${file}: ${el.name} lost or took a box`); return; }
     const named = el.part !== undefined && parts.includes(el.part);
     const text = named && el.text_key !== undefined ? said(el.text_key, el.vars) : named && el.text !== undefined ? el.text : null;
-    if (Math.abs(now[0] - was[0]) > SAME || Math.abs(now[2] - was[2]) > SAME) faults.push(`${file}: ${el.name} moved or changed across`);
     if (text !== null && (el.lines ?? 1) === 1 && canTail(text)) {
-      const [up, down] = [was[1] - now[1], footOf(now) - footOf(was)];
+      const [up, down, wider] = [was[1] - now[1], footOf(now) - footOf(was), now[2] - was[2]];
       if (up < -SAME || down < -SAME) faults.push(`${file}: ${el.name} was made lower`);
-      plates.push({ file, part: el.part!, text, up, down });
+      // Wider about its middle, never narrower, and only where it was made higher.
+      if (wider < -SAME || Math.abs(now[0] + now[2] / HALF - was[0] - was[2] / HALF) > SAME || (wider > SAME && up <= SAME && down <= SAME)) faults.push(`${file}: ${el.name} moved or changed across`);
+      styles.set(`${file} ${text}`, { style: el.style, tracking: el.tracking_em });
+      const beside = after.map((other) => other.box as Box | undefined).filter((own, k): own is Box => k !== at && own !== undefined && own[1] < footOf(now) - SAME && footOf(own) > now[1] + SAME);
+      const wide = (parent?.box as Box | undefined)?.[2] ?? Infinity;
+      const room = Math.min(now[0], wide - now[0] - now[2], ...beside.map((own) => (own[0] + own[2] <= now[0] + SAME ? now[0] - own[0] - own[2] : own[0] >= now[0] + now[2] - SAME ? own[0] - now[0] - now[2] : 0)));
+      plates.push({ file, part: el.part!, text, up, down, wider, room });
       if (up > SAME || down > SAME) grown.push({ was, up, down });
       return;
     }
+    if (Math.abs(now[0] - was[0]) > SAME || Math.abs(now[2] - was[2]) > SAME) faults.push(`${file}: ${el.name} moved or changed across`);
     if (Math.abs(now[3] - was[3]) > SAME) faults.push(`${file}: ${el.name} is ${now[3]} high, the file lays it ${was[3]}`);
     if (Math.abs(now[1] - was[1]) > SAME) moved.push({ name: el.name, was, by: now[1] - was[1] });
   });
@@ -85,7 +119,10 @@ function judge(file: string, parts: readonly string[], before: readonly LayoutEl
   // No piece is laid on another: two pieces of a list that stood clear of each other, one over the other, still do; two that lay on each other lie no deeper.
   for (let a = 0; a < before.length; a += 1) for (let b = a + 1; b < before.length; b += 1) {
     const [wasA, wasB, nowA, nowB] = [before[a]!.box as Box | undefined, before[b]!.box as Box | undefined, after[a]!.box as Box | undefined, after[b]!.box as Box | undefined];
-    if (wasA === undefined || wasB === undefined || nowA === undefined || nowB === undefined || !across(wasA, wasB)) continue;
+    if (wasA === undefined || wasB === undefined || nowA === undefined || nowB === undefined) continue;
+    // ... nor beside it: two that did not lie on each other and now do, a wider plate on its neighbour.
+    if (across(nowA, nowB) && apart(nowA, nowB) < -SAME && !(across(wasA, wasB) && apart(wasA, wasB) < -SAME)) faults.push(`${file}: ${before[a]!.name} and ${before[b]!.name} did not lie on each other and now do`);
+    if (!across(wasA, wasB)) continue;
     const [was, now] = [apart(wasA, wasB), apart(nowA, nowB)];
     if (now < Math.min(was, 0) - SAME) faults.push(`${file}: ${before[a]!.name} and ${before[b]!.name} stood ${was} apart and now ${now}`);
   }
@@ -94,6 +131,8 @@ function judge(file: string, parts: readonly string[], before: readonly LayoutEl
   if (high !== undefined) before.forEach((el, at) => {
     const [was, now] = [el.box as Box | undefined, after[at]!.box as Box | undefined];
     if (was === undefined || now === undefined) return;
+    const wide = (parent!.box as Box)[2];
+    if ((was[0] >= -SAME && now[0] < -SAME) || (was[0] + was[2] <= wide + SAME && now[0] + now[2] > wide + SAME)) faults.push(`${file}: ${el.name} left the columns of ${parent!.name}`);
     if ((was[1] >= -SAME && now[1] < -SAME) || (footOf(was) <= high + SAME && footOf(now) > high + SAME)) faults.push(`${file}: ${el.name} left the rows of ${parent!.name}`);
   });
 }
@@ -121,12 +160,15 @@ beforeAll(async () => {
         if (plate === undefined || plate.kind === 'text' || plate.turn !== undefined || !parts.includes(plate.piece!.part)) return;
         const edge = EDGES[plate.piece!.part]!;
         const scale = plate.rect.height / edge.size[1];
-        const lit = litRows({ top: plate.rect.y + edge.flat![0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat![1] * scale });
+        const lit = litRows({ top: plate.rect.y + edge.flat![0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat![1] * scale }, true);
         const size = word.sizePx * (word.fit ?? 1);
         const caps = capsOf(size, word.weight)!;
         const lift = word.lift ?? 0;
         const base = Math.round(mid.y + caps / HALF) - lift;
-        words.push({ file: `${screen}/${name}`, part: plate.piece!.part, text: word.text, over: base - Math.round(caps) - lit.first, under: lit.last - tailRow(base, deepTail(size, word.weight)!), lift, tail: tailOf(word.text, size, word.weight) !== null });
+        const known = styles.get(`${screen}/${name} ${word.text}`);
+        const measure = known === undefined ? null : lineMeasure(known.style, word.weight, known.tracking);
+        const beside = measure === null ? null : (plate.rect.width - measure(word.text, size)) / HALF - Math.max(cornerOf(plate.piece!.part, 0), cornerOf(plate.piece!.part, 1)) * scale;
+        words.push({ file: `${screen}/${name}`, part: plate.piece!.part, text: word.text, over: base - Math.round(caps) - lit.first, under: lit.last - tailRow(base, deepTail(size, word.weight)!), lift, tail: tailOf(word.text, size, word.weight) !== null, beside });
       });
     }
   }
@@ -159,6 +201,17 @@ describe.skipIf(Object.keys(BOXED).length === 0)('a plate laid by its word\'s bo
   it('a word with no tail on such a plate stands on the line of one with a tail: 2 rows stay clear under where the deepest tail of its size would reach', () => {
     console.log(`boxed-plates: least under where a tail would reach, of the ${words.filter((w) => !w.tail).length} words with none: ${Math.min(...words.filter((w) => !w.tail).map((w) => w.under))}`);
     expect(told(words.filter((w) => !w.tail && w.under < TAIL_CLEAR_PX), (w) => `${w.under} under`)).toEqual([]);
+  }, BOXED_MS);
+
+  // ACROSS. A plate takes what room it has, a half unit at a time and as much at each side; one with less room than its letters ask keeps none (the pill beside a name on a phone).
+  it('the lit flat face stands whole over the letters: the word of such a plate stands between the face\'s ends at the first and the last row of its flat, or its plate has taken all the room across there is', () => {
+    const tight = words.filter((w) => w.beside !== null && w.beside < 0);
+    const wider = plates.filter((p) => p.wider > SAME);
+    const left = tight.filter((w) => plates.some((p) => p.file === w.file && p.text === w.text && p.room >= 1 / HALF - SAME));
+    console.log(`boxed-plates: ${wider.length} plates made wider, by ${Math.max(0, ...wider.map((p) => p.wider))} units at most; ${tight.length} words whose letters stand in a corner's columns, by ${Math.max(0, ...tight.map((w) => -w.beside!)).toFixed(1)} px at most; ${left.length} of them on a plate with room across left`);
+    expect(words.filter((w) => w.beside === null).map((w) => `${w.file} ${w.text}`)).toEqual([]);
+    expect(wider.length).toBeGreaterThan(0);
+    expect(told(left, (w) => `${w.beside!.toFixed(1)} px beside`)).toEqual([]);
   }, BOXED_MS);
 
   it('the box says how tall the plate is made, not where the line stands in it: no word on such a plate is lifted further than the cap of every plate', () => {
