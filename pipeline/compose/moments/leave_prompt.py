@@ -1,0 +1,40 @@
+"""The build's own moments of the Leave prompt, laid over the planning's module (screens/leave_prompt.py is not changed).
+
+NOT APPROVED: Brandon has not seen them. Laid Dec 10, 2026 by screens_helper_2 for the keeper's row O2659 (the
+lead's ruling s2ao). In the windows pipeline/compose/lower.py finds (the prompt and the head of the Pause dimmed
+under it are together higher than the design box, so the seal on the prompt's top edge lies on that head's word
+or rule and no move of the game clears it), the module's own leave_panel() is handed the shape with its design
+box begun at that head's foot, and that foot as the top it never stands above: its own order (the spare padding,
+then the width, then the head's rule) then runs for the room under the head. Where no form of that order holds there (the sideways phone at the largest
+Text size), the prompt stands where the module lays it and the Pause, told the box of the prompt's seal, leaves out
+whole the word of its head that the seal would cut and the word's rule with it: the Pause's own rule for a notice
+over it (the lead's word of Dec 1, 9:12 PM MT, point 2), so no word is cut. Nothing here lays a box; no gap goes
+under the library's own and no word under its Text size.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))       # pipeline/compose/, for lower.py
+import lower
+
+WHY = ('the module\'s own order (the spare padding, then the width, then the head\'s rule) run for the room under the head, not for the '
+       'room under the banner\'s place.')
+
+
+def more(mod): return lower.moments(mod, WHY)
+
+
+def build(mod, S, m):
+    if 'lower' not in m: return mod.build(S, m)
+    from dk.el import LayoutError
+    panel = mod.leave_panel
+    mod.leave_panel = lambda s, scr, st, top, **k: panel(lower.under(s, m['lower']), scr, st, max(top, m['lower']), **k)
+    try: return lower.held(mod.build(S, m), S)
+    except LayoutError: pass
+    finally: mod.leave_panel = panel
+    # No form of the module's order holds in the room under the head. The prompt stands as the module lays it and
+    # the Pause is told the box of its seal: its own rule for a notice over it leaves the head's word out whole.
+    chrome = mod.chrome
+    mod.chrome = lower.Cover(chrome, lower.seal_box(mod.build(S, m)))
+    try: out = lower.held(mod.build(S, m), S)
+    finally: mod.chrome = chrome
+    out['proposals'] = [lower.HEAD_OUT] + list(out.get('proposals', []))
+    return out

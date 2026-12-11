@@ -3,6 +3,206 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BP: (d) ROW O2553, A SECOND RIDER WHO KEEPS THE WHEN OF A GIANT'S ADDED ATTACK (THE SWITCH keepsWhen, OFF IN EVERY RIDE A FILE OF bots/ MAKES); LA6.1 AND LA6.4 RIDDEN WITH IT OFF AND ON (Dec 10, 2026, 3:44 PM MT)
+
+By the lead's ruling on O2553, as the row holds it: "the standing rider stays as he is, and a second ride of the
+giants' levels keeps the `When`, the added attack in a row of its own". This section is the switch, its tests,
+and the second ride of LA6.1 (Giant Pack Flanker, the Pounce Chain) and LA6.4 (Giant Charger, the Wall
+Breaker) beside the standing rider's, on this head's own tree (main 57b00891 under it, data 13368c2d699c). The
+standing rider is not changed; no stored ride, no table of bots/out/ and no MANIFEST moves; RIDES_WITH stays
+empty. LA6.2 (the Warcry Rally, played at any range) has no When to keep and is not ridden here.
+
+### What is built
+
+- `bots/policy.ts`: `MindOptions.keepsWhen`, off when absent. On, in the fight of a giant whose added attack's
+  When has a near end (`whenKept`: read from the rules' kit, `src/sim/boss/kit.ts`, none typed) and between two
+  moves of the giant (`keepsNow`) a place outside the When is charged (`whenCost`, `outsideWhen`, in `steerOf`),
+  a thing no place inside the When takes is no goal, and he rounds the giant at a distance inside the When,
+  straight away from it while he is nearer (`keptStand`, `goalOf`). Through a tell, a strike, a crouch, the walk
+  up to an inherited move, the entry and the opening he rides as the standing rider.
+- `tests/bots/keeps-when.test.ts`: 16 tests, new. RED first: against the policy of ae85561c, exit 1, 13 fail of
+  16 ("keptStand is not a function", "keepsNow is not a function", ...). MEASURED.
+- `bots/README.md`: one row.
+- No command of bots/ turns the switch on. The second ride below is made in a scratch copy of the tree with
+  `RIDES_WITH = { keepsWhen: true }`, never committed.
+
+### The PICKs (each marked PICK in bots/policy.ts, with how to undo it)
+
+1. `keepsNow`: O2553 says "keeps the When" and no line of the plan says through which part of a fight. He keeps
+   it between two moves alone: the giant's recovery and its rest while it does not stand open, and the slot of
+   its added attack while it walks up to him (addendum 011: it tries on every tick). The rules try the added
+   attack on the first tick of the loop's last place, the tick the rest before it ends (src/sim/boss/index.ts,
+   beginStep). To undo: give true wherever `whenKept` gives a When. WHY NOT ON EVERY STEP: that form was ridden
+   first (below, "The first form") and one ride of thirty reached no end.
+2. `keptStand`: the distance he rounds the giant at is the middle of the When's two ends (the Pounce Chain, 2 to
+   6 L: 4 L by the data now); with no far end (the Wall Breaker, 3 L or more) the near end and one look ahead of
+   his.
+3. `goalOf`, round the boss: nearer than that distance he rides straight away from the giant; from it on he
+   rounds the giant as the standing rider does. To undo: the block out.
+4. `steerOf`: the way a heading takes him in one look ahead is judged at the places a mark is judged at
+   (`OWN.pathSamples`), each measured from the giant as if it walked at him meanwhile at the step it has now
+   (`walked`). To undo: `walked` = 0 and the last place alone.
+5. `OWN.keepShare` (0.5): a number of the rider's mind, not of the game: the share of a mark's cost a place at
+   the When's end costs. A place outside the When costs less than a mark from end to end and more than every
+   pull (tested).
+
+### The rides, MEASURED on this head's tree (bots/policy.ts sha256 92c75f0d3a3a..., the file of the commit)
+
+Each command alone on this machine, `node bots/run.mjs --level LA6.N --seeds 5` (seeds 0 to 4, three riders,
+the wide window, cap row computer). The tables name build ae85561cd: the tree was this commit's, not yet
+committed.
+
+| Command | Switch | Clock | Exit | Word |
+|---|---|---|---|---|
+| LA6.1 | on (scratch RIDES_WITH) | 1:49:38 to 2:10:05 PM | 0 | PASS 15 of 15 rides reached an end without error |
+| LA6.4 | on (scratch RIDES_WITH) | 2:10:05 to 2:33:54 PM | 0 | PASS 15 of 15 |
+| LA6.1 | off (the tree as committed) | 2:33:54 to 2:55:24 PM | 0 | PASS 15 of 15 |
+| LA6.4 | off (the tree as committed) | 2:55:24 to 3:17:31 PM | 0 | PASS 15 of 15 |
+
+**The added attack, in rows of its own.** Each replay file of those sixty rides was played again step by step
+by the rules of the tree (a scratch tool, not committed; the twelve measures four at a time, 3:17 to 3:38
+PM) and read on every tick of a giant's fight: the first tick of each last place of the loop (the
+tick the added attack is tried), how far the rider stood from the giant's middle on it, whether the added
+attack was told, and every hit that took health by the name of its card.
+
+| Level, giant | Rider | Switch | Rides (that met the giant) | Last places of the loop | Rider inside the When there | Too near | Too far | Added attack told | Its hits (harm) | Every other hit in the giant's fight (harm) | Ticks of the fight, inside the When |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA6.1, Pack Flanker, Pounce Chain | none | off | 5 (3) | 28 | 3 | 25 | 0 | 1 | 0 (0.0) | 0 (0.0) | 14810, 9242 |
+| LA6.1, Pack Flanker, Pounce Chain | none | on | 5 (3) | 30 | 30 | 0 | 0 | 21 | 1 (20.9) | 0 (0.0) | 17294, 15757 |
+| LA6.1, Pack Flanker, Pounce Chain | expected | off | 5 (5) | 13 | 2 | 11 | 0 | 0 | 0 (0.0) | 0 (0.0) | 6952, 4677 |
+| LA6.1, Pack Flanker, Pounce Chain | expected | on | 5 (5) | 11 | 11 | 0 | 0 | 11 | 0 (0.0) | 0 (0.0) | 7918, 7580 |
+| LA6.1, Pack Flanker, Pounce Chain | all | off | 5 (5) | 10 | 0 | 10 | 0 | 0 | 0 (0.0) | 0 (0.0) | 6060, 4621 |
+| LA6.1, Pack Flanker, Pounce Chain | all | on | 5 (5) | 11 | 11 | 0 | 0 | 7 | 0 (0.0) | 0 (0.0) | 6729, 6175 |
+| LA6.4, Charger, Wall Breaker | none | off | 5 (0) | 0 | 0 | 0 | 0 | 0 | 0 (0.0) | 0 (0.0) | 0, 0 |
+| LA6.4, Charger, Wall Breaker | none | on | 5 (0) | 0 | 0 | 0 | 0 | 0 | 0 (0.0) | 0 (0.0) | 0, 0 |
+| LA6.4, Charger, Wall Breaker | expected | off | 5 (5) | 21 | 0 | 21 | 0 | 0 | 0 (0.0) | 0 (0.0) | 13988, 3729 |
+| LA6.4, Charger, Wall Breaker | expected | on | 5 (5) | 25 | 25 | 0 | 0 | 23 | 0 (0.0) | 1 (43.2) | 17849, 10573 |
+| LA6.4, Charger, Wall Breaker | all | off | 5 (5) | 13 | 0 | 13 | 0 | 0 | 0 (0.0) | 2 (85.2) | 9137, 2842 |
+| LA6.4, Charger, Wall Breaker | all | on | 5 (5) | 14 | 14 | 0 | 0 | 13 | 1 (42.6) | 3 (127.8) | 10248, 6008 |
+
+Over both levels and the three riders: with the switch OFF the loop came to its last place 85 times, the rider
+stood inside the When 5 times and too near 80 times, the added attack was told ONCE and never hit. With it ON:
+91 last places, inside the When 91 times, too near 0, too far 0; the added attack was told 75 times and hit
+TWICE (the Pounce Chain once for 20.9, rider none on LA6.1; the Wall Breaker once for 42.6, rider all on
+LA6.4). Where he stood inside the When and it was not told (16 of 91), the rules sent the giant's plain attack
+in its place: the added attack's first mark left no way out or no run (src/sim/boss/index.ts, startTell, the
+way-out check of LR29). The rider none meets no giant on LA6.4, off or on: he is defeated before the first
+boss in all five rides.
+
+**The levels' rows, off beside on** (5 seeds a rider; the reading is the table's own word, LR93). Every row of
+harm is that of a test rider who is blind to a wind-up with no mark: he steers by a mark on the ground and by a
+shot alone, so a strike whose only warning is the body's wind-up lands on him where a player who reads it rides
+clear. Five seeds move no lever.
+
+| Level | Row of game-plan/BALANCE.md | Rider | Switch off (the standing rider) | Reading | Switch on | Reading |
+|---|---|---|---|---|---|---|
+| LA6.1 | Clear rate (l.45) | none | 40% | not judged: the plan gives no edge | 20% | not judged: the plan gives no edge |
+| LA6.1 | Clear rate (l.45) | expected | 100% | met | 100% | met |
+| LA6.1 | Clear rate (l.45) | all | 100% | met | 100% | met |
+| LA6.1 | Health lost per minute, median (l.51) | none | 25.2% | met | 29.2% | met |
+| LA6.1 | Health lost per minute, median (l.51) | expected | 21.6% | met | 20.7% | met |
+| LA6.1 | Health lost per minute, median (l.51) | all | 10.3% | met | 7.8% | met |
+| LA6.1 | Worst single minute, median (l.52) | none | 55.8% | not met | 55.8% | at the edge |
+| LA6.1 | Worst single minute, median (l.52) | expected | 64.1% | met | 57.4% | met |
+| LA6.1 | Worst single minute, median (l.52) | all | 35.5% | met | 26.8% | met |
+| LA6.1 | Kill time, middle boss (l.56) | none | 67.6 s | no band for this rider | 76.7 s | no band for this rider |
+| LA6.1 | Kill time, middle boss (l.56) | expected | 19.4 s | at the edge | 20.3 s | at the edge |
+| LA6.1 | Kill time, middle boss (l.56) | all | 17.1 s | at the edge | 18.6 s | at the edge |
+| LA6.1 | Kill time, last boss (l.57) | none | 32.8 s | no band for this rider | 36.9 s | no band for this rider |
+| LA6.1 | Kill time, last boss (l.57) | expected | 13.6 s | not met | 12.8 s | not met |
+| LA6.1 | Kill time, last boss (l.57) | all | 10.9 s | not met | 11.7 s | not met |
+| LA6.4 | Clear rate (l.46) | none | 0% | no band for this rider | 0% | no band for this rider |
+| LA6.4 | Clear rate (l.46) | expected | 80% | met | 100% | met |
+| LA6.4 | Clear rate (l.46) | all | 100% | met | 100% | met |
+| LA6.4 | Health lost per minute, median (l.51) | none | 49.4% | not met | 49.4% | not met |
+| LA6.4 | Health lost per minute, median (l.51) | expected | 26.9% | met | 29.5% | met |
+| LA6.4 | Health lost per minute, median (l.51) | all | 13.8% | met | 15.6% | met |
+| LA6.4 | Worst single minute, median (l.52) | none | 86.8% | met | 86.8% | met |
+| LA6.4 | Worst single minute, median (l.52) | expected | 69.0% | met | 70.7% | met |
+| LA6.4 | Worst single minute, median (l.52) | all | 51.0% | met | 61.0% | met |
+| LA6.4 | Kill time, middle boss (l.56) | none | - | no band for this rider | - | no band for this rider |
+| LA6.4 | Kill time, middle boss (l.56) | expected | 34.3 s | met | 36.4 s | met |
+| LA6.4 | Kill time, middle boss (l.56) | all | 27.9 s | met | 29.0 s | met |
+| LA6.4 | Kill time, last boss (l.57) | none | - | no band for this rider | - | no band for this rider |
+| LA6.4 | Kill time, last boss (l.57) | expected | 16.0 s | not met | 13.0 s | not met |
+| LA6.4 | Kill time, last boss (l.57) | all | 12.2 s | not met | 11.2 s | at the edge |
+
+What the second ride says, and does not: a rider who backs off between the giant's moves is shown the Pounce
+Chain and the Wall Breaker at nearly every loop and is hit by them twice in 91; the giants' fights are 11 to
+28% longer (their ticks summed, a rider and level), no clear rate that has a band falls outside it, and the
+kill times move by a few seconds. The rider none on LA6.1 clears seed 2 with the switch off and is defeated in
+it with the switch on, the ride in which the Pounce Chain hit him: one ride, and no finding. Twenty rides a
+level would be needed to say more of the harm than that. NOT stored: neither table is under
+tests/lands/la6/rides/ or bots/out/ (the lead's order: no stored ride and no table moves before his GO); the
+four tables and sixty replay files are scratch on this machine (/tmp/t69/rides, /tmp/t69/wt/tmp).
+
+The standing rider is the same rider: the thirty rides with the switch off were also made on the first form of
+the policy (below), and the two tables and all thirty replay files are equal byte for byte across the two forms
+(MEASURED: diff, cmp). By reading, every line the switch adds stands behind `mind.keepsWhen`. NOT MEASURED by a
+ride: the standing rider of this head against the rider of ae85561c on a giant's level.
+
+### The first form, ridden and dropped (MEASURED 11:34 AM to 1:08 PM, the same commands, the tree before the PICK of keepsNow)
+
+Kept on every step of the fight he stood inside the When at 155 of 155 last places (told 109 times, hit once
+for 18.5), but he fights from beyond his weapons' reach: the rider none's giant fights on LA6.1 ran 49,344
+ticks against 14,810 (one of 554.5 s), and `node bots/run.mjs --level LA6.4 --seeds 5` ended exit 1: "expected,
+seed 2: the run reached no end in 288000 calls of step() (wave clock 210 s, phase live)", the first giant's
+fight never won. With the PICK of keepsNow the same ride clears (the giant's fight 8,020 ticks).
+
+### Checks, MEASURED on this tree (each alone)
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `npx vitest run tests/bots/keeps-when.test.ts`: exit 0, 16 passed of 16.
+- `npx vitest run tests/bots`: exit 0, 43 files, 489 passed of 489 (3:38:48 to 3:44:19 PM, with the three lines above and the line below).
+- `node tools/skips.mjs --check`: exit 0, 149 rows, "PASS: the kept list holds every one, and every row of it
+  stands in the code". This rev adds no skip and no expected fail.
+- NOT RUN: the whole `npm test`; the whole build; `node bots/run.mjs --check` (LA1.1 has no giant; the switch
+  is off there); `node bots/levels.mjs`; a ride of LA6.2; any ride with the switch on beyond LA6.1 and LA6.4;
+  twenty seeds.
+
+## RIDERS-BQ: THE SIX REPLAYS OF ROUND D STORED ANEW ON THE JOINED HEAD (THE LANDING BUILDER'S ORDER); O211 MEASURED BY FLOOR READER 1 (Dec 10, 2026, 11:21 AM MT)
+
+### The replays (the landing builder's order of 10:09 AM)
+
+The hand-in is a257ba6489183b6936324798f22e2d0aab287618 on the line `agent/riders-replays-t64`: ONE commit, a
+child of trial/t64-join 932aadc73663e2912df2035289db7c95cc6d1c49 alone, moving replays/README.md and the six
+.json of replays/ and nothing else. It is not on this line (`agent/riders-t62`); the lead's rb13 (11:56 AM)
+takes it for the round under test. Mailed to the landing builder at 11:21 AM and to the lead at 11:22 AM.
+
+MEASURED, alone, in a tree at 932aadc7: `node bots/run.mjs --record replays`, exit 0, 6 of 6, 623.6 s (10:38:21
+to 10:48:47 AM); data 5193a76820d3de4eff927e26b1342ac57d4bf5a96b0f26e7de2899bcc130f1a7, build 932aadc73. The
+same lines (level, rider, seed); no seed swapped; each ends as it must.
+
+| Stored ride | What moved | End before | End on 932aadc7 | First input that differs |
+|---|---|---|---|---|
+| la1-1-none-seed-0 | the stamp alone | clear, tick 41616 | clear, tick 41616 | none |
+| la1-5-all-seed-0 | the stamp alone | clear, tick 40874 | clear, tick 40874 | none |
+| la1-1-all-seed-0 | the ride | clear, tick 38356 | clear, tick 38448 | tick 34067 |
+| la1-1-death | the ride | death, tick 13359 | death, tick 13380 (no boss warning) | tick 5522 |
+| la1-1-death-revive | the ride | death, tick 14033 | death, tick 13869 (2 pauses, the prompt, 1 rise) | tick 5762 |
+| la7-5-all-seed-0 | the ride (NOT named beforehand as a mover) | clear, tick 45610 | clear, tick 45303 | tick 32163 |
+
+MEASURED on the same tree: `node tools/replay.mjs --all-rates` exit 1 (1,190 s) and `node tools/determinism.mjs
+--replays-only` exit 1 (624 s): the six of replays/ PASS in both ("6 of 23"); what fails is the 17 of judged/, refused
+by the data set (not mine to store). `npx vitest run tests/bots/replays.test.ts tests/bots/courtier-ride.test.ts
+tests/sim/boss/skylord-block-what.test.ts tests/sim/integration/stored-rides.test.ts`: exit 0, 28 passed, 6
+skipped. NOT RUN: the whole `npm test`, the whole build.
+
+### O211, measured by floor reader 1 on main 57b00891 alone (STATED: his mails of 9:05, 9:37 and 10:12 AM)
+
+- `node bots/levels.mjs`: exit 0, 9,118.0 s (2 h 32 min; my plan said 80 min, and is 2.5 h from now on). "80 of
+  80 levels reach their own end (clear) in every ride; 0 do not. Of 320 rides, 320 reach the level's own end, 0
+  end another way, 0 throw."
+- `node bots/run.mjs --check`: exit 0, 9:37:03 to 10:11:43 AM, "60 runs in 2076.5 s", "bots: PASS 60 of 60
+  rides reached an end without error; the table equals bots/out/LA1.1.md, commits apart; M10: 1183 cues fired
+  in 320 rides of the levels, 92 not reached, 0 outside the list".
+- His `bots/out/levels.md` differs from main's beyond its head lines (1,362 to 1,405 lines; data 13368c2d, build
+  57b00891ec; "Fights won" 3 of 3 to 2 of 3 on LA2.7, LA5.3, LA6.3 and LA7.3; 17 levels read 2 of 3 in the new
+  table, a kind the old one already holds). I hold his file and do NOT commit it: by the lead's rb10 and rb13
+  bots/out/levels.md is made anew ONCE, at the landing, at his GO. He committed nothing.
+
+O211 on main 57b00891: MET by his measure (STATED), the table of the levels is stale until the landing.
+
 ## RIDERS-BO: (c) THE TABLE OF R50 AND O1888 ON MAIN 57b00891 (LA1.1 AND LA1.10, 20 SEEDS, THREE RIDERS); (b) O2416, THE CODE OF THE RIDERS' OWN CAMPAIGN FROM LAND TO LAND, AND LAND 1 OF IT RIDDEN ON THE MAIN BEFORE (Dec 10, 2026, 8:29 AM MT)
 
 By the lead's rb8 (4:10 AM): (a) the ride to a Runner's flight was sent to the floors builder at 4:23 AM

@@ -6,12 +6,13 @@
 // carried layouts or the recipe; none is typed.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { ASKED, HOLD_FIELD, MENUS, pictureSize } from '../../src/app/doorways/picture-memory.mjs';
-import { MUTATIONS, REGISTER, ROWS, buildMutations, checkMutations, drawnOf, makeRecipe, readRecipe, rowsOf, sizesOf, stagesOfData } from '../../pipeline/mutation-pictures.mjs';
+import { MUTATIONS, REGISTER, ROWS, buildMutations, checkMutations, drawnOf, makeRecipe, planningFile, readRecipe, rowsOf, sizesOf, stagesOfData } from '../../pipeline/mutation-pictures.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
@@ -29,12 +30,14 @@ const CROP_PX = 1;
 type Box = [number, number, number, number];
 type Stage = { id: string; line: string; stage: number; name: string; plan: { file: string; line: number }; original: string; from: string; sha256: string; size: [number, number]; content_box: Box; tile: string; status: string };
 type Cut = { suffix: string; hold: string; of: string; long_px?: number; fit_px?: [number, number] };
-type Recipe = { status: string; index: { path: string; sha256: string }; composed: { path: string; line: number; first_cut_px: number }; quality: { webp: number; method: number }; cuts: { stall: Cut; cue: Cut }; stages: Stage[] };
+type Recipe = { status: string; index: { path: string; sha256: string }; composed: { path: string; line: number; first_cut_px: number }; quality: { path: string; webp: number; method: number }; cuts: { stall: Cut; cue: Cut }; stages: Stage[] };
 type Place = { file: string; id: string; px: [number, number]; crop: Box | null; cut_px: number };
 type Drawn = { faults: string[]; stall: { long_px: number; places: Place[] }; cue: { fit_px: [number, number]; places: Place[] } };
 type Row = { file: string; width: number; height: number; bytes: number; sha256: string; hold?: string };
 type Pack = { packer: string; status: string; sources: Record<string, string>; originals: Record<string, string>; sheets: Row[]; frames: Record<string, { sheet: number; from: string[] }>; memoryBytes: number };
 
+/** The folder of the made data, which the script reads the stages and the windows' rules from. */
+const DATA = 'src/data';
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT }).toString().trim();
 const read = readRecipe(ROOT) as { recipe: Recipe; faults: string[] };
@@ -209,6 +212,52 @@ describe('the mutation pictures: what the carried layouts ask', () => {
       if (w > size[0] + ROUNDING_PX || h > size[1] + ROUNDING_PX) over.push(`${p.file}: ${s.id} drawn ${w} by ${h}, the file ${size.join(' by ')}`);
     }
     expect(over).toEqual([]);
+  }, READS_CARRIED_FILES_MS);
+});
+
+/**
+ * A tree beside this one, in the machine's own folder for such: this tree's data, originals and carried layouts
+ * (each a link, nothing copied), the two files of the planning the recipe's lines are read from, and ONE
+ * carried layout that holds a cue a second time, in a folder of its own beside its screen's. So every cue of
+ * that layout stands twice: places more, and no box that was not there. The folder's name is this test's own
+ * word, no screen's.
+ */
+function treeWithPlacesMore(): string {
+  const root = mkdtempSync(join(tmpdir(), 'mutation-pictures-'));
+  const under = (path: string) => { mkdirSync(dirname(join(root, path)), { recursive: true }); return join(root, path); };
+  for (const path of [DATA, MUTATIONS.part]) symlinkSync(join(ROOT, path), under(path));
+  for (const path of new Set([recipe.composed.path, recipe.quality.path])) writeFileSync(under(path), planningFile(ROOT, path) as Uint8Array);
+  const from = drawn.cue.places[0]!.file;
+  const layouts = dirname(dirname(from));
+  mkdirSync(join(root, layouts), { recursive: true });
+  for (const name of readdirSync(join(ROOT, layouts))) symlinkSync(join(ROOT, layouts, name), join(root, layouts, name));
+  const again = join(root, layouts, `${basename(dirname(from))}_a_second_time`);
+  mkdirSync(again);
+  copyFileSync(join(ROOT, from), join(again, basename(from)));
+  return root;
+}
+
+describe('the mutation pictures: a place more in a carried layout', () => {
+  // The second screens' helper's finding of Dec 10, 2026 (the lead's mail of 2:14 PM MT): his head adds places
+  // of a cue to the carried layouts of the choice, none larger than the cue's cut, and two tests of this file
+  // were red on it by a count of places alone. A made file moves when what it makes moves, and for no other
+  // cause.
+  it('that asks no larger cut than the files hold moves no word of the recipe, so no made file of the pictures', () => {
+    const root = treeWithPlacesMore();
+    try {
+      const more = drawnOf(root, data.stages.map((s) => s.id), recipe.composed.first_cut_px, recipe.stages) as Drawn;
+      expect(more.faults).toEqual([]);
+      // the case: the places are more, and the two sizes they ask are the same
+      expect(more.cue.places.length).toBeGreaterThan(drawn.cue.places.length);
+      expect(more.stall.places.length).toBe(drawn.stall.places.length);
+      expect(more.cue.fit_px).toEqual(drawn.cue.fit_px);
+      expect(more.stall.long_px).toBe(drawn.stall.long_px);
+      const made = makeRecipe(root, indexBytes()) as { faults: string[]; recipe: Recipe };
+      expect(made.faults).toEqual([]);
+      expect(made.recipe).toEqual(recipe);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   }, READS_CARRIED_FILES_MS);
 });
 

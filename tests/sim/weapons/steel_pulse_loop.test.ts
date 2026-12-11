@@ -235,13 +235,35 @@ interface Shove {
   gone: boolean; waits: boolean;
 }
 
+/**
+ * A body the pulse pushed that DIED ON THE PULSE'S OWN TICK, after its push: what a shove holds that needs no
+ * next tick. Its owner takes a gone body off the list as the tick ends, so it is looked for in the list as it
+ * stood before the step (`ride`). `radius` and `asked` are read off the body the test still holds, as its
+ * owner left it: a dead body is moved no more, and the push it never took up still stands on it.
+ */
+type Fallen = Pick<Shove, 'tick' | 'body' | 'who' | 'capsule' | 'knight' | 'radius' | 'asked'>;
+
 interface Ridden {
   level: LevelId;
   seed: number;
   shoves: Shove[];
+  /**
+   * THE BODIES DEAD ON THE PULSE'S TICK (the lead's rule of Dec 10, 2026, 2:46 PM MT: "the witness asks that
+   * each mark of a push belongs to a body that stood in the list when the push was dealt, not at the ticks
+   * end"; the weapons' builder's yes and bounds of 2:53 PM MT): a body that stood in the list, not gone, as
+   * the step began, is off it as the step ends, and has an `enemyKilled` of its id among the step's events.
+   * Its capsule is its own and no stray. It is no shove: `stood`, `put` and `waits` are read the tick after,
+   * and it has none. Any other capsule with no body in the list as the step ends is still a stray.
+   * WHY (MEASURED on the enemies' builder's 1b7666af, Dec 10, 2026, on which no file of the weapons moved):
+   * LA2.5, seed 20261202, tick 34,682: the pulse pushed a regular Light Pack Flanker (body 2132) the
+   * Greatsword had cut the tick before, and on the same tick the Fire line's hit took the rest of its health;
+   * the witness, which read the list at the tick's end alone, counted its capsule a stray. To undo: `fallen`
+   * left empty, and the three expects of `capsules` ask `shoves.length` alone.
+   */
+  fallen: Fallen[];
   /** The pulses of the ride (the line's circle), and every capsule the line listed, by tick. */
   pulses: number; capsules: number;
-  /** The capsules that are no body's the pulse pushed (none is the rule). */
+  /** The capsules that are no body's the pulse pushed, living or dead on the pulse's tick (none is the rule). */
   stray: number;
   /** How the run ended, and the state's hash at the ride's end. */
   end: string; hash: string;
@@ -313,7 +335,7 @@ function ride(probed: boolean, level: LevelId, seed: number = SEED, hand = false
   const sim = createSim({ ...start, level, firstRun: false, fieldZoomStart: BED_VIEW }, seed, 'computer', modules);
   const state = sim.state;
   const bed = hand ? new RingHand(seed) : new EveryTickRider(seed);
-  const out: Ridden = { level, seed, shoves: [], pulses: 0, capsules: 0, stray: 0, end: '', hash: '', threw: null };
+  const out: Ridden = { level, seed, shoves: [], fallen: [], pulses: 0, capsules: 0, stray: 0, end: '', hash: '', threw: null };
   // The steps of the gate (a reward's pause is a step and no tick): twice the level's ticks at the most, as the bed.
   const cap = 2 * ticksOf(row.lengthS);
   let open: { e: Enemy; s: Shove; done: () => void }[] = [];
@@ -321,7 +343,9 @@ function ride(probed: boolean, level: LevelId, seed: number = SEED, hand = false
     for (let steps = 0; steps < cap && state.run.end === null; steps++) {
       state.rider.hp = state.rider.maxHp;
       const before = state.clock.tick;
-      sim.step(bed.inputs(state));
+      // The bodies that stand in the list, not gone, as the step begins: a push of this step is dealt to them or to a body born in it.
+      const stoodBefore = state.enemies.filter((e) => !e.gone);
+      const stepped = sim.step(bed.inputs(state));
       const tick = state.clock.tick;
       if (tick === before) continue;
       // The world tick after a pulse is through: what the owner made of each push.
@@ -358,6 +382,27 @@ function ride(probed: boolean, level: LevelId, seed: number = SEED, hand = false
         };
         out.shoves.push(s);
         open.push({ e, s, done: probed ? watch(e, s) : () => undefined });
+      }
+      // A capsule with no body in the list as the tick ends: its body is looked for among those that stood
+      // before the step, are off the list now, and were killed on this tick by the step's own events (`fallen`).
+      if (owned < listed.length) {
+        const killed = new Set<number>();
+        for (const event of stepped.events) if (event.type === 'enemyKilled') killed.add(event.id);
+        for (const e of stoodBefore) {
+          if (!killed.has(e.id) || state.enemies.includes(e)) continue;
+          const id = ids[`${STEEL}|${pulsedName(tick, e.id)}`];
+          const shape = id === undefined ? undefined : listed.find((w) => w.id === id);
+          if (shape === undefined || shape.shape.kind !== 'capsule') continue;
+          owned += 1;
+          const asked = sharedStatus(e).push;
+          const c = shape.shape;
+          out.fallen.push({
+            tick, body: e.id, who: `${e.form} ${e.hpClass} ${e.role}`,
+            capsule: { x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1, r: c.r, from: shape.from, until: shape.until },
+            knight: { x: state.rider.pos.x, y: state.rider.pos.y }, radius: e.radius,
+            asked: asked === undefined || asked.tick !== tick ? { x: 0, y: 0 } : { x: asked.x, y: asked.y },
+          });
+        }
       }
       out.stray += listed.length - owned;
     }
@@ -412,7 +457,7 @@ const byHand = (): Ridden[] => BED_SEEDS.map((seed, i) => (handRides[i] ??= ride
 const taken = (r: Ridden): Shove[] => r.shoves.filter((s) => s.put !== null && s.stood !== null);
 /** How far the owner moved the body by the push, and how far the push asked. */
 const went = (s: Shove): number => Math.hypot(s.put!.x - s.stood!.x, s.put!.y - s.stood!.y);
-const askedOf = (s: Shove): number => Math.hypot(s.asked.x, s.asked.y);
+const askedOf = (s: Pick<Shove, 'asked'>): number => Math.hypot(s.asked.x, s.asked.y);
 /** True where the owner moved the body by the whole push. */
 const whole = (s: Shove): boolean => s.put!.x === s.stood!.x + s.asked.x && s.put!.y === s.stood!.y + s.asked.y;
 /** True where the owner put the body on the wall of the locked ring: its centre the ring's radius less its own from the ring's centre. */
@@ -428,7 +473,12 @@ function offEnds(r: Ridden): string[] {
   return off;
 }
 /** A shove in words, for a red. */
-const say = (s: Shove): string => `tick ${s.tick}, body ${s.body} (${s.who})`;
+const say = (s: Pick<Shove, 'tick' | 'body' | 'who'>): string => `tick ${s.tick}, body ${s.body} (${s.who})`;
+/**
+ * Every body a ride's pulses pushed, by what its pulse's tick alone shows of it: the shoves, and the bodies
+ * dead on the pulse's tick (`Ridden.fallen`), which are held to the same clauses of that tick.
+ */
+const pushed = (r: Ridden): Fallen[] => [...r.shoves, ...r.fallen];
 /** The shoves of a ride whose body its owner stopped short at the wall of the locked ring: not the whole push, and its place is on the wall. */
 const stoppedAtWall = (r: Ridden): Shove[] => taken(r).filter((s) => s.ring !== null && !whole(s) && atWall(s));
 
@@ -461,9 +511,9 @@ describe('R114 on the real loop: the Steel pulse\'s capsules against the bodies\
   it('each capsule is one pushed body\'s, on the pulse\'s tick alone: from the knight\'s place, as wide as the body, a push of that tick on the body', () => {
     for (const r of onTheLevel()) {
       expect(r.stray).toBe(0);
-      expect(r.capsules).toBe(r.shoves.length);
+      expect(r.capsules).toBe(r.shoves.length + r.fallen.length);
       const off: string[] = [];
-      for (const s of r.shoves) {
+      for (const s of pushed(r)) {
         const c = s.capsule;
         if (c.x0 !== s.knight.x || c.y0 !== s.knight.y || c.r !== s.radius || c.from !== s.tick || c.until !== s.tick || askedOf(s) === 0) off.push(say(s));
       }
@@ -490,7 +540,7 @@ describe('R114 on the real loop: the Steel pulse\'s capsules against the bodies\
       // The ride's facts, for the report (no assertion).
       const wholes = taken(r).filter(whole).length;
       const none = taken(r).filter((s) => went(s) === 0).length;
-      console.log(`R114, ${r.level}, seed ${r.seed}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${taken(r).length} (whole ${wholes}, stopped short ${taken(r).length - wholes}, of them not moved at all ${none}); gone before their move ${r.shoves.filter((s) => s.gone && s.put === null).length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
+      console.log(`R114, ${r.level}, seed ${r.seed}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${taken(r).length} (whole ${wholes}, stopped short ${taken(r).length - wholes}, of them not moved at all ${none}); gone before their move ${r.shoves.filter((s) => s.gone && s.put === null).length}; dead on the pulse's tick ${r.fallen.length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
       expect(off).toEqual([]);
     }
   });
@@ -534,9 +584,9 @@ describe('R114 on the real loop, in a boss\'s locked ring and with a flier: the 
   it('each capsule is one pushed body\'s, on the pulse\'s tick alone, in the ring as on the open field', () => {
     for (const r of lastLevelRides()) {
       expect(r.stray).toBe(0);
-      expect(r.capsules).toBe(r.shoves.length);
+      expect(r.capsules).toBe(r.shoves.length + r.fallen.length);
       const off: string[] = [];
-      for (const s of r.shoves) {
+      for (const s of pushed(r)) {
         const c = s.capsule;
         if (c.x0 !== s.knight.x || c.y0 !== s.knight.y || c.r !== s.radius || c.from !== s.tick || c.until !== s.tick || askedOf(s) === 0) off.push(say(s));
       }
@@ -550,7 +600,7 @@ describe('R114 on the real loop, in a boss\'s locked ring and with a flier: the 
       // The ride's facts, for the report (no assertion).
       const moved = taken(r);
       const inside = ringed(r);
-      console.log(`R114, ${r.level}, seed ${r.seed}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${moved.length} (whole ${moved.filter(whole).length}); in a locked ring ${inside.length}, of them stopped at its wall ${inside.filter((s) => !whole(s) && atWall(s)).length}; in the air ${moved.filter((s) => s.pose === 'air').length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
+      console.log(`R114, ${r.level}, seed ${r.seed}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${moved.length} (whole ${moved.filter(whole).length}); in a locked ring ${inside.length}, of them stopped at its wall ${inside.filter((s) => !whole(s) && atWall(s)).length}; in the air ${moved.filter((s) => s.pose === 'air').length}; dead on the pulse's tick ${r.fallen.length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
       expect(off).toEqual([]);
     }
   });
@@ -573,9 +623,9 @@ describe('R114 on the real loop, the knight steered by the test\'s hand, pressed
   it('each capsule is one pushed body\'s, on the pulse\'s tick alone, on the hand\'s rides as on the bed\'s', () => {
     for (const r of byHand()) {
       expect(r.stray).toBe(0);
-      expect(r.capsules).toBe(r.shoves.length);
+      expect(r.capsules).toBe(r.shoves.length + r.fallen.length);
       const off: string[] = [];
-      for (const s of r.shoves) {
+      for (const s of pushed(r)) {
         const c = s.capsule;
         if (c.x0 !== s.knight.x || c.y0 !== s.knight.y || c.r !== s.radius || c.from !== s.tick || c.until !== s.tick || askedOf(s) === 0) off.push(say(s));
       }
@@ -589,7 +639,7 @@ describe('R114 on the real loop, the knight steered by the test\'s hand, pressed
       // The ride's facts, for the report (no assertion).
       const moved = taken(r);
       const walled = stoppedAtWall(r);
-      console.log(`R114, the hand's ride, ${r.level}, seed ${r.seed}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${moved.length} (whole ${moved.filter(whole).length}); in a locked ring ${moved.filter((s) => s.ring !== null).length}, of them stopped at its wall ${walled.length} (of them moved at all ${walled.filter((s) => went(s) > 0).length}; bodies ${new Set(walled.map((s) => s.body)).size}); in the air ${moved.filter((s) => s.pose === 'air').length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
+      console.log(`R114, the hand's ride, ${r.level}, seed ${r.seed}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${moved.length} (whole ${moved.filter(whole).length}); in a locked ring ${moved.filter((s) => s.ring !== null).length}, of them stopped at its wall ${walled.length} (of them moved at all ${walled.filter((s) => went(s) > 0).length}; bodies ${new Set(walled.map((s) => s.body)).size}); in the air ${moved.filter((s) => s.pose === 'air').length}; dead on the pulse's tick ${r.fallen.length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
       expect(off).toEqual([]);
     }
   });

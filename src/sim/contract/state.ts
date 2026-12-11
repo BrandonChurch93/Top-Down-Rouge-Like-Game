@@ -565,6 +565,26 @@ export function entryMarksStray(fight: BossFight | null, tick?: Tick): boolean {
   return tick !== undefined && told.endAt <= tick;
 }
 
+/**
+ * BossFight.standard (kit/addenda/014-the-hierarchs-standard.md, rule 1: "found once, when the ring locks,
+ * and it holds to the fight's end"; rule 4, no place): true when a fight's standard is written and is
+ * neither null nor a place of two finite numbers. Asked with the same fight a step before (`was`, a fight of
+ * the same index), true also when that fight carried the key and this one carries it otherwise: a place
+ * that moved, a null that became a place, a place that became null, a key that went. False for no fight,
+ * for a fight with no such key, for a key newly written, and where `was` is another fight or none: the
+ * next fight begins with no place.
+ */
+export function standardStray(fight: BossFight | null, was?: BossFight | null): boolean {
+  if (fight === null) return false;
+  const now = fight.standard;
+  if (now !== undefined && now !== null && !(Number.isFinite(now.x) && Number.isFinite(now.y))) return true;
+  if (was === undefined || was === null || was.fight !== fight.fight || was.standard === undefined) return false;
+  const then = was.standard;
+  if (now === undefined) return true;
+  if (then === null || now === null) return then !== now;
+  return then.x !== now.x || then.y !== now.y;
+}
+
 const PART_FORM: EnemyForm = 'part';
 
 /** A tick of a state: a whole number, nought or more. */
