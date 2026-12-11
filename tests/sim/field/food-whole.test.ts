@@ -15,6 +15,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
+import { bodyId, enemies } from '../../../src/sim/enemies/index';
 import { LINE, PICKUP, field } from '../../../src/sim/field/index';
 import { fieldFixture, tick } from './helpers';
 import type { FieldFixture } from './helpers';
@@ -162,5 +163,41 @@ describe('a knight who misses nothing leaves the Roast Haunch lying (GAME-PLAN-s
       expect(one.state.rider.hp).toBe(one.state.rider.maxHp);
     }
     expect(JSON.stringify(g.state)).toBe(JSON.stringify(f.state));
+  });
+
+  it('(9) one who misses less than one point of health misses something: the haunch is his and gives him that', () => {
+    const f = fieldFixture();
+    haunch(f);
+    const missing = 1 / TWO;
+    misses(f, missing);
+    f.ctx.takeEvents();
+    tick(f);
+    expect(foods(f)).toEqual([]);
+    expect(told(f)).toMatchObject({ taken: [{ kind: PICKUP.food }], healed: [missing] });
+    expect(f.state.rider.hp).toBe(f.state.rider.maxHp);
+  });
+
+  it.each([['newer than every haunch', false], ['older than every haunch', true]] as const)('(10) whole, on a full limit of haunches and a Keg %s: the haunches hold their places under food_field_cap through the Keg\'s work, and a carrier of food it fells lays none', (_said, kegFirst) => {
+    const f = fieldFixture({}, { enemies });
+    const { x: cx, y: cy, w } = f.state.view;
+    // A regular in the view and far from his touch, marked to carry food as the field marks one (its own
+    // bag, read as tests/sim/field/first-ten.test.ts reads it).
+    const body = enemies.spawn(f.state, f.ctx, { body: bodyId(f.ctx.data, 'LA1', 'Brigand Crossbowman'), form: 'regular', pos: { x: cx + w / TWO / TWO, y: cy }, hpMult: 1, hp: null, slot: -1 });
+    const carriers = (f.state.field.own as unknown as { foodCarriers: number[] }).foodCarriers;
+    const keg = (): void => { field.place(f.state, f.ctx, { kind: 'pickup', pos: { ...f.state.rider.pos }, pickup: PICKUP.keg, amount: NONE }); };
+    if (kegFirst) keg();
+    for (let i = NONE; i < CAP; i++) haunch(f, i / CAP);
+    if (!kegFirst) keg();
+    carriers.push(body.id);
+    const lay = foods(f);
+    expect(lay).toHaveLength(CAP);
+    f.ctx.takeEvents();
+    tick(f);
+    const events = f.ctx.takeEvents();
+    expect(events.filter((e) => e.type === 'enemyKilled').map((e) => e.id)).toEqual([body.id]);
+    expect(carriers).toEqual([]);
+    expect(events.filter((e) => e.type === 'pickupCollected').map((e) => e.kind)).toEqual([PICKUP.keg]);
+    expect(f.state.field.pickups).toEqual(lay);
+    expect(events.some((e) => e.type === 'itemDropped')).toBe(false);
   });
 });
