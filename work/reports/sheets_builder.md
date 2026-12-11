@@ -12,6 +12,22 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE COUNTED PASS: THE PNG WRITER, 14 CLAUSES AND NO CURE (`tests/world/sheets/png-writes.test.ts`), Dec 10, 2026, 5:39 PM MT
+
+Fourteenth piece of the pass: `encodePng` of `pipeline/art/lib/png.mjs`. Until now the writer was held by its own reader alone (`png-kinds.test.ts`, "what the packer writes, it reads again the same"): a fault the two share would pass. Here the writer's bytes are taken apart by the test's own hand, by the PNG rule written a second time: the chunks and their checksums, the header, the row filters undone, the rule of the least sum worked anew. Pictures by rule from the seed; no number of the game typed.
+
+NO FAULT FOUND: every clause passed on the source as it stood. No line of `png.mjs` is changed.
+
+THE CLAUSES (14): the frame of the file, with alpha and opaque (the eight first bytes, IHDR, IDAT, IEND, each checksum, nothing after); the header (with alpha; every pixel opaque written without alpha; one pixel of 254 at the first or the last place writes the alpha; the sizes of a wide, a tall and a one-pixel picture); the rows (four bytes a pixel undone to the picture; three bytes undone to its colours; the filter of each row the one of the least sum, the lower number of a tie, each of the five some row's; the same on an opaque picture, whose second row reads the first; the Paeth guess where above and above left are equally near); the same pixels the same bytes (written twice and from a copy; packed at zlib's ninth level and not its eighth, first or own; the picture given left as it was).
+
+A PICTURE THAT TELLS THE NINTH LEVEL FROM THE EIGHTH (MEASURED by probe, `/tmp/sc/bw/lv3.mjs`): rough pictures and tiled ones pack the same at 8 and 9 (seven tried). The two differ only where a match of 128 bytes or more begins one byte before a longer one; the test's picture is made so (1,153 bytes at the ninth, 1,151 at the eighth).
+
+DOES IT BITE: 43 changes of the source, one at a time, each taken back (`cmp` same after), all run over the 14 clauses as they stand. MEASURED: 41 fail. The two that pass write the same file for every picture and are not counted: the Paeth tie of left and above (the two are equally near only where they are equal, or where above left is nearer than both), and a filtered byte of 128 counted from either side of the ring (128 both ways). `/tmp/sc/bite-pngw.py`, `/tmp/sc/bite-pngw.log`.
+
+MEASURED on this tree: the set (png-writes, png-kinds, build-words, check-words, pack, tests/tools) 46 files, 870 passed, 0 failed; tsc exit 0 (run after the last edit). NOT RUN: the whole `npm test`, the build, the sheets' folder with its proofs written out, `npm run marks`, `pack --check` (no source moved since 36a35dd1).
+
+LEFT OF THE PASS: two lines of `levels.ts`; `named`; the two roads read and left of the small sums.
+
 ## THE COUNTED PASS: THE ROADS OF THE BUILD, 21 CLAUSES AND NO CURE (`tests/world/sheets/build-words.test.ts`), Dec 10, 2026, 5:28 PM MT
 
 Thirteenth piece of the pass: `anchorOf`, `buildPart`, `buildAll`'s refusals and warnings, `writeAll`. The game's parts walk the build by its plain roads; the test walks the others on parts it makes: pictures of its own (40 by 30 with a painted box, written by the packer's own PNG writer), cut one source pixel a packed pixel, so every place and size read back is the picture's own. The side and the pad are the packer's, read by name.
