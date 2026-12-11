@@ -35,7 +35,7 @@ export function ringGateHalfAngle(r: number): number {
 }
 
 /** Lays one gate of a ring. */
-export function ringGate(sink: WorldSink, ring: RingOf, gate: GateOf): void {
+export function ringGate(sink: Pick<WorldSink, 'add'>, ring: RingOf, gate: GateOf): void {
   if (!(ring.r > 0)) return;
   const g = RING_GATE;
   const n = ringGateNumbers();
@@ -89,6 +89,6 @@ export function ringGate(sink: WorldSink, ring: RingOf, gate: GateOf): void {
 }
 
 /** Lays every gate of a ring, in the rules' order. */
-export function ringGates(sink: WorldSink, ring: RingOf, gates: readonly GateOf[]): void {
+export function ringGates(sink: Pick<WorldSink, 'add'>, ring: RingOf, gates: readonly GateOf[]): void {
   for (const gate of gates) ringGate(sink, ring, gate);
 }
