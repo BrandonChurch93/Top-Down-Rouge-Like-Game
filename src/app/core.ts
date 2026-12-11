@@ -95,7 +95,8 @@ import type { SaveScope, SaveScopeView } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT } from './fault-no-ride';
 import { ABANDONED } from '../ui/binders/main_menu';
-import { UNREADABLE } from '../ui/binders/resume_panel';
+import { CANCEL as RESUME_CANCEL, UNREADABLE, screens as RESUME_SCREENS } from '../ui/binders/resume_panel';
+import { CANCEL as DELETE_CANCEL, screens as DELETE_SCREENS } from '../ui/binders/delete_save';
 import type { SavedRun } from '../ui/binders/fixtures/account';
 import { rideDeed } from '../ui/binders/g2/ride';
 import type { Ride } from '../ui/binders/g2/ride';
@@ -501,6 +502,16 @@ interface Stop { at: ScreenNow; view: unknown }
 const stop = (id: string, moment: string | null): Stop => ({ at: at(id, moment), view: undefined });
 /** The Settings' button of Pause (game-plan/SCREENS-menus.md l.588: Settings go back to their exact opener, "Title gear, Main gear, Pause"). */
 export const PAUSE_SETTINGS = 'run.pause.settings';
+/**
+ * THE PROMPTS WHOSE BACK IS THEIR CANCEL, each screen with its binder's own CANCEL (the screens' helper 3's pick,
+ * laid by the screens and app builder's lend of Dec 10, 2026, 10:40 PM MT: "the app presses Back as the
+ * prompt's CANCEL"). game-plan/GAME-PLAN-exact-rules.md l.185: "Delete save confirm | Previous confirm step,
+ * then Settings | Backs out of one confirmation without deleting"; l.181: "Discard run confirm | Resume panel
+ * of a run this build cannot read | Cancels and keeps the run where it was (LR390)". Their reducers answer Back
+ * with null (src/ui/binders/delete_save.ts, resume_panel.ts `press`), which is the opener's way back: past the
+ * first prompt of Delete, past the panel under the Discard confirm.
+ */
+const PROMPT_CANCEL: Readonly<Record<string, string>> = { [DELETE_SCREENS[0]]: DELETE_CANCEL, [RESUME_SCREENS[0]]: RESUME_CANCEL };
 /** The deed of Delete Save's second step (src/ui/binders/delete_save.ts). */
 const DELETE_ALL = 'delete_all';
 /** The least rides a returning profile has begun: one. A count, no number of the game. */
@@ -2183,6 +2194,11 @@ export function createCore(options: CoreOptions): Core {
     const view = menuView ?? seen(menu.id, road, undefined);
     const step = road.press(view, control, where(menu.id));
     if (step !== null) return take(road, step, view);
+    // Back on a prompt is pressed as its CANCEL (`PROMPT_CANCEL`); where the prompt has none standing (the
+    // Resume panel with no confirm over it) its reducer answers null again, and Back is the opener's below.
+    const cancel = control === BACK ? PROMPT_CANCEL[menu.id] : undefined;
+    const cancelled = cancel === undefined ? null : road.press(view, cancel, where(menu.id));
+    if (cancelled !== null) return take(road, cancelled, view);
     // A banner's offer is the notices' reducer's (src/ui/binders/save_notices.ts; the view's own answered null).
     const ground = GROUND_OF[menu.id], trouble = troubleNow();
     const offer = ground !== undefined && trouble !== undefined ? pressNotice({ trouble, ground }, control) : null;
