@@ -154,4 +154,34 @@ describe('a tap on a closed choice of the chest\'s choice (row O2926)', () => {
     }
     expect(seen).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
+
+  it('a finger landed on a control that is no card marks nothing: a bare act on a closed choice after it takes that choice', () => {
+    let seen = 0;
+    for (const { cell, core, closed } of cells(true)) {
+      const cards = chestOf(core.state()!)!.choices.map((_, place) => cardId(place));
+      const others = composed(core).controls.filter((control) => !cards.includes(control.id));
+      expect(others.length, `${cell.at}: a control that is no card is laid`).toBeGreaterThan(0);
+      for (const other of others) core.handRest({ id: other.id, name: other.name });
+      const place = closed[0]!;
+      core.act(cardId(place));
+      core.step();
+      expect(answers(core), `${cell.at}: the bare act`).toEqual([chestOf(core.state()!)!.choices[place]]);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+
+  it('the core holds no finger back on the chest\'s choice: asked of every control laid there, where one choice stands open and where all stand whole, it answers as it did, no', () => {
+    let asked = 0;
+    for (const cell of CELLS) {
+      const core = atChoice(cell.window, cell.scale, cell.lot);
+      for (const control of composed(core).controls) {
+        expect(core.handRest({ id: control.id, name: control.name }), `${cell.at}: ${control.id}`).toBe(false);
+        asked += 1;
+      }
+      expect(answers(core), `${cell.at}: asking sends nothing`).toEqual([]);
+      expect(chestOf(core.state()!)!.stage, `${cell.at}: asking moves nothing`).toBe('choice');
+    }
+    expect(asked).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
 });
