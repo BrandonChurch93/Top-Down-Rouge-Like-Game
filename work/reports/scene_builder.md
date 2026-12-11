@@ -5,6 +5,23 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O1831 AND O593 (3): TWO DEV STILLS WITH THE PACKS (the keeper's lot of Dec 11, 8:38 AM MT; rule 24; written Friday Dec 11, 9:15 AM, 2026 MT)
+
+Line agent/scene-death-fire over agent/scene-dev-stills 7bee3e97 (over 9712c8aa, over main 567ee9a4). TEST e9369b950c4794befe11636d6e866515270f1c95. No rule of the game and no listing moved; no cure, so no red.
+
+- O1831 (the keeper: "a look that shows the fire across the horse's legs needs Fireball put in the hand by a seeded state"). The rule is held on main: tests/scenes/level/fireball-under-knight-at-death.test.ts. NEW: src/scenes/level/dev/death-fire.ts (blastsAtKnight l.25, standInputs l.42, deathFireRideOf l.54); src/scenes/level/dev/dev.ts (deathFireRide l.1873, deathFireUnder l.1911, deathFireOn l.1922); src/scenes/level/dev/death-fire-still.mjs; the asks in src/scenes/level/dev/still-asks.mjs l.21 to l.23.
+- MEASURED: tests/scenes/level/death-fire.test.ts (describe l.59, it l.60) 1 of 1: seed 1, felled at step 4042, tick 3982, 1 blast about his place; the blast listed under him at the felling step and at every step of the death moment; over him in the control.
+- MEASURED, the tool on e9369b95, window wide: exit 0; control against now 3055, 3056, 3067, 2907, 2669, 3402, 3203, 2907 px differ on the 8 pictures from the felling step. One sheet, 2150x8618, 9581146 B, sha256 begins 9c73d138bc6eaedb, in out/work/scene/death-fire (git ignores it). A working picture; no look judged.
+- O593 (3) (no still of a solid's mark or of the coming cue with the packs): src/scenes/level/dev/neutral-still.mjs l.30 and l.64, --packs enters the level's packs before the marks are laid by hand. MEASURED: --packs LA1.1, wide: exit 0, 5 stills in out/work/scene/rev4. Working pictures; no look judged. Left of O593 (3): a solid's mark from a ride of the rules; not made (which maker of the rules lays one: not read by me today).
+- MEASURED: the scenes' set with the readers and tests/sim/cards (limits, unread, outside-rides): 347 files passed, 2 skipped, 0 failed; 2442 tests passed (before the amend that took one unread export out; after it tsc 0 and death-fire, unread, outside-rides: 3 files, 63 tests passed).
+- NOT RUN: the other windows of both tools; the whole test list; the page check.
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none stored.
+- PICKS: (1) he stands, the stick never touched: the foes that fell him stand at him, so a blast about his place is likely; undo: rideInputs for every step. (2) found only where his own place lies inside the blast; undo: add his radius to the reach. (3) a hand is answered by its first card, so he carries more than the two weapons (seed 1: greatsword, fireball, frost_horn, blight_curse); undo: none found, the rules take no skip of a hand with cards (not measured). (4) the control is the list of the shapes under the knight changed on the page alone, as loadUnderKnight does it; undo: none needed. (5) O593 (3) by an option of the old tool and not a new tool; undo: drop --packs.
+- ANSWERED TO THE KEEPER, 8:41 AM: O121 and O1428 (6), the standard's bar, BUILT: RED e235dfe7, CURE 704740de, under agent/scene-dead 0d63c079; tests/scenes/level/standard-bar.test.ts 4 of 4. O533: tests/scenes/level/quake-hole.test.ts 1 of 1, the hole answers the strip.
+- SET RIGHT, the entry below this one: it says NOT RUN for the four tools. fox-trail-still.mjs WAS run on 7bee3e97 after that entry was written: --window phoneUpright exit 0, tick 445, 90 places, wholeTrail false; --window wide from a local line named with a slash, exit 0, tick 241, a dash in the name, 0 folders. The seat holds a browser and the packs. Mailed to the lead and the knight's painter at 8:35 AM.
+- WHAT A PLAYER SEES: nothing; dev tools only.
+- Free at the writing: 2210 MB.
+
 ## THE DEV STILLS: A LINE'S NAME WITH A SLASH, AND THE FOX'S TRAIL IN THE UPRIGHT PHONE (rule 24; written Friday Dec 11, 8:32 AM, 2026 MT)
 
 Line agent/scene-dev-stills over agent/scene-haul-ride 9712c8aa (which stands over main 567ee9a4). RED b311af09d92893a769410b90d42eaaa29a429bdc, CURE cc71ec64deb29c460415ac648dd55cebc946b999.
