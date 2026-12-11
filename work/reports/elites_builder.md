@@ -2,6 +2,46 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 96: the eleventh sweep, one test for one change no fast test caught (Dec 10, 2026, 10:21 PM MT, clock read)
+
+HEAD 85b2b5a20f16de3c5f48d4b6a89e85902e57e729 (agent/elites-sweep, tree bcc0f240), one commit over 4b02adf7,
+one file, tests/sim/enemies/elites/sweep-edges.test.ts (+39). A LISTED HEAD MOVED AGAIN: 4b02adf7 was told to
+the lead at 10:09 PM (el66) and stands in the sixth's list by his el41; 85b2b5a2 is its one child, tests
+alone, no line of src.
+
+MEASURED
+- The eleventh sweep, seed 11, 10:09:14 to 10:17:49 PM: 19 changes of src/sim/enemies/elites, one at a time
+  against the fast folder; 16 caught, 3 stood, all three in play.ts. src equal to the kept copy by cmp after
+  the sweep and after the red run.
+- The new test alone (-t "the eleventh sweep"): 1 passed on the real src, 10:18 PM. Its change red for its
+  own reason: l.675 `Math.max(0, headAt(...) - m.back)` to `Math.min(`, 10:19:01 PM: "the head's back, live
+  tick 3: expected +0 to be close to 0.0357142857142857".
+- Fast folder with tests/engine-math.test.ts on the head's bytes, 10:19:18 to 10:20:05 PM: 66 files, 3107
+  passed, 0 failed, 1 skipped (3106 on 4b02adf7: the one new). tsc --noEmit 0; tools/skips.mjs --check 0;
+  tools/plan-values.mjs --check 0. Trailer check from 988badfc prints nothing.
+
+WHAT THE THREE WERE
+- l.675, `moved`: the back edge of the Houndmaster's chain head. "Moving chain-head hurtbox 0.55 L wide by
+  0.65 L deep sweeping straight out 3.20 L along the locked lane" (ENEMIES-elites.md l.88). The fast tests
+  held the head's front and that the far point is hurt; none held how deep the head is, so with the change
+  the whole lane behind the head hurt on every live tick and nothing went red. Held now: on each live tick
+  the lash's box runs along the lane from max(0, where its front stood as the tick began less headDeep_L) to
+  where its front stands now (reach_L over the ticks of strike_s, each tick), plain and veteran, and on the
+  last live tick its back has left his boots.
+- l.991, `z.hz >= 0` to `> 0` in `unzone`: changes nothing, STATED by reading (the contract's ids begin at
+  one, src/sim/contract/state.ts l.349), the same as l.974 of the tenth. No test.
+- l.1208, `printedOf(...) !== null && laid.line` to `=== null` in `paintedOf`: changes nothing, STATED by
+  reading. A line is borne only by a rush, a lash and a strip (./cards.ts `run`, l.575; the strip, l.587),
+  and each of the three prints a word, so with the change every mark hands on its told shape alone; the
+  rectangle left out is that same box (`lane` and `rect` of the same line; lanes.test.ts holds the print to
+  the laid shape, `asLaid`). No test: there is no mark today on which the two differ.
+
+THE SWEEPS SO FAR, as the rows of /tmp/m3/sweep/res-8..11.tsv have them: eighth 20 changes, 4 stood; ninth
+19, 7 stood; tenth 19, 4 stood; eleventh 19, 3 stood. Of those eighteen, eleven are held by tests now, six
+change nothing, one is named and not held (a rider at nought from a ridge, ELITES 94).
+
+NOT RUN: the whole npm test; npm run build; any ride of the real loop; any head of another owner.
+
 ## ELITES 95: the tenth sweep, three tests for two changes no fast test caught (Dec 10, 2026, 10:08 PM MT, clock read)
 
 HEAD 4b02adf790540c5d858e88030afd48d2066ce366 (agent/elites-sweep, tree 6af10778), one commit over fea304e1,
