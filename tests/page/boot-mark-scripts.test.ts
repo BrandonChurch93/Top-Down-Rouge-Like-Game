@@ -14,6 +14,9 @@
 //      library's scripts ask nothing but the library's, and a script of lists asks for no script of code: a cut
 //      that crosses a seam can stop the page at its start (MEASURED: a cut by size alone, with no seam, did);
 //   4. the page's list still names every script its first lines load, each by its bytes.
+//   5. what the page's own script asks for before its first line runs is no more than one script may be;
+//   6. what a line asks for later stays later: the library and the lists are cut by who asks for them, and the
+//      layouts' map holds no list (the sweep of Dec 11, 2026).
 // That the built page STANDS and rides is the browser's to say: tests/page/boot-mark-check.mjs and
 // pipeline/art/dev/files-asked-probe.mjs on a build. No number of the game is typed here.
 import { execFile } from 'node:child_process';
@@ -174,5 +177,54 @@ describe('the game\'s own build', () => {
     }
     // closed under the scripts' own first lines: what a listed script asks for is listed
     for (const name of first) for (const a of asks(name.slice('assets/'.length))) expect(first, `${name} asks for ${a}`).toContain(`assets/${a}`);
+  });
+
+  it('6. what a line asks for later stays later: the library and the lists are cut by who asks for them, and the layouts\' map holds no list', () => {
+    // pipeline/art/boot-list.mjs `scripts`: the library and the lists are "kept apart by which entries ask for" them (the
+    // bundler's word `entriesAware`), and the layouts' map takes the one file of code it reads and not the list that file
+    // reads (`includeDependenciesRecursively: false`). FOUND by the sweep of Dec 11, 2026: with any one of the three
+    // words turned, the five clauses above passed. MEASURED the same day on builds of d95e0566: before its first line
+    // the page's own script waits for 15 scripts of 577,186 B; with the library's word turned the whole library is ONE
+    // script of 568,190 B and the wait is 723,978 B; with the lists' word turned the lists it waits for are 299,237 B
+    // in place of 123,628 B (752,487 B in all), most of them read by later lines alone; with the map's word turned
+    // the list lies inside the map's script, the largest script of code (753,120 B, then 770,901 B).
+    const named = (name: string): string[] => files.filter((f) => bare(f) === name || bare(f).startsWith(`${name}~`));
+    const [library, data] = [named('library'), named('data')];
+    const page = readFileSync(join(BUILT, 'index.html'), 'utf8');
+    const entry = /<script type="module"[^>]* src="\.?\/?assets\/([^"]+\.js)"/.exec(page)?.[1];
+    expect(entry, 'the page\'s own script').toBeDefined();
+    const all = new Set<string>();
+    const walk = (f: string): void => { if (all.has(f)) return; all.add(f); for (const a of asks(f)) walk(a); };
+    walk(entry!);
+    // the library: more scripts than one, and some of them wait for a later line
+    expect(library.length).toBeGreaterThan(1);
+    expect(library.filter((f) => !all.has(f)).length, 'scripts of the library the page\'s first lines do not ask for').toBeGreaterThan(0);
+    // the lists: every list of a script the first lines ask for is read by a script of the first lines
+    const names = (inside: string): string[] => inside.split(',').map((n) => n.trim()).filter((n) => n !== '');
+    /** What a script gives, by the names it gives them under (`export{a as b,c}`: b and c). */
+    const gives = (f: string): string[] => [...code.get(f)!.matchAll(/\bexport\s*\{([^}]*)\}/g)].flatMap((m) => names(m[1]!)).map((n) => n.split(/\s+as\s+/).at(-1)!);
+    /** What the scripts of the first lines read of a script, by its own names (`import{b as x}from"./f"`: b); `null` where one of them reads all of it. */
+    const read = (f: string): Set<string> | null => {
+      const got = new Set<string>();
+      for (const by of all) {
+        const text = code.get(by)!;
+        if (new RegExp(`\\bimport\\s*\\*\\s*as\\s+[\\w$]+\\s*from\\s*["']\\./${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`).test(text)) return null;
+        for (const m of text.matchAll(/\bimport\s*\{([^}]*)\}\s*from\s*["']\.\/([^"']+\.js)["']/g)) if (m[2] === f) for (const n of names(m[1]!)) got.add(n.split(/\s+as\s+/)[0]!);
+      }
+      return got;
+    };
+    const early = data.filter((f) => all.has(f));
+    expect(early.length, 'scripts of lists the page\'s first lines ask for').toBeGreaterThan(0);
+    expect(data.length).toBeGreaterThan(early.length);
+    for (const f of early) {
+      const lists = gives(f);
+      expect(lists.length, `${f} gives a list`).toBeGreaterThan(0);
+      const by = read(f);
+      if (by !== null) expect(lists.filter((n) => !by.has(n)), `${f}: lists that no script of the page's first lines reads`).toEqual([]);
+    }
+    // the map: the list its one file of code reads lies in a script of lists, and the map asks for it
+    const map = files.filter((f) => bare(f) === 'layouts');
+    expect(map).toHaveLength(1);
+    expect(asks(map[0]!).filter((a) => data.includes(a)).length, 'scripts of lists the layouts\' map asks for').toBeGreaterThan(0);
   });
 });
