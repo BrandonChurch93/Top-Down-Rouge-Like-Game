@@ -802,3 +802,31 @@ describe('the sweep: a pad that is no number, with a length', () => {
     for (const pad of [NaN, -0.5, Infinity, -Infinity]) expect(edgeEnds([upright], boxes, LENGTH, pad), `${pad}`).toEqual(want);
   });
 });
+
+describe('the sweep: a straight rise that bends to a slow one where a second box becomes the nearer', () => {
+  // rampsOf: "the fewest straight runs from asked place to asked place that lie no farther than `NEAR_LAW` from
+  // every asked strength they pass". The bend is an asked place; a run that passed it would lie DIP and more
+  // under the law there. The test's own figures: the bend 0.1425 L after the first box, 0.02 L after the
+  // second one's corner, a hair after an even eighth of the length, so that the next asked place lies far on.
+  it('a box across a level bar and a box beside it past the first: the rise from the first ends where the second becomes the nearer, at that strength, and the next ramp begins there', () => {
+    const H = WIDE / 2 + PAD;
+    const END = 0.5;
+    const BEND = END + 0.1425;
+    const CORNER = BEND - 0.02;
+    const gap = Math.sqrt(0.1425 * 0.1425 - 0.02 * 0.02);
+    const boxes: LaidBox[] = [{ x0: 0.3, y0: -0.3, x1: END, y1: 0.3 }, { x0: 0.6, y0: H + gap, x1: CORNER, y1: 0.6 }];
+    for (const k of [0, 1, 2, 3]) {
+      const rows = rowsOf(edgeEnds([turnBar(bar(1, 0, 2, 0), k)], boxes.map((b) => turnBox(b, k)), LENGTH, PAD)[0]!);
+      const rise = rows.filter((r) => Math.abs(r[0]! - END) < 1e-6);
+      expect(rise.length, `turn ${k}: ${JSON.stringify(rows)}`).toBe(1);
+      same(rise, [[END, BEND, 0, 0.1425 / LENGTH]], `turn ${k}, the rise`);
+      const next = rows.filter((r) => Math.abs(r[0]! - BEND) < 1e-6);
+      expect(next.length, `turn ${k}: ${JSON.stringify(rows)}`).toBe(1);
+      expect(next[0]![2], `turn ${k}`).toBeCloseTo(0.1425 / LENGTH, HAIR);
+      expect(next[0]![3], `turn ${k}`).toBeGreaterThan(next[0]![2]!);
+      // The run that would pass the bend lies under the law there by more than the dip a ramp may have.
+      const passed = next[0]![3]! * (BEND - END) / (next[0]![1]! - END);
+      expect(0.1425 / LENGTH - passed, `turn ${k}`).toBeGreaterThan(DIP);
+    }
+  });
+});
