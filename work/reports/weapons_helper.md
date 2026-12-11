@@ -116,6 +116,21 @@ twice; l.250 `*` to `/` stood against those too. The other slow files (the loop 
 against any change: the count "stood" is against the fast list, as the lead asked, and is an upper bound of
 the places that no test of the folder holds.
 
+### The second pass (6:27 PM): the 27 places that stood, ridden against 14 more files
+
+Besides the five wall files above, nine more of the 47 files my rule left out ride no loop bed of length:
+aim_proof, fire_trail_hoof, iron_snares_wall, rime_glaive_since_turn, rune_stones_box, status_row,
+steel_pulse_landed, steel_pulse_wall, stormward_snares_wall. Each of the 27 changes that stood was laid
+again alone and ridden against those 14 files (`ride2.mjs`, limit 150 s a change, about 17 s each):
+
+- CAUGHT there: 3, all of the wall (l.238 by longbow_wall, l.250 `+` to `-` and l.253 by the_wild_hunt_wall).
+- STOOD there too: 24 (frame.ts l.250 `*` to `/`, l.411, l.500, l.530, l.583, l.875; all 18 of mutation.ts).
+
+So against 107 of the folder's 140 files, 24 places stood, and all 24 are held by the new clauses. The 33
+files left (the `.real` files, whole_run, the loops, the rings, the made_7 files, the quiver files,
+lr67_real_fight, burrower_loop) were ridden against no change. After the pass: no worker of vitest left,
+both files of src byte for byte as they were, `git status --short` empty.
+
 ### A fault of the game
 
 None found: at every one of the 27 places the head is right by the plan's word and by the code's own
