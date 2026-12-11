@@ -73,8 +73,13 @@ export type Spike = {
   nth: number;
   /** The lob it belongs to, counted from the fight's first; NO_LOB for a cluster of another attack. */
   lob: number;
-  /** The field's solid, and the tick it melts. */
-  solid: number;
+  /**
+   * The field's id of its solid, and the tick it melts. The key `solid` is absent where the field raised
+   * none (a field with no `raise`): no number stands for "none", since the field's ids lie under zero and
+   * minus one is the id of a level's first barrier (types.ts, Barrier, THE SIGN OF THE ID; the mapper's row
+   * O1987, the lead's yes of Dec 8, 2026, 2:20 AM MT to "the absent key, as the five").
+   */
+  solid?: number;
   until: Tick;
   /** True when it rose within the box's radius of him: its spikes light from within (l.80). */
   lit: boolean;
@@ -174,9 +179,12 @@ export function iceSpikeBoxIn(): Signature<BombardierSeams> {
         const solid = ctx.modules.field.raise?.(state, ctx, {
           // T49: what the solid is, by the contract's own word for this land's spikes (BARRIER_WHATS, 'cluster').
           shape: clusterOf(ctx, blast), until, owner: 'boss', ownerId: body.id, passUntilClear: true, what: 'cluster',
-        }) ?? -1;
+        });
         const lit = hypot(blast.x - body.pos.x, blast.y - body.pos.y) <= ctx.data.number('mortarman.box_radius_L');
-        own.spikes.push({ x: blast.x, y: blast.y, attack: blast.attack, nth: blast.nth, lob: lob ? own.lobs : NO_LOB, solid, until, lit });
+        const of = { x: blast.x, y: blast.y, attack: blast.attack, nth: blast.nth, lob: lob ? own.lobs : NO_LOB };
+        // A field that raised none: the cluster says no solid (Spike.solid; row O1987). The keys stand in
+        // the order they stood in, so that a cluster with its solid is written as it was.
+        own.spikes.push(solid === undefined ? { ...of, until, lit } : { ...of, solid, until, lit });
         rose(ctx, body);
         // Only a shell of the lob hems him in, and only its last can: the card's count of them must stand.
         if (!lob) return null;
@@ -205,8 +213,8 @@ export function iceSpikeBoxIn(): Signature<BombardierSeams> {
        */
       ended(state, ctx, fight) {
         const own = boxInOwn(fight);
-        // A cluster the field raised none for has no solid to lower: the field knows no such id.
-        for (const s of own.spikes) ctx.modules.field.lower?.(state, ctx, s.solid);
+        // A cluster the field raised none for has no solid to lower, and the field is asked nothing of it.
+        for (const s of own.spikes) if (s.solid !== undefined) ctx.modules.field.lower?.(state, ctx, s.solid);
         own.spikes = [];
         own.boxed = false;
       },

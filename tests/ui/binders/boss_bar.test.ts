@@ -1,5 +1,6 @@
 // The boss bar's binder: the boss's name, and its body's health of its maximum in the bar's fill; at the
 // level's clear the empty bar. Every expectation is read from the state or the data.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { bind, phasesOf, screens } from '../../../src/ui/binders/boss_bar';

@@ -11,9 +11,8 @@ import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { shapeBox } from '../../contract/index';
 import type { AnyShape, BoxShape, DamageClass, DangerMarkKind, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
-import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
+import { eliteChild, eliteClass, eliteHas, eliteListed, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
-import { eliteChildClass, eliteChildGait } from './words';
 import { eliteLaneChevrons } from './way';
 
 /** The form of a card or of a mark, as this folder names it to the data agent (DATA2). */
@@ -176,15 +175,18 @@ export interface Clear {
 }
 
 export interface Summon {
-  /** The child's name in the catalogue, in the elite's own land. */
+  /**
+   * The child's name in the catalogue, in the elite's own land: the name the card's Strike line says in its
+   * clamped batch, as the data's view gives it (./reads.ts, eliteChild; views.eliteSummons). None is typed here.
+   */
   child: string;
   /**
-   * The health class the card's Strike line names of its child (./words.ts, eliteChildClass; l.21, l.77): the
+   * The health class the card's Strike line names of its child (./reads.ts, eliteChild; l.21, l.77): the
    * word the births hand to Host.spawnChild. Null: the line names none, and the roster's class stands.
    */
   childClass: string | null;
   /**
-   * The gait the card's Strike line names of its child (./words.ts, eliteChildGait; l.21, l.77). The hand
+   * The gait the card's Strike line names of its child (./reads.ts, eliteChild; l.21, l.77). The hand
    * hands it to nobody: a child is born with the roster's gait (Host.spawnChild), and the roster's is this
    * word (tests/sim/enemies/elites/children-gait.test.ts). Null: the line names none.
    */
@@ -214,14 +216,15 @@ export interface Whom {
 /** "eligible unlinked walking regular" (l.42): a walker of any land. */
 const WALKERS: Whom = { gaits: ['Walk'], ownLand: false, names: null };
 /**
- * "eligible walking or running Weald regular (Briar Thrall, Dire Wolf, Briarling)" (l.119): the Weald is the
- * Alpha's own land, and the brackets are the card's list (the manager's BUILD-31, item 7a: "Pack Snarl links
- * Briar Thrall, Dire Wolf and Briarling and no other"). The Briarling is a Bramble Pod's child
+ * "eligible walking or running Weald regular (...)" (l.119): the Weald is the Alpha's own land, and the
+ * brackets are the card's list (the manager's BUILD-31, item 7a: "Pack Snarl links Briar Thrall, Dire Wolf and
+ * Briarling and no other"). The names are the data's, asked by the card's heading (./reads.ts, `eliteListed`;
+ * views.eliteNames, the key rallyBodies: the keeper's row O2449, its remainder) and typed nowhere here: held by
+ * tests/sim/enemies/elites/names-of-the-data.test.ts. One of them is a Bramble Pod's child
  * (ENEMIES-rosters.md l.198, "splits into 3 Briarling children on death"), which the shared rally leaves out
- * (ENEMIES-behaviours.md l.414, "pets or children") and this card names. The names are held to the data's
- * When line of the card by tests/sim/enemies/elites/rallies.test.ts.
+ * (ENEMIES-behaviours.md l.414, "pets or children") and this card names: tests/sim/enemies/elites/rallies.test.ts.
  */
-const SNARL_PACK: Whom = { gaits: ['Walk', 'Run'], ownLand: true, names: ['Briar Thrall', 'Dire Wolf', 'Briarling'] };
+const snarlPack = (heading: string): Whom => ({ gaits: ['Walk', 'Run'], ownLand: true, names: eliteListed(heading) });
 /**
  * "at least one unlinked mire regular is inside 3.00 L" (l.206, the toll's gate): the mire is the Witch's own
  * land, and the line names no gait. Whom the toll links is `WALKERS` above: "snapshots up to 5 eligible walking
@@ -779,16 +782,16 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   };
 
   /** A summon: a neutral circle a child for the tell, the births at the strike's first tick. */
-  const summonOf = (h: string, child: string, turns: readonly number[]): Summon => {
+  const summonOf = (h: string, turns: readonly number[]): Summon => {
     const n = (k: string): number => eliteNumber(h, k);
     return {
-      child, childClass: eliteChildClass(h), childGait: eliteChildGait(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
+      ...eliteChild(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
       spots: (l) => turns.map((a) => { const u = turn(l.ux, l.uy, a); return { x: l.ox + u.x * n('spot_L'), y: l.oy + u.y * n('spot_L') }; }),
     };
   };
-  const summonCard = (h: string, line: number, child: string, turns: readonly number[], waits: string[]): void => {
+  const summonCard = (h: string, line: number, turns: readonly number[], waits: string[]): void => {
     const n = (k: string): number => eliteNumber(h, k);
-    const summon = summonOf(h, child, turns);
+    const summon = summonOf(h, turns);
     add({
       heading: h, line, form: 'summon', forms: 'summon', waits,
       acts: [{ tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0, marks: [] }],
@@ -839,7 +842,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   }
 
   // 2. Houndmaster (l.64).
-  summonCard('Kennel Call, Houndmaster', 72, 'Gargoyle Hound', [LEFT, RIGHT, FORWARD_LEFT], []);
+  summonCard('Kennel Call, Houndmaster', 72, [LEFT, RIGHT, FORWARD_LEFT], []);
   {
     const h = 'Chain-Collar Lash, Houndmaster';
     const n = (k: string): number => eliteNumber(h, k);
@@ -912,7 +915,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // ring, radius 3.20 L, pulses outward with jagged fang-notches for 0.80 s" (l.120), "plus howling ring and
     // ally speed-streak overlay" (l.124); the lead's ruling of Dec 5, 2026, 5:56 AM MT, "both 'aura' ... each a
     // broken ring that never hurts". The fang notches are the painter's, by the card.
-    rallyCard(s, 117, SNARL_PACK, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link'], false, '', null, 'aura');
+    rallyCard(s, 117, snarlPack(s), eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link'], false, '', null, 'aura');
   }
 
   // 4. Elder Briar Witch (l.130).
@@ -960,7 +963,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // sites lie spot_L from her centre on the bearing and spot_deg to each side of it.
     const c = 'Briar Ring Call, Elder Briar Witch';
     const side = radians(eliteNumber(c, 'spot_deg'));
-    summonCard(c, 149, 'Briar Thrall', [AHEAD, -side, side], []);
+    summonCard(c, 149, [AHEAD, -side, side], []);
   }
 
   // 5. Bile-Belly Troll (l.164).
@@ -1032,7 +1035,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const h = 'Drowned Toll, Coven Mire-Witch';
     const n = (k: string): number => eliteNumber(h, k);
     // PICK (l.206 "around her raft at 1.05 L": the plan names no bearings): left, right and behind her.
-    const summon = summonOf(h, 'Bog Drowned', [LEFT, RIGHT, BEHIND]);
+    const summon = summonOf(h, [LEFT, RIGHT, BEHIND]);
     add({
       heading: h, line: 204, form: 'summon', forms: 'summon + rally', waits: [],
       acts: [{
@@ -1261,7 +1264,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       acts,
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
-    summonCard('Drift Summon, Blizzard Caller', 347, 'Frost Draugr', [LEFT, RIGHT, FORWARD_LEFT], []);
+    summonCard('Drift Summon, Blizzard Caller', 347, [LEFT, RIGHT, FORWARD_LEFT], []);
   }
 
   // 11. Dread Champion (l.362).
@@ -1336,7 +1339,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       again: (look) => (inRange(h, look) ? look.lock() : null),
     });
     // PICK (l.415 "1.10 L around his hovering robes": the plan names no bearings): left, right and behind him.
-    summonCard('Cinder Muster, Brimstone Warlock', 413, 'Ash Thrall', [LEFT, RIGHT, BEHIND], []);
+    summonCard('Cinder Muster, Brimstone Warlock', 413, [LEFT, RIGHT, BEHIND], []);
   }
 
   // 13. Huntsman of the Glade (l.428).
@@ -1387,7 +1390,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // PICK (l.472 "containing the clamped count (1 to 3) of neutral inner spawn spots": the plan names no places): the
     // disk's centre and, to each side of it, the place where a spawn circle touches the disk's rim from inside.
     const summon: Summon = {
-      child: 'Redcap Cutthroat', childClass: eliteChildClass(h), childGait: eliteChildGait(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
+      ...eliteChild(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
       spots: (l) => [AHEAD, LEFT, RIGHT].map((a, i) => {
         const u = turn(l.ux, l.uy, a);
         const off = i === 0 ? 0 : n('reach_L') - n('mark_L');

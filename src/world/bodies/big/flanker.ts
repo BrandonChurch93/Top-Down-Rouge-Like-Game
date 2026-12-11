@@ -3,7 +3,8 @@
 // hound, bottom left), the Giant Dire Wolf of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.194 to
 // l.201), the Giant Marsh Leech of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.196 to l.201), the Giant
 // Jackal Raider of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.222 to l.238), the Giant Snow Stalker of
-// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.184 to l.196), the Giant Gloam Hound of land 7
+// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.184 to l.196), the Giant Hellhound of land 6
+// (game-plan/boss-cards/LA6-ashen-citadel.md l.183 to l.195), the Giant Gloam Hound of land 7
 // (game-plan/boss-cards/LA7-gloaming-glade.md l.217 to l.229) and the Giant Brazen Eye-Wheel of land 8
 // (game-plan/boss-cards/LA8-dawnreach-terrace.md l.223 to l.234). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { ticksOf } from '../../../sim/contract/ticks';
@@ -23,6 +24,7 @@ export const GIANT_WOLF_PART: PartName = 'body-la2-giant-dire-wolf';
 export const GIANT_LEECH_PART: PartName = 'body-la3-giant-marsh-leech';
 export const GIANT_JACKAL_PART: PartName = 'body-la4-giant-jackal-raider';
 export const GIANT_STALKER_PART: PartName = 'body-la5-giant-snow-stalker';
+export const GIANT_HELLHOUND_PART: PartName = 'body-la6-giant-hellhound';
 export const GIANT_GLOAM_PART: PartName = 'body-la7-giant-gloam-hound';
 export const GIANT_WHEEL_PART: PartName = 'body-la8-giant-brazen-eye-wheel';
 
@@ -36,13 +38,46 @@ export const GIANT_WHEEL_PART: PartName = 'body-la8-giant-brazen-eye-wheel';
  * death-2; Jackal Raider death-3 ..."
  * NOT NAMED by the same ruling: the Snow Stalker ("death-1 reads as a last heave ...; named, its fall is three
  * near-alike lying keys").
+ * RULED by the lead on Dec 9, 2026, 7:58 PM MT on the sheets of land 6's working looks: "The Giant Hellhound and
+ * the Giant Iron Juggernaut begin the fall out of an opening at death-2 (death-1 stands each of them up ...)".
  * The key stands through the ticks of the keys before it and its own; the fall takes the ticks it took. A death
  * with no bit `open` on the dead item is the death of before. To undo a body: its line here.
  */
 const OPEN_FALL: ReadonlyMap<PartName, number> = new Map([
   [GIANT_JACKAL_PART, 3],
   [GIANT_GLOAM_PART, 2],
+  [GIANT_HELLHOUND_PART, 2],
 ]);
+
+/**
+ * THE RECOVERY INTO THE OPENING (./big.ts, BigClips.openInto): the bodies of this file whose added attack's recovery
+ * brings them up before the opening lays them low again, and how many keys of that recovery each lays BEFORE its
+ * opening; the keys left out show as the opening closes. The counts are my pick from each body's own rows of the
+ * sheets of Dec 10, 2026 (assets-src/body-la1-giant-boar-raider/proof/, INTO-WAYS-1-4.json, INTO-WAYS-5-6.json, INTO-WAYS-7-8.json).
+ * RULED by the lead on Dec 10, 2026, 1:08 AM MT on those sheets: "RULED: ROAD C FOR EVERY GIANT, WITH YOUR OWN COUNTS:
+ * keeping two: Boar Raider, Battering Rammer, Sandstone Golem, Snow Stalker, Glacial Ram, Hellhound, Blackthorn
+ * Knight, Marble Acolyte, Dawn Lancer; keeping one: Frost Draugr, Ash Thrall, Iron Juggernaut, Gloam Hound; as built:
+ * Gargoyle Hound, Sand Skitterer, Jackal Raider, Redcap Cutthroat, Brazen Eye Wheel. The giants of lands 2 and 3 are
+ * not drawn now (held by pipeline/art/held.json): YES. A working look under the guard, not called finished."
+ * NOT NAMED, looked at on the same sheets: the Giant Gargoyle Hound, the Giant Jackal Raider and the Giant Brazen Eye
+ * Wheel (as built they go down and stay down). On no sheet: the two of lands 2 and 3 (pipeline/art/held.json).
+ * To undo a body: its line here.
+ */
+const INTO_OPENING: ReadonlyMap<PartName, number> = new Map([
+  [GIANT_STALKER_PART, 2],
+  [GIANT_HELLHOUND_PART, 2],
+  [GIANT_GLOAM_PART, 1],
+]);
+
+/**
+ * THE EASE OUT OF THE OPENING'S KEY (./big.ts, BigClips.openEase): the bodies of this file whose fall out of an
+ * opening does not switch from the opening's key in one tick. RULED by the lead on Dec 9, 2026, 10:00 PM MT on the
+ * Giant Hellhound's sheet (assets-src/body-la6-giant-hellhound/proof/, FALL-SHEET.json): "row A turns from warm to
+ * grey in one step ... C keeps him solid and takes the warmth down evenly ... YOUR PICK STANDS, C, at the switch
+ * out of the openings key ALONE". His opening is painted lit by his own fire and his fall is painted grey. No other
+ * body of this file is named: none was looked at for a step of colour. To undo a body: its line here.
+ */
+const OPEN_EASE: ReadonlySet<PartName> = new Set([GIANT_HELLHOUND_PART]);
 
 /** The names the boss module gives a giant Pack Flanker's two attacks and the state between two lunges (src/sim/boss/index.ts). */
 const CUT_IN = 'cutin';
@@ -137,6 +172,8 @@ export function flankerGiantBody(part: PartName = GIANT_HOUND_PART): BigBody {
     openKeys: n('open'),
     deathKeys: n('death'),
     openFall: OPEN_FALL.get(part),
+    openInto: INTO_OPENING.get(part),
+    openEase: OPEN_EASE.has(part) ? true : undefined,
     attacks: [
       cardAttack(CUT_IN, 'cutin', g.cutin, n, times),
       keys.clips[`${POUNCE}-strike`] === undefined

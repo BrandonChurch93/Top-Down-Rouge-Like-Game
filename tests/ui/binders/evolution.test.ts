@@ -4,6 +4,7 @@
 // rules, and the binder is run on every file of the screen: the four shapes at the three text sizes. No name
 // and no number is typed: the changes are the data's first fusion the first ride may be dealt, and the evolved
 // form of its first parent; every expected word is read from the data's text and the catalogue.
+import '../fit/limit-loop';
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fusions, relics, settingNumber, weapons } from '../../../src/data/index';
@@ -17,6 +18,7 @@ import { BINDERS } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
+import { ruled } from './g3-rules';
 
 const FIRST = 1;
 const SEED = 1;
@@ -144,12 +146,12 @@ describe('the binder of the resting card of a change', () => {
     const cards = (elements: LayoutElement[]) => elements.filter((el) => el.name.startsWith('card '));
     for (const file of FILES) {
       const before = JSON.stringify(file);
-      expect(bound(null, file)).toEqual(file.elements);
+      expect(bound(null, file)).toEqual(ruled(file.elements));
       bound(made.state, file);
       expect(JSON.stringify(file)).toBe(before);
       for (const state of [plain.state, closed.state]) {
         const elements = bound(state, file);
-        expect(cards(elements)).toEqual(cards(file.elements));
+        expect(cards(elements)).toEqual(cards(ruled(file.elements)));
         expect(banner(elements)).toEqual(banner(file.elements));
       }
     }

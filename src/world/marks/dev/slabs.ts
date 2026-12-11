@@ -12,11 +12,12 @@
 // are read from the card by name (game-plan/ENEMIES-lords.md l.697 to l.702, through src/data).
 //
 // A dev tool: no file of the game reads it.
-import { levels } from '../../../data/index';
+import { levels, lordNumber } from '../../../data/index';
+import type { LordNumberCard } from '../../../data/index';
 import type { BoxShape, DamageClass, Vec } from '../../../sim/contract/index';
 import { classOf, nameOf } from '../../../sim/boss/lords/cards';
 import { TURN, along, gateAngle, laneBox } from '../../../sim/boss/lords/geometry';
-import { PLACE, countWord, measure, named, words } from '../../../sim/boss/lords/numbers';
+import { named } from '../../../sim/boss/lords/numbers';
 
 /** The card's name in the plan (ENEMIES-lords.md l.695, "R4. Marble Sentence, The Dawn Archon"). */
 export const SLAB_CARD = 'Marble Sentence';
@@ -44,9 +45,11 @@ export function slabCard(): SlabCard {
     if (cls === null) throw new Error(`The card "${heading}" names no class of damage`);
     return {
       land: row.code, code: attack.code, name: nameOf(heading),
-      // archon.ts, marbleSentence: the same two reads of the card's When and Tell.
-      side: measure(heading, 'When', 'L', PLACE.FIRST),
-      slabs: countWord(/^(\w+) square/.exec(words(heading, 'Tell'))?.[1] ?? ''),
+      // The side and the count by the data's names of the card (pipeline/lord-numbers.where.tsv; O2545).
+      // archon.ts, marbleSentence reads the same two off the card's When by its place and off its Tell by a
+      // pattern: the reads differ, the values agree (tests/world/marks/slabs-names.test.ts holds it).
+      side: lordNumber(heading as LordNumberCard, 'side_L'),
+      slabs: lordNumber(heading as LordNumberCard, 'slabs'),
       cls, strikeS: named(heading, 'Strike', 'duration_s'),
     };
   }
