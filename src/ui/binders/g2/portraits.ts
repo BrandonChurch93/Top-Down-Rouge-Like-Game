@@ -60,3 +60,26 @@ export function wearPortraits(elements: LayoutElement[], register: KitRegister =
   }
   return laid;
 }
+
+/**
+ * Give every place that lays a thing's body whole (a picture of the planning's cache with no cut) the kit's body
+ * of the same thing, where the register holds it; the count of the places so laid. As `wearPortraits`: the place
+ * keeps its box and its name, and the painter lays the piece whole and centred, as large as the box holds.
+ * FOR THE STABLE ALONE (the kit's pick, pipeline/art/ui_kit.mjs: "THE BODY IS OFFERED FOR THE STABLE ALONE", the
+ * rows are held with the menus): Mount won lays the same pictures over a ride and keeps its stand-in.
+ * NOT APPROVED: the bodies are the kit's working pictures.
+ */
+export function wearBodies(elements: LayoutElement[], register: KitRegister = COMMITTED): number {
+  let laid = [].length;
+  for (const el of elements) {
+    const part = bodyOf(el, register);
+    if (part !== null) {
+      const loose = el as LayoutElement & { fit?: unknown; note?: unknown };
+      delete loose.picture; delete loose.fit; delete loose.note;
+      el.part = part;
+      laid += [part].length;
+    }
+    if (el.children !== undefined) laid += wearBodies(el.children, register);
+  }
+  return laid;
+}

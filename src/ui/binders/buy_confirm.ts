@@ -7,6 +7,7 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { nameOf, words } from '../words';
 import { shownStart, showMount, showStarter } from './loadout';
+import { wearPortraits } from './g2/portraits';
 import { FOUND_TAB, ITEMS, LORD_TAB, itemOf, newSaveView as newStore, pickedOf, show as showStore, stateOf, tabOn, viewOf as storeOf } from './store';
 import type { StoreView } from './store';
 import { isSingle, newSaveView as newForge, priceOf as forgePrice, rankOf, rowsOf, show as showForge, valueOf, varsOf, viewOf as forgeOf } from './upgrades';
@@ -163,6 +164,8 @@ export function newSaveView(over: BuyView['over'], tab?: string): BuyView {
 const laid: Binder = (elements, ctx) => {
   const given = viewIn<BuyView>(ctx), over = overOn(elements);
   show(elements, given ?? newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined));
+  // The rider's and the mounts' head portraits of the Loadout under the prompt, from the kit (./g2/portraits.ts).
+  wearPortraits(elements);
 };
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), the head's row and the price set by their ink (./g2/row-ink.ts), and the prompt set clear of the head of the panel dimmed under it (./g2/prompt-clear.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
