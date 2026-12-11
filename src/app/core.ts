@@ -1843,7 +1843,7 @@ export function createCore(options: CoreOptions): Core {
         const open = openNow(state);
         if (open !== null && position >= overlay.cards.length) position = open;
         // A closed choice is opened by a finger's tap alone (`tapped`); acted bare, a card is taken as it was.
-        else if (tapped && open !== null && position !== open) { ui.handOpen = position; return 'screen'; }
+        else if (tapped && open !== null && position !== open) { opens(position); return 'screen'; }
         if (position >= overlay.cards.length) return 'none';
         const mode = ui.handMode;
         if (mode === 'hold') { ui.handMode = 'pick'; return send({ type: 'hold', position }); }
@@ -2422,17 +2422,31 @@ export function createCore(options: CoreOptions): Core {
    * so the rim stays on the chosen card while it is taken; null where no cards are laid, and on a shape at a
    * Text size whose hand is not one open (./hand-open.ts), where the binders lay the file as it is.
    * PICK (ruling 10 says "when the hand arrives" and names no tool): a hand dealt anew is a hand that arrives.
+   *
+   * THE CHOICE A PLAYER OPENED IS KEPT (game-plan/rulings/LR515.md l.21, (h): "nothing lost on an open hand or
+   * prompt: an open page is laid again in the new family at the same moment and focus"; the lead's cm198 (2)(b)
+   * of Dec 10, 2026, 10:57 PM MT: "The choice a player opened is kept through a turn, a Pause, a Resume and
+   * back; it is not laid anew as the first"): the place opened (`opened`) is counted for the cards alone and
+   * outlives the form; the fact says it wherever the form on the screen is one open, and null where it is not,
+   * so a window of whole cards shows nothing of it and the same choice is open again on the turn back.
+   * PICK (LR515.md l.21 names the window; no plan line says what a change of the Text size does under a hand;
+   * cm198: "where it gives no line the same holds, as a working pick"): a change of the Text size keeps the
+   * choice opened too. Easiest to undo: the Text size back into the words `openFor` is counted for.
    */
   let openFor: string | null = null;
+  let opened = 0;
   function handOpens(state: State): void {
     const overlay = state.run.overlay;
     const moment = ui.handMoment ?? null;
     const laid = moment !== null && moment.before !== null && !laysNew(moment.parts) ? moment.before : overlay !== null && overlay.kind === 'hand' ? overlay.cards : null;
-    // Counted for the cards and for the form they are laid in: a Text size or a window changed under a hand lays it anew.
-    const now = laid === null || !oneOpenAt(lay.family, store.textSizePct()) ? null : `${lay.family}/${store.textSizePct()}/${JSON.stringify(laid)}`;
-    if (now === openFor) return;
-    openFor = now;
-    ui.handOpen = now === null ? null : 0;
+    const now = laid === null ? null : JSON.stringify(laid);
+    if (now !== openFor) { openFor = now; opened = 0; }
+    ui.handOpen = now === null || !oneOpenAt(lay.family, store.textSizePct()) ? null : opened;
+  }
+  /** A choice is opened by the player: kept beside the fact, for the form that comes back (`handOpens`). */
+  function opens(place: number): void {
+    opened = place;
+    ui.handOpen = place;
   }
   /**
    * The open choice where a tap on a closed one opens it: the hand of this shape at this Text size is shown one
@@ -2460,7 +2474,7 @@ export function createCore(options: CoreOptions): Core {
     const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
     if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
     // Ruling 10: "with a controller or keys, moving the focus opens". The mouse's focus is a focus (rule 4 above).
-    if (on !== null && 'card' in on && (ui.handOpen ?? null) !== null && ui.handOpen !== on.card) ui.handOpen = on.card;
+    if (on !== null && 'card' in on && (ui.handOpen ?? null) !== null && ui.handOpen !== on.card) opens(on.card);
   }
   /** The fact of the prompt's caps stands only while the Banish prompt does (`Core.promptCaps`). */
   function promptCaps(caps: RunUiFacts['promptCaps']): void {
