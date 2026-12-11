@@ -5,6 +5,7 @@
 import { LIVE_SCREENS } from '../../ui/flow';
 import type { ScreenNow } from '../../ui/flow';
 import { LAND_REFUSED } from '../../ui/land-refused';
+import { screens as ABANDON_SCREENS } from '../../ui/binders/abandon_confirm';
 import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
 import { TURN } from '../../ui/binders/g2/turn';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
@@ -326,8 +327,13 @@ const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
  * the other two are, for the Leave prompt it returns to by LR366 ("its `Cancel` returns to Leave"): the rules
  * send it to the Pause today (floor reader 7's fault 21, the contract builder's), and the Pause that stands
  * so is new to the focus. To undo: `PROMPTS` out of this list.
+ * THE ABANDON CONFIRM TOO (the same line of l.316, `Abandon` named among its destructive modals; floor reader
+ * 7's fault 23; the screens app builder's yes of Dec 10, 2026, 10:30 PM MT): on the sideways phone, where the
+ * Resume panel's tiles come before its buttons, `ABANDON` was pressed, the confirm closed by Back or by
+ * CANCEL, and the focus stood on the first weapon's tile. Both roads of the confirm are kept so, the one from
+ * the Loadout's `RIDE OUT` as the one from the panel. To undo: `ABANDON_SCREENS` out of this list.
  */
-const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS];
+const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS];
 /**
  * The screens that stand only a step of the rules after the press that asked for them: the Pause's prompts
  * (src/sim/loop/sim.ts, `pausePrompt`: the press is an input of the next step). The page paints by the display
