@@ -33,6 +33,20 @@ const TAKES = 'original/takes/';
 const HAIR = 1e-6;
 /** The five the lead names (its mail of 5:03 AM MT, (a)), by the name each is laid under. */
 const FIVE = ['bar.escape.track', 'bar.groove.track', 'icon.castle', 'icon.coin', 'icon.crossed_swords'];
+/**
+ * TWO MORE, KIT 163 (the keeper's row O1401; the lead's mail kt75 of Dec 11, 2026, 10:27 AM MT: "your rows that wait on
+ * nothing ... O1401 first; rule 24: you decide inside the kit, a sheet when a look is whole"). They are two of the
+ * eight the lead's sheet of Dec 5 left for later (his ruling of 5:03 AM MT, (c)): pictures a judged window draws at
+ * one and a half times their cut or more at a larger Text size. MY PICK by rule 24, said with the rev: the two icons
+ * are painted again now, by the same way and under the same clauses as the five (MEASURED Dec 11, 2026, by
+ * `node pipeline/art/ui_kit.trim.mjs --where`: the cracked shield of the Pause's "Hits taken" at up to 2.04 times
+ * its cut, and at 1.42 at the Text size the page opens at, on both phones; the warning triangle of the saved run's
+ * note at up to 1.76). The six others of the eight are plates and frames whose larger cut costs megabytes of the
+ * base under the line of the pictures' memory (the keeper's row O3095): not painted here, named in the record.
+ */
+const TWO = ['icon.hits_taken', 'icon.warning'];
+/** Every picture painted again from a kept take, by the name each is laid under, in the order of the names. */
+const PAINTED = [...FIVE, ...TWO].sort();
 /** "With its well mask": the one of the five whose mask the lead names; the other track has a well too. */
 const TRACKS = ['bar.escape.track', 'bar.groove.track'];
 /**
@@ -81,13 +95,13 @@ const whole = (v: number): number => Math.max(1, Math.ceil(v - HAIR));
 /** The file a name is laid as. */
 const fileOf = (name: string): string => parts[name]!.file;
 
-describe('the five pictures a judged window draws larger than they were cut, painted again', { timeout: READS_MS }, () => {
-  it('have a plan, written from the measure: the five the lead names and no other, each with its kept take', () => {
-    expect(Object.keys(REDRAW).sort()).toEqual(FIVE);
+describe('the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163)', { timeout: READS_MS }, () => {
+  it('have a plan, written from the measure: the five the lead names, the two of KIT 163 and no other, each with its kept take', () => {
+    expect(Object.keys(REDRAW).sort()).toEqual(PAINTED);
     expect(asked?.redrawn, `${SRC}/${ASKED} holds no plan of them (run pipeline/art/ui_kit.trim.mjs)`).toBeDefined();
     // (KIT 136: and the three made again larger by code of the record's own picture, with no take; their clauses stand below.)
-    expect(Object.keys(asked!.redrawn!).sort()).toEqual([...FIVE, ...THREE].map(fileOf).sort());
-    for (const name of FIVE) {
+    expect(Object.keys(asked!.redrawn!).sort()).toEqual([...PAINTED, ...THREE].map(fileOf).sort());
+    for (const name of PAINTED) {
       const a = asked!.redrawn![fileOf(name)]!;
       expect(Object.keys(a.rows), `${name}: the one row that draws its file`).toEqual([name]);
       expect(a.take, name).toBe((REDRAW as Record<string, string>)[name]);
@@ -110,7 +124,7 @@ describe('the five pictures a judged window draws larger than they were cut, pai
   });
 
   it('each is asked at its widest judged draw and no wider: every stretch between two cuts holds its draw on whole px, and at most a px more', () => {
-    for (const name of FIVE) {
+    for (const name of PAINTED) {
       const a = asked!.redrawn![fileOf(name)]!;
       expect(a.scale, `${name}: a judged window draws it larger than it was cut`).toBeGreaterThan(1);
       expect(a.widest.window.length > 0 && a.widest.layout.length > 0, `${name}: the plan names the window and the layout of its widest draw`).toBe(true);
@@ -133,7 +147,7 @@ describe('the five pictures a judged window draws larger than they were cut, pai
   it('each ships at the size the plan asks, the made file byte for byte, made of its take: and the index holds the plan as it stands', () => {
     expect(index, `${SRC}/${REDRAWN} (run ${SRC}/redrawn/make.py)`).not.toBeNull();
     expect(Object.keys(index!.rows).sort()).toEqual(Object.keys(asked!.redrawn!).sort());
-    for (const name of FIVE) {
+    for (const name of PAINTED) {
       const file = fileOf(name);
       const [a, m] = [asked!.redrawn![file]!, index!.rows[file]!];
       for (const k of Object.keys(a) as (keyof Asked)[]) if (k !== 'rows') expect(m[k], `${name}: ${k} of the index is the plan's`).toEqual(a[k]);
@@ -152,7 +166,7 @@ describe('the five pictures a judged window draws larger than they were cut, pai
   });
 
   it('each is the same design by measure: one silhouette and one colouring with the record\'s, from a take of the record\'s proportions', () => {
-    for (const name of FIVE) {
+    for (const name of PAINTED) {
       const m = index!.rows[fileOf(name)]!;
       expect(m.same.shape, `${name}: the px both draw, of the px either draws`).toBeGreaterThanOrEqual(SAME_SHAPE);
       expect(m.same.colour, `${name}: a channel's mean difference from the record's, of 255`).toBeLessThanOrEqual(SAME_COLOUR);
@@ -168,7 +182,7 @@ describe('the five pictures a judged window draws larger than they were cut, pai
       const before = bare.register.parts[name]!;
       // A row whose picture is not painted again is the row it was, whole, and ships the file it shipped.
       if (ROWS_OF_THREE.includes(name)) continue; // (held by their own clause, below)
-      if (!FIVE.includes(name)) {
+      if (!PAINTED.includes(name)) {
         // (but for the words of its rim: the build without the five holds no rims, a rim being made of the track as shipped;
         // and but for the shape of today, which a row with a rim ships no more: `asRimmed`)
         expect(withoutRim(row), `${name} is not painted again`).toEqual(asRimmed(before, row));
@@ -225,7 +239,7 @@ describe('the five pictures a judged window draws larger than they were cut, pai
   });
 
   it('a track of them ships the mask of its well read on the made picture, of the made picture\'s size, and its row gives that mask\'s bounds', () => {
-    for (const name of FIVE) {
+    for (const name of PAINTED) {
       const row = parts[name]!;
       const m = index!.rows[row.file]!;
       expect(m.mask !== undefined, `${name}: a mask where the record's row has a well, and nowhere else`).toBe(Array.isArray(kit[name]!.well));
