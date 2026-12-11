@@ -1,5 +1,17 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 148: NO MOVER, A COMMENT ALONE. THE HEAD OF breaker-la8-gaps.test.ts SAYS HOW THE WIDTH IS READ TODAY (ROW O2480)
+
+WRITTEN 8:48 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep2, one commit over
+6057130d (J 147). Five comment lines of one test file of mine, and this record. No line that runs is changed.
+
+The file's head said the signature reads the width off the card's cell "Overrides" and that the data holds
+the width in no view. That was true until row O2480: since 35ef224d (in main 567ee9a4, read by
+`git merge-base --is-ancestor`) the signature asks the data by its two names. The head now says so. The test
+itself still reads the width off the cell "Mark": two cells of the plan that say one number, read apart.
+MEASURED: the file run after the change, the same count green as before (17).
+UNDO: revert this commit.
+
 ## J 147: NO MOVER, TESTS ALONE. NINE LINES OF breaker-la7.test.ts HELD A LENGTH TO HALF A LENGTH UNIT; NOW TO `NEAR` (THE KEEPER'S ROW O2712)
 
 WRITTEN 8:47 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep2, one commit over
