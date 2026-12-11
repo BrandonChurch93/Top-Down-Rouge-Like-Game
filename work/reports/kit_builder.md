@@ -5,6 +5,21 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 148, A CORRECTION OF KIT 147 AND TWO ROWS READ AS MET ON MAIN 57b00891: O1982 (THE TREASURE'S CHOSEN WELL, THE SECOND CHILD) AND O1923 (THE LOCK'S KIT ROW WITH THE CARRY); WORDS ALONE (written 7:37 PM MT by the clock, Dec 10, 2026); a child of KIT 147's 9ec238446c5a70ebb6d61fa974ea195d175fea44, this file alone; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, NOT caf5e0f3
+
+THE CORRECTION: KIT 147's block and my two mails of 7:35 PM MT say "O1923 and O1982 wait on the carry of `chest_lock_in` and on the lead's look". THAT WAS WRONG, written from the rows' old words without reading my own record. Both were built on Dec 8 and are under main.
+
+O1982, MET. The row asks the second child: "the large well.art.chosen back to the menus once the binder names the tiles". It is KIT 116 (this file, the block that names its red 85991f3b0, its cure c6b19bc54 and its pack 0c8844872), built after the lead's look at KIT 110's sheet (his word of 1:59 AM MT, Dec 8, as that block quotes it: the cut of 400 x 383 stands, the cut of 270 x 258 is dropped). MEASURED now, 7:37 PM MT:
+- by ancestry (`git merge-base --is-ancestor`): 85991f3b081d0bc95236fb5c3630d72a2cb88399, c6b19bc549f7b337e912bafaa679a1acf8e50f8b, 0c8844872429a6922eaaa1033a9a2b9995073866 and the lock's cut db650dbdc4078a73e8d0ac3d890b999e9a371334 are each under main 57b00891;
+- READ in public/assets/ui/pack.json on this tree: `kit/well.art.chosen.webp` hold `menus`, `kit/well.art.chosen.lock.png` hold `run`;
+- `npx vitest run tests/world/kit/ui_kit.lock.test.ts` alone on this tree: 1 file, 5 passed, 0 failed (7.67 s), its first clause "the game's own binder, on every carried file of the locks ... leaves the large picture's name on no element that is shown and in no piece the composer lays, and every framed tile wears the cut's name".
+NOT HELD by these: nothing was seen; no still of chest_lock_in was drawn today.
+
+O1923, MET. The question was mine ("the lock's kit row lands WITH the carry of chest_lock_in, not before"). READ on this tree: twelve files `src/ui/layouts/chest/chest_lock_in_*` are carried, the register holds the row `well.art.chosen.lock`, and `src/ui/binders/chest.ts` l.1079 and l.1087 (`LOCK_WELL`) lays it where the register holds the row. The same test holds it. Row and carry are on one main; the question has no object left.
+
+MEASURED: the one test file above, alone, nothing beside it. NOT RUN: tsc, every other test, the checks, build, marks. This head changes this file alone.
+
+
 ## KIT 147, THREE LOOK ROWS OF THE KEPT LIST READ ON TODAY'S TREE AND JUDGED BY RULE 24: O1651 STANDS, O2051 STANDS, O1401 HOLDS NOTHING NEW; WORDS ALONE, NOTHING BUILT, NO PICTURE MADE (written 7:35 PM MT by the clock, Dec 10, 2026); a child of KIT 146's de48db0fc608381d4a77c01d8dedbe358e5366e2, this file alone; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, NOT caf5e0f3
 
 THE ORDER: kt44 ("take the next open row of the kit from the keepers list on your own line ... One line to me when a row is done") and RULE 24 as the keeper lays it on these rows (the lead's k192 of Dec 9, 1:51 PM MT: "a row under the lead that is a question inside an owners piece moves to that owner, his pick standing"). The stills below are the game's own, drawn by `node tests/world/kit/stills.mjs --source` on this tree; none is committed.
