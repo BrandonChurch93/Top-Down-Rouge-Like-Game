@@ -2170,8 +2170,23 @@ export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: An
   [PYRE_LOOK, 'ring'],
 ];
 
-/** R192, the shapes listed twice. RED: the names alone, no row. */
-export const SHAPES_OVER_TOO: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [];
+/**
+ * THE SHAPES LISTED TWICE (kit/REQUESTS.md R192: "The scene lists the Pyre Nova's ring twice, once under the
+ * bodies and the knight and once over them, with a word that tells the two, as R123 lists a hazard's line
+ * twice; the painter lays the far half on the under item and the near half on the over one"). The word is
+ * the contract's (src/contracts/world.ts, WorldItem.over): the first listing says none, the second says
+ * `over` and is the first in every other field.
+ * WHERE (the contract leaves both to the scene): the FIRST where the ring lies today, on the ground under
+ * the marks (SHAPES_UNDER_THE_MARKS); the SECOND where the kind lay before it went under, among the shapes
+ * over the bodies, in the rules' own order (model.ts, shapes, the layer `over`).
+ * IN WHICH PICTURES: every picture that lists the first, live and kept alike.
+ * PICKS: (1) the Pyre Nova's ring alone, the one shape R192 names; the Frostfire Maelstrom's rings and the
+ * Wild Hunt's mark stay listed once, under the marks. To undo: add or drop a row. (2) a list of its own and
+ * no word on SHAPES_UNDER_THE_MARKS, whose rows stay pairs. To undo: fold the two lists.
+ */
+export const SHAPES_OVER_TOO: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [PYRE_LOOK, 'ring'],
+];
 
 /** True for a weapon's shape of that look and kind that is listed twice (SHAPES_OVER_TOO). */
 export function isShapeOverToo(look: string, shape: string | undefined): boolean {

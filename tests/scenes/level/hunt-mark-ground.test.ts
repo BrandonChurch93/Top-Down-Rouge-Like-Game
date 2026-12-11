@@ -60,7 +60,7 @@ function begin(name: (typeof PHASE_1_WINDOWS)[number]): { state: State; model: S
   return { state, model };
 }
 
-const shapeAt = (list: DrawItem[], id: number): number => list.findIndex((it) => it.kind === 'shape' && it.id === id);
+const shapeAt = (list: DrawItem[], id: number): number => list.findIndex((it) => it.kind === 'shape' && it.id === id && it.over !== true);
 
 /** The row's terms on one picture's list. */
 function held(list: DrawItem[], where: string): void {
@@ -68,8 +68,9 @@ function held(list: DrawItem[], where: string): void {
   expect(knight, where).toBeGreaterThanOrEqual(0);
   // The picture is a full one: the floor, a danger mark, bodies, a health mark, loose things.
   for (const kind of ['ground', 'hazard', 'enemy', 'health', 'gem'] as const) expect(list.some((it) => it.kind === kind), `${where}: ${kind}`).toBe(true);
-  // Every shape laid is listed, each once.
-  expect(list.filter((it) => it.kind === 'shape').map((it) => it.id).sort(), where).toEqual(Object.values(ID).sort());
+  // Every shape laid is listed, each once, the second listing of R192 left aside (it says `over`, and
+  // tests/scenes/level/pyre-ring-over.test.ts reads it).
+  expect(list.filter((it) => it.kind === 'shape' && it.over !== true).map((it) => it.id).sort(), where).toEqual(Object.values(ID).sort());
   for (const id of [ID.mark, ID.pyre]) {
     const at = shapeAt(list, id);
     expect(at, `${where}: shape ${id} under the knight`).toBeLessThan(knight);
