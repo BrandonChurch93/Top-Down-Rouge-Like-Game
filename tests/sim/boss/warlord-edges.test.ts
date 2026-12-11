@@ -21,15 +21,22 @@
 //   4. A STANDARD TOPPLED IN THE OPENING: AFTER THE RAISING THE LAND'S REST AND THE NEXT LOOP (the role's
 //      own word at the raising's end: "where the opening itself was broken off, the land's rest and the
 //      next loop"): the loop is the next by number, its first place the loop's first attack, and nothing
-//      was played in it (the changes: the old loop went on, or the new one carried the old one's count).
+//      was played in it (the changes: the old loop went on, or the new one carried the old one's count);
+//   5. THE LAND'S PLACED TARGET FOLLOWS ITS SIGNATURE TICK BY TICK (WarlordSeams.clapper; `hangClapper`): its
+//      place, both its radii and whether it takes a hit are the signature's of that tick, and with no
+//      answer it goes (the change: it kept the reach it was made with);
+//   6. A GUARD'S KEEP FOLLOWS A KNIGHT WHO RIDES ALONG THEIR OWN LINE (ENEMIES-bosses.md l.485; `writeGuards`,
+//      "read anew on every tick of the tell"): where the place moves along one axis alone the guard carries
+//      the new place (the change: it kept the old one unless both of its numbers moved).
 // No number of the game is typed here: the test's own seconds are stand-ins.
 import { describe, expect, it, vi } from 'vitest';
+import { sentTo } from '../../../src/sim/contract/index';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
 import type { BeatEnd, Joint } from '../../../src/sim/boss/beat';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit, WarlordSeams } from '../../../src/sim/boss/warlord';
 import { strikeTheStandard } from '../../../src/sim/boss/warlord-la1';
-import { fightOf, roleFixture, tick, until, untilPhase } from './role-helpers';
+import { fightOf, rideTo, roleFixture, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 /**
@@ -43,6 +50,8 @@ vi.setConfig({ testTimeout: FILE_MS });
 const NONE = 0;
 const ONE = 1;
 const TWICE = 2;
+/** How near two lengths are called the same: the digits `toBeCloseTo` reads, as tests/sim/boss/warlord.test.ts reads a keep's place. */
+const CLOSE = 9;
 /** The test's own seconds: a stand-in, no number of the game. */
 const OPEN_S = 1;
 /** What the test's signature answers a hit with: a stand, open for the test's own time. */
@@ -216,5 +225,76 @@ describe('edges of the Warlord the sweep found unheld (warlord.ts; br176, br178)
     until(f, () => joints.length > asked + ONE, 'the joint before the next loop\'s first attack');
     expect(joints[NONE]).toMatchObject({ loop: NONE, last: '' });
     expect(joints[asked + ONE]).toMatchObject({ next: joints[NONE]!.next, last: '', nth: NONE, loop: ONE });
+  });
+
+  it('5. the land\'s placed target follows its signature tick by tick: its place, its reach, and whether it takes a hit', () => {
+    let spec: { at: Vec; radiusL: number; takes: boolean } | null = null;
+    const f = signed({ clapper: () => spec });
+    untilPhase(f, 'tell');
+    const ring = f.fight.ring!;
+    const reach = ring.r / TWICE / TWICE;
+    spec = { at: { x: ring.x, y: ring.y }, radiusL: reach, takes: false };
+    tick(f);
+    const part = f.state.enemies.find((e) => e.id === own(f).clapper);
+    expect(part).toBeDefined();
+    expect([part!.pos.x, part!.pos.y, part!.radius, part!.hurtRadius, part!.targetable]).toEqual([ring.x, ring.y, reach, reach, false]);
+    // The signature names another place, another reach, and a target.
+    spec = { at: { x: ring.x + reach, y: ring.y - reach }, radiusL: reach / TWICE, takes: true };
+    tick(f);
+    expect(own(f).clapper).toBe(part!.id);
+    expect([part!.prev.x, part!.prev.y]).toEqual([ring.x, ring.y]);
+    expect([part!.pos.x, part!.pos.y, part!.radius, part!.hurtRadius, part!.targetable]).toEqual([ring.x + reach, ring.y - reach, reach / TWICE, reach / TWICE, true]);
+    // It stands where it stood a tick before it moves on (the place a frame between two ticks is drawn from).
+    spec = { at: { x: ring.x - reach, y: ring.y + reach }, radiusL: reach / TWICE, takes: true };
+    tick(f);
+    expect([part!.prev.x, part!.prev.y]).toEqual([ring.x + reach, ring.y - reach]);
+    expect([part!.pos.x, part!.pos.y]).toEqual([ring.x - reach, ring.y + reach]);
+    // And none: the body goes, and the bag names none.
+    spec = null;
+    tick(f);
+    expect(own(f).clapper).toBeLessThan(NONE);
+    expect(f.state.enemies.some((e) => e.id === part!.id && !e.gone && e.targetable)).toBe(false);
+  });
+
+  it('6. a guard on the knight\'s own line across the ring, in a tell: its place follows a knight who rides along that line', () => {
+    const f = signed({});
+    until(f, () => own(f).guards.length > NONE, 'the first guards');
+    untilPhase(f, 'rest');
+    const ring = f.fight.ring!;
+    const keep = f.data.number('warlord.guard_keep_L');
+    const guard = f.state.enemies.find((e) => e.id === own(f).guards[NONE]!.id);
+    expect(guard).toBeDefined();
+    // The knight at the ring's middle; the guard on his line across, nearer him than the keep.
+    rideTo(f, { x: ring.x, y: ring.y });
+    guard!.pos = { x: ring.x + keep / TWICE, y: ring.y };
+    untilPhase(f, 'tell');
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    const first = { ...sentTo(guard!)! };
+    expect(first.y).toBe(ring.y);
+    expect(first.x).toBeCloseTo(ring.x + keep, CLOSE);
+    // He rides along that line, away from the guard, by less than the guard stands off him.
+    const rode = keep / TWICE / TWICE;
+    rideTo(f, { x: ring.x - rode, y: ring.y });
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    const then = sentTo(guard!)!;
+    expect(then.y).toBe(ring.y);
+    expect(then.x).toBeCloseTo(ring.x - rode + keep, CLOSE);
+    expect(then.x).not.toBe(first.x);
+    // And along the line down the ring: the guard below him, the knight rides up.
+    const k = { ...f.state.rider.pos };
+    guard!.pos = { x: k.x, y: k.y + keep / TWICE };
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    const below = { ...sentTo(guard!)! };
+    expect(below.y).toBeCloseTo(k.y + keep, CLOSE);
+    rideTo(f, { x: k.x, y: k.y - rode });
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    const last = sentTo(guard!)!;
+    expect(last.x).toBe(below.x);
+    expect(last.y).toBeCloseTo(k.y - rode + keep, CLOSE);
+    expect(last.y).not.toBe(below.y);
   });
 });

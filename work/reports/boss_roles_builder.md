@@ -101,6 +101,105 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: THE THIRD HEAD OF THE SWEEP, SEED 2 OF THE WARLORD AND THE RUNNER; ONE NEW FILE AND TWO GROWN, NO SRC CHANGED (the lead's br179 of 5:43 PM MT, Dec 10, 2026: "YES, a third head, the same way, as you laid it out. A fault of the game stays one line to its owner, the keeper and me, never a cure by your hand"; written 5:47 PM MT, Dec 10, 2026)
+
+ONE head over d0c4dc8a1c374fdb0796a87a0d2bcb7610da74fd: tests alone and this record. No file of `src/` is
+changed, so no stored ride can move by it and none was replayed. The DATA SET did not move. NO FAULT OF THE
+GAME WAS FOUND: every new test is green on the tree as it stands.
+
+**The method** is the two sweeps' before (the entries below): the same probe, never committed. The list of
+a file this time: the second sweep's list and the second head's four files (the Warlord 36 files, the
+Runner 30). A survivor was then tried against the wider list of the second sweep, in the copy. Each new
+test was run green on the clean tree and then PROVEN: the change put into the source, the test run, red
+read, the source put back (the two sources compared byte for byte with the head's after the last proof:
+the same; `git status` shows no file of `src/` changed).
+
+**MEASURED, what was swept** (a sample of 40 by seed 2 of the places found in the whole file; 5:21 to
+5:33 PM MT; a few short test runs of mine ran beside it, so its seconds are not figures):
+
+| File | Found in file | Tried | Caught | Past the probe's limit | Survived | Tried by seed 1 too | Fell to the wider list | Held now by a new test | Held by a slow file | Not held |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `warlord.ts` | 1044 | 40 | 36 | 0 | 4 | 1 (2045:18) | 0 | 3 | 0 | 1 |
+| `runner.ts` | 683 | 40 | 27 | 1 | 12 | 2 (1235:10, 1507:21) | 2 | 7 | 1 | 2 |
+
+The Warlord's 1918:44 fell to the wider list and is held by a new test as well; it is counted once, under
+the new test. Of the Runner's, 955:55 is held on the Wheel and Gore alone and 1460:14 by the bag's word
+alone (both said under the tests below). THE ONE PAST THE LIMIT is runner.ts 1543:31 (`own.phase ===
+'run' && !tips` to `||`): the probe stopped it at its own limit of 150 s. Tried again alone against
+`runner.test.ts` in the copy it did not end in 100 s and was stopped; it is read neither red nor green,
+so I call it NOT MEASURED and do not count it caught.
+
+Beside the sample, 17 places were tried by hand against the new tests alone, because a survivor showed
+the line had sisters: the host's `plain` that refuses a rest and an opening in the four other roles
+(bombardier.ts l.1218, marksman.ts l.919, runner.ts l.920, skylord.ts l.928); seven more lines of the
+Warlord's placed target (l.1757, l.1765, l.1766, l.1767, l.1768, l.1770, l.1771); the `y` arm of
+warlord.ts l.1918; of the Runner the other axis of l.727, the angle behind of l.723, `max` to `min` in
+l.830, l.1584 (the other axis of the stilling) and l.773 (the aim of a spill whose rings are not made
+neutral). All 17 are red on a new test.
+
+**The tests** (`tests/sim/boss/`; MEASURED on this tree, alone, 5:42 to 5:43 PM MT, together with the two
+heads' thirteen files before: `tsc --noEmit` exit 0; 14 files, 359 passed, 0 failed, 0 skipped; the 22 new
+tests are 10 of the new file, 10 of the Runner's, 2 of the Warlord's; each file names a time limit of its
+own, 120,000 ms; none types a number of the game):
+
+| File | Tests (new) | What the new tests hold | The changes they were proven red on |
+| --- | --- | --- | --- |
+| `roles-no-plain-at-rest.test.ts` (new) | 10 (10) | on the five roles, a beat of the signature with no way out that asks for the plain attack `elsePlain` in the place of a rest or of an opening: nothing is laid, and the rest or the opening begins on that tick (the Skylord's opening with its flight to the middle) | warlord.ts 866:56; by hand bombardier.ts l.1218, marksman.ts l.919, runner.ts l.920, skylord.ts l.928 |
+| `warlord-edges.test.ts` | 9 (2) | 5: the land's placed target (the Keep's clapper) follows its signature tick by tick: its place, its reach, whether it takes a hit; 6: a guard that stands on the knight's own line across the ring in a tell: the place it is sent to follows a knight who rides along that line, across and then down | 1769:4, 1918:44; by hand l.1757, l.1765 to l.1768, l.1770, l.1771, the `y` arm of l.1918 |
+| `runner-edges.test.ts` | 12 (10) | 3: the things of one spill lie on its body's rim behind it, their middle straight behind (both forms); a hit that takes more than all its health, with a cap of the test's own that has room, spills every part and no part more (both forms); 4: the Knife Flick's lines end the card's strike time after they go live; 5: a Rise again stills it; 6: a Caltrop Spill faces the way it heads, its rings made neutral or not; 7: the rider on the Runner's own place as its Wheel and Gore begins: it aims straight behind the way it heads; 8: before its first stride the bag says it rode along no wall | 725:27, 727:114, 765:6, 830:24, 955:55, 1460:14, 1585:6, and 1626:25 of the second sweep; by hand l.723, the other axis of l.727, `max` to `min` in l.830, l.1584, l.773 |
+
+**What the wider list caught** (MEASURED, 5:34 to 5:42 PM MT, in the copy): runner.ts 1108:4 (`throat(ctx,
+body)` dropped: red in the test of land 3's throat's pulse), runner.ts 1156:40 (the farther gate at a tie:
+red in two tests of the gem's place), warlord.ts 1918:44 (red in five tests of the guards). **What a slow
+file caught** (MEASURED, 5:40 to 5:42 PM MT, on this tree, the copy's run still going beside it, so its
+seconds are not figures): runner.ts 1383:77 (`rideToward(..., true)` to `false`, the hug of a solid on the
+way to the gate) is red in 6 tests of `runner-gate-prop.test.ts` and `runner-gap-hunt.test.ts`.
+
+**CORRECTION OF THE SECOND HEAD'S RECORD, runner.ts 1626:25** (`own.spills < parts` to `<=`). I named it
+there as no change. It is one: a hit that takes more than all its health (its health at or under one
+part's worth below nothing) with a cap that has room would spill one part more than its health has. The
+tree as it stands is right; the test of item 3 above now holds the line.
+
+**NOT HELD, each named** (STATED by reading; no test was written, none is proven either way):
+
+| Place | The change | Why I read it as no change of what the role does |
+| --- | --- | --- |
+| warlord.ts 2045:18 | `away < kit.keepL` to `<=` | as in the second sweep: at the tie the step is nothing |
+| runner.ts 1235:10 | `own.until = tick + 1` dropped where the signature holds the rest | as in the second sweep |
+| runner.ts 1289:4 | `own.attack = ''` dropped where it shies | it shies only out of its flight or its rest (l.1534 to l.1537), where the attack is `''` already |
+
+And two held less than whole, said plainly: runner.ts 955:55 is held on the Wheel and Gore; the Knife
+Flick reads the same line, but its When asks the rider behind it, so it cannot begin with the rider on
+its own place through the loop, and no test shows it. runner.ts 1460:14 (`wall: false` to `true` in the
+first bag) is held by the bag's word; a first stride of the flight that differs by it (a body laid by
+the wall at its start) is not shown by a test.
+
+**NOT RUN, named.** The whole `npm test` and `npm run build` (rule T51; no src changed). The slow files of
+`tests/sim/boss` in a sweep (the two of the Runner above were run once, against the one change of
+l.1383); every test outside `tests/sim/boss`; every stored ride. So a survivor here means "no fast test
+of the boss folder catches it", not "no test of the repo does". Of the two files 157 places of 1,727 are
+tried by the two seeds together (80 and 80, three of them twice); the rest are not swept. The Bombardier,
+the Marksman and the Skylord got no second sample; `role.ts` and `beat.ts` got the first sweep alone.
+
+**ONE SHEET: what a player would have met, had one of the held changes been made by mistake** (nothing a
+player sees changes by this head):
+- Any of the five, where a land's beat finds no way out at the loop's rest or opening: the role would
+  have skipped its rest or its opening and the loop would have run on with no breath.
+- The Warlord of the Keep: the bell's clapper would have hung where it was first laid, with the wrong
+  reach, or could not be struck when the land says it can.
+- The Warlord's guards in a tell, one of them on the knight's own line: it would have gone on to where
+  the knight was, not to where he is.
+- The Runner's gold: the coins of a spill thrown ahead of it or far off its body, and one spill too many
+  from a blow far greater than its health.
+- The Runner's Knife Flick: lines that end before they are live.
+- The Runner after a Rise again: it would have slid on for a tick while it rests.
+- The Runner in a Caltrop Spill: it would have looked the way of its last attack, not the way it rides.
+- The Runner's Wheel and Gore with the knight on top of it: it would have gored ahead, not backward.
+
+**PICKS: 0.** `node tools/picks.mjs --check` names no line of the three files. `node tools/skips.mjs
+--check` exit 0 (146 places, 146 rows): no test of these is skipped, todo or expected to fail.
+
+
 ## J2: THE SWEEP GOES ON, THE WARLORD AND THE RUNNER FIRST; FOUR MORE FILES OF TESTS, NO SRC CHANGED (the lead's br178 of 4:46 PM MT, Dec 10, 2026: "go on with the sweep as a second head of tests alone over faaff977, the Warlord and the Runner first; a hole that proves to be a fault of the game comes to me at once in one line with its place"; written 5:19 PM MT, Dec 10, 2026)
 
 ONE head over faaff97766dd709d8cea6fd282b73271c30e0e9c: tests alone and this record. No file of `src/` is
