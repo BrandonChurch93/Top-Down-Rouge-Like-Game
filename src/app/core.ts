@@ -900,7 +900,8 @@ export function createCore(options: CoreOptions): Core {
    * progress or deleting is disabled there"; "Losing the claim pauses the run and prevents any later change to
    * its shared profile, including a second settlement"). True while a ride of the profile stands on a page
    * whose profile is another page's: its Pause stands, Resume and Restart are dead (`RIDES_ON`), no resume
-   * reaches the rules by any way (`stepRules`), and Leave is its one way out, to Main, with nothing written.
+   * reaches the rules by any way (`stepRules`), and Leave is its one way out, to Main, with nothing written:
+   * AT ONCE, with no prompt asked (`leftAtOnce`; the lead's ruling sb47 of Dec 11, 2026, the keeper's row O2870).
    * So no ride of such a page reaches a result by play, and none says its gold is in the purse.
    * `cutOff`: the ride on hand stood while its profile was another page's. It is not the profile's ride any
    * more, whatever the page's standing later (H6: "After release or takeover reread storage before offering
@@ -910,6 +911,15 @@ export function createCore(options: CoreOptions): Core {
    */
   let cutOff = false;
   const rideHeld = (): boolean => sim !== null && ours && !playback && sim.state.run.end === null && (cutOff || readsOnly());
+  /**
+   * LEAVE ON THE PAUSE OF A PAGE THAT LOST THE CLAIM (the lead's ruling sb47 of Dec 11, 2026, 1:06 AM MT, the
+   * keeper's row O2870; exact rules l.129, H6): "LEAVE is live and leaves AT ONCE to the read-only Main: no
+   * prompt of End the run, no receipt, no word of gold kept, nothing settled, the ride dropped from this pages
+   * memory as today." Set by the press, where the ride is held (`rideHeld`); the ride is left at the next step
+   * (`stepRules`), as every ride of memory that is dropped is, with the rules told nothing and nothing written.
+   * No prompt opens, so no sound of one is asked.
+   */
+  let leftAtOnce = false;
   /**
    * The code the Settings' Export hands the page, or null where it hands none. The page that saves, or cannot
    * save: the account as it holds it (exact-rules l.131, H7). A page that reads only: nothing (l.129, H6,
@@ -1036,6 +1046,7 @@ export function createCore(options: CoreOptions): Core {
     sinceEnd = null;
     cutOff = false;
     returned = false;
+    leftAtOnce = false;
     riseSteps = null;
     chestLessonStood = false;
     slain = {};
@@ -1874,7 +1885,11 @@ export function createCore(options: CoreOptions): Core {
             return 'screen';
           }
           case 'run.pause.restart': sounds.app('panelOpens'); return send({ type: 'prompt', prompt: 'restart', answer: 'ask' });
-          case 'run.pause.leave': sounds.app('panelOpens'); return send({ type: 'prompt', prompt: 'leave', answer: 'ask' });
+          case 'run.pause.leave':
+            // The page that lost the claim asks nothing: it has nothing to save, to end or to keep (`leftAtOnce`).
+            if (rideHeld()) { leftAtOnce = true; return 'screen'; }
+            sounds.app('panelOpens');
+            return send({ type: 'prompt', prompt: 'leave', answer: 'ask' });
           default: return 'none';
         }
       }
@@ -2319,6 +2334,8 @@ export function createCore(options: CoreOptions): Core {
     }
     // Load saved was pressed over this ride (`returned`): it is dropped, with nothing settled and nothing written.
     if (returned) { returned = false; ours = false; leaveRun(); return false; }
+    // LEAVE was pressed on the Pause of a page that lost the claim (`leftAtOnce`): to Main, the same way.
+    if (leftAtOnce) { leftAtOnce = false; ours = false; leaveRun(); return false; }
     const state = sim.state;
     // The ride of a page that reads only is marked, and dropped when the profile is this page's again (`cutOff`).
     if (ours && !playback && state.run.end === null) {

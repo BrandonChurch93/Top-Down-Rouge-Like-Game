@@ -27,7 +27,8 @@
 // if a result stands on a page that reads only it does not say the gold is in the purse. Where RESUME takes no
 // press no result is reached and the guard holds by that (the scaffold builder's reading of 2:49 PM MT: no ride
 // of a page that reads only ends by play); it bites again if RESUME is ever let through.
-// LEAVE from that Pause, by Pause's own prompts (as tests/app/save-wiring.test.ts ends a run), goes to Main and
+// LEAVE from that Pause goes to Main at once, with no prompt of End the run asked, no receipt and nothing settled
+// (the lead's ruling sb47 of Dec 11, 2026, 1:06 AM MT, row O2870; before it, by Pause's own prompts), and
 // writes nothing, the store letter for letter; Main says the notice, and Take over there gives the page the
 // profile as the store holds it: the ride of memory is not resumed and no ride stands (H6: "reread storage
 // before offering Resume, and never merge two runs").
@@ -59,8 +60,13 @@ const RESUME = 'run.pause.resume';
 const RESTART = 'run.pause.restart';
 /** The line a result says of gold the store holds (src/data/text.json). */
 const BANKED = 'run.result.banked';
-/** Pause's own way out of a ride: Leave, End the run, its confirm (tests/app/save-wiring.test.ts, `endByPause`). */
-const LEAVE = ['run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
+/**
+ * The way out of the Pause of a page that lost the profile: LEAVE alone, at once, with no prompt asked (the lead's
+ * ruling sb47 of Dec 11, 2026, 1:06 AM MT, the keeper's row O2870; turned by the scaffold builder in the sha of
+ * its cure, with floor reader 6's yes. Before it: Leave, End the run, its confirm, as a page that holds its
+ * profile ends a ride, tests/app/save-wiring.test.ts `endByPause`).
+ */
+const LEAVE = ['run.pause.leave'];
 const MAIN = 'main_menu';
 /** The store, letter for letter (tests/app/save/tabs.test.ts has the same). */
 const whole = (kept: Map<string, string>): string[] => [...kept.entries()].map(([k, v]) => `${k}=${v}`).sort();

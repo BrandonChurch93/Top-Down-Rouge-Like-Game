@@ -40,6 +40,8 @@
 //   (c) 2 red in all four windows: LEAVE opens the Leave prompt (SAVE AND LEAVE dead, END THE RUN live), END THE
 //         RUN opens "END THE RUN?" with the line of gold kept, and only its confirm goes to Main;
 //   the rest green: plain tests, so a cure that moves the store, pays, or shuts the taker out is caught.
+// (c) 2 IS CURED (the scaffold builder, src/app/core.ts `leftAtOnce`, in the sha that made it a plain test and
+// took its row out): what is said of (c) 2 as OWED and red, above and below, is of the head before that cure.
 // Each red is an expected fail with its row in tests/tools/skips.list.ts. The cure of (c) 2 is the scaffold
 // builder's; the cure of (b) is the app builder's, with row O3019: the room under the banner is owed by the
 // composer of the panel (the lead's sb43 and his fr8r192 of Dec 11, 2026, 1:21 AM MT).
@@ -176,7 +178,7 @@ describe('row O2870: the Pause of a page that lost the profile to another page',
       expect(control(at.core, LEAVE)?.enabled).toBe(true);
     }, RIDES_LOOP_MS);
 
-    it.fails(`${window}: (c) 2 OWED: LEAVE leaves at once to the read-only Main: no prompt asked, no word of End the run or of gold kept`, async () => {
+    it(`${window}: (c) 2: LEAVE leaves at once to the read-only Main: no prompt asked, no word of End the run or of gold kept`, async () => {
       const at = await oldPause(window);
       expect(at.core.act(LEAVE)).not.toBe('none');
       at.core.step();

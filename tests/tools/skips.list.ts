@@ -394,6 +394,11 @@
 // row O3019 (the lead's fr8r192 of Dec 11, 2026, 1:21 AM MT: the room under the banner is owed by the composer of
 // the panel, his sb43). Each takes his mark and its row out in the sha of his cure.
 //
+// LIFTED (Dec 11, 2026, 1:51 AM MT, the scaffold builder, in the sha of the cure of O2870 (c), src/app/core.ts
+// `leftAtOnce`): the `it.fails` of (c) 2 of tests/app/old-tab-pause.test.ts is a plain test and its row is out:
+// LEAVE on the Pause of the page that lost the profile leaves at once to the read-only Main. One place, four
+// tests. The place of (b) stays, the app builder's.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -402,7 +407,6 @@ export const KEPT = [
   { file: 'tests/app/first-hand-lesson-windows.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2673 (${no}. ${cell}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'O2747 of the mappers\' list (KNOWN-ITEMS l.89 cannot hold by the shift alone: the cells the shift of O2673 cannot hold; the lead\'s ruling of Dec 10, 2026, 11:08 AM MT): a cell is lifted when the hand\'s composing gives the room (the composing of level_up.py carried into the build, not ordered) or when the planning carries a file that holds the plate (teach_second_hand_* with a tools\' plate); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/app/old-tab-pause.test.ts', how: 'it.fails', name: '${window}: (b) OWED: the banner stands outside the panel: its plate meets no piece of the panel\'s frame', owner: 'screens_app_builder', lifts: 'row O2870 (b), with row O3019: the room under the banner is owed by the composer of the Pause\'s panel (the lead\'s sb43 and fr8r192; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },
-  { file: 'tests/app/old-tab-pause.test.ts', how: 'it.fails', name: '${window}: (c) 2 OWED: LEAVE leaves at once to the read-only Main: no prompt asked, no word of End the run or of gold kept', owner: 'scaffold_builder', lifts: 'row O2870 (c): LEAVE on the Pause of the page that lost the profile goes at once to the read-only Main (exact rules H6, l.129); the cure takes the mark and the row out in its sha' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'asks for one picture at a time, the next only when the one before is with the encoder', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
