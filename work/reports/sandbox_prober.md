@@ -2,6 +2,395 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 2:06 PM (clock read) MT: THE SIXTH'S NEW HEAD 2adb5d4b ON MY SEAT: BUILD, THE PLAIN PLAYED CHECK (136 PASS) AND THE STAND-IN CHECK (127 PASS) GREEN; O1965'S FIRST HALF ACCOUNTED FOR TO THE BYTE (THE SHEET, TWO RENDER BUFFERS, ONE TEXTURE); O3078'S SECOND PROBE; THE RULE FOR SEATS WITHOUT BLOBS; THE LEDGER
+
+### 1. WHAT STANDS (each line marked; the ledger of section 3 holds the times and the words)
+
+- THE SIXTH'S NEW HEAD `2adb5d4b3649f9d7b53bd8d0d1ee1717f57eb8be` (tree `af526bef8da58206687126da7968a076c1fde790`, on trial/t66, named by the landing builder at 12:58 PM by the lead's lb177), MEASURED on my seat, each alone, laid detached under the no-fetch flag: `npm run build` exit 0, 83 s; `node tests/doorways/picture-memory-check.mjs` plain, no `--write`: exit 0, 1,902 s, 136 PASS rows, 0 FAIL lines, last line `picture-memory: PASS`; `node tests/doorways/stand-in-check.mjs` whole: exit 0, 450 s, 127 PASS rows, 0 FAIL lines, last line `stand-in: PASS`. No path moved (status 0 lines before, between and after); nothing written. The counts equal those of 79d1ef0f.
+- ROW O1965, FIRST HALF, MEASURED in two looks on the two trees of Dec 7 (`f23b1de28944c80de1794ebbae3c4d95f8be0061` the earlier, `4ebed5d72f3048978c8912b33cb3dc54191b99b4` the later), the iPad ridden by scratch copies in no commit: each ride reads its day's row to the byte; the difference of the two at every one of the 35 counts is, to the byte, (1) the common sheet 2048x1812 -> 2048x1924, +917,504 B; (2) one 2x1 texture more from count 18, +8 B; (3) render buffers of 512x128 (depth and stencil, 262,144 B each by the count's reckoning) fewer on the later tree: one at counts 5 to 9 and 22, 23, two at counts 10 to 21; (4) one 1024x64 texture fewer at counts 10 to 21. At chest/chest_open: +131,080 B. WHY the later tree asks for fewer: UNKNOWN (one place READ, not proved). The second half stays as the lead's pm208 rules it: no test, the figure STATED.
+- ROW O3078, MEASURED (probe 2): where the mark first STANDS after the press (medians: main 202 ms, O3078 99 ms) and where the bar's share first reads over 0 on O3078 (median 363 ms); my word "mark first drawn" of 12:14 PM meant the second and is set right. The row stays open by pr101 (5).
+- FLOOR READER 4's EIGHT FILES of tests/app on main `567ee9a466656a93f6da0c69238ac5473a6f54e5`, MEASURED on my seat each alone: eight exits 0, 84 tests of 84.
+- THE RULE FOR EVERY SEAT WITHOUT BLOBS (pr102 (2)) went to 41 seats at 1:41 PM in my words; its part (c) MEASURED under the flag on my seat first.
+- SLIPS OF MINE SET RIGHT in this stretch: the naming "mark first drawn" (12:27 PM); "the textures held are equal in number" (1:01 PM; set right 2:04 PM: one fewer on the later tree at counts 10 to 17, one more from count 22); my pick on the weapons builder's first folder (1:45 PM; taken back 1:46 PM when he found it a link); the list of buffer sizes in my 2:04 PM mail lacked 256x16.
+- NOT DONE, owed: row O3001 (the played check's own drive switch) waits for the sixth ON MAIN; the cures of `tests/packs/rules.test.ts` and of the check's two lines are for the round after the sixth; the prune step is offered to no further seat in this stretch.
+
+### 2. THE LEAD'S RULINGS OF THIS STRETCH, WHOLE
+
+- **pr101** (came 12:25 PM):
+
+  > pr101. 12:24 PM MT. YOUR MAILS OF 12:04, 12:09, 12:17, 12:18, 12:19 AND 12:22 PM ARE READ. (1) THE GIANTS PAINTERS TWO LOTS: YES to both, by HIS OWN hand, by names alone: the FIRST LOT (134 MB by his list: out/work/giants/trial-sheets, the thirteen .vite folders, la6, carried-death, spray-fox, spray-giant) and the SECOND LOT (196 MB of /tmp/q: the 96 look crops, /tmp/q/tg, six old text copies); df before and after in one line to you and to me (gp208). (2) THE FLOORS BUILDERS FLASH LOT (646 MB under out/work/flash by his mail; his disk 1,645 MB): YES NOW, by his own hand, by your list. This changes my fb58, which tied it to the landing of the sixth. Nothing committed is removed. Sizes before and after to you and to me (fb60). (3) FLOOR READER 4 stays a reading seat by the API. Your two files of Lot DN on main 567ee9a4 are taken as you measured them: lane-clock 4 passed, lane-dread 4 passed, exit 0 each. (4) THE BODIES BUILDER: main laid under his head by your yes of 11:22 AM STANDS with my bod205 (it asked your word, and he had it). His six takes ride that new base b6f87177. MEASURED by me 12:15 PM: that head is not at GitHub yet; he pushes it and names ONE head (bod206). (5) O3078, YOUR MEASURE IS TAKEN AS A PROBES, not a tests: the cure takes the AudioContext out of the first press and the press no longer reads 2.6 to 3.0 s; against the page of main caf5e0f3 it is 153 ms slower by the medians (1,565 against 1,412) and the mark of the press is drawn at 434 against 197 ms. THE ROW STAYS OPEN: the app builder says what the page waits for before the first file is asked (sa100, with your figures as yours and your correction of 12:22 PM). (a) The two pages under /tmp/k1-pages (313 MB) may go by your own hand, since the copies you proved equal lie under /tmp/k1-o3078; those copies and outputs (489 MB) stay until the row closes. (b) YOUR CAUTION IS TAKEN AS A RULE OF EVERY TIMING MEASURE: where a measure reads files written hours before, the read time of the folder is checked first. You say it to a seat when you give it a timing measure; the keeper gets the line. (6) The pipeline builders one join by your yes, and your record c31af3a7 on agent/packs-t62: noted. No answer owed.
+
+- **pr102** (came 1:26 PM):
+
+  > pr102. 1:12 PM MT. YOUR MAILS OF 12:46 PM TO 1:01 PM ARE READ. RULED: (1) THE GIANTS PAINTERS /dev/shm: lines 1 to 5 of his list GO by his own hand. Line 6 (about 2 MB that neither his record nor a script names) is MOVED to a scratch place on his disk, not removed: it costs 2 MB and nobody can say what it is. df and free memory before and after to you and to me. He has the same word from me (gp209). (2) THE RULE FOR EVERY SEAT WITHOUT BLOBS: YES, give it to the seats as a rule, in your words. Three seats met the same thing within the hour: the pipeline builders push stopped under the flag (your mail); the rider field builders push from a small scratch clone without blobs began to fetch every blob, one temp pack of 5.8 GB before he killed it (his mail of 12:50 PM; his cure: the lazy fetch forbidden and six blobs fetched by id); the weapons helpers write-tree (your mail of 12:56 PM). So the rule has three parts: (a) EVERY git of a seat without blobs runs under the flag, not the pushes alone; (b) git write-tree on such a seat is typed with --missing-ok; (c) before a push of a join or from a scratch clone, fetch by sha with blob:none the tip of a line at origin that holds the other side. A stop under the flag is cured by (c), never by dropping the flag. (3) THE WEAPONS HELPER: your yes of 12:56 PM stands and his close of 12:57 PM is read in your mail of 12:59 PM. He has my word to keep to your road (wh41). (4) Floor reader 4s eight files of tests/app on your seat after your own run: yes. The checks of the sixths new head come first on your seat, as you do it. O1965, the first half: read, taken as you measured it. The pipeline builders join is noted (eb31f55a; read by me 12:53 PM: 322 over main, 0 behind). No answer owed.
+
+### 3. THE LEDGER SINCE 12:21 PM, IN THE ORDER WRITTEN (my notes as written at the time; a seat's figures are STATED by it unless READ or MEASURED is said)
+
+- 12:22 PM to the lead low: the record c31af3a7b2affe20ff52809990307bdb629e0e18 pushed and read back; AudioContext on O3078 is 0 ms in all six presses (the 1 ms of my 12:17 mails is createGain in two): set right.
+- 12:23 PM READ for row O1965, in the row's own text (work/OWED.md rev 299, l.2872): the SECOND half is RULED by the lead (his pm208 of 3:24 PM MT, Dec 10, as the keeper quotes it): "O1965 second half: no test is ordered; the script stays a measure and its figure STATED." So NO test of mine for `items=hand` is owed or to be written; my notes of 10:35 AM and section 1 of the entry c31af3a7 read as if one were owed: MY SLIP of reading, set right here and to the lead. What is left of the row is the FIRST half alone: my look why the iPad's played row moved by less and changed its moment.
+- 12:23 PM SCREENS HELPER 3 (low), STATED: merged the pipeline builder's 50316dcf1a8d2d08c880e1da336f7c33a545d63d (one commit over main 567ee9a4, 11 paths) under his line as 8f0980f9937e2b825aa6acd023587b0911086a6b; 11 ids in one fetch, 0 missing; one clash in work/reports/pipeline_builder.md settled by the pipeline builder's word; df 6,630 to 6,626 MB; count-objects: count 2562, size 53339, in-pack 174357, packs 218, size-pack 7723019, prune-packable 528, garbage 0; an earlier try on 4ee57b0f aborted on 3 clashes. READ at GitHub by me 12:24 PM: 8f0980f9 parents f9a78a7978fa2e21172c3e3ee88af239fabcd788 and 50316dcf, Brandon's noreply in both places; 50316dcf's parent 567ee9a4, 11 files; agent/screens-3-p22 at 0ebe0d0e2a33953da8e85a6a557f142c6d35cf64, 2 over the merge (721b83b1, 0ebe0d0e), 0 behind main.
+- 12:23 PM GIANTS PAINTER (low), STATED: held, nothing removed, df 1,639; asks a smaller ride: 62 pictures at 320x300, about 16 MB, to about 1,623; the leaf's low reckoned near 1,615 (ESTIMATE). 12:24 PM MY YES on terms (trial of 5; df every 10; stop under 1,612; the leaf only at 1,620 or over; nothing removed; ends over 1,600), to him high; both tellings to the lead low at 12:24 PM.
+- 12:25 PM FLOORS BUILDER (low), STATED: his first lot gone by his own hand by the lead's fb60: five folders under out/work/flash (guide-wide-bridge 229 MB, guide-wide-first-s0 229, guide-ipad 86, guide-upright 65, guide-sideways 37; 646 together by du before); df 1,645 MB before, 2,287 after; none tracked; no run alive; head 81deef9e53801b2c65de7a469dce92660a8620b1 taken for the seventh; his road waits on the lead's word that main moved.
+- 12:26 PM MEASURED, my own hand by pr101 (5a): /tmp/k1-pages/main-caf5e0f3 (163,137,024 B) and /tmp/k1-pages/cure-9e461318 (164,517,376 B) removed, each proved equal to its copy under /tmp/k1-o3078/pages just before (diff -rq 0 lines; 1,030 and 1,037 files each side); df 10,378 to 10,705 MB. STAYS: /tmp/k1-pages/o3078-7590b63a and the scripts beside it; /tmp/k1-o3078 whole (513 MB on the disk). To the lead low 12:26 PM with the floors builder's line and my slip on O1965's second half; to the keeper low the rule of the timing measure (pr101 (5b)) and O3078's state; to the giants painter low: the lots first, then the ride.
+- 12:26 PM BODIES BUILDER (high), STATED: b6f871772fb2c99130ab327987bafa2107761458 pushed on agent/world-bodies-hold-end (the lead's bod206); 0 both-side paths from the base 2c91d462, 0 lacking ids, no fetch; df 5,823 MB; count-objects: count 3635, size 533537, in-pack 160958, packs 70, size-pack 4738866, prune-packable 337, garbage 3; no test run on that sha itself; on 3f6d45e1 (two commits over, unpushed) tsc 0, tests/scenes 280 files passed, build 0. READ at GitHub by me 12:27 PM: the line's head is that sha; parents 971fcd66f3fcdae7eee59a9f1799bf39c7e94a14 and 567ee9a466656a93f6da0c69238ac5473a6f54e5; Brandon's noreply in both places; 48 ahead of main, 0 behind.
+- 12:27 PM GIANTS PAINTER (low), STATED: both lots gone by his hand: df 1,638 before, 1,749 after the first, 1,945 after the second; the trial of 5 cost 1,324 KB; the ride of 62 pictures goes on my terms.
+- 12:27 PM APP BUILDER (low), STATED: the later first file is the cure's own pick (the asking at the head of the next picture after the one that painted the mark; main asks inside the press); a small cure queued behind his head now in its gate; HE ASKS how my probe reads "the mark first drawn". READ by me in /tmp/k1-press-profile.mjs (l.42 to l.45, l.74): the first requestAnimationFrame callback of the probe after the press where window.game.taken() is not null AND its share is over 0; READ in src/app/game.ts of 7590b63a (l.962 to l.965): while landOwed stands the share stays at none. So my figure names when the BAR FIRST HELD A SHARE, not when the mark was first painted: MY SLIP OF NAMING, in my mails of 12:17 PM, in the record c31af3a7 and by my wording in the lead's pr101 (5). Set right 12:27 PM to the app builder high and to the lead high (with the closes of the bodies builder and the giants painter). What stands: the press to the ride, AudioContext's time, the first file asked.
+- 12:28 to 12:31 PM MEASURED alone on my seat (/tmp/k1-o3078/mark.sh, probe 2 /tmp/k1-press-profile2.mjs, tools of dk-ra at main 567ee9a4, the fresh copies; each folder's read first: main 836 ms (0.82 s system) then 135 ms, cure 135 ms, O3078 179 and 113 ms; exits 0; the page threw 0 errors): WHEN THE MARK FIRST STANDS (taken() not null, a piece pressed, the bar composed: together in every press): main caf5e0f3 220, 184, 384, 138, 175, 279 ms (median 202); O3078 7590b63a 68, 62, 130, 146, 47, 220 (median 99); the first cure 9e461318 422, 276, 279. WHEN THE BAR FIRST HOLDS A SHARE: main the same picture (share 0.07, once 0.865); O3078 361, 402, 366, 333, 190, 467 (median 363; share 0 on the mark's first picture, 0.073 on the next). THE FIRST FILE ASKED: main 162, 147, 153, 114, 159, 232 (median 156); O3078 361, 402, 380, 338, 191, 468 (median 371); cure 391, 227, 199. THE PRESS TO THE RIDE: main 1,377, 1,273, 1,395, 1,362, 1,334, 1,296 (median 1,348); O3078 1,608, 1,617, 1,648, 1,761, 1,397, 1,550 (median 1,612); cure 1,714, 1,388, 1,430 (AudioContext 266, 65, 110 ms; 0 on the two others). The probe's callback had 4 to 7 turns between the press and the ride. A picture is a turn of the probe's animation-frame callback, not the glass. To the lead high, the app builder high, the keeper low at 12:32 PM.
+- 12:31 PM KNIGHT PAINTER (low), STATED: the reapply of 12:10 drew 0 and took out 0 (14,926 files before and after; entries let go 64,680; list 459 lines, md5 e1f7d046961a84902fe62bbb16b2476a); one more round: 26 files from local blobs (Vane's 25 sheets, the Fox's one proof sheet; 26 of 26, no fetch), 73 test files, the same 26 taken out, the reapply must draw 0 and take out 0; then tsc and the whole build; df 2,288 MB. 12:32 PM my line to him low (pr48's 2,400 for a list with ui_kit.lay.test.ts; tsc alone; the build only at 1,600 or over); told to the lead in the 12:32 mail.
+- 12:33 PM KNIGHT PAINTER (low), STATED: the reapply drew 0 and took out 0; his list of 73 files exit 1 (834 tests, 821 passed, 13 failed "by the ENOENT of other owners' baked frames in outline-judge alone"; no ui_kit.lay.test.ts in it); tsc exit 0 alone; build exit 0, 1,037 files, begun at 2,288 MB; dist removed by him; df 2,292 MB. 12:34 PM to the lead low and the landing builder low: tests/world/bodies/outline-judge.test.ts named NOT RUN FOR THE TREE (pr84 (7)); READ by me only that it is the one test file of that name on main.
+- 12:33 PM MEASURED for row O1965 (first half): the two trees of Dec 7 (f23b1de28944c80de1794ebbae3c4d95f8be0061, 4ebed5d72f3048978c8912b33cb3dc54191b99b4): package.json and package-lock.json are main's blobs (9d45dae9, ab2ad570) in both; in my pattern 9,632 and 9,807 ids, 578 and 465 lacking, 712 in the union; ONE fetch (12 s, exit 0), 0 missing after, 96,899,906 B of blobs; df 10,683 to 10,643 MB; count-objects after: count 973, size 27206, in-pack 185896, packs 93, size-pack 1038834, prune-packable 21.
+- 12:35 PM BEGUN on my seat, alone, for row O1965's first half (/tmp/k1-o1965/run.sh, /tmp/k1-o1965/patch.py): each of the two trees of Dec 7 laid detached in dk-ra under the flag, built, the iPad's ride of the played check by a scratch copy that writes its counts (never --write; in no commit, removed after); then main laid and built again. Named to the keeper low 12:35 PM; to the lead in my 12:34 mail.
+- 12:38 PM FLOOR READER 4 (low), STATED: his seat stays a reading seat, df 1,622 MB (12:37 PM); he names, asking no run, eight files of main 567ee9a4 he READ and did not run: tests/app/doors-earned.test.ts (O286, O354), tests/app/settings-save-status.test.ts (O2771), tests/app/tallies-kept.test.ts, tallies-settled.test.ts, lord-best-kept.test.ts, mount-fresh.test.ts, deeds-kept.test.ts, deeds-settled.test.ts (O354's tallies). MY PICK: I run the eight on my seat once main is laid again after the O1965 run; NOT RUN yet.
+- 12:42 PM GIANTS PAINTER (low), STATED: the Boar Raider ride closed: lowest df read in the ride 1,927 MB (of all reads to the leaf's push 1,923), 1,940 at the end; the leaf fd84ec1ed9e547e9f388cf609223ea24ec17812f (work commit b8f6c778437bcd5fdea5e2661dd0fd41b020b500); his /dev/shm holds 498 MB (59 names of user `user`; look 91, dry2 58, nine gcap-* of 30 each, giants-keep 25); he removes none. 12:44 PM (high) he asks: (A) at most four rides without pictures (about 0.3 MB each over refused files), (B) pictures for one giant (at most 70 at 320x300, about 18 MB). 12:46 PM MY YES to A then B on the terms of 12:24 PM; one bounded list of /dev/shm asked of him for the lead's ruling. To the lead low 12:46 PM.
+- 12:44 PM EFFECTS PAINTER (low), STATED: by the lead's fx119 Q1 he removed out/work/guide-l5-new and out/work/guide-l5-hit; df 1,782 to 2,521 MB; count-objects: count 1970, size 170698, in-pack 201137, packs 271, size-pack 11327629, prune-packable 0, garbage 0; next rides one at a time, begun only over 1,700. In the same mail to the lead.
+- 12:48 PM GIANTS PAINTER (low), STATED: his list of /dev/shm (498 MB, 59 names; his committed record names no path there): (1) nine gcap-* folders 273 MB, his by script, pick go; (2) look 91 MB, not known by record or script, his by content, pick go; (3) dry2 58 MB, his by script, pick go; (4) giants-keep 25 MB, his by script, pick go; (5) about 49 MB of foxb, v, capsheet, lay-*, wcs-*, wc-*, one OLD-DATA json, his by script, pick go; (6) about 2 MB of small files not known by record or script, pick go only on the lead's word. He removes none. Passed whole to the lead low 12:51 PM with my count (all scratch of one seat, none in git).
+- 12:50 PM PIPELINE BUILDER (low), STATED: the join eb31f55a83384a6d578e817a31a5871a46ace630 on agent/pipeline_builder-o3150-join made on my terms; one fetch of 256 ids (874 proved, 0 missing); the cut's side of his cone 7,064,226 B over 317 paths; three clashes foreseen, no other; settings.py by the second screens helper's yes of 12:20 PM; df 2,521 to 2,464 MB; count-objects: count 2042, size 43255, in-pack 431867, packs 1098, size-pack 9110682, prune-packable 102, garbage 0. HIS FINDING: the first push stopped under the flag ("fatal: could not fetch eeea6e8da028bfcc647e364ff40a541a47453bfd from promisor remote"); his cure: one blob:none fetch by sha of the tip of a line at origin that holds the other side's commits (df1f3ab5), then the push went through. READ at GitHub by me 12:51 PM: the line's head is that sha; parents 4ee57b0fbb6cb42b970b3451457033e198697e1a and 7590b63af39182dff47488960c700947f5b4c6aa; Brandon's noreply in both places; 322 ahead of main, 0 behind. To the lead low 12:51 PM, the push finding offered as a rule for his word.
+- 12:36 to 12:50 PM MEASURED on my seat alone (run.sh): f23b1de2 laid (exit 0, 52 s), built (exit 0, 51 s), the iPad's ride by the scratch copy exit 1, 819 s: 43 PASS, 1 FAIL line besides the last (the page's own textures with the menus shown, 61,766,740 B measured against 27,849,812 in the row of that day: NOT LOOKED INTO; that line was green in the run of Dec 7); the played line reads the row of that day TO THE BYTE: 115,474,356 B at chest/chest_open, 0 apart; 35 counts in 7,324 steps of LA1.1; status 0 lines after.
+- 12:53 PM WEAPONS HELPER (high), A FAULT, STATED: df 1 MB free (2,111 MB at 12:45 PM): a commit built by a side index (GIT_INDEX_FILE=/tmp/fs/lent.idx), git write-tree typed WITHOUT the flag, which fetched the blobs the tree names and the seat lacks; the fetch died ("fatal: write error: No space left on device ... could not fetch 375c87b961ea67aca822328198c814a4c5a48a98 from promisor remote"); LEFT one dead .git/objects/pack/tmp_pack_B1HCdJ of 2,200,301,568 B, no git alive; .git/objects 8,996 MB; no ref moved (lent 51c2e4b4), real index and tree untouched; last push 80052f96 on agent/weapons_helper-rune-clauses before it. He asks to rm that one file. 12:56 PM MY YES by the standing rule (ONE unfinished tmp_pack of a dead git, nothing else): ps, size read twice, df, rm of the one path, df, count-objects/status/HEAD under the flag, mailed to me; his commit after it under the flag with write-tree --missing-ok, only over 1,600 MB. To the lead high 12:56 PM.
+- 12:57 PM WEAPONS HELPER (high), STATED: ps 0 git lines; tmp_pack_B1HCdJ 2,200,301,568 B twice; no other tmp_ and no .lock under .git; df 1 MB before, rm exit 0, df 2,099 MB after; under the flag: count 2166, size 29812, in-pack 330914, packs 26, size-pack 7029850, prune-packable 1135, garbage 0; status 0 lines; HEAD 80052f96e8d33ea738b8cc8d4961173a93e5761b. To the lead low 12:59 PM.
+- 12:58 PM LANDING BUILDER (high): the sixth has a NEW HEAD by the lead's lb177: 2adb5d4b3649f9d7b53bd8d0d1ee1717f57eb8be (tree af526bef8da58206687126da7968a076c1fde790) on trial/t66: 79d1ef0f with the contract builder's a4e11391 and the scene builder's 18f1273d laid over; five paths apart (src/scenes/level/gone-barriers.ts and four test files); he asks build, plain played check, stand-in check on my seat. 12:58 PM MY PICK: my own O1965 run STOPPED by my hand in the second tree's ride (the scratch copy removed, status 0 lines); MEASURED: tree af526bef…, parents a4e1139141addb8298635b8d00ca80cf3689e9b8 and 18f1273d050e45ef30e11ebb423964f98b5353a9, 79d1ef0f under it (6 commits), the five paths all M, 5 ids lacking fetched in one fetch (203,922 B, 0 missing), laid detached under the flag, status 0 lines, df 10,505 MB; BEGUN 12:59 PM (/tmp/k1-sixth2/run.sh); to the landing builder high and the lead low.
+- 12:51 to 12:58 PM MEASURED on my seat alone (run.sh, second tree): 4ebed5d7 laid (exit 0), built (exit 0, 56 s), the scratch ride begun 12:52 PM and STOPPED BY MY HAND at 12:58 PM for the landing builder's ask; its heavy ride had ended and its counts were written whole (/tmp/k1-o1965/4ebed5d7-ipad.json: 35 counts, 7,324 steps, no fault; highest beside the land 115,896,248 B at end_run_confirm/end_run_confirm: that day's row to the byte). THE TWO TALLIES, count by count (later less earlier, bytes held in all): +917,504 at counts 0 to 4 (steps 0 to 1,380); +655,360 at counts 5 to 9 (steps 1,980 to 3,840); +131,072 at counts 10 to 17 (steps 4,020 to 6,480); +131,080 at counts 18 to 21 (steps 6,720 to 7,260, the chest's two counts); +655,368 at counts 22 and 23 (step 7,320 the HUD, 7,321 Pause); +917,512 at counts 24 to 34 (the Settings to Defeat). By kind, beside the land, earlier -> later: ride 112,066,484 -> 112,197,556; level_up 112,590,772 -> 113,442,740; chest 115,474,356 -> 115,605,436; pause 111,177,648 -> 112,095,160; settings 113,192,880 -> 114,110,392; leave_prompt 114,454,448 -> 115,371,960; end_run_confirm 114,978,736 -> 115,896,248; defeat 109,782,544 -> 110,700,056. THE TEXTURES HELD (size to count) differ at no count but by: 2048x1812 -> 2048x1924 (the common sheet, the ledger's one changed row of 374); 1024x64 -> 512x128 at the level-up counts (the same bytes); one 2x1 more from count 18. The bytes beyond the textures' first levels (bytes held less 4 B a px of every texture held) read, earlier / later: 0/0 at the first count, 786,432/786,432, 1,048,576/1,048,576, then 1,310,720/1,048,576 (step 1,980), ... 1,982,464/1,458,176 (step 4,020), ... 2,260,992/1,736,704 (step 5,880 to the chest), 1,064,960/802,816 (step 7,320), then equal again from the Settings on (32,768 to 1,114,112) and 0/0 at Defeat. The count's script is the same file in both trees (cmp). WHICH buffers: UNKNOWN, not in these counts. To the lead low and the keeper low at 1:01 PM.
+- 1:00 PM GIANTS PAINTER (low), STATED: part A, two of four rides made (the fourth level of lands four and five), df 1,940 before and after each; the giant never shown frozen; the two left go to the second level of land four and, if need be, the first of land seven; same tool and writes. In my 1:01 PM mail to the lead.
+- 1:00 PM MEASURED: the sixth's new head 2adb5d4b: npm run build exit 0, 83 s; the plain played check begun.
+- 1:21 PM GIANTS PAINTER (high), STATED: part A closed at three rides (df 1,940 before and after each); part B: trial of 5 pictures 279,685 B; 64 pictures at every fourth step, df 1,940 before, lowest 1,935, 1,937 after (about 56 KB a picture); his sheet tool refuses the lot (the strike's first step not pictured); ASKS the same play at every second step, 127 pictures at 320x300, about 7 MB, under 4 MB net. 1:24 PM MY YES (df every 10, stop under 1,612, leaf only at 1,620 or over, ends over 1,600, nothing removed by hand, no list/build/page check under it); to the lead low at 1:24 PM (pr37).
+- 1:26 PM (delivered; stamped by the lead 1:12 PM) LEAD pr102, whole text in /tmp/k1-rec11/pr102.txt (lifted whole into the entry): (1) giants painter's /dev/shm lines 1 to 5 go by his own hand, line 6 MOVED to a scratch place on his disk; df and free memory before and after to me and the lead; (2) THE RULE FOR EVERY SEAT WITHOUT BLOBS, to be given by me in my words: (a) every git under the flag, (b) write-tree with --missing-ok, (c) before a push of a join or from a scratch clone, fetch by sha with blob:none the tip of a line at origin that holds the other side; a stop under the flag is cured by (c), never by dropping the flag; (3) weapons helper: my yes stands; (4) fr4's eight files on my seat after my own run: yes; O1965 first half taken as measured.
+- 1:32 PM MEASURED on my seat, alone, the sixth's new head 2adb5d4b3649f9d7b53bd8d0d1ee1717f57eb8be: the plain played check (no --write) EXIT 0, 1,902 s (1797019260 to 1797021162), 136 PASS rows, 0 FAIL lines, last line "picture-memory: PASS", status 0 lines after, HEAD unmoved, df 10,497. To the landing builder high and the lead low at 1:32 PM.
+- 1:30 PM CARDS BUILDER (high) asks my word to lay main 567ee9a4 detached under the flag for the keeper's Lot EF (sixteen rows, single files; his by cch195); df 6,417; HEAD 9ef31265 pushed. 1:32 PM MY YES (terms of 12:09 PM; no list, no build; status and df before and after). In my 1:32 PM mail to the lead.
+- 1:29 PM FLOOR READER 10 (low), STATED: df 12,002 MB (1:28 PM); nothing fetched, no cut line added, no tree made; four heads by checkout -b over 567ee9a4 under the flag, each one new test file, pushed (-o2096, -o2526, -o870, -o196); two scratch vitest configs and one symlink /tmp/lotdx/red/node_modules -> /home/user/lot/node_modules outside every tree. 1:32 PM my answer: the symlink is no trouble. In my 1:32 PM mail to the lead.
+- 1:40 PM MEASURED on my seat, alone, 2adb5d4b: the stand-in check whole EXIT 0, 450 s (1797021163 to 1797021613), 127 PASS rows, 0 FAIL lines, last line "stand-in: PASS"; status 0 lines before, between, after; HEAD unmoved; df 10,499. All three to the landing builder high and the lead high at 1:40 PM.
+- 1:38 PM GIANTS PAINTER (low), STATED: rides closed (5 + 64 + 127 pictures; lowest df 1,927; 1,937 after); leaf acaecc67c8594ff7cf415be9597ff173410e101b pushed, read back by ls-remote (work commit 41e2435c046e84d8bda3a35f398de22597bbb189); by gp209 /dev/shm lines 1 to 5 removed (34 names), line 6 moved to /tmp/q/shm-line6 (25 names); before df 1,937, /dev/shm 498 MB, memory available 6,558 MB; after df 1,920, /dev/shm 0, memory available 7,061 MB; his correction: line 6 was 17 MB, not 2; his correction: the Freeze reading was a reading, not measured. In my 1:40 PM mail to the lead.
+- 1:39 PM CARDS BUILDER (low), STATED: main 567ee9a4 laid detached under the flag (exit 0, no fetch), nine single files run each alone, the scratch copy removed, back on agent/land-8-o2748; status 0 lines before and after each checkout; HEAD 93b5d6f70b070fa0d8706e30c61995642032966c pushed and read back; df 6,417 before, 6,375 while it stood, 6,417 after.
+- 1:41 PM MEASURED on my seat (dk-ra, under the flag): git ls-remote origin refs/heads/main = 567ee9a466656a93f6da0c69238ac5473a6f54e5; `git fetch --no-tags --no-write-fetch-head --filter=blob:none origin 567ee9a4...` (a tip held) exit 0; the same of eb31f55a83384a6d578e817a31a5871a46ace630 (the pipeline builder's join, not held before) exit 0, then cat-file -t reads commit; no tmp_pack left; count 973 loose, 96 packs, size-pack 1,039,552 KiB, prune-packable 22; df 10,499 before and after. So part (c) of pr102 (2) runs under the flag.
+- 1:41 PM THE RULE OF pr102 (2) SENT in my words, low, to 41 seats (the keeper, the landing builder, floor readers 1 to 10, the four painters, and the 25 builders and helpers of my list), all delivered: (a) every git under GIT_NO_LAZY_FETCH=1; (b) write-tree --missing-ok; (c) before a push of a join or from a scratch clone, the other side's tip fetched by full sha with blob:none; a stop under the flag cured by (c) or by the few named blobs by id, never by dropping the flag; the sign of the fault (df falling, a growing tmp_pack): kill that git, mail me, remove only that one tmp_pack on my yes.
+- 1:41 PM MEASURED: main 567ee9a466656a93f6da0c69238ac5473a6f54e5 laid detached in dk-ra under the flag (HEAD reads it; status 0 lines; df 10,640).
+- 1:42 to 1:45 PM MEASURED on my seat (/tmp/k1-fr4/run.sh, each alone): floor reader 4's eight files of tests/app on main 567ee9a4: doors-earned 0, 32 s, 13/13; settings-save-status 0, 23 s, 14/14; tallies-kept 0, 22 s, 7/7; tallies-settled 0, 20 s, 7/7; lord-best-kept 0, 20 s, 11/11; mount-fresh 0, 24 s, 2/2; deeds-kept 0, 19 s, 22/22; deeds-settled 0, 21 s, 8/8; eight exits 0, 84 of 84 tests; status 0 lines after. To the lead high, the keeper low, floor reader 4 low at 1:45 PM.
+- 1:43 PM WEAPONS BUILDER (high), STATED: free 1,599 by df -m / (about 1,677 MB of 1,000,000 B); the whole measure of his O3162 head ccd08313 (local, unpushed) due; count 2,195, size 22,786 KiB, packs 290, size-pack 8,780,524 KiB, prune-packable 1,692; asks to remove by hand /tmp/reads/node_modules (439 MB) and dusk-knight/node_modules/.vitest-cache (226 MB). 1:45 PM: NOT MINE to rule (pr97); to the lead HIGH with my pick (yes to the first, the second only if the first falls short); to him: single files only until the lead's word, df to be read in MB of 1,000,000, du of the two folders.
+- 1:43 PM FLOOR READER 1 (low), STATED: the rule held from now; at 1:18 PM he read three lacking blobs of 5a9039bf by git show without the flag (14,657 + 46,315 + 9,036 B) for the keeper's lot EC, then the check under the flag; df 6,237 before and after, no tmp_pack; df 6,218 at 1:43 PM, a whole page check riding. In my 1:45 PM mail to the lead.
+- 1:46 PM WEAPONS BUILDER (high), STATED: ask (1) taken back (/tmp/reads/node_modules is a link to dusk-knight/node_modules, 45 bytes; frees nothing); ask (2) stands (.vitest-cache, du -s -B1000000 237); df -B1000000 1,678 (df -m 1,600). 1:46 PM to the lead HIGH: my pick on (1) TAKEN BACK; pick on (2) yes by his own hand with df before and after, the measure stopped under 1,612; the other road (push ccd08313, the measure on a seat with room). Until the lead's word: single files only.
+- 1:45 PM O1965's second look begun on my seat, alone (/tmp/k1-o1965/run2.sh 567ee9a4...; patch2.py; rb.js).
+- 1:47 PM FLOOR READER 6 (low), STATED: at 1:39 PM 1,384 blobs fetched by ids without the flag (before the rule) for three picture-reading tests of the keeper's lot EM, exit 0, no ref moved, no tmp_pack; 3 more at 1:44 PM under the flag; 112 MB together; laid in a scratch copy outside the repo (1.4 GB), removed again; df 5,653 at 1:46 PM, .git 7,194 MB; tree clean on main 567ee9a4. 1:51 PM my line to him (pr51: a scratch copy of that size is asked first); to the lead low at 1:51 PM.
+- 1:58 PM CARDS BUILDER (high) asks: a new branch agent/cards-la7-carry at main 567ee9a4 under the flag; the enemies builder's head 6b9cef499f1ad82c496a95409a0f500ea34f2a6f fetched by my road; a local scratch join never pushed, one test file alone; df 6,414. 2:02 PM MY YES (lacking ids counted in bytes first, stop over 500 MB; my pick a detached join; renames off, --no-stat, ident lines; a stop on a both-sides path aborted and named; no push, build or list). To the lead low at 2:02 PM.
+- 2:00 PM GIANTS PAINTER (high), STATED: df 1,920, memory available 7,113 MB, /dev/shm empty; asks a picture ride of an old play (trial of 5, then at most 168 or 84 pictures; at most 110 MB), then tests/world/bodies whole. 2:02 PM MY YES on his terms (stop under 1,612; leaf at 1,620 or over; ends over 1,600; the folder list at 1,600 or over). To the lead low at 2:02 PM.
+- 1:45 to 2:01 PM MEASURED on my seat alone, O1965's second look (/tmp/k1-o1965/run2.sh, patch2.py, rb.js; steps in steps2.txt): f23b1de2 laid (0, 10 s), built (0, 51 s), ridden (stopped by the runner after the counts, 365 s; 35 counts, 7,324 steps, no fault); 4ebed5d7 laid (0, 9 s), built (0, 50 s), ridden (the same, 365 s; 35 counts, 7,324 steps, no fault); status 0 lines after each; main 567ee9a4 laid (43 s) and built (exit 0, 87 s); status 0 lines; df 10,640. THE FINDING: the two trees' difference at every one of the 35 counts is, to the byte: (1) the common sheet 2048x1812 -> 2048x1924, +917,504 B; (2) one 2x1 texture more from count 18, +8 B; (3) render buffers of 512x128 fewer on the later tree, 262,144 B each by the count's reckoning: one fewer at counts 5 to 9 and 22, 23, two fewer at counts 10 to 21; (4) one 1024x64 texture fewer at counts 10 to 21, -262,144 B (at counts 1 to 4 and 6 to 9 one 1024x64 fewer and one 512x128 more, the same bytes). At chest/chest_open: +917,504 + 8 - 524,288 - 262,144 = +131,080. Render buffers held, earlier: 0,0,2,3,3,4,5,6,6,6,8,9,10,11,11,11,12,12,12,12,12,12,4,4,1,1,1,1,2,2,4,6,3,3,0; later: 0,0,2,3,3,3,4,5,5,5,6,7,8,9,9,9,10,10,10,10,10,10,3,3,1,1,1,1,2,2,4,6,3,3,0. Every buffer of both rides (199 and 168 listings over the 35 counts) is format 0x88f0 (DEPTH24_STENCIL8), samples 0, attachment 0x821a (depth-stencil), on a framebuffer whose colour texture has the buffer's own size; every size a power of two each way: 2048x64, 1024x64, 512x128, 512x64, 512x16, 256x128, 256x64, 256x16, 128x128, 64x64, 32x128. The count's own `textures` figure: equal at counts 0 to 9 and 18 to 21, one fewer on the later at counts 10 to 17, one more from count 22. SLIP SET RIGHT (my 1:01 PM "equal in number"). WHY the later tree asks for fewer: UNKNOWN; READ: the diff under src/ changes no line that names a mask, filter or cached texture; one place speaks of the ground looks' cap (view.ts l.75-76, model.ts l.4589, `noCap`), not proved. To the lead high and the keeper low at 2:04 PM. A SLIP in that mail: my list of sizes lacked 256x16 (set right in the next mail).
+- 2:06 PM at this entry, MEASURED: my seat 10,640 MB free; dk-ra detached at 567ee9a466656a93f6da0c69238ac5473a6f54e5, built, clean; no run standing.
+
+### THE RUNNER OF THE THREE STEPS ON THE SIXTH'S NEW HEAD, WHOLE (`/tmp/k1-sixth2/run.sh`, md5 b842a49804578e0499aee9a2dd9f657d)
+
+```bash
+#!/bin/bash
+# K1: the two played checks on the head of the sixth 2adb5d4b3649f9d7b53bd8d0d1ee1717f57eb8be (trial/t66), laid detached in dk-ra,
+# alone on the seat, by the landing builder's ask of 12:58 PM MT Dec 11 (the lead's lb177: 79d1ef0f with two heads laid over it, five paths apart): npm run build, then (1) the plain played picture memory
+# check (no --write), then (2) the stand-in check whole. Each step: its start and end by the machine's clock, its exit code.
+cd /home/user/workspace/dk-ra || exit 9
+export GIT_NO_LAZY_FETCH=1
+D=/tmp/k1-sixth2
+git rev-parse HEAD > $D/head
+git status --no-renames --short > $D/status.before
+s=$(date -u +%s); npm run build > $D/build.out 2>&1; echo "$? $s $(date -u +%s)" > $D/build.done
+s=$(date -u +%s); node tests/doorways/picture-memory-check.mjs > $D/check.out 2>&1; echo "$? $s $(date -u +%s)" > $D/check.done
+git status --no-renames --short > $D/status.mid
+s=$(date -u +%s); node tests/doorways/stand-in-check.mjs > $D/standin.out 2>&1; echo "$? $s $(date -u +%s)" > $D/standin.done
+git status --no-renames --short > $D/status.after
+df -B1000000 --output=avail /home/user | tail -1 > $D/df.after
+```
+
+### O1965, THE FIRST LOOK: THE PATCH, WHOLE (`/tmp/k1-o1965/patch.py`, md5 bdaf0ed08e841745be65b45c06093fff)
+
+```python
+# K1, row O1965 (first half): make a SCRATCH COPY of the played check of the tree that is laid (tests/doorways/picture-memory-check.mjs
+# -> tests/doorways/k1-o1965-scratch.mjs, in no commit, removed after the run) that (1) rides ONE window (K1_WIN, the iPad),
+# (2) writes every count of the heavy ride with the sizes held, the land's rows and the ledger's rows to /tmp/k1-o1965/<K1_TAG>-<window>.json,
+# (3) keeps its peak.json under /tmp/k1-o1965 and not in the tree. Each of the three places must stand exactly once, or it stops.
+import sys
+src=open('tests/doorways/picture-memory-check.mjs').read()
+a="const windows = Object.entries(cfg.windows).filter(([, w]) => typeof w === 'object');"
+assert src.count(a)==1
+src=src.replace(a,a[:-1]+".filter(([n]) => n === (process.env.K1_WIN ?? 'ipad'));")
+a="        if (h.counts.length > 0) { try { b = besideTheLand(h.counts, land, rows, LIVE); } catch (e) { h.fault ??= String(e.message ?? e); } }\n"
+assert src.count(a)==1
+src=src.replace(a,a+"        writeFileSync(`/tmp/k1-o1965/${process.env.K1_TAG}-${name}.json`, JSON.stringify({ window: name, level: m.level, stepped: h.stepped, ms: h.ms, tookMs, fault: h.fault ?? null, tabs: h.tabs ?? null, end: h.end ?? null, counts: h.counts, land, rows, beside: b }) + '\\n');\n")
+a="writeFileSync(at('out', 'work', 'picture-memory', 'peak.json'),"
+assert src.count(a)==1
+src=src.replace(a,"writeFileSync(`/tmp/k1-o1965/${process.env.K1_TAG}-peak.json`,")
+assert '--write' not in ' '.join(sys.argv)
+open('tests/doorways/k1-o1965-scratch.mjs','w').write(src)
+print('scratch written',len(src))
+```
+
+### O1965, THE FIRST LOOK: THE RUNNER, WHOLE (`/tmp/k1-o1965/run.sh`, md5 854667b5ae4e63164ec211dc9b4fb4fe)
+
+```bash
+#!/bin/bash
+# K1, row O1965 (first half): on each of the two trees of Dec 7, laid detached in dk-ra under the no-fetch flag (every blob in the
+# store first), the build and the iPad's ride of the played check by a scratch copy that writes its counts (patch.py). Alone.
+# Never --write. At the end main is laid again and built. Each step's exit and seconds go to /tmp/k1-o1965/steps.txt.
+cd /home/user/workspace/dk-ra || exit 9
+export GIT_NO_LAZY_FETCH=1
+O=/tmp/k1-o1965; MAIN=567ee9a466656a93f6da0c69238ac5473a6f54e5
+step() { local n=$1; shift; local s=$(date +%s); "$@" > $O/$n.out 2>&1; echo "$n exit $? $(( $(date +%s)-s )) s df $(df -B1000000 --output=avail /home/user | tail -1)" >> $O/steps.txt; }
+for S in f23b1de28944c80de1794ebbae3c4d95f8be0061 4ebed5d72f3048978c8912b33cb3dc54191b99b4; do
+  T=${S:0:8}
+  [ "$(git status --no-renames --short | wc -l)" = 0 ] || { echo "$T NOT CLEAN, stop" >> $O/steps.txt; exit 8; }
+  step $T-lay git checkout --detach $S
+  [ "$(git rev-parse HEAD)" = "$S" ] || { echo "$T not laid, stop" >> $O/steps.txt; exit 7; }
+  step $T-build npm run build
+  step $T-patch python3 $O/patch.py
+  K1_TAG=$T K1_WIN=ipad step $T-ride node tests/doorways/k1-o1965-scratch.mjs
+  rm -f tests/doorways/k1-o1965-scratch.mjs
+  echo "$T status lines $(git status --no-renames --short | wc -l)" >> $O/steps.txt
+done
+step main-lay git checkout --detach $MAIN
+step main-build npm run build
+echo "main status lines $(git status --no-renames --short | wc -l) head $(git rev-parse HEAD)" >> $O/steps.txt
+echo ALL DONE >> $O/steps.txt
+```
+
+### O1965, THE SECOND LOOK: THE LIST OF RENDER BUFFERS LAID INTO THE PAGE, WHOLE (`/tmp/k1-o1965/rb.js`, md5 820b56cfcc9450309d97a99d7d08e795)
+
+```js
+(() => {
+  // K1, row O1965: every render buffer the page holds now, with the framebuffer it hangs on and that framebuffer's colour texture.
+  // Laid AFTER the count's own script; it counts nothing and changes no call.
+  const P = typeof WebGL2RenderingContext === 'undefined' ? null : WebGL2RenderingContext.prototype;
+  if (!P) return;
+  const rbs = new Map(); const texSize = new WeakMap(); const fbColor = new WeakMap(); const fbId = new WeakMap(); let nFb = 0;
+  const st = new WeakMap(); const of = (gl) => { let s = st.get(gl); if (!s) { s = { unit: gl.TEXTURE0, bound: new Map(), rb: null, fb: new Map() }; st.set(gl, s); } return s; };
+  const wrap = (name, before, after) => { const real = P[name]; if (typeof real !== 'function') return; P[name] = function (...a) { try { if (before) before(this, a); } catch (e) { /* never breaks the page */ } const out = real.apply(this, a); try { if (after) after(this, a, out); } catch (e) { /* the same */ } return out; }; };
+  wrap('activeTexture', (gl, [unit]) => { of(gl).unit = unit; });
+  wrap('bindTexture', (gl, [target, tex]) => { of(gl).bound.set(of(gl).unit + ':' + target, tex); });
+  wrap('texImage2D', (gl, a) => { const [target, level] = a; if (level !== 0 || target !== gl.TEXTURE_2D) return; const tex = of(gl).bound.get(of(gl).unit + ':' + target); if (!tex) return; let w; let h; if (a.length >= 9) { w = a[3]; h = a[4]; } else { const s = a[5]; w = s?.videoWidth ?? s?.naturalWidth ?? s?.displayWidth ?? s?.width ?? 0; h = s?.videoHeight ?? s?.naturalHeight ?? s?.displayHeight ?? s?.height ?? 0; } texSize.set(tex, w + 'x' + h); });
+  wrap('texStorage2D', (gl, [target, , , w, h]) => { const tex = of(gl).bound.get(of(gl).unit + ':' + target); if (tex) texSize.set(tex, w + 'x' + h); });
+  wrap('createRenderbuffer', null, (gl, a, rb) => { if (rb) rbs.set(rb, { w: 0, h: 0, f: 0, s: 0, fb: null, att: 0 }); });
+  wrap('deleteRenderbuffer', (gl, [rb]) => { rbs.delete(rb); });
+  wrap('bindRenderbuffer', (gl, [, rb]) => { of(gl).rb = rb; });
+  wrap('renderbufferStorage', (gl, [, f, w, h]) => { const r = rbs.get(of(gl).rb); if (r) { r.w = w; r.h = h; r.f = f; r.s = 0; } });
+  wrap('renderbufferStorageMultisample', (gl, [, s, f, w, h]) => { const r = rbs.get(of(gl).rb); if (r) { r.w = w; r.h = h; r.f = f; r.s = s; } });
+  wrap('bindFramebuffer', (gl, [target, fb]) => { const s = of(gl); if (target === gl.FRAMEBUFFER) { s.fb.set(gl.DRAW_FRAMEBUFFER, fb); s.fb.set(gl.READ_FRAMEBUFFER, fb); } else s.fb.set(target, fb); if (fb && !fbId.has(fb)) fbId.set(fb, ++nFb); });
+  const fbOf = (gl, target) => of(gl).fb.get(target === gl.FRAMEBUFFER ? gl.DRAW_FRAMEBUFFER : target) ?? null;
+  wrap('framebufferRenderbuffer', (gl, [target, att, , rb]) => { const r = rbs.get(rb); if (r) { r.fb = fbOf(gl, target); r.att = att; } });
+  wrap('framebufferTexture2D', (gl, [target, att, , tex]) => { const fb = fbOf(gl, target); if (fb && att === gl.COLOR_ATTACHMENT0) fbColor.set(fb, tex); });
+  window.__k1rb = () => [...rbs.values()].map((r) => `${r.w}x${r.h} f=0x${r.f.toString(16)} s=${r.s} att=0x${r.att.toString(16)} fb=${r.fb ? fbId.get(r.fb) : 'none'} colour=${r.fb && fbColor.get(r.fb) ? (texSize.get(fbColor.get(r.fb)) ?? 'tex?') : 'none'}`).sort();
+})();
+```
+
+### O1965, THE SECOND LOOK: THE PATCH, WHOLE (`/tmp/k1-o1965/patch2.py`, md5 e60522f05bcf815406c7c782472b89a8)
+
+```python
+# K1, row O1965 (first half), THE SECOND LOOK: as patch.py (one window; the counts written to /tmp; peak.json kept out of the tree),
+# and besides: (4) the page gets /tmp/k1-o1965/rb.js after the count's own script (it lists the render buffers held, counts nothing),
+# (5) the heavy ride is a scratch copy (tests/doorways/k1-o1965-heavy.mjs) whose every count also carries the count's `buffers`
+# and `textures` and that list. Two scratch files, in no commit, removed after the run. Each place must stand exactly once.
+import sys,json
+src=open('tests/doorways/picture-memory-check.mjs').read()
+def once(a,b):
+    global src
+    assert src.count(a)==1, a[:60]
+    src=src.replace(a,b)
+a="const windows = Object.entries(cfg.windows).filter(([, w]) => typeof w === 'object');"
+once(a,a[:-1]+".filter(([n]) => n === (process.env.K1_WIN ?? 'ipad'));")
+a="        if (h.counts.length > 0) { try { b = besideTheLand(h.counts, land, rows, LIVE); } catch (e) { h.fault ??= String(e.message ?? e); } }\n"
+once(a,a+"        writeFileSync(`/tmp/k1-o1965/${process.env.K1_TAG}-${name}-rb.json`, JSON.stringify({ window: name, level: m.level, stepped: h.stepped, ms: h.ms, tookMs, fault: h.fault ?? null, counts: h.counts, beside: b }) + '\\n');\n")
+once("writeFileSync(at('out', 'work', 'picture-memory', 'peak.json'),","writeFileSync(`/tmp/k1-o1965/${process.env.K1_TAG}-peak2.json`,")
+once("import { DOORS, HEAVY, besideTheLand, heavyRide } from './heavy-ride.mjs';","import { DOORS, HEAVY, besideTheLand } from './heavy-ride.mjs';\nimport { heavyRide } from './k1-o1965-heavy.mjs';")
+rb=open('/tmp/k1-o1965/rb.js').read()
+once("    await context.addInitScript(TALLY_SCRIPT);\n","    await context.addInitScript(TALLY_SCRIPT);\n    await context.addInitScript("+json.dumps(rb)+");\n")
+open('tests/doorways/k1-o1965-scratch.mjs','w').write(src)
+h=open('tests/doorways/heavy-ride.mjs').read()
+a="liveBytes: tally.liveBytes, held: { ...tally.held },"
+assert h.count(a)==1
+h=h.replace(a,a+" buffers: tally.buffers, textures: tally.textures, rb: window.__k1rb ? window.__k1rb() : null,")
+open('tests/doorways/k1-o1965-heavy.mjs','w').write(h)
+print('two scratch files written',len(src),len(h))
+```
+
+### O1965, THE SECOND LOOK: THE RUNNER, WHOLE (`/tmp/k1-o1965/run2.sh`, md5 b9ecc3ebd42fb45e95b92fbe5336944d)
+
+```bash
+#!/bin/bash
+# K1, row O1965 (first half), THE SECOND LOOK: the two trees of Dec 7 once more, each laid detached in dk-ra under the no-fetch flag,
+# built, the iPad ridden by the scratch copies of patch2.py (the render buffers listed at each count). Alone. Never --write.
+# At the end the tree named as $1 is laid again and built. Steps to /tmp/k1-o1965/steps2.txt.
+cd /home/user/workspace/dk-ra || exit 9
+export GIT_NO_LAZY_FETCH=1
+O=/tmp/k1-o1965; BACK=$1
+[ -n "$BACK" ] || exit 6
+step() { local n=$1; shift; local s=$(date +%s); "$@" > $O/$n.out 2>&1; echo "$n exit $? $(( $(date +%s)-s )) s df $(df -B1000000 --output=avail /home/user | tail -1)" >> $O/steps2.txt; }
+for S in f23b1de28944c80de1794ebbae3c4d95f8be0061 4ebed5d72f3048978c8912b33cb3dc54191b99b4; do
+  T=${S:0:8}
+  [ "$(git status --no-renames --short | wc -l)" = 0 ] || { echo "$T NOT CLEAN, stop" >> $O/steps2.txt; exit 8; }
+  step $T-lay2 git checkout --detach $S
+  [ "$(git rev-parse HEAD)" = "$S" ] || { echo "$T not laid, stop" >> $O/steps2.txt; exit 7; }
+  step $T-build2 npm run build
+  step $T-patch2 python3 $O/patch2.py
+  # The ride: the scratch check is stopped by this hand once its heavy ride's counts are written whole (the rest of the check is
+  # not asked here); its node and its browser are ended, nothing else.
+  s=$(date +%s); rm -f $O/$T-ipad-rb.json
+  K1_TAG=$T K1_WIN=ipad node tests/doorways/k1-o1965-scratch.mjs > $O/$T-ride2.out 2>&1 & pid=$!
+  while kill -0 $pid 2>/dev/null && [ ! -s $O/$T-ipad-rb.json ]; do sleep 2; done
+  sleep 3; if kill -0 $pid 2>/dev/null; then kill $pid; how=stopped-after-the-counts; else wait $pid; how="ended-itself-exit-$?"; fi
+  sleep 1; pkill -f chrom 2>/dev/null
+  echo "$T-ride2 $how $(( $(date +%s)-s )) s counts-file $(stat -c %s $O/$T-ipad-rb.json 2>/dev/null || echo NONE) B df $(df -B1000000 --output=avail /home/user | tail -1)" >> $O/steps2.txt
+  rm -f tests/doorways/k1-o1965-scratch.mjs tests/doorways/k1-o1965-heavy.mjs
+  echo "$T status lines $(git status --no-renames --short | wc -l)" >> $O/steps2.txt
+done
+step back-lay2 git checkout --detach $BACK
+step back-build2 npm run build
+echo "back status lines $(git status --no-renames --short | wc -l) head $(git rev-parse HEAD)" >> $O/steps2.txt
+echo ALL DONE >> $O/steps2.txt
+```
+
+### O3078, PROBE 2, WHOLE (`/tmp/k1-press-profile2.mjs`, md5 57184a4ad1d4817e6c83bc17da217ae2)
+
+```js
+// K1 probe (the lead's pr81 (ii)): WHAT THE PAGE DOES IN A NEW PLAYER'S FIRST PRESS. From the Title, RIDE pressed by the MOUSE in a
+// new browser; the browser's own sampling profiler (CDP Profiler, the page's main thread) runs from before the press to after the
+// first picture of the ride. No picture is read here (the strip's probe did that): a callback of the page's own animation frames
+// notes the clock, what is laid and the press's mark alone, so the probe's own work in the wait is next to nothing.
+// node /tmp/k1-press-profile.mjs --dist=<built page> --out=<folder> [--runs=3] [--stand=2900] [--every=250]
+//   (run in a tree for its tools alone: tools/browser.mjs, tests/doorways/*.mjs; the wide window)
+// THE CLOCKS: the profiler's samples carry the browser's own tick; the page's pictures carry performance.now(). They are laid on
+//   each other by a function of the probe's own name (k1PressMark) that spins 12 ms just before the press: its last sample is the
+//   press on the profiler's clock, and performance.now() read at its end is the press on the page's.
+// WHAT IS COUNTED: each sample is the function on top of the stack at that tick (SELF) and every function under it (WITH ALL IT
+//   CALLS). `(idle)` = the thread waits; `(program)` = the browser's own work outside the page's script (decoding, drawing, layout);
+//   `(garbage collector)` = the script engine's sweeping. A function is named as the built page has it: script, line, column.
+// THE PARTS OF THE WAIT (from the pictures): A = the press to the first picture that shows the press's mark; B = from it to the
+//   last picture before the ride; C = that last picture to the first picture of the ride.
+import { mkdirSync, writeFileSync, statSync, existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve, join } from 'node:path';
+const here = (p) => pathToFileURL(resolve(p)).href;
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? `--${k}=${d}`).split('=').slice(1).join('=');
+const DIST = resolve(arg('dist', 'dist')); const RUNS = Number(arg('runs', '3')); const OUT = arg('out', '/tmp/k1-prof'); const STAND = Number(arg('stand', '2900')); const EVERY = Number(arg('every', '250'));
+mkdirSync(OUT, { recursive: true });
+const { launch, serveDist } = await import(here('tools/browser.mjs'));
+const { openedAs } = await import(here('tests/doorways/window-opened.mjs'));
+const { standInRoads } = await import(here('tests/doorways/stand-in-roads.mjs'));
+const { liveScreens } = await import(here('tests/doorways/live-screens.mjs'));
+const LIVE = liveScreens();
+const [ON, ID] = standInRoads(LIVE)[0].in.at(-1);
+const site = await serveDist(DIST);
+const wait = (ms) => new Promise((d) => setTimeout(d, ms));
+console.log(`# page ${DIST}; the Title's ${ID} by the mouse; a new browser a run; the Title stands ${STAND} ms after ready; a sample every ${EVERY} microseconds; runs ${RUNS}; tools of ${process.cwd()}`);
+for (let r = 1; r <= RUNS; r++) {
+  const { browser } = await launch({});
+  const context = await browser.newContext(openedAs('wide').context);
+  const page = await context.newPage();
+  const faults = []; page.on('pageerror', (e) => faults.push(String(e.message)));
+  const asks = []; page.on('request', (q) => asks.push({ at: Date.now(), path: decodeURIComponent(new URL(q.url()).pathname.replace(/^\//, '')) }));
+  await page.goto(site.url);
+  await page.evaluate(async () => { await window.showcase.ready; });
+  await page.evaluate(() => {
+    const K = (window.__k1 = { frames: [] });
+    const turn = () => {
+      const g = window.game;
+      let share = null, pressed = null, bar = null, fill = null; try { const t = g.taken?.(); if (t) { share = Math.round(t.share * 1000) / 1000; pressed = t.pressed === true; bar = t.bar !== null; fill = Math.round(t.fill * 10) / 10; } } catch { share = -1; }
+      if (K.frames.length < 4000) K.frames.push({ t: performance.now(), laid: String(g.laid ? g.laid() : `${g.screen().id}/`), share, pressed, bar, fill });
+      requestAnimationFrame(turn);
+    };
+    requestAnimationFrame(turn);
+    window.k1PressMark = function k1PressMark() { const a = performance.now(); let x = 0; while (performance.now() - a < 12) x += Math.sqrt(x + 1); return performance.now(); };
+  });
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Profiler.enable');
+  await cdp.send('Profiler.setSamplingInterval', { interval: EVERY });
+  await wait(STAND - 300);
+  await cdp.send('Profiler.start');
+  await wait(300);
+  const p = await page.evaluate(([o, c]) => {
+    const g = window.game; const l = String(g.laid ? g.laid() : `${g.screen().id}/`);
+    if (![o].flat().some((s) => l.startsWith(`${s}/`))) return null;
+    const cv = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0]; const rc = cv.getBoundingClientRect();
+    const k = g.controls().find((b) => b.id === c && b.enabled !== false && !b.unseen);
+    return k ? { x: rc.left + ((k.x + k.width / 2) / cv.width) * rc.width, y: rc.top + ((k.y + k.height / 2) / cv.height) * rc.height, now: window.k1PressMark() } : null;
+  }, [ON, ID]);
+  if (p === null) { console.log(`NO BOX of ${ID}`); process.exit(1); }
+  const pressNode = Date.now(); const pressPage = p.now;
+  await page.mouse.click(p.x, p.y);
+  for (let i = 0; i < 300; i++) { const l = await page.evaluate(() => String(window.game.laid())); if (LIVE.some((s) => l.startsWith(`${s}/`))) break; await wait(100); }
+  await wait(400);
+  const { profile } = await cdp.send('Profiler.stop');
+  const frames = await page.evaluate(() => window.__k1.frames);
+  await context.close(); await browser.close();
+  // The pictures' moments, ms after the press.
+  const after = frames.map((f) => ({ ...f, ms: f.t - pressPage })).filter((f) => f.ms > -400);
+  const rideAt = after.find((f) => LIVE.some((s) => f.laid.startsWith(`${s}/`)));
+  const markAt = after.find((f) => f.ms > 0 && f.share !== null && f.share > 0);
+  const lastBefore = [...after].reverse().find((f) => rideAt && f.ms < rideAt.ms);
+  // PROBE 2 (Dec 11, 12:30 PM): what the first probe named "the mark first drawn" is `shareAt` (the bar holds a share over 0).
+  // Noted beside it: the first picture after the press where taken() is not null (`standsAt`), where a piece stands in the kit's
+  // pressed state (`pressedAt`), where the bar's track is composed (`barAt`). A picture is this callback's turn, not the glass.
+  const first = (ok) => after.find((f) => f.ms > 0 && ok(f))?.ms ?? null;
+  const standsAt = first((f) => f.share !== null), pressedAt = first((f) => f.pressed === true), barAt = first((f) => f.bar === true), shareAt = first((f) => f.share !== null && f.share > 0);
+  const firstAfter = after.find((f) => f.ms > 0)?.ms ?? null;
+  const seen = after.filter((f) => f.ms > -60 && (!rideAt || f.ms <= rideAt.ms)).map((f) => [Math.round(f.ms), f.share, f.pressed === null ? '-' : f.pressed ? 'P' : 'p', f.bar === null ? '-' : f.bar ? 'B' : 'b', f.fill, f.laid]);
+  console.log(`== run${r} MARK: the first picture after the press ${Math.round(firstAfter ?? -1)} ms; taken() not null ${Math.round(standsAt ?? -1)}; pressed ${Math.round(pressedAt ?? -1)}; the bar composed ${Math.round(barAt ?? -1)}; the bar's share over 0 ${Math.round(shareAt ?? -1)}; pictures to the ride ${seen.length}`);
+  const firstAsk = asks.filter((a) => a.at >= pressNode).map((a) => a.at - pressNode).sort((a, b) => a - b)[0] ?? null;
+  // The profile: nodes by id, each sample with its time on the profiler's clock.
+  const byId = new Map(profile.nodes.map((n) => [n.id, n])); const parent = new Map();
+  for (const n of profile.nodes) for (const c of n.children ?? []) parent.set(c, n.id);
+  const nameOf = (n) => { const f = n.callFrame; const s = f.url ? f.url.split('/').pop() : ''; return f.url ? `${f.functionName || '(anonymous)'} @ ${s}:${f.lineNumber + 1}:${f.columnNumber + 1}` : (f.functionName || '(anonymous)'); };
+  let t = profile.startTime; const samples = profile.samples.map((id, i) => { t += profile.timeDeltas[i]; return { id, t }; });
+  const marks = samples.filter((s) => byId.get(s.id).callFrame.functionName === 'k1PressMark');
+  if (!marks.length) { console.log('NO SAMPLE of the mark'); process.exit(1); }
+  const press = marks.at(-1).t; // microseconds
+  const ms = (s) => (s.t - press) / 1000;
+  const parts = { A: [0, markAt?.ms ?? 0], B: [markAt?.ms ?? 0, lastBefore?.ms ?? 0], C: [lastBefore?.ms ?? 0, rideAt?.ms ?? 0], ALL: [0, rideAt?.ms ?? 0] };
+  const out = { page: DIST, run: r, rideMs: rideAt?.ms ?? null, markMs: markAt?.ms ?? null, lastBeforeMs: lastBefore?.ms ?? null, firstAskMs: firstAsk, firstAfterMs: firstAfter, standsMs: standsAt, pressedMs: pressedAt, barMs: barAt, shareMs: shareAt, pictures: seen, samples: samples.length, parts: {} };
+  console.log(`== run${r}: PRESS TO THE FIRST RIDE PICTURE ${Math.round(rideAt?.ms ?? -1)} ms; the mark first drawn ${Math.round(markAt?.ms ?? -1)} ms; the last picture before the ride ${Math.round(lastBefore?.ms ?? -1)} ms; the first file asked ${firstAsk} ms; samples ${samples.length}; faults ${faults.length}`);
+  for (const [name, [a, b]] of Object.entries(parts)) {
+    const self = new Map(); const incl = new Map(); const script = new Map(); let total = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const s = samples[i]; const at = ms(s); if (at < a || at >= b) continue;
+      const d = (i + 1 < samples.length ? samples[i + 1].t - s.t : EVERY) / 1000; total += d;
+      const n = byId.get(s.id); const k = nameOf(n); self.set(k, (self.get(k) ?? 0) + d);
+      const sc = n.callFrame.url ? n.callFrame.url.split('/').pop() : n.callFrame.functionName; script.set(sc, (script.get(sc) ?? 0) + d);
+      const seen = new Set(); let id = s.id;
+      while (id !== undefined) { const kk = nameOf(byId.get(id)); if (!seen.has(kk)) { seen.add(kk); incl.set(kk, (incl.get(kk) ?? 0) + d); } id = parent.get(id); }
+    }
+    const top = (m, k) => [...m].sort((x, y) => y[1] - x[1]).slice(0, k).map(([n, v]) => [n, Math.round(v)]);
+    out.parts[name] = { from: Math.round(a), to: Math.round(b), ms: Math.round(total), self: top(self, 40), incl: top(incl, 60), script: top(script, 20) };
+    console.log(`   part ${name} (${Math.round(a)} to ${Math.round(b)} ms; ${Math.round(total)} ms of samples): by script (SELF): ${top(script, 8).map(([n, v]) => `${n} ${v}`).join('; ')}`);
+    console.log(`      SELF: ${top(self, 8).map(([n, v]) => `${n} ${v}`).join(' | ')}`);
+  }
+  writeFileSync(join(OUT, `run${r}.json`), JSON.stringify(out, null, 1) + '\n');
+  writeFileSync(join(OUT, `run${r}.cpuprofile`), JSON.stringify(profile));
+}
+await site.close?.();
+process.exit(0);
+```
+
+### O3078, THE RUNNER OF PROBE 2, WHOLE (`/tmp/k1-o3078/mark.sh`, md5 8fec32a6430965e519c679fd2d787ed6)
+
+```bash
+#!/bin/bash
+# K1: the first-press probe once more, PROBE 2 (/tmp/k1-press-profile2.mjs: beside the first picture where the bar holds a share
+# it notes the first where taken() is not null, where a piece is pressed, where the bar is composed), on the fresh copies under
+# /tmp/k1-o3078/pages, alone; the read time of each folder first (pr101 (5b)); tools of dk-ra at main 567ee9a4.
+cd /home/user/workspace/dk-ra || exit 9
+D=/tmp/k1-o3078/mark; mkdir -p $D
+for page in main-caf5e0f3 cure-9e461318 o3078-7590b63a main-caf5e0f3 o3078-7590b63a; do
+  S=$(date +%s.%N); n=$(ls $D | grep -c "^$page.*\.out$"); o=$D/$page-$n; mkdir -p $o
+  python3 /tmp/k1-o3078/readall.py /tmp/k1-o3078/pages/$page > $o.read
+  node /tmp/k1-press-profile2.mjs --dist=/tmp/k1-o3078/pages/$page --out=$o --runs=3 > $o.out 2> $o.err
+  echo "exit $? $(echo "$(date +%s.%N) - $S" | bc) s" >> $o.out
+done
+echo ALL DONE > $D/done
+```
+
+### THE RUNNER OF FLOOR READER 4'S EIGHT FILES, WHOLE (`/tmp/k1-fr4/run.sh`, md5 f87ac7ce0e5a44505991140504b356e8)
+
+```bash
+#!/bin/bash
+# K1: floor reader 4's eight files of tests/app on main 567ee9a4 (laid detached in dk-ra), each alone, one after the other.
+cd /home/user/workspace/dk-ra || exit 9
+for f in doors-earned settings-save-status tallies-kept tallies-settled lord-best-kept mount-fresh deeds-kept deeds-settled; do
+  s=$(date +%s); npx vitest run tests/app/$f.test.ts > /tmp/k1-fr4/$f.out 2>&1; e=$?
+  echo "$f exit $e $(( $(date +%s)-s )) s" >> /tmp/k1-fr4/steps.txt
+done
+echo ALL DONE >> /tmp/k1-fr4/steps.txt
+```
+
 ## Dec 11, 2026, 12:21 PM (clock read) MT: THE SIXTH'S HEAD 79d1ef0f ON MY SEAT: BUILD, THE PLAIN PLAYED CHECK (136 PASS) AND THE STAND-IN CHECK (127 PASS) GREEN; THE FIRST-PRESS MEASURE OF O3078 ON 7590b63a FROM FRESH COPIES (OLD FILES READ SLOW HERE, CAUSE UNKNOWN); SEVEN SEATS' MERGES AND LAYINGS; THE LEDGER
 
 ### 1. WHAT STANDS (each line marked; the ledger of section 3 holds the times and the words)
