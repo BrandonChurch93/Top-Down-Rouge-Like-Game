@@ -2,6 +2,66 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 127: the forty-eighth sweep, the third of the second set: 16 of 40 stood, 6 held (Dec 11, 2026, 11:56 AM MT, clock read)
+
+Head: agent/elites-sweep cffe7def2a43ec0ef91b00d555bedbaa1cf8f2c8 (tree 56c51c27, parent 45c8fccd; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts, +307; no file of src). Pushed and read back at GitHub.
+Free disk 6429 MB.
+
+MEASURED on that head (11:54 to 11:55 AM): the fast folder with tests/engine-math.test.ts (real-loop and soak
+files left out) 66 files, 3301 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs --check
+exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak files, the whole npm test,
+the build, tests/lands.
+
+THE SWEEP. Seed 48, 11:20:53 to 11:43:54 AM, alone: 40 changes of the second set (30 of play.ts, 8 of
+cards.ts, 2 of reads.ts), 24 caught, 16 stood, none without an end. By operator: "/" to "*" 7 of 9 caught;
+"+=" to "-=" 1 of 1; a " + 1" dropped 3 of 3; ".some(" to ".every(" 5 of 5; ".every(" to ".some(" 0 of 1; a
+"!" dropped after "&&" 4 of 4, after "||" 1 of 1; "= true" to "= false" 2 of 2; "= false" to "= true" 1 of
+3; "continue;" to "break;" 0 of 1; " ?? " to " || " 0 of 10. The four files equal to the kept copies by cmp
+after it, no vitest left running.
+
+HELD, six, each red with its change and green without (MEASURED 11:52 AM, the changed line printed with its
+operator marked before the run):
+- play.ts l.1455, `seedRidge`, "freePlace?.(state, ctx, solid, ridge.toSolid / 2)" with "*": "a point half a
+  width farther out than the width, at each tip: expected +0 to be 1". The field's double refuses by the
+  circle asked (a point of solid inside it), as a field does; the earlier tests refused by the middle alone.
+- play.ts l.1589, `seedPatch`, "freePlace?.(state, ctx, gap, patch.toSolid / 2)" with "*": "a point half a
+  width farther out than the width, on each side: expected +0 to be 1". The same double, round a snag.
+- play.ts l.1733, `packRidges`, the "continue;" of a spent ridge, with "break;": "the second ridge's crest is
+  asked on its tick: expected +0 to be 1". A state written by hand: a second ridge due on the first's tick,
+  the first spent by another hand on the tick before.
+- cards.ts l.725, `coneCard`, "snaps = false" with "= true": "plain: expected [ ...(2) ] to deeply equal [
+  'Heavy Cleave, Ironclad Captain' ]" (the Jarl's Frost-Wake Drag snapped; l.315 to l.321 name no link).
+- cards.ts l.1063, the Mire Grasp's ring, "l.at?.[i] ?? m(ahead)" with "||" (the y's): a ring whose lock
+  says nought lay at the card's own distance ("expected { x: 10, y: 15.4 } to deeply equal { x: 10, y: 15
+  }"), and in a ride with every place ahead of the rider refused the rings left his place ("expected 0.4 to
+  be close to +0"). The ride reaches a lock of nought by the hand's own `clamped` ("d = floor").
+- cards.ts l.1575, `eliteCards`, "veteran = false" with "= true": the hand asked with no word of a veteran
+  was not the plain one. No file of src asks so (cardsOfElite passes the word); the tests of my folder that
+  ask so and read the plain hand were green under the change, which is why it stood.
+
+CHANGE NOTHING, ten. Each STATED by reading and by the probe of ELITES 126 (no test; the same 128 hashes
+with each of the sixteen as without, the six held among them, so the probe is no proof by itself):
+- " ?? " to " || ", eight where the left side is a number that is nought either way, a list, a thing or a
+  word and never an empty one: play.ts l.228 `lookAt` and l.2167 `think` ("bag.cds[...] ?? 0"), l.1317
+  `layPools` ("bag.sites ?? []"), l.2324 `tick` ("flying.get(key(h)) ?? 0"), l.2365 `tick` ("by ?? null");
+  cards.ts l.688 `add` ("c.from ?? 'end'"); reads.ts l.75 ("CLASSES.find(...) ?? null"), l.132
+  ("classes?.['speed'] ?? classes?.['gait']").
+- play.ts l.569 `hiddenLate`, ".every((shape) => shown(...))" with ".some(": the painted shapes of a mark
+  that keeps a lane are one rectangle. HELD AS A FACT at the foot (each mark's own make at the lock of its
+  card's play: the shape equal to the lane's rectangle; a clipped one's head on the same lane; none a shot
+  that ends at a wall), green under the change.
+- play.ts l.1767 `recover`, "card.acts[bag.act]?.recovery ?? card.recovery" with "||": no act names a
+  Recovery of its own of no tick. HELD AS A FACT, green under the change.
+
+No fault of the game read in this sweep.
+
+TALLY, sweeps 8 to 48 (ELITES 126's figures and this sweep's): 1,103 changes, 927 caught, 2 did not end, 174
+stood: 75 held, 93 change nothing, 6 named and not held; beside them 2 made by hand, held. 1,359 rows.
+
+THE TOOL'S COUNT at seed 49, read on agent/elites-sweep: left of the second set, play.ts 100 changes on 78
+lines, cards.ts 34 on 15, reads.ts 1 on 1, way.ts 0.
+
 ## ELITES 126: the forty-seventh sweep, the second of the second set: 14 of 40 stood, 7 held, 1 did not end (Dec 11, 2026, 11:20 AM MT, clock read)
 
 Head: agent/elites-sweep 45c8fccdc51ea090bac4c305ee896fd2a80db1d6 (tree 2c0e9f0d, parent 2072ca3d; one file,
