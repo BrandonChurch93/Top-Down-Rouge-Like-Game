@@ -1,3 +1,45 @@
+## THE CLAUSES OF src/sim/weapons/thunder_bell.ts (BALANCE-weapons.md l.654 to l.697, l.135, l.68, l.71, l.79, l.100 to l.105) HELD BY NO TEST SEEN, EACH HELD NOW (one test file, no file of src; my pick by rule 24 (6), the lead's yes in wb69)
+
+Written at 21:54:38 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
+
+- THE HEAD: this commit, over 79fccea73a56e1048669aa098318f4f0b69c1649 (the measured tree), on agent/weapons-bell-clauses. Under it 7530149129246d439d3be57e449113cfd37edf56 (handed in wb70). It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today is NOT laid under it (the lead's disk warning).
+- 79fccea7: tests/sim/weapons/thunder_bell_clauses.test.ts, new, 73 tests.
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/tb/mut.py, on 75301491): 119 hand-made changes of thunder_bell.ts l.35 to l.135, one at a time.
+- Against 29 light files (26 of tests/sim/weapons, tests/data/anim-scale-all-weapons.test.ts, tests/data/bell-bolt-live-time.test.ts, tests/world/effects/weapons.test.ts; clean: 29 files, 1,032 passed; 20:32:47 to 21:12:05): 82 red, 37 green.
+- The 37 green by cut and line of thunder_bell.ts: 1, 2 (l.35); 10 (l.48); 19 (l.53); 21, 22 (l.54); 33 (l.55); 35 (l.63); 36, 37 (l.65); 38 (l.66); 41 (l.68); 44, 46 (l.73); 48, 49 (l.76); 50, 52 (l.80); 58 (l.88); 65 (l.93); 71 (l.95); 73, 74, 75 (l.98); 76 (l.103); 78, 81 (l.105); 84, 85 (l.106); 89, 90, 91, 92 (l.110); 95 (l.113); 103 (l.120); 109, 111 (l.129).
+- NOT PROBED: the 37 against thunder_bell.real.test.ts, made_7d_share_zero.test.ts, tests/world/effects/open.test.ts, flare-flashing.test.ts, reach.test.ts and every other heavy or outside file, so a cut called green here may be red there. UNKNOWN.
+
+THE BITE (MEASURED, /tmp/reads/tb/c.out, 21:20:42 to 21:22:14, the 37 cuts against thunder_bell_clauses.test.ts alone, thunder_bell.ts put back after each, status after: the one new file): 26 red, 11 green. After it the file clean and alone: 73 of 73.
+
+WHAT thunder_bell_clauses.test.ts HOLDS (by the plan's file and line; the words stand in the plan):
+- The premise (4 tests of the data against the test's own counts: 6 rows, the last alone chains; the bed's view holds the whole of `aim_reach_nearest_L`; the rate laid by hand; Quiver's extra bolts over `quiver_extra_same_target_cap`).
+- Per row (6 rows), BALANCE-weapons.md l.658, l.68, l.135, l.669, l.682, SOUND.md l.309: the aim from the knight's own place with the knight laid off the field's start, the beat `land` once at the first bolt's place (thunder_bell.ts l.35, l.48); one circle per bolt under 2 builds (l.105); the slot's `bolts` (l.129); a prop inside and a prop past a strike circle (l.106); the order of the hits inside one circle, as built (l.107 to l.110); BALANCE-build.md l.24 over 3 peals (l.54, l.98, l.113).
+- Per row, BALANCE-weapons.md l.71 with the view laid off the knight by hand: 2 tests (thunder_bell.ts l.88, l.35).
+- Per row, BALANCE-weapons.md l.79 with a rate laid by hand: 1 test (thunder_bell.ts l.93, l.95).
+- The Evolved row, BALANCE-weapons.md l.100 to l.105, l.667, l.670, l.671: the jump on a body laid after the landing under 2 builds (thunder_bell.ts l.55, l.73, l.76); the jump measured from the moved body (l.65); from where the bolt struck when its body is gone (l.64, l.65); no return to a body at 0 health not yet gone (l.63); a body past the view takes no bolt and every jump, as built (l.66); the return is the share of the bolt's hit on its own body, over 2 peals (l.120).
+- The Evolved row at the rate laid by hand, BALANCE-weapons.md l.79, l.102, l.135: the jump's gap not scaled, as built (thunder_bell.ts l.45, l.129); no hit on the tick after the circle ended (l.103).
+
+MEASURED, the whole measure ALONE on my machine (/tmp/reads/px/run3.sh on 79fccea7, status empty at the start and at the end; no mail read or sent; beside it only two reads of the clock and of the tails of its own logs, at 21:39:44 and 21:52:03):
+- 178 files (the 177 of the measure of 2c7d24d4 and the one new) at `field_zoom_start` 0.75: 178 of 178, 7,086 passed, 4 expected fail, exit 0, 253.27 s (21:22:48 to 21:27:03). In it: thunder_bell_clauses.test.ts 73 of 73.
+- The same 178 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back: 178 of 178, 7,083 passed, 4 expected fail, exit 0, 257.87 s (21:27:03 to 21:31:23). In it: 73 of 73.
+- `npx tsc --noEmit` exit 0, no output (21:31:24 to 21:31:38); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (21:31:38 to 21:32:10).
+- `npx vitest run tests/sim/weapons` at 0.75: 148 of 148 files, 6,179 passed, 1 skipped, exit 0, 1,277.33 s (21:32:11 to 21:53:30). Free disk after: 1,825 MB; at this writing 1825 MB.
+
+NOT RUN: `npm test` whole (the lists stand for it: 178 files, not every file of tests/); the folder at 1.00; the page check; bots; any stored ride; anything on the main of today; anything on the contract builder's 7e58bfda or a3fee2f4; the 11 green cuts against any file but the new one and the 29.
+
+PICKS (named to the keeper):
+- Z1: the order of the hits inside one strike circle is held as built (thunder_bell.ts l.107 to l.110: the bolt's own body first, then the nearer to the circle's centre, then the older). BALANCE-weapons.md l.669 names no order. Easiest to undo: one test per row.
+- Z2: a jump reads every body of the field, in the view or not (thunder_bell.ts l.66), held as built. BALANCE-weapons.md l.71 speaks of a target, l.101 of "the nearest body in its reach"; the built reading is l.101's. What a player sees: a jump may strike a body up to `w_bell_chain_range_L_evolved` from a body in aim, so past the view plus the margin by less than that length. Easiest to undo: one test.
+- Z3: a jump is a direct hit from the place of the bolt's body as it stands, and lays the row's Shock (thunder_bell.ts l.71 to l.76, two PICKs of that file), held as built with `from` and the Shock on the hit.
+- Z4: the jump's gap is not scaled under BALANCE-weapons.md l.79 (thunder_bell.ts l.45, l.55), held as built. l.79 names the attack's timings; l.102 gives the gap as a time of the chain. Stands on the rate laid by hand alone.
+- Z5: the tests of BALANCE-weapons.md l.79 and 2 of the chain stand on a rate laid on the bed by hand; no build of the data reaches it on this weapon (held by the premise's test: the least period of the data's builds is over `w_bell_anim_s`). The tests of l.71 stand on a view laid off the knight by hand: on the bed the view plus the margin holds the whole reach (held by the premise's test at 0.75 and at 1.00).
+- Z6: 11 cuts have no test, each the same outcome on every row of the data (STATED, by reading): 19 (l.53, `first` starts at -1 or 0: read at l.80 and l.120 alone, after the bolt's hit set it); 21 (l.54, the absent `quiverHitShare`: always present, stats.ts l.75); 41 (l.68, `taken` after the one jump: a bolt jumps once); 44 (l.73, `b.share` is 1 where a jump can be: a Quiver bolt does not jump, l.41); 49 (l.76, `b.shock` on the chaining row is never 0); 50, 52 (l.80, `b.first`: a chaining bolt whose body still stands hit it on the tick it landed, and l.120 took the amount sent, frame.ts l.813, over 0); 65 (l.93, `startAt`: `landed` is set false by l.89 alone, on the tick `cycle` starts an attack and sets `startAt`); 74, 75 (l.98, the list `quiver` kept one peal longer or shorter: read by l.113 for the present peal alone); 90 (l.110, the first term of the order: the bolt's own body is at the circle's centre, so it is nearest too).
+
+FAULTS OF THE GAME FOUND: none. No cure was owed.
+
+NEXT (rule 24 (6), my own pick): the clauses of src/sim/weapons/frost_horn.ts by the same probe, tests alone.
+
 ## THE CLAUSES OF src/sim/weapons/iron_bulwark.ts (BALANCE-weapons.md l.557 to l.602) HELD BY NO TEST OF tests/sim/weapons, EACH HELD NOW; AND O2910 (PICK X3, longbow.ts l.120) LAID (two test files, no file of src; my pick by rule 24 (6))
 
 Written at 20:30:06 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
