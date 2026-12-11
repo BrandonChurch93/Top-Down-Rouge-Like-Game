@@ -101,6 +101,89 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 4, THE OGRE OF LEVEL 1, ITS OWN LINES: 40 CHANGES, 31 CAUGHT, 9 STOOD; THREE HELD NOW BY TESTS OF WRONG FOOT (the lead's br192 and br195, Dec 11, 2026; written 6:50 AM MT, Dec 11, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below), unchanged but for the lists:
+list 1, 88 files; list 2, 262 files. NOT RUN under a change: the 47 slowest files of the folder and every
+test outside `tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept.
+
+THE OGRE'S LINES, by the same reach as the Giant's (the probe laid in the five files, 24 rides of LA1.1's
+fight 1, three seeds by eight ways of riding; src back by cmp, `git status` empty). STATED, a probe's
+figures: the Ogre runs 1,445 lines of `index.ts` (1,182 of them the Giant's too, 263 its own), 284 of
+`kit.ts` and 76 of `beats.ts` (every one the Giant's too), 2 of `breaker.ts`, 79 of `breaker-la1.ts`.
+THE SET OF THIS SWEEP is the Ogre's own: the 263 lines of `index.ts` the Giant never runs, and the two
+breaker files. Of them 86 lines hold a change of the tool's kinds (index.ts 74, breaker.ts 1,
+breaker-la1.ts 11; 164 changes in all). In no ride of the 24 did the Ogre trip (no moment B017 said):
+the reach holds Wrong Foot's lines by the block, and no ride of the lists asks its end.
+
+SWEEP 4, MEASURED, alone on my machine, 5:52:26 to 6:42:06 AM MT: 40 changes on 40 lines (index.ts 34,
+breaker.ts 1, breaker-la1.ts 5); CAUGHT 31 (list 1: 30; list 2: 1, l.3893, by
+`barrier-id-real-field.test.ts`); timed out 0; STOOD 9. After every change the file was put back and
+compared with the kept copy (cmp); at the end the three files the same bytes, `git status` empty.
+
+THE NINE THAT STOOD.
+THREE HELD NOW, by `tests/sim/boss/ogre-sweep-wrong-foot.test.ts` (new, 3 tests; the card,
+boss-cards/LA1-borderland-keep.md l.38):
+1. `breaker-la1.ts` l.117, `while (own.turns.length > window)` to `>=`: the window kept one turn fewer
+   than its ticks. A rider who turns the Ogre by an even share a tick, a whole window of it over the limit
+   and a window less one tick under, never tripped it. HELD: test 1 (he trips it on the tick that fills
+   the window and on none before). RED with the change ("expected 'rest' to be 'earned'"), green without.
+   PROBED: 22 of the 24 rides hash otherwise with the change (the kept turns are of the fight's state),
+   and no list saw it.
+2. `breaker-la1.ts` l.89, `if (dx === 0 && dy === 0) return null` to `||`: no answer on a tick the rider
+   stands straight east, north, west or south of the Ogre; the watch did not begin there. HELD: test 2
+   (eight scenes: the rest after the Smash begins with the rider straight to each of the four sides, then
+   a pass round its shoulder either way trips it). RED with the change, green without. PROBED: 4 of the
+   24 rides hash otherwise with the change.
+3. `index.ts` l.3411, the end of `earns`, `return true` to `return false`: the rest was told nothing was
+   earned, and the Ogre that tripped walked its step of the rest on the same tick, kneeling. HELD: test 3
+   (in the rest after its Charge it walks at the rider; on the tick it trips, and to the opening's end,
+   it stands where it stood). RED with the change (its place a step on), green without. PROBED: the 24
+   rides, the same hash (no ride trips it).
+SIX WITH NO TEST, each with its fact:
+4. `index.ts` l.3487, the end of `stuns`, `return true` to `return false`: CHANGES NOTHING, by reading:
+   both callers (l.3791, l.3807) call it as a statement and read no answer. And it is no line of this
+   Ogre: the function returns above it where the land's signature names no stun (Wrong Foot names none);
+   the reach marks blocks. PROBED: the same hash on the 24.
+5. `index.ts` l.2972, `met.t * c.lengthL < wall` to `/`, in `soft`: NOT A LINE OF THIS OGRE'S OUTCOME.
+   The clause is asked only against the solids the land's signature names soft, and Wrong Foot names
+   none (the one signature that does is land 7's, `breaker-la7.ts` l.335): the list is empty and the
+   answer false either way. PROBED: the same hash on the 24. For land 7 the change turns the answer only
+   for a soft solid met beyond the ring's wall on the lane; UNKNOWN whether any ring holds one; the
+   lists, land 7's tests among them, stood. NOT DONE: a test of it; the file is the boss builder's.
+6. `index.ts` l.2973, `own.toWall = end <= c.lengthL` to `<`: A TIE'S SIDE: whether a run whose end is
+   the lane's whole length to the last bit is one to the wall. PROBED: the same hash on the 24 (the tie
+   was not met). No test laid: the scene would be a place reckoned so that two sums of floats meet.
+7. `index.ts` l.205, `wrap`, `if (r > Math.PI)` to `>=`: a half turn exactly is named by its other sign.
+   A TIE'S SIDE. PROBED: the same hash on the 24.
+8. `breaker-la1.ts` l.55, the signature's own `wrap`, `if (r <= -Math.PI)` to `<`: the same tie in the
+   turn of one tick. By reading it is met only where the rider goes from straight north of the Ogre to
+   straight south in ONE tick, and the size of the turn, which the trip reads, is the same either way;
+   only the side of the left-over turn toward the next shuffle step differs. STATED, by reading: a ride cannot
+   make it, a tick's stride being less than the Ogre's body. PROBED: the same hash on the 24; my new file green with it.
+9. `index.ts` l.1536, gapMark's `counts`, `>= fromDamage - EDGE` to `>`: a place the distance less the
+   module's own EDGE from the gap's side to the last bit. A TIE'S SIDE. PROBED: the same hash on the 24.
+
+MEASURED with my red tool (the file run, src back by cmp each time): the true tree 3 passed; l.117
+changed, test 1 failed alone; l.89 changed, test 2 failed alone; l.3411 changed, test 3 failed alone.
+
+MEASURED on this head's tree, alone, 6:49:12 to 6:49:34 AM MT: `tsc --noEmit` 0; the three sweep files, 8
+passed, 0 failed, 0 skipped; `node tools/skips.mjs --check` exit 0 (154 rows). NOT RUN on this head: the
+whole of `tests/sim/boss` (no merge in this head; it differs from 0d82ab22 by one new test file and this
+record), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no stored ride moved;
+no line of `src/`. Free disk: 3,375 MB.
+
+WHAT A PLAYER SEES: nothing new; no line of the game is changed. The three tests hold what he sees now: a
+pass that takes the whole second trips the Ogre, a pass begun straight to one side of it trips it, and
+the Ogre that trips does not slide a step.
+
+THE FOUR SWEEPS TOGETHER: 163 changes; 141 caught, 22 stood; of the 22, 9 held now by tests, 2 by the
+fact they lean on (read, and probed), 9 equalities or ties probed, 2 no line of the first land's bosses.
+WHAT IS LEFT: of the Ogre's own lines 46 of 86 (index.ts 40, breaker-la1.ts 6); of the Giant's 357 of
+480 (index.ts 332, kit.ts 11, beats.ts 14; the Ogre runs 1,182 of the Giant's lines of index.ts too).
+MY PICK for what comes next: the Ogre's own 46 lines to their end (one sweep and a short one), then the
+shared lines, by the Giant's set, in sweeps of 40.
+
 ## J2: O3041, SWEEP 3 OVER THE GIANT OF LEVEL 1: 40 CHANGES, 36 CAUGHT, 4 STOOD; ONE HELD NOW BY A TEST, THREE THAT TURN NOTHING OF THIS GIANT (the lead's br192 and br195, Dec 11, 2026; written 5:50 AM MT, Dec 11, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below), unchanged but for the lists:
