@@ -70,11 +70,15 @@ const TITLE = titleScreens[[].length]!;
 const MAIN = mainScreens[[].length]!;
 /** A Move row, by the keys' file's own list: the first row it names. */
 const MOVE = Object.keys(ownKeys())[[].length]!;
+/** The cap of Esc: the fixed binding of Pause's row, which is no slot a player sets (the lead's fr7zh (c) of Dec 11, 2026, 8:07 AM MT). */
+const FIXED = codeCap('Escape');
+/** The first slot of a row that a player sets: the first but on Pause's row, where the first cap is Esc's. */
+const slotOf = (action: string): number => ownKeys()[action]!.findIndex((cap) => cap !== FIXED);
 /** The rows that the Title and Main do not read: Pause's (no ride is held), a turn's (no plinth) and a Move row's (no stop). */
 const NOT_READ_THERE = [ROW.pause, TURN_WAYS[[].length]!.action, MOVE];
 
 interface Page { core: Core; press(code: string): string; shows(id: string): boolean }
-/** A page on the Title with Space set on the first slot of a row (through Remap keys, as a player sets it), or with nothing set. */
+/** A page on the Title with Space set on a row, on the first slot of it that a player sets (through Remap keys, as a player sets it), or with nothing set. */
 function titlePage(window: string, action: string | null): Page {
   const core = makeCore(window);
   core.setAttached({ keyboard: true });
@@ -85,10 +89,10 @@ function titlePage(window: string, action: string | null): Page {
     expect(core.act(SETTINGS), `${window}: the gear`).toBe('screen');
     expect(core.act(CONTROLS), `${window}: the Controls tab`).toBe('screen');
     expect(core.act(REMAP_ROW), `${window}: the row REMAP KEYS`).toBe('screen');
-    expect(core.act(slotControl(action, [].length)), `${window}: the slot of ${action}`).toBe('screen');
+    expect(core.act(slotControl(action, slotOf(action))), `${window}: the slot of ${action}`).toBe('screen');
     expect(listens(core), `${window}: the prompt is up`).toBe(true);
     takeIntent(core, new Focus(), composed(core).controls, { kind: 'heard', key: codeCap(SPACE)! });
-    expect(core.bindings().keyboard?.[action]?.[[].length], `${window}: ${action} holds Space`).toBe(codeCap(SPACE));
+    expect(core.bindings().keyboard?.[action]?.[slotOf(action)], `${window}: ${action} holds Space`).toBe(codeCap(SPACE));
     // Back out of the Settings to the Title: as many Backs as the road is deep, and no more than the screens passed.
     for (const _ of [REMAP, SETTINGS, TITLE]) if (core.screen().id !== TITLE) core.act(BACK);
     expect(core.screen().id, `${window}: back on the Title`).toBe(TITLE);
@@ -176,7 +180,7 @@ const NOT_READ_ON_THE_HAND = [ROW.pause, ...TAB_ROWS];
 const NOT_READ_ON_THE_PANEL = [ROW.reroll, ROW.skip, QUICKS[[].length]!, ...TAB_ROWS];
 
 interface Hand { core: Core; press(code: string): string; rerolls(): number }
-/** A first launch with Space set on the first slot of a row (through Remap keys), or with nothing set, ridden to the hand at rest; `panel`: the panel opened over the first card. */
+/** A first launch with Space set on a row, on the first slot of it that a player sets (through Remap keys), or with nothing set, ridden to the hand at rest; `panel`: the panel opened over the first card. */
 function handPage(window: string, action: string | null, panel: boolean): Hand {
   const core = createCore({ window: windowOf(window), seed: SEED, handMoment: true });
   core.setAttached({ keyboard: true });
@@ -185,10 +189,10 @@ function handPage(window: string, action: string | null, panel: boolean): Hand {
     expect(core.act(SETTINGS), `${window}: the gear`).toBe('screen');
     expect(core.act(CONTROLS), `${window}: the Controls tab`).toBe('screen');
     expect(core.act(REMAP_ROW), `${window}: the row REMAP KEYS`).toBe('screen');
-    expect(core.act(slotControl(action, [].length)), `${window}: the slot of ${action}`).toBe('screen');
+    expect(core.act(slotControl(action, slotOf(action))), `${window}: the slot of ${action}`).toBe('screen');
     expect(listens(core), `${window}: the prompt is up`).toBe(true);
     takeIntent(core, new Focus(), composed(core).controls, { kind: 'heard', key: codeCap(SPACE)! });
-    expect(core.bindings().keyboard?.[action]?.[[].length], `${window}: ${action} holds Space`).toBe(codeCap(SPACE));
+    expect(core.bindings().keyboard?.[action]?.[slotOf(action)], `${window}: ${action} holds Space`).toBe(codeCap(SPACE));
     for (const _ of [REMAP, SETTINGS, TITLE]) if (core.screen().id !== TITLE) core.act(BACK);
     expect(core.screen().id, `${window}: back on the Title`).toBe(TITLE);
   }

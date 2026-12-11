@@ -83,6 +83,10 @@ const CONFIRM = { kind: 'confirm' };
 const FIXED = ['Escape', ...ENTERS, 'Space', TAB, ...ARROWS];
 
 const OWN = ownKeys();
+/** The cap of Esc: the fixed binding of Pause's row, which is no slot a player sets (the lead's fr7zh (c) of Dec 11, 2026, 8:07 AM MT). */
+const ESC_CAP = codeCap('Escape');
+/** The first slot of a row that a player sets: the first but on Pause's row, where the first cap is Esc's. */
+const slotOf = (action: string): number => OWN[action]!.findIndex((cap) => cap !== ESC_CAP);
 const ROWS = Object.keys(OWN);
 /** Every key a row holds as its own, by the keyboard's name of it. */
 const HELD = Object.values(OWN).flat().flatMap((cap) => (cap === null || capCode(cap) === null ? [] : [capCode(cap)!]));
@@ -91,8 +95,8 @@ const HELD = Object.values(OWN).flat().flatMap((cap) => (cap === null || capCode
  * row it says what that row gives on a ground, with no other row's key mixed in (`S` is Skip's and a Move row's).
  */
 const FREE = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => `Key${letter}`).find((code) => !HELD.includes(code) && !FIXED.includes(code) && codeCap(code) !== null);
-/** The keys with a key set on the first slot of a row, as the save sets it (`bound`). */
-const withKey = (action: string, code: string) => ({ keyboard: bound(OWN, action, [].length, codeCap(code)!) });
+/** The keys with a key set on a row, on the first slot of it that a player sets, as the save sets it (`bound`). */
+const withKey = (action: string, code: string) => ({ keyboard: bound(OWN, action, slotOf(action), codeCap(code)!) });
 /** What an arrow says with nothing set: the plain focus of its way off a ride. */
 const plain = (arrow: string, ground: KeyGround): Intent | null => keyIntent(arrow, ground, false, { keyboard: OWN });
 /** The way a plain focus moves, as the mark bears it: its step, and `across` where it goes across. */
@@ -172,7 +176,7 @@ describe('an arrow that a row holds plays that row, before the focus: the keys\'
 const TOOL_ROWS = [ROW.reroll, ROW.banish, ROW.hold, ROW.skip];
 
 interface Hand { core: Core; focus: Focus; on(): string | null; press(code: string, shift?: boolean): string; rerolls(): number }
-/** A first launch with keys set on the first slots of rows (through Remap keys, as a player sets them), ridden to the hand at rest. */
+/** A first launch with keys set on rows, each on the first slot a player sets (through Remap keys, as a player sets them), ridden to the hand at rest. */
 function handPage(window: string, set: readonly { action: string; code: string }[]): Hand {
   const core = createCore({ window: windowOf(window), seed: SEED, handMoment: true });
   core.setAttached({ keyboard: true });
@@ -182,12 +186,12 @@ function handPage(window: string, set: readonly { action: string; code: string }
     expect(core.act(CONTROLS), `${window}: the Controls tab`).toBe('screen');
     expect(core.act(REMAP_ROW), `${window}: the row REMAP KEYS`).toBe('screen');
     for (const { action, code } of set) {
-      expect(core.act(slotControl(action, [].length)), `${window}: the slot of ${action}`).toBe('screen');
+      expect(core.act(slotControl(action, slotOf(action))), `${window}: the slot of ${action}`).toBe('screen');
       expect(listens(core), `${window}: the prompt is up`).toBe(true);
       takeIntent(core, new Focus(), composed(core).controls, keyIntent(code, LISTEN)!);
       expect(listens(core), `${window}: the prompt after ${code}`).toBe(false);
     }
-    for (const { action, code } of set) expect(core.bindings().keyboard?.[action]?.[[].length], `${window}: ${action} holds ${code}`).toBe(codeCap(code));
+    for (const { action, code } of set) expect(core.bindings().keyboard?.[action]?.[slotOf(action)], `${window}: ${action} holds ${code}`).toBe(codeCap(code));
     for (const _ of [REMAP, SETTINGS, TITLE]) if (core.screen().id !== TITLE) core.act(BACK);
     expect(core.screen().id, `${window}: back on the Title`).toBe(TITLE);
   }

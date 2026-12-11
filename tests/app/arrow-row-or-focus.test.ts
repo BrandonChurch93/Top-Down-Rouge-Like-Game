@@ -70,6 +70,10 @@ const LISTEN: KeyGround = 'listen';
 const TITLE = titleScreens[[].length]!;
 const MAIN = mainScreens[[].length]!;
 const OWN = ownKeys();
+/** The cap of Esc: the fixed binding of Pause's row, which is no slot a player sets (the lead's fr7zh (c) of Dec 11, 2026, 8:07 AM MT). */
+const FIXED = codeCap('Escape');
+/** The first slot of a row that a player sets: the first but on Pause's row, where the first cap is Esc's. */
+const slotOf = (action: string): number => OWN[action]!.findIndex((cap) => cap !== FIXED);
 /** A letter no row holds: set on a row it tells a row whose key steers. */
 const FREE = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => `Key${letter}`).find((code) => codeCap(code) !== null && !Object.values(OWN).flat().includes(codeCap(code)))!;
 /** The Move rows, by the keys' file's own steering: the rows whose key steers on a ride. */
@@ -79,19 +83,19 @@ const otherMove = (arrow: string): string => MOVES.find((action) => !OWN[action]
 /** The rows that the Title and Main do not read, for an arrow: Pause's (no ride is held), a turn's (no plinth), a tab's (no tab) and a Move row of another way (no stop). */
 const notReadThere = (arrow: string): string[] => [ROW.pause, TURN_WAYS[[].length]!.action, ROW.previousTab, otherMove(arrow)];
 
-/** Sets keys on the first slots of rows through Remap keys, as a player sets them, from the Title and back to it. */
+/** Sets keys on rows through Remap keys, each on the first slot of its row that a player sets, as a player sets them, from the Title and back to it. */
 function setKeys(core: Core, window: string, set: readonly { action: string; code: string }[]): void {
   if (set.length === [].length) return;
   expect(core.act(SETTINGS), `${window}: the gear`).toBe('screen');
   expect(core.act(CONTROLS), `${window}: the Controls tab`).toBe('screen');
   expect(core.act(REMAP_ROW), `${window}: the row REMAP KEYS`).toBe('screen');
   for (const { action, code } of set) {
-    expect(core.act(slotControl(action, [].length)), `${window}: the slot of ${action}`).toBe('screen');
+    expect(core.act(slotControl(action, slotOf(action))), `${window}: the slot of ${action}`).toBe('screen');
     expect(listens(core), `${window}: the prompt is up`).toBe(true);
     takeIntent(core, new Focus(), composed(core).controls, keyIntent(code, LISTEN)!);
     expect(listens(core), `${window}: the prompt after ${code}`).toBe(false);
   }
-  for (const { action, code } of set) expect(core.bindings().keyboard?.[action]?.[[].length], `${window}: ${action} holds ${code}`).toBe(codeCap(code));
+  for (const { action, code } of set) expect(core.bindings().keyboard?.[action]?.[slotOf(action)], `${window}: ${action} holds ${code}`).toBe(codeCap(code));
   // Back out of the Settings to the Title: as many Backs as the road is deep, and no more than the screens passed.
   for (const _ of [REMAP, SETTINGS, TITLE]) if (core.screen().id !== TITLE) core.act(BACK);
   expect(core.screen().id, `${window}: back on the Title`).toBe(TITLE);
