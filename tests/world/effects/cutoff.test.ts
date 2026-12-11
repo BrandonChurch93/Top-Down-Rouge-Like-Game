@@ -117,7 +117,7 @@ describe('the pale arrow', () => {
   });
 
   it('is the neutral cue\'s two colours by their names and nothing else: boxes and triangles of the code, no picture of a pack; the graphite first, under the off-white, and broader by the cue\'s own dark line on every side', () => {
-    for (const more of [{}, { pointL: 0.02, pixelL: 0.01 }, { pointL: 0.05, pixelL: 0.02, highlightAttacks: true }]) {
+    for (const more of [{}, { pointL: 0.02, pixelL: 0.01 }, { pointL: 0.05, pixelL: 0.02, highlightAttacks: true }, { pointL: 0.09, pixelL: 0.03 }]) {
       const it0 = toward(-2.1, FAR, { t: 0.5, flags: REDUCE_MOTION });
       const parts = laid(it0, more);
       const s = more as { pointL?: number; pixelL?: number; highlightAttacks?: boolean };
@@ -135,7 +135,10 @@ describe('the pale arrow', () => {
         expect(along(under, it0).to, `${shape}: ends after`).toBeGreaterThanOrEqual(along(over, it0).to + (shape === 'tri' ? dark : 0) - SLACK);
       }
       // the dark line holds its floor in points of the screen: on a far view (a large point) it is broader in L
-      if (s.pointL) expect(dark).toBeGreaterThan(widths(paintNumbers(false, undefined), undefined, false, undefined).dark);
+      const least = widths(paintNumbers(false, undefined), undefined, false, undefined).dark;
+      expect(dark).toBeGreaterThanOrEqual(least);
+      if (s.pointL) { const n0 = paintNumbers(false, undefined); expect(dark).toBeCloseTo(Math.max(n0.darkL, n0.darkPt * s.pointL), 12); }
+      if (s.pointL === 0.09) expect(dark, 'the far view of this row is past the floor').toBeGreaterThan(least);
     }
   });
 
