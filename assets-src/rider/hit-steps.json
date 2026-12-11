@@ -1,0 +1,20 @@
+{
+ "note": "PICKS of the sheets `the knight's flash at a hit, step by step` (hit-steps.mjs, hit-steps.py; the lead's rule of Dec 10, 2026, 10:39 PM MT: no look that moves is listed on stills alone): a sheet's picks, no number of the game, NOTHING READ BY THE GAME. The pictures of the driver are scratch and are never committed. `windows`: the sheets' windows, by their names in config/showcase.json, a sheet a window. `flashing`: the values of the setting shown, a row a value. `before`: the steps shown before the step of the hit. `after`: the steps shown after the flash's last (the flash's own length is READ from the data by its name, `flash_hit_pulse_s` by `sim_step_hz`, and typed nowhere). `boxL`: the cut round him, in L from his place on the ground (hit-colour.json's own). `close`: the percent of the second band, the same cells of Flashing on drawn larger, pixel for pixel doubled and no pixel made up. `limit`: the most steps the driver rides for his first hit. `quality`: the sheet's JPEG quality (the lead's rule for a side-by-side sheet). `most`: the most bytes of a sheet. The rest: the sheet's paper, ink, type and gaps in pixels of the sheet.",
+ "windows": ["wide", "ipad", "phoneUpright", "phoneSideways"],
+ "flashing": ["on", "reduced", "off"],
+ "before": 2,
+ "after": 3,
+ "boxL": [-1.3, -1.8, 1.3, 0.5],
+ "close": 200,
+ "limit": 8000,
+ "quality": 92,
+ "paper": "18161C",
+ "ink": "E8E2D4",
+ "title": 28,
+ "type": 18,
+ "small": 14,
+ "line": 26,
+ "pad": 12,
+ "gap": 6,
+ "most": 3000000
+}

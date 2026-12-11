@@ -67,6 +67,27 @@ export interface RiderHitResult {
   taken: number;
   /** True when the riders' "model's way" waived it by a draw (ruling O10; only with RunStart.modelWay on). */
   waived: boolean;
+  /**
+   * The block's word (the lead's rulings of Dec 10, 2026, 9:50 and 9:53 AM MT, on the integration's finding
+   * of 9:21 AM MT; BALANCE-weapons.md l.572: "a charged shield turns the next hit that would remove rider
+   * health into 0"; ENEMIES-behaviours.md l.246: "stopped at first wall or rider impact"): true when
+   * weapons.block turned this hit. The block turns the hit into 0; it does not undo the impact. Nothing
+   * else of the answer moves by it: `landed` is false, `taken` 0 and `waived` false, and of the state no
+   * health, no count of a landed hit and no riderHit event (revision 1; BALANCE-build.md l.41).
+   * The clocks (the lead's ruling of Dec 10, 2026, 11:02 AM MT, row O2720; ENEMIES-behaviours.md l.27):
+   * "A hit that the shield turns into 0 is a landed hit of 0. It starts safety_after_hit_s and
+   * contact_damage_interval_s, both rider-wide, exactly as the hit it stopped would have": the safety by
+   * any blocked hit, the touch's interval by a blocked touch. A hit inside that safety takes no health
+   * and so asks no charge.
+   * Who says it: the rider, on the one answer of a hit, behind `hurt` and behind its own step 10.
+   * Who reads it: the rider's step 10 (takeHits), which spends a hazard of one hit (`Hazard.once`) on it
+   * as on a landed hit, and with it the marks of its cast after it (the ruling of 9:53 AM MT, (b);
+   * ENEMIES-behaviours.md l.257: "The fan deals one Hit maximum to the rider, not one per ray"); a caller
+   * of `hurt` may read it for a blow of its own. A touch is no hazard: its body stands.
+   * Absent when the block turned nothing (a hit that landed, one a safety or the model's way turned, one
+   * that met a rider no hit hurts): never false.
+   */
+  blocked?: true;
 }
 
 /**
@@ -502,6 +523,9 @@ export interface FieldModule {
    * it (barrierEnd of state.ts makes it): here with the owner's word `how` ('shattered' where it broke),
    * 'lowered' where the owner says none; 'spent' where the field takes one off at its `until` in step 15.
    * A barrier that stands sends nothing, and a lowering that finds none sends nothing.
+   * R181 (types.ts, BARRIER_ENDS): the owner's word is the plan's word for that end. No word, 'lowered':
+   * the barrier's own ending picture. 'shattered' ONLY where the plan says a break. 'sunk' where the plan
+   * says a sinking. 'moved' where nothing ended and the owner raises the thing again in that tick.
    */
   lower?(state: State, ctx: Ctx, id: number, how?: BarrierLowerHow): boolean;
   /**
@@ -579,6 +603,23 @@ export interface WeaponsModule {
    * a new reader of state.shapes does (types.ts, WeaponShape).
    */
   shapeHits?(state: State, shape: WeaponShape): boolean;
+  /**
+   * The Rot that stands on a body, for a hit that is no weapon's (the keeper's row O2883; the lead's
+   * ruling ct76 of Dec 10, 2026, 5:07 PM MT; the rider and field builder's ask of 5:32 PM MT): the
+   * strongest unexpired bonus of Rot on this body now, as game-plan/BALANCE-build.md l.90 says it ("All
+   * non-scripted damage gains the strongest unexpired bonus ... The evolved Flail's larger weapon row
+   * replaces the normal bonus, it does not add to it"): a share of extra damage taken, in the unit of
+   * `status_rot_damage_taken`; 0 for a body with no Rot, and for a body gone or unknown. It is the
+   * weapons' because the marks of Rot stand in their status bag, which no other module reads (as `freeze`
+   * and `endDots`); `Enemy.shown` says that Rot stands and not how strong. It writes nothing of the state,
+   * sends no event and draws from no stream; asked twice of one body on one tick it answers the same. The
+   * door lays no bonus and no cap: the asker does (l.124, the Powder Keg: "Rot can amplify up to the same
+   * listed HP cap").
+   * WHO ASKS IT: the field, for the Powder Keg's hit alone, today, as
+   * `ctx.modules.weapons.rot?.(state, ctx, enemy.id)`; a second asker is a new row. No state field, no
+   * event, no hashed key. Absent = the asker's own stand-in, which the asker names as a PICK with its undo.
+   */
+  rot?(state: State, ctx: Ctx, enemyId: number): number;
 }
 
 /**

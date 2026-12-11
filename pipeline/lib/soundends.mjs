@@ -54,7 +54,7 @@ const MANY = ['endedBy', 'endedByMoment', 'endedAtShow'];
 const MOMENT = /^[a-z][A-Za-z]*$/;
 /** The body a cue's name speaks of: the words before the first colon. */
 const bodyOf = (name) => name.split(':')[0];
-const WORDS = ['end', 'lock', 'surface', 'under', 'stopped', 'loopWord'];
+const WORDS = ['end', 'lock', 'under', 'stopped', 'loopWord'];
 const ROW = /^\| ([A-Z]\d+) \|/;
 
 /**
@@ -150,7 +150,10 @@ export function readSoundEnds(cues, triggers, plan, where, kitCards) {
       case 'attackBeat': { const c = hand('cutAtLock', cue); return [c ? 'the cut at the lock of the attack\'s tell' : 'the attack\'s own end', [pair('attackBeat', first, parts[1], c ? W.lock : W.end), pair('lastGone.body', first), RUN_ENDS]]; }
       case 'enemyBeat':
         if (parts[1] !== W.under) break;
-        return ['the body under the ground comes up', [pair('enemyBeat', first, W.surface), pair('lastGone.body', first), RUN_ENDS]];
+        // One voice a kind: the loop ends when the LAST body of the kind that is under the ground comes up, or is
+        // gone while under (the trigger `lastUp.body`, told by the sound from the rules' events as `lastGone.body`
+        // is), never at one body's own coming up while others of its kind are still under.
+        return ['the last body of the kind under the ground comes up', [pair('lastUp.body', first), pair('lastGone.body', first), RUN_ENDS]];
       case 'riderMoved.mount': return ['it stops when input stops', [pair('riderMoved', W.stopped), RUN_ENDS]];
       case 'weaponCarried': return ['all the time the weapon is carried', [pair('weaponLaidDown', first), RUN_ENDS]];
       case 'weaponFired': {

@@ -56,6 +56,7 @@ import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { CLIP_ROUTES, CONFIG, configWindows, kindOf, roadLacks, ROUTE_LEVEL_SECOND, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
 import { ROUTE_PAGE_NEEDS, routeWalk, writeWindow } from './views.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
+import { refuseDataOnDisk } from './lib/judged-data.mjs';
 import { findMoment } from './lib/judged-find.mjs';
 import { childHand, jobsOf, ridePool } from './lib/judged-jobs.mjs';
 import { BOTS, chestShowOf, dropMeasures, endScreen, fallMeasures, firstChestFault, firstMomentOf, flashMeasures, momentsOf, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
@@ -1592,6 +1593,9 @@ export async function main(a = args()) {
   // Before anything is ridden, read or written: a word that is not the command's is refused (tools/lib/
   // replay-run.mjs, knownWords). A mistyped `--trial` was once nothing said, and the set went into the repo.
   knownWords(a, WORDS, { tool: 'node tools/judged.mjs', head: 'tools/judged.mjs' });
+  // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
+  // the command ends here with NOT JUDGED (row O2013; tools/lib/judged-data.mjs).
+  refuseDataOnDisk();
   if (a['ride-hand'] !== undefined) {
     const more = Object.keys(a).filter((word) => word !== '_' && word !== 'ride-hand');
     if (more.length) throw new Error(`--ride-hand goes with no other word, and --${more.join(', --')} was given: it is the word this command starts its own riding processes with (\`--set <units> --jobs N\`).`);

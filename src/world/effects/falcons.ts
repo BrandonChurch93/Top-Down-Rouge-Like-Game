@@ -128,8 +128,16 @@ export const FALCONS = {
   /** REV 2. PICK: a wide faint halo under the trace's line: its width in strike radii, and its share of the line's strength. */
   haloWide: 0.6,
   haloAlpha: 0.35,
-  /** REV 2. PICK: the Eagles' own strike is this share of the size its part is cut at on its first tick and whole on its last (never larger than its file); the rest of its life is the Thunder Bell's (open.ts, BELL). */
+  /** REV 2. PICK: the Eagles' own strike is this share of the size its part is cut at on its first tick and whole on its last (never larger than its file); its thinning and its flip are the Thunder Bell's (open.ts, BELL). */
   flashFrom: 0.7,
+  /**
+   * The Eagles' bolt stands whole until this share of its SHOWN life and is gone at `boltGone`: the two shares the Thunder Bell's
+   * bolt had until Dec 10, 2026, kept here as the Eagles' own when the Bell's moved (open.ts, BELL; the keeper's row O2743 faults
+   * the Bell's bolt alone). The Eagles' lightning is a strike of ONE tick, shown on after it has hit: its bolt is a flash, gone
+   * before its strike's light is (tests/world/effects/falcons.test.ts), and no time it can hit is left for it to stand through.
+   */
+  boltUntil: 0.3,
+  boltGone: 0.55,
 } as const;
 
 const WHITE = 0xffffff;
@@ -224,7 +232,7 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
         const u = clamp01(t);
         const s = k * (FALCONS.flashFrom + (1 - FALCONS.flashFrom) * u);
         twice(sink, EAGLE_STRIKE, round, item.x, item.y, round.wL * s, round.hL * s, turnOf(item.id), (1 - clamp01((u - BELL.fadeFrom) / (1 - BELL.fadeFrom))) * bright);
-        const stands = 1 - clamp01((u - BELL.boltUntil) / (BELL.boltGone - BELL.boltUntil));
+        const stands = 1 - clamp01((u - FALCONS.boltUntil) / (FALCONS.boltGone - FALCONS.boltUntil));
         twice(sink, EAGLE_BOLT, sky, item.x, item.y, sky.wL * k * (u < BELL.flip ? 1 : -1), sky.hL * k, 0, stands * bright);
         return;
       }
@@ -245,10 +253,15 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     if (item.size2 > 0) {
       // IN FLIGHT: at the rules' place of this tick, lifted; whole once it has flown the ease from its perch
       const way = item.angle;
-      const on = item.arc > 0 ? eased(item.arc / (FALCONS.easeR * r)) : 1;
+      // THE WORD OF `arc` ON A FLOWN CIRCLE (src/contracts/world.ts at `shape`, T55, restated by kit/REQUESTS.md R228, Dec 10, 2026): 0 is NOUGHT,
+      // the tick of a turn or of the release: it has flown nothing, so it stands at the start of its ease and lays no trace; BELOW 0 is NOT TOLD
+      // (its shape says no `sinceTurn`), "and the trace is then drawn as before the word": the bird whole and the trace at its whole length (PICK:
+      // this painter was written after the word, so "before the word" is the form that reads no corner).
+      const told = item.arc >= 0;
+      const on = told ? eased(item.arc / (FALCONS.easeR * r)) : 1;
       const bx = item.x, by = item.y - height * FALCONS.low;
       layShotShadow(sink, item.x, item.y, r, left * on, shadow(), FALCONS.shadowDiscs);
-      const long = Math.min(item.arc, FALCONS.traceR * r);
+      const long = told ? Math.min(item.arc, FALCONS.traceR * r) : FALCONS.traceR * r;
       const alpha = FALCONS.traceAlpha * left * on * bright;
       if (long > 0 && alpha > 0) {
         // the shape `fade` falls from its near end to nothing at its far end: the near end on the bird, the far

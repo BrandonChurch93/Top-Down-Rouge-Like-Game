@@ -86,8 +86,9 @@ export const LIVE_SCREENS: readonly string[] = ['hud', 'boss_bar', 'boss_warning
  * lesson is due is the binder's (lessonNow); what it needs beside the state is the app's (RunFacts.lesson,
  * RunFacts.lessonsSeen), and with none given no lesson stands. A lesson due in a window that holds no file of
  * its moment is not shown (l.907, LR497: "drawn without it, the lesson is not marked as shown").
- * OWED: the first hand's and the first chest's lessons ((2), (3)) are plates over the screens level_up and chest
- * and are not a screen of their own; they are not answered here.
+ * The first hand's and the first chest's lessons ((2), (3)) are plates over the screens level_up and chest and
+ * are not a screen of their own; they are not answered here: the hand's binder lays the first
+ * (src/ui/binders/first-hand-lesson.ts) and the chest's the second (src/ui/binders/g2/first-chest-lesson.ts).
  */
 export function lessonStands(state: State, ui: RunUiFacts): LessonNow | null {
   const facts = ui.lesson;

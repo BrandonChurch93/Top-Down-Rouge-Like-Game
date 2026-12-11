@@ -1,0 +1,834 @@
+{
+ "what": "A big body's dark edge two-layered and baked, pair by pair (python3 assets-src/body-common/baked-big-proof.py). The figures are of the stills of src/world/bodies/dev/baked-big-still.mjs at 100 percent, counted on flat black.",
+ "main": "caf5e0f3",
+ "part": "body-la1-ironclad-captain",
+ "look": "enemy_la1_ironclad_captain",
+ "form": "namedElite",
+ "seed": 20261202,
+ "windows": [
+  "wide",
+  "phoneUpright"
+ ],
+ "floors": [
+  "palest",
+  "darkest"
+ ],
+ "floorsOf": {
+  "from": "out/work/bodies/FLOOR-PAINTED.json",
+  "seed": 20261202,
+  "what": "land 1's painted floor as the game's own window draws it at the run's first tick, the knight's stand-in left out"
+ },
+ "two": {
+  "tree": "b8fd5977bb540631781abb01fc660bb21c03b0ef",
+  "notOfThatTree": [
+   "assets-src/body-common/baked-big-proof.py",
+   "src/world/bodies/dev/baked-big-still.mjs"
+  ],
+  "pack": {
+   "packed": "by this run",
+   "word": null,
+   "frames": 126,
+   "edgeFrames": 42,
+   "rimFrames": 42,
+   "frameBytes": 6949288,
+   "groupBytes": 7753344,
+   "packBytes": 184125840
+  },
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)"
+ },
+ "baked": {
+  "tree": "469a9d13e0ce040f2d2df978f72881aba5fa8fcf",
+  "notOfThatTree": [
+   "assets-src/body-common/baked-big-proof.py",
+   "src/world/bodies/dev/baked-big-still.mjs"
+  ],
+  "pack": {
+   "packed": "by this run",
+   "word": "baked",
+   "frames": 84,
+   "edgeFrames": 0,
+   "rimFrames": 42,
+   "frameBytes": 4760716,
+   "groupBytes": 5237888,
+   "packBytes": 181610384
+  },
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)"
+ },
+ "sheetsBytesLess": 2515456,
+ "pairsThatDiffer": 12,
+ "pairsOf": 12,
+ "pairs": [
+  {
+   "window": "wide",
+   "how": "standing",
+   "what": "standing",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-black-standing.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-black-standing.png",
+   "twoSha256": "5f83f189c72adaccb12211a9f14018d603fa4346f10a597ec7d38d05ee25dfe5",
+   "bakedSha256": "5909efb587686d138c11afe745d5cbfd9ff61d28e65444687729aa992350afc3",
+   "stillPx": {
+    "two": [
+     170,
+     194
+    ],
+    "baked": [
+     170,
+     194
+    ]
+   },
+   "boxPx": [
+    137,
+    167
+   ],
+   "paintPx": {
+    "two": 11815,
+    "baked": 11812
+   },
+   "paintOfOneWayAlonePx": 11,
+   "differ": 8907,
+   "differClear": 86,
+   "clearOver": 24,
+   "greatestStep": 50,
+   "meanStepWhereDiffer": 5.2,
+   "darkPx": 7187,
+   "darkLevelTwo": 26.7,
+   "darkLevelBaked": 26.9,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-palest-standing.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-palest-standing.png",
+     "twoSha256": "765aa4afad57125668a8ac52cf1e30c1e54351dd9e6a82a7d14db6a86ff96e37",
+     "bakedSha256": "3a04f00e3e614c988eb948660efd4156ee4ca78a78ec05b4f6460a6a9127d227"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-darkest-standing.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-darkest-standing.png",
+     "twoSha256": "82e900e55891c98b835d39fa6604a2726fc7b3763f82daf8e92da9b94a1e1a6d",
+     "bakedSha256": "72d7162aa36ca4047d5b79ae3d0bb1c58ed6b2f4c025ac81159d5d56babee24f"
+    }
+   },
+   "laid": {
+    "two": {
+     "hitLays": 0,
+     "ringLays": 0
+    },
+    "baked": {
+     "hitLays": 0,
+     "ringLays": 0
+    }
+   },
+   "theFilesOf": null
+  },
+  {
+   "window": "wide",
+   "how": "veteran",
+   "what": "standing, a veteran (the veteran ring)",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-black-veteran.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-black-veteran.png",
+   "twoSha256": "1132e68f114294737e3ce566526acf1616defd6353baa59d9562daba4b1e5d60",
+   "bakedSha256": "fd4eb4ff8f87ebb184edfa6390f7de662fc26913c5487b704c14037c9b33309a",
+   "stillPx": {
+    "two": [
+     170,
+     197
+    ],
+    "baked": [
+     170,
+     197
+    ]
+   },
+   "boxPx": [
+    143,
+    173
+   ],
+   "paintPx": {
+    "two": 13794,
+    "baked": 13839
+   },
+   "paintOfOneWayAlonePx": 157,
+   "differ": 11507,
+   "differClear": 476,
+   "clearOver": 24,
+   "greatestStep": 147,
+   "meanStepWhereDiffer": 6.7,
+   "darkPx": 7290,
+   "darkLevelTwo": 26.2,
+   "darkLevelBaked": 26.9,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-palest-veteran.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-palest-veteran.png",
+     "twoSha256": "ee5144221c9888531d0f8bb8e1987f1cbe1d2125b599d81faffbc163766324ce",
+     "bakedSha256": "0dedf1004d1673796f88696c7dc55ca2686dfb3914499dfe371fb5713271e0a6"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-darkest-veteran.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-darkest-veteran.png",
+     "twoSha256": "f6ad864a5bb677c20325ee07ced8555e63b84a52519366015d22e61f770aa431",
+     "bakedSha256": "081759ae69f989924a138ae771d99b434d46f7f276f53df6e7c42f12b8c400be"
+    }
+   },
+   "laid": {
+    "two": {
+     "hitLays": 0,
+     "ringLays": 16
+    },
+    "baked": {
+     "hitLays": 0,
+     "ringLays": 16
+    }
+   },
+   "theFilesOf": null
+  },
+  {
+   "window": "wide",
+   "how": "hit-on",
+   "what": "at a hit, Flashing on",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-black-hit-on.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-black-hit-on.png",
+   "twoSha256": "7cf835f6b8d30a83f3640092be116c4085f451e59fc8457158a75e57934a9a6d",
+   "bakedSha256": "1c0979693ed8a1d90185978586e03fb87fb7fb8554dbb62b088d12c553e2d8e1",
+   "stillPx": {
+    "two": [
+     170,
+     194
+    ],
+    "baked": [
+     170,
+     194
+    ]
+   },
+   "boxPx": [
+    137,
+    167
+   ],
+   "paintPx": {
+    "two": 11819,
+    "baked": 11819
+   },
+   "paintOfOneWayAlonePx": 0,
+   "differ": 3625,
+   "differClear": 1508,
+   "clearOver": 24,
+   "greatestStep": 218,
+   "meanStepWhereDiffer": 42.2,
+   "darkPx": 946,
+   "darkLevelTwo": 13.5,
+   "darkLevelBaked": 17.8,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-palest-hit-on.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-palest-hit-on.png",
+     "twoSha256": "00a60631d4f8713dd3d5f5b86da848c12b24e73c888c729e4fbd0718e91c7522",
+     "bakedSha256": "2a48ee0a769eb23ca4713840e7d763ce730c69b5390d37db23c8c6ea2a87570b"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-darkest-hit-on.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-darkest-hit-on.png",
+     "twoSha256": "7a561b098d3f5e713e5e89722fb54e7e477a4ea8339f0c209cbcc45ccd6318e5",
+     "bakedSha256": "7951b574dd5e0e28f597cf24cac3fc148780a0743c5c81fec7ac825cd1c458d7"
+    }
+   },
+   "laid": {
+    "two": {
+     "hitLays": 1,
+     "ringLays": 0
+    },
+    "baked": {
+     "hitLays": 1,
+     "ringLays": 0
+    }
+   },
+   "theFilesOf": null
+  },
+  {
+   "window": "wide",
+   "how": "hit-reduced",
+   "what": "at a hit, Flashing reduced",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-black-hit-reduced.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-black-hit-reduced.png",
+   "twoSha256": "d57c441d2b9519b3d73220210aa9cd03df84ecf67c67bb90e8bc818889530389",
+   "bakedSha256": "c752434d2ee49058509475e07b78d07f573b9867a83790c61f30ff6d7651c07f",
+   "stillPx": {
+    "two": [
+     170,
+     194
+    ],
+    "baked": [
+     170,
+     194
+    ]
+   },
+   "boxPx": [
+    137,
+    167
+   ],
+   "paintPx": {
+    "two": 11819,
+    "baked": 11819
+   },
+   "paintOfOneWayAlonePx": 0,
+   "differ": 9859,
+   "differClear": 1025,
+   "clearOver": 24,
+   "greatestStep": 76,
+   "meanStepWhereDiffer": 8.4,
+   "darkPx": 1077,
+   "darkLevelTwo": 17.1,
+   "darkLevelBaked": 24.8,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-palest-hit-reduced.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-palest-hit-reduced.png",
+     "twoSha256": "1c0d83b2b9849b36d6e0ebc7f4f1b920afa28f79fe79c62e06839c174276294d",
+     "bakedSha256": "69aac1f1b638824370a6bf5a4fe09d81edb98e860555c074506017e26cbe325f"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-darkest-hit-reduced.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-darkest-hit-reduced.png",
+     "twoSha256": "6158381d3aa9500fd43e116376847f4573d8c09f7b395d598b784fbd8e17cb58",
+     "bakedSha256": "384161d4330569c52bff5af8b1aaa8ca2e75911af6024c19b246cc781e4aa8cf"
+    }
+   },
+   "laid": {
+    "two": {
+     "hitLays": 1,
+     "ringLays": 0
+    },
+    "baked": {
+     "hitLays": 1,
+     "ringLays": 0
+    }
+   },
+   "theFilesOf": null
+  },
+  {
+   "window": "wide",
+   "how": "hit-off",
+   "what": "at a hit, Flashing off",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-black-hit-off.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-black-hit-off.png",
+   "twoSha256": "5f83f189c72adaccb12211a9f14018d603fa4346f10a597ec7d38d05ee25dfe5",
+   "bakedSha256": "5909efb587686d138c11afe745d5cbfd9ff61d28e65444687729aa992350afc3",
+   "stillPx": {
+    "two": [
+     170,
+     194
+    ],
+    "baked": [
+     170,
+     194
+    ]
+   },
+   "boxPx": [
+    137,
+    167
+   ],
+   "paintPx": {
+    "two": 11815,
+    "baked": 11812
+   },
+   "paintOfOneWayAlonePx": 11,
+   "differ": 8907,
+   "differClear": 86,
+   "clearOver": 24,
+   "greatestStep": 50,
+   "meanStepWhereDiffer": 5.2,
+   "darkPx": 7187,
+   "darkLevelTwo": 26.7,
+   "darkLevelBaked": 26.9,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-palest-hit-off.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-palest-hit-off.png",
+     "twoSha256": "765aa4afad57125668a8ac52cf1e30c1e54351dd9e6a82a7d14db6a86ff96e37",
+     "bakedSha256": "3a04f00e3e614c988eb948660efd4156ee4ca78a78ec05b4f6460a6a9127d227"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-darkest-hit-off.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-darkest-hit-off.png",
+     "twoSha256": "82e900e55891c98b835d39fa6604a2726fc7b3763f82daf8e92da9b94a1e1a6d",
+     "bakedSha256": "72d7162aa36ca4047d5b79ae3d0bb1c58ed6b2f4c025ac81159d5d56babee24f"
+    }
+   },
+   "laid": {
+    "two": {
+     "hitLays": 0,
+     "ringLays": 0
+    },
+    "baked": {
+     "hitLays": 0,
+     "ringLays": 0
+    }
+   },
+   "theFilesOf": "standing"
+  },
+  {
+   "window": "wide",
+   "how": "held",
+   "what": "held in the ice",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-black-held.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-black-held.png",
+   "twoSha256": "497676bb4e4391310e1a834bcf55fd53e2c123c2d6d942e1cb455867aab4b1c0",
+   "bakedSha256": "0aa5e36a04c2781afcda09be62f2067c8d0d15496d42155c0ad2b1a5c14a5346",
+   "stillPx": {
+    "two": [
+     311,
+     329
+    ],
+    "baked": [
+     315,
+     333
+    ]
+   },
+   "boxPx": [
+    145,
+    239
+   ],
+   "paintPx": {
+    "two": 18297,
+    "baked": 18688
+   },
+   "paintOfOneWayAlonePx": 505,
+   "differ": 17553,
+   "differClear": 1961,
+   "clearOver": 24,
+   "greatestStep": 134,
+   "meanStepWhereDiffer": 10.4,
+   "darkPx": 2253,
+   "darkLevelTwo": 13.1,
+   "darkLevelBaked": 30.0,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-palest-held.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-palest-held.png",
+     "twoSha256": "f8a2335ece9ba975db94872d49717cbff6c42583ce82536203df0939682b6679",
+     "bakedSha256": "21c3220169635ebd2a5d390be632c56aec1c87648482b140dcd8e66527ef1005"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-wide-darkest-held.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-wide-darkest-held.png",
+     "twoSha256": "d8697c48cc75782b95f1e94c6cecc87406c47402990a2b85675203a915141e19",
+     "bakedSha256": "b36f40e814c6752a0a3f1981b0b572119e663d226ec17b535f87f8872d20f213"
+    }
+   },
+   "laid": {
+    "two": {
+     "iceShapes": 4
+    },
+    "baked": {
+     "iceShapes": 4
+    }
+   },
+   "theFilesOf": null
+  },
+  {
+   "window": "phoneUpright",
+   "how": "standing",
+   "what": "standing",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-black-standing.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-black-standing.png",
+   "twoSha256": "bd75abb723d2b299e348315f3d3eb2b6b669b8fea6df249256e82bfcec2f444a",
+   "bakedSha256": "4a7986f7322ce12113d6995cc32949025f432d94040e4d9d4a66098a042128c8",
+   "stillPx": {
+    "two": [
+     205,
+     234
+    ],
+    "baked": [
+     205,
+     234
+    ]
+   },
+   "boxPx": [
+    162,
+    199
+   ],
+   "paintPx": {
+    "two": 17182,
+    "baked": 17182
+   },
+   "paintOfOneWayAlonePx": 14,
+   "differ": 13035,
+   "differClear": 108,
+   "clearOver": 24,
+   "greatestStep": 46,
+   "meanStepWhereDiffer": 5.2,
+   "darkPx": 10389,
+   "darkLevelTwo": 26.6,
+   "darkLevelBaked": 26.8,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-palest-standing.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-palest-standing.png",
+     "twoSha256": "07a1e2842a7f987132983fca6c7738f058a2a6f59b800b10518044a3cbf3853a",
+     "bakedSha256": "12235836d1361cf9dd6349359b38aaa521df6c5f06445f93dcb1e9dc5390a531"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-darkest-standing.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-darkest-standing.png",
+     "twoSha256": "3eb124e34dacdea5acadcc22060369fb2cf8c7ce5d5e9d7e362758b680c5a9fd",
+     "bakedSha256": "290e3b227c90fc0dd518f62ed54441f2c8c78a941132e3ee9a7359ea5cb8c370"
+    }
+   },
+   "laid": {
+    "two": {
+     "hitLays": 0,
+     "ringLays": 0
+    },
+    "baked": {
+     "hitLays": 0,
+     "ringLays": 0
+    }
+   },
+   "theFilesOf": null
+  },
+  {
+   "window": "phoneUpright",
+   "how": "veteran",
+   "what": "standing, a veteran (the veteran ring)",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-black-veteran.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-black-veteran.png",
+   "twoSha256": "2b858a9722caeb36dacaf74387165373b8455c87c8e082aeef851a443b557ad0",
+   "bakedSha256": "55734b631b10c66fbc5e16b9f35b3146da42d44455a408d065c86b7c7da2a334",
+   "stillPx": {
+    "two": [
+     205,
+     237
+    ],
+    "baked": [
+     205,
+     237
+    ]
+   },
+   "boxPx": [
+    168,
+    204
+   ],
+   "paintPx": {
+    "two": 19747,
+    "baked": 19803
+   },
+   "paintOfOneWayAlonePx": 238,
+   "differ": 16696,
+   "differClear": 695,
+   "clearOver": 24,
+   "greatestStep": 158,
+   "meanStepWhereDiffer": 6.7,
+   "darkPx": 10487,
+   "darkLevelTwo": 26.1,
+   "darkLevelBaked": 26.7,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-palest-veteran.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-palest-veteran.png",
+     "twoSha256": "f27abf0277f4e24b6f3c991ee952f05e64b52cd5a01faa96e900d800b9ce8a85",
+     "bakedSha256": "ef60e06bc5246043983490ad57e9825d28340318d63da977a0639a1794e8e2bf"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-darkest-veteran.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-darkest-veteran.png",
+     "twoSha256": "99f5cefe21b06f7e0982a63db204a620770f12fbd8183459dae58c67f1ecdcbd",
+     "bakedSha256": "7a5f0f5ba4e579bf5b51c038b6db46cbe343f1839905ab98868640d0f6d8b64a"
+    }
+   },
+   "laid": {
+    "two": {
+     "hitLays": 0,
+     "ringLays": 16
+    },
+    "baked": {
+     "hitLays": 0,
+     "ringLays": 16
+    }
+   },
+   "theFilesOf": null
+  },
+  {
+   "window": "phoneUpright",
+   "how": "hit-on",
+   "what": "at a hit, Flashing on",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-black-hit-on.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-black-hit-on.png",
+   "twoSha256": "09b6e3677510fdfb2e25ec80c64c619168b2118c3e9f8518574dddd1afff7ae7",
+   "bakedSha256": "f683bec425bbc6326a68fb87d91f2438abb4324eba2cdeea88a07c1645959bef",
+   "stillPx": {
+    "two": [
+     205,
+     234
+    ],
+    "baked": [
+     205,
+     234
+    ]
+   },
+   "boxPx": [
+    162,
+    199
+   ],
+   "paintPx": {
+    "two": 17191,
+    "baked": 17191
+   },
+   "paintOfOneWayAlonePx": 0,
+   "differ": 5295,
+   "differClear": 2185,
+   "clearOver": 24,
+   "greatestStep": 214,
+   "meanStepWhereDiffer": 41.8,
+   "darkPx": 1384,
+   "darkLevelTwo": 13.2,
+   "darkLevelBaked": 18.1,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-palest-hit-on.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-palest-hit-on.png",
+     "twoSha256": "01ea8c578ed6e78d07abbadaa38eb842adff054fbc276ef2a3c47585453afcda",
+     "bakedSha256": "d26b05845fa79fa139310e461840233fbd704674d7ce7ed09a2eaa078edf114d"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-darkest-hit-on.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-darkest-hit-on.png",
+     "twoSha256": "ff132dd15e4d4b44a39ca22f79b5049a8aa86e1d29b8179530e3021d3d21f30c",
+     "bakedSha256": "e44c385256a199452160213c7ac23b8d5ca6c5cd548c5339066ef1cea95471b8"
+    }
+   },
+   "laid": {
+    "two": {
+     "hitLays": 1,
+     "ringLays": 0
+    },
+    "baked": {
+     "hitLays": 1,
+     "ringLays": 0
+    }
+   },
+   "theFilesOf": null
+  },
+  {
+   "window": "phoneUpright",
+   "how": "hit-reduced",
+   "what": "at a hit, Flashing reduced",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-black-hit-reduced.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-black-hit-reduced.png",
+   "twoSha256": "1215972c0f116e584c6745ca3b8993716611fde0080e92530e93e5bcb1e87b7d",
+   "bakedSha256": "be770bc7c4073b81fa4146bfdbd512ff5f7cd0d4071b780e93ef3ac295e84989",
+   "stillPx": {
+    "two": [
+     205,
+     234
+    ],
+    "baked": [
+     205,
+     234
+    ]
+   },
+   "boxPx": [
+    162,
+    199
+   ],
+   "paintPx": {
+    "two": 17191,
+    "baked": 17191
+   },
+   "paintOfOneWayAlonePx": 0,
+   "differ": 14368,
+   "differClear": 1468,
+   "clearOver": 24,
+   "greatestStep": 75,
+   "meanStepWhereDiffer": 8.3,
+   "darkPx": 1593,
+   "darkLevelTwo": 17.2,
+   "darkLevelBaked": 25.5,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-palest-hit-reduced.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-palest-hit-reduced.png",
+     "twoSha256": "ce9d70eddba5005f405acd02e647b94eacbdca6741828eadddf645c7d42d3a62",
+     "bakedSha256": "8ad80a127016188019766e12b8a1f7f53f0867ea21b947e34e21fdcecb12e464"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-darkest-hit-reduced.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-darkest-hit-reduced.png",
+     "twoSha256": "b15d71317793b1ebf36153cec8c64c89319502e3709ed0df3978483d8d195d6b",
+     "bakedSha256": "441bb2532d97a0f2d01802ff126628b484c79434302ebf5b3b7d5c54ad9fb6b4"
+    }
+   },
+   "laid": {
+    "two": {
+     "hitLays": 1,
+     "ringLays": 0
+    },
+    "baked": {
+     "hitLays": 1,
+     "ringLays": 0
+    }
+   },
+   "theFilesOf": null
+  },
+  {
+   "window": "phoneUpright",
+   "how": "hit-off",
+   "what": "at a hit, Flashing off",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-black-hit-off.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-black-hit-off.png",
+   "twoSha256": "bd75abb723d2b299e348315f3d3eb2b6b669b8fea6df249256e82bfcec2f444a",
+   "bakedSha256": "4a7986f7322ce12113d6995cc32949025f432d94040e4d9d4a66098a042128c8",
+   "stillPx": {
+    "two": [
+     205,
+     234
+    ],
+    "baked": [
+     205,
+     234
+    ]
+   },
+   "boxPx": [
+    162,
+    199
+   ],
+   "paintPx": {
+    "two": 17182,
+    "baked": 17182
+   },
+   "paintOfOneWayAlonePx": 14,
+   "differ": 13035,
+   "differClear": 108,
+   "clearOver": 24,
+   "greatestStep": 46,
+   "meanStepWhereDiffer": 5.2,
+   "darkPx": 10389,
+   "darkLevelTwo": 26.6,
+   "darkLevelBaked": 26.8,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-palest-hit-off.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-palest-hit-off.png",
+     "twoSha256": "07a1e2842a7f987132983fca6c7738f058a2a6f59b800b10518044a3cbf3853a",
+     "bakedSha256": "12235836d1361cf9dd6349359b38aaa521df6c5f06445f93dcb1e9dc5390a531"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-darkest-hit-off.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-darkest-hit-off.png",
+     "twoSha256": "3eb124e34dacdea5acadcc22060369fb2cf8c7ce5d5e9d7e362758b680c5a9fd",
+     "bakedSha256": "290e3b227c90fc0dd518f62ed54441f2c8c78a941132e3ee9a7359ea5cb8c370"
+    }
+   },
+   "laid": {
+    "two": {
+     "hitLays": 0,
+     "ringLays": 0
+    },
+    "baked": {
+     "hitLays": 0,
+     "ringLays": 0
+    }
+   },
+   "theFilesOf": "standing"
+  },
+  {
+   "window": "phoneUpright",
+   "how": "held",
+   "what": "held in the ice",
+   "countedOn": "flat black, no contact shadow",
+   "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-black-held.png",
+   "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-black-held.png",
+   "twoSha256": "8347deeb67ab3c9bde18c9e152b88a5a7efbae21141b7efc0b4e6602370f1891",
+   "bakedSha256": "fbd44aa42f7197febca1689a11e65fb1cde51102cb40c9290ce2438d30e67325",
+   "stillPx": {
+    "two": [
+     375,
+     397
+    ],
+    "baked": [
+     380,
+     402
+    ]
+   },
+   "boxPx": [
+    172,
+    285
+   ],
+   "paintPx": {
+    "two": 26640,
+    "baked": 27162
+   },
+   "paintOfOneWayAlonePx": 726,
+   "differ": 25579,
+   "differClear": 2808,
+   "clearOver": 24,
+   "greatestStep": 136,
+   "meanStepWhereDiffer": 10.2,
+   "darkPx": 3346,
+   "darkLevelTwo": 13.9,
+   "darkLevelBaked": 30.0,
+   "same": false,
+   "onFloors": {
+    "palest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-palest-held.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-palest-held.png",
+     "twoSha256": "0f9fbb7236eda712101621455813990be9551cf29631992cf44f3a2d6ba39a95",
+     "bakedSha256": "caaafaf21892b8c3fa97d975fae1d34d1f045ed675bab944c7fb44deef19dbcb"
+    },
+    "darkest": {
+     "two": "out/work/bodies/baked-big/two/body-la1-ironclad-captain-phoneUpright-darkest-held.png",
+     "baked": "out/work/bodies/baked-big/baked/body-la1-ironclad-captain-phoneUpright-darkest-held.png",
+     "twoSha256": "dda94687cf3054106e593a361b16e1d7bcd046291bed699c617d3bd8d2294801",
+     "bakedSha256": "e7533d69a7e3503ae104519ca9c753f16ffef21f6362d1ed4dad6322c7f43498"
+    }
+   },
+   "laid": {
+    "two": {
+     "iceShapes": 4
+    },
+    "baked": {
+     "iceShapes": 4
+    }
+   },
+   "theFilesOf": null
+  }
+ ],
+ "sheets": [
+  {
+   "window": "wide",
+   "file": "Dusk Knight - Ironclad Captain, the dark edge two-layered beside baked, standing, at a hit and held in the ice, computer, 100 and 300 percent (main caf5e0f3) - 2446x3369.jpg",
+   "bytes": 2093752,
+   "widthPx": 2446,
+   "heightPx": 3369,
+   "quality": 92
+  },
+  {
+   "window": "phoneUpright",
+   "file": "Dusk Knight - Ironclad Captain, the dark edge two-layered beside baked, standing, at a hit and held in the ice, upright phone, 100 and 300 percent (main caf5e0f3) - 2878x3888.jpg",
+   "bytes": 2576435,
+   "widthPx": 2878,
+   "heightPx": 3888,
+   "quality": 92
+  }
+ ]
+}

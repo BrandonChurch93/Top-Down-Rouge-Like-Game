@@ -47,12 +47,14 @@ import type { BigWords } from '../steel';
 import { bigDeathSprayWith } from '../index';
 import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
 import { SWING, greatswordCut, lightAt } from '../greatsword';
-import { flareLaid } from '../flare';
+import { FLARE_DROPPED, flareLaid } from '../flare';
 import { installRider } from '../../rider/index';
 import { sparkTrial } from './sparks';
 import type { SparkFoe, SparkWords } from './sparks';
 import { WING_ROOTED as WING_ROOTED_FRAMES, wingOffer, wingRooted } from './wings';
 import { censerDrift as censerDriftPainter } from './drift';
+import { busiestOf } from './busiest';
+import type { StepEvents } from './busiest';
 import type { DriftCurl, DriftOffer } from './drift';
 import riderRigOfWing from '../../rider/rig.json';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
@@ -72,7 +74,7 @@ import { laidOnBareFloor } from './measure';
 import { CHARGE_LOOK, CHARGE_WORDS, chargePainter } from './unbroken';
 import type { ChargeWords } from './unbroken';
 import { lanceTimes } from '../../../sim/weapons/knight_lance';
-import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
+import { GLINT, drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts, QuarrelLook } from './quarrel';
 import { MUSTER_TRIAL, musterBandTrial } from './muster';
 import { musterRow } from './muster-row';
@@ -96,21 +98,21 @@ import type { KegBlast, KegFlight, KegRoll, KegView } from './kegs';
 import { KEG_FLASH as GAME_KEG_FLASH, KEG_LOOKS as GAME_KEG_LOOKS, blastSplinters as gameBlastSplinters, kegBlastLife as gameKegBlastLife, kegLobAt as gameKegLobAt, kegPainter as gameKegPainter, kegRollAt as gameKegRollAt } from '../kegs';
 import type { KegLook as GameKegLook } from '../kegs';
 import { kitCard, kitCardDurationS, kitCardNumber, kitNumber } from '../../../data/index';
-import { laneTold } from '../../../sim/boss/role';
+import { boltTold } from '../../../sim/boss/role';
 import { COIN, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt, legPieceOf } from './strays';
 import type { LegLook } from './strays';
 import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
 import { FALCON_CUT } from '../falcons';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
-import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
+import { HATCHET_BURST_SETTING, HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
 import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
 import { lightLeft, listed } from '../weapons';
 import { HUNT_MARK as HUNT_MARK_WORD, MARK as MARK_LOOK, huntMark } from '../hunt';
 import { SHUFFLE_DUST_LOOK, shuffleBoot, shuffleDust } from '../ogre';
 import { shuffleDustTicks } from '../../../scenes/level/kinds';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
-import { pyreRing } from '../pyre';
+import { isOver, pyreRing } from '../pyre';
 import { BELL_PART_SETTING, CENSER_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
 import type { PyreWords } from './pyre';
 import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
@@ -118,12 +120,14 @@ import { planWord } from '../../../sim/weapons/plan_words';
 import { DEG, LEFT, TURN, facingAngle, wayForward } from '../../../sim/weapons/frame';
 import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
 import { KEG_PUFFS } from '../kegs';
+import { CHAIN as CHAIN_LOOKS, haulChain } from '../haulchain';
+import { ARROW as ARROW_LOOKS, arrowAt, arrowDark, cutoffArrow } from '../cutoff';
 import { DEAD_FUSE_CARD, deadFusePainter } from '../deadfuse';
 import { deadFuseFacts, deadFuseLifeTicks } from '../index';
 import { swingPaintedForL, wingArcDeg } from '../index';
 import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
-import { codeMotionOfRegular, paintedAs, regularClipTable, stepHz } from '../../bodies/plan';
+import { codeMotionOfRegular, lineNumber, paintedAs, regularClipTable, stepHz } from '../../bodies/plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -213,6 +217,11 @@ function inputs(state: State, hz: number): InputBody[] {
 /** The inputs of a replay on hand, by the tick of the gate each was taken at; null while the page's own rider rides. */
 let replayInputs: Map<number, InputBody[]> | null = null;
 let played = 0;
+/** For a measure alone (`busiest`): by step played, how many events the rules reported on it, by the event's own name. Read only; nothing of the ride reads it. */
+const eventsOfSteps: StepEvents[] = [];
+/** For a measure alone (`guideBlocks`): the pad the drawn picture is read back through, and the sRGB bytes made linear once. */
+let guidePad: HTMLCanvasElement | null = null;
+let guideLinear: Float64Array | null = null;
 /** `rideOn`: the count of steps the ride stops at, or -1 (rideToTick stops at its tick alone). */
 let stepStop = -1;
 
@@ -450,6 +459,8 @@ type Kegged = {
   game?: Map<number, { look: GameKegLook; item: KegItemOfScene }>;
 };
 let kegged: Kegged | null = null;
+/** What `arrowView` asked of the game's painter on the picture last shown (see `arrowSeen`). */
+let arrowSaid: Record<string, unknown>[] = [];
 /**
  * THE KEGS BY THE GAME'S OWN PAINTERS (src/world/effects/kegs.ts, kegPainter; the lead's order of Dec 5, 2026, 9:10 AM
  * MT: "lob and blast built at T49"): `kegsAs('game')` and the stills of `kegsHere` and `kegsRide` are laid by the
@@ -462,9 +473,12 @@ let kegsBy: 'draft' | 'game' = 'draft';
 let pyreWords: PyreWords = PYRE_WORDS;
 function pyreBy(by: 'band' | 'embers' | 'rule' | 'built'): void {
   // `built`: the game's own painter (src/world/effects/pyre.ts), named as index.ts names it
-  if (by === 'built') { register('shape', PYRE_LOOK, ANY, pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING))); return; }
-  if (by === 'band') register('shape', PYRE_LOOK, ANY, pyreBand(frameInfo, effects, () => pyreWords, trailBandL(), settingNumber(FIREBALL_PART_SETTING)));
-  else if (by === 'embers') register('shape', PYRE_LOOK, ANY, pyreEmbers(frameInfo, effects, () => pyreWords));
+  // R192: the scene lists the ring twice (the contract's word `over` on the second). The game's painter lays its two halves (`twice`); a draft of this
+  // page is laid whole on the first listing alone.
+  if (by === 'built') { register('shape', PYRE_LOOK, ANY, pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING), true)); return; }
+  const once = (p: WorldPainter): WorldPainter => (item, sink) => { if (!isOver(item)) p(item, sink); };
+  if (by === 'band') register('shape', PYRE_LOOK, ANY, once(pyreBand(frameInfo, effects, () => pyreWords, trailBandL(), settingNumber(FIREBALL_PART_SETTING))));
+  else if (by === 'embers') register('shape', PYRE_LOOK, ANY, once(pyreEmbers(frameInfo, effects, () => pyreWords)));
   else unregister('shape', PYRE_LOOK, ANY);
 }
 const GAME_FLASH_BY = GAME_KEG_FLASH.by;
@@ -1236,6 +1250,28 @@ const ringsMuted = new Set<RingLook>();
 let raysStill = false;
 /** For a sheet alone (`noRays`): the Smite's spark is painted by nothing, so that a still with and a still without tell what the cross painted and where. */
 let raysNone = false;
+/** For a sheet alone (`muteShapes`): the weapons' shapes of these looks are painted by nothing, so that a still with and a still without tell what such a painter drew and where. */
+const shapesMuted = new Set<string>();
+/**
+ * For a measure alone (`unlightShapes`; the flashes of a ride, the lead's fx95): the weapons' and mutations' shapes of these looks are painted by the game's
+ * own line, handed a sink whose `flashing` reads `reduced`, so that their ADDED LIGHT is not laid (flare.ts) while every other painter lays its own. The
+ * run with the word set beside the run without tells whose light a flash was. The state, the scene's list and the player's setting are not touched.
+ */
+const shapesUnlit = new Set<string>();
+function unlit(sink: WorldSink): WorldSink {
+  const out = Object.create(sink) as WorldSink;
+  Object.defineProperty(out, 'flashing', { value: FLARE_DROPPED[0], enumerable: true });
+  return out;
+}
+/**
+ * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` below 0 on the item it is handed: "not
+ * told", src/contracts/world.ts at `shape`, T55 as kit/REQUESTS.md R228 restates it; 0 is nought there and lays no trace), by the game's own line of weaponLines;
+ * the state and the scene's list are not touched. The still with the word set beside the still without tells what reading the word changed (the cure of Dec 10,
+ * 2026, stones.ts, layTrace).
+ */
+let stonesCornerOff = false;
+/** `arc` on a flown circle whose shape says no `sinceTurn`: any length below 0 (the contract at `shape`, T55). No length of the game. */
+const NOT_TOLD = -1;
 function reRing(): void {
   if (raysStill) {
     const rays = smiteSparkPainter(frameInfo);
@@ -1250,6 +1286,19 @@ function reRing(): void {
     }
   }
   for (const look of ringsMuted) register('ring', look, ANY, () => undefined);
+  if (stonesCornerOff) {
+    const game = weaponLines(frameInfo).find((l) => l.look === STONE_LOOK)!.painter;
+    register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: NOT_TOLD }, sink));
+  }
+  if (shapesUnlit.size) {
+    const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l.painter]));
+    for (const look of shapesUnlit) {
+      const game = lines.get(look);
+      if (!game) throw new Error(`effects dev: no line of the game paints the look ${look}`);
+      register('shape', look, ANY, (item, sink) => game(item, unlit(sink)));
+    }
+  }
+  for (const look of shapesMuted) register('shape', look, ANY, () => undefined);
   if (smiteMode === 'off') return;
   const plain = hitSpark(frameInfo, effects, paintedForL());
   const rays = smiteSparkPainter(frameInfo);
@@ -1276,6 +1325,23 @@ function reRing(): void {
  */
 type RotMode = 'off' | 'ground' | 'whole' | 'under';
 let rotMode: RotMode = 'off';
+/**
+ * WILDFIRE VOLLEY'S BURST IN A REAL FIGHT, A FILM'S STAND-IN (`burstsRide`; the lead's fx94, Dec 10, 2026). No ride of the page carries the evolved form (a ride begins at
+ * the first rank of the base form: src/sim/weapons/index.ts l.43). While it is on, the page follows the ride's own hatchets in the state (the weapon's `own.hatchets`,
+ * read, never written) and, on the step one of them ENDS that has hit a body, shows the scene, in a copy of the list of shapes, the rules' circle of one tick where the
+ * body it hit last stood, as the evolved row's rule lays it (src/sim/weapons/cinder_hatchets.ts l.75, l.79, l.148), its radius the evolved row's by name times `area`.
+ * So the bursts fall when and where the rule would burst THESE hatchets: the base row's volley, not the evolved row's wider and quicker one. A hatchet thrown and ended
+ * on one step is not followed (`missed` counts the hits of such hatchets). The scene keeps and lists the circle by its own code; the burst hurts nobody.
+ */
+let burstRide: { area: number } | null = null;
+let burstCount = 0;
+const burstsLaid: { tick: number; x: number; y: number; r: number; hatchet: number; onItsLastHit: boolean; inView: boolean }[] = [];
+let burstMissed = 0;
+type HatchetNow = { n: number; x: number; y: number; dx: number; dy: number; left: number; step: number; radius: number; hits: number; taken: number[]; lastX: number; lastY: number };
+function hatchetsNow(st: State): HatchetNow[] {
+  const slot = (st.build.weapons as unknown as { item: string; own: Record<string, unknown> }[]).find((w) => w.item === HATCHET_LOOK);
+  return ((slot?.own['hatchets'] as HatchetNow[] | undefined) ?? []).map((h) => ({ n: h.n, x: h.x, y: h.y, dx: h.dx, dy: h.dy, left: h.left, step: h.step, radius: h.radius, hits: h.hits, taken: [...h.taken], lastX: h.lastX, lastY: h.lastY }));
+}
 const rotAt = new Map<string, { tick: number; x: number; y: number; body: string; form: string; r: number }>();
 /** 'under': the rot's burst items the scene listed in the picture before (kept), those laid under this picture's bodies (used), whether they are laid yet, and how many of them were not this picture's own. */
 let rotKept: WorldItem[] = [];
@@ -1329,10 +1395,18 @@ function reRot(): void {
   });
 }
 
+/** The game's own look of the sight's glint (../shots.ts, GLINT.look), kept to set it back after a page's word (glintAs). */
+const GLINT_LOOK: string = GLINT.look;
+
 const effectsDev = {
   width, height,
   /** See `RotMode`. Answers the mode that stands. */
   rot(mode: RotMode): RotMode { rotMode = mode; reRot(); return rotMode; },
+  /** `burstsRide` (see above): on at that share of the evolved row's radius (1: no Area), or off with null. Says what it laid so far and the hits it could not follow. */
+  burstsRide(area: number | null): { on: boolean; laid: typeof burstsLaid; missed: number } {
+    burstRide = area === null ? null : { area };
+    return { on: burstRide !== null, laid: [...burstsLaid], missed: burstMissed };
+  },
   /**
    * The deaths the page stood the rot in for whose burst the scene still shows at this tick (src/scenes/level/kinds.ts, deathBurstTicks: the rot itself is laid for the death's share of it, index.ts, deathClipShare), each with its place
    * as a point of this window, the body's radius in pixels and THE BOX the burst is held in, in pixels of this
@@ -1436,6 +1510,7 @@ const effectsDev = {
     run = createSim(asRecorded ? file.start : { ...file.start, view: viewOf(fieldAspect ?? width / height) }, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
     replayInputs = byTick;
     played = 0;
+    eventsOfSteps.length = 0;
     scene.reset();
     seen = [];
     return { w: run.state.view.w, h: run.state.view.h, steps: file.steps, seed: file.seed, asRecorded };
@@ -1480,8 +1555,14 @@ const effectsDev = {
       const formOf = new Map<number, string>();
       const wasOf = new Map<number, { body: string; r: number }>();
       for (const e of sim.state.enemies) { formOf.set(e.id, e.form); wasOf.set(e.id, { body: String(e.body), r: e.radius }); }
+      const hatchetsWere = burstRide ? hatchetsNow(sim.state) : [];
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
+      if (report.events.length > 0) {
+        const byName: Record<string, number> = {};
+        for (const e of report.events) byName[e.type] = (byName[e.type] ?? 0) + 1;
+        eventsOfSteps[played - 1] = byName;
+      } else eventsOfSteps[played - 1] = undefined;
       watchKegs(sim.state);
       watchPops(sim.state);
       watchSteps(sim.state, report.events);
@@ -1537,11 +1618,45 @@ const effectsDev = {
           lastStamp = { ...c, way };
         }
       }
+      // Wildfire Volley's bursts of this step (`burstsRide`): each followed hatchet that is gone and had hit a body, where the body of its last hit stood
+      const bursts: { x: number; y: number; r: number }[] = [];
+      if (burstRide) {
+        const are = hatchetsNow(sim.state);
+        const live = new Set(are.map((h) => h.n));
+        const hits = report.events.filter((e): e is Extract<typeof e, { type: 'enemyHit' }> => e.type === 'enemyHit' && e.weapon === HATCHET_LOOK && e.kind !== 'status');
+        const r = settingNumber(HATCHET_BURST_SETTING) * burstRide.area;
+        // the hits of this step by the hatchets that fly on are theirs (what each took anew); what is left is the hits of the hatchets that ended on it
+        const left = hits.map((e) => ({ e, used: false }));
+        for (const h of are) {
+          const before = hatchetsWere.find((w) => w.n === h.n)?.taken ?? [];
+          for (const id of h.taken.filter((t) => !before.includes(t))) { const mine = left.find((l) => !l.used && l.e.id === id); if (mine) mine.used = true; }
+        }
+        for (const h of hatchetsWere) {
+          if (live.has(h.n)) continue;
+          // an ended hatchet's hits of the step, as the rule takes them (cinder_hatchets.ts l.129 to l.142): the bodies not yet taken that stood in the stretch it flew,
+          // the nearest to where it was first, as many as it had hits left; a wall or a barrier may have ended the stretch sooner, so its whole step is the widest reading
+          const go = Math.min(h.step, h.left);
+          const near = (p: { x: number; y: number }): number => { const t = Math.max(0, Math.min(go, (p.x - h.x) * h.dx + (p.y - h.y) * h.dy)); return Math.hypot(p.x - (h.x + h.dx * t), p.y - (h.y + h.dy * t)); };
+          const mine = left.filter((l) => !l.used && !h.taken.includes(l.e.id) && near(l.e.pos) <= h.radius + (wasOf.get(l.e.id)?.r ?? 0))
+            .sort((p, q) => Math.hypot(p.e.pos.x - h.x, p.e.pos.y - h.y) - Math.hypot(q.e.pos.x - h.x, q.e.pos.y - h.y)).slice(0, h.hits);
+          for (const m of mine) m.used = true;
+          const last = mine.length ? mine[mine.length - 1]!.e.pos : h.taken.length ? { x: h.lastX, y: h.lastY } : null;
+          if (!last) continue;
+          bursts.push({ x: last.x, y: last.y, r });
+          const v = sim.state.view;
+          burstsLaid.push({ tick: sim.state.clock.tick, x: last.x, y: last.y, r, hatchet: h.n, onItsLastHit: mine.length > 0, inView: Math.abs(last.x - v.x) <= v.w / 2 - r && Math.abs(last.y - v.y) <= v.h / 2 - r });
+        }
+        // the hits no followed hatchet owns: those of hatchets thrown and ended on one step
+        burstMissed += left.filter((l) => !l.used).length;
+      }
       // the rot at these deaths (`rot`): the circles the rules would lay about the fallen bodies, in a copy of the list
       const now = sim.state.clock.tick;
       const rotR = settingNumbers('mutation_blight_blightborn')[1] ?? 0;
-      const shown = spreads.length
-        ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
+      const burstShapes = bursts.map((p) => ({ id: Number.MAX_SAFE_INTEGER - 20000 - burstCount++, slot: 0, weapon: HATCHET_LOOK, form: 'evolved', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: p.r } }));
+      // the picture of this tick is drawn from the state anew (`shownState0`): the bursts stand in it for their one tick as a stand-in of `flashHere` does
+      if (burstShapes.length) stood = { tick: now, shapes: [...(sim.state.shapes ?? []), ...burstShapes] };
+      const shown = spreads.length || burstShapes.length
+        ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...burstShapes, ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
         : sim.state;
       scene.tick(withWingLast(withReachTwins(shown)), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
@@ -1810,8 +1925,9 @@ const effectsDev = {
   tellAhead(way: 'whole' | 'half' | 'rim' | 'rimTrial' | null): { way: string | null; shown: typeof tellAheadSaid } {
     tellAheadWay = way;
     if (way) {
-      const built = pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING));
-      register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = tellTwins.get(item.id); if (w) paintTwin(item, sink, w); else built(item, sink); });
+      const built = pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING), true);
+      // a twin of this page is laid once, on the first listing (R192: the scene lists a ring of this look twice)
+      register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = tellTwins.get(item.id); if (w) { if (!isOver(item)) paintTwin(item, sink, w); } else built(item, sink); });
     } else unregister('shape', PYRE_LOOK, ANY);
     return { way, shown: tellAheadSaid };
   },
@@ -1925,6 +2041,7 @@ const effectsDev = {
     if (!way) { if (before) register('shape', PYRE_LOOK, ANY, before); return; }
     register('shape', PYRE_LOOK, ANY, Object.assign((item: WorldItem, sink: WorldSink): void => {
       if (!isHuntMark(item.id)) { before?.(item, sink); return; }
+      if (isOver(item)) return;   // a stand-in of this page is laid once, on the first listing (R192)
       if (huntMarkWay === 'cap') paintHuntMark(item, sink, settingNumber('weapon_ground_alpha_max'));
       else if (huntMarkWay === 'firm') paintHuntMark(item, sink, HUNT_MARK.firm);
       else if (huntMarkWay === 'game') { huntMarkDrawn = sink.now === undefined ? null : sink.now - need().state.clock.tick; gameHuntMark({ ...item, what: HUNT_MARK_WORD }, sink); }
@@ -1964,6 +2081,7 @@ const effectsDev = {
     const game = shuffleDust(frameInfo), life = shuffleDustTicks();
     register('shape', PYRE_LOOK, ANY, (item, sink) => {
       if (item.id !== SHUFFLE_STAND_ID) { before?.(item, sink); return; }
+      if (isOver(item)) return;   // a stand-in of this page is laid once, on the first listing (R192)
       const stood = shuffleStood;
       if (!stood || !shuffleStoodOn) return;
       game({ ...item, kind: 'ring', look: SHUFFLE_DUST_LOOK, x: stood.x, y: stood.y, size: stood.r, angle: stood.angle, facing: stood.facing, stateSince: stood.since, t: (stood.at - stood.since + stood.share) / life, flags: 0 }, sink);
@@ -2120,6 +2238,11 @@ const effectsDev = {
           const way = facing + (count > 1 ? ((-deg / 2 + (i * deg) / (count - 1)) * Math.PI) / 180 : 0);
           lay(what, HATCHET_LOOK, { kind: 'capsule', x0: at.x + Math.cos(way) * step * age, y0: at.y + Math.sin(way) * step * age, x1: at.x + Math.cos(way) * step * (age + 1), y1: at.y + Math.sin(way) * step * (age + 1), r: settingNumber(HATCHET_PART_SETTING) }, { from: now - age, until: now });
         }
+      }
+      // WILDFIRE VOLLEY'S BURST (../weapons.ts, hatchetsOf, the game's painter): `hatchetBurst` the rules' circle of one tick (src/sim/weapons/cinder_hatchets.ts, burst)
+      // at the nearest living body, the evolved row's radius by name, no Area; `hatchetBurstWide` the same at the cap of Area. The scene lists it on by its own code.
+      if (what === 'hatchetBurst' || what === 'hatchetBurstWide') {
+        lay(what, HATCHET_LOOK, { kind: 'circle', x: near.x, y: near.y, r: settingNumber(HATCHET_BURST_SETTING) * (what === 'hatchetBurstWide' ? settingNumber('area_mult_cap') : 1) }, { from: now, until: now }, 'evolved');
       }
       // THE RIME GLAIVE (../glaive.ts, the game's painter): `glaiveOt12R` one glaive 12 ticks after its throw on its way OUT to the knight's right (`L`: his left), its way
       // told as the scene will tell it in T52; `glaiveBt40R` the same on its way BACK, the first rank's throw behind it; `glaiveNt12R` on its way out with NO way told, as the
@@ -2498,7 +2621,7 @@ const effectsDev = {
         lanes.push(a);
         if (l0.lanes !== false) q.hazards.push({
           id: Number.MAX_SAFE_INTEGER - 600 - n++, ownerId: -1, owner: 'boss', attack: kitCard('R2').name, class: 'Hit', phase: 'tell',
-          shape: laneTold({ x0: root.x, y0: root.y, x1: root.x + Math.cos(a) * laneL, y1: root.y + Math.sin(a) * laneL, length: laneL }, wideL),
+          shape: boltTold({ x0: root.x, y0: root.y, x1: root.x + Math.cos(a) * laneL, y1: root.y + Math.sin(a) * laneL, length: laneL }, wideL),
           tellAt: now + toRelease - flickTell, liveAt: now + toRelease, endAt: now + toRelease + flickStrike, once: true, raw: 0, own: {},
         });
       }
@@ -2650,6 +2773,106 @@ const effectsDev = {
     const size = kegSize(frameInfo);
     return { tick: now, pxPerL: k, kegL: size, kegPx: size ? [Math.round(size.girthL * k * 100) / 100, Math.round(size.lengthL * k * 100) / 100] : null, things: said };
   },
+  /**
+   * THE CHAIN OF THE CENSER HAULED BACK, A SHEET'S STAND-IN, NOTHING OF IT LISTED BY THE GAME YET (../haulchain.ts; the keeper's row O2857; the scene lists the
+   * item when its builder builds it). Each chain is laid by the GAME's painter (haulChain, the one `installEffects()` names) on a stand-in shot shown to the scene
+   * in a copy of the state: x, y the censer's ground point, x2, y2 his, in L from the middle of the window. `censer`: the game's rolling keg at the censer's end
+   * (the scene's stand-in for the censer today, its keg_roll item). A stand-in shot is laid by the scene where it lays a shot, NOT where it will lay the chain.
+   */
+  chainView(opts: null | { chains: { dx: number; dy: number; dx2: number; dy2: number; censer?: boolean }[] }): Record<string, unknown> {
+    if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
+    kegged = null;
+    if (!opts) return {};
+    const st = need().state;
+    const now = st.clock.tick, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const px = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const q: Kegged = { tick: now, hazards: [], shotWas: lookFor('shot', '', ''), kegs: true, flights: new Map(), blasts: new Map(), rolls: new Map(), strays: new Map() };
+    const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
+    const ticks = ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s'));
+    const step = behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticks;
+    const chain = haulChain(), roll = gameKegPainter('keg_roll', frameInfo, kegFacts);
+    const edge = lineNumber('edge_dark_L');
+    const said: Record<string, unknown>[] = [];
+    opts.chains.forEach((c, i) => {
+      const at = { x: v.x + c.dx, y: v.y + c.dy }, root = { x: v.x + c.dx2, y: v.y + c.dy2 };
+      const id = Number.MAX_SAFE_INTEGER - 900 - i;
+      q.hazards.push({
+        id, ownerId: -1, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+        shape: { kind: 'capsule', x0: at.x - step, y0: at.y, x1: at.x, y1: at.y, r }, liveAt: now, endAt: now + ticks, once: true, raw: 0,
+        prev: { x: at.x - step, y: at.y }, own: { hand: BOLT_HAND, vx: step, vy: 0, group: id, rays: 1, stays: false, free: true, ox: at.x - step, oy: at.y },
+      });
+      q.strays!.set(id, (sink) => {
+        chain({ x: at.x, y: at.y, x2: root.x, y2: root.y }, sink);
+        // the censer comes back toward him: its heading is from the censer to his point
+        if (c.censer) roll({ id, x: at.x, y: at.y, x2: 0, y2: 0, size: 0, angle: Math.atan2(root.y - at.y, root.x - at.x), t: 0, flown: 0 }, sink);
+      });
+      said.push({ i, censerPx: px(at.x, at.y), rootPx: px(root.x, root.y), longPx: Math.round(Math.hypot(at.x - root.x, at.y - root.y) * k * 100) / 100, linePx: Math.round(edge * CHAIN_LOOKS.line * k * 100) / 100,
+        linkPx: [Math.round(edge * CHAIN_LOOKS.linkLong * k * 100) / 100, Math.round(edge * CHAIN_LOOKS.linkWide * k * 100) / 100], linkEveryPx: Math.round(edge * CHAIN_LOOKS.linkEvery * k * 100) / 100, hole: CHAIN_LOOKS.hole, most: CHAIN_LOOKS.most, censer: c.censer === true });
+    });
+    kegged = q;
+    register('shot', ANY, ANY, (item, sink) => {
+      const f = q.strays!.get(item.id);
+      if (!f) { q.shotWas?.(item, sink); return; }
+      f(sink);
+    });
+    return { tick: now, pxPerL: k, chains: said };
+  },
+  /**
+   * THE HART'S PALE ARROW AT THE INSIDE END OF BRAMBLE CUTOFF, A SHEET'S STAND-IN, NOTHING OF IT LISTED BY THE SCENE OF THIS MAIN (../cutoff.ts; kit/REQUESTS.md
+   * R45; the scene's half is the scene builder's 784f7eb9). Each arrow is laid by the GAME's painter (cutoffArrow, the one `installEffects()` names) on a stand-in
+   * shot shown to the scene in a copy of the state: dx, dy the inside end's middle, dx2, dy2 the gap's middle, in L from the middle of the window; `t` the share of
+   * its life spent; `still`: the item carries the bit of Reduce Motion. The item's size is the radius the scene reads (the card of R1, Tell, radius_L).
+   * `disc`: the wall's disc at the inside end, laid by the GAME's neutral cue (the marks' row `warning`, look `neutral`) on a circle of that radius: a STAND-IN of
+   * the wall's inside end, whose own item no ride of this main lists. `arrow` false: the disc alone, the twin the arrow is measured against.
+   * A stand-in shot is laid by the scene where it lays a shot, NOT where it will lay the arrow (the scene's 784f7eb9: over every body). Read `arrowSeen` after `show`.
+   */
+  arrowView(opts: null | { arrow: boolean; disc: boolean; arrows: { dx: number; dy: number; dx2: number; dy2: number; t: number; still?: boolean }[] }): Record<string, unknown> {
+    if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
+    kegged = null; arrowSaid = [];
+    if (!opts) return {};
+    const st = need().state;
+    const now = st.clock.tick, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const px = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const r2 = (n: number): number => Math.round(n * k * 100) / 100;
+    const q: Kegged = { tick: now, hazards: [], shotWas: lookFor('shot', '', ''), kegs: true, flights: new Map(), blasts: new Map(), rolls: new Map(), strays: new Map() };
+    const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
+    const ticks = ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s'));
+    const step = behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticks;
+    const size = kitCardNumber('R1', 'Tell', 'radius_L');
+    const arrow = cutoffArrow(), disc = lookFor('warning', NEUTRAL_LOOK, '') ?? marksWarning;
+    const said: Record<string, unknown>[] = [];
+    opts.arrows.forEach((c, i) => {
+      const at = { x: v.x + c.dx, y: v.y + c.dy }, gap = { x: v.x + c.dx2, y: v.y + c.dy2 };
+      const id = Number.MAX_SAFE_INTEGER - 950 - i;
+      q.hazards.push({
+        id, ownerId: -1, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+        shape: { kind: 'capsule', x0: at.x - step, y0: at.y, x1: at.x, y1: at.y, r }, liveAt: now, endAt: now + ticks, once: true, raw: 0,
+        prev: { x: at.x - step, y: at.y }, own: { hand: BOLT_HAND, vx: step, vy: 0, group: id, rays: 1, stays: false, free: true, ox: at.x - step, oy: at.y },
+      });
+      const item = { x: at.x, y: at.y, x2: gap.x, y2: gap.y, size, t: c.t, flags: c.still ? REDUCE_MOTION : 0 };
+      const row: Record<string, unknown> = { i, endPx: px(at.x, at.y), gapPx: px(gap.x, gap.y), radiusPx: r2(size), t: c.t, flags: item.flags, laid: null };
+      q.strays!.set(id, (sink) => {
+        if (opts.disc) disc({ kind: 'warning', id, x: at.x, y: at.y, size, look: NEUTRAL_LOOK, form: 'live', shape: 'circle', t: 0, flags: 0 } as never, sink);
+        if (!opts.arrow) return;
+        // what the painter is asked for on THIS picture: the sheet's WANTED, to hold against what is counted on the still itself
+        const dark = arrowDark(sink), a = arrowAt(item, dark);
+        row['laid'] = a === null ? null : { darkPx: r2(dark), footPx: r2(a.from), paleFootPx: r2(a.from + dark), paleTipPx: r2(a.from + dark + a.long), longPx: r2(a.long), headLongPx: r2(a.headLong), headWidePx: r2(a.headWide), shaftPx: r2(a.shaft), alpha: a.alpha, way: a.way };
+        arrow(item, sink);
+      });
+      said.push(row);
+    });
+    kegged = q; arrowSaid = said;
+    register('shot', ANY, ANY, (item, sink) => {
+      const f = q.strays!.get(item.id);
+      if (!f) { q.shotWas?.(item, sink); return; }
+      f(sink);
+    });
+    return { tick: now, pxPerL: k, radiusL: size, lifeTicks: ticksOf(settingNumber('hart.bramble.life_s')), looks: ARROW_LOOKS, arrows: said };
+  },
+  /** What `arrowView` asked of the game's painter on the picture last shown (read after `show`): each arrow's wanted places and sizes in px of this window. */
+  arrowSeen(): Record<string, unknown>[] { return arrowSaid; },
   /** By whose painters the stills of `kegsHere` and `kegsRide` are laid from the next call on: `draft` (dev/kegs.ts, sheets 1 to 4) or `game` (src/world/effects/kegs.ts, the painters `installEffects()` names). */
   kegsAs(by: 'draft' | 'game'): string { kegsBy = by === 'game' ? 'game' : 'draft'; return kegsBy; },
   /**
@@ -2894,6 +3117,11 @@ const effectsDev = {
   /** What the scene's own item of the stand-in spark said of the struck body in the picture last shown under `sparkAs('scene')`: read after `show`. */
   sparkSeen(): { form: string; size2: number } | null { return sparkSeen; },
   /** The living regular Crossbowmen of the window at this tick, nearest the knight first, with the act each is in, and how many of their shots fly: for finding a still's tick. Reads only. */
+  /** A sheet's word: the look of the sight's glint (../shots.ts, GLINT.look) for the pictures of this page until the next call; null: the game's own again. Answers the look in force. */
+  glintAs(look: string | null): string {
+    (GLINT as { look: string }).look = look === null ? GLINT_LOOK : look;
+    return GLINT.look;
+  },
   bowmenNow(): { tick: number; men: { id: number; state: string; card: string; dL: number }[]; shots: number } {
     const st = need().state;
     const at = st.rider.pos, v = st.view;
@@ -3109,6 +3337,17 @@ const effectsDev = {
    * painted and where is read from the drawn pictures. Answers the looks left out.
    */
   muteRings(looks: RingLook[]): string[] { ringsMuted.clear(); for (const l of looks) ringsMuted.add(l); installEffects(); reRing(); return [...ringsMuted]; },
+  /** The weapons' shapes of these looks painted by nothing (a control of a measure: the still with them set beside the still without). */
+  /** `all`: every look a line of the game paints for a weapon or a mutation (the list is the lines' own, none typed here). */
+  unlightShapes(looks: string[]): string[] {
+    shapesUnlit.clear();
+    const every = looks.includes('all') ? [...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => l.look) : looks;
+    for (const l of every) shapesUnlit.add(l);
+    installEffects(); reRing(); return [...shapesUnlit];
+  },
+  muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
+  /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
+  stonesNoCorner(on: boolean): boolean { stonesCornerOff = on; installEffects(); reRing(); return stonesCornerOff; },
   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
    * For a sheet alone: the Smite's rays where the scene lists a plain spark. 'event': the sparks of
@@ -3323,7 +3562,7 @@ const effectsDev = {
    * is the rules' own of the tick; the knight's picture is laid between his last place and this one, so the
    * two may lie up to a tick's ride apart. Read only.
    */
-  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number }[] {
+  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number; stepL?: number; wayRad?: number; sinceTurnL?: number }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -3336,7 +3575,89 @@ const effectsDev = {
     };
     // the second place of the item too (a sector's muzzle where the scene names one, a capsule's far end), and what a kept shape says of its kept time (R94): a sheet's script counts the life as the painter does
     const second = (it: WorldItem): { p2x: number; p2y: number } => { const q = place({ ...it, x: it.x2, y: it.y2 } as WorldItem); return { p2x: q.px, p2y: q.py }; };
-    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}) }));
+    // a flown circle's words as the scene hands them to its painter (src/contracts/world.ts at `shape`): the length of its last step, its way, and how far it
+    // has flown since its way last turned (`arc`, T55; 0: not told or nought), so that a sheet's script can set what was drawn beside what the rules said
+    const flown = (it: WorldItem): { stepL?: number; wayRad?: number; sinceTurnL?: number } => (it.kind === 'shape' && it.shape === 'circle' && it.size2 > 0 ? { stepL: it.size2, wayRad: it.angle, sinceTurnL: it.arc } : {});
+    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it) }));
+  },
+  /**
+   * FOR THE ONE METHOD OF MEASURING FLASHES (the lead's fx99 of Dec 11, 2026, 12:27 AM MT): the drawn picture read back and brought to blocks of `blockPx`
+   * device px, for assets-src/fx-flare/flash_guide.py, whose terms are the web guide's (WCAG 2.2, "relative luminance", "general flash and red flash
+   * thresholds"; the tool names each with its source). By block, four numbers: the means of R, G and B made linear as the guide's "relative luminance"
+   * defines them (a byte over 255; at or under 0.04045 divided by 12.92, else ((c + 0.055) / 1.055) to the power 2.4), and the count of its px whose
+   * R / (R + G + B) is 0.8 or more (the guide's saturated red, its Note 3). Blocks that would hang over the right or the lower edge are left out, as the
+   * tool leaves them out. The tool proves this reading equal to its own reading of the same picture stored as a PNG (its stage `control`). Read only.
+   */
+  guideBlocks(alpha: number, blockPx: number, png = false): { rows: number; cols: number; b64: string; url: string | null } {
+    effectsDev.show(alpha);
+    if (!guidePad) { guidePad = document.createElement('canvas'); guidePad.width = width; guidePad.height = height; }
+    if (!guideLinear) {
+      guideLinear = new Float64Array(256);
+      for (let i = 0; i < 256; i++) { const c = i / 255; guideLinear[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    }
+    const to = guidePad.getContext('2d', { willReadFrequently: true });
+    if (!to) throw new Error('effects dev: no pad to read the picture back through');
+    to.clearRect(0, 0, width, height);
+    to.drawImage(canvas, 0, 0);
+    const px = to.getImageData(0, 0, width, height).data;
+    const lin = guideLinear;
+    const rows = Math.floor(height / blockPx), cols = Math.floor(width / blockPx);
+    const out = new Float32Array(rows * cols * 4);
+    const sums = new Float64Array(cols * 4);
+    for (let r = 0; r < rows; r++) {
+      sums.fill(0);
+      for (let y = r * blockPx; y < (r + 1) * blockPx; y++) {
+        let at = y * width * 4;
+        for (let c = 0; c < cols; c++) {
+          let sr = 0, sg = 0, sb = 0, red = 0;
+          for (let x = 0; x < blockPx; x++, at += 4) {
+            const R = lin[px[at]!]!, G = lin[px[at + 1]!]!, B = lin[px[at + 2]!]!;
+            sr += R; sg += G; sb += B;
+            if (R >= 0.8 * (R + G + B) && R > 0) red += 1;
+          }
+          const k = c * 4;
+          sums[k] = sums[k]! + sr; sums[k + 1] = sums[k + 1]! + sg; sums[k + 2] = sums[k + 2]! + sb; sums[k + 3] = sums[k + 3]! + red;
+        }
+      }
+      const n = blockPx * blockPx;
+      for (let c = 0; c < cols; c++) {
+        const k = c * 4, o = (r * cols + c) * 4;
+        out[o] = sums[k]! / n; out[o + 1] = sums[k + 1]! / n; out[o + 2] = sums[k + 2]! / n; out[o + 3] = sums[k + 3]!;
+      }
+    }
+    const bytes = new Uint8Array(out.buffer);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    // `png`: the same drawn picture, not drawn again, as a PNG: the tool's control reads it by its own way and wants these very numbers
+    return { rows, cols, b64: btoa(bin), url: png ? canvas.toDataURL('image/png') : null };
+  },
+  /**
+   * FOR THE SAME MEASURE: of the steps played so far, the first step of the `span` steps in a row on which the rules reported the most events (hits,
+   * deaths and the rest of `report.events`), the earliest where two tie: the stretch of a ride is so chosen by the ride and by no eye. Read only.
+   * `by`: the ONE event counted, by the rules' own name for it (`riderHit`: a hit on the knight); '' or left out, every event (busiest.ts).
+   */
+  busiest(span: number, by = ''): { first: number; events: number; played: number; eventsOfTheRide: number; by: string } {
+    return { ...busiestOf(eventsOfSteps, span, by), played };
+  },
+  /**
+   * FOR A MEASURE OF THE FLASHES OF A RIDE (the lead's fx95 of Dec 10, 2026, 11:11 PM MT): every item the scene lists for the picture last drawn, by its kind
+   * and look, where it stands on the picture (px) and its size in px, a second place where the scene names one. Read only: a script lays what flashed on the
+   * drawn picture beside what stood there. The ground's own items are left out (they fill the view and tell nothing).
+   */
+  allListed(): { kind: string; look: string; shape: string; px: number; py: number; sizePx: number; p2x: number; p2y: number }[] {
+    const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
+    const cam = model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const shake = (scene as LevelView).shake();
+    const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
+    const place = (x: number, y: number): { px: number; py: number } => {
+      const dx = (x - cam.x - shake.x) * k, dy = (y - cam.y - shake.y) * k;
+      return { px: Math.round(width / 2 + dx * cos - dy * sin), py: Math.round(height / 2 + dx * sin + dy * cos) };
+    };
+    return model.out.filter((it) => it.kind !== 'ground').map((it) => {
+      const q = place(it.x2, it.y2);
+      return { kind: String(it.kind), look: String(it.look), shape: String(it.shape), ...place(it.x, it.y), sizePx: Math.round(it.size * k), p2x: q.px, p2y: q.py };
+    });
   },
   /**
    * FOR A SHEET OF WHERE A WEAPON OF HIS STRIKES (the lead's order of Dec 6, 2026, 9:28 AM MT): the shapes of that weapon the RULES list on this tick (the state's
@@ -3951,11 +4272,15 @@ const effectsDev = {
       }
       if (m.what === 'death' && m.radius) row.addChild(new Graphics().circle(x * px, y * px, bodyL * px).stroke({ width: 1, color: 0x000000, alpha: 0.35 }));
       if (m.body) {
-        // the body under the effect: dying by its own painter at the same share of the scene's death, or
-        // standing where the moment is a hit
-        const lifeTicks = boar.clips.death.ticks;
-        const at = m.what === 'death' ? { deadAt: 0 } : {};
-        boarPainter({ ...base, kind: 'enemy', size: r, look: BOAR.id, form: 'regular', t: 0, ...at } as WorldItem, { ...sink, now: m.what === 'death' ? m.t * Math.min(lifeTicks, hz) : 0 });
+        // the body under the effect: dying by its own painter at the SAME TICK as the burst over it, or standing
+        // where the moment is a hit. The scene shows a death's burst for the plan's Steel fade (deathBurstTicks),
+        // longer than the body's death: from the death's end the body is gone and the burst is not, as in the game
+        // (before Dec 10, 2026 this strip drew the body at the burst's share of the body's OWN death, so a body
+        // stood under a burst that had outlived it).
+        const lifeTicks = Math.min(boar.clips.death.ticks, hz);
+        const burstTick = m.t * deathBurstTicks();
+        if (m.what !== 'death') boarPainter({ ...base, kind: 'enemy', size: r, look: BOAR.id, form: 'regular', t: 0 } as WorldItem, { ...sink, now: 0 });
+        else if (burstTick < lifeTicks) boarPainter({ ...base, kind: 'enemy', size: r, look: BOAR.id, form: 'regular', t: 0, deadAt: 0 } as WorldItem, { ...sink, now: burstTick });
       }
       if (m.what === 'big' && key && under) {
         // the giants' last death key under the spray, fading over the spray's life as its painter fades it

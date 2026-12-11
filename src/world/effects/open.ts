@@ -46,14 +46,14 @@ function thrown(t: number): number {
  * Under the player's `flashing` reduced and off the light is NOT LAID and the paint stays at its strength
  * (game-plan/GAME-PLAN-settings.md l.36; the lead's rulings of Dec 6, 2026, 6:44 and 7:09 PM MT; flare.ts).
  */
-function twice(sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number, body: number, glow: number): void {
+export function twice(sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number, body: number, glow: number): void {
   if (alpha <= 0) return;
   const a = alpha > 1 ? 1 : alpha;
   if (body > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, a * body, f.ax, f.ay, false);
   if (glow > 0 && flareLaid(sink)) sink.picture(name, x, y, sx, sy, rot, WHITE, a * glow, f.ax, f.ay, true);
 }
 /** A turn that is the place's own: two blasts side by side do not show one picture the same way up. The numbers are a hash's, not the game's. */
-function turnOf(x: number, y: number): number {
+export function turnOf(x: number, y: number): number {
   const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
   return (v - Math.floor(v)) * TURN;
 }
@@ -194,9 +194,15 @@ export function bulwarkWave(book: FrameBook, settings: SettingsOf, radiusL: numb
 
 // PICKS of the Thunder Bell's look: shares.
 export const BELL = {
-  /** The bolt stands whole until this share of the strike's life and is gone at `boltGone`; at `flip` it is laid mirrored: one piece flickers as two. */
-  boltUntil: 0.3,
-  boltGone: 0.55,
+  /**
+   * The bolt stands whole until this share of the strike's life and is gone at `boltGone`; at `flip` it is laid mirrored: one piece flickers as two.
+   * CHANGED Dec 10, 2026 (the keeper's row O2743; tests/world/effects/bell-reads.test.ts) from 0.3 and 0.55: the strike's life is the
+   * span the bolt can hit (`w_bell_hit_s`; game-plan/BALANCE-weapons.md l.1197), and under the old shares its later half showed the
+   * strike on the ground alone, which read as a hit spark. Now the bolt is laid on every tick of the span but its last, whole past its
+   * half, and is gone just before the strike on the ground is (on the last tick the scene says 1: nothing of the Bell is laid there, as before). The Storm Eagles' lightning keeps the old two as its own (falcons.ts, FALCONS).
+   */
+  boltUntil: 0.6,
+  boltGone: 0.95,
   flip: 0.2,
   /** The strike on the ground is this share of its radius on the first tick and `to` of it on the last; it thins from `fadeFrom` of the life to nothing. */
   from: 0.7,

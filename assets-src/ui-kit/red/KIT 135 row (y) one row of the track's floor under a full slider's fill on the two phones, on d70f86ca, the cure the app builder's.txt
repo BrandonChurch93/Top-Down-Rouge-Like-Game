@@ -1,0 +1,14 @@
+KIT 135. Written 10:18 AM MT Dec 10, 2026 (clock read), before any cure lies under this branch.
+The tree: a child of KIT 134 d70f86ca1041834eeb6ea7d17694f21829c0b160 (agent/world-kit-lands; holds main 57b00891 and the screens' commit 289d3673, wholeBox), with row (y) added to tests/world/kit/lay_measure.mjs and nothing else changed.
+The stills: node tests/world/kit/stills.mjs --source --out <dir>/words settings/group_sound ; the same with --wordless into <dir>/bare (4 stills each).
+The measure: node tests/world/kit/lay_measure.mjs --from <dir>, the lines of row (y), word for word:
+
+(y) Text 100: DOES NOT HOLD: the fill of a full slider up to its rim: Settings' Sound, the Master and the Effects volume (the kit builder's find of Dec 10, 10:06 AM)
+    holds settings/group_sound "Master volume slider" wide: the track is painted y279..289 over the 168 columns x1242..1409, the fill's light 416 of 765: no row between its rims shows the floor
+    holds settings/group_sound "Master volume slider" ipad: the track is painted y434..449 over the 240 columns x1376..1615, the fill's light 415.3 of 765: no row between its rims shows the floor
+    FAULT settings/group_sound "Master volume slider" phoneUpright: the track is painted y1082..1105 over the 431 columns x356..786, the fill's light 413.5 of 765: 1 row of the track's floor shows between the fill and the rim, y1100 in 431 of 431 columns, the darkest at 93 of 765 (0.225 of the fill's)
+    FAULT settings/group_sound "Master volume slider" phoneSideways: the track is painted y587..610 over the 360 columns x1545..1904, the fill's light 413.5 of 765: 1 row of the track's floor shows between the fill and the rim, y605 in 360 of 360 columns, the darkest at 93 of 765 (0.225 of the fill's)
+    holds settings/group_sound "Effects volume slider" wide: the track is painted y427..437 over the 168 columns x1242..1409, the fill's light 416 of 765: no row between its rims shows the floor
+    holds settings/group_sound "Effects volume slider" ipad: the track is painted y682..697 over the 240 columns x1376..1615, the fill's light 415.3 of 765: no row between its rims shows the floor
+    FAULT settings/group_sound "Effects volume slider" phoneUpright: the track is painted y1682..1705 over the 431 columns x356..786, the fill's light 413.5 of 765: 1 row of the track's floor shows between the fill and the rim, y1700 in 431 of 431 columns, the darkest at 93 of 765 (0.225 of the fill's)
+    FAULT settings/group_sound "Effects volume slider" phoneSideways: the track is painted y938..961 over the 360 columns x1545..1904, the fill's light 413.5 of 765: 1 row of the track's floor shows between the fill and the rim, y956 in 360 of 360 columns, the darkest at 93 of 765 (0.225 of the fill's)

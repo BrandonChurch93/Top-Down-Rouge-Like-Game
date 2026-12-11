@@ -170,7 +170,21 @@ export const GLINT = {
   openOver: 1 / 3,
   /** G4 (Brandon's pick of Dec 4: the dark outline alone on bodies; BALANCE-feel.md l.214): under it the same shapes in the bodies' dark edge colour, grown by the bodies' whole dark edge, so that it stands on a pale floor. */
   edgeAlpha: 0.85,
+  /**
+   * G5, THE GLINT STANDS OVER THE HEAD OF THE NOCKED QUARREL, NEVER ON IT (PICK of Dec 11, 2026; the knight painter's finding of 5:56 AM MT, seen in the
+   * game: the star laid on the sight covered the crimson head, the body's own cue of danger, game-plan/ENEMIES-rosters.md l.67 to l.69, through the whole of W3,
+   * and at its first size read as a hit's spark). The sight's place is the head's middle (the part's release.json) and stays the bodies' painter's; what is
+   * laid there is mine. So the star's heart stands straight up the picture from the sight, its lowest dark paint `lift` of the shot's disk radius over
+   * the sight, and the star's arms and heart are `size` of their first size, as thick as they were: a twinkle on the steel, the red under it in full view. Up the picture whichever way he faces,
+   * so the mirrored body needs no word. Its arm down is cut at the heart: nothing of it reaches down to the head.
+   * To undo: `look` 'centred' (the star on the sight, as it stood until this pick).
+   */
+  lift: 0.25,
+  size: 0.75,
+  /** The look in force: `perched` the game's; `centred` as it stood until G5 and `none` for a sheet's stills alone (dev/dev.ts, glintAs sets and resets it; the game never does). */
+  look: 'perched' as GlintLook,
 } as const;
+export type GlintLook = 'perched' | 'centred' | 'none';
 
 /** The frames of the part `fx-quarrel` (assets-src/fx-quarrel/part.json): the painted quarrel, pointing along +x, and its outline in white. */
 export const PAINTED = 'fx-quarrel/quarrel', MASK = 'fx-quarrel/quarrel-mask';
@@ -393,16 +407,33 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
 }
 
 /**
- * The sight's glint: laid at (x, y) of the picture (the page hands the sight's own place over the bowman's
- * ground point), `share` of W3 gone (under 0 or over 1: nothing), `r` the radius of the disk of his shot.
+ * The sight's glint: laid for the sight at (x, y) of the picture (the body's painter hands the sight's own place
+ * over the bowman's ground point), `share` of W3 gone (under 0 or over 1: nothing), `r` the radius of the disk of
+ * his shot. It stands over that place, never on it (GLINT, G5).
  */
 export function sightGlint(sink: WorldSink, x: number, y: number, share: number, r: number): void {
   if (!(share >= 0) || share > 1 || !(r > 0)) return;
   const open = GLINT.openOver > 0 ? ease(share / GLINT.openOver) : 1;
   if (!(open > 0)) return;
   const es = edgeAndShadow();
-  const arm = r * GLINT.arm * open, thin = arm * GLINT.thin, heart = r * GLINT.heart * open;
   const g = es.darkInsideL + es.darkOutsideL;
+  if (GLINT.look === 'none') return;
+  if (GLINT.look === 'perched') {
+    // G5: the heart straight up the picture from the sight; the arm across whole, the arm up whole, the arm down cut at the heart's lower edge
+    const whole = r * GLINT.heart * GLINT.size, cy = y - (r * GLINT.lift + g + whole);
+    // the arms as thick as the first star's own: the picture is drawn without softened edges, and a thinner arm would starve to nothing short of its tip
+    const arm = r * GLINT.arm * GLINT.size * open, thin = r * GLINT.arm * GLINT.thin * open, heart = whole * open;
+    const tall = arm + heart, my = cy - (arm - heart) / 2;
+    // 'diamond' is 0.72 of its scale wide and 1 tall (src/scenes/level/shapes.ts): its long way is its y
+    sink.add('diamond', x, cy, thin + 2 * g, 2 * arm + 2 * g, TURN / 4, es.darkRgb, GLINT.edgeAlpha);
+    sink.add('diamond', x, my, thin + 2 * g, tall + 2 * g, 0, es.darkRgb, GLINT.edgeAlpha);
+    sink.add('disc', x, cy, heart + g, heart + g, 0, es.darkRgb, GLINT.edgeAlpha);
+    sink.add('diamond', x, cy, thin, 2 * arm, TURN / 4, GLINT.colour, 1);
+    sink.add('diamond', x, my, thin, tall, 0, GLINT.colour, 1);
+    sink.add('disc', x, cy, heart, heart, 0, GLINT.colour, 1);
+    return;
+  }
+  const arm = r * GLINT.arm * open, thin = arm * GLINT.thin, heart = r * GLINT.heart * open;
   // 'diamond' is 0.72 of its scale wide and 1 tall (src/scenes/level/shapes.ts): its long way is its y
   sink.add('diamond', x, y, thin + 2 * g, 2 * arm + 2 * g, 0, es.darkRgb, GLINT.edgeAlpha);
   sink.add('diamond', x, y, thin + 2 * g, 2 * arm + 2 * g, TURN / 4, es.darkRgb, GLINT.edgeAlpha);

@@ -26,9 +26,12 @@
 //   bodies        each painted body: its id, its part, its attack's card and times, its clips' lengths.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
+import type { GraphicsContext } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
 import { measuresTop } from '../../../scenes/level/measure';
+import { makeStaticShapes } from '../../../scenes/level/shapes';
+import { STRIP_SCENE, STRIP_SHAPES } from './strip-shapes';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, EnemyForm, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
@@ -1029,7 +1032,8 @@ function heldNow(): { tick: number; clockS: number; pxPerL: number; enemies: num
   const st = need().state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
   const inView = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2;
   const live = st.enemies.filter((e) => !e.gone && e.hp > 0);
-  const held = live.filter((e) => e.stunUntil > now || stagedAll).map((e): HeldBody => {
+  const half = stagedHalf ? halfOf(st) : null;
+  const held = live.filter((e) => e.stunUntil > now || stagedAll || (half !== null && half.has(e.id))).map((e): HeldBody => {
     const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form));
     return { id: e.id, look: e.body, form: e.form, part: b ? b.part : null, baked: b ? BAKED_PARTS.has(b.part) : false, until: e.stunUntil, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, radiusPx: e.radius * k, inView: inView(e) };
   });
@@ -1041,6 +1045,44 @@ function heldNow(): { tick: number; clockS: number; pxPerL: number; enemies: num
  */
 let stagedAll = false;
 function standInAll(on: boolean): void { stagedAll = on; }
+/**
+ * A STAND-IN OF THE PAGE, said wherever it is used: THE SCENE IS TOLD THE HOLD (the keeper's row O1216;
+ * work/manager/BUILD-56.md l.12: "THE FRAME'S TIME HOLDS WHERE EVERY HELD BODY ON SCREEN THAWS ON ONE TICK."). The
+ * scene dates a thaw by what its own `tick` saw (src/scenes/level/bodies.ts, thawAt: the first tick the word of the
+ * ice is gone from a body SEEN held), and standInAll shows a picture alone. So the scene's `tick` is called once more
+ * for the tick the run stands at, with the COPY in which every living body is shown frozen and with no event: the next
+ * step of the ride, the stand-in lifted, is then the thaw of them all on one tick, dated by the scene itself. The
+ * run's state is not touched. Answers how many bodies the copy shows held.
+ */
+function standInSeen(): number {
+  if (!stagedAll) throw new Error('standInSeen tells the scene the hold of standInAll: call bodiesDev.standInAll(true) first');
+  const copy = pictured();
+  scene.tick(copy, []);
+  return copy.enemies.filter((e) => !e.gone && e.hp > 0).length;
+}
+/**
+ * A STAND-IN OF THE PAGE, said wherever it is used: A PACK HALF FROZEN (the keeper's row O1216; work/manager/BUILD-53.md
+ * point 6 (d): "a pack of a level's own size, half of it frozen"): every second living body, counted in the order of the
+ * rules' ids, shown frozen in a COPY of the state, so that a held body stands beside a free one. The run's state is not
+ * touched. `packNow` reads every living body in view with its place on the canvas and whether the picture shows it held.
+ */
+const EVERY_SECOND = 2;
+let stagedHalf = false;
+function standInHalf(on: boolean): void { stagedHalf = on; }
+function halfOf(state: State): Set<number> {
+  const live = state.enemies.filter((e) => !e.gone && e.hp > 0).map((e) => e.id).sort((a, b) => a - b);
+  return new Set(live.filter((_, i) => i % EVERY_SECOND === 0));
+}
+type PackBody = { id: number; look: string; form: string; part: string | null; baked: boolean; held: boolean; px: number; py: number; radiusPx: number };
+function packNow(): { tick: number; pxPerL: number; inView: PackBody[] } {
+  const st = need().state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
+  const half = stagedHalf ? halfOf(st) : null;
+  const inView = st.enemies.filter((e) => !e.gone && e.hp > 0 && Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).map((e): PackBody => {
+    const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form));
+    return { id: e.id, look: e.body, form: e.form, part: b ? b.part : null, baked: b ? BAKED_PARTS.has(b.part) : false, held: e.stunUntil > now || stagedAll || (half !== null && half.has(e.id)), px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, radiusPx: e.radius * k };
+  });
+  return { tick: now, pxPerL: k, inView };
+}
 
 /**
  * THE WAYS OF THE VEIL ON A HELD BAKED BODY, for a measure of what the added lay costs and a trial beside it (the lead's
@@ -1175,10 +1217,11 @@ function pictures(n: number, alpha: number): number {
 }
 function pictured(): State {
   const state = need().state;
-  if (staged === null && over === null && !stagedAll) return state;
+  if (staged === null && over === null && !stagedAll && !stagedHalf) return state;
   const copy = structuredClone(state);
-  if (stagedAll) for (const e of copy.enemies) {
-    if (e.gone || e.hp <= 0) continue;
+  const half = stagedHalf ? halfOf(state) : null;
+  if (stagedAll || half !== null) for (const e of copy.enemies) {
+    if (e.gone || e.hp <= 0 || !(stagedAll || half!.has(e.id))) continue;
     e.shown = [...(e.shown ?? []).filter((w) => w !== FROZEN_ITEM.look), FROZEN_ITEM.look] as typeof e.shown;
     e.stunUntil = Math.max(e.stunUntil, copy.clock.tick + 1);
   }
@@ -1806,7 +1849,7 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
  * show), on a ground of one colour. Gives the PNG's data address and its size. `widthPx`: the window's width
  * in device px, by which the veteran ring's lines are sized (LR202).
  */
-async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, win: number | StripWindow = 0, more: StripMore = {}): Promise<{ url: string; width: number; height: number; frames: string[]; shapes: number; moved: number; cell: { wL: number; hL: number; footL: number } }> {
+async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, win: number | StripWindow = 0, more: StripMore = {}): Promise<{ url: string; width: number; height: number; frames: string[]; shapes: number; moved: number; cell: { wL: number; hL: number; footL: number }; heads: { name: string; shiftL: [number, number] }[] }> {
   const { widthPx, heightPx, capRow } = typeof win === 'number' ? { widthPx: win, heightPx: undefined, capRow: undefined } : win;
   const b = bodyOf(id);
   if (veteran && !b.veteran) throw new Error(`"${id}" is no elite: only an elite is a veteran`);
@@ -1847,6 +1890,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
     under.position.set(Math.round((w - img.width) / 2), Math.round((h - img.height) / 2));
     row.addChild(under);
   }
+  const heads: { name: string; shiftL: [number, number] }[] = [];
   const frames: string[] = [];
   moments.forEach((m, i) => {
     const { at, now, flash } = momentOf(b, m);
@@ -1862,10 +1906,13 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
       // the shapes a painted body lays, the boxes and the points of its ice block (ice.ts): a unit square about
       // its middle and a unit point along its x, as the scene's own (src/scenes/level/shapes.ts l.130, l.131)
       add: (shape, x, y, sx, sy, rot, colour, alpha) => {
-        if (shape !== 'box' && shape !== 'tri') throw new Error(`the strip draws a painted body's boxes and points alone, got "${shape}"`);
-        const g = shape === 'box'
-          ? new Graphics().rect(-HALF_UNIT, -HALF_UNIT, 1, 1).fill(WHITE_FILL)
-          : new Graphics().poly([HALF_UNIT, 0, -HALF_UNIT, -HALF_UNIT, -HALF_UNIT, HALF_UNIT]).fill(WHITE_FILL);
+        if (!STRIP_SHAPES.includes(shape)) throw new Error(`the strip draws ${STRIP_SHAPES.join(', ')} alone (./strip-shapes.ts), got "${shape}"`);
+        // the glint of a sight (../sight.ts) is laid in the scene's own shapes: drawn from the scene's own contexts
+        const g = STRIP_SCENE.includes(shape)
+          ? new Graphics(sceneShape(shape))
+          : shape === 'box'
+            ? new Graphics().rect(-HALF_UNIT, -HALF_UNIT, 1, 1).fill(WHITE_FILL)
+            : new Graphics().poly([HALF_UNIT, 0, -HALF_UNIT, -HALF_UNIT, -HALF_UNIT, HALF_UNIT]).fill(WHITE_FILL);
         g.position.set(x * px, y * px);
         g.scale.set(sx * px, sy * px);
         g.rotation = rot;
@@ -1895,6 +1942,9 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         }
         laySprite(row, t, name, x, y, sx, sy, rot, tint, alpha, ax, ay, px, add);
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
+        // a head on its own layer (../regular.ts, headShift): how far the painter laid it from its place in its key, in L
+        // of the picture's own space, read back from the anchor it handed (the painter moves a layer by its anchor)
+        if (HEAD_LAYER.test(name)) { const p = pageInfo(name); if (p) heads.push({ name, shiftL: [(p.ax - ax) * p.wL, (p.ay - ay) * p.hL] }); }
       },
     };
     const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: (flash ? FLAG.flash : 0) | (m.frozen === true ? FLAG.stunned : 0), ...at } as WorldItem;
@@ -1903,13 +1953,13 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   });
   app.renderer.render(app.stage);
   const cell = { wL: CELL_W, hL: CELL_H, footL: FOOT * CELL_H };
-  if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, shapes, moved, cell };
+  if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, shapes, moved, cell, heads };
   const big = document.createElement('canvas');
   big.width = w * zoom; big.height = h * zoom;
   const c = big.getContext('2d')!;
   c.imageSmoothingEnabled = false;
   c.drawImage(alone, 0, 0, w * zoom, h * zoom);
-  return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames, shapes, moved, cell };
+  return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames, shapes, moved, cell, heads };
 }
 
 /** The ice a still of `iceStill` wears: the game's (../ice.ts: the crystals), or a look kept for the sheets (./ice-offers.ts: offer A, the former block). */
@@ -2603,11 +2653,22 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
   };
 }
 
+/** The scene's own context of one of its static shapes (src/scenes/level/shapes.ts, read and not written), made once for the page. */
+let sceneShapes: ReturnType<typeof makeStaticShapes> | null = null;
+function sceneShape(shape: string): GraphicsContext {
+  sceneShapes ??= makeStaticShapes();
+  const ctx = (sceneShapes as Record<string, GraphicsContext | undefined>)[shape];
+  if (ctx === undefined) throw new Error(`"${shape}" is no static shape of the scene`);
+  return ctx;
+}
+
+/** The plain frame of a head on its own layer (crest.py: `<part>/head-<key>`), not its white shape nor an edge. */
+const HEAD_LAYER = /^[^/]+\/head-/;
 /** A unit square's half and a shape's own white, which the tint colours: the strip's drawing, no numbers of the game. */
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, standInSeen, standInHalf, packNow, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
