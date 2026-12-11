@@ -13,7 +13,7 @@
 //      form of a code copied.
 //   4. A FORM THE BUILD COMPOSED IS NAMED SO: its moment ends as the build's do and the carry's list names
 //      each of its files not approved.
-// No name of a moment and no number of the game is typed.
+// No name of a moment and no number of the game is typed; one text key is (Export's button).
 import { describe, expect, it } from 'vitest';
 import { each } from '../../../src/ui/bind';
 import { BUILT, PLAIN, saveForm, saveFormName, tipStands } from '../../../src/ui/binders/g2/save-forms';
@@ -26,6 +26,8 @@ import { carried, FAMILIES, G2_READS_FILES_MS, TEXT_SIZES } from './g2-kit';
 
 const SCREEN = 'settings';
 const DISABLED = 'disabled';
+/** The words of Export's button, by their key. */
+const EXPORT = 'menu.settings.export';
 /** How many faults a red test shows of all it found. */
 const SHOWN = 12;
 const FILES = carried(SCREEN);
@@ -92,13 +94,13 @@ describe('the Save group of the Settings has a composed form for every way the s
       const base = keysOf(fileOf(saveForm(alone({}), held), family, size)!);
       const tip = less(keysOf(fileOf(saveForm(alone({ copied: true }), held), family, size)!), base);
       expect(tip.length, `${family}${size}: what the planning's tip adds`).toBeGreaterThan(0);
-      const exportKeys = new Set([...each(fileOf(saveForm(alone({}), held), family, size)!.elements)].filter((el) => el.control !== undefined && el.text_key !== undefined).map((el) => el.text_key!));
+      expect(keysOf(fileOf(saveForm(alone({}), held), family, size)!).has(EXPORT), `${family}${size}: Export's button on the plain group`).toBe(true);
       for (const way of WAYS.filter((w) => w.copied)) {
         const before = fileOf(saveForm({ ...way, copied: false }, held), family, size);
         const after = fileOf(saveForm(way, held), family, size);
         if (before === null || after === null) { faults.push(`${family}${size}: ${told(way)}: no form`); continue; }
-        // Whether a press is taken: no control of the group that the plain form offers stands dimmed in the form before the press.
-        const dimmed = [...each(before.elements)].some((el) => el.state === DISABLED && el.text_key !== undefined && exportKeys.has(el.text_key));
+        // Whether a press is taken: Export's button stands dimmed in the form before the press, or it does not.
+        const dimmed = [...each(before.elements)].some((el) => el.state === DISABLED && el.text_key === EXPORT);
         const shows = tip.every((k) => keysOf(after).has(k));
         if (dimmed !== !tipStands(way)) faults.push(`${family}${size}: ${told(way)}: a control dimmed ${dimmed}, the tip named ${tipStands(way)}`);
         if (shows !== tipStands(way)) faults.push(`${family}${size}: ${told(way)}: the tip shown ${shows}, named ${tipStands(way)}`);
