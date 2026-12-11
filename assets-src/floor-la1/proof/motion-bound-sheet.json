@@ -1,0 +1,860 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_motion_bound.py",
+ "tree": "15a36402e4f2dd3a69451f64feab807cbc352fe8",
+ "the_stills_tree": "15a36402e4f2dd3a69451f64feab807cbc352fe8",
+ "main": "main 57b00891",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_tile_in_use_bounded_sha256": "a5dc49a590ae6eeb55a339d0bcfbfed1504197bb093efab09eeece6ac2190f18",
+ "the_mild_tile_as_it_was_sha256": "f4cc17210bb56852687cec75edfd58fcebdf2a417551f2465b37321692faf595",
+ "the_step": {
+  "blur_px": 1.2,
+  "times": 0.9,
+  "dark_reach_px": 1
+ },
+ "only_the_tile_differs_the_five_pieces_of_wear_are_the_bounded_ones_in_both_runs": true,
+ "views": {
+  "whole": {
+   "wide": {
+    "px_a_L": 80.0,
+    "one_px_of_the_tile_is_drawn_over_px_of_the_window": 0.6089,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -5.344
+     ],
+     [
+      0.0,
+      -5.343
+     ],
+     [
+      0.0,
+      -5.342
+     ],
+     [
+      0.0,
+      -5.341
+     ],
+     [
+      0.0,
+      -5.341
+     ]
+    ],
+    "the_ground_stands_off_the_box_px": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.344
+     ],
+     [
+      0.0,
+      0.313
+     ],
+     [
+      0.0,
+      -0.029
+     ],
+     [
+      0.0,
+      -0.37
+     ],
+     [
+      0.0,
+      0.289
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     260,
+     340,
+     720,
+     640
+    ],
+    "px_that_differ_each_step_of": [
+     138000,
+     [
+      44095,
+      44038,
+      43902,
+      44082,
+      43929,
+      43923
+     ]
+    ],
+    "read_back_first_step_far_of_255": {
+     "mild": {
+      "own_tile": 4.41,
+      "the_tiles_place_on_the_still_px": [
+       0.0,
+       2.625
+      ],
+      "the_tile_in_use": 4.72
+     },
+     "bound": {
+      "own_tile": 4.29,
+      "the_tiles_place_on_the_still_px": [
+       0.0,
+       2.625
+      ]
+     }
+    },
+    "mean_step_between_neighbours": {
+     "mild": 11.129,
+     "bound": 10.239,
+     "bound_times_mild": 0.92
+    },
+    "mean_change_of_a_px_between_two_steps": {
+     "mild_each_pair": [
+      4.643,
+      8.209,
+      4.627,
+      4.459,
+      8.058
+     ],
+     "bound_each_pair": [
+      4.224,
+      7.513,
+      4.207,
+      4.06,
+      7.376
+     ],
+     "mild": 5.999,
+     "bound": 5.476,
+     "bound_times_mild": 0.913
+    },
+    "the_change_as_a_share_of_the_step": {
+     "mild": 0.539,
+     "bound": 0.535
+    },
+    "spread_over_all_steps": {
+     "mild": 3.523,
+     "bound": 3.22
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-wide-step1.png",
+       "sha256": "0e96e6cb35aa7294f3460238866556f59da7146431f16fa45723c85be4a7f1d3",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-wide-step2.png",
+       "sha256": "4a27c6eb13555b248b5c1736abfbd2d2080122a7def0f8fa6443af99e2652d1c",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-wide-step3.png",
+       "sha256": "3520ecd780ae3c73cd2c3320af380367c5dafa42bfa71c6115703668c74267fd",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-wide-step4.png",
+       "sha256": "fea6dbe4ee336a92a4a87dd116da56ef82f36634543d82a09ab4f727126e5e32",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-wide-step5.png",
+       "sha256": "5b3ae8b9edad535e342735ae5fe5060becfb096f58aeed1adc60fb313c502127",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-wide-step6.png",
+       "sha256": "8d5b59626379b5cb76a954054293eaf4732c57c35b1300daa4518d69bf180f2b",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/motion-kept/today-whole-wide-step1.png",
+       "sha256": "6340a63d37e279fbf8984520bbc73ed9274ff0e26830c6d66582d36bc62694c9",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-whole-wide-step2.png",
+       "sha256": "34d8c0d66ef1199b4adcfe669f35bd10c6be1811d671ffaca2da7b25440082b9",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-whole-wide-step3.png",
+       "sha256": "ddca78abe7e918b5b347e15416e8c88b4906e6a7e686cae54c6590eb0bb3a6f6",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-whole-wide-step4.png",
+       "sha256": "752e76e12249b6d6636849558ae0be594d2b8a783595f7fe311f94b1f5364d29",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-whole-wide-step5.png",
+       "sha256": "554b310bc3ac769c24354bb0d8a8b0b6911d928beb562786f9e96d0d437d0cfb",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-whole-wide-step6.png",
+       "sha256": "1b850871577de7983f8aec5a1fd41f83162c8e870bf5767365c628ba31dfda11",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    }
+   },
+   "phoneUpright": {
+    "px_a_L": 96.442,
+    "one_px_of_the_tile_is_drawn_over_px_of_the_window": 0.7341,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -6.442
+     ],
+     [
+      0.0,
+      -6.441
+     ],
+     [
+      0.0,
+      -6.44
+     ],
+     [
+      0.0,
+      -6.439
+     ],
+     [
+      0.0,
+      -6.438
+     ]
+    ],
+    "the_ground_stands_off_the_box_px": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.442
+     ],
+     [
+      0.0,
+      0.117
+     ],
+     [
+      0.0,
+      -0.323
+     ],
+     [
+      0.0,
+      0.237
+     ],
+     [
+      0.0,
+      -0.201
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     280,
+     1880,
+     740,
+     2180
+    ],
+    "px_that_differ_each_step_of": [
+     138000,
+     [
+      43368,
+      43409,
+      43535,
+      43361,
+      43420,
+      43495
+     ]
+    ],
+    "read_back_first_step_far_of_255": {
+     "mild": {
+      "own_tile": 2.36,
+      "the_tiles_place_on_the_still_px": [
+       0.0,
+       3.25
+      ],
+      "the_tile_in_use": 2.96
+     },
+     "bound": {
+      "own_tile": 2.32,
+      "the_tiles_place_on_the_still_px": [
+       0.0,
+       3.25
+      ]
+     }
+    },
+    "mean_step_between_neighbours": {
+     "mild": 9.642,
+     "bound": 8.823,
+     "bound_times_mild": 0.915
+    },
+    "mean_change_of_a_px_between_two_steps": {
+     "mild_each_pair": [
+      5.063,
+      5.981,
+      4.758,
+      5.993,
+      5.033
+     ],
+     "bound_each_pair": [
+      4.596,
+      5.438,
+      4.318,
+      5.449,
+      4.568
+     ],
+     "mild": 5.366,
+     "bound": 4.874,
+     "bound_times_mild": 0.908
+    },
+    "the_change_as_a_share_of_the_step": {
+     "mild": 0.557,
+     "bound": 0.552
+    },
+    "spread_over_all_steps": {
+     "mild": 2.718,
+     "bound": 2.472
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-phoneUpright-step1.png",
+       "sha256": "93ccb704d11d039bc6301a4ff52b203e509d7ca8676dc255fd7fb58849bd313b",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-phoneUpright-step2.png",
+       "sha256": "4d75c755dda100f1e3745131bc7138153388c110647c3925b78d72730e91e5d1",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-phoneUpright-step3.png",
+       "sha256": "46a898b5660de48271fc29b5a6bd1bf6cf1c1bcdb8ff129b7b8cd99967fe60d6",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-phoneUpright-step4.png",
+       "sha256": "e09bf308fdf03e9053316ce02c407686820e75839f088411a2d391ecc283aeb8",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-phoneUpright-step5.png",
+       "sha256": "2bc9889c2eb5b6740b86ed93dff1f9208eb4b68895710e5c5cae27dcc4bca7f1",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-whole-phoneUpright-step6.png",
+       "sha256": "6e78aeb5e5636084a1bdfa07f24232c748b92743d490e6d9bd4257ac82421158",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/motion-kept/today-whole-phoneUpright-step1.png",
+       "sha256": "1c00c3aa0acb46b40533b6e36e83db7864aa582d6913ca35fe7e66dd6b4354b6",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-whole-phoneUpright-step2.png",
+       "sha256": "55a5bffe55bee533223db97369865c78ec3a7d6fccd67968dde2faf1cebed88e",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-whole-phoneUpright-step3.png",
+       "sha256": "13ea9f47da8da0f2bd733207d2c580b2dfa1f4d9c02d1e5cb5c94877a8b9891e",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-whole-phoneUpright-step4.png",
+       "sha256": "f11f17927ee1c7814272c8372e9f44e1a4a651fc46177e3da645638232b9311f",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-whole-phoneUpright-step5.png",
+       "sha256": "586312615033c1b59e54d66661768f4fad6f5cfd4729e96d1be2130a7bfcd559",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-whole-phoneUpright-step6.png",
+       "sha256": "ed1d62d609b094508be0a00b9ee098aaff2e194eb0cb4c5e06b56e041fc2e9ff",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    }
+   }
+  },
+  "closer": {
+   "wide": {
+    "px_a_L": 106.667,
+    "one_px_of_the_tile_is_drawn_over_px_of_the_window": 0.8119,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -7.114
+     ],
+     [
+      0.0,
+      -7.113
+     ],
+     [
+      0.0,
+      -7.113
+     ],
+     [
+      0.0,
+      -7.113
+     ],
+     [
+      0.0,
+      -7.113
+     ]
+    ],
+    "the_ground_stands_off_the_box_px": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.114
+     ],
+     [
+      0.0,
+      -0.227
+     ],
+     [
+      0.0,
+      -0.34
+     ],
+     [
+      0.0,
+      -0.453
+     ],
+     [
+      0.0,
+      0.434
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     80,
+     300,
+     540,
+     600
+    ],
+    "px_that_differ_each_step_of": [
+     138000,
+     [
+      44931,
+      44916,
+      44910,
+      44739,
+      44766,
+      44891
+     ]
+    ],
+    "read_back_first_step_far_of_255": {
+     "mild": {
+      "own_tile": 2.02,
+      "the_tiles_place_on_the_still_px": [
+       0.0,
+       3.5
+      ],
+      "the_tile_in_use": 2.52
+     },
+     "bound": {
+      "own_tile": 1.95,
+      "the_tiles_place_on_the_still_px": [
+       0.0,
+       3.5
+      ]
+     }
+    },
+    "mean_step_between_neighbours": {
+     "mild": 8.914,
+     "bound": 8.113,
+     "bound_times_mild": 0.91
+    },
+    "mean_change_of_a_px_between_two_steps": {
+     "mild_each_pair": [
+      1.304,
+      1.064,
+      1.294,
+      1.295,
+      8.408
+     ],
+     "bound_each_pair": [
+      1.175,
+      0.959,
+      1.167,
+      1.167,
+      7.644
+     ],
+     "mild": 2.673,
+     "bound": 2.422,
+     "bound_times_mild": 0.906
+    },
+    "the_change_as_a_share_of_the_step": {
+     "mild": 0.3,
+     "bound": 0.299
+    },
+    "spread_over_all_steps": {
+     "mild": 2.927,
+     "bound": 2.656
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-wide-step1.png",
+       "sha256": "b35c8fd3057173ad09d0190ea2eab845bcf0aad5d975b681e596998fda5701b2",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-wide-step2.png",
+       "sha256": "ce33fff66a9b8422a02b5ec45ace5520ac7269289d3ad3f264b4eb117683b184",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-wide-step3.png",
+       "sha256": "0c38581958be9a85ff94a030cadc35cef1bdc80d39ee83c9c852fbb60a6b9bd9",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-wide-step4.png",
+       "sha256": "a8f25ae6731cdfc0b9d525d4409e0d5f84ed0521cca45a1038c93ab5f8a00d17",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-wide-step5.png",
+       "sha256": "bb382db39074a5d4a8025db3cf6c50af6925f9dca355e27aae3764af596bef64",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-wide-step6.png",
+       "sha256": "961b1637e3cb77e66c820e2966c39cfc28c2c9804ed1fbcf40efae62ac682355",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/motion-kept/today-closer-wide-step1.png",
+       "sha256": "4b5cf6bae7e4e67b1d27acf6188635b12144209f1712d9121ab4011be7e41da1",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-closer-wide-step2.png",
+       "sha256": "fe1818fb4934830b8e7638be2809d009418bf0f8e6aecb72eedbea16988facd7",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-closer-wide-step3.png",
+       "sha256": "58728b0abce848834dec4c0924555b2d3e7664367dfbe78627bb731b80e1e8c5",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-closer-wide-step4.png",
+       "sha256": "e159c9c9b6b6d9b43a5ab9179929f5e8578767d8d175e7596796df4a5baf157f",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-closer-wide-step5.png",
+       "sha256": "470a85fa1e5efc8baed8a9fd65cd1dd21106fa3ed00b9ff8db8e28fa4643127d",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-closer-wide-step6.png",
+       "sha256": "d560ad98894305d0790e5344b7dd1092036fd815185a90664d6a61db3ea327a7",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    }
+   },
+   "phoneUpright": {
+    "px_a_L": 128.589,
+    "one_px_of_the_tile_is_drawn_over_px_of_the_window": 0.9788,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -8.576
+     ],
+     [
+      0.0,
+      -8.575
+     ],
+     [
+      0.0,
+      -8.575
+     ],
+     [
+      0.0,
+      -8.575
+     ],
+     [
+      0.0,
+      -8.575
+     ]
+    ],
+    "the_ground_stands_off_the_box_px": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.424
+     ],
+     [
+      0.0,
+      -0.151
+     ],
+     [
+      0.0,
+      0.274
+     ],
+     [
+      0.0,
+      -0.301
+     ],
+     [
+      0.0,
+      0.124
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     560,
+     2120,
+     1020,
+     2420
+    ],
+    "px_that_differ_each_step_of": [
+     138000,
+     [
+      44280,
+      44694,
+      44425,
+      44678,
+      44816,
+      44238
+     ]
+    ],
+    "read_back_first_step_far_of_255": {
+     "mild": {
+      "own_tile": 1.97,
+      "the_tiles_place_on_the_still_px": [
+       0.0,
+       4.25
+      ],
+      "the_tile_in_use": 2.53
+     },
+     "bound": {
+      "own_tile": 1.93,
+      "the_tiles_place_on_the_still_px": [
+       0.0,
+       4.25
+      ]
+     }
+    },
+    "mean_step_between_neighbours": {
+     "mild": 7.486,
+     "bound": 6.803,
+     "bound_times_mild": 0.909
+    },
+    "mean_change_of_a_px_between_two_steps": {
+     "mild_each_pair": [
+      3.552,
+      4.505,
+      3.544,
+      4.724,
+      3.348
+     ],
+     "bound_each_pair": [
+      3.207,
+      4.077,
+      3.201,
+      4.273,
+      3.022
+     ],
+     "mild": 3.935,
+     "bound": 3.556,
+     "bound_times_mild": 0.904
+    },
+    "the_change_as_a_share_of_the_step": {
+     "mild": 0.526,
+     "bound": 0.523
+    },
+    "spread_over_all_steps": {
+     "mild": 2.044,
+     "bound": 1.851
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-phoneUpright-step1.png",
+       "sha256": "3fd8dfc051144e7a95441789163c3ffad6ef1013475cbef6a57d276b8d3936a0",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-phoneUpright-step2.png",
+       "sha256": "cc5207160d69ab7a63d0a53a3977e627bb0633a24e1c75215f6018a89d3ff393",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-phoneUpright-step3.png",
+       "sha256": "04c5cb597316e72a448fade6fa385cd57db614c993bad7c7dc4d665d18b700c5",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-phoneUpright-step4.png",
+       "sha256": "eeeee0bcdabc1d958d44c351ad069f28aea381267f5ca0f2fbebaf66505d9689",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-phoneUpright-step5.png",
+       "sha256": "40157c8ffc6b6a056faf9ecd85ec7d13fd1d990b92eb814ea35185e4584be29c",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/motion-kept/mild-closer-phoneUpright-step6.png",
+       "sha256": "930f72f026aea16b8e9707ee66d042cb8047f11d2603a875282d64ab029cc108",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/motion-kept/today-closer-phoneUpright-step1.png",
+       "sha256": "20dc18aa5442ca901221db0220471cb3a78aa65bd7324c4739eb20df471232fd",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-closer-phoneUpright-step2.png",
+       "sha256": "348fc27797c194c5ca1c5cd1a6086e52f43ebb1bdceeff4630507aa0a42cb354",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-closer-phoneUpright-step3.png",
+       "sha256": "50e18e29e4a338af8a8a79dc9d9e08718f4346e8ed1ba9dd7d91513f9a2bd6f2",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-closer-phoneUpright-step4.png",
+       "sha256": "8124f02d317207f56bbef2a394137850511fa1a5d50cbc0241487b6a6e85c070",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-closer-phoneUpright-step5.png",
+       "sha256": "16de2d3849b310d73b0f8e14e05501182d9c6280e372c9fc1732eff2fd8e88a0",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/motion-kept/today-closer-phoneUpright-step6.png",
+       "sha256": "bbe4512f298f8c5d43472f6bd8407ab4d563bcbdb5be504cf70c4eb59b22ead3",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The bounded step of sharpening while the view moves, beside the mild step as it was, LA1.3, step by step, page 1 of 2, the computer, main 57b00891 - 990x4878.jpg",
+   "bytes": 1757272,
+   "quality": 92,
+   "size": [
+    990,
+    4878
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The bounded step of sharpening while the view moves, beside the mild step as it was, LA1.3, step by step, page 2 of 2, the upright phone, main 57b00891 - 990x4878.jpg",
+   "bytes": 1770676,
+   "quality": 92,
+   "size": [
+    990,
+    4878
+   ]
+  }
+ ],
+ "fault": "A sheet of stills is not motion: a shimmer only a moving eye meets stays UNKNOWN until Brandon rides it, and the sheet can only say the bound moves less than the mild step, which was itself kept on stills. At the whole view the grass is still busy with fine pale grain in both panels, most on the computer. With the bound the grass is a little flatter in its shadows than the mild grass. Only the tile differs between the two runs; the worn earth in the box is the bounded one in both, so the sheet says nothing of the wear in motion. One ride, six steps, straight up the screen; no turn, no slow glide, no iPad, no sideways phone. Drawn by the machine's software, not by a device's chip. The 300 percent panels are a little narrower than the others.",
+ "seen": "My own reading, not a ruling. The two rows read alike at true size at both views; at 300 percent the bounded grass has shallower dark gaps and no new speck. In the pictures of the change the bounded panel is the darker of the two at both views and in both windows: the same blades light up, more faintly; no new place lights up and nothing pops. By the measure the bound's change between two steps is about nine tenths of the mild step's in every pair, as its grass is drawn about nine tenths as fine: it shimmers no more than the mild step did, and a little less. So the verdict of Dec 9 on the mild step (kept at both views) carries to the bound."
+}

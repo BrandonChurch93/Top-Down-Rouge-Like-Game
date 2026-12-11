@@ -20,9 +20,11 @@ import type { LaneWhich } from './lane-lay';
 import { backOf, beamLine, headAt, layLord, laySweep, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
 import { layTeeth, teethCardOf } from './teeth-lay';
+import { TOLL_LAY, layToll, tollCardOf } from './toll-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
 import { laySnag, snagCard } from './snag-lay';
 import { layEdge } from './edge-lay';
+import { PREVIEW_LAY, crossCardOf, layPreview, type PreviewWhich } from './preview-lay';
 import { chaseModules, layStatusChase, type ChaseCast } from './status-chase';
 import { STATUS_BAR, layStatus, layStatusClose, layStatusSpots, layStatusWalk } from './status-lay';
 
@@ -88,7 +90,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge' | 'status';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge' | 'status' | 'toll' | 'preview';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -138,6 +140,15 @@ export interface Asked {
   nobody?: boolean;
   /** The share of a tell that is run at the still (0 where left out), of the lays below that say so. */
   share?: number;
+  /**
+   * Of the lay `preview` alone (dev/preview-lay.ts): which of the plan's two attacks that show a mark as a
+   * preview, hand-set about the window's middle (left out: the Cross Swoop). `share`: of the first beat's
+   * tell. `later`: the first beat is over and the later mark's own tell is so far run (it is no preview then).
+   */
+  preview?: PreviewWhich;
+  later?: number;
+  /** Of the lay `toll` alone (dev/toll-lay.ts): the beat of the still, `share` of it run (left out: the tell). */
+  beat?: 'tell' | 'wake' | 'drop' | 'surge';
   /**
    * Of the lay `entry` alone (dev/entry-lay.ts: a boss's call in its locked ring, a stand-in for its body and
    * the call's entry marks in its role's bag; `marks` 'tell' at the `share` of its tell run, or 'live': its
@@ -731,6 +742,42 @@ export function packState(asked: Asked, aspect: number): PackState {
     state.view.y = middle.y;
     // The gap's middle, the rider's place, the two rows' far ends (the right one first), and the right row's first end.
     return { state, tick, at: [middle, rider, right, left, { x: middle.x + card.gap / 2, y: middle.y }] };
+  } else if (asked.lay === 'toll') {
+    // The Drowned Baron's B5 The Toll Returns (dev/toll-lay.ts): the seal at `place` (left out: the window's
+    // middle on the ground as the fixture set it), the rider in the dry notch, the window on the seal; `beat`
+    // and `share`, the moment of the still; `marks` 'none', no mark.
+    const card = tollCardOf();
+    const seal = asked.place ?? { x: state.view.x, y: state.view.y };
+    if (asked.marks !== 'none') layToll(state, card, { middle: seal, tick, beat: asked.beat ?? 'tell', share: asked.share ?? 0 });
+    const way = TOLL_LAY.notchTurn * Math.PI * 2;
+    const rider = { x: seal.x + Math.cos(way) * card.reach * TOLL_LAY.rider, y: seal.y + Math.sin(way) * card.reach * TOLL_LAY.rider };
+    state.rider.pos = { ...rider };
+    state.rider.prev = { ...rider };
+    state.view.x = seal.x;
+    state.view.y = seal.y;
+    // The seal, then the rider's place.
+    return { state, tick, at: [seal, rider] };
+  } else if (asked.lay === 'preview') {
+    // The plan's two attacks that show a mark as a preview (dev/preview-lay.ts), HAND-SET about the window's
+    // middle on the ground as the fixture set it, so that every corner of the outlines stands in the window:
+    // the X's two lanes as long as the window's short side lets at the lay's own turn; First Light's ring as
+    // broad as the short side lets. The rider on the crossing (the X is laid through him); under First Light
+    // in a first gap, on the floor under the preview. `marks` 'none', no mark.
+    const which = asked.preview ?? 'cross';
+    const middle = { x: state.view.x, y: state.view.y };
+    const way = PREVIEW_LAY.turn * Math.PI * 2;
+    const outset = settingNumber('mark_paint_outset_L');
+    const short = Math.min(v.w, v.h);
+    const reach = which === 'cross'
+      ? (short - (crossCardOf().wideL / 2 + outset + PREVIEW_LAY.edge) * 2) / Math.cos(way)
+      : short / 2 - outset - PREVIEW_LAY.edge;
+    if (asked.marks !== 'none') layPreview(state, { which, middle, way, reach, tick, share: asked.share ?? 0, ...(asked.later !== undefined ? { later: asked.later } : {}) });
+    const aside = way + Math.PI / 2;
+    const rider = which === 'cross' ? { ...middle } : { x: middle.x + Math.cos(aside) * reach * PREVIEW_LAY.rider, y: middle.y + Math.sin(aside) * reach * PREVIEW_LAY.rider };
+    state.rider.pos = { ...rider };
+    state.rider.prev = { ...rider };
+    // The middle, then the rider's place.
+    return { state, tick, at: [middle, rider] };
   } else if (asked.lay === 'trail') {
     const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
     // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.

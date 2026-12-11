@@ -95,6 +95,24 @@ export interface SeenHazard {
   lastPhase: string;
   /** The first tick the watcher saw it live; NO_TICK when it never did. */
   liveSeen: number;
+  /** The rider's count of hits taken (state.stats.hitsTaken) on the last tick the watcher saw it standing. */
+  lastHits: number;
+  /**
+   * The first tick the watcher read the list and it stood there no more, and the rider's count of hits taken
+   * on that tick; NO_TICK, and the count of its last sight, while it stands. The watcher reads between two
+   * steps: a mark that turns live and lands on the rider in one step is spent in that step (the rider's
+   * takeHits, `once`) and is never seen live; these three say it of such a mark (signs.ts, burstSeen).
+   */
+  leftTick: number;
+  leftHits: number;
+  /**
+   * The tick the rider's safety after a hit runs to (state.rider.safetyUntil) on the last tick the watcher saw
+   * it standing, and on the first read it stood there no more. A hit the Iron Bulwark turns into 0 is a landed
+   * hit of 0 (the lead's rulings of Dec 10, 2026, 9:53 and 11:02 AM MT, rows O2717 and O2720): the mark is
+   * spent and the clock of safety is started, and no hit is counted. The clock's rise says it (signs.ts, burstSeen).
+   */
+  lastSafe: number;
+  leftSafe: number;
   /**
    * The first tick the watcher saw it not spent in a fight whose field was cleared (the warning past the
    * fight's own clearAt, or any stage after the warning), it having been laid at or before that clearing;
@@ -238,6 +256,8 @@ export class Watcher implements BedRider {
 
   private readonly bodyIds = new Set<number>();
   private readonly hazardById = new Map<number, SeenHazard>();
+  /** The marks that stood in the list at the last read, by their ids. */
+  private stood = new Set<number>();
   private readonly handNos = new Set<number>();
   private readonly barrierById = new Map<number, SeenBarrier>();
   private readonly groundByKey = new Map<string, SeenGround>();
@@ -330,7 +350,11 @@ export class Watcher implements BedRider {
       if (g.state !== undefined && !was.states.some((s) => s.state === g.state)) was.states.push({ state: g.state, tick });
     }
     const standing: Record<string, number> = {};
+    const hits = state.stats.hitsTaken;
+    const safe = state.rider.safetyUntil;
+    const here = new Set<number>();
     for (const h of state.hazards) {
+      here.add(h.id);
       const effect = h.effect ?? null;
       const key = effect ?? 'harm';
       if (h.phase !== 'spent') standing[key] = (standing[key] ?? NONE) + ONE;
@@ -342,6 +366,7 @@ export class Watcher implements BedRider {
           makerBody: maker?.body ?? null, makerForm: maker?.form ?? null, makerRole: maker?.role ?? null, makerTougher: maker?.tougher === true,
           tick, wave, liveAt: h.liveAt, endAt: h.endAt, shape: JSON.parse(JSON.stringify(h.shape)) as unknown,
           inFight: state.boss !== null, lastTick: tick, lastPhase: h.phase, liveSeen: NO_TICK,
+          lastHits: hits, leftTick: NO_TICK, leftHits: hits, lastSafe: safe, leftSafe: safe,
           clearedSeen: NO_TICK, clearedStage: null, clearedBy: NONE,
         };
         this.hazardById.set(h.id, was);
@@ -349,6 +374,10 @@ export class Watcher implements BedRider {
       }
       was.lastTick = tick;
       was.lastPhase = h.phase;
+      was.lastHits = hits;
+      was.leftHits = hits;
+      was.lastSafe = safe;
+      was.leftSafe = safe;
       if (h.phase === 'live' && was.liveSeen === NO_TICK) was.liveSeen = tick;
       // The clearing is done on the first tick the clock stands on the fight's clearAt or past it (the
       // contract's BossFight.clearAt); the watcher reads before the step, so "past it" is the tick after.
@@ -369,6 +398,16 @@ export class Watcher implements BedRider {
         }
       }
     }
+    // The marks of the last read that stand in the list no more: the tick and the rider's hits of this read.
+    for (const id of this.stood) {
+      if (here.has(id)) continue;
+      const was = this.hazardById.get(id);
+      if (was === undefined || was.leftTick !== NO_TICK) continue;
+      was.leftTick = tick;
+      was.leftHits = hits;
+      was.leftSafe = safe;
+    }
+    this.stood = here;
     for (const [key, count] of Object.entries(standing)) {
       const most = seen.mostAtOnce[key];
       if (most === undefined || count > most.count) seen.mostAtOnce[key] = { count, tick };

@@ -22,6 +22,7 @@ import * as world_map from '../../../src/ui/binders/world_map';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import type { Family } from '../../../src/ui/window-rule';
+import { layPointedRules } from '../../../src/ui/pointed-rule';
 import { carried, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
 
@@ -62,7 +63,9 @@ function showing(screen: Screen, of: Carried): LayoutElement[] {
   fit();
   if (HEADED.includes(screen.id)) layHead(elements, of.file);
   if (PRICED.includes(screen.id)) layPrice(elements, of.file);
-  if (CLEARED.includes(screen.id)) layClear(elements);
+  if (CLEARED.includes(screen.id)) layClear(elements, of.file);
+  // Every binder of these lays the pointed rule from the kit, once, after its other hands (src/ui/binders/g2/pointed.ts; row O2373).
+  layPointedRules(elements);
   return elements;
 }
 

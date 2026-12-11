@@ -4,6 +4,7 @@
 // See src/ui/bind.ts for a binder's shape.
 import type { Binder } from '../bind';
 import type { Step } from '../road';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['delete_save'] as const;
 
@@ -20,7 +21,8 @@ export const stepBefore = (step: DeleteStep): DeleteStep | null => STEPS[STEPS.i
 export const TITLES: Record<DeleteStep, string> = { first: 'menu.save.delete1_title', second: 'menu.save.delete2_title' };
 export const GO_ON: Record<DeleteStep, string> = { first: 'menu.common.continue', second: 'menu.save.delete_btn' };
 
-export const bind: Binder = () => {};
+/** No value is laid; the one thing bound is the look of a rule: every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts). */
+export const bind: Binder = (elements) => { layPointedRules(elements); };
 
 /** What the prompts show: the step alone. */
 export interface DeleteView { step: DeleteStep }

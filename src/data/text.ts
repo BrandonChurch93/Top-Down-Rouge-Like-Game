@@ -291,6 +291,8 @@ export type TextKey =
   | "menu.ending.title"
   | "menu.fault.back_title"
   | "menu.fault.head"
+  | "menu.fault.no_ride_head"
+  | "menu.fault.no_ride_notice"
   | "menu.fault.notice"
   | "menu.glyph.arrows"
   | "menu.land.best_lord"

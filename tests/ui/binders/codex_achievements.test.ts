@@ -14,6 +14,7 @@ import * as reducer from '../../../src/ui/binders/codex_achievements';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
 import { TABS as TAB_SCREENS, controlOf } from '../../../src/ui/binders/codex_armoury';
+import { ruled } from './g3-rules';
 
 const SCREEN = 'codex_achievements';
 const files = everyFile(SCREEN);
@@ -66,7 +67,7 @@ describe('the binder of the Achievements', () => {
       expect(wallet).toBe(count(view.wallet));
       expect(laid(file, view)).toEqual(file.elements);
     }
-    for (const c of files.filter((f) => f.moment === plain)) expect(boundBy(bind, SCREEN, c.file)).toEqual(asCarried(c.file.elements));
+    for (const c of files.filter((f) => f.moment === plain)) expect(boundBy(bind, SCREEN, c.file)).toEqual(ruled(asCarried(c.file.elements)));
   });
 
   it('each row says how far its task has got: the tally of the account, the mark of no value where none is known, the bar by the share', () => {

@@ -162,7 +162,7 @@ describe("the Censer's curls as the painter lays them, at every level of the wea
   const read = readPart(join(ROOT, 'assets-src', CENSER_PART)) as { part: unknown; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
   const packed = new Map<string, FrameFacts>();
-  for (const f of (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames) packed.set(f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay });
+  for (const f of (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames) packed.set(f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay });
   const book: FrameBook = (name) => packed.get(name) ?? null;
   const paint = censerSmoke(book, bright, R, censerTurnTicks(), settingNumber('weapon_ground_alpha_max'));
   // the radius of every rank and of the evolved row; then each widened (Area, src/sim/weapons/shapes.ts,

@@ -1,0 +1,292 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "57b00891",
+ "head": "6b73ea0c792d18a38199ef1941589311ac004f38",
+ "seed": 20261202,
+ "underTheKnightAtThisHead": [
+  [
+   "mutation_steel",
+   "circle"
+  ],
+  [
+   "mutation_frost",
+   "sector"
+  ],
+  [
+   "knight_lance",
+   "capsule"
+  ],
+  [
+   "unbroken_charge",
+   "capsule"
+  ],
+  [
+   "frost_horn",
+   "sector"
+  ]
+ ],
+ "list": [],
+ "rows": [
+  {
+   "row": "knight_lance|LA1.3|evolved|capsule",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Sunderlance on the iPad on level 3, the knight and the horse read whole over the couch's fire in all four ways; right and left it runs out from under the horse, down it leaves below his bar, up it rises from behind his plume. NOT of the fire, seen with it and READ from the scene's list: to the right three sparks of frozen Battering Rammers that stand behind him are listed OVER him and two show on his plume and his cloak; up the screen the death bursts of two Gargoyle Hounds that died at his place are listed over him (the grey puff on the horse's head), with the heal's ring and the damage numbers (the numbers' layer). The sparks' and the bursts' order is the scene builder's row of fx57, held by his 927a63be, not landed. The cut of the Crimson Oath this ride also carries is listed over him and does not wash him, its bright edge beyond him; the blue glints at the hooves are gems taken up at his place, listed under him. Slight, as before: the fire leaves from the hooves and not from the lance's point (one thing reads as another)."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "knight_lance-la1-3-ipad-evolved-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 45266,
+      "tick": 44678,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       1551,
+       1153,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.16632186673064,
+       199.72055427251735
+      ],
+      "sha256": "76abea2e1bca416cf369d87e4b6be49ff180a70b7b9abf163e266b4f972d7972"
+     },
+     {
+      "file": "knight_lance-la1-3-ipad-evolved-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 50674,
+      "tick": 50005,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       962,
+       835,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.51922786281693,
+       196.67955672462722
+      ],
+      "sha256": "976a9890f39a6338ea3cbfb6a8e9cc80caa211d8e487081e5641a36490450551"
+     },
+     {
+      "file": "knight_lance-la1-3-ipad-evolved-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 46438,
+      "tick": 45830,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       1149,
+       512,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.26073225884056,
+       199.10158583525777
+      ],
+      "sha256": "191df6c1b56e519f1e96c33e3bac544b764c296fea543d773cf0482ba8fb32f2"
+     },
+     {
+      "file": "knight_lance-la1-3-ipad-evolved-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 44680,
+      "tick": 44174,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       1364,
+       1086,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.68638152513836,
+       199.7230484988454
+      ],
+      "sha256": "015c20601ae9a6c61fed845f54e8f73a891edf3ba222c176fcb9262e1bbd0340"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.3|evolved|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Crimson Oath on the iPad on level 3, the white cut stands beyond the knight and the horse in all four ways; up the screen his plume and the lance's point stand before it. ['greatsword','sector'] is not in the scene's list and none is wanted. NOT of the cut, seen with it and READ from the scene's list: up the screen the two pale yellow bands on the ground are the Holy mutation's lines (mutation_holy, boxes), listed under him; the blue glint at the hooves is a gem taken up at his place, listed under him."
+   },
+   "pairStands": false,
+   "cells": {
+    "ipad": [
+     {
+      "file": "greatsword-la1-3-ipad-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 15.0,
+      "show": 19837,
+      "tick": 19534,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       867,
+       612,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.61604041375995,
+       199.27464203233262
+      ],
+      "sha256": "00ae314368085649c1efc04dd735febfd63b3db834f99b2b2dbdf63fd6937523"
+     },
+     {
+      "file": "greatsword-la1-3-ipad-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 7.5,
+      "show": 20044,
+      "tick": 19741,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       885,
+       610,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.17662545104645,
+       198.95507313317933
+      ],
+      "sha256": "82ef3cb5489427f64acaa5cda438a80fc582c7592d0aa6221864f6a9de401d70"
+     },
+     {
+      "file": "greatsword-la1-3-ipad-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 7.5,
+      "show": 19991,
+      "tick": 19688,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       888,
+       618,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.32671253307672,
+       199.84215550423403
+      ],
+      "sha256": "5e4816e332d4f90c54324c6ed7ca17b1327f846b47b98570b044d64638e74022"
+     },
+     {
+      "file": "greatsword-la1-3-ipad-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 15.0,
+      "show": 20734,
+      "tick": 20431,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       840,
+       1009,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.28714553764735,
+       199.13672055427242
+      ],
+      "sha256": "9e3a029032428ea97f5d8f259d8cb5f0459d351b5b81c63af9858856613c6e16"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.3|evolved|turn",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: the whole turn in the larger cell, the pale round of the cut lies on the ground about him and does not wash him; the bright edge stands at the reach's end, beyond him. Slight: the round's pale fill is one even wash (flat material)."
+   },
+   "pairStands": false,
+   "cells": {
+    "ipad": [
+     {
+      "file": "greatsword-la1-3-ipad-evolved-sector-turn.png",
+      "asked": "turn",
+      "also": [],
+      "off": null,
+      "show": 19821,
+      "tick": 19518,
+      "rank": 5,
+      "listed": 7,
+      "cut": [
+       806,
+       547,
+       480,
+       480
+      ],
+      "knightAt": [
+       239.73924657204725,
+       279.17053117782916
+      ],
+      "sha256": "7abaaffed64ea851ed6ce558f5c13e24d85ccb301840f4c86c02e5650d58c853"
+     }
+    ]
+   }
+  }
+ ],
+ "pages": {
+  "greatsword|LA1.3|ipad": {
+   "commit": "63582107471db016a536730da51243940ee15d51",
+   "dirty": false,
+   "made": "Dec 10, 2026, 9:57 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "knight_lance|LA1.3|ipad": {
+   "commit": "6b73ea0c792d18a38199ef1941589311ac004f38",
+   "dirty": false,
+   "made": "Dec 10, 2026, 9:53 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  }
+ },
+ "proved": {
+  "cellsShown": 9,
+  "noTwoEqual": true,
+  "everyCellOfTheHeadClean": true,
+  "everyCellAsLargeAsItsCut": true,
+  "throughHim": "the eye's, not measured"
+ },
+ "leaves": [
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, the evolved forms on the iPad on level 3, Sunderlance, Crimson Oath - main 57b00891 - 1938x1943.jpg",
+   "bytes": 1656657,
+   "quality": 95
+  }
+ ],
+ "tag": "the evolved forms on the iPad on level 3",
+ "windows": {
+  "ipad": "2048x1536"
+ },
+ "page": null
+}

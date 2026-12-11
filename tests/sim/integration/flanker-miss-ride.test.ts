@@ -5,7 +5,7 @@
 //   l.125: "Cuts off a steady riding line, then misses cleanly if the rider changes course.";
 //   l.129: "Lock toward the predicted intercept, clipped to the lane length, when the tell starts";
 //   l.133: "Move the front of a ... L deep hurtbox along the lane, using the full width";
-//   l.135: "Turn when it crouches, across the line its head points along, then use the skid to ride away
+//   l.136: "Turn when it crouches, across the line its head points along, then use the skid to ride away
 //     or counterattack".
 // The sibling holds the lock: what is fixed at the crouch does not follow him. THIS FILE HOLDS WHAT THE
 // PLAYER GETS FOR IT: the knight who turns at the crouch is not touched by that Cut-in.
@@ -16,7 +16,7 @@
 // whose wind-up he sees begin, THE CROUCH, he gives his TURN at that very sample, inside that wind-up, and
 // rides the new way until the next crouch:
 //   he turns a quarter turn (l.125, "changes course");
-//   he turns square across the line its head points along, to the side he leans to (l.135, the rider's
+//   he turns square across the line its head points along, to the side he leans to (l.136, the rider's
 //     answer; the head's line is the contract's word of the act, src/sim/contract/types.ts, EnemyAct:
 //     "`dir` is the locked bearing of the attack, a unit vector").
 // THE WATCH: the bed hands its riders no event, so the hit is read where it lands. The rider's own
@@ -36,10 +36,10 @@
 //   l.125, "misses cleanly", by the hit: no hit was counted on a step that spent a Cut-in he turned at;
 //   and the bed's guards on every such ride.
 // NOT HELD HERE, AND A FAULT MAILED TO THE LEAD ON DEC 9, 2026, 3:31 AM MT: "Cuts off a steady riding line"
-// (l.125) and "A long straight ride is easier for the pack to cut off" (l.135). No clause of this file
+// (l.125) and "A long straight ride is easier for the pack to cut off" (l.136). No clause of this file
 // reads the knight who rides on: the file stands whatever is ruled of him, and guards the cure. ALSO NOT
 // HELD: the body's own touch in its strike (the rider's contact, another clock); "then use the skid to
-// ride away or counterattack" (l.135); a turn later in the wind-up than its first sample; a turn of less
+// ride away or counterattack" (l.136); a turn later in the wind-up than its first sample; a turn of less
 // than a quarter; the roll; other levels, seeds and the tougher tier; an elite's, a giant's or a lord's
 // Cut-in; a real thumb.
 // No number of the game is typed: the times and the hurt circle are the plan's, read from the data; the

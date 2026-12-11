@@ -34,6 +34,12 @@ import { stepHz } from '../../../../src/world/bodies/plan';
 const FILE_MS = 60_000;
 /** A tick far past every clip's end, for a state whose end the test names. The test's own, no number of the game. */
 const UNTIL = 400;
+/**
+ * The end of an opening asked for its held key alone: far past the window asked, so that the window holds none of
+ * the keys a body that names a recovery into its opening shows as the opening closes (BigClips.openInto;
+ * tests/world/bodies/big/into-opening.test.ts). The test's own, no number of the game.
+ */
+const LONG = 2 * UNTIL;
 
 const acolyte = giantBody(GIANT_ACOLYTE_PART), wheel = flankerGiantBody(GIANT_WHEEL_PART), lancer = chargerGiantBody(GIANT_LANCER_PART);
 const boar = giantBody(), stalker = flankerGiantBody(GIANT_STALKER_PART), rammer = chargerGiantBody();
@@ -45,6 +51,19 @@ const framesOf = (body: BigBody, moment: Partial<BigMoment>, from: number, until
   const out: string[] = [];
   for (let now = from; now < until; now++) out.push(bigPoseAt(body.clips, at({ ...moment, until }), now).frame);
   return out;
+};
+/**
+ * The frames that name a key of an attack's recovery, through the recovery and through the opening the rules lay
+ * after it: a body that names a recovery into its opening (src/world/bodies/big/big.ts, BigClips.openInto;
+ * tests/world/bodies/big/into-opening.test.ts) shows the first keys in the recovery and the keys left out as the
+ * opening closes; every other body shows them all in the recovery and none in the opening.
+ */
+const recoveryAndUp = (body: BigBody, moment: Partial<BigMoment>): string[] => {
+  const a = attackOf(body.clips, moment.card)!;
+  return [
+    ...framesOf(body, { ...moment, state: 'recovery' }, UNTIL - a.recovery.ticks, UNTIL),
+    ...framesOf(body, { state: 'opening' }, UNTIL - body.clips.times.opening, UNTIL).filter((f) => f.startsWith(`${a.prefix}-recovery-`)),
+  ];
 };
 const runs = (frames: readonly string[]): string[] => frames.filter((f, k) => k === 0 || f !== frames[k - 1]);
 const names = (body: BigBody, clip: string): string[] => Array.from({ length: clipsOf(body)[clip]! }, (_, k) => `${clip}-${k + 1}`);
@@ -112,7 +131,7 @@ describe('land 8\'s three giants are the bodies of the data, on the rules\' kit 
       expect(a.tell.starts.length, name).toBe(keys[`${a.prefix}-tell`]);
       expect(a.recovery.starts.length, name).toBe(keys[`${a.prefix}-recovery`]);
       expect(runs(framesOf(body, { state: 'tell', card: card.code }, UNTIL - a.tell.ticks, UNTIL)), name).toEqual(names(body, `${a.prefix}-tell`));
-      expect(runs(framesOf(body, { state: 'recovery', card: card.code }, UNTIL - a.recovery.ticks, UNTIL)), name).toEqual(names(body, `${a.prefix}-recovery`));
+      expect(runs(recoveryAndUp(body, { card: card.code })), name).toEqual(names(body, `${a.prefix}-recovery`));
     }
   });
 
@@ -135,7 +154,7 @@ describe('the opening painted breathing in and breathing out', () => {
     it(`shows the breath in while the code draws the ${body.id} taller and the breath out while it sinks, half a breath each`, () => {
       expect(clipsOf(body)['open']).toBe(2);
       expect(body.clips.openKeys).toBe(clipsOf(body)['open']);
-      const poses = Array.from({ length: UNTIL }, (_, now) => bigPoseAt(body.clips, at({ state: 'opening', until: UNTIL }), now));
+      const poses = Array.from({ length: UNTIL }, (_, now) => bigPoseAt(body.clips, at({ state: 'opening', until: LONG }), now));
       expect(new Set(poses.map((p) => p.frame))).toEqual(new Set(['open-1', 'open-2']));
       // the sine's own rounding where the breath turns, and nothing more
       const TURNING = 1e-12;
@@ -162,8 +181,8 @@ describe('the opening painted breathing in and breathing out', () => {
 
   it('red control: a body painted with one opening key holds it, and a body told it has one shows one', () => {
     expect(clipsOf(rammer)['open']).toBe(1);
-    expect(new Set(Array.from({ length: UNTIL }, (_, now) => bigPoseAt(rammer.clips, at({ state: 'opening', until: UNTIL }), now).frame))).toEqual(new Set(['open-1']));
-    expect(new Set(Array.from({ length: UNTIL }, (_, now) => bigPoseAt({ ...lancer.clips, openKeys: undefined }, at({ state: 'opening', until: UNTIL }), now).frame))).toEqual(new Set(['open-1']));
+    expect(new Set(Array.from({ length: UNTIL }, (_, now) => bigPoseAt(rammer.clips, at({ state: 'opening', until: LONG }), now).frame))).toEqual(new Set(['open-1']));
+    expect(new Set(Array.from({ length: UNTIL }, (_, now) => bigPoseAt({ ...lancer.clips, openKeys: undefined }, at({ state: 'opening', until: LONG }), now).frame))).toEqual(new Set(['open-1']));
   });
 });
 
@@ -228,7 +247,7 @@ describe('the Giant Brazen Eye-Wheel\'s Pounce Chain, each roll on the Cut-in\'s
       // the hold between two rolls shows the roll's last key: no new run begins between the two
       if (lane < g.pounce.lanes - 1) shown.push(...framesOf(wheel, { state: 'crouch', card: g.pounce.code, run: lane + 1 }, UNTIL - crouch, UNTIL));
     }
-    shown.push(...framesOf(wheel, { state: 'recovery', card: g.pounce.code, run: g.pounce.lanes - 1 }, UNTIL - pounce.recovery.ticks, UNTIL));
+    shown.push(...recoveryAndUp(wheel, { card: g.pounce.code, run: g.pounce.lanes - 1 }));
     want.push(...names(wheel, 'pounce-recovery'));
     expect(runs(shown)).toEqual(want);
   });
@@ -254,7 +273,7 @@ describe('the Giant Dawn Lancer\'s Wall Breaker', () => {
     // the card l.248: "Tell 4: it lifts the lance high over its head, point down; levels it along the lane; stamps once; stamps again (held)"
     expect(runs(framesOf(lancer, { state: 'tell', card: g.wallbreaker.code }, UNTIL - breaker.tell.ticks, UNTIL))).toEqual(names(lancer, 'breaker-tell'));
     expect(names(lancer, 'breaker-tell').length).toBeGreaterThan(names(lancer, 'ram-tell').length);
-    expect(runs(framesOf(lancer, { state: 'recovery', card: g.wallbreaker.code }, UNTIL - breaker.recovery.ticks, UNTIL))).toEqual(names(lancer, 'breaker-recovery'));
+    expect(runs(recoveryAndUp(lancer, { card: g.wallbreaker.code }))).toEqual(names(lancer, 'breaker-recovery'));
   });
 });
 
