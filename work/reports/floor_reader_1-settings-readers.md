@@ -13,7 +13,10 @@ a row of the Settings sets it by `setSetting` (`src/app/core.ts` l.1651); a read
 `settingFlag` or `data.number` with the setting's name. So "reads the player's value" below means a line that
 asks the store; "start value" means a line that asks the data.
 
-Every line number is READ on main 567ee9a4. "none found" = no line of src outside `src/data` asks the data for that name by `settingNumber`, `settingWord`, `settingFlag`, `proseNumber` or `data.number` (one `git grep`, MEASURED). "falls back" = the start value stands only until the player's is
+Every line number is READ on main 567ee9a4.
+"none found" = see THE CORRECTION below for how it was looked for.
+
+"falls back" = the start value stands only until the player's is
 handed (said so by the code's own note at that line).
 
 | Plan | Setting | The line of src that reads the PLAYER'S value | Where the start value is read | Reading |
@@ -32,13 +35,13 @@ handed (said so by the code's own note at that line).
 | l.39 | `offscreen_arrows` | `src/app/game.ts` l.371 (to the scene) and l.1085 (`store.guideArrows`) | none found | READ |
 | l.40 | `text_size_pct` | `src/app/core.ts` l.849 (`store.textSizePct`, and thirteen lines more of `core.ts` and `game.ts`) | none found | READ |
 | l.41 | `graphics_quality` | `src/app/game.ts` l.366 (`store.graphicsQuality`, to the scene by `world.ts` l.648) | `src/world/floors/index.ts` l.46 and `src/world/effects/said.ts` l.26, fall back | READ |
-| l.42 | `frame_cap` | `src/app/game.ts` l.2067 | none found | READ |
-| l.43 | `danger_mark_palette` | `src/app/display-doors.ts` l.64, told at `game.ts` l.378; `src/app/core.ts` l.702 | `src/world/marks/numbers.ts` l.205, falls back | READ |
+| l.42 | `frame_cap` | `src/app/game.ts` l.2067 | `src/scenes/test/plan.ts` l.59 (by l.40), used by `src/capture/frame-interface.ts` l.141 and l.153: the test scene and the capture's measure, not the game's loop by their folders (not traced further) | READ |
+| l.43 | `danger_mark_palette` | `src/app/display-doors.ts` l.64, told at `game.ts` l.378; `src/app/core.ts` l.702 | `src/world/marks/numbers.ts` l.205, falls back (and l.219 to l.221, the start painted for a handed word that has no row) | READ |
 | l.44 | `highlight_enemy_attacks` | `src/app/display-doors.ts` l.65, told at `game.ts` l.378 | `src/world/marks/numbers.ts` l.204, falls back | READ |
-| l.45 | `touch_stick_mode` | `src/app/inputs/touch.ts` l.79 (its reader handed at `game.ts` l.443); `game.ts` l.1438 | none found | READ |
-| l.46 | `touch_stick_size` | `src/app/inputs/touch.ts` l.72 | `src/app/open.ts` l.20, a default no caller of src uses | READ |
-| l.47 | `touch_stick_deadzone` | `src/app/inputs/touch.ts` l.174 | none found | READ |
-| l.48 | `touch_stick_sensitivity` | `src/app/inputs/touch.ts` l.51 and l.164 | none found | READ |
+| l.45 | `touch_stick_mode` | `src/app/inputs/touch.ts` l.79 (its reader handed at `game.ts` l.443); `game.ts` l.1438 | `src/app/inputs/touch.ts` l.26 (`atStart`), the default of l.50 and l.66; no caller of src leaves it standing (the one caller, `game.ts` l.443 by `touch.ts` l.192 to l.193, hands the store's reader; l.95 hands on its own) | READ |
+| l.46 | `touch_stick_size` | `src/app/inputs/touch.ts` l.72 | `touch.ts` l.26 (the same default) and `src/app/open.ts` l.20, a default no caller of src uses | READ |
+| l.47 | `touch_stick_deadzone` | `src/app/inputs/touch.ts` l.174 | `touch.ts` l.26 (the same default) | READ |
+| l.48 | `touch_stick_sensitivity` | `src/app/inputs/touch.ts` l.51 and l.164 | `touch.ts` l.26 (the same default) | READ |
 | l.49 | `mouse_control_mode` | `src/app/game.ts` l.1566 (steer) and l.1597 (face) | none found | READ |
 | l.50 | `mouse_steer_hold_required` | `src/app/game.ts` l.1567 | none found | READ |
 | l.51 | `right_stick_facing` | `src/app/game.ts` l.1598 | none found | READ |
@@ -72,4 +75,27 @@ NOTE 2, what "falls back" does not prove. That a door hands the player's value o
 every painter behind the door then uses it and not its fallback was read at the lines named and no further.
 Floor reader 7's walk by play is the proof of that half.
 
-NOT DONE: no test written, none run; no page opened.
+## The correction of 10:40 AM MT, Dec 11
+
+The first laying of this record (765f616d) said of "none found" that it was one `git grep`, MEASURED. That
+sentence was written BEFORE the grep was made. The grep was made after (10:36 to 10:40 AM), and it found what
+the reading had missed:
+
+- `src/app/inputs/touch.ts` l.26 is a reader of the start value of all four rows of the touch stick. It is the
+  default of `chaseRadii` (l.50) and of the stick's maker (l.66), and no caller of src leaves it standing. The
+  first laying said "none found" for three of the four.
+- `frame_cap`'s start value is read by the test scene and the capture's measure. The first laying said "none
+  found".
+
+The counts do not move: 28, 3, 1.
+
+How "none found" stands now (MEASURED): (1) every call of `settingNumber`, `settingWord` and `settingFlag` in
+the `.ts` files of src outside `src/data` was listed by one `git grep`, 626 lines, 259 names in quotes; of the
+32 rows it names fifteen in quotes, and every one of their 23 calls stands in the table. The six lines that ask by `data.number` or `data.on` with a row's name in quotes (four of `card_input_delay_s`, two of `pause_on_focus_loss`) stand in it too. (2) For the rows still marked
+"none found" (`audio_mute_background`, `offscreen_arrows`, `text_size_pct`, `mouse_control_mode`,
+`mouse_steer_hold_required`, `right_stick_facing`, `gamepad_prompts`, `key_bindings`) every line of those `.ts`
+files that holds the name, or the constant that holds the name, was read: none asks the data for its value.
+NOT looked for: a name built from parts at run time, and any file of src that is not `.ts`.
+
+NOT DONE: no test written, none run; no page opened. Floor reader 7 answered at 10:34 AM that a red test stands
+on a head of his for each of the three NONE (rows O3151, O3146, O2917), so none is written here.
