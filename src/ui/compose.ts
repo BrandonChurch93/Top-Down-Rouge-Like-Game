@@ -1495,6 +1495,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   let cards = 0;
   /** The controls the app refuses (ComposeOptions.shut): each is drawn and taken as one its binder turned off. */
   const shutEls = new Set<LayoutElement>();
+  /** The pairs of a key legend that name a control the app refuses, the cap and its word: not drawn (row O3034; gathered with `shutEls`). */
+  const shutPairs = new Set<LayoutElement>();
   /** The plates drawn dead in the place of a live one (`DEAD_PLATE`: a control its binder turned off), each with the part it stood as alive. */
   const stoodAs = new Map<Item, string>();
   /** How wide a word's letters are on one line with the picture beside it and their gap, by the breaker's measure, in the window's pixels (`PlateWords.wide`). */
@@ -1591,6 +1593,28 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
       const id = controlId(el, cards);
       if (el.role === 'stepper' ? STEPPER_ENDS.some((end) => options.shut!(`${id}:${end}`)) : options.shut(id)) shutEls.add(el);
     }
+    // THE KEY LEGEND'S PAIR OF A CONTROL THAT TAKES NO PRESS IS LEFT OUT (the keeper's row O3034; the lead's
+    // fr8r192 (2) of Dec 11, 2026 gave the pick to the scaffold builder; these lines lent by the screens and app
+    // builder that night, 2:07 AM MT). The plan, READ: game-plan/LEAD-RULINGS.md l.329, LR242 (5), "On the
+    // computer the key legend names the key with the word"; game-plan/GAME-PLAN-exact-rules.md l.129, H6 (the page that lost the claim:
+    // "resuming ... is disabled there"); LEAD-RULINGS.md l.445, rule DR (a dimmed thing owes a reason line);
+    // game-plan/SCREENS-menus.md l.544, "not a disabled Resume".
+    // PICK (the plan has no line for a legend under a dead control): the pair is not drawn while the control it
+    // names is refused, since there the key does nothing and a dimmed pair would be a second dimmed thing; the
+    // other pairs stand where the file laid them, nothing moved into its place.
+    // The pair, as the files carry a legend (`key legend` of the layouts): in a group that is no control, a
+    // bare word whose text key is the id of a control the app refuses, and the plate with its letters that
+    // stands just before it in the same group. A control's own label and what stands on its plate are never
+    // such a pair: they are drawn dead with it, as above.
+    if (options.shut !== undefined && el.children !== undefined && !takesPress(el)) {
+      el.children.forEach((word, i) => {
+        const cap = el.children![i - 1];
+        if (cap === undefined || cap.part === undefined || cap.text === undefined || cap.role !== undefined) return;
+        if (word.text_key === undefined || word.part !== undefined || word.role !== undefined || word.children !== undefined) return;
+        if (options.shut!(word.text_key)) for (const one of [cap, word]) shutPairs.add(one);
+      });
+    }
+    if (shutPairs.has(el)) return;
     const state = isOff(el) ? DEAD_STATE : el.state;
     // The words of a dead control's label: a child marked `as_label`, and, on a plate that is painted dead, every
     // child that is words alone (no picture of its own, no control): the tool Skip's word and number, Main's
