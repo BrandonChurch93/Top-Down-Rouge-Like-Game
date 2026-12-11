@@ -15,6 +15,7 @@ import { each } from '../../../src/ui/bind';
 import { bind, screens } from '../../../src/ui/binders/evolve_fuse_choice';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { linesTold } from '../../../src/ui/line-break';
+import { PLAIN_RULE, paintMiddle } from '../../../src/ui/plain-rule';
 import { LINE_HEIGHT, widths } from '../../../src/ui/own-words';
 import { sizeAt } from '../../../src/ui/text-size';
 import { makeCore } from '../../app/helpers';
@@ -67,6 +68,12 @@ function cardsOf(look: Look): { card: LayoutElement; was: LayoutElement }[] {
   const was = [...each(look.carried)].filter(isCard);
   return [...each(look.bound)].filter(isCard).map((card, i) => ({ card, was: was[i]! })).filter(({ card }) => card.hidden !== true);
 }
+/** The windows of a look that hold cards of their own (the run that scrolls), each with the carried file's: in the file's order. */
+function runsOf(look: Look): { now: LayoutElement; old: LayoutElement }[] {
+  const held = (list: LayoutElement[]): LayoutElement[] => [...each(list)].filter((el) => !isCard(el) && el.clip !== undefined && kids(el).some(isCard));
+  const was = held(look.carried);
+  return held(look.bound).map((now, i) => ({ now, old: was[i]! }));
+}
 /** The first thing the file lays under its cards: the least top of what begins at their lowest foot or under it, and meets one of them across. */
 function floorOf(carried: LayoutElement[]): number {
   const cards = carried.filter(isCard);
@@ -89,6 +96,17 @@ const lastFoot = (was: LayoutElement): number => Math.max(foot(nameIn(was)), ...
 /** By how much the name's room of a card stands taller than the file's. */
 const roomGrown = (c: { card: LayoutElement; was: LayoutElement }): number => nameIn(c.card).box![H]! - nameIn(c.was).box![H]!;
 /** The words and pictures a card shows under its name, each with the file's own: in the file's order. */
+/**
+ * Where a thing stands down its card: the top of a word or a picture; of a hair line, the middle of the line, which
+ * is the middle of the paint of the kit's rule the binder lays in its place (src/ui/plain-rule.ts `layPlainRule`).
+ */
+const placeOf = (el: LayoutElement): number => (asked(el) ? el.box![Y]! : el.box![Y]! + el.box![H]! * (el.part === PLAIN_RULE ? paintMiddle(PLAIN_RULE) : 1 / HALF));
+/** Every thing a card shows under its name, a hair line too, each with the file's own: in the file's order. */
+function standUnder(c: { card: LayoutElement; was: LayoutElement }): { now: LayoutElement; old: LayoutElement }[] {
+  const left = [...kids(c.card)];
+  // A card names its two hair lines alike: each of the file's is met by the first of the name not yet taken.
+  return underName(c.was).map((old) => { const at = left.findIndex((el) => el.name === old.name); return { old, now: at < 0 ? undefined : left.splice(at, 1)[0] }; }).filter((p): p is { now: LayoutElement; old: LayoutElement } => p.now !== undefined && p.now.hidden !== true && p.now.box !== undefined);
+}
 function shownUnder(c: { card: LayoutElement; was: LayoutElement }): { now: LayoutElement; old: LayoutElement }[] {
   return underName(c.was).filter(asked).map((old) => ({ old, now: kids(c.card).find((el) => el.name === old.name) })).filter((p): p is { now: LayoutElement; old: LayoutElement } => p.now !== undefined && p.now.hidden !== true && p.now.box !== undefined);
 }
@@ -227,13 +245,15 @@ describe('O2912: the name of a card of a change takes the lines its own words te
         const { card, was } = c;
         let over = { now: foot(nameIn(card)), old: foot(nameIn(was)) };
         let tight = true;
-        for (const { now, old } of shownUnder(c)) {
-          const moved = now.box![Y]! - old.box![Y]!;
+        // A hair line the card shows between two of its words is a thing over the word under it (the files of the
+        // run that scrolls lay one under the name): it is asked as the words are, by its middle.
+        for (const { now, old } of standUnder(c)) {
+          const moved = placeOf(now) - placeOf(old);
           const beside = old.box![Y]! < over.old - HAIR;
-          const gap = now.box![Y]! - over.now;
+          const gap = old.box![Y]! + moved - over.now;
           if (!beside && moved > HAIR && Math.abs(gap - gapUnder(was, over.old)) > HAIR) wrong.push(`${look.at}: "${old.name}" of "${card.name}" came down ${moved} and stands ${gap} under the thing over it; pushed, it would stand ${gapUnder(was, over.old)} under`);
           if (!beside && moved <= HAIR) tight = false;
-          over = { now: Math.max(foot(now), beside ? over.now : 0), old: Math.max(foot(old), beside ? over.old : 0) };
+          over = { now: Math.max(asked(old) ? foot(now) : foot(old) + moved, beside ? over.now : 0), old: Math.max(foot(old), beside ? over.old : 0) };
         }
         const margin = was.box![H]! - lastFoot(was);
         packed.set(card, tight && Math.abs(card.box![H]! - over.now - margin) <= HAIR);
@@ -263,5 +283,39 @@ describe('O2912: the name of a card of a change takes the lines its own words te
       }
     }
     expect(wrong.slice(0, SAID), `${wrong.length} rows of cards with uneven names`).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('in a run that scrolls down, the window is told as much longer as the foot of its last card comes down, and stands where the file lays it', () => {
+    const wrong: string[] = [];
+    let grown = 0;
+    for (const look of looks) for (const { now, old } of runsOf(look)) {
+      if (old.clip === 'x' || old.content_h === undefined) continue;
+      const cards = kids(now).filter(isCard).map((card, i) => ({ card, was: kids(old).filter(isCard)[i]! })).filter(({ card }) => card.hidden !== true);
+      const by = Math.max(...cards.map(({ card }) => foot(card))) - Math.max(...cards.map(({ was }) => foot(was)));
+      if (by > HAIR) grown += 1;
+      if (Math.abs(now.content_h! - old.content_h - by) > HAIR) wrong.push(`${look.at}: the cards end ${by} lower and the window is told ${now.content_h! - old.content_h} longer`);
+      if (JSON.stringify(now.box) !== JSON.stringify(old.box)) wrong.push(`${look.at}: the window stands at ${JSON.stringify(now.box)}, the file's ${JSON.stringify(old.box)}`);
+    }
+    console.log(`O2912: ${grown} runs that scroll down grew with a card`);
+    expect(grown, 'some run grew').toBeGreaterThan(0);
+    expect(wrong.slice(0, SAID), `${wrong.length} runs told a wrong length`).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('in a run that pans across, no card reaches lower than the file lays its cards, and the window stands where the file lays it', () => {
+    const wrong: string[] = [];
+    let seen = 0, roomed = 0;
+    for (const look of looks) for (const { now, old } of runsOf(look)) {
+      if (old.clip !== 'x') continue;
+      seen += 1;
+      const low = Math.max(...kids(old).filter(isCard).map(foot));
+      const shown = kids(now).filter(isCard).map((card, i) => ({ card, was: kids(old).filter(isCard)[i]! })).filter(({ card }) => card.hidden !== true);
+      if (shown.some((c) => roomGrown(c) > HAIR)) roomed += 1;
+      for (const { card } of shown) if (foot(card) > low + HAIR) wrong.push(`${look.at}: "${card.name}" ends at ${foot(card)}, the file's cards at ${low}`);
+      if (JSON.stringify(now.box) !== JSON.stringify(old.box) || now.content_w !== old.content_w) wrong.push(`${look.at}: the window stands at ${JSON.stringify(now.box)}, ${now.content_w} long; the file's ${JSON.stringify(old.box)}, ${old.content_w}`);
+    }
+    console.log(`O2912: ${seen} runs that pan across, ${roomed} with a name given room inside its card`);
+    expect(seen, 'some run pans across').toBeGreaterThan(0);
+    expect(roomed, 'some name of such a run is given room').toBeGreaterThan(0);
+    expect(wrong.slice(0, SAID), `${wrong.length} faults of the runs that pan across`).toEqual([]);
   }, READS_FILES_MS);
 });
