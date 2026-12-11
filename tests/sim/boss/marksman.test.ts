@@ -74,7 +74,7 @@ const sameWay = (a: number, b: number) => {
 const linesOf = (f: F, attack: string) => own(f).shots.filter((s) => s.attack === attack).map((s) => {
   const hazard = hazardById(f, s.id);
   // `shape` is the card's line, end to end, as wide as its card (a Bolt's track carries no box:
-  // rulings/LR490.md l.45). What the hazard tells of it is the STAND-IN, drawn in at both ends by half the
+  // rulings/LR490.md l.45). What the hazard tells of it is a capsule (role.ts, boltTold), drawn in at both ends by half the
   // line's width so nothing of it reaches past the bow's point or the wall (the lead's ruling of BUILD-36, 2).
   const shape: Capsule = { kind: 'capsule', x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, r: s.wideL / 2 };
   if (hazard.phase === 'tell') expect(sameCapsule(hazard.shape, toldOfLane(shape))).toBe(true);

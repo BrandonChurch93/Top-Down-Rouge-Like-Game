@@ -63,11 +63,17 @@ describe('the spray at the end of a big body\'s death', () => {
   });
   it('rises about the place given, within the body', () => {
     const size = unit * 3;
-    for (const id of [1, 2, 3, 500, 99999]) for (const s of spurts(lay({ id, t: 0.6 }))) {
+    // Since Dec 10, 2026 a spurt falls once it has flown apart (tests/world/effects/spray-fall.test.ts), so the
+    // height it rises at is read of the WHOLE spurt, at every step of the spray; the place across of every one.
+    let whole = 0;
+    for (const id of [1, 2, 3, 500, 99999]) for (let i = 0; i < FINE; i++) for (const s of spurts(lay({ id, t: i / FINE }))) {
       expect(Math.abs(s.x - 10)).toBeLessThanOrEqual(size * BIG.spread);
+      if (s.frame !== 'blood-1' || !(s.alpha >= 1)) continue;
+      whole++;
       expect(20 - s.y).toBeGreaterThanOrEqual(size * BIG.lift[0]);
       expect(20 - s.y).toBeLessThanOrEqual(size * BIG.lift[1]);
     }
+    expect(whole).toBeGreaterThan(0);
   });
   it('is the same picture mirrored about the place for a body that faces the other way', () => {
     for (const t of [0, 0.3, 0.6, 0.9]) {

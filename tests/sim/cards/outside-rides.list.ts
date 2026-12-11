@@ -165,6 +165,10 @@ export const ROWS: readonly Row[] = [
     reason: 'The measure of the stages of LA1.10 on a built page, in a browser: a ride begun by the page\'s own game.startRun with a judged ride\'s start, then the two middle fights written into fightsDone and the wave\'s clock moved to the last resort\'s hour and to the lord\'s, so the turn is met in a minute; for its screens it writes one hand owed, lays one chest at the knight\'s feet or raises the revive prompt. It times pictures and stores no ride.',
   },
   {
+    file: 'tools/keys-laid.mjs', owner: 'the tools\' builder (tools_builder)', sets: ['start'],
+    reason: 'The knight\'s painter\'s probe kept (rows O1704 and O1650): the first ride\'s start as the rules give it, laid in the lord\'s own level with the knight kept alive (RunStart.keptAlive; l.115), ridden to the lord\'s death in several ways of steering, to count for how many ticks the scene lays each key of his part. No picture and no figure of the game is made: what hangs on it is the kept record tools/keys-laid/<part>.json and tests/tools/keys-laid.test.ts, HAND-SET.',
+  },
+  {
     file: 'tools/playproof.mjs', owner: 'the capture\'s builder (I)', sets: ['start'],
     reason: 'handRider alone: a first ride\'s start as the rules give it, ridden by a hand-made rider that plays only with --fake or --hand-rider (its PICK). The proof\'s own rides are made through windowStart and recordRide.',
   },

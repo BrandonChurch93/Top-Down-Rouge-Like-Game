@@ -1,0 +1,23 @@
+{
+ "say": "THE SHADE LAID UNDER EACH HOOF, A WORKING PICTURE BESIDE THE PICTURE IT WOULD REPLACE (the keeper's row O1570 (4), its painter's own fault of Dec 5, 2026, left then and named by the lead: `one ellipse darkest between the hooves, at 300 percent it can read as a stain`; the lead's kp21 of Dec 10, 2026, 4:45 AM MT and kp24 of 6:37 AM MT). hooves.py lays the SAME one soft ellipse, paler (`pool`), and under each of the four hooves a small soft shade of its own (`hoof`), the two joined by the stronger of the two at each pixel, never added: so the shade is darkest where a hoof stands and palest between them. The lead's word of Dec 5, 9:30 AM MT stands as it was given (`ONE soft dark contact shade under the hooves, lying on the stones top alone (never past the stones rim, never under the lance or the cape), the same in the mirror`): it is still one shade, in the picture itself, and the script stops on the same three bounds. PICKS of its painter's eye on the sheet, for the lead's and Brandon's: `pool.alphaPct`, the ellipse's strength at its middle (stone.json's is the one in use today); `hoof.alphaPct`, a hoof's shade's strength at its middle; `hoof.widthOver`, how much broader than the hoof its shade is; `hoof.featherShare`, the share of its half height over which it fades to nothing; `hoof.dropPx`, how many px under the hoof's underside its middle lies. Colour, the pool's width and its soft edge, and the flatness of both, are read as make.py reads them (the field's contact shadow by name; the stone's top). No number of the game.",
+ "file": "knight-plinth-hooves.png",
+ "pool": {
+  "alphaPct": 30
+ },
+ "hoof": {
+  "alphaPct": 70,
+  "widthOver": 1.25,
+  "featherShare": 0.8,
+  "dropPx": 1
+ },
+ "sheet": {
+  "title": "Dusk Knight: the knight on the Loadout's plinth, the shade laid under each hoof beside the one ellipse it would replace (row O1570 (4); a working picture, by code, no take)",
+  "file": "Knight on the plinth of the Loadout, the shade under each hoof beside the one ellipse it would replace, wide window and upright phone at 100 and 300 percent",
+  "says": "LEFT: AS IT IS in the game's pack (knight-plinth.png, one soft ellipse, darkest between the four hooves). RIGHT: AS CUT (knight-plinth-hooves.png, the same ellipse paler and a small shade under each hoof, the stronger of the two at each pixel). A WORKING PICTURE: it lies beside the picture it would replace, in no pack and bound nowhere; no painted look is called finished before Brandon has approved the look sample.",
+  "families": [
+   "computer",
+   "upright_phone"
+  ],
+  "big": 3
+ }
+}
