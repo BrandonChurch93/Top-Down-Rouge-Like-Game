@@ -1,5 +1,82 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE RIDE OF tests/app/hand-keys-one-open-check.mjs (548c4edb) ON THE CARDS BUILDER'S c722a735234dfaf38a221947e00ac5744c46abb1, cell by cell. Dec 10, 2026, 11:31 to 11:56 PM MT
+
+THE ORDER: the lead's tb196 (10:57 PM), YES to the ride of the core math builder's e50e5aa2 cell by cell, figures to him, floor reader 10, the keeper and the lead; tb197 (11:06 PM): "when you take it up, ride the cards builders c722a735234dfaf38a221947e00ac5744c46abb1 in its place (READ by me: 7 over e50e5aa2, it holds it whole; the pair is that one sha now)".
+
+THE HEAD: c722a735 is 7 commits over e50e5aa23bd47cd881a757af5b3d88a937ec1157 and 0 behind (MEASURED, git rev-list --count); over it 4 files differ: src/ui/binders/level_up.ts and three new tests under tests/lands/la8/. It does not hold the check: the file of 548c4edb (blob f32e7d4a, md5 3d106c30e403f52df5af0cbb858bffa9) was laid untracked for the ride and removed after it (git status empty).
+
+MEASURED, alone on my machine (nothing beside it; `npm run build` exit 0 in 54 s, then the ten cells one after another, 11:32:20 to 11:56:14 PM; Chromium 159.0.8154.6, software drawing):
+
+| cell | exit | PASS | FAIL | seconds |
+|---|---|---|---|---|
+| ipad 150% keys | 0 | 16 | 0 | 99 |
+| ipad 150% pad | 0 | 16 | 0 | 176 |
+| phoneUpright 125% keys | 0 | 17 | 0 | 68 |
+| phoneUpright 125% pad | 0 | 17 | 0 | 119 |
+| phoneUpright 150% keys | 0 | 17 | 0 | 76 |
+| phoneUpright 150% pad | 0 | 17 | 0 | 126 |
+| phoneSideways 125% keys | 1 | 15 | 1 | 142 |
+| phoneSideways 125% pad | 1 | 15 | 1 | 238 |
+| phoneSideways 150% keys | 1 | 15 | 1 | 150 |
+| phoneSideways 150% pad | 1 | 15 | 1 | 240 |
+
+SIX OF TEN GREEN. On main (9:52 PM) all ten were red. THE DRAWN line of the upright phone, red on e50e5aa2 alone ("1 of 3 ([[637.5,294,240] x3])"), is green here: "the choice in focus stands higher than each other, 3 of 3 ([[294,637.5,240],[294,240,637.5],[637.5,294,240]])".
+
+THE ONE RED, the same line in the four cells of the sideways phone: "the focus on a closed choice opens it: 3 of 4 (the fact after each: [{"focus":1,"open":1},{"focus":2,"open":2},{"focus":3,"open":2},{"focus":0,"open":0}])". The hand holds 3 cards ({"hand":1,"cards":3,"moment":"hand_standard"}) and there the walk goes round 8 controls where the iPad and the upright phone have 7: a control named card:3 takes the focus, and the fact ui.handOpen stays 2 on it.
+
+STATED (read of c722a735's src/ui/binders/level_up.ts l.1016 to l.1025, not run): the sideways phone at Text 125 and 150 lays a pane beside the rows (row O2755, handPane); the binder's words say "A pane of another role (the phones') takes no press and is given no id", and l.969 says the composing numbers the rows' presses by the list's order (src/ui/compose.ts `card:N`). UNKNOWN to me: whether card:3 is that pane numbered as a fourth row by the composing (then the page gives the focus a stop that takes nothing, and the fault is the page's), or the check should not count a control past the hand's cards (then it is the check's).
+
+The stopped ride of e50e5aa2 before it (10:58 to 11:07 PM, stopped for tb197): three cells MEASURED: ipad 150% keys exit 0, 16 PASS; ipad 150% pad exit 0, 16 PASS; phoneUpright 125% keys exit 1, 16 PASS 1 FAIL (THE DRAWN, above). A first start on c722a735 at 11:18 PM was stopped at 11:19 PM in its build for floor reader 8's point A52 and thrown away.
+
+NOT RUN by me: the head's own three new tests of tests/lands/la8/; tests/app whole; tsc; the wide window (the check has no cell of it); page-opens. Logs: /tmp/g/hk/c722/.
+
+## THE FIFTH HELD BY PICTURE MEMORY: what the ledger says, two points of the bracket, the quick proof (O1740 named). Dec 10, 2026, 11:07 to 11:31 PM MT
+
+THE ORDER (the lead's tb197, 11:06 PM): "say in one mail to him and me whether the ledgers sides read the laid head right, and what the ledger itself says the fifth added, by pack. Beside it your seat takes a point of the bracket ... if floor reader 8, who leads it, hands you one". The landing builder's red (11:05 PM): on the laid head 49237f27 the played check gives ipad 296.9 MB of 290, phoneSideways 329.5 MB, phoneSideways 286.9 MB held over the ledger's 273.9 MB.
+
+No head of mine came of this: nothing committed, the tree put back each time (git status empty).
+
+### 1. The ledger on the laid head (82a27c9bf61b195c8541768756e095b4bdfadf82; 49237f27 is not at GitHub)
+
+MEASURED on its tree:
+- `node src/app/doorways/picture-memory.mjs --check` exit 0: PASS, pipeline/PICTURE-MEMORY.tsv current, 415 pictures under public/ and 6 left out, peak 293.2 MB of 300, played judged ipad 252.6 of 290.
+- `npx vitest run tests/doorways/picture-memory.test.ts tests/doorways/picture-forecast.test.ts`: 2 files, 26 passed.
+- `npm run build` exit 0; `node tools/hostcheck.mjs --no-build` exit 0: 422 pictures read, the longest 2048 px (assets/la8/la8-1.webp), 0 over shipped_picture_side_max_px 2048, the site 162.33 MB of 200.
+
+THE FILES' SIDE READS THE HEAD RIGHT. THE PLAYED SIDE DOES NOT: the ledger's lines "the menus played" (wide 162.2 MB held, 221.8 with what was never made; ipad 194.6 held at level_up/hand_tools_used_up and 60.1 of 63 of 105 rows never made, 254.7 of 290; phoneUpright 156.5, 218.8; phoneSideways 171.7, 231.3) are read from pipeline/PICTURE-MEMORY.page.json, last written at ea82b6ed on the prober's own tree over main. `--check` passes on it and cannot tell whose tree it was written on.
+
+WHAT THE LEDGER SAYS THE FIFTH ADDED, BY PACK (the rows of main caf5e0f3 against 82a27c9b's, both read by gh api): +4.85 MB in all.
+- menus, assets/ui/kit: +3.67 MB (seven new picture.land2 to land8.webp, 494 by 278, 0.52 MB each; the menus 98 to 105 files, 102.3 to 106.2 MB).
+- base, assets/common: +0.60 MB (common-0 1736x1796 to 1992x1644).
+- LA1, assets/la1: +0.57 MB (la1-13 to la1-16 repacked).
+- base, ui/kit: +0.02 MB (icon.banish, icon.hold, icon.reroll).
+- No hold moved: over 41 files 19.0 MB, asked 74 files 37.6 MB as on main.
+
+WHERE, STATED (git diff-tree by point, names alone, no ride): of the 59 points of the cut only point 3 (head 8d5ac29f) changes a picture under public/assets; points 47 and 53 change a pack.json and a word of the register; common and la1 moved after point 59, in the cures. The points that change src/ui or src/app: 2 (85c3b0ec: ui 29, app 16), 8 (4c29cb9d: ui 81, app 11), 53 (c51d4a59: ui 74), and by one or two files 3, 11, 30, 46. So the packs are not the bringer (under 5 MB of 46 to 102).
+
+Mailed to the lead and the landing builder 11:11 PM.
+
+### 2. The bracket (floor reader 8 leads; his heavy.mjs unchanged, a copy at /tmp/g/br/heavy.mjs)
+
+Each: checkout --detach, `node pipeline/data.mjs`, `node tools/build.mjs`, then `nice -n 10 node heavy.mjs <repo> <out.json>`, alone on the machine. MEASURED, the page's own textures (1 MB = 1,000,000 B):
+
+| point | sha | moments | phoneSideways heaviest, after the last | ipad heaviest, after the last | all held at the most (sideways, ipad) |
+|---|---|---|---|---|---|
+| 24 | 8717ae1018229bca093f6573dad54daf29d0520b | 300 | 160.4 at resume_panel/discard_prompt, 160.1 | 120.4 at resume_panel/panel, 120.2 | 276.8, 254.5 |
+| A52 of the app's line | a5f49dddfbd4dbaa077c610ae060cf0669aaf4f8 | 289 | 128.0 at resume_panel/discard_prompt, 127.3 | 117.6 at restart_confirm/restart_confirm, 116.3 | 251.0, 253.7 |
+| 2, list_fade struck from the register in the working tree | 16454003a6adad7da1ecab826960e9c247690b0d | 294 | 56.3 at resume_panel/discard_prompt, 55.9 | 61.9 at resume_panel/panel, 61.8 | 176.2, 196.1 |
+
+Exits: data 0, build 0 (54, 50, 51 s), heavy 0 (264, 255, 259 s) each time; 11:13:00 to 11:17:24, 11:20:11 to 11:24:26, 11:26:31 to 11:30:50 PM. Fresh Title 4.7 MB sideways and 7.9 MB on the iPad in all three.
+
+From point 24's json, MEASURED: the page's own textures do not step at one moment, they climb the whole list (sideways 20.5 MB after the first moment, 86 by codex_bestiary, 129 by evolve_fuse_choice, 160 at resume_panel); 35 moments each add over 3 MB and little is given back.
+
+THE QUICK PROOF (the lead's, by floor reader 8's mail of 11:25 PM; the prober's reading: O1740, f35f29be, class Ended of src/ui/paint.ts, every cut list under an AlphaMask the library draws into pictures of its own). On point 2 the key `list_fade` ({"pt":24,...}) was deleted from public/assets/ui/kit/register.json in the working tree alone (1 line added, 5 removed), the site built, the measure run, the file restored. Point 2 falls from 156.2 and 116.3 MB (floor reader 1's measure) to 55.9 and 61.8 MB: main's 56.6 and 61.8, the iPad to the byte of main (61,766,740 B). THE SOFT END OF A CUT LIST IS THE BRINGER: about 100 MB sideways and 54.5 MB on the iPad, kept after the moments close. Mailed to floor reader 8 and the lead 11:31 PM.
+
+NOT RUN by me: the played check itself (tests/doorways/picture-memory-check.mjs) on any point; any cure; the proof on the laid head. UNKNOWN to me: why the library's pictures of a mask are not let go when a moment closes; why the prober's record on main's tree says 61.8 MB shown on the iPad where main's own said 27.8.
+
+A FINDING FOR THE TOOLS' SIDE (not built): `--check` of the ledger cannot tell that pipeline/PICTURE-MEMORY.page.json was written on another tree. A record that names the tree it was played on (the sha of the built site, or of src/ and public/) would let `--check` say "the played side is of another tree". My pick, to be asked of the lead: the record carries the tree's id and `--check` names a stale one as a line of its own, without failing files that are right.
+
 ## O2899, THE TRAILER CHECK OF THE STEP BEFORE A PUSH, AGAINST MAIN AS THE REMOTE NAMES IT: b6649e9ef4b6dd7b7bf3e6f3f1adbab1443028a8 on agent/tools-trailers. Dec 10, 2026, 10:43 to 10:56 PM MT
 
 THE ORDER (the lead's tb194 (4), 9:58 PM): "the trailer check is typed against the full sha of main, read from GitHub by its one ref, and the line of the step before a push is yours to build: one head, a test with it, for the sixth or the round after."
