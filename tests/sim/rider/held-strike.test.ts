@@ -19,7 +19,7 @@
 // spent, on a tick where all of these hold: its owner is 'enemies'; its maker is a living body held on
 // this tick (tick < Enemy.stunUntil); the maker's Enemy.act says `strike`; the hazard is `once`; it carries
 // no `prev` (H9, the word of a travelling shot) and prints no missile's line (H7, `mark.kind` 'boltLine': the
-// elites' builder's word of Dec 10, 9:19 PM MT: every shot of a named elite is `once`, writes no `prev`,
+// elites' builder's word of Dec 10, 9:18 PM MT: every shot of a named elite is `once`, writes no `prev`,
 // flies inside its caster's Strike and prints that word; src/sim/enemies/elites/play.ts, `loosed`, "it flies
 // on whatever holds its caster (ENEMIES-elites.md l.20)"). So a shot already loosed flies on and hurts, a
 // pool that stays hurts, and a blast of a thing thrown lands when its maker stands in no strike.

@@ -998,7 +998,7 @@ export function speedShareOfTilt(ctx: Ctx, tilt: number): number {
  * PICK (ENEMIES-behaviours.md l.28, "shots already released continue", gives no word by which a mark says
  * it is released): a live mark is a shot loosed where it writes `prev` (the enemies' own shots and rays:
  * their builder's word of Dec 10, 2026, 5:36 PM MT) or prints 'boltLine' (every shot of a named elite: it
- * is `once`, writes no `prev` and flies inside its caster's Strike; the elites' builder's word of 9:19 PM
+ * is `once`, writes no `prev` and flies inside its caster's Strike; the elites' builder's word of 9:18 PM
  * MT that day; src/sim/enemies/elites/play.ts, `loosed`, "it flies on whatever holds its caster
  * (ENEMIES-elites.md l.20)"; H7, "So a reader tells the line from a missile"); so are a pool that stays
  * and the mark of a maker that stands in no strike. Every other mark of one hit whose maker stands in its
