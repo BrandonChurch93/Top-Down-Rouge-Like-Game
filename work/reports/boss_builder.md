@@ -85,6 +85,12 @@ weapons', and is not asked here.
   lives longer). READ, not measured: a body the touch killed left a Keg in the same call. His file; named to
   him and the lead.
 
+### AFTER THE HAND-IN (5:50 PM)
+
+The keeper's word of 5:25 PM: the lord's half is row O2860. The expected fail and its row are named O2860
+(where this record says "O2855 (the lord)" read O2860). The contract builder's 44433de1 holds 13317acb merged
+under; his O2855 is a plain test and green on it, and his clause "Drops stay until taken" is set right.
+
 ### WHAT DID NOT RUN
 
 The whole `npm test`, the whole build and the page check.
