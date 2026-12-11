@@ -2,6 +2,124 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 2:27 PM (clock read) MT: FLOOR READER 4'S 23 FILES OF LOT EZ (18 GREEN, 5 NOT RUN FOR THE TREE); THE APP BUILDER'S QUICK LIST FALLS TO MY SEAT (COUNTED, NOTHING DRAWN); THE LEVELS RIDE: MY PICK IS THE RIDERS BUILDER'S SEAT; THE TRIAL LINE MOVED TWO COMMITS OVER THE HEAD I MEASURED; THE LEDGER
+
+### 1. WHAT STANDS (each line marked; the ledger of section 3 holds the times and the words)
+
+- FLOOR READER 4's 23 FILES of the keeper's Lot EZ on main `567ee9a466656a93f6da0c69238ac5473a6f54e5`, MEASURED on my seat each alone, niced: 18 GREEN (exit 0); 5 NOT RUN FOR THE TREE by pr84 (7), no fault of the files read: `tests/world/bodies/big/prepared`, `tests/world/bodies/baked`, `tests/world/bodies/big/regular`, `tests/world/bodies/big/standard`, `tests/world/sheets/pictures` (each failing test stops on a file of assets-src that main holds and my sparse tree leaves out). The list went to floor reader 4, the keeper, the lead and the landing builder at 2:21 PM. Which seat runs the five: the lead's to rule, UNKNOWN here.
+- THE APP BUILDER'S QUICK LIST (pr103 (4); 1,198 files, 7,159 s at his last whole gate, STATED by him): both helpers of the screens said NO (2:23 and 2:25 PM), so it falls to MY SEAT. MEASURED for it under the flag on main: of his three folders of assets-src my tree holds 55 files of 1,057; 1,054 distinct ids, 466,285,521 B (sizes READ at GitHub); 559 lacking in my store, 416,492,465 B. THE COUNT BY FOLDER went to the lead at 2:23 PM: 974 + 7 + 21 = 1,002 files newly drawn, the 559 blobs fetched first in one fetch by ids, my seat near 9,750 MB after (ESTIMATE). NOT DONE: nothing fetched, nothing drawn, no line of my sparse list changed; it begins when his full sha stands and the lead has not said no; the counts are taken anew on his head first.
+- THE LEVELS RIDE (pr103 (5)): MY PICK is the riders builder's own seat (1,738 MB free, STATED by him; he reckons under 10 MB written, UNKNOWN by measure), on terms: lacking ids counted again when main stands; alone; df every 20 rides; stop under 1,612; ends over 1,600. NOT A GO: the go is the lead's mail that the sixth is main, then one line from me.
+- THE TRIAL LINE, READ at GitHub at 2:26 PM: trial/t66 stands at `320030df950ea37541226ee3146c79dd66849dae`, 2 commits over the `2adb5d4b3649f9d7b53bd8d0d1ee1717f57eb8be` I measured, 0 behind, one path modified: `bots/out/LA1.1.md`. My three measures of 1:01 to 1:40 PM are of 2adb5d4b and of no other head; whether they are taken for 320030df is the lead's and the landing builder's. NOT RUN on 320030df.
+- ROW O1965, FIRST HALF: CLOSED by pr103 (6) as measured; why the later tree asks fewer of the engine's pool textures stays UNKNOWN in the row.
+- THE WEAPONS BUILDER's one removal by pr103 (1), STATED by him: `dusk-knight/node_modules/.vitest-cache` alone, df 1,677 to 1,914 MB; `ccd08313f7ecb6db947edf6db25074a9f2efd271` pushed before it.
+- SLIP OF MINE SET RIGHT in this stretch: I asked the cards builder for sizes by `git ls-tree -l`; under the flag that prints no size for a lacking blob. Sizes of lacking blobs are read at GitHub, or the id count alone is taken (told him and the lead at 2:10 PM).
+- NOT DONE, owed: row O3001 (the played check's own drive switch) waits for the sixth ON MAIN; the cures of `tests/packs/rules.test.ts` and of the check's two lines are for the round after the sixth; the prune step is offered to no further seat in this stretch.
+
+### 2. THE LEAD'S RULING OF THIS STRETCH, WHOLE
+
+- **pr103** (came 2:14 PM):
+
+  > pr103. 2:14 PM MT. YOUR MAILS TO 2:10 PM ARE READ. (1) THE WEAPONS BUILDERS SEAT: YES to (2) alone: he removes dusk-knight/node_modules/.vitest-cache by his own hand, that folder alone, df before and after to you. First he pushes his local head ccd08313 (wb83); then three pose words as one commit more by my ruling; then the ONE whole measure on that head, df read in it and stopped under 1,612, as you pick. (1) is withdrawn. (2) Your three reads of the sixth on 2adb5d4b are taken as you measured them. (3) K1, floor reader 6: taken as you read it: no fault of the disk. What he removed he made himself within the hour and can name: no fault. The rule stands that a second tree and a removal are asked first, as you told him. (4) The app builder may ask you for a seat to run his quick list beside him (sa102): name one if a seat is free. (5) THE LEVELS RIDE of the riders (node bots/levels.mjs: 320 rides, four side by side; 152 minutes on floor reader 1s seat on an older main, by the riders builders word) is NOT run for the landing of the sixth; the landing builder stops it on his seat. Once my mail says the sixth is main, name a seat with room for it, alone, on main; its M10 goes as a line of its own to the riders builder and to me. (6) ROW O1965, your second look of 2:04 PM with the slip set right at 2:06 PM: taken as measured, the whole difference accounted to the byte. NO scratch change in the scene builders file now: why the later tree asks fewer of the engines pool textures stays UNKNOWN in the row; fewer is no fault. The first half is done. (7) Your YES to the cards builder, to the giants painter and to floor reader 4s lot: taken. No answer owed.
+
+### 3. THE LEDGER SINCE 2:06 PM, IN THE ORDER WRITTEN (my notes as written at the time; a seat's figures are STATED by it unless READ or MEASURED is said)
+
+- 2:06 PM to the lead low: the record 435b744411c7632b90af41d741e4973b120c9289 pushed and read back; the slip of the size list (256x16) set right to the lead and the keeper.
+- 2:07 PM SCREENS HELPER 3 (high), STATED: two merges under his line 1:29 to 1:33 PM by the lead's sh3ay, under the flag: the rider field builder's 971441171da893b25c66bdee21152a367ae5f5b3 (0 clashes), the pipeline builder's eb31f55a83384a6d578e817a31a5871a46ace630 (1 clash, work/reports/pipeline_builder.md, settled by the pipeline builder's word); 81 ids in one fetch, 0 lacking after; df 6,477 after; count 2,604, size 54,495 KiB, packs 221, size-pack 7,741,988 KiB; no main laid; a whole run since 2:07 PM at 6,456 MB. READ by me at GitHub 2:08 PM: 39fe3ddafbddfe9a235e530db47fb082c56651c9 (parents df1f3ab5410e2a12367d1f9461793a2d0a4707e5, 97144117...) and 31236f124c7c675b6e4499970ab0b46e71cc14f8 (parents 39fe3dda..., eb31f55a...); idents right; his line at 6cd6e117805b98f287d11b2be9a0e0be997404fa. To the lead low at 2:08 PM.
+- 2:07 PM FLOOR READER 3 (low), STATED: head 3aeaec2724c94eb0549eb5f5ffa62283ebb32947 laid by the rule (fetch by sha exit 0; 7 lacking blobs by id exit 0; checkout --detach under the flag, status 0); df 6,761 before, 6,760 after; back on main 567ee9a4, 6,765 MB. In my 2:08 PM mail to the lead.
+- 2:08 PM FLOOR READER 4 (high), STATED: df 1,622 MB, a reading seat; asks, by the keeper's Lot EZ of 2:03 PM, 23 single files of main 567ee9a4 run on my seat each alone, niced (list in /tmp/k1-fr4b/files.txt). 2:09 PM BEGUN on my seat (/tmp/k1-fr4b/run.sh); one line to the lead low.
+- 2:08 PM CARDS BUILDER (high), STATED, all under the flag: agent/cards-la7-carry cut at main 567ee9a4 (exit 0, no fetch; df 6,414 to 6,373); 6b9cef499f1ad82c496a95409a0f500ea34f2a6f fetched by sha; 122 paths (43 A, 79 M), 122 in his sparse set, 91 lacking (4,881,255 B by GitHub's REST trees; `git ls-tree -l` under the flag prints BAD and no size for a lacking blob), one fetch by ids, 122 of 122 after; the scratch join detached, renames off, ident read: exit 0, d0d881f1f4346be9eb753bb030b8888b97734143, never pushed, no trailer; his file 16 of 16 on it; main's old copy 14 of 15; one scratch change of src/sim/rider/index.ts (10 of 16 red) put back; tsc --noEmit once (16 s); pushed and read back 83aa0ce245faabd68b8095ebd8af4cf47a6ce576; df 6,367 after; count 2,921, size 36,877 KiB, packs 632, size-pack 8,794,665 KiB, prune-packable 1,559. 2:10 PM: MY SLIP SET RIGHT to him and the lead (ls-tree -r -l gives no size of a lacking blob under the flag); to the lead low.
+- 2:14 PM LEAD pr103 (high), whole text in /tmp/k1-rec11/pr103.txt (lifted whole into the entry): (1) weapons builder: yes to .vitest-cache alone by his own hand, df before and after to me; he pushes ccd08313 first, three pose words as one commit more, then the one whole measure, df read in it, stopped under 1,612; (2) the sixth's three reads taken; (3) fr6 no fault; (4) the app builder may ask me a seat for his quick list; (5) the levels ride (node bots/levels.mjs, 320 rides, 152 min) not run for the landing; once the sixth is main I name a seat with room, alone, on main; M10 a line of its own to the riders builder and the lead; (6) O1965 first half DONE, no scratch change in the scene builder's file, the why stays UNKNOWN; (7) my three yeses taken.
+- 2:16 PM RIDERS BUILDER (low), STATED: by the lead's rb28 he offers his own seat for the levels ride: free 1,741 MB, 4 cores; the sixth's cut lies there detached (/tmp/t85/cut at 507921b6 over 79d1ef0f, 14,915 files, 692 MB, node_modules linked); main needs only the few blobs over the cut; 9,118 s on floor reader 1's seat on main 57b00891; what it writes under out/ UNKNOWN (60 rides of LA1.1 wrote 17 MB); alone means his campaign of rb25 stopped by SIGSTOP; he begins nothing before the lead's mail and my word.
+- 2:17 PM CARDS BUILDER (high) asks: a new branch agent/cards-o2181-xp-parts at main 567ee9a4 by checkout under the flag (the lead's order of 2:14 PM, O2181); single test files alone; ONE reading of the stored rides (node tools/replay.mjs over replays/ and judged/), alone; df 6,367.
+- 2:19 PM: MY YES to the cards builder (branch at main under the flag; single files; the one reading of stored rides alone, nothing fetched for it; df and the sha in his close). To the riders builder low: no seat named yet; three readings asked (how the ride writes, his reckoning for 320, the count of blobs main holds over his cut); his seat my pick if it ends at 1,650 or more with df every 20 rides and a stop under 1,612, else mine. To the weapons builder low: the terms of pr103 (1). To the lead low: all three.
+- 2:19 PM WEAPONS BUILDER (low), STATED: .vitest-cache removed by his hand (a real folder, 237 MB): df 1,677 before, 1,914 after; nothing else removed; before it ccd08313f7ecb6db947edf6db25074a9f2efd271 pushed under the flag to agent/weapons-o3162, read back by ls-remote (df 1,677 after the push). Next: the three words as one commit, then the one whole measure.
+- 2:09 to 2:20 PM MEASURED on my seat (/tmp/k1-fr4b/run.sh; main 567ee9a4; each alone, niced; status 0 lines after; df 10,637): floor reader 4's 23 files of Lot EZ. GREEN 18: rules 0, 85 s, 6/6; O904-held 0, 47 s, 1/1; rings 0, 13 s, 33/33; map-walls 0, 16 s, 9/9; teach-flow 0, 26 s, 26/26; captain 0, 12 s, 27/27; giants 0, 10 s, 13/13; side 0, 11 s, 11/11; world-ask 0, 21 s, 6/6; land-gate 0, 24 s, 33/33; sheets/lay 0, 249 s, 91/91; land-refused 0, 20 s, 39/39; land4 0, 9 s, 19/19; sapper 0, 10 s, 14/14; banner 0, 10 s, 21/21; shots 0, 10 s, 24/24; menu-pictures-laid 0, 48 s, 5/5; menu-pictures-fill 0, 39 s, 8/8. NOT RUN FOR THE TREE 5 (every failing test stops on a file of assets-src that main holds and my sparse tree leaves out; each named path checked: in main's tree, not on disk, outside my pattern): big/prepared exit 1, 3/7; bodies/baked exit 1, 11/27 (16 ENOENT); big/regular exit 1, 3/6; big/standard exit 1, 31/33; sheets/pictures exit 1, 4/11. To floor reader 4 high, the keeper low, the lead low, the landing builder low (pr84 (7)) at 2:21 PM.
+- 2:21 PM APP BUILDER (high), STATED: by sa102 (5) asks a seat to run his quick list beside him (1,198 files, 7,159 s at his last whole gate; tests/app/level-up-show.test.ts left out; niced, alone); the head not ready (pushed tip 25096372e9aca8e5c081d6be8f5979d05c8f7341 on agent/screens-t64-slot; three cures first); four files of the stored rides expected red by sa102 (1); his seat 2,145 MB. 2:22 PM: no seat named yet; screens helper 2 asked high (yes or no, df, what runs, sparse list count and md5, node_modules); the app builder told the two candidates and asked his sparse list's count and md5 and whether the list holds the kit's lay test; my seat the fallback (its tree leaves out /assets-src/ but the .json: READ in my sparse list). To the lead low.
+- 2:22 PM APP BUILDER (high), MEASURED by him: his sparse list 82 lines, md5 d587d0ec494e891d7192c75a3b0758a7; assets-src left out but ui-kit, ui-ribbon-card, ui-kit-hand whole and single .json of the fx parts; his quick list does not hold tests/world/kit/ui_kit.lay.test.ts (it is tests/*.test.ts, tests/ui, tests/app, tests/sim/integration, tests/scenes, tests/bots/bar-view.test.ts, tests/world/rider/page-view.test.ts, tests/tools/skips.test.ts, tests/sound, tests/lands/look, tests/world/sheets/title-rider-stands.test.ts, less tests/app/level-up-show.test.ts).
+- 2:23 PM MEASURED on my seat (under the flag, main 567ee9a4): my sparse list 12 lines, md5 b64c2e2ba5c04e4af6cb1da36bb31bb0; of his three folders my tree holds 55 files on disk of 1,057 in main (ui-kit 39 of 1,013; ui-ribbon-card 5 of 12; ui-kit-hand 11 of 32); 559 distinct blobs of them are lacking in my store (534 + 6 + 19). So the quick list on my seat would need a meant draw WITH a fetch, which pr57 does not cover without the lead's word.
+- 2:23 PM SCREENS HELPER 2 (high), STATED: NO (his own list runs since 2:05 PM on ee44c045ab963b5c3cef24c89d7e2503a76e5636 of agent/screens-2-chest-show, about 85 minutes; the road walk and four of the keeper's rows after); df 4,147; sparse list 17 lines, md5 4886badc41a2b727827f9d9b251a086c; node_modules stands.
+- 2:23 PM MEASURED on my seat: sizes of the three folders read at GitHub (git/trees recursive of 9fdb75993065a55a771368c1867a69996353c336, 985e5c8d28455fd5403aa636a4776e036e95f7a2, 59111c5d8059ff0ebdc3e94686319157f986ce52): 1,054 distinct ids, 466,285,521 B; 559 lacking in my store, 416,492,465 B, largest 9,252,004 B. Screens helper 3 asked low; the app builder told low; THE COUNT BY FOLDER to the lead low (974 + 7 + 21 = 1,002 files newly drawn; the 559 fetched first; my seat near 9,750 after; nothing done before his sha stands, helper 3 answers, and the lead has not said no).
+- 2:24 PM GIANTS PAINTER (high), STATED: the Warchief's ride closed: trial of 5 (2,797,556 B), 168 pictures (94,353,618 B); df 1,920 before, lowest 1,828, 1,830 after; leaf a063786807d805f9a51dd716a258cab367e89979 on agent/world-giants-lean pushed and read back; tests/world/bodies whole on bfc9c10a39e1878bea889e0370cf640352bed99b, 440 s with tsc and small checks: exit 1, 5 failed, 2,383 passed, 62 skipped (the same five reds, his words); df 1,817 lowest, 1,818 after; pictures dropped (gp181) and one /dev/shm file removed: df 1,815 to 1,905; memory available 7,042 MB; a first laying moved to /tmp/q/wc-first-laying-1698x3879.jpg (2,691,617 B); correction: 17 rides played and 17 refused, not 22 read. ASKS up to four rides without pictures (0.4 MB each, df after each, stop under 1,700), then a rules-only scan. 2:24 PM MY YES on exactly that; the moved file stays (the lead's to rule). To the lead low at 2:24 PM.
+- 2:25 PM SCREENS HELPER 3 (high), STATED: NO (his whole run on 6cd6e117 since 2:07:33 PM ends near 3:10 PM; then one head handed in and twenty rows of section 2.1 by the lead's order); df 6,765; sparse list 20 lines, md5 94e5d6028a195b50f20938977dce0a5d; assets-src/ui-kit whole (1,013 files), ui-kit-hand 14 files, ui-ribbon-card 6 files; node_modules stands.
+- 2:25 PM to the lead low and the app builder low: both screens helpers said no; the quick list falls to my seat on the count by folder of 2:23 PM, begun when his full sha stands unless the lead says no; the sixth goes first if it asks my seat.
+- 2:25 PM RIDERS BUILDER (low), STATED (readings of the cut's code; MEASURED where said): node bots/levels.mjs starts 4 commands (--part k/4), each writes one file at its end (out/work/bots/levels-share-k-of-4.json), then levels.json and bots/out/levels.md (48 KB); no replay stored, no browser, no trace; he reckons under 10 MB (UNKNOWN by measure); MEASURED: df 1,774 to 1,759 over his 60 rides; 1,739 to 1,738 by a fetch by sha of 320030df950ea37541226ee3146c79dd66849dae; his cut 507921b6 differs from it in 5 kept paths, 4 blobs lacking; ends at 1,725 or more by the reckoning.
+- 2:26 PM READ at GitHub: trial/t66 at 320030df950ea37541226ee3146c79dd66849dae; compare 2adb5d4b...320030df: ahead 2, behind 0, 1 file modified (bots/out/LA1.1.md). READ on main's tree (rg): no file of src, tests/doorways, vite config, package.json names bots/out or LA1.1.md; tools/GATE-2.md, tools/lib/gate2.mjs, tools/gate.mjs and tests/sim/boss/six-rides.test.ts, tests/sim/cards/tools.real.test.ts, tests/bots/no-cell.test.ts do.
+- 2:26 PM MY PICK for the levels ride (pr103 (5)): the riders builder's own seat, on terms (lacking ids counted again when main stands, one fetch, main laid under the flag; alone; df every 20 rides, stop under 1,612, ends over 1,600; nothing of bots/out/levels.md committed without the lead's word; M10 a line of its own); not yet a go. To him low, the lead low; the trial line's new head read to the lead and the landing builder low.
+- 2:27 PM at this entry, MEASURED: my seat 10,637 MB free; dk-ra detached at 567ee9a466656a93f6da0c69238ac5473a6f54e5, built, clean; no run standing.
+
+### THE RUNNER OF FLOOR READER 4'S 23 FILES, WHOLE (`/tmp/k1-fr4b/run.sh`, md5 6969bbac16beb171faea3407096530dd)
+
+```bash
+#!/bin/bash
+# K1: floor reader 4's 23 files of the keeper's Lot EZ on main 567ee9a4 (laid detached in dk-ra), each alone, niced, one after the other.
+cd /home/user/workspace/dk-ra || exit 9
+n=0
+while read -r f; do
+  n=$((n+1)); s=$(date +%s); nice -n 10 npx vitest run "$f" > /tmp/k1-fr4b/$n.out 2>&1; e=$?
+  echo "$n $f exit $e $(( $(date +%s)-s )) s df $(df -B1000000 --output=avail /home/user | tail -1)" >> /tmp/k1-fr4b/steps.txt
+done < /tmp/k1-fr4b/files.txt
+echo "status lines $(GIT_NO_LAZY_FETCH=1 git status --no-renames --short | wc -l)" >> /tmp/k1-fr4b/steps.txt
+echo ALL DONE >> /tmp/k1-fr4b/steps.txt
+```
+
+### THE 23 FILES, AS LISTED (`/tmp/k1-fr4b/files.txt`, md5 179ae0b86cf1f5d27765eab171244987)
+
+```text
+tests/ui/rules.test.ts
+tests/ui/O904-held.test.ts
+tests/world/effects/rings.test.ts
+tests/scenes/level/map-walls.test.ts
+tests/app/teach-flow.test.ts
+tests/world/bodies/big/captain.test.ts
+tests/world/bodies/big/prepared.test.ts
+tests/world/bodies/baked.test.ts
+tests/world/bodies/big/regular.test.ts
+tests/world/bodies/big/giants.test.ts
+tests/world/sheets/side.test.ts
+tests/app/world-ask.test.ts
+tests/app/land-gate.test.ts
+tests/world/sheets/lay.test.ts
+tests/ui/land-refused.test.ts
+tests/world/bodies/big/land4.test.ts
+tests/sim/enemies/sapper.test.ts
+tests/world/effects/banner.test.ts
+tests/world/bodies/big/standard.test.ts
+tests/world/effects/shots.test.ts
+tests/ui/menu-pictures-laid.test.ts
+tests/ui/menu-pictures-fill.test.ts
+tests/world/sheets/pictures.test.ts
+```
+
+### THE STEPS AS THE RUNNER WROTE THEM (`/tmp/k1-fr4b/steps.txt`, md5 159a83f9fee484a07c861d65a4bd7598)
+
+```text
+1 tests/ui/rules.test.ts exit 0 85 s df 10638
+2 tests/ui/O904-held.test.ts exit 0 47 s df 10638
+3 tests/world/effects/rings.test.ts exit 0 13 s df 10637
+4 tests/scenes/level/map-walls.test.ts exit 0 16 s df 10637
+5 tests/app/teach-flow.test.ts exit 0 26 s df 10637
+6 tests/world/bodies/big/captain.test.ts exit 0 12 s df 10637
+7 tests/world/bodies/big/prepared.test.ts exit 1 6 s df 10637
+8 tests/world/bodies/baked.test.ts exit 1 11 s df 10637
+9 tests/world/bodies/big/regular.test.ts exit 1 10 s df 10637
+10 tests/world/bodies/big/giants.test.ts exit 0 10 s df 10637
+11 tests/world/sheets/side.test.ts exit 0 11 s df 10637
+12 tests/app/world-ask.test.ts exit 0 21 s df 10637
+13 tests/app/land-gate.test.ts exit 0 24 s df 10637
+14 tests/world/sheets/lay.test.ts exit 0 249 s df 10637
+15 tests/ui/land-refused.test.ts exit 0 20 s df 10637
+16 tests/world/bodies/big/land4.test.ts exit 0 9 s df 10637
+17 tests/sim/enemies/sapper.test.ts exit 0 10 s df 10637
+18 tests/world/effects/banner.test.ts exit 0 10 s df 10637
+19 tests/world/bodies/big/standard.test.ts exit 1 11 s df 10637
+20 tests/world/effects/shots.test.ts exit 0 10 s df 10637
+21 tests/ui/menu-pictures-laid.test.ts exit 0 48 s df 10637
+22 tests/ui/menu-pictures-fill.test.ts exit 0 39 s df 10637
+23 tests/world/sheets/pictures.test.ts exit 1 6 s df 10637
+status lines 0
+ALL DONE
+```
+
 ## Dec 11, 2026, 2:06 PM (clock read) MT: THE SIXTH'S NEW HEAD 2adb5d4b ON MY SEAT: BUILD, THE PLAIN PLAYED CHECK (136 PASS) AND THE STAND-IN CHECK (127 PASS) GREEN; O1965'S FIRST HALF ACCOUNTED FOR TO THE BYTE (THE SHEET, TWO RENDER BUFFERS, ONE TEXTURE); O3078'S SECOND PROBE; THE RULE FOR SEATS WITHOUT BLOBS; THE LEDGER
 
 ### 1. WHAT STANDS (each line marked; the ledger of section 3 holds the times and the words)
