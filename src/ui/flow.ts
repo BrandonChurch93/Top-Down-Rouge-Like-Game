@@ -86,8 +86,9 @@ export const LIVE_SCREENS: readonly string[] = ['hud', 'boss_bar', 'boss_warning
  * lesson is due is the binder's (lessonNow); what it needs beside the state is the app's (RunFacts.lesson,
  * RunFacts.lessonsSeen), and with none given no lesson stands. A lesson due in a window that holds no file of
  * its moment is not shown (l.907, LR497: "drawn without it, the lesson is not marked as shown").
- * OWED: the first hand's and the first chest's lessons ((2), (3)) are plates over the screens level_up and chest
- * and are not a screen of their own; they are not answered here.
+ * The first hand's and the first chest's lessons ((2), (3)) are plates over the screens level_up and chest and
+ * are not a screen of their own; they are not answered here: the hand's binder lays the first
+ * (src/ui/binders/first-hand-lesson.ts) and the chest's the second (src/ui/binders/g2/first-chest-lesson.ts).
  */
 export function lessonStands(state: State, ui: RunUiFacts): LessonNow | null {
   const facts = ui.lesson;
@@ -99,6 +100,8 @@ export function lessonStands(state: State, ui: RunUiFacts): LessonNow | null {
 
 /** The moment of the level's clear: the empty bar with the caption `Level clear`. */
 const LEVEL_CLEAR = 'bar_level_clear';
+/** The files of a choice that hold one card a change, by how many changes are ready: of one change (by its kind), then of two. More changes than these go to the file whose cards scroll. */
+const CHOICE_WHOLE = [['choice_one_evolution', 'choice_one_fusion'], ['choice_two_changes']] as const;
 
 /**
  * The moment of the boss's bar while its boss stands, by the kind of the fight's bar (src/ui/hud-top.ts,
@@ -283,6 +286,10 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     // app (a state laid by a test, a page that counts nothing) it is the show's first moment.
     if (overlay.stage === 'reveal') return at('chest', 'chest_lands');
     if (overlay.stage === 'choice') {
+      // More ready changes than two: the file of the cards that scroll along their run (LEAD-RULINGS.md LR360:
+      // "The choice shows every ready change and `Not now`, with no cap"; its cards are grown past three by the
+      // binder, src/ui/binders/evolve_fuse_choice.ts).
+      if (overlay.choices.length > CHOICE_WHOLE.length) return at('evolve_fuse_choice', 'choice_many_scrolling');
       if (overlay.choices.length > 1) return at('evolve_fuse_choice', 'choice_two_changes');
       // One ready recipe: the file of its kind, a fusion when the result is a row of the fusions.
       const first = overlay.choices[0];

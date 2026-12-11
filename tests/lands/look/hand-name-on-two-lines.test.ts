@@ -3,6 +3,14 @@
 // "the next row the keeper names you", and the keeper's of 11:59 AM MT: "the failing test alone, a new file
 // under tests, no file of src"; the owner's yes, the screens' second helper, 12:03 PM MT).
 //
+// TURNED WITH THE CURE (the sound's builder, by the lead's cm183 of Dec 10, 2026, 2:14 PM MT: "ONE head of yours
+// over his with the marks out of 04a62979 and 2f42e46e and l.228 turned, so that the control asks what now
+// holds"). This file is its writer's, the keeper of the look sample, as it stands at 2f42e46e; here it rides over
+// the app builder's 906f313c with the cure laid: the names of a hand step down one list of sizes together
+// (src/ui/binders/g2/hand-names.ts, called from `bindHand` of src/ui/binders/level_up.ts). What is changed: the
+// marks are out and the clauses are plain tests; the words about them say what now holds. The rows of
+// tests/tools/skips.list.ts are not on this tree (they stand on the writer's line) and go at the join.
+//
 // THE ROW, the keeper's words: "at Text 150 a card's name of two lines ("Knight's Lance") runs under its tags
 // and over its own "New" and pips row on both phones, on the first hand of a new save's first ride". Found by
 // floor reader 1 on stills of builds that are not main. THE TREE THIS FILE STANDS ON: main
@@ -25,10 +33,10 @@
 //   1. THE ROAD IS LIVE, and the rule can be met: every judged window at every Text size opens a hand of cards,
 //      each card's name is composed once, some name of the road is told on two lines, and every name whose room
 //      is as tall as the lines it is told stays inside its room.
-//   2. EXPECTED FAIL (O2754): every name stands clear. It does not: where a name is told on two lines in a room
-//      one line tall, its lines stand over the tags above it and over the rank words under it: MEASURED on this
-//      tree, the upright phone at the two larger Text sizes and the sideways phone at the largest (the row names
-//      the largest on both phones). With its mark out the clause names each place and how far, in px.
+//   2. (O2754) every name stands clear. BEFORE THE CURE it did not (the writer's measure on main 57b00891): where
+//      a name was told on two lines in a room one line tall, its lines stood over the tags above it and over the
+//      rank words under it, on the upright phone at the two larger Text sizes and the sideways phone at the
+//      largest. A fault is named by its place and how far, in px.
 // What is NOT held: the look; the built page (no page is opened: the block is the painter's rule written again,
 // not the browser's own laying); a hand other than the first of a first ride at the judged seed; the pips, which
 // are no word (the rank words beside them are measured).
@@ -176,10 +184,9 @@ describe(`a card's name on two lines stands clear of its own tags and rank row (
     console.log(`${ROW}: ${hands} hands, ${cards} cards; on two lines: ${names.filter((n) => n.lines.length > ONE).map((n) => `${n.window} ${n.pct} "${n.name}" room ${n.roomLines}`).join('; ')}`);
   }, WALK_MS);
 
-  // EXPECTED FAIL (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29: "a plain red cannot ride in a round ... make
-  // it an expected fail with a row in the list of skips"). The owner of the cure takes the mark and the row of
-  // tests/tools/skips.list.ts out in the sha of the cure: the clause is then a plain test.
-  it.fails('EXPECTED FAIL O2754 (the first hand of a first ride; the cure is screens_helper_2\'s, not ordered): no card\'s name, laid on the lines it is told, stands on its own tags or on its own rank words, in any judged window at any Text size', () => {
+  // WAS AN EXPECTED FAIL (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29); its mark is out in the head of the
+  // cure (the lead's cm183): a plain test.
+  it('O2754 (the first hand of a first ride): no card\'s name, laid on the lines it is told, stands on its own tags or on its own rank words, in any judged window at any Text size', () => {
     const { names } = road();
     const faults = names.filter((n) => n.meets.length > NONE).map(told);
     expect(faults).toEqual([]);

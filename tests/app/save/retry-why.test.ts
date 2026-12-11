@@ -13,7 +13,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createSaves } from '../../../src/app/save/index';
 import type { WriterClaim } from '../../../src/app/save/index';
 import { faultyDoor, lastingStore } from './kit';
-import { LONG, browser, openPage, rules } from './web';
+import { LONG, browser, openPage, rules, turn, within } from './web';
 
 // THE TIME LIMIT of every test of this file is LONG, a number of its own (the lead's rule 1 of Dec 4, 2026,
 // 1:22 AM MT; tests/app/save/web.ts): none stands on vitest's own.
@@ -69,6 +69,11 @@ describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', (
     const stored = whole(store.kept);
     expect(await saves.retry()).toEqual({ saved: false, why: 'moved' });
     expect(whole(store.kept)).toEqual(stored);
+    // With no claim of the browser's there is no Take over to return by: the page stays as it was, under the
+    // banner with what it holds, and a launch is the return (src/app/save/saves.ts, `retry`).
+    expect(saves.status()).toBe('cannotSave');
+    expect(saves.account().gold).toBe(1);
+    expect(saves.temporaryExport()).toBeNull();
   });
 
   it('moved: another page had the profile while this one was blocked, changed the wallet and is gone', async () => {
@@ -92,7 +97,13 @@ describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', (
     expect(web.holder()).toBeNull();
   });
 
-  it('held: the store answers again and another page holds the claim', async () => {
+  // RULED A FAULT (the lead, Dec 10, 2026, 2:39 PM MT, fault 3a; MEASURED on a built page by the tools builder,
+  // 4:02 PM MT: "with the other tab still OPEN, Retry leaves Progress cannot be saved, no Take over"). Until
+  // then this clause asked that the page stayed 'cannotSave' with its own wallet: under a Retry that could
+  // never save while the other page lives, and with no way to the stored profile. It asks now what every page
+  // beside the one that writes is (H6, l.129): it reads only and shows the stored profile, what it held is the
+  // temporary code (H7, l.131), and Take over is the return.
+  it('held: the store answers again and another page holds the claim: the page reads only on the stored profile, keeps what it held as the temporary code, and Take over is the return', async () => {
     const store = lastingStore();
     const web = browser();
     const doors = [faultyDoor(store.door()), faultyDoor(store.door())];
@@ -101,12 +112,30 @@ describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', (
     const c = await openPage(doors[1]!, web.tab());
     expect(b.saves.status()).toBe('cannotSave');
     expect(c.saves.status()).toBe('cannotSave');
+    expect((await b.saves.changeAccount((draft) => { draft.gold = 2; })).saved).toBe(false);
+    expect((await c.saves.changeAccount((draft) => { draft.gold = 3; })).saved).toBe(false);
     for (const door of doors) door.failWrites = false;
     expect(await b.saves.retry()).toEqual({ saved: true });
     const stored = whole(store.kept);
+    const code = c.saves.exportCode();
+    expect(c.events).toEqual([]);
     expect(await c.saves.retry()).toEqual({ saved: false, why: 'held' });
-    expect(c.saves.status()).toBe('cannotSave');
+    await turn();
     expect(whole(store.kept)).toEqual(stored);
+    expect(c.saves.status()).toBe('elsewhere');
+    expect(c.saves.account().gold, 'the stored wallet shows').toBe(2);
+    expect(c.saves.temporaryExport()).toBe(code);
+    expect(c.saves.previewCode(code)).toMatchObject({ ok: true, preview: { gold: 3 } });
+    expect(c.events, 'told once').toEqual(['lost']);
+    // Asked again it is any page that reads only: held, and told no second time.
+    expect(await c.saves.retry()).toEqual({ saved: false, why: 'held' });
+    await turn();
+    expect(c.events).toEqual(['lost']);
+    // The return: the page that writes lets go when asked.
+    expect((await within(c.saves.takeOver())).status).toBe('saved');
+    expect(b.saves.status()).toBe('elsewhere');
+    expect(c.saves.account().gold).toBe(2);
+    expect(c.saves.temporaryExport()).toBeNull();
   });
 
   it('held: the browser gives the claim and says at the taking that it is not this page\'s', async () => {

@@ -4,6 +4,8 @@
 // (game-plan/SCREENS-menus.md l.29, l.197, l.503; LR23). See src/ui/bind.ts for a binder's shape.
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import { codexHead } from '../codex-head';
+import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { closeRoom, fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
@@ -15,6 +17,7 @@ import { hasWords, nameOf } from '../words';
 import { saveA } from './fixtures/account';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['codex_armoury'] as const;
 
@@ -31,6 +34,21 @@ export interface ArmouryView { wallet: number; revealed: readonly string[]; made
 export function shownView(): ArmouryView {
   const a = saveA();
   return { wallet: a.wallet, revealed: a.revealed, made: a.made, bought: a.bought };
+}
+
+/**
+ * The view of an account (the form the menus' screens share: src/app/roads.ts `row`; the keeper's row O2687):
+ * the purse, the found weapons revealed and the weapons unlocked are the account's own; the entry chosen and
+ * the section of the view it had stay, and nothing else of that view.
+ * PICK (GAME-PLAN-exact-rules.md l.101, G5, names what a ride's end records: kills, the Bestiary, Longest
+ * survived, deed progress and grants, revealed weapons; no word of a form made, and the save's account keeps
+ * none): no form is made. A form's entry so shows its hint for good; the word is the save's to keep first.
+ */
+export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
+  return {
+    wallet: account.gold, revealed: [...(account.revealed ?? [])], made: [], bought: [...account.unlocks.weapons],
+    ...(was?.chosen === undefined ? {} : { chosen: was.chosen }), ...(was?.section === undefined ? {} : { section: was.section }),
+  };
 }
 
 /**
@@ -408,7 +426,7 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
  * the save exists the account is otherwise Save A. A file whose chosen entry that account has not met (the
  * later save's moments) is a moment the app cannot reach with it: it stays as composed.
  */
-export const bind: Binder = (elements, ctx) => {
+const bindView: Binder = (elements, ctx) => {
   // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
   titleInRoom(elements);
   const sample = chosenIn(elements);
@@ -418,6 +436,15 @@ export const bind: Binder = (elements, ctx) => {
   const view = shownView();
   if (sample === null || isMet(view, sample)) show(elements, view, ctx.file);
 };
+/**
+ * The screen's binder: the view laid as above, then every stand-in of the pointed rule in the tree laid from the
+ * kit (src/ui/pointed-rule.ts: arm, star, arm mirrored in the rule's own box): last, so that what is taken from
+ * another moment's file wears it too.
+ */
+export const bind: Binder = codexHead((elements, ctx) => {
+  bindView(elements, ctx);
+  layPointedRules(elements);
+});
 
 /** The id compose gives a control that has no key of its own: its element's name in small letters (src/ui/compose.ts, controlId). */
 export const controlOf = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '_');

@@ -281,6 +281,8 @@ export interface KitRegister {
   version: number; originals?: Record<string, string>; fonts: { display?: KitFace }; parts: Record<string, KitPart>; by_code?: Record<string, ByCode>;
   /** The screens that ask the time over a ride (`asksOver`), by their ids: the kit's builder's list, written by its tool (pipeline/art/ui_kit.mjs `asksOver`). */
   over_screens?: readonly string[];
+  /** The length of the soft end of a list that is cut, in the layout's unit (row O1740 of work/OWED.md; the kit's word, pipeline/art/ui_kit.mjs `LIST_FADE`): the painter's rule reads it (src/ui/paint.ts `endBands`). Absent where the kit names none: the hard cut of before. */
+  list_fade?: { pt: number };
 }
 
 /** The key of a row's word of its window (`KitPart.window`). */
@@ -485,7 +487,9 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
   }
   // The screens that ask the time over a ride: a list of names, or none (a list that is no list of names is no fault of a part and names no screen).
   const over = Array.isArray(raw.over_screens) && raw.over_screens.every((id) => typeof id === 'string' && id.length > 0) ? (raw.over_screens as string[]) : undefined;
-  return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts, ...(Object.keys(byCode).length > 0 ? { by_code: byCode } : {}), ...(over !== undefined ? { over_screens: [...over] } : {}) }, faults };
+  // The soft end of a cut list: a length over 0, or no word (one that is no number, or not over 0, is never read as 0 px).
+  const soft = isObject(raw.list_fade) && isSize(raw.list_fade.pt) && raw.list_fade.pt > 0 ? raw.list_fade.pt : undefined;
+  return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts, ...(Object.keys(byCode).length > 0 ? { by_code: byCode } : {}), ...(over !== undefined ? { over_screens: [...over] } : {}), ...(soft !== undefined ? { list_fade: { pt: soft } } : {}) }, faults };
 }
 
 // Read at build time: nothing is loaded from this path by the page. The pattern is relative to this file.

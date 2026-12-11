@@ -4,6 +4,7 @@
 // the binder is run on every file of the screen: the four shapes at the three text sizes. No name and no number
 // is typed: the changes are the data's first fusion, its parents and their evolved forms; every expected word
 // is read from the data's text and the catalogue.
+import '../fit/limit-loop';
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fusions, relics, settingNumber, weapons } from '../../../src/data/index';
@@ -12,11 +13,12 @@ import { buildModules, createSim, firstRideStart } from '../../../src/sim/index'
 import type { Ctx, DataId, Modules, Recipe, Sim, State } from '../../../src/sim/index';
 import { chestOf } from '../../../src/ui/binders/chest';
 import { bind, changeOf, closesLine, screens, titleKey } from '../../../src/ui/binders/evolve_fuse_choice';
+import { RUN_TELLS } from '../../../src/ui/binders/g2/card-run';
 import { BINDERS } from '../../../src/ui/bound';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
-import { plainRuled, ruled } from './g3-rules';
+import { plainRuled, ruled, sampleDressed } from './g3-rules';
 
 const FIRST = 1;
 const SEED = 1;
@@ -103,7 +105,7 @@ const titles = (elements: LayoutElement[]): string[] => visible(elements).filter
 
 /**
  * On every file of the screen: each card on show is pressed by the place of a choice and says that choice's
- * words and no other; every choice the file has room for is shown, in order; the header is the one named.
+ * words and no other; every choice is shown, in order (a file of one card shows its one); the header is the one named.
  * `extra` is the line of what each choice closes or keeps (null: none). Gives how often each was shown.
  */
 function check(sim: Sim, recipes: Recipe[], extra: (string | null)[], title: string): number[] {
@@ -112,8 +114,10 @@ function check(sim: Sim, recipes: Recipe[], extra: (string | null)[], title: str
     const elements = bound(sim.state, file);
     expect(titles(elements)).toEqual([title]);
     const cards = cardsShown(elements);
+    // Every choice is shown, in order, on a file of fewer cards too: the run is grown by a card a change (LR360:
+    // "with no cap"; src/ui/binders/g2/card-run.ts). A file of one card tells no run and shows its one.
     const fileCards = new Set(visible(file.elements).filter((el) => el.name.startsWith('card ')).map((el) => el.name)).size;
-    expect([...new Set(cards.map((c) => c.at))]).toEqual(recipes.slice(0, fileCards).map((_, i) => i));
+    expect([...new Set(cards.map((c) => c.at))]).toEqual((fileCards < RUN_TELLS ? recipes.slice(0, fileCards) : recipes).map((_, i) => i));
     for (const card of cards) {
       const [name, badge, uses, does] = wordsOf(recipes[card.at]!) as [string, string, string, string];
       const line = extra[card.at]!;
@@ -201,13 +205,13 @@ describe('the binder of the choice of a change', () => {
     const closed = createSim(firstRideStart(), SEED, 'computer', buildModules());
     for (const file of FILES) {
       const before = JSON.stringify(file);
-      // No run on hand: the file as carried, but for its rules, which are the kit's whatever is on hand: the pointed rule under the title (line 145), the plain rule over a card's closing line (line 146).
-      expect(bound(null, file)).toEqual(plainRuled(ruled(file.elements)));
+      // No run on hand: the file as carried, but for its rules, which are the kit's whatever is on hand (the pointed rule under the title, line 145; the plain rule over a card's closing line, line 146), and for its sample cards, drawn as a ride draws a card: no cut on a picture, a light behind it.
+      expect(bound(null, file)).toEqual(sampleDressed(plainRuled(ruled(file.elements))));
       bound(sim.state, file);
       expect(JSON.stringify(file)).toBe(before);
-      // No chest open: the cards are left as the file has them, their rules the kit's.
+      // No chest open: the cards are left as the file has them, their rules the kit's, their pictures whole and lit.
       const cards = (elements: LayoutElement[]) => elements.filter((el) => el.name.startsWith('card '));
-      expect(cards(bound(closed.state, file))).toEqual(cards(plainRuled(file.elements)));
+      expect(cards(bound(closed.state, file))).toEqual(cards(sampleDressed(plainRuled(file.elements))));
     }
   });
 });
