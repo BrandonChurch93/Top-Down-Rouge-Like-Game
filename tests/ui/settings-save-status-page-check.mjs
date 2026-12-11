@@ -6,11 +6,22 @@
 //
 // MEASURED BY ITS WRITER, Dec 10, 2026, on a page of main caf5e0f3 (a browser without a head drawing by software),
 // the phone held sideways, ON THE ROAD (the two roads below), the label of the status and its value read together
-// on their row (plate.row), by the body of their capitals:
+// on their row (plate.row), by the body of their capitals, AS THE CHECK FIRST STOOD (every word of the page drawn):
 //   OPENED,   Text 100: 0 px (not off);
 //   EXPORTED, Text 100: 6.5 px too LOW (off): the fixed look's own figure, met by a player;
 //   EXPORTED, Text 125 and 150: 0 px and 1 px high (not off).
-// So this check is RED on main: 1 FAIL of 24 lines (clause 3 at Text 100 on the road EXPORTED), 23 PASS.
+//
+// TURNED, Dec 11, 2026 (the lead's order as the second screens' helper gives it, his mail of 12:10 AM MT: "O2908
+// turned or dropped on the word of floor reader 6"; the lead ruled that the tip stays). WHAT THE 6.5 PX WERE,
+// MEASURED on the same page: after Export the tip (the data's `menu.save.export_done`) stands with its plate over
+// the left of the value's room, and the first rows of the tip's capitals lie inside that room, under the value's
+// line; the measure read them as the value's own ink, so the value's foot stood 13 rows lower (y 591 against 578
+// of 1179) and the row read low. The label and the value themselves stand where they stood before Export (their
+// capitals' top and their line are the same rows on both roads). So the tip's own words are LEFT OUT of the row's
+// reading: they are drawn in neither of the two pictures (the canvas's fillText and strokeText are held back for
+// that one line of words, in this check's pages alone, and counted), and what the measure says of them is not
+// given to the judge. With that the check is GREEN on main: 30 PASS of 30 lines; EXPORTED, Text 100: 0 px.
+// Where the tip itself may lie is not this check's: the second screens' helper's row O2999 holds it.
 //
 // WHY A CHECK OF THE PAGE: the ink of a word is the browser's; the words' judge (tests/ui/words-middle.mjs) reads
 // it from two pictures of the built page, one with its words and one without (tests/ui/words-middle-inpage.js).
@@ -29,7 +40,9 @@
 //      src/data/text.json) is judged up and down;
 //   3. it does not stand more than the judge's mark (tests/ui/words-middle.mjs `OFF`) over or under the middle of
 //      its row's face;
-//   4. the page threw nothing.
+//   4. the page threw nothing;
+//   5. where the tip stands on the page, its words were held back from the picture (were they drawn otherwise than
+//      as one line of words, the row would be read with them: the check says so and fails).
 // NOT HELD: the other windows unless asked by --window (MEASURED by its writer on the sideways phone alone); the
 // other values of the status (a browser's scope, a save that cannot be written, a read-only tab); the Settings
 // opened from Pause; across (the row's words are set at its ends).
@@ -58,6 +71,9 @@ const SETTINGS = 'settings';
 /** The label of the save's status, as the data words it. */
 const LABEL = J('src', 'data', 'text.json').strings['menu.settings.save_status'];
 if (typeof LABEL !== 'string' || LABEL === '') throw new Error('src/data/text.json holds no word of menu.settings.save_status');
+/** The words of the tip that stands after an Export whose copy is made, as the data words them: left out of the row's reading (see the head of this file). */
+const TIP = J('src', 'data', 'text.json').strings['menu.save.export_done'];
+if (typeof TIP !== 'string' || TIP === '') throw new Error('src/data/text.json holds no word of menu.save.export_done');
 /** The roads: the page's query, and the doors in their order. `!` gives the page its time until its moment is another than before the door before it (the code is laid on the clipboard, the screen laid anew). */
 const SAVES = '&save=page';
 const OPEN = ['settings', 'menu.settings.group_save'];
@@ -82,6 +98,14 @@ async function ride(road, pct, noWords) {
   const context = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1 });
   await context.addInitScript(readFileSync(at('tests', 'ui', 'words-middle-inpage.js'), 'utf8'));
   if (noWords) await context.addInitScript(() => { globalThis.__noWords = true; });
+  // The tip's own words are drawn in neither picture: the canvas's fillText and strokeText are held back for that one line of words, and counted.
+  await context.addInitScript((tip) => {
+    globalThis.__tipHeld = 0;
+    for (const proto of [CanvasRenderingContext2D.prototype, typeof OffscreenCanvasRenderingContext2D === 'undefined' ? null : OffscreenCanvasRenderingContext2D.prototype]) {
+      if (proto === null) continue;
+      for (const name of ['fillText', 'strokeText']) { const was = proto[name]; proto[name] = function (...given) { if (given[0] === tip) { globalThis.__tipHeld += 1; return undefined; } return was.apply(this, given); }; }
+    }
+  }, TIP);
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -118,11 +142,16 @@ for (const name of roads) {
       const alike = a.screen.id === SETTINGS && b.screen.id === SETTINGS && a.screen.moment === b.screen.moment && a.hash === b.hash && got.fault === undefined && got.same === true;
       say(alike, `${title}: (1) the road ends on the Settings (${a.screen.id}/${a.screen.moment}), the two pages on one moment and composed alike${alike ? '' : `: ${a.went.join('; ')} | ${b.went.join('; ')} | ${got.fault ?? `same ${got.same}`}`}`);
       if (!alike) continue;
-      const { rows } = judge(got, register, edges, faces, groups[SETTINGS] ?? [], together.filter((row) => row.screen === SETTINGS), frames);
+      // The tip's own words are no word of the row: they were drawn in neither picture (so no word beside them reads their ink as its own), and what the measure
+      // says of them is taken out of what the judge is given (the items stand as composed, so every other word keeps its place in the list).
+      const tips = got.items.filter((it) => it.kind === 'text' && it.text === TIP).length;
+      const heldBack = await a.page.evaluate(() => globalThis.__tipHeld);
+      const { rows } = judge({ ...got, inks: got.inks.filter((k) => got.items[k.n]?.text !== TIP) }, register, edges, faces, groups[SETTINGS] ?? [], together.filter((row) => row.screen === SETTINGS), frames);
       // The row of the status: the judged row that holds the label, read with what stands beside it.
       const held = rows.filter((row) => row.text.split(/ [+/] /).includes(LABEL));
       const words = held.filter((row) => row.judged);
-      say(words.length > 0, `${title}: (2) the row of "${LABEL}" is judged up and down${words.length > 0 ? `: "${words.map((row) => row.text).join('", "')}" on ${words[0].part}` : ` (${held.length} rows hold the label, none judged)`}`);
+      say(words.length > 0, `${title}: (2) the row of "${LABEL}" is judged up and down${words.length > 0 ? `: "${words.map((row) => row.text).join('", "')}" on ${words[0].part}` : ` (${held.length} rows hold the label, none judged)`}; the tip "${TIP}" stands ${tips === 0 ? 'nowhere on the page' : `on the page (${tips}) and its words are left out of the reading (${heldBack} drawings held back)`}`);
+      say(tips === 0 || heldBack > 0, `${title}: (5) ${tips === 0 ? 'no tip to leave out' : heldBack > 0 ? 'the tip\'s words were held back from the picture' : 'THE TIP STANDS ON THE PAGE AND ITS WORDS WERE NOT HELD BACK (drawn otherwise than as one line): the row is read with them'}`);
       if (words.length === 0) continue;
       const off = words.filter((row) => row.off);
       say(off.length === 0, `${title}: (3) ${off.length === 0 ? `it stands ${words.map((row) => row.down).join(', ')} px of the middle of its row's face` : `it stands more than ${OFF} px off the middle of its row's face`}`);
