@@ -101,6 +101,104 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, THE SWEEP OF CHANGES OVER THE BOSSES OF THE FIRST LAND: SWEEP 1, THE GIANT OF LEVEL 1 (the lead's br192 of 1:54 AM MT, Dec 11, 2026; written 4:08 AM MT, Dec 11, clock read)
+
+WHAT THE LEAD ASKED (br192): "On a scratch copy change one line of a boss module at a time, run the boss
+tests, put src back and prove it by cmp; for each change that stands, the test that catches it or a note of
+the fact that makes it change nothing. Tests alone in your head, no line of src or data. The bosses a player
+meets first go first: the Giant of level 1, then the Ogre. ... One mail a sweep: changes, caught, stood,
+tests laid, the full sha."
+
+THE TOOL AND THE RULE OF CAUGHT are the elites builder's (his mail of 1:56 AM MT, his sweep.py and red21.py),
+written again for the boss's files; the tool is scratch and is not committed.
+- A CHANGE is one text swap on one line: `<=` and `<`, `>=` and `>`, `&&` and `||`, `===` and `!==`, `+` and
+  `-`, `return true` and `return false`, `Math.max` and `Math.min`, `if (!` to `if (`, `*` to `/`. Comment
+  lines, imports, throws and text in quotes are skipped. One change a line a sweep, spread in bands over the
+  file by a seeded draw; a later seed draws only lines no earlier seed drew.
+- WHICH LINES: only lines the Giant of level 1 runs. Every block of `src/sim/boss/index.ts`, `kit.ts` and
+  `beats.ts` was marked on a scratch copy and LA1.1's fight 0 (the Giant Boar Raider, the Swarmer's giant)
+  was ridden on the real loop, 3 seeds by 8 ways (kite, flee, at it, still, through it, kill it, die,
+  circle); a line counts when its innermost block was entered. STATED (the probe's own figures): 100 of
+  the 174 functions of index.ts entered; 480 lines with a change to make (index.ts 446, kit.ts 14,
+  beats.ts 20; 1,112 changes in all).
+- CAUGHT is his rule with one thing more: the change is caught when a list of `tests/sim/boss` run with
+  `--bail=1` exits non-zero, or else when `tsc --noEmit` does. Two lists, run in turn: list 1, 87 files
+  (each under 2 s alone); list 2, 261 files. NOT RUN under any change: the 47 slowest files of the folder
+  (among them warlord-marks-free, warlord-guards-turns, skylord-block-what, still-knight) and every test
+  outside `tests/sim/boss`. So STOOD means: stood through 348 of the folder's 395 files and tsc.
+- WEAK SIDES, named: the verdict is an exit code; with `--bail=1` the report of list 2 is cut, so for the
+  6 changes caught by list 2 the name of the catching test is not kept; lines are keyed by file and number,
+  right for the tree of 0ead1342 alone (index.ts, kit.ts, beats.ts are the same blobs since 73fa5f08).
+- AFTER EVERY CHANGE the file is put back and compared, byte for byte, with a copy kept before the first
+  change (cmp); the tool stops if they differ. `git status` empty after each run.
+
+SWEEP 1, MEASURED, alone on my machine (a first run of 2:47:58 AM was stopped by my hand at 2:55 AM for
+the merge above, 1 change done; then 3:20:08 to 3:53:48 AM MT, 40 changes):
+41 changes (index.ts 38, kit.ts 1, beats.ts 2); CAUGHT 37 (list 1: 31; list 2: 6; tsc alone: 0); timed out
+0; STOOD 4.
+
+THE FOUR THAT STOOD.
+1. `src/sim/boss/index.ts` l.1046, sightLines, `Math.min(1, ...)` to `Math.max(1, ...)`: the turn of a line
+   of sight past a prop. A TRUE HOLE: no test of the lists reads where the way-out check finds its place
+   past a prop that shuts the knight's straight way out. STATED (probe, 2,592 scenes of the Warcry's check
+   with one prop by the knight): with the change the cry is swapped for the Hook in 167 scenes where the
+   true tree tells it, and in 132 of them a search over a grid finds a way out by more than its own width.
+   A TEST IS LAID: `tests/sim/boss/giant-sweep-sight-lines.test.ts`, test 1 (below). RED with that one
+   change, green without (MEASURED, below).
+2. `src/sim/boss/index.ts` l.3372, wayRound, `out.x * own.round` to `out.x / own.round`: CHANGES NOTHING,
+   by reading: `own.round` is set to 1 or -1 on the line before, and a division by 1 or -1 is the product,
+   to the bit. PROBED: 24 rides of the fight and 864 scenes of a walk round a prop, the same hash on every
+   one. The fact it leans on (the kept turn is -1, 0 or 1) is HELD: the same file, test 2.
+3. `src/sim/boss/index.ts` l.3267, walk, `if (room <= 0) return;` to `<`: CHANGES NOTHING FOUND. It turns
+   only where the giant's body meets the knight's to the bit (room 0); there the stride is 0 and it does
+   not move. PROBED before said: on the 24 rides room was 0 on 1,644 of 46,995 walks, and on 864 scenes
+   of a giant walked round a prop to a knight who leans on it or stands by it and then rides off (room 0
+   on 167,863 ticks), the hash of the boss, the enemies, the hazards, the knight and the events of every
+   tick (rides), of its place and its kept turn (scenes), is the same with and without. No test laid:
+   none could turn red. STATED, not proved for every scene.
+4. `src/sim/boss/index.ts` l.345, pocketProps, `>= r - EDGE` to `>`: CHANGES NOTHING FOUND. It turns only
+   where a prop's gap from a ring's middle equals the radius less the module's own width (2 to the -30th)
+   to the last bit, one float value. PROBED: the 24 rides, the same hash. No test laid: a test would have
+   to type the module's inner width to stand on that one value, and the plan gives an equality no side.
+
+THE TEST LAID, `tests/sim/boss/giant-sweep-sight-lines.test.ts` (new, mine, 2 tests; no number of the game
+typed; its time limit a named 240,000 ms):
+- Test 1: 360 scenes of the giant's Warcry (6 places of the knight, 3 classes of prop, 5 turns, 4 gaps),
+  each with a prop that shuts his straight way out. The way out is found by a search over a grid, as
+  `tests/sim/boss/solids.test.ts` finds it, written again (a test file hands nothing out). Asked: where
+  the search finds a place by another straight clear line, the cry is told; where it finds no way at all,
+  the cry is not told. STATED (probe): 141 scenes of the first kind (small 62, medium 57, long 22), 62 of
+  the second, 53 with a way by a slid ride alone, the rest on the search's edge.
+- Test 2: on every tick of a walk round a prop of each class the kept turn is -1, 0 or 1, and was a side.
+- MEASURED (my red tool after his red21.py; src back by cmp each time): the true tree, 2 passed; with
+  change 1, test 1 RED ("rider 2, a small prop, turn 1, gap 4: expected false to be true"; by the probe 55
+  of the 141 scenes), test 2 green; with change 2, both green, as said.
+
+A THING FOUND BESIDE THE SWEEP, said to the boss builder (the module's owner) in one line, NOT laid as a
+failing test. STATED (probe): in 5 of the 53 scenes where only a ride slid round the prop gets the knight
+out (by more than the search's width of 1/8 L), the module swaps the cry for the Hook: knight's place 3
+with a small prop at turn 2 and -2, gap 0, and a medium prop at turn -2, gap 0; place 6 with the Long
+solid across, a side step of 2 and -2, gap 0. In no scene of the 360 does it tell the cry where the search
+finds no way. My pick, with its reason: no expected fail. ENEMIES-bosses.md l.144 forbids a tell with no
+way out and names the swap as the answer where "the attack's own placement rule ... finds no such place";
+the module tries the slid ride to its own few places and falls short of a dense search in these scenes,
+always to the Hook's side, and a player meets a legal Hook. The owner judges it; test 1 asks
+nothing of those scenes and sets no number to pass over them.
+
+MEASURED on this head's tree, alone, 4:07:16 to 4:07:51 AM MT: `tsc --noEmit` 0; the new file 2 passed; `node
+tools/skips.mjs --check` exit 0 (154 rows). The whole of `tests/sim/boss` was MEASURED on f2697594's tree
+(below), from which this tree differs by the one new test file and this record; NOT RUN again on this
+head. NOT RUN: the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no stored ride
+moved; no line of `src/`. Free disk: 3,449 MB. A SLIP, put right: beside that measure I ran
+`node tools/picks.mjs` to read my file's picks and it wrote `work/PICKS.md`; put back by a checkout of
+that one file before the commit; it is not in this head.
+
+A CORRECTION of the record below (the merge of 213b2123): its head line says "written 3:20 AM MT"; the
+clock read 3:19 AM MT.
+
+WHAT IS LEFT of the Giant of level 1: 439 of the 480 lines (index.ts 408, kit.ts 13, beats.ts 18). The
+next sweeps draw on; then the Ogre (LA1.1's fight 1), with `breaker.ts` and `breaker-la1.ts` marked too.
+
 ## J2: O3010 CURED BY ITS OWNER: THE CARDS AND CHESTS BUILDER'S HEAD MERGED UNDER MINE (the lead's br193 of 2:53 AM MT, Dec 11, 2026; written 3:20 AM MT, Dec 11, clock read)
 
 WHAT THE LEAD RULED (br193): "Merge the cards and chests builders head 213b2123
