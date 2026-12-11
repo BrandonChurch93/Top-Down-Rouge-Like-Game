@@ -26,11 +26,26 @@
 // the socket's air to the edge under its rule (the seat's own words), and the room a word keeps from the face's
 // end (the plate's `face_air` of its face's height, KIT 53 row (d)).
 //
+// A NOTED BUTTON UNDER THE FOOT OF ITS LIST (mended Dec 10, 2026, by the keeper of the look sample, on the
+// lead's sm55, over the join of the fifth round; READ there). Two carried files of Main (the dark card with the
+// banner of another tab, the sideways phone at the two larger Text sizes; carried by the screens' second
+// helper's row O2618) hold UPGRADES with its note in a column that scrolls, wholly under the window's foot at
+// rest (the files' own words, "P2C-147 (j), as ruled: ... the window's foot stands 10 pt higher and shows
+// nothing of it"), and the composer lays nothing for a thing out of its list's sight (src/ui/compose.ts, "a
+// thing out of sight is dropped"). This file composed every file at rest alone and called such a button lost:
+// the walk was the test's own, stale against a list that scrolls; the note is true of the button and the page
+// is as ruled, so no file of the game is named a fault. THE MEND: a noted button not laid at rest in a file
+// with a list that scrolls is looked for again with every such list moved to its end (the composer's own
+// `scroll`, by each list's own `over`), and is read there as every other is: measured where its plate's row
+// says a face (the seat's sum is of the plate's box alone, which a move does not change), counted with the
+// plates of no face where it says none (so the two of Main, on `button.disabled`). Which buttons were found so
+// is printed; a button found in neither laying is lost and red as before.
+//
 // No number of the game is typed: the seat's shares, the plates' faces and sizes, the windows and their px per
 // pt are read by name. No file of the kit's or of src is touched by this file.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { compose, type Item } from '../../../src/ui/compose';
+import { compose, type Composed, type Item } from '../../../src/ui/compose';
 import { COMMITTED, lay, REGISTER_FILE, wellOf, type KitRegister, type Piece } from '../../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { growOf, HAIR_PX, seatIn, seatOf, type SeatOf } from '../../../src/ui/seat';
@@ -71,12 +86,12 @@ interface Measured {
   wordAir: number | null;
 }
 
-interface Walk { measured: Measured[]; noted: Map<Family, number>; faceless: Map<string, number>; lost: string[] }
+interface Walk { measured: Measured[]; noted: Map<Family, number>; faceless: Map<string, number>; lost: string[]; moved: string[] }
 
 function walk(): Walk {
   const register: KitRegister = COMMITTED;
   const of = seatOf(register);
-  const out: Walk = { measured: [], noted: new Map(), faceless: new Map(), lost: [] };
+  const out: Walk = { measured: [], noted: new Map(), faceless: new Map(), lost: [], moved: [] };
   if (of === null) return out;
   const ungrown: SeatOf = { ...of, seat: { ...of.seat, across_least: undefined } as SeatOf['seat'] };
   const all: Held[] = screenFolders().flatMap((folder) => layoutsOf(folder));
@@ -94,22 +109,40 @@ function walk(): Walk {
     out.noted.set(family, (out.noted.get(family) ?? 0) + noted.length);
     const ref = referenceSize(family);
     const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
-    const items = compose(held.file as LayoutFile, layoutWindow(win), {
+    const laidWith = (scroll?: Record<string, number>): Composed => compose(held.file as LayoutFile, layoutWindow(win), {
       overScene: false, words, nameOf, deviceScale: win.deviceScale,
       cut: (part: string): boolean => register.parts[part] !== undefined,
       well: (piece: Piece, rect: Rect): Rect => wellOf(register, piece, rect),
-    }).items;
-    const taken = new Set<number>();
+      ...(scroll === undefined ? {} : { scroll }),
+    });
+    const rest = laidWith();
+    // The lists that scroll up and down and reach under their window's foot: each moved to its end (the header, A NOTED BUTTON UNDER THE FOOT OF ITS LIST).
+    const lists = rest.scrolls.filter((list) => list.axis === undefined && list.place !== true && list.over > 0);
+    let far: Item[] | null = null;
+    const takenOf = new Map<Item[], Set<number>>();
+    // The painter's own rule (src/ui/paint.ts `seatUnder`): the word's plate is the last thing drawn before it that holds its middle.
+    const plateIn = (items: Item[], at: number): Exclude<Item, { kind: 'text' }> | null => {
+      for (let i = at - 1; i >= 0; i -= 1) { const p = items[i]!; if (p.kind !== 'text' && holds(p.rect, items[at]!.rect)) return p; }
+      return null;
+    };
+    const seek = (items: Item[], one: { plate: string; icon: string; text: string }): number => {
+      const taken = takenOf.get(items) ?? new Set<number>();
+      takenOf.set(items, taken);
+      const at = items.findIndex((item, i) => !taken.has(i) && item.kind === 'text' && item.text === one.text && item.icon?.piece.part === one.icon && plateIn(items, i)?.piece?.part === one.plate);
+      if (at >= 0) taken.add(at);
+      return at;
+    };
     for (const one of noted) {
-      // The painter's own rule (src/ui/paint.ts `seatUnder`): the word's plate is the last thing drawn before it that holds its middle.
-      const plateAt = (at: number): Exclude<Item, { kind: 'text' }> | null => {
-        for (let i = at - 1; i >= 0; i -= 1) { const p = items[i]!; if (p.kind !== 'text' && holds(p.rect, items[at]!.rect)) return p; }
-        return null;
-      };
-      const at = items.findIndex((item, i) => !taken.has(i) && item.kind === 'text' && item.text === one.text && item.icon?.piece.part === one.icon && plateAt(i)?.piece?.part === one.plate);
-      const plate = at < 0 ? null : plateAt(at);
+      let items = rest.items;
+      let at = seek(items, one);
+      if (at < 0 && lists.length > 0) {
+        far ??= laidWith(Object.fromEntries(lists.map((list) => [list.name, list.over]))).items;
+        items = far;
+        at = seek(items, one);
+        if (at >= 0) out.moved.push(`${name}: "${one.text}"`);
+      }
+      const plate = at < 0 ? null : plateIn(items, at);
       if (at < 0 || plate === null || plate.piece === undefined) { out.lost.push(`${name}: the noted button "${one.text}" (${one.icon} on ${one.plate}) is not among the items`); continue; }
-      taken.add(at);
       const row = FACES[one.plate];
       if (row?.face === undefined) { out.faceless.set(one.plate, (out.faceless.get(one.plate) ?? 0) + 1); continue; }
       const on = plate.rect;
@@ -157,6 +190,7 @@ describe(`${ROW}: the gap between a plate's left studs and the icon's seat, meas
       }
     }
     for (const [plate, n] of [...read.faceless].sort()) lines.push(`not measured: ${n} noted buttons on ${plate}, whose row of the register says no face (no studs' end is the kit's word there)`);
+    lines.push(`found with their list moved to its end, being under its window's foot at rest (read there as every other): ${read.moved.length === 0 ? 'none' : `${read.moved.length} (${read.moved.join('; ')})`}`);
     const own = read.measured.filter((m) => m.plate === ROW_PLATE);
     const least = own.reduce<Measured | null>((a, m) => (a === null || m.gap / m.pxPerPt < a.gap / a.pxPerPt ? m : a), null);
     if (least !== null) lines.push(`the least on ${ROW_PLATE}, by pt: ${fix(least.gap)} px = ${fix(least.gap / least.pxPerPt)} pt on the ${fix(least.high, 1)} px plate of ${least.family} ("${least.text}", ${least.file})`);

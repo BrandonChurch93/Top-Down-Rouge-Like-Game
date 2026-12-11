@@ -20,6 +20,13 @@
 // rows through the reader's own defaults (the tree's pack and register), and the shipped file each address
 // names. When the two lines are joined the clause passes, the expected fail turns red, and whoever joins them
 // takes the mark and the row of tests/tools/skips.list.ts out: it is then a plain test and O2800 is MET by it.
+// THE MARK TAKEN OUT, O2800 MET (Dec 10, 2026, 7:26 PM MT, the keeper of the look sample, on the lead's sm55,
+// over the join of the fifth round, trial/t65-join): the two lines are joined there (the app's builder's reader
+// under the scaffold's builder's 137d0104, the kit's rows under the kit's 8d5ac29f), the clause passes and the
+// expected fail turned red ("Expect test to fail"; MEASURED by the landing builder on his dry cut 18 and by the
+// keeper of the look sample on the closed cut 6bdbadec). The mark and the row of tests/tools/skips.list.ts are
+// out: the clause is a plain test, and the row is MET by it: the reader finds the first land's row in the
+// menus' pack and the rows of lands 2 to 8 in the kit's register, each naming a file the site holds.
 // THE PLACE is the saved run's card (the Resume card of Main, the panel of the saved run and its tiles), where
 // the binder puts the ride's own land into the picture (src/ui/binders/resume_panel.ts `LAND_PICTURE`); every
 // carried file that holds the place is asked for every land of the data, the land's code put into the picture
@@ -95,10 +102,10 @@ describe(`${ROW}: whether the page's reader finds a row and a shipped file for t
     console.log(`${ROW}, MEASURED on this tree: ${all.length} places of the saved run's card in ${new Set(all.map((p) => `${p.screen}/${p.file}`)).size} carried files of ${told(all.map((p) => p.screen))}, naming ${told(all.map((p) => p.land))}; the reader ${READER_AT} ${Object.keys(READERS).length === NONE ? 'is NOT on this tree' : 'is on this tree'}; a row ${NAMED}<land> stands in the menus' pack for ${inPack.join(', ') || 'none'}, in the kit's register for ${inKit.join(', ') || 'none'}, in neither for ${neither.join(', ') || 'none'}`);
   }, WALK_MS);
 
-  // EXPECTED FAIL (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29: "a plain red cannot ride in a round ... make
-  // it an expected fail with a row in the list of skips"). Whoever joins the app's builder's reader and the kit's
-  // rows over main takes the mark and the row of tests/tools/skips.list.ts out: the clause is then a plain test.
-  it.fails('EXPECTED FAIL O2800 (the reader src/ui/menu-pictures.ts is on the app builder\'s line and the rows picture.<land> of lands 2 to 8 on the kit builder\'s, neither on main; the join is not ordered): the page\'s reader finds, on the saved run\'s card, a row and a shipped file for the picture of every land of the data', async () => {
+  // A PLAIN TEST since the join (the header, THE MARK TAKEN OUT): it stood as an expected fail by the lead's word
+  // of Dec 10, 2026, 10:13 AM MT, sm29, with a row in the list of skips, until the app's builder's reader and the
+  // kit's rows lay in one tree.
+  it('O2800, MET (the reader src/ui/menu-pictures.ts of the app builder\'s line and the rows picture.<land> of lands 2 to 8 of the kit builder\'s, joined): the page\'s reader finds, on the saved run\'s card, a row and a shipped file for the picture of every land of the data', async () => {
     const loaders = Object.values(READERS);
     expect(loaders.length, `the tree holds ${READER_AT}`).toBe(ONE);
     const reader = await loaders[NONE]!();
