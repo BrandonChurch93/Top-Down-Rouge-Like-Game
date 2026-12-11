@@ -391,6 +391,9 @@
 // the stronger Horse-Thief's shadow stretches twice in one loop where its added attack gives way to its
 // plain one (LA7-gloaming-glade.md l.193, l.194; src/sim/boss/runner-la7.ts, the scaffold builder's). Nothing
 // of src/ moves in this head; the owner of the cure takes the mark and the row out in the sha of the cure.
+// TAKEN OUT (Dec 11, 2026, the boss roles builder, by the lead's order br191 of 1:37 AM MT): the cure is the
+// scaffold builder's b5dfa70a7, held by his 249cff96, merged under this head; the mark is turned to a plain
+// test and the row is gone in the one commit over that merge. 1 place and 1 row fewer.
 //
 // ADDED (Dec 11, 2026, the boss roles builder, by the lead's order br189 of 12:27 AM MT and the keeper's row
 // O3010): 1 place new, an `it.fails` of tests/sim/boss/warlord-la2-guards-face.test.ts, EXPECTED FAIL D8: no
@@ -454,7 +457,6 @@ export const KEPT = [
   { file: 'tests/sim/boss/skylord-block-what.test.ts', how: 'it.skipIf', name: '7. ${s.name}, which starts in a level with a Skylord\'s fight, played anew: every block the role holds lies as a barrier with the word, no other barrier carries it, and each end of such a barrier is told with it', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/skylord-la7.test.ts', how: 'it.todo', name: 'any mark inside the cloud is drawn on top of the haze (l.140): the picture\\\'s', owner: 'scaffold_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/still-knight.test.ts', how: 'it.todo', name: 'the Runner and a knight who stands still: no bound on its time with no tell (ruled: he wins nothing by standing, the Runner leaves)', owner: 'boss_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/boss/stronger-form-lands-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D7 (LA7-gloaming-glade.md l.193 "once each loop, in the rest after Pin Flick", l.194 "One stretch a loop"; the cure is that of the owner of src/sim/boss/runner-la7.ts): the shadow of the Horse-Thief stretches no more than once in a loop of any ride', owner: 'scaffold_builder', lifts: 'the cure of src/sim/boss/runner-la7.ts: a stretch owed by the Pin Flick of its own place alone, not by the plain attack played in the place of an attack with no way out (ENEMIES-bosses.md l.144)' },
   { file: 'tests/sim/boss/warlord-la2-guards-face.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D8 (LA2-blackwood-weald.md l.124 "Face each away from an occupied path at entry"; the cure is that of the owner of src/sim/boss/warlord-la2.ts): each guard, on the step it enters, has a facing told, of length one, away from the rider', owner: 'cards_chests_builder', lifts: 'the cure of src/sim/boss/warlord-la2.ts (row O3010 of the keeper): Enemy.facing written on each guard of the Wolfmother Thane on the step it enters' },
   { file: 'tests/sim/boss/warlord-ride.test.ts', how: 'it.skipIf', name: 'the measure: ${form}, ${name}, from the level\'s start to its last fight', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/warlord.test.ts', how: 'it.todo', name: 'a hasted guard moves one speed step faster (l.502): the rally\\\'s link is the enemies\\\' own bag; the contract has no word by which a boss lays it (CONTRACT 3, E7 (a), words only)', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },

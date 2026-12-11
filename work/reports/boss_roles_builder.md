@@ -101,6 +101,37 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: D7 CURED BY ITS OWNER: HIS HEAD MERGED UNDER MINE, THE MARK TURNED AND THE ROW TAKEN OUT (the lead's br191 of 1:37 AM MT, Dec 11, 2026; written 1:46 AM MT, Dec 11, clock read)
+
+TWO commits over 8355d120e5a5cd638a918bda4439ba20e730e6c6, by the lead's ruling ("merge 249cff96 under
+your head (a merge, never a rebase), turn the mark D7 and take its row out in ONE commit over that
+merge"):
+1. 0ef19c8c9af9e6002a6fe833d233939dd155d762, the merge of the scaffold builder's
+   249cff96733d0200554481305892676f50f9d24a (which holds his cure b5dfa70a7). No knot: 1,518 files came
+   with it; four were changed on both sides and git merged them alone (`src/world/effects/dev/dev.ts`,
+   `tests/sim/boss/marksman-la8.test.ts`, `tests/sim/boss/skylord-la8.test.ts`,
+   `tests/tools/skips.list.ts`). `src/data/MANIFEST.json` MOVES BY THE MERGE, by his side alone: no line
+   of mine touches the data.
+2. The commit over it: in `tests/sim/boss/stronger-form-lands-ride.test.ts` the `it.fails` named
+   EXPECTED FAIL D7 is a plain `it` (the same one check, the same two rides), and the file's head says
+   the fault as found and cured; in `tests/tools/skips.list.ts` the row is out and a note says so; this
+   record. No line of `src/` by my hand.
+
+MEASURED on this head's tree, ALONE on my machine (no run beside it by a reading of the processes
+before, and nothing done while it ran), 1:42:39 to 1:45:28 AM MT, Dec 11, 2026: `tsc --noEmit` 0; vitest
+26 files (my twenty-five and the owner's own red of the cure, `tests/sim/boss/runner-la7-plain-flick.test.ts`,
+12 tests): 528 passed, 0 failed, 0 skipped, 0 todo; the test that was D7 passed as a plain test; D8 the
+one expected fail left, counted among the passed by vitest's own tally; `node tools/skips.mjs --check`
+exit 0 (155 rows on this tree: the merge's and mine less one). NOT RUN: the whole `npm test`,
+`npm run build`, any file of `tests/` outside those twenty-six; nothing of the 1,518 files of the merge
+is measured by me beyond `tsc` and those files. Free disk: 3,513 MB (3,549 before the fetch).
+
+What a player sees: by the owner's cure the stronger Horse-Thief's shadow stretches once in a loop, also
+where its added attack gives way to its plain Pin Flick; my rides of the whole game now hold it (the two
+rides that showed the fault, seed 28 lead 120 and seed 40 lead 60).
+
+D8 (O3010) stands as it stood: its cure is the cards and chests builder's.
+
 ## J2: O2975 LOT 4, A RUNNER OUT OF REACH AND ITS SPILLED GOLD RIDDEN ON THE REAL LOOP; LOT 3'S ONE LINE HELD CUT SHORT IS HELD WHOLE (the lead's br186 of 10:39 PM MT, Dec 10, and br190 of 1:06 AM MT, Dec 11, 2026; written 1:31 AM MT, Dec 11, clock read)
 
 ONE head over 4586becfa59c7966533db24b64a0ac9262e5ca60: one new test,

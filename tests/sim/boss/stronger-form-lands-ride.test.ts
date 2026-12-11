@@ -63,14 +63,16 @@
 //     many places.
 // The role's own bag is read for two words: its loop and its place in it.
 //
-// EXPECTED FAIL, found by these rides (R47; the row is in tests/tools/skips.list.ts): LA7-gloaming-glade.md
-// l.193 "once each loop, in the rest after Pin Flick" and l.194 "One stretch a loop". Where the stronger
-// Horse-Thief's added attack has no way out it plays its plain attack in that place (ENEMIES-bosses.md
-// l.144), which is a second Pin Flick in the loop, and the shadow stretches a second time in that loop
-// (src/sim/boss/runner-la7.ts owes a stretch to every Pin Flick under way). The cure is the owner's of that
-// file. The role is not changed: the plain attack in the place of an attack with no way out is the kit's.
-// None of the rides above shows it; the two that do (SHADOW_RIDES) were found by a count over 160 rides of
-// that one fight (the seeds 1 to 40, four leads), and are ridden for this one test.
+// A FAULT FOUND BY THESE RIDES AND CURED BY ITS OWNER (it stood here as EXPECTED FAIL D7, R47, until the head
+// that holds the cure): LA7-gloaming-glade.md l.193 "once each loop, in the rest after Pin Flick" and l.194
+// "One stretch a loop". Where the stronger Horse-Thief's added attack has no way out it plays its plain
+// attack in that place (ENEMIES-bosses.md l.144), which is a second Pin Flick in the loop, and the shadow
+// stretched a second time in that loop (src/sim/boss/runner-la7.ts owed a stretch to every Pin Flick under
+// way). The cure is the owner's of that file (the scaffold builder's b5dfa70a7: the stretch is owed by the
+// Pin Flick of its own place alone); the role is not changed: the plain attack in the place of an attack with
+// no way out is the kit's. None of the rides above shows it; the two that did (SHADOW_RIDES) were found by a
+// count over 160 rides of that one fight (the seeds 1 to 40, four leads), and are ridden for this one test,
+// which is now a plain one.
 //
 // NOT HELD HERE: the look of a stronger form (every "Look change", "to be drawn", the hung coffer, the second
 // halo): the painter's and the scene's; "using the poses in the table above": the scene's; the word Dread
@@ -480,8 +482,8 @@ describe('the stronger form of a land\'s boss on the real loop: which levels, th
     }
   });
 
-  it.fails('EXPECTED FAIL D7 (LA7-gloaming-glade.md l.193 "once each loop, in the rest after Pin Flick", l.194 "One stretch a loop"; the cure is that of the owner of src/sim/boss/runner-la7.ts): the shadow of the Horse-Thief stretches no more than once in a loop of any ride', () => {
-    // One check alone stands under the mark; that these rides ran and the shadow stretched in them is THE WEIGHT's.
+  it('LA7-gloaming-glade.md l.193 "once each loop, in the rest after Pin Flick", l.194 "One stretch a loop": the shadow of the Horse-Thief stretches no more than once in a loop of any ride, the two included in which its added attack gives way to its plain one', () => {
+    // That these rides ran and the shadow stretched in them is THE WEIGHT's.
     expect([...ridesOf(SHADOW_LAND, 'Runner'), ...shadowRides()].filter((s) => s.signature > 1).map((s) => s.tag)).toEqual([]);
   });
 
