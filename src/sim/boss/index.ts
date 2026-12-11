@@ -3225,7 +3225,10 @@ type RoleSays = { committed?(state: State, ctx: Ctx, fight: BossFight, body: Ene
  * way committed to a hostile tell or strike on this tick? It reads; it writes nothing and says nothing.
  *   - No fight under way, a fight that is not this frame's (a lord's), a body that is not the fight's, gone
  *     or dead: undefined.
- *   - The entry of every fight (the frame's own walk in, LR108: "no attack yet"): false.
+ *   - The entry of every fight (the frame's own walk in): true. The lead's ruling bb49 (3) of Dec 10, 2026,
+ *     6:35 PM MT (br181): "The entry of a boss is committed (by LR67 at game-plan/BALANCE-build.md l.96)".
+ *     It is none of a move, a rest or a recovery; the frame holds nothing in it (`frozen`) and it lays no
+ *     hazard, so the hazards alone read it free and the body was shown frozen while it walked in.
  *   - A role's fight: what the role says, and nothing where it says nothing (the hazards are then read by the
  *     contract's reader, as before the word). A part of a role's fight is the role's to answer for too.
  *   - A giant's and the Breaker's: true in the phases that count as attacking (`attacks`: the frame holds
@@ -3247,7 +3250,7 @@ function committedOf(state: State, ctx: Ctx, enemyId: number): boolean | undefin
   const first = enemy.id === fight.enemyId;
   if (!first && !isPart(fight, enemy)) return undefined;
   const own = bossOwn(fight);
-  if (own.phase === 'entry') return first ? false : undefined;
+  if (own.phase === 'entry') return first ? true : undefined;
   const role: (Role & RoleSays) | null = roleFor(state, ctx, fight);
   if (role) return role.committed?.(state, ctx, fight, enemy);
   if (!first) return undefined;
