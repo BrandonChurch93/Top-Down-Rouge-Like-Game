@@ -382,6 +382,10 @@
 // hurts the knight lie where the fuse was lit (src/sim/enemies/sapper.ts l.203 to l.207). FAIL_FIRST: a Sapper
 // the knight felled on a step a blast's hit did not fell it waits a link's delay (the same file, `died`,
 // l.259). Whoever cures one takes its mark and its row out in the sha of the cure.
+// TAKEN OUT (Dec 11, 2026, the enemies' builder, in the sha of the cure of both, src/sim/enemies/sapper.ts, by the
+// lead's ruling en54 of Dec 10, 11:56 PM MT, "turning his two rows of the skips list as you go"): the two rows
+// of tests/sim/integration/fuse-ride.test.ts, FAIL_APART (`planted`: no push moves a Sapper in its fuse) and
+// FAIL_FIRST (`blastBodies`: a blast that does not fell a Sapper leaves it no tick). Both clauses are plain now.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -460,8 +464,6 @@ export const KEPT = [
   { file: 'tests/sim/integration/freeze-hold-ride.test.ts', how: 'it.fails', name: '${EXPECTED}, \\`separate\\`): (a) "the enemy-to-enemy separation moves no frozen body": on the four rides a frozen body in no part of a card, and on the stage every body it froze, with no push waiting on it, stands after the move where it stood', owner: 'contract_builder', lifts: 'the keeper\'s row of the lead\'s ruling ct65 of Dec 10, 2026, not yet numbered: the enemies\' cure in src/sim/enemies/index.ts' },
   { file: 'tests/sim/integration/freeze-hold-ride.test.ts', how: 'it.fails', name: '${EXPECTED}, the strike of a card): (b) "a frozen body lands no strike": on the four rides and on the stage no hit on the knight names a body that stands frozen on that step with an attack that is no touch', owner: 'contract_builder', lifts: 'the keeper\'s row of the lead\'s ruling ct65 of Dec 10, 2026, not yet numbered: the enemies\' cure in src/sim/enemies/index.ts' },
   { file: 'tests/sim/integration/freeze-hold-ride.test.ts', how: 'it.fails', name: '${EVENT}: "the body of an event is what its class says, a regular for LR80": on the stage a body of an event it froze, with no push waiting on it, stands after the move where it stood', owner: 'contract_builder', lifts: 'the keeper\'s row of the lead\'s ruling ct69 of Dec 10, 2026, not yet numbered: the enemies\' cure of holdGap in src/sim/enemies/index.ts' },
-  { file: 'tests/sim/integration/fuse-ride.test.ts', how: 'it.fails', name: 'it.fails(FAIL_APART, () => {', owner: 'contract_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/integration/fuse-ride.test.ts', how: 'it.fails', name: 'it.fails(FAIL_FIRST, () => {', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/gates.test.ts', how: 'it.todo', name: 'when the gate\'s rev has landed: a walled level that hands no gate on is a fault here (the owed list is closed)', owner: 'rider_field_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/keg-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2883 (the keeper\'s row by his mail of Dec 10, 2026, 5:07 PM MT; the lead\'s ruling ct76 of 5:07 PM MT; the cure the rider and field builder\'s): l.124, "Rot can amplify up to the same listed HP cap": a body of the four classes that shows Rot, its fight not open, its share of health under the cap of its class and its health above the plain hit, takes of a hit of the Keg more than the plain one', owner: 'contract_builder', lifts: 'O2883' },
   { file: 'tests/sim/integration/run-wall.test.ts', how: 'it.runIf', name: 'in the ride\\\'s own fight a push meets the ring\\\'s wall: bodies stood near it and pushed from the ring\\\'s middle stop on it', owner: 'contract_builder', lifts: 'UNKNOWN' },

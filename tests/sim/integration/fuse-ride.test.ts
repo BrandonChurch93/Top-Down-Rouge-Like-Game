@@ -444,9 +444,13 @@ function none(lines: readonly string[], what: string): void {
   expect(lines.length, `${what}: ${lines.length} found\n${some(lines)}`).toBe(NONE);
 }
 
-/** The two clauses held as expected failures (tests/tools/skips.list.ts), by their titles. */
-const FAIL_APART = 'EXPECTED FAIL (mailed to the lead and to the enemies\' builder; the row is the keeper\'s to write; the cure is the enemies\' builder\'s, in src/sim/enemies/): l.283, "0.12 s inside radius 1.35 L, Heavy to rider and enemies", l.281, "outer outline stays fixed": a blast has one middle: the body stands on the place of its strike\'s beat, the middle of its ring, and the bodies of the wave are hit about that place';
-const FAIL_FIRST = 'EXPECTED FAIL (mailed to the lead and to the enemies\' builder; the row is the keeper\'s to write; the cure is the enemies\' builder\'s, in src/sim/enemies/sapper.ts, `died`): l.303, "No danger mark and no wait for the first blast", l.304, "Wind-up: None for the direct kill": a Sapper the knight felled has its Dead Fuse\'s beat on the step of its death, also where a blast\'s hit that did not fell it was told of it on that step';
+/**
+ * The two clauses that were held as expected failures until their cure (the lead's ruling en54 of Dec 10, 2026,
+ * 11:56 PM MT; the enemies' builder's cure in src/sim/enemies/sapper.ts, who took the two marks and their rows
+ * of tests/tools/skips.list.ts out in the sha of the cure), by their titles.
+ */
+const ONE_MIDDLE = 'CURED (the lead\'s en54; src/sim/enemies/sapper.ts, `planted`: no push moves a Sapper in its fuse): l.283, "0.12 s inside radius 1.35 L, Heavy to rider and enemies", l.281, "outer outline stays fixed": a blast has one middle: the body stands on the place of its strike\'s beat, the middle of its ring, and the bodies of the wave are hit about that place';
+const FIRST_BLAST = 'CURED (the lead\'s en54; src/sim/enemies/sapper.ts, `blastBodies`: a blast that does not fell a Sapper leaves it no tick): l.303, "No danger mark and no wait for the first blast", l.304, "Wind-up: None for the direct kill": a Sapper the knight felled has its Dead Fuse\'s beat on the step of its death, also where a blast\'s hit that did not fell it was told of it on that step';
 
 /** The riders: the one who stands and the bed's fighter. */
 const RIDERS: readonly (readonly [string, () => BedRider])[] = [
@@ -706,14 +710,14 @@ describe('the four rides together', () => {
     expect(sum((s) => s.leaves.filter(hitFirst).length)).toBeGreaterThan(NONE);
   });
 
-  it.fails(FAIL_APART, () => {
+  it(ONE_MIDDLE, () => {
     none(all.flatMap((seen) => [
       ...apart(seen).map((b) => `the step ${b.tick}: the body ${b.id} stands ${b.off} from the place ${b.at.join(', ')} of its strike's beat, the middle of its ring`),
       ...seen.apart,
     ]), 'a blast with two middles');
   });
 
-  it.fails(FAIL_FIRST, () => {
+  it(FIRST_BLAST, () => {
     none(all.flatMap((seen) => seen.leaves.filter(hitFirst).flatMap((l) => {
       const beats = seen.beats.filter((b) => b.id === l.id && b.attack === DEAD_NAME && b.beat === 'strike');
       return beats.length === ONCE && beats[NONE]!.tick === l.tick ? [] : [`the body ${l.id}, felled by the knight (${l.weapon}) on the step ${l.tick}, a blast's hit told of it on that step: its beat is on ${beats.map((b) => b.tick).join(', ') || 'no step'}`];
