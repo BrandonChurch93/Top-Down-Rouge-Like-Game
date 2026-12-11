@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 8:16 AM MT: THE KEEPER'S LOT AP, nine rows read against main at the host; answered to him, a row a line; no row closed, no file of src or tests moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE ORDER: the keeper's mail of 8:09 AM MT (by the lead's pm270 (3) and fb55 (3)): five rows of other owners that wait on me (O1220, O1263, O1352, O2226, O2227), two of mine behind another owner (O1158, O1671), two of mine on nothing (O2858, O3094), each read whole in his rev 296.
+- HOW IT WAS READ: main 567ee9a466656a93f6da0c69238ac5473a6f54e5 is not in my clone, so its files and listings were read one by one at the host (gh, read only; no fetch, no tree). EVERY test of main is NOT RUN by me. Where a file of main is byte-same as my head's I ran it on my head alone and niced: `nice -n 15 npx vitest run tests/world/floors/plain-wall.test.ts tests/world/floors/ring-gate.test.ts tests/world/floors/stand.test.ts`, 8:15 AM MT: 3 files, 21 passed, 0 failed (on 28f5cd7e, not on main).
+- WHAT I SAID, a row a line (MEASURED at the host unless said): O1220 MET for my part (main `src/world/floors/look.ts` l.376, l.377; `tests/world/floors/ring-gate.test.ts` l.96 to l.98), J's lock is what is left; O1263 MET for the bake, the names and the read as files (the three `part.json`, `src/contracts/world.ts` l.1493 and l.1507, `src/scenes/level/give-way.ts` l.105, l.248), the scene builder's test of the named fault is what is left; O1352, O2226, O2227 NONE (no made floor of any land after the first on main; the packs of lands 4, 5 and 8 on main hold giants' bodies and no ground frame); O1158 MET for land 1 as files of main (`plain-wall.test.ts`, `land1-rides-painted.test.ts`, `land1-late-rides-painted.test.ts`), a run on main by a seat that holds main is what is left; O1671 PART (the forty-seventh sheet's ten pages are files of main, drawn on my dev page's own ride; the block and the pikes are ridden by two test files of main; LA1.4, LA1.7 and LA1.9 are on no stored ride of main); O2858 NONE on main (the light's three folders are not on main, by fb48); O3094 handed in at 8d19d94c and b3e9c929 under cce3a1e5, no file of main yet.
+- NOT DONE: no test of main run; the two ride tests not run on my head now; whether J's lock reads the gate's name and whether the scene's named fault is gone were not read.
+- Free disk 2,621 MB at 8:16 AM MT.
+
 ## Dec 11, 2026, 8:11 AM MT: A CORRECTION: THE TWO STRETCHES OF THE LIGHT'S MEASURE WERE RIDDEN ON STORED RIDES OLDER THAN MAIN'S; the offer's file says so and binds each stretch to its ride's bytes (a seventh test, failed first)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
