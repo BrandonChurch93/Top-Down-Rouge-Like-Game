@@ -183,6 +183,21 @@ describe('the rows a painter asks for in a ride that the ride\'s holding does no
     expect(shown.unheld?.()).toEqual([IN_MENUS]);
   });
 
+  it('a screen made ahead of its showing, and what stood before it laid again, are not counted: neither is in a picture; the same painter showing a screen after is counted', async () => {
+    const kit = await kitOf();
+    await kit.hold!(MENUS);
+    const painter = new paint.ScreenPainter(kit);
+    try {
+      // A screen of the time before the ride stands in the painter when the ride is told.
+      painter.show(screenOf('in_menus'), null, null);
+      await kit.hold!(RUN, []);
+      painter.ahead(screenOf('in_over'));
+      expect(kit.unheld?.()).toEqual([]);
+      painter.show(screenOf('in_menus_too'), null, null);
+      expect(kit.unheld?.()).toEqual([IN_MENUS_TOO]);
+    } finally { painter.destroy(); }
+  });
+
   it('a row of the ride that failed is not given and not counted: the holding names it, and it stands in the faults', async () => {
     const kit = await kitOf([IN_RUN]);
     await kit.hold!(RUN, []);
