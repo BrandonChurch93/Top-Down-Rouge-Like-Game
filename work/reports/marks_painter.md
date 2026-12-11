@@ -50,7 +50,11 @@ l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool
 - FAULTS OF THE SHEET: by eye, no measure of the look and no test holds it; one ride a level, one seed; the computer's window alone, no phone; a software GPU; made on my head, not on main; the top left of four cells shows a sliver of the interface's row.
 - NOT RUN: any test, tsc, the build, the whole list, the phone's windows.
 - THE SHEET (a working picture, mailed, not in the repo): out/work/marks/a43/"MARKS 250 row O2560 - the bands under the Marksmans straight bolts and the Knife Flicks knives - working pictures - 2048x5094.png"
-- OWED: O2560 is the lead's to close or to turn into rows on faults (1) to (3).
+- THE PICKS (4:50 PM MT, on the lead's mp206, addendum 052 rule 1), all three LEFT, nothing built:
+  - PICK 200, fault (1), the bundle of edges at the bow: LEFT. WHY: each bolt is a hazard of its own and its band says its own lane, both sides, to the bow; one outline round the volley would hide the inner sides where the lanes lie closest. It is the Lure Bolt's standing point (PICK 85 (2)). NOT READ: whether an item says which bands are one volley. To undo: one outline an attack.
+  - PICK 201, fault (2), the band whole behind the shot: LEFT, and not the painter's to change. READ: src/scenes/level/footprint.ts l.19 to l.29 (the lead's ruling of Dec 3, 8:09 AM MT: the scene lists the ground from Hazard.mark.shape and over it the shot from Hazard.shape) and src/sim/boss/role.ts l.1466 to l.1481 (the mark's shape is the line as told; rulings/LR490.md (12) 2 as role.ts cites it, not read by me). The painter gets the told line whole and no place of the shot. Beside it stands the bent bolt, whose line on the ground begins at the bolt (boltGround): the two differ; for Brandon's eye at the sample.
+  - PICK 202, fault (3), the laps: LEFT. WHY: the washes add as every danger mark's do where two lie on one ground (PICK 85 (2)); a lap that reads deeper says two lanes cross there.
+- OWED: O2560 is the lead's to close; no row asked on the three faults (PICKS 200 to 202).
 
 ## MARKS 249, 4:09 PM MT, Dec 11: THE CURE OF edge-ends.ts (ROWS 19 AND 21 OF THE SWEEP), ON THE LEAD'S WORD (mp204). ONE HEAD ON `agent/world-marks-kinks`, OVER f69c9817. NO PICTURE TEST MOVES, NO STORED RIDE; TWO COUNTS OF PARTS OF MY OWN COST TEST MOVE.
 
