@@ -989,6 +989,37 @@ export interface Proof {
    * offer set beside the beat as built on a film, without the rig being built anew. The game gives none.
    */
   sweep?: Pick<Raised, 'sweep' | 'sweepStop'>;
+  /**
+   * An offer of the flash at a hit tried by a proof page in the place of today's (FlashOffer): set beside today's
+   * on a sheet, nothing of it cut in. The game gives none, and without one every lay is as it was.
+   */
+  flash?: FlashOffer;
+}
+
+/**
+ * AN OFFER OF THE FLASH AT A HIT, A PROOF PAGE'S ALONE (the lead's order of Dec 10, 2026, 11:56 PM MT: `two offers
+ * on a sheet, nothing cut in, that cure your own four faults of the flash at a hit (the flat form, the pop back, the
+ * cool outline round the warm form, reduced reading as a mist), inside the steps of the plan and the colour of the
+ * data, beside today`). The picks are assets-src/rider/flash-offers.json; the painter types none of them.
+ * Every list holds one share for each step of the plan's flash (`flashTicks`, the data's `flash_hit_pulse_s`), the
+ * hit's own step first; a step past the plan's is laid nothing. The one colour is the plan's `flashRgb`.
+ * `body`: the share the layer's shape is laid at, as paint. `light`: the share each layer's own lit side (its
+ * `rim-` frame, the light with a side of the gold after a rise) is ADDED at, as light. `edge`: each layer's own dark
+ * edge is laid once more over its shape (FlashLine `edge`), so the contour of every layer stands inside the shape.
+ * `own`: each layer's shape and light are laid straight over that layer and under the next, so that no place of him
+ * is laid over twice and no layer's shape shows through the layer above it (today all the shapes follow all the
+ * layers: nothing to see at a whole share, a seam at a part of one). `pale`: the pale line of the hurt's outline
+ * while the flash is laid, `plan` in the plan's own colour, `flash` in the flash's (the dark line outside it never
+ * moves, and on the step after the flash the pale line is the plan's again). `reduced`: the two lists under
+ * Flashing reduced, each a share OF `look.flashCap`, so no offer lays more than the cap there. Off lays none.
+ */
+export interface FlashOffer {
+  body: readonly number[];
+  light: readonly number[];
+  edge: boolean;
+  own: boolean;
+  pale: 'plan' | 'flash';
+  reduced: { body: readonly number[]; light: readonly number[] };
 }
 
 /** A colour moved a share of the way from white to `to`, channel by channel: the gold of the ring and of a fleck, whose pieces are painted pale. */
@@ -1074,6 +1105,14 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const noHit = ((item.flags & world.FLAG.down) !== 0 && pose.fall === null && !struck) || pose.aura > 0;
     const said = spent || noHit ? 0 : flashShare(item.flags);
     const lit = proof.flashing === 'off' ? 0 : proof.flashing === 'reduced' && said > 0 ? RIG.look.flashCap : said;
+    // AN OFFER OF THE FLASH (FlashOffer; a proof page's, the game gives none): the step of the flash is the hit's age
+    // by the world's ticks, in the death moment (where the world's tick stands) by the sink's ticks since the end.
+    const offer = proof.flash;
+    const beat = Math.floor(struck ? sinceEnd ?? 0 : item.hitAt === undefined ? 0 : (sink.now ?? 0) - item.hitAt);
+    const capped = proof.flashing === 'reduced' || (item.flags & world.FLAG.flash) === 0;
+    const shareAt = (list: readonly number[]): number => (lit > 0 && beat >= 0 && beat < p.flashTicks ? (list[beat] ?? 0) * (capped ? RIG.look.flashCap : 1) : 0);
+    const body = offer ? shareAt(capped ? offer.reduced.body : offer.body) : lit;
+    const glow = offer ? shareAt(capped ? offer.reduced.light : offer.light) : 0;
     const w = pose.width;
     const side = w < 0 ? -1 : 1;
     // the shadow stays on the rider's place on the ground; the throw of a hit moves the picture only (LR69)
@@ -1213,10 +1252,18 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       // his own edge. Laid whole (no share of alpha): the lays lie over each other, and a share would show where.
       const h = p.hurt;
       ring(h.fromL + pose.hurt + h.rimL, h.dark, 1);
-      ring(h.fromL + pose.hurt, h.pale, 1);
+      ring(h.fromL + pose.hurt, offer && offer.pale === 'flash' && (body > 0 || glow > 0) ? p.flashRgb : h.pale, 1);
     }
     // what is laid over a layer: the hit's shape at its share, in the plan's `flashRgb` (the data's HitFlash_rgb)
     const over = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
+      if (offer) {
+        if (body > 0) {
+          shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, p.flashRgb, body, undefined, key !== frost && key !== wing);
+          if (edged && offer.edge) one(`${part}/edge-${key}`, at, rot);
+        }
+        if (glow > 0) one(`${part}/rim-${key}`, at, rot, glow, p.flashRgb, true);
+        return;
+      }
       if (lit > 0) {
         shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, p.flashRgb, lit, undefined, key !== frost && key !== wing);
         if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
@@ -1281,8 +1328,12 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       }
     };
     rising(true);
-    for (const l of rig) layer(...l);
-    for (const l of rig) over(...l);
+    if (offer?.own) {
+      for (const l of rig) { layer(...l); over(...l); }
+    } else {
+      for (const l of rig) layer(...l);
+      for (const l of rig) over(...l);
+    }
     rising(false);
   };
 }
