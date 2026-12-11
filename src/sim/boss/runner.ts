@@ -68,7 +68,7 @@ import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, lyingOf, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -1556,18 +1556,26 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     },
 
     /**
-     * A Rise again (LR34; l.196): its marks are spent, an opening closes, it rests for the seconds given and
-     * starts its loop again from the first attack, with plain tells. The escape clock keeps its count, and a
-     * Runner on its way to the gate rides on.
+     * A Rise again (LR34; l.196): its marks are spent and its caltrops that landed lie on (row O3173), an
+     * opening closes, it rests for the seconds given and starts its loop again from the first attack, with
+     * plain tells. The escape clock keeps its count, and a Runner on its way to the gate rides on.
      */
     rest(state, ctx, fight, body, seconds) {
       const own = runnerOwn(fight);
       const tick = state.clock.tick;
       if (own.phase === 'start') return;
-      for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
+      // What lies stays (l.196 "Lingering pools, clouds and caltrop patches stay"; role.ts, lyingOf): its caltrops
+      // that landed, on their own clock as before; a spill still in its tell is a mark and goes. (The Runner
+      // lays no ground of a signature beside its loop: beat.ts, `ground`, has no caller here.)
+      const stays = lyingOf(state, own.patches.map((p) => p.id));
+      spendButLying(state, body, stays);
       own.hazards = [];
-      own.patches = [];
+      own.patches = own.patches.filter((p) => stays.includes(p.id));
       // The wall goes with the marks: its barriers are taken off the field on this tick (`raiseWall`).
+      // PICK (ENEMIES-bosses.md l.196 names pools, clouds and caltrop patches as what stays; the wall of a
+      // neutral spill is a solid that never hurts, boss-cards/LA2-blackwood-weald.md l.168, and no patch):
+      // the wall goes at a Rise again, as it did before the row O3173, so that no solid of the boss stands
+      // about a knight who has just risen. To undo: lower it only where its rings are not yet raised.
       lowerWall(state, ctx, own);
       own.knives = [];
       own.tipped = false;

@@ -16,7 +16,7 @@
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, EnemyHit, Hazard, State, Tick, Vec } from '../contract/index';
-import { dist, flownPart, footingOf, freeSpot, holdInRing, isTick, leadingBand, lingering, rideToward, setOpen, stepToward, tellEntryMarks, tellSeconds } from './role';
+import { dist, flownPart, footingOf, freeSpot, holdInRing, isTick, leadingBand, lingering, lyingOf, rideToward, setOpen, stepToward, tellEntryMarks, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
@@ -775,6 +775,15 @@ export function beats(host: BeatHost) {
     }
   }
 
+  /**
+   * The ground on its own clock that lies (role.ts, lyingOf): it stays, it is live, and it does not travel.
+   * PICK (ENEMIES-bosses.md l.196 "travelling bands" are among the attacks in flight that are removed): a
+   * mark that travels goes at a Rise again though it stays (`once` false). To undo: leave the filter out.
+   */
+  function lyingGround(state: State, own: BeatsOwn): number[] {
+    return lyingOf(state, own.ground.filter((g) => g.travel === undefined).map((g) => g.id));
+  }
+
   /** Ground is laid beside the loop: its hazards' ids and clock, or null when none is laid. */
   function layGround(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground): { ids: number[]; liveAt: Tick; endAt: Tick } | null {
     const own = host.bag(fight);
@@ -1006,15 +1015,29 @@ export function beats(host: BeatHost) {
       own.played = {};
     },
 
-    /** A Rise again, or the fight's end: the beat's marks and the ground are spent, nothing waits. */
+    /**
+     * The ground beside the loop that lies at a Rise again (role.ts, lyingOf; ENEMIES-bosses.md l.196 "Lingering
+     * pools, clouds and caltrop patches stay"): ground that stays, live, and no mark that travels (the same
+     * line: "travelling bands" are removed). The role asks it before it spends its hazards, and `clear`
+     * keeps the same.
+     */
+    lying(state: State, fight: BossFight): number[] {
+      return lyingGround(state, host.bag(fight));
+    },
+
+    /**
+     * A Rise again: the beat's marks and the ground are spent, but the ground that lies (`lying`), which
+     * keeps its clock; nothing waits.
+     */
     clear(state: State, fight: BossFight): void {
       const own = host.bag(fight);
       if (own.inter) {
         spendMarks(state, own.inter);
         surface(state, fight, own.inter);
       }
-      if (own.ground.length > 0) for (const h of state.hazards) if (own.ground.some((g) => g.id === h.id)) h.phase = 'spent';
-      own.ground = [];
+      const stays = lyingGround(state, own);
+      if (own.ground.length > 0) for (const h of state.hazards) if (!stays.includes(h.id) && own.ground.some((g) => g.id === h.id)) h.phase = 'spent';
+      own.ground = own.ground.filter((g) => stays.includes(g.id));
       own.graced = [];
       own.inter = null;
       // What a beat told is told no more (BossFight.entryMarks); the role takes off its own call's.

@@ -384,7 +384,12 @@ describe('Pin the Shadow, Never (LA7 l.196)', () => {
     run(f, () => own(f).attack === 'flick' && own(f).phase === 'recovery', 'the Pin Flick\'s recovery');
     expect(shadow(f).owed).toBe(own(f).step);
     f.role.rest(f.state, f.ctx, f.fight, f.body, n(f, 'horsethief.shadow_s'));
-    expect(marks(f)).toEqual([]);
+    // Its marks go; the lying patches of an earlier Caltrop Spill alone stay, each live and not spent by a hit
+    // (ENEMIES-bosses.md l.196 "caltrop patches stay"; LR34; the lead's ruling of Dec 11, 2026, row O3173). This
+    // line and the two after it are the roles' builder's, on Agent E's loan of the one line by name (Dec 11,
+    // 2026, 3:21 PM MT), with the cure of O3173.
+    expect(marks(f).filter((h) => !own(f).patches.some((p) => p.id === h.id))).toEqual([]);
+    expect(marks(f).every((h) => h.phase === 'live' && !h.once)).toBe(true);
     const rested = run(f, () => {
       expect(shadow(f).stretch).toBeNull();
       return own(f).phase !== 'rest';

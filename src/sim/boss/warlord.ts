@@ -76,7 +76,7 @@ import { groundAt, hideGround, showGround } from './grounds';
 import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { bodyIdOf, rad } from './kit';
-import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
+import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
@@ -2188,7 +2188,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       // its own stands to be spent.
       if (own.phase === 'toPlace') return;
       const heaving = own.phase === 'raise';
-      for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
+      // What lies stays (l.196 "Lingering pools, clouds and caltrop patches stay"; role.ts, lyingOf): a signature's ground
+      // that stays (beat.ts, `lying`); the role's own hazards are attacks in flight and marks, and go.
+      spendButLying(state, body, bt.lying(state, fight));
       own.hazards = [];
       own.gust = 0;
       own.passed = [];

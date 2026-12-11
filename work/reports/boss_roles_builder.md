@@ -101,6 +101,125 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3173, A MOVER BY ITS KIND: AT A RISE AGAIN A ROLE'S REST LEAVES THE GROUND THAT LIES (CALTROPS, POOLS, CLOUDS) AND SPENDS THE REST (the lead's ruling br201 (A) of 2:14 PM MT and br202 (3) of 3:50 PM MT, Dec 11, 2026; the core math builder's failing test d93bc3bc; written 4:02 PM MT, Dec 11, clock read)
+
+THE FAULT, as ruled: after a Rise again a role's `rest` spent EVERY hazard of the boss, the lying caltrops
+and the staying ground of a land's signature with the attacks and the marks. The plan
+(game-plan/ENEMIES-bosses.md l.196; LEAD-RULINGS.md LR34, l.60; GAME-PLAN-exact-rules.md G2, l.95):
+"every enemy attack in flight (bolts, kegs, dives, charges, travelling bands) is removed, and every mark is
+cleared. Lingering pools, clouds and caltrop patches stay but cannot hurt during the safety window".
+WHOSE LINES (the boss builder's word of 3:51 PM MT): the frame's `rest` and `breaker-la6.ts` are his
+(his cd99542b); every `rest` of the five roles, `beat.ts` and `role.ts` are mine: this head.
+
+### 1. The count first (by rg and reading; a script for the rides)
+
+- WHAT A ROLE KEEPS AS GROUND ON A CLOCK OF ITS OWN (the three callers of `lingering`, role.ts): the
+  Runner's caltrops that landed (runner.ts, `own.patches`), the Marksman's caltrops of a Fall Back
+  (marksman.ts, `own.patches`), and the ground a land's signature lays beside the loop that stays and does
+  not travel (beat.ts, `own.ground`, `once` false, no `travel`): today the Backdraft Bloom's cloud
+  (bombardier-la2), the Acid Backwash's pool (marksman-la3), the Ember Rift (warlord-la6).
+- WHAT GOES, by the same count: every hazard of the role's own loop (the Bombardier's roll, the Runner's
+  box chain, the Warlord's reave and muster sides, every hazard of the Skylord), ground of a signature
+  spent by its first hit or travelling (bombardier-la3, -la4, -la8, marksman-la5, skylord-la6).
+- WHO CALLS: `bt.clear` only the five rests; a role's `rest` only the frame's `rest` (index.ts), which
+  only the rider's rise calls. So the changed lines run at a Rise again in a role's fight and nowhere else.
+- THE RUNNER'S WALL (a neutral spill of land 2: solid rings, no hazard at all, `own.solids`) is no patch:
+  see the picks.
+
+### 2. The failing tests first (db8d56f0, tests alone; RED there as meant, 2:54:55 to 2:55:19 PM MT)
+
+- New `tests/sim/boss/rise-lying-ground.test.ts`, 14 tests (time limit named, 60,000 ms): 7 RED, 7 green.
+  RED: the Runner's caltrops that landed; the Marksman's caltrops that lie live; staying ground of a
+  signature through each role's door (the Marksman's and the Bombardier's `lays`, the Skylord's `landed`,
+  the Warlord's `called`); the ground laid with a travelling mark. Each asks: what lay live lies on, live,
+  with the end it had, in the role's bag; nothing else of the boss stands; it is taken up on the tick of
+  its end and not a tick before. GREEN both ways (they hold the cure's width): a patch still in its tell
+  goes; ground spent by its first hit goes; a mark that travels goes.
+- Two tests that held the fault, turned to the plan's words: `runner.test.ts` and `marksman.test.ts`, "at
+  a Rise again ...": 2 RED on db8d56f0.
+- THE CORE MATH BUILDER'S TEST (d93bc3bc, `tests/lands/la7/revive-patches.test.ts`, the real loop, his
+  file and not in this head), as a PROBE on my tree (STATED: copied in, run, deleted; one file of
+  `research/` it reads through the bed was laid from the blob I hold and taken away, its mark put back):
+  without the cure 17 passed, 8 failed (his count); with the cure 25 passed, 0 failed.
+
+### 3. The cure (this head; seven files of src, all mine)
+
+- `role.ts`: `lyingOf(state, ids)`, of the ids a role keeps as ground on its own clock those that are live
+  and stay; `spendButLying(state, body, stays)`, every hazard of the body spent but those.
+- `beat.ts`: `lying(state, fight)`, the same of the ground beside the loop that does not travel; `clear`
+  spends the rest and keeps what lies in `own.ground`, on its clock.
+- `runner.ts`, `marksman.ts`: the rest keeps the caltrops that lie in `own.patches` and spends the rest
+  (the Marksman also keeps `bt.lying`). `bombardier.ts`, `skylord.ts`, `warlord.ts`: the rest spends all
+  but `bt.lying`.
+- ONE LINE OF ANOTHER OWNER, ON HIS LOAN BY NAME (Agent E, the cards and chests builder, 3:21 PM MT; the
+  lead's br202 (3): "that loan stands"): `tests/sim/boss/runner-la7.test.ts` l.387, which held that
+  nothing of the boss stands after the rest of a Rise again in the Pin Flick; five caltrops of an earlier
+  spill lie there. Turned to: the marks left are the lying patches alone, each live and not once. The
+  comment at the line names the loan.
+
+### 4. PICKS (4; each at its line with the plan's line)
+
+1. `role.ts`, lyingOf (l.196 names what stays and what goes by kind; a hazard carries no such word): what
+   lies is told by the role's own books and, of them, what is live and stays. Live and staying alone does
+   not tell it: a charge's lane and a dive's line are live and stay while they strike (the boss builder's
+   word of 2:29 PM). IT AGREES WITH HIS RULE OF THE FRAME (`lingers`: live, not once, `again` an object):
+   by reading, every hazard my rule keeps carries `again` (it was laid through `lingering`), and every
+   hazard of a role laid through `lingering` is in the books the moment it is live (runner.ts l.1190 on
+   the step the tell ends; marksman.ts l.837 at the laying; beat.ts l.817). I copied no clause of his and
+   asked no export: the books say more than the three clauses (which ids are the role's ground).
+2. `role.ts`, lyingOf ("every mark is cleared"): a patch still in its tell is a mark and goes; ground
+   spent by its first hit is a strike and goes.
+3. `beat.ts`, lyingGround ("travelling bands" are removed): a mark that travels goes though it stays.
+4. `runner.ts`, rest: the wall of a neutral spill (land 2; a solid that never hurts,
+   boss-cards/LA2-blackwood-weald.md l.168) goes at a Rise again as before this row: no solid of the boss
+   stands about a knight who has just risen. QUESTION to the lead with this pick.
+The Runner asks no `bt.lying`: it has no caller of the beat's `ground` (said at the line).
+
+### 5. The stored rides: A MOVER BY ITS KIND; no ride of the set moves
+
+- A ride moves only where it holds a Rise again in a role's fight while ground of that role lies.
+- COUNT BY A SCRIPT over the files (MEASURED, a reading of the files, not a play): of my tree's 23 stored
+  rides and of main 567ee9a4's 23 (read by gh api into /tmp), ONE holds a rise:
+  `replays/la1-1-death-revive.json`, of LA1.1, whose fights are a giant and a Breaker (the frame's rest,
+  not a role's).
+- MEASURED by `node tools/replay.mjs` on the cured tree, alone, 3:38:12 to 3:38:30 PM MT: that ride, 49 of
+  49 checkpoints equal, the end equal. The other 22 hold no rise, and the changed lines run only from one
+  (1, WHO CALLS): not played.
+- NOT MEASURED: main's set on main's tree (my line stands behind main; main has moved to c8fa7029 since
+  my reading, its rides not read again: UNKNOWN). `src/data/MANIFEST.json` not moved; no data moved.
+
+### 6. MEASURED on this head's tree
+
+- THE WHOLE of `tests/sim/boss`, alone, niced, 3:40:12 to 4:01:45 PM MT: 407 files; 6,999 tests: 6,859
+  passed, 0 failed, 131 skipped, 9 todo. BESIDE IT: reads of this record and two mails (the lead's br202
+  (1) answered; a line to the landing builder); nothing run. (A first whole run, 2:58:16 to 3:20:03 PM MT,
+  before the loan: 6,858 passed, 1 failed, the line l.387 named above.)
+- `tsc --noEmit` exit 0 and `node tools/skips.mjs --check` exit 0, after the whole run, 4:02 PM MT.
+- OUTSIDE `tests/sim/boss`, the 53 test files that name a rise (by rg: revived, reviveChoice,
+  revivePrompt, reviveLeft, rise, Rise again, extraTry), alone, 3:21:04 to 3:36:51 PM MT: 52 loaded, 952
+  tests: 944 passed, 0 failed, 8 skipped; `tests/bots/replays.test.ts` not loaded (a clone's: a file of
+  `research/` my sparse lines keep out); with that file laid as a probe it passed 14 of 14.
+- NOT RUN: the whole `npm test`, `npm run build`, the page check, `tests/lands` (my tree's lands hold no
+  test that names a rise), any picture, anything on main's tree.
+- Free disk 3,160 MB.
+
+### 7. NOT HELD by a test of this head
+
+- That what stays cannot hurt in the safety window: the rider's (the rise sets his safety), held on the
+  real loop by the core math builder's test, not by mine.
+- The edge marker and the look of a patch after a rise: nothing of the picture is read here.
+- A Freeze in the rest after a rise: the weapons builder's `committed()` reads a hazard of the body in its
+  tell or live as committed, so a boss whose caltrops or pool lie on takes the slow in that rest, as it
+  does in any rest with lying caltrops today (the lead's br182 and br201; said to him in one line).
+
+### 8. WHAT A PLAYER SEES
+
+He falls in a fight with the Fox, the Marksman or a boss whose land lays a pool or a cloud, and rises.
+Before: the caltrops and the pool were gone with the bolts and the marks. Now: the bolts, kegs, lines and
+every mark still in its tell are gone as before; the caltrops that had landed, the pool and the cloud lie
+where they lay and go when their own time is up; for the safety window nothing hurts him. The Fox's
+bramble wall of the second land still goes at the rise.
+
 ## J2: O3041, SWEEP 10, THE LINES BOTH BOSSES RUN: 39 CHANGES, 37 CAUGHT, 2 STOOD: 1 HELD NOW BY A TEST (THE REACH A SHOVE TOOK, GIVEN BACK BY A BLOW THAT ENDS DURING THE SHOVE), 1 AN EQUALITY (the lead's br192 and br201, Dec 11, 2026; written 2:53 PM MT, Dec 11, clock read; the stamp first stood as 2:55, typed and not read, and is set right in the commit after)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,

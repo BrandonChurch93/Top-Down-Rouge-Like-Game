@@ -543,6 +543,38 @@ export function ownShape(shape: AnyShape): AnyShape {
 }
 
 /**
+ * What lies at a Rise again (ENEMIES-bosses.md l.196: "every enemy attack in flight (bolts, kegs, dives,
+ * charges, travelling bands) is removed, and every mark is cleared. Lingering pools, clouds and caltrop
+ * patches stay but cannot hurt during the safety window"; LEAD-RULINGS.md LR34, "pools stay";
+ * GAME-PLAN-exact-rules.md G2, "existing pools keep their remaining lives"; the lead's ruling of
+ * Dec 11, 2026, 2:14 PM MT, row O3173): of the hazards a role keeps as ground on its own clock (`ids`),
+ * those that lie, which is live and staying (`once` false). A patch still in its tell is a mark and goes
+ * with the marks; one whose time is over lies no more. The rider's safety keeps what stays harmless
+ * (src/sim/rider, the rise).
+ * PICK (l.196 names what stays by its kind, "Lingering pools, clouds and caltrop patches", and what goes by
+ * its kind, "every enemy attack in flight", "every mark"; a hazard carries no such word): what lies is told
+ * by the role's own books, the ground it keeps on a clock of its own, and of that only what is live and
+ * stays. Live and staying alone does not tell it: a charge's lane and a dive's line are live and stay while
+ * they strike, and are attacks in flight. To undo: hand `spendButLying` no id.
+ * PICK (the same line, "every mark is cleared"): a patch still in its tell is a mark and goes, and ground
+ * spent by its first hit (`once`) is a strike and goes. To undo: read the phase and `once` no more here.
+ */
+export function lyingOf(state: State, ids: readonly number[]): number[] {
+  if (ids.length === 0) return [];
+  const lies: number[] = [];
+  for (const h of state.hazards) if (h.phase === 'live' && !h.once && ids.includes(h.id)) lies.push(h.id);
+  return lies;
+}
+
+/**
+ * A Rise again (l.196; LR34): every hazard of the body is spent but the ground that lies (`stays`, of
+ * `lyingOf`): the attacks in flight and the marks go, the pools, clouds and caltrop patches stay.
+ */
+export function spendButLying(state: State, body: Enemy, stays: readonly number[]): void {
+  for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id && !stays.includes(h.id)) h.phase = 'spent';
+}
+
+/**
  * Lingering ground (ENEMIES-bosses.md l.158: "Lingering ground (caltrops, pools, clouds): touching any number
  * of patches of the same attack is one Graze at most once a second, on one shared clock"): the patches of
  * one cast are one group (contract 3, H2: the number is the first patch's id) and land again at most once
