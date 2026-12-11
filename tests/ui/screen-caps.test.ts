@@ -141,6 +141,22 @@ describe('7. the files are read (the carried Settings on a touch shape)', () => 
   }, READS_FILES_MS);
 });
 
+describe('7b. the name of a device\'s moment', () => {
+  it('every carried moment of a device is `deviceMoment` of a carried moment that is none: of a moment the build composed itself too, whose ending it bears once', () => {
+    const moments = [...new Set(ROOMS.map((of) => of.moment))];
+    const endOf = (by: DeviceCaps['by']): string => deviceMoment('', by);
+    const own = moments.filter((moment) => !DEVICES.some((by) => moment.endsWith(endOf(by))));
+    const lone: string[] = [];
+    let twins = NONE;
+    for (const by of DEVICES) for (const twin of moments.filter((moment) => moment.endsWith(endOf(by)))) {
+      twins += 1;
+      if (!own.some((moment) => deviceMoment(moment, by) === twin)) lone.push(twin);
+    }
+    expect(twins).toBeGreaterThan(NONE);
+    expect(lone).toEqual([]);
+  }, READS_FILES_MS);
+});
+
 describe('8. a keyboard or a controller last, on a moment whose moment of the device is carried', () => {
   it('`bound` with the moment\'s name lays the device\'s moment whole: every element, by name and box and all it bears, as that moment bound by itself', () => {
     for (const by of DEVICES) {
