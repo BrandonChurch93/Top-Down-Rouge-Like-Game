@@ -1,5 +1,42 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O2896, A TEST BUNDLES THE SITE FOR A CALLER THAT CARRIES NODE_ENV=development: 26a19ac17b32c78362c8ac3446c253b9043daa48 on agent/tools-o2896. Dec 10, 2026, 8:05 to 8:41 PM MT
+
+THE ROW (the keeper's O2896, what the closed row O2562 left): "no test builds the site under the development variable, tests/tools/build-same.test.ts still takes it out by its own hand; what else of the development pages rides with the build tool's flag was not looked at."
+
+THE HEAD: 26a19ac1, one commit over main caf5e0f3; three files, all mine: tests/tools/build-same.test.ts (87 lines in, 8 out), tools/pre-push.mjs and tests/tools/pre-push.test.ts (one line of words each).
+- tests/tools/build-same.test.ts: every bundle is made in the environment tools/build.mjs hands its step (siteEnv of tools/lib/build-env.mjs); the hand-made cut is gone. A SECOND TEST bundles the site for a caller that carries `development` through siteEnv and holds it, file by file and by the one sum, to the site of a caller with no word; its control hands the word on as it stands and holds that the site is then another. The clean bundle is made once for the file's two tests. Time limits named: three bundles of 240,000 ms each for the new test.
+- WHAT ELSE RIDES WITH THE FLAG, looked at and printed by the test at every run (not typed): of the 4,979 modules of the bundle's graph, ONE file reads a word the bundler sets by NODE_ENV (import.meta.env.DEV, PROD or MODE; process.env.NODE_ENV; import.meta.hot): src/ui/hud-top.ts (l.30, `WHOLE`: under Node or on a page of the dev server every layout of the top bars is in the module; in the built page none is). MEASURED by rg over src, tools, pipeline, tests/app and vite.config.ts too: no other reader in the tree's code; src/app/main.ts l.55 reads VITE_REVIEW_COPY, a word of its own, not NODE_ENV's. The pages under src/**/dev and tests/**/dev are served by the dev server alone (the build's one entry is index.html): on them DEV is true by the server's own making, and what that changes is hud-top's WHOLE alone.
+
+MEASURED on the tree of 26a19ac1, one thing at a time, nothing beside it:
+- THE FAULT LAID AND PUT BACK (siteEnv taking nothing out, tools/lib/build-env.mjs): the new test RED ("the site built through siteEnv is the site of the word handed on as it stands ...: expected 0 to be greater than 0"), 190 s; the old test stays green under it (both its bundles carry the runner's word alike), which is why the row was owed.
+- AS IT STANDS: tests/tools/build-same.test.ts, build-env.test.ts, pre-push.test.ts, after-push.test.ts: 4 files passed, 52 tests, 164.71 s. Prints: 595 files in the bundle; 29 lines of the sum move when NODE_ENV=development is handed on as it stands; none through siteEnv.
+- npx tsc --noEmit -p . exit 0. npm run build: exit 0, 65 s (dist/ holds 1,030 files, 153.51 MiB; paths not relative 0; outside addresses that could be loaded 0). node tools/skips.mjs --check PASS (153 rows). tests/tools/skips.test.ts and pre-push-guards.test.ts: 2 files passed, 32 tests.
+
+NO RED REV: the cure (siteEnv) landed with O2562, so there is no commit on which the new test fails; the red is the fault laid above.
+PICK, marked in the file (the lead's yes of Dec 7, 2026, 5:23 AM MT, tools/pre-push.mjs l.38): the new test stands in build-same.test.ts, the file the quick check already leaves for its bundles, not in a file of its own (which would lay three bundles, 96 s MEASURED as a file of its own, on every push, or ask a second row of PRE_PUSH.left). Easy to undo: move the one describe out.
+NOT RUN: the whole npm test (this tree cannot: the sparse list is cut; the row goes back to the lead for a seat with the tree whole); page-opens (its tool is on no main; no file of src moved); the gate; the quick check itself (tools/pre-push.mjs as a step).
+
+## O2897, THE SEVEN -HELD TESTS RUN AGAINST THEIR OWN FAULTS; ONE WAS BLIND AND IS CURED: 79d86f6b821844ac9f138d408bc736d79b1cefe5 on agent/tools-o2897. Dec 10, 2026, 7:55 to 8:19 PM MT
+
+THE ROW (the keeper's O2897): "the seven tests named -held, lent to the app's builder, were never seen red; yours to run on a seat with room." The seven stand only on the app builder's line (tests/ui/O207-, O539-, O844-, O499-, O572-, O573-, O904-held.test.ts).
+
+HOW: on 3e67f429 (checked out detached), each row's own fault laid in the working tree by a script, the one test run, the file put back; nothing of it committed. MEASURED:
+- Baseline, the seven together: 7 of 7 green, 10.80 s.
+- RED ON ITS FAULT, six: O207 (a piece tells no state), O539 (no flip), O844 (one element of src/ui/layouts/outfitter/focus_tab_grid_computer.json named cap.trigger), O499 (no icon on words), O572 (no well; and one xp fill laid as bar.fill.red), O904 (no gradient read).
+- BLIND, one: O573-held stayed GREEN with the clause `options.cut?.(part) === true` taken out of the composer's dim in src/ui/compose.ts (its print moved: "painted in the state" 927 to 1,287, and nothing failed). It composed with no cut, so it never saw what the game cuts. Under the same fault, of 49 files of tests/ui and tests/app that name the cut or the dim states (152 s; 48 passed), only tests/ui/chest-marker.test.ts turned red (16 tests, "expected 0.5 to be 1").
+
+THE CURE, one test file, by the app builder's yes of 8:07 PM (no line of src): tests/ui/O573-held.test.ts composes each element once more in no state as the game cuts and reads the composer's dim against that; its walk's time limit is four reads of the files. Laid over his pushed tip e9683e013aec73768f8af420914bb91f8e5217cd (it holds 3e67f429; the test file was the same blob at both, compose.ts was not). MEASURED on 79d86f6b, each alone: the file green with the same counts (painter's look 750, painted in the state 927, the state's own picture 360, dimmed twice 0, of 1,036 files); RED with the clause out of compose.ts l.1635 ("expected [ …(1110) ] to deeply equal []"), put back; tests/ui/chest-marker.test.ts 34 passed; tests/ui/patience.test.ts 5 passed, 305 s; npx tsc --noEmit -p . exit 0.
+
+NOT RUN on 79d86f6b: the whole test list (this tree cannot: its sparse list is cut), npm run build, page-opens (no file of src moved), the gate. STATED: the row closes when the sha lands with the app builder's head. Handed to him and mailed to the keeper at 8:19 PM. His other word of 8:07 PM, read: a tool's press leaves the focus where a player's does, in every case (the question left open under O2834 is closed by him).
+
+## THE SPARSE LIST OF THIS SEAT CUT BY THE PROBER'S SCRIPT (K1; the lead's tb192, pr53, pr54). Dec 10, 2026, 7:50 to 7:55 PM MT
+
+No rev. MEASURED: free disk 1,607 MB before, 8,089 MB after; git status clean (0 lines); assets-src holds 31 MB, 1,394 .json and the three untracked ignored .pyc of assets-src/ui-kit-hand/panel.frame/__pycache__ (rightly left). The list is the old twelve lines and two more (`!/assets-src/`, `/assets-src/**/*.json`); `git sparse-checkout list | md5sum` gives ee438a3e721bcc1ff698950b553758d7, held before every fetch and checkout since.
+WHAT THIS TREE CANNOT DO (the prober's words): npm run marks and the pack makers on the true tree; a lot of a whole read; a whole npm test. Such a row goes back to the lead; a file of tests/tools that refuses for a picture not there is named NOT RUN for the tree.
+BEFORE IT, 7:42 PM: the landing builder's lot 2 of 7 of the fifth round's whole read (trial/t65-join afdbda1a) was NOT STARTED here (1,608 MB free, the lot needs 2,400 and the tree whole); mailed to him and the lead; the lead moved it to floor reader 8 (tb192).
+ALSO, no answer owed: the kit's builder (8:16 PM) lays eight rows of tests/tools/skips.list.ts for three test files of the kit's lot with his next hand-in, as the tool prints them (his measure: node tools/skips.mjs --check PASS, 163 places, 163 rows; STATED here); floor reader 6 (6:27 PM) laid one row for O2799 on his line 2aecf068; floor reader 2 (5:48 PM) had my yes for one row for O571.
+
 ## O2834, THE CURE GREEN ON FOUR CELLS, MEASURED BY FLOOR READER 1 (his mail of 6:17 PM): 3e67f429004ecfbd92a83a0a77617e80926907bc on agent/tools-o2834. Dec 10, 2026, 6:17 PM MT
 
 I RAN NOTHING OF THIS (my disk: 1,609 MB free, no build): every figure here is floor reader 1's, MEASURED on his machine, one thing at a time; his four prints were read by me (each ends "the page threw nothing" PASS and the closing PASS; no FAIL and no LOST in any).
