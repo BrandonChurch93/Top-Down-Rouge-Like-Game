@@ -21,7 +21,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REDRAWN, REDRAWN_STATUS, ROOT, SRC, TRIM_PX, asRimmed, build, rimmed, sizeOf, withoutRim } from '../../../pipeline/art/ui_kit.mjs';
-import { ENLARGE, REDRAW } from '../../../pipeline/art/ui_kit.trim.mjs';
+import * as TRIM from '../../../pipeline/art/ui_kit.trim.mjs';
+
+const { ENLARGE, REDRAW } = TRIM;
+/** The plates painted again with a short run, each with its run in the made file and the run its take was painted of (KIT 165). */
+const REDRAW_SHORT: Record<string, { run: number; take_run: number }> = (TRIM as unknown as { REDRAW_SHORT?: Record<string, { run: number; take_run: number }> }).REDRAW_SHORT ?? {};
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -45,10 +49,26 @@ const FIVE = ['bar.escape.track', 'bar.groove.track', 'icon.castle', 'icon.coin'
  * base under the line of the pictures' memory (the keeper's row O3095): not painted here, named in the record.
  */
 const TWO = ['icon.hits_taken', 'icon.warning'];
+/**
+ * THREE LONG PLATES, KIT 165 (the keeper's row O1401 again; the lead's mail kt77 of Dec 11, 2026, 12:37 PM MT: "go on
+ * with your list"; named to him in one line at 12:43 PM MT before the work). Three of the six KIT 163 left: the
+ * parchment strip of the Evolution's and the Fusion's line, the tall dark pill of the Fusion, the note's plate of
+ * the Import's and the Refund's panel. A judged window draws each at 2.6 to 2.8 times its cut at Text size 150
+ * (MEASURED Dec 11, 2026, by `node pipeline/art/ui_kit.trim.mjs --where`), and each under 1.5 at the Text size the
+ * page opens at. KIT 163 did not paint them because the plan gave one scale to the caps and the run, which cost
+ * megabytes of the base. A PLATE IS TWO CAPS AND A RUN, and the painter stretches the run along every box it lays
+ * (src/ui/paint.ts, a nine-slice): no drawing of the game shows a run at its painted length. So these three are
+ * painted again WITH A SHORT RUN: the two caps at the widest judged draw, as every picture painted again, and the
+ * run between them the few px `REDRAW_SHORT` names (pipeline/art/ui_kit.trim.mjs), which is the plan's and no
+ * size of the game. The run of each is flat along its length by measure (assets-src/ui-kit/RECIPE.md, KIT 165).
+ */
+const SHORT_PLATES = ['pill.dark.plain.h160', 'plate.note', 'strip.parchment'];
 /** Every picture painted again from a kept take, by the name each is laid under, in the order of the names. */
-const PAINTED = [...FIVE, ...TWO].sort();
+const PAINTED = [...FIVE, ...TWO, ...SHORT_PLATES].sort();
 /** "With its well mask": the one of the five whose mask the lead names; the other track has a well too. */
 const TRACKS = ['bar.escape.track', 'bar.groove.track'];
+/** The plates among them (two caps and a run): their colours are set to the record's by one rule. */
+const PLATES = [...TRACKS, ...SHORT_PLATES];
 /**
  * "No wider": a stretch of a picture holds its widest judged draw rounded up to a whole px, and at most one px
  * past that. (The one px: a picture is made at one scale, the one that brings its HEIGHT to a whole px, so a
@@ -72,7 +92,7 @@ const STRETCH = 0.1;
 type Sides = { left: number; top: number; right: number; bottom: number };
 type Line = [number, number];
 type Numbers = { caps?: [number, number]; well?: number[]; clear_from?: [number, number]; run?: number };
-type Asked = { take: string; take_sha256: string; of: string; of_sha256: string; from: [number, number]; scale: number; widest: { window: string; layout: string; how: string }; by: string; x: Line[]; y: Line[]; size: [number, number]; rows: Record<string, Numbers> };
+type Asked = { short?: number; take_run?: number; take: string; take_sha256: string; of: string; of_sha256: string; from: [number, number]; scale: number; widest: { window: string; layout: string; how: string }; by: string; x: Line[]; y: Line[]; size: [number, number]; rows: Record<string, Numbers> };
 type Made = Asked & { file: string; sha256: string; box: number[]; stretch: number; same: { shape: number; colour: number }; tone?: { rule: number[][]; off_before: number; off_after: number }; mask?: { file: string; sha256: string; size: [number, number]; well: number[] } };
 type Part = { file: string; kind: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; slice?: Sides; caps?: [number, number]; well?: number[]; well_mask?: string; run?: number; clear_from?: [number, number]; from?: string; status?: string; take?: string; hold?: string; asked_by?: string[];
   redrawn?: { from: [number, number]; of: string; of_sha256: string; scale: number; widest: unknown; before: Record<string, unknown>; says: string }; trimmed?: unknown };
@@ -95,8 +115,9 @@ const whole = (v: number): number => Math.max(1, Math.ceil(v - HAIR));
 /** The file a name is laid as. */
 const fileOf = (name: string): string => parts[name]!.file;
 
-describe('the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163)', { timeout: READS_MS }, () => {
-  it('have a plan, written from the measure: the five the lead names, the two of KIT 163 and no other, each with its kept take', () => {
+describe('the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the three long plates of KIT 165)', { timeout: READS_MS }, () => {
+  it('have a plan, written from the measure: the five the lead names, the two of KIT 163, the three long plates of KIT 165 and no other, each with its kept take', () => {
+    expect(Object.keys(REDRAW_SHORT).sort(), 'the plates painted again with a short run').toEqual(SHORT_PLATES);
     expect(Object.keys(REDRAW).sort()).toEqual(PAINTED);
     expect(asked?.redrawn, `${SRC}/${ASKED} holds no plan of them (run pipeline/art/ui_kit.trim.mjs)`).toBeDefined();
     // (KIT 136: and the three made again larger by code of the record's own picture, with no take; their clauses stand below.)
@@ -115,6 +136,9 @@ describe('the pictures a judged window draws larger than they were cut, painted 
       // None of them is one of the trimmed, nor one cut again from a take: a picture is made once.
       expect(asked!.rows[fileOf(name)], `${name} is no row of the trims`).toBeUndefined();
       expect(asked!.recut[name], `${name} is not cut again`).toBeUndefined();
+      // A plate with a short run says its run and the run its take was painted of; no other row says either.
+      expect(a.short, `${name}: its short run`).toBe(REDRAW_SHORT[name]?.run);
+      expect(a.take_run, `${name}: the run its take was painted of`).toBe(REDRAW_SHORT[name]?.take_run);
     }
   });
 
@@ -133,6 +157,15 @@ describe('the pictures a judged window draws larger than they were cut, painted 
         for (let i = 1; i < lines.length; i += 1) {
           const [was, now] = [lines[i]![0] - lines[i - 1]![0], lines[i]![1] - lines[i - 1]![1]];
           expect(Number.isInteger(lines[i]![1]) && now >= 1, `${name}: a cut on a whole px`).toBe(true);
+          // THE SHORT RUN of a long plate (KIT 165): the stretch between its two caps is the plan's few px and holds no
+          // draw: the painter stretches a run along every box (src/ui/paint.ts). Its two caps hold theirs, as below.
+          if (a.short !== undefined && side === 0 && i === 2) {
+            expect(lines.length, `${name}: two caps and one run`).toBe(4);
+            expect(Number.isInteger(a.short) && a.short >= 1, `${name}: a run of whole px`).toBe(true);
+            expect(now, `${name}: its run is the short run`).toBe(a.short);
+            expect(now, `${name}: a short run is shorter than its draw`).toBeLessThan(whole(was * a.scale));
+            continue;
+          }
           expect(now, `${name}: a stretch of ${was} px drawn at ${a.scale} holds its draw`).toBeGreaterThanOrEqual(whole(was * a.scale));
           expect(now, `${name}: a stretch of ${was} px drawn at ${a.scale} is no wider`).toBeLessThanOrEqual(whole(was * a.scale) + OVER_PX);
         }
@@ -161,7 +194,12 @@ describe('the pictures a judged window draws larger than they were cut, painted 
       expect(sizeOf(was, file), `${file} before`).toEqual(a.from);
       expect(Buffer.from(was).equals(readFileSync(join(ROOT, a.of))), `${file} was ${a.of}`).toBe(true);
       // More px than the record's cut had, each way.
-      expect(a.size[0] > a.from[0] && a.size[1] > a.from[1], `${name}: ${a.size.join(' x ')} against ${a.from.join(' x ')}`).toBe(true);
+      // (A long plate with a short run is higher, and each of its caps wider: its run is the plan's few px.)
+      if (a.short === undefined) expect(a.size[0] > a.from[0] && a.size[1] > a.from[1], `${name}: ${a.size.join(' x ')} against ${a.from.join(' x ')}`).toBe(true);
+      else {
+        expect(a.size[1] > a.from[1], `${name}: ${a.size[1]} px high against ${a.from[1]}`).toBe(true);
+        expect(a.x[1]![1] > a.x[1]![0] && a.size[0] - a.x[2]![1] > a.from[0] - a.x[2]![0], `${name}: each cap in more px than the record's`).toBe(true);
+      }
     }
   });
 
@@ -172,7 +210,7 @@ describe('the pictures a judged window draws larger than they were cut, painted 
       expect(m.same.colour, `${name}: a channel's mean difference from the record's, of 255`).toBeLessThanOrEqual(SAME_COLOUR);
       expect(Math.abs(m.stretch - 1), `${name}: the take's proportions against the record's`).toBeLessThanOrEqual(STRETCH);
       // A plate's colours are set to the record's by one rule, and stand nearer the record's for it.
-      if (TRACKS.includes(name)) { expect(m.tone, name).toBeDefined(); expect(m.tone!.off_after, name).toBeLessThanOrEqual(m.tone!.off_before); }
+      if (PLATES.includes(name)) { expect(m.tone, name).toBeDefined(); expect(m.tone!.off_after, name).toBeLessThanOrEqual(m.tone!.off_before); }
       else expect(m.tone, `${name}: an icon is left as painted`).toBeUndefined();
     }
   });
