@@ -1,5 +1,61 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 131: NO MOVER, TESTS ALONE: THE SEEDS OF TWO OF MY TESTS FOUND ANEW OVER THE ENEMIES' BUILDER'S f6d80445
+
+WRITTEN 7:19 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-wayout-seeds, one
+commit over the enemies' builder's f6d804452c1d51a3811ff239b7b71edd3d46bd25 (agent/enemies-boxes, main
+caf5e0f3 merged in it once). Never rebased, never forced. By the lead's bb50 (3), 7:00 PM: "a new search of
+starting numbers, never a softer clause; ONE head over f6d80445, the tests numbers and your record alone, for
+the sixth round". This record on this head stands over J 120: J 121 to J 130 lie on my other heads.
+
+### WHAT WAS RED ON f6d80445 (3 clauses of 2 files, both mine)
+
+- tests/sim/boss/wayout-real-reader.test.ts, 2 of 2 (l.144, l.186): each ride no longer met its lock.
+- tests/sim/boss/land-rule-stored.test.ts, 1 of 4 (l.330, "expected 0 to be greater than 0", the fights
+  seen): named to me by the enemies' builder at 7:12 PM.
+
+Neither is a fault of the rules. Each test rides a real ride found by a search, and says in its head that a
+change of the enemies moves such a ride and that the mend is a new search. His head moves the enemies.
+
+### THE SEARCH AND WHAT IT FOUND
+
+wayout-real-reader: the same two fights (the first plain and the first stronger Warlord of the data), each
+seed on from the bed's first tried in turn until the whole clause held.
+- The Muster Line (the stronger): seeds on 0 to 5 no; 6 HOLDS. It was 15.
+- The Reave (the plain): seeds on 0 to 59 the way out was never refused with the Reave told; 62 was refused
+  once, with no attack named; 124 HOLDS. It was 20.
+- Read beside it, the same on main and on his head: the plain Warlord tells a Reave 1 to 8 times in a level
+  and the way out is refused 0 to 2 times a ride, so a lock under a told Reave is a rare ride. The clause is
+  not softened for it.
+
+land-rule-stored: the ride made on the data's first level with a carrier giant.
+- At the bed's first seed the kiter dies among the land's regulars before the giant's mark (the run ends by
+  death, no fight was ever named). READ, the cause of the death not traced: the kiter is the bed's, held to
+  nothing.
+- At the bed's second seed the fight is reached alive and every clause holds, the file played anew reading
+  the same. The test now names its seed (`MADE_SEED`, the bed's second). The watch's own clause keeps the
+  bed's first: it stops at the first body in the field.
+
+### WHAT CHANGED
+
+- tests/sim/boss/wayout-real-reader.test.ts: the two seeds and the head's paragraph of the search.
+- tests/sim/boss/land-rule-stored.test.ts: `MADE_SEED` and its words; `madeRide` rides it.
+- this record. No source, no data, no card, no other hand's file.
+
+### RAN, AND NOT RAN
+
+- RAN on this head: wayout-real-reader 2 of 2; land-rule-stored 4 of 4, 3 skipped (its measure, ridden only
+  when asked); tsc 0.
+- RAN before, on f6d80445 plain: wayout 2 of 2 red; land-rule-stored 1 red of 4.
+- NOT RAN: the whole list, the replay, the measure of every carrier level at the new seed. The seeds were
+  not tried on main without his head: this head is for the round his lands in.
+
+### MY PICKS, EACH WITH ITS UNDO (rule 24)
+
+- The made ride takes the bed's second seed, not a seed sought beyond the bed. Undo: one line, `MADE_SEED`.
+- The Reave's seed lies 124 on from the bed's first: a far seed, since nearer ones hold no such lock. Undo:
+  one line, `REAVE_SEEDS_ON`.
+
 ## J 120: LAND 3, THE KEEPER'S ROW O2624: THE LIP OF THE BELLSIDE SINKHOLE IS SOUGHT ALONG THE BELL-ARM HALF OF THE RIM, NOT AT ONE PLACE
 
 WRITTEN 6:16 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
