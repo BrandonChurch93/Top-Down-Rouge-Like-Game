@@ -14,7 +14,8 @@ Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = n
 
 **Opened, in order.**
 1. `pipeline/lib/elitesummons.mjs` (my own reader of Dec 9, 2026: how a card's class word is held to the settings' health classes). Pushed as a4b61e9b before it was opened; read whole, 75 lines; not changed.
-2. `pipeline/lib/views.mjs` (where a reader of a view is called and its typed reader written, by `pipeline/README.md` l.33). NOT YET OPENED when this line was pushed; read by the lines that name `eliteSummons` alone.
+2. `pipeline/lib/views.mjs` (where a reader of a view is called and its typed reader written, by `pipeline/README.md` l.33). Pushed as a029c5e3 before it was opened; read by its `import` and `export` lines alone (516 lines; it names no `eliteSummons`: the reader is called elsewhere); not changed.
+3. `pipeline/lib/build.mjs` (the one `pipeline/data.mjs` l.10 calls: where the readers of the views are called). NOT YET OPENED when this line was pushed; read by the lines that name `eliteSummons` alone.
 
 ## Dec 11, 2026, 4:17 PM MT: row O3161, the Geometric Formation's two sideways bounds named in the data (`boltSide_L`, `ramSide_L`). THE DATA SET MOVES: two numbers more, none changed, `c8487065332d`
 
