@@ -6,12 +6,14 @@ import { LIVE_SCREENS } from '../../ui/flow';
 import type { ScreenNow } from '../../ui/flow';
 import { LAND_REFUSED } from '../../ui/land-refused';
 import { screens as ABANDON_SCREENS } from '../../ui/binders/abandon_confirm';
+import { screens as BUY_SCREENS } from '../../ui/binders/buy_confirm';
 import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
 import { TURN } from '../../ui/binders/g2/turn';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
 import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
 import type { Device, RemapView } from '../../ui/binders/remap_keys';
+import { screens as REFUND_SCREENS } from '../../ui/binders/refund_confirm';
 import { RESUME, screens as RESUME_SCREENS } from '../../ui/binders/resume_panel';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
@@ -370,8 +372,16 @@ const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
  * l.586: "Tabs are not a chain of screens to back through"): a tab that takes another's place leaves
  * nothing, and Back from any of the three is Back from the Codex. To undo: the two lists out of this one,
  * and `SHELLS` empty.
+ * THE BUY AND THE REFUND PROMPT TOO (l.316 again: "opening any modal (Buy confirm, Refund confirm, ...) ...
+ * Closing a modal restores focus to the exact button or grid tile that opened it"; I4: "Buy or Refund
+ * confirm | Upgrades, Store or Loadout | Cancels without a wallet or item change"; floor reader 7's fault 25;
+ * the same yes of 11:26 PM MT). On a tab of the Store `BUY` was pressed, the prompt closed by Back or by
+ * CANCEL, and the focus stood on the first tab, `WEAPONS`, whichever tab was open; on the Upgrades it stood
+ * on the first control, after `BUY` as after `REFUND`. However the prompt closes, a thing bought too, the
+ * button that opened it has the focus back where it still takes a press (a rank after a rank). To undo:
+ * `BUY_SCREENS` and `REFUND_SCREENS` out of this list.
  */
-const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS)];
+const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS), ...BUY_SCREENS, ...REFUND_SCREENS];
 /** The screens that stand as one under a rail of tabs, each list one shell: the three of the Codex (src/ui/binders/codex_armoury.ts, `TABS`). */
 const SHELLS: readonly (readonly string[])[] = [Object.values(CODEX_TABS)];
 /** The shell a screen is of, by its first screen; a screen of no shell is its own. */
