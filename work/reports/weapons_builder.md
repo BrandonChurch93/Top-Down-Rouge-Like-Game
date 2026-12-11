@@ -1,3 +1,41 @@
+## ct77 (3) AND O2883: `freeze` OF frame.ts ASKS THE FIGHT WHETHER A HARD BODY IS COMMITTED; THE DOOR `rot` (two cures, a failing test first each; a line of my own over the contract builder's head)
+
+Written at 18:38:41 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED by my two commits. The orders: the contract builder's mail of 5:49 PM MT (the lead's ruling ct77 (3) of 5:43 PM MT, "A WINDUP IS COMMITTED under LR67"; "Lay your side on a line of your own over my head, your failing test first, and mail me the sha"; "ALSO ... the door `WeaponsModule.rot?` ... your rotOn is its reading") and the lead's wb68 (2) of 6:00 PM MT ("NO DRAW: your stand-in stands, said as you say it").
+
+- THE HEAD: 0fb756f0b01b32a11585c0a9a87f7912bba143dc on agent/weapons-committed-word, 2 commits over the contract builder's 04b2966ab328111673107f7d5c3228827aa2c739 (MEASURED by GitHub's compare: 2 ahead, 0 behind, 5 files). It is NOT on my line (51557190): it holds none of my heads not yet landed.
+- 3900a52fc6af5ec8f62b8bd74e3d4d8e2f85b73c: src/sim/weapons/frame.ts (`freeze` asks `committedNow(f.state, f.ctx, e)` of src/sim/contract/state.ts; the frame's own `committed`, l.1183, is out), tests/sim/weapons/committed_word.test.ts (new, 11 tests), tests/sim/weapons/made_7e_hard_slow.test.ts (l.62, a comment alone; no expect moved).
+- 0fb756f0: src/sim/weapons/index.ts (the door `rot`: `rotOn` of frame.ts l.1105 for a body in the list and not gone, else 0), tests/sim/weapons/rot_door.test.ts (new, 14 tests).
+
+HOW THE HEAD WAS MADE, AND WHAT THAT MEANS FOR THE MEASURE. A checkout of 04b2966a would draw 1,096 blobs my clone does not hold, up to 385 MB by GitHub's sizes (MEASURED by names and by GitHub's tree sizes), and leave about 1,490 MB free, under the lead's line of 1,600. So: his three files of src/sim/contract/ (modules.ts 7eceb652, state.ts f9619583, types.ts 91aa1858) were read from GitHub with no pack and laid over my tree 51557190 uncommitted; the tests and the cures were written and measured there; the two commits were made with no checkout (`git read-tree 04b2966a` into an index of its own, my 5 blobs laid in, `git write-tree --missing-ok`, `git commit-tree`). MEASURED after the run: each of the 8 files (my 5 and his 3) has in my tree the blob it has at 0fb756f0. THE HANDED SHA ITSELF IS NOT CHECKED OUT AND NOT MEASURED: its tree differs from the measured tree in the files of 04b2966a that are not these 8 (in src/sim: 28 of boss, 12 of enemies, 2 of director, 1 of rider, 1 of field, the contract's README). The measure on the real tree is the contract builder's at his join and the landing builder's at the lay (wb68).
+
+RED FIRST (MEASURED, each file alone, on my tree with his contract laid over and the cure not yet written):
+- tests/sim/weapons/committed_word.test.ts: 8 failed, 3 passed of 11 (17:57 MT, /tmp/reads/cw/red.committed.log). After the cure: 11 of 11.
+- tests/sim/weapons/rot_door.test.ts: 14 failed of 14 (/tmp/reads/cw/red.rot.log; "the door WeaponsModule.rot: expected 'undefined' to be 'function'"). After the door: 14 of 14.
+
+WHAT THE TESTS HOLD:
+- committed_word.test.ts, for a giant and for a boss (5 each) and a plain body (1): the fight's yes with no hazard of the body's own gives `hard_body_control_slow` for ticks(`status_freeze_s` x `boss_freeze_resistance`), no `frozenUntil`, `stunUntil` unmoved, the immunity; the fight's no under a hazard of its own in its tell gives the hold; the door answering undefined, and a module with no door, give the reading of the hazards as before; two bodies are each asked by their own id on this tick; a plain body the fight says yes of is held for the whole `status_freeze_s`.
+- rot_door.test.ts: 0 with no Rot; `status_rot_damage_taken` under the normal mark; `w_flail_rot_bonus_evolved` under both marks in either order (the larger, not the sum); a mark answers to its last tick and no longer; 0 for a body gone and for an id of no body; the body asked of and no other; asked twice the same, with the state's hash, the events and the streams unmoved; after spiked_flail.ts's own hit, per row (6), the row's bonus.
+
+THE BITE (MEASURED, 18:00 MT, /tmp/reads/cw/bite.py, the two files against 7 cuts of the cures and of `rotOn`): 7 red of 7 (frame.ts l.1200 back to the hazards alone, 8 failed of 25; `hardBody(e) && ` out, 1; index.ts `!e.gone` out, 1; the door's two arms turned, 13; `rotOn` `>` to `>=`, 1; the sum for the strongest, 3; the expiry out, 1).
+
+MEASURED, the whole measure ALONE on my machine (/tmp/reads/px/run3.sh; no mail read or sent in that time), on the tree 51557190 with the 8 files laid over (status in /tmp/reads/px/run.times):
+- 177 files (the 175 of the last measure and the two new) at `field_zoom_start` 0.75: 177 of 177, 6,916 passed, 4 expected fail, exit 0, 266.61 s (18:04:52 to 18:09:21).
+- The same 177 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back: 177 of 177, 6,913 passed, 4 expected fail, exit 0, 255.84 s (18:09:21 to 18:13:39).
+- `npx tsc --noEmit` exit 0 (18:13:40 to 18:14:00); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (18:14:01 to 18:14:30).
+- `npx vitest run tests/sim/weapons` at 0.75: 147 of 147 files, 6,009 passed, 1 skipped, exit 0, 1,265.22 s (18:14:31 to 18:35:38). Free disk after: 1,853 MB.
+
+NOT RUN: anything on the tree of 0fb756f0 itself. So UNKNOWN there: tests/sim/weapons/lr67_real_fight.test.ts and tests/sim/weapons/made_7e_hard_slow.test.ts (both ride the real giant; in my tree the boss module holds no door `committed`, so they read the hazards; over 04b2966a they meet the fight's own word, in the states 'rest', 'tell' and walking); the stage tests/sim/integration/freeze-windup-ride.test.ts; `npm test` whole; the folder at 1.00; the page check; bots; any stored ride. If one of the two files of my folder goes red on the real tree, that red is a finding for me, not an expect to cut.
+
+STORED RIDES: by my two commits on a tree whose boss module holds no door, none moves (STATED: `committedNow` with no door is the frame's reading before, word for word; `rot` is a read no rule of my tree asks). Over 04b2966a, where the fights answer the door, a ride that meets a weapon's Freeze on a hard body in a windup moves (the contract builder's words); which, UNKNOWN.
+
+NOT TOUCHED: `freezeFrom` (the Stillwater Phial's Freeze, the door `weapons.freeze`): a hard body takes `phial_hard_body_slow` from it, committed or not, as before. `root` on a hard body: as before. `hardBody` (a giant, a boss, a part of the boss's; a lord is form 'boss'): as before.
+
+PICKS: none of the game. Of the method: the commits made without a checkout, named above.
+
+WHAT A PLAYER SEES (once the fights answer the door, over 04b2966a): a Freeze of a weapon (frost_horn.ts evolved, longbow.ts evolved, the last stack of Chill) that lands on a giant, a boss or a lord while it winds up no longer stops it mid-windup: the body is slowed by `hard_body_control_slow` for the resisted length, its windup and strike come as told, and it cannot be frozen again until the immunity ends. At rest, walking or recovering it is frozen as before. Of the door `rot` a player sees nothing until the field asks it (O2883: a Powder Keg's hit on a body under Rot).
+
+A FAULT OF MINE, said here: two stamps of this turn were typed and not read from the clock. My line to the helper said "5:55 PM MT" and wb67 said "6:03 PM MT (clock read)"; both were sent between the clock reads 17:52:11 and 17:56:27. The other stamps of this record are clock reads.
+
 ## O2900: THE LINES OF src/sim/weapons/longbow.ts HELD BY NO TEST OF tests/sim/weapons, EACH HELD NOW (a test file alone; my pick by rule 24 (6), the lead's yes of wb65)
 
 Written at 17:51:51 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES by this head (no file of src/). The keeper's row: O2900 of his rev 266 (STATED by his mail of 5:47 PM).
