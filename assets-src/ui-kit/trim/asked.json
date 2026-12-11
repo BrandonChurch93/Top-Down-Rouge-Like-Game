@@ -623,6 +623,66 @@
         "bar.boss.twin": {}
       }
     },
+    "kit/button.danger.c.t1.webp": {
+      "of": "assets-src/ui-kit/original/redraw/button.danger.plate_c_t1.webp",
+      "of_sha256": "221c702ec2537985cf1495fef69a78d19a7bc0d2c343eb46001fb096e00cae4c",
+      "from": [
+        1589,
+        300
+      ],
+      "scale": 0.6091666666666666,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "delete_save/step2_ipad",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          150,
+          92
+        ],
+        [
+          1439,
+          879
+        ],
+        [
+          1589,
+          971
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          300,
+          183
+        ]
+      ],
+      "size": [
+        971,
+        183
+      ],
+      "rows": {
+        "button.danger.c.t1": {
+          "caps": [
+            92,
+            92
+          ],
+          "clear_from": [
+            64,
+            64
+          ],
+          "run": 787
+        }
+      }
+    },
     "kit/button.disabled.run970.webp": {
       "of": "assets-src/ui-kit/narrow/button.disabled.run970_t2.webp",
       "of_sha256": "27f36dfd3fa27bf1849641a31bdbfe3f84d73949e445dd8b97af8ce5c336a0e5",
@@ -2837,6 +2897,48 @@
             102
           ]
         }
+      }
+    },
+    "kit/plinth.webp": {
+      "of": "assets-src/ui-kit/original/redraw/plinth.turning_t1.webp",
+      "of_sha256": "e93043d4f3bc4af2180baeb906a741619f1ee53f564e806e7e5ca1b500c0f8c0",
+      "from": [
+        1712,
+        414
+      ],
+      "scale": 0.6038647342995169,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "abandon_confirm/abandon_and_ride_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          1712,
+          1034
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          414,
+          251
+        ]
+      ],
+      "size": [
+        1034,
+        251
+      ],
+      "rows": {
+        "plinth": {}
       }
     },
     "kit/seal.png": {

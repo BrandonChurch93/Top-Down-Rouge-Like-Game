@@ -65,7 +65,7 @@ const taken = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')) as 
 const sha = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex');
 
 /** One list of pictures outside the base, held as `HOLD` says: every clause of the head, of each. */
-const holds = (title: string, words: string, PARTS: string[], HOLD: string): void => describe(title, { timeout: READS_MS }, () => {
+const holds = (title: string, words: string, PARTS: string[], HOLD: string): void => { describe(title, { timeout: READS_MS }, () => {
   it('builds with no fault, and the trim names each beside the base by the file its plan reads', () => {
     expect(made.faults).toEqual([]);
     expect(shipped.faults).toEqual([]);
@@ -108,7 +108,7 @@ const holds = (title: string, words: string, PARTS: string[], HOLD: string): voi
     console.log(`ui kit memory: ${PARTS.length} pictures ${words}, ${before} bytes loaded as cut, ${after} at their widest draw, ${before - after} fewer`);
     expect(after).toBeLessThan(before);
   });
-});
+}); };
 
 holds('the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132)', 'held over a ride', OVER_PARTS, OVER);
 holds('two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159)', 'held for the menus', MENUS_PARTS, MENUS);

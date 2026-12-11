@@ -182,7 +182,21 @@ export const HELD_OVER = ['kit/cap.trigger.wide.png', 'kit/pips.square.empty.web
  * and laid many times smaller than it is cut; it is reduced once, by the plan of a plate (its height a whole px,
  * each cap and its run made by itself), to its widest draw of every window.
  */
-export const BESIDE_THE_BASE = ['kit/badge.iron.png', ...HELD_OVER];
+/**
+ * THE PICTURES HELD FOR THE MENUS THAT ARE TRIMMED BY THE SAME PLAN (KIT 159; the keeper's rows O1954 and O3095: room
+ * under the line of the pictures' memory; named to the lead before it was begun, Dec 11, 2026, 5:30 AM MT). With
+ * the pictures held over a ride cut down (HELD_OVER), the ledger's peak is the menus' side (MEASURED Dec 11, 2026,
+ * on bb6e0308 by `node src/app/doorways/picture-memory.mjs`: 297.8 of 300 megabytes), and a picture held `menus`
+ * counts whole in it. These two are cut far larger than any window draws them (MEASURED the same day by this
+ * script's `--where`: the Loadout's plinth at most at 0.604 of its cut, in the film's window; the wide red button
+ * of the last step of deleting a save at most at 0.609, on the stores' iPad) and are reduced once to their widest
+ * draw of every window, by the plan of their kind: a whole picture, a plate. Named by the file the plan reads.
+ * NOT NAMED, MY PICK (what was not proposed stays not built): the other pictures of the menus the measure finds
+ * drawn under their cut (panel.gold, the two nodes, field.text, button.dock, button.danger, the achievements'
+ * icons); and scroll.track, a track with a well's mask, which the plan leaves as it leaves every such track.
+ */
+export const HELD_FOR_MENUS = ['kit/plinth.webp', 'kit/button.danger.c.t1.webp'];
+export const BESIDE_THE_BASE = ['kit/badge.iron.png', ...HELD_OVER, ...HELD_FOR_MENUS];
 /**
  * THE PICTURES SHIPPED WITH A SHORT RUN (the megabytes of the base; the lead's ruling of Dec 6, 2026, 5:18 AM MT:
  * "yours by way (a), one picture a commit, red first, each after ONE sheet with the short cut beside the whole in
