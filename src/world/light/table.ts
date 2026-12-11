@@ -29,10 +29,14 @@
 //     figure standing on it, and the same cap for both.
 //
 // IT READS THE STATE AND CHANGES NOTHING IN IT; no clock, no random number: the same state and view give the
-// same table (tests/world/light/light.test.ts).
+// same table to a light that saw no tick before (tests/world/light/light.test.ts; rule 28 is the one memory).
 // THE PLAYER'S WORDS (`setWords`; game-plan/GAME-PLAN-settings.md): Effect brightness (l.34) dims a weapon's
 // light and nothing else; Flashing (l.36) `off` lays no weapon's light and `reduced` the look's share of it;
 // Graphics quality (l.41) `low` is the named fallback. The last two are PICKS of this seat.
+// THE ONE MEMORY (rule 28): where a look names `ease`, the light remembers the weapons' light of each cell of the
+// ground as its last picture laid it and the rules' tick of that picture, and lets a cell move by no more than
+// the look's share of its most a tick: a light rises, falls and follows, and does not flash. A light that saw no
+// tick before lays the picture of its state and view alone.
 // NOT HERE YET, said in the report: the lights of things that live in the scene's memory of events and not in
 // the state (a burst, a spark, a trace); a weapon's own colour of light (one warm light for all); a light of a
 // land's props.
@@ -222,6 +226,13 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
   let weapons = 0;
   /** The share of the weapons' light the player's words leave (1 with no word). */
   let share = 1;
+  /**
+   * THE LIGHT'S ONE MEMORY (rule 28): the weapons' light of each cell of the ground as the last picture laid it
+   * (held under the look's most, before the player's words), with the tick of the rules it was laid on (under
+   * nought before the first picture), the cell's side and the place of its first cell, in cells of the ground.
+   */
+  let was = new Float32Array(0), next = new Float32Array(0);
+  let wasTick = -1, wasCell = 0, wasCol0 = 0, wasRow0 = 0, wasCols = 0, wasRows = 0;
 
   /** The lights of this picture, from the state alone. */
   function read(state: State, look: LandLook): void {
@@ -280,7 +291,7 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
     }
   }
 
-  function fill(look: LandLook, v: Readonly<LightView>): void {
+  function fill(look: LandLook, v: Readonly<LightView>, tick: number): void {
     const cell = look.cellL;
     const x0 = (Math.floor((v.x - v.w / 2 - v.shakeL) / cell) - 1) * cell;
     const y0 = (Math.floor((v.y - v.h / 2 - v.shakeL) / cell) - 1) * cell;
@@ -297,13 +308,58 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
     sum.fill(0);
     let plain = true;
     let gc0 = cols, gc1 = -1, gr0 = rows, gr1 = -1;
+    const ease = look.ease;
+    if (!mapOn || ease === undefined) wasTick = -1;
     if (mapOn) {
       const strongest = look.meet === 'strongest';
+      /** Whether a cell holds light of a weapon that is listed no more (rule 28): the words are then taken though no weapon is read. */
+      let falling = false;
+      // RULE 28, between the weapons' lights and the player's words: the weapons' light of a cell of the
+      // ground moves from one tick of the rules to the next by no more than the look's share of its most, up
+      // and down, so no light of a weapon comes, goes or leaps in one step. A light that saw no tick before
+      // (its first picture, a tick earlier than its last: another run, or another cell's side) knows nothing
+      // of before and lays the picture of its state alone; so does a cell that was not in the last table.
+      // Where the step does not bite the sum is left as it is, to the byte.
+      const eased = (): void => {
+        if (ease === undefined) return;
+        const hz = settingNumber('sim_step_hz');
+        const fresh = wasTick < 0 || tick < wasTick || wasCell !== cell;
+        const ticks = fresh ? 0 : tick - wasTick;
+        const up = (ticks * look.most) / (Math.max(Math.round(ease.riseS * hz), 0) + 1);
+        const down = (ticks * look.most) / (Math.max(Math.round(ease.fallS * hz), 0) + 1);
+        const col0 = Math.round(x0 / cell), row0 = Math.round(y0 / cell);
+        if (next.length !== n * 3) next = new Float32Array(n * 3);
+        for (let r = 0; r < rows; r++) {
+          const pr = r + row0 - wasRow0;
+          for (let c = 0; c < cols; c++) {
+            const i = (r * cols + c) * 3;
+            const top = Math.max(sum[i]!, sum[i + 1]!, sum[i + 2]!);
+            const less = top > look.most ? look.most / top : 1;
+            const pc = c + col0 - wasCol0;
+            const known = !fresh && pr >= 0 && pr < wasRows && pc >= 0 && pc < wasCols;
+            const j = (pr * wasCols + pc) * 3;
+            let moved = false;
+            for (let k = 0; k < 3; k++) {
+              let value = Math.fround(sum[i + k]! * less);
+              if (known) {
+                const before = was[j + k]!, by = look.weapon.colour[k]!;
+                if (value > before + up * by) { value = Math.fround(before + up * by); moved = true; }
+                else if (value < before - down * by) { value = Math.fround(before - down * by); moved = true; }
+              }
+              next[i + k] = value;
+            }
+            if (moved) { sum[i] = next[i]!; sum[i + 1] = next[i + 1]!; sum[i + 2] = next[i + 2]!; falling = true; }
+          }
+        }
+        const hold = was;
+        was = next; next = hold;
+        wasTick = tick; wasCell = cell; wasCol0 = col0; wasRow0 = row0; wasCols = cols; wasRows = rows;
+      };
       // between the weapons' lights and the gems': the player's share of the weapons' light, as it would be
       // laid with no word (held under the look's most, the hue kept). With no word nothing is done here, and
       // the bytes are those of before.
       const worded = (): void => {
-        if (share === 1 || weapons === 0) return;
+        if (share === 1 || (weapons === 0 && !falling)) return;
         for (let i = 0; i < n; i++) {
           const top = Math.max(sum[i * 3]!, sum[i * 3 + 1]!, sum[i * 3 + 2]!);
           const by = (top > look.most ? look.most / top : 1) * share;
@@ -311,7 +367,7 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
         }
       };
       for (let at = 0; at <= spots.length; at++) {
-        if (at === weapons) worded();
+        if (at === weapons) { eased(); worded(); }
         if (at === spots.length) break;
         const spot = spots[at]!;
         const reach = spot.of.reachL, [bx0, by0, bx1, by1] = boxOf(spot.shape, reach);
@@ -400,7 +456,7 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
       mapOn = mapSet && quality !== QUALITY_LOW;
       read(state, look);
       cast(state, look, view);
-      fill(look, view);
+      fill(look, view, state.clock.tick);
       return true;
     },
     at(x, y, kind) {

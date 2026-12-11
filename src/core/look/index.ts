@@ -93,9 +93,10 @@ export interface LandLook {
   /**
    * How long a weapon's light takes to come and to go, in seconds of the rules (rule 28 of the light's tests):
    * a shape of a weapon is live from one tick of the rules to another, many for one tick alone, and a light
-   * that stands whole on that tick and is gone on the next is a flash over the ground about it. The light of a
-   * shape rises over `riseS` from the first tick the light sees it live and falls over `fallS` from the last.
-   * Absent: a light comes and goes with its shape, as before.
+   * that stands whole on that tick and is gone on the next is a flash over the ground about it. The weapons'
+   * light of a cell of the ground moves from one tick of the rules to the next by no more than the look's
+   * `most` over the ticks of `riseS` and one, upwards, and over the ticks of `fallS` and one, downwards: a
+   * light takes those times to come and to go. Absent: a light comes and goes with its shape, as before.
    */
   readonly ease?: { readonly riseS: number; readonly fallS: number };
 }
@@ -127,6 +128,12 @@ export interface LandLook {
  *  - reducedShare: PICK, the share the bodies' hit flash is laid at under Flashing reduced (src/world/bodies/
  *    plan.ts, HIT_LOOK.reducedAlpha, ruled in BUILD-47 and BUILD-49: "about a third of on's, never above
  *    half"); no line of the plan gives a share for a light.
+ *  - ease: PICK, mine (rule 28 of the light's tests; asked of the lead in FB39 of Dec 10, 2026, built on until
+ *    he says no). No line of the plan gives a light's times. The fall is the time the scene keeps the picture
+ *    of a short show on after its tick (src/scenes/level/kinds.ts l.1342, SHAPE_KEPT_S), so a thread's light
+ *    dies with its picture; the rise is the length of the plan's hit pulse (game-plan/GAME-PLAN-settings.md
+ *    l.96, "0.05 s local warm-white hit pulse"). To undo: this one line; the light then comes and goes with
+ *    its shape, as before.
  *  - shadow: THE THIRD WAY of the shadows' leaf (tests/world/light/proof/, "the coded shadow three ways on a
  *    crowd beside SC1"), the lead's fb41 of Dec 10, 2026, 6:35 PM MT: "YES, the third: the pool at the foot
  *    holds the body to the ground, and the thrown oval stays pale. A WORKING PICK, not approved". Its values
@@ -147,6 +154,7 @@ const LA1: LandLook = {
   shadow: { longR: 1.8, wideR: 1, offR: 0.8, ofContact: 1.2, pool: { wideR: 1.9, deepR: 0.85, ofContact: 2.4 }, together: { reachR: 1 } },
   cellL: 0.5,
   reducedShare: 0.35,
+  ease: { riseS: 0.05, fallS: 0.1 },
 };
 
 /** The presets, by the land's code as the levels name it (`LA1.1` is of `LA1`). A land not named here is not lit. */

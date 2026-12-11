@@ -83,22 +83,22 @@
 //      l.152 asks for the ground and the bodies NEAR the weapons). Where a look says `meet: 'strongest'`, the
 //      table of two lights is, cell by cell and channel by channel, the larger of the tables of each alone;
 //      a look that says nothing adds them, as before.
-//  28. A WEAPON'S LIGHT COMES AND GOES OVER THE LOOK'S TIMES, BY THE RULES' TICKS (MY FAULT, found on Dec 10,
-//      2026, 9:35 PM MT by the first reading of the light IN TIME: until then it was judged on stills alone.
-//      MEASURED on replays/la1-1-death.json, wide, every step: of the 2,049 shapes the light saw live, 653
-//      were live for ONE tick (a thread, a burst: a show of the rules, whose picture the scene keeps on a
+//  28. A WEAPON'S LIGHT COMES, GOES AND MOVES OVER THE LOOK'S TIMES, BY THE RULES' TICKS (MY FAULT, found on
+//      Dec 10, 2026, 9:35 PM MT by the first reading of the light IN TIME: until then it was judged on stills
+//      alone. MEASURED on replays/la1-1-death.json, wide, every step: of the 2,049 shapes the light saw live,
+//      653 were live for ONE tick (a thread, a burst: a show of the rules, whose picture the scene keeps on a
 //      short time after its tick, src/scenes/level/kinds.ts SHAPE_KEPT_S) and 418 for nine (a swing); the
-//      light stood whole on the first tick and was gone on the tick after the last, so near the knight the
-//      ground's glow jumped by a third of its most and more from one step to the next some five times a
-//      second). Where a look names `ease`, the light of a shape rises from the first tick the light sees it
-//      live, by one share of `riseS` a tick, and falls from the last tick it saw it, where it last lay, by one
-//      share of `fallS` a tick: no light of a weapon comes or goes in one step. The light's memory is of the
-//      rules' ticks alone (no wall clock: under a hand it stands as the world does), so the same ticks seen
-//      give the same light. A light that has seen no tick before (its first picture, or a tick earlier than
-//      its last: another run) knows no beginning and lays every live shape whole, as before: a still laid by
-//      a fresh light is the light at rest. A look that names no `ease` is laid as before. This is the one
-//      thing rule 23 gives way to: what was laid before does not move a picture, what was SEEN before of the
-//      weapons' shapes does.
+//      light stood whole on the first tick and was gone on the tick after the last, so the ground's glow
+//      about the knight flashed some five times a second). Where a look names `ease`, the weapons' light of
+//      a cell of the ground moves from one tick of the rules to the next by no more than the look's most over
+//      the ticks of `riseS` and one, upwards, and over the ticks of `fallS` and one, downwards (each channel
+//      by the weapon's colour): a light takes those times to come and to go, and one that leaps or sweeps is
+//      followed. The light's one memory is its last picture's light and that picture's tick of the rules (no
+//      wall clock: on the same tick, under a hand, it stands as the world does), so the same ticks seen give
+//      the same light. A light that saw no tick before (its first picture, or a tick earlier than its last:
+//      another run) lays the picture of its state alone, as before: a still laid by a fresh light is the
+//      light at rest. A look that names no `ease` is laid as before. This is the one thing rule 23 gives way
+//      to: what was laid before moves no picture but by the weapons' light of the tick before.
 // THE PLAYER'S WORDS (game-plan/GAME-PLAN-settings.md; handed to the light by `setWords`, each for itself, as the
 // scene hands them to its painters; null or absent is the setting's own start):
 //  13. `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming ...
@@ -419,8 +419,11 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     const sim = bed();
     const own = landLook(levelId(sim.state.meta.level))!;
     // one light, three pictures of one state: the weapon's reach as the look has it, a part of it, then far wider
+    // (the rule is not about time: the bed's look names no times, BY NAME, so that three pictures of one tick
+    // of the rules may differ; with the look's times the light of one tick stands, rule 28)
     let reach = 1;
-    const light = createLevelLight(() => ({ ...own, ambient: [1, 1, 1], grade: [1, 1, 1], weapon: { ...own.weapon, reachL: own.weapon.reachL * reach } }));
+    const { ease: _times, ...still } = own;
+    const light = createLevelLight(() => ({ ...still, ambient: [1, 1, 1], grade: [1, 1, 1], weapon: { ...still.weapon, reachL: still.weapon.reachL * reach } }));
     const mapQuad = light.node.children[1]!, glowQuad = light.node.children[2]!;
     const boxes: string[] = [];
     for (const [share, w, h] of [[1, 1920, 1080], [0.25, 1920, 1080], [4, 1179, 2556]] as const) {
@@ -571,7 +574,8 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     // the bed's own second light: the same live shape once more, half its light's reach to the side
     const by = look.weapon.reachL / 2;
     const shape = one.shape.kind === 'capsule' ? { ...one.shape, x0: one.shape.x0 + by, x1: one.shape.x1 + by } : { ...one.shape, x: one.shape.x + by };
-    const two = { ...one, shape } as typeof one;
+    // with an id of its own, as every shape of the rules has (the light remembers a shape by it: rule 28)
+    const two = { ...one, id: one.id + 1, shape } as typeof one;
     const of = (l: LandLook, shapes: State['shapes']): number[] => {
       const t = createLightTable(() => l);
       t.begin({ ...state, shapes }, view);
@@ -836,7 +840,7 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     }, RIDE_MS);
   });
 
-  it('a weapon\'s light comes and goes over the look\'s times, by the rules\' ticks: no step holds the whole of it at once; a light that saw no tick before lays it whole; a look with no times, as before', () => {
+  it('a weapon\'s light comes and goes over the look\'s times, by the rules\' ticks: no tick moves a place by more than the look\'s share of its most; a light that saw no tick before lays the picture of its state alone; a look with no times, as before', () => {
     const sim = bed();
     const own = landLook(levelId(sim.state.meta.level))!;
     expect(own.ease, 'the first land\'s look names the times of a weapon\'s light').toBeDefined();
@@ -844,6 +848,7 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     const rise = Math.round(own.ease!.riseS * hz), fall = Math.round(own.ease!.fallS * hz);
     expect(rise, 'the rise, in ticks').toBeGreaterThan(0);
     expect(fall, 'the fall, in ticks').toBeGreaterThan(0);
+    const look = dusk(levelId(sim.state.meta.level))!;
     const live = sim.state.shapes.find((s) => s.phase === 'live')!;
     const m = middleOf(live.shape);
     const t0 = sim.state.clock.tick;
@@ -858,21 +863,23 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     type Table = ReturnType<typeof createLightTable>;
     const value = (table: Table, s: State): number => { table.begin(s, view); return luma(table.mapAt(m.x, m.y)); };
     const plain = (level: string): LandLook | null => {
-      const look = dusk(level);
-      if (look === null) return null;
-      const { ease: _none, ...rest } = look;
+      const l = dusk(level);
+      if (l === null) return null;
+      const { ease: _none, ...rest } = l;
       return rest;
     };
     const dark = value(createLightTable(dusk), at(t0, false));
-    // a light that saw no tick before lays the shape whole: the bytes of a look with no times
+    // a light that saw no tick before lays the picture of its state alone: the bytes of a look with no times
     const fresh = createLightTable(dusk), before = createLightTable(plain);
     const whole = value(fresh, at(t0, true));
     expect(value(before, at(t0, true))).toBe(whole);
     expect([...fresh.bytes()]).toEqual([...before.bytes()]);
-    expect(whole, 'the shape lights its place').toBeGreaterThan(dark);
+    // the most a tick moves a place, as the sum of its three bytes: the look's most over the ticks and one, each channel by the weapon's colour and the grade
+    const full = look.weapon.colour.reduce((a, c, k) => a + c * look.grade[k]!, 0) * look.most * 255;
+    const up = full / (rise + 1), down = full / (fall + 1);
     // the rounding of three channels of a byte each: the bed's own slack
     const SLACK = 3;
-    const share = (k: number, of: number): number => Math.min(Math.max(k / (of + 1), 0), 1);
+    expect(whole - dark, 'the bed bites: the shape\'s light at its middle is more than two ticks\' rise').toBeGreaterThan(2 * Math.max(up, down) + SLACK);
     // a light that saw the tick before: the shape comes, stands, and goes
     const table = createLightTable(dusk);
     expect(value(table, at(t0 - 1, false))).toBe(dark);
@@ -880,36 +887,57 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     const seen: number[] = [dark];
     for (let k = 0; k < life; k++) {
       const v = value(table, at(t0 + k, true));
-      expect(Math.abs(v - (dark + (whole - dark) * share(k + 1, rise))), `tick ${k} of its life: ${v} of ${whole} over ${dark}`).toBeLessThanOrEqual(SLACK);
+      expect(v, `tick ${k} of its life: no more than the rise of ${k + 1} ticks`).toBeLessThanOrEqual(dark + Math.min(whole - dark, (k + 1) * up) + SLACK);
+      expect(v, `tick ${k} of its life: no darker than the tick before`).toBeGreaterThanOrEqual(seen[seen.length - 1]!);
       seen.push(v);
     }
+    expect(seen[1]!, 'on its first tick: lit').toBeGreaterThan(dark);
     expect(seen[1]!, 'on its first tick: under the whole').toBeLessThan(whole - SLACK);
-    expect(seen[life]!, 'risen').toBe(whole);
+    expect(seen[rise + 1]!, 'risen after the look\'s time').toBe(whole);
+    // on the same tick, under a hand: it stands as the world does
+    const stood = createLightTable(dusk);
+    value(stood, at(t0 - 1, false));
+    const first = value(stood, at(t0, true));
+    expect(value(stood, at(t0, true)), 'the same tick twice: the same light').toBe(first);
+    expect([...stood.bytes()]).toEqual((() => { const again = createLightTable(dusk); value(again, at(t0 - 1, false)); value(again, at(t0, true)); return [...again.bytes()]; })());
+    expect(value(stood, at(t0, false)), 'the shape gone on the same tick: the light stands').toBe(first);
     for (let k = 1; k <= fall + 2; k++) {
       const v = value(table, at(t0 + life - 1 + k, false));
-      expect(Math.abs(v - (dark + (whole - dark) * (1 - share(k, fall)))), `tick ${k} after its last: ${v} of ${whole} over ${dark}`).toBeLessThanOrEqual(SLACK);
+      expect(v, `tick ${k} after its last: no less than the fall of ${k} ticks leaves`).toBeGreaterThanOrEqual(dark + Math.max(whole - dark - k * down, 0) - SLACK);
+      expect(v, `tick ${k} after its last: no brighter than the tick before`).toBeLessThanOrEqual(seen[seen.length - 1]!);
       seen.push(v);
     }
     expect(seen[life + 1]!, 'on the tick after its last: not gone').toBeGreaterThan(dark + SLACK);
-    expect(seen[seen.length - 1]!, 'gone').toBe(dark);
+    expect(seen[life + fall + 1]!, 'gone after the look\'s time').toBe(dark);
     expect(table.facts().lights, 'and counted no more').toBe(0);
-    // no step holds the whole of it
-    const most = (whole - dark) / (Math.min(rise, fall) + 1) + SLACK;
-    for (let k = 1; k < seen.length; k++) expect(Math.abs(seen[k]! - seen[k - 1]!), `step ${k}`).toBeLessThanOrEqual(most);
-    // a show of one tick: its share of one tick's rise, then its fall from there
+    expect([...table.bytes()], 'and the table is that of a light that never saw the shape').toEqual((() => { const never = createLightTable(dusk); never.begin(at(t0 + life + fall + 1, false), view); return [...never.bytes()]; })());
+    // no tick moves the place by more than the look's share
+    for (let k = 1; k < seen.length; k++) {
+      const by = seen[k]! - seen[k - 1]!;
+      expect(by, `step ${k}, upwards`).toBeLessThanOrEqual(up + SLACK);
+      expect(-by, `step ${k}, downwards`).toBeLessThanOrEqual(down + SLACK);
+    }
+    // a show of one tick: one tick's rise, then its fall from there
     const show = createLightTable(dusk);
     value(show, at(t0 - 1, false));
     const flash = value(show, at(t0, true));
     expect(flash).toBeGreaterThan(dark);
-    expect(flash).toBeLessThanOrEqual(dark + (whole - dark) / (rise + 1) + SLACK);
+    expect(flash).toBeLessThanOrEqual(dark + up + SLACK);
     const after = value(show, at(t0 + 1, false));
     expect(after).toBeLessThanOrEqual(flash);
-    // the same tick twice: the same light
-    const twice = createLightTable(dusk);
-    value(twice, at(t0 - 1, false));
-    const first = value(twice, at(t0, true)), again = value(twice, at(t0, true));
-    expect(again).toBe(first);
-    // a tick earlier than its last: another run; it knows no beginning and lays the shape whole
+    expect(after).toBeGreaterThanOrEqual(Math.max(flash - down, dark) - SLACK);
+    // a picture two ticks after the last: the rise of two ticks
+    const skips = createLightTable(dusk);
+    value(skips, at(t0 - 1, false));
+    const two = value(skips, at(t0 + 1, true));
+    expect(two).toBeGreaterThan(dark + up + SLACK);
+    expect(two).toBeLessThanOrEqual(dark + 2 * up + SLACK);
+    // under Flashing off a light that falls is not laid, and the table is plain
+    const off = createLightTable(dusk);
+    value(off, at(t0 - 1, true));
+    off.setWords({ flashing: 'off' });
+    expect(value(off, at(t0, false)), 'Flashing off: nothing of a falling light').toBe(dark);
+    // a tick earlier than its last: another run; it lays the picture of its state alone
     expect(value(table, at(t0 - 2, true))).toBe(whole);
   }, RIDE_MS);
 

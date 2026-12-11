@@ -42,6 +42,14 @@
 //      (the first land's, rule 21): a gem's light is not the word's to take, and where gems light the two
 //      rules of the share are not held here. The test bites: looks are counted where the way of before the
 //      cure (the share taken from each weapon's own light) lays another table than this one.
+//   i. THE LIGHT IN TIME (rule 28 of light.test.ts), at EVERY step of the ride and not at the looks alone: a
+//      table of the land's own look is begun on every step, over the view as the rules hold it. From one step
+//      to the next no cell of the ground that lies in both tables moves, in the map or in the glow, by more
+//      than the look's most over its times (each channel by the weapon's colour and the grade; the glow by
+//      the look's share of it), times the ticks of the rules between the two, within the rounding of a byte;
+//      and on a step that is no tick of the rules (a hand, a chest) no cell moves at all. The test bites:
+//      looks are counted where this table is not that of a light that saw no tick before (the light as it
+//      was before the rule: whole on a shape's first tick, gone after its last).
 //   And the test bites: lights, shadows and a shake are seen on the ride.
 // NOT HELD HERE, said so: no picture is drawn (PixiJS under Node lays no canvas); the scene's own door is not
 // ridden (it is not on main); the looks between two samples are not read. `LIGHT_RIDES=all` rides four rides
@@ -56,7 +64,7 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { landLook } from '../../../src/core/look/index';
 import { lineColour, lineNumber } from '../../../src/world/bodies/plan';
-import { AFTER_LIGHT, WHITE, createLightTable } from '../../../src/world/light/table';
+import { AFTER_LIGHT, WHITE, createLightTable, viewOfState } from '../../../src/world/light/table';
 import type { LightView } from '../../../src/world/light/table';
 import { windowPx } from '../../scenes/level/run';
 import { storedRide } from '../../scenes/level/stored-ride';
@@ -100,6 +108,10 @@ interface Ridden {
   met: number;
   unlit: number;
   gemsLight: boolean;
+  /** i. The looks where the light in time is not the light of a table that saw no tick before; the largest move of a cell's glow in one tick, of 255. */
+  eased: number;
+  moved: number;
+  timed: boolean;
 }
 
 function ride(path: string): Ridden {
@@ -132,7 +144,15 @@ function ride(path: string): Ridden {
       return { ...w, table, before: createLightTable((level) => { const l = landLook(level); return l === null ? null : { ...l, weapon: { ...l.weapon, gain: l.weapon.gain * w.share } }; }) };
     });
   const gemsLight = look.gem.gain > 0 && look.gem.reachL > 0;
-  const out: Ridden = { steps: 0, looks: 0, faults: [], lights: 0, shadows: 0, shaken: 0, pictures: 0, sizes: new Set(), storedAs: [], madeAs: [], bitten: 0, met: 0, unlit: 0, gemsLight };
+  const out: Ridden = { steps: 0, looks: 0, faults: [], lights: 0, shadows: 0, shaken: 0, pictures: 0, sizes: new Set(), storedAs: [], madeAs: [], bitten: 0, met: 0, unlit: 0, gemsLight, eased: 0, moved: 0, timed: look.ease !== undefined };
+  // i. the light in time: a table begun on every step; the most a tick moves a cell, by the channel, as bytes
+  const timed = createLightTable();
+  const hz = settingNumber('sim_step_hz');
+  const perTick = (s: number): number[] => look.weapon.colour.map((c, k) => (look.most * c * look.grade[k]! * 255) / (Math.round(s * hz) + 1));
+  const up = look.ease ? perTick(look.ease.riseS) : [], down = look.ease ? perTick(look.ease.fallS) : [];
+  /** The rounding of a byte on each side of a step, and of the sums: the test's own slack. */
+  const ROUND = 1.01;
+  let was: { tick: number; col0: number; row0: number; cols: number; rows: number; map: Uint8Array; glow: Uint8Array } | null = null;
   const fault = (n: number, what: string): void => { if (out.faults.length < 40) out.faults.push(`step ${n}: ${what}`); };
   let sources: unknown[] = [], asked = '';
   // The loop is bound by the ride's own length.
@@ -140,6 +160,44 @@ function ride(path: string): Ridden {
     const report = sim.step(inputsAt(sim.state.run.gateTick));
     model.tick(sim.state, report.events);
     out.steps++;
+    if (look.ease !== undefined) {
+      const tv = viewOfState(sim.state, win.width, win.height);
+      timed.begin(sim.state, tv);
+      const tf = timed.facts(), map = timed.bytes(), glow = timed.glow(), tick = sim.state.clock.tick;
+      const col0 = Math.round(tf.x0 / tf.cellL), row0 = Math.round(tf.y0 / tf.cellL);
+      if (was !== null && tick >= was.tick) {
+        const ticks = tick - was.tick;
+        let worst = '';
+        for (let r = 0; r < tf.rows && worst === ''; r++) {
+          const pr = r + row0 - was.row0;
+          if (pr < 0 || pr >= was.rows) continue;
+          for (let c = 0; c < tf.cols && worst === ''; c++) {
+            const pc = c + col0 - was.col0;
+            if (pc < 0 || pc >= was.cols) continue;
+            for (let k = 0; k < 3; k++) {
+              const i = (r * tf.cols + c) * 4 + k, j = (pr * was.cols + pc) * 4 + k;
+              const byMap = map[i]! - was.map[j]!, byGlow = glow[i]! - was.glow[j]!;
+              if (ticks === 1 && Math.abs(byGlow) > out.moved) out.moved = Math.abs(byGlow);
+              if (ticks === 0 ? byMap !== 0 || byGlow !== 0
+                : byMap > up[k]! * ticks + ROUND || -byMap > down[k]! * ticks + ROUND || byGlow > up[k]! * look.glow * ticks + ROUND || -byGlow > down[k]! * look.glow * ticks + ROUND) {
+                worst = `in ${ticks} ticks of the rules a cell's channel ${k} moved by ${byMap} in the map and ${byGlow} in the glow (the most a tick: up ${up[k]!.toFixed(2)}, down ${down[k]!.toFixed(2)}; the glow's share ${look.glow})`;
+              }
+            }
+          }
+        }
+        if (worst !== '') fault(n, worst);
+      }
+      was = { tick, col0, row0, cols: tf.cols, rows: tf.rows, map: map.slice(), glow: glow.slice() };
+      if (n % every === 0) {
+        // the bite: a light that saw no tick before lays another table of this state and view
+        const never = createLightTable();
+        never.begin(sim.state, tv);
+        const ng = never.glow(), nb = never.bytes();
+        let other = false;
+        for (let i = 0; i < glow.length && !other; i++) if (glow[i] !== ng[i] || map[i] !== nb[i]) other = true;
+        if (other) out.eased++;
+      }
+    }
     if (n % every !== 0) continue;
     out.looks++;
     const state = sim.state;
@@ -236,7 +294,7 @@ function ride(path: string): Ridden {
   // g. the ride is the ride as stored
   out.storedAs = file.checkpoints.map((c) => `${c.gateTick} ${c.hash}`);
   out.madeAs = sim.state.log.checkpoints.map((c) => `${c.gateTick} ${c.hash}`);
-  if (TALLY) console.log(`${path}: ${out.steps} steps, ${out.looks} looks; the most lights at once ${out.lights}, the most shadows ${out.shadows}; ${out.shaken} looks with a shake; ${out.pictures} times a new picture, the sizes asked ${[...out.sizes].join(', ')}; ${out.madeAs.length} checkpoints; ${out.met} looks with two lights or more, ${out.unlit} with none; ${out.bitten} looks where a word's table is not that of the way before rule 27's cure; ${out.faults.length} faults`);
+  if (TALLY) console.log(`${path}: ${out.steps} steps, ${out.looks} looks; the most lights at once ${out.lights}, the most shadows ${out.shadows}; ${out.shaken} looks with a shake; ${out.pictures} times a new picture, the sizes asked ${[...out.sizes].join(', ')}; ${out.madeAs.length} checkpoints; ${out.met} looks with two lights or more, ${out.unlit} with none; ${out.bitten} looks where a word's table is not that of the way before rule 27's cure; ${out.eased} looks where the light in time is not a fresh light's, the most a cell's glow moved in one tick ${out.moved} of 255; ${out.faults.length} faults`);
   return out;
 }
 
@@ -250,6 +308,8 @@ function judge(r: Ridden): void {
   expect(r.shaken, 'a shake was seen').toBeGreaterThan(0);
   // h. on a land whose gems give no light, the lights stood at the look's most on some look: the cure of rule 27 is ridden
   if (!r.gemsLight) expect(r.bitten, 'looks where the way before the cure lays another table').toBeGreaterThan(0);
+  // i. where the look names its times, the rule of the light in time bit on some look
+  if (r.timed) expect(r.eased, 'looks where the light in time is not the light of a table that saw no tick before').toBeGreaterThan(0);
   // c. at most one making of pictures for each size the ride asked
   expect(r.pictures, 'the times a new picture was made, against the sizes the ride asked').toBeLessThanOrEqual(r.sizes.size);
 }
