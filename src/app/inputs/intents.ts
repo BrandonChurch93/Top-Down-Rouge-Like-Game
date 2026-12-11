@@ -752,14 +752,28 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // Store, the World Map, the Land view, the Loadout and the Settings as Back does, and `P` on Main led to
       // the Title. With no ride held the Pause's word is nothing (Esc says Back there: ./keyboard); on the Title
       // and on Main the controller's `Menu` still opens the Settings (`settings`, above).
-      // PICK: "outside a ride" is read as no ride held (`core.state()`): the Settings opened from a Pause, the
-      // view of a stopped ride (tests/app/ride-fault.test.ts) and the screens after a ride take the Pause's word
-      // as they did. To undo: this line out.
+      // PICK, ENDED BUT FOR THE PLATE: "outside a ride" was read as no ride held (`core.state()`), so the
+      // Settings opened from a Pause and the screens after a ride took the Pause's word as they did. The lead's
+      // ruling fr7zw of Dec 11, 2026, 12:41 PM MT, (2), ends that (floor reader 7's red
+      // tests/app/pause-key-is-no-back-after-a-ride.test.ts, the keeper's row O3166; the screens app builder's
+      // yes of Dec 11, 2026, 12:56 PM MT): "on Victory, Defeat, the Mount reveal, the Ending, the Credits and
+      // on the Forge opened from them, P and Menu do nothing ... P and Menu are a road back ONLY in the Pause
+      // and its Leave and Restart confirms (l.288) ... on the Settings opened from a Pause, P and Menu do
+      // nothing (l.297 names Esc and B alone; a working pick by the rows letter). The plate of a stopped ride
+      // keeps its own rule and is not touched". So the Pause's word is nothing too where the ride held has
+      // ended (`run.end`: the Victory, the Defeat and every screen opened from them) and on a screen over a
+      // Pause (`run.pause`, the Pause and its prompts being answered above: the Settings opened from it, and
+      // the Credits and Remap keys those Settings open; PICK, the ruling names the Settings alone: to undo,
+      // `screen.id === SETTINGS` in the place of `run.pause !== null`). It is left as it was on the plate of a
+      // stopped ride (`core.halted()`: tests/app/ride-fault.test.ts, "the one action is reached by every input
+      // the game takes") and on a hand, where it ends a tool's pick step and cancels the Banish confirm as
+      // Back does (tests/app/hand-back.test.ts). To undo the whole: the bracket after `core.state() === null`
+      // out.
       // The wait for a land is such a screen too (no ride is held yet): the pick that kept the Pause's word as
       // a way back there, while the page said it for the phone's Back (tests/app/wait-back.test.ts), went out
       // with that word of the page (the lead's ruling fr7w; the screens app builder's word of Dec 11, 2026,
       // 2:58 AM MT: "your pick of the wait and wait-back's pause are yours to settle in the same head").
-      if (intent.kind === 'pause' && core.state() === null) return 'none';
+      if (intent.kind === 'pause' && (core.state() === null || (!core.halted() && (core.state()!.run.end !== null || core.state()!.run.pause !== null)))) return 'none';
       // BACK ON THE DISCARD RUN CONFIRM CANCELS IT, AND THE PANEL STANDS (exact rules I4,
       // game-plan/GAME-PLAN-exact-rules.md l.147: "On a menu press once to close the deepest open detail first";
       // its table: "Discard run confirm | Resume panel of a run this build cannot read | Cancels and keeps the
