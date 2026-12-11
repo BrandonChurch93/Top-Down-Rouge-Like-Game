@@ -42,6 +42,44 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 226, 9:31 PM MT, Dec 10: ROW O2828's SIXTH SUM (the sweep's slice) JUDGED AND HELD BY A TEST FILE. NO PAINTER IS CHANGED.
+
+Clock read: 9:31:37 PM MT. The step is the lead's pm207 ("each a short step of its own").
+
+WHAT: one new file, `tests/world/marks/sweep-slice.test.ts`, 4 rows. Nothing of src changes.
+- Row 1: SWEEP.sliceRad and RING_MADE.stepRad are one number (the words of numbers.ts: "another use, the same fineness").
+- Row 2: with no strip grown outside the card, the whole fan is laid in slices alike, side by side, none wider than the number, as few as it allows.
+- Row 3: with a strip grown (0.02 L and 0.08 L) no slice is wider, and the grown ring wears as many slices as the inner one.
+- Row 4: at shares of the tell the whole slices end at or before the edge, and are no more than at the end.
+
+MY JUDGEMENT OF THE NUMBER (it stands in the file's head too): a whole slice is a made round shape, so its size moves no outline. The slice the edge stands in has a straight far side; it stands off the round by at most r x (1 / cos(slice) - 1), 0.0021 of the reach, half a point on a fan of 2.5 L at 96 points to the L. A wider slice lays fewer parts. So the number is a fineness and its measure is the step of a made round.
+
+MEASURED
+- First run: 3 passed, 1 FAILED (row 3: 62 slices counted where 64 parts were laid). Second run with limits.test.ts: 171 passed (prints `out/work/marks/a32/s1.log`, `s2.log`).
+- Three wrong numbers tried in shadow s6, each alone: PI x 48 fails 3 rows; PI / 96 fails 1 (row 1); PI / 24 fails 1 (row 1). numbers.ts put back and compared the same; 4 pass after.
+- `tsc --noEmit` 0, no line (`out/work/marks/a32/s-tsc.log`).
+- NOT RUN: THE LIST, the skips check, the build. Reason: a test file alone, and the sweep rides beside (as the journal commit of 5:56 PM).
+
+STATED, NOT MEASURED: the 0.0021 and the half point are reckoned from the sum, not read off a picture.
+
+UNKNOWN: whether a narrower or a wider slice shows to the eye at all; no picture of another slice size was made.
+
+PICKS
+- PICK 183: the second pass of wall-cut.ts asks only the two files that mean it first, `paint-cut.test.ts` and `cut-weight.test.ts`. Reason: all slow tests cost 682 s a copy over 653 copies. The other slow tests are asked only of what is left. To undo: run the `heavy` pass without TESTS.
+- PICK 184: the sixth sum is held as one number with RING_MADE.stepRad, not as a figure of its own. Reason: the words of numbers.ts name that measure, and edge-fade-ring-pixels.test.ts holds stepRad against the made shapes. To undo: drop row 1.
+
+MY OWN FAULTS
+- Row 3 was red at its first run by my own miss: I had not counted the two halves of the round apex, which lie about the apex as broad as the strip. The row now counts them (2 where the fan is narrower than a half turn) and bounds only the slices.
+- Rows 2 and 3 read the same constant the painter reads; a changed sum alone turns only row 1 red. Said in the file's head.
+
+LOOKED AT: sweep.ts (`slices`, `fillTo`), numbers.ts (SWEEP, RING_MADE), the three shadow runs. NOT LOOKED AT: any picture; the seventh sum (the broad entry line's share, its flag false).
+
+THE SWEEP (beside, since 9:24 PM on the merged tree): status.ts first pass 751 of 850 rows; wall-cut.ts two-file second pass 25 rows (since 9:25 PM). Not judged yet.
+
+OWED: O2828 held in all six sums on this head (the keeper told); O2829 next; O2707 after the sweep. join-t65 stands until the landing builder's word. A row asked of the keeper for boss-row-rides.json (capture-e's ride la1-5-none-seed-20261202-wide stored anew).
+
+MAILS READ since MARKS 225: none new.
+
 ## MARKS 225, 9:20 PM MT, Dec 10: ROW O2830 CURED UNDER FLOOR READER 3'S TEST; THE GUST'S ROOM (a test file after the sweep of gust.ts); ONE MERGE OF MAIN caf5e0f3
 
 WHAT STANDS, in the order of the commits:
