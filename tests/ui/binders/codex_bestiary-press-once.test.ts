@@ -34,7 +34,7 @@ describe('a press on the Bestiary, asked again', () => {
   const view = shownView();
   const met = bodyIds().filter((id) => view.met.includes(id)).map((id) => controlOf(`${TILE}${nameOf(id)}`));
   const unmet = bodyIds().filter((id) => !view.met.includes(id)).map((id) => controlOf(`${TILE}${UNMET}${id}`));
-  const chips = [...new Set(bodyIds().map(landOf))].map((land) => controlOf(`${CHIP}${nameOf(land)}`));
+  const chips = [...new Set(bodyIds().map(landOf))].filter((land): land is string => land !== null).map((land) => controlOf(`${CHIP}${nameOf(land)}`));
 
   it('the watch sees a name turned into a control\'s id', () => {
     expect(turned(() => { controlOf(`${TILE}${TILE}`); })).toBeGreaterThan(0);
