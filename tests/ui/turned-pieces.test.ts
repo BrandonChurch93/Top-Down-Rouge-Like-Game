@@ -36,8 +36,14 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * Counted anew by G2 on Dec 8, 2026 with the build's own 24 files of the Land view's open and cleared level that
  * holds a weapon (the lead's ruling of 5:56 AM MT; `land_view` in CARRY.json's `build`): they hold 452 more (the
  * dashes of the land's way, as the planning's 36 do), none with children.
+ * Counted anew by G2 on Dec 10, 2026 with the planning's twelve files of the choice of many changes in the carry
+ * (`choice_many_scrolling` of `evolve_fuse_choice`; LEAD-RULINGS.md LR360, the lead's line of 1:08 AM MT): they
+ * hold 36 more (the four corner tiles of the field in nine files), none with children.
+ * Counted anew by G2 on Dec 10, 2026 with the build's own 72 files of Main with the NEW badge over STORE (the
+ * keeper's row O2418, LEAD-RULINGS.md LR430 (2); `main_menu` in CARRY.json's `build`): they hold 24 more (the
+ * pointer of the lock tooltip where it stands turned, as their twins without the badge do), none with children.
  */
-const TURNED = 4279;
+const TURNED = 4339;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

@@ -361,7 +361,7 @@ menus	assets/ui/kit/portrait.mount_sabre_cat.webp	170	170	115600	39610
 menus	assets/ui/kit/portrait.mount_war_bear.webp	209	209	174724	43464
 menus	assets/ui/kit/portrait.mount_war_wolf.webp	184	184	135424	42268
 menus	assets/ui/kit/portrait.mount_wingless_drake.webp	238	238	226576	51986
-menus	assets/ui/kit/ribbon.card.webp	555	108	239760	21686
+base	assets/ui/kit/ribbon.card.png	555	108	239760	0
 over	assets/ui/kit/ring.medallion.webp	411	375	616500	68484
 base	assets/ui/kit/scroll.thumb.png	36	127	18288	0
 menus	assets/ui/kit/scroll.track.rim.webp	206	538	443312	36330
@@ -409,10 +409,10 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # window	ipad	1 files	12.6 MB	counted: the heaviest
 # window	sideways_phone	1 files	7.7 MB	in no sum
 # window	upright_phone	1 files	7.7 MB	in no sum
-# sum	base	128 files	81.9 MB
+# sum	base	129 files	82.1 MB
 # sum	over	41 files	22.3 MB
 # sum	asked	74 files	37.6 MB
-# sum	menus	99 files	102.6 MB
+# sum	menus	98 files	102.3 MB
 # sum	LA1	34 files	186.8 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
@@ -426,11 +426,11 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # level	LA5	LA5.1	8.0 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 19.9 MB whole
 # level	LA7	LA7.1	7.6 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 20.6 MB whole
 # level	LA8	LA8.2	7.9 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 21.2 MB whole
-# kept	the files of the menus, as fetched	102 files	13.6 MB
+# kept	the files of the menus, as fetched	101 files	13.6 MB
 # kept	the files marked over, as fetched	41 files	2.3 MB
 # kept	the files marked asked, as fetched	74 files	3.7 MB
 # page	the textures the page makes itself, as the played check measured them (pipeline/PICTURE-MEMORY.page.json)	with the menus shown 27.8 MB (ipad)	in a ride 9.4 MB (ipad)
-# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10	298.4 MB	of 300 MB
+# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10	298.6 MB	of 300 MB
 # played	what a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 119.0 MB at pause/pause_build, ipad 127.3 MB at chest/chest_open, phoneUpright 127.1 MB at chest/chest_lands, phoneSideways 127.7 MB at pause/pause_build	NOT COUNTED: the canvas's own buffers, the browser's (wide 1920 by 1080 px, 8.3 MB a buffer, ipad 2048 by 1536 px, 12.6 MB a buffer, phoneUpright 1179 by 2556 px, 12.1 MB a buffer, phoneSideways 2556 by 1179 px, 12.1 MB a buffer, at 4 bytes a pixel; how many of them the browser holds is UNKNOWN)
 # played	judged: ipad 127.3 MB beside its land, with the heaviest land (LA1, its heaviest level LA1.10, 127.5 MB)	254.8 MB	of the tripwire of 290 MB
 # forecast	LA1	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.899 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
@@ -484,7 +484,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 107.1 to 108.0 MB	with the flash made at the draw 102.0 to 102.9 MB
 # forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 112.0 to 112.8 MB	with the flash made at the draw 106.8 to 107.7 MB
 # forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 134.0 to 134.9 MB	with the flash made at the draw 128.9 to 129.8 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 170.9 MB this ledger counts beside a land	304.9 to 305.8 MB of 300 MB	with the flash made at the draw 299.7 to 300.6 MB of 300 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 171.1 MB this ledger counts beside a land	305.1 to 306.0 MB of 300 MB	with the flash made at the draw 300.0 to 300.8 MB of 300 MB
 # forecast	LA1	FORECAST	the heaviest level, 10, beside the 127.3 MB the played ride held beside its land (ipad)	261.3 to 262.2 MB of the tripwire of 290 MB	with the flash made at the draw 256.2 to 257.0 MB of the tripwire of 290 MB
 # forecast	LA4	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.904 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA4	MEASURED	ground		0 frames	0.0 MB
@@ -536,7 +536,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA4	FORECAST	level 8	the land's own pack and Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller
 # forecast	LA4	FORECAST	level 9	the land's own pack and Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals
 # forecast	LA4	FORECAST	level 10	the land's own pack and Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust
-# forecast	LA4	FORECAST	the heaviest level, 4, beside the 170.9 MB this ledger counts beside a land	179.8 MB of 300 MB	with the flash made at the draw 179.8 MB of 300 MB
+# forecast	LA4	FORECAST	the heaviest level, 4, beside the 171.1 MB this ledger counts beside a land	180.0 MB of 300 MB	with the flash made at the draw 180.0 MB of 300 MB
 # forecast	LA4	FORECAST	the heaviest level, 4, beside the 127.3 MB the played ride held beside its land (ipad)	136.2 MB of the tripwire of 290 MB	with the flash made at the draw 136.2 MB of the tripwire of 290 MB
 # forecast	LA5	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.901 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA5	MEASURED	ground		0 frames	0.0 MB
@@ -588,7 +588,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA5	FORECAST	level 8	the land's own pack and Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch
 # forecast	LA5	FORECAST	level 9	the land's own pack and Mammoth Bull, Frostbow Draugr, Icebound Mortarman	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Mammoth Bull, Frostbow Draugr, Icebound Mortarman
 # forecast	LA5	FORECAST	level 10	the land's own pack and Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign
-# forecast	LA5	FORECAST	the heaviest level, 1, beside the 170.9 MB this ledger counts beside a land	178.8 MB of 300 MB	with the flash made at the draw 178.8 MB of 300 MB
+# forecast	LA5	FORECAST	the heaviest level, 1, beside the 171.1 MB this ledger counts beside a land	179.1 MB of 300 MB	with the flash made at the draw 179.1 MB of 300 MB
 # forecast	LA5	FORECAST	the heaviest level, 1, beside the 127.3 MB the played ride held beside its land (ipad)	135.2 MB of the tripwire of 290 MB	with the flash made at the draw 135.2 MB of the tripwire of 290 MB
 # forecast	LA7	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.893 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA7	MEASURED	ground		0 frames	0.0 MB
@@ -640,7 +640,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA7	FORECAST	level 8	the land's own pack and Spore Duchess, Lantern Courtier, Hollow Herald	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Spore Duchess, Lantern Courtier, Hollow Herald
 # forecast	LA7	FORECAST	level 9	the land's own pack and Briar Boggart, Death's-Head Moth, Spore Duchess	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Briar Boggart, Death's-Head Moth, Spore Duchess
 # forecast	LA7	FORECAST	level 10	the land's own pack and Hollow Herald, Briar Boggart, The Gloaming Queen	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Hollow Herald, Briar Boggart, The Gloaming Queen
-# forecast	LA7	FORECAST	the heaviest level, 1, beside the 170.9 MB this ledger counts beside a land	178.5 MB of 300 MB	with the flash made at the draw 178.5 MB of 300 MB
+# forecast	LA7	FORECAST	the heaviest level, 1, beside the 171.1 MB this ledger counts beside a land	178.7 MB of 300 MB	with the flash made at the draw 178.7 MB of 300 MB
 # forecast	LA7	FORECAST	the heaviest level, 1, beside the 127.3 MB the played ride held beside its land (ipad)	134.9 MB of the tripwire of 290 MB	with the flash made at the draw 134.9 MB of the tripwire of 290 MB
 # forecast	LA8	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.887 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA8	MEASURED	ground		0 frames	0.0 MB
@@ -692,5 +692,5 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA8	FORECAST	level 8	the land's own pack and Gold-Seam Titan, Smoke-Chain Bearer, Arbiter of Rays	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Gold-Seam Titan, Smoke-Chain Bearer, Arbiter of Rays
 # forecast	LA8	FORECAST	level 9	the land's own pack and Seraph of the Long Watch, Gold-Seam Titan, Hierarch of the Host	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Seraph of the Long Watch, Gold-Seam Titan, Hierarch of the Host
 # forecast	LA8	FORECAST	level 10	the land's own pack and Smoke-Chain Bearer, Gold-Seam Titan, The Dawn Archon	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Smoke-Chain Bearer, Gold-Seam Titan, The Dawn Archon
-# forecast	LA8	FORECAST	the heaviest level, 2, beside the 170.9 MB this ledger counts beside a land	178.7 MB of 300 MB	with the flash made at the draw 178.7 MB of 300 MB
+# forecast	LA8	FORECAST	the heaviest level, 2, beside the 171.1 MB this ledger counts beside a land	178.9 MB of 300 MB	with the flash made at the draw 178.9 MB of 300 MB
 # forecast	LA8	FORECAST	the heaviest level, 2, beside the 127.3 MB the played ride held beside its land (ipad)	135.1 MB of the tripwire of 290 MB	with the flash made at the draw 135.1 MB of the tripwire of 290 MB

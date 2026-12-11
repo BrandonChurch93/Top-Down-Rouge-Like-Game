@@ -5,6 +5,15 @@
 // one at Text 125 and 150 on both phones, counted by name from src/data and not typed"; the owner's yes, the
 // screens' second helper, 12:13 PM MT).
 //
+// TURNED WITH THE CURE (the sound's builder, by the lead's cm183 of Dec 10, 2026, 2:14 PM MT: "ONE head of yours
+// over his with the marks out of 04a62979 and 2f42e46e and l.228 turned, so that the control asks what now
+// holds"). This file is its writer's, the keeper of the look sample, as it stands at 2f42e46e; here it rides over
+// the app builder's 906f313c with the cure laid: the names of a hand step down one list of sizes together
+// (src/ui/binders/g2/hand-names.ts, called from `bindHand` of src/ui/binders/level_up.ts). What is changed: the
+// marks are out and the clauses are plain tests, and the first clause's control is turned: it asked that some name
+// be told on more lines than its room holds, and asks now that none is; the words about them say what now holds. The rows of
+// tests/tools/skips.list.ts are not on this tree (they stand on the writer's line) and go at the join.
+//
 // BESIDE tests/lands/look/hand-name-on-two-lines.test.ts, which holds the first hand of a first ride as the
 // rules deal it. THE TREE THIS FILE STANDS ON: main 57b00891ece29f0883179de1aeb3f2093a1a3a6c with the head of this
 // file's line over it, which moves no file of src/ui, of src/app or of src/sim/cards (READ at GitHub by the
@@ -28,17 +37,15 @@
 // WHAT IS HELD:
 //   1. THE ROAD IS LIVE, and the rule can be met: every judged window at every Text size opens the hand, every
 //      card of the data is laid once in every place of it, some name told on two lines has a room two lines
-//      tall, every name whose room is as tall as its lines stays inside it and meets nothing, and NO NAME MEETS
-//      ANYTHING BUT ONE TOLD ON MORE LINES THAN ITS ROOM HOLDS: the fault has that one cause.
-//   2. EXPECTED FAIL (O2754): no name stands on its own tags or on another word of its card. MEASURED on this
-//      tree: the names told on two lines in a room of one do: on both phones at the two larger Text sizes,
-//      in the first and the last place of the upright phone's hand at those sizes and of the sideways phone's
-//      at the largest (the middle place's room is two lines tall there); and one name of the data also at the
-//      first Text size of the upright phone and at the largest of the iPad, in every place. Which names, where
-//      and how far: the first clause prints the list by window, Text size and place; with its mark out this
-//      clause names each.
-//   3. EXPECTED FAIL (O2754, the pips): no name stands on a pip of its card. MEASURED on this tree: some do,
-//      where the second line is long enough to reach the pips' row.
+//      tall, every name whose room is as tall as its lines stays inside it and meets nothing, and NO NAME IS
+//      TOLD ON MORE LINES THAN ITS ROOM HOLDS: the fault had that one cause (the writer's measure on main
+//      57b00891: no name met anything but one told on more lines than its room held), and the cure ends it.
+//   2. (O2754) no name stands on its own tags or on another word of its card. BEFORE THE CURE the names told on
+//      two lines in a room of one did (the writer's measure on main 57b00891): on both phones at the two larger
+//      Text sizes, and one name of the data also at the first Text size of the upright phone and at the largest
+//      of the iPad. A fault is named by window, Text size, card and place, and how far.
+//   3. (O2754, the pips) no name stands on a pip of its card. BEFORE THE CURE some did, where the second line
+//      was long enough to reach the pips' row.
 // What is NOT held: the look; the built page (no page is opened: the lines are
 // the painter's rule written again, not the browser's own laying); a card not new to the build (its rank words
 // are other words and more of its pips are filled); a held card, a loan, a card of a later hand's other tags.
@@ -216,7 +223,7 @@ const faults = (names: readonly Named[], kinds: readonly Met[]): string[] => nam
 describe(`every card of the data on the hand: its name stands clear of its own tags, rank words and pips (the keeper's row ${ROW})`, () => {
   beforeAll(async () => { await ready(); });
 
-  it('the road is live: every card of the data is laid in every place of the hand in every judged window at every Text size, a name with room for its lines stays in it, and no name meets anything but one told on more lines than its room holds', () => {
+  it('the road is live: every card of the data is laid in every place of the hand in every judged window at every Text size, a name with room for its lines stays in it, and no name is told on more lines than its room holds', () => {
     const { names, hands, sizes, places } = road();
     expect(hands).toBe(WINDOWS.length * sizes);
     expect(CARDS.length).toBe(WEAPON_IDS.length + RELIC_IDS.length + [fallbackCard('heal'), fallbackCard('gold')].length);
@@ -225,24 +232,20 @@ describe(`every card of the data on the hand: its name stands clear of its own t
     const roomy = names.filter((n) => n.roomLines >= n.lines.length);
     expect(roomy.some((n) => n.lines.length > ONE), 'a name told on two lines has a room two lines tall somewhere: the rule can be met').toBe(true);
     expect(roomy.filter((n) => n.leaves > HAIR_PX || n.meets.length > NONE).map((n) => told(n, KINDS))).toEqual([]);
-    expect(names.some((n) => n.lines.length > n.roomLines), 'a name of the data is told on more lines than its room holds').toBe(true);
-    // Printed, not held: the names told on more lines than their rooms hold, by window, Text size and place, and what each stands on.
-    const table = new Map<string, string[]>();
-    for (const n of names.filter((one) => one.lines.length > one.roomLines)) {
-      const key = `${n.window}, Text ${n.pct}, place ${n.place}`;
-      table.set(key, [...(table.get(key) ?? []), `${n.name} (${KINDS.filter((kind) => n.meets.some((m) => m.kind === kind)).join('+') || 'meets nothing'})`]);
-    }
-    console.log(`${ROW}: ${hands} hands, ${CARDS.length} cards of the data, ${names.length} names laid. Told on more lines than the room holds:\n${[...table].map(([key, list]) => `${key}: ${list.length}: ${list.join('; ')}`).join('\n')}`);
+    // THE CONTROL, TURNED WITH THE CURE: it asked that some name of the data be told on more lines than its room
+    // holds (the fault stood); the names of a hand now step down their sizes together, and none is.
+    expect(names.filter((n) => n.lines.length > n.roomLines).map((n) => `${n.window}, Text ${n.pct}: "${n.name}" (${n.card}, place ${n.place}) on ${n.lines.length} lines in a room of ${n.roomLines}`), 'no name of the data is told on more lines than its room holds').toEqual([]);
+    // Printed, not held: what the road meets.
+    console.log(`${ROW}: ${hands} hands, ${CARDS.length} cards of the data, ${names.length} names laid, ${names.filter((n) => n.lines.length > ONE).length} of them on more lines than one.`);
   }, WALK_MS);
 
-  // EXPECTED FAILS (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29: "a plain red cannot ride in a round ... make
-  // it an expected fail with a row in the list of skips"). The owner of the cure takes each mark and its row of
-  // tests/tools/skips.list.ts out in the sha of the cure: the clause is then a plain test.
-  it.fails('EXPECTED FAIL O2754 (every card of the data in every place of the hand; the cure is screens_helper_2\'s, not ordered): no card\'s name, laid on the lines it is told, stands on its own tags or on another word of its own card, in any judged window at any Text size', () => {
+  // WERE EXPECTED FAILS (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29); their marks are out in the head of the
+  // cure (the lead's cm183): plain tests.
+  it('O2754 (every card of the data in every place of the hand): no card\'s name, laid on the lines it is told, stands on its own tags or on another word of its own card, in any judged window at any Text size', () => {
     expect(faults(road().names, ['tag', 'word'])).toEqual([]);
   }, WALK_MS);
 
-  it.fails('EXPECTED FAIL O2754 (every card of the data in every place of the hand, the pips; the cure is screens_helper_2\'s, not ordered): no card\'s name, laid on the lines it is told, stands on a pip of its own card, in any judged window at any Text size', () => {
+  it('O2754 (every card of the data in every place of the hand, the pips): no card\'s name, laid on the lines it is told, stands on a pip of its own card, in any judged window at any Text size', () => {
     expect(faults(road().names, ['pip'])).toEqual([]);
   }, WALK_MS);
 });

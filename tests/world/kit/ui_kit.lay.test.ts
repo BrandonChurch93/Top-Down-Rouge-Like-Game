@@ -173,7 +173,12 @@ const TODAY: Record<string, string> = {
 // the rule's gap to the rivet (gold) or to the end of the face's flat (greyed), 0.6 px left of it at the most, and
 // no ink on a rivet (18 px of ground on gold, 15 on the greyed plate; lay_measure.mjs --from, on stills of the
 // merged tree). The red that said so: assets-src/ui-kit/red/, KIT 119 ("Expect test to fail", 1 failed of 42).
-const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'r'];
+// (l), Dec 10, 2026, 6:13 AM MT (KIT 133): cured by another line, not by a commit of the kit's. On the app builder's
+// 3f875a44 (his line with main 57b00891 merged) the row's expected fail came out red, its rule holding there: the
+// Remap list on the phone held sideways now ends softly over its last row (seen on a still of
+// remap_keys/list_not_approved; the first head of his line that holds it was not looked for). On the join d20f0235
+// the row still failed as expected. The red that said so: assets-src/ui-kit/red/, KIT 133 ("Expect test to fail").
+const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();
