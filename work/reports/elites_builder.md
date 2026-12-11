@@ -2,6 +2,68 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 99: sweeps fourteen and fifteen, four tests for two changes no fast test caught; one edge of src named (Dec 10, 2026, 11:21 PM MT, clock read)
+
+HEAD 10b168854feb485e91aa4988aefa877acb71ba66 (agent/elites-sweep, tree b9552f01), one commit over 1e95e0f1,
+one file, tests/sim/enemies/elites/sweep-edges.test.ts (+116 by git show --stat). A LISTED HEAD MOVED AGAIN:
+1e95e0f1 was told to the lead at 10:37 PM (el68) and listed for the sixth by his el42; this is its one
+child, tests alone, no line of src.
+
+MEASURED
+- The fourteenth sweep, seed 14, 10:48:13 to 10:56:59 PM: 19 changes, 18 caught, 1 stood. The fifteenth,
+  seed 15, 10:57:25 to 11:14:16 PM, drawn of play.ts's lines no sweep had drawn yet (38) and the one such
+  line of cards.ts: 39 changes, 35 caught, 4 stood. All five in play.ts. src equal to the kept copy by cmp
+  after each sweep and after the two red runs.
+- The four new tests alone (-t "the fifteenth sweep"): 4 passed on the real src, 11:18:48 PM. Each change
+  red for its own reason: l.228 `tick < (bag.cds[card] ?? 0)` to `<=`, 11:19:02 PM: "the cooldown is over on
+  this tick: no card: expected 1 to be -1". l.2278 `if (bag.st === 'strike') bag.start += 1` to `!==`,
+  11:19:06 PM: two red, "expected [ 79, 154 ] to deeply equal [ 88, 163 ]" (Tri-Orb Barrage) and "expected
+  { zone: 355, free: 832 } to deeply equal { zone: 355, free: 805 }" (Solar Standard).
+- Fast folder with tests/engine-math.test.ts on the head's bytes, 11:19:19 to 11:20:05 PM: 66 files, 3116
+  passed, 0 failed, 1 skipped (3112 on 1e95e0f1: the four new). tsc --noEmit 0; tools/skips.mjs --check 0;
+  tools/plan-values.mjs --check 0. Trailer check from 988badfc prints nothing.
+
+WHAT THE FIVE WERE
+- l.228, the look's `cool`: "while Triple Briar Lunge is on cooldown" (ENEMIES-elites.md l.119) on the very
+  tick the cooldown is over. The hand's `ready` reads that tick as ready (`tick >= cds`); with the change
+  the Snarl read it as cooling still, so on one tick both held. Held: a tick before, the Snarl begins; on
+  the tick, it does not; and on that same tick the Lunge begins for a rider in its range.
+- l.2278, the hand's `hold`: the Strike's first tick (`bag.start`) is moved by a freeze in the Strike, and
+  by no other. Two counts are made from it. Tri-Orb Barrage's next tell, "starts 0.45 s after Orb 1 launch"
+  (l.405): with the change a freeze in the first Strike left the later orbs where they were. Held: frozen
+  for the Strike's own length in the first orb's Strike, each later orb's tell begins that much later. And
+  the Solar Standard's "`Cooldown` 7.50 s after zone expires" (l.272): with the change a freeze in her
+  Recovery lengthened it. Held: frozen in her Recovery, the zone ends when it would have and the card is free
+  the cooldown after that end.
+- l.472, `if (d <= floor)` to `<` in `clamped` (the Mire Grasp's rings stepped back): changes nothing with
+  the cards as they are, STATED by a probe that is no test and is committed nowhere: over every chain of the
+  three rings (0.4, 1.6, 2.8 ahead, stepped by ClearancePad) no ring lands exactly on its floor; the two
+  readings part only there. No test: it would hold a sum's last bit.
+- l.621, `m.cls === null && m.neutral` to `||` in `lay`: changes nothing with the cards as they are, STATED
+  by the same probe: of the 32 cards, plain and veteran, every mark that never hurts names its look and no
+  mark that hurts names one. No test.
+- l.2237 (fourteenth), `cards.length > 0` to `>= 0` in `show`: changes nothing, STATED by reading, as l.2238
+  of the twelfth: the hand is asked of a body only where it holds it by its cards (../hands.ts, handOf).
+
+AN EDGE OF MY SRC, NAMED AND NOT CURED (STATED: a figure of my probe, no test holds it). A freeze IN THE
+STRIKE of the Solar Standard lengthens its cooldown by the freeze's length: frozen 7 ticks there, the card
+was free 457 ticks after the zone's end, where the card's cooldown is 450. The zone itself runs on while she
+is held (the hand's pick at `tendZone`: the zone is the staff's), so by l.272, "7.50 s after zone expires",
+the cooldown should count from the zone's end whatever was frozen before it. The cause is one line:
+`bag.start` moves with a freeze in the Strike (right for the Tri-Orb's count) and the cooldown reads
+`bag.start + card.stays` where it means the zone's end. What a player meets: only if he freezes her inside
+that one Strike, she plants her next standard a freeze's length later, once. MY PICK: no cure tonight and no
+test that would fail; a cure is one line of play.ts (the zone's own end kept for the count) and waits on the
+lead's line. The Recovery's side is held as it should be by the test above.
+
+THE SWEEPS SO FAR, as the rows of /tmp/m3/sweep/res-8..15.tsv have them: 173 changes, 28 stood: fifteen held
+by tests, twelve change nothing, one named and not held (a rider at nought from a ridge, ELITES 94). Of
+play.ts's 417 lines that bear an operator the sweep changes, 75 are drawn by no sweep yet (STATED, the
+sweep's own count).
+
+NOT RUN: the whole npm test; npm run build; any ride of the real loop; any la5 file; any head of another
+owner.
+
 ## ELITES 98: the thirteenth sweep, two stood and both change nothing: no head (Dec 10, 2026, 10:47 PM MT, clock read)
 
 NO HEAD MOVED: agent/elites-sweep stands at 1e95e0f137ac4c5c7d0059d11117d537b30edfff.
