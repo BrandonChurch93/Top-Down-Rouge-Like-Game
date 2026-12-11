@@ -409,3 +409,5 @@ Next lot: late.ts and by-name.ts.
   - J asked one line of src/sim/boss/lords/index.ts for row O3029 (a door handed on to his module). Lent by name in answer to his mail of 2:06 AM MT; READ, not run by me; he runs my folder's rule on his head.
   - NOT RUN: the whole npm test, the build, the capture folder. NOT PLAYED: no stored ride. No src moved.
   - Free disk 5289 MB.
+
+- Dec 11, 2026, 3:27 AM MT. JOURNAL. Lot 5 (cards.ts): 39 of 51 changes run, 10 stood so far, 12 NOT RUN yet; no test written yet. The lead took O3012 and lot 4 (ld13). MEASURED for his one line: tests/lands/la5/elite-cards.test.ts on main caf5e0f3, 48 tests, 48 passed; on d9fd07b3 without my change 56 tests, 53 passed, 3 failed. The elites builder says (STATED by him) the cure of the three is his e440828c, not yet on my line; he carries it over a1e3122a and sends a sha for my yes. J's line for O3029 stands in his de838905 (STATED by him: my folder's rule run there, no red). Free disk 5285 MB.
