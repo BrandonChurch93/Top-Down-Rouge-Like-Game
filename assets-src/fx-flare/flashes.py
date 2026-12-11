@@ -261,6 +261,63 @@ def measure(a):
     print(out, flush=True)
 
 
+def twins(a):
+    """Whose light a flash was: runs under `on` with ONE look's added light not laid (still.mjs --unlit), each against the run under `on`."""
+    commit, _ = tree()
+    folder = ROOT / a.folder
+    out = HERE / 'proof' / f'flashes-of-a-ride-{commit[:8]}{"" if a.window == "wide" else "-" + a.window}.twins.json'
+    if out.exists():
+        die(f'{out.name} stands: a record is never written over')
+    per_s = hz()
+    on = json.loads((folder / 'on.reduced.json').read_text())
+    # the run under `on` may be of an earlier commit only where no file the game loads moved since (the dev page's own files apart)
+    if on['commit'] != commit and git('diff', '--quiet', on['commit'], commit, '--', 'src', ':!src/world/effects/dev').returncode != 0:
+        die(f'on is of {on["commit"][:8]} and a file the game loads moved since')
+    b_on = np.load(folder / 'on.blocks.npz')['blocks']
+    n, rows, cols = b_on.shape
+    _, most_on, one_on = count(b_on, per_s)
+    over_on = most_on > OVER
+    said = {'main': a.main, 'commit': commit, 'onIsOfCommit': on['commit'], 'line': LINE, 'window': [on['width'], on['height']], 'replay': on['replay'],
+            'steps': [on['steps'][0], on['steps'][-1]],
+            'method': 'each twin is the same ride under Flashing on with the added light of the named looks not laid (their painter handed a sink that says reduced: dev.ts, unlightShapes); all else as under on',
+            'on': {'mostFlashesOfABlockInAnyOneSecond': int(most_on.max()), 'pxOfBlocksWithMoreThanThreeInAnySecond': int(over_on.sum()) * BLOCK * BLOCK,
+                   'mostPxWithMoreThanThreeInOneAndTheSameSecond': int((one_on > OVER).sum((1, 2)).max()) * BLOCK * BLOCK,
+                   'pxOfBlocksWithThreeOrMoreInAnySecond': int((most_on >= OVER).sum()) * BLOCK * BLOCK},
+            'twins': {}}
+    for word in a.words.split(','):
+        facts = json.loads((folder / f'{word}.reduced.json').read_text())
+        if facts['commit'] != commit:
+            die(f'{word} is of another commit')
+        if facts['steps'] != on['steps'] or facts['ticks'] != on['ticks'] or facts['flashing'] != 'on' or not facts.get('unlit'):
+            die(f'{word} is not a twin of on: other steps, ticks or setting, or no look named')
+        b = np.load(folder / f'{word}.blocks.npz')['blocks']
+        _, most, one = count(b, per_s)
+        over = most > OVER
+        listed = [any(it['kind'] == 'shape' and it['look'] in facts['unlit'] for it in facts['items'][q]) for q in range(n)]
+        equal = [x == y for x, y in zip(on['sha256'], facts['sha256'])]
+        d = np.abs(b_on - b)
+        said['twins'][word] = {
+            'unlit': facts['unlit'],
+            'stepsWhereSuchAShapeIsListed': sum(listed),
+            'picturesEqualToOnsPixelForPixel': sum(equal),
+            'picturesThatDifferWhereNoSuchShapeIsListed_noughtWanted': sum(1 for q in range(n) if not listed[q] and not equal[q]),
+            'picturesThatDifferWhereSuchAShapeIsListed': sum(1 for q in range(n) if listed[q] and not equal[q]),
+            'largestMoveOfABlocksValueAgainstOn': round(float(d.max()), 4), 'blocksTimesPicturesMovedATenthOrMore': int((d >= TENTH).sum()),
+            'mostFlashesOfABlockInAnyOneSecond': int(most.max()),
+            'pxOfBlocksWithMoreThanThreeInAnySecond': int(over.sum()) * BLOCK * BLOCK,
+            'mostPxWithMoreThanThreeInOneAndTheSameSecond': int((one > OVER).sum((1, 2)).max()) * BLOCK * BLOCK,
+            'pxOfBlocksWithThreeOrMoreInAnySecond': int((most >= OVER).sum()) * BLOCK * BLOCK,
+            'ofOnsBlocksOverTheCount_stillOver': int((over & over_on).sum()), 'ofOnsBlocksOverTheCount': int(over_on.sum()),
+            'blocksOverTheCountThatOnHadNot': int((over & ~over_on).sum()),
+            'onsBlocksOverTheCount_rowColumnMostUnderOnMostHere': [[int(r), int(c), int(most_on[r, c]), int(most[r, c])] for r in range(rows) for c in range(cols) if over_on[r, c]],
+        }
+    out.write_text(json.dumps(said, indent=1) + '\n')
+    print('on', json.dumps(said['on']), flush=True)
+    for word, m in said['twins'].items():
+        print(word, json.dumps({k: v for k, v in m.items() if k != 'onsBlocksOverTheCount_rowColumnMostUnderOnMostHere'}), flush=True)
+    print(out, flush=True)
+
+
 def strip(a):
     """Eight steps in a row about the block with the most flashes, cut at the window's own pixels from the kept pictures of a word, four in a line.
     PROVEN before it is written: no two tiles are equal pixel for pixel."""
@@ -310,7 +367,8 @@ def strip(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('stage', choices=('reduce', 'measure', 'strip'))
+    ap.add_argument('stage', choices=('reduce', 'measure', 'strip', 'twins'))
+    ap.add_argument('--words')
     ap.add_argument('--folder', required=True)
     ap.add_argument('--word')
     ap.add_argument('--keep', action='store_true')
@@ -319,7 +377,7 @@ def main():
     ap.add_argument('--window', default='wide', choices=tuple(WINDOWS))
     ap.add_argument('--where', default='the Bridge\'s')
     a = ap.parse_args()
-    {'reduce': reduce, 'measure': measure, 'strip': strip}[a.stage](a)
+    {'reduce': reduce, 'measure': measure, 'strip': strip, 'twins': twins}[a.stage](a)
 
 
 if __name__ == '__main__':

@@ -2125,7 +2125,10 @@ try {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       if (sceneReduce || word !== 'on') await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, word === 'on' ? null : word]);
-      const tag = `${word}${sceneReduce ? '-reduce' : ''}`;
+      // --unlit greatsword,pyre_nova: those looks painted by the game's own line with their added light not laid (dev.ts, unlightShapes), all else as it is
+      const unlit = typeof a.unlit === 'string' ? a.unlit.split(',').filter(Boolean) : [];
+      if (unlit.length) await w.page.evaluate(([l]) => window.effectsDev.unlightShapes(l), [unlit]);
+      const tag = `${word}${sceneReduce ? '-reduce' : ''}${unlit.length ? `-unlit-${unlit.join('+')}` : ''}`;
       const dir = `${OUT}/flashes-${tag}-${name}`;
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
@@ -2139,7 +2142,7 @@ try {
         writeFileSync(at(file), bytes);
         pictures.push({ i, step: got.step, tick: got.tick, file, sha256: createHash('sha256').update(bytes).digest('hex'), pxPerL: got.pxPerL, items: shot.items });
       }
-      writeFileSync(at(`${OUT}/flashes-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, fromStep: s0, pictures: n, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, brightness, blood, list: pictures }) + '\n');
+      writeFileSync(at(`${OUT}/flashes-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit, fromStep: s0, pictures: n, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, brightness, blood, list: pictures }) + '\n');
       console.log(`effects still: ${dir}: ${pictures.length} pictures from step ${s0}`);
       if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
       await w.context.close();

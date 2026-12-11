@@ -47,7 +47,7 @@ import type { BigWords } from '../steel';
 import { bigDeathSprayWith } from '../index';
 import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
 import { SWING, greatswordCut, lightAt } from '../greatsword';
-import { flareLaid } from '../flare';
+import { FLARE_DROPPED, flareLaid } from '../flare';
 import { installRider } from '../../rider/index';
 import { sparkTrial } from './sparks';
 import type { SparkFoe, SparkWords } from './sparks';
@@ -1240,6 +1240,17 @@ let raysNone = false;
 /** For a sheet alone (`muteShapes`): the weapons' shapes of these looks are painted by nothing, so that a still with and a still without tell what such a painter drew and where. */
 const shapesMuted = new Set<string>();
 /**
+ * For a measure alone (`unlightShapes`; the flashes of a ride, the lead's fx95): the weapons' and mutations' shapes of these looks are painted by the game's
+ * own line, handed a sink whose `flashing` reads `reduced`, so that their ADDED LIGHT is not laid (flare.ts) while every other painter lays its own. The
+ * run with the word set beside the run without tells whose light a flash was. The state, the scene's list and the player's setting are not touched.
+ */
+const shapesUnlit = new Set<string>();
+function unlit(sink: WorldSink): WorldSink {
+  const out = Object.create(sink) as WorldSink;
+  Object.defineProperty(out, 'flashing', { value: FLARE_DROPPED[0], enumerable: true });
+  return out;
+}
+/**
  * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` below 0 on the item it is handed: "not
  * told", src/contracts/world.ts at `shape`, T55 as kit/REQUESTS.md R228 restates it; 0 is nought there and lays no trace), by the game's own line of weaponLines;
  * the state and the scene's list are not touched. The still with the word set beside the still without tells what reading the word changed (the cure of Dec 10,
@@ -1265,6 +1276,14 @@ function reRing(): void {
   if (stonesCornerOff) {
     const game = weaponLines(frameInfo).find((l) => l.look === STONE_LOOK)!.painter;
     register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: NOT_TOLD }, sink));
+  }
+  if (shapesUnlit.size) {
+    const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l.painter]));
+    for (const look of shapesUnlit) {
+      const game = lines.get(look);
+      if (!game) throw new Error(`effects dev: no line of the game paints the look ${look}`);
+      register('shape', look, ANY, (item, sink) => game(item, unlit(sink)));
+    }
   }
   for (const look of shapesMuted) register('shape', look, ANY, () => undefined);
   if (smiteMode === 'off') return;
@@ -3234,6 +3253,7 @@ const effectsDev = {
    */
   muteRings(looks: RingLook[]): string[] { ringsMuted.clear(); for (const l of looks) ringsMuted.add(l); installEffects(); reRing(); return [...ringsMuted]; },
   /** The weapons' shapes of these looks painted by nothing (a control of a measure: the still with them set beside the still without). */
+  unlightShapes(looks: string[]): string[] { shapesUnlit.clear(); for (const l of looks) shapesUnlit.add(l); installEffects(); reRing(); return [...shapesUnlit]; },
   muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
   /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
   stonesNoCorner(on: boolean): boolean { stonesCornerOff = on; installEffects(); reRing(); return stonesCornerOff; },
