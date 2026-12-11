@@ -8,9 +8,11 @@
   "byTheLead": "fb53, Dec 11, 2026, 7:27 AM MT: 'the bar is the web guides bar BY THE PLACE at blocks of 60 CSS px with Flashing on, the worst second at most 0.8 of it (the 0.8 is my figure for room), in every window and on every level measured; by the moment it must hold too'. A working pick of the lead's, turned if the planning side names another reading."
  },
  "light": {
-  "word": "rule28",
-  "look": null,
-  "is": "the land's own look as src/core/look/index.ts holds it (rule 28)"
+  "word": "darkerfield",
+  "look": "tests/world/light/dev/film-way-h-a-darker-field-and-the-light-up-to-the-painting.json",
+  "is": "OFFER h, a darker field and the light up to the painting: the look's lines of that file laid over the land's own (rule 28's times kept). THE PICK of the floors' seat by the lead's fb53, in no land's look.",
+  "whyThisOne": "Of the three measured on both stretches it alone lays no more in one field than the game has without it at the bar's block (level 5: 31,260 px against 32,220; level 1: 0 against 0), and it reads lowest at the watched blocks of 20 and 10 CSS px too. Offer f lays 3,600 px more on level 5; rule 28 lays 14,400 px more there and 3,600 px on level 1.",
+  "watched": "BLOCK BY BLOCK (tests/world/light/dev/flash-places.py; proof/places of flashes at the share 0, the effects painter's window of level 5 on the computer.json; STATED, held by no test): on level 5 at the bar's block the game has 18 flashing places without the light and 17 with this one: 2 gone and 1 new (row 13, col 18). That place holds four blinks of the game's own in both; the darker field counts its first rise 18 pictures later and its last fall 2 pictures sooner, so 8 of the same transitions fall into one second where 7 did. No blink is laid by the light there."
  },
  "without": "nolight",
  "offered": false,
@@ -19,21 +21,27 @@
   {
    "level": "LA1.1",
    "ride": "judged/la1-1-none-seed-20261202-wide.json",
-   "steps": [11044, 11223],
+   "steps": [
+    11044,
+    11223
+   ],
    "window": "wide",
    "record": "flash-guide at the share 0, the effects painter's window of the first level on the computer, with two lights up to the painting.json"
   },
   {
    "level": "LA1.5",
    "ride": "judged/la1-5-none-seed-20261202-wide.json",
-   "steps": [25595, 25774],
+   "steps": [
+    25595,
+    25774
+   ],
    "window": "wide",
    "record": "flash-guide at the share 0, the effects painter's window of level 5 on the computer, with two lights up to the painting.json"
   }
  ],
  "riddenWith": {
   "tool": "72872316a2fe81924b5ca302bde942a7a2281723",
-  "lookLaid": "694409fcc86382aee8e411f02dce4883250597ec6dc6dffaaf41d57cb7f2c522",
+  "lookLaid": "d227e4bfb426d1aa336bc6dff72aad7b07164ed043dfdb82f9f42439d5f01d8d",
   "lightCode": "f2e9cdaacb687d0eb85e49c27f4f54c1bf47af425c34d8e731331339f9e60ac3"
  }
 }
