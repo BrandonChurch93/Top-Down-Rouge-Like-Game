@@ -7,7 +7,7 @@
 // FIRST land: his next Confirm picks the first land, and ENTER then opens a land he did not ask for.
 //
 // THE PLAN. game-plan/GAME-PLAN-exact-rules.md, I4, the row of the Land view: "Land view | World Map |
-// Returns to map with same land focused". game-plan/SCREENS-menus.md l.580: "Land view and level panel |
+// Returns to map with same land focused". game-plan/SCREENS-menus.md l.581: "Land view and level panel |
 // World Map; Back returns to World Map with the same land focused."
 //
 // WHY, by reading (the tree of 43180fdb): the focus first lands on the first control of a new screen that
@@ -41,7 +41,7 @@ const TEST_MS = RIDES_LOOP_MS;
 /** Every level of every land cleared, so every land is open (tests/app/bestiary-chips.ts has the same). */
 const CLEARED = { clears: Object.fromEntries(LANDS.map((land) => [land.code, land.levels.map((l) => l.level)])) };
 
-describe('Back from the Land view returns to the World Map with the same land focused (Exact Rules I4; SCREENS-menus.md l.580; fault 28)', () => {
+describe('Back from the Land view returns to the World Map with the same land focused (Exact Rules I4; SCREENS-menus.md l.581; fault 28)', () => {
   for (const { window, device } of CELLS) {
     for (const land of LANDS) {
       const at = `${window}, a ${device} alone, the land ${land.code}`;

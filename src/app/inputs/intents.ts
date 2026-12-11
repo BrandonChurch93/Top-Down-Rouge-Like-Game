@@ -227,7 +227,7 @@ export class Focus {
     const row = UPGRADES_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.aside !== true && !FORGE_BAR.includes(c.id)) : undefined;
     if (row !== undefined) return row.id;
     // THE WORLD MAP TAKES THE FOCUS ON THE LAND PICKED (game-plan/GAME-PLAN-exact-rules.md, I4: "Land view |
-    // World Map | Returns to map with same land focused"; game-plan/SCREENS-menus.md l.580: "Back returns to
+    // World Map | Returns to map with same land focused"; game-plan/SCREENS-menus.md l.581: "Back returns to
     // World Map with the same land focused"; floor reader 7's fault 28; the screens app builder's yes of Dec
     // 11, 2026, 12:02 AM MT: "keep the rule to the World Map's first landing"). The carried files of the map
     // name the first land first, and by the pick above the map came back from the Land view with the focus on
