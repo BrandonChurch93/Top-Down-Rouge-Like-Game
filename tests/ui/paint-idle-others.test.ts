@@ -130,4 +130,61 @@ describe('the idle textures of the pool\'s other users (a filter\'s, a mask\'s) 
     expect([a.destroyed, b.destroyed]).toEqual([true, true]);
     painter.destroy();
   });
+
+  // WHAT THE CURE KEEPS (the app builder's, with the cure): the textures the latest picture was drawn through.
+  /** The library's stamp of the picture a texture was last drawn through, as its texture system writes it at a binding. */
+  const stampOf = (texture: Tex): number => (texture.source as unknown as { _gcLastUsed: number })._gcLastUsed;
+  /** The library's own binding of a texture in a picture stamped `now` (GlTextureSystem.bindSource; node has no card: the texture counts as bound already, so nothing of the card is asked). */
+  const drawnIn = (texture: Tex, now: number): Tex => { pixi.GlTextureSystem.prototype.bindSource.call({ _gl: null, _renderer: { gc: { now } }, _boundTextures: [texture.source] }, texture.source, 0); return texture; };
+  /** Two made-up stamps of two pictures, the second later. */
+  const [EARLIER, LATEST] = [1, 1 + 1];
+
+  it('RED CONTROL, the library\'s own stamp: a texture never drawn through wears the mark of none, and a binding writes the picture\'s stamp on it', () => {
+    const made = idleOther(SMALL);
+    const never = stampOf(made);
+    expect(never).toBeLessThan(0);
+    expect(stampOf(drawnIn(made, LATEST))).toBe(LATEST);
+  });
+
+  it('the textures the latest picture was drawn through stay, however heavy; those of an earlier picture and those never drawn through go', () => {
+    const painter = new Painter(kitOf());
+    painter.show(screen('a'), null, null);
+    const [old, never, now, small] = [drawnIn(idleOther(heavy()), EARLIER), idleOther(heavy(true)), drawnIn(idleOther([heavy()[0], heavy(true)[0]]), LATEST), drawnIn(idleOther(SMALL), EARLIER)];
+    painter.show(screen('b'), null, null);
+    expect([old.destroyed, never.destroyed, small.destroyed, now.destroyed]).toEqual([true, true, true, false]);
+    // The pool gives the kept one again to the next picture that asks for its size.
+    expect(taken([heavy()[0], heavy(true)[0]])).toBe(now);
+    painter.destroy();
+  });
+
+  it('a screen that changes every picture keeps its own: with nothing but the latest picture\'s textures idle, no showing lets one go', () => {
+    const painter = new Painter(kitOf());
+    painter.show(screen('a'), null, null);
+    const [a, b] = [drawnIn(idleOther(heavy()), LATEST), drawnIn(idleOther(heavy(true)), LATEST)];
+    for (const text of ['b', 'c', 'd']) painter.show(screen(text), null, null);
+    expect([a.destroyed, b.destroyed]).toEqual([false, false]);
+    painter.destroy();
+  });
+
+  it('the same screen shown again lets none go, and under the cap a new screen lets none go', () => {
+    const painter = new Painter(kitOf());
+    painter.show(screen('a'), null, null);
+    const heavyOne = idleOther(heavy());
+    painter.show(screen('a'), null, null);
+    expect(heavyOne.destroyed).toBe(false);
+    pixi.TexturePool.clear();
+    const light = idleOther(SMALL);
+    painter.show(screen('b'), null, null);
+    expect(light.destroyed).toBe(false);
+    painter.destroy();
+  });
+
+  it('spillOthers: tells what it let go, and lets no word\'s texture go', () => {
+    // The word is of another size of the pool than the two: the pool would give its texture to the next asking for its size.
+    const [lettering, a, b] = [idleWord(SMALL), idleOther(heavy()), idleOther(heavy(true))];
+    const all = bytesOf(a) + bytesOf(b);
+    expect(paint.spillOthers(all)).toEqual({ textures: 0, bytes: 0 });
+    expect(paint.spillOthers(all - 1)).toEqual({ textures: 1 + 1, bytes: all });
+    expect([lettering.destroyed, a.destroyed, b.destroyed]).toEqual([false, true, true]);
+  });
 });
