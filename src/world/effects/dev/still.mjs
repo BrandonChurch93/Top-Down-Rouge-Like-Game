@@ -2206,7 +2206,7 @@ try {
       await w.context.close();
     }
   }
-  //   --replay <file> --guide <step>:<n> --guideblock <css px> [--flashing reduced|off] [--scenereduce] [--unlit <looks>|all] [--guidecontrol <k>] [--calm <kind:how,...>] [--guidekinds true] [--guideas <name>]
+  //   --replay <file> --guide <step>:<n> --guideblock <css px> [--flashing reduced|off] [--scenereduce] [--unlit <looks>|all] [--guidecontrol <k>] [--calm <kind:how,...>] [--guidemute <looks>] [--guidekinds true] [--guideas <name>]
   // --unlit greatsword,pyre_nova or all: those looks painted by the game's own line with their ADDED LIGHT not laid (dev.ts, unlightShapes), all else as it
   // is and the player's Flashing as said: the run beside the run without tells whose light a count was.
   // <n> pictures from that STEP, one a step, each read back in the page and brought to blocks of <css px> times the window's device scale (the plan's:
@@ -2234,14 +2234,17 @@ try {
       // body) as if not just hit (dev.ts, calmKinds), all else as it is: the run beside the run without tells whose paint a count was, another owner's too.
       const calm = typeof a.calm === 'string' ? a.calm.split(',').filter(Boolean) : [];
       const calmed = calm.length ? await w.page.evaluate(([l]) => window.effectsDev.calmKinds(l), [calm]) : [];
+      // --guidemute censer,greatsword: the weapons' shapes of those looks painted by nothing, paint and light (dev.ts, muteShapes): what a look carries of a count
+      const guideMute = typeof a.guidemute === 'string' ? a.guidemute.split(',').filter(Boolean) : [];
+      const mutedLooks = guideMute.length ? await w.page.evaluate(([l]) => window.effectsDev.muteShapes(l), [guideMute]) : [];
       // --guidekinds true: the facts say how many things of each kind and look the scene listed over the stretch (dev.ts, allListed)
-      const tally = a.guidekinds === true || a.guidekinds === 'true' ? {} : null;
+      const tally = a.guidekinds === true || a.guidekinds === 'true' || a.guidekinds === 'shapes' ? {} : null;
       // --guideshare <0 to 1>: the share of the tick each picture is drawn at (scene.draw's second word: what moves is eased between its last place and this
       // tick's by it); left out, 0, as every measure before Dec 11, 2026, 5:50 AM MT was drawn. For setting this page beside a page that draws at another share.
       const share = a.guideshare !== undefined ? Number(a.guideshare) : 0;
       if (!(share >= 0 && share <= 1)) throw new Error('--guideshare wants a share of the tick, 0 to 1');
       // --guideas <name>: the run's files are named so (a run of a search, written over by the next of that name); left out, by what the run is
-      const tag = typeof a.guideas === 'string' ? a.guideas : `${word}${sceneReduce ? '-reduce' : ''}${unlit.length ? `-unlit-${unlit.join('+')}` : ''}${calm.length ? `-calm-${calm.join('+').replace(/:/g, '.')}` : ''}${share !== 0 ? `-share-${share}` : ''}`;
+      const tag = typeof a.guideas === 'string' ? a.guideas : `${word}${sceneReduce ? '-reduce' : ''}${unlit.length ? `-unlit-${unlit.join('+')}` : ''}${calm.length ? `-calm-${calm.join('+').replace(/:/g, '.')}` : ''}${guideMute.length ? `-mute-${guideMute.join('+')}` : ''}${share !== 0 ? `-share-${share}` : ''}`;
       const file = `${OUT}/guide-${tag}-${name}.f32`;
       rmSync(at(file), { force: true });
       mkdirSync(at(`${OUT}/guide-control`), { recursive: true });
@@ -2255,14 +2258,19 @@ try {
         rows = g.rows; cols = g.cols; pxPerL = got.pxPerL;
         appendFileSync(at(file), Buffer.from(g.b64, 'base64'));
         steps.push(got.step); ticks.push(got.tick);
-        if (tally) for (const it of await w.page.evaluate(() => window.effectsDev.allListed())) { const k = `${it.kind}/${it.look}`; tally[k] = (tally[k] ?? 0) + 1; }
+        if (tally) {
+          const listed = await w.page.evaluate(() => window.effectsDev.allListed());
+          for (const it of listed) { const k = `${it.kind}/${it.look}`; tally[k] = (tally[k] ?? 0) + 1; }
+          // --guidekinds shapes: every weapon's shape of every picture too, as the scene listed it (what a painter of a blow is handed, tick by tick)
+          if (a.guidekinds === 'shapes') (tally.shapesByPicture ??= []).push(listed.filter((it) => it.kind === 'shape'));
+        }
         if (withPng) {
           const png = `${OUT}/guide-control/${tag}-${name}-${String(i).padStart(4, '0')}.png`;
           writeFileSync(at(png), pngBytes(g.url));
           control.push({ i, file: png });
         }
       }
-      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, calm: calmed, ...(tally ? { listedOverTheStretch: tally } : {}), shareOfTheTick: share, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
+      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, calm: calmed, mutedShapes: mutedLooks, ...(tally ? { listedOverTheStretch: tally } : {}), shareOfTheTick: share, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
       console.log(`effects still: ${file}: ${steps.length} pictures from step ${s0}, ${rows} by ${cols} blocks of ${blockPx} px`);
       if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
       await w.context.close();

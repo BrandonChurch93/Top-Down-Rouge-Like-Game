@@ -3684,7 +3684,7 @@ const effectsDev = {
    * and look, where it stands on the picture (px) and its size in px, a second place where the scene names one. Read only: a script lays what flashed on the
    * drawn picture beside what stood there. The ground's own items are left out (they fill the view and tell nothing).
    */
-  allListed(): { kind: string; look: string; shape: string; px: number; py: number; sizePx: number; p2x: number; p2y: number }[] {
+  allListed(): { kind: string; look: string; shape: string; px: number; py: number; sizePx: number; p2x: number; p2y: number; id: number; t: number; arc: number; angle: number; facing: number }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -3696,7 +3696,7 @@ const effectsDev = {
     };
     return model.out.filter((it) => it.kind !== 'ground').map((it) => {
       const q = place(it.x2, it.y2);
-      return { kind: String(it.kind), look: String(it.look), shape: String(it.shape), ...place(it.x, it.y), sizePx: Math.round(it.size * k), p2x: q.px, p2y: q.py };
+      return { kind: String(it.kind), look: String(it.look), shape: String(it.shape), ...place(it.x, it.y), sizePx: Math.round(it.size * k), p2x: q.px, p2y: q.py, id: it.id, t: it.t, arc: it.arc, angle: it.angle, facing: it.facing };
     });
   },
   /**

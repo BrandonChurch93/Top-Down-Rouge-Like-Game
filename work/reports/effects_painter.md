@@ -1,5 +1,47 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 10:02 AM MT: the search of whose light carries the count on level 5, the computer (no cure yet; fx116 rev 1 mailed)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+What this push holds: two dev words of the still tool, seven records of the search, this entry. NO CURE is in it and no painter is changed.
+
+THE STRETCH (unchanged): replays/la1-5-all-seed-0.json (seed 0, as the ride is stored), the computer 1920x1080, steps 37876 to 38055, the tool assets-src/fx-flare/flash_guide.py as at 72872316. The share is the px of blocks over in one field of 341x256 CSS px over 21,824; the bar of fx115 (b) is 0.8 at blocks of 60 CSS px (17,459 px).
+
+MEASURED since 9:09 AM (share at 10 / 20 / 60 CSS px, Flashing on unless said):
+- as built 3.814 / 3.057 / 1.971 (43,020 px, 18 blocks of 60 over in the worst second, which begins at picture 85). Flashing reduced 0.825 at 60; off 0.66 at 60; Reduce Motion 1.971; no added light of mine at all (`--unlit all`) 1.529.
+- the Censer's shapes not listed (`--guidemute censer`): 3.791 / 3.038 / 1.971. Its smoke is steady and carries nothing.
+- the Greatsword's shapes not listed: 3.649 / 2.656 / 1.694. Both: 3.582 / 2.545 / 1.694.
+- with the bodies' hit flash not laid (`--calm enemy:noflash`, 1.859 at 60) and ONE look's added light not laid: greatsword 1.155; pyre_nova 1.65; mutation_fire 1.859 (nothing); the rest together (spiked_flail, knight_lance, censer, mutation_holy, blight_curse, mutation_blight) 1.529. Bodies' flash not laid and no added light at all: 0.825.
+- where the blocks over lie: with every added light out, the worst second begins at picture 7 and lies on the crowd above the rider (rows 3 to 7, columns 16 to 18 of the 60 grid); under Flashing off the 4 blocks over lie below and left of the rider (x 780 to 1020, y 600 to 780).
+
+WHAT THAT SAYS (STATED, read from the figures above):
+- Two things carry the count at 60 with Flashing on: the white of a hit body (the rule is the scene builder's, src/scenes/level/model.ts, `flashEveryOn`; the paint the bodies builder's) and my weapons' added light, the Greatsword's first. Neither alone reaches the bar: my lights all out leaves 1.529, the bodies' flash out leaves 1.859, both out 0.825.
+- 0.825 is over 0.8 by one block's worth. So even with both out the stretch is not under the bar by what is left (the paint of the cuts, the numbers, the deaths, the gems). UNKNOWN which of those carries the last 0.025.
+- fx116 rev 1 (9:29 AM) names the bodies' flash to the lead with my pick of what to order. No word back yet. My cure goes on meanwhile.
+
+A MODEL, NOT A MEASURE (said as such; /tmp/gs/l5s3/sim.py, on the stored blocks of the two runs with the bodies' flash not laid): the added light scaled down to 0.75 / 0.5 / 0.35 / 0.25 / 0.15 of itself gives 1.65 / 1.485 / 1.485 / 1.155 / 1.155: brightness alone does not reach 0.825. The light taken as the mean of its last 4 / 8 / 15 / 30 pictures gives 1.155 / 0.66 / 0.869 / 0.825. So how STEEP the light is, not how bright, is the lever: the short spikes of the cut's travelling keys and the short dips between back-to-back blows are what the light adds to the count. PICK: the cure is sought in the shape of the light over time first, its strength second (fx115: "how often, how large or how steep a light is, not only in how bright").
+
+WHAT THE SHAPES DUMP SHOWS (`--guidekinds shapes`, 60 pictures from step 37962):
+- some of the Greatsword's cuts are listed twice in a picture under one id. That is BY THE RULE and no fault: the scene lists the sector once over the bodies and once on the ground with the state `reach` (src/scenes/level/kinds.ts l.2367 to 2391, SHAPES_REACH_UNDER_THE_MARKS), and my painter lays the fill for the second and the cut for the first, never both (weapons.ts, reachOr). The light is not laid twice.
+- a cut gone from the rules' list is listed on at t 1 for about 6 more pictures (the scene's kept time). My painter fades its paint AND its light over half the cut's own life (AFTER.share 0.5), which is shorter than the kept time on a cut of 0.15 s: the light is gone in about 4 ticks. That is one of the steep edges.
+- on this rider (evolved): a circle cut of 11 pictures and two cuts of 125 degrees of 7 pictures each an attack, three to four broad white fans a second.
+
+THE MAILS: 9:29 AM fx116 rev 1 to the lead (above). 9:31 AM to the scene builder (low): my kegRollAt (kegs.ts l.384 to 399) takes x, y as the FRONT point in the direction of `angle` and sets the body back half its drawn length against it, so his item turned toward the Bearer is drawn half a length beyond the lane's far end; my painter stays as it is. 9:43 AM from the floors builder (no answer owed): his light offer h reads 32,400 px on my stretch against 25,856 with no light (on his tree's OLDER ride of that name, so not my ride), so h fails (b) and his head names the plan's fallback, no light map; he rides my stretches anew when I name the cure's sha.
+
+THE DEV WORDS ADDED (dev only, no game code): still.mjs `--guidemute <looks>` (the shapes of those looks are not listed in the guide's pictures), `--guidekinds shapes` (every listed shape of every picture: id, look, t, arc, angle, facing); dev.ts `allListed` returns those fields.
+
+THE DISK (said to the lead in fx116): 1,543 MB for two minutes at 9:12 AM, under my line of 1,600: 60 whole pictures written by `--guidecontrol 1` at about 5.5 MB each. Cured at once by writing each over with its own crop; nothing removed by hand. PICK: `--guidecontrol 1` is never run on whole pictures again. 1,694 MB free now.
+
+PICKS, with reasons:
+- the cure is built in my own files first (the Greatsword's light, then the Pyre Nova's), because those are the two that move the figure and fx115 orders the light first. The bodies' flash waits on the lead's order.
+- the records of the search say head 7645be8f; the two dev words were in the tree and not yet committed when they were measured. They change what is listed in a guide run only where their word is given.
+
+MEASURED on this tree, 10:02 to 10:05 AM: tsc exit 0; the quick list 85 files, 1,276 passed / 0 failed / 0 skipped, 5 expected failures; build exit 0. src/data/MANIFEST.json does not move; no stored ride moves.
+
+NOT DONE: the cure; its failing test; its sheet. The six closed scratch folders (about 918 MB) wait on the lead's yes (fx116, question 4).
+
 ## Dec 11, 2026, 9:05 AM MT: the flash measure by the lead's working bar (his fx115): level 5 measured on the iPad and the sideways phone, the judged ride found stored anew, the cure's stretch found on replays/la1-5-all-seed-0.json (1.971 at 60), and whose light carries that count (a search, no cure yet)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
