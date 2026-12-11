@@ -46,6 +46,8 @@ function hung() {
     pointerMove() { /* no pointer here */ },
     pointerUp() { /* no pointer here */ },
     frame() { /* no picture here */ },
+    letGo() { /* nothing is held here */ },
+    pushed: () => 0,
   } as PlinthTurn;
   // The way of a key, asked as the page asks it: every word the ears hand on goes to the keys' reader.
   const wayOf = ((code: string, shift: boolean, held?: boolean): Way | 0 => {

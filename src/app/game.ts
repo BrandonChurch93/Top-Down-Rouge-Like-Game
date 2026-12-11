@@ -80,7 +80,7 @@ import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
 import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
-import { listenPlinth, plinthTurn } from './inputs/plinth-turn';
+import { listenPlinth, plinthTurn, withBrowsersKey } from './inputs/plinth-turn';
 import { RUMBLE_SETTING, rumbler } from './inputs/rumble';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
@@ -1792,7 +1792,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => { guarded(() => { listener(e); }); };
   const onKeyDown = caught((e: KeyboardEvent): void => {
     soundDoor.tap();
-    if (e.repeat) { e.preventDefault(); return; }
+    // A KEY PRESSED WITH CTRL, CMD OR ALT HELD IS THE BROWSER'S (floor reader 7's fault 38, the keeper's row
+    // O3104; the lead's ruling sa92 of Dec 11, 2026, 5:37 AM MT: "gives no intent of the game and its default is
+    // not prevented, on every ground; steering keys already held on a ride stay held"). The keys' reader is told
+    // (`keyIntent`, its word `held`) and nothing of such a key is prevented, its repeats neither.
+    // PICK (the ruling names the keys already held; of a steering key that goes down WITH one of the three it has
+    // no word): it is held as any other, as the keys' half has it (src/app/inputs/keyboard.ts: "a hand that rests
+    // on Ctrl or Alt does not stop the mount"), and its default is left to the browser. To undo: `browsers` out
+    // of the line of `keys.press`.
+    const browsers = withBrowsersKey(e);
+    if (e.repeat) { if (!browsers) e.preventDefault(); return; }
     // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
     if (!core.pressed()) return;
     lastDevice = 'keys';
@@ -1806,12 +1815,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A steering key is held on every screen and sent only on the ride (steerFromKeys).
     const held = keys.press(e.code, core.bindings());
     const steers = g === 'ride' && held;
-    const i = keyIntent(e.code, g, e.shiftKey, core.bindings());
+    const i = keyIntent(e.code, g, e.shiftKey, core.bindings(), browsers);
     // Enter, Space or a number key on a card of the open hand waits for its lift (`lifts`, above).
     const card = i === null ? null : liftCard(i);
     if (card !== null) lifts.press(e.code, card.id, handKey());
     else if (i !== null) intent(i);
-    if (steers || i !== null) e.preventDefault();
+    if (!browsers && (steers || i !== null)) e.preventDefault();
     steerFromKeys();
   });
   const onKeyUp = caught((e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); liftOf(e.code); });
@@ -2312,7 +2321,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => { guarded(() => { intent({ kind: 'back', pauses: true }); }); }, background: () => { guarded(toBackground); } }, doors);
     window.addEventListener('resize', onResize);
     window.addEventListener('gamepaddisconnected', onPadGone);
-    stopPlinth = listenPlinth(plinth, { window, canvas, under: caught, at: toCanvas, wayOf: (code, shift) => { const i = keyIntent(code, ground(), shift, core.bindings()); return i !== null && i.kind === 'turn' ? i.step : 0; } });
+    stopPlinth = listenPlinth(plinth, { window, canvas, under: caught, at: toCanvas, wayOf: (code, shift, held) => { const i = keyIntent(code, ground(), shift, core.bindings(), held); return i !== null && i.kind === 'turn' ? i.step : 0; } });
     paint(0);
     // THE DRIVEN PAGE IS READY WHEN WHAT ITS FIRST PAINT ASKED HAS COME (the lead's ruling of Dec 6, 2026,
     // 10:52 AM MT, (a)): the first composing asks the widths' table (src/ui/compose.ts), after the list waited
