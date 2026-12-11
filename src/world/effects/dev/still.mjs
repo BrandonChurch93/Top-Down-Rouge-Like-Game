@@ -2258,6 +2258,58 @@ try {
       await w.context.close();
     }
   }
+  // THE SIGHT'S GLINT IN THE GAME'S OWN LINE, A FILM OF CUTS (the knight painter's finding of Dec 11, 2026, 5:56 AM MT: the star lies over the crimson head
+  // of the Crossbowman's quarrel while he aims).
+  //   --level 1.2 --glintfilm 11034:10 [--glintid 248] [--glintlooks none,centred,game] [--glintcut 1.2]
+  // 40 pictures from that tick, one a tick, of the page's own ride (or of --replay): the glint is laid by HIS BODY'S painter on the game's own line (the page
+  // lays none: dev.ts, quarrelsHere with `glint` false, which only reads where his sight stands). Each picture is CUT to a square of --glintcut L about his
+  // sight as it falls in that picture (dev.ts, pointsDrawn: the scene's camera and shake), at its own size, once for each look named: `game` the game's own,
+  // any other word the glint's look set by the page for that picture alone (dev.ts, glintAs; `none`: no glint, the body bare). <out>/glintfilm-<window>/
+  // <look>-NNNN.png and <out>/glintfilm-<window>.json.
+  if (typeof a.glintfilm === 'string') {
+    const [t0, n] = a.glintfilm.split(':').map(Number);
+    const looks = typeof a.glintlooks === 'string' ? a.glintlooks.split(',').filter(Boolean) : ['game'];
+    const cutL = typeof a.glintcut === 'string' ? Number(a.glintcut) : 1.2;
+    const src = JSON.parse(readFileSync(typeof a.points === 'string' ? a.points : at('assets-src/body-la1-brigand-crossbowman/release.json'), 'utf8'));
+    const points = { release: { forward: src.release_forward_L, up: src.release_up_L }, sight: { forward: src.sight_forward_L, up: src.sight_up_L } };
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const dir = `${OUT}/glintfilm-${name}`;
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      const pictures = [];
+      let id = typeof a.glintid === 'string' ? Number(a.glintid) : null;
+      const first = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [t0 - 1]);
+      if (first.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t0 - 1} was not reached (${first.end})`); await w.context.close(); continue; }
+      await w.page.evaluate(([p]) => window.effectsDev.quarrelsHere(p, { shots: 'game', glint: false }), [points]);
+      for (let i = 0; i < n; i++) {
+        const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [t0 + i]);
+        if (got.end !== 'reached' || got.tick !== t0 + i) { failed = true; console.error(`effects still: ${name}: tick ${t0 + i} was not reached (${got.end}, ${got.tick})`); break; }
+        // where his sight falls in THIS picture: the first drawing says the bodies, the second their points by the scene's camera and shake
+        const seen = await w.page.evaluate(() => { const d = window.effectsDev; d.show(0); const q = d.quarrelsSeen(); return q.bodies.map((b) => ({ ...b, sightDrawn: d.pointsDrawn([b.sight])[0], groundDrawn: d.pointsDrawn([{ x: b.x, y: b.y }])[0] })); });
+        if (id === null) { const aiming = seen.find((b) => b.state === 'tell'); if (aiming) id = aiming.id; }
+        const man = seen.find((b) => b.id === id);
+        if (!man) { pictures.push({ i, tick: got.tick, man: null }); continue; }
+        const half = Math.round((cutL / 2) * got.pxPerL);
+        const box = [Math.round(man.sightDrawn.px) - half, Math.round(man.sightDrawn.py) - half, 2 * half, 2 * half];
+        const files = {};
+        for (const look of looks) {
+          const url = await w.page.evaluate(([l, b]) => { const d = window.effectsDev; if (l !== 'game') d.glintAs(l); const u = d.pngCut(0, b[0], b[1], b[2], b[3]); if (l !== 'game') d.glintAs(null); return u; }, [look, box]);
+          const file = `${dir}/${look}-${String(i).padStart(4, '0')}.png`;
+          const bytes = pngBytes(url);
+          writeFileSync(at(file), bytes);
+          files[look] = { file, sha256: createHash('sha256').update(bytes).digest('hex') };
+        }
+        pictures.push({ i, tick: got.tick, pxPerL: got.pxPerL, box, man: { id: man.id, state: man.state, key: man.key, share: man.share, facing: man.facing, sightInCut: [Math.round((man.sightDrawn.px - box[0]) * 100) / 100, Math.round((man.sightDrawn.py - box[1]) * 100) / 100], groundInCut: [Math.round((man.groundDrawn.px - box[0]) * 100) / 100, Math.round((man.groundDrawn.py - box[1]) * 100) / 100] }, files });
+      }
+      await w.page.evaluate(() => window.effectsDev.quarrelsHere(null));
+      writeFileSync(at(`${OUT}/glintfilm-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, fromTick: t0, id, looks, cutL, points, by: 'the dev page on a real ride: the glint laid by his body\'s painter on the game\'s own line; the page lays none and only names the look for a picture', pictures }, null, 1));
+      console.log(`effects still: ${dir}: ${pictures.filter((x) => x.man).length} of ${pictures.length} pictures hold the bowman ${id}, looks ${looks.join(', ')}`);
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      await w.context.close();
+    }
+  }
   // THE FLASHES OF A RIDE (the lead's fx95 of Dec 10, 2026, 11:11 PM MT): a measure, no sheet.
   //   --replay replays/la1-5-all-seed-0.json --flashes 41230:180 [--flashing reduced|off] [--scenereduce]
   // 180 pictures from that STEP of the stored ride (a step is an input of the replay: dev.ts, rideToStep), one a step, each with every item the scene

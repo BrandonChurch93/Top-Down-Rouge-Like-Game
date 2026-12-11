@@ -74,7 +74,7 @@ import { laidOnBareFloor } from './measure';
 import { CHARGE_LOOK, CHARGE_WORDS, chargePainter } from './unbroken';
 import type { ChargeWords } from './unbroken';
 import { lanceTimes } from '../../../sim/weapons/knight_lance';
-import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
+import { GLINT, drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts, QuarrelLook } from './quarrel';
 import { MUSTER_TRIAL, musterBandTrial } from './muster';
 import { musterRow } from './muster-row';
@@ -1394,6 +1394,9 @@ function reRot(): void {
     death(here ? ({ ...item, state: undefined } as WorldItem) : item, sink);
   });
 }
+
+/** The game's own look of the sight's glint (../shots.ts, GLINT.look), kept to set it back after a page's word (glintAs). */
+const GLINT_LOOK: string = GLINT.look;
 
 const effectsDev = {
   width, height,
@@ -3114,6 +3117,11 @@ const effectsDev = {
   /** What the scene's own item of the stand-in spark said of the struck body in the picture last shown under `sparkAs('scene')`: read after `show`. */
   sparkSeen(): { form: string; size2: number } | null { return sparkSeen; },
   /** The living regular Crossbowmen of the window at this tick, nearest the knight first, with the act each is in, and how many of their shots fly: for finding a still's tick. Reads only. */
+  /** A sheet's word: the look of the sight's glint (../shots.ts, GLINT.look) for the pictures of this page until the next call; null: the game's own again. Answers the look in force. */
+  glintAs(look: string | null): string {
+    (GLINT as { look: string }).look = look === null ? GLINT_LOOK : look;
+    return GLINT.look;
+  },
   bowmenNow(): { tick: number; men: { id: number; state: string; card: string; dL: number }[]; shots: number } {
     const st = need().state;
     const at = st.rider.pos, v = st.view;
