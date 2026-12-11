@@ -1,5 +1,30 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 4:27 AM MT: SIGNS B, row O2618, the app's half: Main is told the ride the build cannot read, and its dark card opens the panel
+
+THE HEAD: the commit that holds this entry, over my last head f38faa8ff1e29a39adbccb0d463e464859acff47. The MANIFEST of src/data is not moved. src/ui/layouts/MANIFEST.json comes moved inside screens helper 2's 58cce96d (his twelve prompts of O2659), by no hand of mine.
+
+WHAT IS ON IT over f38faa8f, first parent, oldest first:
+- 9f201a573, MERGE of screens helper 2's 58cce96d745be9e4d732624d2b4036254587253d, fetched by its full sha (the head the candidate took; it holds the binder's half, a3f292e8, and main caf5e0f3). 146 files moved by it, none of mine. Two conflicts met by hand: tests/tools/skips.list.ts (both comment blocks kept, the older first) and parts/SCREENS.md (made anew by its own test's writer). NOT merged: his newer dbbc5337, which moves src/app/core.ts.
+- 5b92837e8, THE RED: tests/app/main-dark-card.test.ts, floor reader 3's file byte for byte from his eb441778. MEASURED on that commit: 3 of 3 fail.
+- CARRIED, two test files of floor reader 8 byte for byte, no hand of mine in them: tests/app/prompt-over-dialog.test.ts from his adaf9263 (blob c544adc5) and tests/ui/binders/g2-hand-names-made.test.ts from his ad91ba18 (blob c730b050). WHY: the merge of 58cce96d made 3 tests red on my head (prompt-over-dialog 2 of 5, tests/ui/patience.test.ts 1 of 5), the pins of the fifth round's join that his two commits name and cure; both commits sit over the trial's join aab567c1, which is never merged, so the two files could come by no merge. The candidate 48134a75 holds the same two blobs (READ by their sha).
+- THE CURE, src/app/core.ts (+17, -9): `accountAt(id)` hands Main, and Main alone, the account with `run: UNREADABLE` where the kept ride cannot be read; `seen()` reads it; in `take`, the step that opens the Resume panel hands it `{ run: UNREADABLE }` in that state. `account()` is as it was: every other screen is told no ride.
+- tests/app/resume-road.test.ts (mine): one test turned (Main is now told the ride as one it cannot read, where it was told none) and three new: DISCARD RUN confirmed from the card's panel leaves Main with no card; the Loadout is told no ride; on a page that reads only the dark card stands and takes no press.
+
+MEASURED on this tree, each ride alone, niced 15:
+- tests/app/main-dark-card.test.ts with tests/app/resume-road.test.ts: 2 files, 39 passed, 0 failed.
+- tsc --noEmit: exit 0. `node tools/skips.mjs --check`: PASS, 157 rows. `node pipeline/data.mjs --check`: OK.
+- TEETH, each change made, ridden on the two files and put back (cmp of a kept copy): (T1) Main handed the plain account: 5 failed of 38, and the read-only test, added after, 1 failed of 1; (T2) the panel's line taken out of `take`: 3 failed of 38; (T3) the unreadable ride handed to every screen: 5 failed of 38, the Loadout's test and the G6 test of RIDE OUT among them.
+- THE JOIN, two selections of named files: (a) 93 files (every test of tests/app and tests/ui that names the unreadable ride, the card, the panel, the abandon or refund prompt, a Retry, a Take over, the notices or the banner; the skips' and the parts' tests): 92 files passed, 1,359 tests passed, 19 expected fail, 2 failed, both in prompt-over-dialog; (b) 170 files (every other test file of tests/app, tests/ui, tests/data and tests/tools that differs between 58cce96d and this head, or that the merge moved): 168 files passed, 1,690 tests passed, 15 expected fail, 4 skipped, 5 failed: 1 in tests/ui/patience.test.ts and 4 in tests/app/small-bar-ride.test.ts.
+- After the two files were carried: tests/app/prompt-over-dialog.test.ts, tests/ui/patience.test.ts and tests/ui/binders/g2-hand-names-made.test.ts together: 3 files, 11 passed, 1 skipped, 0 failed.
+- In the four windows, by a scratch file since removed: Main's moment is `saved_unreadable`, the card live, its press opens `resume_panel` at `incompatible`, and BACK returns to Main with the card; on a page that reads only the moment is `other_tab_unreadable_not_approved`, the card is drawn and not live, and its press does nothing.
+
+RED ON THIS HEAD, NOT MENDED, not mine: tests/app/small-bar-ride.test.ts, 4 of 6, at l.208, "the data's hash is the file's": the four stored rides of judged/ were stored on another set of the data. By what I READ it is no fruit of this head: no file of src/data or judged/ differs between f38faa8f and here, and the test file is the same blob; whether it was red on f38faa8f is UNKNOWN (not ridden there). The candidate stored its rides anew (6b3b08342, READ). I record no rides.
+
+WHAT STANDS AS A PICK: the Title, the Loadout and the Refund prompt are told no ride where the ride cannot be read (screens helper 2's word of 3:40 AM MT: his three binders read any kept ride as one that can be abandoned, or that keeps its upgrades). The Loadout's half is held by a test; the Title's and the Refund prompt's are held by no test of their own.
+
+NOT MEASURED: the built page (no build under the disk's rule; floor reader 3 saw the fault on the candidate's page at 3:33 AM MT); the whole test list; real keys; the card under a save fault.
+
 ## Dec 11, 2026, 3:49 AM MT: SIGNS B, row O3034: the measure of the pick on the other screens (the lead's sb48, sb49)
 
 THE HEAD: the commit that holds this entry, over my last head 6561822bb980267cf59d4cd2671d0ee0e3e0968b. MANIFEST not moved. No file of src is changed.

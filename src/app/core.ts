@@ -999,7 +999,7 @@ export function createCore(options: CoreOptions): Core {
   }
   /** The view of a screen of the road, made of the account, with the banner that stands now on the screens that carry one. */
   function seen(id: string, road: RoadScreen, was: unknown): unknown {
-    const view = road.view(account(), was, where(id));
+    const view = road.view(accountAt(id), was, where(id));
     return GROUND_OF[id] === undefined ? view : laid(view, troubleNow());
   }
   /** The Title's moment: the profile's, and under a banner the one the Title's own reducer names where this window holds its layout. */
@@ -1342,13 +1342,15 @@ export function createCore(options: CoreOptions): Core {
   }
   /**
    * THE RIDE THE BUILD CANNOT READ (exact-rules l.135, H9: "a deliberate discard with no invented run value";
-   * SCREENS-menus.md l.578, LR390: its card kept on Main, drawn dark, with its reason and no value). NOT BUILT:
-   * no file of Main composes the dark card, and Main's file of a saved ride shows the ride of its own
-   * composing where it is told a ride and no value of it (src/ui/binders/main_menu.ts `show`): a ride that is
-   * not the player's (SEEN on the built page, Dec 10, 2026). PICK, until the card is composed: the menus are
-   * told no ride (`account`), and the panel with the reason and DISCARD RUN opens at the press that would
-   * replace the ride (l.103, G6: "Any saved-run discard needs that confirmation instead of silently
-   * overwriting"), its way back the screen of that press. Undone by handing `toldRun()` whole in `account`.
+   * SCREENS-menus.md l.578, LR390 with LR490 (15): "keeps its Resume card where it was, drawn dark ...; it can
+   * be pressed ... Opening it shows the panel with `RESUME` dimmed and one reason line under it"; the keeper's
+   * row O2618). MAIN is told it, by the panel's own word as the ride kept (`accountAt`), and composes the dark
+   * card (src/ui/binders/main_menu.ts, `MainView.unread`); the card's press opens the panel with the reason
+   * and DISCARD RUN (`take`). EVERY OTHER SCREEN is told no ride (`account`), a PICK that stands: the Title,
+   * the Loadout and the Refund prompt read any ride kept as one that can be abandoned or that keeps its
+   * upgrades (their owner's word, Dec 11, 2026), and neither holds of a ride with no value to tell; so the
+   * panel opens at the press that would replace the ride (l.103, G6: "Any saved-run discard needs that
+   * confirmation instead of silently overwriting"), its way back the screen of that press.
    */
   const unread = (): boolean => toldRun() === UNREADABLE;
   /**
@@ -1359,12 +1361,14 @@ export function createCore(options: CoreOptions): Core {
     if (saves !== null) {
       // A Title shown as a returning profile's from outside (openScreen, openLive) reads as one that has ridden.
       const own = saves.account();
-      // A ride the build cannot read is told on its panel alone (`unread`): the menus read no ride here.
+      // A ride the build cannot read is told to Main (`accountAt`) and on its panel (`unread`): no ride here.
       const told = toldRun();
       return { ...own, rides: store.hasSave() ? Math.max(own.rides, ONE_RIDE) : own.rides, run: told === UNREADABLE ? null : told };
     }
     return { ...kept, rides: store.hasSave() ? Math.max(kept.rides, store.runsStarted(), ONE_RIDE) : emptyKept().rides, run: null };
   }
+  /** The account as a screen of the road reads it (`seen`): Main's holds the ride the build cannot read, by the panel's word for it (`unread`). */
+  const accountAt = (id: string): Kept => (id === OPENS.main && unread() ? { ...account(), run: UNREADABLE } : account());
   /** Where the road stands, for a screen's row (src/app/roads.ts). */
   function where(id: string): Where {
     const moments = layoutMoments(lay.family).filter((m) => m.startsWith(`${id}/`)).map((m) => m.slice(id.length + 1));
@@ -1681,6 +1685,10 @@ export function createCore(options: CoreOptions): Core {
           if (owed === null || readsOnly()) return 'none';
           return present(owed, false);
         }
+        // The dark card's press (SCREENS-menus.md l.578: "Opening it shows the panel with `RESUME` dimmed and one
+        // reason line under it"; O2618): the panel is told the ride by its own word, as at the press that would
+        // replace the ride.
+        if (step.screen === OPENS.resume && unread()) return openTo(step.screen, { run: UNREADABLE }, true, step.view);
         return openTo(step.screen, step.with, true, step.view);
       }
       case 'swap': return openTo(step.screen, step.with, false, step.view);
