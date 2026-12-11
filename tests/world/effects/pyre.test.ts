@@ -58,7 +58,13 @@ const line = (b: FrameBook = book) => {
   if (!l) throw new Error('no line for the Pyre Nova');
   return l.painter;
 };
-const lay = (it: Partial<WorldItem>, now = 500, b: FrameBook = book): Laid[] => { const s = sink(now); line(b)(item(it), s.sink); return s.laid; };
+// THE SCENE LISTS THE PYRE NOVA'S RING TWICE (kit/REQUESTS.md R192; src/contracts/world.ts, WorldItem.over: "The FIRST listing lies under the bodies
+// and the knight and says no word; the SECOND lies over them ... and on it, and on it alone, `over` is true. The second item is the first with this
+// word"). `lay` is the ring as the scene lists it: the two items, the first then the second, on one picture. The word is read through a narrow type
+// here until the contract's rev that holds it stands under this tree.
+const said = (it: Partial<WorldItem>, over: boolean): WorldItem => (over ? { ...item(it), over: true } as unknown as WorldItem : item(it));
+const layOne = (it: Partial<WorldItem>, over: boolean, now = 500, b: FrameBook = book): Laid[] => { const s = sink(now); line(b)(said(it, over), s.sink); return s.laid; };
+const lay = (it: Partial<WorldItem>, now = 500, b: FrameBook = book): Laid[] => { const s = sink(now); const l = line(b); l(said(it, false), s.sink); l(said(it, true), s.sink); return s.laid; };
 
 const SPAN = Math.round(settingNumber('w_pyre_hit_s') * settingNumber('sim_step_hz'));
 const BAND_L = settingNumber('w_pyre_ring_band_L');
@@ -126,7 +132,7 @@ describe('the Pyre Nova in the game\'s register', () => {
     expect(every!.pack).toBe(PACK);
     expect(every!.painter.dimInMark).toBe(true);
     for (const [what, it, now] of cases()) {
-      const a = sink(now); every!.painter(item(it), a.sink);
+      const a = sink(now); every!.painter(said(it, false), a.sink); every!.painter(said(it, true), a.sink);
       expect(a.laid, what).toEqual(lay(it, now, packed));
       expect(a.laid.length, what).toBeGreaterThan(0);
     }
@@ -147,6 +153,66 @@ describe('the Pyre Nova in the game\'s register', () => {
       }
     }
     expect([...seen].sort()).toEqual([EMBERS, BAND].sort());
+  });
+});
+
+// R192 (my request of Dec 6, 2026, 4:04 AM MT, taken by the lead at 4:07 AM MT; the scene builder's listing of Dec 11): the far half of the ring under
+// the bodies and the knight, the near half over them, so that the knight and a body stand IN the ring and not under a lid of flame.
+describe('the ring listed twice: the far half under the knight, the near half over him (R192)', () => {
+  const whole = (it: Partial<WorldItem>, now = 500): Laid[] => { const s = sink(now); pyreRing(book, () => ({ blood: true, brightness: 1 }), trailBandL(), settingNumber(FIREBALL_PART_SETTING))(item(it), s.sink); return s.laid; };
+  const key = (l: Laid): string => JSON.stringify([l.frame, l.x, l.y, l.sx, l.sy, l.rot, l.tint, l.alpha, l.ax, l.ay, l.add]);
+
+  it('the item without the word lays the chords whose seam stands up the screen from the middle (the far half) and none of the others; the item with the word the chords at the middle\'s height and down the screen (the near half) and none of the others', () => {
+    for (const last of LASTS) for (const into of steps()) {
+      const it0 = ringAt(last, into);
+      for (const c of chords(layOne(it0, false))) expect(c.y, `${last} L, step ${into}: a far chord`).toBeLessThan(AT.y);
+      for (const c of chords(layOne(it0, true))) expect(c.y, `${last} L, step ${into}: a near chord`).toBeGreaterThanOrEqual(AT.y);
+    }
+  });
+
+  it('the two halves are the whole ring: every picture the ring lays when it is laid whole is laid by one of the two items, none by both and none lost', () => {
+    for (const last of LASTS) for (const into of steps()) {
+      const it0 = ringAt(last, into);
+      const far = layOne(it0, false), near = layOne(it0, true);
+      expect([...far, ...near].map(key).sort(), `${last} L, step ${into}`).toEqual(whole(it0).map(key).sort());
+      expect(new Set([...far, ...near].map(key)).size, `${last} L, step ${into}: none twice`).toBe(far.length + near.length);
+    }
+  });
+
+  it('once the chords are born each half holds half of every count (the counts are even and go once round)', () => {
+    let seen = 0;
+    for (const last of LASTS) for (const into of steps()) {
+      const it0 = ringAt(last, into);
+      const far = chords(layOne(it0, false)), near = chords(layOne(it0, true));
+      if (far.length + near.length === 0) continue;
+      seen++;
+      expect(far.length, `${last} L, step ${into}`).toBeGreaterThan(0);
+      expect(near.length, `${last} L, step ${into}`).toBeGreaterThan(0);
+      expect(Math.abs(far.length - near.length), `${last} L, step ${into}: a chord at the middle\'s height goes to the near half, and with it its light`).toBeLessThanOrEqual(2 * 2 * PYRE.counts.length);
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('the embers of the birth are one picture about the knight, laid once, on the item under him: no blot of embers stands over the knight', () => {
+    let seen = 0;
+    for (const last of LASTS) for (const into of steps()) {
+      const it0 = ringAt(last, into);
+      expect(embers(layOne(it0, true)), `${last} L, step ${into}`).toEqual([]);
+      const under = embers(layOne(it0, false));
+      expect(under.map(key).sort()).toEqual(embers(whole(it0)).map(key).sort());
+      seen += under.length;
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('the ring laid whole is unchanged for a shape the scene lists once: the Maelstrom\'s fire ring is the whole ring (tests/world/effects/maelstrom.test.ts), and the painter of the whole ring reads no word', () => {
+    for (const last of LASTS) for (const into of [0, Math.round(SPAN / 2), SPAN - 1]) {
+      const it0 = ringAt(last, into);
+      const a = sink(500), b = sink(500);
+      const p = pyreRing(book, () => ({ blood: true, brightness: 1 }), trailBandL(), settingNumber(FIREBALL_PART_SETTING));
+      p(said(it0, false), a.sink); p(said(it0, true), b.sink);
+      expect(b.laid).toEqual(a.laid);
+    }
   });
 });
 
