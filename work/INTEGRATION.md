@@ -3511,3 +3511,10 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - THIN: no Back Kick was met in any ride (tells 0, hits 0), so the two clauses of the Kick hold nothing yet; no second burst of one Looter, so the rest between bursts holds nothing yet; no held step (a freeze) and no tougher Looter was met. The rider who chases kills before he trails long enough for a Kick.
 - NOT HELD: the Looter in the Open Field and on the Bridge (the level of the roster is walled); the gate being "NPC-only"; the look of the wind-up.
 - NOT RUN: the whole test list; the build; any other file on this head.
+
+### The row `OWED.boss.falling` out of the stub-beside-real test, on a side head over the bosses' builder's head (row O3029; `tests/sim/integration/stub-beside-real.test.ts`; Dec 11, 2026, 3:04 AM MT; the bosses' builder's mails of 2:41 AM and 2:54 AM MT)
+
+- THE RULING: the test's own note says a row of OWED "comes out in the head that follows the builder's". The bosses' builder's `agent/boss_builder-o2979` `de838905` holds the real door `falling` (READ: `src/sim/boss/index.ts`, `export function falling`, and the lords' pass-through in `src/sim/boss/lords/index.ts`).
+- THE HEAD: `agent/contract-falling-row-out` = `2e6f9cb7a15eaa00e512ec640b7d49b90b1ef621`, child of his `de838905`, pushed and read back equal. One file: the list OWED is empty, with a line that says what came out and why. It is a side head and not under this one, because this head does not stand over his; the row is not in the file here.
+- GREEN, MEASURED Dec 11, 2026, the run ended 3:03 AM MT, on `de838905` with the edit, the file alone: 134 passed of 134; `npx tsc --noEmit -p .` 0; `node tools/skips.mjs --check` PASS.
+- NOT RUN: the whole test list; the build; his own tests.
