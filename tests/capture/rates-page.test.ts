@@ -3,7 +3,7 @@
 // machine's Chromium (`node tools/rates.mjs <replay>`), not here.
 import { describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
-import { REPLAY_NAME, address, pictureClock, readRate } from '../../tools/rates.mjs';
+import { REPLAY_NAME, address, pictureClock, readRate, runPictures, untilRun } from '../../tools/rates.mjs';
 import { GAME_QUERY, parseAddress, parseGameAsk } from '../../src/app/mode';
 import { windowNames } from '../../tools/lib/game-page.mjs';
 import showcase from '../../config/showcase.json';
@@ -54,6 +54,124 @@ describe('the picture clock put in the page', () => {
     } finally {
       (globalThis as { window?: unknown }).window = before;
     }
+  });
+});
+
+describe('the pictures before the run', () => {
+  it('are given until a run stands: the page\'s ready waits for its first screen, and a screen is laid in a picture', () => {
+    // A page as far as the clock reads it, as the built page boots today: its first screen is laid in a
+    // picture, its `ready` follows that screen, and the run stands some pictures after `ready`.
+    type Clock = { given: number; before: number; toRun: (count: number, fps: number) => { stands: boolean; failed: string | null; before: number }; give: (count: number, fps: number, toStep: number) => unknown[][] };
+    const run = { step: 0, hash: 'h0', end: null as null | { route: string } };
+    let stands = false;
+    const times: number[] = [];
+    const TO_SCREEN = 2;
+    const TO_RUN = 5;
+    const page = { showcase: { ready: new Promise<void>(() => {}), run: () => (stands ? { ...run } : null) } } as unknown as { showcase: object; requestAnimationFrame: (f: (t: number) => void) => number; __pictures: Clock };
+    const before = (globalThis as { window?: unknown }).window;
+    (globalThis as { window?: unknown }).window = page;
+    try {
+      pictureClock();
+      // Nothing asked a picture yet (the page is still loading): none is given, and no run stands.
+      const fps = 4;
+      expect(page.__pictures.toRun(3, fps)).toEqual({ stands: false, failed: null, before: 0 });
+      const loop = (time: number): void => { times.push(time); if (times.length >= TO_RUN) stands = true; if (stands && times.length > TO_RUN) { run.step += 1; run.hash = `h${run.step}`; } page.requestAnimationFrame(loop); };
+      page.requestAnimationFrame(loop);
+      // The first screen: pictures are given, the run does not stand yet.
+      expect(page.__pictures.toRun(TO_SCREEN, fps)).toEqual({ stands: false, failed: null, before: TO_SCREEN });
+      // To the run and no picture further, however many are offered; and none more once it stands.
+      expect(page.__pictures.toRun(TO_RUN * 2, fps)).toEqual({ stands: true, failed: null, before: TO_RUN });
+      expect(page.__pictures.toRun(TO_RUN * 2, fps)).toEqual({ stands: true, failed: null, before: TO_RUN });
+      expect(run.step).toBe(0);
+      // The run's own pictures follow in one count and one time: each 1/fps of a second after the last.
+      expect(page.__pictures.give(2, fps, 9)).toEqual([[TO_RUN + 1, 1, 'h1', null], [TO_RUN + 2, 2, 'h2', null]]);
+      expect(times).toEqual(Array.from({ length: TO_RUN + 2 }, (_, i) => ((i + 1) * 1000) / fps));
+      expect(page.__pictures.given).toBe(TO_RUN + 2);
+      expect(page.__pictures.before).toBe(TO_RUN);
+    } finally {
+      (globalThis as { window?: unknown }).window = before;
+    }
+  });
+
+  it('tells the page\'s own word where its ready failed, and gives no picture after', async () => {
+    type Clock = { toRun: (count: number, fps: number) => { stands: boolean; failed: string | null; before: number } };
+    const WORD = 'the page could not start';
+    const failed = Promise.reject(new Error(WORD));
+    const page = { showcase: { ready: failed, run: () => null } } as unknown as { showcase: object; requestAnimationFrame: (f: (t: number) => void) => number; __pictures: Clock };
+    const before = (globalThis as { window?: unknown }).window;
+    (globalThis as { window?: unknown }).window = page;
+    try {
+      pictureClock();
+      let called = 0;
+      const loop = (): void => { called += 1; page.requestAnimationFrame(loop); };
+      page.requestAnimationFrame(loop);
+      expect(page.__pictures.toRun(1, 4)).toEqual({ stands: false, failed: null, before: 1 });
+      await failed.catch(() => {});
+      await Promise.resolve();
+      expect(page.__pictures.toRun(3, 4)).toEqual({ stands: false, failed: WORD, before: 1 });
+      expect(called).toBe(1);
+    } finally {
+      (globalThis as { window?: unknown }).window = before;
+    }
+  });
+});
+
+describe('the command\'s side of the pictures', () => {
+  type Read = [number, number, string, string | null];
+
+  it('gives pictures and waits in turn until a run stands, and says how many came before it', async () => {
+    const answers = [{ stands: false, failed: null, before: 0 }, { stands: false, failed: null, before: 1 }, { stands: true, failed: null, before: 2 }];
+    let asked = 0;
+    let waits = 0;
+    const before = await untilRun(async () => answers[asked++]!, async () => { waits += 1; });
+    expect(before).toBe(answers[answers.length - 1]!.before);
+    expect(asked).toBe(answers.length);
+    expect(waits).toBe(answers.length - 1);
+  });
+
+  it('ends with the page\'s own word where its ready failed, and with a line of its own where no run stands', async () => {
+    const WORD = 'the page could not start';
+    await expect(untilRun(async () => ({ stands: false, failed: WORD, before: 1 }), async () => {})).rejects.toThrow(new RegExp(`did not come ready: ${WORD}`));
+    const CALLS = 3;
+    let asked = 0;
+    await expect(untilRun(async () => { asked += 1; return { stands: false, failed: null, before: asked }; }, async () => {}, { calls: CALLS })).rejects.toThrow(new RegExp(`no run stood on the page after ${CALLS} calls and ${CALLS} pictures given`));
+    expect(asked).toBe(CALLS);
+  });
+
+  it('gives the pictures one call and one wait at a time until the run\'s first step, then by the batch with no wait', async () => {
+    // A page whose run stands at its first step for some pictures (the level's files are read), then steps
+    // once a picture to the step asked for.
+    const AT_START = 3;
+    const TO_STEP = 7;
+    const BATCH = 4;
+    let picture = 0;
+    let step = 0;
+    const counts: number[] = [];
+    let waits = 0;
+    const give = async (count: number): Promise<Read[]> => {
+      counts.push(count);
+      const read: Read[] = [];
+      for (let i = 0; i < count && step < TO_STEP; i++) {
+        picture += 1;
+        if (picture > AT_START) step += 1;
+        read.push([picture, step, `h${step}`, null]);
+      }
+      return read;
+    };
+    const got = await runPictures(give, async () => { waits += 1; }, 0, { batch: BATCH, startBatch: 1, calls: AT_START + 1 });
+    expect(got.picturesAtStart).toBe(AT_START);
+    expect(waits).toBe(AT_START);
+    expect(got.read.map((r: Read) => r[1])).toEqual([...Array.from({ length: AT_START }, () => 0), ...Array.from({ length: TO_STEP }, (_, i) => i + 1)]);
+    // One a call at the start and for the first step; then the batch, to the call that gives fewer than it may.
+    expect(counts).toEqual([...Array.from({ length: AT_START + 1 }, () => 1), BATCH, BATCH]);
+  });
+
+  it('ends at once where the run already stands at the step asked for, and with a line of its own where it never steps', async () => {
+    expect(await runPictures(async () => [], async () => {}, 0)).toEqual({ read: [], picturesAtStart: 0 });
+    const CALLS = 2;
+    let picture = 0;
+    const never = async (): Promise<Read[]> => { picture += 1; return [[picture, 0, 'h0', null]]; };
+    await expect(runPictures(never, async () => {}, 0, { startBatch: 1, calls: CALLS })).rejects.toThrow(new RegExp(`took no step on the page after ${CALLS} calls and ${CALLS} pictures given`));
   });
 });
 
