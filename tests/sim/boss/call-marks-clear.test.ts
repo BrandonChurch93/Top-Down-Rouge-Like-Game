@@ -32,10 +32,16 @@
 // from him (src/sim/boss/index.ts, entryOf; l.108 "Helpers enter at least 2 L from the rider through the ring
 // wall or on an entry mark"), and of the two such points it took the nearer to the mark though it lay in the
 // Warlord's body. The pick: the nearer of the two at which the helper's body does not overlap the boss's.
+//
+// THE ROLE'S MARKS WHERE NO CALL HAS LAID THEM (the boss roles' builder's word of Dec 10, 2026, 10:09 PM MT:
+// "it takes the same two kept places where the body is in hand"): a beat of a land's signature that calls
+// helpers at the role's own marks before the first Call to Arms has them laid by the same hand (warlord.ts,
+// the seam `helpers`), and that laying named no place to keep clear of. No land's signature of today calls
+// so: the test's own signature does. Held in clause 4.
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { warlord, warlordKit, warlordOwn } from '../../../src/sim/boss/warlord';
-import type { WarlordKit } from '../../../src/sim/boss/warlord';
+import type { WarlordKit, WarlordSeams } from '../../../src/sim/boss/warlord';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
@@ -236,5 +242,67 @@ describe('O2935: no entry mark of the Warlord\'s Call to Arms lies under him or 
       expect(under, 'no told mark is nearer his feet or the standard\'s foot than the card\'s length').toEqual([]);
       expect(inside, 'no guard is born inside his body').toEqual([]);
     });
+  }
+});
+
+/** The seconds of each part of the test's own beat: a stand-in of the test, no number of the game. */
+const PART_S = 1;
+
+/**
+ * The Warlord with a signature of this test's own: at the first joint of its loop, before any Call to Arms, a
+ * beat with no mark that calls the card's count of guards at the role's own marks. Ridden to the tick the
+ * helpers are asked for; the knight where `ride` puts him before the first tick.
+ */
+function beaten(strong: boolean, ride?: (f: F) => Vec): { f: F; before: number } {
+  let played = false;
+  const seams: WarlordSeams = {};
+  const f = roleFixture((frame) => warlord(frame, [{ land: fightOf('Warlord', strong).land, role: 'Warlord', name: 'a test', key: 'test', seams }]), 'Warlord', strong) as F;
+  f.answer = () => true;
+  seams.beat = (_state, _ctx, _fight, body) => {
+    if (played) return null;
+    played = true;
+    return {
+      name: 'a test', marks: [], clearOf: null, tellS: PART_S, strikeS: PART_S, recoveryS: PART_S, openS: NONE, instead: false, by: body.id, face: null,
+      helpers: { behaviour: f.kit.guards[NONE]!, count: f.kit.call.marks },
+    };
+  };
+  if (ride) rideTo(f, ride(f));
+  const before = f.calls.helpers.length;
+  until(f, () => f.calls.helpers.length > before || own(f).attack === 'call', 'the helpers of the test\'s beat');
+  return { f, before };
+}
+
+describe('O2935, the role\'s marks where no call has laid them: a beat that calls helpers at the role\'s own marks before the first Call to Arms asks for none under the Warlord (warlord.ts, the seam `helpers`; the boss roles\' builder\'s word of 10:09 PM MT)', () => {
+  for (const strong of [false, true]) {
+    const form = strong ? 'the stronger form' : 'the plain form';
+    for (const side of [ONE, -ONE]) {
+      it(`4. ${form}, a mark of the old laying near his point of the wall, to the ${side > NONE ? 'side the bearing grows to' : 'other side'}: each helper is asked for on the wall, at least the card's length from his feet and from the knight, and as many are asked for as with the knight where the old laying is clear`, () => {
+        // Where he stands when the beat's helpers are asked for, the knight on his own bearing (the old laying clear of him).
+        const bare = beaten(strong, (x) => placeAt(x.fight.ring!, bearingOf(x.fight.ring!, x.body.pos), (x.fight.ring!.r - x.kit.call.clearL) / TWICE));
+        const asked = bare.f.calls.helpers.length - bare.before;
+        expect(own(bare.f).attack, 'the helpers come before the first Call to Arms').not.toBe('call');
+        expect(asked, 'the beat\'s helpers are asked for').toBeGreaterThan(NONE);
+        const clear = bare.f.kit.call.clearL;
+        const ring = bare.f.fight.ring!;
+        const feet0 = { x: bare.f.body.pos.x, y: bare.f.body.pos.y };
+        const out = far(feet0, ring);
+        expect(out, 'he stands off the ring\'s middle').toBeGreaterThan(NONE);
+        const reach = Math.acos((ring.r * ring.r + out * out - clear * clear) / (TWICE * ring.r * out));
+        expect(reach, 'a part of the wall is nearer him than the card\'s length').toBeGreaterThan(NONE);
+
+        const { f, before } = beaten(strong, (x) => knightFor(x, feet0, side * OFF_SHARE * reach));
+        const feet = { x: f.body.pos.x, y: f.body.pos.y };
+        const rider = f.state.rider.pos;
+        // The premise: the old laying puts a mark nearer his feet than the card's length.
+        expect(least(oldPoints(f), feet), 'the old laying has a mark nearer his feet than the card\'s length').toBeLessThan(clear - HAIR);
+        const came = f.calls.helpers.slice(before).map((h) => h.mark);
+        expect(came.length, 'as many helpers are asked for as where the old laying is clear').toBe(asked);
+        came.forEach((m, k) => {
+          expect(Math.abs(far(m, ring) - ring.r), `helper ${k} is asked for on the wall`).toBeLessThan(HAIR);
+          expect(far(m, feet), `helper ${k} is asked for at least the card's length from his feet`).toBeGreaterThanOrEqual(clear - HAIR);
+          expect(far(m, rider), `helper ${k} is asked for at least the card's length from the knight`).toBeGreaterThanOrEqual(clear);
+        });
+      });
+    }
   }
 });
