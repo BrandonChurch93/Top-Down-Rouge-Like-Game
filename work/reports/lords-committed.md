@@ -505,3 +505,11 @@ Next lot: late.ts and by-name.ts.
   - NOT RUN: the two rides at 0.67 and 0.83, and anything over f6d80445; the rest of tests/lands/la5; the whole npm test, the build, the capture folder. NOT PLAYED. NOT READ: why the steers meet no such case on that line.
   - Lot 10 (baron.ts) is swept through: 84 changed, 50 red, 34 stood. Its tests are written in scratch, NOT RUN; next.
   - Free disk 5245 MB.
+- Dec 11, 2026, 10:04 AM MT. SWEEP, LOT 10 (baron.ts), on agent/lords-sweep-baron f1cf729da2b22b3c2ff5309899f4d0b96b608412, one commit over 151d81f1. Tests alone, two new files: tests/sim/boss/lords/baron-edges.test.ts (24 tests), tests/sim/boss/lords/baron-axes.test.ts (2 tests).
+  - MEASURED: 84 lines of baron.ts changed one at a time in scratch; 50 went red in the folder; 34 stood.
+  - Of the 34: 31 are held in baron-edges.test.ts, each MEASURED red under its own change (the file run alone against each). 1 (the four causeway directions with the gate left out) is held in baron-axes.test.ts, MEASURED red under it (2 of 2).
+  - 2 are held by nothing, and change nothing that can be read: the wall's seeking with a point on the wall counted as past it; the back of a wake's front with its floor of nought taken off.
+  - PICK (mine, in my piece; no plan line): baron-axes.test.ts turns geometry's gateAngle by the test's own hair, by a mock of that one name. Reason: today's gate lies a quarter turn from the plan's first axis, so no test on the real gate can tell the four directions with it from the four without. To undo: drop the file.
+  - MEASURED on f1cf729d: tests/sim/boss/lords with tests/engine-math.test.ts and tests/no-clock.test.ts, 122 files, 121 passed, 1 skipped; 2011 tests passed, 19 skipped, 0 failed. tsc 112 lines, all under tests/world/effects. baron.ts read the same as before the sweep (cmp).
+  - NOT RUN: the whole npm test, the build, tests/capture, tests/lands. NOT PLAYED.
+  - Free disk 5245 MB.
