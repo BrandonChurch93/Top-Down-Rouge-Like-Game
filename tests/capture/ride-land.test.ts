@@ -13,6 +13,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { gameCalls } from '../../src/capture/game-interface';
 import type { Game } from '../../src/contracts/game';
 import { buildData, createSim, firstRideStart } from '../../src/sim/index';

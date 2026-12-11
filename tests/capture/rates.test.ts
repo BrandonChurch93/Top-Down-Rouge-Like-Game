@@ -3,6 +3,7 @@
 // and one hand-made replay of the stub modules played at every rate the plan names.
 // Every expected number is read from the plan, from the data or from the run itself.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { openRules, pictureRates } from '../../tools/lib/replay-run.mjs';
 import { proveFile, ratesOf } from '../../tools/replay.mjs';
 import { firstRideStart, stubModules } from '../../src/sim/contract/index';

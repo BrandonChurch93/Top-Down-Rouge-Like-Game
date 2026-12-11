@@ -2,6 +2,7 @@
 // page, and what the pictures of one rate say against the headless play. The proof itself runs in the
 // machine's Chromium (`node tools/rates.mjs <replay>`), not here.
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { REPLAY_NAME, address, pictureClock, readRate } from '../../tools/rates.mjs';
 import { GAME_QUERY, parseAddress, parseGameAsk } from '../../src/app/mode';
 import { windowNames } from '../../tools/lib/game-page.mjs';
