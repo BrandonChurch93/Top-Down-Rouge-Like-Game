@@ -10,6 +10,7 @@
 //   --ride <file> --to <step>  in place of the hold: a stored ride of replays/ played as stored to that step
 //   --looks <a.json,b.json>    after the three stills, one more with the light for each look offered (a leaf of ways)
 //   --base <url>       the packs' folder as the page is served it (/assets/, the page's own, where none is named)
+//   --more off         the page's stand-in of R2 lays no added picture (R2's `more`): the light as the first sheet showed it
 //   --cost <n>         pictures timed each way (0: none)
 //   --look <file.json> an offer of a look for this sheet in place of the look settings' own (a LandLook)
 //   --out <dir>        under out/ (never committed)
@@ -31,6 +32,7 @@ const HOLD = typeof a.hold === 'string' ? Number(a.hold) : 20;
 const VIEW = a.view === 'data' ? 'data' : 'one';
 const LEVEL = typeof a.level === 'string' ? Number(a.level) : 1;
 const BASE = typeof a.base === 'string' ? a.base : '/assets/';
+const MORE = a.more !== 'off';
 const RIDE = typeof a.ride === 'string' ? JSON.parse(readFileSync(at(a.ride), 'utf8')) : null;
 const TO = typeof a.to === 'string' ? Number(a.to) : 0;
 const LOOKS = typeof a.looks === 'string' ? a.looks.split(',').map((f) => ({ file: f, look: JSON.parse(readFileSync(at(f), 'utf8')) })) : [];
@@ -75,6 +77,7 @@ try {
     const held = RIDE ? await page.evaluate((t) => window.lightDev.rideTo(t), TO) : await page.evaluate((s) => window.lightDev.hold(s), HOLD);
     if (held.end !== null) throw new Error(`${name}: the run had ended before the still (${held.end} at ${held.clockS.toFixed(1)} s): hold for less`);
     if (LOOK !== null) await page.evaluate((l) => window.lightDev.offer(l), LOOK);
+    facts.more = await page.evaluate((on) => window.lightDev.added(on), MORE);
     facts.look = await page.evaluate(() => window.lightDev.look());
     const real = await page.evaluate(() => window.lightDev.real);
     const stills = {};

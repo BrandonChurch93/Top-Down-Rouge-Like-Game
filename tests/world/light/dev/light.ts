@@ -15,7 +15,10 @@
 //     before the first part that is not the ground's, for the one render, and taken out again;
 //   - the tint: the scene's own sink is wrapped for the one drawing, and every part of a thing of the field or
 //     of a body is laid with its colour times `light.at` at that thing's foot; the ground, and the kinds drawn
-//     after the light, are laid as they are.
+//     after the light, are laid as they are;
+//   - the added laying (R2's line `more`, agreed on Dec 10, 2026, 5:55 PM MT): each PICTURE of such a thing is
+//     laid once more right over itself, ADDED, its own colour times `light.more` at the thing's foot; a picture
+//     that is added already (a glow) and the flat shapes of a stand-in are not laid again, as the scene will not.
 // Both reach into the scene's private fields BY NAME (world, sink, laying, item): a stand-in of a dev page, of
 // no use once R2 is cut, and wrong the day those names move (it throws then, it does not draw a wrong picture).
 // The page reads the machine's clock for ONE thing, to say how long a picture took (`cost`); nothing it draws
@@ -67,7 +70,11 @@ const inner = scene as unknown as Inner;
 const REAL = typeof inner.setLight === 'function';
 /** The place of the colour among what each call of the sink is handed (src/contracts/world.ts, WorldSink). */
 const COLOUR_AT = 6;
+/** The place of `add` among what `picture` is handed (src/contracts/world.ts, WorldSink.picture). */
+const ADD_AT = 10;
 const CALLS = ['add', 'wash', 'picture', 'shapeOf', 'part'] as const;
+/** The added laying on or off (off: the light as the first sheet showed it), for a sheet that lays both. */
+let ADDED = true;
 const mul = (a: number, b: number): number => {
   if (b === 0xffffff) return a;
   const ch = (s: number): number => Math.round((((a >> s) & 255) * ((b >> s) & 255)) / 255);
@@ -90,7 +97,7 @@ function viewNow(): LightView {
  * One picture on the canvas, the given way. What it laid. `known`: the view of this state and this alpha is the
  * scene's box's already (a picture of them was laid just before), so the stand-in need not lay one to learn it.
  */
-function draw(mode: Mode, alpha: number, known = false): { mode: Mode; by: string; firstAfterGround: number; tinted: number } {
+function draw(mode: Mode, alpha: number, known = false): { mode: Mode; by: string; firstAfterGround: number; tinted: number; added: number } {
   const state = need().state;
   scene.setDiagnostic('none');
   if (mode === 'today') {
@@ -98,7 +105,7 @@ function draw(mode: Mode, alpha: number, known = false): { mode: Mode; by: strin
     scene.draw(state, alpha);
     stage.renderer.render(top);
     finish(stage);
-    return { mode, by: 'the scene as it is', firstAfterGround: -1, tinted: 0 };
+    return { mode, by: 'the scene as it is', firstAfterGround: -1, tinted: 0, added: 0 };
   }
   light.setShown(true);
   light.setMap(mode === 'light');
@@ -107,23 +114,34 @@ function draw(mode: Mode, alpha: number, known = false): { mode: Mode; by: strin
     scene.draw(state, alpha);
     stage.renderer.render(top);
     finish(stage);
-    return { mode, by: 'the scene\'s own door setLight (R2)', firstAfterGround: -1, tinted: 0 };
+    return { mode, by: 'the scene\'s own door setLight (R2)', firstAfterGround: -1, tinted: 0, added: 0 };
   }
   // THE STAND-IN OF R2. The view of this picture is the scene's own: laid once plain, so that its box says it.
   if (!known) scene.draw(state, alpha);
   light.begin(state, alpha, viewNow(), false);
   const sink = inner.sink;
   const own = Object.fromEntries(CALLS.map((c) => [c, sink[c]])) as Inner['sink'];
-  let first = -1, tinted = 0;
+  let first = -1, tinted = 0, added = 0;
   for (const c of CALLS) {
     sink[c] = (...a: unknown[]): void => {
       const it = inner.laying[inner.item];
+      let more = 0;
+      const colour = a[COLOUR_AT] as number;
       if (it && it.kind !== 'ground') {
         if (first < 0) first = inner.world.used;
         const t = light.at(it.x, it.y, it.kind);
-        if (t !== 0xffffff) { a[COLOUR_AT] = mul(a[COLOUR_AT] as number, t); tinted += 1; }
+        if (t !== 0xffffff) { a[COLOUR_AT] = mul(colour, t); tinted += 1; }
+        if (c === 'picture' && a[ADD_AT] !== true && ADDED) more = light.more(it.x, it.y, it.kind);
       }
       own[c]!(...a);
+      if (more !== 0) {
+        const again = [...a];
+        while (again.length <= ADD_AT) again.push(undefined);
+        again[COLOUR_AT] = mul(colour, more);
+        again[ADD_AT] = true;
+        own[c]!(...again);
+        added += 1;
+      }
     };
   }
   try { scene.draw(state, alpha); } finally { for (const c of CALLS) sink[c] = own[c]!; }
@@ -133,7 +151,7 @@ function draw(mode: Mode, alpha: number, known = false): { mode: Mode; by: strin
   const at = Math.min(...after);
   box.addChildAt(light.node, at);
   try { stage.renderer.render(top); finish(stage); } finally { box.removeChild(light.node); }
-  return { mode, by: 'the page\'s stand-in of R2 (the node put into the scene\'s world box after the ground; the sink wrapped)', firstAfterGround: at, tinted };
+  return { mode, by: 'the page\'s stand-in of R2 (the node put into the scene\'s world box after the ground; the sink wrapped)', firstAfterGround: at, tinted, added };
 }
 
 const lightDev = {
@@ -177,6 +195,8 @@ const lightDev = {
       gems: s.field.gems.length, shapes: s.shapes.map((q) => `${q.weapon} ${q.phase} ${q.shape.kind}`), overlay: s.run.overlay === null ? null : JSON.stringify(s.run.overlay), end: s.run.end === null ? null : JSON.stringify(s.run.end),
     };
   },
+  /** The added laying of the stand-in on or off (R2's `more`); what it is now. No use on the scene's own door. */
+  added(on: boolean): boolean { ADDED = on; return ADDED; },
   /** The app's way in, whole: `install(base)` once, then the door's `enter` of the run's own level. */
   async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[] }> {
     const level = levelId(need().state.meta.level);

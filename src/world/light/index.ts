@@ -125,7 +125,13 @@ export interface WorldLight {
   begin(state: State, alpha: number, view: Readonly<LightView>, before: boolean): void;
   /** The tint of a thing whose foot stands at (x, y), in L, by its kind: 0xRRGGBB, white where nothing changes. */
   at(x: number, y: number, kind: string): number;
-  /** Off: both nodes hidden and every answer white. */
+  /**
+   * The colour the scene ADDS to that thing, asked right after `at`: 0xRRGGBB, 0 where nothing is added. Each
+   * part of the item is laid once more over itself, added, its colour times this value (kit/REQUESTS.md R2,
+   * the line of Dec 10, 2026, 5:55 PM MT). It is the glow the ground is given at that place, under the same cap.
+   */
+  more(x: number, y: number, kind: string): number;
+  /** Off: both nodes hidden, every tint white and nothing added. */
   setShown(on: boolean): void;
   /** The light map on or off. Off is the named fallback (kit/03-METHOD.md l.154): the grade and the coded shadows alone. */
   setMap(on: boolean): void;
@@ -162,6 +168,7 @@ export function createLevelLight(lookOf: (level: string) => LandLook | null = la
       else slot.hide();
     },
     at: table.at,
+    more: table.more,
     setShown(on) {
       table.setShown(on);
       if (!on) { now.hide(); was.hide(); }

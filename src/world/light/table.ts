@@ -21,6 +21,12 @@
 // costs one quad over the view and one small upload a picture: no second drawing of the scene, no filter.
 // What the light adds above white cannot brighten a multiplied floor, so a share of it (`glow`) is laid back
 // over the floor as a second quad, added. The coded shadows are soft dark ovals in the same slot.
+//   - ONE QUESTION MORE a thing or a body, right after `at`: `more(x, y, kind)`, the colour the scene ADDS to
+//     it (the lead's fb40 (a) of Dec 10, 2026, 5:52 PM MT; the scene's builder's yes of 5:55 PM MT: each part
+//     of the item laid once more over itself, added, its colour times this value). A tint can only darken, so
+//     under a white ambient the bodies near a weapon are lit by this laying. The answer is the glow the ground
+//     is given at that place, read as the drawing's filter stretches it: one light on the floor and on the
+//     figure standing on it, and the same cap for both.
 //
 // IT READS THE STATE AND CHANGES NOTHING IN IT; no clock, no random number: the same state and view give the
 // same table (tests/world/light/light.test.ts).
@@ -176,6 +182,8 @@ export interface LightTable {
   /** The light of this picture; false where nothing is lit (set off, or a land with no preset). */
   begin(state: State, view: Readonly<LightView>): boolean;
   at(x: number, y: number, kind: string): number;
+  /** The colour to add to a thing whose foot stands at (x, y), by its kind: 0xRRGGBB, 0 where nothing is added. */
+  more(x: number, y: number, kind: string): number;
   setShown(on: boolean): void;
   setMap(on: boolean): void;
   /** The player's words, from the next `begin` on. */
@@ -301,21 +309,21 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
   }
   let glows = false;
 
-  /** The table read at a place as the drawing's filter reads it: between the four cells about it. */
-  function sample(x: number, y: number): number {
-    if (!facts.lit) return WHITE;
+  /** A table read at a place as the drawing's filter reads it: between the four cells about it. */
+  function read4(from: Uint8Array, x: number, y: number): number {
     const { x0, y0, cellL, cols, rows } = facts;
     const fx = Math.min(Math.max((x - x0) / cellL, 0), cols - 1), fy = Math.min(Math.max((y - y0) / cellL, 0), rows - 1);
     const c = Math.min(Math.floor(fx), cols - 2), r = Math.min(Math.floor(fy), rows - 2);
     const u = fx - c, w = fy - r;
     let out = 0;
     for (let k = 0; k < 3; k++) {
-      const a = bytes[(r * cols + c) * 4 + k]!, b = bytes[(r * cols + c + 1) * 4 + k]!;
-      const d = bytes[((r + 1) * cols + c) * 4 + k]!, e = bytes[((r + 1) * cols + c + 1) * 4 + k]!;
+      const a = from[(r * cols + c) * 4 + k]!, b = from[(r * cols + c + 1) * 4 + k]!;
+      const d = from[((r + 1) * cols + c) * 4 + k]!, e = from[((r + 1) * cols + c + 1) * 4 + k]!;
       out = (out << 8) | Math.round((a * (1 - u) + b * u) * (1 - w) + (d * (1 - u) + e * u) * w);
     }
     return out;
   }
+  const sample = (x: number, y: number): number => (facts.lit ? read4(bytes, x, y) : WHITE);
 
   return {
     begin(state, view) {
@@ -333,6 +341,11 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
     at(x, y, kind) {
       if (!facts.lit || GIVES_LIGHT.includes(kind) || AFTER_LIGHT.includes(kind)) return WHITE;
       return sample(x, y);
+    },
+    more(x, y, kind) {
+      // the glow of the ground at that place: every cell of it lies under the cap, so what lies between does
+      if (!facts.lit || !facts.map || !glows || GIVES_LIGHT.includes(kind) || AFTER_LIGHT.includes(kind)) return 0;
+      return read4(glow, x, y);
     },
     setShown(on) {
       shown = on;
