@@ -65,50 +65,53 @@ const taken = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')) as 
 const sha = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex');
 
 /** One list of pictures outside the base, held as `HOLD` says: every clause of the head, of each. */
-const holds = (title: string, words: string, PARTS: string[], HOLD: string): void => { describe(title, { timeout: READS_MS }, () => {
-  it('builds with no fault, and the trim names each beside the base by the file its plan reads', () => {
-    expect(made.faults).toEqual([]);
-    expect(shipped.faults).toEqual([]);
-    for (const name of PARTS) expect(BESIDE_THE_BASE, name).toContain(made.register.parts[name]!.file);
-  });
+const holds = (title: string, words: string, PARTS: string[], HOLD: string): void => {
+  // (The suite's line stands by itself and ends as tests/world/kit/ui_kit.test.ts reads it: every suite of the kit names the one limit.)
+  describe(title, { timeout: READS_MS }, () => {
+    it('builds with no fault, and the trim names each beside the base by the file its plan reads', () => {
+      expect(made.faults).toEqual([]);
+      expect(shipped.faults).toEqual([]);
+      for (const name of PARTS) expect(BESIDE_THE_BASE, name).toContain(made.register.parts[name]!.file);
+    });
 
-  it('each row says it is trimmed, at the plan\'s size: no side under its widest draw and less than a px a cut line over it', () => {
-    for (const name of PARTS) {
-      const row = made.register.parts[name]!;
-      const p = plan[row.file];
-      expect(p, `${name}: the plan holds no row of ${row.file}`).toBeDefined();
-      expect(row.trimmed, `${name}: not trimmed`).toBeDefined();
-      expect(p!.from, name).toEqual(cut.register.parts[name]!.size);
-      expect(row.size, name).toEqual(p!.size);
-      // Each side: not under its widest draw, and less than a px a cut line over it (the plan rounds every stretch
-      // between two cut lines up to a whole px by itself, and gives a whole picture's shorter side the proportion of
-      // its longer side as rounded: so a side stands under one px a stretch, and one more, over its widest draw).
-      for (const [side, was, lines] of [[row.size[0], p!.from[0], p!.x], [row.size[1], p!.from[1], p!.y]] as [number, number, [number, number][]][]) {
-        expect(side, name).toBeGreaterThanOrEqual(was * p!.scale - HAIR);
-        expect(side - was * p!.scale, name).toBeLessThan(lines.length);
-        expect(lines[lines.length - 1], name).toEqual([was, side]);
+    it('each row says it is trimmed, at the plan\'s size: no side under its widest draw and less than a px a cut line over it', () => {
+      for (const name of PARTS) {
+        const row = made.register.parts[name]!;
+        const p = plan[row.file];
+        expect(p, `${name}: the plan holds no row of ${row.file}`).toBeDefined();
+        expect(row.trimmed, `${name}: not trimmed`).toBeDefined();
+        expect(p!.from, name).toEqual(cut.register.parts[name]!.size);
+        expect(row.size, name).toEqual(p!.size);
+        // Each side: not under its widest draw, and less than a px a cut line over it (the plan rounds every stretch
+        // between two cut lines up to a whole px by itself, and gives a whole picture's shorter side the proportion of
+        // its longer side as rounded: so a side stands under one px a stretch, and one more, over its widest draw).
+        for (const [side, was, lines] of [[row.size[0], p!.from[0], p!.x], [row.size[1], p!.from[1], p!.y]] as [number, number, [number, number][]][]) {
+          expect(side, name).toBeGreaterThanOrEqual(was * p!.scale - HAIR);
+          expect(side - was * p!.scale, name).toBeLessThan(lines.length);
+          expect(lines[lines.length - 1], name).toEqual([was, side]);
+        }
       }
-    }
-  });
+    });
 
-  it('the picture that ships has that size; its original is the record\'s, untouched; it is held as it was', () => {
-    for (const name of PARTS) {
-      const row = shipped.register.parts[name]!;
-      expect(sizeOf(shipped.files.get(row.file)!, row.file), name).toEqual(made.register.parts[name]!.size);
-      expect(row.hold, name).toBe(HOLD);
-      expect(cut.register.parts[name]!.hold, name).toBe(HOLD);
-      const original = taken[name]!;
-      expect(sha(readFileSync(join(ROOT, SRC, original.original!))), `${name}: ${original.original}`).toBe(original.sha256);
-    }
-  });
+    it('the picture that ships has that size; its original is the record\'s, untouched; it is held as it was', () => {
+      for (const name of PARTS) {
+        const row = shipped.register.parts[name]!;
+        expect(sizeOf(shipped.files.get(row.file)!, row.file), name).toEqual(made.register.parts[name]!.size);
+        expect(row.hold, name).toBe(HOLD);
+        expect(cut.register.parts[name]!.hold, name).toBe(HOLD);
+        const original = taken[name]!;
+        expect(sha(readFileSync(join(ROOT, SRC, original.original!))), `${name}: ${original.original}`).toBe(original.sha256);
+      }
+    });
 
-  it('together they are loaded at fewer bytes than as cut', () => {
-    const bytes = (m: Made): number => [...new Set(PARTS.map((n) => m.register.parts[n]!.file))].reduce((s, f) => { const [w, h] = sizeOf(m.files.get(f)!, f); return s + w * h * CHANNELS; }, 0);
-    const [before, after] = [bytes(cut), bytes(shipped)];
-    console.log(`ui kit memory: ${PARTS.length} pictures ${words}, ${before} bytes loaded as cut, ${after} at their widest draw, ${before - after} fewer`);
-    expect(after).toBeLessThan(before);
+    it('together they are loaded at fewer bytes than as cut', () => {
+      const bytes = (m: Made): number => [...new Set(PARTS.map((n) => m.register.parts[n]!.file))].reduce((s, f) => { const [w, h] = sizeOf(m.files.get(f)!, f); return s + w * h * CHANNELS; }, 0);
+      const [before, after] = [bytes(cut), bytes(shipped)];
+      console.log(`ui kit memory: ${PARTS.length} pictures ${words}, ${before} bytes loaded as cut, ${after} at their widest draw, ${before - after} fewer`);
+      expect(after).toBeLessThan(before);
+    });
   });
-}); };
+};
 
 holds('the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132)', 'held over a ride', OVER_PARTS, OVER);
 holds('two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159)', 'held for the menus', MENUS_PARTS, MENUS);
