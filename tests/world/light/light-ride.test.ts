@@ -32,6 +32,16 @@
 //      hazard, warning, arena or ring");
 //   g. THE RIDE IS THE RIDE AS STORED: after the last step every checkpoint the rules made is the file's own
 //      (rule 1, "it reads the state and changes nothing in it", on a whole ride).
+//   h. THE PLAYER'S WORDS ON A RIDE (rules 13, 14 and 27; added Dec 10, 2026, 9:21 PM MT, after the leaf of the
+//      words found the fault rule 27 holds). Beside the light, tables of the same look are handed a word each
+//      (Effect brightness at half its start; Flashing reduced; Flashing off) and laid at every look. Under
+//      Flashing off no light is counted and nothing glows. Under the other two no cell of the map or of the
+//      glow is brighter than with no word, and what the weapons add to a cell is what they add with no word
+//      times the word's share, within the rounding of the tables (where the cell is not cut at white or at
+//      the glow's cap). The shadows are as many under every word. Held for a land whose gems give no light
+//      (the first land's, rule 21): a gem's light is not the word's to take, and where gems light the two
+//      rules of the share are not held here. The test bites: looks are counted where the way of before the
+//      cure (the share taken from each weapon's own light) lays another table than this one.
 //   And the test bites: lights, shadows and a shake are seen on the ride.
 // NOT HELD HERE, said so: no picture is drawn (PixiJS under Node lays no canvas); the scene's own door is not
 // ridden (it is not on main); the looks between two samples are not read. `LIGHT_RIDES=all` rides four rides
@@ -46,7 +56,7 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { landLook } from '../../../src/core/look/index';
 import { lineColour, lineNumber } from '../../../src/world/bodies/plan';
-import { AFTER_LIGHT, WHITE } from '../../../src/world/light/table';
+import { AFTER_LIGHT, WHITE, createLightTable } from '../../../src/world/light/table';
 import type { LightView } from '../../../src/world/light/table';
 import { windowPx } from '../../scenes/level/run';
 import { storedRide } from '../../scenes/level/stored-ride';
@@ -64,6 +74,8 @@ const WINDOW_OF: Record<string, string> = { computer: 'wide', ipad: 'ipad', phon
 /** The looks at the light in a second of the rules: the test's own, of no rule of the game. */
 const LOOKS_A_SECOND = 6;
 const ALL = process.env.LIGHT_RIDES === 'all';
+/** `LIGHT_RIDES=tally` rides the short ride alone and prints its tally, as `all` prints each. */
+const TALLY = process.env.LIGHT_RIDES !== undefined;
 
 /** The ride every run rides (the shortest stored ride of the first land: a death in its first level). */
 const SHORT = 'replays/la1-1-death.json';
@@ -82,6 +94,12 @@ interface Ridden {
   sizes: Set<string>;
   storedAs: string[];
   madeAs: string[];
+  /** h. The looks where a word's table is not the table of the way before rule 27's cure. */
+  bitten: number;
+  /** The looks with two lights or more, and with none. */
+  met: number;
+  unlit: number;
+  gemsLight: boolean;
 }
 
 function ride(path: string): Ridden {
@@ -102,7 +120,19 @@ function ride(path: string): Ridden {
   // e. the darkest a body alone is given, by the part: the plan's contact shadow times the look's share of it
   const darkest = { thrown: Math.min(1, contact * look.shadow.ofContact), pool: Math.min(1, contact * (look.shadow.pool?.ofContact ?? 0)) };
   const colour = lineColour('contact_shadow_rgb');
-  const out: Ridden = { steps: 0, looks: 0, faults: [], lights: 0, shadows: 0, shaken: 0, pictures: 0, sizes: new Set(), storedAs: [], madeAs: [] };
+  // h. the tables of the words: none, half the slider, Flashing reduced, Flashing off; and the way before the cure
+  const half = settingNumber('vfx_brightness_pct') / 2;
+  const plain = createLightTable();
+  const off = createLightTable();
+  off.setWords({ flashing: 'off' });
+  const worded = [{ said: 'Effect brightness at half its start', share: half / 100, words: { brightnessPct: half } }, { said: 'Flashing reduced', share: look.reducedShare, words: { flashing: 'reduced' } }]
+    .map((w) => {
+      const table = createLightTable();
+      table.setWords(w.words);
+      return { ...w, table, before: createLightTable((level) => { const l = landLook(level); return l === null ? null : { ...l, weapon: { ...l.weapon, gain: l.weapon.gain * w.share } }; }) };
+    });
+  const gemsLight = look.gem.gain > 0 && look.gem.reachL > 0;
+  const out: Ridden = { steps: 0, looks: 0, faults: [], lights: 0, shadows: 0, shaken: 0, pictures: 0, sizes: new Set(), storedAs: [], madeAs: [], bitten: 0, met: 0, unlit: 0, gemsLight };
   const fault = (n: number, what: string): void => { if (out.faults.length < 40) out.faults.push(`step ${n}: ${what}`); };
   let sources: unknown[] = [], asked = '';
   // The loop is bound by the ride's own length.
@@ -126,6 +156,8 @@ function ride(path: string): Ridden {
     if (!f.lit) { fault(n, 'nothing lit on a land with a look'); continue; }
     for (const [k, v] of Object.entries(f)) if (typeof v === 'number' && !Number.isFinite(v)) fault(n, `the facts' ${k} is ${v}`);
     out.lights = Math.max(out.lights, f.lights);
+    if (f.lights >= 2) out.met++;
+    if (f.lights === 0) out.unlit++;
     // b. the map covers the view grown by the shake
     const s = view.shakeL;
     if (!(f.x0 <= view.x - view.w / 2 - s)) fault(n, `the map begins ${f.x0 - (view.x - view.w / 2 - s)} L inside the view's left`);
@@ -172,11 +204,39 @@ function ride(path: string): Ridden {
       if (light.at(state.rider.pos.x, state.rider.pos.y, kind) !== WHITE) fault(n, `the kind ${kind} is tinted`);
       if (light.more(state.rider.pos.x, state.rider.pos.y, kind) !== 0) fault(n, `the kind ${kind} is given more`);
     }
+    // h. the player's words
+    plain.begin(state, view);
+    off.begin(state, view);
+    if (off.facts().lights !== 0 || off.glows()) fault(n, `under Flashing off ${off.facts().lights} lights are counted${off.glows() ? ' and the ground glows' : ''}`);
+    if (off.shadows().length !== casts.length) fault(n, `under Flashing off ${off.shadows().length} shadows, with no word ${casts.length}`);
+    const pb = plain.bytes(), pg = plain.glow(), ob = off.bytes();
+    let bit = false;
+    for (const w of worded) {
+      w.table.begin(state, view);
+      w.before.begin(state, view);
+      if (w.table.shadows().length !== casts.length) fault(n, `under ${w.said} ${w.table.shadows().length} shadows, with no word ${casts.length}`);
+      if (gemsLight) continue;
+      const wb = w.table.bytes(), wg = w.table.glow(), bb = w.before.bytes(), bg = w.before.glow();
+      let brighter = -1, share = -1;
+      for (let i = 0; i < wb.length; i += 4) {
+        for (let c = 0; c < 3; c++) {
+          const k = i + c;
+          if (Math.abs(wb[k]! - bb[k]!) > 1 || Math.abs(wg[k]! - bg[k]!) > 1) bit = true;
+          if (wb[k]! > pb[k]! || wg[k]! > pg[k]!) brighter = k;
+          // the map's part where the cell is not cut at white; the glow's where it is not cut at the cap
+          if (pb[k]! < 255 && Math.abs((wb[k]! - ob[k]!) - (pb[k]! - ob[k]!) * w.share) > 2) share = k;
+          if (ob[k] === 255 && pg[k]! < cap && Math.abs(wg[k]! - pg[k]! * w.share) > 1) share = k;
+        }
+      }
+      if (brighter >= 0) fault(n, `under ${w.said} a cell is brighter than with no word: map ${wb[brighter]} over ${pb[brighter]}, glow ${wg[brighter]} over ${pg[brighter]}`);
+      if (share >= 0) fault(n, `under ${w.said} a cell holds another share than ${w.share} of the light with no word: map ${wb[share]} (none ${ob[share]}, whole ${pb[share]}), glow ${wg[share]} (whole ${pg[share]})`);
+    }
+    if (bit) out.bitten++;
   }
   // g. the ride is the ride as stored
   out.storedAs = file.checkpoints.map((c) => `${c.gateTick} ${c.hash}`);
   out.madeAs = sim.state.log.checkpoints.map((c) => `${c.gateTick} ${c.hash}`);
-  if (ALL) console.log(`${path}: ${out.steps} steps, ${out.looks} looks; the most lights at once ${out.lights}, the most shadows ${out.shadows}; ${out.shaken} looks with a shake; ${out.pictures} times a new picture, the sizes asked ${[...out.sizes].join(', ')}; ${out.madeAs.length} checkpoints; ${out.faults.length} faults`);
+  if (TALLY) console.log(`${path}: ${out.steps} steps, ${out.looks} looks; the most lights at once ${out.lights}, the most shadows ${out.shadows}; ${out.shaken} looks with a shake; ${out.pictures} times a new picture, the sizes asked ${[...out.sizes].join(', ')}; ${out.madeAs.length} checkpoints; ${out.met} looks with two lights or more, ${out.unlit} with none; ${out.bitten} looks where a word's table is not that of the way before rule 27's cure; ${out.faults.length} faults`);
   return out;
 }
 
@@ -188,6 +248,8 @@ function judge(r: Ridden): void {
   expect(r.lights, 'lights were seen').toBeGreaterThan(0);
   expect(r.shadows, 'shadows were seen').toBeGreaterThan(0);
   expect(r.shaken, 'a shake was seen').toBeGreaterThan(0);
+  // h. on a land whose gems give no light, the lights stood at the look's most on some look: the cure of rule 27 is ridden
+  if (!r.gemsLight) expect(r.bitten, 'looks where the way before the cure lays another table').toBeGreaterThan(0);
   // c. at most one making of pictures for each size the ride asked
   expect(r.pictures, 'the times a new picture was made, against the sizes the ride asked').toBeLessThanOrEqual(r.sizes.size);
 }

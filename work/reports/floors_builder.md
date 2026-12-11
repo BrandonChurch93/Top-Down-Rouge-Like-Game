@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 9:31 PM MT: rule 27 is held on the five rides too (clause h of the ride test): no fault; and how often the fault would have shown
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- tests/world/light/light-ride.test.ts, clause h (THE PLAYER'S WORDS ON A RIDE; no file of src): beside the light, tables of the land's own look are handed a word each (Effect brightness at half its start, Flashing reduced, Flashing off) at every look of a ride. Held: under Flashing off no light is counted and nothing glows; under the other two no cell of the map or of the glow is brighter than with no word, and what the weapons add to a cell is what they add with no word times the word's share, within the tables' rounding (where the cell is not cut at white or at the glow's cap); as many shadows under every word. For a land whose gems give no light (the first land, rule 21); where gems light the two rules of the share are not held there, said in the file. `LIGHT_RIDES=tally` rides the short ride alone and prints its tally.
+- THE CLAUSE WAS SEEN RED: with src/world/light/table.ts as it was before the cure (the bytes of 05d1af41, laid into the tree for that one run and taken out again; the file is the cure's byte for byte after, by cmp) the short ride fails from its step 840 on ("under Effect brightness at half its start a cell holds another share than 0.5 of the light with no word: ... glow 12 (whole 19)"). On the cure: 0 faults.
+- MEASURED 9:23 to 9:31 PM MT, niced, alone (`LIGHT_RIDES=all npx vitest run tests/world/light`): 2 files, 31 passed, 0 failed, 0 skipped, 448 s; 0 faults on each of the five rides. The tallies: of 20,141 looks, 18,444 hold two lights or more (the death ride 1,278 of 1,362; the first level whole 3,401 of 3,936; the Bridge 4,138 of 4,199; the lord's level on the iPad 5,256 of 6,114; the Bridge on the upright phone 4,371 of 4,530), and on 18,186 of them the table under a word is another than the way before the cure laid. SO THE FAULT OF MINE WOULD HAVE SHOWN ON NINE PICTURES OF TEN of a player who had turned Effect brightness down or set Flashing to reduced. It never lay on main.
+- The same tally says again what the leaves of the boss's marks said: on the first land two weapons' lights or more meet on nine looks of ten, so the light stands at the look's most about the knight nearly always (the look's `most` is one weapon's own strength). That is the matter of QUESTION 1 of FB38 and of the offer `meet: 'strongest'` (rule 24, used by no land); nothing of the look is changed before the lead's look.
+- MEASURED on this tree, each alone, niced: `npx tsc --noEmit` exit 0 (9:22 PM MT); `node tools/skips.mjs --check` PASS (9:31 PM MT; the clause adds no skip).
+- src/data/MANIFEST.json does not move; no stored ride moves (read, never written). Whole npm test and build NOT RUN (the cut tree). Free disk 4022 MB.
+
 ## Dec 10, 2026, 9:19 PM MT: the leaf of the player's settings (Effect brightness, Flashing, Graphics quality) and A FAULT OF MINE it found, cured: the light's rule 27
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
