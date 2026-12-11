@@ -46,11 +46,19 @@
 //    level's lord record" (G7) and a land holds one lord's level. One function here reads it (`lordBest`).
 //  - The time is the WAVE clock's (G4; l.487, 15:00 beside 16:48 total): the lord's ride of (3) stands longer than
 //    its wave clock ran, and the screen must show the wave's.
+// THE OTHER ROUTES (the lot of Dec 10, 5:17 PM MT; exact-rules l.108 to l.115, the table of the routes):
+//  - (1) Restart writes the record of the ride it ended (l.114: "G4, G5 and G7 for the previous run only");
+//    Save and leave writes none (l.112: "no terminal records or grants"), and the Abandon of the ride it saved
+//    writes it (l.115: "G4, G5 and G7 through the last good checkpoint"; SCREENS-menus.md l.483, "Level 4 now
+//    reads `Longest survived 04:30`").
+//  - (2) End the run inside the lord's ring writes his record as a fall does (G7: "On voluntary loss routes";
+//    l.113: "G4, G5 and G7 through the pause"); a fall inside the ring of a boss that is no lord writes the
+//    level's Longest survived and no lord's record (G7: "Update the level's lord record").
 // NOT HELD here, and why: the best lord BAR (its fill, its phase marks): `menu.land.best_lord` has no blank, and
 // no carried file of src/ui/layouts/land_view holds either key, so the bar's drawn form is not in this head; a
-// tie (G7): one stored figure cannot tell a tie kept from a tie written; Restart and Abandon as terminal routes
-// (G5; SCREENS-menus.md l.483); Save and leave writing none (l.112); "Cleared" in the place of the time after a
-// first clear (G4, LR14); the fight's identity, remaining and maximum health in the receipt (G7).
+// tie (G7): one stored figure cannot tell a tie kept from a tie written; "Cleared" in the place of the time
+// after a first clear (G4, LR14); the fight's identity, remaining and maximum health in the receipt (G7); a
+// page with no save (its account in memory holds no record of a level).
 // No number of the game is typed here: the lengths of the rides and the shares of the lord's health are the
 // test's own hands, named below.
 import '../ui/fit/limit-loop';
@@ -63,6 +71,7 @@ import type { Saves } from '../../src/app/save/index';
 import { levelId, stepHz } from '../../src/sim/index';
 import type { LevelId, Modules } from '../../src/sim/index';
 import { clockText } from '../../src/ui/bind';
+import { ACTION as ABANDON_GO } from '../../src/ui/binders/abandon_confirm';
 import { words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { composed, handLimit, pastDeathMoment, quietField, SEED, WINDOW_NAMES, windowOf } from './helpers';
@@ -77,6 +86,8 @@ const ONE_WINDOW = WINDOWS[0]!;
 const SHORT_S = 1;
 const FIRST_S = SHORT_S + 1;
 const LONG_S = FIRST_S + 1;
+/** The first place of a level's list of fights. No measure of the game. */
+const FIRST_FIGHT = 0;
 /** Twice: the middle of a part is one half of it. Arithmetic, no measure of the game. */
 const TWICE = 2;
 
@@ -86,6 +97,10 @@ const TO_LAND: [string, string][] = TO_LOADOUT.slice(0, TWICE);
 const RIDE_OUT = 'menu.loadout.ride_out';
 /** Pause, Leave, End the run, Confirm (exact-rules l.224, J18: "use Leave, End the run, then Confirm"). */
 const END_THE_RUN = ['run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
+/** Pause, Restart, Confirm (exact-rules l.114: "Restart | ... | G4, G5 and G7 for the previous run only | Fresh ride on the same level"). */
+const RESTART = ['run.pause.restart', 'run.pause.restart_btn'];
+/** Pause, Leave, Save and leave (exact-rules l.112: "no terminal records or grants"). */
+const SAVE_AND_LEAVE = ['run.pause.leave', 'run.pause.leave_save_btn'];
 
 interface Page { saves: Saves; core: Core }
 
@@ -151,6 +166,28 @@ async function endTheRun({ saves, core }: Page): Promise<void> {
   toMain(core);
 }
 
+/** Pause, Restart, Confirm; the level is ridden anew at once. */
+async function restart({ saves, core }: Page): Promise<void> {
+  const before = core.state();
+  core.act('pause');
+  core.step();
+  for (const press of RESTART) { core.act(press); core.step(); }
+  await settled(saves);
+  if (core.state() === null || core.state() === before) throw new Error(`the test's own road: Restart began no ride anew; the screen is ${JSON.stringify(core.screen())}`);
+}
+/** Pause, Leave, Save and leave; Main stands when the store has the ride. */
+async function saveAndLeave({ saves, core }: Page): Promise<void> {
+  core.act('pause');
+  core.step();
+  for (const press of SAVE_AND_LEAVE) { core.act(press); core.step(); }
+  for (let n = 0; core.screen().id !== 'main_menu'; n++) {
+    if (n >= handLimit()) throw new Error(`the test's own road: Save and leave did not reach Main; the screen is ${JSON.stringify(core.screen())}`);
+    await settled(saves);
+    core.step();
+  }
+  if (!saves.canResume()) throw new Error('the test\'s own road: Save and leave kept no ride');
+}
+
 /** The record of a level's longest ride, as the save holds it; undefined where none is written. */
 const longest = (saves: Saves, level: LevelId): number | undefined => saves.account().records.longest[level];
 /** The record of a land's lord, as the save holds it (account.ts l.365: by the land's id); undefined where none is written. */
@@ -185,9 +222,9 @@ interface RingFall extends Ended { share: number }
  * One ride of the lord's level from Main to a fall inside his ring. The stand-in of the long ride: the wave
  * clock runs the seconds asked, the fights before his are marked over and he is called (as
  * tests/app/lord-marker-over-mark.test.ts calls him); when his ring is locked his health is set by the test's
- * hand to the share `shareOf` gives for his phases, and the rider falls.
+ * hand to the share `shareOf` gives for his phases, and the rider falls, or the ride is ended by End the run.
  */
-async function fallInRing(at: Page & { lord: LordLevel }, shareOf: (phases: number) => number): Promise<RingFall> {
+async function fallInRing(at: Page & { lord: LordLevel }, shareOf: (phases: number) => number, how: 'fall' | 'endTheRun' = 'fall'): Promise<RingFall> {
   const { core, lord } = at;
   const level = await rideFromMain(at);
   if (level !== lord.level) throw new Error(`the test's own road: the map opened on ${level}, not on the lord's level ${lord.level}`);
@@ -203,6 +240,12 @@ async function fallInRing(at: Page & { lord: LordLevel }, shareOf: (phases: numb
   const body = state.enemies.find((e) => e.id === state.boss!.enemyId);
   if (body === undefined || state.boss!.phases === undefined) throw new Error('the test\'s own ride: the fight in the ring is no lord\'s');
   body.hp = body.maxHp * shareOf(state.boss!.phases);
+  if (how === 'endTheRun') {
+    const share = body.hp / body.maxHp;
+    if (!inRing()) throw new Error('the test\'s own ride: the ring did not stand at the press of Pause');
+    await endTheRun(at);
+    return { wave: state.clock.wave, tick: state.clock.tick, share };
+  }
   const ended = await fall(at);
   if (!inRing()) throw new Error('the test\'s own ride: the rider did not fall inside the locked ring');
   return { ...ended, share: body.hp / body.maxHp };
@@ -239,6 +282,38 @@ describe('O2012 (1): a ride that ends writes the level\'s Longest survived (exac
   }, RIDES_LOOP_MS);
 });
 
+describe('O2012 (1), the other routes that end a ride (exact-rules l.108 to l.115, the table of the routes)', () => {
+  it('Restart writes it for the ride it ended (l.114: "G4, G5 and G7 for the previous run only")', async () => {
+    const at = await page(ONE_WINDOW, quietField);
+    const { saves, core } = at;
+    if (core.act('menu.title.ride') !== 'screen' || core.state() === null) throw new Error('the test\'s own road: the Title\'s Ride began no ride');
+    await settled(saves);
+    const level = core.state()!.meta.start.level;
+    rideFor(core, FIRST_S);
+    await restart(at);
+    expect(core.state()!.meta.start.level).toBe(level);
+    expect(longest(saves, level), `records.longest of ${level} after a ride of ${FIRST_S} s of the wave clock ended by Restart`).toBeTypeOf('number');
+  }, RIDES_LOOP_MS);
+
+  it('Save and leave writes none (l.112); the Abandon of the ride it saved writes it (l.115: "through the last good checkpoint")', async () => {
+    const at = await page(ONE_WINDOW, quietField);
+    const { saves, core } = at;
+    if (core.act('menu.title.ride') !== 'screen' || core.state() === null) throw new Error('the test\'s own road: the Title\'s Ride began no ride');
+    await settled(saves);
+    const level = core.state()!.meta.start.level;
+    rideFor(core, FIRST_S);
+    await saveAndLeave(at);
+    expect(longest(saves, level), `records.longest of ${level} after Save and leave ("no terminal records or grants")`).toBeUndefined();
+    // A new ride over the saved one is asked first (l.103, G6): RIDE OUT opens Abandon-and-ride, and its confirm ends the saved ride.
+    walk(core, TO_LOADOUT);
+    walk(core, [[RIDE_OUT, 'abandon_confirm']]);
+    if (core.act(ABANDON_GO) !== 'screen' || core.state() === null) throw new Error(`the test's own road: Abandon-and-ride began no ride; the screen is ${JSON.stringify(core.screen())}`);
+    await settled(saves);
+    expect(saves.canResume() && core.state()!.clock.wave >= FIRST_S * stepHz(), 'the ride on hand is the new one, not the one saved').toBe(false);
+    expect(longest(saves, level), `records.longest of ${level} after the Abandon of a ride saved at ${FIRST_S} s of the wave clock`).toBeTypeOf('number');
+  }, RIDES_LOOP_MS);
+});
+
 describe('O2012 (2): a fall inside the lord\'s ring writes the lord\'s best for its land (exact-rules l.105, G7; l.231, J25)', () => {
   it('the first fall writes it; a fall with less of his health left lowers it; a fall with more leaves it', async () => {
     const at = await lordPage(ONE_WINDOW);
@@ -259,6 +334,36 @@ describe('O2012 (2): a fall inside the lord\'s ring writes the lord\'s best for 
     const again = await fallInRing(at, MOST_LEFT);
     expect(again.share, 'the test\'s own hands: the third fall left more of his health than the second').toBeGreaterThan(little.share);
     expect(lordBest(saves, lord.land), `records.lord_best of ${lord.land} after a fall with more of his health left`).toBe(second);
+  }, RIDES_LOOP_MS);
+});
+
+describe('O2012 (2), what else the lord\'s record is and is not (exact-rules l.105, G7; l.113)', () => {
+  it('End the run inside his ring writes it as a fall does (G7: "On voluntary loss routes"; l.113: "G4, G5 and G7 through the pause")', async () => {
+    const at = await lordPage(ONE_WINDOW);
+    const { saves, lord } = at;
+    await fallInRing(at, MOST_LEFT, 'endTheRun');
+    expect(lordBest(saves, lord.land), `records.lord_best of ${lord.land} after End the run inside the lord's ring of ${lord.level}`).toBeTypeOf('number');
+  }, RIDES_LOOP_MS);
+
+  it('a fall inside the ring of a boss that is no lord writes the level\'s Longest survived and no lord\'s record (G7: "the level\'s lord record")', async () => {
+    const at = await lordPage(ONE_WINDOW);
+    const { saves, core, lord } = at;
+    const level = await rideFromMain(at);
+    rideFor(core, SHORT_S);
+    const state = core.state()!;
+    // The level's first fight, a boss's: the test asks that the data's row is no lord's.
+    const first = FIRST_FIGHT;
+    if (lord.at === first || core.data.level(level).fights[first]!.row.lord === true) throw new Error('the test\'s own ride: the level\'s first fight is the lord\'s');
+    state.due.bossWarning = first;
+    const inRing = (): boolean => state.boss !== null && state.boss.fight === first && state.boss.stage === 'fight' && state.boss.ring !== null && state.boss.ring.locked;
+    for (let n = 0; !inRing(); n++) {
+      if (n >= handLimit() || state.run.end !== null) throw new Error('the test\'s own ride: the boss\'s ring never locked');
+      core.step();
+    }
+    await fall(at);
+    if (!inRing()) throw new Error('the test\'s own ride: the rider did not fall inside the boss\'s ring');
+    expect(lordBest(saves, lord.land), `records.lord_best of ${lord.land} after a fall inside a boss's ring`).toBeUndefined();
+    expect(longest(saves, level), `records.longest of ${level} after that fall`).toBeTypeOf('number');
   }, RIDES_LOOP_MS);
 });
 
