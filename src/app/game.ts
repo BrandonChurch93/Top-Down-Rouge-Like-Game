@@ -1117,7 +1117,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // frame fades into is laid from the facts the core gives for it (`fades`).
     const told = fades ? fade.ui : core.ui();
     const facts = state !== null && state === wholeFor ? atRest(told) : told;
-    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing());
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing(), source.moment);
     // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
     // 7's; SCREENS-run.md l.1129): the carried ground's clear patch is written with its middle on the rider's ground
     // pivot as the view shows it, after the binder's work. The ride stands still under the prompt, so the place
@@ -1234,7 +1234,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!plated && !core.fixed() && state !== null && ((facts as RunUiFacts).resultsRise ?? null) !== null) {
       const [resting, view, flashing, review, over] = [atRest(facts), core.view(), core.flashing(), core.review, core.state() !== null];
       risen = () => {
-        let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing);
+        let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing, source.moment);
         if (review !== null) rest = review.lay(rest, screen, sibling);
         composed = compose(rest, lay, { overScene: over, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
         // The key of no screen: the screen that comes is composed as any other.

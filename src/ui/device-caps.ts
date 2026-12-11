@@ -57,8 +57,8 @@ export const DEVICE_PARTS: Readonly<Record<DeviceCaps['by'], string>> = { keys: 
 /** What the name of the moment the data's builder lays for a device ends with, after the moment's own name. */
 export const deviceMoment = (moment: string, by: DeviceCaps['by']): string => `${moment}_${by}_not_approved`;
 
-/** The lines of a legend that name a fixed button, by their text keys (pick 2). */
-const FIXED: Readonly<Record<string, 'back' | 'confirm'>> = { 'menu.common.back': 'back', 'run.pause.resume': 'back', 'menu.common.confirm': 'confirm' };
+/** The lines of a legend that name a fixed button, by their text keys (pick 2): Back's, and Confirm's (the World map's legend words Confirm as the deed it does there, entering the land). */
+const FIXED: Readonly<Record<string, 'back' | 'confirm'>> = { 'menu.common.back': 'back', 'run.pause.resume': 'back', 'menu.common.confirm': 'confirm', 'menu.map.enter': 'confirm' };
 const REMAP = 'menu.remap.';
 const CAP = 'cap ';
 const TOOL = 'tool ';
@@ -160,4 +160,49 @@ export function bindDeviceCaps(holders: readonly LayoutElement[], ctx: Pick<Bind
   if (said === null) return;
   const moment = typeof from === 'string' ? deviceMoment(from, said.by) : from[said.by];
   deviceCaps(holders, said, () => (moment === undefined ? null : ctx.sibling?.(moment)?.elements ?? null));
+}
+
+/** The plate a file lays under a legend, by the composer's own name of it (src/ui/layouts: `ground of the key legend`). */
+const plateUnder = (legend: string): string => `ground of the ${legend}`;
+
+/**
+ * A SCREEN'S ONE LINE, called where every screen is bound (src/ui/bound.ts), after its binder (floor reader
+ * 2's rows O3154 to O3158; the lead's ruling of Dec 11, 2026, 11:57 AM MT: caps on every form whenever a
+ * keyboard or a controller was used last, none with touch last; one cure in the program).
+ * `moment`: the moment the file bound is of; the device's own caps are taken from the moment the data's
+ * builder lays for the device beside it (`deviceMoment`), by `ctx.sibling`. Nothing where the app said nothing
+ * (a finger last, a fixed look): the file stands as laid and no moment is asked for.
+ *   1. A legend of the device's caps that the device's moment lays at its own level and the file holds
+ *      nowhere (a touch shape's file holds no cap) is laid as that moment lays it, with the plate under it
+ *      where the moment lays one, each after the element the moment lays it after.
+ *   2. Every holder of caps of the file follows the device (`deviceCaps`): a legend whole, a button its caps.
+ *   3. The plate under a legend the device's moment lays takes that moment's box: the plate is as wide as its
+ *      legend.
+ * PICK: nothing else of the device's moment is followed. A moment of a device differs from its moment by its
+ * caps, their legend and the plate under it; an element it moved besides stays where the screen's file has it.
+ * A binder that named its own holders before (the hand, the Settings) is not undone: its caps are the
+ * device's already and are left.
+ */
+export function bindScreenCaps(elements: LayoutElement[], ctx: Pick<BindContext, 'ui' | 'sibling'>, moment: string): void {
+  const said = capsSaid(ctx.ui);
+  if (said === null) return;
+  const twin = ctx.sibling?.(deviceMoment(moment, said.by))?.elements ?? null;
+  const mine = (el: LayoutElement): boolean => isLegend(el) && (el.children ?? []).some((kid) => isCap(kid) && of(kid, said.by));
+  const held = (name: string): LayoutElement | undefined => { for (const el of each(elements)) if (el.name === name) return el; return undefined; };
+  const legends = (twin ?? []).filter(mine);
+  if (twin !== null) for (const legend of legends) {
+    if (held(legend.name) !== undefined) continue;
+    // 1. Laid after the nearest element before it in the device's moment that the file holds; the plate first.
+    const plate = twin.find((el) => el.name === plateUnder(legend.name));
+    for (const el of plate === undefined || held(plate.name) !== undefined ? [legend] : [plate, legend]) {
+      const before = twin.slice(NONE, twin.indexOf(el)).reverse().map((prev) => elements.findIndex((own) => own.name === prev.name)).find((at) => at >= NONE);
+      elements.splice(before === undefined ? elements.length : before + 1, NONE, structuredClone(el));
+    }
+  }
+  deviceCaps(capHolders(elements), said, () => twin);
+  // 3. The plate under a legend of the device's moment, as that moment lays it.
+  if (twin !== null) for (const legend of legends) {
+    const [own, from] = [held(plateUnder(legend.name)), twin.find((el) => el.name === plateUnder(legend.name))];
+    if (own !== undefined && from?.box !== undefined && (held(legend.name)?.children ?? []).some((kid) => isCap(kid) && of(kid, said.by))) own.box = [...from.box];
+  }
 }

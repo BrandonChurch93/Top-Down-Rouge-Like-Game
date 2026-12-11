@@ -61,7 +61,7 @@ function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunU
   // The chest's summary takes Redraw and the overflow's note from other composed files, as the page does (src/app/game.ts).
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
   const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, lay.family, scale); } catch { return null; } };
-  const bare = bound(screen.id, file, state, ui, !core.fixed(), sibling, core.view());
+  const bare = bound(screen.id, file, state, ui, !core.fixed(), sibling, core.view(), undefined, screen.moment ?? screen.id);
   // The review door of the play copy lays over the binder's work, as the page does (src/app/game.ts).
   // The clear patch under the fallen prompt stands on the rider, as the page lays it (src/app/game.ts; O1381).
   const patched = (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null ? { ...bare, elements: revivePatch(bare.elements, state.rider.pos, state.view, lay) } : bare;
