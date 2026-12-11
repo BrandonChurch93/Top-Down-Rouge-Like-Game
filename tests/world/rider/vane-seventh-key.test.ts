@@ -88,7 +88,7 @@ const HISTORIES: History[] = [
 ];
 
 interface Told { loop: number; slot: number; card: string; step: string; fallback: boolean }
-interface Lock { loop: number; slot: number; card: string; marks: number; places: number; overBody: number; atWall: number; notTold: Told[]; outside: Told; outsideNamed: string[]; lordAt: Vec }
+interface Lock { loop: number; slot: number; card: string; marks: number; /** How many different sets of marks the card laid over the grid's places. */ markLooks: number; places: number; overBody: number; atWall: number; notTold: Told[]; outside: Told; outsideNamed: string[]; lordAt: Vec }
 interface Scan { locks: Lock[]; slots: number; gap: number; riderR: number; clear: number; fightLeft: boolean }
 
 /** A fight of his brought to the gate of the phase before the key's, the knight kept by a history. */
@@ -150,8 +150,9 @@ function scan(history: History, realRider: boolean): Scan {
     if (!locked) continue;
     const after = f.state;
     const b = lordNow();
-    const lock: Lock = { loop: o1.loop, slot: o1.slot, card: o1.card, marks: o1.hazards.length, places: grid.length, overBody: 0, atWall: 0, notTold: [], outside: told(), outsideNamed: [], lordAt: { ...b.pos } };
+    const lock: Lock = { loop: o1.loop, slot: o1.slot, card: o1.card, marks: o1.hazards.length, markLooks: 0, places: grid.length, overBody: 0, atWall: 0, notTold: [], outside: told(), outsideNamed: [], lordAt: { ...b.pos } };
     slotsSeen.add(o1.slot);
+    const looks = new Set<string>();
     for (const p of grid) {
       f.state = structuredClone(before);
       rideTo(f, p);
@@ -160,7 +161,9 @@ function scan(history: History, realRider: boolean): Scan {
       tick(f);
       const t = told();
       if (t.step !== 'tell' || t.fallback || t.card !== lock.card || t.slot !== lock.slot) lock.notTold.push(t);
+      looks.add(JSON.stringify(own(f).hazards.map((id) => f.state.hazards.find((x) => x.id === id)?.shape)));
     }
+    lock.markLooks = looks.size;
     // outside the ring, where no player rides: what the same scan brings, and the keys the painter names to the next slot
     f.state = structuredClone(before);
     const far = place({ x: OUTSIDE_SHARE, y: 0 });
@@ -239,6 +242,19 @@ describe(`Castellan Vane, the seventh key no ride lays (${KEY}): no place inside
         expect(l.outside.fallback, `loop ${l.loop}, slot ${l.slot}, ${l.card}`).toBe(true);
         expect(l.outsideNamed, `loop ${l.loop}, slot ${l.slot}, ${l.card}`).toContain(KEY);
       }
+    });
+
+    it(`${r.name}, the knight ${h.name}: what the marks of a lock hang on: the card of the most marks lays them the same at every place of the grid, a card of fewer aims them by the knight's place, and each loop is as the first`, () => {
+      const s = scan(h, r.real);
+      const most = Math.max(...s.locks.map((l) => l.marks));
+      const fixed = s.locks.filter((l) => l.marks === most);
+      const aimed = s.locks.filter((l) => l.marks > 0 && l.marks < most);
+      expect(fixed.length).toBe(LOOPS);
+      expect(aimed.length).toBe(LOOPS);
+      for (const l of fixed) expect(l.markLooks, `loop ${l.loop}, slot ${l.slot}, ${l.card}`).toBe(1);
+      for (const l of aimed) expect(l.markLooks, `loop ${l.loop}, slot ${l.slot}, ${l.card}`).toBeGreaterThan(1);
+      const first = s.locks.filter((l) => l.loop === s.locks[0]!.loop).map((l) => [l.slot, l.card, l.marks, l.markLooks, l.lordAt]);
+      for (const loop of new Set(s.locks.map((l) => l.loop))) expect(s.locks.filter((l) => l.loop === loop).map((l) => [l.slot, l.card, l.marks, l.markLooks, l.lordAt])).toEqual(first);
     });
 
     it(`${r.name}, the knight ${h.name}: a card that lays no danger mark in its tell asks no way out: set outside the ring too he is told that card, and the key is not named`, () => {
