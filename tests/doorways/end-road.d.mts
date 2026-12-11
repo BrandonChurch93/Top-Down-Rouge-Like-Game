@@ -7,3 +7,7 @@ export const FALL_ON: string;
 export const FALL_BACK: readonly (readonly [string, string])[];
 export const RESUME: string;
 export const FALL: readonly string[];
+export const FALL_ASIDE: { readonly press: readonly [string, string]; readonly on: string; readonly back: readonly [string, string] };
+export const WIN: { readonly field: string; readonly word: string };
+export const WON_ON: string;
+export const WON_BACK: readonly (readonly [string, string])[];

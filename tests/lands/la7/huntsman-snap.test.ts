@@ -1,10 +1,10 @@
 // The Huntsman of the Glade's veteran trim, the Inward Chain Snap, ridden on the real loop.
 //
 // THE PLAN (game-plan/ENEMIES-elites.md):
-//   l.449, the card's When: "Rider within 3.10 L after Glamour Spear-Vault or while Spear-Vault is on cooldown".
-//   l.450, the Tell: "Hollow Donut Ring ..., 0.95 s (constant per LR50): harmless safe centre from 0.00 L to
+//   l.450, the card's When: "Rider within 3.10 L after Glamour Spear-Vault or while Spear-Vault is on cooldown".
+//   l.451, the Tell: "Hollow Donut Ring ..., 0.95 s (constant per LR50): harmless safe centre from 0.00 L to
 //     2.10 L around his boots ..., harmful outer crimson band from 2.10 L to 3.10 L radius".
-//   l.452, the Strike: "0.24 s, stationary feet, harmful outer crimson band from 2.10 L to 3.10 L radius (inner
+//   l.453, the Strike: "0.24 s, stationary feet, harmful outer crimson band from 2.10 L to 3.10 L radius (inner
 //     0.00 to 2.10 L circle around his boots deals zero attack damage ...), Hit once. ... Clipped at solid
 //     boundary walls only".
 //   l.456, the Rider answer: "Either ride clean past 3.10 L, or read the wide unfilled hollow centre early and
@@ -42,6 +42,23 @@
 // no Orbit before the warning. Until then no ride of this file had a Snap cut, and the file read each told
 // Snap as one that struck.)
 //
+// A HIT TURNED BY THE KNIGHT'S SHIELD (game-plan/BALANCE-weapons.md l.572, `w_bulwark_block_rule`: "any one
+// enemy hit, any class (rule): a charged shield turns the next hit that would remove rider health into 0, then
+// fires the wave at once"). The Orbit hits once (l.453, "Hit once"), so where the knight carries a charged
+// shield that one hit is turned: the shield's beat `block` is told (src/sim/weapons/iron_bulwark.ts), the mark
+// is spent and gone from the state on that tick, and no `riderHit` of the card is told. Such an Orbit is held
+// as TURNED: it landed on the knight once, as one that hurt him did, and took no health. The BAND knight is
+// asked that the Orbit LANDS on him once, hurt or turned; and that it hurts, by the card's class, on some
+// ride of the bed's seeds, so the band's harm is never held by turned hits alone.
+// (MEASURED Dec 10, 2026 on the join aab567c1: LA7.6, seed 20261202, BAND: the Orbit told at tick 177, live
+// from 234, the knight 2.64 L from the boots; on tick 234 the Iron Bulwark he carries tells `block`, the mark
+// is gone and no hit of the card is told. The ride was moved by the weapons helper's 337e410b, O827, which the
+// lead weighed and kept; before it this knight carried no charged shield at that tick and was hurt once. Seed
+// 20261203 is hurt once, on tick 264. Until then no ride of this file had a hit turned, and the file read each
+// Orbit over a knight in the band as one that hurt him.)
+// NOT HELD, said so: a Snap turned by the shield. No ride of this file has met one (every Snap that struck a
+// knight who stays hurt him once, by the test of it below).
+//
 // WHAT THIS FILE DOES NOT HOLD, said so: the plan's second condition of the Snap, the "clean outward exit
 // past 1.60 L" that "passes `EscapeGap`", is the elites' hand's own test of the way out (hasRoom of
 // src/sim/enemies/elites/play.ts), which no word of the contract lets a test read. So this file holds that a
@@ -58,7 +75,7 @@
 // No number of the game is typed here: each time and length is asked of the data by its name.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { ticksOf } from '../../../src/sim/contract/index';
-import type { Enemy, InputBody, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
+import type { Enemy, InputBody, LevelId, SimEvent, State, Vec, WeaponBeat } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/bodies';
 import { eliteClass, eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
 import { data } from '../../sim/integration/bed';
@@ -71,8 +88,11 @@ vi.setConfig({ testTimeout: LA7_LOOP_MS, hookTimeout: LA7_LOOP_MS });
 
 /** The test's own choice, no number of the game: the Orbits a ride is ridden to. */
 const TIMES = 1;
-/** The clip of the Orbit's band, as the contract names it (l.452). */
+/** The clip of the Orbit's band, as the contract names it (l.453). */
 const WALLS = 'walls';
+
+/** The beat a shield tells when it turns a hit (src/sim/contract/events.ts, WEAPON_BEATS; BALANCE-weapons.md l.572). */
+const BLOCK: WeaponBeat = 'block';
 
 const ELITE = 'Huntsman of the Glade';
 const ORBIT = `Chain-Snare Orbit, ${ELITE}`;
@@ -157,6 +177,10 @@ interface Orbit {
   snap: Snap | null;
   byOrbit: number;
   bySnap: number;
+  /** The first tick of its live span on which its mark stood in the state no longer; null where it stood to its end. */
+  gone: number | null;
+  /** Turned by the knight's shield: 1 where a `block` was told on the tick its mark went, with no hit of the card on that tick; else 0. */
+  turned: number;
 }
 interface Ride {
   seed: number;
@@ -247,7 +271,7 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
         out.orbits.push({
           hz: h.id, slid: 0, told: tick, tell: h.liveAt - tick, live: h.endAt - h.liveAt, boots: him === undefined ? null : Math.hypot(him.pos.x - h.shape.x, him.pos.y - h.shape.y), struck: h.liveAt, ended: h.endAt, x: h.shape.x, y: h.shape.y, rInner: h.shape.rInner, rOuter: h.shape.rOuter, cls: h.class, clip: h.clip ?? null,
           from: { x: knight.x, y: knight.y }, far: Math.hypot(knight.x - h.shape.x, knight.y - h.shape.y),
-          atStrike: null, atEnd: null, lived: null, toHim: null, whole: null, snap: null, byOrbit: 0, bySnap: 0,
+          atStrike: null, atEnd: null, lived: null, toHim: null, whole: null, snap: null, byOrbit: 0, bySnap: 0, gone: null, turned: 0,
         });
       } else if (h.shape.kind === 'circle') {
         const of = out.orbits[out.orbits.length - 1];
@@ -266,6 +290,11 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
         now.lived = him !== undefined;
         now.toHim = him === undefined ? null : Math.hypot(knight.x - him.pos.x, knight.y - him.pos.y);
         now.whole = wholeIn(state, now.x, now.y, SNAP_R);
+      }
+      // The Orbit's mark goes on a tick of its live span: turned where a shield's block is told on that tick and no hit of the card is.
+      if (now.gone === null && tick >= now.struck && tick < now.ended && !state.hazards.some((h) => h.id === now.hz)) {
+        now.gone = tick;
+        if (events.some((e) => e.type === 'weaponFired' && e.beat === BLOCK) && !out.hits.includes(tick)) now.turned = 1;
       }
       if (now.snap !== null && tick === now.snap.liveAt) now.snap.at = Math.hypot(knight.x - now.snap.x, knight.y - now.snap.y);
       if (out.orbits.length >= TIMES && tick >= spanEnd(now)) break;
@@ -412,19 +441,31 @@ describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.
       first('past');
     });
 
-    it.each(SEEDS)('$name, BAND: the Orbit hurts him once, by the card\'s class, and no Snap is told to a knight outside the hollow', ({ seed }) => {
+    it.each(SEEDS)('$name, BAND: the Orbit lands on him once (he is hurt once, by the card\'s class, or his charged shield turns that one hit), and no Snap is told to a knight outside the hollow', ({ seed }) => {
       const r = ridden(VETERAN, seed, 'band');
       expect(r.orbits.length).toBe(TIMES);
       for (const o of r.orbits) {
+        const at = `${r.level} seed ${r.seed}, the Orbit of tick ${o.told}`;
         expect(o.atStrike!).toBeGreaterThan(INNER);
         expect(o.atStrike!).toBeLessThan(REACH);
         expect(o.toHim!).toBeGreaterThan(INNER);
-        expect(o.byOrbit).toBe(1);
+        // "Hit once" (l.453): one landing, a hurt or a hit the shield turned (BALANCE-weapons.md l.572), never both and never none.
+        expect(o.byOrbit + o.turned, `${at}: hurt ${o.byOrbit}, turned ${o.turned}`).toBe(TIMES);
+        // A turned hit is the Orbit's first: the shield's block is told on the tick the mark goes, in its live span.
+        if (o.turned > 0) expect(o.gone, at).toBeGreaterThanOrEqual(o.struck);
+        if (o.turned > 0) expect(o.gone!, at).toBeLessThan(o.ended);
         expect(o.snap).toBeNull();
       }
-      expect(r.classes).toEqual(r.orbits.map(() => CLS));
+      // He is hurt by the card's class, once for each Orbit that was not turned, and by nothing else of the card.
+      expect(r.classes).toEqual(r.orbits.filter((o) => o.turned === 0).map(() => CLS));
       expect(r.stray).toBe(0);
       expect(r.tells[OF_CARD]).toBe(r.orbits.length);
+    });
+
+    it('BAND: the band harms: on a ride of these seeds the Orbit\'s one hit is a hurt of the card\'s class, turned by no shield', () => {
+      const hurt = orbitsOf(first('band')).filter((o) => o.byOrbit > 0 && o.turned === 0);
+      expect(hurt.length).toBeGreaterThan(0);
+      expect(first('band').flatMap((r) => r.classes)).toContain(CLS);
     });
 
     it.each(SEEDS)('$name, PAST: "ride clean past 3.10 L": the Orbit does not hurt him and no Snap is told', ({ seed }) => {

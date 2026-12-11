@@ -141,8 +141,8 @@ export function crackedStepPlates(): BreakerSignature {
           const hazard = own.calm ? -1 : addHazard(state, {
             ownerId: boss.id, owner: 'boss', attack: NAME, class: 'Graze', phase: 'live',
             // "nothing of a lane hurts beyond its card's rectangle" (the ruling BUILD-36, point one;
-            // GAME-PLAN-settings.md l.133): the crack hurts by the lane's told shape, which lies in the
-            // rectangle (lane.ts, laneTold, a STAND-IN), and carries the rectangle as its mark for the paint.
+            // GAME-PLAN-settings.md l.133): the crack hurts by the lane's told shape, which is the
+            // rectangle itself (lane.ts, laneTold: the box), and carries the rectangle as its mark for the paint.
             // The mark's word is patch (src/sim/contract/types.ts, DANGER_MARK_KINDS: "lingering ground ...
             // The word says the footprint and nothing of how it lands"; the lead's ruling of Dec 5, 2026,
             // 9:09 AM MT, on l.28): the crack is ground that goes on hurting after the run, no lane of a run.
