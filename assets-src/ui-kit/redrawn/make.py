@@ -56,6 +56,15 @@ WHAT IS DONE TO A TAKE, in this order, and nothing else. No size is worked out h
     of 16 px under a whole row of 1,172 (it stepped in 1,156 px, both ends together; the first row steps in 2):
     the rim kept a one-row gap of 16 px in its lower inner edge. With `last` named the well ends on the whole
     row over it.
+(8) A LONG PLATE WITH A SHORT RUN (KIT 165; a row of the plan with `short`, pipeline/art/ui_kit.trim.mjs
+    `REDRAW_SHORT`): the plan gives its caps and its height at the widest judged draw and its run the few px
+    `short` says, the painter stretching a run along every box. Its take was painted of the record's plate with
+    its run made `take_run` px long, so (4) lays it as it lays any plate: the caps from the take's two ends at the
+    take's own scale, what lies between them reduced to the plan's run. Two things are read otherwise, for such a
+    row alone: `stretch` is the take's width over its height against THE PICTURE PASSED IN (the record's caps and
+    `take_run` px of run between them, over the record's height); and where the made plate is laid on the
+    record's (`tone`, `same`), it is laid BLOCK FOR BLOCK, each cap reduced onto the record's cap and the short
+    run drawn out along the record's run, as the painter draws it. A block of the take is never enlarged.
 
 BY CODE (KIT 136; the lead's mail kt44 of Dec 10, 2026, 11:09 AM MT: "take the next open row of the kit ... among
 them the light icons of the spent tools under O1401"): A ROW OF THE PLAN WITH NO TAKE (`by_code`,
@@ -126,6 +135,8 @@ NOTE = ('Written by `python3 assets-src/ui-kit/redrawn/make.py`; never by hand. 
         'measure (wells/wells.json `measure`), with its bounds. `rows` are the numbers of each row that draws the picture, in the '
         'made file\'s px. A row with no `take` (`by_code`) is made of the record\'s own picture by code and of nothing else: `gain`, how far its '
         'enlarged edge was steepened about its half; `soft`, the px neither clear nor whole of the record\'s and of the made picture. '
+        'A plate with `short` is painted again with a short run: its caps and its height at its draw, its run `short` px; `take_run`, the px '
+        'of the record\'s run its take was painted of; its `stretch` is against that picture, and it is laid on the record\'s block for block. '
         'The rest is the plan\'s own (pipeline/art/ui_kit.trim.mjs).')
 
 
@@ -166,7 +177,21 @@ def reduced(block, size):
     return block if block.size == tuple(size) else block.convert('RGBa').resize(tuple(size), Image.LANCZOS).convert('RGBA')
 
 
-def toned(made, record):
+def laid_on(made, record, xs=None):
+    """The made picture at the record's size, as the game would have drawn it there. With no lines: reduced whole.
+    With the plan's lines (a plate with a short run, the head, (8)): block for block, each block between two cut
+    lines onto the record's block, so its caps lie on the record's caps and its short run is drawn out along
+    the record's run."""
+    if xs is None:
+        return made.convert('RGBa').resize(record.size, Image.LANCZOS).convert('RGBA')
+    out = Image.new('RGBA', record.size, (0, 0, 0, 0))
+    for i in range(len(xs) - 1):
+        block = made.crop((xs[i][1], 0, xs[i + 1][1], made.height))
+        out.paste(block.convert('RGBa').resize((xs[i + 1][0] - xs[i][0], record.height), Image.LANCZOS).convert('RGBA'), (xs[i][0], 0))
+    return out
+
+
+def toned(made, record, xs=None):
     """The made picture's colours set to the record's by ONE rule for the whole picture: the made picture is laid
     on the record's (reduced to its size, as the game would have drawn it there), and the one straight rule of
     colour (each channel of the record a sum of the three channels of the made picture and a constant) that
@@ -174,7 +199,7 @@ def toned(made, record):
     picture at its full size. One rule for every pixel: nothing is sharpened, blurred or moved, no grain is
     made, no alpha is touched. -> (the picture, the rule's twelve numbers, the mean difference from the record
     before and after, over the pixels compared, of 255)"""
-    small = np.asarray(made.convert('RGBa').resize(record.size, Image.LANCZOS).convert('RGBA')).astype(float)
+    small = np.asarray(laid_on(made, record, xs)).astype(float)
     r = np.asarray(record).astype(float)
     both = (small[..., 3] >= WHOLE) & (r[..., 3] >= WHOLE)
     x = np.concatenate([small[both][:, :3], np.ones((int(both.sum()), 1))], axis=1)
@@ -189,11 +214,11 @@ def toned(made, record):
     return Image.fromarray(a, 'RGBA'), rule.T.tolist(), round(before, 2), round(after, 2)
 
 
-def same_of(made, record):
+def same_of(made, record, xs=None):
     """How near the made picture stands to the record's, laid on it at the record's size (reduced as the game
     would have drawn it there): `shape`, the px both draw over the px either draws (1 is one silhouette);
     `colour`, the mean difference of a channel over the px both hold whole, of 255."""
-    small = np.asarray(made.convert('RGBa').resize(record.size, Image.LANCZOS).convert('RGBA')).astype(float)
+    small = np.asarray(laid_on(made, record, xs)).astype(float)
     r = np.asarray(record).astype(float)
     a, b = small[..., 3] >= HALF, r[..., 3] >= HALF
     both = (small[..., 3] >= WHOLE) & (r[..., 3] >= WHOLE)
@@ -298,6 +323,10 @@ def make(encoded=True):
         take.putalpha(alpha)
         box = alpha.point(lambda v: 255 if v > DRAWN else 0).getbbox()
         take = take.crop(box)
+        # A long plate with a short run (the head, (8)).
+        short = 'short' in a
+        if short and (len(xs) != 4 or xs[2][1] - xs[1][1] != a['short'] or 'take_run' not in a):
+            raise SystemExit(f'{out}: a short run, and the plan is not two caps with a run of {a["short"]} px between them, or names no run of its take')
         if take.width < a['size'][0] or take.height < a['size'][1]:
             raise SystemExit(f'{out}: the take holds {take.width} x {take.height} px of it, fewer than the plan\'s {a["size"][0]} x {a["size"][1]}: nothing is enlarged')
         W, H = record.size
@@ -316,17 +345,20 @@ def make(encoded=True):
             size = (xs[i + 1][1] - xs[i][1], a['size'][1])
             if block.width < 1 or size[0] < 1:
                 raise SystemExit(f'{out}: a block of {block.width} px of the take for {size[0]} px: the plan leaves it no px')
+            if short and block.width < size[0]:
+                raise SystemExit(f'{out}: a block of {block.width} px of the take for {size[0]} px of a plate with a short run: nothing is enlarged')
             made.paste(reduced(block, size), (xs[i][1], 0))
         name = os.path.basename(out)
         row = dict(a)
         row['box'] = list(box)
-        row['stretch'] = round((take.width / take.height) / (W / H), 4)
+        row['stretch'] = round((take.width / take.height) / ((xs[1][0] + a['take_run'] + W - xs[2][0] if short else W) / H), 4)
         plate = len(xs) > 2
+        on_record = xs if short else None
         if plate:
             before = mean_of(made)
-            made, rule, off, near = toned(made, record)
+            made, rule, off, near = toned(made, record, on_record)
             row['tone'] = {'rule': rule, 'before': before, 'after': mean_of(made), 'record': mean_of(record), 'off_before': off, 'off_after': near}
-        row['same'] = same_of(made, record)
+        row['same'] = same_of(made, record, on_record)
         file = f'{FOLDER}/{name}'
         data = encode(made) if encoded else None
         if encoded and not np.array_equal(pixels(data), np.asarray(made)):
@@ -404,7 +436,7 @@ def main(argv):
         if 'take' not in r:
             print(f'redrawn: {out} {r["from"][0]} x {r["from"][1]} made larger by code at {r["size"][0]} x {r["size"][1]} of {r["of"]} (its edge steepened by {r["gain"]}: {r["soft"]["record"]} soft px in the record\'s, {r["soft"]["made"]} in the made picture; laid on the record\'s: shape {r["same"]["shape"]}, colour {r["same"]["colour"]} of 255)')
             continue
-        print(f'redrawn: {out} {r["from"][0]} x {r["from"][1]} painted again at {r["size"][0]} x {r["size"][1]} from {r["take"]} (its box {r["box"]}, its proportions {r["stretch"]} of the record\'s)'
+        print(f'redrawn: {out} {r["from"][0]} x {r["from"][1]} painted again at {r["size"][0]} x {r["size"][1]} from {r["take"]} (its box {r["box"]}, its proportions {r["stretch"]} of {"the picture passed in, a run of " + str(r["take_run"]) + " px; its run " + str(r["short"]) + " px" if "short" in r else "the record\'s"})'
               + (f', its colours set to the record\'s (mean {r["tone"]["before"]} to {r["tone"]["after"]}, the record\'s {r["tone"]["record"]}; off the record by {r["tone"]["off_before"]} before, {r["tone"]["off_after"]} after)' if 'tone' in r else '')
               + (f', its well {r["mask"]["well"]}' + (f', {r["mask"]["closed_px"]} px of holes closed' if r['mask']['closed_px'] else '') + (f', {r["mask"]["dropped_px"]} px dropped' if r['mask']['dropped_px'] else '') if 'mask' in r else ''))
     print(f'redrawn: {len(index["rows"])} pictures' + (', whole' if check else ''))

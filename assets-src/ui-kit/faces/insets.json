@@ -150,14 +150,14 @@
     },
     "pill.dark.plain.h160": {
       "file": "kit/pill.dark.plain.h160.png",
-      "sha256": "6c8e74252fb38fefc84e1eb9602d99c440fb85848996aa2a995481bffa90d67f",
+      "sha256": "4f4d98e89adc11881c76222d1b8d5e95c15a30ca1750734afb99ab3ce337ecf8",
       "size": [
-        847,
-        160
+        594,
+        432
       ],
       "inset": [
-        22,
-        21
+        59,
+        53
       ]
     },
     "bar.escape.track": {
@@ -402,14 +402,14 @@
     },
     "strip.parchment": {
       "file": "kit/strip.parchment.png",
-      "sha256": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+      "sha256": "34e37cc4c24ba2dfb63a56fcd4e168fa9fd8c2dbfe4b1ffc1678071a5a793bf5",
       "size": [
-        771,
-        93
+        758,
+        261
       ],
       "inset": [
-        8,
-        8
+        21,
+        19
       ]
     },
     "plate.level": {

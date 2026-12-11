@@ -17,7 +17,7 @@
 // silhouette and one colouring, by measure, on the made picture laid on the record's.
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REDRAWN, REDRAWN_STATUS, ROOT, SRC, TRIM_PX, asRimmed, build, rimmed, sizeOf, withoutRim } from '../../../pipeline/art/ui_kit.mjs';
@@ -50,19 +50,23 @@ const FIVE = ['bar.escape.track', 'bar.groove.track', 'icon.castle', 'icon.coin'
  */
 const TWO = ['icon.hits_taken', 'icon.warning'];
 /**
- * THREE LONG PLATES, KIT 165 (the keeper's row O1401 again; the lead's mail kt77 of Dec 11, 2026, 12:37 PM MT: "go on
- * with your list"; named to him in one line at 12:43 PM MT before the work). Three of the six KIT 163 left: the
- * parchment strip of the Evolution's and the Fusion's line, the tall dark pill of the Fusion, the note's plate of
- * the Import's and the Refund's panel. A judged window draws each at 2.6 to 2.8 times its cut at Text size 150
- * (MEASURED Dec 11, 2026, by `node pipeline/art/ui_kit.trim.mjs --where`), and each under 1.5 at the Text size the
- * page opens at. KIT 163 did not paint them because the plan gave one scale to the caps and the run, which cost
- * megabytes of the base. A PLATE IS TWO CAPS AND A RUN, and the painter stretches the run along every box it lays
- * (src/ui/paint.ts, a nine-slice): no drawing of the game shows a run at its painted length. So these three are
- * painted again WITH A SHORT RUN: the two caps at the widest judged draw, as every picture painted again, and the
- * run between them the few px `REDRAW_SHORT` names (pipeline/art/ui_kit.trim.mjs), which is the plan's and no
- * size of the game. The run of each is flat along its length by measure (assets-src/ui-kit/RECIPE.md, KIT 165).
+ * TWO LONG PLATES, KIT 165 (the keeper's row O1401 again; the lead's mail kt77 of Dec 11, 2026, 12:37 PM MT: "go on
+ * with your list"; named to him in one line at 12:43 PM MT before the work). Two of the six KIT 163 left: the
+ * parchment strip of the Evolution's and the Fusion's line and the tall dark pill of the Fusion. A judged window
+ * draws them at 2.81 and 2.70 times their cut at Text size 150 (MEASURED Dec 11, 2026, by
+ * `node pipeline/art/ui_kit.trim.mjs --where`), and each under 1.5 at the Text size the page opens at. KIT 163 did
+ * not paint them because the plan gave one scale to the caps and the run, which cost megabytes of the base. A PLATE
+ * IS TWO CAPS AND A RUN, and the painter stretches the run along every box it lays (src/ui/paint.ts, a nine-slice):
+ * no drawing of the game shows a run at its painted length. So these are painted again WITH A SHORT RUN: the two
+ * caps at the widest judged draw, as every picture painted again, and the run between them the few px
+ * `REDRAW_SHORT` names (pipeline/art/ui_kit.trim.mjs), which is the plan's and no size of the game.
+ * THE THIRD NAMED BY THE RED OF THIS REV, plate.note (2.63), IS NOT AMONG THEM: four takes were made and none can
+ * be laid (one with a rim that is not the record's, three with a hole in the face: assets-src/ui-kit/RECIPE.md,
+ * KIT 165). It ships as the record cut it, and the clause below holds that it is not painted again.
  */
-const SHORT_PLATES = ['pill.dark.plain.h160', 'plate.note', 'strip.parchment'];
+const SHORT_PLATES = ['pill.dark.plain.h160', 'strip.parchment'];
+/** Tried in KIT 165 and left as the record cut it (see above): no row of the plan, no take in the tree. */
+const TRIED_AND_LEFT = ['plate.note'];
 /** Every picture painted again from a kept take, by the name each is laid under, in the order of the names. */
 const PAINTED = [...FIVE, ...TWO, ...SHORT_PLATES].sort();
 /** "With its well mask": the one of the five whose mask the lead names; the other track has a well too. */
@@ -115,9 +119,13 @@ const whole = (v: number): number => Math.max(1, Math.ceil(v - HAIR));
 /** The file a name is laid as. */
 const fileOf = (name: string): string => parts[name]!.file;
 
-describe('the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the three long plates of KIT 165)', { timeout: READS_MS }, () => {
-  it('have a plan, written from the measure: the five the lead names, the two of KIT 163, the three long plates of KIT 165 and no other, each with its kept take', () => {
+describe('the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the two long plates of KIT 165)', { timeout: READS_MS }, () => {
+  it('have a plan, written from the measure: the five the lead names, the two of KIT 163, the two long plates of KIT 165 and no other, each with its kept take', () => {
     expect(Object.keys(REDRAW_SHORT).sort(), 'the plates painted again with a short run').toEqual(SHORT_PLATES);
+    for (const name of TRIED_AND_LEFT) {
+      expect(Object.keys(REDRAW), `${name} was tried and is left as the record cut it`).not.toContain(name);
+      expect(readdirSync(join(ROOT, SRC, TAKES)).filter((f) => f.startsWith(`${name.replace(/\./g, '_')}_t`)), `${name}: no take of it is kept`).toEqual([]);
+    }
     expect(Object.keys(REDRAW).sort()).toEqual(PAINTED);
     expect(asked?.redrawn, `${SRC}/${ASKED} holds no plan of them (run pipeline/art/ui_kit.trim.mjs)`).toBeDefined();
     // (KIT 136: and the three made again larger by code of the record's own picture, with no take; their clauses stand below.)

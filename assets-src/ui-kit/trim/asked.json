@@ -563,6 +563,134 @@
       "rows": {
         "icon.warning": {}
       }
+    },
+    "kit/pill.dark.plain.h160.png": {
+      "take": "original/takes/pill_dark_plain_h160_t2.png",
+      "take_sha256": "166af2fcaef9def87a5709560acd5c243e75e4c391fbbbb846fb376f2bc482f5",
+      "of": "assets-src/ui-kit/original/redraw/pill.dark.plain_h160.png",
+      "of_sha256": "6c8e74252fb38fefc84e1eb9602d99c440fb85848996aa2a995481bffa90d67f",
+      "from": [
+        847,
+        160
+      ],
+      "scale": 2.7,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "fusion/fusion_m4_upright_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          98,
+          265
+        ],
+        [
+          749,
+          329
+        ],
+        [
+          847,
+          594
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          160,
+          432
+        ]
+      ],
+      "size": [
+        594,
+        432
+      ],
+      "short": 64,
+      "take_run": 24,
+      "rows": {
+        "pill.dark.plain.h160": {
+          "caps": [
+            265,
+            265
+          ],
+          "clear_from": [
+            54,
+            54
+          ],
+          "run": 64
+        }
+      }
+    },
+    "kit/strip.parchment.png": {
+      "take": "original/takes/strip_parchment_t1.png",
+      "take_sha256": "aee01cbacd8578705717d4dd17b4ff291e791ced9bd921bba090f63ddea8e492",
+      "of": "assets-src/ui-kit/original/redraw/strip.parchment.strip.png",
+      "of_sha256": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+      "from": [
+        771,
+        93
+      ],
+      "scale": 2.806451612903226,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "evolution/evolution_m4_upright_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          210,
+          590
+        ],
+        [
+          734,
+          654
+        ],
+        [
+          771,
+          758
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          93,
+          261
+        ]
+      ],
+      "size": [
+        758,
+        261
+      ],
+      "short": 64,
+      "take_run": 24,
+      "rows": {
+        "strip.parchment": {
+          "caps": [
+            590,
+            104
+          ],
+          "clear_from": [
+            17,
+            17
+          ],
+          "run": 64
+        }
+      }
     }
   },
   "rows": {

@@ -139,6 +139,32 @@ export const REDRAW = {
   // times their cut or more at a larger Text size, painted again the same way.
   'icon.hits_taken': 'original/takes/icon_hits_taken_t1.png',
   'icon.warning': 'original/takes/icon_warning_t1.png',
+  // KIT 165 (O1401 again; RECIPE.md, KIT 165): two long plates of the six KIT 163 left, each with a short run
+  // (`REDRAW_SHORT`, below). (The third, plate.note, was tried and is NOT here: four takes, none that can be laid.)
+  'pill.dark.plain.h160': 'original/takes/pill_dark_plain_h160_t2.png',
+  'strip.parchment': 'original/takes/strip_parchment_t1.png',
+};
+/**
+ * THE PLATES PAINTED AGAIN LARGER WITH A SHORT RUN (KIT 165; the keeper's row O1401; the lead's mail kt77 of Dec 11,
+ * 2026, 12:37 PM MT: "go on with your list"; named to him in one line at 12:43 PM MT before the work).
+ * A long plate painted again at one scale, its run with its caps, costs megabytes of the base for px no drawing
+ * shows: a plate is two caps and a run, and the painter stretches the run along every box it lays (src/ui/paint.ts,
+ * a nine-slice; `SHORT`, below, says the same of the card frames). So a plate named here is planned as every picture
+ * painted again is (its caps and its height at its widest judged draw and no wider), BUT ITS RUN IS `run` PX OF THE
+ * MADE FILE and no more. `take_run`: the px of the record's run that the picture passed in to the tool held between
+ * the record's two caps (the take is of that picture's proportions: assets-src/ui-kit/redrawn/make.py holds its
+ * `stretch` to it).
+ * THE BOUND the lead set on a short cut (Dec 6, 2026, 5:18 AM MT: "a short cut rides only where the pixels that
+ * differ are 0, or I have looked and said yes") stands here too: these are working pictures, NOT APPROVED, and the
+ * sheet is his to look at.
+ * PICK (mine, rule 24, said with the rev): 64 px of the made file, the figure of the card frames' short run (`SHORT`,
+ * below: "64 px of a card's frame"); 24 px of the record's run passed in, which is 64 px at the two's draws (2.70
+ * and 2.81 times their cut), so a take is reduced by one factor each way and its run is not drawn out. Figures of
+ * the pipeline, in px of a file: no size of the game. Easy to undo: an empty table and the two rows of REDRAW out.
+ */
+export const REDRAW_SHORT = {
+  'pill.dark.plain.h160': { run: 64, take_run: 24 },
+  'strip.parchment': { run: 64, take_run: 24 },
 };
 /**
  * THE PICTURES MADE AGAIN LARGER BY CODE (KIT 136; O1401; the lead's mail kt44 of Dec 10, 2026, 11:09 AM MT):
@@ -271,9 +297,11 @@ export function planOf(W, H, rows, scale, { larger = false, short } = {}) {
   const whole1 = frames.length === 0 && plates.length === 0;
   // (A picture with a short run is planned where no window draws its ends smaller too: its ends then stay as cut.)
   const k1 = larger && whole1 ? whole(H * scale) / H : whole(of * scale) / of;
-  const k = short !== undefined ? Math.min(k1, 1) : k1;
-  if (short === undefined && (larger ? !(k > 1) : !(k < 1))) return null;
-  if (short !== undefined && (larger || !Number.isInteger(short) || short < 1 || xs.size !== 4 || (frames.length > 0 && ys.size !== 4))) throw new Error('a picture with a short run is a frame or a plate with two ends and one run between them, made no larger, its run a whole px');
+  // (KIT 165: a PLATE painted again larger with a short run, `REDRAW_SHORT`, is planned at its draw, as every picture
+  // painted again: its caps and its height larger, its run the few px named.)
+  const k = short !== undefined && !larger ? Math.min(k1, 1) : k1;
+  if ((short === undefined || larger) && (larger ? !(k > 1) : !(k < 1))) return null;
+  if (short !== undefined && ((larger && (frames.length > 0 || plates.length === 0)) || !Number.isInteger(short) || short < 1 || xs.size !== 4 || (frames.length > 0 && ys.size !== 4))) throw new Error('a picture with a short run is a frame or a plate with two ends and one run between them, its run a whole px; made larger, a plate alone');
   // A whole picture painted again larger: its width is the whole px nearest the record's proportions, and never
   // under its widest draw. A line of words lays an icon by its width to its height, so the word beside it stays
   // where it stood (MEASURED on the stills of KIT 34: the coin made a px wider than its proportions moved the
@@ -354,6 +382,7 @@ export async function planOfKit(root = ROOT) {
   // The pictures painted again larger: the plan of each, against the record's cut, in the judged windows.
   const redrawn = {};
   for (const name of ENLARGE) if (Object.hasOwn(REDRAW, name)) throw new Error(`${name}: painted again from a take and made again by code, one of the two`);
+  for (const [name, s] of Object.entries(REDRAW_SHORT)) if (!Object.hasOwn(REDRAW, name) || parts[name]?.kind !== 'plate' || ![s.run, s.take_run].every((v) => Number.isInteger(v) && v >= 1)) throw new Error(`${name}: painted again with a short run (REDRAW_SHORT): a plate of REDRAW, its run and its take's run whole px`);
   for (const [name, take] of [...Object.entries(REDRAW), ...ENLARGE.map((n) => [n, null])]) {
     const row = parts[name];
     const d = row ? draws.get(row.file) : undefined;
@@ -364,10 +393,11 @@ export async function planOfKit(root = ROOT) {
     const bytes = made.files.get(row.file);
     const [W, H] = sizeOf(bytes, row.file);
     const scale = d.judged.scale;
-    const plan = planOf(W, H, f.rows, scale, { larger: true });
+    const short = Object.hasOwn(REDRAW_SHORT, name) ? REDRAW_SHORT[name] : undefined;
+    const plan = planOf(W, H, f.rows, scale, { larger: true, short: short?.run });
     if (plan === null) throw new Error(`${name}: a picture painted again larger, and no judged window draws it larger than it is cut (${scale})`);
     if (take === null && (plan.x.length !== 2 || plan.y.length !== 2)) throw new Error(`${name}: made again larger by code, and the plan cuts it: a whole flat picture is made so`);
-    redrawn[row.file] = { ...(take === null ? { by_code: BY_CODE } : { take, take_sha256: sha256(readFileSync(join(root, SRC, take))) }), of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.judged.window, layout: d.judged.layout, how: d.judged.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
+    redrawn[row.file] = { ...(take === null ? { by_code: BY_CODE } : { take, take_sha256: sha256(readFileSync(join(root, SRC, take))) }), of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.judged.window, layout: d.judged.layout, how: d.judged.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, ...(short !== undefined ? { short: short.run, take_run: short.take_run } : {}), rows: plan.rows };
   }
   for (const file of Object.keys(SHORT)) if (!of.has(file) || !draws.get(file)) throw new Error(`${file}: named with a short run (SHORT), and the kit ships no picture of that name that the page draws`);
   const rows = {};
@@ -487,7 +517,7 @@ async function main(argv) {
   if (bare(asked.rows) !== bare(index.rows)) faults.push(`${SRC}/${TRIM} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/trim/make.py)`);
   // (A redrawn row of the index holds, past the plan, its file, its mask and what was done to the take: the plan's own keys are held.)
   const plain = (rows, keys) => JSON.stringify(Object.fromEntries(Object.entries(rows ?? {}).map(([f, r]) => [f, Object.fromEntries(keys.map((k) => [k, k === 'rows' ? Object.fromEntries(Object.entries(r.rows ?? {}).map(([n, v]) => { const { well: _well, ...numbers } = v; return [n, numbers]; })) : r[k]]))])));
-  const PLAN = ['take', 'take_sha256', 'by_code', 'of', 'of_sha256', 'from', 'scale', 'widest', 'by', 'x', 'y', 'size', 'rows'];
+  const PLAN = ['take', 'take_sha256', 'by_code', 'of', 'of_sha256', 'from', 'scale', 'widest', 'by', 'x', 'y', 'size', 'short', 'take_run', 'rows'];
   if (plain(asked.redrawn, PLAN) !== plain(again.rows, PLAN)) faults.push(`${SRC}/${REDRAWN} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/redrawn/make.py)`);
   const made = build(ROOT, { lossless: false });
   for (const f of made.faults) faults.push(f);
