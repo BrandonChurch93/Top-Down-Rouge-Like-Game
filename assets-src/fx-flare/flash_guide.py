@@ -424,7 +424,7 @@ def measure(a):
         red_states = rd['states']
         css = scale * scale
         m = {
-            'replay': facts.get('replay'), 'rideAs': facts.get('rideAs'), 'flashing': facts.get('flashing'), 'sceneReduce': facts.get('sceneReduce'),
+            'replay': facts.get('replay'), 'rideAs': facts.get('rideAs'), 'flashing': facts.get('flashing'), 'sceneReduce': facts.get('sceneReduce'), 'looksWhoseAddedLightIsNotLaid': facts.get('unlit') or [],
             'pictures': n, 'steps': [facts['steps'][0], facts['steps'][-1]], 'ticks': [facts['ticks'][0], facts['ticks'][-1]] if facts.get('ticks') else None,
             'windowPx': [w['width'], w['height']], 'deviceScale': scale, 'blockPx': block, 'fieldPx': [fw, fh], 'safeAreaPx': safe,
             'mostFlashesOfABlockInAOneSecondPeriod': got['mostFlashes'],

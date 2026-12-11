@@ -2204,7 +2204,9 @@ try {
       await w.context.close();
     }
   }
-  //   --replay <file> --guide <step>:<n> --guideblock <css px> [--flashing reduced|off] [--scenereduce] [--guidecontrol <k>]
+  //   --replay <file> --guide <step>:<n> --guideblock <css px> [--flashing reduced|off] [--scenereduce] [--unlit <looks>|all] [--guidecontrol <k>]
+  // --unlit greatsword,pyre_nova or all: those looks painted by the game's own line with their ADDED LIGHT not laid (dev.ts, unlightShapes), all else as it
+  // is and the player's Flashing as said: the run beside the run without tells whose light a count was.
   // <n> pictures from that STEP, one a step, each read back in the page and brought to blocks of <css px> times the window's device scale (the plan's:
   // src/scenes/test/plan-values.json, windows, deviceScale) device px (dev.ts, guideBlocks): <out>/guide-<word>-<window>.f32 (by picture, by block, four
   // numbers of 32 bits) and <out>/guide-<word>-<window>.json. --guidecontrol <k>: every k-th picture is stored as a PNG too, the same drawn picture, for the
@@ -2224,7 +2226,9 @@ try {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       if (sceneReduce || word !== 'on') await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, word === 'on' ? null : word]);
-      const tag = `${word}${sceneReduce ? '-reduce' : ''}`;
+      const unlit = typeof a.unlit === 'string' ? a.unlit.split(',').filter(Boolean) : [];
+      const unlitLooks = unlit.length ? await w.page.evaluate(([l]) => window.effectsDev.unlightShapes(l), [unlit]) : [];
+      const tag = `${word}${sceneReduce ? '-reduce' : ''}${unlit.length ? `-unlit-${unlit.join('+')}` : ''}`;
       const file = `${OUT}/guide-${tag}-${name}.f32`;
       rmSync(at(file), { force: true });
       mkdirSync(at(`${OUT}/guide-control`), { recursive: true });
@@ -2244,7 +2248,7 @@ try {
           control.push({ i, file: png });
         }
       }
-      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
+      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
       console.log(`effects still: ${file}: ${steps.length} pictures from step ${s0}, ${rows} by ${cols} blocks of ${blockPx} px`);
       if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
       await w.context.close();

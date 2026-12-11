@@ -3330,7 +3330,13 @@ const effectsDev = {
    */
   muteRings(looks: RingLook[]): string[] { ringsMuted.clear(); for (const l of looks) ringsMuted.add(l); installEffects(); reRing(); return [...ringsMuted]; },
   /** The weapons' shapes of these looks painted by nothing (a control of a measure: the still with them set beside the still without). */
-  unlightShapes(looks: string[]): string[] { shapesUnlit.clear(); for (const l of looks) shapesUnlit.add(l); installEffects(); reRing(); return [...shapesUnlit]; },
+  /** `all`: every look a line of the game paints for a weapon or a mutation (the list is the lines' own, none typed here). */
+  unlightShapes(looks: string[]): string[] {
+    shapesUnlit.clear();
+    const every = looks.includes('all') ? [...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => l.look) : looks;
+    for (const l of every) shapesUnlit.add(l);
+    installEffects(); reRing(); return [...shapesUnlit];
+  },
   muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
   /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
   stonesNoCorner(on: boolean): boolean { stonesCornerOff = on; installEffects(); reRing(); return stonesCornerOff; },
