@@ -2,6 +2,99 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 135: the fifty-sixth sweep, the first of a third set: 8 of 37 stood, two held, six change nothing; and a RED of the Captain's snap (Dec 11, 2026, 3:31 PM MT, clock read)
+
+Head: agent/elites-sweep a3b82842440f8e67c3125a9312dfc2f1b3f1491e (tree 496d52ae, parent f11a1443; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts, +110 and -1, the line of an import that takes one name more;
+no file of src). Pushed and read back at GitHub. Free disk 6328 MB.
+
+MEASURED on that head (3:25 PM to 3:26 PM): the fast folder with tests/engine-math.test.ts (real-loop and
+soak files left out) 66 files, 3334 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs
+--check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak files, the whole
+npm test, the build, tests/lands.
+
+A FAULT OF THE GAME, READ IN THIS SWEEP, A RED AND NO CURE: agent/elites-snap-not-his-red
+aa6005c7a68fcff46d86364b3f8d4d0c9a731195 (one commit over the head above; one new file,
+tests/sim/enemies/elites/snap-not-his.test.ts; no file of src). MEASURED 3:30 PM: 2 tests, 1 passed, 1
+failed, for its own reason ("no snap of a link that is not his: expected 1 to be +0"). The plan,
+ENEMIES-elites.md l.57, Heavy Cleave's Recovery: "active Shield-Wall Rally links snap immediately". play.ts
+`snap` asks, of each body in the hand's list of whom he linked, whether it is linked "whoever laid it"
+(src/sim/enemies/hand.ts `linked`), and that list is emptied by a snap alone (`forget`), not when his link
+runs out in its own time. So: the Captain's link runs out; the War Banner of his own land (the Warhorn
+Herald, ENEMIES-rosters.md l.83, first met at Level 4; the Captain at Level 1, l.127) links the same body,
+unlinked by then; his next Heavy Cleave's Recovery says the moment 'linksSnap', which the sound hears
+(src/sound/signals.ts), and no link of his is cut. What a player would meet: one snap said that is not true,
+in the Borderland Keep from Level 4. STATED by reading: that the Herald's hand reaches that state in a real
+field (src/sim/enemies/banner.ts lays its own record and the host's link on a body with no link); the red
+lays the Banner's link by hand, the two records as that hand writes them. UNKNOWN: whether it is met in a
+run's first ten minutes. NOT PROBED: the same list is read by the snap of the Chime Caller's broken staff
+(l.542) and by the Sun-Priestess's zone. MY PICK FOR THE CURE (none made; no file of src without the lead's
+line): in my folder alone, the hand takes a body off its list on the first think on which that body bears no
+living link, so that the list holds his live links and no more; the red and the fifty-sixth's test of
+`forget` hold it from both sides.
+
+THE THIRD SET. Both sets being whole (ELITES 134), the tool was given a third: 18 operators (": true" and ":
+false" each for the other; "Math.ceil(" and "Math.floor(" each for the other; a minus dropped after "(", " =
+", ", ", "return " or ": "; "return;", "continue;" or "break;" for ";"; "} else {" for "} {"; "else if ("
+for "if ("; ".pop()" and ".shift()" each for the other; ".push(" for ".unshift("; "[0]" for "[1]"), and a
+whole statement dropped (an assignment or a call that is a line of its own, or the one statement after an
+"if (...)" on its line). Counted at seed 56 before the sweep: 520 changes (465 of play.ts, 54 of cards.ts, 1
+of way.ts), one a line in a pass as before. STATED, my own probe: each of the 520 still parses (vite's
+transformWithOxc on the changed file). The tool is scratch and committed nowhere.
+
+THE SWEEP. Seed 56, 2:55:42 PM to 3:15:19 PM, alone: 37 changes (30 of play.ts, 6 of cards.ts, 1 of way.ts),
+29 caught, 8 stood, none without an end. Caught, by operator: a whole statement dropped 14 of 17;
+"continue;" to ";" 3 of 4; the statement after an "if (...)" dropped 3 of 3; "return;" to ";" 3 of 4;
+".push(" to ".unshift(" 0 of 1; "break;" to ";" 1 of 1; ": true" to ": false" 3 of 4; an "else" dropped 1 of
+1; a minus dropped 1 of 2. The four files equal to the kept copies by cmp after it, no vitest left running.
+
+HELD, two (red with the change, MEASURED 3:21 PM; green without):
+- play.ts l.1762, `recover`, "forget(state, bag);" dropped after the snap of Heavy Cleave's Recovery. His
+  list of whom he linked stood on, and his next Recovery said a snap for a link another had laid on that
+  body since ("no snap of a link that is not his: expected 2 to be 1"). Held: the Captain's second Cleave,
+  the walker he had linked now linked by another, says no snap.
+- cards.ts l.227, `snarlPack`, "ownLand: true" with "false" ("of his own land: expected false to be true").
+  Held by the card's own word and not by a ride: no ride tells the two apart, for every name the Snarl lists
+  is a body of the Alpha's land or the child of one. That is held beside it as a FACT, green either way.
+
+CHANGE NOTHING, six. Each STATED by reading and by the probe of ELITES 126 (no test; the same 128 hashes
+with each as without):
+- play.ts l.736, `tend`, the rush halted at a solid, "continue;" with ";": the spent mark stays one tick
+  more in the hand's list, where a mark that went before its end is read as landed, its group with it; a
+  rush bears no group. HELD AS A FACT at the foot, green either way: no mark of a rush bears a group, in the
+  plain hand and the veteran's. STATED, my probe of 54 rushes of the 12 rushing cards (plain and veteran)
+  each cut at a wall: with that list in the hash 38 differ, without it none (each tick's card, act, state,
+  halt, landings, cooldowns, marks, hits, place, and the length of the events written).
+- play.ts l.976, `groundZone`, "if (!card) return;" with ";": a zone bears the place of the card that laid
+  it in its own body's hand, so the card is there.
+- play.ts l.1442, `seedRidge`, "spine.push(tips[1]!)" with ".unshift(": the spine is asked whole and any
+  refusal ends it, in whatever order.
+- play.ts l.1915, `keepBand`, "bag.back = false;" dropped for a body with no band: nothing sets it to yes
+  for such a body while `backOffToLeastRange` is off.
+- play.ts l.2116, the end of a Recovery, "bag.lock = null;" dropped: every read of the lock is inside a
+  card, and the next card locks anew.
+- way.ts l.20, `wayACodes`, ": -1" with ": 1": read only when the plan has no such table, and then the
+  function throws.
+
+A SLIP OF MINE, SET RIGHT BEFORE ANYTHING WAS WRITTEN FROM IT: my first note of the survivor at play.ts
+l.976 named the guard two lines above it ("if (z.hz >= 0) return;", l.974). Printed with its column marked,
+the changed statement is "if (!card) return;", and it is read above as that.
+
+TALLY, sweeps 8 to 56 (ELITES 134's figures and this sweep's): 1,314 changes, 1,059 caught, 2 did not end,
+253 stood: 95 held, 150 change nothing, 8 named and not held; beside them 2 made by hand, held. 1,570 rows.
+
+THE TOOL'S COUNT at seed 57, read on agent/elites-sweep: play.ts 432 changes on 378 lines; cards.ts 47
+changes on 41 lines; none of reads.ts or way.ts.
+
+MAILS READ, NOTHING DONE ON THEM: the sandbox prober's of 2:56 PM (a fetch of main without blobs writes
+again what the seat made itself; the bound to read before one): no fetch of main was made. His of 3:19 PM
+(the lead's ruling pr107: a seat may remove the files of node_modules/.vitest-cache older than two hours
+while no test runs): not taken; that folder holds 1,285 MB here (du read) and the free disk stands far over
+the line. The tools builder's ask of 2:39 PM (O1932) was answered: both rows of
+tests/sim/enemies/elites/glamour-pair.test.ts in tests/tools/skips.list.ts are mine.
+
+Every git of this head, of the red and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 134: the fifty-fifth sweep, the last of the second set: 14 of 15 stood, none held, each changes nothing (Dec 11, 2026, 2:53 PM MT, clock read)
 
 Head: agent/elites-sweep f11a144322a3745567b399feba53132f904c71a0 (tree 560cc6d9; two commits over 9b2e40f2,
