@@ -2,6 +2,46 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## LOT O (the keeper's deal of 6:52 AM): FIVE ROWS THAT WAITED ON THE FIFTH'S LANDING, READ ON MAIN 567ee9a466656a93f6da0c69238ac5473a6f54e5 (6:55 AM, clock read)
+
+Rows read whole in work/OWED.md rev 295 (77cb4ebd). Main laid detached under GIT_NO_LAZY_FETCH=1, 2,198 MB free
+with it laid; each file run ALONE (`npx vitest run <file>`); no build, no page driven; none closed by me. Every
+sha the rows name lies under main (MEASURED, `git merge-base --is-ancestor`, exit 0 each: a70a2123, 9860cedb,
+1abffd0d, 8d5ac29f, d7053485, ec18a4e1, 1767e0b4, 5804c8b1, db398fdf, d3e448e8, ca83ef96).
+
+- O2805 / MET. `tests/sim/boss/giant-death-land-rules.test.ts`: l.162 "killed inside the tell of his land's rule"
+  (l.172 "on the tick of his death nothing of the rule stands told under his id, and nothing of it comes live or
+  is raised after") and l.205 "killed while the crest of his land's rule stands raised" (l.216 "on the tick of his
+  death no ridge and no crest of his stands, and none after"), both run for the Giant Jackal Raider (LA4.1) and
+  the Giant Sandstone Golem (LA4.4) by the verbose list: MEASURED 12 passed (12), exit 0. The cure stands on main:
+  src/sim/enemies/ridges.ts l.368 `died` (READ). Left: nothing I read.
+- O2862 / NOT RUN (the seat stands at 2,198 MB with main laid, under the lead's 2,400 MB: neither a red nor a
+  green). STATED by reading: `tests/world/kit/ui_kit.lay.test.ts` l.296 "every cell of every row is of one group
+  of stills ..." and l.306 "at no time the folder holds a still but those of the one group in hand, and never
+  more than the named bytes ..."; the bound is l.114 `HOLD_MOST_BYTES = 256 * 1024 * 1024`; l.74: where no
+  browser is found every test of the file is SKIPPED, so a green on a seat without one holds nothing of the
+  hold. ca4fe509 (the cure: lay_measure.mjs, stills.mjs, the test) and 8d5ac29f (the report) under main. Left:
+  one run of the file alone on a seat above 2,400 MB that has a browser; and the lead's word that lifts his bound.
+- O2875 / MET for the pop; the stills' figures held by none. `tests/world/effects/stone-reads.test.ts` l.60 "NO
+  LENGTH POPS IN WHOLE: from its near end on a length is laid as long as the ground flown gives it ...", l.81
+  (a growing length is the bolt's own shape), l.88 (the same at a stone's first ticks): MEASURED 12 passed (12);
+  `tests/world/effects/stone-bounce.test.ts` (moved by the cure 36867a64) 27 passed (27). The cure
+  src/world/effects/stones.ts rode in 36867a64, red 03737658 first (MEASURED, `git diff-tree --name-only`).
+  Left: the painter's figures of his stills (no length lit on 4 ticks after a turn before, 3 after; the largest
+  rise 37 px before, 20 after) are held by no test, STATED; row O2890 is the phase's; a working look.
+- O2881 / MET for the held gaps; the equal ones as the row says. `tests/sim/enemies/elites/sweep-edges.test.ts`
+  (blocks from l.67; "the second sweep" from l.282; "the third sweep" from l.483; "the fourth sweep" from l.686):
+  MEASURED 33 passed (33). The row counted 11 tests at 1767e0b4; main's file holds four sweeps. Left, STATED by
+  reading and held by no test, as the row has it: `clearLane`'s `rush <= 0`, which on main stands at
+  src/sim/enemies/elites/play.ts l.1237 with src/sim/enemies/clip.ts l.33 and l.56; and `tick >= h.endAt`, which
+  on main stands at src/sim/enemies/index.ts l.2314 (the row says l.2304).
+- O2884 / MET. `tests/tools/pre-push.test.ts` l.137 "counts a test that failed as marked apart from the passed,
+  and names it", l.152, l.333 (the ride of the fixture tests/tools/pre-push-marked/ride.test.ts): MEASURED 31
+  passed (31); `tests/tools/after-push.test.ts` l.188 "the step after a push: a test that failed as marked"
+  (l.194, l.201): 20 passed (20); `tests/tools/pre-push-guards.test.ts` 19 passed (19). tools/lib/as-marked-
+  reporter.mjs is a file of main; the fixture's row stands in tests/tools/skips.list.ts l.684. Left: the one
+  fact by two means (the gate's M1 a count, the steps the names), not owed unless the lead wants one means.
+
 ## LOT G (the keeper's deal of 6:21 AM): FOUR OF THE APP BUILDER'S ROWS READ ON MAIN 567ee9a466656a93f6da0c69238ac5473a6f54e5 (6:24 AM, clock read)
 
 The rows read whole in work/OWED.md rev 295 (77cb4ebd81233ce3f5cf518c1fc959e699a1a25b, by the API). Main laid
