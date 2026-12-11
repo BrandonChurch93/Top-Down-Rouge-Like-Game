@@ -267,6 +267,14 @@
 // half with the two cards as they stand). One is not held, as the ninth sweep's was not: a ridge rises
 // unless a ground body is in its footprint ("solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0" with "<="),
 // which differs for a body at exactly nought from it alone; the plan gives no word for that touch.
+// THE THIRTY-FOURTH SWEEP (seed 34, the first of the fifth pass: 40 changes no sweep had made, 34 of play.ts
+// and 6 of cards.ts). Three stood. Two are held at the foot: a stride of the Sun-Priestess that would end AT
+// the tether's end is taken ("steps free within 2.50 L of the staff", l.275: `leaves`, "> leash.far" with
+// ">="), and the Belly Belch is asked with the rider AT its nearer ring (l.185; "look.d <= n('near_L')" with
+// "<": the fourth sweep held the wider ring's edge and the nearer ring only well inside). One is not held,
+// BY THE LEAD'S RULING of Dec 9, 2026, 12:37 PM MT (./cross-snap-on-line.test.ts: "the SENTENCE changes, no
+// code"; "Which side a knight on the line gets is NOT held"): the Cross-Snap's side, "> 0 ? 1 : -1" with
+// ">=", differs for a knight exactly on the first lane's line alone.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -3973,5 +3981,73 @@ describe('the thirty-third sweep: what a line of the hand leans on', () => {
       }
     }
     expect(shots, 'shots').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+// THE THIRTY-FOURTH SWEEP (seed 34).
+
+describe('the thirty-fourth sweep: a stride that would end AT the tether\'s end (ENEMIES-elites.md l.275, "Sun-Priestess steps free within 2.50 L of the staff")', () => {
+  // ./bands.test.ts and the twelfth sweep hold that no stride ends past the tether and that she comes within
+  // a stride of its end. Neither lays her where a stride ends ON it: AT 2.50 L she is within 2.50 L.
+  it('she stands a stride short of the tether\'s end, the rider behind her at the staff: she takes the stride, stands AT the end, and takes no other', () => {
+    const NAME = 'Sun-Priestess';
+    const heading = 'Solar Standard, Sun-Priestess';
+    const n = num(heading);
+    const bed = makeEliteBed(NAME);
+    bed.rider(n('reach_L'), 0);
+    bed.regular(half(n('reach_L')), 0);
+    runOut(bed, start(bed, heading));
+    const zone = bed.bag().zone;
+    expect(zone, 'her zone stands').not.toBeNull();
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    const staff = { x: zone!.x, y: zone!.y };
+    const from = (): number => Math.hypot(bed.e.pos.x - staff.x, bed.e.pos.y - staff.y);
+    // One stride from the staff, the rider half a body behind it on the ground's x: she backs off along x
+    // alone, and what she went is her stride as the hand takes it.
+    bed.e.pos = { ...staff };
+    bed.rider(staff.x - half(bed.e.radius), staff.y);
+    bed.step();
+    const pace = bed.e.pos.x - staff.x;
+    expect(pace, 'she backed off down the ground\'s x').toBeGreaterThan(0);
+    expect(bed.e.pos.y).toBe(staff.y);
+    expect(pace, 'a stride is shorter than the tether').toBeLessThan(half(n('tether_L')));
+    // The place a stride short of the end: the nearest number whose sum with the stride IS the tether's
+    // length (a sum of two numbers is rounded: the test looks for the place, a hair either way, no farther).
+    let x = staff.x + n('tether_L') - pace;
+    const ends = (at: number): number => Math.hypot(at + pace - staff.x, 0);
+    const seek = loopBound(bed, 'a place whose stride ends on the tether\'s end');
+    while (ends(x) !== n('tether_L')) {
+      seek();
+      x = ends(x) < n('tether_L') ? justPast(x) : justInside(x);
+    }
+    bed.e.pos = { x, y: staff.y };
+    bed.step();
+    expect(from(), 'the stride is taken: she stands AT the tether\'s end').toBe(n('tether_L'));
+    expect(bed.says).toBe('busy');
+    // And from there none: the next would end past it.
+    const at = { ...bed.e.pos };
+    bed.step();
+    expect(bed.e.pos).toEqual(at);
+    expect(bed.e.vel).toEqual({ x: 0, y: 0 });
+    expect(bed.state.clock.tick, 'the zone still stands').toBeLessThan(zone!.until);
+  }, LIMIT_MS);
+});
+
+describe('the thirty-fourth sweep: the nearer ring of the Belly Belch\'s "When" (ENEMIES-elites.md l.185, "closes inside 1.80 L while Stampede is on cooldown")', () => {
+  // The fourth sweep holds the wider ring AT its edge and the nearer ring well inside it. As every range of a
+  // card is read in this folder (the edges of a card's range, above), the rider AT the length is inside it.
+  it('on a tick that is not the end of the Stampede\'s Recovery the Belch is asked with the rider AT the nearer ring, and not a hair past it', () => {
+    const heading = 'Belly Belch, Bile-Belly Troll';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    const card = cardOf(bed, heading);
+    const belch = bed.cards.findIndex((c) => c.heading === heading);
+    expect(belch, 'the hand holds the Belch').toBeGreaterThanOrEqual(0);
+    expect(justPast(n('near_L')), 'a hair past the nearer ring is inside the wider').toBeLessThan(n('range_L'));
+    const asked = (fresh: number, d: number): boolean => card.when({ ...lookOf(bed, d, lockOf({ x: 0, y: 0 }, { x: d, y: 0 })), fresh }) !== null;
+    for (const fresh of [-1, belch]) {
+      expect(asked(fresh, n('near_L')), `fresh ${fresh}, AT the nearer ring`).toBe(true);
+      expect(asked(fresh, justPast(n('near_L'))), `fresh ${fresh}, a hair past the nearer ring`).toBe(false);
+    }
   }, LIMIT_MS);
 });
