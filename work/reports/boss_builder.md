@@ -1,5 +1,62 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 143: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 5: WHAT THE FRAME DOES WITH A SIGNATURE'S ANSWERS
+
+WRITTEN 7:45 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
+over J 141's 20a88b57 (the new test file and this record). Never rebased, never forced. By the lead's bb57.
+(J 142 is the record of O3090, on its own head agent/boss_builder-o3090; it is not in this line.)
+
+THE LOT: src/sim/boss/index.ts: signOf, earns, owes, stunOf, stuns, openBy, nowOf, recovers, signBeat. 66
+changes laid, one rule line at a time in the working copy, the file put back after each. No source line is
+changed in this head.
+
+MEASURED: 51 of 66 were red under 17 files of these rules (the Breaker's and its signatures' fixture tests,
+open-ids, open-stretch, rest: 325 passed on the clean tree). 15 stood green there.
+
+TEN OF THE 15 are each MEASURED RED under the new file tests/sim/boss/signs-lot5.test.ts (9 tests, green on
+the clean tree):
+
+- earns: it does not turn to the rider; it turns its back. "Always facing him", a rest and a shut recovery.
+- earns: it opens and says it did not. The Breaker walked on the tick it opened.
+- stuns: an entry is stunned. The entry is not asked; the stun that waited is taken as the entry ends.
+- stuns: a second stun ends at its own end. "The later of the two ends; the times are not added."
+- stuns: the live marks are spent too. "Marks already striking finish."
+- stuns: marks of any owner are spent. The Breaker's own alone.
+- nowOf: the longer tell is told after it rose. Plain tells after a Rise again, in the same loop.
+- recovers: a shorter recovery is taken. "An answer no longer than the recovery already is changes nothing."
+- recovers: the open end moves though shut. The contract: "the tick the opening ends".
+
+SAID PLAINLY: the file plays a DOUBLE. The first signature of the Breaker's list has its seams taken out and
+three of the test's own put in (`earned`, `stunned`, `recovering`), each answering when a test arms it. The
+frame and the kit are the real ones; that land's signature is not played, so the file holds no rule of a
+land's card. Every scene is laid by the test's hand on the boss's fixture; the two marks of the stun's test
+are copies the test makes. The tests hold the frame's readings, not a ride.
+
+FIVE STAND GREEN STILL, NOT HELD by a test, named as no fault today:
+
+- stuns, laid over an opening, says it was not stunned: no caller reads what `stuns` gives.
+- stuns, the lee is kept after a stun in a tell: the frame's lee is read on the line after it is written
+  anew and nowhere else.
+- stuns, marks are spent out of a tell too: no land both stuns its Breaker and lays a mark of its own
+  outside a tell (land 8 alone stuns; its drums are solids). SAID TO THE LEAD: the ruling's words are "it
+  clears the marks not yet live on that tick"; the code clears them in a tell alone. No scene of the game
+  parts the two today; a land that stuns and lays told marks of its own would.
+- recovers, asked with no attack: a recovery always has an attack; the line is a guard.
+- signBeat, the `from` is not set: no line reads `from` in a signature's beat.
+
+A FAULT FOUND ON THE WAY, MINE, NOT CURED IN THIS HEAD: tests/sim/boss/wayout-real-reader.test.ts is RED on
+this line, 2 failed of 2, since my own mover 85222ae1 (O2935, cure 1; J 134). MEASURED, the file run alone:
+green at a672ab73 (the commit under O2935's first), red at 85222ae1, a70dcbfa, 31c421ea and 20a88b57. The
+file rides the real loop on one seed a clause; O2935 moved where a Warlord's guards enter and both rides
+moved. The reader is not out: of 30 seeds on 20a88b57 the stronger Warlord's lock is turned at 3 (a Muster
+Line each); the plain Warlord's at 0 of 75, and at 1 of 75 at a672ab73 (the old test's own seed), so the
+Reave's case was as rare before. J 134's list of 36 files did not hold this file: my fault. The cure is the
+next commit of this line; the Reave clause waits on the lead's word (bb72), and no clause is dropped.
+
+ALSO RUN, green: the 17 files with the new file and freeze (19 files, 342 passed); tsc clean; the skips list
+checks. NOT RUN: the whole list; the real-loop files of the Breaker's signatures. No file of another hand is
+touched.
+
 ## J 141: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 4: THE FREEZE, THE WALK, THE WAY ROUND A SOLID
 
 WRITTEN 4:41 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
