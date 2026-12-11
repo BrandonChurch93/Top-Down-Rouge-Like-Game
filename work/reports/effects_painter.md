@@ -1,5 +1,15 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 5:43 PM MT: the chain handed in (fx81); the iPad and the sideways phone tried; what I take next
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+- HANDED IN at 5:41 PM by fx81: ba4ee1a9c3d8256e5ef368c6e10111e238940f84 (3 ahead of d7053485 of fx80, which lies under it; over main 57b00891; pushed and read back at GitHub). The leaf attached. One low line each to the keeper (O2857 built on my side, open until the scene lists the item and the head is under main) and to the scene builder (the painter's words; where it lies is his). This entry is a record alone and lies over the handed sha; it is not handed in.
+- A NOT DONE OF THE LEAF CLOSED (no new leaf; the mailed leaf and its record are not written over): the iPad and the sideways phone, stills of the tree of ba4ee1a9 (its src/ is aab3f2e0's) by chain_sheet.py `stills`, read by its `measure` (the same clauses, the script's own stop), scratch removed after. MEASURED on the stills against their bare twins: the iPad, 2048x1536, 131.38 px a L: the level chain root end offset -0.38 px, censer end 0.41 px, middle 0.04 px, 19 open holes of 19, a hole 7 to 8 px long; the upright one 14 of 14. The sideways phone, 2556x1179, 128.59 px a L: root end 0.41 px, censer end -0.24 px, middle 0.12 px, 19 of 19; the upright one 14 of 14. SO: of the four windows the computer is the smallest scale (106.67 px a L) and its holes are the smallest (6 to 7 px long, about 3 across): fault 2 of the leaf ("the holes may close on a smaller scale") does not arise in any of the four windows as built; a dark floor is still not tried (Land 8 has no painted floor on this main).
+- MY ROWS NOW, in my own order (Rule 24 (6); the keeper's rev 265, adeefb85, read by its table of my unit): nothing of mine is open that waits on nothing and is not a look. O2857 waits on the scene's listing; O2874 and O2875 on the landing; O2879 (the Bell's bolt) stays by my pick of 4:11 PM until a film at speed shows it; the look rows wait for the look sample. NEXT, by my own pick: the test of my own folder where a painter of mine is held by no clause against a sentence of the plan it is built on; one at a time, tests alone, a clause that fails first where a fault is found.
+- Takes: 41 in all since Dec 3, 2026, 2:32 AM MT (0 new). Working minutes 10,991 at 5:43 PM.
+
 ## Dec 10, 2026, 5:40 PM MT: THE CHAIN OF THE CENSER HAULED BACK (the keeper's row O2857): a painter by code, a failing test first, one leaf of a stand-in
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
