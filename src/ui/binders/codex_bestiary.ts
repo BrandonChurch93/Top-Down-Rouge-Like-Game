@@ -3,6 +3,8 @@
 // (game-plan/SCREENS-menus.md l.31, l.32, l.472, l.484; LR65). See src/ui/bind.ts for a binder's shape.
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import { codexHead } from '../codex-head';
+import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement } from '../layouts';
 import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters } from '../../data/index';
@@ -30,6 +32,23 @@ export interface BestiaryView { wallet: number; met: readonly string[]; slain: R
 export function shownView(): BestiaryView {
   const a = saveA();
   return { wallet: a.wallet, met: a.met, slain: a.slain };
+}
+
+/**
+ * The view of an account (the form the menus' screens share: src/app/roads.ts `row`; the keeper's row O2687):
+ * the purse and the tallies are the account's own; the entry opened and the land of the view it had stay, and
+ * nothing else of that view.
+ * PICK (GAME-PLAN-exact-rules.md l.99, G4: "Enemy types recorded in the Bestiary add one slain count per true
+ * kill"): a body the account holds a tally of is met, and its tally is its count slain; the bodies met stand in
+ * the Bestiary's own order.
+ */
+export function viewOf(account: Kept, was?: BestiaryView): BestiaryView {
+  // STAND-IN: the menus' shared type names the achievements of `records` alone (src/ui/binders/g2/account.ts, `Kept`); the save keeps the Bestiary's tallies beside them.
+  const tallies = (account.records as { bestiary?: Readonly<Record<string, number>> }).bestiary ?? {};
+  return {
+    wallet: account.gold, met: bodyIds().filter((id) => tallies[id] !== undefined), slain: { ...tallies },
+    ...(was?.opened === undefined ? {} : { opened: was.opened }), ...(was?.land === undefined ? {} : { land: was.land }),
+  };
 }
 
 const LAND_GROUP = /^Bestiary \/ \w+: /;
@@ -947,8 +966,15 @@ export function besidePage(land: LayoutFile, body: LayoutFile): LayoutFile {
 /**
  * The road's view where it holds one (BindContext.view, as `press` left it) and this file is the page of the
  * body it opens (`bestiaryMoment`), with the boxes of that body's own words at the height they need. Until
- * the save exists the account is otherwise Save A. A file whose body that account has not met (the elite's,
- * the lord's and the land rule's pages) is a moment the app cannot reach with it: it stays as composed.
+ * the save exists the account is otherwise Save A. With nothing opened the view is laid on every file whose page
+ * is a plain body's, met or not: the grid of the computer and of the iPad holds a body's page beside it, and an
+ * account that has not met that body is laid there all the same, the purse and the tally its own and the page
+ * veiled as the lock's detail (`veil`; LR487 point 30 with LR514: a body not met keeps its dark tile and says
+ * no name). PICK (rule 24, Dec 10, 2026, on the scaffold builder's find of 9:08 AM MT): the veiled page rather
+ * than no page, because the file's pane is composed with a page in it and `veil` is the one look of a body not
+ * met that the lists already hold. Only a file whose page is of another kind than the view's (the elite's, the
+ * lord's and the land rule's pages, for an account that has not met their body) is a moment no view of the
+ * road stands on (tests/ui/binders/codex-account.test.ts walks every view): it stays as composed.
  */
 const bindView: Binder = (elements, ctx) => {
   // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
@@ -958,7 +984,7 @@ const bindView: Binder = (elements, ctx) => {
   const opened = given?.opened ?? entry;
   // The window's page in wide tiles, another moment's file of the screen: asked for when a land's page needs it, and the screen is laid again when it has come.
   const wide = (): LayoutElement[] | null => ctx.sibling?.(LAND_PAGES.lesson)?.elements ?? null;
-  if (given !== undefined && (opened === null || (entry !== null && (given.met.includes(opened) || given.opened !== undefined) && pageIn(given, opened) === bestiaryMoment(entry)))) { show(elements, given, ctx.file, wide); return; }
+  if (given !== undefined && (opened === null || (entry !== null && pageIn(given, opened) === bestiaryMoment(entry)))) { show(elements, given, ctx.file, wide); return; }
   const view = shownView();
   if (entry === null || view.met.includes(entry)) show(elements, view, ctx.file, wide);
 };
@@ -967,10 +993,10 @@ const bindView: Binder = (elements, ctx) => {
  * kit (src/ui/pointed-rule.ts: arm, star, arm mirrored in the rule's own box): last, so that what is taken from
  * another moment's file wears it too.
  */
-export const bind: Binder = (elements, ctx) => {
+export const bind: Binder = codexHead((elements, ctx) => {
   bindView(elements, ctx);
   layPointedRules(elements);
-};
+});
 
 const CHIP = 'chip ';
 const ALL_LANDS = 'menu.codex.filter_all';

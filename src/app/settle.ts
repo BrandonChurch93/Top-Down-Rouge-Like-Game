@@ -16,12 +16,16 @@
 // gives the last lord none to open (src/sim/boss/lords/numbers.ts, `lordSection`: `opensLand` null). So his
 // first Clear is owed with its ending, and the road that shows it is the core's (src/app/core.ts, `ending`).
 //
-// NOT DONE here, each owed with the screens that show it: the tallies (the Bestiary's counts, the records,
-// the deeds), the doors of Main earned, the NEW badge of a mount won (`fresh`: no screen takes a mount out
-// of it yet).
-import type { RunEnd, State } from '../sim/contract/index';
+// THE RECORDS (OWED O2012, the app's half; `recordsOf` below): the level's Longest survived and the land's best
+// lord fight, written in the same commit as the receipt on every route that ends a ride.
+//
+// NOT DONE here, each owed with the screens that show it: the other tallies (the Bestiary's counts, the
+// deeds), the doors of Main earned, the NEW badge of a mount won (`fresh`: no screen takes a mount out of it
+// yet).
+import type { RunEnd, SimData, State } from '../sim/contract/index';
+import { receiptOf } from '../sim/field/index';
 import { landCode } from './save/index';
-import type { Json, Settlement } from './save/index';
+import type { Account, Json, Settlement } from './save/index';
 
 /** The route of a level won, as the rules name it (src/sim/contract/types.ts, EndRoute). */
 export const CLEAR: RunEnd['route'] = 'clear';
@@ -54,6 +58,63 @@ export function settlementOf(state: State, end: RunEnd): Settlement {
       }
       : {}),
   };
+}
+
+/** The route of a ride saved and left, as the rules name it: no end of a ride (exact-rules l.112). */
+const LEFT: RunEnd['route'] = 'leave';
+
+/**
+ * THE RECORDS OF A RIDE'S END (OWED O2012, the app's half; the screens app builder's lot of Dec 10, 2026, 5:17 PM
+ * MT; tests/app/records-written.test.ts). What the account keeps of an ended ride beside its receipt, or null
+ * where the end writes none:
+ *  - `records.longest`, by the level's id: "Longest survived keeps the greater of the saved best and this run's
+ *    wave-clock time" (game-plan/GAME-PLAN-exact-rules.md l.99, G4), "on every terminal route" (l.101, G5; the
+ *    table of the routes, l.109 to l.115: Clear, Death or Fall, End the run, Restart and Abandon each name G4;
+ *    Save and leave, l.112, "no terminal records or grants"). The time is the rules' own word of the end
+ *    (src/sim/field/index.ts, Receipt.waveTick: "the wave clock's tick at the end"), which stands still through
+ *    a boss's warning and his fight (SCREENS-menus.md l.487: `Longest survived 15:00` beside "16:48 total").
+ *  - `records.lord_best`, by the land's id: "On a terminal loss while inside a formed boss or lord ring ...
+ *    Update the level's lord record only if the remaining health share is lower than the saved best, or there
+ *    was no previous lord loss. A tie keeps the previous record" (l.105, G7; l.231, J25: 40%, then 22%, "the
+ *    map's best becomes 22%"; then 37%, "the map record stays 22%"). The fight a loss ended in is the rules'
+ *    own word too (Receipt.fight: null on Clear and outside a formed ring); the lord's is the fight whose row
+ *    of the level is the lord's.
+ * PICKS, each where the plan says no more, each with its undo:
+ *  (a) The plan gives the stored figures no unit. `longest` is kept in the wave clock's own ticks, as the rules
+ *      hold it and as the clock's words are made (src/ui/bind.ts `clockText`). To undo: one line, `wave` below.
+ *  (b) `lord_best` is kept as the share of his health left, of one whole (remaining over maximum), which is what
+ *      a bar's fill reads. To undo: one line, `left` below.
+ *  (c) The lord's record is kept under the land's id, as the form holds it (src/app/save/account.ts,
+ *      `lord_best` by a land); the plan says "the level's lord record" and a land holds one lord's level.
+ *  (d) The records ride BESIDE `settlementOf` (`withRecords`) and not in its `also`: tests/app/save-wiring.test.ts
+ *      (not this hand's) holds that the settlement of a ride not won names no `also`. To undo: fold this into
+ *      `settlementOf` and turn that line.
+ * NOT DONE: a page with no save (its account in memory holds no record of a level, src/ui/binders/g2/account.ts
+ * `Kept.records`); the fight's identity and health in the account's receipt (G7), which holds the rules' RunEnd.
+ */
+export function recordsOf(state: State, end: RunEnd, data: SimData): ((draft: Account) => void) | null {
+  if (end.route === LEFT) return null;
+  const receipt = receiptOf(state);
+  const level = state.meta.start.level;
+  const wave = receipt?.waveTick ?? state.clock.wave;
+  const land = landCode(state.meta.level.land);
+  const fight = receipt?.fight ?? null;
+  const lords = fight !== null && data.level(level).fights[fight.fight]?.row.lord === true;
+  const left = fight !== null && lords && land !== null && fight.maxHp > 0 ? fight.hp / fight.maxHp : null;
+  return (draft) => {
+    const longest = draft.records.longest[level];
+    if (longest === undefined || wave > longest) draft.records.longest[level] = wave;
+    if (left === null || land === null) return;
+    const best = draft.records.lord_best[land];
+    if (best === undefined || left < best) draft.records.lord_best[land] = left;
+  };
+}
+
+/** A settlement with the records of its end written in the same commit (l.127, H5: "together"). */
+export function withRecords(settlement: Settlement, state: State, end: RunEnd, data: SimData): Settlement {
+  const records = recordsOf(state, end, data);
+  if (records === null) return settlement;
+  return { ...settlement, also: (draft, receipt) => { settlement.also?.(draft, receipt); records(draft); } };
 }
 
 /**

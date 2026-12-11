@@ -32,6 +32,15 @@ export interface LayoutElement {
    */
   light?: number;
   bleed?: boolean;
+  /**
+   * On a plain box whose fill is one radial gradient: an oval about a point inside which nothing of that fill
+   * is drawn. Six lengths in the element's own units, the point from the box's corner: [x, y, the radii across
+   * and down of the oval inside which the fill is not drawn, the radii across and down of the oval at and past
+   * which it is whole]; between the two it comes in evenly along each line from the point. No file carries it:
+   * the app writes it under the FALLEN prompt, where the dim behind the panel is held off the rider (row O2728,
+   * src/ui/revive-patch.ts; game-plan/SCREENS-run.md l.1129). Absent, the fill is drawn whole.
+   */
+  hold?: number[];
   /** A box that shows only what lies inside it: "y" a list that scrolls down, true both ways. */
   clip?: boolean | string;
   /**
@@ -68,6 +77,18 @@ export interface LayoutElement {
   /** The room kept free left and right of the words, in the layout's units: one number for both, or [left, right] (SCHEMA.md l.135). */
   pad?: number | number[];
   valign?: string;
+  /**
+   * The NAME of an element of the same file that a press of this one brings whole into its list (the Armoury's
+   * section chips: research/round7/compose/look/codex_armoury/RULES.md l.22, "The chips jump the list"; rule 25,
+   * l.63; game-plan/LEAD-RULINGS.md l.666, LR507 (3)). The composer gives the control the id of that element's
+   * control (src/ui/compose.ts `Control.brings`) and the page asks it after a press (src/app/inputs/lists.ts
+   * `pressedAt`).
+   * PICK (no line of the plan or of research/round7/compose/SCHEMA.md names how a chip tells the list where to
+   * go; the screens app builder's yes of Dec 10, 2026, 1:43 PM MT): set by a binder alone, in no carried file
+   * (tests/ui/control-brings.test.ts holds it). To undo: remove the field, `Control.brings` and its line of
+   * `pressedAt`; a chip that jumps a list then moves nothing, as before.
+   */
+  brings?: string;
   lines?: number;
   /** Whether the word grows with the Text size setting; false for a label in capitals, a title, a numeral. */
   scales?: boolean;
