@@ -110,6 +110,18 @@
 // on its site, STATED by reading; and a rider on the body's own middle is in sight ("if (!(d > 0)) return
 // true"), STATED by a probe that is no test: of the six cards that ask a sightline, plain and veteran, none
 // begins with the rider there, with the change or without (each card's range begins farther out).
+// A TWENTIETH SWEEP (seed 20, Dec 11, 2026: the second pass, forty changes; nine stood) is held from "the
+// twentieth sweep" down: the Solar Standard's zone off the ground's y, a count that ends on the first tick
+// of a hold, and the rest of a glyph's site when its Witch leaves at a warning. Six change nothing. Three
+// STATED by reading: the Grasp's ring stepped back "while (d > floor ...)" (AT the floor the two readings
+// ask the same thing of the floor); the two edges of a sector gathered "s.dir + side * s.halfAngle" for a
+// side of each sign (the other sign gathers the same two); and a crossing AT the end of a wand's line "s >
+// (a.open ?? a.len)" (the rays cross at the rider's locked point, at most 4.80 L from her and the wand at
+// most 0.95 L aside, on a ray of 5.20 L: ENEMIES-elites.md l.138, l.139, l.147). Three STATED by a probe
+// that is no test, every card of the 32 played plain and veteran on open ground, free and held, every
+// hazard read on every tick, the same with the change as without: the box round a box of no length (of
+// the 10,336 boxes it met free, none is of no length), the line of a shot written again where what is open is what it bears, and
+// a band named by one edge alone (of the sixteen, five name both and eleven neither).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
@@ -2357,5 +2369,98 @@ describe('the nineteenth sweep: the pace of a rush a solid cuts, off the ground\
     expect(whole!.y).toBeCloseTo(first!.y, NEAR);
     expect(cut!.x).toBeCloseTo(half(first!.x), NEAR);
     expect(cut!.y, 'the cut tick is cut on both axes').toBeCloseTo(half(first!.y), NEAR);
+  }, LIMIT_MS);
+});
+
+describe('the twentieth sweep: the Solar Standard\'s zone off the ground\'s y (ENEMIES-elites.md l.275, "links break if a regular leaves 3.20 L")', () => {
+  it('a staff planted off both axes: a linked body inside its reach is kept on every tick; one at the staff\'s mirror in the y axis, out of the reach, is let go', () => {
+    const heading = 'Solar Standard, Sun-Priestess';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    // The ninth sweep plants the staff up the ground's y, on x nought, where the zone has no x of its own.
+    const off = n('reach_L');
+    bed.e.pos = { x: off, y: off };
+    bed.e.prev = { x: off, y: off };
+    bed.rider(off + n('reach_L'), off);
+    const friend = bed.regular(off + half(n('reach_L')), off);
+    runOut(bed, start(bed, heading));
+    const zone = bed.bag().zone!;
+    expect(zone, 'the zone stands').not.toBeNull();
+    expect(zone.x, 'off the y axis').toBe(off);
+    expect(zone.y, 'off the x axis').toBe(off);
+    expect(bed.links.map((l) => l.targets)).toEqual([[friend.id]]);
+    bed.step(bed.ctx.ticks(n('tell_s')));
+    expect(bed.state.clock.tick, 'the zone still stands').toBeLessThan(zone.until);
+    expect(bed.unlinks, 'inside the reach it is kept').toEqual([]);
+    // The mirror of the staff's place in the y axis: twice the zone's x from the staff, out of its reach.
+    friend.pos = { x: -zone.x, y: zone.y };
+    expect(Math.hypot(friend.pos.x - zone.x, friend.pos.y - zone.y)).toBeGreaterThan(zone.r);
+    bed.step();
+    expect(bed.unlinks).toEqual([{ by: bed.e.id, tick: bed.state.clock.tick, targets: [friend.id] }]);
+  }, LIMIT_MS);
+});
+
+describe('the twentieth sweep: a count that ends on the first tick of a hold (ENEMIES-elites.md l.20, "Freeze ... pauses the elite, all its clocks")', () => {
+  // The seventeenth sweep holds a count that runs, and one that was over before the hold. A count that ends
+  // ON the hold's first tick has nothing left to pause: the card is free on that tick, were he not held.
+  it.each(PLAYS.map((play) => play.heading))('%s: free on the first held tick, the count is not moved by the hold, and a body that leaves at the hold\'s end has nothing of it left', (heading) => {
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    const at = bed.cards.findIndex((c) => c.heading === heading);
+    expect(at).toBeGreaterThanOrEqual(0);
+    const tick = bed.state.clock.tick;
+    // The first tick the body thinks on is the next: the count ends there, and every other card's never.
+    const first = tick + 1;
+    bed.bag().cds = bed.bag().cds.map((_, i) => (i === at ? first : NEVER));
+    const held = bed.ctx.ticks(n('tell_s'));
+    expect(held).toBeGreaterThan(1);
+    bed.e.stunUntil = first + held;
+    bed.step(held);
+    expect(bed.state.clock.tick).toBe(tick + held);
+    expect(bed.bag().card, 'no card begins on a held body').toBe(-1);
+    expect(bed.bag().cds[at]).toBe(first);
+    elites.leave(bed.state, bed.ctx, bed.e);
+    expect(bed.bag().left[at], 'what is left of it when he leaves').toBe(0);
+  }, LIMIT_MS);
+});
+
+describe('the twentieth sweep: the rest of a glyph\'s site when its Witch leaves at a warning (ENEMIES-elites.md l.19, l.143; ENEMIES-behaviours.md l.523)', () => {
+  // The hand's own words (play.ts): "the patches that slow and hurt nobody (a snag, the Hex-Cross Root Glyph)
+  // go with their elite too", and of the module's mark of a site at rest, "it does not go with the body".
+  // WORKING PICK of the test (no line of the plan says what a site rests after an effect that was cancelled):
+  // the mark stands as it stood, to the end it had. To undo, if the lead rules that the rest goes with the
+  // glyph or runs from the cancelling tick: the last two clauses.
+  const warning = (): BossFight => ({ fight: 0, last: false, card: 'A fight of the test', enemyId: -1, stage: 'warning', warningUntil: NEVER, ring: null, open: false, openUntil: 0, own: {} });
+
+  it('Crossed Hex-Wands: her glyph is gone on the tick she withdraws; the module\'s mark of its site at rest stands in the phase and to the end it had', () => {
+    const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+    const n = num(heading);
+    const play = PLAYS.find((p) => p.heading === heading)!;
+    const bed = makeEliteBed(eliteOf(heading));
+    const spot = play.rider(n);
+    bed.rider(spot.x, spot.y);
+    play.setup?.(bed, n);
+    start(bed, heading);
+    const rests = (): Hazard[] => bed.state.hazards.filter((h) => h.own['rest'] === true && h.phase !== 'spent');
+    const bound = loopBound(bed, 'the glyph\'s site laid to rest');
+    while (rests().length === 0) {
+      bound();
+      bed.step();
+    }
+    const rest = rests()[0]!;
+    expect(rest.ownerId, 'laid under her number').toBe(bed.e.id);
+    // The mark names the hazard whose site it is (`own.of`, ../../../../src/sim/enemies/lands/shared.ts restSite).
+    const glyph = bed.state.hazards.find((h) => h.id === rest.own['of']);
+    expect(glyph, 'the glyph the site is of').toBeDefined();
+    expect(glyph!.own['form'], 'a patch of hers').toBe('patch');
+    expect(glyph!.own['elite']).toBe(true);
+    expect(glyph!.own['stays'], 'a glyph is left to the ground').toBe(true);
+    expect(glyph!.phase).not.toBe('spent');
+    const stood = { phase: rest.phase, endAt: rest.endAt };
+    bed.state.boss = warning();
+    elites.leave(bed.state, bed.ctx, bed.e);
+    expect(glyph!.phase, 'her glyph').toBe('spent');
+    expect(rest.phase, 'the site at rest').toBe(stood.phase);
+    expect(rest.endAt).toBe(stood.endAt);
   }, LIMIT_MS);
 });
