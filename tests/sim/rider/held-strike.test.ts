@@ -18,8 +18,11 @@
 // THE RULE HELD HERE, by the contract's words alone: in step 10 a live hazard is passed over, and not
 // spent, on a tick where all of these hold: its owner is 'enemies'; its maker is a living body held on
 // this tick (tick < Enemy.stunUntil); the maker's Enemy.act says `strike`; the hazard is `once`; it carries
-// no `prev` (H9, the word of a travelling shot). So a shot already loosed flies on and hurts, a pool that
-// stays hurts, and a blast of a thing thrown lands when its maker stands in no strike.
+// no `prev` (H9, the word of a travelling shot) and prints no missile's line (H7, `mark.kind` 'boltLine': the
+// elites' builder's word of Dec 10, 9:19 PM MT: every shot of a named elite is `once`, writes no `prev`,
+// flies inside its caster's Strike and prints that word; src/sim/enemies/elites/play.ts, `loosed`, "it flies
+// on whatever holds its caster (ENEMIES-elites.md l.20)"). So a shot already loosed flies on and hurts, a
+// pool that stays hurts, and a blast of a thing thrown lands when its maker stands in no strike.
 // One clause, one test. No number of the game is typed.
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -103,6 +106,15 @@ describe('row O2842: a strike that stands with a body held on this tick lands no
     const at = f.state.rider.pos;
     strikeOf(f, maker(f, true), { attack: 'the bolt', prev: { x: at.x - HURT, y: at.y } });
     expect(step(f).map((h) => h.attack)).toEqual(['the bolt']);
+  });
+
+  it('l.28, "shots already released continue", a shot that writes no `prev`: a live mark of one hit whose printed footprint is a missile\'s line (the contract\'s H7, `mark.kind` \'boltLine\': an elite\'s shot, ENEMIES-elites.md l.20) of a held maker in its strike lands', () => {
+    const f = bed();
+    const at = f.state.rider.pos;
+    // The ground its disk sweeps, as its maker printed it at the tell: a line through him.
+    const line: Shape = { kind: 'capsule', x0: at.x - HURT, y0: at.y, x1: at.x + HURT, y1: at.y, r: HURT };
+    strikeOf(f, maker(f, true), { attack: 'the elite\'s shot', mark: { kind: 'boltLine', shape: line, from: f.state.clock.tick } });
+    expect(step(f).map((h) => h.attack)).toEqual(['the elite\'s shot']);
   });
 
   it('a pool that stays (`once` false) of a held maker in its strike hurts, as the enemies\' own hold leaves it from the next step on', () => {
