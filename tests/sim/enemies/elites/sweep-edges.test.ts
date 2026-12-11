@@ -122,6 +122,17 @@
 // hazard read on every tick, the same with the change as without: the box round a box of no length (of
 // the 10,336 boxes it met free, none is of no length), the line of a shot written again where what is open is what it bears, and
 // a band named by one edge alone (of the sixteen, five name both and eleven neither).
+// A TWENTY-FIRST SWEEP (seed 21, Dec 11, 2026: the second pass, forty changes; five stood) is held from "the
+// twenty-first sweep" down: where the way round a snag is asked of the field on a bearing off the ground's
+// x, and what an elite killed while a warning runs leaves. Three change nothing, each STATED by a fact a
+// test above holds and by a probe that is no test (every card of the 32 played plain and veteran: free,
+// held, with a wall laid across its way after it began, killed at a warning, and withdrawn at a warning on
+// twelve ticks of the card; every hazard and the bag's lists read on every tick, the same with the change
+// as without): a tell asked of the window "m.tell <= 0" (every mark warns for a tick, the first sweep's
+// foot), a mark of the bag spent with its landed group "rec.g > 0" (no key of group 0 is written, the
+// sixth sweep's; the probe's rider takes no hit, so here the fact speaks alone), and the marks that follow
+// a shot a wall ended "g > 0 && by" (no cast flies a shot of no group with a mark of its own still to be
+// laid, the seventh sweep's).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
@@ -2462,5 +2473,106 @@ describe('the twentieth sweep: the rest of a glyph\'s site when its Witch leaves
     expect(glyph!.phase, 'her glyph').toBe('spent');
     expect(rest.phase, 'the site at rest').toBe(stood.phase);
     expect(rest.endAt).toBe(stood.endAt);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-first sweep: where the way round a snag is asked of the field (ENEMIES-elites.md l.111, "a way round it at `EscapeGap`, the patch counted as a solid (... 1.16 L to a solid or another patch)")', () => {
+  // "the second sweep" holds the way round on a bearing off the ground's x with a solid that takes the ground
+  // from the snag's rim OUTWARD: a gap asked anywhere past the rim is refused there, so the place it is asked
+  // at is not held. Here the solid is a point's: it takes the middle of the gap alone, the snag's radius and
+  // half the plan's width to a solid out from its middle, ACROSS the locked bearing.
+  const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+  const n = num(heading);
+  type Field = { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+  interface Snag { centre: Vec; u: Vec }
+  /** One play of the card with the rider at `rider`: the snags it laid, each with the bearing locked as it was first seen. */
+  const ride = (rider: Vec, taken?: (p: Vec) => boolean): Snag[] => {
+    const bed = makeEliteBed(eliteOf(heading));
+    const field = bed.ctx.modules.field as Field;
+    const was = field.freePlace;
+    if (taken) field.freePlace = (_s, _c, p, r) => (taken(p) ? { x: p.x + r + r, y: p.y + r + r } : p);
+    try {
+      bed.rider(rider.x, rider.y);
+      const seen = new Map<number, Snag>();
+      const note = (): void => {
+        for (const h of bed.hazards()) {
+          if (h.own['form'] !== 'patch' || seen.has(h.id) || h.shape.kind !== 'circle') continue;
+          const lock = bed.bag().lock!;
+          seen.set(h.id, { centre: { x: h.shape.x, y: h.shape.y }, u: { x: lock.ux, y: lock.uy } });
+        }
+      };
+      const at = start(bed, heading);
+      note();
+      runOut(bed, at, note);
+      return [...seen.values()];
+    } finally {
+      if (was) field.freePlace = was;
+      else delete field.freePlace;
+    }
+  };
+  const d = half(n('rangeFrom_L') + n('range_L'));
+
+  it.each(BEARINGS)('the rider %s: a point of solid on the middle of one side\'s gap leaves the other side; one on each leaves no snag; the same two a little farther out leave it', (_name, v) => {
+    const rider = { x: d * v.x, y: d * v.y };
+    const laid = ride(rider);
+    expect(laid.length, 'in the open the last stop leaves its snag').toBe(1);
+    const open = laid[0]!;
+    expect(Math.abs(open.u.y), 'the bearing leaves the ground\'s x').toBeGreaterThan(half(1));
+    const out = half(n('snagDiameter_L')) + half(n('snagToSolid_L'));
+    // A width of the test, not of the game: the root of the machine's own epsilon, clear of a sum's last bit.
+    const hair = Math.sqrt(Number.EPSILON);
+    const middle = (side: number, far: number): Vec => ({ x: open.centre.x - side * open.u.y * far, y: open.centre.y + side * open.u.x * far });
+    const point = (at: Vec) => (p: Vec): boolean => Math.hypot(p.x - at.x, p.y - at.y) < hair;
+    for (const side of [1, -1]) {
+      expect(ride(rider, point(middle(side, out))).length, `a point on the gap of side ${side}`).toBe(1);
+    }
+    const both = (far: number) => (p: Vec): boolean => point(middle(1, far))(p) || point(middle(-1, far))(p);
+    expect(ride(rider, both(out)).length, 'a point on the gap of each side').toBe(0);
+    expect(ride(rider, both(out + hair + hair)).length, 'the two points a little farther out').toBe(1);
+    expect(ride(rider, both(out - hair - hair)).length, 'the two points a little nearer in').toBe(1);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-first sweep: what an elite killed while a warning runs leaves (ENEMIES-elites.md l.19, "every living elite halts, cancels any ... active ground hazard"; ENEMIES-behaviours.md l.517, "not merely because their source gets hit")', () => {
+  // The hand's own pick at its `leave` (play.ts): "what a dead elite left stands to its own end, the warning
+  // or no". The module's kill writes the body's health to nothing before the hand's `died` and its `leave`
+  // (../../../../src/sim/enemies/index.ts, kill: "e.hp = 0"): a body with no health left is a dead one, and
+  // "the twelfth sweep" holds the living one. What this does not hold: that a kill can fall on a tick of a
+  // warning in the game (the order of the modules on the warning's first tick is not read here).
+  const warning = (): BossFight => ({ fight: 0, last: false, card: 'A fight of the test', enemyId: -1, stage: 'warning', warningUntil: NEVER, ring: null, open: false, openUntil: 0, own: {} });
+  /** The Troll with a pool of his on the ground and a warning begun. */
+  const scene = (): { bed: EliteBed; his: Hazard } => {
+    const heading = 'Acid Stampede, Bile-Belly Troll';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    start(bed, heading);
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    const pools = (): Hazard[] => bed.hazards().filter((h) => h.own['form'] === 'pool');
+    const bound = loopBound(bed, 'a pool of his laid');
+    while (pools().length === 0) {
+      bound();
+      bed.step();
+    }
+    const his = pools()[0]!;
+    expect(his.own['stays'], 'a pool is left to the ground').toBe(true);
+    expect(his.phase).not.toBe('spent');
+    expect(bed.e.hp, 'he lives').toBeGreaterThan(0);
+    bed.state.boss = warning();
+    return { bed, his };
+  };
+
+  it('the Troll killed at a warning: his pool stands in the phase and to the end it had; the Troll who lives and leaves takes his', () => {
+    const dead = scene();
+    const stood = { phase: dead.his.phase, liveAt: dead.his.liveAt, endAt: dead.his.endAt };
+    // The module's kill, as it calls the hand: the health written to nothing, `died`, then `leave`.
+    dead.bed.e.hp -= dead.bed.e.hp;
+    expect(dead.bed.e.hp).toBe(0);
+    elites.died!(dead.bed.state, dead.bed.ctx, dead.bed.e, dead.bed.host, null);
+    elites.leave(dead.bed.state, dead.bed.ctx, dead.bed.e);
+    expect({ phase: dead.his.phase, liveAt: dead.his.liveAt, endAt: dead.his.endAt }, 'the dead Troll\'s pool').toEqual(stood);
+    const living = scene();
+    elites.leave(living.bed.state, living.bed.ctx, living.bed.e);
+    expect(living.his.phase, 'the living Troll\'s pool').toBe('spent');
   }, LIMIT_MS);
 });
