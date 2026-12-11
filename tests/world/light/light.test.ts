@@ -83,6 +83,22 @@
 //      l.152 asks for the ground and the bodies NEAR the weapons). Where a look says `meet: 'strongest'`, the
 //      table of two lights is, cell by cell and channel by channel, the larger of the tables of each alone;
 //      a look that says nothing adds them, as before.
+//  28. A WEAPON'S LIGHT COMES AND GOES OVER THE LOOK'S TIMES, BY THE RULES' TICKS (MY FAULT, found on Dec 10,
+//      2026, 9:35 PM MT by the first reading of the light IN TIME: until then it was judged on stills alone.
+//      MEASURED on replays/la1-1-death.json, wide, every step: of the 2,049 shapes the light saw live, 653
+//      were live for ONE tick (a thread, a burst: a show of the rules, whose picture the scene keeps on a
+//      short time after its tick, src/scenes/level/kinds.ts SHAPE_KEPT_S) and 418 for nine (a swing); the
+//      light stood whole on the first tick and was gone on the tick after the last, so near the knight the
+//      ground's glow jumped by a third of its most and more from one step to the next some five times a
+//      second). Where a look names `ease`, the light of a shape rises from the first tick the light sees it
+//      live, by one share of `riseS` a tick, and falls from the last tick it saw it, where it last lay, by one
+//      share of `fallS` a tick: no light of a weapon comes or goes in one step. The light's memory is of the
+//      rules' ticks alone (no wall clock: under a hand it stands as the world does), so the same ticks seen
+//      give the same light. A light that has seen no tick before (its first picture, or a tick earlier than
+//      its last: another run) knows no beginning and lays every live shape whole, as before: a still laid by
+//      a fresh light is the light at rest. A look that names no `ease` is laid as before. This is the one
+//      thing rule 23 gives way to: what was laid before does not move a picture, what was SEEN before of the
+//      weapons' shapes does.
 // THE PLAYER'S WORDS (game-plan/GAME-PLAN-settings.md; handed to the light by `setWords`, each for itself, as the
 // scene hands them to its painters; null or absent is the setting's own start):
 //  13. `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming ...
@@ -819,6 +835,83 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
       expect(off.facts().map).toBe(false);
     }, RIDE_MS);
   });
+
+  it('a weapon\'s light comes and goes over the look\'s times, by the rules\' ticks: no step holds the whole of it at once; a light that saw no tick before lays it whole; a look with no times, as before', () => {
+    const sim = bed();
+    const own = landLook(levelId(sim.state.meta.level))!;
+    expect(own.ease, 'the first land\'s look names the times of a weapon\'s light').toBeDefined();
+    const hz = settingNumber('sim_step_hz');
+    const rise = Math.round(own.ease!.riseS * hz), fall = Math.round(own.ease!.fallS * hz);
+    expect(rise, 'the rise, in ticks').toBeGreaterThan(0);
+    expect(fall, 'the fall, in ticks').toBeGreaterThan(0);
+    const live = sim.state.shapes.find((s) => s.phase === 'live')!;
+    const m = middleOf(live.shape);
+    const t0 = sim.state.clock.tick;
+    const view = viewOfState(sim.state, 1920, 1080);
+    // the bed's states: the bed's own, with the one shape listed or not, at a tick of the bed's
+    const at = (tick: number, on: boolean): State => {
+      const s = structuredClone(sim.state);
+      s.clock.tick = tick;
+      s.shapes = on ? [structuredClone(live)] : [];
+      return s;
+    };
+    type Table = ReturnType<typeof createLightTable>;
+    const value = (table: Table, s: State): number => { table.begin(s, view); return luma(table.mapAt(m.x, m.y)); };
+    const plain = (level: string): LandLook | null => {
+      const look = dusk(level);
+      if (look === null) return null;
+      const { ease: _none, ...rest } = look;
+      return rest;
+    };
+    const dark = value(createLightTable(dusk), at(t0, false));
+    // a light that saw no tick before lays the shape whole: the bytes of a look with no times
+    const fresh = createLightTable(dusk), before = createLightTable(plain);
+    const whole = value(fresh, at(t0, true));
+    expect(value(before, at(t0, true))).toBe(whole);
+    expect([...fresh.bytes()]).toEqual([...before.bytes()]);
+    expect(whole, 'the shape lights its place').toBeGreaterThan(dark);
+    // the rounding of three channels of a byte each: the bed's own slack
+    const SLACK = 3;
+    const share = (k: number, of: number): number => Math.min(Math.max(k / (of + 1), 0), 1);
+    // a light that saw the tick before: the shape comes, stands, and goes
+    const table = createLightTable(dusk);
+    expect(value(table, at(t0 - 1, false))).toBe(dark);
+    const life = rise + 3;
+    const seen: number[] = [dark];
+    for (let k = 0; k < life; k++) {
+      const v = value(table, at(t0 + k, true));
+      expect(Math.abs(v - (dark + (whole - dark) * share(k + 1, rise))), `tick ${k} of its life: ${v} of ${whole} over ${dark}`).toBeLessThanOrEqual(SLACK);
+      seen.push(v);
+    }
+    expect(seen[1]!, 'on its first tick: under the whole').toBeLessThan(whole - SLACK);
+    expect(seen[life]!, 'risen').toBe(whole);
+    for (let k = 1; k <= fall + 2; k++) {
+      const v = value(table, at(t0 + life - 1 + k, false));
+      expect(Math.abs(v - (dark + (whole - dark) * (1 - share(k, fall)))), `tick ${k} after its last: ${v} of ${whole} over ${dark}`).toBeLessThanOrEqual(SLACK);
+      seen.push(v);
+    }
+    expect(seen[life + 1]!, 'on the tick after its last: not gone').toBeGreaterThan(dark + SLACK);
+    expect(seen[seen.length - 1]!, 'gone').toBe(dark);
+    expect(table.facts().lights, 'and counted no more').toBe(0);
+    // no step holds the whole of it
+    const most = (whole - dark) / (Math.min(rise, fall) + 1) + SLACK;
+    for (let k = 1; k < seen.length; k++) expect(Math.abs(seen[k]! - seen[k - 1]!), `step ${k}`).toBeLessThanOrEqual(most);
+    // a show of one tick: its share of one tick's rise, then its fall from there
+    const show = createLightTable(dusk);
+    value(show, at(t0 - 1, false));
+    const flash = value(show, at(t0, true));
+    expect(flash).toBeGreaterThan(dark);
+    expect(flash).toBeLessThanOrEqual(dark + (whole - dark) / (rise + 1) + SLACK);
+    const after = value(show, at(t0 + 1, false));
+    expect(after).toBeLessThanOrEqual(flash);
+    // the same tick twice: the same light
+    const twice = createLightTable(dusk);
+    value(twice, at(t0 - 1, false));
+    const first = value(twice, at(t0, true)), again = value(twice, at(t0, true));
+    expect(again).toBe(first);
+    // a tick earlier than its last: another run; it knows no beginning and lays the shape whole
+    expect(value(table, at(t0 - 2, true))).toBe(whole);
+  }, RIDE_MS);
 
   it('the map covers the whole view, at the closer start of the field and at the whole view', () => {
     for (const view of ['data', 'one'] as const) {

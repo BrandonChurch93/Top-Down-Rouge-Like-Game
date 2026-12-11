@@ -90,6 +90,14 @@ export interface LandLook {
    * shape, a pulse of luminance. Above nothing and under one; `off` lays none of it and `on` all of it.
    */
   readonly reducedShare: number;
+  /**
+   * How long a weapon's light takes to come and to go, in seconds of the rules (rule 28 of the light's tests):
+   * a shape of a weapon is live from one tick of the rules to another, many for one tick alone, and a light
+   * that stands whole on that tick and is gone on the next is a flash over the ground about it. The light of a
+   * shape rises over `riseS` from the first tick the light sees it live and falls over `fallS` from the last.
+   * Absent: a light comes and goes with its shape, as before.
+   */
+  readonly ease?: { readonly riseS: number; readonly fallS: number };
 }
 
 /**
