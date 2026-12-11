@@ -1,5 +1,55 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 4:01 AM MT: the flash tool answers the floors builder's notes and chooses its stretch by a hit on the knight; MEASURED in the four windows on the stored rides: ON THE COMPUTER THE COUNT IS OVER THE WEB GUIDE'S BAR WITH THE SHAKE OFF AND EVERY LIGHT OFF (the game's ordinary motion); nothing of the game built
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+- WHY: rule 24 (6), out of rows that do not wait (the three stand-ins left on my list wait on the rules, the scene, the shot's word; the merge waits on the fifth): the next of my own list was the one tool every owner measures a flash with. The floors builder's three notes (3:01 AM) and my own open point of the method: the stretch a ride chose was the end of the boss fight, while the flash found over the bar was at a hit on the knight.
+- THE HEADS (over 8bb119b6, fx104): 981f7146e (the tool's selftest asks first: RED, 3 clauses) -> 9708ddfa3f7315f171c72bfdd1e731735dfb1177 (the cure) -> c4921782e (a failing test first: tests/world/effects/dev-busiest.test.ts, 5 clauses, 2 passed / 3 failed) -> 25a475e6649888d5defde3c3740f366c893c2c19 (the cure) -> this entry's commit (hit_leaf.py, five records, four notes of the stretch, one leaf, the record; no line of src).
+- MEASURED on 25a475e6 (bash /dev/shm/held/measure.sh, 3:18 to 3:20 AM): tsc 0; 84 files, 1,265 passed / 0 failed / 0 skipped, 5 expected failures; build 0. The tool's selftest exit 0. `measure` run anew on my two stored stretches of fx100 (the computer and the upright phone; on, reduced, off): every old name of a record equal to the stored record. src/data/MANIFEST.json not moved. No stored ride moves; none stored. No file the game loads moves. Takes: 41, 0 new.
+
+### BUILT (assets-src/fx-flare/flash_guide.py, flash_guide_ride.sh; src/world/effects/dev/busiest.ts, dev.ts, still.mjs)
+
+1. `reduce --keep worst` stores beside the blocks the first picture of the worst second (`--keep 0,60` the pictures named), so that `mark` draws on a folder `reduce` made once the owner's own pictures are gone (his note 1).
+2. A record says BY THE PLACE two one-second periods by their own names, each whole: `theSecondWithTheMostInOneField` (the bar is held to it; `mark` draws it) and `theSecondWithTheMostOverTheWholeWindow`; a line `whichSecond` says which old name is of which; the same for red (his note 2). PICK: no old name is renamed or dropped: the records already stored by three owners stay readable.
+3. A term j of the tool and a line of every record, `whatTravelsUnderTheView`: a block is a place of the screen; what travels under a moving view is counted, as the guide counts what the screen shows; the same steps with the light off say the rest (his note 3). PICK: the count is not touched.
+4. THE STRETCH BY ONE EVENT: `busiest(span, by)` (busiest.ts; still.mjs `--busiestby riderHit`; the ride script's fifth word): the steps in a row with the most of ONE event of the rules, by the rules' own name for it; with no name every event, as before. PICK: where the ride reported no such event the job FAILS: no stretch is named for an event that never was. The notes of a ride are emptied where a replay is laid anew.
+5. `assets-src/fx-flare/hit_leaf.py`: the leaf of this measure, which proves before it writes (the two sets of marks counted against each other; the panels not equal pixel for pixel; the field it draws holds what the tool said).
+
+### MEASURED: the stretch with the most hits on the knight, on the four stored rides of Land 1 level 1, seed 20261202 (judged/la1-1-none-seed-20261202-<window>.json; main 57b00891 under the branch; head 25a475e6; `sh assets-src/fx-flare/flash_guide_ride.sh <window> <ride> out/work/guide-hit on,reduced,off riderHit`, one after another, 3:20 to 3:51 AM)
+
+The share of the guide's quarter of a field, BY THE PLACE, the most in any one second of the 180 steps (over 1 is over the bar):
+
+| window | the stretch begins at step (tick) | hits on the knight in it, of the ride's | Flashing on | reduced | off | the scene's Reduce Motion on |
+|---|---|---|---|---|---|---|
+| the computer, 1920x1080 | 11044 (10924) | 2 of 21 | OVER, 2.292 | OVER, 2.292 | OVER, 2.292 | OVER, 2.292 |
+| the iPad, 2048x1536 | 6728 (6628) | 1 of 17 | 0.342 | 0.299 | 0.236 | not ridden |
+| the upright phone, 1179x2556 | 7627 (7527) | 1 of 13 | 0.009 | 0.005 | 0.005 | not ridden |
+| the sideways phone, 2556x1179 | 44467 (43581) | 2 of 21 | 0.234 | 0.137 | 0.133 | not ridden |
+
+- The control in all four windows: the page's reading of 3 drawn pictures against the tool's own reading of the same pictures stored: difference 0, equal.
+- BY THE MOMENT (a large flash is a pair of opposing transitions over a quarter of a field on one picture): none in any window (the computer: one large transition, share 1.2, 1.177, 1.172; no pair). RED: the computer 447, 445, 456 red transitions, 2, 2, 4 red flashes of a block at the most, 0.0, 0.0, 0.005 of the bar; the other windows 0 or 1 transition.
+- AT BLOCKS TWICE AS WIDE (20 CSS px) the computer reads 11,040 px in one field = 0.506 at every word: UNDER. At 60 CSS px: 0.
+- THE COMPUTER, second by second (every tenth start of the stretch), the share within one field. Flashing on: 2.21, 2.07, 2.06, 2.09, 2.10, 1.99, 1.87, 1.74, 1.46, 1.01, 0.76, 0.87, 0.93. With the scene's Reduce Motion on (STATED: it stops the shake; MEASURED: its pictures differ from Flashing on's on 112 of 180, on every block at the most): 2.21, 2.07, 1.96, 1.81, 1.35, 1.27, 1.26, 1.23, 1.18, 0.94, 0.76, 0.89, 0.91. So the shake and what else Reduce Motion stops ADD up to about three quarters of the bar in the middle seconds, and the count is over the bar WITHOUT them through the first second and a half.
+- THE WORST SECOND (from step 11046): at Flashing on 1,861 blocks marked (186,100 px over the window, 50,030 px in one field); with Reduce Motion on 1,862 blocks: 1,861 in both sets, 0 at Flashing on alone, 1 with Reduce Motion alone.
+- SEEN on the leaf (not measured: the tool cannot say what a block shows): the marks lie where a crowd of dark bodies crossed bright grass and a ruin's pale stones travelled, and thinly on the flagstones and flowers of the floor all over the window. It agrees with the floors builder's two notes (3:01 AM: 378 of 1,173 blocks far from any weapon with no light; 3:27 AM, STATED, his probe at 365030bdec1ab3ec35f03380555edfb59cf52d4e: the count rises with brightness alone, x1.0 2.238, x1.2 2.774, x1.3 3.031 on his film with no light, since a tenth of relative luminance is an absolute step).
+- BESIDE IT, the same ride's other stretch (fx100: the 180 steps with the most events of every kind, the end of the boss fight, steps 47491 to 47670): the computer 0.509, 0.463, 0.472. And the knight painter's rides (the knight STANDS after the first hit, so the view travels only by the shake): the computer OVER 2.00, with Reduce Motion on 0.192.
+
+### WHAT IT MEANS (my reading, each part labelled)
+
+- MEASURED: on a ride that rides, the computer's picture is over the guide's bar BY THE PLACE at blocks of 10 CSS px with the shake off and at Flashing off: no weapon's light and no hit effect is needed for it. STATED from the two rides together: on a standing knight the shake alone carries the count over (the knight painter); on a riding knight the game's ordinary motion does.
+- So a cure of the shake, or of any light of mine, would NOT bring a real ride under the bar by this reading. What decides it is the reading: the cell (10 CSS px over, 20 under) and "concurrently" by the place or by the moment (by the moment: none). Both are picks of the tool where the guide is silent (terms a and d of the tool's head), said in every record.
+- MY PICK INSIDE MY PIECE: the tool's verdict is NOT changed by me tonight: it goes on saying both readings and the coarser blocks beside them. Which reading the game holds itself to, if any, is beyond my piece (the gap is with Partner since 1:28 AM): asked of the lead with my pick, that the planning side is told the count on the computer is carried by ordinary motion at this cell and is under at the cell twice as wide.
+- UNKNOWN: the same at Lands 2 to 8 and at level 5 (not ridden by a hit); a ride with more foes; what an eye at risk makes of fine detail travelling (the guide's own words, term 10: it "cannot account for the actual viewing distance").
+
+### THE LEAF AND THE RECORDS (assets-src/fx-flare/proof)
+
+- "Dusk Knight - Working - Where the flash measure marks at a hit on the knight, the computer, Land 1 level 1, 25a475e6 - main 57b00891 - 1978x1450.png" (1,641,922 B): the window twice at half size (the marks at Flashing on; the marks with Reduce Motion on, laid on the SAME stored picture, said on the leaf) and the field that holds the most at twice the size, bare and marked. A leaf of a measure, no sheet of looks; no film.
+- Records: flash-guide-25a475e6-main-57b00891-la1-1-seed-20261202-{wide,ipad,phoneUpright,phoneSideways}-by-riderHit.record.json, the same four names ending .busiest.json (the stretch the ride chose), and ...-wide-by-riderHit-scene-reduce-motion.record.json.
+- NOT DONE: the three other windows with Reduce Motion on; level 5; a leaf of the iPad. The blocks (out/work/guide-hit, scratch, 540 MB) are not committed.
+- MY DISK: 1,811 MB free at 4:01 AM (2,352 before the rides); nothing removed by hand.
+
 ## Dec 11, 2026, 3:10 AM MT: R45, the Hart's pale arrow at the inside end of Bramble Cutoff (a working look, no take); by my own pick under rule 24; and what closed beside it (R192's second question, the flash's four windows, the merge owed)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
