@@ -1,3 +1,257 @@
+## Dec 11, 2026, 9:24 AM MT: THE HITS HE TAKES, ON THE REAL LOOP: SIX RIDES OF THE FIRST LEVEL AGAINST THE PLAN'S LINES OF A HIT TAKEN (RULE 24 (6), MY OWN PIECE, OUT OF ROWS); TESTS ALONE
+
+THE HEAD: branch `agent/rider-hits-ride`, this commit, over 8a8c1ce9a3b99e5f7a0a993c628d0778e942db12 (the test;
+tree 95bc8e8ce4d3ae58ca379e2e25b6fad59cb950b9), over `agent/rider-block-heard`
+19daf6f0535fbb986baaf082605a14fb12e8120b (row O2720, the entry below), on main
+caf5e0f39584da7758476ae93e2bed3e05424660. Nothing of main merged or fetched.
+TESTS ALONE: one new file, tests/sim/rider/hits-ride.test.ts (61 tests). No file of src moved (MEASURED:
+`git diff --quiet 5e1723f0 HEAD -- src`, exit 0); MANIFEST not moved; no stored ride moved; no PICK.
+
+WHY THIS PIECE (rule 24 (6): out of rows, my own pick, noted here). The keeper's rev 296 holds no row of my
+unit that waits on nothing but O2717 (read MET on main by floor reader 2) and O2720 (the entry below). The
+order and the clocks of a hit are held on a stage of stubs (hits.test.ts, grace.test.ts, block-spends.test.ts),
+and every line of them has been ridden by my cuts. But the fault of O2720 (a touch one tick after a block) lay
+BETWEEN the rider and the real bodies, and a ride alone met it. No test of mine rode the real loop and read
+every hit against the plan. This one does.
+
+THE RIDES (each on both seeds of the bed, the first level, the real modules, till the run ends):
+- `at`: the rider who rides at the nearest body (tests/sound/arms.ts, read, not written); he falls by it.
+- `kept`: the same rider under the contract's switch `keptAlive` (Contract 3, R11): hit through the whole
+  level, by its giant and its boss, and with the cards his hands deal him (a shield and armour among them).
+- `kiter`: the bed's rider, who turns from every body.
+The weapons' `block` is asked as the rules ask it and each blow it turns is written beside the hits: by the
+lead's ruling of Dec 10, 11:02 AM MT (O2720) it is a landed hit of nothing and gates as a hit does.
+
+THE TEN CLAUSES, each on each ride (ENEMIES-behaviours.md l.27 but where named):
+1. The ride meets hits: touches on every ride; under the switch an attack's hit too, and the level is cleared.
+2. Never stack: no step lands two hits, a turned blow counted as one.
+3. The safety gates after any landed hit (BALANCE.md l.933; a lord's: ENEMIES-lords.md l.34).
+4. The interval gates between landed body hits (BALANCE.md l.934).
+5. A touch is a touch: its body stands in the list with its touch on, not gone, and its circle reaches his
+   HURT circle (`rider_hurt_radius_L`), "not ... the rider's larger terrain circle".
+6. Every hit names the place it came from, a pair of finite numbers; a touch names its body's place (O199;
+   BALANCE-feel.md l.252, the flinch "away from the attacker").
+7. What a hit takes is the plan's sum (BALANCE-build.md l.41: max(raw x armour_floor_share, raw - armour), a
+   Crushing one capped), and a touch's raw is its class's damage on this level (BALANCE.md l.83 to l.93).
+8. His health falls by a hit told and by nothing else: on its step by what it took.
+9. The rules keep what the ride told: stats.hitsTaken, his four counts (each hit met is turned, waived,
+   landed, or stopped by the shield), stats.lostByMinute.
+10. He falls by a hit told, on its tick; the kept knight never falls.
+
+WHAT THE RIDES SHOWED (STATED: a probe's figures of 8:51 AM MT, the file's own rides written to
+/tmp/o-box/hits/rides.json; the test holds the clauses, not these counts):
+| ride | seed | ticks | end | hits (touches) | turned by the shield | attacks that landed |
+|---|---|---|---|---|---|---|
+| at | 20261202 | 2,422 | death | 20 (20) | 0 | none |
+| at | 20261203 | 1,516 | death | 20 (20) | 0 | none |
+| kept | 20261202 | 39,671 | clear | 452 (441) | 48 (43 touches) | Cut-in, Heavy Cleave, Giant Hook, Warcry Rally, Crossing Pair, Overhead Smash, Breaker Charge, Quake Stomp |
+| kept | 20261203 | 39,473 | clear | 505 (466) | 45 (38 touches) | those and Hook, Raking Pair; armour 0 to 3 (hits of 4, 3, 2.5 of a Graze: the floor met) |
+| kiter | 20261202 | 31,681 | death | 19 (18) | 0 | Giant Hook |
+| kiter | 20261203 | 26,177 | death | 13 (4) | 0 | Giant Hook, Hook |
+The shortest wait between two hits is the safety to the tick (30 of 30) on five rides. NO FAULT FOUND: every
+clause is green on every ride as built.
+
+### WHAT A PLAYER SEES
+
+Nothing new: no rule moved. What the test now holds of what he FEELS in his first minutes: nothing hurts him
+twice within half a second, whatever stands on him; a body hurts him only where it reaches his small hurt
+circle, not his horse's wider body; a hit costs him what the plan's sum says, less his armour, never under its
+floor; he loses health by a hit he is shown and by nothing else; a blow his shield stops buys him the same
+half second; and the end of his run counts the hits he took, each once. A knight who rides straight into the
+first bodies falls in 20 touches, in about 25 to 40 seconds (STATED, the two `at` rides).
+
+### MEASURES (my machine, niced)
+
+- THE FILE ALONE, the first whole run, ended 8:44:22 AM MT (172.1 s): 61 tests, 59 passed, 2 FAILED: MY TEST'S FAULT, not
+  the game's: clause 9 asked met = turned + waived + landed on the kept rides, where the bed's cards had dealt
+  a shield (7,934 met against 7,891; the 43 are the touches the shield stopped, which `land` counts met and
+  nothing else). The watch of the block was added (it made clauses 2, 3, 4 and 9 hold the turned blows too).
+  Then 61 of 61 (171.6 s), ended 8:48:25 AM MT.
+- THE CUTS, 8:51:43 to 9:09:00 AM MT and 9:09:47 to 9:09:52 AM MT (`/tmp/o-box/sw/hitsride.mjs`, logs
+  `/tmp/o-box/hits/cuts.log`, `cuts2.log`), each against the `at` and the `kept` ride of seed 20261203, alone;
+  `src clean: true` after each list. 19 cuts of src/sim/rider/index.ts, 18 RED, 1 GREEN:
+  | cut | the change | red |
+  |---|---|---|
+  | r1 | a hit starts the touch's interval and no safety | 3: clauses 2, 3, 8 |
+  | r2 | a hit starts the safety and no touch's interval | GREEN (below) |
+  | r3 | the safety one tick short | 1: clause 3 |
+  | r4 | a hit starts neither clock | 6: clauses 2, 3, 4 and more |
+  | r5 | a turned blow starts no clock (the cure of O2720 out) | 4: clauses 2, 3, 4 |
+  | r6 | a touch is met by his larger body circle | 2: clause 5, both rides |
+  | r7 | a body whose touch is off touches | 1: clause 5 |
+  | r8 | a touch names his own place | 2: clause 6 |
+  | r9 | a touch names no place | 2: clause 6 |
+  | r10 | a hit takes twice the plan's sum | 2: clause 7 |
+  | r11 | the level's step counts the first level too | 2: clause 7 |
+  | r12 | his health falls by twice what the hit tells | 2: clause 8 |
+  | r13 | his health falls a little on every wounded tick, no hit told | 4: clauses 8, 1 |
+  | r14 | a landed hit is not counted in hitsTaken | 2: clause 9 |
+  | r15 | a landed hit is not counted in its kind | 2: clause 9 |
+  | r16 | a turned hit is not counted | 2: clause 9 |
+  | r17 | the health lost is written to the minute before | 1: clause 9 |
+  | r18 | the switch keptAlive keeps nothing | 2: clauses 1, 10 |
+  | r19 | he falls at half his health | 3: clauses 10, 1 |
+  r2 IS GREEN AND STAYS SO, said plainly: on the plan's numbers the safety and the touch's interval are the
+  same half second (BALANCE.md l.933, l.934), so the interval alone can never be seen on a ride: clause 4 is red
+  only where both clocks go (r4, r5). The interval's own line is held on a stage by hits.test.ts ("a Heavy body
+  within the contact interval is not eligible") and block-spends.test.ts (my cut b2 of the entry below: red 2).
+- THE GATE on 8a8c1ce9 (tree 95bc8e8c), `/tmp/o-box/g76.sh`, niced, 9:10:17 to 9:24:14 AM MT, disk 11,669 MB
+  free at the start and 11,668 at the end: plan-values exit 0; tsc --noEmit exit 0; vitest (tests/sim/field,
+  tests/sim/rider, tests/no-clock.test.ts, tests/engine-math.test.ts, tests/tools/picks.test.ts,
+  tests/tools/picks-unnamed.test.ts, tests/tools/skips.test.ts): 146 files, 2,755 passed, 0 failed, 0 skipped,
+  1 expected fail (786.1 s; this file 61 of 61 in 175.5 s, block-heard-once 8 of 8 in 6.6 s);
+  `node tools/skips.mjs --check` PASS (the list not moved); `node tools/picks.mjs --check` exit 1 as on every
+  branch (3,541 picks in 776 files, the page of the last gate: no new pick); `npm run build` exit 0.
+  BESIDE THE RUN on my machine, said as it was: one push of this branch in its first minute (9:10 AM MT; the
+  30 minutes' rule) and the draft of this entry written to /tmp; no test, no build, no other git.
+
+NOT RUN: the whole `npm test`; tests/lands, tests/sound, tests/sim/integration, the stored rides (no file of
+src moved); anything on main 567ee9a4; the play proof; the kiter's rides under a cut (the cuts rode `at` and
+`kept` of one seed). This record's own commit is not gated.
+UNKNOWN: whether the file is green on main 567ee9a4 (NOT RUN there; it reads tests/sound/arms.ts for its
+rider and the bed, which may have moved); a lord's grace on a ride (the first level has no lord: the clause's
+lord's arm is written and never met; `lord` met 0 on all six rides, STATED).
+
+## Dec 11, 2026, 8:33 AM MT: ROW O2720, THE TEST THAT RIDES A BLOCK AND HEARS IT ONCE WITH NO HIT TAKEN OVER IT; TESTS ALONE
+
+THE HEAD: branch `agent/rider-block-heard`, this commit, over c8766d0a9586f820c511f6910d5721c3484a4564 (the test;
+tree eb0e4901b1d19e09b751f60e0373a11ca6b06070), over `agent/rider-field-rows`
+5e1723f095568ac6b51f90c8dae4fb5ffa8b0c32 (rows O2714, O2717, O2720 and O3062, handed in), on main
+caf5e0f39584da7758476ae93e2bed3e05424660. Nothing of main merged or fetched (the lead's rf69 of 7:27 AM MT).
+TESTS ALONE: one new file, tests/sim/rider/block-heard-once.test.ts (8 tests); no file of src moved (MEASURED:
+`git diff --quiet 5e1723f0..HEAD -- src`, exit 0); MANIFEST not moved; no stored ride moved.
+ONE RECORD, TWO LINES: my record's newest entries of the food (Dec 11, 4:18 AM to 8:14 AM MT) stand on the
+branch `agent/rider-food-held` c8ac5f1d, which this line does not hold; this entry stands here because the
+cure it tests is on this line and not on that one.
+
+THE ROW (the keeper's rev 296, 7:18 AM MT, by the lead's pm262): O2717 and O2720 "wait on NOTHING and are
+yours". O2717 is read MET on main 567ee9a4 by floor reader 2 (tests/sim/rider/block-spends.test.ts, 18 of 18).
+O2720 is PART: "no test of main rides a block and hears W026 once with no sound over it;
+tests/sound/block-heard-once.test.ts is no file of main". The lead's rf70 of 7:31 AM MT: "then O2717 and O2720".
+
+WHAT I DID (rule 24 (1), MY PICK, the easiest to undo): the test the row asks for was already written, by
+floor reader 3, as tests/sound/block-heard-once.test.ts on agent/floor_reader_3-o2720-sound 26f6e219 (a file
+the sound's builder lent him by name), with the row's clause as an expected fail; it never landed, and since
+the cure it would turn red. I read it by the GitHub API (no fetch) and carried it into MY folder as
+tests/sim/rider/block-heard-once.test.ts: his ride and his two clauses, named as his in the file's head; the
+expected-fail mark out; no row of tests/tools/skips.list.ts; its limit of time my LEVEL_LIMIT_MS (a ride is at
+most a level long). It reads the sound's helpers (tests/sound/arms.ts, tests/sound/read.ts) and src/sound's
+SoundCounter and pairing, and writes none: no path of another owner is touched. WHY my folder and not
+tests/sound: the row is mine and the cure is the rider's; the day the clause is red, the fault is the rider's.
+Floor reader 3 and the sound's builder were told at 8:20 AM MT, each free to say no (then mine comes out).
+
+WHAT IS HELD (each on three rides of the first level, seed 20261202, the rider who rides at the nearest body,
+the arms the pairing names at a block: iron_bulwark, evolved_aegis_of_the_last_keep, unbroken_charge):
+1. Nothing is ridden where the file is read (the sound's row O1556, by its own helper).
+2. The data names one cue for a block; the cues of a hit taken are others; each blocking arm is an arm of the data.
+3. On each arm: the ride meets a block, and every block sounds the block's cue once, on its own tick.
+4. On each arm: while the block's cue sounds, the blow the shield stopped (the same attack of the same body) is
+   not heard as a hit taken.
+PICK in the file (floor reader 3's, kept, marked with game-plan/SOUND.md l.300): "the shot" is the blow the
+shield stopped, by its attack's name and its body's id; "over it" is from the block's tick for the cue's length.
+
+### WHAT A PLAYER SEES
+
+Nothing new: no rule moved. What the test holds of what he HEARS: his shield stops a blow, he hears the blow
+stopped on the shield (W026) once, and the body whose blow it stopped does not hurt him again while that sound
+rings (before the cure its touch landed on the very next tick, the hit taken, M011, over the block's sound).
+
+### MEASURES (my machine, niced, each run alone)
+
+- RED FIRST, on a tree WITHOUT the cure (agent/rider-food-held c8ac5f1d: main caf5e0f3 with the gem line), the
+  file as a scratch, 8:16:43 to 8:16:57 AM MT: 8 tests, 5 passed, 3 failed: clause 4 on each arm: 2 of 2 blows
+  of the Iron Bulwark, 7 of 8 of the Aegis, 3 of 5 of the Unbroken Charge "heard again as a hit taken", each
+  "taken 1 tick(s) after (5 of health), M011 over W026". These are floor reader 3's own figures of Dec 10.
+- GREEN on this line (the cure under it), 8:17:28 to 8:17:36 AM MT: 8 of 8 (6.6 s).
+- THE CUTS, 8:18:35 to 8:19:38 AM MT (`/tmp/o-box/sw/block.mjs`, log `/tmp/o-box/o2720/cuts.log`); src clean after:
+  | cut | the change | this file |
+  |---|---|---|
+  | b1 | src/sim/rider/index.ts: a hit the shield turned starts no clock (the cure taken out) | red 3 (clause 4, each arm) |
+  | b3 | src/sim/weapons/iron_bulwark.ts: the Bulwark tells its block twice | red 2 (clause 3) |
+  | b4 | the same line: the Bulwark tells no block | red 2 (clause 3) |
+  | b2 | src/sim/rider/index.ts: a turned hit starts the safety and not the touch's interval | GREEN here |
+  | b2b | a hit starts the touch's interval and not the safety | GREEN here |
+  b2 and b2b are green in this file because either clock alone keeps the same body's touch off while the cue
+  rings; each clock is held on this line by its own tests: against tests/sim/rider/hits.test.ts,
+  tests/sim/rider/block-spends.test.ts and tests/sim/contract/revision1.test.ts b2 is red 2 and b2b red 21 (of
+  49). The cuts of src/sim/weapons were a probe on my machine alone, put back; no file of it is in a commit.
+- THE GATE on c8766d0a (tree eb0e4901), `/tmp/o-box/g75.sh`, niced, 8:19:49 to 8:32:59 AM MT, disk 11,676 MB
+  free at both ends: plan-values exit 0; tsc --noEmit exit 0; vitest (tests/sim/field, tests/sim/rider,
+  tests/no-clock.test.ts, tests/engine-math.test.ts, tests/tools/picks.test.ts, tests/tools/picks-unnamed.test.ts,
+  tests/tools/skips.test.ts): 145 files, 2,694 passed, 0 failed, 0 skipped, 1 expected fail (740.7 s; the new
+  file 8 of 8 in 7.2 s); `node tools/skips.mjs --check` PASS (157 rows, the list not moved); `node tools/picks.mjs
+  --check` exit 1 as on every branch (3,541 picks in 776 files of this tree; the page names no path of tests/, so
+  the file's one pick is on no page and is listed here); `npm run build` exit 0. BESIDE THE RUN on my machine:
+  no test, no build and no git; one read of this record's head and the writing of this entry's draft to /tmp in
+  its first minute, and two mails. Said as it was; I do not count the run thrown away for it.
+
+NOT RUN: the whole `npm test`; tests/lands, tests/sound, tests/sim/integration, the stored rides (no file of
+src moved); anything on main 567ee9a4; the play proof. This record's own commit is not gated.
+UNKNOWN: whether the file is green on main 567ee9a4 (the cure is on main by floor reader 2's reading of
+block-spends.test.ts; the sound's helpers it reads may have moved there): NOT RUN by me on main.
+
+## Dec 11, 2026, 3:59 AM MT: ROW O3062 (THE KEEPER'S NUMBER FOR THE CUTS OF MY CURES SINCE BATCH X), ON THIS LINE: THE CUTS OF THE SECOND SNARE'S TEST: 5 CUTS, 5 RED; NOTHING BUILT
+
+The row's other entries stand on `agent/rider-gem-flies` (f58a1e0a1fd09effc31c67b041e74e39d9b3b269: a fifth clause
+of gem-flies-held.test.ts for the second unmarked pick of R235, and the cuts of the tests of O2452 and of the one
+clause of O1940, 11 cuts, none free). The second snare's test (tests/sim/rider/second-snare-ride.test.ts, 5 tests,
+a second clause of O1940, Dec 10, 9:33 AM MT) is a file of this line alone, so its cuts are ridden here, on the
+tree of 1a316cbf. Probe as before (/tmp/o-box/sw/mut.mjs, list snare.mjs, not committed), niced, alone,
+`src clean: true` at the end. No file moved; this commit is the record alone.
+
+5 cuts of the let-go in src/sim/rider/index.ts, 3:53:49 to 3:58:24 AM MT, each against the file:
+- s1 (the let-go keeps no older way): red 2 of 5. s2 (it reads one sample too young): red 2. s3 (one sample too
+  old, which the memory does not hold, so nothing is kept): red 2. s4 (the direction told is not written on the
+  step he lets go): red 2. s5 (the kept way of one axis alone): red 3.
+- The two red each time are the clauses of rule 2 with the plan's l.92 and of l.134 on the kept way; under s5 the
+  red control is red with them.
+SO: nothing free, nothing built. With these the row holds 63 cuts.
+
+NOT RUN: the whole `npm test`, tests/sim/rider whole on this line, tests/lands, the stored rides, the play proof.
+UNKNOWN: nothing.
+
+## Dec 11, 2026, 3:16 AM MT: THE CUTS OF THE CHEST'S AND THE BULWARK'S CURES (O2714, O2717, O2720): 18 CUTS; ONE LINE OF THE CHEST'S WAIT WAS HELD BY NO TEST AND IS HELD NOW; TESTS ALONE
+
+THE HEAD: branch `agent/rider-field-rows`, this commit, over d7fd4526591eff1d3dd3e63743c009c93d79a800 (the one head
+for the round after, the entry below). The test: 42fa4738eb83c82f495f030c4518dd1bce01ea99, ONE new file,
+tests/sim/field/chest-wait-held.test.ts (1 clause). No line of src moves (MEASURED: `git diff --quiet d7fd4526
+42fa4738 -- src`). src/data/MANIFEST.json: NOT moved. The stored rides: none can move; `node tools/replay.mjs` NOT
+RUN on this head.
+
+THIS IS THE SECOND HALF OF ONE PIECE. Its first half and the whole story (why this row, by rule 24 (1) and (6); the
+cuts of R235, O2842 and O2883; my picks) stand in the record of `agent/rider-gem-flies`, the entry of Dec 11, 3:16
+AM MT there. Two heads, since the five cures since my last sweep of cuts (batch X, Dec 10, 6:44 AM MT) lie on two
+lines that no head of mine joins.
+
+### THE PROBE (not committed: /tmp/o-box/sw/mut.mjs; one exact change, the tests run, the file put back; `src clean: true` at each end)
+
+18 cuts on d7fd4526 (7 of heldChest and its one call in src/sim/field/index.ts, 4 of src/sim/field/chest-wait.ts,
+7 of the rider's blocked hit and startClocks in src/sim/rider/index.ts), against
+tests/sim/field/boss-chest-wait.test.ts, tests/sim/field/chest-under-raise.test.ts and
+tests/sim/rider/block-spends.test.ts (36 tests), 3:12:03 to 3:12:51 AM MT: 16 red (1 to 12 tests each), 2 GREEN.
+The two against all of tests/sim/field (584 tests), 3:13:09 to 3:14:09 AM:
+- c1, with no boss killed a chest of a fight is held too (`died <= NO_TICK` put out): red 2, held by
+  tests/sim/field/pickups.test.ts (a chest and a war chest in his touch are noted). Nothing to add.
+- w3, the fall less one key not held at nothing (`Math.max(0, ...)` put out): GREEN of 584. The plan's numbers
+  never meet the line (the fall is longer than the key). Held now: 3:15:01 AM, red 1 of 1 under the cut.
+
+### THE CLAUSE (tests/sim/field/chest-wait-held.test.ts)
+
+The one place of the figure is given the data's own two lengths under each other's name (a key longer than the
+fall), and the key as long as the fall: the wait is the hit-stop and the tick after, never less. No number is
+typed. A PLAYER SEES NOTHING NEW: the line guards a change of the plan's two numbers, not the game as it stands.
+
+### MEASURED (my machine, niced, alone; clock read)
+
+On 42fa4738 (tree 0867ffd8), 3:15:30 to 3:16:48 AM MT, disk 11,784 MB free at both ends:
+`node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; vitest (tests/sim/field,
+tests/no-clock.test.ts, tests/engine-math.test.ts, tests/tools/picks.test.ts, tests/tools/picks-unnamed.test.ts,
+tests/tools/skips.test.ts): 49 files, 49 passed; 663 passed, 0 failed, 0 skipped; exit 0; `node tools/skips.mjs
+--check` PASS; `node tools/picks.mjs --check` exit 1, as on every branch; `npm run build` exit 0.
+
+NOT RUN: tests/sim/rider and everything else of `npm test` on this head (no line of src moved; the whole of
+d7fd4526 was measured in the entry below); the stored rides; the play proof. UNKNOWN: nothing.
+
 ## Dec 11, 2026, 2:26 AM MT: ROW O2842, THE HAND-IN: THE RIDE ON FLOOR READER 2'S COPY (THE LEAD'S rf63): THE STORED RIDES, tests/sim, tests/lands; ONE WITNESS OF THE CONTRACT'S MOVED AND TURNED; AND THE NIGHT'S OTHER WORK (R235, THE SLIPS)
 
 THE HEAD: branch `agent/rider-held-strike`, this commit: the record alone over
