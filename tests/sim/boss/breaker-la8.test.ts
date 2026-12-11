@@ -20,6 +20,14 @@ import type { BossFixture } from './helpers';
 const FIXTURE_TEST_MS = 60_000;
 vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
+/**
+ * How near two lengths must lie to be one: toBeCloseTo's own count of digits after the point (the two differ
+ * by less than half of the last of them), which keeps them within the helpers' NEAR of each other. This
+ * file gave toBeCloseTo the length NEAR itself until the sweep of Dec 10, 2026 (the lead's sb33): read as a
+ * count of digits, it let two lengths half a length apart pass for one. No number of the game.
+ */
+const CLOSE = 3;
+
 const SIGN = looseDrum();
 const LAND = SIGN.land;
 const QUARTER = Math.PI / 2;
@@ -202,8 +210,8 @@ describe('Loose Drum: the drum each Overhead Smash leaves (l.56)', () => {
     const landing = smashed(f);
     const dr = drum(f);
     // The Titan looked east: the far edge is the ring's east point, and the drum rolls east and west.
-    expect(dr.x).toBeCloseTo(landing.x + landing.r, NEAR);
-    expect(dr.y).toBeCloseTo(landing.y, NEAR);
+    expect(dr.x).toBeCloseTo(landing.x + landing.r, CLOSE);
+    expect(dr.y).toBeCloseTo(landing.y, CLOSE);
     expect(dr.rollsX).toBe(true);
     expect(dr.way).toBe(0);
     expect(dr.shown).toBe(false);
@@ -221,11 +229,11 @@ describe('Loose Drum: the drum each Overhead Smash leaves (l.56)', () => {
     if (b.shape.kind !== 'capsule') throw new Error('the drum is no capsule');
     const long = f.data.number('titan.drum_long_L');
     const across = f.data.number('titan.drum_across_L');
-    expect(b.shape.r).toBeCloseTo(across / 2, NEAR);
-    expect(Math.hypot(b.shape.hx, b.shape.hy) * 2 + b.shape.r * 2).toBeCloseTo(long, NEAR);
+    expect(b.shape.r).toBeCloseTo(across / 2, CLOSE);
+    expect(Math.hypot(b.shape.hx, b.shape.hy) * 2 + b.shape.r * 2).toBeCloseTo(long, CLOSE);
     // Its long axis runs north and south: across the line of a Titan that looked east.
-    expect(b.shape.hx).toBeCloseTo(0, NEAR);
-    expect(Math.abs(b.shape.hy)).toBeCloseTo((long - across) / 2, NEAR);
+    expect(b.shape.hx).toBeCloseTo(0, CLOSE);
+    expect(Math.abs(b.shape.hy)).toBeCloseTo((long - across) / 2, CLOSE);
     // And it hurts nobody: no hazard of the boss's but the Smash's own, which is spent.
     expect(f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent')).toHaveLength(0);
   });
@@ -234,12 +242,12 @@ describe('Loose Drum: the drum each Overhead Smash leaves (l.56)', () => {
     const f = titan();
     const landing = smashed(f, QUARTER);
     const dr = drum(f);
-    expect(dr.x).toBeCloseTo(landing.x, NEAR);
-    expect(dr.y).toBeCloseTo(landing.y + landing.r, NEAR);
+    expect(dr.x).toBeCloseTo(landing.x, CLOSE);
+    expect(dr.y).toBeCloseTo(landing.y + landing.r, CLOSE);
     expect(dr.rollsX).toBe(false);
     const shape = barriers(f)[0]!.shape;
     if (shape.kind !== 'capsule') throw new Error('the drum is no capsule');
-    expect(shape.hy).toBeCloseTo(0, NEAR);
+    expect(shape.hy).toBeCloseTo(0, CLOSE);
   });
 
   it('the axis is the compass axis nearest the line: a line nearer east than south rolls east and west, one nearer south rolls north and south', () => {
@@ -262,8 +270,8 @@ describe('Loose Drum: the drum each Overhead Smash leaves (l.56)', () => {
     expect(mark.x + mark.r).toBeGreaterThan(ring.x + ring.r);
     untilPhase(f, 'recovery', 'smash');
     const dr = drum(f);
-    expect(Math.hypot(dr.x - ring.x, dr.y - ring.y)).toBeCloseTo(ring.r - f.data.number('titan.drum_long_L') / 2, NEAR);
-    expect(dr.y).toBeCloseTo(ring.y, NEAR);
+    expect(Math.hypot(dr.x - ring.x, dr.y - ring.y)).toBeCloseTo(ring.r - f.data.number('titan.drum_long_L') / 2, CLOSE);
+    expect(dr.y).toBeCloseTo(ring.y, CLOSE);
   });
 
   it('the Charge and the Quake Stomp leave none, and the drum is gone when its time is over, unrolled', () => {
@@ -355,14 +363,14 @@ describe('Loose Drum: the push and the roll (l.57, l.59)', () => {
     expect(barriers(f)).toHaveLength(0);
     expect(dr.solid).toBeUndefined();
     expect(dr.shown).toBe(true);
-    expect(dr.x).toBeCloseTo(x0, NEAR);
+    expect(dr.x).toBeCloseTo(x0, CLOSE);
     const n = 20;
     for (let i = 0; i < n; i++) {
       b.pos = { x: ring.x, y: ring.y - ring.r / 2 };
       tick(f);
     }
-    expect(dr.x).toBeCloseTo(x0 - stride(f) * n, NEAR);
-    expect(dr.y).toBeCloseTo(y0, NEAR);
+    expect(dr.x).toBeCloseTo(x0 - stride(f) * n, CLOSE);
+    expect(dr.y).toBeCloseTo(y0, CLOSE);
     expect(dr.way).toBe(-1);
   });
 
@@ -654,8 +662,8 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     const at = { ...b.pos };
     until(f, () => own(f).phase !== 'earned', 'the stagger ends');
     // The Titan never ran, and its loop goes on from the Charge's place.
-    expect(b.pos.x).toBeCloseTo(at.x, NEAR);
-    expect(b.pos.y).toBeCloseTo(at.y, NEAR);
+    expect(b.pos.x).toBeCloseTo(at.x, CLOSE);
+    expect(b.pos.y).toBeCloseTo(at.y, CLOSE);
     expect(lane.phase).toBe('spent');
     expect(own(f).phase).toBe('tell');
     expect(own(f).attack).toBe('smash');

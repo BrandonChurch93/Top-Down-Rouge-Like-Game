@@ -30,7 +30,8 @@ import { SoundSession } from '../../src/sound/session';
 import type { Moves } from '../../src/sound/count';
 import type { Signal } from '../../src/sound/triggers';
 import { BANNERS } from '../../src/ui/binders/g2/trouble';
-import { LAND_REFUSED } from '../../src/ui/land-refused';
+import { FAULT_BACK, RIDE_STOPPED } from '../../src/ui/fault-plate';
+import { LAND_REFUSED, TRY_AGAIN } from '../../src/ui/land-refused';
 import { OFFERS, press as pressNotice } from '../../src/ui/binders/save_notices';
 import type { Trouble } from '../../src/ui/binders/save_notices';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
@@ -423,6 +424,106 @@ describe('a page whose storage refuses (GAME-PLAN-systems.md l.576; LEAD-RULINGS
     expect(on.core.act(LOST_RESUME)).toBe('screen');
     expect(on.core.screen().id).toBe(PAUSE);
     expect(on.core.banner()).toBe(STORAGE);
+  }, TEST_MS);
+});
+
+describe('the bound of the pick (b), the two plates (the lead\'s sb35 of Dec 10, 2026, 8:51 PM MT)', () => {
+  // sb35 (b): "The wait for a land, the plate of a land that did not load and the plate of a thrown loop say
+  // none: YES, with one bound. This is narrower than the letter of GAME-PLAN-systems.md l.576 (Any screen, but
+  // it is not drawn over live play) and of my own sb34 (every screen that is no live play). It stands on this:
+  // from each of the two plates, every press that leads to a screen that is no live play leads to a screen
+  // that carries the banner and its cue."
+  // The save is made to fail where no banner stands (on the plate; in live play before the loop threw), so the
+  // cue is still owed when the press is taken: LR408 with LR490 (2).
+
+  /** A page on the plate of a land that did not load, raised from the Title, whose save fails while the plate stands. */
+  async function plated(): Promise<{ on: At; kept: Kept; before: string }> {
+    const kept = new Kept();
+    const on = await fresh(WINDOWS[0]!, true, kept);
+    const before = on.core.screen().id;
+    on.core.onLandAsk = () => {};
+    expect(on.core.act(RIDE)).not.toBe('none');
+    on.core.landAnswer(false);
+    expect(on.core.screen().id).toBe(LAND_REFUSED);
+    await refuse(on);
+    on.core.step();
+    expect(on.core.banner(), 'on the plate').toBeNull();
+    expect(failedTold(kept), 'on the plate').toBe(0);
+    return { on, kept, before };
+  }
+
+  it('the plate of a land that did not load: each press of it, and the way back out of the wait a press of it opens, leads to the screen the ride was asked from, which carries the banner and its cue, once', async () => {
+    const presses = live((await plated()).on.core);
+    expect(presses).toContain(BACK);
+    expect(presses).toContain(TRY_AGAIN);
+    for (const press of presses) {
+      const { on, kept, before } = await plated();
+      expect(on.core.act(press), press).not.toBe('none');
+      // The door asked again: the wait, which says none and owes the cue still; its one press is the way back.
+      if (on.core.asking()) {
+        expect(on.core.banner(), `${press}: the wait`).toBeNull();
+        expect(failedTold(kept), `${press}: the wait`).toBe(0);
+        expect(live(on.core).filter((id) => on.core.act(id) !== 'none'), `${press}: the wait`).toEqual([BACK]);
+      }
+      expect(on.core.state(), `${press}: no ride`).toBeNull();
+      expect(on.core.screen().id, press).toBe(before);
+      expect(on.core.banner(), press).toBe(STORAGE);
+      on.core.step();
+      expect(failedTold(kept), `${press}: the cue`).toBe([FAILED].length);
+      on.core.step();
+      expect(failedTold(kept), `${press}: the cue, once`).toBe([FAILED].length);
+    }
+  }, TEST_MS);
+
+  it('the plate of a land that did not load, the door asked again: answered no, the plate stands again and says none; answered yes, the ride runs, live play, with no banner and no cue', async () => {
+    const { on, kept } = await plated();
+    expect(on.core.act(TRY_AGAIN)).toBe('screen');
+    on.core.landAnswer(false);
+    expect(on.core.screen().id).toBe(LAND_REFUSED);
+    expect(on.core.banner()).toBeNull();
+    expect(on.core.act(TRY_AGAIN)).toBe('screen');
+    on.core.landAnswer(true);
+    stepTo(on.core, HUD);
+    on.core.step();
+    expect(on.core.state()!.run.end).toBeNull();
+    expect(on.core.banner()).toBeNull();
+    expect(failedTold(kept), 'in live play').toBe(0);
+  }, TEST_MS);
+
+  it('the plate of a loop that threw: each press of it launches the page anew and leads nowhere else; the first screen of that launch, on the same storage, carries the banner and its cue', async () => {
+    const kept = new Kept();
+    const on = await fresh(WINDOWS[0]!, true, kept);
+    riding(on);
+    await refuse(on);
+    on.core.step();
+    on.core.halt();
+    expect(on.core.screen().id).toBe(RIDE_STOPPED);
+    expect(on.core.banner()).toBeNull();
+    let launches = 0;
+    on.core.onRelaunch = () => { launches += 1; };
+    const presses = [...new Set([...live(on.core), BACK])];
+    expect(presses).toContain(FAULT_BACK);
+    for (const [n, press] of presses.entries()) {
+      expect(on.core.act(press), press).toBe('screen');
+      expect(launches, press).toBe(n + 1);
+      // Nothing of this page moved: the plate stands until the launch, with no banner and no cue.
+      expect(on.core.screen().id, press).toBe(RIDE_STOPPED);
+      expect(on.core.banner(), press).toBeNull();
+    }
+    on.core.step();
+    expect(failedTold(kept), 'the thrown page: live play, then the plate').toBe(0);
+    // THE LAUNCH, laid here as the page lays it (src/app/game.ts, `onRelaunch`: the window is loaded again): the
+    // thrown page is gone, and a page opens on the same storage, which refuses still.
+    on.a.tab.end();
+    const again = await openPage(on.door, on.web.tab());
+    const told = new Kept();
+    const core = createCore({ window: windowOf(WINDOWS[0]!), seed: SEED, saves: again.saves, modules: quietField, sounds: told });
+    expect(core.state(), 'no live play').toBeNull();
+    expect(core.banner()).toBe(STORAGE);
+    core.step();
+    expect(failedTold(told), 'the cue').toBe([FAILED].length);
+    core.step();
+    expect(failedTold(told), 'the cue, once').toBe([FAILED].length);
   }, TEST_MS);
 });
 
