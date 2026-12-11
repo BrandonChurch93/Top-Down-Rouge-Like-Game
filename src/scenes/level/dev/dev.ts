@@ -16,7 +16,7 @@ import { fieldNumbersPt } from '../../../app/field-numbers';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../ui/window-rule';
 import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
-import type { SceneDiagnostic } from '../../../contracts/level-scene';
+import type { LevelLight, SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim, SMOKE_LAYER } from '../view';
 import { CAP_SHOWN, CAP_TURN, SMOKE_SHOWN, SMOKE_TURN } from '../ground-cap';
@@ -47,6 +47,15 @@ const height = window.innerHeight;
 const stage = await createStage(canvas, width, height);
 const top = new Container();
 const scene = createLevelScene();
+/** The light of sceneDev.whiteLight: no pixel of its own, white for every item; how many items it was asked of since it was last set. */
+let whiteAsked = 0;
+const WHITE_LIGHT: LevelLight = {
+  node: new Container(),
+  nodeBefore: new Container(),
+  begin: () => undefined,
+  at: () => { whiteAsked++; return 0xffffff; },
+  setShown: () => undefined,
+};
 top.addChild(scene.root);
 scene.resize(width, height);
 let shown: State | null = null;
@@ -2814,6 +2823,18 @@ const sceneDev = {
   replayOn,
   groundNow,
   replayStep,
+  /**
+   * A light pass that changes nothing, set to the page's view or taken away (kit/REQUESTS.md R2; view.ts,
+   * setLight): two nodes it never fills and white for every item. For the measure that the three layers
+   * alone move no picture and cost no call (dev/mark-edges-cost.mjs, --of light). Gives how many items the
+   * last picture asked it of.
+   */
+  whiteLight(on: boolean): number {
+    const asked = whiteAsked;
+    whiteAsked = 0;
+    (scene as LevelView).setLight(on ? WHITE_LIGHT : null);
+    return asked;
+  },
   /** The pale line's switch of the page's view (view.ts, LevelView.markLine; kinds.ts, MARK_LINE_LISTED): the game's own stays as it is. */
   markLine(on: boolean): boolean {
     (scene as LevelView).markLine = on;
@@ -2918,9 +2939,11 @@ declare global {
 }
 window.sceneDev = sceneDev;
 
-// Opened by hand: ?scene=demo|cap&row=computer&diagnostic=standins&after=6
+// Opened by hand: ?scene=demo|cap&row=computer&diagnostic=standins|albedo|light|marks|edges&after=6
 const q = new URLSearchParams(window.location.search);
 if (q.has('scene')) {
   load(q.get('scene')!, q.get('row') ?? 'computer', Number(q.get('after') ?? 0));
-  sceneDev.show(0.5, q.get('diagnostic') === 'standins' ? 'standins' : 'none');
+  const named = q.get('diagnostic');
+  const views: readonly SceneDiagnostic[] = ['standins', 'albedo', 'light', 'marks', 'edges'];
+  sceneDev.show(0.5, views.find((v) => v === named) ?? 'none');
 }
