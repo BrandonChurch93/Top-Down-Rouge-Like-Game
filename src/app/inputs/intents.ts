@@ -81,6 +81,11 @@ export class Focus {
   /** While the view of a land that did not load stands: the press that led to it. */
   private back: { screen: string; id: string } | null = null;
   /**
+   * The control a prompt took the focus from: the slot of Remap keys that was in focus when its capture prompt
+   * came up over it (still drawn, taking no press). Kept while its screen stands, until the focus is back on it.
+   */
+  private left: { screen: string; id: string } | null = null;
+  /**
    * What on() would answer now, and nothing stored: the control a Confirm would land on. For a reader that must
    * not move the focus (Game.focus(), the proof's reading): on() is called at a picture and at a press only.
    */
@@ -96,6 +101,18 @@ export class Focus {
     const back = this.back;
     if (back !== null && screen.id === back.screen && live.some((c) => c.id === back.id)) return back.id;
     const kept = screen.id === this.screen && this.id !== null && live.some((c) => c.id === this.id);
+    // THE FOCUS RETURNS WHERE A PROMPT TOOK IT FROM (game-plan/GAME-PLAN-settings.md l.316, of a prompt of the
+    // Settings: "Confirm follows the prompt and Back returns to the focused row"; floor reader 7's fault 10, the
+    // lead's sa73 (2) of Dec 10, 2026): the capture prompt of Remap keys dims the slot that opened it and the
+    // focus goes to CANCEL; when the prompt went, CANCEL was gone and the first control of the list won, RESET
+    // TO DEFAULTS, so the next Confirm took every set key. The control the focus was taken from while it was
+    // still drawn (`left`, kept by on()) has it back once the one that held it since takes no press and it does
+    // again. PICK: kept on the screens whose prompt is laid over their own list (`PROMPT_OVER`: Remap keys in
+    // its two forms), not on every screen: the proof's follower (tools/playproof.mjs `focusFollower`, held equal
+    // to this Focus move by move by tests/capture/playproof.test.ts) keeps the rule of Dec 3 and is the tools'
+    // file. To undo: this line out.
+    const left = this.left;
+    if (!kept && left !== null && left.screen === screen.id && live.some((c) => c.id === left.id)) return left.id;
     if (!kept && screen.id === this.screen && this.id !== null) {
       // PICK (game-plan/GAME-PLAN-settings.md l.314 to l.317 name no place for a focus whose control went dim by
       // its own press; the lead's word of Dec 10, 2026, 7:21 PM MT, "the focus stays on the other arrow of the
@@ -128,6 +145,11 @@ export class Focus {
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
   on(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
     const id = this.peek(screen, controls);
+    // What a prompt took the focus from (`left`): the control that held it, where the same screen still draws
+    // it and it takes no press. Gone with its screen, and once the focus stands on it again.
+    const was = this.id;
+    if (screen.id !== this.screen || (this.left !== null && id === this.left.id)) this.left = null;
+    else if (PROMPT_OVER.includes(screen.id) && was !== null && id !== was && controls.some((c) => c.id === was)) this.left = { screen: screen.id, id: was };
     this.sees(screen);
     this.id = id;
     this.screen = screen.id;
@@ -159,9 +181,16 @@ export class Focus {
     if (now === null || live.length < 2) return false;
     const i = live.findIndex((c) => c.id === now);
     this.id = live[(i + step + live.length) % live.length]!.id;
+    // A player who walks on while the control the focus was taken from takes a press again has left it himself:
+    // it is forgotten (a step inside a prompt, while that control is still dim under it, keeps it).
+    const left = this.left;
+    if (left !== null && live.some((c) => c.id === left.id)) this.left = null;
     return true;
   }
 }
+
+/** The screens whose prompt is laid over their own list, dimming the control that opened it (src/ui/binders/remap_keys.ts, `RemapView.listening`). */
+const PROMPT_OVER: readonly string[] = REMAP_SCREENS;
 
 /** The controls of the Settings' sliders: the rows of the plan's table that are ranges. */
 const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range').map((r) => settingControl(r.setting));
