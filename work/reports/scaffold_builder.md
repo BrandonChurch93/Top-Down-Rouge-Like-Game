@@ -1,5 +1,26 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 2:19 AM MT: SIGNS B, O3034 (the keeper's row, my pick by the lead's fr8r192 (2)): the key legend's pair of a control that takes no press is left out
+
+THE HEAD: the commit that holds this entry, on agent/signs-b-b319, one commit (this file alone) over the cure 4cd4d24dbf80b55fb6637e4cc9f6ae694b7524bc, over my O2870 head 3ca0dd81; its full sha is in my mail to the lead. MANIFEST not moved by these three commits.
+
+WHAT IS ON IT over 3ca0dd81, first parent, oldest first:
+- b646e40a7, RED FIRST: tests/app/legend-pair-shut.test.ts, new, mine. On the carried files of the Pause in the window with its own keyboard (pause_build, pause_stats, the three Text sizes), each legend group composed alone with a telling of the file's own: CONTROL (the file carries a pair whose word names a control of the file, and a pair more); (1) told that control is refused, the group is drawn item for item as a file that never carried the pair, and told nothing is refused as with no telling; (2) a cap and a word laid ON a control told refused are both still drawn. MEASURED on that tree: 18 tests, 6 failed (clause (1)), 12 passed. Floor reader 8's clause (d) of tests/app/old-tab-pause.test.ts stood as `it.fails` under it (the red on the road of the page).
+- 4cd4d24db, THE CURE. src/ui/compose.ts, +24 lines, the lines where `shutEls` is gathered and no other (LENT by the screens and app builder, his mail of 2:07 AM MT): `shutPairs`. Where the composer is told what the app refuses (`ComposeOptions.shut`, src/app/core.ts `shut`), in a group that is no control a bare word whose text key is the id of a refused control, and the plate with its letters that stands just before it in the group, are not drawn; nothing else of the group is moved. tests/app/old-tab-pause.test.ts: (d) `it.fails` -> `it`, a header line saying so. tests/tools/skips.list.ts: its row out (155 rows).
+
+THE PICK AND HOW FAR IT REACHES. No name of a control or of a part is typed, so the rule is not the Pause's alone: it holds for every legend pair whose word's key is a control the app refuses at that moment. READ, in the 3,603 carried layout files (a count by a script of mine over src/ui/layouts, not a test): the pairs whose word names a control of the same file are legend CONTINUE (mount_won 24 files, campaign_ending 3), legend RESUME (end_run_confirm 15, controller_lost 12 with the controller's round cap, and the Pause's), legend ENTER (world_map 12), legend WORLD MAP (credits 3); every one stands in a group of role `read`, after a part of `key.` or `cap.`, and no word inside a control was matched. So where core.ts `shut` refuses ENTER on the World Map (a page that reads only; a land with no pack), its pair goes with it. STATED from the code, NOT MEASURED on a page: I rode no road to those screens with the control refused. If the lead wants the rule held to the Pause alone, it needs a name in the composer, which is his word to give.
+
+MEASURED on the cure's tree, each ride alone, niced 15:
+- tsc --noEmit: exit 0 (on 4cd4d24db). `node tools/skips.mjs --check`: PASS, 155 rows. `rg -c "slot " src/app/core.ts`: prints nothing (core.ts not moved).
+- tests/app/legend-pair-shut.test.ts, tests/app/old-tab-pause.test.ts, tests/tools/skips.test.ts on the tree of 4cd4d24db: 3 files, 61 passed, 0 failed.
+- 113 files (my selection of 2:03 AM, and every test file of tests/app and tests/ui that names a legend, a key cap or a `shut:` telling, and tests/tools/skips.test.ts): 113 passed, 1,620 tests passed, 16 expected to fail (banner-grounds 8, banner-over-frame 8: not mine), 0 failed. Ridden on the cure's tree before one line of the new test moved (a type's import path, for tsc; nothing a ride reads).
+- TEETH, the new test and old-tab-pause together (47 tests): compose.ts as before: 7 failed (my six and (d)); the word left out and the cap drawn: 6 failed; the cap left out and the word drawn: 6 failed; the guard of a control's own children dropped: 6 failed (clause (2)).
+- A FINDING in floor reader 8's (d), said to him: it stays green with the cap alone drawn or the word alone drawn (its helper knows a pair only where both stand); my clause (1) holds those.
+
+NOT RIDDEN: tests/app whole, tests/ui whole, the whole list, the build, a real page (single files only on my seat, sb47; free disk 1616M).
+
+ROW O3043 (floor reader 5's test c0307db0, the Pause's caps on touch windows by LR402): NOT built, said to the keeper: the carried forms are the pipeline's, the Pause's binder the screens and app builder's; the core's word of the keyboard to the Pause is mine when the binder's owner names what he reads.
+
 ## Dec 11, 2026, 2:03 AM MT: SIGNS B, O2870 (c) (the lead's sb47): LEAVE on the Pause of a page that lost the claim leaves at once
 
 THE HEAD: the commit that holds this entry, on agent/signs-b-b319, one commit (this file alone) over ce7470e8df6e6c6a9a8b7bd1bccf24bdd5f136b8, over my O2978 head fa157ebb; its full sha is in my mail to the lead.
