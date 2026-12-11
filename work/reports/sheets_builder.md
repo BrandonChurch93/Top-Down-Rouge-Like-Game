@@ -12,6 +12,33 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE COUNTED PASS: THE ROADS OF THE BUILD, 21 CLAUSES AND NO CURE (`tests/world/sheets/build-words.test.ts`), Dec 10, 2026, 5:28 PM MT
+
+Thirteenth piece of the pass: `anchorOf`, `buildPart`, `buildAll`'s refusals and warnings, `writeAll`. The game's parts walk the build by its plain roads; the test walks the others on parts it makes: pictures of its own (40 by 30 with a painted box, written by the packer's own PNG writer), cut one source pixel a packed pixel, so every place and size read back is the picture's own. The side and the pad are the packer's, read by name.
+
+NO FAULT FOUND: all 21 clauses passed on the source as it stood (MEASURED first by a probe, `/tmp/sc/bw/probe.mjs`, then by the test). No line of `pack.mjs` is changed by this piece.
+
+THE CLAUSES (21):
+- A frame's anchor (4): a pair is in pixels of the source file, told from the paint's corner on a trimmed frame and from the file's on a frame alone; on a sheet of cells it is in pixels of the cell; the part's anchor is a frame's where the frame says none; a wholly clear picture alone is packed whole, its centre the file's, its feet the middle of the file's foot.
+- An empty picture (3; PACK.md l.73, "a warning at the pack and a fault at the check"): a clear file that is trimmed, an empty cell of a sheet (the cells beside keep their numbers), and the cutter's own warning said with the sheet's file.
+- Told by its size (3): a laid sheet is a clear row taller for every pack before it of its size, its frames where they lay; a file alone cannot grow: a warning a sheet, naming both packs, and none for two of one pack; a laid sheet at the full side cannot grow either.
+- What the build refuses (5): a source that is no PNG; a frame alone over the side, across and down, and one at the side packed; a laid frame over the side with its border; a part's own fault, with no pack made of the others; no folder of sources.
+- What is carried (4): `lies` and `top`; a look held back (in `held` with its why, out of the looks, its frame not packed, a body whose ONLY look is held still a group of its own); as PNG no sheet lossy and `repeat` said; as WebP the lossy sheet says its quality and is of the lossy kind by its head.
+- The writing (2): no pack and no folder makes no folder; a pack's folder holds the run's files alone, an old pack of this packer is taken away, another script's folder and a file beside are left.
+
+READ AND LEFT, said here so it is not found twice:
+- A wholly clear picture that is trimmed gives a pack that its own check then refuses (`the frame ... is named by the manifest and is not in the pack`). That is PACK.md l.73 as written; the test holds both halves. The game's pack says no such warning today (MEASURED: none in the dry pack's log).
+- A source that is no PNG is said with its folder twice (`<folder>: <folder>/<file> is not a PNG file`): clumsy, clear, left.
+- The WebP clause passes without asking where the WebP writer is not on hand (as `pack-command.test.ts` l.191 does); here it is on hand and the clause asked (MEASURED: the two changes of the lossy road fail it).
+
+DOES IT BITE: 78 changes of the source, one at a time, each taken back (`cmp` same after). MEASURED: 77 failed the first writing; the one that passed (a held look counted as no body's) got a part whose only look is held; that one and the two beside it, and the two of the lossy road after the last edit, were run again and fail. `/tmp/sc/bite-build.py`, `/tmp/sc/bite-build.log`.
+
+MEASURED on this tree: the set (build-words, check-words, pack-sums, part-words, pack, held, passed, close, pack-command, tests/tools) 50 files, 908 passed, 0 failed; tsc exit 0 (run after the last edit). NOT RUN: the whole `npm test`, the build, the sheets' folder with its proofs written out, `npm run marks`; `pack --check` not run again (no source moved since 36a35dd1, where it read whole).
+
+THE KNOT OF THE RIDER'S TEST (the landing builder, 5:22 PM): the scaffold's 137d0104 and my listed 1b49b243 both ADD `tests/world/sheets/title-rider-stands.test.ts`. MEASURED by diff: his blob 696a2395 against mine 3ffd78b1 differs in the head's words l.24 to l.34 and the two `it.fails` made plain, nothing else. PICK: his blob is the file as its owner wants it once the pin holds. Also said: the two rows of `tests/tools/skips.list.ts` (l.452, l.453 of 1b49b243) must go out with it. Mailed 5:25 PM to the scaffold builder (he merges 1b49b243 into his head and names ONE sha) and to the lead (the one question: must the commit be by the owner's hand; my pick no). NOT RUN: his head's tests.
+
+LEFT OF THE PASS: the writer's half of `lib/png.mjs`; two lines of `levels.ts`; `named`; the two roads read and left of the small sums.
+
 ## THE COUNTED PASS: THE WORDS OF THE CHECK, 31 CLAUSES AND FOUR CURES (`tests/world/sheets/check-words.test.ts`, `pipeline/art/pack.mjs`), Dec 10, 2026, 5:13 PM MT
 
 Twelfth piece of the pass: `checkAll`, `mine`, `foreign` and `dimensions` (the size of a sheet read from its head). On the game's tree the check walks one road, the whole one; the test makes a tree of its own (the game's `config/showcase.json` and settings copied, the two parts of `pipeline/art/test-part` as its sources, one of them given an original), packs it as PNG, and spoils one thing a clause. No number of the game is typed: every figure is the pack's own or the test's.
