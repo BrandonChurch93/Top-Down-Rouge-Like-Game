@@ -1,5 +1,5 @@
 {
- "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN1-1; it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. This elite's own sheets (e1_arrival.png, e1_idlehit.png, e1_move.png, e1_strike.png, e1_windup.png, e2_death.png; own.json) hold its own keys of arrival, death, hit, idle, move, strike, windup; every other key is its regular's.",
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN1-1; it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. This elite's own sheets (e1_arrival.png, e1_idlehit.png, e1_move.png, e1_windup.png, e2_death.png, e3_hit.png, e3_strike.png; own.json) hold its own keys of arrival, death, hit, idle, move, strike, windup; every other key is its regular's.",
  "reference": {
   "key": "EN1-1",
   "heightPx": 426
@@ -31,6 +31,12 @@
    "idle-1",
    "idle-2",
    "idle-3",
+   "unused",
+   "unused",
+   "unused"
+  ],
+  "e3_hit.png": [
+   "cal",
    "hit-1",
    "hit-2",
    "hit-3"
@@ -49,7 +55,7 @@
    "windup-3",
    "windup-4"
   ],
-  "e1_strike.png": [
+  "e3_strike.png": [
    "cal",
    "strike-1",
    "strike-2",

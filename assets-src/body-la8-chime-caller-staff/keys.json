@@ -1,0 +1,54 @@
+{
+ "note": "The Chime Caller's planted Chime-Staff (game-plan/ENEMIES-elites.md l.541 to l.545, `#### Resonant Chime-Staff, Chime Caller`; row O1022). One sheet, nine pictures left to right: `cal` is the staff of EN94-4 alone (the scale figure, no key); `windup-1` to `windup-4` and `strike-1` are the plan's 4 / 1 (l.545: `planted ring swell, chime flare`); `break-1` to `break-3` are its three of `shatter dust / recall` painted as the shatter (the recall of the whole staff needs no picture of its own: PICK, RECIPE.md). `axis` and `plant` are read by cut-keys.py (its header says what they do). `reference` is written by cut-approved.py and by nothing else. A WORKING PICTURE of land 8: no part.json, no look, in no pack.",
+ "reference": {
+  "key": "EN94-4, the staff",
+  "staffPxOnEN94_4": 1106,
+  "figureLongSidePx": 1241,
+  "figureClass": "Elite",
+  "lengthL": 1.2031,
+  "densityOf": "assets-src/body-la1-siege-sapper/part.json",
+  "heightPx": 717
+ },
+ "canvas": {
+  "width": 640,
+  "height": 896,
+  "footX": 320,
+  "footY": 856
+ },
+ "sheets": {
+  "t1_staff.png": [
+   "cal",
+   "windup-1",
+   "windup-2",
+   "windup-3",
+   "windup-4",
+   "strike-1",
+   "break-1",
+   "break-2",
+   "break-3"
+  ]
+ },
+ "axis": {
+  "shaft": [
+   "windup-1",
+   "windup-2",
+   "windup-3",
+   "windup-4",
+   "strike-1",
+   "break-1"
+  ],
+  "foot": [
+   "break-2",
+   "break-3"
+  ]
+ },
+ "plant": {
+  "from": "windup-1",
+  "keys": [
+   "windup-2",
+   "windup-3",
+   "windup-4",
+   "strike-1"
+  ]
+ }
+}

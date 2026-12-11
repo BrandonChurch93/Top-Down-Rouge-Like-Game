@@ -20,7 +20,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - Passed in, in this order: (1) `passed-in/EN1-5-crop.png` (404x472; the paint is 356x424: the Sapper cut off the approved sheet by the sheet's own alpha with his fuse's loose sparks laid back, on white with a margin; by `cut-approved.py`; a crop of an approved picture, not a made one); (2) the approved sheet EN1 (git blob `da9a41463e4702f98ec2af32c27ff19d11298756`). Nothing else; no rejected direction; no working picture.
 - The prompts, whole, by file: `original/prompts.json`.
 
-## Takes: 7 made, 5 kept. No piece is at 12 takes.
+## Takes: 8 made, 6 kept. No piece is at 12 takes.
 
 All by `gpt_image_2_6_flare`, 16:9, transparent. Every take was looked at whole at its full size: no letter, no number, no brand, no other game's art; one badger, one keg, one fuse on every figure.
 
@@ -33,14 +33,24 @@ All by `gpt_image_2_6_flare`, 16:9, transparent. Every take was looked at whole 
 | `not-kept/t1_windup.png` | the wind-up of the Lit Fuse | 1 | 1774x887, 1,343,314; 8:52 AM MT | `aade2eb38381e1df00905ec82e37b5b39f07620c9491eea1d20877229d3528e2` | NOT KEPT: in W2 the face is not turned away (l.282). Passed in to the next take. |
 | `t2_windup.png` | the wind-up, an edit of take 1 (W2's face turned away) | 2 | 1774x887, 1,312,063; 8:53 AM MT | `cbabe09ee319f6acb521faa0877bf989de56bc894e80b54ee0a7a0cfea07c580` | KEPT: `windup-1` (plants the keg), `windup-2` (both arms over it, the face turned away, eyes shut), `windup-3` (the largest silhouette, the fuse a stub). |
 | `t1_death.png` | the death | 1 | 2056x765, 1,316,641; 8:52 AM MT | `ed6a313e3b6e33ac58dafa72673008888d486e92cf33c6e3a7e217d344824a29` | KEPT: `death-1` (recoil, the keg sagging), `death-2` (folding, a dim ember), `death-3` (down, the fuse out). |
+| `t3_blast.png` | the blast: the strike's three keys and the recovery's three (`game-plan/ENEMIES-behaviours.md` l.284 to l.286), row O1607, the lead's yes of Dec 11, 11:57 AM MT (bod205) | 1 | 2172x724, 715,593; Dec 11, 2026, 12:29 PM MT | `59b8b69c5fe5b6288a244a350fc0993ebd7b6fa7948154ae06df65ac5913ff5e` | KEPT: `strike-1` (he kneels over the keg, which opens with a small hot core), `strike-2` (the low skirt of smoke: no body in it), `strike-3` (flat smoke, bent hoops), `recovery-1` (the pieces in a heap), `recovery-2` (three wisps), `recovery-3` (one hoop, one wisp). A WORKING PICTURE. |
 
 ## The cut, the outline, the part
 
 - `cut-keys.py` (the Boar's rule of the height and the Hound's anchor: the mean column of the alpha; its header says why), `keys.json` (the reference EN1-5 at 417 px by the cutter's rule; one canvas 768 by 640, the feet at 384, 600; five sheets), `keys/` (17 keys and `index.json`). MEASURED factors a sheet: move 0.9026, idle and hit 0.89871, arrival 0.83567, wind-up 0.7958, death 0.81765.
 - `derive.py` (the Boar's): `edge/` (the dark outline, 17), `flash/` (17, written and in no part: the flash is laid by code, the rule in force), `marks.json`. MEASURED: 17 keys, pinholes closed 14, the pale line's strength 0 (the dark outline alone: Brandon's word of Dec 4, 2026, 8:05 PM MT).
-- `part.json`: pack `la1`, 417 px = 0.7 L (PICK: `game-plan/BALANCE-feel.md` l.236, l.244), anchor 384, 600; 34 frames (17 keys, 17 edges); the look `enemy_la1_siege_sapper`, form `regular`; sets move, idle, hit, arrival, windup, death. NO strike and NO recovery set: the blast is owed.
+- `part.json`: pack `la1`, 417 px = 0.7 L (PICK: `game-plan/BALANCE-feel.md` l.236, l.244), anchor 384, 600; 34 frames (17 keys, 17 edges); the look `enemy_la1_siege_sapper`, form `regular`; sets move, idle, hit, arrival, windup, death. The strike and the recovery sets stand since Dec 11, 2026 (the section `The blast`, below): 23 keys, 23 frames, the edge baked.
 - `top.json`: written by `BODIES_WRITE=1 npx vitest run tests/world/bodies/top.test.ts`.
 - THE DANGER'S COLOUR on the keys, MEASURED by the plan's own tool (`research/round6/tools/danger_check.py`, its window 20 and its limit 0.1 percent of the paint): the most on a key is 11 px of 84,458 (arrival-3, 0.013 percent); 11 of the 17 keys hold 2 px or fewer. `proof/danger-measures.json`.
+
+## The blast (Dec 11, 2026, 12:32 PM MT; row O1607; a working picture)
+
+- WHY NOW: the scene's item of the blast stands (`src/scenes/level/bodies.ts`, `BlastBody`; `src/scenes/level/model.ts`, `layBlast`: the states `strike` and `recover`, as himself, at the place he left). Until then the plan's own word held the keys back.
+- `keys.json` names the sheet's seven figures (`cal`, `strike-1` to `strike-3`, `recovery-1` to `recovery-3`); `cut-keys.py`, `derive.py` and `python3 assets-src/body-common/bake.py body-la1-siege-sapper` ran anew. MEASURED: 23 keys; the sheet's factor 1.30313 (its first figure is smaller than on the other sheets, so its keys are scaled up by 30 percent: softer than the rest at 300 percent).
+- RED FIRST: `tests/world/bodies/keys.test.ts` (`BLAST_OWED` empty) and `tests/world/bodies/sapper.test.ts` (on every tick of the blast his shadow and ONE picture, the six keys once each and in order), run with the `part.json` of the commit before: 3 failed, 76 passed, 19 skipped of 98. With the part: 0 failed.
+- THE DANGER'S COLOUR on the six keys, by the plan's own tool: 0 px on each (`proof/danger-measures.json`).
+- PICK (`game-plan/ENEMIES-behaviours.md` l.284, `S2 a low pressure skirt fills the ring`; the ring is 1.35 L in radius): the skirt is painted at the body's own scale, 0.81 L wide, as the keg's own burst; it does not fill the ring. The ring and its fill are the mark's (FX6-7). To undo: a take of the skirt alone at the ring's size, laid by a scale of its own.
+- WHAT A FRESH EYE WOULD FAULT (no number; kinds of `kit/FAULTS.md`): the skirt does not fill the ring (does not match the plan's word); `recovery-3` ends on a hoop that goes out at once at the clip's end (flicker or pop); the keg of `strike-1` is the planted keg of the wind-up, browner than the keg of the run (one thing reads as another, as fault 1 below); the keys are softer than the others at 300 percent (blurry where it should be sharp). NOT LOOKED AT: the blast under the hit's flash, in the tougher form, beside the mark's ring in a played level.
 
 ## What the code needed (red first, `tests/world/bodies/sapper.test.ts`)
 

@@ -1,0 +1,245 @@
+{
+ "what": "Every key of a part as its painter draws it, a still a key (python3 assets-src/body-common/keys-read-proof.py).",
+ "main": "567ee9a4",
+ "part": "body-la1-siege-sapper",
+ "seed": 20261202,
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "floorsOf": "out/work/bodies/o421-floors/floors.json",
+ "windows": {
+  "wide": {
+   "keys": [
+    {
+     "key": "body-la1-siege-sapper/move-1",
+     "clip": "walk",
+     "tick": 0,
+     "palestSha256": "c111f6fe6aec5a32f0e4012d2596bbdf4da71fcaacbeaccbc0ce8f448dc7c690",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "8296a3d8ad8038fa89f14faefb2ff801be84ac997e8cb09f8e134412765b6ca1",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/move-2",
+     "clip": "walk",
+     "tick": 6,
+     "palestSha256": "d5b3817f48085095d1466bc0f689ac777ac375c24f9d253f17d0c23d811ab2a3",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "f2bd959c53bf5d816c4bb6351fd1e49241fad9703d7412012f2f552d9ca8c0ab",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/move-3",
+     "clip": "walk",
+     "tick": 11,
+     "palestSha256": "c79ba45b62284b54c8580993e8e6b3eabb11e6bf968f73e10e8957a97ade37eb",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "4c749879a1e61cd6980ceeacaf6b33e1196237ed4054a602434de1b0197e1f7d",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/move-4",
+     "clip": "walk",
+     "tick": 17,
+     "palestSha256": "5579cb8ee0d2eea42548b14f2708dac4b6cb2e33539ddae588bfdabbcb3c4aaf",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "8f8d481f24238756a04c47270a9541a618b03dd988671e02cb99226e9d61706e",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/windup-1",
+     "clip": "card",
+     "tick": 0,
+     "palestSha256": "c4bde8c07a29444c9426e2f73814374a86b2df6d11c7d88d53ed6c2fd3a2b5a6",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "da8cea88d19de5765bbdee187a42ca3a968f019967159f32d127e136b5bfc9b7",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/windup-2",
+     "clip": "card",
+     "tick": 26,
+     "palestSha256": "7cc3476845d8d4955e2ee271481a23666d1d7b61a5f400ee5ff0632a23e54513",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "a683c4d5aeb7d10c50846e2b9833ae322a4cebc2b0391335b7a53f564f493644",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/windup-3",
+     "clip": "card",
+     "tick": 51,
+     "palestSha256": "7e4f41c98678a61aae3eeaa8d3711dfd65463ce6f48d801bc3ca71b363708f44",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "22c3eb3ee794daee2d602a993ee4dfee951776e71f679d3c1351e0e484354dc5",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/strike-1",
+     "clip": "card",
+     "tick": 63,
+     "palestSha256": "b6ca2e6ba3406d3708f2cff52e54b6fd87b48ff1c8dc588a6b64f7b80e8f7ba8",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "a974be678a71d5b8b5f1411130360830d904bb0f2c3d7c43e8f6dd0c23c52e60",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/strike-2",
+     "clip": "card",
+     "tick": 66,
+     "palestSha256": "fa42ffd52965be2c89d558c08bffcbeef5c11d91d3b3fe745d37b2df4a389630",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "e55dd34ae964ba440cd38f84acc530aab8b36aefdb6e1d4256c29ecf754e5b51",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/strike-3",
+     "clip": "card",
+     "tick": 69,
+     "palestSha256": "a76a1782bd785bd2173fa9eaacf49f28fb8ffa9541d45ce975c121f5baba06c7",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "c9ab9afefb217d3c19c380214e613c421a79c0da72d7ceefae9b8d972b8546bd",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/recovery-1",
+     "clip": "card",
+     "tick": 71,
+     "palestSha256": "e4bdc14ba1de3468616e770d5cf5c265143ec528591d3098b47a49767b62432d",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "0e38262d46f1c66b570a37654cc17f0302265492eb3f7514e80d885c6b8cb289",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/recovery-2",
+     "clip": "card",
+     "tick": 78,
+     "palestSha256": "7c102f5c488758f77e8f8ab8e966715f099608ecdf80abf2d2406ee01f5bc610",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "ebe6b8d8c30554a35ae9a4df7779727fd9e67715096259318b1ba3907edfd60a",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/recovery-3",
+     "clip": "card",
+     "tick": 85,
+     "palestSha256": "cd5534346b497def0c8bfe30d621e5b00cd3e8d5d3a3a488ae421378bd23af89",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "a53293437e6744b96ea5d2757e3fc152156db86460c8725844434a448efe8b35",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/death-1",
+     "clip": "death",
+     "tick": 0,
+     "palestSha256": "5fd5e67d54c583648fbd9ecad196d49267f8e71f18244a63474a572422be9623",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "9032402a816e2173fa1fc862c97549dd106a225f3d8673967f7c0b825c91e541",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/death-2",
+     "clip": "death",
+     "tick": 6,
+     "palestSha256": "b44f3fe83b5e7951137c88ae98c4369a04f811cb3c382668c459244e106289db",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "b0811e88a539837c8ee6d0764ea4e5d519864fc90b2ab5a850a98a0809f27b24",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/death-3",
+     "clip": "death",
+     "tick": 12,
+     "palestSha256": "5fda5eabc44cc1b70791d7d15c3b8ed9468db71bcfbd068a99beb88957bf9dd1",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "913238e990773a7eff03b4939c75f4e4485be7f60f3c39cfabd2ce55aef0c315",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/hit-1",
+     "clip": "hit",
+     "tick": 0,
+     "palestSha256": "4e91d1e715cdab1a576353ae9d175cfa8d996f487a111e039c6eb5db84da4a1c",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "65d64e6ddd0ab597e7577504da57a77455d192eab1dff1549612b2ecd0bf9a8a",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/hit-2",
+     "clip": "hit",
+     "tick": 4,
+     "palestSha256": "f5f20909435af94155e0a4edc1bdfeed9fbdf4dc97fe907c4bfc4b2ce91b67e7",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "37a84b309ce63b11eab6c162e7b1662fb8d5eef49ef3f5cbb330502187ed4992",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/arrival-1",
+     "clip": "arrival",
+     "tick": 0,
+     "palestSha256": "9a977504471874c064d15080e3dc7b7847fd4367e52785b6d6c4d63b229c67de",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "13848b93f241e539a51965d6da3da5869eddc8b5a62b5087260c346592081035",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/arrival-2",
+     "clip": "arrival",
+     "tick": 8,
+     "palestSha256": "ef26f628509cc950d3ab7518fca024a21d55ecbc52de70e2b1a0bd447042c281",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "a6885c804afcbc588f9e20c316ca1908012ce9191a52ca1e9d6ab80188666e54",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/arrival-3",
+     "clip": "arrival",
+     "tick": 16,
+     "palestSha256": "582059424d7e69f9ab2b32baf9fa11404ec1cc498b4399ace96a8e01ee7f1834",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "a8fafb71795606e83e8bd28e8f920d399777051cd69d72f774aca41f7c9d7565",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/idle-1",
+     "clip": "idle",
+     "tick": 0,
+     "palestSha256": "7cfdd2739c50cbe4958ed499743e02e82502b4f9afbe53684bee0760fa230054",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "fda7d258071c241f99e7ddf11533f15127f2a2bdb046675c279e4ef3885dddb4",
+     "theStillOfTheKeyBefore": false
+    },
+    {
+     "key": "body-la1-siege-sapper/idle-2",
+     "clip": "idle",
+     "tick": 20,
+     "palestSha256": "f3a9308f1eca4e9764573834968c87d4038c700a935fb7ae68c6a68a95963740",
+     "pxPerL": 106.66666666666667,
+     "darkestSha256": "cf8bc8defb1116569522fad7a7e29308c7de9260375b188510b73836e5322592",
+     "theStillOfTheKeyBefore": false
+    }
+   ],
+   "stillPx": [
+    127,
+    116
+   ],
+   "boxPx": [
+    10,
+    2,
+    119,
+    109
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "window": "wide",
+   "file": "Dusk Knight - Working - Siege Sapper, every key as the game draws it, computer, 100 and 300 percent (main 567ee9a4) - 2937x1999.jpg",
+   "bytes": 1346364,
+   "widthPx": 2937,
+   "heightPx": 1999,
+   "quality": 92
+  }
+ ],
+ "neverLaid": [],
+ "neverLaidOfThePartsApart": 0,
+ "windowsOfThePlayNotLaid": []
+}

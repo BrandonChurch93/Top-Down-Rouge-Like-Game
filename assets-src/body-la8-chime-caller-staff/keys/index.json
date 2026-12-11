@@ -1,0 +1,182 @@
+{
+ "canvas": {
+  "width": 640,
+  "height": 896,
+  "footX": 320,
+  "footY": 856
+ },
+ "keys": {
+  "windup-1": {
+   "sheet": "original/t1_staff.png",
+   "sheetSha256": "45ba04eb48233b6a0257cd9737961ba61d8b9b3747f2d21fe4cefa17204a10eb",
+   "sheetBox": [
+    266,
+    69,
+    409,
+    718
+   ],
+   "factor": 1.11509,
+   "box": [
+    241,
+    132,
+    159,
+    724
+   ]
+  },
+  "windup-2": {
+   "sheet": "original/t1_staff.png",
+   "sheetSha256": "45ba04eb48233b6a0257cd9737961ba61d8b9b3747f2d21fe4cefa17204a10eb",
+   "sheetBox": [
+    451,
+    64,
+    671,
+    710
+   ],
+   "factor": 1.11509,
+   "box": [
+    192,
+    136,
+    245,
+    720
+   ],
+   "planted": {
+    "from": "windup-1",
+    "rows": [
+     798,
+     856
+    ],
+    "shaftPx": 24.0,
+    "seamPxApart": 8
+   }
+  },
+  "windup-3": {
+   "sheet": "original/t1_staff.png",
+   "sheetSha256": "45ba04eb48233b6a0257cd9737961ba61d8b9b3747f2d21fe4cefa17204a10eb",
+   "sheetBox": [
+    685,
+    58,
+    900,
+    711
+   ],
+   "factor": 1.11509,
+   "box": [
+    199,
+    128,
+    240,
+    728
+   ],
+   "planted": {
+    "from": "windup-1",
+    "rows": [
+     798,
+     856
+    ],
+    "shaftPx": 24.0,
+    "seamPxApart": 8
+   }
+  },
+  "windup-4": {
+   "sheet": "original/t1_staff.png",
+   "sheetSha256": "45ba04eb48233b6a0257cd9737961ba61d8b9b3747f2d21fe4cefa17204a10eb",
+   "sheetBox": [
+    916,
+    48,
+    1131,
+    712
+   ],
+   "factor": 1.11509,
+   "box": [
+    200,
+    116,
+    240,
+    740
+   ],
+   "planted": {
+    "from": "windup-1",
+    "rows": [
+     798,
+     856
+    ],
+    "shaftPx": 24.0,
+    "seamPxApart": 7
+   }
+  },
+  "strike-1": {
+   "sheet": "original/t1_staff.png",
+   "sheetSha256": "45ba04eb48233b6a0257cd9737961ba61d8b9b3747f2d21fe4cefa17204a10eb",
+   "sheetBox": [
+    1156,
+    28,
+    1379,
+    711
+   ],
+   "factor": 1.11509,
+   "box": [
+    195,
+    94,
+    249,
+    762
+   ],
+   "planted": {
+    "from": "windup-1",
+    "rows": [
+     798,
+     856
+    ],
+    "shaftPx": 24.0,
+    "seamPxApart": 8
+   }
+  },
+  "break-1": {
+   "sheet": "original/t1_staff.png",
+   "sheetSha256": "45ba04eb48233b6a0257cd9737961ba61d8b9b3747f2d21fe4cefa17204a10eb",
+   "sheetBox": [
+    1404,
+    153,
+    1598,
+    719
+   ],
+   "factor": 1.11509,
+   "box": [
+    247,
+    225,
+    216,
+    631
+   ]
+  },
+  "break-2": {
+   "sheet": "original/t1_staff.png",
+   "sheetSha256": "45ba04eb48233b6a0257cd9737961ba61d8b9b3747f2d21fe4cefa17204a10eb",
+   "sheetBox": [
+    1606,
+    341,
+    1820,
+    717
+   ],
+   "factor": 1.11509,
+   "box": [
+    208,
+    437,
+    239,
+    419
+   ]
+  },
+  "break-3": {
+   "sheet": "original/t1_staff.png",
+   "sheetSha256": "45ba04eb48233b6a0257cd9737961ba61d8b9b3747f2d21fe4cefa17204a10eb",
+   "sheetBox": [
+    1843,
+    646,
+    2010,
+    720
+   ],
+   "factor": 1.11509,
+   "box": [
+    227,
+    773,
+    186,
+    83
+   ]
+  }
+ }
+}

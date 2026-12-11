@@ -1,6 +1,6 @@
 {
  "what": "Every key of a part as its painter draws it, a still a key (python3 assets-src/body-common/keys-read-proof.py).",
- "main": "57b00891",
+ "main": "567ee9a4",
  "part": "body-la1-boar-raider-elite",
  "seed": 20261202,
  "browser": "159.0.8154.6",
@@ -13,279 +13,279 @@
      "key": "body-la1-boar-raider-elite/move-1",
      "clip": "walk",
      "tick": 0,
-     "palestSha256": "21b6270c8a1287502eeb408dc6fbd0ed19eb41f81b69f17be684e0c3d0071a22",
+     "palestSha256": "9802d3b174fe51337b329fd62c71e8f6a8ce78b33c3adf326b1915700a39ab47",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "78fcd61539055498cc33b05c6300f5e7da79c9d11e6900386af341add7a41cc7",
+     "darkestSha256": "f524fc0042ddb768b616f9339e0b713fb8948434ea64b47f9918eb64074b01e1",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/move-2",
      "clip": "walk",
      "tick": 6,
-     "palestSha256": "9eff4221dc0ac1e1e6821e49c467448600be9aff1d5c98cc2a2e4954220545a0",
+     "palestSha256": "3c6d2c138cbfed8e642649bf39a5291fe0d4cbc48484889f8ace03372113d4a3",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "58eba379b2ec48beb3c001c7018ca6113efddf6e39207554fdd7b400fcc6d49a",
+     "darkestSha256": "75d45835bd2fac19c95c07eab7d84e9e94278e907fefe0bf2f2b7802df7804d7",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/move-3",
      "clip": "walk",
      "tick": 12,
-     "palestSha256": "6f96ecf2cb3aef598c7cde8f6a5fcae75448dc137cca580562007a114cf6fd9d",
+     "palestSha256": "495d457082f1bc9af8ef434caa84feaabca7a38a99979b0ddc0bc8b09046b231",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "2eb576ff8988fd8ce5e20165c818d5b7f913696d45c9b69577645779d701342e",
+     "darkestSha256": "c23d83f0020f55d9f74ce9afe1a9fcd9876a76b7e85ff9512105e083b0a8a7ad",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/move-4",
      "clip": "walk",
      "tick": 18,
-     "palestSha256": "391a949bbce3f0d07c4077a6c04c14dacf185fba58296d09875a9a4a7d88faba",
+     "palestSha256": "e64b3639919ac08754ae7bc4c12f07972fde61f6787a9d5ae3a27bb1d9b94489",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "e6567849ad765f05588278d06b5bb40b9002cbb0ef84404a2d255ab21d2fe6b6",
+     "darkestSha256": "bbd28c08b4dcf8416b59404ec33257170280b94cb084d8f96312d8abe4d74783",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/move-5",
      "clip": "walk",
      "tick": 24,
-     "palestSha256": "bb12e5e4f0dda9319fbfb78b1e24bffbdb20cbeef8673f9dbe3d2faf4f87cd16",
+     "palestSha256": "a68914ddbdef58c139d14eb20200053a29a6d360a9f1a7077711082039c80791",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "9449d091986a0f011cb1de8a7a461af50f790f8c2d9f2447b8504df8326a6cb0",
+     "darkestSha256": "410be2284a4a8ff615d54c141c79008d470ec9a04a3a2923e9758edecd4805fe",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/move-6",
      "clip": "walk",
      "tick": 30,
-     "palestSha256": "d2cd572e360f9a300542d6e967065a3829e07689f641800920cbb0d5c69dbf5b",
+     "palestSha256": "a3423d863dd29f47ceac680fc038bfa341dd20e1f0c67f38a898490294f2493d",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "deb33ece42c761aa0bdcb9facafc8b1101ad3de3ad8da288bb6617e8d5fb5a7d",
+     "darkestSha256": "421561b4340a71e0c2f3020671bc6b7a9ae6f12b9d9238fce4db3f45b19a1e32",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/windup-1",
      "clip": "card",
      "tick": 0,
-     "palestSha256": "ab4749cbaf609278cf1f73ede143c9c057e49a1bf60fea4eb4a9a1ddfb011866",
+     "palestSha256": "c3c342b37bf0538a2a50e3a8593525167aead287c5ab79a051f79382c60356f7",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "3f39da16e523ab41aaaea23536df7b2e4c677bbaa0b1a1f3a7385d340b4951ad",
+     "darkestSha256": "7346c528d2cfa7211355dd01e85becc61bcfa67650d83032a843852683573975",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/windup-2",
      "clip": "card",
      "tick": 13,
-     "palestSha256": "964fbbe702b44358b8783b41476ba0e47bd4151cb3a03c55c44f52367316ebde",
+     "palestSha256": "652629ff78d47e2c5dad3f89679e5bac59bab95cd02919c2b52c62b02d5aa0ee",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "9fa2c3c26b3a4c77da54a039690e65c1ee3db360a6f4ebaae46de040993fa734",
+     "darkestSha256": "1aed0a2ff5b77fda00bb917e503f3771bf37d1ba5c4aaa20c377ff5ce4eca0d2",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/windup-3",
      "clip": "card",
      "tick": 25,
-     "palestSha256": "fe3688c50f4c1ced17d5da136f6756caca7cdba2704d3ce4d2121ffdc7ec3637",
+     "palestSha256": "8c3954e4efcf2f0bbd749da4ce2cd4c2ce5d294b163bdd4623fb3f21b0a02ced",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "bf9bf6d6b615c197d703821094015f0fdf0bd62d87fcd6373e535a0469e8fbbc",
+     "darkestSha256": "d204069f980749447d145898b2bb1fc1eae9e2a9fabd1299f3d691ead7c44530",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/windup-4",
      "clip": "card",
      "tick": 37,
-     "palestSha256": "c6c8153aff1ef442c543555a6cc5854ec203e8077ee69801e61b6aa018b5a06b",
+     "palestSha256": "cff35663509c7c7c5cb54f9c0baaf885051096a8907f9a68ada0ada4567d52cc",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "8042a59654ccae55671f5d8f02ee098ab71a3ed372a4e1fde8799f232f147504",
+     "darkestSha256": "139db6f32c60174a693b590c3bf31f8510af13f9d71baca8e00c0a81f43ed83e",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/strike-1",
      "clip": "card",
      "tick": 46,
-     "palestSha256": "981677dc9be389e744a860c44d29ceb708aee964089d38bce3b43785ade37253",
+     "palestSha256": "a4ac83d8b48ceb06a2b3c20dfc163e07a0a859dd3baa4c826ecfe229418d35e4",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "a2627dc367c4b379d74b919c2fb78e1b56fde4133efcb88c4884a41a34878103",
+     "darkestSha256": "09d031ad98516893db3747d4189cbd4591ec11203effcc8402581f0213c9242c",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/strike-2",
      "clip": "card",
      "tick": 48,
-     "palestSha256": "bce058cb132f80db92c8a614449176fe638a937de86c63e6abc11dc7691977be",
+     "palestSha256": "b910b63fe3f2a67f89372dcec4f44badc2eb4518d81db91fa1b3a59d8deadf6c",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "2371455c11edf6cfe1f88e7f0bc42e9e34b0afce810864ea32d866d055e3deb7",
+     "darkestSha256": "761adc7e27f2ad9dbe83ab807f92c9f7878886ae48bf1f1ac681f0aa4f1282f7",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/strike-3",
      "clip": "card",
      "tick": 49,
-     "palestSha256": "7d65ec2f860a1232640ce6dc354fdd79bab78f99ee5c21d40e24aec7a5d78704",
+     "palestSha256": "0a3f48507a6f4482c566d3ced5b69ea60c6afd89f0bfe409c17808699667c256",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "6fcd321fab7f4a2f7399abb9e765548bc27a3847f378151a7b109de9bbbf2be6",
+     "darkestSha256": "378c52d2786ddcabde9f7586edd60b82ff6e87bda7f1e0f7064f672a11626eaf",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/strike-4",
      "clip": "card",
      "tick": 51,
-     "palestSha256": "37bc83ff5301d1c34226c61ac8b38ce771d031c800778531da06eeedf96a6a68",
+     "palestSha256": "6c83df5fe2075e1bb89ae5a19d4a6741e35a8105654ec99bf704b04532ad99ad",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "dbaac82e0f45e2bccb944c207c18187a47e2beb9797edc1eef579660ec8ac460",
+     "darkestSha256": "0a6f0cc05aaaef4ad5a70270a43870394833e8e49e3713791a431a45ccd4f400",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/recovery-1",
      "clip": "card",
      "tick": 52,
-     "palestSha256": "9575007ef2a75e920b1f4d869742ee5bbf7b8b0ed61eebcd4ed1744f432f4ede",
+     "palestSha256": "7973162d34546d13f1575176d06a2043be25ef451088bcc995f26f764f1fd450",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "99e73baf26bf6012b7f35885df3d294a0f695f63c49d167b778aa54ff69db5a3",
+     "darkestSha256": "0f90c4a0e27c5a3c3e4ec506836b6741e1ffd213fb4006e15c1b454c79593563",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/recovery-2",
      "clip": "card",
      "tick": 59,
-     "palestSha256": "e3029b088434cd6c7d567dc604cfaaeb2e8332eea12489bdb1e4ed7ae30075e7",
+     "palestSha256": "a36bdbdfade4c41a670e41bbd789e92fa0aaaf2db544f8b53bf576bc71ba102b",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "f49bee22c4946ce1feab5ae96a75f1bd8219de3856859a880582959e42653e32",
+     "darkestSha256": "b7eb71109938d7a95760ef9b3da6009460b3b6abe4965730c64cd9de3d15bad2",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/recovery-3",
      "clip": "card",
      "tick": 66,
-     "palestSha256": "dbf1ad1ec7e3f0a2d12f67442f203a2309544b5aee2d1f9ef2eec63d50a32055",
+     "palestSha256": "e18405b80568ff321c00436bacad1adb5ad171d9085bf85bc6d27ad4f30315d5",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "feb67b64a7af356936e11292b6f13923b1b3ce89ee634bee6ca5637d49c7d26e",
+     "darkestSha256": "d583a3683358cee60f442fae2995d65a062d6c1107c8952e97e37d6693477e60",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/death-1",
      "clip": "death",
      "tick": 0,
-     "palestSha256": "c314b05c58489b7b25b1fae1728ca71cb8a876011e45e5861b73862a20f68bc2",
+     "palestSha256": "f00e9dded856f8fced18294b7d0ab153fdc3d9b06a0ce21c50c4669f36b183b7",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "a19e5e9007dee9fb28c4aaf2bc5059ab5a05de267700c08dcfae5ffdcc16d1cd",
+     "darkestSha256": "b08e8b23a8deff2453a8dd74df5da1c622eb2b7aa0b97fa4a3ce81c89c8098a2",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/death-2",
      "clip": "death",
-     "tick": 9,
-     "palestSha256": "2fecbddadcab7f74c1ea47dfbe70f35a53beee558fb6e5dc735ad38b04551761",
+     "tick": 7,
+     "palestSha256": "e94e9e89ddc8b8228980bad29084ce0867390adf29764e9a47dc7594957b2d20",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "09ea8c653f087a737581b6547bd35b2527176e2a61e544aa4892266705a52707",
+     "darkestSha256": "3b01084daa0e7b2bb4fc5fc3278722bed12f87eb1d9d0f24728758a84f4c6aab",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/death-3",
      "clip": "death",
-     "tick": 15,
-     "palestSha256": "65c8b9e0fca4291ee315845c35446304833ab17e9bb5d99897a1182eb6d141a4",
+     "tick": 14,
+     "palestSha256": "e9de710fc9291d15378375e12172e1afa98834da2c1c8bb849536aa9af55a3bd",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "68246600575c5022be5bb2c7abac51816fe35b33dd84a465576bdb6c7aa9d08a",
+     "darkestSha256": "48b1c542327bb3730098b7d824973cd29f8126c19e867a248b755431689b7a30",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/death-4",
      "clip": "death",
      "tick": 21,
-     "palestSha256": "3aa7826edefa6376d15697bb87ba51f35795f8c377fe0a9f9447968cd4df430f",
+     "palestSha256": "80c26fd70e30255575c2d64458f5f66c38752ff8880f4826b8409e7790ab5244",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "721f8bb7be1c4a46c8b44f4e217a190762e375985ac8e37067e709401a674b74",
+     "darkestSha256": "37077f7e5e80fa7ff35055962c200415c3e038a2a52e831e0bae1b5357b8ab2b",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/hit-1",
      "clip": "hit",
      "tick": 0,
-     "palestSha256": "5d2c0ab6d2a8e66e89d7a0a706800a92495c7d915920b7ad0d9d90d0c61cc9a4",
+     "palestSha256": "1e7102e75db15ce5cee113014a03626fc00c03625ea1cdeac97efe3bde817867",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "0a11e96651647110bfd5386255e0064641a57dd0e3496c6ad5780a51b99e035c",
+     "darkestSha256": "d8a56c9f011cdce4b55fc394f1a6db8967f4e9e9db5347ad9f1a3d178e0b2382",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/hit-2",
      "clip": "hit",
-     "tick": 6,
-     "palestSha256": "6bd5e139a6a3372f196d4fb812133caac0168cdd39ab2067546af85861dff80e",
+     "tick": 4,
+     "palestSha256": "c24023f32f8cf782ec0c6e565b9c8ab71fde0bdd2866c1f3cc8d2d456c337b5d",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "fbee09c4213dfb3bcc6d98553d8b2e36e63fd1e4a257161e3894444f436affea",
+     "darkestSha256": "737e66afb4aa3ca5164469d46ea37a5f9eb914838f5b78b5f177b667db7a376f",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/hit-3",
      "clip": "hit",
-     "tick": 9,
-     "palestSha256": "227b0f9add355858260d4924a77380a12d552c1c25ec0064bcdfc37e6396d693",
+     "tick": 8,
+     "palestSha256": "1715a3c476f3217090252a240797ed3b14d7f2304ac823445bf5930346b8055a",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "7c964d6d205f8c43c975756a7813c634af4b5faef08861c3706d30be409d40de",
+     "darkestSha256": "34eefa3da65c8d03f96793054f8de3ae9c4c64c02804ad0abba25a460f89d92a",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/arrival-1",
      "clip": "arrival",
      "tick": 0,
-     "palestSha256": "7a6082bd91a01b6298980add8fafd0d136ef3e6fe0119d3100c26abbb98e22e1",
+     "palestSha256": "e61fa8ded19d129e16f64d7c266080132f3da0e4f08cb15e478f3356e60cd559",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "a4c0a9caab50fc3b5b7ddc30766aec888d1adca493e7573aaec065aae1d76118",
+     "darkestSha256": "b763080ac9ac7a556a93126ba422499da5cdf7e15695f3ac98d53ddf7ac81176",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/arrival-2",
      "clip": "arrival",
      "tick": 6,
-     "palestSha256": "11c82ae16c1cc7dbc99552f8641b6c61cec90d9126c467aa1e6434747082ac96",
+     "palestSha256": "2b363d7f19fd7cea031951424f42fb1c13dbe286fad6f38e2b73b56df6f5e7d3",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "3c4301c57db1696cc6782a25ae1febb3262cce5a74afe9ce294ee7f8a0480c81",
+     "darkestSha256": "9405424e6d6448079f2cdc3af952eb7c5276c7bd795d7b7d7514170c18ee0f91",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/arrival-3",
      "clip": "arrival",
      "tick": 12,
-     "palestSha256": "46b2a4d3517c77926916b71879b2e6d5454c67d92afeab5ef4fea1005abddfcc",
+     "palestSha256": "97b58253b4e3476c50be1798da17bd97c0b23a7a59062bf5d75a5bfdd4f582c9",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "ca752104f0830cb10ee6875f6bd7a5b7ccdd262996a3fe5961f9d118234022f9",
+     "darkestSha256": "1b0cb191375a430ae5b2126edd8abc9daf89084b3e30d6cd3fe82f23a0a819a3",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/arrival-4",
      "clip": "arrival",
      "tick": 18,
-     "palestSha256": "f3395ee9aabed3fe89503e6014140f74c71d4eca019e1aadb09b7a7baddedb30",
+     "palestSha256": "e90688685b044916544a53f696cf3e924fd1db019a4b6bc05179c7850f958e6e",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "29809390c42a3a49aa9c0f9812b7a02ffe046ac6b043e642143fe5ff0cc7a5b8",
+     "darkestSha256": "c860c15b509eaadeb2c5cddb9303056599bf5e4629a2af004379fda25ce19cc5",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/idle-1",
      "clip": "idle",
      "tick": 0,
-     "palestSha256": "2f590038e48e3f67ceb7bd3494ca6dc535cabe06ff3aeb58989a6ee10d3c636a",
+     "palestSha256": "384218785859bc87043a107e05fa7d53806f0426539f8745f4fe205796981de1",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "edc0df9cd2536bfe68d6776740c9c20653976b241d65bdacc180142a44b4a41c",
+     "darkestSha256": "b623b893f5bfba3d00c0a9f2773eddcc4d846736ecce62ab8383120a64bc8d74",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/idle-2",
      "clip": "idle",
-     "tick": 21,
-     "palestSha256": "0161b7d9bf187941e8a7dca359dc33f440c8a83166f2369dac081c1331f637f0",
+     "tick": 20,
+     "palestSha256": "6c84cd81e3808fad4342888e2279061b6377075e060869d8fec284ce0c3c0fac",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "3cd0206d2323c67ebbc2a72bf2e02e480b46e6b4927b924faa670232d8ba2bce",
+     "darkestSha256": "a8c86c0f98798737130061b634f5fc64c42154cf94b134522a681c3dcf087aa2",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-boar-raider-elite/idle-3",
      "clip": "idle",
-     "tick": 42,
-     "palestSha256": "ef025fa2c5d46ed4f8c9f33528f632d7fb776999fc033c57f474ef15130a0dee",
+     "tick": 40,
+     "palestSha256": "7a284c0b067c81536cfd47b7f7d0be60e6c083cb4fa25d01196f494002a575ee",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "ba1fac72db1486f0e4b1bb2dbdeef23fa2a6cd3cb1dbd9ed86f28c82ddf9851f",
+     "darkestSha256": "e141d70aad4f2c1c20482ed6e9178645a9b3a53d0eb106823a36d83a22239e29",
      "theStillOfTheKeyBefore": false
     }
    ],
@@ -294,42 +294,40 @@
     262
    ],
    "boxPx": [
-    41,
+    25,
     24,
-    271,
-    247
+    261,
+    244
    ]
   }
  },
  "sheets": [
   {
    "window": "wide",
-   "file": "Dusk Knight - Working - Boar Raider Elite, every key as the game draws it, computer, page 1 of 3, 100 and 300 percent (main 57b00891) - 2392x4454.jpg",
-   "bytes": 2661934,
-   "widthPx": 2392,
-   "heightPx": 4454,
+   "file": "Dusk Knight - Working - Boar Raider Elite, every key as the game draws it, computer, page 1 of 3, 100 and 300 percent (main 567ee9a4) - 2452x4400.jpg",
+   "bytes": 2660971,
+   "widthPx": 2452,
+   "heightPx": 4400,
    "quality": 92
   },
   {
    "window": "wide",
-   "file": "Dusk Knight - Working - Boar Raider Elite, every key as the game draws it, computer, page 2 of 3, 100 and 300 percent (main 57b00891) - 2392x4454.jpg",
-   "bytes": 2610181,
-   "widthPx": 2392,
-   "heightPx": 4454,
+   "file": "Dusk Knight - Working - Boar Raider Elite, every key as the game draws it, computer, page 2 of 3, 100 and 300 percent (main 567ee9a4) - 2452x4400.jpg",
+   "bytes": 2607675,
+   "widthPx": 2452,
+   "heightPx": 4400,
    "quality": 92
   },
   {
    "window": "wide",
-   "file": "Dusk Knight - Working - Boar Raider Elite, every key as the game draws it, computer, page 3 of 3, 100 and 300 percent (main 57b00891) - 2392x3024.jpg",
-   "bytes": 1620261,
-   "widthPx": 2392,
-   "heightPx": 3024,
+   "file": "Dusk Knight - Working - Boar Raider Elite, every key as the game draws it, computer, page 3 of 3, 100 and 300 percent (main 567ee9a4) - 2452x2988.jpg",
+   "bytes": 1616790,
+   "widthPx": 2452,
+   "heightPx": 2988,
    "quality": 92
   }
  ],
  "neverLaid": [],
  "neverLaidOfThePartsApart": 109,
- "windowsOfThePlayNotLaid": [
-  "phoneUpright"
- ]
+ "windowsOfThePlayNotLaid": []
 }

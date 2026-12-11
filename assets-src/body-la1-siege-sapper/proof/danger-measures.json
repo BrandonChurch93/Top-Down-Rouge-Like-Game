@@ -73,6 +73,36 @@
    "paintPx": 72776,
    "percent": 0.0
   },
+  "recovery-1": {
+   "dangerPx": 0,
+   "paintPx": 15786,
+   "percent": 0.0
+  },
+  "recovery-2": {
+   "dangerPx": 0,
+   "paintPx": 17550,
+   "percent": 0.0
+  },
+  "recovery-3": {
+   "dangerPx": 0,
+   "paintPx": 7394,
+   "percent": 0.0
+  },
+  "strike-1": {
+   "dangerPx": 0,
+   "paintPx": 92083,
+   "percent": 0.0
+  },
+  "strike-2": {
+   "dangerPx": 0,
+   "paintPx": 98467,
+   "percent": 0.0
+  },
+  "strike-3": {
+   "dangerPx": 0,
+   "paintPx": 47123,
+   "percent": 0.0
+  },
   "windup-1": {
    "dangerPx": 1,
    "paintPx": 67713,

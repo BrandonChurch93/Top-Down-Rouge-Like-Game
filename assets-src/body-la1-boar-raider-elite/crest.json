@@ -1,5 +1,5 @@
 {
- "note": "The head of each key: an oval [centre x, centre y, half width, half height] in pixels of the key's canvas (keys/index.json, canvas). PICK, found on each key by matching the head of one key marked by eye (a scratch script; the three or four it missed set by eye) and every oval looked at drawn over its key at its source size, on Dec 3, 2026, 5:35 AM MT (the ovals drawn over the keys and looked at): the oval holds the face, the snout, both tusks, the ears and the mane over the brow; on windup-1 it is narrower, to leave the buckler's rim to the body. `still`: the keys the head never travels from (src/world/bodies/clip.ts: the last key of a clip that ends by a cut or by the body's going).",
+ "note": "The head of each key: an oval [centre x, centre y, half width, half height] in pixels of the key's canvas (keys/index.json, canvas). PICK, found on each key by matching the head of one key marked by eye (a scratch script; the three or four it missed set by eye) and every oval looked at drawn over its key at its source size, on Dec 3, 2026, 5:35 AM MT (the ovals drawn over the keys and looked at): the oval holds the face, the snout, both tusks, the ears and the mane over the brow; on windup-1 it is narrower, to leave the buckler's rim to the body. `still`: the keys the head never travels from (src/world/bodies/clip.ts: the last key of a clip that ends by a cut or by the body's going). Dec 11, 2026, 12:17 PM MT (O421; the strike and the hit painted again, original/e3_strike.png, e3_hit.png): the ovals of their seven keys set anew by eye, each drawn over its key at its source size and looked at; on `strike-1` and `strike-2` the oval is narrower and lower in height, to leave the cleaver, the fist and the forearm under the snout to the body; on `strike-3` and `hit-3` it ends at the buckler's rim.",
  "still": [
   "hit-3",
   "arrival-4",
@@ -63,22 +63,22 @@
    66
   ],
   "hit-1": [
-   330,
-   252,
+   332,
+   226,
    78,
-   66
+   60
   ],
   "hit-2": [
-   378,
-   255,
+   303,
+   238,
    70,
-   66
+   52
   ],
   "hit-3": [
-   485,
-   324,
-   78,
-   66
+   455,
+   319,
+   74,
+   60
   ],
   "arrival-1": [
    418,
@@ -129,28 +129,28 @@
    66
   ],
   "strike-1": [
-   432,
-   246,
-   64,
-   66
+   412,
+   240,
+   60,
+   54
   ],
   "strike-2": [
-   477,
-   263,
-   78,
-   66
+   470,
+   257,
+   74,
+   54
   ],
   "strike-3": [
-   467,
-   325,
-   78,
-   66
+   482,
+   313,
+   72,
+   58
   ],
   "strike-4": [
-   480,
-   343,
-   78,
-   66
+   405,
+   338,
+   74,
+   62
   ],
   "recovery-1": [
    467,

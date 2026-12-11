@@ -1,6 +1,6 @@
 {
  "what": "Every key of a part as its painter draws it, a still a key (python3 assets-src/body-common/keys-read-proof.py).",
- "main": "57b00891",
+ "main": "567ee9a4",
  "part": "body-la1-gargoyle-hound-elite",
  "seed": 20261202,
  "browser": "159.0.8154.6",
@@ -13,279 +13,279 @@
      "key": "body-la1-gargoyle-hound-elite/move-1",
      "clip": "walk",
      "tick": 0,
-     "palestSha256": "ceb16cf48c05cd99bc86c784c8576dbe08b6bf6733a2175e73376d9b147a3d4b",
+     "palestSha256": "f4ebf66ab3936f9ed5ba293dbd28cbc832076779b6249ad0f4b5d3b9cd1742a2",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "07ae5ad91b2c81c6937610eadc57e388d2dbc545519b699303ba0eda4cbff1ef",
+     "darkestSha256": "a9ac3f6306d84a532722ea7e1d176e876d22cca7728b23d3a167cdd052245e01",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/move-2",
      "clip": "walk",
-     "tick": 6,
-     "palestSha256": "68590042397f0c3e5b10d46e66d81d00602a7f00b3b02937c34b338d7dfa9499",
+     "tick": 5,
+     "palestSha256": "eba26647dbce5f6b5fa9867f6f2b606ee906f353bb8a88a1e06cdaafef35c8c7",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "1766e89b2077f9c6950a86a1bbbbb21f6e35499a8fa224398291176a2cdd9354",
+     "darkestSha256": "67d806fc9c74beeacadfd6a8a5e87e2426140a72c7267bd167e4f0a105447897",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/move-3",
      "clip": "walk",
-     "tick": 12,
-     "palestSha256": "6fe814dc5cf4a7c46b63ab18adc70f26e63223f2faf7b42c1a85f6a760834f92",
+     "tick": 10,
+     "palestSha256": "336579350a5a427040e46d9e61e06b8ed2970c93b5090d8be8c1da48a89b71d2",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "ea8974095c048d8a1106431dd88bb4cdb1ee5071869c0d1cf559bf0c4b06cedb",
+     "darkestSha256": "b21e06814ff4f82d69936f54c43bfd1e78f8bdebda2f91f7e5c5c52f53630777",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/move-4",
      "clip": "walk",
      "tick": 15,
-     "palestSha256": "0a1ff05245a6c2db1edf8cf55e0d57b58e1e02d774f94d53fa8e80e5f7bb39e8",
+     "palestSha256": "6bef92d3808b8102af236e80c38d57ec8784f1838d00cfc0de57013757b7840e",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "cfb2474e0a998ed88e78b90bec8d7cbb7dab34ec982d15779fe34db3ea276ac8",
+     "darkestSha256": "c49d56fea1af76f77bd6931b95273dd4c509e3f1a5a01fd7575c95bb939d30c8",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/move-5",
      "clip": "walk",
-     "tick": 21,
-     "palestSha256": "f330102d595d5b18aadef5e14755aaeff943c65f6b81f2b94bbf37c277ef33fa",
+     "tick": 20,
+     "palestSha256": "d09cd5c2228be83a1cc5bdfa191409b3b972cbe507b70680a7308aa9ec1d1dcd",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "c2de5497b4a239fa9e58f4ac6c4f5db9edd033c38a5dfe440e717c96fd84e83d",
+     "darkestSha256": "5f3d8127ce8126995da632a6edae6d2587930f896a695b7d74f1ba62878faf46",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/move-6",
      "clip": "walk",
-     "tick": 27,
-     "palestSha256": "6357b8bb31c020f4b49c2c145e1ac2521a615b0a3e11b42e674f593524539214",
+     "tick": 25,
+     "palestSha256": "a95ccb310f10e022a40001ba4031e51a2194c9eff4f353fd024611bba20f0ac7",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "c8617600915219390310d27659d24451827fd6753dfb02b7d7813bfa0d41e74b",
+     "darkestSha256": "92006d93802bfd9c3ad22ee8e2e2ab8ca172e4a24cee200530da0bf2687d9f7f",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/windup-1",
      "clip": "card",
      "tick": 0,
-     "palestSha256": "a60294848ab65365d562b3b4e0983843f6a59003a4b9cdd161c7748e5447591b",
+     "palestSha256": "edf5c11746800f4689e92289e4160f232ceaef803dd1310685dd5789d9c64cdb",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "00f064cf5680c48de6fad511b25dbb57c7e686c51ceef4bc67c4eb96874044db",
+     "darkestSha256": "32063df127d0bc76d25ec1ccab3a4740da47257051f4c97b95f87863f5e49d16",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/windup-2",
      "clip": "card",
-     "tick": 15,
-     "palestSha256": "3050ccd9fc7d77265ea91b215bbaea45089d583bbec76ba7c75e70df7a372101",
+     "tick": 14,
+     "palestSha256": "c65fc438831aa32e59cb9918296ac3e2d6bce106d61eaafc59ced8e3a0f02826",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "16cc5197f957c14504baef22c372e37ba347d3db02b3cc442ae4b17174edb18f",
+     "darkestSha256": "0e827473deadc756d9f33bddecd22750ee82b1b6d698d5bf19e1bc4cd5bfe26d",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/windup-3",
      "clip": "card",
-     "tick": 30,
-     "palestSha256": "afa74fa4bf2f5679629555126fff0962fdff77a392d92688dda0794ba9d68bef",
+     "tick": 28,
+     "palestSha256": "a16e741f04baaceddad51ca56d25bb3156023df04cf83cb010c75637cc0686c7",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "9d66d5ccde661118048d57ba4eb018c9528bc7f40a1a31918ebf9723bdb95bca",
+     "darkestSha256": "9f525a413b7386b96bf58be8179839f6ff593dd88ae3ba7b4b3fd2445c46d7c1",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/windup-4",
      "clip": "card",
-     "tick": 42,
-     "palestSha256": "b4a327e28ddd0156c79879a11556acf31cbbfd92bc4c4b1cb5756a51126e02ff",
+     "tick": 41,
+     "palestSha256": "536d79edea4dc3e16c28306f6978682df15cccaeb5dc28938034be987f986513",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "2c1d2fb542a916bbe5e228fa0957ba78866436f2032e7f574cf5b0b8c391ed59",
+     "darkestSha256": "66bf5dcca90ca105a48d9992e4507db3ba0ab5b72811a9e03fdb51b344869fa7",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/strike-1",
      "clip": "card",
      "tick": 51,
-     "palestSha256": "f6cd3503917af6651105cd75af0af540c935590d73c75ec53dea9c17c0561e4f",
+     "palestSha256": "d05065752c5b61a7ea7c04f2e4de5c75e6750ae1f528aeac948d5363d83c6baa",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "e433aa4655c1186b739a04378a0f12458d8754773facc4dc082dcfb7f72025cf",
+     "darkestSha256": "105d8eb33d680f6c836d7cd5776a398007c496353cdf1e41b114dad4388c9053",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/strike-2",
      "clip": "card",
-     "tick": 57,
-     "palestSha256": "7882be245936df482ba10484751d6c12aca0842a3ceaff6e15ca68e2d2c180cc",
+     "tick": 55,
+     "palestSha256": "686f341496866c24af68c70f48e2af1fda9b8422ccf76a1e6e7c861f8ec5f7bb",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "6efbd3072e765e855b7404bf7cc1d03784aaf889dba2acd1cd3e4b4602b753f3",
+     "darkestSha256": "3193113abf13d2a0cac0c01f5cff8f893fdb152f10da47bf8f6dac48bf2f698e",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/strike-3",
      "clip": "card",
-     "tick": 60,
-     "palestSha256": "4113bdb4b7716b869c14c1afd59140e4b1fe8bd9b1e0b3c4907ab437614d22de",
+     "tick": 59,
+     "palestSha256": "fff1f6511b9cbfbc576ac21885c2793a905f41d1b5977489daeec6418506cf96",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "9d1a829077085fa45ab75b03033a01ff92b5f0d2f32ec0b8e56e93f8e3c374c3",
+     "darkestSha256": "b77170fa5ee5c5b26279241e4c104f28e1327788545498e4bd264cbc5188b1e2",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/strike-4",
      "clip": "card",
      "tick": 63,
-     "palestSha256": "554c07bdd249fe5d81a22525b0929ec5e7309d4df055bd18d6c99e950df1ab99",
+     "palestSha256": "c3c8cb59aa9435d46d19d9651c407275cd78f059094cd6ad9c60882c34d4fdb4",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "a20241c2ab35fe38640c8e3e6d4d8e6c407875b66e1c853ca3f6a3f54b27bcfd",
+     "darkestSha256": "83291b2b26a95b49706e6f65b7c4f17ddbdcde13382224cd66d41e64a0cc4bbe",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/recovery-1",
      "clip": "card",
-     "tick": 69,
-     "palestSha256": "1d61642e19ee5646ed66626e791d753aacfdd0490c5aacb96b728e2b153ec98c",
+     "tick": 67,
+     "palestSha256": "53a011386cc93db72c64e99180a55b15f863d58671927f56e5e81e30dd444bd3",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "7431b3577fafa2309e916401f9959629c1b051e19a49d72a10edbcece892264f",
+     "darkestSha256": "3af671babd8080cc110bf2599092326482c541e1c7d58f1195d986304ce29ff7",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/recovery-2",
      "clip": "card",
-     "tick": 78,
-     "palestSha256": "2ec0cde7884e0168c507b044efd86e8b3945430ae65c9fb6b233f47045d05f78",
+     "tick": 76,
+     "palestSha256": "6a98ba0f1092ed3b9a468cac84e19f4c197ff3b0ac1604ddd6efa4a2574cc93d",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "c0262c15445ed8fe2299760d2afc685ca0be5d426fe74f63bb97550f880f396d",
+     "darkestSha256": "245c0b1838cea31196325493de31f899f52809124ad7fb878d03a46da85b2505",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/recovery-3",
      "clip": "card",
-     "tick": 87,
-     "palestSha256": "3b70fb91e53ec3415ab3413443bc29d278f35eb8d9172db69c717aae6d7a3ece",
+     "tick": 85,
+     "palestSha256": "69492ac747b9137e6d6a4b651e313184e8f65f4a6595c4370ee66ad10b9b7ee7",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "558b54c60c17bb8bc3ef220267f6e874198d6815915e01f7b268734bd205c9a1",
+     "darkestSha256": "bf646161af7d50ee8cc44043a2a879756f8431bd53eed92ec446de5f6a10cf3e",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/death-1",
      "clip": "death",
      "tick": 0,
-     "palestSha256": "ab8c5be59128b36096de51b865de362c5952a39b65d75f533091ee28dc44535f",
+     "palestSha256": "35aa2eac7b4ee88589f0ea59a9142c793ae2061cf6a25deb7c6fd7af01d5a836",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "95a56610f93179ea2aaab2c445913e604994a367c79aee3733465874d35028cb",
+     "darkestSha256": "92000bc1b9a232572ef15e7be091fea3e17add35cbfb4067d103f5a3208fd408",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/death-2",
      "clip": "death",
-     "tick": 9,
-     "palestSha256": "4697dd18f8eeea927c19ad35afb01671fd106d4aa5c7cd174da5341e28460443",
+     "tick": 7,
+     "palestSha256": "0473ae1a0cbbf59e852e96f98e4973bf0f33cec36ea302462643691a397c5b87",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "782fae59c856f1385bcf1b7437528c8562def96494750c25408ecc1b36dbf378",
+     "darkestSha256": "0bfbacfa58973a6648d0c68b9ff47303c86500ede746450d4d747a69e91081f1",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/death-3",
      "clip": "death",
-     "tick": 15,
-     "palestSha256": "8ce220eb8d31f1d7fec3f2087f6ea188c0e3a25b87e3a994805742a9464bf82f",
+     "tick": 14,
+     "palestSha256": "172bba6df09e011389f3b76f77148ad6c213ac860b437fcd2a9dfddc2432ab00",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "eff4cc666cbc537958a4a64e64606b143440679ac4427abc9e7a23d79e3e41b9",
+     "darkestSha256": "188a590be5fd9682dda315812c354d9894091b882263012323cec8bd6aa81dcc",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/death-4",
      "clip": "death",
      "tick": 21,
-     "palestSha256": "5378304de60a6ede217863cd933067356df98a88c76f1a8839a08d86aeca8ca0",
+     "palestSha256": "8763a9a1c58aa51310eb7e925aeee50ec543762f6ac66ec0bfa16204e6ee53ed",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "5f99436a84a25e9b657dce60e4d62e8b17119bf77942ac4f9a3ac968367a8a01",
+     "darkestSha256": "807f59a9d0c076241731c0ec1b055cb7196e6a05b64c584aebeb5967e4410580",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/hit-1",
      "clip": "hit",
      "tick": 0,
-     "palestSha256": "3bb293145514f5e1b4107c059fa341d64d275e9e083faebec3762150508b29c3",
+     "palestSha256": "cec98edf0ad3ae01f44bea4a3565ab738250bb02da6e08d2daf963d55ae05834",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "bc2307508a2e61fa6fa45d1cbf332d99cd4ea453777af71e46899ba022caa2f3",
+     "darkestSha256": "fe0f27bd7f2a7b0d61287299f600cf8a99ec92a6401c0611389cf7bc81c068d8",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/hit-2",
      "clip": "hit",
-     "tick": 6,
-     "palestSha256": "e9ae93165e8cd1c9725d8a0d0d63276a57672e91a7c5460ec39b138a040631b5",
+     "tick": 4,
+     "palestSha256": "6d7c1fd4fe2873b1ee94a596d6e0f65b96e923f7ed073c48afaf15f0c77125b8",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "c4dbf7e0e53ab753d615c2e1fd395c3537bd9ca163c8b911f032bbbe5686f486",
+     "darkestSha256": "60f75c072cb49ed17f95b6e3c99217d11f21955526f4d844ea7d76421a363c64",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/hit-3",
      "clip": "hit",
-     "tick": 9,
-     "palestSha256": "40204e2b05b6b7c082086e29db47dc05ac1fdc45e1e9e4385bfb055e9cb8b081",
+     "tick": 8,
+     "palestSha256": "94dc89f7416ef0f1475e8070a641927f418dc8e2c4778376078d93ec5fd691ab",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "47589d83bcb7e9382db5c18d200ded8c055263e62bd1349bd7450fbd543598a8",
+     "darkestSha256": "937dd3a773d2d7be109589e76aa9f830a9175a13b5d811ffb69c85c037efaff9",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/arrival-1",
      "clip": "arrival",
      "tick": 0,
-     "palestSha256": "028dabecd956d774a0ce0a3a458828a1948b3f2cc4f553fadb9272653d6665df",
+     "palestSha256": "851039204cec27f210ac52a4c87258cfc21136c669ee1966143df2add1a101ef",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "b25a35d4ad8f0345c59980d5dd9e4fd071692f00b13e34da701504c8bcd3f78c",
+     "darkestSha256": "cfda2564bee1fe28ef278592dd78951180beea7c940204c02d38f5ef8685ab3f",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/arrival-2",
      "clip": "arrival",
      "tick": 6,
-     "palestSha256": "9d20fdc750576244c877e8caa9bd7ea88ca764af792daeed77c84cbc9f22dd7b",
+     "palestSha256": "8fd3eba891d9feb24ca14f1cca0fa54212a095dbb2502f9e5e8dbf7dc17cde19",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "8a945341fcd474daa206cc86b5e9fc8f92d732270224fe84b2a47980e5c2c64a",
+     "darkestSha256": "29ec89ba1316196cebacb80d8519b6776c1fa07290333a8060f23e8225c74b0a",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/arrival-3",
      "clip": "arrival",
      "tick": 12,
-     "palestSha256": "b5c0686295eb1ed4186e2034c2bedea214796bb6b0366af6d7c0af2743f7aa3c",
+     "palestSha256": "1c30f485144e4557c9b13df7b50dff3d15a8974ee2d521ca0eef7db7e900643b",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "a129d0b73f5e26f106445c1d200cd19e94d08cd78f6087c67776204324cc38da",
+     "darkestSha256": "efb6b4875bc432e1536c1db1ce3e1ce39e7159f2c0c0f8fda3d132fb86eaa1da",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/arrival-4",
      "clip": "arrival",
      "tick": 18,
-     "palestSha256": "e903170d8b9489bf31a56d80c6b8e84c1f368db7cefa7ca48fc2fc69fbb17790",
+     "palestSha256": "495538ceb3484f7e8ce79335cebb889233b5e201a50b2f0d85c038f8fc922a5b",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "1fca359bc5f8a69ff9a24e496269edb0fdc1aed4a900e9a1d715abe8090505cc",
+     "darkestSha256": "6dd1bdc12660d73d91ec36c884cd26ceb47759971df77bc4bf2dbbf91de6274d",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/idle-1",
      "clip": "idle",
      "tick": 0,
-     "palestSha256": "b189b4f4e06aa81e47af944364dbc6640a341bf2f6f546f7730e8ca78a3ac4c7",
+     "palestSha256": "33479c201d387ca3cd49ab970b072eeb1cd71b65270a4c02858efbc986a47277",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "984d5d1f2eb28b880b6674ffc7e38d334190964c6531c97eed06878ee2d6751d",
+     "darkestSha256": "a7da7240bd08d64df276aef670fe8ec3ce902b35405767ff128b699f6133fb69",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/idle-2",
      "clip": "idle",
-     "tick": 21,
-     "palestSha256": "262003f980149f7af65828c28803c6830163e0127e5e25f96fd65cc0d6afbff7",
+     "tick": 20,
+     "palestSha256": "c842dfab0b71abbb7e5f4eea8d0679150c144205d54418954ca1db78077eed43",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "3d35c6402b355769857227e50c164530fb1af18fc31fcdd7c7cda043d61748e7",
+     "darkestSha256": "71ddfd3ecc965b1d186efbf33c3fd477922a4c0a2dc43007749e85bf5c0ffeb4",
      "theStillOfTheKeyBefore": false
     },
     {
      "key": "body-la1-gargoyle-hound-elite/idle-3",
      "clip": "idle",
-     "tick": 42,
-     "palestSha256": "8be1ee3a458d0f8fdabafc169385bd0b1072f9fd5dd47390f90c739a4e10056a",
+     "tick": 40,
+     "palestSha256": "3f861a9b01065a119888cb8a13dfe350981705b8e97dbbd35e57dfafa60a2974",
      "pxPerL": 106.66666666666667,
-     "darkestSha256": "0f287becce4c9ff88f31dfecc284585081c8c22a0f64371c2dc3dff547abdf7b",
+     "darkestSha256": "e6553d55407081f89a8674dc7f461428c480241a6d3cc83a6f0aab742b503e07",
      "theStillOfTheKeyBefore": false
     }
    ],
@@ -294,34 +294,32 @@
     206
    ],
    "boxPx": [
-    0,
-    27,
-    219,
-    195
+    2,
+    55,
+    215,
+    196
    ]
   }
  },
  "sheets": [
   {
    "window": "wide",
-   "file": "Dusk Knight - Working - Gargoyle Hound Elite, every key as the game draws it, computer, page 1 of 2, 100 and 300 percent (main 57b00891) - 2282x4564.jpg",
-   "bytes": 2526245,
-   "widthPx": 2282,
-   "heightPx": 4564,
+   "file": "Dusk Knight - Working - Gargoyle Hound Elite, every key as the game draws it, computer, page 1 of 2, 100 and 300 percent (main 567ee9a4) - 2222x3916.jpg",
+   "bytes": 2129519,
+   "widthPx": 2222,
+   "heightPx": 3916,
    "quality": 92
   },
   {
    "window": "wide",
-   "file": "Dusk Knight - Working - Gargoyle Hound Elite, every key as the game draws it, computer, page 2 of 2, 100 and 300 percent (main 57b00891) - 2282x4564.jpg",
-   "bytes": 2377351,
-   "widthPx": 2282,
-   "heightPx": 4564,
+   "file": "Dusk Knight - Working - Gargoyle Hound Elite, every key as the game draws it, computer, page 2 of 2, 100 and 300 percent (main 567ee9a4) - 2222x3916.jpg",
+   "bytes": 2004235,
+   "widthPx": 2222,
+   "heightPx": 3916,
    "quality": 92
   }
  ],
  "neverLaid": [],
  "neverLaidOfThePartsApart": 109,
- "windowsOfThePlayNotLaid": [
-  "phoneUpright"
- ]
+ "windowsOfThePlayNotLaid": []
 }

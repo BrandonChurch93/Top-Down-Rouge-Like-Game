@@ -1,0 +1,47 @@
+{
+ "main": "567ee9a4",
+ "sheet": "Dusk Knight - Working - Chime Caller's planted Chime-Staff, eight keys at the game's size on land 1's painted floor (main 567ee9a4) - 2692x2218.jpg",
+ "bytes": 1383637,
+ "windows": {
+  "wide": {
+   "pxPerL": 106.66666666666667,
+   "staffPx": 128.33,
+   "keyScale": 0.17898,
+   "cellPx": [
+    80,
+    157
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 128.5889229720473,
+   "staffPx": 154.71,
+   "keyScale": 0.21577,
+   "cellPx": [
+    96,
+    189
+   ]
+  }
+ },
+ "floors": {
+  "wide": {
+   "palest": [
+    1152,
+    0
+   ],
+   "darkest": [
+    72,
+    144
+   ]
+  },
+  "phoneUpright": {
+   "palest": [
+    174,
+    174
+   ],
+   "darkest": [
+    348,
+    1392
+   ]
+  }
+ }
+}
