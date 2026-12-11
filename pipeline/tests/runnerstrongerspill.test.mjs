@@ -124,3 +124,84 @@ test('runnerStrongerSpill: the reader stops by name', () => {
   // the same way
   fails((a) => bullet(a, B, (l) => l.replace(view.byLand[B].attack + ' ' + words.same, 'Some Other Swing ' + words.same)), /no row of the Runner's tables holds/);
 });
+
+// Made-up lands, cards and settings: one land that says "the same spill", one that names its setting, one whose
+// sentence has two subjects that "each" spill. No value of the game is typed here.
+test('runnerStrongerSpill: on made lands the three ways of a bullet are read, a card at the first place and a bullet on the card\'s last line are found, and every stop says its own words', () => {
+  const WHERE = 'made.where.tsv', VIEW = 'view runnerStrongerSpill';
+  const rowsOf = { kit: 'spilling extra coins', label: 'spills', named: "the stronger form's", each: 'each', same: 'recovery uses the same spill' };
+  const whereOf = (r = rowsOf) => `${RUNNER_STRONGER_SPILL_HEADER.join('\t')}\n${Object.entries(r).map(([what, w]) => `${what}\t${w}\tmade`).join('\n')}\n`;
+  const num = (value) => ({ kind: 'number', value });
+  const made = () => ({
+    where: whereOf(),
+    lands: { value: {
+      role: 'runner', names: ['spill.coins', 'speed', 'spill.other', 'coins', 'spill.gems'], spillWords: ['coins', 'gems'], order: ['a', 'b', 'c'],
+      byLand: {
+        a: { runner: 'hare', boss: 'The Hare', events: {} },
+        b: { runner: 'stoat', boss: 'The Stoat', events: { dash: { coins: 1, bones: 1 }, hop: { gems: 1 } } },
+        c: { runner: 'vole', boss: 'The Vole', events: { dig: { coins: 1 }, thump: { gems: 1 } } },
+      },
+    } },
+    bossCards: {
+      a: [{ name: 'The Hare', tables: [{ rows: [{ Code: { raw: 'MR2' }, Attack: { raw: 'Dash' } }, { Code: { raw: 'MR9' }, Attack: { raw: 'Dash' } }] }, { rows: [{ Code: { raw: 'MR2' }, Attack: { raw: 'Hop' } }] }] }],
+      b: [{ name: 'Another', tables: [] }, { name: 'The Stoat', tables: [] }],
+      c: [{ name: 'The Vole', tables: [] }],
+    },
+    bossProv: {
+      a: [{ file: 'made/a.md', heading: 'The Hare (Runner)', line: 3, endLine: 6 }],
+      b: [{ file: 'made/b.md', heading: 'Another (Brute)', line: 1, endLine: 2 }, { file: 'made/b.md', heading: 'The Stoat (Runner)', line: 3, endLine: 5 }],
+      c: [{ file: 'made/c.md', heading: 'The Vole (Runner)', line: 1, endLine: 2 }],
+    },
+    kit: {
+      value: { file: 'made/KIT.md', order: ['MR1', 'MR2'], cards: { MR1: { fields: { Rest: { raw: 'It sits.' } } }, MR2: { fields: { Opens: { raw: 'It runs.' }, Recovery: { raw: 'It thumps down, spilling extra coins.' } } } } },
+      provenance: { MR1: { fields: { Rest: 4 } }, MR2: { fields: { Opens: 11, Recovery: 12 } } },
+    },
+    settings: { 'hare.spill.coins': num(5), 'hare.spill.gems': num(2), 'hare.spill.other': num(1), 'hare.coins': num(1), 'stoat.dash.coins': num(5), 'stoat.dash.bones': num(5), 'stoat.dash.gems': num(5), 'stoat.dash.coins.more': num(5), 'stoat.skip.coins': num(5), 'vole.dig.coins': num(5), 'vole.thump.gems': num(3) },
+    files: {
+      'made/a.md': ['# Land a', '- What it spills: not of this card', '## The Hare (Runner)', '', '- Moves: it runs', '- What it spills: Dash recovery uses the same spill.', '## Next'],
+      'made/b.md': ['## Another (Brute)', '', '## The Stoat (Runner)', '- What it spills: Coins fly. The stronger form\'s Dash spills more (`stoat.dash.coins` = 5). The rest is plain.', '- Moves: it runs'],
+      'made/c.md': ['## The Vole (Runner)', '- What it spills, and when: The dig spray and the stronger form\'s cart thump each drop coins (`vole.dig.coins` = 5, `vole.thump.gems` = 3).'],
+    },
+  });
+  const read = (change = () => {}) => { const m = made(); change(m); return readRunnerStrongerSpill({ path: WHERE, text: m.where }, m.lands, m.bossCards, m.bossProv, m.kit, m.settings, (f) => m.files[f]); };
+  const says = (change, message) => assert.throws(() => read(change), (e) => { assert.ok(e instanceof RunnerStrongerSpillError, e.stack); assert.equal(e.message, message); return true; }, message);
+  const got = read();
+  assert.deepEqual(got.value, {
+    card: 'MR2', field: 'Recovery', order: ['a', 'b', 'c'],
+    byLand: {
+      // only the pattern's names that have a part before a spill's word
+      a: { same: true, attack: 'Dash', settings: { coins: 'hare.spill.coins', gems: 'hare.spill.gems' } },
+      b: { same: false, event: 'dash', settings: { coins: 'stoat.dash.coins' } },
+      c: { same: false, event: 'thump', settings: { gems: 'vole.thump.gems' } },
+    },
+  });
+  assert.deepEqual(got.counts, { lands: 3, named: 2, same: 1 });
+  assert.deepEqual(got.provenance.kit, { file: 'made/KIT.md', line: 12, card: 'MR2', field: 'Recovery', words: 'spilling extra coins' });
+  assert.deepEqual(got.provenance.where, { file: WHERE, lines: { kit: 2, label: 3, named: 4, each: 5, same: 6 } });
+  assert.deepEqual(got.provenance.byLand, {
+    a: { file: 'made/a.md', line: 6, heading: 'The Hare (Runner)', sentence: 'Dash recovery uses the same spill.', how: 'the sentence ends "recovery uses the same spill": the settings of the kit health spill, the pattern\'s names that end in a spill\'s word on the Runner\'s first part; "Dash" stands beside MR2 in a row of the Runner\'s tables' },
+    b: { file: 'made/b.md', line: 4, heading: 'The Stoat (Runner)', sentence: 'The stronger form\'s Dash spills more (`stoat.dash.coins` = 5).', how: 'the one name in code marks in the round brackets after "the stronger form\'s"' },
+    c: { file: 'made/c.md', line: 2, heading: 'The Vole (Runner)', sentence: 'The dig spray and the stronger form\'s cart thump each drop coins (`vole.dig.coins` = 5, `vole.thump.gems` = 3).', how: 'the name at place 2 of 2 in the round brackets, as the subject with "the stronger form\'s" stands at place 2 of the subjects joined by and that "each" spill' },
+  });
+  // the where file: a row of four cells, and each of the three cells alone left empty
+  const badRow = (cells) => (m) => { m.where = whereOf().replace('label\tspills\tmade', cells.join('\t')); };
+  for (const cells of [['label', 'spills', 'made', 'more'], ['', 'spills', 'made'], ['label', '', 'made'], ['label', 'spills', '']]) says(badRow(cells), `${WHERE}:3: a row needs what, words, why`);
+  // a setting that is no number, either way
+  says((m) => { m.settings['hare.spill.gems'] = { kind: 'number', value: '2' }; }, `${VIEW}: made/a.md line 6: the setting hare.spill.gems is no number`);
+  says((m) => { m.settings['hare.spill.gems'] = { kind: 'list', value: 2 }; }, `${VIEW}: made/a.md line 6: the setting hare.spill.gems is no number`);
+  says((m) => { delete m.settings['hare.spill.gems']; }, `${VIEW}: made/a.md line 6: the plan holds no setting hare.spill.gems`);
+  says((m) => { m.lands.value.byLand.b.boss = 'The Weasel'; }, `${VIEW}: land b: the land card holds no boss "The Weasel"`);
+  // the attack beside the kit card's code: a row with the attack and another code, a row with the code and another attack, are not it
+  says((m) => { m.bossCards.a[0].tables[0].rows.shift(); }, `${VIEW}: made/a.md line 6: no row of the Runner's tables holds "Dash" beside the kit card MR2 (0 do)`);
+  says((m) => { m.bossCards.a[0].tables[1].rows.push({ Attack: { raw: 'Dash' }, Code: { raw: 'MR2' } }); }, `${VIEW}: made/a.md line 6: no row of the Runner's tables holds "Dash" beside the kit card MR2 (2 do)`);
+  // the brackets
+  const stoat = (text) => (m) => { m.files['made/b.md'][3] = `- What it spills: ${text}`; };
+  const noBrackets = `${VIEW}: made/b.md line 4: the sentence gives no setting in code marks in round brackets after "the stronger form's"`;
+  says(stoat("The stronger form's Dash spills more."), noBrackets);
+  says(stoat("The stronger form's Dash spills more (`stoat.dash.coins` = 5 and no end"), noBrackets);
+  says(stoat("The stronger form's Dash spills more (`stoat.dash.coins`)."), noBrackets);
+  says(stoat("The stronger form's Dash spills more (`stoat.dash.coins` = 5, `stoat.dash.gems` = 5)."), `${VIEW}: made/b.md line 4: the sentence names 2 settings in its brackets and no word orders them ("each")`);
+  // a name that is a number of the settings and no spill of the Runner's own events: each of the three reasons alone
+  const noSpill = (name) => `${VIEW}: made/b.md line 4: ${name} is no spill of the Runner's own events (views.runnerLands, b)`;
+  for (const name of ['stoat.dash.coins.more', 'stoat.dash.bones', 'stoat.dash.gems', 'stoat.skip.coins', 'vole.dig.coins']) says(stoat(`The stronger form's Dash spills more (\`${name}\` = 5).`), noSpill(name));
+});

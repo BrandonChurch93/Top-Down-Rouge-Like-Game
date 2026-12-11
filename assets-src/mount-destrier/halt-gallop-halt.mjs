@@ -23,8 +23,32 @@
 //   node assets-src/mount-destrier/halt-gallop-halt.mjs --window <a window of halt-gallop-halt.json> [--base /public/assets/]
 // Into out/work/rider/halt-gallop-halt/cuts-<window>/ (scratch, never committed): the pictures and ride.json;
 // halt-gallop-halt.py makes the sheet of them.
+// THE FILM OF THE SAME RIDE (the lead's kp38 of Dec 10, 2026, 10:57 PM MT, the keeper's row O2003: `a film of the
+// gallop at true speed and at a quarter, the computer window`; its rule of 10:39 PM MT: `no look that moves is listed
+// on stills alone`):
+//   node assets-src/mount-destrier/halt-gallop-halt.mjs --window wide --film [--short <pictures>]
+// --film: the same ride, and beside every cut THE WHOLE WINDOW as the game draws it on that tick is kept (a JPEG of the
+//   picks' `film.jpeg`), all of it under out/work/rider/halt-gallop-halt/film-<window>/ so that the sheet's cuts stay
+//   as they lie. After the checks above two films are cut of those pictures and of no other, into out/work/rider/film/
+//   (scratch, never committed; they go with the mail): one at the game's own steps a second, one the picks'
+//   `film.slower` times slower, each step of the game held that many pictures and none made up between two steps.
+//   It stops unless more than the half of the neighbouring whole pictures differ. The whole pictures are removed after.
+//   THE FILM'S RIDE IS THE SHEET'S OWN, one round at the gallop: tried on Dec 10, 2026 with three rounds and with two,
+//   the driver stopped both times by its own rule of the foes (a foe stood inside the cut; on three rounds he also
+//   rode up against a wall of the field). So the film is the motion of the listed sheet and of nothing longer.
+// --short <pictures>: a measure of what the film writes: the ride stops after that many pictures, says their bytes,
+//   cuts no film, checks nothing of the ride and writes no ride.json; the whole pictures stay for the measure.
+// THE OFFER FOR THE LAID WING THAT READS AS A PALE SKIRT (the lead's order of Dec 10, 2026, 11:56 PM MT: `then one offer
+// for the laid wing that reads as a pale skirt`; the pick: wing-over.json):
+//   node assets-src/mount-destrier/halt-gallop-halt.mjs --window <key> --wingover
+// --wingover: the same ride, and on every tick he is cut ONCE MORE under the offer, handed to the painter by the page's
+//   hand for that one picture (`riderLevel.wingOver`; index.ts, WingOver) and taken back at once; all of it under
+//   out/work/rider/halt-gallop-halt/over-<window>/ (the offer's cuts in offer/), so that the sheet's cuts stay as they
+//   lie. The ride is ONE: the rules are stepped once, and a picture reads the state and changes nothing in it.
+//   wing-over.py makes the sheets of them.
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config } from '../../tools/lib.mjs';
 import { launch, pngBytes } from '../../tools/browser.mjs';
@@ -33,7 +57,14 @@ const a = args();
 const packBase = typeof a.base === 'string' ? a.base : '/public/assets/';
 const pick = JSON.parse(readFileSync(at('assets-src/mount-destrier/halt-gallop-halt.json'), 'utf8'));
 if (!pick.windows.includes(a.window)) throw new Error(`--window: one of ${pick.windows.join(', ')}`);
-const OUT = `out/work/rider/halt-gallop-halt/cuts-${a.window}`;
+const film = a.film !== undefined, short = a.short === undefined ? null : Number(a.short);
+if (short !== null && !(film && Number.isInteger(short) && short > 0)) throw new Error('--short <pictures>: a whole number, with --film');
+if (film && !(pick.film && Number.isInteger(pick.film.slower) && pick.film.slower > 1)) throw new Error('halt-gallop-halt.json holds no `film` with a whole `slower` over 1');
+const wingOver = a.wingover !== undefined;
+if (wingOver && film) throw new Error('--wingover: not with --film');
+const overPick = wingOver ? JSON.parse(readFileSync(at('assets-src/mount-destrier/wing-over.json'), 'utf8')) : null;
+const OUT = `out/work/rider/halt-gallop-halt/${film ? 'film' : wingOver ? 'over' : 'cuts'}-${a.window}`;
+const WHOLE = `${OUT}/whole`, FILM = 'out/work/rider/film';
 const rig = JSON.parse(readFileSync(at('src/world/rider/rig.json'), 'utf8'));
 const replay = 'replays/la1-1-none-seed-0.json';
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
@@ -54,10 +85,16 @@ const server = await createServer({
 await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}`;
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
+/** --short: the ride is broken off after its pictures, for the measure alone. */
+class Short extends Error {}
+/** The bytes of the whole pictures kept: how many, all of them, the largest. */
+const kept = () => { const sizes = readdirSync(at(WHOLE)).map((n) => statSync(at(`${WHOLE}/${n}`)).size); return { pictures: sizes.length, bytes: sizes.reduce((to, b) => to + b, 0), largest: Math.max(0, ...sizes) }; };
 let failed = false;
 try {
   rmSync(at(OUT), { recursive: true, force: true });
   mkdirSync(at(OUT), { recursive: true });
+  if (film) mkdirSync(at(WHOLE), { recursive: true });
+  if (wingOver) mkdirSync(at(`${OUT}/offer`), { recursive: true });
   const context = await browser.newContext({ viewport: { width: w.width, height: w.height }, deviceScaleFactor: 1 });
   const page = await context.newPage();
   const errors = [];
@@ -97,14 +134,31 @@ try {
     const got = await page.evaluate(([stage, age, box]) => { window.riderLevel.wing(stage, age, null); return window.riderLevel.cut(0, box); }, [stage, age, pick.boxL]);
     const name = `${String(k).padStart(4, '0')}.png`;
     writeFileSync(at(`${OUT}/${name}`), pngBytes(got.url));
+    let offered = null;
+    if (wingOver) {
+      // the same tick once more under the offer, by the page's hand for this one picture
+      const url = await page.evaluate(([offer, box]) => { window.riderLevel.wingOver(offer); const cut = window.riderLevel.cut(0, box); window.riderLevel.wingOver(null); return cut.url; }, [overPick.offer, pick.boxL]);
+      writeFileSync(at(`${OUT}/offer/${name}`), pngBytes(url));
+      offered = sha(url);
+    }
+    let whole = null;
+    if (film) {
+      // the whole window on the same tick under the same word of the wing (told in the line above)
+      const url = await page.evaluate((q) => window.riderLevel.jpeg(0, q), pick.film.jpeg);
+      const bytes = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
+      writeFileSync(at(`${WHOLE}/${String(k).padStart(4, '0')}.jpg`), bytes);
+      whole = createHash('sha256').update(bytes).digest('hex');
+    }
     const here = await page.evaluate(() => window.riderLevel.where());
     // the words of the wings' swing as the painter was given them for this picture: the scene's `gaitFrom` and the sink's tick
     const gait = await page.evaluate(() => window.riderLevel.gait());
     const clear = await page.evaluate(new Function('box', `return (${clearNow.toString()})();`), pick.boxL);
-    const one = { k, step: now.step, phase, age, key: got.state, movedL: Math.hypot(here.x - last.x, here.y - last.y), foes: now.enemies, clearL: Number.isFinite(clear) ? clear : null, hits: now.hits.length, sha256: sha(got.url), w: got.w, h: got.h, pxPerL: got.pxPerL, gaitFrom: gait?.gaitFrom ?? null, drawnAt: gait?.now ?? null };
+    const one = { k, step: now.step, phase, age, key: got.state, movedL: Math.hypot(here.x - last.x, here.y - last.y), foes: now.enemies, clearL: Number.isFinite(clear) ? clear : null, hits: now.hits.length, sha256: sha(got.url), w: got.w, h: got.h, pxPerL: got.pxPerL, gaitFrom: gait?.gaitFrom ?? null, drawnAt: gait?.now ?? null, ...(film ? { whole } : {}) };
+    if (wingOver) one.offerSha256 = offered;
     ticks.push(one); keys.add(got.state);
     last = here; k += 1;
     now = await page.evaluate((s) => window.riderLevel.stepTo(s), now.step + 1);
+    if (short !== null && k >= short) throw new Short();
     return one;
   };
   // 1. he stands
@@ -141,12 +195,39 @@ try {
   if (!(leastClear >= pick.clearL)) throw new Error(`a foe stood ${leastClear} L outside the cut, nearer than ${pick.clearL} L; the ways tried: ${JSON.stringify(tried)}`);
   const facts = { note: 'MADE BY assets-src/mount-destrier/halt-gallop-halt.mjs: scratch, never committed.', browser: version, drawing, window: w.name, windowKey: a.window, width: w.width, height: w.height, replay, starter: file.start.loadout.starter, base: packBase, treeData: loaded.treeData, sameData: loaded.sameData, hz: loaded.hz, swingTicks: swing,
     stage, boxL: pick.boxL, cueTicks: cue, opened, closing, over, round, restTicks: pick.restTicks, setOff, letGoAt, steer: { x: way.x, y: way.y, firstTick: way.firstTick }, tried, leastClearL: Number.isFinite(leastClear) ? leastClear : null, clearL: pick.clearL, field: loaded.field, mostL: most, wholeTicks: wholeL, keys: [...keys].sort(), ticks };
+  if (wingOver) { facts.wingOver = overPick.offer; facts.painterSha256 = createHash('sha256').update(readFileSync(at('src/world/rider/index.ts'))).digest('hex'); }
+  if (film) {
+    // THE TWO FILMS, of the whole pictures of this ride and of no other
+    const differ = ticks.filter((t, i) => i > 0 && t.whole !== ticks[i - 1].whole).length;
+    if (!(differ * 2 > ticks.length - 1)) throw new Error(`only ${differ} of ${ticks.length - 1} neighbouring whole pictures differ: no film of a motion`);
+    const size = kept();
+    mkdirSync(at(FILM), { recursive: true });
+    const words = `Dusk Knight - Holy stage 3 from the halt to the gallop to the halt, the game's own motion`;
+    const cutFilm = (name, rate) => {
+      const mp4 = `${FILM}/${name} - ${w.width}x${w.height}.mp4`;
+      const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(rate), '-i', at(`${WHOLE}/%04d.jpg`), '-r', String(loaded.hz), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', String(pick.film.crf), '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
+      if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
+      return { file: mp4, bytes: statSync(at(mp4)).size, stepsASecond: rate, seconds: ticks.length / rate };
+    };
+    facts.film = {
+      jpeg: pick.film.jpeg, crf: pick.film.crf, slower: pick.film.slower, wholePictures: size.pictures, wholeBytes: size.bytes, neighboursThatDiffer: differ,
+      films: [cutFilm(`${words} at true speed, ${w.name}`, loaded.hz), cutFilm(`${words} ${pick.film.slower} times slower, every step of the game held ${pick.film.slower} pictures, ${w.name}`, loaded.hz / pick.film.slower)],
+    };
+    if (!a.keep) rmSync(at(WHOLE), { recursive: true, force: true });
+    for (const f of facts.film.films) console.log(`film: ${f.file}: ${f.bytes} bytes, ${ticks.length} steps at ${f.stepsASecond} a second, ${f.seconds} s`);
+    console.log(`film: ${size.pictures} whole pictures of ${size.bytes} bytes (the largest ${size.largest}), ${differ} of ${ticks.length - 1} neighbours differ; ${a.keep ? 'kept' : 'removed'}`);
+  }
   writeFileSync(at(`${OUT}/ride.json`), `${JSON.stringify(facts, null, 1)}\n`);
   console.log(`ride: ${ticks.length} pictures; the beat ${over} ticks (whole from ${opened} to ${closing}), a round ${round}; the most a step ${most} L on ${wholeL} pictures; keys ${facts.keys.join(',')}`);
   await context.close();
 } catch (e) {
-  console.error(String(e?.stack ?? e));
-  failed = true;
+  if (e instanceof Short) {
+    const size = kept();
+    console.log(`short: ${size.pictures} whole pictures of ${w.width}x${w.height}, ${size.bytes} bytes together, the largest ${size.largest}; no film cut, nothing of the ride checked, no ride.json`);
+  } else {
+    console.error(String(e?.stack ?? e));
+    failed = true;
+  }
 } finally {
   await browser.close();
   await server.close();

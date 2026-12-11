@@ -289,6 +289,13 @@ export interface Saves {
   /** Retry save (H7): commit everything of memory that the store lacks. Not saved, it says why (O1130). */
   retry(): Promise<Retried>;
   /**
+   * True from a Retry save that found the stored profile changed while this page could not save (H7, l.131),
+   * while the page is still one that cannot save: nothing was written, the page holds what it held, and
+   * nothing of it is written until the return to the saved profile, which is `open()` (the store read again,
+   * what the page held dropped). The lead's ruling sb47 of Dec 11, 2026, 1:06 AM MT (rows O2851 with O2978).
+   */
+  changed(): boolean;
+  /**
    * The deliberate Take over of a page that reads only (H6): ask the page that writes to checkpoint and
    * let go, wait for the claim, then read the store again; no ride of this page is kept beside the store's.
    * When the claim has not come in the rules' `takeOverReplyS` it is taken from the page that holds it
@@ -818,7 +825,7 @@ export function createSaves(options: SavesOptions): Saves {
 
   /** Write the account's record when memory is ahead of the store. True when the store now holds it. */
   async function commitAccount(): Promise<boolean> {
-    if (held || readsOnly()) return false;
+    if (held || readsOnly() || movedAway) return false;
     if (!accountDirty) return true;
     const body = accountBody();
     let first = false;
@@ -850,7 +857,7 @@ export function createSaves(options: SavesOptions): Saves {
 
   /** Write or remove the ride's record as memory asks. True when the store now agrees. */
   async function commitRun(): Promise<boolean> {
-    if (held || readsOnly()) return false;
+    if (held || readsOnly() || movedAway) return false;
     try {
       if (runClearPending) {
         await ownRide(guarded).clear();
@@ -887,7 +894,7 @@ export function createSaves(options: SavesOptions): Saves {
   }
 
   async function commitDevice(): Promise<boolean> {
-    if (readsOnly()) return false;
+    if (readsOnly() || movedAway) return false;
     if (!devicePending) return true;
     try {
       const text = canonical(device as Json);
@@ -922,20 +929,35 @@ export function createSaves(options: SavesOptions): Saves {
 
   /**
    * A Retry found the stored profile changed while this page could not save: until the return to it (`load`)
-   * every Retry of this page answers `moved`.
+   * every Retry of this page answers `moved`, and no commit of this page writes (`commitAccount`,
+   * `commitRun`, `commitDevice`).
    */
   let movedAway = false;
   /**
-   * RETRY SAVE FOUND THE STORED PROFILE CHANGED WHILE THIS PAGE COULD NOT SAVE (RULED A FAULT by the lead, Dec
-   * 10, 2026, 2:39 PM MT, 3a of the tools builder's five: "changed while blocked: nothing offers the return to
-   * the existing saved profile and nothing says the progress changed"; exact-rules l.131, H7: "do not overwrite
-   * it automatically; offer export of temporary progress or return to the existing saved profile"). The page
-   * stood on under the banner with a Retry save that could never save. It is now what O1131's page is
-   * (`lose`): it reads only and shows the stored profile, what it held beyond the store is kept as the code of
-   * `temporaryExport`, and whoever hears is told once. The offers are the ones a page that reads only has: Take
-   * over is the return, the Settings' Export hands the code. Nothing is written.
-   * NOT DONE, the words' owner's: the notice such a page shows is the other tab's ("open in another tab"),
-   * true only while that page lives; no line of src/data/text.json says that the progress changed.
+   * RETRY SAVE FOUND THE STORED PROFILE CHANGED WHILE THIS PAGE COULD NOT SAVE, AND NO OTHER PAGE HOLDS THE
+   * CLAIM (exact-rules l.131, H7: "keep playing in memory"; "If shared progress changed while blocked, do not
+   * overwrite it automatically; offer export of temporary progress or return to the existing saved profile").
+   * RULED by the lead, sb47 of Dec 11, 2026, 1:06 AM MT (the rows O2851 with O2978): "The page is NOT stood
+   * aside as a second tab: no other tab need be alive ... It stays a page that cannot save and keeps what it
+   * holds in memory." So: nothing is written and nothing is read over memory; the claim the look was made
+   * under is let go and no token is written; the page is told nothing, for no claim was lost; `changed()` says
+   * it from here on, for the banner's changed state. The export of what the page holds is its plain export
+   * (`exportCode`); the return to the saved profile is `open()`.
+   * (Between the ruling of fault 3a, Dec 10, 2026, 2:39 PM MT, and this one the page was made read only here,
+   * as below: it then said another tab was open where none was, the keeper's row O2978.)
+   */
+  function standChanged(): void {
+    movedAway = true;
+    token = null;
+    tabs?.claim.release();
+    status = 'cannotSave';
+  }
+  /**
+   * THE SAME WHERE ANOTHER PAGE HOLDS THE CLAIM (exact-rules l.129, H6; the lead's ruling of fault 3a, Dec 10,
+   * 2026, 2:39 PM MT, kept by sb47 (4): "Where another tab is alive and holds the claim, H6 stands as built"):
+   * this page is the page beside the one that writes, as O1131's page is (`lose`): it reads only and shows the
+   * stored profile, what it held beyond the store is kept as the code of `temporaryExport`, and whoever hears
+   * is told once. Take over is the return, the Settings' Export hands the code. Nothing is written.
    */
   async function standAside(why: 'moved' | 'held'): Promise<void> {
     movedAway = why === 'moved';
@@ -993,12 +1015,26 @@ export function createSaves(options: SavesOptions): Saves {
     }
   }
 
+  /**
+   * THE RETURN FROM THE CHANGED STATE IS ON ITS WAY (`standChanged`; `load`): the claim is taken and the store
+   * is read over several answers of the browser. Until memory is the store's the page is, to whoever asks, the
+   * page it was: one that cannot save, in the changed state (`Saves.status`, `Saves.changed`). So it never says
+   * that it saves, or that it reads only, while it still holds the wallet it held in memory alone. What the
+   * save itself goes by (the claim, a claim lost meanwhile) is the true standing all the while.
+   */
+  let returning = false;
+
   async function load(got = false): Promise<Opened> {
     // The return to the saved profile (H7): what a page held beyond the store goes with it.
     temporaryCode = null;
+    returning = movedAway && status === 'cannotSave';
     movedAway = false;
-    await stand(got);
-    await readStore();
+    try {
+      await stand(got);
+      await readStore();
+    } finally {
+      returning = false;
+    }
     if (!held) await commitAll();
     return { status, local, run };
   }
@@ -1216,7 +1252,7 @@ export function createSaves(options: SavesOptions): Saves {
 
   return {
     open: () => queued(() => load()),
-    status: () => status,
+    status: () => (returning ? 'cannotSave' : status),
     local: () => local,
     account: () => account,
 
@@ -1430,14 +1466,20 @@ export function createSaves(options: SavesOptions): Saves {
         const not = (why: RetryWhy): Retried => ({ saved: false, why });
         // A page that a Retry made read only says why it is (`standAside`), each time it is asked.
         if (refuses()) return not(movedAway && !halted ? 'moved' : 'held');
+        // A page that a Retry found beside a changed profile answers the same until the return (`standChanged`).
+        if (movedAway) return not('moved');
         if (local === 'unreachable') {
           // The store could not be read at launch. If it now answers and holds a profile, that profile is not
-          // overwritten by the ride in memory (H7): the page shows it and reads only, where the browser gives
-          // the claim a Take over needs for the return (`standAside`); with no claim to take, and over a record
-          // that does not read whole, the banner stays as it was and a launch is the return.
+          // overwritten by what the page holds in memory (H7). Where another page holds the claim, this page
+          // is the one beside it and reads only on that profile (`standAside`, H6); where none does, it stays
+          // a page that cannot save and says the stored profile changed (`standChanged`, sb47). Over a record
+          // that does not read whole the banner stays as it was and a launch is the return.
           try {
             const found = await accountShown(tabs === undefined ? null : await door.read(KEY.claim));
-            if (found.kept !== null && tabs !== undefined) await standAside('moved');
+            if (found.kept !== null) {
+              if (tabs !== undefined && !(await tabs.claim.take())) await standAside('moved');
+              else standChanged();
+            }
             if (found.kept !== null || found.torn) return not('moved');
           } catch {
             return not('shut');
@@ -1464,9 +1506,10 @@ export function createSaves(options: SavesOptions): Saves {
               // "If shared progress changed while blocked, do not overwrite it automatically" (H7, l.131):
               // under the browser's claim and before anything is written, the store is compared with what
               // this page last knew it to hold. Where it moved, nothing is written and the claim is let go:
-              // the page reads only on the stored profile, with what it held kept as a code (`standAside`).
+              // no other page holds it, so the page stays one that cannot save, with what it holds, and says
+              // that the stored profile changed (`standChanged`).
               if (await movedSince()) {
-                await standAside('moved');
+                standChanged();
                 return not('moved');
               }
               const taken = await seize();
@@ -1497,6 +1540,10 @@ export function createSaves(options: SavesOptions): Saves {
         // record that is not replaced (`held`): held. Else the store did not answer or a write failed: shut.
         return not(refuses() || held ? 'held' : 'shut');
       });
+    },
+
+    changed() {
+      return returning || (movedAway && status === 'cannotSave');
     },
 
     takeOver() {

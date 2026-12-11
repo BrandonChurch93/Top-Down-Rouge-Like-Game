@@ -1,0 +1,102 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "tool": "assets-src/fx-flare/flash_guide.py",
+ "sources": {
+  "W": "https://www.w3.org/TR/WCAG22/ (2.3.1; general flash and red flash thresholds; relative luminance)",
+  "U": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+  "G": "https://www.w3.org/WAI/WCAG22/Techniques/general/G176"
+ },
+ "terms": {
+  "changeOfRelativeLuminance": 0.1,
+  "theDarkerStateBelow": 0.8,
+  "flashesInASecondOver": 3,
+  "fieldCssPx": [
+   341,
+   256
+  ],
+  "shareOfTheField": 0.25,
+  "safeAreaCssPx2": 21824,
+  "saturatedRedShare": 0.8,
+  "redDifferenceInTheUcsDiagramOver": 0.2,
+  "blockCssPx": 10,
+  "stretchSteps": 180,
+  "stepsInASecond_byName_sim_step_hz": 60
+ },
+ "window": "phoneSideways",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "head": "09143e7877f8a3b0d2a53a12881e18b49fc90b93",
+ "words": {
+  "today": {
+   "replay": null,
+   "rideAs": null,
+   "flashing": null,
+   "sceneReduce": null,
+   "pictures": 180,
+   "steps": [
+    0,
+    179
+   ],
+   "ticks": null,
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "deviceScale": 3,
+   "blockPx": 30,
+   "fieldPx": [
+    1023,
+    768
+   ],
+   "safeAreaPx": 196416,
+   "mostFlashesOfABlockInAOneSecondPeriod": 7,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 33300,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 18900,
+    "thatWithinOneField_px": 17100,
+    "thatWithinOneField_cssPx2": 1900,
+    "shareOfTheSafeArea": 0.087,
+    "thatSecondBeginsAtStep": 0,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 44100,
+    "thatInCssPx2": 4900,
+    "shareOfTheSafeArea": 0.225,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 160,
+    "mostPxOfSaturatedRedOnOnePicture": 6501,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 4,
+     "pxOverInOneSecond": 7200,
+     "withinOneField_px": 7200,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 3,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0553,
+    "planLine": "game-plan/BALANCE-feel.md l.60",
+    "theWholeAreaOfTheWorstSecond_mm2": 57.8,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 101
+   }
+  }
+ }
+}

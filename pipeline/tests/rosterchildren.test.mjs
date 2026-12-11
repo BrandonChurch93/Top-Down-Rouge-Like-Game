@@ -70,3 +70,14 @@ test('roster children: an attack line that says children twice or without a name
   fails((r) => { const l = r.lands.find((x) => x.number !== c.land); const b = l.bodies.find((x) => !Object.hasOwn(view.bodies, x.name)); b.name = withTwist; b.lines[ATTACK_LINE].raw += ` It spills ${c.words}.`; }, new RegExp(`the body ${withTwist} stands in two lands`));
   fails((r) => { for (const n of view.order) { const b = find(r, n); for (const l of Object.values(b.lines)) l.raw = l.raw.replace(/\bchildren\b/g, 'young'); } }, /the view of the children would be empty/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026): two rules that
+// covered each other. Each is met alone here.
+test('roster children: a line that is neither the attack nor the Land twist says children without the child\'s name; a Land twist names the child only outside its own words', () => {
+  const view = views.rosterChildren;
+  const withTwist = view.order.find((n) => view.bodies[n].twistWords !== null), c = view.bodies[withTwist];
+  const fails = (change, re) => { const r = copy(); change(r); assert.throws(() => made(r), (e) => e instanceof RosterChildError && re.test(e.message), String(re)); };
+  const stranger = view.order.map((n) => view.bodies[n].child).find((n) => n !== c.child && !c.child.includes(n) && !n.includes(c.child));
+  fails((r) => { find(r, withTwist).lines['A made-up line'] = { raw: 'Its children follow.' }; }, /A made-up line\): the line says "children" but does not name/);
+  fails((r) => { const t = find(r, withTwist).lines[TWIST_LINE]; t.raw = `${t.raw.replace(c.twistWords, c.twistWords.split(c.child).join(stranger))} ${c.child}.`; }, /the line's ".*" does not name/);
+});

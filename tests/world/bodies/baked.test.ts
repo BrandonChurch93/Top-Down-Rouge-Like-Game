@@ -165,6 +165,18 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
   });
 });
 
+/**
+ * THE PARTS AHEAD OF THE LEDGER'S RECORD: a baked part whose head's layers (crest.py) were cut after the record
+ * (assets-src/body-common/proof/baked-ledger.json) was made. The record is made of a pack; the pack is the sheets'
+ * builder's and holds the cut only once he has packed it. Each line names its row and what is owed; it goes when the
+ * record is made anew over his pack (the case under the record's holds it: a line whose part the record counts whole fails).
+ */
+const AHEAD: Record<string, string> = {
+  'body-la1-brigand-crossbowman-elite': 'row O1535, Dec 10, 2026: his head on its own layer (109 frames more, crest.py); the record anew over the sheets\' builder\'s pack of this cut is owed by the bodies\' builder',
+};
+/** The frames the source of a part names (assets-src/<part>/part.json). */
+const framesOfPart = (name: string): number => (JSON.parse(readFileSync(resolve(`assets-src/${name}/part.json`), 'utf8')) as { frames: unknown[] }).frames.length;
+
 describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   const SRC = resolve('assets-src');
   type Frame = { name: string; file: string; of?: [string, string] };
@@ -268,6 +280,14 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     expect(led.baked.tree).toMatch(/^[0-9a-f]{40}$/);
   });
 
+  it('a part ahead of the record (AHEAD) names more frames in its part.json than the record\'s baked side holds: when the record is made anew its line goes', () => {
+    const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
+    for (const name of Object.keys(AHEAD)) {
+      expect(led.parts[name], name).toBeDefined();
+      expect(`${name}: ${framesOfPart(name) > led.parts[name]!.baked.frames}`).toBe(`${name}: true`);
+    }
+  });
+
   it('the pack of this tree agrees with the ledger\'s record: each part\'s frames on the side the pack\'s word says, and its sheets\' bytes the record\'s of one lay where it is cut at the record\'s size', () => {
     const packFile = resolve('public/assets/la1/pack.json');
     const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
@@ -280,6 +300,16 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
       if (said === undefined) continue;
       const side = said.edge === 'baked' ? part.baked : part.two;
       const names = Object.keys(pack.frames).filter((n) => n.startsWith(`${name}/`));
+      // A PART AHEAD OF THE RECORD (AHEAD): its head's layers were cut after the record was made, and the record is
+      // made of a pack, which is the sheets' builder's. Until he has packed the cut, the pack holds the part as the
+      // record says it; once he has, it holds every frame part.json names and no edge, and its bytes are owed to the
+      // record (made anew over his head, as for bod168): they are not judged here until then.
+      if (AHEAD[name] !== undefined && names.length !== side.frames) {
+        expect(said.edge, name).toBe('baked');
+        expect(`${name} ${names.length} frames, ${names.filter((n) => n.includes('/edge-')).length} edge`).toBe(`${name} ${framesOfPart(name)} frames, 0 edge`);
+        held++;
+        continue;
+      }
       expect(`${name} ${names.length} frames, ${names.filter((n) => n.includes('/edge-')).length} edge`).toBe(`${name} ${side.frames} frames, ${side.edgeFrames} edge`);
       // THE BYTES ARE THE RECORD'S OF ONE LAY OF THE PACK. The record is made anew over the sheets' builder's head
       // whose pack is laid anew (the lead's bod168 of Dec 10, 2026, 4:53 AM MT; baked-proof.py, `ledger baked --of`),

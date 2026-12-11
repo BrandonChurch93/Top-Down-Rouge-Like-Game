@@ -55,9 +55,7 @@ const BODIES = [
  * with the layer in; THE LIST IS EMPTY BEFORE THE FIRST LAND IS CALLED FINISHED, or the departure is Brandon's.
  * A listed part that holds a head layer is red: it comes off the list in the sha that cuts its layer.
  */
-const HEAD_OWED: Readonly<Record<string, string>> = {
-  'body-la1-brigand-crossbowman-elite': "Dec 5, 2026, 7:25 AM MT, the lead: owed; cut by code after T47's main, once the ledger's check passes with the elite Ogre-Knight and him packed and his layer in (about 109 frames more, STATED)",
-};
+const HEAD_OWED: Readonly<Record<string, string>> = {};
 
 /**
  * TONED: the elites whose keys are set toward their approved rim form at the cut, ALL of them, by one step of

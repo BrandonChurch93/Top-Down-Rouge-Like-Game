@@ -1,0 +1,92 @@
+{
+ "made": "python3 tests/world/light/dev/gems-leaf.py out/work/light/g out/work/light/g1 out/work/light/c out/work/light/c3",
+ "stills": [
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 13300 --cost 15 --look tests/world/light/dev/gems-way-3-no-light-of-a-gem.json --looks tests/world/light/dev/gems-way-1-as-on-the-sheet.json,tests/world/light/dev/gems-way-2-a-third.json,tests/world/light/dev/gems-way-3-no-light-of-a-gem.json --out out/work/light/g",
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 13300 --cost 15 --look tests/world/light/dev/gems-way-1-as-on-the-sheet.json --out out/work/light/g1",
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-none-seed-0.json --to 39866 --cost 15 --look tests/world/light/dev/shadow-way-3-pool-and-thrown.json --out out/work/light/c",
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-none-seed-0.json --to 39866 --cost 15 --look tests/world/light/dev/gems-way-3-no-light-of-a-gem.json --out out/work/light/c3"
+ ],
+ "ride": "replays/la1-1-death.json",
+ "toStep": 13300,
+ "tick": 13060,
+ "window": [
+  1920,
+  1080
+ ],
+ "r2": "the page's stand-in",
+ "gems": 217,
+ "bodiesInView": 28,
+ "crop": [
+  340,
+  60,
+  1120,
+  500
+ ],
+ "ways": [
+  {
+   "of": "tests/world/light/dev/gems-way-1-as-on-the-sheet.json",
+   "gain": 0.1,
+   "lights": 221,
+   "shareOfViewBrighter": 0.621,
+   "shareBrighterBy8OrMore": 0.315,
+   "meanBrighterOf255": 6.65
+  },
+  {
+   "of": "tests/world/light/dev/gems-way-2-a-third.json",
+   "gain": 0.0333,
+   "lights": 221,
+   "shareOfViewBrighter": 0.547,
+   "shareBrighterBy8OrMore": 0.148,
+   "meanBrighterOf255": 4.34
+  },
+  {
+   "of": "tests/world/light/dev/gems-way-3-no-light-of-a-gem.json",
+   "gain": 0,
+   "lights": 221,
+   "shareOfViewBrighter": 0.184,
+   "shareBrighterBy8OrMore": 0.127,
+   "meanBrighterOf255": 3.22
+  }
+ ],
+ "costMedianMs": {
+  "gems light as on the sheet": {
+   "today": 287.6999999284744,
+   "light": 409,
+   "fallback": 298.60000002384186
+  },
+  "no light of a gem": {
+   "today": 290.5,
+   "light": 337.7000000476837,
+   "fallback": 294
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the gems light on a day land late in a level, with and without, and its cost - 2424x864.jpg",
+   "bytes": 734980,
+   "quality": 90,
+   "size": [
+    2424,
+    864
+   ]
+  }
+ ],
+ "crowd": {
+  "ride": "replays/la1-1-none-seed-0.json",
+  "toStep": 39866,
+  "gems": 333,
+  "bodiesInView": 125,
+  "costMedianMs": {
+   "gems light as on the sheet": {
+    "today": 232.20000004768372,
+    "light": 341.2000000476837,
+    "fallback": 242.19999992847443
+   },
+   "no light of a gem": {
+    "today": 234.5,
+    "light": 269.7999999523163,
+    "fallback": 244.70000004768372
+   }
+  }
+ }
+}

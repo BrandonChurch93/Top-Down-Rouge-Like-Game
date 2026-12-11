@@ -253,10 +253,15 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     if (item.size2 > 0) {
       // IN FLIGHT: at the rules' place of this tick, lifted; whole once it has flown the ease from its perch
       const way = item.angle;
-      const on = item.arc > 0 ? eased(item.arc / (FALCONS.easeR * r)) : 1;
+      // THE WORD OF `arc` ON A FLOWN CIRCLE (src/contracts/world.ts at `shape`, T55, restated by kit/REQUESTS.md R228, Dec 10, 2026): 0 is NOUGHT,
+      // the tick of a turn or of the release: it has flown nothing, so it stands at the start of its ease and lays no trace; BELOW 0 is NOT TOLD
+      // (its shape says no `sinceTurn`), "and the trace is then drawn as before the word": the bird whole and the trace at its whole length (PICK:
+      // this painter was written after the word, so "before the word" is the form that reads no corner).
+      const told = item.arc >= 0;
+      const on = told ? eased(item.arc / (FALCONS.easeR * r)) : 1;
       const bx = item.x, by = item.y - height * FALCONS.low;
       layShotShadow(sink, item.x, item.y, r, left * on, shadow(), FALCONS.shadowDiscs);
-      const long = Math.min(item.arc, FALCONS.traceR * r);
+      const long = told ? Math.min(item.arc, FALCONS.traceR * r) : FALCONS.traceR * r;
       const alpha = FALCONS.traceAlpha * left * on * bright;
       if (long > 0 && alpha > 0) {
         // the shape `fade` falls from its near end to nothing at its far end: the near end on the bird, the far

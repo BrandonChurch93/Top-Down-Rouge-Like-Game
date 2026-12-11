@@ -94,7 +94,9 @@
     ],
     "pause": [
       "pause_build",
-      "pause_stats"
+      "pause_stats",
+      "pause_key_caps",
+      "pause_focus_tab"
     ],
     "leave_prompt": [
       "leave_prompt"

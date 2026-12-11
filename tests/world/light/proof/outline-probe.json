@@ -1,0 +1,82 @@
+{
+ "made": "python3 tests/world/light/dev/outline-probe.py out/work/light/j tests/world/light/proof/outline-probe.json",
+ "stills": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 8400 --cost 0 --more off --looks tests/world/light/dev/shadow-way-1-as-on-the-sheet.json,tests/world/light/dev/shadow-way-2-shorter-and-darker.json,tests/world/light/dev/shadow-way-3-pool-and-thrown.json,out/work/light/probe/mask-look.json --out out/work/light/j",
+ "ride": "replays/la1-1-death.json",
+ "toStep": 8400,
+ "tick": 8220,
+ "window": [
+  1920,
+  1080
+ ],
+ "pxPerL": 97.74815895239051,
+ "line": 3.0,
+ "gate": 2.0,
+ "bodies": 24,
+ "ways": [
+  {
+   "of": "the game as it is",
+   "edgeLuminanceMedian": 0.0174,
+   "tenthOf100": {
+    "median": 2.23,
+    "least": 1.37,
+    "underLine": 24,
+    "underGate": 11
+   },
+   "median": {
+    "median": 3.45,
+    "least": 2.22,
+    "underLine": 8,
+    "underGate": 0
+   }
+  },
+  {
+   "of": "shadow-way-1-as-on-the-sheet.json",
+   "edgeLuminanceMedian": 0.0174,
+   "tenthOf100": {
+    "median": 1.66,
+    "least": 1.14,
+    "underLine": 24,
+    "underGate": 20
+   },
+   "median": {
+    "median": 3.17,
+    "least": 1.85,
+    "underLine": 8,
+    "underGate": 1
+   }
+  },
+  {
+   "of": "shadow-way-2-shorter-and-darker.json",
+   "edgeLuminanceMedian": 0.0174,
+   "tenthOf100": {
+    "median": 1.15,
+    "least": 1.06,
+    "underLine": 24,
+    "underGate": 24
+   },
+   "median": {
+    "median": 2.99,
+    "least": 1.65,
+    "underLine": 13,
+    "underGate": 2
+   }
+  },
+  {
+   "of": "shadow-way-3-pool-and-thrown.json",
+   "edgeLuminanceMedian": 0.0174,
+   "tenthOf100": {
+    "median": 1.12,
+    "least": 1.07,
+    "underLine": 24,
+    "underGate": 24
+   },
+   "median": {
+    "median": 2.55,
+    "least": 1.59,
+    "underLine": 19,
+    "underGate": 3
+   }
+  }
+ ],
+ "label": "A builder's own probe, STATED until a test holds it; NOT the bodies' judge and no gate. It cannot tell a body's px from a bar's, a gem's or an effect's over it, and the ground at one body's foot may lie under a neighbour's shadow; one state of one ride, one window, software drawing."
+}
