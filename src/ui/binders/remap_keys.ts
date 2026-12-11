@@ -60,6 +60,12 @@ const PROMPT_LINE = 'capture prompt line 1';
 const PROMPTS_ROW = 'row Button prompts';
 /** The words of a slot's column, in the slots' order. */
 const SLOT_WORDS = ['menu.remap.primary', 'menu.remap.secondary'] as const;
+/**
+ * The two rows whose keys turn the tabs of a screen, by the names the rows bear (`menu.remap.<action>`): the
+ * inputs' own table has the same two (src/app/inputs/keyboard.ts, `ROW.previousTab`, `ROW.nextTab`; a binder
+ * reads nothing of src/app), and tests/app/remap-legend-names-no-tab.test.ts fails where the two part.
+ */
+const TAB_TURNS = ['previous_tab', 'next_tab'] as const;
 const SLOT_ROLE = 'small';
 const STATE = { empty: 'empty', listening: 'listening', selected: 'selected' } as const;
 const PART = { row: 'plate.row', square: 'key.square' } as const;
@@ -293,14 +299,35 @@ function show(elements: LayoutElement[], view: RemapView, ctx: BindContext): voi
  * PICK: nothing else moves; the room the tabs stood in stays empty over the list, since the composed files hold
  * no form of the controller's list without them (that form is the composing's). To undo: the call in `bind`
  * out, and the tabs stand again, taking no press (`press`).
- * NOT DONE HERE: the legend of those files still names `Previous Tab` and `Next Tab` beside the shoulders.
+ * THE LEGEND'S TWO PAIRS OUT WITH THEM (floor reader 7's fault 16; the screens app builder's yes of Dec 10,
+ * 2026, 8:51 PM MT: "the legend's two pairs out with the tabs in `untab`, the gap a PICK with its undo"): the
+ * legend of those files names the two rows that turn the tabs (`TAB_TURNS`), each word after the cap of its
+ * button; with no tab on the view a player pressed the button the legend named and nothing answered. Outside
+ * the list each of the two words goes, and the element before it where that is a cap (it bears a word of its
+ * own and no text key); an element left holding nothing goes too. The rows of the list are no legend: they
+ * keep their names, and their keys still turn the tabs of the other screens.
+ * PICK: nothing else moves; the rest of the legend stands where the file has it, with the room of the two
+ * pairs empty beside it (on the upright phone at the larger Text sizes the legend's first line held nothing
+ * else and is gone, its room empty over the second). To undo: the block marked below out of `untab`.
  */
 function untab(elements: LayoutElement[]): void {
   const tab = (el: LayoutElement): boolean => DEVICES.some((device) => el.text_key === CONTROL.tab[device]);
+  const turn = (el: LayoutElement): boolean => TAB_TURNS.some((action) => el.text_key === `${ACTION}${action}`);
+  const cap = (el: LayoutElement | undefined): boolean => el !== undefined && el.text_key === undefined && el.text !== undefined && kids(el).length === 0;
+  // The legend's pairs (fault 16): the block to take out to undo the PICK.
+  for (let i = elements.length - 1; i >= 0; i -= 1) {
+    if (!turn(elements[i]!)) continue;
+    const from = cap(elements[i - 1]) ? i - 1 : i;
+    elements.splice(from, i - from + 1);
+    i = from;
+  }
   for (let i = elements.length - 1; i >= 0; i -= 1) {
     const el = elements[i]!, under = kids(el);
-    if (tab(el) || (under.length > 0 && under.every(tab))) elements.splice(i, 1);
-    else if (under.length > 0) untab(under);
+    if (el.name === LIST) continue;
+    if (tab(el) || (under.length > 0 && under.every(tab))) { elements.splice(i, 1); continue; }
+    if (under.length === 0) continue;
+    untab(under);
+    if (under.length === 0) elements.splice(i, 1);
   }
 }
 
