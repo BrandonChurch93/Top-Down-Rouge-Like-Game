@@ -74,22 +74,22 @@ function floorOf(carried: LayoutElement[]): number {
   return Math.min(Infinity, ...carried.filter((el) => !isCard(el) && el.box !== undefined && el.hidden !== true && el.box[Y]! >= low - HAIR && cards.some((c) => meetAcross(c, el))).map((el) => el.box![Y]!));
 }
 
-/**
- * Whether the file has the room for the names of a look, by the file's own boxes: each card needs what its name's lines need over its room, a row of
- * cards (one top and one height) the most of its cards, and a card stands lower by all the rows over it in its column need; none may then end under
- * the first thing the file lays under the cards.
- */
-function hasRoom(look: Look): boolean {
-  const cards = cardsOf(look);
-  const need = (c: { card: LayoutElement; was: LayoutElement }): number => { const [name, old] = [nameIn(c.card), nameIn(c.was)]; return Math.max(0, roomOf(linesTold(name, look.file, String(name.text))?.length ?? 1, old, look.file) - old.box![H]!); };
-  const inRow = (a: LayoutElement, b: LayoutElement): boolean => Math.abs(a.box![Y]! - b.box![Y]!) <= HAIR && Math.abs(a.box![H]! - b.box![H]!) <= HAIR;
-  const rowNeed = (c: { was: LayoutElement }): number => Math.max(...cards.filter((o) => inRow(o.was, c.was)).map(need));
-  const floor = floorOf(look.carried);
-  return cards.every((c) => {
-    const over = cards.filter((o) => meetAcross(o.was, c.was) && foot(o.was) <= c.was.box![Y]! + HAIR);
-    const rows = over.filter((o, i) => over.findIndex((p) => inRow(p.was, o.was)) === i);
-    return foot(c.was) + rows.reduce((sum, o) => sum + rowNeed(o), 0) + rowNeed(c) <= floor + HAIR;
-  });
+/** A thing of a card that is asked: a word or a picture (a hair line of the file is laid as the kit's rule by the binder, src/ui/plain-rule.ts). */
+const asked = (el: LayoutElement): boolean => el.box !== undefined && (el.size !== undefined || el.picture !== undefined);
+/** What the file lays under a card's name and in its column: every thing with a box, shown or taken off, in the file's order down the card. */
+const underName = (card: LayoutElement): LayoutElement[] => {
+  const name = nameIn(card);
+  return kids(card).filter((el) => el !== name && el.box !== undefined && el.box[Y]! >= foot(name) - HAIR && meetAcross(el, name)).sort((p, q) => p.box![Y]! - q.box![Y]!);
+};
+/** The room the file leaves under `at` (a foot in the card) before the next thing of the name's column, shown or not; nought where nothing follows. */
+const gapUnder = (was: LayoutElement, at: number): number => { const next = underName(was).filter((el) => el.box![Y]! >= at - HAIR).map((el) => el.box![Y]!); return next.length === 0 ? 0 : Math.min(...next) - at; };
+/** The foot of the last thing the file lays in the name's column, the name's own where nothing stands under it. */
+const lastFoot = (was: LayoutElement): number => Math.max(foot(nameIn(was)), ...underName(was).map(foot));
+/** By how much the name's room of a card stands taller than the file's. */
+const roomGrown = (c: { card: LayoutElement; was: LayoutElement }): number => nameIn(c.card).box![H]! - nameIn(c.was).box![H]!;
+/** The words and pictures a card shows under its name, each with the file's own: in the file's order. */
+function shownUnder(c: { card: LayoutElement; was: LayoutElement }): { now: LayoutElement; old: LayoutElement }[] {
+  return underName(c.was).filter(asked).map((old) => ({ old, now: kids(c.card).find((el) => el.name === old.name) })).filter((p): p is { now: LayoutElement; old: LayoutElement } => p.now !== undefined && p.now.hidden !== true && p.now.box !== undefined);
 }
 
 describe('O2912: the name of a card of a change takes the lines its own words tell', () => {
@@ -98,10 +98,9 @@ describe('O2912: the name of a card of a change takes the lines its own words te
     expect(looks.every((look) => cardsOf(look).length > 0)).toBe(true);
   }, READS_FILES_MS);
 
-  it('the room of every name is as high as the lines the composer tells it, or the cards had no room to grow', () => {
+  it('the room of every name is as high as the lines the composer tells it, in every file and for every change', () => {
     const short: string[] = [];
-    const held = new Set<string>();
-    let grown = 0;
+    let grown = 0, roomed = 0;
     for (const look of looks) {
       const cramped = cardsOf(look).filter(({ card }) => {
         const name = nameIn(card);
@@ -109,13 +108,11 @@ describe('O2912: the name of a card of a change takes the lines its own words te
         return name.box![H]! < roomOf(lines, name, look.file) - HAIR;
       });
       if (cardsOf(look).some(({ card, was }) => card.box![H]! > was.box![H]! + HAIR)) grown += 1;
-      if (cramped.length === 0) continue;
-      // Left as laid only where the cards, grown, would pass what the file lays under them.
-      if (!hasRoom(look)) { held.add(look.at.split(' [')[0]!); continue; }
-      short.push(`${look.at}: ${cramped.map(({ card }) => `"${String(nameIn(card).text)}" in a room ${nameIn(card).box![H]} high`).join('; ')}`);
+      if (cardsOf(look).some((c) => roomGrown(c) > HAIR)) roomed += 1;
+      if (cramped.length > 0) short.push(`${look.at}: ${cramped.map(({ card }) => `"${String(nameIn(card).text)}" in a room ${nameIn(card).box![H]} high`).join('; ')}`);
     }
-    console.log(`O2912: ${looks.length} looks, ${grown} with a card grown; files with no room under their cards for some change: ${held.size === 0 ? 'none' : [...held].sort().join(', ')}`);
-    expect(grown, 'some card is given room').toBeGreaterThan(0);
+    console.log(`O2912: ${looks.length} looks, ${roomed} with a name given room, ${grown} of them with a card grown`);
+    expect(roomed, 'some name is given room').toBeGreaterThan(0);
     expect(short.slice(0, SAID), `${short.length} looks hold a name in a room too low for its lines`).toEqual([]);
   }, READS_FILES_MS);
 
@@ -150,7 +147,7 @@ describe('O2912: the name of a card of a change takes the lines its own words te
   it('a card whose name is given no room stands as its file lays it: its box and the boxes of all it holds', () => {
     const wrong: string[] = [];
     for (const look of looks) {
-      if (cardsOf(look).some(({ card, was }) => card.box![H]! > was.box![H]! + HAIR)) continue;
+      if (cardsOf(look).some((c) => roomGrown(c) > HAIR)) continue;
       for (const { card, was } of cardsOf(look)) {
         const [now, then] = [[...each([card])], [...each([was])]];
         // The binder lays a light behind a picture: the things the file itself holds are found by their names.
@@ -167,23 +164,22 @@ describe('O2912: the name of a card of a change takes the lines its own words te
     expect(wrong.slice(0, SAID), `${wrong.length} things moved in a look where no name needs room`).toEqual([]);
   }, READS_FILES_MS);
 
-  it('in a card that grew, what the file lays in the middle of the card\'s height stands in the middle still, the badge where it stood, and what stood under the name as far under it as before', () => {
+  it('in a card whose name is given room, the name and the badge begin where they stood, and what has no words and stands in the middle of the card\'s height stands in the middle still', () => {
     const wrong: string[] = [];
-    let asked = 0;
-    for (const look of looks) for (const { card, was } of cardsOf(look)) {
-      const by = nameIn(card).box![H]! - nameIn(was).box![H]!;
-      if (by <= HAIR) continue;
-      asked += 1;
+    let seen = 0;
+    for (const look of looks) for (const c of cardsOf(look)) {
+      if (roomGrown(c) <= HAIR) continue;
+      seen += 1;
+      const { card, was } = c;
       const [name, oldName] = [nameIn(card), nameIn(was)];
       if (Math.abs(name.box![Y]! - oldName.box![Y]!) > HAIR) wrong.push(`${look.at}: the name of "${card.name}" begins at ${name.box![Y]}, the file's ${oldName.box![Y]}`);
       if (Math.abs(badgeOf(card).box![Y]! - badgeOf(was).box![Y]!) > HAIR) wrong.push(`${look.at}: the badge of "${card.name}" stands at ${badgeOf(card).box![Y]}, the file's ${badgeOf(was).box![Y]}`);
       for (const old of kids(was)) {
         const same = kids(card).find((el) => el.name === old.name);
-        // Asked of the words and the pictures, as above: a hair line of the file is laid as the kit's rule by the binder.
-        if (same === undefined || old.box === undefined || same.box === undefined || old === oldName || (old.size === undefined && old.picture === undefined)) continue;
+        if (same === undefined || same.hidden === true || old.box === undefined || same.box === undefined || old === oldName || old.picture === undefined || underName(was).includes(old)) continue;
         const centred = Math.abs(old.box[Y]! + old.box[H]! / HALF - was.box![H]! / HALF) <= HAIR;
-        if (old.box[Y]! >= foot(oldName) - HAIR && Math.abs((same.box[Y]! - foot(name)) - (old.box[Y]! - foot(oldName))) > HAIR) wrong.push(`${look.at}: "${old.name}" of "${card.name}" stands ${same.box[Y]! - foot(name)} under the name, the file's ${old.box[Y]! - foot(oldName)}`);
-        else if (centred && old.text_key === undefined && old.size === undefined && Math.abs(same.box[Y]! + same.box[H]! / HALF - card.box![H]! / HALF) > HAIR) wrong.push(`${look.at}: "${old.name}" of "${card.name}" stands off the middle of the card's height`);
+        if (centred && Math.abs(same.box[Y]! + same.box[H]! / HALF - card.box![H]! / HALF) > HAIR) wrong.push(`${look.at}: "${old.name}" of "${card.name}" stands off the middle of the card's height`);
+        if (!centred && Math.abs(same.box[Y]! - old.box[Y]!) > HAIR) wrong.push(`${look.at}: "${old.name}" of "${card.name}", beside the name, stands at ${same.box[Y]}, the file's ${old.box[Y]}`);
       }
       // The light the binder lays behind a picture keeps the picture's middle.
       for (const el of kids(card)) {
@@ -191,7 +187,80 @@ describe('O2912: the name of a card of a change takes the lines its own words te
         if (lit !== undefined && Math.abs(lit.box![Y]! + lit.box![H]! / HALF - (el.box![Y]! + el.box![H]! / HALF)) > HAIR) wrong.push(`${look.at}: the light "${el.name}" of "${card.name}" left the middle of its picture`);
       }
     }
-    expect(asked, 'some card grew').toBeGreaterThan(0);
-    expect(wrong.slice(0, SAID), `${wrong.length} faults inside the cards that grew`).toEqual([]);
+    expect(seen, 'some name is given room').toBeGreaterThan(0);
+    expect(wrong.slice(0, SAID), `${wrong.length} faults inside the cards whose name is given room`).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('what a card shows under its name keeps its order and comes down only: no nearer to the name, to the thing over it or to the card\'s foot than the file lays it', () => {
+    const wrong: string[] = [];
+    for (const look of looks) for (const c of cardsOf(look)) {
+      const by = roomGrown(c);
+      if (by <= HAIR) continue;
+      const { card, was } = c;
+      const parts = shownUnder(c);
+      let over = { now: foot(nameIn(card)), old: foot(nameIn(was)), moved: by, name: 'the name' };
+      for (const { now, old } of parts) {
+        const moved = now.box![Y]! - old.box![Y]!;
+        if (moved < -HAIR || moved > over.moved + HAIR) wrong.push(`${look.at}: "${old.name}" of "${card.name}" stands ${moved} lower than in the file, under a thing ${over.moved} lower`);
+        // A thing beside the one over it (their rooms meet up and down in the file) stands as it stood by it.
+        const beside = old.box![Y]! < over.old - HAIR;
+        if (!beside && now.box![Y]! - over.now < gapUnder(was, over.old) - HAIR) wrong.push(`${look.at}: "${old.name}" of "${card.name}" stands ${now.box![Y]! - over.now} under ${over.name}; the file leaves ${gapUnder(was, over.old)} there`);
+        if (Math.abs(now.box![H]! - old.box![H]!) > HAIR) wrong.push(`${look.at}: "${old.name}" of "${card.name}" is ${now.box![H]} high, the file's ${old.box![H]}`);
+        if (foot(now) > over.now || !beside) over = { now: Math.max(foot(now), beside ? over.now : 0), old: Math.max(foot(old), beside ? over.old : 0), moved, name: `"${old.name}"` };
+      }
+      const margin = was.box![H]! - lastFoot(was);
+      if (card.box![H]! - over.now < margin - HAIR) wrong.push(`${look.at}: the last thing of "${card.name}" ends ${card.box![H]! - over.now} over the card's foot; the file leaves ${margin}`);
+    }
+    expect(wrong.slice(0, SAID), `${wrong.length} faults under the names given room`).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('the room is taken where the card has it free (where a thing the binder took off stood, and at its foot): a thing comes down only when pushed, and a row of cards grows only by what its neediest card lacks', () => {
+    const wrong: string[] = [];
+    let free = 0;
+    for (const look of looks) {
+      const cards = cardsOf(look);
+      const packed = new Map<LayoutElement, boolean>();
+      for (const c of cards) {
+        const by = roomGrown(c);
+        if (by <= HAIR) continue;
+        const { card, was } = c;
+        let over = { now: foot(nameIn(card)), old: foot(nameIn(was)) };
+        let tight = true;
+        for (const { now, old } of shownUnder(c)) {
+          const moved = now.box![Y]! - old.box![Y]!;
+          const beside = old.box![Y]! < over.old - HAIR;
+          const gap = now.box![Y]! - over.now;
+          if (!beside && moved > HAIR && Math.abs(gap - gapUnder(was, over.old)) > HAIR) wrong.push(`${look.at}: "${old.name}" of "${card.name}" came down ${moved} and stands ${gap} under the thing over it; pushed, it would stand ${gapUnder(was, over.old)} under`);
+          if (!beside && moved <= HAIR) tight = false;
+          over = { now: Math.max(foot(now), beside ? over.now : 0), old: Math.max(foot(old), beside ? over.old : 0) };
+        }
+        const margin = was.box![H]! - lastFoot(was);
+        packed.set(card, tight && Math.abs(card.box![H]! - over.now - margin) <= HAIR);
+        if (card.box![H]! <= was.box![H]! + HAIR) free += 1;
+      }
+      // A row taller than the file's holds a card packed down to its foot.
+      for (const c of cards) {
+        if (c.card.box![H]! <= c.was.box![H]! + HAIR) continue;
+        const row = cards.filter((o) => Math.abs(o.was.box![Y]! - c.was.box![Y]!) <= HAIR && Math.abs(o.was.box![H]! - c.was.box![H]!) <= HAIR);
+        if (!row.some((o) => packed.get(o.card) === true)) wrong.push(`${look.at}: "${c.card.name}" stands ${c.card.box![H]! - c.was.box![H]!} taller than the file's, and no card of its row is full to its foot`);
+      }
+    }
+    console.log(`O2912: ${free} cards took the room of their name's lines inside the card, no taller for it`);
+    expect(free, 'some card has the room free inside').toBeGreaterThan(0);
+    expect(wrong.slice(0, SAID), `${wrong.length} things moved further than pushed`).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('the cards of one row give their names one room, so the words under them stand level', () => {
+    const wrong: string[] = [];
+    for (const look of looks) {
+      const cards = cardsOf(look);
+      for (const a of cards) for (const b of cards) {
+        if (a === b) continue;
+        const row = Math.abs(a.was.box![Y]! - b.was.box![Y]!) <= HAIR && Math.abs(a.was.box![H]! - b.was.box![H]!) <= HAIR;
+        if (!row || Math.abs(nameIn(a.was).box![H]! - nameIn(b.was).box![H]!) > HAIR) continue;
+        if (Math.abs(nameIn(a.card).box![H]! - nameIn(b.card).box![H]!) > HAIR) wrong.push(`${look.at}: the names of "${a.card.name}" and "${b.card.name}" of one row have rooms ${nameIn(a.card).box![H]} and ${nameIn(b.card).box![H]} high`);
+      }
+    }
+    expect(wrong.slice(0, SAID), `${wrong.length} rows of cards with uneven names`).toEqual([]);
   }, READS_FILES_MS);
 });
