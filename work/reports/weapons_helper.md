@@ -2,6 +2,256 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE SWEEP, FOURTH LOT (wh33): knight_lance.ts, spiked_flail.ts, cathedral_of_dawn.ts, stormward_snares.ts
+
+The lead's wh33 of Dec 10, 2026, 10:39 PM MT (a standing row: four weapon files a lot until every weapons file is
+swept); the weapons' builder's four of 10:42 PM. Seed 20261210. Main caf5e0f3. Branch `agent/weapons_helper-sweep`,
+head **c30975a27b88ffd438ad88218204cea9358934ff**: 3 commits over 5443eaa7 (b6df8e79, 3040c51c, c30975a2), 3 new
+files, tests alone; src is as it was (MEASURED: `cmp` of each of the four with its copy taken before the ride,
+four times "same"; `git status --short` empty).
+
+| file | places | tried | caught | stood | held | named as read | ridden against |
+|---|---|---|---|---|---|---|---|
+| knight_lance.ts | 56 | 40 | 36 | 4 | 4 | 0 | 108 files |
+| spiked_flail.ts | 38 | 38 | 30 | 8 | 0 | 8 | 108 files |
+| cathedral_of_dawn.ts | 33 | 33 | 26 | 7 | 3 | 4 | 109 files |
+| stormward_snares.ts | 32 | 32 | 21 | 11 | 8 | 3 | 109 files |
+| all | 159 | 143 | 113 | 30 | 15 | 15 | |
+
+The 108 files: every file of tests/sim/weapons that rides no long loop bed, and iron_snares_ring.test.ts. The 109:
+those and stormward_snares_ring.test.ts. NO FAULT OF THE GAME in this lot.
+
+### What stood, and what holds it now
+
+knight_lance.ts (tests/sim/weapons-sweep/knight-lance-edges.test.ts, 19 tests):
+- l.27 `speed < least` to `<=`: a knight at exactly the couch's least speed keeps the couch. Held, every row.
+- l.77 `times.from * scale` to `/`: a hurried jab's tell and lane stand by the shrunk wind-up. Held, every row.
+- l.78 `times.to * scale` to `/`: a hurried jab's hit ends with the shrunk hit time. Held, every row.
+- l.115 `dist > near` to `>=`: a body exactly at w_lance_far_past_L_evolved takes the whole couched damage. Held.
+- PICK of the file (as the lots before): the hurried cast is a rate no build reaches, laid by hand
+  (attackRateMult = the row's cooldown over cooldown_min_s).
+
+spiked_flail.ts (no file: nothing to hold):
+- l.43, l.44, l.45, l.46 and l.50, `before + turn` / `after + turn` to `-` (five places): `turn` is the ball's
+  number times a whole turn over the balls. The rows hold one ball (turn nought) or two (turn half a circle), the
+  Comet Flail one (comet_flail.ts l.23): half a circle back is the place half a circle on. MEASURED by a throwaway
+  test over 768,000 angles of the rows' own rides (each row, its own period and cooldown_min_s, 8 facings, 4,000
+  ticks): the two places differ by 1.14e-15 at most (in units of the chain), a rounding; the `pass` beat's tick
+  moved in 6 of 384,000 ticks, by the same rounding at the facing's edge. NOT a gap at the counts the game holds.
+  A row of THREE balls or more would make each of the five a gap (the balls' places, the hit's `from`, the `pass`
+  beat's ball): no row holds one. Told to the weapons builder.
+- l.52, `ahead > 0` to `>=` and `then <= 0` to `<`: the arm of a ball that turns against the clock. CLOCKWISE is 1
+  (src/sim/contract/ground.ts l.24) and a tick's turn is more than nought, so `then` is more than `ahead`: with
+  `ahead` nought or more that arm is never true. STATED.
+- l.70, `i < w_flail_rot_stacks_per_hit` to `<=`: one more `addRot` of the same weapon and bonus on the same tick
+  renews the one mark to the same end (frame.ts, addRot, l.1081 to l.1083: "one mark a source"). STATED.
+
+cathedral_of_dawn.ts (tests/sim/weapons-sweep/cathedral-of-dawn-edges.test.ts, 5 tests):
+- l.30 `a.id - b.id` to `+`: the smoke hits in the order of the ids, however the field lists the bodies. Held.
+- l.61 `LEFT * b * step` to `b / step`: the boxes shown are the star's own beams, at a flash and in the tell. Held
+  (two tests). THIS ONE WAS A WRONG PICTURE NO FAST TEST SAW: the shown beams 54.7 degrees apart, the hits 60.
+- l.74 `startAt + 1` to `- 1`: a hurried star's tell stands from the tick after the flash before it. Held (PICK:
+  the hurried rate laid by hand, as above).
+- Named as read: l.57 `b < beams` to `<=` and l.57, l.61 `facing + LEFT * b * step` to `-`: the star closes the
+  circle (6 beams, 60 degrees; held as the file's premise), so a beam more lies on the first and the star turned
+  about is the same star (MEASURED: the clause of l.61, which compares the boxes as a set, is green on the change of
+  l.61's `+`). l.75 `f.now < due` to `<=`: reached on a tick with no flash alone, which is before `due`. STATED.
+
+stormward_snares.ts (tests/sim/weapons-sweep/stormward-snares-edges.test.ts, 11 tests):
+- l.38 `e.hp > 0` to `>= 0`: a body dead and not yet gone draws no return. Held.
+- l.68 `q.id === b.target` to `!==`, `p.id === b.target` to `!==`, `||` to `&&`: the snared foe first, then the
+  nearer to the bolt, then the farther, in each of the six orders the three may be laid in. Held (6 tests).
+- l.75 `e.id === b.target || b.last < 0` to `&&`: where the snared foe died of the snap the chain leaves from the
+  first body the bolt struck. Held.
+- l.100 `b.back > 0` to `>= 0`, l.120 `b.jumps > 0` to `>= 0`: a bolt whose chain is over is kept no longer in the
+  weapon's own list. Held AS BUILT (2 tests): no hit, beat or shape moved under either change; the list did.
+- l.152 `until: b.until - 1` to `+ 1`: the bolt's shown circle says its last tick as its end. Held.
+- Named as read: l.75 `b.last < 0` to `<=` (ids begin at 1); l.103 `b.jumps <= 0` to `<` (a chain with no jump and
+  no return left is never asked for its next); l.155 `b.nextAt >= 0` to `>` (no bolt's next tick is nought). STATED.
+
+### MEASURED
+
+- Each held clause red on its own change and green on the head: `node /tmp/sweep/one.mjs <name> <i> <file>` in a
+  scratch copy: knight_lance 4, 19, 20, 33 red (6, 6, 12, 1 failed), 0 green (19 passed); cathedral_of_dawn 3, 18,
+  26 red (1, 2, 1 failed), 10, 11, 16, 29 green, 0 green (5 passed); stormward_snares 5, 10, 12, 13, 15, 20, 23, 29
+  red (1, 3, 3, 3, 1, 1, 1, 1 failed), 16, 22, 30 green, 0 green (11 passed).
+- `npx vitest run tests/sim/weapons-sweep/` in the real tree: 13 files, 141 tests passed.
+- `npx tsc --noEmit -p tsconfig.json`: tsc=0.
+- `npx vitest run $(cat /tmp/sweep/cand109.txt) tests/sim/weapons-sweep/` on the clean head c30975a2, alone: 122 files,
+  5,154 tests passed, 59 s.
+- Disk: 2,465 MB free at 11:54 PM (`df -m /home/user`), with the scratch copy.
+
+### NOT RUN
+
+The whole `npm test`; `npm run build`; the files of tests/sim/weapons outside the 109 (the long loop beds, the
+`.real` files); any test outside tests/sim/weapons and tests/sim/weapons-sweep.
+
+### The changes, one by one
+
+#### knight_lance.ts
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 24 | `/` to `*` | CAUGHT | 22 | contract3.test.ts |
+| 2 | 25 | `-` to `+` | CAUGHT | 45 | knight_lance_clauses.test.ts |
+| 3 | 25 | `-` to `+` | CAUGHT | 13 | knight_lance_clauses.test.ts |
+| 4 | 27 | `<` to `<=` | STOOD | 58 |  |
+| 5 | 27 | `*` to `/` | CAUGHT | 44 | knight_lance_clauses.test.ts |
+| 6 | 28 | `<` to `<=` | CAUGHT | 13 | knight_lance_clauses.test.ts |
+| 7 | 28 | `-` to `+` | CAUGHT | 14 | knight_lance_clauses.test.ts |
+| 8 | 28 | `*` to `/` | CAUGHT | 14 | knight_lance_clauses.test.ts |
+| 9 | 46 | `+` to `-` | CAUGHT | 14 | knight_lance_clauses.test.ts |
+| 10 | 55 | `>=` to `>` | CAUGHT | 13 | knight_lance_clauses.test.ts |
+| 11 | 55 | `&&` to `\|\|` | CAUGHT | 14 | knight_lance_clauses.test.ts |
+| 12 | 55 | `>=` to `>` | CAUGHT | 13 | knight_lance_clauses.test.ts |
+| 13 | 56 | `&&` to `\|\|` | CAUGHT | 13 | knight_lance_clauses.test.ts |
+| 14 | 56 | `!==` to `===` | CAUGHT | 15 | knight_lance_clauses.test.ts |
+| 15 | 60 | `true` to `false` | CAUGHT | 13 | knight_lance_clauses.test.ts |
+| 16 | 73 | `<` to `<=` | CAUGHT | 13 | knight_lance_clauses.test.ts |
+| 17 | 74 | `true` to `false` | CAUGHT | 14 | knight_lance_clauses.test.ts |
+| 18 | 77 | `+` to `-` | CAUGHT | 32 | contract3.test.ts |
+| 19 | 77 | `*` to `/` | STOOD | 61 |  |
+| 20 | 78 | `*` to `/` | STOOD | 58 |  |
+| 21 | 79 | `!` to `(none)` | CAUGHT | 16 | reads.test.ts |
+| 22 | 83 | `&&` to `\|\|` | CAUGHT | 20 | facing_turned.test.ts |
+| 23 | 89 | `min` to `max` | CAUGHT | 45 | knight_lance.test.ts |
+| 24 | 91 | `+` to `-` | CAUGHT | 13 | knight_lance.test.ts |
+| 25 | 91 | `*` to `/` | CAUGHT | 13 | knight_lance.test.ts |
+| 26 | 92 | `+` to `-` | CAUGHT | 17 | facing_turned.test.ts |
+| 27 | 92 | `*` to `/` | CAUGHT | 16 | facing_turned.test.ts |
+| 28 | 94 | `!` to `(none)` | CAUGHT | 21 | contract3.test.ts |
+| 29 | 106 | `+` to `-` | CAUGHT | 17 | contract3.test.ts |
+| 30 | 108 | `!` to `(none)` | CAUGHT | 17 | contract3.test.ts |
+| 31 | 108 | `&&` to `\|\|` | CAUGHT | 31 | facing_step.test.ts |
+| 32 | 115 | `&&` to `\|\|` | CAUGHT | 45 | knight_lance.test.ts |
+| 33 | 115 | `>` to `>=` | STOOD | 58 |  |
+| 34 | 120 | `&&` to `\|\|` | CAUGHT | 21 | contract3.test.ts |
+| 35 | 120 | `!==` to `===` | CAUGHT | 29 | shape_show.test.ts |
+| 36 | 120 | `true` to `false` | CAUGHT | 17 | shape_show.test.ts |
+| 37 | 123 | `true` to `false` | CAUGHT | 17 | shape_show.test.ts |
+| 38 | 131 | `true` to `false` | CAUGHT | 45 | guard.test.ts |
+| 39 | 135 | `+` to `-` | CAUGHT | 13 | guard.test.ts |
+| 40 | 137 | `>=` to `>` | CAUGHT | 46 | knight_lance_clauses.test.ts |
+
+#### spiked_flail.ts
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 15 | `*` to `/` | CAUGHT | 17 | reads.test.ts |
+| 2 | 15 | `*` to `/` | CAUGHT | 46 | fusions.test.ts |
+| 3 | 15 | `/` to `*` | CAUGHT | 50 | spiked_flail.test.ts |
+| 4 | 22 | `===` to `!==` | CAUGHT | 71 | spiked_flail_clauses.test.ts |
+| 5 | 32 | `+` to `-` | CAUGHT | 15 | spiked_flail_clauses.test.ts |
+| 6 | 35 | `<` to `<=` | CAUGHT | 13 | spiked_flail_clauses.test.ts |
+| 7 | 41 | `<=` to `<` | CAUGHT | 13 | spiked_flail_clauses.test.ts |
+| 8 | 42 | `*` to `/` | CAUGHT | 14 | spiked_flail_clauses.test.ts |
+| 9 | 42 | `/` to `*` | CAUGHT | 14 | spiked_flail_clauses.test.ts |
+| 10 | 43 | `+` to `-` | CAUGHT | 13 | spiked_flail_clauses.test.ts |
+| 11 | 43 | `+` to `-` | STOOD | 59 |  |
+| 12 | 43 | `*` to `/` | CAUGHT | 25 | facing_turned.test.ts |
+| 13 | 44 | `+` to `-` | CAUGHT | 16 | facing_turned.test.ts |
+| 14 | 44 | `+` to `-` | STOOD | 58 |  |
+| 15 | 44 | `*` to `/` | CAUGHT | 19 | facing_turned.test.ts |
+| 16 | 45 | `+` to `-` | CAUGHT | 16 | facing_turned.test.ts |
+| 17 | 45 | `+` to `-` | STOOD | 59 |  |
+| 18 | 45 | `*` to `/` | CAUGHT | 20 | facing_turned.test.ts |
+| 19 | 46 | `+` to `-` | CAUGHT | 17 | facing_turned.test.ts |
+| 20 | 46 | `+` to `-` | STOOD | 60 |  |
+| 21 | 46 | `*` to `/` | CAUGHT | 20 | facing_turned.test.ts |
+| 22 | 50 | `+` to `-` | STOOD | 57 |  |
+| 23 | 50 | `-` to `+` | CAUGHT | 48 | spiked_flail_clauses.test.ts |
+| 24 | 51 | `+` to `-` | CAUGHT | 13 | spiked_flail_clauses.test.ts |
+| 25 | 51 | `-` to `+` | CAUGHT | 13 | spiked_flail_clauses.test.ts |
+| 26 | 52 | `<` to `<=` | CAUGHT | 14 | spiked_flail_clauses.test.ts |
+| 27 | 52 | `&&` to `\|\|` | CAUGHT | 13 | spiked_flail_clauses.test.ts |
+| 28 | 52 | `>=` to `>` | CAUGHT | 14 | spiked_flail_clauses.test.ts |
+| 29 | 52 | `\|\|` to `&&` | CAUGHT | 24 | spiked_flail_clauses.test.ts |
+| 30 | 52 | `>` to `>=` | STOOD | 59 |  |
+| 31 | 52 | `&&` to `\|\|` | CAUGHT | 48 | spiked_flail_clauses.test.ts |
+| 32 | 52 | `<=` to `<` | STOOD | 58 |  |
+| 33 | 56 | `!==` to `===` | CAUGHT | 16 | reads.test.ts |
+| 34 | 56 | `\|\|` to `&&` | CAUGHT | 25 | contract3.test.ts |
+| 35 | 56 | `!` to `(none)` | CAUGHT | 17 | contract3.test.ts |
+| 36 | 57 | `+` to `-` | CAUGHT | 46 | fusions.test.ts |
+| 37 | 68 | `&&` to `\|\|` | CAUGHT | 49 | spiked_flail.test.ts |
+| 38 | 70 | `<` to `<=` | STOOD | 63 |  |
+
+#### cathedral_of_dawn.ts
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 27 | `!` to `(none)` | CAUGHT | 55 | cathedral_of_dawn.test.ts |
+| 2 | 27 | `true` to `false` | CAUGHT | 14 | cathedral_of_dawn.test.ts |
+| 3 | 30 | `-` to `+` | STOOD | 59 |  |
+| 4 | 32 | `true` to `false` | CAUGHT | 51 | cathedral_of_dawn.test.ts |
+| 5 | 32 | `true` to `false` | CAUGHT | 13 | cathedral_of_dawn.test.ts |
+| 6 | 48 | `min` to `max` | CAUGHT | 13 | cathedral_of_dawn.test.ts |
+| 7 | 48 | `max` to `min` | CAUGHT | 13 | cathedral_of_dawn.test.ts |
+| 8 | 49 | `/` to `*` | CAUGHT | 14 | cathedral_of_dawn.test.ts |
+| 9 | 52 | `*` to `/` | CAUGHT | 13 | cathedral_of_dawn.test.ts |
+| 10 | 57 | `<` to `<=` | STOOD | 60 |  |
+| 11 | 57 | `+` to `-` | STOOD | 59 |  |
+| 12 | 57 | `*` to `/` | CAUGHT | 25 | contract3.test.ts |
+| 13 | 57 | `*` to `/` | CAUGHT | 44 | hits_before.test.ts |
+| 14 | 57 | `true` to `false` | CAUGHT | 13 | hits_before.test.ts |
+| 15 | 58 | `false` to `true` | CAUGHT | 13 | hits_before.test.ts |
+| 16 | 61 | `+` to `-` | STOOD | 59 |  |
+| 17 | 61 | `*` to `/` | CAUGHT | 20 | facing_turned.test.ts |
+| 18 | 61 | `*` to `/` | STOOD | 59 |  |
+| 19 | 62 | `+` to `-` | CAUGHT | 21 | facing_turned.test.ts |
+| 20 | 62 | `*` to `/` | CAUGHT | 17 | facing_turned.test.ts |
+| 21 | 62 | `+` to `-` | CAUGHT | 17 | facing_turned.test.ts |
+| 22 | 62 | `*` to `/` | CAUGHT | 17 | facing_turned.test.ts |
+| 23 | 64 | `!` to `(none)` | CAUGHT | 26 | contract3.test.ts |
+| 24 | 74 | `max` to `min` | CAUGHT | 17 | contract3.test.ts |
+| 25 | 74 | `-` to `+` | CAUGHT | 17 | contract3.test.ts |
+| 26 | 74 | `+` to `-` | STOOD | 58 |  |
+| 27 | 75 | `>=` to `>` | CAUGHT | 25 | contract3.test.ts |
+| 28 | 75 | `&&` to `\|\|` | CAUGHT | 16 | contract3.test.ts |
+| 29 | 75 | `<` to `<=` | STOOD | 59 |  |
+| 30 | 75 | `<` to `<=` | CAUGHT | 26 | contract3.test.ts |
+| 31 | 75 | `-` to `+` | CAUGHT | 18 | contract3.test.ts |
+| 32 | 80 | `<` to `<=` | CAUGHT | 17 | contract3.test.ts |
+| 33 | 85 | `true` to `false` | CAUGHT | 51 | cathedral_of_dawn.test.ts |
+
+#### stormward_snares.ts
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 38 | `!==` to `===` | CAUGHT | 41 | stormward_snares.test.ts |
+| 2 | 38 | `&&` to `\|\|` | CAUGHT | 16 | stormward_snares.test.ts |
+| 3 | 38 | `!` to `(none)` | CAUGHT | 19 | stormward_snares.test.ts |
+| 4 | 38 | `&&` to `\|\|` | CAUGHT | 17 | stormward_snares.test.ts |
+| 5 | 38 | `>` to `>=` | STOOD | 73 |  |
+| 6 | 56 | `+` to `-` | CAUGHT | 24 | facing_turned.test.ts |
+| 7 | 58 | `+` to `-` | CAUGHT | 41 | stormward_snares.test.ts |
+| 8 | 67 | `!` to `(none)` | CAUGHT | 11 | stormward_snares.test.ts |
+| 9 | 67 | `&&` to `\|\|` | CAUGHT | 11 | stormward_snares.test.ts |
+| 10 | 68 | `===` to `!==` | STOOD | 58 |  |
+| 11 | 68 | `-` to `+` | CAUGHT | 41 | stormward_snares.test.ts |
+| 12 | 68 | `===` to `!==` | STOOD | 58 |  |
+| 13 | 68 | `\|\|` to `&&` | STOOD | 59 |  |
+| 14 | 75 | `===` to `!==` | CAUGHT | 20 | facing_turned.test.ts |
+| 15 | 75 | `\|\|` to `&&` | STOOD | 59 |  |
+| 16 | 75 | `<` to `<=` | STOOD | 58 |  |
+| 17 | 88 | `===` to `!==` | CAUGHT | 39 | stormward_snares.test.ts |
+| 18 | 90 | `>` to `>=` | CAUGHT | 13 | stormward_snares.test.ts |
+| 19 | 92 | `!` to `(none)` | CAUGHT | 16 | stormward_snares.test.ts |
+| 20 | 100 | `>` to `>=` | STOOD | 58 |  |
+| 21 | 100 | `+` to `-` | CAUGHT | 44 | stormward_snares.test.ts |
+| 22 | 103 | `<=` to `<` | STOOD | 59 |  |
+| 23 | 120 | `>` to `>=` | STOOD | 58 |  |
+| 24 | 120 | `+` to `-` | CAUGHT | 40 | stormward_snares.test.ts |
+| 25 | 126 | `!` to `(none)` | CAUGHT | 17 | stormward_snares.test.ts |
+| 26 | 131 | `*` to `/` | CAUGHT | 14 | stormward_snares.test.ts |
+| 27 | 131 | `/` to `*` | CAUGHT | 14 | stormward_snares.test.ts |
+| 28 | 148 | `<` to `<=` | CAUGHT | 21 | contract3.test.ts |
+| 29 | 152 | `-` to `+` | STOOD | 58 |  |
+| 30 | 155 | `>=` to `>` | STOOD | 66 |  |
+| 31 | 155 | `&&` to `\|\|` | CAUGHT | 40 | stormward_snares.test.ts |
+| 32 | 155 | `>=` to `>` | CAUGHT | 16 | stormward_snares.test.ts |
+
+
 ## THE SWEEP, THIRD LOT (wh32): censer, saints_ray, plague_mire, blight_curse: 124 SMALL CHANGES, 90 CAUGHT, 34 STOOD, 25 HELD, 9 NAMED AS READ; NO FAULT OF THE GAME; ONE HEAD 5443eaa7 OVER 1ecd22fc (written Dec 10, 2026, 10:13 PM MT)
 
 Asked by the lead (wh32, 8:51 PM): "NEXT ROW: the next four weapon files, named by the weapons builder; ask him
