@@ -14,6 +14,7 @@ import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { frameStallPauseS } from '../../src/data/index';
+import { stepHz } from '../../src/sim/index';
 import { flagWords } from '../../src/ui/settings-rows';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { makeCore, quietField, SEED } from './helpers';
@@ -22,6 +23,8 @@ const SWITCH = 'pause_on_focus_loss';
 const [ON] = flagWords();
 /** Longer than the stall by the stall itself: the rules ask a frame longer than it (src/sim/loop/accumulator.ts). */
 const stall = (): number => frameStallPauseS() + frameStallPauseS();
+/** A frame in time: one step of the rules long. */
+const inTime = (): number => [frameStallPauseS()].length / stepHz();
 /** A ride on a field with no foe, one step into the HUD, the player's switch on: nothing stands over it. */
 function riding(): Core {
   const core = makeCore('wide', SEED, quietField);
@@ -57,11 +60,13 @@ describe('a stalled frame under a Pause that stands presses nothing', () => {
     expect(core.ui().selfPause ?? null).toBeNull();
   }, RIDES_LOOP_MS);
 
-  // THE FRAME AFTER THE ONE THAT TOOK RESUME IS SPARED TOO (row O3066; the lead's ruling of Dec 11, 2026, 3:39 AM
-  // MT: "time spent under a Pause, under a screen over the ride or at an end is never told as a stall of the
-  // ride"; tests/app/stall-after-screen.test.ts rides it): this test asked a Pause of that frame until then.
-  // The frame after it began in a running field, and the plan's rule stands for it as written.
-  it('a stall in a field that runs pauses as built: the second frame after the Pause ended, over the line, lays Pause again', () => {
+  // THE FRAMES AFTER THE ONE THAT TOOK RESUME ARE SPARED UNTIL ONE COMES IN TIME (row O3066; the lead's ruling of
+  // Dec 11, 2026, 3:39 AM MT: "time spent under a Pause, under a screen over the ride or at an end is never told
+  // as a stall of the ride"; his bound of 4:17 AM MT: "no stall is told until the field has drawn ONE picture
+  // under the stall length; that picture arms the clock again"; tests/app/stall-after-screen.test.ts rides it):
+  // this test asked a Pause of the first frame after the Resume until then. After a frame in time the plan's
+  // rule stands as written.
+  it('a stall in a field that runs pauses as built: after the Pause ended and one frame came in time, a frame over the line lays Pause again', () => {
     const core = riding();
     core.act('pause');
     core.step();
@@ -69,7 +74,9 @@ describe('a stalled frame under a Pause that stands presses nothing', () => {
     core.frame(stall());
     expect(core.state()!.run.pause).toBeNull();
     core.frame(stall());
-    expect(core.state()!.run.pause, 'the frame whose time was spent under the Pause').toBeNull();
+    expect(core.state()!.run.pause, 'a late frame before the field has drawn one in time').toBeNull();
+    core.frame(inTime());
+    expect(core.state()!.run.pause, 'the frame in time').toBeNull();
     const tick = core.state()!.clock.tick;
     core.frame(stall());
     expect(core.state()!.run.pause).not.toBeNull();
