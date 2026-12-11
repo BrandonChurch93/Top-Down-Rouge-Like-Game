@@ -970,6 +970,13 @@ const MADE = 'made/part.json';
  * own measure and lie in that folder; this script ships each beside its track as kit/<name>.well.png, names it
  * on the track's row and gives the row the mask's own bounds as `well` (where they are not the record's, the
  * record's stay beside them as `well_record`).
+ *
+ * THREE TILES HAVE A SHAPE TOO (KIT 154; the lead's ruling of Dec 10, 2026, 10:57 PM MT: "the row of the tiles
+ * well shape with its slanted corners (well.art, well.art.chosen, well.art.locked) ..., no picture moved"): the
+ * same word on the row, the same file name beside the tile, made by the same script (its head, THE THREE TILES).
+ * A picture laid to cover a tile's well is shown inside the shape and so stays off the rim at the four slanted
+ * corners. The shape's bounds are the row's own `well`, so `well` does not move; a tile has no rim picture
+ * (assets-src/ui-kit/rims/rims.json, `none`, says why by name).
  */
 export const WELLS = 'wells/wells.json';
 export const WELL_FILE = (name) => `kit/${name}.well.png`;

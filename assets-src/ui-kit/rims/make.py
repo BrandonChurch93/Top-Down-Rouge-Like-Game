@@ -98,6 +98,7 @@ NOTE = ('Written by `python3 assets-src/ui-kit/rims/make.py`; never by hand. For
         'tracks that get neither, and why.')
 HOLLOW = 'its well holds px that are not whole: a hollow track, its floor a row of its own; it stays as it is'
 NO_ROOM = 'no room under its rim: the px beside its well are not whole'
+TILE = 'a tile, laid whole and not along a run: its own picture is its rim, and nothing of it is filled by an amount; the shape of its well cuts the picture laid in it'
 
 # What the kit ships for each track with the shape of a well, asked of the kit's own build with no rims.
 ASK = r'''
@@ -106,7 +107,7 @@ const made = m.build(m.ROOT, { rims: {} });
 const out = {};
 for (const [name, row] of Object.entries(made.register.parts)) {
   if (typeof row.well_mask !== 'string' || row.copy_of !== undefined) continue;
-  out[name] = { file: row.file, mask: row.well_mask, caps: row.caps ?? null, turned: row.turned === true,
+  out[name] = { file: row.file, mask: row.well_mask, kind: row.kind, caps: row.caps ?? null, turned: row.turned === true,
     bytes: Buffer.from(made.files.get(row.file)).toString('base64'), mask_bytes: Buffer.from(made.files.get(row.well_mask)).toString('base64') };
 }
 process.stdout.write(JSON.stringify({ faults: made.faults, tracks: out }));
@@ -212,6 +213,11 @@ def make(encoded=True):
             raise SystemExit(f'{name}: {t["mask"]} is {mask.shape[1]} x {mask.shape[0]}, its track {track.shape[1]} x {track.shape[0]}')
         if not np.isin(mask[..., 3], (0, WHOLE)).all():
             raise SystemExit(f'{name}: {t["mask"]} holds px that are neither whole nor clear')
+        if t['kind'] == 'piece' and t['caps'] is None:
+            # A tile with the shape of its well (assets-src/ui-kit/wells/make.py, THE THREE TILES; KIT 154): laid
+            # whole, never along a run, and nothing of it is filled by an amount.
+            none[name] = TILE
+            continue
         if not (isinstance(t['caps'], list) and len(t['caps']) == 2):
             raise SystemExit(f'{name}: a track with the shape of a well and no two ends: no rim is made of it by this script')
         made, why = two(name, lying(track, t['turned']), lying(mask, t['turned']), [int(c) for c in t['caps']])

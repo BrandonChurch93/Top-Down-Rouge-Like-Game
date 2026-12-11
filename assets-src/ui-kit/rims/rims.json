@@ -207,6 +207,9 @@
     }
   },
   "none": {
-    "bar.boss.dread": "its well holds px that are not whole: a hollow track, its floor a row of its own; it stays as it is"
+    "bar.boss.dread": "its well holds px that are not whole: a hollow track, its floor a row of its own; it stays as it is",
+    "well.art": "a tile, laid whole and not along a run: its own picture is its rim, and nothing of it is filled by an amount; the shape of its well cuts the picture laid in it",
+    "well.art.chosen": "a tile, laid whole and not along a run: its own picture is its rim, and nothing of it is filled by an amount; the shape of its well cuts the picture laid in it",
+    "well.art.locked": "a tile, laid whole and not along a run: its own picture is its rim, and nothing of it is filled by an amount; the shape of its well cuts the picture laid in it"
   }
 }

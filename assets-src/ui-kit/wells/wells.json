@@ -1,5 +1,5 @@
 {
-  "note": "Written by `python3 assets-src/ui-kit/wells/make.py`; never by hand. The shape of each track's well as a picture of the track picture's own size, read by the record's own measure (`measure`). `well` and `record_well` are px in from the left, the top, the right and the bottom of the picture as the measure reads it (a `turned` picture lying down); `dropped_px` counts the pixels of the measure's well that are not reached from the middle and are left out, `closed_px` the pixels of holes one row deep that are closed, `cut_px` the pixels of a short outermost row cut from the mask of a track make.py names (see make.py).",
+  "note": "Written by `python3 assets-src/ui-kit/wells/make.py`; never by hand. The shape of each track's well as a picture of the track picture's own size, read by the record's own measure (`measure`). `well` and `record_well` are px in from the left, the top, the right and the bottom of the picture as the measure reads it (a `turned` picture lying down); `dropped_px` counts the pixels of the measure's well that are not reached from the middle and are left out, `closed_px` the pixels of holes one row deep that are closed, `cut_px` the pixels of a short outermost row cut from the mask of a track make.py names (see make.py). A row with `tile` is one of the three tiles make.py names (its head, THE THREE TILES): its shape is the row's own `well` box, the record's, less four straight corners; `measured_well` are the bounds of its floor as the measure reads it, `corners` for each corner the px the tile's outline stands clear along the picture's first row and along its first column, then the px the shape is cut along the box's row and along its column, and `left_out_px` the pixels of the measure's floor the shape leaves out.",
   "measure": {
     "file": "research/round7/compose/compose.py",
     "blob": "a014e7210122e8c5e56dff3b9df29787f8adf28a",
@@ -212,6 +212,183 @@
       "dropped_px": 0,
       "closed_px": 0,
       "cut_px": 0
+    },
+    "well.art": {
+      "file": "wells/well.art.well.png",
+      "sha256": "e9df1aa0415ba0b9c10f48e104116a8388101c2c4d3f7bba99081139ac09dda1",
+      "size": [
+        564,
+        540
+      ],
+      "of": "original/redraw/well.art.normal.png",
+      "of_sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
+      "record_well": [
+        8,
+        8,
+        8,
+        12
+      ],
+      "well": [
+        8,
+        8,
+        8,
+        12
+      ],
+      "tile": true,
+      "measured_well": [
+        7,
+        8,
+        7,
+        12
+      ],
+      "corners": {
+        "upper_left": [
+          25,
+          31,
+          21,
+          25
+        ],
+        "upper_right": [
+          25,
+          31,
+          21,
+          25
+        ],
+        "lower_left": [
+          25,
+          31,
+          23,
+          28
+        ],
+        "lower_right": [
+          25,
+          31,
+          23,
+          28
+        ]
+      },
+      "dropped_px": 0,
+      "closed_px": 0,
+      "cut_px": 0,
+      "left_out_px": 555
+    },
+    "well.art.chosen": {
+      "file": "wells/well.art.chosen.well.png",
+      "sha256": "75497e1710e07ad5e68a2d6430f7973e213c13083847f2642ad8c759893c55ac",
+      "size": [
+        564,
+        540
+      ],
+      "of": "original/redraw/well.art.chosen.png",
+      "of_sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
+      "record_well": [
+        10,
+        13,
+        10,
+        13
+      ],
+      "well": [
+        10,
+        13,
+        10,
+        13
+      ],
+      "tile": true,
+      "measured_well": [
+        10,
+        12,
+        10,
+        13
+      ],
+      "corners": {
+        "upper_left": [
+          26,
+          32,
+          20,
+          25
+        ],
+        "upper_right": [
+          26,
+          32,
+          20,
+          25
+        ],
+        "lower_left": [
+          26,
+          31,
+          21,
+          25
+        ],
+        "lower_right": [
+          25,
+          31,
+          21,
+          25
+        ]
+      },
+      "dropped_px": 0,
+      "closed_px": 0,
+      "cut_px": 0,
+      "left_out_px": 58
+    },
+    "well.art.locked": {
+      "file": "wells/well.art.locked.well.png",
+      "sha256": "b81bef55ecec41fd26ecab9395362563aff1359e851f2ce6125ed3117799bcb7",
+      "size": [
+        564,
+        540
+      ],
+      "of": "original/redraw/well.art.locked.png",
+      "of_sha256": "1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee",
+      "record_well": [
+        10,
+        11,
+        10,
+        13
+      ],
+      "well": [
+        10,
+        11,
+        10,
+        13
+      ],
+      "tile": true,
+      "measured_well": [
+        10,
+        9,
+        10,
+        13
+      ],
+      "corners": {
+        "upper_left": [
+          26,
+          32,
+          22,
+          27
+        ],
+        "upper_right": [
+          26,
+          32,
+          20,
+          25
+        ],
+        "lower_left": [
+          25,
+          31,
+          21,
+          25
+        ],
+        "lower_right": [
+          25,
+          31,
+          20,
+          24
+        ]
+      },
+      "dropped_px": 0,
+      "closed_px": 4,
+      "cut_px": 0,
+      "left_out_px": 1102
     }
   }
 }
