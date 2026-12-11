@@ -780,3 +780,14 @@ describe('the sweep: a box that stands nearly the length off, with a broad pad',
     same(rowsOf(back), rowsOf(on), 'ramps');
   });
 });
+
+describe('the sweep: a joint between the third piece and the fifth, among pieces that join nothing', () => {
+  // Joint: "The ends by number (the piece's number twice; its first end even, its last odd)."
+  it('five bars, the third and the fifth joined by name and the joint taken, the others far off: the two fade from nothing at the joint, the others answer nothing', () => {
+    const five = [run(5, 5, 6, 5), run(5, 6, 6, 6), run(0, 0, 1, 0), run(5, 7, 6, 7), run(1.05, 0, 2, 0)];
+    const e = edgeEnds(five, [], LENGTH, PAD, [{ a: 5, b: 8, taken: true }]);
+    same(rowsOf(e[2]!), [[1 - LENGTH, 1, 1, 0]], 'the third');
+    same(rowsOf(e[4]!), [[0, LENGTH, 0, 1]], 'the fifth');
+    for (const i of [0, 1, 3]) expect(e[i], `${i}`).toEqual({ cut: [], ramps: [] });
+  });
+});
