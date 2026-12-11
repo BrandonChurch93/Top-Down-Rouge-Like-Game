@@ -2,10 +2,11 @@
 """THE LIGHT IN MOTION, STEP BY STEP (rule 28 of the light, tests/world/light/light.test.ts; the lead's fb45 of
 Dec 10, 2026: "no look that moves is listed for a round on stills alone; a film of it, or a strip of it step by
 step in motion, goes with the head").
-  python3 tests/world/light/dev/film-leaf.py <film: light-film.mjs --ways today,plain,eased> [--see <file>] [--films]
+  python3 tests/world/light/dev/film-leaf.py <film: light-film.mjs --ways today,plain,eased> [--see <file>] [--films] [--of <words>]
 One run of steps of one stored ride, one picture a step, three ways: the game as it is, the light as it was before
 rule 28 (the look with its times taken out), the light with rule 28. Every figure on the leaf is counted here from
-the pictures; the record is ../proof/film-leaf.json. --films: the two films beside the leaf (ffmpeg), the three
+the pictures; the record is ../proof/film-leaf.json. --of <words>: a second run of steps beside the first (the words go
+into the names of its leaves, films and record, as `film-leaf, <words>.json`). --films: the two films beside the leaf (ffmpeg), the three
 ways side by side, each the game's own px about the view's middle, at the rules' own speed and at a quarter of it."""
 import json, os, subprocess, sys
 import numpy as np
@@ -13,8 +14,8 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sheet import Page, OUT, NAMES, PAD, W, INK, PAPER, font  # noqa: E402
 
-NAME = 'Dusk Knight - Working - the light in motion step by step, before and after rule 28'
-FILM = 'Dusk Knight - Working - the light in motion, the game as it is, before rule 28 and after'
+NAME0 = 'Dusk Knight - Working - the light in motion step by step, before and after rule 28'
+FILM0 = 'Dusk Knight - Working - the light in motion, the game as it is, before rule 28 and after'
 WAYS = (('today', 'THE GAME AS IT IS (no light)'), ('plain', 'THE LIGHT AS IT WAS, before rule 28'), ('eased', 'THE LIGHT WITH RULE 28'))
 # The leaf's own measures, of no rule of the game: the box about the view's middle the light is read in, the
 # blocks a flash is counted by, the frames of a strip and its crop.
@@ -59,6 +60,8 @@ def main():
     args = sys.argv[1:]
     seen = args[args.index('--see') + 1] if '--see' in args else None
     d = args[0]
+    of = ', ' + args[args.index('--of') + 1] if '--of' in args else ''
+    NAME, FILM = NAME0 + of, FILM0 + of
     facts = json.load(open(os.path.join(d, 'FACTS.json')))
     Wp, Hp = facts['width'], facts['height']
     steps = [f['step'] for f in facts['ways']['eased']['frames']]
@@ -113,9 +116,10 @@ def main():
     if swing is not None: starts.append(('A SWING OF THE SWORD, from the step before it is live (does rule 28 dull it?)', max(0, min(swing - 1, n - STRIP))))
     record = {'made': 'python3 tests/world/light/dev/film-leaf.py ' + ' '.join(args), 'film': facts['made'], 'ride': facts['ride'], 'steps': [steps[0], steps[-1]], 'window': [Wp, Hp],
               'drawing': facts['drawing'], 'box': [bx, by, BOX, BOX], 'blockPx': BLOCK, 'measures': measures,
+              'whatTheLightAddsToTheBoxMeanStepByStep': {k: [round(float(q), 4) for q in adds[k]] for k in adds}, 'lightsStepByStep': [f['lights'] for f in frames],
               'swingsOfTheSword': hits, 'strips': [{'what': t, 'steps': [steps[s], steps[s + STRIP - 1]]} for t, s in starts],
               'label': 'MEASURED on these pictures: one run of steps, one window, software drawing, JPEG pictures. Relative luminance by the web guide\'s formula.', 'pages': []}
-    page = Page('Dusk Knight, working: the light in motion, step by step, before and after rule 28 (the light and the grade, P6)')
+    page = Page(f'Dusk Knight, working: the light in motion, step by step, before and after rule 28{of} (the light and the grade, P6)')
     m = measures
     page.text(f"A still cannot show a light that flashes. One picture a step of the rules, {n} steps ({n / hz:.1f} s) of the stored ride {facts['ride']} played as stored, steps {steps[0]} to {steps[-1]}; "
               f"{NAMES[facts['window']]} {Wp}x{Hp}, drawn by {facts['drawing']}; one light lays them one after the other, as a game in play does. THREE WAYS of the same steps: the game as it is; "
@@ -134,12 +138,12 @@ def main():
     cx, cy = (Wp - CROP) // 2, (Hp - CROP) // 2
     f16, f14 = font(16, True), font(14)
     for old in os.listdir(OUT):
-        if old.startswith(NAME) or (('--films' in args) and old.startswith(FILM)): os.remove(os.path.join(OUT, old))
+        if old.startswith(NAME + ', leaf ') or old.startswith(NAME + ' - ') or (('--films' in args) and old.startswith(FILM + ', at ')): os.remove(os.path.join(OUT, old))
     for at, (title, s) in enumerate(starts):
         if at == PAGE_ONE:
             # the leaf's second page: the strips left, the chart and what was seen
             page.save(NAME + ', leaf 1 of 2', record)
-            page = Page('Dusk Knight, working: the light in motion, step by step, before and after rule 28, leaf 2 of 2 (the light and the grade, P6)')
+            page = Page(f'Dusk Knight, working: the light in motion, step by step, before and after rule 28{of}, leaf 2 of 2 (the light and the grade, P6)')
         page.text(f'{title}: steps {steps[s]} to {steps[s + STRIP - 1]}, left to right; each crop {CROP} px of the game about the view\'s middle, shown at {cell} px.', 18, True)
         for k, said in WAYS:
             page.dr.text((PAD, page.y), said, font=f16, fill=INK)
@@ -203,8 +207,8 @@ def main():
             print(os.path.basename(out), os.path.getsize(out))
         for f in os.listdir(tmp): os.remove(os.path.join(tmp, f))
         os.rmdir(tmp)
-    json.dump(record, open(os.path.join(OUT, 'film-leaf.json'), 'w'), indent=1)
-    open(os.path.join(OUT, 'film-leaf.json'), 'a').write('\n')
+    json.dump(record, open(os.path.join(OUT, f'film-leaf{of}.json'), 'w'), indent=1)
+    open(os.path.join(OUT, f'film-leaf{of}.json'), 'a').write('\n')
 
 
 if __name__ == '__main__':
