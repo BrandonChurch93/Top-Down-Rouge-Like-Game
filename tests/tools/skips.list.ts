@@ -386,6 +386,15 @@
 // O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
 // as its tool writes it, leads the round after and takes the mark and the row out.
 //
+// ADDED (Dec 10, 2026, screens helper 2, by the lead's rule R47): 1 place new, the expected fail of
+// tests/ui/binders/prompt-and-head-in-box.test.ts (floor reader 3's red of the keeper's row O2659, merged under
+// his 292d4e79): twelve carried prompts stand with the head dimmed under them higher than the design box; the
+// cure is a lower composed prompt in files of the planning's own, asked of the lead. The owner of the cure takes
+// the mark and the row out in the sha of the cure.
+// TAKEN OUT (Dec 10, 2026, screens helper 2, in the sha of the cure of O2659): that mark and its row. ADDED in the
+// same hand-in: 1 place new, a clause of tests/ui/carry.test.ts skipped where research/ is not checked out (the
+// planning's file under a copy that stands in place).
+//
 // ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o2870 over the scaffold builder's 249cff96, by the
 // lead's fr8r191 and fr8r192 and the keeper's rows O2870 and O3033): 2 places new. (1) The `it.fails` of
 // tests/app/old-tab-pause.test.ts, row O2870, the Pause of a page that lost the profile to another page: LEAVE
@@ -505,6 +514,7 @@ export const KEPT = [
   { file: 'tests/tools/pre-push-fixture/ride.test.ts', how: 'it.skip', name: 'rides on every host (skipped where the fixture is asked to play an unfit host)', owner: 'tools_builder', lifts: 'none: the fixture of tools/pre-push.mjs, skipped only where tests/tools/pre-push.test.ts asks it to play an unfit host' },
   { file: 'tests/tools/review.test.ts', how: 'it.skipIf', name: 'reads the cut of the repo\'s own kit pieces (needs ${lib.KIT_PARTS}/ in the clone; skipped without it)', owner: 'tools_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/binders/chest-lesson.test.ts', how: 'it.skip', name: 'THE RECORD equals its source: the plates as the planning composed them, by src/ui/carry-first-chest-lesson.mjs --check (skipped where the source is not on hand)', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
+  { file: 'tests/ui/binders/g2-hand-names-made.test.ts', how: 'it.skipIf', name: 'is what the planning\\\'s type scale gives now: the maker\\\'s own --check, where python3 answers with the planning\\\'s composer', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title (python3 with the planning\'s composer checked out and Pillow, uharfbuzz and fontTools)' },
   { file: 'tests/ui/binders/hud-figures.test.ts', how: 'it.fails', name: 'OWED: a level of three digits, gold and kills of six are never wider than their boxes', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/land_view-panel.test.ts', how: 'it.skipIf', name: 'the made table of the rules\\\' figures is what the planning\\\'s module gives now: the maker\\\'s own --check, where python3 answers with the planning\\\'s composer', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title (python3 with the planning\'s composer checked out and Pillow, uharfbuzz and fontTools)' },
   { file: 'tests/ui/binders/results-figures.test.ts', how: 'it.fails', name: 'OWED: KILLS of five digits is never wider than its box at the largest Text size', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
@@ -518,6 +528,7 @@ export const KEPT = [
   { file: 'tests/ui/carry-screen.test.ts', how: 'it.skip', name: 'every copy equals its source (skipped where neither research/ nor the commit is on hand)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'every copy equals its source: the planning\\\'s in research/round7/compose/layouts, a copy named not approved in pipeline/compose/layouts (skipped where research/ is not checked out)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'where both sources hold a file of one name the planning\\\'s is the copy (skipped where research/ is not checked out)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
+  { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'under a copy that stands in place the planning\\\'s file is in its source, and its bytes are not the copy\\\'s: the carry lays the copy and changes no file of the planning (skipped where research/ is not checked out)', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'the carry writes nothing under pipeline/compose/, research/, references/, game-plan/ or prompts/: a whole carry into a folder aside leaves them as they were (skipped where there is no commit to compare with)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/clear-in-strip.test.ts', how: 'it.fails', name: 'EXPECTED FAIL: under a boss that is no lord the clear\\\'s block ends no lower than the strip the rules and the camera hold', owner: 'screens_helper_3', lifts: 'the keeper\\\'s row O1992: the sha that lays the clear in its strip or tells the rules a strip for it (src/ui/hud-top.ts at barKindOf: on Brandon\\\'s list)' },
   { file: 'tests/ui/frame-faces.test.ts', how: 'it.skipIf', name: 'the carried table is what the script reads from the kit\\\'s own pictures', owner: 'screens_helper_3', lifts: 'none: a bound of the host (the test rides where python3 with Pillow answers; tests/ui/frame-faces.py reads the pictures of the kit; the row was owed by the hand-in that brought the test and is laid by the lead over the second cut of T61, Dec 8, 2026)' },

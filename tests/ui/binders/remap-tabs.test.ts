@@ -29,7 +29,7 @@ import { BUILT, CONTROL, DEVICES, bind, deviceOn, keysOn, press, promptsOn, rows
 import type { Device, RemapView } from '../../../src/ui/binders/remap_keys';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
-import { carried, laps, pressable, uncontrolled, FAMILIES, TEXT_SIZES } from './g2-kit';
+import { carried, laps, pressable, ruled, uncontrolled, FAMILIES, TEXT_SIZES } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 const SCREEN = screens[0];
@@ -141,7 +141,7 @@ describe('Remap keys by what is attached (GAME-PLAN-settings.md l.309)', () => {
     expect(untold.device).toBe(KEYBOARD);
     for (const { family, size } of WINDOWS) {
       const of = opening(family, size);
-      expect(uncontrolled(shown(of, untold)), of.name).toEqual(of.file.elements);
+      expect(uncontrolled(shown(of, untold)), of.name).toEqual(ruled(of.file.elements));
     }
   });
 

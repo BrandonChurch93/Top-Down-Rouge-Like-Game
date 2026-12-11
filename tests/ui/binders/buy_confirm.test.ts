@@ -17,6 +17,7 @@ import { FOUND_TAB, LORD_TAB, newSaveView as newStore } from '../../../src/ui/bi
 import { newSaveView as newForge, rankOf } from '../../../src/ui/binders/upgrades';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { DEED, INTO } from '../../../src/ui/binders/g2/deeds';
+import { inPlace } from '../../../src/ui/carry-screen.mjs';
 import { artOn, artsTold, pressable, unanswered } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -24,7 +25,9 @@ vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 /** The planning's files: the build's own moments (BUILT in the name) are read apart, from where they are laid. */
 const FILES = carried('buy_confirm').filter((f) => !f.moment.endsWith(BUILT));
-const LAID = laid('buy_confirm');
+/** The build's moments that stand in place of a planning's (CARRY.json `inPlace`; row O2659): carried under the planning's name, so read with FILES, never as a moment of their own. */
+const STOOD = Object.values(inPlace('buy_confirm') as Record<string, string>);
+const LAID = laid('buy_confirm').filter((f) => !STOOD.includes(f.moment));
 const HELD = [...new Set(LAID.map((f) => f.moment))];
 const MOMENTS = [...new Set(FILES.map((f) => f.moment))];
 const UP = 'menu.upgrades.';
