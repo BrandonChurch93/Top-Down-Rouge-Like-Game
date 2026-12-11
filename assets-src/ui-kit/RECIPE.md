@@ -24,6 +24,30 @@ THE WORDS OF THE CALL, as they stand (KIT 165's words of the note's second take,
 
 HOW THE TAKE IS JUDGED BEFORE IT IS LAID: the ground first (the px of the take's border: how flat, how blue); then by `redrawn/make.py` as every plate with a short run (its proportions against the picture passed in within the test's 0.1; laid on the record's block for block, the test's floors 0.9 of shape and 40 of colour); NO HOLE (the test's new clause: no px under half alpha shut in by the plate); then by eye on the game's own stills, old beside new.
 
+### KIT 166, after the call (written 2:53 PM MT by the clock, Dec 11, 2026): the take as it came, MEASURED, and what is done to it. THE NOTE'S PLATE IS LAID
+
+ONE CALL, ONE TAKE, KEPT. 2:32 PM MT, `gpt_image_2_6_flare`, no `background` asked, `9:16` asked, one picture passed in (768 x 1392, whole; sha256 `a004bef87864974fcd4c76fca18d531f13d7095f7c1919891d6c07bfd34f2da0`; made under /tmp of KIT 165's picture and the ground, not kept).
+
+`assets-src/ui-kit/original/takes/plate_note_t5.png`: 932 x 1688, RGB with no alpha (WHOLE in every px), 1,129,040 B, sha256 `8c4e125aa0f9a69548bcb5b35133817fd5d307f6a61ae7f2ec7e66c7cfed737f`. Its bytes hold `caBX` and `gpt-image` (read). The tool's file as it came, untouched.
+
+READ ON IT BEFORE IT WAS LAID (MEASURED by `redrawn/make.py`, its index row `cut_free`, and by a probe of mine where said):
+- THE GROUND: the middle value of its outermost ring is [1, 2, 252], within 24 of the plan's [0, 0, 255] on every channel. (STATED, my probe: over the px of the ground the three channels stand within 3 of that at one deviation; the ring's blue runs 244 to 254.)
+- CUT FREE: 613,199 px of the ground cleared, all joined to the border; 9,380 px of the edge given an alpha between and their colour unmixed. Its box [117, 115, 815, 1562]: 698 x 1447. (STATED, my probe on the cut take: of the px drawn, 0 hold more blue than the greater of their red and green.)
+- NO HOLE: the test's clause (0 px under half alpha shut in by the plate on the shipped file) holds; it is the clause three of KIT 165's four takes would have failed.
+- ITS PROPORTIONS: 1.005 of the picture passed in (the test's bound 0.1 of one).
+- LAID ON THE RECORD'S, block for block: shape 0.9935 (floor 0.9), colour 2.61 of 255 (bound 40).
+- ITS COLOURS, by one line a channel found twice: red x 0.9549 + 0.92, green x 0.9109 + 5.19, blue x 0.8001 + 7.57; off the record by 4.83 before and 2.68 after. (STATED, my probe: the face's mean [36.2, 28.9, 20.0], the record's [36.6, 28.9, 20.1].)
+
+MADE: `assets-src/ui-kit/redrawn/plate.note.png` and, byte for byte, `public/assets/ui/kit/plate.note.png`: 191 x 395 (the record's 1066 x 150), caps [74, 53], clear_from [16, 16], run 64, 55,777 B (128,994 before), sha256 `9c88dee87f306544a4158e22f0abefa3ca22a63ce19b29e5d4bcc6135c8f2ba0`.
+
+WHAT IT COSTS, MEASURED by the makers: the pack 277 files, 30,216,450 B (30,288,155 before); the base table 134 files, 62,509,176 B loaded (62,846,996 before: 337,820 B fewer, which is 1066 x 150 x 4 less 191 x 395 x 4); `node src/app/doorways/picture-memory.mjs --check`: peak 296.5 MB of 300 (296.9 before). `node pipeline/art/ui_kit.trim.mjs --check`: 13 painted again larger, the largest drawn at 1.0000 times its cut in a judged window; no box moved, whole.
+
+SEEN BY EYE on the game's own stills, old beside new (the sheet, made by `assets-src/ui-kit/proof_note_plate.py`, which proves the stills differ before it writes): at Text size 150 on the upright phone the record's rim is soft, with a pink fringe along its outer edge at the chamfer; the new rim is sharp, of the same breadth, and the fringe is gone. In the small draws (the computer, 0.36 times the made size) the rim reads as it did. The face is the record's colour, flat, with no hole. The script's count: 8 pairs of stills of `import_save/focus_cancel` shown, each differing in the plate's place and in 0 px outside it; 24 more pairs counted and not shown (`import_save/preview_valid`, `refund_confirm/refund_with_saved_run`, `chest/chest_overflow`), 0 px outside the plate's places in any.
+
+`proof/Dusk Knight - Working look - the plate of a note on the Import Save screen, before and after in the four windows, 100 and 400 percent, not approved - 4876x3811.webp` (1,143,314 B). A WORKING LOOK: Brandon has not seen it.
+
+WITH THIS THE THREE LONG PLATES OF O1401 ARE PAINTED AGAIN. What the method is good for beyond the note: any plate with a flat dark face whose take the tool would tear (a row of `REDRAW_HOW`, the ground a colour the record's plate does not come near).
+
 ## KIT 165, THREE LONG PLATES PAINTED AGAIN AT THEIR WIDEST JUDGED DRAW WITH A SHORT RUN: THE PARCHMENT STRIP, THE TALL DARK PILL, THE NOTE'S PLATE (the keeper's row O1401 again; the words of the calls, written 12:51 PM MT by the clock, Dec 11, 2026, BEFORE any call of this section); WORKING PICTURES, NOT APPROVED
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
