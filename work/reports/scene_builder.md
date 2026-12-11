@@ -5,6 +5,22 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## MAIN 567ee9a4 (THE FIFTH) MERGED UNDER agent/scene-dead (the lead's sc215, sc218; written Friday Dec 11, 2026, 5:44 AM MT)
+
+MERGE 3bcad7c61ab963e4cf369703484cfcfef6ef077c: ONE merge of main 567ee9a466656a93f6da0c69238ac5473a6f54e5 under 530db9a9ee92e91b0ddfba204cc60892c94d81d7 (R164). No knot: git merged src/scenes/level/model.ts alone; no file mended by hand.
+
+MEASURED at the merge:
+- tsc 0.
+- The three join files (tests/world/bodies/big/carried-death-scene.test.ts, tests/world/bodies/big/death-in-opening.test.ts, tests/world/floors/giant-chest-after-fall.test.ts): 3 files passed, 115 tests passed. Before the merge: 11 failed (6, 4, 1).
+- `node tools/skips.mjs --check`: PASS, exit 0, 168 rows. Before the merge: red, 1 listed and gone.
+- Whole set (tests/scenes, 3 effects files, the readers of SceneModel outside tests/scenes: 49 test files now, 42 before): 339 files passed, 2 skipped, 0 failed; 2281 tests passed, 2 expected fail, 17 skipped, 0 failed.
+- tests/world/marks/paint-cut.test.ts, tests/sim/contract/world-line-walls.test.ts, tests/sim/contract/world-paint-cut.test.ts: 130 of 130.
+- Disk: 2648 MB free before the fetch and the merge, 2390 after.
+- NOT RUN: the whole test list, the pipeline, the packer, paint (narrowed seat).
+- MANIFEST and the stored rides: as main holds them (0 paths under src/data, replays, parts, public differ from main); this line moves none and stores none. Pictures: none.
+
+agent/scene-first-boxes (O3080) is NOT merged here and has no main under it yet; it waits on the still of O3094.
+
 ## R164 (O722's open half): a boss in its stronger form says the further picture; sc211's answers; the skips check (Dec 11, 2026, 4:11 AM MT, clock read)
 
 Stands on main caf5e0f39584da7758476ae93e2bed3e05424660 (merged under at 1b9dfa0c), over 96a69227533bf1933673b3b8afc1092360a77cfe. RED 72032eded and CURE 68b4e47d3 (short ids; the full ids in the mail), on agent/scene-dead. Taken by my own pick under the lead's sc213 (Dec 11, 3:47 AM MT), named to the keeper 3:51 AM MT.
