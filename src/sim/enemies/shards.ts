@@ -7,7 +7,7 @@
 import { firstHit, solidsOf, stopsShot } from '../contract/index';
 import type { AnyShape, Ctx, Enemy, Hazard, Solid, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
-import { enemyCardNumber, landRuleCarriersOf } from '../../data/index';
+import { enemyCardNumber, landRuleCarriersOf, rosters } from '../../data/index';
 import type { LandRuleCarrierRule } from '../../data/index';
 import { measure, radians } from './bodies';
 import type { Host, LandRule, RuleEnd } from './frame';
@@ -44,11 +44,20 @@ const SIDES: readonly number[] = [0, -1, 1];
  */
 export const SHARD_GIANTS: readonly string[] = landRuleCarriersOf(SHARD_RULE as LandRuleCarrierRule).giants.map((giant) => giant.name);
 
+/** The behaviour whose attack is its body's own death, by the roster's word of a body (l.287, "Lit Fuse, Sapper"). */
+const OWN_DEATH_ROLE = 'Sapper';
 /**
  * The carriers whose attack is their own death (l.572, "Shatter Wisp's actual Lit Fuse centre"; l.287, the
  * Sapper dies of its live blast): their three are laid with no living source and stand their whole tell.
+ * Asked of the data and typed by no name (the first brief; tests/sim/enemies/carriers-by-name-la4-la5.test.ts):
+ * those of the rule's carriers whose roster body has that behaviour. A LENT LINE (the lords' builder's yes of
+ * Dec 11, 2026, to the enemies' builder, at the join of the pipeline builder's swap of the carriers with his
+ * own cure of Dec 10): the list is the one name it was, held to the letter by
+ * tests/sim/enemies/own-death-by-data.test.ts; tests/sim/enemies/shards-death.test.ts holds both sides of
+ * what it does (the Wisp's three stand; a Stalker's and a Javelineer's are spent with their body).
  */
-const OWN_DEATH: readonly string[] = ['Shatter Wisp'];
+export const OWN_DEATH: readonly string[] = SHARD_CARRIERS.filter((name) =>
+  rosters.some((land) => land.bodies.some((body) => body.name === name && body.fields['Behaviour']?.raw === OWN_DEATH_ROLE)));
 
 /**
  * True for a body that carries the rule: one of the three, as a regular or an elite (l.517; l.579); of the
