@@ -45,7 +45,14 @@ O2928, THE CHIPS' THREE ROWS AT THE MIDDLE TEXT SIZE (my own row of piece 18's N
  - MY OWN EXPECTS MOVED (two, both mine): tests/ui/own-words.test.ts and tests/ui/binders/codex_armoury.test.ts held the Armoury's binder to the carried row; they take the row `rested` now.
  - SEEN on the built page (WORKING PICTURE): sheet "Dusk Knight - chip rows at rest on the phones at Text 125, before and after, piece 19 over main 57b00891.jpg" (the script proves each pair differs: 33,397, 34,945 and 38,879 of 247,590 pixels), mailed, not committed.
 
-MEASURES: the second whole run's figures follow in a record-only commit, under this line.
+MEASURES OF THE SECOND WHOLE RUN (written 10:18 PM MT from its logs). MEASURED alone on ad53be4344b717ead8059ad5f93e75edb41f2dcb (the code of this piece; the commit after it holds this record only), 9:28:43 to 10:17:35 PM MT; beside it nothing was run, built or committed: files were read and four mails written (floor readers 9, 1, 3 and 9).
+ - node tools/plan-values.mjs --check exit 0; tsc --noEmit exit 0; npm run build exit 0; node tools/skips.mjs --check exit 0.
+ - my own files, 33: 33 passed; 580 tests passed, 2 expected fail.
+ - tests/ui and tests/app whole: 640 files, 639 passed, 1 skipped, 0 failed; 7,565 tests passed, 42 expected fail, 6 skipped, 2 todo, 0 failed.
+ - tests/tools: 41 files, 752 passed.
+ - NOT RUN: tests/bots, capture, config.test.ts, core, data, doorways, engine-math.test.ts, mode.test.ts, no-clock.test.ts, packs, page, rng.test.ts, scene.test.ts, scenes, sim, sound, time.test.ts, window.test.ts, world, lands; no ride of the page but the one of O2912 named above; Text 125 and 150 on the built page beyond the three rows of the chips' sheet.
+ - MANIFEST.json not moved; no stored ride touched; src/ui/layouts byte for byte the carry's. Free disk 1,642 MB before, 1,637 MB after.
+ - FILES OUTSIDE MY OWN: src/ui/strip-words.ts (lent; l.1500 to 1503 `moving`, `seen`; l.1592 to 1603 `under`; l.2081 to 2088 and l.2126 to 2133 the rooms); src/ui/compose.ts by the app builder's yes of 7:57 PM MT (l.1484 to 1487, l.1870, l.2003 to 2004, l.2006 to 2014, l.2115 to 2116); tests/ui/list-words-follow.test.ts, tests/ui/choice-badge-name.test.ts and tests/ui/chips-rest-word.test.ts are floor reader 1's, written for these rows at my yes (the first given a beforeAll, said to him 9:28 PM MT).
 
 ## Dec 10, 2026, 7:04 PM MT: PIECE 18: THE APP BUILDER'S LOT sa68, LISTS, CHIPS AND THE CUT (over piece 17, a6373480f8ef496571260a0b1c68de274d82a836; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
 
