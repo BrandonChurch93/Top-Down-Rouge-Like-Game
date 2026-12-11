@@ -269,6 +269,32 @@ function windowCases(p: At): void {
     show(bed.state, whole, 0, part(first.x0 - hair - whole.x0, first.y0 - hair - whole.y0));
     expect(begins(bed, p.heading)).toBe(true);
   }, LIMIT_MS);
+
+  // The case above lays a part from the window's upper left, so that its right side and its foot alone come
+  // near a shape. A part along the window's right side, or along its foot, comes near with its LEFT side or
+  // its top (a sweep of small changes over the hand, Dec 10, 2026: the paint's outset on those two sides
+  // was held by no case). It lies over the paint alone, half the outset past the shape that hurts.
+  it('a part of the HUD along the window\'s right side, or along its foot, lies over the paint alone of the shape nearest it: no tell begins; a hair clear of the paint, it begins', () => {
+    const hurt = toldOf(p);
+    for (const side of ['x1', 'y1'] as const) {
+      const bed = set(p);
+      const hair = bed.e.radius;
+      // The shape that hurts farthest that way, and the window wide enough for a part a hair clear of its paint.
+      const far = Math.max(...hurt.map((b) => b[side]));
+      const clear = far + PAINT + hair;
+      const whole = sideAt(open(bed), side, Math.max(open(bed)[side], clear + hair));
+      // The part: from `from` on the ground to the window's side, the whole window across.
+      const part = (from: number): HudRect[] => [side === 'x1'
+        ? { part: 'weapons', x: from - whole.x0, y: 0, w: whole.x1 - from, h: whole.y1 - whole.y0 }
+        : { part: 'weapons', x: 0, y: from - whole.y0, w: whole.x1 - whole.x0, h: whole.y1 - from }];
+      show(bed.state, whole, 0, part(far + half(PAINT)));
+      expect(begins(bed, p.heading), `the side ${side}: the card does not begin`).toBe(false);
+      expect(hurts(bed, p.heading), `the side ${side}`).toEqual([]);
+      expect(bed.held, 'no place of the land\'s count is taken').toBe(false);
+      show(bed.state, whole, 0, part(clear));
+      expect(begins(bed, p.heading), `the side ${side}: a hair clear of the paint it begins`).toBe(true);
+    }
+  }, LIMIT_MS);
 }
 
 describe('a card of a named elite begins only with its whole painted shape in the window, clear of the top strip and of the HUD\'s parts over the field (ENEMIES-behaviours.md l.37; O925)', () => {

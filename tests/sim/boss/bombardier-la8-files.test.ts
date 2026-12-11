@@ -234,4 +234,135 @@ describe('the Smoke-Chain Bearer\'s called Acolytes come as a file (LA8-dawnreac
       else expect(wordOf(b)).toEqual({ id: Number.MAX_SAFE_INTEGER - bodies[0]!.id, x: files[0]!.x, y: files[0]!.y });
     });
   });
+
+  // What follows was found by turning lines of fileMarks and fileWord (the sweep of Dec 10, 2026): the kit's
+  // first mark leads in down one axis of the floor, and every scene above asked that one axis alone.
+
+  /** The compass's order on the floor, y growing southward: north, east, south, west (bombardier-la8.ts, wayIn: "the first of the compass's order"). */
+  const COMPASS: Vec[] = [{ x: 0, y: -1 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }];
+  /** The axis that leads in at a place: of the compass's four the one most toward the middle, the first of them where two are as near. */
+  const inAt = (f: F, at: Vec): Vec => {
+    const m = middle(f);
+    const toward = (o: Vec): number => (m.x - at.x) * o.x + (m.y - at.y) * o.y;
+    const most = Math.max(...COMPASS.map(toward));
+    return COMPASS.find((o) => toward(o) === most)!;
+  };
+
+  it('a file leads in down whichever axis its mark stands on, each next place the card\'s spacing behind the first against that axis; on a diagonal of the ring, where two axes are as near, the first of the compass\'s order', () => {
+    const f = bearer();
+    rideTo(f, middle(f));
+    const m = middle(f);
+    const far = clearance(f) + clearance(f);
+    const ways: Vec[] = [];
+    // Round the middle: the four axes and the four diagonals between them.
+    for (const a of COMPASS) {
+      for (const b of [{ x: [].length, y: [].length }, { x: -a.y, y: a.x }]) {
+        const mark = { x: m.x + (a.x + b.x) * far, y: m.y + (a.y + b.y) * far };
+        const way = inAt(f, mark);
+        const { out, files } = ask(f, [mark], CAP);
+        expect(files, `${mark.x} ${mark.y}`).toHaveLength([mark].length);
+        expect({ x: files[0]!.x, y: files[0]!.y }, `${mark.x} ${mark.y}`).toEqual(way);
+        expect(files[0]!.places.length).toBeGreaterThan([mark].length);
+        files[0]!.places.forEach((p, k) => {
+          expect(p.x, `${mark.x} ${mark.y} ${k}`).toBeCloseTo(mark.x - way.x * card(f).gapL * k);
+          expect(p.y, `${mark.x} ${mark.y} ${k}`).toBeCloseTo(mark.y - way.y * card(f).gapL * k);
+        });
+        expect(out).toEqual(files[0]!.places);
+        ways.push(way);
+      }
+    }
+    // Each of the four axes is asked: no one of them stands for the others.
+    for (const o of COMPASS) expect(ways).toContainEqual(o);
+    // A diagonal's two axes: the tie is met, and the later of the compass's order is not taken.
+    const tie = { x: m.x - far, y: m.y + far };
+    expect((m.x - tie.x) * COMPASS[1]!.x).toBe((m.y - tie.y) * COMPASS[0]!.y);
+    expect(ask(f, [tie], CAP).files[0]).toMatchObject(COMPASS[0]!);
+  });
+
+  it('a first place at the helpers\' clearance itself heads a file ("at least"), and a mark the knight stands level with, not ahead of, heads none', () => {
+    const f = bearer();
+    const m = middle(f);
+    const clear = clearance(f);
+    // The knight in the middle, the mark the clearance from him down the axis that leads in.
+    rideTo(f, m);
+    const edge = { x: m.x - clear, y: m.y };
+    expect(dist(edge, f.state.rider.pos)).toBe(clear);
+    const one = ask(f, [edge], [edge].length);
+    expect(one.out).toEqual([edge]);
+    expect(one.files).toHaveLength([edge].length);
+    // The knight west of the middle; a mark level with him on the axis that leads in there, well clear of him to the side.
+    const side = clear + clear / [edge, edge].length;
+    rideTo(f, { x: m.x - clear - clear, y: m.y });
+    const at = f.state.rider.pos;
+    const level = { x: at.x, y: at.y + side };
+    expect(inAt(f, level)).toEqual(COMPASS[1]);
+    expect(dist(level, at)).toBeGreaterThan(clear);
+    const none = ask(f, [level], CAP);
+    expect(none.out).toBeNull();
+    expect(none.files).toEqual([]);
+    // The control: the same mark a little farther out, the knight now ahead of it, heads a file.
+    const behind = { x: level.x - clear / [edge, edge].length, y: level.y };
+    expect(inAt(f, behind)).toEqual(COMPASS[1]);
+    expect(ask(f, [behind], CAP).files).toHaveLength([behind].length);
+  });
+
+  it('the marks that can head no file take what room the files leave, in the kit\'s order, and no more', () => {
+    const f = bearer();
+    const m = middle(f);
+    rideTo(f, m);
+    const clear = clearance(f);
+    const most = card(f).most;
+    const good = { x: m.x - clear - clear, y: m.y };
+    // Two marks nearer the knight than the clearance: neither heads a file.
+    const near = [{ x: m.x + clear / [m, m].length, y: m.y }, { x: m.x, y: m.y + clear / [m, m].length }];
+    const { out, files } = ask(f, [good, ...near], most + [good].length);
+    expect(files).toHaveLength([good].length);
+    expect(files[0]!.places).toHaveLength(most);
+    // One place of the room is left: the first of the two takes it, the second gets none.
+    expect(out).toEqual([...files[0]!.places, near[0]]);
+  });
+
+  it('with no ring there is no wall to lead in through: no marks of the signature\'s, no file', () => {
+    const marks = kitMarks();
+    const f = bearer();
+    rideTo(f, middle(f));
+    expect(ask(f, marks, CAP).files.length).toBeGreaterThan([].length);
+    f.fight.ring = null;
+    const { out, files } = ask(f, marks, CAP);
+    expect(out).toBeNull();
+    expect(files).toEqual([]);
+  });
+
+  it('the word is given by the place itself, both of its numbers: on a file down either axis a helper on a place has the word, and one level with the file on no place of it has none', () => {
+    const f = bearer();
+    const m = middle(f);
+    rideTo(f, m);
+    const far = clearance(f) + clearance(f);
+    for (const a of COMPASS) {
+      const mark = { x: m.x + a.x * far, y: m.y + a.y * far };
+      const { files } = ask(f, [mark], CAP);
+      const file = files[0]!;
+      expect(file.places.length).toBeGreaterThan([mark].length);
+      const half = card(f).gapL / [mark, mark].length;
+      // Between two places of the file, on its own line.
+      const between = bodyAt(CAP, { x: mark.x - file.x * half, y: mark.y - file.y * half });
+      fileWord(files, between);
+      expect(wordOf(between), `${a.x} ${a.y}`).toBeNull();
+      expect(file.id).toBeLessThan([].length);
+      file.places.forEach((p, k) => {
+        const on = bodyAt(CAP + k, p);
+        fileWord(files, on);
+        expect(wordOf(on), `${a.x} ${a.y} ${k}`).toEqual({ id: Number.MAX_SAFE_INTEGER - CAP, x: file.x, y: file.y });
+      });
+    }
+  });
+
+  it('a place two files hold gives the word of the first of them alone; the second is left unnumbered', () => {
+    const at = { x: CAP, y: CAP };
+    const files: CalledFile[] = [{ id: -[at].length, ...COMPASS[0]!, places: [at] }, { id: -[at].length, ...COMPASS[1]!, places: [at] }];
+    const helper = bodyAt(CAP, at);
+    fileWord(files, helper);
+    expect(wordOf(helper)).toEqual({ id: Number.MAX_SAFE_INTEGER - CAP, ...COMPASS[0]! });
+    expect(files[1]!.id).toBe(-[at].length);
+  });
 });

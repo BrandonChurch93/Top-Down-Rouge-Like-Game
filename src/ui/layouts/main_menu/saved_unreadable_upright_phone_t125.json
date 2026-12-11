@@ -1,0 +1,363 @@
+{
+ "screen": "Main menu, saved_unreadable",
+ "screen_id": "main_menu",
+ "shape": "upright_phone",
+ "proposals": [
+  "The Title's painting is a marked placeholder and the rider is a layer of his own, whole in the room the lettering and the actions leave him: made smaller where a card stands, as painted (UI68-3_m2), never cut by a card, and not under 0.5 of his size on the shape. Why: no clean painting exists, and Main shows the look that is equipped (M5, M7).",
+  "The card of a saved run this build cannot read (N15, LR390) is the dark card frame, as high as its words need: RESUME, under it the warning icon with the one reason line, and at its right end the kit's small icon box (the one Close wears) with Back's arrow turned round. No land, level, clock or build; no gold, no glow. Why the icon box: it is the kit's one part that is only ever pressed (gear, Back, Close), so the dark card reads as a way in and not as a notice; the whole card is the touch space and opens the panel."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 1179 x 2556 px",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 1179 x 2556 px",
+     "box": [
+      16.0,
+      60.0,
+      174.5,
+      48.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 12,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    49.5,
+    237.5,
+    294.0,
+    201.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    88.5,
+    116.0,
+    216.0,
+    57.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      32.0,
+      89.0,
+      25.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      127.0,
+      32.0,
+      89.0,
+      25.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      79.5,
+      0.0,
+      57.0,
+      57.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        15.0,
+        14.0,
+        27.5,
+        28.5
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    16.0,
+    169.0,
+    361.0,
+    53.5
+   ],
+   "style": "title",
+   "size": 44.5,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    41.0,
+    211.5,
+    311.0,
+    18.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    202.5,
+    67.0,
+    118.5,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 22.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    329.0,
+    60.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 24.0
+  },
+  {
+   "name": "Resume card, unreadable run",
+   "box": [
+    25.0,
+    447.0,
+    343.0,
+    138.5
+   ],
+   "role": "row",
+   "part": "card.frame.dark",
+   "children": [
+    {
+     "name": "Resume card, unreadable run, heading",
+     "box": [
+      12.0,
+      12.0,
+      267.0,
+      38.5
+     ],
+     "style": "title",
+     "size": 32,
+     "scales": false,
+     "align": "left",
+     "text_key": "menu.title.resume"
+    },
+    {
+     "name": "Resume card, unreadable run, reason line",
+     "box": [
+      12.0,
+      54.5,
+      267.0,
+      72.0
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "lines": 8,
+     "icon": "icon.warning",
+     "icon_h": 19.0,
+     "gap": 4.0,
+     "text_key": "menu.resume.incompatible"
+    },
+    {
+     "name": "Resume card, unreadable run, open mark",
+     "box": [
+      291.0,
+      49.0,
+      40.0,
+      40.0
+     ],
+     "part": "button.iconbox",
+     "icon": "icon.arrow",
+     "icon_h": 20.0
+    }
+   ]
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    25.0,
+    593.5,
+    343.0,
+    72.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      10.0,
+      343.0,
+      34.0
+     ],
+     "style": "button_on_gold",
+     "size": 28.0,
+     "scales": false,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      24.0,
+      44.0,
+      294.5,
+      18.0
+     ],
+     "style": "ink_text",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    25.0,
+    673.5,
+    343.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "text_key": "menu.main.upgrades"
+  },
+  {
+   "name": "door STORE with its badge",
+   "box": [
+    25.0,
+    746.0,
+    106.0,
+    56.0
+   ],
+   "children": [
+    {
+     "name": "door STORE",
+     "box": [
+      0.0,
+      0.0,
+      106.0,
+      56.0
+     ],
+     "role": "secondary",
+     "part": "button.dock",
+     "style": "button_on_iron",
+     "size": 15,
+     "scales": false,
+     "icon": "icon.coin",
+     "icon_h": 20.0,
+     "kind": "dock",
+     "text_key": "menu.main.store"
+    },
+    {
+     "name": "NEW badge",
+     "box": [
+      30.0,
+      -12.5,
+      68.0,
+      25.0
+     ],
+     "part": "tag.new",
+     "style": "ink_tag",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.new"
+    }
+   ]
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    139.0,
+    746.0,
+    113.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 26.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    260.0,
+    746.0,
+    108.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 17.0,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  }
+ ]
+}

@@ -14,6 +14,8 @@
 //  - the ride over: let go, once; a new ride makes it anew;
 //  - where the page could not make it before the clock began (its file not come), it falls at the hand.
 // tests/ui/paint-ahead.test.ts holds what the painter keeps; tests/app/hand-page-check.mjs the built page.
+// Each test's time limit is the named least of the tests' rule (tests/ui/fit/limit-files.ts), not vitest's own.
+import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { frameClock, onePicture } from '../../src/app/frame-clock';
 import type { FrameClock } from '../../src/app/frame-clock';

@@ -2,6 +2,545 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## A LENT ROW, O2748 (LAND 1): THE LORD CUT BY THE WIDE WINDOW'S TOP EDGE IS MET ON THE GAME'S OWN CORE. RULED NO FAULT; THE MEASURE AND THE HOLD OF THE MARKERS STAY
+
+Written Dec 10, 2026, 12:17 PM MT (clock read). No line of the source is changed. The row is the keeper's, laid
+under the rider and field's builder; lent to this seat by the lead's pm192 (8) and pm184 (the keeper's mail of
+11:59 AM MT); the owner's yes of 12:04 PM MT ("the failing test alone is yours ... or in your own folder").
+
+- RULED, AND WHAT STANDS NOW (added Dec 10, 2026, 12:42 PM MT, clock read). The lead's ld8ac of 12:40 PM MT: "O2748
+  RULED: NOT A FAULT, on the ground of my ruling of Dec 5 (the camera stands as built; where a ring reaches
+  over the cap its far wall may leave the view by BALANCE-feel.md l.176, with the markers ...) ... take the
+  it.fails clause and its row of tests/tools/skips.list.ts out again, keep the READING and the HELD green
+  clauses ... The look of a lord half in the window stays a finding for Brandon's eye at a play review." DONE:
+  the clause is out; `tests/tools/skips.list.ts` is the door line's again, to the byte (no line of it differs
+  from 2b747d71); the file holds TWO tests, the READING and the HELD. ONE LINE ADDED to the HELD, mine: the
+  nine rides do meet such ticks, so the hold of the markers is no empty one. The marked pick of the first rev
+  is gone with the clause: nothing of this piece is a pick now. MEASURED alone, 12:41:29 to 12:41:59 PM MT:
+  tsc exit 1, 105 lines, none outside tests/world/effects; this file, tests/tools/skips, tests/tools/picks,
+  tests/tools/picks-unnamed, tests/data/picks, tests/no-clock, tests/engine-math: 7 files, 85 passed, 0
+  expected fail, 0 failed, exit 0; the nine counts of cut ticks the same as before; skips check PASS. NOT RUN
+  after the ruling: the whole of tests/lands/la8, a join, the whole npm test, a build. Free disk 4,941 MB.
+  What follows is the piece as it was handed before the ruling.
+- THE FILE: `tests/lands/la8/lent-o2748-la1-lord-head-wide.test.ts` (new, in my own folder as the owner
+  allowed; three tests, each under its own limit `RIDES_LOOP_MS`), and its row in `tests/tools/skips.list.ts`
+  (owner `rider_field_builder`, lifted by O2748).
+- WHAT IT RIDES: the game's own core (`tests/app/helpers` `makeCore`, the seed of `config/showcase.json`,
+  20261202) in the window `wide` (1920x1080), level LA1.10, the fight of the lord's bar brought to its lock as
+  `tests/sim/boss/lords/ipad-lord-camera.test.ts` brings it (the earlier fights written as done, the page's own
+  view of the lord's block waited for, the warning set due: those three are set by hand, as in that file; from
+  the lock on NOTHING is, the knight is steered and no more). Nine rides: north for 4 to 12 eighths of the ride
+  across the ring (120 to 360 ticks), then south for two such rides (480 ticks).
+- MEASURED (alone, 12:13:45 to 12:16:45 PM MT, with the whole of tests/lands/la8 and the scans; the same lines
+  in the file's own run of 12:12 PM MT): lock at tick 273; ring (0, 0) r 8; zoom 1.25; view 30.000 x 16.875 L;
+  the lord's block 3.338 L before the zoom, so the HUD-clear rectangle is 12.703 L high at the zoom
+  (game-plan/BALANCE-feel.md l.142 reckons 14.85: STATED, the plan's; the difference is the block's height, not
+  measured further here; the keeper's O853 is its neighbour). His picture is 2.200 L high.
+    - north 120 ticks: 0 ticks cut.
+    - north 150: 151 ticks, first at tick 753, most 0.960 L over the edge at tick 903, lord (0, -3.400), knight (0, 7.640).
+    - north 180: 181 ticks, first 753, most 0.960 L at tick 914, lord (0, -3.400), knight (0, 7.640).
+    - north 210: 197 ticks, first 759, most 1.320 L at tick 923, lord (0, -3.760), knight (0, 7.640).
+    - north 240: 222 ticks, first 772, most 2.080 L at tick 942, lord (0, -4.520), knight (0, 7.640).
+    - north 270, 300, 330, 360: 106 ticks each, first 780, 780, 784, 808, the whole 2.200 L at tick 965, lord
+      (0, -4.640), knight (0, 7.640); then wholly over the edge for 134, 134, 130, 106 ticks.
+    - On EVERY such tick (cut or wholly over) his marker is laid: 0 without one. The knight stands at the
+      ring's south wall at each `most`; the lord is 3.4 to 4.6 L north of the ring's middle, NOT at its north
+      wall (his feet were never nearer than 2.96 L to it in my probes; the finder's still, of the bodies'
+      page, has him at the wall: that page hands the rules a view with no top strip, `src/world/bodies/dev/dev.ts`
+      l.597, STATED).
+- THE THREE TESTS: a READING (the lines above); HELD (BALANCE-feel.md l.176 and l.405, kit/REQUESTS.md R118):
+  on every tick on which he is cut by the top edge or wholly over it his marker is laid (green); EXPECTED FAIL
+  O2748: on no tick is a part of his picture in the window while its top lies over the window's top edge (red
+  today: 1,175 such ticks in the nine rides by the sums above).
+- A PICK, marked in the file's head (game-plan/BALANCE-feel.md l.176): the plan lets the far wall of a ring
+  over the cap leave the view and names the markers for what is off the screen; it does not say whether a lord
+  may stand half in the window. The test holds the row's own words; the cure, or the word that it is no fault,
+  is the camera's owner's (rule 24). To undo: the expected fail and its row.
+- ALSO READ, not tested here (the ground of R48, ruled: the bar's plates thinned over a big body): under the
+  lord's block his picture lies above the HUD-clear top with no marker laid on many ticks of a plain ride
+  (a probe of 12:04 PM MT, removed: standing at the lock, 240 of 240 ticks, most 1.791 L).
+- RUN (alone, nothing beside it): `npx tsc --noEmit` at 12:13 PM MT: exit 1, 105 lines, none outside
+  tests/world/effects (as before). 12:13:45 to 12:16:45 PM MT: tests/lands/la8 whole, tests/no-clock,
+  tests/engine-math, tests/tools/picks, tests/tools/picks-unnamed, tests/data/picks, tests/tools/skips: 16
+  files, 186 passed, 3 expected fail (the two of D8 and this one), 0 failed, exit 0. `node tools/skips.mjs
+  --check`: PASS.
+- NOT RUN: the whole `npm test`; a build; the pre-push tool; any other folder; any other window (the row
+  names the wide one); a ride with a view of no top strip (the bodies' page's case).
+- AT THE JOIN (added 12:20 PM MT, clock read). A scratch join of the first rev of this piece, d4a603ff, with
+  trial/boss-three ca543d31c719d79319361e7efa05187bdcb01cff (the boss builder's ONE head, the lords' and my
+  c15a449d; fetched by its full sha, 4,958 MB free before and 4,943 after) met ONE conflict, in
+  `tests/tools/skips.list.ts`: my new row lay beside the D8 row that c15a449d takes out. A run I made on that
+  half-joined tree (12:18 PM MT) is THROWN AWAY: it measured nothing. CURED in a second rev: the row stands
+  between two rows that nothing lifts. The join made again, clean (merge exit 0), alone, 12:19:50 to 12:20:19
+  PM MT: tsc exit 1, 105 lines, none outside tests/world/effects; this file, tests/tools/skips,
+  tests/tools/picks, tests/tools/picks-unnamed, tests/no-clock, tests/engine-math: 6 files, 80 passed, 1
+  expected fail, exit 0; skips check PASS; the nine READING lines the same to the digit as alone. On the branch
+  after the move, alone, 12:20:33 to 12:20:43 PM MT: this file and tests/tools/skips, 2 files, 16 passed, 1
+  expected fail; skips check PASS. NOT RUN at the join: the whole of tests/lands/la8 and anything else.
+- A RULING THAT BEARS ON IT, READ AFTER THE RED WAS MADE (added 12:22 PM MT, clock read; a stamp of 12:25 typed here unread is CORRECTED; STATED, the head of
+  `tests/sim/boss/lords/ipad-lord-camera.test.ts`, the lords' builder's): work/CAMERA.md ruling 6 and the
+  lead's ruling under it of Dec 5, 2026, 12:59 AM MT, "THE CAMERA STANDS AS BUILT ... a lord's fight on the iPad
+  takes l.176's branch for a ring over the cap, as the sideways phone does by ruling 3, with the HUD-safe
+  markers". What O2748 shows on the game's core is that same branch in the wide window, his marker laid: so the
+  one thing left open by the row is the LOOK of a lord half in the window, and whether that is a fault is the
+  owner's and the lead's word, not mine. The expected fail holds the row's words until that word.
+- THE OTHER WINDOWS, A PROBE (a scratch copy of the file with the window's key changed, untracked and removed;
+  alone, between 12:21 and 12:22 PM MT, the clock read before and after; a stamp of 12:23 typed here unread
+  is CORRECTED; the same nine rides, top edge alone): `ipad` 2048x1536: zoom 1.25, view 25.981 x 19.485
+  L, block 4.191 L before the zoom, clear 14.246 L high; cut in 5 of 9 rides, 780 ticks, most 1.040 L at tick
+  955; `phoneSideways` 2556x1179: zoom 1.25, view 33.129 x 15.281 L, block 3.842 L, clear 10.479 L high; cut
+  in 8 of 9 rides, 1,216 ticks, most 2.174 L at tick 817; a marker on every such tick in both. The upright
+  phone was not ridden (its narrow side is the other one). No test holds these two: the row names the wide
+  window.
+- `src/data/MANIFEST.json` does not move; no stored ride moves. Free disk 4,947 MB (4,941 MB at 12:21 PM MT).
+
+## FOUND AT THE JOIN WITH THE BOSS BUILDER'S ONE HEAD: THREE OF MY OWN TESTS READ THE LANE'S STAND-IN SHAPE. MENDED IN THE TEST
+
+Written Dec 10, 2026, 11:36 AM MT (clock read). No line of the source is changed; one test file of mine is.
+
+- WHAT: `tests/sim/enemies/formation.giant.loop.test.ts` knew the giant's Ram by the shape its hazard is
+  told by, a capsule (its l.104, l.170, l.330 as they stood). The boss builder's ONE head, agent/boss-39 =
+  728676b205ee4c2dc0064d178acc1ee21a8d8b38, ends the stand-in of BUILD-36 in `src/sim/boss/lane.ts`
+  (`laneTold` gives the contract's box; STATED, read in his file), so the three rides found no Ram at all.
+- MEASURED, alone:
+  - a scratch join, never pushed, of this line at 040e1db4d with `agent/land-8-d8-plain` 3d15cc4db and that
+    head, 11:19:55 to 11:22:53 AM MT, the list of the closing measure of piece 9 less `outside-rides`:
+    48 files passed, 1 failed: 3 of the 4 tests of `formation.giant.loop.test.ts` (no lane told; no Ram
+    counted; no Ram cut). Every file of tests/lands/la8/ passed there, the two rows of D8 plain;
+  - at that head alone, the file as it stood, 11:26:03 AM MT: 3 failed, 1 passed. It is not among the files
+    his mail of 11:24 AM MT names as run on trial/boss-three.
+- THE MEND, in the test alone: a lane is read from its hazard's mark (`laneOfMark` of
+  `src/sim/boss/lane.ts`: the card's rectangle, carried for the paint on both sides of his change), never
+  from the shape the hazard is told by. The file's head says so.
+- MEASURED after the mend, alone: the file's 4 pass on this line, at his head alone (11:26 AM MT) and at
+  the join; its four READING lines are word for word the same on this line before the mend, on this line
+  after it and at the join (17 lanes told, 17 along an axis, 11 turned away; 17 Rams ruled, 16 ended; 119
+  ticks to the next card; 16 and 9), so the mend moves nothing the file reads. On this line
+  (11:25:11 to 11:25:47 AM MT): `npx tsc --noEmit` exit 1 with 105 lines, 0 outside tests/world/effects;
+  the nine formation test files with the six guards, 14 files, 238 passed; `node tools/skips.mjs --check`
+  PASS. At a scratch join, never pushed, of this line WITH the mend (ceb28835b), 3d15cc4db and his head
+  (11:26:37 to 11:35:46 AM MT): tests/lands/la8/, the WHOLE of tests/sim/enemies/, the six LA8 boss files'
+  tests, the three archon files, tests/app/chest-show/ and the six guards: 256 files passed, 6,915 tests
+  passed, 3 expected to fail, 1 skipped, 1 todo, exit 0; the skips check PASS.
+- NOT RUN: the whole npm test, a build, any stored ride, the join with the lords' head (not in my clone),
+  `tests/sim/cards/outside-rides.test.ts` (it cannot run in my clone). src/data/MANIFEST.json does not
+  move; no stored ride moves. Free disk 4,958 MB.
+
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 9: `src/app/chest-show/`
+
+Written Dec 10, 2026, 11:14 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 8.
+159 mutants, 151 killed, 8 live: `index.ts` 97 (l.137 to l.349), 96 killed, 1 live; `player.ts` 56 (l.96 to
+l.198), 51 killed, 5 live; `data.ts` 6 (l.17 to l.33), 4 killed, 2 live. With this piece the sweep of my own
+files is whole: `formation.ts` (pieces 1 and 2), the LA8 boss files (3 to 7), `lords/archon.ts` (8), the
+chest's show (9).
+
+- THE FIRST SWEEPS (MEASURED, alone, no kill by the limit in any):
+  - `index.ts`, 10:53:10 to 11:00:39 AM MT, against `schedule`, `wiring`, `words`, `choice-badge` and
+    `war-line`: 94 killed, 3 lived; those 3 against `player.test.ts`, 11:01:01 to 11:02:03 AM MT: none more;
+  - `player.ts`, 11:02:36 to 11:08:55 AM MT, against all six files: 50 killed, 6 lived;
+  - `data.ts`, 11:08:55 to 11:09:55 AM MT, against all six: 4 killed, 2 lived.
+- WHY THESE LIVED: the old tests cut a show in the midst of a moment and never on a moment's first step;
+  they hand the schedule the game's own rows, none of them of no length; and they turn Flashing on in mid
+  show but never turn another setting while Flashing already stands.
+- TESTS ADDED, one new file, `tests/app/chest-show/edges.test.ts` (11 tests, limit `READS_SHOW_DATA_MS`,
+  60,000 ms by name from `./patience`):
+  - what fades on a moment's first step (`index.ts` l.244), each count of places, under a Skip and under
+    Reduce Motion: the sound of the moment before ended on the step before and does not fade; the count's
+    loop fades from the second lock to the peak, and on no other first step;
+  - a length of none (`index.ts` l.147): a row of no length, by a stand-in for the show's data that differs
+    from the game's in that one row, stops the schedule by the row's words, for the show, for the part
+    after Not now (where the row is read) and under a Skip; a fade of no length stops it by the setting's
+    name under Reduce Motion, and is not read where the calm frame is not laid;
+  - the flashes lit before a turn (`player.ts` l.152): with Flashing on, Reduce Motion or Quick Chests
+    turned on the step after each flash, each count: the ask keeps no step of Flashing, its schedule lists
+    every flash lit before that step and none after, and the next step rises no light.
+  All eleven passed at their first run (MEASURED, alone, 11:10:53 AM MT): the source does what its own
+  comments and kit/addenda/030 say at every place tried. No fault of the source found.
+- THE RERUN of the 11 that lived against the new file alone (MEASURED, alone, 11:11:05 to 11:11:34 AM MT):
+  3 more killed, the three named above and no other. (After it one unread name was taken out of the new
+  file for tsc; no test read it.)
+- THE 8 THAT LIVE (my reading of each line, STATED):
+  - 7 give the SAME ANSWER:
+    - `index.ts` l.230 `>` made `>=`: a moment that ends exactly on the cut is copied with the steps it
+      already has;
+    - `player.ts` l.164, four (`>=` made `>`, and each of the three `||` made `&&`): the word that the gold
+      runs is said on the steps before the last lock's end alone, a show with that word has both ends of
+      its count, and on the end itself the climb's own sum is the whole;
+    - `player.ts` l.184 `<` made `<=`: asked the moment of the step that is the show's length, the
+      schedule answers none, as the line does without asking;
+    - `data.ts` l.25 `a - b` made `a + b`: the keys of the odds are whole numbers and so come out rising
+      already, and this engine's sort asks a later place against an earlier one alone; another sort could
+      tell them apart (as `archon.ts` l.73 in piece 8).
+  - 1 is NOT HELD: `data.ts` l.24 `||` made `&&`, the guard that the setting of the odds is a table. It
+    is one in the data, and the reader takes no other data by hand; a test of it would need a seam in the
+    source, and this sweep changes no source line.
+- MEASURED at this tree, alone: `npx tsc --noEmit` 11:12:46 to 11:13:02 AM MT, exit 1 with 105 lines, 0 of
+  them outside tests/world/effects (the run before named the one unread name); the seven test files of
+  tests/app/chest-show/ with tests/no-clock, tests/engine-math, tests/tools/picks,
+  tests/tools/picks-unnamed, tests/data/picks and tests/tools/skips, 13 files, 313 passed, 11:13:02 to
+  11:13:24 AM MT; `node tools/skips.mjs --check` PASS.
+- THE CLOSING MEASURE OF THE SWEEP (MEASURED, alone, 11:15:19 to 11:18:21 AM MT, at 6855a2135, written
+  11:18 AM MT): every test file of the files swept and of this seat's Land 8 in one run: tests/lands/la8/,
+  the six LA8 boss files' tests, the three archon files, the formation files, tests/app/chest-show/ and the
+  six guards named above: 49 files passed, 1,091 tests passed and the 2 kept rows of D8 failed as expected
+  (they turn plain on `agent/land-8-d8-plain` with the boss builder's ONE head). The 50th file,
+  `tests/sim/cards/outside-rides.test.ts`, CANNOT RUN in my clone: it walks `assets-src`, which my clone
+  leaves out (ENOENT at its l.29); it is NOT RUN here. No tracked file moved by the run.
+- NOT RUN: the whole npm test, a build, any stored ride, the show in a browser. src/data/MANIFEST.json does
+  not move; no stored ride moves. Free disk 4,957 MB.
+
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 8: `src/sim/boss/lords/archon.ts`
+
+Written Dec 10, 2026, 10:52 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 7.
+193 mutants, 165 killed, 28 live.
+
+- THE FIRST SWEEP (MEASURED, alone, 10:14:11 to 10:40:37 AM MT) against `archon-cards.test.ts` and
+  `archon-fight.test.ts` (46 tests): 150 killed (1 of them by the 120 s limit: l.48 with its divisor made
+  nought), 43 lived.
+- WHY THESE LIVED: the old tests ask the fixed axes a little off every tie and never on one; where the room
+  to answer is short they never look at the end of an axis that lies behind the rider; the ring's wall is
+  never what stops R1's step; and at the game's own ride speed R6's handover is always the plan's 2.00 s,
+  never the longer side-step.
+- TESTS ADDED, one new file, `tests/sim/boss/lords/archon-edges.test.ts` (10 tests, limit 240,000 ms by
+  name, as the cards' file has it), each card asked by hand as `archon-cards.test.ts` asks (THE TEST'S HAND):
+  - R1 (l.102, l.113): his body a little inside the wall, his aim slanted along it, the rider at the wall
+    on that aim, both inside the ring: the wall is the least of the three things that stop him, by the
+    test's own reckoning of each; he steps to it at an even pace ALONG his aim, no farther, and says his
+    step once;
+  - R2 (l.143): a place exactly the named distance from the middle counts, on each of the floor's four lines;
+  - the axes at their ties, through R6 (l.48): the rider's bearing exactly between two fixed axes, all
+    eight such bearings: the gate line over either diagonal, the first diagonal over the line across, the
+    line across over the other diagonal;
+  - R6 and R8 at a tell that leaves no ride (l.384, l.558), over 432 places of the ring: where the card
+    found room the pair is never laid over the rider, at either end of its axis; the test counts the places
+    behind the gate line where the nearest axis was passed over, and there are some;
+  - R6 with a ride half as fast, by the test's hand on the kit (l.406 twice, l.407): the handover is the
+    side-step and the read margin, longer than the plan's, and the later pair is warned and goes live by it;
+  - R7 (l.499, l.505, l.506): the gate's hinge for a rider on the arena's middle and the earlier of two for
+    a rider exactly between them, all eight; the rider exactly on a hinge, his line along the cardinal
+    nearest his own locked aim, all four; the way from the hinge to the rider exactly between two
+    cardinals, all four;
+  - R8 (l.561, l.564 twice): the rider exactly on the hollow's edge has the dotted sector on his side; a
+    hair inside it is the one nearer the gate.
+  All ten passed at their first run (MEASURED, alone, 10:47 AM MT): the source does what its own comments
+  and the plan's lines say at every place tried. No fault of the source found.
+- THE RERUN of the 43 that lived against the new file alone (MEASURED, alone, 10:47:30 to 10:49:40 AM MT):
+  15 more killed, the fifteen named above and no other.
+- THE 28 THAT LIVE:
+  - 5 are an edge of the arithmetic's own width (`<= EDGE` made `< EDGE` at l.73, l.509, l.570; `<` made
+    `<=` beside `- EDGE` at l.499; `room > 0` made `>= 0` at l.251): they differ only where a difference
+    of two rounded sums is one named figure to the last bit.
+  - 20 give the SAME ANSWER:
+    - l.146, l.149: R2's cross turned or counted the other way round is the same four rays a quarter apart;
+    - l.179, l.384 (the `+`), l.418, l.558 (the `+`), l.559: half a turn the other way round is the same
+      direction;
+    - l.233, l.285, l.288 twice: R4's slabs laid in the other order fall in the same pairs (the pair is
+      the slab's place by twos);
+    - l.243: a rider on the middle gets the middle by the long road too;
+    - l.246, l.497: one more turn of a loop meets the first corner, the first hinge, again;
+    - l.248, l.249, l.251 (the `-`): the board's four outer corners are the same set turned or mirrored
+      (l.249 by the gate standing on a line of the floor, as the game's does), and the least is over the set;
+    - l.452: after the first sweep's tick no later line of the strike has anything to do;
+    - l.570 (`> 0`), l.571: at a tie the measure is a quarter turn and never nought, and a nought is the
+      tie the line before has taken.
+  - 3 are NOT HELD:
+    - l.31 `at < 1` made `<= 1`: it would refuse a card that names Phase I; the plan's two such lines name
+      II and III, and the reader is not exported;
+    - l.73 `a - b` made `a + b`: the order of a tie. This engine's sort asks a later place against an
+      earlier one alone, and both sums are then above nought; another sort could tell them apart;
+    - l.564 `<=` made `<`: a rider exactly square to the axis R8 took, which is so only where the three
+      nearer axes had no room.
+- THE LEAD'S WORD ON THE NOTE OF PIECE 6 (ld8aa, 10:13 AM MT, STATED): the pick of the diagonal in
+  `breaker-la8.ts` l.314 to l.317 lies inside my own piece and STANDS by rule 24. No source line is changed
+  for it.
+- D8, THE SECOND NAME, MEASURED AGAIN with the ONE head: a scratch join, never pushed, of
+  `agent/land-8-d8-plain` 3d15cc4db1876b7425dbf4f22926a1c793de16e8 with agent/boss-39 =
+  728676b205ee4c2dc0064d178acc1ee21a8d8b38 (alone, 10:13:37 to 10:13:44 AM MT): the 4 of
+  `called-marks-ride.test.ts` and the 14 of tests/tools/skips pass (18), `node tools/skips.mjs --check`
+  PASS. The lead's ld8aa: it lands with that head in the round after, never without it; the stored rides
+  the box moves are made anew at that landing by their owners, I for mine.
+- MEASURED at this tree, alone: `npx tsc --noEmit` 10:50:45 to 10:51:02 AM MT, exit 1 with 105 lines, 0 of
+  them outside tests/world/effects (a first run named one unread name in the new file, taken out); the
+  three archon test files with tests/no-clock, tests/engine-math, tests/tools/picks,
+  tests/tools/picks-unnamed, tests/data/picks and tests/tools/skips, 9 files, 139 passed, 10:51:09 to
+  10:51:21 AM MT; `node tools/skips.mjs --check` PASS.
+- NOT RUN: the whole npm test, a build, any stored ride. src/data/MANIFEST.json does not move; no stored
+  ride moves. Free disk 4,965 MB.
+
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 7: `src/sim/boss/warlord-la8.ts`
+
+Written Dec 10, 2026, 10:12 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 6.
+385 mutants, 344 killed, 41 live.
+
+- THE FIRST SWEEP (MEASURED, alone, 9:10:43 to 9:52:31 AM MT) against `warlord-la8.test.ts`,
+  `warlord-la8-fields.test.ts` and `warlord-la8-live-mark.test.ts`: 277 killed (4 of them by the 120 s
+  limit: a mending loop of l.480 to l.484 that never ends), 108 lived. NOT RUN against the mutants:
+  `warlord-la8-place-ride.test.ts` (2 tests on the real loop).
+- WHY SO MANY LIVED: the old tests ride a square whose middle is the floor's origin, come in by the east
+  side alone, lay their marks on the south side alone, and try each line a hair to either side and never on
+  it. A sign turned on `- c.x`, on the half of a sum that is nought on an east side, or a `<=` made `<`,
+  changed nothing they saw.
+- TESTS ADDED, one new file, `tests/sim/boss/warlord-la8-edges.test.ts` (51 tests, limit 60,000 ms by name):
+  - the ring moved off the floor's origin and the fight begun on it anew, as the role begins it: the place
+    is the ring's middle (l.404 to l.407), the square opens across from the knight on each of the four
+    sides (l.245), he is in it or out of it a stride either side of each line (l.314);
+  - through each of the four open sides, three slanting strides of one tick: from beyond the end over the
+    line between its ends (through), from a hair outside near the far end to deep inside (through), over
+    the line beyond the end and in by the corner (not through) (l.321 to l.325);
+  - the lines themselves, on the origin where the test's sums are whole: the knight exactly on a side's
+    line is in the square (l.314), a straight stride exactly over the open side's end is through it
+    (l.326), a post exactly its clear length from the knight is not clear (l.275);
+  - a live mark on either end of a side that runs north to south holds it (l.222);
+  - every shape of a mark about the END of a side of a square off the origin, a place that is the middle
+    of nothing: ring, sector, capsule at four turns and of no length, box turned an eighth (l.182 to l.203);
+    and each shape's own rim through a place to the last digit (l.184, l.187, l.190, l.194, l.196, l.203);
+  - the seat's reader `standardFits` against a second reckoning of the test's own, by another road (the
+    turn of three points), for a long solid at ten turns, thirteen lengths off the middle, two radii and
+    both ways round, about a square off the origin (l.342 to l.359); a thick solid through the middle
+    (l.379); a wall and a round solid exactly the clear width away (l.410 to l.413, l.422).
+  The second reckoning and the source agree on every case tried (MEASURED): no fault of the source found.
+- THE RERUN of the 106 that lived (the two noughts of l.157 left out) against the new file alone
+  (MEASURED, alone, 10:05:30 to 10:10:35 AM MT): 67 more killed.
+- THE 41 THAT LIVE:
+  - 4 are a nought's sign (`+ 0` made `- 0`: l.157 twice, l.273, l.274).
+  - 29 give the SAME ANSWER:
+    - l.245 `d > 0`: a knight on the square's very middle makes every side's measure not a number, and a
+      sort whose measure is not a number keeps the order it was given, as the nought does;
+    - l.323 `out0 <= 0`: asked only of a knight who was not in the square, and one on the line and not in
+      the square is beyond its end, which the last line of the function refuses;
+    - l.325 the `+` between the two parts: one part is always nought (a side runs along an axis) and the
+      length is read without its sign;
+    - l.342, l.348, l.353, l.359: a spine that only touches the square is caught by its end on the square or
+      by the corner on the spine, with the same gap;
+    - l.421 twice: the quick no before the long sum; the long sum says the same;
+    - l.463, l.464 (two of four), l.465, l.467 (two of three): they bound the walk; a wider bound walks
+      farther and `fitsWith` is still the judge of every place;
+    - l.480 to l.484 (13) and l.488: the loops that mend a square root never turn, the root of a whole
+      number this small being exact; a key laid twice is one place.
+  - 8 are NOT HELD:
+    - l.408, four times `> inner` made `>=`: a corner exactly on the ring's inner line, an edge of a
+      rounding (the line is a root);
+    - l.464 twice and l.467 once, `half * half` made `half / half`: the same answer for the data's square
+      (its half is 1.5 L); they differ for a square under 2 L across, which no data set has;
+    - l.483 `first > 0` made `>= 0`: it tries the place one step west of the axis on the far row a ring
+      early; it changes the seat only on a field where the same place on the near row does not fit, that
+      one does, and a third of the same length that the walk meets between them fits too. No such field
+      is built here.
+- MEASURED at this tree, alone, 10:11:24 to 10:12:32 AM MT: `npx tsc --noEmit` exit 1 with 105 lines, 0 of
+  them outside tests/world/effects; the five warlord test files with tests/no-clock, tests/engine-math,
+  tests/tools/picks, tests/tools/picks-unnamed, tests/data/picks and tests/tools/skips, 11 files, 274 passed
+  (the new file again after a mend of two test signatures: 51 passed); `node tools/skips.mjs --check` PASS.
+- D8, THE SECOND NAME (the lead's word ld8z of 9:50 AM MT): `agent/land-8-d8-plain` =
+  3d15cc4db1876b7425dbf4f22926a1c793de16e8, one commit over e3dc1852: the two expected rows of
+  `tests/lands/la8/called-marks-ride.test.ts` plain, the row D8 out of `tests/tools/skips.list.ts`. RED
+  alone (MEASURED: 2 of the file's 4 fail); on a scratch join with the boss builder's 89d8363b, never
+  pushed, the file's 4 pass and the skips check passes (MEASURED 9:53 AM MT). It lands with his ONE head,
+  agent/boss-39 = 728676b205ee4c2dc0064d178acc1ee21a8d8b38 (STATED by his mail of 10:08 AM MT), and never
+  without it. This line (agent/land-8-door) keeps the two rows expected to fail until that head is on main.
+- NOT RUN: the whole npm test, a build, any stored ride. src/data/MANIFEST.json does not move. Free disk
+  4,983 MB.
+
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 6: `src/sim/boss/breaker-la8.ts`
+
+Written Dec 10, 2026, 9:09 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 5.
+112 mutants, 96 killed, 16 live.
+
+- A FAULT OF THE TEST FILE, FOUND AND MENDED: 16 lines of `tests/sim/boss/breaker-la8.test.ts` said
+  `toBeCloseTo(want, NEAR)` with NEAR the boss helpers' length of a thousandth of an L. The second word of
+  `toBeCloseTo` is a count of digits, not a length: read so, two lengths half an L apart pass (MEASURED by a
+  scratch test since removed: 0.49 passes against 0, 0.51 does not). So where the drum lies, how long and
+  how wide it is and how far it rolls were held to half an L. The 16 now say `near(got, want)`, no farther
+  apart than NEAR, and all 39 tests of the file pass so (MEASURED). The source was right.
+  THE SAME FAULT stands in 9 lines of `tests/sim/boss/breaker-la7.test.ts`, not mine: named to the keeper.
+  Every other file of tests/ that hands a NEAR to `toBeCloseTo` names a count of digits of its own (STATED,
+  each definition read: 4, 6, 9 or 12).
+- THE FIRST SWEEP (MEASURED, alone, 8:51:56 to 8:58:11 AM MT) against the file's two test files without the
+  one ride on the real loop of `breaker-la8-gaps.test.ts` (24 s a run): 58 killed, 54 lived.
+- TESTS ADDED, one new file, `tests/sim/boss/breaker-la8-places.test.ts` (11 tests, limit 60,000 ms by name).
+  The old file's fights stand on the middle of a ring on the floor's origin, the Titan looking along a
+  compass axis, and the only drum ever pushed rolled east and west. The new file's ring stands off the
+  origin, its Titan off the ring's middle, its line between the compass points:
+  - where the drum lies, free and drawn in from the wall (l.289, l.306 to l.309);
+  - a drum of either axis is pushed from either side and rolls its own axis (l.111, l.183, l.245: no test
+    had pushed one that rolls north and south, and `drum.y -= stride` lived);
+  - the push is measured by the knight's ride speed, not the stick's lean (l.243);
+  - the ring of light is met by the farther of its two ends (l.206), a pillar by either end alone (l.199
+    to l.202), and a body that is gone breaks nothing (l.191);
+  - the guards of the seams, asked by hand and said HAND-SET: a Landing ring on the Titan's own middle
+    (l.284, l.293), a mark that is no ring (l.280), a field that lays no barrier (l.326), the fight's end
+    with a drum whose time ends on that tick and with one that rolls (l.366).
+- THE RERUN of the 54 (MEASURED, alone, 9:05:17 to 9:08:05 AM MT) against the mended file and the new one:
+  38 more killed, 16 live. After each sweep `git status` named no source file.
+- THE 16 THAT LIVE (STATED, each read):
+  - 6 are the same program or the same answer: a `*` by a way made `/` (l.181, l.241; a way is 1 or -1),
+    l.198 (the drum is always a capsule), l.240 (a roll of nought has returned the line before), l.239's
+    `>` (no steering gives no way along, which returns on l.242), l.307 (a drum just at the wall is drawn
+    to where it lies).
+  - 3 are NOT HELD: l.239's `||`, l.242 twice. They differ only for a knight who stands in a lying drum he
+    is not passing. UNKNOWN whether the contract's solids ever leave him there.
+  - 7 are NOT HELD, the edge of a rounding (a gap or a length of nought to the last bit): l.186, l.192,
+    l.207, l.227, l.229, l.245, l.318.
+- A NOTE ON l.318 AND ITS PICK (l.314 to l.317), MEASURED by a probe since removed: the PICK says a line
+  that lies evenly between two compass axes rolls east and west. No line ties in the reckoning: on the four
+  lines that are even to the last bit, the two that look east roll east and west (|cos| the larger by one
+  bit) and the two that look west roll north and south (|sin| the larger by one bit). So the PICK's word
+  holds on two of the four. No ride meets it but by a line even to the last bit. I change no source in a
+  sweep of tests; the cure, if wanted, is one line of mine (the two parts of the line compared before the
+  turn is taken). Named to the lead.
+- NOT RUN AGAINST THE MUTANTS: the one ride of `breaker-la8-gaps.test.ts`.
+- MEASURED at the end, alone: `npx tsc --noEmit` 9:08:26 to 9:08:46 AM MT, exit 1, 105 lines, none outside
+  tests/world/effects (not mine); the three breaker files (the ride with them) and the scanners, 9 files,
+  150 passed, 9:08:46 to 9:09:15 AM MT; `node tools/skips.mjs --check` PASS.
+- NOT RUN: the whole `npm test`, the build, any stored ride. `src/data/MANIFEST.json` does not move; no
+  stored ride moves. Free disk 5,018 MB.
+
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 5: `src/sim/boss/runner-la8.ts`
+
+Written Dec 10, 2026, 8:49 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 4.
+306 mutants, 237 killed, 69 live.
+
+- THE FIRST SWEEP (MEASURED, alone, 8:14:38 to 8:34:20 AM MT; beside it only reads and two mails on O2696)
+  against the file's two test files (`tests/sim/boss/runner-la8.test.ts`, 59 tests, and
+  `runner-la8-pillars.test.ts`, 14): 212 killed, 94 lived.
+- TESTS ADDED, one new file, `tests/sim/boss/runner-la8-back.test.ts` (10 tests, limit 60,000 ms by name). No
+  rule is new in it; each says of a place the fixtures never came to what the card and the file's PICKs say:
+  - a ring off the floor's origin (the fixture's stands on it): which stretches are laid, and the ride back
+    to a rail and along it, are the same, moved with the ring (l.257, l.258, l.337, l.359);
+  - a pillar that only touches the chariot at a quarter's end takes no stretch ending there (l.262); a long
+    solid along a quarter's middle, its ends far off the rail, takes the quarter at the place nearest its
+    spine (l.265, six mutants);
+  - back to the nearest rail from every side: the quarter it comes onto is named by the point behind it
+    (l.313); beside a spoke the spoke is the nearest rail, each of the four (l.337 to l.339: before this
+    no test came back to the rails at a spoke other than north's, and a mutant that never offered the
+    other three lived); by a junction whose spoke and whose quarter are not laid it takes the junction's
+    other quarter (l.345, l.348);
+  - a stride that ends on a junction leaves it on the leg it took there (l.360, both ends of a spoke;
+    HAND-SET state, said so in the test);
+  - a solid on its way back to the rails is rounded and never entered (l.460: the mutant walked through).
+- THE RERUN of the 94 against the new file (MEASURED, alone, 8:43:23 to 8:48:09 AM MT): 25 more killed, the
+  25 the tests were written for; 69 live. After each sweep `git status` named no source file.
+- THE 69 THAT LIVE (STATED, each read):
+  - 22 are a `+ 0` made `- 0`, the nought's sign alone.
+  - 13 are the same program: `leg.way > 0` made `>=` (6; a way is 1 or -1), a `*` by a way or by CLOCKWISE
+    made `/` (6; both are 1 or -1), and l.167's half turn added or taken (1; `aimOf` wraps to one point).
+  - 11 in the reckoning of a quarter among solids (l.261 to l.281) answer the same: the edge of a quarter is
+    its end, asked first (l.261 twice); a spine of no length or one through the ring's middle gives a place
+    that is no number, which holds nothing (l.265 `>`, l.270, l.273 twice, l.277's `continue`); a spine that
+    only touches the circle is caught at its nearest place (l.277 `<`); the two roots are one pair (l.280);
+    a crossing at a spine's very end is the end's own place, asked first (l.281 twice).
+  - 5 answer the same in `nearest`: a fifth point is the first again and as near (l.335, l.346); l.338's
+    three differ only for a chariot on the ring's very middle, where the inner circle is offered first and
+    is as near.
+  - 2 are the same by the file's own order: on and a leg are set and cleared together (l.401's last `||`,
+    l.445).
+  - 12 are NOT HELD, the edge of a rounding: they differ only where two reckoned lengths are equal to the
+    last bit or lie within SAME of each other (l.314, l.315, l.324, l.357, l.360 three times, l.452 twice,
+    l.473 twice, l.495). No test of mine sets such an equality.
+  - 3 are NOT HELD, guards of `halt` (l.401's first three `||`): they differ only for a fight on a leg whose
+    data names no rails, or whose ring or body is gone. UNKNOWN whether the frame calls `halt` on one.
+  - 1 is NOT HELD: l.471, five hops made four. It differs only for a stride that passes five junctions; the
+    fixture's stride is far from a quarter of the inner circle (HAND-SET lengths, the stand-ins of the test
+    files: MEASURED by a probe since removed, a step of 0.04 L on the fight's first tick against a quarter
+    of 4.7 L). UNKNOWN for the game's own data, which does not name the rails yet.
+- MEASURED at the end, alone: `npx tsc --noEmit` 8:48:40 to 8:49:00 AM MT, exit 1, 105 lines, none outside
+  tests/world/effects (not mine); the three runner files with the scanners (tests/no-clock, engine-math,
+  tools/picks, tools/picks-unnamed, data/picks, tools/skips), 9 files, 166 passed, 8:49:00 to 8:49:09 AM MT;
+  `node tools/skips.mjs --check` PASS.
+- NOT RUN: the whole `npm test`, the build, any stored ride. `src/data/MANIFEST.json` does not move; no
+  stored ride moves. Free disk 5,026 MB.
+
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 4: `src/sim/boss/bombardier-la8.ts`
+
+Written Dec 10, 2026, 8:14 AM MT (clock read). No line of the source is changed (the pipeline builder's loan of
+`fileOfCard`, his head 29698a06 for O2615, is not on main and not under this line). Method as in pieces 2 and
+3. 133 mutants, 109 killed, 24 live.
+
+- THE FIRST SWEEP (MEASURED, 7:49:08 to 7:57:52 AM MT) against the file's three test files
+  (`tests/sim/boss/bombardier-la8.test.ts`, `bombardier-la8-files.test.ts`, `bombardier-la8-lattice.test.ts`,
+  47 tests): 90 killed, 43 lived. No test, build or ride ran beside it; I read source files and the lead's
+  mail beside it and sent two lines of mail.
+- WHAT THE 43 SHOWED (holes of the tests, no fault found in the rule): the kit's first mark leads in down one
+  axis, so a file was only ever asked down that axis, and a tie of two axes never; the clearance and "ahead
+  of the mark" never on their bounds; the marks left over never against the room; the chain always lay down
+  one axis of the floor (the knight waits in the ring's middle), so the half of `across` that reads the
+  other axis stood unasked; a stride was never long enough for "where it meets the chain's line" to differ
+  from where he stood; the far end of the chain, the tick after a Rise again, and a second loop's haul-back
+  after a snag were not asked.
+- THE TESTS WRITTEN (no old test changed; `bowl` of the first file takes one more optional word, where the
+  knight waits for the lock):
+  - `bombardier-la8-files.test.ts`, six more (13 now): a file down each of the four axes and on the four
+    diagonals, the tie taken by the compass's order; the clearance's bound itself heads a file and a knight
+    level with the mark heads none; the marks left over take the room the files leave and no more; no ring,
+    no file; the word is given by both numbers of the place, down either axis; a place two files hold gives
+    the first's word alone.
+  - `bombardier-la8.test.ts`, a new group of six (40 now): a chain off the floor's axes crossed from either
+    side; riding along it, round the censer and behind his hand cross nothing; a long stride is judged where
+    it meets the chain's line (both ways, on a straight and on a slanted chain); the chain's far end is the
+    chain's; a stride over the chain on the tick after a Rise again snags nothing; a second loop's haul-back
+    after a snag is found as its own hazard and snags too.
+- THE 43 RUN AGAIN on the tests as committed (MEASURED, 8:10:00 to 8:12:55 AM MT, alone): 19 killed, 24 live.
+- THE 24 LEFT, each with its reason (line numbers read at this head):
+  - 16 are `+ 0` made `- 0` (l.109 two, l.203 two, l.319, l.320, l.350 four, l.351 two, l.364 four): a
+    negative nought alone.
+  - l.138, three (the guard of `fileOfCard` against a card that names no body, count or spacing): no data
+    holds such a card; and the line is rewritten by the pipeline builder's loan (O2615). Left to that head.
+  - l.190 `room <= 0` made `<`: the same program (no room lays no place, and no file is null all the same).
+  - l.236 `file.id < 0` made `<=`: differs only for a helper whose id is the machine's greatest whole number.
+  - l.379 `haul.id < 0` made `<=`: differs only for a hazard numbered nought, and then finds the same one.
+  - l.382 `!laid || !clock` made `&&`: the same program (`laid` is found only among the ground's own, so its
+    clock is always found).
+  - l.380, the last `&&` made `||` (any hazard of the role's ground would pass for the haul-back's): NOT
+    HELD. It differs only where another mark of the role's ground stands in the list before the haul-back on
+    the tick after the burst; none does in two loops of the fixture. UNKNOWN whether a fight can hold one.
+- MEASURED at the end, alone, 8:13:12 to 8:13:48 AM MT: `npx tsc --noEmit` 105 lines, none outside
+  `tests/world/effects`; the three files, `tests/lands/la8/called-marks-ride` and the six scanners: 10 files,
+  144 passed and 2 expected fail (D8's two).
+- NOT RUN: the whole `npm test`; a build; any stored ride; the other bombardier files of `tests/sim/boss/`.
+  `src/data/MANIFEST.json`, the stored rides and every source file do not move. Free disk
+  5046 MB.
+
+## D8 (FOUND, A FAILING TEST, NOT CURED): THE MARKS OF THE GIANT'S CALL STAND EMPTY AFTER THE BIRTH. PICK (2) RULED. THE DOOR'S YES
+
+Written Dec 10, 2026, 8:04 AM MT (clock read).
+
+- THE RULING ON PICK (2) (the lead's ld8y of 7:54 AM MT, STATED): pick (2) of `src/sim/enemies/formation.ts`
+  (`called`: the first of a file enters on its mark, the others leave theirs for their places behind it)
+  STANDS, and the six marks of the tell stand. ONE TERM: "from the step of the birth on a mark is drawn only
+  where a body stands on it or enters by it; the marks of the followers that left for their places behind
+  their first end at the birth step, so that no empty mark stands and promises an entry."
+- AS BUILT (MEASURED 8:00:19 to 8:00:26 AM MT, alone, by a scratch test under `tests/lands/la8/`, removed
+  after; the fight of the Giant Marble Acolyte of LA8.4 ridden on the real loop by the hand of
+  `tests/lands/la8/hand.ts` on both bed seeds; what the ride is handed is said in that file: the fights
+  before written down as done, the wave clock one tick before the fight's mark, the knight's levels): on the
+  step six Acolytes are born the fight tells six marks; no body touches four of them on seed 20261202 and
+  three on seed 20261203; the key stands 30 steps on from the birth (the card's Strike, ENEMIES-bosses.md
+  l.630) with those marks in it. That is not "within a few steps of the birth".
+- WHERE IT IS (STATED, read): the key is the frame's, `src/sim/boss/index.ts`: written whole at the tell
+  (l.2885), kept through the call's hazard by `keepMarks` (l.4330), the helpers born in `callHelpers`
+  (l.3153) at the tell's end, the rule told after the last is born (l.3174). No line of mine writes or
+  draws a mark. The cure is the boss builder's to choose (rule 24); the scene reads the key.
+- UNKNOWN: why, on seed 20261202, four marks are untouched where five of the six born carry a file's word (a
+  body in no file touches no mark either); I did not look into the frame's placing.
+- THE TEST: `tests/lands/la8/called-marks-ride.test.ts`, new: two plain tests (the call is told by its
+  marks, Acolytes are born, some stand off every mark) and EXPECTED FAIL D8 on both seeds (on the step of the
+  birth no mark is told that no body of the call stands on), with its row in `tests/tools/skips.list.ts`
+  (owner: the boss builder; lifts: the keeper's row O2695, given 8:07 AM MT). PICK in the test: the weakest reading of the
+  term, the step of the birth alone; the steps after are not held.
+- MEASURED, each alone: the expected fail read with its mark off, 2 failed for the reason named (4 and 3
+  marks told empty), the mark set back; `npx tsc --noEmit` 8:03:34 to 8:03:53 AM MT, 105 lines, none outside
+  `tests/world/effects`; the new file with `tests/tools/skips`, `picks`, `picks-unnamed`, `tests/data/picks`,
+  `tests/no-clock`, `tests/engine-math`: 7 files, 85 passed and 2 expected fail; `node tools/skips.mjs
+  --check` PASS, 149 rows.
+- NOT RUN: the whole `npm test`; a build; any stored ride. `src/data/MANIFEST.json`, the stored rides and
+  every source file do not move. Free disk 5046 MB.
+- THE DOOR (O2391): the enemies' builder's YES came at 7:58 AM MT (STATED by him: on the lines as my mail
+  named them, the files not read by him yet; a thing to mend would come as one line and does not hold the
+  hand-in).
+- THE ONE NOT HELD of piece 2 (l.318 of formation.ts) is named to the keeper as a row (7:57 AM MT), by ld8y:
+  his O2696, mine. CLOSED at 8:33 AM MT: the mutant is the same program (see piece 2, mended), no test owed;
+  the keeper and the floors builder are told. The enemies' builder read the door's lines at 8:04 AM MT: nothing to mend, his yes
+  stands unqualified (STATED by him; my tests not run by him).
+
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 3: `src/sim/boss/skylord-la8.ts` AND `src/sim/boss/marksman-la8.ts`
 
 Written Dec 10, 2026, 7:48 AM MT (clock read). No line of a source file is changed in this piece: each mutant was
@@ -120,9 +659,13 @@ file). Every sweep ran alone on the machine, nothing beside it.
   - 3 need the world's tick 0: l.451 and l.516 (a giant's axis given on tick 0), l.673 (a body first in view
     on tick 0).
   - 2 are a tie of two bodies of one file level on its bearing: l.654, l.655 (the file's first and last).
-  - 1 is NOT HELD and I did not pin it: l.318, the owner's guard of `lanesInPlay` (`o.id === but ||` made
-    `&&`): it differs only for a body in a pattern that is neither the enemies' nor a giant. UNKNOWN whether
-    any hand of the game makes one; `formationInPlay`'s same guard is held.
+  - 1 is the same program in the module's own order (MENDED Dec 10, 2026, 8:39 AM MT: I first wrote it NOT
+    HELD with an UNKNOWN, and that was wrong; the keeper's O2696, read by the floors builder at 8:32 AM MT
+    and by me): l.318, the guard of `lanesInPlay` (`o.id === but ||` made `&&`). It could differ in two
+    places and does in neither. A body neither the enemies' nor a giant: `gridPart` answers null for it
+    (l.154), so the line's last word skips it. The asker itself: both callers set `note.at = -1` before
+    they ask (l.404 before l.415, l.453 before l.456) and `inPattern` is false for `note.at < 0` (l.291).
+    No test is owed. `formationInPlay`'s same guard is held.
 
 MEASURED after the tests were written, each alone: `npx tsc --noEmit` 7:28:15 to 7:28:37 AM MT, exit 1, 105
 lines, 0 outside `tests/world/effects` (as on main); the eight formation files with the scanners
