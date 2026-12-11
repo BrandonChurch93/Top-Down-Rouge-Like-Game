@@ -31,7 +31,7 @@ import { describe, expect, it } from 'vitest';
 import { chestOf } from '../../src/ui/binders/chest';
 import { textScales } from '../../src/ui/window-rule';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { CELLS, SCREEN, answers, atChoice, cardOf, cells, fileOf, said, tap, usesOf } from './closed-choice';
+import { CELLS, SCREEN, answers, atChoice, cardId, cardOf, cells, fileOf, said, tap, usesOf } from './closed-choice';
 import { composed } from './helpers';
 
 describe('a tap on a closed choice of the chest\'s choice (row O2926)', () => {
@@ -117,5 +117,41 @@ describe('a tap on a closed choice of the chest\'s choice (row O2926)', () => {
       }
     }
     expect(taps).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+
+  // ONE PATTERN WITH THE LEVEL UP (the core math builder's src/app/core.ts, `tapped`: "a closed choice is opened
+  // by a finger's tap alone ...; acted bare, a card is taken as it was"). The page tells the core of every finger
+  // that lands on a control before it acts (src/app/game.ts, the pointer's landing: `core.handRest`), and of no
+  // other device; keys, a controller and the mouse tell their focus first, and the focus opens.
+  it('where one choice stands open, a card acted bare, with no finger landed on it (a rider, a test, the play proof), is taken as it always was: one act sends that choice', () => {
+    let acts = 0;
+    for (const { cell } of cells(true)) {
+      const count = chestOf(atChoice(cell.window, cell.scale, cell.lot).state()!)!.choices.length;
+      for (let place = 0; place < count; place++) {
+        const core = atChoice(cell.window, cell.scale, cell.lot);
+        const choice = chestOf(core.state()!)!.choices[place]!;
+        core.act(cardId(place));
+        core.step();
+        acts += 1;
+        expect(answers(core), `${cell.at}, the choice ${choice} at place ${place} acted bare`).toEqual([choice]);
+      }
+    }
+    expect(acts).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+
+  it('a finger marks its own act alone: after its tap opened a closed choice, a bare act on another closed choice takes that one', () => {
+    let seen = 0;
+    for (const { cell, core, closed } of cells(true)) {
+      const reached = closed.find((at) => cardOf(core, at) !== null)!;
+      const other = closed.find((at) => at !== reached);
+      if (other === undefined) continue;
+      tap(core, cardOf(core, reached)!);
+      expect(answers(core), `${cell.at}: the tap opened and sent nothing`).toEqual([]);
+      core.act(cardId(other));
+      core.step();
+      expect(answers(core), `${cell.at}: the bare act after the tap`).toEqual([chestOf(core.state()!)!.choices[other]]);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
 });
