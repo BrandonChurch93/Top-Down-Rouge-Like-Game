@@ -69,7 +69,7 @@
 //   of a way cut off.
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
-import { addHazard, enemyById } from '../contract/index';
+import { addHazard, enemyById, shapeBox } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, DataId, Enemy, HazardFigure, HazardMark, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import { groundAt, hideGround, showGround } from './grounds';
@@ -1061,43 +1061,50 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * the aisle's edge to the ring's wall (l.522 "reaches from wall to wall of the ring wherever it stands",
    * l.524 "The row hurts (Hit) along its whole length, between the guards as well as on them; the gap does
    * not", "where the round wall cuts the row short, those beyond the wall do not show").
-   * PICK (l.524 "The row hurts ... along its whole length ...; the gap does not" names no shape of the row's
-   * end at the gap): the band's end at the aisle is round and touches the aisle's edge, so that no part of
-   * the row reaches into the gap.
-   * PICK (l.522, l.524 name no shape of the row's end at a round wall; no reader takes a box yet, BUILD-36
-   * 1 (e)): a STAND-IN, a capsule across the march whose far round tip lies on the wall on the row's middle
-   * line (the lead's ruling of Dec 8, 2026, 6:12 AM MT, (b): "the stand-in capsule's far tip on the wall on
-   * the row's middle line, at both ends", which changes his word of Dec 3, 2026, 5:25 PM MT under BUILD-36,
-   * "cut at the wall", by which the capsule was drawn in to touch the wall from inside: "as built it was
-   * wrong against l.522", a guard that showed near the wall stood clear of what hurt). So the row hurts on
-   * its middle line from the aisle's edge to the wall, where its guards stand, and the capsule's round end
-   * lies in part beyond the round wall, where no body can stand; inside the wall it lies inside the row's
-   * strip, so nothing hurts beyond the row where a body can stand (BUILD-36, one, as the ruling reads it).
-   * Where the wall leaves less floor on that line beside the aisle than the band is deep, it is the disc
-   * from the aisle's edge to the wall on that line; where the aisle's edge lies at or beyond the wall on
-   * the row's middle line, the side has no floor on that tick: a point without size on that edge, which is
-   * no floor. The row's true shape, its strip cut by the round wall, is owed (a shape the contract's keeper
-   * has not given) and not built here. To undo: `far` below is the farthest middle of a disc of the band's
-   * radius that lies inside the wall.
+   * A BOX ACROSS THE MARCH (the contract's BoxShape, H1; the keeper's row O2045; the lead's order br196 of
+   * Dec 11, 2026, 7:54 AM MT: "the Muster row is laid as a box from the aisle's edge to the wall"): its
+   * middle line is the row's, its half width half the row's depth, its first end on the aisle's edge and
+   * its second the wall's, so its half-length vector points out of the gap. Its end at the aisle is square
+   * and lies on the aisle's edge: the row hurts into its corners there, and no part of it reaches into the
+   * gap. Until this order the row was a STAND-IN, a capsule across the march (the pick of BUILD-36 1 (e),
+   * "no reader takes a box yet", gone since Contract 3B; the lead's ruling of Dec 8, 2026, 6:12 AM MT, (b),
+   * set its far tip on the wall on the row's middle line): its round ends spared the row's corners at the
+   * aisle's edge and at the wall, a side whose floor on the middle line was shorter than the row is deep
+   * was a disc, and a side with floor on the row's inner line and none on its middle line was no row
+   * (tests/sim/boss/warlord-muster-row.test.ts, clause 6).
+   * PICK (l.522, l.524 and the order name no end of a box at a ROUND wall): the far end lies on the wall on
+   * the row's line nearest the ring's middle, where its floor between the walls is longest (`widest`): the
+   * shortest box that holds the row's whole floor. So one far corner lies on the round wall and the rest of
+   * that end beyond it, where no body stands; inside the wall the box is the row's strip and nothing more
+   * (BUILD-36, one), and the cut at the wall is the picture's (l.154), as the mark's. To undo: `b` below
+   * the ring's radius out, where the side's printed mark ends (sideMark), the row that mark's box cut to
+   * the row's depth.
+   * PICK (l.522, l.524 name no shape of a side with no floor; a box with no length has no way across, the
+   * contract's "unit normal of (hx, hy)"): where the aisle's edge lies at or beyond the wall on every line
+   * of the row, the side has no floor on that tick and is, as before the order, a point without size on
+   * that edge on the row's middle line, which is no floor. To undo: a box of no length there.
    */
-  function rowOf(fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, front: number): Shape {
+  function rowOf(fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, front: number): HazardShape {
     const ring = fight.ring!;
     // Along the march from the ring's middle: the band from its back to its front.
     const { from, to } = rowReach(fight, kit, front);
-    let r = (to - from) / 2;
-    const along = to - r;
-    // Across the march, counted outward on this side: the wall on the row's middle line, and the aisle's
-    // edge, no nearer than the other wall on that line (a side that holds the whole ring, the aisle beyond
-    // the far wall: from wall to wall).
-    const end = Math.sqrt(Math.max(0, ring.r * ring.r - along * along));
-    const edge = Math.max(side * gap + kit.muster.gapL / 2, -end);
-    // Less floor on the line than the band is deep: the disc from the aisle's edge to the wall; none: a point.
-    r = Math.max(0, Math.min(r, (end - edge) / 2));
-    const near = edge + r;
-    const far = Math.max(end - r, near);
-    const a = ringPoint(fight, aim, along, side * near);
-    const b = ringPoint(fight, aim, along, side * far);
-    return { kind: 'capsule', x0: a.x + 0, y0: a.y + 0, x1: b.x + 0, y1: b.y + 0, r };
+    const half = (to - from) / 2;
+    const along = to - half;
+    // Across the march, counted outward on this side: the aisle's edge.
+    const aisle = side * gap + kit.muster.gapL / 2;
+    // The wall on the row's line nearest the ring's middle, where its floor between the walls is longest.
+    const inner = Math.min(Math.max(0, from), to);
+    const widest = Math.sqrt(Math.max(0, ring.r * ring.r - inner * inner));
+    if (half <= 0 || aisle >= widest) {
+      // No floor on any line of the row: a point without size on the aisle's edge.
+      const at = ringPoint(fight, aim, along, side * aisle);
+      return { kind: 'capsule', x0: at.x + 0, y0: at.y + 0, x1: at.x + 0, y1: at.y + 0, r: 0 };
+    }
+    // From the aisle's edge, no nearer than the other wall on that line (a side that holds the whole ring,
+    // the aisle beyond the far wall: from wall to wall), to this wall on it.
+    const a = ringPoint(fight, aim, along, side * Math.max(aisle, -widest));
+    const b = ringPoint(fight, aim, along, side * widest);
+    return shapeBox(a.x + 0, a.y + 0, b.x + 0, b.y + 0, half);
   }
 
   /**

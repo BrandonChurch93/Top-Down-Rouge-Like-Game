@@ -101,6 +101,130 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O2045, A MOVER OF THE REAL LOOP: THE MUSTER LINE'S ROW IS LAID AS A BOX FROM THE AISLE'S EDGE TO THE WALL; THE ROW HURTS INTO ITS CORNERS (the lead's order br196 of 7:54 AM MT and his term br197 of 9:12 AM MT, Dec 11, 2026; written 10:08 AM MT, Dec 11, clock read)
+
+**The order** (br196): "ENEMIES-bosses.md l.524: the row hurts along its whole length, between the guards as
+well as on them; the gap does not. ... today the round ends spare the row's corners at the aisle's edge and
+at the wall. ORDERED: the Muster row is laid as a box from the aisle's edge to the wall. A failing test
+first; tests/world/effects/muster-dev-row.test.ts and the one stored ride that meets the row move with it.
+IT IS A MOVER". **The term** (br197): this head "rides only TOGETHER with
+tests/world/effects/muster-dev-row.test.ts and src/world/effects/dev/muster-row.ts ... in one round, the
+round of the movers".
+
+### 0. What a player sees (one sheet)
+
+- BEFORE: each side of the marching row hurt as a rod with round ends. A knight in a corner of the row,
+  at the aisle's edge or at the round wall, near the row's front or back, stood in the row unhurt; a
+  short side by the wall hurt as a disc; a side with floor only on the row's line nearest the ring's
+  middle did not hurt at all.
+- NOW, by the rules: every place of the row's strip inside the ring hurts, from the aisle's edge to the
+  round wall and from the row's back to its front. The gap hurts nowhere, as before. The guards, the
+  tell's lanes, the printed mark of the tell and every figure of the card are unchanged.
+- NOT YET SEEN: the band is drawn by the scene (`src/scenes/level/muster-band.ts`, `musterRowOf`), which
+  today takes a capsule alone and gives nothing for a box: OVER THIS HEAD ALONE THE BAND OF THE ROW IS
+  NOT DRAWN. That is the scene builder's file and his cure; this head must not land without it (below,
+  3). A LOOK IS OWED and is the scene's, once his band draws the box; I painted nothing.
+
+### 1. The count first, by scripts (the probes were never committed)
+
+- THE ROW BEFORE THE CURE, MEASURED by the failing test (8:34 AM MT, on 390bddbf with the new clause
+  alone): 2 of 2 tests failed. The fixture's sweep: 43,944 of 226,097 asked places of the row's strip
+  inside the ring were not in the band, and on 142 steps the band was awry (a disc or none). The ride of
+  the real loop (the stronger Warlord of LA1.9, seed 20261202): 18,138 of 92,967 places spared; the first
+  named: "a place of the row -0.300 L along the march from its middle line, 0.037 L out from the aisle's
+  edge ... is not in the band".
+- THE STORED RIDES, all 23 (replays/ 6, judged/ 17), played by `node tools/replay.mjs` on the cured tree,
+  alone, 8:50:20 to 9:09:30 AM MT: 14 equal at every checkpoint and at the end, 9 not. The same 9 on the
+  tree BEFORE the cure (warlord.ts as 390bddbf holds it, put back and proved by cmp), 9:09 to 9:16:43 AM
+  MT: 0 of 9 equal, each at the same checkpoint with the same played hash as with the cure.
+  - Equal with the cure (MEASURED): the six of LA1.1, `judged/la1-10-all-seed-20261203-ipad.json` (a
+    stronger Warlord fought and the level cleared), two of LA1.8 (`...20261203-ipad`,
+    `...20261203-phone-upright`), `judged/la1-5-none-seed-20261203-phone-sideways.json`, the four
+    `replays/la1-1-*`.
+  - The two of LA1.8 that were unequal before the cure (`judged/la1-8-none-seed-20261204-wide.json`,
+    `judged/la1-8-none-seed-20261205-phone-sideways.json`): STATED by a probe of my own that plays a file
+    with the tool's own `playFile` and writes every played checkpoint: all 37 played checkpoints and the
+    end are the same with the cure as without it.
+  - The other seven (five `judged/la1-5-*`, `replays/la1-5-all-seed-0.json`,
+    `replays/la7-5-all-seed-0.json`): their levels hold no fight of the Warlord (src/data/levels.json,
+    read by a script), so `rowOf` is never run in them.
+  - SO: THE CURE MOVES NO STORED RIDE OF MY TREE'S SET (0 of 23). It moves the real loop where a body stands in a corner
+    of the row: my own ride of LA1.9 shows 4,384 guards on its marching steps where it showed 4,380.
+  - THE WEAK SIDE OF THIS COUNT, found between 10:07 and 10:08 AM MT by reading GitHub (no fetch): THE STORED RIDES OF MY
+    TREE ARE NOT MAIN'S. My head stands 823 commits behind main 567ee9a4 (GitHub's compare; merge-base
+    b147e9bb) and holds the rides of round D (883a71d3, a257ba64; data set 5193a76820d3); main holds the
+    set stored anew on the join of the fifth round (6b3b0834; data set d04f2961e7e4): all 23 files are
+    other blobs. So (i) the 9 that are unequal on 390bddbf before the cure are my LINE'S, not main's: my
+    head holds movers that landed since round D (9e1e3621, ea3ee94d, 1a490624, b5dfa70a, 213b2123) over
+    rides older than they; which of them moves which ride I did not read (UNKNOWN). (ii) WHICH OF MAIN'S
+    23 RIDES THIS CURE MOVES IS NOT MEASURED: my tree cannot play main's set (another data set, which
+    the loop refuses), and a merge of main under my head waits on the lead's word. The files this piece
+    touches are the same blobs on main 567ee9a4 as on 390bddbf (MEASURED by gh api: `warlord.ts`, the
+    three tests, the scene's `muster-band.ts` and `muster-march.test.ts`, the effects' two files), so the
+    cure lies on main as it lies here.
+
+### 2. The failing test first, then the cure
+
+- `tests/sim/boss/warlord-muster-row.test.ts`: clause 6 is new, "THE ROW HURTS ALONG ITS WHOLE LENGTH":
+  on every marching step, places on lines along the march a hair inside and outside the row's back and
+  front and between them, and across it a hair either side of the aisle's edge, a hair inside the round
+  wall and between the two (`ASKED`, the test's own reckoning, no number of the game); a place of the
+  strip inside the ring must be in the band (`seen.spared`), a place inside the ring and outside the
+  strip must not (`seen.outside`, clause 4, asked now of the same places). The band is read as a box or,
+  as the stand-in was, a capsule. RED before the cure as above; GREEN with it: spared 0, awry 0.
+- `src/sim/boss/warlord.ts`, `rowOf` alone: a box by the contract's `shapeBox`, its middle line the row's,
+  its half width half the row's depth, its first end on the aisle's edge (no nearer than the other wall),
+  its second on the wall. `sideMark`, `sidesOf`, `rowReach` and the figures are untouched. No number of
+  the game is typed; no new key of the bag; no door.
+- PICK 1 (l.522, l.524 and the order name no end of a box at a ROUND wall): the far end lies on the wall
+  on the row's line nearest the ring's middle, where its floor is longest: the shortest box that holds
+  the row's whole floor. One far corner lies on the round wall and the rest of that end beyond it, where
+  no body stands; the cut at the wall is the picture's (l.154). To undo: the far end the ring's radius
+  out, as the printed mark's box. WHY NOT THE RADIUS: with it the box would reach farther beyond the wall
+  than any check of mine could bound; with this end the old check "no farther than the wall" stays as
+  tight as a box allows.
+- PICK 2 (l.522, l.524 name no shape of a side with no floor): where the aisle's edge lies at or beyond
+  the wall on every line of the row, the side is, as before, a point without size on that edge, which is
+  no floor. To undo: a box of no length there (the contract's box has then no way across).
+
+### 3. What turned in tests, and what is red in other owners' files
+
+NO CHECK TAKEN AWAY; three of mine TURNED with the order as their cause:
+- `warlord-muster-row.test.ts` clause 3: the far end "on the wall on the row's middle line" is now "on
+  the wall on the middle line or beyond it, and no farther than the wall on the row's longest line".
+- `lane-ends.test.ts`, the W4 test: "on its middle line and no farther" is now "on its longest line and
+  no farther, nothing in the aisle"; it holds the box's four corners (none in the aisle, the deepest on
+  the wall).
+- `warlord.test.ts` (the test of the row's reach): the wall is read on the row's longest line.
+
+RED OVER THIS HEAD IN FILES THAT ARE NOT MINE (MEASURED, 9:42:53 to 10:06:50 AM MT, alone, 116 files: every test file outside tests/sim/boss that names the Warlord, the Muster or a level of the first land that holds one, and tests/capture whole):
+- `tests/scenes/level/muster-march.test.ts` (the scene builder's), 1 failed: "the ride saw the band:
+  expected 0 to be greater than 0". `musterRowOf` (`src/scenes/level/muster-band.ts`) gives null for a
+  shape that is no capsule, so the scene's bands (`model.ts`, musterBands) hold no row: THE BAND IS NOT
+  DRAWN. The cure is his: read the box (middle (x, y), half-length vector (hx, hy) from the aisle's edge
+  outward, half width `w`); a side with no floor stays a capsule of radius 0.
+- `tests/world/effects/muster-dev-row.test.ts` (the effects' painter's), 1 failed: its line-for-line copy
+  check of `rowOf` ("the rules' line that begins \"let r =\": expected undefined to be defined"). His
+  dev copy `src/world/effects/dev/muster-row.ts` moves after the new `rowOf`; by br197 this head rides
+  only together with his two files.
+- `tests/capture/players-ride.test.ts`, 9 failed: the nine stored rides of my line named in 1 (i), unequal
+  before the cure as well (by `tools/replay.mjs`); my line's, not main's, not this cure's.
+- A CLONE'S, NOT THE TREE'S (files my sparse clone does not hold, ENOENT): `tests/bots/policy.test.ts`,
+  five files of `tests/lands/la7` (whole files, `research/round8/model/...`),
+  `tests/capture/judged-rider.test.ts` 5 (the same file), `tests/world/bodies/big/carried.test.ts` 2 and
+  `warchief-stronger.test.ts` 1 (`assets-src/body-la1-*`).
+
+### 4. MEASURED on this head's tree
+
+- tsc --noEmit: exit 0 (9:20 AM MT).
+- THE WHOLE of `tests/sim/boss`, alone, niced, 9:20:42 to 9:42:09 AM MT: 399 files; 6,962 tests: 6,822
+  passed, 0 failed, 131 skipped, 9 todo.
+- The 116 files outside `tests/sim/boss` named in 3: 1,754 tests: 1,735 passed, 19 failed (2 by this cure in two owners' files, 9 my line's stored rides, 8 a clone's), and 6 files not loaded (a clone's).
+- `node tools/skips.mjs --check`: exit 0 (154 rows; no mark laid or taken).
+- NOT RUN: the whole `npm test`, `npm run build`, the page check, tests/sim outside the lists named
+  here, any picture. The data set (MANIFEST) is not moved; no stored ride is written.
+- Free disk 3300 MB.
+
 ## J2: O3041, SWEEP 6, THE LINES BOTH BOSSES RUN: 40 CHANGES, 37 CAUGHT, 3 STOOD; TWO HELD NOW BY TESTS, THE PLACES OF THE CRY'S MARKS AMONG THEM (the lead's br192, br195 and br196, Dec 11, 2026; written 8:30 AM MT, Dec 11, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
