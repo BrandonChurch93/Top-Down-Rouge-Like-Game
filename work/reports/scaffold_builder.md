@@ -1,5 +1,215 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 10, 2026, 10:09 PM MT: THE SWEEP OF MY OWN RULES (the lead's sb33), the signatures of lands 6 to 8, and the bound of pick (b) of the banner's door (sb35). ONE head over 4b1a6e8d, tests alone
+
+MANIFEST not moved. Stored rides not moved; none recorded. No line of src moved. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN. Free disk at the end: 1371M (1,374 MB at 8:51 PM; no fetch, no build, no whole folder, no merge of main: sb30 to sb35).
+
+**The orders:** sb33 of 6:35 PM MT: "a sweep for untested places in your own rules; change one line at a time in a scratch copy, ride the one file that should catch it, and hold each gap with a test; a place that stands on a fault of the game is named to me and not cured. One head, with the counts of caught and stood." sb35 of 8:51 PM MT: the four picks ruled, the bound on pick (b) "one clause, in your next sha", "Say df."
+
+**The head:** 69e42daa37ac156106c11acf354635f63b9720db, ONE commit of tests over 4b1a6e8de894f48cb2872c2c37ba318f23d1ce8b (the unscathed-block cure, over a9287b53, over b147e9bb; main caf5e0f3 under it, not merged under again: the DISK WARNING). This report is one commit over it and moves no code. 20 files: 17 new test files under tests/sim/boss/ (197 tests), and three of mine changed: tests/app/banner-door.test.ts (3 clauses more), tests/sim/boss/breaker-la8.test.ts and tests/sim/boss/breaker-la7.test.ts (a fault of the tests cured, below).
+
+**THE COUNTS OF THE SWEEP.** What was swept: the 18 signature files of my seat as SIGNS B, src/sim/boss/{bombardier,breaker,marksman,runner,skylord,warlord}-la{6,7,8}.ts. In a scratch copy (the tree's file was never changed; vitest was pointed at the copy), one line was changed at a time: a sign of a sum turned, a relation moved by its tie, a number moved by one, a true turned false, an and turned or, a += turned -=, a floor turned ceil, a line of one statement dropped. For each change the test files of that signature were ridden.
+- 3,043 changes. CAUGHT 2,319 (a test went red), and 3 more caught by a hang (the ride never ended: a loop that no longer ends). STOOD 721 (every test stayed green).
+- Of the 721 that stood: **347 HELD** now, by the 17 new files (each change ridden again against the new file in the scratch copy and seen red); **257 EQUAL** (no test can tell the change from the tree: the reason of each is below); **37 GUARDED BY THE DATA** (the change differs only for a number the game's data does not hold, each named below); **71 EDGES** that are exact ties or unreachable (a > against a >= where two floats would have to agree to the last bit, and the like; no test written, each named below); **9 PLACES LEFT UNHELD**, real, each a stage I did not build (named below, last of this section). Open: 0.
+- **A place that stands on a fault of the game: NONE found.** Every change that stood was read and given its reason (the list below); in none did I find the game doing a wrong thing. That is my reading of 721 places in one evening, not a proof.
+
+**THE 9 LEFT UNHELD (real, named; no cure of the game is owed, a test is):**
+- bombardier-la6.ts: l.125 and l.224, an and turned or (a stand of the Cannon Warden that is not the Slam's wait; the Slam's wait with the Hammer Warden no farther out than the ruling's length); l.207, an or turned and (the start lasts one tick in the fixture); l.212, === turned !== on 'windup' (decides only in the barrel's wind-up, not ridden); l.215, an and turned or (a barrel burst while its attack is still under way and the Hammer Warden in its reach). 5.
+- runner-la8.ts: l.337, p.x - ring.x turned p.x + ring.x (every fixture's ring lies at nought: the sign stands until a twin on a moved ring is ridden); l.369 and l.485, `own.up = false` dropped (a visit to the inner rail that ends and the next begins with the role not asking tips between). 3.
+- warlord-la8.ts: l.245, the unit of a knight at no distance (the knight exactly on the square's middle, where the Hierarch's own body stands). 1.
+The lines of each are in the list below under the words "(not held)". I hold them in a next head if you want them; I did not hold the head for them.
+
+**WHAT THE OLD TESTS DID NOT STAND ON (the kinds of gap, each now held):**
+- the second axis and the ring's own place: nearly every fixture had its ring at 0,0 and its line due east, so a sign on a y-part or on ring.x / ring.y answered the same. Held by twins on a moved ring and by stages askew of both axes (breaker-la7-askew-edges, warlord-la8-moved-edges, bombardier-la6-askew-edges, runner-la8-rail-edges, marksman-la7-arch-edges, skylord-la7-edge-places);
+- the edges of a rule's own measure: a hair inside and a hair outside (every *-edges file);
+- rule 2 of addendum 014 with a solid a hair deep whose spine crosses the square, and one as deep as the rule's width; rule 1's PICK where two places as far lie in one ring of the net (warlord-la8-moved-edges, warlord-la8-mark-shapes);
+- LA8 l.171 "comes in through the open side" at a corner of the square, at both ends of all four sides (warlord-la8-moved-edges);
+- LA7 l.53/l.56, the Standing Stone's strip: asked of the seam with the Boggart at every turn about a stone by the wall and one prop at a time over a net of the whole ring, each answer judged by the test's own look (breaker-la7-askew-edges).
+
+**A FAULT OF TWO TEST FILES OF MINE, found by the sweep and cured (tests only):** tests/sim/boss/breaker-la8.test.ts and tests/sim/boss/breaker-la7.test.ts handed `toBeCloseTo` the helpers' NEAR, which is a LENGTH (a thousandth), where toBeCloseTo takes a COUNT OF DIGITS after the point. Read as a count it is no digit at all, and two lengths half a length apart passed for one. Now a named `CLOSE = 3` in each (three digits: within the helpers' NEAR). Both files green after the cure (39 and 40 passed); in breaker-la8 the cure itself caught one change that had stood. No expect of another owner's test moved.
+**A fault of a stage of my own new test, found and mended before the head:** in warlord-la8-moved-edges a prop stood at an exact tie of the rule's width, so the moved twin differed by one step of the search from the ring at nought (floats); the prop was moved off the tie. And one clause of breaker-la7-askew-edges was green for the wrong reason (no strip for want of room for the knight, not for the corner outside the wall); found when its change still stood, and rewritten as the net of every turn, which sees the corner of each hand alone.
+**A note on bombardier-la7 (no fault):** under the kit's numbers a Cap Lob's ring is in flight from the first throw to the last burst, so l.115 to l.117 decide only in the next lob's wind-up; held there.
+
+**THE BOUND OF PICK (b) (sb35: "from each of the two plates, every press that leads to a screen that is no live play leads to a screen that carries the banner and its cue. If no clause of banner-door holds that yet, one clause, in your next sha"):** no clause held it. tests/app/banner-door.test.ts, describe "the bound of the pick (b), the two plates", 3 clauses; the file 48 passed (48). Teeth: with the door changed in a scratch copy of src/app/core.ts, 2 of the 3 went red and 1 stayed green. That is MEASURED at about 8:55 PM MT when the clauses were written and is carried here from my notes; it was NOT ridden again on this head, and my notes do not say which line of the door was changed, so which clause stayed green and why is UNKNOWN here.
+
+**THE FOUR PICKS OF sb35, each RULED YES by the lead, each undone in `bannerHere` (src/app/core.ts) alone, with its plan line:**
+- (a) Controller lost says none; its one press clears the interruption and the screen under it says the banner again. Exact rules l.193 (I5).
+- (b) The wait for a land, the plate of a land that did not load and the plate of a thrown loop say none, WITH THE BOUND above. Narrower than the letter of GAME-PLAN-systems.md l.576 ("Any screen, but it is not drawn over live play") and of sb34; it stands on the bound, now held by the three clauses.
+- (c) A moment shown from outside (`fixed`) and a stored ride played back take no press and say none. No plan line names these two; the pick stands on the lead's YES of sb35 alone.
+- (d) While Save and leave is on its road to the store the banner stands and its offer takes no press. Exact rules l.103 (G6).
+
+**df (sb35 "Say df"):** 1371M free at 10:09 PM MT. It was 1,374 MB at 8:51 PM (STATED in sb35) and 1,370 MB at 9:38 PM (read then). Under your line of 1,600 MB: no build, no whole folder, no fetch, no merge of main was done.
+
+**Other hands of this stretch:**
+- unscathed-block (the rider's red of 8:43 PM): 4b1a6e8d (one test file over a9287b53), and by the landing builder's ask of 8:46 PM the same file as ONE child of aab567c12d10895effef722df300c27f1e3c8214: df3eb86d5ba4e927c3359e0cba9d9c42bbbf57e4 (tree 41053682a59ed588b977a18567b4c854c15dbc91) on agent/signs-b-unscathed, laid by the git data API with no pack; NOTHING ridden on it by me. The keeper's row for turning its lines exact once main holds the rider's cure: O2942 (rev 277), mine, waits on the landing.
+- the core math builder's ask of 9:07 PM (cm192/cm194, one more line of core.ts in `handLift`): answered YES with four bounds; no line of mine moved.
+
+**MEASURED on 69e42daa, niced 15:** tsc --noEmit 0 errors; `node tools/skips.mjs --check` PASS (156 rows); `node pipeline/parts.mjs --check` exit 0; `rg -c "slot " src/app/core.ts` prints nothing; ONE list of 49 named files (the 48 files tests/sim/boss/*-la[678]*.test.ts, old and new, and tests/app/banner-door.test.ts): 49 passed (49), 1,072 passed and 3 todo (1,075). That list rode with no other test, ride or build beside it on this machine; while it rode I ran a counting script over the sweep's logs and read files. After it one comment of breaker-la7-askew-edges.test.ts was widened: that file ridden again, 38 passed (38), and tsc again 0 errors.
+**NOT RUN, and why:** no build and no page check (under 1,600 MB); no whole folder (tests/app whole and tests/ui whole NOT ridden: this head moves no src, and core.ts least of all); main not merged under again (caf5e0f3 stays under it); tests/data/mutation-pictures.test.ts not ridden (a thin clone's). The rides of the sweep itself rode up to five beside each other and beside my other work: its counts are of single files, none a whole run.
+
+**THE LIST: every change that stood and is not held, by file, with the lines of the file at this head and the reason.** "equal:" no test can tell it; "GUARD": only for data the game does not hold; "EDGE": an exact tie or a place not reached; "(not held)": left, see above.
+
+**bombardier-la6.ts**: 164 changes, 134 caught, 30 stood; of the stood 7 held, 23 written down.
+- held by: bombardier-la6-askew-edges.test.ts (7)
+- l.118, 158, 288, 346 (6): GUARD: a guard of a state the role never hands this line in a fight (no ring or a ring not locked, a warden gone, no second body kept)
+- l.119, 355 (4): GUARD: on the data: the ring's radius less the Slam's length is more than one length, and Walk is more than one length a second
+- l.125, 224 (2): EDGE: decides only in a stand of the Cannon Warden that is not the Slam's wait (#11), or in the Slam's wait with the Hammer Warden no farther out than the ruling's length (#78); neither stage was built (not held)
+- l.166, 218, 224, 228, 351 (5): EDGE: an exact tie of two lengths, a place no ride of the fixture reaches
+- l.207 (1): EDGE: the start is one tick in the fixture, the tick he is laid: no tick of a start finds him standing (not held)
+- l.212 (1): EDGE: decides only in a wind-up of the Ingot Bowl, the Slam or the barrel; the first two have none in the kit and in a rest the attack's name is empty; the barrel's wind-up was not ridden (not held)
+- l.215 (1): EDGE: decides only where a barrel has burst while its attack is still under way and the Hammer Warden stands in its reach; not ridden (not held)
+- l.297 (2): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.358 (1): equal: the role reads that the answer carries the word plain, never its value (bombardier.ts l.1262)
+
+**bombardier-la7.ts**: 124 changes, 93 caught, 31 stood; of the stood 10 held, 21 written down.
+- held by: bombardier-la7-bud-edges.test.ts (10)
+- l.99 (2): GUARD: only a bud_grow_s of nought makes grows equal born; the data's is above it
+- l.115, 116, 117 (10): under the kit's numbers a ring of a Cap Lob is in flight from its first throw to its last burst (throws 24 ticks apart, a ring's life longer), so L115-117 decide only in the next lob's windup, where the lob before is judged a windup late and the wilt falls at the same rest
+- l.186, 207 (2): an empty list: the loop under the guard runs no turn
+- l.224 (2): beatTick makes the wilt a stand on its first tick: the tell and strike seconds of the beat are never read
+- l.232 (1): one signature a land: no other beat of that name; a wilt's began is its own
+- l.234 (3): beatTick is asked on the wilt's first tick alone, where left is all of wilt_open_s, above 1 s
+- l.234 (1): the Bombardier's host spills no coins (beat.ts: coins calls host.spill, the Runner's alone)
+
+**bombardier-la8.ts**: 224 changes, 164 caught, 60 stood; of the stood 33 held, 27 written down.
+- held by: bombardier-la8-chain-edges.test.ts (18); bombardier-la8-file-edges.test.ts (15)
+- l.109, 200, 316, 317, 347, 348, 361 (16): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.152 (1): the first of POINTS is overwritten at the loop's first step: which point starts as best has no reader
+- l.187 (1): room 0 lays no place and answers null either way
+- l.202, 313 (2): EDGE: differs only where a measured length equals another to the last bit (a place exactly on the clearance, a look exactly on the chain's line, a crossing exactly on the chain's far end); no rule names that side; not held
+- l.233 (2): a file's number is a body's id, and ids count from 1 (src/sim/contract/state.ts, nextId): never 0
+- l.311 (1): EDGE: differs only where the last look lay off the chain's line by exactly 1, to the last bit (where it lay on the line both give the look itself); no rule names it; not held
+- l.348 (1): the haul's side is written again on the next line, before any reader
+- l.376 (2): a hazard's id counts from 1 (src/sim/contract/state.ts, nextId): never 0
+- l.379 (1): the haul's hazard is found only where its clock exists: the two words are true and false together
+
+**breaker-la6.ts**: 79 changes, 50 caught, 29 stood; of the stood 22 held, 7 written down.
+- held by: breaker-la6-seam-edges.test.ts (22)
+- l.106, 162 (2): a crack's id has no reader in src: the ids need only differ, from 0 or from 1, counted up or down
+- l.164 (1): the return dropped falls on the next line's return: the attack is the Charge, no Smash
+- l.177, 211 (2): a crack whose hot time ends on this very tick: its hazard ends on this tick by its own endAt and the tick seam spends it; its times are the same either way
+- l.196 (2): a hazard's id is never 0: the state counts them from 1 (contract, state.ts nextId)
+
+**breaker-la7.ts**: 214 changes, 130 caught, 84 stood; of the stood 46 held, 38 written down.
+- held by: breaker-la7-askew-edges.test.ts (46)
+- l.95 (6): equal: the first values of the signature's own bag are written before they are read: armed, x and y by locked in the second place before any plant; passed, tantrum, lee and mark by the Quake's shelter (unsheltered) before its tick; lee is null till then, so mark and passed are not read
+- l.110, 127, 183, 308 (7): equal: armed is put down by plant or by the second Charge's struck before the stone is hauled, and locked writes it anew in the second place before any plant reads it
+- l.120 (4): equal: a place inside the ring has disc over nought; where disc is at most 1 or the way to the circle under 1 the line has too little room behind the stone (the stone's far side lies over 1.2 + 0.75 from the Boggart), so no strip either way
+- l.126 (1): equal: plant is asked on each live tick of the Smash; after the first the stone stands, or no room was found and the same place is asked again with the same answer
+- l.139 (1): GUARD on the data: ring.r less the stone's half is 5.25, over 1
+- l.140 (1): equal: at the exact tie the stone is put where it stands already
+- l.181 (1): equal: lee is not null only from the Quake's own tell to its struck, and no other attack locks between; a Quake with no strip writes a mark the tick does not read (lee null)
+- l.185 (1): GUARD: the second place holds the Smash or the second Charge alone, and a Charge's mark is no circle
+- l.235, 236 (2): equal: both hands are tried, and / side is * side for 1 and -1
+- l.237, 255, 280, 288 (5): EDGE: an exact tie of two lengths (a corner exactly on the wall, the knight exactly on the strip's edge or its near end, a band's edge exactly at the stone's far side, room for exactly the knight's body): differs only where two floats are the same to the last bit (not held)
+- l.274 (2): GUARD: the ids of marks begin at 1 (state.nextId.hazard), so no mark has the id nought
+- l.297, 329 (4): equal: hauled says unsheltered at every loop's opening, before the next Quake's tell, and struck puts lee and mark down
+- l.298 (1): equal: with return dropped the next line returns on the attack (a Quake is no Charge)
+- l.300 (1): equal: a first Charge's struck, or a Smash's, then asks plant with armed false or the stone standing: nothing is planted, and armed is put down as it is
+- l.323 (1): equal (MEASURED in the plain form by a probe, tick for tick the same to the next loop's tell, with a strip and with none): a beat of no seconds whose resolved says null goes on as after the attack (breaker.ts, after)
+
+**breaker-la8.ts**: 186 changes, 112 caught, 74 stood; of the stood 60 held, 14 written down.
+- held by: (a hang) (1); breaker-la8-drum-edges.test.ts (58); breaker-la8.test.ts (1)
+- l.177, 237 (2): way is 1 or -1: a product by it is the quotient by it
+- l.182, 188, 223, 225, 241, 303, 314, 362 (9): EDGE: a body or the ring touched exactly, a distance exactly at its bound, a line exactly between the axes, the fight's end on the very tick a lying drum's time ends: a float tie no rule names
+- l.235 (1): steer 0 gives along 0, which returns on the next line
+- l.236 (1): roll 0 has returned on the line before
+- l.250 (1): under the data's numbers a knight who can push is within the line's distance: shown already
+
+**marksman-la6.ts**: 82 changes, 67 caught, 15 stood; of the stood 7 held, 8 written down.
+- held by: marksman-la6-groove-edges.test.ts (7)
+- l.89, 90, 103, 146, 150 (7): equal: the same answer on every state the role hands this seam (read line by line, sb33 triage)
+- l.150 (1): EDGE: an exact tie of the bolt's bearing with the half arc, a place no ride of the fixture reaches
+
+**marksman-la7.ts**: 213 changes, 180 caught, 33 stood; of the stood 19 held, 14 written down.
+- held by: marksman-la7-arch-edges.test.ts (19)
+- l.201, 229, 230, 338, 339, 340, 341, 342, 343 (10): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.279, 420 (2): EDGE: differs only where a measured length equals a sum to the last bit; no rule names that side; not held
+- l.367 (1): -0 for -1: no body has id 0, ids count from 1 (src/sim/contract/state.ts, nextId)
+- l.421 (1): the return dropped falls on the next case's first line, which returns: every clock set there lies after this tick
+
+**marksman-la8.ts**: 181 changes, 154 caught, 27 stood; of the stood 5 held, 22 written down.
+- held by: marksman-la8-fan-edges.test.ts (5)
+- l.101 (1): a shot owed is never seen with tries of nought: before sets tries with it, or clears the shot
+- l.105 (1): a type's index in an annotation: no code of the ride
+- l.107 (3): GUARD: a step of nought degrees or under one; the data's is an eighth of a turn
+- l.122 (1): GUARD: a step wider than two whole turns
+- l.143, 145, 205 (6): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.180, 216, 217 (4): the shot's name is left stale with tries of nought: the next ask is of another step of the loop and sets both anew; haloOf says turns either way
+- l.199, 202 (2): EDGE: a way exactly the time's walk, a place exactly on the wall's line for the body: the same place but for the rounding
+- l.201, 202 (3): a distance is never under nought, and beyond most it is above 1 in every ring a body fits (GUARD of a ring no wider than the body by a length)
+- l.219 (1): the role reads the answer by 'skip' in it, not by its value
+
+**runner-la6.ts**: 72 changes, 58 caught, 14 stood; of the stood 0 held, 14 written down.
+- l.97, 193 (2): watch is asked twice a tick (tick, shies) and the second look finds what the first left: the same state
+- l.100, 101, 102 (3): GUARD: a data set that names one of greed_coins and greed_window_s and not the other, or neither; the data names both
+- l.112, 113, 115 (3): EDGE: a coin of another's on a puddle's very place (within 1e-9), two puddles on one place, a coin exactly 1e-9 from it
+- l.119 (2): the puddle is laid by cooled after the tick's one look, so its first look is a tick after it hardened, where tick > at holds
+- l.171, 172 (2): GUARD: the data's coin is worth 1 (times and by are one); a puddle of nought coins
+- l.181 (2): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+
+**runner-la7.ts**: 64 changes, 61 caught, 3 stood; of the stood 0 held, 3 written down.
+- l.79 (1): a half turn on is a half turn back: the same unit but for the rounding
+- l.122 (1): where the changed line writes until and the first does not, the next line finds the stretch broken and drops it
+- l.167 (1): EDGE: the knight's middle exactly his body's radius from the shadow's head
+
+**runner-la8.ts**: 459 changes, 339 caught, 120 stood; of the stood 37 held, 83 written down.
+- held by: runner-la8-rail-edges.test.ts (37)
+- l.122, 149, 167, 172, 178, 326, 455, 460, 461, 503 (22): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.147, 156, 167, 172, 217, 239 (6): equal: a leg's way is 1 or -1, so the changed line gives the same number
+- l.158, 170, 178, 312 (6): equal: times against over a number that is 1 or -1
+- l.167, 178, 189, 261, 265, 270, 273, 277, 280, 281, 335, 338, 346, 471 (20): equal: read line by line (sb33 triage): the changed line gives the same answer on every state the seams hand it
+- l.262, 265, 273, 277, 314, 315, 324, 338, 357, 360, 452, 473, 495 (21): EDGE: an exact tie within SAME, or a count one past the last point, a place no ride of the fixture reaches
+- l.337 (1): EDGE: the ring lies at nought in every fixture of this base: a sign of ring.x stands until a twin on a moved ring is ridden (not held)
+- l.369, 485 (2): EDGE: decides only where a visit to the inner rail ends and the next begins with the role not asking tips between the two; no ride of the fixture does it (not held)
+- l.401, 445 (5): GUARD: a guard of a state the seams never hand this line (no ring, no body, off the rails with a leg)
+
+**skylord-la6.ts**: 82 changes, 74 caught, 8 stood; of the stood 4 held, 4 written down.
+- held by: skylord-la6-slab-edges.test.ts (4)
+- l.136 (4): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a mark asks (the + 0 is there to make a -0 a 0)
+
+**skylord-la7.ts**: 99 changes, 78 caught, 21 stood; of the stood 15 held, 6 written down.
+- held by: skylord-la7-edge-places.test.ts (15)
+- l.135 (1): the some() only guards a filter that gives the same list either way
+- l.157, 209 (4): zero-sign
+- l.207 (1): EDGE: a root of exactly nought: the Moth's line touches the wall's line for its body at one place
+
+**skylord-la8.ts**: 90 changes, 83 caught, 7 stood; of the stood 0 held, 7 written down.
+- l.100, 101 (2): with no ring the next line asks for a ring and takes neither number
+- l.102 (1): at out equal to most the place drawn in is the place itself
+- l.102 (2): GUARD: only a ring no wider than its Skylord's body and a length tells them apart; the data holds none
+- l.102 (2): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+
+**warlord-la6.ts**: 65 changes, 62 caught, 3 stood; of the stood 1 held, 2 written down.
+- held by: warlord-la6-back-edges.test.ts (1)
+- l.153 (2): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+
+**warlord-la7.ts**: 97 changes, 78 caught, 19 stood; of the stood 8 held, 11 written down.
+- held by: warlord-la7-feet-edges.test.ts (8)
+- l.96, 97, 109, 141, 142, 143, 144 (10): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.139 (1): the two feet change names; nothing asks which is the first (the rider's stand reads wide alone)
+
+**warlord-la8.ts**: 548 changes, 405 caught, 143 stood; of the stood 73 held, 70 written down.
+- held by: warlord-la8-mark-shapes.test.ts (40); warlord-la8-moved-edges.test.ts (33)
+- l.157, 273, 274 (4): x + 0 against x - 0: they differ in the sign of a zero alone, which no reader of a place asks (the + 0 is there to make a -0 a 0)
+- l.202 (1): a capsule of no length: its two ends are one place, so the end the foot is put on (0 or 1 of the way) is the same place
+- l.245 (1): a knight on the place itself: every facing is then not a number, the sort leaves the order as it was, as with every facing nought
+- l.245 (1): EDGE: the knight exactly on the square's middle (d of nought): the Hierarch's own body stands there, and facing is nought on every side either way but by the one made-up unit (not held)
+- l.275, 314, 323, 326, 342, 348, 353, 359, 408, 410, 411, 412, 413, 421, 422 (18): EDGE: an exact tie of two lengths (a place exactly at the rule's width, on the square's very edge, or a stride that ends on a line): > against >= differs only where two floats are the same to the last bit (not held)
+- l.323 (1): equal: crossesSide is called only on the tick the knight comes to be inside the square, so out1 is never over nought there and the bound it is put against never decides
+- l.325 (1): equal: of a side's t.x and t.y one is nought, so the sign between the two parts of along turns the sign of the whole at most, and its size alone is read
+- l.341, 352 (2): GUARD on the data: a spine exactly along an axis (dx or dy of nought): changed to 1, a spine of one length on that axis is read as straight; it then lies within one length of the square, under way_out_clear_L 1.16, and fails by its nearness either way
+- l.379 (1): equal: where the spine crosses the square the gap is put at 1 - r in place of 0 - r; both are under way_out_clear_L (1.16) for every r, so the place fails either way
+- l.420 (1): equal: a round solid's reach made one length longer only widens the net of solids looked at closely; the close look decides the same
+- l.463, 464, 465 (4): equal: room is only an early way out of the search; with it wrong the search runs and finds no place that passes rule 2's own check of the ring
+- l.464, 467 (3): GUARD on the data: half * half against half / half differ only for a square whose half is not 1; with the half of 1.5 the room and the most are larger, a wider net, and no place beyond the true reach passes the check of the ring
+- l.467 (3): equal: a wider net (most too large): the places beyond the true reach fail the check of the ring, and the rings are laid nearest first
+- l.473 (1): equal: a ring of the net of no steps lays the middle alone, which was tried and failed the line before
+- l.479, 480, 481, 482, 483, 484 (26): equal: the whole-number root is mended by the two loops under it whichever way the first guess is off; where one loop is broken the other or the guess itself is already exact for whole numbers this small
+- l.488 (1): equal: at i of nought the one place is pushed twice under one key; the same place tried twice
+- l.591 (1): equal: through is false already whenever no square stands (set false where the square falls)
+
+
 ## Dec 10, 2026, 8:23 PM MT: THE BANNER'S DOOR OF THE CORE (the lead's sb34, the fork of fault 2b and the words of fault 1b on Pause). ONE head over b147e9bb, main caf5e0f3 under it. The core's half of the cure; the shell's half is the app builder's
 
 MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN. Free disk at the end: 1373M (1,376 MB at 7:24 PM; no fetch, no build, no whole folder: sb31 to sb34).
