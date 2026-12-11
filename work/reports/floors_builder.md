@@ -2,6 +2,22 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 7:30 PM MT: FB42 READ (the crowd's cure YES, the four other picks stand as working picks); THE 17 PX FOUND AND CURED (rule 23); THE PAVING NAMED TO THE SHEETS' BUILDER
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- FB42 (the lead, 7:20 PM MT): (a) YES, the crowd's cure goes into the look of Land 1: it is there since `707f9df05cc4604f64cbd3b506508cab5bed7cb8` (rule 22, over rule 19's mechanism). (b) to (e) stand as working picks inside this piece: no gem's light on Land 1 (rule 21, `9ca790e0`); the faint added light on the bodies left; the glow under a danger mark left, TO BE LOOKED AT AGAIN ON A BOSS'S MARK (NOT DONE); the paving's shift of about one screen px accepted. UNDER THE GUARD all of it is a working look until Brandon has seen the look sample; nothing is called finished.
+- THE COST ON A REAL DEVICE IS UNKNOWN. Every column of ms in this record is software drawing (SwiftShader) on this machine: it orders the three forms against each other and says nothing of a phone or a tablet.
+- THE PAVING: `2cc0d6286631df5a98bb2984f1779e8c3dc0e9c8` named to the sheets' builder for the pack at 7:21 PM MT. MY FAULT, CORRECTED AT 7:22 PM MT in a second line: the first said it moves the paving's pictures, the recipe and one script alone; MEASURED by git show --stat it moves 51 files (39 of assets-src/floor-la1/, 5 of its proof/, src/world/floors/frames.json, four of tests/world/floors/, this report).
+- RULE 23, A PICTURE IS THE PICTURE OF ITS OWN STATE AND VIEW, WHATEVER WAS LAID BEFORE IT: RED `6dfc9dfacc5134cfb3e2a086d321b16a7fca3431`, CURE `d0c0b5c7deca3e7840cfda1bd21aa0cff09d358e`.
+  - THE 17 PX of the block of 7:10 PM MT (the thickest crowd, the upright phone, a still after 30 pictures against a fresh page's; cause UNKNOWN then): MEASURED again at 7:21 PM MT, 17 px, the same count. THE CAUSE, MEASURED at 7:22 PM MT by one run with the size taken by hand: the pictures the map and the glow are laid from kept the size of the WIDEST table laid before, and the drawing's filter reads the same cells at other fractions of a larger picture, one step of 255 apart at a few px. Nothing a player sees; a still of a stored ride and a still of play were not the same file.
+  - THE CURE: the table's facts name the most cells a view of that size holds each way (`mostCols`, `mostRows`, `src/world/light/table.ts`), and the pictures are sized by it, up and down (`src/world/light/index.ts`). By the view's size and NOT by the table's own count, which steps by one as the camera moves over a cell's edge: a cure by the count would make a new picture at steps of the camera at some widths (seen red by hand at 12 and 28 cells wider; the test holds it at 32 widths).
+  - MEASURED on the cure, 7:29 PM MT: the same state and window, a still after 30 pictures against a fresh page's: 0 px in the three stills. Record: `tests/world/light/proof/in-play.json` (three runs added).
+  - NOT MEASURED: the wide window's ride to step 13300 again on this cure (0 px before it); a shake in play (the size may step at a shake's start and end where the view's cells stand at a round figure: two new pictures a shake, no more, by reading, STATED).
+- MEASURED on `d0c0b5c7`: `npx vitest run tests/world/light`: 1 file, 22 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0 (alone, niced). The whole npm test and the build: NOT RUN.
+- src/data/MANIFEST.json does not move; no stored ride moves.
+- Disk 1793 MB free at 7:30 PM MT.
+
 ## Dec 10, 2026, 7:17 PM MT: THE TWO PICKS OF FB36 BUILT INTO THE FIRST LAND'S LOOK (rules 21 and 22), each undone by one revert; NOTHING OF src HANDS THE LIGHT TO THE SCENE YET
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
