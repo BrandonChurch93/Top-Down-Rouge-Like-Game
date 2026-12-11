@@ -101,6 +101,70 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: THE CARRY'S BOUND AND AN OVERLAP BEGUN UNDER A HIT'S GRACE (the enemies builder's line of 7:12 PM MT; written Dec 10, 2026, 7:26 PM MT)
+
+One commit of tests alone over main caf5e0f39584da7758476ae93e2bed3e05424660, on a branch of its own
+(`agent/boss-la7-carry`), so that it lands in whichever round the enemies' movers land. No file of src, no
+data, no stored ride, no MANIFEST. `tests/sim/boss/warlord-la7-ride.test.ts` alone, and this record.
+
+**What was named.** On the enemies builder's head f6d804452c1d51a3811ff239b7b71edd3d46bd25
+`tests/sim/boss/warlord-la7-ride.test.ts` l.294 was red: the stronger form, seed 20261202, the other rider,
+`other.carry.beyondL`: "expected 0.8200000147211574 to be less than or equal to 0.000001". Green on main.
+
+**The cause, read.** STATED of my probe (never committed), on f6d80445 with the file as it stood:
+
+| tick | what |
+| --- | --- |
+| 2020 to 2031 | he stands on the Herald's rim (the two radii's sum) while it stands in the recovery of its Scimitar Reave; a guard (id 4, a Heavy Shieldbearer) walks at him |
+| 2032 | the guard touches him: a contact hit; his grace runs to tick 2062 |
+| 2033 to 2062 | in the grace he rides through the Herald's body to its middle (game-plan/BALANCE-feel.md l.251, hit-grace phasing) |
+| 2062 | the grace ends; he stands near the Herald's middle, most of the rim inside |
+| 2063 to 2066 | the rider's `shoveOff` (src/sim/rider/index.ts; the lead's pick of Dec 2, 2026, 9:45 PM MT) moves him out by the tick's share of the shove's pace; the Herald walks `back` to its banner over him; the bound of the carry, asked there, reads 0.82 L |
+
+A second such overlap stands in the same ride near tick 3025 (STATED of the same probe). The enemies' walk on f6d80445 brings
+the guard to him at another tick than main's does, and that is all it does: a guard may touch a knight who
+stands on a boss's rim. Not a fault of the enemies' walk, not of the Warlord, not of the rider: the test's
+bound (the lead's `beyondStride` of Dec 7, 7:55 AM MT) stands on "the shove of a tick brings him to the rim
+after his own step", which holds for a knight who was on the rim or clear before the stride and not for one
+whom a hit's grace let in to the body's middle.
+
+**The turn.**
+
+- `stillFromGrace(was, grace, inside)`: a pure reader; an overlap that began under a hit's grace runs until
+  he is on the rim or clear of it, and no longer.
+- A stride of the body that comes while such an overlap runs is counted (`carry.fromGrace`), printed in the
+  READING line, and not asked the lead's bound.
+- In its place, of those same strides in the open: `carry.nearerL`, how much nearer the body's middle a
+  stride left him than he stood before it, asked at most a hair beside each of the five checks of
+  `carry.beyondL`. This is what the shove's own pick says ("a body that walks onto him carries him at its
+  front and never stands over him").
+- One new test of the reader's four cases.
+- No check taken away: every check that stood stands, and `beyondL` is asked of every stride it was asked
+  of but those under such an overlap.
+
+**PICK 1** (in the file's comment over `stillFromGrace`; game-plan/BALANCE-feel.md l.251): the bound of the
+carry is not asked of a stride that comes while an overlap begun under a hit's grace still runs; "no such
+stride leaves him nearer" is asked in its place. To undo: `fromGrace` false in `ride`. It reaches the lead's
+own bound, so it is asked of the lead in the mail with this pick.
+
+**The proofs (scratch changes, each put back; none committed).**
+
+| what was changed | what the file said |
+| --- | --- |
+| the file as it stood, on f6d80445 | RED, l.294, 0.82 (the enemies builder's reading, read again by me) |
+| the turned file, on f6d80445's src/sim/enemies and src/sim/director laid into this tree | 16 of 16 green |
+| the turned file, on main's tree | 16 of 16 green |
+| `shoveOff` made to shove nobody who stands deep | RED: `carry.beyondL` (l.317) and the steps deeper (l.323, l.355) |
+| `shoveOff` made to wait ten ticks after a grace's end where he stands deep, the checks of `carry` and `into.neither` read as soft checks for the try | RED also at l.333, `other.carry.nearerL`: "expected 0.03002872380709483 to be less than or equal to 0.000001" (the plain form, seed 20261203) |
+
+**MEASURED on this tree, alone on the machine (7:25 to 7:26 PM MT; nothing beside it).** tsc --noEmit exit 0; the file: 1 file, 16 passed, 0 failed,
+0 skipped; `node tools/skips.mjs --check` exit 0. NOT RUN: the whole `npm test`, the build, any other file.
+
+**What a player sees.** Nothing new: no rule moved. What the read says of the game as it stands: a knight
+hit while he stands against the Herald may ride through its body while his grace runs, and when the grace
+ends inside it he is pushed out toward its rim tick by tick, as he is out of every body.
+
+
 ## J2: A CUE'S NUMBERS BY THE DATA'S NAME; THE STALE TODO OF O1988 OUT (the keeper's rows O2536, O2537, O2538, O2579, O1988; written Dec 10, 2026, 8:03 AM MT)
 
 Two commits over 1852d4a26707c8207472e60441534db38d750d82 (listed by the lead's br170 of 7:54 AM MT), no

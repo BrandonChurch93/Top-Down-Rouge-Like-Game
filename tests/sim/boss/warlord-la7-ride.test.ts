@@ -107,10 +107,14 @@ interface Ride {
    * THE CARRY (the lead's bound of Dec 7, 2026, 7:55 AM MT; `beyondStride`): on the strides of the body at
    * him after which he stood inside its rim, stilts not planted wide and no grace running: how many stood in
    * the open and were asked the bound; how many stood at the ring's wall or at a solid (`inTheOpen`), where
-   * kit/addenda/008-a-boss-over-the-knight.md answers and the bound is not asked; the most he stood deeper
-   * inside the rim than the body moved on that same step, in L, over the strides asked (0 where never deeper).
+   * kit/addenda/008-a-boss-over-the-knight.md answers and the bound is not asked; how many came while an
+   * overlap that began under a hit's grace still ran (`stillFromGrace`), where the bound is not asked
+   * either; the most he stood deeper inside the rim than the body moved on that same step, in L, over the
+   * strides asked (0 where never deeper); and, over the strides that came in the open while such an overlap
+   * ran, the most he stood nearer the body's middle after the stride than before it, in L (0 where never
+   * nearer).
    */
-  carry: { asked: number; atWall: number; beyondL: number };
+  carry: { asked: number; atWall: number; fromGrace: number; beyondL: number; nearerL: number };
   /** The ticks he stood on its rim (his circle touching its), stilts not planted and no grace running. */
   onRim: number;
   /** The Herald's body circle, in L. */
@@ -151,6 +155,33 @@ function stepOf(riderWas: Place, riderNow: Place, bodyWas: Place, bodyNow: Place
  */
 function beyondStride(riderNow: Place, bodyWas: Place, bodyNow: Place, rim: number): number {
   return rim - far(riderNow, bodyNow) - far(bodyNow, bodyWas);
+}
+
+/**
+ * Whether an overlap that began under a hit's grace still runs after a step: he stands inside the body's
+ * rim, and a grace ran on this step or the overlap ran from a grace on the step before. It ends on the
+ * step after which he is on the rim or clear of it.
+ * PICK (game-plan/BALANCE-feel.md l.251: "during post-hit grace ... the knight phases freely through enemy
+ * bodies so he can always escape a surround"; src/sim/rider/index.ts, shoveOff, the lead's pick of Dec 2,
+ * 2026, 9:45 PM MT: "an overlap that began in the hit grace ... he is moved out along the line from the
+ * body's centre to his own ... each tick by the smaller of the overlap and the tick's share of a pace"):
+ * the lead's bound of the carry (`beyondStride`) is not asked of a stride of the body that comes while such
+ * an overlap still runs. Its reason, "the shove of a tick brings him to the rim after his own step", holds
+ * for a knight who was on the rim or clear before the stride; one whom a hit's grace let in to the body's
+ * middle is moved out at the shove's pace over many ticks, and through them he stands deeper than any one
+ * stride of the body. Such strides are counted (`carry.fromGrace`) and printed, as the strides at a wall
+ * are, and what the same pick of the shove gives is asked of them in the bound's place (`carry.nearerL`:
+ * "the pace is the larger of enemy_sep_push_L_s ... and the body's own speed toward him on that tick, so a
+ * body that walks onto him carries him at its front and never stands over him"): in the open no such
+ * stride leaves him nearer the body's middle than he stood before it. STATED of a probe, never
+ * committed, on the enemies' builder's head f6d80445 (the stronger form, seed 20261202, the other
+ * rider): a guard's touch at tick 2032 while he stood on the Herald's rim, his grace to tick 2062, in
+ * it he rode to the Herald's middle; at the grace's end he stood the rim less a
+ * small part inside, and was moved out by the tick's share of the shove's pace on each tick after, the
+ * Herald walking back to its banner over him from tick 2063. To undo: `fromGrace` false in `ride`.
+ */
+function stillFromGrace(was: boolean, grace: boolean, inside: boolean): boolean {
+  return inside && (was || grace);
 }
 
 /**
@@ -195,7 +226,7 @@ function ride(strong: boolean, seed: number, under: boolean, plantings?: number)
   state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < who);
   state.clock.wave = ticksOf(row.fights[who]!.atS) - 1;
   const rider = new UnderTheHerald(new EveryTickRider(seed), under);
-  const out: Ride = { level: where.level, planted: 0, topples: [], into: { wide: 0, grace: 0, neither: 0 }, strides: 0, stood: { times: 0, deepestL: 0, longestTicks: 0 }, carry: { asked: 0, atWall: 0, beyondL: 0 }, onRim: 0, bodyR: 0 };
+  const out: Ride = { level: where.level, planted: 0, topples: [], into: { wide: 0, grace: 0, neither: 0 }, strides: 0, stood: { times: 0, deepestL: 0, longestTicks: 0 }, carry: { asked: 0, atWall: 0, fromGrace: 0, beyondL: 0, nearerL: 0 }, onRim: 0, bodyR: 0 };
   // The guard of the ride: as long as the level's waves last, a length of the data.
   const cap = ticksOf(row.lengthS);
   const riderR = data.number('rider_body_radius_L');
@@ -204,6 +235,8 @@ function ride(strong: boolean, seed: number, under: boolean, plantings?: number)
   let wasDown = false;
   // The ticks running he has stood inside the rim since a stride of the body laid its circle over him; 0 while none runs.
   let standing = 0;
+  // Whether an overlap that began under a hit's grace still runs (`stillFromGrace`).
+  let fromGrace = false;
   // The steps of the gate (a reward's pause is a step and no tick): twice the ride's ticks at the most, as the bed.
   for (let steps = 0; state.run.end === null && fought < cap && steps < 4 * cap; steps++) {
     state.rider.hp = state.rider.maxHp;
@@ -234,10 +267,14 @@ function ride(strong: boolean, seed: number, under: boolean, plantings?: number)
       else out.into.neither += 1;
     }
     const bare = !own.wide && !wasWide && !grace;
+    fromGrace = stillFromGrace(fromGrace, grace, away < rim - HAIR);
     if (step.bodys && bare) out.strides += 1;
     // The carry: asked of a stride after which he stands inside the rim, where he stands in the open.
     if (step.bodys && bare && bodyWas !== null && away < rim - HAIR) {
-      if (inTheOpen(sim, body, rim, riderR)) {
+      if (fromGrace) {
+        out.carry.fromGrace += 1;
+        if (inTheOpen(sim, body, rim, riderR)) out.carry.nearerL = Math.max(out.carry.nearerL, far(riderWas, bodyWas) - away);
+      } else if (inTheOpen(sim, body, rim, riderR)) {
         out.carry.asked += 1;
         out.carry.beyondL = Math.max(out.carry.beyondL, beyondStride(state.rider.pos, bodyWas, body.pos, rim));
       } else out.carry.atWall += 1;
@@ -279,6 +316,7 @@ describe('Between the Stilts in a ridden game of land 7 (l.166, l.167; OWED O263
       expect(got.into.wide).toBeGreaterThan(0);
       expect(got.topples.some((t) => !t.grace)).toBe(true);
       expect(got.carry.beyondL).toBeLessThanOrEqual(HAIR);
+      expect(got.carry.nearerL).toBeLessThanOrEqual(HAIR);
     }, LONG);
 
     it(`${r.name}: while the stilts are not planted wide its body stands solid against him: with no grace running he rides onto its rim and no step of his goes deeper`, () => {
@@ -286,12 +324,14 @@ describe('Between the Stilts in a ridden game of land 7 (l.166, l.167; OWED O263
       expect(under.into.neither).toBe(0);
       expect(under.onRim).toBeGreaterThan(0);
       expect(under.carry.beyondL).toBeLessThanOrEqual(HAIR);
+      expect(under.carry.nearerL).toBeLessThanOrEqual(HAIR);
       // The other rider, who rides at it all the same and away while the stilts are planted, through as many plantings.
       const other = ride(r.strong, r.seed, false, under.planted);
       expect(other.planted).toBeGreaterThan(under.planted);
       expect(other.into.neither).toBe(0);
       expect(other.onRim).toBeGreaterThan(0);
       expect(other.carry.beyondL).toBeLessThanOrEqual(HAIR);
+      expect(other.carry.nearerL).toBeLessThanOrEqual(HAIR);
     }, LONG);
   }
 });
@@ -305,7 +345,7 @@ const STRIDE_SEEDS = [20261207, 20261252] as const;
 /** The parts of the knight's radius a step of the pure cases is: a count of the test, no number of the game. */
 const PARTS = 4;
 /** A ride's count of the body's strides and its measure of the standing knight, in words. */
-const said = (r: Ride): string => `the body's strides at him ${r.strides}; laid over him ${r.stood.times} times; deepest inside the rim ${r.stood.deepestL} L; most ticks running ${r.stood.longestTicks}; strides asked the carry's bound in the open ${r.carry.asked}, at a wall or a solid ${r.carry.atWall}; deepest beyond the body's own stride ${r.carry.beyondL} L`;
+const said = (r: Ride): string => `the body's strides at him ${r.strides}; laid over him ${r.stood.times} times; deepest inside the rim ${r.stood.deepestL} L; most ticks running ${r.stood.longestTicks}; strides asked the carry's bound in the open ${r.carry.asked}, at a wall or a solid ${r.carry.atWall}, while an overlap begun under a hit's grace ran ${r.carry.fromGrace}; deepest beyond the body's own stride ${r.carry.beyondL} L; nearest carried toward its middle in such an overlap ${r.carry.nearerL} L`;
 
 describe('Between the Stilts: a stride of the Herald\'s body at a standing knight is no step of his (the lead\'s ruling of Dec 7, 2026, 5:49 AM MT)', () => {
   for (const seed of STRIDE_SEEDS) {
@@ -317,7 +357,9 @@ describe('Between the Stilts: a stride of the Herald\'s body at a standing knigh
       expect(other.onRim).toBeGreaterThan(0);
       // The lead's bound (beyondStride): in the open the body's stride lies over him by no more than the stride.
       expect(under.carry.beyondL).toBeLessThanOrEqual(HAIR);
+      expect(under.carry.nearerL).toBeLessThanOrEqual(HAIR);
       expect(other.carry.beyondL).toBeLessThanOrEqual(HAIR);
+      expect(other.carry.nearerL).toBeLessThanOrEqual(HAIR);
       // Printed, not held: the rides are the rules' own and another turn of the guards makes another ride.
       console.info(`READING the standing knight, the plain form, seed ${seed}, the other rider: ${said(other)}`);
     }, LONG);
@@ -347,6 +389,16 @@ describe('Between the Stilts: a stride of the Herald\'s body at a standing knigh
     expect(beyondStride(onRim, once, twice, RIM)).toBeGreaterThan(HAIR);
     // Carried at its front: he is on the rim again before the next stride, and that stride is all that lies over him.
     expect(Math.abs(beyondStride({ x: RIM + STRIDE, y: 0 }, once, twice, RIM))).toBeLessThanOrEqual(HAIR);
+  });
+  it('an overlap that began under a hit\'s grace runs until he is on the rim or clear again, and no longer; one that began with no grace is none', () => {
+    // Under the grace, inside: it begins. The grace over, still inside: it runs on. On the rim: it is over.
+    expect(stillFromGrace(false, true, true)).toBe(true);
+    expect(stillFromGrace(true, false, true)).toBe(true);
+    expect(stillFromGrace(true, false, false)).toBe(false);
+    // Inside with no grace before it (a stride of the body laid over him): none, and the bound is asked.
+    expect(stillFromGrace(false, false, true)).toBe(false);
+    // A grace that runs while he is clear of the body begins none.
+    expect(stillFromGrace(false, true, false)).toBe(false);
   });
   it('a knight who rides at a body from clear of it and stops short of the circle it stood on, while the body strides over him: the body\'s stride alone', () => {
     const clear = { x: RIM + STRIDE + STRIDE, y: 0 };
