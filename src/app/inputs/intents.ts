@@ -6,7 +6,7 @@ import { LIVE_SCREENS } from '../../ui/flow';
 import type { ScreenNow } from '../../ui/flow';
 import { LAND_REFUSED } from '../../ui/land-refused';
 import { screens as ABANDON_SCREENS } from '../../ui/binders/abandon_confirm';
-import { screens as BUY_SCREENS } from '../../ui/binders/buy_confirm';
+import { CONFIRM as PROMPT_BUY, screens as BUY_SCREENS, momentOf as buyMomentOf } from '../../ui/binders/buy_confirm';
 import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
 import { TURN } from '../../ui/binders/g2/turn';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
@@ -19,7 +19,7 @@ import { settingControl } from '../../ui/binders/settings';
 import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
-import { screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
+import { newSaveView as newForge, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
 import { BACK, SETTINGS, SETTINGS_TAB } from '../core';
@@ -203,6 +203,17 @@ export class Focus {
     // above stands. To undo the lead's pick: these two lines out.
     const gold = RESUME_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.id === RESUME) : undefined;
     if (gold !== undefined) return gold.id;
+    // THE BUY PROMPT OF AN UPGRADE'S RANK OPENS ON `BUY` (game-plan/GAME-PLAN-settings.md l.316: "the Buy prompt
+    // opens with `BUY` in focus for an upgrade, which can be refunded, and with `CANCEL` in focus for a weapon
+    // or a look, which cannot (LR433)"; LR433: "a second press of the button that opened the prompt then never
+    // spends gold that cannot come back"; floor reader 7's fault 24; the screens app builder's yes of Dec 10,
+    // 2026, 11:26 PM MT). The carried files of the prompt name `CANCEL` first in every window, and by the pick
+    // above every Buy prompt opened on it: right for a weapon and a look, and it stays so. PICK: the prompt of
+    // a rank alone (`RANK_PROMPT`); a single purchase of the forge (its own moment of the prompt) opens on
+    // `CANCEL` as before, the plan naming an upgrade "which can be refunded" and the question being the
+    // lead's. To undo: these two lines out.
+    const buy = BUY_SCREENS.some((id) => id === screen.id) && screen.moment === RANK_PROMPT ? live.find((c) => c.id === PROMPT_BUY) : undefined;
+    if (buy !== undefined) return buy.id;
     return (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
@@ -396,6 +407,8 @@ const shellOf = (screen: string): string => SHELLS.find((shell) => shell.include
  * a press on the Leave prompt alone. To undo: this list empty.
  */
 const BY_STEP: readonly string[] = PROMPTS;
+/** The Buy prompt's moment of a rank of the forge, as the prompt's binder names it (src/ui/binders/buy_confirm.ts, `momentOf`). */
+const RANK_PROMPT = buyMomentOf({ over: 'upgrades', forge: newForge() });
 /** The confirms that open with the focus on CANCEL (`Focus.peek`), and the CANCEL of the Pause's prompts. */
 const OPENS_ON_CANCEL: readonly string[] = ['end_run_confirm', 'restart_confirm'];
 const PROMPT_CANCEL = 'run.pause.leave_cancel';
