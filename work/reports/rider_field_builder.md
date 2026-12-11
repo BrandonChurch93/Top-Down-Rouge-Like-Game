@@ -1,3 +1,51 @@
+## Dec 11, 2026, 3:42 AM MT: ROW O3062 (THE KEEPER'S NUMBER FOR THE CUTS OF MY FIVE CURES), ONE CLAUSE MORE: THE SECOND UNMARKED PICK OF R235 IS HELD (THE WORD `flies` IS READ AT `place` ALONE); TESTS ALONE
+
+THE HEAD: branch `agent/rider-gem-flies`, this commit, over e343a16b67eff7c0ad5e29492c72800d7e0b8e76 (mailed to the
+lead as rf68 at 3:26 AM MT and to the keeper at 3:19 AM; the keeper's number for the row is O3062, his mail of
+3:34 AM, STATED). The test: d534cffc559522b20184a5c4a96824d3ab33aaab, a fifth clause of
+tests/sim/field/gem-flies-held.test.ts. No line of src moves (MEASURED: `git diff --quiet 20a96e3e d534cffc -- src`,
+exit 0). src/data/MANIFEST.json: NOT moved. The stored rides: none can move.
+
+WHY (rule 24 (6), my pick): the entry below named it NOT DONE, and of the picks of R235 it was the one held by no
+test. It is no path of play (no hand of the game fills the ground past the cap: `place` holds the cap itself), so
+the clause holds the pick where it stands, so that a change of it is seen, and no more.
+
+WHAT THE CLAUSE ASKS: the ground laid full to the cap of gem_merge_over out of view, the newest gem with the word;
+another hand puts one gem more into the list; step 15 (cleanUp) lays the newest anew. Then: the gem in flight is
+gone from the ground, the ground is at the cap, the sum of the experience on the ground is what it was
+(BALANCE-build.md l.134, "No XP is lost"), one gem holds two shares, none is credited; and through the ticks of the
+pull's ramp after it the bag holds no gem and no gem of the ground has moved.
+
+### MEASURED (my machine, niced, alone: nothing beside it; clock read)
+
+- The cut p2a (not committed; /tmp/o-box/sw/p2.mjs): cleanUp made to carry the word over to the gem it joins.
+  Against the file, 3:28:07 to 3:28:09 AM MT: red 1 of 5 (the new clause). Against all of tests/sim/field,
+  3:28:17 to 3:28:48 AM: red 1 of 588, the new clause alone: no other test of the folder held it. `src clean:
+  true` at each end.
+- The file as written, before the commit, 3:27 AM: 5 of 5.
+- The gate on d534cffc (tree 5f45b87e), 3:29:09 to 3:41:40 AM MT, disk 11,783 MB free at both ends:
+  `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; vitest (tests/sim/field, tests/sim/rider,
+  tests/no-clock.test.ts, tests/engine-math.test.ts, tests/tools/picks.test.ts, tests/tools/picks-unnamed.test.ts,
+  tests/tools/skips.test.ts): 142 files, 142 passed; 2,666 passed, 0 failed, 0 skipped, 1 expected fail (of 2,667);
+  exit 0; 699.72 s; `node tools/skips.mjs --check` PASS (153 rows); `node tools/picks.mjs --check` exit 1, as on
+  every branch; `npm run build` exit 0.
+
+### MY PICKS (rule 24 (1))
+
+1. The clause is written to the pick as it stands and not to a reading of the plan: the plan has no line for a
+   ground past the cap. If the pick is turned (the clean-up carries the word), this clause is the one to turn with
+   it, in the same commit.
+2. The bag right after step 15 still names the gem that is gone, until the next step 9 lays the bag anew; the
+   clause asks the bag from the next step 9 on. REASON: no reader of the bag stands between the two steps, and
+   an id is never given twice (takeId).
+
+### NOT RUN, NOT DONE, UNKNOWN
+
+- NOT RUN: the whole `npm test`; tests/sim beyond the two folders; tests/lands; the stored rides on this head; the
+  play proof. This commit of the record is not run (the record alone over d534cffc).
+- NOT DONE: cuts of the tests of the second snare and of O2452 (tests alone, no cure of src).
+- UNKNOWN: nothing.
+
 ## Dec 11, 2026, 3:18 AM MT: THE CUTS OF MY FIVE CURES SINCE THE LAST SWEEP (R235, O2842, O2883 HERE; O2714 AND O2717 ON `agent/rider-field-rows`): 46 CUTS; FOUR LINES OF THE GEM WORD `flies` AND ONE OF THE CHEST'S WAIT WERE HELD BY NO TEST AND ARE HELD NOW; ONE PICK OF R235 HELD; TESTS ALONE
 
 (This entry was first written at 2:56 AM MT for three cures and 27 cuts, commit 93376d31; it is set right here in
