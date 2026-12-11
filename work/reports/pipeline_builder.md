@@ -2,6 +2,19 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 4:51 PM MT: rows O35 and O2004, the two health classes of a tougher tier named in the data. BEGUN; the files of `pipeline/lib` opened for it, one at a time, each named here and pushed BEFORE it is opened.
+
+**Why.** The enemies builder's ask of 10:59 AM MT (rows O35, O2004; the lead's en36 of Dec 10): for each of the thirteen cards of `game-plan/ENEMIES-behaviours.md` whose Changes opens "Tougher tier", the class of the plain body and the class of the tougher one, as words of the plan's class table; his pick of the shape, `tougherTierClasses(card): { from: string; to: string } | null`. His stand-in reads `Changes.raw` in `src/sim` (`agent/enemies-tier` 66091cc9).
+
+**By whose word a file of `pipeline/lib` is opened.** The lead's pb76 (3) of 4:30 PM MT: the files those two rows need, one at a time, the record pushed before each; not `pipeline/lib/nocomment.mjs` and not the scratch copy of the sweep, which rest. No file of the folder is searched as a whole.
+
+**The line.** `agent/pipeline_builder-o35-tier`, over 8cab9691 (row O3161's head, one commit over main c8fa7029): both move the data set, and row O3161 is named for the lot after the seventh.
+
+**MEASURED before any file is opened (from `src/data/enemy-cards.json`, made by the pipeline).** 13 cards open their Changes so: 8 read "Tougher tier X to Y", 4 "Tougher tier stays X", 1 names no class and says "as Raise" ('Fairy-ring Raise, LA7 Ring-Weaver').
+
+**Opened, in order.**
+1. `pipeline/lib/elitesummons.mjs` (my own reader of Dec 9, 2026: how a card's class word is held to the settings' health classes). NOT YET OPENED when this line was pushed.
+
 ## Dec 11, 2026, 4:17 PM MT: row O3161, the Geometric Formation's two sideways bounds named in the data (`boltSide_L`, `ramSide_L`). THE DATA SET MOVES: two numbers more, none changed, `c8487065332d`
 
 Asked by the keeper (12:14 PM MT, row O3161): `formationMeasures` of `src/sim/enemies/formation.ts` (l.94 to l.101 at the time) reads the Cantor's and the Lancer's sideways bounds by their PLACE among the lengths of the card's When, because the data holds them as `within_L` twice, unclear by name. Over main `c8fa7029` on a new line, `agent/pipeline_builder-o3161-names`.
