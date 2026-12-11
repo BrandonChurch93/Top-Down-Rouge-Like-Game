@@ -1835,3 +1835,73 @@ over main `caf5e0f39584da7758476ae93e2bed3e05424660`, one file `tests/lands/la8/
     (D8 struck), `94095c79` (O2808), `aab567c1`, `c2196f60`. NOT under it: the app builder's tip
     `e9683e01` and O2925's binder half `ab8cb9c2` (it waits on the core's line; no
     `hand-one-open` file is in the trial's `tests/lands/la8/`).
+
+### O2925, the pair as one sha (agent E, Dec 10, 2026, 10:58 PM MT; ruled by the lead 11:04 PM MT)
+
+- The pair is `c722a735234dfaf38a221947e00ac5744c46abb1` (branch `agent/land-8-o2925-app`, tree
+  `4862487d0cb4be37719e583fa0a1ff3f540a410a`): the binder's half `ab8cb9c2351d0f8b27c3b5f6eafdde34d94680f3`,
+  the core math builder's `e50e5aa23bd47cd881a757af5b3d88a937ec1157` merged under it (clean), and one line
+  of `src/ui/binders/level_up.ts` that reads `handOpen` from the run's own facts in place of a cast.
+  14 commits over the app builder's tip `e9683e013aec73768f8af420914bb91f8e5217cd`; no file of
+  `src/data`, no stored ride and no judged file moves.
+- MEASURED alone, 10:55:02 to 10:56:27 PM MT: 12 test files, 152 of 152 tests. `npx tsc --noEmit` exit 1
+  with 105 lines, every one under `tests/world/effects/` (read by the lead as the seats', not this
+  seat's). NOT RUN: the whole `npm test`, a build.
+- RULED by the lead (11:04 PM MT): that one sha takes the place of `51e8c0c2` and of the core's head in
+  the sixth's list, after the app builder's tip. The working reading that a closed choice keeps the
+  closed form's height stands as a working one. The core math builder carries the pair's next head over
+  it (the choice a player opened is kept through a turn of the window, LR515 (h)); this seat touches
+  that line no further until his sha comes (agreed 11:06 PM MT).
+- STATED by floor reader 2 (11:12 PM MT): on the dry copy of the sixth over the fifth, `c722a735`
+  clashes in five files, the same five as the app builder's tip; the 14 commits bring none of their own.
+
+### A sweep of the rules of the cards and the chests (agent E, Dec 10, 2026, 11:35 PM MT)
+
+Ordered by the lead (cch183, 10:07 PM MT): change one rule line at a time in a scratch copy, see whether
+a test goes red, and write tests for the changes that stood.
+
+- WHAT WAS RIDDEN (MEASURED, alone, 10:13 to 10:50 and 10:58 to 11:19 PM MT): 581 one-line changes of
+  `src/sim/cards/` (`hand.ts`, `index.ts`, `pool.ts`, `told.ts`, `unread.ts`, `xp.ts`) and
+  `src/sim/chests/` (`after.ts`, `index.ts`, `told.ts`) on a scratch copy of
+  `aab567c12d10895effef722df300c27f1e3c8214` outside the clone, each against the 28 test files of
+  `tests/sim/cards/` and `tests/sim/chests/` (`outside-rides.test.ts` left out: it wants `assets-src/`).
+  Before any change the 28 files held 575 tests, all green.
+- THE COUNT: 494 caught, 87 stood (2 that hung are counted as caught).
+- READ ONE BY ONE, the 87 are: 36 that change a thing a Ride can reach; 2 that move a roll which falls
+  exactly on a boundary of its odds (`hand.ts` l.100, `chests/index.ts` l.107: the plan draws no line
+  there, no test is written); 49 that change nothing a Ride can reach.
+- THE 36, by the number of the change: `cards/hand.ts` 7, 21, 50, 77, 78, 89, 98, 100; `cards/index.ts`
+  116, 117, 119, 120, 129, 141, 150, 154, 168, 193, 197, 234, 235; `cards/pool.ts` 304, 305, 306;
+  `chests/index.ts` 377, 404, 409, 440, 443, 444, 445, 457, 471, 565, 566, 567. What they carry: a
+  carried relic that is banished or closed is no rank target; the early weight of a new weapon lasts
+  through the last early hand; a reserve no longer legal is not dealt, is released and gives its charge
+  back; the form of a fallback card; a Reroll with one legal item outside the hand; the refill of a
+  banished place and its guarantee; the level by the minute (no test read it at all); a gain of no
+  experience; the rider follows the build at a grant; the tick of the first card and of the first
+  chest; the Skip's credit rounded down and its checkpoint; a Banish moves the hand to its next draw;
+  the stable order of the items; the stronger Runner read from the Runner's own fight; a press sent to
+  the chests with no chest open; the rank targets in the order of the ids; a Redraw dim on a chest of
+  transformations alone and where every place is forced; a chest unknown or opened is not opened again;
+  the chests never opened pay once and keep no touch.
+- THE 49, by kind: 10 loops and fallbacks that give the same answer either way (32, 38, 39, 115, 118,
+  391, 392, 393, 499, 500); 5 sorts of a list already in order (28, 351, 406, 407, 408); 3 checks of
+  the data that the data as it is never fails (286, 349, 360); 11 that are the same under the data as
+  it is and would not be under other data (366, 367, 370, 371, 373: the bones' share is always whole
+  at the data's points and rank_cap; 375, 379, 381, 384, 385, 526); 2 the same under hand_size (48,
+  54); 4 guards nothing reaches (111, 112, 224, 432); 5 returns that fall through to the same end (249,
+  262, 269, 270, 554); 4 that differ only at tick 0 (166, 167, 469, 470); 2 on a key that names each
+  total once either way (425, 426); 1 that is a named value of its own (446, CHEST_PLACE_RADIUS); 2
+  copies in `chests/told.ts` (576, 578).
+- THE TESTS: `tests/sim/cards/stood.test.ts` (19 tests) and `tests/sim/chests/stood.test.ts` (11
+  tests), one commit of tests alone over `aab567c1`:
+  `9b75f29ff72087efae7308653d0ff0d50fdc4d60` (branch `agent/land-8-sweep-cards-chests`). No rule file,
+  no stored ride and no file of the data moves; `src/data/MANIFEST.json` does not move.
+- MEASURED: on the scratch copy, alone, 11:29 to 11:32 PM MT, the 87 ridden again against the two files:
+  the 36 red, the other 51 green; the nine rule files of the scratch copy then read byte for byte as
+  before (sha256). One line of the chests' file changed after that ride (a typed zero of a place on
+  the ground became the file's own NONE, the same value). In the clone on `9b75f29f`'s tree, alone,
+  11:33:38 to 11:33:42 PM MT: the two files and `tests/sim/cards/limits.test.ts`, 3 files, 86 of 86
+  (19, 11, 56). `npx tsc --noEmit` exit 1 with 112 lines, every one under `tests/world/effects/`, none
+  of these two files.
+- NOT RUN: the whole `npm test`; a build; the two files on the trial head `82a27c9b` or on main; the
+  sweep on any folder but these two; changes of more than one line.
