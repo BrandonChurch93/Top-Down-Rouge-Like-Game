@@ -304,6 +304,20 @@ export class Focus {
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
   on(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
+    // A PICTURE THAT WAITS TELLS NO CONTROL, AND THE FOCUS STANDS (the keeper's rows O3079, O3099 and O3050;
+    // game-plan/GAME-PLAN-settings.md l.314, "focus starts on the active tab"; game-plan/SCREENS-menus.md
+    // l.587, "focus stays on the thing"; the lead's YES of Dec 3, 2026, 4:12 PM MT, in `peek`: "a new moment of
+    // the same screen keeps the control if it still takes a press"). While the pictures of a moment laid for
+    // the first time are on their way, and while a frame fades, the page asks with no control at all
+    // (src/app/game.ts `controlsNow`). Asked so, the focus stored none, and at the picture that came it landed
+    // as on a new screen: Enter on a tab of the Store, on a row of the Upgrades or on a locked seal threw the
+    // ring to the first stop, at the first visit alone (floor readers 3, 6, 8 and 9, Dec 11, 2026). Such a
+    // picture of the screen the focus stands on (its tabs with it, `shellOf`) answers none, as before (no ring
+    // is drawn over the picture that stays), and stores nothing: the picture that comes is read from where the
+    // focus stood. A picture with no control of ANOTHER screen is stored as before: the focus has left, and
+    // the screen come to again is new (tests/app/land-gate.test.ts, "with no view between"). A screen that
+    // holds controls and none that takes a press is read as before. To undo: this line out.
+    if (controls.length === 0 && shellOf(screen.id) === shellOf(this.screen)) { this.sees(screen); return null; }
     const id = this.peek(screen, controls);
     // What a prompt took the focus from (`left`): the control that held it, where the same screen still draws
     // it and it takes no press. Gone with its screen, and once the focus stands on it again.
