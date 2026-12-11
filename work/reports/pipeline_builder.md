@@ -2,6 +2,15 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 1:52 PM MT: `menu.save.export_none` is read now: its row out of the list of words not read (O3134), ONE commit over the scaffold builder's line
+
+Asked by the scaffold builder (10:07 AM MT): his head 87b708e5 on `agent/signs-b-one` names the key in `src/app/trouble.ts`; take the row out of `pipeline/words-unread.read.tsv`. His line stood at 3a73378a6d33bd35fd0f6ab9ea6d8290d880b248 when I came to it (2 commits over 87b708e5, `tests/app/unscathed-block.test.ts` and his report alone), so the commit lies over that tip and he takes it with no merge.
+
+- MEASURED first: `node pipeline/words-unread.mjs` on his tip: "Readings of a key a file of the game now names (1) ... `menu.save.export_none` (pipeline/words-unread.read.tsv l.133, unbuilt): now named code (src/app/trouble.ts)".
+- DONE: the row l.133 taken out of `pipeline/words-unread.read.tsv`; the last sentence of the paragraph "The press on the export where nothing reads (Dec 11, 2026)." of `pipeline/README.md` turned (the key is named, the row is gone). Nothing of the words, of their record or of `tests/data/save-export-none-words.test.ts` is moved.
+- AFTER: `node pipeline/words-unread.mjs`: that list (0), None; `--check` exit 0. `npx vitest run tests/data`: 150 files, 939 tests green. `node --test pipeline/tests/*.mjs` (HEAD's `soundtriggers.test.mjs` in place of my seat's): 492 of 492. `node pipeline/data.mjs --check`: OK.
+- NOT RUN: tests/app, tests/ui (no file of them is touched; the line is his).
+
 ## Dec 11, 2026, 8:39 AM MT: the sentence of a press on the export where nothing reads (O3134), ONE commit over the scaffold builder's e9a3e00b. THE DATA SET MOVES: one string more, `c21d8cf6681dd23ba6fe28d3f00c177ba70d020527421c5f3b15d64dc40f7750` to `469877f59f8665cdf85c8ab9a70dc7791091dba053dde660b68ae558a2c877db`.
 
 Asked by the scaffold builder at 8:14 AM MT (the keeper's row O3134), on the lead's ruling of 8:00 AM MT to him (sb59 (2)), which I hold only as his line carries it. Named to the lead by its row id at 8:14 AM MT before it was begun.
