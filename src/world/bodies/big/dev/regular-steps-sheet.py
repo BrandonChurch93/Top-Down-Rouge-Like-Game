@@ -195,7 +195,9 @@ def main():
             d.text((x + 2, y + ch * TIMES + 1), words, font=fitted(d, words, cw * TIMES - 4, small), fill=FAINT)
             if i % per_close == per_close - 1 or i == len(close_cells) - 1:
                 y += ch * TIMES + LABEL + GAP
-    what = f"{body_name}, {card_words} at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and {TIMES}00 percent, {main_words}"
+    # whose the ride is, as the name says it: a ride under replays/ is a stored one (committed), any other is this seat's own
+    whose = 'a stored ride' if facts['replay']['file'].startswith('replays/') else 'an own ride'
+    what = f"{body_name}, {card_words} at play step by step on {whose}, the dev page's own pixels, NOT THE BUILD, 100 and {TIMES}00 percent, {main_words}"
     name = f'Dusk Knight - Work In Progress - {what} - {sheet.width}x{sheet.height}.jpg'
     if len(name.encode()) > 255:
         sys.exit(f'regular steps sheet: the name is {len(name.encode())} bytes long')

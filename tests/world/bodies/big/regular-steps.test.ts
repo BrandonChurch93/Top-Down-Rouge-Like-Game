@@ -63,6 +63,17 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
     }
   });
 
+  it('the sheet\'s name says whose the ride is: a ride under replays/ is `a stored ride`, any other `an own ride`, and both stand among the kept', () => {
+    for (const { part, rec } of kept) {
+      const stored = rec.replay.file.startsWith('replays/');
+      expect(rec.sheet.includes(' on a stored ride, '), `${part}: ${rec.sheet}`).toBe(stored);
+      expect(rec.sheet.includes(' on an own ride, '), `${part}: ${rec.sheet}`).toBe(!stored);
+      if (!stored) expect(rec.replay.file.startsWith('out/'), part).toBe(true);
+    }
+    expect(kept.some((k) => k.rec.replay.file.startsWith('replays/'))).toBe(true);
+    expect(kept.some((k) => !k.rec.replay.file.startsWith('replays/'))).toBe(true);
+  });
+
   it('its ride was played again equal, and the line that makes the pictures again names the tool, the ride, the look, the play and the window', () => {
     const windows = (JSON.parse(readFileSync('config/showcase.json', 'utf8')) as { windows: Record<string, { width: number; height: number }> }).windows;
     for (const { part, rec } of kept) {
