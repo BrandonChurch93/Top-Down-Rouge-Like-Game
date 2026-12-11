@@ -30,6 +30,15 @@ vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 const PHASE_TICKS = 7200;
 /** The knight rides in for this many ticks, then stands for as many, over and over. A test's own number. */
 const TURN_TICKS = 300;
+/**
+ * Further lengths of that turn, ridden on the lands whose lord calls helpers. The case of the second test
+ * falls on ONE tick (a helper begins a tell of a card that lays no mark on the last tick the window is open),
+ * so whether a ride sees it rests on every step the helpers walked before it. One turn length saw it until the
+ * helpers' walk moved (the enemies' builder's movers, Dec 10, 2026: the ride of 300 then came no nearer than
+ * some ticks before a shut, and the case stood unseen though the frame was as it was). So the case is looked
+ * for on more than one ride, and every clause below is held on each of them. A test's own numbers.
+ */
+const MORE_TURNS = [240, 450];
 
 interface Stopped {
   tick: number;
@@ -42,6 +51,8 @@ interface Stopped {
 
 interface Seen {
   land: number;
+  /** The turn length of the ride. */
+  turn: number;
   helper: string;
   /** The times the helpers' window shut. */
   shuts: number;
@@ -65,15 +76,16 @@ const seen: Seen[] = [];
 const alone: Alone[] = [];
 
 beforeAll(() => {
-  for (const land of LANDS) {
+  for (const land of LANDS) for (const turn of [TURN_TICKS, ...MORE_TURNS]) {
     const r = lordRide(land, 1);
     const helpers = lordOf(r.ctx, land).helpers;
-    const s: Seen = { land, helper: helpers?.name ?? '', shuts: 0, told: [], outside: [], outsideTicks: 0 };
+    if (turn !== TURN_TICKS && helpers === null) continue;
+    const s: Seen = { land, turn, helper: helpers?.name ?? '', shuts: 0, told: [], outside: [], outsideTicks: 0 };
     const a: Alone = { land, ticks: 0, others: [] };
     let was = false;
     for (let phase = 1; phase <= r.phases && r.state.boss !== null; phase += 1) {
       for (let i = 0; i < PHASE_TICKS; i += 1) {
-        r.step(i % (TURN_TICKS * 2) < TURN_TICKS ? 'in' : 'still');
+        r.step(i % (turn * 2) < turn ? 'in' : 'still');
         if (r.state.boss === null) break;
         const own = r.own();
         const tick = r.state.clock.tick;
@@ -104,15 +116,15 @@ beforeAll(() => {
         r.until(() => r.own().step !== 'break', 'the end of the break');
       }
     }
-    alone.push(a);
+    if (turn === TURN_TICKS) alone.push(a);
     if (helpers !== null) seen.push(s);
   }
 });
 
 describe('a helper\'s told blow at the shut of the helpers\' window (ENEMIES-lords.md l.41)', () => {
   it('the lords who call helpers are ridden, more than one, and each ride sees the window shut', () => {
-    expect(seen.length).toBeGreaterThan(1);
-    for (const s of seen) expect(s.shuts, `land ${s.land}`).toBeGreaterThan(0);
+    expect(new Set(seen.map((s) => s.land)).size).toBeGreaterThan(1);
+    for (const s of seen) expect(s.shuts, `land ${s.land}, a turn of ${s.turn}`).toBeGreaterThan(0);
   });
 
   it('a ride sees the case: a helper in the tell of a card that lays no mark on the tick the window shuts', () => {
@@ -122,7 +134,7 @@ describe('a helper\'s told blow at the shut of the helpers\' window (ENEMIES-lor
   it('"no reservation crosses the next lord tell": that helper is stopped to the end of its hold, before its blow is laid', () => {
     for (const s of seen) {
       for (const t of s.told) {
-        const where = `land ${s.land}, the ${s.helper} ${t.helper} at tick ${t.tick}`;
+        const where = `land ${s.land}, a turn of ${s.turn}, the ${s.helper} ${t.helper} at tick ${t.tick}`;
         expect(t.stunUntil, `${where}: stopped to the end of its hold`).toBeGreaterThanOrEqual(t.holdAttackUntil);
         expect(t.holdAttackUntil, `${where}: the hold stands past the shut`).toBeGreaterThan(t.tick);
         expect(t.liveAt, `${where}: the blow is said for no tick before the hold ends`).toBeGreaterThanOrEqual(t.holdAttackUntil);
@@ -131,7 +143,7 @@ describe('a helper\'s told blow at the shut of the helpers\' window (ENEMIES-lor
   });
 
   it('"Outside that window helpers never attack": on no tick the window is shut does a helper\'s hazard stand unspent', () => {
-    for (const s of seen) expect(s.outside, `land ${s.land}, the ${s.helper}: ${s.outsideTicks} ticks`).toEqual([]);
+    for (const s of seen) expect(s.outside, `land ${s.land}, a turn of ${s.turn}, the ${s.helper}: ${s.outsideTicks} ticks`).toEqual([]);
   });
 });
 
