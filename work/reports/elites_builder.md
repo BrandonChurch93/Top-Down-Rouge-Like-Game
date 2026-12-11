@@ -35,9 +35,11 @@ as without (29968968c454e525), and the same with l.1239 too, as read (the bed's 
   own edge adds the edge's outer end, which the two lines above have added already. No test.
 
 DID NOT END, one: ./cards.ts l.522, `turn` ("x: ux * c - uy * s", the first "*" to "/"): a quarter turn then
-gives a part of about 1.6e16. Run file by file under it (50 s each, four at a time, MEASURED 5:07 to 5:11
-AM): 33 files green, 26 red, 7 did not end (act, bands, children-gait, children-loop, module, sixteen-loop,
-summon-cap). READ, NOT SAMPLED: the one `while` of my src, play.ts l.471 (a ring's place stepped back by the
+gives a part of about 1.6e16. Run file by file under it (50 s each, four at a time; MEASURED, between the
+sweep's end at 5:06:14 AM and the machine's own line at the kill, 5:13:38 AM; its start and end were not
+read. The first push of this record said "5:07 to 5:11 AM", a stamp I had not read: MY SLIP, a stamp is read,
+never written ahead): 33 files green, 26 red, 7 did not end (act, bands, children-gait, children-loop,
+module, sixteen-loop, summon-cap). READ, NOT SAMPLED: the one `while` of my src, play.ts l.471 (a ring's place stepped back by the
 card's step until it fits), does not end for a length so great that the step is lost in it; no card's
 length is such. Which loop spun in each file I did not sample. MY SLIP in that run: `timeout` killed the
 parents and left 28 vitest processes spinning; I found them by ps after the run and killed them (pkill)
