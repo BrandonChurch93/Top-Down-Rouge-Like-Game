@@ -52,6 +52,11 @@
 // in flight while its caster is held. One of its seven is not held: a ridge rises unless the rider's body is
 // in its footprint ("solidGap < 0"), and "<= 0" differs for a rider at exactly nought from it alone; the
 // plan gives no word for that touch, and a test of it would hold a pick the plan does not make.
+// A TENTH SWEEP (seed 10, Dec 10, 2026: nineteen changes, four stood) is held from "the tenth sweep" down: a
+// body AT the edge of the Solar Standard's zone, and the bag's list when a wall ends one shot of a cast. Two
+// of its four change nothing, STATED by reading: the zone's hazard is laid once "if (z.hz >= 0) return", and
+// no hazard bears the number nought (../../../../src/sim/contract/state.ts, the ids begin at one); a shot of
+// no flock is asked "flock > 0 && flying < flock", and fewer than nought fly in no flock.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
@@ -1684,5 +1689,99 @@ describe('the ninth sweep: shots in flight and a held caster (ENEMIES-elites.md 
       }
     }
     expect(found, 'the casts with a volley in its tell while one flies').toContain('Tri-Orb Barrage, Brimstone Warlock');
+  }, LIMIT_MS);
+});
+
+describe('the tenth sweep: a body AT the edge of the Solar Standard\'s zone (ENEMIES-elites.md l.275, "links break if a regular leaves 3.20 L")', () => {
+  it('a body that stands AT the zone\'s reach has not left it: it is linked as it comes and kept; a hair past the reach none is linked', () => {
+    const heading = 'Solar Standard, Sun-Priestess';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(n('reach_L'), 0);
+    bed.regular(half(n('reach_L')), 0);
+    runOut(bed, start(bed, heading));
+    const zone = bed.bag().zone!;
+    expect(zone, 'the zone stands').not.toBeNull();
+    expect(bed.links.length).toBe(1);
+    const past = bed.regular(zone.x - justPast(zone.r), zone.y);
+    bed.step();
+    expect(bed.links.some((l) => l.targets.includes(past.id)), 'a hair past the reach').toBe(false);
+    const edge = bed.regular(zone.x + zone.r, zone.y);
+    expect(Math.hypot(edge.pos.x - zone.x, edge.pos.y - zone.y), 'AT the reach').toBe(zone.r);
+    bed.step();
+    expect(bed.links[bed.links.length - 1]!.targets, 'AT the reach it is linked').toEqual([edge.id]);
+    bed.step(bed.ctx.ticks(n('tell_s')));
+    expect(bed.state.clock.tick, 'the zone still stands').toBeLessThan(zone.until);
+    expect(bed.unlinks, 'and kept').toEqual([]);
+    expect(bed.links.some((l) => l.targets.includes(past.id)), 'a hair past the reach, still').toBe(false);
+  }, LIMIT_MS);
+});
+
+describe('the tenth sweep: a wall ends one shot of a cast (ENEMIES-elites.md l.143, l.341, "clipped individually"; l.20, "its marks in place until thaw")', () => {
+  const SHOTS = PLAYS.filter((play) => cardOf(makeEliteBed(eliteOf(play.heading), false, true), play.heading).acts.some((a) => a.marks.some((m) => m.form === 'shot')));
+  const laid = (play: (typeof PLAYS)[number], veteran: boolean): EliteBed => {
+    const n = num(play.heading);
+    const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+    const spot = play.rider(n);
+    bed.rider(spot.x, spot.y);
+    play.setup?.(bed, n);
+    start(bed, play.heading);
+    return bed;
+  };
+  /** The card played to the tick a wall, set on the line of its first shot once the card is locked, ends a shot of a group; null where no shot of a group is ended. */
+  const stopped = (play: (typeof PLAYS)[number], veteran: boolean): EliteBed | null => {
+    const open = laid(play, veteran);
+    const toShot = loopBound(open, 'the first shot');
+    while (!open.hazards().some((h) => h.own['form'] === 'shot')) {
+      toShot();
+      open.step();
+    }
+    const m = open.hazards().find((h) => h.own['form'] === 'shot')!.own['m'] as unknown as { x: number; y: number; ux: number; uy: number; len: number; r: number };
+    const bed = laid(play, veteran);
+    const wall: Solid = { id: 0, class: 'wall', shape: { kind: 'circle', x: m.x + m.ux * half(m.len), y: m.y + m.uy * half(m.len), r: m.r } };
+    bed.state.field.solids = [wall];
+    const bag = bed.bag();
+    const ended = (): boolean => bag.landed.some((key) => key.endsWith(':wall'));
+    const toWall = loopBound(bed, 'the shot\'s end at the wall');
+    while (!ended() && (bag.card >= 0 || bed.hazards().length > 0)) {
+      toWall();
+      bed.step();
+    }
+    return ended() ? bed : null;
+  };
+
+  it('on the tick the wall ends it the bag keeps a record of every other mark of the cast on the ground, and none of the ended one', () => {
+    let asked = 0;
+    for (const veteran of [false, true]) {
+      for (const play of SHOTS) {
+        const bed = stopped(play, veteran);
+        if (!bed) continue;
+        asked += 1;
+        const ground = bed.hazards().filter((h) => h.phase !== 'spent').map((h) => h.id);
+        expect(ground.length + bed.bag().later.length, `${play.heading}: the cast is not over`).toBeGreaterThan(0);
+        expect(bed.bag().hz.map((r) => r.id), `${play.heading}${veteran ? ', veteran' : ''}`).toEqual(ground);
+      }
+    }
+    expect(asked, 'the casts a wall ended a shot of').toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('a veteran\'s second volley in its tell as the wall ends a shot of the first: a hold moves each of its marks one tick a held tick, the one the module\'s key names and the other', () => {
+    const found: string[] = [];
+    for (const play of SHOTS) {
+      const bed = stopped(play, true);
+      if (!bed) continue;
+      const told = bed.hazards().filter((h) => h.phase === 'tell');
+      if (!told.some((h) => h.id !== bed.keys().hz)) continue;
+      found.push(play.heading);
+      const was = told.map((h) => ({ liveAt: h.liveAt, endAt: h.endAt }));
+      const hold = Math.min(...told.map((h) => h.liveAt)) - bed.state.clock.tick;
+      expect(hold, `${play.heading}: ticks of the tell to go`).toBeGreaterThan(0);
+      bed.e.stunUntil = bed.state.clock.tick + 1 + hold;
+      for (let i = 0; i < hold; i++) {
+        bed.step();
+        told.forEach((h, at) => expect([h.phase, h.liveAt, h.endAt], `${play.heading}, held tick ${i}, mark ${h.id}`).toEqual(['tell', was[at]!.liveAt + i + 1, was[at]!.endAt + i + 1]));
+      }
+    }
+    expect(found, 'the veterans whose second volley tells while the first flies').toContain('Crossed Hex-Wands, Elder Briar Witch');
   }, LIMIT_MS);
 });
