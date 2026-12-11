@@ -1,4 +1,4 @@
-// node tests/app/draw-stands-check.mjs [--window=<name>|all] [--looks=<screen>|all] [--between=<screen>/<moment>] [--one-page]
+// node tests/app/draw-stands-check.mjs [--window=<name>|all] [--looks=<screen>|all] [--between=<screen>/<moment>] [--told=<count>] [--one-page]
 // ONE draw() DRAWS THE SCREEN THAT STANDS (row O2984). On the BUILT PAGE, in the driven drive, a look is opened as the
 // road shows it (window.game.openLive) and `await window.game.draw()` is called ONCE. The door's own word for that
 // call (src/app/game.ts, in `draw`): "A layout asked for is waited for, so the picture drawn is the screen that
@@ -28,6 +28,12 @@
 // WHAT THIS CHECK DOES NOT DO: it names no cure and reads nothing inner; it does not say which two things the page
 // waited for. A look whose picture moves from one draw() to the next by the page's own design would fail clause (2)
 // with clause (1) held: none was met among the chest's looks (MEASURED, four windows).
+// EVERY SCREEN, MEASURED on main caf5e0f3 (Dec 11, 2026, 12:34 to 1:53 AM MT, software drawing, `--looks=all`, Text 100,
+// each look in a page of its own after the fixed moment `abandon_confirm/abandon`, or after the first moment of another
+// screen for that screen's own looks): wide 282 of 285 looks hold, iPad 284 of 287, upright phone 283 of 286, sideways
+// phone 284 of 287; the three that do not are the chest's three peaks above, in every window, and no other look of the
+// 45 to 47 screens. Seven moments in each window show another screen as the road shows them and are not judged. NOT RUN:
+// Text 125 and 150; another screen shown before (whether a look holds hangs on it, above).
 // The looks: by default every moment of the screen `chest` the page has a layout for; `--looks=<screen>` another
 // screen's; `--looks=all` every moment of every screen (a page a look: long).
 // It reads the game through window.game (src/contracts/game.ts) and the driven page's door `__composed`, nothing inner.
@@ -41,8 +47,8 @@ const BETWEEN = arg('between', null);
 const ONE_PAGE = process.argv.includes('--one-page');
 // The page's picture is the browser's own at one device pixel a pixel, as the other checks of the built page take it.
 const VIEW = { width: 1280, height: 720 };
-// How many looks that fail are told line by line in a window; the rest are counted.
-const TOLD_MOST = 12;
+// How many looks that fail are told line by line in a window; the rest are counted (`--told=<count>` tells more).
+const TOLD_MOST = Number(arg('told', '12'));
 
 const judged = Object.entries(config().windows).filter(([, w]) => typeof w === 'object').map(([name]) => name);
 const windows = WINDOW === 'all' ? judged : [WINDOW];
