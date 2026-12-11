@@ -88,6 +88,16 @@ export interface RunFacts {
    */
   handFocus?: { card: number } | { tool: string } | null;
   /**
+   * WHICH CHOICE OF THE CHEST STANDS OPEN, where the screen lays one open and the others closed (the lead's
+   * ruling of Dec 10, 2026, 8:06 PM MT, row O2926: ruling 10 of the Level up holds on the chest's choice in
+   * every cell that is one open: "a tap on a closed choice opens it, a tap on the open one takes it; with a
+   * controller or keys, moving the focus opens and confirm takes"). The 0-based place among the choices laid.
+   * Null or absent: the file as it lies, its first choice open. The app's alone (src/app/core.ts sets it at a
+   * press on a closed choice and where the focus moves, and lets it go when the chest leaves its choice): no
+   * state of the rules, in no save. Read by src/ui/binders/evolve_fuse_choice.ts.
+   */
+  chestOpen?: number | null;
+  /**
    * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (the lead's ruling of Dec 6, 2026, 10:23 PM MT: "CANCEL the cap
    * of Back always, BANISH the cap of the confirm key only in focus"; game-plan/SCREENS-run.md l.1050 to l.1051;
    * "by the finger no cap is drawn"): `by` is the device whose caps are drawn, the keyboard's or the

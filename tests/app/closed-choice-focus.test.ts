@@ -116,9 +116,12 @@ describe.each(DEVICES)('$name on the chest\'s choice where one choice stands ope
       const device = make();
       told(core, focus);
       const [other, first] = [usesOf(core, closed[0]!), usesOf(core, open)];
+      const before = JSON.stringify(composed(core).items);
       pressed(core, focus, device.on());
       expect(pressed(core, focus, device.back()), cell.at).toBe(cardId(open));
       const now = texts(core);
+      // With the first choice open again the picture is the one that stood before any move, item for item.
+      expect(JSON.stringify(composed(core).items) === before, `${cell.at}: the picture is as it was before the move`).toBe(true);
       if (!now.includes(first) || now.includes(other)) shut.push(`${cell.at}: the first choice's line is ${now.includes(first) ? 'drawn' : 'not drawn'}, the other's ${now.includes(other) ? 'still drawn' : 'gone'}`);
       expect(answers(core), cell.at).toEqual([]);
       seen += 1;
@@ -141,6 +144,46 @@ describe.each(DEVICES)('$name on the chest\'s choice where one choice stands ope
         expect(answers(core), `${cell.at}, ${moved ? 'after a move' : 'with no move'}`).toEqual([choice]);
         expect(chestOf(core.state()!)!.stage, cell.at).toBe('summary');
         expect(chestOf(core.state()!)!.places[0], cell.at).toMatchObject({ item: choice });
+        seen += 1;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+});
+
+describe('the picture of the chest\'s choice with another choice opened (row O2926)', () => {
+  /** The first control of each choice, in the choices' order: its card in the run. */
+  const rows = (core: Core) => chestOf(core.state()!)!.choices.map((_, place) => composed(core).controls.find((c) => c.id === cardId(place))!);
+  /** As near as the same place: under a thousandth of a pixel (a unit of the comparison, no number of the game). */
+  const NEAR = 0.001;
+  const lapped = (a: { x: number; y: number; width: number; height: number }, b: { x: number; y: number; width: number; height: number }): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+
+  it('every choice opened in turn: each choice still has its card, in the choices\' order along the run, none over another, and one choice\'s lines alone are drawn', () => {
+    let seen = 0;
+    for (const { cell, core, open, closed } of cells(true)) {
+      const places = [open, ...closed];
+      const all = places.map((place) => usesOf(core, place));
+      const first = rows(core).map((c) => c.hit);
+      const down = first[1]!.y >= first[0]!.y + first[0]!.height;
+      for (const place of [...closed, open]) {
+        // Opened as a focus opens it (a card out of sight in a run that scrolls is under no finger until the run is drawn along).
+        const card = composed(core).controls.find((c) => c.id === cardId(place))!;
+        core.handFocus({ id: card.id, name: card.name });
+        core.step();
+        const now = rows(core);
+        expect(now.every((c) => c !== undefined), `${cell.at}, choice ${place} opened: every choice has a card`).toBe(true);
+        const hits = now.map((c) => c.hit);
+        for (let i = 1; i < hits.length; i++) {
+          expect(lapped(hits[i - 1]!, hits[i]!), `${cell.at}, choice ${place} opened: cards ${i - 1} and ${i} lie over each other`).toBe(false);
+          expect(down ? hits[i]!.y >= hits[i - 1]!.y + hits[i - 1]!.height : hits[i]!.x >= hits[i - 1]!.x + hits[i - 1]!.width, `${cell.at}, choice ${place} opened: card ${i} stands after card ${i - 1}`).toBe(true);
+        }
+        // The run begins where the file begins it and ends no further than the file lays it (a card cut by the window of its run is counted as far as it shows).
+        expect(down ? hits[0]!.y : hits[0]!.x, `${cell.at}, choice ${place} opened: where the run begins`).toBe(down ? first[0]!.y : first[0]!.x);
+        const end = (list: typeof hits): number => (down ? list[list.length - 1]!.y + list[list.length - 1]!.height : list[list.length - 1]!.x + list[list.length - 1]!.width);
+        expect(end(hits), `${cell.at}, choice ${place} opened: where the run ends`).toBeLessThanOrEqual(end(first) + NEAR);
+        const drawn = texts(core);
+        expect(all.filter((line) => drawn.includes(line)), `${cell.at}, choice ${place} opened`).toEqual([usesOf(core, place)]);
+        expect(answers(core), cell.at).toEqual([]);
         seen += 1;
       }
     }

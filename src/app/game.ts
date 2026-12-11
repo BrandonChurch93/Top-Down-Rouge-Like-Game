@@ -1502,7 +1502,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   function tellHandFocus(): void {
     const open = core.state()?.run.overlay ?? null;
-    if (open === null || open.kind !== 'hand' || composed === null) return;
+    // The chest at its choice too: where one choice stands open, the choice the focus moves to opens (row O2926; `Core.handFocus`).
+    if (open === null || !(open.kind === 'hand' || (open.kind === 'chest' && open.stage === 'choice')) || composed === null) return;
     const list = controlsNow();
     let on: Composed['controls'][number] | undefined;
     if (lastDevice !== 'pointer') {

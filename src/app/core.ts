@@ -21,6 +21,7 @@ import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binder
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
+import { CHEST_CHOICE, chestOneOpen } from './chest-open';
 import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
@@ -1575,8 +1576,14 @@ export function createCore(options: CoreOptions): Core {
       if (overlay.stage === 'choice') {
         const card = HAND_CARD.exec(control);
         if (card) {
-          const choice = overlay.choices[Number(card[1])];
-          return choice === undefined ? 'none' : send({ type: 'prompt', prompt: 'chestChoice', choice });
+          const at = Number(card[1]);
+          const choice = overlay.choices[at];
+          if (choice === undefined) return 'none';
+          // Where one choice stands open and the others closed, a press on a closed one opens it and the ride
+          // is sent nothing; a press on the open one takes it (the lead's ruling of Dec 10, 2026, 8:06 PM MT,
+          // row O2926; `chestOpen`, src/ui/run-moments.ts). Where every choice is laid whole, a press takes.
+          if (chestOneOpenNow(state) && at !== (ui.chestOpen ?? 0)) { ui.chestOpen = at; return 'screen'; }
+          return send({ type: 'prompt', prompt: 'chestChoice', choice });
         }
         if (control === 'run.chest.not_now') return send({ type: 'prompt', prompt: 'chestChoice', choice: null });
         return 'none';
@@ -1889,6 +1896,7 @@ export function createCore(options: CoreOptions): Core {
     // The finger's rest on the open hand is counted on every step of the page, whatever the rules took, and
     // after the moment's own count, so it ends on the very step the hand stops taking presses.
     restStep();
+    chestOpenStep();
     return took;
   }
   function stepRules(): boolean {
@@ -2079,6 +2087,25 @@ export function createCore(options: CoreOptions): Core {
   function handFocus(control: { id: string; name: string } | null): void {
     const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
     if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
+    // The chest's choice where one choice stands open (row O2926): the choice the focus moves to opens.
+    const choice = control === null || sim === null || !chestOneOpenNow(sim.state) ? null : HAND_CARD.exec(control.id);
+    if (choice !== null && Number(choice[1]) !== (ui.chestOpen ?? 0)) ui.chestOpen = Number(choice[1]);
+  }
+  /**
+   * Whether the chest stands at its choice on a screen that lays one choice open and the others closed, in
+   * the window's family at the Text size as they stand now (src/app/chest-open.ts reads the carried file).
+   */
+  function chestOneOpenNow(state: State): boolean {
+    const overlay = state.run.overlay;
+    if (overlay === null || overlay.kind !== 'chest' || overlay.stage !== 'choice') return false;
+    const now = runScreen(state, ui);
+    return now.id === CHEST_CHOICE && chestOneOpen(now.moment, lay.family, store.textSizePct());
+  }
+  /** The open choice's fact goes with the chest's choice, untold: a chest that comes after begins at its first. */
+  function chestOpenStep(): void {
+    if ((ui.chestOpen ?? null) === null) return;
+    const overlay = sim === null ? null : sim.state.run.overlay;
+    if (overlay === null || overlay.kind !== 'chest' || overlay.stage !== 'choice') ui.chestOpen = null;
   }
   /** The fact of the prompt's caps stands only while the Banish prompt does (`Core.promptCaps`). */
   function promptCaps(caps: RunUiFacts['promptCaps']): void {

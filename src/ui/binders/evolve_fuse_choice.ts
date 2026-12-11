@@ -14,7 +14,9 @@ import { layPointedRules } from '../pointed-rule';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
 import { badgeFit } from './g2/badge-plate';
-import { growRun } from './g2/card-run';
+import { growRun, runOf } from './g2/card-run';
+import type { Run } from './g2/card-run';
+import type { RunUiFacts } from '../run-moments';
 
 export const screens = ['evolve_fuse_choice'] as const;
 
@@ -150,7 +152,26 @@ function dressSample(card: LayoutElement): void {
   layLights(card, (picture) => !isCue(picture));
 }
 
-export const bind: Binder = (elements, { state }) => {
+/**
+ * THE FORM OF ONE OPEN, read off a file's own cards (the lead's ruling of Dec 10, 2026, 8:06 PM MT, row O2926;
+ * research/round7/compose/look/evolve_fuse_choice/RULES.md, ruling 9: "upright phone at 125 and 150 and iPad at
+ * 150, one open ...; sideways phone, the sideways Level up's form"). A choice is CLOSED where its card holds no
+ * line of what the change uses. Null where every choice is laid whole. Else the run of the cards and where the
+ * open choice's words stand: `at` the place in the run of the card that holds them itself (the cards stacked,
+ * one of them open), or `pane` the part the file sets apart beside a run of closed cards (`at` is then -1).
+ * The app asks it of the carried file to know whether a press on a choice opens it (src/app/chest-open.ts).
+ */
+export function oneOpenOf(elements: LayoutElement[]): { run: Run; at: number; pane: LayoutElement | null } | null {
+  const run = runOf(elements, isCard);
+  if (run === null) return null;
+  const told = (card: LayoutElement): boolean => [...each([card])].some((el) => el.text_key?.startsWith(KEY_USES) === true);
+  if (run.cards.every(told)) return null;
+  const at = run.cards.findIndex(told);
+  const pane = at >= 0 ? null : [...each(elements)].find((el) => isCard(el) && !run.cards.includes(el) && told(el)) ?? null;
+  return at < 0 && pane === null ? null : { run, at, pane };
+}
+
+export const bind: Binder = (elements, { state, ui }) => {
   // The rule under the title (the look sample's line 145): the files lay it by code, two hair lines and a
   // diamond; it is the kit's pointed rule, arm, star, arm mirrored, in the same box (src/ui/pointed-rule.ts).
   // Laid before all else, so that a file shown with no run on hand wears it too.
@@ -173,8 +194,46 @@ export const bind: Binder = (elements, { state }) => {
 
   // The cards of the file, in its order. A file too narrow for whole cards names a card twice: once in the row
   // of cards, once as the words set apart; the second is the same choice's, and a press on it is the same press.
-  // STAND-IN (ui.choice-focus): which card's words are set apart is the focus of the screen, which the run's
-  // state does not hold; the file sets apart its first card's, and so does this.
+  // WHICH CHOICE STANDS OPEN, where the file lays one open and the others closed (the lead's ruling of Dec 10,
+  // 2026, 8:06 PM MT, row O2926: "a tap on a closed choice opens it, a tap on the open one takes it; with a
+  // controller or keys, moving the focus opens and confirm takes"): the choice the app names (`chestOpen`,
+  // src/ui/run-moments.ts; src/app/core.ts sets it). With none named, or the first, or a file of whole cards,
+  // the file stands as it lies: its first choice open. Else the file's own forms change places, no box made:
+  // - the cards stacked, one of them open: the open card goes to the named place of the run and the closed
+  //   ones close up about it, each in its own box, at the file's own gap, from where the run begins;
+  // - the words set apart beside a run of closed cards: the part set apart is the named choice's, and the
+  //   mark of the chosen row (the file's `state` of its first row) goes to the named row.
+  const open = (ui as RunUiFacts).chestOpen ?? null;
+  const form = open === null || open === 0 ? null : oneOpenOf(elements);
+  if (form !== null && open !== null && open < form.run.cards.length) {
+    const { holder, cards } = form.run;
+    const target = cards[open]!;
+    if (form.pane !== null) {
+      const row = cards.find((card) => card.name === form.pane!.name);
+      if (row !== undefined && row !== target) {
+        if (row.state !== undefined) { target.state = row.state; delete row.state; }
+        form.pane.name = target.name;
+      }
+    } else if (form.at !== open && cards.length > 1) {
+      const boxOf = (card: LayoutElement): [number, number, number, number] => card.box as [number, number, number, number];
+      const [a, b] = [boxOf(cards[0]!), boxOf(cards[1]!)];
+      const [along, size] = b[1] >= a[1] + a[3] ? [1, 3] as const : [0, 2] as const;
+      const gap = b[along] - (a[along] + a[size]);
+      const order = cards.filter((card) => card !== cards[form.at]);
+      order.splice(open, 0, cards[form.at]!);
+      const slots = cards.map((card) => holder.indexOf(card));
+      let from = a[along];
+      order.forEach((card, i) => {
+        holder[slots[i]!] = card;
+        const box: [number, number, number, number] = [...boxOf(card)];
+        box[along] = from;
+        card.box = box;
+        from += box[size] + gap;
+      });
+    }
+  }
+  // Which card's words are set apart is told by the file's own second naming of a card (the same choice's, and
+  // a press on it is the same press).
   const place = new Map<string, number>();
   let next = 0;
   for (const card of [...each(elements)].filter(isCard)) {
