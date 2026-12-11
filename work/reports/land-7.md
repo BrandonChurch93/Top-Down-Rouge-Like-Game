@@ -3,6 +3,73 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 36: THE LURE'S l.97 CAUGHT, THE LAST CHANGE OF THE RULE THE SWEEP HAD LEFT; WHAT WAS READ FOR O3067 (Dec 11, 2026; written 4:23 AM MT, the clock read)
+
+The orders. The lead's cm207, 4:17 AM MT: the glamour's head daa19dd7 is taken and listed for the sixth; the lure's
+l.97 is mine next inside my piece, a test alone, unless the keeper names a row first. The keeper's mail of 4:19 AM
+MT: row O3067, one question (is the order of `tick` mine?), and his of 4:22 AM MT: do not begin before the
+elites' builder's line.
+
+### The head
+
+a351c8f5c0cce9455fc898f362a9d1b130e1cd0f on agent/core_math_builder-la7-sweep, one commit over daa19dd7, six over
+main caf5e0f3: ONE file changed, tests/lands/la7/small-changes.test.ts (one new test, "l.97: a wall of the map
+that only a tighter arc than the plan's would cross ...", and its words in the head). No file of src, no stored
+ride, no file of src/data (MEASURED: git diff --name-only --no-renames against its parent names that one file).
+Mailed to the lead and the keeper at 4:22 AM MT. This record is not under that commit.
+
+### Why two scenes had failed, and the scene that tells it (STATED: reasoned from the src, then MEASURED below)
+
+src/sim/boss/marksman-la7-lure.ts l.97 gives the turn from the bow's mouth to the rider's place. The change
+(`1 - half * half` to `+`) reads it too short. Two things read it: the walk to the first wall (it begins at
+that turn) and the last check that the arc stays on the ground from the mouth to him (it ends at that turn).
+- The ground is the ring and the map's walls together, with no hollow: a wall that cuts the plan's own arc
+  between the mouth and him and lets it back is met by the short walk too, which then ends the arc there; it bows
+  too little, and the search finds nothing: no arc, as the plan's own check says. So a wall across the plan's arc
+  tells nothing. That is what the two scenes of Dec 10 did.
+- What differs is the search itself. Its tightest bend is the half circle across the mouth and his place. The
+  file walks that half circle from him on, and it bows the length; the change walks it from before him. A wall
+  that the half circle crosses on its way to him, and that the plan's gentler arc does not reach, ends the half
+  circle early for the change alone: its search then finds no bend that bows the length, and lays no arc.
+- The scene: that of l.165 (the rider a tenth more than twice the bow's length from the mouth, a hair short of
+  a wall behind him, so the plan's arc is close to the half circle), with a second wall along their line half
+  way between the plan's arc and the half circle, on the side the arc bows to. A wall can only end an arc sooner,
+  so no gentler arc bows the length for it: the plan's arc is the gentlest still, and the test asks that it is
+  laid the same to the bit. The margins are a twentieth of the bow's length to each side, no place on a wall's line.
+
+### MEASURED (Dec 11, on the tree of main caf5e0f3 with the sweep's files)
+
+- The 60 changes of marksman-la7-lure.ts that lived its fast tests, against tests/lands/la7/small-changes.test.ts,
+  one run, 4:17 to 4:20 AM MT (lure.k2.tsv): 21 DIE, 39 LIVE. Id 86 (l.97) DIES on the new test. Before: 20 and 40.
+  The src was compared with main's after the run: the same.
+- The file alone: 27 passed of 27. `tsc --noEmit`: exit 0. `node tools/skips.mjs --check`: exit 0, 153 rows.
+  The trailer check over caf5e0f3: no empty line of 6.
+- NOT RUN: the whole npm test; npm run build; the 60 against any other file.
+
+### The sweep whole, mended (STATED: LAND-7 35's table with this head)
+
+2,002 changes; 443 lived the fast tests; 331 caught by new tests (LAND-7 35 said 330); 4 dead on a file the
+first run did not name; 108 named (LAND-7 35 said 109): none of the 108 is a change of the rule. Of the lure's
+39: 12 EQUAL, 7 of a wall's own line, 20 of the search's grid.
+
+### O3067, what was read (STATED: read on main caf5e0f3 and in floor reader 4's red edcfc723, nothing run)
+
+- The row: the knight is hurt on the first tick of a boss's or a lord's warning by an elite's strike laid before
+  it. The red is floor reader 4's, tests/sim/boss/elites-t0-strike.test.ts (4 of 4 fail alone, by his word).
+- The order of `tick` is not mine: src/sim/loop/ is module S1, the contract's seat (work/PHASE-1-MAP.md l.167,
+  l.604). Said to the keeper at 4:21 AM MT.
+- My read of the cure: neither the order of the steps nor the withdrawal. ENEMIES-behaviours.md l.697 stands
+  three clocks at the boss's timestamp, "the wave clock, spawn queue and elite attack clocks". The loop
+  (src/sim/loop/sim.ts l.347) and the director's spawn (src/sim/director/index.ts l.1757) read the due warning on
+  the tick it falls due; src/sim/enemies/elites/play.ts l.727 turns a mark live at `tick >= h.liveAt` with no
+  look at state.due.bossWarning, in step 6, before the hits of step 10 and the warning of step 14.
+- The keeper laid the row under the elites' builder by the file's place and asked him for one line: his, or lent
+  to me. Nothing is begun in his file.
+
+### Picks
+
+None new.
+
 ## LAND-7 35: THE SWEEP'S LAST HEAD, THE LAND RULE FAE GLAMOUR; THE SWEEP HAS PASSED EVERY FILE OF SRC OF THE LAND (Dec 10 and 11, 2026; written 4:10 AM MT, Dec 11, the clock read)
 
 The orders. The lead's cm204, 2:53 AM MT Dec 11: "The sweep goes on", on the terms of cm186 (2) and cm189 (tests
