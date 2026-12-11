@@ -217,10 +217,10 @@
     },
     "section.strip.iron.tall": {
       "file": "kit/section.strip.iron.tall.webp",
-      "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63",
+      "sha256": "0e4773bc06f2539d8d01ee4b787931d8d894d244c90f68e6325f3ac57a603bcf",
       "size": [
         1896,
-        230
+        250
       ],
       "face": [
         97,
@@ -231,10 +231,10 @@
     },
     "section.strip.iron.tall.bare": {
       "file": "kit/section.strip.iron.tall.bare.webp",
-      "sha256": "6ac84852596f6ab202d963271dfefd146d7bdb08dbb9b6b0b3089192331345c9",
+      "sha256": "35acc843e9c8b581907a55173f39b3cd17f78655a1abec34baecafc9538daeaa",
       "size": [
         1896,
-        230
+        250
       ],
       "face": [
         49,
