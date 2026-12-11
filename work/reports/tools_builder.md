@@ -1,5 +1,41 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## ROW O3018 BUILT: serveDist can send what the host sends, c6aeec4b (for after the fifth). Dec 11, 2026, 12:37 to 12:48 AM MT
+
+THE ORDER: the lead's tb199 (3), 12:27 AM: "an option on serveDist that sends what the host sends, the default not moved and no other test touched, named in the tools own help, so that a slow-line measure can be taken as the host serves." The keeper's number, 12:37 AM: O3018. tools/browser.mjs is mine.
+
+THE HEAD: `agent/tools-o3018` **c6aeec4b00b97730b6e2ad0b07ff82a9962d9ffd**, two commits over main caf5e0f3: the red b5eb048a9e9835750a878b8a4ceed04b3407e5b8 (tests/tools/host-sends.test.ts alone), then the build. Four files, all of tools/ and tests/tools: tools/browser.mjs (+40 −6, `serveDist` alone and three imports), tools/host-sends.mjs (new, 67 lines), tools/lib/host-sends.mjs (new, 109), tests/tools/host-sends.test.ts (new, 229). No file of src, no pack, no ledger, no MANIFEST.
+
+WHAT IT IS.
+- `serveDist(dir, { sends: record })`: each file goes out with the host's own `cache-control`, word for word (none where the host sent none), and with an `etag` where the host sent a validator; an asker that names that etag gets 304 and no body. A file the record does not hold goes out as by default, and `site.unheld()` names it.
+- `SHOWCASE_HOST_SENDS=<the record's file>`: the same for every command that serves the built site and gives no option (the 84 callers are not touched). One line on the error stream says it is in force. The option beats the variable; `{ sends: null }` is the default whatever the variable says. A variable naming a file not there refuses ("is not there"), it does not fall back silently.
+- With neither: `cache-control: no-store` with every file and no validator, exactly as before.
+- `node tools/host-sends.mjs <address> [--dist=] [--out=]`: asks the host by a HEAD of each file of dist/ and writes the record (out/work/host-sends/host-sends.json, an ignored folder, unless --out); a file the host does not answer 200 for is listed `unread` with its reason, never guessed. With no address: the help, exit 2, nothing written.
+- THE HELP: the head of `serveDist` in tools/browser.mjs and the command's own help; the test holds that tools/browser.mjs names both the variable and the command.
+
+PICKS (the plan settles nothing of this; the lead's tb199 (3) is the order; each is easy to undo):
+1. The page is asked at the root address (`<address>`), not at `<address>index.html`: that is what a browser asks.
+2. The etag is the tool's own (sha256 of the bytes). Only ITS BEING THERE follows the host; the host's own etag value is not carried, the built files of this machine not being the host's bytes for certain.
+3. The variable's name SHOWCASE_HOST_SENDS, beside SHOWCASE_BROWSER.
+4. Only `cache-control` and the validator's being there are carried. `expires`, `age`, `vary` and the host's packing (gzip, brotli) are NOT: a slow-line figure through this tool still sends every file unpacked, as it always did. UNKNOWN whether the host packs; if it does, a slow-line figure of this tool is still slower than the host for that reason, and the record does not cure it.
+
+MEASURED (this seat: Node v20.20.2, vitest 5.1.2; every run alone, nothing beside it):
+- RED: `npx vitest run tests/tools/host-sends.test.ts` on b5eb048a's tree: exit 1, "Cannot find module '../../tools/lib/host-sends.mjs'", 1 file failed, no test run.
+- GREEN: the same command on c6aeec4b's tree: exit 0, 18 passed (18).
+- `npx vitest run tests/tools` (the whole folder, alone, 12:44:29 to 12:46:28 AM): exit 0, 42 files passed (42), 772 passed (772), 102.26 s.
+- `node tools/skips.mjs --check`: PASS.
+- `npm run build` (alone, 12:46:37 to 12:47:20 AM): exit 0; 0 paths not relative, 0 outside addresses that could be loaded.
+- A SCRATCH PROBE, STATED until a test holds it (/tmp/g/o3018/twice.mjs, never in the repo; main's built page, the wide window, software drawing, NO slow line, 12:43 AM): the title's ride pressed, once with the default and once with a record I made BY HAND from the lead's stated words of tb199 (3) (.html no-store; .js and .webp `public, max-age=14400`; .json `max-age=3600`; no host asked). Default: the ride began 5.6 s after the press; 17 sheets of a land asked of the server in 17 answers, none answered twice; 407 answers for 406 files in all. With the record: 5.2 s; 17 in 17, none twice; 406 answers for 406 files; 110 files not held by that hand-made record (it names four endings only); the page threw 0 both times. SO: on this machine with no slow line I did NOT see a sheet come twice under no-store; floor reader 6's doubling (127.7 s against 92.1 s) is his measure on a slow line and is not reproduced or denied here.
+
+NOT DONE, NOT RUN:
+- NO RECORD OF THE TRUE HOST. No address of it is known to this seat (config/showcase.json `hosting.liveAddress` is null), so `node tools/host-sends.mjs <address>` was run against the test's own little host alone. Who has the address runs it once; the record is not committed by me.
+- The whole `npm test`, `npm run marks`, the pack makers: not run, by the prober's K1 for this cut tree. The gate, the whole page check, page-opens: not run (no file of src moved; the gate is not mine to run on a tree holding a rev not landed).
+- No slow-line figure taken by me.
+
+A POSSIBLE CLASH AT THE JOIN: `agent/tools-save-states` 2f2c6e7c (listed for the sixth) also changes tools/browser.mjs (it adds `launchProfile`); another function, far from `serveDist`. STATED, not merged here.
+
+FOR THE STALE RECORD (O3009), from the prober, 12:45 and 12:46 AM, taken for the build after the fifth: BUILT_FROM lacks `pipeline/art/boot-list.mjs` (that one file, never the folder: vite.config.ts l.5 and l.58); and four files of src/world/marks/dev import tests/world/marks/raster, so I read the bundle's graph when I build and name tests/world/marks/raster.ts if the page holds them. My red b1b41f58 names six paths; the seventh goes into the red and the build together in that head.
+
 ## ROW O2990 MEASURED (a bare tap leaves Main's lock notice up), AND THE RED OF THE STALE RECORD b1b41f58. Dec 11, 2026, 12:07 to 12:36 AM MT
 
 THE ORDERS: the lead's tb198 (12:06 AM): my finding of the stale record "is a row at the keeper and yours to build AFTER the fifth is on main, not before ... the failing test alone may be written now on your own line. Until then: a row of the keeper with no owner named that is a read or a measure, named to me by its id before you begin." I named O2990 at 12:07 AM. tb199 (12:27 AM): O2990 ranked "a fault of the first ten minutes on touch that stops nothing", the cure the app builder's by the keeper's row after the fifth; "NOT a second check of the notice" (floor reader 8's fc92f8c52e9f615d8b45f1fdee734f9756f8b74d, tests/app/notice-tap-check.mjs, is the one); the line "a record of another tree" is "SAID, not RED: the check prints it with both names and counts it, that line alone does not turn the exit, and the played check judges"; and an option on serveDist that sends what the host sends, after the fifth.
