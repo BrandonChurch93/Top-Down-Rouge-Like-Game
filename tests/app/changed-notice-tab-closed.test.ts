@@ -29,6 +29,7 @@
 // temporary progress) and the return to the saved profile (working words: Load saved); (d) Retry save is not
 // offered in that state; (e) the return reads the store again and drops this pages temporary progress; (f) where
 // another tab is alive and holds the claim, H6 stands: the notice of another tab with Take over."
+// SINCE (the lead's sb48 (a), Dec 11, 2026, 2:53 AM MT): the key menu.save.changed reads its first sentence alone; this file reads the key and types no words.
 // READ before writing, as he asked: H7 (exact rules l.131) says the same and nothing other: "do not overwrite it
 // automatically; offer export of temporary progress or return to the existing saved profile"; it does not itself
 // say that Retry save goes (d is the ruling's: "With no conflicting save, Retry save can commit").

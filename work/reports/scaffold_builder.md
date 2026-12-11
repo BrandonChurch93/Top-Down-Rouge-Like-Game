@@ -1,5 +1,30 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 3:49 AM MT: SIGNS B, row O3034: the measure of the pick on the other screens (the lead's sb48, sb49)
+
+THE HEAD: the commit that holds this entry, over my last head 6561822bb980267cf59d4cd2671d0ee0e3e0968b. MANIFEST not moved. No file of src is changed.
+
+WHAT IS ON IT:
+- tests/app/legend-pair-roads.test.ts (new, mine), 21 tests on the real core, two pages of one browser over one store: page A stands on the screen holding the claim, page B takes the profile over, A steps once. ONE RULE for every screen: for each legend pair of the screen's carried file whose word names a control of that file, the page that reads only draws the pair if and only if the app does not refuse the control (`Core.shut`); a refused control takes no press, one not refused takes it; what still stands, stands as far across as before.
+- tests/app/changed-notice-tab-closed.test.ts, ONE comment line added after l.31 (lent by floor reader 10, his mail of 3:43 AM MT): the lead's sb48 (a) named beside the quote of fr10o.
+
+MEASURED on this tree (src as on 6561822b), each ride alone, niced 15:
+- The file alone: 21 passed, 0 failed. tsc --noEmit: exit 0. `node tools/skips.mjs --check`: PASS, 155 rows.
+- With tests/app/legend-pair-shut.test.ts, changed-notice-tab-closed.test.ts, old-tab-pause.test.ts and tests/tools/skips.test.ts: 5 files, 98 passed, 0 failed.
+- TEETH, each change made, ridden and put back: (T1) src/ui/compose.ts never leaves the pair out: 20 of 21 red; (T2) it leaves the pair out whatever the app says: 21 of 21 red; (T3) src/app/core.ts `shut` refuses Mount won's CONTINUE: the road test red.
+
+WHAT THE MEASURE FOUND (MEASURED by real presses on the core; wide screen unless said):
+- (1) The Pause and its three prompts (Restart, Leave, End the run), each opened before the claim is lost: the page stays on its prompt and reads only; the pair `Esc RESUME` is not drawn, the pair `Enter CONFIRM` stands where it stood; RESUME takes no press and the ride's clock stands. 4 of 4.
+- (2) The controller-lost panel over the Pause and over each prompt, in all four windows (its files carry the caps in every family): the pair `B RESUME` is not drawn, `A CONFIRM` stands; the panel's own RESUME takes its press and brings back the screen under it, the ride not resumed. 16 of 16.
+- (3) Mount won, the ending, the Credits' first viewing, the World Map (the road after the last lord's first Victory, each screen lost while it stands and taken back after): the app refuses NONE of the four controls their legends name (Mount won's and the ending's CONTINUE, the Credits' WORLD MAP, the map's ENTER each lead on from a page that reads only), so each legend stands whole. THE PICK TAKES NOTHING FROM THESE FOUR TODAY. My word of 2:19 AM that it "reaches" them was READ in the layout files alone and is too wide: it reaches a legend only where the app refuses the control, and today that is RESUME over a ride and nothing else measured.
+- The legend's pairs that name no control of their file (BACK, CONFIRM, the tab keys) are never left out: the composer's rule asks the app by the word's key, and no control has that key. MEASURED on the eight of (1) and (2) and the four of (3).
+
+NOT MEASURED: iPad and the phones for (1) and (3) (their carried Pause holds no cap; their menus' files hold no legend, READ); real keys; the built page; any screen whose legend a binder lays that no carried file holds.
+
+FOUND ON THE WAY, not this row's, one line each to the keeper (MEASURED on this tree, wide screen, a page that reads only):
+- `Core.banner()` says other_tab on Mount won, the ending, the Credits' first viewing and the World Map, and the composed page draws no banner and no Take over there (src/ui/save-banner.ts `underHeader`: "no list that scrolls stands under it to give the room"). On Victory and Main it is drawn.
+- On the page that HOLDS the claim, a prompt over the Pause draws `Esc RESUME` from the Pause's legend under it; what Esc does on a prompt is not measured here.
+
 ## Dec 11, 2026, 3:14 AM MT: SIGNS B, the lead's sb48 (a): the changed state's sentence is its first sentence alone, merged and held
 
 THE HEAD: the commit that holds this entry, one commit (this file alone) over 24d60651122a00f44d06ad0e920cd6db3109b75a, over my last head 89af933f. MANIFEST moved by the pipeline builder's ab0cb490 (the text's string), not by a line of mine.
