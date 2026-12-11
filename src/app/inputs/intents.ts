@@ -79,8 +79,11 @@ export class Focus {
   // The lead's ruling of Dec 4, 2026, 6:56 PM MT, (2): "after BACK the keys' focus returns to the control that
   // was pressed". On both doors of today that control is its screen's first stop, where the focus falls
   // anyway; the rule is kept by itself, for a press that is not one.
-  /** The last press on a control, and the screen it stood on. */
-  private pressed: { screen: string; id: string } | null = null;
+  /**
+   * The last press on a control, and the screen it stood on. `stood`: no press on it, the control the focus
+   * stood on when a key or a button that is no control's opened a screen (`opens`).
+   */
+  private pressed: { screen: string; id: string; stood?: boolean } | null = null;
   /** While the view of a land that did not load stands: the press that led to it. */
   private back: { screen: string; id: string } | null = null;
   /**
@@ -89,11 +92,13 @@ export class Focus {
    */
   private left: { screen: string; id: string } | null = null;
   /**
-   * The row of the Settings whose press opened another screen (`into`), kept until the Settings stand again:
-   * see `leaves`. `fresh`: the last press has had no picture since, so the screen that stands next is the one
-   * it led to. `stood`: the screen of the last picture.
+   * The presses that opened another screen (`into`) and have the focus back when their own stands again: a
+   * row of the Settings, and the control that opened the Settings; each kept until its screen stands again,
+   * the last one last (the gear of Main, then the row of the Settings that opened Remap keys): see `leaves`.
+   * `fresh`: the last press has had no picture since, so the screen that stands next is the one it led to.
+   * `stood`: the screen of the last picture.
    */
-  private opened: { screen: string; id: string; into: string } | null = null;
+  private opened: readonly { screen: string; id: string; into: string }[] = [];
   private fresh = false;
   private stood = '';
   /**
@@ -111,10 +116,11 @@ export class Focus {
     // After the view of a land that did not load: the control that was pressed, where its screen stands again.
     const back = this.back;
     if (back !== null && screen.id === back.screen && live.some((c) => c.id === back.id)) return back.id;
-    // After a screen a row of the Settings opened: that row, where the Settings stand again straight after
-    // the screen it opened (`leaves`; a picture told before this reading has set it by `sees` already).
-    const opened = this.opened;
-    if (opened !== null && screen.id === opened.screen && this.stood === opened.into && live.some((c) => c.id === opened.id)) return opened.id;
+    // After a screen a row of the Settings opened, and after the Settings themselves: the control that opened
+    // it, where its screen stands again straight after the screen it opened (`leaves`; a picture told before
+    // this reading has set it by `sees` already).
+    const opened = this.opened[this.opened.length - 1];
+    if (opened !== undefined && screen.id === opened.screen && this.stood === opened.into && live.some((c) => c.id === opened.id)) return opened.id;
     const kept = screen.id === this.screen && this.id !== null && live.some((c) => c.id === this.id);
     // THE FOCUS RETURNS WHERE A PROMPT TOOK IT FROM (game-plan/GAME-PLAN-settings.md l.316, of a prompt of the
     // Settings: "Confirm follows the prompt and Back returns to the focused row"; floor reader 7's fault 10, the
@@ -193,6 +199,18 @@ export class Focus {
     this.fresh = true;
   }
   /**
+   * A key or a button that opens a screen and is a press on no control (Open Settings, game-plan/
+   * GAME-PLAN-settings.md l.291; `takeIntent`, "the focus stays where it is"): the control the focus stands on
+   * is kept as a press is, so that `leaves` has the focus back on it when the screen it opened closes. Told
+   * before the deed, with the controls of the screen that still stands.
+   */
+  opens(screen: ScreenNow, controls: readonly ControlLike[]): void {
+    const id = this.peek(screen, controls);
+    if (id === null) return;
+    this.pressed = { screen: screen.id, id, stood: true };
+    this.fresh = true;
+  }
+  /**
    * THE FOCUS RETURNS TO THE ROW OF THE SETTINGS THAT OPENED A SCREEN (game-plan/GAME-PLAN-settings.md l.316:
    * "Closing a modal restores focus to the exact button or grid tile that opened it", the Delete save confirm
    * and the Import preview named; l.71, of the Credits: "When opened from Settings, Back returns to that
@@ -212,17 +230,35 @@ export class Focus {
    * rule would turn it red, keep the rule to the screens it is about"): the proof's follower
    * (tools/playproof.mjs, the tools' file) takes the first control of every new screen. To undo: the call in
    * `sees` and the line of `peek` out.
+   *
+   * THE FOCUS RETURNS TO THE CONTROL THAT OPENED THE SETTINGS (the lead's ruling of Dec 4, (2), above;
+   * game-plan/GAME-PLAN-exact-rules.md I4: "Settings | Title, Main or Pause | Returns to the exact opener";
+   * floor reader 7's fault 18; the screens app builder's yes of Dec 10, 2026, 9:17 PM MT). The gear of the
+   * Title and of Main and the Pause's row SETTINGS were pressed, the Settings closed, and the focus stood on
+   * the opener's first control: `RIDE` on the Title, the tab `BUILD` on the Pause. The press that opened the
+   * Settings (`RETURNS_TO_OPENER`) is kept as a row's is, under the rows' own: the gear, then the row that
+   * opened Remap keys, each given back in its turn. Opened by their key or their button (`opens`), the
+   * Settings give the focus back to the control it stood on. A screen that stands again by another road
+   * than straight from the one its press opened (the Title after a save was deleted) is new, and what was
+   * kept from it on is dropped.
+   * PICK: the gear is a control of the header, where the focus never FIRST lands (`peek`, below); a return
+   * is no first landing. PICK: kept to the Settings, for the reason above: a press on a card of a hand
+   * leads to another screen too, and the next hand is a new one. To undo: `RETURNS_TO_OPENER` empty, and
+   * the call of `opens` in `takeIntent` out.
    */
   private leaves(screen: ScreenNow): void {
     const from = this.stood, fresh = this.fresh, pressed = this.pressed, opened = this.opened;
     this.stood = screen.id;
     this.fresh = false;
     if (screen.id === from) return;
-    if (opened !== null && screen.id === opened.screen) {
-      if (from === opened.into) { this.id = opened.id; this.screen = screen.id; }
-      this.opened = null;
-    } else if (fresh && pressed !== null && pressed.screen === from && pressed.id !== BACK && RETURNS_TO_ROW.includes(from)) {
-      this.opened = { screen: pressed.screen, id: pressed.id, into: screen.id };
+    const at = opened.map((o) => o.screen).lastIndexOf(screen.id);
+    if (at >= 0) {
+      const last = opened[at]!;
+      if (at === opened.length - 1 && from === last.into) { this.id = last.id; this.screen = screen.id; }
+      this.opened = opened.slice(0, at);
+    } else if (fresh && pressed !== null && pressed.screen === from && (pressed.id !== BACK || pressed.stood === true)
+      && (RETURNS_TO_ROW.includes(from) || RETURNS_TO_OPENER.includes(screen.id))) {
+      this.opened = [...opened, { screen: pressed.screen, id: pressed.id, into: screen.id }];
     }
   }
   /**
@@ -257,6 +293,8 @@ export class Focus {
 const PROMPT_OVER: readonly string[] = REMAP_SCREENS;
 /** The screens whose rows open a screen and have the focus back when it closes (`Focus.leaves`). */
 const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
+/** The screens whose opener has the focus back when they close, whichever screen it stood on (`Focus.leaves`). */
+const RETURNS_TO_OPENER: readonly string[] = [SETTINGS];
 
 /** The controls of the Settings' sliders: the rows of the plan's table that are ranges. */
 const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range').map((r) => settingControl(r.setting));
@@ -371,8 +409,9 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // l.291: the key and the button are the tap on the gear, where the screen shows it and it takes a press (the
       // Title and Main; src/app/core.ts opens the Settings from those two alone). Elsewhere a button that is
       // Pause's too is the Pause's, and a key or a button that is Open Settings' alone is nothing.
-      // PICK (l.291 names the deed and no focus): the focus stays where it is, as for the turn.
-      if (has(SETTINGS)) return core.act(SETTINGS);
+      // PICK (l.291 names the deed and no focus): the focus stays where it is, as for the turn; and is there
+      // again when the Settings close (`Focus.opens`).
+      if (has(SETTINGS)) { focus.opens(screen, controls); return core.act(SETTINGS); }
       return intent.pause === true ? takeIntent(core, focus, controls, { kind: 'pause' }) : 'none';
     case 'pause':
     case 'back':

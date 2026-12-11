@@ -31,7 +31,8 @@
 // the focus told at that picture as the page tells it.
 // HELD WITH IT: the opener's press kept under a row's (the gear; the Settings; the row of Remap keys or of the
 // Credits; that screen; Back: the row; Back: the gear); the Settings left by Confirm on their Back arrow; the
-// Settings opened a second time, new to the focus.
+// Settings opened a second time, new to the focus; and, another road than Back, the Title that stands after
+// a save was deleted from Settings its gear opened: new to the focus, not on the gear (green before a cure).
 // HELD BESIDE IT: opened by the row's own key or button from the Title or from Main
 // (game-plan/GAME-PLAN-settings.md l.291: "`G` opens Settings", "`Menu` opens Settings"), Back leaves the
 // focus on the control it stood on, not on the gear nobody pressed (src/app/inputs/intents.ts, of that key:
@@ -39,11 +40,12 @@
 // landed this is green before a cure (the guard of a cure); with the focus a step on it is the same fault:
 // the opener, standing again, is a new screen to the focus, and the place the player walked to is lost.
 // NOT HELD HERE: the ring drawn on the page; a pointer or a finger (the focus is then the pointer's); the
-// Settings left by another road than Back (a save deleted, a code taken); the other screens of the game that Back leaves (the Store, the
+// Settings left by a code taken (Import takes none today, floor reader 7's fault 1); the other screens of the game that Back leaves (the Store, the
 // Codex, the World Map): NOT READ by this reader.
 //
-// No control of the game is typed but the gear and the Pause's row of the Settings, as the app names them
-// (src/app/core.ts `SETTINGS`; `run.pause.settings`, the control of the carried Pause). Confirm, Back, the
+// No control of the game is typed but the Title's two roads, the run's Pause and the Pause's row of the
+// Settings, as the carried files name them; the gear and the Back arrow are the app's own names (src/app/
+// core.ts `SETTINGS`, `BACK`), the rows of the Settings its roads' (src/app/roads.ts `SETTINGS_OPENS`). Confirm, Back, the
 // step and the button that opens the Settings are the buttons the reader reads as those; the key that opens
 // them is found among the letters by the bindings. What is typed is the keyboard's own name of a key (W3C UI
 // Events, KeyboardEvent.code).
@@ -80,6 +82,9 @@ const TITLE = 'title', TO_MAIN = 'menu.title.main_menu';
 const PAUSE_SETTINGS = 'run.pause.settings';
 /** The rows of the Settings that open a screen from every opener, the Pause too (src/app/roads.ts: Import and Delete take no press over a paused run). */
 const ROWS = Object.entries(SETTINGS_OPENS).filter(([row]) => !NOT_IN_RUN.includes(row));
+/** The screen of the Delete save confirmation, and the row of the Settings that opens it (src/app/roads.ts). */
+const DELETE_SAVE = 'delete_save';
+const DELETE_ROW = Object.entries(SETTINGS_OPENS).find(([, opens]) => opens === DELETE_SAVE)?.[0];
 /** The role of a tab in a composed file (src/ui/compose.ts, `Control.role`). */
 const TAB_ROLE = 'tab';
 /** How many steps of a ride a press of Pause may take to show the panel. */
@@ -162,7 +167,9 @@ function page(window: string, device: Device, opener: (typeof OPENERS)[number], 
   };
   /** Where a focus that has seen nothing stands on the screen showing. */
   const anew = (): string | null => new Focus().on(core.screen(), controls());
-  return { core, picture, confirm, back, shortcut, to, step: next, stands, group, anew };
+  /** The last control of the screen's own that takes a press: on the two steps of Delete save, the deed (CANCEL stands first). */
+  const last = (): string | undefined => controls().filter((c) => c.enabled && c.aside !== true).map((c) => c.id).at(-1);
+  return { core, picture, confirm, back, shortcut, to, step: next, stands, group, anew, last };
 }
 
 /** The cells: a keyboard alone on every window, a controller alone on every window with touch. */
@@ -236,6 +243,32 @@ describe('Back from the Settings returns the focus to the control that opened th
       expect(p.picture(), `${at}: the Settings opened again are new to the focus`).toBe(first);
       p.back();
       expect(p.picture(), `${at}: the focus after Back`).toBe(opener.control);
+    }, TEST_MS);
+  }
+
+  // Another road than Back: the Title that stands after a save was deleted is new to the focus, though its gear opened the Settings.
+  for (const { window, device } of CELLS) {
+    const opener = OPENERS[0], at = `${window}, a ${device} alone, ${opener.name}`;
+
+    it(`${at}: the gear, the Settings, Delete save carried through: the Title that stands is new to the focus`, () => {
+      expect(DELETE_ROW, 'the Settings have a row that opens Delete save').toBeDefined();
+      const p = page(window, device, opener, at);
+      p.to(opener.control);
+      p.confirm();
+      expect(p.core.screen().id, `${at}: Confirm on ${opener.control} opens the Settings`).toBe(SETTINGS);
+      p.group(DELETE_ROW!);
+      p.to(DELETE_ROW!);
+      p.confirm();
+      expect(p.core.screen().id, `${at}: Confirm on the row opens its screen`).toBe(DELETE_SAVE);
+      for (let i = 0; i < OPENERS.length && p.core.screen().id === DELETE_SAVE; i += 1) {
+        const deed = p.last();
+        expect(deed, `${at}: a step of Delete save has a control`).toBeDefined();
+        p.to(deed!);
+        p.confirm();
+      }
+      expect(p.core.screen().id, `${at}: the save deleted, the Title stands`).toBe(TITLE);
+      expect(p.picture(), `${at}: the focus on the Title after a save was deleted`).toBe(p.anew());
+      expect(p.picture(), `${at}: not on the gear`).not.toBe(SETTINGS);
     }, TEST_MS);
   }
 
