@@ -119,7 +119,7 @@ describe('the Bestiary\'s pages of the build\'s own: a land\'s page with a body\
       const bound = structuredClone(p.file.elements);
       bind(bound, { screen: SCREEN, state: null, ui: freshRunUi(), file: p.file, view });
       // O2068: with the title of a short header in the middle of its room (src/ui/head-room.ts).
-      expect(bound, where).toEqual(ruled(rested(asCarried(copy))));
+      expect(bound, where).toEqual(ruled(rested(asCarried(copy), p.file)));
       shown += 1;
     }
     console.log(`bestiary pairs: ${shown} pages of a land and a body shown on the ${laid.length} laid files`);

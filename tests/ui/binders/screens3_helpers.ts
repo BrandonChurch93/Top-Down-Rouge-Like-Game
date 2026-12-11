@@ -52,8 +52,8 @@ export function asCarried(elements: LayoutElement[]): LayoutElement[] {
   return copy;
 }
 /** Those elements with every row of chips that pans at rest with a cut chip at its edge (src/ui/chips-rest.ts, held by tests/ui/chips-rest.test.ts): what the Bestiary's binder leaves of its land row. */
-export function rested(elements: LayoutElement[]): LayoutElement[] {
-  for (const el of each(elements)) if (el.clip === 'x') restCut(el);
+export function rested(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): LayoutElement[] {
+  for (const el of each(elements)) if (el.clip === 'x') restCut(el, file);
   return elements;
 }
 /** What an element says. */

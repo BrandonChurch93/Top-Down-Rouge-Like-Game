@@ -17,7 +17,7 @@
 // is laid between two pixels where the file laid none. A row whose gaps cannot give that much is left as it is.
 // To undo: return 0 before the move.
 import { kids } from './bind';
-import type { LayoutElement } from './layouts';
+import type { LayoutElement, LayoutFile } from './layouts';
 
 const [X, W] = [0, 2];
 /** One unit of a file: the least a gap closes by, and how far in the next chip begins at the least. */
@@ -28,7 +28,8 @@ const FIRST = 1;
 const HAIR = 1e-6;
 
 /** How far every gap of the row closed, in the file's units: nought where the row rests with a cut chip already, does not pan, or cannot be closed so. */
-export function restCut(row: LayoutElement | null | undefined): number {
+export function restCut(row: LayoutElement | null | undefined, file: Pick<LayoutFile, 'shape' | 'text_scale'>): number {
+  void file;
   if (row === null || row === undefined || row.box === undefined || row.content_w === undefined) return 0;
   const edge = row.box[W]!;
   if (row.content_w <= edge + HAIR) return 0;

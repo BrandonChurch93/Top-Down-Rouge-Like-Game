@@ -997,7 +997,7 @@ const bindView: Binder = (elements, ctx) => {
 export const bind: Binder = codexHead((elements, ctx) => {
   bindView(elements, ctx);
   // The land row rests with a cut chip at its edge where the nine do not fit (LR247 (19); ../chips-rest.ts).
-  restCut(named(elements, CHIPS));
+  restCut(named(elements, CHIPS), ctx.file);
   layPointedRules(elements);
 });
 

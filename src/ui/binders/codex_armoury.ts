@@ -527,7 +527,7 @@ const bindView: Binder = (elements, ctx) => {
 export const bind: Binder = codexHead((elements, ctx) => {
   bindView(elements, ctx);
   // The sections' row rests with a cut chip at its edge where the four do not fit (LR247 (19), as the Bestiary's; ../chips-rest.ts).
-  for (const el of each(elements)) if (el.clip === 'x') restCut(el);
+  for (const el of each(elements)) if (el.clip === 'x') restCut(el, ctx.file);
   layPointedRules(elements);
 });
 

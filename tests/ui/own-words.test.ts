@@ -339,7 +339,7 @@ describe('every entry of the Codex on the page of its kind', () => {
       // O2068: the binder lays the title of a short header in the middle of its room first (src/ui/head-room.ts).
       // Piece 7: and the kit's pointed rule after the view (src/ui/pointed-rule.ts), as `ruled` lays it.
       // O2679: and between the two the land row at rest with a cut chip at its edge (src/ui/chips-rest.ts), as `rested` lays it.
-      expect(byBinder, `${moment} ${file.shape} ${file.text_scale}`).toEqual(ruled(rested(asCarried(byShow))));
+      expect(byBinder, `${moment} ${file.shape} ${file.text_scale}`).toEqual(ruled(rested(asCarried(byShow), file)));
       expect(named(byBinder, 'lore')!.box![H]).toBe(needOf(named(byBinder, 'lore')!, file)!.height);
       const away = bestiary.bodyIds().find((id) => bestiary.bestiaryMoment(id) !== moment)!;
       bestiary.bind(elsewhere, { screen: 'codex_bestiary', state: null, ui, file, view: { ...view, opened: away } });

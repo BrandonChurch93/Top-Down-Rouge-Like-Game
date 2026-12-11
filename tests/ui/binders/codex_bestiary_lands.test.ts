@@ -413,11 +413,11 @@ describe('the Bestiary\'s reducer and its moment, with a land chosen', () => {
       const sibling = (from: string): LayoutFile | null => files.find((f) => f.moment === from && f.family === family && f.size === size)?.file ?? null;
       bind(elements, { screen: SCREEN, state: null, ui: freshRunUi(), file, view, sibling });
       // O2068: the title of a short header in the middle of its room, as the binder lays it first (src/ui/head-room.ts).
-      expect(elements, moment).toEqual(ruled(rested(asCarried(laid(file, view)))));
+      expect(elements, moment).toEqual(ruled(rested(asCarried(laid(file, view)), file)));
       // Until the window's page in wide tiles has come (the app lays the screen again when it has), the page stands in its columns.
       const early = structuredClone(file.elements);
       bind(early, { screen: SCREEN, state: null, ui: freshRunUi(), file, view, sibling: () => null });
-      expect(early, moment).toEqual(ruled(rested(asCarried(bare(file, view)))));
+      expect(early, moment).toEqual(ruled(rested(asCarried(bare(file, view)), file)));
       expect(landIn(elements), moment).toBe(land);
     }
   });
