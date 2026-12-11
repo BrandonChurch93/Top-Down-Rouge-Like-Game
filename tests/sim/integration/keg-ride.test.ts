@@ -57,8 +57,10 @@
 // the knight's feet when none lies loose, the stage's while has run, and a body stands on the screen on
 // which the raise could show: of the four classes, to be aimed at, Rot shown on it (`Enemy.shown`), its
 // fight not open, its share of health under the cap of its class, its health above the plain hit. That
-// such a body takes more than the plain hit is an EXPECTED FAILURE (O2883) with its row; a plain test
-// beside it asks that the Rot stage met such a hit. The Rot stage is asked every other clause too.
+// such a body takes more than the plain hit was an EXPECTED FAILURE (O2883) with its row until the cure
+// (the rider and field builder's ba0ae407, handed in as 698ac0c3 by his mail of Dec 10, 2026, 10:15 PM
+// MT) and is a plain test from it on; a plain test beside it asks that the Rot stage met such a hit. The
+// Rot stage is asked every other clause too.
 // THE WATCH: the field's `collect` is called through a watch that writes nothing: before the call it
 // reads every living body (its form, its class of health, its health, whether it may be aimed at,
 // whether its circle reaches `state.view`), the knight's health, the props and the Kegs on the field;
@@ -539,7 +541,7 @@ describe('the Powder Keg on the real loop: its touch kills the ordinary bodies o
     expect(ROT_STAGE.seen.rotRoom).toBeGreaterThan(NONE);
   });
 
-  it.fails(`EXPECTED FAIL O2883 (the keeper's row by his mail of Dec 10, 2026, 5:07 PM MT; the lead's ruling ct76 of 5:07 PM MT; the cure the rider and field builder's): l.124, "Rot can amplify up to the same listed HP cap": a body of the four classes that shows Rot, its fight not open, its share of health under the cap of its class and its health above the plain hit, takes of a hit of the Keg more than the plain one`, () => {
+  it(`O2883 (the keeper's row by his mail of Dec 10, 2026, 5:07 PM MT; the lead's ruling ct76 of 5:07 PM MT; cured by the rider and field builder's ba0ae407): l.124, "Rot can amplify up to the same listed HP cap": a body of the four classes that shows Rot, its fight not open, its share of health under the cap of its class and its health above the plain hit, takes of a hit of the Keg more than the plain one`, () => {
     expect(finds((s) => s.rotPlain)).toBe('');
   });
 
