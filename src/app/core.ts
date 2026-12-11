@@ -81,7 +81,8 @@ import { CLEAR, settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
-import { STATUS_MOMENT } from '../ui/save-status-row';
+import { SCOPE_MOMENT, STATUS_MOMENT } from '../ui/save-status-row';
+import type { SaveScope, SaveScopeView } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { ABANDONED } from '../ui/binders/main_menu';
 import { UNREADABLE } from '../ui/binders/resume_panel';
@@ -496,6 +497,8 @@ const CALM = 'calm', CHEST_SCREEN = 'chest', FADED = 1;
 const RULE_NOTICE = ruleScreens[0];
 /** The Save group, and the end of the moment composed for it after an Export (`save_export_done`). */
 const SETTINGS_SAVE = 'group_save', EXPORT_DONE = '_export_done';
+/** Where today's build keeps a save (src/ui/save-status-row.ts, SaveScope; `scopeNow`). */
+const BUILD_SCOPE: SaveScope = 'browser';
 /** The ends of the names of a group's forms: for the keys, for touch, for touch with a controller's rows and REMAP KEYS. */
 const KIND = { keys: '_computer', touch: '_touch', touchRemap: '_touch_remap' } as const;
 /** The setting whose change is the app's own road (the layouts follow it), and the one Reduce Motion sets (the plan's names). */
@@ -833,6 +836,13 @@ export function createCore(options: CoreOptions): Core {
   const readsOnly = (): boolean => saves !== null && saves.status() === ELSEWHERE;
   /** The banner of the save as it stands now; none while it saves, and none without a save. */
   const troubleNow = (): Banner | undefined => (saves === null ? undefined : bannerOf(saves.status()));
+  /**
+   * Where this page keeps its save, for the Settings' Save status (the keeper's row O2811; game-plan/STORES.md
+   * l.932): none on a page with no save. PICK (reading A, the app's builder's of Dec 10, 2026, 3:33 PM MT): the
+   * plan tells the two words apart by the build, and today's build is made with the browser's doorway alone
+   * (src/app/doorways/index.ts), so a page that saves is a browser's. To undo: the store build's doorway says its own.
+   */
+  const scopeNow = (): SaveScope | undefined => (saves === null ? undefined : BUILD_SCOPE);
   /** The view of a screen of the road, made of the account, with the banner that stands now on the screens that carry one. */
   function seen(id: string, road: RoadScreen, was: unknown): unknown {
     const view = road.view(account(), was, where(id));
@@ -856,7 +866,7 @@ export function createCore(options: CoreOptions): Core {
     // trouble's alone: its line stays over a save that is kept.
     if (menu.id === SETTINGS && saves !== null && fixed === null && !aside) {
       const now = settingsMoment(SETTINGS_SAVE), copied = `${SETTINGS_SAVE.slice(GROUP.length)}${EXPORT_DONE}`;
-      const forms: readonly string[] = [SETTINGS_SAVE, ...Object.values(STATUS_MOMENT), ...(saveForm() === null ? [] : [copied])];
+      const forms: readonly string[] = [SETTINGS_SAVE, ...Object.values(SCOPE_MOMENT), ...Object.values(STATUS_MOMENT), ...(saveForm() === null ? [] : [copied])];
       if (now !== null && menu.moment !== null && now !== menu.moment && forms.includes(menu.moment)) menu = at(SETTINGS, now);
     }
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
@@ -1495,7 +1505,7 @@ export function createCore(options: CoreOptions): Core {
   }
 
   /** The Settings' view: every value the store holds, what the device asks of motion, and the save's trouble as it stands now (the Save status row says it; O2771). */
-  const settingsView = (): SettingsView => ({ ...settingsViewOf(store.settings(), { values: {}, calm: deviceCalm }), save: troubleNow() });
+  const settingsView = (): SettingsView & SaveScopeView => ({ ...settingsViewOf(store.settings(), { values: {}, calm: deviceCalm }), save: troubleNow(), scope: scopeNow() });
   /**
    * Reduce Motion, while active, "defaults `flashing` to `reduced` (if player had `on`; keeps `off` if player chose
    * `off`)" (game-plan/GAME-PLAN-settings.md l.94).
@@ -1540,6 +1550,15 @@ export function createCore(options: CoreOptions): Core {
     if (saves !== null && saves.temporaryExport() !== null) return null; // H7 (exact rules l.131): the plain group's own Export offers the progress the store lacks; the read-only form composes Export dimmed
     return trouble === undefined ? null : STATUS_MOMENT[trouble];
   }
+  /**
+   * The form of the plain Save group composed for where a page that saves keeps its save (`save_browser_scope`;
+   * the keeper's row O2811). Null on a page with no save, and under a trouble of the save: a page that reads only
+   * and holds progress the store lacks keeps the plain group, whose row says the trouble (`saveForm`).
+   */
+  function scopeForm(): string | null {
+    const scope = scopeNow();
+    return scope === undefined || troubleNow() !== undefined ? null : SCOPE_MOMENT[scope];
+  }
   /** The moment of a group of the Settings that this window's family has a layout of; null when it has none. */
   function settingsMoment(group: string): string | null {
     const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
@@ -1547,7 +1566,7 @@ export function createCore(options: CoreOptions): Core {
     const paused = `${group.slice(GROUP.length)}${FROM_PAUSE}`;
     if (aside && held.includes(paused)) return paused;
     // The Save group outside a paused run: the form composed for how the save stands, where this family holds it.
-    const stands = group === SETTINGS_SAVE && !aside ? saveForm() : null;
+    const stands = group === SETTINGS_SAVE && !aside ? saveForm() ?? scopeForm() : null;
     if (stands !== null && held.includes(stands)) return stands;
     // The Controls group is composed for the keys and for touch, and for touch with what is attached beside it
     // (game-plan/GAME-PLAN-settings.md l.55, Remap keys: "Shown while a keyboard is attached (or a controller,
