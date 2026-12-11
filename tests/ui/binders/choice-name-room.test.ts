@@ -179,7 +179,8 @@ describe('O2912: the name of a card of a change takes the lines its own words te
       if (Math.abs(badgeOf(card).box![Y]! - badgeOf(was).box![Y]!) > HAIR) wrong.push(`${look.at}: the badge of "${card.name}" stands at ${badgeOf(card).box![Y]}, the file's ${badgeOf(was).box![Y]}`);
       for (const old of kids(was)) {
         const same = kids(card).find((el) => el.name === old.name);
-        if (same === undefined || old.box === undefined || same.box === undefined || old === oldName) continue;
+        // Asked of the words and the pictures, as above: a hair line of the file is laid as the kit's rule by the binder.
+        if (same === undefined || old.box === undefined || same.box === undefined || old === oldName || (old.size === undefined && old.picture === undefined)) continue;
         const centred = Math.abs(old.box[Y]! + old.box[H]! / HALF - was.box![H]! / HALF) <= HAIR;
         if (old.box[Y]! >= foot(oldName) - HAIR && Math.abs((same.box[Y]! - foot(name)) - (old.box[Y]! - foot(oldName))) > HAIR) wrong.push(`${look.at}: "${old.name}" of "${card.name}" stands ${same.box[Y]! - foot(name)} under the name, the file's ${old.box[Y]! - foot(oldName)}`);
         else if (centred && old.text_key === undefined && old.size === undefined && Math.abs(same.box[Y]! + same.box[H]! / HALF - card.box![H]! / HALF) > HAIR) wrong.push(`${look.at}: "${old.name}" of "${card.name}" stands off the middle of the card's height`);
