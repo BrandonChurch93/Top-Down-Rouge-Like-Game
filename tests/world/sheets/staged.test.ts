@@ -14,10 +14,11 @@ import { buildData, parseLevelId } from '../../../src/sim/contract/index';
 import { levelBodies } from '../../../src/sim/director/index';
 import type { State } from '../../../src/sim/contract/types';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { SHARED, askedLate, holdLeaving, install, leave, lookFor } from '../../../src/world/index';
+import { SHARED, askedLate, frameInfo, holdLeaving, install, leave, lookFor } from '../../../src/world/index';
 import type { WorldDoor } from '../../../src/world/index';
 import { STAGED, groupsOf, stagesOf } from '../../../src/world/sheets/levels';
 import { holdSide } from '../../../src/world/sheets/load';
+import { framesOfGroup } from '../../../src/world/sheets/pack';
 import type { PackJson } from '../../../src/world/sheets/pack';
 import { ROOT } from '../../../pipeline/art/pack.mjs';
 import { FILE as LEVELS_FILE, STAGES_FILE, shownOf, stagesTableOf } from '../../../pipeline/art/dev/levels.mjs';
@@ -847,6 +848,283 @@ describe('the word "due at once" is for what an enter, a way back or a sight bro
     await expect(answer).resolves.toBe(true);
     expect(picture(door, again, MIDDLE)).toEqual({ sent: EARLY, drawn: MIDDLE.map(() => true) });
     expect(picture(door, again, MIDDLE).sent).toEqual([]);
+  });
+});
+
+/**
+ * THE SWEEP OF THE DOOR (sh38, Dec 11, 2026): rules of the stages that no clause held. Each clause below was
+ * written for changes of src/world/index.ts that stood against every test of the door, one line changed at a time.
+ */
+describe('the sweep of the door: rules of the stages that no clause held', () => {
+  /** The frames of the lord's group, by the pack's own names: held only while his sheets stand. */
+  const LORD_FRAMES = framesOfGroup(json, plan?.late[0] ?? '');
+  const lordHeld = (): string[] => LORD_FRAMES.filter((f) => frameInfo(f) !== null);
+  const lateDecoded = (from: number): string[] => decoded.slice(from).filter((f) => LATE.includes(f));
+
+  it('EVERY fight before the last must be over: a state that names the second alone stands in the first stage', async () => {
+    expect(plan.last).toBeGreaterThan(1);
+    const r = ride(BEFORE_LAST.slice(1));
+    const door = await begun(r);
+    expect(holds(onCard(door), EARLY)).toBe(true);
+    expect(holdsNone(onCard(door), LATE)).toBe(true);
+    r.run.overlay = 'hand';
+    picture(door, r);
+    picture(door, r);
+    await settle();
+    expect(picture(door, r).sent).toEqual([]);
+    expect(holds(onCard(door), EARLY)).toBe(true);
+    expect(lordHeld()).toEqual([]);
+  });
+
+  it('a Retry in the middle of the turn calls the lord\'s decode off: none of his frames is held; and the turn after it comes as the first time', async () => {
+    const door = await begun();
+    expect(LORD_FRAMES.length).toBeGreaterThan(0);
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    picture(door, r);
+    picture(door, r);
+    // no settle: the decode is on its way
+    const again = ride();
+    await expect(door.enter(LEVEL, undefined, stateOf(again))).resolves.toBe(true);
+    await settle();
+    expect(lordHeld()).toEqual([]);
+    expect(holdsNone(onCard(door), LATE)).toBe(true);
+    expect(picture(door, again, MIDDLE)).toEqual({ sent: EARLY, drawn: MIDDLE.map(() => true) });
+    // the turn again: the lord's group is asked for anew, decoded and sent
+    const next = ride(BEFORE_LAST);
+    next.run.overlay = 'hand';
+    picture(door, next);
+    picture(door, next);
+    await settle();
+    expect(picture(door, next, [LORD])).toEqual({ sent: LATE, drawn: [true] });
+    expect(lordHeld()).toEqual(LORD_FRAMES);
+  });
+
+  it('an enter overtaken by the next (a ride taken up after the Ogre, begun anew before the lord\'s sheets stood) leaves none of the lord\'s frames held', async () => {
+    const door = await begun();
+    const taken = door.enter(LEVEL, undefined, stateOf(ride(BEFORE_LAST)));
+    const anew = door.enter(LEVEL, undefined, stateOf(ride()));
+    await expect(Promise.all([taken, anew])).resolves.toEqual([true, true]);
+    await settle();
+    expect(lordHeld()).toEqual([]);
+    expect(holdsNone(onCard(door), LATE)).toBe(true);
+    expect(holds(onCard(door), EARLY)).toBe(true);
+    expect(draw(MIDDLE)).toEqual(MIDDLE.map(() => true));
+  });
+
+  it('the way back by the first call, then the turn again: the Ogre\'s death is drawn whole a second time, and the lord\'s group is asked for a second time', async () => {
+    const { door } = await turned();
+    const again = ride();
+    picture(door, again);
+    await settle();
+    expect(picture(door, again, MIDDLE).sent).toEqual(EARLY);
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    const from = decoded.length;
+    for (let i = 0; i < 3; i += 1) expect(picture(door, r, MIDDLE).drawn).toEqual(MIDDLE.map(() => true));
+    expect(holds(onCard(door), EARLY)).toBe(true);
+    expect(lateDecoded(from)).toEqual([]);
+    picture(door, r);
+    picture(door, r);
+    await settle();
+    expect(holdsNone(onCard(door), EARLY)).toBe(true);
+    expect(picture(door, r).sent).toEqual(LATE);
+  });
+
+  it('the way back by the door\'s enter, then the turn again: the Ogre\'s death is drawn whole a second time', async () => {
+    const { door } = await turned();
+    const again = ride();
+    await expect(door.enter(LEVEL, undefined, stateOf(again))).resolves.toBe(true);
+    expect(picture(door, again, MIDDLE).sent).toEqual(EARLY);
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    for (let i = 0; i < 3; i += 1) expect(picture(door, r, MIDDLE).drawn).toEqual(MIDDLE.map(() => true));
+    expect(holds(onCard(door), EARLY)).toBe(true);
+    expect(lordHeld()).toEqual([]);
+  });
+
+  it('a middle body that came back under a standing screen is not let go in the picture it came in: a whole picture without it lies between', async () => {
+    const { door, r } = await turned();
+    expect(picture(door, r, [MIDDLE[0]!]).drawn).toEqual([false]);
+    await settle();
+    r.run.overlay = 'hand';
+    const back = picture(door, r, [MIDDLE[0]!], false);
+    expect(back.drawn).toEqual([true]);
+    expect(back.sent.length).toBeGreaterThan(0);
+    expect(picture(door, r, [MIDDLE[0]!], false).drawn).toEqual([true]);
+    // asked no more: one picture without it, and it leaves in the next
+    picture(door, r, [], false);
+    picture(door, r, [], false);
+    expect(holdsNone(onCard(door), EARLY)).toBe(true);
+    expect(holds(onCard(door), LATE)).toBe(true);
+  });
+
+  it('THE LAST RESORT, the two never together: while a middle look is still asked for the lord\'s group is not decoded; the decode begins when they have left', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    r.clock.wave = ticksOf(plan.atS) - ticksOf(plan.leadS);
+    const from = decoded.length;
+    for (let i = 0; i < 3; i += 1) picture(door, r, MIDDLE);
+    await settle();
+    picture(door, r, MIDDLE);
+    expect(holds(onCard(door), EARLY)).toBe(true);
+    expect(holdsNone(onCard(door), LATE)).toBe(true);
+    expect(lateDecoded(from)).toEqual([]);
+    picture(door, r);
+    picture(door, r);
+    expect(holdsNone(onCard(door), EARLY)).toBe(true);
+    await settle();
+    expect(lateDecoded(from).sort()).toEqual(LATE);
+  });
+
+  it('the lord seen while the turn\'s decode is on its way is no late asking: his group is asked for once', async () => {
+    const door = await begun();
+    const late = askedLate().length;
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    picture(door, r);
+    const from = decoded.length;
+    picture(door, r);
+    expect(draw([LORD])).toEqual([false]);
+    expect(askedLate().length).toBe(late);
+    await settle();
+    expect(lateDecoded(from).sort()).toEqual(LATE);
+    expect(picture(door, r, [LORD])).toEqual({ sent: LATE, drawn: [true] });
+  });
+
+  it('the sheets are given back once: a caller that tells nothing of them is not handed them a second time', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    door.tend!(LEVEL, stateOf(r), true);
+    door.tend!(LEVEL, stateOf(r), true);
+    await settle();
+    expect(sheetsOf(door.tend!(LEVEL, stateOf(r), true))).toEqual(LATE);
+    expect(door.tend!(LEVEL, stateOf(r), true)).toEqual([]);
+    expect(door.tend!(LEVEL, stateOf(r), true)).toEqual([]);
+  });
+
+  it('the call for another level of the same land gives nothing while sheets are due, and takes nothing from the level entered', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    picture(door, r);
+    picture(door, r);
+    await settle();
+    const other = STAGED.includes('LA1.9') ? 'LA1.8' : 'LA1.9';
+    expect(door.tend!(other, stateOf(r), true)).toEqual([]);
+    expect(picture(door, r).sent).toEqual(LATE);
+  });
+
+  it('a turn whose decode fails asks for the lord\'s group ONCE: not again in the pictures after it, where no body of his is seen (never every picture)', async () => {
+    const door = await begun();
+    let tried = 0;
+    vi.stubGlobal('createImageBitmap', (from: { of?: string }) => {
+      if (from.of !== undefined && LATE.includes(from.of)) { tried += 1; return Promise.reject(new Error('no memory for the picture')); }
+      return Promise.resolve({ of: from.of ?? 'blank', close: () => undefined });
+    });
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    picture(door, r);
+    picture(door, r);
+    await settle();
+    const once = tried;
+    expect(once).toBeGreaterThan(0);
+    for (let i = 0; i < 4; i += 1) { expect(picture(door, r).sent).toEqual([]); await settle(); }
+    expect(tried).toBe(once);
+    expect(door.faults().some((line) => line.startsWith(`${PACK}/${plan.late[0]}`))).toBe(true);
+    expect(lordHeld()).toEqual([]);
+  });
+
+  it('the word "due at once" ends with the sending it was said for: a middle body\'s sheets sent at once do not send the lord\'s, that stand after them, under a hand not at rest', async () => {
+    const door = await begun();
+    // the lord's decode waits for the test's word
+    const waiting: (() => void)[] = [];
+    vi.stubGlobal('createImageBitmap', (from: { of?: string }) => {
+      const picture = { of: from.of ?? 'blank', close: () => undefined };
+      if (from.of === undefined || !LATE.includes(from.of)) return Promise.resolve(picture);
+      decoded.push(from.of);
+      return new Promise((done) => { waiting.push(() => done(picture)); });
+    });
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    picture(door, r);
+    picture(door, r);
+    await settle();
+    expect(holdsNone(onCard(door), EARLY)).toBe(true);
+    expect(holdsNone(onCard(door), LATE)).toBe(true);
+    // a death of the middle fight comes into the window: the net brings its group back and sends it at once
+    const one = filesOf([plan.early[0]!]);
+    expect(picture(door, r, [MIDDLE[0]!], false).drawn).toEqual([false]);
+    await settle();
+    expect(picture(door, r, [MIDDLE[0]!], false)).toEqual({ sent: one, drawn: [true] });
+    // now the lord's sheets stand, the hand not at rest: they wait for the rest
+    for (let i = 0; i < LATE.length && waiting.length > 0; i += 1) { for (const go of waiting.splice(0)) go(); await settle(); }
+    expect(holds(onCard(door), LATE)).toBe(true);
+    expect(picture(door, r, [MIDDLE[0]!], false).sent).toEqual([]);
+    expect(picture(door, r, [MIDDLE[0]!], false).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual(LATE);
+  });
+
+  it('the way back from a turn that had let nothing go sends nothing: the middle groups\' sheets are on the card already', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    r.clock.wave = ticksOf(plan.atS) - ticksOf(plan.leadS);
+    // the last resort's hour with the Ogre still drawn: the turn has begun and no group has left
+    expect(picture(door, r, MIDDLE).sent).toEqual([]);
+    expect(picture(door, r, MIDDLE).sent).toEqual([]);
+    expect(holds(onCard(door), EARLY)).toBe(true);
+    const again = ride();
+    for (let i = 0; i < 3; i += 1) {
+      expect(picture(door, again, MIDDLE)).toEqual({ sent: [], drawn: MIDDLE.map(() => true) });
+      await settle();
+    }
+    // nor under the first hand of the ride begun anew, at rest
+    again.run.overlay = 'hand';
+    for (let i = 0; i < 3; i += 1) expect(picture(door, again, MIDDLE).sent).toEqual([]);
+    expect(holds(onCard(door), EARLY)).toBe(true);
+  });
+
+  it('THE LAST RESORT in a page where no word was said of the leaving (the game\'s own way): both middle groups leave in ONE picture', async () => {
+    // the door's module as a page loads it: this file's own clauses end with the word said (afterEach)
+    vi.resetModules();
+    const world = await import('../../../src/world/index');
+    const load = await import('../../../src/world/sheets/load');
+    page();
+    load.holdSide(Math.max(...json.sheets.map((s) => Math.max(s.width, s.height))));
+    try {
+      const door = world.install(BASE, [world.SHARED, PACK]);
+      await expect(door.enter(LEVEL, undefined, null)).resolves.toBe(true);
+      expect(plan.early.length).toBeGreaterThan(1);
+      expect(holds(onCard(door), EARLY)).toBe(true);
+      const r = ride(BEFORE_LAST);
+      r.clock.wave = ticksOf(plan.atS) - ticksOf(plan.leadS);
+      // the first picture begins the watch of the middle looks; none is asked for, so the next lets them go
+      for (const sheet of door.tend!(LEVEL, stateOf(r), false)) door.carded(sheet);
+      expect(holds(onCard(door), EARLY)).toBe(true);
+      for (const sheet of door.tend!(LEVEL, stateOf(r), false)) door.carded(sheet);
+      expect(holdsNone(onCard(door), EARLY)).toBe(true);
+    } finally { world.leave(PACK); world.leave(world.SHARED); load.holdSide(null); }
+  });
+
+  it('a land that stands for another level and is brought to the staged one with a ride is staged: the lord\'s group is kept packed, and the turn decodes and sends it', async () => {
+    page();
+    const door = install(BASE, [SHARED, PACK]);
+    const other = STAGED.includes('LA1.9') ? 'LA1.8' : 'LA1.9';
+    await expect(door.enter(other, undefined, null)).resolves.toBe(true);
+    const from = decoded.length;
+    await expect(door.enter(LEVEL, undefined, null)).resolves.toBe(true);
+    expect(holds(onCard(door), EARLY)).toBe(true);
+    expect(holdsNone(onCard(door), LATE)).toBe(true);
+    expect(lateDecoded(from)).toEqual([]);
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    picture(door, r);
+    picture(door, r);
+    await settle();
+    expect(lateDecoded(from).sort()).toEqual(LATE);
+    expect(picture(door, r).sent).toEqual(LATE);
   });
 });
 
