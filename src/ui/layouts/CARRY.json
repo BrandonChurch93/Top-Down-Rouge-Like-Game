@@ -145,7 +145,19 @@
       "cannot_save_tooltip_new_not_approved",
       "cannot_save_tooltip_codex_new_not_approved",
       "cannot_save_unreadable_not_approved",
-      "other_tab_unreadable_not_approved"
+      "other_tab_unreadable_not_approved",
+      "saved_tooltip_not_approved",
+      "saved_tooltip_codex_not_approved",
+      "cannot_save_saved_tooltip_not_approved",
+      "cannot_save_saved_tooltip_codex_not_approved",
+      "second_tab_tooltip_not_approved",
+      "second_tab_tooltip_codex_not_approved",
+      "saved_unreadable_tooltip_not_approved",
+      "saved_unreadable_tooltip_codex_not_approved",
+      "cannot_save_unreadable_tooltip_not_approved",
+      "cannot_save_unreadable_tooltip_codex_not_approved",
+      "other_tab_unreadable_tooltip_not_approved",
+      "other_tab_unreadable_tooltip_codex_not_approved"
     ],
     "banish_confirm": [
       "banish_carried_not_approved",
