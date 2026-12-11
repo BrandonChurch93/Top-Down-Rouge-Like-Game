@@ -154,6 +154,14 @@ const MOVE_STOPS: readonly { action: string; step: 1 | -1; across: boolean }[] =
   { action: 'move_up', step: -1, across: false }, { action: 'move_down', step: 1, across: false },
   { action: 'move_left', step: -1, across: true }, { action: 'move_right', step: 1, across: true },
 ];
+/**
+ * THE ENTERS: the Enter of the main block and the Enter of the number pad, by their `code` (W3C UI Events).
+ * game-plan/GAME-PLAN-settings.md l.309, "`Enter` always confirms inside the Remap view", and the table of the
+ * screens (l.278 to l.297) name the key by the word its cap bears, and both keys bear it; the lead's ruling
+ * fr7za of Dec 11, 2026, 6:20 AM MT, (3), counts the two together: "Esc, Enter and the Enter of the number
+ * pad (fixed, l.309)". Floor reader 7's fault 42: the second was heard by nothing.
+ */
+const ENTERS: readonly string[] = ['Enter', 'NumpadEnter'];
 /** Where the keys are read: live play steers; a hand, a chest and a menu take intents; a slot of Remap keys that listens takes the key itself. */
 export type KeyGround = 'ride' | 'hand' | 'page' | 'listen';
 type Played = Exclude<KeyGround, 'listen'>;
@@ -252,7 +260,7 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
   if (held) return null;
   if (ground === 'listen') {
     if (code === 'Escape') return { kind: 'back' };
-    if (code === 'Enter' || code === 'Space') return { kind: 'confirm' };
+    if (ENTERS.includes(code) || code === 'Space') return { kind: 'confirm' };
     if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
     const cap = codeCap(code);
     return cap === null ? null : { kind: 'heard', key: cap };
@@ -261,7 +269,7 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
   if (plays(ROW.pause, code, bindings)) return { kind: 'pause' };
   if (code === 'Escape') return { kind: 'back' };
   if (ground === 'ride') return null;
-  if (code === 'Enter' || code === 'Space') return { kind: 'confirm' };
+  if (ENTERS.includes(code) || code === 'Space') return { kind: 'confirm' };
   if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
   if (code === 'ArrowRight') return { kind: 'focus', step: 1, across: true };
   if (code === 'ArrowLeft') return { kind: 'focus', step: -1, across: true };
