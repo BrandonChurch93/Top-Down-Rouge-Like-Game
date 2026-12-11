@@ -3,6 +3,36 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 45: THE HOB HORSE-THIEF'S SPILLED GOLD AND ITS ESCAPE BAR ON THE REAL LOOP (LA7 card l.198, l.199); ONE NEW FILE OF TESTS, A HOLDING TEST, NO FILE OF src (Dec 11, 2026; written 1:28 PM MT, the clock read)
+
+THE PICK AND ITS REASON (the lead's cm209, addendum 052 rule 1; said to the lead in one line at 1:21 PM MT): a sweep of game-plan/boss-cards/LA7-gloaming-glade.md's 272 lines against the plan lines the tests of tests/lands/la7 cite (MEASURED: 105 lines cited, 102 of them by tests) left l.198 the one rule line of the land's Runner that no test of the land holds on the real loop. Why none could: ./runner-loop.test.ts and ./runner-copies.test.ts fill the Horse-Thief's health before each tick (./elite-ride.ts, `hands`), so it never loses a fifth. STATED, read and not run: tests/sim/boss/runner.test.ts holds the health spill for the first land's Runner and the thump land by land, on a made fight.
+
+THE HEAD: a07c3b0a5caffb83a67784cfb5e1547f1ea7759a on agent/core_math_builder-la7-runner-spill, ONE commit over main 567ee9a466656a93f6da0c69238ac5473a6f54e5, ONE file, tests/lands/la7/runner-spill.test.ts (sha1 987f915bbcbe68cb310576bc70eed9504d994808). No file of src, no stored ride, no MANIFEST, no data moved. NO FAILING TEST FIRST: the rules do what the card says in every ride, so there was nothing to turn red; it is a holding test and its worth is in the mutants below.
+
+WHAT IT RIDES: the land's Runner in the plain form (LA7.3) and the stronger (LA7.7), each of the bed's two seeds, through the real loop with every real module (./elite-ride.ts's `begin`), the knight's health filled, the Horse-Thief's LEFT, the knight kept at its tail (`horsethief.shadow_length_L`) from the fight's first tick to its end.
+WHAT IT HOLDS, every count read of the data by the plan's name:
+- the bar: the fight first says it full (`runner.escape_s`); from its first fall it falls by one each tick and is empty `runner.escape_s` after, no tick sooner or later.
+- hittable: on every tick of the fight; the longest run it is not is `horsethief.unreachable_max_s`.
+- each fifth of its health lost lays, on the tick it is lost and on no other, `horsethief.spill.pouches` pouches (gold `pouch`, line pouch) and `horsethief.spill.coins` coins (gold `coin`, line coin).
+- the stronger form's Coffer Swing lays `horsethief.coffer_thump.coins` coins and no pouch on the tick it says its recovery; the plain form lays none.
+- the fight's own count of gold spilled (`runnerOwn(fight).spilt`, what `runner.trail_gold_cap` bounds) is the gold of the fifths and thumps read, and is not over the cap.
+
+MEASURED (on the copy tree; by hash the five files the test reads of main, src/sim/boss/runner.ts among them, are main's):
+- `NO_COLOR=1 nice -n 15 npx vitest run tests/lands/la7/runner-spill.test.ts`: 1 file, 22 passed, 6.21 s.
+- `nice -n 15 npx tsc --noEmit`: exit 0. `node tools/skips.mjs --check`: exit 0.
+- the four rides (LA7_SAY=1): all end by bossEscaped; the bar first 1,800 ticks, first fall 61 ticks into the fight, empty 1,799 ticks later, in all four; ticks read for hittable 2,174 / 2,143 / 2,118 / 2,159, none out of reach. Plain: 3 fifths (45 gold) and 1 fifth (15). Stronger: 2 fifths and 2 thumps (40), 1 fifth and 2 thumps (25). No tick on which another body died held a coin of the two lines.
+- SEVEN MUTANTS of src/sim/boss/runner.ts, each on the copy tree alone, the file put back after and proved by sha1 (930e32b2…): a fifth lays one coin more: 8 failed; the thump lays nothing: 4 failed; the escape clock stands in the opening: 4 failed; the thump's gold is not counted: 2 failed; not hittable in a recovery: 8 failed; the first fifth is skipped: 8 failed; the pouch laid as a coin: 4 failed.
+- The whole `npm test` and `npm run build`: NOT RUN.
+
+PICKS (each marked PICK in the file's head):
+1. l.198 names no tick of "the end of Coffer Swing"; l.190 gives the thump as the recovery's key pose: the tick the attack says its recovery. To undo: read the coins on the tick its recovery ends.
+2. l.198 says no word of a fifth lost on the tick it dies: the fifths are read while it lives.
+3. A tick on which another body died is told and its coins not read (the field may lay the dead's own coin on the same lines). No such tick held a coin in the four rides.
+4. The knight's keep, `horsethief.shadow_length_L` off it (./runner-loop.test.ts's tail).
+
+NOT HELD, said in the file's head: "a coin event past the cap spills nothing" (five fifths and the thumps of one escape time are under the cap: no ride meets it); the last fifth (no ride kills it: MEASURED, all four end by bossEscaped; in a first probe of the same rides the least health read was 2,056 of 5,759); "the bar runs only while the fight is live" on a step the loop stands (no ride holds one: `still` 0 in all four); the land's gold factor at the pickup.
+THIN, said: one fifth only on seed 20261203 in each form.
+
 ## LAND-7 44: THE TWO NAMED IN LAND-7 43: THE GIANT'S THIRD PLACE BEGUN WITH THE KNIGHT TOO FAR AND THE ADDED ATTACK TOLD IN IT IS MET (HEAD dd1501e7); THE BREAKER'S FIRST PLACE IS ASKED TO BE MET (HEAD a67c1ff9) (Dec 11, 2026; written 12:53 PM MT, the clock read)
 
 Each head ONE commit over main 567ee9a466656a93f6da0c69238ac5473a6f54e5, ONE file of tests/lands/la7, none of src, no data, no MANIFEST, no stored ride (MEASURED for each: `git diff --name-only --no-renames`, trailer check 0 empty, author and committer Brandon's, `git ls-remote` after the push). The three heads of LAND-7 43 and 44 change three different files.
