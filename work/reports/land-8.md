@@ -1773,3 +1773,28 @@ over main `caf5e0f39584da7758476ae93e2bed3e05424660`, one file `tests/lands/la8/
 - NOT RUN: the whole `npm test`; the build and the page; floor reader 3's
   `tests/app/hand-one-open-pick-step` (not under this line); the six of the tap with the core's line (the
   core math builder's head is not named yet). `src/data/MANIFEST.json` does not move; no stored ride moves.
+
+### Two commits of tests over the fifth round's join, for the landing builder (Dec 10, 2026, 9:00 PM MT)
+
+- **The row of `tools/keys-laid.mjs`.** `e2adcf0d104c0bedc7f978e04cc6a40a2fbcad6d` (tree
+  `786fe288cbca85dc9a167ae010b789d47d905cf5`), one child of `aab567c12d10895effef722df300c27f1e3c8214`,
+  branch `agent/land-8-outside-rides-keys-laid`: one row in `tests/sim/cards/outside-rides.list.ts`, in the
+  tools builder's own words (his mail of 8:39 PM MT), for the red of `tests/sim/cards/outside-rides.test.ts`
+  l.155 on the join (the landing builder's measure). NOT RIDDEN GREEN HERE: this clone holds no
+  `assets-src` and the test walks it. MEASURED alone with an empty folder in its place (taken away after):
+  44 passed, 8 failed of 52; the clause of l.153 to l.156 and the new row's case pass; the 8 that fail name
+  files of `assets-src` and no other. The landing builder rides the file whole on his tree.
+- **D8 struck (the keeper's row O2695).** `90892dac0a0d85ad245bf392ec5d5a0e5ba09074` (tree
+  `cc1b216c98588641733e20fd659cf4a68c0eb0da`), one child of the same join, a sibling of the row above,
+  branch `agent/land-8-d8-strike`: `tests/lands/la8/called-marks-ride.test.ts` (`it.fails.each` is
+  `it.each`) and its row out of `tests/tools/skips.list.ts` with a LIFTED line, by that list's own rule.
+  The head that met D8 is the boss builder's J 122, `4176472c59fa67e519b810aa3cff6af57e049a0e` (READ from
+  the log of `src/sim/boss/index.ts`, not proved by taking it out). MEASURED alone on `aab567c1`: before,
+  2 failed ("Expect test to fail"), 2 passed of 4; after, 4 of 4 with `tests/tools/skips.test.ts` 14 of 14;
+  `node tools/skips.mjs --check` PASS, 169 rows. NOT RUN: tsc, any other file.
+- **Of O2925, from floor reader 3 (STATED by his mail of 8:57 PM MT, not run by this seat).** The 4
+  one-open files of `teach_captions` are never drawn as a hand on a ride, so there is nothing there for
+  `layOneOpen` to serve; under the laid plate, the Banish pick step and the Banish prompt the laying holds;
+  the laying's test 13 of 13 on his seat.
+- **O2808.** Its head `94095c79fa9ce110a74f7b2634480e1e3d55f552` is under the fifth round's join (MEASURED
+  by ancestry at 8:53 PM MT), not yet under main `caf5e0f3`; sent to the keeper, who held no head for it.
