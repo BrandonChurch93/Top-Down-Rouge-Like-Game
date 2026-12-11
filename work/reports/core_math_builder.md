@@ -1,5 +1,43 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 55: THE WORDS AND TABLES OF src/sound/budget.ts BY HAND: 62 CHANGES, 14 LIVED, ALL DIE ON ONE NEW FILE OF TESTS; THE PLAN'S ORDER OF THE SEVEN GROUPS WAS HELD BY NO TEST ASKED; NO FAULT FOUND (Dec 11, 2026; written 11:12 AM MT, the clock read)
+
+Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
+
+THE PICK (the lead's cm209; said to him in my mail of 10:53 AM MT as "the budget's other readings held both ways"). ITS REASON: SOUND 54 found the budget's hit row held one way only, and the tool of SOUND 52 changes no word and no table (MEASURED by reading /tmp/snd/mut/gen.mjs: operators, nots, booleans, ifs, picks, dropped statements, numbers), so the words and tables of budget.ts, where the plan's 5.4 lives, had been asked by no sweep.
+
+THE HEAD: c97507e7d94f02e4cfcb201cf551c1009c11cc33 on agent/core_math_builder-sound-plan-groups, ONE commit over main 567ee9a466656a93f6da0c69238ac5473a6f54e5, ONE new file, tests/sound/plan-groups.test.ts, 5 tests (MEASURED: git diff --name-only --no-renames against main names that one file; the committed blob db381803 equals the file measured, by hash; the trailer check over main: 0 lines with an empty field; author and committer Brandon's name and noreply address; main read by ls-remote after the push: unmoved). No file of src, no data, no MANIFEST, no stored ride. Catching tests, green on main: no fault was found, so there is no failing test.
+
+MEASURED at 11:10 AM MT on /tmp/wt2, main and this file alone (by hash against main's tree over src, tests, bots, tools and game-plan/model: 9,188 files alike, none lacking, none unlike; beyond main this file and the two compiled caches of python said in SOUND 54; game-plan/SOUND.md of the tree, which the file reads, is main's by hash, e1307b99): `NO_COLOR=1 nice -n 15 npx vitest run tests/sound/plan-groups.test.ts`, exit 0, 5 passed of 5; `nice -n 15 npx tsc --noEmit`, exit 0; `node tools/skips.mjs --check`, exit 0 (the file adds no mark).
+NOT RUN: the whole npm test, npm run build.
+
+THE CHANGES (the generator of SOUND 54 with a part for budget.ts, one change at a time on the copy tree /tmp/wt7, the file put back after each and the same by hash before and after, MEASURED), 62:
+- each of the nine names of the plan's values read as the next one's (9);
+- each pair of neighbours of the seven groups of priority changing places (6);
+- each of the twelve letters of the list under the next group (12), and its line gone (12);
+- each of the three kinds capped "of the same sound" as the next kind (3), and gone (3);
+- thirteen words: the letter of the mount's group, of the ambience, the words of the flood (2), the kind of a gem, the trigger of a gem's size, the unit of milliseconds, the two columns of the list, the two events read in factsOf, the trigger of a pickup, the first of the groups;
+- each of the four caps a kind takes read as the next kind's (4).
+ASKED of a quick list of 22 files, 10:55 to 11:04 AM MT (the 21 of SOUND 54 and tests/sound/told-from.test.ts; small-changes, pairing-anew and told-from are files of my heads SOUND 52, 53, 54 that main does not hold yet): 48 DIE, 14 LIVE.
+THE FOURTEEN:
+- all six changes of the order of PRIORITY_GROUPS (game-plan/SOUND.md l.171: "7 groups of priority, highest first: 1 warnings and hurt; 2 rewards ...; 7 ambience. A lower group never takes a voice from a higher one"). tests/sound/budget.test.ts l.115 reads a cue's place from that same list, so the list in another order was green: rewards over warnings and hurt lived.
+- seven of the twelve letters under another group: U, W, M, X, L, B, D (S, R, E, P, A died on the lists of budget.test.ts).
+- the letter of the mount's group, M read as X: the effects on the rider would be the mount effects ("About three mount effects sound at once", l.170).
+ASKED of the new file alone, 11:07 to 11:09 AM MT, all 62: 34 DIE (the six orders, the twelve letters, the twelve lines gone, four words), and the fourteen that lived are among them: 14 DIE of 14. So: 62 changes, none living.
+STATED, not run: the whole rides (tests/sound/acts, arms, deaf, hunt, owed, and the runs of count) were not asked of the fourteen; by rg they name neither the engine, nor the budget, nor factsOf (SOUND 54).
+NOT A FAULT ON MAIN: the new file is green on main: the seven are in the plan's order and each letter stands where budget.ts says.
+
+WHAT THE FILE HOLDS:
+- the seven of the code are the plan's line, name for name, in the plan's order; the plan's count of them and their numbers are read from the line (no number typed but the one the plan counts from);
+- a cue's place is its group's place in the plan's line, and the hurt sound stands in the plan's first;
+- the sections of the plan's part 6 are twelve, each letter with the title the plan gives it, read from the plan, and every cue of the data is a row of one;
+- every cue that is no hurt sound stands in the group its section is read as;
+- a mount effect is a cue of the section "Knight and mount" that is played once and is no hurt sound, and no other cue is, with the control that the section has a loop and a hurt sound of its own.
+
+PICKS: none new. THE TABLE OF THE TEST, said: the test types each letter's title and group. The titles are held to the plan's file; the groups are typed PriorityGroup and held to the plan's line. Nine follow from the words of the two (weapons, regular enemies, elites, bosses, lords, pickups, ambience, rewards, the boss warning). Three are the PICK of budget.ts at GROUP_OF_LIST (M and X with the knight's weapons, U with the rewards), held as written there and marked in the test: to undo the PICK, its three lines there and the three marked lines here.
+THE TREES, as they stand: /tmp/wt2 is main and tests/sound/plan-groups.test.ts (told-from.test.ts moved to /tmp/snd/t6/aside-told-from.test.ts); /tmp/wt7 is main with pairing-anew, small-changes, told-from, plan-groups of tests/sound and tests/tools/load-ts-twice.test.ts. Free disk before 2,105 MB, after 2092 MB (MEASURED, df).
+NOT SWEPT STILL: the words and tables of the other files of src/sound that hold any (the tool of SOUND 52 changed none): my next.
+
 ## SOUND 54: THE FIVE TABLE FILES OF src/sound BY HAND: 271 CHANGES, 138 LIVED, ALL DIE ON ONE NEW FILE OF TESTS OR ON A TEST OF MAIN; NO FAULT FOUND (Dec 11, 2026; written 10:53 AM MT, the clock read)
 
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
