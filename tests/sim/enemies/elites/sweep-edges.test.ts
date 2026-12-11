@@ -147,6 +147,19 @@
 // held, a wall across its way, a solid on its line from the card's second tick and from its twentieth, a
 // root begun on twelve ticks of the card, withdrawn at a warning on four. It reached none of the three
 // held below: its host's way reads no y, it lays no mark of another body, and it has no lesson.
+// A TWENTY-THIRD SWEEP (seed 23, Dec 11, 2026: the second pass, thirty-nine changes; nine stood) is held
+// from "the twenty-third sweep" down: the tick a mark laid from its Strike is said to hurt when a way out is
+// asked, a rush's box on the ticks after a solid cut it, the order of a pulse's links of two ends, and where
+// the way out round a Sand Ridge's tip is asked on a bearing off the ground's x. Five change nothing. Three
+// lean each on a fact held at the foot: the printed footprint "m.cls !== null && long(laid.shape)" with
+// "||" (a form that prints hurts and is long); a shot's reach "Math.min(open, shotOpen(state, m))" with
+// "Math.max(" (every sweep a wall ends bears a printed line, so `tick` has written what is open before it is
+// read, and none is clipped as a lane is); and `show`, "!bag || !card" with "&&" (between cards the bag is
+// idle). Two are STATED by reading and by a probe that is no test: `named`, "if (!body) return false" with
+// "true" (a body the catalogue does not name: the land makes none), and the box round a box of no length,
+// "len > 0 ? (s.hx / len) * s.w : s.w" with ">=" (its twin of the line above stood in the twentieth; this
+// probe laid a wall at the body's feet and met boxes of no length, the same with the change as without; a
+// window's edge within such a box's width of it is NOT PROBED).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -2824,5 +2837,210 @@ describe('the twenty-second sweep: what a line of the hand leans on', () => {
     }
     expect(shots).toBeGreaterThan(0);
     expect(strikes).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-third sweep: the ticks a way out is asked for (ENEMIES-behaviours.md l.39, "Keep a way out: Check existing and new damage shapes ..."; ../../../../src/sim/enemies/frame.ts `Laid`: the tick a shape first hurts and the tick it ends)', () => {
+  // ../../../../src/sim/enemies/elites/play.ts `askedOf`: a mark laid from its act's Strike is said to hurt
+  // from the act's tell, its own wait and its own tell on. ./way-out.test.ts holds the ticks asked of three
+  // cards; here every card: what is asked for when a card begins, or a later warning of it, is the ticks of
+  // a mark the card then lays.
+  it('each card, plain and veteran, on open ground: every span asked of the way out is the span of a mark that hurts, as the card laid it', () => {
+    let spans = 0;
+    const late: string[] = [];
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const at = start(bed, play.heading);
+        const card = bed.cards[at]!;
+        // A mark laid from the Strike of an act that has a tell, asked with its card: the mark the line is about.
+        if (card.acts.some((act) => act.tell > 0 && act.marks.some((m) => m.cls !== null && m.from === 'strike' && !(m.ends > 0) && m.asks !== true))) late.push(play.heading);
+        const laid = new Map<number, { from: number; to: number }>();
+        const note = (): void => {
+          for (const h of bed.hazards()) if (h.own['harm'] === true) laid.set(h.id, { from: h.liveAt, to: h.endAt });
+        };
+        note();
+        runOut(bed, at, note);
+        for (const ask of bed.asked) {
+          if (ask.how === 'follow') continue;
+          for (const l of ask.laid) {
+            spans += 1;
+            expect([...laid.values()].some((h) => h.from === l.from && h.to === l.to), `${play.heading}${veteran ? ', a veteran' : ''}: asked on tick ${ask.tick} (${ask.how}) for ${l.from} to ${l.to}; laid ${JSON.stringify([...laid.values()])}`).toBe(true);
+          }
+        }
+      }
+    }
+    expect(spans, 'spans asked').toBeGreaterThan(0);
+    expect(late.length, 'cards with a mark laid from a Strike that follows a tell').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-third sweep: the box of a rush a solid cut (ENEMIES-elites.md l.111, "Solid tree trunks or walls halt that lunge without extra wall damage"; the hand\'s word at its strike: "the sweep of the cut tick is the last")', () => {
+  // "The sixteenth sweep: a rush a solid cut stays cut" holds where the body stands. Here its box: live on the
+  // tick it is cut, and on no tick after it while that act lasts; and the cut takes no other mark with it.
+  const RUSHES = PLAYS.filter((play) => cardOf(makeEliteBed(eliteOf(play.heading)), play.heading).acts[0]!.rush > 0);
+  const boxes = (bed: EliteBed): Hazard[] => bed.hazards().filter((h) => h.phase === 'live' && (h.own['m'] as unknown as { k?: string } | undefined)?.k === 'body');
+
+  it.each(RUSHES.map((play) => play.heading))('%s: halted half way down its lane, the box is live on the cut tick and gone from the next to the act\'s end, plain and veteran', (heading) => {
+    const play = RUSHES.find((p) => p.heading === heading)!;
+    const n = num(heading);
+    for (const veteran of [false, true]) {
+      const bed = makeEliteBed(eliteOf(heading), false, veteran);
+      const spot = play.rider(n);
+      bed.rider(spot.x, spot.y);
+      play.setup?.(bed, n);
+      const at = start(bed, heading);
+      bed.bag().cds = bed.bag().cds.map(() => NEVER);
+      bed.wall = bed.e.pos.x + half(bed.cards[at]!.acts[0]!.rush);
+      const bound = loopBound(bed, 'the halt');
+      while (bed.bag().halt === 0) {
+        bound();
+        bed.step();
+        expect(bed.bag().card, 'the card is under way').toBe(at);
+      }
+      expect(bed.bag().act, 'in its first act').toBe(0);
+      expect(bed.bag().until, 'the strike has ticks left').toBeGreaterThan(bed.state.clock.tick + 1);
+      expect(boxes(bed).length, 'the cut tick\'s own sweep').toBe(1);
+      // What else of the cast is live when it is cut is live after it, to its own end.
+      const others = bed.hazards().filter((h) => h.phase === 'live' && !boxes(bed).includes(h));
+      const rest = loopBound(bed, 'the act\'s end');
+      let after = 0;
+      for (bed.step(); bed.bag().card === at && bed.bag().act === 0; bed.step()) {
+        rest();
+        after += 1;
+        expect(boxes(bed), `${veteran ? 'a veteran, ' : ''}tick ${bed.state.clock.tick}, ${after} after the cut`).toEqual([]);
+        for (const h of others) expect(h.phase === 'live' || bed.state.clock.tick >= h.endAt, 'another mark of the cast').toBe(true);
+      }
+      expect(after, 'ticks of the act after the cut').toBeGreaterThan(0);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the twenty-third sweep: the order of a pulse\'s links of two ends (ENEMIES-elites.md l.554, "no new links"; play.ts `refresh`, the hand\'s own word and no line of the plan: "Links of one end go in one call, in the order of their ends")', () => {
+  // ./chime-caller.test.ts holds which body is laid to which end, and puts the calls in order itself before
+  // it reads them. Here the calls are read as they came: the body linked first bears the later end.
+  it('the Caller\'s pulse over two links: the one that ends first is laid first, though its body was linked second', () => {
+    const heading = 'Harmonic Cadence, Chime Caller';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(n('reach_L'), 0);
+    const kept = bed.regular(half(n('reach_L')), 0);
+    const other = bed.regular(0, half(n('reach_L')));
+    const seen = runOut(bed, start(bed, heading));
+    expect(bed.links.map((l) => l.targets), 'one call, the two bodies in the order they were made').toEqual([[kept.id, other.id]]);
+    const first = bed.links[0]!.until;
+    const pulse = seen.laid[0]!.liveAt + bed.ctx.ticks(n('refresh_s'));
+    const later = first + bed.ctx.ticks(n('strike_s'));
+    kept.ai['rallyUntil'] = later;
+    bed.step(pulse - bed.state.clock.tick);
+    expect(bed.state.clock.tick).toBe(pulse);
+    expect(bed.links.slice(1).map((l) => ({ targets: l.targets, until: l.until }))).toEqual([{ targets: [other.id], until: first }, { targets: [kept.id], until: later }]);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-third sweep: where the way out round a Sand Ridge\'s tip is asked of the field (ENEMIES-behaviours.md l.562, "the whole shape and both tips on visible, open floor, clear of current marks and solids"; ENEMIES-elites.md l.251)', () => {
+  // "The sixteenth sweep: a Sand Ridge's whole spine" takes the ground AT a tip. Here a point of solid lies
+  // out past a tip, on the ridge's own line, the ridge's half depth and half the card's width to a solid from
+  // the tip: the middle of the gap the hand asks for there (play.ts `seedRidge`, `wayOut`).
+  const heading = 'Horn-Toss Fissure, Obsidian Scarab-Guard';
+  const n = num(heading);
+  type Field = { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+  const ridges = (way: Vec, taken?: (p: Vec) => boolean): Hazard['shape'][] => {
+    const bed = makeEliteBed(eliteOf(heading));
+    const field = bed.ctx.modules.field as Field;
+    const was = field.freePlace;
+    if (taken) field.freePlace = (_s, _c, p, r) => (taken(p) ? { x: p.x + r + r, y: p.y + r + r } : p);
+    try {
+      const d = half((eliteHas(heading, 'rangeFrom_L') ? n('rangeFrom_L') : 0) + n('range_L'));
+      bed.rider(way.x * d, way.y * d);
+      const at = start(bed, heading);
+      const seen = new Map<number, Hazard['shape']>();
+      const note = (): void => {
+        for (const h of bed.hazards()) if (h.own['form'] === 'ridge' && !seen.has(h.id)) seen.set(h.id, h.shape);
+      };
+      note();
+      runOut(bed, at, note);
+      return [...seen.values()];
+    } finally {
+      if (was) field.freePlace = was;
+      else delete field.freePlace;
+    }
+  };
+
+  it.each(BEARINGS)('the rider %s: a point of solid on the gap past one tip leaves the ridge; one past each leaves none; the same two a little farther out or nearer in leave it', (_name, way) => {
+    const open = ridges(way);
+    expect(open.length, 'one ridge on open floor').toBe(1);
+    const shape = open[0]!;
+    if (shape.kind !== 'capsule') throw new Error('a ridge is a capsule');
+    const long = Math.hypot(shape.x1 - shape.x0, shape.y1 - shape.y0);
+    // The ridge's own line, from its first tip to its second: across the bearing, so off the ground's y here.
+    const u = { x: (shape.x1 - shape.x0) / long, y: (shape.y1 - shape.y0) / long };
+    expect(Math.abs(u.x), 'the ridge\'s line leaves the ground\'s y').toBeGreaterThan(half(1));
+    const out = shape.r + half(cardOf(makeEliteBed(eliteOf(heading)), heading).ridge!.toSolid);
+    // A width of the test, not of the game: the root of the machine's own epsilon, clear of a sum's last bit.
+    const hair = Math.sqrt(Number.EPSILON);
+    const past = (tip: number, far: number): Vec => (tip === 0 ? { x: shape.x0 - u.x * far, y: shape.y0 - u.y * far } : { x: shape.x1 + u.x * far, y: shape.y1 + u.y * far });
+    const point = (at: Vec) => (p: Vec): boolean => Math.hypot(p.x - at.x, p.y - at.y) < hair;
+    for (const tip of [0, 1]) expect(ridges(way, point(past(tip, out))).length, `a point on the gap past the tip ${tip}`).toBe(1);
+    const both = (far: number) => (p: Vec): boolean => point(past(0, far))(p) || point(past(1, far))(p);
+    expect(ridges(way, both(out)).length, 'a point on the gap past each tip').toBe(0);
+    expect(ridges(way, both(out + hair + hair)).length, 'the two points a little farther out').toBe(1);
+    expect(ridges(way, both(out - hair - hair)).length, 'the two points a little nearer in').toBe(1);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-third sweep: what a line of the hand leans on', () => {
+  it('a form that prints its footprint hurts and is long; a sweep that walls end bears a printed line and no clip of a lane; between cards the bag is idle', () => {
+    // ../../../../src/sim/enemies/elites/play.ts `lay`: "m.cls !== null && long(laid.shape) ? printedOf(m,
+    // sweep) : null": were a mark of a shot's, a lash's, a rush's or a strip's form one that never hurts, or
+    // one that is not long, the two tests would part. `moved`, a sweep: "if (m.walls === true) open =
+    // Math.min(open, shotOpen(state, m))": `tick` has written how far such a sweep is open on its printed
+    // line before this is read, and the lane's clip above it is not asked of the same mark; were one without
+    // a line, or clipped as a lane too, the least and the most would part. `show`: "if (!bag || !card ||
+    // !bag.lock || bag.st === 'idle')": with no card under way the bag is idle; were it not, the next line
+    // would read a card that is not there. No card of the 32, plain or veteran, has any of these: a card
+    // that does fails here, and its owner then holds what the line does of it.
+    const PRINTS = ['shot', 'lash', 'rush', 'strip'];
+    let printed = 0;
+    let walled = 0;
+    let between = 0;
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const at = start(bed, play.heading);
+        bed.bag().cds = bed.bag().cds.map(() => NEVER);
+        const known = new Set<number>();
+        const note = (): void => {
+          for (const h of bed.hazards()) {
+            const m = h.own['m'] as unknown as { k?: string; walls?: boolean; clip?: boolean } | undefined;
+            if (m && m.k === 'sweep' && m.walls === true) {
+              walled += 1;
+              expect({ line: h.mark !== undefined, clip: m.clip === true }, `${play.heading}: a sweep that walls end`).toEqual({ line: true, clip: false });
+            }
+            if (known.has(h.id) || !PRINTS.includes(String(h.own['form']))) continue;
+            known.add(h.id);
+            printed += 1;
+            expect({ hurts: h.own['harm'], long: h.shape.kind === 'capsule' || h.shape.kind === 'box' }, `${play.heading}: a mark of the form ${String(h.own['form'])}`).toEqual({ hurts: true, long: true });
+          }
+          if (bed.bag().card >= 0) return;
+          between += 1;
+          expect(bed.bag().st, `${play.heading}, tick ${bed.state.clock.tick}: no card under way`).toBe('idle');
+        };
+        note();
+        runOut(bed, at, note);
+        bed.step(1 + 1, note);
+      }
+    }
+    expect(printed).toBeGreaterThan(0);
+    expect(walled).toBeGreaterThan(0);
+    expect(between).toBeGreaterThan(0);
   }, LIMIT_MS);
 });
