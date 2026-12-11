@@ -6668,11 +6668,16 @@ const NO_SHAPES: readonly WeaponShape[] = [];
 /**
  * True for the item of a mutation line's circle that the rules list for one tick alone (R91): the Blight's
  * spread and puff, and each other line's circle of one tick (src/sim/weapons/mutation.ts lays them
- * `from: m.now, until: m.now`).
+ * `from: m.now, until: m.now`). R233 (kit/REQUESTS.md; the lead's ruling of Dec 10, 2026, 11:11 PM MT: "the
+ * circle of the Wildfire Volleys burst is kept for the bursts own time"): the Volley's burst too, the one
+ * circle its weapon lists (src/sim/weapons/cinder_hatchets.ts l.79, for one tick).
  */
 function isLineFlash(it: DrawItem): boolean {
-  return it.shape === 'circle' && it.until !== undefined && it.until === it.stateSince && isMutationLine(it.look);
+  return it.shape === 'circle' && it.until !== undefined && it.until === it.stateSince && (isMutationLine(it.look) || it.look === VOLLEY_LOOK);
 }
+
+/** The weapon whose evolved form, the Wildfire Volley, bursts: the rules' own id of it (src/sim/weapons/cinder_hatchets.ts). */
+const VOLLEY_LOOK = 'cinder_hatchets';
 
 /**
  * Whether a short show of the rules runs out on the scene's own clock where the world stands, by the word of
