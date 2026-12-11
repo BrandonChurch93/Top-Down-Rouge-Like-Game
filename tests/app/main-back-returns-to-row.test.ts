@@ -68,6 +68,8 @@ const ENTER = 'Enter', ESCAPE = 'Escape', DOWN = 'ArrowDown';
 const TITLE = 'title', RETURNING = 'returning_main', TO_MAIN = 'menu.title.main_menu';
 /** The Title's road to a ride, as tests/app/results.test.ts presses it on its way to the Defeat. */
 const RIDE = 'menu.title.ride';
+/** The role of a tab in the file laid (src/app/inputs/intents.ts reads the same). */
+const TAB = 'tab';
 /** The two screens a page of this file begins on. */
 type Where = 'main' | 'defeat' | 'earned';
 
@@ -123,7 +125,9 @@ function page(window: string, device: Device, at: string, where: Where = 'main')
   const rows = (): string[] => [...new Set(controls().filter((c) => c.enabled && c.aside !== true && c.id !== BACK && c.id !== SETTINGS).map((c) => c.id))];
   /** Where a focus that has seen nothing stands on the screen showing. */
   const anew = (): string | null => new Focus().on(core.screen(), controls());
-  return { core, picture, confirm, back, to, step: next, stands, rows, anew };
+  /** The tabs of the screen that stands that take a press and are not the open one. */
+  const shut = (): string[] => [...new Set(controls().filter((c) => c.enabled && c.role === TAB && c.picked !== true).map((c) => c.id))];
+  return { core, picture, confirm, back, to, step: next, stands, rows, anew, shut };
 }
 
 /** The cells: a keyboard alone on every window, a controller alone on every window with touch. */
@@ -242,6 +246,35 @@ describe('A Main with every door earned: Back from the Stable or the Codex retur
         expect(p.stands(), `${at}, ${row}: Back returns to Main as it stood`).toBe(from);
         expect(p.picture(), `${at}, ${row}: the focus after Back`).toBe(row);
       }, TEST_MS);
+
+      // I4: "Codex | Main menu | Returns to Main from the tab shell". Another tab of the screen opened is found, not typed.
+      it(`${at}: Confirm on ${row}, each other tab of the screen opened, then Back: Main stands again with the focus on ${row}`, () => {
+        const first = page(window, device, `${at}, ${row}`, 'earned');
+        const from = first.stands();
+        first.to(row);
+        first.confirm();
+        for (const tab of first.shut()) {
+          const p = page(window, device, `${at}, ${row}, ${tab}`, 'earned');
+          p.to(row);
+          p.confirm();
+          p.to(tab);
+          p.confirm();
+          expect(p.stands(), `${at}, ${row}, ${tab}: the tab opens, Main does not stand`).not.toBe(from);
+          p.back();
+          expect(p.stands(), `${at}, ${row}, ${tab}: Back returns to Main as it stood`).toBe(from);
+          expect(p.picture(), `${at}, ${row}, ${tab}: the focus after Back`).toBe(row);
+        }
+      }, TEST_MS);
     }
+
+    it(`${at}: a screen a door opens has tabs`, () => {
+      const tabs = earned.map((row) => {
+        const p = page(window, device, `${at}, ${row}`, 'earned');
+        p.to(row);
+        p.confirm();
+        return p.shut().length;
+      });
+      expect(Math.max(0, ...tabs)).toBeGreaterThan(0);
+    }, TEST_MS);
   }
 });
