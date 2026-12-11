@@ -93,6 +93,13 @@
 //      of it (a PICK of the look: no line of the plan gives the share), `on` all of it;
 //  15. `graphics_quality` (l.41, a cosmetic layer scaled by the tier): `low` is the named fallback (no light
 //      map; the grade and the coded shadows stay), `medium` and `high` lay the map. A PICK.
+//  27. A WORD TAKES ITS SHARE WHERE THE LIGHTS STAND AT THE LOOK'S MOST TOO (found on the leaf of the player's
+//      words, tests/world/light/proof/words-leaf.json, Dec 10, 2026, 9:16 PM MT: at the low end of Effect
+//      brightness the light still added more than the slider's share of what it adds with no word. MEASURED
+//      cause: the share was taken from each weapon's light BEFORE the lights of a place were held under the
+//      look's `most`, so where they stood at the most together the slider took nothing away). The plan's line
+//      is of what is drawn (game-plan/BALANCE-weapons.md l.1209: "every weapon effect's opacity is multiplied
+//      by the player's slider"): the weapons' light of a place, as it is laid with no word, times the share.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE, buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
@@ -753,6 +760,41 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
       // the two words together: each takes its own share
       const half = settingNumber('vfx_brightness_pct') / 2;
       expect(alike(bytesOf(sim, dusk, { flashing: 'reduced', brightnessPct: half }), bytesOf(sim, duskAt((look.reducedShare * half) / 100)))).toBe(true);
+    }, RIDE_MS);
+
+    it('a word takes its share where the lights stand at the look\'s most too: what the weapons add to a place under Effect brightness or Flashing reduced is what they add with no word, times the share', () => {
+      const sim = bed();
+      // a look of this test alone: its most is a quarter of one weapon's light, so the most bites all about the
+      // shape; its gems give none, so all that is added is the weapons'
+      const tight = (level: string): ReturnType<typeof landLook> => {
+        const look = dusk(level);
+        return look === null ? null : { ...look, most: look.weapon.gain / 4, gem: { ...look.gem, gain: 0 } };
+      };
+      const tightAt = (share: number) => (level: string): ReturnType<typeof landLook> => {
+        const look = tight(level);
+        return look === null ? null : { ...look, weapon: { ...look.weapon, gain: look.weapon.gain * share } };
+      };
+      const loose = (level: string): ReturnType<typeof landLook> => {
+        const look = dusk(level);
+        return look === null ? null : { ...look, gem: { ...look.gem, gain: 0 } };
+      };
+      const whole = bytesOf(sim, tight), none = bytesOf(sim, tightAt(0));
+      expect(alike(whole, bytesOf(sim, loose)), 'the bed bites: the most holds the light down').toBe(false);
+      /** The cells where a table adds other than `share` of what the whole one adds, beyond the rounding of the three tables (a half of 255 each). */
+      const off = (table: number[], share: number): number => {
+        let n = 0;
+        for (let k = 0; k < table.length; k++) if (k % 4 !== 3 && Math.abs((table[k]! - none[k]!) - (whole[k]! - none[k]!) * share) > 2) n += 1;
+        return n;
+      };
+      const look = landLook(levelId(sim.state.meta.level))!;
+      const half = settingNumber('vfx_brightness_pct') / 2;
+      expect(off(bytesOf(sim, tight, { brightnessPct: half }), half / 100), 'cells off at half the slider').toBe(0);
+      expect(off(bytesOf(sim, tight, { flashing: 'reduced' }), look.reducedShare), 'cells off under Flashing reduced').toBe(0);
+      expect(off(bytesOf(sim, tight, { flashing: 'reduced', brightnessPct: half }), (look.reducedShare * half) / 100), 'cells off under both').toBe(0);
+      // and the test tells a share from none: the whole table is not half of itself
+      expect(off(whole, half / 100)).toBeGreaterThan(0);
+      // no word, or every word at its start: the bytes of before
+      expect(bytesOf(sim, tight, { brightnessPct: settingNumber('vfx_brightness_pct'), flashing: 'on' })).toEqual(whole);
     }, RIDE_MS);
 
     it('Graphics quality: low is the named fallback, medium and high lay the map; the shadows stay at every tier', () => {
