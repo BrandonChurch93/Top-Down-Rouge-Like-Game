@@ -2,6 +2,82 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 100: the sixteenth sweep (Dec 10, 2026, 11:52 PM MT, clock read)
+
+Head: agent/elites-sweep e85b90e4a45640938833b2bbed177c040e086f89 (tree 7990ba82), the one child of 10b16885;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+134 by git show --stat); no src.
+
+MEASURED, the sweep (seed 16, 11:22:17 to 11:41:19 PM MT, alone): 40 changes, 39 of lines of play.ts no
+sweep had drawn and 1 of cards.ts, each against the fast folder; 33 caught, 7 stood, all in play.ts; play.ts
+and cards.ts equal to the kept copies by cmp after it.
+
+HELD, three changes, 11 tests under "the sixteenth sweep"; each red with its change, src put back by cmp:
+- l.1440, the x of a ridge's spine point ("mid.x - lock.uy * d" to "+"), red 11:49:59 PM (first 11:47:14 PM),
+  2 tests: "a spot at the tip 0: expected 1 to be +0". ENEMIES-behaviours.md l.562, "the whole shape and both
+  tips on visible, open floor, clear of current marks and solids": with the rider up the ground's y and on
+  its diagonal, a spot the field says is not free AT either tip of the Horn-Toss Fissure's ridge leaves no
+  ridge. The folder held a solid under one tip only with the rider on the ground's x, where the change is
+  none (the bearing's y is nought there), and as wide as the ridge is deep.
+- l.1577, whose marks a patch calls its own ("ownerId === e.id && elite === true && cast === bag.cast", the
+  second "&&" to "||"), red 11:50:02 PM (first 11:47:17 PM), 1 test: "expected 1 to be +0". ENEMIES-elites.md
+  l.143, "no overlap": a slow patch of a body that is not the Witch's, lying on the place her bolts cross and
+  bearing the number of her cast (a hand's cast number is one body's own count, alike on two bodies), refuses
+  her glyph; far off it does not.
+- l.2132, the step of a rush ("now.rush > 0 && bag.halt === 0 && bag.lock", the first "&&" to "||"), red
+  11:50:04 PM (first 11:47:20 PM), 6 tests, one a card whose first act is a rush, plain and veteran: "through
+  the strike: expected { x: 1.3411764705882352, y: +0 } to deeply equal { x: 1.2, y: +0 }" and five like it.
+  ENEMIES-elites.md l.111 "halt that lunge", and the hand's own pick there ("the body stands out the rest of
+  the strike and then recovers"): a rush cut half way by a solid that is gone on the next tick stands where
+  it was cut through every tick left of that act.
+
+CHANGE NOTHING, four, no test:
+- l.949 ("targets.length > 0" to ">="), STATED by reading: a refresh counted for a rally that linked nobody
+  finds no link when it comes (`refresh`: "if (live.length === 0) return" before anything is written or
+  said); the one card that names a refresh plants no zone, so no body is added to its links later.
+- l.2282 ("if (bag.refreshAt >= 0)" to ">"), STATED by reading: the count is none (-1) or the strike's tick
+  and the card's refresh, which is more than nought, after the clock's first tick; never nought.
+- l.1111 ("if (!(d > 0)) return true" to ">="), STATED by a probe that is no test and is committed nowhere:
+  the six cards that ask a sight ask the rider no nearer than their range's near edge (1.2 to 3.2 L by the
+  probe's print of rangeFrom_L), and with him on the body's very middle none begins, with the change or
+  without; at a later act (the three veterans' cards of two acts that ask a sight) the act begins on open
+  ground with him on the body's very middle with the change as without. NOT PROBED: the same with a wall by.
+- l.883 ("if (h && rec.cast === bag.cast)" to "||"), STATED by the same kind of probe: when the Chime-Staff
+  breaks in the Bell-Arc's tell, plain and veteran, after a Harmonic Cadence that linked a body, the bag
+  holds one record, of that cast, whose hazard is on the ground. No card as built leaves a mark of an earlier
+  cast in her bag at that tick (the Cadence leaves none after its card; it "cannot start while its
+  Chime-Staff is planted", l.551).
+
+MY OWN FAULTS in this sweep, each put right before the head:
+- I read the wrong operator of a line twice, off the sweep's column. At l.949 I took the change for
+  "card.rally.refresh > 0" and wrote a test (a rally that names no refresh says no pulse); with the sweep's
+  change it stayed green at 11:47:12 PM, which is how I saw it. The comparison I had read is caught already:
+  with it changed, 28 tests of 7 files of the folder fail (MEASURED 11:48:07 PM, my file left out). The test
+  held nothing no test held; it is taken out and was never committed. At l.1440 I took the change for the y's
+  sign; it is the x's. The test I had written held it all the same. From here the changed line is printed
+  with its operator marked before I read it.
+- The first writing of the rush's test said the body stands "to the card's end", and was red on the src as it
+  is for two cards (Triple Briar Lunge, Obsidian Lance-Charge): the clause was mine and wrong, not the src.
+  A chain's next lunge is asked anew before it locks (l.108, "Before lunge 2 and lunge 3, re-check range
+  (within 3.00 L), clear lane ...; abort chain early if any check fails"), and with the solid gone its lane
+  is clear, so the Wolf lunges again from where he was cut. The test says now what the pick says: every tick
+  left of that act. Nothing of the src was bent to it and no expect was loosened on a claim that had stood.
+- A fault of my scratch tool, found by its own count: it keys a drawn line by its first 150 letters with the
+  blanks cut off its end, and one line of cards.ts (l.1540) ends its 150 on a blank, so the tool never knew
+  it as drawn and drew it in twelve sweeps of sixteen (4 to 6, 8 to 16). Twelve changes of one line, each
+  caught; nothing of the tally of what stood moves. cards.ts has no line left undrawn.
+
+MEASURED on e85b90e4's bytes (the working tree, then committed with nothing more; status clean after),
+11:50:07 to 11:50:53 PM: the fast folder with tests/engine-math.test.ts, 66 files, 3127 passed, 0 failed, 1
+skipped; tsc --noEmit exit 0; node tools/skips.mjs --check exit 0; plan-values --check exit 0; the trailer
+check prints nothing.
+
+TALLY of sweeps 8 to 16 (the sweep's own files, counted by a script): 213 changes, 35 stood: 18 held, 16
+change nothing, 1 named and not held. Of play.ts's 417 lines that bear an operator the sweep changes, 38 are
+drawn by no sweep yet (counted after this sweep, read); cards.ts, reads.ts and way.ts none.
+
+NOT RUN: the whole npm test, the build, any ride of the real loop, any la5 file, any other owner's head.
+PICKS: none in src.
+
 ## ELITES 99: sweeps fourteen and fifteen, four tests for two changes no fast test caught; one edge of src named (Dec 10, 2026, 11:21 PM MT, clock read)
 
 HEAD 10b168854feb485e91aa4988aefa877acb71ba66 (agent/elites-sweep, tree b9552f01), one commit over 1e95e0f1,
