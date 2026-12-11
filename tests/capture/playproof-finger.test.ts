@@ -10,6 +10,7 @@
 // No number of the game is typed: the size's word, its radius, the sensitivity and the zone are the data's;
 // the scale and the device scale of the doubled window are this file's own (two and three).
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { SEAM, steersTaken, stickOffset, stickOnPage, stickRules } from '../../tools/playproof.mjs';
 import * as dataIndex from '../../src/data/index';
 import * as views from '../../src/data/views';

@@ -1,0 +1,124 @@
+{
+ "made": "python3 tests/world/light/dev/lights-leaf.py out/work/light/ma out/work/light/mb out/work/light/mc --see tests/world/light/dev/see-lights-leaf.txt",
+ "stills": [
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-5-all-seed-0.json --to 41620 --cost 15 --looks tests/world/light/dev/lights-strongest.json --out out/work/light/ma",
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-5-all-seed-0.json --to 41620 --cost 15 --look tests/world/light/dev/lights-strongest.json --out out/work/light/mb",
+  "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 13300 --cost 0 --looks tests/world/light/dev/lights-strongest.json --out out/work/light/mc"
+ ],
+ "flatWithinOf255": 2,
+ "states": [
+  {
+   "ride": "replays/la1-5-all-seed-0.json",
+   "toStep": 41620,
+   "tick": 40506,
+   "level": "LA1.5",
+   "window": [
+    1920,
+    1080
+   ],
+   "lights": 14,
+   "shapes": [
+    "greatsword tell sector",
+    "pyre_nova live ring",
+    "censer live circle",
+    "spiked_flail live circle",
+    "blight_curse live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ],
+   "bodiesInView": 1,
+   "crop": [
+    460,
+    520,
+    1240,
+    960
+   ],
+   "added": {
+    "shareOfViewBrighter": 0.258,
+    "shareBrighterBy8OrMore": 0.21,
+    "mostOf255": 38,
+    "shareWithinTwoOfTheMost": 0.091,
+    "meanBrighterOf255": 5.97
+   },
+   "strongest": {
+    "shareOfViewBrighter": 0.255,
+    "shareBrighterBy8OrMore": 0.199,
+    "mostOf255": 38,
+    "shareWithinTwoOfTheMost": 0.036,
+    "meanBrighterOf255": 4.9
+   },
+   "pxTheTwoDifferIn": 302639
+  },
+  {
+   "ride": "replays/la1-1-death.json",
+   "toStep": 13300,
+   "tick": 13060,
+   "level": "LA1.1",
+   "window": [
+    1920,
+    1080
+   ],
+   "lights": 4,
+   "shapes": [
+    "fireball tell circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ],
+   "bodiesInView": 28,
+   "crop": [
+    420,
+    560,
+    1200,
+    1000
+   ],
+   "added": {
+    "shareOfViewBrighter": 0.185,
+    "shareBrighterBy8OrMore": 0.129,
+    "mostOf255": 38,
+    "shareWithinTwoOfTheMost": 0.023,
+    "meanBrighterOf255": 3.28
+   },
+   "strongest": {
+    "shareOfViewBrighter": 0.181,
+    "shareBrighterBy8OrMore": 0.115,
+    "mostOf255": 38,
+    "shareWithinTwoOfTheMost": 0.005,
+    "meanBrighterOf255": 2.48
+   },
+   "pxTheTwoDifferIn": 302618
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the lights of a late build where they meet, added or the strongest alone, and the cost - 2424x2473.jpg",
+   "bytes": 1879685,
+   "quality": 90,
+   "size": [
+    2424,
+    2473
+   ]
+  }
+ ],
+ "costMedianMs": {
+  "added": {
+   "today": 612.7000000476837,
+   "light": 636.7000000476837,
+   "fallback": 628.2000000476837
+  },
+  "strongest": {
+   "today": 612.0999999046326,
+   "light": 645.7000000476837,
+   "fallback": 611.1000000238419
+  }
+ }
+}

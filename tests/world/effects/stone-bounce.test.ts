@@ -78,7 +78,8 @@ const bounce = (age: number, over: Partial<WorldItem> = {}, word: Word = {}, b: 
 
 // THE STONE IN FLIGHT, as the scene lists it (model.ts l.4098): `angle` its last step's way, `size2` that step's length.
 const STEP = settingNumbers('w_runestones_speed_L_s')[0]! / ticksOf(1);
-const stone = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'shape', id: 2, x: AT.x, y: AT.y, x2: 1, y2: 1, size: R, size2: STEP, angle: 0, arc: 0, facing: 1, look: STONE_LOOK, form: 'base', t: 0.1, value: 0, shape: 'circle', stateSince: BORN, ...over } as WorldItem);
+// `arc` below 0: not told (the contract at `shape`, T55, as kit/REQUESTS.md R228 restates it; until then the 0 this stone carried said the same, and 0 is nought now: no trace)
+const stone = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'shape', id: 2, x: AT.x, y: AT.y, x2: 1, y2: 1, size: R, size2: STEP, angle: 0, arc: -1, facing: 1, look: STONE_LOOK, form: 'base', t: 0.1, value: 0, shape: 'circle', stateSince: BORN, ...over } as WorldItem);
 const stoneLine = (b: FrameBook = book): WorldPainter => {
   const l = weaponLines(b).find((x) => x.look === STONE_LOOK);
   if (!l) throw new Error('no line for the Rune Stones');

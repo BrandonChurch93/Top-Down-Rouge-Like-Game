@@ -16,10 +16,20 @@
 //      tell or a strike of the kit it is kept (`queued`) and nothing stands open; told in a recovery it stands
 //      at once;
 //   4. AT A RISE AGAIN IT STANDS (LR34; `rest`): its speed is nought on that tick, where it rode.
+// The second sample of the sweep (br180 of Dec 10, 2026, 5:52 PM MT, "a fourth head, the other three roles"):
+//   5. A MARK THAT IS OVER IS KEPT NOWHERE: the mark a signature answered beside the rings (`also`) is held
+//      by the bag to the tick before its end and no longer, where nothing breaks the attack off (the
+//      change: the bag kept every such mark for the rest of the fight);
+//   6. A RISE AGAIN CLEARS IT TOO (LR34; ENEMIES-bosses.md l.196; `rest`): called in a tell, the mark beside the
+//      rings is spent with them and the bag holds it no more (the change: the bag kept it);
+//   7. NO KEG OF A KEG LOB IS THROWN IN ANOTHER ATTACK (card Bo1, l.375; `lobOn`): where a signature's beat
+//      stands in the place of the loop's first Keg Lob, so that no Keg Lob has been played, the attack
+//      after it throws no keg (the change: the three kegs of a Keg Lob never begun were thrown in the next
+//      attack's tell).
 // No number of the game is typed here: the test's own seconds and lengths are stand-ins.
 import { describe, expect, it, vi } from 'vitest';
 import type { Shape, Vec } from '../../../src/sim/contract/index';
-import type { BeatEnd } from '../../../src/sim/boss/beat';
+import type { Beat, BeatEnd } from '../../../src/sim/boss/beat';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit, BombardierSeams } from '../../../src/sim/boss/bombardier';
 import { at, fightOf, hazardById, rideTo, roleFixture, tick, until, untilPhase } from './role-helpers';
@@ -38,7 +48,7 @@ const ONE = 1;
 const TWICE = 2;
 const THRICE = 3;
 /** The test's own seconds and lengths: stand-ins, no number of the game. */
-const T = { open: 1, delay: 1 / 4, pool: 1 / 2, keepFromL: 5 / 2, keepToL: 7 / 2, fleeL: 3 / 2 };
+const T = { open: 1, delay: 1 / 4, pool: 1 / 2, keepFromL: 5 / 2, keepToL: 7 / 2, fleeL: 3 / 2, tell: 1 / 2, strike: 1 / 4, recovery: 1 / 4, r: 3 / 8 };
 
 type F = RoleFixture<BombardierKit>;
 /** No ride and no stun: the Bombardier stands where the frame lays it (bombardier.test.ts, STILL). */
@@ -132,6 +142,82 @@ describe('edges of the Bombardier the sweep found unheld (bombardier.ts; br176)'
       expect(own(f).phase).toBe('beat');
       expect(own(f).inter).not.toBeNull();
     });
+  });
+
+  describe('a mark a signature answers beside the rings (`also`), and the bag', () => {
+    /** The Powder Ring's tell, a pool of the test's own told beside its rings. */
+    function beside(): { f: F; also: ReturnType<typeof hazardById> } {
+      const seams: BombardierSeams = {};
+      const f = fixture(seams);
+      const pool: Shape = { kind: 'circle', x: middle(f).x, y: middle(f).y + THRICE, r: T.pool };
+      seams.rings = (_s, _c, _f, _b, attack, _nth, rings) => (attack === 'ring' ? { rings, also: [{ shape: pool, class: 'Graze' }] } : null);
+      to(f, 'tell', 'ring');
+      expect(own(f).also).toHaveLength(ONE);
+      return { f, also: hazardById(f, own(f).also[NONE]!.id) };
+    }
+
+    it('5. nothing breaks the attack off: the bag holds the mark on every tick before its end, and no more from the tick it ends', () => {
+      const { f, also } = beside();
+      const id = also.id;
+      expect(also.endAt).toBeGreaterThan(f.state.clock.tick + ONE);
+      while (f.state.clock.tick < also.endAt - ONE) {
+        expect(own(f).also.map((p) => p.id), `tick ${f.state.clock.tick} of a mark that ends at ${also.endAt}`).toEqual([id]);
+        park(f);
+        tick(f);
+      }
+      expect(own(f).also.map((p) => p.id)).toEqual([id]);
+      park(f);
+      tick(f);
+      expect(f.state.clock.tick).toBe(also.endAt);
+      expect(also.phase).toBe('spent');
+      expect(own(f).also).toEqual([]);
+    });
+
+    it('6. a Rise again in the tell: the mark is spent with the rings, and the bag holds it no more (LR34; l.196)', () => {
+      const { f, also } = beside();
+      expect(also.phase).toBe('tell');
+      f.role.rest(f.state, f.ctx, f.fight, f.body, f.data.number('revive_boss_rest_s'));
+      expect(also.phase).toBe('spent');
+      expect(own(f).also).toEqual([]);
+      expect(own(f).blasts).toEqual([]);
+    });
+  });
+
+  it('7. a beat in the place of the loop\'s first Keg Lob: no keg is thrown through the attack after it', () => {
+    /** The test's beat: a danger mark at the body, in the place of what was about to begin. */
+    const beat = (by: { id: number; pos: Vec }): Beat => ({
+      name: 'B',
+      marks: [{ shape: { kind: 'circle', x: by.pos.x, y: by.pos.y, r: T.r }, class: 'Hit' }],
+      clearOf: null, tellS: T.tell, strikeS: T.strike, recoveryS: T.recovery, openS: NONE, instead: true, by: by.id, face: null, helpers: null,
+    });
+    let given = false;
+    const f = fixture({
+      beat: (_s, _c, _f, body, joint) => {
+        if (given || joint.next !== 'lob') return null;
+        given = true;
+        return beat(body);
+      },
+    });
+    f.answer = () => true;
+    until(f, () => {
+      park(f);
+      return own(f).phase === 'beat';
+    }, 'the beat in the Keg Lob\'s place');
+    expect(own(f)).toMatchObject({ loop: NONE, step: NONE });
+    until(f, () => {
+      park(f);
+      return own(f).phase !== 'beat' && own(f).attack !== '';
+    }, 'the attack after the beat');
+    const after = own(f).attack;
+    expect(after).not.toBe('lob');
+    const kegs = () => f.state.hazards.filter((h) => h.attack === f.kit.lob.name);
+    // Through the whole of that attack, to the tick the next one begins.
+    until(f, () => {
+      expect(kegs(), `tick ${f.state.clock.tick}, ${own(f).attack} ${own(f).phase}`).toEqual([]);
+      expect(own(f).lob.thrown).toBe(NONE);
+      park(f);
+      return own(f).attack !== after && own(f).attack !== '';
+    }, 'the attack after that');
   });
 
   it('4. at a Rise again where it rode its speed is nought on that tick (LR34)', () => {

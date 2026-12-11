@@ -81,8 +81,9 @@ import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
 import type { Stages } from './earned-doors';
 import { CLEAR, settlementOf } from './settle';
-import { press as pressNotice } from '../ui/binders/save_notices';
-import { bannerOf, carried, GROUND_OF, laid, NO_GROUND, NOTICE_DEED, SETTINGS_GROUND } from './trouble';
+import { noticeMoment, press as pressNotice, screens as NOTICE_SCREENS } from '../ui/binders/save_notices';
+import type { Trouble } from '../ui/binders/save_notices';
+import { bannerBeside, bannerOf, carried, GROUND_OF, laid, NO_GROUND, NOTICE_DEED, RECOVERY_DEED, RECOVERY_GROUND, SETTINGS_GROUND, unreadOf } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
 import { STATUS_MOMENT } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
@@ -497,6 +498,8 @@ const DELETE_ALL = 'delete_all';
 const ONE_RIDE = 1;
 /** The save's word for a page that reads only: another page writes the profile (src/app/save/saves.ts, SaveStatus). */
 const ELSEWHERE = 'elsewhere';
+/** The view of a save this build cannot read, by the notices' own folder (src/ui/binders/save_notices.ts; `recoveryView`). */
+const RECOVERY = NOTICE_SCREENS[0];
 /** The Settings' own Export, by its control (GAME-PLAN-text.md `menu.settings.export`; game-plan/SCREENS-menus.md l.577). */
 const SETTINGS_EXPORT = 'menu.settings.export';
 /** The rules' input of a page out of sight, and the reason of its checkpoint (src/sim/contract/inputs.ts; exact-rules l.121, H2). */
@@ -575,7 +578,21 @@ export function createCore(options: CoreOptions): Core {
    * rule 9); the moment after the last of them is the card at rest.
    */
   const REVEAL_MOMENTS = ['transformation.moment_1_s', 'transformation.moment_2_s', 'transformation.moment_3_s'] as const;
-  let menu: ScreenNow = at('title', 'first_ride');
+  /** What the save says of a store this build cannot read, as the notices' trouble; null for every other store and without a save (src/app/trouble.ts, `unreadOf`). */
+  const unreadNow = (): Trouble | null => (saves === null ? null : unreadOf(saves.local()));
+  /**
+   * THE VIEW OF A SAVE THIS BUILD CANNOT READ (game-plan/SCREENS-menus.md l.550: "A save this build cannot read
+   * (too new, or broken) opens a full view before the Title"; game-plan/GAME-PLAN-exact-rules.md l.135, H9; the
+   * keeper's row O3100, floor reader 7's finding): the page that launches on such a store stands on the view
+   * of its trouble, and the Title comes after one of the view's three offers (`recoveryPress`). Null for a
+   * store the page reads, and where this window's family holds no layout of the view: the page then stands on
+   * the Title, under the banner of `troubleNow`.
+   */
+  const recoveryView = (): ScreenNow | null => {
+    const trouble = unreadNow(), moment = trouble === null ? null : noticeMoment(trouble, RECOVERY_GROUND);
+    return moment !== null && layoutMoments(lay.family).includes(`${RECOVERY}/${moment}`) ? at(RECOVERY, moment) : null;
+  };
+  let menu: ScreenNow = recoveryView() ?? at('title', 'first_ride');
   let fixed: ScreenNow | null = null;
   /** The way back: the screens left to come to this one, the opener last (game-plan/SCREENS-menus.md l.569, "Parent and Back"). */
   let trail: Stop[] = [];
@@ -929,8 +946,25 @@ export function createCore(options: CoreOptions): Core {
    * progress, which the save keeps as a code (OWED O2531).
    */
   const exportOf = (): string | null => (saves === null ? null : readsOnly() ? saves.temporaryExport() : saves.exportCode());
-  /** The banner of the save as it stands now; none while it saves, and none without a save. */
-  const troubleNow = (): Banner | undefined => (saves === null ? undefined : bannerOf(saves.status()));
+  /**
+   * The view of a save this build cannot read is the way still: it stands, or the Delete it opened does. It
+   * says its trouble itself and carries no banner; neither does the prompt over it (SCREENS-menus.md l.550:
+   * "Playing on puts the banner of rule BN on every menu", so not before). Read off where the page stands: the
+   * view is left by PLAY WITHOUT SAVING and by the Delete's last step alone, each to a Title with no way back.
+   * On a page whose store reads there is no such view: a notice shown there from outside (`openLive`) is a
+   * screen as every other, under the banner that stands.
+   */
+  const recovering = (): boolean => unreadNow() !== null && (menu.id === RECOVERY || trail.some((left) => left.at.id === RECOVERY));
+  /**
+   * The banner of the save as it stands now; none while it saves, and none without a save. A page that plays
+   * on beside a store this build cannot read writes nothing over it (H9, l.135: "not auto-replaced"), and the
+   * save's own standing stays `saved` there: its banner is the storage's (src/app/trouble.ts, `bannerBeside`).
+   * PICKS (l.550 names the banner and none of what its offers do there): Retry save asks the save, which
+   * answers that the store is held and writes nothing; Export code, the banner's and the Settings', hands the
+   * account the page plays in memory (l.131, H7: "the in-memory account snapshot"), and what can be read of the
+   * store is the view's own EXPORT CODE at the next launch, for the store is as it was.
+   */
+  const troubleNow = (): Banner | undefined => (saves === null || recovering() ? undefined : unreadNow() !== null ? bannerBeside(saves.status()) : bannerOf(saves.status()));
   /**
    * THE STORAGE BANNER'S CHANGED STATE (`Core.saveChanged`): a Retry found the stored profile changed while this
    * page could not save, and no other page holds it (the save's word, src/app/save/saves.ts `changed`). The
@@ -1598,6 +1632,39 @@ export function createCore(options: CoreOptions): Core {
     }
     return false;
   }
+  /**
+   * A PRESS ON THE VIEW OF A SAVE THIS BUILD CANNOT READ (`recoveryView`; exact rules l.186: "`EXPORT CODE`,
+   * `PLAY WITHOUT SAVING` and `DELETE SAVE` are the only ways on, and Back defaults to none of them"): the
+   * notices' own reducer says what an offer asks (src/ui/binders/save_notices.ts, `press`); every other press
+   * does nothing.
+   * EXPORT CODE (H9, l.135: "an export of what can be read"): the save's code of the stored account as far as
+   * it read (src/app/save/saves.ts, `readableExport`), handed to the page as every Export is; the view stays.
+   * Where nothing of the store reads there is no code: the press does nothing.
+   * PLAY WITHOUT SAVING ("playing in memory"): the Title, with no way back to the view; the page plays the new
+   * account the save holds in memory, under the banner (`troubleNow`), and the store is as it was.
+   * DELETE SAVE ("an explicit reset ... does not wait for an export"): the two-step Delete, the view its way
+   * back; its last step is the Delete's own deed and leads to the Title of a new profile (`done`).
+   */
+  function recoveryPress(control: string): Taken {
+    const trouble = unreadNow();
+    if (saves === null || trouble === null) return 'none';
+    const step = pressNotice({ trouble, ground: RECOVERY_GROUND }, control);
+    if (step === null) return 'none';
+    if (step.kind === 'open') return openTo(step.screen, step.with, true, undefined);
+    if (step.kind !== 'deed') return 'none';
+    if (step.deed.type === RECOVERY_DEED.exportCode) {
+      const code = saves.readableExport();
+      if (code === null) return 'none';
+      core.onExport?.(code);
+      return 'screen';
+    }
+    if (step.deed.type !== RECOVERY_DEED.playUnsaved) return 'none';
+    // The Title has no way back; its moment is read again wherever it is shown (`beneath`), there under the banner.
+    trail = [];
+    menuView = undefined;
+    menu = at('title', titleMoment());
+    return 'screen';
+  }
   /** A deed handed on: the account's change, or the app's own. False where it is refused. */
   function done(deed: Deed): boolean {
     if (deed.type === DELETE_ALL) {
@@ -2257,6 +2324,8 @@ export function createCore(options: CoreOptions): Core {
       const owed = owedOf(runId);
       return owed !== null && owed.ending && ending(runId, aside) ? 'screen' : toMap(owed);
     }
+    // The view of a save this build cannot read takes its three offers, and no Back (`recoveryPress`).
+    if (menu.id === RECOVERY && unreadNow() !== null) return recoveryPress(control);
     const road = roads[menu.id];
     if (road === undefined) return control === BACK ? back() : 'none';
     sync();
