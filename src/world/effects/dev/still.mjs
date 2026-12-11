@@ -30,7 +30,7 @@
 // machine's own Chromium through playwright-core, headless. FACTS.json: each file's sha256 and what it holds.
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -2109,6 +2109,68 @@ try {
       const said = await w.page.evaluate(() => window.effectsDev.burstsRide(null));
       writeFileSync(at(`${OUT}/burstscan-${name}.json`), JSON.stringify({ window: name, seed, from, to, end: got.end, tick: got.tick, missed: said.missed, laid: said.laid }, null, 1) + '\n');
       console.log(`effects still: ${name}: ${said.laid.length} bursts from ${from} to ${got.tick} (${got.end}), ${said.laid.filter((l) => l.inView).length} whole in the view, ${said.missed} hits not followed`);
+      await w.context.close();
+    }
+  }
+  // THE ONE METHOD OF MEASURING FLASHES (the lead's fx99 of Dec 11, 2026, 12:27 AM MT), for assets-src/fx-flare/flash_guide.py: a measure, no sheet.
+  //   --replay judged/la1-1-none-seed-20261202-wide.json --busiest 180
+  // The stored ride played to its end; <out>/busiest-<window>.json names the first of the 180 steps in a row on which the rules reported the most events
+  // (dev.ts, busiest): the stretch is chosen by the ride, by no eye.
+  if (typeof a.busiest === 'string' || typeof a.busiest === 'number') {
+    const span = Number(a.busiest);
+    for (const name of names) {
+      const w = await open(name);
+      const got = await w.page.evaluate(([s]) => window.effectsDev.rideToStep(s), [replay ? replay.steps : 0]);
+      const found = await w.page.evaluate(([s]) => window.effectsDev.busiest(s), [span]);
+      writeFileSync(at(`${OUT}/busiest-${name}.json`), JSON.stringify({ window: name, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, span, ...found, rideEnd: got, theFilesSteps: replay ? replay.steps : null }, null, 1) + '\n');
+      console.log(`effects still: ${name}: the busiest ${span} steps begin at step ${found.first} (${found.events} events of ${found.eventsOfTheRide}; ${found.played} steps played, the ride's end ${got.end})`);
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      await w.context.close();
+    }
+  }
+  //   --replay <file> --guide <step>:<n> --guideblock <css px> [--flashing reduced|off] [--scenereduce] [--guidecontrol <k>]
+  // <n> pictures from that STEP, one a step, each read back in the page and brought to blocks of <css px> times the window's device scale (the plan's:
+  // src/scenes/test/plan-values.json, windows, deviceScale) device px (dev.ts, guideBlocks): <out>/guide-<word>-<window>.f32 (by picture, by block, four
+  // numbers of 32 bits) and <out>/guide-<word>-<window>.json. --guidecontrol <k>: every k-th picture is stored as a PNG too, the same drawn picture, for the
+  // tool's control. No picture else is stored: the measure of a ride holds megabytes, not gigabytes.
+  if (typeof a.guide === 'string') {
+    const [s0, n] = a.guide.split(':').map(Number);
+    const blockCss = Number(a.guideblock);
+    if (!(blockCss > 0)) throw new Error('--guide wants --guideblock <css px>, the tool\'s own');
+    const word = typeof a.flashing === 'string' ? a.flashing : 'on';
+    const sceneReduce = a.scenereduce === true || a.scenereduce === 'true';
+    const every = a.guidecontrol ? Number(a.guidecontrol) : 0;
+    const planWindows = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'utf8')).windows;
+    for (const name of names) {
+      const scale = planWindows[name]?.deviceScale;
+      if (!(scale > 0)) throw new Error(`the plan names no device scale for the window ${name}`);
+      const blockPx = blockCss * scale;
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      if (sceneReduce || word !== 'on') await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, word === 'on' ? null : word]);
+      const tag = `${word}${sceneReduce ? '-reduce' : ''}`;
+      const file = `${OUT}/guide-${tag}-${name}.f32`;
+      rmSync(at(file), { force: true });
+      mkdirSync(at(`${OUT}/guide-control`), { recursive: true });
+      const steps = [], ticks = [], control = [];
+      let rows = 0, cols = 0, pxPerL = 0;
+      for (let i = 0; i < n; i++) {
+        const got = await w.page.evaluate(([s]) => window.effectsDev.rideToStep(s), [s0 + i]);
+        if (got.end !== 'reached' || got.step !== s0 + i) { failed = true; console.error(`effects still: ${name}: step ${s0 + i} was not reached (${got.end}, step ${got.step}, tick ${got.tick})`); break; }
+        const withPng = every > 0 && i % every === 0;
+        const g = await w.page.evaluate(([b, p]) => window.effectsDev.guideBlocks(0, b, p), [blockPx, withPng]);
+        rows = g.rows; cols = g.cols; pxPerL = got.pxPerL;
+        appendFileSync(at(file), Buffer.from(g.b64, 'base64'));
+        steps.push(got.step); ticks.push(got.tick);
+        if (withPng) {
+          const png = `${OUT}/guide-control/${tag}-${name}-${String(i).padStart(4, '0')}.png`;
+          writeFileSync(at(png), pngBytes(g.url));
+          control.push({ i, file: png });
+        }
+      }
+      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
+      console.log(`effects still: ${file}: ${steps.length} pictures from step ${s0}, ${rows} by ${cols} blocks of ${blockPx} px`);
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
       await w.context.close();
     }
   }

@@ -1,0 +1,437 @@
+"""THE ONE METHOD OF MEASURING FLASHES (the lead's fx99 of Dec 11, 2026, 12:27 AM MT): the web guide's own terms, typed with their numbers
+and their source, counted on the drawn pictures of a ride. One tool for every owner who measures a flash. A measure; no sheet of looks.
+
+NOT A RULE OF THE GAME. game-plan names no count in a second and no area for a weapon's light (GAME-PLAN-settings.md l.36, l.96;
+GAME-PLAN-systems.md l.608). The numbers typed below are the guide's and this measure's own; none is a number of the game. What the game
+knows is read by name: `sim_step_hz` (src/data/settings.json), the windows and their device scale (src/scenes/test/plan-values.json,
+`windows`, which names the plan's line for each), the plan's px a L and mm a L of each window (game-plan/BALANCE-feel.md, the lines so named).
+
+THE GUIDE'S TERMS, READ AT THEIR SOURCE Dec 11, 2026 (quoted where a number hangs on the words):
+  [W]  Web Content Accessibility Guidelines (WCAG) 2.2, https://www.w3.org/TR/WCAG22/
+  [U]  Understanding Success Criterion 2.3.1, https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+  [G]  Technique G176, Keeping the flashing area small enough, https://www.w3.org/WAI/WCAG22/Techniques/general/G176
+  1. THE BAR [W, 2.3.1]: "Web pages do not contain anything that flashes more than three times in any one second period, or the flash is
+     below the general flash and red flash thresholds."
+  2. BELOW THE THRESHOLD [W, "general flash and red flash thresholds"] if ANY of these is true: "there are no more than three general
+     flashes and / or no more than three red flashes within any one-second period; or the combined area of flashes occurring concurrently
+     occupies no more than a total of .006 steradians within any 10 degree visual field on the screen (25% of any 10 degree visual field
+     on the screen) at typical viewing distance".
+  3. A GENERAL FLASH [W]: "a pair of opposing changes in relative luminance of 10% or more of the maximum relative luminance (1.0) where
+     the relative luminance of the darker image is below 0.80; and where 'a pair of opposing changes' is an increase followed by a
+     decrease, or a decrease followed by an increase".
+  4. A TRANSITION [W, Note 2]: "the change in relative luminance ... between adjacent peaks and valleys in a plot of relative luminance
+     ... measurement against time. A flash consists of two opposing transitions."
+  5. RELATIVE LUMINANCE [W]: L = 0.2126 * R + 0.7152 * G + 0.0722 * B, each of R, G, B from its byte over 255: at or under 0.04045
+     divided by 12.92, else ((c + 0.055) / 1.055) ^ 2.4.
+  6. A RED FLASH [W, Note 3]: "a pair of opposing transitions where, one transition is either to or from a state with a value
+     R/(R + G + B) that is greater than or equal to 0.8, and the difference between states is more than 0.2 (unitless) in the CIE 1976
+     UCS chromaticity diagram"; R, G, B as in 5 [U].
+  7. THE AREA AS A PART OF THE VIEW [W, Note 1]: "using a 341 x 256 pixel rectangle anywhere on the displayed screen area when the content
+     is viewed at 1024 x 768 pixels will provide a good estimate of a 10 degree visual field for standard screen sizes and viewing
+     distances (e.g., 15-17 inch screen at 22-26 inches)." A quarter of it [G]: "a contiguous area of 21,824 sq pixels (any shape)".
+  8. HOW IT CARRIES TO ANOTHER SCREEN, A PHONE IN THE HAND AMONG THEM [U]: "On a mobile screen, the image may take up most or all of the
+     screen; however, the mobile screen itself takes up a smaller portion of the user's visual field. So the same dimension of the
+     flashing content, represented in CSS pixels can still provide a consistent means of assessment. Substituting CSS pixels for the
+     original pixel block means that the combined area of flashing becomes 341 x 256 CSS pixels, or a flashing area of 87,296 CSS
+     pixels." So the field is 341 by 256 CSS px on every screen, and a CSS px is the window's device px over its device scale (the
+     plan's: @1x the computer, @2x the iPad, @3x the phones).
+  9. A KNOWN SCREEN AND A KNOWN DISTANCE [G, Formula 2]: the field is 10 degrees wide and 7.5 high; "multiply the viewing distance by
+     0.1745 ... to get the width of the rectangle, and multiply the viewing distance by 0.1309 ... to get the height"; times the
+     screen's px a length; "Multiply the width of the rectangle by the height and divide by 4."
+  10. WHAT THE GUIDE CANNOT SAY [U]: "The specification cannot account for the actual viewing distance that a person chooses. Users that
+     are closer to their screens than the idealized viewing distance will be affected by flashing areas that normatively pass."
+
+WHAT THE GUIDE LEAVES OPEN, AND THIS TOOL'S PICK FOR EACH (each a term of the tool, said in every record it writes):
+  a. THE CELL. The guide names no cell. The picture is cut into blocks of BLOCK_CSS CSS px a side (0.29 degree of the guide's field); a
+     block's state is the mean of its px' linear R, G, B, its relative luminance by 5 of that mean. A flash smaller than a block is
+     thinned by the mean; the record says the same counts at blocks 2 and 6 times as wide beside it.
+  b. PEAKS AND VALLEYS. A block's plot is read from its first picture on: a rise or a fall is a TRANSITION once it holds CHANGE or more
+     between a valley and a peak that are adjacent (a move back of less than CHANGE ends no peak and no valley), and its darker state is
+     under DARKER_BELOW. It is dated on the picture where both first hold.
+  c. A FLASH IS A WHOLE PAIR: of a block's transitions in a one-second period (the pictures of `sim_step_hz` steps in a row), half, the
+     odd one dropped.
+  d. "OCCURRING CONCURRENTLY", read two ways and both counted; the bar is held OVER if either is:
+     BY THE PLACE: the blocks that EACH flash more than OVER times within one and the same one-second period; their area within any
+       one field, against a quarter of the field.
+     BY THE MOMENT: the blocks that make a transition of one direction on one and the same picture; where their area within any one
+       field is over a quarter of the field the SCREEN makes a large transition on that picture; a large flash is a pair of opposing
+       large transitions, and more than OVER of them in a one-second period is over the bar.
+  e. THE FIELD is the guide's rectangle, 341 wide and 256 high in CSS px, never turned with the phone, laid wherever it holds the most.
+  f. RED. Counted by the block's state (6). Where no block's state is ever a saturated red no red flash is possible by the block; the
+     record then says so, with the most px of saturated red on one picture. Where a block's state is, the record says RED NOT COUNTED.
+  g. THE DISTANCE. The plan names no distance of the eye. The record says, by 9 and the plan's own mm a L and px a L of the window, the
+     distance of the eye from which on the whole area of the worst second, laid in one field, is under a quarter of the field: nearer
+     than that the guide's area may be passed; the guide's own carry (8) stands beside it.
+
+HOW TO RUN IT
+  The effects' dev page reads each drawn picture back in the page (src/world/effects/dev/still.mjs --guide; dev.ts, guideBlocks):
+    node src/world/effects/dev/still.mjs --windows wide --packed public/assets --out out/work/guide --replay <ride> --busiest 180
+    node src/world/effects/dev/still.mjs --windows wide --packed public/assets --out out/work/guide --replay <ride> --guide <step>:180 \
+         --guideblock 10 [--flashing reduced|off] [--guidecontrol 60]
+    python3 assets-src/fx-flare/flash_guide.py control --folder out/work/guide --window wide --word on
+    python3 assets-src/fx-flare/flash_guide.py measure --folder out/work/guide --window wide --words on,reduced,off [--record <file>]
+  Any owner's own pictures (one PNG a step, the whole window at its own size, named so that they sort in the order of the steps):
+    python3 assets-src/fx-flare/flash_guide.py reduce  --pictures <folder> --folder <out> --window wide --word <a name of the run>
+    python3 assets-src/fx-flare/flash_guide.py measure --folder <out> --window wide --words <name>[,<name>]
+  The tool held to plots, fields and pictures made by hand:
+    python3 assets-src/fx-flare/flash_guide.py selftest
+"""
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+
+# the guide's numbers, each by the term above that holds it
+LUM = (0.2126, 0.7152, 0.0722)          # 5
+KNEE, SLOPE, OFF, DIV, POW = 0.04045, 12.92, 0.055, 1.055, 2.4   # 5
+CHANGE = 0.10                            # 3
+DARKER_BELOW = 0.80                      # 3
+OVER = 3                                 # 1, 2
+FIELD_CSS = (341, 256)                   # 7, 8
+QUARTER = 0.25                           # 2
+RED_SHARE = 0.8                          # 6
+FIELD_RAD = (0.1745, 0.1309)             # 9
+# the tool's own picks
+BLOCK_CSS = 10                           # a
+COARSER = (2, 6)                         # a: the same counts at blocks so many times as wide
+WINDOWS = {'wide': 'the computer', 'ipad': 'the iPad', 'phoneUpright': 'the upright phone', 'phoneSideways': 'the sideways phone'}
+LINE = ('Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a '
+        'copyright line before Brandon\'s word in writing.')
+
+
+def die(why):
+    print(f'flash guide: {why}', file=sys.stderr)
+    sys.exit(1)
+
+
+def hz():
+    return int(json.loads((ROOT / 'src/data/settings.json').read_text())['sim_step_hz']['value'])
+
+
+def plan_window(name):
+    """The window as the plan gives it: its px, its device scale, and its mm a px where the plan's line is in the tree."""
+    w = json.loads((ROOT / 'src/scenes/test/plan-values.json').read_text())['windows'].get(name)
+    if not w:
+        die(f'the plan names no window {name}')
+    mm_px = None
+    f = ROOT / w['file']
+    if f.exists():
+        lines = f.read_text().splitlines()
+        row = [c.strip() for c in lines[w['line'] - 1].split('|')]
+        head = next(([c.strip() for c in l.split('|')] for l in reversed(lines[:w['line'] - 1]) if l.startswith('| Device shape')), None)
+        if head and 'Scale (px / L)' in head and 'Physical size (mm / L)' in head:
+            mm_px = float(row[head.index('Physical size (mm / L)')]) / float(row[head.index('Scale (px / L)')])
+    return {'width': w['widthPx'], 'height': w['heightPx'], 'scale': w['deviceScale'], 'mmPerPx': mm_px, 'planLine': f'{w["file"]} l.{w["line"]}'}
+
+
+def linear():
+    c = np.arange(256) / 255
+    return np.where(c <= KNEE, c / SLOPE, ((c + OFF) / DIV) ** POW)
+
+
+def blocks_of_picture(file, width, height, block):
+    """The tool's own reading of one stored picture: by block the means of linear R, G, B and the count of its px of saturated red."""
+    from PIL import Image
+    im = Image.open(file)
+    if im.size != (width, height):
+        die(f'{file} is {im.size}, the window is {(width, height)}: a picture is never read at another size than its own')
+    a = linear()[np.asarray(im.convert('RGB'))]
+    rows, cols = height // block, width // block
+    a = a[:rows * block, :cols * block]
+    red = (a[..., 0] >= RED_SHARE * a.sum(-1)) & (a[..., 0] > 0)
+    out = np.zeros((rows, cols, 4), np.float32)
+    out[..., :3] = a.reshape(rows, block, cols, block, 3).mean((1, 3))
+    out[..., 3] = red.reshape(rows, block, cols, block).sum((1, 3))
+    return out
+
+
+def load(folder, word, window):
+    facts = json.loads((folder / f'guide-{word}-{window}.json').read_text())
+    if facts['blockCss'] != BLOCK_CSS:
+        die(f'{word}: its blocks are {facts["blockCss"]} CSS px, the tool\'s are {BLOCK_CSS}')
+    w = plan_window(window)
+    if (facts['width'], facts['height'], facts['deviceScale']) != (w['width'], w['height'], w['scale']):
+        die(f'{word}: its window is not the plan\'s {window}')
+    a = np.fromfile(folder / f'guide-{word}-{window}.f32', np.float32)
+    n, rows, cols = facts['pictures'], facts['rows'], facts['cols']
+    if a.size != n * rows * cols * 4:
+        die(f'{word}: {a.size} numbers stand, {n * rows * cols * 4} were told')
+    return facts, a.reshape(n, rows, cols, 4), w
+
+
+def reduce(a):
+    """Any owner's own pictures of a ride, one PNG a step, brought to the blocks the page makes of its own."""
+    w = plan_window(a.window)
+    block = BLOCK_CSS * w['scale']
+    files = sorted(Path(a.pictures).glob('*.png'))
+    if len(files) < 2:
+        die('fewer than two pictures')
+    folder = ROOT / a.folder
+    folder.mkdir(parents=True, exist_ok=True)
+    out = folder / f'guide-{a.word}-{a.window}.f32'
+    with out.open('wb') as to:
+        for f in files:
+            b = blocks_of_picture(f, w['width'], w['height'], block)
+            to.write(b.tobytes())
+    rows, cols = w['height'] // block, w['width'] // block
+    (folder / f'guide-{a.word}-{a.window}.json').write_text(json.dumps({
+        'window': a.window, 'width': w['width'], 'height': w['height'], 'deviceScale': w['scale'], 'blockCss': BLOCK_CSS, 'blockPx': block, 'rows': rows,
+        'cols': cols, 'pictures': len(files), 'hz': hz(), 'steps': list(range(len(files))), 'from': 'stored pictures, read by the tool',
+        'first': files[0].name, 'last': files[-1].name}) + '\n')
+    print(f'flash guide: {out}: {len(files)} pictures, {rows} by {cols} blocks of {block} px', flush=True)
+
+
+def control(a):
+    """The page's reading of a picture against the tool's own reading of the same picture stored as a PNG: the same numbers wanted."""
+    folder = ROOT / a.folder
+    facts, b, w = load(folder, a.word, a.window)
+    if not facts.get('control'):
+        die('no picture was stored for the control (--guidecontrol)')
+    worst, reds = 0.0, 0
+    for c in facts['control']:
+        mine = blocks_of_picture(ROOT / c['file'], w['width'], w['height'], facts['blockPx'])
+        worst = max(worst, float(np.abs(mine[..., :3] - b[c['i'], ..., :3]).max()))
+        reds += int((mine[..., 3] != b[c['i'], ..., 3]).sum())
+    ok = worst <= 1e-6 and reds == 0
+    said = {'word': a.word, 'window': a.window, 'picturesCompared': len(facts['control']), 'largestDifferenceOfABlocksMean_noughtWanted': worst,
+            'blocksWhoseCountOfRedPxDiffers_noughtWanted': reds, 'equal': ok}
+    (folder / f'control-{a.word}-{a.window}.json').write_text(json.dumps(said) + '\n')
+    print('flash guide: control', json.dumps(said), flush=True)
+    if not ok:
+        die('the page\'s reading and the tool\'s differ')
+
+
+def transitions(L):
+    """By picture and block: +1 where a rise becomes a transition, -1 where a fall does (b of the picks), else 0."""
+    n = L.shape[0]
+    tr = np.zeros(L.shape, np.int8)
+    d = np.zeros(L.shape[1:], np.int8)
+    lo, hi, ext = L[0].copy(), L[0].copy(), L[0].copy()
+    pending = np.zeros(L.shape[1:], bool)
+    for t in range(1, n):
+        v = L[t]
+        unknown, rising, falling = d == 0, d == 1, d == -1
+        lo, hi = np.minimum(lo, v), np.maximum(hi, v)
+        up0 = unknown & (v - lo >= CHANGE)
+        dn0 = unknown & ~up0 & (hi - v >= CHANGE)
+        ext = np.where(rising & (v > ext), v, ext)
+        ext = np.where(falling & (v < ext), v, ext)
+        back_dn = rising & (ext - v >= CHANGE)
+        back_up = falling & (v - ext >= CHANGE)
+        # a fall of CHANGE or more whose darker state now comes under the guide's 0.80
+        late = falling & pending & ~back_up & (ext < DARKER_BELOW)
+        tr[t][late] = -1
+        pending[late] = False
+        new_up = up0 | back_up
+        valley = np.where(up0, lo, ext)
+        tr[t][new_up & (valley < DARKER_BELOW)] = 1
+        new_dn = dn0 | back_dn
+        tr[t][new_dn & (v < DARKER_BELOW)] = -1
+        pending = np.where(new_dn, v >= DARKER_BELOW, np.where(new_up, False, pending))
+        d = np.where(new_up, 1, np.where(new_dn, -1, d)).astype(np.int8)
+        ext = np.where(new_up | new_dn, v, ext)
+    return tr
+
+
+def most_in_field(mask, block, fw, fh, scale):
+    """The most px of the blocks of `mask` that one field of fw by fh px holds, laid wherever it holds the most. Counted on the grid of CSS px
+    (a block and the field are whole CSS px), and said in device px."""
+    if not mask.any():
+        return 0
+    b = block // scale
+    m = np.repeat(np.repeat(mask.astype(np.int32), b, 0), b, 1)
+    fh, fw = min(fh // scale, m.shape[0]), min(fw // scale, m.shape[1])
+    s = np.zeros((m.shape[0] + 1, m.shape[1] + 1), np.int64)
+    s[1:, 1:] = m.cumsum(0).cumsum(1)
+    box = s[fh:, fw:] - s[:-fh, fw:] - s[fh:, :-fw] + s[:-fh, :-fw]
+    return int(box.max()) * scale * scale
+
+
+def count(L, per_s, block, fw, fh, safe, scale):
+    n, rows, cols = L.shape
+    tr = transitions(L)
+    c = np.concatenate([np.zeros((1, rows, cols), np.int32), np.abs(tr).astype(np.int32).cumsum(0)])
+    starts = max(1, n - per_s + 1)
+    flashes = (c[per_s:per_s + starts] - c[:starts]) // 2 if n >= per_s else (c[-1:] - c[:1]) // 2
+    over = flashes > OVER
+    # by the place
+    px_all = over.sum((1, 2)) * block * block
+    in_field, at = 0, 0
+    for s in np.argsort(-px_all):
+        if px_all[s] <= in_field:
+            break
+        got = most_in_field(over[s], block, fw, fh, scale)
+        if got > in_field:
+            in_field, at = got, int(s)
+    # by the moment
+    big = []            # (picture, direction, px within a field)
+    most_moment = 0
+    for t in range(n):
+        for way in (1, -1):
+            m = tr[t] == way
+            if int(m.sum()) * block * block <= min(most_moment, safe):
+                continue
+            got = most_in_field(m, block, fw, fh, scale)
+            most_moment = max(most_moment, got)
+            if got > safe:
+                big.append((t, way))
+    pairs, last = [], 0
+    for t, way in big:      # opposing large transitions, in the order of the pictures
+        if way != last:
+            pairs.append(t)
+            last = way
+    large_flashes = 0
+    for s in range(starts):
+        large_flashes = max(large_flashes, sum(1 for t in pairs if s <= t < s + per_s) // 2)
+    return {'tr': tr, 'flashes': flashes, 'over': over, 'mostFlashes': int(flashes.max()), 'pxOverAnySecond': int(over.any(0).sum()) * block * block,
+            'pxOverInOneSecond': int(px_all.max()), 'pxOverInOneSecondInOneField': in_field, 'thatSecond': at,
+            'mostPxOfOneMomentInOneField': most_moment, 'largeTransitions': len(big), 'largeFlashesInASecond': large_flashes}
+
+
+def coarser(S, k):
+    n, rows, cols, _ = S.shape
+    r, c = rows // k, cols // k
+    return S[:, :r * k, :c * k, :3].reshape(n, r, k, c, k, 3).mean((2, 4))
+
+
+def lum(S):
+    return S[..., 0] * LUM[0] + S[..., 1] * LUM[1] + S[..., 2] * LUM[2]
+
+
+def measure(a):
+    folder = ROOT / a.folder
+    per_s = hz()
+    said = {'line': LINE, 'tool': 'assets-src/fx-flare/flash_guide.py', 'sources': {
+        'W': 'https://www.w3.org/TR/WCAG22/ (2.3.1; general flash and red flash thresholds; relative luminance)',
+        'U': 'https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html',
+        'G': 'https://www.w3.org/WAI/WCAG22/Techniques/general/G176'},
+        'terms': {'changeOfRelativeLuminance': CHANGE, 'theDarkerStateBelow': DARKER_BELOW, 'flashesInASecondOver': OVER, 'fieldCssPx': FIELD_CSS,
+                  'shareOfTheField': QUARTER, 'safeAreaCssPx2': round(FIELD_CSS[0] * FIELD_CSS[1] * QUARTER), 'saturatedRedShare': RED_SHARE,
+                  'blockCssPx': BLOCK_CSS, 'stepsInASecond_byName_sim_step_hz': per_s},
+        'window': a.window, 'main': a.main, 'head': a.head, 'words': {}}
+    for word in a.words.split(','):
+        facts, S, w = load(folder, word, a.window)
+        scale, block = w['scale'], facts['blockPx']
+        fw, fh = FIELD_CSS[0] * scale, FIELD_CSS[1] * scale
+        safe = round(fw * fh * QUARTER)
+        n = S.shape[0]
+        got = count(lum(S), per_s, block, fw, fh, safe, scale)
+        share = S[..., 0] / np.maximum(S[..., :3].sum(-1), 1e-12)
+        red_states = int(((share >= RED_SHARE) & (S[..., 0] > 0)).sum())
+        css = scale * scale
+        m = {
+            'replay': facts.get('replay'), 'rideAs': facts.get('rideAs'), 'flashing': facts.get('flashing'), 'sceneReduce': facts.get('sceneReduce'),
+            'pictures': n, 'steps': [facts['steps'][0], facts['steps'][-1]], 'ticks': [facts['ticks'][0], facts['ticks'][-1]] if facts.get('ticks') else None,
+            'windowPx': [w['width'], w['height']], 'deviceScale': scale, 'blockPx': block, 'fieldPx': [fw, fh], 'safeAreaPx': safe,
+            'mostFlashesOfABlockInAOneSecondPeriod': got['mostFlashes'],
+            'byThePlace': {
+                'pxOfBlocksOverThreeFlashes_anySecondLaidTogether': got['pxOverAnySecond'],
+                'pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond': got['pxOverInOneSecond'],
+                'thatWithinOneField_px': got['pxOverInOneSecondInOneField'],
+                'thatWithinOneField_cssPx2': round(got['pxOverInOneSecondInOneField'] / css),
+                'shareOfTheSafeArea': round(got['pxOverInOneSecondInOneField'] / safe, 3),
+                'thatSecondBeginsAtStep': facts['steps'][got['thatSecond']],
+                'over': bool(got['pxOverInOneSecondInOneField'] > safe)},
+            'byTheMoment': {
+                'mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField': got['mostPxOfOneMomentInOneField'],
+                'thatInCssPx2': round(got['mostPxOfOneMomentInOneField'] / css),
+                'shareOfTheSafeArea': round(got['mostPxOfOneMomentInOneField'] / safe, 3),
+                'largeTransitions': got['largeTransitions'], 'mostLargeFlashesInAOneSecondPeriod': got['largeFlashesInASecond'],
+                'over': bool(got['largeFlashesInASecond'] > OVER)},
+            'red': {'blockStatesOfSaturatedRed': red_states, 'mostPxOfSaturatedRedOnOnePicture': int(S[..., 3].sum((1, 2)).max()),
+                    'redFlashes': 'none possible by the block: no state of any block is a saturated red' if red_states == 0 else 'RED NOT COUNTED'},
+            'atCoarserBlocks': {},
+        }
+        m['overTheGuidesBar'] = bool(m['byThePlace']['over'] or m['byTheMoment']['over'])
+        if w['mmPerPx']:
+            area_mm2 = got['pxOverInOneSecond'] * w['mmPerPx'] ** 2
+            m['byTheScreenAndTheEye'] = {'mmPerPx_fromThePlan': round(w['mmPerPx'], 4), 'planLine': w['planLine'],
+                                         'theWholeAreaOfTheWorstSecond_mm2': round(area_mm2, 1),
+                                         'underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm': round(math.sqrt(area_mm2 / (QUARTER * FIELD_RAD[0] * FIELD_RAD[1])))}
+        for k in COARSER:
+            g = count(lum(coarser(S, k)), per_s, block * k, fw, fh, safe, scale)
+            m['atCoarserBlocks'][f'{BLOCK_CSS * k} css px'] = {'mostFlashes': g['mostFlashes'], 'pxOverInOneSecond': g['pxOverInOneSecond'],
+                                                               'withinOneField_px': g['pxOverInOneSecondInOneField'], 'largeTransitions': g['largeTransitions']}
+        said['words'][word] = m
+        b = m['byThePlace']
+        print(f'{a.window} {word}: most flashes {m["mostFlashesOfABlockInAOneSecondPeriod"]}; place: {b["pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond"]} px in one second, '
+              f'{b["thatWithinOneField_px"]} px in one field = {b["thatWithinOneField_cssPx2"]} css px2 = {b["shareOfTheSafeArea"]} of the safe area (step {b["thatSecondBeginsAtStep"]}); '
+              f'moment: {m["byTheMoment"]["shareOfTheSafeArea"]} of the safe area, large transitions {m["byTheMoment"]["largeTransitions"]}; '
+              f'red states {red_states}, red px {m["red"]["mostPxOfSaturatedRedOnOnePicture"]}; eye {m.get("byTheScreenAndTheEye", {}).get("underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm")} mm; '
+              f'coarser {json.dumps(m["atCoarserBlocks"])}; OVER {m["overTheGuidesBar"]}', flush=True)
+    if a.record:
+        out = Path(a.record) if Path(a.record).is_absolute() else ROOT / a.record
+        if out.exists():
+            die(f'{out.name} stands: a record is never written over')
+        out.write_text(json.dumps(said, indent=1) + '\n')
+        print(out, flush=True)
+
+
+def selftest(a):
+    """Plots made by hand, and what the guide's words give for each: the tool is held to them before it is trusted on a ride."""
+    def tr(v):
+        return transitions(np.array(v, float).reshape(-1, 1, 1))[:, 0, 0].tolist()
+    cases = [
+        ('four flashes between 0.3 and 0.5', [.3, .5, .3, .5, .3, .5, .3, .5, .3], [0, 1, -1, 1, -1, 1, -1, 1, -1]),
+        ('moves under a tenth are no transition', [.3, .35, .3, .39, .3, .38], [0, 0, 0, 0, 0, 0]),
+        ('a rise in small steps is one transition, dated where it holds a tenth', [.3, .36, .33, .41, .38, .5, .2], [0, 0, 0, 1, 0, 0, -1]),
+        ('no flash where the darker state is 0.80 or more', [.85, .99, .85, .99, .85], [0, 0, 0, 0, 0]),
+        ('a fall counts once its darker state is under 0.80', [.95, .82, .79, .95], [0, 0, -1, 1]),
+        ('a still picture, then one flash', [.5, .5, .5, .9, .9, .5], [0, 0, 0, 1, 0, -1]),
+    ]
+    for what, plot, want in cases:
+        if tr(plot) != want:
+            die(f'selftest: {what}: {tr(plot)}, wanted {want}')
+    # a field of 341 by 256 CSS px holds a square of 100 CSS px whole, at any device scale
+    for scale in (1, 2, 3):
+        m = np.zeros((40, 60), bool)
+        m[5:15, 20:30] = True
+        got = most_in_field(m, BLOCK_CSS * scale, FIELD_CSS[0] * scale, FIELD_CSS[1] * scale, scale)
+        if got != 100 * 100 * scale * scale:
+            die(f'selftest: the field at scale {scale} holds {got} px of the square')
+    # two squares farther apart than the field is wide are never in one field
+    m = np.zeros((40, 80), bool)
+    m[5:15, 0:10] = True
+    m[5:15, 60:70] = True
+    if most_in_field(m, BLOCK_CSS, FIELD_CSS[0], FIELD_CSS[1], 1) != 100 * 100:
+        die('selftest: two squares far apart were laid in one field')
+    # sixty pictures a second, a block that flashes five times in a second, alone: counted five, its area its own
+    L = np.full((120, 30, 40), 0.3)
+    for k in range(5):
+        L[6 + 10 * k:9 + 10 * k, 10:13, 10:13] = 0.6
+    g = count(L, 60, BLOCK_CSS, FIELD_CSS[0], FIELD_CSS[1], round(FIELD_CSS[0] * FIELD_CSS[1] * QUARTER), 1)
+    if g['mostFlashes'] != 5 or g['pxOverInOneSecondInOneField'] != 9 * BLOCK_CSS * BLOCK_CSS or g['largeTransitions'] != 0:
+        die(f'selftest: the flashing square: {g["mostFlashes"]} flashes, {g["pxOverInOneSecondInOneField"]} px, {g["largeTransitions"]} large transitions')
+    # the whole picture flashing four times in a second is over by the moment and by the place
+    L = np.full((120, 30, 40), 0.3)
+    for k in range(4):
+        L[10 + 12 * k:16 + 12 * k] = 0.6
+    g = count(L, 60, BLOCK_CSS, FIELD_CSS[0], FIELD_CSS[1], round(FIELD_CSS[0] * FIELD_CSS[1] * QUARTER), 1)
+    if g['mostFlashes'] != 4 or g['largeFlashesInASecond'] != 4 or g['pxOverInOneSecondInOneField'] <= round(FIELD_CSS[0] * FIELD_CSS[1] * QUARTER):
+        die(f'selftest: the flashing picture: {g["mostFlashes"]} flashes, {g["largeFlashesInASecond"]} large flashes')
+    print('flash guide: selftest: the hand-made plots, fields and pictures are counted as the guide\'s words give them', flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('stage', choices=('reduce', 'control', 'measure', 'selftest'))
+    ap.add_argument('--folder')
+    ap.add_argument('--window', choices=tuple(WINDOWS))
+    ap.add_argument('--word')
+    ap.add_argument('--words')
+    ap.add_argument('--pictures')
+    ap.add_argument('--record')
+    ap.add_argument('--main')
+    ap.add_argument('--head')
+    a = ap.parse_args()
+    {'reduce': reduce, 'control': control, 'measure': measure, 'selftest': selftest}[a.stage](a)
+
+
+if __name__ == '__main__':
+    main()

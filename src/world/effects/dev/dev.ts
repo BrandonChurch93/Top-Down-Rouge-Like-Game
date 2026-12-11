@@ -214,6 +214,11 @@ function inputs(state: State, hz: number): InputBody[] {
 /** The inputs of a replay on hand, by the tick of the gate each was taken at; null while the page's own rider rides. */
 let replayInputs: Map<number, InputBody[]> | null = null;
 let played = 0;
+/** For a measure alone (`busiest`): by step played, how many events the rules reported on it. Read only; nothing of the ride reads it. */
+const eventsOfSteps: number[] = [];
+/** For a measure alone (`guideBlocks`): the pad the drawn picture is read back through, and the sRGB bytes made linear once. */
+let guidePad: HTMLCanvasElement | null = null;
+let guideLinear: Float64Array | null = null;
 /** `rideOn`: the count of steps the ride stops at, or -1 (rideToTick stops at its tick alone). */
 let stepStop = -1;
 
@@ -1541,6 +1546,7 @@ const effectsDev = {
       const hatchetsWere = burstRide ? hatchetsNow(sim.state) : [];
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
+      eventsOfSteps[played - 1] = report.events.length;
       watchKegs(sim.state);
       watchPops(sim.state);
       watchSteps(sim.state, report.events);
@@ -3488,6 +3494,71 @@ const effectsDev = {
     // has flown since its way last turned (`arc`, T55; 0: not told or nought), so that a sheet's script can set what was drawn beside what the rules said
     const flown = (it: WorldItem): { stepL?: number; wayRad?: number; sinceTurnL?: number } => (it.kind === 'shape' && it.shape === 'circle' && it.size2 > 0 ? { stepL: it.size2, wayRad: it.angle, sinceTurnL: it.arc } : {});
     return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it) }));
+  },
+  /**
+   * FOR THE ONE METHOD OF MEASURING FLASHES (the lead's fx99 of Dec 11, 2026, 12:27 AM MT): the drawn picture read back and brought to blocks of `blockPx`
+   * device px, for assets-src/fx-flare/flash_guide.py, whose terms are the web guide's (WCAG 2.2, "relative luminance", "general flash and red flash
+   * thresholds"; the tool names each with its source). By block, four numbers: the means of R, G and B made linear as the guide's "relative luminance"
+   * defines them (a byte over 255; at or under 0.04045 divided by 12.92, else ((c + 0.055) / 1.055) to the power 2.4), and the count of its px whose
+   * R / (R + G + B) is 0.8 or more (the guide's saturated red, its Note 3). Blocks that would hang over the right or the lower edge are left out, as the
+   * tool leaves them out. The tool proves this reading equal to its own reading of the same picture stored as a PNG (its stage `control`). Read only.
+   */
+  guideBlocks(alpha: number, blockPx: number, png = false): { rows: number; cols: number; b64: string; url: string | null } {
+    effectsDev.show(alpha);
+    if (!guidePad) { guidePad = document.createElement('canvas'); guidePad.width = width; guidePad.height = height; }
+    if (!guideLinear) {
+      guideLinear = new Float64Array(256);
+      for (let i = 0; i < 256; i++) { const c = i / 255; guideLinear[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    }
+    const to = guidePad.getContext('2d', { willReadFrequently: true });
+    if (!to) throw new Error('effects dev: no pad to read the picture back through');
+    to.clearRect(0, 0, width, height);
+    to.drawImage(canvas, 0, 0);
+    const px = to.getImageData(0, 0, width, height).data;
+    const lin = guideLinear;
+    const rows = Math.floor(height / blockPx), cols = Math.floor(width / blockPx);
+    const out = new Float32Array(rows * cols * 4);
+    const sums = new Float64Array(cols * 4);
+    for (let r = 0; r < rows; r++) {
+      sums.fill(0);
+      for (let y = r * blockPx; y < (r + 1) * blockPx; y++) {
+        let at = y * width * 4;
+        for (let c = 0; c < cols; c++) {
+          let sr = 0, sg = 0, sb = 0, red = 0;
+          for (let x = 0; x < blockPx; x++, at += 4) {
+            const R = lin[px[at]!]!, G = lin[px[at + 1]!]!, B = lin[px[at + 2]!]!;
+            sr += R; sg += G; sb += B;
+            if (R >= 0.8 * (R + G + B) && R > 0) red += 1;
+          }
+          const k = c * 4;
+          sums[k] = sums[k]! + sr; sums[k + 1] = sums[k + 1]! + sg; sums[k + 2] = sums[k + 2]! + sb; sums[k + 3] = sums[k + 3]! + red;
+        }
+      }
+      const n = blockPx * blockPx;
+      for (let c = 0; c < cols; c++) {
+        const k = c * 4, o = (r * cols + c) * 4;
+        out[o] = sums[k]! / n; out[o + 1] = sums[k + 1]! / n; out[o + 2] = sums[k + 2]! / n; out[o + 3] = sums[k + 3]!;
+      }
+    }
+    const bytes = new Uint8Array(out.buffer);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    // `png`: the same drawn picture, not drawn again, as a PNG: the tool's control reads it by its own way and wants these very numbers
+    return { rows, cols, b64: btoa(bin), url: png ? canvas.toDataURL('image/png') : null };
+  },
+  /**
+   * FOR THE SAME MEASURE: of the steps played so far, the first step of the `span` steps in a row on which the rules reported the most events (hits,
+   * deaths and the rest of `report.events`), the earliest where two tie: the stretch of a ride is so chosen by the ride and by no eye. Read only.
+   */
+  busiest(span: number): { first: number; events: number; played: number; eventsOfTheRide: number } {
+    let sum = 0, best = -1, first = 0, all = 0;
+    for (let i = 0; i < eventsOfSteps.length; i++) {
+      const e = eventsOfSteps[i] ?? 0;
+      sum += e; all += e;
+      if (i >= span) sum -= eventsOfSteps[i - span] ?? 0;
+      if (i >= span - 1 && sum > best) { best = sum; first = i - span + 1; }
+    }
+    return { first: first + 1, events: best, played, eventsOfTheRide: all };
   },
   /**
    * FOR A MEASURE OF THE FLASHES OF A RIDE (the lead's fx95 of Dec 10, 2026, 11:11 PM MT): every item the scene lists for the picture last drawn, by its kind
