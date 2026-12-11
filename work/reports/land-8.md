@@ -1661,3 +1661,51 @@ Over his pushed tip `d9a010f92132e5e7e718b38cfa7f762bbe3c3762`. Every run alone.
   unread; the line is l.900.
 - NOT RUN: the whole `npm test`; `tests/world/sheets/items.test.ts`; the two page checks in wide, ipad and
   phoneSideways; `hand-page-check`, `hand-show-check`, `hand-worst-check`; a page check of the chest's lesson.
+
+### The second lot, the cure of the first chest's summary lesson (agent E, Dec 10, 2026, 7:36 PM MT)
+
+Ordered by the app builder at 6:51 PM MT, in two files lent by the second screens' helper at 6:49 PM MT.
+Hand-in: `240b07316246787b643cf1ce76d7c66e47accfc0` on `agent/land-8-lot2`, over the app builder's
+`d9a010f92132e5e7e718b38cfa7f762bbe3c3762`; mailed to both at 7:35 PM MT, taken by neither yet.
+`src/data/MANIFEST.json` does not move; no stored ride moves. 6 files, +541/-6.
+
+- **What it does (STATED).** The plate of the carried moment `teach_first_chest_summary`, as its twelve
+  files lay it, is drawn while the first chest's summary stands and until Collect; the key
+  `run.teach.first_chest_collect` enters the lessons seen on the step the chest stands no longer.
+  `src/ui/binders/g2/first-chest-lesson.ts` and `src/ui/binders/chest.ts` lay it (the helper's, lent);
+  `src/app/core.ts` marks it in `collectLessonStep`, called at the end of `chestLessonStep` (the app
+  builder's, lent "beside chestLessonStep"; two import lines, l.11 and l.20, stand outside that word and
+  were named to him). `src/ui/flow.ts` is not touched.
+- **Picks, each marked in its comment with its undo.** C1 the lessons' files by `import.meta.glob` under
+  SSR/DEV, else `heldLayout`. C2 no lesson facts given, no plate. C3 on the upright phone at Text 100 the
+  cards' foot stands 0.5 of a unit under the plate's top, so the plate goes down within its room. C4 the
+  plate is not laid where it meets a thing of the chest or is not whole in the file's design box (every
+  summary with Redraw bought; parts of the war chest), and is then not marked. C5 a chest cut short by the
+  ride's end is not marked.
+- **MEASURED, each run alone.** Red on `227a75c3` (6:47 PM MT): `tests/app/chest-collect-lesson` 8 failed,
+  5 passed of 13; after the cure 13 of 13 (7:04 PM MT). `tests/app/chest-lesson` 4 of 4;
+  `tests/ui/binders/chest-lesson` 7 of 7; `tests/app/teach-flow` 26 of 26; `tests/app/chest-show/` with
+  `chest-show-paint` and `chest-show-shares`: 8 files, 232 passed (7:05 PM MT).
+  `tests/ui/binders/chest-collect-lesson` 5 of 5; with the cure's switch forced off (restored) 2 failed,
+  3 passed. All of `tests/ui/binders` (7:06 to 7:11 PM MT): 148 files passed, 2 failed, 1,104 passed,
+  6 expected fail, 3 skipped; the 2 are this clone's, not the tip's (assets-src is not held:
+  `codex_bestiary.test.ts`, `g2-lined-well.test.ts`, ENOENT). `tests/app` whole (7:11 to 7:24 PM MT):
+  210 files passed, 3,054 passed, 15 expected fail, 2 todo, none failed. tsc: exit 1, 105 lines, none
+  outside `tests/world/effects`.
+- **The built page** (built by Vite alone at 7:25 PM MT, since `tools/build.mjs` stops at tsc in this
+  clone; a scratch check, removed; 7:25 to 7:35 PM MT, exit 0, 13 lines PASS, none FAIL). The ride was
+  handed the stored ride `la1-1-all-seed-0`'s start, keptAlive, seed 1, capture mode, a first run. In wide,
+  ipad, phoneUpright and phoneSideways: at the first chest's summary (`chest_summary_no_redraw`, 3 places)
+  the key is not among the lessons seen; after Collect the chest is closed and the key is among them; the
+  page threw nothing. Stills read in wide and phoneUpright: the plate stands whole and meets nothing.
+- **HAND-SET probe** (scratch, removed), 60 seeds of a first ride's first chest: the plate laid on 12 of 12
+  summary files with no Redraw; with Redraw bought on 0 of 12; `chest_summary_one` 9 of 12;
+  `chest_overflow` 10 of 12; the war chest 9 of 12.
+- **Said, no carried file changed.** `src/ui/layouts/CARRY.json` l.152, the heldBack reason of
+  `teach_first_chest_reveal`: its second half ("the flow answers no lesson over the chest yet") is stale,
+  the app answers it in `chestLessonStep`.
+- **Open, the helper's to rule.** Under C4 a player who buys Redraw on his first chest does not meet this
+  lesson on that chest.
+- NOT RUN: the whole `npm test`; `tools/build.mjs` whole; `tests/world/sheets/items.test.ts`; `tests/ui`
+  outside binders; `chest-show-check.mjs` on the cure; determinism and replays (no file of `src/sim`
+  touched); the built page at Text 125 and 150.
