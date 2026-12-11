@@ -1,0 +1,74 @@
+{
+  "commit": "abc4bd3cf3f58d17c228a54cc63440853341e1f9",
+  "dirty": false,
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.1.155",
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryGb": 7.8
+  },
+  "node": "v20.20.2",
+  "made": "Dec 10, 2026, 5:19 PM MT",
+  "frame": {
+    "file": "out/work/sample-showing/main-caf5e0f3/views/still2.png",
+    "sha256": "567e335bf7245a67071c38f27ec200cc907e3cf074042f4590d5d86b6216e9a8",
+    "measures": {
+      "width": 1920,
+      "height": 1080,
+      "luminance": {
+        "mean": 0.2174,
+        "p5": 0.022,
+        "p95": 0.386,
+        "deviation": 0.1209
+      },
+      "colour": {
+        "red": 138.3,
+        "green": 120.2,
+        "blue": 54.7
+      },
+      "dark": 0.1164,
+      "light": 0.001
+    }
+  },
+  "picture": {
+    "file": "references/approved/Dusk Knight - Approved - UI2-1 - HUD in a run wide screen - 1672x941.png",
+    "key": "UI2-1",
+    "sha256": "d50dce41d4126c27a66393a251db18657f63bd69021f33f5fe97dce3fd8c46e7",
+    "measures": {
+      "width": 1672,
+      "height": 941,
+      "luminance": {
+        "mean": 0.1966,
+        "p5": 0.008,
+        "p95": 0.573,
+        "deviation": 0.1852
+      },
+      "colour": {
+        "red": 121.4,
+        "green": 103.9,
+        "blue": 49.1
+      },
+      "dark": 0.3945,
+      "light": 0.0046
+    }
+  },
+  "drift": {
+    "luminance": {
+      "mean": 0.0208,
+      "p5": 0.014,
+      "p95": -0.187,
+      "deviation": -0.0643
+    },
+    "colour": {
+      "red": 16.9,
+      "green": 16.3,
+      "blue": 5.6
+    },
+    "dark": -0.2781,
+    "light": -0.0036
+  },
+  "sha256": "46ad2d2d0b4cca7e0a0d5f1ab005c0a41e99a56ce9614d48879369daa8983344",
+  "browser": "159.0.8154.6"
+}

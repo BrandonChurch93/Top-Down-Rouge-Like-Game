@@ -1,0 +1,8 @@
+{
+  "keptFrom": "out/work/sample-showing/main-caf5e0f3/wide-clip/la1-1-none-seed-20261202-wide-sec0-wide-20s.mp4",
+  "kept": "Dec 10, 2026, 5:22 PM MT",
+  "sha256": "1660015cf162f632c692c0fc6ed43531eb74e0631969ac7cfb16e61b18b4410b",
+  "bytes": 44497261,
+  "commit": "abc4bd3cf3f58d17c228a54cc63440853341e1f9",
+  "note": "This output carried no record of its own: npm run keep made this one."
+}

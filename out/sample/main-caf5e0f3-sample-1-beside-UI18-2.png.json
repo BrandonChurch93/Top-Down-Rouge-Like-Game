@@ -1,0 +1,74 @@
+{
+  "commit": "abc4bd3cf3f58d17c228a54cc63440853341e1f9",
+  "dirty": false,
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.1.155",
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryGb": 7.8
+  },
+  "node": "v20.20.2",
+  "made": "Dec 10, 2026, 5:19 PM MT",
+  "frame": {
+    "file": "out/work/sample-showing/main-caf5e0f3/views/still1.png",
+    "sha256": "8d7e44bdc5bce13a9c5dd55c23e4d3bc32deeed69fe0c0786f7f36a435d12877",
+    "measures": {
+      "width": 1179,
+      "height": 2556,
+      "luminance": {
+        "mean": 0.2122,
+        "p5": 0.016,
+        "p95": 0.364,
+        "deviation": 0.1059
+      },
+      "colour": {
+        "red": 137.7,
+        "green": 120.2,
+        "blue": 50.6
+      },
+      "dark": 0.1162,
+      "light": 0.0006
+    }
+  },
+  "picture": {
+    "file": "references/approved/Dusk Knight - Approved - UI18-2 - HUD in a run on an upright phone - 941x1672.png",
+    "key": "UI18-2",
+    "sha256": "4d269edc1d00633a8e5f3ffc9c42bab81dabc9e0433903a525f0c55fe122abd2",
+    "measures": {
+      "width": 941,
+      "height": 1672,
+      "luminance": {
+        "mean": 0.1967,
+        "p5": 0.006,
+        "p95": 0.573,
+        "deviation": 0.1859
+      },
+      "colour": {
+        "red": 121,
+        "green": 103.8,
+        "blue": 41
+      },
+      "dark": 0.3785,
+      "light": 0.0063
+    }
+  },
+  "drift": {
+    "luminance": {
+      "mean": 0.0155,
+      "p5": 0.01,
+      "p95": -0.209,
+      "deviation": -0.08
+    },
+    "colour": {
+      "red": 16.7,
+      "green": 16.4,
+      "blue": 9.6
+    },
+    "dark": -0.2623,
+    "light": -0.0057
+  },
+  "sha256": "4a29369e2c6fa057da017e182be05531f7374d1baed042a2380707efeb15a1ea",
+  "browser": "159.0.8154.6"
+}

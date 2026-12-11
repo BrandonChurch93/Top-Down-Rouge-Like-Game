@@ -1,0 +1,8 @@
+{
+  "keptFrom": "out/work/sample-showing/main-caf5e0f3/main-caf5e0f3-sample-cuts-working.jpg",
+  "kept": "Dec 10, 2026, 5:22 PM MT",
+  "sha256": "39b4cb40e9ff30aa7ef0e9a5161da5852dc7127728ed0dd45636ead7df56dec6",
+  "bytes": 541564,
+  "commit": "abc4bd3cf3f58d17c228a54cc63440853341e1f9",
+  "note": "This output carried no record of its own: npm run keep made this one."
+}

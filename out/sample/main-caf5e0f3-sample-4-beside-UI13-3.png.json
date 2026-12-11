@@ -1,0 +1,74 @@
+{
+  "commit": "abc4bd3cf3f58d17c228a54cc63440853341e1f9",
+  "dirty": false,
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.1.155",
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryGb": 7.8
+  },
+  "node": "v20.20.2",
+  "made": "Dec 10, 2026, 5:19 PM MT",
+  "frame": {
+    "file": "out/work/sample-showing/main-caf5e0f3/views/still4.png",
+    "sha256": "7ac7e9a77e5b1ab163c6f4994b691acf79dfc09a1e8fcdb6da7639c9ebca1c17",
+    "measures": {
+      "width": 1179,
+      "height": 2556,
+      "luminance": {
+        "mean": 0.0726,
+        "p5": 0.005,
+        "p95": 0.493,
+        "deviation": 0.1618
+      },
+      "colour": {
+        "red": 63.2,
+        "green": 48.3,
+        "blue": 25.8
+      },
+      "dark": 0.8641,
+      "light": 0.0064
+    }
+  },
+  "picture": {
+    "file": "references/approved/Dusk Knight - Approved - UI13-3 - Chest opening peak for three items - 1672x941.png",
+    "key": "UI13-3",
+    "sha256": "1b433ccb7fa6b44c08775bf19b1a4b318733e24bd2c52c9211cb3ee12166b022",
+    "measures": {
+      "width": 1672,
+      "height": 941,
+      "luminance": {
+        "mean": 0.1289,
+        "p5": 0.005,
+        "p95": 0.674,
+        "deviation": 0.2114
+      },
+      "colour": {
+        "red": 101.7,
+        "green": 68.8,
+        "blue": 23.1
+      },
+      "dark": 0.7195,
+      "light": 0.0205
+    }
+  },
+  "drift": {
+    "luminance": {
+      "mean": -0.0563,
+      "p5": 0,
+      "p95": -0.181,
+      "deviation": -0.0496
+    },
+    "colour": {
+      "red": -38.5,
+      "green": -20.5,
+      "blue": 2.7
+    },
+    "dark": 0.1446,
+    "light": -0.0141
+  },
+  "sha256": "4bf8ade5082bc3db3566f2f30ca088ae6d6e2e6a0967636eb521f45d8d623935",
+  "browser": "159.0.8154.6"
+}

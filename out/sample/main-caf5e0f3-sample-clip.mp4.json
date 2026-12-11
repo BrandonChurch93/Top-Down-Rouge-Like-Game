@@ -1,0 +1,8 @@
+{
+  "keptFrom": "out/work/sample-showing/main-caf5e0f3/views/clip.mp4",
+  "kept": "Dec 10, 2026, 5:22 PM MT",
+  "sha256": "57b5330f3a5e7794c74edfca93e98aa44b60a651f0ee755af435cde82e38799b",
+  "bytes": 44810422,
+  "commit": "abc4bd3cf3f58d17c228a54cc63440853341e1f9",
+  "note": "This output carried no record of its own: npm run keep made this one."
+}
