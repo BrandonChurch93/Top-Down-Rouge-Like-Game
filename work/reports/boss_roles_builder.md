@@ -101,6 +101,37 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: THE RECORD OF O1558 SET RIGHT: IT MOVES TWO JUDGED RIDES OF LA1.5 ON THE CUT OF THE SEVENTH, NOT ONE; THE WIDE RIDE OF SEED 20261203 MOVES AT CHECKPOINT 47 (the landing builder's measure, his mail of 4:08 PM MT, Dec 11, 2026; the lead's br202 (1); written 4:11 PM MT, Dec 11, 2026, clock read)
+
+**What my record said** (the section of O1558 below, part 5): one checkpoint moves, the 42nd of 49 of
+`judged/la1-5-none-seed-20261203-ipad.json` (tick 13,800); the wide rides were named in part 1 as holding
+stuns (seeds 20261202 and 20261205) and not as moving; main's set was said NOT MEASURED.
+
+**What is so, STATED by the landing builder** (MEASURED on his seat, not on mine): at the cut of the
+seventh, a4b1bcea6047c096b69453704b403cc9cf878c50, with my `src/sim/boss/bombardier.ts` (3a5058e5 under
+55a33c3a) both are red, MEASURED by him at 3:40 PM MT on 6dd70212:
+`judged/la1-5-none-seed-20261203-ipad.json` at checkpoint 42 of 49 (step 14,380, world tick 13,800) and
+`judged/la1-5-none-seed-20261203-wide.json` at checkpoint 47 of 71 (step 14,469, world tick 13,849; stored
+2bc11203b7e7d96a, played 0cd9fe1507fac84c). With main c8fa7029's `bombardier.ts` in the place of the cut's,
+that one file alone, `npx vitest run tests/capture/players-ride.test.ts -t "20261203-(ipad|wide)"` is
+exit 0, 5 of 5: both play as stored. The wide rides of seeds 20261202 and 20261205 and the upright one of
+20261202 did NOT move in his run.
+
+**So**: O1558 moves TWO judged rides of LA1.5 of main's set, the iPad ride and the wide ride of seed
+20261203. My record named the first and not the second.
+
+**Why my count missed it** (by reading my own part 5; nothing new run): the probe played the 23 rides of MY
+line's set, which was round D's and not main's (part 5 says so: "MAIN'S SET IS NOT MEASURED"), and 7 of
+its 8 rides of a Bombardier's level were already unequal on that line before the cure, at an earlier
+checkpoint. My part 1 found no stun of its own blast in that set's wide ride of seed 20261203; main's ride
+of that name is another blob and holds one at a checkpoint. A count on a set that is not main's says
+nothing of main's: the figure stood as STATED on my set and was never a word about main's, and the piece
+should have said in its hand-in that the rides of LA1.5 of main's set that reach the fight were UNKNOWN,
+each by name.
+
+Nothing of src, of a test or of the data moves by this section: the record alone. The capture builder
+records the two anew once on a4b1bcea (begun 4:05 PM MT, by the landing builder's mail).
+
 ## J2: O3173, A MOVER BY ITS KIND: AT A RISE AGAIN A ROLE'S REST LEAVES THE GROUND THAT LIES (CALTROPS, POOLS, CLOUDS) AND SPENDS THE REST (the lead's ruling br201 (A) of 2:14 PM MT and br202 (3) of 3:50 PM MT, Dec 11, 2026; the core math builder's failing test d93bc3bc; written 4:02 PM MT, Dec 11, clock read)
 
 THE FAULT, as ruled: after a Rise again a role's `rest` spent EVERY hazard of the boss, the lying caltrops
@@ -636,6 +667,9 @@ such a stun.
   checkpoints, 781 the same and all 8 ends the same; ONE moves: the 42nd of 49 of
   `judged/la1-5-none-seed-20261203-ipad.json` (tick 13,800), which falls inside its one stun. The other
   15 rides hold no Bombardier (src/data/levels.json), so `sayPose` never runs in them.
+- SET RIGHT at 4:11 PM MT, Dec 11 (the section "THE RECORD OF O1558 SET RIGHT" above): on main's set, at the
+  cut of the seventh, TWO rides move, the iPad ride here named and `judged/la1-5-none-seed-20261203-wide.json`
+  at checkpoint 47 of 71 (world tick 13,849), STATED by the landing builder's measure.
 - MAIN'S SET IS NOT MEASURED (this line stands 823 commits behind main 567ee9a4 and its 23 rides are
   other blobs than main's). It rides the movers' round; the stored rides are made anew on the lead's
   join. `src/data/MANIFEST.json` not moved; no data moved.
