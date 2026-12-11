@@ -2,6 +2,70 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 131: the fifty-second sweep, a new pass of the second set (changes no sweep had made): 14 of 47 stood, 3 held (Dec 11, 2026, 2:14 PM MT, clock read)
+
+Head: agent/elites-sweep 1d705f936ee83c6e5964662a242d7410272e6001 (tree 4b7493b6, parent 2c218d0c; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts, +160; no file of src). Pushed and read back at GitHub.
+Free disk 6362 MB.
+
+MEASURED on that head (2:11 PM to 2:12 PM): the fast folder with tests/engine-math.test.ts (real-loop and soak
+files left out) 66 files, 3326 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs --check
+exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak files, the whole npm test,
+the build, tests/lands.
+
+THE SWEEP. Seed 52, 1:37:56 PM to 2:01:54 PM, alone: 47 changes of the second set that no sweep had made (35
+of play.ts, 11 of cards.ts, 1 of reads.ts), 33 caught, 14 stood, none without an end. Caught, by operator:
+"/" to "*" 11 of 14; a "!" dropped after "&&" 7 of 7; " ?? " to " || " 2 of 11; a "!" dropped after "return"
+1 of 1; a " + 1" dropped 2 of 2; ".some(" to ".every(" 4 of 6; a "Math.abs(" dropped 2 of 2; a "!" dropped
+after "||" 3 of 3; "continue;" to "break;" 1 of 1.
+The four files equal to the kept copies by cmp after it, no vitest left running. It used up its pass.
+
+HELD, three, each red with its change and green without (MEASURED 2:10 PM to 2:11 PM, the changed line
+printed with its operator marked before the run):
+- play.ts l.461, `clamped`, the asked radius "clear.toSolid / 2" with "*": "the radius asked: expected 3.26
+  to be 0.815". The gap beside a Mire ring is asked of the field as a circle as wide as the width to a
+  solid, its middle half that width past the rim (ENEMIES-elites.md l.218; the PICK at the head of
+  `clamped`). ./mire-rings.test.ts took the size asked for a ground or a gap alone.
+- play.ts l.1113, `inSight`, "dy / d" with "*": "a wall on the line: expected true to be false". The Warlock
+  with the rider on the diagonal: a wall on the line half way to the rider refuses the card, one as far off
+  beside the line does not. Every bed's rider stood on the ground's x, where dy is nought.
+- cards.ts l.638, `shotLaid`, the shape's "across / 2" with "*": "Crossed Hex-Wands, Elder Briar Witch, act
+  0: expected 0.48 to be 0.12". No ride reads it: play.ts `shaped` (l.507 to l.510) writes a shot's line
+  anew from the disk it flies with. Held as the card's own word: in every card of the 32, plain and veteran,
+  a shot's shape is a capsule of the radius its disk flies with.
+
+CHANGE NOTHING, ten. Each STATED by reading and by the probe of ELITES 126 (no test; the same 128 hashes with
+each as without; the three held and the one named gave the same 128 too, so the probe is no proof by itself):
+- " ?? " to " || ", eight where the left side is a list, a word or a thing that is nought either way: play.ts
+  l.217 `eligibleNear` ("gaitOf(o.body) ?? ''"), l.811 `beginCard` (the second "(bag.shown ?? [])"), l.1274
+  `siteFree` ("(bag.sites ?? [])"); cards.ts l.621 ("unless: m.unless ?? 0"), l.687 ("rest: c.rest ?? 0"),
+  l.689 ("sight: c.sight ?? false"), l.690 ("arrives: c.arrives ?? false"); reads.ts l.132 ("?.class ??
+  null").
+- play.ts l.1663 `crossing`, "t > (b.open ?? b.len)" with "||": the second wand's side of the forty-sixth
+  sweep's row. The fact held there asks both wands (a wand of the Witch shut at its own first place, before
+  the card or in its tell, leaves no glyph): green under the change.
+- play.ts l.745 `tend`, the forgetting's "bag.hz.some(" with ".every(": the two part only where a key of a
+  cast that is not the newest is asked with no mark in the bag (a mark of a landed group is spent on the tick
+  the landing is known). HELD AS A FACT at the foot, green under the change: every card of a hand that holds
+  a group, plain and veteran, has a mark of its own in the bag on the tick it begins; and the Caller's fan,
+  landed, is kept while its cast is the newest and forgotten when her summon begins.
+
+NOT HELD, one, named: cards.ts l.1247, the Blizzard Caller's veteran guard that throws, "second.some(...)"
+with ".every(": the guard of the thirty-first and forty-sixth sweeps' rows; the data as it stands gives it
+nothing to say and no test of my folder can hand it other data.
+
+No fault of the game read in this sweep.
+
+TALLY, sweeps 8 to 52 (ELITES 130's figures and this sweep's): 1,244 changes, 1,018 caught, 2 did not end, 224
+stood: 92 held, 125 change nothing, 7 named and not held; beside them 2 made by hand, held. 1,500 rows.
+
+THE TOOL'S COUNT at seed 53, read on agent/elites-sweep, 52 written into the tool as a pass's end: a new
+pass, of the changes no sweep has made yet: play.ts 9 changes on 8 lines; cards.ts 24 changes on 5 lines;
+reads.ts and way.ts none.
+
+K1's rule of 1:41 PM (every git of a seat without blobs under GIT_NO_LAZY_FETCH=1, the pushes too) is kept
+from this head on: the push of this head and of this record ran under the flag.
+
 ## ELITES 130: the fifty-first sweep, the end of its pass of the second set: 7 of 14 stood, 5 held (Dec 11, 2026, 1:37 PM MT, clock read)
 
 Head: agent/elites-sweep 2c218d0c72c9abe0bb7bd4ef645d8e6b575ec7d6 (tree b606c163, parent db2a6ad7; one file,
