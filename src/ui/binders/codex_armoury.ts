@@ -569,7 +569,7 @@ export function press(view: ArmouryView, control: string): Step<ArmouryView> | n
   if (tab !== null) return tab;
   const section = SECTION_CHIPS[control];
   if (section !== undefined) return { kind: 'stay', view: { ...view, section } };
-  const entry = entries().find((id) => controlOf(`${TILE}${nameOf(id)}`) === control) ?? linkOf(control);
+  const entry = tileEntries().get(control) ?? linkOf(control);
   return entry !== undefined && entry !== null && isMet(view, entry) ? { kind: 'stay', view: { ...view, chosen: entry } } : null;
 }
 /** The three links of a recipe's box, in the order the lists composed them. */
@@ -579,7 +579,29 @@ const LINKS = [0, 1, 2] as const;
  * matching relic and evolved form"; l.523, "link targets"), or null for what is no link.
  */
 export function linkOf(control: string): string | null {
-  const recipes: Recipe[] = [...baseWeapons().map((id): Recipe => ({ kind: 'evolve', id })), ...Object.keys(fusions).map((id): Recipe => ({ kind: 'fuse', id }))];
-  for (const recipe of recipes) for (const at of LINKS) if (controlOf(`${TILE}${recipe.kind} ${recipe.id} link ${at + 1}`) === control) return linksOf(recipe)[at];
-  return null;
+  return linkEntries().get(control) ?? null;
 }
+/**
+ * The entry a control's id opens, made once: the first of the entries (or of the links, in the recipes' order)
+ * that bears the id, as the search it stands for found it. The entries, their names and the recipes are the
+ * data's and do not change while the page stands; a press is asked for every control of a composing where
+ * the page has no save (src/app/core.ts `shut`), and going through every name each time was a fault
+ * (tests/ui/binders/codex_armoury-press-once.test.ts).
+ */
+function once(pairs: () => Iterable<readonly [string, string]>): () => ReadonlyMap<string, string> {
+  let made: Map<string, string> | null = null;
+  return () => {
+    if (made === null) {
+      made = new Map();
+      for (const [control, entry] of pairs()) if (!made.has(control)) made.set(control, entry);
+    }
+    return made;
+  };
+}
+/** The entry of each tile, by the tile's control. */
+const tileEntries = once(() => entries().map((id) => [controlOf(`${TILE}${nameOf(id)}`), id] as const));
+/** The entry each link of a recipe's box leads to, by the link's control. */
+const linkEntries = once(function* links() {
+  const recipes: Recipe[] = [...baseWeapons().map((id): Recipe => ({ kind: 'evolve', id })), ...Object.keys(fusions).map((id): Recipe => ({ kind: 'fuse', id }))];
+  for (const recipe of recipes) for (const at of LINKS) yield [controlOf(`${TILE}${recipe.kind} ${recipe.id} link ${at + 1}`), linksOf(recipe)[at]] as const;
+});
