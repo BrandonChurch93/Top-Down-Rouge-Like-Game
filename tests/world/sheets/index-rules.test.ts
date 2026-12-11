@@ -42,6 +42,9 @@ const FIRST = roster('boar_raider');
 const LATER = roster('ogre_knight');
 const FIRST_LEVEL = `${LAND}.1`;
 const LATER_LEVEL = `${LAND}.2`;
+/** The land's lord, a body of one form, and the level that shows him. */
+const LORD = roster('castellan_vane');
+const LORD_LEVEL = `${LAND}.10`;
 /** A look of the made land's list that no code names a painter for. */
 const PLAIN = 'made_for_the_sweep';
 /** A body of the made land that no level's list names and no code paints: the one line of a group of its own. */
@@ -51,13 +54,13 @@ const cell = (sheet: number) => ({ sheet, x: 0, y: 0, w: 8, h: 8, wL: 1, hL: 1, 
 const sheet = (file: string, more: object = {}) => ({ file, width: 8, height: 8, bytes: 1, sha256: '', ...more });
 const look = (id: string, part: string) => ({ kind: 'enemy', look: id, form: 'regular', part, sets: { walk: [`${part}/one`] } });
 const BYTES = 8 * 8 * 4;
-/** A land of a base and three groups: a body of Level 1, a body first met later and a body no level names, each on a sheet of its own. */
+/** A land of a base and four groups: a body of Level 1, a body first met later, a body no level names and the land's lord, each on a sheet of its own. */
 const land = {
-  packer: 1, pack: 'la1', sheets: [sheet('land-0.webp'), sheet('land-1.webp', { group: 'first' }), sheet('land-2.webp', { group: 'later' }), sheet('land-3.webp', { group: 'alone' })],
-  frames: { 'floor/base': cell(0), 'first/one': cell(1), 'later/one': cell(2), 'alone/one': cell(3) },
-  parts: {}, looks: [look(FIRST, 'first'), look(LATER, 'later'), look(ALONE, 'alone'), { kind: 'prop', look: PLAIN, form: 'regular', part: 'floor', sets: { walk: ['floor/base'] } }],
-  groups: { first: { parts: ['first'], sheets: [1], memoryBytes: BYTES }, later: { parts: ['later'], sheets: [2], memoryBytes: BYTES }, alone: { parts: ['alone'], sheets: [3], memoryBytes: BYTES } },
-  memoryBytes: 4 * BYTES,
+  packer: 1, pack: 'la1', sheets: [sheet('land-0.webp'), sheet('land-1.webp', { group: 'first' }), sheet('land-2.webp', { group: 'later' }), sheet('land-3.webp', { group: 'alone' }), sheet('land-4.webp', { group: 'lord' })],
+  frames: { 'floor/base': cell(0), 'first/one': cell(1), 'later/one': cell(2), 'alone/one': cell(3), 'lord/one': cell(4) },
+  parts: {}, looks: [look(FIRST, 'first'), look(LATER, 'later'), look(ALONE, 'alone'), { ...look(LORD, 'lord'), form: 'boss' }, { kind: 'prop', look: PLAIN, form: 'regular', part: 'floor', sets: { walk: ['floor/base'] } }],
+  groups: { first: { parts: ['first'], sheets: [1], memoryBytes: BYTES }, later: { parts: ['later'], sheets: [2], memoryBytes: BYTES }, alone: { parts: ['alone'], sheets: [3], memoryBytes: BYTES }, lord: { parts: ['lord'], sheets: [4], memoryBytes: BYTES } },
+  memoryBytes: 5 * BYTES,
 };
 const shared = { packer: 1, pack: SHARED, sheets: [sheet('common-0.webp')], frames: { 'kit/one': cell(0) }, parts: {}, looks: [], memoryBytes: BYTES };
 /** The shared pack with the field's pictures: the kit's ten digits and the health mark's three. */
@@ -262,6 +265,31 @@ describe('THE SLOWING CLOCK of a group of one line', () => {
     await settle();
     expect(asksAlone()).toBe(2);
     expect(alone()).toBe(mine);
+  });
+});
+
+describe('THE SLOWING CLOCK of a group whose body has one form (the land\'s lord)', () => {
+  const lord = (): WorldPainter | null => lookFor('enemy', LORD, 'boss');
+  const asksLord = (): number => loaded.filter((src) => src.endsWith('land-4.webp')).length;
+
+  it('named by his level\'s list and not come at the bring: he waits ASK_AGAIN_AFTER sights, never asked every picture, and stands when he comes', async () => {
+    page();
+    const door = install('/d/', [SHARED, 'la1']);
+    await expect(door.enter(FIRST_LEVEL)).resolves.toBe(true);
+    expect(asksLord()).toBe(0);
+    broken.add('land-4');
+    const late = askedLate().length;
+    await expect(door.enter(LORD_LEVEL)).resolves.toBe(true);
+    expect(asksLord()).toBe(1);
+    for (let i = 0; i < ASK_AGAIN_AFTER; i += 1) lord();
+    await settle();
+    expect(asksLord()).toBe(1);
+    broken.clear();
+    lord();
+    await settle();
+    expect(asksLord()).toBe(2);
+    expect(askedLate().length).toBe(late);
+    expect(lord()).not.toBeNull();
   });
 });
 
