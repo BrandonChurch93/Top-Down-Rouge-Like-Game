@@ -519,6 +519,15 @@ function footAir(row: LayoutElement): number | null {
 
 /** The name a hand's file gives the element that lays its open choice beside its rows (the sideways phone at Text 125 and 150: research/round7/compose/look/level_up/RULES.md l.72, l.74). */
 export const PANE = 'card pane';
+/**
+ * The role of the clear thing that takes a press on a pane by name (`handPane`, PICK P5). PICK (no file and no
+ * line names a role for it; the roles that take a press are the kinds of control the plan sizes, src/ui/
+ * compose.ts `takesPress`): the iron button's. game-plan/SOUND.md l.2203, U010, sounds "Iron button, small
+ * button, icon box or tapped row pressed" as one, so a press on the pane is heard as a press on its row is; it
+ * is no icon box (the header's own, never where the focus lands) and no gold button. Nothing of the role is
+ * drawn: the thing has no part. Easiest to undo: this one word.
+ */
+const PANE_PRESSED_AS = 'secondary';
 /** How a card's control is pressed, before its place (src/ui/compose.ts `controlId`: "a card by its place"). */
 const PLACE = 'card:';
 
@@ -595,11 +604,15 @@ const PLACE = 'card:';
  *   (no file says how a pane is pressed): the pane itself is left as the file lays it, no role given it (a
  *   role would draw its plate another way, and every reader that counts a hand's cards by their rows would
  *   count it); one thing is laid after it in the page's elements, in the pane's own place, with no part, no
- *   picture and no words, in the rows' role, pressed as the same place: the id the whole choice has. It bears
- *   the pane's own name, `PANE`: it is the pane under a finger, so every reader that leaves the pane out of
- *   the hand's count leaves it out, and a finger resting on it is a finger on the pane (src/app/core.ts
- *   `handRest`: no sheet over a pane). The pane is the first thing of the name, its press the one after it.
- *   Easiest to undo: the one line that lays it.
+ *   picture and no words, pressed as the same place: the id the whole choice has. It bears the pane's own
+ *   name, `PANE`: it is the pane under a finger, so every reader that leaves the pane out of the hand's count
+ *   leaves it out, and a finger resting on it is a finger on the pane (src/app/core.ts `handRest`: no sheet
+ *   over a pane). It is in a role that takes a press and is NOT the rows' (`PANE_PRESSED_AS`): the file gives
+ *   the pane no role, so it is no row of cards, and every reader of the hand's cards by their rows (the role
+ *   and the name `card ...`: this file's `isCard`, the binder's, the parts' `handCards`) goes on finding the
+ *   file's rows alone. MEASURED Dec 10, 2026, 9:37 PM MT with the press in the rows' role: such readers counted
+ *   one card too many on the sideways phone at Text 125 and 150 (tests/app, 7 cells of 4 files). The pane is
+ *   the first thing of the name, its press the one after it. Easiest to undo: the one line that lays it.
  * Returns the pane, or the whole choice, where it says a card, else null.
  * One line calls it from the hand's binder, after the rows are bound.
  */
@@ -634,7 +647,7 @@ export function handPane(elements: LayoutElement[], cards: readonly (HandCard | 
   const card = at < 0 ? undefined : cards[at];
   if (card === undefined) { pane.hidden = true; return null; }
   // The pane takes a press (PICK P5): one clear thing over it, after it in the file, pressed as the place after the last row shown.
-  if (pane.box !== undefined) elements.splice(elements.indexOf(pane) + 1, 0, { name: PANE, role: 'row', box: [...pane.box], control: `${PLACE}${rows.filter((row) => row.hidden !== true).length}` });
+  if (pane.box !== undefined) elements.splice(elements.indexOf(pane) + 1, 0, { name: PANE, role: PANE_PRESSED_AS, box: [...pane.box], control: `${PLACE}${rows.filter((row) => row.hidden !== true).length}` });
   const tops = kids(pane).filter((k) => k.box !== undefined).map((k) => k.box![Y]!);
   lay(pane, card, tops.length === 0 ? 0 : Math.max(0, Math.min(...tops)));
   pane.name = PANE;
