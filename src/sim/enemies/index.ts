@@ -2281,6 +2281,18 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
   const stood = bodies.map((e) => tick < e.stunUntil);
   const cxs = xs.map((x) => Math.floor(x / cell));
   const cys = ys.map((y) => Math.floor(y / cell));
+  // O2886 (the failing test: tests/sim/enemies/crowd-ends.test.ts, the weapons helper's): a body whose place
+  // is no finite number has no cell, and the walk below over the cells beside an infinite one never ends,
+  // since an infinite number plus one is itself.
+  // PICK (BALANCE-feel.md l.248 names "enemy centres" and no body that stands nowhere; no call of the game
+  // lays one): the tick refuses such a body by a throw that names it, so that the fault is told on the tick
+  // it is made and no run goes on beside a body with no place. To undo: leave the body out of `bodies`
+  // above in place of the throw.
+  for (let i = 0; i < n; i++) {
+    if (Number.isFinite(cxs[i]!) && Number.isFinite(cys[i]!)) continue;
+    const e = bodies[i]!;
+    throw new Error(`enemies.separate: body ${e.id} (${e.body}) stands at no finite place (${xs[i]!}, ${ys[i]!}); the crowd has no cell for it`);
+  }
   const grid = new Map<number, number[]>();
   for (let i = 0; i < n; i++) {
     const key = cxs[i]! * GRID_SPAN + cys[i]!;
