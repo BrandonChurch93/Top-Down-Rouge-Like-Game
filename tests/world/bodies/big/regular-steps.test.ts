@@ -24,6 +24,8 @@ interface Rec {
   window: { name: string; width: number; height: number };
   play: { nth: number; of: number; enemy: number; form: string; tougher: boolean; card: string; spans: string; shownFrozen?: number[] };
   rows: Row[];
+  /** What the strike of the card is and who lays the ice, where the sheet's line gave them (`strikeis=`, `heldby=`). */
+  strikeIs?: string; heldBy?: string;
 }
 const kept = readdirSync('assets-src').filter((p) => existsSync(`assets-src/${p}/proof`)).flatMap((p) => readdirSync(`assets-src/${p}/proof`).filter((f) => RECORD.test(f)).map((f) => ({ part: p, rec: JSON.parse(readFileSync(`assets-src/${p}/proof/${f}`, 'utf8')) as Rec })));
 /** The play's spans as the tool says them: `tell 1 to 5 (5), strike 6 to 9 (4), recover 10 to 12 (3)`. */
@@ -129,6 +131,21 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
       const cells = rec.rows.filter((r) => ['tell', 'strike', 'recover'].includes(r.state)).flatMap((r) => r.cells);
       for (const c of cells) expect(`${part} ${c.step} ${(c.shown ?? []).includes('frozen')}`).toBe(`${part} ${c.step} ${held.has(c.step)}`);
       if (steps.length > 0) expect(cells.filter((c) => held.has(c.step)).length, part).toBeGreaterThan(1);
+    }
+  });
+
+  // FOUND Dec 11, 2026 on the first trial of the Captain's sheet: a named elite plays card on card, so the pictures
+  // after his recovery hold the tell of his NEXT play, and a row made of every step of a state held six steps too many.
+  it('a named elite has such sheets too: the record says what the strike of his card is and who lays his ice, and the rows before and after the play hold no step of it', () => {
+    const elites = kept.filter((k) => k.rec.play.form !== 'regular');
+    expect(elites.map((k) => k.part)).toContain('body-la1-ironclad-captain');
+    for (const { part, rec } of elites) {
+      expect((rec.strikeIs ?? '').length, part).toBeGreaterThan(0);
+      if ((rec.play.shownFrozen ?? []).length > 0) expect((rec.heldBy ?? '').length, part).toBeGreaterThan(0);
+      const spans = spansOf(rec.play.spans), from = spans[0]!.from, to = spans[spans.length - 1]!.to;
+      for (const row of rec.rows.filter((r) => !WHOLE.includes(r.state))) {
+        for (const c of row.cells) expect(c.step < from || c.step > to, `${part} ${row.state} ${c.step}`).toBe(true);
+      }
     }
   });
 });

@@ -4,6 +4,7 @@
   python3 src/world/bodies/big/dev/regular-steps-sheet.py <pictures' folder> <part folder> "<the body's name>"
         "<its card, in words>" "<what the ride is, in words>" "<a line of what is seen>"
         [walk=<n>] [tell=<n>] [strike=<n>] [recover=<n>] [close=<state>:<n>] [cut=<left>,<right>,<up>,<down>] [row=<cells a row>] [name=<a word>]
+        [strikeis=<words>] [heldby=<words>]
 
 <pictures' folder> holds one run of
     node src/world/bodies/big/dev/regular-steps.mjs --replay <ride> --window <name> --look <id> --nth <k> --follow WxH:left:above ...
@@ -11,6 +12,10 @@ with its STEPS.json: a picture a step of ONE enemy through one play of its card,
 `walk=`, `tell=`, `strike=`, `recover=`: a cell every so many steps of that state (walk: the steps before the tell
 and after the recovery, where the rules say no state of a card); the sheet's own where none is given (6, 6, 2, 4).
 `close=strike:3`: that state again with each pixel twice (nearest), a cell every so many steps.
+`strikeis=`: what the strike of THIS card is, in words, for the row's head (`HIS RUN` where none is given: the Ram's).
+`heldby=`: who lays the ice and the pose of THIS body while it is held, for the head's line of a frozen play (a
+regular's where none is given: ice.ts and clip.ts). A body that is no regular (a named elite) is said by its form
+alone, without the regular's words `a plain body`.
 `name=`: a further sheet of one part: the record is regular-steps-sheet-<a word>.json (regular-steps-sheet.json where
 none is given), so that a second sheet of a body does not write over the first's record.
 
@@ -26,7 +31,7 @@ pictures were made of (its sha256). Writes `Dusk Knight - Work In Progress - <wh
 quality 92) and regular-steps-sheet.json (see `name=`) into <part folder>/proof/. Reads no clock and no random number; no number
 of the game is typed.
 """
-import hashlib, json, os, subprocess, sys
+import hashlib, json, os, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', '..'))
@@ -76,6 +81,8 @@ def main():
         sys.exit(__doc__)
     folder, part, body_name, card_words, ride_words, seen = sys.argv[1:7]
     every, close, cut, per_row, slug = dict(EVERY), None, None, 12, ''
+    given = {}   # the words of the card and of the hold, where the line gave them: the record keeps them
+    words_of, held_by = dict(WORDS), 'The ice and the pose of a held body are laid by src/world/bodies/ice.ts and clip.ts; the keys under them are this body\'s.'
     for a in sys.argv[7:]:
         k, _, v = a.partition('=')
         if k in every:
@@ -88,6 +95,12 @@ def main():
             per_row = int(v)
         elif k == 'name':
             slug = v
+        elif k == 'strikeis':
+            words_of['strike'] = f'THE STRIKE: {v} (the rules: `strike`)'
+            given['strikeIs'] = v
+        elif k == 'heldby':
+            held_by = v
+            given['heldBy'] = v
         else:
             sys.exit(f'regular steps sheet: `{a}` is no word of this sheet')
     facts = json.load(open(os.path.join(ROOT, folder, 'STEPS.json')))
@@ -97,9 +110,17 @@ def main():
     for f in frames:
         if sha(os.path.join(ROOT, folder, f['file'])) != f['sha256']:
             sys.exit(f"regular steps sheet: {f['file']} is not the facts' own")
-    first = next(i for i, f in enumerate(frames) if f['state'] is not None)
-    last = max(i for i, f in enumerate(frames) if f['state'] is not None)
-    groups = [('walk in', frames[:first], every['walk'])] + [(s, [f for f in frames if f['state'] == s], every[s]) for s in ('tell', 'strike', 'recover')] + [('walk out', frames[last + 1:], every['walk'])]
+    # THIS play's steps alone make its rows (the facts' `spans`): a body that plays card on card (a named elite) holds
+    # a state of the play before in the lead and of the play after in the tail, and those are no step of this play.
+    span = {m.group(1): (int(m.group(2)), int(m.group(3))) for m in re.finditer(r'(tell|strike|recover) (\d+) to (\d+)', facts['play']['spans'])}
+    mine = lambda f: f['state'] in span and span[f['state']][0] <= f['step'] <= span[f['state']][1]  # noqa: E731
+    first = next(i for i, f in enumerate(frames) if mine(f))
+    last = max(i for i, f in enumerate(frames) if mine(f))
+    groups = [('walk in', frames[:first], every['walk'])] + [(s, [f for f in frames if mine(f) and f['state'] == s], every[s]) for s in ('tell', 'strike', 'recover')] + [('walk out', frames[last + 1:], every['walk'])]
+    if any(f['state'] is not None for f in frames[:first]):
+        words_of['walk in'] = 'BEFORE THIS PLAY (a cell says the state the rules held of him then: of the play before, or none)'
+    if any(f['state'] is not None for f in frames[last + 1:]):
+        words_of['walk out'] = 'AFTER THIS PLAY (a cell says the state the rules held of him then: of the play after, or none)'
 
     def cell(f):
         im = Image.open(os.path.join(ROOT, folder, f['file'])).convert('RGB')
@@ -120,15 +141,15 @@ def main():
     win = facts['window']
     head = [
         'NOT THE BUILD. The dev page of src/world/bodies/big/dev: the game\'s own scene, rules, camera, floor, knight and interface play the ride again; every body is laid by the painter the game gives it, from the item the scene says each step, out of a pack the page made of assets-src. Nothing is laid over a cell. The marks of the ground and the status marks over him are the game\'s, not this sheet\'s.',
-        f"The ride: {ride_words} ({facts['replay']['file']}), played again equal by the rules before a picture. The window `{win['name']}`, {win['width']} by {win['height']} px. Enemy {facts['play']['enemy']} ({facts['play']['form']}{', by the rules A BODY THAT CAME IN ITS TOUGHER FORM' if facts['play']['tougher'] else ', by the rules a plain body'}), play {facts['play']['nth']} of the look's {facts['play']['of']} in the ride: {facts['play']['spans']} (steps of the ride; in brackets how many). Made from {main_words}, the tree {tree[:8]} with this commit's own dev files.",
+        f"The ride: {ride_words} ({facts['replay']['file']}), played again equal by the rules before a picture. The window `{win['name']}`, {win['width']} by {win['height']} px. Enemy {facts['play']['enemy']} ({facts['play']['form']}{', by the rules A BODY THAT CAME IN ITS TOUGHER FORM' if facts['play']['tougher'] else ', by the rules a plain body' if facts['play']['form'] == 'regular' else ''}), play {facts['play']['nth']} of the look's {facts['play']['of']} in the ride: {facts['play']['spans']} (steps of the ride; in brackets how many). Made from {main_words}, the tree {tree[:8]} with this commit's own dev files.",
         f'SEEN (STATED): {seen}',
     ]
     iced = facts['play'].get('shownFrozen') or []
     if iced:
-        head.insert(2, f"BY THE RULES THE BODY IS SHOWN FROZEN (src/sim/contract/types.ts, Enemy.shown) at {len(iced)} steps of this play, {iced[0]} to {iced[-1]}: a cell of such a step says FROZEN after the state's word. The ice and the pose of a held body are laid by src/world/bodies/ice.ts and clip.ts; the keys under them are this body's.")
+        head.insert(2, f"BY THE RULES THE BODY IS SHOWN FROZEN (src/sim/contract/types.ts, Enemy.shown) at {len(iced)} steps of this play, {iced[0]} to {iced[-1]}: a cell of such a step says FROZEN after the state's word. {held_by}")
     head_lines = [(l, i) for i, t in enumerate(head) for l in wrap(probe, t, small, width - 2 * PAD)]
     title = f'DUSK KNIGHT, WORK IN PROGRESS: {body_name}, {card_words} at play, step by step'
-    close_cells = [f for f in frames if f['state'] == close[0]][::close[1]] if close else []
+    close_cells = [f for f in frames if mine(f) and f['state'] == close[0]][::close[1]] if close else []
     n_rows = sum((len(c) + per_row - 1) // per_row for _, c, _, _ in rows)
     n_close = (len(close_cells) + per_close - 1) // per_close
     height = PAD + 34 + len(head_lines) * 19 + 12 + len(rows) * 24 + n_rows * (ch + LABEL + GAP) + (30 + n_close * (ch * TIMES + LABEL + GAP) if close else 0) + PAD
@@ -141,7 +162,7 @@ def main():
         y += 19
     y += 12
     for name, cells, n, of in rows:
-        d.text((PAD, y), f'{WORDS[name]}: {of} steps, a cell every {n}; each pixel once', font=font, fill=INK)
+        d.text((PAD, y), f'{words_of[name]}: {of} steps, a cell every {n}; each pixel once', font=font, fill=INK)
         y += 24
         for i, f in enumerate(cells):
             x = PAD + (i % per_row) * (cw + GAP)
@@ -151,7 +172,7 @@ def main():
             if i % per_row == per_row - 1 or i == len(cells) - 1:
                 y += ch + LABEL + GAP
     if close:
-        d.text((PAD, y), f'{WORDS[close[0]]} AGAIN, a cell every {close[1]} steps; each pixel {TIMES} times (nearest)', font=font, fill=INK)
+        d.text((PAD, y), f'{words_of[close[0]]} AGAIN, a cell every {close[1]} steps; each pixel {TIMES} times (nearest)', font=font, fill=INK)
         y += 30
         for i, f in enumerate(close_cells):
             x = PAD + (i % per_close) * (cw * TIMES + GAP)
@@ -175,6 +196,7 @@ def main():
     record = {'sheet': name, 'bytes': size, 'sha256': sha(out), 'main': main_words, 'tree': tree, 'notTheBuild': True, 'ride': ride_words, 'replay': facts['replay'], 'window': win,
               'look': facts['look'], 'play': facts['play'], 'pack': facts['packs'], 'browser': facts['browser'], 'again': facts['again'], 'every': every, 'close': list(close) if close else None, 'cutPx': cut,
               'rows': [{'state': name, 'steps': of, 'every': n, 'cells': [dict({'step': f['step'], 'sha256': f['sha256']}, **({'shown': f['shown']} if f.get('shown') else {})) for f in cells]} for name, cells, n, of in rows], 'seen': seen}
+    record.update(given)
     with open(os.path.join(ROOT, proof, f"regular-steps-sheet{'-' + slug if slug else ''}.json"), 'w') as f:
         json.dump(record, f, indent=1)
         f.write('\n')

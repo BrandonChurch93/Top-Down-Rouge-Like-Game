@@ -1,0 +1,448 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The baked Ironclad Captain HELD BY ICE IN HIS TELL, sideways phone, his Shield-Wall Rally at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2762x3380.jpg",
+ "bytes": 2430519,
+ "sha256": "2d5f977aafbc0df732b36e9a90087adc1d9944c06cf567325c5bdd719e65328e",
+ "main": "main caf5e0f3",
+ "tree": "30b4d9f9fb414e22a90ea6f34f8d89a286dc05e9",
+ "notTheBuild": true,
+ "ride": "the sixth level of the first land, rider all, seed 20261202, the sideways phone's window, recorded by this seat on Dec 11",
+ "replay": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261202-phone-sideways.json",
+  "sha256": "6a9a25432c63c8d62dedbc6c1a0e82c7eef0cb45a2071ba8e847d5618c5331ec",
+  "steps": 43007,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "phoneSideways",
+  "width": 2556,
+  "height": 1179
+ },
+ "look": "enemy_la1_ironclad_captain",
+ "play": {
+  "nth": 9,
+  "of": 12,
+  "enemy": 2052,
+  "form": "namedElite",
+  "tougher": false,
+  "card": "Shield-Wall Rally, Ironclad Captain",
+  "spans": "tell 30521 to 30596 (76), strike 30597 to 30608 (12), recover 30609 to 30635 (27)",
+  "shownFrozen": [
+   30541,
+   30542,
+   30543,
+   30544,
+   30545,
+   30546,
+   30547,
+   30548,
+   30549,
+   30550,
+   30551,
+   30552,
+   30553,
+   30554,
+   30555,
+   30556,
+   30557,
+   30558,
+   30559,
+   30560,
+   30561,
+   30562,
+   30563
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-sideways.json --window phoneSideways --look enemy_la1_ironclad_captain --nth 9 --every 1 --lead 6 --tail 6 --follow 400x340:200:250 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/capice9",
+ "every": {
+  "walk": 6,
+  "tell": 4,
+  "strike": 2,
+  "recover": 4
+ },
+ "close": [
+  "tell",
+  6
+ ],
+ "cutPx": [
+  110,
+  110,
+  200,
+  30
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 30515,
+     "sha256": "5bfd4c8624e76e6a986626a75a78569c08ee1fdd9a1f01db91d4d734c9f73262",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 76,
+   "every": 4,
+   "cells": [
+    {
+     "step": 30521,
+     "sha256": "1bea2e33535cc68ad42a2112b52a79c695ee525b7f26b925012f8fa69fe42280",
+     "shown": [
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30525,
+     "sha256": "a4b7caeb7e614f64ba448019478ed0b0995d13cf5d06c5ab04d99ed62b3d1887",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30529,
+     "sha256": "4c9f8398515e1235448fae4d616de538bbcd3f35daf72b2c23478a366b5cb77b",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30533,
+     "sha256": "f06754d5c73b750ddaaf6d80c7143e5cda3a320e17f722a5a94dc2185698a175",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30537,
+     "sha256": "e7f5c995dc9cae6a24dec17c39b447362cc833f4941aa7aac412293e48a242e5",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30541,
+     "sha256": "8810244f6deb2bfa87b794097d9fd0b1bc5b8eb6a0192f143d9ea0b02ff07cd6",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30545,
+     "sha256": "e05d39ec06ceeea5cbcf86835b9d29acb1755895b4f6806be36bc5d49396dbb8",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 30549,
+     "sha256": "8bfed2135905253038cf6539f2199245560fa632d379102ac2b0f9c953d9dec0",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 30553,
+     "sha256": "14543609b2825ac892242b3ae1d53cab1c7cade1a3c833365fab36ee5aeea940",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 30557,
+     "sha256": "585da89d5553415e3b620767cfa7e657c345a5555938072b3f54a3926838921d",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 30561,
+     "sha256": "9b21f84f47e15d1a3c44133f12dba48cda169df027c02cb44b7aab874b1447d2",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 30565,
+     "sha256": "606f4066668159e1f56af72283d4085d37130b4bd99fc22188757637526ff875",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 30569,
+     "sha256": "79c44b9014503de522903d3ee17821f8571a9b5eee6f0c49bc7534d7d50aff1b",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 30573,
+     "sha256": "5b31fdaaacc2e6d043be8215feb2f1bfe2c107fba9ff350215688415bb148388",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 30577,
+     "sha256": "343888d6369a3a7292fce24a79c5cccf741c5d484276d758ee0ecf0cf3c468b7",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30581,
+     "sha256": "1b323f8aa15ac928f66f8447bb9e5768cf3f2849233b3f9273078574dd812d07",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30585,
+     "sha256": "935e8b4870bc139b2495cd79fdec5bf107bb86f71a3dd502f1a8975b967d3ce0",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30589,
+     "sha256": "4241ef9bf07332cc7f8a45be7b24e1906d64677b31e4fb78cc00078a59513269",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30593,
+     "sha256": "478b430ba6e6a57fbef26bf23ab33e37e007dfa0c3e7564bd90b52d613cfb632",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 12,
+   "every": 2,
+   "cells": [
+    {
+     "step": 30597,
+     "sha256": "5c800085d24c2d875f1c6ad8c1469068d46c59ad0fd6d878328c431145e2496d",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30599,
+     "sha256": "07e046db9f717fe48d69f80021001b203ca289377ce3d16c1f37f9a5a1312060",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30601,
+     "sha256": "073ae0a7bb91574cc83c818dab6a6789d4bae8347e0e7eb58f899d01b23f4e73",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30603,
+     "sha256": "6dfa7c7b1b3384036e0283faea3bceb8dc9775c7fe20ca98822fb6598c138e9b",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30605,
+     "sha256": "4444428c57697226ec08523c5f02d900cad3beacf7a11e81901bf20b8934b963",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30607,
+     "sha256": "0f8caaa2b3ba86636d533710b78a6a411ba0cbcfc766204301116c9d01ff4118",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 27,
+   "every": 4,
+   "cells": [
+    {
+     "step": 30609,
+     "sha256": "bb4ced9d0778879883a362a77ba0808476435cd7d0863e526802b1bee747dd26",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30613,
+     "sha256": "86c9e2a5bfd2449362ce2026d9bd4945758d7d7681345b704fe2a2abd5a536d5",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30617,
+     "sha256": "d7cfcf75cd0f06e6000bf44e67cf583a902b965e22d4b61a1fe7291f092dd6f1",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30621,
+     "sha256": "5b70ef6facbc25d466c444456a9b983318d6207256a2559e75dfcb9d487b14d6",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30625,
+     "sha256": "12ec5ad5fefbf9392715eb4a4aeb1c848939d6b45539208ab9df054a85422425",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30629,
+     "sha256": "f932c2bcd81fb915f2dec16729b75299cf6e6355eeb8569e00b9c3ce10f1ee84",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30633,
+     "sha256": "a8d21037076783b99de64f03af2368250449cb3d8f421aa1241b02f3c9bd4803",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "walk out",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 30636,
+     "sha256": "29d7e462de4ff1e1d615c1fc563f2262ca63b036b73a76a4ee759cb75a146683",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  }
+ ],
+ "seen": "he stands in the tell of his Rally, shield before him and sword across it, the knight's hits flashing over him (some cells are a hit's whole pale flash). Caught by ice in the middle of the tell, the ice stands round him as a block of pale shards taller than his helm; under it he keeps the key of the tell he stood in and does not move, and his baked edge reads through the ice as a pale line round him. While he is held the game's marks over his head show no chill, and green bursts of the fight go over the block. When the ice ends he stands in the same key at the next cells, a few shards thinning at his feet, and the tell goes on to its end, then the act and the recovery. By the rules (read again by this seat's scratch) he stands on one spot at every step of this play and the tell is not shortened by the ice: its end is put off at every step shown frozen but the first. The ice block and its place are not this seat's; his keys and his edge under it are. His edge baked is a WORKING PICK and no finished look.",
+ "strikeIs": "THE ACT OF THE CARD",
+ "heldBy": "The ice is laid by the scene's own item round the box the elite tells of the key he stands in (src/world/bodies/ice.ts, noteBody; src/world/bodies/big/elite.ts): held, an attack he was in stands still by its own clock and no hit is read; the keys under the ice are this body's, with his baked edge."
+}

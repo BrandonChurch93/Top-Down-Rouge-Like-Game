@@ -1,0 +1,455 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The baked Ironclad Captain HELD BY ICE IN HIS RECOVERY, sideways phone, his Heavy Cleave at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2762x3380.jpg",
+ "bytes": 2378742,
+ "sha256": "8149f3b9c60f441cda7cf4df34726fe14d2a78e2a088b02f04232222f367b973",
+ "main": "main caf5e0f3",
+ "tree": "30b4d9f9fb414e22a90ea6f34f8d89a286dc05e9",
+ "notTheBuild": true,
+ "ride": "the sixth level of the first land, rider all, seed 20261202, the sideways phone's window, recorded by this seat on Dec 11",
+ "replay": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261202-phone-sideways.json",
+  "sha256": "6a9a25432c63c8d62dedbc6c1a0e82c7eef0cb45a2071ba8e847d5618c5331ec",
+  "steps": 43007,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "phoneSideways",
+  "width": 2556,
+  "height": 1179
+ },
+ "look": "enemy_la1_ironclad_captain",
+ "play": {
+  "nth": 11,
+  "of": 12,
+  "enemy": 2052,
+  "form": "namedElite",
+  "tougher": false,
+  "card": "Heavy Cleave, Ironclad Captain",
+  "spans": "tell 30703 to 30750 (48), strike 30751 to 30759 (9), recover 30760 to 30835 (76)",
+  "shownFrozen": [
+   30812,
+   30813,
+   30814,
+   30815,
+   30816,
+   30817,
+   30818,
+   30819,
+   30820,
+   30821,
+   30822,
+   30823,
+   30824,
+   30825,
+   30826,
+   30827,
+   30828,
+   30829,
+   30830,
+   30831,
+   30832,
+   30833,
+   30834
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-sideways.json --window phoneSideways --look enemy_la1_ironclad_captain --nth 11 --every 1 --lead 6 --tail 6 --follow 400x340:200:250 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/capice11",
+ "every": {
+  "walk": 6,
+  "tell": 6,
+  "strike": 2,
+  "recover": 4
+ },
+ "close": [
+  "recover",
+  6
+ ],
+ "cutPx": [
+  110,
+  110,
+  200,
+  30
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 30697,
+     "sha256": "d68126936596b88828f68564ffff3b03087d381fa59aba8c0628ea5837230f3a",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 48,
+   "every": 6,
+   "cells": [
+    {
+     "step": 30703,
+     "sha256": "cabda983b11fc2d3dc6498ed3c003375e74bedac6353204f5493a9af2b7a58ba",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30709,
+     "sha256": "da936c31536de70fe1bf17f2276a336b562615a8e8d1194378dee5dcfdcd3dd3",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30715,
+     "sha256": "c50add32254bc70a3aa83b841dd99f111105ccaed207354c6ecf359bc3abe27b",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30721,
+     "sha256": "c09d681c498f3658722b8967d72b3c5878fbd79ed2fda2f333eab1083fa9d252",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30727,
+     "sha256": "c6c90cf32cf78340f57814b9dca328c356c8d8b8f01e1ff57611b9d98ada6cef",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30733,
+     "sha256": "9cb599f362c0dbff59f2588af203db5b12162f94f6b0a4bad57d194cdb5a491e",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30739,
+     "sha256": "0128cc27944fd68359bb1f43b3dbcb3888d0f91ca934c67006efa9b987b5fb89",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30745,
+     "sha256": "b4d10d6d00d322b2d490fe60431f1d1af7084ca4af5cd7e9e8ab0987bea8f89f",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 9,
+   "every": 2,
+   "cells": [
+    {
+     "step": 30751,
+     "sha256": "fac5ae51b5ffd32f4182f53dd7bb94fd5ca36c1226d93beb52fec2f9f989a252",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30753,
+     "sha256": "82ef9432f4e8352ca0b94cb725762e64ce3e1475b005cbd6b60c405c89d2a659",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30755,
+     "sha256": "73f7c715c8866cd2e8461cc39eb2de08d1b276d0050b47d6a96882dd338bf181",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30757,
+     "sha256": "b9fe8f92d925d940af24cb684150ac757cc892d2d3ece57df3c20718881d6df7",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30759,
+     "sha256": "052cc1797882f5fc55aa569b93cd7f6884ad6eb670423c3c9ee4ad532bc07a91",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 76,
+   "every": 4,
+   "cells": [
+    {
+     "step": 30760,
+     "sha256": "503866b4a17e9272fabcb21b9b00a5a2b6c1114f2871fb65865d9d90e3c43572",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30764,
+     "sha256": "632e59bc2ee4836b38e279cebfed6b142ed3444960b86db08668ff4ebc98da4c",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30768,
+     "sha256": "9fe6182a27ff4282097d02ebb438236a42a2c7e0c2d457bba9df630561009127",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30772,
+     "sha256": "2056ba0b0d1469b809089049133383e98d4ed7b24b09768f53372efe39e83e00",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30776,
+     "sha256": "df88cca26144611c3c9fcf1e8c6f0b73e548474d08ca5a04da857eeb5f7eee0a",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30780,
+     "sha256": "6215aef378d633a9193127be2460564cc1babbaba937c30dfb9c4e9bdbf5e7b6",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30784,
+     "sha256": "200b2ee79789a9db693b3410bf70dc501ea2ec7334cfc036e490026385647aa5",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30788,
+     "sha256": "278e5de52545316ee3d53c3fbe9f2275bbf9aad5c0294c61b54a035d357d235f",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30792,
+     "sha256": "6c6e9283c0ebd8529d5890d76f3444697c71feba03269318f2267f5e3769660e",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30796,
+     "sha256": "12e997e46085bf4510de2ff26fea1117ba912d7b5bbd958392ba17a616a01cfb",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30800,
+     "sha256": "4be31fd6582a1289ea03c8a621faa516a3f45df13fc11e205fa3f18ad5a3cfcf",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30804,
+     "sha256": "15687cc0aa1008dba55c58f7328c2fa7b94705ffc3c59a948d6cff96d5cdf939",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30808,
+     "sha256": "89c0bdc31ee8213e87b1aa377edaefbc1050bc99e799859d16a564e55ee50691",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "smite",
+      "slow"
+     ]
+    },
+    {
+     "step": 30812,
+     "sha256": "3b86de4dbf7bb12c2898efaaee9f088660829b61f5c9d773bc6cd21603958e6f",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 30816,
+     "sha256": "061e9b2410440cd23507f9bdc627e043cf80f7b0d24c112b9f3b4c1580cd9657",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 30820,
+     "sha256": "7b14d4a854eb042acf418ba11d9e5e3772b6244a31394eed6265194c08b38d60",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 30824,
+     "sha256": "b818a693b26a30585024daef5281147989ef913cb45705673947a5ace6959878",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 30828,
+     "sha256": "af421a5c3c2ccc77fcf23b0bad1e2005e85421eb5223b4ed0634a1c3ae69fb21",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 30832,
+     "sha256": "d9f6c10e00c925ef80d77a65f77f1104c197beaf1ce1d8f4d92f0b4ce0ff0a16",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "walk out",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 30836,
+     "sha256": "25f259f2cf29e15b8da550f310907124c066d3186cd3ac8eaa85580fa731c230",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    }
+   ]
+  }
+ ],
+ "seen": "he tells his Cleave with the rider pressed over him, strikes, and stands in the recovery with his sword raised behind him, the knight's hits and their numbers over him. Caught by ice near the recovery's end, the ice stands round him as a block of pale shards taller than his helm; under it he keeps the key of the recovery he stood in and does not move, and his baked edge reads through the ice as a pale line round him. While he is held the game's marks over his head show no chill. When the ice ends he stands one step more in that key, the recovery's last step, and at the step after it he is out of the card, upright with his shield before him, a few shards thinning at his feet; his light line reads weakly there over a pale cloud of the fight. By the rules (read again by this seat's scratch) he stands on one spot at every step of this play and the recovery is not shortened by the ice: its end is put off at every step shown frozen but the first. The ice block and its place are not this seat's; his keys and his edge under it are. His edge baked is a WORKING PICK and no finished look.",
+ "strikeIs": "HIS CLEAVE",
+ "heldBy": "The ice is laid by the scene's own item round the box the elite tells of the key he stands in (src/world/bodies/ice.ts, noteBody; src/world/bodies/big/elite.ts): held, an attack he was in stands still by its own clock and no hit is read; the keys under the ice are this body's, with his baked edge."
+}
