@@ -11,6 +11,18 @@ One head over 30a866cf87c9cd4f0b673b046c72b10a96fdbbe3 (my O2812 hand-in), over 
 the mail. src/data/MANIFEST.json NOT moved; no stored ride moved; public/assets/ui (the pack) NOT moved; the
 layouts' MANIFEST.json (src/ui/layouts/) MOVED twice (main_menu 144 files, land_view 36 files).
 
+### MEASURED ON THIS HEAD'S TREE (Dec 10, 2026)
+- THE WHOLE LIST (/tmp list of the hand-in: tests/app, tests/ui, the kit's, the tools', the cards' and chests' and
+  the others it names): 605 files, 603 passed, 1 failed, 1 skipped; 7163 tests, 7129 passed, 2 failed, 24
+  expected fail, 7 skipped, 1 todo. THE ONE RED was tests/ui/turned-pieces.test.ts (the count of turned elements
+  of the carried files, 4339 held, 5028 met: the lot's three carries); counted anew in a commit of its own and
+  RUN AGAIN ALONE with turned-groups.test.ts: 2 files, 106 passed. The whole list was NOT run a second time.
+- THE GATES after that commit: tsc 0; plan-values --check 0; npm run build 0; carry-layouts --check 0;
+  panel_rules --check 0; frame-faces --check 0; the makers' five checks, parts and parts-screens 0; skips
+  --check 0; tests/world/kit with parts-screens and git-reads: 56 files passed, 426 passed, 15 expected fail,
+  1 skipped.
+- A CLONE'S, not main's: none met in this run.
+
 ### O2838 (CURED): with a ride kept on Main the open tip of a locked STABLE or CODEX draws its lock line
 - RED: floor reader 6's tests/ui/binders/main-tip-beside-card.test.ts (his bf0266f2), laid on my line: 6 failed,
   3 passed of 9 before the cure; 9 of 9 after.
