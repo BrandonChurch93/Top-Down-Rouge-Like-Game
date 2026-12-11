@@ -368,6 +368,13 @@ export interface DrawItem {
    */
   line: true | undefined;
   /**
+   * kind shape: THE SECOND LISTING OF A SHAPE LISTED TWICE (kit/REQUESTS.md R192; src/contracts/world.ts,
+   * WorldItem.over): true on the listing that lies over the bodies and the knight, of a shape whose first
+   * listing lies under them (SHAPES_OVER_TOO). Undefined on the first listing, on a shape listed once and on
+   * every other kind; there is no false.
+   */
+  over: true | undefined;
+  /**
    * kind shape: OUTSIDE THE CAP. True on a shape of a ground look (GROUND_SHAPE_LOOKS) that is NOT laid in
    * the ground looks' one capped layer (view.ts, isGroundLook): the light of the wing sweep (WING_LOOK,
    * below), which the lead's row of Dec 7, 2026, 5:29 AM MT lists "in the layer under the marks, outside
@@ -645,7 +652,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, over: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined,
   };
 }
 
@@ -2162,6 +2169,15 @@ export const PYRE_LOOK = 'pyre_nova';
 export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   [PYRE_LOOK, 'ring'],
 ];
+
+/** R192, the shapes listed twice. RED: the names alone, no row. */
+export const SHAPES_OVER_TOO: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [];
+
+/** True for a weapon's shape of that look and kind that is listed twice (SHAPES_OVER_TOO). */
+export function isShapeOverToo(look: string, shape: string | undefined): boolean {
+  for (const [l, s] of SHAPES_OVER_TOO) if (l === look && s === shape) return true;
+  return false;
+}
 
 /** The Wild Hunt: the look of its shapes, the weapon's id (src/sim/weapons/the_wild_hunt.ts). */
 export const HUNT_LOOK = 'the_wild_hunt';
