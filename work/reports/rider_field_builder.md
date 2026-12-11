@@ -1,3 +1,212 @@
+## Dec 11, 2026, 1:46 PM MT: ROW O1949, A MOVER: A KNIGHT WHO MISSES NOTHING LEAVES THE ROAST HAUNCH LYING (THE LEAD'S RULING OF 8:00 AM, THE KEEPER'S REV 298); THE FAILING TEST FIRST, THE CURE, THE STORED RIDES THAT MOVE
+
+THE HEAD: branch `agent/field-food-whole`, this commit, over 6f30c7fa0f727281f7b815c565c84e3be454770c (the cure;
+tree a6e1d653c78f2d257d1565756f46bd5eccd33fd8), over 0f3f5efcb20b5d4e94184f26f3e48240d93331c2 (the failing
+test), over `agent/field-ledger-ride` ec1f4070bedec8db4031d236023c4728a3ec7ec2 (the entry below), on main
+caf5e0f39584da7758476ae93e2bed3e05424660. Nothing of main merged or fetched.
+src/data/MANIFEST.json: NOT moved. THE STORED RIDES MOVE (below): this is a mover, for a round of movers.
+
+THE RULING, the lead's and no pick of mine (his pm269 of Dec 11, 8:00 AM MT, as the keeper's list holds it at rev
+298, row O1949): "RULED YES on the plans own line (GAME-PLAN-systems.md l.132: pickups stay on the ground until
+taken and never time out, so a heal can be saved for later): a knight who misses nothing leaves the Roast Haunch
+lying; the field builders, a failing test first; a MOVER, named to me and laid in a round of movers".
+AS BUILT BEFORE: every pickup in his touch was taken whatever his health; a whole knight's haunch healed nothing
+and was gone (src/sim/field/index.ts, `usePickup` and `collect`).
+
+THE FAILING TEST FIRST, 0f3f5efc: tests/sim/field/food-whole.test.ts, 8 clauses; on the field as built 6 failed
+(1, 2, 4, 6, 7, 8), 2 passed (3 and 5, the controls). With the three clauses the cure's commit adds (9; 10
+twice) the file is 8 failed, 3 passed on the field as built, and 11 of 11 on the cure.
+
+THE CURE, 6f30c7fa (src/sim/field/index.ts, 26 lines in, 9 out):
+- `usePickup` says whether the pickup was taken. The haunch is taken where the rider's own `heal` gave health
+  back (the contract, src/sim/contract/modules.ts: "heal by an amount; gives what was healed"), left where it
+  gave none. The Horn, the Keg and the Phial are taken as ever.
+- `collect`: all in his touch but the haunch leave the list before any does its work, as ever; a haunch leaves
+  the list at its own turn and only if it is taken. One left lying is not told (no `pickupCollected`, so no
+  sound and no mark of a pickup), keeps its id, its place and its order in the list, and its place under
+  `food_field_cap`.
+
+THE ELEVEN CLAUSES (GAME-PLAN-systems.md l.132; BALANCE-build.md l.122):
+1. Whole, he stands on a haunch for the wait between two foods (`food_every_s`): it lies where it lay, the same
+   thing, and nothing is told taken or healed.
+2. The haunch he left is his on the tick he misses health: taken once, told once, `food_heal` given back.
+3. One who misses less than `food_heal` takes it and is whole: it gives what he misses and no more.
+4. Two haunches in his touch and less than `food_heal` missing: the older is his, the newer lies, then and after.
+5. Two haunches and more than `food_heal` missing: both are his on the one tick.
+6. Whole, he takes all else in his touch as before (a gem, a coin, the Horn, the Keg, the Phial); the haunch
+   alone lies.
+7. The haunches he left keep their order and their places under `food_field_cap`: the limit stays full and one
+   more is not laid.
+8. A save between leaving it and taking it keeps the haunch: the copy's knight, hurt, takes it as the first would.
+9. One who misses less than one point of health misses something: the haunch is his and gives him that.
+10. (twice: the Keg newer, and older, than every haunch) Whole, on a full limit of haunches and a Keg: a carrier
+    of food the Keg fells lays none; the limit holds through the Keg's work.
+My own tests/sim/field/first-ten.test.ts, clause (1), TURNED (it rode a whole knight over a pickup of every kind
+and asked each gone): he now comes missing `food_heal`, the haunch is his with the rest, and he is whole after.
+No test of another owner is touched.
+
+MY READINGS INSIDE THE PIECE (rule 24 (1); no line of the plan is bent by them, each is one line to undo):
+- "Misses nothing" is read to the letter: he who misses any health, under a point too, takes the haunch (clause
+  9). Why: the ruling's word and the plan's "of missing health"; a floor of one point would be a number of the
+  game the plan does not hold. To undo: the `> 0` in `usePickup`.
+- A haunch in his touch counts under `food_field_cap` while a Keg beside it does its work, whether its own turn
+  came before the Keg's or comes after (clause 10). Before the cure every pickup in his touch was out of the
+  list while any did its work; for a haunch left lying that would let a carrier's food fall over the limit
+  (the first form of my cure did: the cut "put back after" in the table below). The one place this differs for a HURT knight from the build
+  before: a Keg older than a haunch in the same touch on the same tick, a carrier of food in view, the limit
+  full: the carrier's food is now not laid where it was (the haunch still lay when the Keg went off).
+
+### WHAT A PLAYER SEES
+
+- At full health he rides over a Roast Haunch and it stays where it is: no sound, no flash, nothing taken. It
+  waits for him. Before, it vanished and gave him nothing.
+- The moment he is hurt, by any amount, the haunch under him or the next he touches is eaten: up to `food_heal`
+  (30) of the health he misses, never over his full health, with the sound and the mark it always had.
+- Two under him and a small wound: he eats one, the older, and the other stays.
+- The haunches he leaves count toward the three that may lie or stand at once (`food_field_cap`): a knight who
+  is never hurt will see up to three wait on the field and no fourth appear until he eats one. They do not
+  time out.
+- The Horn, the Keg and the Phial, the gems, the gold and the chests are as they were: taken at his touch.
+NOT JUDGED HERE (the lead's and Brandon's): whether a saved haunch far behind him should move (the food barrel
+before Brandon, my pick there unchanged); how the knight is shown that a haunch waits (no mark is built).
+
+### MEASURED
+
+Each run alone on this machine, niced, but where said.
+- RED FIRST: 0f3f5efc, the file alone on the field as built: 6 failed, 2 passed of 8 (/tmp/o-box/o1949/red.log).
+  The final file on the field as built (the cure's file put aside by hand and put back): 8 failed, 3 passed of 11.
+- THE CUTS of the cure (/tmp/o-box/sw/o1949.mjs, log /tmp/o-box/o1949/cuts.log; against food-whole, first-ten,
+  pickups and ground of tests/sim/field, 82 tests), 11:26:41 to 11:27:27 AM: 12 of 12 red.
+  | cut | reds |
+  |---|---|
+  | the haunch is taken whatever he misses (as built before) | 8 |
+  | the haunch heals and is never taken | 9 |
+  | a haunch left is told taken all the same | 5 |
+  | a haunch left is gone from the list, untold | 8 |
+  | a haunch taken stays in the list | 9 |
+  | a haunch taken takes every haunch out of the list | 2 |
+  | he leaves it where he misses less than one point | 1 (clause 9) |
+  | he leaves it where he misses less than `food_heal` | 4 |
+  | all in his touch leave the list up front, a haunch left is put back after (my cure's first form) | 2 (clause 10, both) |
+  | of those in his touch the newest is tried first | 1 (clause 4) |
+  | the Horn, the Keg and the Phial stay in the list as the haunch does | 11 |
+  | a whole knight leaves the Keg too | 7 |
+- THE GATE (/tmp/o-box/g78.sh) on 6f30c7fa, 11:27:44 to 11:42:27 AM: plan-values exit 0; tsc exit 0; vitest of
+  tests/sim/field, tests/sim/rider, tests/no-clock.test.ts, tests/engine-math.test.ts and the three of
+  tests/tools: 148 files, 2,845 passed, 0 failed, 0 skipped, 1 expected fail (822.2 s); skips --check PASS;
+  picks --check exit 1 (as on every branch); `npm run build` exit 0.
+- THE STORED RIDES (`node tools/replay.mjs`, each run alone but for reads of GitHub and mail), 23 of them:
+  on the tree under the cure (ec1f4070's field), 11:11:29 to 11:25:17 AM: 16 of 23 equal. The seven that differ
+  there are not O1949's: replays/la1-5-all-seed-0, replays/la7-5-all-seed-0, judged/la1-1-none-seed-20261202-phone-upright,
+  judged/la1-10-all-seed-20261203-ipad, judged/la1-5-none-seed-20261202-phone-upright,
+  judged/la1-5-none-seed-20261202-wide, judged/la1-5-none-seed-20261206-phone-upright (the line under this one
+  moves them: the boss's chest, the entry of Dec 10).
+  On the cure as committed (6f30c7fa), 11:46:57 AM to 12:00:26 PM: 10 of 23 equal. THE SIX THAT O1949 MOVES, all
+  of LA1.1: replays/la1-1-all-seed-0, replays/la1-1-none-seed-0, judged/la1-1-none-seed-20261202-ipad,
+  judged/la1-1-none-seed-20261202-phone-sideways, judged/la1-1-none-seed-20261202-wide,
+  judged/la1-1-none-seed-20261203-wide. The first form of the cure (10:57:35 to 11:10:56 AM) moved the same six.
+  None is recorded anew by me: the stored rides are not mine.
+- WIDER, tests of other owners on 6f30c7fa (none touched):
+  - tests/data/*in-play* (25 files), tests/sound, tests/bots/policy.test.ts, tests/sim/contract, 12:01:37 to
+    12:12:55 PM: 178 files, 177 passed, 1 failed; 1,655 tests passed, 1 failed. THE ONE RED IS THE SEAT'S, not the
+    cure's: tests/data/weapon-mark-colour-in-play.test.ts, "ENOENT ... assets-src/fx-bell/pieces/bolt.png" (my
+    clone holds no pictures of assets-src). In it green: tests/data/food-in-play.test.ts,
+    first-level-end-in-play, first-level-defeat-in-play, three-fight-level-in-play, knight-ranks-in-play.
+  - tests/sim/integration WHOLE, 12:49:04 to 1:30:45 PM: 121 files, 120 passed, 1 failed; 1,844 tests passed,
+    1 failed, 7 expected fail, 37 skipped, 4 todo. THE ONE RED IS NOT O1949'S; IT IS MY BULWARK CURE'S (below).
+    (A first run of it was killed by me at 12:38:58 PM, 36 files done and green, for the lift's piece.)
+  - tests/scenes/level WHOLE, 1:30:45 to 1:40:51 PM: 254 files, 254 passed; 1,358 tests passed, 1 expected fail,
+    3 skipped.
+- The trailer check over caf5e0f3..HEAD: 48 (this one counted) commits, 0 without the trailer.
+
+### NOT RUN
+
+- `npm test` whole (tests/lands, tests/world, tests/app, tests/ui, tests/packs, tests/page, tests/capture,
+  tests/doorways, tests/core, the rest of tests/data and tests/bots); `npm run bots`; the play proof.
+- The stored rides are not recorded anew, and no test that holds them is run with new records.
+- The food-held line (`agent/rider-food-held` c8ac5f1d, gone to the seventh round as 7e8c10bb) is not under
+  this head and was not run with the cure: both touch the food of src/sim/field/index.ts. UNKNOWN whether the
+  join closes with no knot.
+- Nothing of this head is run over main 567ee9a4 (not fetched, by the lead's and the prober's word).
+
+### UNKNOWN
+
+- Which tests of tests/lands a whole knight's haunch moves: not run.
+- Whether the six stored rides differ at a checkpoint a judge looks at, or only after: the replay tool says
+  "not equal", I did not read where.
+
+### A RED FOUND BESIDE IT, NOT O1949'S: THE HOUNDMASTER'S WITHDRAWAL RIDE UNDER MY BULWARK CURE (5ec7cfdb, ROWS O2717 AND O2720, HANDED IN AS 5e1723f0)
+
+tests/sim/integration/houndmaster-withdrawal-ride.test.ts l.278 (the contract builder's file, blob 7d362955 on my
+line; main 567ee9a4 holds another, c0c8e35b, READ by gh): "Houndmaster's withdrawal at the first warning of LA1.6
+beside a knight who stands, seed 20261203 > the ride is whole: the warning met him alive in the part of the card
+named for the ride": `expect(watcher.before?.card).toBe(cut)`: expected null to be 'Chain-Collar Lash, Houndmaster'.
+1 failed, 19 passed of 20. MEASURED, the file by itself:
+- on 6f30c7fa: 1 failed, 19 passed (in the whole run above);
+- with the field of ec1f4070 (O1949's cure taken out by hand, put back after), 1:41:02 to 1:42:03 PM: the same
+  1 failed, 19 passed. So it is not O1949's;
+- with the rider of main caf5e0f3 (src/sim/rider/index.ts and words.ts; the Bulwark's cure out), 1:42 to 1:43 PM:
+  20 of 20;
+- with the field of main caf5e0f3 (the chest's cure out) and my rider, 1:43 to 1:44 PM: 1 failed, 19 passed.
+So the rider of 5ec7cfdb ("a hit the shield turns is a landed hit of 0") moves that seeded ride: the warning no
+more meets the Houndmaster in a lash. The clause is the file's own witness of what the ride met (its header: "the
+one red was the first clause below, which says what the ride met"); the clauses of the rule are green (19).
+MY MISS, named: the hand-in of 5e1723f0 (the entry of Dec 10, 5:26 PM, NOT RUN) said the Houndmaster's rides "have
+not met the chest and the Bulwark on my machine" and promised a run g45 after it; no entry of this record holds
+what g45 found. UNKNOWN whether main's present file (c0c8e35b) is red under 5ec7cfdb: not run.
+Mailed to the contract builder and the lead with this hand-in. I turn nothing of his file.
+
+### BESIDE THIS PIECE, SINCE THE ENTRY BELOW (each in a line; the mails hold the rest)
+
+- THE LIFT'S MEASURE OVER THE RULED TILT OF A STICK (fault 49, row O3153; the lead's rf71): ONE head
+  971441171da893b25c66bdee21152a367ae5f5b3 on `agent/rider-lift-ruled`, one commit over the third screens helper's
+  cd49ef704adb0b46300c1a832e0188eb6747c7c0, tests/sim/rider/lift-measure.test.ts alone; taken by the lead (rf73,
+  1:12 PM). NOT ON THIS LINE: the file here stands as main holds it, and is green on the reader of this line.
+  MEASURED in a scratch clone of cd49ef70 (depth 1, a narrow checkout: src, tests, bots, tools, config, the code
+  of pipeline and assets-src): with main's file 5 passed, 2 failed of 7 (clauses 2 and 5); on 97144117 7 of 7
+  (12:44 PM); tsc --noEmit exit 0. Clause (2) turned (it held "the stick tells nothing under gamepad_deadzone");
+  (3) stands, comments only; (5) turned (the hair of "facing back" is each swing's own; its last line reads the
+  lean). Five cuts of src/app/inputs/stick-tilt.ts against the file: 4 red (the tilt cut and not scaled: clause
+  2; no dead zone: 2 and 5; a dead zone wider by 0.02: the file does not load, a throw in the scripts' ride; the
+  whole tilt past the edge: 2 and 3), 1 GREEN (rounded to the nearest and not up: the file does not hold the
+  ruling's clause (d); said to the screens helper as his to hold).
+  THE TABLE, as built (T), over 30 degrees: controller, 4,032 lifts: from the way he held 216 on the ruled
+  reader against 204 on this line's reader, from the way he rode 219 against 276; touch, 4,800 lifts: 72 and 72
+  from the way he rode, 41 against 38 from the way he held; the most on touch 58.6 degrees against 44.1. The
+  unbuilt rule W on a controller: 922 lifts over 30 degrees against 2,298 (a finding, sent on by the lead).
+  MY READING (rule 24 (1)): clause (5)'s red was the reckoning and no thing a player meets. Why: the red stood in
+  the sum of what stood BEFORE T, at the grid's rounding of a swing told as a small tilt; as built the counts
+  move by twelve lifts of 4,032, scripts whose lean falls on the dead zone's edge itself (STATED: read from the
+  rule, the twelve not listed one by one).
+  NOT RUN over that head: the whole list, the build, tests/sim/rider whole, any ride.
+- MY DISK, a fault of mine: the first push from that scratch clone began to fetch every blob (one tmp_pack of
+  5.8 GB; free fell from 11,459 to 5,570 MB). Killed by me; that one tmp_pack file of the scratch clone removed,
+  nothing else; free 11,301 MB after. My own clone was not touched. The push went through under
+  GIT_NO_LAZY_FETCH=1 after a fetch of the line's tip (depth 1) and of six blobs by id. The prober's rule of
+  1:41 PM (the flag before every git of a clone without blobs; the other side's tip fetched before a push; his yes
+  before a tmp_pack is removed) came after it and binds me from now.
+- The first turn of the same file, for the screens helper's unruled reader (his ask of 10:45 AM, my YES and a
+  patch at 10:54 AM): WITHDRAWN at 12:02 PM by the lead's rf71; never committed on a head of mine. A figure of
+  that mail, "a swing of 0.20", was STATED, not measured.
+- LENT to the enemies' builder, 11:02 AM (his head agent/enemies-tier, rows O35 and O2004, BALANCE.md l.958): one
+  line of src/sim/rider/index.ts (the touch's raw times `tier2_dmg` for a tougher body) and one of
+  src/sim/field/index.ts (a gem's experience times `tier2_xp`). His to build, red first; he runs tests/sim/rider
+  and tests/sim/field whole and a red there comes to me. Not on this line.
+- NO to floor reader 9, who asked to write O1949's failing test (10:38 AM): I held it.
+- THE RED OF THE SIXTH ROUND, shield-shove-ride l.310 (the landing builder, 11:39 AM): O2842's known witness
+  (the entry of Dec 11, 2:26 AM on `agent/rider-held-strike`, point 4). MEASURED again on de0e8469 itself, alone,
+  11:43:34 to 11:45:48 AM: exit 1, 54 passed, 1 failed, 4 expected fail. Its turn is the contract builder's
+  bbc4c6cd; the lead keeps de0e8469 in the round with that turn drawn over the cut (rf71). MY MISS: I named the
+  pair in that record and not again when the head was called for the round.
+- THE LEAD'S QUESTION of 11:57 AM (the ledger head ec1f4070 shows four files of src against main): answered
+  12:02 PM. They are the line under it, `agent/rider-field-rows` 5e1723f0 (O2714, O2717, O2720), not the ledger
+  piece; "tests alone" in my mail was the piece, not the head. The same holds for this head.
+- ROW O3164 (the lead's rf72, the keeper's mail of 12:42 PM): the revive prompt's guard is to be the greater of
+  the data's `card_input_delay_s` and the player's row Card input delay. Nothing built: it waits on the cure of
+  O3146 and on floor reader 7's failing test; then the cure is mine.
+- TWO STAMPS WRITTEN WITHOUT READING THE CLOCK, said as the rule asks: my mail to floor reader 9 ("10:38 AM") and
+  one to the screens helper ("10:50 AM"). Every stamp since is read.
+
 ## Dec 11, 2026, 10:51 AM MT: THE GROUND'S LEDGER, ON THE REAL LOOP: SIX RIDES OF THE FIRST LEVEL, EVERY GEM AND EVERY COIN FOLLOWED FROM THE BODY THAT FELL TO HIS EXPERIENCE AND HIS PURSE (RULE 24 (6), MY OWN PIECE, OUT OF ROWS); TESTS ALONE
 
 THE HEAD: branch `agent/field-ledger-ride`, this commit, over 283ca24331c3311373adf1573ebb9898087c54be (the
