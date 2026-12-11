@@ -1,3 +1,23 @@
+## Dec 11, 2026, 3:59 AM MT: ROW O3062 (THE KEEPER'S NUMBER FOR THE CUTS OF MY CURES SINCE BATCH X), ON THIS LINE: THE CUTS OF THE SECOND SNARE'S TEST: 5 CUTS, 5 RED; NOTHING BUILT
+
+The row's other entries stand on `agent/rider-gem-flies` (f58a1e0a1fd09effc31c67b041e74e39d9b3b269: a fifth clause
+of gem-flies-held.test.ts for the second unmarked pick of R235, and the cuts of the tests of O2452 and of the one
+clause of O1940, 11 cuts, none free). The second snare's test (tests/sim/rider/second-snare-ride.test.ts, 5 tests,
+a second clause of O1940, Dec 10, 9:33 AM MT) is a file of this line alone, so its cuts are ridden here, on the
+tree of 1a316cbf. Probe as before (/tmp/o-box/sw/mut.mjs, list snare.mjs, not committed), niced, alone,
+`src clean: true` at the end. No file moved; this commit is the record alone.
+
+5 cuts of the let-go in src/sim/rider/index.ts, 3:53:49 to 3:58:24 AM MT, each against the file:
+- s1 (the let-go keeps no older way): red 2 of 5. s2 (it reads one sample too young): red 2. s3 (one sample too
+  old, which the memory does not hold, so nothing is kept): red 2. s4 (the direction told is not written on the
+  step he lets go): red 2. s5 (the kept way of one axis alone): red 3.
+- The two red each time are the clauses of rule 2 with the plan's l.92 and of l.134 on the kept way; under s5 the
+  red control is red with them.
+SO: nothing free, nothing built. With these the row holds 63 cuts.
+
+NOT RUN: the whole `npm test`, tests/sim/rider whole on this line, tests/lands, the stored rides, the play proof.
+UNKNOWN: nothing.
+
 ## Dec 11, 2026, 3:16 AM MT: THE CUTS OF THE CHEST'S AND THE BULWARK'S CURES (O2714, O2717, O2720): 18 CUTS; ONE LINE OF THE CHEST'S WAIT WAS HELD BY NO TEST AND IS HELD NOW; TESTS ALONE
 
 THE HEAD: branch `agent/rider-field-rows`, this commit, over d7fd4526591eff1d3dd3e63743c009c93d79a800 (the one head
