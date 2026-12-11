@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3975 carried files, 159915 pieces listed, 159915 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 4095 carried files, 165555 pieces listed, 165555 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,10 +20,10 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | evolve_fuse_choice | 48 | 1975 of 1975 | 0 | 0 | every listed piece painted | - |
 | evolution | 48 | 3021 of 3021 | 0 | 0 | every listed piece painted | - |
 | fusion | 48 | 3566 of 3566 | 0 | 0 | every listed piece painted | - |
-| pause | 24 | 991 of 991 | 0 | 0 | every listed piece painted | - |
-| leave_prompt | 12 | 704 of 704 | 0 | 0 | every listed piece painted | - |
-| end_run_confirm | 12 | 694 of 694 | 0 | 0 | every listed piece painted | - |
-| restart_confirm | 12 | 697 of 697 | 0 | 0 | every listed piece painted | - |
+| pause | 72 | 2829 of 2829 | 0 | 0 | every listed piece painted | - |
+| leave_prompt | 36 | 1984 of 1984 | 0 | 0 | every listed piece painted | - |
+| end_run_confirm | 36 | 1952 of 1952 | 0 | 0 | every listed piece painted | - |
+| restart_confirm | 36 | 1961 of 1961 | 0 | 0 | every listed piece painted | - |
 | revive_prompt | 12 | 450 of 450 | 0 | 0 | every listed piece painted | - |
 | post_revive | 12 | 378 of 378 | 0 | 0 | every listed piece painted | - |
 | controller_lost | 24 | 1405 of 1405 | 0 | 0 | every listed piece painted | - |

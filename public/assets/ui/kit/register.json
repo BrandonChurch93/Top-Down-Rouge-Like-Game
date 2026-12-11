@@ -842,7 +842,11 @@
       ],
       "from": "assets-src/ui-kit/original/redraw/banner.save.plate.png",
       "asked_by": [
+        "pause",
+        "end_run_confirm",
+        "leave_prompt",
         "main_menu",
+        "restart_confirm",
         "save_notices",
         "settings",
         "title"
@@ -1911,7 +1915,8 @@
       },
       "default_state": "iron",
       "asked_by": [
-        "chest"
+        "chest",
+        "pause"
       ],
       "hold": "run"
     },
@@ -5569,8 +5574,12 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/icon.warning.png",
       "asked_by": [
+        "pause",
+        "end_run_confirm",
         "import_save",
+        "leave_prompt",
         "main_menu",
+        "restart_confirm",
         "resume_panel",
         "save_notices",
         "settings",
