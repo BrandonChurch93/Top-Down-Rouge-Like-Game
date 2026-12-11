@@ -7,7 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import { firstHit, fliersSolids, LAID_STATUSES, leftOf, passerOf, SHOWN_STATUSES, solidsOf, stopsGround, wayForward } from '../contract/index';
+import { committedNow, firstHit, fliersSolids, LAID_STATUSES, leftOf, passerOf, SHOWN_STATUSES, solidsOf, stopsGround, wayForward } from '../contract/index';
 import type {
   AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, Solid, SolidHit, State, Tick, Vec,
   WeaponBeat, WeaponShape,
@@ -1177,18 +1177,15 @@ export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number
 }
 
 /**
- * True while a hard body has a committed hostile tell or strike (LR67, BALANCE-build.md l.96): a hazard of
- * its own that is in its tell or live (the lead's ruling, Dec 2, 2026, 7:44 PM MT).
- */
-function committed(state: State, e: Enemy): boolean {
-  return state.hazards.some((h) => h.ownerId === e.id && h.owner === e.owner && (h.phase === 'tell' || h.phase === 'live'));
-}
-
-/**
  * Freeze. The body stops (stunUntil); its Chill is consumed; immunity follows the thaw. An elite, a giant
  * and a boss take it for boss_freeze_resistance of its length. A giant or a boss hard-freezes only with no
- * committed tell or strike (LR67); with one it takes the substituted slow (hard_body_control_slow) for the
- * resisted length, and the immunity all the same.
+ * committed tell or strike (LR67, BALANCE-build.md l.96); with one it takes the substituted slow
+ * (hard_body_control_slow) for the resisted length, and the immunity all the same.
+ * WHETHER IT IS COMMITTED is the fight's word (the lead's ruling ct77 (3) of Dec 10, 2026, 5:43 PM MT: "A
+ * WINDUP IS COMMITTED"), asked by the contract's one way to it, `committedNow` of src/sim/contract/state.ts:
+ * the fight's yes or no where the fight speaks (BossModule.committed), and where it says nothing the hazards
+ * of the body's own in their tell or live (the lead's ruling of Dec 2, 2026, 7:44 PM MT). The frame keeps no
+ * reading of its own.
  */
 export function freeze(f: Clock, e: Enemy, control?: Control): void {
   // No hold is laid on a part that is a thing (the lead's order of Dec 4, 2026, 12:57 PM MT; `thing`).
@@ -1200,7 +1197,7 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
   s.chill = [];
   delete s.chillShare;
   s.freezeImmuneUntil = until + f.ctx.ticks(num('status_freeze_immunity_s'));
-  if (hardBody(e) && committed(f.state, e)) {
+  if (hardBody(e) && committedNow(f.state, f.ctx, e)) {
     slow(f, e, num('hard_body_control_slow'), until);
     return;
   }
