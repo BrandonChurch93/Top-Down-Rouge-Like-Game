@@ -48,7 +48,7 @@ RUNS ON THIS HEAD (niced, one at a time).
   -muster-figures, -guard-at, -place, warlord.test.ts, -la2 to -la7, -la2-lane-box, -la4-marks-free,
   -la7-ride), my own of the helpers' entry (giant-call-seam, giant-marks-free, giant.test.ts,
   bombardier-calls, holed-helpers, beat-helpers-marks, entry-call, warlord-guards-keep, -turns, -way-out,
-  warlord-muster-mark, -muster-row, warlord-stored-rides, land-rule-stored) and four of other hands that
+  warlord-muster-mark, -muster-row, warlord-stored-rides, land-rule-stored) this record's own test, and five of other hands that
   read the entry (tests/lands/la8/helper-files-ride, tests/lands/la8/called-marks-ride,
   tests/lands/la7/giant-rings, tests/sim/enemies/formation.giant-call, tests/sim/enemies/told-blows):
   651 passed, 3 skipped, 1 todo, 2 FAILED. THE 2 ARE NOT THIS CURE'S: the two EXPECTED FAIL D8 rows of
