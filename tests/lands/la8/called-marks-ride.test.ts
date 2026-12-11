@@ -26,16 +26,29 @@
 // farther from the mark than the body's own radius. The steps after, where a first has walked off its mark
 // and the others come in by it, are not held here. To undo: the one test of `empty` below.
 //
-// THE FORM: the fight itself is ridden on the real loop by the hand of ./hand.ts, on both bed seeds, to the
-// step of its first call's birth and no farther. No number of the game is typed here: the level is the
-// land's first that holds a fight of the card, by the data.
+// ONE TEST MORE (the lead's order of Dec 11, 2026, 2:14 PM MT, on the keeper's row O2655, which he closed on
+// the reading above: "ONE TEST MORE from you, a row only if it is red: after the last body of a file has
+// entered, its mark is told no longer"). A FILE here is what the land's rule made of the born
+// (src/sim/enemies/formation.ts, `called`: the bodies that carry one file word, FILE_KEY; a helper it left
+// plain is a file of one), and ITS MARK is the mark told at the birth that a body of it stands on.
+// PICK (the order names "entered" and no measure of it): the weakest reading, the latest step that can be
+// called the entry: a body has entered once its whole circle stands inside the ring wall, and a file once
+// every body left of it has; from that step on the test asks that the file's mark is told on no step. A
+// file whose bodies are all gone before they entered is held to nothing. To undo: the measure of `inside`
+// below.
+// The ride goes on from the birth until the fight tells another call (another key, by its ticks, or other
+// Acolytes born), the fight ends, or the hand's cap: the next call's marks are its own.
+//
+// THE FORM: the fight itself is ridden on the real loop by the hand of ./hand.ts, on both bed seeds, from
+// before its first call to the end of that call's watch. No number of the game is typed here: the level is
+// the land's first that holds a fight of the card, by the data.
 
 import { describe, expect, it, vi } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { levels } from '../../../src/data/index';
 import { entryMarksOf, levelId, makeFixture } from '../../../src/sim/contract/index';
 import type { LevelData } from '../../../src/sim/contract/index';
-import { FORMATION_CARRIERS, FORMATION_GIANTS } from '../../../src/sim/enemies/formation';
+import { FILE_KEY, FORMATION_CARRIERS, FORMATION_GIANTS } from '../../../src/sim/enemies/formation';
 import { BED_SEEDS, HAND_MS, rideFight } from './hand';
 
 vi.setConfig({ testTimeout: HAND_MS });
@@ -70,32 +83,84 @@ interface Birth {
   away: number;
   /** Of the marks told, those no body of the call touches, as `x y`. */
   empty: string[];
+  /** The files of the call that stand on a mark told at the birth, watched from there on. */
+  files: Entry[];
+  /** The steps ridden after the birth. */
+  watched: number;
 }
+/** A file of the call from its birth on. */
+interface Entry {
+  /** The bodies of the file, by id. */
+  ids: number[];
+  /** The mark told at the birth that a body of the file stands on, as `x y`. */
+  mark: string;
+  /** The steps after the birth at which every body left of the file first stood whole inside the ring wall; -1 where none did. */
+  inAt: number;
+  /** The last step after the birth on which the mark was told. */
+  lastTold: number;
+  /** The steps on which the mark was told with the file entered. */
+  toldIn: number;
+}
+/** A mark as the tests name it. */
+const nameOf = (m: { x: number; y: number }): string => `${m.x} ${m.y}`;
 const kept = new Map<string, Birth | null>();
-/** One fight ridden, once, to the step its first Acolytes are born; null where it calls none. */
+/** One fight ridden, once, to the step its first Acolytes are born and on to the end of that call's watch; null where it calls none. */
 function birthOf(c: (typeof cases)[number]): Birth | null {
   const key = `${c.fight} ${c.seed}`;
   if (kept.has(key)) return kept.get(key)!;
   let out: Birth | null = null;
   let before = [].length;
+  /** The ticks of the call's key at the birth: another call's key carries others. */
+  let call = '';
   rideFight(c.level, c.fight, c.seed, (events, state) => {
     const ids = new Set<number>();
     for (const e of events) if (e.type === 'enemySpawned' && e.form === 'helper' && e.body.endsWith(ACOLYTE)) ids.add(e.id);
-    const marks = entryMarksOf(state.boss)?.marks ?? [];
-    if (ids.size === [].length) {
-      before = marks.length;
+    const told = entryMarksOf(state.boss);
+    const marks = told?.marks ?? [];
+    const ticks = told ? `${told.liveAt} ${told.endAt}` : '';
+    if (out === null) {
+      if (ids.size === [].length) {
+        before = marks.length;
+        return false;
+      }
+      const bodies = state.enemies.filter((e) => ids.has(e.id) && !e.gone);
+      const touches = (b: (typeof bodies)[number], m: { x: number; y: number }): boolean => hypot(b.pos.x - m.x, b.pos.y - m.y) <= b.radius;
+      // The files as the land's rule left the born: one file word a file, a body with none a file of one.
+      const files = new Map<string, Entry>();
+      for (const b of bodies) {
+        const word = b.ai[FILE_KEY] as { id?: number } | undefined;
+        const file = typeof word?.id === 'number' ? `file ${word.id}` : `body ${b.id}`;
+        const at = files.get(file) ?? { ids: [], mark: '', inAt: -1, lastTold: -1, toldIn: [].length };
+        at.ids.push(b.id);
+        const on = marks.find((m) => touches(b, m));
+        if (on && at.mark === '') at.mark = nameOf(on);
+        files.set(file, at);
+      }
+      out = {
+        born: bodies.length,
+        before,
+        told: marks.length,
+        away: bodies.filter((b) => !marks.some((m) => touches(b, m))).length,
+        empty: marks.filter((m) => !bodies.some((b) => touches(b, m))).map(nameOf),
+        files: [...files.values()].filter((f) => f.mark !== ''),
+        watched: [].length,
+      };
+      call = ticks;
       return false;
     }
-    const bodies = state.enemies.filter((e) => ids.has(e.id) && !e.gone);
-    const touches = (b: (typeof bodies)[number], m: { x: number; y: number }): boolean => hypot(b.pos.x - m.x, b.pos.y - m.y) <= b.radius;
-    out = {
-      born: bodies.length,
-      before,
-      told: marks.length,
-      away: bodies.filter((b) => !marks.some((m) => touches(b, m))).length,
-      empty: marks.filter((m) => !bodies.some((b) => touches(b, m))).map((m) => `${m.x} ${m.y}`),
-    };
-    return true;
+    // The watch ends where the fight is over or tells another call.
+    const ring = state.boss?.ring;
+    if (!ring || ids.size > [].length || (told !== null && ticks !== call)) return true;
+    out.watched += 1;
+    const inside = (b: (typeof state.enemies)[number]): boolean => hypot(b.pos.x - ring.x, b.pos.y - ring.y) <= ring.r - b.radius;
+    for (const f of out.files) {
+      const left = state.enemies.filter((e) => f.ids.includes(e.id) && !e.gone);
+      if (f.inAt < [].length && left.length > [].length && left.every(inside)) f.inAt = out.watched;
+      if (!marks.some((m) => nameOf(m) === f.mark)) continue;
+      f.lastTold = out.watched;
+      if (f.inAt >= [].length) f.toldIn += 1;
+    }
+    return false;
   });
   kept.set(key, out);
   return out;
@@ -119,5 +184,16 @@ describe('Land 8: the entry marks of the Giant Marble Acolyte\'s Warcry Rally on
     const birth = birthOf(c);
     expect(birth).not.toBeNull();
     expect(birth!.empty).toEqual([]);
+  });
+
+  it.each(cases)('O2655 (the lead\'s order of Dec 11, 2026, 2:14 PM MT): $card, seed $seed: files of the call stand on marks at the birth, some file enters whole through the wall while the ride watches, and from the step its last body has entered a file\'s mark is told on no step', (c) => {
+    const birth = birthOf(c);
+    expect(birth).not.toBeNull();
+    expect(birth!.files.length).toBeGreaterThan([].length);
+    const entered = birth!.files.filter((f) => f.inAt >= [].length);
+    expect(entered.length).toBeGreaterThan([].length);
+    // The watch went on after the last entry it saw: the marks had steps to be told on.
+    expect(birth!.watched).toBeGreaterThan(Math.max(...entered.map((f) => f.inAt)));
+    expect(birth!.files.filter((f) => f.toldIn > [].length).map((f) => `the mark ${f.mark}: its file of ${f.ids.length} had entered ${f.inAt} steps after the birth, and it was told on ${f.toldIn} steps from there, the last ${f.lastTold} steps after the birth`)).toEqual([]);
   });
 });
