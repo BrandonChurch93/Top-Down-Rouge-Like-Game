@@ -1,0 +1,124 @@
+// THE LINES OF THE GEM WORD `flies` THAT A PROBE OF CUTS FOUND HELD BY NO TEST (the cure of R235 of
+// kit/REQUESTS.md, src/sim/field/index.ts: placeGem's given-back id, pullGem, place; the keeper's row O3020).
+// tests/sim/field/gem-flies.test.ts holds what a player sees of the word; this file holds three lines of the
+// cure that its twelve clauses left free, each put out by a cut of the probe and each red under its cut:
+//
+//   1. a share of no experience gives back no id, so nothing is put among the gems in flight
+//      (placeGem: "null where the XP is not above nothing and no gem is laid");
+//   2. the ids of the gems in flight stand in id order (the field's own bag, src/sim/field/index.ts, FieldOwn:
+//      "flyGems, flyCoins: ids of the gems and coins already pulled, in id order"), a gem joined at the cap
+//      among them (game-plan/BALANCE-build.md l.134);
+//   3. a gem in flight keeps the ticks it has flown when another gem is laid with the word (pullGem: "the ages
+//      read anew"; game-plan/BALANCE-feel.md l.194, the pull's speed rises with the time of flight).
+//
+// TESTS ALONE: no line of src moves. No number of the game is typed: every size and time is a setting or a
+// prose number of the plan, read by its name, and every count is the length of a list of this file.
+import { describe, expect, it, vi } from 'vitest';
+import { proseNumber, settingNumber } from '../../../src/data/index';
+import { ticksOf } from '../../../src/sim/contract/index';
+import { field, pullSpeed } from '../../../src/sim/field/index';
+import { fieldFixture, tick } from './helpers';
+import type { FieldFixture } from './helpers';
+import { RIDE_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
+
+const TWO = 1 + 1;
+const TOUCH = settingNumber('pickup_collect_radius_L');
+const XP = settingNumber('xp_fodder');
+/** The ticks of the pull's ramp (BALANCE-feel.md l.194). */
+const AFTER = ticksOf(proseNumber('pickup_pull_ramp_after_s'));
+/** The most ticks a flight of this file may take: a limit of the test, the level's own length. */
+const limit = (f: FieldFixture): number => f.ctx.ticks(f.data.number('level_length_s'));
+
+/** The field's own bag, as far as this file reads it: the gems in flight and the ticks each has flown. */
+interface Flying {
+  flyGems: number[];
+  flyGemAge: number[];
+}
+const flying = (f: FieldFixture): Flying => f.state.field.own as unknown as Flying;
+
+/** A place outside the view: as far again as the view is wide, `rows` touch radii to the south. */
+function unseen(f: FieldFixture, rows: number): { x: number; y: number } {
+  return { x: f.state.rider.pos.x + f.state.view.w, y: f.state.rider.pos.y + rows * TOUCH };
+}
+
+describe('the lines of the gem word flies that no clause of gem-flies.test.ts holds', () => {
+  it('a share of no experience with the word puts nothing among the gems in flight: the bag stands as it stood', () => {
+    const f = fieldFixture();
+    // One gem flies already, so that the bag is not empty and a wrong id would stand beside a right one.
+    field.place(f.state, f.ctx, { kind: 'gem', pos: unseen(f, 0), xp: XP, flies: true });
+    const before = structuredClone(f.state.field.own);
+    expect(flying(f).flyGems).toEqual(f.state.field.gems.map((g) => g.id));
+    field.place(f.state, f.ctx, { kind: 'gem', pos: unseen(f, 1), xp: 0, flies: true });
+    expect(f.state.field.own).toEqual(before);
+    // And on a bare ground: nothing laid, nothing in flight.
+    const bare = fieldFixture();
+    field.place(bare.state, bare.ctx, { kind: 'gem', pos: unseen(bare, 0), xp: 0, flies: true });
+    expect(bare.state.field.gems).toEqual([]);
+    expect(flying(bare).flyGems).toEqual([]);
+    expect(flying(bare).flyGemAge).toEqual([]);
+  });
+
+  it('the gems in flight stand in id order in the bag, an older gem joined at the cap among them (BALANCE-build.md l.134)', () => {
+    const f = fieldFixture();
+    const cap = f.data.number('gem_merge_over');
+    // The oldest gem of the ground lies by itself with no word; every gem after it is laid with the word, far
+    // from it, until the ground is full to the cap.
+    const lone = { x: f.state.rider.pos.x - f.state.view.w, y: f.state.rider.pos.y };
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { ...lone }, xp: XP });
+    const oldest = f.state.field.gems[0]!.id;
+    for (let i = 1; i < cap; i++) field.place(f.state, f.ctx, { kind: 'gem', pos: unseen(f, i), xp: XP, flies: true });
+    expect(f.state.field.gems.length).toBe(cap);
+    const fliers = f.state.field.gems.map((g) => g.id).filter((id) => id !== oldest);
+    expect(fliers.length).toBeGreaterThanOrEqual(TWO);
+    expect(fliers.every((id) => id > oldest)).toBe(true);
+    // A shower of several: the ids as they were taken, rising.
+    expect(flying(f).flyGems).toEqual(fliers);
+    expect(flying(f).flyGemAge).toEqual(fliers.map(() => 0));
+    // At the cap a share with the word laid on the oldest gem joins it (the nearest; none is large), and that
+    // gem flies: its id, the least of all, stands first and not last.
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { ...lone }, xp: XP, flies: true });
+    expect(f.state.field.gems.length).toBe(cap);
+    expect(f.state.field.gems.find((g) => g.id === oldest)!.xp).toBe(XP + XP);
+    expect(flying(f).flyGems).toEqual([oldest, ...fliers]);
+    expect(flying(f).flyGemAge).toEqual([oldest, ...fliers].map(() => 0));
+  });
+
+  it('a gem in flight keeps the ticks it has flown when another gem is laid with the word: it flies on at the speed it had', () => {
+    const shower = fieldFixture();
+    const alone = fieldFixture();
+    // In the view, a hair inside its east edge: far enough that the gem still flies when the ramp is over.
+    const near = { x: alone.state.view.x + alone.state.view.w / TWO - TOUCH, y: alone.state.rider.pos.y };
+    for (const f of [shower, alone]) {
+      field.place(f.state, f.ctx, { kind: 'gem', pos: { ...near }, xp: XP, flies: true });
+      // It flies the whole ramp: from here on its speed is the ramp's; a flight begun anew would have the first.
+      tick(f, AFTER);
+      expect(f.state.field.gems.length).toBe(1);
+      expect(flying(f).flyGemAge).toEqual([AFTER]);
+    }
+    expect(pullSpeed(alone.ctx, AFTER)).toBeGreaterThan(pullSpeed(alone.ctx, 0));
+    const first = alone.state.field.gems[0]!.id;
+    // In one bed a second gem is laid with the word, out of view and further off than the first.
+    field.place(shower.state, shower.ctx, { kind: 'gem', pos: unseen(shower, 0), xp: XP, flies: true });
+    const second = shower.state.field.gems.find((g) => g.id !== first)!.id;
+    expect(flying(shower).flyGems).toEqual([first, second]);
+    expect(flying(shower).flyGemAge).toEqual([AFTER, 0]);
+    let flown = 0;
+    while (alone.state.field.gems.length > 0) {
+      expect(flown).toBeLessThan(limit(alone));
+      tick(shower);
+      tick(alone);
+      flown += 1;
+      // The first gem goes the same way in both beds on every tick, and lands on the same tick.
+      expect(shower.state.field.gems.filter((g) => g.id === first).map((g) => g.pos)).toEqual(alone.state.field.gems.map((g) => g.pos));
+    }
+    expect(flown).toBeGreaterThan(TWO);
+    expect(alone.xp).toEqual([{ amount: XP, source: 'gem' }]);
+    expect(shower.xp).toEqual(alone.xp);
+    // The second is still on its way, and has flown the ticks since it was laid.
+    expect(shower.state.field.gems.map((g) => g.id)).toEqual([second]);
+    expect(flying(shower).flyGemAge).toEqual([flown]);
+  });
+});
