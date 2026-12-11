@@ -8,6 +8,46 @@
 - NOT A FAULT, RULED R51 at 4:16 PM MT: the gold ring stands where the plan puts it (GAME-PLAN-systems.md l.347), in front of the rider, not over the helm.
 - A WORKING PICK FOR HIS EYE (added Dec 9, 2026, 10:20 PM MT, kp9, row O1889): HIS FLASH AT A HIT IS LAID IN THE DATA'S `HitFlash_rgb`, the warm white of every foe's pulse (addendum 047), no longer pure white. Brandon's to refuse: one word of `src/world/rider/index.ts` (`riderPlan`, `flashRgb`) sets it back. The sheet: `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - 1910x1814.jpg`. Two sheets more (kp12, Dec 9, 2026, 11:10 PM MT): `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg` and `assets-src/rider/proof/Dusk Knight - the knight at a hit with Flashing off, the four windows, the same before and after the colour of the data - 2213x1956.jpg`. NAMED WITH THEM: with Flashing on the outline round the shape stays pale white beside the warm fill (does not match: two whites on one figure); with Flashing reduced the two trees are hard to tell apart at the game's size.
 
+## Dec 11, 2026, 12:15 PM MT (the clock read before this was written): THE LEAD'S kp53: THE FIRST PIECE NAMED AND MADE WHOLE: THE SEVENTH KEY NO RIDE LAYS (`p2-v2-rec-1`, O2758): NO PLACE INSIDE THE RING BRINGS IT, HELD BY A TEST OF THE LORDS' REAL RULES. NO CODE OF THE GAME, NO PICTURE, NO TAKE, NO RIDE.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHAT CAME IN AND WHAT I DID (10:34 AM to 12:15 PM MT):
+- 10:34 AM: KP52 rev 1 mailed to the lead (head `ff3a1a18bba3358309a70d089e3152c85602c256`); one line to the tools' builder (QUESTION 18).
+- The lead's kp53, 11:57 AM: `ff3a1a18 IS TAKEN for the seventh; MEASURED by me at GitHub 10:31 AM: 27 over main, 96 files, 5 of src. Once it is on main the tools builder takes out the seven expected failures it cures.` and `NEXT, your pick of the order (rule 24): your rows that wait on nothing by the keepers list rev 299, section 2.1; name the first in one line to me before you begin, and ONE head with your counts when a piece is whole. ... No main laid under your line without the probers word.`
+- READ: section 2.1 of the keeper's list at rev 299 (`288452d34a`) and rev 300 (`fa77c32dbb`), by GitHub's raw door, no fetch: it names me two rows alone, O2003 and O2758, both answered in the entry below.
+- 11:59 AM: the first piece named to the lead in one line (the seventh key of O2758, whose `whether a player can bring it` I had left UNKNOWN); a line to the keeper that my KP52 answers lie on his two rows.
+- 12:10 PM: the counts of the one reapply to the prober, before it.
+
+WHAT THE HEAD HOLDS, a line a thing (three files and this report):
+- `tests/world/rider/vane-seventh-key.test.ts`, NEW, 31 clauses: the lords' real rules under Node through the lords' builder's fixture (`tests/sim/boss/lords/helpers.ts`, read, not changed); no ride of the page. On the tick before each lock of Phase II's tells the state is copied, the knight is set at every place of a grid over the whole floor the ring leaves his body (and on the wall, and over his body), the copy is run one tick and the rules say what they told. Two rider modules (the contract's stand-in; the real rider's) by three histories (the knight kept at the ring's middle, on him, at the wall behind him).
+- `assets-src/body-la1-castellan-vane/RECIPE.md`: a STATE line on top and the section `The seventh key: can a player bring it?`.
+- `tests/world/rider/vane-keys-table.test.ts`: two lines of comment that name the new test where the table's own test says what it cannot hold. No clause moved.
+
+WHAT THE TEST HOLDS (MEASURED, 12:08 PM MT, the file alone and niced: 31 passed, 0 failed, 0 skipped, 21 to 26 s):
+- AT EVERY LOCK, AT EVERY PLACE INSIDE THE RING, THE SLOT'S OWN CARD IS TOLD: no fallback and no harmless recovery. Six scans, each of 6 locks (2 loops of V3, V6, V2) of 5,741 places: 206,676 place-ticks, none of them without a way out. So `p2-v2-rec-1` is laid at no place of the grid a player can ride to.
+- He stands at one place at every lock of Phase II; between his body and the wall lies about 4.6 of the knight's widths, more than the rules' own clear width of a way out (about 1.6 of his widths). Both read from the data and the rules by the test, none typed.
+- THE SCAN IS NOT BLIND: set OUTSIDE the ring, where no player rides, at the locks of V3 and V2 (the cards that lay a danger mark) the rules go straight to the harmless plain recovery and the painter names `p2-v2-rec-1` in the ticks that follow. THE KEY IS LAID THERE, by this test.
+- At the lock of V6 (the Banner, no danger mark in its tell) the rules ask no way out and tell V6 outside the ring too. What I had STATED of V6 on Dec 10 is now MEASURED: of the table's five moments for this key, the two in V6's place never come.
+- A copied state rides on as the one it was copied from (the first clause; the scan stands on it).
+
+RED FIRST, AND THE TEST SHOWN NOT BLIND:
+- First run, 12:03 PM: 19 passed, 6 failed of 25. All six were my own not-blind clause, which asked the fallback outside the ring at V6's lock as well: a wrong premise of mine, not a fault of the rules. The clause was split in two by what the rules told (a card that lays a mark; a card that lays none). No clause of the scan inside the ring was red at any time: no code of the lords was touched, so there was no red of the rules to come first.
+- TWO CHANGES OF THE TEST ALONE, each run and taken back (the file's sha256 the same before and after, then 31 of 31): the grid widened past the ring turns `AT EVERY PLACE` RED; the outside place moved inside the ring turns the not-blind clause RED in all four scans run.
+
+MEASURED ON THIS TREE (12:10 to 12:15 PM MT):
+- My test list with Castellan Vane's 25 sheets laid from local blobs: 73 files, 828 tests, 814 passed, 14 failed, 0 skipped, 69 s. The 14: 13 of `tests/world/bodies/outline-judge.test.ts` by ENOENT of other owners' baked frames my sparse tree does not hold (as at 7:34 AM: neither red nor green); 1 of `tests/world/rider/fox-coin-size.test.ts` by ENOENT of its own proof sheet, which the sparse tree had let go since 7:34 AM. That file run again alone with the sheet laid from its local blob: 2 passed, 0 failed; the sheet taken out again.
+- THE REAPPLY: the 25 sheets taken out by the list, `git sparse-checkout reapply` under the flag: files in the tree 14,926 before and 14,926 after (node_modules, out and .git not counted), entries let go 64,680 before and after: it drew 0 and took out 0. The sparse list 459 lines, md5 e1f7d046961a84902fe62bbb16b2476a after.
+- tsc: 0 (run again after the two lines of comment). The build: exit 0, 1,037 files; dist removed after; df 2,292 MB free before the build and 2,291 after.
+- `tests/world/rider/vane-keys-table.test.ts` 11 passed and `vane-keys-no-road.test.ts` 8 passed, each alone, after the comment.
+
+NOT RUN: the whole npm test (the lead's rule: named NOT RUN); the whole page check; any ride; `npm run marks` (no picture and no row is added by this head); `node tools/keys-laid.mjs --check`.
+NOT DONE: no merge of any main or cut under this head (the prober's word first). No finer grid than half the knight's radius.
+UNKNOWN: places between the grid's; a fight in which the rules were brought to a state these three histories do not reach (a hold of marks, a prop left in the ring, a lord off his stand); a ride of the game; whether the sixth's main, when it lands, is the cut I read.
+MANIFEST: unmoved. No stored ride moved, none stored. TAKES: none in this entry (Vane 54 made, 40 kept; pikes 2, 2; rider keys 8, 7; Title's rider 4; Destrier 18; the Fox at the lead's `no 25th`).
+QUESTION 18, NAMED AGAIN (the lead's yes in kp53): once the head that carries my tests is on main the tools' builder takes his seven expected fails out; his file and his deed.
+NAMED AGAIN: both flash sheets, the wing's sheet and the two model sheets go to Brandon with the look sample (A mine, B the weaker, nothing cut in); the three Crossbowman tell sheets go with it; no film before the lead asks; Vane's seven keys no ride lays stay (my pick: no take, nothing cut before the look sample); the lance stays a sheet; the shake is the scene builder's (O3049). By Partner's guard the rider's painted look is a working look: no painted look is called finished before Brandon has approved the look sample.
+
 ## Dec 11, 2026, 10:33 AM MT (the clock read before this was written): THE LEAD'S kp52: MY TWO ROWS THAT WAIT ON NOTHING (O2003, O2758) ANSWERED BY WHAT THIS HEAD HOLDS; FOUR LOTS OF THE KEEPER READ; A REPORT ALONE, NO CODE, NO PICTURE, NO TAKE.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
