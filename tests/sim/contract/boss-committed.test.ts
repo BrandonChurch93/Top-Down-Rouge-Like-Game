@@ -91,10 +91,12 @@ describe('BossModule.committed: a fight says whether a hard body of its own is c
     expect(words).toMatch(/WHO ASKS IT: no module by this word/);
     expect(words).toMatch(/committedNow\(state, ctx, enemy\) of state\.ts, the one way to it/);
     expect(words).toMatch(/Absent = the fight says nothing/);
+    expect(words).toMatch(/THE WORD ADDS AND NEVER TAKES AWAY/);
+    expect(words).toMatch(/a false of the fight does not lift a standing hazard/);
   });
 });
 
-describe('committedNow: the one way to ask, which reads the hazards where the fight says nothing', () => {
+describe('committedNow: the one way to ask, which reads the fight\'s word and the hazards of the body\'s own, either of which commits it', () => {
   it('where the fight says yes the body is committed, with no hazard of its own on the field: a windup lays none', () => {
     const f = fixtureThatSays(true);
     const id = idOfNone(f.state);
@@ -102,13 +104,21 @@ describe('committedNow: the one way to ask, which reads the hazards where the fi
     expect(committedNow(f.state, f.ctx, { id, owner: 'boss' })).toBe(true);
   });
 
-  it('where the fight says no the body is not committed, whatever hazard of its own stands: the fight\'s word is the word', () => {
+  it('the word adds and never takes away (the lead\'s ruling ct81): where the fight says no, a hazard of the body\'s own in its tell or live commits it all the same; with none, or with a spent one, it is not committed', () => {
     for (const phase of PHASES) {
       const f = fixtureThatSays(false);
       const id = idOfNone(f.state);
+      expect(committedNow(f.state, f.ctx, { id, owner: 'boss' }), 'the fight says no, no hazard').toBe(false);
       hazardOf(f, id, phase);
-      expect(committedNow(f.state, f.ctx, { id, owner: 'boss' }), `a hazard of its own in ${phase}`).toBe(false);
+      expect(committedNow(f.state, f.ctx, { id, owner: 'boss' }), `the fight says no, a hazard of its own in ${phase}`).toBe(phase !== 'spent');
     }
+  });
+
+  it('where the fight says yes, no hazard takes it away: with a spent hazard of its own the body is committed', () => {
+    const f = fixtureThatSays(true);
+    const id = idOfNone(f.state);
+    hazardOf(f, id, 'spent');
+    expect(committedNow(f.state, f.ctx, { id, owner: 'boss' })).toBe(true);
   });
 
   it('where the fight says nothing, or the module holds no door, the hazards are read as before the word: a hazard of its own in its tell or live', () => {
