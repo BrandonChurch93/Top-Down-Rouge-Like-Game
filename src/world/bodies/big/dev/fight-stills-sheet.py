@@ -4,6 +4,7 @@
   python3 src/world/bodies/big/dev/fight-stills-sheet.py <stills' folder> <part folder> "<the body's name>" "<what the ride is, in words>"
         "<a line of what is seen>" "<row's words>=<cell>,<cell>,..." ... [close=<cell>,<cell>,...]
         [name=<a word>] [cut=<left>,<right>,<up>,<down>] [laid=<run's folder>=<what was laid over the tree for that run, in words>] ...
+        [ride=<what the ride is called in the title, `an own ride` where none is given: `the game's stored ride` for a replay of replays/>]
 
 `name=`: a further sheet of one part: the record is fight-stills-sheet-<a word>.json (fight-stills-sheet.json
 where none is given), so that a second sheet of a body does not write over the first's record. `cut=`: the cells'
@@ -60,7 +61,8 @@ def main():
         sys.exit(__doc__)
     stills, part, body_name, ride_words, seen = sys.argv[1:6]
     global LEFT, RIGHT, UP, DOWN
-    specs = [a for a in sys.argv[6:] if not a.startswith(('close=', 'name=', 'laid=', 'cut='))]
+    specs = [a for a in sys.argv[6:] if not a.startswith(('close=', 'name=', 'laid=', 'cut=', 'ride='))]
+    ride_kind = next((a[len('ride='):] for a in sys.argv[6:] if a.startswith('ride=')), 'an own ride')
     for a in sys.argv[6:]:
         if a.startswith('cut='):
             LEFT, RIGHT, UP, DOWN = (int(n) for n in a[len('cut='):].split(','))
@@ -145,7 +147,7 @@ def main():
     height = PAD + 34 + len(head) * 20 + 10 + 30 + len(rows) * (LABEL + ch + LABEL + GAP) + (30 + len(close_rows) * (ch * TIMES + LABEL + GAP) if close else 0) + PAD
     sheet = Image.new('RGB', (width, height), PAPER)
     d = ImageDraw.Draw(sheet)
-    d.text((PAD, PAD), f'DUSK KNIGHT, WORK IN PROGRESS: {body_name}, his fight read on an own ride, still by still', font=big, fill=INK)
+    d.text((PAD, PAD), f'DUSK KNIGHT, WORK IN PROGRESS: {body_name}, his fight read on {ride_kind}, still by still', font=big, fill=INK)
     y = PAD + 34
     for line in head:
         d.text((PAD, y), line, font=small, fill=INK if line.startswith(('NOT THE BUILD', 'SEEN')) else FAINT)
@@ -173,7 +175,7 @@ def main():
                 d.text((x + 2, y + ch * TIMES + 2), f"step {c['step']}: {c['word']}", font=small, fill=FAINT)
                 x += cw * TIMES + GAP
             y += ch * TIMES + LABEL + GAP
-    what = f"{body_name}, his fight read on an own ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and {TIMES}00 percent, {main_words}"
+    what = f"{body_name}, his fight read on {ride_kind}, still by still, the dev page's own stills, NOT THE BUILD, 100 and {TIMES}00 percent, {main_words}"
     name = f'Dusk Knight - Work In Progress - {what} - {sheet.width}x{sheet.height}.jpg'
     proof = os.path.join('assets-src', part, 'proof')
     os.makedirs(os.path.join(ROOT, proof), exist_ok=True)
