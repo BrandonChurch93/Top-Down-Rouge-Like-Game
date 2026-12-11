@@ -1,4 +1,4 @@
-// The clauses of src/sim/weapons/frame.ts l.95 to l.254 that no test seen held, found by a probe of hand-made
+// The clauses of src/sim/weapons/frame.ts l.95 to l.596 that no test seen held, found by a probe of hand-made
 // changes of that file, one at a time (work/reports/weapons_builder.md). Tests alone: frame.ts is not touched.
 //
 // The beds stand on the view of 1 BY NAME (helper.ts, weaponFixture: BED_VIEW). Every loop is a count of
@@ -7,12 +7,15 @@
 // of the game reaches says so.
 import { describe, expect, it, vi } from 'vitest';
 import { catalogue, settingNumber, settings, weapons as weaponRows } from '../../../src/data/index';
-import { WEAPON_BEATS } from '../../../src/sim/contract/index';
-import type { Bounds, Vec } from '../../../src/sim/contract/index';
-import { cycle, num, nums, periodS, row, rowFlag, rowHas, wallStop } from '../../../src/sim/weapons/frame';
-import type { Fire } from '../../../src/sim/weapons/frame';
+import { WEAPON_BEATS, stubField } from '../../../src/sim/contract/index';
+import type { AnyShape, Bounds, FieldModule, Vec } from '../../../src/sim/contract/index';
+import {
+  TURN, aimable, beat, beatWay, cycle, densestSpot, dist, facingAngle, inCapsule, inRing, inSector, nearest, nearestFirst, num, nums, periodS, row,
+  rowFlag, rowHas, show, spotsNear, strikeProps, toViewEdge, wallStop, wrap, writeShapes,
+} from '../../../src/sim/weapons/frame';
+import type { Body, Fire } from '../../../src/sim/weapons/frame';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
-import { weaponFixture } from './helper';
+import { ridden, run, still, weaponFixture } from './helper';
 import type { Form, WeaponFixture } from './helper';
 import { SIDES, fixtureOn, walledLevels } from './wall_bed';
 import type { Side } from './wall_bed';
@@ -34,6 +37,9 @@ const HALF = 1 / 2;
 const THIRD = 1 / 3;
 const FIFTH = 1 / 5;
 const SEVENTH = 1 / 7;
+const QUARTER = 1 / 4;
+/** The test's own nudge over or under a limit, a share of a length. */
+const HAIR = 1 / 16;
 /** The decimal places two places are held equal to. The test's own. */
 const DIGITS = 9;
 /** One (a rank, a tick, an event), and none. */
@@ -315,5 +321,317 @@ describe('frame.ts l.233 to l.255: where a shot\'s middle ends on a wall of the 
       const to = s.way.x !== NONE ? { x: from.x + s.way.x * out, y: from.y + slant } : { x: from.x - slant, y: from.y + s.way.y * out };
       expect(wallStop(f, from.x, from.y, to.x, to.y), s.name).toEqual(from);
     }
+  });
+});
+
+describe('frame.ts l.278 to l.291: a named moment', () => {
+  const any = (): WeaponFixture => weaponFixture(bases[NONE]!, ONE);
+  const said = (fx: WeaponFixture) => fx.ctx.takeEvents().filter((e) => e.type === 'weaponFired');
+
+  it('l.280: a beat said with no `last` holds no key `last`; one said with it holds what was said, yes or no', () => {
+    const fx = any();
+    fx.ctx.takeEvents();
+    const at = fx.state.rider.pos;
+    beat(fireOf(fx), 'fire', at);
+    beat(fireOf(fx), 'end', at, true);
+    beat(fireOf(fx), 'end', at, false);
+    const got = said(fx);
+    expect(got.length).toBe(ONE + TWICE);
+    expect(Object.keys(got[NONE]!)).not.toContain('last');
+    expect(got.slice(ONE).map((e) => (e as { last?: boolean }).last)).toEqual([true, false]);
+  });
+
+  it('l.279, l.290: the place of a beat is the place as it was when said: the thing moves on after it and the beat\'s place stays, for a beat and for one that turns', () => {
+    const fx = any();
+    fx.ctx.takeEvents();
+    const ride = fx.state.build.derived.mountSpeed;
+    const at = { x: fx.state.rider.pos.x + ride, y: fx.state.rider.pos.y - ride * HALF };
+    const was = { ...at };
+    beat(fireOf(fx), 'fire', at);
+    beatWay(fireOf(fx), 'bounce', at, ride, ride);
+    at.x += ride;
+    at.y += ride;
+    expect(said(fx).map((e) => (e as { pos: Vec }).pos)).toEqual([was, was]);
+  });
+});
+
+describe('frame.ts l.326 to l.391: the shapes of a tick and their ids', () => {
+  const any = (): WeaponFixture => weaponFixture(bases[NONE]!, ONE);
+  /** A shape of the test's own: a circle about the knight, a length of the data its radius (none typed). */
+  const circle = (fx: WeaponFixture, r: number): AnyShape => ({ kind: 'circle', x: fx.state.rider.pos.x, y: fx.state.rider.pos.y, r });
+  const unit = settingNumber('aim_view_margin_L');
+  const stands = (fx: WeaponFixture) => ({ from: fx.state.clock.tick, until: fx.state.clock.tick });
+  const A = 'a';
+  const B = 'b';
+
+  it('l.365: a shape said before the weapons\' step of a tick is not of that tick: the step begins with nothing said', () => {
+    const fx = any();
+    const mine = circle(fx, unit);
+    show(fireOf(fx), A, mine, stands(fx));
+    run(fx, ONE);
+    expect(fx.state.shapes.some((s) => s.shape === mine)).toBe(false);
+  });
+
+  it('l.386: the shapes are written whole: after a writing with a shape, a writing with nothing said holds none', () => {
+    const fx = any();
+    const mine = circle(fx, unit);
+    show(fireOf(fx), A, mine, stands(fx));
+    writeShapes(fx.state);
+    expect(fx.state.shapes.map((s) => s.shape)).toEqual([mine]);
+    writeShapes(fx.state);
+    expect(fx.state.shapes).toEqual([]);
+  });
+
+  it('l.381: a shape said twice on a tick under one name stands once, as it was first said', () => {
+    const fx = any();
+    const first = circle(fx, unit);
+    const second = circle(fx, unit * TWICE);
+    const other = circle(fx, unit * HALF);
+    show(fireOf(fx), A, first, stands(fx));
+    show(fireOf(fx), B, other, stands(fx));
+    show(fireOf(fx), A, second, stands(fx));
+    writeShapes(fx.state);
+    expect(fx.state.shapes.map((s) => s.shape)).toEqual([first, other]);
+    expect(new Set(fx.state.shapes.map((s) => s.id)).size).toBe(TWICE);
+  });
+
+  it('l.389: a shape not said on a tick loses its id, also when no shape at all stands on that tick: said again under its name it takes an id never given', () => {
+    const fx = any();
+    const say = (): number => {
+      show(fireOf(fx), A, circle(fx, unit), stands(fx));
+      writeShapes(fx.state);
+      expect(fx.state.shapes.length).toBe(ONE);
+      return fx.state.shapes[NONE]!.id;
+    };
+    const first = say();
+    // The keep: said on the next tick too, it keeps its id.
+    expect(say()).toBe(first);
+    writeShapes(fx.state);
+    expect(fx.state.shapes).toEqual([]);
+    expect(say()).toBeGreaterThan(first);
+  });
+
+  it('l.388 to l.390, AS BUILT: the build\'s own bag holds the ids of the shapes that stand only while one stands, and the count of the ids given only once one is given', () => {
+    const fx = any();
+    const own = fx.state.build.own;
+    writeShapes(fx.state);
+    expect(Object.keys(own)).not.toContain('shapeIds');
+    expect(Object.keys(own)).not.toContain('shapeNext');
+    show(fireOf(fx), A, circle(fx, unit), stands(fx));
+    writeShapes(fx.state);
+    const id = fx.state.shapes[NONE]!.id;
+    expect(own['shapeIds']).toEqual({ [`${fx.slot.item}|${A}`]: id });
+    expect(own['shapeNext']).toBe(id);
+    writeShapes(fx.state);
+    expect(Object.keys(own)).not.toContain('shapeIds');
+    expect(own['shapeNext']).toBe(id);
+  });
+});
+
+describe('frame.ts l.402 to l.502: the aim', () => {
+  const any = (): WeaponFixture => weaponFixture(bases[NONE]!, ONE);
+  const margin = settingNumber('aim_view_margin_L');
+  const grid = settingNumber('aim_densest_grid_L');
+  const reach = settingNumber('aim_reach_densest_L');
+  /** The knight and his window stand at the field's own zero, so a place a length off him is that length off, to the last bit. */
+  const atZero = (fx: WeaponFixture): void => {
+    fx.state.rider.pos = { x: NONE, y: NONE };
+    fx.state.rider.prev = { x: NONE, y: NONE };
+    fx.state.view.x = NONE;
+    fx.state.view.y = NONE;
+  };
+
+  it('l.411: a body whose middle lies exactly on the edge of the view plus aim_view_margin_L is aimed at, on each of the four edges; a hair past it, not', () => {
+    const fx = any();
+    atZero(fx);
+    const hw = fx.state.view.w * HALF + margin;
+    const hh = fx.state.view.h * HALF + margin;
+    const on = [still(fx, hw, NONE), still(fx, -hw, NONE), still(fx, NONE, hh), still(fx, NONE, -hh)];
+    const past = [still(fx, hw + margin * HAIR, NONE), still(fx, NONE, -hh - margin * HAIR)];
+    expect(Math.abs(on[NONE]!.pos.x - fx.state.view.x)).toBe(hw);
+    expect(Math.abs(on[TWICE]!.pos.y - fx.state.view.y)).toBe(hh);
+    const ids = aimable(fx.state).map((e) => e.id);
+    expect(ids).toEqual(on.map((e) => e.id));
+    for (const e of past) expect(ids).not.toContain(e.id);
+  });
+
+  it('l.420 (game-plan/GAME-PLAN-systems.md l.99), the ages laid by hand: of two foes as near, the older comes first where it holds the higher id', () => {
+    const fx = any();
+    const low = still(fx, margin, NONE);
+    const high = still(fx, -margin, NONE);
+    expect(low.id).toBeLessThan(high.id);
+    // By hand: the body of the higher id is the older by a tick.
+    low.spawnTick = high.spawnTick + ONE;
+    expect(nearestFirst(fx.state.enemies, fx.state.rider.pos, margin).map((e) => e.id)).toEqual([high.id, low.id]);
+    expect(nearest(fx.state.enemies, fx.state.rider.pos, margin)!.id).toBe(high.id);
+  });
+
+  it('l.471: the densest search counts a foe whose middle lies exactly its radius from a spot: one foe a grid step from the knight, the radius a grid step, the spot is the knight\'s own (the nearer of the two that hold it)', () => {
+    const fx = any();
+    atZero(fx);
+    const foe = still(fx, grid, NONE);
+    expect(dist(foe.pos, fx.state.rider.pos)).toBe(grid);
+    expect(densestSpot(fireOf(fx), grid)).toEqual({ x: NONE, y: NONE });
+  });
+
+  it('l.479: of two spots that hold as many and lie as near, the spot of the older foe is taken, whichever the search comes to first', () => {
+    for (const side of [ONE, -ONE]) {
+      const fx = any();
+      atZero(fx);
+      const older = still(fx, side * grid, NONE);
+      fx.state.clock.tick += ONE;
+      const younger = still(fx, -side * grid, NONE);
+      expect(older.spawnTick).toBeLessThan(younger.spawnTick);
+      // Half a grid step: each spot holds the foe that stands on it and no other.
+      expect(densestSpot(fireOf(fx), grid * HALF), `${side}`).toEqual({ x: side * grid, y: NONE });
+    }
+  });
+
+  it('l.473: the age of a spot is that of the oldest foe it holds, wherever that foe stands in the list: of two spots of two foes each, as near, the spot that holds the oldest of the four', () => {
+    for (const side of [ONE, -ONE]) {
+      const fx = any();
+      atZero(fx);
+      // In the order they come to the field: the oldest and the youngest stand on one spot, the two between on the other.
+      const places = [side, -side, -side, side];
+      const four = places.map((p) => {
+        const e = still(fx, p * grid, NONE);
+        fx.state.clock.tick += ONE;
+        return e;
+      });
+      expect(four.map((e) => e.spawnTick)).toEqual([...four.map((e) => e.spawnTick)].sort((a, b) => a - b));
+      expect(new Set(four.map((e) => e.spawnTick)).size).toBe(four.length);
+      expect(densestSpot(fireOf(fx), grid * HALF), `${side}`).toEqual({ x: side * grid, y: NONE });
+    }
+  });
+
+  it('l.500: a spot exactly `gap` from a spot taken is not near it: with the knight\'s own spot taken and a gap of one grid step, the spots near are that one alone; a hair over the step, it and the four beside it', () => {
+    const fx = any();
+    atZero(fx);
+    const own = { x: NONE, y: NONE };
+    expect(reach).toBeGreaterThanOrEqual(grid);
+    expect(spotsNear(fireOf(fx), [own], grid)).toEqual([own]);
+    const wider = spotsNear(fireOf(fx), [own], grid + grid * HAIR);
+    expect(wider.length).toBe(ONE + TWICE * TWICE);
+    for (const s of wider) expect(dist(s, own)).toBeLessThanOrEqual(grid);
+  });
+});
+
+describe('frame.ts l.518 to l.544: the facing as an angle, the view\'s edge, an angle brought into one turn', () => {
+  const any = (): WeaponFixture => weaponFixture(bases[NONE]!, ONE);
+
+  it('l.520: a way along the field\'s width is 0 or half a turn, to the last bit, also where its y is a nothing under zero', () => {
+    const fx = any();
+    const under = -NONE;
+    expect(Object.is(under, NONE)).toBe(false);
+    ridden(fx, -ONE, under);
+    expect(facingAngle(fx.state)).toBe(Math.PI);
+    ridden(fx, ONE, under);
+    expect(facingAngle(fx.state)).toBe(NONE);
+    ridden(fx, -ONE, NONE);
+    expect(facingAngle(fx.state)).toBe(Math.PI);
+    ridden(fx, ONE, NONE);
+    expect(facingAngle(fx.state)).toBe(NONE);
+  });
+
+  it('l.530, l.531: the way to the view\'s edge is from the place asked, not from the view\'s middle: from a place a quarter of the view off its middle, along each of the four ways', () => {
+    const fx = any();
+    const v = fx.state.view;
+    const off = { x: v.w * QUARTER, y: -v.h * QUARTER };
+    const from = { x: v.x + off.x, y: v.y + off.y };
+    expect(toViewEdge(fx.state, from, { x: ONE, y: NONE })).toBeCloseTo(v.w * HALF - off.x, DIGITS);
+    expect(toViewEdge(fx.state, from, { x: -ONE, y: NONE })).toBeCloseTo(v.w * HALF + off.x, DIGITS);
+    expect(toViewEdge(fx.state, from, { x: NONE, y: ONE })).toBeCloseTo(v.h * HALF - off.y, DIGITS);
+    expect(toViewEdge(fx.state, from, { x: NONE, y: -ONE })).toBeCloseTo(v.h * HALF + off.y, DIGITS);
+    // The case: the four differ, so none is the view's half from its middle.
+    expect(v.w * HALF - off.x).not.toBeCloseTo(v.w * HALF, DIGITS);
+    expect(v.h * HALF - off.y).not.toBeCloseTo(v.h * HALF, DIGITS);
+  });
+
+  it('l.539 to l.543: half a turn stays half a turn, and half a turn back is half a turn (the angle lies in (-pi, pi])', () => {
+    expect(wrap(Math.PI)).toBe(Math.PI);
+    expect(wrap(-Math.PI)).toBe(Math.PI);
+    expect(wrap(TURN * HALF + TURN)).toBe(Math.PI);
+    expect(wrap(NONE)).toBe(NONE);
+  });
+});
+
+describe('frame.ts l.549 to l.585: a hit\'s shape against a body\'s hurt radius (game-plan/BALANCE-weapons.md l.83)', () => {
+  /** The test's own lengths, shares of a length of the data (none typed): a shape's reach and a body's hurt radius. */
+  const r = settingNumber('aim_view_margin_L');
+  const hurt = r * QUARTER;
+  const body = (x: number, y: number): Body => ({ pos: { x, y }, hurtRadius: hurt });
+
+  it('l.556: a band between two radii holds a body whose middle lies inside the inner radius by less than its hurt radius, and none that lies inside it by more', () => {
+    const inner = r;
+    const outer = r * TWICE;
+    expect(inRing(body(inner - hurt * HALF, NONE), NONE, NONE, inner, outer)).toBe(true);
+    expect(inRing(body(inner - hurt, NONE), NONE, NONE, inner, outer)).toBe(true);
+    expect(inRing(body(inner - hurt - hurt * HAIR, NONE), NONE, NONE, inner, outer)).toBe(false);
+  });
+
+  it('l.569: a lane holds a body whose middle lies exactly its half-width and the body\'s hurt radius off its line; a hair farther, not', () => {
+    expect(inCapsule(body(r * HALF, r + hurt), NONE, NONE, r, NONE, r)).toBe(true);
+    expect(inCapsule(body(r * HALF, -(r + hurt)), NONE, NONE, r, NONE, r)).toBe(true);
+    expect(inCapsule(body(r * HALF, r + hurt + hurt * HAIR), NONE, NONE, r, NONE, r)).toBe(false);
+  });
+
+  it('l.577: a sector holds a body between its edges whose middle lies exactly its radius and the body\'s hurt radius off its point; a hair farther, not', () => {
+    const half = TURN * QUARTER * HALF;
+    expect(inSector(body(r + hurt, NONE), NONE, NONE, r, -half, half)).toBe(true);
+    expect(inSector(body(r + hurt + hurt * HAIR, NONE), NONE, NONE, r, -half, half)).toBe(false);
+  });
+
+  it('l.583: a sector holds a body whose middle lies outside its two edges and whose hurt circle just touches one; a hair farther off the edge, not', () => {
+    // The sector turns from the +x axis a quarter turn: its first edge lies on the axis; the body lies under it.
+    const to = TURN * QUARTER;
+    expect(inSector(body(r * HALF, -hurt), NONE, NONE, r, NONE, to)).toBe(true);
+    expect(inSector(body(r * HALF, -hurt - hurt * HAIR), NONE, NONE, r, NONE, to)).toBe(false);
+    // The keep: a point's width inside the edge it is held by the angle.
+    expect(inSector(body(r * HALF, hurt), NONE, NONE, r, NONE, to)).toBe(true);
+  });
+});
+
+describe('frame.ts l.592 to l.597: the breakable props a hit\'s shape reaches', () => {
+  interface Given { id: number; by: string }
+  /** The field, with its hitProp noted: the prop stays (the stub's field breaks nothing). */
+  const fieldOf = (given: Given[]): FieldModule => ({
+    ...stubField,
+    hitProp(_state, _ctx, id, by) {
+      given.push({ id, by });
+      return true;
+    },
+  });
+  const unit = settingNumber('aim_view_margin_L');
+  /** Three props, each with a radius of its own and a place of its own; their ids are given in the order laid. */
+  const bed = (given: Given[]): WeaponFixture => {
+    const fx = weaponFixture(bases[NONE]!, ONE, 'base', { modules: { field: fieldOf(given) } });
+    const at = fx.state.rider.pos;
+    for (const share of [HALF, QUARTER, THIRD]) {
+      const id = fx.state.nextId.prop++;
+      fx.state.field.props.push({ id, pos: { x: at.x + unit * share, y: at.y - unit * share }, kind: 'standard', hp: ONE, radius: unit * share });
+    }
+    return fx;
+  };
+
+  it('l.595: a prop is tested by its own place and its own radius: the shape is asked of each prop with them', () => {
+    const fx = bed([]);
+    const asked: Body[] = [];
+    strikeProps(fireOf(fx), (b) => {
+      asked.push({ pos: { ...b.pos }, hurtRadius: b.hurtRadius });
+      return false;
+    });
+    expect(fx.state.field.props.every((p) => p.radius > NONE)).toBe(true);
+    expect(asked).toEqual(fx.state.field.props.map((p) => ({ pos: p.pos, hurtRadius: p.radius })));
+  });
+
+  it('l.595, l.596, the list turned by hand: the props a shape reaches are given to the field in the order of their ids, under the weapon\'s id, and none it does not reach', () => {
+    const given: Given[] = [];
+    const fx = bed(given);
+    const ids = fx.state.field.props.map((p) => p.id);
+    expect(ids).toEqual([...ids].sort((a, b) => a - b));
+    fx.state.field.props.reverse();
+    const out = ids[ONE]!;
+    strikeProps(fireOf(fx), (b) => b.hurtRadius !== fx.state.field.props.find((p) => p.id === out)!.radius);
+    expect(given).toEqual(ids.filter((id) => id !== out).map((id) => ({ id, by: fx.slot.item })));
   });
 });
