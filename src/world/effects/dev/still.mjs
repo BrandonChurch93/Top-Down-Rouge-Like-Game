@@ -671,6 +671,76 @@ try {
       await w.context.close();
     }
   }
+  // THE HART'S PALE ARROW AT THE INSIDE END OF BRAMBLE CUTOFF, A SHEET'S STILLS (dev.ts, arrowView; ../cutoff.ts; kit/REQUESTS.md R45): --arrow 300 makes of the
+  // tick three whole stills: `bare` (this main), `disc` (the stand-in discs alone, by the game's neutral cue) and `arrow` (the discs and, at each, the arrow laid by
+  // the game's painter on a stand-in shot, whole and at rest). --arrowlife: beside them, of ONE arrow, a cut of EVERY step of its life, once as the game moves it and
+  // once under Reduce Motion, the cut of its disc alone, and one whole still at a step named, which the sheet holds the cut of that step against.
+  // --arrowat dx,dy moves them all (in L). Nothing of it is listed by the scene of this main.
+  if (typeof a.arrow === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const ticks = a.arrow.split(',').map(Number).sort((x, y) => x - y);
+    const off = typeof a.arrowat === 'string' ? a.arrowat.split(',').map(Number) : [0, 0];
+    const by = 'the dev page: stand-in shots shown to the scene in a copy of the state, each laid as one arrow by the GAME\'s painter (src/world/effects/cutoff.ts; dev.ts, arrowView) beside a stand-in disc laid by the game\'s neutral cue; not of a ride, the scene of this main lists no arrow';
+    // the ways: the gap far enough for a whole arrow (four ways), a gap so near that the arrow is cut short of it, and a gap too near for an arrow (nothing laid)
+    const ways = [
+      { tag: 'right', dx: -6, dy: -2.6, dx2: -2, dy2: -2.6 },
+      { tag: 'down-left', dx: 5, dy: -3, dx2: 2.5, dy2: -0.5 },
+      { tag: 'up', dx: -4.5, dy: 3, dx2: -4.5, dy2: -0.5 },
+      { tag: 'left-up', dx: 6, dy: 2.8, dx2: 2, dy2: 1.4 },
+      { tag: 'near', dx: 1, dy: 3, dx2: 2.5, dy2: 3 },
+      { tag: 'too-near', dx: -1.5, dy: 3, dx2: -0.6, dy2: 3 },
+    ].map((t) => ({ ...t, dx: t.dx + off[0], dy: t.dy + off[1], dx2: t.dx2 + off[0], dy2: t.dy2 + off[1], t: 0.5 }));
+    const one = { tag: 'life', dx: -2 + off[0], dy: -2.6 + off[1], dx2: 2.5 + off[0], dy2: -1.4 + off[1] };
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        const shoot = async (file, what, opts, cut, more = {}) => {
+          const shot = await w.page.evaluate(([o, c]) => {
+            const laid = window.effectsDev.arrowView(o);
+            const url = c ? window.effectsDev.pngCut(1, c[0], c[1], c[2], c[3]) : window.effectsDev.png(1);
+            return { laid, seen: window.effectsDev.arrowSeen(), url };
+          }, [opts, cut]);
+          save(file, shot.url);
+          facts.push({ ...base, file, what, cut: cut ?? null, laid: shot.laid, seen: shot.seen, ...more });
+          return shot;
+        };
+        await shoot(`arrow-${name}-t${t}-bare.png`, 'bare', null, null);
+        await shoot(`arrow-${name}-t${t}-disc.png`, 'disc', { arrow: false, disc: true, arrows: ways }, null, { tags: ways.map((c) => c.tag) });
+        const whole = await shoot(`arrow-${name}-t${t}-arrow.png`, 'arrow', { arrow: true, disc: true, arrows: ways }, null, { tags: ways.map((c) => c.tag) });
+        console.log(`effects still: ${name}: tick ${t}: bare, disc, arrow (${whole.seen.filter((x) => x.laid).length} of ${ways.length} arrows laid)`);
+        if (a.arrowlife) {
+          const life = whole.laid.lifeTicks, R = whole.laid.radiusL * got.pxPerL, looks = whole.laid.looks;
+          // the cut: the disc and the arrow's whole reach with the sheet's own room about them, in whole px of the still
+          const probe = await w.page.evaluate(([o]) => { const laid = window.effectsDev.arrowView(o); window.effectsDev.show(1); return laid; }, [{ arrow: false, disc: true, arrows: [{ ...one, t: 0 }] }]);
+          const [ex, ey] = probe.arrows[0].endPx, [gx, gy] = probe.arrows[0].gapPx;
+          const far = Math.hypot(gx - ex, gy - ey), ux = (gx - ex) / far, uy = (gy - ey) / far;
+          const reach = R * (1 + looks.off + looks.long + looks.nudge + 0.6);
+          const xs = [ex - R * 1.5, ex + R * 1.5, ex + ux * reach - R * 0.9, ex + ux * reach + R * 0.9], ys = [ey - R * 1.5, ey + R * 1.5, ey + uy * reach - R * 0.9, ey + uy * reach + R * 0.9];
+          const x0 = Math.max(0, Math.floor(Math.min(...xs))), y0 = Math.max(0, Math.floor(Math.min(...ys)));
+          const cut = [x0, y0, Math.min(w.width, Math.ceil(Math.max(...xs))) - x0, Math.min(w.height, Math.ceil(Math.max(...ys))) - y0];
+          await shoot(`arrowlife-${name}-t${t}-bare.png`, 'life-bare', null, cut);
+          await shoot(`arrowlife-${name}-t${t}-disc.png`, 'life-disc', { arrow: false, disc: true, arrows: [{ ...one, t: 0 }] }, cut);
+          for (const still of [false, true]) {
+            for (let s = 0; s < life; s++) {
+              await shoot(`arrowlife-${name}-t${t}-${still ? 'still' : 'moves'}-s${String(s).padStart(3, '0')}.png`, still ? 'life-still' : 'life-moves', { arrow: true, disc: true, arrows: [{ ...one, t: s / life, still }] }, cut, { s, life });
+            }
+          }
+          // one whole still of a step named: the sheet proves the cut of that step equal to the whole picture's own px
+          const held = Math.floor(life / 2) + Math.floor(life / (looks.beats * 2));
+          await shoot(`arrowlife-${name}-t${t}-whole-s${String(held).padStart(3, '0')}.png`, 'life-whole', { arrow: true, disc: true, arrows: [{ ...one, t: held / life, still: false }] }, null, { s: held, life });
+          console.log(`effects still: ${name}: tick ${t}: the life of one arrow, ${life} steps twice, the cut ${cut.join(' ')}`);
+        }
+        await w.page.evaluate(() => window.effectsDev.arrowView(null));
+      }
+      writeFileSync(`${OUT}/arrow-${name}.json`, JSON.stringify(facts));
+      await w.context.close();
+    }
+  }
   // THE KEGS' SHEET 3, THE VIEW AND THE FUSE (the lead's two doubts of Dec 5, 8:51 AM MT; dev.ts, kegsView; dev/kegs.ts, kegView): --kegsview 3000[,..]
   // makes three stills of each tick: `bare` (this main), `view` (the sheet's things) and `alone` (each thing's own picture and nothing else of
   // it: what a size and a place are measured on). --kegsat dx,dy moves them all (in L). Nothing of it in the game.

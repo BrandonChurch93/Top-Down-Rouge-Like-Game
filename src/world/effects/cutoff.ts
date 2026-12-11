@@ -107,11 +107,15 @@ export function arrowAt(item: CutoffArrowItem, dark = 0): ArrowAt | null {
   return { ux: dx / far, uy: dy / far, way: Math.atan2(dy, dx), from: rest + nudge, long, headLong: size * ARROW.headLong * k, headWide: size * ARROW.headWide * k, shaft: size * ARROW.shaft * k, alpha };
 }
 
+/** PICK 2: the breadth of the arrow's dark line on this picture, in L: the neutral cue's own, with its floor in points of the screen. */
+export function arrowDark(sink: WorldSink): number {
+  return widths(paintNumbers(sink.highlightAttacks, sink.markPalette), sink.pointL, false, sink.pixelL).dark;
+}
+
 /** The painter of the look: two boxes and two triangles of the code, the cue's graphite first and its off-white over it. */
 export function cutoffArrow(): (item: CutoffArrowItem, sink: WorldSink) => void {
   return (item, sink): void => {
-    // PICK 2: the neutral cue's own dark line, its floor in points of the screen
-    const dark = widths(paintNumbers(sink.highlightAttacks, sink.markPalette), sink.pointL, false, sink.pixelL).dark;
+    const dark = arrowDark(sink);
     const at = arrowAt(item, dark);
     if (at === null) return;
     const { ux, uy, way, alpha } = at;

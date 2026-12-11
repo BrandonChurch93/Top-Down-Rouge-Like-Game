@@ -119,6 +119,7 @@ import { DEG, LEFT, TURN, facingAngle, wayForward } from '../../../sim/weapons/f
 import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
 import { KEG_PUFFS } from '../kegs';
 import { CHAIN as CHAIN_LOOKS, haulChain } from '../haulchain';
+import { ARROW as ARROW_LOOKS, arrowAt, arrowDark, cutoffArrow } from '../cutoff';
 import { DEAD_FUSE_CARD, deadFusePainter } from '../deadfuse';
 import { deadFuseFacts, deadFuseLifeTicks } from '../index';
 import { swingPaintedForL, wingArcDeg } from '../index';
@@ -456,6 +457,8 @@ type Kegged = {
   game?: Map<number, { look: GameKegLook; item: KegItemOfScene }>;
 };
 let kegged: Kegged | null = null;
+/** What `arrowView` asked of the game's painter on the picture last shown (see `arrowSeen`). */
+let arrowSaid: Record<string, unknown>[] = [];
 /**
  * THE KEGS BY THE GAME'S OWN PAINTERS (src/world/effects/kegs.ts, kegPainter; the lead's order of Dec 5, 2026, 9:10 AM
  * MT: "lob and blast built at T49"): `kegsAs('game')` and the stills of `kegsHere` and `kegsRide` are laid by the
@@ -2805,6 +2808,61 @@ const effectsDev = {
     });
     return { tick: now, pxPerL: k, chains: said };
   },
+  /**
+   * THE HART'S PALE ARROW AT THE INSIDE END OF BRAMBLE CUTOFF, A SHEET'S STAND-IN, NOTHING OF IT LISTED BY THE SCENE OF THIS MAIN (../cutoff.ts; kit/REQUESTS.md
+   * R45; the scene's half is the scene builder's 784f7eb9). Each arrow is laid by the GAME's painter (cutoffArrow, the one `installEffects()` names) on a stand-in
+   * shot shown to the scene in a copy of the state: dx, dy the inside end's middle, dx2, dy2 the gap's middle, in L from the middle of the window; `t` the share of
+   * its life spent; `still`: the item carries the bit of Reduce Motion. The item's size is the radius the scene reads (the card of R1, Tell, radius_L).
+   * `disc`: the wall's disc at the inside end, laid by the GAME's neutral cue (the marks' row `warning`, look `neutral`) on a circle of that radius: a STAND-IN of
+   * the wall's inside end, whose own item no ride of this main lists. `arrow` false: the disc alone, the twin the arrow is measured against.
+   * A stand-in shot is laid by the scene where it lays a shot, NOT where it will lay the arrow (the scene's 784f7eb9: over every body). Read `arrowSeen` after `show`.
+   */
+  arrowView(opts: null | { arrow: boolean; disc: boolean; arrows: { dx: number; dy: number; dx2: number; dy2: number; t: number; still?: boolean }[] }): Record<string, unknown> {
+    if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
+    kegged = null; arrowSaid = [];
+    if (!opts) return {};
+    const st = need().state;
+    const now = st.clock.tick, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const px = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const r2 = (n: number): number => Math.round(n * k * 100) / 100;
+    const q: Kegged = { tick: now, hazards: [], shotWas: lookFor('shot', '', ''), kegs: true, flights: new Map(), blasts: new Map(), rolls: new Map(), strays: new Map() };
+    const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
+    const ticks = ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s'));
+    const step = behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticks;
+    const size = kitCardNumber('R1', 'Tell', 'radius_L');
+    const arrow = cutoffArrow(), disc = lookFor('warning', NEUTRAL_LOOK, '') ?? marksWarning;
+    const said: Record<string, unknown>[] = [];
+    opts.arrows.forEach((c, i) => {
+      const at = { x: v.x + c.dx, y: v.y + c.dy }, gap = { x: v.x + c.dx2, y: v.y + c.dy2 };
+      const id = Number.MAX_SAFE_INTEGER - 950 - i;
+      q.hazards.push({
+        id, ownerId: -1, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+        shape: { kind: 'capsule', x0: at.x - step, y0: at.y, x1: at.x, y1: at.y, r }, liveAt: now, endAt: now + ticks, once: true, raw: 0,
+        prev: { x: at.x - step, y: at.y }, own: { hand: BOLT_HAND, vx: step, vy: 0, group: id, rays: 1, stays: false, free: true, ox: at.x - step, oy: at.y },
+      });
+      const item = { x: at.x, y: at.y, x2: gap.x, y2: gap.y, size, t: c.t, flags: c.still ? REDUCE_MOTION : 0 };
+      const row: Record<string, unknown> = { i, endPx: px(at.x, at.y), gapPx: px(gap.x, gap.y), radiusPx: r2(size), t: c.t, flags: item.flags, laid: null };
+      q.strays!.set(id, (sink) => {
+        if (opts.disc) disc({ kind: 'warning', id, x: at.x, y: at.y, size, look: NEUTRAL_LOOK, form: 'live', shape: 'circle', t: 0, flags: 0 } as never, sink);
+        if (!opts.arrow) return;
+        // what the painter is asked for on THIS picture: the sheet's WANTED, to hold against what is counted on the still itself
+        const dark = arrowDark(sink), a = arrowAt(item, dark);
+        row['laid'] = a === null ? null : { darkPx: r2(dark), footPx: r2(a.from), paleFootPx: r2(a.from + dark), paleTipPx: r2(a.from + dark + a.long), longPx: r2(a.long), headLongPx: r2(a.headLong), headWidePx: r2(a.headWide), shaftPx: r2(a.shaft), alpha: a.alpha, way: a.way };
+        arrow(item, sink);
+      });
+      said.push(row);
+    });
+    kegged = q; arrowSaid = said;
+    register('shot', ANY, ANY, (item, sink) => {
+      const f = q.strays!.get(item.id);
+      if (!f) { q.shotWas?.(item, sink); return; }
+      f(sink);
+    });
+    return { tick: now, pxPerL: k, radiusL: size, lifeTicks: ticksOf(settingNumber('hart.bramble.life_s')), looks: ARROW_LOOKS, arrows: said };
+  },
+  /** What `arrowView` asked of the game's painter on the picture last shown (read after `show`): each arrow's wanted places and sizes in px of this window. */
+  arrowSeen(): Record<string, unknown>[] { return arrowSaid; },
   /** By whose painters the stills of `kegsHere` and `kegsRide` are laid from the next call on: `draft` (dev/kegs.ts, sheets 1 to 4) or `game` (src/world/effects/kegs.ts, the painters `installEffects()` names). */
   kegsAs(by: 'draft' | 'game'): string { kegsBy = by === 'game' ? 'game' : 'draft'; return kegsBy; },
   /**
