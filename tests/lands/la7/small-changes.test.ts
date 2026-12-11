@@ -31,9 +31,10 @@
 // 345 dead by the fast tests, 73 living; of the 73, 64 die on the tests of this file and 9 are EQUAL.
 // NOT MEASURED: the 73 against the other tests of the repo (a test outside the fast ones may catch some).
 // MEASURED Dec 10, 2026, on main caf5e0f3 (5:05 PM to 6:31 PM MT), src/sim/boss/marksman-la7-lure.ts: 266
-// changes, 206 dead by the fast tests, 60 living; of the 60, 20 die on the tests of this file, 12 are EQUAL and
-// 28 are not caught, named at its describe by what they are. src/sim/boss/breaker-la7.ts is in
-// ./small-changes-breaker.test.ts.
+// changes, 206 dead by the fast tests, 60 living; of the 60, 20 died on the tests of this file, 12 are EQUAL and
+// 28 were not caught, named at its describe by what they are. MEASURED again Dec 11, 2026 (4:17 AM to 4:20 AM
+// MT), the 60 against this file with its test of l.97: 21 die, 39 live (the 12 EQUAL and 27 not caught).
+// src/sim/boss/breaker-la7.ts is in ./small-changes-breaker.test.ts.
 //
 // No number of the game is typed here: each is read from the data by its name.
 import { describe, expect, it, vi } from 'vitest';
@@ -526,8 +527,8 @@ describe('src/sim/boss/bombardier-la7.ts, Trample the Buds: the small changes it
 // Fast tests: tests/sim/boss/marksman-la7-lure.test.ts, tests/sim/boss/marksman-la7.test.ts,
 // tests/lands/la7/boss-loop.test.ts, tests/lands/la7/signatures.test.ts.
 // 266 changes, 206 dead (4 of them by a run that never ends: the count of l.204 no longer rises), 60 living:
-// 20 caught here, 40 not, each named.
-//   CAUGHT BELOW (20):
+// 21 caught here, 39 not, each named.
+//   CAUGHT BELOW (21):
 //   l.40 `STRAY`: LIVED. The unit file bounds the pieces' stray from above and counts no piece at the bound.
 //   l.71, the ring's middle taken from a place (`-` to `+`): LIVED. Every ring of the fast tests is on the
 //     floor's middle.
@@ -536,6 +537,10 @@ describe('src/sim/boss/bombardier-la7.ts, Trample the Buds: the small changes it
 //   l.93 `way`, its first `*` to `/`; l.149, the first `||` to `&&`, `bulge > 0` to `>=`, `dx * ahead.x` to
 //     `/`, `<= 0` to `<`; l.150, `||` to `&&` (the mouth or his place off the ground): LIVED. The fast tests
 //     aim along the floor's x from a mouth and at a place on the ground, with the data's bow.
+//   l.97, `1 - half * half` to `+`: LIVED. The turn from the mouth to his place is read too short, and the
+//     walk to the first wall begins before him. No fast scene has a wall that the search's tightest circle
+//     crosses on its way to him and the plan's arc does not (first named here as not caught, two scenes tried;
+//     caught Dec 11 by the scene of l.165 with a second wall).
 //   l.119, the mouth's `+ 0` to `- 0`: LIVED (the nought's sign).
 //   l.165, `k <= BENDS` to `<`: LIVED. No fast scene needs the search's last bend, the half circle.
 //   l.179, `arc.through * k` to `/ k`: LIVED. The walk from the mouth to his place walked the mouth's first
@@ -568,11 +573,6 @@ describe('src/sim/boss/bombardier-la7.ts, Trample the Buds: the small changes it
 //     to `*`; l.160 `across`, 2 to 3; l.161 `least` (six: equal outright while the data's bow is one length);
 //     l.167, l.173 `>= 0` to `>` (a bow equal to the length to the bit); l.204 `> most` to `>=` (a stray equal
 //     to the bound to the bit: the test of l.40 tries a hair to each side).
-//   NOT CAUGHT, A CHANGE OF THE RULE (1), said plainly:
-//   l.97, `1 - half * half` to `+`: the turn from the mouth to his place is read too short. The end is then
-//     sought from a place of the arc before him, and found the same; the walk to him stops short of him. A
-//     wall that cuts the arc only in the last part of its way to him would tell it: two scenes tried, neither
-//     did (a wall along the aim cuts the arc's middle, which the short walk still meets).
 // ---------------------------------------------------------------------------------------------------------------
 describe('src/sim/boss/marksman-la7-lure.ts, the Lure Bolts: the small changes its fast tests let live', () => {
   const bulge = (): number => real.number('courtier.lure_bulge_L');
@@ -711,6 +711,39 @@ describe('src/sim/boss/marksman-la7-lure.ts, the Lure Bolts: the small changes i
       // Tighter than a tenth over the half circle across the two, and no tighter than it.
       expect(arc.r, `side ${side}`).toBeGreaterThanOrEqual(rider.x / 2);
       expect(arc.r, `side ${side}`).toBeLessThan((rider.x / 2) * (1 + TENTH));
+    }
+  });
+
+  it('l.97: a wall of the map that only a tighter arc than the plan\'s would cross, between the bow\'s mouth and his place, takes no arc away and moves none', () => {
+    // The scene of l.165: every arc ends on the wall just behind him, and the arc that bows the length is
+    // close to the half circle across the mouth and his place, the tightest bend the search tries. That
+    // half circle stands off their line by half the way between them, more than the bow's length; the arc
+    // of the plan stands off it by the bow's length. A second wall, along their line and half way between
+    // those two heights on the side the arc bows to, is crossed by the half circle and by no place of the
+    // plan's arc: a wall can only end an arc sooner, so no gentler arc bows the length for it, and the
+    // plan's arc is the gentlest still. (The turn from the mouth to his place read too short, the walk to
+    // the first wall begins before him: the half circle then ends on the second wall, bows too little, and
+    // the search finds nothing.)
+    const ring = ringAt(0, 0);
+    const ahead = { x: 1, y: 0 };
+    const TENTH = 1 / 10;
+    const rider = { x: 2 * bulge() * (1 + TENTH), y: 0 };
+    const behind: Bounds = { ...NO_WALLS, x1: rider.x + NEAR };
+    for (const side of [1, -1]) {
+      const open = laid(lureArc(behind, ring, O, rider, ahead, bulge(), side));
+      // Where the plan's arc stands farthest from their line: half the way round from the mouth to him.
+      const through = ((((Math.atan2(rider.y - open.cy, rider.x - open.cx) - open.from) * open.way) % TURN) + TURN) % TURN;
+      const top = placeAt(open, through / 2);
+      const up = Math.sign(top.y);
+      expect(Math.abs(top.y), `side ${side}`).toBeGreaterThan(NEAR);
+      // The second wall: between the plan's arc and the half circle across the two, clear of each.
+      const between = (Math.abs(top.y) + rider.x / 2) / 2;
+      expect(between - Math.abs(top.y), `side ${side}: clear of the plan's arc`).toBeGreaterThan(NEAR);
+      expect(rider.x / 2 - between, `side ${side}: crossed by the half circle`).toBeGreaterThan(NEAR);
+      const walled: Bounds = up > 0 ? { ...behind, y1: between } : { ...behind, y0: -between };
+      // No place of the plan's arc, the mouth to its end, is beyond that wall.
+      for (let k = 0; k <= TURN_STEPS; k++) expect(placeAt(open, (open.turn * k) / TURN_STEPS).y * up, `side ${side}, step ${k}`).toBeLessThan(between);
+      expect(lureArc(walled, ring, O, rider, ahead, bulge(), side), `side ${side}`).toEqual(open);
     }
   });
 
