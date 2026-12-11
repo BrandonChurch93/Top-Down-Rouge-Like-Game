@@ -2,49 +2,55 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## THE STEEL LINE'S PULSE (mutation.ts l.317 to l.359): EIGHTEEN CUTS, AND WHAT HOLDS EACH (Dec 11, 11:30 AM, clock read)
+## THE STEEL LINE'S PULSE (mutation.ts l.317 to l.359): EIGHTEEN CUTS, WHAT HOLDS EACH, AND A FINDING OF MINE WITHDRAWN (Dec 11, 11:46 AM, clock read)
 
-Head: `agent/weapons_helper-frame-status` at c75762ed168a9a1b456b161fc62295b2d228a181 (over main 567ee9a4:
-909b5fbd the made case of O2832, 4af9dcee the statuses' file, 05de72bf / 45413f76 / c75762ed the pulse's
-file). This head SUPERSEDES 4af9dcee as the hand-in. No src/ file moved. MANIFEST.json not moved.
+THIS SECTION REPLACES the one written at 11:30 AM (record 44e53de6), which said a thing that is not so.
+
+Head: `agent/weapons_helper-frame-status` at 19ddda2be2c96e4809d19762aa16f36d57922531. Over main 567ee9a4
+it adds TWO files and no more: tests/sim/weapons/steel_pulse_fallen.test.ts (O2832's made case, 909b5fbd)
+and tests/sim/weapons/frame_status_clauses.test.ts (4af9dcee). No src/ file moved. MANIFEST.json not moved.
 
 WHAT WAS DONE. Eighteen hand-written changes of the pulse's lines of src/sim/weapons/mutation.ts, one at a
 time, the file restored after each by its own text (`CUTS=cutsm.py python3 /tmp/fs/probem.py <files> <tag>`).
 
-MEASURED, against main's four files that name the pulse (mutation.test.ts, steel_pulse_landed.test.ts,
-steel_pulse_wall.test.ts, steel_pulse_fallen.test.ts; 78 tests): 12 RED, 6 GREEN. The six green:
+MEASURED, against four files of main (mutation.test.ts, steel_pulse_landed.test.ts, steel_pulse_wall.test.ts,
+steel_pulse_fallen.test.ts; 78 tests): 12 RED, 6 GREEN. The six green, and what holds each elsewhere:
 
-| cut | line | the change | read |
-|---|---|---|---|
-| 1 | l.317 | `stage >= 3 && m.hurt` -> `m.hurt` (a pulse below the last stage) | a hole |
-| 2 | l.319 | the cooldown's check -> `true` (a pulse on every hit) | a hole |
-| 3 | l.320 | the cooldown never written | a hole |
-| 4 | l.322 | the pulse's beat taken away | a hole |
-| 8 | l.326 | the reach without G | a hole |
-| 12 | l.328 | `at` not copied | equivalent: `at` is made new each tick, nothing a caller sees |
+| cut | line | the change | main's beats_each_line.test.ts, case (H) | the builder's mutation_clauses.test.ts, edb05a64, not on main |
+|---|---|---|---|---|
+| 1 | l.317 | `stage >= 3 && m.hurt` -> `m.hurt` (a pulse below the last stage) | GREEN | RED |
+| 2 | l.319 | the cooldown's check -> `true` (a pulse on every hit) | RED | RED |
+| 3 | l.320 | the cooldown never written | RED | RED |
+| 4 | l.322 | the pulse's beat taken away | RED | GREEN |
+| 8 | l.326 | the reach without G | GREEN | RED |
+| 12 | l.328 | `at` not copied | GREEN | GREEN |
 
-WHY mutation.test.ts l.206 / l.291 PASS WITH THE REST CUT AWAY (STATED, read): they look for no second
-push, and the push cap of the rolling second (pushOf, l.273, `mutation_cc_cap[1]`) refuses the second push
-whether the pulse rested or not. The cap masks the rest.
+All twelve cells MEASURED by me (beats_each_line.test.ts: 13 tests; mutation_clauses.test.ts laid on my tree
+untracked, 86 of 86 passed on main's src, run, then removed). Cut 12 is read as equivalent: `at` is made new
+each tick, nothing a caller sees.
 
-THE BUILDER'S ANSWER (11:24 AM): his tests/sim/weapons/mutation_clauses.test.ts at edb05a64 (branch
-agent/weapons-mutation-clauses, NOT on main) holds l.317, l.319 / l.320 and l.326; the beat and the copy of
-`at` he did not find in it. MEASURED by me (his file laid on my tree untracked, run, then removed; 86 of 86
-passed alone on main's src): cuts 1, 2, 3 and 8 RED, cuts 4 and 12 GREEN. So his file holds four of the six,
-and until it lands on main those four stand held by no test of main.
+THE FINDING WITHDRAWN. At 11:23 AM I told the weapons builder, and wrote here at 11:30 AM, that main's
+tests do not hold the pulse's rest nor its beat. That was the reading of four files, not of main: main's
+tests/sim/weapons/beats_each_line.test.ts (the builder's, O2725) holds the beat, the cooldown's check and
+the cooldown's writing, and I had not laid it in the probe's list. WHAT STANDS: on main, of the files I
+measured, none holds the stage (cut 1) nor the reach by G (cut 8); the builder's unmerged file holds both.
+WHETHER ANOTHER FILE OF MAIN HOLDS THOSE TWO: UNKNOWN. One run of nine more files of tests/sim/weapons that
+name the line (contract3, five_crit, guard, iron_bulwark, made_7e_grid, push_gate, push_share, shape_hits,
+shape_show) did not end inside the probe's 300 seconds on either cut: no count, so no measure.
 
-WHAT MY FILE HOLDS, AFTER THE TRIM. tests/sim/weapons/steel_pulse_rest.test.ts (his yes, by that name): 2
-tests, the pulse's beat alone (said once, `fire`, at the knight's place, on the tick the pulse goes off; no
-beat on a tick with no hit and no body at the mount). MEASURED: 2 of 2 passed alone; cut 4 -> 1 failed of 2.
-The seven tests of 05de72bf held the stage, the rest and the reach as well; those five were taken out by
-45413f76 so that no clause is held twice.
+WHAT BECAME OF MY FILE. tests/sim/weapons/steel_pulse_rest.test.ts (the builder's yes, by that name) was
+written with 7 tests (05de72bf), cut to the beat alone, 2 tests, on the builder's word that his unmerged
+file holds the stage, the rest and the reach (45413f76), and TAKEN OUT WHOLE (19ddda2b) when case (H) of
+main was found to hold the beat: no clause is held twice. It adds nothing to the head now.
 
-A SLIP OF MINE, MENDED. 45413f76 also gave the file another name (steel_pulse_beat.test.ts), which the
-folder's owner had not said yes to. c75762ed put the name back; the text did not change. The name now says
-"rest" and the file holds the beat: a rename is the owner's to say.
+TWO SLIPS OF MINE, BOTH MENDED ON THE HEAD. (1) The probe's list was four files where the folder holds a
+fifth that names the pulse; a grep of the folder for the line before the probe would have shown it. (2)
+45413f76 gave the file a name its folder's owner had not said yes to (steel_pulse_beat.test.ts); c75762ed
+put the name back before the file was taken out.
 
-MEASURED on c75762ed: `npx vitest run` of the three files of mine together: 3 files, 71 tests passed
-(65 + 4 + 2). `npx tsc --noEmit -p .`: no output. Trailer check: 0. The whole npm test: NOT RUN.
+MEASURED on 19ddda2b: `npx tsc --noEmit -p .`: no output. Trailer check: 0. The two files together, run on
+c75762ed before the third was taken out (no text of the two changed since): 69 of the 71 passed there are
+theirs (65 + 4). The whole npm test: NOT RUN.
 
 ## FRAME.TS, THE STATUSES' TURN AND THEIR READS, CLAUSE BY CLAUSE (wh39's second part, my pick under rule 24)
 
