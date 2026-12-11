@@ -6063,6 +6063,23 @@ export class SceneModel {
       if (h.flown !== undefined) it.flown = Math.max(0, h.flown) + alpha * stepL;
       else if (flight !== undefined) it.flown = flight.behind + alpha * stepL;
       shape = s.kind;
+    } else if (s.kind === 'box' && shot) {
+      // A box that is a shot (footprint.ts, isShot: the front of a bolt line that travels; lent to the lords'
+      // builder by the scene's builder, Dec 10, 2026, 9:00 PM MT): its head runs from the front the scene saw
+      // at the tick before to the front now (shot-flights.ts, front: the far end of the capsule that lies in
+      // the box), as wide as the box, its way the box's own, with the flight the scene kept of it.
+      const lane = laneOf(s)!;
+      const flight = this.shotFlights.of(h.id);
+      const was = flight !== undefined && flight.was !== undefined ? flight.was : { x: lane.x1, y: lane.y1 };
+      it = this.item('shot', h.id, lerp(was.x, lane.x1, alpha), lerp(was.y, lane.y1, alpha), lane.r);
+      it.x2 = was.x;
+      it.y2 = was.y;
+      it.angle = lane.way ?? 0;
+      if (h.mouth !== undefined) it.from = h.mouth;
+      else if (flight !== undefined) it.from = flight.mouth;
+      if (h.flown !== undefined) it.flown = Math.max(0, h.flown) + alpha * Math.hypot(lane.x1 - was.x, lane.y1 - was.y);
+      else if (flight !== undefined) it.flown = flight.behind + alpha * flight.step;
+      shape = 'capsule';
     } else if (s.kind === 'capsule' || s.kind === 'box') {
       // A lane: a capsule as it is, a box as the capsule that lies in it with its rectangle said (footprint.ts, laneOf).
       let lane = laneOf(s)!;
