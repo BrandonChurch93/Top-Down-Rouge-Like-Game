@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## Dec 10, 2026, 6:57 PM MT: THE FIRST RULED FORM IN THE FOUR WINDOWS, A SHEET OF FOUR PAGES (fb40, fb41), THE TWO PICKS THAT WAIT BESIDE IT
+## Dec 10, 2026, 6:56 PM MT: THE FIRST RULED FORM IN THE FOUR WINDOWS, A SHEET OF FOUR PAGES (fb40, fb41), THE TWO PICKS THAT WAIT BESIDE IT
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
