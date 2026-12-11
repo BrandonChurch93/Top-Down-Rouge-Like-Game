@@ -39,6 +39,20 @@ planning's module already lays: no code of the module is changed and this file h
    shortest move at which the row is whole in view; none where it is in view already): the row was pressed, so
    it is in view. Found on the sideways phone at Text size 150%, no ride kept, under the storage banner: with
    the list at its first place the row lies under the window's foot and the library refuses the tip.
+   THE FORM STANDS WHERE THE PAGE STANDS AFTER THE PRESS. The page brings a pressed row whole into view by the
+   least move (src/ui/compose.ts, a control's `reach`: its foot at the window's foot where it lies under it, no
+   move where it is whole in view) and begins a list at its top on a new moment. The module's own place for a
+   named row keeps the room of a focus ring under it and so stands further (MEASURED on the sideways phone: 27.5
+   against 23.5 at Text size 100%, no ride kept, under the storage banner), and at Text size 125% and 150%
+   under the storage banner it brought Export to the window's top, where the tip over it lay on the tabs
+   (MEASURED on the four files as first laid: `tab Sound`, `tab Display`, `tab Danger Marks`), against the
+   module's own rule at its tooltips: "a tip never lies on a control other than the one it speaks of".
+   build() below lays every form of the build's that bears the tip with the list at the page's own place: the
+   least move from the list's top at which Export is whole in the window; should the library refuse the tip
+   there or the tip lie on another control, the place nearest to it by the library's half point at which Export
+   is whole in the window and the tip lies on it alone.
+   PICK (rule 24, mine; no plan line gives the place): the page's own place, so the tip points at Export in the
+   page as it is and no line of the page is asked for.
 """
 TOUCH = ['upright_phone', 'sideways_phone', 'ipad']
 PHONES = ['upright_phone', 'sideways_phone']
@@ -58,6 +72,91 @@ SAVE_FORMS = [
      {'saved_run': False, 'banner': 'cannot_save', 'export_done': True, 'scroll': 'export'},
      NO_RUN + ' with the tip of `save_export_done` under the storage banner of `save_cannot_save`.'),
 ]
+
+
+MARK = '_not_approved'
+EXPORT = 'menu.settings.export'      # the words of the button the tip speaks of (screens/settings.py, the Save group)
+TIP = 'tip over export'              # the name the module gives the tip (screens/settings.py, tip_over())
+STEP = 0.5                           # the library's half point: the least move of a list (screens/settings.py, the list's places)
+PRESSED = ('tab', 'secondary', 'small', 'primary', 'icon')      # the roles of the controls of this screen
+
+
+def _on_page(elements, ox=0, oy=0, out=None, moved=0):
+    """Every element with its box in the page, a list's rows where the list's `scroll` shows them."""
+    out = [] if out is None else out
+    for e in elements:
+        b = e.get('box') or [0, 0, 0, 0]; x, y = ox + b[0], oy + b[1] - moved
+        out.append((e, (x, y, b[2], b[3])))
+        _on_page(e.get('children') or [], x, y, out, (e.get('scroll') or 0) if e.get('clip') == 'y' else 0)
+    return out
+
+
+def _laps(a, b):
+    return min(a[0] + a[2], b[0] + b[2]) > max(a[0], b[0]) + 0.01 and min(a[1] + a[3], b[1] + b[3]) > max(a[1], b[1]) + 0.01
+
+
+def _tip_faults(lay):
+    """(the names of the controls other than Export that the tip lies on, whether Export is whole in its window,
+    the list's place) of a laid form with the tip; None where it holds no tip."""
+    page = _on_page(lay['elements'])
+    tips = [b for e, b in page if (e.get('name') or '').startswith(TIP)]
+    if not tips: return None
+    on = sorted({e.get('name') for e, b in page for t in tips
+                 if e.get('text_key') != EXPORT and (e.get('role') in PRESSED or str(e.get('part') or '').startswith('button')) and _laps(t, b)})
+    win = [(e, b) for e, b in page if e.get('clip') == 'y'][0]
+    ex = [b for e, b in page if e.get('text_key') == EXPORT][0]
+    whole = ex[1] >= win[1][1] - 0.01 and ex[1] + ex[3] <= win[1][1] + win[1][3] + 0.01
+    return on, whole, win[0].get('scroll') or 0
+
+
+def _reach(lay):
+    """How far the page moves the list of a laid form from its top to bring Export whole into its window
+    (src/ui/compose.ts, `reach`): Export's foot at the window's foot where it lies under it, else no move."""
+    page = _on_page(lay['elements'])
+    win = [(e, b) for e, b in page if e.get('clip') == 'y'][0]
+    ex = [b for e, b in page if e.get('text_key') == EXPORT][0]
+    return max(0, ex[1] + ex[3] + (win[0].get('scroll') or 0) - (win[1][1] + win[1][3]))
+
+
+def _at(mod, S, m, at):
+    """(the form laid with its list at `at`, its faults, the page's own place of it); None where the library
+    refuses the place or the tip there."""
+    try: lay = mod.build(S, dict(m, state=dict(m['state'], scroll=at)))
+    except Exception: return None
+    found = _tip_faults(lay)
+    if found is None or abs(found[2] - at) > 0.01: return None
+    return lay, found, _reach(lay)
+
+
+def _stands(found, at, reach):
+    return not found[0] and found[1] and abs(reach - at) < 0.01
+
+
+def build(mod, S, m):
+    """mod.build; a form of the build's that bears Export's tip is laid with its list where the page brings it on
+    the press (_reach): the module's own lay where it stands there already, else the lay at the page's place
+    (the window is settled anew at each place, so the place is asked again until it holds), else the place
+    nearest to the page's own at which Export is whole in the window and the tip lies on it alone."""
+    lay = mod.build(S, m)
+    st = m['state']
+    if not (m['id'].endswith(MARK) and st.get('group') == 'save' and st.get('export_done')): return lay
+    own = _tip_faults(lay)
+    if own is None or _stands(own, own[2], _reach(lay)): return lay
+    at, asked = _reach(lay), set()
+    while at not in asked:
+        asked.add(at)
+        got = _at(mod, S, m, at)
+        if got is None: break
+        if _stands(got[1], at, got[2]): return got[0]
+        at = got[2]
+    win = [e for e, b in _on_page(lay['elements']) if e.get('clip') == 'y'][0]
+    best, at = None, 0
+    while at <= (win.get('content_h') or 0):
+        got = _at(mod, S, m, at)
+        if got is not None and not got[1][0] and got[1][1] and (best is None or abs(got[2] - at) < best[0] - 0.01): best = (abs(got[2] - at), got[0])
+        at += STEP
+    if best is None: raise SystemExit(f"{m['id']} on {S.name}: no place of the list at which Export is whole in view and the tip lies on it alone")
+    return best[1]
 
 
 def more(mod):

@@ -521,13 +521,13 @@
      "text_key": "menu.settings.credits"
     }
    ],
-   "scroll": 93.0
+   "scroll": 52.0
   },
   {
    "name": "tip over export",
    "box": [
     171.0,
-    188.0,
+    229.0,
     166.0,
     51.0
    ],
