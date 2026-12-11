@@ -425,3 +425,5 @@ Next lot: late.ts and by-name.ts.
   - MEASURED on 532340b5: tests/sim/boss/lords, 113 files, 112 passed, 1 skipped; 1942 tests passed, 19 skipped, 0 failed. tsc 112 lines, all under tests/world/effects, as the base. node tools/skips.mjs --check exit 0.
   - NOT RUN: the whole npm test, the build, the capture folder. NOT PLAYED: no stored ride. No src moved.
   - Free disk 5279 MB.
+
+- Dec 11, 2026, 5:02 AM MT. JOURNAL. The lead took lot 5 (ld183, 4:17 AM MT) and said yes to lot 6. Lot 6 (seam.ts): 54 lines to change one at a time; 43 run so far, 5 stood so far, 11 NOT RUN yet; no test written yet. One change hung a test of the folder for twenty minutes before I stopped it by hand; the sweep now stops a run after seven minutes by itself. This line is written with no checkout, because the sweep holds the tree. Free disk 5247 MB.
