@@ -92,6 +92,7 @@ STEP = 10                   # the worst place is looked for at every STEP px
 PAD, GAP = 28, 12
 GROUND, INK, SOFT, RULE = (24, 22, 20), (236, 228, 210), (170, 162, 146), (70, 64, 56)
 BYTES_A_PX = 4
+OVER = 2_000_000            # B: a sheet over this is written as a lossless WebP (KIT 167)
 SAY = ''
 
 
@@ -303,6 +304,10 @@ def main(argv):
         y += 30
     out = PROOF / f'Dusk Knight - the {KIND} {part}{SAY} short beside whole, {moment.replace("/", " ")}, the four windows, not approved, main {main_sha} - {width}x{height}.png'
     sheet.save(out, optimize=True)
+    if out.stat().st_size > OVER:      # the lead's rule: "JPEG or WebP for any proof over 2 MB"; lossless, so that the cuts stay px for px
+        out.unlink()
+        out = out.with_suffix('.webp')
+        sheet.save(out, lossless=True, method=6)
     print('WROTE', out.relative_to(ROOT), out.stat().st_size, 'B')
 
 
