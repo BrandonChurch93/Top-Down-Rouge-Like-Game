@@ -2052,3 +2052,28 @@ of the rest; the 23 that did not end count as caught.
   and rider (revision1 notes one body); the test of a second body that left one tick later holds it.
 - NO RULE OF THE LOOP WAS FOUND BROKEN. NOT RUN: `npm test` whole; any build; the new file together with
   `tests/sim/loop`, contract and rider.
+
+### Row O3014: a Cross struck on the step he withdraws (agent E, Dec 11, 2026, 6:15 AM MT)
+
+The keeper's row of 5:49 AM MT. The contract builder read the loop's edges at 5:37 AM MT (no clause says
+more than the loop means; the test of two bodies stays) and the lead took that head at 5:45 AM MT (cch189).
+
+- THE HEAD: `b5278e683dcbbe48aaed37a31adf9c2e96071f08` on `agent/land-8-o3014-judicator`, one commit over
+  `e91c329d56d0ee54666d38f88314ab92540ed8be`, `tests/lands/la8/judicator-ride.test.ts` alone (63 tests, 20
+  new). Handed to the lead at 6:15 AM MT.
+- WHAT THE TEST HOLDS: in the rides as they fall, a strike beat said on the step its body withdraws is not
+  asked to leave its mark (`game-plan/ENEMIES-elites.md` l.19), a mark that stands there is a fault, and none
+  is said withdrawn but on the ride's last step (floor reader 5's reading, his `774230df`). And the case is
+  driven by the test's hand in each of the ten rides: the wave clock set one tick before the next fight's mark
+  on the step before his first Cross's strike; the strike beats are said, he withdraws on that step, no mark
+  of them stands at its end.
+- MEASURED, alone: the file as it stood with `field_zoom_start` turned on a scratch copy to each other row
+  of its list, three rides (5:52:45 to 6:01:33 AM MT): 43 passed each time, so the find (READ, on main
+  `caf5e0f3`) does not come on this src. The mended file: 63 passed (6:04:33 to 6:07:42 AM MT). Red first on
+  the scratch copy: the clause as it was, asked of the driven rides, 9 red of 63 (6:07:59 to 6:11:12 AM MT);
+  the mended file on a src whose withdrawn elite keeps its marks, 9 red of 63 (6:11:12 to 6:14:29 AM MT).
+- NOT HELD, by name (row O3067): whether a hit of the Cross may land on that step. HAND-SET, the ten driven
+  rides: in one (LA8.10, slot 1, seed 20261203) a `riderHit` of the Cross is said on that step, after the
+  strike beats and before the `bossWarning` and `eliteWithdrawn` of the same step; in nine none.
+- A KNOT: floor reader 5's `774230df` turns the same lines of the same file; the lead is told.
+- NOT RUN: `npm test` whole; any build; the other files of `tests/lands/la8` on that head; anything on main.
