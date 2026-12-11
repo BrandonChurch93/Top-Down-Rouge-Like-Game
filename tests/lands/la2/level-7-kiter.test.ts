@@ -58,9 +58,14 @@ const SEVENTH = 6;
 // the cap nearer than the level's end, on the movers after it the Skylord was not killed, and at the last of
 // them his fight never began, so the Owl's volley was not drawn. No rule is broken by it. The gatherer
 // (the kiter who turns to the gems between the packs) begins all three fights on the same head, so the
-// Owl's volley and the Sentinel's seam are drawn and held whole (MEASURED); he is still capped before the
-// Skylord dies, so the three clauses of the level's end are not made of him, by level.ts's own word for a
-// ride MEASURED not to end before the cap. The level's end is held on the fighter's ride of this level
+// Owl's volley and the Sentinel's seam are drawn and held whole (MEASURED). THE LEVEL'S END, both measures
+// and their two heads, so that the clause is not read as never having held: on main
+// caf5e0f39584da7758476ae93e2bed3e05424660 the gatherer ENDS this level, by a Clear at 68,249 steps of the
+// cap's 72,000, the Skylord killed; on the enemies builder's line (f6d804452c1d51a3811ff239b7b71edd3d46bd25
+// and his guard over it) the same gatherer rides to the cap, 72,000 steps, with the Skylord alive: his
+// movers lengthened the ride. So the three clauses of the level's end are not made of him, by level.ts's
+// own word for a ride MEASURED not to end before the cap (the land's owner's yes, Dec 11, 2026, 12:03 AM
+// MT; the lead's fr5x). The level's end is held on the fighter's ride of this level
 // (level-7-ride.test.ts), always. To undo: the rider's word here and in RIDER below, and the last word.
 landLevel(SEVENTH, {}, 'gatherer', false);
 

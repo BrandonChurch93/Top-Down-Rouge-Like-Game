@@ -62,8 +62,8 @@
 //     all its clocks, and its marks in place until thaw"); before that row the same hold fell inside the
 //     Snap's tell, which this file already reads. THE NARROWING: a Snap is told on the first tick at or
 //     after the Orbit's end on which he is not held (`free`, read each tick from Enemy.stunUntil as his own
-//     think reads it), which IS the tick the Orbit ends wherever no hold stands on it; and the floor, that
-//     on one ride at least it is told on that very tick.
+//     think reads it), which IS the tick the Orbit ends wherever no hold stands on it; and the floor, a
+//     test of its own, that on one ride at least it is told on that very tick.
 //   - PAST: on one seed the Orbit was told with the knight in a crowd; he steered out the whole tell and
 //     stood still (the bodies barred him), short of the reach, and the Orbit hit him once. No rule is
 //     broken: l.456's answer is for a knight who CAN ride clean past. THE NARROWING: the clause of the
@@ -384,8 +384,12 @@ describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.
         }
       }
       console.log(`  the Snaps of the knight who stays: ${onEnd} told on the tick the Orbit ended, ${afterHold} on the first tick he was free of a hold that stood on it`);
-      // THE FLOOR: the plain case is ridden, the Snap told on the very tick the Orbit ends.
-      expect(onEnd).toBeGreaterThan(0);
+    });
+
+    it('THE FLOOR of the plain case: one Snap at least is told on the very tick its Orbit ends', () => {
+      const told = orbitsOf(veterans('stay')).filter((o) => o.snap !== null);
+      const onEnd = told.filter((o) => o.snap!.told === o.ended).length;
+      expect(onEnd, `of ${told.length} Snaps told, ${onEnd} were told on the tick the Orbit ended`).toBeGreaterThan(0);
     });
 
     it('a Snap is a solid disk of the trim\'s radius round the boots the Orbit was round ("stationary feet"), of the trim\'s class, clipped by nothing', () => {
@@ -495,7 +499,7 @@ describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.
     it('PAST, THE FLOOR: on one seed at least the knight comes clear past the reach by the strike, so the clean ride is ridden', () => {
       const all = orbitsOf(first('past'));
       console.log(`  PAST: ${all.filter(clear).length} of ${all.length} Orbits found the knight clear past the reach at the strike`);
-      expect(all.filter(clear).length).toBeGreaterThan(0);
+      expect(all.filter(clear).length, `${all.filter(clear).length} of ${all.length} Orbits found the knight clear past the reach at the strike: ${all.map((o) => `${o.atStrike} L out`).join(', ')}`).toBeGreaterThan(0);
     });
   });
 });

@@ -12,15 +12,25 @@
 //   at the enemies builder's 57d8a05c23dffa376551cddf5f89be083f179758, the merge of main's fourth round into
 //   his line: green on main alone and on his line before it, so no one row of his is its cause). THE CAUSE,
 //   MEASURED on the ride's own record: in the third phase the slot of W1, the plain fallback, laid no mark
-//   five times. It is the plan's (game-plan/ENEMIES-lords.md l.30, Room to answer: "If even the plain
-//   fallback cannot be read safely, take a harmless plain recovery"; src/sim/boss/lords/frame.ts,
-//   plainRecovery: the fallback's own recovery, no mark and no tell), and the walk, which reads marks, could
-//   not see a slot that lays none: it read the card after as a stray. THE NARROWING: where the walk waits
-//   for the plain fallback itself and the next attack is the card after it in the loop, the slot is counted
-//   as empty, and it must show as time: the wait before that attack is longer than every wait of the same
-//   phase between two attacks with no empty slot between them. A card left out with no recovery in its
-//   place is a stray still, and so is an empty slot of any card but the plain fallback (such a card's place
-//   is the fallback's, l.30). How many slots stood empty is said in the test's line.
+//   five times, each after W6. The path is the plan's (game-plan/ENEMIES-lords.md l.30, Room to answer: "If
+//   even the plain fallback cannot be read safely, take a harmless plain recovery"; src/sim/boss/lords/
+//   frame.ts, startTell to plainRecovery: the fallback's own recovery, no mark and no tell; the row O824),
+//   and the walk, which reads marks, could not see a slot that lays none: it read the card after as a
+//   stray. THE NARROWING: where the walk waits for the plain fallback itself, in its own slot, and the next
+//   attack is the card after it in the loop, the slot is counted as empty and stepped over. An empty slot
+//   of any card but the plain fallback is a stray still (such a card's place is the fallback's, l.30).
+//   WHAT HOLDS THE EMPTY SLOT ITSELF is not this ride, which sees marks alone, but the lords' own bed:
+//   tests/sim/boss/lords/no-tick.test.ts (O824) holds that W1 with no placement takes the recovery of its
+//   card to the tick, then the rest, then the loop's next slot. (MEASURED Dec 11, 2026, a change of its
+//   own, put back: with that recovery cut to no tick this ride stays green and that file goes red; a first
+//   clause of this file that asked the empty slot to show as a longer wait did not go red on it and was
+//   taken out, for a clause never seen red holds nothing.)
+//   THE FLOOR, the land's owner's (the elites' builder's) word: a Warden whose plain fallback never lays its
+//   mark in a phase must not pass by a long line of empty slots. In every phase where a slot of the plain
+//   fallback stood empty, its mark is laid in its own slot once at least.
+//   NOT HELD HERE, and named: how many slots may stand empty (the count is said in the test's line), and
+//   why five stand empty on that source and none on main: the lords' builder's row (his word of Dec 11,
+//   2026, 12:05 AM MT: l.30 goes on "and flag the map or card", and the frame flags nothing today).
 // - THE LORD'S WOLVES (l.135: "Helpers: Two base Dire Wolves at once. W4 adds up to two"; l.181, W4: "Phase
 //   II only. Empty cap space is not backfilled until the next W4"; l.203, W6: "No wolf rises from the
 //   dirt"). Held: every helper first seen in his fight is the data's helper body, not of the tougher tier
@@ -67,17 +77,12 @@ describe('the plan against the ride of the tenth level: the lord\'s fight order 
     expect(to).toBeGreaterThan(from);
     // One entry an attack: the marks of one card laid on one tick are one attack.
     const walked: string[] = [];
-    /** The tick each attack's first mark was laid, by its place in `walked`. */
-    const laid: number[] = [];
     let lastKey = '';
     for (const h of marks) {
       const code = codeOf.get(h.attack);
       expect(code, `${h.attack} on tick ${h.tick} is a card of ${section.name}`).toBeDefined();
       const key = `${h.tick}:${code!}`;
-      if (key !== lastKey) {
-        walked.push(code!);
-        laid.push(h.tick);
-      }
+      if (key !== lastKey) walked.push(code!);
       lastKey = key;
     }
     expect(walked.length).toBeGreaterThan(NONE);
@@ -88,24 +93,24 @@ describe('the plan against the ride of the tenth level: the lord\'s fight order 
     let fallbacks = NONE;
     const strays: string[] = [];
     const perPhase: number[] = section.order.map(() => NONE);
-    /** The waits before an attack, in ticks, by the phase: after an empty slot of the plain fallback, and after none. */
-    const waitsEmpty: number[][] = section.order.map(() => []);
-    const waitsPlain: number[][] = section.order.map(() => []);
-    /** The phase the attack before stood in; under nought before the first. */
-    let phaseBefore = -ONE;
+    /** By the phase: the slots of the plain fallback that stood empty, and the times its mark was laid in its own slot. */
+    const empty: number[] = section.order.map(() => NONE);
+    const own: number[] = section.order.map(() => NONE);
     for (let i = NONE; i < walked.length; i += ONE) {
       const code = walked[i]!;
-      const wait = i > NONE ? laid[i]! - laid[i - ONE]! : NONE;
       const loop = section.order[phase]!;
       const want = entered ? loop[at % loop.length]! : section.entry[phase]!;
       const next = phase + ONE < section.order.length ? (section.entry[phase + ONE] ?? section.order[phase + ONE]![NONE]!) : null;
       if (code === want) {
+        if (entered && want === section.fallback) own[phase]! += ONE;
         if (entered) at += ONE; else entered = true;
         perPhase[phase]! += ONE;
       } else if (code === next) {
         phase += ONE;
         entered = true;
         at = section.entry[phase] === null ? ONE : NONE;
+        // A phase with no entry card begins with its loop's first card: the plain fallback's own slot where it is that card.
+        if (section.entry[phase] === null && code === section.fallback) own[phase]! += ONE;
         perPhase[phase]! += ONE;
       } else if (code === section.fallback && entered) {
         at += ONE;
@@ -115,26 +120,17 @@ describe('the plan against the ride of the tenth level: the lord\'s fight order 
         // The plain fallback's own slot stood empty (l.30, "a harmless plain recovery"): stepped over, and this card walked.
         at += TWICE;
         perPhase[phase]! += ONE;
-        waitsEmpty[phase]!.push(wait);
-        phaseBefore = phase;
-        continue;
+        empty[phase]! += ONE;
       } else {
         strays.push(`attack ${i + ONE} is ${code}, the walk waits for ${want}${next === null ? '' : ` or ${next}`} in phase ${phase + ONE}`);
-        phaseBefore = -ONE;
-        continue;
       }
-      // A wait with no empty slot in it: between two attacks of one phase (a gate lies between two phases).
-      if (phaseBefore === phase) waitsPlain[phase]!.push(wait);
-      phaseBefore = phase;
     }
-    const empties = waitsEmpty.reduce((sum, waits) => sum + waits.length, NONE);
-    console.log(`  ${level.id}, ${section.name}: ${walked.length} attacks from tick ${from} to ${to}; a phase ${perPhase.join(', ')}; the plain fallback in a card's place ${fallbacks} times, its own slot empty ${empties} times; the order ${section.order.map((l) => l.join(' ')).join(' | ')}`);
-    expect(strays).toEqual([]);
-    // An empty slot shows as time: the wait over it is longer than every wait of its phase that holds none.
-    waitsEmpty.forEach((waits, p) => {
-      for (const over of waits) expect(over, `phase ${p + ONE}: the wait of ${over} ticks over an empty slot of ${section.fallback}, against the waits ${waitsPlain[p]!.join(', ')} with none`).toBeGreaterThan(Math.max(NONE, ...waitsPlain[p]!));
-      if (waits.length > NONE) expect(waitsPlain[p]!.length, `phase ${p + ONE}: waits with no empty slot to read the empty ones against`).toBeGreaterThan(NONE);
+    console.log(`  ${level.id}, ${section.name}: ${walked.length} attacks from tick ${from} to ${to}; a phase ${perPhase.join(', ')}; the plain fallback in a card's place ${fallbacks} times, its own slot empty ${empty.join(', ')} times a phase and marked ${own.join(', ')}; the order ${section.order.map((l) => l.join(' ')).join(' | ')}`);
+    // THE FLOOR: where a slot of the plain fallback stood empty in a phase, its mark was laid in its own slot there once at least.
+    empty.forEach((slots, p) => {
+      if (slots > NONE) expect(own[p]!, `phase ${p + ONE}: the slot of ${section.fallback} stood empty ${slots} times and its mark was never laid in its own slot`).toBeGreaterThan(NONE);
     });
+    expect(strays).toEqual([]);
     expect(phase).toBe(section.order.length - ONE);
     expect(run.facts.events['lordPhase'] ?? NONE).toBe(section.order.length - ONE);
     expect(run.facts.events['lordKilled'] ?? NONE).toBe(ONE);
