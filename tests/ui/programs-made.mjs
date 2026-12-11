@@ -72,14 +72,22 @@ export function recorder(scope, keep) {
       }
     };
   }
-  // THE FIRSTS OF THE CARD: a test turned on for the first time in its context, a store built, a frame made. The
-  // names are the card's own, read from the context; the kinds' names are the judge's (the test holds that they agree).
-  const firsts = { test: 'test', store: 'store', frame: 'frame' };
+  // THE FIRSTS OF THE CARD: a test turned on for the first time in its context, a question first asked of it, a
+  // store built, a frame made. The names are the card's own, read from the context; the kinds' names are the
+  // judge's (the test holds that they agree).
+  const firsts = { test: 'test', ask: 'ask', store: 'store', frame: 'frame' };
+  // THE QUESTIONS OF THE CARD (G3's row lent to floor reader 10, Dec 10, 2026, 1:12 PM MT): the calls that set how
+  // the card tests a dot against the stencil and against the depth, and which bits of the stencil it writes. Each
+  // is kept at its first asking in its context with arguments not asked before. Beside each call: how many of its
+  // first arguments are words of the card; the rest are numbers of the page's own and are kept as numbers.
+  const questions = { stencilFunc: 1, stencilFuncSeparate: 2, stencilOp: 3, stencilOpSeparate: 4, stencilMask: 0, stencilMaskSeparate: 1, clearStencil: 0, depthFunc: 1 };
+  const words = ['NEVER', 'LESS', 'EQUAL', 'LEQUAL', 'GREATER', 'NOTEQUAL', 'GEQUAL', 'ALWAYS', 'KEEP', 'ZERO', 'REPLACE', 'INCR', 'INCR_WRAP', 'DECR', 'DECR_WRAP', 'INVERT', 'FRONT', 'BACK', 'FRONT_AND_BACK'];
   const tests = ['BLEND', 'CULL_FACE', 'DEPTH_TEST', 'DITHER', 'POLYGON_OFFSET_FILL', 'RASTERIZER_DISCARD', 'SAMPLE_ALPHA_TO_COVERAGE', 'SAMPLE_COVERAGE', 'SCISSOR_TEST', 'STENCIL_TEST'];
   const forms = ['DEPTH24_STENCIL8', 'DEPTH32F_STENCIL8', 'DEPTH_STENCIL', 'DEPTH_COMPONENT16', 'DEPTH_COMPONENT24', 'DEPTH_COMPONENT32F', 'STENCIL_INDEX8', 'RGBA8', 'RGBA4', 'RGB565', 'RGB5_A1', 'RGB8', 'SRGB8_ALPHA8', 'RGBA16F', 'RGBA32F'];
   const nameIn = (gl, names, value) => names.find((n) => gl[n] === value) || String(value);
   const keepFirst = (kind, what) => { seen.firsts.push({ step: seen.step, ended: seen.ended, screen: seen.screen, kind, what }); };
   const turned = new WeakMap();
+  const askedOf = new WeakMap();
   const textOf = new WeakMap();
   const partsOf = new WeakMap();
   const rowOf = new WeakMap();
@@ -99,6 +107,17 @@ export function recorder(scope, keep) {
       if (!on.has(cap)) { on.add(cap); keepFirst(firsts.test, nameIn(this, tests, cap)); }
       return enable.call(this, cap);
     };
+    for (const call of Object.keys(questions)) {
+      const ask = proto[call];
+      if (!ask) continue;
+      proto[call] = function (...a) {
+        let asked = askedOf.get(this);
+        if (!asked) { asked = new Set(); askedOf.set(this, asked); }
+        const what = `${call}(${a.map((value, at) => (at < questions[call] ? nameIn(this, words, value) : String(value))).join(', ')})`;
+        if (!asked.has(what)) { asked.add(what); keepFirst(firsts.ask, what); }
+        return ask.apply(this, a);
+      };
+    }
     if (store) proto.renderbufferStorage = function (...a) {
       keepFirst(firsts.store, `${nameIn(this, forms, a[1])}, ${a[2]} by ${a[3]}`);
       return store.apply(this, a);
@@ -181,26 +200,34 @@ export function sortOf(rows) {
   return { before, inside, after };
 }
 
-/** The kinds of a first of the card: a test of the card turned on, a store built, a frame made. */
+/** The kinds of a first of the card: a test of the card turned on, a question of the card first asked, a store built, a frame made. */
 export const TEST = 'test';
+export const ASK = 'ask';
 export const STORE = 'store';
 export const FRAME = 'frame';
 
 /** One line that tells a first of the card: its step, its screen and what the card did. */
 export function lineOfFirst(row) {
-  const did = row.kind === TEST ? `the card's test ${row.what} turned on for the first time` : row.kind === STORE ? `a store of the card built (${row.what})` : 'a frame of the card made';
+  const did = row.kind === TEST ? `the card's test ${row.what} turned on for the first time` : row.kind === ASK ? `the card asked ${row.what} for the first time` : row.kind === STORE ? `a store of the card built (${row.what})` : 'a frame of the card made';
   return `step ${row.step}, screen ${row.screen}: ${did}`;
+}
+
+/** One line that tells the questions first asked in one picture: its step, its screen (the first row's), how many, and each. */
+export function lineOfAsks(rows) {
+  return `step ${rows[0].step}, screen ${rows[0].screen}: ${rows.length} question${rows.length === 1 ? '' : 's'} of the card asked for the first time: ${rows.map((row) => row.what).join('; ')}`;
 }
 
 /**
  * The firsts the recorder kept, sorted: `before` the ride's first step (the page's start and the load: no fault),
- * inside the ride `faults` (a test of the card turned on for the first time: the first telling mark of a page, the
- * long picture a player meets in mid play) and `built` (a store built, a frame made: told, they come with every
- * first showing of a screen), `after` its end (told). `blind`: nothing kept before the ride, the list proves nothing.
+ * inside the ride `faults` (a test of the card turned on for the first time, or a question of the card asked for
+ * the first time: the first telling mark of a page, the long picture a player meets in mid play; the cause is
+ * judged, not the picture's time) and `built` (a store built, a frame made: told, they come with every first
+ * showing of a screen), `after` its end (told). `blind`: nothing kept before the ride, the list proves nothing.
  */
 export function judgeFirsts(rows) {
   const { before, inside, after } = sortOf(rows);
-  return { before, faults: inside.filter((row) => row.kind === TEST), built: inside.filter((row) => row.kind !== TEST), after, blind: before.length === 0 };
+  const fault = (row) => row.kind === TEST || row.kind === ASK;
+  return { before, faults: inside.filter(fault), built: inside.filter((row) => !fault(row)), after, blind: before.length === 0 };
 }
 
 /** The folder of the page that holds the packs (the world's ASSETS, src/world/sheets/load.ts, without its leading dot). */
