@@ -263,6 +263,12 @@ export interface BodyDef {
   role: string;
   hpClass: string;
   hp: number;
+  /**
+   * The health a body of it is born with in its tougher form, before the multiplier of its asking: its
+   * behaviour's own line of the tougher tier (tierClassOf), the class's own where the line keeps the class
+   * or there is none.
+   */
+  hpTough: number;
   radius: number;
   hurtRadius: number;
   /** The gait's place in GAITS, and the speeds of every gait in L a second. */
@@ -314,6 +320,43 @@ const FLYING_ROLES = ['Flier', 'Swarmer (event)'] as const;
 
 function lower(word: string): string {
   return word.toLowerCase();
+}
+
+/** The two openings of a card's Changes that name the health class of its tougher tier: one class up, or the class kept. */
+const TIER_UP = /^Tougher tier (\w+) to (\w+)/;
+const TIER_STAYS = /^Tougher tier stays (\w+)/;
+/** The words between a card's attack and whose it is, in its heading. */
+const WHOSE = ', ';
+
+/**
+ * The health class a tougher body is born with, by its behaviour's own line of the tougher tier (the lead's
+ * ruling of Dec 10, 2026, en36: "Health by each behaviours own line: l.88, l.137, l.212, l.250, l.287, l.373,
+ * l.421, l.447 go up one class; l.175, l.325, l.473, l.500 keep theirs; l.395 I read as the caster alone
+ * taking the health and cooldown of Raise (l.373), the ring unchanged ... The 1.6 is used nowhere"; the lines
+ * are game-plan/ENEMIES-behaviours.md's, each the Changes of a card; BALANCE.md l.230, "one health class up
+ * per behaviour card"). The card named for the body itself is asked first, then the card of its behaviour:
+ * so a body whose own card names no class (l.395, "changes only caster health and cooldown as Raise") takes
+ * its behaviour's. Null where neither names one (the flock of an event: its card, l.121, is no line of the
+ * ruling).
+ * STAND-IN, owed by me to swap: the data holds these sentences (enemyCards, fields.Changes.raw) and no named
+ * word of the two classes (asked of the data's builder Dec 11, 2026, 10:59 AM MT); until it names them the
+ * class is read off the sentence's opening, as ./splitter.ts childClassOf reads "Tougher children are".
+ * PICK (the ruling names the lines and not how a body finds its line): the card whose heading ends in the
+ * body's land and name, then the first card of its behaviour's regulars that names a class. To undo: the
+ * list `who` below.
+ */
+function tierClassOf(cards: readonly EnemyCard[], role: string, landCode: string, name: string): string | null {
+  const who = [`${landCode} ${name}`, role];
+  for (const whose of who) {
+    for (const card of cards) {
+      const at = card.heading.indexOf(WHOSE);
+      if (at < 0 || card.heading.slice(at + WHOSE.length) !== whose) continue;
+      const raw = card.fields['Changes']?.raw ?? '';
+      const said = TIER_UP.exec(raw)?.[2] ?? TIER_STAYS.exec(raw)?.[1];
+      if (said !== undefined) return said;
+    }
+  }
+  return null;
 }
 
 /** The roster body of a data id: the catalogue gives the name and the land, the rosters the body. */
@@ -408,9 +451,15 @@ export function bodyDef(data: SimData, id: DataId, form: EnemyForm): BodyDef {
   const shield = !named && role === SHIELD_ROLE;
   const guardDeg = named ? guardArcDeg(own, cards, body.name) : shield ? planNumber('shieldbearer_guard_arc_deg') : null;
   const toughDeg = shield && !elite ? planNumber('shieldbearer_tougher_guard_arc_deg') : guardDeg;
+  // The tougher tier is the regulars' (an elite's card names none: l.186, "No additional tier variant"): the
+  // class its line names, whole, as the class's own health is.
+  const landCode = data.tables.rosters.find((l) => l.bodies.includes(body))?.code ?? '';
+  const tierClass = elite ? null : tierClassOf(cards, role, landCode, body.name);
+  const hp = data.number(`hp_${sizeClass}` as SettingName) * share;
   const def: BodyDef = {
     id, name: body.name, role, hpClass,
-    hp: data.number(`hp_${sizeClass}` as SettingName) * share,
+    hp,
+    hpTough: tierClass === null ? hp : data.number(`hp_${lower(tierClass)}` as SettingName),
     radius: data.number(`enemy_${sizeClass}_body_radius_L` as SettingName),
     hurtRadius: data.number(`enemy_${sizeClass}_hurt_radius_L` as SettingName),
     gait,

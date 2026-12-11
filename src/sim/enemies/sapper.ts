@@ -116,12 +116,12 @@ function arm(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): voi
   const shared = { ownerId: e.id, owner: 'enemies' as const, attack, phase: 'tell' as const, liveAt: k.until, endAt: end, once: true, clip: 'walls' as const };
   if (isElite(e)) {
     const core = num(heading, 'coreRadius_L');
-    const inner = addHazard(state, { ...shared, class: classes[0]!, shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: core }, raw: host.raw(classes[0]!), own: { hand: BLAST, stays: true, group: -1, zones: classes.length } });
-    addHazard(state, { ...shared, class: classes[1]!, shape: { kind: 'ring', x: e.pos.x, y: e.pos.y, rInner: core, rOuter: r }, raw: host.raw(classes[1]!), own: { hand: BLAST, stays: true, group: inner.id, zones: classes.length } });
+    const inner = addHazard(state, { ...shared, class: classes[0]!, shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: core }, raw: host.raw(classes[0]!, e), own: { hand: BLAST, stays: true, group: -1, zones: classes.length } });
+    addHazard(state, { ...shared, class: classes[1]!, shape: { kind: 'ring', x: e.pos.x, y: e.pos.y, rInner: core, rOuter: r }, raw: host.raw(classes[1]!, e), own: { hand: BLAST, stays: true, group: inner.id, zones: classes.length } });
     inner.own['group'] = inner.id;
     k.hz = inner.id;
   } else {
-    const h = addHazard(state, { ...shared, class: classes[0]!, shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r }, raw: host.raw(classes[0]!), own: { hand: BLAST, stays: true, group: -1, zones: 1 } });
+    const h = addHazard(state, { ...shared, class: classes[0]!, shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r }, raw: host.raw(classes[0]!, e), own: { hand: BLAST, stays: true, group: -1, zones: 1 } });
     h.own['group'] = h.id;
     k.hz = h.id;
   }

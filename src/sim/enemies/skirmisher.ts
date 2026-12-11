@@ -105,7 +105,7 @@ function reservePool(state: State, ctx: Ctx, e: Enemy, host: Host): void {
   const never = Number.MAX_SAFE_INTEGER;
   addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: ACID.split(',')[0]!.trim(), class: cls, phase: 'tell',
-    shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: 0 }, liveAt: never, endAt: never, once: true, raw: host.raw(cls),
+    shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: 0 }, liveAt: never, endAt: never, once: true, raw: host.raw(cls, e),
     effect: 'none',
     own: { hand: RESERVE, rule: DEPOSIT, claim: true, glob: -1, effect: 'none', stays: true },
   });
@@ -242,7 +242,7 @@ function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
     const h = addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: (isToad(ctx, e) ? ACID : heading).split(',')[0]!.trim(), class: cls, phase: 'tell',
       shape: rayShape(stops, e, heading, dir),
-      liveAt: k.until, endAt: k.until, once: true, raw: host.raw(cls), own: { hand: 'skirmisher.line' },
+      liveAt: k.until, endAt: k.until, once: true, raw: host.raw(cls, e), own: { hand: 'skirmisher.line' },
     });
     play.marks.push(h.id);
   }
@@ -268,7 +268,7 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
     const h = addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack, class: cls, phase: 'live',
       shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: e.pos.x + dir.x * open, y1: e.pos.y + dir.y * open, r },
-      liveAt: state.clock.tick, endAt: state.clock.tick + ticks, once: true, raw: host.raw(cls),
+      liveAt: state.clock.tick, endAt: state.clock.tick + ticks, once: true, raw: host.raw(cls, e),
       // Contract 3 (H9): the shot's place one tick before, for the picture between two ticks.
       prev: { x: e.pos.x, y: e.pos.y },
       // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): the place the shot left its shooter,

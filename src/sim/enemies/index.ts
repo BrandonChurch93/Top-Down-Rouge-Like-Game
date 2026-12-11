@@ -841,10 +841,22 @@ function capOf(state: State, e: Enemy, card: CardDef): number {
  * PICK (BALANCE.md l.258 says "wave enemies" and names no list): every hazard the module lays by this
  * number, an elite's among them (Host.raw), and another body's strike on a body (Host.hurt), as the rider's
  * module takes every strike whose owner is the enemies'. To undo: the factor's line below.
+ *
+ * With `of`, the body whose own card's strike it is: a tougher body's is `tier2_dmg` times it (the lead's
+ * ruling of Dec 10, 2026, en36: "Damage and experience by tier2_dmg and tier2_xp for every tougher body";
+ * BALANCE.md l.230, "x1.25 damage"). The word of the body is the one switch (./reads.ts, tougher): a body
+ * sent plain on a level of the tier strikes as a plain one.
+ * PICK (the ruling says "every tougher body" and names no list of strikes): the strikes of the body's own
+ * cards, its behaviour's and the one named for it, and its touch (the rider's module lands that one). What
+ * stays the class's own on a tougher body: a strike a rule of the land lays at it or at its death (./lands,
+ * ./shards.ts: the land's, by the land's card), the Dead Fuse's pop (it hurts no rider), the flock of an
+ * event (its card, ENEMIES-behaviours.md l.121, is no line of the ruling) and a blast's hurt of another body
+ * (Host.hurt: what a body does to a body is no damage of the tier's table). To undo: the `of` of each call.
  */
-function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
+function rawOf(state: State, ctx: Ctx, cls: DamageClass, of?: Enemy): number {
   const { land, level } = state.meta.level;
-  return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 + ctx.data.number('land_dmg_step') * (land - 1)) * waveDamageMult(state, ctx);
+  const raw = ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 + ctx.data.number('land_dmg_step') * (land - 1)) * waveDamageMult(state, ctx);
+  return of !== undefined && tougher(of) ? raw * ctx.data.number('tier2_dmg') : raw;
 }
 
 /** True for a body the push table of BALANCE-build.md l.98 to l.106 calls an elite. */
@@ -1103,10 +1115,9 @@ function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: numbe
  * l.175; ./reads.ts, tougher: the director's word of the body, by its clock of the tier, l.717 to l.719), the
  * regular's for a plain one. No number of the level is read: on a level of the tier a body sent plain keeps
  * the regular's arc.
- * PICK (BALANCE.md l.958, "Tougher tier (not modelled separately; inside the level step)"; the lead's ruling
- * of Dec 7, 2026, 9:22 AM MT, reading (a)): a tougher body takes what its cards change and nothing of
- * health, damage or experience; `tier2_hp`, `tier2_dmg` and `tier2_xp` are read by no rule. To undo: a
- * multiplier at the spawn, by the same word of the body.
+ * The health, the damage and the experience of a tougher body are the lead's ruling of Dec 10, 2026 (en36,
+ * which takes the place of reading (a) of Dec 7): the health at the spawn (./bodies.ts, hpTough), the damage
+ * in rawOf, the experience where the gem is laid.
  */
 function guardHalfOf(e: Enemy, def: BodyDef): number {
   return tougher(e) ? def.guardHalfTough : def.guardHalf;
@@ -1227,7 +1238,7 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
   const hazard = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, class: cls, phase,
     shape,
-    liveAt, endAt: liveAt + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
+    liveAt, endAt: liveAt + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls, e), own: {},
     // A card that lays no mark for this body (CardDef.mark, the data's): its blow says so to the picture.
     // A lane that lays its mark carries its card's rectangle as the mark (laneMark); a fan's mark is its shape.
     // The word of a lane's mark is the way of its tell (the contract's T50, DANGER_MARK_KINDS): 'chevrons' on
@@ -1902,7 +1913,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
     stride(e: Enemy, gait: Gait): number {
       return gaitSpeed(ctx.data, gaitOf(state, ctx, e, GAITS.indexOf(gait))) * e.slowMult * dt;
     },
-    raw: (cls: DamageClass): number => rawOf(state, ctx, cls),
+    raw: (cls: DamageClass, of?: Enemy): number => rawOf(state, ctx, cls, of),
     // The way of a body along a line: stopped where a push along it would be (./clip.ts: a solid of the
     // field for a ground body, the wall of a locked ring), with no slide.
     way: (e: Enemy, dx: number, dy: number): number => clipShare(state, e, { x: dx, y: dy }, solidsFor(state, ctx, e, defOf(e))),
@@ -1980,7 +1991,8 @@ export function hostOf(state: State, ctx: Ctx): Host {
       }
       // PICK (ENEMIES-behaviours.md l.343, l.367 name a child's class and no health step of the minute): a
       // child takes the share of its class's health its living parent came with, the whole when none lives.
-      const hpMult = parent !== null && parent.maxHp > 0 ? parent.maxHp / defOf(parent).hp : 1;
+      // (A tougher parent came with its share of its tier's health: ./bodies.ts, hpTough.)
+      const hpMult = parent !== null && parent.maxHp > 0 ? parent.maxHp / (tougher(parent) ? defOf(parent).hpTough : defOf(parent).hp) : 1;
       const of = parent !== null ? parent.id : small ? small.of : -1;
       const child = enemies.spawn(state, ctx, { body, form, pos, hpMult: small ? 1 : hpMult, hp: null, slot: -1, ...(of >= 0 ? { parent: of } : {}) });
       const ai = aiOf(child);
@@ -2456,7 +2468,12 @@ export const enemies: EnemiesModule = {
 
   spawn(state: State, ctx: Ctx, request: SpawnRequest): Enemy {
     const def = bodyDef(ctx.data, request.body, request.form);
-    const maxHp = def.hp * request.hpMult;
+    // A body asked tougher is born with the health of its tier's class (./bodies.ts, hpTough: its behaviour's
+    // own line; the lead's ruling of Dec 10, 2026, en36), a plain one with its class's own; the multiplier of
+    // the asking stands on either. The setting `tier2_hp` is read by no rule ("The 1.6 is used nowhere").
+    // PICK (the ruling names the health and not the class word): Enemy.hpClass stays the roster's on a
+    // tougher body, so its gem, its push and its size are the plain body's. To undo: the word at the spawn.
+    const maxHp = (request.tougher === true ? def.hpTough : def.hp) * request.hpMult;
     // A coin carrier (gold_carrier_share) is drawn for a body of the waves and of the events only: an elite
     // pays by its pouch and its chest, a helper pays nothing (ENEMIES-behaviours.md, Fight helpers).
     const carries = (request.form === 'regular' || request.form === 'event') && ctx.stream('gold.carrier').next() < ctx.data.number('gold_carrier_share');

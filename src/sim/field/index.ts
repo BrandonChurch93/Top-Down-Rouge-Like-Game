@@ -1077,7 +1077,14 @@ export const field: BuiltField = {
     if (!credit && !inView(state, from.pos, from.radius)) return;
     const elite = from.form === 'elite' || from.form === 'namedElite';
     const xpName = elite ? 'xp_elite' : `xp_${from.hpClass.toLowerCase()}`;
-    if (xpName in ctx.data.tables.settings) placeGem(state, ctx, from.pos, ctx.data.number(xpName as SettingName));
+    // A LENT LINE (the rider and field builder's yes of Dec 11, 2026, 11:02 AM MT, to the enemies' builder,
+    // for the head of the tougher tier alone): the gem of a body that came in its tougher form (Enemy.tougher)
+    // holds `tier2_xp` times its class's experience (BALANCE.md l.958, "Tougher tier"; the lead's en35 and
+    // his ruling en36 of Dec 10, 2026: "Damage and experience by tier2_dmg and tier2_xp for every tougher
+    // body"). One gem, as a plain body's; an elite is never tougher (the contract's Enemy.tougher) and is
+    // asked again here.
+    const tierXp = from.tougher === true && !elite ? ctx.data.number('tier2_xp') : 1;
+    if (xpName in ctx.data.tables.settings) placeGem(state, ctx, from.pos, ctx.data.number(xpName as SettingName) * tierXp);
     if (elite) placeCoin(state, ctx, from.pos, ctx.data.number('pouch'), LINE.pouch);
     if (from.carriesGold) placeCoin(state, ctx, from.pos, ctx.data.number('coin'), LINE.coin);
     // The gold runner's purse (BALANCE.md l.197: "its gem plus a purse of 50 gold x the land's gold factor if

@@ -236,7 +236,7 @@ export const splitter: Hand = {
         const none = unmarked(heading, tierOf(e) === 'regular', shape, tick);
         k.hz = addHazard(state, {
           ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'live',
-          shape, liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
+          shape, liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls, e), own: {},
           ...(none ? { mark: none } : {}),
         }).id;
       }
@@ -294,7 +294,7 @@ export const splitter: Hand = {
       const cls = strikeClass(state, ctx, e, classOf(heading));
       k.hz = addHazard(state, {
         ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
-        shape: boxOf(e, heading), liveAt: k.until, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls), own: {},
+        shape: boxOf(e, heading), liveAt: k.until, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls, e), own: {},
         // The card's rectangle is the mark (the manager's BUILD-36; ./hand.ts, cardBox); what hurts stays the
         // capsule that lies in it (boxOf) until the lead's word on the boxes.
         mark: { kind: 'clamp', shape: cardBox(e.pos.x, e.pos.y, e.pos.x + keysOf(e).dx * num(heading, 'boxLength_L'), e.pos.y + keysOf(e).dy * num(heading, 'boxLength_L'), num(heading, 'boxWidth_L') / 2), from: state.clock.tick },

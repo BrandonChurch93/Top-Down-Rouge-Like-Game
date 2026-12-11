@@ -100,7 +100,7 @@ function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
     shape: laneOf(e, heading, dir, lane.len),
-    liveAt: k.until, endAt: k.until + play.n, once: true, raw: host.raw(cls), own: { hand: LANE },
+    liveAt: k.until, endAt: k.until + play.n, once: true, raw: host.raw(cls, e), own: { hand: LANE },
     // The card's rectangle, for the paint (BUILD-36): the whole lane in the tell, the front in the charge.
     mark: { kind: 'lane', shape: cardBox(e.pos.x, e.pos.y, e.pos.x + dir.x * lane.len, e.pos.y + dir.y * lane.len, num(heading, 'laneWidth_L') / 2), from: state.clock.tick },
   });

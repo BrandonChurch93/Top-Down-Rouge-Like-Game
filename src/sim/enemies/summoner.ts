@@ -178,7 +178,7 @@ function startCast(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   const c = diskAt(e, heading, dir);
   k.hz = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
-    shape: { kind: 'circle', x: c.x, y: c.y, r: num(heading, 'diskRadius_L') }, liveAt: k.until, endAt: k.until + ctx.ticks(1 / ctx.data.stepHz), once: true, raw: host.raw(cls), own: {},
+    shape: { kind: 'circle', x: c.x, y: c.y, r: num(heading, 'diskRadius_L') }, liveAt: k.until, endAt: k.until + ctx.ticks(1 / ctx.data.stepHz), once: true, raw: host.raw(cls, e), own: {},
   }).id;
 }
 

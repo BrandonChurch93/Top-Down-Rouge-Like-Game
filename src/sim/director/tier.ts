@@ -7,8 +7,10 @@
 // What the plan fixes: under the tier's first level the starting tier alone (l.703, "Starting tier is the
 // only regular tier until level 6"); a body on the field keeps the tier it came with (l.643, "These rows
 // govern new arrivals, not removal of prior-wave bodies"; l.645, "Previously living bodies retain their
-// scripts"). What a tougher body does is its cards' (l.717, "Changes are in each card"); nothing of health,
-// damage or experience moves with it (the lead's ruling of Dec 7, 2026, 9:22 AM MT, reading (a)).
+// scripts"). What a tougher body does is its cards' (l.717, "Changes are in each card"); its health, damage
+// and experience are built where the body is born, strikes and falls, by the same word (the lead's ruling of
+// Dec 10, 2026, en36, which takes the place of reading (a) of Dec 7). The ONE setting that undoes the tier
+// is `tier2_from_level` (the lead's en35): laid past the last level, no arrival is asked tougher.
 import { roleCaps, tougherTierFromS } from '../../data/index';
 import type { Ctx, DataId, EnemyForm, JsonObject, LevelData, SimData, State } from '../contract/index';
 import { minutePlan, newRoles, profilesByMinute, slotRoles, taughtBodies } from './plan-of-level';

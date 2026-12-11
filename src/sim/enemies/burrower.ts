@@ -244,7 +244,7 @@ function surface(state: State, ctx: Ctx, e: Enemy, host: Host): void {
   play.seenAt = state.clock.tick + Math.floor((k.until - state.clock.tick) / num(heading, 'windupKeys'));
   k.hz = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell', shape: strip,
-    liveAt: k.until, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls), own: { hand: STRIP },
+    liveAt: k.until, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls, e), own: { hand: STRIP },
     // The card's rectangle is the mark (the manager's BUILD-36; ./hand.ts, cardBox); what hurts stays the
     // capsule that lies in it (stripOf) until the lead's word on the boxes.
     mark: { kind: 'fissure', shape: stripBox(state, ctx, e, e.pos, dir, nth), from: state.clock.tick },

@@ -376,7 +376,7 @@ export const plunderer: Hand = {
         const none = unmarked(KICK, tierOf(e) === 'regular', shape, tick);
         k.hz = addHazard(state, {
           ownerId: e.id, owner: 'enemies', attack: KICK.split(',')[0]!.trim(), class: cls, phase: 'live',
-          shape, liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
+          shape, liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls, e), own: {},
           ...(none ? { mark: none } : {}),
         }).id;
       }
@@ -441,7 +441,7 @@ export const plunderer: Hand = {
         const cls = strikeClass(state, ctx, e, classOf(KICK));
         k.hz = addHazard(state, {
           ownerId: e.id, owner: 'enemies', attack: KICK.split(',')[0]!.trim(), class: cls, phase: 'tell',
-          shape: coneOf(e), liveAt: k.until, endAt: k.until + ctx.ticks(num(KICK, 'strike_s')), once: true, raw: host.raw(cls), own: {},
+          shape: coneOf(e), liveAt: k.until, endAt: k.until + ctx.ticks(num(KICK, 'strike_s')), once: true, raw: host.raw(cls, e), own: {},
         }).id;
       }
       return 'busy';

@@ -98,7 +98,7 @@ function startDive(state: State, ctx: Ctx, e: Enemy, host: Host, p: Vec, nth: nu
   k.hz = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
     shape: { kind: 'circle', x: p.x, y: p.y, r },
-    liveAt: play.downAt, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls), own: { hand: RING },
+    liveAt: play.downAt, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls, e), own: { hand: RING },
     // The Landing ring's word (the contract's DANGER_MARK_KINDS, 'dive'; ENEMIES-behaviours.md l.50, way A:
     // "rotating ticks"; l.441, "Two bright ticks turn clockwise across a still outer edge"; l.452, the Echo
     // Dive: "Each has turning ticks around its own fixed rim"): on the ring of a Dive and on each of the two

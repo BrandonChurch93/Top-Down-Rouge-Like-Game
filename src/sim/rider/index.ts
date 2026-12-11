@@ -2441,7 +2441,13 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
           const e = s.body!;
           // A body of the wave's strikes with the land's factor on (waveDamageMult); a boss's body without.
           // O199: the place of the body whose touch it was.
-          land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass, e.owner), attack: 'contact', from: e.id, contact: true, pos: { x: e.pos.x, y: e.pos.y } }, 'contact');
+          // A LENT LINE (the rider and field builder's yes of Dec 11, 2026, 11:02 AM MT, to the enemies'
+          // builder, for the head of the tougher tier alone): the touch of a body that came in its tougher
+          // form (Enemy.tougher) lands with `tier2_dmg` times the class's damage (BALANCE.md l.958, "Tougher
+          // tier"; the lead's en35 and his ruling en36 of Dec 10, 2026: "Damage and experience by tier2_dmg
+          // and tier2_xp for every tougher body"). The class of the touch stays the body's.
+          const touch = classDamage(state, ctx, e.contactClass, e.owner) * (e.tougher === true ? ctx.data.number('tier2_dmg') : 1);
+          land(state, ctx, { class: e.contactClass, raw: touch, attack: 'contact', from: e.id, contact: true, pos: { x: e.pos.x, y: e.pos.y } }, 'contact');
         } else if (h.phase === 'live' && !isSpent(h) && mayLand(words, h)) {
           // (Its own words let it land: its clock of `again` has run, and no hit of its cast landed on
           // this tick before it. One they hold back is not met by his timers and is not counted.)

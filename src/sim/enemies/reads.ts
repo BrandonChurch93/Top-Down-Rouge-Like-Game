@@ -68,8 +68,9 @@ export function recoveryOf(heading: string): number {
  * src/sim/contract/types.ts: "true on a body that came in its tougher form"; absent = plain, never `false`).
  * The tier is a word of the BODY and no number of the level (the lead's order of Dec 7, 2026, 9:35 AM MT,
  * "THE TOUGHER TIER BY THE CLOCK"): on a level of the tier a body the director sent plain is plain. What a
- * tougher body does is its cards' (game-plan/ENEMIES-behaviours.md l.717, "Changes are in each card");
- * nothing of health, damage or experience moves with it (the lead's ruling of 9:22 AM MT).
+ * tougher body does is its cards' (game-plan/ENEMIES-behaviours.md l.717, "Changes are in each card"); its
+ * health, damage and experience are the lead's ruling of Dec 10, 2026, en36 (./bodies.ts, hpTough; ./index.ts,
+ * rawOf).
  */
 export function tougher(e: Enemy): boolean {
   return e.tougher === true;

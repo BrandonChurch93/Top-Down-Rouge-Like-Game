@@ -181,8 +181,12 @@ export interface Host {
   free?(e: Enemy): void;
   /** How far the body goes on this tick at a gait, in L: the gait's speed times what slows the body. */
   stride(e: Enemy, gait: Gait): number;
-  /** The damage of a class on this level, before armour: what every hazard carries in `raw`. */
-  raw(cls: DamageClass): number;
+  /**
+   * The damage of a class on this level, before armour: what every hazard carries in `raw`. With `of`, the
+   * body whose own card's strike it is: a tougher body's is the tier's share of it (the setting `tier2_dmg`;
+   * ./index.ts, rawOf), a plain body's the same as with none.
+   */
+  raw(cls: DamageClass, of?: Enemy): number;
   /**
    * Move the body by (dx, dy) L on this tick under the solids' rule (a charge, a march). It gives back the
    * share of the way it went, 1 when nothing stood in it: a hand never writes `pos` across a solid itself.

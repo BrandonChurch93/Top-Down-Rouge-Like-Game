@@ -13,6 +13,7 @@ import {
 } from '../../../src/sim/director/index';
 import type { TierBook } from '../../../src/sim/director/index';
 import { sweepBody } from '../../../src/sim/director/sweep';
+import { bodyDef } from '../../../src/sim/enemies/index';
 import { VIEW_OF_ONE } from '../enemies/driver';
 import { LEVEL_RIDE_LIMIT_MS, RIDE_LIMIT_MS, bossDouble, makeBed, mine } from './driver';
 import type { Bed } from './driver';
@@ -142,7 +143,7 @@ describe('the tier of an arrival', () => {
     expect(ask(bodyOf(first, b.tough), 'event')).toBe('first');
   });
 
-  it('BALANCE.md l.325 to l.327 under the tier (the lead\'s line of Dec 7, 2026, 11:53 AM MT): on every level each body an event can bring is of a class its line names, and a body asked for tougher is born with the class, the health and the size of the plain one', { timeout: RIDE_LIMIT_MS }, () => {
+  it('BALANCE.md l.325 to l.327 under the tier (the lead\'s line of Dec 7, 2026, 11:53 AM MT): on every level each body an event can bring is of a class its line names, and a body asked for tougher is born with the class word and the size of the plain one, and with the health of its tier', { timeout: RIDE_LIMIT_MS }, () => {
     const brought = new Map<string, Set<string>>();
     for (const level of all) {
       const taught = taughtBodies(data, level);
@@ -156,7 +157,10 @@ describe('the tier of an arrival', () => {
       }
     }
     for (const [key, on] of brought) console.log(`tier-clock: an event's body, ${key}: on ${on.size} levels of ${all.length}`);
-    // The tier moves no class (the lead's ruling of 9:22 AM MT, reading (a)): the tier's first level of each land.
+    // The tier moves no class word and no size; the health is its behaviour's own line (the lead's ruling of
+    // Dec 10, 2026, en36, which takes the place of reading (a) of Dec 7; the enemies' BodyDef.hpTough; each
+    // line by its number in tests/sim/enemies/tier-health.test.ts): the tier's first level of each land.
+    let up = 0;
     let asked = 0;
     for (const level of all.filter((l) => l.level === TIER)) {
       const bed = bedOn(level);
@@ -167,12 +171,20 @@ describe('the tier of an arrival', () => {
         const bear = (word: { tougher?: true }): Enemy => bed.sim.modules.enemies.spawn(bed.state, bed.sim.ctx, { body: b.id, form: 'event', pos, hpMult: NO_GROWTH, hp: null, slot: -1, ...word });
         const plain = bear({});
         const tough = bear({ tougher: true });
-        expect([tough.hpClass, tough.maxHp, tough.hp, tough.radius, tough.hurtRadius], `${level.landCode}.${level.level}: ${b.name}`).toEqual([plain.hpClass, plain.maxHp, plain.hp, plain.radius, plain.hurtRadius]);
+        const at = `${level.landCode}.${level.level}: ${b.name}`;
+        expect([tough.hpClass, tough.radius, tough.hurtRadius], at).toEqual([plain.hpClass, plain.radius, plain.hurtRadius]);
+        const def = bodyDef(data, b.id, 'event');
+        expect([plain.maxHp, plain.hp], at).toEqual([def.hp, def.hp]);
+        expect([tough.maxHp, tough.hp], at).toEqual([def.hpTough, def.hpTough]);
+        expect(def.hpTough, at).toBeGreaterThanOrEqual(def.hp);
+        if (def.hpTough > def.hp) up += STEP;
         expect([plain.tougher === true, tough.tougher === true], `${level.landCode}.${level.level}: ${b.name}`).toEqual([false, true]);
         asked += STEP;
       }
     }
     expect(asked).toBeGreaterThan(0);
+    // Some body an event brings goes a class up in health: the clause is of something.
+    expect(up).toBeGreaterThan(0);
   });
 
   it('l.719, "only after the first middle fight": on a level after the cap\'s a block\'s further roles are plain until a fight has ended, and tougher from then', { timeout: RIDE_LIMIT_MS }, () => {

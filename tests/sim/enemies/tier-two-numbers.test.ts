@@ -6,8 +6,9 @@
 //    `tougher_cooldown_s` (the pipeline builder's a3434cc0).
 //  - l.137, the Cut-in's Changes: "Tougher tier Light to Medium, lead time 0.52 s with the same cap". The
 //    data: the prose number `flanker_tougher_tier_lead_time_s`, beside `flanker_lead_time_s` (l.125).
-// The health class of the two lines ("Fodder to Light", "Light to Medium") stays unbuilt: the lead's ruling of
-// 9:22 AM MT, reading (a). The tier is a word of the body (./tier-body.test.ts), no number of the level.
+// The health class of the two lines ("Fodder to Light", "Light to Medium") is held in ./tier-health.test.ts
+// (the lead's ruling of Dec 10, 2026, en36). The tier is a word of the body (./tier-body.test.ts), no number
+// of the level.
 // No number of the game is typed: every time and length is the data's by its name.
 import { describe, expect, it } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
