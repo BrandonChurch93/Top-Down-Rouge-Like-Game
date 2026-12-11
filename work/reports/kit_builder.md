@@ -5,6 +5,45 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 159, THE PICTURES' MEMORY (rows O1954 and O3095): TWO PICTURES HELD FOR THE MENUS CUT ONCE TO THEIR WIDEST DRAW; THE PEAK 297.8 TO 296.0 MB OF 300 ON THIS HEAD; PAINTED PIXELS MOVE, NOT JUDGED (written 6:55 AM MT by the clock, Dec 11, 2026); over KIT 158's bb6e0308, no main merged; THE MAIN IT HOLDS IS 57b00891; nothing generated, no take, no model called
+
+WHY: the lead's kt67 and kt44 (the next open row of the kit, named in one line before it is begun): named at 5:30 AM MT, built on my pick; no word against it read by the time of this hand-in. At 5:33 AM MT the keeper laid row O3095 (a named owner keeps room under the 300 MB line of the pictures' memory) on me by his pick.
+
+WHAT WAS FOUND. On bb6e0308 the ledger's own tool says the peak is the menus' side, 297.8 MB of 300, over the lead's line of 297 (the keeper's row O1954). The trim of Dec 5 never read a picture held `menus`. By its own measure two of them are cut far larger than any of the seven windows draws them. The steps, the table and every figure: assets-src/ui-kit/RECIPE.md, KIT 159.
+
+THE COMMITS, over bb6e0308256e481a93d24e09f201a95121492915:
+- d9ea6af33aee2f4e2c08ac08b2c8681a2a668d31: THE RED. tests/world/kit/ui_kit.memory.test.ts holds of `plinth` and `button.danger.c.t1` what KIT 132 holds of its five, by one function; its output before the cure in `assets-src/ui-kit/red/KIT 159 two pictures held for the menus ship as cut and not at their widest draw, 3 failed of 8 on bb6e0308, before the cure.txt` (5:33 AM MT). SAID PLAINLY: this commit fails tsc at l.68 of that file (my function typed void gave back describe's value); vitest ran it all the same; cured in the next.
+- 1e1a54c8509412ee1ceb6d89c06fb03ac5329d19: THE CURE. pipeline/art/ui_kit.trim.mjs `HELD_FOR_MENUS`; trim/asked.json and trim/trim.json (the rows of the two alone, by `--only`); trim/plinth.webp 1034 x 251 (was 1712 x 414) and trim/button.danger.c.t1.webp 971 x 183 (was 1589 x 300); src/ui/part-edges.json by its helper's own tool (two rows move, no hand in it); proof_memory_menus.py and its sheet; RECIPE.md.
+- 75b94d01e7b506f9e083c614f37838f1e99fc132: THE PACK, public/assets/ui alone (the two pictures, kit/register.json, pack.json).
+- c82d1579a16c0dce2d1e07c6f070976417992ae6: A RED OF MY OWN RUN SET RIGHT. My first measured run alone, on 75b94d01 (5:52:44 to 6:22:50 AM MT), was RED: 1 failed of 505, tests/world/kit/ui_kit.test.ts "every suite of the kit's other test files names the same limit, and no test of them one of its own": "ui_kit.memory.test.ts: expected 0 to be greater than 0". My function had its suite after an arrow on one line, and that test reads a suite only on a line that begins with describe(. The output is kept in `assets-src/ui-kit/red/KIT 159 the memory test's suite line is not one the kit's limit test reads, 1 failed of 505 on 75b94d01 in my own run alone, before the line is set right.txt`, written before the cure. The suite's line stands by itself now; no clause moved. 75b94d01 is handed to no one.
+- this report, the commit after it.
+
+THE FIGURES:
+- MEASURED by tests/world/kit/ui_kit.memory.test.ts (its printed line): the two load 4,741,872 B as cut, 1,748,908 B at their widest draw, 2,992,964 fewer.
+- MEASURED by `node src/app/doorways/picture-memory.mjs --check` (the keeper's tool, which writes nothing so): before, on bb6e0308, "peak 297.8 MB of 300 MB" by the menus' side (the menus 110.2 MB, the kept bytes 19.5 MB); after, "peak 296.0 MB of 300 MB" by Land 1's side again (LA1.10 127.5 MB; the menus 107.2 MB, the kept bytes 18.8 MB); played 254.8 MB of the tripwire of 290, unmoved. The tool says FAIL before and after for the keeper's file, which I do not make.
+- MEASURED by `node pipeline/art/ui_kit.trim.mjs --check`: 62 trimmed pictures and 7 pieces cut again, the largest drawn at 1.0000 times its cut; 115,908 places compared, no box moved, whole.
+- THE SHEET, `assets-src/ui-kit/proof/Dusk Knight - two pictures held for the menus as cut and at their widest draw, judged windows, not judged - 3000x1350.png` (1,317,080 B, sha256 64488ea5dae494c22b77499fb13831acf7245b82f6d3cf4bab60931529305c75): MEASURED by its script, which stops where a pair is one still twice: 7 pairs laid, every one differs, 361,809 px in all; the upright phone's still of the last step of deleting a save is one px for px (it lays another button). STATED (a scratch of mine on the same stills, no test): outside the picture's own box no px differs in any pair; of the plinth's steps on the computer 80 px step by more than 120 of 255.
+- THE FILES THAT SHIP, sha256: public/assets/ui/kit/plinth.webp 191593b7d9b8e3807a967f22fdef95a152d30e0affa359bd38088ab8f14b9d79 (347,668 B); public/assets/ui/kit/button.danger.c.t1.webp 6fb021a88675f9dfac53ccefa74a469938fe452b30cb5d63d180b3f6fe6f3e56 (119,766 B); kit/register.json 454f207d70a80bf095d6751d7033b89e2c74efeb599c5e4f1e6ac2e99163f270; pack.json 61b5481bc79a874ccc908a884ceb1d03b8dd9e1e69a4f9f95c6692286cf370ec. Their originals are untouched (the record's own sha256, held by the test); no row of ASSETS.md is asked: no original is new.
+
+MEASURED, ALONE on c82d1579a16c0dce2d1e07c6f070976417992ae6 (6:23:58 to 6:53:53 AM MT; nothing beside it on this machine but the waiting on its own done file):
+- tsc: exit 0.
+- assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table).
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 72 files passed; 488 passed, 17 expected fail, 0 failed, 0 skipped; 1,058.74 s.
+- vitest of the 34 test files of tests/ui, tests/app and tests/packs that name the part edges, the plinth or a danger button, and tests/ui/fit: 35 files passed, 1 skipped (tests/ui/boxed-plates.test.ts, 3 tests skipped as on main); 596 passed, 3 skipped, 0 failed; 206.07 s. The list: /tmp/k159/focus.list on this machine, the files `rg -l "part-edges|partEdges|plinth|button\.danger"` gives under those folders, less tests/world/rider/plinth.test.ts.
+- npm run marks: exit 1; its last line the same bytes as KIT 158's run (1 fault: KIT 152's original with no row of ASSETS.md).
+- git status after the run: clean.
+THE RUN THROWN AWAY: none worked beside. THE RED RUN on 75b94d01 is named above with its times.
+
+NOT RUN: the whole npm test; the rest of tests/ui, tests/app, tests/packs; tests/doorways, tests/lands, tests/sim; tests/world/rider/plinth.test.ts (a clone's red on this seat: assets-src/rider/ is not checked out; read: it names nothing of the kit); the build; any ride. No figure of today's main: this head holds 57b00891.
+KNOWN RED, not mine, word for word as before: picture-memory --check "picture-ledger: FAIL"; one-window.test.ts l.214; picture-forecast.test.ts l.294 and picture-memory.test.ts l.47; rights.test.ts l.22; marks exit 1.
+src/data/MANIFEST.json: not touched, and it names no file of public/assets/ui (read). A ride's hash: UNKNOWN, no ride run.
+FILES OUTSIDE MY FOLDERS: src/ui/part-edges.json (its helper's tool); public/assets/ui (the pack). pipeline/PICTURE-MEMORY.tsv: once, at 5:27 AM MT, I ran its tool without --check to read the peak, and it wrote the file; I put it back by git checkout at once; nothing of it is in any commit (said to the lead at 5:30 AM MT).
+LANDS TOGETHER WITH: nothing of another's. The keeper's PICTURE-MEMORY.tsv is made anew at the join, as it is today.
+
+NOT BUILT, measured (RECIPE.md, KIT 159): panel.gold, the two nodes, field.text, button.dock, button.danger, eight of the achievements' icons, about 2.5 MB together by my arithmetic (STATED); scroll.track, which the plan leaves. They would lower the menus' side, which is no longer the peak: by the tool's line the peak is now Land 1's level 10 with the base, the pictures marked over and asked, and the page's own textures, and of those the kit holds the base.
+
+FOR THE LAYING OF MAIN (the lead's kt71): the prober's road is read (his mails of 5:35, 5:37, 5:41, 5:56 and 6:51 AM MT); nothing fetched, nothing merged; it waits on the landing builder's call.
+
 ## KIT 158, THE MEASURE OF ROWS (u), (v), (x): A TAIL'S ROOM IS THE DEEPEST TAIL OF THE CELL'S OWN WINDOW, NOT THE FIRST WINDOW'S KEPT; THE THREE ROWS' NAMES SAY TODAY'S FIGURES; TESTS ALONE (written 5:24 AM MT by the clock, Dec 11, 2026); over KIT 157's f29f7879, no main merged; THE MAIN IT HOLDS IS 57b00891
 
 WHY: found while reading row (x) for the lead's kt70 (1). Asked of the lead at 4:45 AM MT with my pick YES ("built as KIT 158 unless you say no"); no word against it read by the time of this hand-in; rule 24 (a question inside my own piece, my pick standing).
