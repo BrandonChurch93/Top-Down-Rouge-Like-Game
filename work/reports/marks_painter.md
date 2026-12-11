@@ -42,6 +42,17 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## JOURNAL, 5:02 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
+
+Clock read (`TZ=America/Boise date`): 5:02 PM. Mails read: the lead's mp188 (5:00 PM): the platform ended two turns of mine, at 4:19 PM and at 4:58 PM; "Carry on from bolt-one.ts and your notes ... One mail to me when the piece stands."
+
+WHERE IT STANDS (MEASURED from the files on the disk and their times; what I did between 4:19 PM and 4:58 PM I know from them alone):
+- MARKS 223 (the preview's sheet) is c4796fe9b6e10610bd1661a8b509919080dae9b2, pushed 4:17 PM and read back now by ls-remote. UNKNOWN: whether my mail of it reached the lead before the turn was ended; its sha goes into my next mail.
+- The sweep rides again (tests alone): gust.ts is through: 741 copies, 496 fail, 19 run past the limit, 226 pass every fast test, 0 unreached. wall-cut.ts is riding: 666 of 757 done.
+- bolt-one.ts, why 412 of 603 passed: FOUND. The tool's first pass runs only tests under 5 s, and the file's own two tests are slower (bolt-one.test.ts 5.3 s, bolt-told.test.ts 6.8 s by the tool's own list), so most copies met one or two small test files. The second pass, with those two tests, rides now over the 412: 67 done, 42 fail, 25 pass still. The ones that pass still are listed by line in `out/work/marks/a30/bolt-heavy-lived.txt` (not committed).
+
+NEXT: the second pass to its end (about an hour at this pace), then each line that still passes judged, and a test where one is owed. MY FAULT: the figure "412 pass every fast test" in MARKS 221 and 222 was true but said too little: it did not say the file's own tests were left out of that pass.
+
 ## MARKS 223: THE SHEET OF A MARK SHOWN AS A PREVIEW (O1476 WITH O1910, mp185): THE PLAN'S DASHES BESIDE TODAY'S LOOK, THE CROSS SWOOP AND FIRST LIGHT, THE FOUR WINDOWS, THE PALEST AND THE DARKEST FLOOR. WORKING PICTURES, HAND-SET. NO FILE OF THE GAME'S PAINTER CHANGES.
 
 Clock reads (`TZ=America/Boise date`, Dec 10, 2026): 3:50:17 PM the reading for the sheet; 3:57:01 PM the lay and the hand wired into the dev page; 4:00:27 PM the first stills read and the lay mended; 4:05:06 PM the four sheets made and read; 4:08:10 PM the new test green; 4:08:24 PM the chain begun; 4:16:50 PM the chain read.
