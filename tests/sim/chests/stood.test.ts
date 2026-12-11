@@ -1,4 +1,4 @@
-// THE RULE LINES OF THE CHESTS THAT NO TEST HELD (the lead's cch183 of Dec 10, 2026, 10:07 PM MT: "in a scratch
+// THE RULE LINES OF THE CHESTS THAT NO TEST HELD (the lead's cch183 of Dec 10, 2026, 10:08 PM MT: "in a scratch
 // copy change one rule line at a time, see whether a test goes red, and write tests for the changes that
 // stood; tests alone"). The sweep of Dec 10, 2026 changed one line at a time in src/sim/chests/ (after.ts,
 // index.ts, told.ts) and rode the tests of tests/sim/cards/ and tests/sim/chests/ after each change. Each test
@@ -66,7 +66,7 @@ function dimRedraw(r: Rig): void {
   expect(r.state.draws.redraw).toEqual([]);
 }
 
-describe('the stronger Runner (index.ts l.81, dreadRunner; exact-rules D1: "The stronger Runner always uses runner.dread_chest")', () => {
+describe('the stronger Runner (index.ts l.81, dreadRunner; exact-rules D1: "The stronger Runner always uses `runner.dread_chest`")', () => {
   it('is read from the Runner\'s own fight: a level whose Runner is plain beside another fight in its stronger form rolls war_chest_odds', () => {
     const beside = levels.flatMap((land) => land.levels
       .filter((level) => level.fights.some((fight) => fight.role === RUNNER) && !level.fights.some((fight) => fight.role === RUNNER && fight.strongerForm)
@@ -219,7 +219,7 @@ describe('the opening of a chest (index.ts l.240, l.249, open)', () => {
   });
 });
 
-describe('the chests never opened, at the final clear (index.ts l.377, l.379, payUnopened; exact-rules D9: "pays its stored base gold, once")', () => {
+describe('the chests never opened, at the final clear (index.ts l.377, l.379, payUnopened; exact-rules D9: "pays its stored base chest gold", "Pay it only once")', () => {
   it('a chest touched and not yet opened is paid as the others, and no touch is left on it or on the field', () => {
     const r = rig(later);
     const lying = r.ctx.modules.chests.drop(r.state, r.ctx, ORIGIN, 'elite');

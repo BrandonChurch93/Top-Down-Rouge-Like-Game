@@ -1,4 +1,4 @@
-// THE RULE LINES OF THE CARDS THAT NO TEST HELD (the lead's cch183 of Dec 10, 2026, 10:07 PM MT: "in a scratch
+// THE RULE LINES OF THE CARDS THAT NO TEST HELD (the lead's cch183 of Dec 10, 2026, 10:08 PM MT: "in a scratch
 // copy change one rule line at a time, see whether a test goes red, and write tests for the changes that
 // stood; tests alone"). The sweep of Dec 10, 2026 changed one line at a time in src/sim/cards/ (hand.ts,
 // index.ts, pool.ts, told.ts, unread.ts, xp.ts) and rode the tests of tests/sim/cards/ and tests/sim/chests/
@@ -94,8 +94,8 @@ describe('the weight of a new weapon (hand.ts l.86, weightOf; card_weights, BALA
   });
 });
 
-describe('a reserve that is no longer legal (exact-rules C3: "released and its charge comes back"; B1: "a reserve is validated just before")', () => {
-  it('is not dealt (hand.ts l.126, dealHand: "a legal Hold next")', () => {
+describe('a reserve that is no longer legal (exact-rules C3: "Validate after each committed change and just before that hand opens. If no longer legal, release and refund the charge")', () => {
+  it('is not dealt (hand.ts l.126, dealHand)', () => {
     const r = rig();
     carry(r.state, r.state.meta.start.loadout.starter, firstRank());
     const held = legalPicks(r.state).find((item) => RELIC_IDS.includes(item))!;
@@ -135,7 +135,7 @@ describe('a fallback card (hand.ts l.166, fallbackCard; exact-rules B3: Heal, th
   });
 });
 
-describe('a Reroll with one legal item outside the hand (hand.ts l.194, canReroll; exact-rules C2: "would change at least one place")', () => {
+describe('a Reroll with one legal item outside the hand (hand.ts l.194, canReroll; exact-rules C2: "If no different legal choice set exists under these rules, dim Reroll and consume nothing")', () => {
   it('is ready with one item outside, and dim with none', () => {
     const r = rig();
     const legal = legalPicks(r.state);
@@ -150,7 +150,7 @@ describe('a Reroll with one legal item outside the hand (hand.ts l.194, canRerol
   });
 });
 
-describe('the refill of a banished place (hand.ts l.225, l.227, refillItem; exact-rules C4: "of the old guarantee\'s category first")', () => {
+describe('the refill of a banished place (hand.ts l.225, l.227, refillItem; exact-rules C4: "Prefer the old guarantee category if one is still legal and not already on the hand. Otherwise use any fresh legal item")', () => {
   /** A weapon carried under the cap (the one item of the late guarantee's category) among new items. */
   function oneCarried() {
     const r = rig();
@@ -183,7 +183,7 @@ describe('the refill of a banished place (hand.ts l.225, l.227, refillItem; exac
   });
 });
 
-describe('the level by the minute (index.ts l.61, l.62, l.96, noteLevel: "written here at each level-up, by the clock\'s minute; a minute with no level-up is filled with the level held before it")', () => {
+describe('the level by the minute (index.ts l.61, l.62, l.96, noteLevel; its own comment: "written here at each level-up, by the clock\'s minute", "a minute with no level-up is filled with the level held before it")', () => {
   it('writes the level reached at its minute, and the level held before in each minute that passed with none', () => {
     const r = rig();
     const levelUp = (times: number) => {
@@ -217,7 +217,7 @@ describe('a gain of no experience (index.ts l.83, gainXp)', () => {
   });
 });
 
-describe('a grant (index.ts l.119, grant; the lead\'s ruling of Dec 8, 2026, BALANCE-build.md l.40: "the knight\'s most follows the build at the pick")', () => {
+describe('a grant (index.ts l.119, grant; its own comment, of the lead\'s ruling of Dec 8, 2026: "The knight\'s most follows the build at the pick, not at the world\'s next tick")', () => {
   it('has the rider follow the build once, after the weapons are built again', () => {
     const said: string[] = [];
     const stubs = stubModules();
@@ -251,7 +251,7 @@ describe('the tick of the first card (index.ts l.139, openHand; the contract\'s 
   });
 });
 
-describe('a Skip (index.ts l.170, l.174, skip; exact-rules C5, LR234: "rounded down, never under 1")', () => {
+describe('a Skip (index.ts l.170, l.174, skip; exact-rules C5: "rounded down in the smallest XP unit and never less than 1 (LR234)")', () => {
   /** A hand whose paid cost times skip_xp_share is no whole number and is over the least credit. */
   function brokenCost(r: ReturnType<typeof rig>): number {
     const share = settingNumber('skip_xp_share');
