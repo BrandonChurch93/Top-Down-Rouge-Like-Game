@@ -20,7 +20,8 @@
 // from Settings, the old line is found, no focus is given back, and the pile is cut from it on, the gear's
 // line and the row's with it.
 //
-// WHAT IS HELD HERE, under Node, with no page, in each window of the showcase, by the keys alone:
+// WHAT IS HELD HERE, under Node, with no page, in each window of the showcase, by the keys (the group's plate
+// alone by its press, see MENDED):
 //  (1) OWED: the road above, on the ride tests/app/ending-road.test.ts rides (the last level of the last land
 //      on an account that cleared every other, the lord's fall laid as the lords' seam lays it): after Back
 //      from the Credits the Settings stand with the focus on the row pressed; after Back from the Settings
@@ -32,7 +33,15 @@
 //      Settings are another viewing than the finale's (no `WORLD MAP` among their controls).
 // MEASURED AT ITS MAKING: see the commit. On main c8fa7029 the focus is given back on NEITHER road (main has
 // none of the opener's memory the app's builder's line holds), so (2) is red there too.
-// NOT HELD HERE: a pointer or a controller; the built page; the other rows of the Settings on this road.
+// MENDED, Dec 11, 2026 (my own fault, found when the app's builder's line moved to 5ed8cb02): the group that
+// holds the row was reached by the ring's plain step along the rail and confirmed. Over a head that holds the
+// cure of the keeper's row O3167 (the lead's ruling fr7zy (b): on the rail of the Settings the group opens as
+// the focus passes along it by the arrows) the plain step no longer passes from plate to plate, so all eight
+// cases failed at the walk and measured nothing of this row. The group is now opened by its plate's own press,
+// as a tap gives it; the gear, the row `CREDITS` and the two Backs are by the keys as before. What is owed and
+// what is counted did not change.
+// NOT HELD HERE: a pointer or a controller; the built page; the other rows of the Settings on this road; how
+// the keys pass along the rail (O3167's own file).
 // No number and no word of the game is typed: the ids are the binders' and the core's own.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -89,7 +98,10 @@ function creditsAndBack(s: Seat): { afterCredits: string; afterSettings: string 
   const tabs = [...new Set(controls(s.core).filter((c) => c.enabled && SETTINGS_TAB.test(c.id)).map((c) => c.id))];
   for (const tab of tabs) {
     if (controls(s.core).some((c) => c.id === CREDITS_ROW && c.enabled)) break;
-    expect(confirm(s, tab)).toBe(SETTINGS);
+    // The plate's own press, as a tap gives it (see MENDED in the head of this file).
+    expect(s.core.act(tab), `the plate ${tab} takes its press`).not.toBe('none');
+    picture(s);
+    expect(s.core.screen().id, `after the plate ${tab}`).toBe(SETTINGS);
   }
   expect(confirm(s, CREDITS_ROW), 'the row opens the Credits').toBe(CREDITS);
   expect(controls(s.core).some((c) => c.id === TO_MAP), 'GUARD: a later viewing shows no WORLD MAP').toBe(false);
