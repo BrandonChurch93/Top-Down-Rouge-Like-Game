@@ -100,17 +100,17 @@ describe('a press on a slider\'s knob, where the knob stands, leaves the value w
       const met = sliders(window, (core, row, id) => {
         const steps = stepsOf(row);
         for (let i = 0; i <= steps; i++) {
-          // The first press: on the groove, at the place of the row's value number i (the page's reading of a press).
-          // TURNED BY THE SCREENS APP BUILDER WITH THE CURE (Dec 11, 2026; the reader's own second door, "the
-          // knob's travel told to `alongOf`"): the place of value i is where the knob's middle stands at it, half
-          // a knob in from the groove's end and i of `steps` along the rest (src/app/inputs/lists.ts `Groove.knob`;
-          // with no knob told it is the reader's line as he wrote it, i of `steps` along the whole width).
+          // The value number i of the row is set first.
+          // TURNED BY THE SCREENS APP BUILDER WITH THE CURE (Dec 11, 2026; the lead's rule sa99, 11:57 AM MT: "a
+          // press on the knob keeps the value ... a tap on the groove sets the value there"): the reader's line
+          // pressed the groove at the place of value i, which with the rule is a press ON THE KNOB wherever
+          // two values of a row lie nearer than half a knob (the knob stands at value i - 1), and so keeps the
+          // value. The value is set by the core's own door, the share handed to `act`; that a tap on the groove
+          // off the knob sets the value there is held by tests/app/slider-knob-caught.test.ts.
           const first = live(core, id);
-          const d = first.control.drawn;
-          const knobWide = lists.sliderOf(first.view.items, first.control)?.knob ?? 0;
-          pressAt(core, first.view, first.control, d.x + knobWide / HALF + (i / steps) * (d.width - knobWide));
+          core.act(first.control.id, i / steps);
           const set = Number(core.store.setting(row.setting));
-          expect(set, `${id}: the press at ${i} of ${steps} along the groove`).toBe(atShare(row, i / steps));
+          expect(set, `${id}: the share ${i} of ${steps} handed to the core`).toBe(atShare(row, i / steps));
           // The second: on the middle of the knob, where the first left it.
           const then = live(core, id);
           const knob = knobOf(then.view, then.control);

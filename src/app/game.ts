@@ -75,7 +75,7 @@ import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { asksAtLift, boxPressed, pasteHeard, pasteKeys } from './code-hand';
 import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
-import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
+import { alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
@@ -516,7 +516,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
   /** The slider a finger carries (row O1523; src/app/inputs/lists.ts `slides`): the finger, the slider and the screen it stood on. Its list is not dragged while it stands. */
-  let slide: { pointer: number; id: string; screen: string } | null = null;
+  /** `caught`: how far from the knob's middle the pointer took the slider (src/app/inputs/lists.ts `caughtOn`). */
+  let slide: { pointer: number; id: string; screen: string; caught: number } | null = null;
   /**
    * The finger held back on a card or a tool of the open hand (`Core.handRest`; kit/addenda/037, rule 4): its
    * pointer. Null: none is.
@@ -1985,9 +1986,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (hit !== null) {
       focus.press(core.screen(), hit.id);
       pressedOn(hit.id);
+      // Where the press caught the slider's knob, read before the press acts (the lead's rule sa99: "a drag moves the value by the knobs travel from where it was caught").
+      const caught = grooveAt === null ? 0 : caughtOn(grooveAt, p.x);
       core.act(hit.id, along);
       // A finger that pressed a slider carries it from here on (row O1523; src/app/inputs/lists.ts `carriedFrom`); a second finger takes none.
-      if (carriedFrom(composed?.items ?? [], hit, !byMouse) !== null && !secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) slide = { pointer: e.pointerId, id: hit.id, screen: screenKey() };
+      if (carriedFrom(composed?.items ?? [], hit, !byMouse) !== null && !secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) slide = { pointer: e.pointerId, id: hit.id, screen: screenKey(), caught };
       e.preventDefault();
       return;
     }
@@ -2051,7 +2054,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (slide === null || !core.pressed() || slide.screen !== screenKey()) return;
     refresh();
     const groove = grooveOf(slide.id);
-    if (groove !== null) core.act(slide.id, alongOf(groove, x));
+    if (groove !== null) core.act(slide.id, travelOf(groove, x - slide.caught));
   };
   const onPointerMove = caught((e: PointerEvent): void => {
     if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; }
@@ -2081,7 +2084,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // a slider or tap its groove"): gone more sideways than up or down, the slider is the finger's from here and
       // the list is not dragged; else the list is, as before (src/app/inputs/lists.ts `slides`, the PICK is there).
       if (waited !== null && waited.screen === screenKey() && core.pressed() && grooveOf(waited.id) !== null && slides(p.x - waited.x, p.y - waited.y)) {
-        slide = { pointer: e.pointerId, id: waited.id, screen: waited.screen };
+        // Caught where the finger landed, as the slider then stood (it has not moved: the landing waited).
+        slide = { pointer: e.pointerId, id: waited.id, screen: waited.screen, caught: caughtOn(grooveOf(waited.id)!, waited.x) };
         drag = null;
         focus.press(core.screen(), waited.id);
         slideTo(p.x);

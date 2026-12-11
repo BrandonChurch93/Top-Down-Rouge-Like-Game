@@ -163,8 +163,12 @@ export function secondFinger(held: { pointer: number } | null, taps: { other(poi
   return !primary && ((held !== null && held.pointer !== pointer) || taps.other(pointer));
 }
 
-/** A slider's groove, and how wide its knob is drawn where the composer drew one on it (`sliderOf`; `alongOf` reads a place along the knob's travel). */
-export type Groove = Rect & { knob?: number };
+/**
+ * A slider's groove, and its knob where the composer drew one on it (`sliderOf`): `knob`, how wide the knob is
+ * drawn, and `at`, where its middle stands along the window (`travelOf` reads a place along the knob's travel;
+ * `caughtOn` says whether a place is on the knob).
+ */
+export type Groove = Rect & { knob?: number; at?: number };
 
 /**
  * THE GROOVE OF THE SLIDER A CONTROL IS (row O1523: a finger drags a slider that lies in a list;
@@ -182,7 +186,7 @@ export function sliderOf(items: readonly Item[], control: { drawn: Rect }): Groo
     if (near(r.x, d.x) && near(r.width, d.width) && r.y < d.y + d.height && r.y + r.height > d.y) {
       // Its knob: the round knob whose middle lies along this track and on its row (`roledPieces` draws one).
       const knob = items.find((k) => k.kind === 'rect' && k.piece?.part === ROUND_KNOB && k.rect.x + k.rect.width / 2 >= r.x && k.rect.x + k.rect.width / 2 <= r.x + r.width && k.rect.y < r.y + r.height && k.rect.y + k.rect.height > r.y);
-      return knob === undefined ? r : { ...r, knob: knob.rect.width };
+      return knob === undefined ? r : { ...r, knob: knob.rect.width, at: knob.rect.x + knob.rect.width / 2 };
     }
   }
   return null;
@@ -200,23 +204,46 @@ export function slides(dx: number, dy: number): boolean {
 }
 
 /**
- * Where along a groove a pointer stands, none to all and never past an end: as a press on the groove is read
- * (src/app/game.ts reads a press on a slider by this function), so a tap and a drag to the same place set the
- * same value.
- * READ ALONG THE KNOB'S TRAVEL (floor reader 7's fault 50 of Dec 11, 2026, the keeper's row O3159; his failing
- * test tests/app/press-on-the-slider-knob-keeps-its-value.test.ts): the composer stands the knob's middle half
- * a knob inside the groove's end at none and half a knob inside the other end at all (src/ui/compose.ts
- * `roledPieces`: side / 2 + value x (width - side)), and a press was read as its share of the groove's whole
- * width, so a press on the knob's own middle, where the knob stood, moved the value at every place but the
- * middle. The place is now read the way the knob is drawn: its share of the way the knob's middle can go, about
- * the groove's middle. A press between an end of the groove and the knob's middle at that end is that end.
- * A groove with no knob told is read by its whole width, as it was. To undo: `knob` is not read.
+ * A PLACE ALONG A GROOVE AS THE KNOB'S MIDDLE WOULD STAND THERE, none to all and never past an end (floor reader
+ * 7's fault 50 of Dec 11, 2026, the keeper's row O3159; his failing test tests/app/press-on-the-slider-knob-
+ * keeps-its-value.test.ts): the composer stands the knob's middle half a knob inside the groove's end at none
+ * and half a knob inside the other end at all (src/ui/compose.ts `roledPieces`: side / 2 + value x (width -
+ * side)), and a place was read as its share of the groove's whole width, so the knob's own middle was not the
+ * place of its value but at the row's middle. The place is read the way the knob is drawn: its share of the
+ * way the knob's middle can go, about the groove's middle. A place between an end of the groove and the knob's
+ * middle at that end is that end. A groove with no knob told is read by its whole width, as it was.
  */
-export function alongOf(groove: Groove, x: number): number {
+export function travelOf(groove: Groove, x: number): number {
   if (!(groove.width > 0)) return 0;
   const travel = groove.width - (groove.knob ?? 0);
   if (groove.knob === undefined || !(travel > 0)) return Math.max(0, Math.min(1, (x - groove.x) / groove.width));
   return Math.max(0, Math.min(1, 1 / 2 + (x - (groove.x + groove.width / 2)) / travel));
+}
+
+/**
+ * HOW FAR FROM THE KNOB'S MIDDLE A PRESS CAUGHT THE KNOB: the way from the knob's middle to the place, where
+ * the place is on the knob as drawn; none where it is on the groove beside the knob, or no knob is told. The
+ * lead's rule sa99 of Dec 11, 2026, 11:57 AM MT (game-plan/GAME-PLAN-settings.md l.297, "drag a slider or tap
+ * its groove"): "a press on the knob keeps the value; a drag moves the value by the knobs travel from where it
+ * was caught; a tap on the groove sets the value there; the grooves ends set the rows ends". A carry takes it
+ * off the pointer's place (`travelOf(groove, x - caught)`), so the knob keeps its place under the finger.
+ * Failing test first: tests/app/slider-knob-caught.test.ts.
+ */
+export function caughtOn(groove: Groove, x: number): number {
+  if (groove.knob === undefined || groove.at === undefined) return 0;
+  const from = x - groove.at;
+  return Math.abs(from) <= groove.knob / 2 ? from : 0;
+}
+
+/**
+ * WHAT A PRESS AT A PLACE OF A SLIDER SETS, none to all (src/app/game.ts reads a press on a slider by this
+ * function): on the knob, the value the knob stands at, which the press so keeps (the place of the knob's own
+ * middle); on the groove beside it, the place itself (`travelOf`), so a tap on the groove sets the value
+ * there and the groove's ends set the row's ends. A carry is not read by this function but by `travelOf`,
+ * from where the knob was caught (`caughtOn`): the knob goes with the finger, and this function would keep it.
+ */
+export function alongOf(groove: Groove, x: number): number {
+  return travelOf(groove, x - caughtOn(groove, x));
 }
 
 /**
