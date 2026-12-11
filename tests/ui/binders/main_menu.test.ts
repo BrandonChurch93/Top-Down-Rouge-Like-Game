@@ -81,6 +81,8 @@ describe('the binder of the Main menu', () => {
       { ...LOCKED, ...under }, ...EARNED.map((tip) => ({ ...LOCKED, ...under, tip })), { ...LOCKED, ...under, victory: OWED[NONE]! }, { ...LOCKED, ...under, run: true },
       // A ride the build cannot read: the dark card, a moment of its own under each banner and under none (row O2618).
       { ...LOCKED, ...under, run: true, unread: true as const },
+      // A lock tip open beside the card, the gold one and the dark one: a moment of its own each (row O2838).
+      ...EARNED.flatMap((tip) => [{ ...LOCKED, ...under, run: true, tip }, { ...LOCKED, ...under, run: true, unread: true as const, tip }]),
       // While the Store holds a new thing, a Main at rest whose STORE takes a press is a file of its own, composed with the badge (row O2418).
       ...(readOnly({ ...LOCKED, ...under }) ? [] : [LOCKED, ...EARNED.map((tip) => ({ ...LOCKED, tip }))].map((view) => ({ ...view, ...under, fresh: true }))),
     ]);
@@ -308,9 +310,11 @@ describe('the road of the Main menu', () => {
     const owed: MainView = { ...bare, victory: OWED[NONE]! }, tipped: MainView[] = EARNED.map((tip) => ({ ...LOCKED, trouble: READ_ONLY, tip }));
     // The dark card of a ride the build cannot read stands under the banner too, a moment of its own (row O2618), shut as the gold card is.
     const dark: MainView = { ...held, unread: true };
-    const under = [held, bare, owed, ...tipped, dark].map((v) => momentOf(v));
+    // A lock tip open beside the card, the gold one and the dark one, stands under the banner too (row O2838).
+    const carded: MainView[] = [held, dark].flatMap((v) => EARNED.map((tip) => ({ ...v, doors: [], tip })));
+    const under = [held, bare, owed, ...tipped, dark, ...carded].map((v) => momentOf(v));
     expect(new Set(under).size).toBe(under.length);
-    for (const view of [owed, ...tipped, dark]) expect(momentOf(view)).not.toBe(momentOf({ ...view, trouble: undefined }));
+    for (const view of [owed, ...tipped, dark, ...carded]) expect(momentOf(view)).not.toBe(momentOf({ ...view, trouble: undefined }));
     expect(press(dark, RESUME_CARD)).toBeNull();
     expect(press({ ...saved, unread: true }, RESUME_CARD)).toEqual({ kind: 'open', view: { ...saved, unread: true }, screen: OPENS.resume });
     for (const id of SHUT_READ_ONLY) { expect(press({ ...saved, victory: OWED[NONE]! }, id)?.kind, id).toBe('open'); for (const view of [held, bare, owed]) expect(press(view, id), id).toBeNull(); }
@@ -321,7 +325,7 @@ describe('the road of the Main menu', () => {
       expect(press(view, 'back')).toEqual({ kind: 'stay', view: { ...view, tip: null } });
     }
     const files = FILES.filter((f) => under.includes(f.moment as typeof under[number]));
-    expect(files).toHaveLength(FILES.filter((f) => [saved, { ...saved, unread: true as const }, EARNT, { ...EARNT, victory: OWED[NONE]! }, ...EARNED.map((tip) => ({ ...LOCKED, tip }))].some((v) => momentOf(v) === f.moment)).length);
+    expect(files).toHaveLength(FILES.filter((f) => [saved, { ...saved, unread: true as const }, EARNT, { ...EARNT, victory: OWED[NONE]! }, ...EARNED.map((tip) => ({ ...LOCKED, tip })), ...carded.map((v) => ({ ...v, trouble: undefined }))].some((v) => momentOf(v) === f.moment)).length);
     for (const of of files) {
       const controls = pressable(of.file), view = viewOn(of.file.elements);
       expect(view.trouble, of.name).toBe(READ_ONLY);
@@ -357,9 +361,11 @@ describe('the road of the Main menu', () => {
     const owed: MainView = { ...bare, victory: OWED[NONE]! }, tipped: MainView[] = EARNED.map((tip) => ({ ...LOCKED, trouble: UNSAVED, tip }));
     // The dark card of a ride the build cannot read stands under the banner too, a moment of its own (row O2618), pressed as without it.
     const dark: MainView = { ...unsaved, unread: true };
-    const under = [unsaved, bare, owed, ...tipped, dark, ...[bare, ...tipped].map((v) => ({ ...v, fresh: true }))].map((v) => momentOf(v));
+    // A lock tip open beside the card, the gold one and the dark one, stands under the banner too (row O2838).
+    const carded: MainView[] = [unsaved, dark].flatMap((v) => EARNED.map((tip) => ({ ...v, doors: [], tip })));
+    const under = [unsaved, bare, owed, ...tipped, dark, ...carded, ...[bare, ...tipped].map((v) => ({ ...v, fresh: true }))].map((v) => momentOf(v));
     expect(new Set(under).size).toBe(under.length);
-    for (const view of [owed, ...tipped, dark]) expect(momentOf(view)).not.toBe(momentOf({ ...view, trouble: undefined }));
+    for (const view of [owed, ...tipped, dark, ...carded]) expect(momentOf(view)).not.toBe(momentOf({ ...view, trouble: undefined }));
     expect(press(dark, RESUME_CARD)).toEqual({ kind: 'open', view: dark, screen: OPENS.resume });
     expect(press(owed, VIEW_VICTORY)).toEqual({ kind: 'open', view: owed, screen: OPENS.victory, with: { presentation: OWED[NONE] } });
     for (const view of tipped) {
@@ -368,7 +374,7 @@ describe('the road of the Main menu', () => {
     }
     const files = FILES.filter((f) => under.includes(f.moment as typeof under[number]));
     const tips: MainView[] = EARNED.map((tip) => ({ ...LOCKED, tip }));
-    expect(files).toHaveLength(FILES.filter((f) => [saved, { ...saved, unread: true as const }, EARNT, { ...EARNT, victory: OWED[NONE]! }, ...tips, ...[EARNT, ...tips].map((v) => ({ ...v, fresh: true }))].some((v) => momentOf(v) === f.moment)).length);
+    expect(files).toHaveLength(FILES.filter((f) => [saved, { ...saved, unread: true as const }, EARNT, { ...EARNT, victory: OWED[NONE]! }, ...tips, ...carded.map((v) => ({ ...v, trouble: undefined })), ...[EARNT, ...tips].map((v) => ({ ...v, fresh: true }))].some((v) => momentOf(v) === f.moment)).length);
     for (const of of files) {
       const view = viewOn(of.file.elements), controls = pressable(of.file);
       expect(view.trouble, of.name).toBe(UNSAVED);
