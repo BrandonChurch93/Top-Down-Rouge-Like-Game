@@ -1,7 +1,7 @@
 // ROW O3099 (the keeper's, numbered Dec 11, 2026, 4:57 AM MT; owner: the app's builder): ON THE LAND VIEW A PRESS
 // OF A LOCKED SEAL THROWS THE KEYS' FOCUS TO THE FIRST SEAL.
 //
-// THE PLAN (READ on main caf5e0f3):
+// THE PLAN (READ on main caf5e0f3; the same lines on main 567ee9a4):
 //   - game-plan/SCREENS-menus.md l.587: "A lock line in a detail area (Store, Outfitter, Loadout, Stable, Codex,
 //     Upgrades, the World Map's land tip, the Land view's level panel) opens nothing, so focus stays on the thing";
 //   - l.581: "A locked level shows `Win the level before` in the level panel, in place of `START` (LR243)";
@@ -19,16 +19,16 @@
 //   C  the keys' focus stepped to the seal of level 4, then a click on the locked seal: at the next key the focus
 //      reads the seal of level 4, where the keys left it.
 //
-// THE CODE (READ), two causes:
+// THE CODE (READ; the lines are main 567ee9a4's), two causes:
 //   THE WAIT (B). The page asks its one `Focus` where it stands at every picture while the keys or the controller
-//   lead (src/app/game.ts `showScreen`, l.1292: `focus.on(core.screen(), controlsNow())`), and `controlsNow`
-//   (l.433) gives NO control while the picture waits (`stale`: the locked moment's pictures are on their way,
-//   `kitHolds`, l.1065; or a fade). `Focus.on` (src/app/inputs/intents.ts) stores what it answers, so asked with no
+//   lead (src/app/game.ts `showScreen`, l.1388: `focus.on(core.screen(), controlsNow())`), and `controlsNow`
+//   (l.478) gives NO control while the picture waits (`stale`: the locked moment's pictures are on their way,
+//   `kitHolds`, l.1143; or a fade). `Focus.on` (src/app/inputs/intents.ts) stores what it answers, so asked with no
 //   control it stores none, and at the picture that comes it lands as on a new screen: on the first control that is
 //   not of the header, the first seal. On the core alone, where no picture waits, the same Confirm keeps the focus
 //   on the seal: that is the CONTROL here, and why no test of the core saw the fault.
-//   THE POINTER (A, C). The page tells the Focus every press (l.1683: `focus.press(core.screen(), hit.id)`) and,
-//   while a pointer leads, tells it the screen and does not ask it (l.1291: `focus.sees`). `Focus.press` keeps
+//   THE POINTER (A, C). The page tells the Focus every press (l.1835: `focus.press(core.screen(), hit.id)`) and,
+//   while a pointer leads, tells it the screen and does not ask it (l.1369: `focus.sees`). `Focus.press` keeps
 //   the press for the way back from a land that did not load, and nothing else: the control in focus is not moved.
 //
 // HELD HERE, on the real core with the real composed screens, in every window, for a fresh account and for
@@ -111,15 +111,15 @@ const lockedOf = (core: Core): number[] => {
   return [...new Set([locked[0]!, locked[locked.length - 1]!])];
 };
 
-/** A pointer's press on a control, as the page takes it (src/app/game.ts l.1683), and the picture after it (`showScreen`, l.1291: the pointer leads, so the Focus is told the screen and not asked). */
+/** A pointer's press on a control, as the page takes it (src/app/game.ts l.1835), and the picture after it (`showScreen`, l.1369: the pointer leads, so the Focus is told the screen and not asked). */
 function pointerPress(core: Core, focus: Focus, id: string): void {
   focus.press(core.screen(), id);
   core.act(id);
   focus.sees(core.screen());
 }
-/** The focus the keys take up: the page's picture after a key (`showScreen`, l.1292: the Focus is asked, with the controls that stand). */
+/** The focus the keys take up: the page's picture after a key (`showScreen`, l.1388: the Focus is asked, with the controls that stand). */
 const keysTakeUp = (core: Core, focus: Focus): string | null => focus.on(core.screen(), composed(core).controls);
-/** A picture that waits while the keys lead: the page asks the Focus all the same, and with no control (`showScreen`, l.1292; `controlsNow`, l.433: none while the picture is `stale` or fades). */
+/** A picture that waits while the keys lead: the page asks the Focus all the same, and with no control (`showScreen`, l.1388; `controlsNow`, l.478: none while the picture is `stale` or fades). */
 const pictureWaits = (core: Core, focus: Focus): string | null => focus.on(core.screen(), []);
 
 /** The keys all the way: the focus stepped to the seal of a locked level, and Confirm. */
