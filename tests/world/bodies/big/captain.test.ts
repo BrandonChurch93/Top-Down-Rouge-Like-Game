@@ -303,11 +303,13 @@ describe('the Captain\'s painter', () => {
   });
 
   it('asks only for frames the part holds, and shows every painted key in some state', () => {
-    const part = JSON.parse(readFileSync(`assets-src/${P}/part.json`, 'utf8')) as { frames: { name: string }[] };
+    const part = JSON.parse(readFileSync(`assets-src/${P}/part.json`, 'utf8')) as { edge?: string; frames: { name: string }[] };
     const held = new Set(part.frames.map((f) => `${P}/${f.name}`));
     held.add(SHADOW_FRAME);
     const asked = new Set<string>();
-    const book: FrameBook = (name) => { asked.add(name); return held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9 } : null; };
+    // the book answers as the sheets do (src/world/sheets/pack.ts): a frame of a part that says `"edge": "baked"` says `baked`
+    const baked = part.edge === 'baked';
+    const book: FrameBook = (name) => { asked.add(name); return held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9, ...(baked && name.startsWith(`${P}/`) ? { baked: true } : {}) } : null; };
     const paint = elitePainter(body, book);
     const moments: Record<string, unknown>[] = [{}, { speed: 0 }, { since: 0 }, { hitAt: 0 }, { deadAt: 0 }];
     C.attacks.forEach((_, k) => { for (const state of ['tell', 'strike', 'recover']) moments.push({ state, until: 130, card: k }); });
@@ -377,6 +379,23 @@ describe('the Captain\'s veteran ring (LR202), by code outside his painted rim',
     // each shape is his body's own, as the key is laid: the same size, lean and foot point
     const key = l.find((p) => p.frame === `${P}/move-1`)!;
     for (const p of r) expect([p.sx, p.sy, p.rot]).toEqual([key.sx, key.sy, key.rot]);
+  });
+
+  it('of a key with its dark edge baked in: no `edge-` frame is asked or laid, and the ring stands the edge\'s outer strip nearer, since his shape holds it', () => {
+    const asked: string[] = [];
+    const bakedBook: FrameBook = (name) => { asked.push(name); return name.startsWith(`${P}/edge-`) ? null : { wL: 1, hL: 2, ax: 0.5, ay: 0.9, baked: true }; };
+    const out: Laid[] = [];
+    const it0 = item();
+    elitePainter(body, bakedBook)(it0, { now: 0, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number) => { out.push({ frame, x, y, sx, sy, rot, tint, alpha }); } } as WorldSink);
+    expect(out.map((p) => p.frame)).toEqual([SHADOW_FRAME, ...Array.from({ length: 2 * N }, () => `${P}/flash-move-1`), `${P}/move-1`, `${P}/rim-move-1`]);
+    expect(asked.filter((n) => n.startsWith(`${P}/edge-`))).toEqual([]);
+    const r = ringOf(out), dark = r.slice(0, N), light = r.slice(N);
+    expect(look.darkOutsideL).toBeGreaterThan(0);
+    for (const p of light) expect(reach(p, it0)).toBeCloseTo(body.rimL + ring.lightL, 9);
+    for (const p of dark) expect(reach(p, it0)).toBeCloseTo(body.rimL + ring.lightL + ring.darkL, 9);
+    // the plain key's ring stands that strip further out, as before (the test above): the two differ by it and by nothing else
+    const plain = ringOf(laid(it0, 0));
+    for (let k = 0; k < r.length; k++) expect(reach(plain[k]!, it0) - reach(r[k]!, it0)).toBeCloseTo(look.darkOutsideL, 9);
   });
 
   it('grows with a Captain the rules made larger: the rim\'s share and the ring\'s lengths by his size', () => {

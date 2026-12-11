@@ -352,14 +352,21 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
         for (const line of worn.slice(0, worn.length - lines.rim.length)) {
           const past = pixelL > 0 ? (line.px - rim.px) * pixelL : (line.l - rim.l) * scale;
           // as he dies the ring draws in to the rim and goes dark; as he arrives it comes in whole, with the rim
-          const r = (look.darkOutsideL + body.rimL) * scale + past * (dying ? stands : 1);
+          // A line's reach is counted from the dark edge's outer side. The shape laid is the key's: of a key with
+          // its dark edge BAKED in it (the sheets' word of the frame, FrameFacts.baked: ../regular.ts, which reads
+          // it the same way for its own rim) the shape reaches there already; of a plain key it ends the edge's
+          // outer strip short of it. Before Dec 11, 2026 no part drawn here was baked and the strip was always added.
+          const outside = f.baked === true ? 0 : look.darkOutsideL;
+          const r = (outside + body.rimL) * scale + past * (dying ? stands : 1);
           const rgb = dying ? mixRgb(line.rgb, line.dark, 1 - stands) : line.rgb;
           for (const [dx, dy] of RING_ROUND) shape(rgb, dying ? 1 : stands, item.x + dx * r, item.y + dy * r);
         }
       }
     }
     sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
-    lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
+    // THE BAKED EDGE (FrameFacts.baked, the sheets' word of the part): the key holds its dark edge, the body is
+    // ONE picture and no `edge-` frame is asked of the book (the pack holds none of a baked part).
+    if (f.baked !== true) lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
     if (pose.rim > 0) lay(`${body.part}/rim-${pose.frame}`, towards(body.rimDarkRgb, pose.rimDark), alpha * pose.rim);
     // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the whole
     // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047); under `flashing` reduced the bodies' tint in its place, for the tint's own time from the hit
