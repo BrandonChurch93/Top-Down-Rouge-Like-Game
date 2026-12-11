@@ -11,7 +11,9 @@
 //     crouch of a Pounce Chain, the slam of a Wall Breaker. In every other phase (the walk up, a rest, a
 //     recovery, an opening) true while a hazard of the body's own stands in its tell or live (a strike that
 //     still stands: the lead's ruling of Dec 2, 2026, which "stays"), and false where none does.
-//   - the entry of every fight (the frame's own walk in, LR108: "no attack yet"): false.
+//   - the entry of every fight (the frame's own walk in): true. The lead's ruling bb49 (3) of Dec 10, 2026,
+//     6:35 PM MT (br181): "The entry of a boss is committed (by LR67 at game-plan/BALANCE-build.md l.96)": the
+//     entry is none of a move, a rest or a recovery, the frame holds nothing in it, and it lays no hazard.
 //   - a role's (the Marksman, the Bombardier, the Skylord, the Warlord, the Runner): what the role says
 //     (role.ts, Role.committed, the roles' builder's word), and nothing where it says nothing.
 //   - undefined for a body that is not the fight's, gone or unknown, and with no fight under way.
@@ -98,7 +100,7 @@ function walk(x: Where, round: boolean, tally: Tally): void {
     const o = own(f);
     const what = `${x.who}, tick ${f.state.clock.tick}, ${o.phase} ${o.attack}`;
     const hazard = stands(f, e);
-    const want = o.phase === 'entry' ? false
+    const want = o.phase === 'entry' ? true
       : twin !== null ? twin.committed?.(f.state, f.ctx, fight, e)
         : ATTACKING.includes(o.phase) ? true : hazard;
     const got = ask(f, e.id);
@@ -123,11 +125,13 @@ describe('BossModule.committed, the frame\'s side: each kind of fight says the w
       for (const x of mine) for (const round of [false, true]) walk(x, round, tally);
       // The teeth of the walk: the fights were played, through their entry.
       expect(tally.ticks).toBeGreaterThan(0);
-      expect(tally.no).toBeGreaterThan(0);
+      // The entry was walked, and answered yes with no hazard of the body's standing (bb49 (3)).
       expect([...tally.phases]).toContain('entry');
-      if (mine[0]!.role !== null) return;
-      // The frame's own loops: tells and strikes were met and answered yes, and no tick was left unsaid.
       expect(tally.yes).toBeGreaterThan(0);
+      expect(tally.seam).toBeGreaterThan(0);
+      if (mine[0]!.role !== null) return;
+      // The frame's own loops: tells and strikes were met, walks and rests answered no, and no tick was left unsaid.
+      expect(tally.no).toBeGreaterThan(0);
       expect(tally.nothing).toBe([].length);
       expect([...tally.phases]).toEqual(expect.arrayContaining(['tell', 'strike']));
     });
@@ -175,7 +179,10 @@ describe('BossModule.committed, the frame\'s side: where it says nothing, and th
     until(f, () => f.state.boss!.stage === 'fight', 'the fight starts');
     const e = bossBody(f);
     expect(own(f).phase).toBe('entry');
-    expect(ask(f, e.id)).toBe(false);
+    // The entry lays no hazard: the hazards alone would say no, and the door says yes (bb49 (3)).
+    expect(stands(f, e)).toBe(false);
+    expect(ask(f, e.id)).toBe(true);
+    expect(committedNow(f.state, f.ctx, e)).toBe(true);
     expect(ask(f, nobody)).toBeUndefined();
     const other = regular(f, { x: e.pos.x + e.radius + e.radius, y: e.pos.y });
     expect(ask(f, other.id)).toBeUndefined();
