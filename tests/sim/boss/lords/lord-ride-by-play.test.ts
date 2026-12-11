@@ -57,6 +57,12 @@
 // lands stand behind no switch of this file. Not held on them: clause (3), the strips' telling, the mail's
 // figures (the first land's alone).
 //
+// THE TEXT SIZES (the same row, "the text sizes other than the first are not ridden"). The first land's lord
+// is ridden by THE SHORT RIDE at each Text size of the window rule after the first (src/ui/window-rule.ts
+// textScales; set by Core.setTextSize, the settings' own door, before the ride begins), in each window, and
+// the same clauses are held: the view at the lock is the app's windowView at that Text size, and the marker
+// is read from the file the page borrows at that size.
+//
 // No number of the game is typed. The figures of LORD 39's mail stand once, as the mail wrote them (MAILED),
 // and are compared with what the functions and the state give.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -70,7 +76,8 @@ import { bossMarker, bossMarkerForm, bossSafe, markerSource, pictureBox } from '
 import type { SafeRect } from '../../../../src/ui/edge-marker';
 import { barKindAhead, barKindOf, hudTopShare, viewInputOf, windowView } from '../../../../src/ui/hud-top';
 import type { LayoutElement } from '../../../../src/ui/layouts';
-import { pinnedRect } from '../../../../src/ui/window-rule';
+import { pctOf } from '../../../../src/ui/chest-extras';
+import { pinnedRect, textScales } from '../../../../src/ui/window-rule';
 import type { Core } from '../../../../src/app/core';
 import { WINDOW_NAMES, composed, layoutFile, makeCore, windowOf } from '../../../app/helpers';
 
@@ -152,6 +159,13 @@ function lordLevel(core: Core): LordLevel {
   return first;
 }
 
+/** The app's core in a window, at a Text size where one is named (Core.setTextSize, the settings' own door). */
+function coreAt(name: string, pct?: number): Core {
+  const core = makeCore(name);
+  if (pct !== undefined) core.setTextSize(pct);
+  return core;
+}
+
 /**
  * The figures of a window under a kind of bar, each from the function that gives it to the game: the share
  * (hudTopShare), the view the rules are handed (windowView through viewInputOf, whole thousandths of L), and
@@ -215,7 +229,9 @@ const within = (a: SafeRect, b: SafeRect): boolean => a.left >= b.left && a.righ
 function laidMarker(core: Core, state: State): LayoutElement | null {
   const source = markerSource(state);
   if (source === null || core.screen().id !== BAR_SCREEN) return null;
-  const form = bossMarkerForm(layoutFile(source.id, source.moment, core.layout().family));
+  // The page borrows the marker's file at the Text size that stands (src/app/game.ts, `formFile`).
+  const scale = textScales().find((s) => pctOf(s) === core.store.textSizePct());
+  const form = bossMarkerForm(layoutFile(source.id, source.moment, core.layout().family, scale));
   return form === null ? null : bossMarker(form, state, core.layout());
 }
 
@@ -244,8 +260,8 @@ function answer(core: Core): boolean {
  * short ride (the stand-in named in the file's head): the fights before his marked over, the block told by the
  * app's own rule, the lord called, and SHORT_CROSSINGS crossings of his ring ridden.
  */
-function ride(name: string, byPlay: boolean, of?: LordLevel): Rode {
-  const core = makeCore(name);
+function ride(name: string, byPlay: boolean, of?: LordLevel, pct?: number): Rode {
+  const core = coreAt(name, pct);
   const { level, at } = of ?? lordLevel(core);
   core.rideAt(level, true);
   const first = core.state()!;
@@ -503,6 +519,61 @@ for (const name of WINDOWS) {
   }
 }
 
+/**
+ * Clause (1) from the game and clause (2), held on a short ride of each window: the tests of one describe.
+ * `rode` gives a window's ride, `figs` the figures of the window as that ride's core has them.
+ */
+function heldOnShortRides(rode: (name: string) => Rode, figs: (name: string) => Figures, level: LevelId): void {
+  it.each(WINDOWS)('%s, clause (1), from the game: at the tick the lord\'s ring locks the rules hold the view the app\'s windowView gives under his block, and the zoom is the one the camera\'s own fit gives for it', (name) => {
+    const r = rode(name);
+    const f = figs(name);
+    expect(r.level).toBe(level);
+    expect(r.lockAt).toBeGreaterThan(0);
+    expect({ w: r.lockBase.w, h: r.lockBase.h, hudTop: r.lockBase.hudTop }).toEqual(f.base);
+    expect(r.lockZoom).toBe(f.zoom);
+    expect([...r.zooms]).toEqual([f.zoom]);
+  });
+
+  it.each(WINDOWS)('%s, clause (2), beyond: at every step where no part of the lord is in the window his marker is laid, inside the HUD-safe rectangle', (name) => {
+    const t = rode(name).bands.beyond;
+    expect({ drawn: t.drawn, safe: t.safe }).toEqual({ drawn: t.steps, safe: t.steps });
+  });
+
+  it.each(WINDOWS)('%s, clause (2), under the block: at every step where he is in the window and no part of him is in the HUD-clear rectangle his marker is laid, inside the HUD-safe rectangle', (name) => {
+    const t = rode(name).bands.under;
+    expect({ drawn: t.drawn, safe: t.safe }).toEqual({ drawn: t.steps, safe: t.steps });
+  });
+
+  it.each(WINDOWS)('%s, clause (2), clear view: at no step where every part of him is in the HUD-clear rectangle is a marker laid, and there are such steps', (name) => {
+    const t = rode(name).bands.clear;
+    expect(t.steps).toBeGreaterThan(0);
+    expect(t.drawn).toBe(0);
+  });
+
+  it.each(WINDOWS)('%s, clause (2), astride, as R118 has it: a marker at every such step where no part of him is inside the HUD-safe rectangle, and at none where a part is', (name) => {
+    const r = rode(name);
+    expect({ drawn: r.astrideOutOfSafe.drawn, safe: r.astrideOutOfSafe.safe }).toEqual({ drawn: r.astrideOutOfSafe.steps, safe: r.astrideOutOfSafe.steps });
+    expect(r.astrideInSafe.drawn).toBe(0);
+  });
+
+  it.each(WINDOWS)('%s, clause (2): through his fight the screen is the boss\'s bar, and no step broke a held clause', (name) => {
+    const r = rode(name);
+    expect(r.offBar).toBe(0);
+    expect(r.faults).toEqual([]);
+  });
+
+  it('clause (2) is a clause of something here: in one window at least he stood out of clear view with no part of him in the HUD-safe rectangle, and in one astride with a part in it', () => {
+    const all = WINDOWS.map(rode);
+    expect(all.reduce((sum, r) => sum + r.bands.beyond.steps + r.bands.under.steps + r.astrideOutOfSafe.steps, 0)).toBeGreaterThan(0);
+    expect(all.reduce((sum, r) => sum + r.astrideInSafe.steps, 0)).toBeGreaterThan(0);
+  });
+}
+
+/** The print of a short ride, one line a window. */
+function tell(heads: string, r: Rode): void {
+  console.log(`${heads} fight ${r.at} of ${r.fights}, ${r.steps} steps, end: ${r.end}; lock tick ${r.lockAt}, strip at the lock ${r.lockBase.hudTop} L, zoom at the lock ${r.lockZoom}; the lord's way ${r.way.toFixed(HALF)} L; beyond: ${line(r.bands.beyond)}; under: ${line(r.bands.under)}; clear: ${line(r.bands.clear)}; astride, no part in the HUD-safe rectangle: ${line(r.astrideOutOfSafe)}; a part in it: ${line(r.astrideInSafe)}; steps off the boss's bar ${r.offBar}; faults ${r.faults.length === 0 ? 'none' : r.faults.join(' | ')}`);
+}
+
 /** The lords' levels after the first, in the data's order. */
 const LATER = lordLevels(core0).slice(1);
 
@@ -513,54 +584,30 @@ for (const of of LATER) {
       for (const name of WINDOWS) {
         const r = ride(name, false, of);
         rodeIn.set(name, r);
-        const heads = `LORD RIDE ${of.level} ${name}, short:`;
-        console.log(`${heads} fight ${r.at} of ${r.fights}, ${r.steps} steps, end: ${r.end}; lock tick ${r.lockAt}, zoom at the lock ${r.lockZoom}; the lord's way ${r.way.toFixed(HALF)} L; beyond: ${line(r.bands.beyond)}; under: ${line(r.bands.under)}; clear: ${line(r.bands.clear)}; astride, no part in the HUD-safe rectangle: ${line(r.astrideOutOfSafe)}; a part in it: ${line(r.astrideInSafe)}; steps off the boss's bar ${r.offBar}; faults ${r.faults.length === 0 ? 'none' : r.faults.join(' | ')}`);
+        tell(`LORD RIDE ${of.level} ${name}, short:`, r);
       }
     }, FILE_MS);
-    const rode = (name: string): Rode => rodeIn.get(name)!;
+    heldOnShortRides((name) => rodeIn.get(name)!, (name) => figures(makeCore(name), name, LORD_BAR), of.level);
+  });
+}
 
-    it.each(WINDOWS)('%s, clause (1), from the game: at the tick the lord\'s ring locks the rules hold the view the app\'s windowView gives under his block, and the zoom is the one the camera\'s own fit gives for it', (name) => {
-      const r = rode(name);
-      const f = figures(makeCore(name), name, LORD_BAR);
-      expect(r.level).toBe(of.level);
-      expect(r.lockAt).toBeGreaterThan(0);
-      expect({ w: r.lockBase.w, h: r.lockBase.h, hudTop: r.lockBase.hudTop }).toEqual(f.base);
-      expect(r.lockZoom).toBe(f.zoom);
-      expect([...r.zooms]).toEqual([f.zoom]);
-    });
+/** The Text sizes after the first, as the settings write them (per cent). */
+const LARGER = textScales().slice(1).map(pctOf);
 
-    it.each(WINDOWS)('%s, clause (2), beyond: at every step where no part of the lord is in the window his marker is laid, inside the HUD-safe rectangle', (name) => {
-      const t = rode(name).bands.beyond;
-      expect({ drawn: t.drawn, safe: t.safe }).toEqual({ drawn: t.steps, safe: t.steps });
-    });
+for (const pct of LARGER) {
+  describe(`${lord.level} at the Text size ${pct}: the short ride (the lord called; no ride by play) in each window`, () => {
+    const rodeIn = new Map<string, Rode>();
+    beforeAll(() => {
+      for (const name of WINDOWS) {
+        const r = ride(name, false, lord, pct);
+        rodeIn.set(name, r);
+        tell(`LORD RIDE ${lord.level} ${name}, short, Text size ${pct}:`, r);
+      }
+    }, FILE_MS);
+    heldOnShortRides((name) => rodeIn.get(name)!, (name) => figures(coreAt(name, pct), name, LORD_BAR), lord.level);
 
-    it.each(WINDOWS)('%s, clause (2), under the block: at every step where he is in the window and no part of him is in the HUD-clear rectangle his marker is laid, inside the HUD-safe rectangle', (name) => {
-      const t = rode(name).bands.under;
-      expect({ drawn: t.drawn, safe: t.safe }).toEqual({ drawn: t.steps, safe: t.steps });
-    });
-
-    it.each(WINDOWS)('%s, clause (2), clear view: at no step where every part of him is in the HUD-clear rectangle is a marker laid, and there are such steps', (name) => {
-      const t = rode(name).bands.clear;
-      expect(t.steps).toBeGreaterThan(0);
-      expect(t.drawn).toBe(0);
-    });
-
-    it.each(WINDOWS)('%s, clause (2), astride, as R118 has it: a marker at every such step where no part of him is inside the HUD-safe rectangle, and at none where a part is', (name) => {
-      const r = rode(name);
-      expect({ drawn: r.astrideOutOfSafe.drawn, safe: r.astrideOutOfSafe.safe }).toEqual({ drawn: r.astrideOutOfSafe.steps, safe: r.astrideOutOfSafe.steps });
-      expect(r.astrideInSafe.drawn).toBe(0);
-    });
-
-    it.each(WINDOWS)('%s, clause (2): through his fight the screen is the boss\'s bar, and no step broke a held clause', (name) => {
-      const r = rode(name);
-      expect(r.offBar).toBe(0);
-      expect(r.faults).toEqual([]);
-    });
-
-    it('clause (2) is a clause of something in this land: in one window at least he stood out of clear view with no part of him in the HUD-safe rectangle, and in one astride with a part in it', () => {
-      const all = WINDOWS.map(rode);
-      expect(all.reduce((sum, r) => sum + r.bands.beyond.steps + r.bands.under.steps + r.astrideOutOfSafe.steps, 0)).toBeGreaterThan(0);
-      expect(all.reduce((sum, r) => sum + r.astrideInSafe.steps, 0)).toBeGreaterThan(0);
+    it.each(WINDOWS)('%s: the Text size the ride was asked at stands in the store of a core made so', (name) => {
+      expect(coreAt(name, pct).store.textSizePct()).toBe(pct);
     });
   });
 }
