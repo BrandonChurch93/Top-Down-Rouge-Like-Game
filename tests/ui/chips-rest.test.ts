@@ -14,7 +14,7 @@
 //   2. a made-up row that rests so already is left as it is;
 //   3. a made-up row that does not pan is left as it is;
 //   4. a made-up row whose gaps cannot give it is left as it is;
-//   5. a chip whose word cannot be measured stands by its plate;
+//   5. a made-up row whose words have no measure rests with a chip cut by the edge, by the least move, and no more;
 //   6. in every carried file of the Codex's two screens, bound by the screen's binder: a row of chips that pans
 //      rests with a chip cut through its word, or no move of its gaps gives it and it stands as carried;
 //   7. and in every one of them a chip is cut by the window's far edge.
@@ -51,9 +51,9 @@ const endOf = (chip: LayoutElement): number => chip.box![X]! + chip.box![W]!;
 const cutBy = (row: LayoutElement): LayoutElement[] => chipsOf(row).filter((c) => c.box![X]! < row.box![W]! - HAIR && endOf(c) > row.box![W]! + HAIR);
 const gapsOf = (row: LayoutElement): number[] => chipsOf(row).slice(ONE).map((c, i) => c.box![X]! - endOf(chipsOf(row)[i]!));
 type Told = Pick<LayoutFile, 'shape' | 'text_scale'>;
-/** Where a chip's word begins and ends: in the middle of its plate; the plate itself where the word has no measure. */
+/** Where a chip's word begins and ends: in the middle of its plate. */
 function wordOf(chip: LayoutElement, file: Told): [number, number] {
-  const wide = wordWidth(chip, file) ?? chip.box![W]!;
+  const wide = wordWidth(chip, file)!;
   const from = chip.box![X]! + (chip.box![W]! - wide) / (ONE + ONE);
   return [from, from + wide];
 }
@@ -135,15 +135,21 @@ describe('a row of chips that pans rests with a chip cut by the fade through its
     expect(row).toEqual(was);
   }, CHIPS_REST_MS);
 
-  it('5. a chip whose word cannot be measured stands by its plate: the row rests with a plate begun where the fade begins or before, and cut by the edge', () => {
+  it('5. a row whose words have no measure rests with a chip cut by its window\'s edge, by the least move of its gaps', () => {
     const { row, file } = rowEndingAt((r) => endOf(chipsOf(r)[middle(r)]!) + Math.min(...gapsOf(r)) - ONE);
     for (const chip of chipsOf(row)) delete chip.style;
     expect(chipsOf(row).map((c) => wordWidth(c, file)), 'made so that no chip\'s word has a measure').toEqual(chipsOf(row).map(() => null));
     const was = structuredClone(row);
     const by = restCut(row, file);
     expect(by, 'the gaps moved').not.toBe(NONE);
-    expect(through(row, file).length, 'one plate is cut, begun before the fade').toBe(ONE);
-    expect(moves(was).filter((d) => Math.abs(d) < Math.abs(by) && through(moved(was, d), file).length > NONE), 'no smaller move does it').toEqual([]);
+    expect(cutBy(row).length, 'one chip is cut by the edge').toBe(ONE);
+    expect(moves(was).filter((d) => Math.abs(d) < Math.abs(by) && cutBy(moved(was, d)).length > NONE), 'no smaller move cuts one').toEqual([]);
+    // And a row that cuts a chip already is left, however little of the chip shows.
+    const cut = rowEndingAt((r) => chipsOf(r)[middle(r)]!.box![X]! + ONE);
+    for (const chip of chipsOf(cut.row)) delete chip.style;
+    const stood = structuredClone(cut.row);
+    expect(restCut(cut.row, cut.file)).toBe(NONE);
+    expect(cut.row).toEqual(stood);
   }, CHIPS_REST_MS);
 
   it('6. in every carried file of the Codex\'s two screens, bound: a row of chips that pans rests with a chip cut through its word, or no move of its gaps gives it and it stands as carried', () => {
