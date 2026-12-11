@@ -42,7 +42,7 @@ const FRAMES = (() => {
   for (const part of [FIREBALL_PART, HATCHET_PART]) {
     const read = readPart(join(ROOT, 'assets-src', part)) as { part: unknown; faults: string[] };
     if (read.faults.length) throw new Error(read.faults.join('; '));
-    const frames = (buildPart(read.part, PX) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number; img: { width: number; height: number } }[] }).frames;
+    const frames = (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number; img: { width: number; height: number } }[] }).frames;
     for (const f of frames) all.set(f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay, wPx: f.img.width, hPx: f.img.height });
   }
   return all;
