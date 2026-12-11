@@ -29,7 +29,7 @@ MEASURED, ALONE on c82d1579a16c0dce2d1e07c6f070976417992ae6 (6:23:58 to 6:53:53 
 - tsc: exit 0.
 - assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table).
 - vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 72 files passed; 488 passed, 17 expected fail, 0 failed, 0 skipped; 1,058.74 s.
-- vitest of the 34 test files of tests/ui, tests/app and tests/packs that name the part edges, the plinth or a danger button, and tests/ui/fit: 35 files passed, 1 skipped (tests/ui/boxed-plates.test.ts, 3 tests skipped as on main); 596 passed, 3 skipped, 0 failed; 206.07 s. The list: /tmp/k159/focus.list on this machine, the files `rg -l "part-edges|partEdges|plinth|button\.danger"` gives under those folders, less tests/world/rider/plinth.test.ts.
+- vitest of the 34 test files of tests/ui, tests/app and tests/packs that name the part edges, the plinth or a danger button, and tests/ui/fit: 35 files passed, 1 skipped (tests/ui/boxed-plates.test.ts, 3 tests skipped by its own l.64: the table of boxed plates is empty); 596 passed, 3 skipped, 0 failed; 206.07 s. The list: /tmp/k159/focus.list on this machine, the files `rg -l "part-edges|partEdges|plinth|button\.danger"` gives under those folders, less tests/world/rider/plinth.test.ts.
 - npm run marks: exit 1; its last line the same bytes as KIT 158's run (1 fault: KIT 152's original with no row of ASSETS.md).
 - git status after the run: clean.
 THE RUN THROWN AWAY: none worked beside. THE RED RUN on 75b94d01 is named above with its times.
@@ -40,7 +40,7 @@ src/data/MANIFEST.json: not touched, and it names no file of public/assets/ui (r
 FILES OUTSIDE MY FOLDERS: src/ui/part-edges.json (its helper's tool); public/assets/ui (the pack). pipeline/PICTURE-MEMORY.tsv: once, at 5:27 AM MT, I ran its tool without --check to read the peak, and it wrote the file; I put it back by git checkout at once; nothing of it is in any commit (said to the lead at 5:30 AM MT).
 LANDS TOGETHER WITH: nothing of another's. The keeper's PICTURE-MEMORY.tsv is made anew at the join, as it is today.
 
-NOT BUILT, measured (RECIPE.md, KIT 159): panel.gold, the two nodes, field.text, button.dock, button.danger, eight of the achievements' icons, about 2.5 MB together by my arithmetic (STATED); scroll.track, which the plan leaves. They would lower the menus' side, which is no longer the peak: by the tool's line the peak is now Land 1's level 10 with the base, the pictures marked over and asked, and the page's own textures, and of those the kit holds the base.
+NOT BUILT, measured (RECIPE.md, KIT 159): panel.gold, the two nodes, field.text, button.dock, button.danger, eight of the achievements' icons, about 2.8 MB together by my arithmetic (STATED); scroll.track, which the plan leaves. They would lower the menus' side, which is no longer the peak: by the tool's line the peak is now Land 1's level 10 with the base, the pictures marked over and asked, and the page's own textures, and of those the kit holds the base.
 
 FOR THE LAYING OF MAIN (the lead's kt71): the prober's road is read (his mails of 5:35, 5:37, 5:41, 5:56 and 6:51 AM MT); nothing fetched, nothing merged; it waits on the landing builder's call.
 
