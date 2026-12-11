@@ -16,7 +16,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { CHEST_CHOICES, SEAM, WORDS, chestChoiceOf, countChestChoice, liveRiderEntry, riderDir, riderStartOf } from '../../tools/playproof.mjs';
+import { CHEST_CHOICES, SEAM, WORDS, chestChoiceOf, countChestChoice, liveRiderEntry, riderDir, riderStartOf, stallWords } from '../../tools/playproof.mjs';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -158,5 +158,41 @@ describe('a ride\'s count of its chest\'s choices (each route of the record: che
     expect(count).toEqual(none());
     countChestChoice(count, choice(-1), two);
     expect(count).toEqual({ pressed: 1, more: 1, notFirst: none().notFirst });
+  });
+});
+
+// MEASURED on main 567ee9a4, Dec 11, 2026, 6:37 AM MT (--live --level LA1.1 --seeds 5 --chest-choice last, phone
+// upright, keys): a chest of three changes on the moment choice_many_scrolling, the page's list of controls
+// giving the third card as not enabled. The proof presses no control the page says takes no press, so it
+// pressed nothing, step after step, and then said "The page does not take the rider's ... (pressed 601 times".
+describe('what the proof says when a rider\'s answer stands unanswered step after step (stallWords)', () => {
+  const answer = [{ type: 'prompt', prompt: 'chestChoice', choice: 'a-change', position: 2 }];
+  const screen = { id: SEAM.screens.chest as string, moment: 'a-moment' };
+  const again = SEAM.controls.card(answer[0]!.position).length;
+  const step = again + again;
+  const list = [{ id: SEAM.controls.card(0) as string, enabled: true }, { id: SEAM.controls.card(answer[0]!.position) as string, enabled: false }, { id: SEAM.controls.notNow as string, enabled: true }];
+
+  it('of an answer it pressed: the page does not take it, so many times pressed', () => {
+    const said = stallWords({ inputs: answer, screen, again, step, waited: null }) as string;
+    expect(said).toContain('does not take');
+    expect(said).toContain(`pressed ${again} times`);
+    expect(said).toContain(JSON.stringify(answer));
+    expect(said).toContain(`step ${step}`);
+  });
+  it('of an answer whose control the page gives as not enabled: that nothing was pressed, the control, the moment and the page\'s list', () => {
+    const said = stallWords({ inputs: answer, screen, again, step, waited: { id: list[1]!.id, controls: list } }) as string;
+    expect(said).not.toContain('does not take');
+    expect(said).not.toMatch(/pressed \d+ times/);
+    expect(said).toContain('nothing was pressed');
+    expect(said).toContain(`${list[1]!.id} not enabled`);
+    expect(said).toContain(`${screen.id}/${screen.moment}`);
+    expect(said).toContain(list[0]!.id);
+    expect(said).toContain(JSON.stringify(answer));
+    expect(said).toContain(`step ${step}`);
+  });
+  it('of an answer whose control is not in the page\'s list at all: that it is not there', () => {
+    const said = stallWords({ inputs: answer, screen, again, step, waited: { id: SEAM.controls.collect as string, controls: list } }) as string;
+    expect(said).toContain('nothing was pressed');
+    expect(said).toContain(`${SEAM.controls.collect} not there`);
   });
 });
