@@ -20,6 +20,8 @@
 //
 // EQUAL. A living change after which the rules do the same thing on every tick is no fault and no test can
 // tell it: it is named with its reason, read from the source, and nothing is written for it.
+// EQUAL IN PLAY. A living change that differs only in a state the frame never brings the seam: named with the
+// reason; where the seam's own words say what it does there, the seam is asked itself and the change is caught.
 // THE NOUGHT'S SIGN. A place is written `x + 0`, so that a negative nought is never kept (a state is hashed as
 // it is written; tests/sim/boss/skylord-la8.test.ts, "the place given is never a negative nought"). The change
 // to `x - 0` differs only where the sum before it is a negative nought: where a test can put one there it does
@@ -28,18 +30,26 @@
 // MEASURED Dec 10, 2026, on main caf5e0f3 (4:10 PM to 4:56 PM MT), the four files below together: 418 changes,
 // 345 dead by the fast tests, 73 living; of the 73, 64 die on the tests of this file and 9 are EQUAL.
 // NOT MEASURED: the 73 against the other tests of the repo (a test outside the fast ones may catch some).
+// MEASURED Dec 10, 2026, on main caf5e0f3 (5:05 PM to 6:31 PM MT), src/sim/boss/marksman-la7-lure.ts: 266
+// changes, 206 dead by the fast tests, 60 living; of the 60, 20 die on the tests of this file, 12 are EQUAL and
+// 28 are not caught, named at its describe by what they are. src/sim/boss/breaker-la7.ts is in
+// ./small-changes-breaker.test.ts.
 //
 // No number of the game is typed here: each is read from the data by its name.
 import { describe, expect, it, vi } from 'vitest';
 import { kitCard, kitCardNumber, kitNumber } from '../../../src/data/index';
 import { buildData } from '../../../src/sim/contract/index';
+import type { Bounds } from '../../../src/sim/contract/index';
 import type { BeatNow } from '../../../src/sim/boss/beat';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierAttack, BombardierKit, BombardierPhase, BombardierSeams } from '../../../src/sim/boss/bombardier';
 import { TRAMPLE_KEY, budsOf, trampleOwn, trampleTheBuds } from '../../../src/sim/boss/bombardier-la7';
 import type { Bud } from '../../../src/sim/boss/bombardier-la7';
+import { marksman } from '../../../src/sim/boss/marksman';
+import { lureArc, lureLines, lurePieces } from '../../../src/sim/boss/marksman-la7-lure';
+import type { LureArc } from '../../../src/sim/boss/marksman-la7-lure';
 import { dist } from '../../../src/sim/boss/role';
-import type { Signature } from '../../../src/sim/boss/role';
+import type { Ring, Signature } from '../../../src/sim/boss/role';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { pinTheShadow, shadowOf, shadowOwn } from '../../../src/sim/boss/runner-la7';
@@ -508,5 +518,299 @@ describe('src/sim/boss/bombardier-la7.ts, Trample the Buds: the small changes it
     expect(ask(beat.name, began)!.openS).toBeGreaterThan(0);
     f.state.clock.tick = began + whole + 1;
     expect(ask(beat.name, began)).toEqual({ openS: 0, coins: 0, skip: 0, slowTo: null });
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// src/sim/boss/marksman-la7-lure.ts, the Lure Bolts (game-plan/boss-cards/LA7-gloaming-glade.md l.76).
+// Fast tests: tests/sim/boss/marksman-la7-lure.test.ts, tests/sim/boss/marksman-la7.test.ts,
+// tests/lands/la7/boss-loop.test.ts, tests/lands/la7/signatures.test.ts.
+// 266 changes, 206 dead (4 of them by a run that never ends: the count of l.204 no longer rises), 60 living:
+// 20 caught here, 40 not, each named.
+//   CAUGHT BELOW (20):
+//   l.40 `STRAY`: LIVED. The unit file bounds the pieces' stray from above and counts no piece at the bound.
+//   l.71, the ring's middle taken from a place (`-` to `+`): LIVED. Every ring of the fast tests is on the
+//     floor's middle.
+//   l.74, l.75, l.77, a place beyond a wall of the map `return false` to `true`: LIVED. No fast test has a
+//     wall of the map.
+//   l.93 `way`, its first `*` to `/`; l.149, the first `||` to `&&`, `bulge > 0` to `>=`, `dx * ahead.x` to
+//     `/`, `<= 0` to `<`; l.150, `||` to `&&` (the mouth or his place off the ground): LIVED. The fast tests
+//     aim along the floor's x from a mouth and at a place on the ground, with the data's bow.
+//   l.119, the mouth's `+ 0` to `- 0`: LIVED (the nought's sign).
+//   l.165, `k <= BENDS` to `<`: LIVED. No fast scene needs the search's last bend, the half circle.
+//   l.179, `arc.through * k` to `/ k`: LIVED. The walk from the mouth to his place walked the mouth's first
+//     step alone: no fast scene has an arc that leaves the ground before him and comes back.
+//   l.202, `most > 0` to `>=`: LIVED. No fast test asks pieces of a line of no breadth.
+//   l.226, the second and third `||` to `&&`; l.229, the aim's second part `-` to `+`; l.235 `pieceOf`'s 0 to
+//     1: LIVED. The seam is asked by the frame alone, one line at a time, from a mouth on the floor's x.
+//   NOT CAUGHT, EQUAL (12): no place of the game differs.
+//   l.93, `< 0` to `<=`: the number is the side, one or minus one, never nought.
+//   l.119, the end's `+ 0` (two), l.210, l.211, the pieces' ends' `+ 0`, to `- 0`: a sum of a middle and a
+//     radius times a cosine or a sine is a negative nought only if both are, and no cosine or sine of the
+//     machine is a nought.
+//   l.149, `away > 0` to `>=`: at no way between the two the aim's own check refuses the arc.
+//   l.154, l.155, `* CLOCKWISE` to `/`: it is one.
+//   l.164, `short(least) >= 0` to `>`, and its 0 to 1: read, not run: the least bend bows the length only
+//     over the ring's whole breadth; an arc that ends in the ring is shorter and bows less, and both read
+//     that nothing is found yet (but for a mouth on the wall and an end across the middle from it, to the bit).
+//   l.165, `k = 1` to `0`: one step more that tries the least bend again.
+//   l.234, `pieces.length === 0` to `=== 1`: the pieces are none only for a line of no breadth (the kit's has
+//     one), and never one: one piece strays the arc's whole bow, the bound a twentieth of the line's breadth.
+//   NOT CAUGHT, THE WALL'S OWN LINE (7): they differ for a place that lies on a wall to the last bit.
+//   l.74 to l.77, `<` to `<=` and `>` to `>=` (four); l.100 `k = 1` to `0`, l.178 `k = 1` to `0` and `k < WALK`
+//     to `<=`, which ask the mouth's place or his again, as the arc's own sum gives it. THE FORM: this file
+//     reads a place on a wall as ground; the contract's `insideBounds` (src/sim/contract/ground.ts) reads it
+//     as not inside. No test here pins either.
+//   NOT CAUGHT, THE SEARCH'S GRID (20): the arc is sought by steps and halvings; these move a step or an end
+//   of the search, and the arc found is the same to the last bits. No scene was found that tells them apart.
+//   l.47 WALK, l.48 BENDS, l.49 HALVINGS, each one more; l.100 `k <= WALK` to `<` (the last 64th before the
+//     half turn); l.109 and l.171, the halvings from 1 and one more (four); l.159 `most`, its 2 to 3 and `/`
+//     to `*`; l.160 `across`, 2 to 3; l.161 `least` (six: equal outright while the data's bow is one length);
+//     l.167, l.173 `>= 0` to `>` (a bow equal to the length to the bit); l.204 `> most` to `>=` (a stray equal
+//     to the bound to the bit: the test of l.40 tries a hair to each side).
+//   NOT CAUGHT, A CHANGE OF THE RULE (1), said plainly:
+//   l.97, `1 - half * half` to `+`: the turn from the mouth to his place is read too short. The end is then
+//     sought from a place of the arc before him, and found the same; the walk to him stops short of him. A
+//     wall that cuts the arc only in the last part of its way to him would tell it: two scenes tried, neither
+//     did (a wall along the aim cuts the arc's middle, which the short walk still meets).
+// ---------------------------------------------------------------------------------------------------------------
+describe('src/sim/boss/marksman-la7-lure.ts, the Lure Bolts: the small changes its fast tests let live', () => {
+  const bulge = (): number => real.number('courtier.lure_bulge_L');
+  /** The breadth of the burst's line, by its kit card's name. */
+  const wide = (): number => kitCardNumber('M2', 'Strike', 'wide_L');
+  /** A ring of a boss's own size, by the data's name, round a place of the test's. */
+  const ringAt = (x: number, y: number): Ring => ({ x, y, r: real.number('boss_arena_radius_L') });
+  const O: P = { x: 0, y: 0 };
+  const NO_WALLS: Bounds = { x0: null, y0: null, x1: null, y1: null };
+  /** As near as two numbers of a search that closes in by halves need be (the unit file's CLOSE): no number of the game. */
+  const CLOSE = 9;
+  const TURN = 2 * Math.PI;
+  /** The place of an arc a turn on from its mouth. */
+  const placeAt = (arc: LureArc, turn: number): P => ({ x: arc.cx + arc.r * Math.cos(arc.from + arc.way * turn), y: arc.cy + arc.r * Math.sin(arc.from + arc.way * turn) });
+  /** True where an arc passes through a place: the place is on its circle, between its mouth and its end. */
+  const passes = (arc: LureArc, p: P): boolean => {
+    const round = (Math.atan2(p.y - arc.cy, p.x - arc.cx) - arc.from) * arc.way;
+    return Math.abs(far(p, { x: arc.cx, y: arc.cy }) - arc.r) < 10 ** -CLOSE && ((round % TURN) + TURN) % TURN <= arc.turn;
+  };
+  /** How far an arc stands at its mid-length from the straight line between its two ends. */
+  const bow = (arc: LureArc): number => {
+    const mid = placeAt(arc, arc.turn / 2);
+    return Math.abs((arc.x1 - arc.x0) * (mid.y - arc.y0) - (arc.y1 - arc.y0) * (mid.x - arc.x0)) / far({ x: arc.x0, y: arc.y0 }, { x: arc.x1, y: arc.y1 });
+  };
+  const laid = (arc: LureArc | null): LureArc => {
+    if (arc === null) throw new Error('no arc is laid');
+    return arc;
+  };
+
+  it('l.71: in a ring off the floor\'s middle the arc is the arc of the same scene about the middle, moved with the ring', () => {
+    const r = ringAt(0, 0).r;
+    const mouth = at(O, SLANT + Math.PI, r / 4);
+    const rider = at(O, SLANT_BESIDE, r / 4);
+    const ahead = { x: rider.x - mouth.x, y: rider.y - mouth.y };
+    // The ring moved off both axes, by more than its own breadth.
+    const by = { x: r * 3, y: r * 4 };
+    for (const side of [1, -1]) {
+      const home = laid(lureArc(null, ringAt(0, 0), mouth, rider, ahead, bulge(), side));
+      const moved = laid(lureArc(null, ringAt(by.x, by.y), { x: mouth.x + by.x, y: mouth.y + by.y }, { x: rider.x + by.x, y: rider.y + by.y }, ahead, bulge(), side));
+      expect(bow(home)).toBeCloseTo(bulge(), CLOSE);
+      expect(moved.way).toBe(home.way);
+      for (const k of ['r', 'turn', 'from'] as const) expect(moved[k], k).toBeCloseTo(home[k], CLOSE);
+      for (const k of ['cx', 'x0', 'x1'] as const) expect(moved[k] - by.x, k).toBeCloseTo(home[k], CLOSE);
+      for (const k of ['cy', 'y0', 'y1'] as const) expect(moved[k] - by.y, k).toBeCloseTo(home[k], CLOSE);
+    }
+  });
+
+  it('l.74 to l.77: each wall of the map ends the arc that runs into it, short of the ring\'s (ENEMIES-bosses.md l.154, l.156)', () => {
+    const ring = ringAt(0, 0);
+    const walls = [
+      { wall: 'x1', way: { x: 1, y: 0 } },
+      { wall: 'x0', way: { x: -1, y: 0 } },
+      { wall: 'y1', way: { x: 0, y: 1 } },
+      { wall: 'y0', way: { x: 0, y: -1 } },
+    ] as const;
+    for (const { wall, way } of walls) {
+      // One wall alone, three quarters of the ring's reach out; the bow on the middle, the rider half the way
+      // to the wall (a wall nearer than that leaves no arc that bows the length before it).
+      const out = (ring.r * 3) / 4;
+      const bounds: Bounds = { ...NO_WALLS, [wall]: (way.x + way.y) * out };
+      const rider = { x: (way.x * out) / 2, y: (way.y * out) / 2 };
+      for (const side of [1, -1]) {
+        const arc = laid(lureArc(bounds, ring, O, rider, way, bulge(), side));
+        expect(passes(arc, rider), `${wall}, side ${side}`).toBe(true);
+        expect(arc.x1 * way.x + arc.y1 * way.y, `${wall}, side ${side}: its end is on the wall`).toBeCloseTo(out, CLOSE);
+        expect(far({ x: arc.x1, y: arc.y1 }, O), `${wall}, side ${side}: short of the ring's wall`).toBeLessThan(ring.r - NEAR);
+        expect(bow(arc), `${wall}, side ${side}`).toBeCloseTo(bulge(), CLOSE);
+      }
+    }
+  });
+
+  it('l.93, l.149: a bolt aimed straight along the floor\'s y is bent to each side, the one arc the other\'s picture in the line of aim', () => {
+    const ring = ringAt(0, 0);
+    const ahead = { x: 0, y: 1 };
+    const rider = { x: 0, y: ring.r / 4 };
+    const left = laid(lureArc(null, ring, O, rider, ahead, bulge(), 1));
+    const right = laid(lureArc(null, ring, O, rider, ahead, bulge(), -1));
+    for (const arc of [left, right]) {
+      expect(passes(arc, rider)).toBe(true);
+      expect(bow(arc)).toBeCloseTo(bulge(), CLOSE);
+    }
+    expect(right.way).toBe(-left.way);
+    expect(right.cx).toBeCloseTo(-left.cx, CLOSE);
+    expect(right.cy).toBeCloseTo(left.cy, CLOSE);
+    expect(right.x1).toBeCloseTo(-left.x1, CLOSE);
+    expect(right.y1).toBeCloseTo(left.y1, CLOSE);
+    expect(Math.abs(left.cx)).toBeGreaterThan(NEAR);
+    // A rider ahead of that bow and off its line to either hand has his arc too.
+    for (const off of [-1, 1]) {
+      const beside = { x: (off * ring.r) / 8, y: ring.r / 4 };
+      for (const side of [1, -1]) expect(passes(laid(lureArc(null, ring, O, beside, ahead, bulge(), side)), beside), `off ${off}, side ${side}`).toBe(true);
+    }
+  });
+
+  it('l.149, l.150: no arc for a rider level with the bow\'s mouth, for a bow of no length or less, or where the mouth or his place is off the ground', () => {
+    const ring = ringAt(0, 0);
+    const ahead = { x: 0, y: 1 };
+    const rider = { x: 0, y: ring.r / 4 };
+    expect(bow(laid(lureArc(null, ring, O, rider, ahead, bulge(), 1)))).toBeCloseTo(bulge(), CLOSE);
+    // PICK (LA7-gloaming-glade.md l.76 names no arc for a rider at the bow; the file's PICK reads \"at the
+    // bow's mouth or behind it\"): a rider exactly level with the mouth, a quarter turn off the aim, is not
+    // ahead of it, as the file has it (`<= 0`). To undo: `not.toBeNull()` here and `< 0` at l.149.
+    for (const off of [-1, 1]) expect(lureArc(null, ring, O, { x: (off * ring.r) / 4, y: 0 }, ahead, bulge(), 1), `level, to ${off}`).toBeNull();
+    // A bow of no length, or of less, is no arc of the plan's (l.76 \"bowing ... to one side\"): the kit's line stands.
+    expect(lureArc(null, ring, O, rider, ahead, 0, 1)).toBeNull();
+    expect(lureArc(null, ring, O, rider, ahead, -bulge(), 1)).toBeNull();
+    // The mouth a hair beyond the ring's wall, the rider on the middle; and the rider a hair beyond it, the
+    // mouth on the middle (contract 3, S3: the legal ground is inside the ring's wall).
+    const beyond = { x: 0, y: -(ring.r + NEAR) };
+    expect(lureArc(null, ring, beyond, O, ahead, bulge(), 1)).toBeNull();
+    expect(lureArc(null, ring, O, { x: 0, y: ring.r + NEAR }, ahead, bulge(), 1)).toBeNull();
+    // And the same two beyond a wall of the map inside the ring (three quarters of its reach out, he half
+    // the way to it: the scene of the walls above, whose arc bows the length itself).
+    const out = (ring.r * 3) / 4;
+    const bounds: Bounds = { ...NO_WALLS, y0: -out, y1: out };
+    expect(bow(laid(lureArc(bounds, ring, O, { x: 0, y: out / 2 }, ahead, bulge(), 1)))).toBeCloseTo(bulge(), CLOSE);
+    expect(lureArc(bounds, ring, { x: 0, y: -(out + NEAR) }, O, ahead, bulge(), 1)).toBeNull();
+    expect(lureArc(bounds, ring, O, { x: 0, y: out + NEAR }, ahead, bulge(), 1)).toBeNull();
+  });
+
+  it('l.165: the tightest bend the search tries is the half circle across the bow\'s mouth and his place itself', () => {
+    // He stands a tenth more than twice the bow's length from the mouth, a hair short of a wall of the map
+    // that crosses the line of aim: every arc through his place ends on that wall just behind him, so its
+    // bow is the bow over the way from the mouth to him, and only the arcs close to the half circle across
+    // the two bow the length: nearer to it than the last step but one of the search's bends is.
+    const ring = ringAt(0, 0);
+    const ahead = { x: 1, y: 0 };
+    const TENTH = 1 / 10;
+    const rider = { x: 2 * bulge() * (1 + TENTH), y: 0 };
+    const bounds: Bounds = { ...NO_WALLS, x1: rider.x + NEAR };
+    for (const side of [1, -1]) {
+      const arc = laid(lureArc(bounds, ring, O, rider, ahead, bulge(), side));
+      expect(passes(arc, rider), `side ${side}`).toBe(true);
+      expect(bow(arc), `side ${side}`).toBeCloseTo(bulge(), CLOSE);
+      expect(arc.x1, `side ${side}: its end is on the wall`).toBeCloseTo(bounds.x1!, CLOSE);
+      // Tighter than a tenth over the half circle across the two, and no tighter than it.
+      expect(arc.r, `side ${side}`).toBeGreaterThanOrEqual(rider.x / 2);
+      expect(arc.r, `side ${side}`).toBeLessThan((rider.x / 2) * (1 + TENTH));
+    }
+  });
+
+  it('l.178 to l.180: an arc that crosses a wall of the map between the bow\'s mouth and his place, and comes back to him, is no arc', () => {
+    const ring = ringAt(0, 0);
+    // The mouth and his place on the floor's x, the ring's middle between them.
+    const mouth = { x: -ring.r / 3, y: 0 };
+    const rider = { x: ring.r / 6, y: 0 };
+    const ahead = { x: rider.x - mouth.x, y: 0 };
+    for (const side of [1, -1]) {
+      const open = laid(lureArc(NO_WALLS, ring, mouth, rider, ahead, bulge(), side));
+      // Where the arc stands half the way from the mouth to him: off their line, to the side it bows to.
+      const through = ((((Math.atan2(rider.y - open.cy, rider.x - open.cx) - open.from) * open.way) % TURN) + TURN) % TURN;
+      const top = placeAt(open, through / 2);
+      expect(Math.abs(top.y), `side ${side}`).toBeGreaterThan(NEAR);
+      // A wall of the map along their line, half so far off it: the two stand on the ground and the arc between them does not.
+      const wall: Bounds = top.y > 0 ? { ...NO_WALLS, y1: top.y / 2 } : { ...NO_WALLS, y0: top.y / 2 };
+      expect(lureArc(wall, ring, mouth, rider, ahead, bulge(), side), `side ${side}`).toBeNull();
+      // The arc that bows the other way leaves their line on the wall's far side: it is laid, through his place.
+      expect(passes(laid(lureArc(wall, ring, mouth, rider, ahead, bulge(), -side)), rider), `side ${side}, bowed the other way`).toBe(true);
+    }
+  });
+
+  it('l.119: a mouth on a negative nought is given as a plain nought', () => {
+    const ring = ringAt(0, 0);
+    const arc = laid(lureArc(null, ring, { x: -0, y: -0 }, { x: 0, y: ring.r / 4 }, { x: 0, y: 1 }, bulge(), 1));
+    expect(Object.is(arc.x0, 0)).toBe(true);
+    expect(Object.is(arc.y0, 0)).toBe(true);
+    const first = lurePieces(arc, wide())[0]!;
+    expect(Object.is(first.x0, 0)).toBe(true);
+    expect(Object.is(first.y0, 0)).toBe(true);
+  });
+
+  it('l.40: the pieces are the least count whose middle line strays no more than a tenth of the line\'s half breadth, at the tenth itself', () => {
+    // The lead's ruling of Dec 6, 2026, 11:42 AM MT, his number (typed from his mail, as the unit file has it):
+    // \"strays from the arc of the plan by no more than a tenth of the half breadth of the shape, and the
+    // count is the least that holds that\".
+    const TENTH = 1 / 10;
+    const most = (wide() / 2) * TENTH;
+    const r = ringAt(0, 0).r;
+    // The stray of `count` even pieces of an arc: this file's own reading (the middle of a piece from the arc).
+    const stray = (turn: number, count: number): number => r * (1 - Math.cos(turn / (2 * count)));
+    for (const count of [2, 5, 9]) {
+      // The turn whose `count` pieces stray the tenth itself; a hair less of it and a hair more.
+      const edge = 2 * count * Math.acos(1 - most / r);
+      for (const [turn, pieces] of [[edge * (1 - NEAR), count], [edge * (1 + NEAR), count + 1]] as const) {
+        expect(stray(turn, count) <= most, `${count} pieces, turn ${turn}`).toBe(pieces === count);
+        const arc: LureArc = { cx: 0, cy: 0, r, from: 0, way: 1, turn, x0: r, y0: 0, x1: r * Math.cos(turn), y1: r * Math.sin(turn) };
+        expect(lurePieces(arc, wide()).length, `${count} pieces, turn ${turn}`).toBe(pieces);
+      }
+    }
+  });
+
+  it('l.202: a line of no breadth is cut into no pieces', () => {
+    // An arc of no turn, so that the count ends at once in a file that reads nought as a breadth: it would
+    // answer one piece of no length. (On an arc that turns, that file counts without end.)
+    const r = ringAt(0, 0).r;
+    const still: LureArc = { cx: 0, cy: 0, r, from: 0, way: 1, turn: 0, x0: r, y0: 0, x1: r, y1: 0 };
+    expect(lurePieces(still, 0)).toEqual([]);
+    expect(lurePieces(still, -wide())).toEqual([]);
+    expect(lurePieces(still, wide())).toHaveLength(1);
+  });
+
+  describe('the seam `lines` asked itself (l.225 to l.235)', () => {
+    /** The Courtier in its ring, the role made with the seam handed in alone (as the unit file makes it). */
+    const courtier = () => roleFixture((frame) => marksman(frame, [{ land: LAND, role: 'Marksman', name: 'the arc alone', key: 'lure.sweep', seams: { lines: lureLines } }]), 'Marksman', false, LAND);
+
+    it('l.226, l.235: it bends one line of a Tracking Burst in a ring, its pieces one bolt: two lines, or no ring, and the kit\'s line is told', () => {
+      const f = courtier();
+      const ring = f.fight.ring!;
+      const line = { x0: f.body.pos.x, y0: f.body.pos.y, x1: ring.x, y1: ring.y };
+      stand(f, { x: (line.x0 + line.x1) / 2, y: (line.y0 + line.y1) / 2 });
+      const told = lureLines(f.state, f.ctx, f.fight, f.body, 'burst', 0, [line]);
+      if (told === null) throw new Error('the line is not bent');
+      // l.235: its pieces are ONE bolt, the first of the answer (marksman.ts, MarksmanSeams.lines, `pieceOf`:
+      // "a number a line, from nought").
+      expect(told.lines.length).toBeGreaterThan(1);
+      expect(told.pieceOf).toEqual(told.lines.map(() => 0));
+      expect(lureLines(f.state, f.ctx, f.fight, f.body, 'burst', 0, [line, { ...line }])).toBeNull();
+      expect(lureLines(f.state, f.ctx, f.fight, f.body, 'burst', 0, [])).toBeNull();
+      f.fight.ring = null;
+      expect(lureLines(f.state, f.ctx, f.fight, f.body, 'burst', 0, [line])).toBeNull();
+    });
+
+    it('l.229: a line told from a mouth off the floor\'s x, toward it: the way the line runs is from its mouth to its end', () => {
+      const f = courtier();
+      const ring = f.fight.ring!;
+      // The mouth half the ring's reach to one side of the floor's x, the line and the knight from it toward the
+      // ring's middle: the line's way and its mouth's place stand on opposite sides of nought.
+      const side = ring.y > 0 ? 1 : -1;
+      const mouth = { x: ring.x, y: ring.y + (side * ring.r) / 2 };
+      const line = { x0: mouth.x, y0: mouth.y, x1: ring.x, y1: ring.y };
+      expect(Math.abs(mouth.y) * 2).toBeGreaterThan(Math.abs(line.y1 - line.y0));
+      stand(f, { x: ring.x, y: (mouth.y + ring.y) / 2 });
+      for (const nth of [0, 1]) {
+        const told = lureLines(f.state, f.ctx, f.fight, f.body, 'burst', nth, [line]);
+        expect(told, `line ${nth}`).not.toBeNull();
+        expect(told!.lines[0]!.x0).toBe(mouth.x);
+        expect(told!.lines[0]!.y0).toBe(mouth.y);
+      }
+    });
   });
 });
