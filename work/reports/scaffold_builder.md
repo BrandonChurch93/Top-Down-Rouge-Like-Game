@@ -1,5 +1,16 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 1:08 AM MT: SIGNS B, a fault of mine cured: Pin the Shadow stretched twice in a loop
+
+Found by the boss roles' builder (his mail of 12:52 AM MT), not by me. LA7-gloaming-glade.md l.193 "once each loop, in the rest after Pin Flick", l.194 "One stretch a loop"; ENEMIES-bosses.md l.144 (the plain Pin Flick is played in the place of an attack with no way out). My tick in `src/sim/boss/runner-la7.ts` owed a stretch to every flick, so a loop with a stand-in flick stretched twice and held a second rest.
+
+- The test alone, red: 091b711cb, `tests/sim/boss/runner-la7-plain-flick.test.ts` (12 tests: every attack of both forms that is not the flick, refused its way out at its own place once a loop). MEASURED on it before the cure: 6 failed, 6 passed.
+- The cure: b5dfa70a7, one line of the tick and its comment: the stretch is owed by the Pin Flick of its own place in the loop alone (`orderOf(role)[role.step] === role.attack`). The role files are not touched.
+- MEASURED with the cure, on my tree, each ride alone and niced 15: the new file 12 passed; the selection of 33 files (every `tests/sim/boss/runner*`, roles-wired, wayout-others, land-rule-stored, tests/lands/la7 runner-loop, boss-loop, fights-ride, tests/sound acts and owed) 32 files passed and 1 skipped, 1,183 tests passed, 4 skipped, 2 todo, exit 0; the stored ride `replays/la7-5-all-seed-0.json` plays equal at 131 of 131 checkpoints and at the end (`node tools/replay.mjs`, one file, plain rate); tsc exit 0; `node tools/skips.mjs --check` PASS (154 rows); `node pipeline/parts.mjs --check` PASS.
+- TEETH, MEASURED: the clause turned about (`!==`) gives 35 failed of 44 in the two files of the shadow; the old line is the red above.
+- THE MARK D7 of the boss roles' builder (it.fails, `tests/sim/boss/stronger-form-lands-ride.test.ts` on his 4586becfa59c7966533db24b64a0ac9262e5ca60) and its row of the kept list are NOT on my line, so they cannot leave in this sha. MEASURED on a scratch laid with no pack (my tree at the cure plus 55 of his 59 changed paths by blob and hash; the four both of us moved left as mine: dev.ts, marksman-la8.test.ts, skylord-la8.test.ts, skips.list.ts): his file with the mark as he wrote it, 1 failed (D7, "Expect test to fail") and 16 passed; with the mark turned to a plain `it`, 17 passed. Not a git merge. He turns the mark and takes the row out where his head meets this cure, or I do it in one commit once both lie in main.
+- NOT RIDDEN: the whole list, the whole build, the other stored rides, the picture rates of the replay, the walks of the test files' limits. Free disk 1682M.
+
 ## Dec 11, 2026, 12:18 AM MT: THE TWO TEST WORDS OF THE BOMBARDIER'S ROLL, capsule to box (the lead's sb42 of 11:56 PM; the boss roles builder's cause 9e1e362129f705ad567caf26855bd08c327493fe of the fifth round; floor reader 2's red of 11:21 PM). ONE commit of tests alone, on a branch of its own beside this line.
 
 MANIFEST not moved. Stored rides not moved; none recorded. No file of src moved. Every count is MEASURED on this machine unless it says STATED.
