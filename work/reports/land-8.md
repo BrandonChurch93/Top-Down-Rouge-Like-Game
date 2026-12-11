@@ -1574,3 +1574,10 @@ levels were ridden two and three side by side.
   NOT MEASURED: land 2, whose ride met no opening in 12,309 steps (the lord's third slot fell back every
   time) and ended in the knight's death. With a stand-in cure not committed (no bonus on the Keg's hit):
   17 of 17. NOT RUN: any other file with it, the whole `npm test`.
+  OVER THE CURE (the lead's ld8ag of 5:10 PM MT): the lords' builder's cure is his
+  ded58768631f03b27498fb87b3ab3ea0b0c14317 (one line of `src/sim/boss/lords/frame.ts`, no opening's bonus
+  where the hit's weapon is the keg). MEASURED alone at 5:11 PM MT, the file over it: 17 of 17; the open
+  lord of lands 1 and 3 to 8 takes the plain hit. Laid over it as one commit,
+  a0f0f8638099ffface14866d0fb6b0c139dba1e5 (`agent/land-8-o2860-cured`; the file's head words mended, Land 2
+  named NOT MEASURED in them), which the lead named to the landing builder at 5:16 PM MT to lay in the place
+  of ded58768. The red 4b94b8d5 lands nowhere. NOT RUN: anything else of ded58768, the whole `npm test`.
