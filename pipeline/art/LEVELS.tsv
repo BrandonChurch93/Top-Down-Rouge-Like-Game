@@ -1,52 +1,52 @@
 # What a level loads of its land's pack: the base and the groups of its bodies. Made by: node pipeline/art/dev/levels.mjs --write
 level	bytes	base	groups	whole	names
-LA1.1	65410064	29481808	35928256	186786128	body-la1-boar-raider body-la1-boar-raider-elite body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-giant-boar-raider body-la1-ironclad-captain body-la1-siege-breaker-ogre
-LA1.2	75893520	29481808	46411712	186786128	body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-quarrelmaster body-la1-gargoyle-hound body-la1-giant-gargoyle-hound body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite
-LA1.3	94983056	29481808	65501248	186786128	body-la1-battering-rammer body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-fox-plunder-rider body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-powder-badger body-la1-siege-breaker-ogre body-la1-siege-sapper
-LA1.4	89813584	29481808	60331776	186786128	body-la1-battering-rammer body-la1-battlement-gargoyle body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-quarrelmaster body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-giant-battering-rammer body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-rookery-gargoyle body-la1-siege-sapper body-la1-warhorn-herald
-LA1.5	95349712	29481808	65867904	186786128	body-la1-battering-rammer body-la1-battlement-gargoyle body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-carrion-crow-swarm body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-powder-badger body-la1-rookery-gargoyle body-la1-siege-breaker-ogre body-la1-siege-sapper body-la1-warhorn-herald
-LA1.6	98143568	29481808	68661760	186786128	body-la1-battering-rammer body-la1-boar-raider body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-crossbowman-tougher body-la1-brigand-quarrelmaster body-la1-camp-looter body-la1-carrion-crow-swarm body-la1-fox-plunder-rider body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite body-la1-rookery-gargoyle body-la1-siege-sapper body-la1-skull-banner-warchief body-la1-warchief-standard body-la1-warhorn-herald body-la1-warhorn-herald-tougher
-LA1.7	100575952	29481808	71094144	186786128	body-la1-battering-rammer body-la1-battlement-gargoyle body-la1-boar-raider body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-crossbowman-tougher body-la1-camp-looter body-la1-carrion-crow-swarm body-la1-fox-plunder-rider body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite body-la1-powder-badger body-la1-rookery-gargoyle body-la1-siege-sapper body-la1-warhorn-herald body-la1-warhorn-herald-tougher
-LA1.8	96699344	29481808	67217536	186786128	body-la1-battering-rammer body-la1-boar-raider body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-crossbowman-tougher body-la1-brigand-quarrelmaster body-la1-camp-looter body-la1-carrion-crow-swarm body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite body-la1-rookery-gargoyle body-la1-siege-breaker-ogre body-la1-siege-sapper body-la1-skull-banner-warchief body-la1-warchief-standard body-la1-warhorn-herald body-la1-warhorn-herald-tougher
-LA1.9	101185872	29481808	71704064	186786128	body-la1-battering-rammer body-la1-battlement-gargoyle body-la1-boar-raider body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-crossbowman-tougher body-la1-camp-looter body-la1-carrion-crow-swarm body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite body-la1-powder-badger body-la1-rookery-gargoyle body-la1-siege-sapper body-la1-skull-banner-warchief body-la1-warchief-standard body-la1-warhorn-herald body-la1-warhorn-herald-tougher
-LA1.10	127525968	29481808	98044160	186786128	body-la1-battering-rammer body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-brigand-crossbowman-tougher body-la1-camp-looter body-la1-carrion-crow-swarm body-la1-castellan-vane body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite body-la1-rookery-gargoyle body-la1-siege-breaker-ogre body-la1-siege-sapper body-la1-skull-banner-warchief body-la1-warchief-standard body-la1-warhorn-herald body-la1-warhorn-herald-tougher
-LA4.1	7040320	0	7040320	20884928	body-la4-giant-jackal-raider
-LA4.2	5044608	0	5044608	20884928	body-la4-giant-sand-skitterer
-LA4.3	0	0	0	20884928	
-LA4.4	8800000	0	8800000	20884928	body-la4-giant-sandstone-golem
-LA4.5	0	0	0	20884928	
-LA4.6	0	0	0	20884928	
-LA4.7	0	0	0	20884928	
-LA4.8	0	0	0	20884928	
-LA4.9	0	0	0	20884928	
-LA4.10	0	0	0	20884928	
-LA5.1	7976960	0	7976960	19927296	body-la5-giant-frost-draugr
-LA5.2	5469376	0	5469376	19927296	body-la5-giant-snow-stalker
-LA5.3	0	0	0	19927296	
-LA5.4	6480960	0	6480960	19927296	body-la5-giant-glacial-ram
-LA5.5	0	0	0	19927296	
-LA5.6	0	0	0	19927296	
-LA5.7	0	0	0	19927296	
-LA5.8	0	0	0	19927296	
-LA5.9	0	0	0	19927296	
-LA5.10	0	0	0	19927296	
-LA7.1	7598720	0	7598720	20612224	body-la7-giant-redcap-cutthroat
-LA7.2	6824960	0	6824960	20612224	body-la7-giant-gloam-hound
-LA7.3	0	0	0	20612224	
-LA7.4	6188544	0	6188544	20612224	body-la7-giant-blackthorn-knight
-LA7.5	0	0	0	20612224	
-LA7.6	0	0	0	20612224	
-LA7.7	0	0	0	20612224	
-LA7.8	0	0	0	20612224	
-LA7.9	0	0	0	20612224	
-LA7.10	0	0	0	20612224	
-LA8.1	7547904	0	7547904	21229632	body-la8-giant-brazen-eye-wheel
-LA8.2	7884864	0	7884864	21229632	body-la8-giant-dawn-lancer
-LA8.3	0	0	0	21229632	
-LA8.4	5796864	0	5796864	21229632	body-la8-giant-marble-acolyte
-LA8.5	0	0	0	21229632	
-LA8.6	0	0	0	21229632	
-LA8.7	0	0	0	21229632	
-LA8.8	0	0	0	21229632	
-LA8.9	0	0	0	21229632	
-LA8.10	0	0	0	21229632	
+LA1.1	64139920	28756624	35383296	182527184	body-la1-boar-raider body-la1-boar-raider-elite body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-giant-boar-raider body-la1-ironclad-captain body-la1-siege-breaker-ogre
+LA1.2	74207312	28756624	45450688	182527184	body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-quarrelmaster body-la1-gargoyle-hound body-la1-giant-gargoyle-hound body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite
+LA1.3	93061904	28756624	64305280	182527184	body-la1-battering-rammer body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-fox-plunder-rider body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-powder-badger body-la1-siege-breaker-ogre body-la1-siege-sapper
+LA1.4	87694544	28756624	58937920	182527184	body-la1-battering-rammer body-la1-battlement-gargoyle body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-quarrelmaster body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-giant-battering-rammer body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-rookery-gargoyle body-la1-siege-sapper body-la1-warhorn-herald
+LA1.5	93358160	28756624	64601536	182527184	body-la1-battering-rammer body-la1-battlement-gargoyle body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-carrion-crow-swarm body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-powder-badger body-la1-rookery-gargoyle body-la1-siege-breaker-ogre body-la1-siege-sapper body-la1-warhorn-herald
+LA1.6	95881232	28756624	67124608	182527184	body-la1-battering-rammer body-la1-boar-raider body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-crossbowman-tougher body-la1-brigand-quarrelmaster body-la1-camp-looter body-la1-carrion-crow-swarm body-la1-fox-plunder-rider body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite body-la1-rookery-gargoyle body-la1-siege-sapper body-la1-skull-banner-warchief body-la1-warchief-standard body-la1-warhorn-herald body-la1-warhorn-herald-tougher
+LA1.7	98443408	28756624	69686784	182527184	body-la1-battering-rammer body-la1-battlement-gargoyle body-la1-boar-raider body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-crossbowman-tougher body-la1-camp-looter body-la1-carrion-crow-swarm body-la1-fox-plunder-rider body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite body-la1-powder-badger body-la1-rookery-gargoyle body-la1-siege-sapper body-la1-warhorn-herald body-la1-warhorn-herald-tougher
+LA1.8	94425872	28756624	65669248	182527184	body-la1-battering-rammer body-la1-boar-raider body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-crossbowman-tougher body-la1-brigand-quarrelmaster body-la1-camp-looter body-la1-carrion-crow-swarm body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite body-la1-rookery-gargoyle body-la1-siege-breaker-ogre body-la1-siege-sapper body-la1-skull-banner-warchief body-la1-warchief-standard body-la1-warhorn-herald body-la1-warhorn-herald-tougher
+LA1.9	98886032	28756624	70129408	182527184	body-la1-battering-rammer body-la1-battlement-gargoyle body-la1-boar-raider body-la1-brigand-crossbowman body-la1-brigand-crossbowman-elite body-la1-brigand-crossbowman-tougher body-la1-camp-looter body-la1-carrion-crow-swarm body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite body-la1-powder-badger body-la1-rookery-gargoyle body-la1-siege-sapper body-la1-skull-banner-warchief body-la1-warchief-standard body-la1-warhorn-herald body-la1-warhorn-herald-tougher
+LA1.10	124531856	28756624	95775232	182527184	body-la1-battering-rammer body-la1-boar-raider body-la1-boar-raider-elite body-la1-brigand-crossbowman body-la1-brigand-crossbowman-tougher body-la1-camp-looter body-la1-carrion-crow-swarm body-la1-castellan-vane body-la1-gargoyle-hound body-la1-gargoyle-hound-elite body-la1-houndmaster body-la1-ironclad-captain body-la1-ogre-knight body-la1-ogre-knight-elite body-la1-rookery-gargoyle body-la1-siege-breaker-ogre body-la1-siege-sapper body-la1-skull-banner-warchief body-la1-warchief-standard body-la1-warhorn-herald body-la1-warhorn-herald-tougher
+LA4.1	6856704	0	6856704	20348160	body-la4-giant-jackal-raider
+LA4.2	4832256	0	4832256	20348160	body-la4-giant-sand-skitterer
+LA4.3	0	0	0	20348160	
+LA4.4	8659200	0	8659200	20348160	body-la4-giant-sandstone-golem
+LA4.5	0	0	0	20348160	
+LA4.6	0	0	0	20348160	
+LA4.7	0	0	0	20348160	
+LA4.8	0	0	0	20348160	
+LA4.9	0	0	0	20348160	
+LA4.10	0	0	0	20348160	
+LA5.1	7892352	0	7892352	19552064	body-la5-giant-frost-draugr
+LA5.2	5424000	0	5424000	19552064	body-la5-giant-snow-stalker
+LA5.3	0	0	0	19552064	
+LA5.4	6235712	0	6235712	19552064	body-la5-giant-glacial-ram
+LA5.5	0	0	0	19552064	
+LA5.6	0	0	0	19552064	
+LA5.7	0	0	0	19552064	
+LA5.8	0	0	0	19552064	
+LA5.9	0	0	0	19552064	
+LA5.10	0	0	0	19552064	
+LA7.1	7434240	0	7434240	20164992	body-la7-giant-redcap-cutthroat
+LA7.2	6697344	0	6697344	20164992	body-la7-giant-gloam-hound
+LA7.3	0	0	0	20164992	
+LA7.4	6033408	0	6033408	20164992	body-la7-giant-blackthorn-knight
+LA7.5	0	0	0	20164992	
+LA7.6	0	0	0	20164992	
+LA7.7	0	0	0	20164992	
+LA7.8	0	0	0	20164992	
+LA7.9	0	0	0	20164992	
+LA7.10	0	0	0	20164992	
+LA8.1	7371392	0	7371392	20622720	body-la8-giant-brazen-eye-wheel
+LA8.2	7634944	0	7634944	20622720	body-la8-giant-dawn-lancer
+LA8.3	0	0	0	20622720	
+LA8.4	5616384	0	5616384	20622720	body-la8-giant-marble-acolyte
+LA8.5	0	0	0	20622720	
+LA8.6	0	0	0	20622720	
+LA8.7	0	0	0	20622720	
+LA8.8	0	0	0	20622720	
+LA8.9	0	0	0	20622720	
+LA8.10	0	0	0	20622720	

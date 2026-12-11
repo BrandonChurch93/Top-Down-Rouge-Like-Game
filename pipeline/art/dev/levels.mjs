@@ -130,6 +130,7 @@ async function main() {
     const rows = text.split('\n').filter((l) => /^LA\d/.test(l)).map((l) => l.split('\t'));
     for (const json of packs.filter((p) => p.groups)) {
       const mine = rows.filter((r) => r[0].startsWith(`${json.pack.toUpperCase()}.`));
+      if (!mine.length) continue; // the shared pack has groups (the weapons') and no level of its own
       const most = mine.reduce((a, b) => (Number(b[1]) > Number(a[1]) ? b : a));
       console.log(`levels: ${json.pack}: the heaviest level is ${most[0]} with ${most[1]} bytes (${(Number(most[1]) / 1e6).toFixed(1)} MB) of the land's ${json.memoryBytes} whole (${(json.memoryBytes / 1e6).toFixed(1)} MB)`);
     }
