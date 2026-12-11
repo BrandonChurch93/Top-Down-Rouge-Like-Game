@@ -426,3 +426,8 @@ These notes stand on the line agent/landing-builder, not in the trial.
 - lb138's three files on 48134a75: freeze-hold-ride 85, keg-ride 19, houndmaster-withdrawal-ride 20: green (120 passed, 4 xfail).
 - Mails lb-124 (bounds), lb-125 (the red, also to the prober), lb-126 (the rest of the second half, the red apart). The lead's lb139: mend nothing, no head while the red stands; he rules what is run again when the cause is named. Main stays caf5e0f3.
 - K1's ask (gc.auto, maintenance.auto): both already 0 / false in the one clone; packs 599.
+
+## 2:36 to 2:40 AM MT, Dec 11 - lb140: the cure of the stand-in red goes INTO the fifth
+- lb140: no line out, no landing with the red; cure ordered of screens helper 3 (failing test first, ONE head as a child of the laid head a519630c, in hand within about 30 minutes). Laid head's sha sent to screens helper 3, the prober, floor reader 8 (2:36 AM). Rule 24: steps may ride side by side on the prober's and the tools builder's seats on the SAME sha; each answers sha, command, exit, seconds.
+- Prepared (not run): /tmp/lb/t65_go8.sh <cure head> (env CURE_RE, FINDINGS, SPLIT=1; proves the line over a519630c, lays, rides, findings, second half by /tmp/lb/t65_3b.sh, pushes trial/t65b since trial/t65 cannot be moved without force); related lists /tmp/lb/E/rel6.*.txt (paint.ts 194, kit-register.ts 673, game.ts 353, menu-pictures.ts 658; union 749).
+- Plan mailed to the prober and the tools builder: at the lay the prober rides stand-in-check wide; after the candidate is pushed the prober rides picture-memory-check (no --write), the tools builder stand-in-check whole and programs; my seat the rest.
