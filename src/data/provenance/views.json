@@ -15178,7 +15178,7 @@
             "read": "When/cap (\\w+) in lessons/",
             "where": {
               "file": "pipeline/landrule-numbers.where.tsv",
-              "line": 15
+              "line": 17
             }
           },
           "offset_L": {
@@ -15209,6 +15209,17 @@
         "file": "game-plan/ENEMIES-behaviours.md",
         "line": 603,
         "names": {
+          "boltSide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /a clear ground-axis ray within ([\\d.]+) L sideways of the rider/",
+            "line": 605,
+            "read": "When/a clear ground-axis ray within ([\\d.]+) L sideways of the rider/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 15
+            }
+          },
           "fileGap_L": {
             "field": "When",
             "file": "game-plan/ENEMIES-behaviours.md",
@@ -15242,6 +15253,17 @@
               "line": 14
             }
           },
+          "ramSide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /a legal grid-axis Ram from [\\d.]+ to [\\d.]+ L and within ([\\d.]+) L sideways of its lane centre/",
+            "line": 605,
+            "read": "When/a legal grid-axis Ram from [\\d.]+ to [\\d.]+ L and within ([\\d.]+) L sideways of its lane centre/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 16
+            }
+          },
           "release_L": {
             "field": "Strike",
             "file": "game-plan/ENEMIES-behaviours.md",
@@ -15259,11 +15281,11 @@
     "counts": {
       "byCard": 0,
       "byName": 0,
-      "byPattern": 14,
+      "byPattern": 16,
       "byPlace": 0,
       "byWords": 0,
       "cards": 3,
-      "numbers": 14
+      "numbers": 16
     },
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",

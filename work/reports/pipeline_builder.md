@@ -2,6 +2,17 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 4:17 PM MT: row O3161, the Geometric Formation's two sideways bounds named in the data (`boltSide_L`, `ramSide_L`). THE DATA SET MOVES: two numbers more, none changed, `c8487065332d`
+
+Asked by the keeper (12:14 PM MT, row O3161): `formationMeasures` of `src/sim/enemies/formation.ts` (l.94 to l.101 at the time) reads the Cantor's and the Lancer's sideways bounds by their PLACE among the lengths of the card's When, because the data holds them as `within_L` twice, unclear by name. Over main `c8fa7029` on a new line, `agent/pipeline_builder-o3161-names`.
+
+- LAID: two rows of `pipeline/landrule-numbers.where.tsv` for the card `Geometric Formation, LA8 Swarmer, Skirmisher and Charger`: `boltSide_L` (When, "a clear ground-axis ray within <n> L sideways of the rider"), `ramSide_L` (When, "a legal grid-axis Ram from <n> to <n> L and within <n> L sideways of its lane centre"). `node pipeline/data.mjs`: `views.landRuleAttacks` of that card now holds `boltSide_L` 0.45 and `ramSide_L` 0.6 beside `fileGap_L`, `fileMost`, `parallelLancers`, `release_L`; `src/data/views.json`, `src/data/views.ts` (two names more in `LandRuleAttackMeasure`), `src/data/provenance/views.json`, `src/data/MANIFEST.json`.
+- PICK (mine, inside my folders): the two names, after the code's own fields `boltSide` and `ramSide` with the unit; the plan names neither. UNDO: the two rows, and the data made anew.
+- THE DATA SET MOVES: `dataSetHash` `c21d8cf6681d` to `c8487065332d`; two numbers more, no value any reader held before changes. The Ram's `from_L` and `to_L` stand named as they were (`enemyCardNumber(card, 'When', 'from_L')`).
+- TEST: `tests/data/seam-names.test.ts`, two rows more in its list of the land rules' cards (the plan's words read again), and the two values are the second and the fourth length of the When and differ; proved red by asking the third place (0.6 against 3).
+- FOR ITS OWNER, not done by me: `formationMeasures` may now ask `landRuleAttackNumber(CARD, 'boltSide_L')` and `landRuleAttackNumber(CARD, 'ramSide_L')` in place of `whenLength(1)` and `whenLength(3)`; the values are equal today (0.45, 0.6), so no behaviour changes by it.
+- MEASURED on this seat: tsc 0, 0 lines. `tests/data` 149 of 149 files (934 tests); the pipeline's tests 492 of 492; `node pipeline/data.mjs --check` OK, 99 files; `tests/sim/enemies/formation.test.ts`, `formation.aims.test.ts`, `formation.giant.test.ts` 115 of 115. The whole list of the tests: NOT RUN.
+
 ## Dec 11, 2026, 3:01 AM MT: the banner's sentence is its first sentence alone (O2851, the lead's pb65). THE DATA SET MOVES: one string shorter, `b72d2bc3a41308c6a3e264a84d745f91f56c107f4e702f40383a4e5f05e9b982` to `c21d8cf6681dd23ba6fe28d3f00c177ba70d020527421c5f3b15d64dc40f7750`.
 
 **Why.** STATED (the lead's pb65 of 2:53 AM MT, Dec 11): "turn the pick of the key menu.save.changed in pipeline/words.picks.tsv to its first sentence alone, Saved progress changed., with its rows of pipeline/words-unread.read.tsv, in ONE commit". "Why: the scaffold builders measure of the banner; the plan (H7, game-plan/GAME-PLAN-exact-rules.md l.131) rules the case and gives no words, so the words stay a pick on row O2851." The measure is the scaffold builder's (his mail of 1:48 AM MT, STATED, not measured by me): "the sentence whole is set smaller by the painter in 110 of the banner's 156 carried files; \"Saved progress changed.\" alone fits as today's".
