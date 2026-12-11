@@ -1,5 +1,112 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 10, 2026, 5:29 PM MT (clock read 5:28:41). After en38 to en46: the ONE head of all my movers over main caf5e0f3
+
+Branch agent/enemies-boxes. The sha and the MEASURE stand in the hand-in mail (en46: tsc, build, the skips
+list and my own folders at both views, alone on the one sha; every other folder NOT RUN by name; the whole
+run follows on the same sha and only a difference is mailed). src/data/MANIFEST.json NOT MOVED. NO RIDE
+STORED. Every stored ride moves (0 of 23 equal on 1b7666af already); they are made anew ONCE at the round.
+
+THE HEAD, over 1b7666af (the record below), a row a line, oldest first:
+ 1. 075d93d9 THE CLIP of a push at a solid the body touches (clip.ts `endsIn`): a push the rounding let into
+    the solid takes nothing. tests/sim/enemies/clip-touch.test.ts.
+ 2. 43d11f83, 095fddb7 THE ROLES' TESTS turned on the roles' builder's yes by name (a lane's box read by
+    startOfShape; a pressed guard excused of the keep; keep test l.309). Keep 17 of 17. Tells with fell > 0
+    in the keep's rides: 2 of 8 in "plain form, seed 20261202, stands still", 0 of 8 in each of the other
+    seven. Pressed out beyond the keep: 1 of 27, 0 of 27, 0 of 29, 1 of 22.
+ 3. b9523522 + 1bdf3402 O2706 (en38): NO EVENT IS TOLD, LAID OR BORN UNTIL A BOSS'S DEATH IS OVER
+    (boss_death_hitstop_s + boss_death_fall_s; director/index.ts `Own.deathUntil`). The weapons' helper's red
+    test c7fad6b7 as it stands, tests/sim/director/no-event-over-boss-death.test.ts: 5 failed of 5, then 5
+    passed. PICK: the same hold after a Runner who got away (the plan times a death and names no time for
+    an escape). To undo: one line in `runEvents`.
+ 4. 7f986ea2 O2253 (en44): A PACK'S SIDES ALTERNATE BY THE ORDER OF ITS OWN ARRIVALS (index.ts `packSide`),
+    not by the parity of the id. tests/sim/enemies/flanker-sides.test.ts: 3 failed of 5, then 5. PICK: the
+    side opposite the youngest living body of the same body and form (the keeper's "a count" would need a bag
+    the contract does not give the enemies; this reads the same for a pack that arrives whole). To undo:
+    `packSide`.
+ 5. 542e2abd O1957 (en44): THE SUMMONER'S INNER SCREEN EDGE IS THE VIEW LESS THE TOP STRIP (summoner.ts
+    stepInView). tests/sim/enemies/summoner-strip.test.ts: 12 failed of 12, then 12.
+ 6. b030bdf7 THE FREEZE UNDER LR80, the cards and chests builder's 4dd79fda merged on my lend (en39 to en43),
+    and c48f011f my cure at the join: A STRIKE HELD WITH A FROZEN ELITE STANDS AS IT WAS CAUGHT (index.ts
+    holdStrikes: a tell with an age is held as a live one is). tests/sim/enemies/freeze-elite-strike.test.ts:
+    4 failed of 11 (the four named elites), then 11; freeze-crowd-strike 26 of 26.
+ 7. a564a8e8 THE RING'S OPEN LANE (en42, en43): MEASURED by a scratch probe (director bed, a ring due, seeds
+    1 to 3, the knight still and ridden seven ways): a body NEVER HELD was set as far as 1.19 L in one step.
+    holdGap is written anew: a body's depth in the lane is its distance to the lane's nearest edge (a side,
+    or its start at the knight); after the hold it stands no deeper than it stood (`laneDepth` of e.prev,
+    in the lane as it lies now) less the cap, enemy_sep_push_L_s a step; a body that stood out stands out.
+    tests/sim/enemies/ring-lane-cap.test.ts: 3 failed of 4, then 4. Turned with it: E's set-up clause of a
+    never-held body in freeze-crowd-strike.test.ts (my folder, by en42) and my events.test.ts gap clause
+    (per body, its depth against the tick before less the cap). PICK: the cap alone, not the cap and the
+    knight's own sideways travel: where he rides across the bearing faster than the cap (4 L/s against
+    3 L/s) bodies on the side he rides at stand a while inside the lane's edge and leave it at the cap. The
+    other reading (a body may be carried as far as the lane itself moved) keeps the lane empty and breaks
+    en43's "no farther in a step than the cap". To undo: `holdGap`.
+ 8. 84216865 + ff91ea32 THE PACK FLANKER GOES ROUND A KNIGHT WHO STANDS (wh21; l.26, l.125): index.ts
+    `roundKnight`, asked in `pursue` of a chase that heads past him to a place beside him. The weapons'
+    helper's test 2d1aade5 byte for byte: 16 failed of 33, then 32; the last is the walk OUT of him after a
+    Cut-in that the card carried into him (0.185 L past his centre), turned by its writer (ade2325d): 33.
+    PICK: the way keeps the two body circles apart (the body's radius and rider_body_radius_L), and no
+    farther than the goal itself stands from him. Why not the touch's distance (the body's radius and
+    rider_hurt_radius_L, where O969 ends a chase): a way at that distance would land a touch in passing.
+    Why the lane's recovery is not asked to carry the body off him: l.134 and l.141 have the body at its
+    "landed feet" (my lanes.test.ts holds it unmoved in its Recovery; built once, it reddened lanes, bile,
+    ridges and shards, and was taken out before any commit).
+    WHAT IT MOVED IN TESTS: an elite's pair set at the middle of its range walked to its half first; its
+    first cut then began 0.803 L from him, not 0.770, landed 0.697 L from him, and the follow-up was skipped
+    by l.141's range (0.70). Against a knight who stands a second cut follows only from 0.70 to 0.80 L (the
+    card's own arithmetic: range 0.70 to 1.60, travel 1.50). Eight clauses are set by the card now
+    (tests/sim/enemies/pair-start.ts, the helper's): sand-ridges, shatter-shards, lingering-bile (2) by him;
+    chevrons l.154 and land-frame l.209 by me (point 13); glamour.hounds by the rule's cap (HIS pick: on
+    LA7.3 the cap is 1, so one hound of two shows a copy). No expect moved in the seven.
+ 9. 9b595cec THE BURROWER PULLS CLEAR OF A KNIGHT IT BROKE OUT UNDER (O2807; l.462, l.470): hand.ts
+    `offKnight`, asked in burrower.ts's recovery. The helper's test 37221c09 byte for byte: 8 failed of 17,
+    then 17. PICK: straight off him, no farther a step than the separation's cap, until its circle is off
+    his body circle; a solid and a root stop it. To undo: the call.
+10. 57d8a05c THE ONE MERGE OF MAIN caf5e0f3. Knots: index.ts l.30/l.31 (both imports kept, as the data's
+    builder named it), tests/tools/skips.list.ts (main's three rows of O2597 out, my O559 row stands).
+11. b63dd250 the riders' field builder's 4da577a2 (heavy-hold.test.ts) merged at his word.
+12. 8ba6b534 the weapons' helper's 8d4decff merged (the six clauses; steel_pulse_loop.test.ts as the weapons'
+    builder has it; shove-ride.test.ts). His earlier 25e755ce knotted with main in steel_pulse_loop and was
+    not merged.
+13. The two clauses of point 8 (chevrons, land-frame), and c8225582 THE CUT-IN'S RIDE ASKS THE CARD'S BOX
+    (tests/sim/integration/cut-in-ride.test.ts l.133 clause and its header line, on the contract's builder's
+    yes of 5:09 PM MT, within his bounds): 4 failed of 54 before (the helper's measure), 54 of 54.
+
+PICKS NEW IN src/ OVER 1b7666af: 5 of mine (director/index.ts 1; hand.ts 1; index.ts 3: packSide, holdGap,
+roundKnight) and 3 of E's that came with 4dd79fda (index.ts). The Shove's stand-in `shoveCap` (plan.ts)
+STANDS: main caf5e0f3 holds no measure of the Shield Shove's cap yet (the data's c13dbf19 is not on main).
+
+KNOWN RED ON THE HEAD, word for word in the mail: the two ride replays (tests/sim/director/walls-ride.test.ts
+l.310, tests/sim/enemies/rally-under-strip-count.test.ts l.187) and the elites' builder's PIN of a seeded
+real-loop ride, tests/sim/enemies/elites/second-card-real-loop.test.ts l.213 ("then the pin has moved again,
+and it is set anew by a measure", its own header): his to set anew at the round, named to him.
+
+FOUND, NOT MINE, named to the owners:
+- A: the contract's judge (freeze-hold-ride.test.ts of a6fdba52, run untracked over c48f011f): 87 tests, 7
+  failed, 79 passed, 1 expected fail, 192.92 s; all 7 one cause: the boss body 1168, LA1.5 seed 20261202,
+  steps 12876 to 12882, frozen (stunUntil) and in none, begins the tell of Keg Lob and its hazard 150
+  appears. LR67 (BALANCE-build.md l.96): the boss's hand; the contract's builder traces it on my head.
+- O2842 (the Freeze is laid after the enemies move, so a standing strike is live for the rider's step of
+  that step): the loop's order (src/sim/loop/sim.ts l.374 to l.392) leaves the enemies no step after the
+  Freeze. NOT CURABLE in src/sim/enemies. My pick, asked of the riders' field builder at 5:06 PM MT:
+  takeHits (src/sim/rider/index.ts l.2361) passes over a live hazard of the enemies whose maker is held on
+  this tick in the strike of that attack. The other way is a door of the contract.
+- O2886 (the elites' builder, 5:18 PM MT): `separate` never ends where a body's place is infinite. No play
+  lays a body there; not in this head. NOT BUILT. My pick when it is taken: a guard that throws.
+- f10bf1a6 (floor reader 4): not merged; it stands 272 commits over main on the app builder's line and
+  touches no file of mine (the lead's yes, en46).
+
+NOT DONE: O559's rest; siteFree; the helper Splitter's Small Child's form; O2333; the tougher tier (after
+the riders' table); the lands' rows (la2 kiter l.64/l.70/l.65, la3 level-10-ride, la5 elite-cards and
+boss-cards-ride-1): their owners are not live, asked of the lead who turns them; the contract's (2b) (a
+Cut-in box 0.0059 L inside his hurt circle): NOT TRACED.
+
+SLIPS, said: two mails stamped 3:34 and 3:35 PM MT while the clock read 3:33:12 to 3:33:56; the merge of
+4dd79fda was committed without the trailer and amended at once, before any push. A pre-run of my own
+folders on b63dd250 (5:04 to 5:24 PM MT, alone) is quoted nowhere as a measure: it found the reds of point
+8 and the pin.
+
 ## Dec 10, 2026, 11:17 AM MT (clock read 11:17:19). After en33 (2), the lead's el22 and en35: three rows joined to the head of ALL my movers: the Shield Shove's cap (O2718), an elite's card under its regular's cap, the second owed gold runner (O2014); the tougher tier's measure
 
 Branch agent/enemies-boxes still, over 4245a91a (the record below; its rows 1 to 4 stand as written). The sha
