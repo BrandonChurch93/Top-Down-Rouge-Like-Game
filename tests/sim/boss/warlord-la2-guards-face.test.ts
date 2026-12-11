@@ -9,9 +9,9 @@
 // lead). So the facing is the rules' to write: `Enemy.facing` on the guard on the step it enters ("the way
 // the body faces, a unit vector on the state's ground; its owner writes it", the contract's E4).
 //
-// WHAT STANDS TODAY. No file of src/sim writes a guard's facing at its entry: a guard is born with its way
-// straight at the rider and with no `facing` told. The role's fixture cannot show it (its enemies are stubs;
-// the real spawn is what turns a body), so this file rides the real loop.
+// WHAT STOOD when this file was written. No file of src/sim wrote a guard's facing at its entry: a guard was
+// born with its way straight at the rider and with no `facing` told. This file rides the real loop, where
+// the real spawn is what turns a body.
 //
 // PICK (LA2 l.124 "an occupied path" names no path, and the plan defines none: its one line on the word is of
 // exits and gaps, ENEMIES-behaviours.md l.736): the path is the rider's, the one body whose path this card
@@ -20,10 +20,11 @@
 // rider: its part along the way from the guard to the rider is below nought. To undo: the one line of
 // `awayFromRider` below.
 //
-// EXPECTED FAIL D8 (R47; the row is in tests/tools/skips.list.ts): the cure is the owner's of
-// src/sim/boss/warlord-la2.ts, the one file under src/sim that names her. The Warlord's role asks its
-// signature's `called` on the tick the guards of a Call to Arms step in, after they are born, and its bag
-// names them (`warlordOwn(fight).guards`): no new seam is owed for it. The role takes no land's `if`.
+// THE CURE (it was the EXPECTED FAIL D8 of the keeper's row O3010; the mark and its row of
+// tests/tools/skips.list.ts were taken out in the sha of the cure): src/sim/boss/warlord-la2.ts, the one file
+// under src/sim that names her. The Warlord's role asks its signature's `called` on the tick the guards of a
+// Call to Arms step in, after they are born, and its bag names them (`warlordOwn(fight).guards`): the
+// signature writes the facing there, and takes it away at her next joint. The role takes no land's `if`.
 //
 // THE RIDES: every fight of Land 2's Warlord that the data lays, the real loop with every real module, from
 // one tick before the fight's mark on the wave clock, two seeds of the bed, the bed's kiter, through LOOPS
@@ -123,8 +124,8 @@ describe('the Wolfmother Thane\'s guards at their entry (LA2-blackwood-weald.md 
     expect(all.length).toBeGreaterThan(0);
   });
 
-  it.fails('EXPECTED FAIL D8 (LA2-blackwood-weald.md l.124 "Face each away from an occupied path at entry"; the cure is that of the owner of src/sim/boss/warlord-la2.ts): each guard, on the step it enters, has a facing told, of length one, away from the rider', () => {
-    // One check alone stands under the mark; that the rides ran and guards entered is THE WEIGHT's.
+  it('LA2-blackwood-weald.md l.124 "Face each away from an occupied path at entry": each guard, on the step it enters, has a facing told, of length one, away from the rider', () => {
+    // One check alone stands here; that the rides ran and guards entered is THE WEIGHT's.
     expect(entered().filter((g) => !awayFromRider(g)).map((g) => g.tag)).toEqual([]);
   });
 });

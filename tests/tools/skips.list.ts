@@ -316,6 +316,8 @@
 // O3010): 1 place new, an `it.fails` of tests/sim/boss/warlord-la2-guards-face.test.ts, EXPECTED FAIL D8: no
 // file writes the facing of the Wolfmother Thane's guards at their entry (LA2-blackwood-weald.md l.124). The
 // owner of the cure takes the mark and the row out in the sha of the cure.
+// LIFTED (Dec 11, 2026, the cards' and chests' builder, as the signature's owner, in the sha of the cure of
+// src/sim/boss/warlord-la2.ts): that 1, the mark and the row both.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -371,7 +373,6 @@ export const KEPT = [
   { file: 'tests/sim/boss/skylord-la7.test.ts', how: 'it.todo', name: 'any mark inside the cloud is drawn on top of the haze (l.140): the picture\\\'s', owner: 'scaffold_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/still-knight.test.ts', how: 'it.todo', name: 'the Runner and a knight who stands still: no bound on its time with no tell (ruled: he wins nothing by standing, the Runner leaves)', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/stronger-form-lands-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D7 (LA7-gloaming-glade.md l.193 "once each loop, in the rest after Pin Flick", l.194 "One stretch a loop"; the cure is that of the owner of src/sim/boss/runner-la7.ts): the shadow of the Horse-Thief stretches no more than once in a loop of any ride', owner: 'scaffold_builder', lifts: 'the cure of src/sim/boss/runner-la7.ts: a stretch owed by the Pin Flick of its own place alone, not by the plain attack played in the place of an attack with no way out (ENEMIES-bosses.md l.144)' },
-  { file: 'tests/sim/boss/warlord-la2-guards-face.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D8 (LA2-blackwood-weald.md l.124 "Face each away from an occupied path at entry"; the cure is that of the owner of src/sim/boss/warlord-la2.ts): each guard, on the step it enters, has a facing told, of length one, away from the rider', owner: 'cards_chests_builder', lifts: 'the cure of src/sim/boss/warlord-la2.ts (row O3010 of the keeper): Enemy.facing written on each guard of the Wolfmother Thane on the step it enters' },
   { file: 'tests/sim/boss/warlord-ride.test.ts', how: 'it.skipIf', name: 'the measure: ${form}, ${name}, from the level\'s start to its last fight', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/warlord.test.ts', how: 'it.todo', name: 'a hasted guard moves one speed step faster (l.502): the rally\\\'s link is the enemies\\\' own bag; the contract has no word by which a boss lays it (CONTRACT 3, E7 (a), words only)', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/cards/armoury.real.test.ts', how: 'it.skipIf', name: '${shown(id)}: picked, it takes a ${kind} slot at the card\'s rank and the world rides on with it', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
