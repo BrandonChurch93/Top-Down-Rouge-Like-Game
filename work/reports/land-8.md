@@ -1885,9 +1885,9 @@ a test goes red, and write tests for the changes that stood.
   the chests never opened pay once and keep no touch.
 - THE 49, by kind: 10 loops and fallbacks that give the same answer either way (32, 38, 39, 115, 118,
   391, 392, 393, 499, 500); 5 sorts of a list already in order (28, 351, 406, 407, 408); 3 checks of
-  the data that the data as it is never fails (286, 349, 360); 11 that are the same under the data as
-  it is and would not be under other data (366, 367, 370, 371, 373: the bones' share is always whole
-  at the data's points and rank_cap; 375, 379, 381, 384, 385, 526); 2 the same under hand_size (48,
+  the data that the data as it is never fails (286, 349, 360); 11 first read as the same under the data
+  as it is (366, 367, 370, 371, 373, 375, 379, 381, 384, 385, 526), of which, read again with their
+  text (see the next section), 7 are equal by the data and 4 by the shape of the code; 2 the same under hand_size (48,
   54); 4 guards nothing reaches (111, 112, 224, 432); 5 returns that fall through to the same end (249,
   262, 269, 270, 554); 4 that differ only at tick 0 (166, 167, 469, 470); 2 on a key that names each
   total once either way (425, 426); 1 that is a named value of its own (446, CHEST_PLACE_RADIUS); 2
@@ -1908,3 +1908,62 @@ a test goes red, and write tests for the changes that stood.
   `tests/world/effects/`, none of these two files.
 - NOT RUN: the whole `npm test`; a build; the two files on the trial head `82a27c9b` or on main; the
   sweep on any folder but these two; changes of more than one line.
+
+### The 11 of the sweep, ridden again and read again (agent E, Dec 11, 2026, 12:17 AM MT)
+
+Ordered by the lead (cch185, Dec 10, 11:56 PM MT): the 11 that are equal only under the data, one line
+each to the keeper under one row. The scratch list with their text had been removed with the sweep (a
+fault of order of this seat), so the lines of `src/sim/chests/index.ts` they stand on were changed again,
+125 one-line changes of l.36 to l.92 and l.280 to l.360 on a scratch copy of
+`e91c329d56d0ee54666d38f88314ab92540ed8be`, each ridden against the 30 test files of the two folders
+(MEASURED, alone, 12:03:29 to 12:14:10 AM MT: 107 caught, 18 stood; one more by hand at 12:15 AM MT,
+30 files, 607 tests green under it). The rule file then read byte for byte as before.
+
+- CORRECTION of the count mailed at 11:42 PM MT: of the 11, 7 are equal by the DATA and 4 by the SHAPE of
+  the code whatever the data. The re-ride found a 12th of the first kind (its operator was not in the
+  first sweep).
+- EQUAL BY THE DATA: l.66 and l.67, `* share` to `/ share` (share is exactly 1 while the bones' points a
+  rank times rank_cap are no more than luck_chest_shift_cap and than the one-place odds: the plan's "If
+  only part fits, distribute available shift 3:1", BALANCE-build.md l.60, is held by no test and cannot
+  be with the data as it is); l.64 three times, `want > 0` to `want >= 0`, to `want > 1`, and the share
+  where nothing is wanted `: 0` to `: 1`; l.79, `===` to `!==` on the land (every land has its stronger
+  Runner on the same level number); l.321, `overflow > 0` to `> 1` (chest_overflow_gold is more than 1).
+  The 12th: l.63, `Math.min` to `Math.max` over the moves' sources (every move takes from the one-place
+  chest).
+- EQUAL BY THE SHAPE: l.81, `?? false` to `?? true` (reached only for a level the data's lists do not
+  hold); l.89, `points: 1` to 0, to 2, to -1 (a table of one entry gives its one count whatever its
+  points).
+- The other 6 of the 18 are of the kinds already counted: l.38 and l.57 (three) checks of the data that
+  the data never fails, l.39 a sort of a list in order, l.288 (two) the Redraw's tries.
+- Sent to the keeper as one row, 12:15 AM MT. NOT MEASURED: any of them under changed data.
+
+### Row O3004, the card that says a banished partner (agent E, Dec 11, 2026, 12:02 AM MT)
+
+Given by the keeper (12:00 AM MT; MEASURED by floor reader 6 on the built page of main `caf5e0f3`, not
+by this seat): with Troll's Heart banished at the first Level Up, the card that takes its place, Censer,
+reads "Evolves with Troll's Heart". The read of the plan, all STATED, nothing run:
+
+- The rules deal as the plan says: exact-rules A3 (a legal pick is "in that pool, not banished and not
+  closed by a fusion") and C4 ("a fresh legal item outside the current hand"). No line takes a weapon
+  out of the pool because its partner is gone.
+- The line is laid with no read of the run: `src/ui/card-lines.ts` `partnerLine(kind, item)`, from the
+  catalogue alone; called by `src/ui/binders/level_up.ts` (this seat's), `hand-detail.ts` and `pause.ts`.
+- The plan names no other words: GAME-PLAN-text.md l.148 (`run.card.partner_evolve`, "Evolves with
+  {relic}", no condition); SCREENS-run.md l.419 and l.1324 (one state alone, "an owned mark"). Exact-rules
+  A5 speaks of a carried banished relic; of a relic banished unowned it says nothing of its partner's card.
+- For the player: an unowned banished relic can never come that Ride (A3; D5, "Never add a new item"),
+  so the card says a recipe that cannot be met; the same the other way for a relic's card.
+- JUDGED by this seat: no fault of the build by the plan as written; a gap of the plan. No failing test
+  written (it would hold a rule no line states). Easiest to undo: left as it stands. To be ruled by the
+  lead. If changed, the cure is the page's (`partnerLine` told the run's banished list; the three calls).
+
+### The pane's press on the sideways phone (agent E, Dec 10, 2026, 11:59 PM MT)
+
+On the tools builder's ride of 11:57 PM MT (`c722a735`, four cells of the sideways phone at Text 125 and
+150 red: a control `card:3` takes the focus and `ui.handOpen` stays). STATED, read, not run: `card:3` is
+the pane's own press, laid by `src/ui/binders/hand-detail.ts` l.650 (`handPane`; commit `03be2b22`) as a
+control of the role `secondary` with the id `card:<the rows shown>`. It is no row and no closed choice.
+Whether the keys' walk stops there or the check leaves it out is the core math builder's and the app
+builder's. This seat owes one stale comment at `level_up.ts` l.1021, at its next head. The pair's next
+head is the core math builder's `b1cee67d157a62d0a1160bd5bd4c5279ff28164d` (STATED by him, 11:42 PM MT;
+not fetched, not run here).
