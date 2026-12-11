@@ -207,6 +207,26 @@ describe('Warcry Rally (card G1)', () => {
     expect(f.state.enemies.filter((e) => e.form === 'helper' && !e.gone).length).toBe(cap);
   });
 
+  it('only the Warcry calls helpers: with places free under the cap and the cry\'s marks still kept, the Hook that strikes after it bears none', () => {
+    // Lot 6 of the sweep (the lead's bb57): a strike of any card that called helpers stood green.
+    const f = giantInRange();
+    untilPhase(f, 'strike', 'warcry');
+    const cap = planNumber('giant.warcry.helper_cap');
+    expect(f.calls.spawned.length).toBe(cap);
+    // The rider kills two of them (the stub of the enemies marks a body gone): two places are free.
+    const helpers = f.state.enemies.filter((e) => e.form === 'helper');
+    helpers[0]!.gone = true;
+    helpers[1]!.gone = true;
+    untilPhase(f, 'opening');
+    untilPhase(f, 'strike', 'hook');
+    // The clause is no empty one: the marks the cry was told by are still in the giant's own.
+    expect(own(f).marks.length).toBe(cap);
+    expect(f.calls.spawned.length).toBe(cap);
+    untilPhase(f, 'recovery', 'hook');
+    expect(f.calls.spawned.length).toBe(cap);
+    expect(f.state.enemies.filter((e) => e.form === 'helper' && !e.gone).length).toBe(cap - 2);
+  });
+
   it('the rider beside a mark at the strike: six enter, each on the ring wall, each at least boss_helper_clearance_L from him; the helper of that mark enters at the nearest such point of the wall', () => {
     const f = giantInRange();
     untilPhase(f, 'tell', 'warcry');

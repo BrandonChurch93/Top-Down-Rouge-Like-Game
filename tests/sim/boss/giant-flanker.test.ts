@@ -511,6 +511,44 @@ describe('the Pounce Chain (card G2)', () => {
     expect([...seen]).toEqual([['tell', 'tell G2'], ['strike', 'strike G2'], ['crouch', 'tell G2'], ['recovery', 'recover G2'], ['opening', 'move ']]);
   });
 
+  it('the crouch turns the body along the lane it crouches for: the rider has left the first lane\'s line, and the body faces the second lane through its crouch and its lunge', () => {
+    // Lot 6 of the sweep (the lead's bb57): a crouch that left the body facing along the first lane stood
+    // green, since every scene kept the rider on that lane's line. Card G2: "Between lunges it lands and
+    // crouches"; index.ts, nextPhase: "turned along it".
+    const f = hound();
+    const ring = f.state.boss!.ring!;
+    const T = (s: number) => f.ctx.ticks(s);
+    const long = g2('Tell', 'long_L');
+    const apart = T(f.data.number('giant.pounce.travel_s')) + T(g2('Timeline', 'for_s'));
+    tellChain(f, { x: ring.x - long, y: ring.y }, { x: ring.x + long, y: ring.y });
+    const t0 = f.state.clock.tick;
+    const first = own(f).chain[0]!.aim;
+    // He leaves the first lane's line on the tick before the second lane shows: abeam of the first lane's end.
+    until(f, () => f.state.clock.tick === t0 + apart - 1, 'the tick before the second lane shows');
+    rideTo(f, { x: ring.x, y: ring.y + long });
+    tick(f);
+    expect(own(f).chain.length).toBe(2);
+    const second = own(f).chain[1]!.aim;
+    // The clause is no empty one: the second lane lies a quarter turn from the first.
+    expect(Math.abs(Math.cos(second - first))).toBeLessThan(NEAR);
+    untilPhase(f, 'crouch', 'pounce');
+    expect(own(f).run).toBe(1);
+    let crouched = 0;
+    let lunged = 0;
+    until(f, () => {
+      const o = own(f);
+      if (o.run !== 1 || (o.phase !== 'crouch' && o.phase !== 'strike')) return true;
+      const dir = bossBody(f).act!.dir;
+      expect(dir.x, `${o.phase} at tick ${f.state.clock.tick}`).toBeCloseTo(Math.cos(second));
+      expect(dir.y, `${o.phase} at tick ${f.state.clock.tick}`).toBeCloseTo(Math.sin(second));
+      if (o.phase === 'crouch') crouched += 1;
+      else lunged += 1;
+      return false;
+    }, 'the second lunge is over');
+    expect(crouched).toBe(T(g2('Timeline', 'for_s')));
+    expect(lunged).toBe(T(f.data.number('giant.pounce.travel_s')));
+  });
+
   it('a later lane that leaves no way out is cancelled with the ones after it, and the recovery starts after the last lunge', () => {
     const f = hound();
     const ring = f.state.boss!.ring!;

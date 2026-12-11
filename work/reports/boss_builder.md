@@ -1,5 +1,69 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 150: NO MOVER (TESTS ALONE). LOT 6 OF THE SWEEP: HOW A PHASE THAT IS OVER HANDS ON (nextPhase): 102 CHANGES, 15 STOOD GREEN, 4 HELD NOW, 11 NAMED NOT HELD
+
+WRITTEN 10:34 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep3, one commit over
+4955573a (J 149), which stays the head of agent/boss_builder-sweep2 and my ONE head for the seventh (the
+lead's bb74). No rule line is changed. Never rebased, never forced.
+
+### THE SWEEP
+
+One line of `nextPhase` (src/sim/boss/index.ts) changed at a time in a scratch copy, the source put back after
+each and proved the same by `cmp` at the end of every run. 102 changes: the entry, the tell's end (18), the
+strike's end with the Wall Stun, the Twin Charge, the Pounce and the Wall Breaker (41), the slam (5), the
+recovery (6), a signature's beat (4), the Wall Stun's end (4), an earned opening's end (11), the rest (5), the
+loop's opening (6), the approach (1).
+
+- First over 93 quick files of tests/sim/boss (clean: 1,342 passed): 76 caught, 26 stood green.
+- The 26 again over 259 more files (every file of tests/sim/boss under 10 s and the quick files of
+  tests/sound; clean: 4,803 passed): 11 caught (five sound moments and four of the chain, nine in
+  all, by tests/sim/boss/moments.test.ts; the lee and the beat of no seconds by breaker-la7.test.ts). 15 stood green.
+- NOT RUN for the 15: the 50 files of tests/sim/boss that take 10 s or more, and six slow files of
+  tests/sound (deaf, arms, owed, hunt, count, acts). The whole `npm test` is not mine to run.
+
+### FOUR HELD NOW, EACH MEASURED RED UNDER ITS CHANGE AND GREEN ON THE RULES AS THEY ARE
+
+1. "Every strike calls helpers" (the Warcry's own line read for any card). tests/sim/boss/giant.test.ts, one
+   test more: two helpers gone, the cry's marks still kept, the Hook that strikes after it bears none.
+   Under the change: 8 spawned for 6.
+2. "The crouch does not turn the body" (Pounce Chain, card G2). tests/sim/boss/giant-flanker.test.ts, one
+   test more: the rider leaves the first lane's line, and the body faces the second lane through its crouch
+   and its lunge. Under the change: it faced along the first lane. Every older scene kept him on the line.
+3. "The opening a stun was laid over is kept after it ended." tests/sim/boss/phases-lot6.test.ts (new, on a
+   double of the signature as signs-lot5 has): a stun over the loop's opening, then a stun in a tell of the
+   next loop; the second ends into the tell's next place. Under the change: the loop was counted again (2 for 1).
+4. "At the loop's last place the Wall Stun's end asks what is owed." The same file: a stronger Breaker's
+   Twin Charge ends in the wall; the loop's opening follows and nothing is asked; the owed opening begins as
+   that opening ends. Under the change: 'earned' for 'opening' on the stun's last tick.
+
+Clean: the three files 40 passed. tsc clean; `node tools/skips.mjs --check` PASS (171 rows).
+
+### ELEVEN NOT HELD, NAMED, AND WHY (READ in the source, not measured further)
+
+- Pounce, the crouch: `own.aim` and `own.lane` are not turned to the next lane (2). A lunge goes by its own
+  lane of the chain; nothing reads the two for a Pounce before the next tell writes them.
+- Pounce: the chain is not said over after the last lunge (1). Only a tell, a lunge or a crouch asks it, and
+  the next chain's first lane sets it anew.
+- Wall Breaker: the end ring is looked up without "still told" (1); the ring's id is kept after the slam
+  begins, and after a strike with no ring (2). No scene spends the end ring before its run ends, and the
+  "still told" guard covers the kept id.
+- Wall Breaker: the slam's first tick is not kept (1); the ring is still named after the slam (1). Nothing
+  reads either before the next tell writes it.
+- An open recovery and an earned opening shut at the loop's last place too (2). Equal by the frame's second
+  guard: a shut taken back on the same tick says nothing (`shuts`, `setOpen`).
+- A signature's beat leaves the fight open (1). No Breaker's last place has an open recovery (the Quake,
+  the Twin Charge), so no kit of today reaches the line.
+
+### PICKS (rule 24)
+
+- The eleven stand not held and not changed, as the four of lot 5 (J 147): no test is written for a line
+  nothing reads or no scene reaches. UNDO: write a test by the test's own hand on the state for any of them.
+- Tests 3 and 4 play a double, not a land's card. UNDO: drop phases-lot6.test.ts; the two changes stand green again.
+
+### FILES OF ANOTHER HAND
+
+None. Three test files of my own and this record.
+
 ## J 149: NO MOVER BY THE MEASURE. ROW O3140'S SECOND DOOR: A STUN THAT WAITED OUT THE FIRST RUN OF A TWIN CHARGE CLEARS THE MARKS NOT YET LIVE TOO
 
 WRITTEN 9:03 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep2, two commits over
