@@ -3255,7 +3255,11 @@ function helperOn(state: State, ctx: Ctx, fight: BossFight, behaviour: string, m
   const land = ctx.data.tables.rosters.find((l) => l.number === level.land);
   const body = land?.bodies.find((b) => b.fields['Behaviour']?.raw === behaviour);
   if (!body) return null;
-  const pos = entryOf(fight, kit, mark, state.rider.pos);
+  // The boss's own body, as wide as it and the helper side by side: no helper moved off its mark is born in it.
+  const boss = enemyById(state, fight.enemyId);
+  const size = body.fields['Stats']?.classes?.['health']?.class;
+  const helperR = size ? namedOrNull(ctx.data, `enemy_${size.toLowerCase()}_body_radius_L`) ?? 0 : 0;
+  const pos = entryOf(fight, kit, mark, state.rider.pos, boss ? { x: boss.pos.x, y: boss.pos.y, r: boss.radius + helperR } : null);
   if (!pos) return null;
   // PICK (ENEMIES-bosses.md l.105 "at their own strength tier for that level" names no setting): the growth of
   // the clock, the level and the land (BALANCE.md l.236 to l.240), as the director gives a regular arriving now.
@@ -3277,14 +3281,25 @@ function helperOn(state: State, ctx: Ctx, fight: BossFight, behaviour: string, m
  * wall farthest from a rider inside the ring is at least the ring's radius from him.
  * Of two points as near (the rider on the line from the centre through the mark) the first of circlesCross
  * is taken: a fixed order, no draw.
+ * PICK (the bosses' builder's working pick of Dec 10, 2026, found with the keeper's row O2935; l.108 names no
+ * rule for a point of the wall the boss itself stands on; ENEMIES-behaviours.md l.29 "Skip blocked or unsafe
+ * points"): a point at which the helper's body would overlap the boss's (`off`, a circle about the boss as
+ * wide as the two bodies side by side) is not taken; the other of the two is, however far from the mark.
+ * The fault: the nearer point was taken though it lay in the Warchief, who stands by the wall, and the guard
+ * was born inside his body (2 guards in 16 rides of Land 1 after the marks were cured). With both points in
+ * the boss's body the helper is not called. A helper that stays on its mark is not asked: where a mark
+ * stands is its maker's. To undo: `off` is not read.
  */
-function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec): Vec | null {
+function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec, off: Circle | null): Vec | null {
   if (dist(mark, rider) >= kit.helperClearanceL) return { x: mark.x, y: mark.y };
   const ring = fight.ring!;
   // The points of the wall that stand just the clearance from him (EDGE: on the far side of the arithmetic).
   const at = circlesCross({ x: ring.x, y: ring.y, r: ring.r }, { x: rider.x, y: rider.y, r: kit.helperClearanceL + EDGE });
   let best: Vec | null = null;
-  for (const p of at) if (best === null || dist(p, mark) < dist(best, mark)) best = p;
+  for (const p of at) {
+    if (off !== null && dist(p, off) < off.r) continue;
+    if (best === null || dist(p, mark) < dist(best, mark)) best = p;
+  }
   return best;
 }
 
