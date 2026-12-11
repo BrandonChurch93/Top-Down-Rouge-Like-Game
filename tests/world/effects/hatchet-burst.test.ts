@@ -105,6 +105,27 @@ function reach(laid: Pic[]): number {
   }
   return far;
 }
+/**
+ * HOW MUCH PAINT IS LAID on a tick, in L squared: every laid picture's own alpha summed over its frame as the packer
+ * makes it, times the opacity it is laid at, over the ground it is laid on (a body and its glow each counted).
+ */
+function weight(laid: Pic[]): number {
+  let all = 0;
+  for (const p of laid) {
+    const f = FRAMES.get(p.frame)!;
+    let sum = 0;
+    for (let k = 3; k < f.data.length; k += 4) sum += f.data[k]! / 255;
+    all += (sum / (f.wPx * f.hPx)) * p.alpha * p.sx * p.sy;
+  }
+  return all;
+}
+/** The lives the end is read over, in kept ticks: the scene's short time as this file stands it in, and a longer one (a test's own counts; any do). */
+const LIVES = [KEPT, 3 * KEPT - 1];
+/** PICKS of fx92's cure, shares of the burst's strongest tick: what may be left on the last tick listed, and the most that may go between one tick and the next. */
+const END_LEFT = 0.1;
+const END_STEP = 0.3;
+/** The ring's own picture. */
+const RING = `${FIREBALL_PART}/embers`;
 /** The radius the Fireball's blast is laid at for a burst of that radius: so much smaller that its frames' paint ends at the picked share of the burst's circle. */
 const inside = (size = R): number => (size * HATCHET_BURST_ENDS_AT) / HATCHET_BURST_PAINT_REACH;
 /** The share of the burst's life at `age`: from the tick it was laid over every tick the scene lists it, both ends counted. */
@@ -209,5 +230,37 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
     expect(s.pics.some((p) => p.frame === HATCHET_TONGUE)).toBe(true);
     expect(s.pics.some((p) => HATCHET_BURST_FRAMES.includes(p.frame))).toBe(false);
     expect(DIM_IN_MARK).not.toContain(HATCHET_LOOK);
+  });
+
+  // THE LEAD'S WORD OF DEC 10, 2026, 10:17 PM MT (fx92), on the sheet of the cured reach: "OF YOUR OWN LIST OF FAULTS the first
+  // to cure is the end that is gone in one step; then that with no Area it reads as the spark of a hit."
+  it('ITS END IS NOT GONE IN ONE STEP: from its strongest tick the paint laid falls on every tick, by no more than END_STEP of its strongest between one tick and the next, the step from the last tick listed to nothing among them; and on that last tick no more than END_LEFT of its strongest is left', () => {
+    for (const kept of LIVES) {
+      const w = Array.from({ length: kept + 1 }, (_, age) => weight(lay(age, { keptUntil: LAID + kept })));
+      const most = Math.max(...w), from = w.indexOf(most);
+      expect(most, `kept ${kept}`).toBeGreaterThan(0);
+      const falls = w.slice(from).map((v, i, a) => v - (a[i + 1] ?? 0));
+      for (const [i, fall] of falls.entries()) {
+        expect(fall, `kept ${kept}, tick ${from + i} to the next`).toBeGreaterThan(0);
+        expect(fall / most, `kept ${kept}, tick ${from + i} to the next`).toBeLessThanOrEqual(END_STEP);
+      }
+      expect(w[kept]! / most, `kept ${kept}, the last tick listed`).toBeLessThanOrEqual(END_LEFT);
+    }
+  });
+
+  it('A RING OF FLAME RIDES OUT TO THE CIRCLE, which no spark of a hit does: the ring is laid on every tick of its life, wider on each than on the one before, on its first tick no more than half its last size, and on its last tick its own farthest paint lies within a tenth inside the circle the rules hurt in', () => {
+    for (const kept of LIVES) {
+      const rings = Array.from({ length: kept + 1 }, (_, age) => lay(age, { keptUntil: LAID + kept }).filter((p) => p.frame === RING));
+      for (let age = 0; age <= kept; age++) {
+        expect(rings[age]!.length, `kept ${kept}, age ${age}`).toBeGreaterThan(0);
+        if (age > 0) expect(rings[age]![0]!.sx, `kept ${kept}, age ${age}`).toBeGreaterThan(rings[age - 1]![0]!.sx);
+      }
+      const first = rings[0]![0]!, last = rings[kept]![0]!;
+      expect(first.sx / last.sx, `kept ${kept}`).toBeLessThanOrEqual(0.5);
+      // read at the ring's whole strength: where its picture ends, not how faint its last tick is
+      const far = reach([{ ...last, alpha: 1 }]) / R;
+      expect(far, `kept ${kept}`).toBeLessThanOrEqual(1);
+      expect(far, `kept ${kept}`).toBeGreaterThanOrEqual(1 - TENTH);
+    }
   });
 });
