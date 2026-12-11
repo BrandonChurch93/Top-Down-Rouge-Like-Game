@@ -24,6 +24,9 @@
 // elite lands on T and no mark of his that hurts is left live once the knight has taken his hits. The first hit of a
 // shot lands in its flight, so the lead's working pick of a shot in flight is asked by the same test.
 // Which lines give way is the cure's; no number of the game is typed.
+// WHAT THIS FILE CANNOT SEE: it holds the row where the lead put it, in the hand (the hand's tick and think and
+// the knight's takeHits are all it runs). Were the cure made in the loop's order of steps instead, nothing
+// this bed runs would change: the file then falls with that cure, and floor reader 4's holds the row.
 import { describe, expect, it } from 'vitest';
 import { eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { loopBound, makeEliteBed, PLAYS, start } from './bed';
