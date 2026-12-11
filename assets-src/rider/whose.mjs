@@ -1,4 +1,4 @@
-// WHOSE PICTURE STANDS OVER THE KNIGHT (the mapper's row O2552; the lead's KP14 of Dec 10, 2026, 1:08 AM MT: `name
+// WHOSE PICTURE STANDS BY THE KNIGHT (the mapper's row O2552; the lead's KP14 of Dec 10, 2026, 1:08 AM MT: `name
 // by a still with the layers turned off whose picture it is, then hand the row to that owner through the keeper`).
 // A SCRATCH DRIVER, the sibling of hit-colour.mjs: it opens the rider's own proof page (src/world/rider/dev/level.html)
 // in the picks' window, PLAYS THE STORED RIDE AS IT IS STORED to his first hit BY THE RULES, and on the step before

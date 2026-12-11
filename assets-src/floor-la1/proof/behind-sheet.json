@@ -1,0 +1,166 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_behind.py",
+ "tree": "762669fcf1aeb3e8a3ca6718c631ef0368c5eb38",
+ "the_stills_trees": {
+  "99df4fe7": "99df4fe77dedc4a40b475f182e5a99118f688889",
+  "762669fc": "762669fcf1aeb3e8a3ca6718c631ef0368c5eb38"
+ },
+ "the_cure": "16da28752",
+ "stills_a_tree": 16,
+ "stills_equal_byte_for_byte_between_the_trees": 16,
+ "windows": {
+  "wide": {
+   "px_a_L": 106.667,
+   "the_body": "enemy_la1_boar_raider",
+   "its_class": "Fodder",
+   "its_radius_L": 0.2,
+   "the_bodys_px": 2737,
+   "the_bodys_rows": [
+    381,
+    448
+   ],
+   "pictures": {
+    "the broken pillar": {
+     "the_frame": "floor-la1/solid_small_pillar",
+     "the_solids_id": 24,
+     "the_solids_radius_L": 0.55,
+     "the_solids_rows": [
+      416,
+      556
+     ],
+     "of_the_bodys_px_shown_as_the_body_alone": 1463,
+     "shown_as_the_solid_alone": 1139,
+     "neither": 135,
+     "the_rows_the_body_is_seen_in": [
+      381,
+      437
+     ],
+     "the_solids_px_clear_of_the_bodys_picture": 12257,
+     "of_them_differing_from_the_solid_alone": 0,
+     "the_solid_stands_whole": true
+    },
+    "the standing stone": {
+     "the_frame": "floor-la1/solid_small_stone",
+     "the_solids_id": 25,
+     "the_solids_radius_L": 0.55,
+     "the_solids_rows": [
+      381,
+      555
+     ],
+     "of_the_bodys_px_shown_as_the_body_alone": 18,
+     "shown_as_the_solid_alone": 2667,
+     "neither": 52,
+     "the_rows_the_body_is_seen_in": [
+      381,
+      384
+     ],
+     "the_solids_px_clear_of_the_bodys_picture": 15622,
+     "of_them_differing_from_the_solid_alone": 0,
+     "the_solid_stands_whole": true
+    },
+    "the stump": {
+     "the_frame": "floor-la1/solid_small_stump",
+     "the_solids_id": 26,
+     "the_solids_radius_L": 0.55,
+     "the_solids_rows": [
+      439,
+      555
+     ],
+     "of_the_bodys_px_shown_as_the_body_alone": 2393,
+     "shown_as_the_solid_alone": 238,
+     "neither": 106,
+     "the_rows_the_body_is_seen_in": [
+      381,
+      443
+     ],
+     "the_solids_px_clear_of_the_bodys_picture": 11537,
+     "of_them_differing_from_the_solid_alone": 0,
+     "the_solid_stands_whole": true
+    }
+   }
+  },
+  "phoneUpright": {
+   "px_a_L": 128.589,
+   "the_body": "enemy_la1_boar_raider",
+   "its_class": "Fodder",
+   "its_radius_L": 0.2,
+   "the_bodys_px": 4110,
+   "the_bodys_rows": [
+    954,
+    1038
+   ],
+   "pictures": {
+    "the stump": {
+     "the_frame": "floor-la1/solid_small_stump",
+     "the_solids_id": 41,
+     "the_solids_radius_L": 0.55,
+     "the_solids_rows": [
+      1027,
+      1168
+     ],
+     "of_the_bodys_px_shown_as_the_body_alone": 3593,
+     "shown_as_the_solid_alone": 339,
+     "neither": 178,
+     "the_rows_the_body_is_seen_in": [
+      954,
+      1034
+     ],
+     "the_solids_px_clear_of_the_bodys_picture": 16798,
+     "of_them_differing_from_the_solid_alone": 0,
+     "the_solid_stands_whole": true
+    },
+    "the broken pillar": {
+     "the_frame": "floor-la1/solid_small_pillar",
+     "the_solids_id": 42,
+     "the_solids_radius_L": 0.55,
+     "the_solids_rows": [
+      999,
+      1169
+     ],
+     "of_the_bodys_px_shown_as_the_body_alone": 2221,
+     "shown_as_the_solid_alone": 1688,
+     "neither": 201,
+     "the_rows_the_body_is_seen_in": [
+      954,
+      1028
+     ],
+     "the_solids_px_clear_of_the_bodys_picture": 17768,
+     "of_them_differing_from_the_solid_alone": 0,
+     "the_solid_stands_whole": true
+    },
+    "the standing stone": {
+     "the_frame": "floor-la1/solid_small_stone",
+     "the_solids_id": 43,
+     "the_solids_radius_L": 0.55,
+     "the_solids_rows": [
+      958,
+      1167
+     ],
+     "of_the_bodys_px_shown_as_the_body_alone": 125,
+     "shown_as_the_solid_alone": 3896,
+     "neither": 89,
+     "the_rows_the_body_is_seen_in": [
+      954,
+      963
+     ],
+     "the_solids_px_clear_of_the_bodys_picture": 22645,
+     "of_them_differing_from_the_solid_alone": 0,
+     "the_solid_stands_whole": true
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - A Fodder body straight behind a Small solid of land 1, the head over the stone, in the game's own picture, the trees 99df4fe7 and 762669fc (main 817cc4b7) - 1855x5164.jpg",
+   "bytes": 2540832,
+   "quality": 92,
+   "size": [
+    1855,
+    5164
+   ]
+  }
+ ],
+ "fault": "(1) ONE THING READS AS ANOTHER (the scene's rule, not the solids' pictures): behind the STANDING STONE a living enemy is not to be found. Of the Boar Raider only a few dark px show over the stone's top, in the wide window and on the upright phone alike; they lie on the stone's own dark outline and read as a notch of it, not as a head. The stone stands whole, because a part of the body's picture shows (the ruling's letter), so a player is shown a stone and no foe. On both trees alike: the scene's reading of the painted tops does not change this case.\n(2) PARTS PASS THROUGH EACH OTHER, as a fresh eye may read it: behind the BROKEN PILLAR the body shows from the waist up over the pillar's broken top and reads as STANDING ON the pillar, not behind it; his feet and his shadow are hidden, and nothing in the picture says how far behind he is.\n(3) ONE THING READS AS ANOTHER, lesser: behind the STUMP nearly the whole body shows and his feet end on the stump's upper rim; he reads as standing at the stump's far edge, which is where he is. No fault of the stump.\n(4) EMPTY OR UNFINISHED AREA, of this sheet and not of the game: ONE body (the Boar Raider, standing, facing as the run left him), ONE place (straight behind, the rounds touching), the first level, two windows. A taller Fodder body, a body to one side of the middle line, the iPad and the sideways phone are NOT on it. The solid is the page's stand-in of the land's own class and the body was moved there by the page: whether and how often the rules bring a body to that place in play is NOT measured.\nA WORKING look under the guard: nothing here is called finished, and no look moved.",
+ "seen": "Looked at by me at page px, every panel of the sheet, and the stills behind them at their own size.\n(1) THE STANDING STONE, both windows: in BOTH the stone looks as it does alone. At 400 percent a few dark px of the Raider's mane stand on the stone's top line as a low lump of its outline; at 100 percent I cannot tell them from the outline. The script's panel shows the body's whole shape grey (hidden) with a thin white cap.\n(2) THE BROKEN PILLAR, both windows: the Raider's head, shield arm, chest and cleaver show over the broken top, sharp, his outline whole against the grass; from the waist down he is behind the pillar's blocks. No seam where the pillar's top crosses him; the moss on the top lies over his waist.\n(3) THE STUMP, both windows: the Raider stands whole but for his soles and his shadow, which the stump's cut face covers; the pale rings of the stump meet his boots with a clean edge.\n(4) No solid is thinned or cut in any BOTH panel: each stands as it does alone (the script counts 0 px of difference clear of the body). The Raider carries his shield on the picture's left in the wide window and on its right on the upright phone (each window's own run).\n(5) The floor, the paving at the lower right and the flowers are the game's and do not differ between a row's panels."
+}

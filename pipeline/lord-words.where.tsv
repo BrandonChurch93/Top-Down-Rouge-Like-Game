@@ -1,0 +1,5 @@
+card	key	read
+D6. The Two Sand Glasses, Pharaoh of Dust	followUp	Recovery/If followed by (\w+) /
+A5. Ember Litany, The Ashen Monarch	followUp	Recovery/If followed by (\w+) /
+G7. Silver Footfall, The Gloaming Queen	followUp	Strike/If followed by (\w+) /
+R8. A Terrace Apart, The Dawn Archon	followUp	Strike/ if followed by (\w+);/

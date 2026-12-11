@@ -90,6 +90,45 @@ export interface BigClips {
    * sheet was looked at. Absent: the first key, as every death (`bigPoseAt`, below).
    */
   readonly openFall?: number | undefined;
+  /**
+   * THE EASE OUT OF THE OPENING'S KEY: true where the body, killed in its opening, does not switch from the
+   * opening's key to the first key of its fall in one tick: through `openEaseTicks` the opening's key stays whole
+   * beneath as the hitstop held it and the fall's key grows over it (`bigPoseAt`, BigPose.ease; ./painter.ts).
+   * RULED by the lead on Dec 9, 2026, 10:00 PM MT on the Giant Hellhound's sheet (assets-src/
+   * body-la6-giant-hellhound/proof/, FALL-SHEET.json; his keys turn from warm brown to grey in that one tick):
+   * "C keeps him solid and takes the warmth down evenly. QUESTION 1: YOUR PICK STANDS, C, at the switch out of the
+   * openings key ALONE, the ease a third of the time a key of the fall stands". No line of the plan names an ease
+   * of a fall (game-plan/ENEMIES-bosses.md l.223, l.231). NAMED BY THE BODY, as the key of its fall is: a body
+   * whose keys step in shape and not in colour shows two bodies one over the other through it (the Giant Iron
+   * Juggernaut's sheet of the same kind). Absent: the switch in one tick, as every death.
+   */
+  readonly openEase?: boolean | undefined;
+  /**
+   * THE RECOVERY INTO THE OPENING: how many keys of the recovery of the body's LAST attack (a giant's added
+   * attack, whose loop the rules end in the opening: src/sim/boss/index.ts, afterAttack) are laid BEFORE the
+   * opening. Those show through the recovery, spread evenly over its ticks; the opening's key is held; the keys
+   * left out show as the opening closes, each through the ticks it stands in the recovery as built, with the
+   * recovery's own motion of those ticks (`intoOpening`, below). The same painted keys in another order: none is
+   * added and none goes unseen.
+   * WHY (seen on the sheets at play, assets-src/body-la1-giant-boar-raider/proof/, INTO-ALL.json): a card's
+   * recovery poses end by bringing the body up into its rest (game-plan/boss-cards/LA6-ashen-citadel.md l.194:
+   * "3. Scrambles back onto all four claws into prowling rest") and the same line writes the first of them as
+   * the opening itself ("1. Skids long across the basalt into the open Opening pose"): played whole before the
+   * opening's key, the body went down, came up and was laid low again.
+   * RULED by the lead on Dec 10, 2026, 1:08 AM MT on the three sheets of every order of the painted keys (the
+   * same folder, INTO-WAYS-1-4.json, INTO-WAYS-5-6.json, INTO-WAYS-7-8.json): "RULED: ROAD C FOR EVERY GIANT,
+   * WITH YOUR OWN COUNTS ... A working look under the guard, not called finished." (The door was built on my
+   * pick before that word, by the lead's standing word that I build on a held pick unless told no.)
+   * game-plan/ENEMIES-bosses.md l.230 says "Opening: one held pose for `boss_opening_s`"; a body that names a
+   * count holds it for the opening less the ticks of the keys left out, which the rules still count open.
+   * NAMED BY THE BODY, after its own rows of the sheets were looked at. Absent, or no whole
+   * number from 1 to the recovery's keys less one, or keys left out that stand as long as the opening: the
+   * recovery whole and the opening's key to its last tick, as every body before.
+   * KILLED WHILE THE KEYS LEFT OUT SHOW: `blowOf`, below. Where the dead item says the opening's clock it holds
+   * the key it showed alive and falls as a standing body; where it says none (every item before the scene writes
+   * the clause) it is frozen in the opening's key, one switch of a key at the blow, as before.
+   */
+  readonly openInto?: number | undefined;
   readonly attacks: readonly BigAttack[];
   /**
    * The clips of the states of its own, by the word the rules say for the state (the boss module's phase:
@@ -194,6 +233,12 @@ export interface BigMoment {
    * Absent: the rules count none. A count of the rules' ticks, no tick of a clock.
    */
   readonly spin?: number | undefined;
+  /**
+   * On a dead item: the word of `state` its living item said at the last tick the scene saw it alive (`blowMoment`,
+   * below; the contract builder's sha 55453da89870e61c4fb8fc46a0f7e5e99c1a3d15). With it the item says `card`,
+   * `stateSince` and `until` as that living item said them. Absent: it said none, or the scene lays no word yet.
+   */
+  readonly diedIn?: string | undefined;
 }
 
 /**
@@ -207,10 +252,12 @@ export const STRONGER_PICTURE = 2;
 export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): BigMoment {
   // `spin` is the contract's own word (src/contracts/world.ts: the ticks a body's crank still spins, the rules' own
   // count on every tick the crank spins, absent otherwise) and is read off the item as it stands, by no cast.
-  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown };
+  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown; diedIn?: unknown };
   return {
     id: item.id,
     state: typeof more.state === 'string' ? more.state : undefined,
+    // the word of a dead item (`blowMoment`, below): read as the living words are, absent on every item until the scene lays it
+    diedIn: typeof more.diedIn === 'string' ? more.diedIn : undefined,
     until: typeof more.until === 'number' ? more.until : undefined,
     card: typeof more.card === 'string' ? more.card : undefined,
     first: more.first === true,
@@ -254,6 +301,22 @@ export interface BigPose {
    * painted shows the body whole, frame by frame. Absent: `frame` alone.
    */
   readonly plain?: string | undefined;
+  /**
+   * THE KEY IT EASES OUT OF (BigClips.openEase), through the ease alone: `frame`, the key before, with the
+   * `squash` and the `tilt` it was last drawn with, laid WHOLE beneath this pose's key at the body's strength;
+   * `grown`, the share of that strength this pose's own key is laid at over it, above 0 and under 1 and growing.
+   * The body stays solid: nothing of the ground shows through it (./painter.ts). Absent: one key, as every pose.
+   */
+  readonly ease?: { readonly frame: string; readonly squash: number; readonly tilt: number; readonly grown: number } | undefined;
+  /**
+   * True where the body is laid to the side AWAY from its aim (./painter.ts, drawnSide): a body that rides on,
+   * away from the one it aims at, through a wind-up and a strike aimed behind it. The scene turns every body to
+   * its aim on the first step of a wind-up and holds it there through the strike (src/scenes/level/bodies.ts,
+   * TURN_LOCKED_STATES; game-plan/ENEMIES-behaviours.md l.618); a body painted to throw BACKWARD from the saddle
+   * would then gallop backward and throw away from its aim (O1840 of work/OWED.md: ./fox.ts). Absent: the
+   * item's own side, as every other pose.
+   */
+  readonly away?: boolean | undefined;
 }
 
 // ---- the shares of the plan's two limits that the code motion uses ----
@@ -298,7 +361,20 @@ export function attackOf(clips: BigClips, card: string | undefined): BigAttack |
   return (card !== undefined ? clips.attacks.find((a) => a.names.includes(card)) : undefined) ?? clips.attacks[0];
 }
 
-function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number, run: number | undefined): BigPose {
+/**
+ * The recovery into the opening of a body that names one (BigClips.openInto): the attack, the keys laid before
+ * the opening and the ticks the keys left out stand in the recovery as built. Undefined where the body names none
+ * or names what cannot be laid.
+ */
+function intoOpening(clips: BigClips): { readonly a: BigAttack; readonly kept: number; readonly tail: number } | undefined {
+  const kept = clips.openInto, a = clips.attacks[clips.attacks.length - 1];
+  if (kept === undefined || a === undefined || !Number.isInteger(kept) || kept < 1 || kept >= a.recovery.starts.length) return undefined;
+  const tail = a.recovery.ticks - a.recovery.starts[kept]!;
+  return tail < clips.times.opening ? { a, kept, tail } : undefined;
+}
+
+/** `kept`, in a recovery alone: the first keys of it that show, spread evenly over its ticks (BigClips.openInto). */
+function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number, run: number | undefined, kept?: number): BigPose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad, hold = clips.times.hold;
   if (state === 'tell') {
     // the first loop's extra tell is spent in the last key: the keys run on the card's own tell (LR79)
@@ -323,7 +399,8 @@ function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'r
     const named = runs && runs.length > 0 ? runs[clamp(Math.floor(run ?? 0), 0, runs.length - 1)]![at] : undefined;
     return { frame: named ?? `${a.prefix}-strike-${key + 1}`, clip: `${a.prefix}-strike`, key, t, squash: sq * ((1 - TREMBLE_SHARE) * (1 - easeOut(t / c.ticks)) + shake), tilt, alpha: 1 };
   }
-  const c = a.recovery, t = clamp(c.ticks - left, 0, c.ticks), key = keyAt(c, t), share = t / c.ticks;
+  const c = a.recovery, t = clamp(c.ticks - left, 0, c.ticks), share = t / c.ticks;
+  const key = kept === undefined ? keyAt(c, t) : Math.min(Math.floor(share * kept), kept - 1);
   // forward and down, easing to upright: never back past upright, never toward the tell (ENEMIES-animation.md l.64)
   return { frame: `${a.prefix}-recovery-${key + 1}`, clip: `${a.prefix}-recovery`, key, t, squash: -sq * HUNCH_SHARE * Math.sin(Math.PI * share), tilt: tilt * (1 - easeInOut(share)), alpha: 1 };
 }
@@ -396,14 +473,21 @@ function posed(clips: BigClips, at: BigMoment, now: number, still: boolean): Big
   const left = at.until !== undefined ? at.until - now : undefined;
   const clock = (ticks: number): number => (still ? 0 : phased(now, at.id, ticks));
   if ((state === 'tell' || state === 'strike' || state === 'recovery') && left !== undefined) {
-    const a = attackOf(clips, at.card);
-    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0, at.run), at, now);
+    const a = attackOf(clips, at.card), into = state === 'recovery' ? intoOpening(clips) : undefined;
+    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0, at.run, into && into.a === a ? into.kept : undefined), at, now);
   }
   const own = at.state !== undefined ? clips.own?.[at.state] : undefined;
   if (own && left !== undefined) {
     // a state of its own, key by key to the tick it ends; a key that stands long breathes hard, as the opening does
     const c = own.clip, t = clamp(c.ticks - left, 0, c.ticks), shown = keyAt(c, t), key = own.keys?.[shown] ?? shown, breath = HOLDS_A_BREATH * times.hold;
     return recoiled(clips, { frame: `${own.prefix}-${key + 1}`, clip: own.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / breath), tilt: 0, alpha: 1 }, at, now);
+  }
+  if (at.state === 'opening' && left !== undefined) {
+    // THE KEYS LEFT OUT OF THE RECOVERY, as the opening closes (BigClips.openInto): what the recovery as built
+    // showed over its last ticks, tick for tick, so that the body comes up out of its opening into its walk. Read
+    // by the rules' own clock of the opening and by no other: an opening that says no end holds its key.
+    const into = intoOpening(clips);
+    if (into && left <= into.tail) return recoiled(clips, attackPose(clips, into.a, 'recovery', left, 0, undefined), at, now);
   }
   if (state === 'open' || (state === undefined && at.open)) {
     // one held pose, breathing hard: the pose the rider reads as his opening (ENEMIES-bosses.md l.229). A body
@@ -484,6 +568,71 @@ export function deathStrength(clips: Pick<BigClips, 'times' | 'deathKeys'>, u: n
   return u < fadeFrom ? 1 : u >= fall ? 0 : 1 - easeInOut((u - fadeFrom) / (fall - fadeFrom));
 }
 
+/**
+ * The share of a death key's stand the ease out of the opening's key lasts. PICK (the lead's ruling of Dec 9, 2026,
+ * 10:00 PM MT: "the ease a third of the time a key of the fall stands (your pick of the page, yours to change)";
+ * no line of the plan times an ease of a fall): a third; the sheet he ruled from was drawn with 0.33 of a key
+ * (FALL-SHEET.json, `easeShare`), the same whole ticks. A share of the fall's own key time and no time of the
+ * game typed here.
+ */
+const OPEN_EASE_SHARE = 1 / 3;
+
+/**
+ * The ticks the ease out of the opening's key lasts (BigClips.openEase): the share of a death key's stand, in whole
+ * ticks and never none; 0 for a body that names no ease.
+ */
+export function openEaseTicks(clips: Pick<BigClips, 'times' | 'deathKeys' | 'openEase'>): number {
+  return clips.openEase === true ? Math.max(1, Math.round(deathShares(clips)[0] * OPEN_EASE_SHARE)) : 0;
+}
+
+/**
+ * THE MOMENT OF THE BLOW of a dead body, as its living painter read it, and whether it had COME UP out of its
+ * opening by then.
+ * THE WORD (the contract builder's clause, 3047436555e092eda5aadf94f369f9bb2702323e on agent/door-cover,
+ * src/contracts/world.ts l.415 to l.423, as he wrote it to me on Dec 10, 2026, 2:29 AM MT): "on a dead item that
+ * says the bit `open`, `stateSince` and `until` as its living item said them at the last tick the scene saw it
+ * alive ... each absent where the living item said none and on every dead body without the bit; no `state` but
+ * 'aloft', no key's name, no `card`." The scene lays the bit for a death in the word `opening` alone (the lead's
+ * ruling of Dec 8, 2026, 4:45 AM MT), so the bit with an end is the opening's own clock.
+ * A body that lays keys as its opening closes (BigClips.openInto) and died inside them is read as its living item
+ * was: in its opening, by that clock. So the freeze holds the key it showed, with no switch of a key at the blow.
+ * PICK, mine (a question inside my own piece; no line of the plan names a fall begun in a recovery's last keys;
+ * the cards write those keys as the body come up: game-plan/boss-cards/LA6-ashen-citadel.md l.194, "3. Scrambles
+ * back onto all four claws into prowling rest", l.208, "3. Squares back into wide hunched rest stance"): such a
+ * body falls as one killed standing, from the first key of its death and with no ease; the low key of a fall out
+ * of an opening (BigClips.openFall) and the ease (BigClips.openEase) are for a body that lies.
+ * ABSENT-SAFE: an item that says no end (every item until the scene writes the clause), a body that names no
+ * count, a death while the opening's key is held, a dead body without the bit: the moment as it is, as before.
+ * To undo: return `{ was, up: false }` alone.
+ */
+function blowOf(clips: BigClips, at: BigMoment): { readonly was: BigMoment; readonly up: boolean } {
+  const was = blowMoment(at);
+  const into = intoOpening(clips);
+  if (!into || !at.open || (was.state !== undefined && was.state !== 'opening') || at.until === undefined || at.deadAt === undefined) return { was, up: false };
+  return at.until - at.deadAt <= into.tail ? { was: { ...was, state: 'opening' }, up: true } : { was, up: false };
+}
+
+/**
+ * THE MOMENT OF THE BLOW, AS THE LIVING ITEM SAID IT: a dead moment read alive again with the word its living item
+ * last said of its state.
+ * THE WORD (the contract builder's sha 55453da89870e61c4fb8fc46a0f7e5e99c1a3d15 on agent/door-cover,
+ * src/contracts/world.ts l.416 to l.428, as he wrote it to me on Dec 10, 2026, 2:55 AM MT): "YOU MAY READ on the
+ * dead item of a body of a fight ..., once the scene lays them over this sha: `diedIn` (the living item's last word
+ * of `state`), `card`, `stateSince`, `until`, and `angle` (the living item's aim at the blow ...). The moment of the
+ * blow is your own form: {...at, deadAt: undefined, state: at.state ?? at.diedIn} at `deadAt`. `state` itself stays
+ * 'aloft' or none." So the freeze of a death (ENEMIES-bosses.md l.223; the PICK in bigPoseAt: "the pose the body had
+ * on that tick") holds the key of the wind-up, the strike or the recovery it died in, and not the key of a body
+ * that stands and was hit. NOT GRANTED and not read: `spin` (the Quarrelmaster's handle stands at its key's place
+ * at the blow).
+ * ABSENT-SAFE: an item that says no `diedIn` (every item until the scene lays it) is the moment of before.
+ * KNOWN LIMIT: a body killed walking shows the flinch's key at the blow, as before: the walk's key is chosen by the
+ * speed, and a dead item says speed 0.
+ * To undo: `state: at.state` alone.
+ */
+export function blowMoment(at: BigMoment): BigMoment {
+  return { ...at, deadAt: undefined, state: at.state ?? at.diedIn };
+}
+
 /** The pose of a big body at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose {
   if (at.deadAt === undefined) return alive(clips, at, now);
@@ -493,7 +642,9 @@ export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose 
   // KILLED IN ITS OPENING the dead item keeps the scene's bit `open` (src/scenes/level/model.ts, layDead; it says
   // no state), and `alive` shows a moment that is open and says no state in the opening's key: so the key of the
   // opening is held here, recoiled by the blow that killed it, and no body stands up for the freeze.
-  if (t < times.deathHitstop) return { ...alive(clips, { ...at, deadAt: undefined }, at.deadAt), clip: 'hitstop', t };
+  // KILLED AS ITS OPENING CLOSES, where the dead item says the opening's clock: the key it showed alive (blowOf).
+  const blow = blowOf(clips, at), low = at.open && !blow.up;
+  if (t < times.deathHitstop) return { ...alive(clips, blow.was, at.deadAt), clip: 'hitstop', t };
   const u = t - times.deathHitstop, [stand] = deathShares(clips);
   // PICK (the card's last death key is "a short spray, fading": an effect and no pose): once the painted keys
   // are through, the last of them lies and fades to nothing by the end of the fall (l.231).
@@ -502,7 +653,14 @@ export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose 
   // fall begun low; the lead's ruling of Dec 8, 2026, 3:31 AM MT, "the fall begun on the kneeling key reads
   // right"): the named key the longer, and no key of the fall the shorter.
   const last = clips.deathKeys - 1;
-  const from = at.open && clips.openFall !== undefined ? Math.min(Math.max(Math.floor(clips.openFall) - 1, 0), last) : 0;
+  const from = low && clips.openFall !== undefined ? Math.min(Math.max(Math.floor(clips.openFall) - 1, 0), last) : 0;
   const key = Math.max(Math.min(Math.floor(u / stand), last), from);
-  return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha: deathStrength(clips, u) };
+  const pose: BigPose = { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha: deathStrength(clips, u) };
+  // THE EASE OUT OF THE OPENING'S KEY (BigClips.openEase), at this one switch and at no other: through its ticks
+  // the picture the hitstop held stays whole beneath and the fall's key grows over it, a step a tick: 1 of
+  // (ticks + 1) on the fall's first tick, then the opening's key is gone (way C of the sheet the lead ruled from).
+  const ease = low ? openEaseTicks(clips) : 0;
+  if (u >= ease) return pose;
+  const before = alive(clips, blow.was, at.deadAt);
+  return { ...pose, ease: { frame: before.frame, squash: before.squash, tilt: before.tilt, grown: (u + 1) / (ease + 1) } };
 }

@@ -4,7 +4,7 @@
 // bots/run.mjs gives; nothing here reads the machine.
 import type * as SimModule from '../src/sim/index';
 import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
-import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readBuyOrder, readCardScore, readLandArrival, readModelOutput, readModelSeeds, readPickupShare, readRecipes, readTopHudShare } from './plan';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readBuyOrder, readCardScore, readModelOutput, readModelSeeds, readPickupShare, readRecipes, readTopHudShare } from './plan';
 import { readTargetsMore } from './bands';
 import { barViewOf, owedRule } from './bar-view';
 import type { BarKind, BarRule } from './bar-view';
@@ -12,7 +12,7 @@ import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
 import { RIDER_NOTE, RIDES_WITH, makeMind } from './policy';
-import { ownsRevive, ranksBought, riderStart } from './riders';
+import { expectedGoldOf, ownsRevive, ranksBought, riderStart } from './riders';
 import { NOT_THE_PLANS_EXPECTED, NO_CELL_NOTE, harmNotes, holdsElites, printTable, show, withoutElites } from './table';
 import type { RiderRuns, TableInput } from './table';
 
@@ -396,9 +396,8 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
   // The model's reading for the riders is the corrected copy's output; the plan's own is printed beside a row that differs.
   const correctedText = io.read(CORRECTED_OUTPUT_FILE);
   const model = readModelOutput(correctedText, level);
-  // The gold the expected rider comes into the level's land with (bots/plan.ts, readLandArrival, the PICK there): nothing at the first land.
-  const arrival = readLandArrival(correctedText, CORRECTED_OUTPUT_FILE, data.tables.levels.map((l) => l.number), level.land);
-  const expectedGold = arrival.after === null ? {} : { banked: arrival.banked, buyOrder: readBuyOrder(modelText).value, rodeBefore: true };
+  // The gold the expected rider comes into the level's land with (bots/riders.ts, expectedGoldOf; bots/plan.ts, readLandArrival, the PICK there): nothing at the first land.
+  const { arrival, gold: expectedGold } = expectedGoldOf(correctedText, modelText, data, level.land);
   const plan = readModelOutput(io.read(MODEL_OUTPUT_FILE), level);
   const score = readCardScore(modelText).value;
   const modelSeeds = readModelSeeds(modelText).value;

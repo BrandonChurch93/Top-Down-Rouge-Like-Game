@@ -109,8 +109,8 @@ export const ROWS: readonly Row[] = [
     reason: 'The stills of the beam of a lord in the built game (the lead\'s row R-MARKS-RIDE of Dec 6, 2026, 3:04 PM MT): the level entered at its start by the app\'s own door with the rules\' test switch (the hero cannot die), the fights before the last written as done and the warning of the lord set due; from the warning on every tick is the rules\' own. No player rides it.',
   },
   {
-    file: 'src/world/marks/dev/pack-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare'],
-    reason: 'The state of the dev page of a pack under ice: two packs and two marks beside the rider, from the rules\' own fixture.',
+    file: 'src/world/marks/dev/pack-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare', 'place'],
+    reason: 'The state of the dev page of a pack under ice: two packs and two marks beside the rider, from the rules\' own fixture. For the lay `toll` (the sheet of the two signs of B5 The Toll Returns, the lead\'s order of Dec 9, 2026, 11:53 PM MT) it places the rider in the ring\'s dry notch by hand; a sheet made of that lay is HAND-SET and says so.',
   },
   {
     file: 'src/world/marks/dev/pack.ts', owner: 'the marks\' painter (Q6)', sets: ['wave'],
