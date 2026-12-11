@@ -209,8 +209,19 @@ export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
  * and the arrows stay theirs off the ride whatever row holds them (an arrow set on a row plays it on the ride
  * alone, where the Move rows and Pause are read); on a hand its own rows are asked before the tabs, on a page
  * the turn and Open Settings before them, so a key the player gave a row plays it where the row is read.
+ * A KEY PRESSED WITH CTRL, CMD OR ALT HELD IS THE BROWSER'S (`held`; floor reader 7's fault 38 of Dec 11, 2026;
+ * game-plan/GAME-PLAN-exact-rules.md l.147, "A top-level browser Back command outside the app remains the
+ * browser's own action": Alt and the left arrow, Cmd and `[`): it gives no intent on any ground, so Ctrl and R
+ * on a hand spends no Reroll and the page that asks may leave the key to the browser. The plan's keys are bare
+ * keys (l.256 to l.295), and Shift is named with Tab alone (l.281): Shift is not one of the three.
+ * PICK (no line of the plan names the three): all three, on every ground, and the intent alone; the keys that
+ * steer (`KeySteer`) are not asked, so a hand that rests on Ctrl or Alt does not stop the mount. To undo: the
+ * word `held` and its line out, and tests/app/modifier-keys-are-the-browsers.test.ts with them.
+ * THE PAGE'S HALF IS THE PAGE'S (src/app/game.ts `onKeyDown`): it says `held` from the key's own event and
+ * prevents no default of a key that gave no intent and steers nothing.
  */
-export function keyIntent(code: string, ground: KeyGround, shift = false, bindings?: Bindings): Intent | null {
+export function keyIntent(code: string, ground: KeyGround, shift = false, bindings?: Bindings, held = false): Intent | null {
+  if (held) return null;
   if (ground === 'listen') {
     if (code === 'Escape') return { kind: 'back' };
     if (code === 'Enter' || code === 'Space') return { kind: 'confirm' };
