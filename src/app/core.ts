@@ -52,10 +52,12 @@ import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
 import { DEED } from '../ui/binders/g2/deeds';
+import { TURN } from '../ui/binders/g2/turn';
 import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
 import type { Bindings, RemapView } from '../ui/binders/remap_keys';
 import { GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily } from './inputs/gamepad';
 import { bound, ownKeys } from './inputs/keyboard';
+import { turnedBy } from './inputs/plinth-turn';
 import type { Deed, Step } from '../ui/road';
 import { ENDING_SEEN, NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import { reasonForm, reasonLeft } from './paused-reason';
@@ -268,6 +270,13 @@ export interface Core {
    * press on its groove; game-plan/GAME-PLAN-settings.md l.297).
    */
   act(control: string, along?: number): Taken;
+  /**
+   * The figure on its plinth turned by so many degrees, to the right where more than none (row O2723;
+   * game-plan/GAME-PLAN-settings.md l.295: the held key, the drag, the Right Stick; src/app/inputs/plinth-turn.ts).
+   * Taken where the screen's own arrow of that way takes a press, and nowhere else. No press: nothing is told
+   * to the sound, nothing is written.
+   */
+  turn(deg: number): Taken;
   /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
   view(): unknown;
   /**
@@ -2802,6 +2811,20 @@ export function createCore(options: CoreOptions): Core {
       // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
       acting = control;
       try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; }
+    },
+    turn(deg) {
+      // Where `act`, above, hands a press to a menu's road, and nowhere else: not under the plate of a loop that
+      // threw, on a page that only shows, in the wait, under the plate of a land, in a ride that is not put aside.
+      if (deg === 0 || halted || fixed !== null || landAsked || wanted !== null || (sim !== null && (playback || !aside))) return 'none';
+      const road = roads[menu.id];
+      if (road === undefined) return 'none';
+      sync();
+      const view = menuView ?? seen(menu.id, road, undefined);
+      // The arrow's own press says whether the figure turns here (the screen's binder: no arrow, no turn); the
+      // view then stands as after that press, its turn moved by the degrees in the place of the arrow's step.
+      const step = road.press(view, deg > 0 ? TURN.right : TURN.left, where(menu.id));
+      if (step === null || step.kind !== 'stay' || step.view === view) return 'none';
+      return stand(menu.id, road, turnedBy(view as { turn?: number }, deg), menu.moment) ? 'screen' : 'none';
     },
     setAttached(now) { attached = { ...attached, ...now }; },
     exported(made) {
