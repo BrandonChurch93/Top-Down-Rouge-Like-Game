@@ -8,6 +8,15 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 11, 2026, 3:42 AM MT, THE KEEPER'S THREE ROWS (his mail of 3:41 AM) AND THE PROBER'S K1. No head of mine, nothing run. Working minutes 11158. Takes none.
+
+- O2764: the giants painter's, lifted by him. READ on the join afdbda1a: tests/world/bodies/big/tops-every-part.test.ts l.31 holds the note of the mark gone; no expected fail left. Closes at the landing.
+- O2833, MY LINE: NOT A FAULT OF THE BODIES' PAINTER. READ from assets-src/body-common/proof/lord-level.json of 4020bcf6: on the iPad Castellan Vane dies with his foot at y 155.01 px; all 6 death keys lie whole inside the window; death-2's top is 14.38 px inside the top edge (wide 184.21, sideways phone 578.13, upright phone 1075.18). The sheet's cut is short because its room ends at the window's edge (assets-src/body-common/lord-proof.py l.109). UNKNOWN: whether a panel of the HUD lies over that band; not mine to measure.
+- O2576: met on main caf5e0f3 by tests/world/bodies/sight-glint.test.ts (describe l.65; clauses l.74, l.92, l.111, l.123, l.164); painter src/world/bodies/sight.ts. Not run anew.
+- K1: one clone, gc.auto 0 and maintenance.auto false before, nothing written; packs 62, loose 3,488.
+- fx99's scratch out/work/guide removed by the effects painter's word of 1:13 AM; the screens helper 3 has read the three logs (1:31 AM).
+- DISK: 6,169 MB free.
+
 ## Dec 11, 2026, 1:10 AM MT, THE LEAD'S bod191 OF 12:36 AM: MY SEAT LENT. THE EFFECTS PAINTER'S fx99, THREE RIDES. No head of mine. Working minutes 11006. Takes none.
 
 - THE RIDERS BUILDER (rb18), offered 12:37 AM: NOT NEEDED, by his mail of 12:40 AM (his rides run on his own seat).
