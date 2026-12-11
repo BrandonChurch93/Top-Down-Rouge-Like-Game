@@ -649,13 +649,18 @@ export function gateClosed(state: State): boolean {
  * 5:43 PM MT; modules.ts, BossModule.committed): is this hard body committed to a hostile tell or strike on
  * this tick? The one way to the fight's answer for a rule that is not the boss module's (the weapons, where
  * a Freeze is laid on a hard body), so that no rule keeps a reading of its own and no module imports another.
- * Where the fight says yes or no, that is the word. Where it says nothing (the door answers undefined, or
- * the module holds no door: the stubs, a test's boss), the hazards are read as before the word (the lead's
- * ruling of Dec 2, 2026, 7:44 PM MT, which "stays as the reading where a fight says nothing"): a hazard of
- * the body's own, of the body's own module, that is in its tell or live.
+ * THE WORD ADDS AND NEVER TAKES AWAY (the lead's ruling ct81 of Dec 10, 2026, 7:00 PM MT, by LR67: "A fight
+ * is committed when its module says true OR while a hazard of the bodys own still stands, also in a walk,
+ * rest or recovery; a modules false does not lift a standing hazard, so the slow is laid there as before
+ * the word"). So the body is committed where the fight says yes, with or without a hazard (a windup lays
+ * none), and where a hazard of the body's own, of the body's own module, is in its tell or live, whatever
+ * the fight says: yes, no or nothing (the door answers undefined, or the module holds no door: the stubs, a
+ * test's boss). The hazards are read as before the word (the lead's ruling of Dec 2, 2026, 7:44 PM MT). A
+ * marked pick of the lead's; to undo: the one line below (`?? ` in place of `=== true ||`: the fight's no
+ * then stands against a hazard).
  * It reads the state and asks the door; it writes nothing.
  */
 export function committedNow(state: State, ctx: Ctx, enemy: Pick<Enemy, 'id' | 'owner'>): boolean {
-  return ctx.modules.boss.committed?.(state, ctx, enemy.id)
-    ?? state.hazards.some((h) => h.ownerId === enemy.id && h.owner === enemy.owner && (h.phase === 'tell' || h.phase === 'live'));
+  return ctx.modules.boss.committed?.(state, ctx, enemy.id) === true
+    || state.hazards.some((h) => h.ownerId === enemy.id && h.owner === enemy.owner && (h.phase === 'tell' || h.phase === 'live'));
 }

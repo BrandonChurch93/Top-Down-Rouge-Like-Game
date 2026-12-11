@@ -6,8 +6,11 @@
 // instead applies the hard-body slow").
 // The contract: src/sim/contract/modules.ts, BossModule.committed ("true from the first step of a windup to
 // the end of its strike ... false while the fight says the body walks, rests or recovers ... undefined where
-// the fight of this body says nothing"); src/sim/contract/state.ts, committedNow ("Where the fight says yes
-// or no, that is the word. Where it says nothing ... the hazards are read as before the word").
+// the fight of this body says nothing"); src/sim/contract/state.ts, committedNow ("THE WORD ADDS AND NEVER
+// TAKES AWAY ... the body is committed where the fight says yes, with or without a hazard ..., and where a
+// hazard of the body's own ... is in its tell or live, whatever the fight says: yes, no or nothing"; the
+// lead's ruling ct81 of Dec 10, 2026, 7:00 PM MT. This quote and the test of the fight's no under a hazard
+// were turned by the contract builder on that ruling, which names him for it).
 // THE READER: src/sim/weapons/frame.ts, `freeze`, on a hard body (`hardBody`: a giant, a boss, a part of the
 // boss's): it asks `committedNow` in place of a reading of the hazards of its own.
 //
@@ -115,14 +118,17 @@ describe('LR67: a Freeze on a hard body asks the fight whether the body is commi
       slowed(b, e, from, stun);
     });
 
-    it(`a ${form} the fight says is not committed, under a hazard of its own in its tell: the hold, for the resisted length`, () => {
+    // TURNED on the lead's ruling ct81 (Dec 10, 2026, 7:00 PM MT): "a modules false does not lift a standing
+    // hazard, so the slow is laid there as before the word". Before it this test asked the hold.
+    it(`a ${form} the fight says is not committed, under a hazard of its own in its tell: the hard-body slow for the resisted length and no hold, as before the word`, () => {
       const b = bed();
       const e = body(b, form);
       b.says.set(e.id, false);
       tell(b, e);
+      const stun = e.stunUntil;
       const from = b.fx.state.clock.tick;
       freezeNow(b, e);
-      held(b, e, from);
+      slowed(b, e, from, stun);
     });
 
     it(`a ${form} the fight says nothing of: the hazards are read as before the word, a tell of its own a slow, none a hold`, () => {

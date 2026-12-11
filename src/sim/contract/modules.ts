@@ -893,9 +893,12 @@ export interface BossModule {
    * is the boss module's because only a fight knows its own phases. It writes nothing of the state, sends
    * no event and draws from no stream; asked twice of one body on one tick it answers the same.
    * WHO ASKS IT: no module by this word. A rule that is not the boss module's asks
-   * `committedNow(state, ctx, enemy)` of state.ts, the one way to it, which says what no answer reads as
-   * (the hazards, the lead's ruling of Dec 2, 2026). Today: the weapons, where a Freeze is laid on a hard
-   * body. WHO FILLS IT: the boss module's frame for its bosses and giants, the lords' frame for a lord, a
+   * `committedNow(state, ctx, enemy)` of state.ts, the one way to it, which reads the hazards beside this
+   * word (the lead's ruling of Dec 2, 2026). THE WORD ADDS AND NEVER TAKES AWAY (the lead's ruling ct81 of
+   * Dec 10, 2026, 7:00 PM MT): a body is committed where its fight says true here OR while a hazard of
+   * the body's own stands in its tell or live, also in a walk, a rest or a recovery; a false of the fight
+   * does not lift a standing hazard, and reads there as no answer does. Today: the weapons, where a Freeze
+   * is laid on a hard body. WHO FILLS IT: the boss module's frame for its bosses and giants, the lords' frame for a lord, a
    * role's frame where a role has a windup of its own. No state field, no event, no hashed key. Absent =
    * the fight says nothing.
    */

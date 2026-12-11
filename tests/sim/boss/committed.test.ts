@@ -105,9 +105,12 @@ function walk(x: Where, round: boolean, tally: Tally): void {
         : ATTACKING.includes(o.phase) ? true : hazard;
     const got = ask(f, e.id);
     expect(got, what).toBe(want);
-    // Asked twice on one tick it answers the same, and the contract's reader gives the fight's word, or the hazards where it has none.
+    // Asked twice on one tick it answers the same, and the contract's reader gives the fight's yes, or a
+    // standing hazard of the body's own under a no or under no answer (TURNED by the contract builder on the
+    // lead's ruling ct81 of Dec 10, 2026, 7:00 PM MT, "THE WORD ADDS AND NEVER TAKES AWAY ... a modules false
+    // does not lift a standing hazard"; before it: `got ?? hazard`).
     expect(ask(f, e.id), what).toBe(got);
-    expect(committedNow(f.state, f.ctx, e), what).toBe(got ?? hazard);
+    expect(committedNow(f.state, f.ctx, e), what).toBe(got === true || hazard);
     tally.ticks++;
     tally.phases.add(o.phase);
     if (got === true) tally.yes++;
@@ -119,7 +122,7 @@ function walk(x: Where, round: boolean, tally: Tally): void {
 
 describe('BossModule.committed, the frame\'s side: each kind of fight says the word through its tells and strikes (LR67; ct77 (3), bb48)', () => {
   for (const kind of kinds()) {
-    it(`${kind}: on every tick of every such fight of the data, the knight still and the knight riding round it, the door gives the frame's answer and the reader gives the door's`, () => {
+    it(`${kind}: on every tick of every such fight of the data, the knight still and the knight riding round it, the door gives the frame's answer and the reader gives the door's yes or a standing hazard's`, () => {
       const tally: Tally = { ticks: 0, yes: 0, no: 0, nothing: 0, seam: 0, phases: new Set() };
       const mine = fights().filter((x) => x.kind === kind);
       for (const x of mine) for (const round of [false, true]) walk(x, round, tally);
