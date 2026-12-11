@@ -213,6 +213,7 @@ const SAID_NOT_MINE: readonly { file: string; starts: string | null; not: string
   { file: 'tests/sim/integration/gates.test.ts', starts: null, not: 'rider_field_builder', said: 'Dec 11, 2026, 2:46 PM MT' },
   { file: 'tests/sim/integration/walls.test.ts', starts: null, not: 'rider_field_builder', said: 'Dec 11, 2026, 2:46 PM MT' },
   { file: 'tests/ui/binders/hud-figures.test.ts', starts: null, not: 'screens_helper_2', said: 'Dec 11, 2026, 2:42 PM MT' },
+  { file: 'tests/app/hand-moment/stage.test.ts', starts: null, not: 'cards_chests_builder', said: 'Dec 11, 2026, 2:59 PM MT' },
 ];
 
 describe('the kept list of skips: the owners\' own word (row O1932)', () => {
