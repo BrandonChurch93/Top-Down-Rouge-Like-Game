@@ -1,0 +1,635 @@
+{
+ "made": "python3 tests/world/light/dev/sheet.py",
+ "stills": "node tests/world/light/dev/light-still.mjs --hold 20 --view data --cost 15 --out out/work/light/s2",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "seed": 20261202,
+ "holdS": 20,
+ "look": {
+  "ambient": [
+   1,
+   1,
+   1
+  ],
+  "grade": [
+   1,
+   1,
+   1
+  ],
+  "keyTo": {
+   "x": 0.352,
+   "y": 0.936
+  },
+  "weapon": {
+   "colour": [
+    1,
+    0.78,
+    0.5
+   ],
+   "reachL": 3,
+   "gain": 0.3
+  },
+  "gem": {
+   "colour": [
+    0.6,
+    0.85,
+    1
+   ],
+   "reachL": 0.9,
+   "gain": 0.1
+  },
+  "most": 0.3,
+  "glow": 0.5,
+  "shadow": {
+   "longR": 1.8,
+   "wideR": 1.1,
+   "offR": 0.7,
+   "ofContact": 1.5
+  },
+  "cellL": 0.5
+ },
+ "windows": {
+  "wide": {
+   "size": [
+    1920,
+    1080
+   ],
+   "held": {
+    "tick": 1200,
+    "clockS": 20,
+    "enemies": 11,
+    "gems": 18,
+    "shapes": [
+     "greatsword live sector",
+     "knight_lance live capsule",
+     "censer live circle"
+    ],
+    "overlay": null,
+    "end": null
+   },
+   "r2": "the page's stand-in",
+   "cost": {
+    "today": {
+     "n": 15,
+     "median": 261.1999999284744,
+     "least": 253,
+     "most": 322.1999999284744,
+     "beginMedian": 0
+    },
+    "light": {
+     "n": 15,
+     "median": 284.7999999523163,
+     "least": 279.8000000715256,
+     "most": 329.60000002384186,
+     "beginMedian": 0.3999999761581421
+    },
+    "fallback": {
+     "n": 15,
+     "median": 260.39999997615814,
+     "least": 255.39999997615814,
+     "most": 325.89999997615814,
+     "beginMedian": 0.20000004768371582
+    }
+   },
+   "todayAgainSame": true,
+   "light": {
+    "lit": true,
+    "map": true,
+    "x0": -9.5,
+    "y0": -6,
+    "cellL": 0.5,
+    "cols": 39,
+    "rows": 25,
+    "lights": 21,
+    "shadows": 10,
+    "plain": true,
+    "glowBox": {
+     "c0": 11,
+     "r0": 3,
+     "cols": 19,
+     "rows": 18
+    }
+   },
+   "sha256": {
+    "today": "cb272ab77d8734ebab276e937ec1fd7c943bdf5f86c49ebc0e1c40d76b8b2728",
+    "light": "d304bdaa4f789cfcbf0b92dd0b7ed3e4d18ffb0c9a7f82305012e224952c596f",
+    "fallback": "221fe6c4ad3aedafcaa9bb2b508213724b0d88163fe107dcdd19cdda687e0a9c"
+   }
+  },
+  "ipad": {
+   "size": [
+    2048,
+    1536
+   ],
+   "held": {
+    "tick": 1200,
+    "clockS": 20,
+    "enemies": 12,
+    "gems": 18,
+    "shapes": [
+     "greatsword live sector",
+     "censer live circle"
+    ],
+    "overlay": null,
+    "end": null
+   },
+   "r2": "the page's stand-in",
+   "cost": {
+    "today": {
+     "n": 15,
+     "median": 365.89999997615814,
+     "least": 353,
+     "most": 433,
+     "beginMedian": 0
+    },
+    "light": {
+     "n": 15,
+     "median": 398.5,
+     "least": 393.2999999523163,
+     "most": 450.39999997615814,
+     "beginMedian": 0.3999999761581421
+    },
+    "fallback": {
+     "n": 15,
+     "median": 358.60000002384186,
+     "least": 353.39999997615814,
+     "most": 423.1999999284744,
+     "beginMedian": 0.19999992847442627
+    }
+   },
+   "todayAgainSame": true,
+   "light": {
+    "lit": true,
+    "map": true,
+    "x0": -8.5,
+    "y0": -6.5,
+    "cellL": 0.5,
+    "cols": 35,
+    "rows": 27,
+    "lights": 20,
+    "shadows": 11,
+    "plain": true,
+    "glowBox": {
+     "c0": 9,
+     "r0": 4,
+     "cols": 18,
+     "rows": 18
+    }
+   },
+   "sha256": {
+    "today": "f1ae5d83da2cb93219b9b1dfe7ee2142679b221fd789efb290a1ee3d7c67a00a",
+    "light": "bd90bf04b739a5acbe547303038301cb76da59684ae38dd43cac4e02ec471944",
+    "fallback": "c03ef451682d19b831874b214ed350f3290ccaee8fec7086440bd0c122911077"
+   }
+  },
+  "phoneUpright": {
+   "size": [
+    1179,
+    2556
+   ],
+   "held": {
+    "tick": 1200,
+    "clockS": 20,
+    "enemies": 11,
+    "gems": 19,
+    "shapes": [
+     "greatsword live sector",
+     "knight_lance tell capsule",
+     "censer live circle"
+    ],
+    "overlay": null,
+    "end": null
+   },
+   "r2": "the page's stand-in",
+   "cost": {
+    "today": {
+     "n": 15,
+     "median": 386.60000002384186,
+     "least": 380.1999999284744,
+     "most": 449,
+     "beginMedian": 0
+    },
+    "light": {
+     "n": 15,
+     "median": 427.1999999284744,
+     "least": 418.60000002384186,
+     "most": 467.1999999284744,
+     "beginMedian": 0.30000007152557373
+    },
+    "fallback": {
+     "n": 15,
+     "median": 388.5,
+     "least": 381.90000009536743,
+     "most": 441.5,
+     "beginMedian": 0.19999992847442627
+    }
+   },
+   "todayAgainSame": true,
+   "light": {
+    "lit": true,
+    "map": true,
+    "x0": -5.5,
+    "y0": -10,
+    "cellL": 0.5,
+    "cols": 23,
+    "rows": 44,
+    "lights": 21,
+    "shadows": 10,
+    "plain": true,
+    "glowBox": {
+     "c0": 3,
+     "r0": 11,
+     "cols": 18,
+     "rows": 18
+    }
+   },
+   "sha256": {
+    "today": "b9dd16200ef1972de69c7f26d34750c64b41d5fad39f4ea8ce35d18381480432",
+    "light": "8dbdf8d25ecb7d6f06c93a34ff03bad76946780973463ba984193249581d77dd",
+    "fallback": "c496a3e1f8d65e66cac5474d6b06c8e3cefe96a5b5e44de88dcb5a4c5b3a230f"
+   }
+  },
+  "phoneSideways": {
+   "size": [
+    2556,
+    1179
+   ],
+   "held": {
+    "tick": 1200,
+    "clockS": 20,
+    "enemies": 13,
+    "gems": 19,
+    "shapes": [
+     "greatsword live sector",
+     "knight_lance live capsule",
+     "censer live circle"
+    ],
+    "overlay": null,
+    "end": null
+   },
+   "r2": "the page's stand-in",
+   "cost": {
+    "today": {
+     "n": 15,
+     "median": 379.3000000715256,
+     "least": 360.1999999284744,
+     "most": 491.8000000715256,
+     "beginMedian": 0
+    },
+    "light": {
+     "n": 15,
+     "median": 419.1999999284744,
+     "least": 402.89999997615814,
+     "most": 493.2000000476837,
+     "beginMedian": 0.40000009536743164
+    },
+    "fallback": {
+     "n": 15,
+     "median": 374.60000002384186,
+     "least": 363.39999997615814,
+     "most": 424,
+     "beginMedian": 0.20000004768371582
+    }
+   },
+   "todayAgainSame": true,
+   "light": {
+    "lit": true,
+    "map": true,
+    "x0": -10.5,
+    "y0": -5.5,
+    "cellL": 0.5,
+    "cols": 43,
+    "rows": 23,
+    "lights": 22,
+    "shadows": 12,
+    "plain": true,
+    "glowBox": {
+     "c0": 13,
+     "r0": 2,
+     "cols": 19,
+     "rows": 18
+    }
+   },
+   "sha256": {
+    "today": "1cd8a561fbb9b12eda4816595790f9ee1d4dbfc389ad381d4495e8cae75b0476",
+    "light": "3bd43284cb312fccd72c49d593744c01ca3cc6c78da6e997030ba57fdfcac958",
+    "fallback": "8881b7d5ad55e2eccb4630e199e95058a25b106cdb3e636e893f4a29b157258d"
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the light and the grade, first sheet, the wide window - 2424x2464.jpg",
+   "bytes": 2283644,
+   "quality": 90,
+   "size": [
+    2424,
+    2464
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - the light and the grade, first sheet, the iPad - 2424x2610.jpg",
+   "bytes": 2317511,
+   "quality": 90,
+   "size": [
+    2424,
+    2610
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - the light and the grade, first sheet, the upright phone - 2424x3716.jpg",
+   "bytes": 2797487,
+   "quality": 86,
+   "size": [
+    2424,
+    3716
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - the light and the grade, first sheet, the sideways phone - 2424x2385.jpg",
+   "bytes": 2116980,
+   "quality": 90,
+   "size": [
+    2424,
+    2385
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - the light and the grade, first sheet, what was read - 2424x1605.jpg",
+   "bytes": 1394705,
+   "quality": 90,
+   "size": [
+    2424,
+    1605
+   ]
+  }
+ ],
+ "land": {
+  "file": "Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+  "shaded_faces_towards": {
+   "x": -0.477,
+   "y": 0.879,
+   "deg": 118.5
+  },
+  "stone_lit": {
+   "pixels": 21889,
+   "share": 0.0139,
+   "mean_srgb": [
+    220.1,
+    209.5,
+    201.4
+   ],
+   "median_srgb": [
+    232.0,
+    216.0,
+    206.0
+   ],
+   "mean_linear": [
+    0.7418,
+    0.6644,
+    0.6094
+   ],
+   "red_over_blue": 1.093
+  },
+  "stone_shaded": {
+   "pixels": 64640,
+   "share": 0.0411,
+   "mean_srgb": [
+    79.3,
+    73.6,
+    65.5
+   ],
+   "median_srgb": [
+    81.0,
+    74.0,
+    67.0
+   ],
+   "mean_linear": [
+    0.0845,
+    0.0727,
+    0.0598
+   ],
+   "red_over_blue": 1.211
+  },
+  "lit_over_shaded_linear": [
+   8.78,
+   9.14,
+   10.19
+  ],
+  "ground": {
+   "pixels": 1357052,
+   "share": 0.8625,
+   "mean_srgb": [
+    148.7,
+    130.6,
+    55.3
+   ],
+   "median_srgb": [
+    145.0,
+    129.0,
+    45.0
+   ],
+   "mean_linear": [
+    0.3251,
+    0.2382,
+    0.0533
+   ],
+   "red_over_blue": 2.686
+  },
+  "stills": [
+   {
+    "file": "light-wide-today.png",
+    "ground": {
+     "pixels": 2001027,
+     "share": 0.965,
+     "mean_srgb": [
+      145.7,
+      129.2,
+      51.4
+     ],
+     "median_srgb": [
+      143.0,
+      129.0,
+      47.0
+     ],
+     "mean_linear": [
+      0.3014,
+      0.2266,
+      0.0393
+     ],
+     "red_over_blue": 2.836
+    }
+   },
+   {
+    "file": "light-wide-light.png",
+    "ground": {
+     "pixels": 2006273,
+     "share": 0.9675,
+     "mean_srgb": [
+      152.9,
+      134.9,
+      55.3
+     ],
+     "median_srgb": [
+      149.0,
+      134.0,
+      50.0
+     ],
+     "mean_linear": [
+      0.3379,
+      0.2509,
+      0.0456
+     ],
+     "red_over_blue": 2.764
+    }
+   },
+   {
+    "file": "light-wide-light.png",
+    "ground": {
+     "pixels": 1975486,
+     "share": 0.9527,
+     "mean_srgb": [
+      140.1,
+      119.8,
+      44.5
+     ],
+     "median_srgb": [
+      136.0,
+      118.0,
+      40.0
+     ],
+     "mean_linear": [
+      0.28,
+      0.1947,
+      0.0306
+     ],
+     "red_over_blue": 3.15
+    }
+   }
+  ]
+ },
+ "blend": {
+  "made": "python3 tests/world/light/dev/read-blend.py",
+  "window": "wide",
+  "table_bytes_far_from_lights": [
+   230,
+   223,
+   209
+  ],
+  "corners": [
+   {
+    "corner": "upper left",
+    "pixels": 36132,
+    "median_lit_over_today": [
+     0.902,
+     0.8743,
+     0.82
+    ],
+    "held_as_bytes": 1.0,
+    "held_as_linear": 0.0
+   },
+   {
+    "corner": "upper right",
+    "pixels": 43552,
+    "median_lit_over_today": [
+     0.902,
+     0.875,
+     0.82
+    ],
+    "held_as_bytes": 1.0,
+    "held_as_linear": 0.0
+   },
+   {
+    "corner": "lower left",
+    "pixels": 44776,
+    "median_lit_over_today": [
+     0.902,
+     0.875,
+     0.82
+    ],
+    "held_as_bytes": 1.0,
+    "held_as_linear": 0.0
+   },
+   {
+    "corner": "lower right",
+    "pixels": 42061,
+    "median_lit_over_today": [
+     0.902,
+     0.8743,
+     0.82
+    ],
+    "held_as_bytes": 0.9992,
+    "held_as_linear": 0.0
+   }
+  ]
+ },
+ "offer": {
+  "look": {
+   "ambient": [
+    0.9,
+    0.875,
+    0.82
+   ],
+   "grade": [
+    1,
+    1,
+    1
+   ],
+   "keyTo": {
+    "x": 0.352,
+    "y": 0.936
+   },
+   "weapon": {
+    "colour": [
+     1,
+     0.78,
+     0.5
+    ],
+    "reachL": 3,
+    "gain": 0.3
+   },
+   "gem": {
+    "colour": [
+     0.6,
+     0.85,
+     1
+    ],
+    "reachL": 0.9,
+    "gain": 0.1
+   },
+   "glow": 0.5,
+   "shadow": {
+    "longR": 1.8,
+    "wideR": 1.1,
+    "offR": 0.7,
+    "ofContact": 1.5
+   },
+   "cellL": 0.5,
+   "most": 0.3
+  },
+  "made": "node tests/world/light/dev/light-still.mjs --windows wide --hold 20 --view data --cost 15 --look tests/world/light/dev/offer-ace2-ambient.json --out out/work/light/s3",
+  "cost": {
+   "today": {
+    "n": 15,
+    "median": 269.2000000476837,
+    "least": 254.40000009536743,
+    "most": 304.10000002384186,
+    "beginMedian": 0
+   },
+   "light": {
+    "n": 15,
+    "median": 339.5,
+    "least": 328.8000000715256,
+    "most": 409.7000000476837,
+    "beginMedian": 0.30000007152557373
+   },
+   "fallback": {
+    "n": 15,
+    "median": 263.5,
+    "least": 254.10000002384186,
+    "most": 307.7000000476837,
+    "beginMedian": 0.2999999523162842
+   }
+  }
+ }
+}

@@ -79,6 +79,7 @@ import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { REPLAY_DIR, checkFile, committedReplays, differenceWords, knownWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
+import { refuseDataOnDisk } from './lib/judged-data.mjs';
 import { windowsAsked } from './lib/game-page.mjs';
 import { keptAlive, recordRide, windowStart } from './lib/judged-ride.mjs';
 import { headlessHashes, writeWindow } from './views.mjs';
@@ -1893,6 +1894,9 @@ export const WORDS = {
 /** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
   knownWords(a, WORDS, { tool: 'node tools/playproof.mjs', head: 'tools/playproof.mjs' });
+  // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
+  // the command ends here with NOT JUDGED (row O2013; tools/lib/judged-data.mjs).
+  refuseDataOnDisk();
   if (a.lands !== undefined) return lands(a);
   if (a['side-by-side'] !== undefined) return sideBySide(a);
   const fake = Boolean(a.fake);

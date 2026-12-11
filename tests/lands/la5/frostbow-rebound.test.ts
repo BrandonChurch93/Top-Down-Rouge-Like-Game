@@ -170,6 +170,9 @@ const more: Clause[] = [
         // Surely: nearer than its reach by the arithmetic's width, so that a touch on the very edge is no claim.
         const hit = reaches(f, m, m.endAt, -SLACK);
         if (hit === null) continue;
+        // O3012: a shard that grazed the knight is spent with its pair and flies no more (src/sim/boss/
+        // marksman-la5.ts, the PICK of `tick`), so it reaches nobody after; on the graze's own tick no claim.
+        if (f.hits.some((h) => h.attack === RICOCHET && h.at >= m.liveAt && h.at <= hit)) continue;
         const starts = staggers(f).some((a) => a.at >= hit && a.at <= m.endAt);
         const inside = staggers(f).find((a) => a.at < hit && hit < a.until);
         if (starts) began += 1;

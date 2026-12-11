@@ -13,10 +13,11 @@
 //      (since the owner's move, the map's row O2542, the count word of the card's own sentence is read no
 //      more: with the setting taken out the hand stops and names the setting);
 //   4. the entry key of a cue: `entryKeyOf(cue)` of src/sim/boss/role.ts over EVERY cue of the plan's sound
-//      list: where the code reads a key of a cue the data names, the two are one number. TWO DIFFERENCES ARE
-//      HELD AND TOLD, neither met by a player today (no place of the code asks those cues): the code reads
-//      none where the plan writes "Entry pose" and a figure, and the data names the figure; the code reads a
-//      key in a row that says UNKNOWN, and the data names none (its pick);
+//      list: where the code reads a key of a cue the data names, the two are one number. Two kinds of
+//      difference are let stand and told if they are ever met (the code reads none where the plan writes
+//      "Entry pose" and a figure, and the data names the figure; the code reads a key in a row that says
+//      UNKNOWN, and the data names none, its pick). Neither is met now: both lists are empty, and every
+//      named cue is read alike by the two (MEASURED, Dec 10, 2026; the line ENTRY KEYS of this test);
 //   5. the seconds of the bar's end: `momentCount` of src/sim/boss/role.ts, asked as src/sim/boss/runner.ts
 //      asks it (by the pattern today, by the data's key once the owner's move lands), for the moment the data
 //      keys that cue to.

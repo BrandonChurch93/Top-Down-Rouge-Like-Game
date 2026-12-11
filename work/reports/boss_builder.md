@@ -1,5 +1,69 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 157: A MOVER (3 OF THE 23 STORED RIDES, BY J 134 ALONE). MAIN c8fa7029 MERGED UNDER THE HEAD FOR THE SEVENTH; THE KNOT OF breaker-la7.test.ts CURED; AND J 155 SET RIGHT: THAT HEAD WAS NEVER "NO MOVER"
+
+WRITTEN 3:18 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: this record's commit, a merge on my seat
+of main c8fa7029d88c70e47457b27133c6221084672c38 (the sixth, landed 2:31 PM) under
+dc332f41251def639b3d0237be43b758f4b44c1c (J 155). Never rebased, never forced.
+
+### THE ASK
+
+The lead's bb80 (1) and bb81 (2:36 PM): "ONE scratch join on your seat, not pushed, of that head with main,
+on which the files of the ring of both owners are ridden; the counts mailed." The landing builder, 2:51 PM:
+"lay main c8fa7029 under your head, cure the four places, and name me and the lead the ONE new sha."
+
+### J 155 SET RIGHT (a fault of my own word)
+
+J 155 and the first line of afb69421 call the head "NO MOVER by the measures of its two sides". WRONG. The
+side of agent/boss_builder-sweep2 holds J 134 (O2935, the Warlord's entry marks), named A MOVER in its own
+record, and I left it out of the list I cited. The head for the seventh is A MOVER and was one before the
+join. Named to the lead 3:17 PM, the minute the measure below showed it.
+
+### THE MOVER, MEASURED
+
+- `node tools/replay.mjs replays/*.json judged/*.json` on this join (main's data set, so the rides play):
+  20 of 23 equal at every checkpoint and at the end; 3 DIFFER:
+  judged/la1-8-none-seed-20261203-ipad.json (first at checkpoint 38 of 45),
+  judged/la1-8-none-seed-20261204-wide.json (the end: recorded at step 16948, played none),
+  judged/la1-8-none-seed-20261205-phone-sideways.json (first at checkpoint 34 of 37).
+- The only files of src my side changes over main: src/sim/boss/index.ts, runner.ts, warlord.ts.
+- With main's three laid back in the working tree: the 3 rides PASS. With main's warlord.ts alone laid back
+  (my index.ts and runner.ts kept): the 3 PASS. So the move is J 134's alone; form B of O2683 (J 127, J 136)
+  and the stun's marks (J 146, J 149) move none of the 23. The files were laid back from the index after.
+- NOT MEASURED: what in the three rides differs to the eye; the fourth ride of LA1.8 (phone-upright) passes.
+
+### THE KNOTS
+
+- tests/sim/boss/breaker-la7.test.ts, 5 places, 9 lines: main's 69e42daa (the sweep of the lead's sb33) and
+  my 6057130d (J 147) cured the same fault, a length handed to toBeCloseTo as a count of digits, each its
+  own way. Main's lines are taken in all 5 places; my helper `near` of that file, idle after it, is out.
+- tests/tools/skips.list.ts, 3 places: both sides kept (the notes of both; main's three rows of
+  locked-seal-focus and my row of muster-line-chevron). 171 rows; skips PASS.
+
+### THE COUNTS, on the join
+
+- tsc ENDED 0; skips PASS.
+- Mine, tests/sim/boss whole and the 17 of tests/sound, 448 files: 443 passed, 5 skipped; 7,639 tests passed,
+  131 skipped, 7 todo; no red. tests/sim/boss/field-option.test.ts is green there at main's view of 0.67.
+- The floors' ring files, 7: gate-way, ipad-lord-ring-plan, ring-blind-gates, ring-gate and
+  runner-gate-under-bar passed (17 tests). ring-wall: 18 of 20 red; ring-wall-side-gates: 4 of 5 red. All
+  22 are the clone's: 21 fail to open assets-src/walls-la1/run_top_0.png and 1 finds no ring_stake_0.png
+  (the pictures of assets-src are not laid on this seat). Their owner rides them on his.
+
+### THE DISK (told to the prober 3:09 PM)
+
+The fetch of main without blobs: 2,882 to 2,881 MB. The 817 blobs the merge lays, fetched by id: 2,865 to
+2,723 MB. The merge: 2,723 to 2,587 MB. After the rides: 2,526 MB.
+
+### PICKS (rule 24)
+
+- Main's lines stand in breaker-la7.test.ts, not mine. UNDO: my nine lines and `near`, main's CLOSE out.
+- The push is held for the lead's word on the mover.
+
+### FILES OF ANOTHER HAND
+
+None changed by me. Read and ridden: the floors' seven files above.
+
 ## J 155: NO MOVER BY THE MEASURES OF ITS TWO SIDES. THE ONE HEAD FOR THE SEVENTH (THE LEAD'S bb80 (1)): FORM B OF O2683 JOINED OVER SWEEP2; AND MY RED OF field-option.test.ts CURED, TESTS ALONE (bb80 (4))
 
 WRITTEN 2:25 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-seventh: this record's

@@ -67,6 +67,13 @@ interface Line {
   /** The ticks on which its shape that hurts was the whole told line, and of those the ticks with a shot. */
   whole: number;
   wholeShots: number;
+  /** The ticks on which a shot of it was listed with no mouth or no way flown, and those on which its way flown fell. */
+  noFlight: number;
+  flownBack: number;
+  /** The ticks on which the listed shot's head lay outside the told line's rectangle. */
+  headOut: number;
+  /** The way flown of the shot listed last. */
+  flown: number;
   once: boolean;
   mark: string;
 }
@@ -77,13 +84,33 @@ const placeOf = (h: Hazard): string => JSON.stringify(h.shape);
 const HAIR = 1e-6;
 /** Whether the shape that hurts is the lane of the mark's shape end to end, either end first: the test's own reading. */
 function wholeLine(h: Hazard): boolean {
-  const lane = laneOf(h.mark!.shape);
+  const told = h.mark!.shape;
   const s = h.shape;
-  if (lane === null || s.kind !== 'capsule') return false;
   const far = (ax: number, ay: number, bx: number, by: number): number => Math.hypot(ax - bx, ay - by);
+  // A lord's lane is told and hurts as the contract's box (the keeper's row O823; game-plan/ENEMIES-lords.md
+  // l.28, "a band or lane by full width"): what hurts is the whole told line where the two boxes are one box,
+  // its middle, its width and its half length the same, either end first.
+  if (s.kind === 'box' && told.kind === 'box') {
+    const sameMiddle = far(told.x, told.y, s.x, s.y) <= HAIR;
+    const sameHalf = Math.min(far(told.hx, told.hy, s.hx, s.hy), far(told.hx, told.hy, -s.hx, -s.hy)) <= HAIR;
+    return sameMiddle && sameHalf && Math.abs(told.w - s.w) <= HAIR;
+  }
+  const lane = laneOf(told);
+  if (lane === null || s.kind !== 'capsule') return false;
   const asLaid = far(lane.x0, lane.y0, s.x0, s.y0) + far(lane.x1, lane.y1, s.x1, s.y1);
   const turned = far(lane.x0, lane.y0, s.x1, s.y1) + far(lane.x1, lane.y1, s.x0, s.y0);
   return Math.abs(lane.r - s.r) <= HAIR && Math.min(asLaid, turned) <= HAIR;
+}
+
+/** Whether a place lies in the told line's rectangle, its border with it: the test's own reading of the mark's box. */
+function inTold(h: Hazard, x: number, y: number): boolean {
+  const told = h.mark!.shape;
+  if (told.kind !== 'box') return false;
+  const long = Math.hypot(told.hx, told.hy);
+  if (long === 0) return false;
+  const dx = x - told.x;
+  const dy = y - told.y;
+  return Math.abs(dx * told.hx + dy * told.hy) / long <= long + HAIR && Math.abs(dy * told.hx - dx * told.hy) / long <= told.w + HAIR;
 }
 
 const rides = new Map<number, Line[]>();
@@ -108,13 +135,22 @@ function rideOf(land: number): Line[] {
       if (live.length === 0) continue;
       const list = copy(model.list(f.state, 0));
       for (const h of live) {
-        const line = lines.get(h.id) ?? { card: h.attack, live: 0, places: new Set<string>(), groundOff: 0, shots: 0, whole: 0, wholeShots: 0, once: h.once, mark: h.mark!.shape.kind };
+        const line = lines.get(h.id) ?? { card: h.attack, live: 0, places: new Set<string>(), groundOff: 0, shots: 0, whole: 0, wholeShots: 0, noFlight: 0, flownBack: 0, headOut: 0, flown: 0, once: h.once, mark: h.mark!.shape.kind };
         lines.set(h.id, line);
         line.live += 1;
         line.places.add(placeOf(h));
         const ground = list.filter((it) => it.id === h.id && it.kind === 'hazard');
         if (ground.length !== 1 || ground[0]!.mark !== h.mark!.kind || ground[0]!.form !== 'live') line.groundOff += 1;
-        const shot = list.some((it) => it.id === h.id && it.kind === 'shot');
+        const item = list.find((it) => it.id === h.id && it.kind === 'shot');
+        const shot = item !== undefined;
+        if (item !== undefined) {
+          if (item.from === undefined || item.flown === undefined) line.noFlight += 1;
+          else {
+            if (item.flown < line.flown - HAIR) line.flownBack += 1;
+            line.flown = item.flown;
+          }
+          if (!inTold(h, item.x, item.y)) line.headOut += 1;
+        }
         const whole = wholeLine(h);
         if (shot) line.shots += 1;
         if (whole) line.whole += 1;
@@ -167,6 +203,16 @@ describe('a lord\'s live bolt line in the scene\'s list (the row O825; footprint
   it.each(LANDS)('land %i: a line that moves keeps its shot on every tick its shape is not the whole told line, and has none on a tick it is', (land) => {
     const moving = rideOf(land).filter((l) => l.live > 1 && !stands(l));
     expect(byCard(moving.filter((l) => l.wholeShots > 0 || l.shots !== l.live - l.whole))).toEqual([]);
+  });
+
+  // WHAT A PLAYER SEES OF A FRONT THAT TRAVELS (the lead's term of Dec 10, 2026, 9:01 PM MT: "it asks the item
+  // the scene LAYS for a lord's travelling front (kind shot, with its flight)"; game-plan/ENEMIES-lords.md
+  // l.188 "Only its moving front hits", l.667 "only the moving head ... hurts"): the item of the kind `shot`
+  // carries a mouth and a way flown on every tick it is listed, the way flown never falls, and its head lies
+  // in the told line's rectangle (BUILD-36: nothing of a lane hurts beyond its card's rectangle).
+  it.each(LANDS)('land %i: the shot of a line that moves carries its flight on every tick, its way flown never falls, and its head lies in the told rectangle', (land) => {
+    const moving = rideOf(land).filter((l) => l.live > 1 && !stands(l));
+    expect(moving.filter((l) => l.noFlight > 0 || l.flownBack > 0 || l.headOut > 0).map((l) => `${l.card}: of ${l.shots} ticks with a shot, ${l.noFlight} with no flight, ${l.flownBack} with the way flown fallen, ${l.headOut} with the head outside`)).toEqual([]);
   });
 
   it('the rides hold a line that moves and is not the whole told line, with its shot: the hold above is no empty one', () => {

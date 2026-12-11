@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { DEATH_MOMENT, deathMomentCalls, gameCalls, installGameInterface, refuseReplayFile } from '../../src/capture/game-interface';
 import type { Game } from '../../src/contracts/game';
 import { DATA_SET_HASH, settings } from '../../src/data/index';

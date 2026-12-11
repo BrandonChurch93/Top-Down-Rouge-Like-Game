@@ -1,3 +1,45 @@
+## THE FIFTH'S PICTURE MEMORY: THE POOL'S OTHER USERS' IDLE TEXTURES ARE LET GO AT A NEW SCREEN (Dec 10, 2026, 11:51 PM MT, clock read)
+
+Line agent/screens-t65-idle-others, over f762e659 (my point in the fifth; it lies in trial/t65-cures 82a27c9b). The CODE head is 86463b36c1eeddc72fb972c12ef5f4a075974fb2; the commit over it is this report alone. By the lead's pr67 and pr68 of 11:11 and 11:20 PM MT.
+src/data/MANIFEST.json and the stored rides: NOT MOVED (MEASURED: `git diff --name-status f762e659 86463b36` names src/ui/paint.ts, tests/ui/paint-idle-others.test.ts and tests/ui/paint-words.test.ts alone). No file of src/ui/layouts, the kit's parts, the styles or assets-src/ui-kit.
+
+### 1. What a player meets in it
+Nothing seen changes. The menus hold less of the card: a list that scrolls, a fading row, a fill in its well and every part in a state of the styles no longer leave their textures behind once another screen stands.
+
+### 2. What was wrong, READ and MEASURED
+- READ in src/ui/paint.ts: the soft end of a cut list (class Ended, O1740, f35f29be, written by floor reader 8 on a lent head and merged into my line) and the fading row (Faded) are laid by the library's alpha mask; a fill in its well (Shaped) and a guest cut to a word (Guested) too; a part in a state is drawn through a filter (inState: a glow's colour and blur, a state's colour matrix; an icon's ink). The library draws each into textures of its pool, the thing's box in the window's pixels, each side to the next power of two or the window's own size, two a list. The pool keeps every texture given back and lets none go itself. My painter emptied it at a turn of the holding alone, and the menus are one holding.
+- MEASURED by floor reader 8 (his table of 11:36 PM, six seats): the page's own textures after every moment was shown once, sideways phone / iPad: main 56.6 / 61.8 MB; the laid head 82a27c9b 156.2 / 116.3; f35f29be alone on its line 127.4 / 116.3; with the kit's list_fade taken out, main's figure again.
+
+### 3. The cure, red first
+- 5773a918 RED: floor reader 8's test of e01c902e, plain on this tree: tests/ui/paint-idle-others.test.ts 1 failed / 3 passed.
+- 86463b36 CURE, src/ui/paint.ts alone: `spillOthers`, called by the painter at a new screen between two turns, beside `spillWords`. Where the other users' idle textures weigh more than the cap together, those the latest picture was NOT drawn through are let go; those it was drawn through stay, so a screen that changes every picture (a list that scrolls) makes none anew. Which picture a texture was last drawn through is read from the library's own stamp on the texture's source, for the ORDER alone; a test holds that stamp to the library's own writing.
+- The soft end stands as ruled. No cap, no tripwire and no check is changed.
+
+### 4. MEASURED on 86463b36 (my seat, each alone)
+- tests/ui/paint-idle-others.test.ts 9 of 9; with tests/ui/paint-words.test.ts, tests/ui/paint-ahead.test.ts and tests/no-clock.test.ts: 4 files, 27 of 27.
+- `npx tsc --noEmit` exit 0 (the one error my narrowed tree showed before was the tree's: assets-src/fx-trail/pieces/ends.json was not checked out; it is now).
+- `npm run build` exit 0.
+- THE PLAYED CHECK OF PICTURE MEMORY, tests/doorways/picture-memory-check.mjs, no --write, 11:17 to 11:47 PM MT: THE BOUND of the menus' side stands under the tripwire of 290 MB in all four windows: wide 233.4 MB, iPad 249.0 (the laid head: 296.9), upright phone 238.5, sideways phone 221.0 (the laid head: 329.5). The page's own textures with the menus shown: iPad 24.6 MB, upright 14.6, sideways 24.0, each UNDER the ledger's row of main.
+- The check's exit is 1: 123 lines PASS, 9 FAIL, none of them THE BOUND, each named in 5.
+- MEASURED by floor reader 8 on 86463b36 (11:28 PM): the page's own textures at the heaviest moment 53.3 MB (sideways) and 63.6 MB (iPad), after the last 16.6 and 24.6.
+- THE HAND'S FIRST PICTURE, tests/doorways/hand-paint-check.mjs, on the built page of 86463b36 and of f762e659 under it, each alone: THE SAME COUNTS, textures made wide 24 of 20, iPad 21 of 20, upright phone 21 of 20, sideways phone 19 of 20; the picture after it 0 of 0 in all four. So the check is RED on both (exit 1) and the cure moves none of its counts: a red of the tree (the keeper's row O2086 names it on main in the computer window at 22 of 20), named in 5.
+
+### 5. The reds, each named
+- The played check, 7 lines of the ledger's rows, whose mend by the check's own words is --write and the ledger made again (the ledger's owner's, at the landing): "the heavy ride holds no tenth of a MB more beside its land than the ledger's row says" in wide (1,055,140 B apart), iPad (383,420) and upright (498,092); "with every moment shown the page holds no tenth of a MB more in all than the ledger's row says, and makes a picture of every file the row says made" in all four windows (21 files more are made than the row names: the menus' pictures the fifth draws). UNKNOWN whether the heavy ride's three stand on the laid head too: I rode no check on a tree without the cure. The cure lets go and makes nothing.
+- The hand's first picture: red on this tree with and without the cure, the same four counts (4). Row O2086, mine, not cured here.
+- The played check, 2 lines on the iPad: the change of level by Next and by Retry "was not ridden": the judged replay la1-1-none-seed-20261202-ipad.json was made on another data set than this tree's. Of the tree, not of the cure.
+
+### 6. NOT RUN, UNKNOWN
+- NOT RUN: the whole npm test; tests/ui whole and tests/app whole; the page checks other than the two named; the played check on the cure MERGED into 82a27c9b (the merge is clean by a dry merge, tree ca7bed20; the laid head holds more cut lists than this tree).
+- UNKNOWN: the cost of a texture made anew where a screen comes back after another stood between (NOT MEASURED on a phone).
+- My check ride on 5cd29e73 for the sixth was stopped at 11:11 PM for this, a third time: 109 files green until then, none red.
+
+### 7. Picks
+- PICK: the other users' idle textures are held to the words' own cap, `IDLE_WORDS_BYTES`, the one figure the painter holds for idle textures (game-plan/STORES.md l.175 gives the filters no share of its line). UNDO: a figure of their own in the one call of `ScreenPainter.spill`.
+- PICK: a texture the library has never drawn through, or has unloaded from the card, counts as not of the latest picture and goes. UNDO: one clause of `spillOthers`.
+- The plan's line for the soft end: READ game-plan/rulings/LR489.md l.453 asks the fade for a row that scrolls sideways. For a list that scrolls up and down I found only the lead's ruling of Dec 6, 4:21 AM MT as row O1740 quotes it; no line of game-plan by a search of words, not a full read.
+- THE SMALLEST STEP if the bound does not hold on the merged tree, the lead's to rule: the soft end off in the fifth by one line of the painter, the tests that hold it marked.
+
 ## THE HEAD AFTER 6a90f24b: THE FIRST HAND'S LESSONS, THE SAVE'S STATUS ROW, AND WHAT RIDES WITH THEM (Dec 10, 2026, 5:23 PM MT, clock read)
 
 Line agent/screens-t64-slot. The head is named by mail (its sha is the commit that carries this block). The CODE head is 46b9d954; the commit over it is this report alone.

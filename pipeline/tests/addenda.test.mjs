@@ -205,3 +205,45 @@ test('addenda: node pipeline/data.mjs --check prints that line for every setting
   assert.equal(out[head], `settings of an addendum that a newer addendum set anew: ${said.length}`);
   assert.deepEqual(out.slice(head + 1, head + 1 + said.length), said.map((l) => `  ${l}`));
 });
+
+// Made-up addenda in a made-up folder: where a section opens and ends, which line a stop names, and which addendum
+// is the newer. No value of the game is typed here.
+test('addenda: on made addenda a section runs from its heading to the next heading and no further, every stop names its own line, and an addendum of no number or of the same number is not newer', () => {
+  const HEAD = 'addendum_file\theading\twhy\n';
+  const run = (files, rowsOf, plan = {}) => readAddendaSettings((p) => files[p] ?? null, 'made', plan, { path: 'made.where.tsv', text: HEAD + rowsOf.map((r) => r.join('\t') + '\n').join('') });
+  const says = (f, message) => assert.throws(f, (e) => { assert.ok(e instanceof AddendumSettingError, e.stack); assert.equal(e.message, message); return true; }, message);
+  // the heading on the file's first line; a line of the list before the heading and the lines under later headings are not read
+  const first = { 'made/003-first.md': ['## The settings', '- `made_a` = 1.5 s', 'words', '- `made_b` = 4', '## More', '- `made_c` = 5', '## Last', '- `made_d` = 6'].join('\n') };
+  const got = run(first, [['003-first.md', '## The settings', 'made']]);
+  assert.deepEqual(Object.keys(got.values), ['made_a', 'made_b']);
+  assert.deepEqual([got.provenance.made_a.line, got.provenance.made_b.line, got.count, got.files, got.setAnew], [2, 4, 2, ['made/003-first.md'], []]);
+  assert.deepEqual(got.provenance.made_b, { file: 'made/003-first.md', line: 4, source: 'addendum', ownerBy: got.provenance.made_a.ownerBy, heading: '## The settings', where: { file: 'made.where.tsv', line: 2 } });
+  const later = { 'made/003-first.md': ['# Top', '- `made_z` = 9', '## The settings', '- `made_a` = 1.5 s'].join('\n') };
+  assert.deepEqual(Object.keys(run(later, [['003-first.md', '## The settings', 'made']]).values), ['made_a']);
+  // a section that runs to the file's end, and the last section of three
+  assert.deepEqual(Object.keys(run(first, [['003-first.md', '## Last', 'made']]).values), ['made_d']);
+  assert.deepEqual(Object.keys(run(first, [['003-first.md', '## More', 'made']]).values), ['made_c']);
+  // each of the three columns alone left empty
+  says(() => run(first, [['', '## The settings', 'made']]), 'made.where.tsv line 2: three columns are needed');
+  says(() => run(first, [['003-first.md', '', 'made']]), 'made.where.tsv line 2: three columns are needed');
+  says(() => run(first, [['003-first.md', '## The settings', '']]), 'made.where.tsv line 2: three columns are needed');
+  // the line a stop names is the line of the fault, counted from one
+  const bad = (line) => ({ 'made/003-first.md': ['# Top', '', '## The settings', '', '- `made_a` = 1.5 s', line].join('\n') });
+  says(() => run(bad('- `made_b` is 4'), [['003-first.md', '## The settings', 'made']]), 'made/003-first.md line 6: the line under "## The settings" does not read as `name` = value: - `made_b` is 4');
+  says(() => run(bad('- `made_b` = 4'), [['003-first.md', '## The settings', 'made']], { made_b: {} }), 'made/003-first.md line 6: made_b is a setting of the plan already; an addendum changes no value of the plan');
+  says(() => run(bad('- `made_b` = as the painter measures'), [['003-first.md', '## The settings', 'made']]), 'made/003-first.md line 6: "as the painter measures" of made_b does not read as a value');
+  says(() => run(bad('- `made_a` = 2.5 s'), [['003-first.md', '## The settings', 'made']]), 'made/003-first.md line 6: made_a is laid by made/003-first.md line 5 already');
+  // not newer: the same number under another name; a name that opens with no number, on either side
+  const two = (a, b) => ({ [`made/${a}`]: ['## The settings', '- `made_a` = 1.5 s'].join('\n'), [`made/${b}`]: ['It sets a setting of addendum 003 anew, and of addendum null.', '## The setting', '- `made_a` = 2.5 s'].join('\n') });
+  const twice = (a, b) => run(two(a, b), [[a, '## The settings', 'made'], [b, '## The setting', 'made']]);
+  const notNewer = (a, b) => `made/${b} line 3: made_a is laid by made/${a} line 2 already; only a newer addendum sets a setting of an addendum anew, and made/${b} is not newer than made/${a}`;
+  says(() => twice('003-first.md', '003-second.md'), notNewer('003-first.md', '003-second.md'));
+  says(() => twice('003-first.md', '002-second.md'), notNewer('003-first.md', '002-second.md'));
+  says(() => twice('first.md', '004-second.md'), notNewer('first.md', '004-second.md'));
+  says(() => twice('003-first.md', 'second.md'), notNewer('003-first.md', 'second.md'));
+  // and the newer one, that names the older, sets it anew
+  const anew = twice('003-first.md', '004-second.md');
+  assert.deepEqual(anew.setAnew, [{ name: 'made_a', file: 'made/003-first.md', line: 2, by: { file: 'made/004-second.md', line: 3 } }]);
+  assert.equal(anew.values.made_a.raw, '2.5 s');
+  assert.deepEqual([anew.provenance.made_a.file, anew.provenance.made_a.line, anew.count], ['made/004-second.md', 3, 1]);
+});

@@ -1,3 +1,327 @@
+## THE CLAUSES OF src/sim/weapons/mutation.ts (BALANCE-build.md l.138 to l.200) HELD BY NO TEST OF tests/sim SEEN, EACH HELD NOW (one test file, no file of src; my pick by rule 24 (6), the lead's wb74 and wb76)
+
+Written at 05:24:12 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
+
+- THE HEAD: this commit, over 92688aac8f5fdc63d5e768dd8077645795aa7221 (the measured tree), on agent/weapons-mutation-clauses. Under it 72c1c4c8fb72a62ac9a81e1185cd5822e25f9ced (handed in wb77). It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today is NOT laid under it (the lead's disk warning; no merge asked of this seat, wb76).
+- 92688aac: tests/sim/weapons/mutation_clauses.test.ts, new, 86 tests, 1,374 lines. mutation.ts is not touched. The file's time limit is a named number of its own (`FILE_MS`, 120,000 ms); every bed is laid at view 1 by name (`BED_VIEW`); every loop has a bound.
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/mu/mut.py and cuts.py, on 72c1c4c8): 262 hand-made changes of mutation.ts l.40 to l.648, one at a time, mutation.ts put back after each.
+- Cuts 0 to 2 against 86 files (start 03:17:55) and cuts 2 to 12 against 85 files (start 03:25:08; cut 2 ran twice, green both times); cuts 13 to 261 against 39 files of tests/sim (clean: 39 files, 2,928 passed; 03:32:33 to 04:30:43).
+- 152 red, 110 green.
+- The 110 green by cut number: 2 3 4 5 6 7 8 9 13 16 18 21 24 27 28 29 31 33 37 38 42 43 49 50 51 52 53 58 59 62 67 69 74 75 77 79 83 90 91 93 96 103 104 106 108 109 111 112 113 114 117 119 121 124 127 128 129 131 132 137 138 140 142 161 162 164 167 170 172 174 175 176 177 178 179 180 182 184 185 186 187 188 189 191 195 197 199 202 206 212 219 222 224 225 229 231 238 240 241 242 243 244 247 248 252 253 254 255 258 259.
+- NOT PROBED: any cut against the 62 files outside tests/sim and the long ones of my list (whole_run, the giant's loop and the like), or against made_7e_grid.test.ts, steel_pulse_loop.test.ts, tests/sound/arms.test.ts, tests/app/card-share.test.ts, tests/ui/binders/results-line-row.test.ts, tests/world/marks/edge-fade.test.ts, tests/data/mutation-pictures.test.ts. A cut called green here may be red there. UNKNOWN.
+
+THE BITE (MEASURED, /tmp/reads/mu/e.out, 04:46:43 to 04:51:32, the 110 cuts against mutation_clauses.test.ts alone as committed at 92688aac, mutation.ts put back after each, status empty after): 98 red, 12 green (PICK AD3). A bite on the draft of 83 tests before it (c.out, 04:39:49 to 04:44:35): 97 red, 13 green; 3 tests were added (the health that is missing, l.516; the two premises of l.262) and cut 180 turned red.
+
+WHAT mutation_clauses.test.ts HOLDS (by the line of mutation.ts and of the plan; the words stand in the plan and in each test's name):
+- l.55 to l.67, BALANCE-build.md l.169, 4 tests: the premise (every weapon at every row and every fusion has a crowd budget over none); an evolved weapon at its Evolved row (l.65); a fusion at its own row by its shown name (l.56, l.63); a rank over the last rank row at the last rank row (l.65, PICK AD1).
+- l.76 to l.87, BALANCE-build.md l.169 to l.172, 4 tests: D takes the damage multiplier and the attack rate, each (l.79); D is the sum over the carried weapons (l.79); P takes f (l.84); G is the root of P between the bounds (l.86).
+- l.165 to l.189, l.220 to l.235, BALANCE-build.md l.196, 6 tests: the line's allowance takes f (l.181); the room is never under none (l.171); health the build's ledger owes already is taken from the build's room (l.181, l.228); what one line dealt is written in the build's ledger (l.181, l.188); health of none writes no row (l.186); no weapon carried writes no row (l.232, PICK AD1).
+- l.204, 1 test: a line's direct hit rolls no crit.
+- l.299 to l.331, BALANCE-build.md l.146 to l.148, 8 tests: the threshold itself and a hair under it (l.302); the Bleed lasts `status_bleed_s` (l.314); one beat a tick (l.310); stages 1 and 2 have no pulse (l.317, 2 tests); the pulse's cooldown to the tick (l.320); the pulse's radius takes G (l.326); the pulse's push takes f (l.279).
+- l.262, BALANCE-build.md l.172, l.194, 2 tests, premises of the data: a stack's slow and the status's Freeze at f of 1 do not pass `mutation_cc_cap`.
+- l.273 to l.284, BALANCE-build.md l.194, l.198, 2 tests: a push granted under a second before counts, one a whole second before does not (l.274, l.276).
+- l.370 to l.411, BALANCE-build.md l.149 to l.151, l.165, 12 tests: the threshold (l.379); a stamp each stamp time with the beat (l.381); the width times G (l.383); a piece's life to the tick (l.377, l.392); the first stamp of valid travel after a stop (l.389); no capsule across a stop (l.388); the trail's one clock (l.395, l.404); the newest piece a body is in (l.397, l.404); the cut from the spine's nearest point, with two walls (l.148); no Burn anew while standing (l.406); none on an entry inside the rearm (l.408); one on an entry past it (l.400).
+- l.428 to l.477, BALANCE-build.md l.152 to l.154, 9 tests: the gallop's threshold (l.437); the first sparks to the tick (l.439); a scan each period (l.440, l.441); a body's own rearm (l.444); one beat a scan (l.446); the sparks' circle takes G (l.444, l.451); stage 1 has no arc (l.453); the arc's radius takes G (l.457); the arc's beat at the first body struck (l.459).
+- l.297, l.479 to l.497, BALANCE-build.md l.140, l.155 to l.157, 7 tests: one breath a period (l.481); the row's angle is the whole cone (l.485); the length takes G (l.487, l.489); stages 1 and 2 have no direct Freeze (l.491, 2 tests); a helper and a child of the Fodder class are small (l.297, 2 tests).
+- l.536 to l.583, BALANCE-build.md l.158 to l.160, 9 tests: stage 1 has no wings (l.539); one sweep a period (l.541); the wing said first (l.548, PICK AD1); the box's width front to back and its reach from his body's edge (l.554, 2 tests); the nearest first (l.558); the sweep is across his way (l.558); stage 2 has no flash (l.564); a flash with no body in view says no beat (l.569).
+- l.505 to l.522, l.643, BALANCE-build.md l.160, l.200, 7 tests: Halo's health times P (l.516); every kill of a tick is paid (l.513); the rolling second of the cap (l.511, l.512, l.517); no more than the health that is missing (l.516); a rider with no health is asked none (l.508); the ledger holds what was restored (l.519); no Holy line shown, no heal (l.643).
+- l.585 to l.622, l.634 to l.641, BALANCE-build.md l.161 to l.163, 15 tests: the mark's bonus takes f (l.589); the mark lasts `status_rot_s` (l.590); one mark a rearm in touch (l.593); one beat a tick (l.595); stage 1 has no puff (l.599); the puff's cooldown (l.602); hits before the lines first acted let out none (l.639); no weapon carried, no mark (l.634, PICK AD1); stage 2 has no spread (l.609); an unrotted death spreads nothing (l.615); the range times G (l.615, PICK AD4); two Rotted deaths on a tick spread once (l.615); the spread's rearm (l.615, l.616); the spread's radius takes G about the corpse (l.618, l.620); the row's count, the nearest first (l.618).
+
+MEASURED, the whole measure ALONE on my machine (/tmp/reads/px/run3.sh on 92688aac, status empty at the start and at the end; beside it no command ran but the wait on the run's own end mark; during it I read no mail and sent none):
+- 183 files (the 182 of the measure of 619b2f3c and the one new) at `field_zoom_start` 0.75: 183 of 183, 7,257 passed, 4 expected fail, exit 0, 250.76 s (04:52:02 to 04:56:14).
+- The same 183 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back (status empty after): 183 of 183, 7,254 passed, 4 expected fail, exit 0, 251.19 s (04:56:14 to 05:00:27).
+- `npx tsc --noEmit` exit 0 (05:00:28 to 05:00:43); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (05:00:43 to 05:01:13).
+- `npx vitest run tests/sim/weapons` at 0.75: 152 of 152 files, 6,324 passed, 1 skipped, exit 0, 1,309.66 s (05:01:13 to 05:23:05). Free disk after: 1,769 MB; at this writing 1769 MB.
+- The new file alone, just before the commit: 86 of 86 at 0.75, 86 of 86 with the one line 1.00 laid and put back (about 04:45 to 04:46).
+
+NOT RUN: `npm test` whole (the lists stand for it: 183 files, not every file of tests/); the folder at 1.00; the page check; bots; any stored ride; anything on the main of today; the 12 green cuts against any file but the new one and the 39; the 110 against the files named under NOT PROBED.
+
+PICKS (named to the keeper):
+- AD1, held AS BUILT, the plan has no line: a rank over the last rank row reads the last rank row (mutation.ts l.65); with no weapon carried no ledger row is written (l.232) and the lines do nothing (l.634, `tickMutations` called by the test itself); the wing said first is the one a quarter turn on from the way forward (l.548: the order of `state.shapes` alone; a player sees nothing of it). Easiest to undo: one test each.
+- AD2, things laid by hand in a test, each said in its test: Halo's ledger row `state.build.own['mutation_holy'].heals` (l.511, l.512); `spreadAt` in `state.build.own['mutation_blight']` (l.615, l.616); the Blight line shown at its last stage on a greatsword bed, as by a second weapon carried (the unrotted death); `hpClass` of a small body; the bed's own weapon held off by `slot.own['nextAt']` laid far (the Frost and Holy beds); a rider whose heal restores half of what is asked (l.519); the knight's `prev` and place for a speed to the hair. The stages are said by name: `FIRST` and `SECOND` are the ordinals of the first two rows, `LAST` the count of the shares' rows read from the data.
+- AD3: 12 cuts have no test, each the same outcome as code and data stand (STATED, by reading): 37 (l.203) and 69 (l.313) guard each other: stage 1's `contactHp` is 0 and `strike` returns at l.203, and every other health a line strikes with is a row over 0 with P over 0; 49, 50 (l.262): `status_chill_slow_per_stack` times f and `status_freeze_s` times f never pass `mutation_cc_cap` (the 2 premise tests go red when the data makes the cap the lesser); 75 (l.314): the data's 1 is `addBleed`'s default; 112 (l.404): P is over 0 with a weapon carried (the premise of l.55); 172 (l.494): frame.ts `addChill` returns on a body frozen; 174 (l.508): with no kill the loop runs 0 times, an empty `heals` list alone is written; 185, 186 (l.530), 187 (l.532): `payHalo`'s one caller, censer.ts l.68, is a carried Holy weapon in its last form; 258 (l.642): with f of 0 no line is shown and nothing acts.
+- AD4: the test of the range times G (l.615) stands on `plague_mire` evolved, by name: the Blight weapon of the pool whose pools reach past the range times G (STATED from a probe: spiked_flail hits at 1.6 to 2.4 L alone).
+
+FAULTS OF THE GAME FOUND: none. No cure of src was owed.
+
+WHERE THE ROW STANDS: mutation.ts has a clauses test. NEXT (rule 24 (6), my own pick): shapes.ts, then frame.ts by parts, the same probe; tests alone, and a fault found is a cure of its own, red first.
+
+## THE BOUND OF tests/sim/weapons/revision.test.ts l.136, l.145 (a cure of my own test, red first) AND THE CLAUSES OF src/sim/weapons/frostfire_maelstrom.ts (BALANCE-weapons.md l.1025 to l.1036, l.1112 to l.1116, l.438, l.1239; BALANCE-build.md l.36) HELD BY NO TEST SEEN, EACH HELD NOW (two test files, no file of src; my pick by rule 24 (6), the lead's wb74 and wb76)
+
+Written at 02:58:27 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
+
+- THE HEAD: this commit, over 619b2f3c2eee24739016e2bad4eb3f93618b515b (the measured tree), on agent/weapons-maelstrom-clauses. Under it fc91b1833068de6526c735c075f7239e0c18385a (handed in wb75). It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today is NOT laid under it (the lead's disk warning; no merge asked of this seat, wb76).
+- 9b41e2e5: tests/sim/weapons/revision.test.ts, the cure. 619b2f3c: tests/sim/weapons/frostfire_maelstrom_clauses.test.ts, new, 5 tests.
+
+THE CURE OF revision.test.ts (a fault of my test, found by the weapons helper, 1:20 AM MT; no fault of the game):
+- RED FIRST (MEASURED): with stats.ts l.92 `Math.min` turned to `Math.max` by hand and the file as it stood, `timeout -k 5 100 npx vitest run tests/sim/weapons/revision.test.ts` did not end: exit 124 (01:26:40 to 01:28:20).
+- THE CURE: the loops of l.136 and l.145 take the bound of l.117 (the ticks of the level's length), a hit is asked after each (2 expects added), and the premise of l.135 is said (`derived.pickupRadius` is under the first row of `w_horn_length_L`; 1 expect added). No expect is cut or moved.
+- AFTER (MEASURED): the same cut with the cure: 1 failed, 25 passed, at the premise, 671 ms; with the premise's line taken out by hand and put back: 1 failed at the hit asked after the loop, 799 ms (the bound ends the loop). stats.ts put back (`git checkout`): 26 of 26 at 0.75 and 26 of 26 with the one line 1.00 laid and put back.
+- READ (STATED): of the other loops of tests/sim/weapons/ with no bound in the loop's own head (ring_bed.ts l.98, wall_bed.ts l.231, l.238, l.356, steel_pulse_wall.test.ts l.126, rune_stones_box.test.ts l.409, l.508, l.626, status_row.test.ts l.259), each throws at a count of ticks inside its body. No other loop without a bound seen.
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/fm/mut.py, on 9b41e2e5): 94 hand-made changes of frostfire_maelstrom.ts l.19 to l.86, one at a time, frostfire_maelstrom.ts put back after each.
+- Against 42 light files (clean: 1,407 passed; 01:31:18 to 02:07:54): 75 red, 19 green.
+- The 19 against 7 files beyond (frostfire_maelstrom.real, tests/sim/contract/world-beat-shapes, tests/world/effects/flare-flashing, whole_run, since_turn_keep, hits_before, foe_at_wall; 02:08:14 to 02:24:58; the new test file lay in the tree, not in the list): 0 red, 19 green.
+- The 19 green by cut and line of frostfire_maelstrom.ts: 20 (l.36); 23 (l.37); 24, 26 (l.48); 29, 36 (l.49); 42, 43 (l.56); 46, 47 (l.61); 54, 55, 56, 57 (l.62); 67, 68 (l.68); 81, 82 (l.79); 90 (l.86).
+- A FINDING OF THE PROBE (STATED): under cut 54 (l.62 taken out) the 42 files ran 1,406 tests, not 1,407, exit 0: one test of the list is made from the source and fell away with the line. Until this head no test asked that frostfire_maelstrom.ts gives a prop to the field at all.
+- NOT PROBED: the 19 against made_7e_grid.test.ts, made_7d_share_zero.test.ts, tests/world/effects/open.test.ts, reach.test.ts and every other heavy or outside file, so a cut called green here may be red there. UNKNOWN.
+
+THE BITE (MEASURED, /tmp/reads/fm/c.out, 02:25:42 to 02:26:28, the 19 cuts against frostfire_maelstrom_clauses.test.ts alone as committed, frostfire_maelstrom.ts put back after each, status after: the one new file): 8 red (20, 47, 54, 55, 56, 57, 68, 82), 11 green (PICK AC4). The file was green at its first run; no second bite was owed.
+
+WHAT frostfire_maelstrom_clauses.test.ts HOLDS (by the plan's file and line; the words stand in the plan):
+- The premise, 1 test: at the row's rate `f_frostfire_fire_delay_s` and `w_pyre_hit_s` end inside the period; on the bed the hold of BALANCE-build.md l.36 is over `w_pyre_radius_cap_L`; `area_mult_cap` of `f_frostfire_radius_L` is under that cap.
+- BALANCE-weapons.md l.1114, 1 test: the knight laid off his start before the attack and again after the ice ring's first tick; each ring shown is round the knight's place of that tick; an ice ring on the ticks of `w_pyre_hit_s`, a fire ring on as many (frostfire_maelstrom.ts l.35, l.61; cut 47).
+- BALANCE-weapons.md l.1115, 1 test: a body takes two area hits in one period, `f_frostfire_fire_delay_s` apart, each from the knight's place (l.68, l.79; cuts 68, 82).
+- frostfire_maelstrom.ts l.62, 1 test, as built: a prop of no size is given to the field once for each ring shown whose band holds its place, on that tick and on no other, by each of the two rings (cuts 54, 55, 56, 57).
+- BALANCE-weapons.md l.438, l.1239, 1 test, the Area laid by hand: each ring's outer edge ends at `w_pyre_radius_cap_L` and the tell's circle has that radius (l.36; cut 20).
+
+MEASURED, the whole measure ALONE on my machine (/tmp/reads/px/run3.sh on 619b2f3c, status empty at the start and at the end; beside it no command ran; during it I read 1 mail (the bosses' builder, 2:41 AM) and sent none, and read the run's own end mark):
+- 182 files (the 180 of the measure of 4cfd22d4, revision.test.ts and the one new) at `field_zoom_start` 0.75: 182 of 182, 7,171 passed, 4 expected fail, exit 0, 252.13 s (02:26:50 to 02:31:03).
+- The same 182 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back: 182 of 182, 7,168 passed, 4 expected fail, exit 0, 253.77 s (02:31:04 to 02:35:19).
+- `npx tsc --noEmit` exit 0 (02:35:20 to 02:35:35); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (02:35:35 to 02:36:02).
+- `npx vitest run tests/sim/weapons` at 0.75: 151 of 151 files, 6,238 passed, 1 skipped, exit 0, 1,275.45 s (02:36:02 to 02:57:19). Free disk after: 1,808 MB; at this writing 1808 MB.
+- The new file alone, as committed: 5 of 5 at 0.75, 5 of 5 with the one line 1.00 laid and put back (about 02:25 to 02:26).
+
+NOT RUN: `npm test` whole (the lists stand for it: 182 files, not every file of tests/); the folder at 1.00; the page check; bots; any stored ride; anything on the main of today; the 11 green cuts against any file but the new one and the 49; the 19 against the heavy files named above.
+
+PICKS (named to the keeper):
+- AC1: a prop is given to the field on each tick a ring's band holds its place, by the ice ring and by the fire ring (frostfire_maelstrom.ts l.62), held as built on a field that keeps the prop. The plan has no line. STATED by reading src/sim/field/index.ts l.1075 to l.1086: the game's own field breaks it at the first call. What a player sees: a barrel breaks as the ice ring reaches it, not at the cast. Easiest to undo: one test.
+- AC2: the test of `w_pyre_radius_cap_L` stands on an Area laid on the bed by hand, the test's nudge over the cap: no build of the data reaches the cap (held by the premise). What it holds is BALANCE-weapons.md l.438 for the fusion by l.1239.
+- AC3: the rings' place is tested with the knight laid by hand, standing, not riding (the riding knight is held for hits by frostfire_maelstrom.test.ts l.121).
+- AC4: 11 cuts have no test, each the same outcome on the data (STATED, by reading): 23 (l.37) and 29 (l.49): on the tick an attack starts `due` is not over `f.now`, and on every other tick `f.now` is under `due` (frame.ts l.168 to l.173); 24, 26 (l.48): the wind-up scaled is under the period at every rate, so the `startAt` arm is never the larger, and the first attack starts on the first tick (frame.ts l.165); 36 (l.49) and 46 (l.61): the name is the key of the shape's id alone (frame.ts l.333) and stays one a shape; 42, 43 (l.56) and 90 (l.86): l.56 and l.86 each end a ring at the same tick, either alone is enough; 67 (l.68) and 81 (l.79): a hit with no `from` is from the knight's place (frame.ts l.635).
+
+READ (STATED): the bosses' builder's mail of 2:41 AM MT: O2979 stands on his head de8389056d0ec41c04eef238419c90910e1b428e, tests/sim/weapons/unseen_ticks.test.ts l.294 and `paid` moved with my yes, my 3 lines kept by his word, 6 of 6 by his measure. Not read by me in his tree: UNKNOWN. The weapons helper's last lot (1:41 AM MT, his head 9b2ae07b): index.ts l.42 and shape_hits.ts l.70 held by his tests; no fault of the game, none of a test.
+
+FAULTS OF THE GAME FOUND: none. No cure of src was owed.
+
+WHERE THE ROW STANDS: every file of src/sim/weapons/ that is a weapon has a clauses test, mine or the helper's sweep (STATED: cinder_hatchets, fireball, frost_horn, greatsword, iron_bulwark, knight_lance, longbow, pyre_nova, rime_glaive, spiked_flail, thunder_bell, unbroken_charge, comet_flail, frostfire_maelstrom mine; the rest the helper's). NEXT (rule 24 (6), my own pick): the next open row of my unit in the keeper's list.
+
+## THE CLAUSES OF src/sim/weapons/comet_flail.ts (BALANCE-weapons.md l.1134 to l.1139; BALANCE-build.md l.36; SOUND.md l.353) HELD BY NO TEST SEEN, EACH HELD NOW (one test file, no file of src; my pick by rule 24 (6), the lead's wb74)
+
+Written at 01:24:57 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
+
+- THE HEAD: this commit, over 4cfd22d4f472c241bb29969d84b34105c93e020d (the measured tree), on agent/weapons-comet-clauses. Under it ad6f808ff1ef684fceb5d4201e75988feaabf350 (handed in wb73). It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today is NOT laid under it (the lead's disk warning).
+- 4cfd22d4: tests/sim/weapons/comet_flail_clauses.test.ts, new, 17 tests.
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/cf/mut.py, on ad6f808f): 56 hand-made changes of comet_flail.ts l.19 to l.52, one at a time, comet_flail.ts put back after each.
+- Against 37 light files (clean: 1,333 passed; 00:09:26 to 00:33:50): 43 red, 13 green.
+- The 13 against 7 files beyond (comet_flail_quiver_spots, tests/sim/contract/world-beat-shapes, tests/world/effects/flare-flashing, whole_run, since_turn_keep, hits_before, foe_at_wall; 00:34:23 to 00:50:32; the new test file lay in the tree, not in the list): 0 red, 13 green.
+- The 13 green by cut and line of comet_flail.ts: 1 (l.22); 3, 4, 5 (l.23); 7, 8 (l.24); 10 (l.25); 12 (l.28); 14 (l.29); 24 (l.38); 29 (l.39); 36 (l.47); 49 (l.52).
+- NOT PROBED: the 13 against made_7e_grid.test.ts, made_7d_share_zero.test.ts, tests/world/effects/open.test.ts, reach.test.ts and every other heavy or outside file, so a cut called green here may be red there. UNKNOWN.
+
+THE BITE (MEASURED, /tmp/reads/cf/c.out, 00:51:44 to 00:52:16, the 13 cuts against comet_flail_clauses.test.ts alone as committed, comet_flail.ts put back after each, status after: the one new file): 10 red, 3 green (12, 29, 36: PICK AB5). The file was green at its first run; no second bite was owed.
+
+WHAT comet_flail_clauses.test.ts HOLDS (by the plan's file and line; the words stand in the plan):
+- The premise, 5 tests of the data against the test's own counts: the last row of `w_flail_rot_s` is not the first in ticks, `f_comet_damage` is not `f_comet_blast_damage`, `f_comet_push_L` is under `control_push_cap_L`, `w_fireball_windup_s` is a whole count of ticks; under 3 builds a blast ends before the next circle is whole and the lone body stands past the comet; the most Area and the most Damage are over none.
+- BALANCE-weapons.md l.1136 and BALANCE-build.md l.36, 2 tests (2 builds): one circle and no other on each tick, at the chain's length under the build from the knight's place; a body on it takes the comet (comet_flail.ts l.23; cut 4).
+- BALANCE-weapons.md l.1137 and BALANCE-build.md l.36, 2 tests (2 builds): the comet's radius under the build; a body inside the reach on either side of the chain is hit, a body past it on either side on no tick (l.23; cut 5).
+- BALANCE-build.md l.36, 1 test, the window laid by hand: the comet circles at `area_local_short_side_share` of the window's short side, not at the chain under the build (l.23; cut 3).
+- BALANCE-weapons.md l.1137, 2 tests (2 builds): on the tick of the comet's first hit the body holds one Burn of the fusion, basis `f_comet_damage` under the build, for the ticks of `status_burn_s` (l.24; cuts 7, 8).
+- BALANCE-weapons.md l.1136, 1 test: on that tick one Rot of the fusion, `status_rot_damage_taken`, for the ticks of the last row of `w_flail_rot_s` (l.20 to l.22, l.25; cuts 1, 10).
+- SOUND.md l.353, 1 test: `fire` is at the knight's place, the knight and his view laid off his start (l.38; cut 24).
+- BALANCE-weapons.md l.1137 and BALANCE-build.md l.36, 2 tests (2 builds): the blast's circle has `f_comet_blast_radius_L` under the build; of two bodies laid while the ball flies, the one inside takes the area hit on the landing tick from the blast's centre, the one past it none (l.29, l.52; cut 14).
+- BALANCE-weapons.md l.1137, 1 test: the body the blast takes is asked a push of `f_comet_push_L` along the line from the blast's centre on the landing tick (l.52; cut 49).
+
+MEASURED, the whole measure ALONE on my machine (/tmp/reads/px/run3.sh on 4cfd22d4, status empty at the start and at the end; beside it no command ran; during it I read 4 mails (the keeper 12:59 AM, the bosses' builder 1:03 AM, the prober 1:17 AM, the weapons helper 1:20 AM) and sent 1 (to the bosses' builder), and read the run's own end mark):
+- 180 files (the 179 of the measure of 5a8b7a88 and the one new) at `field_zoom_start` 0.75: 180 of 180, 7,140 passed, 4 expected fail, exit 0, 260.95 s (00:52:57 to 00:57:20).
+- The same 180 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back: 180 of 180, 7,137 passed, 4 expected fail, exit 0, 255.38 s (00:57:20 to 01:01:38).
+- `npx tsc --noEmit` exit 0 (01:01:38 to 01:01:52); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (01:01:52 to 01:02:20).
+- `npx vitest run tests/sim/weapons` at 0.75: 150 of 150 files, 6,233 passed, 1 skipped, exit 0, 1,289.78 s (01:02:20 to 01:23:52). Free disk after: 1,812 MB; at this writing 1812 MB.
+- The new file alone, as committed: 17 of 17 with the one line 1.00 laid and put back, then 17 of 17 at 0.75 (about 00:52 to 00:53, after the bite). Its first run, before 2 lines were cured for `npx tsc --noEmit` (an import not read, a cast): 17 of 17 at 0.75.
+
+NOT RUN: `npm test` whole (the lists stand for it: 180 files, not every file of tests/); the folder at 1.00; the page check; bots; any stored ride; anything on the main of today; the 3 green cuts against any file but the new one and the 44; the 13 against the heavy files named above.
+
+PICKS (named to the keeper):
+- AB1: the Rot of the comet is the last row of `w_flail_rot_s` with `status_rot_damage_taken` (comet_flail.ts l.20 to l.22, that file's own PICK), held as built. BALANCE-weapons.md l.1136 names Rot and no time. What a player sees: a body the comet hits takes more damage for that time. Easiest to undo: one test.
+- AB2: the comet's Burn takes the basis of the comet's hit under the build's Damage, not the blast's (comet_flail.ts l.24), held as built under 2 builds. BALANCE-weapons.md l.1137 names Burn and no basis. Two tests.
+- AB3: the blast's push and its area hit fall on the tick the ball lands, the wind-up and the lob of the Fireball after `fire` (comet_flail.ts l.33, l.34, that file's own PICK; l.39 by the lead's NO CURE), held as built. One test each.
+- AB4: the test of the hold of BALANCE-build.md l.36 stands on a window laid by hand (on the bed the hold is over the chain under the most Area); the test of SOUND.md l.353 on the knight and the view laid off the start by hand.
+- AB5: 3 cuts have no test, each the same outcome on the data (STATED, by reading): 12 (l.28: `CLOCKWISE` is 1, src/sim/contract/ground.ts l.24, so `flailStep` is over 0); 29 (l.39: `w_fireball_windup_s` is a whole count of ticks, held by the premise test, so the two counts sum to the count of the sum); 36 (l.47: `quiverHitShare` is always written, stats.ts l.75).
+
+READ, NOT BUILT (STATED):
+- The weapons helper's mail of 1:20 AM MT (lot 5, his head 122ee083): tests/sim/weapons/revision.test.ts l.136 and l.145 are loops with no bound, and l.133 lays its body at `derived.pickupRadius`; under stats.ts l.92 `min` turned to `max` the file does not end. A FAULT OF MY TEST, not of the game. NOT CURED in this head (the measure stood on 4cfd22d4 when the mail came): the bound of l.118 is laid on both loops in the next head, red first by that cut.
+- The bosses' builder's bb30 (1:03 AM MT): by O2979 he moves one expect of tests/sim/weapons/unseen_ticks.test.ts l.294 and `paid` in his head agent/boss_builder-o2979. My yes given on 3 lines (the two deaths still compared one to the other; no credit of source 'boss' on any step and no gem of it later; no other expect moved). Not read by me in his tree: UNKNOWN until his head is measured.
+- The keeper's O3016 (rev 284): a note, nothing to build.
+
+FAULTS OF THE GAME FOUND: none. No cure was owed.
+
+NEXT (rule 24 (6), my own pick): the bound of revision.test.ts l.136, l.145; then the clauses of src/sim/weapons/frostfire_maelstrom.ts by the same probe, tests alone.
+
+## THE CLAUSES OF src/sim/weapons/unbroken_charge.ts (BALANCE-weapons.md l.1097 to l.1102, l.193, l.125, l.133, l.79; BALANCE-build.md l.35, l.36; SOUND.md l.277 to l.279, l.346) HELD BY NO TEST SEEN, EACH HELD NOW (one test file, no file of src; my pick by rule 24 (6), the lead's wb72)
+
+Written at 00:04:58 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
+
+- THE HEAD: this commit, over 5a8b7a88b60f20df970c6f2404421a656a38ec3e (the measured tree), on agent/weapons-charge-clauses. Under it 14a9ce38531f2bc9928019a987f5e8d94a1179a9 (handed in wb71). It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today is NOT laid under it (the lead's disk warning).
+- 5a8b7a88: tests/sim/weapons/unbroken_charge_clauses.test.ts, new, 37 tests.
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/uc/mut.py, on 14a9ce38): 160 hand-made changes of unbroken_charge.ts l.23 to l.159, one at a time, unbroken_charge.ts put back after each.
+- Against 35 light files (the files of tests/sim/weapons that name the weapon or ride every weapon, tests/world/effects/unbroken.test.ts, tests/data/lance-couch-in-play.test.ts; 22:10:24 to 23:09:23): 110 red, 50 green.
+- The 50 against 8 files beyond (greatsword_props, tests/sim/contract/world-beat-shapes, tests/scenes/level/lance-band-ground, tests/world/effects/flare-flashing, whole_run, since_turn_keep, hits_before, foe_at_wall; clean: 8 files, 109 passed; 23:10:10 to 23:25:41): 0 red, 50 green.
+- The 50 green by cut and line of unbroken_charge.ts: 1, 2, 3 (l.24); 15 (l.39); 21 (l.43); 27 (l.47); 29 (l.49); 34 (l.65); 37, 39 (l.68); 44 (l.73); 47 (l.77); 49, 50 (l.78); 51 (l.79); 56 (l.80); 58 (l.81); 60 (l.82); 68 (l.93); 71 (l.95); 77 (l.98); 79, 80, 82 (l.99); 83, 84, 85, 86 (l.100); 89, 90 (l.101); 91 (l.103); 97 (l.107); 103 (l.108); 105 (l.110); 110 (l.116); 118, 122 (l.129); 126, 127 (l.132); 129, 131, 132 (l.135); 133, 134 (l.136); 144 (l.142); 146 (l.144); 148, 149 (l.154); 155 (l.156); 158 (l.158).
+- NOT PROBED: the 50 against made_7e_grid.test.ts (341 s a run; it reads `f_unbroken_wave_push_L`, l.433, l.434), made_7d_share_zero.test.ts, tests/world/effects/open.test.ts, reach.test.ts and every other heavy or outside file, so a cut called green here may be red there. UNKNOWN.
+
+THE BITE (MEASURED, /tmp/reads/uc/e.out, 23:29:51 to 23:32:01, the 50 cuts against unbroken_charge_clauses.test.ts alone as committed, unbroken_charge.ts put back after each, status after: the one new file): 44 red, 6 green. (A first bite, c.out, 23:26:47 to 23:28:57: 43 red, 7 green; cut 86 of l.100 was green, a prop midway on the lane's line was added to the test of l.100, cut 86 red after, d.out.) After it the file clean and alone: 37 of 37 at 0.75 and 37 of 37 with the one line 1.00 laid and put back.
+
+WHAT unbroken_charge_clauses.test.ts HOLDS (by the plan's file and line; the words stand in the plan):
+- The premise (6 tests of the data against the test's own counts: under 3 builds the period is not under `w_lance_anim_s` or `w_lance_couched_end_s`, the couch fills inside one period, a wave ends before the next attack; the lengths' order by more than the test's nudge under 2 builds; the rate laid by hand; the turns).
+- SOUND.md l.277 to l.279, l.346, 3 tests: the place of `fire`, `land`, `couched`, `couchedThrust`, `block` is the knight's place of the beat's own tick, the knight laid off his start and riding (unbroken_charge.ts l.39, l.43, l.116, l.158).
+- BALANCE-weapons.md l.1099, l.1101, l.125 and BALANCE-build.md l.36, 13 tests: the wind-up's shape and the lane from the knight's place, the hit's `from` (l.81, l.99); the jab's lane's end and sides under 2 builds, with the round end of frame.ts inCapsule (l.79, l.80, l.99); 1 + `w_lance_jab_pierce` bodies of 1 more, the nearer first, over 3 jabs (l.99, l.101, l.103); the couched thrust's wind-up and window by `w_lance_couched_hit_from_s` and `_hit_to_s` (l.77, l.91, l.98); the armed shape along 2 ways that are not the bed's, under 2 builds (l.65, l.68); the far share's limit under 2 builds (l.95); a body at the limit itself takes the whole (l.107); the lane's props (l.100).
+- BALANCE-weapons.md l.193, 2 tests: a jab does not start the couch clock again (l.47); the couch a couched thrust starts takes the heading of that tick (l.49).
+- BALANCE-weapons.md l.1100, 5 tests: the block at the couch's last tick but one and at its tick, under 2 builds (l.154); the next block at `f_unbroken_block_every_s` less one tick and at it, under 2 builds (l.155, l.156, l.150); a turn past `w_lance_couch_turn_deg` starts the shield's clock again (l.24).
+- BALANCE-weapons.md l.1099, l.1100, l.133 and BALANCE-build.md l.36, 6 tests: the wave's two circles round the riding knight's place of each tick, their lives and radius, under 2 builds (l.117, l.129, l.135); a body inside and a body past the radius, the area hit's `from`, the push of `f_unbroken_wave_push_L` along the line from the knight, under 2 builds (l.132, l.138, l.141, l.142); the hold of BALANCE-build.md l.36 with the window laid by hand (l.129, l.132); the wave's props (l.136).
+- BALANCE-weapons.md l.79 with a rate laid by hand, 2 tests: the jab's and the couched thrust's scaled wind-up, window and hit tick (l.77, l.78, l.82, l.93, l.98).
+
+MEASURED, the whole measure ALONE on my machine (/tmp/reads/px/run3.sh on 5a8b7a88, status empty at the start and at the end; beside it nothing ran; I read one mail of the weapons helper and sent it one answer during the folder's run, and read the run's own end mark):
+- 179 files (the 178 of the measure of 79fccea7 and the one new) at `field_zoom_start` 0.75: 179 of 179, 7,123 passed, 4 expected fail, exit 0, 260.44 s (23:32:31 to 23:36:54).
+- The same 179 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back: 179 of 179, 7,120 passed, 4 expected fail, exit 0, 262.82 s (23:36:54 to 23:41:19).
+- `npx tsc --noEmit` exit 0 (23:41:19 to 23:41:34); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (23:41:35 to 23:42:01).
+- `npx vitest run tests/sim/weapons` at 0.75: 149 of 149 files, 6,216 passed, 1 skipped, exit 0, 1,296.98 s (23:42:02 to 00:03:41). Free disk after: 1,815 MB; at this writing 1815 MB.
+
+NOT RUN: `npm test` whole (the lists stand for it: 179 files, not every file of tests/); the folder at 1.00; the page check; bots; any stored ride; anything on the main of today; the 6 green cuts against any file but the new one and the 43; the 50 against the heavy files named above.
+
+PICKS (named to the keeper):
+- AA1: the far share's limit is `f_unbroken_far_past_L` times the build's Area (unbroken_charge.ts l.94, l.95, that file's own PICK), held as built under 2 builds. BALANCE-weapons.md l.1101 gives the length and names no Area. What a player sees: with Area the whole couched hit reaches farther. Easiest to undo: one test (2 builds).
+- AA2: a body whose centre is at the limit itself takes the whole couched hit (unbroken_charge.ts l.107, `>`), held as built. BALANCE-weapons.md l.1101 says "past". One test.
+- AA3: the wave's wind-up and hit span are the Bulwark's, counted from the tick of the attack's first hit, and not scaled under BALANCE-weapons.md l.79 (unbroken_charge.ts l.112, l.117, l.131, that file's own PICK), held as built at the data's rates. At the rate laid by hand a later attack's call writes `waveAt` anew before the earlier wave's span ends: NOT HELD, no build of the data reaches it (held by the premise's test under 3 builds), no test.
+- AA4: the shield's clock (unbroken_charge.ts l.17 to l.27, that file's own PICK at l.18, l.19) starts again at a turn past `w_lance_couch_turn_deg`, and neither it nor `f_unbroken_block_every_s` is shortened by Attack speed (l.150, that file's own PICK), held as built under 2 builds.
+- AA5: a prop in the lane or the wave is given to the field on each tick of the window (unbroken_charge.ts l.100, l.136), held as built on a field that keeps the prop. STATED by reading src/sim/field/index.ts l.1075 to l.1086: the game's own field breaks it at the first call. The plan has no line.
+- AA6: the 2 tests of BALANCE-weapons.md l.79 stand on a rate laid on the bed by hand; the test of the hold of BALANCE-build.md l.36 on a window laid by hand (on the bed the hold is over the radius under the most Area); the test of l.107 on the knight laid on the nought of both axes by hand.
+- AA7: 6 cuts have no test, each the same outcome on the data (STATED, by reading): 2, 3 (l.24: `ride < 0` with a couch running is only on the tick the couch began, when `couchFrom` is `f.now`); 44 (l.73: `startAt` is set on the first tick, l.41, before l.72 reads it); 103 (l.108: `w_lance_jab_pierce` is over 0 on the data); 105, 146 (l.110, l.144: `ownList` gives the stored list itself, frame.ts l.1648, laid at l.45 and l.118).
+
+READ, NOT BUILT (STATED): the weapons helper's line of 11:57 PM MT on spiked_flail.ts l.43 to l.50: `+ turn` turned to `- turn` changes nothing at one ball or two; no row of the data has three. A line no data reaches; nothing built, no test.
+
+FAULTS OF THE GAME FOUND: none. No cure was owed.
+
+NEXT (rule 24 (6), my own pick): the clauses of src/sim/weapons/comet_flail.ts by the same probe, tests alone (the rulings l.39 NO CURE and O2175 stand), then frostfire_maelstrom.ts.
+
+## THE CLAUSES OF src/sim/weapons/thunder_bell.ts (BALANCE-weapons.md l.654 to l.697, l.135, l.68, l.71, l.79, l.100 to l.105) HELD BY NO TEST SEEN, EACH HELD NOW (one test file, no file of src; my pick by rule 24 (6), the lead's yes in wb69)
+
+Written at 21:54:38 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
+
+- THE HEAD: this commit, over 79fccea73a56e1048669aa098318f4f0b69c1649 (the measured tree), on agent/weapons-bell-clauses. Under it 7530149129246d439d3be57e449113cfd37edf56 (handed in wb70). It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today is NOT laid under it (the lead's disk warning).
+- 79fccea7: tests/sim/weapons/thunder_bell_clauses.test.ts, new, 73 tests.
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/tb/mut.py, on 75301491): 119 hand-made changes of thunder_bell.ts l.35 to l.135, one at a time.
+- Against 29 light files (26 of tests/sim/weapons, tests/data/anim-scale-all-weapons.test.ts, tests/data/bell-bolt-live-time.test.ts, tests/world/effects/weapons.test.ts; clean: 29 files, 1,032 passed; 20:32:47 to 21:12:05): 82 red, 37 green.
+- The 37 green by cut and line of thunder_bell.ts: 1, 2 (l.35); 10 (l.48); 19 (l.53); 21, 22 (l.54); 33 (l.55); 35 (l.63); 36, 37 (l.65); 38 (l.66); 41 (l.68); 44, 46 (l.73); 48, 49 (l.76); 50, 52 (l.80); 58 (l.88); 65 (l.93); 71 (l.95); 73, 74, 75 (l.98); 76 (l.103); 78, 81 (l.105); 84, 85 (l.106); 89, 90, 91, 92 (l.110); 95 (l.113); 103 (l.120); 109, 111 (l.129).
+- NOT PROBED: the 37 against thunder_bell.real.test.ts, made_7d_share_zero.test.ts, tests/world/effects/open.test.ts, flare-flashing.test.ts, reach.test.ts and every other heavy or outside file, so a cut called green here may be red there. UNKNOWN.
+
+THE BITE (MEASURED, /tmp/reads/tb/c.out, 21:20:42 to 21:22:14, the 37 cuts against thunder_bell_clauses.test.ts alone, thunder_bell.ts put back after each, status after: the one new file): 26 red, 11 green. After it the file clean and alone: 73 of 73.
+
+WHAT thunder_bell_clauses.test.ts HOLDS (by the plan's file and line; the words stand in the plan):
+- The premise (4 tests of the data against the test's own counts: 6 rows, the last alone chains; the bed's view holds the whole of `aim_reach_nearest_L`; the rate laid by hand; Quiver's extra bolts over `quiver_extra_same_target_cap`).
+- Per row (6 rows), BALANCE-weapons.md l.658, l.68, l.135, l.669, l.682, SOUND.md l.309: the aim from the knight's own place with the knight laid off the field's start, the beat `land` once at the first bolt's place (thunder_bell.ts l.35, l.48); one circle per bolt under 2 builds (l.105); the slot's `bolts` (l.129); a prop inside and a prop past a strike circle (l.106); the order of the hits inside one circle, as built (l.107 to l.110); BALANCE-build.md l.24 over 3 peals (l.54, l.98, l.113).
+- Per row, BALANCE-weapons.md l.71 with the view laid off the knight by hand: 2 tests (thunder_bell.ts l.88, l.35).
+- Per row, BALANCE-weapons.md l.79 with a rate laid by hand: 1 test (thunder_bell.ts l.93, l.95).
+- The Evolved row, BALANCE-weapons.md l.100 to l.105, l.667, l.670, l.671: the jump on a body laid after the landing under 2 builds (thunder_bell.ts l.55, l.73, l.76); the jump measured from the moved body (l.65); from where the bolt struck when its body is gone (l.64, l.65); no return to a body at 0 health not yet gone (l.63); a body past the view takes no bolt and every jump, as built (l.66); the return is the share of the bolt's hit on its own body, over 2 peals (l.120).
+- The Evolved row at the rate laid by hand, BALANCE-weapons.md l.79, l.102, l.135: the jump's gap not scaled, as built (thunder_bell.ts l.45, l.129); no hit on the tick after the circle ended (l.103).
+
+MEASURED, the whole measure ALONE on my machine (/tmp/reads/px/run3.sh on 79fccea7, status empty at the start and at the end; no mail read or sent; beside it only two reads of the clock and of the tails of its own logs, at 21:39:44 and 21:52:03):
+- 178 files (the 177 of the measure of 2c7d24d4 and the one new) at `field_zoom_start` 0.75: 178 of 178, 7,086 passed, 4 expected fail, exit 0, 253.27 s (21:22:48 to 21:27:03). In it: thunder_bell_clauses.test.ts 73 of 73.
+- The same 178 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back: 178 of 178, 7,083 passed, 4 expected fail, exit 0, 257.87 s (21:27:03 to 21:31:23). In it: 73 of 73.
+- `npx tsc --noEmit` exit 0, no output (21:31:24 to 21:31:38); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (21:31:38 to 21:32:10).
+- `npx vitest run tests/sim/weapons` at 0.75: 148 of 148 files, 6,179 passed, 1 skipped, exit 0, 1,277.33 s (21:32:11 to 21:53:30). Free disk after: 1,825 MB; at this writing 1825 MB.
+
+NOT RUN: `npm test` whole (the lists stand for it: 178 files, not every file of tests/); the folder at 1.00; the page check; bots; any stored ride; anything on the main of today; anything on the contract builder's 7e58bfda or a3fee2f4; the 11 green cuts against any file but the new one and the 29.
+
+PICKS (named to the keeper):
+- Z1: the order of the hits inside one strike circle is held as built (thunder_bell.ts l.107 to l.110: the bolt's own body first, then the nearer to the circle's centre, then the older). BALANCE-weapons.md l.669 names no order. Easiest to undo: one test per row.
+- Z2: a jump reads every body of the field, in the view or not (thunder_bell.ts l.66), held as built. BALANCE-weapons.md l.71 speaks of a target, l.101 of "the nearest body in its reach"; the built reading is l.101's. What a player sees: a jump may strike a body up to `w_bell_chain_range_L_evolved` from a body in aim, so past the view plus the margin by less than that length. Easiest to undo: one test.
+- Z3: a jump is a direct hit from the place of the bolt's body as it stands, and lays the row's Shock (thunder_bell.ts l.71 to l.76, two PICKs of that file), held as built with `from` and the Shock on the hit.
+- Z4: the jump's gap is not scaled under BALANCE-weapons.md l.79 (thunder_bell.ts l.45, l.55), held as built. l.79 names the attack's timings; l.102 gives the gap as a time of the chain. Stands on the rate laid by hand alone.
+- Z5: the tests of BALANCE-weapons.md l.79 and 2 of the chain stand on a rate laid on the bed by hand; no build of the data reaches it on this weapon (held by the premise's test: the least period of the data's builds is over `w_bell_anim_s`). The tests of l.71 stand on a view laid off the knight by hand: on the bed the view plus the margin holds the whole reach (held by the premise's test at 0.75 and at 1.00).
+- Z6: 11 cuts have no test, each the same outcome on every row of the data (STATED, by reading): 19 (l.53, `first` starts at -1 or 0: read at l.80 and l.120 alone, after the bolt's hit set it); 21 (l.54, the absent `quiverHitShare`: always present, stats.ts l.75); 41 (l.68, `taken` after the one jump: a bolt jumps once); 44 (l.73, `b.share` is 1 where a jump can be: a Quiver bolt does not jump, l.41); 49 (l.76, `b.shock` on the chaining row is never 0); 50, 52 (l.80, `b.first`: a chaining bolt whose body still stands hit it on the tick it landed, and l.120 took the amount sent, frame.ts l.813, over 0); 65 (l.93, `startAt`: `landed` is set false by l.89 alone, on the tick `cycle` starts an attack and sets `startAt`); 74, 75 (l.98, the list `quiver` kept one peal longer or shorter: read by l.113 for the present peal alone); 90 (l.110, the first term of the order: the bolt's own body is at the circle's centre, so it is nearest too).
+
+FAULTS OF THE GAME FOUND: none. No cure was owed.
+
+NEXT (rule 24 (6), my own pick): the clauses of src/sim/weapons/frost_horn.ts by the same probe, tests alone.
+
+## THE CLAUSES OF src/sim/weapons/iron_bulwark.ts (BALANCE-weapons.md l.557 to l.602) HELD BY NO TEST OF tests/sim/weapons, EACH HELD NOW; AND O2910 (PICK X3, longbow.ts l.120) LAID (two test files, no file of src; my pick by rule 24 (6))
+
+Written at 20:30:06 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
+
+- THE HEAD: this commit, over 2c7d24d4ad08f3d14d07f77882fc9da0b30a4205 (the measured tree), on agent/weapons-bulwark-clauses. It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today is NOT laid under it (the lead's disk warning).
+- 52343e6637a8fe29535d60293d42431c1eef58b2 (floor reader 10's, one commit over my 307a1e5b, taken by fast-forward): tests/sim/weapons/longbow_chill_note.test.ts, new, 5 tests. It holds PICK X3 (longbow.ts l.120), the keeper's row O2910. PICK X3 is no longer "NO TEST".
+- 2c7d24d4: tests/sim/weapons/iron_bulwark_clauses.test.ts, new, 117 tests.
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/ib/mut.py, on 307a1e5b): 95 hand-made changes of iron_bulwark.ts l.25 to l.132, one at a time.
+- Against 24 light files of tests/sim/weapons (18:42:36 to 19:11:20): 69 red, 26 green.
+- The 26 against 5 files beyond (iron_bulwark.real.test.ts, tests/data/anim-scale-all-weapons.test.ts, made_7d_share_zero.test.ts, tests/world/effects/weapons, reach; 19:18:31 to 19:55:23): 5 red (cuts 14, 15, 16, 18 by tests/data/anim-scale-all-weapons.test.ts; cut 55 by iron_bulwark.real.test.ts), 21 green.
+- The 21 green, by line of iron_bulwark.ts: l.28 (the beat `ready`, its place), l.35 (Math.max), l.66 (the tell: centre, name), l.69 (2 cuts), l.74 (Math.min), l.77 (the wave: r, centre, name), l.78 (props: the front), l.83 (`from`), l.84 (the push's `from`), l.90, l.96 (`evolved`, 2 cuts), l.116 (the gap, 2 cuts), l.117 (the recharge's periodS), l.118, l.126 (the pulse's periodS).
+- NOT PROBED: 24 heavy and outside files (one clean run of them is 392 s: 24 files, 1,307 passed), so a cut called green here may be red there. UNKNOWN.
+
+THE BITE (MEASURED, /tmp/reads/ib/c.out, 19:56:19 to 19:57:26, the 26 cuts against iron_bulwark_clauses.test.ts alone): 21 red, 5 green. With the 5 red of the 5 files beyond, 16 of the 21 green cuts are red now.
+
+WHAT iron_bulwark_clauses.test.ts HOLDS (by the plan's file and line; the words stand in the plan):
+- The premise (3 tests of the data against the test's own counts).
+- Per row (6 rows), BALANCE-weapons.md l.133, l.586, l.74, l.85, BALANCE-build.md l.35, l.36: the lives of the tell and of the wave; the centre on the moving knight each tick; the front as built (iron_bulwark.ts l.70 to l.75); the ids; a hit on the tick the front reaches a body, `kind` area, `from`, the push from the knight; a prop inside the front given to the field; the slot's list `waves`.
+- BALANCE-weapons.md l.576 against l.572, as built, on every row: a block one tick after a pulse gives 2 tells and then 2 waves at once.
+- BALANCE-weapons.md l.79 with a rate laid by hand: the premise, the lives, the hits, and the guard of iron_bulwark.ts l.69 with the rate laid mid-wave.
+- BALANCE-weapons.md l.572, l.573, l.586, SOUND.md l.299 to l.301: the block for 4 classes and a boss's id; `charges` and `blocks` at once; the beats `block` and `fire` at the knight; nextAt and the recharge under no build and under Speed; the beat `ready` once, on its tick, at the knight; the gap's ticks (Evolved alone).
+- BALANCE-weapons.md l.586, BALANCE-build.md l.36: Damage and Area move what the plan says; Quiver, Fletching and Reliquary move nothing.
+
+MEASURED, the whole measure ALONE on my machine (/tmp/reads/px/run3.sh on 2c7d24d4, status empty at the start and at the end; no mail read or sent, no command run beside it but two reads of its own time file and `ps`):
+- 177 files (the 175 of the measure of O2900 and the two new) at `field_zoom_start` 0.75: 177 of 177, 7,013 passed, 4 expected fail, exit 0, 261.16 s (19:58:15 to 20:02:37). In it: iron_bulwark_clauses.test.ts 117 of 117, longbow_chill_note.test.ts 5 of 5.
+- The same 177 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back: 177 of 177, 7,010 passed, 4 expected fail, exit 0, 257.00 s (20:02:38 to 20:06:57). In it: 117 of 117 and 5 of 5.
+- `npx tsc --noEmit` exit 0, no output (20:06:57 to 20:07:12); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (20:07:12 to 20:07:41).
+- `npx vitest run tests/sim/weapons` at 0.75: 147 of 147 files, 6,106 passed, 1 skipped, exit 0, 1,271.70 s (20:07:41 to 20:28:55). Free disk after: 1,832 MB.
+- O2910's own bite, by me (about 19:58, longbow.ts l.120 cut, floor reader 10's cut 80): longbow_chill_note.test.ts 2 failed, 3 passed of 5; clean 5 of 5. His figures (5 of 5 at 0.75 and 1.00; 2 failed of 5) agree.
+
+NOT RUN: `npm test` whole (the lists stand for it: 177 files, not every file of tests/); the folder at 1.00; the page check; bots; any stored ride; anything on the main of today; anything on the contract builder's 7e58bfda or a3fee2f4.
+
+PICKS (named to the keeper):
+- Y1, A FAULT OF THE PLAN, held as built: BALANCE-weapons.md l.576 counts 1 wave alive on a row of 1 charge and 2 on Evolved; by l.572 a block sends its wave at once, so a block inside a pulse's wave gives 2 at once on every row (iron_bulwark.ts l.90, l.126). The test holds 2 on all 6 rows. Easiest to undo: one test per row. What a player sees is the same either way; l.576 is a count for the budget of bodies.
+- Y2: the front of the wave is held as built (iron_bulwark.ts l.70 to l.75, a PICK of that file: even growth from `w_bulwark_wave_from_L`, on the row's radius on the span's last tick).
+- Y3: the tests of BALANCE-weapons.md l.79 and of iron_bulwark.ts l.69 stand on a rate laid on the bed by hand; no build of the data reaches it on this weapon (STATED: the least period of the data is over `w_bulwark_anim_s`).
+- Y4: 5 cuts have no test, each the same outcome on every row of the data: cut 7 (l.35, Math.max), cut 38 (l.74, Math.min; held as a premise), cut 58 (l.83, an absent `from` reads the knight's place, frame.ts l.635), cuts 69 and 70 (l.96, `f.evolved`, read by spiked_flail.ts alone).
+
+FAULTS OF THE GAME FOUND: none. No cure was owed.
+
+OTHER HANDS ON MY FOLDER, noted:
+- The contract builder, by the lead's ruling ct81, turned one test of tests/sim/weapons/committed_word.test.ts in a3fee2f483aab089410d15a8154a53b6ad046d81 (a giant and a boss the fight says is not committed, under a hazard of its own in its tell: the hard-body slow, no hold); frame.ts untouched. His measure (STATED): committed_word 11 of 11, rot_door 14, lr67_real_fight 4, made_7e_hard_slow 7. His joined head 7e58bfdabedf22683ed506449f6a508eaa8df707 holds my 0fb756f0. Neither is on this line.
+- The weapons' helper (8:28 PM MT): his sweep of rune_stones.ts, storm_falcons.ts, iron_snares.ts, the_wild_hunt.ts is done at 1ecd22fcd0d88769764ca4a32ce9aa6502dc6fb2 (tests/sim/weapons-sweep/ alone): 15 lines held, no fault of the game found (STATED, his).
+
+WHAT A PLAYER SEES: nothing new. Two test files.
+
+## ct77 (3) AND O2883: `freeze` OF frame.ts ASKS THE FIGHT WHETHER A HARD BODY IS COMMITTED; THE DOOR `rot` (two cures, a failing test first each; a line of my own over the contract builder's head)
+
+Written at 18:38:41 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED by my two commits. The orders: the contract builder's mail of 5:49 PM MT (the lead's ruling ct77 (3) of 5:43 PM MT, "A WINDUP IS COMMITTED under LR67"; "Lay your side on a line of your own over my head, your failing test first, and mail me the sha"; "ALSO ... the door `WeaponsModule.rot?` ... your rotOn is its reading") and the lead's wb68 (2) of 6:00 PM MT ("NO DRAW: your stand-in stands, said as you say it").
+
+- THE HEAD: 0fb756f0b01b32a11585c0a9a87f7912bba143dc on agent/weapons-committed-word, 2 commits over the contract builder's 04b2966ab328111673107f7d5c3228827aa2c739 (MEASURED by GitHub's compare: 2 ahead, 0 behind, 5 files). It is NOT on my line (51557190): it holds none of my heads not yet landed.
+- 3900a52fc6af5ec8f62b8bd74e3d4d8e2f85b73c: src/sim/weapons/frame.ts (`freeze` asks `committedNow(f.state, f.ctx, e)` of src/sim/contract/state.ts; the frame's own `committed`, l.1183, is out), tests/sim/weapons/committed_word.test.ts (new, 11 tests), tests/sim/weapons/made_7e_hard_slow.test.ts (l.62, a comment alone; no expect moved).
+- 0fb756f0: src/sim/weapons/index.ts (the door `rot`: `rotOn` of frame.ts l.1105 for a body in the list and not gone, else 0), tests/sim/weapons/rot_door.test.ts (new, 14 tests).
+
+HOW THE HEAD WAS MADE, AND WHAT THAT MEANS FOR THE MEASURE. A checkout of 04b2966a would draw 1,096 blobs my clone does not hold, up to 385 MB by GitHub's sizes (MEASURED by names and by GitHub's tree sizes), and leave about 1,490 MB free, under the lead's line of 1,600. So: his three files of src/sim/contract/ (modules.ts 7eceb652, state.ts f9619583, types.ts 91aa1858) were read from GitHub with no pack and laid over my tree 51557190 uncommitted; the tests and the cures were written and measured there; the two commits were made with no checkout (`git read-tree 04b2966a` into an index of its own, my 5 blobs laid in, `git write-tree --missing-ok`, `git commit-tree`). MEASURED after the run: each of the 8 files (my 5 and his 3) has in my tree the blob it has at 0fb756f0. THE HANDED SHA ITSELF IS NOT CHECKED OUT AND NOT MEASURED: its tree differs from the measured tree in the files of 04b2966a that are not these 8 (in src/sim: 28 of boss, 12 of enemies, 2 of director, 1 of rider, 1 of field, the contract's README). The measure on the real tree is the contract builder's at his join and the landing builder's at the lay (wb68).
+
+RED FIRST (MEASURED, each file alone, on my tree with his contract laid over and the cure not yet written):
+- tests/sim/weapons/committed_word.test.ts: 8 failed, 3 passed of 11 (17:57 MT, /tmp/reads/cw/red.committed.log). After the cure: 11 of 11.
+- tests/sim/weapons/rot_door.test.ts: 14 failed of 14 (/tmp/reads/cw/red.rot.log; "the door WeaponsModule.rot: expected 'undefined' to be 'function'"). After the door: 14 of 14.
+
+WHAT THE TESTS HOLD:
+- committed_word.test.ts, for a giant and for a boss (5 each) and a plain body (1): the fight's yes with no hazard of the body's own gives `hard_body_control_slow` for ticks(`status_freeze_s` x `boss_freeze_resistance`), no `frozenUntil`, `stunUntil` unmoved, the immunity; the fight's no under a hazard of its own in its tell gives the hold; the door answering undefined, and a module with no door, give the reading of the hazards as before; two bodies are each asked by their own id on this tick; a plain body the fight says yes of is held for the whole `status_freeze_s`.
+- rot_door.test.ts: 0 with no Rot; `status_rot_damage_taken` under the normal mark; `w_flail_rot_bonus_evolved` under both marks in either order (the larger, not the sum); a mark answers to its last tick and no longer; 0 for a body gone and for an id of no body; the body asked of and no other; asked twice the same, with the state's hash, the events and the streams unmoved; after spiked_flail.ts's own hit, per row (6), the row's bonus.
+
+THE BITE (MEASURED, 18:00 MT, /tmp/reads/cw/bite.py, the two files against 7 cuts of the cures and of `rotOn`): 7 red of 7 (frame.ts l.1200 back to the hazards alone, 8 failed of 25; `hardBody(e) && ` out, 1; index.ts `!e.gone` out, 1; the door's two arms turned, 13; `rotOn` `>` to `>=`, 1; the sum for the strongest, 3; the expiry out, 1).
+
+MEASURED, the whole measure ALONE on my machine (/tmp/reads/px/run3.sh; no mail read or sent in that time), on the tree 51557190 with the 8 files laid over (status in /tmp/reads/px/run.times):
+- 177 files (the 175 of the last measure and the two new) at `field_zoom_start` 0.75: 177 of 177, 6,916 passed, 4 expected fail, exit 0, 266.61 s (18:04:52 to 18:09:21).
+- The same 177 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back: 177 of 177, 6,913 passed, 4 expected fail, exit 0, 255.84 s (18:09:21 to 18:13:39).
+- `npx tsc --noEmit` exit 0 (18:13:40 to 18:14:00); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (18:14:01 to 18:14:30).
+- `npx vitest run tests/sim/weapons` at 0.75: 147 of 147 files, 6,009 passed, 1 skipped, exit 0, 1,265.22 s (18:14:31 to 18:35:38). Free disk after: 1,853 MB.
+
+NOT RUN: anything on the tree of 0fb756f0 itself. So UNKNOWN there: tests/sim/weapons/lr67_real_fight.test.ts and tests/sim/weapons/made_7e_hard_slow.test.ts (both ride the real giant; in my tree the boss module holds no door `committed`, so they read the hazards; over 04b2966a they meet the fight's own word, in the states 'rest', 'tell' and walking); the stage tests/sim/integration/freeze-windup-ride.test.ts; `npm test` whole; the folder at 1.00; the page check; bots; any stored ride. If one of the two files of my folder goes red on the real tree, that red is a finding for me, not an expect to cut.
+
+STORED RIDES: by my two commits on a tree whose boss module holds no door, none moves (STATED: `committedNow` with no door is the frame's reading before, word for word; `rot` is a read no rule of my tree asks). Over 04b2966a, where the fights answer the door, a ride that meets a weapon's Freeze on a hard body in a windup moves (the contract builder's words); which, UNKNOWN.
+
+NOT TOUCHED: `freezeFrom` (the Stillwater Phial's Freeze, the door `weapons.freeze`): a hard body takes `phial_hard_body_slow` from it, committed or not, as before. `root` on a hard body: as before. `hardBody` (a giant, a boss, a part of the boss's; a lord is form 'boss'): as before.
+
+PICKS: none of the game. Of the method: the commits made without a checkout, named above.
+
+WHAT A PLAYER SEES (once the fights answer the door, over 04b2966a): a Freeze of a weapon (frost_horn.ts evolved, longbow.ts evolved, the last stack of Chill) that lands on a giant, a boss or a lord while it winds up no longer stops it mid-windup: the body is slowed by `hard_body_control_slow` for the resisted length, its windup and strike come as told, and it cannot be frozen again until the immunity ends. At rest, walking or recovering it is frozen as before. Of the door `rot` a player sees nothing until the field asks it (O2883: a Powder Keg's hit on a body under Rot).
+
+A FAULT OF MINE, said here: two stamps of this turn were typed and not read from the clock. My line to the helper said "5:55 PM MT" and wb67 said "6:03 PM MT (clock read)"; both were sent between the clock reads 17:52:11 and 17:56:27. The other stamps of this record are clock reads.
+
 ## O2900: THE LINES OF src/sim/weapons/longbow.ts HELD BY NO TEST OF tests/sim/weapons, EACH HELD NOW (a test file alone; my pick by rule 24 (6), the lead's yes of wb65)
 
 Written at 17:51:51 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES by this head (no file of src/). The keeper's row: O2900 of his rev 266 (STATED by his mail of 5:47 PM).

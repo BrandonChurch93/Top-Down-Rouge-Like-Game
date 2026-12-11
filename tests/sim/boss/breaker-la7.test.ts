@@ -15,6 +15,11 @@ import type { Barrier, BarrierWhat, Hazard, HazardShape, LevelId, SimEvent, Vec 
 import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, laneOf, momentOf, moments, own, planNumber, radians, rideTo, tick, tickWithHits, until, untilPhase, untold } from './helpers';
 import type { BossFixture } from './helpers';
 
+// toBeCloseTo's second number is a count of digits after the point, not a length. It was handed NEAR (a
+// length, a thousandth), which is no digit at all and let a half length pass (found by the sweep of the
+// lead's sb33, Dec 10, 2026). The count that says what NEAR says as a length: three digits.
+const CLOSE = 3;
+
 const SIGN = standingStone();
 const LAND = SIGN.land;
 
@@ -39,15 +44,6 @@ function s(f: BossFixture) {
 
 /** T49: the standing stone's word of the contract's closed list (types.ts, BARRIER_WHATS); tsc holds the name. */
 const STONE: BarrierWhat = 'stone';
-
-/**
- * Two lengths are one length: no farther apart than NEAR. (Not `toBeCloseTo(want, NEAR)`: its second word is
- * a count of digits, and NEAR, a length, read as one let two lengths half an L apart pass. FOUND by the Land 8
- * builder, Dec 10, 2026; the keeper's row O2712. The same helper as tests/sim/boss/breaker-la8.test.ts.)
- */
-function near(got: number, want: number): void {
-  expect(Math.abs(got - want)).toBeLessThan(NEAR);
-}
 
 function barriers(f: BossFixture): Barrier[] {
   return f.state.field.barriers ?? [];
@@ -238,8 +234,8 @@ describe('Standing Stone: the stone the Smash plants (l.48, l.53)', () => {
     expect(Math.hypot(mark.x - ring.x, mark.y - ring.y) + half(f)).toBeGreaterThan(ring.r);
     untilPhase(f, 'strike', 'smash');
     const st = stone(f).shape;
-    near(Math.hypot(st.x - ring.x, st.y - ring.y) + half(f), ring.r);
-    near(st.y, ring.y);
+    expect(Math.hypot(st.x - ring.x, st.y - ring.y) + half(f)).toBeCloseTo(ring.r, CLOSE);
+    expect(st.y).toBeCloseTo(ring.y, CLOSE);
   });
 
   it('a knight who stands where it is driven in passes it until he is clear of it', () => {
@@ -290,8 +286,8 @@ describe('Standing Stone: the second Charge that runs in the Smash\'s place (l.4
     }, 'the Charge\'s recovery');
     const b = stone(f);
     expect(b.shape.kind).toBe('circle');
-    near(b.shape.x, end.x1);
-    near(b.shape.y, end.y1);
+    expect(b.shape.x).toBeCloseTo(end.x1, CLOSE);
+    expect(b.shape.y).toBeCloseTo(end.y1, CLOSE);
     expect(b.shape.r).toBe(half(f));
     // The Boggart's front is at the lane's end: its body is in the stone, and it passes its own stone.
     const body = bossBody(f);
@@ -376,13 +372,13 @@ describe('Standing Stone: the Twin Charge of the stronger form (l.50)', () => {
     const body = bossBody(f);
     // The lane is told up to where the Boggart's body meets the stone.
     expect(own(f).lane).toBeLessThan(open.lane);
-    near(own(f).lane, st.x - half(f) - body.radius - body.pos.x);
+    expect(own(f).lane).toBeCloseTo(st.x - half(f) - body.radius - body.pos.x, CLOSE);
     expect(own(f).toWall).toBe(false);
     until(f, () => own(f).phase !== 'tell' && own(f).phase !== 'strike' || own(f).run === 1, 'the end of the first run');
     // No Wall Stun: the first run ended and the Twin goes on.
     expect(own(f).phase).not.toBe('wallStun');
     expect(f.state.boss!.open).toBe(false);
-    near(solidGap(st, body.pos.x, body.pos.y, body.radius), 0);
+    expect(solidGap(st, body.pos.x, body.pos.y, body.radius)).toBeCloseTo(0, CLOSE);
     expect(stone(f).shape).toEqual(st);
   });
 
@@ -398,12 +394,12 @@ describe('Standing Stone: the Twin Charge of the stronger form (l.50)', () => {
     expect(own(f).run).toBe(1);
     expect(own(f).phase).toBe('tell');
     const stop = { ...body.pos };
-    near(solidGap(st, stop.x, stop.y, body.radius), 0);
+    expect(solidGap(st, stop.x, stop.y, body.radius)).toBeCloseTo(0, CLOSE);
     const mark = laneOf(hazard(f));
     // From the Boggart's front where it stopped, along its aim at him.
     const aim = Math.atan2(f.state.rider.pos.y - stop.y, f.state.rider.pos.x - stop.x);
-    near(mark.x0, stop.x + Math.cos(aim) * f.data.number('enemy_boss_hurt_radius_L'));
-    near(mark.y0, stop.y + Math.sin(aim) * f.data.number('enemy_boss_hurt_radius_L'));
+    expect(mark.x0).toBeCloseTo(stop.x + Math.cos(aim) * f.data.number('enemy_boss_hurt_radius_L'), CLOSE);
+    expect(mark.y0).toBeCloseTo(stop.y + Math.sin(aim) * f.data.number('enemy_boss_hurt_radius_L'), CLOSE);
   });
 });
 

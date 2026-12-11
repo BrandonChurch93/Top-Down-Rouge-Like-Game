@@ -18,6 +18,7 @@ import { factsOf } from '../../src/sim/weapons/recipes';
 import { each, named } from '../../src/ui/bind';
 import { armouryMoment, entries, sectionOf, show, shownView } from '../../src/ui/binders/codex_armoury';
 import type { ArmouryView } from '../../src/ui/binders/codex_armoury';
+import { PANE } from '../../src/ui/binders/hand-detail';
 import { bind } from '../../src/ui/binders/level_up';
 import type { RunUi } from '../../src/ui/flow';
 import type { LayoutElement } from '../../src/ui/layouts';
@@ -109,13 +110,18 @@ describe('the element a page says of a weapon is the rules\'', () => {
     const files = carried(PROMPT);
     const handOf = (state: State): HandOverlay => state.run.overlay as HandOverlay;
     const cut = (elements: LayoutElement[]): number => elements.map((el) => el.dim).lastIndexOf(PANEL_DIM);
-    /** The prompt of a file bound over a hand: its cards behind the panel as they show, and the panel. */
+    /**
+     * The prompt of a file bound over a hand: its cards behind the panel as they show, and the panel. The whole
+     * choice a file lays beside its list (`PANE` of src/ui/binders/hand-detail.ts, rows O2768 and O2804) says a
+     * card of the hand again and is no card of the hand's count: it is left out here, and its element is held
+     * by tests/app/banish-pill-element.test.ts.
+     */
     const prompt = (file: (typeof files)[number], state: State): { cards: LayoutElement[]; panel: LayoutElement[] } => {
       const elements = structuredClone(file.file.elements);
       bind(elements, { screen: PROMPT, state, ui, file: file.file });
       const at = cut(elements);
       expect([file.name, at > NONE]).toEqual([file.name, true]);
-      return { cards: elements.slice(NONE, at).filter((el) => isCard(el) && shown(el)), panel: elements.slice(at) };
+      return { cards: elements.slice(NONE, at).filter((el) => isCard(el) && el.name !== PANE && shown(el)), panel: elements.slice(at) };
     };
 
     beforeAll(async () => {

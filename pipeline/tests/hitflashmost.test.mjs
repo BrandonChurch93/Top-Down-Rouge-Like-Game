@@ -77,3 +77,20 @@ test('hitFlashMostPerS: the reader stops by name', () => {
   stops((a) => ({ ...a, linesOf: (f) => linesOf(f).map((l, i) => (f === p.file && i === p.line - 1 ? l.replace(aNone[2], 'a change') : l)) }), /no longer says/);
   stops(editRow(aNone[0], (c) => [c[0], c[1], c[2] + ' 3', c[3]]), /hold a figure/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('hitFlashMostPerS: a setting of another kind, of no word, of no place in the record or of a start its row does not give, a number with no place, a number without end, each by its own name; a count of none in a second is read', () => {
+  const setting = view.ofSetting, sv = settings[setting];
+  const withSetting = (s) => (a) => ({ ...a, settings: { ...a.settings, [setting]: s } });
+  stops(withSetting({ ...sv, kind: 'number' }), /is no setting of the data that holds a word/);
+  stops(withSetting({ ...sv, value: view.order.length }), /is no setting of the data that holds a word/);
+  stops((a) => ({ ...a, settingsProv: { ...a.settingsProv, [setting]: undefined } }), /is no setting of the data that holds a word/);
+  stops(withSetting({ ...sv, value: 'a_word_of_no_row' }), /does not give its start "a_word_of_no_row" in code marks/);
+  const aNumber = whereRows().find((c) => c[0] !== 'setting' && c[1] === 'number'), of = aNumber[2];
+  stops((a) => ({ ...a, proseProv: { ...a.proseProv, [of]: undefined } }), /no number of the plan's words has the name/);
+  stops((a) => ({ ...a, prose: { ...a.prose, [of]: undefined } }), /no number of the plan's words has the name/);
+  stops((a) => ({ ...a, prose: { ...a.prose, [of]: { ...a.prose[of], value: Infinity } } }), /holds no one number/);
+  const none = view.perS[view.order.find((w) => prov.words[w].prose === undefined)];
+  const least = run((a) => ({ ...a, prose: { ...a.prose, [of]: { ...a.prose[of], value: none } } })).value;
+  assert.equal(least.perS[aNumber[0]], none);
+});
