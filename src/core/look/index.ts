@@ -1,0 +1,98 @@
+// THE LOOK SETTINGS OF THE LIGHT AND THE GRADE, a land at a time (seat Q5, piece P6 of work/SAMPLE-MAP.md, section
+// 1.9; the lead's fb38 of Dec 10, 2026, 4:40 PM MT: "in src/core/look/ (the look settings, one owner at a time:
+// you)"). kit/03-METHOD.md l.152: "The values of the light are the quality team's look settings and are tuned on
+// the look sample." kit/04-LOOK.md, section 3: "A key light direction, a colour temperature, a fill and a rim are
+// UNKNOWN: no plan file states them. The Builder reads them from the approved land pictures at the look sample,
+// sets one light preset for each land, and logs each".
+//
+// EVERY VALUE HERE IS A WORKING PICK, NOT A NUMBER OF THE GAME: nothing of the rules reads this file, and no value
+// of it is called finished before Brandon has approved the look sample (the guard of fb8). Each is read from a
+// picture or a file named beside it; the reading itself is tests/world/light/dev/read-land.py and its record
+// tests/world/light/proof/. To undo a land: its line of PRESETS (a land without one is not lit at all).
+//
+// It reads no clock, no random number and no state: plain values.
+
+/** A colour as three shares of one, red, green, blue, in the colour space of the pictures themselves. */
+export type Rgb = readonly [number, number, number];
+
+/** A kind of light a thing of the field gives. */
+export interface LightOf {
+  /** Its colour at full strength, as shares of one. */
+  readonly colour: Rgb;
+  /** How far beyond the thing's own shape it lights the ground, in L. */
+  readonly reachL: number;
+  /** Its strength at the thing: what it adds to the light there, as a share of one. */
+  readonly gain: number;
+}
+
+/** The light preset and the grade of one land. */
+export interface LandLook {
+  /**
+   * The light where no weapon lights: what the floor and the figures are multiplied by, before the grade.
+   * It is at most one a channel, so the land's own painting is the brightest the floor can be.
+   */
+  readonly ambient: Rgb;
+  /** The land's grade: a colour the lit picture is multiplied by, floor and figures alike. */
+  readonly grade: Rgb;
+  /**
+   * The side the land's key light throws a shadow to ON THE SCREEN, a unit vector (x to the right, y down): a
+   * shadow of a standing thing falls from its foot this way.
+   */
+  readonly keyTo: { readonly x: number; readonly y: number };
+  /** The light of a live shape of one of the player's weapons. */
+  readonly weapon: LightOf;
+  /** The light of a gem lying on the field. */
+  readonly gem: LightOf;
+  /** The share of the light above white that is laid back over the floor as a glow (the floor alone; no figure). */
+  readonly glow: number;
+  /**
+   * The coded cast shadow of a standing body, in shares of the body's own radius: its half length along the
+   * key's side, its half width across, how far its middle lies from the foot; and its strength as a share of the
+   * plan's contact shadow's own (so no second number of a shadow's darkness is typed).
+   */
+  readonly shadow: { readonly longR: number; readonly wideR: number; readonly offR: number; readonly ofContact: number };
+  /** The side of one cell of the light's table on the ground, in L: the light is no finer than this. */
+  readonly cellL: number;
+}
+
+/**
+ * LAND 1, BORDERLAND KEEP. Read from the approved land picture `assets-src/pictures/original/Dusk Knight -
+ * Approved - LA1 - Land 1 Borderland Keep - 1672x941.png` (LA1), beside SC1 and FX7-1.
+ *  - ambient: PICK, WHITE. The floor of this land is painted from LA1 and already holds its daylight: read by
+ *    tests/world/light/dev/read-land.py on Dec 10, 2026, the ground of a still of the game stands within five of
+ *    255 a channel of LA1's own ground (the record: tests/world/light/proof/read-land.json). An ambient under
+ *    white takes the ground AWAY from LA1 (with ACE2's own, research/motion-test/README.md "0.90/0.875/0.82",
+ *    by a tenth and more), so the day is left as painted. What this costs: a tint can only darken, so with a
+ *    white ambient no figure is lit by a weapon; the ground is, by the glow.
+ *  - grade: PICK, white, for the same reading: there is nothing of the ground for a grade to move towards LA1.
+ *  - keyTo: PICK. Read from LA1's stone (read-land.py): the shaded faces of its blocks lie DOWN the page from
+ *    the lit ones; whether they lean left or right is not settled by the reading (the reader says a little
+ *    left, the eye on the single blocks a little right). SC1's bodies throw their pools down the page and a
+ *    little to the right: that is taken.
+ *  - temperature, read and not yet used by any value: LA1's lit stone is a little warm (red over blue 1.09) and
+ *    its shaded stone warmer still (1.21): a near white key and warm shades, no cool fill.
+ *  - weapon: PICK, a warm light (FX7-1's steel and embers; ACE2: "fire lights the ground and the enemies near it").
+ *  - gem: PICK (the same file: "gems give small cool lights").
+ *  - glow, cellL: PICKS, mine; no file names them.
+ *  - shadow: PICK, by eye from SC1: a soft dark pool as wide as the body and under half as deep, at the feet,
+ *    near half as dark as the ground at its middle. Its strength is a share of the plan's contact shadow's own.
+ */
+const LA1: LandLook = {
+  ambient: [1, 1, 1],
+  grade: [1, 1, 1],
+  keyTo: { x: 0.352, y: 0.936 },
+  weapon: { colour: [1, 0.78, 0.5], reachL: 3, gain: 0.3 },
+  gem: { colour: [0.6, 0.85, 1], reachL: 0.9, gain: 0.1 },
+  glow: 0.5,
+  shadow: { longR: 1.8, wideR: 1.1, offR: 0.7, ofContact: 1.5 },
+  cellL: 0.5,
+};
+
+/** The presets, by the land's code as the levels name it (`LA1.1` is of `LA1`). A land not named here is not lit. */
+const PRESETS: Readonly<Record<string, LandLook>> = { LA1 };
+
+/** The look of the land of a level (its id, `LA1.1`, or the land's code): null where the land has no preset yet. */
+export function landLook(level: string): LandLook | null {
+  const dot = level.indexOf('.');
+  return PRESETS[(dot < 0 ? level : level.slice(0, dot)).toUpperCase()] ?? null;
+}

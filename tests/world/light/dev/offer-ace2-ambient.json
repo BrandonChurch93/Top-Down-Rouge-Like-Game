@@ -1,0 +1,42 @@
+{
+ "ambient": [
+  0.9,
+  0.875,
+  0.82
+ ],
+ "grade": [
+  1,
+  1,
+  1
+ ],
+ "keyTo": {
+  "x": 0.352,
+  "y": 0.936
+ },
+ "weapon": {
+  "colour": [
+   1,
+   0.78,
+   0.5
+  ],
+  "reachL": 3,
+  "gain": 0.3
+ },
+ "gem": {
+  "colour": [
+   0.6,
+   0.85,
+   1
+  ],
+  "reachL": 0.9,
+  "gain": 0.1
+ },
+ "glow": 0.5,
+ "shadow": {
+  "longR": 1.8,
+  "wideR": 1.1,
+  "offR": 0.7,
+  "ofContact": 1.5
+ },
+ "cellL": 0.5
+}

@@ -1,0 +1,192 @@
+// The dev page of the light and the grade (work/SAMPLE-MAP.md 1.9, P6; the lead's fb38 of Dec 10, 2026, 4:40 PM
+// MT: "FIRST A SHEET ... level 1 of Land 1 in the four windows, as today beside the light and the grade on").
+// The scene of the build (createLevelScene of src/scenes/level/index.ts) on the one render path of the build
+// (src/core/renderer.ts), shown a run of the real rules (createSim of src/sim/index.ts with the modules of the
+// registry) started at the first level of the first land (the first land of the data, its level one by the
+// contract's own count: no level's number is typed), the knight held still while the crowd comes to him, every
+// overlay answered with its first choice (../../floors/dev/courtyard-ride.ts, holdUntil). The packs come in by
+// the app's own door. ONE STATE is drawn three ways: as the game is today; with the light, the grade and the
+// coded shadows (src/world/light/); and with the named fallback (kit/03-METHOD.md l.154: no light map).
+//
+// HOW THE LIGHT IS LAID HERE. On a scene that has the door `setLight` (kit/REQUESTS.md R2, the scene builder's
+// head), the light is handed to it and the scene does the rest. ON A SCENE WITHOUT IT (main today) the page
+// stands in for R2, in the form agreed with the scene's builder on Dec 10, 2026, and SAYS SO in what it returns:
+//   - the slot: after the scene has laid its picture, the light's node is put into the scene's world box right
+//     before the first part that is not the ground's, for the one render, and taken out again;
+//   - the tint: the scene's own sink is wrapped for the one drawing, and every part of a thing of the field or
+//     of a body is laid with its colour times `light.at` at that thing's foot; the ground, and the kinds drawn
+//     after the light, are laid as they are.
+// Both reach into the scene's private fields BY NAME (world, sink, laying, item): a stand-in of a dev page, of
+// no use once R2 is cut, and wrong the day those names move (it throws then, it does not draw a wrong picture).
+// The page reads the machine's clock for ONE thing, to say how long a picture took (`cost`); nothing it draws
+// hangs on it.
+import { Container } from 'pixi.js';
+import { createStage, finish } from '../../../../src/core/renderer';
+import { ZOOM_NONE, buildModules, createSim, firstRideStart, viewOf } from '../../../../src/sim/index';
+import type { Sim } from '../../../../src/sim/index';
+import { createLevelScene } from '../../../../src/scenes/level/index';
+import { levelId } from '../../../../src/sim/contract/data';
+import { levels, settingNumber } from '../../../../src/data/index';
+import { install, packOf } from '../../../../src/world/index';
+import type { WorldDoor } from '../../../../src/world/index';
+import { landLook } from '../../../../src/core/look/index';
+import type { LandLook } from '../../../../src/core/look/index';
+import { createLevelLight } from '../../../../src/world/light/index';
+import type { LightView } from '../../../../src/world/light/index';
+import { holdUntil } from '../../floors/dev/courtyard-ride';
+
+const canvas = document.getElementById('stage') as HTMLCanvasElement;
+const width = window.innerWidth;
+const height = window.innerHeight;
+const stage = await createStage(canvas, width, height);
+const top = new Container();
+const scene = createLevelScene();
+top.addChild(scene.root);
+scene.resize(width, height);
+let run: Sim | null = null;
+let door: WorldDoor | null = null;
+/** The look the light is made with: the look settings' own, or an offer the still's tool hands for one sheet. */
+let offer: LandLook | null = null;
+const light = createLevelLight((level) => offer ?? landLook(level));
+
+type Mode = 'today' | 'light' | 'fallback';
+const need = (): Sim => { if (!run) throw new Error('No run: call startRun first'); return run; };
+
+/** The scene's private fields this stand-in reads, by name. */
+interface Inner {
+  world: { box: Container; parts: Container[]; used: number; ground?: { box: Container }; smoke?: { box: Container } };
+  sink: Record<'add' | 'wash' | 'picture' | 'shapeOf' | 'part', (...a: unknown[]) => void>;
+  laying: readonly { kind: string; x: number; y: number }[];
+  item: number;
+  setLight?: (l: unknown) => void;
+}
+const inner = scene as unknown as Inner;
+const REAL = typeof inner.setLight === 'function';
+/** The place of the colour among what each call of the sink is handed (src/contracts/world.ts, WorldSink). */
+const COLOUR_AT = 6;
+const CALLS = ['add', 'wash', 'picture', 'shapeOf', 'part'] as const;
+const mul = (a: number, b: number): number => {
+  if (b === 0xffffff) return a;
+  const ch = (s: number): number => Math.round((((a >> s) & 255) * ((b >> s) & 255)) / 255);
+  return (ch(16) << 16) | (ch(8) << 8) | ch(0);
+};
+
+function viewNow(): LightView {
+  const box = inner.world.box;
+  const pxPerL = box.scale.x;
+  return { x: box.pivot.x, y: box.pivot.y, w: width / pxPerL, h: height / pxPerL, pxPerL, widthPx: width, heightPx: height, shakeL: 0 };
+}
+
+/**
+ * One picture on the canvas, the given way. What it laid. `known`: the view of this state and this alpha is the
+ * scene's box's already (a picture of them was laid just before), so the stand-in need not lay one to learn it.
+ */
+function draw(mode: Mode, alpha: number, known = false): { mode: Mode; by: string; firstAfterGround: number; tinted: number } {
+  const state = need().state;
+  scene.setDiagnostic('none');
+  if (mode === 'today') {
+    if (REAL) inner.setLight!(null);
+    scene.draw(state, alpha);
+    stage.renderer.render(top);
+    finish(stage);
+    return { mode, by: 'the scene as it is', firstAfterGround: -1, tinted: 0 };
+  }
+  light.setShown(true);
+  light.setMap(mode === 'light');
+  if (REAL) {
+    inner.setLight!(light);
+    scene.draw(state, alpha);
+    stage.renderer.render(top);
+    finish(stage);
+    return { mode, by: 'the scene\'s own door setLight (R2)', firstAfterGround: -1, tinted: 0 };
+  }
+  // THE STAND-IN OF R2. The view of this picture is the scene's own: laid once plain, so that its box says it.
+  if (!known) scene.draw(state, alpha);
+  light.begin(state, alpha, viewNow(), false);
+  const sink = inner.sink;
+  const own = Object.fromEntries(CALLS.map((c) => [c, sink[c]])) as Inner['sink'];
+  let first = -1, tinted = 0;
+  for (const c of CALLS) {
+    sink[c] = (...a: unknown[]): void => {
+      const it = inner.laying[inner.item];
+      if (it && it.kind !== 'ground') {
+        if (first < 0) first = inner.world.used;
+        const t = light.at(it.x, it.y, it.kind);
+        if (t !== 0xffffff) { a[COLOUR_AT] = mul(a[COLOUR_AT] as number, t); tinted += 1; }
+      }
+      own[c]!(...a);
+    };
+  }
+  try { scene.draw(state, alpha); } finally { for (const c of CALLS) sink[c] = own[c]!; }
+  const box = inner.world.box;
+  const after = [inner.world.parts[first], inner.world.ground?.box, inner.world.smoke?.box].map((c) => (c ? box.children.indexOf(c) : -1)).filter((i) => i >= 0);
+  if (first < 0 || after.length === 0) throw new Error('The stand-in of R2 found no part after the ground\'s: the scene\'s private fields moved, or the picture holds the ground alone');
+  const at = Math.min(...after);
+  box.addChildAt(light.node, at);
+  try { stage.renderer.render(top); finish(stage); } finally { box.removeChild(light.node); }
+  return { mode, by: 'the page\'s stand-in of R2 (the node put into the scene\'s world box after the ground; the sink wrapped)', firstAfterGround: at, tinted };
+}
+
+const lightDev = {
+  width, height, real: REAL,
+  /** Start a run of the real rules at the first land's level one. `view`: 'one', the whole window BY NAME; 'data', the setting's own start. */
+  startRun(seed: number, view: string = 'one'): { level: string; view: { w: number; h: number; zoom: number } } {
+    const level = levelId({ land: levels[0]!.number, level: 1 });
+    const start = { ...firstRideStart(), level, view: viewOf(width / height) };
+    run = createSim(view === 'one' ? { ...start, fieldZoomStart: ZOOM_NONE } : start, seed, 'computer', buildModules());
+    scene.reset();
+    const v = run.state.view;
+    return { level, view: { w: v.w, h: v.h, zoom: v.zoom } };
+  },
+  /** The app's way in, whole: `install(base)` once, then the door's `enter` of the run's own level. */
+  async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[] }> {
+    const level = levelId(need().state.meta.level);
+    door = install(base);
+    const ready = await door.ready;
+    const stood = await door.enter(level);
+    return { level, pack: packOf(level), ready, stood, faults: [...door.faults()] };
+  },
+  /** Hold still until the rules' clock reads `seconds`, then on, a step at a time, until a shape of a weapon is live (at most a second more). */
+  hold(seconds: number): { tick: number; clockS: number; enemies: number; gems: number; shapes: string[]; overlay: string | null; end: string | null } {
+    const sim = need();
+    holdUntil(sim, seconds, (state, events) => scene.tick(state, events));
+    const hz = settingNumber('sim_step_hz');
+    for (let k = 0; k < hz && sim.state.run.end === null && !(sim.state.run.overlay === null && sim.state.shapes.some((s) => s.phase === 'live')); k++) {
+      scene.tick(sim.state, sim.step([]).events);
+    }
+    const s = sim.state;
+    return { tick: s.clock.tick, clockS: s.clock.tick / hz, enemies: s.enemies.length, gems: s.field.gems.length, shapes: s.shapes.map((q) => `${q.weapon} ${q.phase} ${q.shape.kind}`), overlay: s.run.overlay === null ? null : s.run.overlay.kind, end: s.run.end === null ? null : JSON.stringify(s.run.end) };
+  },
+  /** An offer of a look for the sheet in hand (null: the look settings' own). */
+  offer(look: LandLook | null): void { offer = look; },
+  look(): LandLook | null { return offer ?? landLook(levelId(need().state.meta.level)); },
+  /** One picture, the given way, as a PNG; and what was laid. */
+  png(mode: Mode, alpha: number): { url: string; laid: ReturnType<typeof draw>; facts: ReturnType<typeof light.facts>; view: LightView } {
+    const laid = draw(mode, alpha);
+    return { url: canvas.toDataURL('image/png'), laid, facts: light.facts(), view: viewNow() };
+  },
+  /**
+   * The cost of a picture the given way, in milliseconds: `n` pictures of the one state, each laid ONCE, rendered
+   * and waited for (finish); the times in the order they were made, and of each the part that is the light's own
+   * table (`begin`). One picture is laid before the first is timed, so that the view is known and the stand-in
+   * lays no second one. The one reading of the machine's clock.
+   */
+  cost(mode: Mode, alpha: number, n: number): { whole: number[]; begin: number[] } {
+    const whole: number[] = [], begin: number[] = [];
+    draw(mode, alpha);
+    const state = need().state;
+    for (let i = 0; i < n; i++) {
+      const t0 = performance.now();
+      draw(mode, alpha, true);
+      whole.push(performance.now() - t0);
+      if (mode === 'today') { begin.push(0); continue; }
+      const b0 = performance.now();
+      light.begin(state, alpha, viewNow(), false);
+      begin.push(performance.now() - b0);
+    }
+    return { whole, begin };
+  },
+};
+
+declare global { interface Window { lightDev: typeof lightDev } }
+window.lightDev = lightDev;

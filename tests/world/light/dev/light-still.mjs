@@ -1,0 +1,102 @@
+// Stills of the light and the grade: ONE state of the first level of the first land drawn three ways in each
+// window asked (as the game is today; the light, the grade and the coded shadows; the named fallback), and the
+// cost of a picture each way, in this machine's software drawing. The page is tests/world/light/dev/light.html,
+// served from the source (no built site); the packs are the page's own folder's (public/assets/, as it lies on
+// this disk: say in the sheet which pack that is).
+//   node tests/world/light/dev/light-still.mjs --windows wide,ipad,phoneUpright,phoneSideways --hold 20
+//   --hold <seconds>   the knight holds still so long on the rules' clock (the tool's own way; no number of the game)
+//   --view one|data    the start of the field: the whole window by name (the bed), or the setting's own
+//   --cost <n>         pictures timed each way (0: none)
+//   --look <file.json> an offer of a look for this sheet in place of the look settings' own (a LandLook)
+//   --out <dir>        under out/ (never committed)
+// It reads the machine's clock only to say how long a picture took. FACTS.json says what was laid: STATED by the
+// page until read from the stills.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { createServer } from 'vite';
+import { args, at, config } from '../../../../tools/lib.mjs';
+import { launch, pngBytes } from '../../../../tools/browser.mjs';
+
+const a = args();
+const cfg = config();
+const ALL = Object.keys(cfg.windows).filter((n) => cfg.windows[n] && typeof cfg.windows[n] === 'object');
+const names = typeof a.windows === 'string' ? a.windows.split(',') : ALL;
+for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`light still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
+const HOLD = typeof a.hold === 'string' ? Number(a.hold) : 20;
+const VIEW = a.view === 'data' ? 'data' : 'one';
+const COST = typeof a.cost === 'string' ? Number(a.cost) : 0;
+const LOOK = typeof a.look === 'string' ? JSON.parse(readFileSync(at(a.look), 'utf8')) : null;
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/light/stills';
+const PAGE = '/tests/world/light/dev/light.html';
+const MODES = ['today', 'light', 'fallback'];
+const ROOT = at('.');
+
+const server = await createServer({
+  configFile: false, root: ROOT, logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
+  optimizeDeps: { entries: ['tests/world/light/dev/light.html'] },
+  cacheDir: at('out/work/light/.vite'),
+});
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
+const facts = { made: `node tests/world/light/dev/light-still.mjs ${process.argv.slice(2).join(' ')}`, browser: version, drawing, seed, holdS: HOLD, view: VIEW, look: null, offered: LOOK !== null, windows: {} };
+let failed = false;
+try {
+  mkdirSync(at(OUT), { recursive: true });
+  for (const name of names) {
+    const { width, height } = cfg.windows[name];
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const outside = [], errors = [];
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+      outside.push(url);
+      return route.abort();
+    });
+    page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + PAGE);
+    await page.waitForFunction(() => Boolean(window.lightDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the light page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+    const started = await page.evaluate(([s, v]) => window.lightDev.startRun(s, v), [seed, VIEW]);
+    const world = await page.evaluate(() => window.lightDev.world('/assets/'));
+    if (!world.stood) throw new Error(`${name}: the pack of ${world.level} did not stand: ${world.faults.join('; ')}`);
+    const held = await page.evaluate((s) => window.lightDev.hold(s), HOLD);
+    if (held.end !== null) throw new Error(`${name}: the run had ended before the still (${held.end} at ${held.clockS.toFixed(1)} s): hold for less`);
+    if (LOOK !== null) await page.evaluate((l) => window.lightDev.offer(l), LOOK);
+    facts.look = await page.evaluate(() => window.lightDev.look());
+    const real = await page.evaluate(() => window.lightDev.real);
+    const stills = {};
+    for (const mode of MODES) {
+      const got = await page.evaluate((m) => window.lightDev.png(m, 0.5), mode);
+      const bytes = pngBytes(got.url);
+      const file = `light-${name}-${mode}.png`;
+      writeFileSync(at(`${OUT}/${file}`), bytes);
+      stills[mode] = { file, sha256: createHash('sha256').update(bytes).digest('hex'), laid: got.laid, facts: got.facts, view: got.view };
+      console.log(`light still: ${name} ${mode}: ${got.laid.by}; ${got.facts.lights} lights, ${got.facts.shadows} shadows, table ${got.facts.cols} by ${got.facts.rows}; ${got.laid.tinted} parts tinted`);
+    }
+    // the same state drawn again as today: the light left nothing behind in the scene
+    const again = createHash('sha256').update(pngBytes((await page.evaluate(() => window.lightDev.png('today', 0.5))).url)).digest('hex');
+    if (again !== stills.today.sha256) { failed = true; console.error(`light still: ${name}: the picture as today is not the same after the light was drawn`); }
+    const cost = {};
+    if (COST > 0) {
+      for (const mode of MODES) {
+        const got = await page.evaluate(([m, n]) => window.lightDev.cost(m, 0.5, n), [mode, COST]);
+        const mid = (list) => [...list].sort((x, y) => x - y)[Math.floor(list.length / 2)];
+        const sorted = [...got.whole].sort((x, y) => x - y);
+        cost[mode] = { n: COST, ms: got.whole, beginMs: got.begin, median: mid(got.whole), least: sorted[0], most: sorted[sorted.length - 1], beginMedian: mid(got.begin) };
+        console.log(`light still: ${name} ${mode}: a picture in ${cost[mode].median.toFixed(1)} ms (median of ${COST}; ${cost[mode].least.toFixed(1)} to ${cost[mode].most.toFixed(1)}); of it the light's table ${cost[mode].beginMedian.toFixed(2)} ms`);
+      }
+    }
+    facts.windows[name] = { width, height, started, world, held, r2: real ? 'the scene\'s own door' : 'the page\'s stand-in', stills, todayAgainSame: again === stills.today.sha256, cost, pageSaid: errors, outside };
+    if (errors.length) console.log(`light still: ${name}: the page said: ${errors.join('; ')}`);
+    await context.close();
+  }
+  writeFileSync(at(`${OUT}/FACTS.json`), `${JSON.stringify(facts, null, 1)}\n`);
+} finally {
+  await browser.close();
+  await server.close();
+}
+process.exit(failed ? 1 : 0);

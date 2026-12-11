@@ -20,16 +20,39 @@
 //   8. the coded shadows: one for the knight and one for each body of the field in view, in the plan's own
 //      contact-shadow colour (read by its name), each falling to the side the land's key light throws it;
 //   9. a land with no preset is not lit: white, as set off;
-//  10. the map covers the whole view at the closer start and at the whole view.
-import { describe, expect, it } from 'vitest';
+//  10. the map covers the whole view at the closer start and at the whole view;
+//  11. nothing is laid for no picture: a table that is white all over lays no map (a floor times one is the
+//      floor), and the glow's quad lies over the cells that hold any glow and no farther (in software a quad
+//      over the whole view cost a fifth and more of a picture, tests/world/light/proof/, the first sheet).
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE, buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import type { Sim, State } from '../../../src/sim/index';
 import { levelId } from '../../../src/sim/contract/data';
 import { lineColour } from '../../../src/world/bodies/plan';
 import { landLook } from '../../../src/core/look/index';
-import { AFTER_LIGHT, GIVES_LIGHT, WHITE, createLevelLight, viewOfState } from '../../../src/world/light/index';
+import { AFTER_LIGHT, GIVES_LIGHT, WHITE, viewOfState } from '../../../src/world/light/table';
 import { holdUntil } from '../floors/dev/courtyard-ride';
+
+// The half that lays the table holds PixiJS, which only wants a `navigator` to be imported under Node
+// (tests/scenes/level/view.test.ts, the same habit): no canvas is made and nothing is drawn.
+type LightModule = typeof import('../../../src/world/light/index');
+let createLevelLight: LightModule['createLevelLight'];
+beforeAll(async () => {
+  vi.stubGlobal('navigator', { userAgent: 'node', maxTouchPoints: 0 });
+  ({ createLevelLight } = await import('../../../src/world/light/index'));
+});
+
+/**
+ * THE BED'S DUSK. The first land's own ambient light may be white (its floor holds its day already), and under a
+ * white ambient no tint tells a lit place from an unlit one. The rules of the mechanism are held on the land's
+ * own look with its ambient alone set under white: a value of this bed, of no land and of no rule of the game.
+ */
+const DUSK: readonly [number, number, number] = [0.5, 0.5, 0.5];
+const dusk = (level: string): ReturnType<typeof landLook> => {
+  const look = landLook(level);
+  return look === null ? null : { ...look, ambient: DUSK };
+};
 
 const SEED = 20261202;
 /** The window of the bed: the wide one's sides over each other (config/showcase.json); no number of the game. */
@@ -122,7 +145,7 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
 
   it('a live shape of a weapon lights the ground and the bodies near it: brighter at the shape than far from it, nowhere darker than the ambient light, nowhere above white', () => {
     const sim = bed();
-    const light = createLevelLight();
+    const light = createLevelLight(dusk);
     light.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
     const m = middleOf(sim.state.shapes.find((s) => s.phase === 'live')!.shape);
     const far = farPlace(sim.state);
@@ -144,7 +167,7 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
 
   it('answers white for the kinds that give light themselves and for the kinds drawn after the light, whatever the light there', () => {
     const sim = bed();
-    const light = createLevelLight();
+    const light = createLevelLight(dusk);
     light.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
     const far = farPlace(sim.state);
     const p = { x: far.x + (sim.state.view.x - far.x) / 100, y: far.y + (sim.state.view.y - far.y) / 100 };
@@ -202,6 +225,47 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     expect(light.at(sim.state.view.x, sim.state.view.y, 'enemy')).toBe(WHITE);
     expect(light.node.visible).toBe(false);
     expect(light.shadows()).toEqual([]);
+  }, RIDE_MS);
+
+  it('lays nothing for no picture: a table white all over lays no map, and the glow lies over the cells that glow and no farther', () => {
+    const sim = bed();
+    const view = viewOfState(sim.state, 1920, 1080);
+    const white = (level: string): ReturnType<typeof landLook> => {
+      const look = landLook(level);
+      return look === null ? null : { ...look, ambient: [1, 1, 1], grade: [1, 1, 1] };
+    };
+    // the floor's map is the slot's second child and the glow its third (src/world/light/index.ts, Slot)
+    const mapOf = (l: ReturnType<typeof createLevelLight>) => l.node.children[1]!, glowOf = (l: ReturnType<typeof createLevelLight>) => l.node.children[2]!;
+    const day = createLevelLight(white);
+    day.setMap(false);
+    day.begin(sim.state, 0, view, false);
+    expect(day.facts().plain, 'the fallback of a white grade: every cell white').toBe(true);
+    expect(day.node.visible, 'the shadows are still laid').toBe(true);
+    expect(mapOf(day).visible, 'no map over a white table').toBe(false);
+    expect(glowOf(day).visible, 'no glow without the light map').toBe(false);
+    expect(day.facts().glowBox).toBeNull();
+    const night = createLevelLight(dusk);
+    night.begin(sim.state, 0, view, false);
+    expect(night.facts().plain).toBe(false);
+    expect(mapOf(night).visible).toBe(true);
+    // a white ambient and a live weapon: all of the weapon's light stands above white, as glow
+    day.setMap(true);
+    day.begin(sim.state, 0, view, false);
+    const f = day.facts();
+    expect(f.glowBox, 'a live weapon over a white ambient glows').not.toBeNull();
+    const box = f.glowBox!;
+    expect(box.cols * box.rows, 'the glow is no quad over the whole table').toBeLessThan(f.cols * f.rows);
+    const look = white(levelId(sim.state.meta.level))!;
+    // every cell that the weapon or a gem lifts above white lies in the box: read from the table's own rule,
+    // a cell whose tint is white and whose place is within a light's reach
+    const m = middleOf(sim.state.shapes.find((q) => q.phase === 'live')!.shape);
+    const c = Math.round((m.x - f.x0) / f.cellL), r = Math.round((m.y - f.y0) / f.cellL);
+    expect(c >= box.c0 && c < box.c0 + box.cols && r >= box.r0 && r < box.r0 + box.rows, 'the cell at the live shape lies in the glow\'s box').toBe(true);
+    expect(look.glow).toBeGreaterThan(0);
+    const g = glowOf(day);
+    expect(g.visible).toBe(true);
+    expect(g.x, 'the glow begins half a cell before its first cell').toBeCloseTo(f.x0 + (box.c0 - 0.5) * f.cellL, 9);
+    expect(g.y).toBeCloseTo(f.y0 + (box.r0 - 0.5) * f.cellL, 9);
   }, RIDE_MS);
 
   it('the map covers the whole view, at the closer start of the field and at the whole view', () => {

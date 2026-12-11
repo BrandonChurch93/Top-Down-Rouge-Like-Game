@@ -1,0 +1,302 @@
+// THE LIGHT'S TABLE, WITH NO DRAWING IN IT (the half of src/world/light/ that knows no canvas: index.ts lays it).
+// THE LIGHT AND THE GRADE OF A LEVEL (seat Q5, piece P6 of work/SAMPLE-MAP.md, section 1.9; the lead's fb38 of
+// Dec 10, 2026, 4:40 PM MT). kit/03-METHOD.md l.152: "the painted field, one light pass over it in which the
+// player's weapons light the ground and the bodies near them, coded shadows, and a grade for each land. Marks,
+// enemy shots and the outline pair are drawn after the light and are not changed by it." l.154, the named
+// fallback: "no light map. A grade for each land and the coded shadows alone".
+//
+// THE FORM (kit/REQUESTS.md R2, agreed with the scene's builder on Dec 10, 2026, 4:48 to 4:54 PM MT):
+//   - ONE SLOT, a node the scene adds right after the ground's item and never fills: what lies in it is laid
+//     over the floor alone. Every mark, every body and every effect is drawn after it.
+//   - ONE CALL a picture before the scene lays its list: `begin(state, alpha, view, before)`.
+//   - ONE QUESTION a thing of the field or a body: `at(x, y, kind)` at its foot, a tint 0xRRGGBB the scene
+//     multiplies into every part that thing's painter lays: a figure is lit as one flat card (kit/04-LOOK.md,
+//     section 7: "the test lit its figures as flat cards"). White changes nothing.
+//
+// HOW IT IS MADE: ONE SMALL TABLE OF COLOURS over the view, a cell every `cellL` of the ground, fixed to the
+// ground and not to the view (so the light of a place does not flicker as the view moves). A cell holds
+// (ambient + what the weapons and the gems near it add) times the grade. The floor is multiplied by the table,
+// stretched smooth over the view by the drawing's own filter (one quad, blend `multiply`); a figure is tinted by
+// the same table read at its foot. So the floor and a figure standing on it are given one light, and the pass
+// costs one quad over the view and one small upload a picture: no second drawing of the scene, no filter.
+// What the light adds above white cannot brighten a multiplied floor, so a share of it (`glow`) is laid back
+// over the floor as a second quad, added. The coded shadows are soft dark ovals in the same slot.
+//
+// IT READS THE STATE AND CHANGES NOTHING IN IT; no clock, no random number: the same state and view give the
+// same table (tests/world/light/light.test.ts).
+// NOT HERE YET, said in the report: the lights of things that live in the scene's memory of events and not in
+// the state (a burst, a spark, a trace); a weapon's own colour of light (one warm light for all); a light of a
+// land's props; the thinning by `graphics_quality`; `flashing`.
+import { landLook } from '../../core/look/index';
+import type { LandLook, LightOf, Rgb } from '../../core/look/index';
+import { settingNumber } from '../../data/index';
+import { levelId } from '../../sim/contract/data';
+import type { AnyShape, State } from '../../sim/contract/types';
+import { lineColour, lineNumber } from '../bodies/plan';
+
+/** The tint that changes nothing. */
+export const WHITE = 0xffffff;
+/** The kinds of the world that give light themselves: answered white, so a glowing thing is never dimmed. */
+export const GIVES_LIGHT: readonly string[] = ['swing', 'shape', 'trace', 'spark', 'burst'];
+/** The kinds drawn after the light (kit/03-METHOD.md l.152; R2's class AFTER): never asked, and white if asked. */
+export const AFTER_LIGHT: readonly string[] = ['arena', 'warning', 'hazard', 'ring', 'shot', 'status', 'health', 'number'];
+
+/** The view of one picture, as the scene hands it (src/contracts/level-scene.ts, LevelLightView, on the scene's head). */
+export interface LightView {
+  /** The world's point at the canvas's middle, in L. */
+  readonly x: number;
+  readonly y: number;
+  /** The sides of the logical view about it, in L. */
+  readonly w: number;
+  readonly h: number;
+  /** Device px of one L. */
+  readonly pxPerL: number;
+  /** The canvas. */
+  readonly widthPx: number;
+  readonly heightPx: number;
+  /** How far the shake moves this picture, in L. */
+  readonly shakeL: number;
+}
+
+/** The view of a state with no shake, in a canvas of the given px: for a test and a dev page (the scene hands its own). */
+export function viewOfState(state: State, widthPx: number, heightPx: number): LightView {
+  const v = state.view;
+  return { x: v.x, y: v.y, w: v.w, h: v.h, pxPerL: Math.max(widthPx / v.w, heightPx / v.h), widthPx, heightPx, shakeL: 0 };
+}
+
+/** A coded shadow as it is laid: an oval on the ground, in L. */
+export interface CastShadow {
+  readonly of: 'rider' | 'enemy';
+  /** The body's id; the knight's is -1. */
+  readonly id: number;
+  readonly x: number;
+  readonly y: number;
+  /** Half its length along the key's side and half its width across. */
+  readonly long: number;
+  readonly wide: number;
+  /** The turn of its long side on the screen, in radians. */
+  readonly rot: number;
+  readonly colour: number;
+  readonly alpha: number;
+}
+
+/** What the table is, for a test and a sheet. */
+export interface LightFacts {
+  /** Whether anything is laid at all (a land with a preset, set on). */
+  readonly lit: boolean;
+  /** Whether the light map is on (false: the named fallback, the grade alone). */
+  readonly map: boolean;
+  /** The first cell's place on the ground, the cell's side, and the count of cells each way. */
+  readonly x0: number;
+  readonly y0: number;
+  readonly cellL: number;
+  readonly cols: number;
+  readonly rows: number;
+  /** The lights read from the state for this picture. */
+  readonly lights: number;
+  readonly shadows: number;
+  /** Every cell of the table is white: there is nothing to multiply the floor by, and the map is not laid. */
+  readonly plain: boolean;
+  /** The cells that hold any glow, as a box of the table (first column, first row, columns, rows); null where none does. */
+  readonly glowBox: { readonly c0: number; readonly r0: number; readonly cols: number; readonly rows: number } | null;
+}
+
+/** A light of this picture: a shape on the ground and what it adds about it. */
+interface Spot { readonly shape: AnyShape; readonly of: LightOf }
+
+/** How far a place lies outside a shape, in L (0 inside it). A sector and a box are read as the disc about them: a light is soft, and its edge is no rule. */
+function outside(shape: AnyShape, x: number, y: number): number {
+  switch (shape.kind) {
+    case 'circle': return Math.max(Math.hypot(x - shape.x, y - shape.y) - shape.r, 0);
+    case 'capsule': {
+      const dx = shape.x1 - shape.x0, dy = shape.y1 - shape.y0, len2 = dx * dx + dy * dy;
+      const t = len2 === 0 ? 0 : Math.min(Math.max(((x - shape.x0) * dx + (y - shape.y0) * dy) / len2, 0), 1);
+      return Math.max(Math.hypot(x - shape.x0 - t * dx, y - shape.y0 - t * dy) - shape.r, 0);
+    }
+    case 'sector': {
+      // the disc about the sector's own middle: half way out along its direction
+      const mid = (shape.rInner + shape.rOuter) / 2, half = (shape.rOuter - shape.rInner) / 2;
+      return Math.max(Math.hypot(x - shape.x - Math.cos(shape.dir) * mid, y - shape.y - Math.sin(shape.dir) * mid) - half, 0);
+    }
+    case 'ring': {
+      const d = Math.hypot(x - shape.x, y - shape.y);
+      return d < shape.rInner ? shape.rInner - d : Math.max(d - shape.rOuter, 0);
+    }
+    case 'box': return Math.max(Math.hypot(x - shape.x, y - shape.y) - Math.max(Math.hypot(shape.hx, shape.hy), shape.w), 0);
+  }
+}
+
+/** The box about a shape, grown by `by`: [x0, y0, x1, y1]. */
+function boxOf(shape: AnyShape, by: number): [number, number, number, number] {
+  switch (shape.kind) {
+    case 'circle': return [shape.x - shape.r - by, shape.y - shape.r - by, shape.x + shape.r + by, shape.y + shape.r + by];
+    case 'capsule': return [Math.min(shape.x0, shape.x1) - shape.r - by, Math.min(shape.y0, shape.y1) - shape.r - by, Math.max(shape.x0, shape.x1) + shape.r + by, Math.max(shape.y0, shape.y1) + shape.r + by];
+    case 'sector':
+    case 'ring': return [shape.x - shape.rOuter - by, shape.y - shape.rOuter - by, shape.x + shape.rOuter + by, shape.y + shape.rOuter + by];
+    case 'box': {
+      const r = Math.max(Math.hypot(shape.hx, shape.hy), shape.w) + by;
+      return [shape.x - r, shape.y - r, shape.x + r, shape.y + r];
+    }
+  }
+}
+
+/** A light's share at `d` L outside its shape: whole at the shape, nothing at its reach, soft between. */
+function fall(d: number, reach: number): number {
+  if (d >= reach) return 0;
+  const u = 1 - (d / reach) * (d / reach);
+  return u * u;
+}
+
+const NO_FACTS: LightFacts = { lit: false, map: false, x0: 0, y0: 0, cellL: 1, cols: 0, rows: 0, lights: 0, shadows: 0, plain: true, glowBox: null };
+
+/** The table of a level's light: what is read and answered, with no node. */
+export interface LightTable {
+  /** The light of this picture; false where nothing is lit (set off, or a land with no preset). */
+  begin(state: State, view: Readonly<LightView>): boolean;
+  at(x: number, y: number, kind: string): number;
+  setShown(on: boolean): void;
+  setMap(on: boolean): void;
+  mapAt(x: number, y: number): number;
+  /** The table of the last `begin`, four bytes a cell, row by row: the table's own bytes, not a copy. */
+  bytes(): Uint8Array;
+  /** What the light adds above white, times the look's share of it, cell by cell; and whether any cell holds any. */
+  glow(): Uint8Array;
+  glows(): boolean;
+  shadows(): readonly CastShadow[];
+  facts(): LightFacts;
+}
+
+/**
+ * The table of a level's light. `lookOf` answers the look of a level's land (the look settings' own,
+ * src/core/look/); a test hands another.
+ */
+export function createLightTable(lookOf: (level: string) => LandLook | null = landLook): LightTable {
+  let shown = true, mapOn = true;
+  let facts: LightFacts = NO_FACTS;
+  let bytes = new Uint8Array(0), glow = new Uint8Array(0);
+  let sum = new Float32Array(0);
+  let casts: CastShadow[] = [];
+  const spots: Spot[] = [];
+
+  /** The lights of this picture, from the state alone. */
+  function read(state: State, look: LandLook): void {
+    spots.length = 0;
+    // a shape of a weapon of the player's that is live: it hurts now, and it is what the eye sees burn
+    for (const s of state.shapes) if (s.phase === 'live') spots.push({ shape: s.shape, of: look.weapon });
+    for (const g of state.field.gems) spots.push({ shape: { kind: 'circle', x: g.pos.x, y: g.pos.y, r: 0 }, of: look.gem });
+  }
+
+  /** The coded shadows of this picture: the knight's and each body's of the field whose foot is in or near the view. */
+  function cast(state: State, look: LandLook, v: Readonly<LightView>): void {
+    casts = [];
+    const colour = lineColour('contact_shadow_rgb');
+    const alpha = Math.min((lineNumber('contact_shadow_alpha_pct') / 100) * look.shadow.ofContact, 1);
+    const rot = Math.atan2(look.keyTo.y, look.keyTo.x);
+    const one = (of: CastShadow['of'], id: number, x: number, y: number, r: number): void => {
+      const long = r * look.shadow.longR, off = r * look.shadow.offR;
+      if (Math.abs(x - v.x) > v.w / 2 + v.shakeL + long + off || Math.abs(y - v.y) > v.h / 2 + v.shakeL + long + off) return;
+      casts.push({ of, id, x: x + look.keyTo.x * off, y: y + look.keyTo.y * off, long, wide: r * look.shadow.wideR, rot, colour, alpha });
+    };
+    one('rider', -1, state.rider.pos.x, state.rider.pos.y, settingNumber('rider_body_radius_L'));
+    for (const e of state.enemies) one('enemy', e.id, e.pos.x, e.pos.y, e.radius);
+  }
+
+  function fill(look: LandLook, v: Readonly<LightView>): void {
+    const cell = look.cellL;
+    const x0 = (Math.floor((v.x - v.w / 2 - v.shakeL) / cell) - 1) * cell;
+    const y0 = (Math.floor((v.y - v.h / 2 - v.shakeL) / cell) - 1) * cell;
+    const cols = Math.ceil((v.x + v.w / 2 + v.shakeL - x0) / cell) + 2;
+    const rows = Math.ceil((v.y + v.h / 2 + v.shakeL - y0) / cell) + 2;
+    const n = cols * rows;
+    if (bytes.length !== n * 4) { bytes = new Uint8Array(n * 4); glow = new Uint8Array(n * 4); sum = new Float32Array(n * 3); }
+    sum.fill(0);
+    let plain = true;
+    let gc0 = cols, gc1 = -1, gr0 = rows, gr1 = -1;
+    if (mapOn) {
+      for (const spot of spots) {
+        const reach = spot.of.reachL, [bx0, by0, bx1, by1] = boxOf(spot.shape, reach);
+        const c0 = Math.max(Math.ceil((bx0 - x0) / cell), 0), c1 = Math.min(Math.floor((bx1 - x0) / cell), cols - 1);
+        const r0 = Math.max(Math.ceil((by0 - y0) / cell), 0), r1 = Math.min(Math.floor((by1 - y0) / cell), rows - 1);
+        for (let r = r0; r <= r1; r++) {
+          for (let c = c0; c <= c1; c++) {
+            const f = fall(outside(spot.shape, x0 + c * cell, y0 + r * cell), reach) * spot.of.gain;
+            if (f <= 0) continue;
+            const i = (r * cols + c) * 3;
+            sum[i] += f * spot.of.colour[0]; sum[i + 1] += f * spot.of.colour[1]; sum[i + 2] += f * spot.of.colour[2];
+          }
+        }
+      }
+    }
+    const base: Rgb = mapOn ? look.ambient : [1, 1, 1];
+    for (let i = 0; i < n; i++) {
+      for (let k = 0; k < 3; k++) {
+        const value = (base[k]! + sum[i * 3 + k]!) * look.grade[k]!;
+        const byte = Math.round(Math.min(value, 1) * 255);
+        bytes[i * 4 + k] = byte;
+        if (byte !== 255) plain = false;
+        const more = Math.round(Math.min(Math.max(value - 1, 0) * look.glow, 1) * 255);
+        glow[i * 4 + k] = more;
+        if (more > 0) {
+          const c = i % cols, r = (i - c) / cols;
+          if (c < gc0) gc0 = c;
+          if (c > gc1) gc1 = c;
+          if (r < gr0) gr0 = r;
+          if (r > gr1) gr1 = r;
+        }
+      }
+      bytes[i * 4 + 3] = 255;
+      glow[i * 4 + 3] = 255;
+    }
+    glows = gc1 >= 0;
+    facts = {
+      lit: true, map: mapOn, x0, y0, cellL: cell, cols, rows, lights: mapOn ? spots.length : 0, shadows: casts.length, plain,
+      glowBox: glows ? { c0: gc0, r0: gr0, cols: gc1 - gc0 + 1, rows: gr1 - gr0 + 1 } : null,
+    };
+  }
+  let glows = false;
+
+  /** The table read at a place as the drawing's filter reads it: between the four cells about it. */
+  function sample(x: number, y: number): number {
+    if (!facts.lit) return WHITE;
+    const { x0, y0, cellL, cols, rows } = facts;
+    const fx = Math.min(Math.max((x - x0) / cellL, 0), cols - 1), fy = Math.min(Math.max((y - y0) / cellL, 0), rows - 1);
+    const c = Math.min(Math.floor(fx), cols - 2), r = Math.min(Math.floor(fy), rows - 2);
+    const u = fx - c, w = fy - r;
+    let out = 0;
+    for (let k = 0; k < 3; k++) {
+      const a = bytes[(r * cols + c) * 4 + k]!, b = bytes[(r * cols + c + 1) * 4 + k]!;
+      const d = bytes[((r + 1) * cols + c) * 4 + k]!, e = bytes[((r + 1) * cols + c + 1) * 4 + k]!;
+      out = (out << 8) | Math.round((a * (1 - u) + b * u) * (1 - w) + (d * (1 - u) + e * u) * w);
+    }
+    return out;
+  }
+
+  return {
+    begin(state, view) {
+      const look = shown ? lookOf(levelId(state.meta.level)) : null;
+      if (look === null) {
+        facts = NO_FACTS; casts = [];
+        return false;
+      }
+      read(state, look);
+      cast(state, look, view);
+      fill(look, view);
+      return true;
+    },
+    at(x, y, kind) {
+      if (!facts.lit || GIVES_LIGHT.includes(kind) || AFTER_LIGHT.includes(kind)) return WHITE;
+      return sample(x, y);
+    },
+    setShown(on) {
+      shown = on;
+      if (!on) { facts = NO_FACTS; casts = []; }
+    },
+    setMap(on) { mapOn = on; },
+    mapAt: sample,
+    bytes: () => bytes,
+    glow: () => glow,
+    glows: () => glows,
+    shadows: () => casts,
+    facts: () => facts,
+  };
+}
