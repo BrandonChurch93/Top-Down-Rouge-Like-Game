@@ -443,7 +443,7 @@ describe('a box is ground, and a missile only where it is the travelling front o
     // A tick on, the front has run three units along its line: the picture of the tick's first moment has the
     // head where the front was, the picture of its last where the front is, and the way flown grows by the run.
     b.state.clock.tick += 1;
-    long.shape = shapeBox(b.x, b.y, b.x + U * 4, b.y, U) as Shape;
+    long.shape = shapeBox(b.x, b.y, b.x + U * 4, b.y, U);
     b.model.tick(b.state, []);
     const at = (alpha: number): DrawItem => copy(b.model.list(b.state, alpha)).find((r) => r.id === long.id && r.kind === 'shot')!;
     expect(at(0).x).toBeCloseTo(b.x, 12);
