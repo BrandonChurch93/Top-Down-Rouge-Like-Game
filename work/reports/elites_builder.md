@@ -2,6 +2,79 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 130: the fifty-first sweep, the end of its pass of the second set: 7 of 14 stood, 5 held (Dec 11, 2026, 1:37 PM MT, clock read)
+
+Head: agent/elites-sweep 2c218d0c72c9abe0bb7bd4ef645d8e6b575ec7d6 (tree b606c163, parent db2a6ad7; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts, +239; no file of src). Pushed and read back at GitHub.
+Free disk 6385 MB.
+
+MEASURED on that head (1:34 PM to 1:35 PM): the fast folder with tests/engine-math.test.ts (real-loop and soak
+files left out) 66 files, 3321 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs --check
+exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak files, the whole npm test,
+the build, tests/lands.
+
+THE SWEEP. Seed 51, 1:11:20 PM to 1:19:56 PM, alone: 14 changes of the second set, all of play.ts (14), 7 caught,
+7 stood, none without an end. Caught, by operator:
+"= true" to "= false" 1 of 1; " ?? " to " || " 0 of 2; "= false" to "= true" 3 of 4; a "Math.abs(" dropped 1
+of 1; "continue;" to "break;" 0 of 2; "/" to "*" 0 of 1; a " + 1" dropped 1 of 1; "+=" to "-=" 0 of 1; "-="
+to "+=" 1 of 1.
+The four files equal to the kept copies by cmp after it, no vitest left running. It used up its pass.
+
+HELD, five, each red with its change and green without (MEASURED 1:34 PM, the changed line printed with its
+operator marked before the run):
+- play.ts l.666, `moved`, "let open = m.open ?? m.len" with "||": "ticks the place half way down it was
+  hurt: expected 7 to be +0". The veteran Houndmaster's second lash, warned with a wall on his own feet (the
+  rider on his middle for that one tick, so that the sight asked of the act holds; both put back once the
+  lash is warned): a lash warned with no length hurts nowhere down its lane, though the wall is gone before
+  the Strike (ENEMIES-elites.md l.88). Under the change a nought is read as no length kept and the whole
+  lane hurts.
+- play.ts l.1328, `layPools`, the hidden pool's "continue;" with "break;": "the first flank's ring cut:
+  expected [ -1, [] ] to deeply equal [ 64, [ { …(2) } ] ]". The veteran Troll's two pools, one flank's ring
+  cut by the window: the other flank takes its pool still, whichever of the two is cut.
+- play.ts l.1482, `seedRidge`, "r: ridge.long / 2" with "*": "its own length further back: expected +0 to be
+  1". The rest of a ridge's site in the hand's own list, on a host that keeps no rest of its own: a second
+  ridge on the same ground is refused, one the ridge's own length further back is laid.
+- play.ts l.1906, `keepBand`, "bag.back = false" with "= true" where the rider is out past the band: "the
+  rider out past the band between: expected 0.030000000000000002 to be +0". The Blizzard Caller, the one
+  band whose backing-off length is under its near edge (ENEMIES-elites.md l.331): once the rider has been
+  out past the band's far edge she stands when he is next between the two.
+- play.ts l.2288, `hold`, "rec.end += 1" with "-=": "held: expected { hits: 1, split: 2 } to deeply equal {
+  hits: 1, split: +0 }". The Sun-Priestess's orb, the body held in its tell for as long as the orb flies
+  (ENEMIES-elites.md l.20), then landed on the rider: it does not split. Under the change the hit after the
+  hold is read as the mark's own end and the splits are laid. A first draft on the Jarl's disk and band did
+  not catch it (green under the change: the rider's own module spends the band with the disk, and the band's
+  later end names the group landed); dropped for this one.
+
+CHANGE NOTHING, two:
+- play.ts l.806 `unshown`, "(bag.shown ?? [])" with "||": a list. STATED by reading and by the probe of ELITES
+  126 (no test; the same 128 hashes with it as without; all seven of this sweep gave the same 128, the five
+  held among them, so the probe is no proof by itself).
+- play.ts l.2331 `tick`, the ended shot's "if (tick >= h.endAt) continue;" with "break;": never reached. The
+  module turns a mark spent at its end (src/sim/enemies/index.ts l.2314) before the hand's tick (l.2320),
+  and the flight asks a live one. MEASURED by a probe of my own, no test: with a throw on that line the fast
+  folder and tests/engine-math.test.ts ran 66 files, 3316 passed; src put back, equal by cmp.
+
+No fault of the game read in this sweep.
+
+TALLY, sweeps 8 to 51 (ELITES 129's figures and this sweep's): 1,197 changes, 985 caught, 2 did not end, 210
+stood: 89 held, 115 change nothing, 6 named and not held; beside them 2 made by hand, held. 1,453 rows.
+
+THE TOOL'S COUNT at seed 52, read on agent/elites-sweep, 51 written into the tool as a pass's end: a new
+pass, of changes no sweep has made: play.ts 44 changes on 35 lines; cards.ts 35 changes on 11 lines;
+reads.ts 1 change on 1 line; way.ts none.
+
+MAILS OF OTHERS in this stretch (no work of mine changed by them):
+- The enemies builder (STATED by him, not run by me): his tougher tier stands on agent/enemies-tier
+  66091cc99ed6b8a9101964b7afd03fce2ad4e968 (read at GitHub now) and rides no list before the riders
+  builder's measure. On it two pins of my tests/sim/integration/houndmaster-withdrawal-ride.test.ts turn at
+  l.299 (LA1.6 and LA1.8, seed 20261203, the Chain-Collar Lash): tougher bodies take more hits and the
+  seeded ride differs. They are mine to set anew at the join where the tier rides; nothing done now.
+- Floor reader 10, O2759 (the Troll's pin): my line to the keeper, YES TO CLOSE. MEASURED: the file on main
+  567ee9a4 is mine to the byte and my four heads of it are under that main; NOT RUN by me on that main.
+- Floor reader 10, O2796 (my half, lands 6 to 8): my line to the keeper: the turn is made on
+  agent/elites-o2796-acolyte 53bac50e797a4501d332a13d5d2ef9a1b795a8f8 (read at GitHub now); it is not under
+  main 567ee9a4, so the row closes when that head lands.
+
 ## ELITES 129: the fiftieth sweep, the fifth of the second set: 13 of 40 stood, 2 held (Dec 11, 2026, 1:10 PM MT, clock read)
 
 Head: agent/elites-sweep db2a6ad7f770a36d69f5377068c4685b2b5bf852 (tree ece1c0e3, parent 89e720ac; one file,
