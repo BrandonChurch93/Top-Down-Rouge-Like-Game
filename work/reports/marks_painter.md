@@ -73,7 +73,7 @@ NOT:
 - The sheets are of my own painter's tell: no card of the game meets this row, so there is no game run to film (mp192).
 
 MY OWN FAULTS
-- My mail of this evening said five commits where four were (told in mp191's answer).
+- A mail of mine this evening said five commits where four were (the matter of mp191). Whether I said so in my answer then I cannot read back now: UNKNOWN.
 - The first run of cone-gap.test.ts failed 4 rows by the test's own faults (a card asked at a growth that shuts its hole; whole rings asked of a tell that begins past them); mended.
 
 MAILS READ: mp191, mp192 (the rule on looks that move: a step sheet goes with the head that lays this cure).
