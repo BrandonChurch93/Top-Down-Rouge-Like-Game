@@ -2,6 +2,68 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 117: the thirty-third sweep, the end of the fourth pass; the three rows of the keeper's 7:18 AM (Dec 11, 2026, 7:51 AM MT, clock read)
+
+Head: agent/elites-sweep 35c2ca824e1b5d58147fba0ad3354654b4802703 (tree e312fc63), the one child of 43e94552;
+tests alone, one file (sweep-edges.test.ts +39, by git show --stat); no src. Pushed and read back. Free disk
+6549 MB.
+
+MEASURED, the sweep (seed 33, 7:30:17 to 7:47:01 AM MT, alone but for one single-file probe at its end): 33
+changes no sweep had made (28 of play.ts, 5 of cards.ts: the last lines of the fourth pass), each against the
+fast folder; 29 caught, 4 stood; the files equal to the kept copies by cmp after it, no vitest left running.
+
+NO NEW GAP. The four, each green with its change by /tmp/m3/red33.py (7:48:55 to 7:49:03 AM; the changed
+line printed with its operator marked), src put back by cmp:
+- play.ts l.418, `printedOf` ("motion.k === 'sweep' && motion.disk === true ? 'boltLine' : null", to "||"):
+  CHANGES NOTHING. The one maker of a shot (cards.ts l.638) makes a sweep that bears its disk. THE FACT IS
+  HELD at the foot of sweep-edges.test.ts ("every shot a card makes is a sweep that bears its disk"), and
+  the fact's own red is MEASURED: with "disk: true" taken from that maker, 7:49:17 AM, "Crossed Hex-Wands,
+  Elder Briar Witch, act 0: expected { k: 'sweep', disk: false } to deeply equal { k: 'sweep', disk: true }".
+- play.ts l.1274, `siteFree` ("state.clock.tick < s.until && dist(s, p) < s.r + r", to "<="): CHANGES
+  NOTHING, by reading: each of the three lines that ask it (l.1321, l.1450, l.1581) follows a line that drops
+  from the bag's list every site whose rest is over (l.1317, l.1443, l.1580: "filter((s) => tick < s.until)").
+- play.ts l.1440, `seedRidge`, the spine ("for (let d = -half; d < half; d += r)", to "<="): CHANGES NOTHING.
+  The one place more it could add is the far tip, which the next line adds. STATED by a probe that is no
+  test (a scratch file, removed): for the two cards, plain and veteran, half 0.525, step 0.225, the last step
+  0.375: the steps do not land on the half.
+- play.ts l.1740, `packRidges` ("solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0", to "<="): NOT HELD, named,
+  as the ninth sweep's rider's line was not: it differs for a ground body at exactly nought from the ridge's
+  footprint alone, and the plan gives no word for that touch.
+
+MEASURED on 35c2ca82: the fast folder with tests/engine-math.test.ts, 66 files, 3254 passed, 0 failed, 1
+skipped (7:49:21 to about 7:50:09 AM); tsc 0; node tools/skips.mjs --check 0; plan-values --check 0.
+NOT RUN: the real-loop and soak tests of the folder, the whole npm test, npm run build, tests/lands.
+
+THE TALLY, sweeps 8 to 33 (counted from the rows): 817 changes, 698 caught, 1 did not end, 118 stood: 54 held
+by a test, 60 change nothing, 4 named and not held. 1,073 rows in /tmp/m3/sweep. THE FOURTH PASS (seeds 31
+to 33): 113 changes, 15 stood: 6 held, 7 nothing, 2 named not held. Every line of play.ts (417) and of
+cards.ts (71) that bears a change has been drawn four times or as often as it bears changes; a fifth pass
+needs the tool mended first (PASS_ENDS).
+
+THE THREE ROWS OF THE KEEPER'S 7:18 AM, my one line on each sent him at 7:33 AM. READ on main 567ee9a4
+through GitHub's file reader alone (my clone does not hold that main); nothing run on it by me:
+- O502: nothing more is mine; snag-one-cap-real-module.test.ts is a file of main (182 lines); it closes on
+  floor reader 3's run.
+- O2881: main holds sweep-edges.test.ts through the fourth sweep (775 lines); the true wait of sweeps 5 to
+  33 is the next landing (the landing builder takes this line at its head at his cut, el51).
+- O2796: PART, and its rest is mine. tests/sim/boss/giant-death-land-rule-la6-la8.test.ts (my file) says in
+  its head (l.27 to l.31) that the Giant Marble Acolyte's part is NOT BUILT; D6's cure (O2391, Dec 10) built
+  the files of the Acolytes he calls. Its `standing` reads a bracket under the giant's own number alone,
+  while a called file's bracket is laid under its first Acolyte's number (src/sim/enemies/formation.ts
+  l.683 on main, READ): so his death inside a file's tell is held by the rule's count alone, as floor reader
+  8 read. READ beside it: main's tests/sim/enemies/formation.giant.test.ts l.477 holds that no bracket is
+  laid for the giant himself, while LA8-dawnreach-terrace.md l.220 says "It enters as a file under the
+  neutral broken ivory file bracket for its full 0.40 s arrival grace": whether that is ruled or a gap I have
+  NOT READ (UNKNOWN); not my file.
+  IN HAND: the case shown and held in my file, a test alone, run on main's own src.
+K1'S WORD (7:33 AM): YES to one fetch of main 567ee9a4 by its sha and one merge of it under a new branch of
+mine, after this sweep's head is pushed and read back, on his terms (a) to (e). A SLIP OF MINE, said to him
+at 7:33 AM: my line asking it bore "7:41 AM MT (clock read)" and I had not read the clock; it went about
+7:32 AM. I had also written the base as caf5e0f3 from memory; GitHub names 6753f1e6 by his reading: the
+base is taken from git merge-base after the fetch.
+K1's line of 7:42 AM (pr90, no commit made at GitHub itself): READ; I have made none there. Every commit of
+this seat is made here, author and committer Brandon Church with the noreply address (read on 35c2ca82).
+
 ## ELITES 116: the thirty-second sweep; the two failing tests of el51, O3067 and O3108 (Dec 11, 2026, 7:29 AM MT, clock read)
 
 Heads, each pushed and read back by ls-remote:
