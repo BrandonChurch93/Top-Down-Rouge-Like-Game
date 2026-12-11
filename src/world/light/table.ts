@@ -24,15 +24,35 @@
 //
 // IT READS THE STATE AND CHANGES NOTHING IN IT; no clock, no random number: the same state and view give the
 // same table (tests/world/light/light.test.ts).
+// THE PLAYER'S WORDS (`setWords`; game-plan/GAME-PLAN-settings.md): Effect brightness (l.34) dims a weapon's
+// light and nothing else; Flashing (l.36) `off` lays no weapon's light and `reduced` the look's share of it;
+// Graphics quality (l.41) `low` is the named fallback. The last two are PICKS of this seat.
 // NOT HERE YET, said in the report: the lights of things that live in the scene's memory of events and not in
 // the state (a burst, a spark, a trace); a weapon's own colour of light (one warm light for all); a light of a
-// land's props; the thinning by `graphics_quality`; `flashing`.
+// land's props.
 import { landLook } from '../../core/look/index';
 import type { LandLook, LightOf, Rgb } from '../../core/look/index';
 import { settingNumber } from '../../data/index';
 import { levelId } from '../../sim/contract/data';
 import type { AnyShape, State } from '../../sim/contract/types';
-import { lineColour, lineNumber } from '../bodies/plan';
+import { FLASHING_OFF, FLASHING_REDUCED, lineColour, lineNumber } from '../bodies/plan';
+
+/** The word of the player's `graphics_quality` at which no light map is laid (game-plan/GAME-PLAN-settings.md l.41). */
+const QUALITY_LOW = 'low';
+
+/**
+ * The player's words the light reads, each for itself, as the one who shows the scene hands them to its
+ * painters (src/contracts/world.ts, PictureSink: `brightnessPct`, `flashing`, `quality`). A key that is absent
+ * is left as it stands; null takes it back to the setting's own start.
+ */
+export interface LightWords {
+  /** `vfx_brightness_pct`, in hundredths as the setting is written. */
+  readonly brightnessPct?: number | null;
+  /** The word of `flashing`. */
+  readonly flashing?: string | null;
+  /** The word of `graphics_quality`. */
+  readonly quality?: string | null;
+}
 
 /** The tint that changes nothing. */
 export const WHITE = 0xffffff;
@@ -156,6 +176,8 @@ export interface LightTable {
   at(x: number, y: number, kind: string): number;
   setShown(on: boolean): void;
   setMap(on: boolean): void;
+  /** The player's words, from the next `begin` on. */
+  setWords(words: Readonly<LightWords>): void;
   mapAt(x: number, y: number): number;
   /** The table of the last `begin`, four bytes a cell, row by row: the table's own bytes, not a copy. */
   bytes(): Uint8Array;
@@ -171,7 +193,8 @@ export interface LightTable {
  * src/core/look/); a test hands another.
  */
 export function createLightTable(lookOf: (level: string) => LandLook | null = landLook): LightTable {
-  let shown = true, mapOn = true;
+  let shown = true, mapSet = true, mapOn = true;
+  let brightnessPct: number | null = null, flashing: string | null = null, quality: string | null = null;
   let facts: LightFacts = NO_FACTS;
   let bytes = new Uint8Array(0), glow = new Uint8Array(0);
   let sum = new Float32Array(0);
@@ -182,7 +205,12 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
   function read(state: State, look: LandLook): void {
     spots.length = 0;
     // a shape of a weapon of the player's that is live: it hurts now, and it is what the eye sees burn
-    for (const s of state.shapes) if (s.phase === 'live') spots.push({ shape: s.shape, of: look.weapon });
+    // times the player's Effect brightness (the plan: "multiplies weapon rendering by this slider") and his
+    // Flashing's share; a gem's light is neither a weapon's nor a pulse, and is left
+    const share = (Math.max(brightnessPct ?? settingNumber('vfx_brightness_pct'), 0) / 100)
+      * (flashing === FLASHING_OFF ? 0 : flashing === FLASHING_REDUCED ? look.reducedShare : 1);
+    const weapon: LightOf = share === 1 ? look.weapon : { ...look.weapon, gain: look.weapon.gain * share };
+    for (const s of state.shapes) if (s.phase === 'live') spots.push({ shape: s.shape, of: weapon });
     for (const g of state.field.gems) spots.push({ shape: { kind: 'circle', x: g.pos.x, y: g.pos.y, r: 0 }, of: look.gem });
   }
 
@@ -291,6 +319,7 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
         facts = NO_FACTS; casts = [];
         return false;
       }
+      mapOn = mapSet && quality !== QUALITY_LOW;
       read(state, look);
       cast(state, look, view);
       fill(look, view);
@@ -304,7 +333,12 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
       shown = on;
       if (!on) { facts = NO_FACTS; casts = []; }
     },
-    setMap(on) { mapOn = on; },
+    setMap(on) { mapSet = on; },
+    setWords(words) {
+      if (words.brightnessPct !== undefined) brightnessPct = words.brightnessPct;
+      if (words.flashing !== undefined) flashing = words.flashing;
+      if (words.quality !== undefined) quality = words.quality;
+    },
     mapAt: sample,
     bytes: () => bytes,
     glow: () => glow,

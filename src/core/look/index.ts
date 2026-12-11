@@ -61,6 +61,12 @@ export interface LandLook {
   readonly shadow: { readonly longR: number; readonly wideR: number; readonly offR: number; readonly ofContact: number };
   /** The side of one cell of the light's table on the ground, in L: the light is no finer than this. */
   readonly cellL: number;
+  /**
+   * The share of a weapon's light that is laid under the player's Flashing `reduced` (game-plan/
+   * GAME-PLAN-settings.md l.36, "`reduced` caps luminance pulses"): a weapon's light comes and goes with its
+   * shape, a pulse of luminance. Above nothing and under one; `off` lays none of it and `on` all of it.
+   */
+  readonly reducedShare: number;
 }
 
 /**
@@ -83,6 +89,9 @@ export interface LandLook {
  *  - gem: PICK (the same file: "gems give small cool lights").
  *  - most, glow, cellL: PICKS, mine; no file names them. The glow's ceiling is the plan's (game-plan/
  *    BALANCE-weapons.md l.1211, `weapon_ground_alpha_max`), read by its name where the glow is made.
+ *  - reducedShare: PICK, the share the bodies' hit flash is laid at under Flashing reduced (src/world/bodies/
+ *    plan.ts, HIT_LOOK.reducedAlpha, ruled in BUILD-47 and BUILD-49: "about a third of on's, never above
+ *    half"); no line of the plan gives a share for a light.
  *  - shadow: PICK, by eye from SC1: a soft dark pool as wide as the body and under half as deep, at the feet,
  *    near half as dark as the ground at its middle. Its strength is a share of the plan's contact shadow's own.
  */
@@ -96,6 +105,7 @@ const LA1: LandLook = {
   glow: 0.5,
   shadow: { longR: 1.8, wideR: 1.1, offR: 0.7, ofContact: 1.5 },
   cellL: 0.5,
+  reducedShare: 0.35,
 };
 
 /** The presets, by the land's code as the levels name it (`LA1.1` is of `LA1`). A land not named here is not lit. */

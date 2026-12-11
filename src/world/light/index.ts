@@ -9,10 +9,10 @@ import { landLook } from '../../core/look/index';
 import type { LandLook } from '../../core/look/index';
 import type { State } from '../../sim/contract/types';
 import { createLightTable } from './table';
-import type { CastShadow, LightFacts, LightView } from './table';
+import type { CastShadow, LightFacts, LightView, LightWords } from './table';
 
 export { AFTER_LIGHT, GIVES_LIGHT, WHITE, createLightTable, viewOfState } from './table';
-export type { CastShadow, LightFacts, LightTable, LightView } from './table';
+export type { CastShadow, LightFacts, LightTable, LightView, LightWords } from './table';
 
 /** The side of the soft oval's picture, in px: a look's own, no number of the game. */
 const SOFT_PX = 32;
@@ -129,6 +129,12 @@ export interface WorldLight {
   setShown(on: boolean): void;
   /** The light map on or off. Off is the named fallback (kit/03-METHOD.md l.154): the grade and the coded shadows alone. */
   setMap(on: boolean): void;
+  /**
+   * The player's words, from the next `begin` on (game-plan/GAME-PLAN-settings.md l.34, l.36, l.41): Effect
+   * brightness dims a weapon's light, Flashing `off` lays none of it and `reduced` a share, Graphics quality
+   * `low` is the named fallback. A key that is absent is left as it stands; null is the setting's own start.
+   */
+  setWords(words: Readonly<LightWords>): void;
   /** The colour the floor's map holds at a place, as the drawing's filter reads it: 0xRRGGBB. */
   mapAt(x: number, y: number): number;
   /** The table of the last `begin`, four bytes a cell, row by row. */
@@ -161,6 +167,7 @@ export function createLevelLight(lookOf: (level: string) => LandLook | null = la
       if (!on) { now.hide(); was.hide(); }
     },
     setMap: table.setMap,
+    setWords: table.setWords,
     mapAt: table.mapAt,
     mapBytes: () => table.bytes().slice(),
     shadows: table.shadows,

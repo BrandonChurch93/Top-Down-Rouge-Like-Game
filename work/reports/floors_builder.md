@@ -2,6 +2,18 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 5:50 PM MT: THE PLAYER'S WORDS ON THE LIGHT (rules 13 to 15), taken up by fb29 while the first sheet waits on the lead's look
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- NOTHING OF THE LIGHT IS IN THE GAME, as before: nothing lands before the lead's look.
+- RED FIRST: 3c21d3ef0a60be3b71547845b4c1f4e5ea890809 (tests alone; MEASURED 11 passed, 3 failed: `setWords` is not a function, `reducedShare` is not there). THE CURE is the commit over it.
+- WHAT IS HELD NOW (`tests/world/light/light.test.ts`, 14 tests): `setWords({ brightnessPct, flashing, quality })` on the light, each word for itself, a key that is absent left as it stands, null the setting's own start. (13) Effect brightness (game-plan/GAME-PLAN-settings.md l.34): a weapon's light times the slider; a gem's light is not touched; at the setting's start the table is the same bytes as with no word. (14) Flashing (l.36): `off` lays no weapon's light, `reduced` the look's share of it, `on` all. (15) Graphics quality (l.41): `low` is the named fallback (kit/03-METHOD.md l.154: no map, the grade and the coded shadows stay); `medium` and `high` lay the map; the map set off by hand stays off at every tier.
+- PICKS: (i) `reducedShare` 0.35 in src/core/look/index.ts, LA1: the share the bodies' hit flash is ruled at under Flashing reduced (src/world/bodies/plan.ts, HIT_LOOK.reducedAlpha, BUILD-47 and BUILD-49); no line of the plan gives a share for a light. (ii) That a weapon's light IS a pulse of luminance that Flashing governs, so `off` lays none: mine, on GAME-PLAN-settings.md l.36; the other reading (the light is steady enough to stay under `off`) is one line of src/world/light/table.ts. (iii) `low` as the fallback: mine, on GAME-PLAN-settings.md l.41 and kit/03-METHOD.md l.154.
+- OWED TO THE SCENE (one line of R2, not asked before the lead's look): the scene hands the light its three words where it hands them to its painters (`PictureSink.brightnessPct`, `flashing`, `quality`); the contract's `LevelLight` of ccd498f8 has no door for them, so on his head the light stands at the settings' starts.
+- MEASURED on the head: `npx vitest run tests/world/light` 1 file, 14 passed; `npx tsc --noEmit` exit 0. NOT RUN: a whole npm test, a build, a still with a word handed (the sheet's stills are made at the settings' starts, where rule 13 holds the bytes the same).
+- STILL NOT BUILT: the light of what lives only in the scene's memory (bursts, sparks, traces); a colour a weapon; the lights of props; cast shadows of walls and props; the tests on the built page (the outline measure LR323, the marks' paint checks with the light on, `npm run compare`).
+
 ## Dec 10, 2026, 5:46 PM MT: THE LIGHT ON THE SCENE'S OWN DOOR (R2, his head ccd498f8), ONE RUN
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
