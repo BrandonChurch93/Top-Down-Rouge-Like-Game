@@ -269,7 +269,13 @@ class Loop implements Sim {
     }
     if (pause.stage !== prompt) return;
     if (answer === 'cancel') {
-      pause.stage = 'menu';
+      // game-plan/GAME-PLAN-exact-rules.md l.169: "| End the run or Restart confirm | Leave or Pause
+      // respectively | Cancels without banking or restarting |"; l.103 (G6): End the run is a row of the
+      // Leave prompt. So the confirm of End the run goes back to Leave, and Leave and Restart to Pause.
+      // (Set right Dec 10, 2026, by the lead's order ct87, on floor reader 7's fault 21: every Cancel went
+      // to Pause.) PICK (l.169 names the confirm's Back and no road to it but Leave's row): a confirm of
+      // End the run goes back to Leave whatever asked it. To undo: remember the stage the ask came from.
+      pause.stage = prompt === 'endRun' ? 'leave' : 'menu';
       return;
     }
     if (prompt === 'leave') {
