@@ -2,6 +2,274 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE SWEEP, THIRD LOT (wh32): censer, saints_ray, plague_mire, blight_curse: 124 SMALL CHANGES, 90 CAUGHT, 34 STOOD, 25 HELD, 9 NAMED AS READ; NO FAULT OF THE GAME; ONE HEAD 5443eaa7 OVER 1ecd22fc (written Dec 10, 2026, 10:13 PM MT)
+
+Asked by the lead (wh32, 8:51 PM): "NEXT ROW: the next four weapon files, named by the weapons builder; ask him
+in one line now. ... Add iron_snares_ring.test.ts to your list of files ridden. The same form of answer. Say
+df." Asked at 8:51 PM; his answer of 8:55 PM: "your next four: censer.ts, saints_ray.ts, plague_mire.ts,
+blight_curse.ts"; his own thunder_bell.ts and the six he keeps were left alone. The method is wh29's: the
+seed 20261210, 40 places of a file (or every place, where the file has fewer), each sign turned alone, ridden
+with `--bail 1`, limit 240 s a change, now against 108 files (the 107 and iron_snares_ring.test.ts).
+
+**THE HEAD**: `agent/weapons_helper-sweep` **5443eaa7ccf661dd7cd4c973146304c3a06f7ec5**, four commits over my
+last head 1ecd22fc (c1dfd3db, f95bc4e1, 16efa7dc, 5443eaa7: pushed as each file was done, by the 30 minutes'
+rule), main still caf5e0f3. Four new files in my folder `tests/sim/weapons-sweep/`: `censer-edges.test.ts`
+(5 tests), `saints-ray-edges.test.ts` (29), `plague-mire-edges.test.ts` (8), `blight-curse-edges.test.ts`
+(22); the folder now holds 10 files, 106 tests. No file of src, no file of another hand. MANIFEST not moved.
+
+| file (places) | tried | caught by the 108 | stood | held | named as read |
+|---|---|---|---|---|---|
+| src/sim/weapons/censer.ts (16) | 16 (all) | 11 | 5 | 4 | 1 |
+| src/sim/weapons/saints_ray.ts (68) | 40 | 27 | 13 | 10 | 3 |
+| src/sim/weapons/plague_mire.ts (28) | 28 (all) | 22 | 6 | 6 | 0 |
+| src/sim/weapons/blight_curse.ts (58) | 40 | 30 | 10 | 5 | 5 |
+| all four | 124 | 90 | 34 | 25 | 9 |
+
+No change ran into the time limit. NO FAULT OF THE GAME was seen in the four files: every place that stood is
+a rule the file keeps and no fast test asked.
+
+### The places that stood, and what holds each
+
+**censer.ts** (lines at main caf5e0f3)
+- l.26 `p[0] > f.now - window` to `>=`. HELD: a heal paid exactly one second before a kill is out of the
+  rolling second; the cap is whole again and the kill heals.
+- l.27 `k < kills` to `<=`. NAMED AS READ: one turn more of the loop asks the lesser of the row's heal and
+  what the cap leaves; the row's heal (0.5) is over the cap (0.15), so after one kill the cap leaves nought or
+  the health is full, and the turn heals nothing.
+- l.33 `healed > 0` to `>= 0`. HELD: a kill whose heal restores nothing leaves the rolling second empty.
+- l.51 `a.id - b.id` to `+`. HELD: the bodies in the smoke are hit in the order of their ids, however the
+  field lists them.
+- l.67 `kills > 0` to `>= 0`. HELD on the first row and the evolved: a tick whose hits kill nothing opens
+  no rolling second.
+
+**saints_ray.ts**
+- l.29 `e.pos.x - root.x` to `+`, and l.33 three times (`along >= -e.hurtRadius` to `>`, `along <=
+  length + e.hurtRadius` to `<`, `across <= half + e.hurtRadius` to `<`). HELD, four clauses on the
+  exported `inBeam` itself: the strip is measured from its root; a body whose rim just touches the root from
+  behind, the far end, or the side is in the beam. (In a ride the sector between two ticks covers what the
+  strip would, which is why no ride asked the strip.)
+- l.46 `sweepS * scale` to `/`. HELD on six rows: at the shortest cooldown the circle shrinks by the cast's
+  scale. PICK of the test: a rate no build reaches (`cooldown / cooldown_min_s`), laid by hand.
+- l.83 `CLOCKWISE * TURN * s.turned` to `CLOCKWISE / TURN`. HELD on six rows: the beam hits what it passes
+  over on a tick, not its wake: a foe that comes to a place every beam has passed is not hit by that cast.
+- l.86 `Math.min(before, after)` to `max`, l.87 `Math.max` to `min`, l.93 `hi + turn` to `-`. HELD by
+  one clause on six rows (the third change red on the evolved row, the one with two beams): a foe between two
+  steps of a hurried beam is hit by every beam. The same PICK.
+- l.92 `until: s.from + s.ticks - 1` to `+ 1`. HELD on six rows: the beam's shape stands to the last tick
+  of its circle.
+- l.71 `facing + (b * TURN) / beams` to `-`, l.92 `cos(after + turn)` to `-`, l.93 `before + turn` to
+  `-`. NAMED AS READ: each lays a beam's turn the other way round; with one beam or two (every row of the
+  data) the turn is nought or half a circle, and the other way round is the same line. A row of three beams
+  would be moved by each.
+
+**plague_mire.ts**
+- l.49 `beat(f, 'end', pools[0]!, false)` to `true`. HELD: a pool the cap closes ends with `last` false.
+- l.71 four times (`radius + (spread * Math.max(age, 0)) / p.life`: `+` to `-`, `*` to `/`, `max` to
+  `min`, `/` to `*`). HELD by one clause: the Drowned Fen's said circle is the row's radius while it
+  bubbles, then grows evenly by the row's growth over its life.
+- l.72 `until: p.openAt + p.life - 1` to `+ 1`. HELD on six rows: a pool's shape stands from its cast to
+  the last tick of its life.
+
+**blight_curse.ts**
+- l.41 `e.hp > 0` to `>= 0`. HELD on six rows: a lone target whose health is spent to nought, not yet off
+  the field (laid by the test's hand), takes no return of the thread.
+- l.109 `t.left === 1 + row(f, 'pest_jumps')` to `!==`. HELD: a burst says `burst` where the cursed foe
+  died and no `jump` for its first strike; each jump after says `jump` at the body it strikes.
+- l.112 `t.last < 0 && !t.pest` to `t.pest`. HELD on six rows: the first strike's thread is drawn from
+  where the knight stands as it lands, not where he stood as the cast began.
+- l.140 `m.until <= f.now` to `<`. HELD: a cursed boss's lost step bursts on the last tick inside the Rot
+  time, and bursts into nothing on the tick it ends.
+- l.189 `num('w_curse_windup_s') * scale` to `/`. HELD on six rows: a hurried cast's wind-up shrinks by its
+  scale. The same PICK of a rate laid by hand.
+- l.103, l.109, l.112 `t.last < 0` to `<=`. NAMED AS READ: `t.last` is -1 or a body's id, and ids begin
+  at 1 (src/sim/contract/state.ts l.349, `nextId`): STATED.
+- l.139 `left.tick < m.until` to `<=`. NAMED AS READ: a death of the tick `until` is read a tick later,
+  and the mark is dropped on the tick `until` (l.140): no mark stands to read it. STATED.
+- l.193 `t.left > 0` to `>= 0`. NAMED AS READ: a thread is laid with one strike and more and is dropped on
+  the tick it is spent (l.195). STATED.
+
+### What is MEASURED
+
+- Each of the 124 changes: `timeout -k 5 240 nice -n 5 npx vitest run <the 108 files> --bail 1`; exit 0 is
+  STOOD, 124 or 137 TIME, any other exit CAUGHT. The rides ran from 8:57 PM to 10:09 PM and took 691 s,
+  1,580 s, 777 s and 1,255 s (4,303 s). None met the limit.
+- After the last ride (10:09 PM): `pgrep -fc vitest` 0; the four files of src `cmp`-equal to the copies kept
+  before the first change; `git status --short` empty.
+- Each clause red on its own change and green on the head, each change laid alone in a scratch copy of the
+  tree (`one.mjs <file> <i> <test file>`): censer #1, #9, #12 each 1 failed, #16 2 failed, #3 5 passed
+  (named as read), #0 5 passed; saints_ray #1, #7, #8, #10 each 1 failed, #11, #20, #24, #25, #31 each 6
+  failed, #33 1 failed, #14, #29, #34 29 passed (named as read), #0 29 passed; plague_mire #8, #11, #12, #13,
+  #14 each 1 failed, #16 6 failed, #0 8 passed; blight_curse #5, #18, #37 each 6 failed, #14, #28 each 1
+  failed, #12, #15, #16, #26, #39 22 passed (named as read), #0 22 passed.
+- The premises named as read, by a query test in the scratch copy (not committed): `w_censer_heal_per_kill_evolved`
+  0.5, `kill_heal_cap_per_s` 0.15; `w_ray_beams` 1, 1, 1, 1, 1, 2 by row.
+- On the files of the head 5443eaa7 in the real tree (10:10 PM; the fourth test file was committed right
+  after these runs with no other change, and `git status --short` was empty after it): `npx vitest run tests/sim/weapons-sweep/`: 10 files, 106
+  passed, 2.1 s. `npx tsc --noEmit -p tsconfig.json`: exit 0. The 108 files and my folder in one run: 118
+  files, 5,113 passed, 0 failed, 58 s.
+- df: 2716 MB free at 10:13 PM (2,544 at 8:52 PM; the scratch copy of the tree is about 207 MB of that and is
+  removed after this record).
+
+### NOT RUN
+
+The whole `npm test`; the build; the 32 other files of tests/sim/weapons that the list leaves out (the
+`.real` files, the `made_7*` files, whole_run, the loops, the quiver far and spots files,
+stormward_snares_ring). A place named "stood" stood against the 108 files; a `.real` file may hold some.
+The three premises marked STATED above were read, not ridden.
+
+### A trap of the method, met again
+
+The sample's line number does not say which sign of the line is turned: saints_ray #11 (l.46) is the `*` of
+`sweepS * scale`, not of the wind-up beside it; my first clause held the wrong one and was green on the
+change. The mark of `show.mjs` is read before a clause is written, and every clause is ridden against its
+own change before it is counted.
+
+### The 124 changes
+
+**censer.ts**
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 26 | `>` to `>=` | STOOD | 59 |  |
+| 2 | 26 | `-` to `+` | CAUGHT | 54 | censer.test.ts |
+| 3 | 27 | `<` to `<=` | STOOD | 58 |  |
+| 4 | 28 | `+` to `-` | CAUGHT | 53 | censer.test.ts |
+| 5 | 30 | `min` to `max` | CAUGHT | 14 | censer.test.ts |
+| 6 | 30 | `-` to `+` | CAUGHT | 40 | mutation.test.ts |
+| 7 | 30 | `-` to `+` | CAUGHT | 52 | censer.test.ts |
+| 8 | 31 | `<=` to `<` | CAUGHT | 40 | mutation.test.ts |
+| 9 | 33 | `>` to `>=` | STOOD | 58 |  |
+| 10 | 45 | `!` to `(none)` | CAUGHT | 21 | contract3.test.ts |
+| 11 | 45 | `true` to `false` | CAUGHT | 16 | contract3.test.ts |
+| 12 | 51 | `-` to `+` | STOOD | 59 |  |
+| 13 | 55 | `>` to `>=` | CAUGHT | 22 | contract3.test.ts |
+| 14 | 60 | `true` to `false` | CAUGHT | 46 | guard.test.ts |
+| 15 | 61 | `!` to `(none)` | CAUGHT | 39 | mutation.test.ts |
+| 16 | 67 | `>` to `>=` | STOOD | 60 |  |
+
+**saints_ray.ts**
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 29 | `-` to `+` | STOOD | 59 |  |
+| 2 | 31 | `*` to `/` | CAUGHT | 20 | facing_turned.test.ts |
+| 3 | 31 | `+` to `-` | CAUGHT | 21 | facing_turned.test.ts |
+| 4 | 31 | `*` to `/` | CAUGHT | 18 | facing_turned.test.ts |
+| 5 | 32 | `*` to `/` | CAUGHT | 18 | facing_turned.test.ts |
+| 6 | 32 | `-` to `+` | CAUGHT | 44 | facing_turned.test.ts |
+| 7 | 33 | `>=` to `>` | STOOD | 70 |  |
+| 8 | 33 | `<=` to `<` | STOOD | 66 |  |
+| 9 | 33 | `&&` to `\|\|` | CAUGHT | 30 | contract3.test.ts |
+| 10 | 33 | `<=` to `<` | STOOD | 63 |  |
+| 11 | 46 | `*` to `/` | STOOD | 62 |  |
+| 12 | 54 | `min` to `max` | CAUGHT | 47 | hits_before.test.ts |
+| 13 | 54 | `max` to `min` | CAUGHT | 71 | saints_ray.test.ts |
+| 14 | 71 | `+` to `-` | STOOD | 68 |  |
+| 15 | 71 | `*` to `/` | CAUGHT | 32 | contract3.test.ts |
+| 16 | 71 | `/` to `*` | CAUGHT | 19 | contract3.test.ts |
+| 17 | 72 | `*` to `/` | CAUGHT | 25 | facing_turned.test.ts |
+| 18 | 72 | `-` to `+` | CAUGHT | 29 | contract3.test.ts |
+| 19 | 83 | `+` to `-` | CAUGHT | 47 | hits_before.test.ts |
+| 20 | 83 | `*` to `/` | STOOD | 58 |  |
+| 21 | 85 | `+` to `-` | CAUGHT | 44 | hits_before.test.ts |
+| 22 | 85 | `*` to `/` | CAUGHT | 16 | hits_before.test.ts |
+| 23 | 85 | `*` to `/` | CAUGHT | 14 | hits_before.test.ts |
+| 24 | 86 | `min` to `max` | STOOD | 57 |  |
+| 25 | 87 | `max` to `min` | STOOD | 60 |  |
+| 26 | 89 | `<` to `<=` | CAUGHT | 18 | reads.test.ts |
+| 27 | 90 | `*` to `/` | CAUGHT | 45 | hits_before.test.ts |
+| 28 | 90 | `/` to `*` | CAUGHT | 16 | hits_before.test.ts |
+| 29 | 92 | `+` to `-` | STOOD | 60 |  |
+| 30 | 92 | `+` to `-` | CAUGHT | 22 | facing_turned.test.ts |
+| 31 | 92 | `-` to `+` | STOOD | 59 |  |
+| 32 | 93 | `+` to `-` | CAUGHT | 50 | hits_before.test.ts |
+| 33 | 93 | `+` to `-` | STOOD | 59 |  |
+| 34 | 93 | `+` to `-` | STOOD | 59 |  |
+| 35 | 93 | `\|\|` to `&&` | CAUGHT | 43 | hits_before.test.ts |
+| 36 | 98 | `\|\|` to `&&` | CAUGHT | 16 | hits_before.test.ts |
+| 37 | 98 | `!` to `(none)` | CAUGHT | 15 | hits_before.test.ts |
+| 38 | 106 | `<` to `<=` | CAUGHT | 23 | contract3.test.ts |
+| 39 | 109 | `===` to `!==` | CAUGHT | 18 | contract3.test.ts |
+| 40 | 109 | `===` to `!==` | CAUGHT | 19 | contract3.test.ts |
+
+**plague_mire.ts**
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 29 | `*` to `/` | CAUGHT | 19 | plague_mire.test.ts |
+| 2 | 30 | `<` to `<=` | CAUGHT | 12 | plague_mire.test.ts |
+| 3 | 40 | `!==` to `===` | CAUGHT | 9 | plague_mire.test.ts |
+| 4 | 40 | `&&` to `\|\|` | CAUGHT | 13 | plague_mire.test.ts |
+| 5 | 43 | `+` to `-` | CAUGHT | 24 | plague_mire.test.ts |
+| 6 | 44 | `*` to `/` | CAUGHT | 22 | plague_mire.test.ts |
+| 7 | 47 | `>=` to `>` | CAUGHT | 20 | plague_mire.test.ts |
+| 8 | 49 | `false` to `true` | STOOD | 73 |  |
+| 9 | 64 | `-` to `+` | CAUGHT | 11 | plague_mire.test.ts |
+| 10 | 65 | `>=` to `>` | CAUGHT | 11 | plague_mire.test.ts |
+| 11 | 71 | `+` to `-` | STOOD | 58 |  |
+| 12 | 71 | `*` to `/` | STOOD | 59 |  |
+| 13 | 71 | `max` to `min` | STOOD | 58 |  |
+| 14 | 71 | `/` to `*` | STOOD | 57 |  |
+| 15 | 72 | `+` to `-` | CAUGHT | 22 | contract3.test.ts |
+| 16 | 72 | `-` to `+` | STOOD | 60 |  |
+| 17 | 72 | `<` to `<=` | CAUGHT | 53 | mire_anim_guard.test.ts |
+| 18 | 74 | `<` to `<=` | CAUGHT | 20 | plague_mire.test.ts |
+| 19 | 77 | `+` to `-` | CAUGHT | 12 | plague_mire.test.ts |
+| 20 | 79 | `+` to `-` | CAUGHT | 20 | plague_mire.test.ts |
+| 21 | 79 | `*` to `/` | CAUGHT | 11 | plague_mire.test.ts |
+| 22 | 79 | `/` to `*` | CAUGHT | 20 | plague_mire.test.ts |
+| 23 | 85 | `true` to `false` | CAUGHT | 20 | plague_mire.test.ts |
+| 24 | 86 | `!` to `(none)` | CAUGHT | 19 | plague_mire.test.ts |
+| 25 | 96 | `===` to `!==` | CAUGHT | 20 | contract3.test.ts |
+| 26 | 96 | `&&` to `\|\|` | CAUGHT | 17 | contract3.test.ts |
+| 27 | 96 | `===` to `!==` | CAUGHT | 20 | contract3.test.ts |
+| 28 | 96 | `-` to `+` | CAUGHT | 17 | contract3.test.ts |
+
+**blight_curse.ts**
+
+| i | line | change | verdict | secs | first red file |
+|---|---|---|---|---|---|
+| 1 | 41 | `!==` to `===` | CAUGHT | 18 | contract3.test.ts |
+| 2 | 41 | `&&` to `\|\|` | CAUGHT | 22 | contract3.test.ts |
+| 3 | 41 | `!` to `(none)` | CAUGHT | 26 | contract3.test.ts |
+| 4 | 41 | `&&` to `\|\|` | CAUGHT | 19 | contract3.test.ts |
+| 5 | 41 | `>` to `>=` | STOOD | 59 |  |
+| 6 | 71 | `!` to `(none)` | CAUGHT | 27 | contract3.test.ts |
+| 7 | 76 | `!` to `(none)` | CAUGHT | 51 | blight_curse.test.ts |
+| 8 | 77 | `&&` to `\|\|` | CAUGHT | 14 | blight_curse.test.ts |
+| 9 | 80 | `+` to `-` | CAUGHT | 14 | blight_curse.test.ts |
+| 10 | 88 | `===` to `!==` | CAUGHT | 14 | blight_curse.test.ts |
+| 11 | 97 | `+` to `-` | CAUGHT | 14 | blight_curse.test.ts |
+| 12 | 103 | `<` to `<=` | STOOD | 61 |  |
+| 13 | 103 | `!` to `(none)` | CAUGHT | 52 | guard.test.ts |
+| 14 | 109 | `===` to `!==` | STOOD | 59 |  |
+| 15 | 109 | `<` to `<=` | STOOD | 59 |  |
+| 16 | 112 | `<` to `<=` | STOOD | 59 |  |
+| 17 | 112 | `&&` to `\|\|` | CAUGHT | 26 | contract3.test.ts |
+| 18 | 112 | `!` to `(none)` | STOOD | 58 |  |
+| 19 | 120 | `\|\|` to `&&` | CAUGHT | 50 | blight_curse.test.ts |
+| 20 | 120 | `!` to `(none)` | CAUGHT | 14 | blight_curse.test.ts |
+| 21 | 123 | `*` to `/` | CAUGHT | 13 | blight_curse.test.ts |
+| 22 | 131 | `===` to `!==` | CAUGHT | 13 | blight_curse.test.ts |
+| 23 | 134 | `===` to `!==` | CAUGHT | 14 | blight_curse.test.ts |
+| 24 | 134 | `-` to `+` | CAUGHT | 14 | blight_curse.test.ts |
+| 25 | 139 | `&&` to `\|\|` | CAUGHT | 14 | blight_curse.test.ts |
+| 26 | 139 | `<` to `<=` | STOOD | 58 |  |
+| 27 | 139 | `-` to `+` | CAUGHT | 52 | boss_step_edge.test.ts |
+| 28 | 140 | `<=` to `<` | STOOD | 58 |  |
+| 29 | 142 | `===` to `!==` | CAUGHT | 50 | blight_curse.test.ts |
+| 30 | 144 | `!` to `(none)` | CAUGHT | 14 | blight_curse.test.ts |
+| 31 | 161 | `<` to `<=` | CAUGHT | 13 | blight_curse.test.ts |
+| 32 | 163 | `>=` to `>` | CAUGHT | 14 | blight_curse.test.ts |
+| 33 | 169 | `+` to `-` | CAUGHT | 15 | blight_curse.test.ts |
+| 34 | 170 | `+` to `-` | CAUGHT | 13 | blight_curse.test.ts |
+| 35 | 182 | `!==` to `===` | CAUGHT | 13 | blight_curse.test.ts |
+| 36 | 189 | `+` to `-` | CAUGHT | 13 | blight_curse.test.ts |
+| 37 | 189 | `*` to `/` | STOOD | 58 |  |
+| 38 | 189 | `false` to `true` | CAUGHT | 17 | reads.test.ts |
+| 39 | 193 | `>` to `>=` | STOOD | 58 |  |
+| 40 | 193 | `&&` to `\|\|` | CAUGHT | 25 | contract3.test.ts |
+
 ## THE SWEEP, SECOND LOT (wh31): rune_stones, storm_falcons, iron_snares, the_wild_hunt: 160 SMALL CHANGES, 136 CAUGHT, 24 STOOD (4 OF THEM CAUGHT BY A QUICK FILE THE LIST LEFT OUT), 15 HELD, 5 NAMED AS READ; ONE HEAD 1ecd22fc OVER b3f193d8; AND A DISK INCIDENT OF MY MAKING (Dec 10, 2026, 8:27 PM MT)
 
 Asked by the lead (wh31, 7:00 PM): "Next: the sweep on the next files the weapons builder names; ask him in one
