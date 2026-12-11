@@ -24,7 +24,7 @@ import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
 import { BUY as FORGE_BUY, REFUND as FORGE_REFUND, SINGLES as FORGE_SINGLES, newSaveView as newForge, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
-import { screens as MAP_SCREENS } from '../../ui/binders/world_map';
+import { ENTER as MAP_ENTER, LANDS, landControl, screens as MAP_SCREENS } from '../../ui/binders/world_map';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
 import { BACK, SETTINGS, SETTINGS_TAB } from '../core';
@@ -158,6 +158,17 @@ export class Focus {
    */
   peek(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
     const live = controls.filter((c) => c.enabled && c.id !== 'pause');
+    // ON THE WORLD MAP THE LAND IN FOCUS IS THE LAND PICKED (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM
+    // MT, (a): "With keys or a controller the focus moves over the lands and the land in focus is the land
+    // picked ... a tap or a click on a plaque still only picks ... the ring lies on plaques alone. My YES of
+    // Dec 3, 4:12 PM ... is withdrawn"; game-plan/GAME-PLAN-settings.md l.292; floor reader 7's failing test
+    // tests/app/map-enter-opens-land-in-focus.test.ts). While the map stands the focus is on the plaque the
+    // composed map marks as picked (src/ui/compose.ts, `Control.picked`), whoever picked it: the keys (the
+    // stops of `takeIntent`), a tap, or the map itself as it opens. Read before every other rule: no press on
+    // ENTER or on Back takes the ring off the plaques. To undo: these two lines out (the first landing of the
+    // map, below, stands without them).
+    const plaque = MAP_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.picked === true && c.aside !== true) : undefined;
+    if (plaque !== undefined) return plaque.id;
     // PICK (game-plan/SCREENS-menus.md l.580: a land of the World Map, locked or not, is picked on the map and the
     // map stays; no line says where the focus stands after a press that changes the moment of a screen and
     // leaves the screen; the lead's YES of Dec 3, 2026, 4:12 PM MT): a new screen takes its first control that
@@ -575,8 +586,14 @@ const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
  * OUTFITTER was pressed on the Loadout, the Outfitter closed by Back, and the focus stood on RIDE OUT, where
  * a Confirm began the ride. OUTFITTER has the focus back; and START after it, when the Loadout closes in its
  * turn. To undo: `OUTFITTER_SCREENS` out of this list.
+ * THE WORLD MAP TOO (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (b): "the focus returns to the
+ * control pressed (LEVEL SELECT), the same for every door of Main where that control still stands and takes a
+ * press"; his sa94 (2); floor reader 7's failing test tests/app/map-back-to-main-ride-saved.test.ts). LEVEL
+ * SELECT was pressed on a Main with a ride saved, the map closed by Back, and the focus stood on CONTINUE,
+ * the first control of that Main, where a Confirm took the ride up again. LEVEL SELECT has the focus back.
+ * To undo: `MAP_SCREENS` out of this list.
  */
-const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS), ...BUY_SCREENS, ...REFUND_SCREENS, ...LOADOUT_SCREENS, ...OUTFITTER_SCREENS];
+const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS), ...BUY_SCREENS, ...REFUND_SCREENS, ...LOADOUT_SCREENS, ...OUTFITTER_SCREENS, ...MAP_SCREENS];
 /** The screens that stand as one under a rail of tabs, each list one shell: the three of the Codex (src/ui/binders/codex_armoury.ts, `TABS`). */
 const SHELLS: readonly (readonly string[])[] = [Object.values(CODEX_TABS)];
 /** The shell a screen is of, by its first screen; a screen of no shell is its own. */
@@ -687,6 +704,17 @@ function read(core: Core, controls: readonly ControlLike[], intent: Intent): boo
   }
 }
 
+/** The stops of the World Map: the plaques of the lands that take a press, in the order of the data (src/ui/binders/world_map.ts, `LANDS`). */
+function mapStops(controls: readonly ControlLike[]): string[] {
+  return LANDS.map((land) => landControl(land.code)).filter((id) => controls.some((c) => c.id === id && c.enabled));
+}
+/** The land a step from the land in focus comes to, or undefined at an end of the lands (no way round) and off a plaque. */
+function mapStep(controls: readonly ControlLike[], on: string | null, step: 1 | -1): string | undefined {
+  const stops = mapStops(controls);
+  const now = on === null ? -1 : stops.indexOf(on);
+  return now < 0 ? undefined : stops[now + step];
+}
+
 /** Take an intent on the screen showing. Returns what it became. */
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
   const screen = core.screen();
@@ -713,6 +741,16 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
     case 'confirm': {
       const id = focus.on(screen, controls);
       if (id === null) return 'none';
+      // ON THE WORLD MAP A CONFIRM ON THE LAND IN FOCUS OPENS ITS LAND VIEW (the lead's ruling fr7za, (a):
+      // "Enter, Space or A on an open land opens its Land view; on a locked land nothing"; l.292: "`Enter`/
+      // `Space` opens or starts", "`A` opens or starts"). The land in focus is the land picked (`Focus.peek`),
+      // and the way into the land picked is the map's ENTER, which takes no press on a locked land
+      // (src/ui/binders/world_map.ts): the Confirm is the press of it, or nothing.
+      if (MAP_SCREENS.some((m) => m === screen.id) && mapStops(controls).includes(id)) {
+        if (!has(MAP_ENTER)) return 'none';
+        focus.press(screen, MAP_ENTER);
+        return core.act(MAP_ENTER);
+      }
       focus.press(screen, id);
       return core.act(id);
     }
@@ -722,6 +760,17 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // does, and on no other screen: no other row of the plan's table of the menus names those keys (l.291,
       // the Title and Main: "Arrows/`Tab`"). Floor reader 7's fault 41 of Dec 11, 2026.
       if (intent.stops === true && ![...MAP_SCREENS, ...LAND_SCREENS].some((id) => id === screen.id)) return 'none';
+      // ON THE WORLD MAP THE STOPS ARE THE LANDS, AND THEY CLAMP (the lead's ruling fr7za, (a): "the focus
+      // moves over the lands ... the stops clamp, no wrap; the ring lies on plaques alone"). A step picks the
+      // land beside the one in focus, as a tap on its plaque does, and the focus is on the land picked
+      // (`Focus.peek`); at the first and at the last land a step that way is nothing.
+      // PICK (the ruling names no way for an arrow, and floor reader 7's test leaves it to the owner): the
+      // lands stand in the order of the data, Right and Down the next, Left and Up the one before. To undo:
+      // `mapStep` is the one place that order is read.
+      if (MAP_SCREENS.some((m) => m === screen.id)) {
+        const to = mapStep(controls, focus.on(screen, controls), intent.step);
+        return to === undefined ? 'none' : core.act(to);
+      }
       // GAME-PLAN-settings.md l.297: "`Left`/`Right` adjust sliders in single-press steps"; the D-pad's too.
       const on = intent.across === true ? focus.peek(screen, controls) : null;
       if (on !== null && sliderIds().includes(on)) return core.act(`${on}:${STEPPER_ENDS[intent.step > 0 ? 1 : 0]}`);
