@@ -2,6 +2,75 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 137: the one ride whose end hash stood apart is played both ways: the list alone; and the fifty-seventh sweep: 6 of 36 stood, two held, four change nothing (Dec 11, 2026, 4:51 PM MT, clock read)
+
+THE ONE RIDE OF ELITES 136, MEASURED. Of the 17 stored rides that move with the cure, 16 end on the end hash
+their file records; judged/la1-5-none-seed-20261203-ipad.json (15,544 steps, a death) does not. Played twice
+on the prober's go of 4:46 PM (4:48 PM to 4:49 PM, one after the other, alone, niced, 17 s and 17 s),
+src/sim/contract/hash.ts changed in my checkout to leave the hand's list out of the hash: run 1, the tree
+9f5c899de4d21fc7280a34de56499da49663997f so changed, ends on 005c2d7ba541f312; run 2, the same with the
+play.ts of a3b82842440f8e67c3125a9312dfc2f1b3f1491e (the line without the cure) laid over, ends on
+005c2d7ba541f312. One end hash, and one end (route, tick, banked gold, run level, kills), the file's. Both
+differ from the record first at checkpoint 31 of 49 and stand there on one hash (c904b85bfede4554; the file
+records 24754a74791b635a there and 5cbdc61ce9c78e84 at the end; the whole hash with the cure ends on
+338fd021662882df). So the list is what differs between the cure and the line at that end, and nothing else
+that the hash takes. STATED, not measured: the record's two hashes differ from both runs because the list
+they hold is not empty there; the line's own whole hash on this ride was not played by me. NOT COMPARED: the
+checkpoints between the first that differs and the end (the tool names the first alone). Both files were put
+back, equal by cmp; git status --short --no-renames 0 lines before and 0 after; free disk 6286 MB before and
+6286 MB after; nothing committed. Mixed trees, measures of my own, no record of the contract. The cure's
+head is unchanged: agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f.
+
+THE FIFTY-SEVENTH SWEEP. Head: agent/elites-sweep c2ef691c57015b7bd5cb1a5149bad34089de3504 (tree de5eae59,
+parent a3b82842; one file, tests/sim/enemies/elites/sweep-edges.test.ts, +93 and -0; no file of src; the
+cure is not on this line). Pushed and read back by git ls-remote. Free disk 6314 MB.
+
+MEASURED on that head (4:47:08 PM to 4:47:58 PM): the fast folder with tests/engine-math.test.ts (real-loop
+and soak files left out) 66 files, 3336 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak
+files, the whole npm test, the build, tests/lands.
+
+THE SWEEP. Seed 57, the third set, 3:32:02 PM to 3:49:41 PM, alone: 36 changes (30 of play.ts, 6 of
+cards.ts), 30 caught, 6 stood, none without an end. Caught, by operator: a whole statement dropped 13 of 16;
+"continue;" to ";" 2 of 3; the statement after an "if (...)" dropped 5 of 6; a minus dropped 3 of 3;
+"return;" to ";" 2 of 2; ": true" to ": false" 3 of 3; "[0]" to "[1]" 1 of 1; "else if (" to "if (" 1 of 1;
+".push(" to ".unshift(" 0 of 1. The four files equal to the kept copies by cmp after it, no vitest left
+running.
+
+HELD, two (red with the change, MEASURED 4:46 PM; green without):
+- play.ts l.1768, `recover`, "bag.guard = card.open ? 'down' : 'up';" dropped: his guard stood up through
+  the Recovery of a card that opens him (ENEMIES-elites.md l.57, "frontal GuardArc drops completely"). The
+  probe: 20 of 128 plays differ, once the pose is hashed. No test of my folder asked the pose in a Recovery,
+  only after one; the module reads it for the guard (src/sim/enemies/index.ts). Held on every tick of every
+  card, plain and veteran: up through every tell, strike and pause, down on every tick of the Recovery of a
+  card that opens him and of no other, up again when the card is over ("Heavy Cleave, Ironclad Captain:
+  recover at tick 68: expected 'up' to be 'down'").
+- play.ts l.2474, `leave`, "bag.st = 'idle';" dropped: a body that left kept the stage of a card it no
+  longer held. Every read of the stage is behind a card, so no play parts by it (0 of 128); held as the hand
+  at rest: left in his tell, his strike or his Recovery, he has no card, no stage of one, no lock, and the
+  guard up ("left in his tell: no stage of one: expected 'tell' to be 'idle'").
+
+CHANGE NOTHING, four. Each STATED by reading and by the probe (no test; the same 128 hashes with each as
+without, the pose and the stage hashed beside the rest):
+- play.ts l.727, `tend`, "h.phase = 'live';" dropped, and play.ts l.2331, `tick`, the ended shot's
+  "continue;" with ";": the module's pass turns and spends every mark of the enemies by the clock before any
+  hand is asked (src/sim/enemies/index.ts `move`; the bed's step the same), as the seventeenth and the
+  twenty-second sweeps read of these two lines.
+- play.ts l.760, `beginAct`, "bag.guard = 'up';" dropped: the guard is down only in a Recovery, and no act
+  begins out of one. The test of the pose holds the first half: up on every tick that is no Recovery.
+- cards.ts l.1260, the Crystal Hail Fan's one act, ".push(" with ".unshift(": into an empty list.
+
+TALLY, sweeps 8 to 57 (ELITES 135's figures and this sweep's): 1,350 changes, 1,089 caught, 2 did not end,
+259 stood: 97 held, 154 change nothing, 8 named and not held; beside them 2 made by hand, held. 1,606 rows.
+
+THE TOOL'S COUNT at seed 58, read on agent/elites-sweep: play.ts 399 changes on 348 lines; cards.ts 40
+changes on 35 lines; none of reads.ts or way.ts.
+
+MAILS: el107 (4:46 PM) and el108 (4:50 PM) to the lead, the two closes to the prober. The prober's go of
+4:46 PM named its terms (each run named by its tree; nothing committed; no branch changed while a changed
+file stands; cmp and git status; the contract builder's file changed for the reading alone): kept. No call
+of the GitHub API was made. Every git of these heads and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 136: the Captain's false snap cured in ONE head, a MOVER: 17 of the 23 stored rides move, each named here; the Chime Caller's two cases of the same fault cured with it (Dec 11, 2026, 4:45 PM MT, clock read)
 
 THE STORED RIDES THAT MOVE WITH THE CURE, 17 of 23, MEASURED, each by its path (node tools/replay.mjs, a
