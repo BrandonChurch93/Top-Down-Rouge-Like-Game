@@ -17,13 +17,13 @@ import { describe, expect, it } from 'vitest';
 import { THAW } from '../../../src/world/bodies/ice';
 
 type State = { tick: number; inView: number; heldInView: number; heldAll?: number; drawCalls: number; pictures: number; median: number; ninetyFifth: number; worst: number; thawedItems?: number; thawPictures?: number; thawShapes?: number };
-type Case = { window: string; ride: string; seed: number; capRow: string; cap: number; step: number; thawTicks: number; mostPicturesABody: number; states: Record<string, State>; thawOverHeld: { median: number; ninetyFifth: number }; thawOverFree: { median: number; ninetyFifth: number } };
+type Case = { window: string; ride: string; seed: number; capRow: string; cap: number; step: number; thawTicks: number; mostPicturesABody: number; states: Record<string, State>; thawOverSameTick: { median: number; ninetyFifth: number }; thawOverHeld: { median: number; ninetyFifth: number }; thawOverFree: { median: number; ninetyFifth: number } };
 const FILE = 'assets-src/body-ice/proof/thaw-time-measures.json';
 const read = (): { tree: string; drawing: string; freeze: string; picturesTimed: number; sources: Record<string, string>; cases: Record<string, Case> } => JSON.parse(readFileSync(resolve(FILE), 'utf8'));
 /** The four windows (config: windows). */
 const WINDOWS = ['wide', 'ipad', 'phoneUpright', 'phoneSideways'] as const;
 /** The states timed of each window, in the order they are timed. */
-const STATES = ['free', 'held', 'thawFirst', 'thawMiddle', 'thawAfter', 'thawFirstReduced'] as const;
+const STATES = ['free', 'held', 'thawFirst', 'thawMiddle', 'thawAfter', 'freeFirst', 'thawFirstReduced'] as const;
 const round = (n: number): number => Math.round(n * 1000) / 1000;
 
 describe('the frame\'s time on the tick of the thaw, a whole pack at each window\'s cap (O1216, BUILD-56 1 (e))', () => {
@@ -84,11 +84,17 @@ describe('the frame\'s time on the tick of the thaw, a whole pack at each window
     }
   });
 
-  it('a picture of the thaw\'s tick is no more draw calls than one of the held pack, and the record\'s quotients are its own times\'', () => {
+  // THE SAME TICK WITH NO THAW (`freeFirst`, a page that never saw the stand-in) is what the thaw's tick is held against:
+  // the thaw's tick is one tick on from the held pack, and a tick moves other things than the ice (MEASURED Dec 10, 2026,
+  // the sideways phone: 9 draw calls on the thaw's tick and 9 on the same tick with no thaw, beside 7 of the held pack).
+  it('a picture of the thaw\'s tick is no more draw calls than one of the same tick with no thaw, and the record\'s quotients are its own times\'', () => {
     const m = read();
     for (const w of WINDOWS) {
       const c = m.cases[w]!, s = c.states;
-      expect(s.thawFirst!.drawCalls, w).toBeLessThanOrEqual(s.held!.drawCalls);
+      expect(s.freeFirst!.tick, w).toBe(s.thawFirst!.tick);
+      expect(s.freeFirst!.heldInView, w).toBe(0);
+      expect(s.thawFirst!.drawCalls, w).toBeLessThanOrEqual(s.freeFirst!.drawCalls);
+      expect(c.thawOverSameTick.median, w).toBe(round(s.thawFirst!.median / s.freeFirst!.median));
       expect(c.thawOverHeld.median, w).toBe(round(s.thawFirst!.median / s.held!.median));
       expect(c.thawOverHeld.ninetyFifth).toBe(round(s.thawFirst!.ninetyFifth / s.held!.ninetyFifth));
       expect(c.thawOverFree.median).toBe(round(s.thawFirst!.median / s.free!.median));
