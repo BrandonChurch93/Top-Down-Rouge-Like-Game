@@ -101,6 +101,110 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O2975 LOT 1, THE RUNNER'S ESCAPE LINE OF EVERY LAND RIDDEN ON THE REAL LOOP (the lead's br186 of 10:39 PM MT, Dec 10, 2026; written 11:08 PM MT, clock read)
+
+ONE commit over 1f66ba3296c8c7d3e2924ec54e4e19583d382179: one new test,
+`tests/sim/boss/runner-escape-lands-ride.test.ts`, and this record. Tests alone: no line of `src/` is
+changed. Nothing moved: no stored ride, no data. PICKS: none. No fault of the game was found.
+
+MEASURED on this tree, ALONE on my machine (no run beside it by a reading of the processes before; one
+reading of a commit's diff by `gh api` was made while it ran), 11:04:55 to 11:07:37 PM MT, Dec 10, 2026:
+`tsc --noEmit` 0; vitest 21 files (the twenty of the head before and the new one): 479 passed, 0 failed,
+0 skipped, 0 todo; `node tools/skips.mjs --check` exit 0. The new file: 10 tests, 55 s. NOT RUN: the
+whole `npm test`, `npm run build`, any file of `tests/` outside those twenty-one. Free disk: 3,569 MB.
+
+### 0. The lines and what stood before
+
+By the count of the head before (213 of the boss cards' 497 lines cited by no test), five of the eight
+Escape lines of the Runners were cited by none: `game-plan/boss-cards/LA1-borderland-keep.md` l.182,
+`LA4-scorched-wastes.md` l.193, `LA5-frostpeak-pass.md` l.165, `LA6-ashen-citadel.md` l.164,
+`LA8-dawnreach-terrace.md` l.205. Read against each land's tests first: the role's law of the escape is
+held on a fixture (`runner.test.ts`, `roles.test.ts`), the gems on the real loop on one level of each map
+shape (`escape-gems-ride.test.ts`); no test rode a land's own Runner to its escape in each land and read
+the line's clauses together. The three lines that were cited (LA2 l.172, LA3 l.173, LA7 l.200) say the
+same law and are ridden with the five.
+
+### 1. The test
+
+All 24 fights of a Runner that the data lays (three a land), the real loop with every real module, two
+seeds of the bed, three knights (the bed's kiter, the bed's knight who keeps away, a knight of the file
+who rides at the boss): 144 rides. Each clause of the line is read by the test's own reading of the
+contract's words:
+
+- "the escape bar runs only while the fight is live": `fight.escapeLeft` is whole before the ring locks,
+  whole when first said, falls a tick a tick, never on a step on which the world stood, and has run
+  `runner.escape_s` when it is out.
+- "finishes the attack under way": an attack that stood a tick before the bar's end with ticks of its
+  phase to go stands on the bar's last tick; until a gate unbars it is the same attack and goes back in
+  no phase; the gate unbars no sooner than the phase's own end; one that stood in its tell is struck
+  before the gate unbars.
+- "starts no other": from the bar's end no tell of the boss with a class that hurts is said.
+- "rides for the gate farthest from the knight": no gate open before the bar's end; exactly one after,
+  the same to the end; it is the farthest from the knight as he stood before the step or after it, or (the
+  lead's ruling of Dec 4, 10:11 PM MT, and the blind gate of br168) the farthest gives the Runner's whole
+  body no free way out, by the real field's `freePlace` along that way; the escape is said within the
+  body's radius of that gate's point. The gates' points are read off `ring.gates`, so the test stands
+  where the gates lie left and right too (the boss' builder's 43916fad, not on this tree).
+- "Its helpers fade with no reward": none stands after, no kill is told, nothing is laid for them.
+- "The ring breaks into gems worth `runner.escape_payout_levels`": what the boss's module lays on the tick
+  of the escape is `runner.escape_gem_count` gems and nothing else, worth that share of a level-up.
+- "No chest and no gold pile": no chest or item event, no new chest on the field.
+- "those on the ground stay to be picked up": each coin that lay there lies there still or was taken up
+  by the knight on that tick.
+- "up to `runner.trail_gold_cap`": the role's count of the gold spilled never passes the cap.
+
+THE WEIGHT, printed and held above nought: "24 fights of 8 lands, 2 seeds, 3 knights: 144 rides, 144
+escapes, 0 with a clause broken; the bar ran out with an attack under way in 27 (16 in its tell), with a
+land's beat under way in 6; the gate unbarred 86 ticks after at the most and it was through 390 ticks
+after that at the most; the other gate in 21; helpers stood at the escape in 126; coins lay on the ground
+at it in 10; the most gold a fight spilled, by the role's count: 60 of the cap's 120" (the print of my run
+of 11:02 PM MT on the test's code as committed; its head comment was lengthened after, and the measure
+above, which prints nothing, ran after that).
+
+### 2. The reds (STATED: my probes, each a change of `src/` made for one run and put back from a kept copy; `git status` read clean after; none committed)
+
+| Probe | The change | The test |
+| --- | --- | --- |
+| A | runner.ts: the bar's end sends it to the gate from any phase | 8 of 10 red, 27 rides (11:03 PM MT, on the test's code as committed) |
+| B | runner.ts: the gate is always the other one | 8 red, 116 rides |
+| C | runner.ts: the bar's end stops no new attack | 8 red, 79 rides; 82 of 144 escape |
+| D | index.ts (the boss' builder's): the gems' worth doubled | 8 red, 144 rides |
+| E | index.ts: the helpers are not removed | 8 red, 126 rides |
+| F | runner.ts: the bar falls two ticks a tick | 8 red, 144 rides |
+
+B and C were run on the test before the reading of the tick before the bar's end was added; D, E, F and
+A's second run on the code as committed. A's FIRST
+run was green but for the weight: the test read the role's words only after the step on which the bar
+ran out, when the attack was already dropped. The reading of the tick before was added for it, and A is
+red since.
+
+### 3. NOT HELD by this test, and where it is
+
+- The key poses: the scene's.
+- "at Run with its usual Sprint bursts" (LA4 l.193): `runner-la4.test.ts`. "leaves the rails" (LA8
+  l.205): `runner-la8.test.ts`. Where the gems lie: `escape-gems-ride.test.ts`.
+- The cap of the spilled gold AT the cap: no ride nears it (60 of 120 at the most). A coin past the cap
+  spills nothing on the fixture (`runner.test.ts`, "a coin event past runner.trail_gold_cap spills
+  nothing"; `runner-spill-count.test.ts`).
+- A LAND'S BEAT under way at the bar's end (6 rides) is counted and not held to its end. A beat may be
+  ended on any tick by its land's own word or by a hit (`beat.ts`, `endWith`), so a beat dropped by the
+  bar cannot be told from one that ended of itself by what the state says. Probe A dropped those six
+  beats and no fault was said for them. What follows a beat is held as for an attack.
+- The 21 rides of the other gate: STATED by my probe before the test (never committed), they are the
+  level-5 Bridges of Lands 2 to 7 and two rides of LA2.7 and LA4.7 with a solid on the gate; the test
+  holds for each that the farthest gate gave the body no free way out.
+- The knights are the measure's, not a player's: no ride says how the escape feels.
+
+### 4. Lent, and next
+
+Lent by name to the boss' builder at 10:43 PM MT: three places of `runner.ts` (`runnerGatePoints`,
+`sayGates` with `runnerGates`, the head comment) for the lead's bb59 on row O2683. His one commit is
+43916fad046483b621af1c8e319e5868a1af9ef5; its diff of `runner.ts` is READ (the three places, and one new
+export `runnerGatesTurned`), not yet ridden by me. NEXT: lot 2 of O2975, the eight Helpers lines of my
+roles that no test cites (LA2 l.70, l.97, l.124, l.151; LA3 l.69, l.124, l.152; LA8 l.204), then lot 3,
+the Stronger form lines.
+
+
 ## J2: O416 TAKEN IN; THE STILL KNIGHT READ AND CORRECTED; O2935 RIDDEN OVER MY HEAD; THE RAM'S LINE OF LAND 5 READ; THE LIST AT ITS END AND THE COUNT OF THE BOSS CARDS' LINES NO TEST CITES (the lead's br184 of 8:51 PM MT, Dec 10, 2026; written 10:34 PM MT by the machine's clock)
 
 ONE commit over aacaf23613e9bb49f5192c6c1ee5490415dfbaaf: floor reader 8's test of row O416 taken in as
