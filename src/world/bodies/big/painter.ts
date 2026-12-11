@@ -4,13 +4,17 @@
 // reads the item and the moment (`sink.now`) and changes nothing; it keeps no memory, so the same run gives the
 // same pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { settingNumber } from '../../../data/index';
+// the spray is read from the effects' file of its own, never from their index: the index reads the bodies' list,
+// which the door reads after this folder, and the built page then stops at its start (tests/world/bodies/big/ring.test.ts)
+import { bigDeathSpray } from '../../effects/big';
 import { FLAG } from '../../index';
 import { noteBody } from '../ice';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { BigClips, BigMoment, BigPose } from './big';
-import { bigMomentOf, bigPoseAt } from './big';
+import { bigMomentOf, bigPoseAt, deathSprayShare } from './big';
 import { hitPulseRgb } from './plan';
 import { layShape } from './shape';
 
@@ -29,9 +33,48 @@ export interface BigBody {
    * of another clip, the throws of a Keg Lob). Absent: `bigPoseAt` of its clips.
    */
   readonly poseAt?: ((at: BigMoment, now: number) => BigPose) | undefined;
+  /**
+   * What the body holds behind it, of a book of frames (./fox.ts: the Fox's loose coins): laid after the shadow
+   * and before every key, wherever the body is painted. `shadow` is the name of the shared shadow's frame in
+   * that book, told here so that a body's file need not load the regular bodies' to know it. Absent: nothing.
+   * A painter given a `behind` of its own (./carried.ts) lays that one instead.
+   */
+  readonly behind?: ((frames: FrameBook, shadow: string) => Behind) | undefined;
+  /**
+   * Its death ends in the spray the effects painter painted (src/world/effects/big.ts, bigDeathSpray: dark red,
+   * or grit for a body of stone and with blood off). Said by the body's own file with the line of its card.
+   * Absent: none; the cards of the other lands name other elements (sap, venom mist, sand, sparks), which are
+   * not painted.
+   */
+  readonly spray?: boolean | undefined;
 }
 
 const WHITE = 0xffffff;
+/** The clip a falling body's pose names (./big.ts, bigPoseAt): the freeze of the blow names another. */
+const DEATH = 'death';
+
+/**
+ * The side a body is drawn to. A pose that says `away` (BigPose.away) is laid to the side AWAY from the item's
+ * aim (src/contracts/world.ts, `angle`: "the aim of the body's act ... not mirrored by `facing`") where the aim
+ * leans to a side by the data's `enemy_mirror_deadzone_share` and more, the share by which the scene itself
+ * turns a body to its aim (src/scenes/level/bodies.ts, aimSide; game-plan/ENEMIES-behaviours.md l.618: "0.10 of
+ * horizontal travel relative to total travel; inside it retain last clear side"). Inside that share the scene
+ * turned nothing, so the item's side is the one the body had, and it is kept. Every other pose: the item's side.
+ * PICK, mine by RULE 24 (O1840, read at play Dec 10, 2026; the card names the aim "backward" and "behind the
+ * cart" and names no side of the picture): the side is read from the AIM and not from the way the body goes,
+ * which no word of the item says and no painter remembers; l.618 itself orders "Use the locked attack vector to
+ * place the weapon or spell release, not the last direction input". Where the body goes nearly straight up or
+ * down the screen with the knight behind it on the side it leans to, it is drawn leaning the other way for the
+ * wind-up and the strike: the throw is then still drawn at the knight. To undo: `away` off in ./fox.ts.
+ */
+export function drawnSide(item: { readonly angle: number; readonly facing: 1 | -1 }, away: boolean | undefined): 1 | -1 {
+  if (away !== true) return item.facing;
+  const lean = Math.cos(item.angle);
+  if (Math.abs(lean) < DEAD_SHARE()) return item.facing;
+  return lean < 0 ? 1 : -1;
+}
+let deadShare: number | undefined;
+const DEAD_SHARE = (): number => (deadShare ??= settingNumber('enemy_mirror_deadzone_share'));
 
 /**
  * What a body lays BEHIND its key, over its shadow: a thing it holds that is painted apart and drawn by code
@@ -43,14 +86,20 @@ export type Behind = (item: WorldItem, sink: WorldSink, pose: BigPose, scale: nu
 /**
  * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `moment`, where given,
  * says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test);
- * `behind`, where given, lays what the body holds behind it.
+ * `behind`, where given, lays what the body holds behind it; where not, the body's own (BigBody.behind).
  */
 export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned), behind?: Behind): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
-  return (item: WorldItem, sink: WorldSink): void => {
-    const at = moment(item), now = sink.now ?? 0;
+  const back = behind ?? body.behind?.(frames, SHADOW_FRAME);
+  const spray = deathSprayOf(body, frames);
+  return (given: WorldItem, sink: WorldSink): void => {
+    const at = moment(given), now = sink.now ?? 0;
     const asked = body.poseAt ? body.poseAt(at, now) : bigPoseAt(body.clips, at, now);
     if (asked.alpha <= 0) return;
+    // the side it is drawn to (drawnSide): the item's own, but for a pose laid away from its aim; all that is
+    // laid below, the keys, their edges, the shapes of a hit and the box of a hold, is laid on that one side
+    const side = drawnSide(given, asked.away);
+    const item = side === given.facing ? given : { ...given, facing: side };
     // a further picture the book does not hold is the plain form's, frame by frame (BigPose.plain)
     const pose = asked.plain !== undefined && !frames(`${body.part}/${asked.frame}`) ? { ...asked, frame: asked.plain } : asked;
     const f = frames(`${body.part}/${pose.frame}`);
@@ -62,12 +111,26 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     if (shadow) {
       sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
     }
-    if (behind) behind(item, sink, pose, scale, alpha);
+    if (back) back(item, sink, pose, scale, alpha);
+    // THE EASE OUT OF THE OPENING'S KEY (BigPose.ease; ./big.ts, BigClips.openEase): the key before and its edge
+    // WHOLE beneath, as it was last drawn, so that the body stays solid and no ground shows through it; this
+    // pose's own key and edge over it at the grown share. A book that holds no picture of the key before shows
+    // the pose's key whole, as built. It reads no word of the player's Flashing and no bit of Reduce Motion: an
+    // ease of colour is neither a flash nor a motion (game-plan/GAME-PLAN-settings.md l.36 and its section 2,
+    // whose calm forms are themselves fades; game-plan/ENEMIES-animation.md l.102: "Body keys ... still play").
+    const ease = pose.ease, under = ease ? frames(`${body.part}/${ease.frame}`) : undefined;
+    if (ease && under) {
+      const was = 1 + ease.squash, turned = ease.tilt * item.facing;
+      sink.picture(`${body.part}/${ease.frame}`, item.x, item.y, under.wL * scale * item.facing, under.hL * scale * was, turned, WHITE, alpha, under.ax, under.ay);
+      const rim = frames(`${body.part}/edge-${ease.frame}`);
+      if (rim) sink.picture(`${body.part}/edge-${ease.frame}`, item.x, item.y, rim.wL * scale * item.facing, rim.hL * scale * was, turned, WHITE, alpha, rim.ax, rim.ay);
+    }
+    const own = ease && under ? alpha * ease.grown : alpha;
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
     const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
-    sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
+    sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, own, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${pose.frame}`);
-    if (edge) sink.picture(`${body.part}/edge-${pose.frame}`, item.x, item.y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, alpha, edge.ax, edge.ay);
+    if (edge) sink.picture(`${body.part}/edge-${pose.frame}`, item.x, item.y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, own, edge.ax, edge.ay);
     // A second layer over the first (BigPose.over): its key and its dark edge, hung on the same feet and moved
     // down the picture's own space, so squashed and leaned about the feet with the key under it.
     const over = pose.over, top = over ? frames(`${body.part}/${over.frame}`) : undefined;
@@ -88,10 +151,16 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       const hit = hitLookOf(sink.flashing);
       const shown = hit === 'white' || (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks));
       if (shown) {
-        layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], item.x, item.y, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
+        // through an ease (BigPose.ease) every key shown wears the shape at the strength the key is shown at: the
+        // key before whole, this pose's key at its grown share (the scene's dead item keeps the hit's bit for the
+        // flash's own life: src/scenes/level/model.ts, layDead)
+        if (ease && under) layShape(sink, frames, body.part, ease.frame, under, (p) => [p.wL * scale * item.facing, p.hL * scale * (1 + ease.squash)], item.x, item.y, ease.tilt * item.facing, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
+        layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], item.x, item.y, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? own * tint.alpha : own);
         if (over && top) layShape(sink, frames, body.part, over.frame, top, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], ox, oy, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
       }
     }
+    // the spray its death ends in (deathSprayOf below), over the body
+    if (spray) spray(item, sink, pose, f, scale, tall);
     // A stunned body tells the box of the key it stands in (src/world/bodies/ice.ts, noteBody), so that the
     // scene's `frozen` item right after it lays the ice block round the body as drawn, not round its disc. No
     // ice is laid here: a stunned boss or elite is not always frozen (the Wall Stun), and the scene knows.
@@ -104,8 +173,46 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
         const y0 = Math.min(cy - h / 2, uy + down - uh / 2), y1 = Math.max(cy + h / 2, uy + down + uh / 2);
         [cx, cy, w, h] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0];
       }
+      if (ease && under) {
+        // through an ease: the one box that holds the key before and this pose's key
+        const [ux, uy, uw, uh] = boxOf(under, item, scale, 1 + ease.squash);
+        const x0 = Math.min(cx - w / 2, ux - uw / 2), x1 = Math.max(cx + w / 2, ux + uw / 2);
+        const y0 = Math.min(cy - h / 2, uy - uh / 2), y1 = Math.max(cy + h / 2, uy + uh / 2);
+        [cx, cy, w, h] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0];
+      }
       noteBody(sink, item.id, cx, cy, w, h, alpha);
     }
+  };
+}
+
+/**
+ * THE SPRAY A BIG BODY'S DEATH ENDS IN (BigBody.spray; the house rule of deaths, game-plan/boss-cards/
+ * LA1-borderland-keep.md l.15: "by element, a short fading spray, no pools, no dismemberment"; the last death key
+ * of the body's own card). It is the effects painter's, "called by the body's painter", who alone knows when its
+ * keys end (src/world/effects/big.ts, bigDeathSpray: no row of the seam): what a painter of this folder calls
+ * after the body's own pictures, so the spray lies OVER the body: for the body's own item at the middle of what
+ * its last key paints (`key`, the frame as the book answers it; `scale` and `tall` as the key is drawn), of the
+ * body's radius, on the side the body is drawn to, through the ticks the last key fades (./big.ts,
+ * deathSprayShare). The fall is known by the pose, so a painter told its moment by another than the item sprays
+ * as well. What it lays, how many spurts, blood or grit, the thinning by the player's settings: his, read by him
+ * from the item and the sink; no word of it here. Undefined for a body that names no spray.
+ * PICK, mine by RULE 24 (his mail of Dec 10, 2026, 5:49 AM MT: "x and y = where the spray rises"; his proof of
+ * Dec 3: "the place is the middle of what that key paints"): the middle of the key's box as drawn (boxOf).
+ * The effects' painter is asked of their door at the first fall drawn and not when this one is made: their door
+ * and this folder are loaded through each other (src/world/index.ts names both).
+ * A LOOK NOT YET SEEN BY BRANDON at play: working, and named so in the report. To undo: `spray` off the body.
+ */
+export function deathSprayOf(body: Pick<BigBody, 'spray' | 'clips' | 'radiusL'>, frames: FrameBook): ((item: WorldItem, sink: WorldSink, pose: BigPose, key: Parameters<typeof boxOf>[0], scale: number, tall: number) => void) | undefined {
+  if (body.spray !== true) return undefined;
+  let spray: WorldPainter | undefined;
+  return (item, sink, pose, key, scale, tall): void => {
+    if (pose.clip !== DEATH) return;
+    const share = deathSprayShare(body.clips, pose.t);
+    if (share === undefined) return;
+    const [cx, cy] = boxOf(key, item, scale, tall);
+    // of the size the body is drawn at: its own radius times the scale its keys are laid at (an item that says no
+    // size, the dev page's strips, is drawn at the body's own, and its spray with it)
+    (spray ??= bigDeathSpray(frames))({ ...item, x: cx, y: cy, size: body.radiusL * scale, t: share }, sink);
   };
 }
 

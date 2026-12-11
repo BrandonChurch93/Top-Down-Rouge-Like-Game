@@ -12,7 +12,7 @@ import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, MarksmanKit, MarksmanVolley } from '../../../src/sim/boss/marksman';
 import type { Ground, Travel } from '../../../src/sim/boss/beat';
 import { WALL_SHATTER_RICOCHET, WALL_SHATTER_RICOCHET_KEY, ricochetOwn, wallShatterRicochet } from '../../../src/sim/boss/marksman-la5';
-import { flownPart, laneTold, tellSeconds } from '../../../src/sim/boss/role';
+import { boltTold, flownPart, tellSeconds } from '../../../src/sim/boss/role';
 import { NEAR, at, phaseLog, rawOfClass, rideTo, roleFixture, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { hit, momentOf, moments, radians } from './helpers';
@@ -157,7 +157,7 @@ describe('Sees (l.54): an arrow of the fan or the burst that strikes the wall li
       const ground = d.flown(attack, 0, line)!;
       expect({ ...ground, marks: [], travels: [] }).toEqual({ name: WALL_SHATTER_RICOCHET, class: 'Graze', tellS: n(f, 'frostbow.shard_tell_s'), lifeS: n(f, 'frostbow.shard_travel_s'), once: true, shared: true, marks: [], travels: [] });
       expect(ground.marks).toHaveLength(2);
-      [-1, 1].forEach((side, k) => expectCapsule(ground.marks[k]!, laneTold(lineFrom(f, impact, back(line) + side * off(f)), wide(f))));
+      [-1, 1].forEach((side, k) => expectCapsule(ground.marks[k]!, boltTold(lineFrom(f, impact, back(line) + side * off(f)), wide(f))));
       // Each line is a shot's way of its own, in the order of the marks (beat.ts, Ground.travels as a list):
       // from the impact to the line's end, as wide as the line.
       const ways = ground.travels as readonly Travel[];
@@ -195,7 +195,7 @@ describe('Sees (l.54): an arrow of the fan or the burst that strikes the wall li
     const cut = a!.length < b!.length ? a! : b!;
     expect(far({ x: cut.x1, y: cut.y1 }, ring)).toBeCloseTo(ring.r, 6);
     // Each is told as its own line.
-    [a!, b!].forEach((s, k) => expectCapsule(ground.marks[k]!, laneTold(s, wide(f))));
+    [a!, b!].forEach((s, k) => expectCapsule(ground.marks[k]!, boltTold(s, wide(f))));
   });
 
   it('a shard that would lead straight out of the ring is no line: of an arrow that grazes along the wall one shard alone is told; an arrow of no length (his bow\'s mouth at the wall) strikes nothing', () => {
@@ -245,7 +245,7 @@ describe('Sees (l.54): an arrow of the fan or the burst that strikes the wall li
     expect(tell).toBeGreaterThan(f.ctx.ticks(n(f, 'frostbow.shard_tell_s')));
     shots.forEach((s, k) => {
       const impact = { x: s.x1, y: s.y1 };
-      [-1, 1].forEach((side, j) => expectCapsule(laid[2 * k + j]!.shape, laneTold(lineFrom(f, impact, back(s) + side * off(f)), wide(f))));
+      [-1, 1].forEach((side, j) => expectCapsule(laid[2 * k + j]!.shape, boltTold(lineFrom(f, impact, back(s) + side * off(f)), wide(f))));
     });
     // "Graze once for the pair" (l.55): each pair is one cast from the tick the role lays it (Ground.shared),
     // and the role's word on it has given each shard its hazard and its clock on that tick.
@@ -283,7 +283,7 @@ describe('Sees (l.54), an arrow whose far end stands a rounding inside the wall:
     const s = mine(f).shards[0]!;
     expect(s.length).toBeGreaterThan(wide(f));
     expect(far({ x: s.x1, y: s.y1 }, ring)).toBeLessThanOrEqual(ring.r + NEAR);
-    expectCapsule(ground.marks[0]!, laneTold(s, wide(f)));
+    expectCapsule(ground.marks[0]!, boltTold(s, wide(f)));
   });
 });
 
@@ -357,7 +357,7 @@ describe('Happens (l.55): after the tell the two shards streak back along their 
     expect(flying.length).toBeGreaterThan(0);
     for (const x of told) {
       expect(x.phase).toBe('tell');
-      expectCapsule(x.shape, laneTold(x.lane, wide(f)));
+      expectCapsule(x.shape, boltTold(x.lane, wide(f)));
     }
     for (const x of flying) {
       expect(x.phase).toBe('live');

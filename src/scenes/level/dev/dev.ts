@@ -7,7 +7,7 @@ import { createStage, finish } from '../../../core/renderer';
 import { levels, settingNumber, settingNumbers } from '../../../data/index';
 import { STEER_GRID, addHazard, solidCapsule, solidCircle, wayForward } from '../../../sim/contract/index';
 import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, WeaponShape } from '../../../sim/contract/index';
-import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
+import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf, wholeOf } from '../../../sim/index';
 import { HEAD_OFF_KEY, headOff } from '../../../sim/boss/runner-la1';
 import { holdStill } from '../../../sim/boss/bombardier-la1';
 import { HOOF_KICK, strideFallsOn, strideTicks } from '../../../world/effects/hoof';
@@ -16,19 +16,20 @@ import { fieldNumbersPt } from '../../../app/field-numbers';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../ui/window-rule';
 import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
-import type { SceneDiagnostic } from '../../../contracts/level-scene';
+import type { LevelLight, SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim, SMOKE_LAYER } from '../view';
 import { CAP_SHOWN, CAP_TURN, SMOKE_SHOWN, SMOKE_TURN } from '../ground-cap';
 import type { LevelView } from '../view';
 import { ANY, install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
-import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_HOOF_DUST, SMOKE_LOOK, isGroundShape, isSmokeLook, listedInMarkShare, shotLiftL, smokeAlphaMax } from '../kinds';
+import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_HOOF_DUST, SMOKE_LOOK, SPARKS_LIE, isGroundShape, isSmokeLook, listedInMarkShare, shotLiftL, smokeAlphaMax } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
 import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
-import { shownRing } from '../model';
+import { SceneModel, shownRing } from '../model';
+import { SOLIDS } from '../../../world/floors/solids';
 import { aimAngle } from '../aim';
 import { musterAttack, musterRowOf } from '../muster-band';
 import { foxTrailOf } from '../fox-trail';
@@ -46,6 +47,15 @@ const height = window.innerHeight;
 const stage = await createStage(canvas, width, height);
 const top = new Container();
 const scene = createLevelScene();
+/** The light of sceneDev.whiteLight: no pixel of its own, white for every item; how many items it was asked of since it was last set. */
+let whiteAsked = 0;
+const WHITE_LIGHT: LevelLight = {
+  node: new Container(),
+  nodeBefore: new Container(),
+  begin: () => undefined,
+  at: () => { whiteAsked++; return 0xffffff; },
+  setShown: () => undefined,
+};
 top.addChild(scene.root);
 scene.resize(width, height);
 let shown: State | null = null;
@@ -1099,6 +1109,88 @@ function loadGateLeaving(row: string, steps: number): Record<string, number> {
     x: sx(e.pos.x), y: sy(e.pos.y), id: e.id,
   };
 }
+/**
+ * For the sheet of a body of which only a sliver shows behind a standing solid (dev/behind-still.mjs; the
+ * mapper's row O1264; the lead's sc167 of Dec 10, 2026, 4:45 AM MT, point 5: "Show me a sheet at two or three
+ * shares on the stone and on the broken pillar before you fix the number"): the demo state emptied of bodies,
+ * marks, solids and things, with ONE Small solid that wears the picture `frame` of the floors' rows
+ * (src/world/floors/solids.ts: a Small solid wears the row of its id) and ONE Fodder body of land 1 straight
+ * behind it, the two rounds touching, as the floors' builder laid them for his sheet of 4:41 AM MT. It is no
+ * ride of the rules; where the two stand is the page's own, in shares of the view.
+ * `share`: the share of the body's picture that may show and the body still counts as hidden, set on this
+ * page's view (LevelView.bodySliverShare; the game sets it nowhere).
+ * `parts`: `both`, or `body` or `solid` alone, or `none`: the same state with one or both left out, for the
+ * measure of what the body paints and what of it is seen.
+ * `aside`: how far to the right of the solid's middle the body stands, in radii of the solid (0: straight
+ * behind it), so that more of it shows beside the solid.
+ * Gives the places and the scale in px of the canvas, the share of the body's picture that shows as the scene
+ * reckons it (found by halving, with models of the page's own: the least share at which the solid gives
+ * way; 1 where it gives way at none), and whether the solid gives way at `share`.
+ */
+function loadBehind(row: string, frame: string, share: number, parts: string, aside = 0): Record<string, number | boolean | string> {
+  if (!['both', 'body', 'solid', 'none'].includes(parts)) throw new Error(`There is no part "${parts}": the parts are both, body, solid, none`);
+  const small = SOLIDS.filter((r) => r.class === BEHIND.class);
+  const id = small.findIndex((r) => r.frame === frame);
+  if (id < 0) throw new Error(`No Small solid wears "${frame}": the rows are ${small.map((r) => r.frame).join(', ')}`);
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  state.enemies = [];
+  state.hazards = [];
+  state.shapes = [];
+  state.field.props = [];
+  state.field.chests = [];
+  state.field.gems = [];
+  state.field.coins = [];
+  state.field.pickups = [];
+  const r = settingNumber('prop_small_radius_L');
+  const x = v.x + v.w * BEHIND.right;
+  const y = v.y + v.h * BEHIND.down;
+  const solid = { id, class: BEHIND.class, shape: solidCircle(x, y, r) };
+  state.field.solids = [solid];
+  const e = placeBody(state, PHASE_1_BODIES[0]!, x, y, {});
+  e.pos = { x: x + aside * r, y: y - r - e.radius };
+  e.prev = { ...e.pos };
+  // The share that shows, as the scene reckons it: the least share at which the solid gives way.
+  const givesAt = (at: number): boolean => {
+    const model = new SceneModel();
+    model.bodySliverShare = at;
+    for (let i = 0; i < BEHIND.ticks; i++) {
+      model.tick(state, []);
+      state.clock.tick++;
+    }
+    return model.list(state, 1).some((it) => it.kind === 'solid' && it.id === id && it.gives?.gives === true);
+  };
+  let lo = 0;
+  let hi = 1;
+  const never = !givesAt(1 - 1 / (1 << BEHIND.halvings));
+  const always = givesAt(0);
+  for (let i = 0; i < BEHIND.halvings; i++) {
+    const mid = (lo + hi) / 2;
+    if (givesAt(mid)) hi = mid;
+    else lo = mid;
+  }
+  const reckoned = never ? 1 : always ? 0 : hi;
+  if (parts === 'solid' || parts === 'none') state.enemies = [];
+  if (parts === 'body' || parts === 'none') state.field.solids = [];
+  (scene as LevelView).bodySliverShare = share;
+  scene.reset();
+  const settle = ticksOf(solidGivesS()) + 1;
+  for (let i = 0; i <= settle; i++) {
+    scene.tick(state, []);
+    if (i < settle) state.clock.tick++;
+  }
+  const px = Math.max(width / v.w, height / v.h);
+  return {
+    frame, share, parts, aside, reckoned, gives: !never && share >= reckoned,
+    pxPerL: px, x: width / 2 + (x - v.x) * px, y: height / 2 + (y - v.y) * px,
+    solidRadiusPx: r * px, bodyRadiusPx: e.radius * px, bodyFeetY: height / 2 + (e.pos.y - v.y) * px,
+    body: e.body, tick: state.clock.tick,
+  };
+}
+/** Where the page's solid stands, in shares of the view; the ticks a model of the page's own is shown before it is asked; the halvings of the search. The page's own. */
+const BEHIND = { class: 'small', right: 1 / 4, down: 1 / 8, ticks: 3, halvings: 12 } as const;
+
 /** Where the page's gate stands, in shares of the view, and how the body stands in it, in shares of its radius and of the gate's half length: the page's own. */
 const GATE_AT = { wallUp: 1 / 4, right: 1 / 6, inside: 0.25, clear: 1.5, id: -7 } as const;
 
@@ -2513,8 +2605,120 @@ function floors(pxPerPt: number, radii: number[]): Record<string, number>[] {
   return out;
 }
 
+/**
+ * THE PAGE'S HANDS FOR THE SHEET OF WHERE A FOE'S SPARK AND THE BURST OF ITS DEATH LIE (spark-order-still.mjs;
+ * the lead's sc173 of Dec 10, 2026, 8:47 AM MT: "ONE SHEET for my look: before and after, a cut of the sword
+ * over the spark of its own blow, and a death burst among a crowd, computer and upright phone at true size").
+ * sparksLieAs: the word of the model's switch (kinds.ts, SPARKS_LIE) for the pictures that follow.
+ * sparkMoment: rides the run in hand on, a step at a time, to the first step that shows what is asked:
+ *  - `cut`: a foe is hit on this step by the weapon of the knight's first slot, at a place inside a live
+ *    shape of that weapon, and the list (the sparks with their bodies) holds a spark there UNDER that
+ *    shape's item;
+ *  - `cutAny`: the same with the spark and the shape's item both listed, in either order (where no step
+ *    of the ride has the shape over the spark, the sheet shows what the list does);
+ *  - `crowd`: a foe dies on this step, the list holds a burst at its place, `crowd` live bodies or more
+ *    stand within `nearL` of it and one of them, lower on the screen and within half of that, is listed
+ *    OVER the burst.
+ * It is a ride of the rules: no state is made by hand. `nearL` and `crowd` are the script's own framing.
+ * placePx: where a place of the ground lies in the window at the picture last listed, in pixels.
+ */
+function sparksLieAs(word: string): string {
+  const lie = (SPARKS_LIE as Record<string, (typeof SPARKS_LIE)[keyof typeof SPARKS_LIE]>)[word];
+  if (lie === undefined) throw new Error(`There is no word "${word}" of where the sparks lie: the words are ${Object.keys(SPARKS_LIE).join(', ')}`);
+  (scene as unknown as { model: { sparksLie: string } }).model.sparksLie = lie;
+  return lie;
+}
+
+function placePx(x: number, y: number): { x: number; y: number } {
+  const cam = (scene as unknown as { model: { camera: { x: number; y: number; w: number; h: number } } }).model.camera;
+  const px = Math.max(width / cam.w, height / cam.h);
+  return { x: width / 2 + (x - cam.x) * px, y: height / 2 + (y - cam.y) * px };
+}
+
+function sparkMoment(want: string, most: number, crowd: number, nearL: number): Record<string, number | string | boolean> {
+  if (want !== 'cut' && want !== 'cutAny' && want !== 'crowd') throw new Error(`There is no moment "${want}": the moments are cut, cutAny, crowd`);
+  if (!run) throw new Error('sparkMoment: no run is started');
+  const sim = run;
+  const model = (scene as unknown as { model: { sparksLie: string; list(state: State, alpha: number): readonly DrawItem[] } }).model;
+  const was = model.sparksLie;
+  model.sparksLie = SPARKS_LIE.withBody;
+  const hz = settingNumber('sim_step_hz');
+  let found: Record<string, number | string | boolean> | null = null;
+  // Whether a place lies in a shape of the rules, by its outline (an arc's whole circle: the hit's own weapon names the blow).
+  const inShape = (holed: State['shapes'][number]['shape'], x: number, y: number): boolean => {
+    const sh = wholeOf(holed);
+    if (sh.kind === 'circle') return Math.hypot(x - sh.x, y - sh.y) <= sh.r;
+    if (sh.kind === 'capsule') {
+      const dx = sh.x1 - sh.x0, dy = sh.y1 - sh.y0, len2 = dx * dx + dy * dy;
+      const t = len2 > 0 ? Math.max(0, Math.min(1, ((x - sh.x0) * dx + (y - sh.y0) * dy) / len2)) : 0;
+      return Math.hypot(x - (sh.x0 + dx * t), y - (sh.y0 + dy * t)) <= sh.r;
+    }
+    if (sh.kind === 'box') return Math.hypot(x - sh.x, y - sh.y) <= Math.hypot(Math.hypot(sh.hx, sh.hy), sh.w);
+    return Math.hypot(x - sh.x, y - sh.y) <= sh.rOuter;
+  };
+  const nearest = (list: readonly DrawItem[], kind: string, x: number, y: number): number => {
+    let best = -1, bestD = Infinity;
+    for (let i = 0; i < list.length; i++) {
+      const o = list[i]!;
+      if (o.kind !== kind) continue;
+      const d = Math.hypot(o.x - x, o.y - y);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return bestD <= nearL / 2 ? best : -1;
+  };
+  let steps = 0;
+  // What the search met on its way, said where nothing is found.
+  const met = { hits: 0, inShape: 0, sparks: 0, shapeListed: 0, deaths: 0, crowds: 0, bursts: 0 };
+  const out = rideUntil(sim, hz, most, () => found !== null, (state, events) => {
+    scene.tick(state, events);
+    steps++;
+    const first = state.build.weapons[0];
+    for (const e of events) {
+      if (found) break;
+      if ((want === 'cut' || want === 'cutAny') && e.type === 'enemyHit' && first && e.weapon === first.item) {
+        met.hits++;
+        const sh = state.shapes.find((o) => o.weapon === e.weapon && o.phase === 'live' && inShape(o.shape, e.pos.x, e.pos.y));
+        if (!sh) continue;
+        met.inShape++;
+        const list = model.list(state, 0);
+        const spark = nearest(list, 'spark', e.pos.x, e.pos.y);
+        const shape = list.findIndex((o) => o.kind === 'shape' && o.id === sh.id);
+        if (spark >= 0) met.sparks++;
+        if (shape >= 0) met.shapeListed++;
+        if (spark < 0 || shape < 0 || (want === 'cut' && shape < spark)) continue;
+        // Where the bodies lie in the list, for the reader of the two places.
+        let firstBody = -1, lastBody = -1;
+        for (let i = 0; i < list.length; i++) if (list[i]!.kind === 'enemy') { if (firstBody < 0) firstBody = i; lastBody = i; }
+        found = { found: true, want, tick: state.clock.tick, x: e.pos.x, y: e.pos.y, weapon: String(e.weapon), form: first.form, shape: wholeOf(sh.shape).kind, sparkAt: spark, shapeAt: shape, firstBodyAt: firstBody, lastBodyAt: lastBody, riderAt: list.findIndex((o) => o.kind === 'rider'), listed: list.length, ...met };
+      }
+      if (want === 'crowd' && e.type === 'enemyKilled') {
+        const about = state.enemies.filter((o) => !o.gone && o.id !== e.id && Math.hypot(o.pos.x - e.pos.x, o.pos.y - e.pos.y) <= nearL);
+        met.deaths++;
+        if (about.length < crowd) continue;
+        met.crowds++;
+        const list = model.list(state, 0);
+        const burst = nearest(list, 'burst', e.pos.x, e.pos.y);
+        if (burst < 0) continue;
+        met.bursts++;
+        let over = 0;
+        for (let i = burst + 1; i < list.length; i++) {
+          const o = list[i]!;
+          if (o.kind === 'enemy' && o.y > e.pos.y && Math.hypot(o.x - e.pos.x, o.y - e.pos.y) <= nearL / 2) over++;
+        }
+        if (over === 0) continue;
+        found = { found: true, want, tick: state.clock.tick, x: e.pos.x, y: e.pos.y, body: String(e.body), form: e.form, about: about.length, over, burstAt: burst, listed: list.length };
+      }
+    }
+  });
+  model.sparksLie = was;
+  return found ?? { found: false, want, end: out.end, steps, tick: sim.state.clock.tick, weapon: String(sim.state.build.weapons[0]?.item ?? 'none'), ...met };
+}
+
 const sceneDev = {
   width, height,
+  sparksLieAs,
+  sparkMoment,
+  placePx,
   loadGoing,
   loadCleared,
   loadLane,
@@ -2546,6 +2750,7 @@ const sceneDev = {
   loadShot,
   loadAura,
   loadGateLeaving,
+  loadBehind,
   loadLined,
   loadLinedSolids,
   enterWorld,
@@ -2618,6 +2823,18 @@ const sceneDev = {
   replayOn,
   groundNow,
   replayStep,
+  /**
+   * A light pass that changes nothing, set to the page's view or taken away (kit/REQUESTS.md R2; view.ts,
+   * setLight): two nodes it never fills and white for every item. For the measure that the three layers
+   * alone move no picture and cost no call (dev/mark-edges-cost.mjs, --of light). Gives how many items the
+   * last picture asked it of.
+   */
+  whiteLight(on: boolean): number {
+    const asked = whiteAsked;
+    whiteAsked = 0;
+    (scene as LevelView).setLight(on ? WHITE_LIGHT : null);
+    return asked;
+  },
   /** The pale line's switch of the page's view (view.ts, LevelView.markLine; kinds.ts, MARK_LINE_LISTED): the game's own stays as it is. */
   markLine(on: boolean): boolean {
     (scene as LevelView).markLine = on;
@@ -2722,9 +2939,11 @@ declare global {
 }
 window.sceneDev = sceneDev;
 
-// Opened by hand: ?scene=demo|cap&row=computer&diagnostic=standins&after=6
+// Opened by hand: ?scene=demo|cap&row=computer&diagnostic=standins|albedo|light|marks|edges&after=6
 const q = new URLSearchParams(window.location.search);
 if (q.has('scene')) {
   load(q.get('scene')!, q.get('row') ?? 'computer', Number(q.get('after') ?? 0));
-  sceneDev.show(0.5, q.get('diagnostic') === 'standins' ? 'standins' : 'none');
+  const named = q.get('diagnostic');
+  const views: readonly SceneDiagnostic[] = ['standins', 'albedo', 'light', 'marks', 'edges'];
+  sceneDev.show(0.5, views.find((v) => v === named) ?? 'none');
 }

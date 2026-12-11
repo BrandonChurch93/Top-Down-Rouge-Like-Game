@@ -18,7 +18,58 @@ export interface SceneStandIn {
   endsWhen: string;
 }
 
-export type SceneDiagnostic = 'none' | 'standins';
+/**
+ * The scene's views (kit/04-LOOK.md l.211 to l.218). `none` is the game; `standins` flags every stand-in.
+ * The four of the light (kit/REQUESTS.md R2, ordered by the lead Dec 10, 2026, 4:40 PM MT): `albedo` the
+ * picture before the light (the light's slot hidden, every tint white); `light` the light alone (a white
+ * floor under the slot, what the light reaches as white shapes in their tint, nothing else); `marks` the
+ * danger marks alone; `edges` the bodies and the knight alone, whose painters lay the outline pair and the
+ * contact shadows (the pair is baked into their pictures: the scene cannot lay it apart).
+ */
+export type SceneDiagnostic = 'none' | 'standins' | 'albedo' | 'light' | 'marks' | 'edges';
+
+/**
+ * The view a picture's world is laid with, as the light is handed it (R2): the world's point at the canvas's
+ * middle (`x`, `y`, in L) and the sides of the logical view about it (`w`, `h`, in L), the device pixels of
+ * one L (`pxPerL`), the canvas (`widthPx`, `heightPx`), and how far the shake moves this picture (`shakeL`,
+ * in L; the light's node moves and rolls with the world, so a quad that ends at the view's sides shows its
+ * end by that much).
+ */
+export interface LevelLightView {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  pxPerL: number;
+  widthPx: number;
+  heightPx: number;
+  shakeL: number;
+}
+
+/**
+ * The light pass as the scene of a level reads it (R2; the form agreed between the scene's builder and the
+ * light's owner, Dec 10, 2026, 4:48 and 4:50 PM MT). The scene keeps its one order of drawing. It adds the
+ * light's `node` to the world right over the ground and under everything else, and never fills it: there the
+ * light multiplies over the floor alone, and every mark lies over it untouched. Everything else the light
+ * reaches (the field's other things, the bodies and the effects) takes it as a flat card: the scene asks
+ * `at` once for the item, at its place, and multiplies the answer into the tint of every part its painter
+ * lays. The marks, the shots, the bars, the status rows and the numbers are never asked.
+ * `begin` is called once for a picture, before its list is laid; it reads the state and changes nothing in
+ * it, reads no clock and draws no random number, so the same state gives the same light. `before` is true
+ * for the picture before a cut (Reduce motion's cross-fade), which is laid once and kept: the light then
+ * fills `nodeBefore`, which the scene adds to that picture in the same place, and `at` answers for that
+ * picture until the next `begin`.
+ * `at` answers a tint as 0xRRGGBB; white (0xffffff) changes nothing. `kind` is the scene's kind of the item
+ * (src/scenes/level/kinds.ts, ITEM_KINDS), `x` and `y` its place in L of the world.
+ * `setShown(false)`: both nodes hidden and `at` white (the view `albedo`).
+ */
+export interface LevelLight {
+  readonly node: Container;
+  readonly nodeBefore: Container;
+  begin(state: State, alpha: number, view: Readonly<LevelLightView>, before: boolean): void;
+  at(x: number, y: number, kind: string): number;
+  setShown(on: boolean): void;
+}
 
 export interface LevelScene {
   /** The container the caller adds to its stage, under the screens. */
@@ -37,7 +88,9 @@ export interface LevelScene {
   tick(state: State, events: readonly SimEvent[]): void;
   /**
    * One picture. `alpha`, from 0 to 1, places every body between its `prev` and its `pos`
-   * (game-plan/BALANCE-feel.md, section 7, frame-rate independence). It changes nothing a later picture depends on.
+   * (game-plan/BALANCE-feel.md, section 7, frame-rate independence). It changes nothing a later picture of
+   * the scene depends on: what `listedBars` and `pictureCamera` hand is the one memory it moves, and the
+   * scene reads it in no picture.
    */
   draw(state: State, alpha: number): void;
   /**
@@ -143,6 +196,23 @@ export interface LevelScene {
    */
   setGuideArrows?(on: boolean): void;
   /**
+   * What the page covers the field with this frame, in two lists of boxes: `figures`, the boxes the scene
+   * holds its damage figures from under (the boss warning's banner; the keeper's row O893 (iii)), and
+   * `standing`, the boxes under which it draws its standing pictures thin (the run's clock; the keeper's
+   * row O2577). A box is in the canvas's device pixels, as `resize` has them, from the window's top left:
+   * `x` and `y` its top left corner, `w` and `h` its size. null or an empty list takes a list back;
+   * `standing` left out is as null. Told by the page (src/app/) at a frame and by no tick: it is of the
+   * window and not of the rules, nothing of src/sim reads it, and no number of the rules and no stored
+   * ride moves by it. The scene's draw side alone reads it; a scene that is never told draws as before.
+   * It is the page's word and stands through `reset()`. The lists are the page's own: the scene copies
+   * what it keeps. Absent on a scene that holds nothing from under a box. (The app's ask of Dec 10, 2026,
+   * 5:06 AM MT and the scene's of 5:34 AM MT; the lead's yes of 5:43 AM MT.)
+   */
+  setCovered?(
+    figures: readonly Readonly<{ x: number; y: number; w: number; h: number }>[] | null,
+    standing?: readonly Readonly<{ x: number; y: number; w: number; h: number }>[] | null,
+  ): void;
+  /**
    * The ids (`Enemy.id` of the rules' state) of the bodies the scene itself cues at the edge in the pictures
    * of the last `tick()`: every body whose edge cue of the scene's own those pictures list (an elite coming
    * on; one soon going off where the scene lists its cue at the edge), and no other; none before a first
@@ -154,6 +224,27 @@ export interface LevelScene {
    * as before (the scene's ask, the lead's yes of Dec 4, 2026, 12:30 AM MT).
    */
   cuedBodies?(): readonly number[];
+  /**
+   * The small health bars of the living bodies the scene's last picture listed, in the order listed: for
+   * each the body's id (`Enemy.id` of the rules' state), the bar's middle on the ground (`x`, `y`) and the
+   * body's radius (`size`), in L, as that picture laid them. None before a first picture, after a `reset()`
+   * and while the Revive prompt hides the bars. SAID AT THE PICTURE, not at the tick: with `pictureCamera`
+   * it is the one memory of the scene that `draw()` moves, and no picture of the scene reads it. Its reader
+   * is the screens' app (src/app/), whose edge marker gives way to its own body's small bar (the keeper's
+   * row O1829; the lead's order of Dec 10, 2026, 4:10 AM MT): it lays its markers before the scene's picture
+   * of the same frame, so it reads the picture before, and a picture with none (the first, the one after a
+   * `reset()`) is whole. The list and its entries are the scene's own and are used again by its next
+   * picture: the reader writes nothing in them and copies what it keeps. Absent on a scene that hands none:
+   * the app's markers stand as before.
+   */
+  listedBars?(): readonly { id: number; x: number; y: number; size: number }[];
+  /**
+   * The camera of the scene's last picture: its middle (`x`, `y`) and its size (`w`, `h`) in L, as
+   * `State.view` says its own, with no shake in it; null before a first picture and after a `reset()`.
+   * Said at the picture, as `listedBars` is, and for the same reader, which places a bar of `listedBars` in
+   * the window by it. The scene's own: the reader copies what it keeps. Absent on a scene that hands none.
+   */
+  pictureCamera?(): Readonly<{ x: number; y: number; w: number; h: number }> | null;
   /**
    * Whether the scene still holds a picture of a body of this look and form (the words its item of the kind
    * `enemy` says: WorldItem.look, WorldItem.form): true while a living body of the last `tick()`'s state wears
@@ -169,6 +260,12 @@ export interface LevelScene {
    */
   held?(look: string, form: string): boolean;
   setDiagnostic(name: SceneDiagnostic): void;
+  /**
+   * The light pass, or null for none (R2; LevelLight). With none set the picture is as it is without a
+   * light pass. Called before a picture, never between a `draw()` and the render. Absent on a scene that
+   * takes no light.
+   */
+  setLight?(light: LevelLight | null): void;
   /** The stand-ins in use, for `info()` of the frame interface. */
   standIns(): readonly SceneStandIn[];
   /**

@@ -212,6 +212,50 @@
         }
       }
     },
+    "kit/icon.banish.png": {
+      "by_code": "made again larger by code of the record's own picture, its edge brought back to the record's sharpness; no take, nothing generated",
+      "of": "assets-src/ui-kit/original/redraw/icon.banish.png",
+      "of_sha256": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+      "from": [
+        72,
+        72
+      ],
+      "scale": 1.0833333333333333,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "level_up/hand_fallback_only_sideways_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          78
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          78
+        ]
+      ],
+      "size": [
+        78,
+        78
+      ],
+      "rows": {
+        "icon.banish": {},
+        "icon.banish.light": {}
+      }
+    },
     "kit/icon.castle.png": {
       "take": "original/takes/icon_castle_t2.png",
       "take_sha256": "cca5f608bfa6d8b6c417558a3ed6f1354f89a5d44c8afa420b33946b107e1273",
@@ -342,6 +386,94 @@
       ],
       "rows": {
         "icon.crossed_swords": {}
+      }
+    },
+    "kit/icon.hold.png": {
+      "by_code": "made again larger by code of the record's own picture, its edge brought back to the record's sharpness; no take, nothing generated",
+      "of": "assets-src/ui-kit/original/redraw/icon.hold.png",
+      "of_sha256": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+      "from": [
+        61,
+        75
+      ],
+      "scale": 1.04,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "banish_confirm/banish_carried_not_approved_sideways_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          61,
+          64
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          75,
+          78
+        ]
+      ],
+      "size": [
+        64,
+        78
+      ],
+      "rows": {
+        "icon.hold": {},
+        "icon.hold.light": {}
+      }
+    },
+    "kit/icon.reroll.png": {
+      "by_code": "made again larger by code of the record's own picture, its edge brought back to the record's sharpness; no take, nothing generated",
+      "of": "assets-src/ui-kit/original/redraw/icon.reroll.png",
+      "of_sha256": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+      "from": [
+        69,
+        65
+      ],
+      "scale": 1.2923076923076922,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "chest/chest_summary_one_upright_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          69,
+          90
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          65,
+          84
+        ]
+      ],
+      "size": [
+        90,
+        84
+      ],
+      "rows": {
+        "icon.reroll": {},
+        "icon.reroll.light": {}
       }
     }
   },
@@ -764,6 +896,48 @@
         "cap.round": {}
       }
     },
+    "kit/cap.small.webp": {
+      "of": "assets-src/ui-kit/original/cap.small.cap.webp",
+      "of_sha256": "e3d30b5a69eaf1b63c1d572afd16a9deeb1ac44cb74ecfb549bcaf8cd8224582",
+      "from": [
+        386,
+        208
+      ],
+      "scale": 0.49038461538461536,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "remap_keys/controller_caps_nintendo_computer_t150",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          190
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          208,
+          103
+        ]
+      ],
+      "size": [
+        190,
+        103
+      ],
+      "rows": {
+        "cap.small": {}
+      }
+    },
     "kit/cap.stick.webp": {
       "of": "assets-src/ui-kit/original/cap.stick.cap.webp",
       "of_sha256": "92023fe79dbf0891d1785747f0f56d2de8e3abb8566c111ca76ec2af041ad17e",
@@ -804,6 +978,62 @@
       ],
       "rows": {
         "cap.stick": {}
+      }
+    },
+    "kit/cap.trigger.wide.png": {
+      "of": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
+      "of_sha256": "a401400f05c6ec3ed3abe833d1bf383a764991138be49b53b55ef8a41c47d74c",
+      "from": [
+        1405,
+        462
+      ],
+      "scale": 0.22077922077922077,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "loadout/focus_ride_out_computer_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          232,
+          52
+        ],
+        [
+          1173,
+          260
+        ],
+        [
+          1405,
+          312
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          462,
+          102
+        ]
+      ],
+      "size": [
+        312,
+        102
+      ],
+      "rows": {
+        "cap.trigger.wide": {
+          "caps": [
+            52,
+            52
+          ],
+          "run": 208
+        }
       }
     },
     "kit/card.frame.dark.png": {
@@ -1469,6 +1699,61 @@
       ],
       "rows": {
         "divider": {}
+      }
+    },
+    "kit/flourish.rule.png": {
+      "of": "assets-src/ui-kit/original/redraw/flourish.rule.png",
+      "of_sha256": "9f37b7acd7b304aef25de678b865581228f6e035f63884c22c47d21b67036178",
+      "from": [
+        1185,
+        72
+      ],
+      "scale": 0.6666666666666666,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "credits/first_viewing_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          420,
+          280
+        ],
+        [
+          764,
+          510
+        ],
+        [
+          1185,
+          791
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          48
+        ]
+      ],
+      "size": [
+        791,
+        48
+      ],
+      "rows": {
+        "flourish.rule": {
+          "middle": [
+            280,
+            510
+          ]
+        }
       }
     },
     "kit/frame.ready.webp": {
@@ -2237,6 +2522,90 @@
       "rows": {
         "pips": {},
         "pips.diamond.filled": {}
+      }
+    },
+    "kit/pips.square.empty.webp": {
+      "of": "assets-src/ui-kit/original/pips.square_empty.webp",
+      "of_sha256": "a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb",
+      "from": [
+        236,
+        239
+      ],
+      "scale": 0.16736401673640167,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "buy_confirm/single_purchase_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          236,
+          40
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          239,
+          40
+        ]
+      ],
+      "size": [
+        40,
+        40
+      ],
+      "rows": {
+        "pips.square.empty": {}
+      }
+    },
+    "kit/pips.square.filled.webp": {
+      "of": "assets-src/ui-kit/original/pips.square_filled.webp",
+      "of_sha256": "98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563",
+      "from": [
+        236,
+        238
+      ],
+      "scale": 0.16806722689075632,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "buy_confirm/upgrade_rank_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          236,
+          40
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          238,
+          40
+        ]
+      ],
+      "size": [
+        40,
+        40
+      ],
+      "rows": {
+        "pips.square.filled": {}
       }
     },
     "kit/pips.star.filled.png": {

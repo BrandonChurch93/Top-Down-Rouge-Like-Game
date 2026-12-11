@@ -5062,6 +5062,28 @@
     "source": "pick",
     "status": "PICK"
   },
+  "menu.fault.no_ride_head": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Head of the plate shown when the page throws with no ride on hand (on a menu, in a press handler, in a tool's advance), the twin with no ride of `menu.fault.head`; the view of `menu.fault.no_ride_notice`, with the ride's plate's own action, `menu.fault.back_title`; one line, in capitals",
+    "line": 14,
+    "pick": "PICK: the head of the plate shown when the page throws with no ride on hand. No line of the plan gives these words (kit/addenda/024-when-the-loop-throws.md gives words for a throw in a ride alone, which say the ride stopped, and lists what a throw outside a ride shows as UNKNOWN). They are the lead's working words, in its ruling of Dec 10, 2026, 6:00 PM MT (pb49) on the data builder's line of 5:53 PM MT (\"THE PLAN HOLDS NO WORDS for the plate of a page that threw with NO RIDE\"): \"RULED, working words as marked picks until Brandons own. The head: THE GAME STOPPED. The notice: The game hit a fault and stopped. The action: as on the rides plate, BACK TO TITLE, the same key. Nothing in them says what is kept or lost, since no one has measured what a throw outside a ride leaves in the record\". Working words until Brandon's word; the key's name is the data builder's pick, on the word of floor reader 8, whose plate it is (the keeper's row O1379; src/app/fault-no-ride.ts on agent/floor_reader_8-throws-doors), of Dec 10, 2026, 6:00 PM MT: \"name the new head and notice as the table's order wants (beside menu.fault.head / menu.fault.notice)\"",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.fault.no_ride_notice": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Notice under `menu.fault.no_ride_head` on the same plate, the twin with no ride of `menu.fault.notice`; one sentence",
+    "line": 15,
+    "pick": "PICK: the notice of the plate shown when the page throws with no ride on hand. No line of the plan gives these words (kit/addenda/024-when-the-loop-throws.md gives words for a throw in a ride alone, which say the ride stopped, and lists what a throw outside a ride shows as UNKNOWN). They are the lead's working words, in its ruling of Dec 10, 2026, 6:00 PM MT (pb49) on the data builder's line of 5:53 PM MT (\"THE PLAN HOLDS NO WORDS for the plate of a page that threw with NO RIDE\"): \"RULED, working words as marked picks until Brandons own. The head: THE GAME STOPPED. The notice: The game hit a fault and stopped. The action: as on the rides plate, BACK TO TITLE, the same key. Nothing in them says what is kept or lost, since no one has measured what a throw outside a ride leaves in the record\". Working words until Brandon's word; the key's name is the data builder's pick, on the word of floor reader 8, whose plate it is (the keeper's row O1379; src/app/fault-no-ride.ts on agent/floor_reader_8-throws-doors), of Dec 10, 2026, 6:00 PM MT: \"name the new head and notice as the table's order wants (beside menu.fault.head / menu.fault.notice)\"",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.fault.notice": {
     "file": "pipeline/words.picks.tsv",
     "fills": "Notice under `menu.fault.head` on the same plate; one sentence",

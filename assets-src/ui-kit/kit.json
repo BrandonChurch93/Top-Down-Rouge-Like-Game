@@ -2101,6 +2101,7 @@
         "bottom": 93
       },
       "slice_pt": 29,
+      "repeat": "mirror",
       "floor": "floor.iron",
       "floor_inset_pt": 10.5,
       "inner_shadow_pt": 31.5,
@@ -4124,7 +4125,7 @@
     "icon.land_badge.glaive": {
       "kind": "piece",
       "status": "not approved",
-      "bound": "KIT 118. THE LAND BADGE OF RIME GLAIVE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA5: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/rime_glaive.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118.",
+      "bound": "KIT 118. THE LAND BADGE OF RIME GLAIVE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA5: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/rime_glaive.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118. KIT 139 (Dec 10, 2026; O2050, the lead's line of Dec 8, 2026, 6:27 AM MT: \"the hatchet and the glaive badges alike at a glance on the phones\"): THIS ONE'S SHAPE IS LAID LEFT FOR RIGHT (badges/make.py `MIRRORED`): the icon's own px, none redrawn, thickened, thinned or turned, its head now at the upper left, since the two icons are painted in one pose; on the coin the glaive leans the other way than its icon does in the hand. A PICK of the kit's builder, a working picture as before, NOT APPROVED.",
       "original": "badges/glaive.png",
       "take": "original/redraw/icon.land_badge.flame.png",
       "take_sha256": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
@@ -4132,7 +4133,7 @@
         71,
         72
       ],
-      "sha256": "49c92b6e7d87d4cf1b7cb4af09db7e8c76d0e148bc6b06d46481958b758ad55f"
+      "sha256": "6e3e9f3fa8ab9ea0ed2bb276202c9aaaac258cb2517541e710d3eaa2827c0f5e"
     },
     "icon.land_badge.ray": {
       "kind": "piece",
@@ -4197,6 +4198,104 @@
         44
       ],
       "sha256": "c2afc1c7be9abc248f82697b06089c07c68317ad99ce03330dcaf3c7bdd5e7b9"
+    },
+    "picture.LA2": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 2, Blackwood Weald: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA2 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA2` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA2`.",
+      "original": "lands/picture.LA2.webp",
+      "take": "original/picked/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+      "take_sha256": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950",
+      "size": [
+        494,
+        278
+      ],
+      "sha256": "fa2982c902007d7d38bfcad5eb9817b15243e61f248d95e3d9892ff17e3b6cac"
+    },
+    "picture.LA3": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 3, Blighted Mire: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA3 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA3` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA3`.",
+      "original": "lands/picture.LA3.webp",
+      "take": "original/picked/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png",
+      "take_sha256": "a9d4740f19ff708831829b6eab7897b595dfc4f6366efb1a631340ff9a4fd8eb",
+      "size": [
+        494,
+        278
+      ],
+      "sha256": "c4ba64ec2f4a167347ce0c792b3094d153a4296cb31f30268d228a4245f51fbe"
+    },
+    "picture.LA4": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 4, Scorched Wastes: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA4 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA4` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA4`.",
+      "original": "lands/picture.LA4.webp",
+      "take": "original/picked/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+      "take_sha256": "3a84a34464c049dda81d1047f963282d318944bdff75e9849b0115effd9ace35",
+      "size": [
+        494,
+        278
+      ],
+      "sha256": "296510a7396531a2df2e49daf715bba23d60bb16991aea2039a7a7321845613f"
+    },
+    "picture.LA5": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 5, Frostpeak Pass: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA5 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA5` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA5`.",
+      "original": "lands/picture.LA5.webp",
+      "take": "original/picked/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+      "take_sha256": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433",
+      "size": [
+        494,
+        278
+      ],
+      "sha256": "89fd5e7e1a5656e70a2963808e5154051c38da2b3c3ffaa6622cccb28831363c"
+    },
+    "picture.LA6": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 6, Ashen Citadel: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA6 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA6` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA6`.",
+      "original": "lands/picture.LA6.webp",
+      "take": "original/picked/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+      "take_sha256": "615217d027c41237c7062f001269703516c7ab9fd8f795ed3b1afd847b78ca09",
+      "size": [
+        494,
+        278
+      ],
+      "sha256": "ac54ae4ca8d44e7c61d9e48820a410c2ec12313ab3fd70c534ce1d265ef851cb"
+    },
+    "picture.LA7": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 7, the fae land: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA7 (references/approved/README.md l.68: \"can we do LA7 and LA8?\", word W5; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA7` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA7`.",
+      "original": "lands/picture.LA7.webp",
+      "take": "original/picked/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+      "take_sha256": "21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b",
+      "size": [
+        494,
+        278
+      ],
+      "sha256": "2383cc39bde91b1fe1bbfbe9fef4f9c4be21a1e0612bdff57365c1a06218ebda"
+    },
+    "picture.LA8": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 8, the heavenly land: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA8 (references/approved/README.md l.68: \"can we do LA7 and LA8?\", word W5; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA8` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA8`.",
+      "original": "lands/picture.LA8.webp",
+      "take": "original/picked/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+      "take_sha256": "3af5f5324a16895f1cddb837baab813c7f822004a6b82e2b273b6ab72bd81f59",
+      "size": [
+        494,
+        278
+      ],
+      "sha256": "f95651e3f3ba2432f4ef49c5f8a70661f346d4c7c1b82a8047e841ef5d26061d"
     },
     "icon.arrow": {
       "kind": "glyph",

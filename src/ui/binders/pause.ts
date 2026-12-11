@@ -11,6 +11,8 @@ import type { Composed } from '../own-words';
 import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
+import { layClear } from './g2/prompt-clear';
+import { layPromptLines } from './g2/prompt-lines';
 import { layCells, layLines, topIn } from './g2/row-lines';
 import { STAT_PLATE } from '../strip-words';
 
@@ -267,8 +269,8 @@ function bindPause(elements: LayoutElement[], state: State, file: LayoutFile): v
 function bindPrompt(elements: LayoutElement[], state: State, ui: RunUi): void {
   const amount = count((ui as RunUi & { endKeeps?: number }).endKeeps ?? state.gold.collected);
   for (const key of ['run.pause.leave_end_desc', 'run.pause.restart_desc', 'run.pause.restart_kept']) setVars(elements, key, { amount });
-  // The manager's ruling O10: Save and leave shows, dim, and leads nowhere in Phase 1.
-  for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;
+  // Save and leave is live where the app says the ride can be saved and left (the lead's sb11 of Dec 10, 2026, OWED O1360; exact-rules l.103, G6); on every other ride it shows dim and leads nowhere (the manager's ruling O10).
+  if ((ui as RunUi & { leaveSaves?: boolean }).leaveSaves !== true) for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;
 }
 const bindPaused: Binder = (elements, { state, screen, file, ui }) => {
   if (state === null) return;
@@ -279,6 +281,9 @@ const bindPaused: Binder = (elements, { state, screen, file, ui }) => {
   rowLines(elements, file);
   if (screen !== 'pause') bindPrompt(elements, state, ui);
 };
+/** The Pause itself, the first screen of this binder; and the words of the prompts over it that say the gold the ride keeps (`bindPrompt` sets the figure of each). */
+const PAUSE: string = screens[0];
+const GOLD_WORDS: readonly string[] = ['run.pause.leave_end_desc', 'run.pause.restart_desc', 'run.pause.restart_kept'];
 /**
  * THE POINTED RULE (the look sample's lines chest 281 and defeat 98; src/ui/pointed-rule.ts): after the tree is
  * laid, every rule of it that stands in for the kit's pointed divider is the kit's three parts, in its own box.
@@ -288,5 +293,9 @@ const bindPaused: Binder = (elements, { state, screen, file, ui }) => {
  */
 export const bind: Binder = (elements, ctx) => {
   bindPaused(elements, ctx);
+  // The words of a prompt that say the gold the ride keeps stand at their full size on the lines they need (./g2/prompt-lines.ts; row O2284).
+  if (ctx.screen !== PAUSE) layPromptLines(elements, ctx.file, GOLD_WORDS);
+  // A prompt over the Pause stands clear of the head of the Pause dimmed under it (./g2/prompt-clear.ts; row O1750 (a)).
+  layClear(elements, ctx.file);
   layPointedRules(elements);
 };

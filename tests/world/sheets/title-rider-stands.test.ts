@@ -21,15 +21,17 @@
  *   WHERE HE STANDS: the line of his foot, his middle, his height and the lowest row of his paint, as shares of
  *   the painting as it lies in the window, against the place the hand's record names for that family.
  *
- * WHAT HOLDS TODAY, and is held: he is drawn at no more than his own px and no coarser than the painting behind
- * him in every file; at the Title's first moment of each window, the file the hand read his place on, he stands
- * on that place to less than a px.
- * WHAT DOES NOT, and is OWED (`it.fails`: it turns red the day it holds, and is then made a plain clause): in
- * the other files his layer's box stands higher or lower than in the first moment, so he stands off the one
- * place of the painting he was painted for: over its ground or sunk in it; and where he is laid lowest the
- * window's edge cuts the last rows of his paint. The cure is not this file's: the screens' app builder's word of
- * Dec 9, 2026, 3:44 PM MT is that "the rider is pinned to the PAINTING", one place a window, laid in
- * src/app/title-art.ts (work/reports/screens_app_builder.md, title.101).
+ * WHAT HELD BEFORE THE PIN, and is held: he is drawn at no more than his own px and no coarser than the painting
+ * behind him in every file; at the Title's first moment of each window, the file the hand read his place on, he
+ * stands on that place to less than a px.
+ * WHAT DID NOT, MEASURED by the sheets' builder at ab47e34b (this file as he wrote it, the two clauses `it.fails`
+ * with their rows in tests/tools/skips.list.ts): in the other files his layer's box stands higher or lower than in
+ * the first moment, so he stood off the one place of the painting he was painted for, over its ground or sunk in
+ * it (336 files of 381); and where he was laid lowest the window's edge cut the last rows of his paint.
+ * THE PIN (the screens' app builder's word of Dec 9, 2026, 3:44 PM MT: "the rider is pinned to the PAINTING", one
+ * place a window, laid in src/app/title-art.ts; work/reports/screens_app_builder.md, title.101; lent to floor
+ * reader 6 by his mail of Dec 10, 2026, 10:34 AM MT) makes the two plain clauses: red without it, by this file
+ * laid first.
  *
  * NO LOOK IS JUDGED HERE: whether the place of the record is the right place for him is a look, Brandon's.
  * No number of the game is typed: sizes, shares, windows and names are read from the files named above.
@@ -198,11 +200,11 @@ describe('the Title\'s rider as the game lays him in the four judged windows (O1
     for (const { path, at, place } of first) expect(faultsOf(at, place!), path).toEqual([]);
   });
 
-  it.fails('OWED (the pin of the rider to the painting, the screens app builder, title.101): in EVERY carried file he stands on the one place of the painting the record names', () => {
+  it('THE PIN (the screens app builder, title.101): in EVERY carried file he stands on the one place of the painting the record names', () => {
     expect(judgedFaults('OFF HIS PLACE')).toEqual([]);
   });
 
-  it.fails('OWED (cured with the pin): in no carried file does the edge of the window cut his paint', () => {
+  it('THE PIN: in no carried file does the edge of the window cut his paint', () => {
     expect(judgedFaults('CUT')).toEqual([]);
   });
 });

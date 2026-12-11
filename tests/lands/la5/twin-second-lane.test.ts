@@ -49,7 +49,7 @@ import { kitOf } from '../../../src/sim/boss/kit';
 import { ticksOf } from '../../../src/sim/index';
 import type { Fight, Mark } from './boss-watch';
 import {
-  ETTIN, FIRST_LOOP, LAND, T, bearingOf, bossCardsSteered, capsule, cardPlace, castsOf, deg, dist, lengthOf, num, reachOf, rowsOf, tockAt,
+  ETTIN, FIRST_LOOP, LAND, T, bearingOf, bossCardsSteered, capsule, cardPlace, castsOf, deg, dist, lengthOf, laneLine, num, reachOf, rowsOf, tockAt,
   turn, whole,
 } from './boss-cards';
 import type { Cast, Clause, Row } from './boss-cards';
@@ -116,8 +116,8 @@ function steer(place: number): Steer {
     const h = state.hazards.find((x) => x.ownerId === e.id && x.card === code && x.phase !== 'spent');
     if (h) {
       if (lane?.id !== h.id) {
-        if (h.shape.kind !== 'capsule') return STAND;
-        const s = h.shape;
+        const s = laneLine(h.shape);
+        if (!s) return STAND;
         const long = Math.hypot(s.x1 - s.x0, s.y1 - s.y0);
         if (!(long > 0)) return STAND;
         const ux = (s.x1 - s.x0) / long;
