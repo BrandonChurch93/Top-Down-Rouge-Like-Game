@@ -6,8 +6,11 @@
 // game's rules (createSim with every module, the stored ride's own taps) and the floors' own solids:
 //   - the share only ADDS: at every step of the ride, a standing solid that gives way with the share at
 //     nothing (the rule as it was: a body counts as hidden when none of its box shows) gives way with the
-//     named share too (src/scenes/level/give-way.ts, BODY_SLIVER_SHARE);
-//   - it does add on this ride: on some step a solid gives way by the named share alone.
+//     named share too (src/scenes/level/give-way.ts, BODY_SLIVER_SHARE).
+// NOT HELD HERE: that on some step a solid gives way by the named share alone. It is a fact of one ride,
+// which is recorded anew at every round, and no rule: the ride stored for the fifth round has no such step.
+// The rule itself, that a share counts a sliver as hidden and nothing does not, is held on hand-laid states
+// (sliver-hidden.test.ts, 'over the painted top' and 'beside the solid').
 // A GUARD against a green for nothing: the ride plays as it was stored (every checkpoint's hash the
 // file's), and on it solids do give way with the share at nothing.
 // PICK (the lead's "cheaply"): the shortest of the stored rides alone, not the six. To undo: a list.
@@ -37,7 +40,7 @@ describe('the stored ride of land 1 that ends in a death: the sliver\'s share on
     for (const p of PACKS) drop(p);
   });
 
-  it('at every step a standing solid that gives way with the share at nothing gives way with the named share; on some step the named share alone makes one give way', () => {
+  it('at every step a standing solid that gives way with the share at nothing gives way with the named share', () => {
     const ride = storedRide(RIDE);
     const { sim, file } = ride;
     expect(giveWay.BODY_SLIVER_SHARE).toBeGreaterThan(0);
@@ -48,7 +51,7 @@ describe('the stored ride of land 1 that ends in a death: the sliver\'s share on
     });
     const [none, named] = rows as [typeof rows[number], typeof rows[number]];
     const faults: string[] = [];
-    const seen = { atNothing: 0, added: 0, steps: 0 };
+    const seen = { atNothing: 0, steps: 0 };
     // Bound: the file's own steps.
     for (let step = 0; step < file.steps && sim.state.run.phase !== 'ended'; step++) {
       const report = sim.step(ride.inputsAt(sim.state.run.gateTick));
@@ -61,7 +64,6 @@ describe('the stored ride of land 1 that ends in a death: the sliver\'s share on
       }
       seen.atNothing += none.gives.size;
       for (const id of none.gives) if (!named.gives.has(id)) faults.push(`step ${step}: solid ${id} gives way with the share at nothing and not with the named share`);
-      for (const id of named.gives) if (!none.gives.has(id)) seen.added++;
     }
     // The guard: the ride is the stored one, whole, and solids give way on it.
     expect(ride.asStored).toBe(true);
@@ -71,6 +73,5 @@ describe('the stored ride of land 1 that ends in a death: the sliver\'s share on
     for (const [k, want] of file.checkpoints.entries()) expect(played[k]?.hash, `checkpoint ${k}`).toBe(want.hash);
     expect(seen.atNothing).toBeGreaterThan(0);
     expect(faults).toEqual([]);
-    expect(seen.added).toBeGreaterThan(0);
   }, RIDE_MS);
 });
