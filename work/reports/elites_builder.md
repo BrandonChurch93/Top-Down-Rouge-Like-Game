@@ -2,6 +2,76 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 115: the thirty-first sweep, the first of a fourth pass; the lead's el51 (Dec 11, 2026, 7:01 AM MT, clock read)
+
+Head: agent/elites-sweep eb82ad33715cb0b14d5a37dd6b172d31db0c1e9d (tree 5651c4af), the one child of 65dd6a39;
+tests alone, three files (sweep-edges.test.ts +113, cards-window.test.ts +82, bands.test.ts +29, by git show
+--stat); no src. Free disk 6621 MB.
+
+MEASURED, the sweep (seed 31, 6:35:43 to 6:56:09 AM MT, alone): 40 changes no sweep had made (33 of play.ts,
+7 of cards.ts), each against the fast folder; 33 caught, 7 stood; the files equal to the kept copies by cmp
+after it, and no vitest left running.
+
+HELD, three changes, each red with its change by /tmp/m3/red31.py (the changed line printed with its
+operator marked), src put back by cmp:
+- play.ts l.2132, `tend` ("now.rush > 0 && bag.halt === 0 && bag.lock", to ">="), red 6:58:21 AM: "Shield-Wall
+  Rally, Ironclad Captain: expected [ 'act 0, tick 55: (0, 0)', ...(11) ] to deeply equal []". With the change
+  a strike of no rush asked the host for a step of no length each tick, and "if (went < 1) bag.halt = 2" read
+  the host's answer as a rush cut short at a wall. WHY NO TEST CAUGHT IT: my bed's host answers a step of no
+  length with the whole of it; what the module's answers at a locked ring's wall I did not measure (UNKNOWN).
+  Held in sweep-edges.test.ts: every play, plain and veteran: while an act with no rush plays, the hand asks
+  the host for no step of the body, and nothing is marked halted.
+- play.ts l.1229, `shown` ("b.y1 + paint > v.y + v.h / 2", to ">="), red 6:58:23 AM at the four views: "Crossed
+  Hex-Wands, Elder Briar Witch, the side y1: a side that only touches the paint cuts none of it: expected
+  false to be true". The hand's PICK (`inFull`: "a painted fan that touches the edge from inside begins").
+  This is the row ELITES 112 named not held (the four window sides to the last bit). Held in
+  cards-window.test.ts at every view, of EACH of the four sides: the side ON the paint's own side, the card
+  begins; a float's step inside the paint, it does not. The three other sides red with their own changes by
+  /tmp/m3/red31b.py (6:58:52, 6:58:57, 6:59:02 AM: the sides x0, x1, y0). The three other sides of a PART of
+  the HUD (l.1231) stay not held to the last bit.
+- play.ts l.1931, `keepBand` ("d >= begin + host.stride(e, keep.gait)", to ">"), red 6:58:28 AM: "expected
+  'busy' to be 'free'". The hand's own word ("Where the module's pursuit takes him it does so from a stride
+  past the edge on"). Held in bands.test.ts: the Houndmaster with a move ready that cannot start, a stride
+  past where he backs off to the last bit: the module's; the float's step nearer: he stands.
+
+CHANGES NOTHING, four, STATED by reading, each green with its change (6:58:31 to 6:58:39 AM):
+- play.ts l.499, `shaped` ("sweep.k === 'sweep' && sweep.clip === true && long(laid.shape)", the first "&&"
+  to "||"): then every sweep takes the lane's clip. Every sweep the cards make is a lane that clips (the
+  Captain's lash, plain and veteran) or a shot (`shotLaid`, walls: true), and the shot's own lines under it
+  write its opening and its shape anew; a shot bears no card's rectangle (`line`). Held at the foot.
+- play.ts l.568, `hiddenLate` ("m.cls === null || m.tell <= 0 || ...", the first "||" to "&&"): every mark
+  laid later in its act (four in cards.ts: the Sun-Priestess's split, the Jarl's splinters, the veteran
+  Warlock's ring, the veteran Countess's echo) hurts and has a tell. Held at the foot.
+- play.ts l.1663, `crossing` ("s < 0 || t < 0 || ...", the first "||" to "&&"): differs only where the
+  crossing lies behind one bolt's origin; the fact of the thirtieth sweep holds it (the rider lies a side's
+  length or more along each bolt).
+- cards.ts l.1247, the Blizzard Caller's veteran trim ("first.some(...) || second.length !== ... ||
+  second.some(...)", the second "||" to "&&"): a guard of the data that throws; the data as it stands gives
+  it nothing to say and no test of my folder can hand it other data. NOT HELD, named.
+
+MEASURED on eb82ad33: the fast folder with tests/engine-math.test.ts, 66 files, 3248 passed, 0 failed, 1
+skipped (6:59:29 to about 7:00:17 AM); tsc 0; node tools/skips.mjs --check 0; plan-values --check 0.
+NOT RUN: the real-loop and soak tests of the folder, the whole npm test, npm run build, tests/lands.
+
+THE TALLY, sweeps 8 to 31: 744 changes, 633 caught, 1 did not end, 110 stood: 51 held by a test, 56 change
+nothing, 3 named and not held. 1,000 rows in /tmp/m3/sweep. The fourth pass after seed 31: 40 changes, 7 stood.
+
+THE LEAD'S el51 (6:45 AM), read at 6:52 AM:
+- O3067 IS RULED A FAULT (ENEMIES-elites.md l.19, ENEMIES-behaviours.md l.697): no hurt comes from an elite
+  from the instant a boss or lord warning begins, the step of the withdrawal among them. His working pick
+  where the plan is silent: a shot of an elite already in flight at that instant is removed with its mark
+  and hurts no one. Mine: my folder, a failing test first, behind O2998; a mover, of the seventh round.
+- O3108 (the Countess, the veteran Fairy Ring Snare): by l.479 the Closing Rim Echo is a tell of its own and
+  by behaviours l.37 it holds back ITSELF ALONE; the disk plays on its own room (l.472); held back, she goes
+  to her Recovery (l.476). If main holds back the whole Snare for want of the ring's room, a failing test
+  first, a mover. MY LINE TO THE KEEPER (6:53 AM): the Countess is my file (cards.ts l.1388, the echo's mark
+  l.1409; play.ts). READ, not measured: the hand asks the echo's ring with the disk on the card's first tick,
+  for the window (`inFull`) and for the way out (`askedOf`: it leaves out only a mark that `ends` or `asks`),
+  so the whole Snare is held back where the ring alone lacks. I take the failing test first, in my folder,
+  no file of src before it.
+K1's line of 6:51 AM read (a merge of main under the flag: main's side of every path of the diff proved
+first); I make no merge of main.
+
 ## ELITES 114: the thirtieth sweep, the end of the third pass (Dec 11, 2026, 6:35 AM MT, clock read)
 
 Head: agent/elites-sweep 65dd6a39494db835df34c5614117de7f70802427 (tree 1b27b869), the one child of 3c3f032f;
