@@ -4,6 +4,587 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE CENSER HAULED BACK ALONG THE LANE OF SNAG THE CHAIN IS LISTED (Land 8's builder's ask of 4:08 PM MT; written Dec 10, 2026, 4:27 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 1df18939b8b8f7a77ccf2b1dea05302d44c4a2ae (main reads caf5e0f39584da7758476ae93e2bed3e05424660; not merged under, the lead's sc186).
+RED 5ab1d560e88cbfcc268cc37fd07dbf707b583ea1, CURE f98e2134a56c1a003c5d359b4a08baf2a9d037ea.
+
+- THE ASK. Land 8's builder, by the lead's ld8ae as he quotes it (STATED): "the censer's own picture travels back along it over the leading band (a stand-in until Land 8's pictures come)". Who lists it: the scene. Who paints it: the effects' painter.
+- THE PLAN. game-plan/boss-cards/LA8-dawnreach-terrace.md l.112, l.113.
+- THE HAZARD'S FORM. STATED by Land 8's builder at his f6ac300dbbda9c3092c9112135fbb4a942895dea (agent/land-8-haul-look, not on main), MEASURED by him on 132 live ticks of a lane 7 L long: the attack is the signature's name; `mark` is of kind lane, the lane's box said from its far end toward him; told, the shape is the whole lane; live, the leading band, its half-length vector toward him, cut at the far end on the first ticks; a snag clears it while told. READ by me: tests/sim/boss/bombardier-la8.test.ts of that sha, by git show; his tree not merged, not run.
+- THE CURE. src/scenes/level/kegs.ts l.81 to l.98 (the picks), l.175 (HAUL_BOSS), l.187 (the name from bossSignature), l.216 (KegRoll.lies); src/scenes/level/model.ts l.4530.
+- PICK 1: the same item as the Fuse Roll's rolling keg (kind burst, look keg_roll), at the band's leading edge, headed toward him. Reason: the censer's picture is the picture of what bowled down that lane; the effects' painter names nothing new and one picture of Land 8 takes both. To undo: a look of its own in model.ts, layRoll.
+- PICK 2: told, it lies at the lane's far end, `flown` 0. Reason: l.112 has the censer there with the chain to it while the lane refills. The Fuse Roll's keg is not listed while told, as before. To undo: kegs.ts l.216, `lies` false.
+- PICK 3: listed only where a painter of the look answers, as the rolling keg is; no stand-in of the scene's own. Reason: the keg's painter is the stand-in until Land 8's pictures come.
+- MEASURED: tests/scenes/level/haul-censer.test.ts RED 3 of 4 fail (the control of the Censer Bowl's own lane, l.201, passes); CURE 4 of 4. tests/scenes/level with tests/sim/integration/hand-lift-ride.test.ts and tests/world/effects/kegs.test.ts: 276 of 276 files, 1622 passed, 3 skipped. This run holds the folder after tests/scenes/level/coming.test.ts moved in fb545859 too. npx tsc --noEmit -p . 0 on RED and on CURE.
+- NOT RUN: the whole test list, the pipeline, the pictures (a narrowed seat); Land 8's builder's tree; a ride of the real rules with the haul (on my base src/sim/boss/bombardier-la8.ts l.33 to l.35 asks no mark of the role, so the haul-back prints no lane's box there and gives no item).
+- src/data/MANIFEST.json: not moved. Stored rides: none moved. Stored pictures: none on this base (STATED by the reading above: no haul-back prints a lane's box before f6ac300d); with f6ac300d landed, a picture taken in the Smoke-Chain Bearer's fight during a haul-back gains the item.
+- NOT BUILT: the chain (l.112, "a thin dark line from his hand to the censer"). Whose it is: UNKNOWN to me; not asked.
+- WHAT A PLAYER SEES, once f6ac300d is on main: after the Censer Bowl bursts, the censer lies at the lane's far end while the lane refills, then runs back along the lane toward the Bearer at the front of the band that hurts. With a snag it is gone with the lane.
+
+## AN ELITE'S CUE IS LISTED FROM WHERE THE RULES LAY HIM (the enemies' builder's line of 3:34 PM MT; the lead's sc185; written Dec 10, 2026, 3:57 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 0830875c61e560b0bde78a1238a2216d1c24a2c1.
+RED fb8ec5a3713af9ecb7d1c40590ce0161e1897653, CURE fb54585929c2fcbed5b34e397d20701ec52953bc.
+
+- THE FAULT. STATED by the enemies' builder: over his movers (agent/enemies-boxes, 1b7666af00ee8c8516c09d0b4ecc9336e6264958 and on) tests/scenes/level/coming.test.ts l.443 fails, "tick 5400: expected +0 to be 1": the first elite is born behind a prop, the director bears him outward (src/sim/director/index.ts l.346, freeOutward) to (12.064, 4.500), 2.73 L past the right edge, beyond the cue's reach. MEASURED here by a made-up state, not by his tree: tests/scenes/level/coming-laid-far.test.ts on RED, 4 of 5 fail, the RED CONTROL passes.
+- THE PLAN. game-plan/ENEMIES-elites.md l.18; game-plan/ENEMIES-behaviours.md l.29. Neither names a distance.
+- THE CURE. src/scenes/level/model.ts l.242 (Coming.far), l.1909 to l.1928 (set at the tick the rules lay him: Enemy.spawnTick is this tick, or his place is neither the one of the tick before nor Enemy.prev, which only src/sim/enemies/index.ts l.2420 writes so), l.2015 (the reach: the farther of the margin's and `far`, with the slack), l.2018 (`far` 0 once the cue is not listed).
+- PICK 1: listed from where the rules lay him, however far. Reason: the plan owes the arrow to each elite that enters and re-enters and names no distance. To undo: `far` left 0 at l.1926.
+- PICK 2: one the rules did not lay at that tick (he walked out, or a model first meets him there) has none beyond the margin's reach, as before. Reason: he is the app's to point at (cuedBodies). To undo: none needed, it is the rule of before.
+- PICK 3: left behind beyond where he was laid and his radius, the cue is lost and `far` counts no more. Reason: one cue in one piece, then the app's marker. To undo: l.2018 removed.
+- A TEST OF MINE MOVED, NAMED BEFORE THE CURE WAS COMMITTED: tests/scenes/level/coming.test.ts l.161 to l.169. With the cure the whole folder ran 274 of 275 files (1586 passed, 1 failed, 3 skipped): that test set an elite a view's length out with Enemy.prev at the new place, which is how the rules' recovery writes it, and expected no cue. Now he goes there by a step of his own; the claim (left behind far, no cue) stands.
+- MEASURED after: tests/scenes/level/coming*.test.ts, cued*.test.ts, going.test.ts, guide-arrows.test.ts: 13 of 13 files, 73 of 73 tests. tests/sim/integration/level-scene-words.test.ts, tests/ui/cued-bodies.test.ts, tests/ui/going-cued.test.ts, tests/world/marks/looks.test.ts, tests/world/marks/marks.test.ts: 5 of 5 files, 312 of 312 (before the test moved; none of them reads it). tests/app/elite-cue.test.ts and tests/app/guide-arrows-scene.test.ts: passed in the folder's run. Control of PICK 3: l.2018 removed, 1 of 5 fails. npx tsc --noEmit -p . 0 on RED and on CURE.
+- NOT RUN: the whole folder again after the one test moved (only that test file changed); the whole test list, the pipeline, the pictures (a narrowed seat); the enemies' builder's tree.
+- src/data/MANIFEST.json: not moved. Stored rides: none moved (the scene writes nothing the rules read: STATED). Stored pictures: UNKNOWN, not run; one moves only if it is taken while an elite laid farther out than the margin's reach is still outside it.
+- WHAT A PLAYER SEES: an elite that arrives or comes back behind a prop at the edge has his gold arrow at the edge from the first moment, as every other elite has; before, he had none until he had come within the margin's reach.
+
+## O1831 HELD, NOT CURED; O2810 MEASURED AGAIN: THE APP'S, NOT THE SCENE'S (the lead's sc184; written Dec 10, 2026, 3:33 PM MT)
+
+One test over f0f09717e4cf76df1a84a5121887577da8f49dbb, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. No file of src moved. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored. Stored pictures: none moved.
+
+- O1831, the row (the lead, 3:24 PM MT): "at the death moment the Fireballs picture goes UNDER the knight: a sixth look in the list of kinds.ts l.2128, for the death moment alone". MEASURED: that list on main is SHAPES_UNDER_THE_KNIGHT with five rows; on this line the Fireball's circle stands in it since 1ef335534930bd434ba6756421e54e8e85a25b41 (the lead's sc167 of 4:45 AM MT: "listed in SHAPES_UNDER_THE_KNIGHT as the Comets is"), at every moment and so at the death moment. The Fireball shows no other shape (STATED: src/sim/weapons/fireball.ts, burst).
+- NO FAILING TEST COULD BE WRITTEN: tests/scenes/level/fireball-under-knight-at-death.test.ts, new, is green on f0f09717: 4 of 4. The blast as a tell and live, across the knight, in every window of Phase 1, at shares 0, 1/2, 1: alive; at the step that ends the run by death and at every step of the death moment and as long again, the world standing; kept by the scene after it left the rules' list. Under the knight, over every enemy and its marks; the starter's shape stays over him. RED CONTROL, MEASURED: with the row [FIREBALL_LOOK, 'circle'] taken out of the list, 4 of 4 fail; the row put back, tsc 0.
+- PICK: sc167 stands: the blast lies under the knight while he lives too; "for the death moment alone" is not built. To undo: take the row out of SHAPES_UNDER_THE_KNIGHT and list the look under him only where state.run.end holds the route death (src/scenes/level/model.ts, list).
+- O2810, the row: "the first picture of a level that opens on the banner took 193 ms against 16 ... measure it again; if the cause is the banners composing, pass the row to the app builder". MEASURED by the floor reader's own way (his line of 3:27 PM MT: the ride loaded, one picture, ONE step, the picture timed by the page's clock against the middle of the 5 after), on the built page of a5c5b345's tree (view.ts has not moved since), software card, the window wide laid as its small copy of 240 by 135, 3 runs each, a fresh browser each:
+  la1-5-all-seed-0 (the top screen found_banner): 198.9, 195.2, 203.1 ms against 20.9, 16.8, 20.0.
+  la1-1-all-seed-0 (the top screen hud): 214.0, 227.4, 218.0 ms against 9.7, 11.7, 12.0.
+  Made in that picture, both rides: 114 (51 createTexture, 54 texImage2D, 7 createFramebuffer, 2 renderbufferStorage of 128 by 4 and 32 by 8); in the pictures after: 0.
+- THE CAUSE, MEASURED, each draw made to end before the next word and each word of the card told apart by the hands that asked it: 98 of the 114 makings and all 7 frames and 2 stores are asked under the painter's `ahead` (src/ui/paint.ts l.1533, called by handAhead, src/app/game.ts l.1261: the Level Up hand laid ahead). In that picture la1-5: the level's own 14 draws cost the card 23.9 ms (the steps after: 21.9, 18.0, 16.8); `ahead` 30 draws, 86.3 ms of the card, 158.9 ms from its first word to its last. la1-1: the level's own 8 draws 8.5 ms (after: 8.0, 10.4, 12.4); `ahead` 30 draws, 118.6 ms of the card, 188.7 ms from first to last. So the level's picture is no slower at the first step; the time is the hand laid ahead, with the banner and without it. Not the banner's composing, not the scene's: the app's. Passed to the app builder by one line to the keeper.
+- UNKNOWN: a real card; the other windows; what it costs a player (the first ride picture is one, at the start of a level).
+- WHAT A PLAYER SEES: nothing new.
+- NOT RUN: npm test whole, the pipeline, the packer, paint (a narrowed seat); the floor reader's check itself (tests/ui/programs-page-check.mjs of 73a4c1de is not in this tree; its way was read and done by a scratch probe, out/work/scene/first-probe.mjs, not of the repo).
+
+## O2633: AN ENEMY'S ITEM SAYS THE WAY IT MOVES ON THE GROUND (the lead's sc181 and sc183; written Dec 10, 2026, 3:01 PM MT)
+
+Head 80f35959357158f8b4802008ccd282fa18b4eb12 over f3a7fc2056f263449445e743de99c5f964aae3a5, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored. Stored pictures: none moved (STATED: no painter and no stand-in reads the word; no file of src/world moved).
+
+- RED 67fc24cd4b9071802c448deb6427fd27d0618dd0: tests/scenes/level/move-way.test.ts, 18 failed of 27, each on the word; tsc 0.
+- CURE 80f35959: src/scenes/level/kinds.ts (DrawItem.moveAngle, blankItem), src/scenes/level/model.ts (the item's reset; the living body beside `speed`; one going off; one that left through a gate). src/contracts/world.ts is not mine and is not moved: the word rides on the scene's own item until the contract builder writes it.
+- THE WORD: `moveAngle`, radians as `angle` is (nought to the right, a quarter turn down the screen, not mirrored by `facing`), Math.atan2 of Enemy.vel, the same step `facing` is reckoned from (src/scenes/level/bodies.ts, `moves`). `undefined` while the body stands, on a dead body and on every other kind. It is the way the body moves, not the way it is told to face (Enemy.facing).
+- MEASURED: tests/scenes/level/move-way.test.ts 27 of 27 (7 forms of the demo scene, eight ways each; shares 0, 1/4, 1/2, 3/4; a model never ticked; a body told to face the other way; a body that stands again; a dead body; a gate leaver by 4 sides; an elite going off by 4 edges). The folder tests/scenes/level: 271 files of 271, 1571 passed, 3 skipped. The 24 test files outside it that name DrawItem, blankItem or asWorldItem: 22 passed or skipped, 2 failed with 8 tests (tests/world/floors/props.test.ts, tests/world/floors/solids.test.ts), the same 8 without the cure: assets-src is not in this narrowed seat (ENOENT), a clone's, not the head's. tsc 0.
+- STATED, for the giants painter's ask (the word must stand while an act carries the body): a charge writes Enemy.vel (src/sim/enemies/charger.ts) and a fight's body takes its velocity from its own displacement (src/sim/boss/role.ts, src/sim/boss/index.ts, src/sim/boss/lords/frame.ts), read, not run by a ride. UNKNOWN: an act of the sim that moves a body and leaves its velocity at nought; none was searched for beyond these files.
+- PICK: the name `moveAngle` (the contract's row is not written; the lead's sc183: the working name stands). To undo: rename in src/scenes/level/kinds.ts, src/scenes/level/model.ts and WORD of the test.
+- PICK: an elite going off says none while he stands for the halt and the way he goes on the steps he goes. To undo: drop the line in `layGoing` (src/scenes/level/model.ts).
+- PICK: a body that left through a gate says the way out while he is drawn on. To undo: drop the line in the gate leavers' loop (src/scenes/level/model.ts).
+- PICK: the word is read at the list, beside `speed`, from the state as it stands; it is one at every share between two steps.
+- WHAT A PLAYER SEES: nothing, until a painter reads the word.
+- NOT RUN: npm test whole, the pipeline, the packer, paint, a build of the page (a narrowed seat; no file a page's look reads moved).
+
+## THE BURST OF A FOE'S DEATH BESIDE THE KNIGHT: HELD, NOT CURED (the lead's sc180; written Dec 10, 2026, 2:01 PM MT)
+
+One test over a5c5b345cf9f0d6e200bde2652a56bb3685e3539, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. No file of src moved. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
+
+- The row (the lead, 1:57 PM MT): "the spray of a foes fall is drawn OVER the knight today when the body falls beside him ... RULED: it goes UNDER the knight, as the ball of a flail does by fx50; its order against the other bodies stays as it is."
+- MEASURED: the order is built in this line since c8e1154aaf0849943c62b7c3aca6ee089a93a62b (fx57 b: the spark and the burst lie with their body); that commit is under a5c5b345 and not under main 57b00891 (git merge-base --is-ancestor), so main shows the burst over the knight and this line under him. The spray is the picture of the list's item of kind burst (src/world/effects/index.ts l.652).
+- NO FAILING TEST COULD BE WRITTEN: tests/scenes/level/burst-under-knight.test.ts, new, is green on a5c5b345: 85 of 85. Every form the demo scene holds (7), the death at the knight's own height on his left and on his right, down the screen from him, and down the screen beside him: the burst is listed under the knight; over the living body up the screen from the death and under the one down the screen. RED CONTROL, 28 cases: under the word SPARKS_LIE.onTop (the order of main) the same burst is listed over the knight. tsc 0.
+- PICK: "its order against the other bodies stays as it is" is read on this line, where fx57 (b) stands: with the body, by the place of the death. On main the burst lies over every body. If the order of main is meant, it is the word SPARKS_LIE.underKnight at src/scenes/level/model.ts l.888 (built, held by tests/scenes/level/spark-with-body.test.ts l.211-217). Undo of the pick: that word.
+- The upright phone after the cure of O2716, MEASURED on a5c5b345's build, 4 runs, step 5770 over the middle of steps 5762 to 5780: 92.7, 34.6, 93.9, 114.5 ms (step 5770 712.4 to 799.9, step 5771 720.5 to 768.1). Before the cure, one run: 939.6 against 582.6. The steps after 5770 stand higher than those before it while the dim stands, so the middle is low for it.
+- The ground cap's texture and store made anew in a ride (floor reader 10's find), MEASURED on a5c5b345's build, software card, wide, la1-1-all-seed-0, steps 5781 to 6500, the middle 330.9 ms: a store was asked anew at 12 steps; the 10 of them with no dim standing took 289.9 to 397.3 ms. No fault by time, no cure. A real card: UNKNOWN.
+- WHAT A PLAYER SEES: nothing new on this line. Against main: the spray of a foe that falls beside the knight lies under him and his horse.
+- NOT RUN: npm test whole, the pipeline, the packer, paint (a narrowed seat). The effects' painter's spray d55c1dd2693c00eb91e7a3b68d25f683223a9eda is not under this head; no picture was made.
+
+## O2716: A RIDE'S FIRST MARK NO LONGER WAITS ON THE SOFTWARE CARD (written Dec 10, 2026, 1:18 PM MT)
+
+Head 21d6ade7c84223ef04e22968094322b4dc328ba0 over 86ac8eb55fce80efa4c07e0142aa7eef971b4616, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
+
+- RED 48fc383869b065b84317068f1a8592acceec2518: tests/scenes/level/warm-stencil.test.ts, 4 failed of 4; tsc 0.
+- RED 8caeb3ce897f3eeab80b4568222bd46c3525d2b7: tests/scenes/level/turn-keeps-face.test.ts, 1 failed of 1 (forceState asked 15 times); tsc 0.
+- CURE 21d6ade7: src/scenes/level/view.ts, two parts.
+  Part 1, the warm layer (l.569; layWarm l.1411): before a ride's first step the view lays every turn of the dim, a run laid twice with a part that adds, the wash's gate, and the same in a layer of ground looks drawn into a cap's own texture. Every part lies clear of the canvas (WARM_AT_PX l.50); the cap's texture is empty.
+  Part 2, layBelieved (l.1543): after a turn of the dim (turnDimNow l.1783) or of the gate (turnGate l.1508) the view lays again the stencil and the depth's test and mask (l.1544-1547), no longer the engine's whole state (forceState).
+- THE CAUSE, MEASURED on the built page (software card, wide 1920 by 1080, la1-1-all-seed-0), each draw of step 5770 timed alone by one pixel read back: with part 1 alone four draws still stood 29 to 40 ms where step 5771's stood 1 to 9. Every word of the card read at those draws was the warm layer's but one: FRONT_FACE, 2304 there, 2305 in the warm layer. The call's own stack on the page: frontFace from setFrontFace, from forceState, from turnDimNow. The engine (pixi.js 8.23.0, GlStateSystem.mjs l.32-38) leaves the front face while nothing is culled; forceState lays it to the bound target's. So after a turn in a cap's texture every draw up to the next turn on the canvas ran with the other face.
+- MEASURED, the picture of step 5770 over the middle one of its 18 neighbours (steps 5762 to 5780), ms, each run a fresh browser:
+  neither part, 5 runs: 208.8, 243.7, 246.1, 216.5, 224.1.
+  part 1 alone (parts on the canvas in a faint box), 6 runs: 121.8, 233.9, 127.8, 143.9, 143.0, 129.9.
+  part 1 alone (parts clear of the canvas), 2 runs: 112.2, 231.5.
+  part 2 alone, 5 runs: 195.2, 151.7, 120.8, 177.2, 115.2.
+  both, the head's tree, 5 runs: 10.4, 63.9, 17.6, 34.2, 36.8. Step 5770 itself 340.2 to 390.6 ms; step 5771 352.5 to 429.1.
+  both, the same before its comments, 5 runs: 9.1, 17.2, 22.7, 21.1, 54.0.
+- MEASURED, the pictures' bytes summed (FNV-1a over 1920 by 1080): the picture before the first step and steps 5766 to 5776 the same with part 1 and without; steps 5766 to 5776 the same with forceState and with layBelieved.
+- MEASURED, one run: step 1 stood 335 ms against 268.7 (the middle of steps 1 to 12); nothing is made at step 1 (no texture, frame or store).
+- MEASURED on 21d6ade7: turn-keeps-face 1 of 1; warm-stencil 4 of 4; tests/scenes/level and the 11 files outside it that name the view: 280 files, 1827 passed, 3 skipped; tsc 0.
+- PICK 1: the view's own hands lay the warm layer, no hand-made rows of the model. Reason: rows would have to follow model.ts and every painter by hand. Undo: STENCIL_WARM false, view.ts l.53.
+- PICK 2: the parts clear of the canvas at whole strength. Reason: a box of strength none is not drawn by the engine (MEASURED 526.2 ms, no gain); parts on the canvas in a box fainter than one step of 8 bits measured the same as clear of it (with part 2: 6.4, 42.9, 62.8, 79.9, 10.6) and broke tests/scenes/level/no-wait.test.ts l.150-152. Undo: none needed.
+- PICK 3: layBelieved in place of forceState. Reason: dim.ts moves the stencil alone, wash.ts the stencil and the depth's test, func, range and mask; wash.ts lays func and range back itself; nothing of the scene culls. Undo: view.ts l.1544-1547 back to resetState, believed.data, forceState(believed).
+- PICK 4: the first case of the red 48fc3838 turned (a box of strength none on the canvas, to a whole box clear of it), by PICK 2's measure. tests/scenes/level/wash.test.ts l.323-325: the stand-in renderer answers setDepthTest and setDepthMask.
+- CORRECTION of my O407 entry, "No mask stands in src today": src/ui/paint.ts l.952, l.976, l.977 and l.1001 hold masks of the screens' own children. None stands in src/scenes.
+- CORRECTION of my note of this morning: stencilFunc(514,1,255) is said in every picture of steps 5762 to 5780, not first at 5770 (MEASURED).
+- NOT MEASURED: a real card (UNKNOWN whether the face costs there); other rides and windows; phoneUpright after the cure. The screens helper's clause (319048f1019b92db14521d72ce9534f9cd09737b, tests/ui/programs-made.mjs judgeFirsts) is not under this head and was not run here.
+- WHAT A PLAYER SEES: nothing new. On the software card the picture of a ride's first telling mark stands with its neighbours.
+- NOT RUN: npm test whole, the pipeline, the packer, paint (a narrowed seat).
+- Scratch, not committed: out/work/scene/cone-probe.mjs (--finish, --hash, --scan added), /tmp/runs-*.log, /tmp/sums-*.txt.
+- OPEN, not cured here, STATED by floor reader 10 (his mail of 1:21 PM): the ground cap's texture is made at aim and dropped again and again in a ride, and each new one asks its store of depth and stencil anew (54 stores in the wide small copy, 281 in the upright phone's, whole ride); later pictures of 20 to 110 ms, so no fault of the no-wait rule by time. My next pick after this head: keep one cap's texture alive (ground-cap.ts).
+
+## O407: THE GROWING FILL OF A TELL'S STAND-IN IS COUNTED; THE RED AT THE JOIN 932aadc7 (written Dec 10, 2026, 11:39 AM MT)
+
+Head ae022d5b3b8510a80dc14b925dd23af934a5431c over 98fc7f1048f62ecd8d55ffe4b0eac0f256352252, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
+
+### O407 (floor reader 4's red, the lead's sc174 and sc177)
+- RED fb3444ec7977dd7a255769956099013f2e7b72e7: tests/scenes/level/standin-tell-grow-counted.test.ts as floor reader 4 wrote it in 51fb1b992a54dab839c3d1098b5a76b8ebadb0c2 (blob 96fc00af52be046b751e79d13a10d7e0d09ce79b). MEASURED: 7 failed, 2 passed of 9; tsc 0.
+- CURE ae022d5b: src/scenes/level/table.ts l.691-692 (hazard) and l.753-754 (cutMark). Where the sink counts washes, the grown part of a tell is laid FIRST through `wash` at whole + (1 - whole) * tellGrow, then the faint fill under the same wash number. Six shapes: circle, box, capsule, sector, ring, cut mark. A sink without `wash` is laid as before.
+- PICK 1: O407 before O2716. Reason: a red stood ready from the second seat; O2716 needs builds and probes. Undo: none needed, an order.
+- PICK 2: the road through wash, the grown part first. Reason: src/scenes/level/wash.ts l.8-11, the parts of one mark lay and count once; so two tells that cross count as two, not four. Undo: `counted` false at table.ts l.691 and l.753.
+- PICK 3: src/scenes/level/standin-style.ts l.114, tellGrow 0.35 to 0.25. Reason: MEASURED by the numbers of the file: the grown part alone 0.475, two washes 0.724, a strike 0.75; with 0.35 two washes passed the strike. Undo: 0.35.
+- PICK 4: one control of floor reader 4's file turned, l.181: toBe(1) to toBeGreaterThan(0). Reason: two wash parts lie on a grown place now, one is drawn. Named to him.
+- tests/scenes/level/view.test.ts l.42: expectedParts asks the table by a counting sink, as the view does (view.ts l.441).
+- MEASURED on ae022d5b: the file 9 of 9; tests/scenes/level 267 files, 1454 passed, 3 skipped; tests/world/effects, tests/world/marks, the 18 files of the wide set and 5 more: 211 files passed, 2 skipped; 4379 passed, 5 expected fail, 14 skipped; tsc 0.
+- KNOWN EDGE, STATED: where a Pixi mask holds the stencil the washes are laid uncounted, grown and faint both. No mask stands in src today.
+- WHAT A PLAYER SEES: nothing while the marks' painters are named (tests/scenes/level/fallbacks.test.ts l.166); the stand-in shows only where no painter answers. There two crossing tells stay under the strength of a strike.
+- NOT RUN: npm test whole, the pipeline, the packer, paint (a narrowed seat); no build, no ride, no still on this head.
+
+### The red at the join (the landing builder, 11:24 AM MT; the lead's lb66)
+- be757a529674b3ec62a873fdc66522a03d1f92bf (origin agent/scene-t64-fallbacks), ONLY parent 932aadc73663e2912df2035289db7c95cc6d1c49, one file: tests/scenes/level/fallbacks.test.ts, NOT_YET_SAID gains level.weapon.trace.
+- MEASURED: on main two cases of the id alone stay open with every painter named: shape stormward_snares/fusion, shape frostfire_maelstrom/fusion (src/world/effects/index.ts l.368, WAITS_ON_A_LOOK). At the join: 0 open. On a scratch tree of the join's src: 1 failed, 3 passed of 4 before; 4 of 4 after; tsc 0.
+- PICK 5: the id in the test's own list, not an expected fail. Reason: the test's rule holds; its list was short by one. Undo: the id out of NOT_YET_SAID.
+- WAITS: on the main that holds the join, level.weapon.trace goes into FALLBACKS of src/scenes/level/standins.ts (red first).
+
+### Rows that wait on another head
+- src/scenes/level/kinds.ts l.838 PART_PLANTERS: the data agent's elitePartPlanters (1ba3e4ec46c169a906295bb0a0e3fa60420275c3, not on main).
+- deadFightLastKeyTicks: the giants' bigDeathFadeTicks (7f1e7f3e62276f29d79d0bf53e1e510bb604f0f5) and the field's bossChestWaitTicks (ac42d55884dff1047f1c64286cefb4943deab088), neither on main.
+
+## SC176: O2706, THE BAND UNDER A DEAD BOSS IS NOT HIS (a holding test, no cure in the scene); O2716 MEASURED (written Dec 10, 2026, 10:51 AM MT)
+
+Over 9d46a69b4387e328f0ecb6679f2a83379b8d812e, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. No file of src moved. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
+
+### O2706 (the lead's sc176, 10:13 AM MT)
+- MEASURED, replays/la1-5-all-seed-0.json by the real rules and SceneModel (tests/scenes/level/dead-boss-band.test.ts): the Powder Badger dies at step 15428, tick 15088, in a tell of four hazards of owner `boss` (ids 108 to 111, look circle.Heavy). At that step and at every step after, the scene lists none of the four; the world stands on tick 15088 through the steps of the hit stop and the list holds 0 hazards there.
+- MEASURED: at step 15470, tick 15089, the rules bear hazard 112: attack "Crow Sweep", owner `enemies`, ownerId -1, hand crow.band (src/sim/enemies/crow.ts), a capsule with a stampede mark, tellAt 15089, liveAt 15179, endAt 15435. The scene lists it as the rules hold it; it fills as a tell fills and goes live while the boss's death is shown. This is the band of the clip.
+- So the reading sent with the row (model.ts keptAfter) is NOT the cause: keptAfter is of the weapons' shapes (state.shapes), no hazard is kept (the test's second rule: 0 listed that the rules do not hold).
+- PICK: no cure in the scene. Reason: the band is a live danger of another owner; the scene shows every danger that can hurt. Whether a level's event may begin while a boss dies is the rules' (src/sim/enemies/crow.ts; game-plan/BALANCE.md l.325, l.332): said to the lead and to the enemies' builder. Undo: none (nothing moved).
+- THE TEST (green, 1 of 1): no hazard of a dead boss listed; none listed that the rules do not hold; a hazard born after his death is not of owner `boss`. It follows from the death to the end of the first hazard born after it.
+- NOT MEASURED: the second witness (the Fox Plunder-Rider, a dev ride under out/ of the giants' painter, seed 20261202): not a stored ride; UNKNOWN whose the two discs are.
+
+### O2716 (the first cone's slow picture), MEASURED, cure not begun
+- The built page of 9d46a69b (npm run build exit 0; dist 156 MB), software card, replays/la1-1-all-seed-0.json, a scratch probe (out/work/scene/cone-probe.mjs, not committed): 1920x1080, step 5770 (the first sector) 560 ms against a middle of 326.3 ms; upright phone 1179x2556, 939.6 ms against 582.6 ms.
+- At that step the page's own code is a few ms (the rules' step 5.7 ms; ten shapes, 28,020 bytes); the rest is the wait for the card. First asked of the card there: the dim's stencil words (src/scenes/level/dim.ts), the wash at a cap of two (src/scenes/level/wash.ts), a texture of 512x512 with its stencil buffer (src/scenes/level/ground-cap.ts), the ramp of 2x1 (src/scenes/level/shapes.ts). Nothing of src/world/marks is made on the card.
+- A later first sector (step 6148, the cap's texture made anew, 384x384) costs 425 ms, as the pictures beside it with the dim on (427 to 502 ms): the cost is the FIRST USE, not the making of the texture.
+- Also MEASURED: while the dim stands a picture costs 427 to 467 ms against 326.3 ms (the dim's second laying): a standing cost on the software card.
+- dev/programs.mjs, la1-1-none-seed-0, 1920x1080, 6,600 steps: 18 programs before the first step, none after; R134 holds.
+- PICK: the cure is a warming before the ride's first step (as R134's `warm`, view.ts l.512), after O2706; then O407. NOT MEASURED: a real card.
+
+### Others' words taken into my line (no file moved for them yet)
+- The giants' painter, 7f1e7f3e62276f29d79d0bf53e1e510bb604f0f5 (not landed): `bigDeathFadeTicks(look, form)` of src/world/bodies/big/fade.ts, the last tick the body is laid whole. When it stands on main: deadFightLastKeyTicks (bodies.ts) reads it by the look, a failing test first (his finding: my count is early for the three giants of the desert land).
+- The rider and field's builder, 3d92348371b4bb8b0c3d130cc6b8ead574fb808d (not handed in): `bossChestWaitTicks()` of src/sim/field/chest-wait.ts; when landed my deadFightLastKeyTicks may return it.
+- The data agent: kinds.ts l.838 (PART_PLANTERS, O2257): my yes; I swap the typed name when the data gives the read.
+- tests/scenes/level/lane-read.ts backOf: lent to the boss roles' builder (O783), the bosses' builder's bytes of 0fbaa776.
+- R4's second runs on 9d46a69b (his MEASURE): stood-tops 6 of 6, chest-after-death 12 of 12, sweep-under 7 of 7, under-knight-shapes 3 of 3. His O407 red 51fb1b992a54dab839c3d1098b5a76b8ebadb0c2 waits on my cure.
+
+### Measures of this head
+- tests/scenes/level/dead-boss-band.test.ts: 1 passed of 1. `npx tsc --noEmit -p .`: 0.
+- NOT RUN: the whole test list, the wide set (no file of src moved), the pipeline, the packer, paint.
+
+### What a player sees
+Nothing new: no picture moved. The warning band under a dying Powder Badger is a Crow Sweep that the rules begin on the tick after his death; it hurts when it goes live.
+
+## SC173: A FIGHT'S CHEST IS SHOWN FROM THE FADE OF THE LAST DEATH PICTURE (O2702); O1620, A MARK'S LINE CUT BY THE STRIPS OF A STANDING FRAME; THE SHEET OF PIECE (b) (written Dec 10, 2026, 9:51 AM MT by the machine's clock)
+
+Asked: the lead's sc173 of Dec 10, 8:47 AM MT (the sheet of piece (b); "Then O1620: yes"; the chest of the first giant); the lead's sc174 of 9:50 AM MT.
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. Over 927a63be257a6ed7177bb1dbbe74e3b80e9c35ce. Measured head: dff2703dc56a2e94094cf51304b9a737a7bc1706.
+src/data/MANIFEST.json does not move. No stored ride moves. No ride stored.
+
+(1) O1620. RED a5ff45e6954002608f32be1636646af662c56d0c (tests/scenes/level/stood-tops.test.ts, 6 failed of 6, tsc 0). CURE f33d72cad5f5db8113b789290f5997d1fbe02cef.
+- src/scenes/level/stood-cut.ts: StoodPictures.standing; a row of a standing frame is cut into steps, one a run of strips of the same share (FrameStand.top), from the share down to the foot.
+- src/scenes/level/view.ts: `picture` and `piece` call `standing` where the frame says `lies: 'stands'` and a `top`.
+- PICK: the step of a strip is 4 px (STEP). Reason: the frame's own strips. Undo: SceneView.lineTops off (the box as before).
+- LEFT: the bare lower corners at a frame's foot.
+- MEASURED on f33d72ca: stood-tops.test.ts 6 passed of 6; the wide set (tests/scenes/level, tests/world/effects, tests/world/marks, 18 files of /tmp/extra-tests.txt, 4 of tests/world/bodies/big and tests/sim/contract, tests/app/rest-word.test.ts) 475 files passed, 2 skipped; 5,811 passed, 5 expected fail, 17 skipped; exit 0; tsc 0.
+- A player sees: the pale line of a danger mark ends at the stones of a raised solid, not short of them in the air.
+
+(2) THE CHEST (the keeper's O2702). RED 07bf8d93137413d9931bca8b159fe6da80ff5969 (tests/scenes/level/chest-after-death.test.ts, 8 failed, 4 passed of 12, tsc 0). CURE 13f722a8ab357d244c30cb9fa0377fd4e7768699.
+- The picture of a chest is the scene's (src/scenes/level/model.ts, list, the loop over state.field.chests; the ring at onEvent, chestDropped).
+- THE PLAN, read: game-plan/GAME-PLAN-exact-rules.md l.47 (D1); game-plan/GAME-PLAN-systems.md l.68; game-plan/ENEMIES-elites.md l.37; game-plan/ENEMIES-bosses.md l.184, l.187, l.223, l.231; game-plan/SOUND.md l.785, l.1471. No line names the tick a chest is seen. The pick is not against the plan.
+- src/scenes/level/model.ts: chestAfterDeath, chestsHeld, tickEvents, chestWaits, showChests, chestHidden, chestRing. src/scenes/level/bodies.ts: deadFightLastKeyTicks.
+- PICKS, each with its undo:
+  1. The tick: boss_death_hitstop_s + boss_death_fall_s - boss_death_key_s in ticks, and one (the first paler picture). Reason: ENEMIES-bosses.md l.223, l.231; src/world/bodies/big/big.ts deathStrength is whole at the fade's first tick. It is the painter's tick for 3 or 4 death keys (big.ts deathShares); for 5 or 6 keys 3 or 5 ticks before his, for 1 or 2 after it. Undo: the painter's word by look (asked of the giants' painter, 9:29 AM MT).
+  2. Which chests: source boss or war, where a body of a FIGHT form that a painter answers for is killed in the same tick. An elite's chest and one of a body no painter answers for: at the drop, as before. Undo: chestWaits.
+  3. The ring is born with the chest; a chest taken before it is shown lays none. Undo: chestRing at the drop.
+  4. Asked once, at the drop. A state resumed shows its chests at once.
+  5. The floors' builder's lent file is not carried in my line (his line stands 35 commits over main; the same file in two lines clashes at the join). He turned it in 5afef45c7c7592d089a02c91df5d225a65a76bdd.
+  Undo of the whole: SceneModel.chestAfterDeath off.
+- MEASURED on the tree of 13f722a8: chest-after-death.test.ts 12 passed of 12; the floors' builder's tests/world/floors/giant-chest-after-fall.test.ts of e645f3c4 laid in the tree and taken out (GIANT_CHEST=all, replays/la1-1-none-seed-0.json): GREEN passed; ROW A turned (0 of the 74 steps before the fade have the chest; kill step 21558, tick 21319; fade step 21632, tick 21373); bed b passed; bed a failed at its last expect (21 steps with no chest), since withdrawn by him (3188c519). 91 files of tests/scenes/level and tests/app that name a chest or a dead body, with tests/world/bodies/big/death-fade.test.ts: 91 passed; 567 passed, 1 skipped; exit 0; tsc 0. Before the one tick was added: the wide set with 4 files of tests/app, 480 files passed, 2 skipped; 5,878 passed, 5 expected fail, 17 skipped; exit 0.
+- THE BOUND ("a chest that the knight can take must be seen"): the rules let it be taken before it is shown (src/sim/field/index.ts l.968-972). Said to rider_field_builder at 9:29 AM MT. RULED by the lead's sc174: the rules do not touch such a chest before the step the scene first shows it; the field's builder builds it.
+- A player sees: a giant or a boss dies, stands, flinches and falls with no chest at his boots; as his last picture pales the chest and its ring come.
+
+(3) THE SHEET OF PIECE (b) (the sparks and the death bursts with their body). DEV dff2703dc56a2e94094cf51304b9a737a7bc1706: src/scenes/level/dev/spark-order-still.mjs; src/scenes/level/dev/dev.ts (sparksLieAs, sparkMoment, placePx).
+- out/work/scene/sparks/SHEET-sparks.png (scratch, sent with the mail; 808 by 1624; sha256 db35ef9cf933f2f8...). Four rows, left BEFORE (sparksLie onTop), right AFTER (withBody), each cut 400 by 400 px of the window, no scaling: wide 1920 by 1080 cut; wide crowd; phoneUpright 1179 by 2556 cut; phoneUpright crowd. LA1.1, seed 1, the dev rider, the knight kept alive, software drawing.
+- MEASURED: wide cut tick 4365, 1,598 px differ, most 41 a channel; wide crowd tick 11504, 1,225 px, most 82; phone cut tick 3985, 1,576 px, most 179; phone crowd tick 8797, 3,326 px, most 234.
+- MEASURED: no step of 40,000 lists the Greatsword's shape over the spark of its blow: wide 359 hits inside a live shape, phone 392; the sector is listed under every body (place 5 of the list, the first body 7), before and after alike.
+- LOOKED AT at true size. What a fresh eye would fault:
+  1. The cut: before and after read the same at a glance. On the phone the foe's white drop over its head lies over the spark after, under it before. On the computer I see no change by eye.
+  2. The cut's white lies over the struck hound's legs in both pictures. Not of piece (b); whose it is: UNKNOWN.
+  3. The crowd, phone: after, the burst's streaks end at the outline of the hound that stands in front; the burst reads smaller by those streaks.
+  4. The crowd, computer: after, the hound in front is whole; before, the burst's pale dust lay over its back. The blood upward is the same.
+  5. Not on a still: a spark whose body walks behind another goes under it part way through its life.
+- Not called finished; the lead looks.
+
+(4) PICKS ON ROWS NAMED TO ME.
+- O2150 (the hard cut of the Censer's smoke at a lane's edge): left as it is. Reason: game-plan/BALANCE-weapons.md l.1210 dims inside the mark as painted; a feather would leave whole smoke over the mark's edge. Undo and its cost: the keeper's row O1485 (Phase 3).
+- O2577: waits on the app's call of setCovered (`standing`).
+- O2652: not the scene's; setCovered moves no camera; the view is the rules' under base.hudTop. Said to the app's builder and the keeper, 9:31 AM MT.
+- O825: lent to floor reader 5 with my yes (8:59 AM MT); his head 6a74e41fc7b2608dc23035987dbec1957785532a (src/scenes/level/footprint.ts). Not run by me.
+- O2290: floor reader 5's holding test 74ff6236ee0122bb6ad35d38cf024c3c062dc7db. Whether it is a fault: not yet read.
+- tests/scenes/level/lane-read.ts backOf: the boss builder's 0fbaa7767536c2e7239ac8889242047f4563bfd1, my yes (9:20 AM MT), read against footprint.ts keptLane.
+- O2656: built (c97e4de9, d9768ad1); floor reader 4 stopped. O407 lent to floor reader 4 for a failing test (9:49 AM MT).
+- tests/scenes/level/gate-leaving-game.test.ts: my bytes (blob 31400c03) named to the floors' builder for his turn (sc174).
+
+NOT RUN: the whole test list, the pipeline, the packer, paint, the build, a ride of the page beyond the sheet's.
+
+
+## FX57: THE STORM'S SCAN UNDER THE KNIGHT (a, O2676); A FOE'S SPARK AND THE BURST OF ITS DEATH LIE WITH THEIR BODY (b, O2677); THE MAELSTROM'S RINGS UNDER THE MARKS (O2692) (written Dec 10, 2026, 8:23 AM MT by the machine's clock)
+
+Asked: the lead's fx57 of Dec 10, 7:06 AM MT, as the effects' painter gives it in his mail of 7:07 AM MT, rows (a) and (b); the lead's sc172 of 7:54 AM MT, point (2).
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. Over 126a42291794e5dabc76a65df7eb9bff3b27f634. Measured head: 68376648320cd53817207e50154344c58baa293a.
+
+(a) THE PAIR mutation_storm WITH circle UNDER THE KNIGHT.
+- RED 1b73359c324333818bd6126cdec3d2e99b0f64cc: tests/scenes/level/sweep-under.test.ts (a row of PAIRS) and tests/scenes/level/under-knight-shapes.test.ts; 2 failed, 8 passed in the two files; tsc 0.
+- CURE 2237e9fc05e99ad6e2d96e07c24370dbd6d4acd5: src/scenes/level/kinds.ts, one row of SHAPES_UNDER_THE_KNIGHT. The rules' source of the circle: src/sim/weapons/mutation.ts, `sparks@<tick>`.
+- PICK: the arc and the jumps of the same look are capsules and stay over him (the order names the circle). To undo the row: drop it.
+
+(b) THE SPARK AND THE DEATH BURST OF A FOE, AT THE PLACE OF THEIR BODY IN THE ORDER.
+READ for a line on the order of a spark or a burst, before building. None speaks against it:
+- game-plan/ENEMIES-behaviours.md l.57 to l.69 (the falls by element) and l.614 to l.632 (the animation set; l.618 "attach a separate shadow, hit spark, dust, flash"): parts and times, no order. l.629: "keep the space near the rider clear".
+- game-plan/ENEMIES-animation.md l.25, l.87; game-plan/BALANCE-feel.md l.205 (an enemy's missile, not a spark); kit/02-SUBJECT.md l.82 ("everything that stands is sorted by its ground anchor").
+- kit/addenda 008, 029, 047; game-plan/LEAD-RULINGS.md, game-plan/rulings/, ENEMIES-elites.md, ENEMIES-lords.md, ENEMIES-bosses.md, BALANCE-weapons.md, SCREENS-run.md, kit/04-LOOK.md, kit/05-ARCHITECTURE.md searched for spark and burst with a word of order: nothing.
+- For it: kit/REQUESTS.md R90, "the burst at a death is the dying body's own look, drawn with the body".
+- The place the weapons' shapes had under the sparks was a PICK of mine (model.ts, the comment over SHAPE_LAYER.over), no plan line.
+RED abfdacc46ee79cfddf968b0003035e3151fa4149: tests/scenes/level/spark-with-body.test.ts, 9 failed, 1 passed; tsc 0.
+CURE c8e1154aaf0849943c62b7c3aca6ee089a93a62b:
+- src/scenes/level/model.ts: `isOfBody` (every spark; a burst that is no keg's, no line's splash and is laid), `ofBody` in `list`, laid in the bodies' loop; `Effect.owner` stamped on a spark; the loop of the scene's own marks leaves them out.
+- src/scenes/level/kinds.ts: `SPARKS_LIE` (withBody, underKnight, onTop); the switch `SceneModel.sparksLie`.
+- Tests that held the old order, moved with the cure: tests/scenes/level/model.test.ts (2 places), splash-order.test.ts, weapon-shapes.test.ts, wind-up.test.ts.
+
+WHAT IT COSTS. Before, a spark and a burst lay over everything but the numbers. Now they lie where a body at that place lies, and so UNDER:
+- every body and every standing solid lower down the screen, and every body aloft or winding up;
+- the pale lines of the danger marks, every health mark and status row;
+- the shapes under the knight (kinds.ts, SHAPES_UNDER_THE_KNIGHT), the rings of a take, the knight;
+- the weapons' shapes that are listed over the knight (a sword's cut, a bolt), the enemy shots, a keg in the air. A cut's picture now lies over the spark of the blow it dealt.
+The row's fallback (under the knight, over every enemy) keeps the last line as a cost and drops the first; it is the word `underKnight` of the switch, built and tested.
+
+PICKS (each inside my files; the order says "the place of the body" and no more):
+1. A spark never lies under the body it struck: while that body lives its place is the body's where the body has gone lower or lies at a higher level (aloft, winding up; a held part at its boss's height), else the place of the hit. Reason: a foe walks down the screen at the knight and would cover its own spark. To undo: drop the stamp of `owner` at the hit.
+2. A spark whose body is gone, and a burst: by the place of the event. Reason: the dead body lies under every living body, and "by its place on the ground" is said of the mark.
+3. At one height with a body the mark lies over it; two marks by height, then as they began.
+4. A line's splash (R108), a keg's blast and the Great Barrel's burst are no death burst of a foe: they stay where they were.
+5. In the fallback the sparks and bursts lie over the shapes under the knight and under the rings of a take. To undo: move the one line.
+6. The undo of the whole: `sparksLie = SPARKS_LIE.onTop`.
+
+(c) THE FROSTFIRE MAELSTROM'S RINGS ON THE GROUND UNDER THE DANGER MARKS (O2692).
+- RED b4ce0392bbc1fea7cf55d93cb37bd650bf9b5747: tests/scenes/level/maelstrom-ring-ground.test.ts (3 failed) and the list in tests/scenes/level/pyre-ring-ground.test.ts (1 failed); 5 passed in those two and hunt-mark-ground.test.ts; tsc 0.
+- CURE 68376648320cd53817207e50154344c58baa293a: src/scenes/level/kinds.ts, the row [MAELSTROM_LOOK, 'ring'] in SHAPES_UNDER_THE_MARKS. 17 test files that name the look or the list: 173 passed.
+- PICK: the tell's circle of the same look stays over the bodies, as the shatter's does by the order and the Pyre Nova's tell does. To undo the row: drop it.
+
+MEASURED:
+- On 68376648: the wide set (tests/scenes/level, tests/world/effects, tests/world/marks, the 18 files of the other folders that read the scene, 4 of the deaths): 473 files passed, 2 skipped; 5,795 passed, 5 expected fail, 17 skipped; exit 0. `npx tsc --noEmit -p .` exit 0.
+- On c8e1154a (before the Maelstrom's row): the same set, 472 files passed, 2 skipped; 5,792 passed, 5 expected fail, 17 skipped; exit 0.
+- tests/scenes/level/spark-with-body.test.ts: 14 passed.
+- The first run of the wide set on the cure of (b) showed 1 failed (tests/scenes/level/wind-up.test.ts, a list held kind by kind); the 46 files of tests/scenes/level that name a spark or a burst showed 4 failed before it (model.test.ts 2, splash-order.test.ts 1, weapon-shapes.test.ts 1). Each held the old order and is moved in the cure's commit.
+NOT RUN: the whole test list, the pipeline, the packer (a narrowed seat); no build; no ride, no still: nothing of (b) is SEEN in a picture by me.
+MANIFEST not moved. No stored ride moves. No ride stored.
+
+WHAT A PLAYER SEES (STATED from the list, not seen): (a) the Storm line's scan about the mount no longer covers the knight. (b) the spark of a hit and the burst of a death no longer lie over the knight or over a nearer foe; where a foe behind another is struck, the nearer foe covers part of its spark; a cut of the sword lies over the sparks it makes. (c) the Maelstrom's ice ring and fire ring lie on the floor, under the danger marks, the foes and the knight's horse.
+
+## O1265 RUN DOWN: THE FOOT OF A CUT SOLID DIFFERS BY THE GRID OF THE DRAWING, NO FAULT, NO CURE; O1266 DOES NOT SHOW (written Dec 10, 2026, 7:00 AM MT by the machine's clock)
+
+Asked: the lead's sc171 of Dec 10, 6:53 AM MT ("Go on by your own order, the rows of the keeper that name your files first"). Row O1265 of the keeper (my finding of Dec 4, cause UNKNOWN then).
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. Over 8a628fea2412209da44c6ffcbac99b88276562e5. No code moves.
+
+MEASURED (one still job, `node src/scenes/level/dev/behind-still.mjs --shares 0.45 --aside 0 --windows wide --frames floor-la1/solid_small_stone`, exit 0; window wide 1920 by 1080, LA1.1, boar raider behind floor-la1/solid_small_stone; the two stills share 0 and share 0.45 of out/work/scene/o1264, compared by python):
+- The solid alone against share 0 (the solid stands whole in both): 0 px differ under the cut line. The job is steady.
+- Share 0 (whole) against share 0.45 (gives way), the foot under the cut line (rows 316 to 409 of the still): 6,809 px differ; by 1 of 255 in 5,948, by 2 in 744, by 3 in 110, by 4 in 6, by 5 in 1. Alpha differs in 0. The mean of the signed difference is 0.014 of 255 or under in each of R, G, B.
+- A fit of the cut still as the whole still moved (least squares on the gradient): across, 0.0024 px or under in each of 14 strips of 12 px; down, the same in every strip (0.012 to 0.020 px). Down by rows, 9 bands of 10 rows: 0.0278, 0.0278, 0.0264, 0.0208, 0.0172, 0.0143, 0.0101, 0.0058, 0.0027 px; a straight line through them is 0.033 px at the cut line (row 316) and 0 at row 412; the last row that differs is 409, the picture's bottom.
+- The drawing of the still job: software (SwiftShader), Chrome 159.0.8154.6; `gl.getParameter(gl.SUBPIXEL_BITS)` is 4 on webgl2 and on webgl (out/work/scene/o1265-bits.mjs, scratch, not committed). A corner of a quad lands on a grid of 1/16 px; the most a corner is moved is 1/32 px, 0.03125.
+
+READ: src/scenes/level/table.ts `layCut` l.1502 lays the foot as one piece from the cut line down (l.1537); src/scenes/level/view.ts `piece` l.1827 gives the piece its own frame (l.1867 to 1872) and its own corner (l.1876 to 1877, l.1882). By the numbers the piece lies where the whole picture lies.
+
+THE CAUSE (MEASURED by the fit, the grid READ from the drawing): the foot piece has a top corner of its own, at the cut line. The drawing moves that corner to its grid of 1/16 px and keeps the corner's place in the picture, so the art of the foot is stretched by at most 1/32 px at the cut line, falling to 0 at the picture's bottom, which both lay at one place. No move across: the piece's left and right are the picture's own. The first guess of Dec 4 (give-way.ts `strengthsAt`) stays ruled out; a piece laid twice is ruled out (alpha differs in 0, mean near 0).
+
+PICK: no cure. Reason: not a fault of the cut (the places are right to the number); a player sees nothing (5 of 255 at the most, on stone, still while the solid gives way); a corner laid on the grid would not make the two equal, since the whole picture's own top corner is moved by the grid too. On a drawing with 8 bits the grid is 1/256 px (STATED, not measured here: no such drawing on this machine). Undo: none, nothing moved.
+NOT RUN: no test, no build (nothing moved). phoneUpright and the pillar not made anew.
+MANIFEST not moved. No stored ride moves. No ride stored.
+
+O1266 (one 404 at the first window's load, resource UNKNOWN, of Dec 4), MEASURED on this head: the dev page src/scenes/level/dev/index.html loaded once in each of wide and phoneUpright by a scratch (out/work/scene/o1266-404.mjs, not committed; every response and every failed request of the page counted, 4 s past the page's start): 627 responses in each window, 0 with a status of 400 or over, 0 failed requests, 0 console errors. The still job above: exit 0, 0 console errors. PICK: the row stands as "does not show"; nothing to cure. NOT RUN: the built page (the app's own load); Dec 9 my stills of the built page showed none (STATED, the entry of that day).
+
+## A TEST HOLDS THE SLIVER ON A STORED RIDE (O1264), AND O2654 STANDS AS RULED (written Dec 10, 2026, 6:50 AM MT by the machine's clock)
+
+Asked: the lead's sc170 of Dec 10, 6:46 AM MT ("if a test can hold it cheaply it is yours to add, by your own pick"); his sc168, point 4, and the keeper's row O2654; the marks' painter's mail in answer to mine of 6:45 AM MT.
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. Over 07e3e3e0efabac6a557ce051eb752be01c045aed.
+
+Commit:
+- HOLD fc77762318c2e8e67cd4e17deaec4ee13114a13d: tests/scenes/level/sliver-ride.test.ts. It plays replays/la1-1-death.json whole, as stored, with two models (share 0 and `BODY_SLIVER_SHARE`): at every step a standing solid that gives way at 0 gives way at the named share; on some step the named share alone makes one give way. No count, tick or id of a ride is typed.
+
+MEASURED:
+- sliver-ride.test.ts 1 of 1 passed, 28 s; tsc 0. RED CONTROL by hand: the named model's share laid at 0, 1 failed ("expected 0 to be greater than 0"); restored.
+- The count of the entry below (125 starts at 0, 156 at 0.45) stays STATED: the test holds that the share adds and never takes, not the figures.
+- MANIFEST not moved. No stored ride moves. No ride stored.
+- The build of main 57b00891 itself in this machine's narrowed tree (the prober's ask by the lead's pr35): `npm run build` exit 0; dist-sum 1,013 files, 160,878,186 bytes, sha256 6b68bbf843a8281d5c25665c67ebd0828a2095c80bc2f5bc23f246560cf5ea7c, the same as the prober's three seats (STATED by him). dist removed.
+
+NOT RUN: the wide set anew (one test file is added and no file of src moves), the whole test list, a ride of the page, a still.
+
+O2654, status rows listed before the rider. PICK: no change; the list stands as ruled.
+- The sighting (the marks' painter, STATED by him on his head c9935ee1 over the old main; SEEN by me on his sheet): replays/la1-1-none-seed-0.json, step 4383, the wide window. A hound stands 0.65 L right of the knight and 0.27 L up the screen; the Bleed mark of its status row lies under the knight's lance and is cut in two.
+- The rule: kit/addenda/029-the-pale-line-of-a-danger-mark.md l.25 ("The line lies above every body and above a body's status marks and ice. It lies under every health mark, under the knight"): a body's status marks lie under the knight. The scene lists them so (src/scenes/level/model.ts l.4799).
+- The painter holds no broken rule and names none. The cost: a mark half covered reads as another thing for the steps the knight's picture crosses it.
+- Undo, if the lead wants a cure: (a) a row is not drawn while the knight's picture covers more than a share of it; (b) the row is listed by depth with its body. Either moves the order of addendum 029 l.25 or adds a number: the lead's word first.
+
+Picks, each with its undo:
+1. The ride test plays the shortest stored ride alone, not the six. Undo: a list of files.
+2. O2654: no change (above).
+
+What a player sees: nothing new.
+
+## THE SLIVER'S NUMBER 0.45 (O1264), THE FIGURES HELD UNDER THE BANNER (O893), THE EDGE THIN UNDER THE CLOCK (O2577), THE THUNDER BELL UNDER THE KNIGHT (O2656), MAIN 57b00891 MERGED UNDER (written Dec 10, 2026, 6:44 AM MT by the machine's clock)
+
+Asked: the lead's sc168 of Dec 10, 5:43 AM MT (point 1: "MY WORD ON THE NUMBER: 0.45"; "Your next ONE head stands over this main by ONE merge of main"); his sc167 of 4:45 AM MT, points 1 and 4; the effects' painter's mail of 6:08 AM MT (the lead's fx54); the contract builder's mail of 5:58 AM MT.
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, merged under once (96718c1c9881a9025881f34eb2f35e2f8701ab68, no clash). Over 00c8ec36c089e5b0c7d5480a1a7e9ae507a2df2c and 892919b99b00823d08d7eb3b15bf86f69badb878.
+
+Commits:
+- O893, the figures' hold. RED 9f0624f4e6e9db1b09547515ce17cc71aae1661d: tests/scenes/level/figure-under-banner.test.ts, 4 failed, 1 passed. CURE 6ca6f18784d2bd2bbff80efaea3f2f38dc7bae37: src/scenes/level/model.ts l.1362 `setCovered`, l.1407 `edgeUnder`; src/scenes/level/view.ts l.594 the door.
+- O2577, the edge under the clock. RED d7ea17f32181ab20e72cdfe956072b621c05e2b2: tests/scenes/level/standing-under-clock.test.ts, 2 failed, 2 passed. CURE e537cc21ccd4073db02f81d0992b64f19513efee: src/scenes/level/kinds.ts l.208 `thinIn`; model.ts l.1385 `thinUnder`; src/scenes/level/table.ts l.1426 `thinInBox`.
+- O1264, the number. RED b4bcffe47824fd1ce8152311bcf6747aaa3509df: tests/scenes/level/sliver-hidden.test.ts, 1 failed, 6 passed. CURE 22dd8b06f811554a5b62f4d18b9c97d59bec404e: src/scenes/level/give-way.ts l.49 `BODY_SLIVER_SHARE = 0.45`; tests/scenes/level/frame-stand.test.ts l.142 (its bed sets the share 0 on its own model: it proves the reading of the tops by the letter).
+- The door's box as the contract names it. RED 05d0f53fd2cecfe1f71990bcbd715d79342fdc99: the two tests of the door, 5 failed, 5 passed. CURE 1739a3b9075aea3914aaec8053ca68084190ea5d: model.ts l.190 `WindowBox { x, y, w, h }` (the contract builder's head 296899abd8ba6e8cb11fad37e8da148caa8fc830, src/contracts/level-scene.ts l.160 to l.163). 10 of 10 passed.
+- O2656, the Thunder Bell. RED c97e4de9a177e08518f0bc81af5b238a2b3a38ce: tests/scenes/level/sweep-under.test.ts, tests/scenes/level/under-knight-shapes.test.ts, 2 failed, 7 passed. CURE d9768ad1e95afde2ec87a5692c4f466ad9c66d9f: kinds.ts l.1329 `BELL_LOOK`, l.2210 the row. The 39 test files that name the row, the Bell or what lies under the knight: 836 passed, 1 todo.
+
+MEASURED on d9768ad1 (the merged tree):
+- The wide set (tests/scenes/level, tests/world/effects, tests/world/marks, the 18 files of the earlier entries, the 4 of the dead in the opening): 470 files passed, 2 skipped; 5,776 passed, 5 expected fail, 17 skipped; exit 0.
+- tsc 0. `npm run parts -- --check`: exit 0, PASS (run on 96718c1c).
+- src/data/MANIFEST.json, replays/, public/ and parts/ stand as on main 57b00891 (read on the merge's index). MANIFEST not moved. No stored ride moves: the four changes are of the draw side. No ride stored.
+
+THE COUNT OF O1264 (the lead's sc168, point 1: "how often a solid gives way at 0.45 against 0 on the stored rides"). STATED: run once on the merged tree by a probe that is not kept (out/work/scene/o1264/RIDES-count.json); no test holds it.
+- The six files of replays/, each played whole as stored (every checkpoint's hash the file's: 125 of 125, 46 of 46, 41 of 41, 115 of 115, 143 of 143, 129 of 129), at the view it was recorded at, the floors' own solids painted, one picture a step: 198,545 steps.
+- A "start" is a standing solid that gives way in a picture and did not in the one before. At 0: 125 starts; a solid gives way on 6,233 steps. At 0.45: 156 starts; on 6,868 steps (6,899 pairs of a step and a solid).
+- By file, starts at 0 then at 0.45: la1-1-all-seed-0 40, 47; la1-1-death-revive 5, 7; la1-1-death 5, 7; la1-1-none-seed-0 36, 50; la1-5-all-seed-0 2, 2; la7-5-all-seed-0 37, 43.
+- A first count on the tree before the merge is void: the weapons' helper found (his mail of 6:08 AM MT) that the stored rides do not play as stored there.
+
+O893, THE COUNT (the weapons' helper's head 83899a8fb6d8066488e56c102cf6991eea5b2b25, his file tests/scenes/level/banner-under-ride.test.ts; STATED by him, not run here): the knight under the banner on 0 steps of the warnings of the four rides; a danger mark under it on 0. His second point: on 18, 31, 16, 16 steps of the warnings the rules hold a live hazard of a regular's Cut-in and the list holds no danger mark. READ: a regular's close strike lays no ground mark (src/sim/enemies/bodies.ts l.82 to l.85; src/scenes/level/kinds.ts l.1082 to l.1083); the scene lists it as the kind `swing` (model.ts l.4696). His file is not in this head.
+
+NOT SEEN on a page: the figures' hold and the edge's thinning. No caller stands: the app calls the door once the contract's line (296899ab) is on main. NOT RUN: the whole test list, a build, a ride of the page, a still.
+
+Picks, each with its undo:
+1. O893: a figure that does not meet the box is left. Undo: hold every figure under the lowest foot.
+2. O2577: the edge of a walled map alone is thinned (MAP_WALL, MAP_GATE). Undo: the look test in thinUnder.
+3. O2577: one box about all named boxes. Undo: a list on the item.
+4. O2577: the box is laid at `solidSeenThroughShare()`, with a ramp of `FOOT_RAMP_STEPS` steps, each an eighth of the box's height; flat frames, turned pictures and pictures away from the box stay whole. Undo: the plain cut.
+5. O1264: the share is of the body's box, not of its painted px (as in the entry of 5:28 AM MT). Undo: an outline from the body's painter.
+6. O2656: the pair thunder_bell and circle alone; the Stormward Snares' bolt (look stormward_snares, src/sim/weapons/stormward_snares.ts l.152) is not of the row until the effects' painter names it. Undo: drop the row.
+7. THE DISK: the merge of main drew 980 MB (1,869 to 889 MB free). The pictures (png, jpg) of the 57 folders of assets-src that no file of the wide set names are out of this machine's working tree by sparse checkout (889 to 3,751 MB free); json and every other file stay. No commit moves by it. Undo: out/work/scene/sparse-checkout.before over .git/info/sparse-checkout, then `git sparse-checkout reapply` (about 2,840 MB).
+
+What a player sees:
+- A foe of whom less than 0.45 of his box shows beside or over a standing solid is seen through it (the standing stone: straight behind and a quarter radius aside; not the broken pillar).
+- The Thunder Bell's lightning lies under the horse and the rider, over every foe.
+- Nothing yet of the figures' hold and of the thin edge under the clock: the app does not call the door.
+
+## A BODY OF WHICH A SLIVER SHOWS COUNTS AS HIDDEN (O1264): THE MEANS AND THE SHEET, THE NUMBER NOT FIXED (written Dec 10, 2026, 5:28 AM MT by the machine's clock)
+
+Asked: the lead's sc167 of Dec 10, 4:45 AM MT, point 5; the floors' builder's sheet of 4:41 AM MT (STATED: the standing stone hides all but 18 of 2,737 px of a body and stands whole).
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955. Over 892919b99b00823d08d7eb3b15bf86f69badb878.
+
+Commits:
+- RED 2de6759be5b88e6ed8fb28f21be26e7e420ba965: tests/scenes/level/sliver-hidden.test.ts. MEASURED: 7 tests, 6 failed, 1 passed; tsc 0.
+- CURE fb3ca067340801c5de8094c1477e764236ea46e9: src/scenes/level/give-way.ts l.47 `BODY_SLIVER_SHARE`, l.301 `shownShare`; src/scenes/level/model.ts l.318 `bodyHidden`, l.810 `bodySliverShare`, l.3044 the call; src/scenes/level/view.ts l.794 the door `bodySliverShare`.
+- DEV 1fe927cb4ea2a1d3040df10096dbce1fdded23da: src/scenes/level/dev/dev.ts l.1121 `loadBehind`; src/scenes/level/dev/behind-still.mjs.
+
+MEASURED:
+- sliver-hidden.test.ts 7 of 7 passed with the cure.
+- The wide set (tests/scenes/level, tests/world/effects, tests/world/marks, the 18 files of the earlier entries, the 4 of the dead in the opening): 446 files passed, 2 skipped; 5,398 passed, 5 expected fail, 17 skipped; exit 0.
+- `node src/scenes/level/dev/behind-still.mjs --shares 0.25,0.45,0.65 --aside 0,0.25,0.5`: exit 0. LA1.1, body enemy_la1_boar_raider behind a Small solid, the rounds touching. "box" is the share of the body's box that shows as the scene reckons it; "px" is the body's painted px seen with the solid whole, wide; upright phone:
+  - standing stone, straight behind: box 0.1868; px 98 of 2,747; 144 of 4,010.
+  - standing stone, 0.25 radii aside: box 0.3506; px 432 of 2,732; 653 of 4,000.
+  - standing stone, 0.5 radii aside: box 0.5811; px 1,250 of 2,745; 1,800 of 3,999.
+  - broken pillar, straight behind: box 0.7976; px 1,633 of 2,747; 2,373 of 4,010.
+  - broken pillar, 0.25 radii aside: box 0.8555; px 1,970 of 2,732; 2,883 of 4,000.
+  - broken pillar, 0.5 radii aside: box 0.9358; px 2,406 of 2,745; 3,488 of 3,999.
+  - stump, straight behind (wide, an earlier run of the same script): gives way at no share under 1; px 2,521 of 2,747.
+- At share 0.25 the stone gives way for the first row alone; at 0.45 for the first two; at 0.65 for the first three; the broken pillar stands whole at all three.
+- MANIFEST not moved. No stored ride moves: BODY_SLIVER_SHARE is 0 and the draw side alone reads it. No ride stored.
+
+NOT RUN: the whole test list, a build, a ride.
+
+Picks, each with its undo:
+1. The number stands at 0 (the rule as it was) until the lead has seen the sheet. Undo: none; the fixing is one line, give-way.ts l.47.
+2. The share is reckoned on the body's box (model.ts bodyBox), not on its painted px: the scene holds no outline of a body; the pack's `top` list is on standing frames alone (src/contracts/world.ts l.1354). The box share is over the px share in each row measured (0.1868 against 98 of 2,747). Undo: an outline of the body from its painter, read in bodyHidden.
+3. A body no part of which lies between the solid's sides is never hidden, at any share (`shows < 1`, model.ts bodyHidden). Undo: drop the guard.
+4. The share is a field of the model with a door on the view, as lineWallCut is, so that a test and the dev page set it. Undo: read the constant alone.
+5. The sheet shows the body set aside by 0.25 and 0.5 radii of the stone beside the two rows asked, so that the three shares differ in what they do. Undo: `--aside 0`.
+
+What a player sees: nothing new until the number is fixed. With a number over 0.1868, a foe standing straight behind a standing stone is seen through it; behind the broken pillar he shows over its top as now.
+
+## THE BOSS'S RUNNER RIDES ON THROUGH HIS RING'S GATE (O2632), AND THE FIREBALL'S BLAST UNDER THE KNIGHT (the floors' builder's mail of Dec 10, 4:24 AM MT, the boss roles' builder's of 4:37 AM, the lead's sc167 of 4:45 AM, points 2 and 3; written Dec 10, 2026, 5:01 AM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over my head 99df4fe77dedc4a40b475f182e5a99118f688889.
+
+### The commits
+- RED 259eefe54bb24a62b1084d2b07b16fd122990add: tests/scenes/level/gate-leaving-game.test.ts, word for word the floors' builder's file of 762669fcf1aeb3e8a3ca6718c631ef0368c5eb38 (agent/floors_builder-lent; written on my loan of 4:12 AM MT): 1 passed, 1 expected fail (`it.fails`); tsc 0. MEASURED.
+- CURE 75d0ea63836fbe68417eadf9f2fe4b5ba68e884a: src/scenes/level/gate-leaving.ts `fresh` l.79, `startBoss` l.114, `noteBoss` l.148; src/scenes/level/model.ts the call at l.1977, the pose on the item at l.4055. The test's `it.fails` lifted to `it`; 1 test new in it; 3 new in tests/scenes/level/gate-leaving.test.ts.
+- RED 783afab4d43db5a2e32d7cdbd4f5348b30654214: tests/scenes/level/sweep-under.test.ts (the fifth pair, one test) and under-knight-shapes.test.ts: 2 failed, 6 passed; tsc 0. MEASURED.
+- CURE 1ef335534930bd434ba6756421e54e8e85a25b41: src/scenes/level/kinds.ts `FIREBALL_LOOK` l.1319, the row at l.2193.
+
+### The Runner (game-plan/ENEMIES-bosses.md l.543, "it rides through the gate and is gone")
+- The fault, MEASURED by the floors' builder and again here (LA1.3, seed 20261202, the escape at tick 2212, body enemy_la1_fox_plunder_rider, id 1): on the step of `bossEscaped` the rules take him off their list (src/sim/boss/index.ts, leave) and the scene listed him no more; no `enemyBeat` is sent. He stood 0.617 L inside the ring's line, radius 0.6 L.
+- The cure: the scene keeps the fight's own body, his pose and his ring at each tick of a ring; on `bossEscaped` he goes on from the event's place, straight out from the ring's middle, at his own speed, with FLAG.leaving, thinned by the share of his way that is spent, until his middle is one radius past the line. The rules stay; no new event (sc167, point 3).
+- MEASURED on that ride: listed 22 steps after the step he got away; pose `gate`; speed 3.2 L/s; the last listed share 0.964; his middle then 0.556 L past the ring's line.
+- O1082 as built (the enemies' Plunderer at a map's gate) is not at fault (the floors' builder's read (b), STATED by him).
+
+### PICKS (Rule 24 (1); each with its undo)
+1. The way: straight out from the ring's middle through the event's place, not his last heading. The boss roles' builder's pick is the same. Undo: gate-leaving.ts `startBoss`, the two lines of `dx`, `dy`.
+2. The speed and the end as the Plunderer's: his own speed of the tick before (the Run class where he stood still), the whole way his distance inside the line and one radius more. Undo: `startBoss`, `speed` and `far`.
+3. He keeps the pose he left in (`gate`) and the tick his act began, so that his painter draws him on as it drew him. Undo: model.ts l.4055, the three lines.
+4. None is drawn on whose rim at the event's place is farther than one step of his from the ring's line (none today). Undo: `startBoss`, the line of `inside >`.
+5. The event's place is his place of that tick: the tick he starts in steps him no farther (`fresh`). Undo: drop `fresh`; he then goes one step past the event's place on that tick.
+6. A Runner with parts (`enemyIds`) is not handled: none measured on the bed.
+
+### The Fireball (the effects' painter's mail of 4:27 AM MT; sc167, point 2)
+- `['fireball','circle']` joins SHAPES_UNDER_THE_KNIGHT: the blast, tell and live, under the knight, over every enemy and its marks. Undo: drop the row.
+
+### MEASURED
+- `npx tsc --noEmit -p .`: 0 at each RED and with both cures in the tree.
+- The wide set with both cures in the tree, before their commits (tests/scenes/level, tests/world/effects, tests/world/marks, the 18 files outside that read the scene, 4 of the dead bodies): 445 files passed, 2 skipped; 5,391 passed, 5 expected fail, 17 skipped.
+- tests/scenes/level/gate-leaving-game.test.ts and gate-leaving.test.ts: 11 of 11. sweep-under.test.ts and under-knight-shapes.test.ts: 8 of 8.
+- `npm run parts -- --check`: PASS.
+- `git diff-tree -r --name-only --no-renames 99df4fe7 1ef33553`: 7 paths: src/scenes/level/gate-leaving.ts, kinds.ts, model.ts; tests/scenes/level/gate-leaving-game.test.ts, gate-leaving.test.ts, sweep-under.test.ts, under-knight-shapes.test.ts. src/data/MANIFEST.json not moved. No stored ride moves; none stored.
+- NOT RUN: the whole test list, a build, a ride, a still. The lead's ride (rider all, seed 20261202, LA1.6 wide, step 13144) is not played here. No page seen: the Runner's leaving and the Fireball's order are SEEN by nobody on this head. A working look under the guard of sc44.
+
+### THE JOIN
+- tests/scenes/level/gate-leaving-game.test.ts stands on the floors' builder's line too (762669fc, with `it.fails`). Mine is the later form (`it`, and one test more); at the join mine stands.
+
+### What a player sees
+- A boss's Runner that reaches his gate no longer vanishes with his feet inside it: he rides on through the gap, thinning, and is gone when the whole of him is past the ring's line (22 steps on the measured ride).
+- A Fireball's blast that lands on the knight no longer hides him: he stands whole over the fire.
+
+### Open with others
+- sc167 (1) the count under the boss warning's banner, (4) O2577 the clock's place on the sideways phone, (5) O1264 the sliver's share with a sheet: next, in that order of mine: (5), (1), (4).
+- The screens' app builder's offer of 4:50 AM MT, `setCovered?(boxes)`: my answer YES (the line is the contract builder's).
+
+## TWO DOORS FOR THE APP (O1829) AND FOUR PAIRS OF THE EFFECTS' PAINTER'S SWEEP (written Dec 10, 2026, 4:02 AM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over my head f3cda40c916757c70c75b24d16f1e791bc728c4e.
+
+### The commits
+- RED 60854a830bdcd7a034274ac409d8f4b628bdd28e: tests/scenes/level/listed-bars.test.ts, 6 of 6 failed; tsc 0. MEASURED.
+- RED 5163a61c33470fb20549d3daf1294adf27636bdc: tests/scenes/level/sweep-under.test.ts 4 of 4 failed (one test a pair); under-knight-shapes.test.ts 1 failed; cathedral-ground.test.ts 2 failed; tsc 0. MEASURED.
+- RED fdfe084962b2165bb536ca280c96ff12e2adb05a: listed-bars.test.ts, 8 of 8 failed (2 new: the camera's door); tsc 0. MEASURED.
+- CURE 4b84534e3c8273b488790644156c24e9a22c14db: src/scenes/level/model.ts `listedBars()` l.1060, `pictureCamera()` l.1073, `ListedBar` l.187, the record in list() l.4657; src/scenes/level/view.ts l.862, l.872.
+- CURE d5bce6fe59a2399d75304a41f7c180f9f2393cae: src/scenes/level/kinds.ts SHAPES_UNDER_THE_KNIGHT, four rows from l.2183; `RAY_LOOK`, `FLAIL_LOOK`, `COMET_LOOK` l.1313 to l.1317.
+
+### The doors (floor reader 6's ask, stamped Dec 10, 3:37 AM MT, for the screens' app builder; the keeper's row O1829)
+- `listedBars(): readonly ListedBar[]`, `ListedBar { id, x, y, size }`: for every `health` item of a living body in the last picture, the body's id, the bar's middle in L and the body's radius in L, in the order listed. None before a first picture, after reset() and while the Revive prompt hides the bars. The picture before a cut (`list(state, alpha, true)`) changes nothing. The list is the scene's own, used again by the next picture.
+- `pictureCamera(): Readonly<Camera> | null`: the middle and the size in L of the last picture's camera, no shake in it. Null before a first picture and after reset().
+- His (a): the place is the PICTURE's, not the tick's: the body between `prev` and `pos` by the picture's share of a step, the lift at that share; in a world that stands, at `pos`.
+- His (b): yes, between two ticks the camera lies between the view of the tick before and State.view (model.ts `cameraAt`); equal to State.view at the end of a step, on the tick of a cut and where the model was not shown both ticks. The shake is the drawing's own: `shake()` of view.ts, x, y, roll about the picture's middle.
+- Neither door is in src/contracts/level-scene.ts: that line is the contract's owner's.
+
+### The sweep (the effects' painter's mail stamped Dec 10, 3:40 AM MT; the lead's order of 2:38 AM MT)
+- Four pairs join SHAPES_UNDER_THE_KNIGHT: saints_ray box, cathedral_of_dawn box, spiked_flail circle, comet_flail circle. Under the knight, over every enemy and its marks; live, as a tell, and on the tick after they left the rules' list (kept 2 of 2 shapes in 9 of 9 pictures a pair, MEASURED).
+- Term (b) of the lead's order of Dec 8, 12:09 PM MT on row O2110 moves by his later order: the Cathedral's beams and tells are under the knight; still over every enemy and its marks. tests/scenes/level/cathedral-ground.test.ts changed to say so.
+
+### MEASURED
+- `npx tsc --noEmit -p .`: 0 at each RED and with both cures in the tree.
+- The wide set with both cures in the tree, before their commits (tests/scenes/level, tests/world/effects, tests/world/marks, the 18 files outside that read the scene, 4 of the dead bodies): 444 files passed, 2 skipped; 5,384 passed, 5 expected fail, 17 skipped; exit 0.
+- At d5bce6fe: listed-bars, sweep-under, under-knight-shapes, cathedral-ground: 21 of 21.
+- `npm run parts -- --check`: PASS.
+- `git diff-tree -r --name-only --no-renames f3cda40c d5bce6fe`: 7 paths: src/scenes/level/kinds.ts, model.ts, view.ts; tests/scenes/level/cathedral-ground.test.ts, listed-bars.test.ts, sweep-under.test.ts, under-knight-shapes.test.ts. src/data/MANIFEST.json not moved. No stored ride moves; none stored.
+- NOT RUN: the whole test list, a build, a ride, a still. No page seen: the order of the four pairs is SEEN by nobody on this head.
+
+### PICKS (rule 24), each with its undo
+1. The doors' names `listedBars`, `pictureCamera`. Reason: the ask leaves the name to the scene. Undo: rename, with a mail to floor reader 6 and the screens' app builder.
+2. The bar under the mount (MOUNT_BAR_ID) is not in `listedBars`. Reason: the app's marker points at a body. Undo: record it in `mountBarItem`.
+3. A second door hands the camera's whole rectangle, not an offset. Reason: the app maps a place to the window by the picture's own scale. Undo: drop `pictureCamera`.
+4. The Comet Flail's fireball's blast goes under the knight with the ball. Reason: the rules say both as a circle of the look comet_flail and no word tells them apart (src/sim/weapons/fireball.ts l.67). Undo: drop the row, or a word on the ball's shape from the weapons' builder.
+5. cathedral-ground.test.ts and sweep-under.test.ts were changed in the cure's commit: the first leaves out a winding body's striking part, which lies over the knight; the second now holds that the scene keeps both shapes.
+
+### What a player sees
+- From the doors: nothing until the app reads them.
+- The Saint's Ray's beam and tell, the Cathedral of Dawn's beams and tells, the Spiked Flail's and the Comet Flail's ball with the chain the painter lays from it: the horse and the rider are drawn over them; enemies and their marks under them, as before. A Comet's blast across the knight: he is drawn over it.
+
+## WHAT A FIGHT'S BODY DID AS IT DIED: `diedIn` (ct46, ct47), AND EVERY DEAD BODY'S `angle` (ct48) (the contract builder's mails of Dec 10, 2:43, 2:55 and 3:10 AM MT; written Dec 10, 2026, 3:26 AM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over my 5fa9adb307792e37b21939f1b6eda895495c26aa.
+
+### The commits
+- RED db8a3b6571742f5f93f234468d3c39ecfed544f1: tests/scenes/level/dead-open.test.ts, 16 of 36 failed; tsc 0. MEASURED.
+- CURE a5560a5e0bde98b29819064fcde59c0424f84404: src/scenes/level/bodies.ts l.696 (the moment's didIn), l.438 (DeadBody.diedIn); model.ts l.4022 (layDead); kinds.ts l.250 (DrawItem.diedIn).
+- RED ac3f9bf7226b5b73674ca7c7060b124966921e30: tests/scenes/level/dead-angle.test.ts, new, and the control of dead-open.test.ts; 8 of 52 failed; tsc 0. MEASURED.
+- CURE 7c27e032d6d79b18a0fe0caf668a1b0fabccb5c3: bodies.ts l.609 (didAim on every body); model.ts l.4030 (`angle` on every dead body).
+
+### What it is
+- The dead item of a body of a fight (the fight's `enemyId` or one of its `enemyIds`) says `diedIn`: the word of `state` its living item said at the last tick the scene saw it alive (the fight's pose where it says one, else the act's state). With it `stateSince`, `until` and `card` as that item said them, each absent where it said none. Absent on every other dead body.
+- `state` on a dead item stays 'aloft' or none. `spin` is not laid. The bit `open` stays; an item that says it says `diedIn` 'opening'. The two ticks by the bit of 572efd08 are now that case.
+- EVERY dead body's `angle` is its living item's last; 0 where that item said 0.
+- THE CLAUSES: src/contracts/world.ts at the contract builder's 50f11079acadee227fec9e2bfb3eb690fd435d0d, l.420 to l.432 (the key at l.438) and l.144 to l.148, by his mail; READ by me at his 55453da8 (l.416 to l.428, l.434) by gh api. Not under my head: his file.
+
+### MEASURED
+- `npx tsc --noEmit -p .`: 0 at each RED and with each cure.
+- With a5560a5e in the tree, before its commit: 441 files passed, 2 skipped; 5,356 passed, 5 expected fail, 17 skipped; exit 0.
+- With 7c27e032 in the tree, before its commit: the same set (tests/scenes/level, tests/world/effects, tests/world/marks, 18 files more that read the scene, tests/sim/contract/world-dead-open.test.ts, 3 files of tests/world/bodies/big): 442 files passed, 2 skipped; 5,372 passed, 5 expected fail, 17 skipped; exit 0.
+- dead-open.test.ts and dead-angle.test.ts: 52 of 52.
+- `npm run parts -- --check`: PASS.
+- `git diff-tree -r --name-only --no-renames 5fa9adb3 7c27e032`: 5 paths, 3 of src/scenes/level and 2 of tests/scenes/level. src/data/MANIFEST.json not moved. No stored ride moves; none stored.
+
+### PICKS (rule 24), each with its undo
+1. A part that died with its boss (bodies.ts, partsFell) carries the same memory: `diedIn` only if it is one of the fight's `enemyIds`, its `angle` always. Reason: the clause names a body of a fight and every dead body. Undo: bodies.ts l.657.
+2. The contract builder's edge: a living item says 0 where its act has no way; the dead item says that 0 too. A body the scene never saw alive says 0. Undo: none needed.
+3. The test reads `diedIn` by Reflect.get. Reason: the RED had to compile before DrawItem held the key. Undo: `it.diedIn`.
+
+### READ, not run
+- Who reads an enemy item's `angle` in src/world: src/world/bodies/regular.ts (headingOf, a turned body) and src/world/bodies/big/layered.ts (the contract builder's line of 2:55 AM MT: STATED by him, by rg). A dead turned body and a dead boss with an aimed layer are drawn by the kept angle from this head on.
+- No painter reads `diedIn` yet (it is not on main's WorldItem).
+
+### NOT RUN
+- The whole list, a build, a ride, a still, a device. Nothing on main 817cc4b7. The contract builder's own tests. No picture looked at.
+
+### What a player sees
+- A flying foe killed on its way left falls to the left, not turned about.
+- A boss killed in a tell or a strike keeps its aim; its picture of the blow comes when the giants' painter reads `diedIn`.
+
+## A SOLID GIVES WAY BY ITS PAINTED TOP (O1261), A DEAD ITEM'S TWO TICKS (ct46), THE CURSE'S THREAD UNDER THE KNIGHT (sc165b), THE CLOCK OVER THE GATE'S SPIKES (O2577) (the lead's sc67 of Dec 10, 1:53 AM MT; written Dec 10, 2026, 2:46 AM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over the taken c79d47f403daaa46bef1fe3f3d886de5f80ad2cb.
+
+### The commits
+- RED 60c89850c26884ebd31707802409f878e94cf7ba: tests/scenes/level/frame-stand.test.ts, new, 7 of 9 failed; tsc 0. MEASURED.
+- RED mended 6edff395b97b3239285cb0eb2f39dd6e2d28fd32: the test's bed stood the knight behind the long solid; the same 7 of 9 failed; tsc 0. MEASURED.
+- CURE 16da287529e30577f26f6f292b0ed3c1863200e4: src/scenes/level/measure.ts (class Turned l.393), give-way.ts (topsOf l.234, topAcross l.253, standTop l.273), model.ts (bodyHidden l.310, decideGives l.2857), table.ts (cutBy l.1485).
+- RED b12d6d6b9b6920711880e3f37e0f31876d4972c1: tests/scenes/level/dead-open.test.ts, 9 cases more, 6 of 25 failed; tsc 0. MEASURED.
+- RED 7a14cd57f6d34dabf4a5ae0c13eae5823854419c: tests/scenes/level/curse-thread-under.test.ts, new, and under-knight-shapes.test.ts l.90; 4 of 6 failed; tsc 0. MEASURED.
+- CURE 572efd08154f925122b1f8f6ed84262a2eca0aac: src/scenes/level/bodies.ts l.675 (openSince, openUntil), model.ts l.4020 (layDead).
+- CURE 3a37bc22c1c6238a0f974011ec64a5bae23b843e: src/scenes/level/kinds.ts l.1303 (CURSE_LOOK), l.2146 (the row).
+
+### What each is
+- O1261: the scene reads `lies` and `top` of a frame (src/contracts/world.ts l.1331, FrameStand; frameInfo, src/world/sheets/pack.ts l.201). A picture that says 'flat' is never the solid; one that says 'stands' is; a solid whose one picture says tops gives way by the painted top of each strip, not by its box. READ on public/assets/la1/pack.json: 70 frames say the word (47 'stands', 23 'flat'), 43 say tops (13 to 111 strips), 13 of them named floor-la1/solid_*. No other pack says the word.
+- ct46: a dead item that says the bit `open` says `stateSince` and `until` as its living item said them at the last tick seen alive (the act's `since` and `until`). Absent where the living item said none and on a dead body with no bit. The clause: src/contracts/world.ts l.415 to l.423 at the contract builder's 3047436555e092eda5aadf94f369f9bb2702323e (READ by gh api; not under my head).
+- sc165b: the pair of the Blight Curse's look and its capsule is of SHAPES_UNDER_THE_KNIGHT: under the knight, over every enemy and its marks, live and kept.
+- O2577, the one line: THE STRIP GIVES, not the camera. READ on the floors' builder's 41397d83, fifty-first sheet page 4 (sideways phone 2556x1179, LA1.3, tick 262): the strip's foot at row 283.5, the iron on rows 134 to 260; the camera stands 1.322 L short of its stop and at the stop the iron lies on rows 304 to 430; game-plan/SCREENS-run.md l.111 "no box". A change of the camera would be the rider's rule and would move stored rides. Asked of the kit's builder Dec 10, 2:05 AM MT; no answer yet.
+
+### MEASURED
+- `npx tsc --noEmit -p .`: 0 at each RED and with every cure.
+- With 16da2875 in the tree, before its commit: 437 files passed, 2 skipped; 5,308 passed, 5 expected fail, 17 skipped; exit 0.
+- With all three cures in the tree, before the commits of 572efd08 and 3a37bc22: `npx vitest run tests/scenes/level tests/world/effects tests/world/marks`, 18 files more that read the scene, tests/sim/contract/world-dead-open.test.ts and 3 files of tests/world/bodies/big: 441 files passed, 2 skipped; 5,345 passed, 5 expected fail, 17 skipped; exit 0.
+- At the head: frame-stand 9 of 9, dead-open 25 of 25, curse-thread-under 3 of 3, under-knight-shapes 3 of 3.
+- `npm run parts -- --check`: PASS.
+- `git diff-tree -r --name-only --no-renames c79d47f4 3a37bc22`: 10 paths, 6 of src/scenes/level and 4 of tests/scenes/level. src/data/MANIFEST.json not moved. No stored ride moves; none stored.
+
+### PICKS (rule 24), each with its undo
+1. A frame with no word keeps the pick of before: the last picture laid is the solid. Reason: 0 packs but la1 say the word. Undo: `lastPlain` in Turned.picture.
+2. Tops are read only where ONE picture stands, says tops and is laid upright; else the box. Reason: src/world/floors/solids.ts l.155 lays one picture a solid; two tops have no rule. Undo: `one` in Turned.result.
+3. A mark or the knight is held against the HIGHEST painted top of its column's strips; a body is hidden only under the LOWEST top across its box. Reason: nothing thins while a part of the body shows. Undo: `lowest` of topAcross.
+4. footLeft and footRight stay the ground shape's reach. Undo: none needed.
+5. stood-cut.ts (a mark's line cut at a standing solid) does not read the word. Reason: not this row. Undo: none.
+6. A jump of the curse and a return go under the knight with the cast's first thread. Reason: the rules' shape does not say which a thread is; the effects' painter's own pick. Undo: drop the row of kinds.ts l.2146.
+7. The dead ticks ride on `open` alone in this head. The contract builder's `diedIn` (his mail of Dec 10, 2:43 AM MT: the word, the two ticks and the card on a dead body of a fight) is NOT in it: it waits on his sha, and the "no card" lines of dead-open.test.ts turn with it, red first. Undo: model.ts l.4020 and l.4021.
+8. O960 read by script and eye: 0 riding tests without a named limit; no fault, no commit.
+
+### READ, not run
+- No painter of src/world reads `stateSince` or `until` on an item with `deadAt` (the contract builder's line of 2:43 AM MT: STATED by him).
+- O1264 (a head over a small stone): the box in the place of the painted top is a likely cause; its sheet 45c not looked at again. UNKNOWN on the sheet.
+
+### NOT RUN
+- The whole list, a build, a ride, a still, a device. Nothing on main 817cc4b7. No picture looked at by me for the curse or for O1261.
+
+### What a player sees
+- Land 1 alone (the one pack that says the words): a stone, a pillar or a crate thins for a foe only when no part of the foe shows over its painted outline; a mark or the knight above the painted top of a low part thins nothing.
+- The Blight Curse's vine runs under horse and rider, over every foe.
+- Of the dead ticks: nothing until a painter reads them.
+
 ## A MARK'S ROW SAYS ITS CARD (O2565, the lead's sc65 of Dec 10, 1:08 AM MT; written Dec 10, 2026, 1:30 AM MT by the machine's clock)
 
 Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over the taken d234c35569571a4846a1cb111684e581849a8084.

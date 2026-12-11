@@ -77,9 +77,28 @@
 //    the one before; before its first tick the keg is at the lane's start), never ahead of the rules' front.
 //  - ON THE GROUND AMONG THE BODIES by its front point, as the Great Barrel by its spot.
 //  To undo, the day the Bombardier writes the two words: rollOf alone (the start = `mouth`, the L = `flown`).
+//
+// THE CENSER HAULED BACK (Land 8's builder's ask of Dec 10, 2026, 4:08 PM MT, by the lead's ld8ae as he quotes
+// it: "the censer's own picture travels back along it over the leading band (a stand-in until Land 8's
+// pictures come)"; game-plan/boss-cards/LA8-dawnreach-terrace.md l.112, "the chain lies along the lane's
+// middle ... from his hand to the censer, and the lane refills from its far end back toward him", and l.113,
+// "the censer is hauled back along the lane at Run and its leading edge hurts (Hit)").
+// WHAT IS READ: the haul-back's own hazard, by the signature's name of the Smoke-Chain Bearer (the data's
+// bossSignature; src/sim/boss/bombardier-la8.ts writes it as the hazard's attack), in the Fuse Roll's own
+// form: its printed mark the lane's box said from its far end toward him, live the leading band (STATED by
+// Land 8's builder at his f6ac300dbbda9c3092c9112135fbb4a942895dea, MEASURED by him on 132 live ticks).
+// PICKS:
+//  - THE SAME ITEM AS THE ROLLING KEG (KEG_ROLL), headed toward him: the censer's own picture is the picture
+//    of what bowled down that lane, so the effects' painter names nothing new, and Land 8's picture of the
+//    censer takes both at once. To undo: a look of its own in model.ts, layRoll.
+//  - TOLD, IT LIES AT THE LANE'S FAR END (`lies`): the card has the censer there with the chain to it while
+//    the lane refills, and a censer gone for the tell and back for the haul would read as a fault. The Fuse
+//    Roll's keg is not listed while told, as before. To undo: `lies` false.
+//  - A SNAG clears the hazard while it is told (l.113): the item goes with it; what the censer does then is
+//    his body's picture.
 import { ticksOf } from '../../sim/contract/index';
 import type { AttackBeat, Hazard } from '../../sim/contract/index';
-import { kitCard, kitCardDurationS, kitCardNumber } from '../../data/index';
+import { bossSignature, kitCard, kitCardDurationS, kitCardNumber } from '../../data/index';
 import * as effectsOfTheWorld from '../../world/effects/index';
 
 /** The kind the three are listed under (the lead's ruling of Dec 5, 2026, 8:36 AM MT: "the kind is `burst` or `spark`, NEVER `shot` or `hazard`"). */
@@ -146,21 +165,27 @@ export function isLobRing(h: Hazard): boolean {
   return h.owner === 'boss' && h.shape.kind === 'circle' && h.attack === kitCard('Bo1').name;
 }
 
-/** The rolling keg as its hazard says it (rollOf): the lane's start, the unit of its heading and the heading, its length and half width, whether it rolls, and how far along the lane its front is. */
-export interface KegRoll { x0: number; y0: number; ux: number; uy: number; heading: number; length: number; half: number; rolls: boolean; flown: number }
+/** The rolling keg as its hazard says it (rollOf): the lane's start, the unit of its heading and the heading, its length and half width, whether it rolls, whether it lies at the lane's start while told (the censer hauled back), and how far along the lane its front is. */
+export interface KegRoll { x0: number; y0: number; ux: number; uy: number; heading: number; length: number; half: number; rolls: boolean; lies: boolean; flown: number }
 
-const rollNow: KegRoll = { x0: 0, y0: 0, ux: 1, uy: 0, heading: 0, length: 0, half: 0, rolls: false, flown: 0 };
+const rollNow: KegRoll = { x0: 0, y0: 0, ux: 1, uy: 0, heading: 0, length: 0, half: 0, rolls: false, lies: false, flown: 0 };
 let rollName: string | null = null;
+let haulName: string | null = null;
+/** The Bestiary's id of the Smoke-Chain Bearer (game-plan/ENEMIES-bosses.md l.815), whose signature hauls the censer back. */
+export const HAUL_BOSS = 'enemy_la8_smoke_chain_bearer';
 
 /**
- * The rolling keg of a Fuse Roll's own hazard (the PICKS above), or null: another hazard, or one that prints
- * no lane's box. Told and not yet live it stands at the lane's start and does not roll. The answer is the
+ * The rolling keg of a Fuse Roll's own hazard, or the censer of a haul-back's (the PICKS above), or null:
+ * another hazard, or one that prints no lane's box. Told and not yet live it stands at the lane's start and
+ * does not roll; the censer alone is listed there (`lies`). The answer is the
  * reader's own and is used again at its next call.
  */
 export function rollOf(h: Hazard): KegRoll | null {
   if (h.owner !== 'boss' || h.phase === 'spent') return null;
   rollName ??= kitCard('Bo2').name;
-  if (h.attack !== rollName) return null;
+  haulName ??= bossSignature(HAUL_BOSS).name;
+  const hauled = h.attack === haulName;
+  if (h.attack !== rollName && !hauled) return null;
   const m = h.mark;
   if (m === undefined || m.kind !== 'lane' || m.shape.kind !== 'box') return null;
   const box = m.shape;
@@ -188,6 +213,7 @@ export function rollOf(h: Hazard): KegRoll | null {
   rollNow.length = half + half;
   rollNow.half = box.w;
   rollNow.rolls = h.phase === 'live';
+  rollNow.lies = hauled && !rollNow.rolls;
   rollNow.flown = rollNow.rolls ? Math.min(half + half, Math.max(0, reach - (x0 * ux + y0 * uy))) : 0;
   return rollNow;
 }
