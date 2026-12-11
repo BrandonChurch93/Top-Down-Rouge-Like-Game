@@ -4,6 +4,42 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R2: THE THREE LAYERS OF THE LIGHT AND ITS FOUR VIEWS (the lead's sc187 of 4:40 PM MT; written Dec 10, 2026, 5:27 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 441f48b3e2f3b8e083d4553e0d7ba33eb843a42a (main reads caf5e0f39584da7758476ae93e2bed3e05424660; not merged under, the lead's sc186).
+RED 645058051d7caebcd03e8ad0d275676fa29718b7, CURE 6388d679c8de240bbf2c59c40e94dce8cd913819, MEASURE bb749c00f438525711f259b2a0a65824183be8b8.
+
+- THE ORDER. kit/REQUESTS.md l.18 (R2); kit/03-METHOD.md l.152; kit/04-LOOK.md l.211 to l.218; work/SAMPLE-MAP.md (Q5, P6). The contract's line by the lead's yes of sc187.
+- THE FORM, agreed with the light's owner (the floors' builder) in one mail of mine, 4:48 PM MT, and his yes with two changes, 4:50 PM MT (STATED). Told him at 4:54 PM MT: the view's type, `nodeBefore`, the fourth word of `begin`. No no from him by 5:27 PM MT.
+- THE CONTRACT. src/contracts/level-scene.ts l.29 (SceneDiagnostic: none, standins, albedo, light, marks, edges), l.38 (LevelLightView), l.66 (LevelLight: node, nodeBefore, begin, at, setShown), l.228 (setLight, optional).
+- THE CURE. src/scenes/level/kinds.ts l.45 (LIGHT_CLASS), l.52 (MARK_KINDS), l.54 (EDGED_KINDS), l.57 (litColour). src/scenes/level/view.ts l.521 (litSink), l.1146 (begin), l.1151 (the views that show a share), l.1195 (the item's tint asked), l.1315 (placeLight), l.2169 (setDiagnostic), l.2181 (setLight). src/scenes/level/table.ts l.1743 (layItem's fourth word). STAND_INS_THIN is not renamed; it stands at src/scenes/level/view.ts l.200 now.
+- PICK 1: a layer is a CLASS of a kind (field, bodies, after) and no container; the list's order is unchanged. Reason: in the one order the marks lie under every body, the standing things among the bodies by their feet, the knight over lines and bars; three containers would lay every mark over every body (R33, kit/REQUESTS.md l.49). To undo: three boxes in view.ts lay().
+- PICK 2: the light's node stands right after the ground's last part, under all else. Reason: there it multiplies over the floor alone and every mark lies over it untouched. To undo: another place in placeLight.
+- PICK 3: every other item of field and bodies takes ONE tint, asked once at its place by its kind, multiplied into each part's colour; an item after the light is not asked. Reason: kit/03-METHOD.md l.151, "figures lit as flat cards". To undo: view.ts l.1195.
+- PICK 4: the classes by kind as kinds.ts l.45 has them: field = ground, solid, prop, arenaWall; bodies = gem, coin, pickup, chest, enemy, rider, swing, shape, trace, spark, burst; after = arena, warning, hazard, ring, shot, status, health, number. `health` and `status` after the light: read like a number. To undo: a row of the table.
+- PICK 5: the picture before a cut (Reduce motion) has its own node (`nodeBefore`) and its own `begin` (before = true). Reason: it is laid once into a second box and kept as one texture (view.ts fade()); one node cannot stand in two boxes. To undo: lay that picture unlit.
+- PICK 6: the views. `albedo`: the light told setShown(false), no tint asked. `light`: the ground's parts white, every thing of field and bodies as its row's shape in the light's tint alone, nothing after the light. `marks`: the kinds of kinds.ts l.52 alone, no light. `edges`: the kinds of kinds.ts l.54 alone (enemy, rider), whole, no light. A name the scene lacks throws and names the six.
+- LIMIT 1, BEYOND MY PIECE: the outline pair is baked into the bodies' pictures (src/world/bodies/regular.ts l.360), so it takes the body's tint, and `edges` shows the bodies and the knight whole, not the pair and the shadows alone. To lay the pair after the light needs a word of the bodies' painters (src/contracts/world.ts) and their pictures. Named to the lead.
+- LIMIT 2, NOT MINE (STATED, read): tests/capture/view.test.ts l.45 holds the capture tool's views as none, standins; the tool does not take the four names until its owner adds them. The dev page takes them: src/scenes/level/dev/index.html?scene=demo&diagnostic=albedo|light|marks|edges.
+- MEASURED: tests/scenes/level/light-layers.test.ts RED 10 of 10 fail, CURE 10 of 10 pass. tests/scenes/level whole folder at the CURE: 275 of 275 files, 1594 passed, 3 skipped. The 50 test files outside it that name layItem, with tests/capture/game-interface.test.ts and tests/capture/view.test.ts: 52 of 52 files, 395 passed, 1 skipped. npx tsc --noEmit -p . 0 on RED, CURE and MEASURE.
+- MEASURED, THE LAYERS ALONE MOVE NO PICTURE: (a) light-layers.test.ts l.123: with a light that answers white every part's place, size, strength, tint and turn is that of the picture with none. (b) node src/scenes/level/dev/mark-edges-cost.mjs --of light --window wide --ride judged/la1-5-none-seed-20261205-wide.json --from 10040, the built dev page, the game's packs, software card (SwiftShader): 600 steps; 30 read back, 0 px differ on 0 of 30; draw calls most 197 with no light, 197 with the white one, 0 steps where they differ; parts most 1301 and 1301; the light asked of 72 to 144 items a picture; a picture median 486.038 ms and 484.327 ms. Exit 0. Facts out/work/scene/light/COST-wide.json (scratch, not stored).
+- NOT RUN: the whole test list, the pipeline, the packer, the pictures (a narrowed seat); the other three windows; a real card; a light that answers a colour on the built page (the unit test holds the tints, l.176).
+- src/data/MANIFEST.json: not moved. Stored rides: none moved. Stored pictures: none moved (no light is set anywhere in the game on this head).
+- WHAT A PLAYER SEES: nothing new. The game sets no light yet; the picture is the picture of 441f48b3.
+
+## O1282 IN HAND: THE PALE LINE'S COST, ONE WINDOW OF FOUR (my own pick of row, rule 24 (6); written Dec 10, 2026, 5:27 PM MT)
+
+- kit/addenda/029-the-pale-line-of-a-danger-mark.md l.30 (rule 10). The script: src/scenes/level/dev/mark-edges-cost.mjs --of line (at bb749c00).
+- MEASURED, wide 1920x1080, judged/la1-5-none-seed-20261205-wide.json, software card, from the tick 10040, 600 steps (570 timed): draw calls most 197 without the line, 197 with, 0 more on any step; the line's parts most 59 a picture, on 67 steps; a picture median 483.108 ms without, 483.191 with; 95th 544.596 and 544.808; px differ on 3 of 30 steps read. Exit 0.
+- LEFT: ipad, phoneUpright, phoneSideways on their judged rides; a real card (none on this machine).
+
+## O2290: A RETURNING ELITE'S CUE WHILE THE NOTICE OF THE RUNNER THAT GOT AWAY STILL SHOWS IS NO FAULT (a pick, nothing built; written Dec 10, 2026, 4:30 PM MT)
+
+- THE ROW. O2290 of the keeper's rev 257: whether a coming cue can stand while the block of a bar shows. My line of Dec 9 (READ, not measured) said it cannot. It was wrong for one moment.
+- THE MEASURE, floor reader 5's, STATED by him (the keeper's rev 248): in boss_bar / bar_runner_got_away, 264 ticks, a coming cue is listed on 52, from the tick eliteReturned is sent; in the two warnings and the other bars, 0. His holding test tests/scenes/level/cue-and-got-away.test.ts stands on main caf5e0f39584da7758476ae93e2bed3e05424660 (the file moved there; not in my tree, not run by me).
+- PICK: no fault, nothing changed in the scene. Reason: game-plan/ENEMIES-bosses.md l.71 (each comes back "with an edge cue") and game-plan/SPINE.md l.116 ("nothing attacks from off the screen without an edge marker"); the notice only stays its stay and fades (src/ui/binders/boss_bar.ts, as he read it), it stops no fight. To undo: no cue pushed in tick() while the notice shows, which needs a word from the app (the scene is told of no notice).
+- UNKNOWN: whether the cue's picture and the notice plate's box ever overlap on a window. A cue of one who comes over the top stands at the strip's foot (model.ts, the field less the strip); how deep the plate reaches under the strip is the screens' layout, not read by me.
+
 ## THE CENSER HAULED BACK ALONG THE LANE OF SNAG THE CHAIN IS LISTED (Land 8's builder's ask of 4:08 PM MT; written Dec 10, 2026, 4:27 PM MT)
 
 Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 1df18939b8b8f7a77ccf2b1dea05302d44c4a2ae (main reads caf5e0f39584da7758476ae93e2bed3e05424660; not merged under, the lead's sc186).

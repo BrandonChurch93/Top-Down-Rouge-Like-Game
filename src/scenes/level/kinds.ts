@@ -34,7 +34,7 @@ export type ItemKind = (typeof ITEM_KINDS)[number];
  *   colours. To undo: `bodies` in their two rows here.
  * - `arenaWall` is of the field (a wall of the place, lit as the place is). To undo: its row here.
  * - `gem`, `coin`, `pickup`, `chest` are of the bodies: things on the ground lit as flat cards, as a figure
- *   is (kit/03-METHOD.md l.153). To undo: `field` in their rows; the picture is the same either way, since
+ *   is (kit/03-METHOD.md l.151). To undo: `field` in their rows; the picture is the same either way, since
  *   both classes take a tint.
  * - `swing`, `shape`, `trace`, `spark`, `burst` are the effects, of the bodies. The light's owner answers
  *   white for them by their kind (his word of Dec 10, 2026, 4:50 PM MT), so a glow is not darkened.
