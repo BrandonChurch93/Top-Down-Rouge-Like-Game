@@ -3183,6 +3183,54 @@
    "sha256": "1d398f542d0d6d73dc2174c32154af92f8cc2d0dd2a482c8e4c06a422e981bd8",
    "bytes": 34059
   },
+  "pause/pause_key_caps_computer.json": {
+   "sha256": "9c01de9509d9e033504b35f560554057657f66d571068e8b062e29977940d5d3",
+   "bytes": 32830
+  },
+  "pause/pause_key_caps_computer_t125.json": {
+   "sha256": "6425aa9fc2a8b7f1b627155e28fb1cff8d0e981ad6a99f382437d4fc3d4dd5ca",
+   "bytes": 33507
+  },
+  "pause/pause_key_caps_computer_t150.json": {
+   "sha256": "64ca62d6d2403807b5aed17fc8370891709f3c6c3f6fe1505aa79e12e154eeb5",
+   "bytes": 33216
+  },
+  "pause/pause_key_caps_ipad.json": {
+   "sha256": "dc9beebe2e22cf6d2301792656a08d094f2c8b54835f398bfb79299689523a2a",
+   "bytes": 32726
+  },
+  "pause/pause_key_caps_ipad_t125.json": {
+   "sha256": "130af1aefb31937ffeea9508da605ba24b4cfa58d35dc75349a8056006804e28",
+   "bytes": 33113
+  },
+  "pause/pause_key_caps_ipad_t150.json": {
+   "sha256": "a51cdbdd557b42757736ce441a76361c7f323d4e621ab2dc5be6ccaac7dd6c84",
+   "bytes": 32368
+  },
+  "pause/pause_key_caps_upright_phone.json": {
+   "sha256": "722937c7d3e68c4d339b4818c100574de61f3d827a1d9f10e73d11fc0aacb81c",
+   "bytes": 31804
+  },
+  "pause/pause_key_caps_upright_phone_t125.json": {
+   "sha256": "8ae83ec1fcaa128bd5b7c47fbfef5c4757dfbd8f91a0d7208a8eff3becde80ce",
+   "bytes": 32205
+  },
+  "pause/pause_key_caps_upright_phone_t150.json": {
+   "sha256": "5fbc8208c12d27374c0520cfcc6f4fca7af08afbe0061dad559f486939a20f5c",
+   "bytes": 32051
+  },
+  "pause/pause_key_caps_sideways_phone.json": {
+   "sha256": "b394fc1480a7f5eff43e38020ef02ae43f65de381277a654a8004b222841aa9f",
+   "bytes": 30394
+  },
+  "pause/pause_key_caps_sideways_phone_t125.json": {
+   "sha256": "9f0ba51cfae3da8e1a5d2de8afd204fa2b6fb6fbd2bb69f1d5b2f57f7e1b3621",
+   "bytes": 30993
+  },
+  "pause/pause_key_caps_sideways_phone_t150.json": {
+   "sha256": "11177d992f7106de1118cb97663126fd6d2898396b3396ddd100d91c476f12e3",
+   "bytes": 30911
+  },
   "leave_prompt/leave_prompt_computer.json": {
    "sha256": "2468336345eb032feb1e7735583a08f20c68bb605ed71f10a4bbab8e7219fc90",
    "bytes": 36092
