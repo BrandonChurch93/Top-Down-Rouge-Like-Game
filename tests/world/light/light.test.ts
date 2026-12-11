@@ -60,6 +60,12 @@
 //      Dec 10, 2026, 6:47 PM MT: a second look offered to one page laid the gems' halos away from the gems).
 //      Held on the quads' own bounds, which the drawing lays them by: after every picture the glow's quad is
 //      as many cells wide and high as the glow's box, and the map's as the table.
+//  21. ON THE FIRST LAND, A DAY LAND, A GEM GIVES NO LIGHT (a PICK of this seat, asked of the lead in FB36 of
+//      Dec 10, 2026, 7:04 PM MT and built on it until he says no; kit/03-METHOD.md l.152 names the player's
+//      weapons alone). Late in a level hundreds of gems lie, their halos meet and lay a pale veil over the
+//      ground, and the glow's quad grows to the whole view (tests/world/light/proof/, the gems' leaf). The
+//      look keeps the gem's line for the dark lands. And a light that gives nothing is not a light: it is not
+//      read into the table and not counted.
 // THE PLAYER'S WORDS (game-plan/GAME-PLAN-settings.md; handed to the light by `setWords`, each for itself, as the
 // scene hands them to its painters; null or absent is the setting's own start):
 //  13. `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming ...
@@ -77,6 +83,7 @@ import type { Sim, State } from '../../../src/sim/index';
 import { levelId } from '../../../src/sim/contract/data';
 import { lineColour, lineNumber } from '../../../src/world/bodies/plan';
 import { landLook } from '../../../src/core/look/index';
+import type { LandLook } from '../../../src/core/look/index';
 import { AFTER_LIGHT, GIVES_LIGHT, WHITE, createLightTable, viewOfState } from '../../../src/world/light/table';
 import { holdUntil } from '../floors/dev/courtyard-ride';
 
@@ -359,6 +366,31 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
       expect([m.width, m.height], `the map's quad, reach times ${share}`).toEqual([f.cols, f.rows]);
     }
     expect(new Set(boxes).size, 'the bed bites: the glow\'s box changed between the pictures').toBeGreaterThan(1);
+  }, RIDE_MS);
+
+  it('on the first land, a day land, a gem gives no light: the table and the glow are those of gems that give none, and a light that gives nothing is not counted', () => {
+    // the bed ridden on until a gem lies in the view beside a live shape
+    const sim = bed();
+    const hz = settingNumber('sim_step_hz');
+    const gemInView = (s: State): boolean => s.field.gems.some((g) => Math.abs(g.pos.x - s.view.x) < s.view.w / 2 && Math.abs(g.pos.y - s.view.y) < s.view.h / 2);
+    for (let k = 0; k < WAIT_S * hz && !(ready(sim.state) && gemInView(sim.state)); k++) sim.step([]);
+    const state = sim.state, view = viewOfState(state, 1920, 1080);
+    expect(ready(state) && gemInView(state), 'the bed: a live shape, a body and a gem in the view').toBe(true);
+    const own = landLook(levelId(state.meta.level))!;
+    const live = state.shapes.filter((q) => q.phase === 'live').length;
+    const of = (look: LandLook): { bytes: number[]; glow: number[]; lights: number } => {
+      const t = createLightTable(() => look);
+      t.begin(state, view);
+      return { bytes: [...t.bytes()], glow: [...t.glow()], lights: t.facts().lights };
+    };
+    const land = of(own), none = of({ ...own, gem: { ...own.gem, gain: 0 } }), lit = of({ ...own, gem: { ...own.gem, gain: own.weapon.gain } });
+    expect(lit.glow, 'the bed bites: a gem that gives light is seen in the glow').not.toEqual(none.glow);
+    expect(lit.lights, 'and is counted').toBe(live + state.field.gems.length);
+    expect(own.gem.gain, 'the look of the first land: a gem gives no light').toBe(0);
+    expect(land.bytes).toEqual(none.bytes);
+    expect(land.glow).toEqual(none.glow);
+    expect(land.lights, 'a light that gives nothing is not a light: the live shapes alone').toBe(live);
+    expect(none.lights).toBe(live);
   }, RIDE_MS);
 
   it('a land with no preset is not lit: white, both nodes hidden', () => {
