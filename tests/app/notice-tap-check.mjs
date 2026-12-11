@@ -19,17 +19,25 @@
 // For each locked door the notice is opened by a tap on the door, and its place is read as the box of the px
 // that changed between the page's still before that tap and after it. Then, each from a notice opened anew:
 // The proof holds when, in every window and for each door:
-//   1. CONTROL: the page lays the window's own family, Main stands with the door on it, and the door's tap
-//      opens the door's own notice (the page's moment);
+//   1. CONTROL: the page lays the window's own family, Main stands with the door on it and no notice painted,
+//      and the door's tap opens the door's own notice (the page's moment, and the notice's part painted);
 //   2. CONTROL: a tap on LEVEL SELECT puts the notice away and does what that tap does (Main is left);
 //   3. CONTROL: a tap on the door itself puts the notice away, and Main stands;
 //   4. OWED: a tap BESIDE the notice, under no control, puts it away, and Main stands (a bare tap does nothing else);
 //   5. OWED: a tap ON the notice puts it away, and Main stands;
-//   6. the page threw nothing.
-// RED TODAY on lines 4 and 5 (16 FAIL lines of the four windows). THE CURE is the app builder's (the page's
+//   6. OWED: a tap FAR from everything (the stage's point farthest from every control, every list and the
+//      notice) puts it away, and Main stands;
+//   7. CONTROL: Escape puts the notice away, and Main stands (l.587: "by Back, Escape or B");
+//   8. the page threw nothing.
+// "Put away" and "open" are read twice, and both must agree: by the moment the page names, and by what is
+// PAINTED (`game.drawn` of the notice's parts of the kit: one piece with the notice open, none at rest), so
+// that a cure which turns the moment and leaves the plate painted is red here. Roads 6 and 7 and the painted
+// reading are the tools builder's (his probe of Dec 11, 2026, 12:23 AM MT, MEASURED in the four windows).
+// RED TODAY on lines 4, 5 and 6 (24 FAIL lines of the four windows). THE CURE is the app builder's (the page's
 // listeners, src/app/game.ts); this file changes no file of src.
 // PICK (LR500 (3) says "any tap"; whether a mouse's click on the computer is one is not said): the computer's
-// click is held as the finger's tap is. To undo: lines 4 and 5 only where the window's device is touched.
+// click is held as the finger's tap is (the app builder's yes, Dec 11, 2026, 12:28 AM MT: "the plan says 'the
+// next tap', and LR500 (3) names no device"). To undo: lines 4, 5 and 6 only where the window's device is touched.
 // No number of the game is typed here. Last line: `notice-tap: PASS` or `notice-tap: FAIL (n)`; exit code 0 only on PASS.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -45,10 +53,17 @@ const PICTURES = 12;
 const CHANGED = 24;
 const AIR = 4;
 const LEAST_STEP = 8;
+/** How many points a side the stage is cut into where the point farthest from everything is sought. */
+const FAR_GRID = 48;
 /** The screen and the moments' beginning the page names Main's open notice by (src/ui/binders/main_menu.ts, `MainMoment`). */
 const MAIN = 'main_menu';
 const NOTICE = 'locked_row_tooltip';
 const SELECT = 'level_select';
+/**
+ * The kit's parts a notice of Main is painted with (READ in the carried layouts src/ui/layouts/main_menu: the
+ * moments of a tip alone hold them, `plate.notice` in the upright phone's files and `tooltip` in the others).
+ */
+const NOTICE_PARTS = ['plate.notice', 'tooltip'];
 /** The doors that stand locked on a fresh save (SCREENS-menus.md l.576: "Codex remains a visible lock before the first boss kill; Stable before the first mutation"). */
 const DOORS = ['stable', 'codex'];
 
@@ -106,11 +121,11 @@ for (const name of Object.keys(config().windows).filter((w) => typeof config().w
   }, PATIENCE_MS);
   if (up.fault) { say(false, `${name}: the page did not come up: ${up.fault}`); await context.close(); continue; }
   /** The page's screen after pictures enough for a press to be laid. */
-  const now = () => run(async (pictures) => {
+  const now = () => run(async ([pictures, parts]) => {
     for (let i = 0; i < pictures; i++) await new Promise((d) => requestAnimationFrame(d));
     const s = window.game.screen();
-    return { id: s.id, moment: s.moment };
-  }, PICTURES);
+    return { id: s.id, moment: s.moment, painted: parts.reduce((n, part) => n + window.game.drawn(part).length, 0) };
+  }, [PICTURES, NOTICE_PARTS]);
   /** Main opened live on its composed moment of no tip: the one the page itself names when a tip is shut, read once by a door's two taps. */
   let rest = null;
   const open = () => run(([main, notice, at]) => {
@@ -125,11 +140,13 @@ for (const name of Object.keys(config().windows).filter((w) => typeof config().w
     const c = document.getElementById('stage');
     const r = c.getBoundingClientRect();
     const [kx, ky] = [r.width / c.width, r.height / c.height];
-    return { stage: { x: r.left, y: r.top, width: r.width, height: r.height }, list: window.game.controls().map((b) => ({ id: b.id, enabled: b.enabled, x: r.left + b.x * kx, y: r.top + b.y * ky, width: b.width * kx, height: b.height * ky })) };
+    const box = (b) => ({ x: r.left + b.x * kx, y: r.top + b.y * ky, width: b.width * kx, height: b.height * ky });
+    return { stage: { x: r.left, y: r.top, width: r.width, height: r.height }, list: window.game.controls().map((b) => ({ id: b.id, enabled: b.enabled, ...box(b) })), lists: window.game.lists().map(box) };
   });
   const press = async (x, y) => { if (touch) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y); return now(); };
-  const noticeOpen = (s) => !s.fault && s.id === MAIN && String(s.moment).startsWith(NOTICE);
-  const mainAtRest = (s) => !s.fault && s.id === MAIN && !String(s.moment).startsWith(NOTICE);
+  // Open: the moment is a notice's AND a piece of it is painted. At rest: neither.
+  const noticeOpen = (s) => !s.fault && s.id === MAIN && String(s.moment).startsWith(NOTICE) && s.painted > 0;
+  const mainAtRest = (s) => !s.fault && s.id === MAIN && !String(s.moment).startsWith(NOTICE) && s.painted === 0;
 
   const isDoor = (b) => b.enabled && b.id.startsWith('menu.main.') && DOORS.some((d) => b.id.endsWith(`.${d}`));
   // The moment of Main at rest, as the page itself names it when a door's second tap shuts its tip: read once,
@@ -145,8 +162,8 @@ for (const name of Object.keys(config().windows).filter((w) => typeof config().w
   const stood = await now();
   const lay = await laid();
   const doors = lay.fault ? [] : lay.list.filter(isDoor);
-  say(!first.fault && !stood.fault && rest !== null && first.moment === rest && up.family === device.family && stood.id === MAIN && doors.length === DOORS.length,
-    `${name}: Main stands at rest in the window's own family with its locked doors (${by}): ${JSON.stringify({ family: up.family, of: device.family, first, stood, doors: doors.map((d) => d.id) })}`);
+  say(!first.fault && !stood.fault && rest !== null && first.moment === rest && up.family === device.family && mainAtRest(stood) && doors.length === DOORS.length,
+    `${name}: Main stands at rest in the window's own family with its locked doors and no notice painted (${by}): ${JSON.stringify({ family: up.family, of: device.family, first, stood, doors: doors.map((d) => d.id) })}`);
   for (const door of doors) {
     /** The notice opened anew by the door's own tap, from Main at rest. */
     const anew = async (stills) => {
@@ -185,6 +202,26 @@ for (const name of Object.keys(config().windows).filter((w) => typeof config().w
     else {
       const after = await tap('on', cx, cy, true);
       say(mainAtRest(after), `${name}: ${door.id}: OWED (row O2990): ${by} on the notice puts it away and Main stands: ${JSON.stringify(after)}`);
+    }
+    // 6. FAR from everything: the stage's point farthest from every control, every list and the notice's box.
+    const gap = (b, x, y) => Math.hypot(Math.max(b.x - x, 0, x - (b.x + b.width)), Math.max(b.y - y, 0, y - (b.y + b.height)));
+    let far = null;
+    for (let i = 1; i < FAR_GRID; i++) for (let j = 1; j < FAR_GRID; j++) {
+      const [x, y] = [here.stage.x + here.stage.width * i / FAR_GRID, here.stage.y + here.stage.height * j / FAR_GRID];
+      const off = Math.min(...[...here.list, ...here.lists, box].map((b) => gap(b, x, y)));
+      if (far === null || off > far.off) far = { x, y, off };
+    }
+    if (far === null || far.off <= AIR) say(false, `${name}: ${door.id}: no point of the stage lies clear of every control: the line holds nothing`);
+    else {
+      const after = await tap('far', far.x, far.y, true);
+      say(mainAtRest(after), `${name}: ${door.id}: OWED (row O2990): ${by} far from everything (${Math.round(far.off)} px off the nearest control, list or the notice) puts it away and Main stands: ${JSON.stringify(after)}`);
+    }
+    // 7. Escape (l.587).
+    if (!noticeOpen((await anew(false)).after)) say(false, `${name}: ${door.id}: the notice did not open anew for Escape`);
+    else {
+      await page.keyboard.press('Escape');
+      const after = await now();
+      say(mainAtRest(after), `${name}: ${door.id}: CONTROL: Escape puts the notice away and Main stands: ${JSON.stringify(after)}`);
     }
     // 2. LEVEL SELECT: the notice goes and the tap is taken.
     const select = here.list.find((b) => b.id === SELECT && b.enabled);
