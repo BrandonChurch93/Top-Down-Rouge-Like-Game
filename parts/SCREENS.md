@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3531 carried files, 145885 pieces listed, 145885 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3543 carried files, 146467 pieces listed, 146467 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | evolve_fuse_choice | 48 | 1975 of 1975 | 0 | 0 | every listed piece painted | - |
 | evolution | 48 | 3021 of 3021 | 0 | 0 | every listed piece painted | - |
 | fusion | 48 | 3566 of 3566 | 0 | 0 | every listed piece painted | - |
-| pause | 24 | 991 of 991 | 0 | 0 | every listed piece painted | - |
+| pause | 36 | 1573 of 1573 | 0 | 0 | every listed piece painted | - |
 | leave_prompt | 12 | 706 of 706 | 0 | 0 | every listed piece painted | - |
 | end_run_confirm | 12 | 694 of 694 | 0 | 0 | every listed piece painted | - |
 | restart_confirm | 12 | 697 of 697 | 0 | 0 | every listed piece painted | - |

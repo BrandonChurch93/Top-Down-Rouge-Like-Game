@@ -2,6 +2,30 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 4:52 AM MT: row O3043, the carry: the planning's `pause_key_caps` is carried for all four families at the three Text sizes (12 files). Head `agent/pipeline_builder-o3043-carry` over main caf5e0f3. NOT FOR MAIN ALONE: two cases of tests/ui/turned-pieces.test.ts are red on it by a held count that is the app builder's to turn.
+
+**Why.** The keeper's row O3043 (his line of 3:41 AM MT, by the lead's pm249 (4)): on the touch windows the Pause holds no legend when a keyboard is in use; the cure is three hands, and the carried forms are mine. The plan: game-plan/LEAD-RULINGS.md l.525, LR402 (M25). MEASURED on main caf5e0f3: the carry held two moments of the Pause (`pause_build`, `pause_stats`); both hold four caps on the family computer and none on ipad, upright_phone and sideways_phone at 100, 125 and 150. READ: the planning holds one moment of the Pause with caps on every family, `pause_key_caps` (research/round7/compose/layouts/pause/, 12 files), a whole arrangement of the Build tab. STATED (the app builder, 3:48 AM MT): his binder reads the three of touch; carry all four by the three sizes; lay it over main as my own head.
+
+**What was done.**
+- `src/ui/layouts/CARRY.json`: `pause_key_caps` named under `screens.pause` (3 lines changed, 1 more).
+- `node src/ui/carry-layouts.mjs`: 12 files `src/ui/layouts/pause/pause_key_caps_<family>[_t125|_t150].json`, 386,118 B, copies of the planning's; `src/ui/layouts/MANIFEST.json` +48 lines. `--check` before: 1116 layouts, 23,036,774 B, 0 differ. After: 1128 layouts, 23,422,892 B, 204 the build's own (as before), 0 without a source, 0 copies differ.
+- `parts/SCREENS.md`, made by its own command (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts), never by hand: 3531 to 3543 carried files, 145,885 to 146,467 pieces listed and laid painted; the row of pause 24 files 991 of 991 to 36 files 1573 of 1573.
+- `tests/ui/pause-caps-carried.test.ts`, new, 15 cases; no moment, cap or letter is typed in it. RED FIRST, MEASURED on main: 11 failed, 4 passed. After the carry: 15 of 15.
+
+**What the carry changes in the built game (READ, not shown by a run).** `pause` is one of `RUN_SCREENS` (src/ui/flow.ts l.161), and the app holds every layout of those screens before a ride's first step (src/app/forms.ts l.60, `rideForms`). So each window holds one form more before a ride: 30,394 B to 33,507 B by family and size. Nothing shows it: src/ui/flow.ts l.256 names the Pause's moment itself, and names this one nowhere. The binder is the app builder's.
+
+**MEASURED on the head's tree (my sparse tree).**
+- tests/ui, 336 files: 332 passed, 1 skipped, 3 failed; 3535 cases passed, 26 failed.
+  - tests/ui/turned-pieces.test.ts, 2 cases, BY THE CARRY: the count held at l.44 is 4315, the carried files now hold 4351; of them with children 146, as before. The 36 more: four elements turned by 180 in each of nine files (computer, ipad, sideways_phone at the three sizes), none in the three of upright_phone, none with children. The second case follows the first (4205 for 4169). The count and its lines are the app builder's (G2's); told to him with the numbers, not turned by me.
+  - tests/ui/paint-title.test.ts (24 cases) and tests/ui/binders/codex_bestiary.test.ts (1 suite): NOT BY THE CARRY. Both say the originals under assets-src/ui-kit/ are not there; my sparse tree leaves them out. UNKNOWN on a whole tree: not run by me on one.
+- tests/app (141 files), tests/packs (9), tests/page (3), tests/tools (41) and the 5 files of tests/data and tests/sim that name the layouts: 199 files, 197 passed, 1 skipped, 1 failed before the table was made (tests/tools/parts-screens.test.ts, `the committed table is what is read here`); after it was made by its command, that file 6 of 6.
+- tests/capture: 43 of 43 files, 734 of 734 cases.
+- pipeline/tests (the head's own text of soundtriggers.test.mjs): 322 of 322, 0 failed.
+- `npx tsc --noEmit`: exit 0.
+- NOT RUN: the rest of tests/data and tests/sim (they name no carried layout), the page in a browser.
+
+**Left, and whose.** The Stats tab on a family of touch with keys last used: the planning holds no file of it; the app builder will not compose one and asks the lead for a composed file or his word that it shows none (his line of 3:48 AM MT, passed on). The binder that shows the moment: the app builder's. The failing test of the row: floor reader 5's, tests/app/pause-key-caps.test.ts on `agent/floor_reader_5-o3043` c0307db0 (not on this head).
+
 ## Dec 10, 2026, 9:07 AM MT: the bodies and the giants that carry each land's rule are a view of the data (views.landRuleCarriers), and the body that leaves the Bile in its own hand is a named word (`ownHandBody`). THE DATA SET MOVES: `acad2469575bdf0c5b38e36c0472d44d5b5f566b3abcb17ebf2e03c176d1ae61` to `5193a76820d3de4eff927e26b1342ac57d4bf5a96b0f26e7de2899bcc130f1a7`.
 
 **Why.** MEASURED on main 57b00891 (a scan of the game's code outside comments for the names of the rosters' bodies): seven files under src/sim/enemies type by hand the bodies that carry their land's rule, and five of them the giants that carry it (lands/la2.ts l.23 and l.29, la3.ts l.25 and l.111, la6.ts l.18 and l.26, ridges.ts l.24 and l.39, shards.ts l.23 and l.44, glamour.ts l.54, l.65, l.88 and l.124, formation.ts l.45 and l.64). The rule of the first brief: "No number, name or word of the game is typed by hand in code." The plan holds every one of these names: the land rule table (game-plan/ENEMIES-behaviours.md l.508 to l.515, the data's table `landLessons`) and one sentence of game-plan/ENEMIES-bosses.md (l.612, LR74: "These giants carry it: ..."). Built unasked under the lead's idle rule (pb25); the keeper has the find as a row of rev 248. STATED (the enemies' builder, 8:51 AM MT): he lends la2.ts, la3.ts and la6.ts for the swap.
