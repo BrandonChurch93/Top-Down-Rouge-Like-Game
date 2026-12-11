@@ -197,8 +197,34 @@ export interface Kit {
    * list; one asked for after the telling (`late`). A call that throws stops neither the pictures after it
    * nor the telling: the library lays that picture at its first drawing, as before. Absent on a kit that
    * loads nothing; a kit given no call sends nothing and holds as before.
+   * `closes` (row O1871, the lead's ruling of Dec 10, 2026, 10:57 PM MT: "no bitmap stays alive beside its texture
+   * when nothing reads it again"): THE BITMAP OF A PICTURE SENT IS CLOSED. The library reads a picture's bitmap
+   * when it lays the picture on the card; a picture sent here lies there and is held there, so its bitmap is a
+   * second copy of its pixels, four bytes each, that nothing reads again (MEASURED by floor reader 8 on main
+   * caf5e0f3: 169 such bitmaps alive in a ride, 115.7 to 136.6 megabytes by window). The loader closes it and
+   * puts its one blank in its place (`KitIo.carded`). FROM THEN THE PICTURE STAYS ON THE CARD FOR AS LONG AS THE
+   * KIT HOLDS IT: the library's word is not given back at the word after and the kit does not free it from the
+   * card, since nothing could lay it there again; it leaves the card when the kit lets it go whole. PICK (the
+   * ruling names no way; easiest to undo: the page's one word): kept on the card, over a bitmap made anew of
+   * bytes fetched anew at every ride's end, which would be a fetch and an unpacking of every row of a ride each
+   * time a ride ends, to save the card what it held through the ride. THE PAGE THAT GIVES THIS WORD CALLS
+   * `again` WHEN ITS CARD COMES BACK AFTER A LOSS. Not given, or false (the driven drive: the lead's ruling of
+   * Dec 6, 2026, 9:51 PM MT on the sheets, "its bitmaps stay, and a recording is the same whether or not its
+   * card was lost"): nothing is closed and every word above stands as before.
+   * WHAT IS NOT CLOSED, since it IS read again: a picture the kit does not hold on the card. The library frees
+   * such a picture from the card after a minute undrawn and lays it again from its bitmap in the frame that
+   * next draws it: every picture of the menus, the rows of over, a picture asked late in a ride.
    */
-  card?(send: (picture: Texture) => void): void;
+  card?(send: (picture: Texture) => void, closes?: boolean): void;
+  /**
+   * THE CARD WAS LOST AND IS BACK (row O1871; game-plan/STORES.md l.174: "A lost graphics context is noticed and
+   * survived: the pictures load again"). Every picture whose bitmap the kit closed (`card` with `closes`) is given
+   * a bitmap again, made of its file's bytes (kept, or fetched anew), the library is told it changed, it is sent
+   * to the card through the page's call and closed anew. Answers when every such picture has been tried: one
+   * whose file did not come stays as it was (empty on the new card) and stops no other; asked again, it is tried
+   * again. On a kit that closed nothing it answers at once. The page waits for it before it lets the game go on.
+   */
+  again?(): Promise<void>;
   /**
    * THE ITEM PICTURES GO TO THE CARD AT THE HAND THAT SHOWS THEM (`ITEMS_AT_THE_HAND`; the lead's order of
    * Dec 7, 2026, 4:28 AM MT). The page tells here, once a picture drawn and before its painter is shown, every
@@ -296,11 +322,34 @@ export interface KitIo {
   unload(address: string): Promise<void>;
   /** The bytes of a file alone, fetched and kept: no picture is made of them (`Kit.bring`). Absent on a loader that keeps no bytes. */
   keep?(address: string): Promise<void>;
+  /**
+   * THE PICTURE IS ON THE CARD AND HELD THERE (`Kit.card`, O1871): its bitmap is closed and the one blank stands in
+   * its place. True where it was closed now; false where it was closed before, is not this loader's, has no
+   * bitmap that can be closed, or the browser makes no blank. Absent on a loader that cannot make a closed
+   * picture anew: nothing is closed there.
+   */
+  carded?(address: string): boolean;
+  /**
+   * A CLOSED PICTURE HAS A BITMAP AGAIN (`Kit.again`): made of the file's bytes, the kept ones or, for a file whose
+   * bytes are not kept, fetched anew, and set in the picture's source; nothing is told to the library. True where
+   * the picture has it now; false where it was not closed, or was let go while its bytes came. Rejects where the
+   * file did not come: the picture stays closed.
+   */
+  again?(address: string): Promise<boolean>;
 }
 const ASSETS: KitIo = { load: (address) => Assets.load<Texture>(address), unload: (address) => Assets.unload(address) };
 
 /** How a file's bytes are fetched and a picture is made of them: the browser's own; a test gives its own. */
-export interface KitBytes { fetch(address: string): Promise<Blob>; picture(bytes: Blob): Promise<Texture> }
+export interface KitBytes {
+  fetch(address: string): Promise<Blob>;
+  picture(bytes: Blob): Promise<Texture>;
+  /** The bitmap alone of a file's bytes, as `picture` makes it (`KitIo.again`). Absent: no closed picture can be made anew, and none is closed. */
+  unpack?(bytes: Blob): Promise<Unpacked>;
+  /** The one blank that stands in a closed bitmap's place; null where the browser makes none. Absent: none is closed. */
+  blank?(): Promise<Unpacked | null>;
+}
+/** An unpacked picture: what the browser makes of a file's bytes, four bytes a pixel, until it is closed. */
+export interface Unpacked { close(): void }
 const BROWSER: KitBytes = {
   fetch: async (address) => {
     const got = await fetch(address);
@@ -309,6 +358,9 @@ const BROWSER: KitBytes = {
   },
   // As the canvas's own loader makes a picture of a file (pixi.js, loadTextures): the bitmap as it is, its alpha multiplied in when it is sent to the card.
   picture: async (bytes) => new Texture({ source: new ImageSource({ resource: await createImageBitmap(bytes), alphaMode: 'premultiply-alpha-on-upload' }) }),
+  unpack: (bytes) => createImageBitmap(bytes),
+  // One pixel is the smallest bitmap there is; a browser with no ImageData makes none, and nothing is closed there.
+  blank: () => (typeof ImageData === 'function' ? createImageBitmap(new ImageData(1, 1)).then((made) => made, () => null) : Promise.resolve(null)),
 };
 
 /** A loader that keeps the bytes of some files, with what it has fetched and what it keeps, for a test and the ledger. */
@@ -322,10 +374,30 @@ export interface KeptIo extends KitIo { /** How many times each address was fetc
  * bytes dropped once its picture is made (it is never let go, or is fetched again if it is). Letting a picture
  * go destroys it and closes its bitmap: the unpacked picture leaves memory, the packed file stays.
  * The canvas's own `Assets.unload` drops the bytes with the picture, so it cannot do this.
+ *
+ * THE UNPACKED PICTURE OF A PICTURE HELD ON THE CARD IS LET GO (`carded`, `again`; row O1871, the lead's ruling of
+ * Dec 10, 2026, 10:57 PM MT, on floor reader 8's measure on main caf5e0f3: "169 bitmaps of the kit and the single
+ * pictures stand alive in a ride [...], none closed, 115.7 to 136.6 megabytes by window, each a second copy of
+ * pixels that are on the graphics card already"; his working pick: "no bitmap stays alive beside its texture when
+ * nothing reads it again"). In the form of the sheets' loader (src/world/sheets/load.ts, the lead's ruling of
+ * Dec 6, 2026, 9:00 PM MT): the bitmap is closed and ONE blank of one pixel stands in its place, the same for
+ * every picture, never closed (a closed bitmap sent to a card is a fault of the card, the blank is none: MEASURED
+ * there). The library reads a picture's bitmap again only when it lays the picture on a card anew: `again` gives
+ * it one, made of the file's bytes, for the card that came back after a loss (game-plan/STORES.md l.174).
+ * The blank is asked for with the first picture; until it has come, and in a browser that makes none, nothing is closed.
  */
 export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BROWSER): KeptIo {
   const held = new Map<string, Blob>();
   const made = new Map<string, Texture>();
+  // The pictures whose bitmap is closed (`carded`): the blank stands in their source.
+  const closed = new Set<string>();
+  let blank: Unpacked | null = null;
+  let blankAsked = false;
+  const askBlank = (): void => {
+    if (blankAsked || bytes.blank === undefined || bytes.unpack === undefined) return;
+    blankAsked = true;
+    void bytes.blank().then((got) => { blank = got; }, () => undefined);
+  };
   const fetched = new Map<string, number>();
   // The files on their way, each once: bytes asked for again while they come (`keep`, then `load`) are that same coming.
   const fetching = new Map<string, Promise<Blob>>();
@@ -345,8 +417,11 @@ export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BRO
   };
   return {
     load: async (address) => {
+      askBlank();
       const picture = await bytes.picture(await packedOf(address));
       made.set(address, picture);
+      // A picture made anew has a bitmap of its own.
+      closed.delete(address);
       return picture;
     },
     // THE BYTES ALONE (`Kit.bring`): a file `keep` names is fetched and kept, and no picture is made; one not named is not fetched (its bytes would be dropped).
@@ -354,12 +429,34 @@ export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BRO
     unload: (address) => {
       const picture = made.get(address);
       made.delete(address);
+      // A closed picture holds the blank, which is every closed picture's: it is never closed.
+      const shut = closed.delete(address);
       if (picture !== undefined && !picture.destroyed) {
         const bitmap = picture.source.resource as { close?: () => void } | null;
         picture.destroy(true);
-        bitmap?.close?.();
+        if (!shut && bitmap !== blank) bitmap?.close?.();
       }
       return Promise.resolve();
+    },
+    carded: (address) => {
+      const picture = made.get(address);
+      if (picture === undefined || picture.destroyed || blank === null || closed.has(address)) return false;
+      const bitmap = picture.source.resource as Partial<Unpacked> | null;
+      if (bitmap === null || bitmap === blank || typeof bitmap.close !== 'function') return false;
+      picture.source.resource = blank;
+      closed.add(address);
+      bitmap.close();
+      return true;
+    },
+    again: async (address) => {
+      const picture = made.get(address);
+      if (picture === undefined || picture.destroyed || !closed.has(address) || bytes.unpack === undefined) return false;
+      const bitmap = await bytes.unpack(await packedOf(address));
+      // Let go, loaded anew or given a bitmap by another asking while this one came: this bitmap is no one's.
+      if (made.get(address) !== picture || picture.destroyed || !closed.has(address)) { bitmap.close(); return false; }
+      closed.delete(address);
+      picture.source.resource = bitmap;
+      return true;
     },
     fetched: () => fetched,
     kept: () => new Map([...held].map(([address, packed]) => [address, packed.size])),
@@ -657,6 +754,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // THE RIDE'S PICTURES ON THE CARD (`Kit.card`): the page's call, and each picture the ride told holds there with the library's word of it as it was.
   let toCard: ((picture: Texture) => void) | null = null;
   const onCard = new Map<Texture, boolean>();
+  // THE BITMAPS CLOSED (`Kit.card` with `closes`, O1871): the page's leave, and each picture closed with the library's word of it as it was before the kit first held it on the card.
+  let closes = false;
+  const shut = new Map<Texture, boolean>();
   // THE ITEM PICTURES AT THE HAND (`ITEMS_AT_THE_HAND`): the list of the ride told, what the page told as
   // coming and the painter as laid at the last picture drawn, and each single picture a hand has on the card
   // with the library's word of it as it was.
@@ -667,9 +767,38 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const handedSo: Handed = { sent: 0, most: 0, drawnFirst: 0, freed: 0 };
   const sendAll = (): void => {
     if (toCard === null) return;
-    for (const picture of [...onCard.keys(), ...[...shown.values()].map((held) => held.picture)]) {
-      try { toCard(picture); } catch { /* the library lays it in the frame that first draws it */ }
+    const names = new Map([...textures].map(([address, picture]) => [picture, address] as const));
+    for (const [picture, was] of onCard) {
+      let lies = true;
+      try { toCard(picture); } catch { lies = false; /* the library lays it in the frame that first draws it */ }
+      // It lies on the card and is held there: its bitmap is a second copy nothing reads again (O1871). One that was not sent keeps its bitmap: the library lays it from that.
+      const address = names.get(picture);
+      if (lies && closes && address !== undefined && !shut.has(picture) && io?.carded?.(address) === true) shut.set(picture, was);
     }
+    for (const held of shown.values()) {
+      try { toCard(held.picture); } catch { /* the library lays it in the frame that first draws it */ }
+    }
+  };
+  const again = (): Promise<void> => {
+    // After the telling that stands, so that no picture is let go under it.
+    last = last.catch(() => undefined).then(async () => {
+      const from = io;
+      if (from === null || from.again === undefined) return;
+      await Promise.all([...textures].filter(([, picture]) => shut.has(picture) && !picture.destroyed).map(([address, picture]) => from.again!(address).then((has) => {
+        if (!has || picture.destroyed || textures.get(address) !== picture) return;
+        const was = shut.get(picture) ?? true;
+        shut.delete(picture);
+        // The library's own word for a picture changed by another hand: a card that holds its empty copy takes it anew.
+        picture.source.update();
+        let lies = toCard !== null;
+        try { toCard?.(picture); } catch { lies = false; }
+        if (lies && closes && from.carded?.(address) === true) { shut.set(picture, was); return; }
+        // Not closed anew: it has its bitmap, and is the library's to let go again unless a ride holds it on the card.
+        if (!onCard.has(picture)) picture.source.autoGarbageCollect = was;
+      }).then(undefined, () => undefined)));
+    });
+    // It never fails: a picture that did not come stays as it was, and the page goes on.
+    return last.then(undefined, () => undefined);
   };
   /** A single picture of the list is held on the card for a hand, the library's word of it kept; false where the kit has it not. */
   const keep = (address: string): boolean => {
@@ -704,7 +833,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     for (const [address, held] of [...shown]) {
       if (told.has(address) || laidLast.has(address)) continue;
       shown.delete(address);
-      if (!held.picture.destroyed) { held.picture.source.autoGarbageCollect = held.was; held.picture.source.unload(); }
+      // (A picture whose bitmap is closed stays on the card: nothing could lay it there again.)
+      if (!held.picture.destroyed && !shut.has(held.picture)) { held.picture.source.autoGarbageCollect = held.was; held.picture.source.unload(); }
       handedSo.freed += 1;
     }
   };
@@ -764,10 +894,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
       if (stays) await letGo();
       // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
-      for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
+      // But a picture whose bitmap is closed (`Kit.card` with `closes`) stays on the card while the kit holds it: nothing could lay it there again.
+      for (const [picture, was] of onCard) if (!picture.destroyed && !shut.has(picture)) picture.source.autoGarbageCollect = was;
       onCard.clear();
+      for (const picture of [...shut.keys()]) if (picture.destroyed) shut.delete(picture);
       // So is what a hand held there (`ITEMS_AT_THE_HAND`); a ride left takes with it what it was told and what it laid.
-      for (const held of shown.values()) if (!held.picture.destroyed) held.picture.source.autoGarbageCollect = held.was;
+      for (const held of shown.values()) if (!held.picture.destroyed && !shut.has(held.picture)) held.picture.source.autoGarbageCollect = held.was;
       const near = new Set(left ? [] : [...toCome, ...laidLast, ...shown.keys()]);
       shown.clear();
       if (left) { toCome = []; laidLast = new Set(); }
@@ -786,7 +918,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
           // showing (a screen of over behind a pause was closed): what was told or laid last. The rest go at their hand.
           } else if (single && atHand && list !== null && list.has(address) && near.has(address)) keep(address);
           // The card's copy of what a going ride never draws (`CARD_FREED_AT_RIDE`): the picture stays the kit's.
-          else if (frees) texture.source.unload();
+          else if (frees && !shut.has(texture)) texture.source.unload();
         }
         sendAll();
       }
@@ -808,12 +940,13 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     wanted.set(address, load(io, address));
   };
   const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
-  const card = (send: (picture: Texture) => void): void => {
+  const card = (send: (picture: Texture) => void, leave = false): void => {
     toCard = send;
+    closes = leave;
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, again, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**

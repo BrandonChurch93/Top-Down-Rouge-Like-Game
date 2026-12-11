@@ -2212,7 +2212,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // door of each sheet sent, the driven drive never (the lead's ruling of Dec 6, 2026, 9:51 PM MT: its bitmaps
     // stay, and a recording is the same whether or not its card was lost).
     world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); }, !driven);
-    kit.card?.((picture) => { stage?.renderer.texture.initSource(picture.source); }); // and each picture of the kit a ride can show, at the ride's telling (src/ui/paint.ts `Kit.card`)
+    kit.card?.((picture) => { stage?.renderer.texture.initSource(picture.source); }, !driven); // and each picture of the kit a ride can show, at the ride's telling; the played game lets the kit close the bitmap of each one sent, the driven drive never, as above (src/ui/paint.ts `Kit.card`, O1871)
     // A lost drawing context (exact-rules l.195, I6: "handled the same way: it is noticed, the game pauses, the
     // pictures load again and the run goes on from the pause"): the held input goes, the ride is paused and
     // saved as for a page out of sight, and nothing steps until a press after the context is back
@@ -2227,7 +2227,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // PICK (the order says "Resume is held"; exact-rules l.195 names no look for it): held as every press is
         // while the card is gone (`core.pressed` false: the press is dropped), and no new look is drawn for the
         // control; the screen over the world is drawn as it stands. Easiest to undo: this one line.
-        if (event !== 'lost') { void world.back().then((newest) => { if (newest) core.contextBack(); }); return; }
+        if (event !== 'lost') { void Promise.all([world.back(), kit.again?.()]).then(([newest]) => { if (newest) core.contextBack(); }); return; } // the kit's closed pictures are made anew of their files beside the sheets (src/ui/paint.ts `Kit.again`, O1871), both answered before the hold ends
         world.lost();
         letGo();
         const paused = core.contextLost();

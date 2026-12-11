@@ -245,7 +245,8 @@ describe('O1871: no bitmap of the kit stays alive beside its texture when nothin
     down = false;
     sent.length = 0;
     await again(kit);
-    expect(sorted(sent)).toEqual(RIDES);
+    // A return is a new card: every closed picture is made anew for it, the one that came before as well.
+    expect(sorted(sent)).toEqual([...RIDES, ONE].sort());
     expect(alive()).toEqual([]);
   });
 
