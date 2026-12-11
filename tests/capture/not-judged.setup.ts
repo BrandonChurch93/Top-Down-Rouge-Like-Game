@@ -17,20 +17,24 @@
 // for the file. On the MANIFEST's own data it does nothing but the reading, and lays no watch.
 //
 // Which test files, where the data is turned:
-//   (1) a file of the keeper's own list of those that read a stored ride, read anew from the tree
-//       (tools/lib/quarters.mjs, rideTests), FROM ITS FIRST READING OF A FILE OF A STORED RIDE ON. The list
-//       tells a file by its text (it names a ride's folder or a helper that reads one), and MEASURED Dec 10,
-//       2026, 10:05 to 10:45 PM MT on the MANIFEST's data with a watch on Node's file readers: of its 62
-//       files of other owners 38 read a file of a stored ride and 24 read none. The lead's cap67, (3): "a
-//       test file that reads no stored ride is not skipped by it". So the reading itself is watched: a ride
-//       read before the cases (most read theirs there) skips them all; a ride read in a case skips that
-//       case at the reading, and the cases after it;
+//   (1) ANY test file, FROM ITS FIRST READING OF A FILE OF A STORED RIDE ON (a file under replays/, judged/
+//       or src/world/bodies/dev/rides/). The reading itself is watched: a ride read before the cases (most
+//       read theirs there) skips them all; a ride read in a case skips that case at the reading, and the
+//       cases after it. No list is asked. Why: the lead's cap67, (2) "every test that plays a stored ride
+//       says NOT JUDGED and none goes red" and (3) "a test file that reads no stored ride is not skipped by
+//       it". The keeper's list of the ride tests (tools/lib/quarters.mjs, rideTests) tells a file by its
+//       text, and MEASURED on both sides: Dec 10, 2026, 10:05 to 10:45 PM MT, on the MANIFEST's data with a
+//       watch on Node's file readers, of its 62 files of other owners 38 read a file of a stored ride and
+//       24 read none; Dec 11, 2026, 1:18 to 3:36 AM MT, on a turned disk, tests/ui/hand-pictures-played.test.ts,
+//       of no list, plays the rides of `replays` and went red. What it costs: a test that reads a ride's
+//       file and plays none (one that walks the tree and reads every file's text) is skipped from that
+//       reading on as well, where the data is turned;
 //   (2) a file that loads this one by the line above, by which its owner says that it plays a ride, read or
 //       not. Why: MEASURED Dec 10, 2026, 6:32 PM MT on main caf5e0f3 with the start of the field's view
 //       turned: five files of tests/capture that are not of the keeper's list ride and then play their ride
 //       through tools/lib/replay-run.mjs or a command (barrier-rides, fall-press, judged-jobs, rates, road),
 //       and went red on the lib's refusal;
-//   and no other: a file that is neither is run as ever, whatever it reads.
+//   and no other: a file that has read no stored ride and loads no line is run as ever.
 //
 // What it does not do: a hook a file runs before all its cases (beforeAll) is still run, on the data as it
 // lies, so a hook that plays a ride asks NOT_JUDGED_WHY first (tests/capture/road.test.ts). A ride that
@@ -43,7 +47,6 @@ import { relative, sep } from 'node:path';
 import { afterEach, beforeEach, type TestContext } from 'vitest';
 import { ROOT } from '../../tools/lib.mjs';
 import { NOT_JUDGED_SETUP_FILE, NOT_JUDGED_SETUP_READ, dataOnDisk, notJudgedWhy, watchRides } from '../../tools/lib/judged-data.mjs';
-import { rideTests } from '../../tools/lib/quarters.mjs';
 
 /** This file, from the repo's top, and the line by which a test file of this folder loads it. */
 export const NOT_JUDGED_SETUP = NOT_JUDGED_SETUP_FILE;
@@ -51,16 +54,14 @@ export const NOT_JUDGED_IMPORT = "import './not-judged.setup';";
 
 /**
  * Why a case of a test file is not judged, or null where it is: the reason the data on disk gives (null
- * where it is the MANIFEST's), for a file that loads this one by its own line, for a file of the list of
- * those that read a stored ride once it has read a file of one, and for no other.
- * @param file the test file, from the repo's top
+ * where it is the MANIFEST's), for a file that loads this one by its own line, for any file once it has
+ * read a file of a stored ride, and for no other.
  * @param why what the data on disk says (notJudgedWhy)
- * @param rides the test files that read a stored ride, from the repo's top
  * @param loads true where the test file loads this file by the line of its own
  * @param read true where a file of a stored ride was read since the test file was begun
  */
-export function notJudgedHere(file: string, why: string | null, rides: readonly string[], loads: boolean, read: boolean): string | null {
-  return why !== null && (loads || (read && rides.includes(file))) ? why : null;
+export function notJudgedHere(why: string | null, loads: boolean, read: boolean): string | null {
+  return why !== null && (loads || read) ? why : null;
 }
 
 /** True for the text of a test file that loads this file by the line of its own. */
@@ -74,8 +75,6 @@ export function loadsTheSetup(text: string): boolean {
  */
 export const NOT_JUDGED_WHY: string | null = notJudgedWhy(dataOnDisk());
 const why = NOT_JUDGED_WHY;
-/** The files that read a stored ride: read only where the data is turned, since the reading walks every test. */
-const rides: readonly string[] = why === null ? [] : rideTests(ROOT);
 /** The mark that this file was read before the cases of the test file at hand (tests/capture/setup-for-all.test.ts asks it). */
 (globalThis as Record<symbol, unknown>)[NOT_JUDGED_SETUP_READ] = true;
 /** The test files the reason has been printed for. */
@@ -87,7 +86,7 @@ const say = (file: string, reason: string): void => {
 };
 /** True once a file of a stored ride was read in this process, which is one test file's. */
 let read = false;
-/** The case that runs now, where it is a case of a file of the list that has read no stored ride yet. */
+/** The case that runs now, where its file has read no stored ride yet and loads no line of this file. */
 let watched: { ctx: TestContext; file: string } | null = null;
 
 if (why !== null) {
@@ -110,9 +109,9 @@ beforeEach((ctx) => {
   if (why === null) return;
   const path = ctx.task.file.filepath;
   const file = relative(ROOT, path).split(sep).join('/');
-  const reason = notJudgedHere(file, why, rides, loadsTheSetup(readFileSync(path, 'utf8')), read);
+  const reason = notJudgedHere(why, loadsTheSetup(readFileSync(path, 'utf8')), read);
   if (reason === null) {
-    watched = rides.includes(file) ? { ctx, file } : null;
+    watched = { ctx, file };
     return;
   }
   say(file, reason);

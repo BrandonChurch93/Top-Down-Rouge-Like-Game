@@ -216,21 +216,21 @@ describe('the test files that play a ride', () => {
   /** True for a test file that names the code a ride is played through, by the file's name from the repo's top. */
   const namesThePlaying = (file: string): boolean => PLAYS_A_RIDE.some((code) => text(file).includes(code));
 
-  it('are skipped by the setup where the data is turned, by their reason: a file of the keeper\'s list once it has read a file of a stored ride, a file that loads the setup, and no other, and none on the MANIFEST\'s data', () => {
+  it('are skipped by the setup where the data is turned, by their reason: a file that loads the setup, any file once it has read a file of a stored ride, and no other, and none on the MANIFEST\'s data', () => {
     const why = `${NOT_JUDGED}: a reason`;
     expect(rides.length).toBeGreaterThan(0);
-    // The lead's cap67, (3): "a test file that reads no stored ride is not skipped by it". The keeper's list
-    // tells a file by its text; MEASURED Dec 10, 2026, 10:05 to 10:45 PM MT on the MANIFEST's data: of its 62
-    // files of other owners, 24 read no file of a stored ride. So a file of the list is skipped from its
-    // first reading of one on, and before it is run as ever.
-    for (const file of rides) expect(notJudgedHere(file, why, rides, false, true)).toBe(why);
-    for (const file of rides) expect(notJudgedHere(file, why, rides, false, false), file).toBeNull();
-    for (const file of rides) expect(notJudgedHere(file, null, rides, true, true)).toBeNull();
+    // The lead's cap67, (2) and (3): "on a turned disk every test that plays a stored ride says NOT JUDGED
+    // and none goes red", "a test file that reads no stored ride is not skipped by it". No list tells the
+    // files that play one: the keeper's list tells a file by its text and MEASURED Dec 10 and 11, 2026, it
+    // names 24 files of other owners that read no ride and misses tests/ui/hand-pictures-played.test.ts,
+    // which plays the rides of `replays` and went red on a turned disk. So the reading alone decides.
+    expect(notJudgedHere(why, false, true)).toBe(why);
+    expect(notJudgedHere(why, false, false)).toBeNull();
     // A file that loads the setup by its own line says by it that it plays a ride: skipped, read or not.
-    expect(notJudgedHere('tests/of-no-list.test.ts', why, rides, true, false)).toBe(why);
-    // A file that is neither: never, whatever it reads (a test that walks the whole repo reads the rides too).
-    expect(notJudgedHere('tests/of-no-list.test.ts', why, rides, false, false)).toBeNull();
-    expect(notJudgedHere('tests/of-no-list.test.ts', why, rides, false, true)).toBeNull();
+    expect(notJudgedHere(why, true, false)).toBe(why);
+    expect(notJudgedHere(why, true, true)).toBe(why);
+    // On the MANIFEST's data: never.
+    for (const loads of [false, true]) for (const read of [false, true]) expect(notJudgedHere(null, loads, read)).toBeNull();
     expect(loadsTheSetup(`import { it } from 'vitest';\n${NOT_JUDGED_IMPORT}\nit('rides', () => {});`)).toBe(true);
     expect(loadsTheSetup(`// ${NOT_JUDGED_IMPORT}\nit('rides', () => {});`)).toBe(false);
     expect(NOT_JUDGED_WHY).toBeNull();
@@ -288,26 +288,25 @@ describe('the test files that play a ride', () => {
   it('are, over the whole tree, the only files the setup skips where the data is turned, now that the runner reads it before every test file; and none is skipped on the MANIFEST\'s data', () => {
     // The lead's cap67 of Dec 10, 2026, 9:59 PM MT, (1) and (3): "on the data of the MANIFEST the setup skips
     // nothing", "a test file that reads no stored ride is not skipped by it". Every test file of the tree is
-    // asked as the setup asks it before a case: by its place in the keeper's list and by its own text.
+    // asked as the setup asks it before a case: by its own text and by what it has read.
     const why = `${NOT_JUDGED}: a reason`;
     const all = readdirSync(at(TESTS), { recursive: true, encoding: 'utf8' }).filter((name) => name.endsWith(TEST_FILE)).map((name) => `${TESTS}/${name.split('\\').join('/')}`).sort();
     expect(all.length).toBeGreaterThan(folder.length);
-    for (const file of rides) expect(all, file).toContain(file);
     const loads = all.filter((file) => loadsTheSetup(text(file)));
-    // With a stored ride read by every file: the keeper's list and the files that load the setup, no other.
-    const skipped = all.filter((file) => notJudgedHere(file, why, rides, loadsTheSetup(text(file)), true) !== null);
-    expect(skipped).toEqual([...new Set([...rides, ...loads])].sort());
-    // With none read by any: the files that load the setup alone.
-    expect(all.filter((file) => notJudgedHere(file, why, rides, loadsTheSetup(text(file)), false) !== null)).toEqual(loads);
-    // A file that loads the setup by its own line is a file of this folder: no other owner's file is skipped for that.
+    // With no stored ride read by any: the files that load the setup alone, and they are of this folder.
+    expect(all.filter((file) => notJudgedHere(why, loadsTheSetup(text(file)), false) !== null)).toEqual(loads);
     expect(loads.filter((file) => !folder.includes(file))).toEqual([]);
-    // Every other test file of the tree is run as ever on a turned disk.
-    const run = all.filter((file) => !skipped.includes(file));
-    expect(run.length).toBe(all.length - skipped.length);
-    expect(run.length).toBeGreaterThan(skipped.length);
-    for (const file of run) expect(rides.includes(file) || loadsTheSetup(text(file)), file).toBe(false);
-    // On the MANIFEST's data: no file of the tree, whatever it loads.
-    expect(all.filter((file) => notJudgedHere(file, null, rides, loadsTheSetup(text(file)), true) !== null)).toEqual([]);
+    expect(all.length).toBeGreaterThan(loads.length);
+    // With a stored ride read: whichever file read it, of the keeper's list or of none.
+    expect(all.filter((file) => notJudgedHere(why, loadsTheSetup(text(file)), true) !== null)).toEqual(all);
+    // The setup asks no list (the scaffold builder's bound (4), Dec 11, 2026, 12:09 AM MT, "the setup reads
+    // src/data and nothing else"): on the MANIFEST's data it reads the data alone; where the data is turned it
+    // reads the text of the test file at hand as well, for the line, and walks no folder.
+    const imports = text(NOT_JUDGED_SETUP).split('\n').filter((line) => line.startsWith('import '));
+    expect(imports.length).toBeGreaterThan(0);
+    expect(imports.filter((line) => line.includes('quarters') || line.includes('rideTests'))).toEqual([]);
+    // On the MANIFEST's data: no file of the tree, whatever it loads or reads.
+    expect(all.filter((file) => notJudgedHere(null, loadsTheSetup(text(file)), true) !== null)).toEqual([]);
   });
 
   it('load the setup by one line of their own, every one of this folder that is of the keeper\'s list or names the code a ride is played through', () => {
