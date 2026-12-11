@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadData, recordText } from './helpers.mjs';
-import { readEliteNames, EliteNameError } from '../lib/elitenames.mjs';
+import { readEliteNames, EliteNameError, PARTS } from '../lib/elitenames.mjs';
 
 const allViews = loadData('views.json'), view = allViews.eliteNames, prov = loadData('provenance/views.json').eliteNames;
 const enemyCards = loadData('enemy-cards.json'), enemyProv = loadData('provenance/enemy-cards.json'), rosters = loadData('rosters.json');
@@ -78,4 +78,43 @@ test('elite names: a card of the file that lists bodies in brackets and has no r
   const other = enemyCards.cards.find((c) => c.file === file && c.heading !== card && c.fields[fieldName]);
   const cards = { ...enemyCards, cards: enemyCards.cards.map((c) => (c === other ? { ...c, fields: { ...c.fields, [fieldName]: { ...c.fields[fieldName], raw: `${c.fields[fieldName].raw} (${list.join(', ')})` } } } : c)) };
   fails(whereText, /lists bodies in brackets .* and no row .* reads them/, { cards });
+});
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026): each case below goes
+// red when its line of the reader is changed. No name of the game is typed: every one is read from the made data.
+test('elite names: the edges of a row (an empty card or key, a read with no pattern closed, an empty pattern, no field before the mark)', () => {
+  const [card, key, read] = first, fieldName = read.slice(0, read.indexOf('/'));
+  fails(row(['', key, read]), /three columns are needed/);
+  fails(row([card, '', read]), /three columns are needed/);
+  fails(row([card, key, read.slice(0, -1)]), /is no read by a pattern/);
+  fails(row([card, key, `${fieldName}//`]), /is no read by a pattern/);
+  fails(row([card, key, read.slice(read.indexOf('/'))]), /is no read by a pattern/);
+});
+
+test('elite names: the card may be the first of the cards; a card that stands twice in the file is named; a heading that opens with the parting words still gives its caster', () => {
+  const [card] = first;
+  const i = enemyCards.cards.findIndex((c) => c.heading === card && c.file === file);
+  const moved = (list) => [list[i], ...list.slice(0, i), ...list.slice(i + 1)];
+  const firstCards = { ...enemyCards, cards: moved(enemyCards.cards) }, firstProv = { ...enemyProv, cards: moved(enemyProv.cards) };
+  const m = readEliteNames(firstCards, firstProv, file, rosters, allViews.rosterChildren, { path: wherePath, text: whereText });
+  assert.deepEqual({ order: m.order, names: m.names, cards: m.cards }, view);
+  assert.deepEqual(m.provenance, prov.cards);
+  fails(whereText, /holds the card .* twice/, { cards: { ...enemyCards, cards: [...enemyCards.cards, enemyCards.cards[i]] } });
+  const caster = view.cards[card].caster, bare = `, ${caster}`;
+  const renamed = { ...enemyCards, cards: enemyCards.cards.map((c, j) => (j === i ? { ...c, heading: bare } : c)) };
+  const read = made(whereText.replace(`${card}\t`, `${bare}\t`), { cards: renamed });
+  assert.equal(read.cards[bare].caster, caster);
+  assert.deepEqual(read.cards[bare].lists, view.cards[card].lists);
+});
+
+test('elite names: brackets that need no row (a card of another file, one name alone, a name beside words that are no body) do not stop the build', () => {
+  const [card, key, read] = first, fieldName = read.slice(0, read.indexOf('/'));
+  const list = view.cards[card].lists[key];
+  const other = enemyCards.cards.find((c) => c.file === file && c.heading !== card && c.fields[fieldName]);
+  const withWords = (words, over = {}) => ({ cards: { ...enemyCards, cards: enemyCards.cards.map((c) => (c === other ? { ...c, ...over, fields: { ...c.fields, [fieldName]: { ...c.fields[fieldName], raw: `${c.fields[fieldName].raw} (${words})` } } } : c)) } });
+  const same = (over) => assert.deepEqual(made(whereText, over).cards, view.cards);
+  const elsewhere = enemyCards.cards.find((c) => c.file !== file).file;
+  same(withWords(list.join(PARTS), { file: elsewhere }));
+  same(withWords(list[0]));
+  same(withWords(`${list[0]}${PARTS}${wherePath}`));
 });

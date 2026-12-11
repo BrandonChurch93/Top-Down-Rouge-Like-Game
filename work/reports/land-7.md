@@ -3,6 +3,32 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 31: THE LINE CARRIES THE SOUND'S SECOND HEAD OF SOUND 51 (O2680), A JOIN AND A MOVER OF THE DATA SET BY THE DATA AGENT'S COMMITS (Dec 10, 2026; written 10:57 AM MT, the clock read)
+
+No file of tests/lands/la7 is written by this section's head. Its piece is the sound's
+(work/reports/core_math_builder.md, SOUND 51, the second of its two heads): the burrowers' loop ends at the last body
+of its kind up. Under it lie, by one merge each and with no clash, the data agent's
+942bd540b838f7b56495b1e2c51605ed40c2e379 and the weapons helper's 1344fdf272720955e8e7359602a84c2625b356fd (the lead's
+cm171, 9:50 AM MT: "No NO to your one lay"). `src/data/MANIFEST.json` MOVES, by the data agent's commits and by none
+of mine: the data set f1b4fb7e... to b82af4df728c750639d1d73b5ba5b446fe7669576eb2d392c676146e797618c6. No stored ride
+is touched by me. The order of the land ("no stored ride and no MANIFEST may move") is met by my own commits; the
+join's move is the data agent's, said in the first line of my mail.
+
+MEASURED on the tree of the cure (d807d662, tree 82130eeb), each run alone and niced, 9:29 to 9:49 AM MT: `npx tsc
+--noEmit` exit 0; `node tools/skips.mjs --check` exit 0 (149 places, 149 rows); `LA7_SAY=1 npx vitest run
+tests/lands/la7 tests/tools/skips.test.ts` exit 0, 17 files, 719 passed, 0 failed, 114.44 s; `npm run build` exit 0.
+The land's tests are green over the moved data set.
+
+THE FILE LENT (LAND-7 30): the bosses' builder named his head again at 9:42 AM MT,
+0fbaa7767536c2e7239ac8889242047f4563bfd1, "held by the lead for the round after this one"; 52 of 52 there (STATED by
+him). READ by me, not run: its commit ba0d2ca0 changes the file by 23 lines in and 8 out, on its reading alone as
+lent: the lane keeps its told shape with a word `square`, the gap of a box is the signed gap of a turned rectangle
+(past an end, beside a side, the nearer edge inside), the throw lets a box through, the head's words say the box; no
+expect is moved. Not under this head.
+
+NOT RUN: the whole npm test (the lead's rule). PICKS: none of the land's. Rows for the keeper: none of the land's from
+this section.
+
 ## LAND-7 30: THE LINE CARRIES THE SOUND'S SOUND 51 (ITS FIRST HEAD); ONE FILE OF THE LAND LENT BY NAME (Dec 10, 2026; written 9:27 AM MT, the clock read)
 
 No file of tests/lands/la7 is written by this section's head; its piece is the sound's (SOUND 51, the first of its two
