@@ -8,6 +8,24 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 8:30 PM MT, LOT 3 OF 7 OF THE READ ON THE JOIN (the landing builder's asking of 7:42 to 7:46 PM). No head of mine: nothing changed, nothing committed, no stored ride recorded. Working minutes 10726. Takes none.
+
+- ASKED: `npx vitest run --shard=3/7` on trial/t65-join afdbda1a85a53b47ba82e147de19854bdfb04c4f, alone, niced. A whole checkout does not fit this disk (said NO at 7:43 PM); run in my SPARSE worktree by his YES of 7:46 PM.
+- MEASURED: START 7:43:59 PM, END 8:24:33 PM (2,431.77 s), exit 1. Files 451: 447 passed, 4 failed, 0 skipped. Tests 7,081: 7,028 passed, 4 failed, 28 skipped, 2 todo, 19 expected fail. Dirty 0 before and after.
+- THE 4 REDS, 1 test each; run again together 8:25 to 8:29 PM: the same 4 red, 27 of 31 passed (no time-limit red).
+  1. FOR WANT OF A FOLDER: tests/world/rider/plinth-hooves.test.ts l.136 (existsSync of a sheet under assets-src/rider/proof/, in the join's tree, not in my cut).
+  2. STORED RIDE, not in his list: tests/world/floors/land1-rides-painted.test.ts l.68, "barrier: expected +0 to be 1" (replays/la1-5-all-seed-0.json).
+  3. TRUE RED: tests/ui/patience.test.ts l.145; the one file more is tests/ui/binders/g2-hand-names-made.test.ts: 2.
+  4. TRUE RED: tests/lands/la7/huntsman-snap.test.ts l.422, "expected +0 to be 1", row "seed 20261202, BAND".
+- NONE of the 4 is in my folders; none is a fault of the first ten minutes (row 4 is land 7's). tests/world/kit/ui_kit.lay.test.ts passed 46 of 46 in my cut.
+- THE 28 SKIPS: tests/world/bodies/top.test.ts 14 (l.174, l.191), tests/sim/integration/run-away.test.ts 9, run-purchases.test.ts 4, tests/sim/boss/ringspot.test.ts 1. STATED from the files' lines: the tests' own conditions, 0 for want of a folder.
+- MAILED to /root/landing_builder 8:30 PM, one mail. NOT RUN: the other six lots, tsc, build.
+- ON THE JOIN, his MEASURED of 7:45 PM: outline-judge.test.ts 25 of 25, lord-top.test.ts 6 of 6, lord-level.test.ts 7 of 7, tests/world/bodies/big green; pack.json blob 1eabf55b the same. My 4020bcf6 lies in the closed cut 6bdbadec (his word of 7:21 PM).
+- THE LIGHT'S DOOR (the floors builder, 8:08 and 8:12 PM): YES, mine, in the sixth round. His lines on 14546ede: `createLevelLight()` src/world/light/index.ts l.166, `light.setShown(true)`, `light.setMap(true)`; in src/world/bodies/dev/dev.ts after l.495 `scene.setLight?.(light)` before the draw, `scene.setLight?.(null)` for off; off by default; not before the scene's door of fe4767f0 lies on main; his stand-in (tests/world/light/dev/light.ts l.122 to 157) is not copied.
+- THE REGULARS' LEAN (the giants painter, 7:03 PM; my answer 7:11 PM): PICK: the rule stays his in src/world/bodies/big/way.ts (c87470f7); src/world/bodies/clip.ts reads `leanAt` and `wayOf` in the sixth round, a failing test of mine first; a resting top with no way and no speed keeps the whole lean; a held or dead item with no way keeps its pose's lean.
+- O2733 (the sheets builder, 7:02 PM): PICK: assets-src/body-common/proof/baked-ledger.json made anew ONCE over the ONE pack's sha, when he names it.
+- DISK: 6,277 MB free at 7:43 PM, 6,208 MB at 8:29 PM.
+
 ## Dec 10, 2026, 7:38 PM MT, ROW O1216, ITS LAST PIECE: THE FRAME'S TIME ON THE TICK OF THE THAW. 111ea031 over a4798ebe. Working minutes 10674. Takes none (ice: 3 made, 0 kept).
 
 Commits over a4798ebe: 2cac7f65 (RED test, 5 failed of 5), 69693d7c (dev.ts standInSeen; src/world/bodies/dev/ice-thaw-time.mjs), 5ab3766c (first record), f0085578 (record of 7:02 PM), ce4f6f48 (the tool's state freeFirst), 111ea031 (record anew; the test's clause).
