@@ -1,4 +1,7 @@
-// A NEW SAVE'S FIRST DEFEAT AT THE FIRST BOSS TIME PAYS FOR A RANK, ON A REAL RIDE (LR58).
+// THE RIDERS' RIDE, NOT A PLAYER'S: A NEW SAVE'S FIRST DEFEAT AT THE FIRST BOSS TIME PAYS FOR A RANK (LR58).
+// What is measured here is the ride of the rider `none` of bots/, through the rules. What a player gathers by
+// the first boss time is not measured (the lead's word of Dec 10, 2026, 11:05 PM MT: "its name saying that it
+// measures the riders ride and not a player").
 // game-plan/LEAD-RULINGS.md l.84, LR58, "The first defeat buys something": "After a first defeat on land 1
 // level 1 at or after the first boss time, the rider can afford a rank that makes the next run stronger:
 // `BALANCE.md` prices rank 1 of two or more upgrade kinds under what that defeat pays".
@@ -90,7 +93,7 @@ function ride(seed: number, fallAtBossTime: boolean): RunRecord {
   return playRun(watched, mind, { data, aliveAtS, tell: barView.teller() });
 }
 
-describe('a new save\'s first defeat at or after the first boss time pays for a rank (LR58; BALANCE.md l.113, l.742)', () => {
+describe('the riders\' ride, not a player\'s: the rider none\'s first defeat of a new save at or after the first boss time pays for a rank (LR58; BALANCE.md l.113, l.742)', () => {
   it('the start ridden is a new save\'s: the first run, no rank, no single purchase, the first level of the first land', () => {
     expect(start.firstRun).toBe(true);
     expect(start.clearedBefore).toBe(false);

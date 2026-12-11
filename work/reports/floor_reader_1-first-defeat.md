@@ -133,9 +133,10 @@ singlePrice; `src/ui/binders/store.ts`: ITEMS, stateOf, newSaveView), over `src/
   `tests/bots/first-defeat-pays.test.ts` (tests alone). It rides the rider `none` as the command does and lays
   his health at nothing, with no Revive, from the step the wave clock first stands at the first boss time (as
   `tests/app/helpers.ts`, toDefeat, ends a ride), so that the rules themselves settle the defeat; held: the
-  banked gold stands over rank 1 of two or more kinds. Run once, 5 tests: 3 pass, 2 RED at l.115, of the kind
-  of a real fault and not of a stored ride or a time limit: starting number 0 banks 71 and starting number 2
-  banks 76, the very figures reckoned above for them; starting number 4 banks over 180 and passes, and the
-  guard (starting number 20 left to itself, dead at 06:19) passes. So the reckoning above is what the rules
-  bank.
+  banked gold stands over rank 1 of two or more kinds. Run once, 5 tests: 3 pass, 2 RED at the line that is
+  l.118 of the file as it now stands (its name says since, by the lead's word of 11:05 PM MT, that it measures
+  the riders' ride and not a player's; the titles and the head alone were changed after the run), of the kind of
+  a real fault and not of a stored ride or a time limit: starting number 0 banks 71 and starting number 2 banks
+  76, the very figures reckoned above for them; starting number 4 banks over 180 and passes, and the guard
+  (starting number 20 left to itself, dead at 06:19) passes. So the reckoning above is what the rules bank.
 - The whole test list was not run; no stored ride was moved; `bots/out/` is untouched.
