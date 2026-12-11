@@ -8,6 +8,18 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 11, 2026, 9:20 AM MT, THE TWO NAMES OF RULED GO WITH THE GIANTS PAINTER'S HEAD (the lead's bod201 of 9:12 AM). Working minutes 11,494. Takes none.
+
+- RULED (bod201): body-la1-battering-rammer-tougher (gp195, Dec 11, 4:17 AM MT) and body-la1-ironclad-captain (bod193, Dec 11, 5:28 AM MT) come into RULED of tests/world/bodies/baked.test.ts by ONE commit of the giants painter on his line, in the cut of the seventh. I write nothing of it on my line. It amends bod199 for the two names alone.
+- SENT to him 9:19 AM: 11 lines in, 1 out, by his file's count (6fe1d1c8, 304 lines, the same as main 567ee9a4): after l.181 three comment lines; after l.186 one row of RULED; after l.191 a list RECORD_OWED with both names; l.253 to two lines. Files: ruled-lines-for-baked-test.txt and .py (mailed, not in the repo).
+- PICK: RECORD_OWED, not OWED. Reason: OWED is ruled and not yet baked and l.200 (his count) turns a baked part on it red; the record (assets-src/body-common/proof/baked-ledger.json) is made of a pack and cannot hold the two before the pack. A name of RECORD_OWED the record names is red, so the line goes in the sha that makes the record anew.
+- MEASURED 9:14 to 9:17 AM, tests/world/bodies/baked.test.ts alone, my tree with his two folders of 469a9d13 laid as files: as it is 1 failed, 29 passed; the names alone 1 failed, 29 passed (record 16, RULED 18); all lines 30 passed. Tree restored after: status 0 lines.
+- NOT RUN: his whole folder on his tree; tsc with the lines.
+- WITH MY LAST HEAD OVER THE SEVENTH'S PACK: the Battering Rammer's further line (src/world/bodies/index.ts l.78), tests/world/bodies/rammer-line.test.ts, the records anew, both lines off RECORD_OWED. Until then tests/world/bodies/outline-judge.test.ts is red on his head in 2 cases (named to the lead, bod202).
+- THE SIXTH: the pack is cb9f6ffeb3e4235349b3995a903fcfbc50ab7404 over the landing builder's second cut (the sheets builder, 8:53 AM): my chain f1fbd113 in, the giants painter's head out; held.test.ts and passed.test.ts green on it by his measure; peak 293,239,169 B. The true cut is f4fe64b2 (the lead). My records over the pack wait on the landing builder's word.
+- THE SEAT'S NAME: `git var GIT_AUTHOR_IDENT` and `GIT_COMMITTER_IDENT` both read Brandon Church and the noreply address (the prober's ask of 8:02 AM). No commit of mine was made at GitHub.
+- Disk 5,941 MB.
+
 ## Dec 11, 2026, 7:57 AM MT, THE SIXTH'S ORDER: MY CHAIN f1fbd113 BEFORE THE PACK, MY LAST HEAD AFTER IT (the lead's bod199 of 7:36 AM). Working minutes 11,413. Takes none.
 
 - RULED (bod199): f1fbd113b914f3cd1922e26603ce4ca50601147a goes into the landing builder's cut before the pack; my last head over the pack holds both names of RULED, the Battering Rammer's further line and the records.
