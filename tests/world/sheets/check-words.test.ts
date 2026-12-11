@@ -272,6 +272,16 @@ describe('the files of a pack', () => {
     expect([c.sheets, c.bytes]).toEqual([j.sheets.length - 1, j.sheets.slice(1).reduce((n, s) => n + s.bytes, 0)]);
   });
 
+  it('a sheet that is not the file the JSON names, of the same length and the same head, is a fault by its sha256', () => {
+    const s = packJson().sheets[0]!;
+    const bytes = Buffer.from(readFileSync(join(OUT, PACK, s.file)));
+    bytes[bytes.length - 1] = bytes[bytes.length - 1]! ^ 1;
+    writeFileSync(join(OUT, PACK, s.file), bytes);
+    const c = check();
+    expect(c.faults).toEqual([`${DIR}/${s.file} is not the file pack.json names (sha256 differs)`]);
+    expect(c.bytes).toBe(packJson().sheets.reduce((n, t) => n + t.bytes, 0));
+  });
+
   it('a sheet whose size is not the JSON\'s: both sizes are said', () => {
     const j = tamper((j) => { j.sheets[0]!.width += 1; j.sheets[1]!.height += 2; });
     const [a, b] = j.sheets as [Sheet, Sheet];
@@ -388,6 +398,9 @@ describe('the size of a WebP, read from its head', () => {
     wrong.push(['nostart.webp', noStart]);
     const noMark = head('VP8L'); noMark.writeUInt32LE(((W - 1) | ((H - 1) << 14)) >>> 0, 21);
     wrong.push(['nomark.webp', noMark]);
+    // the lossless mark and the lossless size under another kind's name: the kind is asked, not the mark alone
+    const marked = head('VP8Q'); marked[20] = 0x2f; marked.writeUInt32LE(((W - 1) | ((H - 1) << 14)) >>> 0, 21);
+    wrong.push(['marked.webp', marked]);
     for (const [file, bytes] of wrong) {
       sheetOf(file, bytes);
       expect(check().faults, file).toEqual([`${DIR}/${file} is no WebP this check can read`]);

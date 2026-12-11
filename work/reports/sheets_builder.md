@@ -12,6 +12,30 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE COUNTED PASS: THE WORDS OF THE CHECK, 31 CLAUSES AND FOUR CURES (`tests/world/sheets/check-words.test.ts`, `pipeline/art/pack.mjs`), Dec 10, 2026, 5:13 PM MT
+
+Twelfth piece of the pass: `checkAll`, `mine`, `foreign` and `dimensions` (the size of a sheet read from its head). On the game's tree the check walks one road, the whole one; the test makes a tree of its own (the game's `config/showcase.json` and settings copied, the two parts of `pipeline/art/test-part` as its sources, one of them given an original), packs it as PNG, and spoils one thing a clause. No number of the game is typed: every figure is the pack's own or the test's.
+
+CURED (each MEASURED red first, 4 of 30 at the red commit):
+1. A `held.json` that is refused was said once by the check and once more by every part read (three faults of one word on a tree of two parts). Now a word a part brings that the check already holds is not said again.
+2. `foreign` said another script's folder by the GAME's path whatever tree was asked: on a scratch tree the path read `../../tmp/...`. It now takes the tree's root (`root = ROOT`, so the two callers of before stand), and `checkAll` hands it its own.
+3. A `pack.json` that holds a packer and nothing else threw a TypeError (`sources`, `frames`, `sheets` not there). Now each is read as empty, and the check names what the pack lacks: each source, each frame, each file "not named by pack.json".
+4. A sheet whose head is no WebP the check can read was named by its bare file (`test-0.webp is no WebP ...`), the one fault of the check with no folder. Now `<folder>/<file>`, as every other.
+
+No line of `pack.mjs` above l.728 was added or taken (820 lines before and after; the cures are folded into the lines that stood). No figure of the game moves: MEASURED `pack --check` 85 parts, 6 packs, 65 sheets, 3,247 frames, 62,727,726 bytes whole; items 56 pictures 3,474,018 bytes whole; menus 2 pictures 879,436 bytes whole.
+
+THE CLAUSES (31): the whole pass and its counts, each source read once; the rows passed by (a folder not there, one with no part.json, asked of the tree's own `assets-src` alone; the note with the row's why; a refused `held.json`; a part's own faults; no folder of sources); the folders of the packs (an old pack of this packer, another script's by three roads, a part that names another script's folder, a pack not there or empty, the list of the packs); the JSON against the manifests (another packer, sources and originals missing or left over, an original changed, frames missing or left over, what is held back, a JSON of a packer alone); the files (a sheet not there, not the file named by its sha256, of another size, over the packer's side and at it, at the file limit of the config and one byte under, a frame outside its sheet by each side); the head of a WebP (lossless, lossy, with a canvas, and four that are none of the three).
+
+DOES IT BITE: 98 changes of the source, one at a time, each taken back (`cmp` same after). MEASURED: 96 failed the 30 clauses; the two that passed (the sha256 of a sheet not asked; any kind with the lossless mark read as lossless) each got a clause, and the four run again over the 31 all fail. The other 94 were not run again over the 31 (a clause more cannot make them pass).
+
+MEASURED on this tree: the set (check-words, pack-sums, part-words, pack, held, passed, close, pack-command, tests/tools) 49 files, 887 passed, 0 failed; tsc exit 0 (run after the last edit). NOT RUN: the whole `npm test`, the build, the sheets' folder with its proofs written out, `npm run marks`. A hand-in carries them.
+
+HEARD AND NOTED, nothing done (no answer owed either):
+- The floors' builder, 5:12 PM: from his 2cc0d6286631df5a98bb2984f1779e8c3dc0e9c8 on (head 1136c60cdabf68a382360e100c75b0a5269addc0, not in the landing's cut) the 35 paving pieces of `assets-src/floor-la1` are cut again with soft ends and `src/world/floors/frames.json` with them; over those sources land 1 wants one cut (his STATED: `npm run art` exit 0, 11 min; la1-0.webp, la1-2.webp and pack.json move). PICK: it rides in the ONE pack by the same rule as his six sources of 56612ec5: only if the main packed over holds them; the check itself says so (`the source ... has changed since the pack`), so no pack of mine can pass it by unseen.
+- G2 (screens helper 2), 5:11 PM: his 58cce96d745be9e4d732624d2b4036254587253d (not landed) moves `src/ui/layouts` (twelve copies composed anew, `notApproved` in `src/ui/layouts/CARRY.json`). My boot-mark tests and the bitmaps check read the layouts; they are measured at the merge that brings it, not before.
+
+LEFT OF THE PASS: the build's uncovered roads of `pack.mjs` (anchorOf with a pair, a wholly clear picture, the two warnings, `sizesOfOthers`, the throw of `buildPart`, a lossy WebP, a frame alone over the side, `writeAll`); the writer's half of `lib/png.mjs`; two lines of `levels.ts`; `named`.
+
 ## THE COUNTED PASS: THE SMALL SUMS OF THE PACK, 13 CLAUSES AND TWO CURES (`tests/world/sheets/pack-sums.test.ts`, `pipeline/art/pack.mjs`), Dec 10, 2026, 4:58 PM MT
 
 Eleventh piece of the pass: `sharpest`, `closeView`, `startOf`, `cutOf` and `sharedGroupsOf`. The game's tree walks each by one road (its four windows lie inside the two aspects, its start is above 0, its table is well written); the test walks the others on a tree it makes (its own windows, area, aspects, start and table; no number of the game typed).

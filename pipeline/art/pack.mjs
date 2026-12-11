@@ -581,11 +581,11 @@ export function mine(dir) {
 }
 
 /** No pack may take the name of another script's folder. */
-export function foreign(out, names) {
+export function foreign(out, names, root = ROOT) {
   const faults = [];
   for (const name of names) {
     const dir = join(out, name);
-    if (existsSync(dir) && statSync(dir).isDirectory() && !mine(dir) && readdirSync(dir).length) faults.push(`${posix(relative(ROOT, dir))} is another script's folder (no pack.json of this packer): no part may name the pack "${name}"`);
+    if (existsSync(dir) && statSync(dir).isDirectory() && !mine(dir) && readdirSync(dir).length) faults.push(`${posix(relative(root, dir))} is another script's folder (no pack.json of this packer): no part may name the pack "${name}"`);
   }
   return faults;
 }
@@ -640,7 +640,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     }
     if (!existsSync(join(d, 'part.json'))) { notes.push(`${posix(relative(root, d))}: the folder holds no part.json, so the pack takes nothing from it`); continue; }
     const r = readPart(d, root);
-    faults.push(...r.faults);
+    faults.push(...r.faults.filter((f) => !faults.includes(f)));
     if (r.part) parts.push(r.part);
   }
   const want = new Map();
@@ -652,7 +652,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     if (mine(join(out, name))) faults.push(`${rel(join(out, name))}: no part goes to this pack any more; run npm run art`);
     else notes.push(`${rel(join(out, name))}: it holds no pack.json of this packer, so it is another script's and the check leaves it alone`);
   }
-  faults.push(...foreign(out, want.keys()));
+  faults.push(...foreign(out, want.keys(), root));
   if (list !== null && (!existsSync(list) || readFileSync(list, 'utf8') !== listText(want.keys()))) faults.push(`${rel(list)} does not name the packs of ${rel(out)} (${[...want.keys()].sort().join(', ') || 'none'}); run npm run art`);
   let sheets = 0, frames = 0, bytes = 0;
   // What the check reads of assets-src/: each file ONCE, its hash kept by its path (an original stands behind
@@ -673,7 +673,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
   for (const [name, list] of [...want].sort()) {
     const dir = join(out, name);
     if (!mine(dir)) { if (!existsSync(dir) || !readdirSync(dir).length) faults.push(`${rel(dir)}/pack.json is not there; run npm run art`); continue; }
-    const json = JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8'));
+    const json = JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8')); json.sources ??= {}; json.frames ??= {}; json.sheets ??= [];
     if (json.packer !== PACKER) faults.push(`${rel(dir)}/pack.json was made by packer ${json.packer}, this is ${PACKER}; run npm run art`);
     // the sources: each one named by a manifest stands in the JSON with its hash of now, and no other
     const now = {};
@@ -712,7 +712,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
       sheets++; bytes += b.length;
       if (sha256(b) !== s.sha256) faults.push(`${rel(path)} is not the file pack.json names (sha256 differs)`);
       let w = s.width, h = s.height;
-      try { [w, h] = dimensions(b, s.file); } catch (e) { faults.push(e.message); }
+      try { [w, h] = dimensions(b, rel(path)); } catch (e) { faults.push(e.message); }
       if (w !== s.width || h !== s.height) faults.push(`${rel(path)} is ${w} by ${h}; pack.json says ${s.width} by ${s.height}`);
       if (w > MAX_SIDE || h > MAX_SIDE) faults.push(`${rel(path)} is ${w} by ${h}, over ${MAX_SIDE} a side`);
       if (b.length >= maxBytes) faults.push(`${rel(path)} is ${b.length} bytes, the limit of ${maxBytes} or more`);
