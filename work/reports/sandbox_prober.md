@@ -2,6 +2,83 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 1:34 AM (clock read) MT: THE THIRD SCREENS HELPER'S SEAT CUT BY TWENTY LINES (1,651 -> 7,525 MB, THE PROOF GREEN; pr69 (2) DONE); THE SETTINGS COUNT AT 40 OF 41 SEATS; FLOOR READER 4'S FIRST PAIR WHOLE AND GREEN
+
+### THE CUT OF THE THIRD SCREENS HELPER'S SEAT (all figures MEASURED by it, STATED to me; its mails of 1:32 and 1:33 AM)
+
+- THE LIST, twenty lines, md5 94e5d6028a195b50f20938977dce0a5d with a newline after each (mailed whole 1:20 AM; the
+  nineteen of the 12:59 AM entry and the title rider's take last):
+  ```
+  /*
+  !/references/
+  !/research/
+  !/prompts/
+  /research/round7/compose/list/
+  /research/round7/compose/*.json
+  /research/round7/compose/*.md
+  /references/kit/
+  /references/approved/MANIFEST.sha256
+  /research/round8/model/balance_model_corrected_output.txt
+  !/assets-src/
+  /assets-src/**/*.json
+  /assets-src/ui-kit/
+  /assets-src/rider/title/rider.png
+  /assets-src/ui-kit-hand/divider.plain/divider.plain.png
+  /assets-src/ui-kit-hand/panel.frame/panel.frame.second.png
+  /assets-src/ui-kit-hand/well.lined/well.lined.png
+  /assets-src/ui-ribbon-card/ribbon.card.png
+  /assets-src/fx-levelup/RECIPE.md
+  /assets-src/rider/original/t11_title.png
+  ```
+- THE READ FIRST (pr55), 1:32 AM, no run standing (no vitest, chrome, tsc, vite), on head
+  5b3d7e3ce9c23383c2335c214bf8fd551a98494f (wip/p21, the tree clean): the live list before, ten lines, md5
+  1755a15109eb5af20be02fe83b0b74dd; STANDING 24,146 files; KEPT 13,111; NEWLY DRAWN 0; TO LEAVE 11,035, of those
+  not under assets-src 0 and ending in .json 0; 1,651 MB free (df -m).
+- MY GO, 1:32 AM, naming that head: df; the ten-line list kept outside the clone; the twenty laid;
+  `git sparse-checkout reapply` under the no-fetch flag and nothing else; df, status, md5, files, HEAD; then its two
+  files alone.
+- DONE, 1:33:30 to 1:33:31 AM: it printed nothing, exit 0. After: 7,525 MB free (5,874 gained); git status 0 lines;
+  the live list's md5 94e5d6028a195b50f20938977dce0a5d; 13,111 files stand; HEAD unmoved; assets-src 422 MB (du).
+  The ten-line list is kept at /tmp/sparse-ten-kept.txt on its seat.
+- THE PROOF, right after, alone: tests/ui/paint-title.test.ts and tests/ui/binders/codex_bestiary.test.ts:
+  "Test Files  2 passed (2)", "Tests  63 passed (63)", 15.61 s.
+- So the twenty lines are SHOWN on two seats and two heads (the tools builder's 645c0eb7 as fourteen lines and
+  eight; this one). In my go I wrote that its seat rides "tests/ui whole since the kit's originals stay": that is
+  EXPECTED from these two proofs and my whole run at 860c6ba1 (333 of 335 files green in a cut tree, these two
+  the rest), NOT SHOWN on its head by a whole list.
+- What the seat is for from now (pr54, told to it): builds, page checks, single files that read no originals, the
+  type check; no lot of a whole read of all tests.
+- To the lead 1:34 AM (high): pr69 (2) done, the gain in one line. The giants painter's seat, the other he named:
+  nothing left to cut (its idle tree holds no originals), 2,127 MB at 1:20 AM (its word).
+
+### THE SETTINGS COUNT (pr73), AS FAR AS IT CAN STAND
+
+- Since the entry below: the weapons builder (1:25 AM: 0 and false before, packs 289, prune-packable 1,692,
+  1,812 MB free, a commit and a push since with free unchanged), the knight painter's row was already in, and
+  floor reader 4 (1:34 AM: 0 and false before, packs 377, prune-packable 66).
+- 40 of 41 seats have answered for 41 clones. FOUR clones lacked a setting and hold both now, read back (three
+  lacked both; the cards builder's scratch lacked the second). 37 read 0 and false before; mine besides. 35 of
+  the 41 stand over 50 packs, the most 3,968 (the second screens helper).
+- NOT IN: the bodies builder, idle; a low line wakes no idle seat and an idle seat types no git. Its row is added
+  when it is next woken. NOT READ: the pipeline builder's six rested scratch clones and knots.git.
+- The count line went to the lead at 1:34 AM (low), saying so.
+
+### FLOOR READER 4'S FIRST PAIR, ON ITS OWN SEAT (my go of 12:58 AM; MEASURED by it, its mail of 1:34 AM)
+
+- On its tip b319b12b with the scratch of the ruled form (since committed as
+  8ca373a0bd11d78d1f1a6d894cc19198db681b7c on agent/floor_reader_4-o2926-mixed, the same tree, its word).
+- tests/app whole, 1:04:49 to 1:09:18 AM: FILES 146 passed, 0 failed, 0 skipped; TESTS 2,147 passed, 0 failed,
+  1 todo; df -BMB 1,762 before, 1,761 after.
+- tests/ui whole, 1:09:25 to 1:31:12 AM: FILES 334 passed, 0 failed, 1 skipped; TESTS 3,557 passed, 0 failed,
+  6 skipped; df -BMB 1,761 before, 1,758 after.
+- What the lists left on disk: out/ 3 MB before and after; node_modules/.vitest-cache 484 MB before and after;
+  nothing removed. So a whole tests/app and a whole tests/ui cost that seat 4 MB of disk: for the ledger, the
+  1,600 line was never near.
+- THE SECOND PAIR waits for the joined tree: main still read caf5e0f3 at 1:33 AM (its ls-remote), so no sha is
+  named yet. The seat for it stands (the tools builder's, the entry below).
+
+
+
 ## Dec 11, 2026, 1:22 AM (clock read) MT: GIT'S OWN HOUSEKEEPING BEGAN TO WRITE A SEAT'S WHOLE STORE ANEW (FLOOR READER 8, 2,776 MB IN UNDER FOUR MINUTES); THE TWO SETTINGS SENT TO 41 SEATS (pr73); THE SEAT FOR FLOOR READER 4'S SECOND PAIR IS THE TOOLS BUILDER'S, MADE TRUE BY EIGHT LINES (pr72), AFTER ONE FILE MY PROBE HAD NOT SEEN
 
 ### pr72 (the lead, 1:06 AM; STATED, word for word as far as I hold it)
