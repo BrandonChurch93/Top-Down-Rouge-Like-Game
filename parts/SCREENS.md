@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3663 carried files, 149622 pieces listed, 149622 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 4233 carried files, 179520 pieces listed, 179520 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | land_rules | 84 | 4494 of 4494 | 0 | 0 | every listed piece painted | - |
 | boss_warning | 24 | 780 of 780 | 0 | 0 | every listed piece painted | - |
 | boss_bar | 120 | 5076 of 5076 | 0 | 0 | every listed piece painted | - |
-| level_up | 96 | 9392 of 9392 | 0 | 0 | every listed piece painted | - |
+| level_up | 288 | 28506 of 28506 | 0 | 0 | every listed piece painted | - |
 | banish_confirm | 48 | 4638 of 4638 | 0 | 0 | every listed piece painted | - |
 | chest | 156 | 7868 of 7868 | 0 | 0 | every listed piece painted | - |
 | evolve_fuse_choice | 48 | 1975 of 1975 | 0 | 0 | every listed piece painted | - |
@@ -33,7 +33,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | main_menu | 300 | 7549 of 7549 | 0 | 0 | every listed piece painted | - |
 | resume_panel | 66 | 6256 of 6256 | 0 | 0 | every listed piece painted | - |
 | abandon_confirm | 36 | 3703 of 3703 | 0 | 0 | every listed piece painted | - |
-| settings | 284 | 8083 of 8083 | 0 | 0 | every listed piece painted | - |
+| settings | 662 | 18867 of 18867 | 0 | 0 | every listed piece painted | - |
 | remap_keys | 156 | 4237 of 4237 | 0 | 0 | every listed piece painted | - |
 | import_save | 72 | 2205 of 2205 | 0 | 0 | every listed piece painted | - |
 | delete_save | 24 | 660 of 660 | 0 | 0 | every listed piece painted | - |
