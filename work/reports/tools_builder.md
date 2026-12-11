@@ -1,5 +1,36 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O1932: THE OWNERS' ANSWERS ARE IN THE TWO LISTS. Head agent/tools-o1932-owners a53acf9e9ecaaf9e0bf03770e0a3455f6f771d05 over main c8fa7029. Dec 11, 2026, 2:38 PM to 3:18 PM MT.
+
+THE ORDER. The keeper, 8:27 AM: "one LOW mail to each of the 25 owners with his rows by file, the answers written into the two lists' heads, red first". The lead's tb216 (2:36 PM): "the mails of O1932 go".
+
+### The answers (the ledger, each with its time, is my scratch /tmp/g/o1932/answers.md; the list's head holds them)
+
+All 23 builders mailed at 2:38 PM answered by 2:59 PM; five more seats named by them were asked and answered by 3:01 PM (elites, sample mapper, floors, giants' painter, and the app's and contract builders a second time). Not mailed: myself (4 rows) and the sheets' builder (2 guards, his yes of Dec 10).
+
+- YES to every row asked: boss roles, marks painter, contract, weapons, weapons helper, capture and replay, effects painter, scene, screens helper 3, knight painter, the app's builder, scaffold.
+- YES but for rows handed on: boss, enemies, kit, lords, bodies, rider and field, screens helper 2, cards and chests.
+- NOT MINE to every row: floor reader 6 (2), floor reader 9 (1), the prober (1).
+
+19 rows change owner, each by the old owner's no and the new owner's yes: still-knight (the Runner's todo) to boss roles; glamour-pair 2 to elites; events-held 2 and the todos of gates and walls to contract; land-badges-larger-than-cut and level-up-card-pieces to the sample mapper (the kit builder owns the cure, O2051); ipad-lord-ring-plan to floors; bodies/big/top 3 to the giants' painter; banner-grounds 2 to scaffold; hud-figures and hand-moment/stage to the app's builder; wallet-room-others to screens helper 3; sandkhan-outriders to UNKNOWN (no seat named for the Land 4 team; the keeper named it to the lead with his pick, the bosses' builder).
+
+### The head: three commits over c8fa7029, three files, all of tests/tools, none of src
+
+- b02d4859 and 2c1edb30, RED FIRST: a group of two tests at the end of tests/tools/skips.test.ts, "the owners' own word (row O1932)", over a list SAID_NOT_MINE of fourteen places. MEASURED red: `npx vitest run tests/tools/skips.test.ts` exit 1, 1 failed of 16, on 19 rows.
+- a53acf9e, the cure: 19 owners changed in tests/tools/skips.list.ts and a paragraph OWNERS ANSWERED in its head (44 lines); in tests/tools/guards.list.ts the sentence on the lords' and bodies' guard rows (theirs by their own word now). No row added or taken out.
+
+PICKS. (1) The test holds an owner's NO, not the next one's yes: a yes pinned in a test would part at a joining the day a row is handed on (marked PICK in the test). (2) The old paragraphs of the head that say "confirmed by no owner yet" stand as written, history; the new paragraph says it answers them. (3) The Land 4 row is UNKNOWN, not the keeper's pick, until the lead rules.
+
+### MEASURED on a53acf9e, alone (nothing else alive on the seat), 3:04:24 to 3:17:30 PM
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `node tools/skips.mjs --check`: exit 0, PASS, 170 places and 170 rows; by owner contract 20, boss 15, kit 15, app 15, capture 11, bodies 10, boss roles 9, cards 8, lords 8, helper 2 8, helper 3 8, scene 6, effects 5, marks 5, scaffold 5, tools 4, giants 3, knight 3, weapons 3, elites 2, sample mapper 2, enemies 1, floors 1, rider and field 1, weapons helper 1, UNKNOWN 1.
+- `npm run build`: exit 0, built in 34.80 s.
+- `npx vitest run tests/tools`, FIRST RUN (3:05:48 PM, 240.89 s): exit 1, 46 files passed and 1 failed of 47: the beforeAll of tests/tools/pre-push.test.ts l.315 over its own limit of 120,000 ms (909 passed, 7 expected fail, 8 skipped). A time-limit red, so run again alone: `npx vitest run tests/tools/pre-push.test.ts`, 3:11:41 to 3:13:05 PM: exit 0, 31 passed of 31, 47.76 s. SECOND WHOLE RUN of tests/tools, 3:13:42 to 3:17:30 PM: exit 0, 47 files passed of 47, 917 passed, 7 expected fail, 0 failed, 196.03 s. Not called a fault: the file is main's own, this head changes no line of it; both times named.
+- The join with the seventh's head: `git merge-tree --write-tree b8e346a5 a53acf9e` exit 0, no clash (tree 3d1a5817); the joined list holds 170 owners and no row names the prober or floor readers 6 or 9. The tests are NOT RUN on that join.
+
+NOT RUN: the whole npm test, the gate, marks, pack makers, the whole page check, the played check, page-opens (no file of src changes).
+
 ## THE SIXTH IS MAIN (c8fa7029): O2789's two tests ridden on it, exit 0; the 23 LOW mails of O1932 sent. Dec 11, 2026, 2:36 PM to 2:39 PM MT. NO FILE OF THE REPO CHANGED.
 
 THE ORDER. The lead's tb216 (2:36 PM): "THE SIXTH IS MAIN: c8fa7029 at GitHub … the mails of O1932 go. … RULED on your pick: the row closes when the two tests of main that hold the cure are ridden by you alone on the new main and named with their exit; that is short, do it first. The sight beside it … goes to the keeper under O794 … no new row."
