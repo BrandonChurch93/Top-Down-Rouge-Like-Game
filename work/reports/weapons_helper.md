@@ -2,6 +2,63 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O3007, THE UNREACHED HALF (the keeper's deal of 4:44 AM): ON MAIN'S BUILT PAGE, WITH LEVEL 1 WON BY THE PAGE'S OWN RIDE, THE LAND VIEW OPENS WITH LEVEL 2 CHOSEN AND ITS FOCUS ON SEAL 1, AND A CONFIRM THERE TURNS THE LEVEL TO 1: FOUR WINDOWS (Dec 11, 2026, 5:20 AM MT)
+
+A MEASURE, no test, nothing of src, no commit but this record. Main caf5e0f39584da7758476ae93e2bed3e05424660, checked
+out detached and built once (`npm run build`: exit 0, dist/ 1030 files, 160962595 bytes). The scratch tools were
+never committed and are removed from the tree: a copy of tools/playproof.mjs with one hook at the ride's end
+(tools/_o3007pp.mjs), my steps (/tmp/o3007/steps.mjs: a real key by `page.keyboard.press`, one picture, then the
+page's own `window.game.focus()`, `laid()`, `shownTexts()`), floor reader 6's walk.mjs for the live page.
+
+**How level 1 was won: by the page's own ride, no hand in the store or in the ride.** The proof's state-reading
+rider (bots/policy.ts, `--live --level LA1.1 --seeds 20261202`) with the keyboard: its keys go out as device
+events and the page plays; every ride ended `route: clear`. The page is the capture's (the driven drive: it moves
+when asked), in two kinds:
+- **SET B, WITH THE PAGE'S OWN SAVE** (`?mode=capture&window=W&scene=game&save=page`, src/app/mode.ts l.44 to l.50,
+  l.81: the driven drive with the page's storage): a new browser profile a window, the first-launch route (the
+  Title's Ride pressed), 4 rides. After each the page's store holds 4 keys it wrote itself (two account records of
+  1145 and 925 characters, `dusk-knight.account.a`, `dusk-knight.claim`) and Main shows the gold the ride banked
+  (wide 981, iPad 755, upright phone 945, sideways phone 992: each equal to the ride's `bankedGold`) and
+  "Borderland Keep • Level 2".
+- **SET A, THE ACCOUNT IN MEMORY** (the same address without `save=page`; the clear is laid by src/app/core.ts
+  l.2249 to l.2256, the wallet is not: gold 0): the returning route (Title, Main, Level Select, World Map, Land
+  view START, Loadout RIDE OUT), 4 rides, and on the wide window a second ride by the first-launch route: 5 rides.
+Windows (config/showcase.json, scale 1): wide 1920x1080, iPad 2048x1536, upright phone 1179x2556, sideways phone
+2556x1179. One ride at a time. NOT MEASURED: the LIVE page (by the clock) with a won save: no rider of mine steers
+it in real time; the driven page is the same build and the same code of the focus.
+
+**MEASURED, the same in all four windows and both sets (9 walks; counted by /tmp/o3007/count.py over the logs):**
+
+| What | Set B (save) | Set A (memory) | Reading |
+|---|---|---|---|
+| The Land view entered from the World Map with LEVEL 2 chosen: focus | 16 of 16 on seal_1 | 20 of 20 on seal_1 | never on seal_2 |
+| A Confirm (Enter) at that entry | 8 of 8 turn LEVEL 2 to LEVEL 1 | 10 of 10 | moment `level_cleared_found_not_approved`, focus seal_1 |
+| START on LEVEL 2, then Back from the Loadout | 4 of 4: LEVEL 2 kept, focus seal_1 | 5 of 5 | the Loadout said "Borderland Keep • Level 2"; the focus is not on menu.land.start |
+| A locked seal (seal_3) confirmed by Enter | 4 of 4: focus stays seal_3 | 5 of 5 | "LEVEL 3", "Win Level 2 first"; still seal_3 600 and 1200 ms on (14 of 14 readings) |
+
+The four entries of a walk: (1) the first after the win, NO seal pressed: the page itself chooses LEVEL 2 (STATED:
+src/ui/binders/land_view.ts l.622, the level of a new view is the first not cleared), so the fault needs no press
+of the player: win level 1, go to the Land view, press Confirm: LEVEL 1 again; (2) seal_2 confirmed, Escape to the
+World Map and in again; (3) after a locked seal was picked and left (the locked pick is not kept: LEVEL 2 again);
+(4) by Escape to Main and in again. STATED, why: src/app/inputs/intents.ts l.79, a new screen takes its first
+control that is not of the header, which is seal_1; land_view.ts l.635, a seal pressed picks its level.
+A still by eye (wide, /tmp/o3007/out/wide-entryB.png, not committed): the focus box on seal 1, the ring on seal 2,
+the panel LEVEL 2.
+
+**Floor reader 6's jump (a locked seal confirmed, the focus on seal_1): MEASURED, it is of the LIVE page alone and
+of the FIRST showing of the locked moment alone.** His walk.mjs on the live page (the address without a mode), the
+computer 1280x720, a new save (the first ride left by END THE RUN), three runs:
+- Tab to seal_3, Enter: `land_view/level_locked`, focus seal_1 160 ms on (the jump). The same with seal_2.
+- then seal_1 Enter (level_open), Tab to seal_3, Enter: level_locked, focus seal_3 (no jump); again seal_1,
+  then seal_2 Enter: focus seal_2 (no jump). Inside the locked moment: seal_3 Enter, seal_4 Enter: no jump.
+- on the driven page: 9 of 9 no jump, the first showing too.
+STATED, my reading, not traced: a moment's layout is fetched the first time it shows (tools/playproof.mjs: "The app
+loads a screen's layout the first time the screen shows, and a picture waits for it"); on the live page the
+controls are none for a moment, the focus is not among them (intents.ts l.75: `kept`), and it falls on the first.
+UNKNOWN: whether other moments of other screens jump the same way at their first showing (not walked).
+
+NOT RUN: the whole npm test; any test (none is owed before the measure). Disk after: 2,699 MB free.
+
 ## O3086 (the keeper's row of 4:19 AM): THE LOADER'S OWN LIST DOES ASK A STRONGER BOSS'S FURTHER PICTURE; NO FAILING TEST IS OWED. AND LA6.3'S PLAIN FLOOR AND FOES: NO PACK OF LAND 6 (Dec 11, 2026, 4:24 AM MT)
 
 The keeper's row O3086 (by the lead's pm254 (vi), pm255 (5)): does `needsOf` (src/world/sheets/levels.ts) ask the
