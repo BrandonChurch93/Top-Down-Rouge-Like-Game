@@ -602,6 +602,17 @@
 // LIFTED (Dec 11, 2026, the cards' and chests' builder, as the signature's owner, in the sha of the cure of
 // src/sim/boss/warlord-la2.ts): that 1, the mark and the row both.
 //
+//
+// LIFTED (Dec 11, 2026, 1:51 AM MT, the scaffold builder, in the sha of the cure of O2870 (c), src/app/core.ts
+// `leftAtOnce`): the `it.fails` of (c) 2 of tests/app/old-tab-pause.test.ts is a plain test and its row is out:
+// LEAVE on the Pause of the page that lost the profile leaves at once to the read-only Main. One place, four
+// tests. The place of (b) stays, the app builder's.
+//
+// LIFTED (Dec 11, 2026, 2:10 AM MT, the scaffold builder, in the sha of the cure of O3034, src/ui/compose.ts
+// `shutPairs`, lines lent by the screens and app builder): the `it.fails` of (d) of
+// tests/app/old-tab-pause.test.ts is a plain test and its row is out: the key legend's pair of a control the
+// app refuses is not drawn. One place, one test.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 //
@@ -635,8 +646,6 @@ export const KEPT = [
   { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 1 (row O3099), ${window}: by the keys, the picture after the Confirm on a locked seal waiting once before it comes: the focus stands on that seal', owner: 'screens_app_builder', lifts: 'O3099 (the wait: the cure is the one of O3079, the Focus asked with no control while a picture waits; src/app/inputs/intents.ts or src/app/game.ts, the owner\'s to choose)' },
   { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 2 (row O3099), ${window}: a second Confirm after that wait leaves the chosen level as it was', owner: 'screens_app_builder', lifts: 'O3099 (the wait: the cure is the one of O3079)' },
   { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 3 (row O3099), ${window}: a pointer\'s press of a locked seal, the pointer having led all the way or the keys having led to the Land view: the focus the keys take up stands on that seal', owner: 'screens_app_builder', lifts: 'O3099 (the pointer: a press by a pointer does not move the focus; src/app/inputs/intents.ts `Focus.press` or src/app/game.ts, the owner\'s to choose)' },
-  { file: 'tests/app/old-tab-pause.test.ts', how: 'it.fails', name: '${window}: (c) 2 OWED: LEAVE leaves at once to the read-only Main: no prompt asked, no word of End the run or of gold kept', owner: 'scaffold_builder', lifts: 'row O2870 (c): LEAVE on the Pause of the page that lost the profile goes at once to the read-only Main (exact rules H6, l.129); the cure takes the mark and the row out in its sha' },
-  { file: 'tests/app/old-tab-pause.test.ts', how: 'it.fails', name: '${window}: (d) OWED (row O3034): while RESUME takes no press the legend\'s pair of the key that resumes is left out; the other pairs stand as on a page that holds the claim', owner: 'scaffold_builder', lifts: 'row O3034, the scaffold builder\'s pick of Dec 11, 2026 (the lead\'s fr8r192 (2)): on the Pause of the page that lost the profile the cap and the word of the key that resumes are left out of the key legend; the cure takes the mark and the row out in its sha' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'asks for one picture at a time, the next only when the one before is with the encoder', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
