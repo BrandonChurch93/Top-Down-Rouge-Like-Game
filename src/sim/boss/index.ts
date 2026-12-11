@@ -3537,6 +3537,17 @@ function stunOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { sign: 
 }
 
 /**
+ * A stunned boss's marks not yet live are cleared, in whatever place of the loop the stun finds it; a mark
+ * already striking finishes (ENEMIES-bosses.md l.161, which names no tell; the lead's ruling of Dec 11, 2026,
+ * 7:54 AM MT, the keeper's row O3140: "The code that clears them in a tell alone is narrower than the plan,
+ * and the plan stands"). The boss's own marks alone: no mark of another owner. Called at both doors of a
+ * stun: `stuns`, and the stun that waited out the first run of a Twin Charge (nextPhase, 'strike').
+ */
+function clearTold(state: State, boss: Enemy): void {
+  for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
+}
+
+/**
  * A stun of the Breaker by its land's signature, asked on every tick that is not a strike's, after the
  * tick's own turn of the loop: so a mark that goes live on this tick is live, and its strike is played out
  * (ENEMIES-bosses.md l.161 "marks already striking finish"; l.164 "A mark and its strike never come apart");
@@ -3565,11 +3576,7 @@ function stuns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   if (own.phase === 'entry' || own.phase === 'strike' || own.phase === 'sign') return false;
   const got = stunOf(state, ctx, fight, boss);
   if (got === null) return false;
-  // Its marks not yet live are cleared, in whatever place of the loop the stun finds it; a mark already
-  // striking finishes (ENEMIES-bosses.md l.161, which names no tell; the lead's ruling of Dec 11, 2026,
-  // 7:54 AM MT, the keeper's row O3140: "The code that clears them in a tell alone is narrower than the plan,
-  // and the plan stands"). The Breaker's own marks alone: no mark of another owner.
-  for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
+  clearTold(state, boss);
   if (fight.open) {
     const end = state.clock.tick + ctx.ticks(got.openS);
     if (own.phase === 'earned') {
@@ -3723,7 +3730,11 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
         // cancel the second "before its lane shows"): a stun that waited out the first run begins here, the
         // second run is not told, and the loop goes on as after the Twin Charge. To undo: these two lines.
         const got = own.kind === 'breaker' ? stunOf(state, ctx, fight, boss) : null;
-        if (got !== null) return openBy(state, ctx, fight, got.sign, got.openS);
+        if (got !== null) {
+          // The same stun by its second door: its marks not yet live are cleared here too (clearTold; O3140).
+          clearTold(state, boss);
+          return openBy(state, ctx, fight, got.sign, got.openS);
+        }
         return secondRun(state, ctx, fight, boss);
       }
       // A lunge of a Pounce Chain landed and a further lane is told: it crouches till that lane's tell is

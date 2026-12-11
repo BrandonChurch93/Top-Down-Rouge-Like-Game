@@ -1,5 +1,52 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 149: NO MOVER BY THE MEASURE. ROW O3140'S SECOND DOOR: A STUN THAT WAITED OUT THE FIRST RUN OF A TWIN CHARGE CLEARS THE MARKS NOT YET LIVE TOO
+
+WRITTEN 9:03 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep2, two commits over
+83069954 (J 148): the failing test (2b71e75b), then the cure with this record. Never rebased, never forced.
+
+### THE FIND, MINE, ON READING nextPhase FOR THE NEXT LOT
+
+A stun has TWO doors in src/sim/boss/index.ts. `stuns` is one (J 146). The other is in nextPhase, 'strike':
+a stun that waited out the first run of a Twin Charge begins on the tick after that run's last, and the
+second run is not told. That door asked the signature itself (`stunOf`, which answers once) and opened the
+Breaker with no clearing of marks. J 146 cured the first door alone. The lead's ruling of 7:54 AM (the plan's
+l.161 names no tell; the plan stands) holds for the stun, not for a door, so the second is cured the same way.
+
+### THE FAILING TEST FIRST
+
+tests/sim/boss/signs-lot5.test.ts, one test more in the block of O3140, on the file's double: the stronger
+Breaker's Twin Charge, its first run stopping short of the wall (the scene of charge-short-lane.test.ts); a
+stun armed in the run waits; on the tick after the run's last the Breaker stands open, the second run is not
+told, a told mark of its own is spent, a mark already striking finishes, a mark of another owner stands.
+MEASURED before the cure: 1 red ("the told mark of its own: expected 'tell' to be 'spent'"), 15 green. After: 16.
+
+### THE CURE
+
+The one clearing loop is now a function, `clearTold(state, boss)`, called at both doors. No other line.
+
+### THE MEASURE: NOTHING OF TODAY MOVES
+
+- A count line at the second door, taken out after (the source proved the same as the cure by `cmp`). Ridden
+  with it: the 106 files of tests/sim/boss that name Land 8, the Titan, a stronger form, a Breaker's fights or
+  the double: 105 passed, 1 skipped; 2,488 tests passed, 35 skipped, 2 todo; 517 s.
+- The door was taken TWICE: once by the new test (a told mark stood, by the test's hand) and once by Land 8's
+  own test of it (tests/sim/boss/breaker-la8.test.ts, "in the first run of a Twin Charge"): no told mark stood.
+- Why: at that tick the run's own lane is spent on the lines above and the kit lays no other mark of the
+  Breaker's; the second lane is not told.
+- The stored rides: Lands 1 and 7 alone, as in J 146; `stunned` is Land 8's alone.
+- tsc clean; `node tools/skips.mjs --check` PASS.
+- NOT RIDDEN: the whole `npm test`; the rest of tests/sim/boss (ridden whole for J 146, before this change).
+
+### PICK (rule 24) AND UNDO
+
+The second door clears as the first does, the Breaker's own marks alone. UNDO: take the one call of
+`clearTold` out of nextPhase; the new test goes red.
+
+### FILES OF ANOTHER HAND
+
+None changed.
+
 ## J 148: NO MOVER, A COMMENT ALONE. THE HEAD OF breaker-la8-gaps.test.ts SAYS HOW THE WIDTH IS READ TODAY (ROW O2480)
 
 WRITTEN 8:48 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep2, one commit over
