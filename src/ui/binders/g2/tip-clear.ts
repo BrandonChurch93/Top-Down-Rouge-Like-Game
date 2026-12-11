@@ -12,10 +12,12 @@
 // over the button, as `Save code copied.` does over `EXPORT SAVE CODE`. That is the notice on this screen."
 //
 // PICK (rule 24; the plan names no place for what the tip covers), in two parts:
-//   (a) THE LINES GIVE WAY. Where the tip's plate lies on a line of the list that stands on no plate (the lines
-//       under the save status), that line and the lines that stand with it under the same parent are not drawn
-//       while the tip stands: the notice takes the room of the small print, whole, in every window alike, so no
-//       line is left cut and none stands alone beside it. They are back with the next press, as the tip leaves.
+//   (a) THE LINES GIVE WAY. Where the tip's plate crosses the row of a line of the list that stands on no plate
+//       (the lines under the save status; its row is its box down, across the whole list), that line and the
+//       lines that stand with it under the same parent are not drawn while the tip stands: the notice takes the
+//       room of the small print, whole, in every window alike, so no line is left cut and none stands alone or a
+//       hand from the plate (the sideways phone, where the plate stood between the two lines). They are back
+//       with the next press, as the tip leaves.
 //   (b) THE PLATE'S OWN WORDS ARE KEPT WHOLE. Where the tip's plate lies on the ink of a word on a read plate
 //       (the save status' label or value), the tip moves the least that clears it: across first, along its
 //       button, its pointer staying where it points and on its plate; else down, its pointer's foot no lower
@@ -56,6 +58,8 @@ function placed(elements: LayoutElement[]): Placed[] {
   return out;
 }
 const laps = (a: Box, b: Box): boolean => a[X] < b[X] + b[W] - HAIR && b[X] < a[X] + a[W] - HAIR && a[Y] < b[Y] + b[H] - HAIR && b[Y] < a[Y] + a[H] - HAIR;
+/** Two boxes share a row: they lap down, wherever they stand across. */
+const crosses = (a: Box, b: Box): boolean => a[Y] < b[Y] + b[H] - HAIR && b[Y] < a[Y] + a[H] - HAIR;
 const hasWords = (el: LayoutElement): boolean => el.text_key !== undefined || el.text !== undefined;
 const pressed = (el: LayoutElement): boolean => el.role !== undefined && el.role !== READ;
 /** The ink of a word across, in its box as it is aligned; its whole box where the words are wider than it or the table does not hold them. */
@@ -117,10 +121,10 @@ export function clearTips(elements: LayoutElement[], file: Room): LayoutElement[
       }
     }
 
-    // (a) The lines on no plate that the plate lies on give way, with the lines that stand with them.
+    // (a) The lines on no plate whose row the plate crosses give way, with the lines that stand with them.
     const now = at(plate);
     const loose = worded.filter((p) => !onPlate(p));
-    const parents = new Set(loose.filter((p) => laps(p.box, now)).map((p) => p.up[p.up.length - 1]));
+    const parents = new Set(loose.filter((p) => crosses(p.box, now)).map((p) => p.up[p.up.length - 1]));
     for (const p of loose) if (parents.has(p.up[p.up.length - 1])) { p.el.hidden = true; gone.push(p.el); }
   }
   return gone;

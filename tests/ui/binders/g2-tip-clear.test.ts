@@ -11,7 +11,10 @@
 //
 // THE CLAUSES, on every carried file of the Settings that holds the tip, in every family and at every Text size,
 // bound by the screen's binder:
-//   1. no line under the save status (a line of the list on no plate) is shown under the tip's plate: by its box;
+//   1. no line under the save status (a line of the list on no plate) is shown on a row the tip's plate crosses:
+//      by its box down, across the whole list, so the notice takes the room of the small print in every window
+//      alike and no line stands cut or alone beside the plate (on the sideways phone the plate stood between
+//      `Save version 1` and the line of the scope, a hand from the first);
 //   2. the tip's plate lies on no ink of the save status' own words (its label and its value): the ink across as
 //      the table of widths gives it, the box down;
 //   3. kept: the tip is shown whole, its words told; its pointer stands on its own plate and over its button, and
@@ -45,6 +48,8 @@ const SHOWN = 12;
 type Box = [number, number, number, number];
 const laps = (a: Box, b: Box): boolean => a[0] < b[0] + b[2] - HAIR && b[0] < a[0] + a[2] - HAIR && a[1] < b[1] + b[3] - HAIR && b[1] < a[1] + a[3] - HAIR;
 
+/** Two boxes share a row: they lap down, wherever they stand across. */
+const crosses = (a: Box, b: Box): boolean => a[1] < b[1] + b[3] - HAIR && b[1] < a[1] + a[3] - HAIR;
 interface Placed { el: LayoutElement; box: Box; up: LayoutElement[] }
 /** Every element shown, with its box in the page's own units (a list that scrolls moved by what its file says) and its parents. */
 function placed(elements: LayoutElement[]): Placed[] {
@@ -110,11 +115,11 @@ describe('the notice over Export lies on no words (row O2999)', () => {
     }
   });
 
-  it('1. no line of the list on no plate is shown under the tip\'s plate', () => {
+  it('1. no line of the list on no plate is shown on a row the tip\'s plate crosses', () => {
     const faults: string[] = [];
     for (const of of TIPPED) {
       const now = read(bound(of));
-      for (const line of now.loose) if (laps(line.box, now.plate!.box)) faults.push(`${of.name}: ${line.el.name}`);
+      for (const line of now.loose) if (crosses(line.box, now.plate!.box)) faults.push(`${of.name}: ${line.el.name}`);
     }
     expect(faults.slice(NONE, SHOWN), `${faults.length} faults`).toEqual([]);
   });
