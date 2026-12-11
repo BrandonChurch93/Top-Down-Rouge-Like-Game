@@ -2,6 +2,31 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 10:37 PM MT: PIECE 20: THE EIGHT CHOICE FILES LEFT WITH NO ROOM (O2912's NOT DONE of piece 19): THE ROOM OF A NAME'S LINES IS TAKEN INSIDE THE CARD FIRST (over piece 19, a3376941cc141716b92d3e6ffb5ce1eff812e3b9, which stands over the app builder's e9683e01 and main 57b00891ece29f0883179de1aeb3f2093a1a3a6c)
+
+BY WHOSE WORD: the lead's g3p28 (10:25 PM MT): "NEXT as you say: the 8 choice files with no room under their cards, the worst first." Rule 24 (1): inside my piece.
+
+WHAT IT WAS. Piece 19 (pick J14) gave a name the room of its lines by making the CARD taller, and (J15) left the look as the file's where the taller card would pass what the file lays under the cards: 15 looks of 864, in 8 files, four of them at Text size 100 (the computer: one fusion, two changes; the iPad: one evolution, one fusion).
+ - SEEN on the built page of piece 19 (a new scratch tool, /tmp/b/p20/choice-stills.mjs: on the page, a new ride, a chest pushed into the ride's state with the changes I name, as tests/ui/binders/choice-name-room.test.ts does it; not committed): the computer, two changes, "Horn of the Long Winter" beside "Morning Star of Ruin": the name on two lines, a little small, HARD under its picture and HARD on the line under it, in a card whose lower third is bare.
+ - A FIGURE OF MINE THAT WAS WRONG, corrected by that still: I had reckoned the name "drawn at half size" there (a line's room over two lines' height). It is not: the page draws the two lines a little smaller and lets them pass their room up and down.
+ - THE CARD HAS THE ROOM. The binder takes the mount's cue off every card (stand-in ui.mount-cue) and the closing line with its rule off most; where they stood the card is bare.
+
+ - RED 53b7a7d58, tests/ui/binders/choice-name-room.test.ts (mine): 3 failed, 6 passed of 9. My own expects moved, said in the commit: the clause "or the cards had no room to grow" asks every file; "what stood under the name as far under it as before" is three clauses now.
+ - WHAT THE RED FOUND BESIDE IT, a fault of piece 19: on the upright phone at Text size 150 (one evolution) the PICTURE, which stands beside the name, came down 29 units with the words under the name. Handed in in a3376941; cured here.
+ - CURE 78a99f90f, src/ui/choice-name-room.ts `layNameRooms`, `pushed`.
+ - PICK J18 (replaces the way of J14; game-plan/SCREENS-run.md, Screen 21, names what a card holds and no height; the files stay the carry's): the room is taken INSIDE the card first. What the card shows under its name, in the name's column, comes down in its order, each thing only as far as it is pushed; the push ends in the room a thing taken off left bare, less the gap the file leaves under the thing over it, and at the card's foot down to the foot of the last thing the file lays. Only what the card still lacks makes it taller. Reason: the least move from the approved file; a card keeps its size wherever it can, so nothing under the cards is met.
+ - PICK J19: the names of the cards of one row (one top, one height in the file) have one room, the tallest's. Reason: two cards side by side read as a table; with one name on two lines and its fellow's words not brought down, the lines "Uses ..." of the two cards stood a line apart.
+ - PICK J20: a thing is of the name's column when its middle across lies in the name's width. Reason: the light the binder lays behind a picture beside the name reaches half a unit into the name's column and is not of it; a picture beside the name stays where it stood.
+ - J15 stands as the last resort (nothing moved where a card would still pass the floor); NO look needs it now (MEASURED: no name of the 864 looks is left in a room too low).
+ - WHAT MOVES (the test's print): 864 looks; 110 with a name given room (95 in piece 19); 57 of them with a card grown (95); 57 cards took the room inside, no taller.
+ - SEEN on the built page, before and after, six pairs (WORKING PICTURE; the script proves each pair differs: 68,826 of 952,000; 77,208 of 890,400; 162,519 of 1,966,080; 127,339 of 2,004,300; 136,038 of 1,650,600; 6,044 of 446,400 pixels): sheet "Dusk Knight - change card names on two lines, before and after, piece 20 over main 57b00891.jpg", mailed, not committed. Each name on its two lines at its own size, clear of the picture and of the line under it; the two cards of a row level; no card past NOT NOW.
+
+THE RIDE OF O2912 AGAIN (MEASURED, 10:37:23 to 10:38:20 PM MT, alone; judged/la1-10-all-seed-20261203-ipad.json, the iPad, Text 150, steps 20000 to 20400): PASS, 6 looks of 5 screens, 50 words judged on 11 kinds of container, 0 off up and down, 51 judged across, 0 off.
+MEASURED before the whole run (each alone): choice-name-room 9 of 9; with every test file of tests/ui and tests/app that names the screen or this module, and limits3: 25 files, 216 passed; tsc 0; build 0.
+NOT DONE: the judge's own fault (tests/ui/words-middle-inpage.js: another word's ink is left out only inside that word's own room); O2885 (waits on the second helper's 58cce96d); a card that shows neither a bare room nor room under it (none today; J15 holds it).
+
+MEASURES: this entry is committed BEFORE the whole run; the run's figures follow in a record-only commit, under this line.
+
 ## Dec 10, 2026, 8:11 PM MT (grown 9:28 PM MT): PIECE 19: A WORD OF A LIST GOES WITH ITS LIST (O2901); A CARD'S NAME HAS THE ROOM OF ITS LINES (O2912); THE CHIPS' THREE ROWS AT THE MIDDLE TEXT SIZE (O2928) (over the app builder's tip e9683e013aec73768f8af420914bb91f8e5217cd by ONE merge, as his mail of 7:57 PM MT asks; that tip holds piece 18; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no merge of main)
 
 BY WHOSE WORD: the lead's g3p27 (5:52 PM MT): the find "a piece of its own, a failing test first", next by my own order. Both reds are floor reader 1's, written at my yes (7:26 and 7:34 PM MT) and taken byte for byte.
