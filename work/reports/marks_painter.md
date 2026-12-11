@@ -42,6 +42,35 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 228, 10:08 PM MT, Dec 10: THE SWEEP OF status.ts, FIRST JUDGING: FOUR WRONG SUMS OF THE PIPS' ROOM NOW FAIL A TEST. TESTS ALONE, NO PAINTER IS CHANGED.
+
+Clock read: 10:08:29 PM MT. The step is mp168's sweep of my own files (tests alone).
+
+WHERE THE SWEEP OF status.ts STANDS (first pass ended; print `out/work/marks/a34/status-lived.txt`)
+- 850 changed copies: 650 failed a test, 172 passed the quick tests, 28 ran out of time.
+- Of the 172, 165 have slow tests not yet asked (the second pass, when two shadows are free). 7 had no slow test left: these are judged here.
+- The 28 out of time are all asked again in the second pass. That also covers my fault of 9:39 to 9:43 PM for this file.
+
+THE SEVEN (status.ts l.410 to 433: where a mark's pips stand in the ways `foot` and `under`; the working way is `corner`)
+- Four were true holes in the tests: a band of three radii for two (l.410); a product for a quotient in the mark's share (l.411); a pitch of three radii for two (l.432); a row not about the middle (l.433).
+- Three change only the branch for a mark no taller than its pips' band (l.411). No mark is so with today's numbers: Chill alone carries pips, and its box is taller in every pip look. Left as they are. To undo: a mark of another look that carries pips would need a row here.
+
+WHAT: one new file, `tests/world/marks/status-pip-room.test.ts`, 4 rows, for every pip look and every count.
+- Row 1: a mark may carry two pips or more, and the room is a length.
+- Row 2: under: the mark's foot stands the room over the pips' outlines, neither less nor more; its head where it was.
+- Row 3: foot and under: the pips stand on the foot of the box, in one row about its middle.
+- Row 4: foot and under: two pips side by side stand the room apart, outline to outline.
+
+MEASURED
+- tsc 0 before the run. The new file with limits.test.ts: 2 files, 172 passed (print `out/work/marks/a34/p1.log`).
+- The four wrong sums, each alone in shadow s6: each fails 1 row of the 4 (print `out/work/marks/a34/wrong.txt`). status.ts put back and compared the same.
+- `node tools/skips.mjs --check`: PASS.
+- NOT RUN: THE LIST and the build (a test file alone, as at MARKS 226; the sweep rides). The two new test files of 226 and 228 are added to my list's file for the next chain.
+
+MY OWN FAULT: the heads of the two blocks before this were first written without "PM"; mended in the commit after.
+
+OWED, named to the keeper: none new.
+
 ## MARKS 227, 10:04 PM MT, Dec 10: ROW O2829 JUDGED (floor reader 2's 144 bare places on a ring with a gap): NO FAULT, THE PICKED SLACK OF A CUT LINE'S ROUND SIDE. THE RECORD ALONE IN THIS COMMIT.
 
 Clock read: 10:04:05 PM MT. The step is the lead's pm207. No src and no test is changed.
