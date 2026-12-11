@@ -993,15 +993,20 @@ export function speedShareOfTilt(ctx: Ctx, tilt: number): number {
  * MT that day, his yes to this shape at 5:36 PM MT).
  * By the contract's words alone: the mark is the enemies'; its maker is a body of the state, not gone, held
  * now (tick < Enemy.stunUntil, the one clock of a stun and a Freeze); the maker's Enemy.act says `strike`;
- * the mark is of one hit (`once`); and it is no travelling shot (H9: `prev` not written).
+ * the mark is of one hit (`once`); and it is no shot in flight: it writes no `prev` (H9) and prints no
+ * missile's line (H7, `mark.kind` 'boltLine').
  * PICK (ENEMIES-behaviours.md l.28, "shots already released continue", gives no word by which a mark says
- * it is released): a mark that writes `prev` is a shot loosed, as are a pool that stays and the mark of a
- * maker that stands in no strike; a shot of one hit whose maker writes no `prev` and still stands in its
+ * it is released): a live mark is a shot loosed where it writes `prev` (the enemies' own shots and rays:
+ * their builder's word of Dec 10, 2026, 5:36 PM MT) or prints 'boltLine' (every shot of a named elite: it
+ * is `once`, writes no `prev` and flies inside its caster's Strike; the elites' builder's word of 9:19 PM
+ * MT that day; src/sim/enemies/elites/play.ts, `loosed`, "it flies on whatever holds its caster
+ * (ENEMIES-elites.md l.20)"; H7, "So a reader tells the line from a missile"); so are a pool that stays
+ * and the mark of a maker that stands in no strike. Every other mark of one hit whose maker stands in its
  * strike is read as the strike itself and waits for the thaw. To undo: a word of the contract on the
- * Hazard that says "released", read here in place of `prev`.
+ * Hazard that says "released", read here in place of the two.
  */
 function heldStrike(state: State, h: Hazard, now: number): boolean {
-  if (h.owner !== 'enemies' || !h.once || h.prev !== undefined || h.ownerId < 0) return false;
+  if (h.owner !== 'enemies' || !h.once || h.prev !== undefined || h.mark?.kind === 'boltLine' || h.ownerId < 0) return false;
   const maker = enemyById(state, h.ownerId);
   return maker !== undefined && !maker.gone && now < maker.stunUntil && maker.act?.state === 'strike';
 }
