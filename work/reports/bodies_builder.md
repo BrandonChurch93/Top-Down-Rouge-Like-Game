@@ -8,6 +8,19 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 11, 2026, 12:26 AM MT, THE LEAD'S bod188 OF 8:51 PM: A CUT FOR THE LANDING BUILDER AND THREE iPAD RIDES FOR THE SCREENS HELPER 3. No head of mine: nothing of the game changed, nothing committed but this record. Working minutes 10962. Takes none.
+
+- ROW 1, THE CUT (the landing builder's mail of 8:54 PM), MEASURED 8:55 to 8:58 PM in a scratch tree, never pushed: main caf5e0f3 + 85c3b0ec + 09d37fd7 by two merges, data made, tests/ui/element-line-rules.test.ts alone: RED, 1 failed, 5 passed of 6, l.137. Expected ["banish_carried_ipad_t150.json",0,[["Holy"],["Blight"],[]]], received the same with a fourth entry ["Holy"]; the hand: knight_lance, blight_curse, relic_trolls_heart. On main + 85c3b0ec alone: GREEN, 6 of 6. So the red comes in with 09d37fd7 (src/ui/binders/hand-detail.ts, src/ui/binders/hand-parts.ts lie under the test). Mailed to him 8:59 PM.
+- SAID of the cut: the merge of 85c3b0ec into main stood in conflict in 5 files (parts/PARTS.json, parts/SCREENS.md, pipeline/PICTURE-MEMORY.tsv, work/reports/kit_builder.md, work/reports/weapons_helper.md); 85c3b0ec's side taken for the scratch cut. The second cut (c51d4a59) not ridden: asked only for a green.
+- ROW 2, THE THREE iPAD RIDES (floor reader 10's lines of 8:54 PM, the screens helper 3's yes of 8:52 PM), on 319048f1019b92db14521d72ce9534f9cd09737b, dist by `node tools/build.mjs` (exit 0), `node tests/ui/programs-page-check.mjs --ride=<name> --window=ipad --firsts=judged --net=judged`, one browser, nothing beside a ride. MEASURED:
+  1. la1-1-all-seed-0: 9:00:01 to 10:00:08 PM, exit 1; 39,265 steps, 3,591 s; log 223,255 B.
+  2. la1-1-none-seed-0: 10:00:08 to 10:58:17 PM, exit 1; 42,325 steps, 3,479 s; log 111,765 B.
+  3. la7-5-all-seed-0: 10:58:17 PM to 12:26:13 AM, exit 1; 46,315 steps, 5,270 s; log 117,572 B.
+- EACH RIDE: to its end; 10 PASS lines, 3 FAIL lines (STENCIL_TEST first turned on at step 1, screen hud; DEPTH_TEST first turned on at step 5770, 6834, 3768; their sum); "no program of the card is made inside the ride" a PASS line. The three logs went whole to /root/screens_helper_3, one mail each (10:01 PM, 10:59 PM, 12:26 AM). The timings are my seat's (4 CPUs, chromium-1255, software drawing).
+- MY FAULT, said to floor reader 10: a first ride begun 8:54:23 PM was killed 8:54:58 PM for the cut (bod188 puts the cut first); its log thrown away, the ride begun anew at 9:00:01 PM. PICK: the long ride last, so that a further cut costs least.
+- NOT RUN: tsc, the build of my own head, my own folders' tests, the quick list, the whole npm test. NOT TAKEN UP: O1995 (my pick for an idle seat; the rides came first).
+- DISK: 6,352 MB free at 8:51 PM, 6,179 MB at 12:26 AM.
+
 ## Dec 10, 2026, 8:30 PM MT, LOT 3 OF 7 OF THE READ ON THE JOIN (the landing builder's asking of 7:42 to 7:46 PM). No head of mine: nothing changed, nothing committed, no stored ride recorded. Working minutes 10726. Takes none.
 
 - ASKED: `npx vitest run --shard=3/7` on trial/t65-join afdbda1a85a53b47ba82e147de19854bdfb04c4f, alone, niced. A whole checkout does not fit this disk (said NO at 7:43 PM); run in my SPARSE worktree by his YES of 7:46 PM.
