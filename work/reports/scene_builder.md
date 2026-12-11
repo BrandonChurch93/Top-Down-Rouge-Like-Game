@@ -5,6 +5,19 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3080 JOINED AND NAMED; ANSWERS GIVEN ON ROWS (the lead's sc73, sc74; rule 24; written Friday Dec 11, 3:54 PM, 2026 MT)
+
+Main 567ee9a4. The record alone moves, over f05e24fc.
+
+- O3080: f05e24fcf1818d6b5914e54abbea4f809760e0ee on agent/scene-first-boxes, ONE merge of 590f039b and 77bcefaa (sc73). MEASURED: tsc 0; the scenes' whole set 351 files, 349 passed, 2 skipped, 0 failed; 2474 tests passed, 2 expected fail, 17 skipped. NOT RUN: the whole list, pipeline, packer, paint. In the seventh as cut (sc74). PICK: joined under my last head so one head lands; undo: 77bcefaa alone.
+- O2876: as built, stays. A newborn shape has no place before, so it stands one tick (src/scenes/level/model.ts l.5701 to l.5704). A mend needs the rules to say where the stone came from. Undo: none, nothing moved.
+- O2877: as built; rune_stones is not in SHAPES_UNDER_THE_KNIGHT (src/scenes/level/kinds.ts l.2292). A look: open until the look sample (sc44).
+- O2878: the bolt under the knight is the lead's fx54 (kinds.ts l.2276 to l.2280). PICK: the hit figure stays over every shape; reason: a player reads it. The scene lists no item of blood; the order of sparks over the bolt is not re-read.
+- O1932: the six skip rows of tests/scenes/level are mine, said to the tools builder.
+- The giants painter's finding (a card at the step after the Giant Boar Raider's last living step): not a fault by the plan's letter (game-plan/BALANCE.md l.177; game-plan/GAME-PLAN-exact-rules.md l.21, l.79; game-plan/ENEMIES-bosses.md l.231); the file is the rules' (src/sim/loop/sim.ts l.322). His steps are STATED.
+- O3163: LOWERED_IS_SPENT false at src/scenes/level/gone-barriers.ts l.68 on 18f1273d; turned after the lords' rows say sunk, a failing test first.
+- The keeper's seven of rev 303 (O2577, O2716, O3080, O1282, O760, O1265, O1266): each built or in hand, none left to build on nothing. O2577 waits on the app's call of setCovered (src/contracts/level-scene.ts l.228); asked of the screens app builder direct at 3:54 PM.
+
 ## R181'S CURE, THREE WORKING PICTURES, TWO ROWS TO CLOSE (the lead's sc70, sc71, sc72; rule 24; written Friday Dec 11, 1:26 PM, 2026 MT)
 
 Main 567ee9a4. This head brings the record alone, over b3c4ac56.
