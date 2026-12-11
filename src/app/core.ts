@@ -83,6 +83,7 @@ import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
 import { STATUS_MOMENT } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
+import { NO_RIDE_MOMENT } from './fault-no-ride';
 import { ABANDONED } from '../ui/binders/main_menu';
 import { UNREADABLE } from '../ui/binders/resume_panel';
 import type { SavedRun } from '../ui/binders/fixtures/account';
@@ -418,8 +419,13 @@ export interface Core {
    * the save is told (`saves.halt()`: every door of it that writes answers that it did not), so "from the throw
    * on the page writes no record of the ride and none of the account"; the screen is the plate
    * (src/ui/fault-plate.ts) and takes one action alone, by its control and by the way back: `onRelaunch`.
-   * The ride's state stays to be read (the picture under the plate is the ride's, stilled). With no ride on
-   * hand, or the ride ended, nothing is halted: the throw was not in a ride.
+   * The ride's state stays to be read (the picture under the plate is the ride's, stilled).
+   * WITH NO RIDE ON HAND, OR THE RIDE ENDED (work/OWED.md O1379: "a throw with no ride on hand ... leaves the
+   * player a dead page with no word"), the page is halted the same way, for good: nothing steps, the save is
+   * told, and the screen is the plate of a page with no ride (src/app/fault-no-ride.ts: the same panel and the
+   * same one action, by the moment `NO_RIDE_MOMENT` of the same screen's id). PICK (the row names a menu; an
+   * ended ride's Summary is a menu with a state on hand): a ride that has ended is no ride here, as the page's
+   * catch read it before this row. Undone in `halt` by one line.
    */
   halt(): void;
   /** True from `halt` on. */
@@ -641,8 +647,10 @@ export function createCore(options: CoreOptions): Core {
   let leaving: { why: string | null } | null = null;
   /** What `away` gave last, until the rules step again by any other road. */
   let wentAway: { state: State; why: string } | null = null;
-  /** The page's loop threw in a ride (`halt`): for good, until the page launches anew. */
+  /** The page threw (`halt`): for good, until the page launches anew. */
   let halted = false;
+  /** A ride stood and had not ended when the page threw: the plate is the stopped ride's; else the one of a page with no ride (row O1379). */
+  let haltedRiding = false;
   /** The drawing context is gone; and no step by the clock until a press after it is back (l.195, I6; `contextLost`). */
   let gone = false;
   let waits = false;
@@ -2563,7 +2571,8 @@ export function createCore(options: CoreOptions): Core {
     },
     onExport: null,
     halt() {
-      if (sim === null || sim.state.run.end !== null || halted) return;
+      if (halted) return;
+      haltedRiding = sim !== null && sim.state.run.end === null;
       halted = true;
       saves?.halt();
       // What was held for the next step goes: no step is taken to hand it to.
@@ -2588,7 +2597,7 @@ export function createCore(options: CoreOptions): Core {
     onRelaunch: null,
     // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
     // The plate of a loop that threw in a ride stands in the place of every screen, until the page launches anew.
-    screen: () => (halted ? at(RIDE_STOPPED, FAULT_MOMENT) : wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
+    screen: () => (halted ? at(RIDE_STOPPED, haltedRiding ? FAULT_MOMENT : NO_RIDE_MOMENT) : wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
     fixed: () => fixed !== null,
     openScreen(id, moment) {
       wanted = null; landAsked = false; plate = false;

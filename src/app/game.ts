@@ -30,6 +30,7 @@ import type { Composed, Depth, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { faultView } from '../ui/fault-plate';
+import { NO_RIDE_MOMENT, noRideView } from './fault-no-ride';
 import { PLATE_FORM, plateView } from '../ui/land-refused';
 import { layoutWindow } from '../ui/window-rule';
 import { ringAt } from './focus-ring';
@@ -873,10 +874,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The form has not come (it is asked for where a ride begins, below): the stilled field stands alone, and nothing can be pressed.
     if (file === null) { stale = true; composed = null; return; }
     stale = false;
-    const key = JSON.stringify([RIDE_STOPPED_KEY, lay, pct]);
+    // With no ride on hand when the page threw (row O1379) the plate is the one of src/app/fault-no-ride.ts, over the form's own floor.
+    const noRide = core.screen().moment === NO_RIDE_MOMENT;
+    const key = JSON.stringify([RIDE_STOPPED_KEY, noRide, lay, pct]);
     if (key === composedKey) return;
     composedKey = key;
-    composed = compose(faultView(file), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    composed = compose(noRide ? noRideView(file) : faultView(file), lay, { overScene: !noRide || core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
     // The head's width was asked of the widths' table before it had come: the plate is laid again when it has.
     const late = widthsOwed();
     if (late !== null && !pending.has(late)) { pending.add(late); void late.finally(() => { pending.delete(late); composedKey = ''; }); }
@@ -1669,10 +1672,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /**
    * A CALL UNDER THE FRAME'S CATCH (O1748; the manager's BUILD-55, point 2; src/app/ride-fault.ts): a throw
    * inside it in a ride is told in the console, the page is halted and the plate stands, as after a throw in
-   * the frame (`loop`). With no ride on hand it is thrown on, as before (row O1379). True: it ran.
+   * the frame (`loop`). With no ride on hand the same, and the plate is the one of a page with no ride (row
+   * O1379; src/app/fault-no-ride.ts): which of the two stands is the core's to say. True: it ran.
    */
   function guarded(run: () => void): boolean {
-    return underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, run);
+    return underCatch({ tell: (fault) => { console.error(fault); }, halt: rideStopped }, run);
   }
   /**
    * A LISTENER UNDER IT: every listener this file hangs on the window, the document and the canvas is made
@@ -2066,7 +2070,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // does nothing at all, and the clock never hears of it; the fixed step is handed the longer frame after it.
     // The frame runs under a catch (O1168; src/app/ride-fault.ts): a throw in a ride is told in the console, the
     // page is halted, and this loop is not asked again: "the loop stops for good" (the lead, Dec 4, 2026, 9:11 PM MT).
-    const ran = underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
+    const ran = underCatch({ tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
       // A level that stands and is brought to its ride (Retry, Restart; a land asked for at the press) takes no
       // step until the door has answered and one picture more has passed (src/app/world.ts `renewing`,
       // `pictured`): the picture after it is the clock's first, and the field stays drawn meanwhile.
@@ -2083,12 +2087,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (ran) raf = requestAnimationFrame(loop);
   }
 
-  /** A ride stands and has not ended: a throw of the loop is one "in a ride" (BUILD-55, point 2). */
-  const riding = (): boolean => { const state = core.state(); return state !== null && state.run.end === null; };
-
   /**
-   * The loop threw in a ride: the page is halted (core.halt: nothing steps, nothing is written), the held
-   * input goes, what was laid goes (nothing of it stands under the plate), and the plate is painted.
+   * The page threw, in a ride or with none on hand (row O1379): the page is halted (core.halt: nothing steps,
+   * nothing is written), the held input goes, what was laid goes (nothing of it stands under the plate), and
+   * the plate is painted.
    */
   function rideStopped(): void {
     core.halt();
@@ -2215,7 +2217,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // one line `if (!ran) throw thrown;` (the call then returns as the frame's does).
       for (let i = 0; i < steps; i++) {
         let thrown: unknown;
-        const ran = underCatch({ riding, tell: (fault) => { thrown = fault; console.error(fault); }, halt: rideStopped }, stepOnce);
+        const ran = underCatch({ tell: (fault) => { thrown = fault; console.error(fault); }, halt: rideStopped }, stepOnce);
         if (!ran) throw thrown;
       }
     },
