@@ -37,6 +37,11 @@ const R = settingNumber('touch_stick_zone_pct');
 /** A hair of the radius: less than a step of the steer's grid. */
 const HAIR = R / STEER_GRID / STEER_GRID;
 const LAND: Point = { x: R, y: R };
+const FULL_TILT = settingNumber('steer_full_tilt');
+/** One place of the steer's grid: the least a stick hands. */
+const ONE_PLACE = 1;
+/** A tilt on the grid, up and never down, as a stick hands it (src/app/inputs/stick-tilt.ts); the slack is the float's own. */
+const up = (tilt: number): number => Math.ceil(tilt * STEER_GRID - 1 / STEER_GRID / STEER_GRID / STEER_GRID);
 const REST: Point = { x: 0, y: 0 };
 
 /**
@@ -80,7 +85,7 @@ describe('touch_stick_mode (GAME-PLAN-settings.md l.45): the player\'s placement
 describe('touch_stick_size (GAME-PLAN-settings.md l.46; BALANCE-feel.md l.271): the player\'s size is the radius', () => {
   const sizes = views.touchStickSize.sizes;
   for (const word of (settingRow(SIZE) as ChoiceRow).choices as (keyof typeof sizes)[]) {
-    it(`${word}: a radius of ${sizes[word].radius_mm} mm; a finger that far leans the stick whole, half as far by half`, () => {
+    it(`${word}: a radius of ${sizes[word].radius_mm} mm; a finger that far leans the stick whole, at the full tilt's share of it to the full tilt`, () => {
       const stick = playerStick(player({ [SIZE]: word }));
       fit(stick, PX_PER_PT);
       const reach = sizes[word].radius_pt * PX_PER_PT;
@@ -90,8 +95,10 @@ describe('touch_stick_size (GAME-PLAN-settings.md l.46; BALANCE-feel.md l.271): 
       stick.begin(0, LAND.x, LAND.y, REST);
       stick.move(LAND.x + reach, LAND.y);
       expect(stick.steer()).toEqual({ x: STEER_GRID, y: 0 });
-      stick.move(LAND.x + reach / 2, LAND.y);
-      expect(stick.steer()).toEqual({ x: Math.round(STEER_GRID / 2), y: 0 });
+      // By the one rule of a stick's tilt (the lead's ruling of Dec 11, 2026, 11:57 AM MT, row O3153): the full tilt
+      // at `steer_full_tilt` of the radius, the sensitivity at its start; not half the tilt at half the radius.
+      stick.move(LAND.x + reach * FULL_TILT, LAND.y);
+      expect(stick.steer()).toEqual({ x: up(FULL_TILT), y: 0 });
     });
   }
   it('the radius is fitted anew at each fitting: a size set since the last one counts at the next', () => {
@@ -115,7 +122,9 @@ describe('touch_stick_deadzone (GAME-PLAN-settings.md l.47; BALANCE-feel.md l.27
     it(`at ${share}: a finger just inside it steers nothing, just past it steers`, () => {
       const read = player({ [DEAD]: share });
       expect(steerAt(read, share * R - HAIR)).toEqual({ x: 0, y: 0 });
-      expect(steerAt(read, share * R + HAIR).x).toBe(Math.round(share * STEER_GRID));
+      // By the rule (clause (d)): the tilt is nothing at the dead zone's edge and is handed up to the grid, so a
+      // hair past the edge steers one place of the grid; not a tilt as large as the dead zone.
+      expect(steerAt(read, share * R + HAIR).x).toBe(ONE_PLACE);
       expect(steerAt(read, share * R + HAIR).x).toBeGreaterThan(0);
     });
   }
@@ -125,11 +134,12 @@ describe('touch_stick_sensitivity (GAME-PLAN-settings.md l.48; BALANCE-feel.md l
   const row = settingRow(SENS) as RangeRow;
   const tilt = settingNumber('steer_full_tilt');
   for (const sens of [row.least, row.most]) {
-    it(`at ${sens}: the full tilt is reached at the full tilt's share of the radius over ${sens}, and half of it at half that drag`, () => {
+    it(`at ${sens}: the full tilt is reached at the full tilt's share of the radius over ${sens}, and half of it half-way to that drag from the dead zone's edge`, () => {
       const read = player({ [SENS]: sens });
       const drag = (tilt / sens) * R;
       expect(steerAt(read, drag)).toEqual({ x: Math.round(tilt * STEER_GRID), y: 0 });
-      expect(steerAt(read, drag / 2)).toEqual({ x: Math.round((tilt / 2) * STEER_GRID), y: 0 });
+      // By the rule (clause (b)): a straight line from nothing at the dead zone's edge to the full tilt at that drag.
+      expect(steerAt(read, (Number(start(DEAD)) * R + drag) / 2)).toEqual({ x: up(tilt / 2), y: 0 });
       // It is not the drag of the data's start (the two ends of the row are not the start).
       expect(sens).not.toBe(settingNumber(SENS as never));
       expect(drag).not.toBe(tilt * R);

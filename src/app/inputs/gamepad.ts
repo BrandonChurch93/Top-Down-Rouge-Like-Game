@@ -2,12 +2,14 @@
 // (game-plan/GAME-PLAN-settings.md l.276 to l.295, Xbox labels). A button is an intent on its fresh press only.
 // The buttons of the rows of the controller's list of Remap keys (l.309) are read from what the app holds of
 // them and, for a row it holds nothing of, from the plan's own tables.
-import { planTable, settingNumber } from '../../data/index';
+import { planTable, proseNumber, settingNumber } from '../../data/index';
 import { STEER_GRID } from '../../sim/contract/index';
 import type { Bindings, Keys } from '../../ui/binders/remap_keys';
 import { settingRow } from '../../ui/settings-rows';
 import type { Intent } from './intents';
 import { PLAN_KEYS, PLAN_MAP, QUICKS, ROW, TURN_WAYS, bound, capsIn, planKeyRows } from './keyboard';
+import { stickSteer } from './stick-tilt';
+import type { StickRamp } from './stick-tilt';
 import type { ReadSetting } from './touch';
 
 /** The places of the standard mapping (W3C Gamepad, "Standard Gamepad"): names of buttons, not numbers of the game. */
@@ -228,6 +230,10 @@ export function boundButton(kept: Keys | undefined, family: string, action: stri
 
 /** The setting of the row Controller dead zone (GAME-PLAN-settings.md l.52). */
 const DEAD_ZONE = 'gamepad_deadzone';
+/** The lean at which a stick of the controller reaches the full tilt, and the full tilt itself (BALANCE-feel.md l.261, l.513). */
+const FULL_TILT = settingNumber('steer_full_tilt');
+/** The lean at which a stick of the controller reaches the whole tilt: the plan's outer saturation (BALANCE-feel.md l.281), the data's value of the prose. */
+const OUTER_SATURATION = proseNumber('gamepad_outer_saturation');
 /** `id`: the browser's word of the controller (W3C Gamepad, `Gamepad.id`), where the page hands it. */
 export interface PadLike { connected: boolean; axes: readonly number[]; buttons: readonly { pressed: boolean }[]; id?: string }
 
@@ -313,17 +319,17 @@ export class PadReader {
     const lifted = this.was.flatMap((was, i) => (was && !down(i) ? [i] : []));
     let x = pad.axes[PAD_AXES.leftX] ?? 0;
     let y = pad.axes[PAD_AXES.leftY] ?? 0;
-    let len = Math.sqrt(x * x + y * y);
-    // THE LEAN IS SCALED PAST THE DEAD ZONE (BALANCE-feel.md l.281: "radial scaled dead zone"; l.261 and l.513:
-    // the tilt "scales speed smoothly from steer_min_speed_ratio ... just outside the dead zone"; floor reader
-    // 7's fault 49, row O3151): the tilt handed rises from nothing at the dead zone's edge to the full tilt at
-    // the full lean, in the lean's own direction, so the least ride is the plan's least speed and not the speed
-    // of a tilt as large as the dead zone. The rider's curve makes the speed of the tilt (src/sim/rider/index.ts
-    // `speedShareOfTilt`: "the tilt already past the device's dead zone"), as it does of the mouse's (./mouse).
-    // PICK (l.281 names the scaling and no formula): a line, (lean - dead zone) / (full lean - dead zone).
-    // NOT HERE: the outer saturation of l.281, which the data does not hold (the lead rules it apart, sh3av);
-    // the right stick's aim, which is a side and no speed; the touch stick (the lead's sh3aw: held).
-    if (len < dead) { x = 0; y = 0; len = 0; } else { const past = Math.min(1, (len - dead) / (1 - dead)); x = (x / len) * past; y = (y / len) * past; len = past; }
+    // THE TILT OF A STICK, one rule for both sticks and for the touch stick (./stick-tilt; the lead's ruling of
+    // Dec 11, 2026, 11:57 AM MT, row O3153, floor reader 7's fault 49; BALANCE-feel.md l.281: "radial scaled
+    // dead zone ... (outer saturation ...) on both sticks"; l.261 and l.513): nothing inside the dead zone, from
+    // nothing at its edge in a line to `steer_full_tilt` at a lean of `steer_full_tilt`, from there in a line to
+    // the whole tilt at the outer saturation, up to the grid. The rider's curve makes the speed of the tilt
+    // (src/sim/rider/index.ts `speedShareOfTilt`).
+    const ramp: StickRamp = { dead, full: FULL_TILT, whole: OUTER_SATURATION, fullTilt: FULL_TILT };
+    const tilt = stickSteer(x, y, ramp);
+    x = tilt.x / STEER_GRID;
+    y = tilt.y / STEER_GRID;
+    const len = Math.sqrt(x * x + y * y);
     if (len === 0) {
       x = (down(PAD.right) ? 1 : 0) - (down(PAD.left) ? 1 : 0);
       y = (down(PAD.down) ? 1 : 0) - (down(PAD.up) ? 1 : 0);
@@ -333,7 +339,9 @@ export class PadReader {
     const active = len > 0 || pad.buttons.some((b) => b.pressed);
     const ax = pad.axes[PAD_AXES.rightX] ?? 0;
     const ay = pad.axes[PAD_AXES.rightY] ?? 0;
-    const aim = Math.sqrt(ax * ax + ay * ay) < dead ? { x: 0, y: 0 } : { x: ax, y: ay };
+    /** The right stick by the same function (clause (f) of the ruling): its tilt, as shares of the whole. */
+    const aimed = stickSteer(ax, ay, ramp);
+    const aim = { x: aimed.x / STEER_GRID, y: aimed.y / STEER_GRID };
     if (this.back) {
       // A controller that comes back: a button or a lean held at that moment is no press and no focus step until
       // it has been at rest (the lead's ruling of Dec 2, 11:18 PM MT). It still steers: a hold is a hold.
