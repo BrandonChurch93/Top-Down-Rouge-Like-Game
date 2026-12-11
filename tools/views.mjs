@@ -30,6 +30,7 @@ import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { SCROLLS, afterEndSaid, call, keepStill, loadRide, openGamePage, pageStorage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
 import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
+import { refuseDataOnDisk } from './lib/judged-data.mjs';
 import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
 import { SEAM, fingerDevice, fingerPress, stickRules, tapeOf } from './playproof.mjs';
 import {
@@ -1301,6 +1302,9 @@ const MOMENTS_WORDS = { moments: WORDS.moments };
 export async function main(a = args()) {
   // Before anything is read or built: a word that is not the command's is refused (tools/lib/replay-run.mjs, knownWords).
   knownWords(a, WORDS, { tool: 'node tools/views.mjs', bare: 1, head: 'tools/views.mjs' });
+  // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
+  // the command ends here with NOT JUDGED (row O2013; tools/lib/judged-data.mjs).
+  refuseDataOnDisk();
   if (a.moments !== undefined) {
     knownWords(a, MOMENTS_WORDS, { tool: 'node tools/views.mjs --moments <replay>', head: 'tools/views.mjs' });
     return moments(a.moments);

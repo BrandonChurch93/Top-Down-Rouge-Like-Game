@@ -15,6 +15,7 @@
 // machine's Chromium (node tools/views.mjs <unit>), not here.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { at } from '../../tools/lib.mjs';
 import { loadRide, sha256, windowsAsked } from '../../tools/lib/game-page.mjs';
 
