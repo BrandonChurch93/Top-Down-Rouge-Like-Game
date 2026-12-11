@@ -2,12 +2,12 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 134 files, 58,706,484 B (58.7 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 134 files, 58,098,292 B (58.1 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
 | LIVE: the ride goes on under it | 55 | 12,882,628 | 12.9 |
-| OPENS OUT OF PLAY: in one step, the ride standing still under it | 72 | 43,104,368 | 43.1 |
+| OPENS OUT OF PLAY: in one step, the ride standing still under it | 72 | 42,496,176 | 42.5 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
 | OUTSIDE A RIDE ALONE: no moment of a ride names it | 6 | 1,478,208 | 1.5 |
@@ -213,7 +213,6 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/pill.dark.plain.h160.png` | 594 x 432 | 1,026,432 | 650 (1.094; 1290 x 2796; fusion/fusion_m4_upright_phone_t150) | 594 | -56 |  | evolution, fusion |  |  |  |
 | `kit/button.iron.png` | 1500 x 156 | 936,000 | 2068 (1.378; 2752 x 2064; abandon_confirm/abandon_and_ride_ipad) | 1616 | -568 |  | banish_confirm, controller_lost, evolve_fuse_choice, pause, revive_prompt | end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, refund_confirm, upgrades, victory |  |
 | `kit/strip.parchment.png` | 758 x 261 | 791,352 | 830 (1.094; 1290 x 2796; evolution/evolution_m4_upright_phone_t150) | 758 | -72 |  | chest, evolution, fusion, teach_captions |  |  |  |
-| `kit/button.small.gold.png` | 1146 x 172 | 788,448 | 1146 (1.000; 2752 x 2064; banish_confirm/banish_carried_ipad) | 1040 | 0 |  | banish_confirm, level_up, teach_captions | save_notices, settings |  |  |
 | `kit/card.frame.evolved.webp` | 410 x 382 | 626,480 | 410 (1.000; 1290 x 2796; evolution/evolution_m3_upright_phone) | 375 | 0 |  | evolution, fusion |  |  |  |
 | `kit/well.art.chosen.lock.png` | 400 x 383 | 612,800 | not drawn by the page |  |  |  | chest (awaited) |  |  |  |
 | `kit/stepper.plate.webp` | 1146 x 132 | 605,088 | 1140 (0.995; 1290 x 2796; save_notices/controller_lost_menu_upright_phone) | 1042 | 6 |  | save_notices | settings |  |  |
@@ -233,6 +232,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/button.small.iron.png` | 256 x 192 | 196,608 | 287 (1.120; 2752 x 2064; chest/chest_summary_one_ipad) | 224 | -31 |  | chest, evolution, fusion, level_up, save_notices, teach_captions | remap_keys, settings |  |  |
 | `kit/badge.gold.png` | 652 x 72 | 187,776 | 978 (1.500; 3840 x 2160; codex_achievements/one_done_computer_t150) | 815 | -326 |  | evolve_fuse_choice, fusion |  |  |  |
 | `kit/key.wide.webp` | 447 x 102 | 182,376 | 447 (1.000; 3840 x 2160; abandon_confirm/abandon_and_ride_computer_t150) | 388 | 0 |  | banish_confirm, pause, save_notices | credits, end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, mount_won |  |
+| `kit/button.small.gold.png` | 262 x 172 | 180,256 | 262 (1.000; 2752 x 2064; banish_confirm/banish_carried_ipad) | 238 | 0 |  | banish_confirm, level_up, teach_captions | save_notices, settings |  |  |
 | `kit/banner.save.png` | 124 x 285 | 141,360 | 183 (1.474; 1290 x 2796; main_menu/cannot_save_not_approved_upright_phone_t150) | 168 | -59 |  | save_notices | save_notices, settings |  |  |
 | `kit/panel.crest.png` | 350 x 98 | 137,200 | 347 (0.990; 3840 x 2160; abandon_confirm/abandon_and_ride_computer) | 268 | 3 |  | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, save_notices, teach_captions | credits, end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, mount_won, refund_confirm, upgrades, victory |  |
 | `kit/button.iconbox.png` | 176 x 176 | 123,904 | 176 (0.995; 1290 x 2796; abandon_confirm/abandon_and_ride_upright_phone) | 160 | 0 |  | save_notices | credits, remap_keys, save_notices, settings | buy_confirm, refund_confirm, upgrades |  |

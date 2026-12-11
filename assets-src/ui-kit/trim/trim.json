@@ -498,11 +498,11 @@
         ],
         [
           1168,
-          1047
+          163
         ],
         [
           1278,
-          1146
+          262
         ]
       ],
       "y": [
@@ -516,9 +516,10 @@
         ]
       ],
       "size": [
-        1146,
+        262,
         172
       ],
+      "short": 64,
       "rows": {
         "button.small.gold": {
           "caps": [
@@ -529,11 +530,11 @@
             13,
             12
           ],
-          "run": 948
+          "run": 64
         }
       },
       "file": "trim/button.small.gold.png",
-      "sha256": "09c79391c85703306d295a1e1fc82253d2f13ef1c702bf798f185e2cf7e3fade"
+      "sha256": "72fd5154959d4bd75c30754bccdecd8d3e5caa957e623d24df05692fa7d600f9"
     },
     "kit/button.small.iron.png": {
       "of": "assets-src/ui-kit/original/redraw/button.small.iron.normal.png",
