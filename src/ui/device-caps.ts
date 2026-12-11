@@ -64,12 +64,12 @@ const CAP = 'cap ';
 const TOOL = 'tool ';
 const CARD_CAP = /^key cap (\d+)$/;
 const quick = (n: string): string => `quick_pick_${n}`;
-const X = 0, Y = 1, W = 2, H = 3, HALF = 2;
+const X = 0, Y = 1, W = 2, H = 3, HALF = 2, NONE = 0;
 
 const isCap = (el: LayoutElement): boolean => typeof el.text === 'string' && el.part !== undefined && KEY_CAPS.some((begin) => el.part!.startsWith(begin));
 const of = (el: LayoutElement, by: DeviceCaps['by']): boolean => el.part!.startsWith(DEVICE_PARTS[by]);
 /** An element that holds caps and worded lines alone: it is laid whole as the device's moment lays it. */
-const isLegend = (el: LayoutElement): boolean => el.part === undefined && el.text_key === undefined && el.kind === undefined && (el.children ?? []).every((kid) => isCap(kid) || (kid.text_key !== undefined && kid.part === undefined && (kid.children ?? []).length === 0));
+const isLegend = (el: LayoutElement): boolean => el.part === undefined && el.text_key === undefined && el.kind === undefined && (el.children ?? []).every((kid) => isCap(kid) || (kid.text_key !== undefined && kid.part === undefined && (kid.children ?? []).length === NONE));
 
 /** What the app said of the caps; null where it said nothing (a state bound by hand, a finger used last). */
 export const capsSaid = (ui: unknown): DeviceCaps | null => (ui as { deviceCaps?: DeviceCaps | null } | null | undefined)?.deviceCaps ?? null;
@@ -124,7 +124,9 @@ export function deviceCaps(holders: readonly LayoutElement[], said: DeviceCaps |
         kept.splice(at < 0 ? kept.length : Math.min(at, kept.length), 0, ...from.children!.filter(mine).map((kid) => structuredClone(kid)));
         holder.children = kept;
         if (from.pad === undefined) delete holder.pad; else holder.pad = structuredClone(from.pad);
-        for (const kid of kept) { const twin = isCap(kid) ? undefined : from.children!.find((el) => el.name === kid.name); if (twin?.box !== undefined) kid.box = [...twin.box]; }
+        // The worded lines of a button that holds nothing else beside its caps (a tool with a word and a number) stand where the device's file lays them; a holder of more (a card) keeps every box of its own.
+        const lines = kept.filter((kid) => !isCap(kid));
+        if (lines.every((kid) => kid.text_key !== undefined && (kid.children ?? []).length === NONE)) for (const kid of lines) { const twin = from.children!.find((el) => el.name === kid.name); if (twin?.box !== undefined) kid.box = [...twin.box]; }
       }
     }
     // THE LETTERS, by the app's word.

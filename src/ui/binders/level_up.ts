@@ -28,6 +28,7 @@ import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-han
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
+import { bindDeviceCaps } from '../device-caps';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
 
@@ -834,6 +835,8 @@ const STATE_TAGS: readonly string[] = [NEW_TAG, FOUND, HELD_TAG, READY_TAG, MUTA
 const isLoan = (state: State, c: HandCard): boolean => c.item !== null && c.isNew && c.item === state.meta.start.loan;
 
 const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
+/** A tool of the hand, by its kind in a layout file (src/ui/binders/hand-parts.ts `isTool`). */
+const TOOL_KIND = 'tool';
 
 /** A place of the build strip: a slot's piece, by its number and the thing the file shows in it (`build strip slot 3, Spiked Flail`). */
 const STRIP_PLACE = /^(build strip slot \d+), /;
@@ -996,6 +999,8 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // one is bound, on every frame of a hand whose lesson is due; the plate neither moves nor shrinks.
   lowerHandForLesson(elements, file, state, ui);
   const cards = [...each(elements)].filter(isCard);
+  // THE CAPS OF THE TOOLS AND THE CARDS ARE THE DEVICE'S USED LAST (floor reader 7's fault 47, row O3150; src/ui/device-caps.ts): by what the app says, the device's own taken from the standard hand's moment of it.
+  bindDeviceCaps([...each(elements)].filter((el) => el.kind === TOOL_KIND || isCard(el)), { ui, sibling }, HAND_STANDARD.moment);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
   cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
