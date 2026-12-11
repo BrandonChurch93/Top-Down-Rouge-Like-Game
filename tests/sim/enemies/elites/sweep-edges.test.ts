@@ -22,6 +22,14 @@
 // the rim of a Briar Snag on a bearing off x (in the second sweep's block, beside its way round), the two halves
 // of the Belly Belch's "When", the Jarl's axe spot off x, and the fact that makes the fourth equal (a lane that
 // is no strip's is a lash's, cut already, or a rush's, asked clear).
+// A FIFTH SWEEP (seed 5, Dec 10, 2026: twenty-seven changes, eight stood) is held from "the fifth sweep" down:
+// the rim of a Mire Grasp ring on a rider's bearing off x, the side a veteran Houndmaster's Cross-Snap turns to
+// where he stands off the ground's origin, a mark of no group (no number of a shared hit), a Rally whose pack
+// is gone by its strike, and the Recovery of a Twin-Blade Rush whose Finish is refused. Three of its eight
+// change nothing a ride reads: one is caught by tsc (`crossing`, a shot's motion read as a sweep's), one is
+// said twice on the same tick (a site's rest: each caller drops the sites whose rest is over, then `siteFree`
+// asks the same; the two signs changed TOGETHER were caught for a pool and a ridge and not for a patch, which
+// is held here), one is the module's before it is the hand's (a mark's last tick; what it leans on is at the foot).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
@@ -29,7 +37,7 @@ import { addHazard } from '../../../../src/sim/contract/index';
 import type { DataId, Enemy, EnemyHit, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { births, eliteBand, eliteCards, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index';
-import { half, loopBound, makeEliteBed, NEVER, runOut, start } from './bed';
+import { beatsOf, half, loopBound, makeEliteBed, NEVER, PLAYS, runOut, start } from './bed';
 import type { EliteBed } from './bed';
 
 /** A test of this file reads the data's views through a bed: the rule's least for one that reads a carried file. */
@@ -771,5 +779,327 @@ describe('the fourth sweep: what a line of the hand leans on', () => {
     }
     expect(lashes, 'lashes read').toBeGreaterThan(0);
     expect(rushes, 'rushes read').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+// THE FIFTH SWEEP (seed 5).
+
+/** The two bearings off the ground's x the fifth sweep's places are made on: up its y, and on its diagonal. */
+const BEARINGS: [string, Vec][] = [
+  ['up the ground\'s y', { x: 0, y: 1 }],
+  ['on the diagonal', { x: Math.SQRT1_2, y: Math.SQRT1_2 }],
+];
+
+describe('the fifth sweep: the rim of a Mire Grasp ring on a rider\'s bearing off the x axis (ENEMIES-elites.md l.218)', () => {
+  // "Clamped to valid clear ground ensuring `EscapeGap` sideways (2.1 L to another damage shape, 1.63 L to a
+  // solid)" (l.218). ./mire-rings.test.ts holds it with the rider headed down the ground's x, where the two
+  // sides of a ring differ in y alone. Here he is headed up its y and on its diagonal: the width to another
+  // damage shape is measured from the ring's rim ON THE SIDE ASKED, its radius out across the bearing.
+  const heading = 'Mire Grasp, Coven Mire-Witch';
+  const n = num(heading);
+  type Field = { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+
+  it.each(BEARINGS)('the rider headed %s: a solid on one side and a damage shape a hair inside the width from the OTHER rim move the second ring back; either alone, or both on one side, move none', (_name, u) => {
+    const probe = makeEliteBed(eliteOf(heading));
+    const toDamage = probe.data.number('EscapeGap');
+    const r = n('reach_L');
+    const rider: Vec = { x: half(n('rangeFrom_L') + n('range_L')), y: 0 };
+    const alongOf = (p: Vec): number => (p.x - rider.x) * u.x + (p.y - rider.y) * u.y;
+    const sideOf = (p: Vec): number => -(p.x - rider.x) * u.y + (p.y - rider.y) * u.x;
+    /** How far ahead of the rider on his bearing each ring of one try of the card lies; each lies on that line. */
+    const rings = (o: { taken?: (p: Vec, size: number) => boolean; setup?: (bed: EliteBed) => void } = {}): number[] => {
+      const bed = makeEliteBed(eliteOf(heading));
+      const field = bed.ctx.modules.field as Field;
+      const was = field.freePlace;
+      const taken = o.taken ?? ((): boolean => false);
+      field.freePlace = (_s, _c, p, size) => (taken(p, size) ? { x: p.x + size + size + r, y: p.y + size + size + r } : p);
+      try {
+        bed.rider(rider.x, rider.y);
+        bed.state.rider.vel = { x: 0, y: 0 };
+        bed.state.rider.dir = { x: u.x, y: u.y };
+        o.setup?.(bed);
+        start(bed, heading);
+        return bed.hazards().filter((h) => h.own['form'] === 'disk').map((h) => {
+          if (h.shape.kind !== 'circle') throw new Error('a ring of the Grasp is a circle');
+          expect(sideOf(h.shape), 'the ring lies on the rider\'s bearing').toBeCloseTo(0, NEAR);
+          return alongOf(h.shape);
+        });
+      } finally {
+        if (was) field.freePlace = was;
+        else delete field.freePlace;
+      }
+    };
+    const open = rings();
+    expect(open.length, 'the card\'s two rings').toBe(cardOf(probe, heading).acts[0]!.marks.length);
+    expect(open[0]!).toBeCloseTo(n('ahead_L'), NEAR);
+    expect(open[1]!).toBeCloseTo(n('ahead2_L'), NEAR);
+    /** A solid beside the second ring's own place on one side: the gap asked there is not free; a ring's own ground (a thing of no size) is. */
+    const solid = (side: number) => (p: Vec, size: number): boolean => size !== 0 && sideOf(p) * side > 0 && Math.abs(alongOf(p) - n('ahead2_L')) < half(n('ahead_L'));
+    // Inside the width by the root of the machine's own epsilon: clear of a sum's last bit, and no length of the game.
+    const inside = toDamage - Math.sqrt(Number.EPSILON);
+    /** A mark of another body that hurts, a point's width, a hair inside the width from the second ring's rim on one side. */
+    const mark = (side: number) => (bed: EliteBed): void => {
+      const far = r + inside;
+      const at = { x: rider.x + u.x * n('ahead2_L') - side * u.y * far, y: rider.y + u.y * n('ahead2_L') + side * u.x * far };
+      addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Hit', phase: 'live', shape: { kind: 'circle', ...at, r: 0 }, liveAt: 0, endAt: NEVER, once: true, own: {} });
+    };
+    for (const side of [1, -1]) {
+      expect(rings({ taken: solid(side) })[1]!, `a solid on side ${side} alone`).toBeCloseTo(n('ahead2_L'), NEAR);
+      expect(rings({ setup: mark(side) })[1]!, `a mark near the rim of side ${side} alone`).toBeCloseTo(n('ahead2_L'), NEAR);
+      expect(rings({ taken: solid(side), setup: mark(side) })[1]!, `a solid and a mark both on side ${side}, the other open`).toBeCloseTo(n('ahead2_L'), NEAR);
+      const [d1, d2] = rings({ taken: solid(side), setup: mark(-side) }) as [number, number];
+      expect(d1, `a solid on side ${side}, a mark near the other rim: the first ring`).toBeCloseTo(n('ahead_L'), NEAR);
+      expect(d2, `a solid on side ${side}, a mark near the other rim: the second ring is moved back`).toBeLessThan(n('ahead2_L'));
+      expect(d2).toBeGreaterThanOrEqual(d1);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the fifth sweep: a veteran Houndmaster\'s Cross-Snap, of a body off the ground\'s origin and a first lane off its axes (ENEMIES-elites.md l.92)', () => {
+  // The side is the sign of the cross of the first lane with the line FROM HIS BOOTS to the rider. The beds lay
+  // him on the ground's origin (./cross-snap-on-line.test.ts, ./houndmaster.test.ts), where his own place adds
+  // nothing to that line: here he stands off both axes.
+  it.each(BEARINGS)('the first lane %s: the second lane is "angled 30 degrees toward the rider\'s side", whichever side of the first he stands on', (_name, u) => {
+    const heading = 'Chain-Collar Lash, Houndmaster';
+    const trim = eliteTrimMeasures(eliteOf(heading)).numbers as Record<string, number | undefined>;
+    const within = trim['trimWithin_L'];
+    const angle = trim['trimAngle_deg'];
+    if (within === undefined || angle === undefined) throw new Error('the trim names its length and its angle');
+    const bed = makeEliteBed(eliteOf(heading), false, true);
+    const gates = cardOf(bed, heading).acts.filter((act) => act.gate);
+    expect(gates.length, 'the veteran\'s card holds the Cross-Snap, with a check of its own').toBeGreaterThan(0);
+    const o = off(within);
+    const d = half(within);
+    const was = lockOf(o, { x: o.x + u.x * d, y: o.y + u.y * d });
+    for (const act of gates) {
+      for (const side of [1, -1]) {
+        // The rider now: as far down the first lane, and half as far to one side of it.
+        const now = { x: o.x + u.x * d - side * u.y * half(d), y: o.y + u.y * d + side * u.x * half(d) };
+        const far = Math.hypot(now.x - o.x, now.y - o.y);
+        expect(far, 'he stands within the trim\'s length').toBeLessThan(within);
+        const got = act.gate!(lookOf(bed, far, lockOf(o, now)), was);
+        expect(got, `side ${side}`).not.toBeNull();
+        const turned = wrapped(Math.atan2(got!.uy, got!.ux) - Math.atan2(was.uy, was.ux));
+        expect(turned, `side ${side}: the lane turns to the side he stands on, by the trim's angle`).toBeCloseTo(side * radians(angle), NEAR);
+      }
+    }
+  }, LIMIT_MS);
+});
+
+describe('the fifth sweep: a mark of no group shares no hit (CONTRACT 3, H2: "a hazard id of the cast")', () => {
+  /** One play of a card in the open: the number of a shared hit each of its shots bore (Hazard.group), by the group its card names it. */
+  const groupsOf = (heading: string): { g: number; group: number | undefined }[] => {
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(half((eliteHas(heading, 'rangeFrom_L') ? n('rangeFrom_L') : 0) + n('range_L')), 0);
+    start(bed, heading);
+    const seen = new Map<number, { g: number; group: number | undefined }>();
+    const note = (): void => {
+      for (const h of bed.hazards()) if (h.own['form'] === 'shot') seen.set(h.id, { g: Number(h.own['g']), group: h.group });
+    };
+    note();
+    const bound = loopBound(bed, `the shots of ${heading}`);
+    while (bed.bag().card >= 0) {
+      bound();
+      bed.step(1, note);
+    }
+    return [...seen.values()];
+  };
+
+  it('each of the Warlock\'s three orbs hits on its own: none bears the number of a shared hit (l.402)', () => {
+    // The rider spends every live `once` hazard of one `group` on a landed hit (src/sim/rider/words.ts), and
+    // the three orbs are marks of ONE cast: under one number the first orb to land would spend the other two.
+    const orbs = groupsOf('Tri-Orb Barrage, Brimstone Warlock');
+    expect(orbs.length).toBe(makeEliteBed('Brimstone Warlock').cards.find((c) => c.heading === 'Tri-Orb Barrage, Brimstone Warlock')!.acts.length);
+    for (const orb of orbs) {
+      expect(orb.g, 'the card names an orb no group').toBe(0);
+      expect(orb.group, 'an orb bears no number').toBeUndefined();
+    }
+  }, LIMIT_MS);
+
+  it('the control: the Witch\'s two crossed bolts, "capped at one Hit total" (l.143), bear one number between them', () => {
+    const bolts = groupsOf('Crossed Hex-Wands, Elder Briar Witch');
+    expect(bolts.length).toBeGreaterThan(1);
+    for (const bolt of bolts) expect(bolt.g, 'the card names the bolts a group').toBeGreaterThan(0);
+    expect(bolts[0]!.group, 'the first bolt bears a number').toBeDefined();
+    expect(new Set(bolts.map((bolt) => bolt.group)).size, 'and the other the same').toBe(1);
+  }, LIMIT_MS);
+});
+
+describe('the fifth sweep: a Rally whose pack is gone by its strike (ENEMIES-elites.md l.40; SOUND.md l.473, "Rally, strike: the boon takes hold on the pack")', () => {
+  const heading = 'Shield-Wall Rally, Ironclad Captain';
+  const n = num(heading);
+  /** One play of the Captain's Rally with one walker in reach; `gone`: the walker is gone before the strike. */
+  const rally = (gone: boolean): { bed: EliteBed; cue: number; own: number } => {
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(n('reach_L'), 0);
+    const ally = bed.regular(half(n('reach_L')), 0);
+    const at = start(bed, heading);
+    expect(bed.keys().st, 'the Rally began with its tell').toBe('tell');
+    if (gone) ally.gone = true;
+    runOut(bed, at);
+    const strikes = beatsOf(bed).filter((b) => b.beat === 'strike');
+    return { bed, cue: strikes.filter((b) => b.attack === 'Rally').length, own: strikes.filter((b) => b.attack === bed.cards[at]!.name).length };
+  };
+
+  it('the control: with the walker beside him the Rally links it, and says the boon\'s strike beside its own', () => {
+    const { bed, cue, own } = rally(false);
+    expect(bed.links.length).toBe(1);
+    expect(bed.links[0]!.targets.length).toBe(1);
+    expect(cue).toBe(1);
+    expect(own).toBe(1);
+  }, LIMIT_MS);
+
+  it('with the walker gone in the tell the Rally asks no link of the module, says no boon\'s strike, keeps no body and no refresh; its own strike is said still', () => {
+    const { bed, cue, own } = rally(true);
+    expect(bed.links, 'no link is asked, not one of no body').toEqual([]);
+    expect(cue, 'no boon takes hold: its cue is not sent').toBe(0);
+    expect(own, 'the card\'s own strike').toBe(1);
+    expect(bed.bag().rallied).toEqual([]);
+    expect(bed.bag().refreshAt).toBe(-1);
+  }, LIMIT_MS);
+});
+
+describe('the fifth sweep: the Recovery of a Twin-Blade Rush whose Finish is refused (ENEMIES-elites.md l.376)', () => {
+  // "Otherwise 0.68 s standalone Recovery" (l.376). PICK of the hand, marked at the line (play.ts, the chain's
+  // end): a Finish refused when the pivot is over (its tell would not begin whole in the window,
+  // ENEMIES-behaviours.md l.37) leaves the Rush its standalone Recovery, COUNTED FROM THE TICK ITS STRIKE
+  // ENDED, the pivot's beat a part of it. ./cards-window.test.ts holds that the Finish is not laid and the
+  // card ends; here, when.
+  it('the Rush ends its Recovery\'s length after its strike ended: the pivot it waited is not counted a second time', () => {
+    const heading = 'Twin-Blade Rush, Dread Champion';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(n('range_L'), 0);
+    const at = start(bed, heading);
+    const card = bed.cards[at]!;
+    const bag = bed.bag();
+    expect(card.chain, 'the Rush links into a Finish').not.toBeNull();
+    const pivot = card.chain!.rest;
+    expect(pivot, 'the pivot is a length of time').toBeGreaterThan(0);
+    expect(pivot).toBe(bed.ctx.ticks(n('pivot_s')));
+    const recovery = bed.ctx.ticks(n('recovery_s'));
+    expect(recovery, 'the standalone Recovery outlasts the pivot').toBeGreaterThan(pivot);
+    const toPivot = loopBound(bed, 'the Rush\'s pivot');
+    while (bag.st !== 'chain') {
+      toPivot();
+      bed.step();
+    }
+    const struck = bed.state.clock.tick;
+    expect(bag.until, 'the pivot is counted from the tick the strike ended').toBe(struck + pivot);
+    // The window is moved off the Champion by its own width, twice: no part of the Finish's paint is in it.
+    const view = bed.state.view;
+    view.x += view.w + view.w;
+    const toRecovery = loopBound(bed, 'the end of the pivot');
+    while (bag.st === 'chain') {
+      toRecovery();
+      bed.step();
+    }
+    expect(bed.state.clock.tick, 'the pivot ran its length').toBe(struck + pivot);
+    expect(bag.card, 'the Finish did not begin: the card is the Rush still').toBe(at);
+    expect(bag.st).toBe('recover');
+    expect(bag.until, 'the Recovery ends its own length after the strike did').toBe(struck + recovery);
+    const toEnd = loopBound(bed, 'the end of the Rush');
+    while (bag.card >= 0) {
+      toEnd();
+      bed.step();
+    }
+    expect(bed.state.clock.tick).toBe(struck + recovery);
+    expect(bed.hazards().filter((h) => h.own['harm'] === true), 'no blade of the Finish was laid').toEqual([]);
+  }, LIMIT_MS);
+});
+
+describe('the fifth sweep: the tick the rest of a glyph\'s site is over, as the Witch\'s own bag keeps it (ENEMIES-elites.md l.143; ENEMIES-behaviours.md l.523)', () => {
+  // "Obeying `LandRule.SiteRest` 1.50 s" (l.143), "from the end of the live phase before the same footprint may
+  // host another instance" (l.523). The hand says the last tick of a site's rest twice on one tick (each caller
+  // drops the bag's sites whose rest is over, then `siteFree` asks the same of each), so one changed sign of
+  // the two changes nothing. The two together are caught for a pool (./bile-belly-troll.test.ts) and a ridge
+  // (./obsidian-scarab-guard.test.ts), and were caught by nothing for a patch: ./glyph-site-rest.test.ts and
+  // ./patches.test.ts hold the tick by the module's mark of the rest, and the bag's own note beside it was
+  // read at its last tick by no test. Here the Witch's next glyph is due on the same crossing.
+  const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+  const n = num(heading);
+  /** A second cast from the same place whose glyph is due `after` ticks after the first glyph's end: the tick each glyph it laid was laid on, and the tick asked. */
+  const second = (after: number): { laid: number[]; due: number } => {
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    const stood = { ...bed.e.pos };
+    const at = start(bed, heading);
+    const began = bed.state.clock.tick;
+    const bag = bed.bag();
+    bag.cds = bag.cds.map(() => NEVER);
+    const glyphs = (): Hazard[] => bed.hazards().filter((h) => h.own['form'] === 'patch');
+    const toGlyph = loopBound(bed, 'the first glyph');
+    while (glyphs().length === 0) {
+      toGlyph();
+      bed.step();
+    }
+    const first = glyphs()[0]!;
+    // How long after its card began a glyph is laid: the second cast's is laid as long after its own.
+    const lag = bed.state.clock.tick - began;
+    const due = first.endAt + after;
+    const begin = due - lag;
+    expect(begin, 'the second cast begins after the first is over').toBeGreaterThan(bed.state.clock.tick);
+    const toBegin = loopBound(bed, 'the tick before the second cast');
+    while (bed.state.clock.tick < begin - 1) {
+      toBegin();
+      bed.step();
+    }
+    expect(bag.card, 'the first cast is over').toBe(-1);
+    bed.e.pos = { ...stood };
+    bed.e.prev = { ...stood };
+    bag.cds[at] = 0;
+    bed.step();
+    expect(bag.card, 'the second cast begins on its tick').toBe(at);
+    bag.cds = bag.cds.map(() => NEVER);
+    const laid = new Map<number, number>();
+    const note = (): void => {
+      for (const h of glyphs()) if (h.id !== first.id && !laid.has(h.id)) laid.set(h.id, bed.state.clock.tick);
+    };
+    runOut(bed, at, note);
+    return { laid: [...laid.values()], due };
+  };
+
+  it('a glyph due on the same crossing a tick before the rest is over is not laid; one due ON the tick it is over is', () => {
+    const probe = makeEliteBed(eliteOf(heading));
+    const rest = cardOf(probe, heading).patch!.rest;
+    expect(rest).toBe(probe.ctx.ticks(n('glyphSiteRest_s')));
+    expect(rest).toBeGreaterThan(1);
+    expect(second(rest - 1).laid, 'a tick before the rest is over').toEqual([]);
+    const on = second(rest);
+    expect(on.laid, 'on the tick the rest is over').toEqual([on.due]);
+  }, LIMIT_MS);
+});
+
+describe('the fifth sweep: what a line of the hand leans on', () => {
+  it('every mark the hand lays is the enemies\' module\'s own hazard, and every act tells for a tick at least: the module ends a mark on its last tick before the hand tends it', () => {
+    // ../../../../src/sim/enemies/elites/play.ts `tend` spends a mark of the bag "if (tick >= h.endAt)". The
+    // module's move of the tick (src/sim/enemies/index.ts `move`; this folder's bed does the same) has spent
+    // every hazard whose owner is 'enemies' on its `endAt` before any body thinks, and `tend` drops a spent
+    // mark from the bag first; so that line is reached with its tick on a mark laid on this very tick alone,
+    // one of no tell and no live time. No card has one (the foot of the first sweep: every mark warns for a
+    // tick), and a summon's circle is told for its act's tell. A hazard of another owner, or an act of no
+    // tell, fails here, and its owner then holds that line by a ride.
+    let laid = 0;
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const at = start(bed, play.heading);
+        for (const act of bed.cards[at]!.acts) expect(act.tell, `${play.heading}: an act's tell`).toBeGreaterThan(0);
+        const note = (): void => {
+          for (const h of bed.hazards()) {
+            expect(h.owner, `${play.heading}, ${String(h.own['form'])}`).toBe('enemies');
+            laid += 1;
+          }
+        };
+        note();
+        runOut(bed, at, note);
+      }
+    }
+    expect(laid).toBeGreaterThan(0);
   }, LIMIT_MS);
 });
