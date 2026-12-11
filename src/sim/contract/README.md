@@ -1229,6 +1229,7 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 
 - The fault: the pale line of a danger mark (addendum 029) ran on over a map wall's face, where the mark's own paint is hidden.
 - THE CLAUSE (`world.ts`, over `line`): the second listing is still the first in every field, with one thing it may carry that the first does not: the map's walls, as more boxes of `paintCut.boxes`, in the form and the frame of a box there, read by the rule of `paintCut` as it stands. Every box of the first stands on the second too. No type moved; no paint of the first moves.
+- RESTATED Dec 11, 2026 (kit/REQUESTS.md R128; the lead's ruling ct99 of 3:39 AM MT: the scene's working pick stands and the contract follows it): a clipped mark's FIRST (its hazard carries the walls' clip, its shape has a centre, a solid of the clip stands nearer its place than `size` + `mark_paint_outset_L`) carries `wedges` and with them the box of every such solid, and its paint ends at them. "No paint of the first moves" stands for the boxes the line alone carries (the map's walls as the scene draws them, after the first's); it no longer says that a first never ends at a wall. Where no drawn wall reaches the line, the second's boxes are the first's. No type moved.
 - Who: the scene's builder hands the boxes on the line's item alone; the marks' painter reads the line's own `paintCut` and keeps no memory of the first, as before.
 - Held by `tests/sim/contract/world-line-walls.test.ts` (5 tests; red first: the sentence's test, 1 of 5).
 
