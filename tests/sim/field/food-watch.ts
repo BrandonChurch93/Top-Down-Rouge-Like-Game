@@ -18,6 +18,7 @@ import { LINE, PICKUP, PROP } from '../../../src/sim/field/index';
 import type { PickupKind } from '../../../src/sim/index';
 import { BED_SEEDS, start } from '../integration/bed';
 import type { BedRider } from '../integration/bed';
+import { seen } from './food-seeker';
 
 /** The field's own bag, the food's part (src/sim/field/index.ts, FieldOwn). */
 interface Bag {
@@ -210,6 +211,11 @@ export interface FoodRide {
   lying: number;
   /** How far the knight was from the nearest food breakable at the last tick, in L; Infinity with none. */
   nearest: number;
+  /**
+   * The food breakables that reached the view while they stood (BALANCE-feel.md l.404), each with the first
+   * tick whose end found it so: the state the rider is asked on next.
+   */
+  viewed: { id: number; tick: number }[];
   /** The standard breakables and the tactical items of the same ride. */
   std: {
     dues: StdDue[];
@@ -252,7 +258,7 @@ export function foodRide(name: string, seed: number, rider: BedRider, from: RunS
   const real = modules.field;
   const out: FoodRide = {
     name, seed, steps: 0, hash: '', end: null, wave: 0, dues: [], laid: [], given: [], ended: [], broken: [], taken: [],
-    most: 0, mostTick: 0, standing: [], lying: 0, nearest: Infinity,
+    most: 0, mostTick: 0, standing: [], lying: 0, nearest: Infinity, viewed: [],
     std: { dues: [], laid: [], broken: [], carried: [], ended: [], marks: [], taken: [], carrying: {}, lying: [], most: Object.fromEntries(TACTICS.map((k) => [k, 0])), standing: [] },
   };
   const twin = new Stream(seed, DROPS);
@@ -472,6 +478,9 @@ export function foodRide(name: string, seed: number, rider: BedRider, from: RunS
       out.mostTick = state.clock.tick;
     }
     for (const kind of TACTICS) out.std.most[kind] = Math.max(out.std.most[kind]!, tacticalOn(state, kind));
+    for (const p of foodProps(state)) {
+      if (seen(state, p.pos, p.radius) && !out.viewed.some((v) => v.id === p.id)) out.viewed.push({ id: p.id, tick: state.clock.tick });
+    }
   }
   out.std.carrying = { ...bag(state).carriers };
   out.std.lying = state.field.pickups.filter((p) => (TACTICS as readonly string[]).includes(p.kind)).map((p) => p.kind);

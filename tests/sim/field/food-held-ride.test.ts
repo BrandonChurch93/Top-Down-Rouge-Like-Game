@@ -58,6 +58,19 @@
 // that he rides away from keeps one of the two to the level's end, and an item he lets lie keeps one too;
 // with both places held, the next roll of that kind is lost.
 //
+// THE THIRD PART, of Dec 11, 2026 (rule 24, my own piece, for the one ruling the food's finding waits on):
+// THE KNIGHT WHO TURNS TO HIS FOOD (./food-seeker.ts), on four rides more, both seeds of the bed. The
+// stander and the kiter never turn to a food; these two do, and they are the two ends of what a player
+// who wants his food can have. The one who KNOWS rides to any food on the field, seen or not, as no player
+// can: the most the food of a level gives. The one who SEES rides only to a food that reaches his view, as a
+// player who reads the screen: the plan's edge arrows are "for dropped chests and off-screen Elites only"
+// (game-plan/BALANCE-feel.md l.128), and a food breakable is laid past the edge of the view (l.398), so
+// nothing on the screen says where one was laid.
+// WHAT THESE RIDES SHOW OF PLAY (the clauses 28 and 29; the plan as written and no fault of the build): the
+// knight who sees eats every food that comes into his view and still loses a part of his breakables, each
+// laid a little past the edge and never seen on the way he rode; and in this level it is not the limit that
+// keeps them from him, for no opportunity of his is skipped.
+//
 // No expected number is typed: every time, size and count is a setting, a field of the level or a sum of
 // them, or the length of a list of the ride.
 import { describe, expect, it, vi } from 'vitest';
@@ -68,6 +81,7 @@ import { LINE, PICKUP, field } from '../../../src/sim/field/index';
 import { BED_SEEDS, CAP_STEPS, EveryTickRider, StandRider, level, realModules, start } from '../integration/bed';
 import { LEVEL_LIMIT_MS } from '../rider/ride-limit';
 import { fieldFixture, tick } from './helpers';
+import { FoodSeeker } from './food-seeker';
 import { NO_MARK, TACTICS, dueWave, foodRide, stdWave } from './food-watch';
 import type { Due, FoodRide } from './food-watch';
 
@@ -91,15 +105,19 @@ const LAST = Math.floor(level.lengthS / settingNumber('food_every_s'));
 const FROM: RunStart = { ...start, keptAlive: true };
 const odd = (n: number): boolean => n % (1 + 1) === 1;
 
-type Who = 'stand' | 'kiter';
+type Who = 'stand' | 'kiter' | 'sees' | 'knows';
 const rides = new Map<string, FoodRide>();
+/** The ticks a seeker of these rides rode to a food, by the ride's key. */
+const sought = new Map<string, number>();
 /** A ride, made once: to the tick after the level's last opportunity. */
 function ride(who: Who, seed: number): FoodRide {
   const key = `${who} ${seed}`;
   let made = rides.get(key);
   if (made === undefined) {
-    made = foodRide(who, seed, who === 'stand' ? new StandRider() : new EveryTickRider(seed), FROM, dueWave(LAST) + 1, CAP_STEPS, PLUNDERER);
+    const seeker = who === 'sees' || who === 'knows' ? new FoodSeeker(seed, who === 'knows') : null;
+    made = foodRide(who, seed, seeker ?? (who === 'stand' ? new StandRider() : new EveryTickRider(seed)), FROM, dueWave(LAST) + 1, CAP_STEPS, PLUNDERER);
     rides.set(key, made);
+    if (seeker !== null) sought.set(key, seeker.sought);
   }
   return made;
 }
@@ -426,4 +444,89 @@ describe('WHAT THE RIDES SHOW OF PLAY: the two places of a tactical item are hel
     const after = lostOf(r).filter((x) => x.tick > Math.max(...kept));
     expect([...new Set(after.map((x) => x.kind))].sort()).toEqual([...TACTICS].sort());
   });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The knight who turns to his food
+
+/** The foods a ride laid on the ground: one of each breakable broken, one of each carrier killed. */
+const laidFoods = (r: FoodRide): number => r.broken.length + r.ended.filter((e) => e.food !== null).length;
+const ids = (list: readonly { id: number }[]): number[] => list.map((x) => x.id).sort((a, b) => a - b);
+const skipped = (r: FoodRide): Due[] => r.dues.filter((d) => d.made === 'none');
+
+describe('THE KNIGHT WHO TURNS TO HIS FOOD: the bed\'s kiter, who rides to the nearest food while there is one for him (BALANCE-build.md l.118, l.122, l.130, l.132; BALANCE-feel.md l.128, l.398, l.404)', () => {
+  it('(25) he is the bed\'s kiter while no food is laid: to the tick of the first opportunity the one who sees, the one who knows and the kiter come to the same hash in the same steps; over the whole level each rides to food and ends elsewhere', () => {
+    const short = (rider: EveryTickRider | FoodSeeker): FoodRide => foodRide('short', SEED, rider, FROM, dueWave(1), CAP_STEPS, PLUNDERER);
+    const kiter = short(new EveryTickRider(SEED));
+    // The ride's last tick is the one the first breakable is laid on: no rider was yet asked with it on the field.
+    expect(kiter.dues.map((d) => d.made)).toEqual(['prop']);
+    expect(kiter.laid.map((l) => l.tick)).toEqual([kiter.dues[0]!.tick]);
+    for (const knows of [false, true]) {
+      const seeker = new FoodSeeker(SEED, knows);
+      const r = short(seeker);
+      expect(seeker.sought).toBe(0);
+      expect(r.steps).toBe(kiter.steps);
+      expect(r.hash).toBe(kiter.hash);
+    }
+    for (const who of ['sees', 'knows'] as const) {
+      for (const seed of BED_SEEDS) {
+        const r = ride(who, seed);
+        expect(sought.get(`${who} ${seed}`)).toBeGreaterThan(0);
+        expect(r.hash).not.toBe(ride('kiter', seed).hash);
+      }
+    }
+  });
+
+  for (const seed of BED_SEEDS) {
+    it(`(26) the one who knows, seed ${seed}: he is fed through the whole level: no opportunity is skipped, every breakable laid for him is broken and none stands, every food laid is taken and none lies, and the field never comes to food_field_cap`, () => {
+      const r = ride('knows', seed);
+      expect(r.end).toBeNull();
+      expect(r.dues.map((d) => d.n)).toEqual(Array.from({ length: LAST }, (_, i) => i + 1));
+      expect(skipped(r)).toEqual([]);
+      expect(r.laid.length).toBe(r.dues.filter((d) => d.made === 'prop').length);
+      expect(r.laid.length).toBeGreaterThan(0);
+      expect(ids(r.broken)).toEqual(ids(r.laid));
+      expect(r.standing).toEqual([]);
+      expect(r.taken.length).toBe(laidFoods(r));
+      expect(r.lying).toBe(0);
+      expect(r.most).toBeLessThan(CAP);
+    });
+  }
+
+  it('(27) "`food_heal` = 30 HP of missing health, not a percent", on the real loop: each food the four rides take heals food_heal, or all that is missing where less is; the rides hold a food of each', () => {
+    const taken = (['sees', 'knows'] as const).flatMap((who) => BED_SEEDS.flatMap((seed) => ride(who, seed).taken));
+    for (const t of taken) expect(t.after).toBe(Math.min(t.maxHp, t.hp + HEAL));
+    expect(taken.some((t) => t.maxHp - t.hp > HEAL)).toBe(true);
+    expect(taken.some((t) => t.maxHp - t.hp > 0 && t.maxHp - t.hp < HEAL)).toBe(true);
+  });
+
+  for (const seed of BED_SEEDS) {
+    it(`(28) the one who sees, seed ${seed}: each breakable is laid whole outside his view; each that reaches it later he breaks, and eats its food; each that stands at the level's end never reached it`, () => {
+      const r = ride('sees', seed);
+      expect(r.end).toBeNull();
+      expect(r.laid.length).toBeGreaterThan(0);
+      for (const l of r.laid) {
+        expect(l.past).toBeGreaterThanOrEqual(PAST - hair(PAST));
+        // Seen, if ever, on a later tick than the one it was laid on.
+        for (const v of r.viewed.filter((x) => x.id === l.id)) expect(v.tick).toBeGreaterThan(l.tick);
+      }
+      expect(ids(r.broken)).toEqual(ids(r.viewed));
+      expect(ids(r.standing)).toEqual(ids(r.laid).filter((id) => !ids(r.viewed).includes(id)));
+      expect(r.taken.length).toBe(laidFoods(r));
+      expect(r.lying).toBe(0);
+    });
+  }
+});
+
+describe('WHAT THESE RIDES SHOW OF PLAY: a food breakable is laid past the edge of the view, and nothing says where (BALANCE-build.md l.118, l.130; BALANCE-feel.md l.128, l.398)', () => {
+  for (const seed of BED_SEEDS) {
+    it(`(29) seed ${seed}: of the same count of breakables laid for both, the one who sees leaves standing what never reached his view and eats fewer foods than the one who knows; and no opportunity of his is skipped: it is not the limit that keeps them from him`, () => {
+      const sees = ride('sees', seed);
+      const knows = ride('knows', seed);
+      expect(sees.laid.length).toBe(knows.laid.length);
+      expect(sees.standing.length).toBeGreaterThan(0);
+      expect(sees.taken.length).toBeLessThan(knows.taken.length);
+      expect(skipped(sees)).toEqual([]);
+    });
+  }
 });
