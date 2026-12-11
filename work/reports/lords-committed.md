@@ -478,3 +478,7 @@ Next lot: late.ts and by-name.ts.
   - MEASURED on 9772977d: tests/sim/boss/lords, 117 files, 116 passed, 1 skipped; 1959 tests passed, 19 skipped, 0 failed. tsc 112 lines, all under tests/world/effects.
   - NOT RUN: the whole npm test, the build, the capture folder. NOT PLAYED: no stored ride made or moved by me.
   - Free disk 5264 MB.
+- Dec 11, 2026, 7:53 AM MT. JOURNAL. Lot 9, the sweep of src/sim/boss/lords/warden.ts, is run through: 67 lines changed one at a time, 57 went red, 10 stood (W10, W12, W15, W17, W20, W22, W23, W28, W36, W46). W22 and W23 change nothing that can be read (the head's own clamps hold them). Tests for the other eight are next, in tests/sim/boss/lords/warden-edges.test.ts, one head over 9772977d.
+  - Mails since the last entry: floor reader 5 asked a yes to narrow tests/lands/la5/elite-cards.test.ts over his f5baa44d on four measured causes; I said yes on three terms (no clause leaves, each cause written beside it, green at the data's own disk and at 0.67 and 0.83, said which he ran). The prober's pr90 (no commit made at GitHub itself): MEASURED, my 111 commits not in main 567ee9a4 carry Brandon's name and the noreply address as author and committer; none made at GitHub. My commits already in main were not read for it.
+  - NOT RUN: the whole npm test, the build, the capture folder. NOT PLAYED.
+  - Free disk 5257 MB.
