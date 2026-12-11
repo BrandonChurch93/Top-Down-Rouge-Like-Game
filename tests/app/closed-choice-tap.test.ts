@@ -29,6 +29,8 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { rideForms } from '../../src/app/forms';
+import { settingNumber } from '../../src/data/index';
+import { ticksOf } from '../../src/sim/contract/index';
 import { chestOf } from '../../src/ui/binders/chest';
 import { pctOf } from '../../src/ui/chest-extras';
 import { textScales } from '../../src/ui/window-rule';
@@ -152,6 +154,34 @@ describe('a tap on a closed choice of the chest\'s choice (row O2926)', () => {
       core.act(cardId(other));
       core.step();
       expect(answers(core), `${cell.at}: the bare act after the tap`).toEqual([chestOf(core.state()!)!.choices[other]]);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+
+  // ON THE PAGE A CARD OF A LIST THAT SCROLLS ACTS AT THE FINGER'S LIFT, NOT AT ITS LANDING (src/app/game.ts, the
+  // pointer's landing: "A finger on a control inside a list that scrolls does not act at the press ... The press
+  // waits for the lift"; the lot of more than two changes lays its choices in such a list). The page steps
+  // between the landing and the lift: the finger's mark waits through them. The stretch ridden is the rest of
+  // a long press, the longest a finger is named to stay in the game's own numbers (`level_up_long_press_s`).
+  it('the finger\'s mark waits for the lift: a finger lands on a closed choice, the steps of a long press pass, and its act at the lift opens that choice and sends nothing; the same again takes it', () => {
+    let seen = 0;
+    for (const { cell, core, closed } of cells(true)) {
+      const place = closed.find((at) => cardOf(core, at) !== null)!;
+      const choice = chestOf(core.state()!)!.choices[place]!;
+      for (const sent of [[], [choice]]) {
+        const card = cardOf(core, place)!;
+        expect(core.handRest({ id: card.id, name: card.name }), `${cell.at}: the chest holds no finger back`).toBe(false);
+        for (let n = 0; n < ticksOf(settingNumber('level_up_long_press_s')); n++) core.step();
+        expect(answers(core), `${cell.at}: the steps before the lift send nothing`).toEqual([]);
+        core.act(card.id);
+        core.step();
+        expect(answers(core), `${cell.at}: the act at the lift on the choice ${choice} at place ${place}, ${sent.length > 0 ? 'open' : 'closed'}`).toEqual(sent);
+        if (sent.length === 0) {
+          expect(said(core, usesOf(core, place)).length, `${cell.at}: the lines of the choice the finger lifted on are drawn`).toBeGreaterThan(0);
+          expect(said(core, usesOf(core, 0)), `${cell.at}: the lines of the first choice are not`).toHaveLength(0);
+        }
+      }
       seen += 1;
     }
     expect(seen).toBeGreaterThan(0);
