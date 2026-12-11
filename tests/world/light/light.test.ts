@@ -28,6 +28,16 @@
 //      (`weapon_ground_alpha_max`, game-plan/BALANCE-weapons.md l.1211, read by its name), however many lights
 //      meet and however strong the look makes them: a ground danger mark under it reads. (Three weapons live
 //      at once washed the ground out on the first stills, Dec 10, 2026.)
+// THE PLAYER'S WORDS (game-plan/GAME-PLAN-settings.md; handed to the light by `setWords`, each for itself, as the
+// scene hands them to its painters; null or absent is the setting's own start):
+//  13. `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming ...
+//      pickups or the knight"; BALANCE-weapons.md l.1209): a weapon's light is its light times the slider; a
+//      gem's is not touched; nothing else of the picture is dimmed by it;
+//  14. `flashing` (l.36: "`reduced` caps luminance pulses ...; `off` removes all flashes"): a weapon's light
+//      comes and goes with its shape, a pulse of luminance: `off` lays none of it, `reduced` the look's share
+//      of it (a PICK of the look: no line of the plan gives the share), `on` all of it;
+//  15. `graphics_quality` (l.41, a cosmetic layer scaled by the tier): `low` is the named fallback (no light
+//      map; the grade and the coded shadows stay), `medium` and `high` lay the map. A PICK.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE, buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
@@ -292,6 +302,76 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
       expect(top).toBeGreaterThan(0);
     }
   }, RIDE_MS);
+
+  describe('the player\'s words', () => {
+    /** The land's look in the bed's dusk, its weapon's light times `share`. */
+    const duskAt = (share: number) => (level: string): ReturnType<typeof landLook> => {
+      const look = dusk(level);
+      return look === null ? null : { ...look, weapon: { ...look.weapon, gain: look.weapon.gain * share } };
+    };
+    /** The table's bytes of the bed for a light made with `lookOf` and handed `words`. */
+    const bytesOf = (sim: Sim, lookOf: (level: string) => ReturnType<typeof landLook>, words?: Parameters<ReturnType<typeof createLevelLight>['setWords']>[0]): number[] => {
+      const light = createLevelLight(lookOf);
+      if (words) light.setWords(words);
+      light.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
+      return [...light.mapBytes()];
+    };
+    /** Two tables alike within one of 255 a channel (a product of two shares rounds either way). */
+    const alike = (a: number[], b: number[]): boolean => a.length === b.length && a.every((v, k) => Math.abs(v - b[k]!) <= 1);
+
+    it('Effect brightness: a weapon\'s light is its light times the slider, a gem\'s is not touched, and the start is the setting\'s own', () => {
+      const sim = bed();
+      const start = settingNumber('vfx_brightness_pct');
+      const whole = bytesOf(sim, dusk), none = bytesOf(sim, duskAt(0));
+      expect(alike(whole, none), 'the bed bites: the weapon lights something').toBe(false);
+      expect(bytesOf(sim, dusk, { brightnessPct: null })).toEqual(whole);
+      expect(bytesOf(sim, dusk, { brightnessPct: start })).toEqual(bytesOf(sim, duskAt(start / 100)));
+      const half = start / 2;
+      expect(alike(bytesOf(sim, dusk, { brightnessPct: half }), bytesOf(sim, duskAt(half / 100))), 'at half the slider, half the weapon\'s light').toBe(true);
+      expect(alike(bytesOf(sim, dusk, { brightnessPct: half }), whole), 'and that is not the whole light').toBe(false);
+      // at nothing of the slider the gems still light: the table is the one of a weapon that gives no light
+      expect(bytesOf(sim, dusk, { brightnessPct: 0 })).toEqual(none);
+      expect(none.some((v, k) => k % 4 !== 3 && v !== none[k % 4]), 'a gem lights its place without the weapon').toBe(sim.state.field.gems.length > 0);
+    }, RIDE_MS);
+
+    it('Flashing: off lays none of a weapon\'s light, reduced the look\'s share of it, on all of it', () => {
+      const sim = bed();
+      const look = landLook(levelId(sim.state.meta.level))!;
+      expect(look.reducedShare).toBeGreaterThan(0);
+      expect(look.reducedShare).toBeLessThan(1);
+      const whole = bytesOf(sim, dusk);
+      expect(bytesOf(sim, dusk, { flashing: 'on' })).toEqual(whole);
+      expect(bytesOf(sim, dusk, { flashing: null })).toEqual(whole);
+      expect(bytesOf(sim, dusk, { flashing: 'off' })).toEqual(bytesOf(sim, duskAt(0)));
+      expect(alike(bytesOf(sim, dusk, { flashing: 'reduced' }), bytesOf(sim, duskAt(look.reducedShare)))).toBe(true);
+      expect(alike(bytesOf(sim, dusk, { flashing: 'reduced' }), whole), 'reduced is less than the whole').toBe(false);
+      // the two words together: each takes its own share
+      const half = settingNumber('vfx_brightness_pct') / 2;
+      expect(alike(bytesOf(sim, dusk, { flashing: 'reduced', brightnessPct: half }), bytesOf(sim, duskAt((look.reducedShare * half) / 100)))).toBe(true);
+    }, RIDE_MS);
+
+    it('Graphics quality: low is the named fallback, medium and high lay the map; the shadows stay at every tier', () => {
+      const sim = bed();
+      const view = viewOfState(sim.state, 1920, 1080);
+      const fallback = createLevelLight(dusk);
+      fallback.setMap(false);
+      fallback.begin(sim.state, 0, view, false);
+      for (const [quality, map] of [['low', false], ['medium', true], ['high', true], [null, true]] as const) {
+        const light = createLevelLight(dusk);
+        light.setWords({ quality });
+        light.begin(sim.state, 0, view, false);
+        expect(light.facts().map, String(quality)).toBe(map);
+        expect(light.shadows(), String(quality)).toEqual(fallback.shadows());
+        if (!map) expect([...light.mapBytes()]).toEqual([...fallback.mapBytes()]);
+      }
+      // the map set off by hand stays off whatever the tier
+      const off = createLevelLight(dusk);
+      off.setMap(false);
+      off.setWords({ quality: 'high' });
+      off.begin(sim.state, 0, view, false);
+      expect(off.facts().map).toBe(false);
+    }, RIDE_MS);
+  });
 
   it('the map covers the whole view, at the closer start of the field and at the whole view', () => {
     for (const view of ['data', 'one'] as const) {
