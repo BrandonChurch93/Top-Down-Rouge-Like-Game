@@ -3,6 +3,434 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## THE POWDER KEG'S HIT TAKES NO OPENING'S BONUS ON A LORD (ld178a); branch agent/la5-heading, over dd219d48
+
+Written 5:00 PM MT, Dec 10, 2026 (clock read by the shell), 5528 MB free.
+The order: the lead's ld178a of 4:40 PM MT, on a finding of the contract's builder. RULED there: "the Kegs hit
+(weapon keg) takes no openings bonus on any class". The plan: game-plan/BALANCE-build.md l.124, "No crit,
+opening, Shock or Smite".
+
+WHAT IT HOLDS
+- ade3b61e RED: NEW tests/sim/boss/lords/keg-no-opening.test.ts, 16 tests, two for the lord of each land.
+  One with the real field and the real enemies' module: a keg taken by the rider in the opening. One at the
+  frame's own door, with a weapon's hit of the same size on the same tick as the control.
+  MEASURED on the red commit: 16 failed of 16. The keg's hit came with open_bonus_lord on it, above the cap.
+- 28de32b6 CURE: src/sim/boss/lords/frame.ts, damageLord. The bonus is laid on every hit but the keg's.
+  It is the one place of the lords' folder where the bonus is laid (MEASURED by a search of the folder).
+
+THE FAULT DOES REACH THE LORDS. The field sends the keg's hit by enemies.damage (src/sim/field/index.ts l.653).
+The enemies' module hands a body of the boss's to boss.damage (src/sim/enemies/index.ts l.2523). The real
+test above rides that whole way.
+
+PICK (1), with its plan line
+- The keg's word in frame.ts is a const of the contract's type PickupKind (types.ts, PICKUP_KINDS). The lords'
+  folder imports nothing of the field's, so the field's own PICKUP is not read there. The compiler holds the
+  word to the plan's kinds. BALANCE-build.md l.124. To undo: read the field's PICKUP.keg in its place.
+
+MEASURED on 28de32b6 (each run alone)
+- tests/sim/boss/lords + tests/engine-math.test.ts + tests/no-clock.test.ts: 108 files, 107 passed, 1 skipped;
+  1663 passed, 19 skipped, 0 failed; 149.93 s.
+- tests/lands/la5 + tests/tools/skips.test.ts: 17 files, 408 passed, 0 failed; 310.52 s.
+- node tools/skips.mjs --check: exit 0. tsc: no line outside tests/world/effects (the sparse clone).
+
+THE STORED RIDES
+- PLAYED on dd219d48, whole (the journal below): 34 passed, 1 failed of 35. The one is
+  judged/la1-10-all-seed-20261203-ipad.json, at checkpoint 180 of 186.
+- MEASURED after it: my head with main's own lords' folder (my shards kept) plays that ride as stored, 1 passed.
+  So the mover is in the lords' folder: the key more on a lord's hurting mark (O823, the box), as this record
+  names it further down. The shards move no stored ride.
+- MEASURED: main's own lords' folder with the keg's cure alone plays that ride as stored, 1 passed. The keg's
+  cure does not move the one stored ride of a level with a lord.
+- NOT PLAYED: the whole of tests/capture/players-ride.test.ts on 28de32b6.
+
+NOT RUN: the whole npm test, the build, tests/capture, tests/sim/field, tests/sim/enemies, the rest of
+tests/sim/boss.
+NOT DONE: "Rot can amplify up to the same listed HP cap" (l.124) is not read by me; it is not the lords'.
+
+## JOURNAL AFTER dd219d48 (branch agent/la5-heading)
+
+- 4:41 PM MT, Dec 10, 2026 (clock read by the shell), 5529 MB free. My turn was ended at about 4:22 PM MT, at the start of the
+  stored rides' run. The run went on alone and ended. PLAYED on dd219d48 (tests/capture/players-ride.test.ts,
+  MEASURED): 35 tests, 34 passed, 1 failed. The one is judged/la1-10-all-seed-20261203-ipad.json: 179 of 186
+  checkpoints equal, it parts at checkpoint 180. Which commit of mine moves it is UNKNOWN yet; read next.
+  The lead's ld178a (4:40 PM MT) lists dd219d48 in the place of 89fbdf36.
+
+## THE SLED'S HEADING, THREE READINGS OF THE ELITES, AND MAIN caf5e0f3 MERGED WITH ITS THREE KNOTS CURED; branch agent/la5-heading
+
+Written 4:21 PM MT, Dec 10, 2026 (clock read by the shell). The journal below holds the first piece. This is the close.
+The line: the shards head 89fbdf36; then the commits below; then ONE merge of main caf5e0f3 (53ebc3d1).
+
+WHAT IT HOLDS
+- c9e6dc03 RED, 6f14136e CURE: tests/lands/la5/boss-cards.ts `headingAt` reads a sled's last stride before
+  the cast's tick, a stand looked through. NEW tests/lands/la5/sled-heading.test.ts, six tests on made fights
+  (3 failed of 6 on the old reading). This cures the rider and field's builder's red in boss-cards-ride-2.
+- d90a1b35 RED, 7f11162b CURE: tests/lands/la5/elite-cards.test.ts. `arrivalSlot`:
+  an elite withdrawn a second time keeps the place of its first arrival (1 failed of 2 on made data). The
+  Caller's own stride is held on the steps no body pressed her on; a new test holds the pressed steps.
+- 9be18031: the Caller stands beyond her band only where the pack leaves her no room (`Step.crowded`).
+- 53ebc3d1: THE MERGE of main caf5e0f39584da7758476ae93e2bed3e05424660. Three knots, cured by hand:
+  archon.ts and queen.ts take the sample mapper's `byName` reads (the same view my `keyed` asked);
+  sovereign.ts takes his five reads by name and keeps my box of O823 for the ridge.
+  tests/sim/boss/lords/reads-no-pattern.test.ts now holds the eight reads as `byName(heading, key)`.
+No file of src moves outside the merge. No stored ride and no MANIFEST touched by me.
+
+WHY EACH WAS A PIN AND NOT A FAULT (all MEASURED on a scratch join of my head and his f3fb1df8, never pushed)
+- The Toss: after its Ram the Sled-Robber stood open from tick 31600 to 31689. The Toss began at 31690. The
+  ring lay behind the way the sled stood. The sled turned and ran on that same tick (ENEMIES-bosses.md
+  l.581). My watch read the heading from that step.
+- The return: at the second warning the Caller, the Javelineer and the Jarl withdrew together. The Caller
+  had come back once already, so her id was in the returns and not in the arrivals. They came back in the
+  order of their first arrival, one gap apart. My test could not find her place.
+- The stride: one step of the Caller was a few millionths of an L over Slow, with a body pressing her.
+- The stand: four steps beyond her band on which she stood, in a block of about 23 bodies. The pack's rule
+  (src/sim/enemies/pack.ts, BALANCE-feel.md l.248): a follower with no room ahead stops.
+
+PICKS (4)
+- boss-cards.ts `headingAt`: a sled that stands points the way it last rode (ENEMIES-bosses.md l.556).
+- elite-cards.test.ts `arrivalSlot`: read through the earlier return (ENEMIES-elites.md l.19).
+- elite-cards.test.ts: the Caller's pressed steps held as the Jarl's are (BALANCE-feel.md l.248).
+- elite-cards.test.ts `crowders`: the reach of a body that left her no room (BALANCE-feel.md l.248).
+
+MEASURED, each run alone
+- ON THE MERGE 53ebc3d1: tests/sim/boss/lords whole with tests/engine-math.test.ts and tests/no-clock.test.ts:
+  107 files, 106 passed, 1 skipped; 1647 passed, 19 skipped, 0 failed; 150.58 s.
+- ON THE MERGE 53ebc3d1: tests/lands/la5, tests/tools/skips.test.ts, shards-death, shatter-shards,
+  giant-death-land-rule: 20 files passed; 475 passed, 0 failed; 315.24 s. node tools/skips.mjs --check exit 0.
+  (My two expected failures of Land 5 are plain tests on main now: J2's cure of D5 is on it.)
+- tsc --noEmit on the merge: no error outside tests/world/effects.
+- BEFORE THE MERGE, on 6f14136e: tests/lands/la5 with skips.test.ts, 17 files passed, 402 passed, 2 expected
+  fail. On 9be18031: elite-cards.test.ts alone, 56 passed.
+- ON THE SCRATCH JOIN with his f3fb1df8 (before the merge of main): tests/lands/la5, 16 files passed; 392
+  passed, 2 expected fail, 0 failed. tests/tools/skips.test.ts was 2 failed there: three expected failures
+  of tests/sim/integration (freeze-hold-ride, shield-shove-ride) have no row in the list on his head. Not mine.
+- ON HIS f3fb1df8 ALONE with the heading's cure laid on by hand: boss-cards-ride-2 and sled-heading, 75 passed.
+NOT RUN: the whole npm test; the build; tests/capture (NOT PLAYED on 53ebc3d1); tests/sim/enemies whole on
+the merge; the rest of tests/sim/boss; the join of the merge with his f3fb1df8.
+DISK: 5529 MB free.
+
+## JOURNAL: the sled's heading (the rider and field's builder's red in boss-cards-ride-2); branch agent/la5-heading over the shards head 89fbdf36
+
+- 3:32 PM MT, Dec 10, 2026 (clock read by the shell), after a turn the platform ended about 3:30 PM MT. READ OFF
+  THE TREE AND THE LOGS of /tmp/scratch/caltrop.
+  THE RED, MEASURED on his join f3fb1df8 alone: boss-cards-ride-2, the Ice-Caltrop Toss, one ring 75 degrees
+  off the sled's heading. READ: after its Ram the Sled-Robber stood open from tick 31600 to 31689. The Toss
+  began at 31690. The ring was laid behind the way the sled stood. On that same tick the sled stepped off
+  another way. My watch read the heading from that step. A PIN OF MINE, not the boss.
+  THE CURE, tests alone: tests/lands/la5/boss-cards.ts `headingAt` reads the last stride before the tick, a
+  stand looked through. NEW tests/lands/la5/sled-heading.test.ts, six tests on made fights. RED FIRST
+  (c9e6dc03): 3 failed, 3 passed. On the cure (6f14136e): 6 passed.
+  MEASURED on 6f14136e, my head alone: tests/lands/la5 with tests/tools/skips.test.ts, 17 files passed; 402
+  passed, 2 expected fail, 0 failed. skips --check exit 0. tsc clean outside tests/world/effects.
+  MEASURED on his f3fb1df8 with the cure laid on by hand (not committed): boss-cards-ride-2 and
+  sled-heading, 75 passed, 0 failed.
+  MEASURED on a scratch join, never pushed (this head and his f3fb1df8): tests/lands/la5 with skips.test.ts:
+  2 files FAILED, 15 passed; 4 tests FAILED, 398 passed, 2 expected fail. The four: elite-cards.test.ts, the
+  Caller's band and the return; tests/tools/skips.test.ts, two. UNKNOWN yet for each: a pin, a fault, or a
+  matter of the join. NEXT: read the four.
+  DISK: 5680 MB free.
+
+## THE SHARDS OF A CARRIER THAT DIES INSIDE THEIR WARNING (the lead's ld5zc): handed in; branch agent/shards-death over agent/lords-named c1248b72
+
+Written 3:07 PM MT, Dec 10, 2026 (clock read by the shell). The journal below holds the pieces. This is the close.
+
+THE RULE NOW (the lead's ruling on ENEMIES-behaviours.md l.37, l.517, l.571, l.576)
+- A living carrier (Snow Stalker, Rime Javelineer, the giant) that is killed or taken off inside the warning
+  of its shards loses them. The marks go as spent. No shard flies.
+- Shards already released fly on.
+- The Shatter Wisp's shards stand as before. Its attack is its own death.
+
+WHAT A PLAYER SEES: the three warning lines of a carrier he kills in time go out at once, and nothing strikes.
+
+THE FAILING TESTS THAT WERE FIRST
+- The bosses' builder's tests/sim/boss/giant-death-land-rule.test.ts on 84f83203: 1 failed of 2.
+- Mine, tests/sim/enemies/shards-death.test.ts on the old rule (5cfd296f): 12 failed of 22.
+
+PICKS (4)
+- src/sim/enemies/shards.ts: a carrier taken off the field with no death loses them too
+  (ENEMIES-behaviours.md l.37).
+- tests/lands/la5/boss-cards.ts: nothing asked of the way ridden in a signature's beat (ENEMIES-bosses.md l.161).
+- tests/lands/la5/boss-cards.ts: the strides of a card's own strike left out (ENEMIES-bosses.md l.154).
+- tests/lands/la5/elite-cards.test.ts: the steps of the fresh grace of a return left out of the band's
+  clause, and held by a new test (ENEMIES-elites.md l.18).
+
+THE STORED RIDES, PLAYED. tests/capture/players-ride.test.ts on b07e5199, run alone: 35 tests, 34 passed,
+1 failed; 1158.21 s. The one is judged/la1-10-all-seed-20261203-ipad.json, at checkpoint 182 of 187.
+It is NOT moved by this cure. MEASURED, that one ride played on four other heads: main 57b00891 passes;
+my merge 4496762c passes; agent/lords-nine 5acc37a8 fails; agent/lords-named c1248b72 fails. The played hash
+is the same on the three that fail. It is the ride the card row O2565 (f5d088e9) moves, named in the
+section of the ninth row below. So: THIS CURE MOVES NO STORED RIDE OF replays/ OR judged/. No stored ride
+starts in Land 5 (start.level read from the 23 files: LA1.1, LA1.5, LA1.8, LA1.10, LA7.5).
+THE RIDES OF LAND 5 IT MOVES are test rides, made by the tests as they run: LA5.3 of boss-cards-ride-1 and
+the veteran's LA5.6 of elite-cards. Their three pins are narrowed in piece 3. The bosses' builder's wide
+ride of LA5.2 (his attachment, not a stored file) is the ride of his red.
+
+MEASURED, each run alone (the journal has the times)
+- shards-death, giant-death-land-rule, shatter-shards: 3 files, 67 passed, 0 failed.
+- tests/sim/enemies whole with tests/engine-math.test.ts and tests/no-clock.test.ts: 215 files passed;
+  5972 passed, 3 expected fail, 1 skipped, 1 todo, 0 failed.
+- tests/lands/la5, tests/tools/skips.test.ts, eight files of tests/sim/boss, shards-death, shatter-shards:
+  26 files passed; 626 passed, 2 expected fail, 36 skipped, 0 failed.
+- node tools/skips.mjs --check: exit 0. tsc --noEmit: no error outside tests/world/effects.
+NOT RUN: the whole npm test; the build; the rest of tests/capture; tests/sim/boss/lords on this head; the
+rest of tests/sim/boss; tests/world.
+
+OPEN, named
+- A row to the keeper for the elites' builder: a Caller that came back walks at Slow inside her band in the
+  fresh grace of her return. The plan does not say she holds her band in it. My pick: the reading narrowed,
+  the rule untouched.
+- The data's reader (pb41, 2:50 PM MT, STATED): c1248b72 knots with the sample's 460cc2bd in archon.ts,
+  queen.ts and sovereign.ts. Not cured here.
+- The rider and field's builder (2:51 PM MT, STATED): tests/lands/la5/boss-cards-ride-2.test.ts is red on
+  his ac42d558, in the Ice-Caltrop Toss's ring. Not read yet. Next.
+DISK: 5682 MB free.
+
+## JOURNAL: where the piece of ld5zc stands (the shards of a carrier that dies inside their warning)
+
+Written 1:28 PM MT, Dec 10, 2026 (clock read by the shell). The platform ended my turn about 1:24 PM MT (the
+lead's ld5zd); what that turn did is not in my hands but by the tree, so all below is READ OFF THE TREE now.
+- PUSHED and listed: agent/lords-named c1248b72 (the section below). Nothing of the shards is in it.
+- THIS BRANCH, agent/shards-death: c1248b72 and one merge over it, the bosses' builder's red 84f83203
+  (tests/sim/boss/giant-death-land-rule.test.ts). With this commit it is pushed as a journal, NOT handed in:
+  his test is red on it by his own word (STATED), and I have measured nothing on it.
+- NOT COMMITTED, in my working tree and copied to /tmp/scratch/shards: an edit of src/sim/enemies/shards.ts,
+  an edit of tests/sim/enemies/shatter-shards.test.ts, and a new tests/sim/enemies/shards-death.test.ts.
+  UNKNOWN: whether any of the three was run, red or green. I take each as unmeasured.
+- PIECE 1, 1:30 PM MT (clock read by the shell): THE RED. tests/sim/enemies/shards-death.test.ts is
+  committed, a test alone, over the old rule (src/sim/enemies/shards.ts as main has it). MEASURED, the three
+  files in one run: shards-death 22 tests, 12 failed, 10 passed; the bosses' builder's
+  giant-death-land-rule 2 tests, 1 failed, 1 passed; shatter-shards.test.ts as it stood, all passed. The
+  twelve: the two living carriers, regular and elite, killed and taken off, inside the tell (8); the last
+  tick of the tell (2); each killed after its own attack laid the three, in the module (2). The ten that
+  pass are what the ruling keeps: released shards fly on (8), the Wisp's stand (1), the giant killed with
+  his cast in flight (1). THE HEAD IS RED AND NOT HANDED IN. The edits of shards.ts and of
+  shatter-shards.test.ts stay uncommitted, in /tmp/scratch/shards.
+- PIECE 2, 1:46 PM MT (clock read by the shell): THE CURE, committed; THE HEAD IS STILL RED, in three
+  clauses of my own tests of Land 5, AND NOT HANDED IN. src/sim/enemies/shards.ts: a ray says it outlives
+  its body (`own.stays`) from its lay only where the body's attack was its own end (the Shatter Wisp), and
+  from the tick of its release otherwise; until then it goes with a body that leaves, by the enemies'
+  builder's own door (index.ts l.745 reads `own.stays`; no file of his is touched). tests/sim/enemies/
+  shatter-shards.test.ts: the one test that held the old pick now holds the two halves.
+  MEASURED on the cure, each run alone: (a) shards-death, giant-death-land-rule, shatter-shards: 3 files,
+  67 passed, 0 failed. (b) tests/sim/enemies whole with tests/engine-math.test.ts and tests/no-clock.test.ts:
+  215 files passed; 5972 passed, 3 expected fail, 1 skipped, 1 todo, 0 failed; 472.17 s. (c) tests/lands/la5,
+  tests/tools/skips.test.ts and eight files of tests/sim/boss that ride a giant or a land's rule: 24 files,
+  2 FAILED; 556 passed, 3 FAILED, 2 expected fail, 36 skipped. THE THREE: elite-cards.test.ts, the Caller's
+  band ("steps in the band toward the rider: expected 6 to be 0"); boss-cards-ride-1.test.ts, the Draugr
+  Sled-Robber twice ("Ice-Caltrop Toss: the way ridden after it: expected 0"; "the sled's stride at tick
+  30329"). UNKNOWN yet for each: a pin of a ride that moved, or a fault. The rides of Land 5 move by the
+  cure, as the lead said. Logs: /tmp/scratch/shards.
+- JOURNAL, 1:58 PM MT (clock read by the shell), after a second turn ended by the platform (about
+  1:48 PM MT, the lead's ld5zf). READ OFF THE TREE: the tree is clean; the cure is committed and pushed
+  (cad745de, the line above); nothing is unpushed. The head is still red in the three clauses named above
+  and is not handed in. In /tmp/scratch/shards lie two probe prints of the lost turn (probe.txt,
+  ride1-probe.log), not yet read again by me: what they show is UNKNOWN until I read them. PIECE 3 is
+  next: each of the three red clauses read as a pin of a ride that moved or a fault; then the stored
+  rides of Land 5 named.
+- PIECE 3, 2:36 PM MT (clock read by the shell): THE THREE RED CLAUSES READ, EACH A PIN OF A RIDE
+  THAT MOVED, NONE A FAULT OF THE CURE. Tests alone; no file of src moves in this piece.
+  (1) boss-cards-ride-1, "Ice-Caltrop Toss: the way ridden after it". On the moved ride of LA5.3 the third
+  Toss ends on the tick the Cut Loose cue begins (tick 29940; the cue stands to 29994, the stall after
+  it). The clause read the cue as the Toss's recovery. NOW: nothing is asked of the way ridden in a
+  signature's beat. PICK (game-plan/ENEMIES-bosses.md l.161, "Triggers come before rests").
+  (2) boss-cards-ride-1, "the sled's stride at tick 30329". After the cut the Sled-Robber throws Sled-Horn
+  Ram (R3; tell 30275, strike 30329 to 30365) and travels its lane at the card's pace. The clause held
+  every stride after the cut to Walk. NOW: the strides of a card's own strike are left out. PICK
+  (ENEMIES-bosses.md l.154, the card's pace; the card's "at Walk speed with no Sprint bursts" is the ride
+  between cards; the sprints after the cut are still asked to be none).
+  (3) elite-cards, the Caller's band, "steps in the band toward the rider: 6". A Caller that came back
+  (the far removal's return; first on screen again at tick 15980) walks in at Slow to tick 16003, the last
+  tick of her fresh grace, and stands from 16004. The rider closed on her, so six of those steps fell in
+  her band. The rule is the elites' builder's and is not moved by me (src/sim/enemies/elites/play.ts
+  `playOn`: a body that came back is the pursuit's until the host lets it begin a card). NOW: the band's
+  clause leaves out the steps of that grace (`Step.resuming`), and a NEW test holds them: none longer than
+  Slow, no more a stay than the grace has ticks, none for a Caller that never left. PICK
+  (game-plan/ENEMIES-elites.md l.18, "fresh `arrival_grace_s`"; the plan does not say she holds her band
+  in it: a row goes to the keeper for the elites' builder).
+  Also: an unused import out of shards-death.test.ts (tsc said so; my fault in piece 1).
+  MEASURED after this piece, one run: tests/lands/la5, tests/tools/skips.test.ts, the eight files of
+  tests/sim/boss that ride a giant or a land's rule, shards-death and shatter-shards: 26 files passed; 626
+  passed, 2 expected fail, 36 skipped, 0 failed; 353.40 s. `node tools/skips.mjs --check` exit 0. tsc
+  --noEmit: no error outside tests/world/effects. The enemies' folder whole was run on the cure before
+  this piece (above) and not again: no file of src moved since. NOT PLAYED yet.
+- NEXT (step 2, in pieces, each its own turn): read the three; run the new test red on the old shards.ts;
+  the cure; the folder and the rule tests; name the stored rides of Land 5 it moves; one head to four.
+
+## The Archon and the Queen read their numbers by name (O2543, O2544); the beyond band is asked for a step (O1415); branch agent/lords-named over 6a5f1fe8
+
+Written 1:02 PM MT, Dec 10, 2026 (clock read). The keeper's rows of 12:20 PM MT (his list's rev 255): O2543,
+O2544, O1773, "Red first each". The rows' paths `src/sim/lords/` are `src/sim/boss/lords/`.
+
+THE RED (MEASURED on 6a5f1fe8, before any file of src moved): NEW tests/sim/boss/lords/reads-no-pattern.test.ts:
+18 tests, 10 failed, 8 passed. The ten: a pattern run over a card's words that takes more than a follow-up's
+code, archon.ts l.133, l.135, l.171, l.226, l.316 and queen.ts l.380, l.381 (two tests, a file each); and
+eight, a key each, that the file reads `keyed(heading, '<key>')`. The eight that passed are THE CONTROL: for
+each key the number the data names (views.lordNumbers) is the word the old pattern took off the plan's own
+line (a count's word, a phase's numeral, a place's word; plan-lords.ts `takeWords`).
+THE CURE (two files of src, nothing else of src):
+- O2543, archon.ts: `turnedInPhase` and `rays` of R2 Divide the Terrace, `diagonalInPhase` of R3 Procession of
+  Blades, `slabs` of R4 Marble Sentence, `sides` of R5 The Three Edicts are read by `keyed` (numbers.ts). The
+  file's `ROMAN` and `phaseOf` are gone, and `countWord` out of its import.
+- O2544, queen.ts: `stepFromKey`, `stepToKey`, `windupKeys` of G7 Silver Footfall are read by `keyed`. The
+  file's `ORDINALS` and `ordinal` are gone, and `countWord` out of its import.
+- What a pattern still takes from a card's words in the two files: the code of the card that follows
+  (archon.ts l.539, `terraceApart`; queen.ts l.368), a word and no number, in neither row; it goes to the
+  data's word when the data's 67f3bb8f is on main (my standing item). `countWord` stays exported by
+  numbers.ts, read now by no rule of the lords: tests read by it, and src/world/marks/dev/slabs.ts.
+MEASURED after the cure: the new file 18 passed.
+- O1773: NOTHING BUILT ANEW, nothing red to write. `sweep.head` has its writer on main (monarch.ts, `hungChain`);
+  `sweep.against.head` needs none, MY PICK by rule 24 (game-plan/ENEMIES-lords.md l.533: "the far edge", no
+  side named), held by tests/sim/boss/lords/head-turn.test.ts, which is in 5acc37a8 and in this head and NOT
+  on main 57b00891. It closes at the landing of either. The contract's line "WRITER of 'sweep.against.head':
+  none yet" (src/sim/contract/types.ts l.1250) is the contract's builder's, and true.
+- O1415, THE GAP floor reader 3 named (his mails of 11:19 and 11:26 AM MT, STATED): tests/sim/boss/lords/lord-ride-by-play.test.ts,
+  clause (2) "beyond", asked a marker "at every step" of a band that could be empty. NOW: where the lord's
+  outer ring does not fit the window side to side at the camera's cap (`figures().fitsX` false: the upright
+  phone) the band must hold a step. PICK (the condition; game-plan/BALANCE-feel.md l.137, the edge markers):
+  on the three windows where the ring fits side to side the short ride's band is empty (MEASURED: "beyond: 0
+  steps" on wide, ipad, phoneSideways; 596 on phoneUpright) and nothing is asked of its size there. To undo:
+  take the one line out. THE CONTROL (MEASURED, not committed): the same ask where the ring does fit: 3
+  failed, 27 passed, 11 skipped. The four whole rides by play (LORD_RIDE=all) are NOT RUN on this head.
+
+MEASURED on the tree of this section's commit (each run alone):
+- tests/sim/boss/lords whole, tests/engine-math.test.ts, tests/no-clock.test.ts: 106 files, 105 passed, 1
+  skipped; 1660 tests, 1641 passed, 19 skipped, 0 failed; 150.21 s.
+- tests/lands/la5 and tests/tools/skips.test.ts: 16 files passed; 394 tests, 392 passed, 2 expected fail, 0
+  failed; 317.18 s. `node tools/skips.mjs --check` exit 0 (149 rows). tsc --noEmit: no error outside
+  tests/world/effects (sparse clone).
+THE JOIN (written 1:08 PM MT, clock read): this branch then takes in my agent/land-5-jarl 9babbb62 (tests
+alone: tests/lands/la5/elite-cards.test.ts and work/reports/land-5.md; MEASURED by the merge's own stat), so
+that one head holds all that is mine and not on main. MEASURED on the join: tests/lands/la5 and
+tests/tools/skips.test.ts: 16 files passed; 396 tests, 394 passed, 2 expected fail, 0 failed; 318.01 s;
+`node tools/skips.mjs --check` exit 0; tsc as above. The lords' folder is not run anew on the join (no file
+of it and no file of src moves by the merge). In land-5.md the Jarl's section is lifted to the top, where
+its stamp puts it.
+NOT RUN: the whole npm test, the build, tests/capture, tests/data, tests/sim/contract. NOT PLAYED
+(tests/capture/players-ride.test.ts not run). WHAT IT MAY MOVE: STATED, nothing: each of the eight numbers
+is the one the pattern gave (the control's eight tests), so no fight of the Archon or the Queen steps
+otherwise; no test of a ride was run to hold that.
+PICKS in code: none (a read moves from a pattern to a name; no number is chosen). PICKS in tests: one, above.
+
+## A FAULT OF MINE IN THE BOX, CURED: Math.tan in baron.ts (the engine's mathematics), branch agent/land-5-stall over 7b22d387
+
+Written 11:44 AM MT, Dec 10, 2026 (clock read). Found by the bosses' builder at 11:15 AM MT on his join of
+the three heads (his trial/boss-three): tests/engine-math.test.ts, "no file outside the owed list has a
+fault": src/sim/boss/lords/baron.ts:226: Math.tan. MEASURED by reading the file on four heads: it came in with
+the box (66f714d0, the wake's pieces of B4, `more`) and lies in 7b22d387 over it; main 57b00891 and 5acc37a8
+hold none. I HANDED THAT HEAD RED: I ran tests/sim/boss/lords and tests/lands/la5 on it and not
+tests/engine-math.test.ts, which my earlier revs ran beside the lords' folder (this record, the sections of
+LORD 39 and before). From here every rev of mine that moves a file of src runs tests/engine-math.test.ts and
+tests/no-clock.test.ts with the folder.
+
+THE RED: tests/engine-math.test.ts on 7b22d387: 1 failed, 13 passed (the line above). No new test: the
+folder's own rule is the test.
+THE CURE: `tan` of src/core/math in its place, and its name in the import; nothing else moves.
+MEASURED on the cure (each run alone; times by the clock):
+- tests/engine-math.test.ts and tests/sim/boss/lords whole, 11:34:56 to 11:37:30 AM MT: 104 files, 103 passed,
+  1 skipped; 1640 tests, 1621 passed, 19 skipped, 0 failed; 152.15 s.
+- tests/lands/la5 and tests/tools/skips.test.ts, to 11:43:10 AM MT: 16 files passed; 394 tests, 392 passed, 2
+  expected fail (the two D5 rows of sign-hit-place, the boss roles' cure), 0 failed; 324.22 s.
+- tests/engine-math.test.ts with tests/no-clock.test.ts: 2 files, 16 passed. `node tools/skips.mjs --check`
+  exit 0. tsc --noEmit: no error outside tests/world/effects (sparse clone).
+WHAT IT MAY MOVE: the core's tan and the engine's may part in the last bits, so the hash of a fight in which
+the Baron (land 3) lays a wake of more than one piece may be another than on 7b22d387; no test of the two
+folders moved. NOT PLAYED (tests/capture/players-ride.test.ts not run). MEASURED by reading `start.level` of
+the 23 files of replays/ and judged/: they start on LA1.1, LA1.5, LA1.8, LA1.10 and LA7.5, none in the
+Baron's land. NOT RUN: the whole npm test, the build, tests/world.
+
+## O823, THE BOX: a lord's lane is told and hurts as the contract's box, not the stand-in capsule; branch agent/lords-box, over agent/lords-nine 5acc37a8
+
+Written 8:28 AM MT, Dec 10, 2026 (clock read). The lead's ruling (ld5w, 6:37 AM MT): "O823 is your next
+head, failing test first; a mover of the same one ride; named to me before my GO it rides in this round,
+after it in the next." The row (the keeper's rev 240): a moving front of a lord's lane hurt in the four short
+corners of the told capsule, and the way out did not know that corner; "it ends with the box as what hurts".
+
+THE HEADS (each a child of the one before; never rebased, never forced; main is not merged anew: the head
+below, 5acc37a8, stands over main 57b00891 by its one merge)
+- 7aeccebab8d881cea1c26269654478e8fcea9fed (6:35 AM MT by git): RED, tests/sim/boss/lords/lane-box.test.ts
+  alone: 24 failed, 8 passed. The test: of every hazard of a lord whose mark holds a box, in three rides of
+  every phase of the eight lords: (1) its shape is a box; (2) every place of a lattice that a live shape
+  holds lies in a shape told at that play; (3) what is told lies in the painted box, and is that rectangle.
+- a2ab10dfbb866d6d486eac41226bef1bbe5431c4 (6:57 AM MT by git): THE CURE, src/sim/boss/lords alone and my
+  own tests. lane-box.test.ts: 32 passed.
+- the commit of this section: the report alone.
+
+WHAT IS BUILT
+- geometry.ts `laneBox(from, aim, length, wide)`: the card's rectangle as the contract's box; it is what is
+  told, what hurts, what the way out asks and what the mark carries for the paint. `head()` (a moving front)
+  is a box. `boxRound` is gone (nothing reads it).
+- frame.ts `layLane` lays the box as the shape and as the mark: paint, tell and hurt are one rectangle.
+- warden.ts (the stretches), pharaoh.ts (the beams), archon.ts and sovereign.ts F4 (the lists of the first
+  legal lane), sovereign.ts F5 (the two ridges): by `laneBox`.
+- baron.ts B6 The Last Drain: the crossbar's two arms by `layLane`, each a rectangle from the stem's far end.
+- baron.ts B4 Undertow Stampede: a wake's pieces are rectangles along the straight lines between points of
+  its curve; every piece the front lies on is live with its own stretch of the front, a rectangle inside
+  the piece's own (two or three pieces live at once); a piece the front has left is spent.
+
+PICKS (4; each in its file with its plan line and its way back)
+1. geometry.ts `laneBox`, ENEMIES-lords.md l.28 ("a band or lane by full width"; types.ts BoxShape names no
+   box of no length): a lane of no length is its start alone, a place with no width.
+2. baron.ts `pieceOf`, l.253 ("Two curved Undertow Stampede lanes": one lane a wake, no gap in it): where
+   two pieces meet, each reaches past the meeting point by the half width times the tangent of half the turn
+   between them, so the wake is whole on its outer side. To undo: `more` nought.
+3. sovereign.ts F5 `arm`, l.436 ("it never becomes a gap") and l.430 ("joining at a right angle"): a ridge
+   begins half a width behind the corner, so the two make one square corner. It is the rectangle the arm's
+   mark already painted. To undo: `laneBox` from the corner itself.
+4. frame.ts `standProp` (the PICK that stood, its words set right): a solid prop that is a box is laid as the
+   capsule that lies in it. No lord stands a box today.
+
+LEFT A CAPSULE, BY RULE, NOT BY PICK (geometry.ts `lane` keeps its name for these two alone)
+- F1's beam (sovereign.ts): the contract's own rule of the word `sweep.beam` (src/sim/contract/marks.ts
+  `frontStrays`: "the rules' lane from the fan's point, a capsule drawn in at both ends by half the mark's
+  `wide`"), the lead's WAY A of Dec 6. A box there would be a stray by that rule; the rule is the contract
+  builder's.
+- V3's upright pikes (vane.ts): a row that blocks is a solid of the field, and types.ts `SolidShape` holds a
+  circle and a capsule and no box. The pikes are TOLD and HURT as boxes; the barrier that stands after is
+  the capsule inside its segment's rectangle (held by vane-pikes-after-hit.test.ts, clause 2).
+- Pharaoh's thin line (pharaoh.ts l.237, a capsule of no width): not a lane; untouched.
+
+B6 AND THE WIDTHS (ENEMIES-lords.md l.274: "a change to this card is checked against the widths again
+(LR471 (14) point 8)"). STATED from research/round7/reports/gap_recheck_lords/REPORT.md l.48: the gap was
+measured "from the crossbar's end corner to the rim", the corner of the rectangle. The box is the shape
+that check measured; the capsule had no such corner. I ran no new check of the widths: NOT RUN.
+
+MEASURED on a2ab10dfb (each run alone; the tree clean, no edit between a run and the commit)
+- tests/sim/boss/lords whole: 103 files (102 passed, 1 skipped); 1,607 passed, 19 skipped; 161 s.
+- the four whole rides by play (LORD_RIDE=all, lord-ride-by-play.test.ts; 7:29 to 7:43 AM MT): 63 passed,
+  14 skipped; 860 s.
+- tests/lands/la5 and tests/tools/skips.test.ts: 16 files, 392 passed, 2 expected fail; `node
+  tools/skips.mjs --check` exit 0.
+- the readers of a lord's shapes outside my folder (box-readers, mark-fronts, tests/world/marks whole,
+  tests/sim/boss/lanes and beats, the ridges' and shards' arenas): 136 files, 124 passed, 12 failed; 3,149
+  tests passed, 45 failed, 2 skipped. The twelve are tests/world/marks/status-*.test.ts, each on ENOENT of
+  assets-src/marks/status/pack.json, a file of HEAD's tree that my sparse clone does not hold; none names a
+  lord. box-readers 13, mark-fronts 25, sweep-beam 39, sweep-beam-wired 5, teeth 35, slabs 6, box-row 36:
+  passed.
+- 254 more files that name a lord or are of lands 2, 3, 4, 6, 7, 8 (the list: every test file of
+  tests/scenes, tests/sim, tests/world, tests/data, tests/capture that names `lord`, lordOf, lordFixture or
+  boss/lords, less my folder, tests/world/marks, tests/world/effects and players-ride; and tests/lands less
+  la5): 244 passed, 8 failed, 2 skipped; 4,611 tests passed, 35 failed, 3 expected fail, 32 skipped, 2 todo;
+  2,585 s. The eight (tests/world/bodies: baked, dead-spent-others, lord-level, outline-judge;
+  tests/world/floors/solids; tests/world/rider: bodies-pale-line, closer-regulars, vane-singles) each fail
+  on a file of assets-src that my sparse clone does not hold (ENOENT, or a proof record read as null); none
+  reached a shape of a lord. So those eight are NOT RUN in substance here.
+- tsc (`npx tsc --noEmit -p .`, less tests/world/effects, the sparse clone's): no line.
+- NOT RUN: the whole npm test, the build, a page, a still.
+
+THE RIDES IT MOVES, PLAYED on a2ab10dfb (tests/capture/players-ride.test.ts, alone, 1,211 s): 34 passed,
+1 failed. ONE: judged/la1-10-all-seed-20261203-ipad.json, "181 of 187 checkpoints equal; checkpoint 182 of
+187: recorded livePlay at step 58806 (world tick 57445) hash 0bbfd6dbd184f9c9, played ... hash
+2a6cf7d081c3fc4d". It is the one ride agent/lords-nine already moves, at the same checkpoint. No stored ride
+is made anew by me; no MANIFEST moved. A RULE MOVER OF HITS: a lane now hurts in its four corners, as its
+paint has shown since Dec 3, and a moving front hurts nowhere that was not told.
+
+NOT DONE, with whose it is
+- src/world/marks/dev/teeth-lay.ts and sweep-lay.ts (the marks' owner's dev pages) import `lane`, the
+  capsule: teeth-lay lays its teeth's hazard with it. Untouched (not my folder); a line for their owner: a
+  lord's lane is `laneBox` now.
+- The six `src/sim/boss/<role>-la5.ts` and the other roles' files lay no lane of mine: untouched.
+- The follow-up word of the data (`lordWord(card, 'followUp')`, the data agent's 67f3bb8f, not on main):
+  pharaoh.ts l.372 still reads it by its own pattern; the swap is mine when that head is on main.
+
 ## THE NINTH ROW, O2565, THE CARD: a lord's mark that can hurt says its card; over main 57b00891 by one merge; the rides played, branch agent/lords-nine
 
 Written 6:30 AM MT, Dec 10, 2026 (clock read). The lead's ruling (ld5s, 3:00 AM MT): "after the round lands,
