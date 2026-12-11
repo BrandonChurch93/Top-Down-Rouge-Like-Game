@@ -648,6 +648,45 @@ function openTab(core: Core, screen: ScreenNow): string | undefined {
   return Object.entries(CODEX_TABS).find(([, id]) => id === screen.id)?.[0];
 }
 
+/** The screens of a chest and of the change it made: the one Skip, the chest's Reroll, and no Pause (LR28). */
+const CHEST_SHOWS: readonly string[] = ['evolution', 'fusion'];
+const CHEST = 'chest';
+const LEVEL_UP = 'level_up';
+/**
+ * WHETHER THE SCREEN SHOWING READS THE ROW OF AN INTENT (the lead's ruling fr7zf of Dec 11, 2026, 7:33 AM MT:
+ * "ONE RULE FOR EVERY KEY A SLOT MAY TAKE: a key that a row holds plays that row on the screens where that row
+ * is read, before the screens own use of that key, be it Confirm for Space or the focus for an arrow.
+ * Elsewhere the key does what it did"; his correction fr7zc of 6:33 AM; floor reader 7's faults 39 and 43, the
+ * keeper's rows O3109 and O3135). Read by the table of game-plan/GAME-PLAN-settings.md l.281 to l.297, as
+ * `takeIntent` below plays each row: the answer is of the SCREEN, not of the moment: a row the screen reads
+ * that takes nothing just now (Reroll with none left, a turn with nothing on the plinth) is read, and the key
+ * is that row's and nothing else.
+ *   the quick picks, Hold: the hand; Banish: the hand and its panel; Reroll: the hand and the chest; Skip: the
+ *   hand, the chest and the reveal of its change; the tabs: the screens with tabs (`tabbed`); a turn: a screen
+ *   that shows a curved arrow; Open Settings: where the gear takes a press; a Move row: the World Map and the
+ *   view of a land; Pause: a ride held, but not on a hand, its panel, a chest or its reveal (LR28: "nothing on
+ *   a hand or a chest").
+ * PICK (the ruling names "the screens where that row is read" and no list of them): the list above, which is
+ * what `takeIntent` played before this half. To undo: `read` answers true, and the marks are taken by nothing.
+ */
+function read(core: Core, controls: readonly ControlLike[], intent: Intent): boolean {
+  const screen = core.screen().id;
+  const shows = (id: string): boolean => controls.some((c) => c.id === id);
+  const pause = (): boolean => core.state() !== null && !HAND.includes(screen) && screen !== CHEST && !CHEST_SHOWS.includes(screen);
+  switch (intent.kind) {
+    case 'quick': case 'hold': return screen === LEVEL_UP;
+    case 'banish': return HAND.includes(screen);
+    case 'reroll': return screen === LEVEL_UP || screen === CHEST;
+    case 'skip': return screen === LEVEL_UP || screen === CHEST || CHEST_SHOWS.includes(screen);
+    case 'tab': return tabbed(screen);
+    case 'turn': return shows(TURN.left) || shows(TURN.right);
+    case 'settings': return controls.some((c) => c.id === SETTINGS && c.enabled) || (intent.pause === true && pause());
+    case 'pause': return pause();
+    case 'focus': return intent.stops !== true || [...MAP_SCREENS, ...LAND_SCREENS].some((id) => id === screen);
+    default: return true;
+  }
+}
+
 /** Take an intent on the screen showing. Returns what it became. */
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
   const screen = core.screen();
@@ -665,6 +704,11 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
   // NOT HERE: a key that has no word off a ride (the Move keys) and a click or a tap outside RESUME never
   // come to this taker; they are the page's (src/app/game.ts). To undo: this line out.
   if (screen.id === CONTROLLER_LOST && has(LOST_RESUME)) return core.act(LOST_RESUME);
+  // A KEY THAT A ROW HOLDS, ON A SCREEN THAT DOES NOT READ THAT ROW, DOES WHAT IT DID (`read`, above): Space
+  // confirms (`confirms`), an arrow moves the focus its own way (`moves`). The keys' file marks the press
+  // (./keyboard, `keyIntent`); which screen reads which row is known here alone.
+  if (intent.confirms === true && !read(core, controls, intent)) return takeIntent(core, focus, controls, { kind: 'confirm' });
+  if (intent.moves !== undefined && !read(core, controls, intent)) return takeIntent(core, focus, controls, { kind: 'focus', step: intent.moves.step, ...(intent.moves.across === true ? { across: true } : {}) });
   switch (intent.kind) {
     case 'confirm': {
       const id = focus.on(screen, controls);
@@ -696,6 +740,14 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
     case 'tab':
       // GAME-PLAN-settings.md l.297: "`Q`/`E` switch category", "`LB`/`RB` ... switch category": the tab beside the one shown, and no way round.
       if (screen.id === SETTINGS) {
+        // A SLIDER IN FOCUS KEEPS LEFT AND RIGHT BEFORE THE TWO ROWS OF TABS, ON THE SETTINGS ALONE (the lead's
+        // ruling fr7zk of Dec 11, 2026, 9:12 AM MT, (B): "a slider in focus keeps Left and Right for itself
+        // before the two rows of tabs, on Settings alone"; l.297: "`Left`/`Right` adjust sliders in
+        // single-press steps"; floor reader 7's tests/app/slider-keeps-arrows-before-tabs.test.ts, and his
+        // two lines). An arrow that Previous tab or Next tab holds (`moves`, across) with the focus on a
+        // slider is the slider's step; the rows' other keys switch the group as ever. To undo: these two lines out.
+        const held = intent.moves?.across === true ? focus.peek(screen, controls) : null;
+        if (held !== null && intent.moves !== undefined && sliderIds().includes(held)) return core.act(`${held}:${STEPPER_ENDS[intent.moves.step > 0 ? 1 : 0]}`);
         // The tab that is open is the one the composed screen draws as open (`picked`), whatever the moment is
         // named: the Save group is shown under the names of its other forms (src/app/core.ts, `settingsMoment`:
         // over a paused run, a save in trouble, a save kept in the browser), and by the moment's name no tab
