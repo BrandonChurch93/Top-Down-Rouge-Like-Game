@@ -121,6 +121,24 @@ function stretchToStretch(a: Pair, b: Pair, c: Pair, d: Pair): number {
   if (crossed) return NONE;
   return Math.min(pointToStretch(a, c, d), pointToStretch(b, c, d), pointToStretch(c, a, b), pointToStretch(d, a, b));
 }
+/**
+ * The least distance between a stretch and a box of the contract (BoxShape: its middle, its half length as a
+ * vector, its half width square to that): nought where an end of the stretch lies in the box or the stretch
+ * crosses a side, else the least of the stretch to its four sides.
+ */
+function stretchToBox(a: Pair, b: Pair, box: { x: number; y: number; hx: number; hy: number; w: number }): number {
+  const half = hypot(box.hx, box.hy);
+  // (A box with no length has no side to lie across: it is its middle, as the rider reads it.)
+  const [ux, uy] = half === NONE ? [NONE, NONE] : [box.hx / half, box.hy / half];
+  const [nx, ny] = [-uy * box.w, ux * box.w];
+  const corners: Pair[] = [
+    [box.x + box.hx + nx, box.y + box.hy + ny], [box.x + box.hx - nx, box.y + box.hy - ny],
+    [box.x - box.hx - nx, box.y - box.hy - ny], [box.x - box.hx + nx, box.y - box.hy + ny],
+  ];
+  const within = (p: Pair): boolean => Math.abs((p[NONE] - box.x) * ux + (p[ONCE] - box.y) * uy) <= half && Math.abs((p[ONCE] - box.y) * ux - (p[NONE] - box.x) * uy) <= box.w;
+  if (within(a) || within(b)) return NONE;
+  return Math.min(...corners.map((c, i) => stretchToStretch(a, b, c, corners[(i + ONCE) % corners.length]!)));
+}
 
 /**
  * The knight of this file. He stands until two Pack Flankers have come on the screen and no overlay is
@@ -227,12 +245,15 @@ function watched(rider: TurnRider): Modules {
             continue;
           }
           const shape = h.shape;
-          if (shape.kind !== 'capsule') {
+          // What hurts is the card's box (the keeper's row O778, the enemies' builder's cure: the Cut-in lays
+          // its box), and before that cure a capsule; either is read, and any other shape is counted unread.
+          if (shape.kind !== 'capsule' && shape.kind !== 'box') {
             rider.unread += ONCE;
             continue;
           }
           c.live += ONCE;
-          const gap = stretchToStretch([him.prev.x, him.prev.y], [him.pos.x, him.pos.y], [shape.x0, shape.y0], [shape.x1, shape.y1]) - shape.r - HURT;
+          const [from, to]: [Pair, Pair] = [[him.prev.x, him.prev.y], [him.pos.x, him.pos.y]];
+          const gap = (shape.kind === 'box' ? stretchToBox(from, to, shape) : stretchToStretch(from, to, [shape.x0, shape.y0], [shape.x1, shape.y1]) - shape.r) - HURT;
           if (gap < c.gap) c.gap = gap;
         }
         const before = state.stats.hitsTaken;
