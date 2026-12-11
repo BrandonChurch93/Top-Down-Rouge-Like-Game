@@ -42,6 +42,18 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## JOURNAL, 5:56 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD AND ONE TEST FILE IN THIS COMMIT.
+
+Clock read (`TZ=America/Boise date`): 5:56 PM. Mails read: the lead's mp189 (5:43 PM): the platform ended a third turn of mine at 5:34 PM; "Carry on from bolt-one.ts and your notes where you stood ... commit and push small and often ... One mail to me when the piece stands."
+
+WHERE IT STANDS (MEASURED from the files on the disk; what I did between 5:02 PM and 5:34 PM I know from them alone):
+- bolt-one.ts, the second pass (the file's own two slow tests asked of the 412 copies the first pass let by): THROUGH. 271 fail, 141 pass still, on 67 lines. So of 603 copies 462 fail a test and 141 pass every test of the list. The 141 by line: `out/work/marks/a30/bolt-heavy-lived.txt` (not committed).
+- `tests/world/marks/bolt-one-room.test.ts` (15 rows, written 5:24 PM) is IN THIS COMMIT as work in hand: `tsc --noEmit` 0 (5:24 PM), green with limits.test.ts (2 files, 178 tests, 5:47 PM), `node tools/skips.mjs --check` PASS. NOT RUN for it: the list of 280 files and the build; they are owed at the hand-in (the sweep rides beside, and no chain runs beside a sweep).
+- The 141 are being asked of that file now (a shadow of its own, s6; the tool reads the second pass's list by a new word, HEAVY). UNKNOWN until it ends: how many of them it fails.
+- wall-cut.ts is through its first pass: 757 copies, 98 fail, 6 run past the limit, 653 pass every fast test, 0 unreached. UNKNOWN why so many pass; the like cause as bolt-one.ts (its own tests slower than the first pass takes) is my guess and is not read. status.ts rides: 241 of 850. gust.ts rides its second pass: 37 done.
+
+NEXT: the answer of the 141; each line that passes still judged, a row where one is owed; then the hand-in MARKS 224 with the chain.
+
 ## JOURNAL, 5:02 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
 
 Clock read (`TZ=America/Boise date`): 5:02 PM. Mails read: the lead's mp188 (5:00 PM): the platform ended two turns of mine, at 4:19 PM and at 4:58 PM; "Carry on from bolt-one.ts and your notes ... One mail to me when the piece stands."
