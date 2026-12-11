@@ -1,5 +1,45 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 9:52 AM MT (clock read). O2670: THE CUT-IN'S BOX HURTS CORNER TO CORNER: the row's own failing test; the cure is O778's, in the head of my movers
+
+THE ROW (the keeper's line of 9:31 AM MT, the lead's pm268 of 7:54 AM MT, STATED): "O2670 RULED YES, the box
+hurts as the plan says and as painted, with the enemies builders cure in a round of movers". "A mover: a
+failing test first, its head named to the lead."
+
+READ TO ITS CAUSE FIRST: the fault the contract's builder saw is main's `laneShape` (src/sim/enemies/index.ts
+on main 567ee9a4, l.1176 to l.1179: a capsule of radius half the width; with the Cut-in's depth equal to its
+width, a circle moved along the lane). On the head of my movers (b29a1637 and all over it) `laneShape` is the
+card's rectangle between two distances along the lane (index.ts l.1221 to l.1223; the keeper's row O778), and
+the Cut-in's moving front is laid by it (l.1810): THE CURE IS ALREADY IN THE HANDED HEAD. No src is touched here.
+What lacked was a test that asks the corners of the Cut-in itself (lane-boxes.test.ts asks the Ram, the
+Turnback Ram and the Crow Sweep; the contract builder's cut-in-ride.test.ts holds the shape a box of the full
+width and asks no rider at a corner).
+
+THE LINE: agent/enemies-cutin, over c59701768867f2f5ed7fb2682f14416c4be3b138 (agent/enemies-shovecap), unchanged beneath.
+ 1. tests/sim/enemies/cut-in-corners.test.ts, NEW, 4 clauses (a corner a clause: the two at the locked
+    origin, the two FRONT corners at the lane's end), each at three depths of the rider's reach into the
+    corner (half, a quarter, an eighth of his hurt radius), a fresh ride each: a regular Pack Flanker's
+    Cut-in on the enemies' driver bed at the view of 1 by name; the rider stands off the corner on its
+    diagonal; held: the Cut-in's one hazard, live, of the card's attack, class and owner, hurting once, lies
+    on him on a tick of the strike, by the rider's own reader of a shape (shapeTouchesRider), and the strike
+    ran its whole time. Limit RIDE_LIMIT_MS by name; the loops bounded by settings.
+ 2. This section.
+
+RED FIRST, MEASURED: under main 567ee9a4's text of the 29 src files in which my head differs (the capsule):
+4 of 4 red; every corner missed at a quarter and at an eighth of his radius (at half the capsule still
+reaches). On this head: 4 of 4.
+PICK (1), tests/sim/enemies/cut-in-corners.test.ts REACHES: the plan names no depth of a reach; the same three
+by halving as lane-boxes.test.ts. To undo: the list.
+MEASURED on the sha of this section's commit: see the mail (tsc, skips, the file). NOT RUN on it: the whole own
+list, build, integration, contract, the stored rides (one new test file and this record over c5970176, whose
+measure S stands for the rest). MANIFEST not moved. No ride's hash moves by this commit; the cure it tests is a
+mover and lies in b29a1637. No skip, todo or expected fail added.
+
+WHAT A PLAYER SEES (with the movers): a Cut-in whose box passes his shoulder at the lane's edge, or stops with
+its front corner on him, hits where the painted box is; before, it missed there when his hurt circle reached
+into the corner by a quarter of its radius or by an eighth, and hit at a half (MEASURED by the test under
+main's text). Harsher by that sliver, and equal to the paint.
+
 ## Dec 11, 2026, 9:48 AM MT (clock read). THE SHIELD SHOVE'S CAP IS READ BY THE DATA'S THREE NAMED MEASURES: the stand-in of plan.ts `shoveCap` out (a PICK undone; no rule moves)
 
 WHY THIS ROW: named NOT DONE in my records since Dec 10 ("plan.ts `shoveCap` a stand-in until the pipeline's
