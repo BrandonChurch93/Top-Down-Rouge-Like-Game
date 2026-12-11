@@ -8,6 +8,19 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 11, 2026, 6:54 AM MT, SCRATCH MERGE OF MAIN 567ee9a4 UNDER 8dc2e104, NEVER COMMITTED, NEVER PUSHED (the prober's yes of 6:44 AM, K1). Working minutes 11,350. Takes none.
+
+- HEADS: mine 8dc2e1042dcc107cc6f09e6afa3f65bc05b8d664; main 567ee9a466656a93f6da0c69238ac5473a6f54e5; base 2c91d46201ddb3b1a05c77c780a23c6c98a00921.
+- MEASURED, the road: main's side 2,505 paths, mine 178, both sides 0; kept by my lines 2,370 paths, 2,174 ids; lacking 67, none under assets-src; one fetch; 0 missing after.
+- MEASURED, the merge: `git merge --no-commit --no-stat` under the flag, exit 0, 8 s, clashing paths 0; laid 1,526 added, 19 removed, 960 changed.
+- MEASURED on the merged tree, 6:47 to 6:53 AM, alone, niced: tsc 0; tests/world/bodies 129 files, 2,367 passed, 0 failed, 61 skipped (259 s).
+- NOT RUN on it: the quick list, the scene's tests, the build, the whole npm test. NOT IN IT: the sixth round's pack, the giants painter's aaa2316e, both names of RULED.
+- FOUND: a plain `git status --porcelain` on the laid merge stops under the flag at blob a913b912 (a picture of assets-src/floor-la1/proof/, outside my lines): its search for renames. `--no-renames` reads all 2,505 lines with no stop. Nothing was fetched for it.
+- AFTER: `git merge --abort` exit 0, 26 s; status 0 lines; HEAD 8dc2e104; no MERGE_HEAD.
+- DISK: 6,113 MB before, 5,938 MB while the merge lay, 6,107 MB after. Packs 68 to 70; size-pack 4,734,972 to 4,738,866 KiB.
+- O3118: the cure is the effects painter's, in src/world/effects/shots.ts, head 1fbc96f564ea2d9c9e68ac6fdc50e956d812a55c (his mails of 6:45 and 6:46 AM; the lead's bod197 of 6:49 AM). I type nothing; src/world/bodies/sight.ts and tests/world/bodies/sight-glint.test.ts stand as they are. My offer of 6:49 AM to type it is withdrawn.
+- PICK: my one head of the sixth round is cut by ONE merge with the pack's sha by this same road (the ids proved first, the merge under the flag, `--no-renames` on every status while it lies). Reason: 0 clashes and 0 red here; rule K1.
+
 ## Dec 11, 2026, 6:42 AM MT, THE IRONCLAD CAPTAIN'S EDGE BAKED: TWO SHEETS BEFORE AND AFTER (the lead's row of 5:28 AM, bod195 of 6:20 AM). Working minutes 11,338. Takes none.
 
 - THE BAKE is the giants painter's, on his own head (his word 5:32 AM; his folder keeps one writer): 469a9d13e0ce040f2d2df978f72881aba5fa8fcf; aaa2316e over it adds one sheet and his record, no source (MEASURED at GitHub by its two file names).
