@@ -1,15 +1,21 @@
-// NO HAND OPENS WHILE A MIDDLE BOSS FALLS: the word the bosses' builder asked for (his mail of Dec 11, 2026,
+// NO HAND AND NO CHEST OPENS WHILE A MIDDLE BOSS FALLS: the word the bosses' builder asked for (his mail of Dec 11, 2026,
 // 1:08 AM MT, on the lead's bb64 of 1:06 AM MT, his working pick by rule 24: the fall of a middle boss is
 // seen whole; no hand opens during the steps of his death, and a level earned in them opens its hand on the
 // step the fall ends; game-plan/ENEMIES-bosses.md l.223, the settings boss_death_hitstop_s and
 // boss_death_fall_s). The word is `falling?(state, ctx): boolean` on BossModule
-// (src/sim/contract/modules.ts), additive, and one line of the loop ahead of the hand's arm
+// (src/sim/contract/modules.ts), additive, and one line of the loop ahead of both arms
 // (src/sim/loop/sim.ts, openRewards: step 13 and the gate after a closed overlay).
+// WIDENED TO THE CHEST the same night (the bosses' builder's mail of 1:24 AM MT on the lead's bb66 of
+// 1:24 AM MT, his working pick by rule 24: a chest touched inside the fall does not open inside it; it
+// opens on the step the fall ends, before any queued hand; exact-rules D8 gives the order). Before it the
+// asking stood ahead of the hand's arm alone and a touched chest opened as ever (06368c15).
 // Held here, on the loop with the doubles of this folder and a boss of the test that says the word over a
 // span of ticks: the word's form and its sentence; the stub says false; a hand earned in the span stays
 // queued, the world's ticks going on, and opens on the first tick the word says false; a chest touched in
-// the span opens as ever, and the gate after it opens no hand; with no word, or with the stub's, the hand
-// opens on its own tick and the checkpoints are the same; the ride replays equal.
+// the span stays touched and opens on that tick too, before the hand; the gate after a closed overlay
+// opens neither while the word says true; the word is asked only where a chest or a hand waits; with no
+// word, or with the stub's, the hand opens on its own tick and the checkpoints are the same; the ride
+// replays equal.
 // What the bosses' module says, and when, is held by the bosses' own tests.
 // No number of the game is typed: the span is the two settings', the ticks are the level's own times.
 import fs from 'node:fs';
@@ -79,7 +85,7 @@ function sentenceOver(line: string): string {
   return text.slice(from, at).replace(/^\s*\/?\*+\/?/gm, ' ').replace(/`/g, '').replace(/\s+/g, ' ').trim();
 }
 
-describe('BossModule.falling: no hand opens while a middle boss falls', () => {
+describe('BossModule.falling: no hand and no chest opens while a middle boss falls', () => {
   it('the contract types it once, a word that may be absent, and the stub says false', () => {
     const typed = read('src/sim/contract/modules.ts').split('\n').filter((line) => line.trimStart().startsWith('falling'));
     expect(typed).toEqual([LINE]);
@@ -90,19 +96,28 @@ describe('BossModule.falling: no hand opens while a middle boss falls', () => {
   it('its sentence says who asks it and when, what it holds back and what it leaves, and that it writes nothing', () => {
     const said = sentenceOver(LINE);
     for (const words of [
-      'step 13', 'the gate after a closed overlay', 'true while a middle boss\'s death plays', 'the loop opens no hand',
-      'stays on xp.handQueue', 'the first step it says false', 'A touched chest opens as ever', 'writes nothing',
+      'step 13', 'the gate after a closed overlay', 'true while a middle boss\'s death plays', 'the loop opens no hand and no chest',
+      'stays on xp.handQueue', 'stays on field.touchedChests', 'the first step it says false', 'the chest first, then the hands',
+      'only where a chest or a hand waits', 'writes nothing', 'bb66',
       'boss_death_hitstop_s', 'boss_death_fall_s', 'game-plan/ENEMIES-bosses.md l.223', 'bb64', 'Absent',
     ]) expect(said, words).toContain(words);
   });
 
-  it('the loop asks it in one place, ahead of the hand\'s arm and after the chest\'s', () => {
+  it('the loop asks it in one place, ahead of the chest\'s arm and the hand\'s', () => {
     const loop = read('src/sim/loop/sim.ts');
     expect(loop.split(ASKED).length - ONCE).toBe(ONCE);
     const at = loop.indexOf(ASKED);
-    expect(loop.lastIndexOf('modules.chests.open(state, ctx, chest)', at)).toBeGreaterThan(-ONCE);
-    expect(loop.indexOf('modules.cards.openHand(state, ctx)', at)).toBeGreaterThan(at);
+    expect(loop.indexOf('modules.chests.open(state, ctx, chest)')).toBeGreaterThan(at);
     expect(loop.indexOf('modules.cards.openHand(state, ctx)')).toBeGreaterThan(at);
+  });
+
+  it('it is asked only where a chest or a hand waits: on no tick before the first is earned', () => {
+    const asked = { n: NONE };
+    const { sim } = simOf(fallingBoss(asked), [EARNED], []);
+    to(sim, EARNED - ONCE);
+    expect(asked.n).toBe(NONE);
+    to(sim, EARNED);
+    expect(asked.n).toBe(ONCE);
   });
 
   it('a hand earned in the span stays queued while the word says true, the world\'s ticks going on, and opens on the first tick it says false', () => {
@@ -138,23 +153,53 @@ describe('BossModule.falling: no hand opens while a middle boss falls', () => {
     expect(sim.state.clock.tick).toBe(END);
   });
 
-  it('the chest\'s arm is untouched: a chest touched in the span opens on its tick, and the gate after it opens no hand while the word says true', () => {
-    const log: string[] = [];
-    const { sim } = simOf(fallingBoss({ n: NONE }), [EARNED], [TOUCHED], log);
+  it('a chest touched in the span stays touched while the word says true, the world\'s ticks going on, and opens on the first tick it says false, before the hand; the hand follows with no live tick between', () => {
+    const { sim, modules } = simOf(fallingBoss({ n: NONE }), [EARNED], [TOUCHED]);
     to(sim, TOUCHED);
+    expect(sim.state.field.touchedChests.length).toBe(ONCE);
+    while (sim.state.clock.tick < END - ONCE) {
+      to(sim, sim.state.clock.tick + ONCE);
+      expect(sim.state.run.overlay, `tick ${sim.state.clock.tick}`).toBeNull();
+      expect(sim.state.field.touchedChests.length, `tick ${sim.state.clock.tick}`).toBe(ONCE);
+      expect(sim.state.xp.handQueue.length, `tick ${sim.state.clock.tick}`).toBe(ONCE);
+    }
+    to(sim, END);
     expect(sim.state.run.overlay?.kind).toBe('chest');
+    expect(sim.state.field.touchedChests.length).toBe(NONE);
     expect(sim.state.xp.handQueue.length).toBe(ONCE);
+    sim.step([{ type: 'prompt', prompt: 'chestCollect' }]);
+    expect(sim.state.run.overlay?.kind).toBe('hand');
+    expect(sim.state.xp.handQueue.length).toBe(NONE);
+    expect(sim.state.clock.tick).toBe(END);
+    expect(checkReplay(sim.replay(), modules).equal).toBe(true);
+  });
+
+  it('the gate after a closed overlay opens neither while the word says true: the rider is told the rewards closed, the world goes on, and what waits opens on the first tick the word says false', () => {
+    // A boss of the test whose word is a switch of the test: a chest and two hands come on one tick with
+    // the word false, so the chest opens; the word turns true under the open chest.
+    const says = { now: false };
+    const log: string[] = [];
+    const base: Modules = { ...testModules({ made: NONE }, { hands: [EARNED, EARNED], chests: [EARNED] }), boss: { ...stubBoss, falling: () => says.now } };
+    const sim = testSim(spied(base, log));
+    to(sim, EARNED);
+    expect(sim.state.run.overlay?.kind).toBe('chest');
+    expect(sim.state.xp.handQueue.length).toBe(TWO);
+    says.now = true;
     log.length = NONE;
     sim.step([{ type: 'prompt', prompt: 'chestCollect' }]);
     expect(sim.state.run.overlay).toBeNull();
-    expect(sim.state.xp.handQueue.length).toBe(ONCE);
-    expect(log).toContain('chests.overlayInput');
-    expect(log).toContain('rider.rewardsClosed');
+    expect(sim.state.xp.handQueue.length).toBe(TWO);
+    expect(log.indexOf('chests.overlayInput')).toBe(NONE);
+    expect(log.indexOf('boss.falling')).toBe(ONCE);
+    expect(log.indexOf('rider.rewardsClosed')).toBe(TWO);
     expect(log).not.toContain('cards.openHand');
-    to(sim, END - ONCE);
+    to(sim, sim.state.clock.tick + TWO);
     expect(sim.state.run.overlay).toBeNull();
-    to(sim, END);
+    expect(sim.state.xp.handQueue.length).toBe(TWO);
+    says.now = false;
+    sim.step();
     expect(sim.state.run.overlay?.kind).toBe('hand');
+    expect(sim.state.xp.handQueue.length).toBe(ONCE);
   });
 
   it('with no word, and with the stub\'s false, the hand opens on the tick it is earned on, and the two rides\' checkpoints are the same', () => {
