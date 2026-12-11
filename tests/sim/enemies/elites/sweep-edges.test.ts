@@ -256,6 +256,17 @@
 // shot of no group bears a flock of nought; an elite's shot's flock is read on one line more, "flock > 0 &&
 // ...", and nowhere out of this folder: the one other `own['flock']` of src is a weapon's own bag,
 // ../../../../src/sim/weapons/the_wild_hunt.ts; so a flock below nought reads as nought does).
+// A THIRTY-THIRD SWEEP (seed 33, Dec 11, 2026: thirty-three changes, the last lines of the fourth pass; four
+// stood) holds no new gap. Three change nothing, STATED by reading: `printedOf`, "motion.k === 'sweep' &&
+// motion.disk === true ? 'boltLine' : null" with "||" (every shot a card makes is a sweep that bears its
+// disk: the fact is held at the foot); `siteFree`, "state.clock.tick < s.until && dist(s, p) < s.r + r" with
+// "<=" (each of the three lines that ask it has dropped from the bag's list every site whose rest is over,
+// "bag.sites.filter((s) => tick < s.until)", on the line before: no site at its last tick is left to ask);
+// `seedRidge`, the spine's "for (let d = -half; d < half; d += r)" with "<=" (the one place more it could
+// add is the far tip, which the next line adds; by a probe that is no test the steps do not land on the
+// half with the two cards as they stand). One is not held, as the ninth sweep's was not: a ridge rises
+// unless a ground body is in its footprint ("solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0" with "<="),
+// which differs for a body at exactly nought from it alone; the plan gives no word for that touch.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -3934,5 +3945,33 @@ describe('the thirty-second sweep: what a line of the hand leans on', () => {
     // The control: the same hit handed with the staff lands whole and breaks it.
     expect(elites.partHit!(bed.state, bed.ctx, bed.e, staff!, staff!.maxHp, { ...hit, enemyId: staff!.id }, bed.host)).toBe(kept);
     expect(bed.keys().st).toBe('recover');
+  }, LIMIT_MS);
+});
+
+describe('the thirty-third sweep: what a line of the hand leans on', () => {
+  it('every shot a card makes is a sweep that bears its disk', () => {
+    // ../../../../src/sim/enemies/elites/play.ts `printedOf`: "if (form === 'shot') return motion.k === 'sweep'
+    // && motion.disk === true ? 'boltLine' : null;". Were a shot made that stands, or a sweep with no disk,
+    // the "&&" would decide whether its line is printed. No card of the 32, plain or veteran, makes one: a
+    // card that does fails here, and its owner then holds what the line prints of it.
+    const bed = makeEliteBed('Ironclad Captain');
+    let shots = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) {
+        // A lock off both axes, a body's own radius long: the test's, no length of a card.
+        const far = bed.e.radius;
+        const o = off(far);
+        const lock = lockOf(o, { x: o.x + far, y: o.y + far + far });
+        card.acts.forEach((act, i) => {
+          for (const m of act.marks) {
+            if (m.form !== 'shot') continue;
+            shots += 1;
+            const s = m.make({ ...lock }).motion;
+            expect({ k: s.k, disk: s.k === 'sweep' && s.disk === true }, `${card.heading}${veteran ? ', veteran' : ''}, act ${i}`).toEqual({ k: 'sweep', disk: true });
+          }
+        });
+      }
+    }
+    expect(shots, 'shots').toBeGreaterThan(0);
   }, LIMIT_MS);
 });
