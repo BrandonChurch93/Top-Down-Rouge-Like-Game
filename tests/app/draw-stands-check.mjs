@@ -36,8 +36,13 @@
 // AT TEXT 125 AND 150, the chest's 13 looks (`--looks=chest --text=<size>`, MEASURED 1:55 to 2:02 AM MT the same night): the
 // looks that do not hold are again peaks of the chest and no other, but not the same in every window: at 125 wide and iPad
 // five, one and three, upright phone one, sideways phone five and three; at 150 wide five, one and three, iPad one and three,
-// upright phone one, sideways phone five and three. NOT RUN: the other screens at Text 125 and 150; another screen shown
-// before the look (whether a look holds hangs on it, above).
+// upright phone one, sideways phone five and three.
+// EVERY SCREEN AT TEXT 125 AND 150 (`--looks=all --text=<size>`, MEASURED on main caf5e0f3 Dec 11, 2026, 2:21 to 5:25 AM MT,
+// software drawing, a window at a time, exit 1 each; the ride stood still from 3:04 to 3:20 AM for a ride lent to the landing
+// builder): at 125 wide 282 of 285 looks hold, iPad 284 of 287, upright phone 285 of 286, sideways phone 285 of 287; at 150
+// wide 282 of 285, iPad 285 of 287, upright phone 285 of 286, sideways phone 285 of 287. The looks that do not hold are the
+// chest's peaks named above for that size and window, the same ones, and no other look of any screen; the page threw nothing.
+// NOT RUN: another screen shown before the look (whether a look holds hangs on it, above).
 // The looks: by default every moment of the screen `chest` the page has a layout for; `--looks=<screen>` another
 // screen's; `--looks=all` every moment of every screen (a page a look: long).
 // It reads the game through window.game (src/contracts/game.ts) and the driven page's door `__composed`, nothing inner.
