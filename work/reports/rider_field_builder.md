@@ -1,9 +1,18 @@
-## Dec 11, 2026, 2:56 AM MT: THE CUTS OF MY THREE NEWEST CURES (R235, O2842, O2883): A PROBE OF 27 CUTS; FOUR LINES OF THE GEM WORD `flies` WERE HELD BY NO TEST AND ARE HELD NOW; TESTS ALONE
+## Dec 11, 2026, 3:18 AM MT: THE CUTS OF MY FIVE CURES SINCE THE LAST SWEEP (R235, O2842, O2883 HERE; O2714 AND O2717 ON `agent/rider-field-rows`): 46 CUTS; FOUR LINES OF THE GEM WORD `flies` AND ONE OF THE CHEST'S WAIT WERE HELD BY NO TEST AND ARE HELD NOW; ONE PICK OF R235 HELD; TESTS ALONE
+
+(This entry was first written at 2:56 AM MT for three cures and 27 cuts, commit 93376d31; it is set right here in
+its place, one entry, after the fourth clause and the other two cures: O2714 and O2717 are of Dec 10, 11:23 AM and
+3:13 PM MT, after batch X, and I had left them out: a slip of my count, found by me at 3:00 AM. The second head's
+record names this entry by 3:16 AM, the minute I began it: it is this one.)
+
+THE SECOND HEAD OF THIS PIECE: `agent/rider-field-rows` 1a316cbf4444dbd41639a13677c54517dfde0d24, over d7fd4526 (the
+test 42fa4738eb83c82f495f030c4518dd1bce01ea99, tests/sim/field/chest-wait-held.test.ts, 1 clause; its own record
+entry there). Two heads, since the five cures lie on two lines that no head of mine joins.
 
 THE HEAD: branch `agent/rider-gem-flies`, this commit, over 20a96e3ed7d1fd4602447e82827e1049ae10b4a1 (R235, taken by
-the lead for the movers' round, his rf66). The tests: 178849326deeeec72ef85905776bd9eae4d10820, ONE new file,
-tests/sim/field/gem-flies-held.test.ts (3 clauses). No line of src moves (MEASURED: `git diff --quiet 20a96e3e
-17884932 -- src`, exit 0). src/data/MANIFEST.json: NOT moved. The stored rides: none can move, no rule is touched;
+the lead for the movers' round, his rf66). The tests: 178849326deeeec72ef85905776bd9eae4d10820 (3 clauses) and
+9bb5d2e7568c666292c57bb33b7a09b249caaa6c (a fourth), ONE new file, tests/sim/field/gem-flies-held.test.ts. No line
+of src moves (MEASURED: `git diff --quiet 20a96e3e 9bb5d2e7 -- src`, exit 0). src/data/MANIFEST.json: NOT moved. The stored rides: none can move, no rule is touched;
 `node tools/replay.mjs` NOT RUN on this head (the 23 of 23 of 9ac88cbc stand for the same src).
 
 WHY THIS ROW (rule 24 (1) and (6), my pick): my unit in the keeper's list (rev 284, 0c42e446, section B, 18 rows)
@@ -11,7 +20,7 @@ holds no open row that waits on nothing but O2842 and O3020, both handed in; the
 or are not owed. The rows of other owners that wait on nothing and that I read (O2809, O2823, O2855, O2897, O2975)
 are each in their owner's hand. So I took, inside my own files, the thing the tools' builder's row O2897 names of
 his: a cure whose tests were never seen red line by line. My last sweep of cuts ended Dec 10, 6:44 AM MT (batch X);
-three cures of mine are newer. REASON for the order: R235 first, the newest and the one a boss's payment now stands
+five cures of mine are newer. REASON for the order: R235 first, the newest and the one a boss's payment now stands
 on. No yes was owed: my files, tests alone.
 
 ### THE PROBE (not committed: /tmp/o-box/sw/mut.mjs; one exact change laid over the file, the tests run, the file put back; `src clean: true` at each end)
@@ -39,7 +48,16 @@ tests), 2:42:29 to 2:43:04 AM: 15 red, 1 GREEN:
   giving the norm to every body, the bonus laid twice): red, 1 to 7 tests each.
 NO HEAD for these two: nothing to add.
 
-### THE THREE CLAUSES (tests/sim/field/gem-flies-held.test.ts)
+O2714 (a boss's chest not touched before it is shown) and O2717 with O2720 (a hit the Iron Bulwark turns), 18 cuts
+on d7fd4526, 3:12:03 to 3:14:09 AM: 16 red, 2 GREEN; of the two, one is held by tests/sim/field/pickups.test.ts
+(red 2 of 584) and one was free: `Math.max(0, ...)` in bossChestWaitTicks, which the plan's numbers never meet.
+Held now on the second head (red 1 of 1 under its cut, 3:15:01 AM). The whole of it: that head's record.
+
+THE SUM: 45 cuts of the cures; 37 red as the tests stood; 2 left as equal (r11, h5); 1 held by a test of another
+file of the folder (c1); 5 free and held now (r1, r6, r7, r8, w3). And one cut more, e1 below, made to see the
+fourth clause red: 46.
+
+### THE FOUR CLAUSES (tests/sim/field/gem-flies-held.test.ts)
 
 1. A share of no experience with the word puts nothing among the gems in flight: the field's own bag stands as it
    stood, beside a gem that flies already and on a bare ground.
@@ -48,6 +66,13 @@ NO HEAD for these two: nothing to add.
    l.134): its id, the least, stands first.
 3. A gem in flight keeps the ticks it has flown when another gem is laid with the word: twin beds, the first gem
    goes the same way on every tick and lands on the same tick; the second has flown the ticks since it was laid.
+4. (9bb5d2e7) A gem laid with the word follows a knight who rides away at the cap of his speed
+   (mount_speed_cap_L_s), nearer on every tick, and lands within the ticks the first speed less his cap allows
+   (BALANCE-feel.md l.194: the pull "always overtakes a `4.8 L/s` max-speed knight so magnetized gems never orbit
+   behind him"). This holds MY PICK 3 of R235 (the flight has no end of its own). Red under the cut e1 (a gem in
+   flight past his reach flies no more), 2:59:16 AM: red 2 of 4. Its first form asked the gem to keep the line it
+   was laid on and was red by the test's own fault (the field lays a gem at a free place, not at the place
+   asked): the clause now reads the gap from where the gem lies. No finding.
 The bag is read through `state.field.own` as tests/sim/field/lands-ride.test.ts and nine other files of the folder
 read it (`rg -l "field\.own" tests/sim/field`: 10). No number of the game is typed; the time limit is RIDE_LIMIT_MS by name.
 
@@ -66,8 +91,8 @@ line of the plan that a number or a rule hangs on:
    as it stood, the least change. To undo: one line in cleanUp. HELD BY NO TEST.
 3. THE FLIGHT HAS NO END OF ITS OWN: a flying gem follows him until it lands, the Clear settles it or the run
    ends. REASON: the plan gives none, and BALANCE-feel.md l.194 says the pull always overtakes the knight. Held by
-   the clauses of the Clear, the four ends and the knight down (gem-flies.test.ts); that it follows a knight who
-   rides away is HELD BY NO TEST of this folder (the beds' knight stands).
+   the clauses of the Clear, the four ends and the knight down (gem-flies.test.ts), and, from 9bb5d2e7, by the
+   fourth clause here: it follows a knight who rides away, and lands.
 4. THE SPEED IS THE PULL'S, not a speed of its own. REASON: the contract's own words ("as the Rallying Horn pulls
    a gem in view"), and no number of the plan names another. Held by the second clause of gem-flies.test.ts.
 The marked one (at the cap the joined gem flies whole, BALANCE-build.md l.134) stands under rule 24 by the lead's
@@ -83,7 +108,12 @@ rf66.
 
 ### MEASURED (my machine, niced, alone: nothing beside it; clock read)
 
-On 17884932 (tree 646083b8), 2:43:31 to 2:55:50 AM MT, disk 11,788 MB free at the start and 11,790 at the end:
+On 9bb5d2e7 (tree b6d246e7, the four clauses), 2:59:30 to 3:11:54 AM MT, disk 11,789 MB free at both ends: the
+same list as below: plan-values exit 0; tsc exit 0; vitest 142 files, 142 passed; 2,665 passed, 0 failed, 0
+skipped, 1 expected fail (of 2,666); exit 0; 693.75 s; skips PASS; picks exit 1, as on every branch; build exit 0.
+
+Before it, on 17884932 (tree 646083b8, three clauses), 2:43:31 to 2:55:50 AM MT, disk 11,788 MB free at the start
+and 11,790 at the end:
 - `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
 - vitest (tests/sim/field, tests/sim/rider, tests/no-clock.test.ts, tests/engine-math.test.ts,
   tests/tools/picks.test.ts, tests/tools/picks-unnamed.test.ts, tests/tools/skips.test.ts): 142 files, 142 passed;
@@ -105,8 +135,9 @@ Beside it, MEASURED for others this hour (nothing committed):
 
 - NOT RUN: the whole `npm test`; tests/sim beyond the two folders; tests/lands; the stored rides on this head; the
   play proof. A red that a whole run would find here is not excluded by me; no line of src moved.
-- NOT DONE: a clause for a flying gem that follows a knight who rides away (pick 3); cuts of my cures before
-  Dec 10, 6:44 AM MT are batch X's and not ridden again.
+- NOT DONE: a clause for pick 2 (the clean-up's pass does not carry the word: no path of play); cuts of my
+  cures before Dec 10, 6:44 AM MT are batch X's and not ridden again; the tests of the second snare and of O2452
+  (tests alone, no cure of src) have no cuts of their own.
 - UNKNOWN: nothing of the probe.
 - STATED, by others' mails: the bosses' builder's O2979 stands over 20a96e3e (de838905, 2:41 AM); the contract's
   turn of freeze-hold-ride (b) stands over de0e8469 (e0bbae41, 2:40 AM). Neither read nor run by me.
