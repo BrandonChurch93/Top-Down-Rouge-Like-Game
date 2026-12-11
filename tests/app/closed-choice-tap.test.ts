@@ -28,6 +28,7 @@
 // (`core.replay().inputs`). No name and no number of the game is typed.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
+import type { Core } from '../../src/app/core';
 import { rideForms } from '../../src/app/forms';
 import { settingNumber } from '../../src/data/index';
 import { ticksOf } from '../../src/sim/contract/index';
@@ -143,8 +144,14 @@ describe('a tap on a closed choice of the chest\'s choice (row O2926)', () => {
     expect(acts).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
 
-  it('a finger marks its own act alone: after its tap opened a closed choice, a bare act on another closed choice takes that one', () => {
+  // THE REASON OF ITS TWO HALVES. The tap's mark is spent by the finger's own act, so the act after it is no
+  // tap and opens nothing. That act is not taken either, by the lead's ruling of Dec 10, 2026, 11:56 PM MT (row
+  // O2995: "after a finger opened a choice, the first confirm of keys or controller takes nothing and shows the
+  // ring; the next one takes. Ground: a chest change cannot be taken back"): the core cannot tell a bare act
+  // from that confirm, and holds it until a picture has told the focus (tests/app/closed-choice-mixed.test.ts).
+  it('a finger marks its own act alone: after its tap opened a closed choice, a bare act on another closed choice is no tap and does not open that one, and takes nothing while no picture has shown a ring since the finger opened (a chest change cannot be taken back); after a picture that tells the focus, the same bare act takes that choice as a bare act always did', () => {
     let seen = 0;
+    const opened = (core: Core): number[] => chestOf(core.state()!)!.choices.map((_, place) => place).filter((place) => said(core, usesOf(core, place)).length > 0);
     for (const { cell, core, closed } of cells(true)) {
       const reached = closed.find((at) => cardOf(core, at) !== null)!;
       const other = closed.find((at) => at !== reached);
@@ -153,7 +160,14 @@ describe('a tap on a closed choice of the chest\'s choice (row O2926)', () => {
       expect(answers(core), `${cell.at}: the tap opened and sent nothing`).toEqual([]);
       core.act(cardId(other));
       core.step();
-      expect(answers(core), `${cell.at}: the bare act after the tap`).toEqual([chestOf(core.state()!)!.choices[other]]);
+      expect(opened(core), `${cell.at}: the bare act after the tap opened nothing: the choice the finger opened is still the one open`).toEqual([reached]);
+      expect(answers(core), `${cell.at}: the bare act after the tap, before any picture told a focus, sent nothing`).toEqual([]);
+      const card = cardOf(core, reached)!;
+      core.handFocus({ id: card.id, name: card.name });
+      core.step();
+      core.act(cardId(other));
+      core.step();
+      expect(answers(core), `${cell.at}: the bare act after the picture`).toEqual([chestOf(core.state()!)!.choices[other]]);
       seen += 1;
     }
     expect(seen).toBeGreaterThan(0);
