@@ -446,7 +446,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const HAND_SCREEN = 'level_up';
   const focus = new Focus();
   const keys = new KeySteer();
-  const pad = new PadReader();
+  const pad = new PadReader((name) => core.store.setting(name));
   // The stick reads the player's own rows of it (the Settings' Controls), not the data's start.
   const stick = playerStick((name) => core.store.setting(name));
   const ringColor = parsePaint(styles.focus_ring.gold)!.color;

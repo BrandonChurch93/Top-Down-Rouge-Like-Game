@@ -8,6 +8,7 @@ import type { Bindings, Keys } from '../../ui/binders/remap_keys';
 import { settingRow } from '../../ui/settings-rows';
 import type { Intent } from './intents';
 import { PLAN_KEYS, PLAN_MAP, QUICKS, ROW, TURN_WAYS, bound, capsIn, planKeyRows } from './keyboard';
+import type { ReadSetting } from './touch';
 
 /** The places of the standard mapping (W3C Gamepad, "Standard Gamepad"): names of buttons, not numbers of the game. */
 export const PAD = { a: 0, b: 1, x: 2, y: 3, lb: 4, rb: 5, lt: 6, rt: 7, menu: 9, up: 12, down: 13, left: 14, right: 15 } as const;
@@ -225,6 +226,8 @@ export function boundButton(kept: Keys | undefined, family: string, action: stri
   return recap(bound(kept === undefined ? ownButtons(family) : recap(kept, undefined, family), action, slot, key), family, undefined);
 }
 
+/** The setting of the row Controller dead zone (GAME-PLAN-settings.md l.52). */
+const DEAD_ZONE = 'gamepad_deadzone';
 /** `id`: the browser's word of the controller (W3C Gamepad, `Gamepad.id`), where the page hands it. */
 export interface PadLike { connected: boolean; axes: readonly number[]; buttons: readonly { pressed: boolean }[]; id?: string }
 
@@ -260,6 +263,14 @@ export class PadReader {
   /** The controller went and the next read is its coming back: what is held then is held, not fresh. */
   private back = false;
   /**
+   * `setting`: the player's settings, by the touch stick's own door (./touch `ReadSetting`): the app hands the
+   * store's, so that the dead zone of both sticks is the one the Settings' row Controller dead zone holds
+   * (GAME-PLAN-settings.md l.52: "Radial dead zone on both controller sticks", 0.05 to 0.35, device local;
+   * floor reader 7's fault 48, row O3151: the reader took the data's start value, and the row changed nothing).
+   * Absent: the data's own start value, as a reader made by a test stands.
+   */
+  constructor(private readonly setting: ReadSetting = () => settingNumber(DEAD_ZONE)) {}
+  /**
    * `onPause`: the screen has tabs the shoulders switch (Pause; the Settings, GAME-PLAN-settings.md l.297).
    * `bindings`: what the app holds of the buttons the player set (Remap keys) and of the family of the caps;
    * absent, or a row it does not name: the row's own button (`ownButtons`).
@@ -280,7 +291,7 @@ export class PadReader {
    * the quick pick off the ride; the hand alone takes it (./intents).
    */
   read(pad: PadLike, ride: boolean, onPause: boolean, bindings?: Bindings, listen = false): PadRead {
-    const dead = settingNumber('gamepad_deadzone');
+    const dead = Number(this.setting(DEAD_ZONE));
     const down = (i: number): boolean => pad.buttons[i]?.pressed === true;
     const fresh = (i: number): boolean => down(i) && this.was[i] !== true;
     const family = bindings?.prompts;
