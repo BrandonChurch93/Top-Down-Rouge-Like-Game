@@ -2,6 +2,61 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 118: row O2796, the rest: the Giant Marble Acolyte killed inside the tell of his called files (Dec 11, 2026, 7:59 AM MT, clock read)
+
+Head: agent/elites-o2796-acolyte 53bac50e797a4501d332a13d5d2ef9a1b795a8f8 (tree a6761eaa), the one child of
+eddc1807df8eb1608602f5eb066ec1e4d85872da, which is the merge of main 567ee9a466656a93f6da0c69238ac5473a6f54e5
+into the sweep's head 35c2ca82. One file changed over the merge: tests/sim/boss/giant-death-land-rule-la6-la8.
+test.ts (+47, -13); no file of src. Pushed and read back. Free disk 6543 MB.
+
+THE MERGE (K1's yes of 7:33 AM and his terms): one fetch of main by its sha (1 s); the base by git merge-base
+--all under the flag, ONE: 6753f1e66dd21b2a499b50da652e7ac93bca2417; 28 over, 1,298 behind. Main's diff from
+the base: 1,664 paths (957 added, 702 changed, 5 removed), none of them one of my 6 (0 paths both sides
+changed). Inside my sparse lines 1,256 added or changed paths, 1,148 ids, 57 lacking, none under assets-src:
+one fetch of the 57 by ids (7,792,535 bytes). The merge under the flag with --no-stat: 2 s, 0 clashes, status
+clean. Disk 6,520 MB before, 6,502 after. user.name and user.email were unset in this clone's config; I set
+them (Brandon Church, the noreply address) before the merge, and author and committer read so after it.
+Sent to K1 at 7:53 AM. His offer of prune-packed: left.
+
+WHAT THE RIDE SHOWS (MEASURED by a probe that is no test, a scratch file removed; main's own src; the same
+at field_zoom_start 0.75 and at ZOOM_NONE 1): the fight's tick 127 Giant Hook told, 262 told again, 397
+Warcry Rally told, 463 its band live and 6 Acolytes born, 464 the rule counts 2, 465 TWO BRACKETS STAND in
+their tell (#4 under Acolyte 5, #5 under Acolyte 2; the giant is 1), 488 none, 493 no card of his: the
+window's end. So the rule's tell lay INSIDE the window the file already killed him on, tick by tick, and the
+file could not see it: its `standing` read a bracket under the giant's own number alone.
+
+THE CHANGE, the test alone:
+- `standing` reads every file's bracket that is not spent, under whatever number.
+- `Seen` bears the brackets of each tick; the Acolyte's window ends once a bracket has stood and none does.
+- THE CASE IS SHOWN: brackets stand on ticks of the window; on each such tick Acolytes of his stand, the
+  rule counts at least a place a bracket, and each bracket is the enemies', in its tell, hurts nothing and
+  is not under his number; more files than one.
+- HELD: killed on each tick of the window, no bracket stands on the tick of his death or on any tick after
+  (with no card of his, no Acolyte and no place of the count, as before).
+- The head's words that said the part "is NOT BUILT" are set right (O2391, D6's cure of Dec 10).
+
+IT HOLDS on main's src: MEASURED 7:55:25 to 7:55:44 AM, the file alone, 10 passed, 0 failed (the Acolyte's
+two 4.0 s and 3.9 s of a limit of 240,000 ms).
+THE CLAUSE'S OWN RED, MEASURED 7:56:00 AM, one change in my checkout, committed nowhere and put back (cmp):
+src/sim/enemies/formation.ts l.683, the bracket laid with no "ownerId: first.id" (so it does not go with
+its Acolyte): both views red, "expected [ ...(11385) ] to deeply equal []", the first "killed on tick 465 of
+the window: on the tick of his death stands #4 enemies "Geometric Formation" landrule.formation tell, #5
+...". AND MAIN'S OWN COPY OF THIS FILE AGAINST THE SAME CHANGE: 2 passed. So the reading of floor reader 8
+is shown by a run: before this head a bracket that outlived him was caught by nothing in this file.
+
+MEASURED on 53bac50e (7:56:33 AM, 57.9 s): this file, tests/sim/boss/giant-death-land-rule.test.ts,
+giant-death-land-rules.test.ts, tests/sim/enemies/formation.giant.test.ts, the fast folder of the elites
+(74 test files in the folder on this tree, 69 on the sweep's line: main brought 5) and
+tests/engine-math.test.ts: 74 files, 3353 passed, 0 failed, 1 skipped. tsc 0; node tools/skips.mjs --check
+0; plan-values --check 0.
+NOT RUN: the whole npm test, npm run build, the real-loop and soak tests, tests/lands, any other folder.
+
+NOT HELD, and named: HIS OWN ENTRY FILE (LA8-dawnreach-terrace.md l.220, "It enters as a file under the
+neutral broken ivory file bracket for its full 0.40 s arrival grace"). Main's
+tests/sim/enemies/formation.giant.test.ts holds that no bracket is laid for the giant himself. Whether that
+is ruled or a gap: UNKNOWN to me; named to the lead at 7:51 AM. Not my file, and nothing bent here.
+NO PICK. No number of the game typed.
+
 ## ELITES 117: the thirty-third sweep, the end of the fourth pass; the three rows of the keeper's 7:18 AM (Dec 11, 2026, 7:51 AM MT, clock read)
 
 Head: agent/elites-sweep 35c2ca824e1b5d58147fba0ad3354654b4802703 (tree e312fc63), the one child of 43e94552;
