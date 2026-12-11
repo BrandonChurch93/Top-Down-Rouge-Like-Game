@@ -101,7 +101,8 @@ def main():
         if handed is not None:
             word += f", the dead item says diedIn {handed['diedIn']}" if handed.get('diedIn') else ', the dead item says no diedIn'
         again = (f"node src/world/bodies/big/dev/still.mjs --replay {s['replay']} --fight {facts['fight']} --moment \"{':'.join(str(m) for m in facts['moment'])}\" --nth {facts['nth']} --pack kept"
-                 + (f" --after {after}" if after else '') + (' --past-end on' if s.get('pastEnd') else ''))
+                 + (f" --after {after}" if after else '') + (' --past-end on' if s.get('pastEnd') else '')
+                 + ('' if s['window'] == 'wide' else f" --windows {s['window']}"))
         return {'name': name, 'again': again, 'cut': cut, 'handed': handed, 'laid': laid.get(run), 'step': s['step'], 'tick': s['tick'], 'word': word, 'sha256': s['sha256'], 'box': [x0, y0, LEFT + RIGHT, UP + DOWN],
                 'window': s['window'], 'pxPerL': s['pxPerL'], 'replay': s['replay'], 'pack': facts['pack'], 'browser': facts['browser'], 'fight': facts['fight']}
 
@@ -125,6 +126,7 @@ def main():
         if len(v) != 1:
             sys.exit(f'fight stills sheet: the stills are of more than one {k}: {v}')
     pxs = sorted({round(c['pxPerL'], 2) for c in cells})
+    window_name = json.load(open(os.path.join(ROOT, 'config/showcase.json')))['windows'][one['window'][0]]['name'].replace(' screen', '')
     px_words = f'{pxs[0]} px a L' if len(pxs) == 1 else f'{pxs[0]} to {pxs[-1]} px a L'
     cw, ch = LEFT + RIGHT, UP + DOWN
     most = max(len(r) for _, r in rows)
@@ -136,7 +138,7 @@ def main():
     head = [
         f"NOT THE BUILD. The dev page of src/world/bodies/big/dev: the game's own scene, rules, camera, floor, knight and interface play the ride again; the big bodies are laid by the game's own painters,",
         f"named by the page, from the item the scene says each step, out of a pack the page made of assets-src. A still a run of still.mjs (single files). Nothing is laid over a cell.",
-        f"The ride: {ride_words} ({one['replay'][0]}). The {one['window'][0]} window, {px_words} (the camera's own, step by step). Made from {main_words}, the tree {tree[:8]}" + (' with this commit\'s own dev files.' if changed else '.'),
+        f"The ride: {ride_words} ({one['replay'][0]}). The {window_name} window, {px_words} (the camera's own, step by step). Made from {main_words}, the tree {tree[:8]}" + (' with this commit\'s own dev files.' if changed else '.'),
         f"SEEN (STATED): {seen}",
     ]
     close_rows = [close[i:i + per_close] for i in range(0, len(close), per_close)]
