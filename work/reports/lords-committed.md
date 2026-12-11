@@ -240,3 +240,26 @@ The head: agent/lords-told-cut 63ffe24e94389e9f747280e1e2ae4ef009e0ae30, one com
 MEASURED on it: the file 6 of 6; tests/sim/boss/lords 103 files, 102 passed, 1 skipped, 1581 passed,
 19 skipped, 0 failed; tsc clean outside tests/world/effects. NOT RUN: whole list, build, the file on main.
 Mailed to the lead and to the enemies' builder at 8:27 PM MT.
+
+## The bolt line (row O825), Dec 10, 2026, 9:36 PM MT
+
+Journal. The lead's ld8am named 11 reds of tests/scenes/level/lord-bolt-line-listed on the join. Read and
+measured: my a2ab10df (O823, a lord's lane is the contract's box) brought them; the same 11 are red on my
+e1cd5e7b. The lead ruled a true fault of the game: a lord's travelling front hurt and was listed as no shot.
+The scene builder lent by name isWholeLine and isShot of footprint.ts, the shot branch of hazard() in
+model.ts, shot-flights.ts, and box-square.test.ts l.403 to l.410.
+The head: agent/lords-bolt-line c2196f60b096b99b22cf7375ba00a5bc72243b89, over aab567c1 by two commits:
+3eb038dd tests alone (6 red), then the cure.
+PICK (ENEMIES-lords.md l.188, l.667): the shot of a box is the front of the capsule that lies in the box.
+Reason: the plan says only the moving front hurts; the capsule in the box is what a capsule lane read before.
+PICK (the same lines): the flight's mouth is the first inner end of that capsule at first sight. Reason: a
+box has no mouth of its own; the first end the scene sees is where the front started for a player.
+MEASURED on the head: the two test files 54 of 54; tests/sim/boss/lords with engine-math and no-clock, 110
+files, 109 passed, 1 skipped, 1678 passed, 19 skipped; tsc 112 lines, all under tests/world/effects.
+MEASURED on the tree before one cast was removed: tests/scenes whole, 279 files, 278 passed, 1 failed. The
+one is sliver-ride l.67, red on aab567c1 alone too.
+NOT RUN: whole list, build. NOT PLAYED: stored rides.
+The scene builder said yes to the diff at 9:31 PM MT. Mailed to the lead and the landing builder at 9:24 PM.
+Other answers of this hour: yes to the elites builder's e440828c (read, not run); the chevron files are a
+pin of tests alone (the boss builder's e68ac602); keg-ride l.542 is a pin of tests alone, a Dead Fuse in the
+call of a Keg's touch (ENEMIES-behaviours.md l.300 to l.305), not my file.
