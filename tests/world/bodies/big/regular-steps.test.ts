@@ -198,7 +198,7 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
     expect(walked.some((k) => k.rec.close?.[0] === 'frozen')).toBe(true);
   });
 
-  it('a body felled in the play says so: the steps after its last living step are a row of their own (`gone`) that begins at the very next step and stays inside the ride, no row of a living state reaches past that step, and where the rules showed it frozen at its last living step `close=frozen` shows that step and steps of the fall after it; a big body felled while frozen has such a sheet', () => {
+  it('a body felled in the play says so: the steps after its last living step are a row of their own (`gone`) that begins at the very next pictured step and stays inside the ride, no row of a living state reaches past that step, and where the rules showed it frozen at its last living step `close=frozen` shows that step and steps of the fall after it; a big body felled while frozen has such a sheet', () => {
     const felled = kept.filter((k) => k.rec.goneSteps !== undefined);
     for (const { part, rec } of felled) {
       const lastLiving = rec.play.lastLivingStep!;
@@ -206,8 +206,9 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
       const gone = rec.rows.filter((r) => r.state === 'gone');
       expect(gone.length, part).toBe(1);
       expect(rec.rows[rec.rows.length - 1]!.state, part).toBe('gone');
-      expect(gone[0]!.cells[0]!.step, part).toBe(lastLiving + 1);
-      expect(rec.goneSteps![0], part).toBe(lastLiving + 1);
+      // the very next PICTURED step: a run that took a picture every third step shows the third step after it first
+      expect(gone[0]!.cells[0]!.step, part).toBe(lastLiving + (rec.pictureEvery ?? 1));
+      expect(rec.goneSteps![0], part).toBe(lastLiving + (rec.pictureEvery ?? 1));
       expect(rec.goneSteps![1], part).toBeLessThanOrEqual(rec.replay.steps);
       for (const c of gone[0]!.cells) { expect(c.step, part).toBeGreaterThan(lastLiving); expect(c.step, part).toBeLessThanOrEqual(rec.goneSteps![1]); expect(c.shown, part).toBeUndefined(); }
       for (const row of rec.rows.filter((r) => r.state !== 'gone')) for (const c of row.cells) expect(c.step, `${part} ${row.state}`).toBeLessThanOrEqual(lastLiving);
@@ -229,7 +230,7 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
       expect(steps.length, part).toBeGreaterThan(1);
       for (const [i, s] of steps.entries()) { if (i > 0) expect(s - steps[i - 1]!, part).toBe(rec.close![1]); expect(s, part).toBeLessThanOrEqual(rec.goneSteps![1]); }
     }
-    // one kept sheet shows a fall large (the first big body a player meets, felled in its walk after its last play)
+    // one kept sheet shows a fall large (a giant of the first land, felled in its walk after its last play)
     expect(felled.some((k) => k.rec.close?.[0] === 'gone')).toBe(true);
     // every other record names no step after the play as `gone`
     for (const { part, rec } of kept.filter((k) => k.rec.goneSteps === undefined)) expect(rec.rows.some((r) => r.state === 'gone'), part).toBe(false);
