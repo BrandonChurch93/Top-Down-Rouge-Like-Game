@@ -29,10 +29,16 @@
 // FOUND BY THIS FILE (MEASURED on the stage, Dec 10, 2026, 4:17 PM MT): the body of an OPEN fight takes
 // the opening's bonus on the Keg's hit (`open_bonus_boss`, src/sim/boss/index.ts, `damage`: "An open boss
 // takes the opening bonus"), where l.124 says "No crit, opening, Shock or Smite" and "up to the same
-// listed HP cap". That clause is an EXPECTED FAILURE (the keeper's row O2855) with a row in
+// listed HP cap". That clause was an EXPECTED FAILURE (the keeper's row O2855) with a row in
 // tests/tools/skips.list.ts; ruled a fault against the plan by the lead (ct74, 4:40 PM MT), the cure the
 // boss builder's. A plain test beside it asks that the stage met such a touch, so the expected failure
 // fails for its own reason and no other.
+// CURED (the boss builder's 13317acb, `src/sim/boss/index.ts`: a hit whose weapon is the Keg's word takes
+// no opening's bonus, on the open boss, the open giant, the giant open from behind, the open part that
+// shares the bar): the clause is a PLAIN test from the head that holds his cure, and its row is out of
+// the list. MEASURED here: the boss alone. The giant is READ of his code and held by his own test; the
+// LORD is not cured in that head (the lords' builder's, src/sim/boss/lords/frame.ts) and no ride of this
+// file meets a lord.
 // A FAULT OF MY OWN DESIGN, found Dec 10, 2026, 4:48 PM MT and set right: the expected failure asked the
 // cap alone, which only a boss of great health breaks with the bonus. On a tree whose ride sent a smaller
 // boss to the opening the hits stood above the plain one and under the cap, and the expected failure
@@ -157,6 +163,8 @@ interface Seen {
   ordinary: number; large: Map<string, number>; plainHit: number; above: number; under: number; died: number;
   /** Bodies off the screen at a touch, and of them those gone in the step; bodies on it that could not be aimed at; parts on it; touches that told more than one Keg; the most Kegs the field held, reserved and loose. */
   off: number; offGone: number; warded: number; parts: number; twice: number; most: number;
+  /** Kegs that were not on the field before a call of `collect` and lie loose after it (a drop of that call: a carrier the call killed, a prop the knight's touch broke), and the steps of the touches whose call left one. */
+  born: number; bornAt: number[];
   /** Hits of the Keg on the body of a fight that stood open at the touch, and of them those on a body whose health stood above what the field sent; hits that took the last of a body's health, less than the plain hit. */
   openMet: number; openRoom: number; last: number;
   /** Hits on a body of the four classes that showed Rot, its fight not open, and of them those above the plain hit: told, asked of no clause. */
@@ -175,7 +183,7 @@ function watched(): { modules: Modules; seen: Seen } {
   const real = buildModules();
   const seen: Seen = {
     touches: [], bodies: new Map(), ordinary: NONE, large: new Map(), plainHit: NONE, above: NONE, under: NONE, died: NONE,
-    off: NONE, offGone: NONE, warded: NONE, parts: NONE, twice: NONE, most: NONE, openMet: NONE, openRoom: NONE, last: NONE, rotMet: NONE, rotAbove: NONE, rotRoom: NONE,
+    off: NONE, offGone: NONE, warded: NONE, parts: NONE, twice: NONE, most: NONE, born: NONE, bornAt: [], openMet: NONE, openRoom: NONE, last: NONE, rotMet: NONE, rotAbove: NONE, rotRoom: NONE,
     kills: [], hits: [], size: [], openSize: [], openTook: [], rotPlain: [], sent: [], plain: [], left: [], friend: [], terrain: [], taken: [], lies: [], cap: [],
   };
   /** The loose Kegs after the last call; the Keg's hits the field sent within the call that runs, by the body's id. */
@@ -220,13 +228,19 @@ function watched(): { modules: Modules; seen: Seen } {
         const told = news.filter((event) => event.type === 'pickupCollected' && event.kind === PICKUP.keg).length;
         const after = looseKegs(state);
         lay = new Map(after.map((p) => [p.id, `${p.x},${p.y}`]));
+        // THE COUNT IS BY NAME (set right Dec 10, 2026, on the boss builder's finding of 5:21 PM MT): a Keg the call
+        // itself dropped is new after it and is no Keg not taken; the taken are those that lay before and are gone.
+        const went = loose.filter((p) => !after.some((q) => q.id === p.id));
+        const born = after.filter((q) => !loose.some((p) => p.id === q.id));
+        seen.born += born.length;
         if (told === NONE) {
-          if (loose.length !== after.length) seen.taken.push(`the step ${tick}: ${loose.length} Kegs lay loose before the call and ${after.length} after, and no touch was told`);
+          if (went.length > NONE) seen.taken.push(`the step ${tick}: the Kegs ${went.map((p) => p.id).join(', ')} lay loose before the call and are gone after it, and no touch was told`);
           return;
         }
         seen.touches.push(tick);
         if (told > ONCE) seen.twice += ONCE;
-        if (loose.length - after.length !== told) seen.taken.push(`the step ${tick}: the touch told ${told} of the Keg; ${loose.length} lay loose before it and ${after.length} after`);
+        if (born.length > NONE) seen.bornAt.push(tick);
+        if (went.length !== told) seen.taken.push(`the step ${tick}: the touch told ${told} of the Keg; of the ${loose.length} that lay loose before it ${went.length} are gone after it (new in the call: ${born.length})`);
         if (state.rider.hp < knight) seen.friend.push(`the step ${tick}: the knight's health was ${knight} before the touch and is ${state.rider.hp} after`);
         if (state.field.props.length < props) seen.terrain.push(`the step ${tick}: ${props} props stood before the touch and ${state.field.props.length} after`);
         for (const b of before) {
@@ -438,7 +452,7 @@ const ROT_STAGE = (() => {
 })();
 /** A ride's line of what it met. */
 function lineOf(name: string, steps: number, sought: number, s: Seen): string {
-  return `${name}: ${steps} steps, ${sought} askings steered at a Keg; touches ${s.touches.length} (of more than one Keg ${s.twice}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; ordinary bodies on the screen at a touch ${s.ordinary}; of the four classes ${[...s.large].map(([k, v]) => `${k} ${v}`).join(', ') || 'none'} (hits of the plain size ${s.plainHit}, above it ${s.above}, under it ${s.under}, the last of a body's health ${s.last}; on the body of an open fight ${s.openMet}, of them with health above what was sent ${s.openRoom}; on a body that showed Rot, its fight not open ${s.rotMet}, above the plain hit ${s.rotAbove}, where Rot's raise could show ${s.rotRoom}; gone in the step ${s.died}); off the screen ${s.off} (gone in the step ${s.offGone}); on it and not to be aimed at ${s.warded}; parts ${s.parts}; the most Kegs on the field ${s.most}; the bodies at the touches: ${[...s.bodies].sort().map(([k, v]) => `${k} x${v}`).join('; ') || 'none'}`;
+  return `${name}: ${steps} steps, ${sought} askings steered at a Keg; touches ${s.touches.length} (of more than one Keg ${s.twice}; Kegs new in a call ${s.born}, at a touch on the steps ${s.bornAt.slice(NONE, SAID).join(', ') || 'none'}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; ordinary bodies on the screen at a touch ${s.ordinary}; of the four classes ${[...s.large].map(([k, v]) => `${k} ${v}`).join(', ') || 'none'} (hits of the plain size ${s.plainHit}, above it ${s.above}, under it ${s.under}, the last of a body's health ${s.last}; on the body of an open fight ${s.openMet}, of them with health above what was sent ${s.openRoom}; on a body that showed Rot, its fight not open ${s.rotMet}, above the plain hit ${s.rotAbove}, where Rot's raise could show ${s.rotRoom}; gone in the step ${s.died}); off the screen ${s.off} (gone in the step ${s.offGone}); on it and not to be aimed at ${s.warded}; parts ${s.parts}; the most Kegs on the field ${s.most}; the bodies at the touches: ${[...s.bodies].sort().map(([k, v]) => `${k} x${v}`).join('; ') || 'none'}`;
 }
 /** The finds of a clause, of the rides and of the stage. */
 const finds = (of: (seen: Seen) => string[]): string => [
@@ -497,7 +511,7 @@ describe('the Powder Keg on the real loop: its touch kills the ordinary bodies o
     expect(STAGE.seen.openRoom).toBeGreaterThan(NONE);
   });
 
-  it.fails(`EXPECTED FAIL O2855 (found by this file Dec 10, 2026, 4:17 PM MT; the keeper's row by his mail of 4:31 PM MT; ruled a fault by the lead's ct74 of 4:40 PM MT, the cure the boss builder's): l.124, "No crit, opening, Shock or Smite ... up to the same listed HP cap": the body of a fight that stands open takes of a hit of the Keg no more than the field sent; and on such a body no hit is above the cap of its class`, () => {
+  it(`l.124, "No crit, opening, Shock or Smite ... up to the same listed HP cap" (O2855, found by this file Dec 10, 2026, 4:17 PM MT; cured by the boss builder's 13317acb for the boss, the giant and the part that shares the bar; a plain test since Dec 10, 2026): the body of a fight that stands open takes of a hit of the Keg no more than the field sent; and on such a body no hit is above the cap of its class`, () => {
     expect(finds((s) => s.openTook)).toBe('');
     expect(finds((s) => s.openSize)).toBe('');
   });
@@ -533,7 +547,7 @@ describe('the Powder Keg on the real loop: its touch kills the ordinary bodies o
     expect(finds((s) => s.terrain)).toBe('');
   });
 
-  it('l.118, "Drops stay until taken": a touch takes from the field as many Kegs as it tells, no Keg leaves it with no touch, and one that lies loose lies where it lay', () => {
+  it('l.118, "Drops stay until taken": a touch takes from the field the Kegs it tells, as many of those that lay there before it, no Keg leaves it with no touch, and one that lies loose lies where it lay', () => {
     expect(finds((s) => s.taken)).toBe('');
     expect(finds((s) => s.lies)).toBe('');
   });

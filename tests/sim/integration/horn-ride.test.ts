@@ -120,6 +120,8 @@ class HornSeeker implements BedRider {
 interface Seen {
   /** The steps a touch was on; touches that told more than one Horn; the most Horns the field held, reserved and loose. */
   touches: number[]; twice: number; most: number;
+  /** Horns that were not on the field before a call of `collect` and lie loose after it (a drop of that call: a carrier the call killed, a prop the knight's touch broke), and the steps of the touches whose call left one. */
+  born: number; bornAt: number[];
   /** At the touches: gems on the screen not yet in flight (and of them those out of the knight's reach); gems off the screen not in flight; of those, the ones out of his reach in the call after, which did not move. */
   onMet: number; onFar: number; offMet: number; offLeft: number;
   /** Gems the Horn set flying that moved in the call after, and those that arrived. */
@@ -138,7 +140,7 @@ interface Seen {
 function watched(): { modules: Modules; seen: Seen; still: () => number } {
   const real = buildModules();
   const seen: Seen = {
-    touches: [], twice: NONE, most: NONE, onMet: NONE, onFar: NONE, offMet: NONE, offLeft: NONE, pulled: NONE, arrived: NONE,
+    touches: [], twice: NONE, most: NONE, born: NONE, bornAt: [], onMet: NONE, onFar: NONE, offMet: NONE, offLeft: NONE, pulled: NONE, arrived: NONE,
     mergedMet: NONE, mergedArrived: NONE, coinMet: NONE, foodMet: NONE, chestMet: NONE, merged: new Set(),
     pull: [], way: [], xp: [], stray: [], gold: [], stays: [], harm: [], taken: [], lies: [], cap: [],
   };
@@ -292,15 +294,21 @@ function watched(): { modules: Modules; seen: Seen; still: () => number } {
 
         const after = looseHorns(state);
         lay = new Map(after.map((p) => [p.id, `${p.x},${p.y}`]));
+        // THE COUNT IS BY NAME (set right Dec 10, 2026, on the boss builder's finding of 5:21 PM MT): a Horn the call
+        // itself dropped is new after it and is no Horn not taken; the taken are those that lay before and are gone.
+        const went = loose.filter((p) => !after.some((q) => q.id === p.id));
+        const born = after.filter((q) => !loose.some((p) => p.id === q.id));
+        seen.born += born.length;
         if (told === NONE) {
-          if (loose.length !== after.length) seen.taken.push(`the step ${tick}: ${loose.length} Horns lay loose before the call and ${after.length} after, and no touch was told`);
+          if (went.length > NONE) seen.taken.push(`the step ${tick}: the Horns ${went.map((p) => p.id).join(', ')} lay loose before the call and are gone after it, and no touch was told`);
           return;
         }
 
         // A TOUCH. The snapshot is the ground as the call leaves it: the field takes a pickup after the gems and the coins have flown.
         seen.touches.push(tick);
         if (told > ONCE) seen.twice += ONCE;
-        if (loose.length - after.length !== told) seen.taken.push(`the step ${tick}: the touch told ${told} of the Horn; ${loose.length} lay loose before it and ${after.length} after`);
+        if (born.length > NONE) seen.bornAt.push(tick);
+        if (went.length !== told) seen.taken.push(`the step ${tick}: the touch told ${told} of the Horn; of the ${loose.length} that lay loose before it ${went.length} are gone after it (new in the call: ${born.length})`);
         for (const g of state.field.gems) {
           if (flight.has(g.id)) continue;
           if (onScreen(state, g.pos)) {
@@ -452,7 +460,7 @@ const STAGE = (() => {
 })();
 /** A ride's line of what it met. */
 function lineOf(name: string, steps: number, sought: number, s: Seen, still: number): string {
-  return `${name}: ${steps} steps, ${sought} askings steered at a Horn; touches ${s.touches.length} (of more than one Horn ${s.twice}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; gems on the screen at a touch, not in flight ${s.onMet} (out of the knight's reach ${s.onFar}), that moved in the call after ${s.pulled}, that arrived ${s.arrived}, that fly yet ${still}; merged gems on the screen at a touch ${s.mergedMet}, arrived ${s.mergedArrived}; gems off the screen at a touch ${s.offMet}, out of his reach in the call after and left ${s.offLeft}; coins on the screen at a touch and out of his reach after ${s.coinMet}; foods on the screen at a touch ${s.foodMet}; chests ${s.chestMet}; the most Horns on the field, reserved and loose ${s.most}`;
+  return `${name}: ${steps} steps, ${sought} askings steered at a Horn; touches ${s.touches.length} (of more than one Horn ${s.twice}; Horns new in a call ${s.born}, at a touch on the steps ${s.bornAt.slice(NONE, SAID).join(', ') || 'none'}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; gems on the screen at a touch, not in flight ${s.onMet} (out of the knight's reach ${s.onFar}), that moved in the call after ${s.pulled}, that arrived ${s.arrived}, that fly yet ${still}; merged gems on the screen at a touch ${s.mergedMet}, arrived ${s.mergedArrived}; gems off the screen at a touch ${s.offMet}, out of his reach in the call after and left ${s.offLeft}; coins on the screen at a touch and out of his reach after ${s.coinMet}; foods on the screen at a touch ${s.foodMet}; chests ${s.chestMet}; the most Horns on the field, reserved and loose ${s.most}`;
 }
 /** The finds of a clause, of the ride and of the stage. */
 const finds = (of: (seen: Seen) => string[]): string => [
@@ -526,7 +534,7 @@ describe('the Rallying Horn on the real loop: its touch pulls every gem on the s
     expect(finds((s) => s.harm)).toBe('');
   });
 
-  it('l.118, "Drops stay until taken": a touch takes from the field as many Horns as it tells, no Horn leaves it with no touch, and one that lies loose lies where it lay, no ring locked', () => {
+  it('l.118, "Drops stay until taken": a touch takes from the field the Horns it tells, as many of those that lay there before it, no Horn leaves it with no touch, and one that lies loose lies where it lay, no ring locked', () => {
     expect(finds((s) => s.taken)).toBe('');
     expect(finds((s) => s.lies)).toBe('');
   });

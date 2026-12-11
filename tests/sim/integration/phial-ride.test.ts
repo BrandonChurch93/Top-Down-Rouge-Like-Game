@@ -140,6 +140,8 @@ interface Seen {
   touches: number[]; bodies: Map<string, number>;
   /** Soft bodies on the screen at a touch; of them those that take the share, those held at the touch already, and those in their immunity; bodies off it; hard bodies on it; touches that told more than one Phial; touches within a Phial's freeze. */
   held: number; shared: number; through: number; immune: number; off: number; hard: number; twice: number; again: number;
+  /** Phials that were not on the field before a call of `collect` and lie loose after it (a drop of that call: a carrier the call killed, a prop the knight's touch broke), and the steps of the touches whose call left one. */
+  born: number; bornAt: number[];
   /** The ends told, and those of them on the very step of their time; the most Phials the field held, reserved and loose, and loose. */
   ends: number; exact: number; most: number; mostLoose: number;
   /** The clauses' finds, each a line. */
@@ -153,7 +155,7 @@ function bump(map: Map<string, number>, key: string): void {
 function watched(): { modules: Modules; seen: Seen } {
   const real = buildModules();
   const seen: Seen = {
-    touches: [], bodies: new Map(), held: NONE, shared: NONE, through: NONE, immune: NONE, off: NONE, hard: NONE, twice: NONE, again: NONE,
+    touches: [], bodies: new Map(), held: NONE, shared: NONE, through: NONE, immune: NONE, off: NONE, hard: NONE, twice: NONE, again: NONE, born: NONE, bornAt: [],
     ends: NONE, exact: NONE, most: NONE, mostLoose: NONE, screen: [], offScreen: [], hardBody: [], taken: [], lies: [], end: [], cap: [],
   };
   /** The step the end of the Phial's freeze is due on, or null; the last step each body was seen held on; the loose Phials after the last call. */
@@ -198,12 +200,18 @@ function watched(): { modules: Modules; seen: Seen } {
         }
         const after = loosePhials(state);
         lay = new Map(after.map((p) => [p.id, `${p.x},${p.y}`]));
+        // THE COUNT IS BY NAME (set right Dec 10, 2026, on the boss builder's finding of 5:21 PM MT): a Phial the call
+        // itself dropped is new after it and is no Phial not taken; the taken are those that lay before and are gone.
+        const went = loose.filter((p) => !after.some((q) => q.id === p.id));
+        const born = after.filter((q) => !loose.some((p) => p.id === q.id));
+        seen.born += born.length;
         if (told > NONE) {
           seen.touches.push(tick);
           if (told > ONCE) seen.twice += ONCE;
           if (due !== null) seen.again += ONCE;
           due = tick + PHIAL;
-          if (loose.length - after.length !== told) seen.taken.push(`the step ${tick}: the touch told ${told} of the Phial; ${loose.length} lay loose before it and ${after.length} after`);
+          if (born.length > NONE) seen.bornAt.push(tick);
+          if (went.length !== told) seen.taken.push(`the step ${tick}: the touch told ${told} of the Phial; of the ${loose.length} that lay loose before it ${went.length} are gone after it (new in the call: ${born.length})`);
           for (const b of before) {
             const e = state.enemies.find((x) => x.id === b.id);
             if (e === undefined || e.gone) {
@@ -228,7 +236,7 @@ function watched(): { modules: Modules; seen: Seen } {
               if (e.stunUntil !== want) seen.screen.push(`${who}, on the screen, its hold to the step ${b.until}: held to the step ${e.stunUntil}; the Phial's holds it to ${want}`);
             }
           }
-        } else if (loose.length !== after.length) seen.taken.push(`the step ${tick}: ${loose.length} Phials lay loose before the call and ${after.length} after, and no touch was told`);
+        } else if (went.length > NONE) seen.taken.push(`the step ${tick}: the Phials ${went.map((p) => p.id).join(', ')} lay loose before the call and are gone after it, and no touch was told`);
         for (const e of state.enemies) if (!e.gone && tick < e.stunUntil) lastHeld.set(e.id, tick);
       },
     },
@@ -307,7 +315,7 @@ const STAGE = (() => {
 })();
 /** A ride's line of what it met. */
 function lineOf(name: string, steps: number, sought: number, s: Seen): string {
-  return `${name}: ${steps} steps, ${sought} askings steered at a Phial; touches ${s.touches.length} (of more than one Phial ${s.twice}, within a Phial's freeze ${s.again}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; soft bodies on the screen at a touch ${s.held} (an elite or a named elite ${s.shared}, held already ${s.through}, in their immunity ${s.immune}); bodies off the screen ${s.off}; hard bodies on it ${s.hard}; ends told ${s.ends}, on the very step ${s.exact}; the most Phials on the field ${s.most}, loose ${s.mostLoose}; the bodies at the touches: ${[...s.bodies].sort().map(([k, n]) => `${k} x${n}`).join('; ') || 'none'}`;
+  return `${name}: ${steps} steps, ${sought} askings steered at a Phial; touches ${s.touches.length} (of more than one Phial ${s.twice}, within a Phial's freeze ${s.again}; Phials new in a call ${s.born}, at a touch on the steps ${s.bornAt.slice(NONE, SAID).join(', ') || 'none'}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; soft bodies on the screen at a touch ${s.held} (an elite or a named elite ${s.shared}, held already ${s.through}, in their immunity ${s.immune}); bodies off the screen ${s.off}; hard bodies on it ${s.hard}; ends told ${s.ends}, on the very step ${s.exact}; the most Phials on the field ${s.most}, loose ${s.mostLoose}; the bodies at the touches: ${[...s.bodies].sort().map(([k, n]) => `${k} x${n}`).join('; ') || 'none'}`;
 }
 /** The finds of a clause, of the rides and of the stage. */
 const finds = (of: (seen: Seen) => string[]): string => [
@@ -358,7 +366,7 @@ describe('the Stillwater Phial on the real loop: its touch freezes the ordinary 
     expect(finds((s) => s.hardBody)).toBe('');
   });
 
-  it('l.118, "Drops stay until taken": a touch takes from the field as many Phials as it tells, no Phial leaves it with no touch, and one that lies loose lies where it lay', () => {
+  it('l.118, "Drops stay until taken": a touch takes from the field the Phials it tells, as many of those that lay there before it, no Phial leaves it with no touch, and one that lies loose lies where it lay', () => {
     expect(finds((s) => s.taken)).toBe('');
     expect(finds((s) => s.lies)).toBe('');
   });
