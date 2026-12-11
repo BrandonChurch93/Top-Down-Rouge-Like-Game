@@ -3,7 +3,7 @@
 // 2026, 6:36 PM MT: "Say what of the CHEST'S lessons stands").
 //
 // THE PLAN: game-plan/GAME-PLAN-text.md l.119: `run.teach.first_chest_collect`, `Press Collect to take it.`,
-// "First chest opened, on the summary before Collect (LR313)". game-plan/SCREENS-run.md l.901: "First chest
+// "First chest opened, on the summary before Collect (LR313)". game-plan/SCREENS-run.md l.900: "First chest
 // opening, the reveal (`run.teach.first_chest`): ...; the summary before Collect
 // (`run.teach.first_chest_collect`): `Press Collect to take it.`" and l.907: "The first-card and first-chest
 // captions stay until that first hand or chest closes and do not repeat once shown." kit/addenda/030, rule 13:
@@ -85,7 +85,7 @@ function collect(core: Core): void {
   until(core, () => chest(core) === null, 'the chest closes');
 }
 
-describe('the first chest\'s lesson on the summary before Collect (GAME-PLAN-text.md l.119; SCREENS-run.md l.901, l.907)', () => {
+describe('the first chest\'s lesson on the summary before Collect (GAME-PLAN-text.md l.119; SCREENS-run.md l.900, l.907)', () => {
   it('the windows are the showcase\'s', () => {
     expect(WINDOW_NAMES.length).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
