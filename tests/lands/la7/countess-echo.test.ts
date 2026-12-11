@@ -31,6 +31,25 @@
 // That is the rules at work and not the card, so the safety is put out before every tick here, and what is
 // read is the card alone: where it hurts and where it does not. A hit is still one a pulse: the disk is live
 // longer than a tick and the ring too, and each hurts once with no safety standing.
+// A HOLD ON HER (row O3013, Dec 11, 2026; a narrowing of how this file reads, no clause of the card let go):
+// "Freeze ... pauses the elite, all its clocks, and its marks in place until thaw" (ENEMIES-elites.md l.20; the
+// elites' `hold`, src/sim/enemies/elites/play.ts): on each tick she is held, what she has yet to lay is due a
+// tick later, and each mark of hers that is not spent is live, and ends, a tick later. His weapons hold her so
+// in these rides, by the luck of the ride. This file read a mark's span ONCE, on the tick it was told, and
+// counted the card's times in ticks of the clock: so a ride in which a hold fell between a Snare's telling and
+// its ring's end read the mark's one pulse as a hit in no span (`stray`) and the mark as hurting nobody.
+// MEASURED Dec 11, 2026 on the tree of 42a249a8, the one value `field_zoom_start` of src/data/settings.json
+// turned on disk to each other row of `field_zoom_start_choices` (the capture builder's find, 3 tests red at
+// the first of them): at 2 rows of 3 the RIM knight of seed 20261202 was hurt once by a ring on the tick it
+// went live after a hold in its tell, and was read as not hurt; at the third the INSIDE knight's disk, held
+// in its tell, pulsed him as many ticks later as she was held and was read as none. At the data's own row
+// holds fell in the same spans, and nothing was read wrong only because nobody stood in the moved mark. No
+// rule was broken in any of them.
+// SO each mark is kept by its id and its span is read of the state on every tick it stands (`struck`,
+// `liveAt`: the tick it went live; `ended`, `endAt`: as the state last held it), and the card's times are
+// counted in the ticks on which she was NOT held (`unheld`). She is held on a tick that is under her
+// Enemy.stunUntil as the step before left it: what her own move reads, since the weapons fire after the
+// enemies move (src/sim/contract/steps.ts; ./huntsman-snap.test.ts reads the Huntsman's so).
 // The bed's rider steers him until she arrives; from that tick he is moved by his inputs alone, one of
 // three ways:
 //   - AWAY: he stands where he stood. She holds her band to him, so he is past the outer rim.
@@ -53,10 +72,23 @@
 //     steps as the OVER ride of its seed, and her tells in it are counted by their card and class.
 // Which of the two a place is, this file does not say by a number: it reads the state on the tick the ring is
 // due, as the bed's rides do.
+// THE ROWS OF THE FIELD ZOOM (row O3013, Dec 11, 2026; a narrowing with its floor): how much of the ground the
+// window shows is the field zoom's (State.view; the contract's fieldZoomStart), so which branch a ride meets
+// at a place is the luck of the row it starts at. Two clauses asked that luck of the data's own row: "OVER:
+// every ring whole" and "UNDER: the first ring hidden". MEASURED as above: at the row under the data's own
+// the OVER knight's ring was hidden at 3 Snares of 4; at the row of the window itself the UNDER knight's ring
+// was whole on both seeds; the gate held at every Snare of every row (told where whole, and only there).
+// So both ways are ridden at the data's own start (a ride that carries no row) and at every other row of the
+// data's `field_zoom_start_choices`, each carried by its name (RunStart.fieldZoomStart), and each Snare is
+// asked what the state says of it: told where whole and only there; where told, he is hurt once by the ring,
+// by its class; where hidden, he is not hurt by the card.
+// THE FLOOR, so that neither branch is let go: on each seed, at some row, every ring of the OVER ride is told
+// and the ring of the Snare the UNDER knight rides under is hidden. A turn of the data's own start to another
+// row of the list leaves these rides as they are.
 //
 // No number of the game is typed here: each time and length is asked of the data by its name.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { ticksOf } from '../../../src/sim/contract/index';
+import { fieldZoomChoices, fieldZoomStart, ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, InputBody, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/bodies';
 import { eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
@@ -110,6 +142,15 @@ const INSIDE_L = INNER / 2;
 const SLACK_L = (OUTER - INNER - HURT) / 4;
 
 type Way = 'away' | 'rim' | 'inside' | 'over' | 'under';
+/**
+ * The field zoom a ride starts at: null, the data's own start (the ride carries no row); else a row of the
+ * data's `field_zoom_start_choices`, carried by its name. No number of the game.
+ */
+type Zoom = number | null;
+const OWN = fieldZoomStart(start, data);
+/** The rows the gate's two branches are ridden at: the data's own start and every other row of the data's list. */
+const ROWS: readonly Zoom[] = [null, ...fieldZoomChoices(data).filter((row) => row !== OWN)];
+const rowName = (zoom: Zoom): string => (zoom === null ? `the data's own start (${OWN})` : `the row ${zoom}`);
 /** The window of a ride: the bed's square, or the judged window `wide`. */
 type Win = 'bed' | 'wide';
 
@@ -117,9 +158,13 @@ const VETERAN = earliestOf(BODY, true);
 const PLAIN = earliestOf(BODY, false);
 
 interface Ring {
+  /** The mark's id in the state: its span is read of the state on every tick it stands (A HOLD ON HER, above). */
+  hz: number;
   told: number;
+  /** The tick it went live (`live`: the ride saw it so; till then, where the state holds it), and its end as the state last held it. */
   liveAt: number;
   endAt: number;
+  live: boolean;
   x: number;
   y: number;
   rInner: number;
@@ -132,15 +177,26 @@ interface Snare {
   told: number;
   struck: number;
   ended: number;
+  /**
+   * The disk's id in the state, and whether the ride saw it live: `struck` is then the tick it went live (till
+   * then, where the state holds it), and `ended` its end as the state last held it (A HOLD ON HER, above).
+   */
+  hz: number;
+  live: boolean;
+  /** Whether the span in which its ring is, or would be, live has ended. */
+  over: boolean;
   x: number;
   y: number;
   r: number;
   /** Where the knight stood when it was told. */
   from: Vec;
-  /** On the tick the ring is due: whether she lived, and whether the ring would lie whole in the window. */
+  /**
+   * On the tick the ring is due (the trim's time after S1, in the ticks she was not held): whether she lived,
+   * and whether the ring would lie whole in the window. Null where the ride ended before that tick.
+   */
   lived: boolean | null;
   whole: boolean | null;
-  /** The same reading one tick earlier: the window as the step of the due tick found it. */
+  /** The same reading one tick of the clock earlier: the window as the step of the due tick found it. */
   wholeBefore: boolean | null;
   ring: Ring | null;
   /** The knight's hits by the card: in the disk's live ticks, in the ring's, and how far he was from the middle at each span's first tick. */
@@ -154,7 +210,15 @@ interface Ride {
   level: LevelId;
   way: Way;
   win: Win;
+  zoom: Zoom;
   steps: number;
+  /**
+   * How the ride ended: at the Snares this file rides to; as she was gone; by the count of steps it was given;
+   * or at the level's own length or the run's end.
+   */
+  end: 'snares' | 'gone' | 'steps' | 'level';
+  /** The ticks, from her arrival on, on which she was held (A HOLD ON HER, above). */
+  held: number[];
   arrived: number;
   veteran: boolean;
   snares: Snare[];
@@ -166,13 +230,16 @@ interface Ride {
   tells: Record<string, number>;
 }
 
-/** The first tick after the span in which a Snare's ring is, or would be, live. */
-const spanEnd = (s: Snare): number => s.struck + AFTER + TELL + LIVE;
+/**
+ * The ticks after `from`, up to and with `to`, on which she was not held: what her clocks and her marks
+ * counted (A HOLD ON HER, above).
+ */
+const unheld = (r: Pick<Ride, 'held'>, from: number, to: number): number => to - from - r.held.filter((t) => t > from && t <= to).length;
 
 /** The knight's inputs once she has come; null where the bed's rider answers (a hand). */
 function inputs(state: State, way: Way, snare: Snare | undefined): InputBody[] | null {
   if (state.run.overlay !== null) return null;
-  if (way === 'away' || snare === undefined || state.clock.tick >= spanEnd(snare)) return steer(0, 0);
+  if (way === 'away' || snare === undefined || snare.over) return steer(0, 0);
   const at = state.rider.pos;
   if (way === 'over' || way === 'under') {
     // The window's top is the lesser y (State.view: the strip is counted down from y - h / 2).
@@ -187,15 +254,18 @@ function inputs(state: State, way: Way, snare: Snare | undefined): InputBody[] |
 
 /**
  * One ride. `steps`: where given, the ride is ridden that many steps (or till she is gone) and does not end
- * at the Snares this file rides to.
+ * at the Snares this file rides to. `zoom`: the row of the field zoom it starts at (`Zoom`).
  */
-function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | null): Ride {
+function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | null, zoom: Zoom): Ride {
   const { level } = at;
-  const { sim, bed, cap } = begin(at, seed, win === 'wide' ? WIDE : undefined);
+  const { sim, bed, cap } = begin(at, seed, win === 'wide' ? WIDE : undefined, zoom ?? undefined);
   const state = sim.state;
-  const out: Ride = { seed, level, way, win, steps: 0, arrived: -1, veteran: false, snares: [], classes: [], hits: [], stray: 0, tells: {} };
+  const out: Ride = { seed, level, way, win, zoom, steps: 0, end: 'level', held: [], arrived: -1, veteran: false, snares: [], classes: [], hits: [], stray: 0, tells: {} };
   const seen = new Set<number>();
   let id = -1;
+  /** Her Enemy.stunUntil as the step before left it: what her own move reads this tick (A HOLD ON HER, above). */
+  let heldTo = 0;
+  let end: Ride['end'] | null = null;
   while (state.run.end === null && out.steps < (steps ?? cap)) {
     // THE TEST'S HANDS (./elite-ride.ts): his health filled, no safety standing, her health filled.
     hands(state, id);
@@ -203,6 +273,26 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
     const events: readonly SimEvent[] = sim.step((id >= 0 ? inputs(state, way, last) : null) ?? bed.inputs(state)).events;
     out.steps += 1;
     const tick = state.clock.tick;
+    // She was held on this tick (said once of a tick: a step with a hand open does not move the clock).
+    const heldNow = tick < heldTo;
+    if (heldNow && out.held[out.held.length - 1] !== tick) out.held.push(tick);
+    // Each mark's span as the state holds it now, read before this step's hits are given to a span.
+    for (const s of out.snares) {
+      const d = state.hazards.find((h) => h.id === s.hz);
+      if (d !== undefined) {
+        if (!s.live) s.struck = d.liveAt;
+        s.ended = d.endAt;
+      }
+      if (!s.live && tick >= s.struck) s.live = true;
+      const g = s.ring;
+      if (g === null) continue;
+      const m = state.hazards.find((h) => h.id === g.hz);
+      if (m !== undefined) {
+        if (!g.live) g.liveAt = m.liveAt;
+        g.endAt = m.endAt;
+      }
+      if (!g.live && tick >= g.liveAt) g.live = true;
+    }
     for (const e of events) {
       if (e.type === 'eliteArrived' && e.body === BODY && id < 0) {
         id = e.id;
@@ -225,46 +315,59 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
     }
     if (id < 0) continue;
     const her: Enemy | undefined = state.enemies.find((e) => e.id === id && !e.gone);
+    heldTo = her?.stunUntil ?? 0;
     for (const h of state.hazards) {
       if (h.ownerId !== id || h.card !== SNARE || seen.has(h.id)) continue;
       seen.add(h.id);
       // The card's disk is the circle of its reach (the neutral circles of the births are smaller); its ring is the trim's.
       if (h.shape.kind === 'circle' && h.shape.r === REACH) {
         out.snares.push({
-          told: tick, struck: h.liveAt, ended: h.endAt, x: h.shape.x, y: h.shape.y, r: h.shape.r, from: { x: state.rider.pos.x, y: state.rider.pos.y },
+          told: tick, struck: h.liveAt, ended: h.endAt, hz: h.id, live: false, over: false, x: h.shape.x, y: h.shape.y, r: h.shape.r, from: { x: state.rider.pos.x, y: state.rider.pos.y },
           lived: null, whole: null, wholeBefore: null, ring: null, byDisk: 0, byRing: 0, atDisk: null, atRing: null,
         });
       } else if (h.shape.kind === 'ring') {
         const of = out.snares[out.snares.length - 1];
         if (of === undefined || of.ring !== null) throw new Error(`a ring of "${SNARE}" at tick ${tick} follows no Snare of this ride`);
-        of.ring = { told: tick, liveAt: h.liveAt, endAt: h.endAt, x: h.shape.x, y: h.shape.y, rInner: h.shape.rInner, rOuter: h.shape.rOuter, cls: h.class, clip: h.clip ?? null };
+        of.ring = { hz: h.id, told: tick, liveAt: h.liveAt, endAt: h.endAt, live: false, x: h.shape.x, y: h.shape.y, rInner: h.shape.rInner, rOuter: h.shape.rOuter, cls: h.class, clip: h.clip ?? null };
       }
     }
     const now = out.snares[out.snares.length - 1];
-    if (now !== undefined) {
+    if (now !== undefined && now.live) {
       const away = Math.hypot(state.rider.pos.x - now.x, state.rider.pos.y - now.y);
+      // What her clocks have counted since S1: the ticks after it on which she was not held.
+      const since = unheld(out, now.struck, tick);
       if (tick === now.struck) now.atDisk = away;
-      if (tick === now.struck + AFTER - 1) now.wholeBefore = wholeIn(state, now.x, now.y, OUTER);
-      if (tick === now.struck + AFTER) {
+      // The tick before the due tick is the clock's, whoever was held on it: read on each tick till the ring is due.
+      if (since < AFTER) now.wholeBefore = wholeIn(state, now.x, now.y, OUTER);
+      if (since === AFTER && !heldNow) {
         now.lived = her !== undefined;
         now.whole = wholeIn(state, now.x, now.y, OUTER);
       }
-      if (tick === now.struck + AFTER + TELL) now.atRing = away;
-      if (steps === null && out.snares.length >= TIMES && tick >= spanEnd(now)) break;
+      // The first tick of the ring's span: the tick it went live; where none was told, the tick it would have.
+      if (now.ring !== null ? now.ring.live && tick === now.ring.liveAt : since === AFTER + TELL && !heldNow) now.atRing = away;
+      now.over = now.ring !== null ? tick >= now.ring.endAt : since >= AFTER + TELL + LIVE;
+      if (steps === null && out.snares.length >= TIMES && now.over) {
+        end = 'snares';
+        break;
+      }
     }
-    if (her === undefined) break;
+    if (her === undefined) {
+      end = 'gone';
+      break;
+    }
   }
+  out.end = end ?? (steps !== null && out.steps >= steps && state.run.end === null ? 'steps' : 'level');
   if (SAY) console.log(JSON.stringify(out));
   return out;
 }
 
 const RIDES = new Map<string, Ride>();
-const key = (at: Meeting, seed: number, way: Way, win: Win): string => `${at.level} ${seed} ${way} ${win}`;
-const ridden = (at: Meeting, seed: number, way: Way, win: Win = 'bed', steps: number | null = null): Ride => {
-  const k = key(at, seed, way, win);
+const key = (at: Meeting, seed: number, way: Way, win: Win, zoom: Zoom): string => `${at.level} ${seed} ${way} ${win} ${zoom === null ? 'own' : zoom}`;
+const ridden = (at: Meeting, seed: number, way: Way, win: Win = 'bed', steps: number | null = null, zoom: Zoom = null): Ride => {
+  const k = key(at, seed, way, win, zoom);
   const had = RIDES.get(k);
   if (had !== undefined) return had;
-  const made = ride(at, seed, way, win, steps);
+  const made = ride(at, seed, way, win, steps, zoom);
   RIDES.set(k, made);
   return made;
 };
@@ -284,12 +387,20 @@ describe(`the veteran Countess's Closing Rim Echo on the real loop, ${VETERAN.le
       }
     });
 
-    it('each Snare is followed by its ring: told the trim\'s time after S1, for the trim\'s tell, live the trim\'s strike', () => {
-      for (const s of ridden(VETERAN, seed, 'away').snares) {
-        expect(s.ring, `the Snare of tick ${s.told}`).not.toBeNull();
-        expect(s.ring!.told - s.struck).toBe(AFTER);
-        expect(s.ring!.liveAt - s.ring!.told).toBe(TELL);
-        expect(s.ring!.endAt - s.ring!.liveAt).toBe(LIVE);
+    it('each Snare is followed by its ring: told the trim\'s time after S1, for the trim\'s tell, live the trim\'s strike, each in the ticks she was not held', () => {
+      // Row O3013: the three times were asked in ticks of the clock, of the AWAY ride alone. They are asked of
+      // every way now, in the ticks her own clocks counted (A HOLD ON HER, above).
+      for (const way of ['away', 'rim', 'inside'] as const) {
+        const r = ridden(VETERAN, seed, way);
+        for (const s of r.snares) {
+          const said = `${way}: the Snare of tick ${s.told}`;
+          expect(s.ring, said).not.toBeNull();
+          expect(s.live && s.ring!.live, `${said}: the disk and the ring were seen live`).toBe(true);
+          expect(unheld(r, s.struck, s.ring!.told), `${said}: S1 to the ring's telling`).toBe(AFTER);
+          expect(unheld(r, s.ring!.told, s.ring!.liveAt), `${said}: the ring's tell`).toBe(TELL);
+          // A ring that landed on him is spent on the tick it landed (the rider spends a mark that lands once): its end says nothing of the strike.
+          if ({ byDisk: s.byDisk, byRing: s.byRing }.byRing === 0) expect(unheld(r, s.ring!.liveAt, s.ring!.endAt), `${said}: the ring's strike`).toBe(LIVE);
+        }
       }
     });
 
@@ -366,63 +477,89 @@ describe(`THE CONTROL: the plain Countess, ${PLAIN.level}, the knight on the rim
 });
 
 describe(`THE GATE'S TWO BRANCHES on the window ${WIDE_NAME}, ${VETERAN.level} (ENEMIES-behaviours.md l.37; ENEMIES-elites.md l.479)`, () => {
-  const over = (seed: number): Ride => ridden(VETERAN, seed, 'over', 'wide');
-  /** The UNDER ride is as many steps long as the OVER ride of its seed. */
-  const under = (seed: number): Ride => ridden(VETERAN, seed, 'under', 'wide', over(seed).steps);
+  const over = (seed: number, zoom: Zoom): Ride => ridden(VETERAN, seed, 'over', 'wide', null, zoom);
+  /** The UNDER ride is as many steps long as the OVER ride of its seed and its row. */
+  const under = (seed: number, zoom: Zoom): Ride => ridden(VETERAN, seed, 'under', 'wide', over(seed, zoom).steps, zoom);
   beforeAll(() => {
-    for (const { seed } of SEEDS) under(seed);
+    for (const { seed } of SEEDS) for (const zoom of ROWS) under(seed, zoom);
   });
+  /**
+   * What the state says of a Snare ridden to on the rim (row O3013): its ring is told where it lies whole in
+   * the window on its due tick, and only there; the knight is clear of the disk's pulse and in the ring's
+   * band; where the ring is told he is hurt once by it, where it is hidden he is not hurt by the card.
+   */
+  const asked = (s: Snare, said: string): void => {
+    expect(s.whole, `${said}: the due tick was ridden`).not.toBeNull();
+    expect(s.ring !== null, `${said}: told where whole, and only there`).toBe(s.whole);
+    expect(s.atDisk!, said).toBeGreaterThan(s.r + HURT);
+    expect(s.atRing!, said).toBeGreaterThan(INNER);
+    expect(s.atRing!, said).toBeLessThan(OUTER);
+    expect({ byDisk: s.byDisk, byRing: s.byRing }, said).toEqual({ byDisk: 0, byRing: s.ring !== null ? 1 : 0 });
+  };
 
   it('the window is wider than tall and is not the bed\'s', () => {
     expect(WIDE.view.w).toBeGreaterThan(WIDE.view.h);
     expect(WIDE.view.w).not.toBe(start.view.w);
   });
 
+  it('the rows ridden are the data\'s own start and every row of the data\'s list, each once', () => {
+    expect(ROWS.map((zoom) => zoom ?? OWN).sort()).toEqual([...new Set([OWN, ...fieldZoomChoices(data)])].sort());
+  });
+
   describe.each(SEEDS)('$name', ({ seed }) => {
-    it('she arrives in veteran trim and lives when each ring is due; OVER meets the Snares this file rides to, UNDER at least the one he rides under', () => {
-      for (const r of [over(seed), under(seed)]) {
-        expect(r.veteran, `${r.way}: veteran`).toBe(true);
-        for (const s of r.snares) expect(s.lived, `${r.way}: she lives when the ring of the Snare of tick ${s.told} is due`).toBe(true);
+    it('at every row she arrives in veteran trim and lives when each ring is due; OVER meets the Snares this file rides to, UNDER at least the one he rides under', () => {
+      for (const zoom of ROWS) {
+        const [o, u] = [over(seed, zoom), under(seed, zoom)];
+        for (const r of [o, u]) expect(r.veteran, `${rowName(zoom)}, ${r.way}: veteran`).toBe(true);
+        expect(o.snares.length, rowName(zoom)).toBe(TIMES);
+        for (const s of o.snares) expect(s.lived, `${rowName(zoom)}, over: she lives when the ring of the Snare of tick ${s.told} is due`).toBe(true);
+        expect(u.snares.length, rowName(zoom)).toBeGreaterThan(0);
+        // Row O3013: a later Snare of the UNDER ride that its count of steps cut before the due tick says nothing; one cut any other way does.
+        u.snares.forEach((s, i) => expect(s.lived ?? (i > 0 && u.end === 'steps'), `${rowName(zoom)}, under: she lives when the ring of the Snare of tick ${s.told} is due`).toBe(true));
       }
-      expect(over(seed).snares.length).toBe(TIMES);
-      expect(under(seed).snares.length).toBeGreaterThan(0);
     });
 
-    it('the gate: a ring is told where it lies whole in the window on the tick it is due, and only there, both ways', () => {
-      for (const r of [over(seed), under(seed)]) {
-        for (const s of r.snares) {
-          // The knight rides here, and the window with him: the reading is asked on the due tick and on the one before.
-          expect(s.wholeBefore, `${r.way}: the Snare of tick ${s.told}, the two readings`).toBe(s.whole);
-          expect(s.ring !== null, `${r.way}: the Snare of tick ${s.told}`).toBe(s.whole);
+    it('the gate, at every row: a ring is told where it lies whole in the window on the tick it is due, and only there, both ways', () => {
+      for (const zoom of ROWS) {
+        for (const r of [over(seed, zoom), under(seed, zoom)]) {
+          for (const s of r.snares) {
+            const said = `${rowName(zoom)}, ${r.way}: the Snare of tick ${s.told}`;
+            // A Snare whose due tick the ride did not reach has no ring and says no more (the clause above holds how a ride may be cut).
+            if (s.whole === null) {
+              expect(s.ring, said).toBeNull();
+              continue;
+            }
+            // The knight rides here, and the window with him: the reading is asked on the due tick and on the one before.
+            expect(s.wholeBefore, `${said}, the two readings`).toBe(s.whole);
+            expect(s.ring !== null, said).toBe(s.whole);
+          }
         }
       }
     });
 
-    it('OVER the disk the ring is whole in the window: it is told, and the knight on the rim is hurt once by each ring, by its class', () => {
-      const r = over(seed);
-      for (const s of r.snares) {
-        expect(s.whole, `the Snare of tick ${s.told}`).toBe(true);
-        expect(s.ring, `the Snare of tick ${s.told}`).not.toBeNull();
-        expect(s.atDisk!).toBeGreaterThan(s.r + HURT);
-        expect(s.atRing!).toBeGreaterThan(INNER);
-        expect(s.atRing!).toBeLessThan(OUTER);
-        expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 0, byRing: 1 });
+    it('OVER the disk, at every row: each Snare is as the state says it; a ring that is told hurts the knight on the rim once, by its class', () => {
+      for (const zoom of ROWS) {
+        const r = over(seed, zoom);
+        for (const s of r.snares) asked(s, `${rowName(zoom)}: the Snare of tick ${s.told}`);
+        expect(r.classes, rowName(zoom)).toEqual(r.snares.filter((s) => s.ring !== null).map(() => TRIM.cls));
+        expect(r.stray, rowName(zoom)).toBe(0);
       }
-      expect(r.classes).toEqual(r.snares.map(() => TRIM.cls));
-      expect(r.stray).toBe(0);
     });
 
-    it('UNDER the disk the window hides a part of the ring: it is not told, and the knight on the rim is not hurt by the card', () => {
-      const r = under(seed);
-      // The Snare he rides under: the first.
-      const s = r.snares[0]!;
-      expect(s.whole).toBe(false);
-      expect(s.ring).toBeNull();
-      expect(s.atDisk!).toBeGreaterThan(s.r + HURT);
-      expect(s.atRing!).toBeGreaterThan(INNER);
-      expect(s.atRing!).toBeLessThan(OUTER);
-      expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 0, byRing: 0 });
-      expect(r.stray).toBe(0);
+    it('UNDER the disk, at every row: the Snare he rides under is as the state says it; a ring the window hides is not told and does not hurt him', () => {
+      for (const zoom of ROWS) {
+        const r = under(seed, zoom);
+        // The Snare he rides under: the first.
+        const s = r.snares[0]!;
+        asked(s, `${rowName(zoom)}: the Snare of tick ${s.told}`);
+        if (s.ring !== null) expect(r.classes[0], rowName(zoom)).toBe(TRIM.cls);
+        expect(r.stray, rowName(zoom)).toBe(0);
+      }
+    });
+
+    it('THE FLOOR: at some row the place decides: every ring of the OVER ride is told and hurts him, and the ring of the Snare he rides UNDER is hidden', () => {
+      const decided = ROWS.filter((zoom) => over(seed, zoom).snares.every((s) => s.ring !== null) && under(seed, zoom).snares[0]!.ring === null);
+      expect(decided.length, `the rows at which the place decides, of ${ROWS.map(rowName).join(', ')}`).toBeGreaterThan(0);
     });
   });
 });

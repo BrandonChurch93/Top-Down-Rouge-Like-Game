@@ -93,11 +93,17 @@ export interface Begun {
   cap: number;
 }
 
-export function begin(at: Meeting, seed: number, win?: Window): Begun {
+/**
+ * `zoom` (row O3013, for the echo file's rides of the gate's two branches): where given, the row of the data's
+ * `field_zoom_start_choices` the ride carries as its field zoom's start (RunStart.fieldZoomStart: the contract
+ * refuses a value that is no row of the list); where not, the ride carries none and starts at the data's own.
+ */
+export function begin(at: Meeting, seed: number, win?: Window, zoom?: number): Begun {
   const row = data.level(at.level);
+  const carried = zoom === undefined ? {} : { fieldZoomStart: zoom };
   const sim = win === undefined
-    ? createSim({ ...start, level: at.level, firstRun: false }, seed, CAP_ROW, buildModules())
-    : createSim({ ...start, level: at.level, firstRun: false, view: { ...win.view } }, seed, win.capRow, buildModules());
+    ? createSim({ ...start, ...carried, level: at.level, firstRun: false }, seed, CAP_ROW, buildModules())
+    : createSim({ ...start, ...carried, level: at.level, firstRun: false, view: { ...win.view } }, seed, win.capRow, buildModules());
   for (let i = 0; i < LEVELS; i += 1) sim.modules.cards.gainXp(sim.state, sim.ctx, sim.modules.cards.xpForNextLevel(sim.state, sim.ctx), 'test');
   // The wave's clock is put one tick before the slot and the fights before it are marked done (ride-suite.ts's hand).
   sim.state.fightsDone = row.fights.map((_, i) => i).filter((i) => row.fights[i]!.atS < at.atS);
