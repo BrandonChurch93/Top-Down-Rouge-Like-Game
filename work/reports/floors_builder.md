@@ -2,6 +2,26 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 8:11 PM MT: THE BOSS'S TWO LANES UNDER THE LIGHT (the two marks left NOT READ at 7:35 PM MT): two leaves; FB37 mailed 8:06 PM MT; the bodies' builder's YES to a door for his judge
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- A WORKING LOOK UNDER THE GUARD, not approved. Head of the stills: `c0294206771ca27f4ab59e609ef15f6b6011036f` and the dev tools of `10bf2783fe2f40db6583c6051ce00b0dffe983c4`.
+- THE PROBE LEARNT (dev tools alone, `tests/world/light/dev/`): `mark-probe.py` lays a capsule and a box beside the sector and the circle; the page (`light.ts`, `rideTo`) writes the PRINTED footprint where a hazard carries one (the contract's `Hazard.mark.shape`, the shape the scene lays as the mark), else the shape that hurts with a hole filled. Both lanes are told as a box by their printed footprint; the shape that hurts is a capsule.
+- THE STATES: `replays/la1-5-all-seed-0.json` as stored, the wide window, `--cost 0`: step 41080 (tick 39966, the Breaker Charge told, 14 lights) and step 41820 (tick 40706, the Twin Charge told, 14 lights).
+- THE LEAVES (both looked at whole by me, their texts written after the look):
+  - `tests/world/light/proof/Dusk Knight - Working - a boss's danger mark, the Breaker Charge told, under the light, as it is, lit and in the fallback, and what moves - 2424x1517.jpg`, record `mark-probe-boss-breaker-charge.json`
+  - `tests/world/light/proof/Dusk Knight - Working - a boss's danger mark, the Twin Charge told, under the light, as it is, lit and in the fallback, and what moves - 2424x1494.jpg`, record `mark-probe-boss-twin-charge.json`
+- MEASURED on the stills (one ride, one window, software drawing; the game as it is / the light / the fallback):
+  - the Breaker Charge told: of the footprint's 52,412 px 51,813 brighter (the most by 38 of 255), 0 darker; the dark rim 4.51 / 5.41 / 4.51 to 1; the pale line 2.14 / 1.79 / 2.14; the fill against the ground beside it, dE of 1976, 36.0 / 38.8 / 35.3; the ground beside it [181, 136, 75] as it is, [214, 164, 91] lit.
+  - the Twin Charge told: of the footprint's 28,418 px 27,368 brighter (the most by 32 of 255), 0 darker; the dark rim 4.66 / 5.49 / 4.65 to 1; the pale line 2.07 / 1.76 / 2.08; the fill against the ground beside it, dE of 1976, 29.9 / 30.7 / 29.9; the ground beside it [182, 128, 72] as it is, [207, 148, 84] lit.
+- WHAT IT SAYS: the same as the Smash and the Stomp: the mark's own lines do not move, the rim stands more, the fill no less, the thin pale line less (by about a sixth here). All four of the boss's marks of this ride are now read. The ground of the arena about the knight is paler and yellower with fourteen lights: for the lead's eye. MY PICK STAYS: left.
+- A LIMIT OF THE TWO LEAVES OF 7:35 PM MT, said now: they were laid by the shape that hurts (the probe knew no other then). Whether the Smash's and the Stomp's printed footprint differs from it: NOT MEASURED; on both leaves the band I measured lay on the painted rim, by my eye.
+- FB37 MAILED TO THE LEAD 8:06 PM MT (head 16d95acc6510d3bd654d92d8e0e8369a624f1777, ten pictures). One line to the landing builder, 8:06 PM MT (the head named; whether it takes 84fe1e0b's place is the lead's).
+- THE METHOD'S OWN CHECK (kit/03-METHOD.md l.153, "with the light on, the outline measure (LR323) ... still pass on every land"): asked of the bodies' builder at 8:08 PM MT; HIS YES at 8:09 PM MT, STATED from his mail: a door of `src/world/bodies/dev/dev.ts`, off by default, and a word of `outline-still.mjs --judge`; he writes it in the sixth round once `src/world/light/index.ts` lies on main under his cut; one run about 30 minutes alone; the round's record stays the judge with the light off until the lead has seen the look. NOT BUILT. I hand him the lines by mail.
+- MEASURED on 10bf2783: `npx vitest run tests/world/light`: 1 file, 25 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0. The whole npm test and the build: NOT RUN (the disk).
+- src/data/MANIFEST.json does not move; no stored ride moves; no file of src moves. Disk 1753 MB free at 8:11 PM MT.
+
 ## Dec 10, 2026, 8:04 PM MT: RULE 26 OF THE LIGHT: A SHAKE LAYS NO NEW PICTURE (the thing left NOT MEASURED at 7:30 PM MT, now held by a test and cured); the four late views made again on it
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
