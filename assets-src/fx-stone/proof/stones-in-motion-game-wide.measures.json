@@ -1,0 +1,494 @@
+{
+ "window": "wide",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "head": {
+  "commit": "666da232b04999acfc0a2d9b241faa3e9dcabd3e",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 3:56 PM MT",
+  "window": "wide",
+  "starter": "rune_stones",
+  "subject": "stones"
+ },
+ "starter": "rune_stones",
+ "control": "still.mjs --muteshapes rune_stones",
+ "litFrom": 10,
+ "roomPx": 3,
+ "stepRoomPx": 1.5,
+ "pxPerL": 106.65927005319385,
+ "picks": {
+  "bits": 3,
+  "bitOfHit": 1.0,
+  "gapOfHit": 0.4,
+  "fromStone": 0.85,
+  "thin": 1.0,
+  "share": 0.6666666666666666,
+  "low": 0.5
+ },
+ "asLaidPx": {
+  "reach": 116.44,
+  "traceWide": 11.26,
+  "lift": 20.27,
+  "stoneRadiusDrawn": 17.78,
+  "stepOfTheDatasSpeed": 12.444
+ },
+ "frontsStepsPx": [
+  12.47,
+  12.5,
+  12.38,
+  12.95,
+  12.49,
+  12.05,
+  12.63,
+  12.78,
+  12.61
+ ],
+ "rows": [
+  {
+   "row": "A CAST: the tick before the stone is thrown, the throw, eight ticks of its flight",
+   "cutPx": 260,
+   "theCutsMiddleOnTheGroundPx": [
+    504.36,
+    930.85
+   ],
+   "cells": [
+    {
+     "tick": 1256,
+     "pxThatDifferInTheCut": 0,
+     "stone": "not listed"
+    },
+    {
+     "tick": 1257,
+     "pxThatDifferInTheCut": 2011,
+     "placePx": [
+      953.01,
+      595.03
+     ],
+     "drawnMiddlePx": [
+      953.01,
+      574.76
+     ],
+     "weight": 1116.2
+    },
+    {
+     "tick": 1258,
+     "pxThatDifferInTheCut": 2000,
+     "placePx": [
+      956.34,
+      588.74
+     ],
+     "drawnMiddlePx": [
+      956.34,
+      568.47
+     ],
+     "weight": 1045.1,
+     "stepByTheFactsPx": 0.0
+    },
+    {
+     "tick": 1259,
+     "pxThatDifferInTheCut": 2000,
+     "placePx": [
+      954.03,
+      593.53
+     ],
+     "drawnMiddlePx": [
+      954.03,
+      573.27
+     ],
+     "weight": 1099.9,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 117.34,
+     "frontAheadOfTheMiddlePx": 16.77,
+     "lastLitBehindTheMiddlePx": 17.62,
+     "acrossPx": 35.06
+    },
+    {
+     "tick": 1260,
+     "pxThatDifferInTheCut": 2003,
+     "placePx": [
+      951.79,
+      598.38
+     ],
+     "drawnMiddlePx": [
+      951.79,
+      578.11
+     ],
+     "weight": 1138.3,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 117.34,
+     "frontAheadOfTheMiddlePx": 16.81,
+     "lastLitBehindTheMiddlePx": 17.62,
+     "acrossPx": 35.06,
+     "frontsStepOverTheGroundPx": 12.47
+    },
+    {
+     "tick": 1261,
+     "pxThatDifferInTheCut": 2191,
+     "placePx": [
+      949.62,
+      603.26
+     ],
+     "drawnMiddlePx": [
+      949.62,
+      582.99
+     ],
+     "weight": 1311.2,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 117.34,
+     "frontAheadOfTheMiddlePx": 16.87,
+     "lastLitBehindTheMiddlePx": 41.3,
+     "acrossPx": 33.83,
+     "frontsStepOverTheGroundPx": 12.5
+    },
+    {
+     "tick": 1262,
+     "pxThatDifferInTheCut": 2184,
+     "placePx": [
+      947.53,
+      608.18
+     ],
+     "drawnMiddlePx": [
+      947.53,
+      587.91
+     ],
+     "weight": 1398.0,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 117.34,
+     "frontAheadOfTheMiddlePx": 16.8,
+     "lastLitBehindTheMiddlePx": 41.27,
+     "acrossPx": 32.85,
+     "frontsStepOverTheGroundPx": 12.38
+    },
+    {
+     "tick": 1263,
+     "pxThatDifferInTheCut": 2186,
+     "placePx": [
+      945.51,
+      613.14
+     ],
+     "drawnMiddlePx": [
+      945.51,
+      592.88
+     ],
+     "weight": 1477.9,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 117.34,
+     "frontAheadOfTheMiddlePx": 17.31,
+     "lastLitBehindTheMiddlePx": 41.68,
+     "acrossPx": 33.16,
+     "frontsStepOverTheGroundPx": 12.95
+    },
+    {
+     "tick": 1264,
+     "pxThatDifferInTheCut": 2392,
+     "placePx": [
+      943.55,
+      618.15
+     ],
+     "drawnMiddlePx": [
+      943.55,
+      597.89
+     ],
+     "weight": 1620.7,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 117.34,
+     "frontAheadOfTheMiddlePx": 17.35,
+     "lastLitBehindTheMiddlePx": 78.79,
+     "acrossPx": 32.76,
+     "frontsStepOverTheGroundPx": 12.49
+    },
+    {
+     "tick": 1265,
+     "pxThatDifferInTheCut": 2386,
+     "placePx": [
+      941.67,
+      623.2
+     ],
+     "drawnMiddlePx": [
+      941.67,
+      602.94
+     ],
+     "weight": 1612.1,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 117.34,
+     "frontAheadOfTheMiddlePx": 16.96,
+     "lastLitBehindTheMiddlePx": 78.78,
+     "acrossPx": 33.65,
+     "frontsStepOverTheGroundPx": 12.05
+    }
+   ]
+  },
+  {
+   "row": "A TURN: the stone turns on its way",
+   "cutPx": 260,
+   "theCutsMiddleOnTheGroundPx": [
+    1029.48,
+    1331.5
+   ],
+   "cells": [
+    {
+     "tick": 1268,
+     "pxThatDifferInTheCut": 2635,
+     "placePx": [
+      1476.6,
+      988.06
+     ],
+     "drawnMiddlePx": [
+      1476.6,
+      967.79
+     ],
+     "weight": 1461.6,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 65.36,
+     "frontAheadOfTheMiddlePx": 16.08,
+     "lastLitBehindTheMiddlePx": 116.42,
+     "acrossPx": 35.77
+    },
+    {
+     "tick": 1269,
+     "pxThatDifferInTheCut": 2629,
+     "placePx": [
+      1485.89,
+      993.55
+     ],
+     "drawnMiddlePx": [
+      1485.89,
+      973.28
+     ],
+     "weight": 1404.1,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 65.36,
+     "frontAheadOfTheMiddlePx": 16.26,
+     "lastLitBehindTheMiddlePx": 116.5,
+     "acrossPx": 36.42,
+     "frontsStepOverTheGroundPx": 12.63
+    },
+    {
+     "tick": 1270,
+     "pxThatDifferInTheCut": 2555,
+     "placePx": [
+      1495.25,
+      999.09
+     ],
+     "drawnMiddlePx": [
+      1495.25,
+      978.82
+     ],
+     "weight": 1179.7,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 65.36,
+     "frontAheadOfTheMiddlePx": 16.61,
+     "lastLitBehindTheMiddlePx": 39.65,
+     "acrossPx": 127.07,
+     "frontsStepOverTheGroundPx": 12.78
+    },
+    {
+     "tick": 1271,
+     "pxThatDifferInTheCut": 2582,
+     "placePx": [
+      1487.54,
+      1004.68
+     ],
+     "drawnMiddlePx": [
+      1487.54,
+      984.41
+     ],
+     "weight": 1079.8,
+     "stepByTheFactsPx": 16.46
+    },
+    {
+     "tick": 1272,
+     "pxThatDifferInTheCut": 2580,
+     "placePx": [
+      1486.65,
+      1010.32
+     ],
+     "drawnMiddlePx": [
+      1486.65,
+      990.05
+     ],
+     "weight": 1191.5,
+     "stepByTheFactsPx": 12.44
+    }
+   ]
+  },
+  {
+   "row": "AN END: the stone's last two ticks of flight, the ticks the scene keeps it after the rules let it go, the tick after",
+   "cutPx": 260,
+   "theCutsMiddleOnTheGroundPx": [
+    411.25,
+    418.92
+   ],
+   "cells": [
+    {
+     "tick": 1236,
+     "pxThatDifferInTheCut": 2558,
+     "placePx": [
+      760.6,
+      234.1
+     ],
+     "drawnMiddlePx": [
+      760.6,
+      213.83
+     ],
+     "weight": 1328.5,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 166.65,
+     "frontAheadOfTheMiddlePx": 14.3,
+     "lastLitBehindTheMiddlePx": 115.79,
+     "acrossPx": 34.26
+    },
+    {
+     "tick": 1237,
+     "pxThatDifferInTheCut": 2490,
+     "placePx": [
+      750.21,
+      230.06
+     ],
+     "drawnMiddlePx": [
+      750.21,
+      209.8
+     ],
+     "weight": 1088.7,
+     "stepByTheFactsPx": 12.44,
+     "wayDeg": 166.65,
+     "frontAheadOfTheMiddlePx": 14.46,
+     "lastLitBehindTheMiddlePx": 115.47,
+     "acrossPx": 33.52,
+     "frontsStepOverTheGroundPx": 12.61
+    },
+    {
+     "tick": 1238,
+     "pxThatDifferInTheCut": 2280,
+     "placePx": [
+      739.83,
+      225.76
+     ],
+     "drawnMiddlePx": [
+      739.83,
+      205.49
+     ],
+     "weight": 1006.7,
+     "stepByTheFactsPx": 12.44
+    },
+    {
+     "tick": 1239,
+     "pxThatDifferInTheCut": 1915,
+     "placePx": [
+      734.28,
+      208.89
+     ],
+     "drawnMiddlePx": [
+      734.28,
+      188.63
+     ],
+     "weight": 330.6,
+     "letGoAtTick": 1238,
+     "wayDeg": 168.04,
+     "frontAheadOfTheMiddlePx": 16.83,
+     "lastLitBehindTheMiddlePx": 15.92,
+     "acrossPx": 34.32
+    },
+    {
+     "tick": 1240,
+     "pxThatDifferInTheCut": 1971,
+     "placePx": [
+      736.23,
+      202.05
+     ],
+     "drawnMiddlePx": [
+      736.23,
+      181.78
+     ],
+     "weight": 303.5,
+     "letGoAtTick": 1238,
+     "wayDeg": 168.04,
+     "frontAheadOfTheMiddlePx": 17.73,
+     "lastLitBehindTheMiddlePx": 16.42,
+     "acrossPx": 33.7
+    },
+    {
+     "tick": 1241,
+     "pxThatDifferInTheCut": 1977,
+     "placePx": [
+      738.26,
+      195.22
+     ],
+     "drawnMiddlePx": [
+      738.26,
+      174.96
+     ],
+     "weight": 299.2,
+     "letGoAtTick": 1238,
+     "wayDeg": 168.04,
+     "frontAheadOfTheMiddlePx": 17.31,
+     "lastLitBehindTheMiddlePx": 16.43,
+     "acrossPx": 34.11
+    },
+    {
+     "tick": 1242,
+     "pxThatDifferInTheCut": 1961,
+     "placePx": [
+      740.37,
+      188.42
+     ],
+     "drawnMiddlePx": [
+      740.37,
+      168.16
+     ],
+     "weight": 262.2,
+     "letGoAtTick": 1238,
+     "wayDeg": 168.04,
+     "frontAheadOfTheMiddlePx": 17.78,
+     "lastLitBehindTheMiddlePx": 16.72,
+     "acrossPx": 34.38
+    },
+    {
+     "tick": 1243,
+     "pxThatDifferInTheCut": 1924,
+     "placePx": [
+      742.55,
+      181.65
+     ],
+     "drawnMiddlePx": [
+      742.55,
+      161.39
+     ],
+     "weight": 203.1,
+     "letGoAtTick": 1238,
+     "wayDeg": 168.04,
+     "frontAheadOfTheMiddlePx": 14.63,
+     "lastLitBehindTheMiddlePx": 16.79,
+     "acrossPx": 33.81
+    },
+    {
+     "tick": 1244,
+     "pxThatDifferInTheCut": 1811,
+     "placePx": [
+      744.82,
+      174.9
+     ],
+     "drawnMiddlePx": [
+      744.82,
+      154.64
+     ],
+     "weight": 105.7,
+     "letGoAtTick": 1238,
+     "wayDeg": 168.04,
+     "frontAheadOfTheMiddlePx": 11.55,
+     "lastLitBehindTheMiddlePx": 16.17,
+     "acrossPx": 33.4
+    },
+    {
+     "tick": 1245,
+     "pxThatDifferInTheCut": 0,
+     "stone": "not listed"
+    }
+   ]
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Rune Stones in motion, in the game, a cast, a turn and an end tick by tick, level 1 from tick 1236, the computer, 666da232 - main 57b00891 - 2664x3333.jpg",
+  "bytes": 2204270
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER, and a pop: at a bounce the whole trace swings in one tick to the line of the NEW way and lies there for the ticks after, where the stone never flew (the turn, ticks 1270 to 1272: it came from the upper left and its trace stands to the upper right; the end, tick 1238). The painter is not told the tick of a stone's last bounce (stones.ts says so); asked of the scene's builder. (2) FLICKER OR POP: the trace's lengths come in whole, one at a time (ticks 1261 and 1264), and do not grow. (3) The stone comes whole under the horse's belly with no throw and stands two ticks before it flies (ticks 1257 and 1258: the rules' and the scene's, not the painter's). (4) PARTS PASS THROUGH EACH OTHER: the stone and its trace lie over the knight's bar and the horse's legs (the scene's order). (5) At its end the stone fades where it struck, under the bounce's flash, the foes' white and the bursts: its last ticks are not read. (6) MOTION: the lengths ride stiff behind the stone; whether it stutters or floats at speed is NOT SEEN (no film). (7) The stone itself stays as small as a gem (the lead's fx73: judged after the look sample)."
+}
