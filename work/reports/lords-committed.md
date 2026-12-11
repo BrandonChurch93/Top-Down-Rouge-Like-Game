@@ -329,3 +329,10 @@ PICK (the file's own words, no plan line names these edges): each clause holds w
 itself, as built. Reason: no case was found where the built edge is wrong; a test of the words keeps it.
 No fault of the game found. NOT RUN: whole list, build. NOT PLAYED: stored rides.
 Next lot: numbers.ts.
+
+JOURNAL Dec 11, 2026, 12:02 AM MT. Sweep lot 2, src/sim/boss/lords/numbers.ts: 44 rule lines changed one at a time in a
+scratch copy, the file laid back after each (cmp: the same). MEASURED: 41 went red (21 by the four files
+that test the numbers straight, 20 by the folder). 3 stood: the lever lord_land_step in a lord's health
+(the lever is off today), the kit's hurt radius read from the body's name, the kit's open bonus read from
+the bosses' name (the two say the same today). Tests for the three: not yet written.
+The knight painter's line on Vane's keys answered (READ, not run). Floor reader 5's two asks: open.
