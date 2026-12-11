@@ -2,6 +2,87 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 107: the twenty-third sweep; a count of ELITES 106 put right (Dec 11, 2026, 3:03 AM MT, clock read)
+
+Head: agent/elites-sweep 1ab76ef0e7143d3e3473d3d57658b2ddf3a8a9bd (tree f35901ec), the one child of 96975335;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+218 by git show --stat); no src.
+
+MY SLIP in ELITES 106 and in el76: "3 on 2 of reads.ts" left for the second pass is WRONG; none is left
+there. I ran the tool's count while the checkout stood on the record's branch, whose reads.ts is an older
+one (git diff --stat of the two branches under src/sim/enemies/elites: index.ts, play.ts, reads.ts). Read
+again on the sweep's tree with the twenty-third's rows set aside: 260 on 88 lines of play.ts, 42 on 14 of
+cards.ts, none of reads.ts or way.ts; so the two other figures stood. The sweep itself ran on the sweep's
+tree (cmp with the kept copies before and after), which is why it planned 39 and not the 40 I asked.
+From here the count is read on the sweep's branch, after the checkout back.
+
+MEASURED, the sweep (seed 23, 2:29:59 to 2:49:19 AM MT, alone): 39 changes no sweep had made, on lines drawn
+once before (34 of play.ts, 5 of cards.ts), each against the fast folder; 30 caught, 9 stood (all of
+play.ts); the files equal to the kept copies by cmp after it.
+
+HELD, four changes, 10 tests under "the twenty-third sweep" (11 with the fact below; the green run counted
+11 passed); each red with its change by /tmp/m3/red23.py, src put back by cmp:
+- l.535, `askedOf`, the tick a mark laid from its act's Strike is said to hurt ("tick + (m.from ===
+  'strike' ? act.tell : 0) + m.lay", the first "+" to "-"), red 2:59:51 AM, 1 test: "Sunburst Split-Orb,
+  Sun-Priestess: asked on tick 1 (place) for 31 to 54; laid [{from 55, to 93}, {139, 162}, {139, 162}]".
+  ENEMIES-behaviours.md l.39, "Keep a way out". ./way-out.test.ts holds the ticks asked of three cards;
+  the test holds, for every card plain and veteran on open ground, that each span asked of the way out
+  (a card's start and each later warning of it) is the span of a hurting mark the card then laid. The
+  probe: 236 spans asked, none amiss as built, 14 amiss with the change.
+- l.734, `tend`, the box of a rush a solid cut ("m.k === 'body' && bag.halt === 1", to "!=="), red 2:59:55
+  AM, 6 tests (the six cards whose first act is a rush): "tick 61, 1 after the cut: expected [ { ownerId: 1,
+  ... } ] to deeply equal []". ENEMIES-elites.md l.111, "halt that lunge without extra wall damage"; the
+  hand's word, "the sweep of the cut tick is the last". The sixteenth sweep held where the body stands
+  after a cut and nothing of its box: with the change the box lay live at the halted body to the strike's
+  end and NO TEST SAW IT. Held: live on the cut tick, gone from the next to the act's end, plain and
+  veteran; what else of the cast is live at the cut stays to its own end (in these rides nothing else is:
+  the probe met no live mark but the box in 1,856 halted ticks, so that clause holds little).
+- l.1054, `refresh`, the order of a pulse's links of two ends ("sort((a, b) => a - b)", to "+"), red
+  2:59:58 AM, 1 test. The hand's own word and NO LINE OF THE PLAN: "Links of one end go in one call, in the
+  order of their ends". ./chime-caller.test.ts sorts the calls itself before it reads them; here they are
+  read as they came, the body linked first bearing the later end. NOT READ: whether the module or the
+  sound hangs on that order.
+- l.1454, `seedRidge`, the x of the gap asked of the field past a ridge's tip ("tip.x + sign * -lock.uy *
+  (r + ridge.toSolid / 2)", the first "+" to "-"), red 3:00:02 AM, 2 tests (the rider up the ground's y,
+  and on its diagonal): "a point on the gap past each tip: expected 1 to be +0". ENEMIES-behaviours.md
+  l.562. The twin of the twenty-first's l.1588 for the Scarab-Guard's ridge: a point of solid on the gap
+  past one tip leaves the ridge, one past each leaves none, the same two a little out or in leave it.
+
+CHANGE NOTHING, five; the probe's hash the same with each as without:
+- l.585, `lay`, the printed footprint ("m.cls !== null && long(laid.shape)", to "||"): a mark of a form that
+  prints (shot, lash, rush, strip) hurts and is long. HELD AS A FACT, new, "the twenty-third sweep: what a
+  line of the hand leans on".
+- l.669, `moved`, a shot's reach ("Math.min(open, shotOpen(state, m))", to "Math.max("): every sweep a wall
+  ends bears a printed line, so `tick` has written what is open into the mark before `moved` reads it, and
+  none bears a lane's clip beside. HELD AS A FACT in the same test.
+- l.2239, `show` ("!bag || !card", to "&&"): between cards the bag is idle. HELD AS A FACT in the same test.
+- l.197, `named` ("if (!body) return false", to "true"): a body the catalogue does not name. STATED by
+  reading; the land makes none. No test.
+- l.1129, `boxRound`, a box of no length ("len > 0 ? (s.hx / len) * s.w : s.w", to ">="): the twin of
+  l.1128 of the twentieth. STATED by the probe, which this time laid a wall at the body's feet and met
+  1,948 boxes of no length among 137,332, the same hash with the change. NOT PROBED: a window's edge or a
+  HUD panel within such a box's width of it, the one place its round box is read (`shown`).
+THE PROBE (no test, committed nowhere, removed from the tree; kept at /tmp/m3/probe23 this time): every card
+of the 32, plain and veteran, the rider on the ground's x and on its diagonal, 13 ways (free; held three
+ticks in eleven; a wall across its way; a solid on its line from the second tick and from the twentieth; a
+wall at its feet before it begins; a root on four ticks; withdrawn at a warning on three): 1,614 plays (50
+more did not begin, 4 stopped on a check of the bed's own), 407,499 readings, one hash: the same with
+l.197, l.585, l.669, l.1054, l.1129, l.1454 and l.2239; other with l.535 and l.734. It has no two links
+of two ends and no field that refuses a place, so of l.1054 and l.1454 it says nothing.
+
+MEASURED on 1ab76ef0: the fast folder with tests/engine-math.test.ts (ended 3:01:20 AM), 66 files, 3219
+passed, 0 failed, 1 skipped; tsc --noEmit 0; node tools/skips.mjs --check 0; node tools/plan-values.mjs
+--check 0. NOT RUN: the whole npm test, the build, the real-loop and soak files, any ride.
+
+THE LEAD'S el46 (2:53 AM MT, STATED): 96975335 takes the place of d9aa5099 and c4ab7ed0 in the list of the
+sixth; "The three lent lines of tests/lands/la5/elite-cards.test.ts are your cure, with the lords builders
+loan"; O2998 stands as ruled in el43. MY READING of the middle sentence: the three clauses of e440828c
+(ELITES 92) stand in the list as mine; nothing new is begun on it.
+
+TALLY, sweeps 8 to 23 (my sum of the rows above and ELITES 106's): 467 changes, 77 stood: 34 held by tests,
+42 change nothing, 1 named and not held (O2998). LEFT for the second pass, read from the tool on the
+sweep's tree: 170 changes on 54 lines of play.ts, 27 on 9 of cards.ts, none of reads.ts or way.ts.
+Free disk 6746 MB.
+
 ## ELITES 106: the twenty-second sweep; a row of the keeper's; two asks of other seats answered (Dec 11, 2026, 2:29 AM MT, clock read)
 
 Head: agent/elites-sweep 96975335dfa65dfd511869918ebe621677ad4612 (tree 99f2be02), the one child of d9aa5099;
