@@ -182,8 +182,12 @@ describe.each(DEVICES)('a finger opens another choice of the chest\'s choice, th
       tap(core, card);
       fingerPicture(core);
 
-      for (const intent of on()) expect(takeIntent(core, focus, composed(core).controls, intent), `${cell.at}: the focus moves`).toBe('screen');
-      const ring = ringPicture(core, focus);
+      // Moved until the ring stands on a choice: wherever the ring stood after the finger, a stop that is no choice is passed.
+      let ring: number | null = null;
+      for (let n = 0; n < composed(core).controls.length && ring === null; n++) {
+        for (const intent of on()) expect(takeIntent(core, focus, composed(core).controls, intent), `${cell.at}: the focus moves`).toBe('screen');
+        ring = ringPicture(core, focus);
+      }
       expect(ring, `${cell.at}: the ring stands on a choice`).not.toBeNull();
       expect(openNow(core), `${cell.at}: the choice the ring came to is the one open`).toEqual([ring]);
       expect(answers(core), `${cell.at}: the move sent nothing`).toEqual([]);
