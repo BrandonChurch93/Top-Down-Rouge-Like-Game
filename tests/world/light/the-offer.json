@@ -17,6 +17,35 @@
  "offered": false,
  "whyNotOffered": "fb53: 'Until (a) holds the light stays not offered'. Level 5 reads over the bar with no light at all; that cure is the effects painter's and comes first.",
  "theRidesAreOlderThanMains": "MEASURED Dec 11, 2026, 8:08 AM MT at the host, after the effects painter's mail of 8:06 AM MT: both stretches below were ridden on the stored rides as they stand in this seat's tree (117 commits over and 1,282 behind main 567ee9a466656a93f6da0c69238ac5473a6f54e5). On that main both files are OTHER rides, stored anew (their git blobs are named with each stretch). So what this file says of (b) holds on the rides named here by their bytes and is NOT MEASURED on main's rides: the page of this tree cannot ride them, its rules are older. The crowd of level 5 that reads over the bar with no light is in no stored ride of that main. To be ridden anew, with main's rules under this seat's page: the first level at steps 11044 to 11223 of main's ride, and level 5 at the stretch the effects painter names (his pick of 8:06 AM MT: steps 19084 to 19263 of main's ride).",
+ "toRideOnMain": {
+  "what": "The stretches to ride anew once main is under this seat's head (the lead's word for the merge is asked, FB51), with tests/world/light/dev/ride-the-offer.mjs. Named by the effects painter, the owner of the one method, so that the two seats measure one stretch (the lead's fb48). His figures are his own, STATED here; none is measured by this seat.",
+  "main": "567ee9a466656a93f6da0c69238ac5473a6f54e5",
+  "stretches": [
+   {
+    "level": "LA1.1",
+    "ride": "judged/la1-1-none-seed-20261202-wide.json",
+    "gitBlobOnThatMain": "100c4fda1354bfdb36a2071f2a6344544a938a8e",
+    "steps": [
+     11044,
+     11223
+    ],
+    "window": "wide",
+    "by": "the effects painter's mails of Dec 11, 2026, 8:06 and 8:34 AM MT: 'Level 1 stands'"
+   },
+   {
+    "level": "LA1.5",
+    "ride": "replays/la1-5-all-seed-0.json",
+    "gitBlobOnThatMain": "beb1a7133108fc1abb76f47487cb4ec7915643d9",
+    "steps": [
+     37876,
+     38055
+    ],
+    "window": "wide",
+    "by": "the effects painter's mail of Dec 11, 2026, 8:34 AM MT, a correction of his 8:06 AM (steps 19084 to 19263 of the judged ride): 'its busiest 180 by every event; the rider all, seed 0, 41,995 steps, cleared ... This is the crowd the cure is measured on'",
+    "inThisSeatsTree": "MEASURED Dec 11, 2026, 8:33 AM MT: this tree's file of that name is ANOTHER ride (git blob 08108d2c0c9aef5914d70584046305dbe9f7379c, 41,988 steps): the stretch cannot be ridden here before the merge"
+   }
+  ]
+ },
  "stretches": [
   {
    "level": "LA1.1",
