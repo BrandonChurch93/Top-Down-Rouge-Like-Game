@@ -461,6 +461,15 @@
 // One is named and not held: cards.ts, the Blizzard Caller's veteran guard that throws, "second.some(" with
 // ".every(" (the guard of the thirty-first and forty-sixth sweeps: no test of this folder can hand it other
 // data).
+// THE FIFTY-THIRD SWEEP (seed 53, a new pass of the second set: changes no sweep had made; 13 changes: 8 of
+// play.ts, 5 of cards.ts; four stood, all of cards.ts). One is held at the foot as the card's own word: a card
+// with no mark that hurts is not bound to begin whole in the window (`build`, "c.acts.some((a) =>
+// a.marks.some(" with the inner ".every(": an act of no mark would bind its card; no ride reads it, `inFull`
+// asks the marks and such a card has none).
+// Three change nothing, each STATED by reading and by the probe (the same 128 hashes with each as without).
+// Two of " ?? " to " || " where the left side is a number that is nought either way or a thing: "group:
+// m.group ?? 0", "rally: c.rally ?? null". The Caller's rays, "Math.round(n('span_deg') / n('step_deg'))" with
+// "Math.floor(": the span is a whole number of its steps, held at the foot as a fact.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -6003,5 +6012,35 @@ describe('the fifty-second sweep: a shot as its card makes it (ENEMIES-elites.md
       }
     }
     expect(shots, 'shots asked').toBeGreaterThan(1 + 1);
+  }, LIMIT_MS);
+});
+
+// THE FIFTY-THIRD SWEEP (seed 53).
+
+describe('the fifty-third sweep: what a card says of itself (cards.ts `build`)', () => {
+  it('a card with no mark that hurts is not bound to begin whole in the window, in every card of the 32, plain and veteran (cards.ts, `whole`: "A card with no mark that hurts has no shape to hold and stays unbound")', () => {
+    // cards.ts `build`, "c.acts.some((a) => a.marks.some((m) => m.cls !== null))" with the inner ".every(": an
+    // act of no mark at all would bind its card. No ride reads it (play.ts `inFull` asks the marks, and such
+    // a card has none); the card's own word is held here.
+    const bed = makeEliteBed('Ironclad Captain');
+    let bare = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) {
+        if (card.acts.some((act) => act.marks.some((m) => m.cls !== null))) continue;
+        bare += 1;
+        expect(card.whole, `${card.heading}${veteran ? ', veteran' : ''}`).toBe(false);
+      }
+    }
+    expect(bare, 'cards with no mark that hurts').toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('the Caller\'s fan spans a whole number of its steps, and the plain card lays one ray more than that (ENEMIES-elites.md l.339)', () => {
+    // cards.ts, "Math.round(n('span_deg') / n('step_deg')) + 1" with "Math.floor(": the two part only where
+    // the span is no whole number of steps as the machine divides them.
+    const heading = 'Crystal Hail Fan, Blizzard Caller';
+    const n = num(heading);
+    const steps = n('span_deg') / n('step_deg');
+    expect(Number.isInteger(steps), 'the span over the step').toBe(true);
+    expect(cardOf(makeEliteBed(eliteOf(heading)), heading).acts[0]!.marks.length, 'rays of the plain fan').toBe(steps + 1);
   }, LIMIT_MS);
 });
