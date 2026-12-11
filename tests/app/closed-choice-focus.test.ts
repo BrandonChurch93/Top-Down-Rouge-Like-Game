@@ -1,0 +1,149 @@
+// THE KEYS AND A CONTROLLER ON THE CHEST'S CHOICE WHERE ONE CHOICE STANDS OPEN (row O2926; the lead's ruling of
+// Dec 10, 2026, 8:06 PM MT: "ruling 10 of the Level up holds on this screen in every cell that is one open;
+// NOT NOW stays as it is", and his order (3): "Failing tests first for keys and a controller on this screen
+// (moving the focus opens, confirm takes), measured on main first; what holds today needs no cure").
+//
+// THE PLAN. game-plan/rulings/LR487.md l.213 (f), research/round7/compose/look/level_up/RULES.md l.87 (ruling
+// 10) and each carried file of this screen that shows one open, in its `proposals`: "A tap on a closed choice
+// opens it, a tap on the open one takes it; with a controller or keys, moving the focus opens and confirm
+// takes."
+//
+// HOW IT IS SAID HERE. The ride, the cells and the reading of the files are tests/app/closed-choice.ts. THE
+// DEVICES ARE THE PAGE'S: a key becomes its intent by src/app/inputs/keyboard.ts `keyIntent` on the ground the
+// page reads this screen on (src/app/game.ts `ground`: a hand), a controller's button by src/app/inputs/
+// gamepad.ts `PadReader.read` on its fresh press; the intent is taken by `takeIntent` on the controls laid, with
+// the page's own `Focus`. The control the ring then stands on is told to the core as the page tells it of the
+// Level up at each picture (src/app/game.ts `tellHandFocus`: `focus.peek`, then `core.handFocus`), and a step
+// is taken. What the ride was sent is read from its own record. No name and no number of the game is typed.
+import '../ui/fit/limit-loop';
+import { describe, expect, it } from 'vitest';
+import type { Core } from '../../src/app/core';
+import { PAD, PadReader } from '../../src/app/inputs/gamepad';
+import type { PadLike } from '../../src/app/inputs/gamepad';
+import { Focus, takeIntent } from '../../src/app/inputs/intents';
+import type { Intent } from '../../src/app/inputs/intents';
+import { keyIntent } from '../../src/app/inputs/keyboard';
+import { chestOf } from '../../src/ui/binders/chest';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
+import { SCREEN, answers, cardId, cells, usesOf } from './closed-choice';
+import { composed } from './helpers';
+
+/** A controller with the buttons named held down and its sticks at rest. */
+const pad = (down: readonly number[]): PadLike => ({ connected: true, axes: [], buttons: Array.from({ length: Math.max(...Object.values(PAD)) + 1 }, (_, i) => ({ pressed: down.includes(i) })) });
+/** A device: the intents of its press that moves the focus on by one, back by one, and of its confirm, each a fresh press. */
+interface Device { name: string; on: () => Intent[]; back: () => Intent[]; confirm: () => Intent[] }
+const one = (intent: Intent | null): Intent[] => (intent === null ? [] : [intent]);
+const keys = (): Device => ({
+  name: 'the keys',
+  on: () => one(keyIntent('ArrowDown', 'hand')),
+  back: () => one(keyIntent('ArrowUp', 'hand')),
+  confirm: () => one(keyIntent('Enter', 'hand')),
+});
+function controller(): Device {
+  const reader = new PadReader();
+  // A press and its release: the intents of the fresh press (off the ride, on a screen with no tabs).
+  const press = (button: number): Intent[] => { const { intents } = reader.read(pad([button]), false, false); reader.read(pad([]), false, false); return intents; };
+  return { name: 'a controller', on: () => press(PAD.down), back: () => press(PAD.up), confirm: () => press(PAD.a) };
+}
+const DEVICES = [{ name: 'the keys', make: keys }, { name: 'a controller', make: controller }];
+
+/** The control the ring stands on, told to the core as the page tells it at each picture, and the step after. */
+function told(core: Core, focus: Focus): string | null {
+  const list = composed(core).controls;
+  const id = focus.peek(core.screen(), list);
+  const on = list.find((c) => c.id === id);
+  core.handFocus(on === undefined ? null : { id: on.id, name: on.name });
+  core.step();
+  return id;
+}
+/** The intents of a press taken on the controls laid, the focus told after. */
+function pressed(core: Core, focus: Focus, intents: Intent[]): string | null {
+  expect(intents.length, 'the press is an intent').toBeGreaterThan(0);
+  for (const intent of intents) takeIntent(core, focus, composed(core).controls, intent);
+  return told(core, focus);
+}
+const texts = (core: Core): string[] => (core.state()!.run.overlay === null ? [] : composed(core).items.flatMap((item) => (item.kind === 'text' ? [item.text] : [])));
+
+describe.each(DEVICES)('$name on the chest\'s choice where one choice stands open (row O2926)', ({ make }) => {
+  it('the focus first stands on the open choice, the first; nothing is sent', () => {
+    let seen = 0;
+    for (const { cell, core, open } of cells(true)) {
+      const focus = new Focus();
+      expect(told(core, focus), cell.at).toBe(cardId(open));
+      expect(answers(core), cell.at).toEqual([]);
+      expect(texts(core), `${cell.at}: the open choice's line is drawn`).toContain(usesOf(core, open));
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+
+  it('moving the focus to a closed choice sends the ride nothing and leaves the chest at its choice', () => {
+    let seen = 0;
+    for (const { cell, core, closed } of cells(true)) {
+      const focus = new Focus();
+      told(core, focus);
+      expect(pressed(core, focus, make().on()), `${cell.at}: the focus is on the next choice`).toBe(cardId(closed[0]!));
+      expect(answers(core), cell.at).toEqual([]);
+      expect(chestOf(core.state()!)!.stage, cell.at).toBe('choice');
+      expect(core.screen().id, cell.at).toBe(SCREEN);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+
+  it('moving the focus to a closed choice opens it: its lines stand in the picture, and the lines of the choice that was open do not', () => {
+    const shut: string[] = [];
+    let seen = 0;
+    for (const { cell, core, open, closed } of cells(true)) {
+      const focus = new Focus();
+      const device = make();
+      told(core, focus);
+      const [mine, was] = [usesOf(core, closed[0]!), usesOf(core, open)];
+      pressed(core, focus, device.on());
+      const now = texts(core);
+      if (!now.includes(mine) || now.includes(was)) shut.push(`${cell.at}: the focus is on ${focus.peek(core.screen(), composed(core).controls)}; that choice's line is ${now.includes(mine) ? 'drawn' : 'not drawn'}, the first choice's ${now.includes(was) ? 'still drawn' : 'gone'}`);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
+    expect(shut, 'the cells where the choice in focus did not open as the one open').toEqual([]);
+  }, RIDES_LOOP_MS);
+
+  it('moving the focus back to the first choice opens the first again', () => {
+    const shut: string[] = [];
+    let seen = 0;
+    for (const { cell, core, open, closed } of cells(true)) {
+      const focus = new Focus();
+      const device = make();
+      told(core, focus);
+      const [other, first] = [usesOf(core, closed[0]!), usesOf(core, open)];
+      pressed(core, focus, device.on());
+      expect(pressed(core, focus, device.back()), cell.at).toBe(cardId(open));
+      const now = texts(core);
+      if (!now.includes(first) || now.includes(other)) shut.push(`${cell.at}: the first choice's line is ${now.includes(first) ? 'drawn' : 'not drawn'}, the other's ${now.includes(other) ? 'still drawn' : 'gone'}`);
+      expect(answers(core), cell.at).toEqual([]);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
+    expect(shut, 'the cells where the first choice did not open again').toEqual([]);
+  }, RIDES_LOOP_MS);
+
+  it('confirm takes the choice in focus: with no move the first, after a move the one moved to; one answer each', () => {
+    let seen = 0;
+    for (const moved of [false, true]) {
+      for (const { cell, core, open, closed } of cells(true)) {
+        const focus = new Focus();
+        const device = make();
+        told(core, focus);
+        if (moved) pressed(core, focus, device.on());
+        const place = moved ? closed[0]! : open;
+        const choice = chestOf(core.state()!)!.choices[place]!;
+        pressed(core, focus, device.confirm());
+        expect(answers(core), `${cell.at}, ${moved ? 'after a move' : 'with no move'}`).toEqual([choice]);
+        expect(chestOf(core.state()!)!.stage, cell.at).toBe('summary');
+        expect(chestOf(core.state()!)!.places[0], cell.at).toMatchObject({ item: choice });
+        seen += 1;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+});
