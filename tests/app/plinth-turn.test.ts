@@ -63,7 +63,7 @@ describe('a view turned by degrees (turnedBy)', () => {
     const view = { turn: 5 };
     expect(turnedBy(view, 1)).not.toBe(view);
     expect(view.turn).toBe(5);
-  });
+  }, READS_FILES_MS);
 });
 
 describe('a held key (l.295: "hold turns at 90 deg/s (snaps 45 deg under Reduce Motion)")', () => {
@@ -81,7 +81,7 @@ describe('a held key (l.295: "hold turns at 90 deg/s (snaps 45 deg under Reduce 
     pictures(b, 2 * STEP_MS + PICTURE_MS, 4 * STEP_MS);
     expect(b.deg()).toBeCloseTo(STEP, 6);
     expect(b.turn.pushed()).toBe(0);
-  });
+  }, READS_FILES_MS);
   it('turns to the left by the left key, and another key let go does not end it', () => {
     const b = bench();
     b.turn.frame(0);
@@ -89,7 +89,7 @@ describe('a held key (l.295: "hold turns at 90 deg/s (snaps 45 deg under Reduce 
     b.turn.keyUp('KeyL');
     pictures(b, PICTURE_MS, 3 * STEP_MS);
     expect(b.deg()).toBeCloseTo(-2 * STEP, 6);
-  });
+  }, READS_FILES_MS);
   it('under Reduce Motion gives one tap of the arrow each step / rate, and no turn between', () => {
     const b = bench();
     b.calm.on = true;
@@ -100,7 +100,7 @@ describe('a held key (l.295: "hold turns at 90 deg/s (snaps 45 deg under Reduce 
     pictures(b, STEP_MS, 2 * STEP_MS + PICTURE_MS);
     expect(b.taps).toEqual([1, 1]);
     expect(b.deg() % STEP).toBe(0);
-  });
+  }, READS_FILES_MS);
   it('a late picture under Reduce Motion gives one step, not the ones missed', () => {
     const b = bench();
     b.calm.on = true;
@@ -109,7 +109,7 @@ describe('a held key (l.295: "hold turns at 90 deg/s (snaps 45 deg under Reduce 
     b.turn.frame(5 * STEP_MS);
     b.turn.frame(5 * STEP_MS + PICTURE_MS);
     expect(b.taps).toEqual([1]);
-  });
+  }, READS_FILES_MS);
   it('ends where the screen takes no turn', () => {
     const b = bench();
     b.takes.on = false;
@@ -120,7 +120,7 @@ describe('a held key (l.295: "hold turns at 90 deg/s (snaps 45 deg under Reduce 
     b.takes.on = true;
     pictures(b, 2 * STEP_MS, 4 * STEP_MS);
     expect(b.deg()).toBe(0);
-  });
+  }, READS_FILES_MS);
 });
 
 describe('the Right Stick (l.295: "turns smoothly (90 deg/s, dead zone `gamepad_deadzone`)")', () => {
@@ -140,7 +140,7 @@ describe('the Right Stick (l.295: "turns smoothly (90 deg/s, dead zone `gamepad_
     pictures(b, 4 * STEP_MS + PICTURE_MS, 5 * STEP_MS, DEAD);
     expect(b.deg()).toBe(then);
     expect(b.taps).toEqual([]);
-  });
+  }, READS_FILES_MS);
   it('under Reduce Motion steps at once and then each step / rate', () => {
     const b = bench();
     b.calm.on = true;
@@ -149,12 +149,12 @@ describe('the Right Stick (l.295: "turns smoothly (90 deg/s, dead zone `gamepad_
     expect(b.taps).toEqual([-1]);
     pictures(b, 2 * PICTURE_MS, PICTURE_MS + STEP_MS, -1);
     expect(b.taps).toEqual([-1, -1]);
-  });
+  }, READS_FILES_MS);
   it('with no controller read nothing is pushed', () => {
     const b = bench();
     pictures(b, 0, STEP_MS);
     expect(b.deg()).toBe(0);
-  });
+  }, READS_FILES_MS);
 });
 
 describe('a drag (l.295: "Drag plinth horizontally", "mouse drag rotates"; l.105: "drag threshold")', () => {
@@ -166,7 +166,7 @@ describe('a drag (l.295: "Drag plinth horizontally", "mouse drag rotates"; l.105
     expect(b.turn.pointerDown(1, { x: RIGHT.x + RIGHT.width + 1, y: ON_BAND.y }), 'beside the right arrow').toBe(false);
     expect(b.turn.pointerDown(1, ON_BAND)).toBe(true);
     expect(b.turn.pointerDown(2, ON_BAND), 'a second pointer').toBe(false);
-  });
+  }, READS_FILES_MS);
   it('begins on no control that lies on the band, and not where an arrow takes no press', () => {
     const b = bench();
     b.controls.now = [...ARROWS, control('other', box(ON_BAND.x - 5, ON_BAND.y - 5, 10, 10))];
@@ -175,7 +175,7 @@ describe('a drag (l.295: "Drag plinth horizontally", "mouse drag rotates"; l.105
     expect(b.turn.pointerDown(1, ON_BAND)).toBe(false);
     b.controls.now = [];
     expect(b.turn.pointerDown(1, ON_BAND)).toBe(false);
-  });
+  }, READS_FILES_MS);
   it('turns nothing inside the threshold, turns the way it is dragged at the rate past it, the other way past it on the other side, and stands at the lift', () => {
     const b = bench();
     b.turn.frame(0);
@@ -200,7 +200,7 @@ describe('a drag (l.295: "Drag plinth horizontally", "mouse drag rotates"; l.105
     pictures(b, 5 * STEP_MS + PICTURE_MS, 7 * STEP_MS);
     expect(b.deg()).toBeCloseTo(-STEP, 6);
     expect(b.taps).toEqual([]);
-  });
+  }, READS_FILES_MS);
   it('under Reduce Motion each crossing of the threshold is one step, and a drag held there gives no more', () => {
     const b = bench();
     b.calm.on = true;
@@ -213,7 +213,7 @@ describe('a drag (l.295: "Drag plinth horizontally", "mouse drag rotates"; l.105
     b.turn.pointerMove(1, { x: ON_BAND.x + 4 * RESTS_PX, y: ON_BAND.y });
     pictures(b, 4 * STEP_MS + PICTURE_MS, 5 * STEP_MS);
     expect(b.taps).toEqual([1, 1]);
-  });
+  }, READS_FILES_MS);
   it('the held input let go ends a push and a drag', () => {
     const b = bench();
     b.turn.frame(0);
@@ -224,7 +224,7 @@ describe('a drag (l.295: "Drag plinth horizontally", "mouse drag rotates"; l.105
     pictures(b, PICTURE_MS, 2 * STEP_MS);
     expect(b.deg()).toBe(0);
     expect(b.turn.pointerDown(1, ON_BAND), 'the band is free again').toBe(true);
-  });
+  }, READS_FILES_MS);
 });
 
 // ---- the core's door, on the four screens, as tests/app/turn-keys.test.ts reaches them ----
