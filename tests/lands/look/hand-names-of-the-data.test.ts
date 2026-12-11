@@ -46,6 +46,23 @@
 //      of the iPad. A fault is named by window, Text size, card and place, and how far.
 //   3. (O2754, the pips) no name stands on a pip of its card. BEFORE THE CURE some did, where the second line
 //      was long enough to reach the pips' row.
+// THE PANE IS NO CARD OF THE HAND (mended Dec 10, 2026, 7:25 PM MT, by the keeper of the look sample, on the
+// lead's sm55, over the join of the fifth round; READ there, and the readings of the screens' app builder and the
+// core math builder of 7:22 and 7:23 PM MT agree). With the cure of the keeper's row O2768 (the core math
+// builder's 09d37fd7, src/ui/binders/hand-detail.ts `handPane`) a hand file that lays the choice in focus a
+// second time, whole, beside its list (the iPad at Text 150) shows that row, names it `PANE` and says in it a
+// card of the list AGAIN: three cards dealt, four rows named as cards, four controls of cards. This file counted
+// the fourth as a card and threw at its control of the count ("3 cards dealt, 4 composed, 4 names in the bound
+// file"): the count was the test's own, stale by one row, and no fault of the page (that file's own words: "A
+// reader of the cards leaves out the row named `PANE`", as tests/app/card-fit.test.ts and
+// tests/ui/level-banish-hand.test.ts do). So the row named `PANE` and the control of that name are left out of
+// the cards, by the binder's own export; where no file lays a pane nothing changes. The name said in the pane
+// is NOT measured here (it is a second saying in another room; O2768's own tests hold the pane). How many hands
+// show a pane is printed, not held.
+// A FAULT OF THE GAME BESIDE IT, neither held nor hidden by this file: the pane composes as a control of the
+// cards past the hand's last, and a press on it does nothing (src/app/core.ts; the core math builder's word of
+// 7:23 PM MT; the lead's cm192 as the landing builder told it: the whole choice must take a tap, the cure is for
+// the sixth round). This file asks where names stand, never what a press does.
 // What is NOT held: the look; the built page (no page is opened: the lines are
 // the painter's rule written again, not the browser's own laying); a card not new to the build (its rank words
 // are other words and more of its pips are filled); a held card, a loan, a card of a later hand's other tags.
@@ -56,6 +73,7 @@ import showcase from '../../../config/showcase.json';
 import { fallbackCard } from '../../../src/sim/cards/hand';
 import { RELIC_IDS, WEAPON_IDS, kindOf } from '../../../src/sim/cards/pool';
 import type { HandCard } from '../../../src/sim/contract/index';
+import { PANE } from '../../../src/ui/binders/hand-detail';
 import { bound } from '../../../src/ui/bound';
 import { pctOf } from '../../../src/ui/chest-extras';
 import type { Control, Item } from '../../../src/ui/compose';
@@ -131,6 +149,7 @@ const same = (a: Rect, b: Rect): boolean => a.x === b.x && a.y === b.y && a.widt
 function nameElements(file: LayoutFile): LayoutElement[] {
   const out: LayoutElement[] = [];
   const walk = (el: LayoutElement, inCard: boolean): void => {
+    if (el.name === PANE) return;
     const card = inCard || (el.role === 'row' && el.name.startsWith(CARD_ROW));
     if (card && el.name.endsWith(NAME_TAIL) && el.text !== undefined && el.hidden !== true) out.push(el);
     for (const kid of el.children ?? []) walk(kid, card);
@@ -152,7 +171,7 @@ function lineRects(item: Word, el: LayoutElement, lines: readonly string[]): Rec
   });
 }
 
-interface Walked { names: Named[]; hands: number; sizes: number; places: number[] }
+interface Walked { names: Named[]; hands: number; sizes: number; places: number[]; panes: string[] }
 let walked: Walked | null = null;
 /** Every card of the data on the hand of every judged window at every Text size, each name laid. Walked once. */
 function road(): Walked {
@@ -160,6 +179,7 @@ function road(): Walked {
   const names: Named[] = [];
   const places: number[] = [];
   let hands = NONE;
+  const panes = new Set<string>();
   for (const window of WINDOWS) for (const scale of textScales()) {
     const core = makeCore(window);
     core.setTextSize(pctOf(scale));
@@ -182,7 +202,8 @@ function road(): Walked {
       const now = composed(core);
       const words = now.items.filter((item): item is Word => item.kind === 'text');
       const pips = now.items.filter((item) => item.kind === 'rect' && item.piece?.part.startsWith(PIPS) === true);
-      const controls: Control[] = now.controls.filter((control) => control.id.startsWith(CARD));
+      const controls: Control[] = now.controls.filter((control) => control.id.startsWith(CARD) && control.name !== PANE);
+      if (now.controls.some((control) => control.name === PANE)) panes.add(`${window}, Text ${pctOf(scale)}`);
       const elements = nameElements(file);
       if (controls.length !== size || elements.length !== size) throw new Error(`${window}, Text ${pctOf(scale)}: ${size} cards dealt, ${controls.length} composed, ${elements.length} names in the bound file`);
       const control = controls[place]!;
@@ -213,7 +234,7 @@ function road(): Walked {
       });
     }
   }
-  walked = { names, hands, sizes: textScales().length, places };
+  walked = { names, hands, sizes: textScales().length, places, panes: [...panes] };
   return walked;
 }
 
@@ -224,7 +245,7 @@ describe(`every card of the data on the hand: its name stands clear of its own t
   beforeAll(async () => { await ready(); });
 
   it('the road is live: every card of the data is laid in every place of the hand in every judged window at every Text size, a name with room for its lines stays in it, and no name is told on more lines than its room holds', () => {
-    const { names, hands, sizes, places } = road();
+    const { names, hands, sizes, places, panes } = road();
     expect(hands).toBe(WINDOWS.length * sizes);
     expect(CARDS.length).toBe(WEAPON_IDS.length + RELIC_IDS.length + [fallbackCard('heal'), fallbackCard('gold')].length);
     expect(names.length).toBe(places.reduce((sum, size) => sum + size * CARDS.length, NONE));
@@ -236,7 +257,7 @@ describe(`every card of the data on the hand: its name stands clear of its own t
     // holds (the fault stood); the names of a hand now step down their sizes together, and none is.
     expect(names.filter((n) => n.lines.length > n.roomLines).map((n) => `${n.window}, Text ${n.pct}: "${n.name}" (${n.card}, place ${n.place}) on ${n.lines.length} lines in a room of ${n.roomLines}`), 'no name of the data is told on more lines than its room holds').toEqual([]);
     // Printed, not held: what the road meets.
-    console.log(`${ROW}: ${hands} hands, ${CARDS.length} cards of the data, ${names.length} names laid, ${names.filter((n) => n.lines.length > ONE).length} of them on more lines than one.`);
+    console.log(`${ROW}: ${hands} hands, ${CARDS.length} cards of the data, ${names.length} names laid, ${names.filter((n) => n.lines.length > ONE).length} of them on more lines than one; a pane beside the list (${PANE}, left out of the cards) stands on ${panes.length} of the hands${panes.length === NONE ? '' : `: ${panes.join('; ')}`}.`);
   }, WALK_MS);
 
   // WERE EXPECTED FAILS (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29); their marks are out in the head of the
