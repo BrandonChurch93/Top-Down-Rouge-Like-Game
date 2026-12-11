@@ -110,7 +110,9 @@ function page(window: string, device: Device, at: string, where: Where = 'main')
   const stands = (): string => `${core.screen().id}/${core.screen().moment}`;
   /** The rows of the screen that stands: its controls that take a press and are not of the header. */
   const rows = (): string[] => [...new Set(controls().filter((c) => c.enabled && c.aside !== true && c.id !== BACK && c.id !== SETTINGS).map((c) => c.id))];
-  return { core, picture, confirm, back, to, stands, rows };
+  /** Where a focus that has seen nothing stands on the screen showing. */
+  const anew = (): string | null => new Focus().on(core.screen(), controls());
+  return { core, picture, confirm, back, to, step: next, stands, rows, anew };
 }
 
 /** The cells: a keyboard alone on every window, a controller alone on every window with touch. */
@@ -188,6 +190,21 @@ describe('Back from a screen a row of Main opened returns the focus to that row 
         p.back();
         expect(p.stands(), `${at}, ${row}: Back returns to Main as it stood`).toBe(from);
         expect(p.picture(), `${at}, ${row}: the focus after Back`).toBe(row);
+      }, TEST_MS);
+
+      // The guard of a cure (green before it): the screen opened a second time is new to the focus, as the first time.
+      it(`${at}: ${row} opened again after Back: its screen is new to the focus`, () => {
+        const p = page(window, device, `${at}, ${row}`);
+        p.to(row);
+        p.confirm();
+        const opened = p.core.screen().id, first = p.picture();
+        expect(first, `${at}, ${row}: the screen opened is new to the focus`).toBe(p.anew());
+        p.step();
+        p.back();
+        p.to(row);
+        p.confirm();
+        expect(p.core.screen().id, `${at}, ${row}: Confirm opens the same screen again`).toBe(opened);
+        expect(p.picture(), `${at}, ${row}: the screen opened again is new to the focus`).toBe(first);
       }, TEST_MS);
     }
   }

@@ -14,6 +14,7 @@ import type { Device, RemapView } from '../../ui/binders/remap_keys';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
+import { screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
 import { BACK, SETTINGS, SETTINGS_TAB } from '../core';
@@ -293,8 +294,17 @@ export class Focus {
 const PROMPT_OVER: readonly string[] = REMAP_SCREENS;
 /** The screens whose rows open a screen and have the focus back when it closes (`Focus.leaves`). */
 const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
-/** The screens whose opener has the focus back when they close, whichever screen it stood on (`Focus.leaves`). */
-const RETURNS_TO_OPENER: readonly string[] = [SETTINGS];
+/**
+ * The screens whose opener has the focus back when they close, whichever screen it stood on (`Focus.leaves`):
+ * the three whose row of the table of I4 names the opener (game-plan/GAME-PLAN-exact-rules.md: "Settings |
+ * Title, Main or Pause | Returns to the exact opener"; "Upgrades | Main, Victory or Defeat | Returns to the
+ * exact opener with new wallet shown"; "Store | Main or calling preview | Returns to caller"). Floor reader
+ * 7's fault 19 (the screens app builder's yes of Dec 10, 2026, 9:39 PM MT): after the Upgrades or the Store
+ * the focus stood on `LEVEL SELECT` at the head of Main, and on the Defeat on `RETRY`, where a Confirm asked
+ * for the ride again. PICK: no other screen is named here; the Stable and the Codex of I4 ("Returns to
+ * caller", "Returns to Main") are locked on the Main a test of today reaches. To undo: the two lists out.
+ */
+const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS];
 
 /** The controls of the Settings' sliders: the rows of the plan's table that are ranges. */
 const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range').map((r) => settingControl(r.setting));
