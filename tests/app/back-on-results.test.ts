@@ -12,9 +12,9 @@
 // and `back`, send `core.act(BACK)` there; src/app/core.ts `actInRun`, the branch of a run that has ended,
 // names Retry, Next, Continue, Upgrades and Main menu and no Back.
 //
-// Asked here, in the four windows, by the door every Back input of the page takes (`takeIntent`: Escape and the
-// phone's Back are the intent `pause`, src/app/inputs/keyboard.ts and src/app/game.ts `wireDoorways`; the
-// controller's B outside a ride is the intent `back`, src/app/inputs/gamepad.ts), on a Defeat by a real death
+// Asked here, in the four windows, by the door every Back input of the page takes (`takeIntent`; the word of
+// each input: MENDED, below; the controller's B outside a ride is the intent `back`, src/app/inputs/gamepad.ts),
+// on a Defeat by a real death
 // (./helpers `toDefeat`) and on the Victory of the first level ridden to its end on a quiet field (as
 // tests/app/results.test.ts rides it):
 //   THE CONTROL: the result stands with MAIN MENU live, and the press of MAIN MENU goes to the Main menu with
@@ -22,6 +22,21 @@
 //   THE CLAUSE: each Back input is taken, and then what stands (the screen, its view, every control and whether
 //     it takes a press, no run held) is what stands after the press of MAIN MENU on a twin.
 // RED AT ITS MAKING on main caf5e0f3: a FAILING TEST, tests alone, no file of src.
+//
+// MENDED Dec 11, 2026 (a fault of this file, mine): its first case sent the Pause's word (`{ kind: 'pause' }`)
+// and named it "Escape and the phone's Back". That was what the page said for both when the file was written.
+// Since then, on the screens app builder's line (READ on 5ed8cb02): Escape off a ride says Back
+// (src/app/inputs/keyboard.ts `keyIntent`; the keeper's row O3027, the lead's ruling fr7u: "P and Menu are no
+// Back on the screens outside a ride: Back is Esc, B and Circle"); the phone's Back says Back with `pauses`
+// (src/app/game.ts `wireDoorways`; the lead's ruling fr7w; tests/app/phone-back-word.test.ts); and the Pause's
+// word is nothing on the Victory and on the Defeat (the lead's ruling fr7zw (2), row O3166;
+// tests/app/pause-key-is-no-back-after-a-ride.test.ts). So the old first case asked what the rulings forbid,
+// and failed in the four windows on both results (MEASURED on 5ed8cb02: 8 failed of 24) beside a green test
+// that says the contrary. It now asks each Back input by the word the page says for it: Escape by the
+// keyboard's own reader (`keyIntent('Escape', 'page')`: a result is no ride's ground and no hand, src/app/game.ts
+// `ground`), the phone's Back by Back with `pauses` (written through a cast, so that the file is also read on
+// a main whose `Intent` has no such word yet: there it is a Back like B's), and the controller's B as before.
+// The Pause's word is asked here no more.
 // NOT ASKED HERE: the receipt and the unread mount or ending the rows name (the store's; the twin's press is the
 // measure of "Goes to Main" here), the Mount won, a lord's Victory, the visible Back arrow (the results draw
 // none that I found), the built page.
@@ -31,6 +46,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';
+import { keyIntent } from '../../src/app/inputs/keyboard';
 import { firstRideStart } from '../../src/sim/index';
 import { widths } from '../../src/ui/own-words';
 import { WINDOWS } from '../ui/binders/screens3_helpers';
@@ -40,8 +56,9 @@ import { composed, makeCore, quietField, toDefeat } from './helpers';
 const MAIN_MENU = 'run.result.main_menu';
 const MAIN = 'main_menu';
 /** The Back inputs of the page, by the intent each sends. */
-const BACKS: readonly { name: string; intent: Intent }[] = [
-  { name: 'Escape and the phone\'s Back (the intent `pause`)', intent: { kind: 'pause' } },
+const BACKS: readonly { name: string; intent: Intent | null }[] = [
+  { name: 'Escape (the word the keyboard says for it off a ride: `keyIntent`)', intent: keyIntent('Escape', 'page') },
+  { name: 'the phone\'s Back (the intent `back` with `pauses`)', intent: { kind: 'back', pauses: true } as Intent },
   { name: 'the controller\'s B (the intent `back`)', intent: { kind: 'back' } },
 ];
 
@@ -96,7 +113,8 @@ describe('Back on the Victory and on the Defeat goes to the Main menu (exact-rul
         it(`${window}, ${result.screen}: ${back.name} goes to the Main menu, as the press of MAIN MENU does`, () => {
           const core = result.make(window);
           expect(core.screen().id).toBe(result.screen);
-          const took = takeIntent(core, new Focus(), composed(core).controls, back.intent);
+          expect(back.intent, 'the input says a word').not.toBeNull();
+          const took = takeIntent(core, new Focus(), composed(core).controls, back.intent!);
           core.step();
           expect(took, `the Back input is taken (the screen is ${JSON.stringify(core.screen())})`).toBe('screen');
           expect(core.screen().id).toBe(MAIN);
