@@ -20,11 +20,18 @@
 //   (5) `node src/app/doorways/picture-memory.mjs --check` prints them as `picture-ledger: SAID  ...`, counts
 //       them in a line of its own, and ends as it ended without them.
 //   (6) The played check hands the tree's name to the record it writes (`--write`); no record is written by hand.
+// ADDED over the prober's join 5715a795 (Dec 11, 8:20 AM MT), red first as the rest:
+//   (7) the paths hold every file the build's own setting reads beside the tools that run it (the prober's line
+//       of Dec 11, 12:45 AM MT: vite.config.ts reads pipeline/art/boot-list.mjs), and every file the page's
+//       entry reaches by an import or by a glob (his line of 12:46 AM: do the sources reach a file of tests/?).
+//   (8) a path with a star names many files, a star standing for one folder's or file's name and no more
+//       (src/world/bodies/top.ts and sight.ts take one file of each body's folder under assets-src/ into the
+//       page): its name is one name of the files that fit, moved by a commit of one of them and by no other.
 // No number of the game is typed here; the little trees below are made in the machine's own scratch folder.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import * as memory from '../../src/app/doorways/picture-memory.mjs';
@@ -35,6 +42,8 @@ import * as memory from '../../src/app/doorways/picture-memory.mjs';
  * which reads the header of every picture under public/.
  */
 const FILE_LIMIT_MS = 60 * 1000;
+/** The room for git's list of a folder's files, in bytes: a size of this file's own reading, no number of the game. */
+const MANY_BYTES = 64 * 1024 * 1024;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 type Named = { name: string | null; of: Record<string, string | null>; uncommitted: string[] };
@@ -63,7 +72,41 @@ const gitMaking = call(false);
 const put = (root: string, path: string, words: string) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), words); };
 const commit = (root: string, what: string) => { git(root, 'add', '-A'); git(root, 'commit', '-q', '-m', what); return git(root, 'rev-parse', 'HEAD'); };
 /** A file of a path the page is built from: the path itself where it names a file, a file in it where it names a folder. */
-const fileOf = (path: string) => (/\.[a-z]+$/.test(path) ? path : `${path}/a.txt`);
+const fileOf = (path: string) => (/\.[a-z]+$/.test(path) ? path.split(STAR).join('a') : `${path}/a.txt`);
+/** The mark of a path that names many files, and whether a file lies under a path (a star: one name, no folder's edge). */
+const STAR = '*';
+const starred = (path: string) => path.includes(STAR);
+const fitsStar = (path: string, file: string) => new RegExp(`^${path.split(STAR).map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*')}$`).test(file);
+const under = (path: string, file: string) => (starred(path) ? fitsStar(path, file) : file === path || file.startsWith(`${path}/`));
+const built = (file: string) => pm.BUILT_FROM.some((path) => under(path, file));
+
+/** The files of the tree that hold imports, and a file of the tree by an import's words: as written, then as the build tool finds it. */
+const CODE = /\.(ts|mts|mjs|js)$/;
+const isFile = (path: string) => existsSync(join(ROOT, path)) && statSync(join(ROOT, path)).isFile();
+function fileNamed(from: string, words: string): string | null {
+  const bare = posix.normalize(posix.join(posix.dirname(from), words.replace(/[?#].*$/, '')));
+  return [bare, `${bare}.ts`, `${bare}.mts`, `${bare}.mjs`, bare.replace(/\.js$/, '.ts'), bare.replace(/\.mjs$/, '.mts'), `${bare}/index.ts`].find(isFile) ?? null;
+}
+/**
+ * Every file reached from a file by a relative import (`from '...'`, `import '...'`, `import('...')`), read as
+ * text and followed through the files `into` lets in; and every glob a reached file names, as a path of the tree.
+ * An import's words that name no file of the tree (a line of a comment) are followed nowhere.
+ */
+function reachedFrom(starts: string[], into: (file: string) => boolean = () => true) {
+  const files = new Set(starts);
+  const globs = new Set<string>();
+  const queue = [...starts];
+  for (let file = queue.shift(); file !== undefined; file = queue.shift()) {
+    if (!CODE.test(file) || !into(file)) continue;
+    const text = readFileSync(join(ROOT, file), 'utf8');
+    for (const found of text.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)['"](\.{1,2}\/[^'"]+)['"]/g)) {
+      const to = fileNamed(file, found[1]);
+      if (to !== null && !files.has(to)) { files.add(to); queue.push(to); }
+    }
+    for (const found of text.matchAll(/\bimport\.meta\.glob\b[^(\n]*\(\s*(\[[^\]]*\]|['"][^'"]+['"])/g)) for (const one of found[1].matchAll(/['"]([^'"]+)['"]/g)) globs.add(posix.normalize(posix.join(posix.dirname(file), one[1])));
+  }
+  return { files: [...files].sort(), globs: [...globs].sort() };
+}
 /** A little tree of git: every path the page is built from, the record, the ledger and a report, committed once. */
 function tree() {
   const root = mkdtempSync(join(tmpdir(), 'record-tree-'));
@@ -84,7 +127,33 @@ describe('the paths the page is built from', () => {
     expect(pm.BUILT_FROM).toEqual(expect.arrayContaining([pm.PAGE, 'src', pm.SHIPS]));
   });
   it('hold neither the record, nor the ledger, nor a report, nor a folder either lies in', () => {
-    for (const path of pm.BUILT_FROM) for (const kept of [pm.PAGE_RECORD, pm.LEDGER, REPORT]) expect(kept === path || kept.startsWith(`${path}/`), `${path} holds ${kept}`).toBe(false);
+    for (const path of pm.BUILT_FROM) for (const kept of [pm.PAGE_RECORD, pm.LEDGER, REPORT]) expect(under(path, kept), `${path} holds ${kept}`).toBe(false);
+  });
+  it('hold every file the build\'s own setting reads, beside the tools that run it', () => {
+    // PICK (no plan line names what a page is built from; the prober's line of Dec 11, 12:45 AM MT: "the build's
+    // own hand (tools/build.mjs, tools/lib/build-env.mjs, tools/config-env.mjs) mine to pick"): the tools that
+    // RUN the build are not what the page is built FROM, so a rev of the tools turns no record into a record of
+    // another tree. To undo: add `tools` to BUILT_FROM and cut the filter here.
+    const TOOLS = 'tools';
+    const SETTING = 'vite.config.ts';
+    const reached = reachedFrom([SETTING], (file) => !under(TOOLS, file));
+    expect(reached.files).toContain('pipeline/art/boot-list.mjs');
+    expect(reached.files.filter((file) => !under(TOOLS, file) && !built(file))).toEqual([]);
+    expect(reached.globs.filter((glob) => !built(glob))).toEqual([]);
+  });
+  it('hold every file the page\'s entry reaches by an import or a glob, and no file of the tests', () => {
+    const entry = /<script[^>]*\btype="module"[^>]*\bsrc="\/([^"]+)"/.exec(readFileSync(join(ROOT, pm.PAGE), 'utf8'))?.[1];
+    expect(entry).toBeDefined();
+    const reached = reachedFrom([entry as string]);
+    expect(reached.files.length).toBeGreaterThan(1);
+    expect(reached.files.filter((file) => !built(file))).toEqual([]);
+    expect(reached.files.filter((file) => under('tests', file))).toEqual([]);
+    // A glob is held where it lies under a path, or where it IS a path with a star, written as the source writes it.
+    expect(reached.globs.length).toBeGreaterThan(0);
+    expect(reached.globs.filter((glob) => !built(glob.split(STAR)[0]) && !pm.BUILT_FROM.includes(glob))).toEqual([]);
+  });
+  it('name with a star only files that stand in the tree', () => {
+    for (const path of pm.BUILT_FROM.filter(starred)) expect(execFileSync('git', ['ls-tree', '-r', '--name-only', 'HEAD', '--', path.slice(0, path.indexOf(STAR)).split('/')[0]], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, GIT_NO_LAZY_FETCH: '1' }, maxBuffer: MANY_BYTES }).split('\n').filter((file) => fitsStar(path, file)).length, path).toBeGreaterThan(0);
   });
 });
 
@@ -94,7 +163,8 @@ describe('the name of the tree the page is built from', () => {
     const named = pm.treeNamed(root);
     expect(named.name).toMatch(/^[0-9a-f]{40,64}$/);
     expect(Object.keys(named.of)).toEqual([...pm.BUILT_FROM]);
-    for (const path of pm.BUILT_FROM) expect(named.of[path]).toBe(git(root, 'rev-parse', `HEAD:${path}`));
+    for (const path of pm.BUILT_FROM.filter((one) => !starred(one))) expect(named.of[path]).toBe(git(root, 'rev-parse', `HEAD:${path}`));
+    for (const path of pm.BUILT_FROM.filter(starred)) expect(named.of[path], path).toMatch(/^[0-9a-f]{40,64}$/);
     expect(named.uncommitted).toEqual([]);
     expect(pm.treeNamed(root)).toEqual(named);
   });
@@ -117,6 +187,35 @@ describe('the name of the tree the page is built from', () => {
     expect(after.name).not.toBe(before.name);
     expect(Object.keys(after.of).filter((path) => after.of[path] !== before.of[path])).toEqual(['src']);
     expect(after.uncommitted).toEqual([]);
+  });
+  it('names a path with a star by the files that fit it: moved by a commit of one, by a new one, and by no file beside them', () => {
+    const paths = pm.BUILT_FROM.filter(starred);
+    expect(paths.length).toBeGreaterThan(0);
+    for (const path of paths) {
+      const root = tree();
+      const first = pm.treeNamed(root);
+      const moved = (now: Named, was: Named) => Object.keys(now.of).filter((one) => now.of[one] !== was.of[one]);
+      // A file beside the files that fit, in the same folder and in the folder over it: no name moves.
+      put(root, `${dirname(fileOf(path))}/beside.txt`, 'a file the star does not name\n');
+      put(root, `${dirname(dirname(fileOf(path)))}/beside.txt`, 'nor this\n');
+      commit(root, 'files beside');
+      expect(moved(pm.treeNamed(root), first), path).toEqual([]);
+      // The file that fits, changed: that path's name alone moves.
+      put(root, fileOf(path), `second of ${path}\n`);
+      commit(root, 'the file that fits');
+      const second = pm.treeNamed(root);
+      expect(moved(second, first), path).toEqual([path]);
+      // One more file that fits, under another name for the star: it moves again.
+      put(root, path.split(STAR).join('b'), `a second file of ${path}\n`);
+      commit(root, 'one more that fits');
+      const third = pm.treeNamed(root);
+      expect(moved(third, second), path).toEqual([path]);
+      expect(third.uncommitted).toEqual([]);
+      // And a change of it not committed is said by the path as it is written.
+      put(root, path.split(STAR).join('b'), 'changed and not committed\n');
+      put(root, `${dirname(fileOf(path))}/beside.txt`, 'changed too, and of no path\n');
+      expect(pm.treeNamed(root).uncommitted).toEqual([path]);
+    }
   });
   it('says plainly which paths hold changes not committed, a new file too, and keeps the committed name', () => {
     const root = tree();
