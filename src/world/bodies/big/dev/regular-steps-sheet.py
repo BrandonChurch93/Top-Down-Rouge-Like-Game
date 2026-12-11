@@ -40,6 +40,16 @@ def said(f):
     return (', ' + ' '.join(f['shown']).upper()) if f.get('shown') else ''
 
 
+def fitted(d, words, width, font):
+    """The label's font: the sheet's own, or the largest smaller one in which the words stay inside their cell (a
+    label with a status' word is longer than a cell of the narrow cut; it never runs under the next cell's)."""
+    size = int(font.size)
+    while size > 8 and d.textlength(words, font=font) > width:
+        size -= 1
+        font = ImageFont.load_default(size=size)
+    return font
+
+
 EVERY = {'walk': 6, 'tell': 6, 'strike': 2, 'recover': 4}   # the sheet's own: a cell every so many steps of a state
 WORDS = {'walk in': 'HIS WALK before the tell (the rules say no state of a card)', 'tell': 'THE TELL (the rules: `tell`; he stands)', 'strike': 'THE STRIKE: HIS RUN (the rules: `strike`)',
          'recover': 'THE RECOVERY (the rules: `recover`; he stands)', 'walk out': 'HIS WALK after the recovery'}
@@ -136,7 +146,8 @@ def main():
         for i, f in enumerate(cells):
             x = PAD + (i % per_row) * (cw + GAP)
             sheet.paste(cell(f), (x, y))
-            d.text((x + 2, y + ch + 1), f"{f['step']} {f['state'] or 'no card'}{said(f)}", font=small, fill=FAINT)
+            words = f"{f['step']} {f['state'] or 'no card'}{said(f)}"
+            d.text((x + 2, y + ch + 1), words, font=fitted(d, words, cw - 4, small), fill=FAINT)
             if i % per_row == per_row - 1 or i == len(cells) - 1:
                 y += ch + LABEL + GAP
     if close:
@@ -145,7 +156,8 @@ def main():
         for i, f in enumerate(close_cells):
             x = PAD + (i % per_close) * (cw * TIMES + GAP)
             sheet.paste(cell(f).resize((cw * TIMES, ch * TIMES), Image.NEAREST), (x, y))
-            d.text((x + 2, y + ch * TIMES + 1), f"{f['step']} {f['state']}{said(f)}", font=small, fill=FAINT)
+            words = f"{f['step']} {f['state']}{said(f)}"
+            d.text((x + 2, y + ch * TIMES + 1), words, font=fitted(d, words, cw * TIMES - 4, small), fill=FAINT)
             if i % per_close == per_close - 1 or i == len(close_cells) - 1:
                 y += ch * TIMES + LABEL + GAP
     what = f"{body_name}, {card_words} at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and {TIMES}00 percent, {main_words}"
