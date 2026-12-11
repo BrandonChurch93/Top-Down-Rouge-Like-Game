@@ -2,6 +2,201 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 6:30 AM (clock read) MT: LOT C OF THE KEEPER'S ROWS READ ON MAIN 567ee9a4 (TWELVE ROWS OF THE APP BUILDER; 44 TEST FILES RUN ALONE, 44 PASSED, 509 TESTS; ONE PAGE CHECK PASS): MET WHOLE 4, MET WITH A BOUND 2, MET IN PART 6, NONE WHOLE 0; THE PACKS' RESTORE ROW IS STILL NOT IN THE APP; pr86; THE LEDGER SINCE 6:06 AM
+
+### THE RULING AND THE ROW OF THIS STRETCH (STATED)
+
+- THE KEEPER, 6:08 AM: "your seat takes LOT C of the app builder's rows that no seat has read since the fifth landed, main 567ee9a466656a93f6da0c69238ac5473a6f54e5: O65, O68, O72, O73, O202, O207, O353, O355, O512, O539, O542, O573. Each row read whole in work/OWED.md (rev 294 under ed7771cd; the shas on old rows are of old mains, read the row for what it says); for each: the test of main that holds what the row asks, by name, run alone, single files, MET or NONE (pm184); a look on the page closes none. One mail when the twelve are read, a row a line, counts labeled. Lots A and B stand with floor reader 1 and the sample mapper. The 246 MB of my plain merge: not asked, no row."
+- THE LEAD, pr86, 6:20 AM: "LOT 1 READ: through and clean, 439 files passed, 1 skipped by itself, none failing; it goes into the status as your measure. YOUR RECORD fd11c148 is read. THE LOAD OF A LAND READ: its size and its length as you give them, and that by itself it adds nothing over what the check counts; the weight of the pages own pictures at the press, said apart by you as a count of what was made and not closed, is noted; no bound moved and no order from it today. YES to your ask: floor reader 4 removes /tmp/plan/OWED.live.md, that file alone (told to him in fr4x). THE ENEMIES BUILDERS FOUR CLASHES, settled without the landing builders word: the four picks are the landing builders to judge before that head counts for anything (lb154, en58). THE LOTS: every lot of the landing builders list has a rider by his word of 6:10 AM, so floor reader 1s free seat asks the keeper for rows and lays main by your road. Your LOT C for the keeper is yours without a word of mine. YOUR LOW MAILS OF 6:08 TO 6:14 AM ARE READ. Floor reader 5: your LEAVE THE STEP stands. The giants painter merges no main on his seat while he stands that close to the line; the landing builder lays his head (gp199, lb154). THE SOUND OWNERS FOUR OLDER COPY TREES: yes, ask him their weight; those that hold nothing unpushed and that his sweep does not ride may go by his own hand on your terms, his call which; no order from me while he stands over the line. The app builders merge and his step: read. ONE JOB OF THE ROAD FOR FLOOR READER 5 (fr5za): he fetches ONE file of the cards and chests builders b5278e68 and lays it over his merged head; his seat stood at 1,829 MB free at 6:08 AM by your reading; say the road to him if the plain one costs room. The pipeline builders ask for one merge of main under his carry add0ac07 is yours to answer on your own line."
+
+### MEASURED BY ME, 1: LOT C, HOW IT WAS READ AND RUN (6:08 to 6:26 AM)
+
+- THE ROWS: the keeper's head ed7771cd31437ed5134a486ca5636fa6b3e5cbab fetched by its full sha (free 11,340 to 11,338 MB); it differs from main in work/OWED.md alone (`git diff-tree -r --no-renames` under the no-fetch flag); the one blob cdb67ecd561b7bbabce279d76bf7388a746d2b0b fetched by its id in one fetch and written to `/tmp/k1-lotc/OWED.md` (6,120 lines, 14,156,354 B, md5 d6aa90e0d9c3b9fca6b711befc23890c; no checkout). The twelve rows stand on lines 2324, 2326, 2329, 2330, 2332, 2335, 2341, 2343, 2348, 2349, 2350, 2353 (4,827 to 11,153 B each); each READ whole.
+- THE TREE: dk-ra, detached at main 567ee9a466656a93f6da0c69238ac5473a6f54e5, status 0 lines before and after.
+- THE FILES: for each row the test files its own lines name, and those of main that name the row's number (`rg -l` over tests and src), and for O65 those of main that hold its other clauses, found by name and read by their heads: 44 test files (the two lists WHOLE below) and one page check.
+- THE RUNS: `npx vitest run <one file> --reporter=default`, one run a file, one after the other, nothing else running on the seat but my reading of files and my mails (the runner WHOLE below): 41 files 6:12:10 to about 6:20:30 AM, 3 files 6:20 to 6:21 AM. 44 files passed, 0 failed; 509 tests passed (470 and 39), 0 failed.
+- THE PAGE CHECK: `node tests/app/text-size-row-page-check.mjs --window=wide`: exit 0, 248 s, PASS (its last lines below). It found the dist older than its sources and BUILT IT ANEW first (`tools/browser.mjs` `ensureBuilt`): a whole build I had not meant, on a seat with 11,253 MB free and alone, so inside the line; the dist of dk-ra is main's own now (1,037 files, 162,328,406 B). Free after: 11,254 MB.
+- A SLIP OF MINE: I began the second run before I had copied the first run's table, and the runner empties its table at its start: the table of the 41 was lost. Their exit codes I read as they came (every line of the table passed before me in three readings: all 0); the counts are read again from the 41 kept prints (`/tmp/k1-lotc/results1-rebuilt.tsv`, below), so the seconds of the 41 are in no file.
+
+### LOT C, ROW BY ROW (mailed to the keeper 6:26 AM; READ means a search or a reading of the source, not a run; I close none)
+
+| Row | Verdict | The tests of main, run alone (passed) | NONE, or left |
+|---|---|---|---|
+| O65 | MET IN PART | tests/app/pressed-brought.test.ts 8 (the row's arrows pressed 29, 30, 48, 30 times in the four windows, 0 left out of the list's sight); tests/app/settings-rows.test.ts 15; tests/app/text-size-row-page-check.mjs wide PASS (4 places, both steps stay; the mouse, the wide window alone); tests/app/slider-drag.test.ts 8 (a finger carries 6, 8, 7, 5 sliders of the Settings end to end; the mouse carries none by that file's line); tests/app/road.test.ts 21 (the Settings from Pause, l.98); tests/app/settings-save-moments.test.ts 44; tests/app/settings-save-status.test.ts 14; tests/app/no-dead-control.test.ts 6; tests/app/save-wiring.test.ts 13 (Delete Save l.233). Beside, also green: tests/ui/binders/settings.test.ts 16, slider-toggle.test.ts 4, tests/app/open-settings-swap.test.ts 9 | NONE: the packs' restore row in the app (READ: `src/app/core.ts` calls `runStarts`, `runEnds`, `takeNotices` of the packs' pages alone; `settingsLayout`, `restoreRow`, `pressRestoreRow`, `leftSettings` are called by no file of src outside src/packs; the seam's side green: tests/packs/settings-row.test.ts 5, tests/ui/binders/settings-packs.test.ts 1). NONE: the Import's box on the page (O355) |
+| O68 | MET under Node; NONE for the page | tests/ui/sideways-lists.test.ts 4 (217 windows of 169 carried files lay a Scroll sideways: codex_armoury 22, codex_bestiary 116, evolve_fuse_choice 4, world_map 27, 27, 21; 1,548 controls come whole; 0 long rows name no width); tests/app/lists-both-ways.test.ts 3 | No row of the Store is among the rows the walk finds. That the page moves the Scroll: no file of main (tests/app/lists-finger-page-check.mjs is NOT a file of main) |
+| O72 | MET for tap, key and trigger; NONE for one thing | tests/ui/binders/g2-turn.test.ts 8; tests/ui/binders/loadout-road.test.ts 12; tests/app/turn-keys.test.ts 39 | NONE: the Loadout shows no turned figure (READ `src/ui/binders/loadout.ts` l.168: "NOT SHOWN: the turn") |
+| O73 | MET IN PART | tests/app/sound-lines.test.ts 7 (through the real core: 25,151 signals; 8 lines unsent, named, each with its why: app.bestiaryReveal, app.focusMove, app.newMark, app.purchase pack, app.readyMark, app.resultsLine won, app.screen ending, app.weaponRevealed); tests/app/sound-signals.test.ts 28; tests/app/sound-door.test.ts 12 (the door) | NONE: the door's `covered` is called by no file of src/app (READ: `src/app/game.ts` l.330 makes the door, l.1679 and l.1753 tap, l.2042 hidden, l.2052 settingsMoved); that the page calls the door at all is held by no test. `src/sound/cues.ts` is no file of main (READ). BESIDE, not judged: tests/sound/callers.test.ts 5 passed and its kept list tests/sound/owed-calls.json names 81 of 86 lines of the app as waiting on a call, where the real core leaves 8: the two readings do not agree; why: NOT READ |
+| O202 | MET | tests/app/sound-lines.test.ts l.328 (`unsent('app', what the real core sent)` equals the named list of 8, the chest's show's cues taken out as sent elsewhere; which test holds those: NOT READ); tests/sound/ends.test.ts 12 (82 lines of the app, 61 cues only the app fires) | |
+| O207 | MET | tests/ui/O207-held.test.ts 1 (blob 057af254, the blob the row names; 3,639 carried files, 137,537 items tell a part, 47,136 with a state; 882 files uncut, 24,367 elements each told); tests/ui/piece.test.ts 2 (124,366 items) | |
+| O353 | MET but for the leftover | tests/app/loan.test.ts 9; tests/app/flow.test.ts 25 | NONE: a ride resumed from a save after its reveal (no test of tests/app names it; tests/app/bought-save-ride.test.ts is NOT a file of main) |
+| O355 | MET IN PART | tests/app/no-dead-control.test.ts 6 (Export); tests/app/import-through-save.test.ts 25; tests/ui/binders/import_save.test.ts 17; tests/app/keys-kept.test.ts 14. Beside, green: tests/app/shut-asks-only.test.ts 9 | NONE: the page's half: `paste` of the core (`src/app/core.ts` l.277, l.2861) is called by no file of src (READ); tests/app/import-save-takes-a-code.test.ts and tests/app/import-road.test.ts are NOT files of main |
+| O512 | MET for the moments, the Skip, the tap anywhere, the sounds | tests/app/reveal.test.ts 8; tests/app/skip.test.ts 3; tests/app/reveal-flag.test.ts 7; tests/app/reveal-tap-anywhere.test.ts 16 (its one seam is a copy of the page's line, by its own head; READ `src/app/game.ts` l.1732, l.1780 `skipAnywhere`); the beam and the card sent (sound-lines l.320) | NONE: the vortex, the flash, the rays (a look); a reveal on a resume (no test of main names it; tests/app/resume-road.test.ts stands, NOT RUN) |
+| O539 | MET | tests/ui/compose-icon.test.ts 5 (4,294 mirrored parts laid of 4,294 asked; 12 carried files still name the seal's path, each asked by its part's name); tests/ui/paint-beside.test.ts 9; tests/ui/O539-held.test.ts 1 (156 files of the Stable, 195 mirrored parts told); tests/app/view-victory.test.ts 4 | Left as the row says: the mirror seen in a still, a look |
+| O542 | MET | tests/app/death-moment.test.ts 6; tests/app/since-end.test.ts 6 | Its left was O512's (a), met |
+| O573 | MET, one bound on the judge | tests/ui/O573-held.test.ts 1 (1,129 files; dimmed twice 0; by the painter's look 915, painted in the state 963, by the state's own picture 360); tests/ui/compose-icon.test.ts l.132 (856 parts told whole); tests/ui/paint-states.test.ts 13; tests/ui/chest-marker.test.ts 34 | THE BOUND: main's file is the tools builder's 791638a5 (`git log` of the path: that one commit), which he named blind to one fault (rev 275, STATED); his cure 79d86f6b821844ac9f138d408bc736d79b1cefe5 is not under main (READ at GitHub: diverged, 155 ahead, 1,513 behind) |
+
+COUNTS: MET whole 4 (O202, O207, O539, O542); MET with a bound or a look left 2 (O512, O573); MET IN PART with a clause NONE 6 (O65, O68, O72, O73, O353, O355); NONE whole 0. NOT RUN: the whole list, the page check in the three other windows, any ride.
+
+### THE LEDGER SINCE 6:06 AM (STATED by each seat unless marked)
+
+- MY SEAT (MEASURED): free 11,340 at 6:06; 11,320 after the keeper's head and the 14 MB file; 11,253 before the page check; 11,254 at 6:25 AM. What my cut leaves out, MEASURED by `git ls-files -t` for the landing builder's question of 6:10 AM (floor reader 2's lot had 2 red files and the contract builder's 32 for want of left-out folders reached through a helper): assets-src 12,336 of 13,798 files left out (every file that is not a .json), references 19,382 of 19,651 (all but references/kit, 268, and references/approved/MANIFEST.sha256), research 34,733 of 34,760, prompts 8 of 8; whole: bots 29, public 436, src 5,348, tests 3,710, pipeline 1,276, tools 87, kit 75, parts 5, config 1, game-plan 81, judged 18, replays 7, review 3, work 228, out 3, the 14 root files. Which of my 440 reach a left-out path through a helper: NOT READ; he rides 525 such files of the six lots on his whole seat.
+- FLOOR READER 5: pushed, read back: agent/floor_reader_5-lands 6e1b1e9fa68260f021b7dbcf82007881ef699a2f (his merge commit a101e4ce890b09a08e7e2a6cd5438052de1d07be of 774230df and main, and one test commit); fetch 6 s, merge 6 s, push 3 s; free 1,837 to 1,829 MB; loose files the packs hold 604 (all his loose files 49 MB). THE STEP: he stopped at term (0) by himself: one local branch j2b-keep-a b1667548e20b3703db331d367c897edc382da251 is not on origin and is kept so on purpose. MY WORD: LEAVE THE STEP (pr85 (c)); the lead: "your LEAVE THE STEP stands". THE ONE FILE of the lead's fr5za: by my road (A), no git: `gh api -H 'Accept: application/vnd.github.raw' .../contents/tests/lands/la8/judicator-ride.test.ts?ref=b5278e683dcbbe48aaed37a31adf9c2e96071f08`, 17,459 B, proved by `git hash-object` = aea9c546045de13da47680a421a53450c993e361; 1,829 to 1,828 MB. 6:28 AM: he asked my word before a fetch (1,827 MB free): the lords builder's 1adbcc80a3785001ae795931338950c54b814a34 under his next head by one merge, for the landing builder. READ by me at GitHub: 13 over main, 0 behind, 14 paths (7 added, 7 changed; tests/lands/la5 and tests/sim/boss/lords), his head 62 over main, the base main itself. MY WORD, 6:29 AM: YES, seven terms: the ride ended; a stop under 1,700 MB; the fetch of commits and trees by the full sha; the three sides of the paths proved by `git cat-file --batch-check` under the no-fetch flag; the lacking ids in one fetch; the merge under the flag with `--no-stat`; the figures to me; no step on the loose files after. His figures: not come.
+- THE APP BUILDER: main under his line: fad39a94fe6907e956c993d96550571972f998f9 on agent/screens-t64-slot, pushed, read back; 48 lacking blobs by id first, the merge named none; free 2,298, 2,296, 2,211, 2,207 MB; the step on the five terms: 4,787 to 0, 40 MB back, 2,247 MB. His cure of the first press: the full sha comes when its head is gated.
+- THE SOUND OWNER: main laid by the road into a hard-linked copy tree /tmp/wt7 (the keeper's row O3107): 2,046, 2,044 after the fetch, 1,942 after 1,131 lacking blobs in one fetch, 1,789 after the laying; 21,932 files proved by hash; loose files the packs hold 1,533. His four older copies on the lead's terms: give-back wt2 0, wt3 342, wt5 507, wt6 23 MB; wt5 proved equal to a pushed tree (10,144 files) and removed by his hand: 1,757 to 2,265; wt3 and wt6 left; 2,293 MB at 6:25 AM. His sweep rides named files alone; he takes 1,600 as its stop.
+- THE GIANTS PAINTER: own rides 1,891 to 1,729; two stills dropped on gp199: 1,743; twelve stills more, about 64 MB, to about 1,679; stops under 1,600; pushed aaa2316e974881ed1a96dd2720b4ffa312607b83. By pr86 he merges no main there; the landing builder lays his head. 6:29 AM: three runs of his still.mjs, one ended with 1 and wrote no still (no cause named), 21 stills; 1,743 to 1,656 MB; he rides no more there; pushed d360bfcea6aaca4c60f8c32659e51b02e3fa80b3; his stamp of 6:26 AM was written about 6:23 on a clock read at 6:22, set right by him; the dropping of the stills and an older page pack (about 230 MB) he asked of the lead; passed to the lead 6:30 AM.
+- THE BOSS BUILDER: one change of branch in his one tree under the no-fetch flag, blobs proved first (1,512 paths differ, 287 lack, all pictures his tree leaves out): drew nothing; 3,202 to 3,185 MB.
+- FLOOR READER 2: asked my word for a merge of main under his scratch/dry-sixth 2f7225d9 (the lead's fr2aw; 7,619 MB free; base f762e659; 52 paths both sides): YES, six terms, the merge under the no-fetch flag with `--no-stat`, the base's side of the 52 proved first. His closing mail: not come.
+- FLOOR READER 4: the lead's YES for /tmp/plan/OWED.live.md, that file alone (his fr4x).
+- STILL OPEN: the data's builder's closing mail (my word since 5:58 AM); the kit builder's; floor reader 2's; the app builder's sha for the first press; screens helper 2's push.
+
+### MY SLIPS OF THIS STRETCH
+
+- The first run's table overwritten (above). The unmeant whole build (above). No stamp typed ahead of the clock in this stretch: each was read first.
+
+### THE RUNNER, WHOLE (`/tmp/k1-lotc/run.sh`, md5 fb59974c76cc5053e004b279708ad666)
+
+```bash
+#!/bin/bash
+# K1 LOT C: each file of files.txt alone, one vitest run per file, on dk-ra at main 567ee9a4.
+cd /home/user/workspace/dk-ra || exit 9
+: > /tmp/k1-lotc/results.tsv
+while read -r f; do
+  [ -z "$f" ] && continue
+  n=$(echo "$f" | tr '/' '_')
+  [ -f "$f" ] || { printf '%s\tNOFILE\t0\t-\t-\n' "$f" >> /tmp/k1-lotc/results.tsv; continue; }
+  s=$(date +%s.%N)
+  npx vitest run "$f" --reporter=default > /tmp/k1-lotc/runs/$n.out 2>&1
+  x=$?
+  e=$(date +%s.%N)
+  tf=$(sed 's/\x1b\[[0-9;]*m//g' /tmp/k1-lotc/runs/$n.out | grep -E '^\s*Test Files' | tail -1 | sed 's/^ *//')
+  tt=$(sed 's/\x1b\[[0-9;]*m//g' /tmp/k1-lotc/runs/$n.out | grep -E '^\s*Tests ' | tail -1 | sed 's/^ *//')
+  printf '%s\t%s\t%.1f\t%s\t%s\n' "$f" "$x" "$(echo "$e - $s" | bc)" "$tf" "$tt" >> /tmp/k1-lotc/results.tsv
+done < "${1:-/tmp/k1-lotc/files.txt}"
+echo DONE >> /tmp/k1-lotc/results.tsv
+```
+
+### THE FIRST LIST, 41 FILES (`/tmp/k1-lotc/files.txt`, md5 ecae4463b002a192dcad261e06db5881)
+
+```text
+tests/app/pressed-brought.test.ts
+tests/app/settings-rows.test.ts
+tests/app/slider-drag.test.ts
+tests/ui/binders/slider-toggle.test.ts
+tests/ui/binders/settings.test.ts
+tests/ui/binders/settings-packs.test.ts
+tests/app/settings-save-moments.test.ts
+tests/app/settings-save-status.test.ts
+tests/app/open-settings-swap.test.ts
+tests/app/no-dead-control.test.ts
+tests/ui/sideways-lists.test.ts
+tests/app/lists-both-ways.test.ts
+tests/ui/binders/g2-turn.test.ts
+tests/ui/binders/loadout-road.test.ts
+tests/app/turn-keys.test.ts
+tests/app/sound-door.test.ts
+tests/app/sound-lines.test.ts
+tests/app/sound-signals.test.ts
+tests/sound/callers.test.ts
+tests/sound/ends.test.ts
+tests/ui/piece.test.ts
+tests/ui/O207-held.test.ts
+tests/app/loan.test.ts
+tests/app/flow.test.ts
+tests/app/import-through-save.test.ts
+tests/app/keys-kept.test.ts
+tests/app/shut-asks-only.test.ts
+tests/ui/binders/import_save.test.ts
+tests/app/reveal.test.ts
+tests/app/skip.test.ts
+tests/app/reveal-flag.test.ts
+tests/app/reveal-tap-anywhere.test.ts
+tests/ui/compose-icon.test.ts
+tests/ui/paint-beside.test.ts
+tests/ui/O539-held.test.ts
+tests/app/view-victory.test.ts
+tests/app/death-moment.test.ts
+tests/app/since-end.test.ts
+tests/ui/O573-held.test.ts
+tests/ui/paint-states.test.ts
+tests/ui/chest-marker.test.ts
+```
+
+### THE SECOND LIST, 3 FILES (`/tmp/k1-lotc/files2.txt`, md5 ebe19488a434c8ec5de0b56c4c3e0335)
+
+```text
+tests/app/road.test.ts
+tests/packs/settings-row.test.ts
+tests/app/save-wiring.test.ts
+```
+
+### THE FIRST RUN'S COUNTS, READ AGAIN FROM THE 41 KEPT PRINTS (file, files line, tests line, count of the word FAIL) (`/tmp/k1-lotc/results1-rebuilt.tsv`, md5 6ae7e86982cbda1a11fb67625eedb482)
+
+```text
+tests/app/pressed-brought.test.ts	Test Files  1 passed (1)	Tests  8 passed (8)	fail-words=0
+tests/app/settings-rows.test.ts	Test Files  1 passed (1)	Tests  15 passed (15)	fail-words=0
+tests/app/slider-drag.test.ts	Test Files  1 passed (1)	Tests  8 passed (8)	fail-words=0
+tests/ui/binders/slider-toggle.test.ts	Test Files  1 passed (1)	Tests  4 passed (4)	fail-words=0
+tests/ui/binders/settings.test.ts	Test Files  1 passed (1)	Tests  16 passed (16)	fail-words=0
+tests/ui/binders/settings-packs.test.ts	Test Files  1 passed (1)	Tests  1 passed (1)	fail-words=0
+tests/app/settings-save-moments.test.ts	Test Files  1 passed (1)	Tests  44 passed (44)	fail-words=0
+tests/app/settings-save-status.test.ts	Test Files  1 passed (1)	Tests  14 passed (14)	fail-words=0
+tests/app/open-settings-swap.test.ts	Test Files  1 passed (1)	Tests  9 passed (9)	fail-words=0
+tests/app/no-dead-control.test.ts	Test Files  1 passed (1)	Tests  6 passed (6)	fail-words=0
+tests/ui/sideways-lists.test.ts	Test Files  1 passed (1)	Tests  4 passed (4)	fail-words=0
+tests/app/lists-both-ways.test.ts	Test Files  1 passed (1)	Tests  3 passed (3)	fail-words=0
+tests/ui/binders/g2-turn.test.ts	Test Files  1 passed (1)	Tests  8 passed (8)	fail-words=0
+tests/ui/binders/loadout-road.test.ts	Test Files  1 passed (1)	Tests  12 passed (12)	fail-words=0
+tests/app/turn-keys.test.ts	Test Files  1 passed (1)	Tests  39 passed (39)	fail-words=0
+tests/app/sound-door.test.ts	Test Files  1 passed (1)	Tests  12 passed (12)	fail-words=0
+tests/app/sound-lines.test.ts	Test Files  1 passed (1)	Tests  7 passed (7)	fail-words=0
+tests/app/sound-signals.test.ts	Test Files  1 passed (1)	Tests  28 passed (28)	fail-words=0
+tests/sound/callers.test.ts	Test Files  1 passed (1)	Tests  5 passed (5)	fail-words=1
+tests/sound/ends.test.ts	Test Files  1 passed (1)	Tests  12 passed (12)	fail-words=0
+tests/ui/piece.test.ts	Test Files  1 passed (1)	Tests  2 passed (2)	fail-words=0
+tests/ui/O207-held.test.ts	Test Files  1 passed (1)	Tests  1 passed (1)	fail-words=0
+tests/app/loan.test.ts	Test Files  1 passed (1)	Tests  9 passed (9)	fail-words=0
+tests/app/flow.test.ts	Test Files  1 passed (1)	Tests  25 passed (25)	fail-words=0
+tests/app/import-through-save.test.ts	Test Files  1 passed (1)	Tests  25 passed (25)	fail-words=0
+tests/app/keys-kept.test.ts	Test Files  1 passed (1)	Tests  14 passed (14)	fail-words=0
+tests/app/shut-asks-only.test.ts	Test Files  1 passed (1)	Tests  9 passed (9)	fail-words=0
+tests/ui/binders/import_save.test.ts	Test Files  1 passed (1)	Tests  17 passed (17)	fail-words=0
+tests/app/reveal.test.ts	Test Files  1 passed (1)	Tests  8 passed (8)	fail-words=0
+tests/app/skip.test.ts	Test Files  1 passed (1)	Tests  3 passed (3)	fail-words=0
+tests/app/reveal-flag.test.ts	Test Files  1 passed (1)	Tests  7 passed (7)	fail-words=0
+tests/app/reveal-tap-anywhere.test.ts	Test Files  1 passed (1)	Tests  16 passed (16)	fail-words=0
+tests/ui/compose-icon.test.ts	Test Files  1 passed (1)	Tests  5 passed (5)	fail-words=0
+tests/ui/paint-beside.test.ts	Test Files  1 passed (1)	Tests  9 passed (9)	fail-words=0
+tests/ui/O539-held.test.ts	Test Files  1 passed (1)	Tests  1 passed (1)	fail-words=0
+tests/app/view-victory.test.ts	Test Files  1 passed (1)	Tests  4 passed (4)	fail-words=0
+tests/app/death-moment.test.ts	Test Files  1 passed (1)	Tests  6 passed (6)	fail-words=0
+tests/app/since-end.test.ts	Test Files  1 passed (1)	Tests  6 passed (6)	fail-words=0
+tests/ui/O573-held.test.ts	Test Files  1 passed (1)	Tests  1 passed (1)	fail-words=0
+tests/ui/paint-states.test.ts	Test Files  1 passed (1)	Tests  13 passed (13)	fail-words=0
+tests/ui/chest-marker.test.ts	Test Files  1 passed (1)	Tests  34 passed (34)	fail-words=0
+```
+
+### THE SECOND RUN'S TABLE (file, exit code, seconds, files line, tests line) (`/tmp/k1-lotc/results2.tsv`, md5 ea67b4136d15d4066a09852dc6358dff)
+
+```text
+tests/app/road.test.ts	0	5.9	Test Files  1 passed (1)	Tests  21 passed (21)
+tests/packs/settings-row.test.ts	0	3.3	Test Files  1 passed (1)	Tests  5 passed (5)
+tests/app/save-wiring.test.ts	0	7.5	Test Files  1 passed (1)	Tests  13 passed (13)
+DONE
+```
+
+### THE PAGE CHECK'S LAST LINES (`/tmp/k1-lotc/page-check-tail.txt`, md5 24e5f076267bf22581a810edc5847833)
+
+```text
+text-size-row: PASS  wide: REACHED: the wheel brought the row's arrow to where it takes a press at 4 places of its list (the list's end 218 of 218; the first size 100)
+text-size-row: PASS  wide: STEPPED: every click on the arrow stepped the size to a larger one (4 places, 4 with a second click)
+text-size-row: PASS  wide: STAYS, THE FIRST STEP: after the click both arrows of the row take a press at 4 of 4 places
+text-size-row: PASS  wide: STAYS, THE NEXT STEP: after a second click the row's less arrow takes a press at 4 of 4 places a second click was made from
+text-size-row: NOTE  wide: after the first click the arrow clicked still stood under the pointer at 1 of 4 places (held by no line)
+text-size-row: NOTE  wide: the places clicked from, the list's place then and after the first click: 48>151.5 193>193 217>217 218>218
+text-size-row: PASS  wide: the page threw nothing
+text-size-row: PASS
+```
+
 ## Dec 11, 2026, 6:06 AM (clock read) MT: THE FIFTH IS ON MAIN (pr82): LOT 1 OF 6 OF MAIN'S TEST LIST IS GREEN ON MY SEAT (439 FILES PASSED, 0 RED); THE MOMENT OF A LAND'S LOAD IS 64.1 MB FOR UNDER A SECOND AND ADDS NOTHING OVER THE CHECK'S COUNT (pr84 (4)); THE LEDGER OF THE SEATS AS MAIN LANDS ON THEM, THE ROAD FOR LAYING MAIN AND THE CAUSE OF THE DEAR FETCH (pr84, pr85)
 
 ### THE RULINGS OF THIS STRETCH (STATED by the lead)
