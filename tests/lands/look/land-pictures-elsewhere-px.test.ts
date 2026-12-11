@@ -16,8 +16,15 @@
 // Text size, where it lays one thing; where it lays NOTHING for the element (said per screen and name in the
 // print: that is "only named in a layout" on this tree) the box is the file's own, its width and height times
 // the window's px for each point. That the two are one where both are had is held below.
-// THE FILE IT READS. On this tree NONE: the composer lays a plain plate for a picture and tells no file of it
-// (src/ui/compose.ts l.4, "a picture is a plain plate"; held below: no thing laid for a place bears an `art`).
+// THE FILE IT READS. Over main NONE: the composer laid a plain plate for a picture and told no file of it
+// (src/ui/compose.ts, "a picture is a plain plate"), and this file held that no thing laid for a place bore an
+// `art`. MENDED (Dec 10, 2026, 5:53 PM MT, the keeper of the look sample, in his own file, at the join the
+// lead's sm52 ordered: the scaffold's builder's 137d0104 under this line): over the app's builder's line the
+// rule of addresses (src/ui/menu-pictures.ts, asked by src/ui/item-art.ts `artLaid`) tells a file for some of
+// these places, so "no file of any" is no longer true and is no longer held. HELD in its stead: where a thing
+// laid for a place bears an `art`, its address is the site's own picture of the land that place shows (the row
+// `picture.<code>` read below) and that file lies under public/; and one place at least bears one. How many
+// bear a file, on which screens and which files, is printed, not held.
 // The file the LAYOUT names is the composing's own cache (`art/cache/<code>[_<width>].webp`), which is not on
 // the site: its px are UNKNOWN to this tree but the width its name marks. THE PICTURE OF A LAND THE SITE HOLDS
 // is the row `picture.<code>`, looked for in the menus' pack and then in the kit's committed register, as the
@@ -35,7 +42,7 @@
 //
 // WHAT IS HELD (green; no threshold and no expected fail: the row asks figures): the places lie in the row's
 // five screens and no other; each screen holds one in every family at every Text size its files hold; for each
-// the composer lays one plain thing or nothing, never a file; a laid box is the file's box; a marked crop lies
+// the composer lays one plain thing or nothing, and a file it tells is the site's picture of the place's land; a laid box is the file's box; a marked crop lies
 // in the middle across; every figure is finite. WHAT IS NOT HELD: the look; the built page and its painter;
 // whether the app's road reaches a screen on this tree (a binder of each stands in src/ui/binders, printed);
 // what the page will read there when a painting is cut (the World Map's and the Mount won's are not the kit's
@@ -83,6 +90,8 @@ const CACHED = 'art/cache/';
 const MARK = /_(\d+)\.\w+$/;
 /** What every name of a foe's or a land's tile ends with, the name before it changing from file to file. */
 const TAILS = [' picture painting', ' painting picture'];
+/** Where the site's files lie from the repo's root: an address the composer tells is a path under it. */
+const SITE = 'public/';
 const PICTURES_AT = 'public/assets/pictures/';
 const KIT_AT = 'public/assets/ui/';
 const NAMED = 'picture.';
@@ -106,7 +115,8 @@ const LANDS: string[] = levels.flatMap((land) => (land.code !== undefined ? [lan
 
 interface Place { screen: string; name: string; family: Family; text: number; el: string; kind: string; picture: string; mark: number | null; fit: string; crop: number[] | null; width: number; height: number; laid: boolean; cut: boolean }
 interface Held { land: string; from: string; file: string; width: number; height: number }
-interface Read { places: Place[]; held: Held[]; lacking: string[]; lost: string[]; apart: string[]; files: string[] }
+interface Borne { at: string; screen: string; land: string; address: string }
+interface Read { places: Place[]; held: Held[]; lacking: string[]; lost: string[]; apart: string[]; files: Borne[] }
 
 /** What the composer lays for one element alone: the items of the file that are not there with that element taken out. */
 function laidFor(file: LayoutFile, name: string): Item[] {
@@ -129,7 +139,8 @@ let made: Read | null = null;
 function read(): Read {
   if (made !== null) return made;
   const places: Place[] = [];
-  const [lost, apart, files]: [string[], string[], string[]] = [[], [], []];
+  const [lost, apart]: [string[], string[]] = [[], []];
+  const files: Borne[] = [];
   const ofALand = (el: LayoutElement): boolean => el.picture !== undefined && el.picture.startsWith(CACHED) && LANDS.some((land) => el.picture!.slice(CACHED.length).startsWith(land));
   for (const held of screenFolders().flatMap((folder) => layoutsOf(folder))) {
     if (!Array.isArray(held.file.elements)) continue;
@@ -144,7 +155,7 @@ function read(): Read {
       const plate = laid[NONE];
       if (laid.length > ONE || (plate !== undefined && plate.kind === 'text')) { lost.push(`${at}: ${laid.length} things are laid`); continue; }
       if (plate !== undefined) {
-        if (plate.art !== undefined) files.push(`${at}: ${plate.art.address}`);
+        if (plate.art !== undefined) files.push({ at, screen: held.screen, land: LANDS.find((land) => el.picture!.slice(CACHED.length).startsWith(land))!, address: plate.art.address });
         if (Math.abs(plate.rect.width - own.width) > HAIR || Math.abs(plate.rect.height - own.height) > HAIR) apart.push(`${at}: laid ${plate.rect.width} x ${plate.rect.height}, the file's ${own.width} x ${own.height}`);
       }
       const box = plate !== undefined ? plate.rect : own;
@@ -199,9 +210,11 @@ describe(`${ROW}: a land's picture where a carried file names it and it is not t
     }
   }, WALK_MS);
 
-  it('the composer lays one plain thing or nothing for each and tells no file of any; a laid box is the file\'s own box in the window\'s px; a crop whose picture bears a mark lies in the middle across', () => {
+  it('the composer lays one plain thing or nothing for each; a file it tells for one is the site\'s picture of the land that place shows, and it tells one somewhere; a laid box is the file\'s own box in the window\'s px; a crop whose picture bears a mark lies in the middle across', () => {
     const r = read();
-    expect(r.files).toEqual([]);
+    const astray = r.files.filter((b) => { const h = r.held.find((one) => one.land === b.land); return h === undefined || h.file !== `${SITE}${b.address}` || !existsSync(here(h.file)); });
+    expect(astray.map((b) => `${b.at}: ${b.address}`)).toEqual([]);
+    expect(r.files.length).toBeGreaterThan(NONE);
     expect(r.apart).toEqual([]);
     const marked = r.places.filter((p) => p.crop !== null && p.mark !== null);
     expect(marked.length).toBeGreaterThan(NONE);
@@ -214,7 +227,7 @@ describe(`${ROW}: a land's picture where a carried file names it and it is not t
     for (const h of r.held) { const key = `${h.width} x ${h.height}`; sizes.set(key, [...(sizes.get(key) ?? []), h]); }
     const lines: string[] = [
       `the pictures of the lands this tree holds: ${[...sizes].map(([key, hs]) => `${hs.map((h) => h.land).join(', ')} at ${key} px (${told(hs.map((h) => h.from))}: ${hs[NONE]!.file}${hs.length > ONE ? ` to ${hs[hs.length - ONE]!.file}` : ''})`).join('; ')}; lands with no row here: ${r.lacking.length === NONE ? 'none' : r.lacking.join(', ')}`,
-      `the file a place reads on this tree: none (${r.files.length} things laid bear a file); the layouts name ${told(r.places.map((p) => p.picture.slice(CACHED.length).replace(LANDS.find((land) => p.picture.slice(CACHED.length).startsWith(land))!, '<land>')))} of ${CACHED} (the composing's cache, not on the site; px UNKNOWN but the width so marked)`,
+      `the file a place reads on this tree: the thing laid bears a file in ${r.files.length} of the ${r.places.length} places${r.files.length === NONE ? '' : ` (${[...new Set(r.files.map((b) => b.screen))].map((screen) => `${screen} ${r.files.filter((b) => b.screen === screen).length}`).join(', ')}: ${told(r.files.map((b) => b.address))}, of ${SITE})`}, the others none; the layouts name ${told(r.places.map((p) => p.picture.slice(CACHED.length).replace(LANDS.find((land) => p.picture.slice(CACHED.length).startsWith(land))!, '<land>')))} of ${CACHED} (the composing's cache, not on the site; px UNKNOWN but the width so marked)`,
     ];
     const over = new Map<string, number>();
     for (const screen of SCREENS) {
