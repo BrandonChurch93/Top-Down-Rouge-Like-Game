@@ -42,6 +42,50 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 225, 9:20 PM MT, Dec 10: ROW O2830 CURED UNDER FLOOR READER 3'S TEST; THE GUST'S ROOM (a test file after the sweep of gust.ts); ONE MERGE OF MAIN caf5e0f3
+
+WHAT STANDS, in the order of the commits:
+1. One merge of main caf5e0f39584 (0d8650f360), never a rebase, never force (mp169). Main stood 727 commits over my head's last merge.
+2. Floor reader 3's failing test, his commit eae6ad60 picked unchanged as 0c9d4c709c: one new file, `tests/world/marks/fissure-no-room-askew.test.ts` (7 tests).
+3. The cure of O2830: `src/world/marks/fissure.ts`, the bend's guard, one condition and its comment. With no room across the crack is one straight line; no triangle is laid at a bend, on a level lane and on a lane askew alike.
+4. `tests/world/marks/gust-room.test.ts`, 13 tests, mine, after the sweep of gust.ts. No file of src changes for it (mp168: tests alone).
+
+MEASURED:
+- O2830 before the cure, on the merged tree: fr3's file 5 passed, 2 failed (as he measured on main). After: 7 passed; fissure.test.ts 13 passed; fissure-room.test.ts 32 passed.
+- The sweep of gust.ts: 741 changed copies. First pass: 496 fail, 19 past the limit, 226 pass. Second pass (the slow tests): 44 fail, 3 past the limit, 179 pass every test; 49 of the 179 in the tell alone. The new file: 34 of the 179 fail it; 145 pass it. Lists: `out/work/marks/a32/gust-judged.txt` (179 lines), `gust-shown.txt`, `gust-hkill-1.jsonl`, `gust-hkill-2.jsonl` (not committed).
+- The chain on the merged tree (`out/work/marks/a32/chk/`): tsc 0; THE LIST 285 files, 4,822 tests passed, 442.15 s, exit 0 (the 282 of MARKS 224 and three new: fr3's file, gust-room, and main's slabs-names.test.ts in my folder); skips PASS, 153 rows; build 0, dist removed.
+- Disk: 7,389 MB free before the merge, 7,130 MB after; `.git` 3,603 MB before, 3,838 MB after; `git prune-packed` after the fetch and after the merge; neither gc nor repack.
+
+STATED (my own read of each line, not measured further): of the 145 copies that still pass, 60 lay the same picture, 23 differ only where two exact figures meet, 22 lay another picture of the same kind (another grain, a mirrored way, another order), 40 are not met with the kit's one card (a narrower sparing or a thinner asking of how far apart the litter lies; the reach of a kit with no gust). The reasons stand in the head of the test file.
+
+UNKNOWN: whether a lane of the game has no room across (the row was named "on nothing"); whether the 40 hold for a second card of a gust.
+
+PICKS:
+- PICK 179: the bend's guard asks `across` and not a hair on the turn. Reason: the bend is the crack's own, laid in the lane's frame; with no room across the code itself lays every place on the middle line; a hair on the turn would need a new number and would also hide the corner of a true slight bend. It is fr3's scratch cure, read by me and held. To undo: take the one condition out.
+- PICK 180: the test's NEAR is 0.8, not 0.9. Reason: at 0.9 the row leaned on the grain (about 1 grain in 10 fails it though the painter is right); two copies with another grain failed it and showed this. At 0.8 it is about 1 in 256 (flecks) and 1 in 4,096 (turns), reckoned, not measured. To undo: the one figure.
+- PICK 181: fr3's commit is picked, not merged. Reason: my head stands over main by one merge of main alone; his file keeps his name and his words. To undo: nothing to undo.
+- PICK 182: two rows of gust-room.test.ts fail no copy (the paler hearts in the settle; the straw followed in the strike) and stay. Reason: they are the words' own rows and cost under half a second. To undo: drop the two.
+
+MY OWN FAULTS:
+- NEAR stood at 0.9 in the first writing: a row that could fail a right painter. Found by the second ask, cured before the commit.
+- I removed one scratch file of my own by hand in shadow s6 (a three-line test that printed the card's figures).
+- The second tree join-t65 was made without asking the prober first; his rule of 7:00 PM reached me by his mail of 8:35 PM. Next time I ask.
+- The hour's line was due at about 8:27 PM and stands; this block is the next.
+
+LOOKED AT / NOT: no picture was made or looked at. The triangles had no breadth and showed nothing; no still of a lane with no room across exists. The tell's litter was not looked at as a picture for the new rows; they ask figures.
+
+OWED, named to the keeper:
+- O2830: CURED on this head, under fr3's test.
+- NEW, mine, waits on a landing: `tests/world/marks/boss-row-rides.json` names the ride judged/la1-5-none-seed-20261202-wide.json by its sha256 and its fights' ticks; the capture builder's mail of 8:52 PM says that ride is stored anew in 6b3b0834 on agent/capture-e (it now ends at step 19,321 where it was a clear at step 44,514). When that lands on a main, my file is read anew. NOT RUN by me on that head.
+- O2707: as ruled, after the sweep.
+
+MAILS READ: landing builder 7:41 and 7:44 PM (the lot; answered 8:27 PM); prober 8:35 PM (the second tree: it goes by `git worktree remove` when its job has ended, all pushed, the machine quiet, df before and after mailed to him); capture builder 8:52 PM; floor reader 3, 8:59 and 9:00 PM (answered 9:02 PM).
+
+THE SWEEP: stopped at 9:09 PM for the merge and the chain (status.ts first pass 706 of 850; wall-cut.ts second pass 15). The shadows are laid true from the merged tree before it rides again. gust.ts is done by this block.
+
+NEXT, by my own order: the sweep on (wall-cut.ts second pass and its judging; status, sweep, shapes, edge-ends, hole, edge-fade, paint; trail.ts), then O2707 with floor reader 2's test first.
+
+
 ## JOURNAL, 8:27 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
 
 THE LANDING BUILDER'S LOT (his order of 7:41 PM, his YES of 7:44 PM to PICK 178): shard 5 of 7 on the join afdbda1a85a53b47ba82e147de19854bdfb04c4f, in the worktree `/home/user/workspace/join-t65` with my clone's sparse cut.
