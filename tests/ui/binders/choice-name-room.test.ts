@@ -64,8 +64,8 @@ beforeAll(async () => {
 
 /** The cards a look shows, each with the card of the carried file it was made of (the same place of the file). */
 function cardsOf(look: Look): { card: LayoutElement; was: LayoutElement }[] {
-  const was = look.carried.filter(isCard);
-  return look.bound.filter(isCard).map((card, i) => ({ card, was: was[i]! })).filter(({ card }) => card.hidden !== true);
+  const was = [...each(look.carried)].filter(isCard);
+  return [...each(look.bound)].filter(isCard).map((card, i) => ({ card, was: was[i]! })).filter(({ card }) => card.hidden !== true);
 }
 /** The first thing the file lays under its cards: the least top of what begins at their lowest foot or under it, and meets one of them across. */
 function floorOf(carried: LayoutElement[]): number {
