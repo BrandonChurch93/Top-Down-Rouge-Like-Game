@@ -31,7 +31,7 @@ line that throws, imports or logs, in a comment, or inside a string; index.ts (t
 
 TALLY, sweeps 8 to 45: 983 changes, 856 caught, 1 did not end, 126 stood: 58 held, 63 change nothing, 5 named
 and not held; beside them 2 made by hand, held. 1,239 rows in the tool's files (the cut one of sweep 5 among
-them; the first seven sweeps are in the records below ELITES 100 and not in this tally).
+them; the first seven sweeps are in ELITES 83 to 90 and not in this tally).
 
 A SECOND SET, MY PICK (el32, "a sweep of small changes over your own src against its fast tests"; el41, "go
 on"): twenty more operators, none a change of the first set: "/" to "*"; " + 1" and " - 1" dropped; "+=" and
