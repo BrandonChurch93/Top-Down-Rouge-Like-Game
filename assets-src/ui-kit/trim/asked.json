@@ -3262,10 +3262,10 @@
         440,
         440
       ],
-      "scale": 0.32727272727272727,
+      "scale": 0.7931818181818182,
       "widest": {
         "window": "3840 x 2160",
-        "layout": "fusion/fusion_m4_computer",
+        "layout": "pause/pause_key_caps_computer_t150",
         "how": "composed"
       },
       "by": "the longer side of a whole picture",
@@ -3276,7 +3276,7 @@
         ],
         [
           440,
-          144
+          349
         ]
       ],
       "y": [
@@ -3286,12 +3286,12 @@
         ],
         [
           440,
-          144
+          349
         ]
       ],
       "size": [
-        144,
-        144
+        349,
+        349
       ],
       "rows": {
         "slot.hud.final": {}
