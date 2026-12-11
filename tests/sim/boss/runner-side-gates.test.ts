@@ -105,18 +105,21 @@ function rideAt(level: LevelId, knightOf: (bounds: { y0: number | null; y1: numb
   const ring = fight!.ring!;
   const at = { x: state.rider.pos.x, y: state.rider.pos.y };
   const middle = { x: ring.x, y: ring.y };
+  const bodyR = state.enemies.find((e) => e.id === fight!.enemyId)!.radius;
   // Its time runs out (l.542): the role's own count, set to the card's length on every tick until it turns.
+  // A Runner that stands at the gate it turns for is through it on the same tick (`gone`): the ring's list
+  // and the role's gate are read as that tick leaves them.
   const out = ticksOf(data.number('runner.escape_s'));
-  for (; steps < cap && state.run.end === null && state.boss === fight && runnerOwn(fight!).phase !== 'gate'; steps += ONE) {
+  const turned = (): boolean => runnerOwn(fight!).phase === 'gate' || runnerOwn(fight!).phase === 'gone';
+  for (; steps < cap && state.run.end === null && !turned(); steps += ONE) {
     runnerOwn(fight!).lived = out;
     sim.step(rider.inputs(state));
   }
-  expect(runnerOwn(fight!).phase, `${level}: the Runner turns for a gate`).toBe('gate');
-  const body = state.enemies.find((e) => e.id === fight!.enemyId)!;
+  expect(turned(), `${level}: the Runner turns for a gate`).toBe(true);
   const footing = footingOf(state);
   const gates = (ring.gates ?? []).map((g) => {
     const point = { x: ring.x + Math.cos(g.dir) * ring.r, y: ring.y + Math.sin(g.dir) * ring.r };
-    return { dir: g.dir, open: g.open, point, blind: runnerGateBlind(footing, ring, body.radius, BAND, point), shut: runnerGateShut(footing, ring, body.radius, point) };
+    return { dir: g.dir, open: g.open, point, blind: runnerGateBlind(footing, ring, bodyR, BAND, point), shut: runnerGateShut(footing, ring, bodyR, point) };
   });
   const ridesFor = { ...runnerOwn(fight!).gate! };
   const said = `${level}, seed ${SEED}, the knight at (${f3(at.x)}, ${f3(at.y)}) at the lock, the ring at (${f3(middle.x)}, ${f3(middle.y)}): ${gates.map((g) => `the gate at (${f3(g.point.x - ring.x)}, ${f3(g.point.y - ring.y)}) from the middle ${g.open ? 'UNBARS' : 'stays barred'}, blind ${g.blind}, shut ${g.shut}`).join('; ')}`;

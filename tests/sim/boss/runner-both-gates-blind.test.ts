@@ -39,16 +39,26 @@
 // lent by name by floor reader 3 and the roles' builder): LA1.7 GREEN, the ring slides to a spot with a free
 // gate. The two Bridge places are held as WANTED AND NOT SO below, by the lead's ruling bb46. The lock is
 // handed the solids behind a gate as lockSpot hands them now; nothing else of the file is changed.
+//
+// TURNED AGAIN (the boss' builder, Dec 10, 2026; the file given over by floor reader 3's yes of 10:44 PM MT),
+// by the lead's bb59 of 10:39 PM MT, A WORKING PICK OF HIS on row O2683, ONLY THERE: "where no spot the lock
+// may take has a top or a bottom gate to leave by without a pocket more for the knight, the two gates lie
+// left and right. Everywhere else LR277 stands to the letter, and the order of bb46 stands. The failing test
+// first (the two places held as expected fails turn to plain tests)". The two Bridge places are plain tests,
+// RED first (dc0305f4) and GREEN with the cure. The ring here is made by hand, so the lock's own word of the
+// gates is laid on it as the frame lays it on the lock's tick (src/sim/boss/index.ts, ringSides; runner.ts,
+// runnerGates), and a gate's place and name are read off the ring's own (runnerGatePoints, `ring.gates`).
+// The one thing held is word for word what it was: the gate that unbars for the Runner is not blind.
 import { describe, expect, it, vi } from 'vitest';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId, Vec } from '../../../src/sim/index';
 import { solidGap } from '../../../src/sim/contract/index';
 import type { Solid } from '../../../src/sim/contract/index';
 import { levels, proseNumber } from '../../../src/data/index';
-import { ringGates, ringSpot } from '../../../src/sim/boss/index';
+import { ringGates, ringSides, ringSpot } from '../../../src/sim/boss/index';
 import type { RingGround } from '../../../src/sim/boss/index';
 import { footingOf, freeSpot, noRound } from '../../../src/sim/boss/role';
-import { runner, runnerGateBlind, runnerGateShut, runnerOwn } from '../../../src/sim/boss/runner';
+import { runner, runnerGateBlind, runnerGatePoints, runnerGateShut, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { rideTo, roleFixture, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
@@ -74,10 +84,13 @@ const CLEAR = data.number('way_out_clear_L');
 const KEEP = data.number('boss_arena_slide_keep_inside_L');
 const RIDER_R = data.number('rider_body_radius_L');
 
-/** The two gates: -1 the top (the top of the screen is where y is least), +1 the bottom. */
+/**
+ * The two gates: -1 the top (the top of the screen is where y is least), +1 the bottom; where the lock lays
+ * them left and right (the lead's bb59), -1 the left (where x is least), +1 the right.
+ */
 const GATES = [-1, 1] as const;
 type Gate = (typeof GATES)[number];
-const nameOf = (gate: Gate) => (gate < 0 ? 'top' : 'bottom');
+const nameOf = (gate: Gate, sides = false) => (sides ? (gate < 0 ? 'left' : 'right') : gate < 0 ? 'top' : 'bottom');
 const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 const f3 = (n: number): string => n.toFixed(3);
 const own = (f: F) => runnerOwn(f.fight);
@@ -106,7 +119,9 @@ interface Lock {
   ring: Vec;
   /** The gate the role unbars. */
   gate: Gate;
-  /** Is each gate (top, bottom) blind, and is each shut, by the role's own words on the ground of the tick it turns. */
+  /** Do the two gates lie left and right, by the lock's own word (the lead's bb59). */
+  sides: boolean;
+  /** Is each gate (top, bottom; or left, right) blind, and is each shut, by the role's own words on the ground of the tick it turns. */
   blind: boolean[];
   shut: boolean[];
 }
@@ -134,7 +149,10 @@ function lockAt(level: string, knight: Vec): Lock {
   // The lock's own law, as lockSpot hands it (src/sim/boss/index.ts).
   // The solids that can stand behind a gate of a ring in reach, as lockSpot hands them since form B.
   const behind = modules.field.solidsNear?.(state, sim.ctx, knight, reach + BAND + bodyR + bodyR) ?? [];
-  const spot = ringSpot(near, knight, R, CLEAR, KEEP, ground, ringGates(state, bodyR, behind));
+  const asked = ringGates(state, bodyR, behind);
+  const spot = ringSpot(near, knight, R, CLEAR, KEEP, ground, asked);
+  // The lock's own word of where the two gates lie (the lead's bb59), asked as lockOf asks it.
+  const sides = ringSides(near, spot, R, asked);
   // The solids the Runner rides over: every one of the field a body in the ring can touch, each once.
   const seen = new Set<number>();
   const about: Solid[] = (modules.field.solidsNear?.(state, sim.ctx, spot, R + R) ?? []).filter((s) => !seen.has(s.id) && seen.add(s.id) !== undefined);
@@ -144,6 +162,8 @@ function lockAt(level: string, knight: Vec): Lock {
   expect(ring.r).toBe(R);
   ring.x = spot.x;
   ring.y = spot.y;
+  // The wall rises with its gates where the lock says: the frame writes them so on the lock's tick.
+  if (sides) ring.gates = runnerGates(null, true);
   rideTo(f, knight);
   f.state.field.solids = [...about];
   if (bounds !== null) f.state.field.bounds = bounds;
@@ -154,14 +174,19 @@ function lockAt(level: string, knight: Vec): Lock {
   own(f).round = noRound();
   own(f).lived = f.ctx.ticks(f.data.number('runner.escape_s'));
   until(f, () => own(f).phase === 'gate', 'the ride for the gate');
-  const gate: Gate = own(f).gate!.y < ring.y ? -1 : 1;
-  // The contract's word of the ring's gates, which the edge marker reads, names the same one (the top first).
+  // The two gates' places are the role's own, read off the ring as it stands (the first is the top, or the left).
+  const places = runnerGatePoints(ring);
+  const point = (g: Gate): Vec => (g < 0 ? places.top : places.bottom);
+  const gate: Gate = far(own(f).gate!, point(-1)) < far(own(f).gate!, point(1)) ? -1 : 1;
+  expect(far(own(f).gate!, point(gate)), `${level}: the gate it rides for is one of the ring's two`).toBeLessThan(TOUCH);
+  // The contract's word of the ring's gates, which the edge marker reads, names the same one (the top first, or the left).
   expect(ring.gates!.map((g) => g.open)).toEqual([gate < 0, gate > 0]);
-  const point = (g: Gate): Vec => ({ x: ring.x, y: ring.y + g * R });
+  ring.gates!.forEach((g, k) => expect(far({ x: ring.x + Math.cos(g.dir) * R, y: ring.y + Math.sin(g.dir) * R }, point(GATES[k]!)), `${level}: the contract's gate ${k} stands at the role's own place`).toBeLessThan(TOUCH));
   const footing = footingOf(f.state);
   return {
     ring: { x: spot.x, y: spot.y },
     gate,
+    sides,
     blind: GATES.map((g) => runnerGateBlind(footing, ring, bodyR, BAND, point(g))),
     shut: GATES.map((g) => runnerGateShut(footing, ring, bodyR, point(g))),
   };
@@ -171,21 +196,21 @@ describe('a Runner\'s ring locked on a level\'s own props: the gate that unbars 
   /** The one thing held at a place: the gate that unbars for the Runner is not blind. */
   const holds = ({ level, map, knight }: (typeof PLACES)[number]): void => {
     const lock = lockAt(level, knight);
-    const said = `${level}, ${map}, seed ${SEED}, the knight at (${knight.x}, ${knight.y}), the ring at (${f3(lock.ring.x)}, ${f3(lock.ring.y)}): the ${nameOf(lock.gate)} gate unbars; blind: top ${lock.blind[0]}, bottom ${lock.blind[1]}; shut: top ${lock.shut[0]}, bottom ${lock.shut[1]}`;
+    const said = `${level}, ${map}, seed ${SEED}, the knight at (${knight.x}, ${knight.y}), the ring at (${f3(lock.ring.x)}, ${f3(lock.ring.y)}): the ${nameOf(lock.gate, lock.sides)} gate unbars; blind: ${nameOf(-1, lock.sides)} ${lock.blind[0]}, ${nameOf(1, lock.sides)} ${lock.blind[1]}; shut: ${nameOf(-1, lock.sides)} ${lock.shut[0]}, ${nameOf(1, lock.sides)} ${lock.shut[1]}`;
     console.log(`runner-both-gates-blind: ${said}`);
     expect(lock.blind[GATES.indexOf(lock.gate)], said).toBe(false);
   };
 
   it.each(PLACES.filter((p) => p.wanted !== true))('$level, $map, the knight at ($knight.x, $knight.y): the gate that unbars for the Runner is not blind', holds);
 
-  // WANTED AND NOT SO (the lead's bb46 of Dec 10, 2026, 3:38 PM MT: "the order of addendum 007 stands (its
-  // rule 4: the fewest pockets first, a confirmed pick): a gate to leave by is not bought with a pocket more
-  // for the knight. The two Bridge places stay named as wanted and not so"). MEASURED by the boss' builder on
-  // a lattice of a tenth of an L over every spot the lock may take at each: the knight stands by the bottom
-  // wall, so the bottom gate is blind at every spot in reach; the top gate is free only at spots where two
-  // props make a pocket at the ring's wall, and the lock's spot has one. The card names the gates' places
-  // (ENEMIES-bosses.md l.540, LR277: the top and the bottom); a gate at the ring's left or right is free at
-  // both places (MEASURED), and is the lead's to rule.
+  // WANTED, AND SO SINCE THE LEAD'S bb59 (Dec 10, 2026, 10:39 PM MT). Before it these two were held as wanted
+  // and not so, by his bb46 of 3:38 PM MT ("the order of addendum 007 stands (its rule 4: the fewest pockets
+  // first, a confirmed pick): a gate to leave by is not bought with a pocket more for the knight"). MEASURED
+  // by the boss' builder on a lattice of a tenth of an L over every spot the lock may take at each: the
+  // knight stands by the bottom wall, so the bottom gate is blind at every spot in reach; the top gate is
+  // free only at spots where two props make a pocket at the ring's wall, and the lock's spot has one. The
+  // order of bb46 stands, the ring locks where it did, and there its two gates lie left and right, where
+  // both are free.
   for (const place of PLACES.filter((p) => p.wanted === true)) {
     it(`${place.level}, ${place.map}, the knight at (${place.knight.x}, ${place.knight.y}): the gate that unbars for the Runner is not blind`, () => holds(place));
   }
