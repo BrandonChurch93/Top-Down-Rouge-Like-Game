@@ -1,3 +1,79 @@
+## Dec 11, 2026, 2:27 AM MT: ROW O2842, THE HAND-IN: THE RIDE ON FLOOR READER 2'S COPY (THE LEAD'S rf63): THE STORED RIDES, tests/sim, tests/lands; ONE WITNESS OF THE CONTRACT'S MOVED AND TURNED; AND THE NIGHT'S OTHER WORK (R235, THE SLIPS)
+
+THE HEAD: branch `agent/rider-held-strike`, this commit: the record alone over
+bf45b6c5733fb2307c8af198f4aa89b476008230, which is the code and is what floor reader 2's copy holds. The entry below
+(10:15 PM) says what the cure is, what a player sees and my picks; nothing of them is changed. src/data/MANIFEST.json:
+NOT moved. The stored rides: NONE moves by O2842 (below).
+
+### MEASURED, on the copy ec944f9b130d6fc06f1448b35bbf60fb1d190556 (tree ece6be38; it holds 698ac0c3 and bf45b6c5), my machine, niced, alone
+
+- `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0 (10:31:38 to 10:31:59 PM, Dec 10).
+- THE STORED RIDES, `node tools/replay.mjs`, 10:31:59 to 10:50:04 PM, exit 0: 23 of 23 equal at every checkpoint
+  and at the end (6 of replays/, the capture and replay builder's: STATED; 17 of judged/, the riders' builder's:
+  STATED). On bf45b6c5 by itself, against main's stored rides, 10:16:52 to 10:30:38 PM: 16 of 23, the same seven
+  at the same checkpoints as on d7fd4526 (the boss's chest, the entry of 10:14 PM); so O2842 moves none.
+- `npx vitest run tests/sim`, 10:50:04 PM to 12:43:27 AM, exit 1: 1,255 files, 1,246 passed, 4 failed, 5 skipped
+  (the five `.measure` files); 26,715 tests, 26,522 passed, 4 failed, 7 expected fail, 170 skipped, 12 todo.
+  tests/sim/rider and tests/sim/field: every file green. THE FOUR, each with its owner:
+  1. tests/sim/cards/outside-rides.test.ts l.155: tests/world/light/dev/light.ts has no row in the cards' list.
+     Known since lot 4; not mine, not moved by me.
+  2. tests/sim/integration/freeze-hold-ride.test.ts, the mark (b) "a frozen body lands no strike": an expected
+     fail that no longer fails. THIS IS O2842 CURED. The contract builder turns the mark at this hand-in (his word
+     of 10:32 PM).
+  3. tests/sim/integration/keg-ride.test.ts, the mark O2883: an expected fail that no longer fails (O2883 cured,
+     698ac0c3). Turned by the contract builder's c1311c68, which the copy ec944f9b does not hold.
+  4. NEW, MOVED BY O2842: tests/sim/integration/shield-shove-ride.test.ts l.310, `again.length` 0, "and a body
+     began a second one", on the one ride "fights as the bed's fighter, seed 20261202". The file by itself:
+     on 698ac0c3 exit 0, 55 passed, 4 expected fail (1:09:10 to 1:11:27 AM); on bf45b6c5 exit 1, 54 passed, 1
+     failed, 4 expected fail (1:06:38 to 1:08:54 AM). Only the two rides of seed 20261202 move, the ones the file's
+     own print calls held (steps held 412 before, 476 after: a Freeze lies on them); seed 20261203 (steps held 0)
+     prints the same on both heads. A witness of a ride, not a fault of the game: the strike of a frozen body is
+     passed over, so the knight takes other hits and the ride goes another way. Mailed to the contract builder at
+     1:11 AM; he turned it at 1:16 AM (agent/contract-rides-b00cf bbc4c6cd4884a1e30358c0542c3908861ec34129: the
+     witness asked of the file's rides together; his measure 56 passed, 4 expected fail of 60 on e20c6c5e;
+     NOT RUN on bf45b6c5, by him or by me).
+- `npx vitest run tests/lands`, 1:46:23 to 2:20:05 AM, exit 1: 111 files, 110 passed, 1 failed; 1,711 tests, 1,707
+  passed, 1 failed, 3 expected fail. THE ONE: tests/lands/la7/huntsman-snap.test.ts l.422, "seed 20261202, BAND:
+  the Orbit hurts him once": expected 1, received 0 (LA7.6). NOT O2842'S: with the one line of O2842 put out in
+  the copy's src/sim/rider/index.ts (a probe, restored after) the file is red the same, 16 passed, 1 failed, the
+  same line (2:22:44 to 2:25:13 AM); on bf45b6c5 by itself, with that head's older text of the file, 17 of 17
+  (2:20:42 to 2:22:34 AM). The file is the Land 7 team's and differs on the copy from bf45b6c5's (the shield's door
+  and `landed`, its header of O2717 and O2720). Its mover among the copy's heads: UNKNOWN. Mailed to the Land 7
+  builder and floor reader 2.
+  The first ride of tests/lands (12:43:27 to 1:06:08 AM) was killed from outside (exit 143, cause UNKNOWN) after 26
+  of 111 files, all 26 green; thrown away, and ridden again whole as above.
+
+SO: O2842 HOLDS on the copy: in tests/sim but for two turns of the contract builder's (the mark (b) of
+freeze-hold-ride, the witness l.310 of shield-shove-ride), and in tests/lands with no red of its own.
+
+### NOT RUN
+
+The whole list (`npm test`) and the build on the copy; tests/ui, tests/world, tests/data, the bots, the play proof,
+the page check; anything on the copy's later head 2f7225d9; shield-shove-ride on bbc4c6cd over bf45b6c5.
+
+### UNKNOWN
+
+The mover of la7/huntsman-snap l.422 on the copy. Why the first lands ride was killed.
+
+### THE NIGHT'S OTHER WORK, FOR THE ONE HISTORY
+
+- R235 (the keeper's O3020), the field's follower of the gem word `flies`: its own branch `agent/rider-gem-flies`,
+  20a96e3ed7d1fd4602447e82827e1049ae10b4a1, over the contract's 457e72c5 and main alone; its record is the top entry
+  of this file ON THAT BRANCH (1:45 AM) and joins this history at the lead's merge. Taken by the lead for the
+  movers' round with O2979 (rf66, 1:54 AM).
+- The landing builder's part 6 of 6 on 82a27c9b (86 files; 85 passed, 1 failed: tests/ui/binders/codex_bestiary
+  l.502, my clone's want of pictures, the same red on aab567c1), 9:45 to 9:57 PM, mailed to him. Six json files
+  were added to my sparse set for the data script (0.6 MB).
+- The judge keg-ride (the contract's 97aea4f8 file, laid untracked and taken out again): d7fd4526 17 passed and 2
+  expected fail; ba0ae407 and 47b94b98: 15 passed, 1 expected fail, 3 failed (the O2883 mark no longer failing;
+  l.528 and l.537, two readings of the judge that the contract builder took and turned in c1311c68).
+- SLIPS, mine: (1) at 12:06 AM I said yes to the bosses' builder to lay the follower of `flies` in my file; the
+  lead's rf64 of 12:27 AM gave the row to me, and I withdrew the yes at 12:31 AM; he had committed nothing and sent
+  me his lines, which R235 holds with his name. (2) The first start of R235's run (1:13:19 AM) had
+  GIT_NO_LAZY_FETCH exported in its shell, against the prober's rule; killed after nine seconds, thrown away,
+  started clean at 1:13:28 AM. (3) A status line of mine printed a whole log into my own screen twice (a wrong
+  pattern); no file touched.
+
 ## Dec 10, 2026, 10:15 PM MT: ROW O2842, A STRIKE THAT STANDS WITH A BODY THE FREEZE CAUGHT ON THIS VERY STEP DOES NOT LAND: THE TEST FIRST AND THE CURE; NOT YET A HAND-IN (IT WAITS FOR THE SIXTH ROUND'S JOIN)
 
 THE HEAD: branch `agent/rider-held-strike`, this commit. Under it: the hand-in of O2883 (the entry below, 698ac0c3,
