@@ -469,6 +469,11 @@
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
+//
+// ADDED (Dec 10, 2026, the capture's builder, with the clip's cap 377a3213 over main 57b00891, by the rule above, TO ADD
+// A SKIP; the rows were left out of that hand-in and found by the landing builder at his dry cut, 4:06 PM MT): 3
+// places new, the three tests of the cap in tests/capture/clip-encode (under a limit, far above it, as large as
+// it), each ridden wherever the encoder is found, as the six beside them.
 export const KEPT = [
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
@@ -477,6 +482,9 @@ export const KEPT = [
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'leaves no half clip when a picture cannot be drawn, and says what the drawing said', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'leaves no half clip when the encoder refuses the pictures, and says so with the encoder\\\'s words', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'refuses a clip of no picture before the encoder is started', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'stays under a limit of a half and of a quarter of what the quality word alone gives, with every picture in it', owner: 'capture_replay_builder', lifts: 'none: a host with no encoder (ffmpeg, tools/views.mjs, encoderFound) cannot make a clip; it is ridden wherever the encoder is found' },
+  { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'shows the pictures of before, picture for picture, where the limit lies far above it', owner: 'capture_replay_builder', lifts: 'none: a host with no encoder (ffmpeg, tools/views.mjs, encoderFound) cannot make a clip; it is ridden wherever the encoder is found' },
+  { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'refuses by name a clip that is as large as its limit all the same, and leaves no file', owner: 'capture_replay_builder', lifts: 'none: a host with no encoder (ffmpeg, tools/views.mjs, encoderFound) cannot make a clip; it is ridden wherever the encoder is found' },
   { file: 'tests/capture/clip-held.test.ts', how: 'it.skipIf', name: 'holds as many pictures as the source gave before its end, the held ones with them, and plays as long', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/lands/la3/level.ts', how: 'it.fails', name: 'EXPECTED FAIL D6 (game-plan/ENEMIES-bosses.md l.108 with ENEMIES-behaviours.md l.29; the cure is the boss roles builder, src/sim/boss/warlord.ts, entryMarks): the helpers of a fight: never more alive at once than the cap of the fight, each a body of this land, each first seen the clearance from the rider, on a point of an entry mark told before or, in a fight whose kit says the wall or where the rider stood too near its mark, on the wall of the ring', owner: 'boss_roles_builder', lifts: 'the cure of entryMarks in src/sim/boss/warlord.ts (Land 3, D6); its row of the mappers list is the keeper to write' },
   { file: 'tests/capture/road-land2.test.ts', how: 'describe.runIf', name: 'a player\\\'s own save reaches a run\\\'s start in the land after the first by his own road', owner: 'lords_builder', lifts: 'none: the whole road of a land by the rider with what the gold buys, a measure of twenty and more whole rides; it rides only when asked, by ROAD_LAND2=ride (the head of the file says so); the door into the land after is ridden always by the same file' },
