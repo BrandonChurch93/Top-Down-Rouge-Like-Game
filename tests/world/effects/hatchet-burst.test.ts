@@ -15,7 +15,7 @@ import heldBy from '../../../src/world/effects/held-by.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
-import { HATCHET_BURST_FRAMES, HATCHET_BURST_PAINT_REACH, HATCHET_BURST_SETTING, HATCHET_FRAME, HATCHET_LOOK, HATCHET_PART, HATCHET_PART_SETTING, HATCHET_TONGUE } from '../../../src/world/effects/hatchets';
+import { HATCHET_BURST_ENDS_AT, HATCHET_BURST_FRAMES, HATCHET_BURST_PAINT_REACH, HATCHET_BURST_SETTING, HATCHET_FRAME, HATCHET_LOOK, HATCHET_PART, HATCHET_PART_SETTING, HATCHET_TONGUE } from '../../../src/world/effects/hatchets';
 import { fireballBlastPainter, weaponLines } from '../../../src/world/effects/index';
 import { FIREBALL_PART, FIREBALL_PART_SETTING } from '../../../src/world/effects/open';
 import type { FrameBook } from '../../../src/world/effects/steel';
@@ -70,7 +70,10 @@ const fireball = (t: number, size = R): Pic[] => { const s = sink(LAID); firebal
 /**
  * A pixel of a laid picture is PAINT A PLAYER SEES where the picture's own alpha there times the opacity it is laid
  * at is this share or more: the sheet's own measure on a drawn still (assets-src/fx-hatchet/burst_sheet.py, SEEN: a
- * channel 9 of 255 from the still with nothing laid).
+ * channel 9 of 255 from the still with nothing laid). The first reading of this file took each laid picture alone
+ * and read the Fireball's reach as 1.398 times its circle; the stills of that head read 1.09 and 1.04 where 1.00 was
+ * meant, since a body and its glow laid over each other are seen together. They are summed here (1.404); what is left
+ * of the difference is the screen's own smoothing, which no reading of a frame holds: the pick HATCHET_BURST_ENDS_AT answers it.
  */
 const SEEN = 9 / 255;
 /** The lead's word (fx90): "within a tenth of that circle". */
@@ -81,8 +84,14 @@ const LIFE_STEPS = 40;
  * HOW FAR THE PAINT REACHES from the middle it is laid on, in L: the farthest pixel of any laid picture that a
  * player sees, read on the frame as the packer makes it (a turn about the anchor moves no pixel nearer or farther).
  */
-function reach(pics: Pic[]): number {
+function reach(laid: Pic[]): number {
   let far = 0;
+  // one picture laid twice on one place at one size (its body, and its glow added over it) is seen as ONE paint of both opacities together
+  const pics: Pic[] = [];
+  for (const p of laid) {
+    const twin = pics.find((q) => q.frame === p.frame && q.x === p.x && q.y === p.y && q.sx === p.sx && q.sy === p.sy && q.rot === p.rot);
+    if (twin) twin.alpha += p.alpha; else pics.push({ ...p });
+  }
   for (const p of pics) {
     const f = FRAMES.get(p.frame)!;
     if (f.data.length !== f.wPx * f.hPx * 4) throw new Error(`${p.frame}: the packer's picture is not ${f.wPx}x${f.hPx} px of four bytes`);
@@ -96,8 +105,8 @@ function reach(pics: Pic[]): number {
   }
   return far;
 }
-/** The radius the Fireball's blast is laid at for a burst of that radius: so much smaller that its paint ends on the burst's circle. */
-const inside = (size = R): number => size / HATCHET_BURST_PAINT_REACH;
+/** The radius the Fireball's blast is laid at for a burst of that radius: so much smaller that its frames' paint ends at the picked share of the burst's circle. */
+const inside = (size = R): number => (size * HATCHET_BURST_ENDS_AT) / HATCHET_BURST_PAINT_REACH;
 /** The share of the burst's life at `age`: from the tick it was laid over every tick the scene lists it, both ends counted. */
 const share = (age: number): number => age / (KEPT + 1);
 
@@ -162,6 +171,10 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
       const far = Math.max(...Array.from({ length: KEPT + 1 }, (_, age) => reach(lay(age, { size }))));
       expect(far / size, `radius ${size}`).toBeLessThanOrEqual(1 + TENTH);
       expect(far / size, `radius ${size}`).toBeGreaterThanOrEqual(1 - TENTH);
+      // the pick: the frames' paint ends a little inside the circle, since the screen draws it a few px wider (hatchets.ts, HATCHET_BURST_ENDS_AT)
+      expect(far / size, `radius ${size}`).toBeCloseTo(HATCHET_BURST_ENDS_AT, 2);
+      expect(HATCHET_BURST_ENDS_AT).toBeLessThanOrEqual(1);
+      expect(HATCHET_BURST_ENDS_AT).toBeGreaterThanOrEqual(1 - TENTH);
       // and on no tick of its life past the tenth
       for (let age = 0; age <= KEPT; age++) expect(reach(lay(age, { size })) / size, `radius ${size} age ${age}`).toBeLessThanOrEqual(1 + TENTH);
     }

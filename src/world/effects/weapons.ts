@@ -10,7 +10,7 @@
 // `left` below is set and read within one call).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { EffectSettings, SettingsOf } from './steel';
-import { HATCHET_BURST_PAINT_REACH } from './hatchets';
+import { HATCHET_BURST_ENDS_AT, HATCHET_BURST_PAINT_REACH } from './hatchets';
 import { REACH_STATE } from './reach';
 
 // PICKS of the fit, every one a share: no length or time of the game stands here.
@@ -313,8 +313,9 @@ function lanceOf(thrust: WorldPainter, burst: WorldPainter, facts: ShapeFacts): 
  * half times the circle that hurts, "a player sees fire where nothing is hurt. Bring the paints reach to within
  * a tenth of that circle at both sizes, your pick how"). PICK: the blast is laid on a circle smaller by the
  * blast's own reach (hatchets.ts, HATCHET_BURST_PAINT_REACH, a fact of the pictures held by the test), so the
- * farthest paint a player sees ends ON the circle the rules hurt in, with any Area. The whole picture is made
- * smaller, nothing of it is cut away: the sink clips no picture. The Fireball's own blast is not moved.
+ * farthest paint of the frames ends a twentieth inside the circle the rules hurt in (HATCHET_BURST_ENDS_AT: the
+ * screen draws it a few px wider), with any Area. The whole picture is made smaller, nothing of it is cut away:
+ * the sink clips no picture. The Fireball's own blast is not moved.
  */
 function hatchetsOf(flight: WorldPainter, burst: WorldPainter): WorldPainter {
   return (item, sink): void => {
@@ -325,7 +326,7 @@ function hatchetsOf(flight: WorldPainter, burst: WorldPainter): WorldPainter {
     const now = sink.now ?? laid;
     const last = item.keptUntil ?? laid;
     if (now < laid || now > last) return;
-    burst({ ...item, size: item.size / HATCHET_BURST_PAINT_REACH, t: (now - laid) / (last - laid + 1) }, sink);
+    burst({ ...item, size: (item.size * HATCHET_BURST_ENDS_AT) / HATCHET_BURST_PAINT_REACH, t: (now - laid) / (last - laid + 1) }, sink);
   };
 }
 
