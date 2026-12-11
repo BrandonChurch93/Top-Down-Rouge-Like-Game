@@ -5,6 +5,62 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 165 HANDED IN: 41f7d2c2, MEASURED ALONE; TWO LONG PLATES PAINTED AGAIN AT THEIR WIDEST JUDGED DRAW WITH A SHORT RUN (O1401), THE NOTE'S PLATE TRIED AND LEFT; THE PEAK 296.9 MB OF 300, 0.1 UNDER THE LEAD'S LINE; WORKING LOOKS, NOT APPROVED (written 2:27 PM MT by the clock, Dec 11, 2026); six commits over the record of KIT 164 (813a030d), no main merged; THE MAIN IT HOLDS IS 57b00891 (merge base with today's main 567ee9a4: 8d5ac29f)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE HANDED SHA: `41f7d2c2f3ebd0a37773e5f3e8becfea95079a65` on `agent/world-kit-lands`. This block is in a child over it (a report alone; no code). It holds KIT 164 (67db5d93) and KIT 163 (fb5f975f). The whole of the making, the words of every call and every take with its sha256: `assets-src/ui-kit/RECIPE.md`, section KIT 165 and "KIT 165, after the calls".
+
+WHOSE WORD: kt77 (12:37 PM MT), "NEXT: go on with your list"; kt75's fifteen rows, O1401 first, rule 24. Named to the lead in one line at 12:43 PM before the work; no no came.
+
+WHAT IT HOLDS, a line a thing:
+- `strip.parchment` (the Evolution screen's strip; also on Fusion, the war chest and a lesson) painted again: 771 x 93 as cut, drawn 2.81 times its cut at Text size 150 on the upright phone; now 758 x 261, its two ends and its height at that draw, its run 64 px. Take `original/takes/strip_parchment_t1.png`, model `gpt_image_2_6_flare`.
+- `pill.dark.plain.h160` (the Fusion screen's dark pill; also on Evolution) painted again: 847 x 160 as cut, drawn 2.70 times; now 594 x 432, its run 64 px. Take `original/takes/pill_dark_plain_h160_t2.png`, the same model.
+- THE RULE THE PLAN LACKED (`pipeline/art/ui_kit.trim.mjs`, `REDRAW_SHORT`): a plate is two caps and a run, and the painter stretches the run along every box; so the caps and the height at the widest judged draw, the run 64 px of the made file (the figure of the card frames' short run). `assets-src/ui-kit/redrawn/make.py` lays such a row block for block; `pipeline/art/ui_kit.mjs` lets a row with `short` be less wide than the record's cut, never less high, and its `says` names the short run.
+- `plate.note` TRIED AND LEFT: four takes, none can be laid (one with a flat thin rim, three with holes in the dark face). It ships as the record cut it, 1066 x 150, still drawn up to 2.63 times its cut. No take of it is in the tree; the test holds that it is not counted as done (`TRIED_AND_LEFT`).
+- Two reds first, each saved before its cure: `assets-src/ui-kit/red/KIT 165 three long plates drawn 2.6 to 2.8 times their cut at Text size 150 in the judged windows, 6 failed of 12 on 813a030d, before the cure.txt`; and one the first whole run found, `assets-src/ui-kit/red/KIT 165 the no_run test still asks the record's size of the tall dark pill, 1 failed of 517 in the kit list run alone on ceac0bbc, before the cure.txt` (my own test of the pills' equal caps held the record's size; it now holds the pill as painted again: equal caps at the plan's scale, the same share of its height, the plan's run).
+- The pack as a commit of its own (9ee63fb8): 277 files, 30,288,155 bytes (before 30,042,726).
+- Two sheets and the script that proves them (below).
+
+THE TAKES OF KIT 165, ALL: seven calls of `gpt_image_2_6_flare`, each with `background: 'transparent'` and one picture passed in (the record's own plate, its run reduced, enlarged). KEPT, two; NOT KEPT and not in the tree, five. For the lead's pen of ASSETS.md, the two kept:
+- `assets-src/ui-kit/original/takes/strip_parchment_t1.png`, 2140 x 735, 1,720,234 B, sha256 `aee01cbacd8578705717d4dd17b4ff291e791ced9bd921bba090f63ddea8e492`; ships as `public/assets/ui/kit/strip.parchment.png`, 758 x 261, 200,264 B, sha256 `34e37cc4c24ba2dfb63a56fcd4e168fa9fd8c2dbfe4b1ffc1678071a5a793bf5`.
+- `assets-src/ui-kit/original/takes/pill_dark_plain_h160_t2.png`, 1470 x 1070, 1,439,944 B, sha256 `166af2fcaef9def87a5709560acd5c243e75e4c391fbbbb846fb376f2bc482f5`; ships as `public/assets/ui/kit/pill.dark.plain.h160.png`, 594 x 432, 220,234 B, sha256 `4f4d98e89adc11881c76222d1b8d5e95c15a30ca1750734afb99ab3ce337ecf8`.
+The five not kept, with their sha256: the RECIPE's table.
+
+MEASURED ALONE ON EXACTLY 41f7d2c2, 1:54:38 PM to 2:25:39 PM MT, nothing beside it on this seat (the outputs: /tmp/k165/run2/ on the seat; free 8,347 MB before, 8,344 MB after):
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `bash assets-src/ui-kit/join/checks.sh`: 44 checks, 43 exit 0, 1 exit 1 (`picture-memory --check :: picture-ledger: FAIL`, the known one: pipeline/PICTURE-MEMORY.tsv is its keeper's, made anew at the join). Among them `ui_kit.mjs --check`: "269 parts on 272 pictures, 7 by code, 0 lacking, 277 files, 30288155 bytes, whole"; the base table: "134 files, 62846996 bytes loaded, whole"; `ui_kit.trim.mjs --check`: "65 trimmed pictures and 7 pieces cut again, the largest drawn at 1.0000 times its cut; 12 painted again larger, the largest drawn at 1.0000 times its cut in a judged window; 115908 places ... no box moved, whole".
+- `tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts`: 73 files passed, 500 passed, 17 expected fail, 0 failed, 1,048 s.
+- The focus list (tests/app, tests/packs, tests/ui by name, as in /tmp/k165/run2/run.sh, KIT 164's list): 53 files: 51 passed, 1 failed, 1 skipped; 813 passed, 3 failed, 3 skipped. THE KNOWN RED, word for word: `tests/ui/paint-title.test.ts` (28 tests, 3 failed): "computer to ipad: expected [ …(2) ] to deeply equal [ Array(1) ]"; "computer: expected [ …(260) ] to deeply equal [ …(263) ]"; "computer: expected 32177169 to be 32776377 // Object.is equality". They are KIT 164's three, green with the third screens' helper's 422e36ac (shown at KIT 164; NOT run again here).
+- `npm run marks`: exit 1, last line "marks: FAIL  1243 pictures read of this tree (1202 named by a row of ASSETS.md, 41 with no row); ... 418 files under public/assets/, 0 pictures that ship from elsewhere, 418 traced to marked originals or to code; 6 faults". Four are those of KIT 164's hand-in; the two new are the two kept takes above, each "an original of ... has no row in the table Pictures of ASSETS.md". The rows are the lead's pen.
+- `npm run build`: exit 0, "dist/ holds 1030 files, 161614186 bytes (154.13 MiB)".
+- `git status --short --no-renames` after: empty.
+
+THE RUN BEFORE IT, THROWN AWAY AS A MEASURE OF THE HAND-IN AND KEPT AS THE RED: alone on ceac0bbc, 1:20:39 PM to 1:52:36 PM MT (/tmp/k165/run1/): the kit list 1 failed of 517 (the no_run clause above), all else as in the run on 41f7d2c2. The one commit between the two is the test's cure and the red's file.
+
+THE PEAK OF A RIDE, MEASURED by `node src/app/doorways/picture-memory.mjs --check` in both runs: "peak 296.9 MB of 300 MB (the base 85.2 MB, the kept bytes of the let-go files 19.6 MB, the pictures marked over 17.5 MB, the pictures marked asked 37.6 MB, the page's own textures 9.4 MB and LA1 by its heaviest level LA1.10 127.5 MB ...)". On KIT 164 it was 295.9. The two plates cost 988,892 B of loaded pictures (the base table: the strip 286,812 to 791,352, the pill 542,080 to 1,026,432). THE LEAD'S LINE OF 297 HOLDS, BY THE TOOL'S ONE DECIMAL, WITH 0.1 MB OF ROOM. So no further picture of the kit's base is painted larger by me under the line as it stands (QUESTION to the lead, with my pick: I stop the larger paintings here; the rest of O1401 waits on his word on the line, or on a hold for what opens only from a chest: the base table names 6 such files, 2,345,392 B).
+
+THE SHEETS, working looks, not approved, by `assets-src/ui-kit/proof_two_plates.py`. MEASURED by the script before it wrote: in every window and at both Text sizes the two stills differ; a pair of equal stills with the plate in it, or a place with no px that differs, stops it.
+- `assets-src/ui-kit/proof/Dusk Knight - Working look - the parchment strip of the Evolution screen, before and after in the four windows, 100 and 400 percent, not approved - 3304x3810.webp` (947,590 B): eight pairs; px that differ outside the two plates' places: 0 in all eight.
+- `assets-src/ui-kit/proof/Dusk Knight - Working look - the dark pill of the Fusion screen, before and after in the four windows, 100 and 400 percent, not approved - 3722x3008.webp` (989,140 B): six pairs; px outside: 0 in all six. The layout of `fusion/fusion_m4` holds no such pill on the computer and on the sideways phone at Text size 150, said on the sheet.
+- The other moments a plate stands in, counted and not shown: `fusion/fusion_m3` 46,028 px outside the composer's place of 570,974 (the strip stands on a card the layout turns); `chest/chest_war_chest` 362,700 of 461,489 (the strip is drawn again on every row of the list). SEEN by eye old beside new: the px lie on the strip as drawn, nothing else of the screen moves. NOT MEASURED beyond the eye.
+- A word on a plate: STATED by a probe of the stills (not kept): the ink's box on the strip moved 0 px in eight pairs, on the pill 0 to 3 px in six (the probe reads the face's grain with the ink).
+- SEEN on the strip's sheet, not of this head: on the sideways phone at Text size 150 the strip stands half under the foot of its panel; that is the panel's own scroll, the same before and after.
+
+THE LEAD'S BOUND (Dec 6, 5:18 AM MT, "a short cut rides only where the pixels that differ are 0, or I have looked and said yes"): a picture painted again differs in every px, so NOTHING OF THIS RIDES WITHOUT HIS LOOK, and what Brandon has not seen is not approved. The status of both rows is `not approved`.
+
+WHAT MOVES AND WHAT DOES NOT (813a030d to 41f7d2c2, 24 files): no file of `src/data/`, so `src/data/MANIFEST.json` and every ride's hash do not move. Outside my folders: `src/ui/part-edges.json` (two rows, by the helper's own `tests/ui/fit/part-edges.py`, no hand in it), and this report. `pipeline/PICTURE-MEMORY.tsv` is not current with it (its keeper's, at the join).
+
+IT MUST LAND TOGETHER WITH: what KIT 164 must (the helper's 422e36ac, in the round of the app builder's laying or the one before), since it holds KIT 164. At the join: `git merge --no-ff 41f7d2c2f3ebd0a37773e5f3e8becfea95079a65`, then the kit's makers with --check (kt36, kt56), and the ledger made anew by its keeper.
+
+NOT RUN: the whole `npm test` (the lead's rule); `tests/world/sheets/`, `tests/lands/`; no device; nothing on main 567ee9a4 (no main is laid under this line without the prober's word); the helper's 422e36ac over this head.
+
+NOT DONE: `plate.note` (above); `box.block`, `well.art`, `pill.pale` (as KIT 163 ruled them); the thirteen other rows of kt75's fifteen not closed by KIT 163 to 165.
+
+ANSWERED TO OTHERS in this hour, no work of theirs taken: the keeper's O210 (the three tests of hold, floors and let_go each alone and niced on 41f7d2c2: 15, 3 and 10 passed, 0 failed; 2:26 PM MT) and O485 (yes to close for what was the kit's in it; 1:14 PM MT). NOT ANSWERED YET: my notice of 11:56 AM to the screens app builder (the shape of `in_word_box`).
+
+
 ## KIT 164 HANDED IN: 67db5d93, MEASURED ALONE; THE PEAK OF A RIDE WITH IT IS 295.9 MB OF 300 BY THE LEDGER'S OWN TOOL, NOT THE 0.48 MB MORE I STATED; AND A SENTENCE OF MINE ABOUT KIT 163 CORRECTED (written 12:31 PM MT by the clock, Dec 11, 2026); five commits over KIT 163's fb5f975f, no main merged; THE MAIN IT HOLDS IS 57b00891 (merge base with today's main 567ee9a4: 8d5ac29f); nothing generated, no model called
 
 THE HANDED SHA: `67db5d93722502bc93ccf7228f9938f8011ee63d` on `agent/world-kit-lands`. This block and one file under `assets-src/ui-kit/red/` are in a child over it (a report, an output and one paragraph added to the RECIPE; no code). What the rows are and how they were built: the block below, and `assets-src/ui-kit/RECIPE.md`, section KIT 164.
