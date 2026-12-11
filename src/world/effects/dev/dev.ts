@@ -53,6 +53,8 @@ import { sparkTrial } from './sparks';
 import type { SparkFoe, SparkWords } from './sparks';
 import { WING_ROOTED as WING_ROOTED_FRAMES, wingOffer, wingRooted } from './wings';
 import { censerDrift as censerDriftPainter } from './drift';
+import { busiestOf } from './busiest';
+import type { StepEvents } from './busiest';
 import type { DriftCurl, DriftOffer } from './drift';
 import riderRigOfWing from '../../rider/rig.json';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
@@ -215,8 +217,8 @@ function inputs(state: State, hz: number): InputBody[] {
 /** The inputs of a replay on hand, by the tick of the gate each was taken at; null while the page's own rider rides. */
 let replayInputs: Map<number, InputBody[]> | null = null;
 let played = 0;
-/** For a measure alone (`busiest`): by step played, how many events the rules reported on it. Read only; nothing of the ride reads it. */
-const eventsOfSteps: number[] = [];
+/** For a measure alone (`busiest`): by step played, how many events the rules reported on it, by the event's own name. Read only; nothing of the ride reads it. */
+const eventsOfSteps: StepEvents[] = [];
 /** For a measure alone (`guideBlocks`): the pad the drawn picture is read back through, and the sRGB bytes made linear once. */
 let guidePad: HTMLCanvasElement | null = null;
 let guideLinear: Float64Array | null = null;
@@ -1505,6 +1507,7 @@ const effectsDev = {
     run = createSim(asRecorded ? file.start : { ...file.start, view: viewOf(fieldAspect ?? width / height) }, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
     replayInputs = byTick;
     played = 0;
+    eventsOfSteps.length = 0;
     scene.reset();
     seen = [];
     return { w: run.state.view.w, h: run.state.view.h, steps: file.steps, seed: file.seed, asRecorded };
@@ -1552,7 +1555,11 @@ const effectsDev = {
       const hatchetsWere = burstRide ? hatchetsNow(sim.state) : [];
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
-      eventsOfSteps[played - 1] = report.events.length;
+      if (report.events.length > 0) {
+        const byName: Record<string, number> = {};
+        for (const e of report.events) byName[e.type] = (byName[e.type] ?? 0) + 1;
+        eventsOfSteps[played - 1] = byName;
+      } else eventsOfSteps[played - 1] = undefined;
       watchKegs(sim.state);
       watchPops(sim.state);
       watchSteps(sim.state, report.events);
@@ -3613,16 +3620,10 @@ const effectsDev = {
   /**
    * FOR THE SAME MEASURE: of the steps played so far, the first step of the `span` steps in a row on which the rules reported the most events (hits,
    * deaths and the rest of `report.events`), the earliest where two tie: the stretch of a ride is so chosen by the ride and by no eye. Read only.
+   * `by`: the ONE event counted, by the rules' own name for it (`riderHit`: a hit on the knight); '' or left out, every event (busiest.ts).
    */
-  busiest(span: number): { first: number; events: number; played: number; eventsOfTheRide: number } {
-    let sum = 0, best = -1, first = 0, all = 0;
-    for (let i = 0; i < eventsOfSteps.length; i++) {
-      const e = eventsOfSteps[i] ?? 0;
-      sum += e; all += e;
-      if (i >= span) sum -= eventsOfSteps[i - span] ?? 0;
-      if (i >= span - 1 && sum > best) { best = sum; first = i - span + 1; }
-    }
-    return { first: first + 1, events: best, played, eventsOfTheRide: all };
+  busiest(span: number, by = ''): { first: number; events: number; played: number; eventsOfTheRide: number; by: string } {
+    return { ...busiestOf(eventsOfSteps, span, by), played };
   },
   /**
    * FOR A MEASURE OF THE FLASHES OF A RIDE (the lead's fx95 of Dec 10, 2026, 11:11 PM MT): every item the scene lists for the picture last drawn, by its kind

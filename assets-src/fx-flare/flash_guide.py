@@ -69,6 +69,9 @@ WHAT THE GUIDE LEAVES OPEN, AND THIS TOOL'S PICK FOR EACH (each a term of the to
      than that the guide's area may be passed; the guide's own carry (8) stands beside it.
   h. THE STRETCH. A whole ride is some 47,000 pictures; the measure takes STRETCH_STEPS steps in a row of it, those on which the rules
      reported the most events (src/world/effects/dev/dev.ts, busiest): chosen by the ride, by no eye. What lies outside is NOT MEASURED.
+     The stretch may be asked for by ONE event of the rules, by the rules' own name for it (still.mjs --busiestby riderHit; the ride
+     script's fifth word): the steps in a row where the knight is hit most, which the stretch of every event need not hold. The
+     record's `busiest` file says the name.
 
   i. WHICH SECOND. BY THE PLACE the record says two one-second periods, which may not be one: the period with the most px of blocks over the
      bar within ONE FIELD (the bar is held to it, `mark` draws it) and the period with the most over the WHOLE WINDOW. Each by its name.
@@ -81,7 +84,7 @@ HOW TO RUN IT
   A whole ride at one window, every step below in its order (assets-src/fx-flare/flash_guide_ride.sh):
     sh assets-src/fx-flare/flash_guide_ride.sh <wide|ipad|phoneUpright|phoneSideways> <the stored ride>
   The effects' dev page reads each drawn picture back in the page (src/world/effects/dev/still.mjs --guide; dev.ts, guideBlocks):
-    node src/world/effects/dev/still.mjs --windows wide --packed public/assets --out out/work/guide --replay <ride> --busiest 180
+    node src/world/effects/dev/still.mjs --windows wide --packed public/assets --out out/work/guide --replay <ride> --busiest 180 [--busiestby riderHit]
     node src/world/effects/dev/still.mjs --windows wide --packed public/assets --out out/work/guide --replay <ride> --guide <step>:180 \
          --guideblock 10 [--flashing reduced|off] [--guidecontrol 60]
     python3 assets-src/fx-flare/flash_guide.py control --folder out/work/guide --window wide --word on

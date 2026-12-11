@@ -2188,14 +2188,18 @@ try {
   //   --replay judged/la1-1-none-seed-20261202-wide.json --busiest 180
   // The stored ride played to its end; <out>/busiest-<window>.json names the first of the 180 steps in a row on which the rules reported the most events
   // (dev.ts, busiest): the stretch is chosen by the ride, by no eye.
+  //   --busiestby riderHit   the ONE event counted, by the rules' own name for it (a hit on the knight); left out, every event. Where the ride
+  //   reported no such event the job FAILS: no stretch is named for an event that never was.
   if (typeof a.busiest === 'string' || typeof a.busiest === 'number') {
     const span = Number(a.busiest);
     for (const name of names) {
       const w = await open(name);
       const got = await w.page.evaluate(([s]) => window.effectsDev.rideToStep(s), [replay ? replay.steps : 0]);
-      const found = await w.page.evaluate(([s]) => window.effectsDev.busiest(s), [span]);
+      const by = typeof a.busiestby === 'string' ? a.busiestby : '';
+      const found = await w.page.evaluate(([s, b]) => window.effectsDev.busiest(s, b), [span, by]);
+      if (by !== '' && found.events <= 0) { failed = true; console.error(`effects still: ${name}: the ride reported no event named ${by} in ${found.played} steps (or fewer steps than the stretch): no stretch is named`); await w.context.close(); continue; }
       writeFileSync(at(`${OUT}/busiest-${name}.json`), JSON.stringify({ window: name, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, span, ...found, rideEnd: got, theFilesSteps: replay ? replay.steps : null }, null, 1) + '\n');
-      console.log(`effects still: ${name}: the busiest ${span} steps begin at step ${found.first} (${found.events} events of ${found.eventsOfTheRide}; ${found.played} steps played, the ride's end ${got.end})`);
+      console.log(`effects still: ${name}: the busiest ${span} steps${by ? ` by ${by}` : ''} begin at step ${found.first} (${found.events} events of ${found.eventsOfTheRide}; ${found.played} steps played, the ride's end ${got.end})`);
       if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
       await w.context.close();
     }
