@@ -180,7 +180,7 @@ beforeAll(async () => {
 const told = <T extends { part: string; file: string; text: string }>(off: readonly T[], of: (w: T) => string): string[] => [...new Set(off.map((w) => w.part))].map((part) => `${part}: ${off.filter((w) => w.part === part).length}, e.g. ${off.filter((w) => w.part === part).slice(0, HALF).map((w) => `${w.file} ${w.text} ${of(w)}`).join('; ')}`);
 
 // THE TABLE STOOD EMPTY from Dec 6, 2026, 2:20 PM MT until the rule here (row O3097): with no plate named there is nothing to judge, and the clauses below are skipped, not passed.
-describe.skipIf(Object.keys(BOXED).length === 0)('a plate laid by its word\'s box is as high as its letters ask and takes no row from a piece over it or under it', () => {
+describe('a plate laid by its word\'s box is as high as its letters ask and takes no row from a piece over it or under it', () => {
   it('the table names such plates by screen, each with a flat face in the table of edges, and carried files lay words on every one', () => {
     expect(Object.keys(BOXED).length).toBeGreaterThan(0);
     const named = Object.entries(BOXED).flatMap(([screen, parts]) => parts.map((part) => ({ screen, part })));
