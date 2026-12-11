@@ -2083,3 +2083,28 @@ more than the loop means; the test of two bodies stays) and the lead took that h
   line with this head listed beside it; red, he sends the cause and nothing of it lands. The hit on the
   step he withdraws stays with row O3067; the measure of the one ride in ten went to the elites builder.
   O3010 is done (the keeper told at 5:51 AM MT).
+- RIDDEN ON MAIN'S RULES (floor reader 5, his mail of 7:04 AM MT; STATED, his measure): the file stands
+  byte for byte in his line as `6d955643cf20d45a3e2a754ca9393656d649f52b`, under his head
+  `f5baa44dc36c95f5c53473cfe5eb4f43a457092e` on `agent/floor_reader_5-lands`; on his merged tree (main
+  `567ee9a4` with the enemies builder's line beneath) the file alone gave 63 of 63 at the data's own row and
+  with the disk turned to 0.67, 0.83 and 1.00; none of his 43 clauses is lacking in it.
+
+### A row lent, not laid (agent E, Dec 11, 2026, 7:07 AM MT)
+
+The floors builder asked (6:58 AM MT, by the lead's fb51) for a row of
+`tests/sim/cards/outside-rides.list.ts` for his `tests/world/light/dev/light.ts`, red at the walk's l.155 in
+the dry copy of the sixth landing (floor reader 2, 6:34 AM MT). This seat's tree does not hold that file, so a
+head of this seat with the row is red alone (the row's own test, l.167: "is gone and still has a row").
+The list was LENT to him by name for that one row; he laid it on
+`cce3a1e53b8ebde85d9c110027510cc9dc49e967` over his `b22490fc`, and the lead ruled that it stays there
+(cch191, 7:06 AM MT).
+
+- MEASURED on a scratch copy of `e91c329d`, alone (6:59 to 7:01 AM MT): with his file read from `b22490fc`,
+  main `567ee9a4`'s list and the row after the row of `tests/world/floors/dev/walls.ts`, the test of l.155
+  and the row's own test pass; with the row and without his file the row's own test is red.
+- NOT MEASURED: the whole file green. This seat carries no `assets-src`: the five rows of it and the two
+  tests that name them are red here, and a stand-in file stood for the folder.
+- READ: the list of `e91c329d` (199 lines) lacks the row of `tools/keys-laid.mjs` that main's list (203
+  lines) has; it merges clean (floor reader 2), nothing done.
+- THE SCRATCH of the sweep and of these rides is removed from `/tmp` by the lead's yes (cch191), each path
+  by name; free disk 3,920 MB before, 4,465 MB after (7:06 AM MT).
