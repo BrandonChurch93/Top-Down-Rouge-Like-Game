@@ -743,29 +743,20 @@ function toRingWall(ring: { x: number; y: number; r: number }, from: Vec, aim: n
 
 /**
  * The leading edge of a travelling body: a band as wide as the lane and boss_leading_edge_L deep at its front (l.155).
- * PICK (the same line gives the depth and no shape): a capsule across the lane, its radius half the depth.
+ * PICK (a working pick; the same line gives the depth and the width and no shape): the band is a rectangle, the
+ * contract's box, so wide and so deep, its four corners with it; it is the lane's own shape for the piece of
+ * the lane the band lies on (lane.ts, laneTold; the keeper's row O779). To undo: a capsule across the lane,
+ * its radius half the depth, as it was until Dec 10, 2026.
  * `ran` is how far the front has gone from the lane's start. The band is cut at the lane's start (the lead's
  * ruling of Dec 3, 2026, 5:25 PM MT, by the manager's BUILD-36, point one: "the Charge's and the Twin's
  * leading edge hurts nowhere behind the card's near end (the lane's start); its depth (boss_leading_edge_L),
  * its width and its place at the body's front are otherwise untouched"; l.153, the lane starts at the body's
- * front): until the front is the band's depth past the start, the band is as deep as the front has gone, and
- * its shape is that of a lane so long (lane.ts, laneTold).
+ * front): until the front is the band's depth past the start, the band is as deep as the front has gone.
  */
-function leadingEdge(boss: Enemy, aim: number, kit: Kit, ran: number): Shape {
-  const r = kit.leadingEdgeL / 2;
+function leadingEdge(boss: Enemy, aim: number, kit: Kit, ran: number): HazardShape {
   const f = front(boss, aim);
-  if (ran < kit.leadingEdgeL) {
-    const back = Math.max(0, ran);
-    return laneTold({ x0: f.x - cos(aim) * back, y0: f.y - sin(aim) * back, x1: f.x, y1: f.y, r: boss.hurtRadius });
-  }
-  // The band's middle line lies half its depth behind the front; its ends stop short of the lane's sides by
-  // the cap's radius, so the shape is as wide as the lane.
-  const cx = f.x - cos(aim) * r;
-  const cy = f.y - sin(aim) * r;
-  const half = Math.max(0, boss.hurtRadius - r);
-  const sx = -sin(aim) * half;
-  const sy = cos(aim) * half;
-  return { kind: 'capsule', x0: cx - sx, y0: cy - sy, x1: cx + sx, y1: cy + sy, r };
+  const back = Math.min(kit.leadingEdgeL, Math.max(0, ran));
+  return laneTold({ x0: f.x - cos(aim) * back, y0: f.y - sin(aim) * back, x1: f.x, y1: f.y, r: boss.hurtRadius });
 }
 
 /**
@@ -2094,19 +2085,12 @@ function lungeLane(card: LungeLane, l: { x: number; y: number; aim: number; trav
 }
 
 /**
- * The shape a lunge's lane is told by, and so the ground its lunge may hurt on: the lane's width, its two
- * ends rounded inside the lane's length.
- * STAND-IN (lane.ts, laneTold; the manager's ruling BUILD-36 names this pick the stand-in of every lane until
- * each reader of a hazard's shape takes the contract's box; the lane as the plan draws it is in Hazard.mark):
- * a capsule as wide as the lane that does not reach past either end of it. A lane shorter than it is wide
- * holds no such capsule: its shape is laneTold's, across it.
+ * The shape a lunge's lane is told by, and so the ground its lunge may hurt on: the lane's rectangle, the
+ * contract's box, long or short (lane.ts, laneTold; the stand-in capsule of the ruling BUILD-36 is ended, the
+ * keeper's rows O779 and O842).
  */
-function lungeTold(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }): Shape & { kind: 'capsule' } {
-  const r = card.wideL / 2;
-  if (l.travel < r + r) return laneTold(lungeLane(card, l));
-  const a = along(l, inLane(l.travel, r, 0));
-  const b = along(l, inLane(l.travel, r, l.travel));
-  return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+function lungeTold(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }): HazardShape {
+  return laneTold(lungeLane(card, l));
 }
 
 /**
@@ -2116,7 +2100,7 @@ function lungeTold(card: LungeLane, l: { x: number; y: number; aim: number; trav
  * own centre and kept inside the lane's two ends; a tick hurts on the ground it swept. With the card's
  * numbers the depth is the lane's width, so it fills the lane and never leaves the shape that was told.
  */
-function lungeBody(card: LungeLane, l: LungeTold, s0: number, s1: number): Shape {
+function lungeBody(card: LungeLane, l: LungeTold, s0: number, s1: number): HazardShape {
   const r = card.deepL / 2;
   // A lane shorter than the body is deep holds no such body: the whole of the lane's told shape hurts, and
   // nothing beyond the lane's two ends (GAME-PLAN-settings.md l.133; the ruling's point one).
@@ -2256,7 +2240,7 @@ function inheritedRange(state: State, kit: Kit, boss: Enemy, move: Inherited): b
  * mark its way out is checked against, and the ticks its strike hurts for; null for a rush with no run
  * that way (lungeFrom).
  */
-function inheritedMark(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: Inherited, aim: number): { shape: Shape; mark: (fromDamage: number) => Kept; strike: number } | null {
+function inheritedMark(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: Inherited, aim: number): { shape: HazardShape; mark: (fromDamage: number) => Kept; strike: number } | null {
   const kit = kitFor(state, ctx);
   if (move === 'cutin' || move === 'ram') {
     const c = move === 'cutin' ? kit.giant.cutin : kit.giant.ram;
@@ -2673,7 +2657,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   if (barred) return restInstead(state, ctx, fight);
   const tellS = tellOf(kit, own, card);
   let strikeS = card.strikeS ?? 0;
-  let shape: Shape;
+  let shape: HazardShape;
   // The card's rectangle of a run, kept on its hazard as its printed footprint (layTell).
   let printed: Lane | null = null;
   switch (attack) {
@@ -3159,6 +3143,39 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   }
   const giant = enemyById(state, fight.enemyId);
   if (giant && born.length > 0) ctx.modules.enemies.landRuleCalled?.(state, ctx, giant, born);
+  marksAtBirth(fight, born);
+}
+
+/**
+ * The call's entry marks from the step its helpers are born (the lead's ruling ld8y of Dec 10, 2026, 7:54 AM
+ * MT, on the Land 8 team's row D8: "from the step of the birth on a mark is drawn only where a body stands
+ * on it or enters by it; the marks of the followers that left for their places behind their first end at the
+ * birth step, so that no empty mark stands and promises an entry"). Asked once, on that step, after the
+ * land's rule has made of the born what it makes (callHelpers): the key keeps the marks a body of this call
+ * stands on, in their order, with the call's ticks, to the strike's end as before (keepMarks); with none left
+ * the key is deleted (the contract's "never an empty list"). `own.marks`, the points the call was told by,
+ * is untouched.
+ * PICK (the ruling names "stands on it" and no measure): a body stands on a mark where its middle is no
+ * farther from the mark than its own radius, the measure of the Land 8 team's ride
+ * (tests/lands/la8/called-marks-ride.test.ts). To undo: another measure in `on`.
+ * PICK (the ruling names the followers of a file; ENEMIES-bosses.md l.108 "through the ring wall or on an
+ * entry mark"): the term is held of every mark no body of the call stands on at the birth, whatever emptied
+ * it: a follower gone behind its first; a helper that entered through the wall off its mark because the
+ * rider stood within boss_helper_clearance_L of it (entryOf); a mark whose helper the cap left unborn. The
+ * followers enter by their first's mark, which a body stands on, so that mark stays. To undo: keep the marks
+ * of the last two kinds.
+ */
+function marksAtBirth(fight: BossFight, born: readonly Enemy[]): void {
+  const told = fight.entryMarks;
+  if (!told) return;
+  const on = (m: Vec): boolean => born.some((e) => !e.gone && dist(e.pos, m) <= e.radius);
+  const kept = told.marks.filter(on);
+  if (kept.length === told.marks.length) return;
+  if (kept.length === 0) {
+    delete fight.entryMarks;
+    return;
+  }
+  told.marks = kept;
 }
 
 /**
