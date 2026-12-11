@@ -1,5 +1,89 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 133: TESTS ALONE, NO MOVER. THE FAILING TEST OF O2941: THE MUSTER LINE SHOWS NO ENTRY CHEVRON WHERE ITS MARK BEGINS OFF THE SCREEN
+
+WRITTEN 9:20 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sixth, this commit
+over J 132's e68ac602 (one child of the fifth round's join's child aab567c1). For the SIXTH round. Never
+rebased, never forced. By the lead's bb54 (9:05 PM): "the failing test of it as tests alone with its row from
+the keeper (an expected failure with the row named ...), over your head for the sixth; the cure is the app
+builders". The row: O2941 (the keeper, 9:06 PM). This record stands over J 130 on this head: J 131 lies on
+agent/boss_builder-wayout-seeds (392f0ad1).
+
+THE FAULT (found 9:03 PM while reading the second red of J 132, named to the lead 9:04 PM). The stronger
+Warlord's Muster Line lays each of its two sides with a mark under 'stampede', a box: the side's rectangle
+from the start wall to the far wall (src/sim/boss/warlord.ts). The side is TOLD by another shape (`sidesOf`:
+a capsule wide enough to reach the wall from any aisle; at LA3.8 radius 10.6 L, lying 8.9 L beside the
+mark). src/ui/lane-entry.ts (`cardBox`) takes a mark's box only where it holds the told shape's two ends, so
+it reads the capsule, whose line never comes into the screen: no chevron, against
+game-plan/BALANCE-feel.md l.105. `sidesOf` is the same on main; lane-entry.ts is new with the app's 85c3b0ec.
+
+THE LEAD'S RULING (bb54, a working ruling until the two owners speak): a fault a player would meet, in a
+piece new with the fifth, so it does not hold the fifth: a row for the sixth. Whose: THE READER'S. "The mark
+is what a player sees, so where a line that hurts carries a mark the chevron is read off the mark; the told
+form stays as wide as its rule needs and the roles file does not move."
+
+THE TEST: tests/app/muster-line-chevron.test.ts, new, mine (in the app's folder beside the ride it was found
+in; it uses tests/app/helpers as that ride does; told to the app's builder with the sha). It rides the fights
+of the stronger Warlord in the data's order in the narrowest window to the first in which a boss's lane told
+by another shape than its card's rectangle has that rectangle begun off the screen on a tick of its tell.
+- Clause 1, green: THE CASE STANDS (such a fight is found, a chevron is owed on some tick).
+- Clause 2, `it.fails`, EXPECTED FAIL O2941: on every owed tick the reader gives the chevron's place as the
+  mark's rectangle gives it, and the chevron is laid.
+No number of the game is typed; three limits of the test (the loop's 240,000 ms, 12,000 steps a fight, a
+hair of 1e-9 L).
+
+MEASURED (log /tmp/q18/o2941-red.log): phoneUpright, LA3.8 fight 0, the fifth fight of the stronger Warlord
+in the data's order (4 ridden before it show no such tick), 12,000 ticks of it: the Muster Line alone; a
+chevron owed on 660 ticks of a tell (a lane each), the rectangle begun 0.216 to 0.669 L off the screen;
+read by the reader on 0, laid on 0. The first: tick 1007, hazard 3, the reader gives null, the rectangle
+gives the right side at (5.613, -0.781). The file: 1 passed, 1 expected fail, 17 s. tsc --noEmit 0.
+`node tools/skips.mjs --check` PASS with the new row (171 rows).
+
+ANOTHER HAND'S FILE TOUCHED: tests/tools/skips.list.ts, one row and its ADDED note, by that file's own rule
+(TO ADD A SKIP: add its row in the same hand-in). Owner of the row: boss_builder; lifts: O2941.
+
+TO LIFT: when the app's builder's cure stands, clause 2 fails to fail; turn `it.fails` to `it` and take the
+row out of tests/tools/skips.list.ts in that hand-in.
+
+## J 132: NO MOVER, TESTS ALONE. THE CHEVRON CLAUSES OF A BOSS'S LANE ARE PINNED TO THE BOX (THE REDS OF THE FIFTH ROUND'S JOIN)
+
+WRITTEN 9:14 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-chevron-pin,
+e68ac60283ad1e5f9879abbca97ff2f9ca339154, ONE commit, ONE child of
+aab567c12d10895effef722df300c27f1e3c8214, pushed and read back. It holds two test files and nothing else;
+this record is written here, on the next head, so that commit could be the two files alone.
+
+THE ASK (the landing builder, 8:57 PM): on the join afdbda1a tests/ui/boss-lane-chevron.test.ts was 8 red
+of 16 and tests/app/lane-chevron-ride.test.ts 2 red of 2; "is the chevron a player sees still right for a
+box (then a pin ...)?" THE ANSWER: yes, a pin. TWO FILES OF ANOTHER HAND, the app's builder's: his yes 9:01
+PM ("no clause dropped and no count lowered"); the lords' builder's 9:00 PM (he writes none); the lead's
+bb54 (A).
+
+THE CAUSE. The stand-in capsule of a boss's lane is ended; the lane is told by its card's rectangle, the
+contract's box. The first file lays lanes by src/sim/boss/lane.ts, laneTold: my J 121, ba0d2ca0 (O779,
+O842). The ride finds the Bombardier's Fuse Roll and the Skylord's Swoop, lanes of the roles
+(src/sim/boss/role.ts, laneTold): the roles' builder's 9e1e3621 (O783). A CORRECTION OF MY FIRST LINE to
+the landing builder (8:59 PM, "ba0d2ca0 is the cause"): MEASURED, with ba0d2ca0 alone put back the ride
+stays red; with both put back it is 2 of 2. The clauses asked the told shape for a capsule and read its
+first end.
+
+THE PIN. Every clause on a chevron stands word for word. What asked a capsule asks the box, equal to the
+mark's own rectangle; the place the stand-in's capsule began at is reckoned from the card's lane (half the
+lane's width in from the rectangle's first end; `drawnIn` in the ride), so each clause measures against the
+same place as before. One clause added in the ride (`held`): what tells the lane is its card's rectangle on
+every tick of its tell. No number of the game typed; one limit of the test (1e-9 L). The widths are read
+from the mark: Fuse Roll 1.0 L (game-plan/ENEMIES-bosses.md l.386), Swoop 1.8 L (l.432); the chevron's rule
+is game-plan/BALANCE-feel.md l.105.
+
+NO COUNT LOWERED, MEASURED. The ride as it was, over the join with both stand-ins put back (a probe by
+`git apply` of the two reversed diffs, taken out again by `git apply -R`; logs /tmp/q18/chev-orig.log,
+chev-green2.log), and the new ride on the join print the same two lines, number for number: phoneUpright
+LA1.7 fight 2 after 19 fights, 8 lanes of Fuse Roll, 60 of 60 ticks of each tell with a chevron and with
+the drawn-in place on the screen, the strike 0.004 to 0.929 along the line, set out 0.027 against 0.473 L;
+LA2.4 fight 1 after 37 fights, 11 lanes of Swoop, 792 ticks with a chevron, 1 lane dividing the readings on
+72 (a reading of the shape lays 720), set out 0.083 against 0.817 L.
+
+RIDDEN on e68ac602: the two files 18 of 18; tsc --noEmit 0. The whole test list is not run.
+
 ## J 130: A FILE OF LAND 8 IS READ BY ITS FILE IN THE GIANTS' MARKS TEST (THE LANDING BUILDER'S lb-98)
 
 WRITTEN 6:29 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-la4-marks, this
