@@ -84,6 +84,35 @@ const MEASURE: Record<string, (p: Plan) => number> = {
   'the longer side of a whole picture': (p) => Math.max(...p.from),
 };
 
+/** The plan's one measure as made: a whole px, rounded up. */
+const madeMeasure = (p: Plan): number => Math.ceil(MEASURE[p.by]!(p) * p.scale - HAIR);
+/** The words of the clause of a side, each for one thing it refuses. */
+const UNDER = 'under its widest draw';
+const OVER_ONE = 'a px a stretch, or more, over the plan\'s one scale';
+const NOT_THE_END = 'the plan\'s last line is not the side';
+/**
+ * THE CLAUSE OF A SIDE (KIT 160; until then it held every side under one px a cut line over its widest draw, which
+ * is the plan's rule of a whole picture and of a plate and not of a frame: the output of that red is kept in
+ * assets-src/ui-kit/red/). The plan makes the one measure the game scales the picture by a whole px, rounded up
+ * (pipeline/art/ui_kit.trim.mjs `planOf`: a frame's top slice, a plate's height, a whole picture's longer side,
+ * named in the plan's `by`), and scales every stretch between two cut lines by that measure made over that
+ * measure as cut, each rounded up to a whole px by itself. So: no side stands under its widest draw, and a side
+ * stands under one px a stretch over itself at that one scale. What it finds wrong with a side of `side` px that
+ * was `was` px as cut, between the lines `lines` of the plan `p`; nothing where the side holds. KIT 161 PROVES
+ * THAT IT BITES, below.
+ */
+const sideFaults = (side: number, was: number, lines: [number, number][], p: Plan): string[] => {
+  const one = madeMeasure(p) / MEASURE[p.by]!(p);
+  const faults: string[] = [];
+  if (!(side >= was * p.scale - HAIR)) faults.push(UNDER);
+  if (!(side - was * one < lines.length - 1)) faults.push(OVER_ONE);
+  const [endWas, endSide] = lines[lines.length - 1]!;
+  if (endWas !== was || endSide !== side) faults.push(NOT_THE_END);
+  return faults;
+};
+/** The two sides of a picture as the clause reads them: the side as made, as cut, and the plan's lines along it. */
+const sidesOf = (size: [number, number], p: Plan): [number, number, [number, number][]][] => [[size[0], p.from[0], p.x], [size[1], p.from[1], p.y]];
+
 /** One list of pictures outside the base, held as `HOLD` says: every clause of the head, of each. */
 const holds = (title: string, words: string, PARTS: string[], HOLD: string): void => {
   // (The suite's line stands by itself and ends as tests/world/kit/ui_kit.test.ts reads it: every suite of the kit names the one limit.)
@@ -102,24 +131,10 @@ const holds = (title: string, words: string, PARTS: string[], HOLD: string): voi
         expect(row.trimmed, `${name}: not trimmed`).toBeDefined();
         expect(p!.from, name).toEqual(cut.register.parts[name]!.size);
         expect(row.size, name).toEqual(p!.size);
-        // THE ONE SCALE (KIT 160; until then this clause held every side under one px a cut line over its widest draw,
-        // which is the plan's rule of a whole picture and of a plate and not of a frame: the output of that red is
-        // kept in assets-src/ui-kit/red/). The plan makes the one measure the game scales the picture by a whole px,
-        // rounded up (pipeline/art/ui_kit.trim.mjs `planOf`: a frame's top slice, a plate's height, a whole
-        // picture's longer side, named in the plan's `by`), and scales every stretch between two cut lines by
-        // that measure made over that measure as cut, each rounded up to a whole px by itself. So: no side stands
-        // under its widest draw, and a side stands under one px a stretch over itself at that one scale.
-        const measureCut = MEASURE[p!.by]!(p!);
-        const measureMade = Math.ceil(measureCut * p!.scale - HAIR);
         // (Where the plan writes the made measure down, it is that whole px: a frame's top slice, a plate's height.)
-        if (row.kind === 'frame') expect(p!.y[1], name).toEqual([measureCut, measureMade]);
-        if (row.kind === 'plate') expect(row.size[1], name).toBe(measureMade);
-        const one = measureMade / measureCut;
-        for (const [side, was, lines] of [[row.size[0], p!.from[0], p!.x], [row.size[1], p!.from[1], p!.y]] as [number, number, [number, number][]][]) {
-          expect(side, name).toBeGreaterThanOrEqual(was * p!.scale - HAIR);
-          expect(side - was * one, name).toBeLessThan(lines.length - 1);
-          expect(lines[lines.length - 1], name).toEqual([was, side]);
-        }
+        if (row.kind === 'frame') expect(p!.y[1], name).toEqual([MEASURE[p!.by]!(p!), madeMeasure(p!)]);
+        if (row.kind === 'plate') expect(row.size[1], name).toBe(madeMeasure(p!));
+        for (const [side, was, lines] of sidesOf(row.size, p!)) expect(sideFaults(side, was, lines, p!), `${name}: a side of ${side} px, ${was} as cut, at ${p!.scale}`).toEqual([]);
       }
     });
 
@@ -142,6 +157,56 @@ const holds = (title: string, words: string, PARTS: string[], HOLD: string): voi
     });
   });
 };
+
+// KIT 161: THE CLAUSE OF A SIDE BITES. KIT 160 set it by the plan's one scale; so that this is not a test loosened
+// in silence, each side of each of the ten pictures is handed to it three times more with one thing moved: one px
+// under the least whole px that is not under its widest draw; the least whole px that stands a px a stretch over
+// the one scale; and one px under that, the most the clause lets stand. The plan's last line is moved with the side,
+// so that each refusal is for its own reason and no other. THAT THESE THREE BITE is shown by the clause with one
+// line moved four ways, each run red (the output: assets-src/ui-kit/red/, the file whose name begins "KIT 161").
+// WHAT KIT 160 MOVED, SAID EXACTLY (a count of the kit builder's own on the plan's rows of the ten, Dec 11, 2026, no
+// test: STATED): the most px a side may stand at is fewer than under the bound before on 14 of the 20 sides, the
+// same on 2, and more on 4: both sides of the parchment frame by 2 px, the tooltip's width by 1 and the danger
+// button's length by 1.
+describe('the clause of a side refuses a side that is not the plan\'s (KIT 161)', { timeout: READS_MS }, () => {
+  const all = [...OVER_PARTS, ...MENUS_PARTS, ...OVER_PARTS_160];
+  /** The lines with their last moved to end at `side`. */
+  const endingAt = (lines: [number, number][], side: number): [number, number][] => [...lines.slice(0, -1), [lines[lines.length - 1]![0], side]];
+  const each = (see: (name: string, was: number, lines: [number, number][], p: Plan) => void): number => {
+    let sides = 0;
+    for (const name of all) {
+      const row = made.register.parts[name]!;
+      const p = plan[row.file]!;
+      for (const [, was, lines] of sidesOf(row.size, p)) { see(name, was, lines, p); sides += 1; }
+    }
+    return sides;
+  };
+
+  it('a side one px under its widest draw is refused for that alone, of both sides of all ten', () => {
+    const sides = each((name, was, lines, p) => {
+      const side = Math.ceil(was * p.scale - HAIR) - 1;
+      expect(sideFaults(side, was, endingAt(lines, side), p), `${name}: ${side} px of ${was} at ${p.scale}`).toEqual([UNDER]);
+    });
+    expect(sides).toBe(2 * all.length);
+  });
+
+  it('the least side a px a stretch over the one scale is refused for that alone, and one px under it stands', () => {
+    const sides = each((name, was, lines, p) => {
+      const one = madeMeasure(p) / MEASURE[p.by]!(p);
+      const side = Math.ceil(was * one + (lines.length - 1) - HAIR);
+      expect(sideFaults(side, was, endingAt(lines, side), p), `${name}: ${side} px of ${was} at the one scale ${one}`).toEqual([OVER_ONE]);
+      expect(sideFaults(side - 1, was, endingAt(lines, side - 1), p), `${name}: ${side - 1} px of ${was} at the one scale ${one}`).toEqual([]);
+    });
+    expect(sides).toBe(2 * all.length);
+  });
+
+  it('a side that is not where the plan\'s last line ends is refused for that alone', () => {
+    each((name, was, lines, p) => {
+      const side = lines[lines.length - 1]![1];
+      expect(sideFaults(side, was, endingAt(lines, side + 1), p), name).toEqual([NOT_THE_END]);
+    });
+  });
+});
 
 holds('the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132)', 'held over a ride', OVER_PARTS, OVER);
 holds('two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159)', 'held for the menus', MENUS_PARTS, MENUS);
