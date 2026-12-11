@@ -64,3 +64,24 @@ test('regularMovePoseRate: the reader stops by name', () => {
   stops(withLine((l) => l.replace(` ${second},`, ` ${first},`).replace(` ${second}.`, ` ${first}.`)), /stands twice/);
   stops(withLine((l) => l.replace(`${marked} ${view.perS[first]} `, `${marked} 0 `)), /is not above 0/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('regularMovePoseRate: the row is read as the last of its table and in a table that opens the file; a row of one cell more, a table with no rule and a name in the first cell each stop the reader; two gaits are enough', () => {
+  const marked = '`' + view.name + '`';
+  const all = linesOf(prov.file);
+  let top = prov.line - 1;
+  while (top > 0 && all[top - 1].startsWith('|')) top--;
+  const lines = (f) => (a) => ({ ...a, linesOf: (file) => (file === prov.file ? f(a.linesOf(file)) : a.linesOf(file)) });
+  // the last row of its table: an empty line laid after it
+  assert.deepEqual(run(lines((ls) => [...ls.slice(0, prov.line), '', ...ls.slice(prov.line)])).value, view);
+  // the table opens the file: its heading, its rule and the row alone
+  assert.deepEqual(run(lines((ls) => [ls[top], ls[top + 1], ls[prov.line - 1]])).value, view);
+  const under = /stands under no heading of a table with as many cells/;
+  stops(withLine((l) => `${l} one cell more |`), under);
+  stops(lines((ls) => ls.map((l, i) => (i === top + 1 ? l.replace(/-/g, 'x') : l))), under);
+  stops(withLine((l) => { const c = l.split('|'), at = c.findIndex((x) => x.includes(marked)); [c[1], c[at]] = [c[at], c[1]]; return c.join('|'); }), under);
+  // two gaits alone are read
+  assert.ok(view.order.length > 2);
+  const two = prov.words.split(',').slice(0, 2).join(',') + '.';
+  assert.deepEqual(run(withLine((l) => l.replace(prov.words, two))).value.order, view.order.slice(0, 2));
+});

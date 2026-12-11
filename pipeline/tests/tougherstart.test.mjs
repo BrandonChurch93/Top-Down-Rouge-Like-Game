@@ -57,3 +57,11 @@ test('tougher start: the reader stops by name when the heading, the sentence, th
   stops({ plan: withLine(prov.line, (l) => l.replace(`From minute ${view.fromMinute},`, `From minute ${past},`)) }, /0 rows of the minute pattern start at/);
   { const m = copy(views.minutePattern); m.rows.push(copy(m.rows.find((r) => r.clock === view.clock))); stops({ minute: m }, /2 rows of the minute pattern start at/); }
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026): the plan's own
+// bullet on made-up pages of a few lines.
+test('tougher start: the bullet may be the last line of the file; a line above the heading and a heading that follows are no lines under the heading', () => {
+  const bullet = planLines[prov.line - 1];
+  assert.deepEqual(made({ plan: [`## ${HEADING}`, bullet].join('\n') }).value, view);
+  assert.deepEqual(made({ plan: [bullet, `## ${HEADING}`, bullet, `## ${sentence}`].join('\n') }).value, view);
+});
