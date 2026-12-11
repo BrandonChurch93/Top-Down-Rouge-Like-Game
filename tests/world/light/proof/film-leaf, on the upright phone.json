@@ -615,6 +615,674 @@
   13,
   15
  ],
+ "liveShapesWhereTheyChange": [
+  {
+   "step": 30000,
+   "shapes": [
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30002,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30009,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30015,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30016,
+   "shapes": [
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30026,
+   "shapes": [
+    "comet_flail live circle",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30029,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30038,
+   "shapes": [
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30045,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30053,
+   "shapes": [
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30061,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30064,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_blight live circle"
+   ]
+  },
+  {
+   "step": 30065,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30075,
+   "shapes": [
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30076,
+   "shapes": [
+    "comet_flail live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30077,
+   "shapes": [
+    "comet_flail live circle",
+    "comet_flail live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30082,
+   "shapes": [
+    "comet_flail live circle",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30088,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30089,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30097,
+   "shapes": [
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30104,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30111,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_storm live capsule",
+    "mutation_storm live capsule"
+   ]
+  },
+  {
+   "step": 30112,
+   "shapes": [
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30120,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30128,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30134,
+   "shapes": [
+    "comet_flail live circle",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30140,
+   "shapes": [
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30143,
+   "shapes": [
+    "comet_flail live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30147,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "thunder_bell live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30149,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30156,
+   "shapes": [
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30163,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30171,
+   "shapes": [
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  },
+  {
+   "step": 30179,
+   "shapes": [
+    "greatsword live sector",
+    "comet_flail live circle",
+    "comet_flail live circle",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule",
+    "mutation_fire live capsule"
+   ]
+  }
+ ],
  "swingsOfTheSword": [
   {
    "step": 30002,
@@ -766,12 +1434,12 @@
  "label": "MEASURED on these pictures: one run of steps, one window, software drawing, JPEG pictures. Relative luminance by the web guide's formula.",
  "pages": [
   {
-   "file": "Dusk Knight - Working - the light in motion step by step, before and after rule 28, on the upright phone - 2424x4119.jpg",
-   "bytes": 2981641,
-   "quality": 86,
+   "file": "Dusk Knight - Working - the light in motion step by step, before and after rule 28, on the upright phone - 2424x4140.jpg",
+   "bytes": 2605202,
+   "quality": 82,
    "size": [
     2424,
-    4119
+    4140
    ]
   }
  ],
