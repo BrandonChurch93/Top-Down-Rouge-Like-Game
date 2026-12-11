@@ -41,6 +41,8 @@ export const RESET = 'reset';
 export const CONTROL = { reset: 'menu.remap.reset', cancel: 'menu.common.cancel', back: 'back', tab: { keyboard: 'menu.remap.tab_keyboard', controller: 'menu.remap.tab_controller' } } as const;
 const SLOT = 'slot:';
 export const slotControl = (action: string, slot: number): string => `${SLOT}${action}:${slot}`;
+/** Whether a control of the view is a slot's. */
+export const isSlot = (control: string): boolean => control.startsWith(SLOT);
 
 const ACTION = 'menu.remap.';
 const CHOICE = 'menu.settings.choice.';

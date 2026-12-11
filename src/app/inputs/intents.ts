@@ -9,7 +9,7 @@ import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
 import { TURN } from '../../ui/binders/g2/turn';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
-import { DEVICES as REMAP_DEVICES, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
+import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
 import type { Device, RemapView } from '../../ui/binders/remap_keys';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
@@ -143,7 +143,20 @@ export class Focus {
     // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
     // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
     // its first control that is not of the header (Back, the gear, a panel's X), so Confirm never leaves by Back.
-    return kept ? this.id : (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
+    if (kept) return this.id;
+    // REMAP KEYS OPENS ON ITS FIRST SLOT (game-plan/GAME-PLAN-settings.md l.314: "Focus order: top-to-bottom,
+    // left-to-right matching visual layout"; floor reader 7's fault 14; the screens app builder's form of
+    // Dec 10, 2026, 8:19 PM MT: "on Remap keys the focus opens on the first slot of the first row, never on
+    // RESET TO DEFAULTS"). The carried files of the view name `RESET TO DEFAULTS`, the button drawn lowest,
+    // before the list, so by the pick above it was the first: a Confirm given as the view opened, or as a
+    // prompt went whose slot the focus could not go back to, took every set key with no question asked. On
+    // the screens of Remap keys (`PROMPT_OVER`) the first control is the first slot that takes a press, in
+    // the order the list holds its rows; under the capture prompt no slot takes one, and the pick above
+    // stands (CANCEL). PICK: kept to those screens, as the rule of `left` is and for its reason (the proof's
+    // follower keeps the rule of Dec 3). To undo: these two lines out.
+    const slot = PROMPT_OVER.includes(screen.id) ? live.find((c) => isRemapSlot(c.id)) : undefined;
+    if (slot !== undefined) return slot.id;
+    return (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
   on(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
