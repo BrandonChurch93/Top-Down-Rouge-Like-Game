@@ -1,5 +1,56 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 137: O2683, THE STILLS OF ONE OF THE 17 (LA2.5) AND THE MEASURE, MEASURED. THE RING THERE IS THE MARKS' BAND AND IT DRAWS THE SIDE GAP. NO MOVER (a record alone)
+
+WRITTEN 11:09 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-form-b, this record's
+commit over e34ef0fd (J 136). No code and no test changed. The lead's bb61, 11:05 PM MT: "the stills come
+first of all, on the upright phone at one of the 17".
+
+HOW THEY WERE MADE. A probe of mine, not in the tree (/tmp/q18/zz-bb59.ts, zz-bb59.html, zz-bb59-still.mjs: a
+copy of the floors' builder's dev page with three hooks more): the real rules of e34ef0fd at LA2.5, seed
+20261202, the knight set at (-47, 10) a tick before the Runner's fight is due, as
+tests/sim/boss/runner-side-gates.test.ts sets him; from the lock on he rides by inputs alone; the Runner's
+time is run out by its own count. The build's own scene draws each still at the whole tick.
+WHAT THEY ARE NOT: my clone holds no picture (a sparse tree without assets-src's pictures, 6,067 MB of them),
+so NO PACK STANDS and every body and prop is a stand-in (22 stand-ins, 0 pictures). The ring's band is drawn.
+
+WHAT STANDS AT THE 17 PLACES (this sets my 10:47 PM "(a) NO" right). MEASURED by the floors' builder (his
+11:08 PM, not by me): every Runner's Bridge is in lands 2 to 8 and his ring wall is painted for land 1 alone,
+so at the 17 places his painter is not asked; the ring there is the marks' band (src/world/marks/paint.ts,
+`arena`). SEEN on my stills at LA2.5: the band is whole where a gate is barred and CUT AT THE RIGHT where the
+right gate unbars, on the upright phone and on the computer. The fault of ring-wall.ts l.176 and l.177 is
+real and it bites nowhere today; the floors' builder's b72f8067 cures it all the same.
+
+THE MEASURE, MEASURED off the rules' own view at each still (the ring's middle (-45.798, 1.600), 9 L; the
+left gate's point at x -54.798, the right at x -36.798).
+- THE UPRIGHT PHONE (1179 by 2556): the view is 12.225 L by 26.503 L at 1.00x. Its middle follows the
+  knight across; up and down it stood at y -0.752 in every still.
+  - the knight at the lock's place (-47, 10): the left gate 1.69 L outside the left edge, the right 4.09 L
+    outside the right.
+  - the knight at the middle (-45.834, 1.850): the left gate 2.85 L outside, the right 2.92 L outside. The
+    time runs out there, the RIGHT gate unbars: NOTHING of it is in view, and the still shows a whole band.
+  - the knight rides for it: after 66 ticks (he at -41.569) the gate's point is 1.65 L inside the right
+    edge, the gap is in view whole and the fight still lives (the Runner has not left).
+- THE COMPUTER (1920 by 1080): the view is 30.000 L by 16.875 L at 1.25x, on the ring's middle across; both
+  side gates lie 6.00 L inside the side edges and the gap is in view from the middle.
+REASONED from these: "the gate farthest from the knight unbars" (game-plan/ENEMIES-bosses.md l.542), so
+across, the gate that unbars is the ring's width less the knight's own way from it; on the upright phone a
+side gate is out of view at the tick it unbars unless the knight stands within 3.2 L or so of that same
+gate, which the farthest gate seldom is.
+
+WHAT THE PLAN GIVES A PLAYER TO FIND IT BY, READ: game-plan/ENEMIES-bosses.md l.542, "The gate farthest from
+the knight unbars, an edge marker points to it, and the Runner rides for it"; l.127 (LR83), "the Runner's
+gate marks are always on"; game-plan/BALANCE-feel.md l.127, "both Runner exit gate edge marks during a 9 L
+Runner fight". IN THE BUILD, READ by a search and no more: src/ui/edge-marker.ts holds the boss's marker
+(`bossMarker`, where the Runner is) and no word of a gate; the scene builder's line of 10:47 PM says the edge
+marks read no gate. So today a player has the Runner's own road and the boss's marker to follow, and NO
+marker of the gate was found. Not mine to cure; named to the lead.
+
+THE STILLS (under /tmp/q18/bb59-stills, sent to the lead; not in the tree): cure-LA2.5-phoneUpright-
+wall-knight-at-the-lock, -knight-at-the-middle, -time-out-knight-at-the-middle, -chase+66; cure-LA2.5-wide-
+the same four (chase+0: the gap is in view at once). FACTS-cure.json holds the view and the ring of each.
+OWED STILL: the same stills with the game's pictures, from a tree that holds a pack.
+
 ## J 136: O2683, THE 17 BRIDGE PLACES: WHERE THE LOCK HAS NO TOP AND NO BOTTOM GATE TO LEAVE BY, A RUNNER'S GATES LIE LEFT AND RIGHT. NO MOVER OVER f9e5be82. NOT TO BE LISTED ALONE
 
 WRITTEN 10:59 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-form-b, this
