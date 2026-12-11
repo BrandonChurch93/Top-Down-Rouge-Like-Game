@@ -320,6 +320,12 @@
 // stands for 15 tests, each named in the file's `OWED` with what it is short of: the first card's plate not
 // laid (4 cells), laid nearer the cards than at Text 100 (2 cells), the tools' plate on neither hand (9 cells).
 //
+// ADDED (Dec 10, 2026, floor reader 2, lent to the screens app builder for row O571, by the rule above, TO ADD
+// A SKIP; the screens app builder's order of 5:45 PM MT: "the six cells that only the composing can cure are
+// turned to expected fails"; the tools builder's yes of 5:46 PM MT): 1 place new, the fails EXPECTED FAIL O571
+// of tests/ui/hand-card-foot.test.ts. The one place stands for 6 tests, each named in the file's `OWED` with
+// what it is short of: the four windows as carried, and the two phones on the first hand of a first ride.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -433,6 +439,7 @@ export const KEPT = [
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'where both sources hold a file of one name the planning\\\'s is the copy (skipped where research/ is not checked out)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'the carry writes nothing under pipeline/compose/, research/, references/, game-plan/ or prompts/: a whole carry into a folder aside leaves them as they were (skipped where there is no commit to compare with)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/frame-faces.test.ts', how: 'it.skipIf', name: 'the carried table is what the script reads from the kit\\\'s own pictures', owner: 'screens_helper_3', lifts: 'none: a bound of the host (the test rides where python3 with Pillow answers; tests/ui/frame-faces.py reads the pictures of the kit; the row was owed by the hand-in that brought the test and is laid by the lead over the second cut of T61, Dec 8, 2026)' },
+  { file: 'tests/ui/hand-card-foot.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O571 (${name}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'row O571 of the mappers\' list (LEAD-RULINGS.md l.640, LR481 (1), LR487: the lowest words of a card stand over its foot by the band as drawn and a quarter of S.pad_s): a cell is lifted when the composing of the hand gives the room at a card\'s foot (the carried files of src/ui/layouts keep 8 pt on the phones, 10 pt on the iPad and 15 px on the computer; the rule asks 9.25, 11.66 and 17.29); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/ui/kit-register/strips-readers.test.ts', how: 'describe.skipIf', name: 'the readers of the kit\\\'s pictures on a copy of the kit with rows written as strips (R210)', owner: 'screens_helper_3', lifts: 'none: a bound of the host (the tests ride where python3 with Pillow answers; tests/ui/fit/part-edges.py and tests/ui/frame-faces.py read a copy of the kit with rows packed by tests/ui/kit-register/packed-kit.py)' },
   { file: 'tests/ui/kit-register/strips.test.ts', how: 'it.skipIf', name: 'THE SCRIPT THAT WRITES A PACK AND `stripBoxes` TELL ONE SHAPE: the same boxes; a made picture packed and read again is the picture px for px; a side strip lies turned with the clock (its top end at the right of the pack, its left side at the top); the px beside a strip stands in its apron, and beyond the picture\\\'s edge the edge\\\'s own px again (what a picture drawn whole reads beyond its edge); a middle that is not clear is refused', owner: 'screens_helper_3', lifts: 'none: a bound of the host (the test rides where python3 with Pillow answers; tests/ui/kit-register/strips.py writes and reads a pack of a made picture)' },
   { file: 'tests/ui/tall-kinds.test.ts', how: 'describe.skipIf', name: 'a plate the table names a tall kind for is drawn as the tall kind', owner: 'screens_helper_3', lifts: 'UNKNOWN' },

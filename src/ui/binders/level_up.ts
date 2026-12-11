@@ -1,5 +1,6 @@
 // The binder of the Level up hand and of its Banish prompt. See src/ui/bind.ts for a binder's shape.
 import { settingNumber } from '../../data/index';
+import rules from '../../data/ui/rules.json';
 import { views } from '../../data/views';
 import { SKIP_FLOOR_XP } from '../../sim/cards/index';
 import { cardTold, slotReady, toolTold } from '../../sim/cards/told';
@@ -11,7 +12,7 @@ import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { iconWidth } from '../beside';
 import { iconPart } from '../compose';
-import { COMMITTED } from '../kit-register';
+import { COMMITTED, frameIn } from '../kit-register';
 import type { RunUiFacts } from '../run-moments';
 import { needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
@@ -98,7 +99,7 @@ export interface CardFit { card: string; share: number; /** `risen`: with the fo
 /** The head of a card of the file as the file holds it: its name's box and how the name is set, its element's pill where it has one, its rank words' box. */
 interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined; /** The air the file leaves between the foot of the card's tags and its pill, where the card has both (`underTags`). */ air: number | undefined }
 
-interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; /** The room the file lays for the words of a rank's row beside its pips, by `rankRoomKey`, from any card of it. */ rankRooms: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** How wide an element's own words are on one line at the file's Text size, by the faces' own widths (src/ui/own-words.ts `wordWidth`); null where they are not told. */ told(el: LayoutElement): number | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number; /** What the ribbon's two ends take of a state tag's box, as a share of its height (`ribbonEnds`), where this file's shape lays the kit's ribbon (`RIBBON_SHAPES`); null where the tags stay the file's own. */ ribbon: number | null; /** The rows of tags this laying has made, card by card, for the hand's own check of them (`settleTags`). */ rows: TagRow[] }
+interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; /** The room the file lays for the words of a rank's row beside its pips, by `rankRoomKey`, from any card of it. */ rankRooms: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; /** What the lowest words of a card keep over its foot by the rule: the band of its frame as drawn and a quarter of `S.pad_s` (`footRoom`). */ clear: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** How wide an element's own words are on one line at the file's Text size, by the faces' own widths (src/ui/own-words.ts `wordWidth`); null where they are not told. */ told(el: LayoutElement): number | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number; /** What the ribbon's two ends take of a state tag's box, as a share of its height (`ribbonEnds`), where this file's shape lays the kit's ribbon (`RIBBON_SHAPES`); null where the tags stay the file's own. */ ribbon: number | null; /** The rows of tags this laying has made, card by card, for the hand's own check of them (`settleTags`). */ rows: TagRow[] }
 
 /**
  * THE RANK'S ROW OF A CARD WHERE ITS PIPS STAND BESIDE ITS WORDS (the iPad at Text 150, the phones at Text 125 and
@@ -120,6 +121,24 @@ function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
   const body = boxOf(p.body[0]);
   const rule = boxOf(p['footRule']);
   return body !== undefined && rule !== undefined && rule[X] + rule[WIDTH] > body[X] && rule[X] <= body[X] + body[WIDTH];
+}
+
+/** LEAD-RULINGS.md l.640, LR481 (1): "the frame's band plus a quarter of `S.pad_s`" (src/ui/own-words.ts `reachHead`). */
+const QUARTER = 1 / 4;
+const SHAPES = rules as unknown as { label_inset_pt: number; shapes: Record<string, { scale: number } | undefined> };
+/**
+ * O571 (4), THE LOWEST WORDS OF A CARD AND THE BAND OF ITS FRAME (LEAD-RULINGS.md l.640, LR481 (1), LR487): what
+ * the lowest words of a card keep over the card's foot, in the file's units: the band of the card's frame as it
+ * is drawn (src/ui/kit-register.ts `frameIn`, at the card's own `slice_pt`) and a quarter of `S.pad_s` (the
+ * rules' `label_inset_pt` times the shape's `scale`). The carried files keep less (their own `pad`).
+ * PICK (the room is the composing's to give; until it does): `bindCard` brings a card's feet up to it by the
+ * rise of the foot rule alone, into room the body leaves empty. No line is set smaller for it, no head is moved
+ * and no file is changed; a card whose body leaves no room, or whose lowest words are its head's, stays as its
+ * file lays it. TO UNDO: return 0 here.
+ */
+function footRoom(card: LayoutElement, file: BindContext['file']): number {
+  const frame = card.part === undefined ? null : frameIn(COMMITTED, card.part, card.slice_pt);
+  return frame === null ? 0 : frame.band + SHAPES.label_inset_pt * (SHAPES.shapes[file.shape]?.scale ?? 1) * QUARTER;
 }
 
 function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutElement[] = cards): CardForm {
@@ -169,7 +188,7 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
   return {
     heads, pillWidths, rankRooms,
     statHeight: parts.find((k) => / stat \d+$/.test(k.name))?.box?.[HEIGHT], descLines: parts.find((k) => / description$/.test(k.name))?.lines, footLine,
-    pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths, tags, mountFoot, footGap: Number.isFinite(footGap) ? Math.max(0, footGap) : 0,
+    pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, clear: Math.max(0, ...cards.map((card) => footRoom(card, file))), ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths, tags, mountFoot, footGap: Number.isFinite(footGap) ? Math.max(0, footGap) : 0,
     drawn: (el, size) => sizeAt(el, file, size),
     need: (el) => needOf(el, file),
     told: (el) => wordWidth(el, file),
@@ -668,6 +687,13 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
     rise = lower.end - room;
     lower = layLower(card, p, lines, partner, mount, form, share, rise);
     if (over(lower)) { rise = Infinity; lower = layLower(card, p, lines, partner, mount, form, share, rise); }
+  }
+  // O571 (4), `footRoom`: where the card holds as laid and its lowest line still ends inside the rule's room,
+  // the foot rule rises by what is short; kept only where the card still holds and its end did come up.
+  const short = lower.end - ((card.box?.[HEIGHT] ?? Infinity) - form.clear);
+  if (rise === 0 && short > HAIR) {
+    const risen = layLower(card, p, lines, partner, mount, form, share, short);
+    if (!over(risen) && risen.end < lower.end - HAIR) [rise, lower] = [short, risen];
   }
   // The largest share that holds (the lead's order of Dec 5, 2026, 6:56 PM MT). The lines take fewer lines as
   // they are set smaller, and a picture, a rule and a word's least height are not set smaller with them: so the
