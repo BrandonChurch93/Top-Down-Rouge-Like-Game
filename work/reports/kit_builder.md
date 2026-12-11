@@ -5,6 +5,21 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 149, O1487 (THE HOLD OF THE SIX ELEMENT MARKS): THE KIT'S HALF IS MET ON MAIN 57b00891 SINCE KIT 64; THE BINDER'S HALF IS NOT BUILT AND IS NOT MINE; WORDS ALONE (written 7:38 PM MT by the clock, Dec 10, 2026); a child of KIT 148's 93b6109e1042070edf50468da0f51744e049cb0f, this file alone; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, NOT caf5e0f3
+
+THE ROW, in the second screens helper's words as the keeper holds them: "The six rows `icon.element.<line>` of the kit's register are of hold `menus` (asked_by `stable`); Victory and Defeat are drawn at the time `over` ... To show the mark, the kit's builder moves those six rows' hold so that they are held at `over`; the results' binder (src/ui/binders/results.ts) then shows the mark in the picture's place of the line's row. Judged with the screens' unit of Phase 4." KIT 147 called it "Phase 4's screens unit" and read no further; my record of Dec 5 says "not begun". Both are behind the tree.
+
+THE KIT'S HALF, MET (built as KIT 64, Dec 6, on the lead's row of that day, 7:25 AM MT). MEASURED now:
+- READ in public/assets/ui/kit/register.json AS IT STANDS ON MAIN 57b00891 (`git show`): the six rows icon.element.blight, .fire, .frost, .holy, .steel, .storm are each of hold `over`, `awaited_by` victory and defeat;
+- `npx vitest run tests/world/kit/ui_kit.element_marks.test.ts` alone on this tree at 7:38 PM MT: 1 file, 3 passed, 0 failed; the file is of main 57b00891 (`git ls-tree`) and no commit of my line touches it (`git diff --stat`, empty for it).
+
+THE BINDER'S HALF, NOT BUILT, NOT MINE. READ in src/ui/binders/results.ts of main 57b00891, l.1204 to l.1211: on a row of "Damage by weapon" that is no item with a picture the picture is hidden, and the reason written there is "The kit's mark of the element is not held at the results' time (the register's rows icon.element.<line> are of hold \"menus\"): named to the lead, not built". THAT REASON IS NO LONGER TRUE: the rows are held at `over`. No line of that file names `icon.element` but that comment. So a mutation line's row on Victory and Defeat shows its name and total and an empty place, as the lead ruled on Dec 5 at 5:35 AM MT for a row with no picture; it is no fault a player meets, it is a mark not yet shown. The laying is the second screens' helper's (his binder); one line goes to him. Not seen: no still of Victory or Defeat with a mutation line was drawn.
+
+MY PICK FOR THE ROW: the kit owes nothing more to it; it moves from me to the binder's owner, judged with Phase 4's screens unit as it says.
+
+MEASURED: the one test file above, alone. NOT RUN: tsc, every other test, the checks, build, marks. This head changes this file alone.
+
+
 ## KIT 148, A CORRECTION OF KIT 147 AND TWO ROWS READ AS MET ON MAIN 57b00891: O1982 (THE TREASURE'S CHOSEN WELL, THE SECOND CHILD) AND O1923 (THE LOCK'S KIT ROW WITH THE CARRY); WORDS ALONE (written 7:37 PM MT by the clock, Dec 10, 2026); a child of KIT 147's 9ec238446c5a70ebb6d61fa974ea195d175fea44, this file alone; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, NOT caf5e0f3
 
 THE CORRECTION: KIT 147's block and my two mails of 7:35 PM MT say "O1923 and O1982 wait on the carry of `chest_lock_in` and on the lead's look". THAT WAS WRONG, written from the rows' old words without reading my own record. Both were built on Dec 8 and are under main.
