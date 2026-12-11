@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 2:19 AM MT: the two rows of the banner's words leave the hand readings, a file of the game names both keys now (O2851). No file of the data moves.
+
+**Why.** STATED (the scaffold builder's mail of 1:48 AM MT, Dec 11): "a file of src names both keys now, src/ui/binders/save_notices.ts" on `agent/signs-b-b319` fa157ebb1c, which holds d6dc654f merged whole; "Your two rows of pipeline/words-unread.read.tsv are yours to turn."
+
+**What moved.** Over fa157ebb1c, on `agent/pipeline_builder-o2851-read`: `pipeline/words-unread.read.tsv` -2 rows (`menu.save.changed`, `menu.save.load_saved`, both `unbuilt`); `pipeline/README.md` one sentence of the paragraph of the two keys. Nothing of `src/`.
+
+**MEASURED** on fa157ebb1c with `node pipeline/words-unread.mjs`. Before: 129 rows; "Readings of a key a file of the game now names" 2, both `now named code (src/ui/binders/save_notices.ts)` (READ: l.59 `CHANGED_SAYS`, l.60 `CHANGED_OFFERS`, l.99 the row of `ASKS`). After: 127 rows, that list 0. `node --test pipeline/tests/*.mjs`: 492 of 492 over 90 files (the tree's `pipeline/tests/soundtriggers.test.mjs` left out, HEAD's copy run under a scratch name and removed). `node pipeline/data.mjs --check`: 99 files, data set b72d2bc3a41308c6a3e264a84d745f91f56c107f4e702f40383a4e5f05e9b982, unmoved. `tests/data/save-changed-words.test.ts` 5 of 5. NOT run: the rest of `tests/`, the whole `npm test`.
+
+**NOT MENDED HERE, the list's own upkeep over the main a round makes (a list and no gate).** MEASURED on fa157ebb1c, before and after alike: 97 of the rows stand on a line that moved, the words found at another line of the same file (`src/ui/card-lines.ts` 19 rows, `src/ui/binders/codex_bestiary.ts` 78 rows); 1 key that only the data names has no row, `card.relic.quiver.extra_damage` (READ: `src/ui/card-lines.ts` named it at l.19 on d6dc654f and does not on fa157ebb1c; the file's newest commit there is ec6980a6e5, row O2448). On d6dc654f the same run told 129 rows, 129 standing, 0 without a row.
+
+**A figure of mine mended.** In my line of 2:11 AM MT to the capture builder I called d04f2961e7e4... the data set of main caf5e0f3. It is not. MEASURED (`dataSetHash` of `src/data/MANIFEST.json`): main caf5e0f3 5193a76820d3de4e...; 2ee91abeed and 5d7a9eee (what d6dc654f stands on) d04f2961e7e4...; d6dc654f and fa157ebb1c b72d2bc3a413.... The capture builder found it.
+
 ## Dec 11, 2026, 1:20 AM MT: the words of the banner where a Retry found the stored profile changed, two marked picks (O2851). The data set moves: two strings more.
 
 **Why.** STATED (the lead's pb62 of 1:06 AM MT, Dec 11, (4)): "the working words of O2851 enter the data as marked picks through pipeline/words.picks.tsv, as the plate of a stopped ride did. The sentence: Saved progress changed. This page is not saved. The button: Load saved. Working words until the planning sides or Brandons word; say so in the pick, with my ruling of tonight (sb47) as its ground." STATED (the scaffold builder's line of 1:10 AM MT): the keys' names, his pick: `menu.save.changed` and `menu.save.load_saved`; "the first button is the standing menu.save.export_btn"; "I read both by key and type neither".
