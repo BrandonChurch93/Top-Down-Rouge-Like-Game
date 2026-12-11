@@ -1007,7 +1007,7 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // one is bound, on every frame of a hand whose lesson is due; the plate neither moves nor shrinks.
   lowerHandForLesson(elements, file, state, ui);
   const cards = [...each(elements)].filter(isCard);
-  layOneOpen(elements, cards, (ui as RunUiFacts & { handOpen?: number | null }).handOpen);
+  layOneOpen(elements, cards, (ui as RunUiFacts).handOpen);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
   cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
