@@ -28,7 +28,32 @@ WHY = ('the module\'s own order run for that room; the banner where the planning
        'HUD\'s row of level, health and gold, at the page\'s top on the sideways phone.')
 
 
-def more(mod): return banner_room.moments(mod, WHY)
+STATS, KEYS, PAD = 'pause_stats', 'pause_key_caps', 'pause_focus_tab'       # the planning's moments this file joins (screens/pause.py)
+CAPS_WHY = ('NOT APPROVED. Row O3043, the lead\'s ruling of Dec 11, 2026, 6:20 AM MT (LR402): the caps stand on the Stats tab of the Pause on '
+            'every shape whenever a keyboard or a controller was last used. The planning\'s module, as it stands, with the state of `{stats}` '
+            'and the device of `{caps}`. Laid on every shape, as the carry asks of a moment (tests/ui/carry.test.ts): on a shape whose own '
+            'device that is, the file says what the planning\'s `{stats}` says there.')
+
+
+def caps(mod):
+    """Row O3043: the Stats tab with the caps of a keyboard and of a controller. The state is the planning's
+    Stats moment whole; the device is read from the planning's moment of those caps. On every shape: the carry
+    takes a moment in each family (src/ui/carry-layouts.mjs), so the shape whose own device it is (the computer,
+    a keyboard: dk.shapes) is laid too, and its file says what the planning's `pause_stats` says there."""
+    by = {m['id']: m for m in mod.moments()}
+    return [dict(by[STATS], id=f'{STATS}_{src[len("pause_"):]}{banner_room.MARK}', state=dict(by[STATS]['state'], device=by[src]['state']['device']),
+                 note=CAPS_WHY.format(stats=STATS, caps=src))
+            for src in (KEYS, PAD)]
+
+
+def more(mod):
+    from dk import chrome
+    own = caps(mod)
+    under = [dict(m, id=f'{kind}_{m["id"]}', of=m['id'], banner=kind,
+                  note=f'NOT APPROVED. The build\'s moment `{m["id"]}` with the save\'s banner `{kind}` standing (rows O3043, O3019), the panel '
+                       f'laid in the room under the banner: {WHY}')
+             for m in own for kind in chrome._BANNERS]
+    return own + under + banner_room.moments(mod, WHY)
 
 
 def room(S):

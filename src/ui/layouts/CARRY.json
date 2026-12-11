@@ -183,7 +183,13 @@
       "cannot_save_pause_build_not_approved",
       "other_tab_pause_build_not_approved",
       "cannot_save_pause_stats_not_approved",
-      "other_tab_pause_stats_not_approved"
+      "other_tab_pause_stats_not_approved",
+      "pause_stats_key_caps_not_approved",
+      "pause_stats_focus_tab_not_approved",
+      "cannot_save_pause_stats_key_caps_not_approved",
+      "other_tab_pause_stats_key_caps_not_approved",
+      "cannot_save_pause_stats_focus_tab_not_approved",
+      "other_tab_pause_stats_focus_tab_not_approved"
     ],
     "leave_prompt": [
       "cannot_save_leave_prompt_not_approved",

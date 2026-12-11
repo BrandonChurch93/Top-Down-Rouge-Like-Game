@@ -58,8 +58,12 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * and of the three prompts over it, composed under each banner of the save (the keeper's rows O3019, O3033 and
  * O2870 (b); pipeline/compose/banner_room.py; `pause`, `leave_prompt`, `end_run_confirm` and `restart_confirm`
  * in CARRY.json's `build`) hold 360 more (the turned pieces of the calm files they are composed of).
+ * Counted anew by G2 on Dec 11, 2026 with one carry, none with children: the build's own 72 files of the Stats
+ * tab of the Pause with the caps of a keyboard or of a controller, and under each banner of the save (the
+ * keeper's row O3043; pipeline/compose/moments/pause.py `caps`; `pause` in CARRY.json's `build`) hold 216 more
+ * (the turned pieces of the planning's Stats tab they are composed of).
  */
-const TURNED = 5452;
+const TURNED = 5668;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

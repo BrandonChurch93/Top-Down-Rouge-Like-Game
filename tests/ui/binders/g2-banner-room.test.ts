@@ -105,7 +105,8 @@ const ALL = ROOMED.flatMap((screen) => carried(screen).map((c) => ({ screen, ...
 const CALM = ALL.filter((c) => under(c.moment) === null);
 const UNDER: Roomed[] = ALL.flatMap((c) => {
   const told = under(c.moment);
-  const calm = told === null ? undefined : CALM.find((k) => k.screen === c.screen && k.moment === told.calm && k.family === c.family && k.size === c.size);
+  // The calm moment is the one whose roomed name this is: a calm moment of the build's own keeps its one saying of `not approved` (row O3043).
+  const calm = told === null ? undefined : CALM.find((k) => k.screen === c.screen && roomedMoment(k.moment, told.trouble) === c.moment && k.family === c.family && k.size === c.size);
   return told === null || calm === undefined ? [] : [{ ...c, trouble: told.trouble, calm }];
 });
 const at = (c: { screen: string; moment: string; family: string; size: string }): string => `${c.screen} ${c.moment} ${c.family}${c.size}`;

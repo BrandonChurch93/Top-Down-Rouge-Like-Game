@@ -37,8 +37,12 @@ export const BANNER_FORM: Readonly<Record<Banner, string>> = { storage: 'cannot_
 /** How a moment composed by the build and not yet approved ends its name (pipeline/compose/README.md). */
 const NOT_APPROVED = '_not_approved';
 
-/** The moment of a screen composed with the room under a trouble's banner, by the calm moment's name. */
-export const roomedMoment = (moment: string, trouble: Banner): string => `${BANNER_FORM[trouble]}_${moment}${NOT_APPROVED}`;
+/**
+ * The moment of a screen composed with the room under a trouble's banner, by the calm moment's name. A calm
+ * moment that is the build's own and says so in its name (row O3043: the Stats tab with the caps) keeps that
+ * one saying: the name is not ended twice.
+ */
+export const roomedMoment = (moment: string, trouble: Banner): string => `${BANNER_FORM[trouble]}_${moment.endsWith(NOT_APPROVED) ? moment.slice(0, -NOT_APPROVED.length) : moment}${NOT_APPROVED}`;
 
 /** A screen's file and the way to its siblings, as its binder is to be given them. */
 export interface Roomed { file: LayoutFile; sibling: (moment: string) => LayoutFile | null }
