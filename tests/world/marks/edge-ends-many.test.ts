@@ -639,3 +639,47 @@ describe('the sweep: a short bar between two joints that are both taken', () => 
     }
   });
 });
+
+describe('the sweep: two parts of rings whose ends lie apart', () => {
+  // edge-ends.ts, linesOf: "two ends of two pieces that lie on one another (nearer than a quarter of the
+  // narrower one's breadth) are a joint". Here the ends lie 0.05 L apart and the breadth is 0.09 L: no joint.
+  it('two quarter rings whose ends lie 0.05 L apart, a box over the end of the first: each answers as it does alone, and the second is not nothing at its end', () => {
+    const r = 0.6 + WIDE / 2;
+    const a = arc(0, 0.6, r, -Math.PI, -Math.PI / 2);
+    const b = arc(0.05, -0.6, r, Math.PI / 2, Math.PI);
+    const K: LaidBox = { x0: -0.1, y0: -0.1, x1: 0.02, y1: 0.1 };
+    const both = edgeEnds([a, b], [K], LENGTH, PAD);
+    expect(both).toEqual([edgeEnds([a], [K], LENGTH, PAD)[0], edgeEnds([b], [K], LENGTH, PAD)[0]]);
+    // The first is covered at its last end; the breadth across the second's first end lies 0.03 L from the
+    // box's side (the pad lies across the line, not along it).
+    expect(both[0]!.cut.at(-1)![1]).toBe(lengthOf(a));
+    expect(both[1]!.ramps[0]!.from).toBe(0);
+    expect(both[1]!.ramps[0]!.at).toBeCloseTo(0.03 / LENGTH, HAIR);
+  });
+});
+
+describe('the sweep: a piece of no breadth, a piece of no length, a fade longer than one L', () => {
+  it('a bar of no breadth and no pad, a box across it: taken and faded as a bar with a breadth is', () => {
+    const thin: EdgePiece = { kind: 'bar', x: 1, y: 0, len: 2, wide: 0, rot: 0 };
+    const e = edgeEnds([thin], [{ x0: 0.8, y0: -0.3, x1: 1.1, y1: 0.3 }], LENGTH, 0)[0]!;
+    same(e.cut, [[0.8 - LENGTH, 1.1 + LENGTH]], 'taken');
+    same(rowsOf(e), [[0.8 - LENGTH, 0.8, 1, 0], [1.1, 1.1 + LENGTH, 0, 1]], 'ramps');
+  });
+
+  it('a bar of no length under a box, beside a bar with a length: nothing of it is taken, and the other answers as it does alone', () => {
+    const none: EdgePiece = { kind: 'bar', x: 0.9, y: 0, len: 0, wide: WIDE, rot: 0 };
+    const whole = bar(1, 0, 2, 0);
+    const K: LaidBox = { x0: 0.8, y0: -0.3, x1: 1.1, y1: 0.3 };
+    const e = edgeEnds([none, whole], [K], LENGTH, PAD);
+    expect(e[0]).toEqual({ cut: [], ramps: [] });
+    expect(e[1]).toEqual(edgeEnds([whole], [K], LENGTH, PAD)[0]);
+  });
+
+  // LONG: this row's own length, more than one L (a way times a length is then more than the way over it).
+  it('a fade 2 L long on a bar 10 L long, a box across it: one ramp falls to the box over 2 L, one rises from it over 2 L', () => {
+    const LONG = 2;
+    const e = edgeEnds([bar(5, 0, 10, 0)], [{ x0: 6, y0: -0.3, x1: 6.5, y1: 0.3 }], LONG, PAD)[0]!;
+    same(e.cut, [[4, 8.5]], 'taken');
+    same(rowsOf(e), [[4, 6, 1, 0], [6.5, 8.5, 0, 1]], 'ramps');
+  });
+});
