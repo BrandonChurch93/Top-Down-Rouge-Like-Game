@@ -5,6 +5,69 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 151, THE FIFTH ROUND'S RED AT THE KIT'S HEAD (kt62 TO kt65): THE LINE AT SIGHT, THE TESTS COMMIT FOR THE RESUME CARD (A, HANDED TO THE LANDING BUILDER), THE SEVEN ROWS OUT OF THE PACK AS A HEDGE (B, BUILT AND HELD), AND THE TWO ASKS OF THE SECOND SCREENS HELPER (written 9:48 PM MT by the clock, Dec 10, 2026)
+
+THE RED (the lead's kt62, 9:01 PM MT): the round's join aab567c12d10895effef722df300c27f1e3c8214, which holds my KIT 144 head 8d5ac29f, is red at tests/ui/menu-pictures-fill.test.ts l.200 (the row picture.LA3's `awaited_by` lacks mount_won) and at tests/ui/resume-card-land-bound.test.ts l.146.
+
+MY LINE AT SIGHT (9:07 PM MT, to the lead and the landing builder), READ on aab567c1 by the contents path: the rows are right. picture.LA2 to picture.LA8 are the Resume card's pictures, made at the card's size (KIT 134, O2616), awaited by the card's screens alone. src/ui/menu-pictures.ts `rowAddress` falls from the menus' pack to the kit, so the ground of Mount won, a box of the whole window, was told the card's small picture. l.146 is the same root the other way: that test read the menus' pack alone and called a land the kit holds lacking.
+
+THE RULINGS: kt63 (9:10 PM): l.200 a true fault of the page, cured by the app builder (f762e659a7a4fa8fbb304ca478d1acfdf7e3a246, the ground of Mount won reads the menus' pack alone); `awaited_by` does not move; l.146 by a tests-alone commit of mine with the yes of the file's owner, floor reader 7 (his yes, 9:08 PM MT, with three asks). kt64 (9:21 PM): my fallback built as a hedge and HELD. kt65 (9:41 PM): A owed at once; B stays held.
+
+A, THE TESTS COMMIT: ee3457951cfbbc7999bb95f8b30acc3dc1a128af, ONE child of aab567c1, branch agent/world-kit-card-test, one file, tests/ui/resume-card-land-bound.test.ts. Handed to the landing builder direct, 9:45 PM MT.
+- `landAddress` asks the page's own rule, imported (`menuPicture`, the exported face of `rowAddress`, which is not exported), of the card's picture as the binder names it for a ride on that land. No second copy of the rule.
+- `PACK` and `packTold` know the addresses that rule answers, so case 1 holds all eight lands and the ride's list is held to name none of them.
+- Case 2 keeps its NOT MEASURED line by name. No assertion of cases 1, 3 or 4 is loosened; 3 and 4 ride LA1 as before.
+- RED FIRST, on aab567c1: 1 failed of 5, "cannot_save_saved_not_approved_computer.json, a ride on LA2: expected { ...(3) } to be undefined" at l.146. The output is kept: `assets-src/ui-kit/red/KIT 151 the Resume card's land test reads the menus' pack alone where the page reads the kit too, 1 failed of 5 on aab567c1, before the cure.txt`.
+- MEASURED on ee345795: the file 5 of 5 (case 1: 31 files for each of LA1 to LA8); tsc 0; `node tools/skips.mjs --check` PASS; tests/ui/menu-pictures-laid 5 of 5; tests/lands/look/resume-card-land-picture 5 of 5. On it alone tests/ui/menu-pictures-fill is 1 failed of 8 at l.200: the app builder's cure is not under it.
+- MEASURED on a local merge of ee345795 and f762e659 (02e2b035, not pushed; the join is the landing builder's): no conflict; resume-card-land-bound 5 of 5, menu-pictures-fill 8 of 8, mount-won-land-picture 12 of 12, tests/world/kit/ui_kit.lands 5 of 5; tsc 0.
+- NOT RUN: build; marks; the rest of npm test. NOT MEASURED: case 2 with a land lacking (none lacks on this tree).
+- READ BY ITS OWNER (floor reader 7, 9:48 PM MT): YES to ee345795 by the contents path, his three asks met; NOT RUN by him. ONE THING HE NAMES AS LOST, NOT HELD BY A: the expected address of a land is now the page's own answer, so a register that named another land's file under a land's row would pass that test. His two lines for it (the addresses of HELD are as many as HELD; the row of each is the land's own) are NOT BUILT: A is handed in and is not touched; MY PICK, a child of tests alone after the round lands.
+
+B, THE HEDGE, BUILT AND HELD, HANDED TO NO ONE: 6cd163ceee942f05121a4e7f0972383bec7381af, ONE child of aab567c1, branch agent/world-kit-seven-wait. It is laid only on the lead's word.
+- What it does: the one line of `LAID_BY_CODE` for picture.LA2 to picture.LA8 leaves pipeline/art/ui_kit.mjs; the binds, the rows of kit.json, the takes and the copies stay in assets-src/ui-kit/lands/. The pack is made anew by the script: 257 parts on 255 pictures, 260 files (264 parts and 267 files before); the seven `public/assets/ui/kit/picture.land<2..8>.webp` and their rows are gone. tests/world/kit/ui_kit.lands.test.ts holds the wait; tests/world/kit/ui_kit.test.ts traces a bound land with no row to its take and no further; src/ui/part-edges.json by its helper (235 parts); BASE-TABLE.md and owed/ICONS-OWED.md by their makers.
+- MEASURED on its tree: menu-pictures-fill 8 of 8 and resume-card-land-bound 5 of 5 AS THEY STAND; mount-won-land-picture 12, menu-pictures-laid 5, menu-pictures 7; tsc 0; skips --check PASS; assets-src/ui-kit/join/checks.sh whole after the two made files.
+- MEASURED before the fix of ui_kit.test.ts, 122 files that read the register (tests/world/kit but the lay test and stills_alone, tests/doorways, tests/ui/fit, tests/ui/kit-register and the readers of register.json), 9:36 to 9:39 PM MT: 4 failed, 118 passed. One was ui_kit.test.ts, cured in the commit. THREE are of tests/doorways (picture-memory.test.ts l.47, picture-forecast.test.ts l.294, one-window.test.ts l.217, "expected 415 to be 408"): pipeline/PICTURE-MEMORY.tsv is not current once seven pictures leave. That file is its keeper's and is NOT in my commit. With the file made on my seat by `node src/app/doorways/picture-memory.mjs` and not committed, tests/doorways with ui_kit.test and the lands' test is 33 files, 262 passed, 1 expected fail. SO B LANDS ONLY WITH THE KEEPER'S TABLE MADE ANEW.
+- NOT RUN on B: ui_kit.lay.test.ts, ui_kit.stills_alone.test.ts, build, marks, the whole npm test. The 122 files were NOT run again on exactly the committed sha: a second run, begun 9:41:45 PM, was stopped by me at 9:42:23 PM for kt65 and is thrown away.
+
+THE TWO ASKS OF THE SECOND SCREENS HELPER (to the lead in one mail, 9:47 PM MT, each with my pick):
+- O1501, a row `picture.knight` for the Loadout's plinth. MY PICK: no row of the kit, nothing built. On aab567c1 the menus' pack holds that name (public/assets/pictures/pack.json, knight.webp, 710 by 501, not approved), src/ui/menu-pictures.ts tells the plinth that row, and tests/ui/menu-pictures.test.ts l.148 asks that the address lies in the pack's folder. A kit row of the same name would be read by nothing.
+- O2012, `bar.bestlord.track`. MY PICK: one row of the kit of `bar.boss.track`'s sort from the kept redraw in the tree (references/kit/parts/redraw/bar.bestlord.track.track.png, 2076 by 95, sha256 54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069, MEASURED), no new take, the pack in a commit of its own. NOT BUILT YET.
+- SEEN BY HIM, MINE TO WEIGH: a hard edge at the left of each head portrait on the Loadout's tiles in his head 257d68fc (not on main). MEASURED on the ten pieces of assets-src/ui-kit/portraits/: the body crosses the left edge of the square on 67 to 100 in 100 of its height. NOT LOOKED AT by me on a still; nothing made.
+
+
+## KIT 150, FLOOR READER 2'S LOT OF THREE JOINED UNDER THE KIT'S LINE (O1922 MET, O1921 OPEN, THE REST OF O1794), TWO OF ITS ROWS JUDGED BY RULE 24, AND THE STILLS TOOL MADE TO WAIT ITS TURN (written 9:48 PM MT by the clock, Dec 10, 2026); the head of the code is 1dfd91c18e53346541db8faefd110501f245f26d, over KIT 149's 7e9ae8a4; THE MAIN IT HOLDS IS 57b00891, NOT caf5e0f3
+
+WHAT IT HOLDS, a commit a line:
+- 427c2dc6: the merge of floor reader 2's one head 6ec2ea64a5e93ab52988e97f4939707f03e05a3f: three test files of tests/world/kit (ui_kit.lot_O1921, ui_kit.lot_O1922, ui_kit.lot_O1794), tests alone, measured on the painted still.
+- 4cbc29e6: my ruling on two of its rows and eight rows of tests/tools/skips.list.ts for the three files.
+- 1dfd91c1: the stills tool waits its turn (tests/world/kit/stills_turn.mjs, wired into stills.mjs; ui_kit.stills_turn.test.ts).
+
+THE LOT, THE READER'S FIGURES (his, STATED until my run below held them): O1922, the name of a boss on one line in every carried moment, the four windows, Text 100 and the largest: 4 of 4, MET. O1921 at Text 125: 3 passed and 1 expected fail, 7 of 22 cells not holding, OPEN. O1794: its parts, as its file names them.
+
+MY RULING BY RULE 24 (the questions lie inside my piece):
+- C12 and "the lesson plate" are MET by the lead's own words, "the middle within 2 px": `HALVES = 2`, the measure is |T - B| / 2. PROVED TO BITE: with HALVES = 1 the file fails twice (`/tmp/k146/lot1794_halves1.txt`, a scratch file, not committed). The lay test's own stricter bound, |T - B| at most 2, is not changed.
+- C24 stays OPEN: on the computer the Level Up's "Skip" stands 1 row clear. That is a screen of the first ten minutes; said to the lead.
+- The reader's probe of the sideways phone (left 37, right 41) is STATED and makes no row.
+
+THE RED OF THE FIRST WHOLE RUN, on 4cbc29e6, 8:20 to 8:51 PM MT: the lay test's stills tool "ended with 1". Eight runs of the stills tool stood at one time on a seat of 4 cores and 7,957 MB (load 50, memory full): the lot's three files draw beside the lay test. The output is kept: `assets-src/ui-kit/red/KIT 150 the stills tool dies in the lay test where the lot's three files draw beside it on one seat, before the cure.txt`.
+
+THE CURE (1dfd91c1): tests/world/kit/stills_turn.mjs, `TURNS = 2`, the turns kept under out/work/stills-turn; stills.mjs takes its turn before it serves and gives it back at its end. tests/world/kit/ui_kit.stills_turn.test.ts, 4 tests, proved to bite twice. The five drawing files name `DRAWS_MS` / `RIDES_MS` of 2,400,000, since a run may now wait for its turn. SEEN: three runs at one time hold two browsers.
+
+MEASURED ON EXACTLY 1dfd91c1, 8:58:19 TO 9:24:21 PM MT (outputs in /tmp/k151b):
+- tsc: exit 0 (8:58:32).
+- assets-src/ui-kit/join/checks.sh: exit 0 (9:03:49).
+- `npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts`: exit 0 (9:21:05): 69 files passed, 467 passed, 18 expected fail, 0 failed, 1034.34 s. The long ones: the lay test 1033 s, O1922 422 s, O1794 297 s, O1921 162 s, stills_alone 135 s.
+- npm run build: exit 0 (9:21:23).
+- npm run marks: exit 0 (9:24:21); its last line begins "marks: PASS  1237 pictures read of this tree (1202 named by a row of ASSETS.md, 35 with no row)".
+- git status after: empty.
+BESIDE THE RUN, said as it was: no test and no build, but light reads (sed, rg, git log, the contents path) and the mails of kt62 and kt63 were done on the seat while it ran. If that is not "alone" by your rule, the run is yours to throw away and I run it again.
+NOT RUN: the whole npm test; the trial in a fresh clone.
+
+OUTSIDE MY FOLDERS: tests/tools/skips.list.ts (eight rows; the tools builder was told at 8:16 PM MT and had not answered when this was written) and this file. src/data/MANIFEST.json and the rides' hashes do not move.
+
+NOT JOINED, NAMED: the reader's second head e8bc695f574bdb6a2395258acb46ef026cdc9770 (O1982, over main caf5e0f3). The row is already held by tests/world/kit/ui_kit.lock.test.ts on my line (KIT 148); his head stays his.
+
+
 ## KIT 149, O1487 (THE HOLD OF THE SIX ELEMENT MARKS): THE KIT'S HALF IS MET ON MAIN 57b00891 SINCE KIT 64; THE BINDER'S HALF IS NOT BUILT AND IS NOT MINE; WORDS ALONE (written 7:38 PM MT by the clock, Dec 10, 2026); a child of KIT 148's 93b6109e1042070edf50468da0f51744e049cb0f, this file alone; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, NOT caf5e0f3
 
 THE ROW, in the second screens helper's words as the keeper holds them: "The six rows `icon.element.<line>` of the kit's register are of hold `menus` (asked_by `stable`); Victory and Defeat are drawn at the time `over` ... To show the mark, the kit's builder moves those six rows' hold so that they are held at `over`; the results' binder (src/ui/binders/results.ts) then shows the mark in the picture's place of the line's row. Judged with the screens' unit of Phase 4." KIT 147 called it "Phase 4's screens unit" and read no further; my record of Dec 5 says "not begun". Both are behind the tree.
