@@ -101,6 +101,50 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 8, THE LINES BOTH BOSSES RUN: 39 CHANGES, 38 CAUGHT, 1 STOOD, HELD NOW BY A TEST: THE WALL SHUTS A SOLID'S SIDE ON THE LEVEL LINE TOO (the lead's br192, br196 and br199, Dec 11, 2026; written 1:05 PM MT, Dec 11, clock read)
+
+THE ROW OF THE HEAD BEFORE: the cure of the tests' reader of a box of no length (8999b048, below) is the
+keeper's row O3160 (his word of 12:57 PM MT, rev 301).
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
+262 files. NOT RUN under a change: the 47 slowest files of the folder and every test outside
+`tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept. The verdict is an exit code.
+
+SWEEP 8, MEASURED, alone on my machine, 12:44:01 to 1:00:41 PM MT, on the tree of 8999b048: 39 changes
+drawn by seed 8 (the draw of 40 lines gave 39 changes) from the 277 lines the seven sweeps left (index.ts
+37, kit.ts 1, beats.ts 1); CAUGHT 38 (list 1: 36; list 2: 2, index.ts l.1589 and l.2663); STOOD 1; none
+hung. After every change the file was put back and compared with the kept copy (cmp); at the end the three
+files the same bytes, `git status` empty.
+
+THE ONE THAT STOOD, HELD NOW BY A TEST:
+1. `index.ts` l.3280, walk, `const walled = boss.pos.x !== to.x || boss.pos.y !== to.y` to `&&`: the wall
+   counted as holding him only where it moved BOTH coordinates of his place. The wall draws a body back
+   along the line from the ring's middle; on a line level with an axis it moves one and not the other. It
+   stood because the scenes of `solids.test.ts` meet the wall off the axes. With the change, a boss that
+   walks round a solid by the side the wall shuts, and meets the wall on the level line through the ring's
+   middle, never turned to the other side: he stood at the wall walking into it. HELD: new
+   `tests/sim/boss/giant-sweep-wall-turn.test.ts` (2 tests, the wall on either side of x): a long solid of
+   the test's own lies level just above that line from inside the ring to the wall; the Giant under it,
+   the knight straight beyond; he walks to the wall, is held by one coordinate alone (the test says so of
+   its own scene, to the bit: his place across is the line's, along it the wall's), turns once, walks back
+   round the open end and comes to the knight. RED with the change, both tests ("expected +0 to be 1": no
+   turn); green without. The solid's half length is a whole power of two so that the way along its edge
+   is level to the last bit: a size of the test's own.
+
+MEASURED on this head's tree, alone, 1:03:58 to 1:04:18 PM MT: `tsc --noEmit` 0; the seven sweep files,
+`solids.test.ts` and `kept-turn.test.ts`, 9 files, 46 passed, 0 failed, 0 skipped; `node tools/skips.mjs
+--check` exit 0. NOT RUN on this head: the whole of `tests/sim/boss` (no merge and no line of src; the head
+differs from 8999b048 by one new test file and this record), the whole `npm test`, `npm run build`.
+`src/data/MANIFEST.json` not moved; no stored ride moved; no line of `src/`. Free disk: 3,233 MB.
+
+WHAT A PLAYER SEES: nothing new; no line of the game is changed.
+
+THE EIGHT SWEEPS TOGETHER: 328 changes; 287 caught, 1 hung, 40 stood; of the 40, 19 held now by tests, 4 by
+the fact they lean on, 15 equalities or ties read or probed, 2 no line of the first land's bosses.
+WHAT IS LEFT: of the lines both bosses run, by the Giant's set, 238 of 480 (index.ts 221, kit.ts 8,
+beats.ts 9).
+NEXT: sweep 9.
+
 ## J2: THE TESTS' READER OF A BOX OF NO LENGTH READS IT AS THE RULES DO: ITS MIDDLE POINT ALONE (the boss's builder's finding of 10:44 AM MT in `tests/sim/boss/role-helpers.ts`; the lead's br199; written 12:44 PM MT, Dec 11, 2026, clock read)
 
 THE FINDING (the boss's builder, not touched by him): `awayFrom` of `tests/sim/boss/role-helpers.ts` read a
