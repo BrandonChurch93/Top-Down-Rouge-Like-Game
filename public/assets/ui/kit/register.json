@@ -842,6 +842,8 @@
       ],
       "from": "assets-src/ui-kit/original/redraw/banner.save.plate.png",
       "asked_by": [
+        "victory",
+        "defeat",
         "pause",
         "end_run_confirm",
         "leave_prompt",
@@ -1916,6 +1918,8 @@
       "default_state": "iron",
       "asked_by": [
         "chest",
+        "victory",
+        "defeat",
         "pause"
       ],
       "hold": "run"
@@ -5576,6 +5580,8 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/icon.warning.png",
       "asked_by": [
+        "victory",
+        "defeat",
         "pause",
         "end_run_confirm",
         "import_save",
