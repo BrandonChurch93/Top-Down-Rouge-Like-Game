@@ -42,6 +42,46 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 224: bolt-one.ts JUDGED: bolt-one-room.test.ts (24 TESTS) HOLDS WHAT THE SWEEP FOUND LOOSE. TESTS ALONE: NO FILE OF src CHANGES.
+
+Clock reads (`TZ=America/Boise date`, Dec 10, 2026): 5:43:47 PM the lead's mp189 read and my place found from the disk; 5:47:06 PM the first ask of the new file begun; 6:07:57 PM its answer read; 6:14:46 PM the second ask begun; 6:25:15 PM its answer read; 6:28:13 PM the sweep stopped and the shadows true; 6:28:25 PM the chain begun; 6:36:59 PM the chain read.
+
+Mails read: the lead's mp189 (5:43 PM): a third turn of mine ended by the platform at 5:34 PM; carry on from bolt-one.ts; commit small and often; one mail when the piece stands.
+
+WHAT IT IS. The sweep makes copies of one file of the marks' painter, one small change in each, and asks the tests of each copy. A copy that passes every test shows a line no test holds. For `src/world/marks/bolt-one.ts` (the reader of a bent bolt's line on the ground: which piece of the line an item is, where it is cut at a joint, where the fill's front and its one line across stand) the new file `tests/world/marks/bolt-one-room.test.ts` holds what was loose. It asks the file's own two doors (`boltShare`, `boltFront`) with its own figures and paints no picture, so it is quick (about 5 s).
+
+MEASURED (bolt-one.ts, 603 copies; the tool's files under `out/work/marks/a20/results/`, not committed):
+- First pass (tests under 5 s only): 191 fail, 412 pass.
+- Second pass (the file's own two slower tests, bolt-one.test.ts and bolt-told.test.ts, asked of the 412): 271 fail, 141 pass still, on 67 lines.
+- The new file's first 15 rows, asked of the 141: 67 fail, 74 pass still, on 42 lines.
+- I judged the 74 one by one from the code: 27 a test can catch, 47 not. I wrote 9 rows more and a second breadth into the turn's row. Asked again of the 74: 27 fail, 47 pass still, and the 47 are the very ones I had named before the answer came.
+- So of 603 copies 556 fail a test and 47 pass every test.
+- The 47, said by line with the reason in the test's head: 32 are the same to both doors whatever the list (a later line turns the same thing away, or the two forms give the same number); 13 differ at one exact figure only (a "more than" against an "at least" between sums that hold a tangent, a square root or a millionth); 2 I could not meet with any line I laid and have NOT proven (l.355, a line across of no length in a turn).
+- The chain (the sweep stopped): `tsc --noEmit` 0; the list of 282 files, 4,795 tests, all green, 457.30 s; `node tools/skips.mjs --check` PASS, 149 rows; `npm run build` 0, dist removed. Logs: `out/work/marks/a30/chk/`.
+
+MEASURED (the sweep, where it stopped at 6:28 PM):
+- gust.ts first pass: 741 copies, 496 fail, 19 run past the limit, 226 pass. Its second pass: 169 asked so far, 38 fail, 3 past the limit, 128 pass still.
+- wall-cut.ts first pass: 757 copies, 98 fail, 6 past the limit, 653 pass. Every one of the 653 has slower tests the first pass left out (read from the tool's own rows): its second pass is owed before any line of it is judged.
+- status.ts first pass: 379 of 850 asked.
+
+STATED, not measured by me now: that the two slower tests take 5.3 s and 6.8 s (the tool's list, read at 5:02 PM).
+
+PICK 176: the 13 changes at one exact figure get no row. Reason: to hold one, a test must lay figures whose sums come out equal to the last bit through a tangent or a square root; I found none, and a row that only happens to hit it on this machine would be a false guard. To undo: a row with such figures, where someone finds them.
+
+PICK 177: a file's first-pass figure is never again written alone. Reason: the first pass leaves out every test slower than 5 s, so "passes every fast test" says little where a file's own tests are slow (bolt-one.ts: 412 of 603; wall-cut.ts: 653 of 757). From here each file is judged after its second pass.
+
+MY FAULTS:
+- In MARKS 221 and 222 I wrote "412 pass every fast test" of bolt-one.ts and did not say that the file's own tests were left out of that pass (said at 5:02 PM, said here again).
+- I read the list of the 141 whole in my own view (about 200 lines), against the habit of mp183.
+- The kill tool's usual shadow (s4) was in use by gust.ts's second pass. I saw it before I began and made a shadow of its own (s6), so nothing was mixed; the tool itself had no guard for it and has none now.
+
+LOOKED AT: bolt-one.ts l.84 to l.122, l.126 to l.172, l.186 to l.212, l.228 to l.264, l.286 to l.362; the new test whole; the tool's rows of the three files above.
+NOT LOOKED AT: the code of bolt-one.test.ts, bolt-told.test.ts and bolt-lure's tests; the scene's side that lists `boltPath`; no picture was made (no look changes).
+
+OWED rows: none opened, none closed. O2707 waits as ruled (mp177: after the sweep). O2572 waits on the lead's word.
+
+NEXT (my own order, mp183): the sweep again where it stopped (status.ts, then sweep.ts, shapes.ts, edge-ends.ts, hole.ts, edge-fade.ts, paint.ts), each with its second pass; gust.ts and wall-cut.ts judged after theirs.
+
 ## JOURNAL, 5:56 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD AND ONE TEST FILE IN THIS COMMIT.
 
 Clock read (`TZ=America/Boise date`): 5:56 PM. Mails read: the lead's mp189 (5:43 PM): the platform ended a third turn of mine at 5:34 PM; "Carry on from bolt-one.ts and your notes where you stood ... commit and push small and often ... One mail to me when the piece stands."

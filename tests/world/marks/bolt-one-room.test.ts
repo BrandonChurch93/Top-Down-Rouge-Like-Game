@@ -6,6 +6,40 @@
  * WHY IT STANDS (MARKS 224): the sweep changed bolt-one.ts 603 times, one small change each. The file's own
  * tests (bolt-one.test.ts, bolt-told.test.ts) paint whole lines and read the pictures; they let the changes
  * named below pass. Each row here names the line of bolt-one.ts it holds.
+ *
+ * WHAT NO ROW HOLDS, AND WHY (the changes that pass every test of the list and this file, by the line of
+ * bolt-one.ts as it stood at 9638dc94; the tool's own numbers of them in the record, MARKS 224):
+ *
+ * THE SAME TO BOTH DOORS, whatever the list (32 changes):
+ * - l.101, a piece of no length let by: its length less the round ends is then nothing or no number, and
+ *   l.107 turns it away.
+ * - l.114, l.115, the card on no piece: its place in the list is then below every count, and both doors
+ *   turn it away at their own first test (l.190, l.291).
+ * - l.117, l.119, none over said as "above none" or "one and above"; the ground's count "above the count
+ *   over": the count that falls out is the one the else gives.
+ * - l.132 to l.134, the three numbers a line of pieces begins with: a list has two pieces at least
+ *   (l.87), so the first piece writes the chord and the first joint the sine and the cosine.
+ * - l.153, a bend of nothing: the chord over nothing is without end, the same as the else.
+ * - l.170, two ways that sum to nothing: nothing times a length does not reach a paint broader than
+ *   nothing, and a card's breadth is above nothing (l.91).
+ * - l.203, the test that a piece comes after: where none comes, the list hands nothing and l.205 stops.
+ * - l.246, a ray's root equal to the farthest so far; l.253, a root of a number below nothing, which is
+ *   no number and is not taken; l.257, a ray along the piece divides by nothing, which is not taken.
+ * - l.309, l.351, the side of a bend of nothing: its turn has no length, so the corner is never read.
+ * - l.316, l.352, l.353, times the side or over the side: the side is one or one below nothing.
+ * - l.324, a share of nothing or of one read by the other arm: the same number.
+ * - l.336, the head at a piece's very start or end, and the sign of how far it is before the start: the
+ *   square of it is the same.
+ * - l.339, "before" read as "before or at" where the piece is not the head's own.
+ *
+ * NOT MET BY ANY LINE LAID HERE, NOT PROVEN (2): l.355, a head line of no length in a turn: the ray from
+ * the fill's inner corner crossed the fill at every bend, joint and share of this file's turn row.
+ *
+ * AT ONE EXACT FIGURE ONLY (13): "more than" against "at least" where the two sides are sums with a
+ * tangent, a square root or a millionth in them, and no figures of mine make them equal to the last bit:
+ * l.140, l.148 (two), l.151, l.163, l.167, l.243, l.253, l.321, l.334, l.342, l.357 (two). At l.357 the
+ * head stands exactly on the line that halves the bend: the earlier piece says "full" and the later
+ * "none" there, and the change says "turn" with a cut along that same line: the same fill, another word.
  */
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
@@ -69,10 +103,10 @@ function bent(lens: readonly number[], bends: readonly number[], r: number, from
   return { list, ends, r };
 }
 /** How many cuts each piece of a bent line gets, first to last (null: the piece reads no line). */
-function cutsOf(line: Bent): (number | null)[] {
+function cutsOf(line: Bent, grown = GROWN): (number | null)[] {
   return line.ends.map(([x, y, x2, y2]) => {
     const it = { ...item('hazard', { id: 1, look: 'capsule.Hit', form: 'tell', t: 0.5, x, y, x2, y2, size: line.r }), boltPath: line.list } as WorldItem;
-    return share(it)?.length ?? null;
+    return boltShare(it, cardOf(it), grown)?.length ?? null;
   });
 }
 /**
@@ -87,10 +121,10 @@ const shortLine = (bends: readonly number[]): Bent => bent([SHORT.chord - SHORT.
 /** How far the fill of this test's bolts lies beyond their cards, in L. */
 const UNDER = 0.3;
 /** What the file says of the one fill and the one head line at a piece, the whole line told so far. */
-function frontOf(line: Bent, k: number, told: unknown, more: Partial<WorldItem> = {}): BoltFront | null {
+function frontOf(line: Bent, k: number, told: unknown, more: Partial<WorldItem> = {}, under = UNDER, grown = GROWN): BoltFront | null {
   const [x, y, x2, y2] = line.ends[k]!;
   const it = { ...item('hazard', { id: 1, look: 'capsule.Hit', form: 'tell', t: 0.5, x, y, x2, y2, size: line.r, ...more }), boltPath: line.list, boltTold: told } as WorldItem;
-  return boltFront(it, cardOf(it), GROWN, UNDER);
+  return boltFront(it, cardOf(it), grown, under);
 }
 /** How long each piece's middle line is, and the sum. */
 const lensOf = (line: Bent): number[] => line.ends.map(([x, y, x2, y2]) => Math.hypot(x2 - x, y2 - y));
@@ -111,8 +145,8 @@ function offPiece(line: Bent, k: number, px: number, py: number): number {
  * after. Its line runs from the corner out across the two pieces: how far, this test finds by walking in
  * along the ray from outside until a place lies in one of the two pieces' fills.
  */
-function turnOf(line: Bent, j: number, done: number): { told: number; x: number; y: number; way: number; across: number; fx: number; fy: number } {
-  const big = line.r + UNDER;
+function turnOf(line: Bent, j: number, done: number, under = UNDER): { told: number; x: number; y: number; way: number; across: number; fx: number; fy: number } {
+  const big = line.r + under;
   const [ax, ay, jx, jy] = line.ends[j - 1]!;
   const [, , bx, by] = line.ends[j]!;
   const wa = Math.atan2(jy - ay, jx - ax);
@@ -204,6 +238,9 @@ describe('bolt-one.ts: the list a piece is read on', () => {
     // Four places one L apart and a half breadth of one L: the first and the last piece have no length left.
     const short = [0, 0, 1, 0, 2, 0, 3, 0];
     expect(share(piece(1, 2, short, 1))).toEqual([]);
+    // And it has no front: a line with a piece of no length is no line to the head (l.298).
+    const none = piece(1, 2, short, 1, { boltTold: 0.5 } as Partial<WorldItem>);
+    expect(boltFront(none, cardOf(none), GROWN, UNDER)).toBeNull();
     // The same list at a lesser breadth is a line of three pieces, and the middle one is cut at both joints.
     expect(share(piece(1, 2, short, R))).toHaveLength(2);
   });
@@ -235,15 +272,17 @@ describe('bolt-one.ts: the list a piece is read on', () => {
   });
 
   it('lays the head line in a turn from the fill\'s inner corner out across the two pieces of the bend (l.236 to l.262)', () => {
-    for (const b of [1.05, -1.05, 0.35, -0.35, 1.75, -1.75]) {
+    // The fill beyond the card by UNDER, and by nothing: then the line across is shorter than one L (l.245, l.355).
+    for (const [b, under] of [[1.05, UNDER], [-1.05, UNDER], [0.35, UNDER], [-0.35, UNDER], [1.75, UNDER], [-1.75, UNDER], [1.05, 0], [-0.35, 0], [-1.75, 0]] as const) {
       const line = bent([3, 3, 3, 3], [b, -b, b], R);
       for (const j of [1, 2, 3]) {
         for (const done of [0.02, 0.1, 0.3, 0.45, 0.55, 0.7, 0.9, 0.98]) {
-          const own = turnOf(line, j, done);
-          const say = `bend ${b}, joint ${j}, ${done} of the turn`;
+          const own = turnOf(line, j, done, under);
+          const say = `bend ${b}, fill ${under} beyond, joint ${j}, ${done} of the turn`;
+          if (under === 0) expect(own.across, say).toBeLessThan(1);
           // The two pieces of the bend say the one line.
           for (const k of [j - 1, j]) {
-            const f = frontOf(line, k, own.told);
+            const f = frontOf(line, k, own.told, {}, under);
             expect(f, say).not.toBeNull();
             expect(f!.told, say).toBeCloseTo(own.told, 12);
             expect(f!.line, say).not.toBeNull();
@@ -265,11 +304,123 @@ describe('bolt-one.ts: the list a piece is read on', () => {
           // Every other piece: its whole fill behind the bend, none beyond it, and no line.
           for (let k = 0; k < line.ends.length; k++) {
             if (k === j - 1 || k === j) continue;
-            expect(frontOf(line, k, own.told), say).toEqual({ told: frontOf(line, k, own.told)!.told, fill: k < j ? 'full' : 'none', at: 0, ahead: null, line: null });
+            expect(frontOf(line, k, own.told, {}, under), say).toEqual({ told: frontOf(line, k, own.told, {}, under)!.told, fill: k < j ? 'full' : 'none', at: 0, ahead: null, line: null });
           }
         }
       }
     }
+  });
+
+  it('parts an even line by its circle only while the paint lies within half the chord over the tangent of half the bend (l.153)', () => {
+    // Three pieces whose places lie 2 L apart, each bent a twelfth of a turn: the circle inside the line
+    // has a radius of 1 over tan(15 degrees), 3.73 L. No piece is long enough for the rule of an uneven
+    // line at these breadths (2 L times cos(15 degrees) is 1.93 L).
+    const arc = bent([2 - R, 2, 2 - R], [Math.PI / 6, Math.PI / 6], R);
+    expect(cutsOf(arc, 3 - R)).toEqual([1, 2, 1]);
+    expect(cutsOf(arc, 3.6)).toEqual([0, 0, 0]);
+  });
+
+  it('asks of an even line that BOTH its outer pieces reach past the inner corner, the first and the last (l.165, l.167)', () => {
+    // Places 0.4 L apart and a half breadth of 0.25 L: an outer piece is 0.15 L long. The last place lies
+    // half a millionth further, within what the file holds as even. The paint's half breadth times the
+    // tangent of half the bend lies between the two outer lengths: the shorter one does not reach.
+    const tan = Math.tan(Math.PI / 12);
+    const uneven = bent([0.15, 0.4, 0.15 + 5e-7], [Math.PI / 6, Math.PI / 6], R);
+    expect(cutsOf(uneven, (0.15 + 2.5e-7) / tan - R)).toEqual([0, 0, 0]);
+    // The same paint on the line whose outer pieces are both the longer: parted at every joint.
+    expect(cutsOf(bent([0.15 + 5e-7, 0.4, 0.15 + 5e-7], [Math.PI / 6, Math.PI / 6], R), (0.15 + 2.5e-7) / tan - R)).toEqual([1, 2, 1]);
+  });
+
+  it('reads no front on a line that cannot be parted at a joint, by the paint as it is grown (l.307)', () => {
+    // Three pieces of 1 L at right angles: half the sum of two ways times 1 L is 0.707 L, and the paint's
+    // half breadth is 0.75 L. The fill lies no further than the card, so the turns have room.
+    const tight = bent([1, 1, 1], [Math.PI / 2, -Math.PI / 2], R);
+    for (const k of [0, 1, 2]) expect(frontOf(tight, k, 0.5, {}, 0)).toBeNull();
+    // The paint grown by nothing: parted, and a front at every piece.
+    for (const k of [0, 1, 2]) expect(frontOf(tight, k, 0.5, {}, 0, 0)).not.toBeNull();
+  });
+
+  it('reads a front where the paint is grown by nothing, and none where the fill has no breadth (l.291, l.295)', () => {
+    const line = bent([2 - R, 2, 2 - R], [0, 0], R);
+    expect(frontOf(line, 1, 0.5, {}, UNDER, 0)).not.toBeNull();
+    expect(frontOf(line, 1, 0.5, {}, UNDER, -0.01)).toBeNull();
+    // The fill's half breadth is the card's and what lies under: at nothing and below it, no front.
+    expect(frontOf(line, 1, 0.5, {}, -R)).toBeNull();
+    expect(frontOf(line, 1, 0.5, {}, -1)).toBeNull();
+  });
+
+  it('reads no front where a piece is shorter than the turns at its two ends, each end its own (l.321)', () => {
+    // A first piece of 0.5 L before a right angle, the fill's half breadth 0.75 L: the turn there takes
+    // 0.75 L of each of its two pieces. The paint is grown by nothing, so the joint itself is parted.
+    expect(frontOf(bent([0.5, 4, 4], [Math.PI / 2, 0.3], R), 1, 0.5, {}, 0.5, 0)).toBeNull();
+    // A first piece of 1 L has the room.
+    expect(frontOf(bent([1, 4, 4], [Math.PI / 2, 0.3], R), 1, 0.5, {}, 0.5, 0)).not.toBeNull();
+  });
+
+  it('holds the share told between none and whole (l.324, l.327)', () => {
+    const line = bent([2 - R, 2, 2 - R], [0, 0], R);
+    const big = R + UNDER;
+    // None told, and less: the head stands at the very start of the first round end, a line of no length.
+    for (const told of [0, -0.5]) {
+      expect(frontOf(line, 0, told)).toEqual({ told: 0, fill: 'head', at: -big, ahead: null, line: null });
+      expect(frontOf(line, 2, told)).toEqual({ told: 0, fill: 'none', at: 0, ahead: null, line: null });
+    }
+    // Whole, and more: every piece its whole fill and no line.
+    for (const told of [1, 2]) for (const k of [0, 1, 2]) expect(frontOf(line, k, told)).toEqual({ told: 1, fill: 'full', at: 0, ahead: null, line: null });
+  });
+
+  it('lays the head line square across a straight piece: the fill\'s breadth on it, the round end\'s chord beyond it (l.336, l.337)', () => {
+    const line = bent([2 - R, 2, 2 - R], [0, 0], R);
+    const big = R + UNDER;
+    const span = wholeOf(line) + big * 2;
+    // One L along the first piece: a float holds each figure.
+    const mid = frontOf(line, 0, (1 + big) / span)!;
+    expect(mid.fill).toBe('head');
+    expect(mid.at).toBeCloseTo(1, 12);
+    expect(mid.line!.across).toBe(big * 2);
+    expect(mid.line!.x).toBeCloseTo(1, 12);
+    expect(mid.line!.y).toBe(0);
+    expect(mid.line!.turn).toBe(0);
+    // Half the fill's half breadth before the first piece, in its round end: the chord of the round there.
+    const before = frontOf(line, 0, (big / 2) / span)!;
+    expect(before.fill).toBe('head');
+    expect(before.at).toBeCloseTo(-big / 2, 12);
+    expect(before.line!.across).toBeCloseTo(big * Math.sqrt(3), 9);
+    // As far beyond the last piece, in its round end.
+    const after = frontOf(line, 2, (wholeOf(line) + big / 2 + big) / span)!;
+    expect(after.fill).toBe('head');
+    expect(after.at).toBeCloseTo(2 - R + big / 2, 9);
+    expect(after.line!.across).toBeCloseTo(big * Math.sqrt(3), 9);
+  });
+
+  it('hands the head line to the piece it is on and to the pieces beside that one, and to no other (l.338, l.339)', () => {
+    const line = bent([2 - R, 2, 2 - R], [0, 0], R);
+    const big = R + UNDER;
+    const span = wholeOf(line) + big * 2;
+    // The head one L along the last piece.
+    const far = (2 - R + 2 + 1 + big) / span;
+    expect(frontOf(line, 0, far)).toEqual({ told: far, fill: 'full', at: 0, ahead: null, line: null });
+    expect(frontOf(line, 1, far)!.fill).toBe('full');
+    expect(frontOf(line, 1, far)!.at).toBe(0);
+    expect(frontOf(line, 1, far)!.line!.across).toBe(big * 2);
+    expect(frontOf(line, 2, far)!.fill).toBe('head');
+    // The head one L along the first piece.
+    const near = (1 + big) / span;
+    expect(frontOf(line, 2, near)).toEqual({ told: near, fill: 'none', at: 0, ahead: null, line: null });
+    expect(frontOf(line, 1, near)!.fill).toBe('none');
+    expect(frontOf(line, 1, near)!.at).toBe(0);
+    expect(frontOf(line, 1, near)!.line!.across).toBe(big * 2);
+  });
+
+  it('finds where a ray square to a piece leaves it by the piece\'s side (l.257)', () => {
+    // The first piece lies along x and the line turns clockwise by more than a quarter turn. At the very
+    // start of the turn the head's line is square to that piece, and it leaves the fill through the
+    // piece's far side: its round ends and the piece after the joint are not met by it at all.
+    const line = bent([3, 3, 3], [-1.75, 1.75], R);
+    const own = turnOf(line, 1, 1e-9);
+    const f = frontOf(line, 0, own.told)!;
+    expect(f.line).not.toBeNull();
+    expect(f.line!.across).toBeCloseTo((R + UNDER) * 2, 6);
   });
 
   it('reads the paint grown by nothing, and by no number below it (l.188)', () => {
