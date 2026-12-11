@@ -160,3 +160,82 @@ describe('6. `bound` is where it is done', () => {
     }
   }, READS_FILES_MS);
 });
+
+// THE DEVICE'S MOMENT IS LAID WHOLE (clauses 7 to 10; found by my own still of the built page over the data's
+// builder's join eb31f55a, iPad, the Settings with a keyboard last: the legend alone was taken from the device's
+// moment and stood under the well of the rows, because that moment lays the well and the rows shorter to make
+// the legend's room). A moment of a device is a whole laying of the screen for that device, not a legend to be
+// lent: where it is carried, `bound` binds IT, by the name of the moment its caller hands. Held on the carried
+// Settings, whose moments of both devices the data's builder has laid on the touch shapes.
+const ROOMS_OF = 'settings';
+const ROOMS = carried(ROOMS_OF);
+const DEVICES = Object.keys(DEVICE_PARTS) as DeviceCaps['by'][];
+/** The page's hand of a moment of the Settings by its name, on the touch shape at the Text size as laid; `asked` keeps the names. */
+const roomOf = (asked: string[] = []) => (moment: string): LayoutFile | null => {
+  asked.push(moment);
+  const found = ROOMS.find((of) => of.moment === moment && of.family === TOUCH && of.size === AS_LAID);
+  return found === undefined ? null : structuredClone(found.file);
+};
+/** A moment of the Settings whose moment of each device is carried on the touch shape: the first by name. */
+const GROUP = [...new Set(ROOMS.map((of) => of.moment))].sort().find((moment) => DEVICES.every((by) => roomOf()(deviceMoment(moment, by)) !== null))!;
+const places = (elements: LayoutElement[]): [string, LayoutElement['box']][] => [...each(elements)].map((el) => [el.name, el.box]);
+const drawnCaps = (elements: LayoutElement[], by: DeviceCaps['by']): LayoutElement[] => [...each(elements)].filter((el) => isCap(el) && el.hidden !== true && el.part!.startsWith(DEVICE_PARTS[by]));
+
+describe('7. the files are read (the carried Settings on a touch shape)', () => {
+  it('the moment of each device bears the device\'s caps, the moment itself none, and the device\'s moment lays an element of the moment in another box', () => {
+    expect(GROUP, 'a moment with a moment of each device').toBeTypeOf('string');
+    const own = roomOf()(GROUP)!;
+    expect([...each(own.elements)].filter(isCap)).toEqual([]);
+    for (const by of DEVICES) {
+      const twin = roomOf()(deviceMoment(GROUP, by))!;
+      expect(drawnCaps(twin.elements, by).length, by).toBeGreaterThan(NONE);
+      const boxOf = new Map(places(twin.elements));
+      expect(places(own.elements).some(([name, box]) => boxOf.has(name) && JSON.stringify(boxOf.get(name)) !== JSON.stringify(box)), by).toBe(true);
+    }
+  }, READS_FILES_MS);
+});
+
+describe('8. a keyboard or a controller last, on a moment whose moment of the device is carried', () => {
+  it('`bound` with the moment\'s name lays the device\'s moment whole: every element, by name and box and all it bears, as that moment bound by itself', () => {
+    for (const by of DEVICES) {
+      const laid = bound(ROOMS_OF, roomOf()(GROUP)!, null, ui(said(by)), true, roomOf(), undefined, undefined, GROUP);
+      const alone = bound(ROOMS_OF, roomOf()(deviceMoment(GROUP, by))!, null, ui(said(by)), true, roomOf(), undefined, undefined, deviceMoment(GROUP, by));
+      expect(places(laid.elements), by).toEqual(places(alone.elements));
+      expect(laid.elements, by).toEqual(alone.elements);
+      expect(drawnCaps(laid.elements, by).length, by).toBeGreaterThan(NONE);
+    }
+  }, READS_FILES_MS);
+
+  it('the file handed is not changed, and the file laid keeps the screen\'s own words of itself', () => {
+    const [file, twin] = [roomOf()(GROUP)!, roomOf()(deviceMoment(GROUP, DEVICES[NONE]!))!];
+    const before = structuredClone(file);
+    const laid = bound(ROOMS_OF, file, null, ui(said(DEVICES[NONE]!)), true, () => twin, undefined, undefined, GROUP);
+    expect(file).toEqual(before);
+    expect({ ...laid, elements: [] }).toEqual({ ...before, elements: [] });
+    expect(laid.elements).not.toBe(twin.elements);
+  }, READS_FILES_MS);
+});
+
+/** `bound` with no name of a moment handed: the binder's work alone, as before the device was read. */
+const unnamed = boundOf.bound as unknown as (screen: string, file: LayoutFile, state: null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null) => LayoutFile;
+
+describe('9. a controller last, where no moment of the device is carried', () => {
+  it('the computer\'s open map: every element in the box the binder leaves it, and the keys\' caps drawn as laid, as before the device was read', () => {
+    const laid = bound(MAP, fileOf(OPEN, COMPUTER), null, ui(said('pad')), true, () => null, undefined, undefined, OPEN);
+    const plain = unnamed(MAP, fileOf(OPEN, COMPUTER), null, ui(said('pad')), true, () => null);
+    expect(places(laid.elements)).toEqual(places(plain.elements));
+    expect(drawnCaps(plain.elements, 'keys').length).toBeGreaterThan(NONE);
+    expect(drawnCaps(laid.elements, 'keys').map((cap) => cap.text)).toEqual(drawnCaps(plain.elements, 'keys').map((cap) => cap.text));
+  }, READS_FILES_MS);
+});
+
+describe('10. a finger last, on a moment whose moments of the devices are carried', () => {
+  it('the moment stands as bound with no name handed, and no moment is asked for by the caps', () => {
+    const asked: string[] = [], plain: string[] = [];
+    const laid = bound(ROOMS_OF, roomOf()(GROUP)!, null, ui(null), true, roomOf(asked), undefined, undefined, GROUP);
+    const bare = unnamed(ROOMS_OF, roomOf()(GROUP)!, null, ui(null), true, roomOf(plain));
+    expect(laid.elements).toEqual(bare.elements);
+    expect(asked).toEqual(plain);
+    expect(asked.filter((moment) => DEVICES.some((by) => moment === deviceMoment(GROUP, by)))).toEqual([]);
+  }, READS_FILES_MS);
+});
