@@ -542,6 +542,63 @@
       "file": "redrawn/icon.crossed_swords.png",
       "sha256": "44352afd2dacaa0a2ec18e9b67669c5440bd777e378726df33ce96085288ad20"
     },
+    "kit/icon.hits_taken.png": {
+      "take": "original/takes/icon_hits_taken_t1.png",
+      "take_sha256": "1c433cc52e7e9da286c1bc21aecbb924cc0f24dc13af4c970e04cb12ca8032c6",
+      "of": "assets-src/ui-kit/original/redraw/icon.stat.hits_taken.png",
+      "of_sha256": "9982ce3034ea148027e2b96e9c623519a8660741a9dde2edd8ff4c50afbc2905",
+      "from": [
+        33,
+        36
+      ],
+      "scale": 2.0416666666666665,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "controller_lost/ctrl_lost_over_overlay_sideways_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          33,
+          68
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          36,
+          74
+        ]
+      ],
+      "size": [
+        68,
+        74
+      ],
+      "rows": {
+        "icon.hits_taken": {}
+      },
+      "box": [
+        1,
+        0,
+        1200,
+        1293
+      ],
+      "stretch": 1.0116,
+      "same": {
+        "shape": 0.981,
+        "colour": 9.31
+      },
+      "file": "redrawn/icon.hits_taken.png",
+      "sha256": "9972128417b06b24a4b3632f0378fc0d3427c686a5f9dbce1a313bdf5e26d19b"
+    },
     "kit/icon.hold.png": {
       "by_code": "made again larger by code of the record's own picture, its edge brought back to the record's sharpness; no take, nothing generated",
       "of": "assets-src/ui-kit/original/redraw/icon.hold.png",
@@ -665,6 +722,63 @@
       },
       "file": "redrawn/icon.reroll.png",
       "sha256": "4acd48e2457d73388cc148d0b4842c168b8972f8110caa185e55bd174a3b70ca"
+    },
+    "kit/icon.warning.png": {
+      "take": "original/takes/icon_warning_t1.png",
+      "take_sha256": "cfd901d45931c4b53c8f3e18b092d39ac3498aba78d0e40c095d11013bf4343b",
+      "of": "assets-src/ui-kit/original/redraw/icon.warning.png",
+      "of_sha256": "dcddfc1aef954613cb7ceebf98d632869ae4a67f2e1bbb41bf39e5c187e32615",
+      "from": [
+        99,
+        86
+      ],
+      "scale": 1.7575757575757576,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "resume_panel/boss_note_sideways_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          99,
+          175
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          86,
+          152
+        ]
+      ],
+      "size": [
+        175,
+        152
+      ],
+      "rows": {
+        "icon.warning": {}
+      },
+      "box": [
+        0,
+        0,
+        1346,
+        1155
+      ],
+      "stretch": 1.0123,
+      "same": {
+        "shape": 0.9378,
+        "colour": 16.57
+      },
+      "file": "redrawn/icon.warning.png",
+      "sha256": "f52f1e5a6b9a5a449c662dbfc5581ee17eb1e161543e1dccb90d3e22cf4d2b05"
     }
   }
 }

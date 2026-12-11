@@ -127,7 +127,7 @@ export const CUT_TO = {
 export const KEPT_UNDRAWN = { 'kit/section.strip.iron.webp': 'tall/ribbon.json' };
 /**
  * The pictures painted again larger, each with its kept take (the tool's file, untouched, under original/takes/;
- * the words of each call, the model and the measures of each take: assets-src/ui-kit/RECIPE.md, KIT 34).
+ * the words of each call, the model and the measures of each take: assets-src/ui-kit/RECIPE.md, KIT 34 and KIT 163).
  */
 export const REDRAW = {
   'bar.escape.track': 'original/takes/bar_escape_track_t1.png',
@@ -135,6 +135,10 @@ export const REDRAW = {
   'icon.castle': 'original/takes/icon_castle_t2.png',
   'icon.coin': 'original/takes/icon_coin_t2.png',
   'icon.crossed_swords': 'original/takes/icon_crossed_swords_t2.png',
+  // KIT 163 (the keeper's row O1401; RECIPE.md, KIT 163): two of the eight a judged window draws at one and a half
+  // times their cut or more at a larger Text size, painted again the same way.
+  'icon.hits_taken': 'original/takes/icon_hits_taken_t1.png',
+  'icon.warning': 'original/takes/icon_warning_t1.png',
 };
 /**
  * THE PICTURES MADE AGAIN LARGER BY CODE (KIT 136; O1401; the lead's mail kt44 of Dec 10, 2026, 11:09 AM MT):
