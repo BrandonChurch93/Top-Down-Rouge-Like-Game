@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 4365 carried files, 182713 pieces listed, 182713 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 4677 carried files, 198561 pieces listed, 198561 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | boss_bar | 120 | 5076 of 5076 | 0 | 0 | every listed piece painted | - |
 | level_up | 288 | 28506 of 28506 | 0 | 0 | every listed piece painted | - |
 | banish_confirm | 48 | 4638 of 4638 | 0 | 0 | every listed piece painted | - |
-| chest | 156 | 7868 of 7868 | 0 | 0 | every listed piece painted | - |
+| chest | 468 | 23716 of 23716 | 0 | 0 | every listed piece painted | - |
 | evolve_fuse_choice | 48 | 1975 of 1975 | 0 | 0 | every listed piece painted | - |
 | evolution | 48 | 3021 of 3021 | 0 | 0 | every listed piece painted | - |
 | fusion | 48 | 3566 of 3566 | 0 | 0 | every listed piece painted | - |

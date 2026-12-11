@@ -1,4 +1,4 @@
-// THE HAND AND SETTINGS ARE CARRIED WITH THE CAPS OF EACH DEVICE (the keeper's row O3150, fault 47 of floor
+// THE HAND, SETTINGS AND THE CHEST ARE CARRIED WITH THE CAPS OF EACH DEVICE (the keeper's row O3150, fault 47 of floor
 // reader 7; the cap PIECES are the data builder's part of its cure, by the lead's pb72 (2) of Dec 11, 2026,
 // 10:27 AM MT; the binders are the third screens helper's).
 //
@@ -15,7 +15,7 @@
 //  - Settings on the three touch families: 0 files with the keyboard's caps; the controller's in four moments of
 //    Display alone;
 //  - the chest, 13 moments, 156 files: 0 with a cap of either device on any family (the planning's module lays
-//    its buttons under no device). NOT IN THIS CARRY: see NOT asked.
+//    its buttons under no device).
 //
 // THE SHAPE (told to the third screens helper 10:33 AM MT, taken by him 10:38 AM MT): a moment per device, laid
 // whole by the planning's own module, `<moment>_keys_not_approved` and `<moment>_pad_not_approved`
@@ -28,13 +28,21 @@
 //   2. SETTINGS, the three touch families: for every moment the carry holds on a touch family at a Text size,
 //      each device's caps stand in that moment's own file or in its twin of that device, at least three (the two
 //      tab caps and Back), each with its letters, and the twin holds none of the other device.
-//   3. every twin stands in its list with the sum and the bytes of the copy and is named not approved.
+//   3. THE CHEST (the lead's ruling of Dec 11, 2026, 12:41 PM MT: a button holds ONE cap, the first key the plan's
+//      row names for the act; pipeline/compose/moments/chest.py): for every moment the carry names, on every
+//      family at every Text size, the twin of each device is carried. Every button that holds a cap in the
+//      controller's twin holds one in the keyboard's, but those named in CHEST_NO_CAP below, which hold none
+//      (the planning's plate does not hold the keyboard's cap). A cap is of the twin's device, with its
+//      letters, one to a button, a child of the button inside its plate, in the room the button's `pad` keeps;
+//      no cap stands outside a button; and NOTHING BUT A BUTTON'S INSIDE DIFFERS from the moment's own file
+//      (the second screens helper's ask: his binder takes a button's caps, its `pad` and its word by the
+//      button's name and follows nothing else): with the caps, `pad`, `size`, `icon`, `icon_h` and `focus` of
+//      the buttons and the file's `screen` and `notes` set aside, the twin is the moment's file.
+//   4. every twin stands in its list with the sum and the bytes of the copy and is named not approved.
 // NOT asked: that the app shows a twin (the binders'); Settings on the computer (its key legend stands at one box
 // in every moment of a size, MEASURED by the third screens helper on main's files: the planning's
-// `focus_group_tab` gives the controller's legend for all); the chest, whose twins are not carried here (laid
-// once on Dec 11, 2026 and taken out again: on the sideways phone a button with its cap moved other pieces of
-// the moment, MEASURED by tests/ui/cards-clear-of-slots.test.ts and tests/ui/binders/chest-lines.test.ts; they
-// come with the chest's binder).
+// `focus_group_tab` gives the controller's legend for all); a wider plate where the chest's does not hold the
+// keyboard's cap (the plate is the planning's).
 // THOSE NAMED AS NOT LAID (NO_TWIN below), with the reason of each. No letter of a cap is typed here.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -80,6 +88,22 @@ const NO_TWIN: readonly { moment: string; family?: string; size?: number }[] = [
   { moment: 'save_no_run_read_only_not_approved', family: 'upright_phone' },
   { moment: 'save_cannot_save_export_done_not_approved', family: 'sideways_phone' },
   { moment: 'save_no_run_cannot_save_export_done_not_approved', family: 'sideways_phone' },
+];
+
+/** THE CHEST'S BUTTONS THAT HOLD NO CAP UNDER A KEYBOARD, in 53 of its 156 files (under a controller: none).
+ *  MEASURED Dec 11, 2026 by the lay (pipeline/compose/lay.py chest says each, `NO CAP`): the planning's plate
+ *  does not hold its word at any step of its ladder beside the keyboard's cap (a word on the kit's wide key),
+ *  and the plate is not widened here; the button stands as the planning laid it. A button is named by the key
+ *  of its word. Named to the lead as one point (what a player with a keyboard sees there). */
+const CHEST_REVEAL = ['chest_lands', 'chest_open', 'chest_burst', 'chest_lock_in', 'chest_peak_one', 'chest_peak_three', 'chest_peak_five'];
+const CHEST_SUMMARY = ['chest_summary_one', 'chest_summary_redraw_1', 'chest_summary_redraw_0'];
+const CHEST_NO_CAP: readonly { button: string; moments: string[]; family: string; sizes: number[] }[] = [
+  { button: 'run.chest.skip', moments: CHEST_REVEAL, family: 'computer', sizes: [100, 125, 150] },
+  { button: 'run.chest.collect', moments: CHEST_SUMMARY, family: 'computer', sizes: [125, 150] },
+  { button: 'run.chest.collect', moments: CHEST_SUMMARY, family: 'ipad', sizes: [100, 125, 150] },
+  { button: 'run.chest.collect', moments: CHEST_SUMMARY, family: 'upright_phone', sizes: [100, 125, 150] },
+  { button: 'run.chest.collect', moments: CHEST_SUMMARY, family: 'sideways_phone', sizes: [100, 150] },
+  { button: 'run.chest.collect', moments: ['chest_summary_no_redraw', 'chest_overflow'], family: 'sideways_phone', sizes: [150] },
 ];
 
 type Element = { part?: unknown; text?: unknown; name?: unknown; box?: unknown; [key: string]: unknown };
@@ -196,5 +220,107 @@ describe.each(DEVICES)('Settings is carried with the caps of $device on the touc
     const twins = Object.keys(settingsList.files).filter((file) => file.includes(`_${device}${END}_`));
     expect(twins.length).toBeGreaterThan(0);
     for (const file of twins) summed(`${SCREEN}/${file}`, settingsList.files[file]);
+  }, READS_CARRIED_FILES_MS);
+});
+
+describe('the chest is carried with one cap a button under each device (row O3150, the cap pieces)', () => {
+  const SCREEN = 'chest';
+  const moments = list.screens[SCREEN] ?? [];
+  const nameOf = (moment: string, family: string, size: number): string => `${SCREEN}/${moment}_${family}${tag(size)}.json`;
+  const forms = moments.flatMap((moment) => places.map(({ family, size }) => ({ moment, family, size })));
+  const noCap = (button: unknown, moment: string, family: string, size: number): boolean =>
+    CHEST_NO_CAP.some((n) => n.button === button && n.family === family && n.sizes.includes(size) && n.moments.includes(moment));
+  const isButton = (el: Element): boolean => typeof el.part === 'string' && el.part.startsWith('button');
+  const isCap = (el: unknown): boolean => {
+    const part = (el as Element | null)?.part;
+    return typeof part === 'string' && DEVICES.some(({ head }) => part.startsWith(head));
+  };
+  const capsOf = (button: Element): Element[] => (Array.isArray(button.children) ? (button.children as Element[]) : []).filter(isCap);
+  const boxOf = (el: Element): number[] => (Array.isArray(el.box) ? (el.box as number[]) : []);
+  /** A file with what a button's inside may differ by set aside: the caps a button holds, its `pad`, `size`,
+   *  `icon`, `icon_h` and `focus`; and the file's own `screen` and `notes`. */
+  const bare = (name: string): unknown => {
+    const bytes = read(name);
+    if (bytes === undefined) return undefined;
+    const strip = (value: unknown): unknown => {
+      if (Array.isArray(value)) return value.map(strip);
+      if (value === null || typeof value !== 'object') return value;
+      const el = value as Element;
+      const out: Record<string, unknown> = {};
+      for (const [key, held] of Object.entries(el)) {
+        if (isButton(el) && ['pad', 'size', 'icon', 'icon_h', 'focus'].includes(key)) continue;
+        if (isButton(el) && key === 'children' && Array.isArray(held)) {
+          const kept = held.filter((child) => !isCap(child)).map(strip);
+          if (kept.length > 0) out[key] = kept;
+          continue;
+        }
+        out[key] = strip(held);
+      }
+      return out;
+    };
+    const { screen: _screen, notes: _notes, ...rest } = JSON.parse(bytes.toString('utf8')) as Record<string, unknown>;
+    return strip(rest);
+  };
+
+  it('the carry names the chest\'s moments and the two twins of each among the build\'s own moments', () => {
+    expect(moments.length).toBe(CHEST_REVEAL.length + 6);
+    for (const moment of moments) for (const { device } of DEVICES) expect(list.build[SCREEN] ?? [], twinOf(moment, device)).toContain(twinOf(moment, device));
+    for (const n of CHEST_NO_CAP) for (const moment of n.moments) expect(moments, moment).toContain(moment);
+  }, READS_CARRIED_FILES_MS);
+
+  it.each(DEVICES)('$device: every twin holds the device\'s caps alone, each with its letters, one to a button inside its plate and in the room its pad keeps', ({ device, head, other }) => {
+    for (const { moment, family, size } of forms) {
+      const twin = nameOf(twinOf(moment, device), family, size);
+      expect(read(twin), `${twin}: the copy`).toBeDefined();
+      const held = caps(twin, head);
+      expect(held.filter((cap) => cap.endsWith(' ')), `${twin}: a cap with no letters`).toEqual([]);
+      expect(caps(twin, other), `${twin}: caps of the other device`).toEqual([]);
+      let inButtons = 0;
+      for (const button of elementsOf(twin).filter(isButton)) {
+        const mine = capsOf(button);
+        if (mine.length === 0) continue;
+        expect(mine.length, `${twin}: ${String(button.name)} holds one cap`).toBe(1);
+        inButtons += 1;
+        const [x, y, w, h] = boxOf(mine[0]!);
+        const [, , bw, bh] = boxOf(button);
+        expect([x, y, w, h, bw, bh].every((v) => typeof v === 'number'), `${twin}: ${String(mine[0]!.name)}`).toBe(true);
+        expect(x! >= 0 && y! >= 0 && x! + w! <= bw! && y! + h! <= bh!, `${twin}: ${String(mine[0]!.name)} inside ${String(button.name)}`).toBe(true);
+        // The room the button's `pad` keeps at its trailing end holds the cap whole: the word never runs under it.
+        const pad = button.pad as number[] | undefined;
+        expect(Array.isArray(pad) && pad.length === 2 && pad[1]! >= bw! - x!, `${twin}: ${String(button.name)} keeps the cap's room`).toBe(true);
+      }
+      expect(inButtons, `${twin}: no cap stands outside a button`).toBe(held.length);
+    }
+  }, READS_CARRIED_FILES_MS);
+
+  it('the controller\'s twin holds a cap in every form, and the keyboard\'s on the same buttons but the named ones, which hold none', () => {
+    let without = 0;
+    const files = new Set<string>();
+    for (const { moment, family, size } of forms) {
+      const pad = elementsOf(nameOf(twinOf(moment, 'pad'), family, size)).filter(isButton);
+      const keys = elementsOf(nameOf(twinOf(moment, 'keys'), family, size)).filter(isButton);
+      const capped = pad.filter((button) => capsOf(button).length > 0);
+      expect(capped.length, `${nameOf(twinOf(moment, 'pad'), family, size)}: the buttons with a cap`).toBeGreaterThanOrEqual(1);
+      expect(keys.map((button) => button.name), nameOf(twinOf(moment, 'keys'), family, size)).toEqual(pad.map((button) => button.name));
+      for (const button of keys) {
+        const wanted = capped.some((other) => other.name === button.name) && !noCap(button.text_key, moment, family, size);
+        expect(capsOf(button).length, `${nameOf(twinOf(moment, 'keys'), family, size)}: ${String(button.name)}`).toBe(wanted ? 1 : 0);
+        if (capped.some((other) => other.name === button.name) && !wanted) { without += 1; files.add(nameOf(twinOf(moment, 'keys'), family, size)); }
+      }
+    }
+    expect([without, files.size]).toEqual([53, 53]);
+  }, READS_CARRIED_FILES_MS);
+
+  it.each(DEVICES)('$device: nothing but a button\'s inside differs from the moment\'s own file', ({ device }) => {
+    for (const { moment, family, size } of forms) {
+      const twin = nameOf(twinOf(moment, device), family, size);
+      const mine = bare(twin);
+      expect(mine, twin).toBeDefined();
+      expect(mine, `${twin} against ${nameOf(moment, family, size)}`).toEqual(bare(nameOf(moment, family, size)));
+    }
+  }, READS_CARRIED_FILES_MS);
+
+  it.each(DEVICES)('$device: every file of a twin stands in the manifest with the sum of the copy, named not approved', ({ device }) => {
+    for (const { moment, family, size } of forms) summed(nameOf(twinOf(moment, device), family, size), sums[nameOf(twinOf(moment, device), family, size)]);
   }, READS_CARRIED_FILES_MS);
 });

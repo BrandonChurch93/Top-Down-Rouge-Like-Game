@@ -53,10 +53,15 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * twins of src/ui/carry/settings.json): the hand's 192 hold 576 more, Settings' 378 hold 96 more (the four
  * corner tiles of the field, as the planning's moment each twin is laid from), none with children; no cap is
  * turned.
+ * Counted anew by the data's builder on Dec 11, 2026 with the build's own 312 files of the chest's twins, one cap
+ * a button under each device (the same row, the lead's ruling of 12:41 PM MT; `chest` in CARRY.json's `build`):
+ * they hold 1,056 more, 72 of them with children (what the moments they are laid from hold, 528 and 36, once a
+ * device: a twin differs from its moment by a button's inside alone, tests/ui/device-twins-carried.test.ts); no
+ * cap is turned.
  */
-const TURNED = 5083;
+const TURNED = 6139;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
-const GROUPS = 146;
+const GROUPS = 218;
 
 describe('the composer tells the turn of a piece that stands alone', () => {
   const seen = { turned: 0, groups: 0, alone: 0 };
