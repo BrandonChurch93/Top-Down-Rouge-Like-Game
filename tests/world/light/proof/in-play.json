@@ -65,6 +65,17 @@
    },
    "ofPx": 3013524,
    "says": "0 px: a still after 30 pictures of play is the still of a fresh page"
+  },
+  {
+   "state": "replays/la1-1-death.json to step 13300, the wide window 1920x1080, the look as it stands",
+   "head": "the cure of rule 23 (d0c0b5c7 and after), Dec 10, 2026, 7:37 PM MT",
+   "pxDiffer": {
+    "today": 0,
+    "light": 0,
+    "fallback": 0
+   },
+   "ofPx": 2073600,
+   "says": "0 px as before the cure: a still after 30 pictures of play is the still of a fresh page"
   }
  ],
  "commands": [
