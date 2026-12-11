@@ -187,6 +187,14 @@
 // and that ride meets this bed's own check a tick before (./bed.ts `placeHolds`, "a place is held for
 // something"): the hand looks at a held body's place before it moves the shots, so a held body keeps its
 // place a tick longer than a body that thinks. Named to the lead; no test of it stands here until he rules.
+// A TWENTY-SEVENTH SWEEP (seed 27, Dec 11, 2026: forty changes; three stood, one did not end) is held from
+// "the twenty-seventh sweep" down: the way a rush asks of its host is the rush's whole length along the
+// locked lane, both of its parts ("host.way(e, lock.ux * act.rush, lock.uy * act.rush)", the second "*" to
+// "/"): this bed's wall stands square to one axis and reads one part alone (./bed.ts `way`), so the other
+// part was asked of nothing. Two change nothing, STATED by reading and by a probe that is no test: `openTo`,
+// "solids.length === 0 || !(len > 0)" with "&&" (with no solid nothing is met and the length is given back
+// whole; a length of nought times any share is nought); and the box round a sector, "cx * ux + cy * uy >=
+// within" with ">" (an axis that lies on the sector's own edge adds the edge's end, which is there already).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -3324,6 +3332,45 @@ describe('the twenty-sixth sweep: the count of a flock when a wall stops one of 
         expect(bed.state.clock.tick, `${what}: the wall stopped the shot before its flight's own end`).toBeLessThan(ends);
         expect(stopped, `${what}: the wall stopped some of the flock`).toBeGreaterThan(0);
         expect(['flock' in plain.own, other.own['flock']], `${what}: the two marks of no part in it`).toEqual([false, flock]);
+        asked += 1;
+      }
+    }
+    expect(asked).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-seventh sweep: the way a rush asks of its host (src/sim/enemies/frame.ts, Host.way: "The share of the way (dx, dy) the body could go from where it stands ... a card asks it of a lane before it commits"; ENEMIES-elites.md l.108, "clear lane"; l.376)', () => {
+  it('on the tick a card whose first act is a rush begins, the way asked is the rush\'s whole length along the locked lane, both of its parts, for a rider off both axes', () => {
+    let asked = 0;
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const at = bed.cards.findIndex((c) => c.heading === play.heading);
+        const rush = bed.cards[at]!.acts[0]!.rush;
+        if (!(rush > 0)) continue;
+        // The play's own distance, on the bearing half way between the two axes.
+        const spot = play.rider(n);
+        const d = Math.hypot(spot.x, spot.y);
+        bed.rider(d * Math.SQRT1_2, d * Math.SQRT1_2);
+        play.setup?.(bed, n);
+        const ways: Vec[] = [];
+        const way = bed.host.way;
+        bed.host.way = (b, dx, dy) => {
+          ways.push({ x: dx, y: dy });
+          return way(b, dx, dy);
+        };
+        const bag = bed.bag();
+        bag.cds = bag.cds.map((_, i) => (i === at ? 0 : NEVER));
+        bed.step();
+        const what = `${play.heading}${veteran ? ', veteran' : ''}`;
+        // A card with a "When" of its own (the Judicator's March down an axis) is not begun for such a rider.
+        if (bag.card !== at) continue;
+        const lock = bag.lock!;
+        expect([lock.ux !== 0, lock.uy !== 0], `${what}: the lane is off both axes`).toEqual([true, true]);
+        expect(Math.hypot(lock.ux, lock.uy), `${what}: the lane's bearing is of one length`).toBeCloseTo(1);
+        expect(ways[0], `${what}: the first way asked is the lane's`).toEqual({ x: lock.ux * rush, y: lock.uy * rush });
+        expect(Math.hypot(ways[0]!.x, ways[0]!.y), `${what}: the whole rush`).toBeCloseTo(rush);
         asked += 1;
       }
     }
