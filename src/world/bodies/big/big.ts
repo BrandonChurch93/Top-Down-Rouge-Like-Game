@@ -655,10 +655,21 @@ function blowOf(clips: BigClips, at: BigMoment): { readonly was: BigMoment; read
  * ABSENT-SAFE: an item that says no `diedIn` (every item until the scene lays it) is the moment of before.
  * KNOWN LIMIT: a body killed walking shows the flinch's key at the blow, as before: the walk's key is chosen by the
  * speed, and a dead item says speed 0.
+ * NOT READ (the cure of Dec 10, 2026, in the function): a word of the opening's key on a dead item without the bit.
  * To undo: `state: at.state` alone.
  */
 export function blowMoment(at: BigMoment): BigMoment {
-  return { ...at, deadAt: undefined, state: at.state ?? at.diedIn };
+  // A WORD OF THE OPENING'S KEY (STATES: opening, open, wallStun, wrongFoot) IS READ ONLY WHERE THE DEAD ITEM SAYS
+  // THE BIT. RULED by the lead on Dec 8, 2026, 4:45 AM MT: "The scene keeps the bit for the death only where the
+  // living items state on its last step alive was the word opening ... A death in an open recovery or a wall stun
+  // is the death of before ... falls from the first picture with no openings key in the freeze." FOUND on the
+  // landing builder's dry cut of Dec 10, 2026, 5:59 PM MT, the first tree with the scene's `diedIn` and this
+  // code together: the freeze of a death in the Ogre's wall stun or wrong foot held the opening's key
+  // (tests/world/bodies/big/death-in-opening.test.ts l.260; tests/world/bodies/big/death-word-stands.test.ts).
+  // Without the bit such a word is not read and the moment says no state: the death of before. A tell, a strike,
+  // a recovery, a walk and a rest are read as they were. To undo: `word` is `at.diedIn` alone.
+  const word = at.diedIn !== undefined && STATES[at.diedIn] === 'open' && !at.open ? undefined : at.diedIn;
+  return { ...at, deadAt: undefined, state: at.state ?? word };
 }
 
 /**
