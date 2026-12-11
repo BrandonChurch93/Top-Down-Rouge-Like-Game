@@ -1,3 +1,17 @@
+## Dec 10, 2026, THE LEAN OF AN ELITE ON FOOT, BEFORE ABOVE AFTER: THE IRONCLAD CAPTAIN WALKING LEVEL, DOWN AND UP THE SCREEN, AND HIS BAR IN THE RAISED TELL (branch agent/world-giants; a sheet, a dev tool; no code of the game)
+
+Start: 2:32 AM MT of Dec 3. Written at 6:30 PM MT of Dec 10 (11038 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json DOES NOT MOVE. NO FILE UNDER AN `edge/` OF A BODY is added or changed. No take, no stored ride, no code of the game. ONE WORKING PICTURE (a sheet: no row in ASSETS.md); ONE DEV TOOL: `src/world/bodies/big/dev/still.mjs`, `--keys` rows also say the middle of the view (vx, vy), so that a walk is found ON the screen with no picture made.
+- THE ROW (mine, named in the mail of 5:15 PM MT): the sheet of the Boar Raider again for a body that walks DOWN the screen. The Ironclad Captain (an elite, the first of my bodies a player meets on foot) walks all three ways on the screen in one ride of mine.
+- THE SHEET: `references/working/Dusk Knight - Working - The Ironclad Captain walking level, down and up, and his raised tell, lean before above after, at true size - 1920x900.jpg` (846976 B). Four columns of one ride (`out/work/giants/rides/la1-1-none-seed-0-wide.json`, the wide window, each frame a whole frame of the game at true size, the interface on): walking level (the clip from step 6150, frame 20), walking down (from step 7836, frame 25), walking up (from step 6814, frame 12), and the raised tell of his Heavy Cleave that ends that walk up (the same clip, frame 55). BEFORE above (way.ts, leanOf made the whole share, uncommitted, restored), AFTER below (the head's code).
+  - MEASURED: the tool's record of his place, his key and his boxes is equal between BEFORE and AFTER on every frame of the three clips (60 frames each).
+  - STATED, my eye on the sheet whole: level, BEFORE he leans to the side he faces, AFTER he stands as painted; down and up he leans in both, and the two rows differ by little; nothing is cut and nothing overlaps.
+- HIS BAR, MEASURED on the four frames (the rows of the red bar in the frame): level 125 to 136 BEFORE, 129 to 140 AFTER (4 rows lower); down 118 to 128 BEFORE, 121 to 132 AFTER; in the raised tell 129 to 140 BEFORE, 116 to 127 AFTER (13 rows HIGHER: BEFORE the bar stood still through the tell, AFTER it rises, eased). CAUSE, READ (src/scenes/level/model.ts, restTopOf, REST_SPEEDS): the scene measures the resting top on an item that says no way, which my leanOf answers upright, so the rest top is lower and the tell's top now passes it. Mailed to the lead at 6:29 PM MT with my pick (a body that moves and says no way leans as before; then every bar is as before the lean). NOT BUILT: it changes a handed head and waits on his word.
+- NOT RUN for this commit: tests (no file a test reads moved; `rg -l "big/dev/still" tests` names none). The whole npm test, a whole build: NOT RUN.
+
 ## Dec 10, 2026, DEATH-WORD r1: TWO REDS OF THE JOIN WITH THE SCENE'S WORD `diedIn` CURED IN THE PAINTER, AND THE MARK O2764 LIFTED (branch agent/world-giants; code of the game and tests; no picture)
 
 Start: 2:32 AM MT of Dec 3. Written at 6:27 PM MT of Dec 10 (11035 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; READ is a file read; UNKNOWN is said so.
