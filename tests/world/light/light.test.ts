@@ -367,6 +367,31 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     }
   }, RIDE_MS);
 
+  it('the picture before a cut (Reduce motion\'s cross-fade, kit/REQUESTS.md R2): `begin` with `before` lays the other node and leaves the picture\'s own as it was; the next picture leaves the kept one as it was laid; `at` answers for the picture of the last `begin`', () => {
+    const sim = bed();
+    const light = createLevelLight(dusk), alone = createLevelLight(dusk);
+    const m = middleOf(sim.state.shapes.find((s) => s.phase === 'live')!.shape);
+    const quad = (node: typeof light.node): [number, number] => { const b = node.children[1]!.getLocalBounds(); return [b.width, b.height]; };
+    // the picture before the cut, in the wide window
+    light.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), true);
+    const kept = light.facts();
+    expect(light.nodeBefore.visible, 'the kept picture\'s node is laid').toBe(true);
+    expect(light.node.visible, 'the picture\'s own node is not touched: nothing was laid into it yet').toBe(false);
+    expect(quad(light.nodeBefore)).toEqual([kept.cols, kept.rows]);
+    alone.begin(sim.state, 0, viewOfState(sim.state, 1920, 1080), false);
+    expect(light.at(m.x, m.y, 'enemy'), 'the answer for the kept picture is that of a light that laid it alone').toBe(alone.at(m.x, m.y, 'enemy'));
+    expect(light.at(m.x, m.y, 'enemy'), 'the bed bites: the weapon lights a body at its shape').not.toBe(light.at(farPlace(sim.state).x, farPlace(sim.state).y, 'enemy'));
+    // the picture after it, of half the view: its own node, and the kept one as it was laid
+    const wide = viewOfState(sim.state, 1920, 1080);
+    light.begin(sim.state, 0, { ...wide, w: wide.w / 2, h: wide.h / 2 }, false);
+    const next = light.facts();
+    expect([next.cols, next.rows], 'the bed bites: the two pictures\' tables are not of one size').not.toEqual([kept.cols, kept.rows]);
+    expect(light.node.visible).toBe(true);
+    expect(quad(light.node)).toEqual([next.cols, next.rows]);
+    expect(light.nodeBefore.visible, 'the kept picture stays laid').toBe(true);
+    expect(quad(light.nodeBefore), 'and as it was laid').toEqual([kept.cols, kept.rows]);
+  }, RIDE_MS);
+
   it('the quads follow the table from one picture to the next: the glow\'s is as wide and high as the glow\'s box, the map\'s as the table, after every picture', () => {
     const sim = bed();
     const own = landLook(levelId(sim.state.meta.level))!;
