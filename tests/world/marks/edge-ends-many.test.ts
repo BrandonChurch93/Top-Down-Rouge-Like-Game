@@ -588,3 +588,54 @@ describe('the sweep: a breadth exactly one L across', () => {
     expect(two[0]![1]).toBeCloseTo(2.25, 9);
   });
 });
+
+describe('the sweep: an end of what is taken that lies a hair from the piece\'s end is that end', () => {
+  // edge-ends.ts, own: "A way along a piece `len` long, held within it; one nearer an end than `same` is that
+  // end itself." HAIR_OFF: far less than a billionth of the bar's length, far more than a number's last digit.
+  const HAIR_OFF = 1e-12;
+  const level = bar(1, 2, 2, 0);
+
+  it('a box that stops a hair short of a bar\'s last end, or begins a hair after its first: the bar is taken to that very end, with a length and with none', () => {
+    const last: LaidBox = { x0: 1.5, y0: 1.5, x1: 2 - HAIR_OFF, y1: 2.5 };
+    const first: LaidBox = { x0: HAIR_OFF, y0: 1.5, x1: 0.5, y1: 2.5 };
+    for (const length of [0, LENGTH]) {
+      const a = edgeEnds([level], [last], length, 0)[0]!.cut;
+      expect(a.length, `${length}`).toBe(1);
+      expect(a[0]![0], `${length}`).toBeCloseTo(1.5 - length, HAIR);
+      expect(a[0]![1], `${length}`).toBe(2);
+      const b = edgeEnds([level], [first], length, 0)[0]!.cut;
+      expect(b.length, `${length}`).toBe(1);
+      expect(b[0]![0], `${length}`).toBe(0);
+      expect(b[0]![1], `${length}`).toBeCloseTo(0.5 + length, HAIR);
+    }
+  });
+});
+
+describe('the sweep: a length that goes into the piece a whole number of times', () => {
+  // The law of the file's head, at a figure where the piece's length over the fade's is a whole number (8).
+  // QUARTER: this row's own length.
+  const QUARTER = 0.25;
+
+  it('a bar 2 L long, a fade a quarter L long, a box across it 0.2 L before its last end: one ramp falls to the box over the length, one rises from it to the end', () => {
+    const e = edgeEnds([bar(1, 2, 2, 0)], [{ x0: 1.5, y0: 1.9, x1: 1.8, y1: 2.1 }], QUARTER, 0)[0]!;
+    same(e.cut, [[1.5 - QUARTER, 2]], 'taken');
+    same(rowsOf(e), [[1.5 - QUARTER, 1.5, 1, 0], [1.8, 2, 0, 0.2 / QUARTER]], 'ramps');
+  });
+});
+
+describe('the sweep: a short bar between two joints that are both taken', () => {
+  // The file's head: "at a joint ... the least of the ways ... is the way of that one place, and it runs on
+  // along the line both ways, a way longer by as much as a place lies off it." Between two places of no
+  // strength 0.2 L apart the bar is strongest midway: 0.1 L over the length.
+  it('three bars in a row, 1 L, 0.2 L and 1 L, their ends 0.05 L apart and both joints taken: the short one rises to its middle and falls again', () => {
+    const three = [run(0, 0, 1, 0), run(1.05, 0, 1.25, 0), run(1.3, 0, 2.3, 0)];
+    const most = 0.1 / LENGTH;
+    for (const joints of [[{ a: 1, b: 2, taken: true }, { a: 3, b: 4, taken: true }], [{ a: 4, b: 3, taken: true }, { a: 2, b: 1, taken: true }]] as Joint[][]) {
+      const e = edgeEnds(three, [], LENGTH, PAD, joints);
+      same(rowsOf(e[0]!), [[1 - LENGTH, 1, 1, 0]], 'the first bar');
+      same(rowsOf(e[1]!), [[0, 0.1, 0, most], [0.1, 0.2, most, 0]], 'the short bar');
+      same(rowsOf(e[2]!), [[0, LENGTH, 0, 1]], 'the last bar');
+      same(e[1]!.cut, [[0, 0.2]], 'the short bar, taken');
+    }
+  });
+});
