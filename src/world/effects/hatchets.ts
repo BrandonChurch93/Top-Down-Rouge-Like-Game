@@ -10,7 +10,7 @@
  * with `flight`, src/sim/weapons/cinder_hatchets.ts): x, y = where the hatchet was a tick ago, x2, y2 = where it
  * is; size = the hit radius, Area in it; id = the shape's own; stateSince = the tick it was loosed; endAt,
  * keptUntil = a shape the rules have let go. The evolved form's burst is a circle of one tick and is not this
- * painter's (nothing is laid for it yet).
+ * painter's: the Fireball's blast is laid on it by the fit of weapons.ts (hatchetsOf).
  *
  * THE PICTURE is the weapon's own icon cut shorter in the haft by script (assets-src/fx-hatchet/cut_flight.py,
  * the lead's rule of 4:30 AM MT: "a thrown weapon's body in flight may be cut shorter in the haft by script so
