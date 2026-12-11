@@ -531,3 +531,4 @@ Next lot: late.ts and by-name.ts.
   - NOT RUN: the whole npm test, the build, tests/capture, tests/lands. NOT PLAYED.
   - Free disk 5232 MB.
 - Dec 11, 2026, 11:24 AM MT. JOURNAL. Lot 12 (pharaoh.ts) runs: 97 changes prepared, 2 red and 1 stood so far, counted from the results file. No test for it is written yet. Free disk 5216 MB.
+- Dec 11, 2026, 12:21 PM MT. JOURNAL. Lot 12 (pharaoh.ts) runs on: 57 red and 14 stood so far of 97, counted from the results file. Tests for what stood are drafted in scratch, NOT RUN. The lead's ld185 is read: my pick on O2527 stands as a working pick, as built, and O3152 goes into it; bddff102 is taken for the seventh (STATED by him). The keeper's O3148 is answered by one line: to my reading it is the red of O3144, answered on 151d81f1. Free disk 5204 MB.
