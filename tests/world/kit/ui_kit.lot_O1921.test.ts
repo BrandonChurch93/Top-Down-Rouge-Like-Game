@@ -19,8 +19,14 @@
 // 2026, 10:17 AM MT ("THE FACE GROWS, THE WORD DOES NOT SHRINK") and his ruling (B) of Dec 7, 1:05 PM MT (a tail
 // that keeps fewer than 2 clear rows after the capped lift "is LISTED as a row of the kit (plate too low for its
 // letters, D2), not lifted further"). A plain test holds it at Text 125: the face high enough in every cell, every
-// tail's room kept. What the expected fail still names is a name with no tail, alone on its row, more than 2 rows
+// tail's room kept. What the expected fail still named was a name with no tail, alone on its row, more than 2 rows
 // off its face's middle: the composer lays its line on a whole point (src/ui/strip-words.ts, not the kit's).
+//
+// KIT 157 (Dec 11, 2026): THE ROW HOLDS AT TEXT 125. The clause of row (w) for a name with no tail is turned to the
+// words of the lead's rule of Dec 6, 2026, 1:50 AM MT ("the capitals' and figures' height middle on the face's
+// middle within 2 px": the two clear heights no more than 4 rows apart; lay_measure.mjs, MIDDLE_APART), by his YES
+// of Dec 11, 3:39 AM MT. With it every one of the 22 cells holds: the expected fail went red by "Expect test to
+// fail" (assets-src/ui-kit/red/, KIT 157), OPEN is false, and the row is a plain test.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -70,10 +76,11 @@ const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) =>
 
 /** THE ROW STANDS OPEN TODAY: an expected fail that names its row and fails for its own reason. The day every cell
  * holds it goes red: OPEN is set false in the commit that cures it, and the row is a plain test from then on. */
-const OPEN = true;
-/** Today's figure, words of a name and held by no test. COUNTED Dec 11, 2026, 12:44 AM MT, by the kit builder's
- * probe with this file's own drawing and measure on the tree of KIT 155 (STATED). Before KIT 155: 7 of the 22 (the
- * red that said so: assets-src/ui-kit/red/, KIT 155). */
+const OPEN = false;
+/** The figure while the row stood open (OPEN is false since KIT 157: this is the record of what it named, read by
+ * no test). COUNTED Dec 11, 2026, 12:44 AM MT, by the kit builder's probe with this file's own drawing and the
+ * measure as it then was, on the tree of KIT 155 (STATED). Before KIT 155: 7 of the 22 (the red that said so:
+ * assets-src/ui-kit/red/, KIT 155). */
 const TODAY = '3 of the 22 cells do not hold, each the one-item chest\'s name, which hangs no tail, off its face\'s middle: on the iPad (3 rows apart) and on the two phones (4 and 4). Since KIT 155 (the tall ribbon 250 rows high for 230) the face is high enough in every cell and every name asked a tail\'s room keeps 4 rows and more under it and 12 and more over the capital: the plain test below';
 
 describe('row O1921: the chest\'s name ribbon at Text 125, by the measure of row (w), on the painted still', { timeout: READS_MS }, () => {
