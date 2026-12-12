@@ -21,6 +21,8 @@ import { knightRoom, newRingFacts, newRingWatch, notePushes, ringLine, watchRing
 import type { RingFacts } from './ring';
 import { newPostFacts, newPostWatch, postFaults, postLine, postsAfter, postsBefore } from './posts';
 import type { PostFacts } from './posts';
+import { lockLines, newLockFacts, noteLocks } from './locks';
+import type { LockFacts, NearReader } from './locks';
 import { newPlaceFacts, notePlace, placeLines } from './place';
 import type { PlaceFacts } from './place';
 import { newSolidFacts, newSolidWatch, solidFaults, solidLine } from './solid-to-be';
@@ -583,6 +585,8 @@ export interface Facts {
   posts: PostFacts;
   /** The fights in which no place passed for the Hierarch's standard (place.ts; addendum 014, rule 4). */
   place: PlaceFacts;
+  /** The locks the ride met, read by rules 2 and 5 of addendum 007 (locks.ts; rule 9's second and third measures, the bed's half). */
+  locks: LockFacts;
   /** The ride's field events, started and not held, by kind and by why (events-held.ts). */
   held: EventsHeld;
   /** A walled level: the field laid bounds on the state at the run's start. */
@@ -610,6 +614,7 @@ function newFacts(): Facts {
     solids: newSolidFacts(),
     posts: newPostFacts(),
     place: newPlaceFacts(),
+    locks: newLockFacts(),
     held: { started: {}, notHeld: {} },
     walled: false,
   };
@@ -781,6 +786,8 @@ export function factLines(name: string, real: readonly string[], f: Facts): stri
     `  ${tag('field')}: pickups ${list(f.field.pickups)}; quarters ${f.field.quarters}; gold collected ${round(f.field.gold)}, banked ${round(f.field.banked)}; lines: ${list(f.field.lines)}; left on the ground: ${f.field.gemsLeft} gems, ${f.field.coinsLeft} coins`,
     `  calls between modules: ${list(f.nested)}`,
     ringLine(f.ring),
+    // Only for a ride that met a lock: every other ride prints what it printed before (locks.ts).
+    ...lockLines(f.locks),
     fillLine(f.fills),
     wayLine(f.way),
     markLine(f.marks),
@@ -1474,16 +1481,21 @@ export interface BedOptions {
   start?: RunStart;
   /** The cap row of the run's window (BALANCE.md l.303); the computer's when not given. */
   capRow?: CapRowName;
+  /** The reader of the solids near a lock (locks.ts): the field's own solidsNear, unspied, when not given; null for a ride whose locks are not read. */
+  locksNear?: NearReader | null;
 }
 
 /** Ride a whole run of the first level and watch every tick. */
 export function bedRun(name: string, seed: number, rider: BedRider, options: BedOptions = {}): BedRun {
-  const spy = spyOn(options.modules ?? buildModules());
+  const bare = options.modules ?? buildModules();
+  const spy = spyOn(bare);
   const cap = options.capSteps ?? CAP_STEPS;
   const sim = createSim(options.start ?? start, seed, options.capRow ?? 'computer', spy.modules);
   spy.take(); // the inits
   const facts = newFacts();
   facts.walled = sim.state.field.bounds !== undefined;
+  // The reader a lock is read with: the field's pure reader, called on the module itself so that the spy counts no call of the bed's own.
+  const locksNear: NearReader | null = options.locksNear !== undefined ? options.locksNear : (state, at, reach) => bare.field.solidsNear?.(state, sim.ctx, at, reach) ?? solidsOf(state);
   const faults: string[] = [];
   let faultCount = 0;
   const zeros: string[] = [];
@@ -1549,6 +1561,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     escapeFacts(facts, report.events, state);
     fightFacts(facts, report.events, state);
     watchRing(facts.ring, ringWatch, state, report.worldTick);
+    noteLocks(facts.locks, data, state, locksNear);
     noteWay(facts.way, state);
     notePlace(facts.place, state);
     for (const e of report.events) if (e.type === 'runEnded') ended += 1;

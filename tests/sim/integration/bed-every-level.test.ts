@@ -34,6 +34,7 @@ import { levelId } from '../../../src/sim/contract/index';
 import type { LevelId, RunStart } from '../../../src/sim/contract/index';
 import { BED_SEEDS, FightRider, bedRun, data, start } from './bed';
 import { rideLimit } from './limits';
+import { lockLines } from './locks';
 
 // The file's limit, as every file of the bed names one (limits.test.ts): the ride's, for its hooks. A test of
 // it rides a whole level twice and names its own, longer one below.
@@ -86,6 +87,8 @@ describe.runIf(picked.length > 0)('O2, the bed over every level: one ride a leve
         + ` minusZero ${run.minusZero ?? 'none'} faults ${run.faultCount}`
         + ` replay ${check.equal ? 'equal' : 'NOT EQUAL'} (${check.matched} of ${check.checkpoints} checkpoints) hash ${run.hash}`,
       );
+      // The locks the ride met (row O190, the bed's half; locks.ts): a line of its own, so the line above stays as it was.
+      for (const line of lockLines(f.locks)) console.log(`LOCKS ${id} seed ${seed}:${line}`);
       // It ended, and by the one end a knight kept alive who asks for no way out has.
       expect(run.capped, `${run.name}: stopped at the cap of ${cap} calls`).toBe(false);
       expect(f.loop.end, run.name).toBe('clear');
