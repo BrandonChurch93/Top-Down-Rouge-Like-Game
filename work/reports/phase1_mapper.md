@@ -1,5 +1,36 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 8:28 AM MT, Dec 12: the lead's pm312 and pm313 read, fourteen lots back, picks 1231 to 1249; the page of rev 310 still not written
+
+STATE (MEASURED on my ledger `/tmp/o/numbered303.txt` unless a line says STATED). The store of rev 310 closed at 7:16 AM MT; ITS PAGE IS NOT WRITTEN YET, NOT DONE, MINE: the script of its words (`/tmp/o/mkt311.py`) is written and stops at its first check of a clock file, not yet mended. Every mail since the store is kept whole as a file for rev 311.
+
+THE LEAD'S WORDS READ (STATED by him; none laid on the page yet):
+- pm312 (8:13 AM): six rows close, kind (a) (O2768, O2755, O1908, O2598, O2657, O2750); O2754 once its three files are ridden on e6621f0f (floor reader 5 rode them, 10 of 10; pm313 (2) says yes); O2964 and O3228 stay open until a66bc1f2 lands; nine rows lose the mark of the first ten minutes, not the row; the mark on O3097, O3229, O3190 and O3249; O3259 stands as built, no fault; O3130's owner to be named by the file its cure lies in.
+- pm313 (8:20 AM): O827 l.649 ruled NOTHING IS BUILT, and the row closes on its eight files if one of them holds the built rows against the plan's table row by row, else one test over the table is owed by the enemies' builder; the sheet of 42 rows (LOT ZW) is ruled after the eighth is main; pick 1240 stands; the mark of O2747 falls and O2673 carries the fault, its cure to the owner of the file where the tools' words are marked seen, named by me.
+
+PICKS, each with its reason (plan line: the lead's standing orders pm273 (6), pm288, pm303 and RULE 24 (6): every seat dealt, by HIGH mail):
+- 1231: LOT ZS to floor reader 8, rides of the files his LOT ZM names with no ride on e6621f0f. 1236: WITHDRAWN from him (his seat stood under the prober's 2,400 MB line) and moved as LOT ZV to floor reader 1 (1235); floor reader 8 got LOT ZW instead, one sheet for the lead of the rows that come to him by pm268 (1) (c) to (f).
+- 1232: LOT ZT to the enemies' builder, WITHDRAWN at 1237 because floor reader 5 had ridden the six files already; he rode them all the same (194 passed at each view, STATED by him).
+- 1233: CURE LOT ZU to V1 (O2914, O3005) by pm288. Back: nothing built; both cures stand already on heads that are not main (c2f3837e; 81a0b32b).
+- 1234: to the scene's builder, the ride of O1282 for the three other windows, then his one line on what is left.
+- 1237: LOT ZX to floor reader 5, 31 files named by 19 open rows a reader read as met. Back: 22 ridden, 559 of 559, 7 no files of main, 2 NOT RUN (STATED by him).
+- 1238: NO NEW ROW for floor reader 3's wider cells: they are row O2747's own matter; his red 0b734f8b goes on O2673 and O2747.
+- 1239: CURE LOT ZY to V1 (O2995 with O2997, O3024). Back: not buildable as one head over main, the reds read files that main lacks.
+- 1240: on O2914 the row's test is the form of 3d4015bd (the door `paste`), because that is the door under main and the form keeps what is built (pm268 (1) kind (b)). The lead: stands.
+- 1241: LOT ZZ to floor reader 8: O3130's owner and the 36 wait cells of his LOT XN. Back: the cure lies in `src/app/save/saves.ts` l.621, V1's folder by `work/PHASE-2-MAP.md` l.200 (STATED by him, read on e6621f0f); 33 cells to the lead, 3 behind another owner.
+- 1242: LOT AAA to the data's builder, who asked for rides: 17 files that rows kept as not owed name. Back: 16 ridden, 192 of 192, one NOT RUN FOR THE TREE (STATED by him).
+- 1243: LOT AAB to floor reader 7, a reading: the file and line that hold O827's built rows against the plan's table; the file where the tools' words are marked seen, and its owner (O2673); and whether an open row holds the grown pill of O69 already. Reason: both are the lead's orders of pm313, and I number no row before the list is searched.
+- 1244: LOT AAC to floor reader 8: the rows of LOT ZX and LOT AAA whose files rode green, sorted: does the green file hold the row's own clause. Reason: only 2 of 22 ridden files name their row, so a green file alone closes nothing.
+- 1245: LOT AAD to floor reader 5: rides of four near names and of `holy-three.test.ts`; a read of row O31's four giants' files for an expected fail, which nobody has read and on which rev 310 closes the row.
+- 1246: O2995, O2997 and O3024 wait for the eighth's landing and are V1's then. O3130 is V1's row by the lead's pm312; he rides its red on main and builds the cure in his own files; the reading of the plan that the test holds is asked of the lead, my pick the test's; his head rides in no round before that word.
+- 1247: LOT AAE to the sample mapper: the 21 rows his LOT ZI left UNKNOWN, read on the rows whole (he had first words alone).
+- 1248: LOT AAF to floor reader 9: looks on main's built page at eleven rows a reader says a player meets. His hastened script serves as a SEEN and not as a NOT SEEN at a person's pace: the rows will say so.
+- 1249: O407 opens again at rev 311 for the cost in frames alone, column the phase (floor reader 7's pick in LOT ZQ; floor reader 4 read the same); O2800, O2684, O2788, O69, O1681 and O1545 stay closed.
+
+BACK AND KEPT FOR REV 311, each STATED by its sender: LOT ZM, ZN, ZF, ZO, ZP (28 files, 405 passed, one expected fail), ZQ, ZU, ZW, ZX, ZY, ZZ, ZI, YA, AAA; the bosses' builder's joined head 91839235 and J2's 7658cbaa (O3338 built, e6937a78); the data's builder's O3341 on caad137c, which moves `src/data/MANIFEST.json`; C2's measure for O706; the marks' painter's c6dd65bb; floor reader 3's red 0b734f8b.
+
+NOT DONE: the page of rev 310; the mail to the lead with the questions of this half hour (O3130's reading of the plan; the five rows the sample mapper reads as met with no mark; the grown pill). NOT RUN: every test, by me.
+
 ## 8:03 AM MT, Dec 12: seven lots back, picks 1225 to 1230; the page of rev 310 next
 
 - THE PAGE OF REV 310 IS STILL NOT WRITTEN (the store stands made since 7:16 AM MT). No test, tsc or build run by me. This entry is the record of the half hour, not a rev.
