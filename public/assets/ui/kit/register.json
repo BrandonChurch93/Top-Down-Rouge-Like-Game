@@ -997,7 +997,8 @@
       },
       "from": "assets-src/ui-kit/original/bar.boss.notch.notch.webp",
       "asked_by": [
-        "hud"
+        "hud",
+        "defeat"
       ],
       "hold": "run"
     },
