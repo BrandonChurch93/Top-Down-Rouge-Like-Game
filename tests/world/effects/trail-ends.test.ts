@@ -503,6 +503,25 @@ describe('the notch of a turn is filled', () => {
   it('THE CONTROL of that reading: the pack without the pieces of a turn shows a run of bare ground on those circles wider than that at every joint read', () => {
     for (const deg of [30, 45, 60, 90, 94.9, 120, 130]) expect(slitOf(deg, before) * W, `${deg}`).toBeGreaterThan(SLIT);
   });
+  // THE POINT OF THE WEDGES (the fault the sheet of fx158 named itself, the dot at a joint; kit/FAULTS.md, "empty or
+  // unfinished area"): every wedge of a turn is cut bare at its point, where it is under FAN_TIP px of the picture
+  // wide (assets-src/fx-trail/cut_ends.py l.56; whole at twice that), and every wedge of a joint is laid with its
+  // point ON the joint, so the bare points meet there as a hole of bare ground on the outer side of the turn. The
+  // six circles of `slitOf` begin at three tenths of the half band and pass outside it; these six lie within it.
+  // NOT CLAIMED: the points of the wedges laid round the crossing of a turn over a right angle, away from the joint.
+  /** Six circles close about a joint, from a fortieth of the half band to a quarter of it, both turns and both listings: the longest run of bare ground on any of them. */
+  const pointOf = (deg: number, painter: WorldPainter = cured): number => Math.max(...([1, -1] as const).flatMap((side) => [bentBy(deg, side), [...bentBy(deg, side)].reverse()].flatMap((list) => {
+    const laid = picture(painter, list);
+    return [0.25, 0.5, 1, 1.5, 2, 2.5].map((j) => ringBare(laid, (j * half) / 10));
+  })));
+  it('close about a joint, on six circles from a fortieth of the half band to a quarter of it: no run of bare ground wider than half a px of the pack\'s picture, at every joint from a straight run to the about turn', () => {
+    // every joint read, and the holed ones said together: the joint's degrees and its widest run in widths of the band
+    const holed = [0, 5, ...JOINTS.filter((deg) => deg > 0)].map((deg) => [deg, Number(pointOf(deg).toFixed(4))] as const).filter(([, run]) => run * W > SLIT);
+    expect(holed).toEqual([]);
+  }, 60_000);
+  it('THE CONTROL of that reading: the pack without the pieces of a turn shows a run of bare ground on those six close circles wider than that at every joint read', () => {
+    for (const deg of [30, 45, 90, 120]) expect(pointOf(deg, before) * W, `${deg}`).toBeGreaterThan(SLIT);
+  });
   it('a turn of exactly a right angle is laid as it was: no piece of the turn over a right angle', () => {
     const laid = picture(cured, bent(90));
     expect(laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/tri-`)).length).toBe(0);
