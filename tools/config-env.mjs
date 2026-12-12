@@ -1,7 +1,8 @@
 // What the config validator needs to know of the disk and of git (src/core/config.mjs).
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { at, config, readJson } from './lib.mjs';
 import { assertConfig, requireApproved, validateConfig } from '../src/core/config.mjs';
 import { levelsOfData } from './lib/gate2.mjs';
@@ -27,8 +28,82 @@ function inTree(commit, path) {
   return out !== null && out.length > 0;
 }
 
-/** The check of references/approved/ against its manifest. Reads every picture that is on disk. */
-export function approvedCheck(cfg) {
+/**
+ * Where a caller that asks for it keeps the hashes of the approved pictures between starts (loadConfig with
+ * `memory: true`), from the repo's top: under node_modules/, which git is told to leave out and no commit carries.
+ */
+export const APPROVED_MEMORY = 'node_modules/.cache/dusk-knight/approved-sha256.json';
+/** The kind of the memory's file: a file of another kind is not read. */
+const MEMORY_KIND = 'approved-sha256 1';
+/**
+ * How long a picture must have stood unchanged before its hash is taken from the memory, in milliseconds: a
+ * number of this tool, none of the game. A file clock may be as coarse as two seconds (FAT) and is some
+ * milliseconds on the others, so a write inside one tick leaves size and times as they were; a picture
+ * younger than this is read whole.
+ */
+export const SETTLE_MS = 2000;
+const NS_PER_MS = 1_000_000n;
+
+/**
+ * A memory of the hashes of files, for approvedCheck. `sha256(file)` gives the hash remembered only where the
+ * file's stamp is the one remembered (device, number on the disk, size, time of the last change of content,
+ * time of the last change of any kind, which no program can set) and both times are older than SETTLE_MS by
+ * `clock`; every other file is read whole. `read` and `kept` name what was read and what was taken from the
+ * memory. `save()` writes the memory whole by a rename, only where something was read, and throws nothing:
+ * a memory that cannot be read or written costs a whole read and nothing else.
+ * @param {string} file the memory's file
+ * @param {() => bigint} [clock] the time now, in nanoseconds since 1970
+ */
+export function rememberedHashes(file, clock = () => BigInt(Date.now()) * NS_PER_MS) {
+  let held = {};
+  try {
+    const was = JSON.parse(readFileSync(file, 'utf8'));
+    if (was && was.kind === MEMORY_KIND && was.files && typeof was.files === 'object' && !Array.isArray(was.files)) held = was.files;
+  } catch { /* none yet, or not one of ours: everything is read */ }
+  const next = {};
+  const memory = {
+    /** @type {string[]} */ read: [],
+    /** @type {string[]} */ kept: [],
+    sha256(path) {
+      // The stamp is taken BEFORE the bytes: a change after it gives another stamp at the next call.
+      const st = statSync(path, { bigint: true });
+      const stamp = `${st.dev} ${st.ino} ${st.size} ${st.mtimeNs} ${st.ctimeNs}`;
+      const newest = st.mtimeNs > st.ctimeNs ? st.mtimeNs : st.ctimeNs;
+      const settled = clock() - newest >= BigInt(SETTLE_MS) * NS_PER_MS;
+      const was = Object.hasOwn(held, path) ? held[path] : null;
+      if (settled && was && was.stamp === stamp && typeof was.sha256 === 'string' && /^[0-9a-f]{64}$/.test(was.sha256)) {
+        next[path] = was;
+        memory.kept.push(path);
+        return was.sha256;
+      }
+      const sha256 = sha256File(path);
+      // A picture not yet settled is not remembered: it is read again at the next call.
+      if (settled) next[path] = { stamp, sha256 };
+      memory.read.push(path);
+      return sha256;
+    },
+    save() {
+      if (memory.read.length === 0 && Object.keys(next).length === Object.keys(held).length) return;
+      const part = `${file}.${process.pid}.part`;
+      try {
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(part, JSON.stringify({ kind: MEMORY_KIND, files: next }));
+        renameSync(part, file);
+      } catch { /* not kept: the next call reads whole */ }
+    },
+  };
+  return memory;
+}
+
+/**
+ * The check of references/approved/ against its manifest. With no memory it reads every picture that is on
+ * disk, as the gate and `npm run check-config` do. With a memory (rememberedHashes) it reads the pictures the
+ * memory does not hold as they stand now; the manifest is read and compared at every call either way, and the
+ * answer is the same.
+ * @param {any} cfg
+ * @param {ReturnType<typeof rememberedHashes> | null} [memory]
+ */
+export function approvedCheck(cfg, memory = null) {
   const folder = cfg.paths.approved;
   const manifest = cfg.paths.manifest;
   const out = {
@@ -47,8 +122,9 @@ export function approvedCheck(cfg) {
     const file = at(folder, m[2]);
     if (!existsSync(file)) { out.missing.push(m[2]); continue; }
     out.checked++;
-    if (sha256File(file) !== m[1]) out.mismatched.push(m[2]);
+    if ((memory ? memory.sha256(file) : sha256File(file)) !== m[1]) out.mismatched.push(m[2]);
   }
+  if (memory) memory.save();
   const manifestName = manifest.slice(folder.length);
   for (const name of existsSync(at(folder)) ? readdirSync(at(folder)) : []) {
     if (name === manifestName || named.has(name)) continue;
@@ -57,7 +133,11 @@ export function approvedCheck(cfg) {
   return out;
 }
 
-export function makeEnv(cfg = config()) {
+/**
+ * @param {object} [cfg]
+ * @param {{ memory?: ReturnType<typeof rememberedHashes> | null }} [opts] `memory`: handed on to approvedCheck; none: every approved picture is read.
+ */
+export function makeEnv(cfg = config(), opts = {}) {
   const sparse = isSparse();
   const haveGit = git('rev-parse', '--git-dir') !== null;
   const planCommitKnown = haveGit && git('cat-file', '-e', `${cfg.plan.commit}^{commit}`) !== null;
@@ -97,7 +177,7 @@ export function makeEnv(cfg = config()) {
       if (planCommitKnown && inTree(cfg.plan.commit, path)) return { state: 'missing', why: `the plan laid it at ${cfg.plan.commit} and it is gone` };
       return { state: 'yet-to-make' };
     },
-    approved: approvedCheck(cfg),
+    approved: approvedCheck(cfg, opts.memory ?? null),
     sha256(file) { return existsSync(at(file)) ? sha256File(at(file)) : null; },
     data: { exists: existsSync(at(cfg.paths.data)), commit: dataCommit },
     planSettingNames,
@@ -106,10 +186,15 @@ export function makeEnv(cfg = config()) {
   };
 }
 
-/** Loads and validates. Throws loudly on a fault. Returns the config, the result and the env. */
-export function loadConfig() {
+/**
+ * Loads and validates. Throws loudly on a fault. Returns the config, the result and the env.
+ * The bare call reads every approved picture (the gate, `npm run check-config`). `memory: true` takes the
+ * hashes of the pictures that did not move from APPROVED_MEMORY: for a caller that starts often.
+ * @param {{ memory?: boolean }} [opts]
+ */
+export function loadConfig(opts = {}) {
   const cfg = config();
-  const env = makeEnv(cfg);
+  const env = makeEnv(cfg, { memory: opts.memory === true ? rememberedHashes(at(APPROVED_MEMORY)) : null });
   const result = assertConfig(cfg, env);
   return { cfg, env, result };
 }
