@@ -2,6 +2,22 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3318 BUILT: the bound B345 paired also with a moment told by the cue (Dec 12, 2026, 2:12 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound` (the name said to the lead by the prober at 2:10 AM; NOT pushed at this writing: the reads go to the prober first), over fd874b5b (`agent/pipeline_builder-b069-chain`): the RED 15c11006, then this cure. Asked by the bosses' builder (2:07 AM) for his half of the keeper's row O3318 (the core math's builder's red test of Land 7, `tests/lands/la7/entry-key-sounds.test.ts`, STATED by both, not in my store, not ridden by me). No file of pipeline/lib opened.
+
+THE ROWS: two hand rows for B345 in `pipeline/sound-triggers.where.tsv`, in the form of B281 and B283: `attackBeat enemy_la7_giant_gloam_hound|Pounce Chain|strike` (the line the cue had from its words; a hand row replaces a cue's derived lines, so it is written out) and `bossBeat enemy_la7_giant_gloam_hound|B345`. The made data: 2,184 lines (was 2,183), bossBeat 147 (was 146), attackBeat 610 as before; data set sha256 begins 61af9cdf.
+
+ANOTHER OWNER'S FILE, by his yes (the core math's builder, 2:10 AM): one row for B345 in `BY_HAND` of `tests/sound/gen/pairing-gen.ts`, the strike first, then the moment, as the made file gives them. Nothing else of his folder.
+
+TEST: `tests/data/sound-triggers.test.ts`, red first 1 failed of 20, now 20 of 20. The older test of the landing (O3298) reads the bound's beat of the card apart and stands.
+
+WHAT A PLAYER HEARS: nothing new until the bosses' builder's sender stands (his `src/sim/boss/index.ts`, not yet pushed, STATED); the strike's line is unmoved.
+
+NOT TOUCHED, his offer and no row's ask: B340 and B612 (they start at the ring's locking). Turning them moves when a player hears them: a point for the lead, not picked by me.
+
+UNDO: take the two rows out and run `node pipeline/data.mjs`; take the one row out of `BY_HAND`.
+
 ## O3298 BUILT: the Giant Gloam Hound's landing, at the end of a lunge (Dec 12, 2026, 1:24 AM MT, clock read)
 
 Same branch `agent/pipeline_builder-b069-chain` (NOT pushed at this writing; the reads go to the prober first), over the cure of B069 (093728a2): the RED bed521c1, then this cure. Asked by the bosses' builder (1:04 AM and 1:12 AM: both lines in ONE head), who took the road the core math's builder's stand-in took.
