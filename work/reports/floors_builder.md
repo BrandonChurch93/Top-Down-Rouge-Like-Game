@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 10:50 PM MT: THE OFFER'S FILE NAMES THE STRETCHES FOR MAIN e6621f0f (`toRideOnMain`), CONFIRMED BY THE METHOD'S OWNER; NOTHING RIDDEN YET
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE WORDS: the effects painter, 10:48 PM MT: "YES, ride these two: replays/la1-5-all-seed-0.json (blob 48c7d920) steps 37876 to 38055 by every event, and judged/la1-1-none-seed-20261202-wide.json (blob d380f032) steps 11044 to 11223 by riderHit ... the stretches stand, the blobs alone moved." And: no pack anew for his cure (5fc70025 moves twelve files under src/world/effects, code alone; 1a66f287 files under assets-src/fx-flare alone, nothing a pack reads: his, MEASURED in his store). On e6621f0f every figure of his is UNKNOWN: mine will be the first.
+- WHAT MOVES: tests/world/light/the-offer.json, the block `toRideOnMain` alone (11 lines: the main, the two blobs, who found the stretches and when, his figures said UNKNOWN on this main, the main before). The file's `stretches`, its records and every tried light's standing are untouched (they are of c8fa7029 until the ride). Checked: the file parsed before and after is the same but for that block.
+- MEASURED: `node tests/world/light/dev/ride-the-offer.mjs --tool ... --rev 72872316a2fe81924b5ca302bde942a7a2281723 --main --dry` (nothing ridden): both rides are now "the ride the stretch names" (it stopped at the first before the edit). `nice -n 15 npx vitest run tests/world/light/`: 5 files, 42 passed, 0 failed, 0 skipped (10:49 PM MT). NOT RUN: tsc (one .json's strings and this report move), the whole npm test, the build.
+- K1, 10:48 PM MT: the finder's folder lies inside my clone, so its removal is the lead's to give, asked by him with his pick YES, with my five picks for the room (1,373 MB). Nothing removed. No second run of the finder into a new out folder.
+- THE RIDE: NOT BEGUN (1,900 MB free; a way of level 5 peaks at 1,011 MB; no ride ends under 1,600). The call of fb65 stands until it is ridden. PICKS: none. src/data/MANIFEST.json does not move; no stored ride moves.
+
 ## Dec 11, 2026, 10:48 PM MT: MAIN e6621f0f (THE SEVENTH ON IT) JOINED INTO MY LINE BY THE PROBER'S ROAD: da91023f ON THE NEW NAME agent/floors_builder-o2702-overmain; LOT MD (3): THE FOUR HEADS' TEST FILES OVER IT, 38 OF 38; THE LIGHT'S STRETCHES FOUND ANEW, THE RIDE WAITS ON THE DISK
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
