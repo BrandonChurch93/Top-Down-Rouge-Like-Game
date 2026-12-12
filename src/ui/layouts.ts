@@ -4,6 +4,7 @@
 // and text size. The page asks for each by a relative path of the build.
 import type { Family } from './window-rule';
 import { textScales } from './window-rule';
+import NAMES from './layout-names.json';
 
 export interface LayoutElement {
   name: string;
@@ -84,6 +85,18 @@ export interface LayoutElement {
   /** The room kept free left and right of the words, in the layout's units: one number for both, or [left, right] (SCHEMA.md l.135). */
   pad?: number | number[];
   valign?: string;
+  /**
+   * The NAME of an element of the same file that a press of this one brings whole into its list (the Armoury's
+   * section chips: research/round7/compose/look/codex_armoury/RULES.md l.22, "The chips jump the list"; rule 25,
+   * l.63; game-plan/LEAD-RULINGS.md l.666, LR507 (3)). The composer gives the control the id of that element's
+   * control (src/ui/compose.ts `Control.brings`) and the page asks it after a press (src/app/inputs/lists.ts
+   * `pressedAt`).
+   * PICK (no line of the plan or of research/round7/compose/SCHEMA.md names how a chip tells the list where to
+   * go; the screens app builder's yes of Dec 10, 2026, 1:43 PM MT): set by a binder alone, in no carried file
+   * (tests/ui/control-brings.test.ts holds it). To undo: remove the field, `Control.brings` and its line of
+   * `pressedAt`; a chip that jumps a list then moves nothing, as before.
+   */
+  brings?: string;
   lines?: number;
   /** Whether the word grows with the Text size setting; false for a label in capitals, a title, a numeral. */
   scales?: boolean;
@@ -157,7 +170,48 @@ export interface LayoutFile {
   elements: LayoutElement[];
 }
 
-const files = import.meta.glob<LayoutFile>('./layouts/*/*.json', { import: 'default' });
+/** What every carried file's path begins with. */
+const HEAD = './layouts/';
+/** The mark of a file that is there, in the list of the names (src/ui/layout-names.mjs `THERE`). */
+const NAME_THERE = 'x';
+/** A table of carried files, each by its path with what asks the site for it. */
+type FileTable = Record<string, () => Promise<LayoutFile>>;
+
+// THE NAMES ARE HERE, THE TABLES COME WITH THE SCREENS (the lead's order sa105, Dec 11, 2026: "THE MAP MAY NO
+// LONGER GROW BY THE FILE"). One table of every carried file, a line a file with its script in it, lay in the
+// script of the page's first lines: 770,857 B for 3,723 files, MEASURED on the build of 0fddf786. Now:
+//   `files`  the NAMES alone, each carried file's path, from the short list its tool makes of the tree
+//            (src/ui/layout-names.json by src/ui/layout-names.mjs: a moment a line). What is asked without a
+//            wait (`hasLayout`, `layoutMoments`, `layoutsOf`, `layoutPathsOf`) is answered from it as before.
+//   `maps`   a screen's own table (src/ui/layout-maps/map_<screen>.ts, made by the same tool), asked of the site
+//            when a file of that screen is first asked for, and held.
+// tests/ui/layout-names.test.ts holds both against the tree; tests/app/layouts-map-check.mjs reads the build.
+const files: Record<string, true> = {};
+for (const [id, moments] of Object.entries(NAMES.screens as Record<string, Record<string, string>>)) {
+  for (const [moment, marks] of Object.entries(moments)) {
+    NAMES.tails.forEach((tail, at) => { if (marks[at] === NAME_THERE) files[`${HEAD}${id}/${moment}_${tail}.json`] = true; });
+  }
+}
+const maps = import.meta.glob<FileTable>('./layout-maps/*.ts', { import: 'default' });
+/** The tables asked for, by screen: a table is asked of the site once. One that did not come is asked for anew. */
+const tables = new Map<string, Promise<FileTable>>();
+
+/** What asks the site for the file of a path that `files` names: its screen's table first, where it is not held. */
+async function fileOf(path: string): Promise<LayoutFile> {
+  const id = path.slice(HEAD.length, path.indexOf('/', HEAD.length));
+  let table = tables.get(id);
+  if (table === undefined) {
+    const ask = maps[`./layout-maps/map_${id}.ts`];
+    if (!ask) throw new Error(`There is no map of the screen "${id}" (src/ui/layout-maps). Run node src/ui/layout-names.mjs.`);
+    table = ask();
+    tables.set(id, table);
+    table.catch(() => { if (tables.get(id) === table) tables.delete(id); });
+  }
+  // the table names its files from its own folder: one step up from this file's
+  const load = (await table)[`.${path}`];
+  if (!load) throw new Error(`The map of the screen "${id}" does not name "${path}". Run node src/ui/layout-names.mjs.`);
+  return load();
+}
 const PCT = 100; // per cent: a unit, not a number of the game
 const cache = new Map<string, LayoutFile>();
 
@@ -168,10 +222,23 @@ export function layoutPath(id: string, moment: string, family: Family, textPct: 
 
 export const hasLayout = (id: string, moment: string, family: Family, textPct: number): boolean => layoutPath(id, moment, family, textPct) in files;
 
-/** Every screen moment that has a layout, as "id/moment". */
+/** The lists `layoutMoments` has made, by family: a list is made once (the names of the carried files do not change while the page stands). */
+const momentLists = new Map<Family, readonly string[]>();
+
+/**
+ * Every screen moment that has a layout, as "id/moment". Made once for a family and handed as a copy at each
+ * asking, which its holder may change: it is asked for every control of a composing where the page has no
+ * save (src/app/core.ts `shut`, through `where`), and going through every carried file's name each time was
+ * a fault (tests/ui/moments-once.test.ts).
+ */
 export function layoutMoments(family: Family = 'computer'): string[] {
-  const tail = `_${family}.json`;
-  return Object.keys(files).filter((p) => p.endsWith(tail)).map((p) => p.slice('./layouts/'.length, -tail.length)).sort();
+  let made = momentLists.get(family);
+  if (made === undefined) {
+    const tail = `_${family}.json`;
+    made = Object.keys(files).filter((p) => p.endsWith(tail)).map((p) => p.slice('./layouts/'.length, -tail.length)).sort();
+    momentLists.set(family, made);
+  }
+  return [...made];
 }
 
 /**
@@ -219,9 +286,8 @@ export const heldLayout = (path: string): LayoutFile | null => cache.get(path) ?
 export async function loadLayoutPath(path: string): Promise<LayoutFile> {
   const held = cache.get(path);
   if (held) return held;
-  const load = files[path];
-  if (!load) throw new Error(`There is no layout at "${path}".`);
-  const file = await load();
+  if (!(path in files)) throw new Error(`There is no layout at "${path}".`);
+  const file = await fileOf(path);
   cache.set(path, file);
   return file;
 }
@@ -234,9 +300,8 @@ export async function loadLayout(id: string, moment: string, family: Family, tex
   const path = layoutPath(id, moment, family, textPct);
   const held = cache.get(path);
   if (held) return held;
-  const load = files[path];
-  if (!load) throw new Error(`There is no layout "${id}/${moment}" for ${family} at text size ${textPct}%. Add it to src/ui/layouts/CARRY.json and run node src/ui/carry-layouts.mjs.`);
-  const file = await load();
+  if (!(path in files)) throw new Error(`There is no layout "${id}/${moment}" for ${family} at text size ${textPct}%. Add it to src/ui/layouts/CARRY.json and run node src/ui/carry-layouts.mjs, then node src/ui/layout-names.mjs.`);
+  const file = await fileOf(path);
   cache.set(path, file);
   return file;
 }

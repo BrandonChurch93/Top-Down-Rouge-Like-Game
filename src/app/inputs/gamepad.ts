@@ -338,7 +338,7 @@ export class PadReader {
       else if (fresh(confirm)) intents.push({ kind: 'confirm' });
       else {
         const key = pad.buttons.map((_, i) => (fixed.includes(i) || !fresh(i) ? null : padCap(i, family))).find((cap) => cap !== null);
-        if (key !== undefined && key !== null) intents.push({ kind: 'heard', key });
+        if (key !== undefined && key !== null) intents.push({ kind: 'heard', key, from: 'controller' });
       }
       focus();
     } else {

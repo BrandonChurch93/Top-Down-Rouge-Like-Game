@@ -7168,6 +7168,17 @@
     ],
     "status": "PROPOSAL"
   },
+  "menu.save.export_none": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The one sentence the full view of a save this build cannot read (the views of `menu.save.unreadable` and of `menu.save.incompatible`) says after a press on `menu.save.export_code` where nothing of the store reads and no code is made; one sentence on one line. Where a code was made the view says `menu.save.export_done`",
+    "line": 18,
+    "pick": "PICK: the answer in words to a press on the export of the full view of a save this build cannot read, where nothing of the store reads and no code is made (the keeper's row O3134). No line of the plan gives these words: game-plan/rulings/LR508.md line 21 (g) gives the answer where a code was made (\"`Save code copied.` (`menu.save.export_done`) keeps no room of its own: it shows in the `tooltip` part over Export after the code is copied\") and none for a press that makes no code. They are working words by the lead's ruling of Dec 11, 2026, 8:00 AM MT to the scaffold builder (sb59 (2)), as the scaffold builder's line of Dec 11, 2026, 8:14 AM MT to the data builder carries it: \"the press on EXPORT CODE on the full view of a save this build cannot read \\\"is answered in words on the view (the line of menu.save.export_done where a code was made, one new sentence where nothing reads; his sentence is a working pick of words)\\\"\". The sentence is floor reader 4's, in its line of Dec 11, 2026, 8:13 AM MT to both: \"Nothing of this save can be read.\", given from its own notes of its reading of 7:45 AM MT and not from that mail's text: where the lead's copy of that mail differs by a word, the lead's is right and this row is turned. Working words until the planning side's or Brandon's word; the key's name is the data builder's pick on the scaffold builder's proposal, whose view it is (\"I would read `menu.save.export_none`\"); where on the view the words stand is the scaffold builder's and the lead's, and no cell of this row says it",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.save.import_btn": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "",

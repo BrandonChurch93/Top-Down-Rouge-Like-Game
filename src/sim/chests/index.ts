@@ -9,7 +9,7 @@
 import { bossChestOddsFromLevel, gamblersBonesChestShift, levels, settingNumber, settingNumbers, settings, warChestOdds } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { Stream } from '../../core/rng';
-import { optionOn, takeId } from '../contract/index';
+import { optionNumber, optionOn, takeId } from '../contract/index';
 import type { ChestOverlay, ChestPlace, ChestsModule, Ctx, DataId, GroundChest, InputEvent, Recipe, State } from '../contract/index';
 
 /** The relic that moves the chest odds (BALANCE-build.md l.60; a relic's id is its setting name). */
@@ -140,9 +140,17 @@ function chestOf(state: State): ChestOverlay | null {
   return overlay !== null && overlay.kind === 'chest' ? overlay : null;
 }
 
-/** Fresh presses arm only after card_input_delay_s on opening or advancing a chest decision (exact-rules D7). */
+/**
+ * Fresh presses arm only after the Card input delay on opening or advancing a chest decision (exact-rules
+ * D7). Its length is THE PLAYER'S: the Settings' row Card input delay (game-plan/GAME-PLAN-settings.md l.58),
+ * read through the contract's one reader, which gives the data's `card_input_delay_s` where he gave none
+ * (fault 46, row O3146: this line read the data's number, so the row moved nothing).
+ * PICK (game-plan/GAME-PLAN-settings.md l.18, "Every setting takes effect immediately without restarting a
+ * run", names no step): the number is read as it stands when a guard opens, as Quick Chests is read at the
+ * touch; a guard that already stands keeps the tick it was given.
+ */
 function guard(state: State, ctx: Ctx): number {
-  return state.run.gateTick + ctx.ticks(ctx.data.number('card_input_delay_s'));
+  return state.run.gateTick + ctx.ticks(optionNumber(state, ctx.data, 'cardInputDelayS'));
 }
 
 /** A copy of the state whose build may be changed: the preview never touches the run (exact-rules D5). */

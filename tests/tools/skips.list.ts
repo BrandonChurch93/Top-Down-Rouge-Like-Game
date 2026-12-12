@@ -378,6 +378,8 @@
 // fail, with the figure"): 1 place new, a fails of tests/ui/clear-in-strip: `Level clear` under the bar of a
 // boss that is no lord hangs under the strip the rules and the camera hold (known: src/ui/hud-top.ts at
 // `barKindOf`, "on Brandon's list, not the build's to mend").
+// TAKEN OUT (Dec 10, 2026, screens helper 3, in the sha of O1992's cure, by the lead's ruling of 12:29 PM MT:
+// "its expected fail goes out with the cure"): that place and its row; the clause stands as a test, green.
 //
 // ADDED (Dec 10, 2026, the floors' builder, on agent/floors_builder-lent over main 57b00891, by the rule above, TO
 // ADD A SKIP, and the lead's rule R47; both were owed with the places and are added late, found by
@@ -534,6 +536,26 @@
 // stands for 15 tests, each named in the file's `OWED` with what it is short of: the first card's plate not
 // laid (4 cells), laid nearer the cards than at Text 100 (2 cells), the tools' plate on neither hand (9 cells).
 //
+// ADDED (Dec 10, 2026, floor reader 2, lent to the screens app builder for row O571, by the rule above, TO ADD
+// A SKIP; the screens app builder's order of 5:45 PM MT: "the six cells that only the composing can cure are
+// turned to expected fails"; the tools builder's yes of 5:46 PM MT): 1 place new, the fails EXPECTED FAIL O571
+// of tests/ui/hand-card-foot.test.ts. The one place stands for 6 tests, each named in the file's `OWED` with
+// what it is short of: the four windows as carried, and the two phones on the first hand of a first ride.
+//
+// ADDED (Dec 10, 2026, floor reader 7, lent to the screens app builder for fault 11 of Remap keys, by the rule
+// above, TO ADD A SKIP; the screens app builder's word of 7:56 PM MT: "what only a carried file can cure is NOT
+// yours and not mine: name me the file and the row and mark those cells expected fails with a row of the kept
+// list"): 1 place new, the fails EXPECTED FAIL fault 11 of tests/app/remap-tabs-by-attached.test.ts. The one
+// place stands for 7 tests, each named in the file's `OWED` with what it is short of: a keyboard and a
+// controller on each of the four windows, and a controller alone on the three with touch.
+// CHANGED (Dec 10, 2026, floor reader 7, the second head of fault 11; the screens app builder's yes of 8:13 PM
+// MT): the three cells of a controller alone are lifted (the view is told what is attached; the binder takes
+// the tabs out where they are not due). The one place now stands for 4 tests: a keyboard and a controller on
+// each of the four windows. No place new, none gone.
+// LIFTED (Dec 11, 2026, the screens app builder, in the merge of main 567ee9a4 under agent/screens-t64-slot):
+// the four cells hold on main's binder (row O2640: the lists by what is attached), the place is out of the
+// file and its row out of this list. In the same merge the row of the todo of tests/app/remap-pad-alone.test.ts
+// that this line still carried is out: main had lifted that place.
 // ADDED (Dec 10, 2026, the bosses' builder, on agent/boss_builder-keg-open over main caf5e0f3, by the lead's
 // ruling bb47 of 4:40 PM MT): 1 place new, an `it.fails` of tests/sim/boss/keg-open.test.ts, EXPECTED FAIL O2855
 // (the lord): the Powder Keg's hit on an open lord takes the opening's bonus, over the listed cap
@@ -708,8 +730,6 @@ export const KEPT = [
   { file: 'tests/app/export-notice-list-moved.test.ts', how: 'it.fails', name: 'OWED (O3106; LR511 (m), its second clause): in the window ${window}, wherever a list is moved to, the plate lies on no ink of EXPORT SAVE CODE\'s own words, at every Text size', owner: 'weapons_helper', lifts: 'O3106 of the mappers\' list (the notice of EXPORT SAVE CODE lies on its own button\'s words once the list is moved under it; game-plan/rulings/LR511.md l.155, (m)): the cure turns the `it.fails` to `it` and takes this row out; the owner of the cure is not yet named' },
   { file: 'tests/app/first-hand-lesson-windows.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2673 (${no}. ${cell}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'O2747 of the mappers\' list (KNOWN-ITEMS l.89 cannot hold by the shift alone: the cells the shift of O2673 cannot hold; the lead\'s ruling of Dec 10, 2026, 11:08 AM MT): a cell is lifted when the hand\'s composing gives the room (the composing of level_up.py carried into the build, not ordered) or when the planning carries a file that holds the plate (teach_second_hand_* with a tools\' plate); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'screens_app_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 1 (row O3099), ${window}: by the keys, the picture after the Confirm on a locked seal waiting once before it comes: the focus stands on that seal', owner: 'screens_app_builder', lifts: 'O3099 (the wait: the cure is the one of O3079, the Focus asked with no control while a picture waits; src/app/inputs/intents.ts or src/app/game.ts, the owner\'s to choose)' },
-  { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 2 (row O3099), ${window}: a second Confirm after that wait leaves the chosen level as it was', owner: 'screens_app_builder', lifts: 'O3099 (the wait: the cure is the one of O3079)' },
   { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 3 (row O3099), ${window}: a pointer\'s press of a locked seal, the pointer having led all the way or the keys having led to the Land view: the focus the keys take up stands on that seal', owner: 'screens_app_builder', lifts: 'O3099 (the pointer: a press by a pointer does not move the focus; src/app/inputs/intents.ts `Focus.press` or src/app/game.ts, the owner\'s to choose)' },
   { file: 'tests/app/muster-line-chevron.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2941 (the lead\'s ruling bb54 of Dec 10, 2026, 9:05 PM MT; the cure is the app\'s builder\'s, in src/ui/lane-entry.ts): BALANCE-feel.md l.105, "every off-screen attack MUST paint an always-on HUD-safe attack-entry chevron ... for the full tell duration": on every tick of its tell on which such a lane\'s rectangle begins off the screen, the chevron stands where that rectangle\'s line comes in, and is laid', owner: 'boss_builder', lifts: 'O2941 of the mappers\' list: the cure is the app\'s builder\'s, in src/ui/lane-entry.ts (the lead\'s ruling bb54)' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
@@ -821,8 +841,8 @@ export const KEPT = [
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'where both sources hold a file of one name the planning\\\'s is the copy (skipped where research/ is not checked out)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'under a copy that stands in place the planning\\\'s file is in its source, and its bytes are not the copy\\\'s: the carry lays the copy and changes no file of the planning (skipped where research/ is not checked out)', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'the carry writes nothing under pipeline/compose/, research/, references/, game-plan/ or prompts/: a whole carry into a folder aside leaves them as they were (skipped where there is no commit to compare with)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
-  { file: 'tests/ui/clear-in-strip.test.ts', how: 'it.fails', name: 'EXPECTED FAIL: under a boss that is no lord the clear\\\'s block ends no lower than the strip the rules and the camera hold', owner: 'screens_helper_3', lifts: 'the keeper\\\'s row O1992: the sha that lays the clear in its strip or tells the rules a strip for it (src/ui/hud-top.ts at barKindOf: on Brandon\\\'s list)' },
   { file: 'tests/ui/frame-faces.test.ts', how: 'it.skipIf', name: 'the carried table is what the script reads from the kit\\\'s own pictures', owner: 'screens_helper_3', lifts: 'none: a bound of the host (the test rides where python3 with Pillow answers; tests/ui/frame-faces.py reads the pictures of the kit; the row was owed by the hand-in that brought the test and is laid by the lead over the second cut of T61, Dec 8, 2026)' },
+  { file: 'tests/ui/hand-card-foot.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O571 (${name}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'row O571 of the mappers\' list (LEAD-RULINGS.md l.640, LR481 (1), LR487: the lowest words of a card stand over its foot by the band as drawn and a quarter of S.pad_s): a cell is lifted when the composing of the hand gives the room at a card\'s foot (the carried files of src/ui/layouts keep 8 pt on the phones, 10 pt on the iPad and 15 px on the computer; the rule asks 9.25, 11.66 and 17.29); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/ui/kit-register/strips-readers.test.ts', how: 'describe.skipIf', name: 'the readers of the kit\\\'s pictures on a copy of the kit with rows written as strips (R210)', owner: 'screens_helper_3', lifts: 'none: a bound of the host (the tests ride where python3 with Pillow answers; tests/ui/fit/part-edges.py and tests/ui/frame-faces.py read a copy of the kit with rows packed by tests/ui/kit-register/packed-kit.py)' },
   { file: 'tests/ui/kit-register/strips.test.ts', how: 'it.skipIf', name: 'THE SCRIPT THAT WRITES A PACK AND `stripBoxes` TELL ONE SHAPE: the same boxes; a made picture packed and read again is the picture px for px; a side strip lies turned with the clock (its top end at the right of the pack, its left side at the top); the px beside a strip stands in its apron, and beyond the picture\\\'s edge the edge\\\'s own px again (what a picture drawn whole reads beyond its edge); a middle that is not clear is refused', owner: 'screens_helper_3', lifts: 'none: a bound of the host (the test rides where python3 with Pillow answers; tests/ui/kit-register/strips.py writes and reads a pack of a made picture)' },
   { file: 'tests/ui/tall-kinds.test.ts', how: 'describe.skipIf', name: 'a plate the table names a tall kind for is drawn as the tall kind', owner: 'screens_helper_3', lifts: 'UNKNOWN' },
