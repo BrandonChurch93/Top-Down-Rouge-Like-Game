@@ -1,5 +1,30 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 4:21 AM MT, Dec 12: lots UX, UZ, TO whole, UT, TZ, UJ, UD righted and packet 3's blind reading back; lots VA to VG dealt; rows O3344 and O3345 reserved; picks 1094 to 1102; rev 309 NOT DONE
+
+- REV 309 STANDS UNMADE (NOT DONE, mine): its piece 2 (the 27 new rows O3305 to O3332; the number O3329 is empty by the lead's pm307 (1)) is written and its one bad anchor mended; the sweep, the round's row and the run are next. Whole run NOT RUN.
+- LOTS BACK since 4:06 AM (each saved whole with its sheet; all for rev 310; none a close by its reader):
+  - UX (floor reader 4), 43 rows that wait on another owner: WAIT FALLEN 9 (one doubted, the lead's), WAIT STANDS 31, BUILT NOT UNDER MAIN 2, RULED OTHERWISE 1; four finds beside the form (three counts of older mains on rows; five heads read by GitHub's compare). STATED by him as MEASURED by path log; nothing ridden.
+  - UZ (floor reader 8): the 103 NOT UNDER MAIN rows of LOT TQ read against the eighth's cut by GitHub's compare: 50 rows have cure and test both under the cut (13 of them in part), by his mended count; the text of the files at the cut NOT READ.
+  - TO, whole, 108 rows (floor reader 1), on plain main: 3 close candidates (O286; O400 and O1687 marked, the lead's), 3 held; 28 red files every one NOT RUN FOR THE TREE (the common lines lay no pictures), none called a fault. The mail's short lines of rows 41 to 108 are NOT saved word for word; his sheet holds them fuller (said in my store).
+  - UT (the scaffold's builder), on a shadow that is not main's tip: O3130's two test heads; a red without its cure beside row O3258; the NEW mark behind the Resume panel, which IS row O3065; O3034 cured by his reading; O2942 and O2517 as they stood.
+  - TZ (floor reader 9), on his standing build of main, a new save: O945 and O1795 NOT SEEN in the two windows left; O3228 SEEN; O1576 not seen for three of its five things; one line of the first hand on the iPad said beside, meant or not UNKNOWN.
+  - UJ (floor reader 6): O9 green on its head; O3332 red as its owner says; O2432 green on its head. UD righted (floor reader 10): his sheet replaced, O3274 STILL ASKED.
+  - Packet 3 read blind (floor reader 7, row O3337): hard lines in two pictures, each a closed square; sent to the floors' builder for his key.
+- HEADS HANDED IN, STATED by their owners, read by me on no tree: the giants' painter's two (O3330; the Quarrelmaster's box); the marks' painter's hole.ts groups 7 and 8; the cards' second words head; the data's O3335 (MOVES MANIFEST, by him); the bosses' builder's cure of O3332 over the data's half.
+- PICKS (each with its reason; the plan's line where one bears on it):
+  - 1094: LOT VA to floor reader 6: second seats on three heads handed in (the data's half of O3332, the core math's O3334, the cards' words head). Reason: a figure of a builder's own probe is STATED until a test holds it.
+  - 1088 (a) TURNED, and ROW O3344 RESERVED: the Giant Gargoyle Hound's chain at his entry key, a row of its own, the data's builder's pairing first. Reason: the lead's later word to the data's builder, STATED by him, stands over my pick; `game-plan/SOUND.md` l.1947 as he names it.
+  - 1095: LOT VB to floor reader 8: the 50 rows of his list, the row's clause read in the test file at the cut, and whether it stands under an expected failure. Reason: the part he names as not read; a close after the landing rests on it.
+  - 1096: LOT VC to floor reader 4: the heads handed in since 3:25 AM read at GitHub: over main and the cut, paths, any path outside the owner's folders, any new test file in another owner's folder (the lead's pm288 (8)).
+  - 1097: NO NEW ROW for the NEW mark (it is row O3065, read in the store of rev 308) nor yet for the red beside O3258 (one word of its finder first). Reason: the ledger and the store are read before a row is numbered.
+  - 1098: ROW O3345 RESERVED: B322's own line at its entry key beside its standing line, the data's builder's, by the lead's ruling as he gives it (STATED).
+  - 1099: LOT VD to the scaffold's builder: O3065's finder file as a red on a head of its own, its path named to the app's builder; the one word on O3258; O3314's red at origin.
+  - 1100: LOT VE to floor reader 1: rides and measures on plain main for LOT UX's fallen waits and its three counts, and two rows of LOT UL.
+  - 1101: LOT VF to floor reader 7: row O3065 on main's live page with a new save in Level 1 (the lead's pm190).
+  - 1102: LOT VG to floor reader 9: the two things left of O1576, O3228 in the two windows left, the first hand's line on the iPad in the other windows, O945's ring.
+- NOT DONE, mine: rev 309; the large mail to the lead with the lots in and out; the hand moves of the list kept from rev 308.
+
 ## 4:06 AM MT, Dec 12: the lead's pm308 in; rows O3341 to O3343 reserved; lots UK, UQ, UU, UW, TQ whole and TO's first forty back; lots UV to UZ dealt; picks 1085 to 1093; rev 309 NOT DONE
 
 - THE LEAD'S pm308 (4:04 AM, saved whole): row O3326's mend does not come into the eighth, it opens the ninth; the row stays open until the ninth holds the rider and the turned flags of the lords' clauses and of weapon-shapes are lifted; row O3339 a row by his yes; row O2949 STAYS OPEN, its two rides and one compare dealt to a seat that holds the eighth; row O3202 his, neither commit taken; two new rows (below); on his list after the eighth: the capture's 99bd6f6f (O2409), the scene's 6f41b694 (O3323).
