@@ -17,7 +17,9 @@ import { sizeAt } from '../text-size';
 import { hasWords as hasKey, nameOf, words } from '../words';
 import { LAST_ROW_SHOWS } from './chest';
 import { layLines, topIn } from './g2/row-lines';
-import { ITEMS } from './store';
+import { settledOf } from './g2/settled';
+import type { Settled } from './g2/settled';
+import { ITEMS, deedTarget } from './store';
 
 export const screens = ['victory', 'defeat'] as const;
 
@@ -594,7 +596,8 @@ const rightOf = (el: LayoutElement): number => el.box![X]! + el.box![W]!;
 /** A thing that says words itself, and a thing that says or holds some. */
 const saysWords = (el: LayoutElement): boolean => el.text_key !== undefined || el.text !== undefined || el.name_id !== undefined;
 const hasWords = (el: LayoutElement): boolean => saysWords(el) || kids(el).some(hasWords);
-const isLine = (el: LayoutElement): boolean => /^line /.test(el.name) && !isAmount(el);
+/** A line of the gold, or a deed's line under them (`layDeedLines`), by the composed files' own names: `line ...`, `detail ...`. */
+const isLine = (el: LayoutElement): boolean => /^(line|detail) /.test(el.name) && !isAmount(el);
 /** The gold's sum plate with its note, and the hairline over it, by the composed files' own names. */
 const SUM_BLOCK = /^total gold: /;
 const SUM_RULE = /^rule above /;
@@ -1299,9 +1302,156 @@ function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null, file:
   return shorter;
 }
 
-function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>, like: LayoutFile | null): void {
+/**
+ * THE DEEDS' LINES AND THE LOOK WON (the keeper's row O1789; game-plan/GAME-PLAN-systems.md l.531: a deed's count
+ * shows "as a line on Results when it moves"; game-plan/SCREENS-run.md l.822: "`{achievement}: {done} of {count}`
+ * lines are detail: all of them, no cap, in `small`, after the gold lines, in the rows that scroll; a look that an
+ * achievement pays is a thing won and stands in the strip (LR372)"; l.861, of the Defeat: the strip stands "as on
+ * Victory, with any `Look won: {look}` line (LR371)").
+ * The two moments of a screen that are the form of them, by the screen's id (pipeline/compose/moments/defeat.py:
+ * the planning's own module with the sample of its moment `victory_achievement_lines`): the first holds the row
+ * of a deed's line, the second the strip with a look, with the moment it is laid over. No road names either
+ * (src/ui/flow.ts): the binder takes them as it takes the rows of `ROWS_FORM`.
+ */
+export const DEEDS_FORM: Readonly<Record<string, string>> = { defeat: 'defeat_deed_lines_not_approved' };
+export const LOOK_FORM: Readonly<Record<string, { form: string; over: string }>> = { defeat: { form: 'defeat_look_won_not_approved', over: ROWS_FORM } };
+/** The two lines, by their keys (game-plan/GAME-PLAN-text.md l.317, l.318). */
+export const LOOK_WON = 'run.result.look_won';
+export const MOVED = 'run.result.achievement_moved';
+/** The group of the deeds' lines, by the composed files' own name of it. */
+export const DEED_LINES = 'achievement lines';
+/** The forms a result is bound with: the rows of the damage, the row of a deed's line, the strip with a look and the moment that one is laid over. */
+export interface ResultForms { rows: LayoutFile | null; deeds: LayoutFile | null; look: LayoutFile | null; over: string | null }
+/** A line under the gold's: its key and its blanks. */
+interface Said { key: string; vars: Record<string, string> }
+interface Placed { el: LayoutElement; home: LayoutElement[]; holder: LayoutElement | null }
+function placeOf(home: LayoutElement[], test: (el: LayoutElement) => boolean, holder: LayoutElement | null = null): Placed | null {
+  for (const el of home) {
+    if (test(el)) return { el, home, holder };
+    const deeper = el.children === undefined ? null : placeOf(el.children, test, el);
+    if (deeper !== null) return deeper;
+  }
+  return null;
+}
+const abreast = (a: LayoutElement, b: LayoutElement): boolean => a.box![X]! < rightOf(b) - HAIR && b.box![X]! < rightOf(a) - HAIR;
+
+/**
+ * THE LOOK WON STANDS IN THE STRIP, and what is said under the gold's lines is returned.
+ * A file with no strip of things won, bound for a ride that won a look: where the file is the moment the form
+ * of the look is laid over (`forms.over`, by the file's own word of its moment) THE TREE IS THE FORM'S, whole: the composer's
+ * own answer for that room (the strip under the header's values; the two boxes, the buttons and the list where
+ * its module lays them beside it), bound as every other file is.
+ * PICK (rule 24 (1); the plan draws each moment of the results alone and no line says how two stand at once, as
+ * src/ui/flow.ts says of the reveal): a file that is not the plain moment (a ring, a weapon revealed, the save's
+ * banner over it) keeps its own tree, and the look's line HEADS THE DEEDS' LINES there, in their row, so the
+ * player is told of it on the screen that settled it; so does every look after the first that a strip has no
+ * line for. Undo: `rest` below empty, and the looks without a line of the strip are said nowhere on the results.
+ * A file that holds the look's line and a ride that won none: the sample's look is not shown as this ride's.
+ */
+function layLooks(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, forms: ResultForms, settled: Settled | null): Said[] {
+  const looks = settled?.looks ?? [];
+  const plain = forms.over !== null && ((file as Partial<LayoutFile>).screen ?? '').endsWith(`, ${forms.over}`);
+  if (looks.length > 0 && plain && forms.look !== null && byKey(elements, LOOK_WON).length === 0) elements.splice(0, elements.length, ...structuredClone(forms.look.elements));
+  const lines = byKey(elements, LOOK_WON);
+  lines.forEach((el, i) => { const look = looks[i]; if (look === undefined) el.hidden = true; else el.vars = { look: nameOf(look) }; });
+  const rest = looks.slice(lines.length);
+  return rest.map((look) => ({ key: LOOK_WON, vars: { look: nameOf(look) } }));
+}
+
+/**
+ * THE DEEDS' LINES, UNDER THE GOLD'S LINES, WHERE THE GOLD'S LINES SCROLL. Every deed whose count the settlement
+ * moved has its line, none capped; a deed made whole has it too, beside its look (the planning's own sample,
+ * `victory_achievement_lines`: "Unscathed: 1 of 1" under "Look won"). The count is the account's, never over the
+ * deed's target.
+ * THE ROW is the form's (`forms.deeds`: its style, its size, its lines), as wide as the gold's lines, as high as
+ * its own words ask at the file's Text size (src/ui/own-words.ts `needOf`); the room over the first and between
+ * two are the form's own (from what stands over its group to the group; from its first row to its second).
+ * WHERE THEY STAND. The planning's module lays them after the gold's lines, over the sum, on the computer and the
+ * iPad, and under the sum on the two phones. HERE: after the gold's lines, as rows of their group, on the
+ * computer, the iPad AND THE SIDEWAYS PHONE; under the sum, as the module has them, on the upright phone.
+ * PICK (rule 24 (1); the sideways phone's sum stands OUTSIDE its list here, by the lead's word of Dec 6, 2026,
+ * 10:44 AM MT, `sumOutside`, a form the module does not lay; l.822 asks the lines "after the gold lines, in the
+ * rows that scroll"): there the lines scroll with the gold's lines over the sum that stays on the page. Undo:
+ * the word `SIDEWAYS` in `under`.
+ * THE ROOM. In a list that scrolls, what begins under the line they open at goes down by their height and a
+ * ground behind them grows by it. On a page (the computer, the iPad at the first Text size) they stand in the
+ * room the file keeps between the gold's lines and the sum; where that room is too little the lines and they are
+ * ONE WINDOW THAT SCROLLS, to the sum's top, as the module itself lays them there (`LINES_WINDOW`, the name of
+ * its own window) and as `sumOutside` lays the gold's lines of the sideways phone; `listsAtRest` rests it on
+ * whole lines. Nothing is done where the form or the gold's lines are not found.
+ */
+function layDeedLines(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, form: LayoutFile | null, said: readonly Said[]): void {
+  // A file that holds the sample's lines (the form itself, which no road names): the sample's deeds are not shown as this ride's.
+  for (const el of each(elements)) if (el.name === DEED_LINES && kids(el).some((k) => k.text_key === MOVED)) el.hidden = true;
+  if (form === null || said.length === 0) return;
+  const theirs = placeOf(form.elements, (el) => el.name === DEED_LINES && el.box !== undefined);
+  const mine = placeOf(elements, (el) => BOX_PARTS[2]!.test(el.name) && el.box !== undefined && el.hidden !== true);
+  const models = theirs === null ? [] : kids(theirs.el).filter((k) => k.text_key === MOVED && k.box !== undefined).sort((a, b) => a.box![Y]! - b.box![Y]!);
+  const [model, next] = models;
+  if (theirs === null || mine === null || model === undefined) return;
+  // The form's own rooms: over its group, and between two of its rows.
+  const over = theirs.home.filter((k) => k !== theirs.el && k.box !== undefined && k.hidden !== true && hasWords(k) && abreast(k, theirs.el) && footOf(k) <= theirs.el.box![Y]! + HAIR).sort((a, b) => footOf(b) - footOf(a))[0];
+  const lead = over === undefined ? 0 : theirs.el.box![Y]! - footOf(over);
+  const gap = next === undefined ? lead : next.box![Y]! - footOf(model);
+  const lines = mine.el;
+  const wide = lines.box![W]!;
+  const rows = said.map(({ key, vars }) => {
+    const row = structuredClone(model);
+    row.text_key = key;
+    row.vars = vars;
+    row.name = `detail ${words(key, vars)}`;
+    row.box = [0, 0, wide, model.box![H]!];
+    const need = needOf(row, file);
+    if (need !== null) { row.box = [0, 0, wide, need.height]; if (need.lines > (row.lines ?? 1)) row.lines = need.lines; }
+    return row;
+  });
+  const stack = (from: number): number => {
+    let at = from;
+    for (const row of rows) { row.box = [0, at, wide, row.box![H]!]; at += row.box[H]! + gap; }
+    return at - gap;
+  };
+  const down = (k: LayoutElement, by: number): void => { k.box = [k.box![X]!, k.box![Y]! + by, k.box![W]!, k.box![H]!]; };
+  // UNDER THE SUM, in the one list of the upright phone.
+  const sum = placeOf(elements, (el) => SUM_BLOCK.test(el.name) && el.box !== undefined && el.hidden !== true);
+  const under = over !== undefined && SUM_BLOCK.test(over.name) && file.shape !== SIDEWAYS;
+  if (under && sum !== null && sum.home === mine.home && sum.holder !== null && isWindow(sum.holder)) {
+    const tall = stack(0);
+    const line = footOf(sum.el);
+    for (const k of sum.home) if (k.box !== undefined && k.box[Y]! >= line - HAIR) down(k, lead + tall);
+    sum.home.splice(sum.home.indexOf(sum.el) + 1, 0, { name: DEED_LINES, box: [lines.box![X]!, line + lead, wide, tall], children: rows });
+    return;
+  }
+  // AFTER THE GOLD'S LINES, as rows of their group.
+  const shown = kids(lines).filter((k) => k.hidden !== true && k.box !== undefined);
+  const was = lines.box![H]!;
+  const tall = stack((shown.length === 0 ? 0 : Math.max(...shown.map(footOf))) + lead);
+  const line = lines.box![Y]! + was;
+  lines.children = [...kids(lines), ...rows];
+  lines.box = [lines.box![X]!, lines.box![Y]!, wide, tall];
+  if (mine.holder !== null && isWindow(mine.holder)) {
+    for (const k of mine.home) {
+      if (k === lines || k.box === undefined || !abreast(k, lines)) continue;
+      if (k.box[Y]! >= line - HAIR) down(k, tall - was);
+      else if (footOf(k) >= line - HAIR && k.box[X]! <= lines.box[X]! + HAIR && rightOf(k) >= rightOf(lines) - HAIR) k.box = [k.box[X]!, k.box[Y]!, k.box[W]!, k.box[H]! + tall - was];
+    }
+    return;
+  }
+  const below = mine.home.find((k) => SUM_BLOCK.test(k.name) && k.box !== undefined && k.hidden !== true && abreast(k, lines) && k.box[Y]! >= line - HAIR);
+  if (below === undefined || footOf(lines) + lead <= below.box![Y]! + HAIR) return;
+  const box = mine.home.find((k) => BOX_PARTS[0]!.test(k.name) && k.box !== undefined);
+  const right = box === undefined ? rightOf(lines) : rightOf(box);
+  const pane: LayoutElement = { name: LINES_WINDOW, clip: 'y', box: [lines.box[X]!, lines.box[Y]!, Math.min(right - lines.box[X]!, wide + barOf(file) + barOf(file)), below.box![Y]! - lines.box[Y]!], children: [lines] };
+  lines.box = [0, 0, wide, tall];
+  mine.home.splice(mine.home.indexOf(lines), 1, pane);
+}
+
+function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>, forms: ResultForms): void {
   const end = state.run.end;
   if (end === null) return;
+  const like = forms.rows;
+  // What the settlement of this ride moved (./g2/settled.ts): the look it won stands in the strip, before a line of the file is read.
+  const settled = settledOf(ui);
+  const told = layLooks(elements, file, forms, settled);
   // The hint of the first buy: what it names, and its place in a file that holds none (a defeat inside a ring).
   const buy = firstBuyName(state, ui);
   const shorter = new Set(buy !== null && !elements.some((el) => el.text_key === HINT) ? lineOfTheForm(elements, like, file) : []);
@@ -1399,6 +1549,12 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   // button reads CONTINUE and never opens a level (game-plan/GAME-PLAN-exact-rules.md l.89, F6; LR374).
   // What it opens is the app's (src/app/core.ts): the mount's reveal on a first win, then the World Map.
   if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) el.text_key = CONTINUE;
+  // The deeds whose count the settlement moved, each with its line under the gold's lines (`layDeedLines`), before the lists are laid at rest.
+  const moved = (settled?.deeds ?? []).flatMap(({ deed, done }): Said[] => {
+    const target = deedTarget(deed);
+    return target === null ? [] : [{ key: MOVED, vars: { achievement: nameOf(deed), done: count(Math.min(done, target)), count: count(target) } }];
+  });
+  layDeedLines(elements, file, forms.deeds, [...told, ...moved]);
   // The lists where they scroll: the sum outside them, the damage's box about its rows, whole rows at rest, the fade of a cut edge.
   listsAtRest(elements, file, shorter, holdRows);
 }
@@ -1427,9 +1583,10 @@ const EDGE_ART = ART_OF['PLACEHOLDER Defeat art']!;
  * the kit's builder by the lead's leave by name; held by tests/world/kit/ui_kit.defeat_look.test.ts.
  */
 const FIELD_DIM = true;
-const bindEnded: Binder = (elements, { state, ui, file, sibling }) => {
+const bindEnded: Binder = (elements, { screen, state, ui, file, sibling }) => {
   if (state === null) return;
-  bindResults(elements, state, ui, file, sibling?.(ROWS_FORM) ?? null);
+  const form = (moment: string | undefined): LayoutFile | null => (moment === undefined ? null : sibling?.(moment) ?? null);
+  bindResults(elements, state, ui, file, { rows: form(ROWS_FORM), deeds: form(DEEDS_FORM[screen]), look: form(LOOK_FORM[screen]?.form), over: LOOK_FORM[screen]?.over ?? null });
   // The run has ended and still stands under the screen (Victory's layout lays its panel over the field, dimmed).
   // STAND-IN (art owed: LR75's Defeat background, "PLACEHOLDER backdrop owed: Defeat background (LR75)", and the
   // left column's Defeat art, "PLACEHOLDER Defeat art", on the upright phone "PLACEHOLDER Defeat background: the
