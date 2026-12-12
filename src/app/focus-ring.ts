@@ -27,8 +27,18 @@ export function ringAt(drawn: Rect, pxPerUnit: number): Ring {
 }
 
 /**
- * The ring the page draws for the control in focus, or none: no control is in focus.
+ * The ring the page draws for the control in focus, or none: no control is in focus, or its list hides it.
+ * A CONTROL OUT OF SIGHT HAS NO RING (the capture builder's finding of Dec 12, 2026, 4:25 PM MT, on the built
+ * page: the focus on a land of the World Map that lay outside the map's window, and the ring's gold over the
+ * panel beside the map). The focus stays on a control while a wheel, or a page by a key, moves its list
+ * (game-plan/LEAD-RULINGS.md LR363: "a wheel or a drag after it moves the list freely"). A control its window
+ * cuts is drawn as the part in sight (src/ui/compose.ts: `drawn` ends at the window's edge), so its ring stands
+ * inside; one more than half out of sight (`unseen`) keeps its place under the window's edge, and a ring there
+ * stood over whatever lies beside the list.
+ * PICK (no line of the plan says what the ring does while the control in focus is out of sight): none is drawn
+ * until the control is in sight again; the focus is not moved and not lost (an arrow brings the list back to
+ * the focus). To undo: ask `on === undefined` alone.
  */
 export function ringOn(on: { drawn: Rect; unseen: boolean } | undefined, pxPerUnit: number): Ring | null {
-  return on === undefined ? null : ringAt(on.drawn, pxPerUnit);
+  return on === undefined || on.unseen ? null : ringAt(on.drawn, pxPerUnit);
 }
