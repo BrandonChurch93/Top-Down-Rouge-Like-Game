@@ -86,3 +86,10 @@ test('elite summons: the reader stops by name when a line, a heading or the rost
   // no summoning card at all
   stops({ cards: cards.filter((c) => !view.order.includes(c.heading)) }, /no card's .* line says/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('elite summons: a card whose line stands on no line of the file stops the reader; a batch of one count alone is read', () => {
+  { const p = copy(cardProv); p[at(first)].fields[LABEL] = 0; stops({ cardProv: p }, /has no line for its/); }
+  const same = made(withStrike(first, (l) => l.replace(`${one.batchFrom} to ${one.batchTo} `, `${one.batchTo} to ${one.batchTo} `))).value.cards[first];
+  assert.deepEqual([same.batchFrom, same.batchTo], [one.batchTo, one.batchTo]);
+});

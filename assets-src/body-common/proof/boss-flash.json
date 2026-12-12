@@ -1,10 +1,10 @@
 {
- "tree": "7565ac3c54836457fa355f059fe739a0ed8cb347, no uncommitted file of src/ or assets-src/",
+ "tree": "2f4ce3eb4de6784c650a0b3b0010b859e89a6c94, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
  "sources": {
-  "src/world/bodies/plan.ts": "b2478622292a02abfc9557a10f96158513b2c740b37d30bbde00756211d0530b",
+  "src/world/bodies/plan.ts": "177db14df113461bb0b90b8f54847e0896e4a92c18a9adece49b6b12007e6512",
   "src/world/bodies/index.ts": "d9997e1f450d062bbe17d20905da89f73ff82343415a63356df67ee9fbe0482f",
   "src/world/bodies/big/index.ts": "fc023444f9eb1a60b441311c3c3a05a30e11d840fb54de4487123a5eb424d209"
  },
@@ -15,33 +15,27 @@
  "pxPerL": 96.4417,
  "stepHz": 60,
  "boss": {
-  "id": 337,
+  "id": 872,
   "body": "enemy_la1_powder_badger",
-  "hits": 1014,
+  "hits": 754,
   "guardedHits": 0,
-  "first": 13065,
-  "last": 20325,
-  "thickFrom": 15071,
-  "thickHits": 15
+  "first": 13734,
+  "last": 17381,
+  "thickFrom": 14891,
+  "thickHits": 22
  },
  "flag": {
-  "steps": 7261,
-  "flagged": 286,
-  "plain": 6975,
+  "steps": 3648,
+  "flagged": 231,
+  "plain": 3417,
   "notListed": 0,
-  "flashes": 96,
-  "flashStepsLeast": 1,
+  "flashes": 77,
+  "flashStepsLeast": 3,
   "flashStepsMost": 3,
   "wholeFlashStepsLeast": 3,
-  "short": [
-   {
-    "from": 20325,
-    "steps": 1,
-    "where": "cut by the end of the listed steps"
-   }
-  ],
-  "startToStartLeast": 21,
-  "share": 0.0394,
+  "short": [],
+  "startToStartLeast": 20,
+  "share": 0.0633,
   "fullestSecond": 9
  },
  "plan": {
@@ -53,17 +47,35 @@
  "colours": {
   "cappedPulse": "#FFF4DE",
   "wholeShapeMeasured": "#FFF4DE",
-  "wholeShapeShare": 0.7515
+  "wholeShapeShare": 0.6506
  },
  "whiteNotOfTheFlash": {
   "what": "white in the frame of Flashing off at the same step: the level's own, counted out of every way",
-  "shareMost": 0.0082,
-  "steps": []
+  "shareMost": 0.0162,
+  "steps": [
+   14893,
+   14894,
+   14895,
+   14896,
+   14897,
+   14939,
+   14940,
+   14941,
+   14942,
+   14943
+  ],
+  "besideTheFlag": {
+   "what": "white with Flashing on and not with it off, in a frame the scene does not flag where the whole white and the game's own way are one picture pixel for pixel: another painter's, counted to no way",
+   "shareMost": 0.011,
+   "steps": [
+    14938
+   ]
+  }
  },
  "theSecond": {
-  "built": "000000000000000000000000000000000000000011100000000000000000",
-  "white": "000000000000000000000000000000000000000011100000000000000000",
-  "reduced": "000000000000000000000000000000000000000011100000000000000000",
+  "built": "111000000000000000000000000000000111000000000000000000000000",
+  "white": "111000000000000000000000000000000111000000000000000000000000",
+  "reduced": "000000000000000000000000000000000111000000000000000000000000",
   "off": "000000000000000000000000000000000000000000000000000000000000"
  },
  "ways": {
@@ -73,68 +85,68 @@
    },
    "flashing": "on",
    "framesAsBuilt": 60,
-   "flaggedFramesAsBuilt": 3,
-   "fightSteps": 7261,
-   "fightStepsFlagged": 286,
-   "fightShare": 0.0394,
+   "flaggedFramesAsBuilt": 6,
+   "fightSteps": 3648,
+   "fightStepsFlagged": 231,
+   "fightShare": 0.0633,
    "fullestSecond": 9,
-   "secondFlagged": 3,
+   "secondFlagged": 6,
    "secondFramesWhite": 0,
-   "whiteShareMost": 0.0096,
-   "spreadInShapeLeast": 0.1446,
-   "spreadInShapeMost": 0.1801
+   "whiteShareMost": 0.0095,
+   "spreadInShapeLeast": 0.1506,
+   "spreadInShapeMost": 0.2044
   },
   "white": {
    "lever": {
     "way": "white"
    },
    "flashing": "on",
-   "framesAsBuilt": 57,
+   "framesAsBuilt": 54,
    "flaggedFramesAsBuilt": 0,
-   "fightSteps": 7261,
-   "fightStepsFlagged": 286,
-   "fightShare": 0.0394,
+   "fightSteps": 3648,
+   "fightStepsFlagged": 231,
+   "fightShare": 0.0633,
    "fullestSecond": 9,
-   "secondFlagged": 3,
-   "secondFramesWhite": 3,
-   "whiteShareMost": 0.0913,
-   "spreadInShapeLeast": 0.0196,
-   "spreadInShapeMost": 0.0369
+   "secondFlagged": 6,
+   "secondFramesWhite": 6,
+   "whiteShareMost": 0.0926,
+   "spreadInShapeLeast": 0.0224,
+   "spreadInShapeMost": 0.0376
   },
   "reduced": {
    "lever": {
     "way": "built"
    },
    "flashing": "reduced",
-   "framesAsBuilt": 38,
+   "framesAsBuilt": 0,
    "flaggedFramesAsBuilt": 0,
-   "fightSteps": 7261,
-   "fightStepsFlagged": 199,
-   "fightShare": 0.0274,
+   "fightSteps": 3648,
+   "fightStepsFlagged": 123,
+   "fightShare": 0.0337,
    "fullestSecond": 3,
    "secondFlagged": 3,
    "secondFramesWhite": 0,
-   "whiteShareMost": 0.0004,
-   "spreadInShapeLeast": 0.1164,
-   "spreadInShapeMost": 0.1235
+   "whiteShareMost": 0.002,
+   "spreadInShapeLeast": 0.1137,
+   "spreadInShapeMost": 0.1354
   },
   "off": {
    "lever": {
     "way": "built"
    },
    "flashing": "off",
-   "framesAsBuilt": 38,
+   "framesAsBuilt": 0,
    "flaggedFramesAsBuilt": 0,
-   "fightSteps": 7261,
+   "fightSteps": 3648,
    "fightStepsFlagged": 0,
    "fightShare": 0,
    "fullestSecond": 0,
    "secondFlagged": 0,
    "secondFramesWhite": 0,
    "whiteShareMost": 0.0,
-   "spreadInShapeLeast": 0.1081,
-   "spreadInShapeMost": 0.1156
+   "spreadInShapeLeast": 0.1022,
+   "spreadInShapeMost": 0.1353
   }
  },
- "sheet": "Dusk Knight - A boss when hit, the capped pulse as built with Flashing on, reduced and off, beside the whole white as it stood, each step of the thickest second of a fight, upright phone, main 82bb6099 - 2410x2602.jpg"
+ "sheet": "Dusk Knight - A boss when hit, the capped pulse as built with Flashing on, reduced and off, beside the whole white as it stood, each step of the thickest second of a fight, upright phone, main 57b00891 - 2410x2658.jpg"
 }

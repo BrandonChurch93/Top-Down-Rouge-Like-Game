@@ -984,6 +984,47 @@ function bannerToMiddle(elements: LayoutElement[]): void {
   const by = (Math.min(base[X]!, counter[X]!) + Math.max(rightOf(base), rightOf(counter))) / HALVES - (base[X]! + base[WIDTH]! / HALVES);
   for (const el of boxed.filter((it) => it === words || (plate !== undefined && lapsBox(it.box!, base)))) el.box = el.box!.map((v, i) => (i === X ? v + by : v));
 }
+/**
+ * ONE OPEN, THE CHOICE THE APP TELLS OPEN (row O2925; research/round7/compose/look/level_up/RULES.md l.87,
+ * ruling 10: "Every choice stays on the screen with its picture, name, kind pill, rank words, pips and badges;
+ * the choice in focus also shows its stat lines and foot lines"; l.88, ruling 11: "A choice that opens covers
+ * the place where its closed form stood"; the lead's ld8ak (2) of Dec 10, 2026, 8:04 PM MT: "the hand laid
+ * with the choice that was opened open and the others closed"). `open` is the app's fact (the core math
+ * builder's `handOpen`: the place, among the cards laid, of the open choice; null or absent: as the file lays
+ * it, the first).
+ * A FILE IS ONE OPEN BY ITS OWN COUNT: its first card holds lines under its head (stat lines, a description,
+ * foot lines) and no later card holds one (the upright phone at the two larger Text sizes). On such a file,
+ * told a place past the first, the file's open form is laid in that place and its closed forms in the other
+ * places in the file's order, stacked from the first row's top with the file's own gaps: the hand is as high
+ * as the file lays it, the open choice ends on the foot where its closed form ended, and nothing else of the
+ * file moves. The cards change places in the list they lie in and in `cards` too, so the card of a place is
+ * the row of that place in both (the composing numbers the rows' presses by the list's order, src/ui/compose.ts
+ * `card:N`; the binder binds the card of a place to `cards` of that place).
+ * On any other file, told the first place, nothing, or a place the file has no row for: nothing is changed.
+ * PICK (research/round7/compose/look/level_up/RULES.md l.85, ruling 8 (b), "the cards hug their words"; l.88
+ * tells where the open form stands, not how high a closed one is in a place the file laid open): a closed
+ * choice is as high as the file's closed form it is laid in, the file's closed forms taken in their order; none
+ * is hugged anew to the card's own words. TO UNDO: the call line in `bindHand`.
+ */
+function layOneOpen(elements: LayoutElement[], cards: LayoutElement[], open: number | null | undefined): void {
+  const holdsLines = (card: LayoutElement): boolean => { const p = cardParts(card); return p.body.length + p.feet.length > 0; };
+  const [first, ...closed] = cards;
+  const list = first === undefined ? null : listOf(elements, first);
+  if (first === undefined || list === null || open === null || open === undefined || !Number.isInteger(open) || open <= 0 || open >= cards.length) return;
+  if (!holdsLines(first) || closed.some(holdsLines) || cards.some((card) => card.box === undefined || !list.includes(card))) return;
+  const tops = cards.map((card) => card.box![Y]!);
+  const gaps = tops.map((top, i) => (i === 0 ? 0 : top - endOf(cards[i - 1]!)));
+  const places = cards.map((card) => list.indexOf(card));
+  const rows = [...closed.slice(0, open), first, ...closed.slice(open)];
+  let y = tops[0]!;
+  rows.forEach((row, i) => {
+    y += gaps[i]!;
+    row.box = row.box!.map((v, at) => (at === Y ? y : v));
+    y += row.box[HEIGHT]!;
+    list[places[i]!] = row;
+  });
+  cards.splice(0, cards.length, ...rows);
+}
 function bindHand(elements: LayoutElement[], { state, file, ui, flashing, sibling }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
@@ -999,6 +1040,7 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // one is bound, on every frame of a hand whose lesson is due; the plate neither moves nor shrinks.
   lowerHandForLesson(elements, file, state, ui);
   const cards = [...each(elements)].filter(isCard);
+  layOneOpen(elements, cards, (ui as RunUiFacts).handOpen);
   // THE CAPS OF THE TOOLS AND THE CARDS ARE THE DEVICE'S USED LAST (floor reader 7's fault 47, row O3150; src/ui/device-caps.ts): by what the app says, the device's own taken from the standard hand's moment of it.
   bindDeviceCaps([...each(elements)].filter((el) => el.kind === TOOL_KIND || isCard(el)), { ui, sibling }, HAND_STANDARD.moment);
   // The form of a card on this shape, from the cards of the file as it stands.
@@ -1015,14 +1057,22 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   handPane(elements, laid, (pane, c, pad) => {
     bindCard(pane, c, state.meta.level.land, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c));
     if (pane.role !== undefined && pane.role === cards[0]?.role) pane.control = `card:${laid.indexOf(c)}`;
-  });
+  }, (ui as RunUiFacts).handOpen);
   // THE NAMES OF THE HAND STEP DOWN ONE LIST OF SIZES TOGETHER where one is told on more lines than its room
   // holds (row O2754 (d); the second screens helper's src/ui/binders/g2/hand-names.ts; the call lent by the app's builder).
   handNames(elements, file);
   settleTags(form);
-  // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
-  setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
-  if (state.xp.handQueue.length === 0) { for (const el of byKey(elements, QUEUE_KEY)) el.hidden = true; bannerToMiddle(elements); }
+  // THE HAND'S COUNTER, "{from} of {to}" (row O3228; the lead's ruling sa107 of Dec 11, 2026; game-plan/
+  // GAME-PLAN-text.md l.138, "Hand number in a chain and chain length."): the hand's number in its chain and
+  // the chain's length, the app's fact (`RunFacts.handChain`): 1 of 3, 2 of 3, 3 of 3. The pick that stood here
+  // (the hand on show is the first of those still owed) is undone; it is kept only where no chain is told (a
+  // bind with no app behind it). A hand alone shows no counter, as built.
+  // The length is never told shorter than the hand's number and the hands the rules still owe after it.
+  const inChain = (ui as RunUiFacts).handChain ?? null;
+  const from = inChain?.from ?? 1;
+  const chain = { from, to: Math.max(inChain?.to ?? 0, from + state.xp.handQueue.length) };
+  setVars(elements, QUEUE_KEY, chain);
+  if (chain.to === 1) { for (const el of byKey(elements, QUEUE_KEY)) el.hidden = true; bannerToMiddle(elements); }
   const c = state.charges;
   // A TOOL IS OFF WHERE THE RULES' DOOR TELLS ANY WORD BUT READY (the lead's yes of Dec 6, 2026, 6:38 PM MT;
   // src/sim/cards/told.ts `toolTold`: used, noItem, fixed, held): no charge is asked here and no rule worked

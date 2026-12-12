@@ -71,3 +71,11 @@ test('line break rules: a line of the record that no longer reads so, a word tha
   const bare = Object.fromEntries(Object.entries(textProv).map(([key, p]) => [key, { ...p, fills: '' }]));
   fails({ ...withLine(STRINGS_FILE, k.namedLine, (l) => l.replace(/\{.*\}/, '{}')), prov: bare }, /would be empty/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('line break rules: a comma after the last little word is the record\'s own way and is read; an empty place between two words is not', () => {
+  const closed = made(withLine(MEASURE_FILE, prov.little.line, (l) => l.replace(/\)\)(\s*(?:#.*)?)$/, ',))$1')));
+  assert.deepEqual(closed.value, views.lineBreakRules);
+  const word = prov.little.asWritten[0];
+  fails(withLine(MEASURE_FILE, prov.little.line, (l) => l.replace(`'${word}',`, `'${word}', ,`)), /"" of LITTLE is no word in single marks/);
+});

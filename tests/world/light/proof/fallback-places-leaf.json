@@ -1,0 +1,94 @@
+{
+ "made": "python3 tests/world/light/dev/fallback-places-leaf.py out/work/light/fb-crowd-37922:3:16:46:37876 out/work/light/fb-judged-25642:11:19:47:25595 out/work/light/fb-judged-25665:12:14:70:25595 out/work/light/fb-judged-25769:12:14:174:25595",
+ "blockCssPx": 60,
+ "places": [
+  {
+   "stills": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-5-all-seed-0.json --to 37922 --cost 0 --out out/work/light/fb-crowd-37922",
+   "ride": "replays/la1-5-all-seed-0.json",
+   "step": 37922,
+   "pictureOfTheStretch": 46,
+   "row": 3,
+   "col": 16,
+   "cssPxOfItsCorner": [
+    960,
+    180
+   ],
+   "shadowsLaid": 120,
+   "blockRelativeLuminance": {
+    "theGameAsItIs": 0.2077,
+    "theFallback": 0.1702
+   },
+   "pxOfTheBlockDarkerInTheFallback": 1605,
+   "pxOfTheBlockBrighterInTheFallback": 27
+  },
+  {
+   "stills": "node tests/world/light/dev/light-still.mjs --windows wide --ride judged/la1-5-none-seed-20261202-wide.json --to 25642 --cost 0 --out out/work/light/fb-judged-25642",
+   "ride": "judged/la1-5-none-seed-20261202-wide.json",
+   "step": 25642,
+   "pictureOfTheStretch": 47,
+   "row": 11,
+   "col": 19,
+   "cssPxOfItsCorner": [
+    1140,
+    660
+   ],
+   "shadowsLaid": 130,
+   "blockRelativeLuminance": {
+    "theGameAsItIs": 0.188,
+    "theFallback": 0.1326
+   },
+   "pxOfTheBlockDarkerInTheFallback": 1848,
+   "pxOfTheBlockBrighterInTheFallback": 0
+  },
+  {
+   "stills": "node tests/world/light/dev/light-still.mjs --windows wide --ride judged/la1-5-none-seed-20261202-wide.json --to 25665 --cost 0 --out out/work/light/fb-judged-25665",
+   "ride": "judged/la1-5-none-seed-20261202-wide.json",
+   "step": 25665,
+   "pictureOfTheStretch": 70,
+   "row": 12,
+   "col": 14,
+   "cssPxOfItsCorner": [
+    840,
+    720
+   ],
+   "shadowsLaid": 124,
+   "blockRelativeLuminance": {
+    "theGameAsItIs": 0.2009,
+    "theFallback": 0.1381
+   },
+   "pxOfTheBlockDarkerInTheFallback": 1656,
+   "pxOfTheBlockBrighterInTheFallback": 0
+  },
+  {
+   "stills": "node tests/world/light/dev/light-still.mjs --windows wide --ride judged/la1-5-none-seed-20261202-wide.json --to 25769 --cost 0 --out out/work/light/fb-judged-25769",
+   "ride": "judged/la1-5-none-seed-20261202-wide.json",
+   "step": 25769,
+   "pictureOfTheStretch": 174,
+   "row": 12,
+   "col": 14,
+   "cssPxOfItsCorner": [
+    840,
+    720
+   ],
+   "shadowsLaid": 140,
+   "blockRelativeLuminance": {
+    "theGameAsItIs": 0.2774,
+    "theFallback": 0.1981
+   },
+   "pxOfTheBlockDarkerInTheFallback": 2343,
+   "pxOfTheBlockBrighterInTheFallback": 0
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the plan's fallback at its new places of flashes, the game as it is and with the coded shadows - 2424x2546.jpg",
+   "bytes": 1722636,
+   "quality": 90,
+   "size": [
+    2424,
+    2546
+   ]
+  }
+ ],
+ "label": "The pictures are of this seat's dev page, source served; the block's brightness is read here from the stills. STATED until a test holds it."
+}

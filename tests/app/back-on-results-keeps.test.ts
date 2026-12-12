@@ -8,8 +8,8 @@
 //
 // tests/app/back-on-results.test.ts holds that Back goes where the press of MAIN MENU goes, on a core with no
 // save. This file holds the rest of the two rows, on a core WITH a save (a store in memory), by the door every
-// Back input of the page takes (`takeIntent`: Escape and the phone's Back are the intent `pause`, the
-// controller's B outside a ride is the intent `back`), in the four windows:
+// Back input of the page takes (`takeIntent`; the word each input says: MENDED, below; the controller's B
+// outside a ride is the intent `back`), in the four windows:
 //   THE DEFEAT (a real death, ./helpers `toDefeat`): the save holds the ride's receipt, a death's, before Back;
 //     after Back the Main menu stands, no run is held, and the account is the account as it was: the receipt
 //     stays, the gold is not spent and nothing is bought, given up or collected by it.
@@ -20,6 +20,12 @@
 //     its ending.
 // RED AT ITS MAKING on the screens and app builder's line 5cd29e73 with the first Defeat's cure over it: Back
 // answered `none` and the result stood. A FAILING TEST made before its cure.
+// MENDED Dec 11, 2026 (a fault of this file): its first case sent the Pause's word and named it "Escape and the
+// phone's Back". Since row O3166 (the lead's ruling fr7zw (2); tests/app/pause-key-is-no-back-after-a-ride.test.ts)
+// the Pause's word is nothing on the Victory and on the Defeat, and Escape and the phone's Back say Back there
+// (src/app/inputs/keyboard.ts `keyIntent`, row O3027; src/app/game.ts `wireDoorways`,
+// tests/app/phone-back-word.test.ts). MEASURED red on 5ed8cb02 by that one case, as floor reader 3 found it. Each
+// Back input is now asked by the word the page says for it, as his mended tests/app/back-on-results.test.ts does.
 // NOT ASKED HERE: the Mount won (l.172), Upgrades over a result (l.174), the built page.
 // No number of the game is typed: the windows are the showcase's, the levels, the lords and the mounts the data's.
 import '../ui/fit/limit-loop';
@@ -28,6 +34,7 @@ import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';
+import { keyIntent } from '../../src/app/inputs/keyboard';
 import { createSaves, landCode, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
 import { CLEAR } from '../../src/app/settle';
@@ -47,8 +54,9 @@ const MOUNT_WON = 'mount_won';
 /** The route of a ride ended by a death, as the receipt keeps it (src/app/core.ts `EndRoute`). */
 const DEATH = 'death';
 /** The Back inputs of the page, by the intent each sends. */
-const BACKS: readonly { name: string; intent: Intent }[] = [
-  { name: 'Escape and the phone\'s Back (the intent `pause`)', intent: { kind: 'pause' } },
+const BACKS: readonly { name: string; intent: Intent | null }[] = [
+  { name: 'Escape (the word the keyboard says for it off a ride: `keyIntent`)', intent: keyIntent('Escape', 'page') },
+  { name: 'the phone\'s Back (the intent `back` with `pauses`)', intent: { kind: 'back', pauses: true } },
   { name: 'the controller\'s B (the intent `back`)', intent: { kind: 'back' } },
 ];
 const settled = (saves: Saves): Promise<unknown> => saves.retry();
@@ -107,9 +115,10 @@ async function wonTheLast(window: string): Promise<Page> {
 }
 
 /** Back by one input of the page; what must hold of every result after it: the Main menu, no run, the account as it was. */
-async function backed({ saves, core }: Page, intent: Intent): Promise<void> {
+async function backed({ saves, core }: Page, intent: Intent | null): Promise<void> {
   const before = structuredClone(saves.account());
-  const took = takeIntent(core, new Focus(), composed(core).controls, intent);
+  expect(intent, 'the input says a word').not.toBeNull();
+  const took = takeIntent(core, new Focus(), composed(core).controls, intent!);
   core.step();
   await settled(saves);
   expect(took, `the Back input is taken (the screen is ${JSON.stringify(core.screen())})`).toBe('screen');

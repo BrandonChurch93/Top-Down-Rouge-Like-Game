@@ -1,0 +1,511 @@
+{
+ "head": "d4b7a4001b6a7e3cee815a2f5511605e5f19988a",
+ "window": "wide",
+ "browser": "159.0.8154.6, software (SwiftShader)",
+ "pagesThrew": [],
+ "cells": [
+  {
+   "id": "1a",
+   "state": "MET",
+   "says": "on settings/save_read_only: the notice shown, the saved mark not shown, Take over offered there"
+  },
+  {
+   "id": "1b",
+   "state": "FAULT",
+   "says": "on pause/pause_build: the notice NOT shown, Take over not offered; RESUME dead or not laid, pressed: tick 31 then 31, paused after, the notice NOT shown after the press"
+  },
+  {
+   "id": "2a",
+   "state": "MET",
+   "says": "refused (settings/save_cannot_save): the words shown, Retry save offered, the saved mark not shown; full (settings/save_cannot_save): the words shown, Retry save offered, the saved mark not shown"
+  },
+  {
+   "id": "2b",
+   "state": "FAULT",
+   "says": "the notice on title, main, settings; NOT on pause, victory, map, store; over live play: not shown"
+  },
+  {
+   "id": "3a",
+   "state": "MET",
+   "says": "after Retry the store is as the other tab wrote it; new controls of the save: menu.save.take_over; lines new on the page: [\"350\",\"Borderland Keep • Level 2\",\"Dusk Knight is open in another tab\",\"Take over\"]; lines gone: [\"700\",\"Borderland Keep • Level 3\",\"NEW\",\"Progress cannot be saved\",\"Retry save\",\"Export code\"]"
+  }
+ ],
+ "reading": {
+  "words": {
+   "otherTab": "Dusk Knight is open in another tab",
+   "cannotSave": "Progress cannot be saved",
+   "savedOk": "Saved on this device"
+  },
+  "tab": {
+   "settings": {
+    "laid": "settings/save_read_only",
+    "texts": [
+     "SETTINGS",
+     "Q",
+     "Previous Tab",
+     "E",
+     "Next Tab",
+     "Esc",
+     "BACK",
+     "Dusk Knight is open in another tab",
+     "Take over",
+     "Sound",
+     "Display",
+     "Danger Marks",
+     "Controls",
+     "Gameplay",
+     "Save",
+     "Save status",
+     "Dusk Knight is open in another tab",
+     "Save version 1",
+     "This save stays on this device. Importing a code replaces it.",
+     "EXPORT SAVE CODE",
+     "IMPORT SAVE CODE",
+     "DELETE SAVE",
+     "CREDITS"
+    ],
+    "controls": [
+     "back",
+     "menu.save.take_over",
+     "menu.settings.group_sound",
+     "menu.settings.group_display",
+     "menu.settings.group_danger",
+     "menu.settings.group_controls",
+     "menu.settings.group_gameplay",
+     "menu.settings.group_save",
+     "menu.settings.export(off)(shut)",
+     "menu.settings.import(off)(shut)",
+     "menu.settings.delete(off)(shut)",
+     "menu.settings.credits"
+    ]
+   },
+   "lost": {
+    "laid": "pause/pause_build",
+    "texts": [
+     "100 / 100",
+     "Level 1",
+     "0",
+     "0",
+     "PAUSED",
+     "Time",
+     "00:00",
+     "Gold so far",
+     "0",
+     "Hits taken",
+     "0",
+     "Kills",
+     "0",
+     "Q",
+     "E",
+     "BUILD",
+     "STATS",
+     "Damage dealt",
+     "Greatsword",
+     "Rank 1",
+     "0",
+     "Evolves with Whetstone",
+     "RESUME",
+     "SETTINGS",
+     "RESTART",
+     "LEAVE",
+     "Esc",
+     "RESUME",
+     "Enter",
+     "CONFIRM"
+    ],
+    "controls": [
+     "pause(off)",
+     "run.pause.tab_build",
+     "run.pause.tab_stats",
+     "run.pause.resume(off)(shut)",
+     "run.pause.settings",
+     "run.pause.restart(off)(shut)",
+     "run.pause.leave"
+    ]
+   },
+   "resume": {
+    "live": false,
+    "pressed": true,
+    "tickBefore": 31,
+    "tickAfter": 31,
+    "pausedAfter": true,
+    "noticeAfter": false
+   }
+  },
+  "refused": {
+   "storage": "SecurityError",
+   "title": {
+    "laid": "title/first_ride_cannot_save",
+    "texts": [
+     "DUSK KNIGHT",
+     "RIDE",
+     "Progress cannot be saved",
+     "Retry save",
+     "Export code"
+    ],
+    "controls": [
+     "settings",
+     "menu.title.ride",
+     "menu.save.retry",
+     "menu.save.export_btn"
+    ]
+   },
+   "live": {
+    "laid": "teach_captions/teach_ride",
+    "texts": [
+     "100 / 100",
+     "Level 1",
+     "00:00",
+     "0",
+     "0",
+     "W",
+     "A",
+     "S",
+     "D",
+     "Hold to ride"
+    ],
+    "controls": [
+     "pause"
+    ]
+   },
+   "pausedBy": "Esc",
+   "pause": {
+    "laid": "pause/pause_build",
+    "texts": [
+     "100 / 100",
+     "Level 1",
+     "0",
+     "0",
+     "PAUSED",
+     "Time",
+     "00:00",
+     "Gold so far",
+     "0",
+     "Hits taken",
+     "0",
+     "Kills",
+     "0",
+     "Q",
+     "E",
+     "BUILD",
+     "STATS",
+     "Damage dealt",
+     "Greatsword",
+     "Rank 1",
+     "0",
+     "Evolves with Whetstone",
+     "RESUME",
+     "SETTINGS",
+     "RESTART",
+     "LEAVE",
+     "Esc",
+     "RESUME",
+     "Enter",
+     "CONFIRM"
+    ],
+    "controls": [
+     "pause(off)",
+     "run.pause.tab_build",
+     "run.pause.tab_stats",
+     "run.pause.resume",
+     "run.pause.settings",
+     "run.pause.restart",
+     "run.pause.leave"
+    ]
+   },
+   "victory": {
+    "laid": "victory/victory_first_clear",
+    "texts": [
+     "VICTORY",
+     "NEXT LEVEL",
+     "UPGRADES",
+     "RETRY",
+     "MAIN MENU",
+     "TIME",
+     "00:00",
+     "KILLS",
+     "0",
+     "LEVEL",
+     "1",
+     "GOLD",
+     "Collected",
+     "0",
+     "Survival bonus, 0 quarters",
+     "0",
+     "Clear bonus",
+     "150",
+     "First clear bonus",
+     "200",
+     "+350",
+     "Already in your purse",
+     "Damage by weapon"
+    ],
+    "controls": [
+     "run.victory.next",
+     "run.result.upgrades",
+     "run.result.retry",
+     "run.result.main_menu"
+    ]
+   },
+   "main": {
+    "laid": "main_menu/cannot_save_new_not_approved",
+    "texts": [
+     "DUSK KNIGHT",
+     "350",
+     "LEVEL SELECT",
+     "Borderland Keep • Level 2",
+     "UPGRADES",
+     "STORE",
+     "NEW",
+     "STABLE",
+     "CODEX",
+     "Progress cannot be saved",
+     "Retry save",
+     "Export code"
+    ],
+    "controls": [
+     "back",
+     "settings",
+     "level_select",
+     "menu.main.upgrades",
+     "menu.main.store",
+     "menu.main.stable",
+     "menu.main.codex",
+     "menu.save.retry",
+     "menu.save.export_btn"
+    ]
+   },
+   "map": {
+    "laid": "world_map/realm_save_a",
+    "texts": [
+     "BORDERLAND KEEP",
+     "1/10",
+     "BLACKWOOD WEALD",
+     "0/10",
+     "BLIGHTED MIRE",
+     "0/10",
+     "SCORCHED WASTES",
+     "0/10",
+     "FROSTPEAK PASS",
+     "0/10",
+     "ASHEN CITADEL",
+     "0/10",
+     "GLOAMING GLADE",
+     "0/10",
+     "HIGHDAWN TERRACE",
+     "0/10",
+     "WORLD MAP",
+     "350",
+     "BORDERLAND KEEP",
+     "1/10",
+     "ENTER",
+     "Enter",
+     "ENTER",
+     "Esc",
+     "BACK"
+    ],
+    "controls": [
+     "menu.map.land.LA1",
+     "menu.map.land.LA2",
+     "menu.map.land.LA3",
+     "menu.map.land.LA4",
+     "menu.map.land.LA5",
+     "menu.map.land.LA6",
+     "menu.map.land.LA7",
+     "menu.map.land.LA8",
+     "back",
+     "menu.map.enter"
+    ]
+   },
+   "store": {
+    "laid": "store/weapons_found_none_item_owned_not_approved",
+    "texts": [
+     "350",
+     "STORE",
+     "Q",
+     "Previous Tab",
+     "E",
+     "Next Tab",
+     "Esc",
+     "BACK",
+     "WEAPONS",
+     "ARMOUR",
+     "DYES",
+     "BANNERS",
+     "CARD FRAMES",
+     "HORSE CLOTH",
+     "Cuts left, then right, across your front. Bleeds.",
+     "Greatsword",
+     "OWNED",
+     "Knight's Lance",
+     "200",
+     "Spiked Flail",
+     "200",
+     "Longbow",
+     "200",
+     "Greatsword",
+     "OWNED"
+    ],
+    "controls": [
+     "back",
+     "menu.store.tab_weapons",
+     "menu.store.tab_armour",
+     "menu.store.tab_dyes",
+     "menu.store.tab_banners",
+     "menu.store.tab_card_frames",
+     "menu.store.tab_horse_cloth",
+     "menu.store.item.greatsword",
+     "menu.store.item.knight_lance",
+     "menu.store.item.spiked_flail",
+     "menu.store.item.longbow"
+    ]
+   },
+   "settings": {
+    "laid": "settings/save_cannot_save",
+    "texts": [
+     "SETTINGS",
+     "Q",
+     "Previous Tab",
+     "E",
+     "Next Tab",
+     "Esc",
+     "BACK",
+     "Progress cannot be saved",
+     "Retry save",
+     "Export code",
+     "Sound",
+     "Display",
+     "Danger Marks",
+     "Controls",
+     "Gameplay",
+     "Save",
+     "Save status",
+     "Progress cannot be saved",
+     "Save version 1",
+     "This save stays on this device. Importing a code replaces it.",
+     "EXPORT SAVE CODE",
+     "IMPORT SAVE CODE",
+     "DELETE SAVE",
+     "CREDITS"
+    ],
+    "controls": [
+     "back",
+     "menu.save.retry",
+     "menu.save.export_btn",
+     "menu.settings.group_sound",
+     "menu.settings.group_display",
+     "menu.settings.group_danger",
+     "menu.settings.group_controls",
+     "menu.settings.group_gameplay",
+     "menu.settings.group_save",
+     "menu.settings.export",
+     "menu.settings.import",
+     "menu.settings.delete",
+     "menu.settings.credits"
+    ]
+   }
+  },
+  "full": {
+   "settings": {
+    "laid": "settings/save_cannot_save",
+    "texts": [
+     "SETTINGS",
+     "Q",
+     "Previous Tab",
+     "E",
+     "Next Tab",
+     "Esc",
+     "BACK",
+     "Progress cannot be saved",
+     "Retry save",
+     "Export code",
+     "Sound",
+     "Display",
+     "Danger Marks",
+     "Controls",
+     "Gameplay",
+     "Save",
+     "Save status",
+     "Progress cannot be saved",
+     "Save version 1",
+     "This save stays on this device. Importing a code replaces it.",
+     "EXPORT SAVE CODE",
+     "IMPORT SAVE CODE",
+     "DELETE SAVE",
+     "CREDITS"
+    ],
+    "controls": [
+     "back",
+     "menu.save.retry",
+     "menu.save.export_btn",
+     "menu.settings.group_sound",
+     "menu.settings.group_display",
+     "menu.settings.group_danger",
+     "menu.settings.group_controls",
+     "menu.settings.group_gameplay",
+     "menu.settings.group_save",
+     "menu.settings.export",
+     "menu.settings.import",
+     "menu.settings.delete",
+     "menu.settings.credits"
+    ]
+   }
+  },
+  "changed": {
+   "before": {
+    "laid": "main_menu/cannot_save_new_not_approved",
+    "texts": [
+     "DUSK KNIGHT",
+     "700",
+     "LEVEL SELECT",
+     "Borderland Keep • Level 3",
+     "UPGRADES",
+     "STORE",
+     "NEW",
+     "STABLE",
+     "CODEX",
+     "Progress cannot be saved",
+     "Retry save",
+     "Export code"
+    ],
+    "controls": [
+     "back",
+     "settings",
+     "level_select",
+     "menu.main.upgrades",
+     "menu.main.store",
+     "menu.main.stable",
+     "menu.main.codex",
+     "menu.save.retry",
+     "menu.save.export_btn"
+    ]
+   },
+   "after": {
+    "laid": "main_menu/other_tab_not_approved",
+    "texts": [
+     "DUSK KNIGHT",
+     "350",
+     "LEVEL SELECT",
+     "Borderland Keep • Level 2",
+     "UPGRADES",
+     "STORE",
+     "STABLE",
+     "CODEX",
+     "Dusk Knight is open in another tab",
+     "Take over"
+    ],
+    "controls": [
+     "back",
+     "settings",
+     "level_select(off)",
+     "menu.main.upgrades(off)",
+     "menu.main.store(off)",
+     "menu.main.stable",
+     "menu.main.codex",
+     "menu.save.take_over"
+    ]
+   },
+   "asWritten": true
+  }
+ }
+}

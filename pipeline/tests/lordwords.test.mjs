@@ -69,3 +69,21 @@ test('lord words: the reader stops by name', () => {
   fails(whereText, /is the code of no other card of/, { cards: withField(raw.replace(word, other[1])) });
   fails(whereText, /is the code of no other card of/, { cards: withField(raw.replace(word, parts(card)[1])) });
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('lord words: a row with no card or no key, a card that stands twice in the file, and a read that opens with its stroke, does not end with one or holds no pattern each stop the reader by their own name; the first card of the cards is read like another', () => {
+  const [card, key, read] = first, fieldName = read.slice(0, read.indexOf('/'));
+  fails(row(['', key, read]), /three columns are needed/);
+  fails(row([card, '', read]), /three columns are needed/);
+  const at = enemyCards.cards.findIndex((c) => c.file === file && c.heading === card);
+  fails(whereText, /holds the card ".*" twice/, { cards: { ...enemyCards, cards: [...enemyCards.cards, enemyCards.cards[at]] } });
+  fails(row([card, key, read.slice(read.indexOf('/'))]), /is no read by a pattern/);
+  fails(row([card, key, read.slice(0, -1)]), /is no read by a pattern/);
+  fails(row([card, key, `${fieldName}//`]), /is no read by a pattern/);
+  // the row's card laid first among the cards, its place in the record with it
+  const firstOf = (list) => [list[at], ...list.filter((_, j) => j !== at)];
+  const cards = firstOf(enemyCards.cards), provs = firstOf(enemyProv.cards);
+  const m = readLordWords({ cards }, { cards: provs }, file, { path: wherePath, text: whereText });
+  assert.deepEqual({ order: m.order, names: m.names, cards: m.cards }, view);
+  assert.deepEqual(m.provenance, prov.cards);
+});

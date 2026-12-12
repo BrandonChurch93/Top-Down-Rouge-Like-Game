@@ -28,8 +28,9 @@
 //       pressed, the one open.
 //   (2) from a control of the list shown, Next tab, at each step along the rail: the focus stands on the tab of
 //       the list it opened or on a control of that list, never on the tab of another list.
-// NOT HELD HERE: where the focus stood on a tab at Next tab, it stays on that tab (the PICK written in
-// src/app/inputs/intents.ts for the Store's tabs); which control of a list is its first; the ring drawn on the
+// NOT HELD HERE: where the focus stood on a tab at Next tab (TURNED Dec 11, 2026: the pick that it stays on
+// that tab gave way to the lead's rulings fr7zw and fr7zy (a), the row O3165: it stands on the plate of the tab
+// now open; tests/app/tab-change-focus-on-open-tab.test.ts holds it); which control of a list is its first; the ring drawn on the
 // page; the Store and the Outfitter, whose tabs are moments of one screen.
 //
 // No tab and no tile is typed here: the tabs are the build's own list and the controls are those the composed

@@ -180,6 +180,21 @@ const MOVE_STOPS: readonly { action: string; step: 1 | -1; across: boolean }[] =
  * pad (fixed, l.309)". Floor reader 7's fault 42: the second was heard by nothing.
  */
 const ENTERS: readonly string[] = ['Enter', 'NumpadEnter'];
+/** The space bar, by its `code`: Confirm's second key (l.256, "`Enter` / `Space`") where no row holds it. */
+const SPACE = 'Space';
+/** The arrows, by their `code`, each with the way it moves the focus off a ride where no row holds it (l.281, l.291). */
+const ARROWS: Readonly<Record<string, { step: 1 | -1; across?: true }>> = {
+  ArrowRight: { step: 1, across: true }, ArrowLeft: { step: -1, across: true }, ArrowDown: { step: 1 }, ArrowUp: { step: -1 },
+};
+/**
+ * A screen's own use of a key off a ride that a row may hold (Space confirms, an arrow moves the focus): what
+ * the key says where no row of the ground holds it, and the mark a row's intent bears when pressed on it.
+ */
+function own(code: string): { plain: Intent; mark: Pick<Intent, 'confirms' | 'moves'> } | null {
+  if (code === SPACE) return { plain: { kind: 'confirm' }, mark: { confirms: true } };
+  const way = ARROWS[code];
+  return way === undefined ? null : { plain: { kind: 'focus', ...way }, mark: { moves: way } };
+}
 /**
  * THE KEYS HELD WITH ANOTHER, by their `code`, each side: Shift, Ctrl, Alt and the Cmd or Windows key (`OS` is
  * an older name of the last). Never the key of a slot (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (3)).
@@ -207,6 +222,8 @@ function readOn(action: string): readonly Played[] {
   if (QUICKS.some((q) => q === action) || action === ROW.reroll || action === ROW.banish || action === ROW.hold || action === ROW.skip) return ['hand'];
   return ['page'];
 }
+/** The cap of the key the plan holds fixed that a row holds with nothing set (l.266, Pause: "`Esc` or `P`"; l.309): a swap hands it to no other row (`bound`). */
+const FIXED_CAP = codeCap('Escape');
 const shareGround = (a: string, b: string): boolean => a === b || readOn(a).some((g) => readOn(b).includes(g));
 /**
  * The keys of a device after a key is set on a slot of a row (the Remap view's deed `bind`,
@@ -223,6 +240,16 @@ const shareGround = (a: string, b: string): boolean => a === b || readOn(a).some
  * Settings, l.291): the other slot takes that key only where no row read on a screen its own row is read on
  * holds it still; else it is empty, as above. So Open Settings set on a tab's button leaves `Menu` Pause's
  * alone, and no button is handed to a row beside one that says another deed on the same screen.
+ * ESC IS HANDED TO NO OTHER ROW (floor reader 7's fault 44 of Dec 11, 2026; l.309, "Fixed safety bindings:
+ * `Esc` always cancels key-capture mode and backs out of non-locked modals"; the lead's ruling fr7za of Dec
+ * 11, 2026, 6:20 AM MT, (3): "NEVER the key of a slot: Esc"; tests/app/esc-out-of-pause-row.test.ts). Pause's
+ * first slot holds Esc with nothing set (l.266), the prompt never hears Esc, and the swap handed it all the
+ * same: a player who set that slot on Reroll's key left Reroll with a cap `Esc` that never plays it (Esc is
+ * Back on the hand), and on a Move row Esc steered the rider.
+ * PICK, UNDER THE LEAD (l.307, "rather than leaving an action unbound", against l.309): the other row's slot
+ * is then empty, as where the slot set held nothing, and its row is set again in the same view; a slot of
+ * Pause's own row keeps Esc. The two other ways are not this file's: a refusal at the prompt (the core's and
+ * the view's), or a slot of Esc that does not listen (the view's). To undo: `FIXED_CAP` and its clause out.
  */
 export function bound(keys: Keys, action: string, slot: number, key: string): Keys {
   const was = keys[action]?.[slot];
@@ -238,7 +265,7 @@ export function bound(keys: Keys, action: string, slot: number, key: string): Ke
   const stays = (other: string): boolean =>
     was !== null && Object.entries(keys).some(([row, caps]) => shareGround(row, other) && caps.some((cap, i) => cap === was && !(row === action && i === slot)));
   const after: Record<string, (string | null)[]> = {};
-  for (const [row, caps] of Object.entries(keys)) after[row] = caps.map((cap, i) => (row === action && i === slot ? key : cap === key && shareGround(row, action) ? (stays(row) ? null : was) : cap));
+  for (const [row, caps] of Object.entries(keys)) after[row] = caps.map((cap, i) => (row === action && i === slot ? key : cap === key && shareGround(row, action) ? (stays(row) || (was === FIXED_CAP && row !== action) ? null : was) : cap));
   return after;
 }
 
@@ -256,10 +283,13 @@ export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
  * WHILE A SLOT LISTENS (`listen`; l.306, "Press any key, or Esc to cancel"): the key is the slot's, handed by
  * the word of its cap. l.309: "`Esc` always cancels key-capture mode", "`Enter` always confirms inside the
  * Remap view": Esc is the way back (the prompt closes with nothing set) and Enter the Confirm, never a slot's.
- * PICK (l.309 names Esc and Enter; l.256, Confirm is "`Enter` / `Space`", and l.281, `Tab` moves the focus,
- * neither of them a row of l.303): Space and Tab stay the Confirm and the focus there too, so no row is given
- * a key that every screen but the ride takes before it. A key whose cap this file knows no word of (`codeCap`)
- * is handed to no slot: the prompt stays.
+ * PICK (l.309 names Esc and Enter; l.281, `Tab` moves the focus, no row of l.303): Tab stays the focus there
+ * too, so no row is given a key that every screen but the ride takes before it. A key whose cap this file
+ * knows no word of (`codeCap`) is handed to no slot: the prompt stays.
+ * SPACE IS OPEN TO A SLOT (the lead's correction fr7zc of Dec 11, 2026, 6:33 AM MT: "LR485 (8) reads: a tools
+ * key can be set to any key, and it measures Rerolls key set to Space and to PageDown; l.309 fixes Esc and
+ * Enter alone; with Space given to a row Enter still confirms, so no player is shut out ... TAB stays out"):
+ * at the prompt Space is heard like any other key. It was the Confirm there, by this file's own pick.
  * A KEY THE PROMPT DOES NOT TAKE IS NOT MET WITH SILENCE (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT,
  * (4), on floor reader 7's fault 39, O3109: "the prompt stays open and answers at once in a manner a player
  * sees ... YOUR HALF: your file hands the view a refusal of its own kind for such a key"): such a key gives
@@ -283,10 +313,43 @@ export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
  * was said as the Pause on every ground, so the taker (./intents) could not tell it from `P`, and took both
  * as Back on the screens of the menus. Off the ride Esc says Back; on the ride it is the row's, as it was.
  * To undo: the line of `Escape` back under the line of the row Pause, for every ground.
- * PICK (l.307, the lender's word of Dec 10, 2026, 2:03 AM MT, "a remapped binding IS read"): Enter, Space, Tab
- * and the arrows stay theirs off the ride whatever row holds them (an arrow set on a row plays it on the ride
- * alone, where the Move rows and Pause are read); on a hand its own rows are asked before the tabs, on a page
- * the turn and Open Settings before them, so a key the player gave a row plays it where the row is read.
+ * ESC OPENS THE PAUSE ON THE RIDE WHOEVER HOLDS PAUSE'S ROW (floor reader 7's fault 44 of Dec 11, 2026;
+ * game-plan/GAME-PLAN-exact-rules.md I4, l.147: "Escape, controller B, the visible Back arrow and Android Back
+ * use the same route below", and its table: "Run HUD | Live ride | Opens Pause and saves"; l.309, a fixed
+ * safety binding; tests/app/esc-out-of-pause-row.test.ts). A player who set Pause's slot of Esc on another
+ * key had an Esc that did nothing on a ride: it said the plain Back, which the taker takes for nothing there.
+ * It now says the Back that pauses (`pauses`, ./intents: the word the phone's Back says, the lead's ruling
+ * fr7w), so the taker is not touched. To undo: `pauses` out of the line of `Escape` under the row Pause.
+ * PICK (l.307, the lender's word of Dec 10, 2026, 2:03 AM MT, "a remapped binding IS read"): Enter and Tab
+ * stay theirs off the ride whatever row holds them; on a hand its own rows are asked before the tabs, on a
+ * page the turn and Open Settings before them, so a key the player gave a row plays it where the row is read.
+ * AN ARROW THAT A ROW HOLDS PLAYS THAT ROW BEFORE THE FOCUS (floor reader 7's fault 43, the keeper's row O3135;
+ * the lead's ruling fr7zf of Dec 11, 2026, 7:33 AM MT: "ONE RULE FOR EVERY KEY A SLOT MAY TAKE: a key that a
+ * row holds plays that row on the screens where that row is read, before the screens own use of that key, be
+ * it Confirm for Space or the focus for an arrow. Elsewhere the key does what it did. Tab and Shift+Tab always
+ * move the focus and Enter always confirms, so no player is shut out. The lenders pick of Dec 10 falls for the
+ * arrows and holds for Enter and Tab"). The arrows stayed the focus's off the ride whatever row held them: an
+ * arrow set on Reroll moved the focus on a hand and rerolled nothing. As with Space below, this file knows a
+ * ground, not a screen: off the ride an arrow says what the rows of the ground say for it (`rowIntent`, and
+ * Pause's row before them), MARKED `moves` with the way the arrow moves the focus (./intents), and the taker
+ * moves the focus that way on a screen that does not read the row (THE TAKER'S HALF, the app builder's:
+ * tests/app/arrow-row-or-focus.test.ts). Held by no row of the ground it is the plain focus, as ever. AN ARROW
+ * ON THE MOVE ROW OF ITS OWN WAY (each arrow, with nothing set) says the plain focus too: the stops of the
+ * World Map and the focus of every other page go the same way by it, and nothing is to tell apart. To undo:
+ * `ARROWS`, `own` and their lines out of `keyIntent`, the four lines of the arrows back after Tab's, the mark
+ * out of ./intents, and tests/app/arrow-on-a-row-plays-it.test.ts with them.
+ * A ROW THAT HOLDS SPACE IS PLAYED BEFORE CONFIRM (the same correction fr7zc: "a working pick (floor reader
+ * 4s, by l.308: a cap may not lie): a key that a row holds plays that row on the screens where that row is
+ * read, before Confirm; elsewhere Space confirms as ever; Enter is the Confirm that stays everywhere"). This
+ * file knows a ground, not a screen, and a row is read on some screens of its ground alone (the turn where a
+ * plinth stands, Open Settings where a gear stands, Pause's key where a ride is held). So off the ride Space
+ * says what the rows of the ground say for it (`rowIntent`, and Pause's row before them), MARKED `confirms`
+ * (./intents; the app builder's yes of Dec 11, 2026, 6:59 AM MT for the mark): the taker takes the marked
+ * press as Confirm on a screen that does not read the row (THE TAKER'S HALF, the app builder's:
+ * tests/app/space-row-or-confirm.test.ts). Held by no row, Space is the plain Confirm, as ever. On the ride
+ * nothing is marked: no Confirm is read there. To undo: `SPACE` and its two lines out of `keyIntent`, the word
+ * `SPACE` back beside `ENTERS` on the two lines of Confirm, the mark out of ./intents, and
+ * tests/app/space-is-open-to-a-slot.test.ts with them.
  * A KEY PRESSED WITH CTRL, CMD OR ALT HELD IS THE BROWSER'S (`held`; floor reader 7's fault 38 of Dec 11, 2026;
  * game-plan/GAME-PLAN-exact-rules.md l.147, "A top-level browser Back command outside the app remains the
  * browser's own action": Alt and the left arrow, Cmd and `[`): it gives no intent on any ground, so Ctrl and R
@@ -303,22 +366,32 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
   if (held) return null;
   if (ground === 'listen') {
     if (code === 'Escape') return { kind: 'back' };
-    if (ENTERS.includes(code) || code === 'Space') return { kind: 'confirm' };
+    if (ENTERS.includes(code)) return { kind: 'confirm' };
     if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
     const cap = codeCap(code);
     if (cap !== null) return { kind: 'heard', key: cap };
     return code === '' || code === 'Unidentified' || NOT_THE_PAGES.test(code) ? null : { kind: 'refused' };
   }
   if (code === 'Escape' && ground !== 'ride') return { kind: 'back' };
-  if (plays(ROW.pause, code, bindings)) return { kind: 'pause' };
-  if (code === 'Escape') return { kind: 'back' };
+  const screens = ground === 'ride' ? null : own(code);
+  if (plays(ROW.pause, code, bindings)) return { kind: 'pause', ...screens?.mark };
+  // On the ride, with Esc out of Pause's row: the Back that opens the Pause (exact rule I4; fault 44, above).
+  if (code === 'Escape') return { kind: 'back', pauses: true };
   if (ground === 'ride') return null;
-  if (ENTERS.includes(code) || code === 'Space') return { kind: 'confirm' };
+  if (ENTERS.includes(code)) return { kind: 'confirm' };
   if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
-  if (code === 'ArrowRight') return { kind: 'focus', step: 1, across: true };
-  if (code === 'ArrowLeft') return { kind: 'focus', step: -1, across: true };
-  if (code === 'ArrowDown') return { kind: 'focus', step: 1 };
-  if (code === 'ArrowUp') return { kind: 'focus', step: -1 };
+  const row = rowIntent(code, ground, bindings);
+  if (screens === null) return row;
+  // A Move row of the arrow's own way moves the stops as the arrow moves the focus: the plain focus says both.
+  if (row === null || (row.kind === 'focus' && screens.plain.kind === 'focus' && row.step === screens.plain.step && (row.across === true) === (screens.plain.across === true))) return screens.plain;
+  return { ...row, ...screens.mark };
+}
+
+/**
+ * What the rows read off the ride say for a key, Pause's row aside (it is asked before them), or null: on a
+ * hand its own rows before the tabs, on a page the turn and Open Settings before them and the stops after.
+ */
+function rowIntent(code: string, ground: Exclude<Played, 'ride'>, bindings?: Bindings): Intent | null {
   if (ground === 'page') {
     // l.264, l.265, l.295: "`[` and `]` ... step 45 deg left/right" on the screens with a plinth; which screen
     // shows one is the taker's (./intents).

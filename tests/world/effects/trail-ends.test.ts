@@ -10,6 +10,7 @@
 // reads a sheet) times the opacity it was laid at, the
 // paints laid over each other as the screen lays them and the lights added on top. THE CONTROL is the same
 // painter with a book that holds the trail's frame alone: what the game drew before this cure.
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
@@ -21,6 +22,7 @@ import trailPart from '../../../assets-src/fx-trail/part.json';
 import ends from '../../../assets-src/fx-trail/pieces/ends.json';
 import trailPieces from '../../../assets-src/fx-trail/pieces/index.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+import { expectPaintStays } from './flare-pairs';
 
 // Every test of this file reads a carried file and the packer's own frames: its time limit is a named number of its own (the lead's
 // rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
@@ -205,7 +207,8 @@ describe('the ends of a run are soft', () => {
     for (const word of ['reduced', 'off']) {
       const laid = picture(cured, three, 100, word);
       expect(laid.some((p) => p.add)).toBe(false);
-      expect(laid).toEqual(on.filter((p) => !p.add));
+      // the paint stays at its strength; with `on` the paint under its light is raised from it by what the light gave up, held at 1 (flare.ts, FLARE)
+      expectPaintStays(on, laid, word);
     }
   });
   it('where the pack holds none of the new frames the trail is laid as before, and with the ends alone a turn is left as it was', () => {
@@ -373,4 +376,50 @@ describe('the ends and the turns hold the cap', () => {
       }
     });
   }
+});
+
+// THE CARRIED PACK (the keeper's line of Dec 11, 2026, 7:18 AM MT, row O2740: "Floor reader 8 found no test of main
+// that holds the CARRIED pack to the 21 frames of fx-trail"). Where the pack holds none of the new frames the painter
+// lays the trail as before (above): so a pack carried without them would turn the cure off in the game and no clause
+// above would say it, each reading the frames the packer's script builds anew. This reads the pack the game loads.
+describe('the pack this tree carries holds the trail', () => {
+  type CarriedFrame = { sheet: number; wL: number; hL: number; ax: number; ay: number };
+  type Carried = { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, CarriedFrame> };
+  const PACK = trailPart.pack;
+  const CARRIED = JSON.parse(readFileSync(join(ROOT, 'public', 'assets', PACK, 'pack.json'), 'utf8')) as Carried;
+  const OWN = (trailPart.frames as { name: string }[]).map((f) => `${TRAIL_PART}/${f.name}`);
+  /** The part's frames a pack does not hold whole: none of the name, on no sheet of the pack, or not as the packer's own script cuts it. */
+  const lacking = (pack: Carried): string[] => OWN.filter((key) => {
+    const f = pack.frames[key], own = FRAMES.get(key);
+    if (!f || !own || pack.sheets[f.sheet] === undefined) return true;
+    return ![[f.wL, own.wL], [f.hL, own.hL], [f.ax, own.ax], [f.ay, own.ay]].every(([a, b]) => Math.abs(a! - b!) <= 1e-6);
+  });
+  const carried: FrameBook = (name) => { const f = CARRIED.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
+
+  it('every frame the part names (the part\'s own list, the trail, its front, the ends, the turns and their narrow fellows) stands in it on a sheet it names, sized and anchored as the packer\'s own script cuts it, and the pack is on the game\'s list', () => {
+    const listed = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    expect(listed).toContain(PACK);
+    expect(CARRIED.parts[TRAIL_PART]).toBeDefined();
+    expect(OWN.length).toBe(FRAMES.size);
+    for (const name of ['trail', ...NEW, ...NARROW]) expect(OWN).toContain(`${TRAIL_PART}/${name}`);
+    expect(lacking(CARRIED)).toEqual([]);
+  });
+  it('THE CONTROL: the same pack without one of the frames, with one on a sheet it does not hold, or with one of another size is named as lacking that one', () => {
+    const one = `${TRAIL_PART}/${NARROW[0]!}`;
+    const without: Carried = { ...CARRIED, frames: Object.fromEntries(Object.entries(CARRIED.frames).filter(([k]) => k !== one)) };
+    expect(lacking(without)).toEqual([one]);
+    const unsheeted: Carried = { ...CARRIED, frames: { ...CARRIED.frames, [one]: { ...CARRIED.frames[one]!, sheet: CARRIED.sheets.length } } };
+    expect(lacking(unsheeted)).toEqual([one]);
+    const resized: Carried = { ...CARRIED, frames: { ...CARRIED.frames, [one]: { ...CARRIED.frames[one]!, wL: CARRIED.frames[one]!.wL * 2 } } };
+    expect(lacking(resized)).toEqual([one]);
+  });
+  it('with the carried pack\'s own book the game lays the cure, not the trail as before: a bent run is laid of soft ends and of the pieces of a turn, the same picture as with the frames built anew', () => {
+    const bent = run([[0, 0], [LONG, 0], [LONG, LONG]]);
+    const laid = picture(trailFire(carried, bright, CAP, STAMP, BAND), bent);
+    expect(laid.some((p) => SOFT.some((n) => p.frame === `${TRAIL_PART}/${n}`))).toBe(true);
+    expect(laid.some((p) => TURNS.some((n) => p.frame === `${TRAIL_PART}/${n}`))).toBe(true);
+    const anew = picture(cured, bent);
+    expect(laid.map((p) => p.frame)).toEqual(anew.map((p) => p.frame));
+    for (const [i, p] of laid.entries()) for (const k of ['x', 'y', 'sx', 'sy', 'rot', 'alpha', 'ax', 'ay'] as const) expect(Math.abs(p[k] - anew[i]![k]), `${p.frame} ${k}`).toBeLessThanOrEqual(1e-5);
+  });
 });

@@ -6,6 +6,7 @@ import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { PACK, arcsOfTheData, swingPaintedForL } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { PART, SWING, greatswordCut, keyAt, lightAt, pieceArc } from '../../../src/world/effects/greatsword';
+import { FLARE, paintUnder } from '../../../src/world/effects/flare';
 import part from '../../../assets-src/fx-greatsword/part.json';
 import pieces from '../../../assets-src/fx-greatsword/pieces/index.json';
 
@@ -45,7 +46,9 @@ const one = (over: Partial<WorldItem>, s?: () => EffectSettings): Laid => {
   expect(paint.add).toBe(false);
   expect(light.add).toBe(true);
   expect({ ...paint, add: true, alpha: light.alpha }).toEqual(light);
-  expect(paint.alpha * SWING.glow).toBeCloseTo(light.alpha * SWING.body, 12);
+  // with Flashing on the light is laid at its share and the paint raised by what the light gave up (flare.ts, FLARE; tests/world/effects/flare-share.test.ts)
+  const whole = light.alpha / FLARE.share;
+  expect(paint.alpha).toBeCloseTo(paintUnder((whole / SWING.glow) * SWING.body, whole, FLARE.share), 12);
   return light;
 };
 
@@ -106,7 +109,7 @@ describe('the Greatsword\'s cut', () => {
       if (t >= SWING.wholeFrom) expect(k).toBe(SWING.keys);
       const l = one({ t });
       expect(l.frame.endsWith(`-${k}`)).toBe(true);
-      expect(l.alpha).toBe(lightAt(t) * SWING.glow);
+      expect(l.alpha).toBe(lightAt(t) * SWING.glow * FLARE.share);
       expect(lightAt(t)).toBeGreaterThanOrEqual(SWING.fadeTo);
     }
     expect(keyAt(0)).toBe(1);
@@ -114,7 +117,7 @@ describe('the Greatsword\'s cut', () => {
     expect(lightAt(1)).toBe(SWING.fadeTo);
   });
   it('is dimmed by vfx_brightness_pct and gone at none', () => {
-    expect(one({ t: 0.2 }, () => ({ blood: true, brightness: 0.5 })).alpha).toBeCloseTo(0.5 * SWING.glow, 12);
+    expect(one({ t: 0.2 }, () => ({ blood: true, brightness: 0.5 })).alpha).toBeCloseTo(0.5 * SWING.glow * FLARE.share, 12);
     const k = sink();
     painter(() => ({ blood: true, brightness: 0 }))(item({ t: 0.2 }), k.sink);
     expect(k.laid.length).toBe(0);
@@ -127,7 +130,7 @@ describe('the Greatsword\'s cut', () => {
         expect(l.frame).toBe(`${PART}/cut-${widest}-${SWING.keys}`);
         // the flare (the piece's clockwise end, or the other with the sense) is where the blade is
         expect(l.rot + facing * half).toBeCloseTo(0.3 + facing * t * Math.PI * 2, 12);
-        expect(l.alpha).toBe(SWING.glow);
+        expect(l.alpha).toBe(SWING.glow * FLARE.share);
       }
       // before the blade has gone the piece's own arc: the keys of the sweep, their tail on the start
       let last = 0;

@@ -159,6 +159,13 @@ export function plinthTurn(needs: PlinthNeeds): PlinthTurn {
   };
 }
 
+/**
+ * Whether a key's event says Ctrl, Cmd or Alt is down with it: the key is then the browser's (./keyboard
+ * `keyIntent`, its word `held`). One reading for the page's own listener of the keys (src/app/game.ts
+ * `onKeyDown`) and for the ears below. Shift is not one of the three.
+ */
+export const withBrowsersKey = (e: { ctrlKey: boolean; metaKey: boolean; altKey: boolean }): boolean => e.ctrlKey || e.metaKey || e.altKey;
+
 /** What the listeners of the page are added to: the window's and the canvas' own `addEventListener`, and no more. */
 interface Hears { addEventListener(type: string, on: (e: Event) => void): void; removeEventListener(type: string, on: (e: Event) => void): void }
 export interface PlinthEars {
@@ -166,8 +173,12 @@ export interface PlinthEars {
   canvas: Hears;
   /** The page's own catch over a listener (src/app/game.ts `caught`). */
   under<E extends Event>(listener: (e: E) => void): (e: E) => void;
-  /** The side a key turns the figure to on the ground that stands; none for any other key (./keyboard `keyIntent`). */
-  wayOf(code: string, shift: boolean): Way | 0;
+  /**
+   * The side a key turns the figure to on the ground that stands; none for any other key (./keyboard `keyIntent`).
+   * `held`: Ctrl, Cmd or Alt is down with the key, which is then the browser's and turns nothing (floor reader
+   * 7's fault 38, the keeper's row O3104; the lead's ruling sa92 of Dec 11, 2026).
+   */
+  wayOf(code: string, shift: boolean, held: boolean): Way | 0;
   /** Where a pointer lies, in the canvas' own pixels. */
   at(e: PointerEvent): { x: number; y: number };
 }
@@ -180,7 +191,7 @@ export interface PlinthEars {
 export function listenPlinth(turn: PlinthTurn, ears: PlinthEars): () => void {
   const keyDown = ears.under((e: KeyboardEvent): void => {
     if (e.repeat) return;
-    const way = ears.wayOf(e.code, e.shiftKey);
+    const way = ears.wayOf(e.code, e.shiftKey, withBrowsersKey(e));
     if (way !== 0) turn.keyDown(e.code, way);
   });
   const keyUp = ears.under((e: KeyboardEvent): void => { turn.keyUp(e.code); });

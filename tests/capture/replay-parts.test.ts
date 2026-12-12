@@ -5,6 +5,7 @@
 // is proven of a ride is what the command proved before: a part is the command itself on fewer files. Here
 // the reading of the two words and the gathering, with no ride played.
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';

@@ -10,8 +10,8 @@ import { mix32 } from '../core/rng';
 import { capRow } from '../core/window';
 import type { WindowSpec } from '../core/window';
 import { capRule } from '../scenes/test/plan';
-import { buildData, firstRideStart, killKind, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
-import type { CapRowName, EndRoute, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
+import { buildData, firstRideStart, killKind, newSaveStart, OPTION_NAMES, OPTION_NUMBERS, optionNumber, optionOn, ticksOf } from '../sim/contract/index';
+import type { CapRowName, EndRoute, HandCard, InputBody, InputEvent, PlayerGiven, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { firstChestCollectLaid, redrawDim, spareGold } from '../ui/binders/chest';
 import { showData } from './chest-show/data';
 import { asked as showAsked, begin as showBegin, moved as showMoved, skipped as showSkipped } from './chest-show/player';
@@ -69,7 +69,7 @@ import type { Deed, Step } from '../ui/road';
 import { ENDING_SEEN, NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import { reasonForm, reasonLeft } from './paused-reason';
 import { capWords } from './cap-words';
-import { bannerForms, groupForms, tipForms } from './save-group';
+import { groupForms, tipForms } from './save-group';
 import { saveForm as formOfSave } from '../ui/binders/g2/save-forms';
 import type { SaveStands } from '../ui/binders/g2/save-forms';
 import type { RoadScreen, Where } from './roads';
@@ -78,6 +78,8 @@ import { momentData, partsData, restData, stageData } from './hand-moment/data';
 import { asked as handAsked, shown as handShownOf, start as handStart } from './hand-moment/index';
 import type { Player as HandPlayer } from './hand-moment/index';
 import { partsOf } from './hand-moment/parts';
+import { oneOpenAt } from './hand-open';
+import { laysNew } from '../ui/binders/hand-parts';
 import { seenOf } from './hand-moment/seen';
 import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
@@ -97,8 +99,9 @@ import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
 import type { Stages } from './earned-doors';
 import { CLEAR, settlementOf } from './settle';
-import { press as pressNotice } from '../ui/binders/save_notices';
-import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
+import { noticeMoment, press as pressNotice, screens as NOTICE_SCREENS, shownView as noticeShown } from '../ui/binders/save_notices';
+import type { Trouble } from '../ui/binders/save_notices';
+import { bannerBeside, bannerOf, carried, GROUND_OF, laid, NO_GROUND, NOTICE_DEED, RECOVERY_ANSWER, RECOVERY_DEED, RECOVERY_GROUND, SETTINGS_GROUND, unreadOf } from './trouble';
 import { leaveOffer } from './leave-banner';
 import type { Banner } from '../ui/binders/g2/trouble';
 import { SCOPE_MOMENT } from '../ui/save-status-row';
@@ -215,11 +218,12 @@ export interface Core {
   setWindow(spec: WindowSpec): void;
   setTextSize(pct: number): void;
   /**
-   * The player's options that reach the rules (src/sim/contract: PlayerOptions), as they stand: Reduce motion
-   * by the player's word, and by the device where the word is `auto`; Quick Chests. A run started from a screen
+   * The player's options that reach the rules (src/sim/contract: PlayerGiven), as they stand: Reduce motion
+   * by the player's word, and by the device where the word is `auto`; Quick Chests; Card input delay, in seconds,
+   * as its row of the Settings holds it (fault 46, the keeper's row O3146). A run started from a screen
    * is given them in RunStart.options; a change while a run stands goes to the rules as the input `options`.
    */
-  options(): Required<PlayerOptions>;
+  options(): Required<PlayerGiven>;
   setReduceMotion(word: MotionWord): void;
   setQuickChests(on: boolean): void;
   setDeviceReduceMotion(on: boolean): void;
@@ -285,8 +289,19 @@ export interface Core {
    * for the next step where the player's own switch is on, and nothing where it is off.
    */
   focusLost(): void;
-  /** The steering of the devices, on the grid of the contract; sent when it changes. */
+  /**
+   * The steering of the devices, on the grid of the contract; sent when it changes. After Controller lost is
+   * put away no steer is taken until one at rest was told (`steerWaits`).
+   */
   steer(x: number, y: number): void;
+  /**
+   * True from the clearing of Controller lost until a steer at rest is told (game-plan/GAME-PLAN-exact-rules.md
+   * l.193, I5: "Consume that action, flush steering and require neutral then a fresh movement when live"; the
+   * lead's ruling fr7r5 (2), row O3221: every steering device "steer[s] only after that device has been at rest
+   * once since the clearing and moves anew"). While it is true `steer` takes nothing but a rest. The page tells
+   * the rest of devices that are at rest and not the last used (src/app/steer-rest.ts).
+   */
+  steerWaits(): boolean;
   /**
    * The facing side the devices tell (R101, the input `face`: 1 right, -1 left; none takes it away); sent when
    * it changes. Which side is the page's (src/app/inputs/face.ts).
@@ -337,6 +352,37 @@ export interface Core {
   shut(control: string): boolean;
   /** How the save stands (its own word; none without a save): what `shut` answers by, so a screen is composed again when it changes. */
   saveStands(): string | null;
+  /**
+   * The banner that stands here (`banner`) is the storage's in its CHANGED STATE (exact rules l.131, H7; the
+   * lead's ruling sb47 of Dec 11, 2026, the keeper's rows O2851 with O2978): a Retry found the stored profile
+   * changed while this page could not save, and no other page holds it. The page writes nothing over it and
+   * keeps what it holds in memory; the banner says so in one sentence and offers Export code and the return to
+   * the saved profile, and no Retry save (src/ui/binders/save_notices.ts `CHANGED_OFFERS`; laid by
+   * src/ui/save-banner.ts `inChangedState`). False where no banner stands, and once the return was taken.
+   */
+  saveChanged(): boolean;
+  /**
+   * THE BANNER'S DOOR (the lead's ruling sb34 of Dec 10, 2026, 7:11 PM MT, the fork of fault 2b and the words of
+   * fault 1b on Pause; game-plan/GAME-PLAN-systems.md l.576, l.577; game-plan/LEAD-RULINGS.md l.447, BN; LR365;
+   * LR408 with LR490 (2)): the notice of the save that stands on the screen showing, by the name the Title's and
+   * Main's views carry it with (src/ui/binders/g2/trouble.ts, BANNERS), or null where none stands. Its words and
+   * its offers are the notices' own (src/ui/binders/save_notices.ts, SAYS and OFFERS), and a press on an offer
+   * is `act`'s, by the offer's own id, on every screen this door names a banner on.
+   * IT STANDS on every screen that is no live play: every screen of the menus (Main and what it opens, the
+   * screens behind those, the Settings and what they open, a prompt of theirs), Pause and its prompts ("a paused
+   * ride is no live play"), the Settings opened from Pause, the results and a screen opened over them.
+   * IT DOES NOT STAND over a ride that runs, nor on a choice inside a ride (a level-up hand, the treasure show,
+   * a reveal, the fallen prompt: "moments of the ride"), nor in the death moment; nor without a save or while
+   * the save is kept.
+   * PICKS, each undone in `bannerHere` alone (the ruling names none of these): (a) Controller lost says none,
+   * over whatever it stands: its one press clears the interruption and nothing else (exact rules l.193, I5), so
+   * no offer could be pressed there, and the screen under it says the banner again once it is cleared. (b) The
+   * plate of a land that did not load, the plate of a loop that threw and the wait for a land say none: each
+   * takes its own presses and nothing under it. (c) A moment shown from outside (`fixed`) and a stored ride
+   * played back take no press and say none.
+   * How the banner is laid on a screen is the shell's (src/ui): the core says which, and takes the presses.
+   */
+  banner(): Banner | null;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
   /**
@@ -408,6 +454,8 @@ export interface Core {
    * `menu.save.export_done`, "After Export"; GAME-PLAN-settings.md l.68, "Generates and copies the portable
    * account code"), while the Settings still stand on that group. A copy refused shows nothing yet (NOT DONE:
    * what the player sees then is the manager's to say, BUILD-32B 1 (i)).
+   * On the view of a save this build cannot read a copy made is said on the view (the keeper's row O3134;
+   * `answered`, where the rule and its picks are written).
    */
   exported(made: boolean): void;
   /** One call of step() of the rules; false outside a run and after its end. */
@@ -557,6 +605,8 @@ const PRICED: TileState = 'priced';
 const KIND_ID = 'up_';
 /** The save's word for a page that reads only: another page writes the profile (src/app/save/saves.ts, SaveStatus). */
 const ELSEWHERE = 'elsewhere';
+/** The view of a save this build cannot read, by the notices' own folder (src/ui/binders/save_notices.ts; `recoveryView`). */
+const RECOVERY = NOTICE_SCREENS[0];
 /** The Settings' own Export, by its control (GAME-PLAN-text.md `menu.settings.export`; game-plan/SCREENS-menus.md l.577). */
 const SETTINGS_EXPORT = 'menu.settings.export';
 /** The rules' input of a page out of sight, and the reason of its checkpoint (src/sim/contract/inputs.ts; exact-rules l.121, H2). */
@@ -637,7 +687,23 @@ export function createCore(options: CoreOptions): Core {
    * rule 9); the moment after the last of them is the card at rest.
    */
   const REVEAL_MOMENTS = ['transformation.moment_1_s', 'transformation.moment_2_s', 'transformation.moment_3_s'] as const;
-  let menu: ScreenNow = at('title', 'first_ride');
+  /** What the save says of a store this build cannot read, as the notices' trouble; null for every other store and without a save (src/app/trouble.ts, `unreadOf`). */
+  const unreadNow = (): Trouble | null => (saves === null ? null : unreadOf(saves.local()));
+  /**
+   * THE VIEW OF A SAVE THIS BUILD CANNOT READ (game-plan/SCREENS-menus.md l.550: "A save this build cannot read
+   * (too new, or broken) opens a full view before the Title"; game-plan/GAME-PLAN-exact-rules.md l.135, H9; the
+   * keeper's row O3100, floor reader 7's finding): the page that launches on such a store stands on the view
+   * of its trouble, and the Title comes after one of the view's three offers (`recoveryPress`). Null for a
+   * store the page reads, and where this window's family holds no layout of the view: the page then stands on
+   * the Title, under the banner of `troubleNow`.
+   * THE VIEW IS THE PAGE'S THAT HOLDS THE PROFILE (the keeper's row O3130): on a page that reads only it gives
+   * way to the Title before it is shown (`viewSettled`, where the pick is written).
+   */
+  const recoveryView = (): ScreenNow | null => {
+    const trouble = unreadNow(), moment = trouble === null ? null : noticeMoment(trouble, RECOVERY_GROUND);
+    return moment !== null && layoutMoments(lay.family).includes(`${RECOVERY}/${moment}`) ? at(RECOVERY, moment) : null;
+  };
+  let menu: ScreenNow = recoveryView() ?? at('title', 'first_ride');
   let fixed: ScreenNow | null = null;
   /** The way back: the screens left to come to this one, the opener last (game-plan/SCREENS-menus.md l.569, "Parent and Back"). */
   let trail: Stop[] = [];
@@ -720,6 +786,8 @@ export function createCore(options: CoreOptions): Core {
   let lessonBefore: LessonNow | null = null;
   let steering = { x: 0, y: 0 };
   let steerSent = { x: 0, y: 0 };
+  /** Controller lost was put away and no steer at rest has been told since (`Core.steerWaits`; row O3221). */
+  let restOwed = false;
   /** The facing side told by the devices and the one the ride was last sent (R101); none: no side. */
   let facing: 1 | -1 | undefined;
   let faceSent: 1 | -1 | undefined;
@@ -746,7 +814,16 @@ export function createCore(options: CoreOptions): Core {
    * take it. `arm`: the steps the summary drawn by the app's own end still takes no press (rule 7).
    */
   let chestShow: { chestId: number; reveal: boolean; player: ShowPlayer; owed: readonly ShowCue[]; arm: number } | null = null;
-  const showOf = showData();
+  /**
+   * The show's data, with the guard its own end counts read as the rules hold the player's Card input delay for
+   * the ride that stands (fault 46, the keeper's row O3146): made anew only where that number moved.
+   */
+  let showHeld = showData();
+  function showOf(state: State): typeof showHeld {
+    const guardS = optionNumber(state, data, 'cardInputDelayS');
+    if (showHeld.inputDelayS !== guardS) showHeld = showData(guardS);
+    return showHeld;
+  }
   /**
    * The calm frame's fade (rule 10: "The chest stands as the calm open-chest frame, which fades for
    * `chest_reduce_motion_fade_s` into the next decision"): the share of the frame's steps that has gone, by the
@@ -780,9 +857,12 @@ export function createCore(options: CoreOptions): Core {
    * The options as they stand. PICK (game-plan/BALANCE-feel.md l.467, `reduce_motion = auto`, "Reads OS Reduce
    * Motion on frame 1"; the contract's PICK 3 of CONTRACT OPTIONS): on `auto` the app gives what the device says.
    */
-  function optionsNow(): Required<PlayerOptions> {
+  function optionsNow(): Required<PlayerGiven> {
     const word = store.reduceMotionWord();
-    return { reduceMotion: word === 'on' || (word === 'auto' && deviceCalm), quickChests: store.quickChests() };
+    // THE PLAYER'S NUMBER (fault 46, the keeper's row O3146; the lead's sa98): Card input delay as its row of the
+    // Settings holds it, in seconds, beside the two switches: in RunStart.options at the start of a ride, and by
+    // the input `options` at a change inside one (`step`). The rules' guards read it by their `optionNumber`.
+    return { reduceMotion: word === 'on' || (word === 'auto' && deviceCalm), quickChests: store.quickChests(), cardInputDelayS: store.cardInputDelayS() };
   }
 
   /**
@@ -912,6 +992,8 @@ export function createCore(options: CoreOptions): Core {
    * (`RunFacts.handLessonBefore`, said by `handShows`; row O2751).
    */
   let handDue: { handNo: number; op: number; due: LessonNow | null } | null = null;
+  /** The chain of hands that stands: its first hand's number in the ride and its length (`handChains`, row O3228). */
+  let chain: { first: number; length: number } | null = null;
   let handDueBefore: LessonNow | null = null;
   /**
    * After a step: the first hand's lessons (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054;
@@ -1015,7 +1097,8 @@ export function createCore(options: CoreOptions): Core {
    * progress or deleting is disabled there"; "Losing the claim pauses the run and prevents any later change to
    * its shared profile, including a second settlement"). True while a ride of the profile stands on a page
    * whose profile is another page's: its Pause stands, Resume and Restart are dead (`RIDES_ON`), no resume
-   * reaches the rules by any way (`stepRules`), and Leave is its one way out, to Main, with nothing written.
+   * reaches the rules by any way (`stepRules`), and Leave is its one way out, to Main, with nothing written:
+   * AT ONCE, with no prompt asked (`leftAtOnce`; the lead's ruling sb47 of Dec 11, 2026, the keeper's row O2870).
    * So no ride of such a page reaches a result by play, and none says its gold is in the purse.
    * `cutOff`: the ride on hand stood while its profile was another page's. It is not the profile's ride any
    * more, whatever the page's standing later (H6: "After release or takeover reread storage before offering
@@ -1026,6 +1109,15 @@ export function createCore(options: CoreOptions): Core {
   let cutOff = false;
   const rideHeld = (): boolean => sim !== null && ours && !playback && sim.state.run.end === null && (cutOff || readsOnly());
   /**
+   * LEAVE ON THE PAUSE OF A PAGE THAT LOST THE CLAIM (the lead's ruling sb47 of Dec 11, 2026, 1:06 AM MT, the
+   * keeper's row O2870; exact rules l.129, H6): "LEAVE is live and leaves AT ONCE to the read-only Main: no
+   * prompt of End the run, no receipt, no word of gold kept, nothing settled, the ride dropped from this pages
+   * memory as today." Set by the press, where the ride is held (`rideHeld`); the ride is left at the next step
+   * (`stepRules`), as every ride of memory that is dropped is, with the rules told nothing and nothing written.
+   * No prompt opens, so no sound of one is asked.
+   */
+  let leftAtOnce = false;
+  /**
    * The code the Settings' Export hands the page, or null where it hands none. The page that saves, or cannot
    * save: the account as it holds it (exact-rules l.131, H7). A page that reads only: nothing (l.129, H6,
    * "exporting new progress ... is disabled"), save where it holds progress the store lacks. PICK (H7, "offer
@@ -1034,8 +1126,93 @@ export function createCore(options: CoreOptions): Core {
    * progress, which the save keeps as a code (OWED O2531).
    */
   const exportOf = (): string | null => (saves === null ? null : readsOnly() ? saves.temporaryExport() : saves.exportCode());
-  /** The banner of the save as it stands now; none while it saves, and none without a save. */
-  const troubleNow = (): Banner | undefined => (saves === null ? undefined : bannerOf(saves.status()));
+  /**
+   * The view of a save this build cannot read is the way still: it stands, or the Delete it opened does. It
+   * says its trouble itself and carries no banner; neither does the prompt over it (SCREENS-menus.md l.550:
+   * "Playing on puts the banner of rule BN on every menu", so not before). Read off where the page stands: the
+   * view is left by PLAY WITHOUT SAVING and by the Delete's last step alone, each to a Title with no way back.
+   * On a page whose store reads there is no such view: a notice shown there from outside (`openLive`) is a
+   * screen as every other, under the banner that stands. A page that reads only is not on the way either: the
+   * other tab's notice stands for it at once, and the view gives way to the Title (`viewSettled`).
+   */
+  const onView = (): boolean => unreadNow() !== null && (menu.id === RECOVERY || trail.some((left) => left.at.id === RECOVERY));
+  const recovering = (): boolean => onView() && !readsOnly();
+  /**
+   * The banner of the save as it stands now; none while it saves, and none without a save. A page that plays
+   * on beside a store this build cannot read writes nothing over it (H9, l.135: "not auto-replaced"), and the
+   * save's own standing stays `saved` there: its banner is the storage's (src/app/trouble.ts, `bannerBeside`).
+   * PICKS (l.550 names the banner and none of what its offers do there): Retry save asks the save, which
+   * answers that the store is held and writes nothing; Export code, the banner's and the Settings', hands the
+   * account the page plays in memory (l.131, H7: "the in-memory account snapshot"), and what can be read of the
+   * store is the view's own EXPORT CODE at the next launch, for the store is as it was.
+   */
+  const troubleNow = (): Banner | undefined => (saves === null || recovering() ? undefined : unreadNow() !== null ? bannerBeside(saves.status()) : bannerOf(saves.status()));
+  /**
+   * THE STORAGE BANNER'S CHANGED STATE (`Core.saveChanged`): a Retry found the stored profile changed while this
+   * page could not save, and no other page holds it (the save's word, src/app/save/saves.ts `changed`). The
+   * banner is the storage's still; its offers are then Export code and the return (`offerPressed`, `offered`).
+   */
+  const changedNow = (): boolean => saves !== null && saves.changed();
+  /**
+   * LOAD SAVED WAS PRESSED WITH A RIDE ON HAND (`offered`). PICK (the ruling names no ride): the ride, under way
+   * or ended, is of the progress this page held in memory alone, which the return drops (exact rules l.131, H7;
+   * the lead's sb47 (3): "the store read again, this pages temporary progress dropped"). It is left at the next
+   * step, for Main, with nothing of it settled and nothing written, as the ride of a page whose profile came
+   * back by a Take over is (`cutOff`; H6: "never merge two runs").
+   */
+  let returned = false;
+  /**
+   * THE BANNER THAT STANDS ON THE SCREEN SHOWING (`Core.banner`, where the rule and its picks are written): the
+   * trouble of the save on every screen that is no live play, none elsewhere. Read of what the page stands on,
+   * not of a screen's name: a screen added to the menus carries it with no word here.
+   */
+  function bannerHere(): Banner | undefined {
+    // The plates, the wait for a land, a moment shown from outside: each takes its own presses, or none.
+    if (halted || fixed !== null || landAsked || wanted !== null) return undefined;
+    // A screen of the menus, a screen opened over a paused or an ended ride among them.
+    if (sim === null || aside) return troubleNow();
+    // A stored ride played back takes no press.
+    if (playback) return undefined;
+    const run = sim.state.run;
+    // The results; the death moment before them is the ride's still (src/ui/flow.ts, runScreen: the HUD stands).
+    if (run.end !== null) return (ui.deathMomentLeft ?? 0) > 0 ? undefined : troubleNow();
+    // Controller lost: its one press clears it and nothing else (I5).
+    if (ui.controllerLost) return undefined;
+    // Pause and its prompts ("a paused ride is no live play"; LR365: outside the prompt). Every other moment of
+    // a ride is the ride's: live play, a hand, a chest, a reveal, the fallen prompt.
+    return run.pause !== null ? troubleNow() : undefined;
+  }
+  /**
+   * A PRESS ON AN OFFER OF THE BANNER THAT STANDS HERE, on whatever screen it stands (sb34 (1) to (3)): the
+   * notices' own reducer says what the offer asks (src/ui/binders/save_notices.ts, `press`), and the save is
+   * asked (`offered`). Null for every other control, and where no banner stands: the screen's own way takes it.
+   * Take over pressed on the Pause of a page that reads only asks the save and nothing of the ride: the ride on
+   * hand is left at the next step, for Main, with nothing of it written (`cutOff`; sb34 (2)).
+   * While Save and leave is on its way to the store the Leave screen is frozen and takes no press (l.103, G6):
+   * an offer neither.
+   */
+  function offerPressed(control: string): Taken | null {
+    const banner = bannerHere();
+    if (banner === undefined) return null;
+    const ground = sim !== null && !aside ? NO_GROUND : GROUND_OF[menu.id] ?? (menu.id === SETTINGS ? SETTINGS_GROUND : NO_GROUND);
+    const offer = pressNotice(changedNow() ? { trouble: banner, ground, changed: true } : { trouble: banner, ground }, control);
+    if (offer === null) return null;
+    if (parting !== null) return 'none';
+    return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
+  }
+  /**
+   * THE BANNER AS THE SOUND IS TOLD IT (LEAD-RULINGS.md LR408 with LR490 (2): "a save that fails in live play
+   * gives no cue at that moment; the cue, sound and banner together, is given on the first screen after it
+   * where the banner stands"): the banner of the last screen that carried one, held while the trouble stands
+   * on a screen that carries none (so a ride resumed and paused again under the same trouble is not cued
+   * twice), and none once the save is kept again.
+   */
+  let cued: Banner | null = null;
+  function bannerCued(): Banner | null {
+    if (troubleNow() === undefined) cued = null;
+    else cued = bannerHere() ?? cued;
+    return cued;
+  }
   /**
    * Where this page keeps its save, for the Settings' Save status (the keeper's row O2811; game-plan/STORES.md
    * l.932): none on a page with no save. PICK (reading A, the app's builder's of Dec 10, 2026, 3:33 PM MT): the
@@ -1045,7 +1222,7 @@ export function createCore(options: CoreOptions): Core {
   const scopeNow = (): SaveScope | undefined => (saves === null ? undefined : BUILD_SCOPE);
   /** The view of a screen of the road, made of the account, with the banner that stands now on the screens that carry one. */
   function seen(id: string, road: RoadScreen, was: unknown): unknown {
-    const view = road.view(account(), was, where(id));
+    const view = road.view(accountAt(id), was, where(id));
     return GROUND_OF[id] === undefined ? view : laid(view, troubleNow());
   }
   /** The Title's moment: the profile's, and under a banner the one the Title's own reducer names where this window holds its layout. */
@@ -1057,10 +1234,68 @@ export function createCore(options: CoreOptions): Core {
     return under !== null && here.moments.includes(under) ? under : plain;
   }
   /**
+   * THE STORE WAS FOUND UNREAD AT A READING AFTER THE LAUNCH (the keeper's row O3130; exact rules l.135, H9:
+   * "show recovery, if any; offer an export of what can be read, playing in memory, or an explicit reset, the
+   * export first and in focus"): a Take over, or the return to the saved profile, read the store again and it
+   * is one this build cannot read. The view of that trouble is owed, as at a launch: without it the page stood
+   * under the storage banner, whose Export code hands the account in memory, and nothing handed what can be
+   * read until the page was opened again. It stands the next time the menus are shown (`viewSettled`).
+   */
+  let viewOwed = false;
+  function unreadFound(): void { viewOwed = true; }
+  /**
+   * THE VIEW'S ANSWER TO A PRESS ON ITS EXPORT (the keeper's row O3134; the lead's ruling sb59 (2) of Dec 11,
+   * 2026, 8:00 AM MT, which cures pick 2 of row O3100: "the button stays as drawn and the press on EXPORT CODE
+   * is answered in words on the view (the line of menu.save.export_done where a code was made, one new sentence
+   * where nothing reads ...)"): the key of the words the view says, null while it has answered nothing. It is
+   * handed to the view's binder in the screen's view (`Core.view`: the notices' own view, which the binder
+   * shows where it is handed none, and the answer beside it; src/ui/view-answer.ts lays it).
+   * WHERE NOTHING OF THE STORE READS the sentence stands at the press: no code is made (`recoveryPress`).
+   * WHERE A CODE WAS MADE the line stands when the page says the copy was made (`exported`), and not at the
+   * press: "Save code copied." is said of a copy, as on the Settings. A copy refused shows nothing, there as here.
+   * PICKS (the ruling names neither): the answer stands while the view does, over the Delete it opened and back
+   * (the Settings' line stays over the next press too); a copy told while the page stands elsewhere, the Delete
+   * among it, is not said on the view. A view that stands anew has answered nothing (`viewSettled`, `openLive`).
+   */
+  let answered: string | null = null;
+  /**
+   * WHERE THE VIEW STANDS AND WHERE IT GIVES WAY, read whenever the menus are shown (`sync`).
+   * IT GIVES WAY ON A PAGE THAT READS ONLY, at the launch and whenever the profile goes to another page: the
+   * view, or the Delete it opened, is left for the Title with no way back, under the other tab's notice with
+   * its Take over. PICK (exact rules l.129, H6: "Other tabs show `Dusk Knight is open in another tab` ...
+   * deleting is disabled there", against l.135, H9, whose three offers are an export, playing in memory and a
+   * reset; no line says which stands where both hold): H6 stands first, for such a page could take neither
+   * the view's DELETE SAVE nor its playing in memory; the view opens when the profile is this page's
+   * (`unreadFound`). To undo: take the first block of the function out, and `&& !readsOnly()` of `recovering`.
+   * IT STANDS where a reading after the launch owes it (whether the store reads is asked when it stands, by
+   * `recoveryView`) and the menus stand: with no ride on hand and no land waited for or refused (`wanted`: the
+   * ride pressed before the save answered begins, in memory, and the view stands when it is left). A ride on
+   * hand at that reading is left first, as every ride of a page whose profile was read again is (`cutOff`,
+   * `returned`), and the view stands in the place of the Main it is left for. PICK (no line names the screen
+   * the page is on at that reading): whatever menu stood, the view takes its place and takes no Back, as at a
+   * launch; its three offers are the ways on, each of which clears the way back.
+   */
+  function viewSettled(): void {
+    if (onView() && readsOnly()) {
+      trail = [];
+      menuView = undefined;
+      menu = at('title', titleMoment());
+      return;
+    }
+    if (!viewOwed || sim !== null || wanted !== null) return;
+    viewOwed = false;
+    const view = recoveryView();
+    if (view === null) return;
+    answered = null;
+    menuView = undefined;
+    menu = view;
+  }
+  /**
    * The save's standing changes with no press (a write fails or succeeds, another page takes the profile):
    * the view of the Title or of Main showing is made again when the banner it carries is not the one that stands.
    */
   function sync(): void {
+    viewSettled();
     // The Settings' Save group follows the save too (the lead's row sa62 (b)): one of its forms showing outside a
     // paused run gives way to the form composed for how the save stands now. A form with the "copied" tip stays
     // while it is the one composed for the way the save stands, and gives way with its tip when that way changes.
@@ -1093,8 +1328,12 @@ export function createCore(options: CoreOptions): Core {
     endPacksRun();
     // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
     wanted = null; landAsked = false; plate = false;
+    // A ride begun waits for no rest of a ride before it (`Core.steerWaits`).
+    restOwed = false;
     sinceEnd = null;
     cutOff = false;
+    returned = false;
+    leftAtOnce = false;
     riseSteps = null;
     chestLessonStood = false;
     slain = {};
@@ -1104,6 +1343,8 @@ export function createCore(options: CoreOptions): Core {
     handLessons = null;
     handDue = null;
     handDueBefore = null;
+    chain = null;
+    ui.handChain = null;
     sim = taken ?? createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     takenUp = taken !== undefined;
     parting = null;
@@ -1456,13 +1697,15 @@ export function createCore(options: CoreOptions): Core {
   }
   /**
    * THE RIDE THE BUILD CANNOT READ (exact-rules l.135, H9: "a deliberate discard with no invented run value";
-   * SCREENS-menus.md l.578, LR390: its card kept on Main, drawn dark, with its reason and no value). NOT BUILT:
-   * no file of Main composes the dark card, and Main's file of a saved ride shows the ride of its own
-   * composing where it is told a ride and no value of it (src/ui/binders/main_menu.ts `show`): a ride that is
-   * not the player's (SEEN on the built page, Dec 10, 2026). PICK, until the card is composed: the menus are
-   * told no ride (`account`), and the panel with the reason and DISCARD RUN opens at the press that would
-   * replace the ride (l.103, G6: "Any saved-run discard needs that confirmation instead of silently
-   * overwriting"), its way back the screen of that press. Undone by handing `toldRun()` whole in `account`.
+   * SCREENS-menus.md l.578, LR390 with LR490 (15): "keeps its Resume card where it was, drawn dark ...; it can
+   * be pressed ... Opening it shows the panel with `RESUME` dimmed and one reason line under it"; the keeper's
+   * row O2618). MAIN is told it, by the panel's own word as the ride kept (`accountAt`), and composes the dark
+   * card (src/ui/binders/main_menu.ts, `MainView.unread`); the card's press opens the panel with the reason
+   * and DISCARD RUN (`take`). EVERY OTHER SCREEN is told no ride (`account`), a PICK that stands: the Title,
+   * the Loadout and the Refund prompt read any ride kept as one that can be abandoned or that keeps its
+   * upgrades (their owner's word, Dec 11, 2026), and neither holds of a ride with no value to tell; so the
+   * panel opens at the press that would replace the ride (l.103, G6: "Any saved-run discard needs that
+   * confirmation instead of silently overwriting"), its way back the screen of that press.
    */
   const unread = (): boolean => toldRun() === UNREADABLE;
   /**
@@ -1473,12 +1716,14 @@ export function createCore(options: CoreOptions): Core {
     if (saves !== null) {
       // A Title shown as a returning profile's from outside (openScreen, openLive) reads as one that has ridden.
       const own = saves.account();
-      // A ride the build cannot read is told on its panel alone (`unread`): the menus read no ride here.
+      // A ride the build cannot read is told to Main (`accountAt`) and on its panel (`unread`): no ride here.
       const told = toldRun();
       return { ...own, rides: store.hasSave() ? Math.max(own.rides, ONE_RIDE) : own.rides, run: told === UNREADABLE ? null : told };
     }
     return { ...kept, rides: store.hasSave() ? Math.max(kept.rides, store.runsStarted(), ONE_RIDE) : emptyKept().rides, run: null };
   }
+  /** The account as a screen of the road reads it (`seen`): Main's holds the ride the build cannot read, by the panel's word for it (`unread`). */
+  const accountAt = (id: string): Kept => (id === OPENS.main && unread() ? { ...account(), run: UNREADABLE } : account());
   /** Where the road stands, for a screen's row (src/app/roads.ts). */
   function where(id: string): Where {
     const moments = layoutMoments(lay.family).filter((m) => m.startsWith(`${id}/`)).map((m) => m.slice(id.length + 1));
@@ -1671,6 +1916,8 @@ export function createCore(options: CoreOptions): Core {
       const view = seen(to.at.id, road, to.view);
       if (!stand(to.at.id, road, view, to.at.moment)) menuView = view;
     }
+    // O3254: the stop kept the moment of the family the window had when the screen was left.
+    menuFits(true);
     return 'screen';
   }
   /**
@@ -1680,15 +1927,34 @@ export function createCore(options: CoreOptions): Core {
   function offered(deed: Deed): boolean {
     if (saves === null) return false;
     if (deed.type === NOTICE_DEED.retry) {
-      // A Retry that finds the stored profile changed, or another page holding it, makes the page read only on
-      // that profile (fault 3a; src/app/save/saves.ts, `retry`): its settings and keys are then the store's, as
-      // after a Take over.
+      // A Retry that finds another page holding the profile makes the page read only on that profile (fault 3a;
+      // src/app/save/saves.ts, `retry`): its settings and keys are then the store's, as after a Take over. One
+      // that finds the stored profile changed and no page holding it leaves the page as it is, in memory, with
+      // the banner in its changed state (`changedNow`; sb47).
       void saves.retry().then((got) => { if (!got.saved && readsOnly()) profileRead(); });
       return true;
     }
     if (deed.type === NOTICE_DEED.takeOver) {
       // The profile is read again when the claim is this page's: its settings are then the store's.
-      void saves.takeOver().then(() => { profileRead(); });
+      void saves.takeOver().then(() => { profileRead(); unreadFound(); });
+      return true;
+    }
+    if (deed.type === NOTICE_DEED.loadSaved) {
+      // The return to the saved profile, the changed state's alone (l.131, H7; sb47 (3): "The return asks nothing
+      // first"): the store is read again as at a launch, so what this page held in memory alone is dropped, and
+      // its settings and keys are then the store's. A ride on hand is of that memory: left at the next step.
+      if (!changedNow()) return false;
+      returned = sim !== null;
+      void saves.open().then(() => { profileRead(); unreadFound(); });
+      return true;
+    }
+    if (deed.type === NOTICE_DEED.loadSaved) {
+      // The return to the saved profile, the changed state's alone (l.131, H7; sb47 (3): "The return asks nothing
+      // first"): the store is read again as at a launch, so what this page held in memory alone is dropped, and
+      // its settings and keys are then the store's. A ride on hand is of that memory: left at the next step.
+      if (!changedNow()) return false;
+      returned = sim !== null;
+      void saves.open().then(() => { profileRead(); });
       return true;
     }
     if (deed.type === NOTICE_DEED.exportCode) {
@@ -1700,6 +1966,39 @@ export function createCore(options: CoreOptions): Core {
       return true;
     }
     return false;
+  }
+  /**
+   * A PRESS ON THE VIEW OF A SAVE THIS BUILD CANNOT READ (`recoveryView`; exact rules l.186: "`EXPORT CODE`,
+   * `PLAY WITHOUT SAVING` and `DELETE SAVE` are the only ways on, and Back defaults to none of them"): the
+   * notices' own reducer says what an offer asks (src/ui/binders/save_notices.ts, `press`); every other press
+   * does nothing.
+   * EXPORT CODE (H9, l.135: "an export of what can be read"): the save's code of the stored account as far as
+   * it read (src/app/save/saves.ts, `readableExport`), handed to the page as every Export is; the view stays.
+   * Where nothing of the store reads there is no code, and the view says so (`answered`).
+   * PLAY WITHOUT SAVING ("playing in memory"): the Title, with no way back to the view; the page plays the new
+   * account the save holds in memory, under the banner (`troubleNow`), and the store is as it was.
+   * DELETE SAVE ("an explicit reset ... does not wait for an export"): the two-step Delete, the view its way
+   * back; its last step is the Delete's own deed and leads to the Title of a new profile (`done`).
+   */
+  function recoveryPress(control: string): Taken {
+    const trouble = unreadNow();
+    if (saves === null || trouble === null) return 'none';
+    const step = pressNotice({ trouble, ground: RECOVERY_GROUND }, control);
+    if (step === null) return 'none';
+    if (step.kind === 'open') return openTo(step.screen, step.with, true, undefined);
+    if (step.kind !== 'deed') return 'none';
+    if (step.deed.type === RECOVERY_DEED.exportCode) {
+      const code = saves.readableExport();
+      if (code === null) { answered = RECOVERY_ANSWER.none; return 'screen'; }
+      core.onExport?.(code);
+      return 'screen';
+    }
+    if (step.deed.type !== RECOVERY_DEED.playUnsaved) return 'none';
+    // The Title has no way back; its moment is read again wherever it is shown (`beneath`), there under the banner.
+    trail = [];
+    menuView = undefined;
+    menu = at('title', titleMoment());
+    return 'screen';
   }
   /**
    * A STARTER BOUGHT AT THE LOADOUT IS PUT ON AT ONCE; BOUGHT IN THE STORE IT IS NOT (the keeper's row O3000).
@@ -1809,6 +2108,10 @@ export function createCore(options: CoreOptions): Core {
           if (owed === null || readsOnly()) return 'none';
           return present(owed, false);
         }
+        // The dark card's press (SCREENS-menus.md l.578: "Opening it shows the panel with `RESUME` dimmed and one
+        // reason line under it"; O2618): the panel is told the ride by its own word, as at the press that would
+        // replace the ride.
+        if (step.screen === OPENS.resume && unread()) return openTo(step.screen, { run: UNREADABLE }, true, step.view);
         return openTo(step.screen, step.with, true, step.view);
       }
       case 'swap': return openTo(step.screen, step.with, false, step.view);
@@ -1988,6 +2291,66 @@ export function createCore(options: CoreOptions): Core {
     return held.find((m) => m === group) ?? asked.map(kind).find((m) => m !== undefined) ?? kinds[0] ?? null;
   }
 
+  /**
+   * The group of the Settings whose form stands, by the form's own name: a group's moment is `group_<name>`, or
+   * that with the end of a kind of device and, where the build laid the form itself, the build's mark (`KIND`,
+   * `settingsMoment`); every other form of the screen is one of the Save group (over a paused ride, with a dead
+   * row's reason, for how the save stands, for where it is kept: `settingsMoment`, `askReason`, `saveForm`,
+   * `scopeForm`). No name of a group is typed here.
+   */
+  function groupStanding(moment: string): string {
+    if (!moment.startsWith(GROUP)) return SETTINGS_SAVE;
+    const end = Object.values(KIND).flatMap((kind) => [`${kind}${BUILT}`, kind]).find((kind) => moment.endsWith(kind));
+    return end === undefined ? moment : moment.slice(0, -end.length);
+  }
+  /**
+   * THE MENU THAT STANDS IS NAMED AGAIN BY THE FAMILY THE WINDOW HAS NOW (the keeper's row O3254, floor reader
+   * 7's finds; the lead's sa111 (1): "no turn of the phone on any screen or state may end in a throw").
+   * game-plan/rulings/LR515.md l.21 (h): "an open page is laid again in the new family at the same moment and
+   * focus." A menu's moment was chosen among the moments of the family the window had when the screen was stood
+   * on, and a window changed to another family holds no layout of some of them: the Resume panel with a tile's
+   * name open (composed for the sideways phone alone), the Outfitter with a look under a lord picked (one file
+   * on the upright phone, another on every other shape), Remap keys' list, the Settings' Controls group with a
+   * keyboard, and the reason of a dead row over a paused ride. The page then asked the new family for a layout
+   * it has not, and threw (src/app/game.ts `refresh`).
+   * Called where the window is laid (`applyWindow`) and where the way back opens a screen as it was left
+   * (`back`: the stop keeps the moment of the family of its day; `stoodNow`, the view was made and stood on
+   * this very call, and is not made twice).
+   * - A screen of the road: its view is made again and stood on (`stand`), so its own binder names the moment
+   *   among those this family holds, as at every press. Nothing of the view is lost.
+   * - The Settings: a form this family holds stays (the "copied" line, a reason where it is composed); the form
+   *   of a group this family names otherwise is asked again of `settingsMoment`, for the group that stands
+   *   (`groupStanding`). A reason's form this family has not gives way to the paused group, which draws the
+   *   reason in its rows there (LR508.md l.23 (h)).
+   * - THE NET, a PICK (no line of the plan says what stands where a family holds no layout of a moment and the
+   *   screen's binder names no other): the moment the screen opens on, or the first this family holds of the
+   *   screen; for the Settings the first group of the rail. Reached by no walk of today's screens (floor reader
+   *   7's walk 336); it stands so that a moment carried for one family alone tomorrow cannot throw. To undo:
+   *   take the last lines of each leg out.
+   * The focus is the page's (src/app/game.ts: the ring is kept by the control's name where the new form holds it).
+   */
+  function menuFits(stoodNow = false): void {
+    if (menu.moment === null || (sim !== null && !aside)) return;
+    if (menu.id === SETTINGS) {
+      const held = settingsHeld();
+      const group = groupStanding(menu.moment);
+      const now = !menu.moment.startsWith(GROUP) && held.includes(menu.moment) ? menu.moment : settingsMoment(group) ?? (held.includes(menu.moment) ? menu.moment : settingsMoment(SETTINGS_FIRST));
+      if (now !== null && now !== menu.moment) menu = at(SETTINGS, now);
+      return;
+    }
+    const road = roads[menu.id];
+    if (road === undefined) return;
+    if (!stoodNow) {
+      const view = seen(menu.id, road, menuView);
+      if (stand(menu.id, road, view, menu.moment)) return;
+      menuView = view;
+    }
+    const here = where(menu.id).moments;
+    if (here.includes(menu.moment)) return;
+    const net = road.opensOn !== undefined && here.includes(road.opensOn) ? road.opensOn : here[0];
+    if (net !== undefined) menu = at(menu.id, net);
+  }
+
   function send(body: InputBody): Taken { held.push(body); return 'input'; }
 
   function actInRun(control: string, state: State): Taken {
@@ -2055,7 +2418,9 @@ export function createCore(options: CoreOptions): Core {
       // `B`, Back arrow, Android Back) clears the interruption cleanly and returns to the underlying screen
       // without leaking a second Back action into Pause or menus"). The keys' taker sends Escape, the
       // controller's Start and its B here as BACK (src/app/inputs/intents.ts `takeIntent`).
-      if (control === 'run.ctrl.lost_resume' || control === BACK) { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; return 'screen'; }
+      // "REQUIRE NEUTRAL THEN A FRESH MOVEMENT WHEN LIVE" (I5; the lead's ruling fr7r5 (2), row O3221): from here
+      // no steer is taken until one at rest was told (`steer`, `steerWaits`), whichever device tells it.
+      if (control === 'run.ctrl.lost_resume' || control === BACK) { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; restOwed = true; return 'screen'; }
       return 'none';
     }
     if (run.pause !== null) {
@@ -2079,7 +2444,11 @@ export function createCore(options: CoreOptions): Core {
             return 'screen';
           }
           case 'run.pause.restart': sounds.app('panelOpens'); return send({ type: 'prompt', prompt: 'restart', answer: 'ask' });
-          case 'run.pause.leave': sounds.app('panelOpens'); return send({ type: 'prompt', prompt: 'leave', answer: 'ask' });
+          case 'run.pause.leave':
+            // The page that lost the claim asks nothing: it has nothing to save, to end or to keep (`leftAtOnce`).
+            if (rideHeld()) { leftAtOnce = true; return 'screen'; }
+            sounds.app('panelOpens');
+            return send({ type: 'prompt', prompt: 'leave', answer: 'ask' });
           default: return 'none';
         }
       }
@@ -2139,7 +2508,17 @@ export function createCore(options: CoreOptions): Core {
       }
       const card = HAND_CARD.exec(control);
       if (card) {
-        const position = Number(card[1]);
+        let position = Number(card[1]);
+        // ONE OPEN (RULES.md l.87, ruling 10: "A tap on a closed choice opens it; a tap on the open one takes it
+        // (in a pick step: picks it)"; the lead's cm194: for every form that is one open by the count, the
+        // upright phone, the iPad's two halves and the sideways list and pane; his cm192: "the open one is the
+        // whole choice at the right AND the row that wears its rim: a tap on either takes the choice it shows").
+        // The pane is the control after the last card (src/ui/binders/hand-detail.ts `handPane`). On every
+        // other form a card is taken as it was, and a place past the hand answers nothing.
+        const open = openNow(state);
+        if (open !== null && position >= overlay.cards.length) position = open;
+        // A closed choice is opened by a finger's tap alone (`tapped`); acted bare, a card is taken as it was.
+        else if (tapped && open !== null && position !== open) { ui.handOpen = position; return 'screen'; }
         if (position >= overlay.cards.length) return 'none';
         const mode = ui.handMode;
         if (mode === 'hold') { ui.handMode = 'pick'; return send({ type: 'hold', position }); }
@@ -2281,11 +2660,11 @@ export function createCore(options: CoreOptions): Core {
     const show = chestShow;
     if (show === null || show.player.over) return;
     // The part begins on the settings as they stood at its event; one moved holds from the next step (rule 11).
-    const { player, now } = showAsked(show.player.step === 0 ? show.player : showMoved(show.player, showSettings(state)), showOf);
+    const { player, now } = showAsked(show.player.step === 0 ? show.player : showMoved(show.player, showSettings(state)), showOf(state));
     show.player = player;
     for (const cue of now.cues) sounds.signal(cue);
     // The calm frame's fade: the share of its steps gone on this step, and whole on the step it ends.
-    const to = showSchedule(player.ask, showOf).then.shows;
+    const to = showSchedule(player.ask, showOf(state)).then.shows;
     if (now.moment !== null) calmFade = now.moment.name === CALM && to !== 'reveal' ? { share: now.moment.step / now.moment.steps, to } : null;
     else if (now.end !== null && now.end.by === 'skip' && calmFade !== null) calmFade = { ...calmFade, share: FADED };
     if (now.moment !== null) {
@@ -2296,7 +2675,7 @@ export function createCore(options: CoreOptions): Core {
       // length, the place that locks, the chest's count, the steps since the schedule's newest flash (its own
       // list, Show.flashes: none at or before this step, null), the schedule's word of the rays, and whether
       // nothing moves (Reduce Motion as the part holds it). No rule is worked out here: each is the player's word.
-      const lit = showSchedule(player.ask, showOf).flashes.filter((at) => at <= now.step);
+      const lit = showSchedule(player.ask, showOf(state)).flashes.filter((at) => at <= now.step);
       ui.chestShow = {
         part: name, locked: name === 'lock' && place !== null ? place + 1 : name === 'peak' ? player.ask.places : 0, gold,
         step, steps, place: name === 'lock' ? place : null, count: player.ask.places,
@@ -2358,7 +2737,7 @@ export function createCore(options: CoreOptions): Core {
         // Quick Chests is the rules' word at the touch (src/sim/chests/index.ts): the stage the chest opened on says it.
         quickChests: begun === 'none' ? chest.stage !== 'reveal' : settings.quickChests,
       };
-      chestShow = { chestId: chest.chestId, reveal: chest.stage === 'reveal', player: showBegin(opening, showOf), owed: [], arm: 0 };
+      chestShow = { chestId: chest.chestId, reveal: chest.stage === 'reveal', player: showBegin(opening, showOf(state)), owed: [], arm: 0 };
       ui.chestShow = null;
       calmFade = null;
       showAsk(state);
@@ -2412,13 +2791,9 @@ export function createCore(options: CoreOptions): Core {
       const group = SETTINGS_TAB.exec(control)?.[1];
       const moment = group === undefined ? null : settingsMoment(group);
       if (moment !== null) { menu = at(SETTINGS, moment); return 'screen'; }
-      // A banner's offer on a form of the Save group composed under a trouble (Retry save, Export code; Take over) is the
-      // notices' reducer's and is asked of the save, as on the Title and on Main (the lead's row sa62 (b)). Only
-      // an offer of the trouble that stands is answered here: every other control goes on to the refusals below.
+      // A banner's offer (Retry save, Export code; Take over), on the Save group composed for a trouble (the
+      // lead's row sa62 (b)) as on every group, was taken before this (`offerPressed`).
       sync();
-      const banner = aside ? undefined : troubleNow();
-      const offer = banner !== undefined && menu.moment !== null && bannerForms(banner, settingsHeld()).includes(menu.moment) ? pressNotice({ trouble: banner, ground: 'settings' }, control) : null;
-      if (offer !== null) return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
       // A row that opens a screen: Remap keys, Import, Delete, the Credits. Import and Delete take no press over a paused run.
       const opens = SETTINGS_OPENS[control];
       if (opens !== undefined && (aside || readsOnly()) && NOT_IN_RUN.includes(control)) { askReason(control); return 'none'; }
@@ -2449,6 +2824,8 @@ export function createCore(options: CoreOptions): Core {
       const owed = owedOf(runId);
       return owed !== null && owed.ending && ending(runId, aside) ? 'screen' : toMap(owed);
     }
+    // The view of a save this build cannot read takes its three offers, and no Back (`recoveryPress`).
+    if (menu.id === RECOVERY && unreadNow() !== null) return recoveryPress(control);
     const road = roads[menu.id];
     if (road === undefined) return control === BACK ? back() : 'none';
     sync();
@@ -2460,10 +2837,7 @@ export function createCore(options: CoreOptions): Core {
     const cancel = control === BACK ? PROMPT_CANCEL[menu.id] : undefined;
     const cancelled = cancel === undefined ? null : road.press(view, cancel, where(menu.id));
     if (cancelled !== null) return take(road, cancelled, view);
-    // A banner's offer is the notices' reducer's (src/ui/binders/save_notices.ts; the view's own answered null).
-    const ground = GROUND_OF[menu.id], trouble = troubleNow();
-    const offer = ground !== undefined && trouble !== undefined ? pressNotice({ trouble, ground }, control) : null;
-    if (offer !== null) return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
+    // A banner's offer was taken before this (`offerPressed`): no view's own reducer takes one.
     return control === BACK ? back() : 'none';
   }
 
@@ -2472,6 +2846,8 @@ export function createCore(options: CoreOptions): Core {
     const before = lay;
     win = spec;
     lay = keep === undefined ? layoutWindow(win) : layoutWindowAs(win, keep);
+    // O3254: the menu that stands, off a ride or over a paused one, is named again by the family the window has now.
+    if (lay.family !== before.family) menuFits();
     if (sim === null || sim.state.run.end !== null) return;
     held.push(viewInput());
     held.push({ type: 'thaw' });
@@ -2540,6 +2916,10 @@ export function createCore(options: CoreOptions): Core {
       parting = null;
       if (saved) { ours = false; leaveRun(); return false; }
     }
+    // Load saved was pressed over this ride (`returned`): it is dropped, with nothing settled and nothing written.
+    if (returned) { returned = false; ours = false; leaveRun(); return false; }
+    // LEAVE was pressed on the Pause of a page that lost the claim (`leftAtOnce`): to Main, the same way.
+    if (leftAtOnce) { leftAtOnce = false; ours = false; leaveRun(); return false; }
     const state = sim.state;
     // The ride of a page that reads only is marked, and dropped when the profile is this page's again (`cutOff`).
     if (ours && !playback && state.run.end === null) {
@@ -2584,6 +2964,13 @@ export function createCore(options: CoreOptions): Core {
     queued = later;
     // A replay plays its own inputs and no other: what the page gathered is dropped.
     if (playback) { held = []; steering = { ...steerSent }; facing = faceSent; }
+    // THE PAUSE'S CLOSE CLEARS OLD INPUT (game-plan/GAME-PLAN-exact-rules.md l.167, the Back table: "Pause | Same
+    // live ride | Resumes; clears old input"; l.147, I4: Escape, the controller's B, the Back arrow and Android
+    // Back "use the same route"): at the step that carries the Pause's resume to the rules, by whichever road
+    // it was asked (RESUME, the Pause's word, Back: each sends the one input), what was steered and faced
+    // before it is laid at rest, and goes to the rules BEFORE the resume, so the world's first step after the
+    // Pause moves by nothing told before it. What a device holds then, it tells anew at the next picture.
+    else if (state.run.pause !== null && !rideHeld() && held.some((body) => body.type === 'resume')) { steering = { x: 0, y: 0 }; facing = undefined; }
     if ((steering.x !== steerSent.x || steering.y !== steerSent.y) && state.run.end === null) {
       bodies.push({ type: 'steer', x: steering.x, y: steering.y });
       steerSent = { ...steering };
@@ -2609,8 +2996,9 @@ export function createCore(options: CoreOptions): Core {
     // rules as logged input, with the keys that changed. What the rules hold is asked of their one reader.
     if (!playback) {
       const now = optionsNow();
-      const changed: PlayerOptions = {};
+      const changed: PlayerGiven = {};
       for (const name of OPTION_NAMES) if (optionOn(state, data, name) !== now[name]) changed[name] = now[name];
+      for (const name of OPTION_NUMBERS) if (optionNumber(state, data, name) !== now[name]) changed[name] = now[name];
       if (Object.keys(changed).length > 0) bodies.push({ type: 'options', ...changed });
     }
     // The chest's show counts this step (kit/addenda/030): its own end owes the rules the same skip, with no R004.
@@ -2674,15 +3062,26 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) handLessonStep(state);
     if (sim !== null) ruleStep(state, report.events);
     if (sim !== null) handShows(state);
+    if (sim !== null) handOpens(state);
+    if (sim !== null) handChains(state);
     cues.note(state, report.events);
     rowsUnder.note(state, optionsNow().reduceMotion, { lay, textPct: store.textSizePct(), screen: () => runScreen(state, ui) });
     core.onStep?.(state, report.events);
     return true;
   }
 
-  /** The moment's lengths, read once a core from their one reader (src/app/hand-moment/data.ts), where a moment is counted. */
+  /**
+   * The moment's lengths, read once a core from their one reader (src/app/hand-moment/data.ts), where a moment
+   * is counted. The guard among them is the rules' for the ride that stands, the player's Card input delay
+   * (fault 46, the keeper's row O3146): the player's lengths are read anew only where that number moved.
+   */
   let handLengths: { moment: ReturnType<typeof momentData>; parts: ReturnType<typeof partsData>; stage: ReturnType<typeof stageData> } | null = null;
-  const handData = (): NonNullable<typeof handLengths> => (handLengths ??= { moment: momentData(), parts: partsData(), stage: stageData() });
+  function handData(state: State): NonNullable<typeof handLengths> {
+    const guardS = optionNumber(state, data, 'cardInputDelayS');
+    handLengths ??= { moment: momentData(guardS), parts: partsData(), stage: stageData() };
+    if (handLengths.moment.guardS !== guardS) handLengths = { ...handLengths, moment: momentData(guardS) };
+    return handLengths;
+  }
   const sameCard = (card: HandCard): HandCard => card;
 
   /**
@@ -2697,10 +3096,12 @@ export function createCore(options: CoreOptions): Core {
    */
   function handAsks(state: State, bodies: InputBody[]): InputBody[] | null {
     if (!moments) return bodies;
-    const answer = handAsked(handPlayer, { seen: seenOf(state, sameCard, ui.controllerLost), bodies, reduceMotion: optionsNow().reduceMotion, stored: playback }, handData().moment);
+    const answer = handAsked(handPlayer, { seen: seenOf(state, sameCard, ui.controllerLost), bodies, reduceMotion: optionsNow().reduceMotion, stored: playback }, handData(state).moment);
     handPlayer = answer.player;
     if (!answer.hold) return answer.send;
     handShows(state);
+    handOpens(state);
+    handChains(state);
     return null;
   }
 
@@ -2709,6 +3110,17 @@ export function createCore(options: CoreOptions): Core {
    * and the page steps it has rested since. Null: no finger rests.
    */
   let resting: { on: { card: number } | { tool: string }; steps: number; read: boolean; bare: boolean } | null = null;
+  /**
+   * THE VERY NEXT ACT IS A FINGER'S TAP ON A CARD (the lead's cm192 and cm194 on RULES.md l.87, ruling 10; the
+   * scaffold builder's yes of Dec 10, 2026, 9:08 PM MT): set by the lift of a tap that landed on a card
+   * (`handLift`), read by the `card:N` branch of `actInRun`, and spent by the act that follows the lift,
+   * whatever that act is (`act`). So a closed choice is opened only by a finger's tap, the page's road
+   * (`handRest`, `handLift` saying `tap`, `act`); a card acted bare, by a rider or a test, is taken as it always
+   * was. On the page nothing else reaches a closed choice: keys, a controller, a number key and the mouse tell
+   * their focus first, and the focus opens (`handFocus`). A `let` of this closure: no state, in no model handed
+   * out, in no save.
+   */
+  let tapped = false;
   /** The rest is whole: a read, and the fact of its sheet where one is laid (not for the whole choice beside the list, `bare`). */
   function rested(): void {
     if (resting === null) return;
@@ -2731,7 +3143,64 @@ export function createCore(options: CoreOptions): Core {
   /** What a control of the hand is to the detail on demand: a card by its visible position, a tool by its name in the layout; null for any other. */
   function handOn(control: { id: string; name: string }): { card: number } | { tool: string } | null {
     const card = HAND_CARD.exec(control.id);
-    return card !== null ? { card: Number(card[1]) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
+    return card !== null ? { card: paneAs(Number(card[1])) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
+  }
+  /**
+   * THE HAND'S PLACE IN ITS CHAIN (`RunFacts.handChain`; row O3228, the lead's ruling sa107): counted after each
+   * step beside the moment's frame. The rules tell the hand held (`overlay.handNo`, its number in the ride) and
+   * the hands still owed (`xp.handQueue`); the chain's first hand is kept here. A hand whose number lies before
+   * the chain's first begins a chain anew. PICK (the ruling names no growing chain): a level earned while the
+   * chain stands lengthens it, and the hands already shown keep their numbers.
+   */
+  function handChains(state: State): void {
+    const overlay = state.run.overlay;
+    const owed = state.xp.handQueue.length;
+    if (overlay === null || overlay.kind !== 'hand') {
+      // No hand is held: the chain ends once none is owed and the frame lays no hand that went before.
+      if (owed === 0 && (ui.handMoment ?? null) === null) { chain = null; ui.handChain = null; }
+      return;
+    }
+    const at = chain === null ? -1 : overlay.handNo - chain.first;
+    chain = chain === null || at < 0 ? { first: overlay.handNo, length: owed + 1 } : { first: chain.first, length: Math.max(chain.length, at + owed + 1) };
+    ui.handChain = { from: overlay.handNo - chain.first + 1, to: chain.length };
+  }
+  /**
+   * THE OPEN CHOICE OF THE HAND (`RunFacts.handOpen`; RULES.md l.87, ruling 10: "The first choice is open when
+   * the hand arrives ... with a controller or keys, moving the focus opens"). Counted beside the moment's frame,
+   * of the cards the frame lays, as the hand's binder reads them (src/ui/binders/level_up.ts `laid`: through a
+   * choice and a swap's first half the hand before it): the first place wherever those cards are not the cards
+   * it was counted for (a hand arrives, or is dealt anew by a Reroll, a Hold, a Banish or the next of a chain),
+   * so the rim stays on the chosen card while it is taken; null where no cards are laid, and on a shape at a
+   * Text size whose hand is not one open (./hand-open.ts), where the binders lay the file as it is.
+   * PICK (ruling 10 says "when the hand arrives" and names no tool): a hand dealt anew is a hand that arrives.
+   */
+  let openFor: string | null = null;
+  function handOpens(state: State): void {
+    const overlay = state.run.overlay;
+    const moment = ui.handMoment ?? null;
+    const laid = moment !== null && moment.before !== null && !laysNew(moment.parts) ? moment.before : overlay !== null && overlay.kind === 'hand' ? overlay.cards : null;
+    // Counted for the cards and for the form they are laid in: a Text size or a window changed under a hand lays it anew.
+    const now = laid === null || !oneOpenAt(lay.family, store.textSizePct()) ? null : `${lay.family}/${store.textSizePct()}/${JSON.stringify(laid)}`;
+    if (now === openFor) return;
+    openFor = now;
+    ui.handOpen = now === null ? null : 0;
+  }
+  /**
+   * The open choice where a tap on a closed one opens it: the hand of this shape at this Text size is shown one
+   * open (./hand-open.ts `oneOpenAt`: "fixed by the count, never by the hand", read off the carried layouts),
+   * and the open place holds a card; else null, and the hand is taken as it was before the rule.
+   */
+  function openNow(state: State): number | null {
+    const overlay = state.run.overlay;
+    const open = ui.handOpen ?? null;
+    if (overlay === null || overlay.kind !== 'hand' || open === null || open >= overlay.cards.length) return null;
+    return oneOpenAt(lay.family, store.textSizePct()) ? open : null;
+  }
+  /** A place past the hand's cards is the pane's (src/ui/binders/hand-detail.ts `handPane`): the open choice's. */
+  function paneAs(position: number): number {
+    const overlay = sim === null ? null : sim.state.run.overlay;
+    const open = ui.handOpen ?? null;
+    return overlay !== null && overlay.kind === 'hand' && open !== null && position >= overlay.cards.length ? open : position;
   }
   /**
    * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, "wherever a card or a tool has the focus",
@@ -2741,6 +3210,8 @@ export function createCore(options: CoreOptions): Core {
   function handFocus(control: { id: string; name: string } | null): void {
     const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
     if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
+    // Ruling 10: "with a controller or keys, moving the focus opens". The mouse's focus is a focus (rule 4 above).
+    if (on !== null && 'card' in on && (ui.handOpen ?? null) !== null && ui.handOpen !== on.card) ui.handOpen = on.card;
   }
   /** The fact of the prompt's caps stands only while the Banish prompt does (`Core.promptCaps`). */
   function promptCaps(caps: RunUiFacts['promptCaps']): void {
@@ -2795,6 +3266,8 @@ export function createCore(options: CoreOptions): Core {
     if (resting === null) return 'none';
     if (seconds !== undefined) handRested(seconds);
     const read = resting.read;
+    // The lift of a tap on a card: the act that follows is the finger's (`tapped`).
+    tapped = !read && 'card' in resting.on;
     resting = null;
     ui.handDetail = null;
     return read ? 'read' : 'tap';
@@ -2809,7 +3282,7 @@ export function createCore(options: CoreOptions): Core {
   function handShows(state: State): void {
     if (!moments) return;
     const calm = optionsNow().reduceMotion;
-    const lengths = handData();
+    const lengths = handData(state);
     const seen = seenOf(state, sameCard, ui.controllerLost);
     const moment = handShownOf(handPlayer, seen, calm, lengths.moment);
     if (moment === null) { ui.handMoment = null; delete ui.handLessonBefore; return; }
@@ -3173,6 +3646,8 @@ export function createCore(options: CoreOptions): Core {
       trail.push({ at: { ...menu }, view: menuView });
       menu = at(id, moment ?? id);
       menuView = undefined;
+      // A view of a save this build cannot read, shown so, stands anew: it has answered nothing (`answered`).
+      answered = null;
       fixed = null;
     },
     window: () => win,
@@ -3225,10 +3700,17 @@ export function createCore(options: CoreOptions): Core {
     },
     holding: () => waits,
     focusLost,
-    steer(x, y) { steering = { x, y }; },
+    steer(x, y) {
+      // After Controller lost is put away: nothing but a rest is taken, and the rest ends the wait (row O3221).
+      if (restOwed) { if (x !== 0 || y !== 0) return; restOwed = false; }
+      steering = { x, y };
+    },
+    steerWaits: () => restOwed,
     face(side) { facing = side; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
+    saveChanged: () => bannerHere() !== undefined && changedNow(),
+    banner: () => bannerHere() ?? null,
     bindings: () => handed(),
     paste(text) {
       if (halted || fixed !== null || landAsked || wanted !== null || sim !== null || menu.id !== CODE_SCREEN) return false;
@@ -3282,7 +3764,8 @@ export function createCore(options: CoreOptions): Core {
       if (playback && sim !== null) return 'none';
       // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
       acting = control;
-      try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; }
+      // An offer of the banner that stands on this screen is the save's, whatever the screen (`offerPressed`).
+      try { return offerPressed(control) ?? (sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along)); } finally { acting = null; tapped = false; }
     },
     turn(deg) {
       // Where `act`, above, hands a press to a menu's road, and nowhere else: not under the plate of a loop that
@@ -3308,6 +3791,8 @@ export function createCore(options: CoreOptions): Core {
       if (!stand(menu.id, road, view, menu.moment)) menuView = view;
     },
     exported(made) {
+      // On the view of a save this build cannot read the copy of what could be read is said on the view (`answered`).
+      if (made && menu.id === RECOVERY && saves !== null && saves.readableExport() !== null) answered = RECOVERY_ANSWER.made;
       if (!made || menu.id !== SETTINGS || aside) return;
       // The line stands on the Save group as it is shown outside a run: the form composed with the tip for how
       // the save stands (the second screens' helper's forms hold the line of no ride, a banner and the tip
@@ -3333,7 +3818,8 @@ export function createCore(options: CoreOptions): Core {
       // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
       if (waits) { carry = 0; stoodUnder = false; return 0; }
       // The deaf moment is bound in time (the lead's sa90): this picture's time is told before its steps, so the
-      // frame that opens a Pause counts nothing of it. PICK: the length is the hand's own guard, READ of the data.
+      // frame that opens a Pause counts nothing of it. PICK: the length is the hand's own guard, READ of the data:
+      // its start value, never the player's row of the Settings (the lead's sa98: the deaf moment does not follow it).
       deaf.pictured(frameS, data.number('card_input_delay_s'));
       const f = frame(carry, frameS, rules);
       carry = f.carry;
@@ -3391,7 +3877,7 @@ export function createCore(options: CoreOptions): Core {
       return ui;
     },
     fading,
-    view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menuView),
+    view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menu.id === RECOVERY && answered !== null ? { ...noticeShown(), answer: answered } : menuView),
     state: () => (sim === null ? null : sim.state),
     packThings: () => packThings ?? [],
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
@@ -3404,7 +3890,7 @@ export function createCore(options: CoreOptions): Core {
   };
   // A press and a step are told to the sound's map; it reads the screen, the view, the banner and the control's role itself.
   const watch = watchApp(heard, {
-    screen: () => core.screen(), view: () => core.view(), banner: () => troubleNow() ?? null,
+    screen: () => core.screen(), view: () => core.view(), banner: () => bannerCued(),
     role: (on, control) => (options.roleOf !== undefined ? options.roleOf(control) : on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
     // The results of the run that ended, told once a run: the gold its route did not keep, by its line. The things won are not counted here
     // (the results' binder names them from the composed file alone), so none is told: `app.resultsLine won` is not sent yet.

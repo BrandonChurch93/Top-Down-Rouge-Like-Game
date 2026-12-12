@@ -18,9 +18,13 @@
 // WHAT IS HELD HERE, under Node, with no page, on each window of the showcase with a keyboard alone and on
 // each window with touch with a controller alone, on the Main of a player who has cleared every level
 // (./forge-page), for EACH land of the realm:
-//  (1) LEVEL SELECT, the land picked by a Confirm on it, ENTER by a Confirm, the Land view of that land
-//      stands; Back: the World Map stands, the land is still the one picked, and the focus is on it;
-//  (2) one Confirm more leaves that land picked.
+//  (1) LEVEL SELECT, the focus brought to the land by steps, which picks it, a Confirm, the Land view of that
+//      land stands; Back: the World Map stands, the land is still the one picked, and the focus is on it;
+//  (2) one Confirm more opens that land's view again, and no other's.
+// TURNED Dec 11, 2026 by the screens app builder with the cure of the lead's ruling fr7za (a) ("the land in
+// focus is the land picked; Enter, Space or A on an open land opens its Land view ... the ring lies on plaques
+// alone"; tests/app/map-enter-opens-land-in-focus.test.ts): the road here was a Confirm on the land to pick it
+// and a Confirm on ENTER, which the focus no longer comes to; what the file holds of fault 28 is unchanged.
 // The lands, their controls and ENTER are the binder's own (src/ui/binders/world_map.ts). RED TODAY for
 // every land but the first.
 // NOT HELD HERE: where the focus stands as the map first opens from Main; the Land view's own focus as it
@@ -30,7 +34,7 @@ import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { screens as LAND_SCREENS } from '../../src/ui/binders/land_view';
 import { LEVEL_SELECT } from '../../src/ui/binders/main_menu';
-import { ENTER, LANDS, landControl, screens as MAP_SCREENS } from '../../src/ui/binders/world_map';
+import { LANDS, landControl, screens as MAP_SCREENS } from '../../src/ui/binders/world_map';
 import type { MapView } from '../../src/ui/binders/world_map';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { forgePage } from './forge-page';
@@ -46,15 +50,15 @@ describe('Back from the Land view returns to the World Map with the same land fo
     for (const land of LANDS) {
       const at = `${window}, a ${device} alone, the land ${land.code}`;
 
-      it(`${at}: picked, entered, Back: the focus is on that land, and a Confirm leaves it picked`, () => {
+      it(`${at}: picked, entered, Back: the focus is on that land, and a Confirm opens that land again`, () => {
         const p = forgePage(window, device, at, CLEARED);
         const picked = (): number => (p.core.view() as MapView).picked;
         p.press(LEVEL_SELECT);
         expect(MAP_SCREENS, `${at}: the World Map stands`).toContain(p.screen());
-        p.press(landControl(land.code));
+        p.to(landControl(land.code));
         expect(MAP_SCREENS, `${at}: the World Map stays as a land is picked`).toContain(p.screen());
         expect(picked(), `${at}: the land picked`).toBe(land.number);
-        p.press(ENTER);
+        p.confirm();
         expect(LAND_SCREENS, `${at}: the Land view stands`).toContain(p.screen());
         expect((p.core.view() as { land?: string }).land, `${at}: the land the Land view shows`).toBe(land.code);
         p.back();
@@ -62,8 +66,8 @@ describe('Back from the Land view returns to the World Map with the same land fo
         expect(picked(), `${at}: the land picked after Back`).toBe(land.number);
         expect(p.picture(), `${at}: the focus after Back from the Land view`).toBe(landControl(land.code));
         p.confirm();
-        expect(MAP_SCREENS, `${at}: the World Map stays after one Confirm more`).toContain(p.screen());
-        expect(picked(), `${at}: the land picked after one Confirm more`).toBe(land.number);
+        expect(LAND_SCREENS, `${at}: the Land view stands after one Confirm more`).toContain(p.screen());
+        expect((p.core.view() as { land?: string }).land, `${at}: the land the Land view shows after one Confirm more`).toBe(land.code);
       }, TEST_MS);
     }
   }

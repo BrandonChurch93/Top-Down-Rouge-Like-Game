@@ -53,8 +53,13 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * twins of src/ui/carry/settings.json): the hand's 192 hold 576 more, Settings' 378 hold 96 more (the four
  * corner tiles of the field, as the planning's moment each twin is laid from), none with children; no cap is
  * turned.
+ * Counted anew by the data's builder on Dec 11, 2026 with the build's own 18 files of the mouse's two lessons of
+ * the ride on the three touch families (the keeper's row O3191, the lead's ruling sa104 (2); `teach_captions`,
+ * src/ui/carry/teach_captions.json `build.moments`): they hold 48 more (the four corner tiles of the field in
+ * the twelve files of the iPad and the sideways phone, as the keys' lesson of the same windows holds them), none
+ * with children.
  */
-const TURNED = 5083;
+const TURNED = 5131;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

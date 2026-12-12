@@ -1,3 +1,311 @@
+## MAIN e6621f0f (THE SEVENTH) JOINED INTO THE SCREENS' LINE, for the eighth (the lead's sa113, sa114; the prober's road). Dec 11, 2026, 9:47 PM MT (clock read)
+
+Line agent/screens-join-8, a NEW line made at a803778267648e3420e9d54b6576e6dfa2313aba (the block under this one, handed in at 9:13 PM and taken, unchanged under it). ONE merge of the full sha e6621f0fdf6f2c4562263d43346b18fddb1ead77: aaa15524401ec64c3adc09dbc720a39c1ce37b43, tree 6b98df0715fd541ece53871cf94251c437fbc5b0. No rebase, no forced push, no merge made at GitHub. Over it stands this report alone; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED against my line (MEASURED: src/data of the joined tree equals src/data of a8037782 file for file, 819 strings, set hash 469877f59f86); against main it moves by one string, menu.save.export_none (818 there). THE STORED RIDES: NOT MOVED against my line. No line of src written by a hand in this block: the merge and its fourteen settlements alone.
+
+### 1. The fourteen clashing names, each by its owner's word
+Merge exit 1 with the same fourteen names the trial join named (diffed). Each of git's stages was read against my scratch sides before laying (ids equal).
+- src/app/core.ts (9 clashes), src/app/game.ts (1), tests/app/helpers.ts (1), mine: OUR SIDE in every clash, git's own join elsewhere. MEASURED by listing each line main added over the base that the result lacks: 7 in core.ts, 1 in helpers.ts, 0 in game.ts, each the older form of a line our side holds later. The five save's places of core.ts by the scaffold builder's word of 9:19 PM.
+- src/app/trouble.ts, tests/app/unread-save-road.test.ts: our side whole (scaffold, 9:19 PM). work/reports/scaffold_builder.md: our side in the clash (it holds every block of main's).
+- the two bombardier tests of tests/sim/boss: main's side whole (boss builder, 9:06 PM; ids 67f008dd, 42fe0d8e).
+- work/reports/cards_chests_builder.md: main's block, one empty line, our block (cards builder, 9:06 PM; id 63d77e4d, the one he named).
+- tests/tools/skips.list.ts: main's side in both clashes, git's join elsewhere (tools builder, 9:09 PM).
+- pipeline/README.md, pipeline/words.picks.tsv: OUR side in the clash, main's lines and the paragraph and row of menu.save.export_none (data builder, 9:26 PM; my first reading of 9:05 PM, main's side whole, was WRONG and was corrected to him before his word). work/reports/pipeline_builder.md: all three blocks kept, 8:39 AM where it stood, 5:58 AM over 4:52 AM.
+- src/data/MANIFEST.json: no line by hand. Our side laid to settle, then `node pipeline/data.mjs` ("Dusk Knight data: OK", exit 0): the run wrote the same bytes. `--check`: OK, exit 0.
+ONE THING DONE BY HAND AND SAID TO THE PROBER: data.mjs wants references/kit/kit_parts.json, which my seat's list does not hold; I wrote the index's blob b4449fe1 (the same on both sides) to its path for the two runs and took it away after. His word of 9:36 PM: it moved nothing; next time it is asked of him first and made by git.
+
+### 2. MEASURED on aaa15524, each run alone, niced
+- `npx tsc --noEmit`: exit 0, 0 lines.
+- `node tools/skips.mjs --check`: PASS, 168 rows. tests/tools/skips.test.ts: 14 of 14.
+- `node src/ui/layout-names.mjs --check`: PASS.
+- The save's tests (the scaffold builder's terms): tests/app/unread-save-road.test.ts 33 of 33; the other four tests/app/unread-save-*.test.ts 44 of 44; tests/app/save/ 11 files, 279 of 279.
+- My five files of O3254 (floor reader 7's four and tests/app/back-after-window-changed-has-a-layout.test.ts): 77 of 77.
+- `npm run build`: exit 0. `node tests/app/layouts-map-check.mjs`: ALL PASS. `npm run hostcheck -- --no-build`: PASS.
+- The nine page checks on the built page, each exit 0: menu-turn 22 PASS; boot-mark PASS; window-throw ALL PASS; hand-page PASS; hidden-page ALL PASS; old-steer ALL PASS; page-check live, taken, refused: all passed.
+
+### 3. NOT RUN FOR THE TREE (red on my seat for a file my seat does not hold; UNKNOWN on a whole tree; asked of the prober)
+`node --test pipeline/tests/`: 471 of 476. The five:
+- pipeline/tests/addenda.test.mjs l.196 (data.mjs --check prints the line of every setting set anew), pipeline/tests/data.test.mjs (the whole file), pipeline/tests/extras.test.mjs l.304 (field number sizes): each wanted references/kit/kit_parts.json.
+- pipeline/tests/m3.test.mjs l.17, check_settings.py: wanted references/drafts/round-3/Rouge lite Game - Round 3 LA1 - 1672x941.jpg by git show, refused under the flag. The same test, check_feel.py: ended with 1, its print empty; the path it wanted is UNKNOWN.
+`npx vitest run tests/data`: 147 files of 150, 921 of 923 tests. The three files:
+- tests/data/weapon-mark-colour-in-play.test.ts: wanted assets-src/fx-bell/pieces/bolt.png.
+- tests/data/mutation-pictures.test.ts: did not load, the mutations' recipe read as null (l.46); the path it wanted is UNKNOWN.
+- tests/data/limits.test.ts: counts the file above as not loaded.
+
+### 4. NOT RUN
+The whole npm test. The quick list. The set of 262 files I rode on 5f23f623: begun on this head and STOPPED by me to lay this record (no file is edited under a run); it is ridden again alone after the hand-in and its count follows in a block of its own. The known reds of my line are unchanged in cause and not ridden here: the stored rides' five files and the kit's two.
+
+### 5. What this head holds that main does not, beside my own work (MEASURED by ancestry)
+- The scaffold builder's 3a73378a (the save's banner and the export where nothing reads). His d36fe73aca0c0b0d6ab09613c968a8e58572b34a (O3130's second finding, one line of src/app/save/saves.ts and a test, two commits over 3a73378a) is NOT under this head; a trial join of it onto aaa15524 clashes nowhere (tree b3dead83). Not joined here: the save's file is his and the rides above were finished.
+- The cards builder's head of O3146, 54b4135f9338338a3ae2a65617644ef7a534747d, WHOLE (five commits, 13 paths, the contract's 417aa01f among them): a head the lead holds. It came under my line with the deaf moment's work and rides with it unless the lead says otherwise.
+- The cards builder's c722a735 (O2925), merged at 5ed8cb02 and handed in in 224cd380.
+
+### 6. Read for the lead, not run by me
+- The scaffold builder's gold cards, f9bf47af8c80fe0f50110d7361d52c1ff78784b6 (O3243, O3246): READ line for line, found right.
+- The scene builder's pulse of the lane's chevrons, ebefb26a5b5e4f1ede0b6bd5d420e0f3257c357c, with the kit's KIT 169 e96cdfc5483841e9215455f012741f1d62d5180f (O1371): READ, found right; ui_kit.let_go is red by its nature until the two lie together; the two together NOT RUN.
+- The scene builder's box of the run's clock, c5348b6107f1ae5b7fe68f8f41a4af14585486ef (O2577; src/app/world.ts 38 lines in, src/app/game.ts the import and one call, tests/app/clock-box-handed.test.ts): READ, found right. His three picks stand marked in world.ts.
+
+### 7. Picks
+None new. For the helper G3, who joins this head into his line: my yes of 9:41 PM to his two settlements (core.ts l.71, his capWords line then my save-group line; level_up.ts, layOneOpen first, then his bindDeviceCaps).
+
+## A PHONE TURNED ON A MENU NO LONGER STOPS THE GAME (the keeper's row O3254, the lead's sa111 (1)). Dec 11, 2026, 9:13 PM MT (clock read)
+
+Line agent/screens-o3254, over 6dc74c7b1b8566091e0bdb59819c603d0fb6d627 (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 5f23f6235f0c3e5465a5b503b005298f902d193b; over it stands this report alone; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED. THE STORED RIDES: NOT MOVED. src/ui/layouts, kit_parts.json, styles.json, assets-src/ui-kit: NOT CHANGED. One file of src moved: src/app/core.ts, 64 lines more, none taken out.
+
+### 1. What a player met, and meets now
+- BEFORE (MEASURED on the built page of 7e413377, this line without the cure): on a phone, the Outfitter with an armour under a lord picked, turned either way: the plate THE GAME STOPPED, "The game hit a fault and stopped.", BACK TO TITLE. The Resume panel on the sideways phone with a tile's name open, turned upright: the same plate. The page said: The screen "outfitter/locked_look_lord" has no layout for sideways_phone at 100% (and "resume_panel/tile_name" ... for upright_phone).
+- NOW (MEASURED on the built page of this head): the Outfitter stands turned, the same armour picked, its lock line told, and stands again turned back. The Resume panel stands turned upright, the tile's name under its tile as the upright panel tells it, and stands again turned back.
+- THE STILLS, 12 of each build, in no commit: /tmp/t60/o3254/stills-before and /tmp/t60/o3254/stills-after on this seat (<window>-<case>-<before|turned|back>.jpg). The pair on the built page of PLAIN MAIN c8fa7029 was run by the prober on his seat with this head's script (section 3), since main is not under this line.
+
+### 2. The reds first, and the cure
+- f9ef8c19: floor reader 7's four heads joined (e6e93be1, af67a3c4, ba95d42a, e449c827; they stand over 9fa3fcf9). MEASURED on this tip before the cure: 14 failed, 44 passed of 58.
+- 40b1e056: one red of mine, tests/app/back-after-window-changed-has-a-layout.test.ts (the window changes while another screen stands over the menu, then Back): 4 failed, 3 passed of 7. Found beside it: Remap keys' list lacked a layout the same way.
+- 9b18266d, THE CURE, src/app/core.ts alone: `menuFits`. When the window's family changes (`applyWindow`), and when Back opens a screen as it was left (`back`), the menu that stands is named again by the family the window has now. A screen of the road has its view made again and stood on, so its own binder names the moment, as at every press. The Settings ask `settingsMoment` again for the group that stands (`groupStanding`). No layout was composed: the data's builder measured that every moment has its form in the other family already (his mail of 8:30 PM).
+- 5f23f623: the page check tests/app/menu-turn-page-check.mjs (both phones, the two places, turned and turned back; stills by an argument).
+
+### 3. Measures, all on 5f23f6235f0c3e5465a5b503b005298f902d193b (the gate's start and end sha the same, the tree clean at both)
+- floor reader 7's four files and mine: 65 of 65 (MEASURED alone before the gate, and inside the set).
+- tsc --noEmit exit 0. npm run build exit 0. hostcheck PASS. skips PASS. layout-names --check PASS. layouts-map-check ALL PASS.
+- The set of 262 files (the map cut's 203, the two of O3191, the five of this row, and every file of tests/app and tests/ui that names setWindow, back() or setAttached; tests/app/level-up-show.test.ts left out as in the quick list): 260 passed, 2 failed; 4,638 tests passed, 12 failed, 10 skipped. The two: tests/ui/words-made.test.ts and tests/ui/ride-list.test.ts, the stored rides' one cause, as on every head of this line.
+- Page checks, each alone: menu-turn (22 PASS), boot-mark, window-throw, hand, hidden, old-steer, page-check live, taken, refused: every one exit 0, no FAIL line.
+- THE SAME SCRIPT OVER THE BUILT PAGE OF PLAIN MAIN c8fa7029, run once by the prober on his seat (his mail of 8:42 PM, MEASURED by him): exit 1, 12 lines PASS, 9 FAIL; the page throws "has no layout" at the turn of the Outfitter either way and of the Resume panel with a tile's name open; the upright panel with no tile pressed turns whole. His eight stills and the log went to the lead.
+- The kit's two reds named in the block under this one: not run again here; no file of the kit moved.
+
+### 4. Picks
+- THE NET of `menuFits`: where a family holds no layout of the moment and the screen's binder names no other, the moment the screen opens on stands, or the first this family holds; for the Settings the first group of the rail. Reached by no walk of today's screens; it stands against a moment carried for one family alone tomorrow. To undo: the last lines of each leg.
+- A tip's or a reason's form that the new family has not gives way to the screen's plain form there: the tile's name of the Resume panel closes on the upright phone (which tells the names under the tiles) and is not opened again by the turn back; a dead row's reason over a paused ride gives way to the paused group, which draws the reason in its rows.
+- The focus is left to the page, as before: the ring is kept by the control's name where the new form holds it.
+
+### 5. Not measured, not run
+- The whole npm test and the quick list: NOT RUN. A real phone turned in the hand: not seen by me; the turn is the browser's window made as wide as it was high. The stills show the plinth of the Outfitter without the knight and the looks' tiles without pictures, before and after alike; why is UNKNOWN to me and not judged here. In the page check the ride paused by itself on both phones before Pause was pressed (the trail: teach_captions, then pause); why is UNKNOWN (a window out of focus pauses, by READ); the check takes the Pause as it stands.
+
+## THE MOUSE'S LESSON ON THE IPAD AND BOTH PHONES IS CARRIED (the keeper's row O3191, the lead's ruling sa104 (2)). Dec 11, 2026, 8:14 PM MT (clock read)
+
+Line agent/screens-o3191, over ffffbe9c6d5042e7c46cd6e9cf630320792ce862 (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 7e4133778d49d406a427329fe106fbd63708c470; over it stands this report alone; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED. THE STORED RIDES: NOT MOVED. src/ui/layouts: 18 CARRIED FILES NEW (3,723 to 3,741). assets-src/ui-kit: ONE FILE MADE ANEW BY ITS TOOL (owed/ICONS-OWED.md). kit_parts.json, styles.json: NOT CHANGED. No line of src/app and no line of the composer moved.
+
+### 1. What was laid
+- THE RED FIRST, 947c5de9: floor reader 7's 8db0a3f1 joined (it stands over 9fa3fcf9). MEASURED on this tip before the lay: tests/app/mouse-steered-first-ride-shows-its-lesson.test.ts 18 failed, 16 passed of 34.
+- THE LAY, 7e413377: the data builder's fd1a1524b700641f3820dcfc1eba5881f4dca4e6, BY BYTES and not by a merge (his head stands over main c8fa7029, which is not under this line). 40 files are the same blob as on his head (MEASURED, each id compared): the 18 files of src/ui/layouts/teach_captions (teach_ride_mouse_hold_not_approved and teach_ride_mouse_point_not_approved, on the iPad and both phones, Text 100, 125, 150) with their 18 of pipeline/compose/layouts; src/ui/carry/teach_captions.json; pipeline/compose/README.md and moments/teach_captions.py; tests/ui/mouse-lesson-touch-carried.test.ts.
+- MADE ANEW ON THIS LINE BY THEIR OWN TOOLS, because this line's counts are not main's: src/ui/layout-names.json (`node src/ui/layout-names.mjs`: 1 written, 47 tables as they stood: a file more of a moment already listed changes the list alone); parts/SCREENS.md (its test with PARTS_SCREENS_WRITE=1: 3,723 to 3,741 carried files, teach_captions 99 to 117); assets-src/ui-kit/owed/ICONS-OWED.md (make.py; `--check` said stale before, whole after).
+- tests/ui/turned-pieces.test.ts (the second helper's count, the data builder's turn of it): his note laid, and his 48 more written over this line's count, as the sum it is.
+- A WORKING LOOK: the 18 files carry the build's mark "not approved". His pick stands as his: the mouse read as the keys on a touch window.
+
+### 2. Measures, all on 7e413377 (the gate's start and end sha the same, the tree clean at both)
+- floor reader 7's file 34 of 34; mouse-lesson-touch-carried, turned-pieces, layout-names: passed (the four together 106 of 106).
+- tsc --noEmit exit 0. npm run build exit 0. hostcheck PASS. skips PASS. layout-names --check PASS. layouts-map-check ALL PASS (47 maps).
+- The set of 205 files (the map cut's 203 and the two new): 203 passed, 2 failed, 3,318 tests passed, 12 failed: tests/ui/words-made.test.ts and tests/ui/ride-list.test.ts, the stored rides' one cause, as on every head of this line.
+- Page checks, each alone: boot-mark, hand, hidden, old-steer, page-check live, taken, refused: every one exit 0, no FAIL line.
+- FOR THE DATA'S BUILDER, the kit's files he named: tests/world/kit/ui_kit.trim.test.ts 11 passed; ui_kit.hands.test.ts 7 passed, 1 skipped; ui_kit.owed.test.ts 3 passed; parts-screens 6 passed.
+- TWO REDS OF THE KIT, NOT OF THIS LAY, MEASURED THE SAME ON ffffbe9c (checked out, run, and this branch checked out again): tests/world/kit/ui_kit.test.ts 1 failed of 29 ("register.json, pack.json are not what the sources give now"), and `node pipeline/art/ui_kit.trim.mjs --check` exit 1, one FAULT: kit/slot.hud.final.png drawn at 2.4236 times its cut in pause/pause_key_caps_computer_t150. Their cause is the Pause with key caps carried on this line earlier (O3043) with no rev of the kit after it; the mouse's 18 files add no fault to it. Named to the kit's builder; his to cure.
+
+### 3. Picks
+- The lay by bytes with the three counted files made anew here, in the place of his three files as they stand on main.
+
+### 4. Not measured, not run
+- The whole npm test and the quick list: NOT RUN. No sheet of what a player sees is made yet (it comes with the stills of O3254, on the built page). The lesson on a real iPad or phone with a mouse: not seen by me.
+
+## THE LAYOUTS' MAP NO LONGER GROWS BY THE FILE (the lead's order sa105). Dec 11, 2026, 7:37 PM MT (clock read)
+
+Line agent/screens-map-cut, over e5c74b9f8f6055525c1cac80084a1d06f14eccd6 (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is feff28e74fbee853196340d579c82604fb431534; over it stands this report alone; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED. THE STORED RIDES: NOT MOVED. src/ui/layouts (the carried files), kit_parts.json, styles.json, assets-src/ui-kit: NOT CHANGED. (MEASURED: `git diff --name-status e5c74b9f feff28e7` names src/ui/layouts.ts changed; src/ui/layout-names.mjs, src/ui/layout-names.json and 47 files of src/ui/layout-maps new; tests/ui/layout-names.test.ts and tests/app/layouts-map-check.mjs new; no other.)
+
+### 1. The cut
+- THE FAULT, MEASURED on the build of 0fddf786: the script `layouts`, which the page's first lines ask for, was 770,857 B of the 1,000,000 B a script may be. It held one table of every carried file, a line a file with the file's script in it: 3,723 files, 546 layouts' scripts.
+- NOW, MEASURED on the build of feff28e7: the script `layouts` is 14,894 B and names no layout's script. The names lie in a short list, a MOMENT a line and not a file a line (src/ui/layout-names.json, 15,374 B as written; it rides in one script of lists, which the build prints 13.35 kB larger). Each screen has a table of its own (src/ui/layout-maps/map_<screen>.ts, 47 of them; built, 775,700 B together, the largest 72,691 B), asked of the site when a file of that screen is first asked for, and in no script of the page's first list.
+- A file more of a moment already carried changes one mark of one line of the list; a new moment adds one line; a new screen adds one table.
+- BOTH ARE MADE BY THEIR TOOL, never by hand: `node src/ui/layout-names.mjs` writes them from the tree; `--check` writes nothing and says what differs. tests/ui/layout-names.test.ts holds the code's answers, the list and the tables against the tree itself, and names the tool where they differ. AFTER EVERY CARRY THE TOOL IS RUN; the carrier (src/ui/carry-layouts.mjs, the data's builder's) does not call it yet.
+- FOR THE CALLERS (the order's question): hasLayout, layoutMoments, layoutsOf and layoutPathsOf are UNCHANGED: asked without a wait as before, the same answers (held against the tree, family by family and size by size), the same lists made once. No caller was touched. loadLayout and loadLayoutPath: a screen's FIRST file now comes after its table, one ask of the site more a screen, once; what they hand back and what they throw for a file that is not there are as before.
+- Clauses 1 to 5 of tests/page/boot-mark-scripts.test.ts hold on this head (9 of 9; my line's file has no clause 6: main's was not read).
+- Red first: ddab9602 (tests/ui/layout-names.test.ts 4 failed, 6 passed of 10; tests/app/layouts-map-check.mjs 4 FAILED of 4 on the build of 0fddf786). Cut: feff28e7.
+
+### 2. PICKS (each the easiest to undo)
+- THE CUT BY SCREEN (47 tables), not by screen, family and Text size (546): the first lines then hold no table at all, and a new file never touches them. Its cost is the one ask more.
+- The names as a list of marks (`x` there, `-` not) under the tree's own tails, in a .json file so that it lies in a script of lists and the map's script still asks nothing of the game's (clause 3).
+- The tables' files are named `map_<screen>` so that no built script of a table can bear the name of another script (a screen named as a folder of code is).
+- The tool stands in src/ui beside the carrier, and a test, not the build, says when it must be run.
+
+### 3. MEASURED (my seat, each alone, niced; 7:08 to 7:35 PM MT, on feff28e7, start and end sha equal, tree clean)
+- `npx tsc --noEmit` exit 0. `npm run build` exit 0. `npm run hostcheck -- --no-build` PASS. The skips' check PASS.
+- On that build, each exit 0 and no FAIL line: layouts-map-check ALL PASS 4 of 4; tests/page/boot-mark-check.mjs 59 PASS (the Title stands in each of the four windows; its NOTE: beyond the build's list came 108.6 to 117.4 in 100 of what the build foresaw, NOT COMPARED with a build before the cut); hand-page-check 13; hidden-page-check 12; old-steer-page-check 3 of 3; the whole page check live 88, taken 36, refused 33.
+- tests/page/boot-mark-scripts.test.ts (the game's own build): 9 of 9.
+- A SET OF 203 FILES (every fifth file of tests/ui and tests/app by name, the 87 near files of the block under this one, the files that read the names' table): 201 passed; 3,275 tests passed, 10 skipped.
+- NOT RUN on this head: the quick list; the whole `npm test`; the other four fifths of tests/ui and tests/app; the page checks not named above.
+- NOT MEASURED: the time of a screen's first show on a slow line (one ask more).
+
+### 4. The reds
+- IN THE SET, TWO FILES, 12 tests: tests/ui/words-made.test.ts (6 of 6) and tests/ui/ride-list.test.ts (6 of 30), each "is of this tree's data": two of the FIVE INHERITED files of the stored rides' one cause (sa109: red until the round of movers). The other three (tests/app/small-bar-ride.test.ts, hand-pictures-played, tests/scenes/level/sliver-ride.test.ts) not run here.
+- No other red known. No expected fail added.
+
+### 5. For the join and for others
+- AT A JOIN WITH MAIN, and when a carry is laid (O3191's 18 files are next): `node src/ui/layout-names.mjs`, then the test.
+- NOT MINE, said to their owners: pipeline/art/boot-list.mjs still words the script `layouts` as "the map of every layout to its script" and foresees no table beyond the list; src/packs/layouts.ts holds a table of its own kind.
+
+## NO OLD INPUT MOVES THE KNIGHT (the Pause's close, exact rules l.167; Controller lost, I5 and row O3221; a steer no device holds). Dec 11, 2026, 6:58 PM MT (clock read)
+
+Line agent/screens-pause-close, over a34b1496737fd0cbff7f52f1214832d851827c1d (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 0fddf786572f282aef49c6d621e5137eae5eb247; over it stand the mended page check (8711e0df, one .mjs file) and this report; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED by this piece. THE STORED RIDES: NOT MOVED. src/ui/layouts, kit_parts.json, styles.json, assets-src/ui-kit: NOT CHANGED. (MEASURED: `git diff --name-only a34b1496 8711e0df` names src/app/core.ts, src/app/game.ts, src/app/steer-rest.ts and five files of tests/app; no other.)
+
+### 1. What a player meets
+- A FAULT OF THE FIRST TEN MINUTES, FOUND HERE AND MEASURED ON THE BUILT PAGE of 2128613f (keys and mouse, the wide screen): a Move key held, the mouse clicked on the field, the key lifted: THE KNIGHT RIDES ON by himself (4.303 of the world in the check's stretch after the lift, 4.8 under the held key). The cause: the click made the mouse the device in hand, and the page then told the rules no rest for the key that was lifted. NOW: 0 after the lift (MEASURED on the build of 0fddf786).
+- THE PAUSE'S CLOSE (exact rules l.167, floor reader 3's test): a steer and a facing told before or under the Pause no longer move or turn the knight after RESUME. NOW: at the step that carries the resume the app lays steering and facing at rest first.
+- CONTROLLER LOST PUT AWAY (I5, row O3221, floor reader 7's two files): a stick leaning since before the loss, a Move key kept down, a thumb left on the fixed stick, the steering mouse left where it pointed: none moves the knight until it has been at rest once and moved anew. On the built page before: a Move key whose own press put the prompt away carried the knight 4.795; NOW 0, and 2.8 once lifted and pressed anew.
+- No sheet: nothing drawn changes.
+- How: src/app/steer-rest.ts (new; `atRest`, `SteerRest`); src/app/core.ts (a rest owed from the clearing of Controller lost: `steer()` takes only a rest while it waits, `Core.steerWaits()`; begun anew at a ride's start; the Pause's close); src/app/game.ts (every telling of a steer goes through one door, `steerTo`; at a picture's end, if no device of the page holds a steer and the page told the last one, a rest is told).
+- Red first: c940274b (floor reader 7's head eaf5b74f merged, his two files; floor reader 3's file of ee718591 by its bytes, his head standing over main c8fa7029; my tests/app/steer-rest.test.ts and tests/app/old-steer-page-check.mjs). MEASURED on it: 39 failed, 35 passed of 74 in the three readers' files (my fourth did not load, its module not yet written); the page check 2 FAILED of 3 on the build of 2128613f.
+
+### 2. PICKS (each the easiest to undo)
+- A device still held when the Pause closes tells its steer anew at the next picture; no rest is asked after a Pause (floor reader 3's control asks that a new steer after the close moves at once). The rules' l.167 is read as: nothing told BEFORE the close stands after it.
+- The facing side is cleared at the Pause's close with the steer (floor reader 3's reading).
+- After Controller lost the mouse that steers by pointing counts as at rest only when its pointer stands on the knight (floor reader 7's test's reading). The other reading, that the pointer's first move is the fresh movement, is one line of `steerAll`.
+- A ride begun anew waits for no rest.
+- A screen opened over the ride (a hand, a chest, the Pause) ends the wait, since every device tells a rest under it.
+- A steer that no device of the page told (a driver's own `g.core.steer`, as tests/app/page-check.mjs uses) is left standing: the rest rule speaks only after a telling of the page's own.
+- tests/app/inputs.test.ts l.227 to l.230 not turned: the controller's reader still returns the lean it reads; the core refuses it. The comment at src/app/inputs/gamepad.ts l.317 to l.319 stands as written.
+
+### 3. MEASURED (my seat, each alone, niced; 6:17 to 7:00 PM MT)
+- ON THE HEAD 8711e0df: `npx tsc --noEmit` exit 0; the four files of this piece 64 of 64.
+- ON THE CODE HEAD 0fddf786: the near set, 89 files (68 of tests/app, among them the Pause's, Controller lost's, the inputs' and the ride's; 8 of tests/capture, 2 of tests/bots, 3 of tests/sim/integration, 1 of tests/scenes, 6 of tests/ui; with tests/ui/patience.test.ts, 5 of 5, and tests/tools/skips.test.ts, 14 of 14): 89 passed; 1,757 tests passed, 10 skipped. `npm run build` exit 0; `npm run hostcheck -- --no-build` PASS. On that build, each exit 0 and no FAIL line: old-steer-page-check ALL PASS 3 of 3 at the first try (with the check of 8711e0df); stick-anew-check 19 PASS; hidden-page-check 12; hand-page-check 13; ride-press-drawn-check 13; pointer-ride-check 50; the whole page check live 88, taken 36, refused 33; the skips' check PASS.
+- modifier-keys-page-check: IN THE GATE 1 FAILED of 21 (wide, case 5: the ride's first hand stood open when the bare Escape was pressed, so no Pause turned); RUN AGAIN ALONE on the same build: ALL PASS, 21 of 21. Read as the check's own clock (it steers nothing and presses after two stretches of the ride), not as this cure; NOT PROVEN beyond those two runs.
+- NOT MEASURED on the built page: the thumb on the fixed stick, the steering mouse, a controller (their proofs are the Node files alone). The mended check (8711e0df) was not run on the old page; the red of the page is that of the check as first written (c940274b).
+- NOT RUN on this head: the quick list; the whole `npm test`; the page checks not named above.
+
+### 4. The reds
+- INHERITED, FIVE FILES, ONE CAUSE, the stored rides (sa109: they stay red until the round of movers): tests/app/small-bar-ride.test.ts, words-made, ride-list, hand-pictures-played, tests/scenes/level/sliver-ride.test.ts. Not run again here.
+- No other red known but the one first run of modifier-keys-page-check said above. No expected fail added (the skips' check passes).
+
+### 5. LENT by the lead's sa110 (6:51 PM), each borrower one head over main, read by me before it is named
+- O3084 to the cards' builder (src/ui/flow.ts, the hand's lines). O3007, the mark, to the contract builder (one field of src/ui/layouts.ts, `isPicked` of src/ui/compose.ts, `bindLane` of src/ui/binders/land_view.ts; my drafts sent). O1371 to the scenes' builder (src/ui/border-danger.ts, src/ui/lane-entry.ts, and the one calling line of src/app/game.ts; the pulse's count is open, the plan names none).
+- KEPT: O3172 (cured on 224cd380); O3038 with O3184; O2673 and O2747 (held by sa69); O1597.
+
+## THE HAND'S COUNTER IN A CHAIN OF LEVEL-UPS (O3228, the lead's ruling sa107), AND A PROOF FOR O3083. Dec 11, 2026, 6:16 PM MT (clock read)
+
+Line agent/screens-o3228, over 224cd380fa1fb30e109508266739de7d2e2fd23c (the head for the lot after the seventh; the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 2128613fc13a02e2c52a4c91cd2f5b40830cdbc2; over it stand one test file (8f18fc05) and this report; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED by this piece. THE STORED RIDES: NOT MOVED. src/ui/layouts, kit_parts.json, styles.json, assets-src/ui-kit: NOT CHANGED. (MEASURED: `git diff --name-only 224cd380 HEAD` names three files of src, three of tests/app, and this report; no other.)
+
+### 1. What a player meets
+- BEFORE: in a chain of three level-ups the counter over the hand read "1 of 3", then "1 of 2", then nothing: the hand on show was always counted the first of those still owed.
+- NOW: it reads 1 of 3, 2 of 3, 3 of 3. A hand alone shows no counter, as built (sa107). No sheet was made: the counter's place, face and size are the ones that stood; its two numbers alone change.
+- How: the app keeps where the chain began (src/app/core.ts `handChains`, counted after each step; begun anew at a ride's start), tells it as the fact `handChain` (src/ui/run-moments.ts), and the hand's binder reads it (src/ui/binders/level_up.ts). The rules are not touched and no save holds it.
+- Red first: 2c5a8471, floor reader 3's two files by their bytes (his 6add11fd and 9e907edd stand over main c8fa7029, which is not under this line, so his heads were not merged): 9 failed, 11 passed of 20. Cure 2128613f: 20 of 20.
+- O3083 (the iPad at Text 150: a tap on a closed choice opens it, only a tap on the open one takes it): floor reader 10's test 612ae2f4 laid as he wrote it (8f18fc05). Its cure is the core math builder's e50e5aa2, under this line since the join of c722a735. MEASURED here: 9 of 9. No code of mine.
+
+### 2. PICKS (each the easiest to undo; each a line of `handChains`)
+- A level earned while the chain stands LENGTHENS it: the hands already shown keep their numbers, and the length shown grows (2 of 3 may be followed by 3 of 4). The ruling names no growing chain.
+- The chain ENDS when no hand is held, none is owed, and the frame lays no hand that went before. READ in the code, NOT MEASURED on a picture: that the last hand keeps "3 of 3" while its card flies off.
+- A ride taken up from a save inside a chain counts ANEW from the hand it opens on (the chain's start is in no save). Floor reader 3's stored-ride test holds the chain of a ride played from its start.
+- Where no app stands behind a bind (the pipeline's stills, a test of the binder alone) the old count stands: the hand on show is the first of those owed.
+
+### 3. MEASURED (my seat, each alone, niced; 5:52 to 6:16 PM MT)
+- ON THE CODE HEAD 2128613f: the near set, 93 files (the hand's files of tests/app and tests/ui, the binders, the playproof set): 93 passed; 1,009 tests passed, 23 expected fails, 1 skipped. `npm run build` exit 0; `npm run hostcheck -- --no-build` PASS; on the built page, each exit 0 and no FAIL line: hand-page-check 13 PASS, hand-finger-check 25, banish-panel-check 24, the whole page check live 88, taken 36, refused 33. `node tools/skips.mjs --check` PASS.
+- ON 8f18fc05 (one test file more): `npx tsc --noEmit` exit 0; the three files of O3228 and O3083 together 29 of 29.
+- NOT RUN on this head: the quick list; the whole `npm test`; tests/ui/patience.test.ts after the cure (22 of 22 with limits and skips on e9b08d5c, before it); the page checks not named above (tool-door-press, pointer-ride, ride-press-drawn, notice-tap, import-paste, reason-tip-list).
+
+### 4. The reds
+- INHERITED, FIVE FILES, ONE CAUSE, the stored rides (sa102 (1), (a); sa109: they stay red until the round of movers): tests/app/small-bar-ride.test.ts, words-made, ride-list, hand-pictures-played, tests/scenes/level/sliver-ride.test.ts. Not run again here.
+- No other red known. No expected fail added (the skips' check passes).
+
+## THE HEAD FOR THE SEVENTH LANDING, OVER MAIN 567ee9a4: THE FOCUS AFTER CONTROLLER LOST (O3172), AFTER A CHANGE OF TAB (O3165) AND ALONG THE SETTINGS' RAIL (O3167), THE WHEEL'S REST (O3168), THE TIP THAT RIDES WITH ITS LIST (O2943), THE HAND SHOWN ONE OPEN (O2925), THE SCAFFOLD BUILDER'S HEAD JOINED ON THIS SEAT, THE CARD INPUT DELAY THE PLAYER SET (FAULT 46), THE SLIDER'S KNOB (FAULT 50), THE WORLD MAP BY KEYS, AND THE SIX RED FILES OF THE PROBER'S QUICK LIST SETTLED (Dec 11, 2026, 5:51 PM MT, clock read)
+
+Line agent/screens-t64-slot. The CODE head is e9b08d5c605ecc82c1d81c24f18d4304320169da; the commit over it is this report alone, and the head handed in is named by mail.
+It holds the head handed in before it, 7590b63af39182dff47488960c700947f5b4c6aa (the block under this one), whole and unchanged, and stands over main 567ee9a4 by the same ONE merge of main; no rebase, no forced push; no main laid under it since. MAIN HAS MOVED to c8fa7029 (the sixth, the lead's sa103): it is NOT laid under this line (no main under it without the prober's word); the lead measured the line 408 over the new main and 620 behind it. Every commit of the line was made on a seat, none at GitHub (MEASURED: 444 commits over main 567ee9a4, every one with the trailer).
+src/data/MANIFEST.json MOVES, by the scaffold builder's head alone (MEASURED, the join's own diff: src/data/MANIFEST.json, src/data/text.json 3 lines more, src/data/text.ts 3 lines more, src/data/provenance/text.json). No line of src/data is by my hand.
+THE STORED RIDES: their files NOT MOVED (MEASURED: `git diff --name-only origin/main HEAD` names no file of config or src/world/bodies/dev/rides). RULED by the lead's sa102 (1), (a): they are recorded anew once, on the joined head of the round; I record nothing, and the four files that read them (small-bar-ride, words-made, ride-list, hand-pictures-played) are RED on this head by that ONE cause: the scaffold's three strings move the data's hash d04f2961 to 469877f5. The rules' state gains the player's given numbers by the cards' builder's head 54b4135f over the contract's 417aa01f (6 files of src/sim); whether a stored ride plays the same over it is theirs to say and is in their reports; what I ran of it is in 2.
+src/ui/layouts, kit_parts.json, styles.json, assets-src/ui-kit: NOT CHANGED since 7590b63a (MEASURED: the diff 7590b63a..HEAD names no file of them; src/ui/layouts.ts, a file of code, alone).
+562 files differ from main 567ee9a4; 238 of them differ from 7590b63a; 36 of them differ from 09993de1, the code head whose gate was stopped (18 of tests/app, 3 of tests/lands/la8, 3 of tests/ui/binders, 3 of src/app, 2 of src/app/inputs, 2 of src/ui, 2 of src/ui/binders, 1 of tests/sim/contract, 1 of tests/lands/look, parts/SCREENS.md). ONE file of src differs from 5ed8cb02, the head the prober ran: src/ui/compose.ts.
+
+### 1. What a player meets in it, over 7590b63a (each cure red first; each head of another read by me before it was laid)
+THE SIX OF THIS STRETCH (the lead's sa101, sa102, sa103):
+- O3172, AFTER CONTROLLER LOST CLEARS THE FOCUS RETURNS TO WHERE IT WAS (LR370): a hand came back with the ring on the first card whichever card the player had walked to, the Revive prompt on RISE AGAIN where he stood on FALL, the Restart confirm on CANCEL where he stood on RESTART. Now the control the focus stood on as the prompt came has it back. Red 4b13b33a (floor reader 7's 1c5d02b0: 14 of 28 failed on my tip), cure 9cff36a2 (28 of 28). His green d810591b (laid d479baf9, 17 of 17 here) bounds it: Settings, Remap keys and Credits opened from a Pause are out-of-run screens to the prompt.
+- O3165, AFTER A CHANGE OF TAB BY Q, E, LB, RB THE FOCUS STANDS ON THE PLATE OF THE TAB NOW OPEN (the lead's fr7zw and fr7zy (a)): the ring stayed on the tab that had been open, and Confirm sent the player back to the list he had left. A control that is no tab and still takes a press keeps the focus. Red 8cddd1aa (his f545969b: 24 of 32 failed on my tip), cure cfdc3c50 (32 of 32). On the Settings, the Store, the Outfitter, the Codex and the Pause.
+- O3167, ON THE RAIL OF THE SETTINGS THE GROUP OPENS AS THE FOCUS PASSES ALONG IT (fr7zy (b), settings l.297): the ring went to the next group's plate and the rows stayed another group's. Now the rail is ONE stop of the focus, the open group's plate; Left and Right (keys, D-pad, stick) on the rail open the group beside, no way round; every other step keeps the list's order, so Down from the rail comes into the rows of the group shown and a step onto the rail lands on the open plate. Red 996f9ae4 (his cc6b4ac3: 16 of 40 failed on my tip), cure cfdc3c50 (40 of 40). WHY THE RAIL IS ONE STOP: built by the ruling's letter alone (every step along the rail opens), a step on from a plate opened the next group and never reached the rows of its own; MEASURED: 127 tests of 9 files of the Settings failed on that first cut, none on this one. One line of tests/app/tabs-played.test.ts is turned by the ruling (the pick it held gave way).
+- O3168, THE MOUSE WHEEL RESTS AFTER A SCREEN OPENS (settings l.318, sa101 (2)): a wheel still turning as a screen opened scrolled the new screen's list. Now no turn scrolls until the wheel has given no turn for 0.15 s after the opening. Red da2bf2e0 (his 38d18900: 7 of 7 failed), cure 25096372 (7 of 7); on the built page tests/app/wheel-rest-page-check.mjs (new, mine).
+- O2943, THE TIP OF THE SAVE CODE COPIED RIDES WITH ITS LIST (sa101 (1)): a tip drawn outside a list stayed where it was drawn when the list its pointer stands in had moved. Reds 243f1d17 (floor reader 3's d6ca53b8) and 86f8dba1 (mine, 4 of 25 failed), cure 3aeaec27 (both files 25 of 25; floor reader 3 measured the same on his seat).
+- O2925, THE HAND SHOWN ONE OPEN (the cards' builder's c722a735 on agent/land-8-o2925-app, joined here by sa102 (4), commit 5ed8cb02): on the phones at Text 125 and 150 and the iPad at 150 a tap on a closed choice opens it and takes nothing; a tap on the open one or on its pane takes it; by keys or a controller moving the focus opens. ONE clash, src/app/core.ts, the last line of act: this line's offer of the banner kept, the finger's mark spent after the act as the cure has it. MEASURED over the joined tree: tests/lands/la8/hand-one-open-tap.test.ts 10 of 10 (6 of 10 fail on main by the cards' builder's measure); its seven files 70 of 70. What a player meets by it and its picks are the cards' builder's to say.
+- Laid, tests alone: floor reader 7's head 250b7f1e (O3166: after a ride and on a screen over a Pause the Pause's key is no Back; f234bb64, 92 of 92), floor reader 1's 45baee81 (O3121, d667071e, 51 of 51), floor reader 8's 72f38ed1 (fault 46, 9fe3b5db, 20 of 20).
+AFTER THE PROBER'S QUICK LIST ON 5ed8cb02 (his close of 5:00 PM: 13 files not green; four by the stored rides, expected; three not run for the tree, green alone on his seat once the rider's picture lay there; SIX to read, each settled here):
+- tests/app/back-on-results.test.ts (8 of 24 failed) and tests/app/back-on-results-keeps.test.ts (12 of 24): TESTS BEHIND THE RULE, no fault a player meets. Since O3166 the Pause's word is nothing on the Victory and on the Defeat; the tests sent it. Floor reader 3 mended his file (his c44efe8c, laid 4a596c5e: 32 of 32 in the near set); mine mended ec522ed4 (36 of 36).
+- tests/ui/list-fade.test.ts (1 of 8, 12 lines of the sideways phone's Save group): A FAULT OF MY CURE OF O2943. The tip that rides with its list was cut hard at the list's edge and told no soft end. Cure a3781c99 (src/ui/compose.ts `tipRides`): where the list's own edge cuts the tip it is told that edge's soft end, as a row is. 8 of 8; the tip's five other files green beside it.
+- tests/lands/look/hand-name-on-two-lines.test.ts (2 of 2): THE TEST COUNTED THE PANE OF O2925 AS A CARD (MEASURED: green on d479baf9, red on the cards' c722a735). The pane is a control after the last card, as the core says. Turned 2d5cfa5c with its owner's yes (the keeper of the look sample, 5:13 PM) and his first keeping: a control left out must stand past the cards the hand's state offers. 2 of 2.
+- tests/sim/integration/limits.test.ts (1 of 3): the contract builder's fault in his own file (his word), his cure c56b1c75 laid as he wrote it (6cb69ffb). 3 of 3.
+- tests/scenes/level/sliver-ride.test.ts (1): it plays the stored ride of land 1; it joins the four of the stored rides and stays RED by their cause (READ in the test's head; not measured further).
+- FOUND BY MY OWN GATE, not in his list (the file is outside the quick list): tests/tools/parts-screens.test.ts, parts/SCREENS.md stale by ONE piece of the Settings. MEASURED: equal with compose.ts of 3aeaec27^, stale from 3aeaec27 on; the one file is save_no_run_cannot_save_export_done on the sideways phone at Text 150, where the tip now rides with its list and its pointer, past the list's edge at the list's first place, is cut. The table made anew by its own tool, no hand (e9b08d5c); the playproof set 76 of 76 on it.
+- tests/app/context-lost.test.ts l.116, TURNED for the contract builder's cure of O3188 (his f507d2e0, the lead's sa106 (1)): the decision after a Resume is asked equal but for the tick its input is taken from, so it holds on both sides. 6 of 6 here, without his head. The two heads go into the lot after the seventh together.
+THE REST, since 7590b63a:
+- THE SCAFFOLD BUILDER'S HEAD 3a73378a6d33bd35fd0f6ab9ea6d8290d880b248 (agent/signs-b-one), JOINED HERE BY THE LEAD'S RULING sa99: commit 9ea08495f6ec3cac4c4dd722ed81ec88396038d3, parents 54bfd1e0 and 3a73378a, his head laid as it stands, his 13 files of src kept (4 of src/app, 4 of src/data, 4 of src/ui, 1 of src/sim). What a player meets by it is his to say (work/reports of his line: the banner of a save in trouble, the form of the Save group by `saveForm`, the reason said under a Pause). THE KNOTS, each resolved by his notes (sb62): src/app/core.ts in five places, src/app/game.ts, tests/app/helpers.ts, tests/tools/skips.list.ts (his rows), work/reports/pipeline_builder.md (both kept). src/app/save/saves.ts and src/ui/compose.ts hold both lines without a knot. THE SEAM, 521c0100: tests/app/unread-save-road.test.ts read the Save group's form after PLAY WITHOUT SAVING by a word his head withdrew; 8 of 33 red after the join, 33 of 33 with the form read by `saveForm` of a save with no ride kept (his YES, 12:18 PM). THIS IS THE HEAD BY WHICH THE LANDING BUILDER LAYS THE SCAFFOLD (lb176 (29)).
+- FAULT 46 (O3146), THE CARD INPUT DELAY THE PLAYER SET: before, the row of the Settings changed nothing; the hand and the chest counted the data's start value. Now: the store reads the row, the core sends the player's number to the rules at the ride's first step and at every change (cure A, 54b8aceb, over floor reader 7's red e9491a40: 8 of 13 failed, then 13 of 13); and the app's own three counts of the guard read the same number (the hand's moment, the chest's Collect, the page's own limit of steps): red a8ee2253 (5 of 6 failed: a hand at the 0.50 s choice gave 56 steps where 48 were owed in four windows, and the chest's Collect stayed dead 21 steps under every choice), cure 09993de1 (6 of 6). The rules' half is the cards' builder's 54b4135f, laid whole (7fd2459f). The Revive prompt's guard keeps the data's number (sa98). The deaf moment after a Pause not asked for keeps the data's start value and does NOT follow the row (sa98).
+- FAULT 50 (O3159), THE SLIDER'S KNOB: a press on the knob where it stands keeps the value; a press anywhere on the knob keeps it; a knob caught and carried moves the value by the knob's travel from where it was caught (the lead's rule sa99). Reds 4ee16669 (floor reader 7's c62cad3e) and 42c5cc61, cures 16993b51 and 54bfd1e0.
+- THE WORLD MAP BY KEYS OR A CONTROLLER (sa94 (1) and (2)): the land in focus is the land picked, the stops are the lands and clamp at the ends, a Confirm on an open land opens its view; Back to a Main with a ride saved returns the focus to LEVEL SELECT. Red 3982bf09 (floor reader 7's a768f666 and 89e60280), cure e8de6e4f.
+- THE KEYS (floor reader 7's line to 9fa3fcf9, laid 51d04e99; the taker's half mine, 68c1935e): Space and the arrows open to a slot; a key that a row holds, on a screen that does not read that row, does what it did; a slider in focus keeps Left and Right before the tabs' rows on the Settings (faults 39 and 43, O3109, O3135); Esc is fixed to Pause and its cap in the Pause's row is the binding shown, not a slot (fault 44: the view's half 0d1e6bbe, the proof on the built page d63e5221, the lead's terms sa96); the chest's summary opens on COLLECT (fault 45).
+- FAULT 38, THE PAGE'S HALF (O3104, the lead's ruling sa92): a key pressed with Ctrl, Cmd or Alt held is the browser's; the page tells the keys' reader of it and prevents nothing of such a key. Red 0fab84c5, cure 9b8b06b9; the page's proof cd7b93f8.
+- O2990: a tap under no control puts Main's lock notice away, and Main stands. Red a4df3caa (floor reader 8's check ba34b392), cure d6a78b00.
+- O2914, the page's half (floor reader 6's 3129560a, laid 7d2b850f): the page hands the box of Import Save its words, by a paste and by the box's press.
+- Screens helper 3's cure of `layoutMoments` (red 003637cc, cure e6c3eded; src/ui/layouts.ts, my lend): the moments of a family are kept by family and handed as a copy at each asking.
+- Tests alone, floor reader 3's: O3050 (4b5cd15d: on the Upgrades a pick keeps the focus on its row) and O2953's part (c7e65934: Back from the Upgrades opened on a Victory returns the focus to its row).
+
+### 2. MEASURED (my seat unless said; each alone, niced). THREE HEADS, said apart: 5ed8cb02, 2d5cfa5c, and the code head e9b08d5c
+THE CODE HEAD e9b08d5c differs from 2d5cfa5c by TWO files, none of src: tests/sim/contract/option-number.test.ts (the contract builder's) and parts/SCREENS.md. 2d5cfa5c differs from 5ed8cb02 by ONE file of src (src/ui/compose.ts, the tip's soft end) and five test files.
+ON e9b08d5c (5:43 to 5:51 PM):
+- `npx tsc --noEmit`: exit 0. tests/ui/patience.test.ts, tests/sim/integration/limits.test.ts, tests/tools/skips.test.ts: 3 files, 22 of 22, exit 0. `node tools/skips.mjs --check`: PASS.
+- The playproof set (tests/capture/playproof.test.ts, tests/tools/parts-screens.test.ts, the three hand-one-open files of tests/lands/la8): 5 files, 76 of 76, exit 0.
+ON 2d5cfa5c (the gate, 5:15 to 5:43 PM; stopped by me in its last check):
+- `npx tsc --noEmit`: exit 0. tests/ui/patience.test.ts 5 of 5.
+- THE NEAR SET, 59 files (the fades, the Save group and its tips, the two back-on-results files, context-lost, the inputs, all of tests/lands/look, limits, sliver-ride): 57 files passed, 2 failed; 680 tests passed, 2 failed, 2 expected fails. The two: limits (cured after it by the lay of c56b1c75: 14 of 14 with the contract's own file on 6cb69ffb) and sliver-ride (the stored ride).
+- `npm run build`: exit 0, dist holds 1,038 files. `npm run hostcheck -- --no-build`: PASS.
+- On the built page, each exit 0 and no FAIL line: reason-tip-list-page-check 19 PASS; hand-finger-check 25; hand-page-check 13; banish-panel-check 24; import-paste-page-check 25; notice-tap-check 65; THE WHOLE PAGE CHECK only=live 88, only=taken 36, only=refused 33.
+- tool-door-press-page-check: STOPPED at 3 PASS, 0 FAIL (it runs about 45 minutes on this seat): NOT FINISHED on this head.
+ON 5ed8cb02 (the gate before, 2:56 to 5:05 PM; stopped by me in its last check when the quick list named list-fade):
+- tsc exit 0; patience 5 of 5; build exit 0; hostcheck PASS; each page check exit 0 and no FAIL line: pointer-ride-check all four windows 50 PASS; ride-press-drawn-check wide 7, phoneUpright 7; the whole page check live 88, taken 36, refused 33; hand-paint-check 8 in each of the four windows; remap-esc-cap 73; modifier-keys 21; notice-tap 65; import-paste 25; wheel-rest 6; text-size-row 7; codex-chips 70. tool-door-press: STOPPED at 28 PASS, 0 FAIL: NOT FINISHED.
+- THE QUICK LIST, MEASURED BY THE PROBER on his seat (his close of 5:00 PM): exit 1, 7,035 s; 1,251 files: 1,237 passed, 13 failed, 1 skipped; 14,642 tests: 14,481 passed, 48 failed, 57 expected fails, 51 skipped, 5 todo. The 13: four of the stored rides; three not run for his tree (the rider's picture absent; green alone once it lay there, his word of 5:04 PM); six read and settled in 1.
+- tests/app, 364 files, MEASURED BY FLOOR READER 3 on his seat: 361 green, 3 red (the two back-on-results files, small-bar-ride).
+
+### 3. The reds and the expected fails, each named
+- RED, FIVE FILES, ONE CAUSE, the stored rides (RULED sa102 (1), (a): recorded anew once on the joined head; I record nothing): tests/app/small-bar-ride.test.ts, words-made, ride-list, hand-pictures-played (the prober's group A: 18 tests on 5ed8cb02) and tests/scenes/level/sliver-ride.test.ts (1 test; MEASURED red here on 2d5cfa5c).
+- NO OTHER RED KNOWN on this head. Of the prober's six, five are green here (section 1) and the sixth is sliver-ride above.
+- EXPECTED FAILS: 57 in the prober's quick list on 5ed8cb02; 2 in the near set here. None added by this stretch (MEASURED: `node tools/skips.mjs --check` passes).
+
+### 4. OPEN ON THIS HEAD, said so no one reads it as cured
+- O3174 (THE CAPS SHOW THE BOUND KEY; floor reader 7's red 123a5d6c, the lead's sa103): NOT IN THIS HEAD, and no line of it built. What puts the device's caps on every screen is screens helper 3's `bindScreenCaps` and `DeviceCaps.words` (src/ui/device-caps.ts, called from src/ui/bound.ts) on his head 578c46d3, not under this line; built here beside it the two would clash in bound.ts. It is laid on top of his sha. THE LEAD'S QUESTION sa104 (6), READ in his report, NOT RUN by me: O3174 turns NONE of the 38 reds of his head green. 35 are of menu-caps and wait on the menus' device moments (the data's builder's heads 62eab43d and 013697aa, held by rule C until the map is cut); 3 are of legend-caps and wait on a device moment of the Pause. The three page clauses of words-middle-page-check: the WORLD MAP's header bar on the iPad and the sideways phone is the second helper's O2069; the Pause's pause_build line on the upright phone is the Pause's binder's (the second helper's file; screens helper 3's entry of Dec 9).
+- O3078, THE PRESS ON RIDE: the row STAYS OPEN (sa100). THE CAUSE, READ in src/app/game.ts: the land is asked for at the head of the NEXT picture after the mark's, so a slow picture is paid twice. THE SMALL CURE, a failing page check first: the asking made in a task of its own as soon as the mark's picture is handed over. Not in this head.
+- O3185 (floor reader 3's red 4f2f0738: after the finale the Credits' WORLD MAP stays an opener for ever, a hole in my cure of O2934), O3181 (his 6ee00a8c: Main's lock tip still stands after the Settings by the gear and Back), O3184 (floor reader 7's a90f40f3: on the phones Back from a body's page of the Bestiary returns the lists to their top): each red on its writer's line, NOT laid here, NOT cured.
+- sa94 (3), the first two hands on the upright phone at Text 150 (O3084): held; it shares a cause with O2673, on which nothing is built before the lead's ruling (sa69: O351, O2673, O2747).
+- O3154 to O3158 and O3155 (the caps of the device last used on every screen), faults 47, 48, 49: screens helper 3's head 578c46d3, NOT in this head; laid after the three marked rows.
+- O2835 (floor reader 3's red 0f156cde), O3076 and O196 (their seats are the keeper's to name, sa102 (5)): not in this head.
+
+- O3228 (THE HAND'S COUNTER IN A CHAIN; RULED sa107: 1 of 3, 2 of 3, 3 of 3; my pick in level_up.ts undone; floor reader 3's reds 6add11fd and, on a stored ride, 9e907edd): NOT in this head; it bears the mark of the first ten minutes and is the FIRST row after this head.
+- O3191 (the first lesson under a mouse; floor reader 7's red 8db0a3f1), the old input at a Pause's close (l.167; floor reader 3's red ee718591) with O3221 (after Controller lost every steering device steers only after rest once; floor reader 7's eaf5b74f): NOT in this head; next after O3228, in that order.
+- THE MAP OF THE LAYOUTS CUT (sa105, rule C; src/ui/layouts.ts): TAKEN, not begun; after the three rows above, ahead of every other open row.
+- sa108, ONE BANNER over the Leave prompt (src/app/leave-banner.ts or main's src/ui/save-banner.ts): not picked yet; the pick is written in the block of the round after the seventh.
+- O3102 (the sheets' 4e39b3e3 stands over the new main c8fa7029): not laid; it waits for main under this line by the prober's word.
+- Reds named to me this stretch, each on its writer's line, NOT laid, NOT cured: O3201 (f0f496d9), O3225 (c728d482), O3226 (4e068304), O3198 (f3b28f0b), O3195 (6da36820), O3190 (871b86d1), O3189 (2338719a), O3232 (05012132), O2762 (2a6ea387), O470 clause 2 (6ddc06ae), the Loadout's mount line that does not follow the focus (floor reader 7's 438ea84f), O1789 three (519f9173, dfc6322f, 7d13bbf2), O1786 and the three of lot HH (779ae817), O3038 (d0855015), O3106's two expected fails.
+
+### 5. NOT RUN, NOT MEASURED, UNKNOWN
+- THE QUICK LIST ON THE CODE HEAD e9b08d5c: NOT RUN. It ran on 5ed8cb02 (the prober, section 2); since then ONE file of src moved (compose.ts `tipRides`) and its near set ran here. THE WHOLE `npm test`: NOT RUN, on any head of this line (the rule).
+- tool-door-press-page-check: NOT FINISHED on any of the three heads (28 PASS on 5ed8cb02, 3 PASS on 2d5cfa5c, no FAIL in either, both stopped by me).
+- On the code head the build, the hostcheck and the page checks were NOT RUN AGAIN after the two last commits (no file of src and no file the build reads moved: a test file and parts/SCREENS.md).
+- pointer-ride, ride-press-drawn, hand-paint, remap-esc-cap, modifier-keys, wheel-rest, text-size-row and codex-chips: run on 5ed8cb02, NOT RUN on the head with the tip's soft end.
+- The four files of the stored rides (small-bar-ride, words-made, ride-list, hand-pictures-played): not run again on this head; red by the prober's list on 5ed8cb02 and by the cause said above. sliver-ride: that its one red is the stored ride's is READ, not measured.
+- The three files not run for the prober's tree (title-rider-stands, codex_bestiary, paint-title): not run on my seat either (the rider's picture is not checked out here).
+- Nothing over main c8fa7029: it is not under this line.
+- No painted look is judged here (rule 39).
+
+### 6. PICKS (each the easiest to undo; the earlier ones stand in the blocks under this one)
+- O3167, THE RAIL: (1) Left and Right (keys, D-pad, the stick across) walk along the rail and open, in EVERY window, read from the word of the step and not from where the plates are drawn (the plates stand down the side on the computer and the iPad, in a row on the sideways phone, in two rows of three on the upright phone). (2) Every other step keeps the list's order with the rail as ONE stop, the open plate. (3) A step onto the rail lands on the open plate. (4) The rail's ends stop. THE OTHER WAY, A QUESTION FOR THE LEAD: the rail's own axis read from the plates' drawn places (Up and Down along it where they stand in a column), and a mark for the Tab key. UNDO: one block of the taker's case of the focus and `stand`, `move`'s last argument.
+- O3165: the rule holds for Q, E, LB, RB. A tap or a click on a tab keeps what it did before (the focus where the pointer left it). UNDO: `opensTab` in the taker.
+- O3168: the rest is 0.15 s (the lead's working pick, sa101 (2); `WHEEL_REST_S` in src/app/inputs/lists.ts, said as a pick where it stands since no line of the data names it); a screen opens where its id changes, a moment of the same screen does not ask for a rest; a list scrolled by the page itself keeps no rest. UNDO: one constant, one call in game.ts.
+- O2943: the tip rides with its list and is cut where the list's window ends; where the list's own edge cuts it, it is told that edge's soft end; a list whose file lays a band of its own tells none. UNDO: `tipRides` in compose.ts.
+- parts/SCREENS.md MADE ANEW BY ITS TOOL in a commit of its own (e9b08d5c), as other lines have made it; the folder is not mine. UNDO: that one commit.
+- tests/app/context-lost.test.ts l.116: equal but for the tick the input is taken from (the contract builder's asking). tests/lands/look/hand-name-on-two-lines.test.ts: the owner's first keeping chosen.
+- O3166 (floor reader 7's, laid): the Pause's key is no Back after a ride and on a screen over a Pause; his pick, in his words in the test's head.
+- O2925's picks are the cards' builder's (work/reports of his line); the clash's settling is mine and is said in 1.
+- FAULT 46: the player's number is sent to the rules at the ride's first step whenever it differs from the data's start, so A KEPT RIDE THAT NAMES NO NUMBER takes the account's choice from its first step. The app's counts read the rules' own word for the number, not the store. The deaf moment keeps the data's start value. UNDO: one clause, one argument each.
+- FAULT 44, the look: the slot of Esc is kept in the row, switched off, in the kit's dead state; no new form drawn. Not judged as a look (rule 39).
+- THE WORLD MAP: the order of the stops is the data's order of the lands. A steering key pressed with Ctrl, Cmd or Alt held is treated as any other key so held (fault 38). A mouse's left click under no control counts as a tap for Main's lock notice (O2990).
+
+### 7. Next, in this order (each red first)
+O3228; O3191; the old input at a Pause's close with O3221; the map of the layouts cut (sa105); screens helper 3's 578c46d3 and O3174 on top of it; O3185; O3181 with O3232; O3184; the one banner of sa108; O3102 once main lies under the line; O3078's small cure; the second helper's 29af4d00 with the Pause's caps (O3043); O2835; O3117; O2258; O3129; O3076 and O196 on the seats the keeper names; O2974 with fault 35; O3038; O3007; fault 40 (O3110); O3131; O2248; then the reds named in 4 in the order the keeper's marks give.
+
 ## THE HEAD FOR THE SEVENTH OVER MAIN 567ee9a4: THE RIDE COMES BACK AFTER A SCREEN, THE HAND'S FIRST PICTURE, THE PRESS ON RIDE DRAWN AT ONCE, THE PICTURE THAT WAITS MOVES NO FOCUS, THE DEAF MOMENT BOUND IN TIME, AND WHAT RIDES WITH THEM (Dec 11, 2026, 10:27 AM MT, clock read)
 
 Line agent/screens-t64-slot. The CODE head is acc954968b4427ac2f3f5cdba3f2f6ff3f5e4c65; the commit over it is this report alone, and the head handed in is named by mail.

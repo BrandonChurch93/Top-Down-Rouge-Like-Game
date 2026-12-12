@@ -24,13 +24,13 @@ import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
 import { BUY as FORGE_BUY, REFUND as FORGE_REFUND, SINGLES as FORGE_SINGLES, newSaveView as newForge, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
-import { screens as MAP_SCREENS } from '../../ui/binders/world_map';
+import { ENTER as MAP_ENTER, LANDS, landControl, screens as MAP_SCREENS } from '../../ui/binders/world_map';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
 import { BACK, SETTINGS, SETTINGS_TAB } from '../core';
 import type { Core, Taken } from '../core';
 
-export type Intent =
+type Said =
   | { kind: 'confirm' }
   /**
    * `pauses`: the phone's Back (src/app/game.ts, the phone's doorway), which on the ride opens the Pause and
@@ -67,6 +67,19 @@ export type Intent =
    * it is the Pause's.
    */
   | { kind: 'settings'; pause?: boolean };
+/**
+ * `confirms`: the press was made on Space, Confirm's own second key (game-plan/GAME-PLAN-settings.md l.256,
+ * "`Enter` / `Space`"), which a row holds (./keyboard, `keyIntent`; the lead's correction fr7zc of Dec 11, 2026,
+ * 6:33 AM MT: "a key that a row holds plays that row on the screens where that row is read, before Confirm;
+ * elsewhere Space confirms as ever"). On a screen that does not read the row the press is Confirm: that half
+ * is the taker's (`takeIntent`; tests/app/space-row-or-confirm.test.ts).
+ * `moves`: the press was made on an arrow that a row holds, and the way that arrow moves the focus (l.281,
+ * l.291; floor reader 7's fault 43, O3135; the lead's ruling fr7zf of Dec 11, 2026, 7:33 AM MT: "a key that a
+ * row holds plays that row on the screens where that row is read, before the screens own use of that key, be
+ * it Confirm for Space or the focus for an arrow. Elsewhere the key does what it did"). On a screen that does
+ * not read the row the press moves the focus that way: the taker's half (tests/app/arrow-row-or-focus.test.ts).
+ */
+export type Intent = Said & { confirms?: true; moves?: { step: 1 | -1; across?: true } };
 
 /**
  * `role`: the role its element has in the file laid (src/ui/compose.ts, `Control.role`): a tab is told by it.
@@ -137,6 +150,16 @@ export class Focus {
    * player presses another control than Back. See `peek`.
    */
   private tile: { screen: string; id: string } | null = null;
+  /**
+   * The control the focus stood on when the CONTROLLER LOST prompt came up over its screen. Kept while the
+   * prompt stands, until the screen under it stands again with a control in focus. See `peek`.
+   */
+  private under: { screen: string; id: string } | null = null;
+  /**
+   * The tab that Previous tab or Next tab opened (`tabOpened`), and the screens it is a tab of: kept until the
+   * picture that draws it open has been read, a step of the focus, a press, or another screen. See `peek`.
+   */
+  private tabTo: { shell: string; id: string } | null = null;
   private fresh = false;
   private stood = '';
   /**
@@ -145,6 +168,30 @@ export class Focus {
    */
   peek(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
     const live = controls.filter((c) => c.enabled && c.id !== 'pause');
+    // ON THE WORLD MAP THE LAND IN FOCUS IS THE LAND PICKED (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM
+    // MT, (a): "With keys or a controller the focus moves over the lands and the land in focus is the land
+    // picked ... a tap or a click on a plaque still only picks ... the ring lies on plaques alone. My YES of
+    // Dec 3, 4:12 PM ... is withdrawn"; game-plan/GAME-PLAN-settings.md l.292; floor reader 7's failing test
+    // tests/app/map-enter-opens-land-in-focus.test.ts). While the map stands the focus is on the plaque the
+    // composed map marks as picked (src/ui/compose.ts, `Control.picked`), whoever picked it: the keys (the
+    // stops of `takeIntent`), a tap, or the map itself as it opens. Read before every other rule: no press on
+    // ENTER or on Back takes the ring off the plaques. To undo: these two lines out (the first landing of the
+    // map, below, stands without them).
+    const plaque = MAP_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.picked === true && c.aside !== true) : undefined;
+    if (plaque !== undefined) return plaque.id;
+    // AFTER CONTROLLER LOST CLEARS THE FOCUS RETURNS TO WHERE IT WAS (game-plan/LEAD-RULINGS.md l.493, LR370:
+    // "What is under it keeps its choices, its focus and its layout ... Any fresh press on any device clears it
+    // and is used up; focus returns to where it was (exact rules I5)"; game-plan/GAME-PLAN-settings.md l.324:
+    // "open card/chest/pause overlays return intact with no accidental pick or Collect"; the keeper's row O3172;
+    // floor reader 7's tests/app/controller-lost-focus-returns.test.ts). The prompt is a screen of its own to
+    // the focus, so the screen under it was new again once the prompt went and took its first control: a hand
+    // came back with the ring on the first card whichever card he had walked to, the Revive prompt on RISE
+    // AGAIN where he stood on FALL, the Restart confirm on CANCEL where he stood on RESTART, and his next
+    // Confirm took what he had not chosen. The control the focus stood on as the prompt came (`under`, kept by
+    // on()) has the focus back where its screen stands again and it takes a press; where it takes none, the
+    // rules below stand. To undo: these two lines out.
+    const under = this.under;
+    if (under !== null && screen.id === under.screen && live.some((c) => c.id === under.id)) return under.id;
     // PICK (game-plan/SCREENS-menus.md l.580: a land of the World Map, locked or not, is picked on the map and the
     // map stays; no line says where the focus stands after a press that changes the moment of a screen and
     // leaves the screen; the lead's YES of Dec 3, 2026, 4:12 PM MT): a new screen takes its first control that
@@ -181,6 +228,23 @@ export class Focus {
     // (the rule of Dec 3). To undo: `PAGE_IN_PLACE` empty.
     const tile = this.tile;
     if (tile !== null && tile.screen === screen.id && live.some((c) => c.id === tile.id)) return tile.id;
+    // AFTER A CHANGE OF TAB THE FOCUS STANDS ON THE PLATE OF THE TAB NOW OPEN (the keeper's row O3165; the
+    // lead's ruling fr7zw of Dec 11, 2026, 12:41 PM MT, a working pick on game-plan/GAME-PLAN-settings.md
+    // l.314, "focus starts on the active tab or category rail": "after a change of tab by Q, E, LB, RB ... the
+    // focus stands on the plate of the tab that is now open, wherever it stood before; a Confirm there never
+    // opens another tab than the one shown. Where the focus stood inside the old list, it goes to the open
+    // tabs plate too (l.317: the focus never rests on a hidden thing)"; narrowed by his ruling fr7zy of 1:12
+    // PM MT, (a): "Where it stood on a control that is still drawn and live after the change and is the same
+    // control, it KEEPS the focus"; floor reader 7's tests/app/tab-change-focus-on-open-tab.test.ts). The ring
+    // stayed on the tab that had been open, and Confirm sent the player back to the list he had just left; a
+    // row that left with its list gave the focus to a row of the new one. Once the picture draws the tab
+    // opened as the open one (`picked`), its plate has the focus where the control that held it is a tab's
+    // plate or takes no press any more; a control that is no tab and still takes a press keeps it (`kept`,
+    // below). The pick of Dec 10, 7:27 PM (the tabs' block below) gives way for these keys and stands for a
+    // tap on a tab. To undo: these three lines out.
+    const tabTo = this.tabTo;
+    const held = this.id === null ? undefined : live.find((c) => c.id === this.id);
+    if (tabTo !== null && this.drawsOpen(screen, controls, tabTo) && live.some((c) => c.id === tabTo.id) && (held === undefined || held.role === TAB_ROLE)) return tabTo.id;
     const same = shellOf(screen.id) === shellOf(this.screen);
     const kept = same && this.id !== null && live.some((c) => c.id === this.id);
     // THE FOCUS RETURNS WHERE A PROMPT TOOK IT FROM (game-plan/GAME-PLAN-settings.md l.316, of a prompt of the
@@ -300,6 +364,20 @@ export class Focus {
     // for it. To undo: these two lines out.
     const land = MAP_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.picked === true && c.aside !== true) : undefined;
     if (land !== undefined) return land.id;
+    // THE CHEST'S SUMMARY OPENS ON `COLLECT` (game-plan/GAME-PLAN-settings.md l.316: "reward screens default
+    // focus to card 1 (Level-up) or `COLLECT` (Chest)"; game-plan/GAME-PLAN-exact-rules.md D7, of Skip: "It
+    // never picks a transformation, redraws, or collects"; floor reader 7's fault 45 of Dec 11, 2026; the
+    // screens app builder's yes of that day, 8:59 AM MT, and the lead's, fr7zk, 9:12 AM MT). The
+    // carried files of the summary with a Redraw name `Redraw` first, drawn to the left of `COLLECT`: by the
+    // pick above, once the reveal's Skip was gone the focus fell on a bright `Redraw`, and the Confirm that
+    // skipped the reveal, pressed once more, spent the ride's Redraw and changed the prizes shown
+    // (tests/app/chest-summary-opens-on-collect.test.ts; after an evolution, after a fusion and by the
+    // controller's button alike, tests/app/chest-summary-collect-other-ways.test.ts). A rule of the Focus,
+    // not the composed order: on the chest the focus first lands on `COLLECT` where it takes a press. The
+    // reveal bears no `COLLECT` and keeps its Skip by the pick above; a focus the player moved to `Redraw`
+    // is kept as ever (`kept`). To undo: these two lines out.
+    const collect = screen.id === 'chest' ? live.find((c) => c.id === 'run.chest.collect') : undefined;
+    if (collect !== undefined) return collect.id;
     return (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
@@ -319,6 +397,13 @@ export class Focus {
     // holds controls and none that takes a press is read as before. To undo: this line out.
     if (controls.length === 0 && shellOf(screen.id) === shellOf(this.screen)) { this.sees(screen); return null; }
     const id = this.peek(screen, controls);
+    // What CONTROLLER LOST took the focus from (`under`): the control in focus as the prompt comes over its
+    // screen. Gone once another screen than the prompt stands with a control in focus (a picture that waits
+    // tells none and keeps it), or a screen that is neither.
+    if (screen.id === CONTROLLER_LOST) { if (this.screen !== CONTROLLER_LOST) this.under = this.id === null ? null : { screen: this.screen, id: this.id }; }
+    else if (this.under !== null && (id !== null || screen.id !== this.under.screen)) this.under = null;
+    // The tab a key opened (`tabTo`): read once its picture draws it open; gone with its screen.
+    if (this.tabTo !== null && (shellOf(screen.id) !== this.tabTo.shell || this.drawsOpen(screen, controls, this.tabTo))) this.tabTo = null;
     // What a prompt took the focus from (`left`): the control that held it, where the same screen still draws
     // it and it takes no press. Gone with its screen, and once the focus stands on it again.
     const was = this.id;
@@ -373,10 +458,32 @@ export class Focus {
     this.pressed = { screen: screen.id, id };
     this.fresh = true;
     if (id !== BACK) this.tile = null;
+    this.tabTo = null;
     if (DEED_SCREENS.includes(screen.id)) {
       const ids = this.deeds !== null && this.deeds.screen === screen.id ? this.deeds.ids : [];
       this.deeds = id === BACK ? null : { screen: screen.id, ids: [...ids.filter((was) => was !== id), id] };
     }
+  }
+  /**
+   * Previous tab or Next tab opened a tab of the screen showing (`takeIntent`, the row O3165): a press on no
+   * control, told after the deed. The tile of a page laid in its grid's place is forgotten, as by a press on a
+   * tab (`tile`). See `peek`.
+   */
+  tabOpened(screen: ScreenNow, id: string): void {
+    this.tabTo = { shell: shellOf(screen.id), id };
+    this.tile = null;
+  }
+  /** The picture of one of the screens of `tabTo` that draws its tab as the one open. */
+  private drawsOpen(screen: ScreenNow, controls: readonly ControlLike[], tabTo: { shell: string; id: string }): boolean {
+    return shellOf(screen.id) === tabTo.shell && controls.some((c) => c.id === tabTo.id && c.role === TAB_ROLE && c.picked === true);
+  }
+  /**
+   * The focus set on a control of the screen it stands on, by the taker and by no step: a plate of the rail of
+   * the Settings, the open group's or the one a step along the rail opens (`takeIntent`, the row O3167).
+   */
+  stand(id: string): void {
+    this.id = id;
+    this.tabTo = null;
   }
   /**
    * A key or a button that opens a screen and is a press on no control (Open Settings, game-plan/
@@ -475,14 +582,16 @@ export class Focus {
     if (screen.id === this.back.screen) { this.id = this.back.id; this.screen = screen.id; }
     this.back = null;
   }
-  move(screen: ScreenNow, controls: readonly ControlLike[], step: 1 | -1): boolean {
+  move(screen: ScreenNow, controls: readonly ControlLike[], step: 1 | -1, past?: (c: ControlLike) => boolean): boolean {
     // One stop for a control, however many places it is pressed at: a step by the id's place in the list would
-    // else land on the second place of the same control and never leave it.
-    const live = oneEach(controls.filter((c) => c.enabled && c.id !== 'pause'));
+    // else land on the second place of the same control and never leave it. `past`: the controls that are no
+    // stop of this step (the plates of the Settings' rail that are not open: `takeIntent`, the row O3167).
+    const live = oneEach(controls.filter((c) => c.enabled && c.id !== 'pause')).filter((c) => past === undefined || !past(c));
     const now = this.on(screen, controls);
     if (now === null || live.length < 2) return false;
     const i = live.findIndex((c) => c.id === now);
     this.id = live[(i + step + live.length) % live.length]!.id;
+    this.tabTo = null;
     // A player who walks on while the control the focus was taken from takes a press again has left it himself:
     // it is forgotten (a step inside a prompt, while that control is still dim under it, keeps it).
     const left = this.left;
@@ -548,8 +657,14 @@ const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
  * OUTFITTER was pressed on the Loadout, the Outfitter closed by Back, and the focus stood on RIDE OUT, where
  * a Confirm began the ride. OUTFITTER has the focus back; and START after it, when the Loadout closes in its
  * turn. To undo: `OUTFITTER_SCREENS` out of this list.
+ * THE WORLD MAP TOO (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (b): "the focus returns to the
+ * control pressed (LEVEL SELECT), the same for every door of Main where that control still stands and takes a
+ * press"; his sa94 (2); floor reader 7's failing test tests/app/map-back-to-main-ride-saved.test.ts). LEVEL
+ * SELECT was pressed on a Main with a ride saved, the map closed by Back, and the focus stood on CONTINUE,
+ * the first control of that Main, where a Confirm took the ride up again. LEVEL SELECT has the focus back.
+ * To undo: `MAP_SCREENS` out of this list.
  */
-const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS), ...BUY_SCREENS, ...REFUND_SCREENS, ...LOADOUT_SCREENS, ...OUTFITTER_SCREENS];
+const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS), ...BUY_SCREENS, ...REFUND_SCREENS, ...LOADOUT_SCREENS, ...OUTFITTER_SCREENS, ...MAP_SCREENS];
 /** The screens that stand as one under a rail of tabs, each list one shell: the three of the Codex (src/ui/binders/codex_armoury.ts, `TABS`). */
 const SHELLS: readonly (readonly string[])[] = [Object.values(CODEX_TABS)];
 /** The shell a screen is of, by its first screen; a screen of no shell is its own. */
@@ -621,10 +736,66 @@ function openTab(core: Core, screen: ScreenNow): string | undefined {
   return Object.entries(CODEX_TABS).find(([, id]) => id === screen.id)?.[0];
 }
 
+/** The screens of a chest and of the change it made: the one Skip, the chest's Reroll, and no Pause (LR28). */
+const CHEST_SHOWS: readonly string[] = ['evolution', 'fusion'];
+const CHEST = 'chest';
+const LEVEL_UP = 'level_up';
+/**
+ * WHETHER THE SCREEN SHOWING READS THE ROW OF AN INTENT (the lead's ruling fr7zf of Dec 11, 2026, 7:33 AM MT:
+ * "ONE RULE FOR EVERY KEY A SLOT MAY TAKE: a key that a row holds plays that row on the screens where that row
+ * is read, before the screens own use of that key, be it Confirm for Space or the focus for an arrow.
+ * Elsewhere the key does what it did"; his correction fr7zc of 6:33 AM; floor reader 7's faults 39 and 43, the
+ * keeper's rows O3109 and O3135). Read by the table of game-plan/GAME-PLAN-settings.md l.281 to l.297, as
+ * `takeIntent` below plays each row: the answer is of the SCREEN, not of the moment: a row the screen reads
+ * that takes nothing just now (Reroll with none left, a turn with nothing on the plinth) is read, and the key
+ * is that row's and nothing else.
+ *   the quick picks, Hold: the hand; Banish: the hand and its panel; Reroll: the hand and the chest; Skip: the
+ *   hand, the chest and the reveal of its change; the tabs: the screens with tabs (`tabbed`); a turn: a screen
+ *   that shows a curved arrow; Open Settings: where the gear takes a press; a Move row: the World Map and the
+ *   view of a land; Pause: a ride held, but not on a hand, its panel, a chest or its reveal (LR28: "nothing on
+ *   a hand or a chest").
+ * PICK (the ruling names "the screens where that row is read" and no list of them): the list above, which is
+ * what `takeIntent` played before this half. To undo: `read` answers true, and the marks are taken by nothing.
+ */
+function read(core: Core, controls: readonly ControlLike[], intent: Intent): boolean {
+  const screen = core.screen().id;
+  const shows = (id: string): boolean => controls.some((c) => c.id === id);
+  const pause = (): boolean => core.state() !== null && !HAND.includes(screen) && screen !== CHEST && !CHEST_SHOWS.includes(screen);
+  switch (intent.kind) {
+    case 'quick': case 'hold': return screen === LEVEL_UP;
+    case 'banish': return HAND.includes(screen);
+    case 'reroll': return screen === LEVEL_UP || screen === CHEST;
+    case 'skip': return screen === LEVEL_UP || screen === CHEST || CHEST_SHOWS.includes(screen);
+    case 'tab': return tabbed(screen);
+    case 'turn': return shows(TURN.left) || shows(TURN.right);
+    case 'settings': return controls.some((c) => c.id === SETTINGS && c.enabled) || (intent.pause === true && pause());
+    case 'pause': return pause();
+    case 'focus': return intent.stops !== true || [...MAP_SCREENS, ...LAND_SCREENS].some((id) => id === screen);
+    default: return true;
+  }
+}
+
+/** The stops of the World Map: the plaques of the lands that take a press, in the order of the data (src/ui/binders/world_map.ts, `LANDS`). */
+function mapStops(controls: readonly ControlLike[]): string[] {
+  return LANDS.map((land) => landControl(land.code)).filter((id) => controls.some((c) => c.id === id && c.enabled));
+}
+/** The land a step from the land in focus comes to, or undefined at an end of the lands (no way round) and off a plaque. */
+function mapStep(controls: readonly ControlLike[], on: string | null, step: 1 | -1): string | undefined {
+  const stops = mapStops(controls);
+  const now = on === null ? -1 : stops.indexOf(on);
+  return now < 0 ? undefined : stops[now + step];
+}
+
 /** Take an intent on the screen showing. Returns what it became. */
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
   const screen = core.screen();
   const has = (id: string): boolean => controls.some((c) => c.id === id && c.enabled);
+  /** Previous tab and Next tab: the tap on a tab, and the focus told of the tab that opened (the row O3165). */
+  const opensTab = (id: string): Taken => {
+    const took = core.act(id);
+    if (took !== 'none') focus.tabOpened(screen, id);
+    return took;
+  };
   // UNDER CONTROLLER LOST ANY FRESH PRESS CLEARS THE PROMPT AND IS NOT PASSED ON (game-plan/SCREENS-run.md,
   // Screen 24: "Keyboard: any fresh key press (`Enter`, `Space`, `Escape`) clears the interruption cleanly
   // without leaking"; "Back (`Escape`, controller `B`, Back arrow, Android Back) clears the interruption
@@ -638,10 +809,25 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
   // NOT HERE: a key that has no word off a ride (the Move keys) and a click or a tap outside RESUME never
   // come to this taker; they are the page's (src/app/game.ts). To undo: this line out.
   if (screen.id === CONTROLLER_LOST && has(LOST_RESUME)) return core.act(LOST_RESUME);
+  // A KEY THAT A ROW HOLDS, ON A SCREEN THAT DOES NOT READ THAT ROW, DOES WHAT IT DID (`read`, above): Space
+  // confirms (`confirms`), an arrow moves the focus its own way (`moves`). The keys' file marks the press
+  // (./keyboard, `keyIntent`); which screen reads which row is known here alone.
+  if (intent.confirms === true && !read(core, controls, intent)) return takeIntent(core, focus, controls, { kind: 'confirm' });
+  if (intent.moves !== undefined && !read(core, controls, intent)) return takeIntent(core, focus, controls, { kind: 'focus', step: intent.moves.step, ...(intent.moves.across === true ? { across: true } : {}) });
   switch (intent.kind) {
     case 'confirm': {
       const id = focus.on(screen, controls);
       if (id === null) return 'none';
+      // ON THE WORLD MAP A CONFIRM ON THE LAND IN FOCUS OPENS ITS LAND VIEW (the lead's ruling fr7za, (a):
+      // "Enter, Space or A on an open land opens its Land view; on a locked land nothing"; l.292: "`Enter`/
+      // `Space` opens or starts", "`A` opens or starts"). The land in focus is the land picked (`Focus.peek`),
+      // and the way into the land picked is the map's ENTER, which takes no press on a locked land
+      // (src/ui/binders/world_map.ts): the Confirm is the press of it, or nothing.
+      if (MAP_SCREENS.some((m) => m === screen.id) && mapStops(controls).includes(id)) {
+        if (!has(MAP_ENTER)) return 'none';
+        focus.press(screen, MAP_ENTER);
+        return core.act(MAP_ENTER);
+      }
       focus.press(screen, id);
       return core.act(id);
     }
@@ -651,9 +837,58 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // does, and on no other screen: no other row of the plan's table of the menus names those keys (l.291,
       // the Title and Main: "Arrows/`Tab`"). Floor reader 7's fault 41 of Dec 11, 2026.
       if (intent.stops === true && ![...MAP_SCREENS, ...LAND_SCREENS].some((id) => id === screen.id)) return 'none';
+      // ON THE WORLD MAP THE STOPS ARE THE LANDS, AND THEY CLAMP (the lead's ruling fr7za, (a): "the focus
+      // moves over the lands ... the stops clamp, no wrap; the ring lies on plaques alone"). A step picks the
+      // land beside the one in focus, as a tap on its plaque does, and the focus is on the land picked
+      // (`Focus.peek`); at the first and at the last land a step that way is nothing.
+      // PICK (the ruling names no way for an arrow, and floor reader 7's test leaves it to the owner): the
+      // lands stand in the order of the data, Right and Down the next, Left and Up the one before. To undo:
+      // `mapStep` is the one place that order is read.
+      if (MAP_SCREENS.some((m) => m === screen.id)) {
+        const to = mapStep(controls, focus.on(screen, controls), intent.step);
+        return to === undefined ? 'none' : core.act(to);
+      }
       // GAME-PLAN-settings.md l.297: "`Left`/`Right` adjust sliders in single-press steps"; the D-pad's too.
       const on = intent.across === true ? focus.peek(screen, controls) : null;
       if (on !== null && sliderIds().includes(on)) return core.act(`${on}:${STEPPER_ENDS[intent.step > 0 ? 1 : 0]}`);
+      // ON THE RAIL OF THE SETTINGS THE GROUP OPENS AS THE FOCUS PASSES ALONG IT (the keeper's row O3167; the
+      // lead's ruling fr7zy of Dec 11, 2026, 1:12 PM MT, (b), by the letter of game-plan/GAME-PLAN-settings.md
+      // l.297, "Arrows/`Q`/`E` switch category", "`LB`/`RB` or D-pad switch category": "on the rail of the
+      // Settings the group opens as the focus passes along it, by the arrows and by the D-pad, and the focus
+      // on that rail never stands on a tab that is not open. The Store, the Outfitter, the Codex and the Pause
+      // keep their rule"; floor reader 7's tests/app/settings-rail-arrows-open-the-group.test.ts). The ring
+      // went to the next group's plate and the rows under the rail stayed another group's.
+      // THE RAIL IS ONE STOP OF THE FOCUS, THE PLATE OF THE GROUP THAT IS OPEN, AND TWO WAYS LEAD FROM IT:
+      //   - Left and Right (the keys', the D-pad's, the stick's: `across`) with the focus on the rail are the
+      //     tap on the plate beside the open one, and the focus goes with it; at an end of the rail, nothing
+      //     (no way round, as Previous tab and Next tab);
+      //   - every other step keeps the order of the list with the rail as that one stop (l.314: "focus starts
+      //     on the active tab or category rail, moves right/down into the content list"): a step on from the
+      //     rail comes to the first control after it, and a step that comes onto the rail, from under it or
+      //     from before it, lands on the open group's plate.
+      // WHY TWO WAYS: the focus steps through one list, the rail first. Were every step along the rail a
+      // change of group, a step on from a plate would open the next group and never reach the rows of its
+      // own: no group but the last could be played by the keys.
+      // PICK (the ruling names the arrows and no way; the plates are laid down the side on the computer and
+      // the iPad, in a row on the sideways phone, in two rows on the upright one): Left and Right in every
+      // window, read from the word and not from the picture. To undo: `along` read another way.
+      // PICK (the ruling names no place for a step that comes onto the rail): the open group's plate.
+      // To undo the rule whole: this block out.
+      if (screen.id === SETTINGS) {
+        const tabs = oneEach(controls.filter((c) => SETTINGS_TAB.test(c.id)));
+        const open = tabs.find((c) => c.picked === true && c.enabled);
+        const from = focus.on(screen, controls);
+        if (open !== undefined && from !== null) {
+          const plate = (id: string): boolean => tabs.some((c) => c.id === id);
+          const along = intent.across === true && plate(from);
+          if (plate(from) && from !== open.id) focus.stand(open.id);
+          if (!along) return focus.move(screen, controls, intent.step, (c) => plate(c.id) && c.id !== open.id) ? 'screen' : 'none';
+          const to = tabs[tabs.indexOf(open) + intent.step];
+          if (to === undefined || !to.enabled || core.act(to.id) === 'none') return 'none';
+          focus.stand(to.id);
+          return 'screen';
+        }
+      }
       return focus.move(screen, controls, intent.step) ? 'screen' : 'none';
     }
     case 'quick': return HAND.includes(screen.id) ? core.act(`card:${intent.position}`) : 'none';
@@ -669,6 +904,14 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
     case 'tab':
       // GAME-PLAN-settings.md l.297: "`Q`/`E` switch category", "`LB`/`RB` ... switch category": the tab beside the one shown, and no way round.
       if (screen.id === SETTINGS) {
+        // A SLIDER IN FOCUS KEEPS LEFT AND RIGHT BEFORE THE TWO ROWS OF TABS, ON THE SETTINGS ALONE (the lead's
+        // ruling fr7zk of Dec 11, 2026, 9:12 AM MT, (B): "a slider in focus keeps Left and Right for itself
+        // before the two rows of tabs, on Settings alone"; l.297: "`Left`/`Right` adjust sliders in
+        // single-press steps"; floor reader 7's tests/app/slider-keeps-arrows-before-tabs.test.ts, and his
+        // two lines). An arrow that Previous tab or Next tab holds (`moves`, across) with the focus on a
+        // slider is the slider's step; the rows' other keys switch the group as ever. To undo: these two lines out.
+        const held = intent.moves?.across === true ? focus.peek(screen, controls) : null;
+        if (held !== null && intent.moves !== undefined && sliderIds().includes(held)) return core.act(`${held}:${STEPPER_ENDS[intent.moves.step > 0 ? 1 : 0]}`);
         // The tab that is open is the one the composed screen draws as open (`picked`), whatever the moment is
         // named: the Save group is shown under the names of its other forms (src/app/core.ts, `settingsMoment`:
         // over a paused run, a save in trouble, a save kept in the browser), and by the moment's name no tab
@@ -676,21 +919,21 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
         const tabs = oneEach(controls.filter((c) => SETTINGS_TAB.test(c.id)));
         const now = tabs.findIndex((c) => c.picked === true);
         const to = now < 0 ? undefined : tabs[now + intent.step];
-        return to === undefined || !to.enabled ? 'none' : core.act(to.id);
+        return to === undefined || !to.enabled ? 'none' : opensTab(to.id);
       }
-      if (screen.id === PAUSE) return core.act(intent.step > 0 ? 'run.pause.tab_stats' : 'run.pause.tab_build');
+      if (screen.id === PAUSE) return opensTab(intent.step > 0 ? 'run.pause.tab_stats' : 'run.pause.tab_build');
       {
         // l.294 ("`Q` (previous tab), `E` (next tab), or click tab", "`LB` (previous tab), `RB` (next tab)") and
         // l.296 ("`Q`/`E` switch tab", "`LB`/`RB` switch tab"): the key and the shoulder are the tap on the tab
         // beside the one open, in the order the file lays them, where the screen shows it and it takes a press.
-        // PICK (l.294 and l.296 name the switch and neither an end nor a focus): no way round, as on the
-        // Settings (l.297, above); the focus stays where it is, the press being on no control in focus.
+        // PICK (l.294 and l.296 name the switch and no end): no way round, as on the Settings (l.297, above).
+        // The focus after the change is the lead's (fr7zw, fr7zy (a), the row O3165: `Focus.tabOpened`).
         const open = openTab(core, screen);
         if (open === undefined) return 'none';
         const tabs = oneEach(controls.filter((c) => c.role === TAB_ROLE));
         const now = tabs.findIndex((c) => c.id === open);
         const to = now < 0 ? undefined : tabs[now + intent.step];
-        return to === undefined || !to.enabled ? 'none' : core.act(to.id);
+        return to === undefined || !to.enabled ? 'none' : opensTab(to.id);
       }
     case 'turn': {
       // GAME-PLAN-settings.md l.295, "Store, Outfitter, Loadout, Stable | Turn the plinth": the key and the
@@ -739,14 +982,28 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // Store, the World Map, the Land view, the Loadout and the Settings as Back does, and `P` on Main led to
       // the Title. With no ride held the Pause's word is nothing (Esc says Back there: ./keyboard); on the Title
       // and on Main the controller's `Menu` still opens the Settings (`settings`, above).
-      // PICK: "outside a ride" is read as no ride held (`core.state()`): the Settings opened from a Pause, the
-      // view of a stopped ride (tests/app/ride-fault.test.ts) and the screens after a ride take the Pause's word
-      // as they did. To undo: this line out.
+      // PICK, ENDED BUT FOR THE PLATE: "outside a ride" was read as no ride held (`core.state()`), so the
+      // Settings opened from a Pause and the screens after a ride took the Pause's word as they did. The lead's
+      // ruling fr7zw of Dec 11, 2026, 12:41 PM MT, (2), ends that (floor reader 7's red
+      // tests/app/pause-key-is-no-back-after-a-ride.test.ts, the keeper's row O3166; the screens app builder's
+      // yes of Dec 11, 2026, 12:56 PM MT): "on Victory, Defeat, the Mount reveal, the Ending, the Credits and
+      // on the Forge opened from them, P and Menu do nothing ... P and Menu are a road back ONLY in the Pause
+      // and its Leave and Restart confirms (l.288) ... on the Settings opened from a Pause, P and Menu do
+      // nothing (l.297 names Esc and B alone; a working pick by the rows letter). The plate of a stopped ride
+      // keeps its own rule and is not touched". So the Pause's word is nothing too where the ride held has
+      // ended (`run.end`: the Victory, the Defeat and every screen opened from them) and on a screen over a
+      // Pause (`run.pause`, the Pause and its prompts being answered above: the Settings opened from it, and
+      // the Credits and Remap keys those Settings open; PICK, the ruling names the Settings alone: to undo,
+      // `screen.id === SETTINGS` in the place of `run.pause !== null`). It is left as it was on the plate of a
+      // stopped ride (`core.halted()`: tests/app/ride-fault.test.ts, "the one action is reached by every input
+      // the game takes") and on a hand, where it ends a tool's pick step and cancels the Banish confirm as
+      // Back does (tests/app/hand-back.test.ts). To undo the whole: the bracket after `core.state() === null`
+      // out.
       // The wait for a land is such a screen too (no ride is held yet): the pick that kept the Pause's word as
       // a way back there, while the page said it for the phone's Back (tests/app/wait-back.test.ts), went out
       // with that word of the page (the lead's ruling fr7w; the screens app builder's word of Dec 11, 2026,
       // 2:58 AM MT: "your pick of the wait and wait-back's pause are yours to settle in the same head").
-      if (intent.kind === 'pause' && core.state() === null) return 'none';
+      if (intent.kind === 'pause' && (core.state() === null || (!core.halted() && (core.state()!.run.end !== null || core.state()!.run.pause !== null)))) return 'none';
       // BACK ON THE DISCARD RUN CONFIRM CANCELS IT, AND THE PANEL STANDS (exact rules I4,
       // game-plan/GAME-PLAN-exact-rules.md l.147: "On a menu press once to close the deepest open detail first";
       // its table: "Discard run confirm | Resume panel of a run this build cannot read | Cancels and keeps the

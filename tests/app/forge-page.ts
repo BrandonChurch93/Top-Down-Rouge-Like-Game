@@ -22,6 +22,7 @@ import { emptyKept } from '../../src/ui/binders/g2/account';
 import type { Kept } from '../../src/ui/binders/g2/account';
 import { EARNED, screens as MAIN_SCREENS } from '../../src/ui/binders/main_menu';
 import type { Device } from '../../src/ui/binders/remap_keys';
+import { ENTER as MAP_ENTER, screens as MAP_SCREENS } from '../../src/ui/binders/world_map';
 import { composed, makeCore } from './helpers';
 import { CONTROLLER, KEYBOARD } from './pause-page';
 
@@ -71,9 +72,18 @@ export function forgePage(window: string, device: Device, at: string, more: Part
     for (let i = 0; i < controls().length && picture() !== id; i += 1) next();
     expect(picture(), `${at}: the focus comes to ${id} by steps`).toBe(id);
   };
-  /** The focus brought to a control, and Confirm. */
-  const press = (id: string): void => { to(id); confirm(); };
   const screen = (): string => core.screen().id;
+  /**
+   * The focus brought to a control, and Confirm. ON THE WORLD MAP the way into the land in focus is a Confirm
+   * where the focus stands: the ring lies on plaques alone and comes to no ENTER (the lead's ruling fr7za of
+   * Dec 11, 2026, 6:20 AM MT, (a); tests/app/map-enter-opens-land-in-focus.test.ts; turned that day by the
+   * screens app builder with the cure, for the files that enter a land on their way elsewhere).
+   */
+  const press = (id: string): void => {
+    if (id === MAP_ENTER && MAP_SCREENS.some((m) => m === screen())) { confirm(); return; }
+    to(id);
+    confirm();
+  };
   const moment = (): string => core.screen().moment ?? '';
   /** The controls of the screen that stands that take a press, one of each, in the order composed. */
   const live = () => [...new Map(controls().filter((c) => c.enabled).map((c) => [c.id, c] as const)).values()];

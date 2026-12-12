@@ -7,7 +7,7 @@ import { RULE_STREAMS } from './streams';
 import { stepSeconds } from './ticks';
 import type { SimEventBody } from './events';
 import { PART_STANDS } from './types';
-import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
+import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerGiven, PlayerNumbers, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
 
 /** The names of the player's options that reach the rules, in the order they are read. */
 export const OPTION_NAMES = ['reduceMotion', 'quickChests'] as const satisfies readonly (keyof PlayerOptions)[];
@@ -18,20 +18,52 @@ const OPTION_SETTINGS = { reduceMotion: 'reduce_motion', quickChests: 'quick_che
 /** The word the plan writes for a switch that is on (game-plan/BALANCE-feel.md l.466, l.467). */
 const WORD_ON = 'on';
 
-/** The options given, and no key for what was not given. */
-export function optionsGiven(given: PlayerOptions | undefined): PlayerOptions {
-  const out: PlayerOptions = {};
+/** The names of the player's numbers that reach the rules (PlayerNumbers of types.ts), in the order they are read. */
+export const OPTION_NUMBERS = ['cardInputDelayS'] as const satisfies readonly (keyof PlayerNumbers)[];
+export type OptionNumberName = (typeof OPTION_NUMBERS)[number];
+
+/** The data's number behind each number of the player: its start value, read when he gave none. */
+const NUMBER_SETTINGS = { cardInputDelayS: 'card_input_delay_s' } as const satisfies Record<OptionNumberName, string>;
+
+/**
+ * The options given, and no key for what was not given. A number is held where it is finite and not below
+ * 0 (PlayerNumbers of types.ts, WHAT IS HELD): one that is not is no number given, so a state never holds a
+ * number that a save could not carry or a guard could not count. A zero with a minus sign is held as plain
+ * zero, for the same save.
+ */
+export function optionsGiven(given: PlayerGiven | undefined): PlayerGiven {
+  const out: PlayerGiven = {};
   if (given === undefined) return out;
   for (const name of OPTION_NAMES) {
     const value = given[name];
     if (value !== undefined) out[name] = value;
   }
+  for (const name of OPTION_NUMBERS) {
+    const value = given[name];
+    if (typeof value === 'number' && Number.isFinite(value) && value >= 0) out[name] = value + 0;
+  }
   return out;
 }
 
 /** The loop's write of an option's change (the input `options`): the keys given are set, the others stand. */
-export function setOptions(state: State, given: PlayerOptions): void {
+export function setOptions(state: State, given: PlayerGiven): void {
   state.options = { ...state.options, ...optionsGiven(given) };
+}
+
+/**
+ * A number of the player, in the unit of its data name (`cardInputDelayS`: seconds). What the player gave
+ * stands (RunStart.options, then the inputs `options`); where he gave none, the data's start value
+ * (`card_input_delay_s`). The one reader of a number of his: no module reads `state.options` bare, and a
+ * rule that is the player's to set reads no `data.number` of that name (fault 46, row O3146: the cards' and
+ * the chests' guards read the data's start value, so the Settings' row moved nothing). It writes nothing,
+ * sends no event and draws from no stream.
+ * NOT EVERY READER OF THE DATA'S NUMBER TURNS: the Revive prompt's guard keeps `card_input_delay_s` of the
+ * data (the lead's working pick of ct102: "the row speaks of a hand and a card").
+ */
+export function optionNumber(state: State, data: SimData, name: OptionNumberName): number {
+  const given = state.options?.[name];
+  if (given !== undefined) return given;
+  return data.number(NUMBER_SETTINGS[name]);
 }
 
 /**
