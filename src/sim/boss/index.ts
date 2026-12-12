@@ -732,6 +732,8 @@ const SLAB = 'B612';
  */
 /** The Giant Bog Drowned's `wet hook rasp` (LA3, B563), Entry key 1: game-plan/boss-cards/LA3-blighted-mire.md l.189, "entry, hook noses out". */
 const HOOK_RASP = 'B563';
+/** The Drowned Colossus's `bell lip rasp` (LA3, B122), Entry key 2: game-plan/boss-cards/LA3-blighted-mire.md l.18, "bell lip rises side-on". */
+const BELL_LIP = 'B122';
 
 /**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
@@ -754,6 +756,7 @@ function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, 
   if (entryKeyBegins(ctx, WHET, tick, from)) sayMoment(ctx, body, WHET);
   if (entryKeyBegins(ctx, SLAB, tick, from)) sayMoment(ctx, body, SLAB);
   if (entryKeyBegins(ctx, HOOK_RASP, tick, from)) sayMoment(ctx, body, HOOK_RASP);
+  if (entryKeyBegins(ctx, BELL_LIP, tick, from)) sayMoment(ctx, body, BELL_LIP);
 }
 
 // ---------------------------------------------------------------------------------------------------
