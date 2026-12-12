@@ -101,6 +101,66 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: MAIN e6621f0f LAID UNDER agent/boss-2-rows BY A MERGE (THE LEAD'S br206; THE PROBER'S ROAD AND WORD): ONE CLASH, tests/tools/skips.list.ts; THE WHOLE OF tests/sim/boss GREEN ON THE JOIN (written 12:01 AM MT, Dec 12, 2026)
+
+WHY: the lead's br206: my heads over 55a33c3a (O3173, O2379, O3263's reading, the sweeps 9 to 16) are
+listed for a landing only as a head over main e6621f0fdf6f2c4562263d43346b18fddb1ead77. THE JOIN is
+bfe5a6dbf3eb82b12b01c27f2ee028b59e504836: parents c06b6c30b8a685f214f49a941d78c4b3b52054b5 (sweep 16)
+and e6621f0fdf6f2c4562263d43346b18fddb1ead77 (main); made on my seat, author and committer read by
+git var; a merge, no rebase, nothing forced. This head is the join with this record over it.
+
+THE ROAD (the prober's word of 11:05 PM MT, Dec 11; every git under GIT_NO_LAZY_FETCH=1; nothing beside
+any step; sweep 17 had ended 11:30:10 PM MT and its recheck 11:30:56 PM MT before the first step):
+1. The fetch of main by its full sha without blobs under a watcher (df each second, a kill under 2,400
+   MB): 11:31:08 to 11:31:11 PM MT, exit 0, free 2,959 to 2,942 MB.
+2. ONE base, 55a33c3a (15 ahead, 1,685 behind). Main changes 2,294 paths from it, 1,620 of them kept by
+   my sparse lines; 3 changed on both sides (src/sim/boss/warlord-la4.ts,
+   tests/sim/boss/runner-la7.test.ts, tests/tools/skips.list.ts). 1,585 ids to prove (main's side of
+   every kept path, the base's side of the three): 634 held, 951 lacking (194 MB by the trees' sizes,
+   the films of tests/world/light/proof the most of it). ONE fetch of the 951 by id (noop) under the
+   watcher: 11:32:29 to 11:32:34 PM MT, exit 0, free 2,790 MB; all 1,585 then answer blob.
+3. The read before the laying (merge-tree, renames off): ONE clash, tests/tools/skips.list.ts.
+   The merge (--no-stat --no-ff, the full sha): 11:33:09 to 11:33:11 PM MT; that one clash, the two
+   others joined by git; free 2,638 MB after.
+THE CLASH AND MY HAND (told to the prober before the laying and to the lead at 11:35 PM MT): one hunk
+of the list KEPT. The base holds the rows D6 (tests/lands/la3/level.ts) and D4
+(tests/lands/la4/sandkhan-outriders.test.ts) side by side; my line took D4 out with its cure
+(f74fc1d0, O2379, the lead's br202 (4)); main took D6 out (Land 3's cure, landed) and set four rows
+round D4 (tests/capture/not-judged.setup.ts, tests/capture/road-land2.test.ts, two of
+tests/lands/look). LAID: main's side whole less the D4 row; no D6 row. No other line of the file by my
+hand. Rule R53 (the join never holds a mark beside its cure): the D4 mark is out of
+tests/lands/la4/sandkhan-outriders.test.ts on my line and its row is out here.
+
+MEASURED ON THE JOIN'S TREE (bfe5a6db), each alone, niced:
+- `node tools/skips.mjs --check`: exit 0, 169 rows (12:00:09 AM MT, Dec 12).
+- `tsc --noEmit`, once: exit 0, no line (11:33:47 to 11:34:01 PM MT).
+- THE WHOLE OF `tests/sim/boss` (my own rule for a head that holds a merge): 455 files (the list of
+  `find tests/sim/boss -name '*.test.ts' | sort`, md5 0855b590a21b7b3847fc9091cc1418ed), 7,729 tests,
+  7,591 passed, 0 failed, 131 skipped, 7 todo; exit 0; 11:34:06 to 11:59:52 PM MT.
+- `tests/sim/boss/runner-la7.test.ts` alone: 31 passed, 0 failed (12:00:10 to 12:00:13 AM MT).
+- `tests/tools/skips.test.ts` alone: 14 passed, 0 failed (12:00:13 to 12:00:17 AM MT).
+- `tests/lands/la4/sandkhan-outriders.test.ts` alone (Land 4's file, the mark of D4 out of it on my
+  line with the cure of O2379): 2 passed, 0 failed (12:01:01 to 12:01:05 AM MT).
+BESIDE THE WHOLE RUN: no test, no tsc, no build, no git but none; reads of two test files and of
+index.ts; mails read (the prober's two), one line to the lead.
+NOT RUN on the join: the whole `npm test`, `npm run build`, any test outside `tests/sim/boss` but the
+two files named above. So UNKNOWN on this tree: the rest of tests/lands, tests/data, the page. The
+trial's own check stands for those.
+`src/data/MANIFEST.json`: not moved by a line of mine (the join takes main's). STORED RIDES: none
+moved by my hand; my line holds O3173 (51533712), a MOVER BY KIND, said in its own record below: the
+one stored ride with a rise played equal on my tree then; NOT played again on the join: UNKNOWN on the
+join until the stored rides are played over it (the lead's and the landing builder's to order).
+Free disk: 2,574 MB.
+
+WHAT A PLAYER SEES: nothing new by the join itself; it carries to main's side what the heads below
+say (O3173, O2379, the tests of the sweeps).
+
+OWED AFTER IT, not in this head: sweep 17 (run 11:04:34 to 11:30:10 PM MT on the tree of c06b6c30: 40
+changes, 37 caught, 3 stood, read at their columns; its verdicts and tests come as one head over this
+one, on the joined tree); the tool's memory of the changes made, by line number, is to be made anew by
+the text of the lines (index.ts moved with main); the prober's guard road for row O3282 on two files
+of mine the keeper names; the scene of the Standing Stone's lee.
+
 ## J2: O3041, SWEEP 16: 40 CHANGES, 35 CAUGHT (34 BY THE TOOL, 1 BY A SWEEP TEST THE TOOL'S LIST LACKED), 5 STOOD: 2 EQUALITIES, 2 CHANGE NOTHING BY READING, 1 PROBED WITH A TEST OWED (THE WALL'S HOLD OF A RIDE, ALONG X); THE TOOL'S LIST SET RIGHT; TWO RUNNER TESTS TAKE THEIR TAP OFF (O3282) (the lead's br192, br184 and br206, Dec 11, 2026; written 11:03 PM MT, Dec 11, 2026)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 101 files in this
