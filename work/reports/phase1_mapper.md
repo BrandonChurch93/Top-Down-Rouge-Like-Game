@@ -1,5 +1,32 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 9:08 AM MT, Dec 12: picks 1268 to 1284; twelve lots in, eleven out; two cure lots lent; row O3363 reserved
+
+No rev in this entry: rev 311 of `work/OWED.md` is NOT DONE (the segment of the mails is made, 316 files at 9:00 AM; the store and the page are not). The whole npm test NOT RUN. Free 10,785 MB (MEASURED, 9:05 AM). Every count of a lot below is STATED by the seat named; I rode nothing.
+
+LOTS IN (each saved whole, a digest line each in my ledger): AAJ (floor reader 4: 46 rows; six close candidates once ridden on main, 13 wait a landing, 14 stay); AAO (floor reader 4: the look the only open part: YES 1, O1683; UNKNOWN 1; NO 9); YP (floor reader 6: second-seat rides, red on main and green on the head as stated for O3316, O3065, O3256, O3232, O3181, O3354); AAE (the sample mapper: 21 rows: MET 3, MET as a moment 3, NO 5, UNKNOWN 10); AAQ (the sample mapper: 16 rows of the Defeat: MET 2, a look left 3, NO 10, UNKNOWN 1); AAK and AAR (floor reader 5: the four files of O31 75 of 75; six files 136 of 136); AAT (floor reader 5: eight files 65 of 65); AAM (the Land 8 builder: compose-dead 4 of 4, first-hand-lesson-strip 25 of 25); AAL (floor reader 8: 22 rows); AAN (floor reader 7: the 31 marked rows seen still, by where the cure stands: under main 3, under trial/t68 and not main 12, under neither 10, no head 1, NOT BEGUN 5); ZR (floor reader 3: twelve of fifteen rows by play of a new save); AAG (floor reader 1: 39 of 39 files green on plain main, 346 passed); the kit's builder's fifteen and the scene's builder's nine rows on nothing (no build of either not begun).
+
+PICKS, each with its reason (the plan line of each: the lead's pm273 (6) "DEAL NOW, and by HIGH mail", pm303 "no seat stands idle while rows stand open", RULE 24 (1)):
+- 1268 LOT AAP, floor reader 6: second-seat rides of nine heads that are not main. Reason: a count of one seat is STATED until a second rides it.
+- 1269 LOT AAQ, the sample mapper: sixteen rows of the Defeat against the lead's rule of 7:38 AM that the road after a Defeat is of the first ten minutes.
+- 1270 LOT AAR and 1274 LOT AAT, floor reader 5: rides on plain main of files that close candidates rest on (pm273: a close on a line NOT RUN stays open).
+- 1271: the prober places six rides that want assets-src (his rule pr141 (B)).
+- 1272 LOT AAS, floor reader 8: the ride list of the eighth: every sha the sheets call NOT UNDER MAIN against trial/t68.
+- 1273: the scene's builder's nine rows on nothing, a line a row.
+- 1275 LOT AAV (floor reader 4) and 1278 LOT AAW (floor reader 7): 120 of the screens and app builder's 234 open rows on nothing sorted: not begun, in hand, built, a look, waits, and LENDABLE or not by pm288. Reason: one owner holds 234 of the 501 rows on nothing while five builders stand with no build.
+- 1276, V1: his own six rows on nothing, then LOT AAU, a second reading of eight look-mark candidates (pm274 (7): no mark on one seat's reading).
+- 1277: the bodies' builder's two lines of `baked-ledger.json` owed to the ninth go on rows O2733 and O1535; no new rows (the open row holds them).
+- 1279 and 1280, CURE LOTS by pm288: O1634 to V1 (`src/ui/binders/level_up.ts`; his own red 998f78a3) and O3038 to the Land 8 builder (`src/app/game.ts` alone; floor reader 1's check d0855015). Both marked for the first ten minutes, seen still on main by floor reader 2's play, NOT BEGUN by floor reader 7's reading. The owner's yes came at 9:05 AM, with his term (the place of LEVEL UP beside the seal is a look, marked PICK) and his warning (his files stand far from main's: read at 0f5cbebb first). `src/ui/binders/loadout.ts` was named by me and taken back: not his to lend, owner UNKNOWN.
+- 1281: for both cure lots the red goes over main and the cure is written to lie in the owner's lines at 0f5cbebb too; the hand-in says which was ridden.
+- 1282 LOT AAX, floor reader 1: a play of the Defeat on main's built page, before the ring and inside it (O755, O962, O796, O486, O1930, O3309, O3331, O2440). Reason: the sample mapper holds one fall alone, on the computer, before a ring.
+- 1283 LOT AAY, floor reader 5: the clauses of O2651 and O1282 against the files he rode. 1284 LOT AAZ, floor reader 10: second-seat rides of six marked rows whose cure lies under neither main nor the eighth (O2253, O2968, O3150, O3220, O3238, O3261).
+
+ROW O3363 RESERVED (the ledger and the store read first: no open row holds it): the Brigand Quarrelmaster under the outline's gate in front of a solid on both phones, by the bodies' builder's judge on 60bf1d02 (STATED by him); the giants' painter with the bodies' builder; cause UNKNOWN; no mark.
+
+MY SLIP, SAID TO THE LEAD AT 9:06 AM: my mail of 9:05 AM spoke of a mark on O2530; the row carries none in the store of rev 310 (MEASURED).
+
+TO THE LEAD AT 9:05 AM (15 lines): the lots in and out; the cure lots; the seats with no build of their own (the kit's, the scene's, the sheets' builders); close candidates for rev 311 (O701, O627, O3086, O3073, O2729, O2531), three read at the source by me first; O1282 (names Brandon: the frame time on a real card); O2530 and O755 (his); the three look marks floor reader 4 gainsays (O2164, O2633, O1484) stand until I read them.
+
 ## 8:51 AM MT, Dec 12: OWED rev 310 pushed and handed in (7487ed84); picks 1250 to 1267; three rows reserved
 
 REV 310 (MEASURED): `7487ed844275cefef00ce12e16efc7ef4e0d0721` on `agent/phase2-map`, one commit over the cut `1bfd0609`, itself one over rev 309 `8f1636dc`; two paths, `work/OWED.md` (31,439,482 bytes) and `work/OWED-LEFT.md` (5,897,472 bytes); the trailer once; main `e6621f0f` by `git ls-remote` at 8:47 AM before the push; read back by `git ls-remote` after it. Handed in to the lead by full sha at 8:47 AM, 15 lines. The store closed at 7:16 AM: 3,352 rows, 1,318 open (nothing 501, the lead 259, another owner 196, Brandon 123, the phase 97, not owed 142); 21 new rows (O3333 to O3354, O3348 empty); 10 closes; 27 moves; 362 files of mail laid; the mark of the first ten minutes on 92 open rows (58 by a line, 34 by my reading) as it stood before the lead's pm311; the look mark on 30 rows, 29 open. The page whole was 37,034,081 bytes; the cut (pm288 (10)) took 3,490 older second readings of 1,159 open rows to the file beside it and kept 1,496 for a sha or a test file the row would lose. NOT RUN: npm test, tsc, build (no whole run for a rev of the list). Free disk 10,844 MB.
