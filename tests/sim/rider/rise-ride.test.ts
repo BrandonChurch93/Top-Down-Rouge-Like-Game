@@ -31,7 +31,12 @@
 // too, clause (15)), the rider of tests/sound/arms.ts who rides at the nearest body and falls by it:
 //  - `none`: a new save, no Revive owned: his first lethal hit is his last;
 //  - `riser`: the Revive owned; at the prompt he answers Rise again, rides on, and falls a second time;
-//  - `faller`: the Revive owned; at the prompt he answers Fall.
+//  - `faller`: the Revive owned; at the prompt he answers Fall;
+//  - `turner` (clauses (16) to (18)): the Revive owned and Rise again answered as the riser's, but the bed's
+//    kiter (EveryTickRider) till the first tick a live hazard is on the field, a shot in flight or a pool, or
+//    half the level is gone, and from then the rider at the nearest body. So he lives till the shooters and
+//    the layers of pools are on the field and falls among them: on the bed's level and on every level of the
+//    land after it, both seeds.
 // Under the prompt the two who own the Revive try the door first: both answers while the guard stands, then
 // every input that is no answer of the prompt, one a call (Cancel, the page's Back, among them), and only
 // then their answer.
@@ -45,11 +50,19 @@
 // the riser on the first level of every land, both seeds, where a mark does stand in its tell at a fall,
 // and is red if none does on any: it says so rather than hold nothing.
 //
+// THE SHOTS AND THE POOLS AT A FALL: the three knights above meet none (they fall by a touch before a
+// shooter's shot is in the air), so clauses (9) and (15) hold "no shot flies, each pool stands with its end"
+// over none. The turner does: clause (16) is red if on no ride of his a shot is in flight at his fall, or
+// on none a pool lies; clause (17) follows each pool of a fall to its own end; clause (18) holds the safety
+// on his rides, among them.
+//
 // NOT HELD HERE, and said so that no clause is read for more than it holds:
-//  - a shot in flight or a pool at a fall: no ride of these knights, nor of the bed's fighter on the same
-//    levels, meets one (they fall by a touch before a shooter's shot is in the air). Clauses (9) and (15)
-//    hold "no shot flies, each pool stands with its end" over none. ./rise.test.ts and ./life.test.ts hold
-//    them on their stage;
+//  - a pool THAT CAN HURT, at a fall or inside the safety ("harmless to the rider during
+//    `revive_safety_s`", and J10 of the same file, l.216): the pools the turner's rides meet are the waves'
+//    own, and each carries an `effect` (a slow patch or a solid: src/sim/contract/types.ts, Hazard.effect),
+//    so none of them ever lands a hit. Clause (18) holds "no hit lands inside the safety" among them and is
+//    no proof that a hurting pool is turned away. ./rise.test.ts and ./life.test.ts hold that on their
+//    stage. Whether a slow patch slows him inside the safety is held nowhere here;
 //  - a chest or a queued hand at a fall: none waited at any of these falls. Clause (10) holds their counts
 //    over none, and clause (12) the half "with nothing waiting the world goes on in that call" alone;
 //    tests/sim/loop/gate.test.ts holds the order (the revive, then the touched chest, then the hands) on
@@ -65,7 +78,7 @@ import { settingNumber } from '../../../src/data/index';
 import { buildModules, createSim, levelId, ticksOf } from '../../../src/sim/index';
 import type { Checkpoint, InputBody, LevelId, Modules, RunStart, SimEvent, State } from '../../../src/sim/index';
 import { AtRider } from '../../sound/arms';
-import { BED_SEEDS, data, realModules, start } from '../integration/bed';
+import { BED_SEEDS, EveryTickRider, data, realModules, start } from '../integration/bed';
 import { LEVEL_LIMIT_MS } from './ride-limit';
 
 vi.setConfig({ testTimeout: LEVEL_LIMIT_MS });
@@ -84,7 +97,7 @@ const BOSS_REST_S = settingNumber('revive_boss_rest_s');
 /** The prompt's guard, in calls of step(): the guard of a hand (the rider's pick; the header says where). */
 const GUARD = ticksOf(settingNumber('card_input_delay_s'));
 
-type Who = 'none' | 'riser' | 'faller';
+type Who = 'none' | 'riser' | 'faller' | 'turner';
 const WHO: readonly Who[] = ['none', 'riser', 'faller'];
 const OWNERS: readonly Who[] = ['riser', 'faller'];
 
@@ -166,6 +179,8 @@ interface Step {
   end: string | null;
   /** Whether the call left the state as it found it, the gate's clock aside. Read under the prompt alone. */
   still: boolean | null;
+  /** The pools on the field after the call, as the watch reads them (Seen.pools). */
+  pools: string[];
 }
 
 interface Asked { gate: number; tick: number; from: { x: number; y: number }; radius: number; distance: number }
@@ -219,7 +234,31 @@ function underPrompt(state: State, who: Who, tried: { n: number }): InputBody[] 
   const other = NO_ANSWERS[tried.n];
   tried.n += ONCE;
   if (other !== undefined) return [other];
-  return [who === 'riser' ? RISE : FALL];
+  return [who === 'faller' ? FALL : RISE];
+}
+
+/**
+ * THE KNIGHT WHO LIVES TILL A SHOT FLIES OR A POOL LIES: the bed's kiter (EveryTickRider, the same seed)
+ * until the first tick a live hazard is on the field or half the level is gone, and from then the knight
+ * who rides at the nearest body (AtRider). A rider's reckoning and no rule: he reads the state and answers
+ * through inputs alone. He turns once and under no overlay.
+ */
+class TurnRider {
+  private readonly kiter: EveryTickRider;
+  private readonly at: AtRider;
+  private turned = false;
+
+  constructor(seed: number, private readonly length: number) {
+    this.kiter = new EveryTickRider(seed);
+    this.at = new AtRider(seed);
+  }
+
+  inputs(state: State): InputBody[] {
+    if (!this.turned && state.run.overlay === null) {
+      this.turned = state.hazards.some((h) => h.phase === 'live') || state.clock.wave + state.clock.wave >= this.length;
+    }
+    return this.turned ? this.at.inputs(state) : this.kiter.inputs(state);
+  }
 }
 
 function ride(who: Who, seed: number, id: LevelId): RiseRide {
@@ -228,11 +267,11 @@ function ride(who: Who, seed: number, id: LevelId): RiseRide {
   const begun: RunStart = who === 'none' ? on : { ...on, purchases: { ...on.purchases, revive: true } };
   const out: RiseRide = { steps: [], rises: [], pushes: [], rests: [], last: undefined as unknown as Seen };
   const sim = createSim(begun, seed, 'computer', watched(out));
-  const rider = new AtRider(seed);
+  const length = ticksOf(data.level(id).lengthS);
+  const rider = who === 'turner' ? new TurnRider(seed, length) : new AtRider(seed);
   const tried = { n: NONE };
   // A ride ends with its run (or at one of its two stops below); the cap is the bed's own, twice the level's
   // length, and is never met by a run that ends.
-  const length = ticksOf(data.level(id).lengthS);
   const cap = length + length;
   for (let n = NONE; n < cap && sim.state.run.end === null; n++) {
     const before = sim.state;
@@ -252,6 +291,7 @@ function ride(who: Who, seed: number, id: LevelId): RiseRide {
       inputFrom: state.run.overlay === null ? null : state.run.overlay.inputFrom,
       end: state.run.end === null ? null : state.run.end.route,
       still: frame0 === null ? null : frame(state) === frame0,
+      pools: state.hazards.filter((h) => h.phase === 'live' && !h.once).map((h) => `${h.id} till ${h.endAt}`),
     });
     // THE RIDE'S TWO STOPS, which a right game never meets: a knight at no health whom the world rides on
     // without (no prompt and no end), and a rise beyond the data's charges. Under such a fault the ride
@@ -519,6 +559,78 @@ describe('the fall and the rise on the real loop (GAME-PLAN-exact-rules.md l.93,
       }
     }
     expect(met.length, 'no knight fell with a mark in its tell: the clause holds nothing').toBeGreaterThan(NONE);
+    expect(faults, shown(faults)).toEqual([]);
+  });
+
+  /**
+   * The turner's rides: the bed's own level and every level of the land after it, both seeds.
+   * PICK (game-plan/GAME-PLAN-exact-rules.md l.95, G2, names no level): these levels, because on them his
+   * rides meet both a shot in flight and a pool at a fall (the builder's probes of Dec 12, 2026, STATED in
+   * work/reports/rider_field_builder.md; clause (16) is red when they no longer do). To undo: other levels
+   * here.
+   */
+  function turnerRides(): { name: string; r: RiseRide }[] {
+    const lands = data.tables.levels;
+    const after = lands[lands.findIndex((land) => land.levels.some((row) => levelId({ land: land.number, level: row.level }) === start.level)) + ONCE]!;
+    const ids: LevelId[] = [start.level, ...after.levels.map((row) => levelId({ land: after.number, level: row.level }))];
+    return ids.flatMap((id) => BED_SEEDS.map((seed) => ({ name: `${id}, seed ${seed}`, r: rideOf('turner', seed, id) })));
+  }
+
+  it('(16) turner, the bed\'s level and every level of the land after it, both seeds: G2, "Clear every enemy projectile in flight and all active tells or marks; existing pools keep their remaining lives": on one ride at least a shot is in flight at his fall, and on one at least a pool lies; on every ride he rises once, no shot flies after the rise, no mark stands in its tell, and each pool stands with its end', () => {
+    const shot: string[] = [];
+    const pooled: string[] = [];
+    const faults: string[] = [];
+    for (const { name, r } of turnerRides()) {
+      if (r.rises.length !== ONCE) {
+        faults.push(`${name}: he rose ${r.rises.length} times`);
+        continue;
+      }
+      const { before, after } = r.rises[NONE]!;
+      if (before.shots.length > NONE) shot.push(name);
+      if (before.pools.length > NONE) pooled.push(name);
+      if (after.shots.length > NONE) faults.push(`${name}: of ${before.shots.length} shot(s) in flight at his fall ${after.shots.length} fly after the rise`);
+      if (after.tells.length > NONE) faults.push(`${name}: of ${before.tells.length} mark(s) in their tell at his fall ${after.tells.length} stand after the rise`);
+      if (JSON.stringify(after.pools) !== JSON.stringify(before.pools)) faults.push(`${name}: the pools were ${before.pools.join(', ')} and are ${after.pools.join(', ')}`);
+    }
+    expect(shot.length, 'no knight fell with a shot in flight: the clause holds nothing of a shot').toBeGreaterThan(NONE);
+    expect(pooled.length, 'no knight fell with a pool on the field: the clause holds nothing of a pool').toBeGreaterThan(NONE);
+    expect(faults, shown(faults)).toEqual([]);
+  });
+
+  it('(17) turner: G2, "existing pools keep their remaining lives": each pool that lay at his fall is on the field on every world tick after the rise that is before its end, and on none past it; on one ride at least he outlives a pool of his fall', () => {
+    const outlived: string[] = [];
+    const faults: string[] = [];
+    for (const { name, r } of turnerRides()) {
+      const rise = r.rises[NONE];
+      if (rise === undefined) continue; // Clause (16)'s fault.
+      const lived = afterRise(r).filter((s) => s.worldTick);
+      // A pool is read as the watch wrote it: its id and its end (Seen.pools).
+      for (const pool of rise.before.pools) {
+        const end = Number(pool.slice(pool.lastIndexOf(' ') + ONCE));
+        const gone = lived.find((s) => s.tick < end && !s.pools.includes(pool));
+        const late = lived.find((s) => s.tick > end && s.pools.includes(pool));
+        if (gone !== undefined) faults.push(`${name}: the pool ${pool} is gone at world tick ${gone.tick}, ${end - gone.tick} before its end`);
+        if (late !== undefined) faults.push(`${name}: the pool ${pool} lies yet at world tick ${late.tick}`);
+        if (lived.some((s) => s.tick > end)) outlived.push(`${name}: ${pool}`);
+      }
+    }
+    expect(outlived.length, 'no knight outlived a pool of his fall: the clause holds no end').toBeGreaterThan(NONE);
+    expect(faults, shown(faults)).toEqual([]);
+  });
+
+  it('(18) turner: G2, the safety among the shooters and the pools: on every ride the revive\'s safety ends revive_safety_s after the tick of the rise, he rides on past it, and on no world tick before it does a hit land or his health fall', () => {
+    const faults: string[] = [];
+    for (const { name, r } of turnerRides()) {
+      const rise = r.rises[NONE];
+      if (rise === undefined) continue; // Clause (16)'s fault.
+      const until = rise.after.tick + SAFE;
+      if (rise.after.reviveSafetyUntil !== until || rise.after.safetyUntil < until) faults.push(`${name}: the safety ends at ${rise.after.reviveSafetyUntil} (${rise.after.safetyUntil}), not ${until}`);
+      const lived = afterRise(r).filter((s) => s.worldTick);
+      if (!(lived[lived.length - ONCE]!.tick > until)) faults.push(`${name}: the ride after the rise is shorter than the safety`);
+      for (const s of lived) {
+        if (s.tick < until && (s.hits.length > NONE || s.hp1 < s.hp0)) faults.push(`${name}: world tick ${s.tick}, ${until - s.tick} before the safety's end: ${s.hits.map((h) => h.attack).join(', ')}, ${s.hp0} to ${s.hp1}`);
+      }
+    }
     expect(faults, shown(faults)).toEqual([]);
   });
 });
