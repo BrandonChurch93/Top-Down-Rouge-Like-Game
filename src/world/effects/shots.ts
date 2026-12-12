@@ -231,18 +231,32 @@ const isArrowed = (l: QuarrelLook): boolean => l === 'arrowed' || l === 'arrowed
 export const THORN = 'fx-thorn/thorn';
 export const HEXBOLT = 'fx-hexbolt/hexbolt';
 export const SPIT = 'fx-spit/spit';
+/** The frames of the four missiles of the lead's fx146 (Dec 12, 2026, 12:29 AM MT), each the one piece of its own part (assets-src/fx-javelin, fx-cinder, fx-wispbolt, fx-chime: part.json). */
+export const JAVELIN = 'fx-javelin/javelin';
+export const CINDER = 'fx-cinder/cinder';
+export const WISPBOLT = 'fx-wispbolt/wispbolt';
+export const CHIME = 'fx-chime/chime';
 /**
  * Beside the knife, by the lead's fx141 ("YOUR THREE PICKS STAND as working looks under the guard: the thorn take 1
  * (the arrow), the hex bolt take 2 (the shard), the spit take 1 (the bile). Cut and build them"): the Thorn
  * Archer's thorn arrow and the Elder Briar Witch's hex bolt of land 2, the Venom Toad's spit of land 3. WORKING
  * LOOKS, none called finished. Where the pack holds no piece of a body named here its shot stays the arrow
  * (shotPainter), so a name here costs a game without the piece nothing.
+ * And by the lead's fx146 ("Your four picks stand as working looks under the guard: the javelin take 2, the icicle
+ * spear; the cinder take 1, the coal; the lantern bolt take 1, the flame; the Cantors bolt take 2, the banded
+ * lozenge ... Cut them and build them"): the missiles of the regular Skirmishers of Lands 5 to 8
+ * (game-plan/ENEMIES-rosters.md l.515, l.627, l.741, l.855; ENEMIES-behaviours.md l.692 to l.695). The Sun-Cult
+ * Archer of Land 4 shoots an arrow and is not named: the quarrel's arrow is his.
  */
 export const THROWN: Readonly<Record<string, string>> = {
   enemy_la1_fox_plunder_rider: LEG_KNIFE,
   enemy_la2_thorn_archer: THORN,
   enemy_la2_elder_briar_witch: HEXBOLT,
   enemy_la3_venom_toad: SPIT,
+  enemy_la5_rime_javelineer: JAVELIN,
+  enemy_la6_cinder_acolyte: CINDER,
+  enemy_la7_will_o_wisp: WISPBOLT,
+  enemy_la8_choir_cantor: CHIME,
 };
 
 /**
@@ -305,6 +319,22 @@ export interface Figure { dark: number; tail: number; parts: readonly FigurePart
  * (10:45 PM MT) under the arrow's dark ash (QUARREL.shaft) the whole thorn read as one black bar with the painted
  * shaft lost in it; in its own bark the bar is the thorn's wood and the painted lines show on it. Paint of the
  * missile, of no palette of danger (held by the test for every palette of the marks).
+ * THE FOUR OF fx146, PICKS T6 to T10, mine by rule 24 (1); each figure follows the outline its cut MEASURED (T1),
+ * each share is of the piece's breadth with its clear margin, and each paint is the mean of the darkest fifth of
+ * the kept piece's own paint (T5's measure, Dec 12, 2026, 12:37 AM MT):
+ * T6, THE JAVELIN: the tuft of fur a box at the piece's breadth and its neck, the haft a box, the head of ice its
+ * shoulder and one triangle to the point. No part is by the disk: the haft is two thirds of the breadth and the
+ * fit holds by it and the lines (held on sixteen ways by the test).
+ * T7, THE CINDER: the flame behind the coal three boxes that widen toward it, the coal A ROUND of two radii as
+ * the spit's glob is (T4), under the piece's leading half; the disk sits under the piece's middle (l.203).
+ * T8, THE LANTERN BOLT: the two tatters a box and the flame's broad root a box at the piece's breadth, its body
+ * a box, its tip one triangle.
+ * T9, THE CANTOR'S BOLT: ONE ROUND of two radii, the piece's half length and the lozenge's half breadth, and its
+ * middle band of bronze a box, the one place the piece is at its full breadth. Why a round and no steps of boxes:
+ * the lozenge narrows evenly to both ends, and lines laid about steps would stand round it as a stair where it
+ * is smooth; the round stands off its two points by less than a third of its half breadth.
+ * T10, THE TAIL begins as broad as each piece's own butt as MEASURED in the first stretch of its outline (the
+ * tuft, the flame's thin end, the tatters, the lozenge's end), never broader than the figure's butt.
  */
 export const FIGURES: Readonly<Record<string, Figure>> = {
   [LEG_KNIFE]: {
@@ -336,6 +366,41 @@ export const FIGURES: Readonly<Record<string, Figure>> = {
       { shape: 'box', from: 0, to: 0.25, wide: 0.38 },
       { shape: 'box', from: 0.25, to: 0.55, wide: 0.5 },
       { shape: 'disc', from: 0.5, to: 1, wide: 1 },
+    ],
+  },
+  [JAVELIN]: {
+    dark: 0x1a110a, tail: 0.7,
+    parts: [
+      { shape: 'box', from: 0, to: 0.25, wide: 0.96 },
+      { shape: 'box', from: 0.25, to: 0.3, wide: 0.76 },
+      { shape: 'box', from: 0.3, to: 0.55, wide: 0.67 },
+      { shape: 'box', from: 0.55, to: 0.65, wide: 0.84 },
+      { shape: 'tri', from: 0.65, to: 1, wide: 0.84 },
+    ],
+  },
+  [CINDER]: {
+    dark: 0x1b0a02, tail: 0.3,
+    parts: [
+      { shape: 'box', from: 0, to: 0.2, wide: 0.38 },
+      { shape: 'box', from: 0.2, to: 0.4, wide: 0.55 },
+      { shape: 'box', from: 0.4, to: 0.6, wide: 0.76 },
+      { shape: 'disc', from: 0.55, to: 1, wide: 0.97 },
+    ],
+  },
+  [WISPBOLT]: {
+    dark: 0x121520, tail: 0.6,
+    parts: [
+      { shape: 'box', from: 0, to: 0.1, wide: 0.8 },
+      { shape: 'box', from: 0.1, to: 0.4, wide: 0.96 },
+      { shape: 'box', from: 0.4, to: 0.65, wide: 0.84 },
+      { shape: 'tri', from: 0.65, to: 1, wide: 0.7 },
+    ],
+  },
+  [CHIME]: {
+    dark: 0x1c1518, tail: 0.3,
+    parts: [
+      { shape: 'disc', from: 0, to: 1, wide: 0.86 },
+      { shape: 'box', from: 0.45, to: 0.55, wide: 0.96 },
     ],
   },
 };
@@ -595,8 +660,9 @@ export function sightGlint(sink: WorldSink, x: number, y: number, share: number,
  * round (`roundShot`).
  * NOT TOLD by the item, so not drawn: the ease from the bow's mouth (no height of the mouth on a shot's item:
  * it is born at the flight height over its ground point). WHICH missile it is the item says since the contract's
- * ct86 (WorldItem.by): the Runner's knife, the Thorn Archer's thorn, the Elder Briar Witch's hex bolt and the
- * Venom Toad's spit are laid as their own pieces where the pack holds them (THROWN, FIGURES, thrownShot); every
+ * ct86 (WorldItem.by): the Runner's knife, the Thorn Archer's thorn, the Elder Briar Witch's hex bolt, the
+ * Venom Toad's spit, the Rime Javelineer's javelin, the Cinder Acolyte's cinder, the Will-o'-Wisp's lantern bolt
+ * and the Choir Cantor's bolt are laid as their own pieces where the pack holds them (THROWN, FIGURES, thrownShot); every
  * other enemy's shot is still laid as the arrow (kit/FAULTS.md "one thing reads as another", a row a body).
  */
 export function shotFacts(item: WorldItem): QuarrelFacts | null {
