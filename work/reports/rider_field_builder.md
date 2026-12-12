@@ -1,3 +1,103 @@
+## Dec 12, 2026, 2:42 AM MT: ROWS O3203, O3207, O3208, O3209: FOUR CLAUSES OF MINE TRUE ONLY AT THE STORED ROW OF THE FIELD'S VIEW, MENDED TO HOLD AT EVERY ROW: eda1766b. TESTS ALONE; NO src, NO STORED RIDE, NO MANIFEST MOVED
+
+THE HEAD: eda1766b755eacb10112d66d8e59f1336174d0c7, branch agent/rider-zoom-rows-four, parent main
+e6621f0fdf6f2c4562263d43346b18fddb1ead77, tree ae3d5da6f59788966980325b8e5014af480cd792, ONE commit, four
+paths: tests/sim/field/walls.test.ts (+52 −36), tests/sim/field/schedule-held.test.ts (+69 −38),
+tests/sim/rider/holed-ride.test.ts (+139 −96), tests/sim/rider/ridge-ride.test.ts (+103 −34). Not on this
+record's stack: made in the third tree /tmp/rf-main by the prober's road. Pushed on the prober's GO at 2:42:09 AM, read back at origin 2:42:12 AM.
+Taken by rule 24 (6): the keeper's four free rows of my unit after the camera rows. Found by floor reader 5
+on Dec 11 with field_zoom_start turned on disk. A PLAYER SEES NOTHING: no file of the game is touched.
+
+NO FAULT OF THE GAME IN ANY OF THE FOUR. Each clause leaned on something that is true at the stored row
+(0.75) and is not a rule of the plan. The causes below were read by probes (untracked zz files, each ridden
+alone, removed by their whole paths); a probe's figure is STATED until a test holds it, and each cause is
+now held by the mended test named with it.
+
+### O3203, tests/sim/field/walls.test.ts l.149: "expected 0 to be greater than 0" at 0.67
+THE CAUSE: geometry. The clause drew places round the grown rectangle in ONE window (the widest) at the
+data's own start and asked that a pillar of the Great Yard moved at least one. At the closest row the grown
+rectangle of that window (half width 10.179, half height 5.395, STATED) passes no pillar (BALANCE-feel.md
+l.305): 0 of 400 places moved over 40 seeds (STATED). With the bed's own two seeds a row over all four
+windows: at 0.67 only the narrowest window moves any (4 of 20); every other row and window moves 3 to 7 of
+20 (STATED).
+THE MEND: the pillar clause is ridden at every row of field_zoom_start_choices in every window of the plan.
+Every place given back is asked what it was asked before (off screen, clear of every solid, at the clear
+from the pillar that moved it and no farther); the bed is asked row by row: some place stood as drawn and
+some place was moved, in some window.
+PICK (mine, rule 24 (1)): the bed line is per ROW, not per row and window. Reason: that a pillar lies on the
+grown rectangle's edge is a property of the yard's size against the window, not a rule; the law (a place
+moved is moved right) is asked wherever one is moved. Easy to undo: the count is kept per window too.
+
+### O3207, tests/sim/rider/holed-ride.test.ts l.243: "expected [ +0, 3.4, 119 ] to deeply equal [ +0, 3.128, 119 ]" at 0.67
+THE CAUSE: clause (e) reads "his own speed" off a TWIN ride with no patch. The two rides go at two speeds,
+so they stand at two places, and a body the land sends reaches one and not the other; the crowd rule
+(BALANCE-feel.md l.249, rider_small_crowd_mult, src/sim/rider/stand.ts) then takes its share of the twin
+for a tick. At 0.67 a body bumps the twin at tick 118 and slows it at tick 119 (STATED). The twin was the
+wrong measure on that tick; the rider's speed in the patch was right.
+THE MEND: every ride of the file is ridden at every row. Each tick records the least gap of his circle to an
+enemy's, before the step and after. (e) holds the equality on every tick where that gap is more than one
+tick's ride in BOTH rides; on the other ticks his speed is at most the patch's share of his whole speed;
+and the free ticks outnumber the others.
+STATED from the probe (no test names the count): at 0.67 4 ticks are of the second kind, at the other three
+rows none, so at the stored row the clause asks exactly what it asked.
+PICK (mine): the premise is "one tick's ride" of gap, computed from his speed and the tick, no number typed.
+Reason: a body farther than that cannot overlap his circle within the step. PICK (mine): on a crowded tick
+the clause is an upper bound, not an equality with a crowd count. Reason: the crowd rule has its own tests
+(tests/sim/rider/crowd.test.ts); this file is the patch's.
+
+### O3208, tests/sim/rider/ridge-ride.test.ts l.234: "expected null not to be null" at 0.67, seed 20261202
+THE CAUSE: on that ride a carrier's own blow (its Hook, a sector, live on ticks 270 to 276, STATED) lies on
+him on the tick the ridge ends (274). wayOut is null there WITH NO DOOR LAID AT ALL; with every hazard but
+the ridge taken away for the asking the door is a way (STATED). The Hook alone shuts him in, which is the
+plan's rule for a blow that lands now, and no word of the ridge (ENEMIES-behaviours.md l.559 to 568).
+THE MEND: ridden at every row over the bed's seeds, each ride once. Each asking that looks for a way is made
+three ways on the same state: as the field stands, with the ridge alone, and with no door laid. Alone: a
+way on the far side, always. As the field stands: a way on the far side, or null only where it is null
+with no door laid either. A bed clause: at each row some seed finds each way as the field stands. No asking
+changes the state (asked).
+PICK (mine): "null as it stands is allowed only where null with no door" rather than naming the Hook.
+Reason: any blow of the land may lie on him; the clause must not name one enemy of one land.
+
+### O3209, tests/sim/field/schedule-held.test.ts l.225: "seed 3: expected [ 'standard', 'food' ] to be undefined" at 0.83; "seed 2: expected [ 'food' ] to be undefined" at 1.00
+THE CAUSE: each try of a prop that waits draws its bearing anew (src/sim/field/index.ts, owedProps and
+placeProp). A place drawn beside one of the yard's own pillars is moved by it, and where that moves it into
+sight it waits again, with the queue behind it. The clause asked that ALL that waited were laid on the
+first tick the place was free: true of every seed of the bed at 0.67 and 0.75, not of one seed at 0.83 and
+one at 1.00 (of 31 beds over the four rows 29 drain on the first tick, 2 on the second, STATED).
+THE MEND: ridden at every row. After the solid goes, tick by tick, the kinds laid and then the kinds owed
+are the waiting list in its order (oldest first, none passed over); none is laid in sight; all are laid
+before the next standard prop is due (the room is computed from the schedule's settings). The bed row by
+row: more than one seed, and on one at least all are laid on the first tick.
+PICK (mine): the bound "before the next standard prop is due". Reason: the plan gives the order and the
+off-screen rule (BALANCE-feel.md l.398, l.404), not a count of ticks; the next due thing is the first
+moment a longer wait would be seen by the schedule itself.
+
+### MEASURED (each file alone, niced, in /tmp/rf-main on main e6621f0f; the row turned on disk in src/data/settings.json, --fsModuleCache=false; logs /tmp/o-box/turn/)
+RED FIRST, main's files, 2:20:57 to 2:25:09 AM and 2:37:45 to 2:38:10 AM:
+- walls (md5 1abe8c59) 0.67: exit 1, 1 failed | 40 passed (41), l.149. 0.83: exit 0, 41 passed.
+- holed-ride (37631f41) 0.67: exit 1, 1 failed | 4 passed (5), l.243. 0.83: exit 0, 5 passed.
+- ridge-ride (1753c0a7) 0.67: exit 1, 1 failed | 1 passed (2), l.234. 0.83: exit 0, 2 passed.
+- schedule-held (1824b552) 0.83 and 1.00: exit 1, 1 failed | 10 passed (11) each, l.225. 0.67: exit 0.
+AFTER, the mended files, 2:38:10 to 2:40:03 AM, sixteen rides, every exit 0, at the stored row and at 0.67,
+0.83, 1.00: walls (ec464545) 41 passed (41); holed-ride (372ceadc) 17 passed (17); ridge-ride (4756a799)
+9 passed (9); schedule-held (9b72aed6) 11 passed (11).
+tsc of the four files by a scratch tsconfig outside the tree (/tmp/o-box/turn/tsconfig.four.json): exit 0.
+The row laid back by git restore --source=HEAD --worktree: hash-object ddd3431b = HEAD's blob.
+NOT RUN: npm test, the whole tsc, the build, replay, any other file. Main's walls, holed-ride and ridge-ride
+at 1.00 were ridden only in the first round (2:23:47 to 2:24:06 AM): walls exit 0, ridge-ride exit 0;
+holed-ride exit 1 by the VOID clause l.155 alone (1 failed | 4 passed (5), l.243 not red there), and not
+ridden again at 1.00 with the card laid.
+UNKNOWN: whether any other file of tests/sim/rider or tests/sim/field is red at a turned row beyond the
+keeper's rows; I rode only the seven files of the rows.
+
+### SLIPS OF MINE
+- 2:22:28 to 2:22:39 AM I pushed 55f7a3de BESIDE three rides (main's walls, holed-ride and ridge-ride at
+  0.83). Said to the prober and the lead; the three thrown away and ridden again alone at 2:37:51 to
+  2:38:10 AM (the figures above are the second ride's).
+- holed-ride's first red ride at 0.67 carried a second red, l.155, that was VOID: the plan card
+  game-plan/boss-cards/LA7-gloaming-glade.md was not among the tree's sparse lines. The line was added on
+  the prober's yes; ridden again, l.243 is the one red.
+
 ## Dec 12, 2026, 2:26 AM MT: THREE PIECES SINCE THE CUT'S CURE: ROW O3282 (f5c33f7d), ROWS O3205, O3206, O3215 (55f7a3de), AND THE THREE LAND FILES OF ROW O3320 RIDDEN ON THE CUT. ALL TESTS ALONE; NO src, NO STORED RIDE, NO MANIFEST MOVED
 
 Neither head is on this record's stack: each is ONE commit over main e6621f0fdf6f2c4562263d43346b18fddb1ead77,
