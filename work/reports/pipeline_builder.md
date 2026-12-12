@@ -2,6 +2,27 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 7:36 PM MT: O3191, the second commit: the two made files, made anew (MY SLIP in 86f6f6d0)
+
+MY SLIP: 86f6f6d0 carried 18 layouts and did not run the two makers that a carry owes. Found by my own hand at 7:20 PM, said to the keeper and the app's builder at once; 86f6f6d0 is not the last word of the row, this commit is.
+
+What this commit holds, three paths and no other:
+
+- `parts/SCREENS.md`, made anew by `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts`: carried files 3639 to 3657, pieces listed and laid painted 148,425 to 149,079; the row of `teach_captions` 99 to 117 files, 4618 to 5272 pieces. `tests/tools/parts-screens.test.ts` after it: 6 passed of 6.
+- `assets-src/ui-kit/owed/ICONS-OWED.md`, made anew by `python3 -B assets-src/ui-kit/owed/make.py`: 3 lines moved. `make.py --check` said FAULT before ("is not what the tree gives now") and says "owed icons: whole" after. `tests/world/kit/ui_kit.owed.test.ts` after it: 3 passed of 3.
+- this record.
+
+What does not move, and how I know:
+
+- `assets-src/ui-kit/well.lined.json`: the 18 files hold no well.
+- `assets-src/ui-kit/trim/asked.json`: it keeps the widest draw of each picture alone. The two mouse icons are cut 70 x 102 px for `teach_captions/teach_ride_mouse_hold_computer_t150` at 3840 x 2160 (51 units, 102 px). The 18 new files draw them at most 88.7 px (iPad, 33 units at 2752 x 2064) and 85.3 px (both phones, 26 units at 1290 x 2796): under the cut, so the widest draw stays where it is. BY ARITHMETIC ONLY: `node pipeline/art/ui_kit.trim.mjs --check` gives no verdict on this seat (below).
+
+Run on this seat after the makers: `npx vitest run tests/tools tests/world/kit`, 106 files: `tests/tools` whole, 0 failed; `tests/world/kit` 54 files failed, 270 tests, and NONE OF THEM IS A VERDICT HERE: this seat does not hold the kit's originals under `assets-src/ui-kit/original/` (sparse, without blobs), so the kit does not build ("its original is not there"). `tests/world/kit/ui_kit.hands.test.ts`, `tests/world/kit/ui_kit.trim.test.ts` and `tests/world/kit/ui_kit.test.ts` (its row of the two mouse icons, which reads `asked_by` of the register) are OWED A RUN ON A WHOLE SEAT: asked of the second seat of the row (floor reader 1) with the sha.
+
+Seat's own: one sparse line added to this clone (`/assets-src/ui-kit/owed/`), one blob fetched by the prober's road (b2f6b338d0, 15,088 B), no main laid, nothing forced.
+
+Undo: `git revert` of this commit puts both made files back as main holds them; they are made files, so the makers give them again from the tree.
+
 ## Dec 11, 2026, 7:14 PM MT: the mouse's two lessons of the ride on the three touch families (the keeper's row O3191, the app's builder's ask of 6:08 PM; the lead's ruling sa104 (2)). NOT APPROVED. No number of the data moves.
 
 Branch `agent/pipeline_builder-o3191-mouse`, one commit over main c8fa7029. It stands apart from 62eab43d and 013697aa.
