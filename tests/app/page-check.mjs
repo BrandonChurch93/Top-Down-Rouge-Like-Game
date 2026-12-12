@@ -1514,9 +1514,15 @@ try {
 
   // The World Map by the keyboard, the wheel and a drag on the built page, in each window (the lead's order of
   // Dec 3, 2026, 3:34 PM MT; tests/app/map-focus.test.ts walks it by the composer): the page's list holds each
-  // control once; each arrow, pressed once for each control, stands on every one of them, and the control in
-  // focus is in sight (on the phones the map is moved to it: game-plan/SCREENS-menus.md l.517); a wheel and a
-  // drag on the map's ground move the map where it is more than its window, and nothing where it is whole.
+  // control once; the arrows walk the LANDS and the land in focus is in sight (on the phones the map is moved to
+  // it: game-plan/SCREENS-menus.md l.517); a wheel and a drag on the map's ground move the map where it is more
+  // than its window, and nothing where it is whole.
+  // THE ARROWS' RULE NOW (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (a): "With keys or a controller
+  // the focus moves over the lands and the land in focus is the land picked ... the stops clamp, no wrap; the ring
+  // lies on plaques alone. My YES of Dec 3, 4:12 PM ... is withdrawn"; the owner's pick of the order, held by
+  // tests/app/map-focus.test.ts: Right and Down come to the next land of the page's list, Left and Up to the one
+  // before, and at the last and the first land a step that way is nothing). Until Dec 12, 2026 this part held the
+  // rule withdrawn (each arrow, pressed once for each control, stood on every control once, ENTER and Back too).
   if (only === null || only === 'map') {
     for (const [name] of windows) {
       const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
@@ -1533,24 +1539,33 @@ try {
         return { at: g.screen().id, all: g.controls().map((c) => ({ ...c })), size: [g.layout().widthPx, g.layout().heightPx] };
       });
       const listed = await open();
-      const live = listed.all.filter((c) => c.enabled).map((c) => c.id);
       const all = listed.all.map((c) => c.id);
       const lands = [...new Set(all.filter((id) => id.startsWith('menu.map.land.')))];
       const away = listed.all.filter((c) => !c.enabled && c.id.startsWith('menu.map.land.')).map((c) => c.id.split('.').pop());
       say(listed.at === 'world_map' && new Set(all).size === all.length && lands.length > 0 && all.includes('menu.map.enter'),
         `${name}: map: the page's list holds each control once: ${all.length} rows, ${new Set(all).size} ids, ${lands.length} lands, out of sight at first: ${away.length === 0 ? 'none' : away.join(' ')}`);
-      const stops = [...new Set([...live, ...lands])];
-      for (const code of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp']) {
+      // Each arrow pressed once for each land, from where the focus stands: the lands it is to come to are told
+      // from the page's own list (the next land, or the one before, resting at the end), never typed.
+      const short = (id) => String(id).split('.').pop();
+      const walked = new Set();
+      for (const [code, way] of [['ArrowRight', 1], ['ArrowLeft', -1], ['ArrowDown', 1], ['ArrowUp', -1]]) {
+        // Where no key has moved the focus yet it stands on the land picked (the page's door `placed`).
+        const from = await page.evaluate(async (ids) => { const g = window.game; await g.draw(); const on = ids.indexOf(g.focus()); return on >= 0 ? on : ids.findIndex((id) => g.placed(id)?.picked === true); }, lands);
+        const due = lands.map((_, n) => lands[Math.min(lands.length - 1, Math.max(0, from + way * (n + 1)))]);
         const stood = [];
         let hidden = 0;
-        for (let n = 0; n < stops.length; n++) {
+        for (let n = 0; n < lands.length; n++) {
           await page.keyboard.press(code);
           const on = await page.evaluate(async () => { const g = window.game; await g.draw(); const id = g.focus(); return { id, seen: g.controls().some((c) => c.id === id && c.enabled) }; });
           stood.push(on.id);
+          walked.add(on.id);
           if (!on.seen) hidden += 1;
         }
-        say([...stood].sort().join() === [...stops].sort().join() && hidden === 0, `${name}: map: ${code} pressed ${stops.length} times stands on every control once, each in sight (${hidden} not): ${stood.map((id) => String(id).split('.').pop()).join(' ')}`);
+        say(from >= 0 && stood.join() === due.join() && hidden === 0,
+          `${name}: map: ${code} pressed ${lands.length} times from ${from < 0 ? 'no land' : short(lands[from])} comes to the ${way > 0 ? 'next land' : 'land before'} each time and rests at the ${way > 0 ? 'last' : 'first'}, each in sight (${hidden} not): ${stood.map(short).join(' ')}`);
       }
+      say(lands.every((id) => walked.has(id)) && [...walked].every((id) => lands.includes(id)),
+        `${name}: map: the arrows together stood on every land and on nothing else (the ring on plaques alone): ${[...walked].map(short).sort().join(' ')}`);
       // The wheel and a drag, each from the map as it opens: where the first land stands after.
       const first = lands[0];
       const where = () => page.evaluate(async (id) => { const g = window.game; await g.draw(); const c = g.controls().find((c) => c.id === id); return c === undefined ? null : { x: Math.round(c.x), y: Math.round(c.y), enabled: c.enabled }; }, first);
