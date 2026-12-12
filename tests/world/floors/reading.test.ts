@@ -321,7 +321,7 @@ describe('packet 3 of the blind reading: the floor as the game lays it today, on
   type Picture = { lay: string; window: string; view?: string; pxPerL: number; tileL: number; parts: Part[] };
   const today = (): { pictures: Picture[] } => layouts(THIRD, TILE_L) as { pictures: Picture[] };
 
-  it(`${PACKET_3.layouts} is the lay that was read: but for the tufts (then all alike) and the paving's pieces (cut again on Dec 12, 2026: their boxes moved and the lay with them at the margin, one lot more in the eighth picture; the packet as made again is NOT READ) it is what the layout gives today, the base at the game's own side`, { timeout: READ_MS }, () => {
+  it(`${PACKET_3.layouts} is the lay that was read: but for the tufts (then all alike) and the paving's pieces (cut again on Dec 12, 2026: their boxes moved and the lay with them at the margin, one lot more in the eighth picture; the packet as made again was read by one blind reader on Dec 12, 2026, row O3337) it is what the layout gives today, the base at the game's own side`, { timeout: READ_MS }, () => {
     const text = JSON.stringify(today(), null, 1) + '\n';
     if (process.env.FLOORS_WRITE) writeFileSync(file, text);
     expect(existsSync(file), `${PACKET_3.layouts}: FLOORS_WRITE=1 npx vitest run tests/world/floors/reading.test.ts`).toBe(true);
