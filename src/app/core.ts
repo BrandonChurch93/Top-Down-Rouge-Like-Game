@@ -30,6 +30,8 @@ import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
+import { keptOf, settledBetween } from '../ui/binders/g2/settled';
+import type { SettledUi } from '../ui/binders/g2/settled';
 import { barKindAhead, barMemoAtStart, barOwedNow, layView, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow, layoutWindowAs, textScales } from '../ui/window-rule';
@@ -2841,7 +2843,11 @@ export function createCore(options: CoreOptions): Core {
     const end = settlementOf(state, state.run.end, { slain, kills, evolved, fused });
     settledRun = null;
     // The receipt's run is kept where the save commits one: the Victory's CONTINUE reads what that run is owed.
-    void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
+    // OWED O1789 (GAME-PLAN-systems.md l.531, a deed's count "as a line on Results when it moves"): what this
+    // settlement moved is told apart of the account before its writes and after them, and laid on the ride's
+    // view for the Results (src/ui/binders/g2/settled.ts). PICK (no line asks it of a page with no save, the
+    // block above, nor of a page loaded anew on an ended ride): neither says a line. To undo: the two takes here.
+    void saves.settle({ ...end, also: (draft, receipt) => { const before = keptOf(draft); end.also?.(draft, receipt); settledRun = receipt.run_id; (ui as SettledUi).settled = settledBetween(before, keptOf(draft)); } });
   }
 
   function afterEnd(route: string, banked: number): void {
