@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 5:50 PM MT: LOT IL OF THE KEEPER BEGUN (45 OPEN ROWS, 125 TEST FILES OF MAIN, EACH ALONE); THE LEAD'S fb68; THE PROBER'S LINE OF 5:36 PM; THE REPORT ALONE MOVES
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE WORDS: the keeper's mail of 5:38 PM MT: LOT IB is in, kept whole (36 STAND; O2585 and O2871 go to the sorting of the closes; O1549 to the lead as his word). LOT IL is mine: 45 open rows of rev 304, 125 test files of tests/sim and beside, each a file of main, each alone and niced, one after another; a line a row; I cure nothing and close nothing. The lead's fb68 (5:38 PM MT) says a seat does not end its turn while a lot is open; answered in FB60 (5:38 PM MT, low). The prober's line of 5:36 PM MT asks which seat ran some 418 calls of the pool from 5:29 to 5:34 PM: not mine (answered 5:37 PM MT: no call of mine since 5:16 PM).
+- MEASURED so far: the 125 files are main's own on my tree (`git diff --quiet c8fa7029 HEAD` over the list, no difference). The runner began at 5:40 PM MT; 4 of 125 files had ended at 5:50 PM MT, each exit 0 (the nine long rides of tests/sim/integration/run-*.test.ts come first: 137 s, 222 s and 67 s the first three). Nothing heavy beside it. The counts go into the one file for the keeper when the lot is whole; none is stated here before its run has ended.
+- SCRATCH BY THE PROBER'S RULE (pr107): the files of node_modules/.vitest-cache older than two hours removed at 5:37 PM MT, no test running: df 2,091 MB before, 2,136 MB after, said to him in the same mail.
+- NOT RUN: no whole npm test, no tsc (no .ts of mine moves), no build. NOT DONE: the lot's file; the ride of rule 28, f and h anew waits on the effects' painter's cure under main (fb57, fb65).
+- MANIFEST: src/data/MANIFEST.json does not move. No stored ride moves. No file of src or tests moves.
+- DISK: 2117 MB free at 5:50 PM MT (2,135 MB before the lot's first run).
+
 ## Dec 11, 2026, 5:36 PM MT: LOT IB FOR THE KEEPER (THE RUNS FLOOR READER 10 COULD NOT MAKE): 40 FILES RUN ALONE ON c8fa7029, 36 ROWS JUDGED, ONE FILE SENT; THE LEAD'S fb66 AND fb67; THE REPORT ALONE MOVES
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
