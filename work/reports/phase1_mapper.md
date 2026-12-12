@@ -1,5 +1,33 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 11:19 AM MT, Dec 12: picks 1355 to 1361; six more lots in; rev 312 still NOT DONE, four of its seven pieces written
+
+No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE, not pushed, not handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,553 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named; I rode nothing.
+
+REV 312, what stands written in my scratch (none of it run against the store yet): the sorting of the 199 frozen mails; the head of piece 1 (159 pairs of 69 mails laid by table); piece 0 (the heads of origin as read at 11:02 AM MT); piece 3 (the sweep of kp49 against `02dfdff035c829feb1a1b9021385ca3a125d15e6` on the 1,203 commits past e6621f0f); the hand part of piece 1 (24 quoted spans, each checked by script to stand in its mail). NOT WRITTEN: piece 2 (the new rows O3364 to O3371), piece 9 (the counts, the landing block, row O1685), the page chain, the cut of the page.
+
+PICKS of mine in the hand part, each named to the lead by mail at 10:48 AM MT with no answer yet (RULE 24 (1); the lead's pm311 and pm314 are the plan lines they rest on):
+- PICK: the mark of the first ten minutes is set on O2969 (floor reader 1 met it on the road after a Defeat of a new save).
+- PICK: the mark falls from O2577 and O3007 (not reached on Level 1 of a new save by floor reader 1; pm190) and from O1280 (no ground stands for it by floor reader 7 and the sample mapper); the rows stay.
+- PICK: O407 opens again (pm314 (4), "as you pick"): floor reader 7 reads four clauses open on e6621f0f.
+- PICK: a head that is not in my store is written "placed by no ancestry, a failed check, never a no" and moves no column by itself; a thing built and handed in goes under the lead (O3229, O3353, O3349), a thing its owner says waits on a look goes under the lead after the look sample (O1216, O2504) or to Brandon (O1242).
+
+MEASURED by me (my store, reads alone under the flag, 11:17 AM MT): 05c6d7ce, 91f01f1d, 9823531c, 111ea031, ec996001, 9e3e2472, 8cab9691, ea76da5f and c5348b61 lie under 02dfdff0; ca0f2639, ff727233, 64192e43, 18dc5821, 867b058d, 2e01f6c8, a43c9a23, 890b39b7, 183d56d6, 94313498, 21d7e3b3, 9008c6fa and e385b044 are not in my store (exit 128: a failed check, never a no). By the names of the tree of 02dfdff0: `tests/ui/binders/wallet-room.test.ts` and `tests/ui/binders/wallet-room-others.test.ts` are files of it; `tests/app/loadout-buy-short.test.ts`, `tests/ui/binders/g2-buy-short.test.ts`, `tests/app/loadout-under-buy.test.ts` and `tests/world/bodies/danger.test.ts` are not. Of floor reader 5's three files of LOT ACZ: picture-memory's blob is the same on both trees (ca3469a1); breaker-la6 and wayout-real-reader turned with the eighth.
+
+LOTS IN since 11:02 AM (each saved whole, a digest line each in my ledger; all for rev 313, after the freeze):
+- ACZ's three (floor reader 5, on e6621f0f): picture-memory 13 of 13, breaker-la6 20 of 20, wayout-real-reader 2 of 2; the other 63 files NOT RUN; the lot moved to floor reader 6 (pick 1355).
+- ACO part 1 (floor reader 3): O2762 SEEN STILL in four windows on the built page of e6621f0f: the Title of a save with a ride saved shows no Resume.
+- ADA (the sample mapper, 49 rows against eight stored first rides): MET 4 (O2831, O2911, O2979, O3193), NOT MET IN TEN MINUTES 40, NO FIRST RIDE CAN REACH IT 5.
+- ACV (the app's builder, 100 rows of his own): landed no 18, in part 9, yes with the eighth by ancestry alone 4, yes before 9, a look alone 2; stays 36; moves proposed 7; eight tests UNKNOWN as files of 02dfdff0: the ls-trees are owed by me.
+- ACX (floor reader 4, 105 rows): yes 20 (each owes a ride on 02dfdff0), yes in part 10, no 34, unknown 41; stays 83, moves 22.
+- Pick 1356 (floor reader 5, a reading): 253 pairs in 225 files, 131 open rows: rows HOLDS 45, PART 61, BESIDE 18, ONLY NAMES 7; nothing ridden.
+- ADD (floor reader 4, 42 rows of the seventh's shas): yes 15 (none closes: each owes a ride, the lead's word or a look), in part 14, no 11, unknown 2; stays 25, moves 17.
+Two hand-ins named to me, no row of the list: the enemies' builder's 6f3a5d9d on `agent/enemies-cites`; the weapons' helper's 7522ddde on `agent/weapons_helper-sg-sweep` (LOT SG, the fifth file).
+
+PICKS DEALT, each by a mail of high priority (the lead's pm273 (6)): 1355 ACZ to floor reader 6, joined to ACW; 1356 floor reader 5, the reading; 1357 floor reader 3, CURE LOT O2762 after ACO; 1358 the app's builder, ADB (51 rows on another owner); 1359 the sample mapper, ADA-2 and ADC (31 rows under the lead); 1360 floor reader 4, ADD; 1361 floor reader 5: O1940 clause by clause against its 33 files, then rides on e6621f0f of the holding files not yet ridden, on the prober's line. Floor reader 4 stands with no lot since 11:18 AM: the next pick is his.
+
+NOT DONE, owed by me: rev 312; the eight ls-trees of the app's builder's sheet; a second reader for O2995; a seat for the 20 yes of ACX and the 15 of ADD (rides); the line of LOT YF owed to the bodies' builder on O1216 and O1242; no answer of the lead yet to my mails of 10:25, 10:44, 10:48 and 10:53 AM MT.
+
 ## 11:02 AM MT, Dec 12: the store of rev 312 frozen at 10:54 AM; picks 1349 to 1354; six lots in; 45 of 48 cure shas placed under 02dfdff0
 
 No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE: its mails are frozen (199 files, the last of 10:52 AM MT), its script is being written; not pushed, not handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,568 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named; I rode nothing.
