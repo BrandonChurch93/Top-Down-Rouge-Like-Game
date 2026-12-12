@@ -81,6 +81,21 @@ export interface SourceLike {
    * engine sets it on the voice of a cue a moment can cut short, and reads no clock to know the voice is over.
    */
   onended?: ((event: never) => unknown) | null;
+  /**
+   * Where the voice's loop begins and ends, in seconds of its buffer (an AudioBufferSourceNode has them). The
+   * engine sets them on a loop's voice whose buffer came with its two loop points, and on no other.
+   */
+  loopStart?: number;
+  loopEnd?: number;
+}
+/**
+ * The two loop points of a loop's file (game-plan/SOUND.md l.215: "A loop is looped in memory, between two loop
+ * points that a build script measures and writes beside the file, so that it repeats with no gap"), in seconds of
+ * the decoded buffer. No file of the game has them today.
+ */
+export interface LoopPoints {
+  startS: number;
+  endS: number;
 }
 export interface ContextLike {
   readonly state: string;
@@ -128,6 +143,15 @@ export const COVER = { fullScreen: 'fullScreen', background: 'background' } as c
 /** One tick of a rate: a unit, not a number of the game. */
 const ONE_TICK = 1;
 
+/** Where a buffer begins, in its own seconds: a place, not a number of the game. */
+const BUFFER_BEGINS_S = 0;
+
+/** True where two points make a loop: each a number with an end, the start not before the buffer begins, the end after the start. */
+// PICK (l.215 says not what two points that make no loop do): they are told to no voice and the whole buffer
+// loops, as before; nothing is thrown. To undo: this test, where `hold` asks it.
+const makesLoop = (points: LoopPoints): boolean =>
+  Number.isFinite(points.startS) && Number.isFinite(points.endS) && points.startS >= BUFFER_BEGINS_S && points.endS > points.startS;
+
 /** A voice of a cue played once that sounds, as the budget counts it. */
 interface Shot {
   cue: string;
@@ -158,6 +182,8 @@ interface Buses {
 export class SoundEngine {
   private buses: Buses | null = null;
   private readonly buffers = new Map<string, unknown>();
+  /** The two loop points that came beside a cue's buffer, where they came and make a loop. */
+  private readonly points = new Map<string, LoopPoints>();
   private readonly covers = new Set<string>();
   private readonly loops = new Loops<Stoppable>();
   /** The voices that sound of each cue played once that a moment can cut short (src/sound/cuts.ts), oldest first. */
@@ -442,9 +468,18 @@ export class SoundEngine {
     }
   }
 
-  /** A decoded buffer for a cue. No file of the game holds one today. */
-  hold(cue: string, buffer: unknown): void {
+  /**
+   * A decoded buffer for a cue, and beside it the two loop points of its file where it has them (game-plan/
+   * SOUND.md l.215). No file of the game holds one today.
+   */
+  // PICK (l.215: "a build script measures and writes beside the file"; the engine reads no file): the points are
+  // handed with the buffer by whoever holds the file, in seconds of the buffer, and go with it: a buffer laid in
+  // again brings its own or none. With none handed the whole buffer loops, as before. To undo: the third thing
+  // handed here and its two lines of `voice`.
+  hold(cue: string, buffer: unknown, points?: LoopPoints): void {
     this.buffers.set(cue, buffer);
+    if (points !== undefined && makesLoop(points)) this.points.set(cue, points);
+    else this.points.delete(cue);
     // A loop asked for before it had a buffer gets its voice now.
     this.fill();
   }
@@ -471,6 +506,12 @@ export class SoundEngine {
     const source = buses.context.createBufferSource();
     source.buffer = this.buffers.get(cue);
     source.loop = loop;
+    // A loop is looped between its two loop points (l.215); a cue played once is told none. PICK.
+    const points = loop ? this.points.get(cue) : undefined;
+    if (points !== undefined) {
+      source.loopStart = points.startS;
+      source.loopEnd = points.endS;
+    }
     if (low && source.playbackRate) source.playbackRate.value = ELITE_RATE;
     const volume = cue in musicList ? buses.music : buses.sfx;
     const turn = loop ? null : this.varier.next(cue);
