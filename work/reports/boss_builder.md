@@ -1,5 +1,54 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 165: A SWEEP OF MY FOLDER: A WATCH LAID OVER A MODULE IS TAKEN OFF (ONE FILE OF MINE MENDED). NO MOVER
+
+WRITTEN 10:12 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-taps-off, this report's
+commit, over 2e6ba7ae (J 164). Never rebased, never forced. NO MOVER: tests alone, no line of src, no stored ride.
+By the lead's bb57 (a sweep of my own folder's rules, tests alone).
+
+THE FAULT, LATENT: `buildModules()` (src/sim/index.ts l.17) makes a new outer object each call, and puts the
+SAME module objects in it (rider, field, weapons, enemies, director, boss, cards, chests). A test that writes
+`modules.field.place = ...` writes on the one field every later sim of that file gets. It showed in my own
+chest test of J 164 (the control's `falling` stayed on); both files of J 164 take their watches off.
+
+MINE, MENDED: `tests/sim/boss/escape-gems-ride.test.ts`. Each ride laid a new watch over the field's `place`
+on top of the last, and the control did `delete modules.field.freePlaceAlong` and never set it back: any ride
+made after the control in that file would have ridden a field with no freePlaceAlong. Nothing read wrong
+today, because the control is the file's last ride. THE FAILING TEST FIRST: "after the rides, the control's
+among them, the field's `place` and its freePlaceAlong are the module's own again": RED, 1 of 7
+(expected [Function] to be [Function place]). THE MEND: `rideOnce` keeps the field's two doors, calls the
+ride (now `rideWatched`), and sets both back in a `finally`. GREEN, 7 of 7; the seven printed ESCAPE RIDE
+lines are the same before and after, to the letter.
+
+OF OTHER HANDS, NOTHING CHANGED BY ME:
+- `tests/lands/la4/ridge-refusals.test.ts` (Land 4's): MEASURED on a probe copy, moved out after. The kept
+  record of the first giant is changed by the second giant's ride (ends 20 to 40, told 14 to 25, refused
+  {cap 6} to {cap 6, solids 6, site 3}). No test reads it after the change, so the file is right today,
+  4 of 4. Named to the lead (I do not know Land 4's seat).
+- `tests/lands/la4/giants-ridges.test.ts` (Land 4's): the same shape by reading, not measured.
+- `tests/sim/boss/lords/shove.test.ts` (the lords'): MEASURED on a probe copy, moved out after: the 40 kept
+  rides hold the same count of ticks at the file's end as when kept; 99 of 99. Clean in what it keeps; its
+  watches over `rider.move` and `boss.move` stack and are not taken off.
+- `tests/sim/boss/runner-reach-gold-lands-ride.test.ts`, `runner-escape-lands-ride.test.ts` (the roles
+  builder's): by reading, each ride's watch over the field's `place` stacks; each writes its own list only.
+  Harmless by reading, slower with each ride.
+- The fixtures of tests/sim/boss/helpers.ts copy their field, enemies, director and cards (a spread of the
+  stubs), so a watch over `f.ctx.modules.field...` is the fixture's own. Clean.
+
+THE OTHER RULE SWEPT (term 4 of my folder, the time limit of a real-loop test): 12 test files of
+tests/sim/boss and the lords' ride-suite.ts make a sim and set no `vi.setConfig`. Each times its riding tests
+by a named limit of the test's own, read line by line: 240,000 ms the least, 900,000 the most (3,600,000 in
+runner-gap-hunt under its ALL switch). The tests with no limit make no ride (read in the five files that
+have one). Clean. No `.only`, no `.skip` in the folder.
+
+THE CHECKS: escape-gems-ride 7 of 7; tsc 0 lines; the skips check PASS, 172 rows. Lowest free disk 2,398 MB.
+
+THE UNDO: `git revert` of this commit; or the one file back by
+`git restore --source=2e6ba7ae --staged --worktree -- tests/sim/boss/escape-gems-ride.test.ts`.
+
+WHAT IS NOT MINE TO DO: whether `buildModules()` should hand out copies (its comment says "A new object each
+call") is the contract's and the lead's.
+
 ## J 164: ROW O3059, A SHOWER IN THE AIR AT AN END THAT IS NO CLEAR IS NOT CREDITED: A TEST; AND A RED OF THE JOIN CURED
 
 WRITTEN 10:02 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3059, this report's
