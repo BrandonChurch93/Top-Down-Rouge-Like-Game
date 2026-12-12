@@ -1,0 +1,874 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "made": "Dec 11, 2026, 5:54 PM MT",
+ "hidFrom": 191,
+ "level": {
+  "ride": "replays/la1-1-none-seed-0.json",
+  "rideAs": {
+   "wide": "as recorded: the file's own start and view (this window is the one it was made in)"
+  },
+  "page": {
+   "commit": "0e998c137d88a5a4e8ca09378e5f3536eb0b7141",
+   "trackedOrNewFilesChanged": 0,
+   "made": "Dec 11, 2026, 6:10 PM MT"
+  },
+  "pxPerL": 106.66666666666667,
+  "cutAboutHisPlacePx": [
+   81,
+   74,
+   208,
+   34
+  ],
+  "collarOverHisPlacePx": 100.78,
+  "equalPixelForPixel": [
+   19,
+   20,
+   21,
+   22
+  ],
+  "steps": [
+   {
+    "step": 0,
+    "worldTick": 1018,
+    "pxOfTheLight": 5643,
+    "pxItHid": 65,
+    "boxOfTheLightFromHisPlacePx": [
+     -59,
+     -165,
+     68,
+     -53
+    ],
+    "shareOfItOverTheCollar": 0.7151,
+    "topOfItOverHisPlacePx": 165,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 1,
+    "worldTick": 1018,
+    "pxOfTheLight": 5533,
+    "pxItHid": 48,
+    "boxOfTheLightFromHisPlacePx": [
+     -59,
+     -165,
+     68,
+     -53
+    ],
+    "shareOfItOverTheCollar": 0.7335,
+    "topOfItOverHisPlacePx": 165,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 2,
+    "worldTick": 1018,
+    "pxOfTheLight": 5555,
+    "pxItHid": 68,
+    "boxOfTheLightFromHisPlacePx": [
+     -59,
+     -165,
+     68,
+     -54
+    ],
+    "shareOfItOverTheCollar": 0.6807,
+    "topOfItOverHisPlacePx": 165,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 3,
+    "worldTick": 1018,
+    "pxOfTheLight": 5684,
+    "pxItHid": 39,
+    "boxOfTheLightFromHisPlacePx": [
+     -59,
+     -164,
+     68,
+     -21
+    ],
+    "shareOfItOverTheCollar": 0.7305,
+    "topOfItOverHisPlacePx": 164,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 4,
+    "worldTick": 1018,
+    "pxOfTheLight": 5604,
+    "pxItHid": 14,
+    "boxOfTheLightFromHisPlacePx": [
+     -75,
+     -172,
+     68,
+     -54
+    ],
+    "shareOfItOverTheCollar": 0.7949,
+    "topOfItOverHisPlacePx": 172,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 5,
+    "worldTick": 1018,
+    "pxOfTheLight": 5447,
+    "pxItHid": 2,
+    "boxOfTheLightFromHisPlacePx": [
+     -74,
+     -181,
+     68,
+     -36
+    ],
+    "shareOfItOverTheCollar": 0.896,
+    "topOfItOverHisPlacePx": 181,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 6,
+    "worldTick": 1018,
+    "pxOfTheLight": 5689,
+    "pxItHid": 7,
+    "boxOfTheLightFromHisPlacePx": [
+     -74,
+     -187,
+     68,
+     -55
+    ],
+    "shareOfItOverTheCollar": 0.804,
+    "topOfItOverHisPlacePx": 187,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 7,
+    "worldTick": 1018,
+    "pxOfTheLight": 5976,
+    "pxItHid": 50,
+    "boxOfTheLightFromHisPlacePx": [
+     -75,
+     -193,
+     68,
+     -16
+    ],
+    "shareOfItOverTheCollar": 0.7387,
+    "topOfItOverHisPlacePx": 193,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 8,
+    "worldTick": 1018,
+    "pxOfTheLight": 5723,
+    "pxItHid": 108,
+    "boxOfTheLightFromHisPlacePx": [
+     -75,
+     -197,
+     68,
+     -28
+    ],
+    "shareOfItOverTheCollar": 0.7449,
+    "topOfItOverHisPlacePx": 197,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 9,
+    "worldTick": 1018,
+    "pxOfTheLight": 4672,
+    "pxItHid": 40,
+    "boxOfTheLightFromHisPlacePx": [
+     -75,
+     -201,
+     67,
+     -27
+    ],
+    "shareOfItOverTheCollar": 0.9599,
+    "topOfItOverHisPlacePx": 201,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 10,
+    "worldTick": 1018,
+    "pxOfTheLight": 4007,
+    "pxItHid": 24,
+    "boxOfTheLightFromHisPlacePx": [
+     -74,
+     -202,
+     66,
+     -82
+    ],
+    "shareOfItOverTheCollar": 0.993,
+    "topOfItOverHisPlacePx": 202,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 11,
+    "worldTick": 1018,
+    "pxOfTheLight": 3277,
+    "pxItHid": 7,
+    "boxOfTheLightFromHisPlacePx": [
+     -74,
+     -185,
+     61,
+     -71
+    ],
+    "shareOfItOverTheCollar": 0.9829,
+    "topOfItOverHisPlacePx": 185,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 12,
+    "worldTick": 1018,
+    "pxOfTheLight": 3200,
+    "pxItHid": 3,
+    "boxOfTheLightFromHisPlacePx": [
+     -74,
+     -189,
+     61,
+     -71
+    ],
+    "shareOfItOverTheCollar": 0.8805,
+    "topOfItOverHisPlacePx": 189,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 13,
+    "worldTick": 1018,
+    "pxOfTheLight": 2915,
+    "pxItHid": 26,
+    "boxOfTheLightFromHisPlacePx": [
+     -73,
+     -192,
+     61,
+     -73
+    ],
+    "shareOfItOverTheCollar": 0.844,
+    "topOfItOverHisPlacePx": 192,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 14,
+    "worldTick": 1018,
+    "pxOfTheLight": 2214,
+    "pxItHid": 0,
+    "boxOfTheLightFromHisPlacePx": [
+     -63,
+     -193,
+     60,
+     -76
+    ],
+    "shareOfItOverTheCollar": 0.9388,
+    "topOfItOverHisPlacePx": 193,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 15,
+    "worldTick": 1018,
+    "pxOfTheLight": 1630,
+    "pxItHid": 0,
+    "boxOfTheLightFromHisPlacePx": [
+     -63,
+     -177,
+     60,
+     -82
+    ],
+    "shareOfItOverTheCollar": 0.9474,
+    "topOfItOverHisPlacePx": 177,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 16,
+    "worldTick": 1018,
+    "pxOfTheLight": 1128,
+    "pxItHid": 0,
+    "boxOfTheLightFromHisPlacePx": [
+     -62,
+     -180,
+     58,
+     -91
+    ],
+    "shareOfItOverTheCollar": 0.972,
+    "topOfItOverHisPlacePx": 180,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 17,
+    "worldTick": 1018,
+    "pxOfTheLight": 838,
+    "pxItHid": 0,
+    "boxOfTheLightFromHisPlacePx": [
+     -61,
+     -183,
+     41,
+     -92
+    ],
+    "shareOfItOverTheCollar": 0.9864,
+    "topOfItOverHisPlacePx": 183,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   },
+   {
+    "step": 18,
+    "worldTick": 1018,
+    "pxOfTheLight": 178,
+    "pxItHid": 0,
+    "boxOfTheLightFromHisPlacePx": [
+     -30,
+     -182,
+     40,
+     -95
+    ],
+    "shareOfItOverTheCollar": 0.9741,
+    "topOfItOverHisPlacePx": 182,
+    "knightPlacePx": [
+     961,
+     589
+    ]
+   }
+  ],
+  "worldTick": 1018,
+  "stillsAtThatTick": 21
+ },
+ "revive": {
+  "ride": "replays/la1-1-death-revive.json",
+  "rideAs": {
+   "wide": "as recorded: the file's own start and view (this window is the one it was made in)"
+  },
+  "page": {
+   "commit": "0e998c137d88a5a4e8ca09378e5f3536eb0b7141",
+   "trackedOrNewFilesChanged": 0,
+   "made": "Dec 11, 2026, 6:11 PM MT"
+  },
+  "pxPerL": 87.82479287985412,
+  "cutAboutHisPlacePx": [
+   103,
+   100,
+   180,
+   107
+  ],
+  "collarOverHisPlacePx": 82.98,
+  "equalPixelForPixel": [
+   13378,
+   13379,
+   13380,
+   13401,
+   13402,
+   13403,
+   13404
+  ],
+  "steps": [
+   {
+    "step": 13381,
+    "worldTick": 13381,
+    "pxOfTheLight": 13344,
+    "pxItHid": 4088,
+    "boxOfTheLightFromHisPlacePx": [
+     -97,
+     -139,
+     90,
+     101
+    ],
+    "shareOfItOverTheCollar": 0.2889,
+    "topOfItOverHisPlacePx": 139,
+    "knightPlacePx": [
+     965,
+     580
+    ]
+   },
+   {
+    "step": 13382,
+    "worldTick": 13382,
+    "pxOfTheLight": 13141,
+    "pxItHid": 3865,
+    "boxOfTheLightFromHisPlacePx": [
+     -93,
+     -152,
+     94,
+     88
+    ],
+    "shareOfItOverTheCollar": 0.4911,
+    "topOfItOverHisPlacePx": 152,
+    "knightPlacePx": [
+     962,
+     591
+    ]
+   },
+   {
+    "step": 13383,
+    "worldTick": 13383,
+    "pxOfTheLight": 13259,
+    "pxItHid": 3841,
+    "boxOfTheLightFromHisPlacePx": [
+     -93,
+     -150,
+     94,
+     90
+    ],
+    "shareOfItOverTheCollar": 0.4475,
+    "topOfItOverHisPlacePx": 150,
+    "knightPlacePx": [
+     962,
+     590
+    ]
+   },
+   {
+    "step": 13384,
+    "worldTick": 13384,
+    "pxOfTheLight": 13714,
+    "pxItHid": 3354,
+    "boxOfTheLightFromHisPlacePx": [
+     -94,
+     -148,
+     93,
+     92
+    ],
+    "shareOfItOverTheCollar": 0.4059,
+    "topOfItOverHisPlacePx": 148,
+    "knightPlacePx": [
+     962,
+     589
+    ]
+   },
+   {
+    "step": 13385,
+    "worldTick": 13385,
+    "pxOfTheLight": 13903,
+    "pxItHid": 2916,
+    "boxOfTheLightFromHisPlacePx": [
+     -94,
+     -154,
+     93,
+     94
+    ],
+    "shareOfItOverTheCollar": 0.3627,
+    "topOfItOverHisPlacePx": 154,
+    "knightPlacePx": [
+     962,
+     587
+    ]
+   },
+   {
+    "step": 13386,
+    "worldTick": 13386,
+    "pxOfTheLight": 14308,
+    "pxItHid": 2465,
+    "boxOfTheLightFromHisPlacePx": [
+     -93,
+     -162,
+     94,
+     93
+    ],
+    "shareOfItOverTheCollar": 0.3627,
+    "topOfItOverHisPlacePx": 162,
+    "knightPlacePx": [
+     961,
+     587
+    ]
+   },
+   {
+    "step": 13387,
+    "worldTick": 13387,
+    "pxOfTheLight": 15006,
+    "pxItHid": 2041,
+    "boxOfTheLightFromHisPlacePx": [
+     -93,
+     -167,
+     94,
+     94
+    ],
+    "shareOfItOverTheCollar": 0.3345,
+    "topOfItOverHisPlacePx": 167,
+    "knightPlacePx": [
+     961,
+     586
+    ]
+   },
+   {
+    "step": 13388,
+    "worldTick": 13388,
+    "pxOfTheLight": 15097,
+    "pxItHid": 1977,
+    "boxOfTheLightFromHisPlacePx": [
+     -93,
+     -171,
+     94,
+     94
+    ],
+    "shareOfItOverTheCollar": 0.3131,
+    "topOfItOverHisPlacePx": 171,
+    "knightPlacePx": [
+     961,
+     586
+    ]
+   },
+   {
+    "step": 13389,
+    "worldTick": 13389,
+    "pxOfTheLight": 14496,
+    "pxItHid": 1880,
+    "boxOfTheLightFromHisPlacePx": [
+     -93,
+     -174,
+     94,
+     93
+    ],
+    "shareOfItOverTheCollar": 0.2958,
+    "topOfItOverHisPlacePx": 174,
+    "knightPlacePx": [
+     961,
+     586
+    ]
+   },
+   {
+    "step": 13390,
+    "worldTick": 13390,
+    "pxOfTheLight": 13822,
+    "pxItHid": 1734,
+    "boxOfTheLightFromHisPlacePx": [
+     -93,
+     -156,
+     94,
+     94
+    ],
+    "shareOfItOverTheCollar": 0.2618,
+    "topOfItOverHisPlacePx": 156,
+    "knightPlacePx": [
+     961,
+     585
+    ]
+   },
+   {
+    "step": 13391,
+    "worldTick": 13391,
+    "pxOfTheLight": 12686,
+    "pxItHid": 1323,
+    "boxOfTheLightFromHisPlacePx": [
+     -93,
+     -161,
+     93,
+     94
+    ],
+    "shareOfItOverTheCollar": 0.3122,
+    "topOfItOverHisPlacePx": 161,
+    "knightPlacePx": [
+     961,
+     585
+    ]
+   },
+   {
+    "step": 13392,
+    "worldTick": 13392,
+    "pxOfTheLight": 9367,
+    "pxItHid": 749,
+    "boxOfTheLightFromHisPlacePx": [
+     -94,
+     -165,
+     93,
+     94
+    ],
+    "shareOfItOverTheCollar": 0.3134,
+    "topOfItOverHisPlacePx": 165,
+    "knightPlacePx": [
+     961,
+     585
+    ]
+   },
+   {
+    "step": 13393,
+    "worldTick": 13393,
+    "pxOfTheLight": 8549,
+    "pxItHid": 256,
+    "boxOfTheLightFromHisPlacePx": [
+     -94,
+     -165,
+     93,
+     94
+    ],
+    "shareOfItOverTheCollar": 0.3526,
+    "topOfItOverHisPlacePx": 165,
+    "knightPlacePx": [
+     961,
+     585
+    ]
+   },
+   {
+    "step": 13394,
+    "worldTick": 13394,
+    "pxOfTheLight": 7407,
+    "pxItHid": 144,
+    "boxOfTheLightFromHisPlacePx": [
+     -94,
+     -152,
+     93,
+     93
+    ],
+    "shareOfItOverTheCollar": 0.366,
+    "topOfItOverHisPlacePx": 152,
+    "knightPlacePx": [
+     961,
+     585
+    ]
+   },
+   {
+    "step": 13395,
+    "worldTick": 13395,
+    "pxOfTheLight": 6832,
+    "pxItHid": 75,
+    "boxOfTheLightFromHisPlacePx": [
+     -94,
+     -158,
+     93,
+     93
+    ],
+    "shareOfItOverTheCollar": 0.4374,
+    "topOfItOverHisPlacePx": 158,
+    "knightPlacePx": [
+     961,
+     585
+    ]
+   },
+   {
+    "step": 13396,
+    "worldTick": 13396,
+    "pxOfTheLight": 6003,
+    "pxItHid": 22,
+    "boxOfTheLightFromHisPlacePx": [
+     -94,
+     -164,
+     93,
+     93
+    ],
+    "shareOfItOverTheCollar": 0.4677,
+    "topOfItOverHisPlacePx": 164,
+    "knightPlacePx": [
+     961,
+     585
+    ]
+   },
+   {
+    "step": 13397,
+    "worldTick": 13397,
+    "pxOfTheLight": 5201,
+    "pxItHid": 0,
+    "boxOfTheLightFromHisPlacePx": [
+     -94,
+     -167,
+     93,
+     94
+    ],
+    "shareOfItOverTheCollar": 0.4285,
+    "topOfItOverHisPlacePx": 167,
+    "knightPlacePx": [
+     961,
+     584
+    ]
+   },
+   {
+    "step": 13398,
+    "worldTick": 13398,
+    "pxOfTheLight": 4516,
+    "pxItHid": 0,
+    "boxOfTheLightFromHisPlacePx": [
+     -93,
+     -169,
+     94,
+     94
+    ],
+    "shareOfItOverTheCollar": 0.3648,
+    "topOfItOverHisPlacePx": 169,
+    "knightPlacePx": [
+     960,
+     584
+    ]
+   },
+   {
+    "step": 13399,
+    "worldTick": 13399,
+    "pxOfTheLight": 3300,
+    "pxItHid": 0,
+    "boxOfTheLightFromHisPlacePx": [
+     -93,
+     -148,
+     94,
+     94
+    ],
+    "shareOfItOverTheCollar": 0.2682,
+    "topOfItOverHisPlacePx": 148,
+    "knightPlacePx": [
+     960,
+     584
+    ]
+   },
+   {
+    "step": 13400,
+    "worldTick": 13400,
+    "pxOfTheLight": 409,
+    "pxItHid": 0,
+    "boxOfTheLightFromHisPlacePx": [
+     -91,
+     -141,
+     92,
+     91
+    ],
+    "shareOfItOverTheCollar": 0.2338,
+    "topOfItOverHisPlacePx": 141,
+    "knightPlacePx": [
+     960,
+     584
+    ]
+   }
+  ]
+ },
+ "realPage": [
+  {
+   "step": 1017,
+   "worldTick": 1017,
+   "screen": "hud",
+   "moment": "hud_wave",
+   "file": "out/work/motes/page/s1017/la1-1-none-seed-0-s1017-wide.png"
+  },
+  {
+   "step": 1018,
+   "worldTick": 1018,
+   "screen": "level_up",
+   "moment": "hand_standard",
+   "file": "out/work/motes/page/s1018/la1-1-none-seed-0-s1018-wide.png",
+   "differsFromTheLastOfTheStand": {
+    "px": 0,
+    "mostOf765": 0,
+    "box": null
+   }
+  },
+  {
+   "step": 1022,
+   "worldTick": 1018,
+   "screen": "level_up",
+   "moment": "hand_standard",
+   "file": "out/work/motes/page/s1022/la1-1-none-seed-0-s1022-wide.png",
+   "differsFromTheLastOfTheStand": {
+    "px": 0,
+    "mostOf765": 0,
+    "box": null
+   }
+  },
+  {
+   "step": 1026,
+   "worldTick": 1018,
+   "screen": "level_up",
+   "moment": "hand_standard",
+   "file": "out/work/motes/page/s1026/la1-1-none-seed-0-s1026-wide.png",
+   "differsFromTheLastOfTheStand": {
+    "px": 433,
+    "mostOf765": 35,
+    "box": [
+     952,
+     392,
+     982,
+     411
+    ]
+   }
+  },
+  {
+   "step": 1030,
+   "worldTick": 1018,
+   "screen": "level_up",
+   "moment": "hand_standard",
+   "file": "out/work/motes/page/s1030/la1-1-none-seed-0-s1030-wide.png",
+   "differsFromTheLastOfTheStand": {
+    "px": 193,
+    "mostOf765": 7,
+    "box": [
+     965,
+     400,
+     991,
+     411
+    ]
+   }
+  },
+  {
+   "step": 1037,
+   "worldTick": 1018,
+   "screen": "level_up",
+   "moment": "hand_standard",
+   "file": "out/work/motes/page/s1037/la1-1-none-seed-0-s1037-wide.png",
+   "differsFromTheLastOfTheStand": {
+    "px": 0,
+    "mostOf765": 0,
+    "box": null
+   }
+  },
+  {
+   "step": 1038,
+   "worldTick": 1018,
+   "screen": "level_up",
+   "moment": "hand_standard",
+   "file": "out/work/motes/page/s1038/la1-1-none-seed-0-s1038-wide.png"
+  },
+  {
+   "step": 1040,
+   "worldTick": 1020,
+   "screen": "hud",
+   "moment": "hud_wave",
+   "file": "out/work/motes/page/s1040/la1-1-none-seed-0-s1040-wide.png"
+  }
+ ],
+ "leaves": [
+  {
+   "file": "Dusk Knight - A level gained, every step of its light as the scene draws it, with it and without, and the hand of cards over it, Borderland Keep level 1 at tick 1018, a stored ride, the computer, the page of 0e998c13 - main c8fa7029 - 2900x2656.png",
+   "bytes": 2406266
+  },
+  {
+   "file": "Dusk Knight - A revive, every tick of its light as the scene draws it, with it and without, Borderland Keep level 1 from tick 13381, a stored ride, the computer, the page of 0e998c13 - main c8fa7029 - 2550x3158.jpg",
+   "bytes": 2889889
+  }
+ ],
+ "faults": [
+  "Empty or unfinished area: at the window's own size the level's light is a small gold starburst behind his crest and a few gold motes; on this ride they lie on the white sweep of a Greatsword and are all but lost, gold on white. IN THE GAME A PLAYER HAS THE HAND OF CARDS OVER IT: the light's whole life, 19 steps, runs while the world stands under the hand, and none of it is left when the hand closes. Measured above on the game's own page: under the hand at rest nothing of it shows on the first steps and a faint trace over the middle card's top later. How much of it shows while the hand comes in is NOT SEEN (the tool draws the hand at rest from its first step), so a player may see next to nothing of this light at a level. Flicker or pop: it is whole on its first step (5,643 px at once). Does not match the later pick: its motes rise OVER HIS HEAD (two thirds and more of the light over his collar's line at every step), as row O2822 says; the heal's were brought under the collar (O2735), these were not. NOT SEEN HERE: the hand's coming in over it; the other three windows; a level with no swing behind him; a film. MY PICK: nothing is cured now, a working look under the guard. For after the look sample: (1) whether this light should begin when the hand closes and the world goes on, or be left to the hand's own gold ring and sparks (the scene's and the screens' to say, not this piece's); (2) the motes under the collar, as the heal's.",
+  "Parts pass through each other: on its first ticks a white and gold starburst stands ON the knight, at his breast, and hides him and his horse's neck (counted above: the most on the first tick, then less each tick). Flicker or pop: the burst is whole and at its brightest on its very first tick. One thing reads as another: the revive's gold motes rise among other gold things that stand in BOTH sets and are not this piece's (a gold bar over his head, gold strokes about him, a glow on his helm, small flames at the cut's edges, and the white sweep of his Greatsword on the last ticks): a fresh eye cannot say which gold is the revive's. The motes rise OVER HIS HEAD, as row O2822 says. The ring of dashes on the floor reads as a ring and lies under the bodies. NOT SEEN HERE: the revive at speed (no film); the other three windows; Flashing reduced and off; Reduce Motion. MY PICK: nothing is cured now, a working look under the guard; these go on my list for after the look sample."
+ ]
+}
