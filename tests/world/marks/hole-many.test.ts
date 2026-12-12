@@ -22,6 +22,9 @@
 //   equal sides as long as the shorter side there; what is left beyond it is a triangle again. ... Every
 //   other is parted by the height on its longest side into two with a right corner, and each of those ...
 //   into two with two equal sides". sharp: "nothing where it stands no higher over the base than half the lap".
+//   side: "The part of a shape with no dent on one side of a line: where `nx * x + ny * y` is at most `c`
+//   (`keep` 1) or at least `c` (`keep` -1)." minus: "A shape with no dent less the one inside these lines:
+//   shapes with no dent that touch and do not lie over one another."
 //   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
 //   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
 //   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
@@ -31,7 +34,7 @@
 // the square asked, and LEAST, an area under which a piece is nothing; the place, the sizes and the turn of
 // the triangle and the box of row 2 (AT), and HAIR, the digits a sum of areas is held to.
 import { describe, expect, it } from 'vitest';
-import { area, boxHole, cutParts, holeOf, keepOf, lessOf, partIn, type Cutter, type Poly } from '../../../src/world/marks/hole';
+import { area, boxHole, cutParts, holeOf, keepOf, lessOf, minus, partIn, side, type Cutter, type Poly } from '../../../src/world/marks/hole';
 import type { Lay } from '../../../src/world/marks/shapes';
 import type { WorldItem } from '../../../src/contracts/world';
 
@@ -468,5 +471,48 @@ describe('row 6 of the sweep of hole.ts: the hole of an item, each number of it 
         expect(holeOf(withHole({ [key]: n })), `${key} ${n}`).toBeNull();
       }
     }
+  });
+});
+
+describe('row 7 of the sweep of hole.ts: a line through the corners of a shape, and a sliver beyond a line', () => {
+  it('a line through two corners of the square parts it into two triangles, each corner said once', () => {
+    expect(side(SQUARE, 1, 1, 1, 1)).toEqual([0, 0, 1, 0, 0, 1]);
+    expect(side(SQUARE, 1, 1, 1, -1)).toEqual([1, 0, 1, 1, 0, 1]);
+  });
+
+  it('a line that touches the square at one corner leaves that corner alone on its far side, said once, and the whole square on the other', () => {
+    expect(side(SQUARE, 1, 1, 0, 1)).toEqual([0, 0]);
+    expect(side(SQUARE, 1, 1, 0, -1)).toEqual(SQUARE);
+    expect(side(SQUARE, 1, 1, 2, -1)).toEqual([1, 1]);
+    expect(side(SQUARE, 1, 1, 2, 1)).toEqual(SQUARE);
+  });
+
+  it('a line along one side of the square leaves that side alone beyond it', () => {
+    expect(side(SQUARE, 1, 0, 1, -1)).toEqual([1, 0, 1, 1]);
+    expect(side(SQUARE, 1, 0, 1, 1)).toEqual(SQUARE);
+  });
+
+  it('a line across the square gives the two new corners where it crosses, on either side', () => {
+    expect(side(SQUARE, 1, 0, 0.25, 1)).toEqual([0, 0, 0.25, 0, 0.25, 1, 0, 1]);
+    expect(side(SQUARE, 1, 0, 0.25, -1)).toEqual([0.25, 0, 1, 0, 1, 1, 0.25, 1]);
+  });
+
+  it('the area is the same whichever way round the corners are said', () => {
+    const back = [0, 1, 1, 1, 1, 0, 0, 0];
+    expect(area(SQUARE)).toBe(1);
+    expect(area(back)).toBe(1);
+    expect(area([3, -2, 5, -2, 3, 1])).toBe(3);
+    expect(area([3, 1, 5, -2, 3, -2])).toBe(3);
+  });
+
+  it('what is left beyond a line is given where it is more than `least`, and not where it is less', () => {
+    const line = [leftOf(1 - 1e-6)];
+    const kept = minus(SQUARE, line, 1e-7);
+    expect(kept.length).toBe(1);
+    expect(area(kept[0]!)).toBeCloseTo(1e-6, 12);
+    expect(minus(SQUARE, line, 1e-5)).toEqual([]);
+    // Nothing beyond at all: the line along the square's own side leaves a side, no shape.
+    expect(minus(SQUARE, [leftOf(1)], 0)).toEqual([]);
+    expect(minus(SQUARE, [leftOf(2)], 0)).toEqual([]);
   });
 });
