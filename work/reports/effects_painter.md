@@ -1,5 +1,17 @@
 # effects_painter: report (newest on top)
 
+## Dec 12, 2026, 3:09 AM MT: A RED OF MY LINE CURED: the three rows of the kept list of skips owed with c820fabb. X d8b2ebee over 76fbc9ed, joined into my line as 496dc320.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE FAULT, MINE: c820fabb set three it.fails in tests/world/effects/seen-on-strips.test.ts (l.150 O2876, l.169 O2877, l.214 O2878) and gave tests/tools/skips.list.ts no row for them, against the list's own l.10 ("TO ADD A SKIP: add its row here in the same hand-in"). My quick list did not hold tests/tools/skips.test.ts, so every measure of mine since was green beside it. THE RED WAS MEASURED BY THE SHEETS' BUILDER on his join of 76fbc9ed over main (tests/tools/skips.test.ts l.173 and l.185; node tools/skips.mjs --check: 173 places, 170 rows, 3 new without a row; STATED by his mail of 3:02 AM), and read by me on fc14c6ff (the same three lines, exit not 0).
+THE CURE: X = d8b2ebeeb177323dd3ce1a510729e0d2719fb62a, ONE commit over 76fbc9ed32513706f10637a4a025423a670660f6, one path, tests/tools/skips.list.ts, three rows. No part.json, no picture, no src path: the sheets' builder joins it with no pack anew (his pick and mine, asked of the lead by him). It reaches origin inside the join M = 496dc32092022b991c1ce542aeb95500be922341 (parents fc14c6ff and X; the one path the join brings is the list; no conflict).
+MY PICKS IN THE ROWS: owner effects_painter (the tests are mine and I answer for them; the cures are the scene's builder's, as each title says); lifts: the rows O2876, O2877, O2878 of the keeper's list, then `it`.
+MEASURED on X (laid by a checkout of 76fbc9ed detached; HEAD and write-tree read equal to its tree, ad1af24d, before the rows were written): node tools/skips.mjs --check exit 0 (173 rows, PASS); tests/tools/skips.test.ts 1 file, 14 passed / 0 failed / 0 skipped; tsc 0. MEASURED on the joined tree M, before its commit: the same three, the same results. The whole npm test NOT RUN. MANIFEST, replays, judged unmoved; no main fetched or laid.
+A STEP OUT OF THE PROBER'S ORDER, said to him: I wrote the rows on my line before the checkout and carried them over; his word (3:05 AM, crossing mine) was status 0 first. I took the rows out again (kept as a patch in /tmp), read HEAD, status and the tree clean, and laid the rows back by the patch (the file compared equal to the first writing).
+FROM NOW my quick list holds tests/tools/skips.test.ts and `node tools/skips.mjs --check` in every measure that sets or lifts a skip.
+TAKES: 0 new; 48 made and kept since Dec 3, 2026, 2:32 AM MT; 12,847 working minutes at 3:09 AM. THE DISK: 2,347 MB.
+
 ## Dec 12, 2026, 3:03 AM MT: THE THUNDER BELL'S BOLT UNDER THE THREE WORDS OF FLASHING, a strip of one peal in motion (owed by the lead's fx92 after my cure 89ca2552). fx150 handed in at 2:51 AM (1c293998). Two things I did wrong, said. No take.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
