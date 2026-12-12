@@ -2,6 +2,16 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## AFTER THE LIST: ONE MORE RIDE ON THE STAT ORDER, THE WHOLE STACK RUN TOGETHER, AND A SLIP OF MINE (Dec 11, 10:29 PM, clock read)
+
+- THE LIST OF THE WEAPONS BUILDER IS DONE (his word of 11:50 AM and of 8:52 PM): rune_stones, blight_curse, cathedral_of_dawn, censer, iron_snares, plague_mire, saints_ray, stormward_snares, recipes, stats, shape_hits each have their clauses file by my hand; storm_falcons, the_wild_hunt and shapes.ts are his. The top of my stack is 78043dbf1c85acc8e5850c3cd9401ca8398b46a7 on `agent/weapons_helper-shape-hits-clauses`, 19 commits over main 567ee9a466656a93f6da0c69238ac5473a6f54e5. MEASURED: `git diff --no-renames --name-status 567ee9a4 78043dbf` -> 13 added files of tests/sim/weapons/ and nothing else (nothing of src, MANIFEST not moved).
+- MEASURED at 78043dbf (10:04 PM): `npx vitest run` with the 13 test files my stack adds, named one by one (the eleven *_clauses files above with frame_status_clauses.test.ts and steel_pulse_fallen.test.ts, all in tests/sim/weapons/) -> 13 files, 267 of 267 tests passed.
+- sx8, MEASURED (10:10 PM to 10:28 PM, both clock reads): tests/data/gold-gain-in-play.test.ts (8 tests; MEASURED between 10:05 PM and 10:09 PM: it ends in 61 s alone, 8 of 8) against the 18 cuts of stats.ts that nothing holds (0 1 2 5 6 18 19 25 26 30 32 53 56 58 60 72 90 94) and one cut the new file holds (88, laid as a check that the ride sees a red): 18 GREEN, 1 RED (88). After the ride `cmp src/sim/weapons/stats.ts` with the kept copy -> the same.
+  - So the sum of the stat order stands as written below (59, 19, 18), and that file leaves the NOT MEASURED line of that section: it holds none of the 18. It does hold cut 88 beside the new file (the other 19 the new file turns red were not ridden against it).
+- STILL NOT MEASURED for the stat order: tests/sim/weapons/steel_pulse_loop.test.ts (MEASURED between 10:05 PM and 10:09 PM: it did not end in 240 s alone and was stopped there; a file of the real loop), whole_run and the .real files, and every other file of tests/ that lays a relic on its way.
+- NOT RUN: the whole `npm test`, the whole build, and anything on main e6621f0fdf6f2c4562263d43346b18fddb1ead77 (the stack stands on 567ee9a4; how it sits on the newer main is UNKNOWN).
+- A SLIP OF MINE, no harm: my one-line correction to the weapons builder (the stack is 19 commits, not ten) was stamped 10:04 PM while the clock still read 10:03 PM. A stamp typed ahead of the clock; the line itself was true.
+
 ## THE READER OF A SHAPE (shape_hits.ts), CLAUSE BY CLAUSE: 52 CUTS, WHAT HOLDS EACH (Dec 11, 10:03 PM, clock read)
 
 - THE HEAD: `agent/weapons_helper-shape-hits-clauses` at 78043dbf1c85acc8e5850c3cd9401ca8398b46a7, ONE commit over 6baa3bdd4f18c958dea9c3f1077425b5aa060710 (the stat order's head). One new file, tests/sim/weapons/shape_hits_clauses.test.ts (82 lines, 3 cases). No file of src/ moved; MANIFEST not moved. With it the weapons builder's list of 11:50 AM is done.
