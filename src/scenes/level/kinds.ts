@@ -2286,6 +2286,12 @@ export type SparksLie = (typeof SPARKS_LIE)[keyof typeof SPARKS_LIE];
  *   SHAPES_UNDER_THE_KNIGHT"), a working pick under the guard. The line's arc and its jumps are capsules of
  *   the same look and are not of this row: they stay over the knight.
  *   The Stormward Snares' shapes carry their own look and are not of this row.
+ *   the Rune Stones' circle: the stone in flight (src/sim/weapons/rune_stones.ts, `stone<n>`), with its
+ *   trace, which its painter lays behind the stone inside the same item (src/world/effects/stones.ts). Row
+ *   O2865 of work/OWED.md, found by the effects' painter on Dec 10, 2026: the trace ran across the tip of the
+ *   knight's bar, which is listed right after his item (tests/scenes/level/bar-over-knight.test.ts). The
+ *   scene builder's pick (Rule 24; no plan line orders a stone among the layers): it lies as the Flail's and
+ *   the Comet's balls lie (tests/scenes/level/stone-under-knight.test.ts). To undo: drop the row.
  * As every shape of this row, the striking parts of winding bodies and the enemy shots lie over them. They
  * rest on that word and on no plan line. To undo: drop a row.
  */
@@ -2303,6 +2309,7 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
   [FIREBALL_LOOK, 'circle'],
   [BELL_LOOK, 'circle'],
   ['mutation_storm', 'circle'],
+  [RUNE_STONES_LOOK, 'circle'],
 ];
 
 /**
