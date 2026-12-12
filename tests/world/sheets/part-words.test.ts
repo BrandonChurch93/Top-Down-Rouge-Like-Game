@@ -94,6 +94,12 @@ describe('a part well written reads to what the pack cuts by', () => {
     const hand = read(changed((m) => { m.size = { px: PX, L: HAND, pick: 'the plan, its file and line' }; }));
     expect(hand.faults).toEqual([]);
     expect([hand.part!.sizeL, hand.part!.unitL, hand.part!.setting]).toEqual([HAND, null, null]);
+    // above 0 is all that is asked of the px and of the times: one source pixel is a size, and a part of the setting is a times
+    const ONE_PX = 1;
+    const PART_OF = 0.5;
+    const least = read(changed((m) => { Object.assign(size(m), { px: ONE_PX, times: PART_OF }); }));
+    expect(least.faults).toEqual([]);
+    expect([least.part!.px, least.part!.sizeL, least.part!.unitL]).toEqual([ONE_PX, BODY_L * PART_OF, BODY_L]);
   });
 
   it('the words a part may say: the anchor (the frame\'s before the part\'s), the alpha, and a part made by code that names no reference', () => {
@@ -140,13 +146,15 @@ describe('a part well written reads to what the pack cuts by', () => {
   });
 
   it('a look\'s own words: ticks a frame above 0, faces left, a further picture from the second on; any other is not carried', () => {
-    const r = read(changed((m) => { m.looks = [{ ...look(m), ticksPerFrame: 6, faces: 'left', picture: 2 }, { ...look(m), look: 'other', ticksPerFrame: 0, faces: 'right', picture: 1 }, { ...look(m), look: 'third', picture: 2.5 }]; }));
+    const r = read(changed((m) => { m.looks = [{ ...look(m), ticksPerFrame: 6, faces: 'left', picture: 2 }, { ...look(m), look: 'other', ticksPerFrame: 0, faces: 'right', picture: 1 }, { ...look(m), look: 'third', picture: 2.5 }, { ...look(m), look: 'fourth', ticksPerFrame: 1 }]; }));
     expect(r.faults).toEqual([]);
     const sets = { still: ['thing/a'], walk: ['thing/walk_0', 'thing/walk_1', 'thing/walk_2', 'thing/walk_3'] };
     expect(r.part!.looks).toEqual([
       { kind: 'enemy', look: 'thing', form: '*', part: 'thing', sets, ticksPerFrame: 6, faces: 'left', picture: 2 },
       { kind: 'enemy', look: 'other', form: '*', part: 'thing', sets },
       { kind: 'enemy', look: 'third', form: '*', part: 'thing', sets },
+      // one tick a frame is above 0: carried
+      { kind: 'enemy', look: 'fourth', form: '*', part: 'thing', sets, ticksPerFrame: 1 },
     ]);
     // a part of no look is a part
     expect(wordsOf((m) => { delete m.looks; })).toEqual([]);
@@ -371,6 +379,9 @@ describe('a picture drawn larger than its size, and the word of the closer cut',
     expect(pxPerL() / START).toBeLessThan(has);
     expect(asked).toBeGreaterThan(has);
     expect(wordsOf((m) => { Object.assign(size(m), { closer: 'start', upTo: 'big_L' }); })).toEqual([`"size.closer" start (${START}) asks a cut of ${round(asked)} px a L, and the source holds ${round(has)}: a picture is never scaled up; paint it larger or take the word out`]);
+    // one source pixel for the size is a source as any other, and holds far fewer: refused with both figures too
+    const ONE_PX = 1;
+    expect(wordsOf((m) => { Object.assign(size(m), { closer: 'start', px: ONE_PX }); })).toEqual([`"size.closer" start (${START}) asks a cut of ${round(pxPerL() / START)} px a L, and the source holds ${round(ONE_PX / BODY_L)}: a picture is never scaled up; paint it larger or take the word out`]);
     // a source that holds the asked cut to the pixel is taken
     const exact = read(changed((m) => { Object.assign(size(m), { closer: 'start', px: pxPerL() / START * BODY_L }); }));
     expect(exact.faults).toEqual([]);
