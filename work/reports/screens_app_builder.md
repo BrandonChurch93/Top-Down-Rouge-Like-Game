@@ -1,3 +1,30 @@
+## THE HAND'S COUNTER IN A CHAIN OF LEVEL-UPS (O3228, the lead's ruling sa107), AND A PROOF FOR O3083. Dec 11, 2026, 6:16 PM MT (clock read)
+
+Line agent/screens-o3228, over 224cd380fa1fb30e109508266739de7d2e2fd23c (the head for the lot after the seventh; the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 2128613fc13a02e2c52a4c91cd2f5b40830cdbc2; over it stand one test file (8f18fc05) and this report; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED by this piece. THE STORED RIDES: NOT MOVED. src/ui/layouts, kit_parts.json, styles.json, assets-src/ui-kit: NOT CHANGED. (MEASURED: `git diff --name-only 224cd380 HEAD` names three files of src, three of tests/app, and this report; no other.)
+
+### 1. What a player meets
+- BEFORE: in a chain of three level-ups the counter over the hand read "1 of 3", then "1 of 2", then nothing: the hand on show was always counted the first of those still owed.
+- NOW: it reads 1 of 3, 2 of 3, 3 of 3. A hand alone shows no counter, as built (sa107). No sheet was made: the counter's place, face and size are the ones that stood; its two numbers alone change.
+- How: the app keeps where the chain began (src/app/core.ts `handChains`, counted after each step; begun anew at a ride's start), tells it as the fact `handChain` (src/ui/run-moments.ts), and the hand's binder reads it (src/ui/binders/level_up.ts). The rules are not touched and no save holds it.
+- Red first: 2c5a8471, floor reader 3's two files by their bytes (his 6add11fd and 9e907edd stand over main c8fa7029, which is not under this line, so his heads were not merged): 9 failed, 11 passed of 20. Cure 2128613f: 20 of 20.
+- O3083 (the iPad at Text 150: a tap on a closed choice opens it, only a tap on the open one takes it): floor reader 10's test 612ae2f4 laid as he wrote it (8f18fc05). Its cure is the core math builder's e50e5aa2, under this line since the join of c722a735. MEASURED here: 9 of 9. No code of mine.
+
+### 2. PICKS (each the easiest to undo; each a line of `handChains`)
+- A level earned while the chain stands LENGTHENS it: the hands already shown keep their numbers, and the length shown grows (2 of 3 may be followed by 3 of 4). The ruling names no growing chain.
+- The chain ENDS when no hand is held, none is owed, and the frame lays no hand that went before. READ in the code, NOT MEASURED on a picture: that the last hand keeps "3 of 3" while its card flies off.
+- A ride taken up from a save inside a chain counts ANEW from the hand it opens on (the chain's start is in no save). Floor reader 3's stored-ride test holds the chain of a ride played from its start.
+- Where no app stands behind a bind (the pipeline's stills, a test of the binder alone) the old count stands: the hand on show is the first of those owed.
+
+### 3. MEASURED (my seat, each alone, niced; 5:52 to 6:16 PM MT)
+- ON THE CODE HEAD 2128613f: the near set, 93 files (the hand's files of tests/app and tests/ui, the binders, the playproof set): 93 passed; 1,009 tests passed, 23 expected fails, 1 skipped. `npm run build` exit 0; `npm run hostcheck -- --no-build` PASS; on the built page, each exit 0 and no FAIL line: hand-page-check 13 PASS, hand-finger-check 25, banish-panel-check 24, the whole page check live 88, taken 36, refused 33. `node tools/skips.mjs --check` PASS.
+- ON 8f18fc05 (one test file more): `npx tsc --noEmit` exit 0; the three files of O3228 and O3083 together 29 of 29.
+- NOT RUN on this head: the quick list; the whole `npm test`; tests/ui/patience.test.ts after the cure (22 of 22 with limits and skips on e9b08d5c, before it); the page checks not named above (tool-door-press, pointer-ride, ride-press-drawn, notice-tap, import-paste, reason-tip-list).
+
+### 4. The reds
+- INHERITED, FIVE FILES, ONE CAUSE, the stored rides (sa102 (1), (a); sa109: they stay red until the round of movers): tests/app/small-bar-ride.test.ts, words-made, ride-list, hand-pictures-played, tests/scenes/level/sliver-ride.test.ts. Not run again here.
+- No other red known. No expected fail added (the skips' check passes).
+
 ## THE HEAD FOR THE SEVENTH LANDING, OVER MAIN 567ee9a4: THE FOCUS AFTER CONTROLLER LOST (O3172), AFTER A CHANGE OF TAB (O3165) AND ALONG THE SETTINGS' RAIL (O3167), THE WHEEL'S REST (O3168), THE TIP THAT RIDES WITH ITS LIST (O2943), THE HAND SHOWN ONE OPEN (O2925), THE SCAFFOLD BUILDER'S HEAD JOINED ON THIS SEAT, THE CARD INPUT DELAY THE PLAYER SET (FAULT 46), THE SLIDER'S KNOB (FAULT 50), THE WORLD MAP BY KEYS, AND THE SIX RED FILES OF THE PROBER'S QUICK LIST SETTLED (Dec 11, 2026, 5:51 PM MT, clock read)
 
 Line agent/screens-t64-slot. The CODE head is e9b08d5c605ecc82c1d81c24f18d4304320169da; the commit over it is this report alone, and the head handed in is named by mail.
