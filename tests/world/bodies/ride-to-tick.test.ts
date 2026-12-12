@@ -22,7 +22,8 @@ const stopsAt = (seconds: number): number => Math.ceil(seconds * HZ);
 /**
  * The scripts that ride a second time to a tick the first ride kept: the line that asks the page, the names its
  * seconds are written in, and the page's own comparison (dev.ts) that makes `stopsAt` the tick it stands at.
- * tougher-level.mjs (found Dec 11, 2026, 11:50 PM MT, by reading): the steps after a still are asked as
+ * tougher-level.mjs (found Dec 11, 2026, by reading, between the commits of 11:41:56 and 11:43:17 PM MT; the red's
+ * commit 1dff5661 types 11:50 PM, a time typed without a read of the clock): the steps after a still are asked as
  * `(f.tick + k) / HZ` of rideToWords, which steps while its tick is under the seconds times the rate.
  */
 const SCRIPTS: readonly { file: string; asks: RegExp; of: (seconds: string) => (tick: number) => number; page: RegExp }[] = [

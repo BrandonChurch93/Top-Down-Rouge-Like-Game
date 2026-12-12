@@ -1,11 +1,11 @@
 {
- "tree": "d4982bf6719d9c81cc85156bbc684cd243bc2bb9, no uncommitted file of src/ or assets-src/",
- "over": "the pack of a805d062",
+ "tree": "01673dddf01949b2d3b6f868894741b90f903fb5, no uncommitted file of src/ or assets-src/",
+ "over": "f98d68dc and the pack made anew",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
  "sources": {
-  "src/world/bodies/index.ts": "d9997e1f450d062bbe17d20905da89f73ff82343415a63356df67ee9fbe0482f"
+  "src/world/bodies/index.ts": "22122bbe07c35ecb4ee3f5ad826e374cd3a923b59e7c271f3b2d6b8fbe6e176c"
  },
  "seed": 20261202,
  "stepHz": 60,
@@ -26,13 +26,13 @@
     "said": {
      "enemy_la1_brigand_crossbowman": {
       "plain": {
-       "draws": 45,
+       "draws": 405,
        "pictures": {
-        "none": 45
+        "none": 405
        },
        "parts": {
-        "body-common": 45,
-        "body-la1-brigand-crossbowman": 45
+        "body-common": 405,
+        "body-la1-brigand-crossbowman": 405
        }
       },
       "tougher": {
@@ -45,13 +45,32 @@
      },
      "enemy_la1_warhorn_herald": {
       "plain": {
-       "draws": 19,
+       "draws": 30,
        "pictures": {
-        "none": 19
+        "none": 30
        },
        "parts": {
-        "body-common": 19,
-        "body-la1-warhorn-herald": 19
+        "body-common": 30,
+        "body-la1-warhorn-herald": 30
+       }
+      },
+      "tougher": {
+       "draws": 0,
+       "pictures": {},
+       "parts": {}
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "enemy_la1_battering_rammer": {
+      "plain": {
+       "draws": 30,
+       "pictures": {
+        "none": 30
+       },
+       "parts": {
+        "body-common": 30,
+        "body-la1-battering-rammer": 30
        }
       },
       "tougher": {
@@ -69,23 +88,23 @@
      "level": "LA1.6",
      "said": {
       "plain": {
-       "draws": 15,
+       "draws": 472,
        "pictures": {
-        "none": 15
+        "none": 472
        },
        "parts": {
-        "body-common": 15,
-        "body-la1-brigand-crossbowman": 15
+        "body-common": 472,
+        "body-la1-brigand-crossbowman": 472
        }
       },
       "tougher": {
-       "draws": 30,
+       "draws": 270,
        "pictures": {
-        "2": 30
+        "2": 270
        },
        "parts": {
-        "body-common": 30,
-        "body-la1-brigand-crossbowman-tougher": 30
+        "body-common": 270,
+        "body-la1-brigand-crossbowman-tougher": 270
        }
       },
       "disagree": 0,
@@ -115,10 +134,10 @@
        "word": "plain",
        "look": "enemy_la1_brigand_crossbowman",
        "form": "regular",
-       "id": 1554,
-       "tick": 38199,
-       "waveS": 507.45,
-       "sha256": "129854efb54314c59ae5b11a4965ba9707788afc3ae47a58120b2130866f4b96",
+       "id": 1637,
+       "tick": 38184,
+       "waveS": 508.05,
+       "sha256": "9d1bad4025ae435dfacb52e7d7aa2081af78b4f331817d068de0ea6f0dd751ac",
        "side": 154,
        "radiusPx": 19.2,
        "pxPerL": 80,
@@ -132,7 +151,7 @@
        "id": 377,
        "tick": 10965,
        "waveS": 182.75,
-       "sha256": "73acf6190f6d655cb2fa24d9eed476c4e4e05f96e1c718b165efbdbb6c6bdcf2",
+       "sha256": "6498f57c4a993a6cf74ff8ff90910df4a179f7bd555164c547832318ddaef13b",
        "side": 154,
        "radiusPx": 19.2,
        "pxPerL": 80,
@@ -149,22 +168,22 @@
        "parts": {}
       },
       "tougher": {
-       "draws": 416,
+       "draws": 1601,
        "pictures": {
-        "2": 416
+        "2": 1601
        },
        "parts": {
-        "body-common": 416,
-        "body-la1-warhorn-herald-tougher": 416
+        "body-common": 1601,
+        "body-la1-warhorn-herald-tougher": 1601
        }
       },
       "disagree": 0,
       "noBody": 0
      },
      "firstWord": {
-      "tick": 36611,
-      "waveS": 480.98333333333335,
-      "id": 1452
+      "tick": 36586,
+      "waveS": 481.4166666666667,
+      "id": 1535
      },
      "wordFirstHeld": {
       "tick": 7200,
@@ -172,12 +191,12 @@
       "plainHeld": 30
      },
      "beside": {
-      "plain": 107,
-      "tougher": 32
+      "plain": 102,
+      "tougher": 20
      },
      "heldThen": {
-      "plain": 108,
-      "tougher": 32
+      "plain": 102,
+      "tougher": 21
      },
      "stills": {
       "plain": {
@@ -185,10 +204,10 @@
        "word": "plain",
        "look": "enemy_la1_warhorn_herald",
        "form": "regular",
-       "id": 1469,
-       "tick": 34711,
-       "waveS": 481.8333333333333,
-       "sha256": "630a6b07f78cd42bcb5d337e8292d1ef6a0ad5db090aa2e4c3724f400fd767f6",
+       "id": 1452,
+       "tick": 35514,
+       "waveS": 482.05,
+       "sha256": "b59a53d6d977198a7a908040e606fc4206f5044e0a4cf3ad9d69ab70b6137c1c",
        "side": 154,
        "radiusPx": 19.2,
        "pxPerL": 80,
@@ -199,10 +218,10 @@
        "word": "tougher",
        "look": "enemy_la1_warhorn_herald",
        "form": "regular",
-       "id": 1452,
-       "tick": 36611,
-       "waveS": 480.98333333333335,
-       "sha256": "5d8064472c38b69782180b120ad5141f812bd71e070943dbc9ab82f56c4a48a1",
+       "id": 1535,
+       "tick": 36586,
+       "waveS": 481.4166666666667,
+       "sha256": "f90f758b25701a7c9bb0578c77301af859b3b13d062477ecc6bd0adfa1bc124d",
        "side": 154,
        "radiusPx": 19.2,
        "pxPerL": 80,
@@ -210,6 +229,81 @@
       }
      },
      "plainElsewhere": "no living regular of him without the word stood well inside the view in LA1.6 in 700 s of the rules' clock (the ride stood at tick 42000; the level then held 0 such): his plain still is of LA1.5"
+    },
+    "enemy_la1_battering_rammer": {
+     "level": "LA1.6",
+     "said": {
+      "plain": {
+       "draws": 45,
+       "pictures": {
+        "none": 45
+       },
+       "parts": {
+        "body-common": 45,
+        "body-la1-battering-rammer": 45
+       }
+      },
+      "tougher": {
+       "draws": 25,
+       "pictures": {
+        "2": 25
+       },
+       "parts": {
+        "body-common": 25,
+        "body-la1-battering-rammer-tougher": 25
+       }
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "firstWord": {
+      "tick": 23958,
+      "waveS": 361.9,
+      "id": 940
+     },
+     "wordFirstHeld": {
+      "tick": 7200,
+      "waveS": 120,
+      "plainHeld": 30
+     },
+     "beside": {
+      "plain": 58,
+      "tougher": 63
+     },
+     "heldThen": {
+      "plain": 61,
+      "tougher": 65
+     },
+     "stills": {
+      "plain": {
+       "level": "LA1.6",
+       "word": "plain",
+       "look": "enemy_la1_battering_rammer",
+       "form": "regular",
+       "id": 1849,
+       "tick": 40192,
+       "waveS": 541.5166666666667,
+       "sha256": "ff5a615ed8a2d136cd2fc533c91b4fb560749fd0ee68dbaac86ebf19019c8d0f",
+       "side": 154,
+       "radiusPx": 19.2,
+       "pxPerL": 80,
+       "file": "LA1.6-plain-enemy_la1_battering_rammer.png"
+      },
+      "tougher": {
+       "level": "LA1.6",
+       "word": "tougher",
+       "look": "enemy_la1_battering_rammer",
+       "form": "regular",
+       "id": 940,
+       "tick": 23958,
+       "waveS": 361.9,
+       "sha256": "3abb9e110148c0a4de64afd1a5b676c3977c8495314e1fb1b3238d2048debc97",
+       "side": 154,
+       "radiusPx": 19.2,
+       "pxPerL": 80,
+       "file": "LA1.6-tougher-enemy_la1_battering_rammer.png"
+      }
+     }
     }
    },
    "notMet": {},
@@ -229,13 +323,13 @@
     "said": {
      "enemy_la1_brigand_crossbowman": {
       "plain": {
-       "draws": 15,
+       "draws": 285,
        "pictures": {
-        "none": 15
+        "none": 285
        },
        "parts": {
-        "body-common": 15,
-        "body-la1-brigand-crossbowman": 15
+        "body-common": 282,
+        "body-la1-brigand-crossbowman": 282
        }
       },
       "tougher": {
@@ -248,13 +342,32 @@
      },
      "enemy_la1_warhorn_herald": {
       "plain": {
+       "draws": 15,
+       "pictures": {
+        "none": 15
+       },
+       "parts": {
+        "body-common": 15,
+        "body-la1-warhorn-herald": 15
+       }
+      },
+      "tougher": {
+       "draws": 0,
+       "pictures": {},
+       "parts": {}
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "enemy_la1_battering_rammer": {
+      "plain": {
        "draws": 30,
        "pictures": {
         "none": 30
        },
        "parts": {
         "body-common": 30,
-        "body-la1-warhorn-herald": 30
+        "body-la1-battering-rammer": 30
        }
       },
       "tougher": {
@@ -272,23 +385,23 @@
      "level": "LA1.6",
      "said": {
       "plain": {
-       "draws": 15,
+       "draws": 630,
        "pictures": {
-        "none": 15
+        "none": 630
        },
        "parts": {
-        "body-common": 15,
-        "body-la1-brigand-crossbowman": 15
+        "body-common": 630,
+        "body-la1-brigand-crossbowman": 630
        }
       },
       "tougher": {
-       "draws": 15,
+       "draws": 90,
        "pictures": {
-        "2": 15
+        "2": 90
        },
        "parts": {
-        "body-common": 15,
-        "body-la1-brigand-crossbowman-tougher": 15
+        "body-common": 90,
+        "body-la1-brigand-crossbowman-tougher": 90
        }
       },
       "disagree": 0,
@@ -318,10 +431,10 @@
        "word": "plain",
        "look": "enemy_la1_brigand_crossbowman",
        "form": "regular",
-       "id": 1514,
-       "tick": 38486,
-       "waveS": 511.2,
-       "sha256": "ab23b167b6543f291cb33618c5502e69848bb399aa6b56c4b0c58505511aeece",
+       "id": 1589,
+       "tick": 38336,
+       "waveS": 508.3666666666667,
+       "sha256": "d4a4654abc7f45e18ad45b617151849d806b0b6a577852b3110a9afbac87bec2",
        "side": 185,
        "radiusPx": 23.146006134968516,
        "pxPerL": 96.44169222903548,
@@ -335,7 +448,7 @@
        "id": 385,
        "tick": 10860,
        "waveS": 181,
-       "sha256": "6ffd519d7dd8a027c015fde3b438ecebeed499f102bb38f2b9828ba9f1235f56",
+       "sha256": "23542d96743ca2107737bbff71da9425e9db4bf2c199f3875ea3c041dc13865b",
        "side": 186,
        "radiusPx": 23.189151026478832,
        "pxPerL": 96.62146261032846,
@@ -352,22 +465,22 @@
        "parts": {}
       },
       "tougher": {
-       "draws": 181,
+       "draws": 1076,
        "pictures": {
-        "2": 181
+        "2": 1076
        },
        "parts": {
-        "body-common": 181,
-        "body-la1-warhorn-herald-tougher": 181
+        "body-common": 1076,
+        "body-la1-warhorn-herald-tougher": 1076
        }
       },
       "disagree": 0,
       "noBody": 0
      },
      "firstWord": {
-      "tick": 36717,
-      "waveS": 481.71666666666664,
-      "id": 1474
+      "tick": 36716,
+      "waveS": 481.3666666666667,
+      "id": 1548
      },
      "wordFirstHeld": {
       "tick": 7200,
@@ -375,12 +488,12 @@
       "plainHeld": 29
      },
      "beside": {
-      "plain": 113,
-      "tougher": 19
+      "plain": 119,
+      "tougher": 28
      },
      "heldThen": {
-      "plain": 116,
-      "tougher": 19
+      "plain": 120,
+      "tougher": 28
      },
      "stills": {
       "plain": {
@@ -388,10 +501,10 @@
        "word": "plain",
        "look": "enemy_la1_warhorn_herald",
        "form": "regular",
-       "id": 1464,
-       "tick": 35571,
-       "waveS": 483.3666666666667,
-       "sha256": "ef31b7fa469c98da2b1a23d6eb32154a99b85826f4080f299e5dccf48e74af8b",
+       "id": 1491,
+       "tick": 35649,
+       "waveS": 483.8833333333333,
+       "sha256": "033a044d560f976290e4a456efb3dbda7409df30f0d3d2f973bbdb0febb39d14",
        "side": 185,
        "radiusPx": 23.146006134968516,
        "pxPerL": 96.44169222903548,
@@ -402,10 +515,10 @@
        "word": "tougher",
        "look": "enemy_la1_warhorn_herald",
        "form": "regular",
-       "id": 1474,
-       "tick": 36717,
-       "waveS": 481.71666666666664,
-       "sha256": "b18cc471f2b70e119a351370d0f89479ccf5abbe06d1e83bdfdca3a25b747fe5",
+       "id": 1548,
+       "tick": 36716,
+       "waveS": 481.3666666666667,
+       "sha256": "584f3bf06da903487f612f387d7cab8560c005227749a02400b210ea0173d501",
        "side": 185,
        "radiusPx": 23.146006134968516,
        "pxPerL": 96.44169222903548,
@@ -413,6 +526,81 @@
       }
      },
      "plainElsewhere": "no living regular of him without the word stood well inside the view in LA1.6 in 700 s of the rules' clock (the ride stood at tick 42000; the level then held 0 such): his plain still is of LA1.5"
+    },
+    "enemy_la1_battering_rammer": {
+     "level": "LA1.6",
+     "said": {
+      "plain": {
+       "draws": 60,
+       "pictures": {
+        "none": 60
+       },
+       "parts": {
+        "body-common": 60,
+        "body-la1-battering-rammer": 60
+       }
+      },
+      "tougher": {
+       "draws": 27,
+       "pictures": {
+        "2": 27
+       },
+       "parts": {
+        "body-common": 27,
+        "body-la1-battering-rammer-tougher": 27
+       }
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "firstWord": {
+      "tick": 23960,
+      "waveS": 361.93333333333334,
+      "id": 997
+     },
+     "wordFirstHeld": {
+      "tick": 7200,
+      "waveS": 120,
+      "plainHeld": 29
+     },
+     "beside": {
+      "plain": 40,
+      "tougher": 58
+     },
+     "heldThen": {
+      "plain": 41,
+      "tougher": 59
+     },
+     "stills": {
+      "plain": {
+       "level": "LA1.6",
+       "word": "plain",
+       "look": "enemy_la1_battering_rammer",
+       "form": "regular",
+       "id": 1847,
+       "tick": 40407,
+       "waveS": 542.8833333333333,
+       "sha256": "f1cf7bfdb7c86b680431e94487b17a060cd7adb30bd31e59f77b241e3b9335f5",
+       "side": 185,
+       "radiusPx": 23.146006134968516,
+       "pxPerL": 96.44169222903548,
+       "file": "LA1.6-plain-enemy_la1_battering_rammer.png"
+      },
+      "tougher": {
+       "level": "LA1.6",
+       "word": "tougher",
+       "look": "enemy_la1_battering_rammer",
+       "form": "regular",
+       "id": 997,
+       "tick": 23960,
+       "waveS": 361.93333333333334,
+       "sha256": "75534f5ba0ac06781f420e85e2cf7d82af2c6db5366c2d8da47303cee4046a7d",
+       "side": 185,
+       "radiusPx": 23.146006134968516,
+       "pxPerL": 96.44169222903548,
+       "file": "LA1.6-tougher-enemy_la1_battering_rammer.png"
+      }
+     }
     }
    },
    "notMet": {},
@@ -432,13 +620,13 @@
     "said": {
      "enemy_la1_brigand_crossbowman": {
       "plain": {
-       "draws": 75,
+       "draws": 375,
        "pictures": {
-        "none": 75
+        "none": 375
        },
        "parts": {
-        "body-common": 75,
-        "body-la1-brigand-crossbowman": 75
+        "body-common": 375,
+        "body-la1-brigand-crossbowman": 375
        }
       },
       "tougher": {
@@ -451,13 +639,32 @@
      },
      "enemy_la1_warhorn_herald": {
       "plain": {
-       "draws": 45,
+       "draws": 15,
        "pictures": {
-        "none": 45
+        "none": 15
        },
        "parts": {
-        "body-common": 45,
-        "body-la1-warhorn-herald": 45
+        "body-common": 15,
+        "body-la1-warhorn-herald": 15
+       }
+      },
+      "tougher": {
+       "draws": 0,
+       "pictures": {},
+       "parts": {}
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "enemy_la1_battering_rammer": {
+      "plain": {
+       "draws": 15,
+       "pictures": {
+        "none": 15
+       },
+       "parts": {
+        "body-common": 15,
+        "body-la1-battering-rammer": 15
        }
       },
       "tougher": {
@@ -475,32 +682,32 @@
      "level": "LA1.6",
      "said": {
       "plain": {
-       "draws": 25,
+       "draws": 330,
        "pictures": {
-        "none": 25
+        "none": 330
        },
        "parts": {
-        "body-common": 25,
-        "body-la1-brigand-crossbowman": 25
+        "body-common": 330,
+        "body-la1-brigand-crossbowman": 330
        }
       },
       "tougher": {
-       "draws": 15,
+       "draws": 372,
        "pictures": {
-        "2": 15
+        "2": 372
        },
        "parts": {
-        "body-common": 15,
-        "body-la1-brigand-crossbowman-tougher": 15
+        "body-common": 372,
+        "body-la1-brigand-crossbowman-tougher": 372
        }
       },
       "disagree": 0,
       "noBody": 0
      },
      "firstWord": {
-      "tick": 10916,
-      "waveS": 181.93333333333334,
-      "id": 363
+      "tick": 10853,
+      "waveS": 180.88333333333333,
+      "id": 378
      },
      "wordFirstHeld": {
       "tick": 7200,
@@ -508,12 +715,12 @@
       "plainHeld": 32
      },
      "beside": {
-      "plain": 91,
-      "tougher": 1
+      "plain": 20,
+      "tougher": 6
      },
      "heldThen": {
-      "plain": 92,
-      "tougher": 2
+      "plain": 22,
+      "tougher": 7
      },
      "stills": {
       "plain": {
@@ -521,10 +728,10 @@
        "word": "plain",
        "look": "enemy_la1_brigand_crossbowman",
        "form": "regular",
-       "id": 1482,
-       "tick": 36768,
-       "waveS": 487,
-       "sha256": "b6cfcaf104038e3e2d1e5d3631c4e90e14701293f5e9e091fac0827d4dfb07ba",
+       "id": 1595,
+       "tick": 37309,
+       "waveS": 488.3,
+       "sha256": "0bd7c3c488ef5cd4c0f50bae1421346f6117a9fff705bd19f468fab6f91a3fc9",
        "side": 189,
        "radiusPx": 23.648267026007073,
        "pxPerL": 98.53444594169613,
@@ -535,10 +742,10 @@
        "word": "tougher",
        "look": "enemy_la1_brigand_crossbowman",
        "form": "regular",
-       "id": 363,
-       "tick": 10916,
-       "waveS": 181.93333333333334,
-       "sha256": "afd59b83fa1e3c6c027f226a831a59244ea97b8e7f355abec1d32c6f94b0e4bf",
+       "id": 378,
+       "tick": 10853,
+       "waveS": 180.88333333333333,
+       "sha256": "59acd95fcee1a63c7ae237b12ba6243401e50293d7e46b4783ab1e20095034d6",
        "side": 189,
        "radiusPx": 23.648267026007073,
        "pxPerL": 98.53444594169613,
@@ -555,22 +762,22 @@
        "parts": {}
       },
       "tougher": {
-       "draws": 87,
+       "draws": 1245,
        "pictures": {
-        "2": 87
+        "2": 1245
        },
        "parts": {
-        "body-common": 87,
-        "body-la1-warhorn-herald-tougher": 87
+        "body-common": 1245,
+        "body-la1-warhorn-herald-tougher": 1245
        }
       },
       "disagree": 0,
       "noBody": 0
      },
      "firstWord": {
-      "tick": 36518,
-      "waveS": 482.8333333333333,
-      "id": 1467
+      "tick": 36889,
+      "waveS": 481.3,
+      "id": 1574
      },
      "wordFirstHeld": {
       "tick": 7200,
@@ -578,12 +785,12 @@
       "plainHeld": 32
      },
      "beside": {
-      "plain": 117,
-      "tougher": 31
+      "plain": 108,
+      "tougher": 21
      },
      "heldThen": {
-      "plain": 118,
-      "tougher": 32
+      "plain": 108,
+      "tougher": 22
      },
      "stills": {
       "plain": {
@@ -591,10 +798,10 @@
        "word": "plain",
        "look": "enemy_la1_warhorn_herald",
        "form": "regular",
-       "id": 1582,
-       "tick": 35719,
-       "waveS": 483.31666666666666,
-       "sha256": "e8647949a374511ea713e674d3244ec375f3b00466336a683fa467cc70c6c29a",
+       "id": 1478,
+       "tick": 35590,
+       "waveS": 481.1666666666667,
+       "sha256": "dbb027fd59da00c76c509b36ea6458e0ef88767afca99960f07d41fec1e93b7d",
        "side": 189,
        "radiusPx": 23.648267026007073,
        "pxPerL": 98.53444594169613,
@@ -605,10 +812,10 @@
        "word": "tougher",
        "look": "enemy_la1_warhorn_herald",
        "form": "regular",
-       "id": 1467,
-       "tick": 36518,
-       "waveS": 482.8333333333333,
-       "sha256": "2acedb4b8787c0af9d347f793b6a67e768178cdd1946fe4e9da23b7b940f0420",
+       "id": 1574,
+       "tick": 36889,
+       "waveS": 481.3,
+       "sha256": "ca092351a83d7e7ef9b151a7b628574b2fba144a9a6054f88b4b49483f2fec54",
        "side": 189,
        "radiusPx": 23.648267026007073,
        "pxPerL": 98.53444594169613,
@@ -616,6 +823,81 @@
       }
      },
      "plainElsewhere": "no living regular of him without the word stood well inside the view in LA1.6 in 700 s of the rules' clock (the ride stood at tick 42000; the level then held 0 such): his plain still is of LA1.5"
+    },
+    "enemy_la1_battering_rammer": {
+     "level": "LA1.6",
+     "said": {
+      "plain": {
+       "draws": 79,
+       "pictures": {
+        "none": 79
+       },
+       "parts": {
+        "body-common": 79,
+        "body-la1-battering-rammer": 79
+       }
+      },
+      "tougher": {
+       "draws": 30,
+       "pictures": {
+        "2": 30
+       },
+       "parts": {
+        "body-common": 30,
+        "body-la1-battering-rammer-tougher": 30
+       }
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "firstWord": {
+      "tick": 24257,
+      "waveS": 364.0833333333333,
+      "id": 1044
+     },
+     "wordFirstHeld": {
+      "tick": 7200,
+      "waveS": 120,
+      "plainHeld": 32
+     },
+     "beside": {
+      "plain": 48,
+      "tougher": 66
+     },
+     "heldThen": {
+      "plain": 68,
+      "tougher": 76
+     },
+     "stills": {
+      "plain": {
+       "level": "LA1.6",
+       "word": "plain",
+       "look": "enemy_la1_battering_rammer",
+       "form": "regular",
+       "id": 1888,
+       "tick": 40532,
+       "waveS": 542.0166666666667,
+       "sha256": "74dc2de01e00d347ad96a93021d6f533aba33635307daa540f1fa88bf42b0c26",
+       "side": 189,
+       "radiusPx": 23.648267026007073,
+       "pxPerL": 98.53444594169613,
+       "file": "LA1.6-plain-enemy_la1_battering_rammer.png"
+      },
+      "tougher": {
+       "level": "LA1.6",
+       "word": "tougher",
+       "look": "enemy_la1_battering_rammer",
+       "form": "regular",
+       "id": 1044,
+       "tick": 24257,
+       "waveS": 364.0833333333333,
+       "sha256": "9254cbbde7d1daec1751b763714a7448b43b569bf66fbce4aaa7f13feb2b1d1b",
+       "side": 189,
+       "radiusPx": 23.648267026007073,
+       "pxPerL": 98.53444594169613,
+       "file": "LA1.6-tougher-enemy_la1_battering_rammer.png"
+      }
+     }
     }
    },
    "notMet": {},
@@ -635,13 +917,13 @@
     "said": {
      "enemy_la1_brigand_crossbowman": {
       "plain": {
-       "draws": 90,
+       "draws": 393,
        "pictures": {
-        "none": 90
+        "none": 393
        },
        "parts": {
-        "body-common": 90,
-        "body-la1-brigand-crossbowman": 90
+        "body-common": 393,
+        "body-la1-brigand-crossbowman": 393
        }
       },
       "tougher": {
@@ -654,13 +936,32 @@
      },
      "enemy_la1_warhorn_herald": {
       "plain": {
-       "draws": 90,
+       "draws": 15,
        "pictures": {
-        "none": 90
+        "none": 15
        },
        "parts": {
-        "body-common": 90,
-        "body-la1-warhorn-herald": 90
+        "body-common": 15,
+        "body-la1-warhorn-herald": 15
+       }
+      },
+      "tougher": {
+       "draws": 0,
+       "pictures": {},
+       "parts": {}
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "enemy_la1_battering_rammer": {
+      "plain": {
+       "draws": 51,
+       "pictures": {
+        "none": 51
+       },
+       "parts": {
+        "body-common": 51,
+        "body-la1-battering-rammer": 51
        }
       },
       "tougher": {
@@ -678,23 +979,23 @@
      "level": "LA1.6",
      "said": {
       "plain": {
-       "draws": 15,
+       "draws": 525,
        "pictures": {
-        "none": 15
+        "none": 525
        },
        "parts": {
-        "body-common": 15,
-        "body-la1-brigand-crossbowman": 15
+        "body-common": 525,
+        "body-la1-brigand-crossbowman": 525
        }
       },
       "tougher": {
-       "draws": 45,
+       "draws": 60,
        "pictures": {
-        "2": 45
+        "2": 60
        },
        "parts": {
-        "body-common": 45,
-        "body-la1-brigand-crossbowman-tougher": 45
+        "body-common": 60,
+        "body-la1-brigand-crossbowman-tougher": 60
        }
       },
       "disagree": 0,
@@ -724,10 +1025,10 @@
        "word": "plain",
        "look": "enemy_la1_brigand_crossbowman",
        "form": "regular",
-       "id": 1565,
-       "tick": 37502,
-       "waveS": 509.6166666666667,
-       "sha256": "722cd547b00df0fa1dec401927ade9d5d38722db75d7506257e518a1fcd39aca",
+       "id": 1550,
+       "tick": 37797,
+       "waveS": 512.85,
+       "sha256": "579111f1f59587d2b24919976a4620583a44c9ee19a114c6b2ca4a1d86bd8370",
        "side": 185,
        "radiusPx": 23.146006134968513,
        "pxPerL": 96.44169222903547,
@@ -741,7 +1042,7 @@
        "id": 365,
        "tick": 10986,
        "waveS": 183.1,
-       "sha256": "ac628d27a0ab11d0d0ddc2cdc4571966a4454ebbd700efbab1ef9cdcddd9cd4a",
+       "sha256": "5e2c6a2073af582a1496f0adba0054c5f0374b179c141d6b22f7c6c615991425",
        "side": 185,
        "radiusPx": 23.146006134968513,
        "pxPerL": 96.44169222903547,
@@ -758,22 +1059,22 @@
        "parts": {}
       },
       "tougher": {
-       "draws": 210,
+       "draws": 1305,
        "pictures": {
-        "2": 210
+        "2": 1305
        },
        "parts": {
-        "body-common": 210,
-        "body-la1-warhorn-herald-tougher": 210
+        "body-common": 1305,
+        "body-la1-warhorn-herald-tougher": 1305
        }
       },
       "disagree": 0,
       "noBody": 0
      },
      "firstWord": {
-      "tick": 35816,
-      "waveS": 481.51666666666665,
-      "id": 1518
+      "tick": 36023,
+      "waveS": 483.28333333333336,
+      "id": 1484
      },
      "wordFirstHeld": {
       "tick": 7200,
@@ -781,12 +1082,12 @@
       "plainHeld": 30
      },
      "beside": {
-      "plain": 111,
-      "tougher": 22
+      "plain": 117,
+      "tougher": 19
      },
      "heldThen": {
-      "plain": 113,
-      "tougher": 23
+      "plain": 118,
+      "tougher": 19
      },
      "stills": {
       "plain": {
@@ -794,10 +1095,10 @@
        "word": "plain",
        "look": "enemy_la1_warhorn_herald",
        "form": "regular",
-       "id": 1376,
-       "tick": 36016,
-       "waveS": 487.6166666666667,
-       "sha256": "9600c4c5d4bd263baa8d86a3231297ac83bbadef55b23b2afa090a4c0259df85",
+       "id": 1382,
+       "tick": 34987,
+       "waveS": 481.05,
+       "sha256": "4c1d84ab282dd3cd2ddd41dce35b0b06c91163a4c22e72222c328a490d2b53af",
        "side": 185,
        "radiusPx": 23.146006134968513,
        "pxPerL": 96.44169222903547,
@@ -808,10 +1109,10 @@
        "word": "tougher",
        "look": "enemy_la1_warhorn_herald",
        "form": "regular",
-       "id": 1518,
-       "tick": 35816,
-       "waveS": 481.51666666666665,
-       "sha256": "dc90f0ef7851b1e9db17f7ed5df383e5f23395a41906f3f091381845050160b1",
+       "id": 1484,
+       "tick": 36023,
+       "waveS": 483.28333333333336,
+       "sha256": "c496458b9e0cc911cd5342fd188bf117c098223a94c22d4821e949813c2134c6",
        "side": 185,
        "radiusPx": 23.146006134968513,
        "pxPerL": 96.44169222903547,
@@ -819,6 +1120,81 @@
       }
      },
      "plainElsewhere": "no living regular of him without the word stood well inside the view in LA1.6 in 700 s of the rules' clock (the ride stood at tick 42000; the level then held 0 such): his plain still is of LA1.5"
+    },
+    "enemy_la1_battering_rammer": {
+     "level": "LA1.6",
+     "said": {
+      "plain": {
+       "draws": 38,
+       "pictures": {
+        "none": 38
+       },
+       "parts": {
+        "body-common": 38,
+        "body-la1-battering-rammer": 38
+       }
+      },
+      "tougher": {
+       "draws": 15,
+       "pictures": {
+        "2": 15
+       },
+       "parts": {
+        "body-common": 15,
+        "body-la1-battering-rammer-tougher": 15
+       }
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "firstWord": {
+      "tick": 24095,
+      "waveS": 361.3833333333333,
+      "id": 1066
+     },
+     "wordFirstHeld": {
+      "tick": 7200,
+      "waveS": 120,
+      "plainHeld": 30
+     },
+     "beside": {
+      "plain": 57,
+      "tougher": 62
+     },
+     "heldThen": {
+      "plain": 58,
+      "tougher": 63
+     },
+     "stills": {
+      "plain": {
+       "level": "LA1.6",
+       "word": "plain",
+       "look": "enemy_la1_battering_rammer",
+       "form": "regular",
+       "id": 1785,
+       "tick": 39514,
+       "waveS": 541.4666666666667,
+       "sha256": "e8e5cbf719bb62fd623b65ca5a4c68e0dd4c3a2a513f24327286c5fe0b7e5158",
+       "side": 185,
+       "radiusPx": 23.146006134968513,
+       "pxPerL": 96.44169222903547,
+       "file": "LA1.6-plain-enemy_la1_battering_rammer.png"
+      },
+      "tougher": {
+       "level": "LA1.6",
+       "word": "tougher",
+       "look": "enemy_la1_battering_rammer",
+       "form": "regular",
+       "id": 1066,
+       "tick": 24095,
+       "waveS": 361.3833333333333,
+       "sha256": "4a5a1647871a9fbf959eb2c43983cdd36ad8789813ed5727c9c2544737c22599",
+       "side": 185,
+       "radiusPx": 23.146006134968513,
+       "pxPerL": 96.44169222903547,
+       "file": "LA1.6-tougher-enemy_la1_battering_rammer.png"
+      }
+     }
     }
    },
    "notMet": {},
@@ -830,17 +1206,21 @@
  },
  "disagreements": 0,
  "stillsDiffer": {
-  "wide enemy_la1_brigand_crossbowman": 17555,
-  "wide enemy_la1_warhorn_herald": 22408,
-  "phoneUpright enemy_la1_brigand_crossbowman": 27262,
-  "phoneUpright enemy_la1_warhorn_herald": 33390,
-  "ipad enemy_la1_brigand_crossbowman": 32002,
-  "ipad enemy_la1_warhorn_herald": 30933,
-  "phoneSideways enemy_la1_brigand_crossbowman": 25196,
-  "phoneSideways enemy_la1_warhorn_herald": 32114
+  "wide enemy_la1_brigand_crossbowman": 18854,
+  "wide enemy_la1_warhorn_herald": 22367,
+  "wide enemy_la1_battering_rammer": 22177,
+  "phoneUpright enemy_la1_brigand_crossbowman": 29062,
+  "phoneUpright enemy_la1_warhorn_herald": 30073,
+  "phoneUpright enemy_la1_battering_rammer": 31346,
+  "ipad enemy_la1_brigand_crossbowman": 31475,
+  "ipad enemy_la1_warhorn_herald": 33182,
+  "ipad enemy_la1_battering_rammer": 29846,
+  "phoneSideways enemy_la1_brigand_crossbowman": 28130,
+  "phoneSideways enemy_la1_warhorn_herald": 30496,
+  "phoneSideways enemy_la1_battering_rammer": 29695
  },
  "sheets": [
-  "Dusk Knight - The tougher form in the real level, body by body, a regular without the word and one with it at 100 percent and enlarged, the computer and the upright phone, main ff4d1634 with the pack of a805d062 - 1954x3146.jpg",
-  "Dusk Knight - The tougher form in the real level, body by body, a regular without the word and one with it at 100 percent and enlarged, the iPad and the sideways phone, main ff4d1634 with the pack of a805d062 - 1988x3339.jpg"
+  "Dusk Knight - The tougher form in the real level, body by body, a regular without the word and one with it at 100 percent and enlarged, the computer and the upright phone, main 567ee9a4 with f98d68dc and the pack made anew - 1906x4442.jpg",
+  "Dusk Knight - The tougher form in the real level, body by body, a regular without the word and one with it at 100 percent and enlarged, the iPad and the sideways phone, main 567ee9a4 with f98d68dc and the pack made anew - 1942x4682.jpg"
  ]
 }
