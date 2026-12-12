@@ -1,5 +1,94 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## ROW O3282: THE GUARD OF THE MODULES' WATCHES, head 6cf4a0cbea070891f97d72f7282729cf7d1f35a2 (agent/tools-o3282-guard, one parent main e6621f0f). The first run over the 34 files: 11 files leave a watch on, 57 tests. Dec 11, 2026, 10:23 PM to 11:14 PM MT. NOT FOR MAIN BEFORE THE MENDS
+
+THE ORDER. The keeper's CURE LOT, 10:23 PM: "O3282 RULED (ct112): the rule for tests, held by a guard; buildModules does not change. ... he builds the guard, a failing test first; its first run over the 34 files that lay a watch by assignment (the contract builders count) lists those that leave one on; their owners mend them, tests alone; the guard rides with the mends or after them." The lead's tb223, 10:24 PM: vite.config.ts l.73 "is lent to you for a second name, your setup file under tests/tools, the failing test first, on three terms: (i) git diff of vite.config.ts names l.73 alone, and the first name stays as it is and first; (ii) you tell the captures builder in one line before the push ...; (iii) the time of the whole test before and after stands in your record."
+
+### What the head holds. MEASURED by `git diff --cached --numstat` before the commit
+
+| file | lines in | out |
+|---|---|---|
+| tests/tools/modules-watch.setup.ts (the guard) | 210 | 0 |
+| tests/tools/modules-watch.test.ts (27 tests) | 343 | 0 |
+| tests/tools/modules-watch/ (cases.config.ts, names.ts, left.case.ts, file-watch.case.ts, inside.case.ts, none.case.ts) | 193 | 0 |
+| tests/tools/skips.list.ts (one row: the case marked `it.fails`) | 1 | 0 |
+| tests/capture/setup-for-all.test.ts (the capture builder's own lines, his yes of 10:32 PM) | 8 | 4 |
+| vite.config.ts (l.73 alone: `setupFiles: ['tests/capture/not-judged.setup.ts', 'tests/tools/modules-watch.setup.ts'],`) | 1 | 1 |
+
+Term (i): `git diff -U0 -- vite.config.ts` names `@@ -73 +73 @@` alone. Term (ii): the capture's builder told at 11:12 PM, before the push. Nothing of src/ moves, so page-opens is not owed.
+
+### How the guard works
+
+When a test begins and when it has ended, it sets every own key of the eight modules, real and stub, beside what stood at the start; a key that the test's end shows changed and that was not so when the test began reds that test by a throw that names `<module>.<key>` (a stub as `stub <module>.<key>`) and how it differs (another value, added, taken away). It is laid as the first `beforeEach`, and its end is asked by `onTestFinished` there, so it runs after the file's own afterEach and after what the test itself asked at its end (MEASURED on vitest 5.1.2: both orders are turned round).
+
+It LOADS NOTHING of the rules. It asks the runner's own book of the modules the test file has run (`globalThis.__vitest_worker__.evaluatedModules.getModulesByFile`) for the files that src/sim/index.ts brings its modules from (read from that file's import lines, so a ninth module is watched without a line here) and for `stubModules` of src/sim/contract/stubs.ts. Why, MEASURED on e6621f0f: loading src/sim/index costs 363 to 493 ms in a test file that had not loaded it (eight files, after the first at 674 ms), which each of the 3,392 test files of my seat would pay; and 67 test files lay a `vi.mock` over a file the rules load, which a setup that loaded the rules first would defeat. If the runner's book is not there the setup throws at its first line and every test file is red by name.
+
+### PICKS (the plan holds no line on a test's watches; each is the reading easiest to undo; all five stand in the guard's header)
+
+1. THE START is what stands when the first test begins in whose file the module is loaded. A watch the file lays before any test (top lines, a describe's body, a beforeAll) is the file's for all its tests and is not red: the modules live as long as the test file and reach no other. The contract builder's words were "at the file's start"; a setup cannot read the modules before the file loads them without loading them itself.
+2. THE GUARD PUTS NOTHING BACK: it names, the owner mends. Putting back would change what the tests after it ride on, and so what they prove.
+3. A module first loaded inside a test is taken in at that test's end: a watch that same test left is not seen, the tests after it are guarded.
+4. A test marked `it.fails` cannot be red at its end (MEASURED: a throw there is counted "expected fail"): its watch is named in an `afterAll` and the FILE is red.
+5. Tests run beside each other in one file (`it.concurrent`) are not told apart.
+6. The cases ride on settings of their own (tests/tools/modules-watch/cases.config.ts), not the repo's: vite.config.ts checks the whole config at its start by calls of git, 23,371 ms on my seat (MEASURED: `loadConfig()` of tools/config-env.mjs; every start of the runner on my seat pays it), and the rules need neither plugin of the page. The test holds vite.config.ts itself to the two names in their order, by its text.
+7. The case that is marked to fail has a row in tests/tools/skips.list.ts ("lifts: none: a case ..."), as the fixtures of the push step have: `node tools/skips.mjs --check` finds the mark (MEASURED: exit 1 "NEW WITHOUT A ROW" before the row, exit 0 PASS, 171 rows, with it).
+
+### Red first, then green. MEASURED, each run alone on my seat, on my list of 22 lines (md5 d44cde70)
+
+| what | command | exit | seconds | counts / last line |
+|---|---|---|---|---|
+| RED FIRST: the test, the guard and the cases there, l.73 as main has it | `npx vitest run tests/tools/modules-watch.test.ts tests/capture/setup-for-all.test.ts` | 1 | 34 | 1 file failed, 1 passed; 1 failed, 28 passed: "is named among the setup files of vite.config.ts ..." expected `[ 'tests/capture/not-judged.setup.ts' ]` to equal the two |
+| the second name on l.73 | `npx vitest run tests/tools/modules-watch.test.ts tests/capture/setup-for-all.test.ts tests/capture/data-on-disk.test.ts` | 0 | 62 | 3 files, 43 passed |
+| the type check, alone | `npx tsc --noEmit` | 0 | 25 | no line |
+| the skips | `node tools/skips.mjs --check` | 0 | | 171 places, 171 rows, `skips: PASS: the kept list holds every one, and every row of it stands in the code` |
+| my folder whole and the capture's two | `npx vitest run tests/tools tests/capture/setup-for-all.test.ts tests/capture/data-on-disk.test.ts` | 0 | 277 | 56 files passed; 1,067 passed, 7 expected fail |
+| after the last edit (the sample names of one test of mine): type check, then | `npx vitest run tests/tools/modules-watch.test.ts tests/tools/skips.test.ts tests/capture/setup-for-all.test.ts tests/capture/data-on-disk.test.ts` | 0, 0 | 49 | 4 files, 57 passed (27, 14, 2, 14) |
+
+The folder's whole run was before that last edit of tests/tools/modules-watch.test.ts (the sample text of one test); the last row is the tree of the commit.
+
+What the 27 tests hold: the plain functions (5); the registry's modules are the ones `buildModules` hands and the very objects of the runner's book, the stubs' bag is where the guard looks and hands the same objects at each call (4); the guard at work on the cases, by a run of the runner of their own (15): a watch laid and taken off is green, left by assignment red by name, the test after it green, a spy restored (in the test or the file's afterEach) green and left red, a function added and one taken away red, a stub's red as a stub, a watch taken off by `onTestFinished` green, two watches both named, the `it.fails` leaver reds its file, a file's own watch before any test red for no one, a file that loads no rules has none loaded, a file that loads them inside a test guarded from the next test on; and the two names on vite.config.ts in their order (3).
+
+### THE FIRST RUN over the files that lay a watch by assignment. MEASURED, alone, 10:43 PM to 10:54 PM, the guard on
+
+The contract builder's pattern (`(modules|mods|m)\.(rider|field|weapons|enemies|director|boss|cards|chests)\.[a-zA-Z]+ = ` under tests/, `rg -l`) recounted on e6621f0f: 34 files, 46 lines (his count on c8fa7029, the same). 33 are test files; the 34th, tests/sim/boss/still-knight-measure.ts, is a helper that five test files load, so the ride was 38 files: `npx vitest run <the 38>`: exit 1, 647 s; files 11 failed, 26 passed, 1 skipped (tests/sim/boss/giant-no-room.measure.test.ts: its 3 tests are skipped, so the helper's watch in it is UNKNOWN); tests 57 failed, 816 passed, 4 skipped, 1 todo (878). EVERY ONE of the 57 reds is the guard's and no other (read from the run's report: each failed test holds one message, the guard's).
+
+| file | tests red | watches left (times) |
+|---|---|---|
+| tests/lands/la4/giants-ridges.test.ts | 2 of 2 | enemies.landRuleEnded x2 |
+| tests/lands/la4/ridge-refusals.test.ts | 2 of 4 | enemies.landRuleEnded x2 |
+| tests/sim/boss/escape-gems-ride.test.ts | 2 of 6 | field.place x2; field.freePlaceAlong (taken away) x1 |
+| tests/sim/boss/lords/gate-dots.test.ts | 11 of 12 | stub weapons.endDots (added) x11 |
+| tests/sim/boss/lords/shove.test.ts | 16 of 99 | boss.move x16; rider.move x16 |
+| tests/sim/boss/lords/way-out.test.ts | 4 of 15 | stub rider.shoveWay (added) x4 |
+| tests/sim/boss/runner-escape-lands-ride.test.ts | 8 of 10 | field.place x8 |
+| tests/sim/boss/runner-reach-gold-lands-ride.test.ts | 4 of 5 | field.place x4 |
+| tests/sim/director/elite-return-gap.test.ts | 2 of 4 | director.resume x2 |
+| tests/sim/enemies/formation.giant.loop.test.ts | 3 of 4 | enemies.landRuleEnded x3 |
+| tests/sim/rider/walls-clip.test.ts | 3 of 19 | stub field.solidsNear (added) x3 |
+
+Where no word follows a name, the key holds another function than at the start. Of the 33 test files of the count, 11 leave a watch on and 22 do not; the four files that ride the helper are green (still-knight, still-knight-giants, still-knight-lands, kept-turn). The same run WITHOUT the second name on l.73, alone, 10:54 PM to 11:04 PM: exit 0, 568 s, 37 files passed, 1 skipped; 873 passed, 4 skipped, 1 todo: the 57 are green without the guard, so the guard reds nothing but the leaving. UNKNOWN: a watch laid another way than the pattern reads (a spy, another name for the bag) in a file outside the 38: the whole run is NOT RUN.
+
+### Term (iii): the time before and after. MEASURED on the 38 files; the whole list NOT RUN
+
+| | wall, s | the runner's Duration, s | the 38 files' own times added, s |
+|---|---|---|---|
+| before (l.73 as main has it) | 568 | 539.46 | 1,015 |
+| after (the guard on) | 647 | 614.08 | 996 |
+
+The files' own times added are 19 s LESS with the guard on; the wall is 79 s more because the runner began the longest file (tests/sim/boss/warlord-marks-free.test.ts, 478 s before, 465 s after) at 61 s in the first run and at 149 s in the second (read from the two reports): the order of the files, not the guard. A file that loads no rules: the case none.case.ts, 2 tests, 6.5 ms whole. PICK, said plainly: "the whole test" read as the whole list is 3,392 test files on my seat (`find tests -name '*.test.ts'`), hours each way, NOT RUN before nor after; the measure above is the same 38 files twice, each alone. Lot 5's 448 files stood at 2,743 s on cbb40cba (6:17 PM, another tree and another list: no measure of this).
+
+### NOT RUN on this head
+
+npm test whole; a build; page-opens (no file of src moves); the gate; marks; pack makers.
+
+### Notes kept since the last entry. STATED unless said
+
+- 9:33 PM J (boss builder): term line received: join 9a948800abb754c4e526aaaeefbb0f5a72edaacb (on his seat, not pushed then): 14 lines added, 0 removed against main's file; --check PASS, 172 rows (172 places in 117 files of 3,764 read); skips.test.ts 14 passed. STATED (his).
+- 9:37 PM kit's builder: YES to his untie at his join of main e6621f0f over e1527a2f (d4623044 under it): main's 139 note lines first, `//`, his 5 lines; no row by hand; and yes to a child that takes out the it.fails row of ui_kit.lot_O1615 if the cure (floor reader 6's d550e7fd, STATED by the scaffold builder) lies on main. He owes the two last lines and the count.
+- Owed lines: app's builder (agent/screens-o3254 join), G3 (join of e41a8bbc), kit's builder (join).
+- 9:40 PM G3: his join goes through the app's joined head aaa15524 (if the lead says yes); skips.list.ts joins alone there. YES to his pick for parts/SCREENS.md (made file of tests/tools/parts-screens.test.ts, 2 clashes): main's side laid whole, made anew by PARTS_SCREENS_WRITE=1, then the plain test green; reason: the file's own rule, never edited by hand (l.142, l.191, l.193 READ on e6621f0f). He owes the plain run's last line and the head-line counts.
+- 11:03 PM app's builder: YES to take out of tests/tools/skips.list.ts the one row of tests/app/export-notice-list-moved.test.ts (it.fails, O3106) and its paragraph in the commit that turns the mark to `it` (over 5ba1fedb on agent/screens-join-8); terms as ever; he owes the two last lines, the count and the sha. 10:35 PM G3: his join bfbd367e11af3ad03d915a59201060575bb6518a (not pushed then): --check exit 0 PASS, 167 rows; skips.test.ts 14 passed; parts/SCREENS.md made anew then plain 6 passed (47 screens, 4383 carried files, 183366 pieces). STATED (his).
+
 ## MY TWO HEADS FOR THE EIGHTH RIDDEN OVER THE NEW MAIN e6621f0fdf6f2c4562263d43346b18fddb1ead77: all green; the enemies' builder's skips list at 92312eb6 read and said YES; two more yeses in the file. Dec 11, 2026, 9:21 PM to 9:32 PM MT. No head: measures and words.
 
 THE ORDER. The lead's tb222, 9:21 PM: "Read that file at that head and say yes or no to the prober and to me in one line. THEN ... ask the prober for his road, lay e6621f0f on your seat, ride the tests those two heads name over it, each alone, and give the landing builder and me the counts."
