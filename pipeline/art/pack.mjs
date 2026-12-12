@@ -13,7 +13,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decodePng, encodePng } from './lib/png.mjs';
 import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, together } from './lib/image.mjs';
-import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
+import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs'; import { BOX_WORD, TEST_WORD, boxesAtCut, dangerRule, dangerWords, heldAtCut } from './lib/danger.mjs';
 import { ITEMS, buildItems, checkItems, writeItems } from './items.mjs';
 import { PICTURES, buildPictures, checkPictures, writePictures } from './pictures.mjs';
 
@@ -270,7 +270,7 @@ export function readPart(dir, root = ROOT) {
   if (m.anchor !== undefined && !okAnchor(m.anchor)) say('"anchor" must be "feet", "centre" or [x, y] in pixels of the source');
   if (m.alpha !== undefined && m.alpha !== 'clean' && m.alpha !== 'asis') say('"alpha" must be "clean" or "asis"');
   // the mark: the tool's untouched files a frame was made from, or the word that the part is made by code
-  if (m.made !== undefined && m.made !== 'code') say('"made" may only be "code": a part no generated picture stands behind');
+  if (m.made !== undefined && m.made !== 'code') say('"made" may only be "code": a part no generated picture stands behind'); for (const t of dangerWords(m)) say(t);
   const fromOf = (v, what) => {
     const list = v === undefined ? [] : Array.isArray(v) ? v : [v];
     const out = [];
@@ -314,7 +314,7 @@ export function readPart(dir, root = ROOT) {
     if (f.lies !== undefined && f.lies !== 'flat' && f.lies !== 'stands') say(`the frame ${f.name}: "lies" is "flat" or "stands"`);
     if (f.top !== undefined && !(f.lies === 'stands' && Array.isArray(f.top) && f.top.length > 0 && f.top.every((n) => typeof n === 'number' && n >= 0 && n <= 1))) say(`the frame ${f.name}: "top" is a list of shares from 0 to 1, on a frame that says "lies": "stands"`);
     if (f.sheet && (f.lies !== undefined || f.top !== undefined)) say(`the frame ${f.name}: a sheet of cells says no "lies" and no "top" (one picture a frame)`);
-    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true || f.repeat === 'x' || f.repeat === 'y' ? f.repeat : false, lies: f.lies, top: f.top });
+    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true || f.repeat === 'x' || f.repeat === 'y' ? f.repeat : false, lies: f.lies, top: f.top, ...(f[BOX_WORD] !== undefined ? { [BOX_WORD]: f[BOX_WORD] } : {}) });
   }
   const looks = []; if (m.looks !== undefined && !Array.isArray(m.looks)) say('"looks" is a list of looks, or is not said');
   for (const l of Array.isArray(m.looks) ? m.looks : []) {
@@ -386,7 +386,7 @@ export function readPart(dir, root = ROOT) {
     }
   }
   if (!frames.length && rows.length) faults.push(`pipeline/art/held.json holds back every frame of ${name}`);
-  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, closer, closerBy: !waits && typeof s?.closer === 'string' ? s.closer : null, alpha: m.alpha ?? 'clean', ...(m.edge === BAKED ? { edge: BAKED } : {}), frames, looks, held, manifest: file }, faults };
+  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, closer, closerBy: !waits && typeof s?.closer === 'string' ? s.closer : null, alpha: m.alpha ?? 'clean', ...(m.edge === BAKED ? { edge: BAKED } : {}), ...(m[TEST_WORD] === true ? { [TEST_WORD]: true } : {}), frames, looks, held, manifest: file }, faults };
 }
 
 function anchorOf(rule, img, cell) {
@@ -401,7 +401,7 @@ function anchorOf(rule, img, cell) {
 export function buildPart(part, target, root = ROOT) {
   const frames = [];
   const sources = {};
-  const warnings = [];
+  const warnings = [], danger = { frames: 0, recoloured: 0 };
   const srcPxPerL = part.px / part.sizeL;
   const want = cutOf(part, aTarget(target));
   const k = want / srcPxPerL;
@@ -438,12 +438,12 @@ export function buildPart(part, target, root = ROOT) {
       if (!c) { warnings.push(`${rel}: the frame ${f.names[i]} is empty and is left out`); return; }
       const [ax, ay] = anchorOf(f.anchor, c.img, c.cell);
       const w = Math.max(1, Math.round(c.img.width * k)), h = Math.max(1, Math.round(c.img.height * k));
-      const out = clearHidden(resize(c.img, w, h));
-      if (f.opaque) for (let p = 3; p < out.data.length; p += 4) out.data[p] = 255;
-      frames.push({ from: f.from.map((o) => posix(relative(root, join(part.dir, o)))), key, img: out, alone: f.alone, lossy: f.lossy, repeat: f.repeat, lies: f.lies, top: f.top, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
+      let out = clearHidden(resize(c.img, w, h));
+      if (f.opaque) for (let p = 3; p < out.data.length; p += 4) out.data[p] = 255; const boxes = part[TEST_WORD] ? boxesAtCut(f[BOX_WORD], c.cell, c.img.width, c.img.height, w, h) : [], cut = part[TEST_WORD] ? heldAtCut(out, boxes, dangerRule(root)) : null; if (cut) { out = cut.img; danger.frames += 1; danger.recoloured += cut.after ? 1 : 0; if (cut.after && cut.after.share > dangerRule(root).line) warnings.push(`${rel}: the frame ${f.names[i]} is still over the line of the body test after the recolour at the cut: ${cut.after.hit} of its ${cut.after.body} body pixels in the window`); }
+      frames.push({ from: f.from.map((o) => posix(relative(root, join(part.dir, o)))), key, img: out, alone: f.alone, lossy: f.lossy, repeat: f.repeat, lies: f.lies, top: f.top, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height, ...(boxes.length ? { [BOX_WORD]: boxes } : {}) });
     });
   }
-  return { frames, sources, originals, warnings, pxPerL: want };
+  return { frames, sources, originals, warnings, pxPerL: want, ...(part[TEST_WORD] ? { danger } : {}) };
 }
 
 /**
@@ -493,7 +493,7 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad
       let built;
       try { built = buildPart(part, target.pxPerL, root); } catch (e) { faults.push(`${part.folder}: ${e.message}`); continue; }
       warnings.push(...built.warnings);
-      json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL), ...(part.closerBy ? { closer: part.closerBy } : {}), ...(part.edge ? { edge: part.edge } : {}) };
+      json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL), ...(part.closerBy ? { closer: part.closerBy } : {}), ...(part.edge ? { edge: part.edge } : {}), ...(built.danger ? { [TEST_WORD]: built.danger } : {}) };
       json.looks.push(...part.looks);
       if (part.held.length) (json.held ??= []).push(...part.held);
       Object.assign(json.sources, built.sources);
@@ -502,7 +502,7 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad
       if (group !== null) (groups[group] ??= { parts: [], sheets: [], memoryBytes: 0, ...(part.pack === SHARED_PACK ? { weapons: [...table[part.name]] } : {}) }).parts.push(part.name);
       for (const f of built.frames) { f.group = group; (f.alone ? alone : packed).push(f); }
     }
-    const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}), ...(f.lies !== undefined ? { lies: f.lies } : {}), ...(f.top !== undefined ? { top: f.top } : {}) }; };
+    const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}), ...(f.lies !== undefined ? { lies: f.lies } : {}), ...(f.top !== undefined ? { top: f.top } : {}), ...(f[BOX_WORD] ? { [BOX_WORD]: f[BOX_WORD] } : {}) }; };
     const addSheet = (img, group, lossy = 0, repeat = false) => {
       const file = `${name}-${json.sheets.length}.${format}`;
       const bytes = lossy && format === 'webp' ? encodeWebpLossy(img, lossy) : encode(img);
@@ -817,6 +817,8 @@ function main() {
   for (const [name, { json }] of r.packs) {
     for (const s of json.sheets) console.log(`pack: ${posix(relative(ROOT, join(out, name, s.file)))}  ${s.width}x${s.height}  ${s.bytes} bytes  ${s.sha256.slice(0, 12)}`);
     console.log(`pack: ${name}: ${Object.keys(json.frames).length} frames, ${json.sheets.length} sheets, ${json.sheets.reduce((n, s) => n + s.bytes, 0)} bytes in files, ${json.memoryBytes} bytes of picture memory once loaded`);
+    const tested = Object.values(json.parts).filter((p) => p[TEST_WORD]);
+    if (tested.length) console.log(`pack: ${name}: the body test at the cut (lib/danger.mjs): ${tested.reduce((n, p) => n + p[TEST_WORD].frames, 0)} frames of ${tested.length} parts measured, ${tested.reduce((n, p) => n + p[TEST_WORD].recoloured, 0)} recoloured`);
   }
   if (!r.packs.size) console.log('pack: no part.json was found; nothing to pack');
   if (items) {

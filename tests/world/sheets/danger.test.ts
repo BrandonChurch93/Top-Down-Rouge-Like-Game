@@ -234,6 +234,12 @@ describe('the lib answers as the plan\'s script does, byte for byte', () => {
     const src = join(WORK, 'cut-src');
     rmSync(src, { recursive: true, force: true }); mkdirSync(src, { recursive: true });
     cpSync(join(ROOT, 'assets-src/body-la1-boar-raider'), join(src, 'body-la1-boar-raider'), { recursive: true });
+    // The body is cut here AS ITS PAINTER LEFT IT: the copy says the word no more, so the packer recolours nothing
+    // and what the script and the lib are asked is a recolour that moves pixels (asserted below).
+    const manifest = join(src, 'body-la1-boar-raider/part.json');
+    const { [TEST_WORD]: said, ...silent } = JSON.parse(readFileSync(manifest, 'utf8')) as Record<string, unknown>;
+    expect(said, 'the body of the game says the word in its own part.json').toBe(true);
+    writeFileSync(manifest, JSON.stringify(silent));
     const built = buildAll({ src, format: 'png' }) as { faults: string[]; packs: Map<string, { files: Map<string, Uint8Array>; json: { sheets: { file: string }[]; frames: Record<string, { sheet: number; x: number; y: number; w: number; h: number }> } }> };
     expect(built.faults).toEqual([]);
     const cuts: Picture[] = [];

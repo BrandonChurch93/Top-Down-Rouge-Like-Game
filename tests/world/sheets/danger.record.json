@@ -1,0 +1,43 @@
+{
+  "made": "node pipeline/art/dev/danger-script.mjs",
+  "script": "research/round6/tools/danger_check.py",
+  "scriptSha256": "91bc802c19fe673af63ab29a88e4b3af62d775e6ead438c4cab4b4857f72cc6b",
+  "pictures": [
+    {
+      "body": 43,
+      "hit": 43,
+      "after": {
+        "body": 43,
+        "hit": 5
+      },
+      "sha256": "24a29c0bd4f878daf69ebbbacef1e2f15e96da20c76f6b5d362e5cd3113b162d"
+    },
+    {
+      "body": 2699,
+      "hit": 1884,
+      "after": {
+        "body": 2699,
+        "hit": 174
+      },
+      "sha256": "34e0fe062692fdc5c4edb432abb36645a7c303fdeedfe1a96bebd06d9e425701"
+    },
+    {
+      "body": 5406,
+      "hit": 1164,
+      "after": {
+        "body": 5406,
+        "hit": 177
+      },
+      "sha256": "3cb14e149391d22a4d2993879e15cc6eccfa95a8d7212679e4cf3b1e09b90714"
+    },
+    {
+      "body": 2055,
+      "hit": 2055,
+      "after": {
+        "body": 2055,
+        "hit": 163
+      },
+      "sha256": "33d3f138f503bb1daae571e4dfb4a009da851ef6f16ca68a75c4356334c56d92"
+    }
+  ]
+}
