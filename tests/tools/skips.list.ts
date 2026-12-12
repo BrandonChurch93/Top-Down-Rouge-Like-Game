@@ -576,6 +576,25 @@
 // which addendum 007's order does not buy. The mark and the row go out in the sha of a cure the lead rules.
 // GONE (Dec 10, 2026, the boss builder, by the lead's bb59 of 10:39 PM MT, his working pick on O2683: there
 // the two gates lie left and right): the mark and the row are out, and the two places are plain tests.
+// ADDED (Dec 10, 2026, the contract builder, on agent/contract-committed over 469b0d2d, by the rule above, TO ADD
+// A SKIP): 2 places new, two `it.fails` of tests/sim/integration/fuse-ride.test.ts, both a fault of the Siege
+// Sapper's hand on the real loop, mailed to the lead and to the enemies' builder; their row of work/OWED.md is
+// the keeper's to write, so `lifts` is UNKNOWN until it has a number. FAIL_APART: a push moves a Sapper in its
+// fuse off its ring, and at the blast the wave is hit about the body's place while the beat and the ring that
+// hurts the knight lie where the fuse was lit (src/sim/enemies/sapper.ts l.203 to l.207). FAIL_FIRST: a Sapper
+// the knight felled on a step a blast's hit did not fell it waits a link's delay (the same file, `died`,
+// l.259). Whoever cures one takes its mark and its row out in the sha of the cure.
+// (Dec 10, 2026, 11:57 PM MT, the keeper's mail: their rows are O2991, FAIL_APART, and O2992, FAIL_FIRST, the
+// owner of both the enemies' builder by the lead's pm238 (g); `lifts` is set to them.)
+// TAKEN OUT (Dec 11, 2026, the enemies' builder, in the sha of the cure of both, src/sim/enemies/sapper.ts, by the
+// lead's ruling en54 of Dec 10, 11:56 PM MT, "turning his two rows of the skips list as you go"): the two rows
+// of tests/sim/integration/fuse-ride.test.ts, FAIL_APART (O2991; `planted`: no push moves a Sapper in its fuse) and
+// FAIL_FIRST (O2992; `blastBodies`: a blast that does not fell a Sapper leaves it no tick). Both clauses are plain now.
+// TAKEN OUT (Dec 11, 2026, the enemies' builder, by R47 and R53, on the join of the contract builder's line with
+// b00cf515, the head that holds the cures): the three rows of tests/sim/integration/freeze-hold-ride.test.ts ((a),
+// `separate`; (b), the strike of a card; the body of an event, `holdGap`; the lead's ct65 and ct69) and the row of
+// tests/sim/integration/shield-shove-ride.test.ts (O2718, the Shield Shove's cap). Each mark reported "Expect test
+// to fail" on that join; the four clauses are plain now.
 //
 // ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o2870 over the scaffold builder's 249cff96, by the
 // lead's fr8r191 and fr8r192 and the keeper's rows O2870 and O3033): 2 places new. (1) The `it.fails` of
@@ -621,6 +640,12 @@
 // `shutPairs`, lines lent by the screens and app builder): the `it.fails` of (d) of
 // tests/app/old-tab-pause.test.ts is a plain test and its row is out: the key legend's pair of a control the
 // app refuses is not drawn. One place, one test.
+//
+// TAKEN OUT (Dec 11, 2026, the enemies' builder, by R47 and R53 and the lead's en75 (1), on the join of the
+// contract builder's 8cec5c74 with the head that holds the cure of row O2253, 7f986ea2, src/sim/enemies/index.ts,
+// a pack's sides by the count of its own arrivals): the row of tests/sim/integration/flanker-sides-ride.test.ts
+// (l.125, "alternating members by arrival order"). Both marks reported "Expect test to fail" on that join; the
+// clause is plain now, its words the contract builder's.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -727,17 +752,15 @@ export const KEPT = [
   { file: 'tests/sim/chests/fusions.real.test.ts', how: 'it.skipIf', name: '${name}: Not now keeps every place for ranks and the recipe for a later chest; an evolved parent still counts; the choices stand in the weapons\' list order', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/enemies/elites/glamour-pair.test.ts', how: 'describe.runIf', name: 'the pair: the Huntsman carries the land\\\'s Fae Glamour (ENEMIES-elites.md l.437 to l.441)', owner: 'enemies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/enemies/elites/glamour-pair.test.ts', how: 'describe.runIf', name: 'until the rule names him (src/sim/enemies/glamour.ts, its owner\\\'s list): the Spear-Vault is the plain rush', owner: 'enemies_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/enemies/glamour-reservation.test.ts', how: 'it.fails', name: 'O559 OWED: through a Glamour step that a Freeze holds past StartGap no other body of the card begins a tell, and the true tell starts when the step ends (l.595, l.597)', owner: 'enemies_builder', lifts: 'O559' },
   { file: 'tests/sim/enemies/mark-none.test.ts', how: 'it.todo', name: 'ENEMIES-behaviours.md l.169: a body of the form giant with the Shield Shove lays the cone of l.169 as its mark, if a giant ever comes through bodyDef', owner: 'enemies_builder', lifts: 'none: no open row and no event of the contract lifts it; it turns into a test on a lead\'s order that gives a body of the form giant to the enemies\' module, spawned through enemies.spawn (the enemies builder\'s word by mail, Dec 6, 2026, 10:09 PM MT; today every giant is added and played by the boss\'s own kit)' },
   { file: 'tests/sim/integration/events-held.test.ts', how: 'it.todo', name: 'when the director\'s rev has landed: by level of the first land on the real field, an open level holds every event (not held 0)', owner: 'enemies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/events-held.test.ts', how: 'it.todo', name: 'when the director\'s rev has landed: on a walled level the gold runner\'s event starts 0 times and is said not held, \'walled\'', owner: 'enemies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005: the rider reaches the fight and meets more than one opening', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005: never more helpers stand at once than the cap of card G1', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005, rule 7: the giant cries, and every cry that strikes with room under the cap brings helpers in', owner: 'contract_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/integration/freeze-hold-ride.test.ts', how: 'it.fails', name: '${EXPECTED}, \\`separate\\`): (a) "the enemy-to-enemy separation moves no frozen body": on the four rides a frozen body in no part of a card, and on the stage every body it froze, with no push waiting on it, stands after the move where it stood', owner: 'contract_builder', lifts: 'the keeper\'s row of the lead\'s ruling ct65 of Dec 10, 2026, not yet numbered: the enemies\' cure in src/sim/enemies/index.ts' },
-  { file: 'tests/sim/integration/freeze-hold-ride.test.ts', how: 'it.fails', name: '${EVENT}: "the body of an event is what its class says, a regular for LR80": on the stage a body of an event it froze, with no push waiting on it, stands after the move where it stood', owner: 'contract_builder', lifts: 'the keeper\'s row of the lead\'s ruling ct69 of Dec 10, 2026, not yet numbered: the enemies\' cure of holdGap in src/sim/enemies/index.ts' },
   { file: 'tests/sim/integration/gates.test.ts', how: 'it.todo', name: 'when the gate\'s rev has landed: a walled level that hands no gate on is a fault here (the owed list is closed)', owner: 'rider_field_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/run-wall.test.ts', how: 'it.runIf', name: 'in the ride\\\'s own fight a push meets the ring\\\'s wall: bodies stood near it and pushed from the ring\\\'s middle stop on it', owner: 'contract_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/integration/shield-shove-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2718 (the lead\\\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; the row by the keeper\\\'s mail of 10:10 AM MT; the cure is the enemies\\\' builder\\\'s, in src/sim/enemies/index.ts, `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', owner: 'contract_builder', lifts: 'O2718' },
   { file: 'tests/sim/integration/stored-rides.test.ts', how: 'it.skipIf', name: 'the shortest stored ride of this tree\\\'s data set, played anew, meets every checkpoint of its file with the same hash, and its end, and ends with the tray\\\'s key and the told side exactly where its file gives them', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/suite.ts', how: 'it.runIf', name: 'under the other order of module construction it gives the same hash, stepped by turns with another run on the same modules', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/suite.ts', how: 'describe.runIf', name: 'a save at a checkpoint, written as text, read back and resumed by resumeSim, ends equal', owner: 'contract_builder', lifts: 'UNKNOWN' },

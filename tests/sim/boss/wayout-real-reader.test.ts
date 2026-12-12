@@ -83,8 +83,14 @@ vi.setConfig({ testTimeout: REAL_RIDE_MS });
  * moved with it and met no such lock any more; of the 30 seeds from the bed's first, each ridden beside its
  * twin, the stronger Warlord's lock is turned at 4, 18 and 23 on, a Muster Line each. The step is found by
  * the test as before; no clause is moved.
+ * FOUND ANEW ON THE JOIN with the enemies' builder's f80c9c4a (Dec 12, 2026, 6:20 to 6:29 AM MT; the bosses'
+ * builder's record J 179; the lead's bb97 (a): "the Musters number found anew by one scan"): the enemies'
+ * movers moved the ride of 18 on off its lock, as they moved the enemies' own seed of this file (6 on, taken
+ * over f6d80445, which turns no lock on the join either). Of the 30 seeds from the bed's first, each ridden
+ * beside its twin on the joined tree, every line of the clause asked: it holds whole at 0, 5, 8, 10, 14, 16,
+ * 19 and 25 on. Taken: the first of them after the bed's own seed. No clause is moved.
  */
-const MUSTER_SEEDS_ON = 18;
+const MUSTER_SEEDS_ON = 5;
 
 /** The bed of the Reave's clause: the state of a ride the real fight reached, and the inputs of its next step (the header says whose). */
 interface ReaveBed { level: LevelId; fight: number; seed: number; inputs: InputBody[]; state: State }

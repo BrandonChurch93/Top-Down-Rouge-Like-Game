@@ -41,6 +41,7 @@ import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { sayBeat, sayKeyedBeat, sayMoment } from './beats';
 import { addPart, angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, fallBegins, rideToward, sayFall, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
+import { committedOf } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const BOMBARDIER_KEY = 'bombardier';
@@ -1637,9 +1638,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         // The second body, where the land's signature has one (`twin`): a held tick of the first is a tick of its own.
         tendTwin(state, ctx, fight, body);
         // A Freeze holds its rest, its recovery and its opening, and no wind-up, no tell and no strike (LR67).
-        const part = own.inter?.part;
-        const attacking = own.phase === 'windup' || own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike';
-        if (own.phase !== 'start' && held(state, fight, body, own, attacking)) return;
+        if (own.phase !== 'start' && held(state, fight, body, own, committedOf(own))) return;
         // The land's signature may stagger it.
         if (own.phase !== 'start' && own.phase !== 'opening' && own.phase !== 'beat') {
           const stagger = seamsFor(state)?.staggers?.(state, ctx, fight, body) ?? null;

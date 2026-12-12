@@ -899,6 +899,30 @@ export interface BossModule {
    * and empties the Wrong Foot log. Helpers stay. Nothing happens outside a fight.
    */
   rest?(state: State, ctx: Ctx, seconds: number): void;
+  /**
+   * LR67 (game-plan/BALANCE-build.md l.96: "A giant, boss or lord may hard-freeze only in a move, rest or
+   * recovery without a committed hostile tell or strike. A Freeze attempt during a committed tell or strike
+   * instead applies the hard-body slow ... do not slide known tells"; the lead's ruling ct77 of Dec 10, 2026,
+   * 5:43 PM MT, on the integration's finding on the real loop: "A WINDUP IS COMMITTED"): is this hard body
+   * of a fight committed to a hostile tell or strike on this tick, as its fight says it? true from the first
+   * step of a windup to the end of its strike (a windup, a tell, a strike, and whatever the fight counts as
+   * attacking and does not hold: a signature's beat, a crouch inside an attack, a slam); false while the
+   * fight says the body walks, rests or recovers (an opening with them: the places where a Freeze holds the
+   * body and stops that clock); undefined where the fight of this body says nothing, and for a body that is
+   * not the module's, gone or unknown. A windup lays no hazard yet, so the hazards alone cannot say it. It
+   * is the boss module's because only a fight knows its own phases. It writes nothing of the state, sends
+   * no event and draws from no stream; asked twice of one body on one tick it answers the same.
+   * WHO ASKS IT: no module by this word. A rule that is not the boss module's asks
+   * `committedNow(state, ctx, enemy)` of state.ts, the one way to it, which reads the hazards beside this
+   * word (the lead's ruling of Dec 2, 2026). THE WORD ADDS AND NEVER TAKES AWAY (the lead's ruling ct81 of
+   * Dec 10, 2026, 7:00 PM MT): a body is committed where its fight says true here OR while a hazard of
+   * the body's own stands in its tell or live, also in a walk, a rest or a recovery; a false of the fight
+   * does not lift a standing hazard, and reads there as no answer does. Today: the weapons, where a Freeze
+   * is laid on a hard body. WHO FILLS IT: the boss module's frame for its bosses and giants, the lords' frame for a lord, a
+   * role's frame where a role has a windup of its own. No state field, no event, no hashed key. Absent =
+   * the fight says nothing.
+   */
+  committed?(state: State, ctx: Ctx, enemyId: number): boolean | undefined;
 }
 
 /** S7, src/sim/cards/: XP, levels, the hand queue, building a hand, the four tools, fallbacks. */

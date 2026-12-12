@@ -74,6 +74,7 @@ import { sayMoment } from './beats';
 import { rad } from './kit';
 import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
+import { committedOf } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const RUNNER_KEY = 'runner';
@@ -1548,8 +1549,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           loose(state, ctx, fight, body);
         }
         // A Freeze holds its run, its rest, its recovery and its opening, and no tell and no strike (LR67).
-        const part = own.inter?.part;
-        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
+        if (own.phase !== 'start' && held(state, fight, body, own, committedOf(own))) return;
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (own.phase !== 'run' && own.phase !== 'gate' && tick >= own.until) next(state, ctx, fight, body);
         // "When it runs out, the Runner finishes the attack under way and starts no other" (l.542).

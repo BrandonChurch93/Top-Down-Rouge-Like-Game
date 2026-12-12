@@ -79,6 +79,7 @@ import { bodyIdOf, rad } from './kit';
 import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
+import { committedOf } from './role';
 
 /** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
 export const STANDARD = 'standard';
@@ -2219,8 +2220,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         tend(state, ctx, fight, body, false);
         ringClapper(state, ctx, fight, body);
         // A Freeze holds its walk, its rest, its recovery and its opening, and no tell and no strike (LR67).
-        const part = own.inter?.part;
-        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
+        if (own.phase !== 'start' && held(state, fight, body, own, committedOf(own))) return;
         // The land's signature may stagger it; a strike under way is never broken.
         if (own.phase !== 'start' && own.phase !== 'toPlace' && own.phase !== 'strike' && own.phase !== 'opening' && own.phase !== 'beat' && own.phase !== 'toBanner' && own.phase !== 'raise') {
           const stagger = seamsFor(state)?.staggers?.(state, ctx, fight, body) ?? null;

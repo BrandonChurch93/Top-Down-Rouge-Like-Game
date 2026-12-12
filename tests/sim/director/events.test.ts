@@ -33,8 +33,15 @@ describe('the events on the ground', () => {
   let markLate = false;
   /** The widest a stampede body ever stood from the middle of its lane, less its lane's half width. */
   let outOfLane = -Infinity;
-  /** The deepest a ring body ever stood inside its ring's open gap; the nearest one came to the rider. */
+  /**
+   * The farthest a ring body in pursuit ever stood deeper in its ring's open gap than the hold leaves it: than
+   * it stood the tick before, less the separation's cap of a step; out, where it stood out (the lead's en42 of
+   * Dec 10, 2026; src/sim/enemies/index.ts, holdGap; tests/sim/enemies/ring-lane-cap.test.ts). Before that
+   * ruling this was the deepest a body ever stood in the gap. And the nearest a ring body came to the rider.
+   */
   let inGap = -Infinity;
+  /** How deep each ring body stood in the gap on the tick before: from the lane's nearest edge, a side or its start at the rider; 0 out of it. */
+  const deepWas = new Map<number, number>();
   let nearest = Infinity;
   let ringTicks = 0;
   /** The farthest a ring's mark ever reached past the nearest side of the rectangle shown; the ticks it lay. */
@@ -47,6 +54,8 @@ describe('the events on the ground', () => {
     const level = bed.sim.data.level(bed.state.meta.start.level);
     const laneHalf = proseNumber('stampede_lane_wide_L') / 2;
     const gapHalf = settingNumber('ev_ring_gap_L') / 2;
+    /** The most the hold of the gap carries a body in a step (BALANCE-feel.md l.248). */
+    const gapCap = settingNumber('enemy_sep_push_L_s') / hz;
     bed.toWave(level.fights[0]!.atS + settingNumber('ev_ambush_every_s') / 2, (state, events) => {
       const tick = state.clock.tick;
       for (const ev of events) {
@@ -83,8 +92,12 @@ describe('the events on the ground', () => {
             const ry = e.pos.y - state.rider.pos.y;
             const ahead = rx * Math.cos(dir) + ry * Math.sin(dir);
             const side = Math.abs(ry * Math.cos(dir) - rx * Math.sin(dir));
-            // A body that is attacking is anchored where its tell began; one in pursuit is held out of the gap.
-            if (ahead > 0 && !attacking(e)) inGap = Math.max(inGap, gapHalf + e.radius - side);
+            // A body that is attacking is anchored where its tell began; one in pursuit is held out of the gap,
+            // or leaves it by the cap a step where its card ended in it. The rider stands on this bed.
+            const deep = Math.max(0, Math.min(gapHalf + e.radius - side, ahead));
+            const was = deepWas.get(e.id);
+            if (was !== undefined && !attacking(e)) inGap = Math.max(inGap, deep - Math.max(0, was - gapCap));
+            deepWas.set(e.id, deep);
             nearest = Math.min(nearest, Math.sqrt(rx * rx + ry * ry));
             ringTicks += 1;
           }
@@ -173,7 +186,8 @@ describe('the events on the ground', () => {
       expect(d).toBeCloseTo(landR);
     }
     // The ring closed on the rider: a body came within reach of its card; and all the while no body in
-    // pursuit stood in the gap's lane (its whole body clear of it, to the last bit of a float).
+    // pursuit came into the gap's lane, and one found in it (its card ended there) left it by the cap a step
+    // (to the last bit of a float).
     expect(ringTicks).toBeGreaterThan(0);
     const hook = enemyCards.find((c) => c.heading.startsWith('Hook,'))!.fields['When']!.measures.find((m) => m.unit === 'L')!.value;
     expect(nearest).toBeLessThanOrEqual(hook);

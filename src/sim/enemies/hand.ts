@@ -3,7 +3,7 @@
 // card stands here and no number of the game.
 import { atan2, hypot } from '../../core/math';
 import { isHoled, lessonOf, shapeBox, sharedStatus, touchesHoled } from '../contract/index';
-import type { AnyShape, BoxShape, Ctx, DamageClass, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
+import type { BoxShape, Ctx, DamageClass, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
 import type { CardKeys, CardStage, Host, Laid } from './frame';
 import { rosterBody } from './bodies';
 import { cardOf } from './reads';
@@ -38,33 +38,6 @@ export function strikeClass(state: State, ctx: Ctx, e: Enemy, cls: DamageClass):
 export function bagOf<T extends JsonObject>(e: Enemy, key: string, make: () => T): T {
   if (e.ai[key] === undefined) e.ai[key] = make();
   return e.ai[key] as T;
-}
-
-/** The capsule a lane hurts by while the stand-in stands (laneStandIn). */
-export type LaneCapsule = Extract<AnyShape, { kind: 'capsule' }>;
-
-/**
- * STAND-IN (the lead's order of Dec 3, 2026, 5:27 PM MT, on the manager's BUILD-36: "no hazard that hurts
- * is laid as a box on main" until every reader of a hazard's shape reads a box rightly): what a lane hurts
- * by, what its tell is and what Keep a way out asks with is the largest capsule that lies in the card's
- * rectangle from (x0, y0) to (x1, y1), `halfWidth` to each side: as wide as the lane and drawn in at both
- * ends, so that it reaches past neither end of the card and past neither side; its four corners are short
- * of the card's. A stretch shorter than it is wide takes the capsule across it, by the same rule. To undo:
- * lay the card's rectangle (cardBox) as the hazard's shape.
- */
-export function laneStandIn(x0: number, y0: number, x1: number, y1: number, halfWidth: number): LaneCapsule {
-  const len = hypot(x1 - x0, y1 - y0);
-  if (len === 0) return { kind: 'capsule', x0, y0, x1, y1, r: 0 };
-  const ux = (x1 - x0) / len;
-  const uy = (y1 - y0) / len;
-  if (len >= halfWidth + halfWidth) {
-    return { kind: 'capsule', x0: x0 + ux * halfWidth, y0: y0 + uy * halfWidth, x1: x1 - ux * halfWidth, y1: y1 - uy * halfWidth, r: halfWidth };
-  }
-  const r = len / 2;
-  const mx = (x0 + x1) / 2;
-  const my = (y0 + y1) / 2;
-  const side = halfWidth - r;
-  return { kind: 'capsule', x0: mx + uy * side, y0: my - ux * side, x1: mx - uy * side, y1: my + ux * side, r };
 }
 
 /**
@@ -128,6 +101,32 @@ export function over(state: State, e: Enemy): boolean {
 export function rooted(state: State, e: Enemy): boolean {
   const until = sharedStatus(e).rootUntil;
   return until !== undefined && state.clock.tick < until;
+}
+
+/**
+ * In its recovery a Burrower that broke out under the knight pulls clear of him (ENEMIES-behaviours.md l.462,
+ * l.470: "R2 pulls hind or lower body clear, R3 shakes loose soil and walks").
+ * RULED (the lead's wh21, Dec 10, 2026, 1:16 PM MT, (2b), on ENEMIES-behaviours.md l.26): "May an Elite-row
+ * body pass through a standing knight: in a walk or a run, NO, by l.26: soft body circles". The keeper's row
+ * O2807: a Burrower that broke out under a standing knight stood on his very centre, its contact on, for as
+ * long as he stood: the chase ends at touch, and it had no way to walk.
+ * PICK (the ruling names the fault and not the cure; where the card breaks out stays as the card has it;
+ * l.462 has a harmless emergence come up "outside rider overlap"): through its recovery the body is carried
+ * straight off him, no farther a step than the separation's cap (BALANCE-feel.md l.248,
+ * enemy_sep_push_L_s), until its circle is off his body circle (`rider_body_radius_L`, l.26), so that its
+ * walk begins clear of him; on his very centre, along `fallback`. A solid stops it (Host.step), and a root
+ * ("A root stops travel and nothing else", BALANCE-build.md l.108). The strike is over when a recovery
+ * begins: no mark and no strike origin is moved (l.248). A lane's rush is not asked this (index.ts,
+ * roundKnight: its card has the body stand at its landed feet). To undo: the call in burrower.ts.
+ */
+export function offKnight(state: State, ctx: Ctx, e: Enemy, host: Host, fallback: Vec): void {
+  if (rooted(state, e) || !(e.slowMult > 0)) return;
+  const clear = e.radius + ctx.data.number('rider_body_radius_L');
+  const gap = dist(e.pos, state.rider.pos);
+  if (gap >= clear) return;
+  const out = bearing(state.rider.pos, e.pos, fallback);
+  const far = Math.min(clear - gap, ctx.data.number('enemy_sep_push_L_s') / ctx.data.stepHz);
+  host.step(e, out.x * far, out.y * far);
 }
 
 /** Lock the bearing of an attack and turn the body to it. */

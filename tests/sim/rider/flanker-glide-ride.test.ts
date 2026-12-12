@@ -25,11 +25,23 @@
 // (inside that the plan gives it the knight himself, the enemies' builder's own reading: not read here).
 // A step that heads STRAIGHT for a place is a step of the rule; a step round a solid, round another body, of
 // a push or of an attack heads elsewhere and says nothing here.
+// ROUND THE KNIGHT (the keeper's row O2802; the lead's ruling wh21 of Dec 10, 2026, 1:16 PM MT, on l.26 and
+// l.125: "a body that crosses his centre and comes out behind him is a fault ... Where a flanker built today
+// walks on to the centre of a standing knight, that is against l.125 itself"; the enemies' builder's head of
+// that row, his mail of 6:56 PM MT): a Pack Flanker whose straight way to its side of the point would cross
+// the knight walks round him to it, along the tangent to the circle of the two body radii about him. Such a
+// step is a step of the rule as much as a straight one: it is read (roundFor), counted apart, and the
+// clauses below say "straight, or round him". Before that row a body behind him walked through him and its
+// step was straight; the turn of this file is of the reading alone, no expected count is taken down: on the
+// rides of the turn (Dec 10, 2026, 7:42 PM MT) NOT ONE step of a ride or a glide heads elsewhere.
+// A way round him names its place less sharply than a straight one: two places behind him on one side of him
+// have one tangent. So the two wrong points and the two ways of a roll are still told apart by the straight
+// steps alone, and a step round him is asked only whether it goes for the point it should.
 // One clause a test:
 //   the rides are whole, and the glide is as long as the plan says: rider_stop_s less the step he stands on;
 //   l.125, "Use the rider's velocity over flanker_lead_time_s": in every glide there is a Pack Flanker in
-//     CLEAR PURSUIT (it headed straight for a side of the point on his last step before any turn), and every
-//     such body heads straight for a side of the point his velocity of THAT step lays ahead of him, at every
+//     CLEAR PURSUIT (it headed for a side of the point, straight or round him, on his last step before any
+//     turn), and every such body heads so for a side of the point his velocity of THAT step lays ahead of him, at every
 //     step of the glide; so every step of a glide that heads elsewhere is of a body that was turned aside
 //     before the glide began (MEASURED Dec 10, 2026, by a probe that is not kept: one Gargoyle Hound with a
 //     Boar Raider 0.40 L off it, round which it stepped), and over all the rides more steps of the glide
@@ -95,6 +107,8 @@ const LEAD_S = proseNumber('flanker_lead_time_s');
 const LEAD_CAP = proseNumber('flanker_lead_cap_L');
 const OFFSET = proseNumber('flanker_side_offset_L');
 const NEAR = proseNumber('flank_near_L');
+/** The knight's body circle, which a body that heads past him keeps its own circle off (ENEMIES-behaviours.md l.26; the lead's wh21). */
+const BODY = settingNumber('rider_body_radius_L');
 /** The room of a float's sum: the root of the least step of a number near one. A step heads straight for a place where the sine of the angle between them is under it. */
 const ROOM = Math.sqrt(Number.EPSILON);
 /** The eight ways of the grid: each a sum of whole parts of STEER_GRID. */
@@ -187,6 +201,44 @@ function sideOf(at: Vec, way: Vec, p: Vec, d: Vec): number {
   return hit[NONE]?.side ?? NONE;
 }
 
+/**
+ * True where a step `d` from `p` is the way ROUND THE KNIGHT to the place `g` (the keeper's row O2802; the
+ * lead's ruling wh21 of Dec 10, 2026, 1:16 PM MT on ENEMIES-behaviours.md l.26 and l.125: "a body that
+ * crosses his centre and comes out behind him is a fault"; the enemies' builder's reading of it, held by his
+ * own tests/sim/enemies/flanker-round-knight.test.ts): the straight way to `g` would bring the body's circle
+ * on to his body circle, he ahead on it and `g` beyond him, and the step is the tangent from the body to the
+ * circle of the two radii about him, on the side of him `g` lies on; a body inside that circle steps square
+ * to the line to him. The circle is no wider than `g` stands from him. Where the straight way is clear of
+ * him there is no way round, and this is false.
+ */
+function roundFor(p: Vec, d: Vec, g: Vec, knight: Vec, radius: number): boolean {
+  const far = hypot(g.x - p.x, g.y - p.y);
+  const len = hypot(d.x, d.y);
+  if (far === NONE || len === NONE) return false;
+  const sx = (g.x - p.x) / far;
+  const sy = (g.y - p.y) / far;
+  const keep = Math.min(radius + BODY, hypot(g.x - knight.x, g.y - knight.y));
+  const cx = knight.x - p.x;
+  const cy = knight.y - p.y;
+  const along = cx * sx + cy * sy;
+  const aside = cx * sy - cy * sx;
+  if (!(keep > NONE) || along <= NONE || along >= far || Math.abs(aside) >= keep) return false;
+  const dc = hypot(cx, cy);
+  const sine = dc > keep ? keep / dc : ONCE;
+  const cosine = Math.sqrt(ONCE - sine * sine);
+  // Dead on him the side is the body's own, which the state does not tell: either.
+  return SIDES.filter((turn) => aside === NONE || aside > NONE === turn > NONE).some((turn) => {
+    const wx = (cx / dc) * cosine - (cy / dc) * sine * turn;
+    const wy = (cy / dc) * cosine + (cx / dc) * sine * turn;
+    return Math.abs(d.x * wy - d.y * wx) / len < ROOM && d.x * wx + d.y * wy > NONE;
+  });
+}
+
+/** True where a step `d` from `p` is the way round the knight to a place on either side of the line of `way` through the point `at` (roundFor). */
+function roundSide(at: Vec, way: Vec, p: Vec, d: Vec, knight: Vec, radius: number): boolean {
+  return SIDES.some((side) => roundFor(p, d, { x: at.x - way.y * OFFSET * side, y: at.y + way.x * OFFSET * side }, knight, radius));
+}
+
 /** The point `far` along `way` from `at`. */
 function ahead(at: Vec, way: Vec, far: number): Vec {
   return { x: at.x + way.x * far, y: at.y + way.y * far };
@@ -213,14 +265,19 @@ interface Part {
   /** Straight for a side of the point that far ahead along the way he rode, and along the turn's way. */
   forRideWay: number;
   forTurnWay: number;
+  /** Not straight for it: round the knight to a side of the point of his velocity (roundFor); and so to a side of the point that far ahead along the way he rode, and along the turn's way. */
+  roundLead: number;
+  roundRideWay: number;
+  roundTurnWay: number;
   /** Anywhere else than the point of his velocity. */
   other: number;
-  /** The steps of the bodies in clear pursuit (those that headed straight for a side of the point on his last step before any turn): straight for a side of the point, and all else (elsewhere, still, or inside flank_near_L). */
+  /** The steps of the bodies in clear pursuit (those that headed for a side of the point, straight or round him, on his last step before any turn): straight for a side of the point, round him to one, and all else (elsewhere, still, or inside flank_near_L). */
   clearFor: number;
+  clearRound: number;
   clearElse: number;
 }
 function part(): Part {
-  return { ticks: NONE, leads: [], capped: NONE, steps: NONE, near: NONE, tougher: NONE, still: NONE, forLead: NONE, forSelf: NONE, forFull: NONE, forRideWay: NONE, forTurnWay: NONE, other: NONE, clearFor: NONE, clearElse: NONE };
+  return { ticks: NONE, leads: [], capped: NONE, steps: NONE, near: NONE, tougher: NONE, still: NONE, forLead: NONE, forSelf: NONE, forFull: NONE, forRideWay: NONE, forTurnWay: NONE, roundLead: NONE, roundRideWay: NONE, roundTurnWay: NONE, other: NONE, clearFor: NONE, clearRound: NONE, clearElse: NONE };
 }
 
 /** What a ride of this file met. */
@@ -338,6 +395,15 @@ function rideOf(way: Steer, roll: number, cap: number, modules: Modules = buildM
             const said = sides.get(e.id) ?? new Set<number>();
             said.add(side);
             sides.set(e.id, said);
+          } else if (roundSide(ahead(r.pos, line, lead), line, p, d, r.pos, e.radius)) {
+            of.roundLead += ONCE;
+            if (of === met.riding) clear.add(e.id);
+            if (inClear) {
+              of.clearElse -= ONCE;
+              of.clearRound += ONCE;
+            }
+            if (roundSide(ahead(r.pos, w, lead), w, p, d, r.pos, e.radius)) of.roundRideWay += ONCE;
+            if (roundSide(ahead(r.pos, t, lead), t, p, d, r.pos, e.radius)) of.roundTurnWay += ONCE;
           } else {
             of.other += ONCE;
           }
@@ -385,7 +451,7 @@ function sum(list: readonly Met[], of: (m: Met) => number): number {
 function lineOf(word: string, list: readonly Met[], of: (m: Met) => Part): string {
   const n = (count: (p: Part) => number): number => sum(list, (m) => count(of(m)));
   return `    ${word}: ${n((p) => p.ticks)} steps of the world, ${n((p) => p.capped)} at the cap; ${n((p) => p.steps)} steps of Pack Flankers, ${n((p) => p.near)} inside flank_near_L, ${n((p) => p.tougher)} of a tougher body, ${n((p) => p.still)} still; `
-    + `${n((p) => p.forLead)} straight for a side of the point of his velocity, ${n((p) => p.other)} elsewhere; of the bodies in clear pursuit ${n((p) => p.clearFor)} and ${n((p) => p.clearElse)}; ${n((p) => p.forSelf)} for a side of himself, ${n((p) => p.forFull)} of his full ride's point, ${n((p) => p.forRideWay)} along the ride's way, ${n((p) => p.forTurnWay)} along the turn's`;
+    + `${n((p) => p.forLead)} straight for a side of the point of his velocity, ${n((p) => p.other)} elsewhere; ${n((p) => p.roundLead)} round the knight to one (${n((p) => p.roundRideWay)} so along the ride's way, ${n((p) => p.roundTurnWay)} along the turn's); of the bodies in clear pursuit ${n((p) => p.clearFor)} straight, ${n((p) => p.clearRound)} round him and ${n((p) => p.clearElse)} else; ${n((p) => p.forSelf)} for a side of himself, ${n((p) => p.forFull)} of his full ride's point, ${n((p) => p.forRideWay)} along the ride's way, ${n((p) => p.forTurnWay)} along the turn's`;
 }
 
 describe('ENEMIES-behaviours.md l.125 on the real loop: the lead point of a gliding knight in a Pack Flanker\'s pursuit', () => {
@@ -404,7 +470,7 @@ describe('ENEMIES-behaviours.md l.125 on the real loop: the lead point of a glid
       expect(m.rolled, m.name).toBeGreaterThanOrEqual(m.roll);
       expect(m.glide.ticks, m.name).toBe(GLIDE);
       expect(m.restAt, m.name).toBe(m.letGoAt + GLIDE + ONCE);
-      expect(m.glide.forLead + m.glide.other, m.name).toBeGreaterThan(NONE);
+      expect(m.glide.forLead + m.glide.roundLead + m.glide.other, m.name).toBeGreaterThan(NONE);
     }
     for (const m of ALL.filter((r) => r.roll <= ONCE)) expect(NOT_KEPT, m.name).toContain(m);
     for (const m of ALL.filter((r) => r.roll > STOP)) expect(KEPT, m.name).toContain(m);
@@ -417,15 +483,15 @@ describe('ENEMIES-behaviours.md l.125 on the real loop: the lead point of a glid
     }
   });
 
-  it('l.125, "Use the rider\'s velocity over flanker_lead_time_s": in every glide a Pack Flanker is in clear pursuit, and every such body heads straight for a side of the point his velocity of that step lays ahead of him at every step of the glide; over all the rides more steps of the glide head for the point than elsewhere', () => {
+  it('l.125, "Use the rider\'s velocity over flanker_lead_time_s": in every glide a Pack Flanker is in clear pursuit, and every such body heads for a side of the point his velocity of that step lays ahead of him, straight or round the knight where the straight way would cross him (O2802), at every step of the glide; over all the rides more steps of the glide head for the point than elsewhere', () => {
     const { all: ALL } = rides();
     for (const m of ALL) {
       expect(m.clear, m.name).toBeGreaterThan(NONE);
-      expect(m.glide.clearFor, m.name).toBe(m.clear * GLIDE);
+      expect(m.glide.clearFor + m.glide.clearRound, m.name).toBe(m.clear * GLIDE);
       expect(m.glide.clearElse, m.name).toBe(NONE);
     }
-    expect(sum(ALL, (m) => m.glide.forLead)).toBeGreaterThan(sum(ALL, (m) => m.glide.other));
-    console.log(`  the bodies in clear pursuit, a ride: ${ALL.map((m) => m.clear).join(' ')}; their steps of the glide straight for the point: ${sum(ALL, (m) => m.glide.clearFor)}, else ${sum(ALL, (m) => m.glide.clearElse)}; the steps of a glide elsewhere, a ride: ${ALL.map((m) => m.glide.other).join(' ')}`);
+    expect(sum(ALL, (m) => m.glide.forLead + m.glide.roundLead)).toBeGreaterThan(sum(ALL, (m) => m.glide.other));
+    console.log(`  the bodies in clear pursuit, a ride: ${ALL.map((m) => m.clear).join(' ')}; their steps of the glide straight for the point: ${sum(ALL, (m) => m.glide.clearFor)}, round the knight to it: ${sum(ALL, (m) => m.glide.clearRound)}, else ${sum(ALL, (m) => m.glide.clearElse)}; the steps of a glide elsewhere, a ride: ${ALL.map((m) => m.glide.other).join(' ')}`);
   });
 
   it('the two wrong points: not one step of a glide heads straight for a side of the point of his full ride, and not one for a side of the knight himself', () => {
@@ -448,6 +514,7 @@ describe('ENEMIES-behaviours.md l.125 on the real loop: the lead point of a glid
   it('addendum 046, rule 4, "the glide of his stop after a roll ... goes the kept way": after a roll that is not kept the glide\'s point lies along the way he rode, and not one step heads for a side of the point along the roll\'s way', () => {
     for (const m of rides().notKept) {
       expect(m.glide.forRideWay, m.name).toBe(m.glide.forLead);
+      expect(m.glide.roundRideWay, m.name).toBe(m.glide.roundLead);
       expect(m.glide.forTurnWay, m.name).toBe(NONE);
     }
   });
@@ -457,15 +524,17 @@ describe('ENEMIES-behaviours.md l.125 on the real loop: the lead point of a glid
     expect(KEPT.length).toBeGreaterThan(NONE);
     for (const m of KEPT) {
       expect(m.glide.forTurnWay, m.name).toBe(m.glide.forLead);
-      expect(m.glide.forTurnWay, m.name).toBeGreaterThan(NONE);
+      expect(m.glide.roundTurnWay, m.name).toBe(m.glide.roundLead);
+      expect(m.glide.forTurnWay + m.glide.roundTurnWay, m.name).toBeGreaterThan(NONE);
       expect(m.glide.forRideWay, m.name).toBe(NONE);
     }
   });
 
-  it('THE CONTROL of the reading: while he rides, before any turn, more steps head straight for a side of the point of his velocity than anywhere else, all of them along the way he rides, and his full speed is at the cap', () => {
+  it('THE CONTROL of the reading: while he rides, before any turn, more steps head for a side of the point of his velocity, straight or round him (O2802), than anywhere else, all of them along the way he rides, and his full speed is at the cap', () => {
     for (const m of rides().all) {
-      expect(m.riding.forLead, m.name).toBeGreaterThan(m.riding.other);
+      expect(m.riding.forLead + m.riding.roundLead, m.name).toBeGreaterThan(m.riding.other);
       expect(m.riding.forRideWay, m.name).toBe(m.riding.forLead);
+      expect(m.riding.roundRideWay, m.name).toBe(m.riding.roundLead);
       expect(m.riding.capped, m.name).toBeGreaterThan(NONE);
       expect(m.fullLead, m.name).toBe(LEAD_CAP);
     }

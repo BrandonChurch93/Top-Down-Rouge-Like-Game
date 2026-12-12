@@ -85,9 +85,9 @@ function fightIn(state: State, who: number): BossFight | null {
 }
 
 /**
- * Where a laid shape starts: the place of the body that would lay it. A fan starts at its point; a lane (a
- * capsule) half its width behind its first middle, along its own line (src/sim/enemies/index.ts, cardShape
- * and laneShape). Null for a shape that names no start.
+ * Where a laid shape starts: the place of the body that would lay it. A fan starts at its point; a lane at
+ * the middle of its back end (a box, src/sim/enemies/index.ts, cardShape and laneShape; a capsule half its
+ * width behind its first middle, along its own line). Null for a shape that names no start.
  */
 function startOfShape(shape: HazardShape): { x: number; y: number } | null {
   if (shape.kind === 'sector' || shape.kind === 'circle') return { x: shape.x, y: shape.y };
@@ -97,6 +97,10 @@ function startOfShape(shape: HazardShape): { x: number; y: number } | null {
     const d = Math.sqrt(dx * dx + dy * dy);
     return d > 0 ? { x: shape.x0 - (dx / d) * shape.r, y: shape.y0 - (dy / d) * shape.r } : { x: shape.x0, y: shape.y0 };
   }
+  // A lane as its card's box (the keeper's row O778; the contract's BoxShape: (x, y) its middle, (hx, hy) the
+  // half length as a vector): the middle of its back end, where the capsule's reading above gave the same
+  // place. Turned by the enemies' builder on the roles' builder's yes by name (Dec 10, 2026, 3:40 PM MT).
+  if (shape.kind === 'box') return { x: shape.x - shape.hx, y: shape.y - shape.hy };
   return null;
 }
 

@@ -45,8 +45,11 @@ beforeAll(async () => {
 const LONG_TEST_MS = 240_000;
 /** A made-up run that reads no file. */
 const TEST_MS = 60_000;
-/** The most seeds the ride of (3) is looked for among: the test's own count, no number of the game. */
-const SEEDS = 12;
+/** The most seeds the ride of (3) is looked for among: the test's own count, no number of the game. Twice the
+ * twelve it was (the scene builder's lend to the enemies' builder, Dec 11, 2026, 10:05 PM MT: this value and
+ * these words alone): over main e6621f0f with the enemies' movers (92312eb6) the first seed whose ride ends so
+ * is the 4th at the data's own view and the 13th at a view of one, MEASURED; twelve found none at one. */
+const SEEDS = 24;
 /** The flash's length and a spark's life, in the rules' steps: the scene's own readers. */
 const FLASH = ticksOf(hitFlashS());
 const SPARK = ticksOf(LIFE_S.spark);

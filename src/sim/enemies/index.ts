@@ -9,7 +9,7 @@
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { GATE_PASSER, addEnemy, addHazard, crossingAt, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, lessonOf, moveRound, noteDeparture, pausedAt, promisedBodies, ringGapAt, sentTo, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
-import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
+import type { AnyShape, BoxShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Solid, SolidHit, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -28,7 +28,7 @@ import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { arenaOver, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesCalled, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
-import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
+import { SHOVE_CARD, SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, shoveCap, startGapS, warningBudget } from './plan';
 import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
@@ -97,6 +97,8 @@ interface Ai {
   gap: number;
   gx: number;
   gy: number;
+  /** 1 on a ring's body that stood held inside the ring's open lane, until it is out of it (holdGap); absent on any other. */
+  thaw?: number;
   /** The ticks left of each card's cooldown when an elite withdrew; given back to the body that returns. */
   left: number[];
   /** The turn, 1 or -1, a ground body keeps round a solid that stands in its way; 0 while its way is clear. */
@@ -816,18 +818,62 @@ function speedOf(state: State, ctx: Ctx, e: Enemy, def: BodyDef): number {
 }
 
 /**
- * The most attacks of a card in progress at once, the behaviour's own cap (ENEMIES-behaviours.md l.80, l.129),
- * which stands beside the land's count of places (takePlace). The plan gives an elite's card no cap of its
- * own: the land's WarningBudget, which no count of one card can pass, is written here so that the land's
- * count alone binds it.
+ * The card under whose cap and count a body's card stands: its own; an elite's, its regular's
+ * (ENEMIES-behaviours.md l.92, Raking Pair: "clear feet and same cap"; l.141, Crossing Pair: "assigned half
+ * and cap"; l.179, Braced Shove: "Same cap as Shield Shove"). A body of OWN_ROLES holds one card a form
+ * (./bodies.ts, bodyDef), so the regular's stands at the elite's own place in the list.
+ * PICK (l.92, l.141 and l.179 say "same cap" and do not say whether the elite's card is counted with the
+ * regular's or beside it): ONE count, an elite's attack and a regular's of the behaviour together under the
+ * regular's cap, since a cap of the behaviour's attacks "in progress" (l.80) that an elite stood beside
+ * would let more of them stand at once than the cap names. To undo: return the body's own card here, and
+ * the cap alone is shared.
  */
-function capOf(state: State, e: Enemy, card: CardDef): number {
-  if (e.form === 'elite' || e.form === 'namedElite') return warningBudget(state.meta.level.land);
+function capCard(ctx: Ctx, e: Enemy, at: number): CardDef {
+  const own = bodyDef(ctx.data, e.body, e.form).cards[at]!;
+  return e.form === 'elite' ? bodyDef(ctx.data, e.body, 'regular').cards[at] ?? own : own;
+}
+
+/**
+ * The most attacks in progress at once under a card (capCard), the behaviour's own cap
+ * (ENEMIES-behaviours.md l.80, l.129, l.167), which stands beside the land's count of places (takePlace).
+ */
+function capOf(state: State, card: CardDef): number {
   if (card.kind === 'lane') {
     // The first lesson beat of the role: any beat that runs, by the contract's reading (lessonOf).
     return lessonOf(state) !== null ? planNumber('cut_in_active_cap_lesson') : planNumber('cut_in_active_cap');
   }
+  // The Shield Shove's own (l.167, "one active, with a second allowed from LA6 onward only on a different
+  // rider approach angle"; the lead's en33 of Dec 10, 2026, point 2): the count here, the approach in
+  // approachLets.
+  if (card.heading === SHOVE_CARD) {
+    const own = shoveCap();
+    return state.meta.level.land >= own.fromLand ? own.later : own.cap;
+  }
   return hookCap(state.meta.level.land);
+}
+
+/**
+ * The Shield Shove's second (ENEMIES-behaviours.md l.167, "a second allowed from LA6 onward only on a
+ * different rider approach angle"): true for every card that stands under another's cap, and for one under
+ * the Shove's (the Braced Shove with it, l.179) while fewer than the early lands' count are in progress;
+ * past that, true only where the bearing the body would lock lies on another approach than every such
+ * attack in progress.
+ * PICK (l.167 names "a different rider approach angle" and no angle): two bearings are of different
+ * approaches when they lie farther apart than the two fans' halves together (two Shield Shoves: the card's
+ * Strike, "Cone at 70 degrees", whole): turned onto one apex, the two fans then share no direction, so no
+ * one approach of the rider runs into both. To undo: the angle asked here.
+ */
+function approachLets(state: State, ctx: Ctx, e: Enemy, card: CardDef, under: CardDef, dir: Vec): boolean {
+  if (under.heading !== SHOVE_CARD) return true;
+  const others: { ai: Ai; half: number }[] = [];
+  for (const o of state.enemies) {
+    if (o.owner !== 'enemies' || o.gone || o.id === e.id || isPart(o) || handOf(o) !== undefined) continue;
+    const other = aiOf(o);
+    if (other.st === 'move' || capCard(ctx, o, other.card).heading !== under.heading) continue;
+    others.push({ ai: other, half: bodyDef(ctx.data, o.body, o.form).cards[other.card]!.halfAngle });
+  }
+  if (others.length < shoveCap().cap) return true;
+  return others.every((o) => dir.x * o.ai.dx + dir.y * o.ai.dy < cos(card.halfAngle + o.half));
 }
 
 /**
@@ -1165,30 +1211,19 @@ function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, d
 }
 
 /**
- * A lane's hit shape between two distances along it from its locked origin: the capsule that lies in the
- * rectangle of the lane's width between them, its ends rounded. Nothing of it lies behind `from`, past `to`
- * or outside the width; a stretch shorter than the width takes the circle that fits it.
- * PICK (ENEMIES-behaviours.md l.40, "a lane is length by width"; l.133, "clipping its feet-side edge at the
- * locked origin"; the contract's Shape holds no rectangle): the rounded ends are the stand-in, by the
- * manager's order of BUILD-26 point 2a, as the Charger's lane (./charger.ts). To undo: the box, when the
- * contract holds one.
+ * A lane between two distances along it from its locked origin: the card's rectangle of the lane's width
+ * between them, square at its two ends (ENEMIES-behaviours.md l.40, "a lane is length by width"; l.133,
+ * "clipping its feet-side edge at the locked origin"; the manager's BUILD-36, "a lane hurts and is painted as
+ * its card's rectangle"; ./hand.ts, cardBox). What hurts, what is told and the hazard's mark are this one
+ * rectangle, corner to corner (the keeper's row O778: the capsule that lay in it is gone). Nothing of it lies
+ * behind `from`, past `to` or outside the width.
  */
-function laneShape(ai: Pick<Ai, 'ox' | 'oy' | 'dx' | 'dy'>, from: number, to: number, width: number): Shape {
-  const r = Math.min(width, to - from) / 2;
-  return { kind: 'capsule', x0: ai.ox + ai.dx * (from + r), y0: ai.oy + ai.dy * (from + r), x1: ai.ox + ai.dx * (to - r), y1: ai.oy + ai.dy * (to - r), r };
-}
-
-/**
- * The card's rectangle of a lane between two distances along it, for the hazard's mark (the manager's
- * BUILD-36, "a lane ... is painted as its card's rectangle, square at its two ends"; ./hand.ts, cardBox):
- * what hurts stays laneShape, the capsule that lies in this rectangle, until the lead's word on the boxes.
- */
-function laneMark(ai: Pick<Ai, 'ox' | 'oy' | 'dx' | 'dy'>, from: number, to: number, width: number): AnyShape {
+function laneShape(ai: Pick<Ai, 'ox' | 'oy' | 'dx' | 'dy'>, from: number, to: number, width: number): BoxShape {
   return cardBox(ai.ox + ai.dx * from, ai.oy + ai.dy * from, ai.ox + ai.dx * to, ai.oy + ai.dy * to, width / 2);
 }
 
 /** The shape of a card's strike from a place along a bearing: its fan, or the whole of its lane. */
-function cardShape(card: CardDef, x: number, y: number, dx: number, dy: number): Shape {
+function cardShape(card: CardDef, x: number, y: number, dx: number, dy: number): AnyShape {
   return card.kind === 'cone'
     ? { kind: 'sector', x, y, rInner: 0, rOuter: card.reachL, dir: atan2(dy, dx), halfAngle: card.halfAngle }
     : laneShape({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL);
@@ -1234,7 +1269,7 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
     // a lane the plan gives way A (the Cut-in an elite uses and the Crossing Pair, ENEMIES-behaviours.md l.48,
     // l.131, l.142; CardDef.chevrons), 'lane' on any other. The shape is a lane's either way.
     ...(card.mark
-      ? (card.kind === 'lane' ? { mark: { kind: card.chevrons ? 'chevrons' as const : 'lane' as const, shape: laneMark({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL), from: state.clock.tick } } : {})
+      ? (card.kind === 'lane' ? { mark: { kind: card.chevrons ? 'chevrons' as const : 'lane' as const, shape: laneShape({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL), from: state.clock.tick } } : {})
       : { mark: { kind: 'none' as const, shape, from: state.clock.tick } }),
   });
   ai.hz = hazard.id;
@@ -1490,6 +1525,48 @@ function postLets(e: Enemy, dx: number, dy: number): boolean {
 }
 
 /**
+ * The way of a chase that heads past the knight to a place beside him (the Pack Flanker's, goal()): straight
+ * where the straight way crosses him nowhere, else round him.
+ * RULED (the lead's wh21, Dec 10, 2026, 1:16 PM MT, on ENEMIES-behaviours.md l.26 and l.125): "May an
+ * Elite-row body pass through a standing knight: in a walk or a run, NO, by l.26: soft body circles, a slide
+ * sideways before a push ... a body that crosses his centre and comes out behind him is a fault"; "Where a
+ * flanker built today walks on to the centre of a standing knight, that is against l.125 itself"; and the
+ * chase's end at touch "stops no flanker short of his side point".
+ * PICK (the ruling names the fault and no way round him; l.26 names the two circles of the crowd's
+ * collision, the body's and `rider_body_radius_L`): the way keeps the body's circle off the knight's body
+ * circle, the two radii together between the centres, and no farther off than the goal itself stands from
+ * him (the side point is reached). Where the straight way comes nearer him than that, the body walks along
+ * the tangent to that circle on the side of him the goal lies on (dead on him: the side picked on arrival,
+ * as wayRound keeps a solid, l.25); a body already inside it walks square to the line to him, which takes it
+ * out. A strike is not a walk and is not turned (l.133, l.144: the card carries the body), and a body its
+ * rush left in him stands at its landed feet through its recovery as the card has it (l.134, l.141: "The
+ * second starts at the landed feet") and walks out of him so, each step farther from his centre. His hit safety
+ * turns nothing off (l.26 lets the mount pass through a body then; it asks no body to walk through him).
+ * To undo: the call in pursue.
+ */
+function roundKnight(state: State, ctx: Ctx, e: Enemy, ai: Ai, to: Vec, straight: Vec, d: number): Vec {
+  const knight = state.rider.pos;
+  const keep = Math.min(e.radius + ctx.data.number('rider_body_radius_L'), dist(to, knight));
+  const cx = knight.x - e.pos.x;
+  const cy = knight.y - e.pos.y;
+  // How far along the straight way he stands, and how far to its side.
+  const along = cx * straight.x + cy * straight.y;
+  const aside = cx * straight.y - cy * straight.x;
+  if (!(keep > 0) || along <= 0 || along >= d || aside >= keep || aside <= 0 - keep) return straight;
+  const dc = hypot(cx, cy);
+  // The side of him the goal lies on; dead on him, the body's own. The sign of a zero is never read.
+  const turn = aside > 0 ? 1 : aside < 0 ? -1 : ai.side;
+  // The line to him (he is ahead on the way, so it has a length), and the tangent from the body to the
+  // circle: that line turned, to the side of `turn`, by the angle whose sine is keep / dc. Inside the circle
+  // (he rode on to it, or a card carried it there) the turn is a quarter: square to the line to him.
+  const s = dc > keep ? keep / dc : 1;
+  const c = Math.sqrt(1 - s * s);
+  const lx = cx / dc;
+  const ly = cy / dc;
+  return { x: lx * c - ly * s * turn, y: ly * c + lx * s * turn };
+}
+
+/**
  * Pursuit at the body's gait: the motion of a body between its attacks.
  * A helper its boss stands still (O297; `Enemy.pausedUntil`, read through the contract's `pausedAt`;
  * LA4-scorched-wastes.md l.158, "pauses that opposite flank's guards"): it takes no step before the tick,
@@ -1522,12 +1599,22 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
   const to = sent ?? goal(state, e, def);
   const d = dist(e.pos, to);
   const reach = ai.wait === 1 ? 0 : speedOf(state, ctx, e, def) * dt;
-  if (d > 0) {
+  // The chase ends at touch (the keeper's row O969; the lead's ruling of Dec 10, 2026, 8:47 AM MT): a body
+  // whose chase heads for the knight himself and whose circle is on his hurt circle (touching) takes no
+  // stride: it stands on him no more. A body sent to a place or to a post is in no chase.
+  // PICK (the ruling names "the chase"; ENEMIES-behaviours.md l.125 gives the Pack Flanker a goal that is
+  // not the knight, "toward that side"): a body that heads past him to its side walks on through the touch
+  // and is stopped nowhere short of its side point; its way goes round him (roundKnight, the lead's wh21).
+  // To undo: drop `to === state.rider.pos` below.
+  if (d > 0 && !(!sent && to === state.rider.pos && touching(state, ctx, e))) {
     const stepLen = Math.min(reach, d);
-    // Straight at the goal where the way is clear; round a solid that stands in it (wayRound), sliding
-    // along its edge (moveRound).
-    const sx = (to.x - e.pos.x) / d;
-    const sy = (to.y - e.pos.y) / d;
+    // Straight at the goal where the way is clear; round the knight where a chase that heads past him would
+    // cross him (roundKnight); round a solid that stands in it (wayRound), sliding along its edge
+    // (moveRound).
+    const straight = { x: (to.x - e.pos.x) / d, y: (to.y - e.pos.y) / d };
+    const clear = !sent && to !== state.rider.pos ? roundKnight(state, ctx, e, ai, to, straight, d) : straight;
+    const sx = clear.x;
+    const sy = clear.y;
     const way = wayRound(solids, e, ai, to, sx, sy, d);
     const ux = way.x;
     const uy = way.y;
@@ -1535,7 +1622,7 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
     const laid = moveRound(solids, was.x, was.y, e.radius, ux * stepLen, uy * stepLen);
     // The room of the crowd (./pack.ts): the stride as it was laid where it comes under no body's distance,
     // else turned along the body ahead, or not taken where the turn has no room.
-    const held = pack ? packStep(pack, was, laid, solids, ux === sx && uy === sy ? to : null, way) : laid;
+    const held = pack ? packStep(pack, was, laid, solids, ux === straight.x && uy === straight.y ? to : null, way) : laid;
     e.pos = held;
     e.vel = held === laid ? { x: ux * stepLen / dt, y: uy * stepLen / dt } : { x: (held.x - was.x) / dt, y: (held.y - was.y) / dt };
     if (sent && (e.pos.x !== sent.x || e.pos.y !== sent.y)) {
@@ -1582,6 +1669,24 @@ function eliteBack(state: State, ctx: Ctx, e: Enemy): Vec {
     if (free === undefined || (free.x === place.x && free.y === place.y)) return place;
   }
   return at;
+}
+
+/**
+ * True while a body's circle is on the knight's hurt circle: the touch of ENEMIES-behaviours.md l.27 ("Enemy
+ * touch checks its body circle against `rider_hurt_radius_L` in `BALANCE-feel.md`, not against the rider's
+ * larger terrain circle"), by the test the rider himself makes of it (src/sim/rider/index.ts, takeHits: the
+ * centres no farther apart than the two radii together). Where a chase ends (pursue; the keeper's row O969).
+ * PICK (the lead's ruling of Dec 10, 2026, 8:47 AM MT, "the chase ends at touch ... the touch itself stays
+ * as ENEMIES-behaviours.md l.27 has it", names the touch and not which of the knight's two circles a chase
+ * stops at; my own line to him had said the sum of the two body radii): the hurt circle, l.27's own. The
+ * knight's body circle (`rider_body_radius_L`, l.26) is the larger of his two, and a body that stopped at it
+ * would stand clear of the hurt circle: its touch would never land. To undo: the radius asked here.
+ */
+function touching(state: State, ctx: Ctx, e: Enemy): boolean {
+  const dx = e.pos.x - state.rider.pos.x;
+  const dy = e.pos.y - state.rider.pos.y;
+  const reach = e.radius + ctx.data.number('rider_hurt_radius_L');
+  return dx * dx + dy * dy <= reach * reach;
 }
 
 /**
@@ -1662,7 +1767,8 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       // A tougher body waits the tougher tier's cooldown where its card names one (l.88, the Hook: "Tougher
       // tier ... with a 1.85 s recovery-to-next-tell cooldown"; ./reads.ts, tierNum: the body's own word).
       ai.cds[ai.card] = tick + ctx.ticks(tougher(e) && has(card.heading, 'tougher_cooldown_s') ? num(card.heading, 'tougher_cooldown_s') : card.cooldownS);
-      active.set(card.name, (active.get(card.name) ?? 1) - 1);
+      const under = capCard(ctx, e, ai.card).name;
+      active.set(under, (active.get(under) ?? 1) - 1);
     }
   }
 
@@ -1701,9 +1807,10 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
         const front = Math.min(along(e, ai), card.reachL);
         const rear = Math.max(Math.min(front - card.depthL, was), 0);
         if (h && h.phase !== 'spent' && front > rear) {
-          h.shape = laneShape(ai, rear, front, card.widthL);
-          if (h.mark?.kind === 'none') h.mark.shape = h.shape;
-          else if (h.mark) h.mark.shape = laneMark(ai, rear, front, card.widthL);
+          const laid = laneShape(ai, rear, front, card.widthL);
+          h.shape = laid;
+          if (h.mark?.kind === 'none') h.mark.shape = laid;
+          else if (h.mark) h.mark.shape = laneShape(ai, rear, front, card.widthL);
         }
       }
     }
@@ -1736,7 +1843,9 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     for (let at = 0; at < def.cards.length; at++) {
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
-      if ((active.get(next.name) ?? 0) >= capOf(state, e, next)) continue;
+      // The card whose cap and count this one stands under: an elite's, its regular's (capCard).
+      const under = capCard(ctx, e, at);
+      if ((active.get(under.name) ?? 0) >= capOf(state, under)) continue;
       // A land rule's start, before the body's own feet are tested (LandRule.start; Fae Glamour, l.595, "test
       // the fully formed copy's position first, rather than requiring the original feet to be in range").
       if (anyRuleStarts() && rulesStart(state, ctx, host, e, () => {
@@ -1755,10 +1864,12 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       if (!dir) continue;
       // A guard of a square: from its post, and outward alone (./post.ts).
       if (!postLets(e, dir.x, dir.y)) continue;
+      // A Shield Shove beside one in progress: on another approach alone (l.167).
+      if (!approachLets(state, ctx, e, next, under, dir)) continue;
       // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
       // to reposition", l.38).
       if (!takePlace(state, ctx, e, !next.mark, () => cardLaid(state, ctx, e, next, dir))) continue;
-      active.set(next.name, (active.get(next.name) ?? 0) + 1);
+      active.set(under.name, (active.get(under.name) ?? 0) + 1);
       startTell(state, ctx, e, def, at, dir.x, dir.y);
       return;
     }
@@ -2158,8 +2269,30 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
   // the pack's, pack.ts): of a pair the lighter body takes the whole parting, the heavier none.
   const light = oneWeight(ctx);
   const ws = rs.map((r) => weightOf(light, r));
+  // RULED (the lead, Dec 10, 2026, 1:16 PM MT, under BALANCE-build.md l.94, LR80, "When a regular or an elite
+  // freezes, its body and all its clocks stop"): the separation "moves no frozen body, the neighbour takes
+  // the whole parting under the same cap, never through a wall or prop". The cap is the one below and the
+  // solids are the move's own step after this one; a push of a weapon is taken in the body's thought
+  // (takePush) and is not this step. Two held bodies are not parted while both are held.
+  // PICK (BALANCE-build.md l.94, LR80, and the ruling name a Freeze; the one key the enemies read for a hold
+  // is Enemy.stunUntil, "a freeze, a stun", and the body's thought stands still for either): a body held by
+  // a stun is not moved by the crowd either. To undo: read the weapons' word of a Freeze here in place of
+  // `stunUntil`.
+  const stood = bodies.map((e) => tick < e.stunUntil);
   const cxs = xs.map((x) => Math.floor(x / cell));
   const cys = ys.map((y) => Math.floor(y / cell));
+  // O2886 (the failing test: tests/sim/enemies/crowd-ends.test.ts, the weapons helper's): a body whose place
+  // is no finite number has no cell, and the walk below over the cells beside an infinite one never ends,
+  // since an infinite number plus one is itself.
+  // PICK (BALANCE-feel.md l.248 names "enemy centres" and no body that stands nowhere; no call of the game
+  // lays one): the tick refuses such a body by a throw that names it, so that the fault is told on the tick
+  // it is made and no run goes on beside a body with no place. To undo: leave the body out of `bodies`
+  // above in place of the throw.
+  for (let i = 0; i < n; i++) {
+    if (Number.isFinite(cxs[i]!) && Number.isFinite(cys[i]!)) continue;
+    const e = bodies[i]!;
+    throw new Error(`enemies.separate: body ${e.id} (${e.body}) stands at no finite place (${xs[i]!}, ${ys[i]!}); the crowd has no cell for it`);
+  }
   const grid = new Map<number, number[]>();
   for (let i = 0; i < n; i++) {
     const key = cxs[i]! * GRID_SPAN + cys[i]!;
@@ -2191,9 +2324,11 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
             dy = 0;
             d = 1;
           }
-          // The part of the overlap each takes: half and half for one weight, all of it for the lighter.
-          const mine = ws[i]! === ws[j]! ? half : ws[i]! < ws[j]! ? half + half : 0;
-          const its = half + half - mine;
+          // The part of the overlap each takes: half and half for one weight, all of it for the lighter;
+          // none for a held body, whatever its weight, and all of it for its neighbour that is not held.
+          const whole = half + half;
+          const mine = stood[i]! ? 0 : stood[j]! ? whole : ws[i]! === ws[j]! ? half : ws[i]! < ws[j]! ? whole : 0;
+          const its = stood[j]! ? 0 : whole - mine;
           px[i]! -= (dx / d) * mine;
           py[i]! -= (dy / d) * mine;
           px[j]! += (dx / d) * its;
@@ -2211,6 +2346,7 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
     // separation's distance and is not pressed into one spot.
     ai.wait = len > most ? 1 : 0;
     // A body in a tell, a strike or a recovery is anchored; so is a stampede body, which keeps its lane.
+    // A held body took no share above: its `len` is nought.
     if (ai.st !== 'move' || ai.lane === 1 || len === 0) continue;
     // PICK (LA8-dawnreach-terrace.md l.170 to l.173 name no crowd round a post): a guard that stands on its
     // post is anchored there, as a body in a card is, so that the square holds its shape; the bodies round
@@ -2229,26 +2365,140 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
   }
 }
 
+/** The key of a hazard's own bag that a strike held with its body carries: the ticks it had been live when the hold caught it. */
+const HELD_AGE = 'heldAge';
+
+/** What the move knows of the held bodies before they think: who is held, and the end of each live hazard of theirs. */
+interface HeldStrikes { makers: Set<number>; ends: Map<number, number> }
+
+/** The bodies held on this tick (`think` reads the same) and the ends of their live hazards, before any body thinks. */
+function heldStrikes(state: State, all: readonly Enemy[], tick: number): HeldStrikes {
+  const makers = new Set<number>();
+  for (const e of all) if (tick < e.stunUntil) makers.add(e.id);
+  const ends = new Map<number, number>();
+  if (makers.size > 0) for (const h of state.hazards) if (h.owner === 'enemies' && h.phase === 'live' && makers.has(h.ownerId)) ends.set(h.id, h.endAt);
+  return { makers, ends };
+}
+
+/**
+ * A FROZEN BODY LANDS NO STRIKE. RULED (the lead, Dec 10, 2026, 1:16 PM MT, under BALANCE-build.md l.94, LR80,
+ * "At the thaw the body, clocks and marks resume from the same point"): "a frozen body lands no strike, and
+ * at the thaw the strike goes on from the same point. The touch of a frozen body stays as it is".
+ * A live hazard that stands with its held body is one whose end the body's thought slid one step with the
+ * hold (standStill, a hand's `hold`); a shot already loosed did not slide and flies on (LR80), and lands.
+ * PICK (BALANCE-build.md l.94, LR80, names no way a live strike is kept from landing; the rider's step asks
+ * the phase alone, and of the phases `tell` is the one that "cannot hurt yet", src/sim/contract/types.ts,
+ * Hazard.phase): after the bodies thought, such a hazard is written back to the phase `tell` with `liveAt`
+ * the next tick, the form of a mark held on the last tick of its tell: the time left to it neither grows
+ * nor shrinks, its shape and its mark stand, and its end goes on sliding with the hold. The loop at the
+ * head of `move` makes it live again on each tick and this pass takes it back while the body is held, so on
+ * the first tick the body is not held it is live for the rider's step; there `liveAt` is set back so that
+ * the strike is as old as when it was caught and one tick more, as if the hold had not been. A hold as a
+ * stun holds a strike too (the PICK of `separate`). To undo: the two calls in `move`, and the rider's step
+ * asks whether a live hazard's maker is held.
+ * NOT CURED HERE: a Freeze is laid in the weapons' step, after this move; a hazard that is live on that
+ * tick can land in the rider's step of the same tick (the enemies have no step between the two).
+ */
+function holdStrikes(state: State, tick: number, held: HeldStrikes): void {
+  for (const h of state.hazards) {
+    if (h.owner !== 'enemies' || h.phase === 'spent') continue;
+    const age = h.own[HELD_AGE];
+    const maker = held.makers.has(h.ownerId);
+    const end = held.ends.get(h.id);
+    // The elites' hand, at its own hold, takes a hazard that is live before its `liveAt` back to its tell
+    // (./elites/play.ts, hold): a strike this pass caught on an earlier tick, written live on the next, is
+    // such a one on every held tick after, and is the caught strike still, not one whose hold is over.
+    // MET on the contract's ride of a Freeze (LA1.5, seed 20261202, a named elite held in its strike): read as
+    // the hold's end, its `liveAt` sprang to and fro and it thawed older than it was caught
+    // (tests/sim/enemies/freeze-elite-strike.test.ts).
+    const stands = h.phase === 'live' || (h.phase === 'tell' && typeof age === 'number');
+    if (maker && stands && end !== undefined && h.endAt === end + 1) {
+      // Caught: how long it had been live (its `liveAt` slid with the hold, so this is its age a tick ago).
+      if (typeof age !== 'number') h.own[HELD_AGE] = tick - h.liveAt;
+      h.phase = 'tell';
+      h.liveAt = tick + 1;
+    } else if (typeof age === 'number') {
+      // The thaw, or a hold that holds it no more: live from where it was caught.
+      h.liveAt = tick - age - 1;
+      delete h.own[HELD_AGE];
+    }
+  }
+}
+
 /**
  * A ring's gap (BALANCE.md l.326): a lane ev_ring_gap_L wide from the rider out along the gap's bearing stays
  * free of the ring's bodies as the ring closes. A body in pursuit that stands in it is set at its nearer side.
+ * RULED (the lead, Dec 10, 2026, 1:57 PM MT, as the enemies' builder gave it, under BALANCE-build.md l.94,
+ * LR80, "its body and all its clocks stop"): a held body is left where it stands, so the lane is not open
+ * where a body is frozen in it. A hold as a stun is read as a Freeze, by the PICK of `separate`.
+ * RULED (the lead, Dec 10, 2026, as the enemies' builder gave it at 2:17 PM MT): "at the thaw a body inside
+ * the lane is not set to its side in one step: it leaves to the nearer side by its own travel, or by a
+ * shift no farther in a step than the cap of the separation; the manner is your pick".
+ * PICK (BALANCE-build.md l.94, LR80, and BALANCE.md l.326 name no speed a thawed body leaves the lane at):
+ * a body that stood held inside the lane carries the word `thaw` until it is out of it, and while it
+ * carries it its set is no farther in a step than the separation's cap (BALANCE-feel.md l.248,
+ * enemy_sep_push_L_s), toward the nearer side.
+ * RULED (the lead's en42, Dec 10, 2026): "a body NOT held can also come into the lane at its middle ... if
+ * your measure shows that, it takes the same cure". The measure showed it (the director's bed with a ring
+ * due, three seeds, the knight still and ridden seven ways: a never-held body set as far as 1.19 L in one
+ * step; the lane starts at the knight, so a body beside him is deep in it on the step he rides back past
+ * it, or it walks in over the lane's start, or it ends a card it began there). So the hold carries no body
+ * farther in a step than that cap, held before or not.
+ * PICK (BALANCE.md l.326, "with a 2 L gap always open", and the ruling's "by its own travel, or by a shift
+ * no farther in a step than the cap" together; neither names how the two meet): how deep a body stands in
+ * the lane is how far it is from the lane's nearest edge, one of its two sides or its start at the knight.
+ * After the hold a body stands no deeper than it stood before its step, in the lane as it lies now, less
+ * the cap; one that stood out of the lane before its step stands out of it after. So the lane's edges hold
+ * whole against a body's own walk and the crowd's push of that step (the body does not come in: no set is
+ * seen), and a body found in the lane (the knight rode the lane over it, the weapons knocked it in, its
+ * card or its Freeze ended there) leaves it by the cap a step, toward the edge it is nearest: its side,
+ * or back over the lane's start. Where the knight rides across the lane's bearing faster than the cap,
+ * the bodies on the side he rides at give way at the cap and stand for a while inside the lane's edge.
+ * The word `thaw` changes no set now; it stands for the readers that ask it and goes when the body is out.
+ * To undo: `was` is 0 for a body that carries no `thaw` (it is set out whole, as before).
  */
-function holdGap(state: State, ctx: Ctx, bodies: Enemy[]): void {
+function holdGap(state: State, ctx: Ctx, bodies: Enemy[], tick: number): void {
   const half = ctx.data.number('ev_ring_gap_L') / 2;
+  const most = ctx.data.number('enemy_sep_push_L_s') / ctx.data.stepHz;
   const rider = state.rider.pos;
   for (const e of bodies) {
     const ai = aiOf(e);
     if (ai.gap !== 1 || ai.st !== 'move') continue;
+    const need = half + e.radius;
     const rx = e.pos.x - rider.x;
     const ry = e.pos.y - rider.y;
-    if (rx * ai.gx + ry * ai.gy <= 0) continue;
+    const ahead = rx * ai.gx + ry * ai.gy;
     const lat = ry * ai.gx - rx * ai.gy;
-    const need = half + e.radius;
-    if (lat >= need || lat <= -need) continue;
-    // On the very middle the body's own side decides: the sign of a zero is never read.
-    const shift = (lat > 0 || (lat === 0 && ai.side > 0) ? need : -need) - lat;
-    e.pos = { x: e.pos.x - ai.gy * shift, y: e.pos.y + ai.gx * shift };
+    if (ahead <= 0 || lat >= need || lat <= -need) {
+      // Out of the lane: a thawed body is as any other from here.
+      if (ai.thaw !== undefined) delete ai.thaw;
+      continue;
+    }
+    if (tick < e.stunUntil) {
+      ai.thaw = 1;
+      continue;
+    }
+    // How deep it stands, and how deep the place it stood on before its step lies (`prev`, the top of its
+    // tick: begin), in the lane as it lies now.
+    const aside = need - (lat < 0 ? -lat : lat);
+    const deep = Math.min(aside, ahead);
+    const shift = deep - Math.max(0, laneDepth(e.prev, rider, ai, need) - most);
+    if (!(shift > 0)) continue;
+    if (aside <= ahead) {
+      // To its side; on the very middle the body's own side decides: the sign of a zero is never read.
+      const to = lat > 0 || (lat === 0 && ai.side > 0) ? shift : -shift;
+      e.pos = { x: e.pos.x - ai.gy * to, y: e.pos.y + ai.gx * to };
+    } else e.pos = { x: e.pos.x - ai.gx * shift, y: e.pos.y - ai.gy * shift };
+    if (shift === deep && ai.thaw !== undefined) delete ai.thaw;
   }
+}
+
+/** How deep a place of a body lies in a ring's open lane: how far from the lane's nearest edge, a side or its start at the knight; 0 out of it. */
+function laneDepth(at: Vec, rider: Vec, ai: Ai, need: number): number {
+  const rx = at.x - rider.x;
+  const ry = at.y - rider.y;
+  const lat = ry * ai.gx - rx * ai.gy;
+  return Math.max(0, Math.min(need - (lat < 0 ? -lat : lat), rx * ai.gx + ry * ai.gy));
 }
 
 /**
@@ -2296,6 +2546,31 @@ function plainZeros(e: Enemy): void {
   ai.gy += 0;
 }
 
+/**
+ * The side a body is given at its birth, 1 or -1 (`Ai.side`).
+ * A Pack Flanker takes the side other than that of the member of its pack that arrived last before it and is
+ * still on the field (ENEMIES-behaviours.md l.125, "alternating members by arrival order"; row O2253): the
+ * ids are given to every body of the field in one row, so a pack that arrives among other bodies took, by
+ * the id's parity, ids all odd or all even and stood whole on one side of the knight's line.
+ * PICK (ENEMIES-behaviours.md l.125 names "members" and no pack; the contract gives the enemies no bag of
+ * their own in the state to keep a count in): a pack is the living Pack Flankers of one body and one form
+ * (the regulars of a wave; an elite or a helper of the same body is no member of theirs), and the order is
+ * read off the living, so a member that falls leaves the pack even again at the next arrival. A member with
+ * no living fellow, and every body that is no Pack Flanker (its side is the one "picked on arrival" of l.25,
+ * which nothing alternates), keeps the side of its id's parity as before. To undo: `id % 2 === 0 ? 1 : -1`
+ * for every body, at the one place this is called.
+ */
+function packSide(state: State, role: string, request: SpawnRequest, id: number): number {
+  const own = id % 2 === 0 ? 1 : -1;
+  if (role !== 'Pack Flanker') return own;
+  let last: Enemy | null = null;
+  for (const o of state.enemies) {
+    if (o.gone || o.owner !== 'enemies' || o.body !== request.body || o.form !== request.form) continue;
+    if (last === null || o.id > last.id) last = o;
+  }
+  return last === null ? own : -aiOf(last).side;
+}
+
 export const enemies: EnemiesModule = {
   init(): void {
     // Nothing to set: the lists start empty and every body carries its own machine.
@@ -2329,12 +2604,13 @@ export const enemies: EnemiesModule = {
       all.forEach((e, i) => {
         const ai = aiOf(e);
         if (hands[i] === undefined && ai.st !== 'move') {
-          const name = bodyDef(ctx.data, e.body, e.form).cards[ai.card]!.name;
+          const name = capCard(ctx, e, ai.card).name;
           active.set(name, (active.get(name) ?? 0) + 1);
         }
       });
       const crowd = openPack(ctx, all);
       pack = crowd;
+      const strikes = heldStrikes(state, all, tick);
       all.forEach((e, i) => {
         // A body another body's card took from the field on this tick (a blast, a death) thinks no more.
         if (e.gone) return;
@@ -2346,9 +2622,10 @@ export const enemies: EnemiesModule = {
         packMoved(crowd, i);
       });
       pack = null;
+      holdStrikes(state, tick, strikes);
       const mine = all.filter((e) => !e.gone);
       separate(state, ctx, mine, tick);
-      holdGap(state, ctx, mine);
+      holdGap(state, ctx, mine, tick);
       // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
       // is put straight out of any it stands in.
       for (const e of mine) {
@@ -2471,9 +2748,10 @@ export const enemies: EnemiesModule = {
     const ai: Ai = {
       st: 'move', until: 0, cds: def.cards.map(() => 0), card: 0, cut: 0, dx: 0, dy: 0,
       fx: len > 0 ? toRider.x / len : 1, fy: len > 0 ? toRider.y / len : 0,
-      // PICK (ENEMIES-behaviours.md l.125): "alternating members by arrival order": the side follows the
-      // body's id, which rises in arrival order.
-      side: id % 2 === 0 ? 1 : -1,
+      // Row O2253 (ENEMIES-behaviours.md l.125, "on the side assigned at spawn, alternating members by arrival
+      // order"; the lead's ruling en44 of Dec 10, 2026: "a packs sides alternate by the order of its own
+      // arrivals (l.125), not by the parity of the id"): packSide, above.
+      side: packSide(state, def.role, request, id),
       slot: request.slot, ox: 0, oy: 0, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
     };
     const e = addEnemy(state, {

@@ -159,6 +159,13 @@ export interface WorldItem {
    * `angle` stays what it was before the word. Absent: the body stands on this tick, and every other kind.
    * A move straight to the right is told as 0, so a painter asks whether the word is there, never whether
    * it is nought. A painter that does not read it lays the body as before the word.
+   * On a dead body (an item with `deadAt`; the lead's sc192 of Dec 10, 2026, 7:20 PM MT, a row of his for
+   * kit/REQUESTS.md asked by the giants' painter, named to the contract by the scene's builder): the word
+   * its living item said at the last tick the scene saw it alive; absent where that item said none. So it
+   * is the way the body moved on its last step alive, and none where it stood: a dead body moves no more,
+   * and "on this tick" above is said of a living one. The same shape as the clause of `angle` on a dead
+   * body (ct48). Written by the scene from the sha of that order on; before it a dead body's item says
+   * none. To undo: this sentence.
    */
   readonly moveAngle?: number | undefined;
   readonly arc: number;
