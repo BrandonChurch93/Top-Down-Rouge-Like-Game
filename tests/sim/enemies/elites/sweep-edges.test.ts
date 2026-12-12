@@ -768,6 +768,32 @@
 // The hand's `leave`, "if (cards.length === 0) return;" emptied: a body the hand does not play was given a
 // bag at its leaving (376 leavings on this folder's tests, cards on each). Held: a walker, a named elite
 // with a walker's body and one of no known body are as they were; the bag's absence alone is red too.
+// THE SIXTY-NINTH SWEEP (seed 69, the lines of the third set its passes had left: 54 changes, 47 of play.ts
+// and 7 of cards.ts): six stood; three are held, at the foot of this file. The probe is the sixty-seventh's
+// with three ways more, a body held once in each act's tell, in each act's strike, in each card's recovery
+// (832 plays, 944 holds), and two hashes a play, one with the key `hz` and one without.
+// `beginAct`, "k.hz = -1;" dropped: in an act after a card's first the key went on naming the first mark of
+// the act before (1,350 of the 2,113 later acts of this folder's tests began with a mark named still, and
+// none read the key there). 249 plays differ with the key hashed and none without it, the held ways among
+// them: the module moves the mark of the key on a held tick and the hand's `hold` the rest, so each mark
+// is moved once either way, and nothing but the key differs. Held as ../../../../src/sim/enemies/frame.ts
+// words the key: on every tick of a card it is -1 or a mark laid on the first tick of the act under way.
+// `strikeBegins`, "bag.adds.push(born.id);" with "unshift(": the children of a call stood in the bag in
+// another order (1,547 of 2,209 births with a child in the list before; 312 plays differ). No rule of the
+// hand reads the order, its count and a filter alone; the state's hash does (PICK of the tests, as the
+// sixty-fourth's and the sixty-sixth's: the order they came in). Held: the order the host bore them.
+// cards.ts, the Briar Ring Call, "[AHEAD, -side, side]" with "side, side": two of the Witch's three sites
+// lay to one side of her bearing and none to the other (52 plays differ; no test read to which side a
+// site lay). Held on every bearing: one to one side by the card's angle, one on her bearing, one to the
+// other side by the same angle. Their length from her is the forty-seventh's, `summonOf` being one for all.
+// Three change nothing, each STATED by reading and by the probe (the same 832 hashes of both kinds with
+// each as without).
+// `hiddenLate`, "hid.push(l.cast)" with "unshift(": the list is read by `includes` alone, and it was empty
+// before each of the 144 pushes of this folder's tests.
+// `boxRound`, a sector's "ys.push(" with "unshift(": the list is read by its least and its most alone, as
+// the sixty-third said of its "xs.push(" (14,087 reaches).
+// `seedRidge`, the loop's "spine.push(" with "unshift(": the spine is asked whole, and any refusal ends it,
+// in whatever order, as the fifty-sixth said of "spine.push(tips[1]!)" (502 reaches).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -7946,6 +7972,93 @@ describe('the sixty-eighth sweep: a body of no cards leaves as it came (play.ts 
         expect(JSON.stringify(body), `${what}${warned ? ', at a warning' : ''}: the body after the hand's leave`).toBe(before);
         expect(body.ai['elite'], `${what}${warned ? ', at a warning' : ''}: no bag of the hand's`).toBeUndefined();
       }
+    }
+  }, LIMIT_MS);
+});
+
+// THE SIXTY-NINTH SWEEP (seed 69).
+
+describe('the sixty-ninth sweep: the key `hz` names a mark of the act under way or none (../../../../src/sim/enemies/frame.ts, CardKeys: "`hz`, the id of the first hazard of the attack under way or -1"; play.ts `beginAct`, "k.hz = -1;")', () => {
+  it.each([false, true])('a veteran %s, each card of the 32 played out: on every tick of a card the key is -1 or the number of a mark laid on the first tick of the act under way', (veteran) => {
+    let named = 0;
+    let later = 0;
+    for (const play of PLAYS) {
+      const n = num(play.heading);
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      const spot = play.rider(n);
+      bed.rider(spot.x, spot.y);
+      play.setup?.(bed, n);
+      /** The tick each mark of the body was first on the list. */
+      const laidOn = new Map<number, number>();
+      let act = '';
+      let began = -1;
+      const look = (): void => {
+        const bag = bed.bag();
+        const tick = bed.state.clock.tick;
+        for (const h of bed.hazards()) if (!laidOn.has(h.id)) laidOn.set(h.id, tick);
+        const now = bag.card < 0 ? '' : `${bag.card}:${bag.act}:${bag.cast}`;
+        if (now !== act) {
+          act = now;
+          began = tick;
+          if (bag.card >= 0 && bag.act > 0) later += 1;
+        }
+        const hz = bed.keys().hz;
+        if (bag.card < 0 || hz === -1) return;
+        named += 1;
+        expect(laidOn.get(hz), `${play.heading}: the key names mark ${hz} on tick ${tick}, in act ${bag.act} begun on tick ${began}: the tick that mark was laid on`).toBe(began);
+      };
+      const at = start(bed, play.heading);
+      look();
+      runOut(bed, at, look);
+    }
+    expect(named, 'ticks the key named a mark').toBeGreaterThan(0);
+    expect(later, 'acts after a card\'s first').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-ninth sweep: the children a call bore stand in the bag in the order they were born (play.ts `EliteBag.adds`; `strikeBegins`, "bag.adds.push(born.id);"; no rule of the hand reads the order, the state does: a list of numbers is hashed in its order, ../../../../src/sim/contract/hash.ts `walk`; PICK of the tests, as the sixty-fourth\'s and the sixty-sixth\'s: the order they came in)', () => {
+  it.each([false, true])('a veteran %s, each card that summons, played out: the bag\'s list is the children\'s numbers in the order the host bore them, on every tick from the birth on', (veteran) => {
+    let rode = 0;
+    let most = 0;
+    for (const play of PLAYS) {
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      if (!cardOf(bed, play.heading).summon) continue;
+      const n = num(play.heading);
+      const rider = play.rider(n);
+      bed.rider(rider.x, rider.y);
+      play.setup?.(bed, n);
+      const look = (): void => {
+        expect(bed.bag().adds, `${play.heading}: the children in the bag (tick ${bed.state.clock.tick})`).toEqual(bed.children.map((c) => c.id));
+      };
+      const at = start(bed, play.heading);
+      look();
+      runOut(bed, at, look);
+      expect(bed.children.length, `${play.heading}: children born`).toBeGreaterThan(0);
+      most = Math.max(most, bed.children.length);
+      rode += 1;
+    }
+    expect(rode, 'cards that summon').toBeGreaterThan(0);
+    expect(most, 'the most born of one call').toBeGreaterThan(1);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-ninth sweep: the Witch\'s three sites, one on her bearing and one to each side of it (ENEMIES-elites.md l.151, "candidate spots 0.95 L ahead of her bramble skirt (centre, 50 degrees left, 50 degrees right; ..."; cards.ts, the Briar Ring Call\'s `summonCard`; their length from her is the forty-seventh\'s clause, `summonOf` being one for every call)', () => {
+  const CALL = 'Briar Ring Call, Elder Briar Witch';
+  const WAYS: [string, Vec][] = [['down the ground\'s x', { x: 1, y: 0 }], ...BEARINGS];
+  it.each([false, true])('a veteran %s: the sites\' bearings off her own are the card\'s angle to one side, none, and the same angle to the other, on every bearing', (veteran) => {
+    const n = num(CALL);
+    const bed = makeEliteBed(eliteOf(CALL), false, veteran);
+    const summon = cardOf(bed, CALL).summon;
+    expect(summon, 'the card holds a summon').not.toBeNull();
+    const side = (n('spot_deg') * Math.PI) / 180;
+    expect(side, 'the card\'s angle').toBeGreaterThan(0);
+    const o = off(n('spot_L'));
+    for (const [name, u] of WAYS) {
+      const lock = lockOf(o, { x: o.x + u.x * n('range_L'), y: o.y + u.y * n('range_L') });
+      // Each site's bearing off her own, signed: the cross and the dot of the two.
+      const turns = summon!.spots(lock).map((p) => ({ x: p.x - o.x, y: p.y - o.y })).map((s) => Math.atan2(lock.ux * s.y - lock.uy * s.x, lock.ux * s.x + lock.uy * s.y)).sort((a, b) => a - b);
+      // In shares of the card's angle, to NEAR places; the sum with nought makes a plain zero of either zero.
+      expect(turns.map((t) => Number((t / side).toFixed(NEAR)) + 0), `the rider ${name}: the three bearings, in shares of the card's angle`).toEqual([-1, 0, 1]);
     }
   }, LIMIT_MS);
 });
