@@ -86,6 +86,10 @@ export const COVER = { fullScreen: 'fullScreen', background: 'background' } as c
 /** One tick of a rate: a unit, not a number of the game. */
 const ONE_TICK = 1;
 
+/** The place of the first take of a cue among those handed, and the step to the take after one: counts, not numbers of the game. */
+const FIRST_TAKE = 0;
+const NEXT_TAKE = 1;
+
 /** A voice of a cue played once that sounds, as the budget counts it. */
 interface Shot {
   cue: string;
@@ -102,7 +106,10 @@ interface Buses {
 
 export class SoundEngine {
   private buses: Buses | null = null;
-  private readonly buffers = new Map<string, unknown>();
+  /** The takes of each cue, each a decoded buffer, in the order they were handed (game-plan/SOUND.md l.135). */
+  private readonly buffers = new Map<string, unknown[]>();
+  /** The place among its takes of the take each cue's last voice played. */
+  private readonly played = new Map<string, number>();
   private readonly covers = new Set<string>();
   private readonly loops = new Loops<Stoppable>();
   /** The voices that sound of each cue played once that a moment can cut short (src/sound/cuts.ts), oldest first. */
@@ -189,9 +196,15 @@ export class SoundEngine {
     if (!this.covered) this.wake();
   }
 
-  /** A decoded buffer for a cue. No file of the game holds one today. */
+  /**
+   * A decoded buffer for a cue: one take of it (game-plan/SOUND.md l.135, "A take is a different recording of the
+   * same sound, and every take is kept"). A cue is handed as many as it has takes, one a call; a buffer handed
+   * again for a cue is the take it was. No file of the game holds one today.
+   */
   hold(cue: string, buffer: unknown): void {
-    this.buffers.set(cue, buffer);
+    const takes = this.buffers.get(cue);
+    if (takes === undefined) this.buffers.set(cue, [buffer]);
+    else if (!takes.includes(buffer)) takes.push(buffer);
     // A loop asked for before it had a buffer gets its voice now.
     this.fill();
   }
@@ -202,14 +215,29 @@ export class SoundEngine {
   }
 
   /**
+   * The take a new voice of a cue plays: "the same take never plays twice in a row" (game-plan/SOUND.md l.136).
+   * It is asked only where a voice starts, so a firing that starts none moves no take on.
+   */
+  // PICK (l.136 says what never happens, not how the next take is found, and the engine reads no chance of the
+  // machine): the takes go round in the order they were handed, the first take first. A cue of one take plays
+  // it every time. To undo: the line of `at` here; a draw that leaves out the last take fits the same place.
+  private nextTake(cue: string, takes: readonly unknown[]): unknown {
+    const before = this.played.get(cue);
+    const at = before === undefined ? FIRST_TAKE : (before + NEXT_TAKE) % takes.length;
+    this.played.set(cue, at);
+    return takes[at];
+  }
+
+  /**
    * A voice for a cue, joined to its volume and started; null before the tap or with no buffer for it. A low
    * voice is started at the rate of an elite form's move (game-plan/SOUND.md l.157; src/sound/elite.ts).
    */
   private voice(cue: string, loop: boolean, low = false): SourceLike | null {
     const buses = this.buses;
-    if (!buses || !this.buffers.has(cue)) return null;
+    const takes = this.buffers.get(cue);
+    if (!buses || takes === undefined) return null;
     const source = buses.context.createBufferSource();
-    source.buffer = this.buffers.get(cue);
+    source.buffer = this.nextTake(cue, takes);
     source.loop = loop;
     if (low && source.playbackRate) source.playbackRate.value = ELITE_RATE;
     const volume = cue in musicList ? buses.music : buses.sfx;
