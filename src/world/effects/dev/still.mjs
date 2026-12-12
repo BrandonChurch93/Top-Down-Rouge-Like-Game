@@ -588,7 +588,7 @@ try {
   if (typeof a.rotcount === 'string') {
     // --rotcount 0,43500[,30]: a COUNT, not a picture: rides the window's run and writes every death of it (the rules' kill events as the page saw them:
     // the tick, the body, whether its place lay in the window on the tick the page read it), into <out>/rotcount-<window>.json. For the measure of how
-    // many splashes of the rot a crowd of the stored ride would lay at once, were every death of it a rotted one (no ride of the page carries the line).
+    // many splashes of the rot a crowd of the stored ride would lay at once, were every death of it a rotted one (no ride of the page's own rider carries the line; a ride with the Spiked Flail as starter does, assets-src/fx-rot/RECIPE.md).
     const [from, to, step = 30] = a.rotcount.split(',').map(Number);
     for (const name of names) {
       const w = await open(name);

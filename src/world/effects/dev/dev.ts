@@ -1442,7 +1442,9 @@ function reRing(): void {
 }
 
 /**
- * THE ROT AT A DEATH, STOOD IN BY THE PAGE (BUILD-47 2; no ride of the page carries the blight line's third stage):
+ * THE ROT AT A DEATH, STOOD IN BY THE PAGE (BUILD-47 2; no ride of the PAGE'S OWN rider carries the blight line's
+ * third stage. A ride of the riders' rider with the Spiked Flail as his starter does: assets-src/fx-rot/RECIPE.md,
+ * MEASURED Dec 11, 2026; for that ride the mode is 'none' below and nothing is stood in):
  * 'ground': at every death of the ride the scene is shown, for that tick, a copy of the list of shapes that holds
  * the circle the rules would lay about the fallen body (the Blightborn spread, the data's radius), so that the
  * ground look is painted where the scene paints it. 'whole': the death's burst at that place carries the word the
@@ -2112,8 +2114,10 @@ const effectsDev = {
     return out;
   },
   /**
-   * The steel line's pulse, for a still alone. No ride of the page's rider reaches the stage that lays it
-   * (work/reports/effects_painter.md, FX 14), so the page shows the scene a COPY of the state's list of shapes
+   * The steel line's pulse, for a still alone. No ride of the page's OWN rider reaches the stage that lays it
+   * (work/reports/effects_painter.md, FX 14); a ride of the riders' rider with the Greatsword as his starter does,
+   * once the Greatsword is evolved (assets-src/fx-pulse/RECIPE.md, MEASURED Dec 11, 2026), and wants none of this.
+   * Where it is asked, the page shows the scene a COPY of the state's list of shapes
    * with one more in it: the circle the rules lay (src/sim/weapons/mutation.ts l.265) at the knight, on this
    * tick and for this tick, its radius the data's (`mutation_steel_ironclad`, the second number) with no
    * growth of the mount's power. The state of the rules is not written: the scene keeps the shape on for its

@@ -1,5 +1,25 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 10:20 PM MT: fx140 MAILED (the sheet of takes, head b778ac61); the keeper told of the frost breath's four faults with their leaves; THE DEV PAGE'S TWO FALSE WORDS MENDED (comments alone). No take, nothing the game loads moved.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+A SLIP OF MINE, said here and not rewritten there: the times typed in fx140 ("10:17 PM") and in my line to the keeper ("10:19 PM") were typed before the clock was read. The clock read 10:15 PM at the push before them and 10:18 PM after both. The working minutes of fx140 (12,555) are two too many by that.
+
+SENT:
+- fx140 rev 1 to the lead with the sheet (1,336,122 B): six takes, none kept, none built; the Toad's land said; Q1 which take a missile (my pick: thorn 1, hex bolt 2, spit 1), Q2 whether the spit of Land 3 goes on with Land 2's two (my pick: yes for the cut, its build after). I wrote there that I build none until he says: that word stands, though rule 24 (4) would let my pick stand.
+- To the keeper (low): the frost breath's four faults with the two leaves of assets-src/fx-frost/proof (the lead's fx139: "the faults go on the look samples list through the keeper, each with its sheet"; the record of 8:38 PM holds no line that they were sent him before); the six takes, none kept.
+
+WHERE MY LIST STANDS (rule 24 (6), read on the keeper's page of 5:50 PM, his section 2.1 and my hundred rows): the sixteen rows that wait on nothing are each worked in this record; every picture of the look sample's list that was mine to make is made (HEAL, e-motes, TRAIL, e-smite, e-pennant, e-bolt-mark, CAP, e-hunt-renew, e-snare-bolt, e-frost, e-pulse, e-rot, e-fireball); the rest wait on the look sample (the guard: no cure before it), on Brandon, on the lead, or on another owner first (the Falcons' circling birds, the Unbroken Charge's shield, the kegs in the air). MY PICK of what to do meanwhile: what mends my own tools and cures no look.
+
+THE DEV PAGE'S FALSE WORDS (found by my own strips of 9:05 and 9:29 PM, listed there "to mend"): `src/world/effects/dev/dev.ts`, the comment over `pulseHere` and the one over `RotMode`, and `src/world/effects/dev/still.mjs` l.591 said "no ride of the page" reaches the steel pulse or carries the blight line's third stage. A ride of the riders' rider with the Greatsword, or the Spiked Flail, as his starter does (MEASURED on those strips). The three comments now say "the page's OWN rider" and name the ride that does, with its recipe. COMMENTS ALONE: no statement of code moved (8 lines in, 4 out).
+MEASURED on that tree, 10:18 to 10:20 PM (`/dev/shm/held/measure.sh`, one after another; no whole npm test): `npx tsc --noEmit` exit 0; `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts tests/tools/parts`: 87 files, 1,294 passed / 0 failed / 0 skipped, 5 expected failures; `node tools/build.mjs` exit 0. Free disk 2,745 MB before and after. src/data/MANIFEST.json not moved; no stored ride moves; ASSETS.md not moved.
+
+TAKES: 0 new since the six of 10:02 to 10:04 PM (none kept); 41 kept since Dec 3, 2026, 2:32 AM MT. Working minutes: 12,558.
+
+NEXT: the lead's word on the takes; then the cut and the build of the missiles he names, a failing test first.
+
 ## Dec 11, 2026, 10:12 PM MT: THE SHEET OF TAKES for three enemy missiles that are no quarrel (the Thorn Archer's thorn, the Elder Briar Witch's hex bolt, the Venom Toad's spit): SIX TAKES, two a missile, NONE KEPT, NONE CUT, NONE BUILT. No code of the game moved.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
