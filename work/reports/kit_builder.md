@@ -5,6 +5,22 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 168 BUILT: ROW (x) OF THE LAY TEST, THE PILL UNDER A BOSS'S BAR, IS READ AS ROW (w) IS: A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of Dec 6, 9:11 AM MT); ALL 16 CELLS HOLD AND THE ROW IS A PLAIN TEST FROM NOW ON; NO PICTURE, NO PACK, NO RULE OF THE COMPOSER (written 6:34 PM MT by the clock, Dec 11, 2026; the whole run is not yet made when this is written)
+
+WHOSE QUESTION. G3, on row (x) of the keeper's O3097 (4:41 PM MT): is (x) judged by the middle like (w)? Mine to answer by rule 24 (the test is the kit's). Named to the lead in the hand-in of KIT 167 as my next, my pick unless he says no.
+
+THE RULING IT RESTS ON (the lead, Dec 6, 2026, 9:11 AM MT, over (iii) of 6:41 AM): "line (ii) binds a plate only where the word carries a letter with a tail; capitals with no tail are held by the middle alone". Row (w) has been read so since KIT 97. Row (x) was written the same morning (KIT 72, on his row of 10:42 AM: "section.pill on the sideways phone (reader 7, short by 1): a row of yours after the ribbon") and was not: none of its four words hangs a tail (Level clear, One health for both, Guarded, a lord's phase tag), and each was asked the room of the deepest tail among the chest's names, 8 rows on the computer.
+
+RED FIRST (e304a4c71): a plain test of row (x) in `tests/world/kit/ui_kit.lay.test.ts`: every cell tells it was held by its middle, with 2 rows of the face clear over its capital and under its letters. MEASURED, the file run alone: 1 failed, 34 passed, 13 expected fail (48), 552.52 s. The output: `assets-src/ui-kit/red/KIT 168 row x, ... before the cure.txt`.
+
+THE CURE: `tests/world/kit/lay_measure.mjs`, row (x) calls `plateHolds` by the middle, as row (w) does; a tail's room there is the row's own ink (the word's tail and its mates' on the same still), so the chest's names are no cells of it. `ui_kit.lay.test.ts`: 'x' goes into `CURED` with the note that it is held by THE MEASURE and not by a rule of the composer, as (h) is; its line of today says the figures of before and of now.
+
+COUNTED by my probe with this measure (`node tests/world/kit/lay_measure.mjs --from`, on stills of this tree drawn by the stills tool; STATED until the whole run holds it): all 16 cells hold. Rows of the face clear over the capital and under the letters: the computer 3 and 6 (the face 33 rows); the iPad 8 or 9 and 10 (56 rows); the upright phone 7 and 10 (52 rows); the sideways phone 4 and 7 (46 rows); 1 to 3 apart, where 4 are allowed.
+
+WHAT IS NOT SAID BY THIS. The pill is not made higher. For a word WITH a tail it is, by the figures of before, 3 rows too low on the computer and 5 on the phone held sideways. No such word stands on it today; the day one does, its cell tells a tail's room and the plain test of (x) names it. QUESTION to the lead, with my pick: does the seventh reader's "short by 1" on the sideways phone ask more than the ruling of 9:11 AM gives? MY PICK: no, the ruling stands as written and the row is held by it.
+
+FOR G3: (x) asks no rule of him. (v) goes into `CURED` by my commit at the join that lays his head under my line, after the lay test is run on the joined tree.
+
 ## KIT 167 HANDED IN: 68001db7, MEASURED ALONE (written 6:18 PM MT by the clock, Dec 11, 2026); the mail went to the lead at 6:18 PM with the six sheets; THE MAIN IT HOLDS IS 57b00891
 
 THE HANDED SHA: `68001db753acc1f177b30411698799e9422c0489` on `agent/world-kit-lands`. This block is in a child over it (a report alone; no code). What it holds is the block under this one.
