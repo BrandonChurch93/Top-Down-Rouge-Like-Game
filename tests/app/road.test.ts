@@ -4,6 +4,7 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { BACK, PAUSE_SETTINGS } from '../../src/app/core';
+import { REASON_FORM } from '../../src/app/paused-reason';
 import { NOT_IN_RUN } from '../../src/app/roads';
 import type { Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
@@ -128,7 +129,11 @@ describe('the Settings from Pause (SCREENS-menus.md l.577, l.588: Back returns t
         for (const id of NOT_IN_RUN) {
           if (!composed(core).controls.some((c) => c.id === id)) continue;
           expect(core.act(id), `${id} over a paused run`).toBe('none');
-          expect(core.screen()).toEqual(now);
+          // The press is not taken. Where this family carries the form composed with that row's reason, the form
+          // shows (game-plan/rulings/LR508.md l.23 (h): "a tap on a dead button, or the focus on it, shows it";
+          // src/app/paused-reason.ts; the keeper's row O2852); everywhere else the screen stands.
+          const reason = `${now.moment}${REASON_FORM[id] ?? ''}`;
+          expect(core.screen()).toEqual(REASON_FORM[id] !== undefined && held.includes(`settings/${reason}`) ? { id: 'settings', moment: reason } : now);
         }
       }
       expect(fromPause, 'the Save group has a layout for a paused run').toBeGreaterThan(0);

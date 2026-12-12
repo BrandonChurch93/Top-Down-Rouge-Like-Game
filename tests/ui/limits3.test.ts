@@ -17,7 +17,10 @@ const MINE_BY_IMPORT = /from '\.\/(?:binders\/)?screens3_helpers'/;
 const MINE_BY_NAME = /^(?:paint-.+|line-break|kit_lacking|own-words|limits3)\.test\.ts$/;
 /** The first import of a file, whatever it is. */
 const FIRST_IMPORT = /^import\b[^;]*;/m;
-const TAKES_THE_LEAST = /^import '(?:\.\.?\/)+fit\/limit-files';$/;
+// The least of a test that reads the carried files, or the longer least of one that rides the real loop
+// (tests/ui/fit/limit-loop.ts): a file that takes the longer stands on no limit of vitest's own either. (Judged
+// wrongly before: tests/ui/binders/pause-fused-row.test.ts, the cards' builder's, rides the loop and takes it.)
+const TAKES_THE_LEAST = /^import '(?:\.\.?\/)+fit\/limit-(?:files|loop)';$/;
 /** A limit typed as a number behind a test's body. */
 const TYPED_LIMIT = /\}\s*,\s*[\d_]+\s*,?\s*\)\s*;/g;
 

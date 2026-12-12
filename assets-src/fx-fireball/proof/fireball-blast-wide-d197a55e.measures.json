@@ -1,0 +1,970 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "pages": {
+  "before": {
+   "commit": "06f4af1c7b26976844cc9a621813c929d2634cf6",
+   "trackedOrNewFilesChanged": 0,
+   "made": "Dec 11, 2026, 4:52 PM MT"
+  },
+  "after": {
+   "commit": "d197a55ed2f05d04f1ea42bd69ae8a362a19f331",
+   "trackedOrNewFilesChanged": 0,
+   "made": "Dec 11, 2026, 4:52 PM MT"
+  },
+  "none": {
+   "commit": "e4520e575906e4296d005a540d30f7a27c357192",
+   "trackedOrNewFilesChanged": 0,
+   "made": "Dec 11, 2026, 4:53 PM MT"
+  }
+ },
+ "made": "Dec 11, 2026, 4:51 PM MT",
+ "seed": 20261202,
+ "seenFrom": 9,
+ "allowPx": 3.0,
+ "tenth": 0.1,
+ "endStep": 0.3,
+ "ticksTheBlastHurts": 12,
+ "ticksTheSceneKeepsAShape": 6,
+ "landsAtTick": 870,
+ "lastTickOfTheRules": 881,
+ "lastTickDrawn": 887,
+ "radiusL": 1.2,
+ "frames": {
+  "fx-fireball/blast": {
+   "sheet": 7,
+   "x": 1,
+   "y": 1,
+   "w": 324,
+   "h": 327,
+   "wL": 3.289,
+   "hL": 3.315,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-fireball/original/t1_fireball.png"
+   ]
+  },
+  "fx-fireball/embers": {
+   "sheet": 7,
+   "x": 327,
+   "y": 1,
+   "w": 289,
+   "h": 306,
+   "wL": 2.9315,
+   "hL": 3.107,
+   "ax": 0.501109,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-fireball/original/t1_fireball.png"
+   ]
+  }
+ },
+ "farthestPaintOverTheCirclesRadius": {
+  "before": 1.4,
+  "after": 0.951
+ },
+ "theTickItReachesFarthest": {
+  "before": 876,
+  "after": 884
+ },
+ "largestOffsetOnTheTicksItHurtsPx": {
+  "before": [
+   -2.32,
+   1.46
+  ],
+  "after": [
+   -1.9,
+   -1.3
+  ]
+ },
+ "widestPaintBoxPx": {
+  "before": 335,
+  "after": 228
+ },
+ "theEnd": {
+  "before": {
+   "strongestTick": 875,
+   "steps": [
+    0.0483,
+    0.0533,
+    0.0861,
+    0.1443,
+    0.161,
+    0.175,
+    0.1877,
+    0.0,
+    0.0001,
+    0.0,
+    -0.0001,
+    0.0,
+    0.1442
+   ],
+   "keptTicksOverTheStrongest": [
+    0.1442,
+    0.1442,
+    0.1441,
+    0.1441,
+    0.1442,
+    0.1442
+   ]
+  },
+  "after": {
+   "strongestTick": 875,
+   "steps": [
+    0.0424,
+    0.0452,
+    0.0795,
+    0.1421,
+    0.163,
+    0.1779,
+    0.2332,
+    0.0355,
+    0.0311,
+    0.0226,
+    0.0169,
+    0.0105,
+    0.0002
+   ],
+   "keptTicksOverTheStrongest": [
+    0.1167,
+    0.0812,
+    0.0501,
+    0.0275,
+    0.0106,
+    0.0002
+   ]
+  }
+ },
+ "ticks": [
+  {
+   "tick": 868,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1428.27,
+    434.27
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 0,
+   "before": {
+    "pxNotEqualToNone": 0,
+    "pxOfPaint": 0,
+    "paintWeighed": 0
+   },
+   "after": {
+    "pxNotEqualToNone": 0,
+    "pxOfPaint": 0,
+    "paintWeighed": 0
+   }
+  },
+  {
+   "tick": 869,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1433.84,
+    438.7
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 0,
+   "before": {
+    "pxNotEqualToNone": 0,
+    "pxOfPaint": 0,
+    "paintWeighed": 0
+   },
+   "after": {
+    "pxNotEqualToNone": 0,
+    "pxOfPaint": 0,
+    "paintWeighed": 0
+   }
+  },
+  {
+   "tick": 870,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1439.36,
+    443.21
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 15906,
+   "before": {
+    "pxNotEqualToNone": 15943,
+    "pxOfPaint": 14155,
+    "paintWeighed": 2433019,
+    "paintBoxSizePx": [
+     151,
+     150
+    ],
+    "farthestPaintPx": 79.66,
+    "farthestPaintOverTheCirclesRadius": 0.622,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.36,
+     0.29
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 7294,
+    "pxOfPaint": 6490,
+    "paintWeighed": 1072610,
+    "paintBoxSizePx": [
+     102,
+     101
+    ],
+    "farthestPaintPx": 53.67,
+    "farthestPaintOverTheCirclesRadius": 0.419,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -0.86,
+     0.79
+    ]
+   }
+  },
+  {
+   "tick": 871,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1444.82,
+    447.77
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 49006,
+   "before": {
+    "pxNotEqualToNone": 49124,
+    "pxOfPaint": 43271,
+    "paintWeighed": 7449107,
+    "paintBoxSizePx": [
+     266,
+     266
+    ],
+    "farthestPaintPx": 142.08,
+    "farthestPaintOverTheCirclesRadius": 1.11,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.32,
+     0.73
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 22622,
+    "pxOfPaint": 20073,
+    "paintWeighed": 3509984,
+    "paintBoxSizePx": [
+     180,
+     180
+    ],
+    "farthestPaintPx": 95.47,
+    "farthestPaintOverTheCirclesRadius": 0.746,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.32,
+     0.73
+    ]
+   }
+  },
+  {
+   "tick": 872,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1450.23,
+    452.4
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 70805,
+   "before": {
+    "pxNotEqualToNone": 70982,
+    "pxOfPaint": 62693,
+    "paintWeighed": 10622499,
+    "paintBoxSizePx": [
+     318,
+     318
+    ],
+    "farthestPaintPx": 170.42,
+    "farthestPaintOverTheCirclesRadius": 1.331,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.73,
+     1.1
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 32396,
+    "pxOfPaint": 28779,
+    "paintWeighed": 5025775,
+    "paintBoxSizePx": [
+     215,
+     215
+    ],
+    "farthestPaintPx": 115.27,
+    "farthestPaintOverTheCirclesRadius": 0.901,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.23,
+     0.6
+    ]
+   }
+  },
+  {
+   "tick": 873,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1455.58,
+    457.09
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 77931,
+   "before": {
+    "pxNotEqualToNone": 78153,
+    "pxOfPaint": 68959,
+    "paintWeighed": 12101147,
+    "paintBoxSizePx": [
+     334,
+     334
+    ],
+    "farthestPaintPx": 178.46,
+    "farthestPaintOverTheCirclesRadius": 1.394,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -2.08,
+     1.41
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 35538,
+    "pxOfPaint": 31607,
+    "paintWeighed": 5577315,
+    "paintBoxSizePx": [
+     226,
+     226
+    ],
+    "farthestPaintPx": 120.17,
+    "farthestPaintOverTheCirclesRadius": 0.939,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.08,
+     0.41
+    ]
+   }
+  },
+  {
+   "tick": 874,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1460.89,
+    461.84
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 78722,
+   "before": {
+    "pxNotEqualToNone": 78929,
+    "pxOfPaint": 70118,
+    "paintWeighed": 12204948,
+    "paintBoxSizePx": [
+     335,
+     335
+    ],
+    "farthestPaintPx": 178.81,
+    "farthestPaintOverTheCirclesRadius": 1.397,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.89,
+     1.16
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 36230,
+    "pxOfPaint": 32371,
+    "paintWeighed": 5631741,
+    "paintBoxSizePx": [
+     226,
+     226
+    ],
+    "farthestPaintPx": 121.03,
+    "farthestPaintOverTheCirclesRadius": 0.946,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.39,
+     0.66
+    ]
+   }
+  },
+  {
+   "tick": 875,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1466.13,
+    466.66
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 79128,
+   "before": {
+    "pxNotEqualToNone": 79269,
+    "pxOfPaint": 70714,
+    "paintWeighed": 12299471,
+    "paintBoxSizePx": [
+     335,
+     335
+    ],
+    "farthestPaintPx": 179.07,
+    "farthestPaintOverTheCirclesRadius": 1.399,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -2.13,
+     1.34
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 36659,
+    "pxOfPaint": 32820,
+    "paintWeighed": 5713928,
+    "paintBoxSizePx": [
+     227,
+     226
+    ],
+    "farthestPaintPx": 120.38,
+    "farthestPaintOverTheCirclesRadius": 0.94,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.13,
+     0.84
+    ]
+   }
+  },
+  {
+   "tick": 876,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1471.32,
+    471.54
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 79278,
+   "before": {
+    "pxNotEqualToNone": 79333,
+    "pxOfPaint": 70497,
+    "paintWeighed": 11705007,
+    "paintBoxSizePx": [
+     335,
+     335
+    ],
+    "farthestPaintPx": 179.26,
+    "farthestPaintOverTheCirclesRadius": 1.4,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -2.32,
+     1.46
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 36878,
+    "pxOfPaint": 32913,
+    "paintWeighed": 5471702,
+    "paintBoxSizePx": [
+     227,
+     226
+    ],
+    "farthestPaintPx": 120.57,
+    "farthestPaintOverTheCirclesRadius": 0.942,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.32,
+     0.96
+    ]
+   }
+  },
+  {
+   "tick": 877,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1476.45,
+    476.47
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 79274,
+   "before": {
+    "pxNotEqualToNone": 79314,
+    "pxOfPaint": 70131,
+    "paintWeighed": 11049992,
+    "paintBoxSizePx": [
+     335,
+     335
+    ],
+    "farthestPaintPx": 178.46,
+    "farthestPaintOverTheCirclesRadius": 1.394,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.45,
+     1.53
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 37032,
+    "pxOfPaint": 32938,
+    "paintWeighed": 5213414,
+    "paintBoxSizePx": [
+     227,
+     226
+    ],
+    "farthestPaintPx": 120.68,
+    "farthestPaintOverTheCirclesRadius": 0.943,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.45,
+     1.03
+    ]
+   }
+  },
+  {
+   "tick": 878,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1481.52,
+    481.47
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 79217,
+   "before": {
+    "pxNotEqualToNone": 79246,
+    "pxOfPaint": 69707,
+    "paintWeighed": 9990475,
+    "paintBoxSizePx": [
+     334,
+     334
+    ],
+    "farthestPaintPx": 178.49,
+    "farthestPaintOverTheCirclesRadius": 1.394,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -2.02,
+     1.03
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 37149,
+    "pxOfPaint": 32907,
+    "paintWeighed": 4758969,
+    "paintBoxSizePx": [
+     226,
+     227
+    ],
+    "farthestPaintPx": 120.71,
+    "farthestPaintOverTheCirclesRadius": 0.943,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.02,
+     0.53
+    ]
+   }
+  },
+  {
+   "tick": 879,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1486.54,
+    486.52
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 78867,
+   "before": {
+    "pxNotEqualToNone": 78902,
+    "pxOfPaint": 68531,
+    "paintWeighed": 8215972,
+    "paintBoxSizePx": [
+     334,
+     334
+    ],
+    "farthestPaintPx": 178.44,
+    "farthestPaintOverTheCirclesRadius": 1.394,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -2.04,
+     0.98
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 37076,
+    "pxOfPaint": 32481,
+    "paintWeighed": 3946906,
+    "paintBoxSizePx": [
+     226,
+     227
+    ],
+    "farthestPaintPx": 120.67,
+    "farthestPaintOverTheCirclesRadius": 0.943,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.04,
+     0.48
+    ]
+   }
+  },
+  {
+   "tick": 880,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1491.5,
+    491.63
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 78240,
+   "before": {
+    "pxNotEqualToNone": 78318,
+    "pxOfPaint": 66755,
+    "paintWeighed": 6235180,
+    "paintBoxSizePx": [
+     334,
+     333
+    ],
+    "farthestPaintPx": 178.33,
+    "farthestPaintOverTheCirclesRadius": 1.393,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -2.0,
+     1.37
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 36943,
+    "pxOfPaint": 31852,
+    "paintWeighed": 3015805,
+    "paintBoxSizePx": [
+     227,
+     227
+    ],
+    "farthestPaintPx": 120.55,
+    "farthestPaintOverTheCirclesRadius": 0.942,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.5,
+     -0.63
+    ]
+   }
+  },
+  {
+   "tick": 881,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1496.4,
+    496.8
+   ],
+   "radiusPx": 128.0,
+   "endAt": null,
+   "keptUntil": null,
+   "pxBeforeNotAfter": 76513,
+   "before": {
+    "pxNotEqualToNone": 76722,
+    "pxOfPaint": 63502,
+    "paintWeighed": 4082859,
+    "paintBoxSizePx": [
+     332,
+     332
+    ],
+    "farthestPaintPx": 178.13,
+    "farthestPaintOverTheCirclesRadius": 1.392,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.9,
+     1.7
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 36383,
+    "pxOfPaint": 30550,
+    "paintWeighed": 1999307,
+    "paintBoxSizePx": [
+     228,
+     226
+    ],
+    "farthestPaintPx": 121.34,
+    "farthestPaintOverTheCirclesRadius": 0.948,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -1.9,
+     -1.3
+    ]
+   }
+  },
+  {
+   "tick": 882,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1501.23,
+    502.02
+   ],
+   "radiusPx": 128.0,
+   "endAt": 881,
+   "keptUntil": 887,
+   "pxBeforeNotAfter": 51790,
+   "before": {
+    "pxNotEqualToNone": 40692,
+    "pxOfPaint": 24867,
+    "paintWeighed": 1773636,
+    "paintBoxSizePx": [
+     321,
+     324
+    ],
+    "farthestPaintPx": 173.28,
+    "farthestPaintOverTheCirclesRadius": 1.354,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -0.23,
+     -1.52
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 19436,
+    "pxOfPaint": 11373,
+    "paintWeighed": 667054,
+    "paintBoxSizePx": [
+     227,
+     228
+    ],
+    "farthestPaintPx": 121.62,
+    "farthestPaintOverTheCirclesRadius": 0.95,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -0.23,
+     -1.52
+    ]
+   }
+  },
+  {
+   "tick": 883,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1506.01,
+    507.3
+   ],
+   "radiusPx": 128.0,
+   "endAt": 881,
+   "keptUntil": 887,
+   "pxBeforeNotAfter": 51337,
+   "before": {
+    "pxNotEqualToNone": 40694,
+    "pxOfPaint": 24872,
+    "paintWeighed": 1773200,
+    "paintBoxSizePx": [
+     325,
+     323
+    ],
+    "farthestPaintPx": 172.9,
+    "farthestPaintOverTheCirclesRadius": 1.351,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -2.01,
+     -1.3
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 18566,
+    "pxOfPaint": 10143,
+    "paintWeighed": 464146,
+    "paintBoxSizePx": [
+     225,
+     227
+    ],
+    "farthestPaintPx": 121.23,
+    "farthestPaintOverTheCirclesRadius": 0.947,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -0.01,
+     -1.3
+    ]
+   }
+  },
+  {
+   "tick": 884,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1510.72,
+    512.64
+   ],
+   "radiusPx": 128.0,
+   "endAt": 881,
+   "keptUntil": 887,
+   "pxBeforeNotAfter": 50481,
+   "before": {
+    "pxNotEqualToNone": 40660,
+    "pxOfPaint": 24881,
+    "paintWeighed": 1772004,
+    "paintBoxSizePx": [
+     322,
+     323
+    ],
+    "farthestPaintPx": 173.34,
+    "farthestPaintOverTheCirclesRadius": 1.354,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -0.22,
+     -1.64
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 17151,
+    "pxOfPaint": 8430,
+    "paintWeighed": 286350,
+    "paintBoxSizePx": [
+     225,
+     228
+    ],
+    "farthestPaintPx": 121.67,
+    "farthestPaintOverTheCirclesRadius": 0.951,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     0.28,
+     -1.14
+    ]
+   }
+  },
+  {
+   "tick": 885,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1515.37,
+    518.03
+   ],
+   "radiusPx": 128.0,
+   "endAt": 881,
+   "keptUntil": 887,
+   "pxBeforeNotAfter": 49376,
+   "before": {
+    "pxNotEqualToNone": 40674,
+    "pxOfPaint": 24959,
+    "paintWeighed": 1771992,
+    "paintBoxSizePx": [
+     322,
+     324
+    ],
+    "farthestPaintPx": 173.19,
+    "farthestPaintOverTheCirclesRadius": 1.353,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     0.13,
+     -1.53
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 15158,
+    "pxOfPaint": 5651,
+    "paintWeighed": 157315,
+    "paintBoxSizePx": [
+     224,
+     225
+    ],
+    "farthestPaintPx": 120.79,
+    "farthestPaintOverTheCirclesRadius": 0.944,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     0.13,
+     -2.03
+    ]
+   }
+  },
+  {
+   "tick": 886,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1519.96,
+    523.48
+   ],
+   "radiusPx": 128.0,
+   "endAt": 881,
+   "keptUntil": 887,
+   "pxBeforeNotAfter": 47491,
+   "before": {
+    "pxNotEqualToNone": 40688,
+    "pxOfPaint": 25063,
+    "paintWeighed": 1773263,
+    "paintBoxSizePx": [
+     322,
+     323
+    ],
+    "farthestPaintPx": 173.06,
+    "farthestPaintOverTheCirclesRadius": 1.352,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     -0.46,
+     -1.48
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 11717,
+    "pxOfPaint": 0,
+    "paintWeighed": 60802
+   }
+  },
+  {
+   "tick": 887,
+   "theSceneListsTheCircle": true,
+   "circlePx": [
+    1524.49,
+    528.97
+   ],
+   "radiusPx": 128.0,
+   "endAt": 881,
+   "keptUntil": 887,
+   "pxBeforeNotAfter": 41377,
+   "before": {
+    "pxNotEqualToNone": 40707,
+    "pxOfPaint": 25056,
+    "paintWeighed": 1773167,
+    "paintBoxSizePx": [
+     322,
+     323
+    ],
+    "farthestPaintPx": 173.07,
+    "farthestPaintOverTheCirclesRadius": 1.352,
+    "middleOfThePaintsBoxOffTheCirclesPlacePx": [
+     0.01,
+     -1.97
+    ]
+   },
+   "after": {
+    "pxNotEqualToNone": 946,
+    "pxOfPaint": 0,
+    "paintWeighed": 1057
+   }
+  },
+  {
+   "tick": 888,
+   "theSceneListsTheCircle": false,
+   "circlePx": [
+    1524.49,
+    528.97
+   ],
+   "radiusPx": 128.0,
+   "endAt": 881,
+   "keptUntil": 887,
+   "pxBeforeNotAfter": 0,
+   "before": {
+    "pxNotEqualToNone": 0,
+    "pxOfPaint": 0,
+    "paintWeighed": 0
+   },
+   "after": {
+    "pxNotEqualToNone": 0,
+    "pxOfPaint": 0,
+    "paintWeighed": 0
+   }
+  },
+  {
+   "tick": 889,
+   "theSceneListsTheCircle": false,
+   "circlePx": [
+    1524.49,
+    528.97
+   ],
+   "radiusPx": 128.0,
+   "endAt": 881,
+   "keptUntil": 887,
+   "pxBeforeNotAfter": 0,
+   "before": {
+    "pxNotEqualToNone": 0,
+    "pxOfPaint": 0,
+    "paintWeighed": 0
+   },
+   "after": {
+    "pxNotEqualToNone": 0,
+    "pxOfPaint": 0,
+    "paintWeighed": 0
+   }
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Fireballs blast within a tenth of the circle that hurts and its ring thinning to nothing, every tick, before and after, level 1, the computer, the pages of 06f4af1c and d197a55e - main c8fa7029 - 4614x2495.jpg",
+  "bytes": 2822326
+ },
+ "faults": "AFTER. ONE THING READS AS ANOTHER, or DOES NOT MATCH what the weapon was: the fire now reads as a smaller blast than before; its bright middle fills about two thirds of the circle that hurts, and a body at the rim of the circle is hurt where only thin flame or the ring is seen (ticks 876 to 881, the two bodies at the lower rim). That is the price of the line ruled (the farthest paint a player sees, not the strong paint, ends at the circle); my pick stands with the ruling and the trade is named for the lead and for Brandons eye. EMPTY: on the first two ticks the flame is a small ball in a large circle (0.42 and 0.75 of it). FLICKER OR POP: none seen at the end now; the ring is all but gone two ticks before the scene lets the circle go. MOTION THAT STUTTERS OR FLOATS: UNKNOWN on stills; the flame is one picture at one turn through its whole life, grown and thinned, and may read at speed as a stamp that swells. NOT MINE, seen on both pages: a hit body is all white under the fire on the first ticks (the white of a hit waits on Brandon); the number of the hit and the spray of the deaths lie over the flame (the order of the layers is the scenes); grey dust at the feet of the dying. BEFORE, for the record: fire seen to 1.40 times the circle, where nothing is hurt; the ring standing six ticks and gone in one step."
+}

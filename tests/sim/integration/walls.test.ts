@@ -4,9 +4,8 @@
 //     (Solid of types.ts): no fault; and four walls that are wrong, each named a fault;
 //  2. every level of the first land on the real field: an Open Field has no bounds and no wall; a walled
 //     level whose field lays walls has them on its bounds' faces, each edge covered whole, an open way none.
-// OWED (the field's rev, B's, ordered by the lead to land with the enemies' rules in one trial): on the main
-// this was written on, the field lays NO wall. Until it does, row 2 names the walled levels as owed and
-// holds only that they are owed ALL together (walls on one map and not on the other is a fault at once).
+// THE OWED LIST IS CLOSED (Dec 11, 2026): the field's rev has landed and lays walls on every walled level of
+// the first land. A walled level with no wall is a fault here.
 // No number of the game is typed: every length is a setting or is read from the state.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -132,9 +131,14 @@ describe("the walls' seam: the real field, every level of the first land", () =>
     }
     expect(open.length).toBeGreaterThan(0);
     expect(walled.length).toBeGreaterThan(0);
-    // Owed all together or not at all: walls on one map and none on another is a fault of the field's rev.
-    expect(owed.length === 0 || owed.length === walled.length, `walls laid on ${walled.length - owed.length} of ${walled.length} walled levels: owed ${owed.join(', ')}`).toBe(true);
-    console.log(`WALLS: open ${open.join(' ')} | walled ${walled.join(' ')} | no wall laid yet (OWED, the field's rev): ${owed.length === 0 ? 'none' : owed.join(' ')}`);
+    console.log(`WALLS: open ${open.join(' ')} | walled ${walled.join(' ')} | no wall laid: ${owed.length === 0 ? 'none' : owed.join(' ')}`);
+  });
+
+  it('the owed list is closed: a walled level with no wall is a fault', () => {
+    // Read after the clause above, which fills the lists from the real field of each level. The field's rev
+    // has landed (Dec 11, 2026: walls on every walled level of the first land), so none is owed any more.
+    expect(walled.length).toBeGreaterThan(0);
+    expect(owed, 'walled levels on which the field lays no wall').toEqual([]);
   });
 
   it('the row is no empty word: over the real state of each walled level, walls made on its own bounds have no fault, and one wall the less is a fault', () => {
@@ -154,6 +158,4 @@ describe("the walls' seam: the real field, every level of the first land", () =>
       expect(wallFaults({ bounds: b, near: withWalls(made.filter((_, i) => i !== made.length / 2)), step: BODY, span, mid: state.rider.pos, samples: SAMPLES }).length, id).toBeGreaterThan(0);
     }
   });
-
-  it.todo("when the field's rev has landed: a walled level with no wall is a fault here (the owed list is closed)");
 });

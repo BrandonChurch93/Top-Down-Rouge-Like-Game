@@ -31,6 +31,12 @@
 // trouble, the list's parts stand in the boxes, with the lines, of that composed moment, and the list (which
 // keeps its own box: no banner stands over it) moves by that moment's height of rows where it is over its own:
 // the word is never laid in a box composed for a shorter one.
+// SET RIGHT with the second screens' helper's forms (Dec 11, 2026): the build now carries forms that hold the
+// trouble's word beside the line of no ride and beside Export's tip, so "the moment whose list says the banner's
+// word" is no longer one; the composed moment is asked of his call for a ride kept under the banner, and the
+// plain files are named by the row's own file (the core now shows a page with no ride kept the form of that way,
+// which is not the plain group). On his 30a866cf alone the two clauses failed by that count (4 forms for the
+// storage, 2 for the other tab, where 1 was asked), MEASURED on the joined tree before the core's call was laid.
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -46,6 +52,7 @@ import { saveForm } from '../../src/ui/binders/g2/save-forms';
 import { bind, screens, viewOf } from '../../src/ui/binders/settings';
 import type { SettingsView } from '../../src/ui/binders/settings';
 import { freshRunUi } from '../../src/ui/flow';
+import { PLAIN_MOMENT, SCOPE_MOMENT } from '../../src/ui/save-status-row';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { words } from '../../src/ui/words';
 import { carried } from '../ui/binders/g2-kit';
@@ -69,6 +76,8 @@ const TROUBLE: Readonly<Record<Exclude<SaveStatus, 'saved'>, string>> = {
   cannotSave: words('menu.save.cannot_save'),
   elsewhere: words('menu.save.other_tab'),
 };
+/** The plain Save group and its forms that say where a page keeps its save, as the row's own file names them. */
+const PLAIN_MOMENTS: readonly string[] = [PLAIN_MOMENT, ...Object.values(SCOPE_MOMENT)];
 /** The made wallets, the test's own (tests/app/save/tabs.test.ts has the same). */
 const STORED = 1;
 const BEYOND = 2;
@@ -150,22 +159,21 @@ describe("the Settings' Save status row holds its line (O2771): told a trouble, 
   };
 
   for (const status of Object.keys(TROUBLE) as (keyof typeof TROUBLE)[]) {
-    it(`a page that stands "${status}": in every file of the plain Save group the list's parts stand as composed for "${TROUBLE[status]}"`, async () => {
+    it(`a page that stands "${status}": in every file of the plain Save group the list's parts stand as composed for "${TROUBLE[status]}"`, () => {
       const banner = bannerOf(status)!;
       const key = SAYS[banner]!;
       expect(words(key)).toBe(TROUBLE[status]);
-      // The plain moment: the one the core shows a page that saves, on the Save group.
-      const core = await page('saved', WINDOWS[0]!);
-      said(core);
-      const plain = FILES.filter((c) => c.moment === core.screen().moment);
+      // The plain moments: the plain group, and the form of it that says where a page keeps its save (the row's
+      // own file names both; the core shows the second to a page that saves with a ride kept).
+      const plain = FILES.filter((c) => PLAIN_MOMENTS.includes(c.moment));
       expect(plain.length).toBeGreaterThan(0);
+      for (const moment of PLAIN_MOMENTS) expect(plain.some((c) => c.moment === moment), moment).toBe(true);
       let taller = 0;
       for (const of of plain) {
-        // The moment composed for the trouble (floor reader 6's hunk of 40da474626d2bea53f8d6856db9b06dfb8fe856c,
-        // copied with his yes of Dec 11, 2026, 7:42 AM MT): the one the second screens' helper's call names for a
-        // ride kept under this banner, among the moments of this family (src/ui/binders/g2/save-forms.ts). The
-        // forms that hold the line of no ride or the tip beside the banner say the trouble's word too, and are
-        // not the plain group's: the core opens each for its own way (his tests/app/save-form-call.test.ts, on that head).
+        // The moment composed for the trouble: the one the second screens' helper's call names for a ride kept
+        // under this banner, among the moments of this family (src/ui/binders/g2/save-forms.ts). The forms that
+        // hold the line of no ride or the tip beside the banner say the trouble's word too, and are not the plain
+        // group's: the core opens each for its own way (tests/app/save-form-call.test.ts).
         const held = FILES.filter((c) => c.family === of.family && c.size === of.size).map((c) => c.moment);
         const named = saveForm({ kept: true, trouble: banner, copied: false }, held);
         expect(named, `${of.name}: a form composed for the trouble`).not.toBeNull();

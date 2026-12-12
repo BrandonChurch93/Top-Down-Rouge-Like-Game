@@ -200,20 +200,25 @@ describe('Cracked Step Plates: what the ends leave (LA6 l.29; LR34; ENEMIES-boss
     expect(plates(f).broke).toBe(false);
   });
 
-  it('a Rise again leaves no lane, no word of a shatter and no flash; a crack that burned is spent and cools from that tick', () => {
+  // TURNED by the bosses' builder (J 159) on the lead's ruling of Dec 11, 2026, 2:14 PM MT (the keeper's row
+  // O3173; ENEMIES-bosses.md l.196, LR34): the burning cracks STAY at a Rise again, each with the hot time
+  // and the cooling it had. This test held the rule before it (the crack spent, cooling from that tick).
+  it('a Rise again leaves no lane, no word of a shatter and no flash; the burning cracks STAY, each with its hot time and its cooling (row O3173)', () => {
     const { f, cooled, burning } = shattered();
     const hazard = f.state.hazards.find((h) => h.id === burning.hazard)!;
     expect(hazard.phase).toBe('live');
-    const tick = f.state.clock.tick;
+    const { hazard: id, hotUntil, cooledAt } = burning;
+    expect(f.state.clock.tick).toBeLessThan(hotUntil);
     S.rose!(f.state, f.ctx, f.state.boss!, bossBody(f));
     expect(plates(f).lane).toBeNull();
     expect(plates(f).broke).toBe(false);
     expect(cooled.flash).toBe(false);
     expect(burning.flash).toBe(false);
-    expect(hazard.phase).toBe('spent');
-    expect(burning.hazard).toBeLessThan(0);
-    expect(burning.hotUntil).toBe(tick);
-    expect(burning.cooledAt).toBe(tick + T(f, 'behemoth.plate_cool_s'));
+    expect(hazard.phase).toBe('live');
+    expect(burning.hazard).toBe(id);
+    expect(burning.hotUntil).toBe(hotUntil);
+    expect(burning.cooledAt).toBe(cooledAt);
+    expect(burning.cooledAt).toBe(hotUntil + T(f, 'behemoth.plate_cool_s'));
     expect(plates(f).cracks).toEqual([cooled, burning]);
   });
 

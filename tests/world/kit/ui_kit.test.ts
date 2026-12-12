@@ -594,8 +594,10 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // KIT 122: the Title's rider is the knight painter's picture, its `take` his own in his folder (OF_A_HAND; ui_kit.rider.test.ts); the cut of the approved KN1-1 it was is bound no more.
     // KIT 134: the paintings of the lands the menus' pack does not hold are one more each, the pieces of the folder `lands/`, each a reduced copy of the approved key picture of its land; the `take` of each is that picture's byte copy (ui_kit.lands.test.ts). Read from the binds, not typed.
     const LANDS = taken.filter(([, b]) => b.piece!.startsWith('lands/')).map(([name]) => name);
-    const PICKED = [...CUT, ...PORTRAITS, ...STATUS, ...OF_PICKED, ...LANDS];
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...BARE, ...HANDS, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS, ...LANDS].sort());
+    // KIT 164: the Title's painted lettering is one more a family, the pieces of the folder `lettering/`, each the giants' painter's cut byte for byte; the `take` of each is his picked take's byte copy (ui_kit.lettering.test.ts). Read from the binds, not typed.
+    const LETTERING = taken.filter(([, b]) => b.piece!.startsWith('lettering/')).map(([name]) => name);
+    const PICKED = [...CUT, ...PORTRAITS, ...STATUS, ...OF_PICKED, ...LANDS, ...LETTERING];
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...BARE, ...HANDS, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS, ...LANDS, ...LETTERING].sort());
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {

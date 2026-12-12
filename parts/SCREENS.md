@@ -4,12 +4,12 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 5511 carried files, 203801 pieces listed, 203801 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 5556 carried files, 205720 pieces listed, 205720 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
 | hud | 48 | 2616 of 2616 | 0 | 0 | every listed piece painted | - |
-| teach_captions | 99 | 4618 of 4618 | 0 | 0 | every listed piece painted | - |
+| teach_captions | 117 | 5272 of 5272 | 0 | 0 | every listed piece painted | - |
 | found_banner | 12 | 414 of 414 | 0 | 0 | every listed piece painted | - |
 | land_rules | 84 | 4494 of 4494 | 0 | 0 | every listed piece painted | - |
 | boss_warning | 24 | 780 of 780 | 0 | 0 | every listed piece painted | - |
@@ -20,7 +20,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | evolve_fuse_choice | 48 | 1975 of 1975 | 0 | 0 | every listed piece painted | - |
 | evolution | 48 | 3021 of 3021 | 0 | 0 | every listed piece painted | - |
 | fusion | 48 | 3566 of 3566 | 0 | 0 | every listed piece painted | - |
-| pause | 144 | 5375 of 5375 | 0 | 0 | every listed piece painted | - |
+| pause | 168 | 6572 of 6572 | 0 | 0 | every listed piece painted | - |
 | leave_prompt | 36 | 1984 of 1984 | 0 | 0 | every listed piece painted | - |
 | end_run_confirm | 36 | 1952 of 1952 | 0 | 0 | every listed piece painted | - |
 | restart_confirm | 36 | 1961 of 1961 | 0 | 0 | every listed piece painted | - |
@@ -33,7 +33,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | main_menu | 1020 | 27590 of 27590 | 0 | 0 | every listed piece painted | - |
 | resume_panel | 66 | 6256 of 6256 | 0 | 0 | every listed piece painted | - |
 | abandon_confirm | 36 | 3703 of 3703 | 0 | 0 | every listed piece painted | - |
-| settings | 356 | 10196 of 10196 | 0 | 0 | every listed piece painted | - |
+| settings | 359 | 10264 of 10264 | 0 | 0 | every listed piece painted | - |
 | remap_keys | 156 | 4237 of 4237 | 0 | 0 | every listed piece painted | - |
 | import_save | 72 | 2205 of 2205 | 0 | 0 | every listed piece painted | - |
 | delete_save | 24 | 660 of 660 | 0 | 0 | every listed piece painted | - |

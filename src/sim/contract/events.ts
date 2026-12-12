@@ -157,6 +157,19 @@ export type SimEventBody =
   | { type: 'levelEarned'; level: number }
   | { type: 'handOpened'; handNo: number; cards: HandCard[] }
   | { type: 'toolUsed'; tool: Tool; handNo: number; position: number | null }
+  /**
+   * O3218 (exact-rules C3, GAME-PLAN-exact-rules.md l.37: "Validate after each committed change and just before
+   * that hand opens. If no longer legal, release and refund the charge, show why, and draw normally"): the
+   * cards let a carried Hold go because its item is no longer a legal pick. `item` is the item let go;
+   * `charges` the Hold charges left once the one came back (state.charges.hold as the cards leave it). Sent
+   * by the cards, once for each such release, in the tick the reserve is taken off; the showing of why is
+   * its reader's. A reserve the player takes as his pick now is no such release, and handPicked tells it.
+   * PICK (the cards' builder's ask of Dec 11, 2026, 7:51 PM MT, on the lead's order cch210 as he gives it; the
+   * plan names the showing and no word for it): one event more and no state, so the word alone moves no
+   * hash. To undo: this row, its name in EVENT_TYPES, the sound's row of it (tests/sound/events.ts), the
+   * cards' sending. None is sent until the cards send it.
+   */
+  | { type: 'holdReleased'; item: DataId; charges: number }
   | { type: 'handPicked'; handNo: number; position: number; card: HandCard }
   | { type: 'handSkipped'; handNo: number; xp: number }
   | { type: 'chestDropped'; id: number; source: ChestSource; pos: Vec }
@@ -341,6 +354,8 @@ export const EVENT_TYPES = [
   'eventNotHeld',
   // T49: a raised barrier was taken off.
   'barrierEnded',
+  // O3218: a carried Hold was let go, its item no longer a legal pick.
+  'holdReleased',
 ] as const satisfies readonly SimEvent['type'][];
 
 /**

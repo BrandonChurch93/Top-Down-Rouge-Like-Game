@@ -136,6 +136,32 @@ export interface PlayerOptions {
 }
 
 /**
+ * The player's NUMBERS that reach the rules, beside his two switches and in the same places: RunStart.options
+ * at the start of a ride, the input `options` at a change inside one, State.options between (fault 46, row
+ * O3146; the lead's ct102 of Dec 11, 2026, 10:27 AM MT), so that a replay holds them. A key that is absent
+ * means the data's start value: see `optionNumber` of state.ts, the one reader.
+ * - `cardInputDelayS`: Card input delay, in seconds (game-plan/GAME-PLAN-settings.md l.58: values 0.00,
+ *   0.20, 0.35, 0.50, start 0.35, saved with the account; exact rules B5; LR91): the guard after a hand
+ *   opens, rerolls or refills before a commit is taken. The data's start value is `card_input_delay_s`.
+ * WHAT IS HELD: a number that is finite and not below 0, as it came. A number that is not finite or is
+ * below 0 is never held and reads as not given (`optionsGiven` of state.ts).
+ * PICK (the lead left it to me: "what a number outside the plans four values does is your pick"): the rules
+ * hold no list of the row's values, which live with the screen (src/ui/settings-rows), so a number the row
+ * does not name is taken as given where it is finite and not below 0; no bound above. To undo: hand the
+ * row's values to the rules as data and let `optionsGiven` keep none beside them.
+ * WHY A TYPE OF ITS OWN, a PICK: the app writes `Required<PlayerOptions>` for the two switches it always
+ * sends (src/app/core.ts, `optionsNow`); a third key of PlayerOptions would ask a number of that line before
+ * its owner gives one. The numbers ride in the same bag by `PlayerGiven`. To undo: fold the key into
+ * PlayerOptions once the app sends it.
+ */
+export interface PlayerNumbers {
+  cardInputDelayS?: number;
+}
+
+/** All of the player's that reaches the rules, in one bag: his switches and his numbers. */
+export type PlayerGiven = PlayerOptions & PlayerNumbers;
+
+/**
  * The start of a run (map 3.3, ruling O7): all of the save that the rules read. With the seed, the cap row and
  * the logged inputs it is the whole run.
  */
@@ -187,10 +213,10 @@ export interface RunStart {
    */
   keptAlive?: boolean;
   /**
-   * The player's options as they stand when the run starts. Absent, or a key absent: the data's default. A
-   * later change arrives as the input `options`.
+   * The player's options as they stand when the run starts, his switches and his numbers (PlayerGiven).
+   * Absent, or a key absent: the data's default. A later change arrives as the input `options`.
    */
-  options?: PlayerOptions;
+  options?: PlayerGiven;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -2402,9 +2428,10 @@ export interface State {
   /**
    * The player's options as the player gave them: from RunStart.options, then from each input `options`.
    * It holds a key only for what was given; no module reads it bare: `optionOn(state, data, name)` of
-   * state.ts answers with the data's default where the player gave nothing. Written by the loop alone.
+   * state.ts answers with the data's default where the player gave nothing, and `optionNumber(state, data,
+   * name)` so for a number of his (PlayerNumbers). Written by the loop alone.
    */
-  options: PlayerOptions;
+  options: PlayerGiven;
   rider: Rider;
   build: Build;
   charges: Charges;
