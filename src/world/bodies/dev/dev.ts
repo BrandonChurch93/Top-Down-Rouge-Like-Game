@@ -131,6 +131,16 @@ async function load(base: string = PACK_BASE): Promise<{ named: number; entered:
     try { edge = (JSON.parse(await said.text()) as { edge?: string }).edge; } catch { edge = undefined; }
     if (edge === 'baked') BAKED_PARTS.add(b.part);
   }
+  // THE PACK'S OWN WORD (../../sheets/pack.ts, PackPart.edge): every part of a pack this page enters that says it, a
+  // big body's too. The list above asks the part.json of this page's own bodies alone; the Ironclad Captain, baked by
+  // his painter on Dec 12, 2026, is none of them, and the judge's still laid his baked key as a plain one: no frame
+  // of the outline counted, the judge stopped (7:25 AM MT). A part is baked where its pack says so.
+  for (const name of PACKS) {
+    const said = await fetch(`${base}${name}/pack.json`);
+    if (!said.ok) continue;
+    const parts = ((await said.json()) as { parts?: Record<string, { edge?: string }> }).parts ?? {};
+    for (const [part, p] of Object.entries(parts)) if (p.edge === 'baked') BAKED_PARTS.add(part);
+  }
   const json = (await (await fetch(`${base}${BOAR.pack}/pack.json`)).json()) as { pxPerL: number; frames: Record<string, unknown> };
   // how many flash frames the draw can make this pack holds for the bodies of this page (0 since the lead's ruling of Dec 4, 2026, 11:12 PM MT)
   const flashFrames = Object.keys(json.frames).filter((n) => BODIES.some((b) => n.startsWith(`${b.part}/`)) && isFlashFrame(n) && flashFrom(n) !== null).length;
