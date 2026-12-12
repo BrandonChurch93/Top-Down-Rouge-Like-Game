@@ -1,0 +1,343 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Ironclad Captain's FALL, wide window, his Shield-Wall Rally and his fall at play step by step on a stored ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 1710x3626.jpg",
+ "bytes": 2607485,
+ "sha256": "e0329520c1cf764384e0e3028c1ad2d645fa551f528931588d535982a602ca8b",
+ "main": "main caf5e0f3",
+ "tree": "ebc2e001d8cff052d5807e9214cf0c4c687aa245",
+ "notTheBuild": true,
+ "ride": "the first level of the first land, rider all, seed 0, the wide window: the stored ride replays/la1-1-all-seed-0.json",
+ "replay": {
+  "file": "replays/la1-1-all-seed-0.json",
+  "sha256": "fca3ef480c481440b3919b61277eb04eee603f49b2adc787ef276b88d48bbf2d",
+  "steps": 39357,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_ironclad_captain",
+ "play": {
+  "nth": 35,
+  "of": 36,
+  "enemy": 323,
+  "form": "namedElite",
+  "tougher": false,
+  "card": "Shield-Wall Rally, Ironclad Captain",
+  "spans": "tell 15289 to 15342 (54), strike 15343 to 15354 (12), recover 15355 to 15381 (27)",
+  "shownFrozen": [],
+  "lastLivingStep": 15508,
+  "felledShown": [
+   "chill",
+   "slow"
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay replays/la1-1-all-seed-0.json --window wide --look enemy_la1_ironclad_captain --nth 35 --every 3 --lead 0 --tail 127 --after 120 --follow 320x300:160:225 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/ogre-trial",
+ "every": {
+  "walk": 9,
+  "tell": 9,
+  "strike": 3,
+  "recover": 9,
+  "gone": 6
+ },
+ "close": [
+  "gone",
+  3
+ ],
+ "cutPx": [
+  80,
+  80,
+  185,
+  40
+ ],
+ "rows": [
+  {
+   "state": "tell",
+   "steps": 54,
+   "every": 9,
+   "cells": [
+    {
+     "step": 15289,
+     "sha256": "98bfb95bd675e1cba78f29eacf7cf8e7da95c061f1e285fb20535ed0449fdcf9"
+    },
+    {
+     "step": 15298,
+     "sha256": "d5452cb315ab976704c186a7777c2911d5ef28537296500482a9435cf9ac4c08"
+    },
+    {
+     "step": 15307,
+     "sha256": "02c6d9201caf31a90de44363c82ea409813fc7c5cf8cb5304f3b66ab9268d864"
+    },
+    {
+     "step": 15316,
+     "sha256": "51e2c378c5fb675a0b0478df39b85df85c51fddceaef9ca78ae56c8082c494c3"
+    },
+    {
+     "step": 15325,
+     "sha256": "452daf1165381585d8705442a2b861c155f9d9c2a07c1359fdbf2ba5e47af727"
+    },
+    {
+     "step": 15334,
+     "sha256": "5e7237077da7a86331107613f9fb21bb79854f4ce2f6b9315984957e5954b8a6"
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 12,
+   "every": 3,
+   "cells": [
+    {
+     "step": 15343,
+     "sha256": "695c9005d2ee8a5a0f514a1efb474b50f41a4ee71b611a04633eb4781b90a712"
+    },
+    {
+     "step": 15346,
+     "sha256": "6fccf6071a16cc836e6e5dab2a7b0893852f9f1862e3bd29a4b4bf394015b101"
+    },
+    {
+     "step": 15349,
+     "sha256": "78a44f9da663b019861f46fc362219a4f912ed5bd6d37e643f2c13b282f1312d"
+    },
+    {
+     "step": 15352,
+     "sha256": "72db65b6cc7376a2813bef6ae4cad5c5a509ff8dfde5ca9ae04c50325ab66bf8"
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 27,
+   "every": 9,
+   "cells": [
+    {
+     "step": 15355,
+     "sha256": "2c8bd3a2602ce99f9e426c2592eef1481b7cb6dbc5f920c799a5952c60ec7f64"
+    },
+    {
+     "step": 15364,
+     "sha256": "23c584055bd74061d2f2107be3cb29a5438a01dcede64cd51ccae951d6d9c871"
+    },
+    {
+     "step": 15373,
+     "sha256": "2cccaf9840c2e69493767e7b0cd106d8a0a8367039000579608ef2314afd912f"
+    }
+   ]
+  },
+  {
+   "state": "walk out",
+   "steps": 129,
+   "every": 9,
+   "cells": [
+    {
+     "step": 15382,
+     "sha256": "c6f5fffd71ce1323ff2c6baa3bb7813683df28374b0e4bd019d495dee3654802"
+    },
+    {
+     "step": 15391,
+     "sha256": "efe84ba2229aaeb98888b21ebcc3f78f33a89bea0cd69f8a8a9713c7df99ac02"
+    },
+    {
+     "step": 15400,
+     "sha256": "99d402b4eb292f003e966b0ad52379a75b51ce2c62573024bc84f921148ed3c0"
+    },
+    {
+     "step": 15409,
+     "sha256": "647dd4c3aec09864e04a447b60717661ec6c9f2c729cf5b307639a397b585246"
+    },
+    {
+     "step": 15418,
+     "sha256": "625832f6cfb7c6630a002c238a751091e2ae391231003987b35a0d0a23cc7658"
+    },
+    {
+     "step": 15427,
+     "sha256": "f62f5bf01565292db79a6fcef8481ef017c65f7fd3feaf721ce834c197245fca"
+    },
+    {
+     "step": 15436,
+     "sha256": "e59b1b6f4e7e4c18af9cc26c3e81e925572bbe164515cb41f3b5b70498755f92"
+    },
+    {
+     "step": 15445,
+     "sha256": "1ff60811caf3de5e559c7e0082426497eb8c30c88bbb97229f4b29a431541da9"
+    },
+    {
+     "step": 15454,
+     "sha256": "ad7b49c1cdd8c4d188f4fc765ec9fb5bec2870c42325148f27d4f74c69f9ceee"
+    },
+    {
+     "step": 15463,
+     "sha256": "1337abb445297e76386f2d59097c68f8ff5e3526ceaf9cb6816e9e81fab47232",
+     "shown": [
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 15472,
+     "sha256": "a0d2aa6365639f0f72d36baa40b2f7fed3e6fd96a6c65ce71b84c84fcea9cee6",
+     "shown": [
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 15481,
+     "sha256": "d6d4b9bcf42f391ca0b907af35bfb98f625cd9e15df3a84442d346dd62c113fb",
+     "shown": [
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 15490,
+     "sha256": "a444a91c1f3a03a8586b90968988e3c6ea312e95ee44cbd00eb812e180b48cb8",
+     "shown": [
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 15499,
+     "sha256": "3f4fb2bc7d7322ac1731324f0a011159e7400163f44944d13b82863fd1c64d4a",
+     "shown": [
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 15508,
+     "sha256": "09d2d91a5186444e6adeea4070b2e832c3fe4fffb56d1b2d4214bec38700eea2",
+     "shown": [
+      "chill",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "gone",
+   "steps": 120,
+   "every": 6,
+   "cells": [
+    {
+     "step": 15511,
+     "sha256": "7609050474e4c44dbcfee8a776efd39d70ffd7635b555185ba7427b967fdbf2b"
+    },
+    {
+     "step": 15517,
+     "sha256": "42c113496cd931e9198c338c4267a960d2c8adbbc5ffd7aef86de8bffa935a22"
+    },
+    {
+     "step": 15523,
+     "sha256": "863745363e49e472cacbd195eaca3e7fcd961bf4531b9a7c5f6a660292f04dbd"
+    },
+    {
+     "step": 15529,
+     "sha256": "d2b068b2c689a1035d5edd1da57ca811db1d58b0591ec774a8e7cfb57084015c"
+    },
+    {
+     "step": 15535,
+     "sha256": "f737e2fa58eaa3a9579f83fe12272c4e70f0182864dce3522704457ca8800b20"
+    },
+    {
+     "step": 15541,
+     "sha256": "9c26fa7c1674b7f089a856d09f65f89b6b72e248df2dcb0c281304b277793af4"
+    },
+    {
+     "step": 15547,
+     "sha256": "1cf91a7cbd70c4bcc80f4b6110f6966cc12c29e85414db94b7eb74a8f3ba0ead"
+    },
+    {
+     "step": 15553,
+     "sha256": "367ae25eb5a6a525ebb65720fdccf9a4efab50282d64738ace81c67c7fb8ffbc"
+    },
+    {
+     "step": 15559,
+     "sha256": "54fc5e596c39b3c76d4206e74e99b95cf3872c16a1140fa307b0dc134fb898ad"
+    },
+    {
+     "step": 15565,
+     "sha256": "060c29a67f95b5daa30fc7b1120366a697d45cf4a82f628aeac2798d4d693e08"
+    },
+    {
+     "step": 15571,
+     "sha256": "b6a1ca001589cc3117494cde7e83f9f6bde5092c382582aa8beb480a237be3e2"
+    },
+    {
+     "step": 15577,
+     "sha256": "dea3ea9c4540bfbc6b174b756ca2d09b1b9e40d201a3db2df9518de26e9b341a"
+    },
+    {
+     "step": 15583,
+     "sha256": "02769f37d5b66db681d428fd3c8616f7cba341987aecb4ef4c14603a1d57f77e"
+    },
+    {
+     "step": 15589,
+     "sha256": "0675c15592c50d581e7f9fba3c5080ee4b86e06440131a67d27c07c38de5a570"
+    },
+    {
+     "step": 15595,
+     "sha256": "75d8e18018110d6290b7782d24bbf42fc5b5369d42d4ba368e0e7687fc605f3e"
+    },
+    {
+     "step": 15601,
+     "sha256": "b85c24c93b8b5c12884abf90fa0cebcb20254d754af870b16f23952bad6df782"
+    },
+    {
+     "step": 15607,
+     "sha256": "80a825b81f707bddb80dff60f6610ba655f53913e4b65a5d7cedaa9d1400c3b6"
+    },
+    {
+     "step": 15613,
+     "sha256": "36db25dfa96feffcbe2b2ef41f98c03de7049149c9982e8a240024b1b14317b6"
+    },
+    {
+     "step": 15619,
+     "sha256": "97a92c017869a2f1ca9a2c7ebce19bbc8d93c74f05c3977ef146ef9a6bd170f2"
+    },
+    {
+     "step": 15625,
+     "sha256": "4c07da238d8f9daca3e606f6a30f5adacb30841be0b0b79e0276e7b3793bd08e"
+    }
+   ]
+  }
+ ],
+ "seen": "a picture every third step. His last play of the Rally runs whole and he walks on among a crowd of Boar Raiders and Hounds, chilled and slowed, his bar all but empty; at 15508 the rules hold him for the last time. NO SCREEN OF THE GAME COMES UP AT HIS DEATH (at the Giant Boar Raider's on this same ride the choice screen covered the window). At 15511 he is a white shape under a bright burst; 15514 to 15523 he is down on his knees behind his shield; 15526 and 15529 he lies on the ground, his shield beside him. From 15532 I cannot make him out: Boar Raiders walk over the place and the burst still stands over it, to 15538, some 28 steps in all and longer than what I can see of his fall. From 15541 to about 15559 dark sprays rise at the place amid white blasts and sparks; whether one of them is his own I cannot tell. By 15565 a chest stands near the place and nothing of him is left. So of the Captain's fall a player sees the knees and the ground for some six pictures, under the burst and among the crowd. Whose the burst is I did not read.",
+ "closeSteps": [
+  15511,
+  15514,
+  15517,
+  15520,
+  15523,
+  15526,
+  15529,
+  15532,
+  15535,
+  15538,
+  15541,
+  15544,
+  15547,
+  15550
+ ],
+ "goneSteps": [
+  15511,
+  15628
+ ],
+ "felledShown": [
+  "chill",
+  "slow"
+ ],
+ "strikeIs": "HIS SHIELD-WALL RALLY",
+ "pictureEvery": 3
+}

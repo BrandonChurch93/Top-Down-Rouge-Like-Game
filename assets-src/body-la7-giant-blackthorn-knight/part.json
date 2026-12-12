@@ -1,6 +1,7 @@
 {
   "part": "body-la7-giant-blackthorn-knight",
   "pack": "la7",
+  "dangerTest": true,
   "size": {
     "px": 652,
     "L": 1.85,

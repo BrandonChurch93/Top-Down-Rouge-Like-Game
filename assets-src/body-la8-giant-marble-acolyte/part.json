@@ -1,6 +1,7 @@
 {
   "part": "body-la8-giant-marble-acolyte",
   "pack": "la8",
+  "dangerTest": true,
   "size": {
     "px": 662,
     "L": 1.85,

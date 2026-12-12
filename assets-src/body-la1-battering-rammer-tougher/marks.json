@@ -1,0 +1,442 @@
+{
+ "made_by": [
+  "make.py",
+  "assets-src/body-la1-battering-rammer/cut-keys.py",
+  "assets-src/body-la1-battering-rammer/derive.py",
+  "../body-common/bake.py"
+ ],
+ "files": {
+  "assets-src/body-la1-battering-rammer-tougher/keys/arrival-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/arrival-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/arrival-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/arrival-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/arrival-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/arrival-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/arrival-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/arrival-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/arrival-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/death-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/death-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/death-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/death-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/death-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/death-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/death-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/death-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/death-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/death-4.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/death-4.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/death-4.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/hit-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/hit-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/hit-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/hit-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/hit-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/hit-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/hit-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/hit-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/hit-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/idle-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/idle-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/idle-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/idle-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/idle-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/idle-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/move-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/move-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/move-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/move-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/move-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/move-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/move-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/move-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/move-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/move-4.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/move-4.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/move-4.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/move-5.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/move-5.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/move-5.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/move-6.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/move-6.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/move-6.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/recovery-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/recovery-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/recovery-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/recovery-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/recovery-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/recovery-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/recovery-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/recovery-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/recovery-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/strike-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/strike-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/strike-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/strike-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/strike-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/strike-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/strike-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/strike-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/strike-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/windup-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/windup-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/windup-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/windup-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/windup-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/windup-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/keys/windup-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/edge/windup-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/flash/windup-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/move-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/move-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/move-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/move-4.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/move-5.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/move-6.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t4_move.png",
+   "sha256": "6502474604fd19d376e003742d396918120345d13479af52fb816f7e7269fc1d"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/idle-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/idle-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/hit-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/hit-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/hit-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t1_idlehit.png",
+   "sha256": "1a76dc573f09b7c4831401ac999899dd27036dcdc48becd28d0607495c7dfaec"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/arrival-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/arrival-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/arrival-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_arrival.png",
+   "sha256": "a14715ebe724a6bc81d60fb2dc660e0615126a1372ab24321190eac4503ceaf2"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/windup-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/windup-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/windup-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t5_windup.png",
+   "sha256": "f0819ad99e1ca5dce0802e06a157492fc83c49123be5a47700e8d8c42f4ce4a5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/strike-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/strike-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/strike-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t6_strike.png",
+   "sha256": "926e85752d38608e3e4b4dd4ff6745d20892e84257763681bdb8141b1c481bc5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/recovery-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/recovery-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/recovery-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t3_recovery.png",
+   "sha256": "1807bbebac05981f4e381e5881772514291635a4da520609ffca0db70cb07cb5"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/death-1.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/death-2.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/death-3.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  },
+  "assets-src/body-la1-battering-rammer-tougher/baked/death-4.png": {
+   "original": "assets-src/body-la1-battering-rammer-tougher/original/t2_death.png",
+   "sha256": "20d250e07ece57c6bc0b3530f205253a1b9af779d7c31e5ef9a709c7d028c8cd"
+  }
+ }
+}

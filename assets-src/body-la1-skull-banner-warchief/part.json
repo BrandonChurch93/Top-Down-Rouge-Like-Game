@@ -1,6 +1,7 @@
 {
   "part": "body-la1-skull-banner-warchief",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 512,
     "L": 1.85,

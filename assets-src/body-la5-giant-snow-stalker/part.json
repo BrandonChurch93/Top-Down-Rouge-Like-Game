@@ -1,6 +1,7 @@
 {
   "part": "body-la5-giant-snow-stalker",
   "pack": "la5",
+  "dangerTest": true,
   "size": {
     "px": 486,
     "L": 1.85,

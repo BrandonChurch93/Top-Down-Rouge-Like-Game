@@ -1,6 +1,7 @@
 {
   "part": "body-la5-giant-glacial-ram",
   "pack": "la5",
+  "dangerTest": true,
   "size": {
     "px": 508,
     "L": 1.85,

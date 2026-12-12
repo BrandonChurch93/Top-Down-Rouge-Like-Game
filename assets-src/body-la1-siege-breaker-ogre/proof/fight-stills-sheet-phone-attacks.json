@@ -1,0 +1,323 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Siege-Breaker Ogre on the upright phone, his entry and his three attacks, his fight read on an own ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 3276x3190.jpg",
+ "bytes": 2919060,
+ "sha256": "8c7c24fb097bd56f924b2753a7b041b0c321ebcc696b6c3fd0c979ae837b9780",
+ "main": "main caf5e0f3",
+ "tree": "439e7ba129714fb1903ee2ffc7f08a8837bc5f3c",
+ "dirty": false,
+ "madeWith": {},
+ "notTheBuild": true,
+ "ride": "an own ride of part-ride.mjs in the upright phone's own window, the first level, every weapon, the seed of the build",
+ "replay": "out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json",
+ "replaySha256": "b6255285b91170abb88284f1b994801cb0f3e9a501cda39ef48de0fe303324ef",
+ "window": "phoneUpright",
+ "pxPerL": [
+  96.44
+ ],
+ "fight": 1,
+ "pack": "out/work/giants/la6/pack",
+ "browser": "159.0.8154.6",
+ "cutPx": {
+  "left": 200,
+  "right": 330,
+  "up": 360,
+  "down": 95
+ },
+ "rows": [
+  {
+   "words": "HE COMES IN AT THE WINDOW'S RIGHT EDGE AND IS OUTSIDE IT (the cell is the window's edge where he is not seen): entry's first step, forty ticks on, the first step of the charge's tell; and six tenths through that tell",
+   "cells": [
+    {
+     "name": "enter@0",
+     "step": 38359,
+     "tick": 37530,
+     "word": "entry",
+     "pxPerL": 96.44169222903548,
+     "sha256": "0761d6aa4aca21a1a647801530bd7a9667dd228b6f023604e64ef4011dc136f6",
+     "box": [
+      649,
+      855,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"entry::0\" --nth 0 --pack kept --after 0 --windows phoneUpright"
+    },
+    {
+     "name": "enter@40",
+     "step": 38399,
+     "tick": 37570,
+     "word": "entry",
+     "pxPerL": 96.44169222903548,
+     "sha256": "9b7fe92e5c82f874e1296907761c8f398743ccb2aae876de8ef35021ac463c88",
+     "box": [
+      649,
+      836,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"entry::0\" --nth 0 --pack kept --after 40 --windows phoneUpright"
+    },
+    {
+     "name": "enter@79",
+     "step": 38458,
+     "tick": 37609,
+     "word": "tell charge",
+     "pxPerL": 96.44169222903548,
+     "sha256": "4c7182ee46c5edf73222a2daed4c0252d3c7801081045ba9b8e2b7eec4278bcc",
+     "box": [
+      649,
+      935,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"entry::0\" --nth 0 --pack kept --after 79 --windows phoneUpright"
+    },
+    {
+     "name": "tellB1",
+     "step": 38485,
+     "tick": 37636,
+     "word": "tell charge",
+     "pxPerL": 96.44169222903548,
+     "sha256": "7a2b25992f9fbbadbc620fad03ebfeeb5c068d6e363a1671f40110374c99d4ee",
+     "box": [
+      649,
+      993,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"tell:charge:0.6\" --nth 0 --pack kept --windows phoneUpright"
+    }
+   ]
+  },
+  {
+   "words": "BREAKER CHARGE: three stills of the run, its recovery",
+   "cells": [
+    {
+     "name": "strikeB1@10",
+     "step": 38527,
+     "tick": 37678,
+     "word": "strike charge",
+     "pxPerL": 96.44169222903548,
+     "sha256": "290624220d9bbc168b58ce350d4a56e0b84fa9b735d951008dbada28d295502f",
+     "box": [
+      630,
+      1028,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:charge:0\" --nth 0 --pack kept --after 10 --windows phoneUpright"
+    },
+    {
+     "name": "strikeB1@30",
+     "step": 38547,
+     "tick": 37698,
+     "word": "strike charge",
+     "pxPerL": 96.44169222903548,
+     "sha256": "ea14f3740c622cb5dda181f6259892ad354a9e0b2543bc4b58a55dedb7c090a4",
+     "box": [
+      522,
+      1037,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:charge:0\" --nth 0 --pack kept --after 30 --windows phoneUpright"
+    },
+    {
+     "name": "strikeB1@50",
+     "step": 38567,
+     "tick": 37718,
+     "word": "strike charge",
+     "pxPerL": 96.44169222903548,
+     "sha256": "e1bd259d24937db62fa5156ed21b678e4c00e33174326ca7c3a9bcace24076c9",
+     "box": [
+      422,
+      1055,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:charge:0\" --nth 0 --pack kept --after 50 --windows phoneUpright"
+    },
+    {
+     "name": "recB1",
+     "step": 38589,
+     "tick": 37740,
+     "word": "recovery charge",
+     "pxPerL": 96.44169222903548,
+     "sha256": "9de7db2d4762472045eee2b535e26d158eca622ec06a981cdeca6d7d29988332",
+     "box": [
+      474,
+      1068,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"recovery:charge:0.3\" --nth 0 --pack kept --windows phoneUpright"
+    }
+   ]
+  },
+  {
+   "words": "OVERHEAD SMASH: its tell, its strike at the first tick and four and eight ticks on, its recovery; and WRONG FOOT, the opening he is tripped into",
+   "cells": [
+    {
+     "name": "tellB2",
+     "step": 38798,
+     "tick": 37949,
+     "word": "tell smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "2503a307a8b8bf2f3b2c0301dc8697199ac832261f03c62bd7edb6123c9f27ca",
+     "box": [
+      327,
+      1086,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"tell:smash:0.6\" --nth 0 --pack kept --windows phoneUpright"
+    },
+    {
+     "name": "strikeB2@0",
+     "step": 38827,
+     "tick": 37978,
+     "word": "strike smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "ccf3043457fa325de9a068b159ebd6c1d94cee9a3634976e58357209240a932f",
+     "box": [
+      159,
+      936,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:smash:0\" --nth 0 --pack kept --after 0 --windows phoneUpright"
+    },
+    {
+     "name": "strikeB2@4",
+     "step": 38831,
+     "tick": 37982,
+     "word": "strike smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "a424c68b9cf3e31d567689b3c0dd890ffa56c61db1d9b9c4699b7dc522b0181f",
+     "box": [
+      151,
+      912,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:smash:0\" --nth 0 --pack kept --after 4 --windows phoneUpright"
+    },
+    {
+     "name": "strikeB2@8",
+     "step": 38835,
+     "tick": 37986,
+     "word": "strike smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "46589009956104b956f01093226e5ec3e67e5f8b98605da7a2fe65e697286ecc",
+     "box": [
+      142,
+      895,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:smash:0\" --nth 0 --pack kept --after 8 --windows phoneUpright"
+    },
+    {
+     "name": "recB2",
+     "step": 38857,
+     "tick": 38008,
+     "word": "recovery smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "c728720f14ca71225f46c6eb031a243dd6e0683057647d7391dcafa80da1f6dd",
+     "box": [
+      176,
+      863,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"recovery:smash:0.3\" --nth 0 --pack kept --windows phoneUpright"
+    },
+    {
+     "name": "wrongFoot",
+     "step": 38701,
+     "tick": 37852,
+     "word": "earned charge",
+     "pxPerL": 96.44169222903548,
+     "sha256": "17b7b4a32479198b89fe49dbc48da9db5b87d0137242c6d370633655c7b145a4",
+     "box": [
+      463,
+      858,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"earned::0.5\" --nth 0 --pack kept --windows phoneUpright"
+    }
+   ]
+  },
+  {
+   "words": "QUAKE STOMP: its tell, strike and recovery; and his OPENING",
+   "cells": [
+    {
+     "name": "tellB3",
+     "step": 38999,
+     "tick": 38150,
+     "word": "tell quake",
+     "pxPerL": 96.44169222903548,
+     "sha256": "0b6b691335d04654ae454d0afc1e8a311763321f1ad626a6bda4e6d17ea0d47e",
+     "box": [
+      488,
+      886,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"tell:quake:0.6\" --nth 0 --pack kept --windows phoneUpright"
+    },
+    {
+     "name": "strikeB3",
+     "step": 39058,
+     "tick": 38209,
+     "word": "strike quake",
+     "pxPerL": 96.44169222903548,
+     "sha256": "884fc1633e39f069be4b95297dadaedf525491b5b0c321ae362bebfd6c13d27f",
+     "box": [
+      487,
+      883,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:quake:0.5\" --nth 0 --pack kept --windows phoneUpright"
+    },
+    {
+     "name": "recB3",
+     "step": 39102,
+     "tick": 38253,
+     "word": "recovery quake",
+     "pxPerL": 96.44169222903548,
+     "sha256": "58cfc0f2f1fff6e93f72b5b3c5e5b3dc1b5fa6b8bcb8ca4198c57e55075f48ac",
+     "box": [
+      431,
+      883,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"recovery:quake:0.3\" --nth 0 --pack kept --windows phoneUpright"
+    },
+    {
+     "name": "opening",
+     "step": 39218,
+     "tick": 38369,
+     "word": "opening quake",
+     "pxPerL": 96.44169222903548,
+     "sha256": "b089c37b391a850bc6a6e32f3d8672b003f4a064de772ef5c3d35d701a321f21",
+     "box": [
+      235,
+      1025,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"opening::0.5\" --nth 0 --pack kept --windows phoneUpright"
+    }
+   ]
+  }
+ ],
+ "close": [
+  "strikeB1@30",
+  "strikeB2@4"
+ ],
+ "seen": "No fault of the painted body. THE PHONE'S FINDING: he comes in at the window's right edge and walks out of it; through most of his entry and the first part of the charge's tell he is outside the window, where the game shows a marker at the edge and the charge's lane; then he charges, smashes, is tripped open, stomps and stands open inside it."
+}

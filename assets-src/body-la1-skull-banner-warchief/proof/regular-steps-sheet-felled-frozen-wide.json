@@ -1,0 +1,339 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Skull-Banner Warchief FELLED WHILE FROZEN, wide window, his Call to Arms and his fall at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 1698x3955.jpg",
+ "bytes": 2765033,
+ "sha256": "7f6218ae96039061f490bced585773b16f6c900153f4059b2e07770f7e17acaf",
+ "main": "main caf5e0f3",
+ "tree": "acaecc67c8594ff7cf415be9597ff173410e101b",
+ "notTheBuild": true,
+ "ride": "the sixth level of the first land, rider all, seed 20261205, the wide window: an own ride, not committed",
+ "replay": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261205-wide.json",
+  "sha256": "725d26d4034addec9ccd7d711bd614567284c35fab8ceb2ae5b44b4944d3cfe0",
+  "steps": 40242,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_skull_banner_warchief",
+ "play": {
+  "nth": 2,
+  "of": 3,
+  "enemy": 7711,
+  "form": "boss",
+  "tougher": false,
+  "card": "W1",
+  "spans": "tell 40074 to 40145 (72), strike none, recover 40146 to 40169 (24)",
+  "shownFrozen": [
+   40163,
+   40164,
+   40165,
+   40166,
+   40167,
+   40168,
+   40169
+  ],
+  "lastLivingStep": 40169,
+  "felledShown": [
+   "bleed",
+   "burn",
+   "frozen",
+   "rot"
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-6-all-seed-20261205-wide.json --window wide --look enemy_la1_skull_banner_warchief --nth 2 --every 1 --lead 0 --tail 0 --after 72 --follow 440x470:220:410 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/ogre-trial",
+ "every": {
+  "walk": 6,
+  "tell": 12,
+  "strike": 2,
+  "recover": 2,
+  "gone": 6
+ },
+ "close": [
+  "frozen",
+  1
+ ],
+ "cutPx": [
+  100,
+  100,
+  220,
+  30
+ ],
+ "rows": [
+  {
+   "state": "tell",
+   "steps": 72,
+   "every": 12,
+   "cells": [
+    {
+     "step": 40074,
+     "sha256": "888a64d90c8a3bbc331aeb6fd8affb10a92c8fee4321cae206d92c8fc45f536d",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40086,
+     "sha256": "e74a85dbd4e2f6d88aa0cb7351a46d735b31be7a482199f59ca771c4d557fcb6",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40098,
+     "sha256": "009129b84e176e7571b8e411c5b63e19c43727d5f3a0630cfe41a0d8da5547cb",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40110,
+     "sha256": "b19978d021741a44e51ebd640ef9e9969042198c50c4c981136fd6d7665b5271",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40122,
+     "sha256": "f6e8eff22d9cdb469432077dd0801fb698e4d4314c4fad9f618ae740cc0dfdc2",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot",
+      "shock"
+     ]
+    },
+    {
+     "step": 40134,
+     "sha256": "88a99ecea453eb4a6502b0d13b06c153e6c533d3a8124915dac9d26e847bf63e",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 24,
+   "every": 2,
+   "cells": [
+    {
+     "step": 40146,
+     "sha256": "032adaaa6fe07dac11b97739cca56dbe38b25f82e78c588b9cb8394d3e47b957",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40148,
+     "sha256": "8bbbbaa05392082a73ea855b8de172b03e91f56eac660f63a75afd61b195e4a3",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40150,
+     "sha256": "821ea2677fdac86e36428917925b3b5a5cae2ee49d1f976743e7eadf7a86aef6",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40152,
+     "sha256": "53be342420dbfcbd8819614f33272826b6770fd04bbb9f5c03de9b17eccc4a18",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40154,
+     "sha256": "3426aac1747b55240909f042679ae719dee0c9d6ea4105b21cc000c1b3681429",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40156,
+     "sha256": "15b8e4c54d86795e56afeac73b6d098df7556c5166d60f21693a9eebc98a4ed2",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40158,
+     "sha256": "78719541aea5d4a532ede129596cbb242426e1becdc5aa5f3eeee15c04228871",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40160,
+     "sha256": "420221563ebfa18a2277706efa3d7a0e03cc5266f366851dcc8e7ed8546b1ae5",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40162,
+     "sha256": "70cbefd83d0dc39cdf712e6a5dd3d595713c1bfb23233d010c60cd7769d2aa09",
+     "shown": [
+      "bleed",
+      "burn",
+      "rot"
+     ]
+    },
+    {
+     "step": 40164,
+     "sha256": "acb1491f58f49bc7c67e631d2f4d80480ff5577af53f626be531cd6b8c44d90a",
+     "shown": [
+      "bleed",
+      "burn",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 40166,
+     "sha256": "64b1b27035f894f392ace7174776bdc8bcdef80cb89825e3b1e3242d21474a78",
+     "shown": [
+      "bleed",
+      "burn",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 40168,
+     "sha256": "d7f807635ee4b80e3a00beb1c1ca64754219ffd17ca0cab49bc5810378c5fa65",
+     "shown": [
+      "bleed",
+      "burn",
+      "frozen",
+      "rot"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "gone",
+   "steps": 72,
+   "every": 6,
+   "cells": [
+    {
+     "step": 40170,
+     "sha256": "4ea9c7984b54ce96872d2209ae9c66ecaf6897c25aaa70b57b9e48aa796307a8"
+    },
+    {
+     "step": 40176,
+     "sha256": "62de65edd9d00b2a093ce931530721b58ff693f2a04e889fe480827d4352cfda"
+    },
+    {
+     "step": 40182,
+     "sha256": "2c552704a999d593b3f2bbfaa9fbb266896bf2b47917b7da8b0e108addc12c54"
+    },
+    {
+     "step": 40188,
+     "sha256": "6bc3088f6019b2181981e4b12404f987602d02479ff72f0c97c46a856fc49e31"
+    },
+    {
+     "step": 40194,
+     "sha256": "59db87b862000c838a55b4a13410cf0eeab0760d361218f1c7d6e5a3f0aefccd"
+    },
+    {
+     "step": 40200,
+     "sha256": "9274d069d89ffa819aaac0946b2eac332f281662689f2bc7a4cb3a836a4b42e6"
+    },
+    {
+     "step": 40206,
+     "sha256": "7676b46a94fb9b20970d61cf6aa4ca14573ec6a72052d3856393146bb2b0c00e"
+    },
+    {
+     "step": 40212,
+     "sha256": "c556996ea109805b89aca3ab979a1f16a6e775807eb431f1741fe290a5d3291e"
+    },
+    {
+     "step": 40218,
+     "sha256": "c86cfe4b5fc55191ab631ae32d2764844c119eaa9585786f678a240ecf2bf32d"
+    },
+    {
+     "step": 40224,
+     "sha256": "3cbabf752a16e4563708f99fb682d945a888cea439d97aeea4ab020caaeead6f"
+    },
+    {
+     "step": 40230,
+     "sha256": "553b1e7c00d380b4a5e77e19b4f6b57e5d8fd53cba8e27130aa650c2d5571f94"
+    },
+    {
+     "step": 40236,
+     "sha256": "33b259f84c4d40bc00aad1c609b3419347f54dc717c1d974bb039b91f2c5998c"
+    }
+   ]
+  }
+ ],
+ "seen": "in the tell he stands by his standard with the scimitar raised, under the knight's fire, lightning and slashes; in the recovery he stands with the scimitar lowered. At step 40163 the ice comes: a block of pale shards stands over his body to step 40169, he pale and blue grey under it in the one key, the skull and the top of the banner clear above the block; I saw nothing of him move under it. AT STEP 40170, THE FIRST AFTER HIS LAST LIVING STEP, THE ICE IS GONE IN ONE STEP: no shard breaks, falls or fades. He stands in full colour in his standing key by the standard at the seven pictured steps 40170 to 40176 (the number of the blow stands over him; a pale green cloud spreads on the ground round him, whose it is I did not read), then goes down behind the knight's white slash and fire (40182 to 40206), lies on the ground (40212 to 40224), a dark spray of specks stands over him as he pales (40230), and at 40236 nothing lies there. I saw no ice at any step after 40169. Much of the fall is covered by the knight's own weapons: the game's, as a player who holds every weapon meets it.",
+ "closeSteps": [
+  40162,
+  40163,
+  40164,
+  40165,
+  40166,
+  40167,
+  40168,
+  40169,
+  40170,
+  40171,
+  40172,
+  40173,
+  40174,
+  40175,
+  40176
+ ],
+ "goneSteps": [
+  40170,
+  40241
+ ],
+ "felledShown": [
+  "bleed",
+  "burn",
+  "frozen",
+  "rot"
+ ],
+ "heldBy": "HE IS HELD HERE: a Freeze holds a boss while he walks, rests or recovers (game-plan/LEAD-RULINGS.md, LR67). MEASURED on this ride by the rules alone: the Freeze is laid at step 40163 by the rider's longbow, 17 steps into the recovery of his Call to Arms (a card whose strike takes no step of the rules: the tell runs straight into the recovery); over the 7 frozen steps the recovery's since and until both move on by one a step; at step 40170 the rules hold no such enemy. He is felled 7 steps into the hold and is shown frozen at his last living step. The ice is laid by the scene's own item round the box the body tells of the key it stands in (src/world/bodies/ice.ts, noteBody; src/world/bodies/big/painter.ts); the keys under the ice and the keys of the fall are this body's."
+}

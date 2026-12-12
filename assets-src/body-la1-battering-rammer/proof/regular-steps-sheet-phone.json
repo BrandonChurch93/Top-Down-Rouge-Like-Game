@@ -1,0 +1,277 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The regular Battering Rammer, his Ram on the upright phone at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2522x2622.jpg",
+ "bytes": 1912817,
+ "sha256": "effac9635d7c9f780ed2e32818083b9abc713a9d280ccf3ba5d62c662b4ea739",
+ "main": "main caf5e0f3",
+ "tree": "1aed70f7bd40c2ed8e4182ab8139f77976f3f330",
+ "notTheBuild": true,
+ "ride": "the sixth level of the first land, rider all, seed 20261202, the upright phone's window, recorded by this seat on Dec 10",
+ "replay": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json",
+  "sha256": "a58f71ea5d342fa47ff5d6b3740eea5b73ea630cb5df5e5176ab963a6be494ca",
+  "steps": 43825,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "phoneUpright",
+  "width": 1179,
+  "height": 2556
+ },
+ "look": "enemy_la1_battering_rammer",
+ "play": {
+  "nth": 3,
+  "of": 64,
+  "enemy": 1785,
+  "form": "regular",
+  "tougher": true,
+  "card": "Ram, Telegraphed Charger",
+  "spans": "tell 24965 to 25018 (54), strike 25019 to 25055 (37), recover 25056 to 25099 (44)"
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la2",
+  "la3",
+  "la4",
+  "la5",
+  "la7",
+  "la8",
+  "la6"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --window phoneUpright --look enemy_la1_battering_rammer --nth 3 --every 1 --lead 18 --tail 18 --follow 360x300:180:210 --pack out/work/giants/la6/pack --out out/work/giants/regular-steps/ph3f",
+ "every": {
+  "walk": 6,
+  "tell": 6,
+  "strike": 2,
+  "recover": 4
+ },
+ "close": [
+  "strike",
+  3
+ ],
+ "cutPx": [
+  100,
+  100,
+  130,
+  40
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 18,
+   "every": 6,
+   "cells": [
+    {
+     "step": 24947,
+     "sha256": "018cbc31c1dc65966d0fb1438f51c09b794c5dfb1bf19e97251c67e4ba62a12a"
+    },
+    {
+     "step": 24953,
+     "sha256": "ad6c6659a5440656d8d5d09a0d0247a4ee698bd83260129aa07bd4ddbadfe15c"
+    },
+    {
+     "step": 24959,
+     "sha256": "846c8e28961cbc271441dd07946dd53c59f67396b214a2d23d284724ece99044"
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 54,
+   "every": 6,
+   "cells": [
+    {
+     "step": 24965,
+     "sha256": "b8a7fecc4d701214e6810edf930beeb6020a19679531ec407a5f77e199d2e9ad"
+    },
+    {
+     "step": 24971,
+     "sha256": "65e9c68eb04d57e5d454f2c6e7b8078ab6cf988c26c3921251428bafcc0a0a65"
+    },
+    {
+     "step": 24977,
+     "sha256": "c5cee3d1f4ab3a2cf8598d38d4f87cf63b1042b4829af93477b10fdef257c7f7"
+    },
+    {
+     "step": 24983,
+     "sha256": "91313b1c6ad50dfc9a81042afda6a4f792cf7e93b992d684800ba4665687bed6"
+    },
+    {
+     "step": 24989,
+     "sha256": "025e25ed817885bb054860832a8de3d9cada9113c2ee164fb66c06f5480fa448"
+    },
+    {
+     "step": 24995,
+     "sha256": "4d7ef3b8e876212d3092c8b864de94649f51ea31d8703e83d840813b431c7ca9"
+    },
+    {
+     "step": 25001,
+     "sha256": "42ac053888a08f05c014e29a2bb14d11ba12b7065597d9ee7c89a8ca28eb4388"
+    },
+    {
+     "step": 25007,
+     "sha256": "a5bc3f7620350f23efabb3cbcdcea994d944e83f8c377819bbedb31db169d861"
+    },
+    {
+     "step": 25013,
+     "sha256": "10cde827308b9fdc8fe5af494117a82fec3c1562bc925b3cfd934febe28d6d1a"
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 37,
+   "every": 2,
+   "cells": [
+    {
+     "step": 25019,
+     "sha256": "2c0a7a1425cd7f4d2bb89db5d51de18c46cb7bde2335bb3e24ad7e70dfe9049a"
+    },
+    {
+     "step": 25021,
+     "sha256": "d1ef7495f4831700b5bded49ad25000cdd6fffd73acd8c44306039e03ee3c794"
+    },
+    {
+     "step": 25023,
+     "sha256": "212a5ecf3ef18d44011134ea79c60dd045884c005e2c13a385a96dcbeac28312"
+    },
+    {
+     "step": 25025,
+     "sha256": "359d8d88e0a31496cff12c5bf0b8278071082e0c1b085d1d8bf89be0856b71c6"
+    },
+    {
+     "step": 25027,
+     "sha256": "b1bf6877f5ea82c455174a04cf8a1bb0329bfdb8d42b579f499de8b6824df2e3"
+    },
+    {
+     "step": 25029,
+     "sha256": "894f54421ee300c23ed925593a8a1e2335b122b7d21bdef7756edae697a00fad"
+    },
+    {
+     "step": 25031,
+     "sha256": "e7ce7344a6765134f9a75d2d0425ff8913584a7249f129778c56b36a7cb1bce1"
+    },
+    {
+     "step": 25033,
+     "sha256": "1949bd157d3ecea088cd808157795b6c371e3bde40a0bd1cdd39ede1677d5506"
+    },
+    {
+     "step": 25035,
+     "sha256": "91de4d0cd05b580646cfea1f5fd9da959679f0c6f9ededc9dc6bbcf69e0067e8"
+    },
+    {
+     "step": 25037,
+     "sha256": "09ee73138e97092bc49df4d9cd6ab427fcd4ba0d7a32b943b1940ebf37e7675c"
+    },
+    {
+     "step": 25039,
+     "sha256": "4a9a2e6c71815a4909c0b16c599f4ec3c892d07acbe12ca8ba9665f956a7f524"
+    },
+    {
+     "step": 25041,
+     "sha256": "1a55e5adf36ef31a6a1d1df2129f6c64c134c25ef419385c4e3024d65e42ec56"
+    },
+    {
+     "step": 25043,
+     "sha256": "d2628060e1aa6cd7967c2a23ce74ed0584c3d414f7a5b7b06d20801ec60fb55b"
+    },
+    {
+     "step": 25045,
+     "sha256": "6a93867c9bd65435f6383944af9417eef75fdb755488bcb52d48a76c240c4608"
+    },
+    {
+     "step": 25047,
+     "sha256": "41131fc63c65a41a80754866845d955004a081747d8b37b41b27827b12770a3b"
+    },
+    {
+     "step": 25049,
+     "sha256": "e623df904b2b7cd16d6ed75c835bc24526bb867a42d75c6cb0bb509c980e731f"
+    },
+    {
+     "step": 25051,
+     "sha256": "40a6ab5701a849fa04234bd64711fea3e9bf94bcc56e673b628ac20c68ae3094"
+    },
+    {
+     "step": 25053,
+     "sha256": "d313e234db5fa000f5e66fedca2fd9b74d4b7f8ec2a98046da5b807a412855cf"
+    },
+    {
+     "step": 25055,
+     "sha256": "dcaeac1ac2b8794d9698451f4ac8397fb28199c3e7f666b030fca3c0dc6cd437"
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 44,
+   "every": 4,
+   "cells": [
+    {
+     "step": 25056,
+     "sha256": "7d2054f3968b86258e16c80ef75c0c95e7865e1cc99ab8d4c6bb081add5b3554"
+    },
+    {
+     "step": 25060,
+     "sha256": "47144028462158398bc64474124391aa67b641cd72c6595e2d690900183736aa"
+    },
+    {
+     "step": 25064,
+     "sha256": "6258623655703fd6b7c8fdcb744fdcb95909852de40eda0f47f848248a74eb8b"
+    },
+    {
+     "step": 25068,
+     "sha256": "efbab56c2dd11c654619f870ca555246728d0626921b9eac5b568eab81495e93"
+    },
+    {
+     "step": 25072,
+     "sha256": "837dfaaa7e3781d363e0802b2dbafb801b855eb398be5171bacbed0f779d5f27"
+    },
+    {
+     "step": 25076,
+     "sha256": "3f899795e90b0800f1ca0f8e891291c42eadd34fc63b3d5f8a22cfdfb567b6ab"
+    },
+    {
+     "step": 25080,
+     "sha256": "139cc1f358590371821689f3e1e0a00e9df5f16b05999a9073d54b12599caf1d"
+    },
+    {
+     "step": 25084,
+     "sha256": "81efa3a3ba03daa0ee238ea407fa6281262c50632b2cfd9d48e06485706e3bdc"
+    },
+    {
+     "step": 25088,
+     "sha256": "002ccb29f7af389f3754d243fd5354124eb6e7bc9e3bf445f32098a391f4fdad"
+    },
+    {
+     "step": 25092,
+     "sha256": "87a35f9bd8e8d0b19c984f93b1e8174835db6ffa0dcddd797dd73497324ecf87"
+    },
+    {
+     "step": 25096,
+     "sha256": "6bc32f04590d96f743124830ae07d260a011e615871b9d9721f525f792ff4429"
+    }
+   ]
+  },
+  {
+   "state": "walk out",
+   "steps": 18,
+   "every": 6,
+   "cells": [
+    {
+     "step": 25100,
+     "sha256": "1806a334b74d21c815beadeb6b4d26ca55a6834a91f201120d46b2d50a9efa6a"
+    },
+    {
+     "step": 25106,
+     "sha256": "5c08fa39383870a8a4a62a86c86af129e57ebd04d1b879b73b4aec117a52105a"
+    },
+    {
+     "step": 25112,
+     "sha256": "9b05a1c74d4c1c88ad952c16c2374c098898e5b3ea3bb566136ab830934bd47f"
+    }
+   ]
+  }
+ ],
+ "seen": "at the phone's own pixels he walks in, folds low through his three tell keys with the lane laid before him and filling, goes along it through his three strike keys in turn, each held while he slides, then skids, hangs, comes up and walks: the same as in the wide window, and he reads at this size. The chill's and the rot's marks stand over his head from the knight's hits. THIS BODY CAME IN ITS TOUGHER FORM AND WEARS THE PLAIN LOOK: no picture of the tougher Battering Rammer stands yet (row O1426); the lead's word of Dec 11 gives the painting, as working pictures"
+}

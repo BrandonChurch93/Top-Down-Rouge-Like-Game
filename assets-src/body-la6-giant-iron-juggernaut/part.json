@@ -1,6 +1,7 @@
 {
   "part": "body-la6-giant-iron-juggernaut",
   "pack": "la6",
+  "dangerTest": true,
   "size": {
     "px": 493,
     "L": 1.85,

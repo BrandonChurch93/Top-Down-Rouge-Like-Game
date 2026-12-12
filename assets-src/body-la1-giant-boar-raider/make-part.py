@@ -38,8 +38,10 @@ def main():
             frames.append({'name': pre + n, 'file': f'{sub}/{n}.png', 'from': INDEX[n]['sheet']})
     for n in names:
         sets.setdefault(n.rsplit('-', 1)[0], []).append(n)
+    # "dangerTest": the owner's word that this part is a body of the plan's body test (game-plan/GAME-PLAN-settings.md,
+    # Body test, point (c): measured and recoloured at the final cut size). tests/world/bodies/big/danger-word.test.ts holds it.
     part = {
-        'part': os.path.basename(HERE), 'pack': 'la1',
+        'part': os.path.basename(HERE), 'pack': 'la1', 'dangerTest': True,
         'size': {'px': SPEC['reference']['heightPx'], 'L': L,
                  'pick': f"game-plan/BALANCE-feel.md l.{line}: {CLASS}, drawn length {L} L, and no setting holds it; "
                          f"{SPEC['reference']['heightPx']} px is the Giant Boar Raider's height on the approved sheet EN3, to which "

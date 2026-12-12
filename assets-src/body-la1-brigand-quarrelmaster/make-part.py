@@ -41,6 +41,19 @@ facing, y down) and radians (0 toward his facing, above 0 down the screen):
   stronger       his stronger form's own `level`, `down` and `crankTurn`; every other number is the plain form's, and
                  `reachL` is the farthest of both forms
 
+THE BOXES OF THE BODY TEST (`dangerExclude`, the sheets' builder's form of Dec 12, 2026, 3:09 AM MT; held by
+tests/world/bodies/big/danger-box.test.ts). His bolts are fletched red, his own paint as he stands on the approved
+sheet: three in the quiver, five on the loaded bow. The packer runs the plan's body test at the cut and recolours a
+frame that comes out over the plan's line; some of his keys do and some do not, so the fletching would change
+colour from key to key. So each frame's row names its fletching: `"dangerExclude": [[x0, y0, x1, y1], ...]`, whole
+numbers from 0 in the pixels of the frame's own picture (its "file"), right and bottom not included; inside a box
+the packer neither counts nor recolours. The window is read from the plan's line (game-plan/GAME-PLAN-settings.md,
+Body test, the one measure), not typed. A box is the bounds of one red shape: the body pixels joined to a pixel
+of the window whose colour stands within BOX_GROW times the window's reach (the whole feather, its darker and
+paler red too), BOX_PAD pixels more on each side, boxes that meet made one. A frame with no pixel in the window
+gets no box. The script stops where a frame's boxes hold more than BOX_SHARE_MOST of its body: a box names a
+fletching, never a garment.
+
 FURTHER.JSON (the lead's ruling of Dec 5, 2026, 8:48 PM MT: "NOTHING A PLAYER CANNOT SEE IS PACKED"): the frames and
 the sets of the stronger form (every clip whose name begins with FURTHER_WORD) are written to further.json beside
 part.json, in part.json's own words, and part.json names none of them: the game's packer reads part.json alone, so
@@ -50,9 +63,10 @@ own readers read the two files as one (src/world/bodies/big/whole-part.mjs). The
 FURTHER_WORD no clip begins with, in the round in which the scene shows the stronger form and the sheets' builder
 packs it.
 """
-import json, math, os
+import json, math, os, re
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -64,6 +78,10 @@ BODY_ID, FORM, CLASS = 'enemy_la1_brigand_quarrelmaster', 'boss', 'Boss'
 OUT = 'src/world/bodies/big/layers.json'
 TOP_SHARE = 0.12     # the hood's top: the middle of the paint of the highest eighth of a key, about
 FIRM = 128
+BOX_KEY = 'dangerExclude'   # the sheets' builder's word for the boxes on a frame's row
+BOX_GROW = 2.0              # a red shape reaches as far as its colour stands within this many times the window's reach
+BOX_PAD = 2                 # pixels of the frame's own picture laid round a shape (under one pixel at the cut)
+BOX_SHARE_MOST = 0.04       # the most of a frame's body its boxes may hold; the script stops over it
 
 
 def drawn_length():
@@ -86,6 +104,74 @@ def hood_top(path):
     y0, tall = int(ys[0]), int(ys[-1]) + 1 - int(ys[0])
     xs = np.where(a[y0:y0 + int(tall * TOP_SHARE)].any(axis=0))[0]
     return np.array([(int(xs[0]) + int(xs[-1]) + 1) / 2, y0])
+
+
+def plan_window():
+    """The window of the plan's body test, from its own line: the alpha a body pixel stands over, the distance
+    (CIELAB dE76) a colour stands under, the two danger colours. The script stops where the line is not written as
+    it was read here."""
+    path = os.path.join(ROOT, 'game-plan', 'GAME-PLAN-settings.md')
+    line = next((l for l in open(path, encoding='utf-8').read().split('\n') if l.startswith('- Body test, the one measure')), None)
+    if line is None:
+        raise SystemExit('game-plan/GAME-PLAN-settings.md: no line "Body test, the one measure"')
+    over = re.search(r'body = alpha over (\d+)', line)
+    near = re.search(r'dE76 is under (\d+) \(strictly less\) from the default core stroke `#([0-9A-Fa-f]{6})` or fill `#([0-9A-Fa-f]{6})`', line)
+    if over is None or near is None:
+        raise SystemExit('game-plan/GAME-PLAN-settings.md: the line of the body test is not written as make-part.py reads it')
+    return int(over.group(1)), float(near.group(1)), [[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in near.groups()[1:]]
+
+
+def lab(rgb):
+    """CIELAB of sRGB colours, D65: the standard's own numbers."""
+    c = np.asarray(rgb, np.float64) / 255.0
+    c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
+    m = np.array([[0.4124564, 0.3575761, 0.1804375], [0.2126729, 0.7151522, 0.0721750], [0.0193339, 0.1191920, 0.9503041]])
+    xyz = c @ m.T / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 216 / 24389, np.cbrt(xyz), (24389 / 27 * xyz + 16) / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+
+def boxes_of(path, window):
+    """The boxes of one picture (see THE BOXES OF THE BODY TEST above), sorted; none where no body pixel stands in
+    the window."""
+    over, reach, colours = window
+    im = np.asarray(Image.open(path).convert('RGBA'))
+    body = im[..., 3] > over
+    ys, xs = np.nonzero(body)
+    of, refs = lab(im[ys, xs, :3]), lab(np.array(colours, np.uint8))
+    far = np.full(body.shape, np.inf)
+    far[ys, xs] = np.minimum(np.linalg.norm(of - refs[0], axis=-1), np.linalg.norm(of - refs[1], axis=-1))
+    seeds = far < reach
+    if not seeds.any():
+        return []
+    shapes, _ = ndimage.label(far < BOX_GROW * reach, structure=np.ones((3, 3), int))
+    h, w = body.shape
+    boxes = []
+    for i in np.unique(shapes[seeds]):
+        sy, sx = np.nonzero(shapes == i)
+        boxes.append([max(0, int(sx.min()) - BOX_PAD), max(0, int(sy.min()) - BOX_PAD),
+                      min(w, int(sx.max()) + 1 + BOX_PAD), min(h, int(sy.max()) + 1 + BOX_PAD)])
+    met = True
+    while met:   # boxes that meet are made one
+        met = False
+        for a in range(len(boxes)):
+            for b in range(a + 1, len(boxes)):
+                A, B = boxes[a], boxes[b]
+                if A[0] <= B[2] and B[0] <= A[2] and A[1] <= B[3] and B[1] <= A[3]:
+                    boxes[a] = [min(A[0], B[0]), min(A[1], B[1]), max(A[2], B[2]), max(A[3], B[3])]
+                    del boxes[b]
+                    met = True
+                    break
+            if met:
+                break
+    held = np.zeros(body.shape, bool)
+    for x0, y0, x1, y1 in boxes:
+        held[y0:y1, x0:x1] = True
+    if (seeds & ~held).any():
+        raise SystemExit(f'{path}: a pixel of the window lies in no box')
+    if (held & body).sum() > BOX_SHARE_MOST * body.sum():
+        raise SystemExit(f'{path}: its boxes hold {int((held & body).sum())} of its {int(body.sum())} body pixels, over BOX_SHARE_MOST: a box names a fletching, never a garment')
+    return sorted(boxes)
 
 
 FURTHER_WORD = 'dread'   # the stronger form's clips begin with it: written to further.json
@@ -134,13 +220,29 @@ def main():
         if 'anchor' in f:
             edge['anchor'] = f['anchor']
         frames.append(edge)
+    # the boxes of the body test, on each frame's own row right behind its "file" (an edge holds no such pixel and gets none)
+    window = plan_window()
+    boxed = 0
+    for f in frames:
+        boxes = boxes_of(os.path.join(HERE, f['file']), window)
+        if not boxes:
+            continue
+        row = dict(f)
+        f.clear()
+        for key, value in row.items():
+            f[key] = value
+            if key == 'file':
+                f[BOX_KEY] = boxes
+        boxed += 1
     sets = {}
     for f in plain:
         sets.setdefault(f['name'].rsplit('-', 1)[0], []).append(f['name'])
     for keys in sets.values():
         keys.sort(key=lambda n: int(n.rsplit('-', 1)[1]))   # a clip's keys by their number, whichever sheet holds them
+    # "dangerTest": the owner's word that this part is a body of the plan's body test (game-plan/GAME-PLAN-settings.md,
+    # Body test, point (c): measured and recoloured at the final cut size). tests/world/bodies/big/danger-word.test.ts holds it.
     part = {
-        'part': os.path.basename(HERE), 'pack': 'la1',
+        'part': os.path.basename(HERE), 'pack': 'la1', 'dangerTest': True,
         'size': {'px': SPEC['reference']['heightPx'], 'L': L,
                  'pick': f"game-plan/BALANCE-feel.md l.{line}: {CLASS}, drawn length {L} L, and no setting holds it; "
                          f"{SPEC['reference']['heightPx']} px is the height this part gives the Brigand Quarrelmaster as he stands on the "
@@ -232,6 +334,7 @@ def main():
         json.dump(kept, f, indent=1)
         f.write('\n')
     print(len(frames), 'frames,', len(sets), 'sets,', L, 'L at line', line)
+    print(boxed, 'frames carry', sum(len(f[BOX_KEY]) for f in frames if BOX_KEY in f), 'boxes of the body test')
     print(json.dumps(row))
 
 

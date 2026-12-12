@@ -1,6 +1,7 @@
 {
   "part": "body-la4-giant-sand-skitterer",
   "pack": "la4",
+  "dangerTest": true,
   "size": {
     "px": 525,
     "L": 1.85,

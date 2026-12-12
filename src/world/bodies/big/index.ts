@@ -383,7 +383,7 @@ export { warchiefBody, WARCHIEF_PART } from './warchief';
 export { warchiefPainter, carriedAt, carriedTopL, FIST, GRIP_PX } from './carried';
 export { foxBody, saddlesOf, saddleRiseL, FOX_PART } from './fox';
 export type { Saddles, SaddledPart } from './fox';
-export { standardBody, standardPainter, standardKeyAt, rippleOf, STANDARD_PART } from './standard';
+export { standardBody, standardPainter, standardKeyAt, standardSkullUnderL, rippleOf, STANDARD_PART } from './standard';
 export type { StandardBody } from './standard';
 export { badgerBody, BADGER_PART } from './badger';
 export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt, mouthOf, shoulderOf, layersOf, strongerLaid, isStrongerFrame } from './layered';
