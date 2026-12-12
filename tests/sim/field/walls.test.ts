@@ -4,7 +4,7 @@
 // is a setting, a number computed from settings, or a row of the plan.
 import { describe, expect, it, vi } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
-import { levelId, solidGap, viewOf } from '../../../src/sim/contract/index';
+import { buildData, fieldZoomChoices, levelId, solidGap, viewOf } from '../../../src/sim/contract/index';
 import { LINE, PICKUP, field } from '../../../src/sim/field/index';
 import { BRIDGE, OPEN_FIELD, WALLED_COURTYARD, borderInside, nearestOnBorder } from '../../../src/sim/field/maps';
 import type { Walls } from '../../../src/sim/field/maps';
@@ -42,9 +42,15 @@ const ASPECTS: number[] = (() => {
   });
 })();
 
-/** A fixture on a level of that shape, the camera's middle at a place, in a window of that aspect. */
-function on(shape: string, at: { x: number; y: number }, aspect = ASPECTS[0]!, seed?: number): FieldFixture {
-  const f = fieldFixture({ level: levelId({ land: levels[0]!.number, level: levelOf(shape) }), view: viewOf(aspect) }, {}, seed);
+/** The rows a ride may start its field's view at (the data's list field_zoom_start_choices), every one. */
+const ROWS: readonly number[] = fieldZoomChoices(buildData());
+
+/**
+ * A fixture on a level of that shape, the camera's middle at a place, in a window of that aspect. `row`: the
+ * row of the list the ride gives as its field's view (RunStart.fieldZoomStart), else the data's own start.
+ */
+function on(shape: string, at: { x: number; y: number }, aspect = ASPECTS[0]!, seed?: number, row?: number): FieldFixture {
+  const f = fieldFixture({ level: levelId({ land: levels[0]!.number, level: levelOf(shape) }), view: viewOf(aspect), ...(row === undefined ? {} : { fieldZoomStart: row }) }, {}, seed);
   f.state.rider.pos = { ...at };
   f.state.rider.prev = { ...at };
   f.state.view.x = at.x;
@@ -108,45 +114,55 @@ describe('a breakable on a Walled Courtyard is laid inside the walls and off the
     }
   }
 
-  it('a place drawn inside the walls and free of the pillars stands as it is drawn: at the start such a prop lies on the rectangle grown by the margin and its radius; one drawn too near a pillar lies free of it, at the way\'s clear from its edge', () => {
+  it('at every start of the field\'s view, in every window of the plan: a place drawn inside the walls and free of the pillars stands as it is drawn: at the start such a prop lies on the rectangle grown by the margin and its radius; one drawn too near a pillar lies free of it, at the way\'s clear from its edge', () => {
     // Mended on Dec 3, 2026, when the Courtyard got its eight pillars (BALANCE-feel.md l.305): until then
     // nothing stood in the yard and every place drawn inside the walls stood as drawn. It asks what it
     // asked of every place that is free, and of the others that they are free and no farther than need be.
+    // RIDDEN AT EVERY ROW of field_zoom_start_choices, in every window (row O3203 of the keeper's list, found
+    // by floor reader 5 on Dec 11, 2026): which places a pillar moves hangs on where the grown rectangle
+    // passes the pillars, and so on the view. In the widest window at the closest row it passes none of
+    // them, and a bed of that one window at the data's own start stood on the stored row.
     const tol = COURT_HALF * Number.EPSILON * TWO;
     const near = COURT_HALF * Math.sqrt(Number.EPSILON);
-    let asDrawn = 0;
-    let moved = 0;
-    for (const seed of BED_SEEDS) {
-      const f = on(WALLED_COURTYARD, { x: 0, y: 0 }, Math.max(...ASPECTS), seed);
-      const hw = f.state.view.w / TWO + MARGIN + PROP_R;
-      const hh = f.state.view.h / TWO + MARGIN + PROP_R;
-      // In the widest of the plan's windows the grown rectangle lies whole inside the yard.
-      expect(hw + PROP_R).toBeLessThan(COURT_HALF);
-      expect(hh + PROP_R).toBeLessThan(COURT_HALF);
-      // The yard's walls are solids too (./map-walls.test.ts): the pillars are the rest.
-      const pillars = field.solidsNear!(f.state, f.ctx, { x: 0, y: 0 }, COURT_HALF * TWO).filter((s) => s.class !== 'wall' && s.class !== 'gate');
-      expect(pillars.length).toBe(settingNumber('courtyard_pillar_count'));
-      lay(f, settingNumber('courtyard_pillar_count'), (p) => {
-        const onX = Math.abs(Math.abs(p.pos.x) - hw) <= tol && Math.abs(p.pos.y) <= hh + tol;
-        const onY = Math.abs(Math.abs(p.pos.y) - hh) <= tol && Math.abs(p.pos.x) <= hw + tol;
-        // Laid free of every pillar, whichever it is.
-        expect(field.freePlace!(f.state, f.ctx, p.pos, p.radius)).toEqual(p.pos);
-        if (onX || onY) {
-          asDrawn++;
-          return;
+    for (const row of ROWS) {
+      let asDrawn = 0;
+      let moved = 0;
+      for (const aspect of ASPECTS) {
+        for (const seed of BED_SEEDS) {
+          const at = `a start of ${row}, a window of aspect ${aspect.toFixed(TWO)}, seed ${seed}`;
+          const f = on(WALLED_COURTYARD, { x: 0, y: 0 }, aspect, seed, row);
+          const hw = f.state.view.w / TWO + MARGIN + PROP_R;
+          const hh = f.state.view.h / TWO + MARGIN + PROP_R;
+          // In every window of the plan, at every row, the grown rectangle lies whole inside the yard.
+          expect(hw + PROP_R, at).toBeLessThan(COURT_HALF);
+          expect(hh + PROP_R, at).toBeLessThan(COURT_HALF);
+          // The yard's walls are solids too (./map-walls.test.ts): the pillars are the rest.
+          const pillars = field.solidsNear!(f.state, f.ctx, { x: 0, y: 0 }, COURT_HALF * TWO).filter((s) => s.class !== 'wall' && s.class !== 'gate');
+          expect(pillars.length, at).toBe(settingNumber('courtyard_pillar_count'));
+          lay(f, settingNumber('courtyard_pillar_count'), (p) => {
+            const onX = Math.abs(Math.abs(p.pos.x) - hw) <= tol && Math.abs(p.pos.y) <= hh + tol;
+            const onY = Math.abs(Math.abs(p.pos.y) - hh) <= tol && Math.abs(p.pos.x) <= hw + tol;
+            // Laid free of every pillar, whichever it is.
+            expect(field.freePlace!(f.state, f.ctx, p.pos, p.radius), at).toEqual(p.pos);
+            if (onX || onY) {
+              asDrawn++;
+              return;
+            }
+            // Not as drawn: a pillar moved it. It lies at the clear from that pillar's edge and no farther, and
+            // it is whole out of the rectangle shown.
+            moved++;
+            const gap = Math.min(...pillars.map((s) => solidGap(s.shape, p.pos.x, p.pos.y, p.radius)));
+            expect(Math.abs(gap - wayClear(f.ctx)), at).toBeLessThanOrEqual(near);
+            expect(offScreen(f, p), at).toBe(true);
+          });
         }
-        // Not as drawn: a pillar moved it. It lies at the clear from that pillar's edge and no farther, and
-        // it is whole out of the rectangle shown.
-        moved++;
-        const gap = Math.min(...pillars.map((s) => solidGap(s.shape, p.pos.x, p.pos.y, p.radius)));
-        expect(Math.abs(gap - wayClear(f.ctx))).toBeLessThanOrEqual(near);
-        expect(offScreen(f, p)).toBe(true);
-      });
+      }
+      // The bed, row by row: the seeds of the bed and the plan's windows hold both at every row, a place
+      // that stood and a place a pillar moved. (Should a change of the data leave none moved at a row, this
+      // line says so, and the arm above is then asked nothing there.)
+      expect(asDrawn, `a start of ${row}: places that stood as drawn`).toBeGreaterThan(0);
+      expect(moved, `a start of ${row}: places a pillar moved`).toBeGreaterThan(0);
     }
-    expect(asDrawn).toBeGreaterThan(0);
-    // The seeds of the bed hold both: a place that stood and a place a pillar moved. (Should a change of
-    // the data leave none moved, this line says so, and the arm above is then asked nothing.)
-    expect(moved).toBeGreaterThan(0);
   });
 
   it('a place drawn outside the walls goes to the nearest place of the same edge inside them', () => {
