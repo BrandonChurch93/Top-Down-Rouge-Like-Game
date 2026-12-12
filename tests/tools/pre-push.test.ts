@@ -238,7 +238,7 @@ describe('the step before a push: the tests it leaves to the step after a push',
   // after a push: YES if the whole npm test still rides it".
   const LEFT = 'tests/tools/build-same.test.ts';
 
-  it('leaves the one test that bundles the site twice, and the whole run of the tests still rides it', () => {
+  it('leaves the one file of the tests that bundle the site, and the whole run of the tests still rides it', () => {
     expect(PRE_PUSH.left.map((row: { file: string }) => row.file)).toEqual([LEFT]);
     for (const row of PRE_PUSH.left as { file: string; reads: string; why: string }[]) {
       expect(existsSync(join(ROOT, row.file)), row.file).toBe(true);
@@ -328,6 +328,8 @@ describe('the step before a push: the script itself, on a folder of one small te
     expect(lines.at(-1)).toMatch(PASSED);
     expect(lines.some((l) => /^(the data set: the head says [0-9a-f]{12} |THE DATA SET MOVED: )/.test(l)), green.out).toBe(true);
     expect(lines).toContain(`a ride of the folders named: the guards of ${PRE_PUSH.guards} are not ridden`);
+    // Row O2899: a call that names its folders asks nothing of the remote, and says so.
+    expect(lines).toContain(`a ride of the folders named: the trailers are not read (node tools/pre-push.mjs ${PRE_PUSH.trailers} reads them alone)`);
   });
 
   it('ends with exit code 0 over a test that failed as marked, counts it apart from the passed and names it by file and test', () => {

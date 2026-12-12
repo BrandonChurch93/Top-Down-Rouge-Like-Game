@@ -303,9 +303,13 @@ describe('a hazard with the walls\' clip in the picture', () => {
     expect(rowOfHazard(b, plain).cut).toBeUndefined();
     expect(rowOfHazard(b, keyed).cut).toBeDefined();
     expect(rowOfHazard(b, far).cut).toBeUndefined();
-    // But for the cut the two rows say the same mark.
-    const { cut: _cut, id: _id, ...whole } = rowOfHazard(b, keyed);
-    const { cut: _none, id: _other, ...same } = rowOfHazard(b, plain);
+    // But for the cut, and the paint's cut that goes with it (R128; wall-shadow.test.ts holds that word), the
+    // two rows say the same mark.
+    const { cut: _cut, paintCut: shadow, id: _id, ...whole } = rowOfHazard(b, keyed);
+    const { cut: _none, paintCut: none, id: _other, ...same } = rowOfHazard(b, plain);
+    expect(shadow?.wedges).toBeDefined();
+    expect(none?.wedges).toBeUndefined();
+    expect(shadow?.ring).toEqual(none?.ring);
     expect(whole).toEqual(same);
   });
 

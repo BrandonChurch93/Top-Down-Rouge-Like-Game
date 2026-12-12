@@ -228,7 +228,24 @@ export type RemoveHow =
 
 /** A thing to put on the ground. */
 export type GroundThing =
-  | { kind: 'gem'; pos: Vec; xp: number }
+  /**
+   * A gem; and its one word, `flies` (the bosses' builder's ask of Dec 11, 2026, 12:04 AM MT, for the
+   * keeper's row O2979; game-plan/BALANCE.md l.369, a middle boss's experience is "paid as one shower of
+   * gems that all fly to him").
+   * `flies` true: the field pulls the gem to the rider from the tick it is laid, wherever it lies, in view
+   * or out of it, as the Rallying Horn pulls a gem in view (game-plan/BALANCE-build.md l.123: "Pull every
+   * visible floor XP gem to the rider, including merged gems. Pick them up as ordinary XP on arrival"). It
+   * is credited on arrival as any gem, at step 9, through cards.gainXp (game-plan/GAME-PLAN-exact-rules.md,
+   * B1: "Apply XP when collected"), never on the tick it is laid by the word alone.
+   * Absent: the gem lies where it is laid, as every gem before the word. Never `false`: lying is the
+   * word's absence, so that it has one spelling.
+   * Written by whoever places the gem (FieldModule.place). Honoured by the field. A field that does not
+   * read the word lays the gem as any gem: no experience is lost, the knight rides to it.
+   * How the field remembers which gems fly is its own, in its own part of the state; the state's Gem gains
+   * no word by this. Only a gem says it: a coin and a pickup have no such key.
+   * To undo: the key and the clause; whoever wrote it places a gem that lies.
+   */
+  | { kind: 'gem'; pos: Vec; xp: number; flies?: true }
   | { kind: 'coin'; pos: Vec; gold: number; line: string }
   | { kind: 'pickup'; pos: Vec; pickup: string; amount: number };
 
@@ -523,6 +540,9 @@ export interface FieldModule {
    * it (barrierEnd of state.ts makes it): here with the owner's word `how` ('shattered' where it broke),
    * 'lowered' where the owner says none; 'spent' where the field takes one off at its `until` in step 15.
    * A barrier that stands sends nothing, and a lowering that finds none sends nothing.
+   * R181 (types.ts, BARRIER_ENDS): the owner's word is the plan's word for that end. No word, 'lowered':
+   * the barrier's own ending picture. 'shattered' ONLY where the plan says a break. 'sunk' where the plan
+   * says a sinking. 'moved' where nothing ended and the owner raises the thing again in that tick.
    */
   lower?(state: State, ctx: Ctx, id: number, how?: BarrierLowerHow): boolean;
   /**

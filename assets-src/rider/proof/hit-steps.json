@@ -1,0 +1,1139 @@
+{
+ "note": "MADE BY assets-src/rider/hit-steps.py of the cuts of hit-steps.mjs (scratch, never committed). `dataColourPx`: the pixels of the cell that are the data's colour to the bit. `pxFromStepBefore`: the pixels that differ from the cell of the step before in the same row. `pxFromFirstRow`: the pixels that differ from the same step of the first row.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "quality": 92,
+ "colourName": "HitFlash_rgb",
+ "colourRead": "#FFF4DE",
+ "pulseName": "flash_hit_pulse_s",
+ "pulse": 0.05,
+ "flashTicks": 3,
+ "before": 2,
+ "after": 3,
+ "close": 200,
+ "boxL": [
+  -1.3,
+  -1.8,
+  1.3,
+  0.5
+ ],
+ "replay": "replays/la1-1-none-seed-0.json",
+ "base": "/public/assets/",
+ "windows": [
+  {
+   "window": "wide",
+   "name": "wide screen",
+   "width": 1920,
+   "height": 1080,
+   "hitStep": 4384,
+   "pxPerL": 104.52128234217271,
+   "cell": [
+    272,
+    240
+   ],
+   "field": "the replay's",
+   "painterSha256": "e9e35ac2461d7a39ea4c6c814f0e28a9902e8d1478a24a2bc022a760929b6353",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "rows": [
+    {
+     "flashing": "on",
+     "flashingBy": "none asked",
+     "cells": [
+      {
+       "step": 4382,
+       "afterHit": -2,
+       "tick": 4282,
+       "key": "gallop-4",
+       "sha256": "2e36737923026068e858810578f2cd109e58b43520c63a755ee21b982a87af46",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4383,
+       "afterHit": -1,
+       "tick": 4283,
+       "key": "gallop-4",
+       "sha256": "36676ea39a6dbdf8cfeac07a5b9e5b96295f522557a2d8c7ca7f338b721f5b49",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 64219,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4384,
+       "afterHit": 0,
+       "tick": 4284,
+       "key": "gallop-4",
+       "sha256": "bf5916307695e9c0fbe56893f49cabaa95921dc0e933dc7d8abd5c7876f13ef5",
+       "dataColourPx": 7535,
+       "pxFromStepBefore": 64388,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4385,
+       "afterHit": 1,
+       "tick": 4285,
+       "key": "gallop-4",
+       "sha256": "3340df8f43a851597ac22285521bdc8ef6256ad4d49ba41c5157f724621ff447",
+       "dataColourPx": 7523,
+       "pxFromStepBefore": 59019,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4386,
+       "afterHit": 2,
+       "tick": 4286,
+       "key": "gallop-5",
+       "sha256": "55908a28c391a1848f5964d1ea07a59209abf7a54db5243f4d67e2f400786130",
+       "dataColourPx": 8037,
+       "pxFromStepBefore": 60322,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4387,
+       "afterHit": 3,
+       "tick": 4287,
+       "key": "gallop-5",
+       "sha256": "0f4e4294fe859be236e74dcf3aac3e47dfc85f85ba3439c5646e5ed418516d1b",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 65092,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4388,
+       "afterHit": 4,
+       "tick": 4288,
+       "key": "gallop-5",
+       "sha256": "ddef1607c568c7e361eaa5004b5040e163fd535594a11dbe3d77175c44dd6085",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 65144,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4389,
+       "afterHit": 5,
+       "tick": 4289,
+       "key": "gallop-5",
+       "sha256": "1d18205984a59630cde7a4633d7032bab30d6da05a71a05ee5ad87f499633417",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 65006,
+       "pxFromFirstRow": 0
+      }
+     ]
+    },
+    {
+     "flashing": "reduced",
+     "flashingBy": "the scene's setFlashing",
+     "cells": [
+      {
+       "step": 4382,
+       "afterHit": -2,
+       "tick": 4282,
+       "key": "gallop-4",
+       "sha256": "2e36737923026068e858810578f2cd109e58b43520c63a755ee21b982a87af46",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4383,
+       "afterHit": -1,
+       "tick": 4283,
+       "key": "gallop-4",
+       "sha256": "36676ea39a6dbdf8cfeac07a5b9e5b96295f522557a2d8c7ca7f338b721f5b49",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 64219,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4384,
+       "afterHit": 0,
+       "tick": 4284,
+       "key": "gallop-4",
+       "sha256": "a4a51c14bbf508c384e64a4383dbd633dc00f3c3b9493e828bf4d837eed3043d",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 64388,
+       "pxFromFirstRow": 11004
+      },
+      {
+       "step": 4385,
+       "afterHit": 1,
+       "tick": 4285,
+       "key": "gallop-4",
+       "sha256": "545ddf1610f805b6e39e9a7b8abbc7f9a23d7e6ae158f9f04fe743011cfd2dbf",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 64936,
+       "pxFromFirstRow": 10995
+      },
+      {
+       "step": 4386,
+       "afterHit": 2,
+       "tick": 4286,
+       "key": "gallop-5",
+       "sha256": "90ceaf12f239d8502f9674cb457962ea0f95ae5fe7ae3b11af05c665825782e2",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 65010,
+       "pxFromFirstRow": 11623
+      },
+      {
+       "step": 4387,
+       "afterHit": 3,
+       "tick": 4287,
+       "key": "gallop-5",
+       "sha256": "0f4e4294fe859be236e74dcf3aac3e47dfc85f85ba3439c5646e5ed418516d1b",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 65092,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4388,
+       "afterHit": 4,
+       "tick": 4288,
+       "key": "gallop-5",
+       "sha256": "ddef1607c568c7e361eaa5004b5040e163fd535594a11dbe3d77175c44dd6085",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 65144,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4389,
+       "afterHit": 5,
+       "tick": 4289,
+       "key": "gallop-5",
+       "sha256": "1d18205984a59630cde7a4633d7032bab30d6da05a71a05ee5ad87f499633417",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 65006,
+       "pxFromFirstRow": 0
+      }
+     ]
+    },
+    {
+     "flashing": "off",
+     "flashingBy": "the scene's setFlashing",
+     "cells": [
+      {
+       "step": 4382,
+       "afterHit": -2,
+       "tick": 4282,
+       "key": "gallop-4",
+       "sha256": "2e36737923026068e858810578f2cd109e58b43520c63a755ee21b982a87af46",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4383,
+       "afterHit": -1,
+       "tick": 4283,
+       "key": "gallop-4",
+       "sha256": "36676ea39a6dbdf8cfeac07a5b9e5b96295f522557a2d8c7ca7f338b721f5b49",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 64219,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4384,
+       "afterHit": 0,
+       "tick": 4284,
+       "key": "gallop-4",
+       "sha256": "67e3713268b1ab009b466b482680bcad689e24155969891d7cf083c4d7e9d7d5",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 64375,
+       "pxFromFirstRow": 11048
+      },
+      {
+       "step": 4385,
+       "afterHit": 1,
+       "tick": 4285,
+       "key": "gallop-4",
+       "sha256": "d4f1d1c6c063bdb0461126b20832ffb86cdd8a9518d7f69a83f44b58ce77e746",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 64923,
+       "pxFromFirstRow": 11043
+      },
+      {
+       "step": 4386,
+       "afterHit": 2,
+       "tick": 4286,
+       "key": "gallop-5",
+       "sha256": "d45286c137a08b0a40a59563c7f3bff5feea0f3187cf6319df636042a95ca46b",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 65011,
+       "pxFromFirstRow": 11665
+      },
+      {
+       "step": 4387,
+       "afterHit": 3,
+       "tick": 4287,
+       "key": "gallop-5",
+       "sha256": "0f4e4294fe859be236e74dcf3aac3e47dfc85f85ba3439c5646e5ed418516d1b",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 65070,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4388,
+       "afterHit": 4,
+       "tick": 4288,
+       "key": "gallop-5",
+       "sha256": "ddef1607c568c7e361eaa5004b5040e163fd535594a11dbe3d77175c44dd6085",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 65144,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 4389,
+       "afterHit": 5,
+       "tick": 4289,
+       "key": "gallop-5",
+       "sha256": "1d18205984a59630cde7a4633d7032bab30d6da05a71a05ee5ad87f499633417",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 65006,
+       "pxFromFirstRow": 0
+      }
+     ]
+    }
+   ],
+   "sheet": {
+    "file": "Dusk Knight - the knight's flash at a hit, step by step, the game's own stills, Flashing on, reduced and off, computer at 100 percent - 2768x1754.jpg",
+    "bytes": 1672251,
+    "percent": 100,
+    "sha256": "4d4e558428990aaaf87d327d36b00153f5c43fbb3c2b55a2023da30dcd817c62"
+   }
+  },
+  {
+   "window": "ipad",
+   "name": "iPad",
+   "width": 2048,
+   "height": 1536,
+   "hitStep": 1177,
+   "pxPerL": 131.37926125559483,
+   "cell": [
+    342,
+    302
+   ],
+   "field": "the window's own (the app's windowView)",
+   "painterSha256": "e9e35ac2461d7a39ea4c6c814f0e28a9902e8d1478a24a2bc022a760929b6353",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "rows": [
+    {
+     "flashing": "on",
+     "flashingBy": "none asked",
+     "cells": [
+      {
+       "step": 1175,
+       "afterHit": -2,
+       "tick": 1175,
+       "key": "gallop-5",
+       "sha256": "ee1c3c85b56934a32fcd436676d3cc88b1e18b916a87373551163fa47cd9ceb5",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1176,
+       "afterHit": -1,
+       "tick": 1176,
+       "key": "gallop-5",
+       "sha256": "86173344723b0b55cb2dcc168e4fb8ca321504b7574d50f40e368a06428da513",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 100149,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1177,
+       "afterHit": 0,
+       "tick": 1177,
+       "key": "gallop-5",
+       "sha256": "5b83fa181dcb31316232ffacecf075fcf210b117e425ffe2cd14ee2e278434ef",
+       "dataColourPx": 12461,
+       "pxFromStepBefore": 102878,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1178,
+       "afterHit": 1,
+       "tick": 1178,
+       "key": "gallop-5",
+       "sha256": "5f11ee5ed7cd9a895c2044aa481bef532f1ab715f768069c69084fc0d76fa6b3",
+       "dataColourPx": 12579,
+       "pxFromStepBefore": 92329,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1179,
+       "afterHit": 2,
+       "tick": 1179,
+       "key": "gallop-6",
+       "sha256": "3c5e16998fbe13a1cc0786b1160e3bd22d02e3528b2fe28639ce91c4cd134135",
+       "dataColourPx": 12334,
+       "pxFromStepBefore": 92795,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1180,
+       "afterHit": 3,
+       "tick": 1180,
+       "key": "gallop-6",
+       "sha256": "baa6d91ec422c8e3322727c84ea4973062a20c372b29d1ba6182dc3e3ad60814",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102484,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1181,
+       "afterHit": 4,
+       "tick": 1181,
+       "key": "gallop-6",
+       "sha256": "bb5272e44daf1bcae44bebbe005387e7b8af5f287815b4a620e2ee78fca7582d",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 103065,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1182,
+       "afterHit": 5,
+       "tick": 1182,
+       "key": "gallop-6",
+       "sha256": "291ac9efbb59f204e18d22863bf79078cc2943bcf68821a5beda9259572316f4",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102964,
+       "pxFromFirstRow": 0
+      }
+     ]
+    },
+    {
+     "flashing": "reduced",
+     "flashingBy": "the scene's setFlashing",
+     "cells": [
+      {
+       "step": 1175,
+       "afterHit": -2,
+       "tick": 1175,
+       "key": "gallop-5",
+       "sha256": "ee1c3c85b56934a32fcd436676d3cc88b1e18b916a87373551163fa47cd9ceb5",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1176,
+       "afterHit": -1,
+       "tick": 1176,
+       "key": "gallop-5",
+       "sha256": "86173344723b0b55cb2dcc168e4fb8ca321504b7574d50f40e368a06428da513",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 100149,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1177,
+       "afterHit": 0,
+       "tick": 1177,
+       "key": "gallop-5",
+       "sha256": "22c29128dba24df60b5222a77419d6b36e57db96fd6da556581d602866297f48",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102878,
+       "pxFromFirstRow": 18346
+      },
+      {
+       "step": 1178,
+       "afterHit": 1,
+       "tick": 1178,
+       "key": "gallop-5",
+       "sha256": "ef20a3cf46e1ba51e923378bd544137ef5777027e56792ea3664199dab6ef645",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102235,
+       "pxFromFirstRow": 18372
+      },
+      {
+       "step": 1179,
+       "afterHit": 2,
+       "tick": 1179,
+       "key": "gallop-6",
+       "sha256": "9aef10e503b362567d577d667ff1a849e6ec22d6af31e4aee66efb09f0802d16",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102444,
+       "pxFromFirstRow": 17942
+      },
+      {
+       "step": 1180,
+       "afterHit": 3,
+       "tick": 1180,
+       "key": "gallop-6",
+       "sha256": "baa6d91ec422c8e3322727c84ea4973062a20c372b29d1ba6182dc3e3ad60814",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102484,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1181,
+       "afterHit": 4,
+       "tick": 1181,
+       "key": "gallop-6",
+       "sha256": "bb5272e44daf1bcae44bebbe005387e7b8af5f287815b4a620e2ee78fca7582d",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 103065,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1182,
+       "afterHit": 5,
+       "tick": 1182,
+       "key": "gallop-6",
+       "sha256": "291ac9efbb59f204e18d22863bf79078cc2943bcf68821a5beda9259572316f4",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102964,
+       "pxFromFirstRow": 0
+      }
+     ]
+    },
+    {
+     "flashing": "off",
+     "flashingBy": "the scene's setFlashing",
+     "cells": [
+      {
+       "step": 1175,
+       "afterHit": -2,
+       "tick": 1175,
+       "key": "gallop-5",
+       "sha256": "ee1c3c85b56934a32fcd436676d3cc88b1e18b916a87373551163fa47cd9ceb5",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1176,
+       "afterHit": -1,
+       "tick": 1176,
+       "key": "gallop-5",
+       "sha256": "86173344723b0b55cb2dcc168e4fb8ca321504b7574d50f40e368a06428da513",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 100149,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1177,
+       "afterHit": 0,
+       "tick": 1177,
+       "key": "gallop-5",
+       "sha256": "bddf9f13082c1372c2200f1b7501c14453166ce1120e10410c6f281299004d88",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102839,
+       "pxFromFirstRow": 18393
+      },
+      {
+       "step": 1178,
+       "afterHit": 1,
+       "tick": 1178,
+       "key": "gallop-5",
+       "sha256": "cc4286f2afe18310ad4cb21cf5fe3010f1e6eeae3ffa2667a5c5acea0ba60d72",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102216,
+       "pxFromFirstRow": 18435
+      },
+      {
+       "step": 1179,
+       "afterHit": 2,
+       "tick": 1179,
+       "key": "gallop-6",
+       "sha256": "cc7c954548e5860a84d2edab0965bc64f85a07e2f06714679c3d3792c13c0196",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102425,
+       "pxFromFirstRow": 18002
+      },
+      {
+       "step": 1180,
+       "afterHit": 3,
+       "tick": 1180,
+       "key": "gallop-6",
+       "sha256": "baa6d91ec422c8e3322727c84ea4973062a20c372b29d1ba6182dc3e3ad60814",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102451,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1181,
+       "afterHit": 4,
+       "tick": 1181,
+       "key": "gallop-6",
+       "sha256": "bb5272e44daf1bcae44bebbe005387e7b8af5f287815b4a620e2ee78fca7582d",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 103065,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1182,
+       "afterHit": 5,
+       "tick": 1182,
+       "key": "gallop-6",
+       "sha256": "291ac9efbb59f204e18d22863bf79078cc2943bcf68821a5beda9259572316f4",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 102964,
+       "pxFromFirstRow": 0
+      }
+     ]
+    }
+   ],
+   "sheet": {
+    "file": "Dusk Knight - the knight's flash at a hit, step by step, the game's own stills, Flashing on, reduced and off, iPad at 100 percent - 3468x2064.jpg",
+    "bytes": 2288088,
+    "percent": 100,
+    "sha256": "0ff8adc633f9a11be4262ffa992053675b189a7e5478095ccabc8f79c71397cd"
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "name": "upright phone",
+   "width": 1179,
+   "height": 2556,
+   "hitStep": 196,
+   "pxPerL": 128.5889229720473,
+   "cell": [
+    334,
+    296
+   ],
+   "field": "the window's own (the app's windowView)",
+   "painterSha256": "e9e35ac2461d7a39ea4c6c814f0e28a9902e8d1478a24a2bc022a760929b6353",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "rows": [
+    {
+     "flashing": "on",
+     "flashingBy": "none asked",
+     "cells": [
+      {
+       "step": 194,
+       "afterHit": -2,
+       "tick": 194,
+       "key": "gallop-4",
+       "sha256": "76690cfcbfdaf49aa38c778c4def9969b1adfba58022036474601407e97797c4",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 195,
+       "afterHit": -1,
+       "tick": 195,
+       "key": "gallop-4",
+       "sha256": "0cc01d7ecf534451eaa1e611e2672283db9306987c31d27939b8d9494840c03c",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 96644,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 196,
+       "afterHit": 0,
+       "tick": 196,
+       "key": "gallop-4",
+       "sha256": "ec8f48ea569f72f87fbe4850cf2a9148019dacce63067066f686f1b1b50bd706",
+       "dataColourPx": 11045,
+       "pxFromStepBefore": 98392,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 197,
+       "afterHit": 1,
+       "tick": 197,
+       "key": "gallop-4",
+       "sha256": "61ab77a624a27d834405d73e4da012153998bc1f524248781c12997ffb91995b",
+       "dataColourPx": 10973,
+       "pxFromStepBefore": 89263,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 198,
+       "afterHit": 2,
+       "tick": 198,
+       "key": "gallop-5",
+       "sha256": "affec990227e9d87803af0f0e458d46c5415e7e35f9822bf7408169456a7e46e",
+       "dataColourPx": 12084,
+       "pxFromStepBefore": 90438,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 199,
+       "afterHit": 3,
+       "tick": 199,
+       "key": "gallop-5",
+       "sha256": "9a216c0195090ebf64442afa8e49f04f09947609bd323d31360172ca0a22568b",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98601,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 200,
+       "afterHit": 4,
+       "tick": 200,
+       "key": "gallop-5",
+       "sha256": "c0c8e7273d96cdf94852d31555699e61a07d280538fbbfc1b6a70614a5139648",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98418,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 201,
+       "afterHit": 5,
+       "tick": 201,
+       "key": "gallop-5",
+       "sha256": "159ef141c3bb91a75ac0f3add001974a9c514bb9af643d60bdf358f0aeba8028",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98364,
+       "pxFromFirstRow": 0
+      }
+     ]
+    },
+    {
+     "flashing": "reduced",
+     "flashingBy": "the scene's setFlashing",
+     "cells": [
+      {
+       "step": 194,
+       "afterHit": -2,
+       "tick": 194,
+       "key": "gallop-4",
+       "sha256": "76690cfcbfdaf49aa38c778c4def9969b1adfba58022036474601407e97797c4",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 195,
+       "afterHit": -1,
+       "tick": 195,
+       "key": "gallop-4",
+       "sha256": "0cc01d7ecf534451eaa1e611e2672283db9306987c31d27939b8d9494840c03c",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 96644,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 196,
+       "afterHit": 0,
+       "tick": 196,
+       "key": "gallop-4",
+       "sha256": "e5d7820326d5c40521fe384f4a18f78a8d800ddee40ac15ff3f064cdb88b3212",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98392,
+       "pxFromFirstRow": 16189
+      },
+      {
+       "step": 197,
+       "afterHit": 1,
+       "tick": 197,
+       "key": "gallop-4",
+       "sha256": "08dc870d4341eafcb15ebd987b83ff4cab5311de64a91eec2431c195b810d1ea",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 97559,
+       "pxFromFirstRow": 16255
+      },
+      {
+       "step": 198,
+       "afterHit": 2,
+       "tick": 198,
+       "key": "gallop-5",
+       "sha256": "a00d91141666d171468d58e20577bd5a7e79b00509a4a9766bd22d793a18dc21",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98423,
+       "pxFromFirstRow": 17564
+      },
+      {
+       "step": 199,
+       "afterHit": 3,
+       "tick": 199,
+       "key": "gallop-5",
+       "sha256": "9a216c0195090ebf64442afa8e49f04f09947609bd323d31360172ca0a22568b",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98600,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 200,
+       "afterHit": 4,
+       "tick": 200,
+       "key": "gallop-5",
+       "sha256": "c0c8e7273d96cdf94852d31555699e61a07d280538fbbfc1b6a70614a5139648",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98418,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 201,
+       "afterHit": 5,
+       "tick": 201,
+       "key": "gallop-5",
+       "sha256": "159ef141c3bb91a75ac0f3add001974a9c514bb9af643d60bdf358f0aeba8028",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98364,
+       "pxFromFirstRow": 0
+      }
+     ]
+    },
+    {
+     "flashing": "off",
+     "flashingBy": "the scene's setFlashing",
+     "cells": [
+      {
+       "step": 194,
+       "afterHit": -2,
+       "tick": 194,
+       "key": "gallop-4",
+       "sha256": "76690cfcbfdaf49aa38c778c4def9969b1adfba58022036474601407e97797c4",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 195,
+       "afterHit": -1,
+       "tick": 195,
+       "key": "gallop-4",
+       "sha256": "0cc01d7ecf534451eaa1e611e2672283db9306987c31d27939b8d9494840c03c",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 96644,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 196,
+       "afterHit": 0,
+       "tick": 196,
+       "key": "gallop-4",
+       "sha256": "7c9c8132d45ceda0251cdb32f59738e6f5093211ef2b8978d72ef6051478faac",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98377,
+       "pxFromFirstRow": 16241
+      },
+      {
+       "step": 197,
+       "afterHit": 1,
+       "tick": 197,
+       "key": "gallop-4",
+       "sha256": "eabc6733d8f800d9810327d396ed9c83a3b2f2b16a6d2c5df15cfebdba33e6b3",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 97570,
+       "pxFromFirstRow": 16301
+      },
+      {
+       "step": 198,
+       "afterHit": 2,
+       "tick": 198,
+       "key": "gallop-5",
+       "sha256": "c5fad62e74e6a9362ef19ac56ac9baf0ca0a8ef62467ce5dcc083bea51d7e29a",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98423,
+       "pxFromFirstRow": 17622
+      },
+      {
+       "step": 199,
+       "afterHit": 3,
+       "tick": 199,
+       "key": "gallop-5",
+       "sha256": "9a216c0195090ebf64442afa8e49f04f09947609bd323d31360172ca0a22568b",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98566,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 200,
+       "afterHit": 4,
+       "tick": 200,
+       "key": "gallop-5",
+       "sha256": "c0c8e7273d96cdf94852d31555699e61a07d280538fbbfc1b6a70614a5139648",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98418,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 201,
+       "afterHit": 5,
+       "tick": 201,
+       "key": "gallop-5",
+       "sha256": "159ef141c3bb91a75ac0f3add001974a9c514bb9af643d60bdf358f0aeba8028",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98364,
+       "pxFromFirstRow": 0
+      }
+     ]
+    }
+   ],
+   "sheet": {
+    "file": "Dusk Knight - the knight's flash at a hit, step by step, the game's own stills, Flashing on, reduced and off, upright phone at 100 percent - 3388x2034.jpg",
+    "bytes": 2066775,
+    "percent": 100,
+    "sha256": "cf84093b19c552447b10ee78a09845ca2cc6425b0dc245de429cf794d8085156"
+   }
+  },
+  {
+   "window": "phoneSideways",
+   "name": "sideways phone",
+   "width": 2556,
+   "height": 1179,
+   "hitStep": 1118,
+   "pxPerL": 128.58892297204727,
+   "cell": [
+    334,
+    296
+   ],
+   "field": "the window's own (the app's windowView)",
+   "painterSha256": "e9e35ac2461d7a39ea4c6c814f0e28a9902e8d1478a24a2bc022a760929b6353",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "rows": [
+    {
+     "flashing": "on",
+     "flashingBy": "none asked",
+     "cells": [
+      {
+       "step": 1116,
+       "afterHit": -2,
+       "tick": 1116,
+       "key": "gallop-3",
+       "sha256": "9c1dc00964b2d4b89ab2a988ef6b4e1e7468110981d489f3560f946676bbd089",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1117,
+       "afterHit": -1,
+       "tick": 1117,
+       "key": "gallop-3",
+       "sha256": "e2e4e905503fcb1f873de9c81de04a7990dc654bc88bdd5dc14086209bee3a8e",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 96396,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1118,
+       "afterHit": 0,
+       "tick": 1118,
+       "key": "gallop-3",
+       "sha256": "c3e8581eaef8e4af90591aa9ca834594171a0e7879ee43d99778679ced9420eb",
+       "dataColourPx": 11270,
+       "pxFromStepBefore": 98313,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1119,
+       "afterHit": 1,
+       "tick": 1119,
+       "key": "gallop-4",
+       "sha256": "d8bf5198b29ac1546346b527448e9fb226a03a9df05f12e80474c745f4a2096f",
+       "dataColourPx": 10992,
+       "pxFromStepBefore": 90740,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1120,
+       "afterHit": 2,
+       "tick": 1120,
+       "key": "gallop-4",
+       "sha256": "d1871bc00391eb01cfe859e52dfad086769228a7a99c040d121e1c611bfbb327",
+       "dataColourPx": 10999,
+       "pxFromStepBefore": 91572,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1121,
+       "afterHit": 3,
+       "tick": 1121,
+       "key": "gallop-4",
+       "sha256": "4eac2bfb3252bc8757eb9803edce9cfd688f549df1be7d08ab86f8dc73d9d62d",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98599,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1122,
+       "afterHit": 4,
+       "tick": 1122,
+       "key": "gallop-4",
+       "sha256": "1c267dc278ebef483c01e4fb67476bd27b538d626d0840b8e41023d8376bf044",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98682,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1123,
+       "afterHit": 5,
+       "tick": 1123,
+       "key": "gallop-5",
+       "sha256": "0b3068c795e570637f2c11473a912b98759baa9f8f5118ad49ec33167fc549c7",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98399,
+       "pxFromFirstRow": 0
+      }
+     ]
+    },
+    {
+     "flashing": "reduced",
+     "flashingBy": "the scene's setFlashing",
+     "cells": [
+      {
+       "step": 1116,
+       "afterHit": -2,
+       "tick": 1116,
+       "key": "gallop-3",
+       "sha256": "9c1dc00964b2d4b89ab2a988ef6b4e1e7468110981d489f3560f946676bbd089",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1117,
+       "afterHit": -1,
+       "tick": 1117,
+       "key": "gallop-3",
+       "sha256": "e2e4e905503fcb1f873de9c81de04a7990dc654bc88bdd5dc14086209bee3a8e",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 96396,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1118,
+       "afterHit": 0,
+       "tick": 1118,
+       "key": "gallop-3",
+       "sha256": "8414993817c6b0213c732e525c25c6bcaa3365a92d3329e4457ab2b4d88148f0",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98313,
+       "pxFromFirstRow": 16882
+      },
+      {
+       "step": 1119,
+       "afterHit": 1,
+       "tick": 1119,
+       "key": "gallop-4",
+       "sha256": "89d527525d53d2e30df4929261758dba98b34705c66295d86af44872f5f92bed",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98352,
+       "pxFromFirstRow": 16164
+      },
+      {
+       "step": 1120,
+       "afterHit": 2,
+       "tick": 1120,
+       "key": "gallop-4",
+       "sha256": "408e705119f0a36a7f6f1580b244463a77940e090a7ee5294db558f5e9677224",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98440,
+       "pxFromFirstRow": 16220
+      },
+      {
+       "step": 1121,
+       "afterHit": 3,
+       "tick": 1121,
+       "key": "gallop-4",
+       "sha256": "4eac2bfb3252bc8757eb9803edce9cfd688f549df1be7d08ab86f8dc73d9d62d",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98598,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1122,
+       "afterHit": 4,
+       "tick": 1122,
+       "key": "gallop-4",
+       "sha256": "1c267dc278ebef483c01e4fb67476bd27b538d626d0840b8e41023d8376bf044",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98682,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1123,
+       "afterHit": 5,
+       "tick": 1123,
+       "key": "gallop-5",
+       "sha256": "0b3068c795e570637f2c11473a912b98759baa9f8f5118ad49ec33167fc549c7",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98399,
+       "pxFromFirstRow": 0
+      }
+     ]
+    },
+    {
+     "flashing": "off",
+     "flashingBy": "the scene's setFlashing",
+     "cells": [
+      {
+       "step": 1116,
+       "afterHit": -2,
+       "tick": 1116,
+       "key": "gallop-3",
+       "sha256": "9c1dc00964b2d4b89ab2a988ef6b4e1e7468110981d489f3560f946676bbd089",
+       "dataColourPx": 0,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1117,
+       "afterHit": -1,
+       "tick": 1117,
+       "key": "gallop-3",
+       "sha256": "e2e4e905503fcb1f873de9c81de04a7990dc654bc88bdd5dc14086209bee3a8e",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 96396,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1118,
+       "afterHit": 0,
+       "tick": 1118,
+       "key": "gallop-3",
+       "sha256": "84ac900094825676b585134e78303ff3aef4a55815e6f64c3f00dea8b87d1411",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98285,
+       "pxFromFirstRow": 16929
+      },
+      {
+       "step": 1119,
+       "afterHit": 1,
+       "tick": 1119,
+       "key": "gallop-4",
+       "sha256": "8a85c36943bfb0a101802aa2bbd31bb196ac1238fabd5055e7fad18ee2eec0e1",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98335,
+       "pxFromFirstRow": 16220
+      },
+      {
+       "step": 1120,
+       "afterHit": 2,
+       "tick": 1120,
+       "key": "gallop-4",
+       "sha256": "cb20952b009b48ea05b7eaa6616109742e62978b76441ae948add1a48f903ed6",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98433,
+       "pxFromFirstRow": 16267
+      },
+      {
+       "step": 1121,
+       "afterHit": 3,
+       "tick": 1121,
+       "key": "gallop-4",
+       "sha256": "4eac2bfb3252bc8757eb9803edce9cfd688f549df1be7d08ab86f8dc73d9d62d",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98563,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1122,
+       "afterHit": 4,
+       "tick": 1122,
+       "key": "gallop-4",
+       "sha256": "1c267dc278ebef483c01e4fb67476bd27b538d626d0840b8e41023d8376bf044",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98682,
+       "pxFromFirstRow": 0
+      },
+      {
+       "step": 1123,
+       "afterHit": 5,
+       "tick": 1123,
+       "key": "gallop-5",
+       "sha256": "0b3068c795e570637f2c11473a912b98759baa9f8f5118ad49ec33167fc549c7",
+       "dataColourPx": 0,
+       "pxFromStepBefore": 98399,
+       "pxFromFirstRow": 0
+      }
+     ]
+    }
+   ],
+   "sheet": {
+    "file": "Dusk Knight - the knight's flash at a hit, step by step, the game's own stills, Flashing on, reduced and off, sideways phone at 100 percent - 3388x2034.jpg",
+    "bytes": 2077626,
+    "percent": 100,
+    "sha256": "fe1542d064272c2e6c58b344f8c5d0c30d06f0dd24e7e9c8b304f00149ec883d"
+   }
+  }
+ ]
+}

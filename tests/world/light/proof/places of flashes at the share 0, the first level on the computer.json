@@ -1,0 +1,100 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "what": "the blocks of the screen over the guide's flashes in a second, with a light and without it, block by block; a probe of the floors' seat around the one method's own functions, STATED until a test holds it; no record of the method",
+ "tool": {
+  "file": "assets-src/fx-flare/flash_guide.py",
+  "rev": "72872316a2fe81924b5ca302bde942a7a2281723",
+  "sha256": "21ac29d4dc658febdd1ac8ab847731f1a999fbdd8da05c8f791927df5d797821"
+ },
+ "folder": "guide-wide-first-s0",
+ "window": "wide",
+ "without": "nolight",
+ "terms": {
+  "flashesInASecondOver": 3,
+  "changeOfRelativeLuminance": 0.1,
+  "theDarkerStateBelow": 0.8,
+  "fieldCssPx": [
+   341,
+   256
+  ],
+  "shareOfTheField": 0.25,
+  "toolsBlockCssPx": 10,
+  "stepsInASecond": 60
+ },
+ "atBlocks": {
+  "60 css px": {
+   "without": {
+    "places": 0,
+    "withinOneField_px": 0,
+    "mostFlashes": 3
+   },
+   "with": {
+    "rule28": {
+     "places": 0,
+     "new": 0,
+     "gone": 0,
+     "mostNewInOneAndTheSameSecond": 0,
+     "withinOneField_px": 0,
+     "mostFlashes": 3,
+     "theNewPlaces": [],
+     "theGonePlaces": []
+    },
+    "uptopainting": {
+     "places": 0,
+     "new": 0,
+     "gone": 0,
+     "mostNewInOneAndTheSameSecond": 0,
+     "withinOneField_px": 0,
+     "mostFlashes": 3,
+     "theNewPlaces": [],
+     "theGonePlaces": []
+    },
+    "darkerfield": {
+     "places": 0,
+     "new": 0,
+     "gone": 0,
+     "mostNewInOneAndTheSameSecond": 0,
+     "withinOneField_px": 0,
+     "mostFlashes": 3,
+     "theNewPlaces": [],
+     "theGonePlaces": []
+    }
+   }
+  },
+  "20 css px": {
+   "without": {
+    "places": 82,
+    "withinOneField_px": 14400,
+    "mostFlashes": 6
+   },
+   "with": {
+    "rule28": {
+     "places": 193,
+     "new": 125,
+     "gone": 14,
+     "mostNewInOneAndTheSameSecond": 45,
+     "withinOneField_px": 23600,
+     "mostFlashes": 8
+    },
+    "uptopainting": {
+     "places": 69,
+     "new": 15,
+     "gone": 28,
+     "mostNewInOneAndTheSameSecond": 6,
+     "withinOneField_px": 12400,
+     "mostFlashes": 6
+    },
+    "darkerfield": {
+     "places": 63,
+     "new": 15,
+     "gone": 34,
+     "mostNewInOneAndTheSameSecond": 6,
+     "withinOneField_px": 11200,
+     "mostFlashes": 6
+    }
+   }
+  }
+ },
+ "shareOfTheTick": null,
+ "pictures": 180
+}

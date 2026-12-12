@@ -1,0 +1,874 @@
+{
+ "made": "python3 tests/world/light/dev/film-leaf.py out/work/light/film-ipad --see tests/world/light/dev/film-seen-ipad.txt --films --of on the iPad",
+ "film": "node tests/world/light/dev/light-film.mjs --ride judged/la1-1-none-seed-20261202-ipad.json --from 30000 --steps 180 --window ipad --ways today,plain,eased --out out/work/light/film-ipad",
+ "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+ "steps": [
+  30000,
+  30179
+ ],
+ "window": [
+  2048,
+  1536
+ ],
+ "drawing": "software (SwiftShader)",
+ "box": [
+  664,
+  408,
+  720,
+  720
+ ],
+ "blockPx": 60,
+ "measures": {
+  "today": {
+   "framesWithABlockMovingATenthInOneStep": 39,
+   "largestSuchAreaPx": 36000,
+   "framesWithSuchAreaOverTheGuides": 6,
+   "largestOneStepMoveOfTheBoxMean": 0.0195,
+   "flashesInAnyOneSecond": {
+    "mostOfABlock": 4,
+    "pxOfBlocksWithThreeOrMore": 10800,
+    "pxOfBlocksWithMoreThanThree": 3600
+   }
+  },
+  "plain": {
+   "framesWithABlockMovingATenthInOneStep": 39,
+   "largestSuchAreaPx": 61200,
+   "framesWithSuchAreaOverTheGuides": 10,
+   "largestOneStepMoveOfTheBoxMean": 0.0355,
+   "flashesInAnyOneSecond": {
+    "mostOfABlock": 3,
+    "pxOfBlocksWithThreeOrMore": 3600,
+    "pxOfBlocksWithMoreThanThree": 0
+   },
+   "whatTheLightAddsToTheBoxMean": {
+    "least": 0.0591,
+    "most": 0.0867,
+    "mean": 0.0678,
+    "largestOneStepMove": 0.0197,
+    "stepsMovingOverAThirdOfItsMost": 0
+   }
+  },
+  "eased": {
+   "framesWithABlockMovingATenthInOneStep": 37,
+   "largestSuchAreaPx": 36000,
+   "framesWithSuchAreaOverTheGuides": 6,
+   "largestOneStepMoveOfTheBoxMean": 0.0305,
+   "flashesInAnyOneSecond": {
+    "mostOfABlock": 3,
+    "pxOfBlocksWithThreeOrMore": 3600,
+    "pxOfBlocksWithMoreThanThree": 0
+   },
+   "whatTheLightAddsToTheBoxMean": {
+    "least": 0.0591,
+    "most": 0.0867,
+    "mean": 0.068,
+    "largestOneStepMove": 0.0114,
+    "stepsMovingOverAThirdOfItsMost": 0
+   }
+  }
+ },
+ "whatTheLightAddsToTheBoxMeanStepByStep": {
+  "plain": [
+   0.0591,
+   0.0591,
+   0.0591,
+   0.0592,
+   0.0594,
+   0.0594,
+   0.0595,
+   0.0595,
+   0.0597,
+   0.0597,
+   0.0599,
+   0.06,
+   0.06,
+   0.0601,
+   0.0601,
+   0.06,
+   0.0601,
+   0.0602,
+   0.0601,
+   0.0603,
+   0.0603,
+   0.076,
+   0.0763,
+   0.076,
+   0.0762,
+   0.0762,
+   0.0858,
+   0.0859,
+   0.0865,
+   0.0867,
+   0.0789,
+   0.0794,
+   0.0797,
+   0.0802,
+   0.0803,
+   0.0605,
+   0.0607,
+   0.0736,
+   0.0737,
+   0.073,
+   0.073,
+   0.0728,
+   0.0728,
+   0.0734,
+   0.0741,
+   0.0744,
+   0.0595,
+   0.0603,
+   0.0606,
+   0.061,
+   0.0613,
+   0.061,
+   0.0609,
+   0.0611,
+   0.0612,
+   0.0613,
+   0.0617,
+   0.0617,
+   0.0618,
+   0.0617,
+   0.0618,
+   0.0619,
+   0.062,
+   0.0621,
+   0.0622,
+   0.0624,
+   0.0624,
+   0.0624,
+   0.0625,
+   0.0628,
+   0.0628,
+   0.0629,
+   0.0765,
+   0.0768,
+   0.0763,
+   0.0765,
+   0.0761,
+   0.0759,
+   0.0765,
+   0.0773,
+   0.0777,
+   0.0622,
+   0.0629,
+   0.0636,
+   0.064,
+   0.0639,
+   0.0639,
+   0.0639,
+   0.0763,
+   0.0764,
+   0.0759,
+   0.0758,
+   0.0752,
+   0.0752,
+   0.0758,
+   0.0762,
+   0.0765,
+   0.0622,
+   0.0629,
+   0.0634,
+   0.0636,
+   0.0637,
+   0.0636,
+   0.0635,
+   0.0766,
+   0.0766,
+   0.0766,
+   0.0767,
+   0.0767,
+   0.0768,
+   0.0769,
+   0.0768,
+   0.0769,
+   0.0631,
+   0.063,
+   0.063,
+   0.063,
+   0.0632,
+   0.0633,
+   0.0635,
+   0.0637,
+   0.0636,
+   0.0635,
+   0.0772,
+   0.0772,
+   0.0766,
+   0.0766,
+   0.076,
+   0.076,
+   0.0761,
+   0.0766,
+   0.0769,
+   0.0617,
+   0.0626,
+   0.0631,
+   0.0631,
+   0.0631,
+   0.063,
+   0.0628,
+   0.0754,
+   0.0754,
+   0.0749,
+   0.0748,
+   0.0743,
+   0.0742,
+   0.0743,
+   0.0752,
+   0.0753,
+   0.061,
+   0.0614,
+   0.0618,
+   0.0619,
+   0.0616,
+   0.0617,
+   0.0614,
+   0.0612,
+   0.0613,
+   0.0611,
+   0.0611,
+   0.0613,
+   0.0612,
+   0.0614,
+   0.0615,
+   0.0614,
+   0.0615,
+   0.0615,
+   0.0614,
+   0.0615,
+   0.0614,
+   0.0612,
+   0.0613,
+   0.0614,
+   0.0613,
+   0.0615,
+   0.0774,
+   0.0774,
+   0.0765,
+   0.0763,
+   0.0757,
+   0.0756
+  ],
+  "eased": [
+   0.0591,
+   0.0591,
+   0.0591,
+   0.0592,
+   0.0594,
+   0.0594,
+   0.0595,
+   0.0595,
+   0.0597,
+   0.0597,
+   0.0599,
+   0.06,
+   0.06,
+   0.0601,
+   0.0601,
+   0.06,
+   0.0601,
+   0.0602,
+   0.0601,
+   0.0603,
+   0.0603,
+   0.0717,
+   0.0758,
+   0.076,
+   0.0762,
+   0.0762,
+   0.0802,
+   0.0836,
+   0.0858,
+   0.0867,
+   0.083,
+   0.0808,
+   0.0799,
+   0.0802,
+   0.0803,
+   0.0717,
+   0.0668,
+   0.0729,
+   0.0743,
+   0.0734,
+   0.0731,
+   0.0728,
+   0.0728,
+   0.0734,
+   0.0741,
+   0.0744,
+   0.0669,
+   0.0625,
+   0.0611,
+   0.061,
+   0.0613,
+   0.061,
+   0.0609,
+   0.0611,
+   0.0612,
+   0.0613,
+   0.0617,
+   0.0617,
+   0.0618,
+   0.0617,
+   0.0618,
+   0.0619,
+   0.062,
+   0.0621,
+   0.0622,
+   0.0624,
+   0.0624,
+   0.0624,
+   0.0625,
+   0.0628,
+   0.0628,
+   0.0629,
+   0.0718,
+   0.0762,
+   0.0763,
+   0.0765,
+   0.0761,
+   0.0759,
+   0.0765,
+   0.0773,
+   0.0777,
+   0.0701,
+   0.0655,
+   0.0641,
+   0.064,
+   0.0639,
+   0.0639,
+   0.0639,
+   0.0722,
+   0.0759,
+   0.0759,
+   0.0758,
+   0.0752,
+   0.0752,
+   0.0758,
+   0.0762,
+   0.0765,
+   0.0693,
+   0.0653,
+   0.0638,
+   0.0636,
+   0.0637,
+   0.0636,
+   0.0635,
+   0.072,
+   0.0751,
+   0.0763,
+   0.0767,
+   0.0767,
+   0.0768,
+   0.0769,
+   0.0768,
+   0.0769,
+   0.0697,
+   0.0659,
+   0.0644,
+   0.0635,
+   0.0634,
+   0.0633,
+   0.0635,
+   0.0637,
+   0.0636,
+   0.0635,
+   0.0724,
+   0.0764,
+   0.0766,
+   0.0766,
+   0.076,
+   0.076,
+   0.0761,
+   0.0766,
+   0.0769,
+   0.0693,
+   0.0651,
+   0.0635,
+   0.0631,
+   0.0631,
+   0.063,
+   0.0628,
+   0.0714,
+   0.075,
+   0.0749,
+   0.0748,
+   0.0743,
+   0.0742,
+   0.0743,
+   0.0752,
+   0.0753,
+   0.0682,
+   0.064,
+   0.0625,
+   0.062,
+   0.0616,
+   0.0617,
+   0.0614,
+   0.0612,
+   0.0613,
+   0.0611,
+   0.0611,
+   0.0613,
+   0.0612,
+   0.0614,
+   0.0615,
+   0.0614,
+   0.0615,
+   0.0615,
+   0.0614,
+   0.0615,
+   0.0614,
+   0.0612,
+   0.0613,
+   0.0614,
+   0.0613,
+   0.0615,
+   0.0724,
+   0.0768,
+   0.0765,
+   0.0763,
+   0.0757,
+   0.0756
+  ]
+ },
+ "lightsStepByStep": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  3,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2
+ ],
+ "liveShapesWhereTheyChange": [
+  {
+   "step": 30000,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30021,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30026,
+   "shapes": [
+    "greatsword live sector",
+    "knight_lance live capsule",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30030,
+   "shapes": [
+    "knight_lance live capsule",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30035,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30037,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30046,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30072,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30081,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30088,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30097,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30104,
+   "shapes": [
+    "knight_lance live capsule",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30113,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30123,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30132,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30139,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30148,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30174,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  }
+ ],
+ "swingsOfTheSword": [
+  {
+   "step": 30021,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0142,
+    "plain": 0.03,
+    "eased": 0.0257
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.076,
+    "eased": 0.0717
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30037,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0158,
+    "plain": 0.0286,
+    "eased": 0.0219
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0736,
+    "eased": 0.0729
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30072,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0174,
+    "plain": 0.0311,
+    "eased": 0.0264
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0765,
+    "eased": 0.0718
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30088,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0173,
+    "plain": 0.0297,
+    "eased": 0.0256
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0763,
+    "eased": 0.0722
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30123,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0169,
+    "plain": 0.0306,
+    "eased": 0.0258
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0772,
+    "eased": 0.0724
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30139,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0175,
+    "plain": 0.0301,
+    "eased": 0.0261
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0754,
+    "eased": 0.0714
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30174,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0195,
+    "plain": 0.0355,
+    "eased": 0.0305
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0774,
+    "eased": 0.0724
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  }
+ ],
+ "strips": [
+  {
+   "what": "THE LARGEST ONE-STEP RISE of the light as it was",
+   "steps": [
+    30172,
+    30179
+   ]
+  },
+  {
+   "what": "A SWING OF THE SWORD, from the step before it is live (does rule 28 dull it?)",
+   "steps": [
+    30087,
+    30094
+   ]
+  }
+ ],
+ "label": "MEASURED on these pictures: one run of steps, one window, software drawing, JPEG pictures. Relative luminance by the web guide's formula.",
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the light in motion step by step, before and after rule 28, on the iPad - 2424x4119.jpg",
+   "bytes": 2669542,
+   "quality": 86,
+   "size": [
+    2424,
+    4119
+   ]
+  }
+ ],
+ "films": [
+  {
+   "file": "Dusk Knight - Working - the light in motion, the game as it is, before rule 28 and after, on the iPad, at the rules own speed - 1920x676.mp4",
+   "bytes": 2758374,
+   "picturesASecond": 60,
+   "pictures": 180
+  },
+  {
+   "file": "Dusk Knight - Working - the light in motion, the game as it is, before rule 28 and after, on the iPad, at a quarter of the speed - 1920x676.mp4",
+   "bytes": 3067167,
+   "picturesASecond": 15,
+   "pictures": 180
+  }
+ ]
+}
