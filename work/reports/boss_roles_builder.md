@@ -101,6 +101,111 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 14, THE LAST OF THE FIRST PASS: 38 CHANGES, 32 CAUGHT, 6 STOOD: 2 HELD NOW BY TESTS (THE SPEED OF A CARRIED GIANT; A RIDE OUT OF THE BODY THAT LEAVES NO REACH), 4 EQUALITIES AND TIES; EVERY ONE OF THE 480 LINES DRAWN ONCE (the lead's br192 and br184, Dec 11, 2026; written 8:38 PM MT, Dec 11, 2026, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 98 files (the three
+new test files of sweep 13 added); list 2, 262 files. NOT RUN under a change: the slowest files of the
+folder and every test outside `tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept.
+
+SWEEP 14, MEASURED, 7:54:04 to 8:32:20 PM MT, on the tree of 3e79956e: 38 changes drawn by seed 14, the
+38 lines the thirteen sweeps left (index.ts 36, kit.ts 1, beats.ts 1); CAUGHT 32 (list 1: 31; list 2: 1,
+index.ts l.1226); STOOD 6, all of index.ts; none hung. After every change the file was put back and
+compared with the kept copy (cmp); at the end the three files the same bytes.
+BESIDE THE RUN, said as the rule asks: no test, no tsc, no build and no edit of the tree. Mails: the
+hand-in of sweep 13 to the lead, one line to the boss builder, the keeper's row O3263 read and answered
+(below). Three calls of the API (the pool, 4,906 left; the size and the pull of the knight painter's
+record, 1,156,114 B, to scratch outside the clone). Reads of warlord-la4.ts, warlord.ts, role.ts and
+types.ts for that answer, and one tail of the sweep's log. ONE SLIP: a search of mine over
+`src/sim/boss/*.ts` read beats.ts, index.ts and kit.ts while the tool was changing them. It wrote
+nothing; what I took from it (where beats.ts says a moment) was read again on the clean file after the
+run and was the same. The sweep's own verdicts do not rest on it. Not to be done again: no read of the
+three files while the tool runs.
+
+EACH ROW READ AT ITS COLUMN BY A SCRIPT before a verdict was written. And the six were laid again exactly
+as the tool laid them against the eighteen sweep files (`recheck14.py`, scratch), MEASURED alone, 8:35:34
+to 8:36:23 PM MT: 2 RED, each in the file named below, 4 green (the equalities and the tie); the files
+back by cmp.
+
+THE SIX THAT STOOD (lines of `src/sim/boss/index.ts`, the boss builder's file, from 1):
+1. l.2369, carried, `boss.vel.y = dy * ctx.data.stepHz;`, `*` to `/`: HELD NOW BY A TEST. A LINE OF THE
+   LATER LANDS: in the Keep no rule of the land carries a body (R89). The contract's Enemy.vel is in L a
+   second; with the change a carried giant's speed along y was its movement of the tick OVER the ticks
+   of a second. It stood because the older scene (land-rule-ask.test.ts) carries the body along x alone,
+   where that part is nothing either way. (The line above it, the part along x, was caught in sweep 7.)
+   HELD: `tests/sim/boss/giant-sweep-carry-turn.test.ts`, the file of sweep 12, its one test made wider:
+   every carried tick of its scenes (along x both ways, off both axes, straight along y both ways, held
+   in place) now asks the speed in both parts: the movement by the second, and nothing where the rule
+   held it. RED with the change (1 of 1; land-rule-ask.test.ts 75 of 75 green beside it); green without.
+2. l.1163, wayOutOf, `if (reach <= 0) return null;`, `<=` to `<`: HELD NOW BY A TEST. Addendum 008, rule
+   4, as the function's own words hold it: "Where neither side is free, or the ride out leaves no reach,
+   the check fails". With the change a knight over the body, ALL of whose reach went on the ride out to
+   the last bit, went on to the check with a reach of nothing; where the shove set him clear of the
+   handed mark he was told a way he had no stride left to take. It stood because no scene of the lists
+   has a tell whose reach is the shove's whole ticks of strides to the last bit. A PLAYER meets it only
+   on that one tell in a slot begun over the body: seldom, but the addendum's own rule.
+   HELD: `tests/sim/boss/giant-sweep-way-out.test.ts`, clause 9 (one test, the file's ninth): the knight
+   over the body at thirteen depths and the file's turns, the handed mark across the ring, the rider's
+   own `shoveWay`; the tell is the margin and the shove's ticks; a tick of reach more, a way; a tick
+   fewer, none, at every depth; and where the check's own sum comes to nothing to the last bit, none. The
+   sum is nothing at nine of the scenes today (MEASURED by a print taken out again); the clause asks that
+   one at least was, so that settings which move the sum off nothing at every depth turn it red for the
+   scene's sake, not the game's. RED with the change (1 of 9, the clause; over.test.ts 4 of 4 green
+   beside it); green without.
+3. l.434, `if (inner > 0) edges.push(...)`, `>` to `>=`: an equality, an edge of radius nothing laid where
+   the body's radius less the clear distance is a solid's end's radius to the last bit. No test laid.
+4. l.1604, the fan's count, `return away >= fromDamage - EDGE;`, `>=` to `>`: an equality by the margin, a
+   place the clear distance less the margin from the fan to the last bit. No test laid.
+5. l.2615, onShield, `... >= -EDGE * hypot(dx, dy);`, `>=` to `>`: an equality by the margin, a hit whose
+   origin lies the margin behind the line across the aim to the last bit. No test laid.
+6. l.3352, the feelers, `hit.t < near.t`, `<` to `<=`: a tie, two rays that meet solids at one distance
+   to the last bit. Where both meet the same solid the change changes nothing; two solids mirrored about
+   the way are a tie the plan names no rule for. No test laid.
+Rows 3 to 6 are verdicts BY READING, as the earlier equalities are; no scene was built to the last bit
+for them.
+
+THE FIRST PASS IS ENDED, MEASURED by the tool's count after the run: of the lines both bosses run, by the
+Giant's set, index.ts 446 of 446 lines drawn, kit.ts 14 of 14, beats.ts 20 of 20: 480 of 480; of the
+Ogre's own set (sweeps 4 and 5), index.ts 74 of 74, breaker.ts 1 of 1, breaker-la1.ts 11 of 11. The
+tool draws a line once, one sign of it. WHAT A SECOND PASS WOULD HOLD, the other signs of the lines
+drawn, by the same count: the Giant's set 632 changes on 255 lines (index.ts 611 on 245, kit.ts 2 on 1,
+beats.ts 19 on 9); the Ogre's own 78 on 32 (index.ts 76 on 31, breaker-la1.ts 2 on 1). NOT BEGUN.
+
+THE KEEPER'S ROW O3263 (8:14 PM MT; the five points of the knight's painter on what the Khan's drawing
+wants of the rules), ANSWERED 8:21 PM MT, by reading the lines of this line's head, nothing run, nothing
+built: (1) the old fork's Outriders at a new call NOT HELD, by a marked pick (warlord-la4.ts l.297 to
+l.311, the pick and its undo l.317 to l.320); (2) the tick of the snap NOT HELD in the state, HELD as the
+moment the beats send (l.321 to l.325); (3) the settle HELD IN PART (the call's recovery in role.ts l.268
+to l.270 and warlord.ts l.1346; the fork's `from`; the tick the window shut not held); (4) which body is
+an Outrider HELD on f74fc1d0 (not landed), not on main; (5) where the ribbon ties HELD as the banner's
+foot on the ground (warlord.ts l.403 to l.409), its height and its dip the look's. My picks if asked,
+none built: the undo as named for (1); one tick each in the fork's bag for (2) and (3), which would move
+the Khan's hash, so the lead's to say. BUILD NOTHING BEFORE THE LEAD'S WORD stands.
+
+MEASURED on this head's tree, alone: `tsc --noEmit` exit 0, no line (8:36:37 to 8:36:50 PM MT); the
+eighteen sweep files with `giant.test.ts`, `breaker.test.ts`, `land-rule-ask.test.ts`,
+`kept-turn.test.ts`, `shared-part.test.ts` and `over.test.ts`, 24 files, 193 tests, 193 passed, 0
+failed, 0 skipped (8:36:50 to 8:37:05 PM MT); `node tools/skips.mjs --check` exit 0 (153 rows). NOT RUN
+on this head: the whole of `tests/sim/boss` (no merge and no line of src; the head differs from 3e79956e
+by two test files of mine made wider and this record), the whole `npm test`, `npm run build`.
+`src/data/MANIFEST.json` not moved; no stored ride moved; no line of `src/`; no new test file. Free
+disk: 3,048 MB.
+
+WHAT A PLAYER SEES: nothing new; tests alone. What the new tests keep from him: in later lands a giant
+that a land's rule carries and whose speed is told a small part of what it is; a knight in a slot begun
+over the boss who is told a way out that all his reach was spent to reach.
+
+THE FOURTEEN SWEEPS TOGETHER: 566 changes; 487 caught (1 more hung, sweep 5); 78 stood: 33 held now by
+tests, 5 by a fact a test holds, 28 equalities and ties, 10 change nothing by reading, 2 no line of the
+first land's bosses.
+
+MY PICK, inside my piece (br184, my own list), built on unless the lead says other: the second pass, the
+bosses a player meets first going first: the Giant's set (the lines both bosses run), 40 a sweep, then
+the Ogre's own. The tool as it stands draws a line once; it is given a second door (a sign not yet
+laid of a line drawn) before sweep 15, scratch, never committed.
+
+NEXT: sweep 15, the first of the second pass; the one test of the pose words (O3162) once fe68830f
+stands in main and the lead names the merge (br205).
+
 ## J2: O3041, SWEEP 13, THE LINES BOTH BOSSES RUN: 41 CHANGES, 37 CAUGHT, 4 STOOD: 3 HELD NOW BY TESTS (THE SIDE A BOSS ROUNDS A SOLID THAT STANDS DEAD ON ITS WAY; A BEARING THE LAND'S RULE TURNS IN ONE PART ALONE; THE BODIES OF THE ONE BAR AS THEIR NUMBER GROWS), 1 EQUALITY (the lead's br192 and br184, Dec 11, 2026; written 7:53 PM MT, Dec 11, 2026, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 95 files (the three

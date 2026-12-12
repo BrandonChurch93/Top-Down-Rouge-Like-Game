@@ -84,6 +84,17 @@
 //    it). The scenes: the same knight under a blow of one tick; begun the tick before the strike or on the
 //    strike's own tick, none; begun the tick after it, a way, as with no blow.
 //
+// 9. THE RIDE OUT OF THE BODY THAT LEAVES NO REACH (addendum 008, rule 4, as wayOutOf holds it: "Where
+//    neither side is free, or the ride out leaves no reach, the check fails"). Sweep 14's change let a knight
+//    on whose ride out of the body ALL his reach went, to the last bit, go on to the check with a reach of
+//    nothing (`if (reach <= 0) return null;` to `<`): where the shove sets him clear of the handed mark he
+//    was told a way. It stood because no scene of the lists has a reach that is the shove's whole ticks of
+//    strides to the last bit. The scenes: a knight over the body, the handed mark across the ring; the tell
+//    whose reach is the shove's ticks of strides, found by the same sum the check makes and asked to be
+//    nothing to the last bit: none; a tick of reach more: a way; a tick fewer: none. He lies at many depths
+//    in the body and the sum comes to nothing at some of them alone: the others ask the tick more and the
+//    tick fewer, and the clause asks that one at least was nothing.
+//
 // No number of the game is typed: every size is a share of the reach, of the knight's hurt circle, of the
 // boss's body or of a width of the settings. The angles are the test's own, off the axes so that both parts
 // of every place count.
@@ -392,6 +403,49 @@ describe("a blow that first hurts on the strike's own tick (ENEMIES-bosses.md l.
       expect(lay('on the strike\'s tick'), `turn ${turn}`).toBe(false);
       expect(lay('the tick after the strike'), `turn ${turn}`).toBe(true);
     }
+  });
+});
+
+describe("a ride out of the boss's body that leaves no reach (addendum 008 rule 4; wayOutOf; sweep 14 of O3041)", () => {
+  it('a knight over the body whose reach is the ticks of the shove\'s way in strides, to the last bit, has no way though the shove sets him clear of the mark; with a tick of reach more he has one, with a tick fewer none', () => {
+    /** How far across the ring from its middle the handed mark lies, in radii: the test's own. */
+    const ACROSS = 3 / 4;
+    /** How deep in the body the knight lies, in its radii: the test's own. */
+    const DEPTHS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((k) => k / 16);
+    let exact = 0;
+    for (const turn of ANGLES) {
+      // The knight at many depths in the body: shoves of many lengths, so that a reach of nothing to the last bit is found.
+      for (const deep of DEPTHS) {
+        const lay = (more: number): { way: boolean; left: number; shoved: number } => {
+          const s = scene((ring) => at(ring, turn, ring.r / 4));
+          const knight = at(s.body.pos, turn + TURN / 3, s.body.radius * deep);
+          const way = (s.f.ctx.modules.rider as { shoveWay?: (state: State, ctx: Ctx, body: unknown, from?: Vec) => { at: Vec; far: number } | null }).shoveWay!(s.f.state, s.f.ctx, s.body, knight)!;
+          const shoved = Math.ceil(way.far / s.stride);
+          const tellS = s.margin + (shoved + more) / s.f.data.stepHz;
+          // The reach the ride out leaves, by the check's own sum: the tell less the margin at the riding speed, less the shove's ticks of strides.
+          const left = Math.max(0, tellS - s.margin) * s.speed - shoved * s.stride;
+          // The handed mark lies across the ring: where the shove sets him he is clear of it by more than the clear distance.
+          const off = at(s.ring, turn + TURN / 2, s.ring.r * ACROSS);
+          expect(away(off, way.at), `turn ${turn}, ${deep} deep`).toBeGreaterThan(s.fromDamage * 2 + s.hurt * 2);
+          const mark: Shape = { kind: 'circle', x: off.x, y: off.y, r: s.hurt };
+          return { way: FRAME.wayOut(s.f.state, s.f.ctx, s.fight, knight, tellS, [mark]), left, shoved };
+        };
+        const none = lay(0);
+        expect(none.shoved, `turn ${turn}, ${deep} deep`).toBeGreaterThan(1);
+        // A tick of reach more, a way; a tick fewer, none: whatever the last bit of the sum.
+        const more = lay(1);
+        expect(more.left, `turn ${turn}, ${deep} deep`).toBeGreaterThan(0);
+        expect(more.way, `turn ${turn}, ${deep} deep: a tick of reach left`).toBe(true);
+        expect(lay(-1).way, `turn ${turn}, ${deep} deep: a tick short`).toBe(false);
+        // The scene of the line: nothing left, to the last bit.
+        if (none.left !== 0) continue;
+        exact += 1;
+        expect(none.way, `turn ${turn}, ${deep} deep: no reach left`).toBe(false);
+      }
+    }
+    // The scene stood: a reach of nothing to the last bit was found and asked. Should the settings move so
+    // that no depth of the list gives one, this line turns red: the scene is owed another depth, the game no cure.
+    expect(exact).toBeGreaterThan(0);
   });
 });
 

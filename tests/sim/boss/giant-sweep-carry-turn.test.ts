@@ -15,6 +15,12 @@
 // hold it again. (The same turned about in its FIRST part, `dx === 0 || ...`, is caught by the older scene
 // and by this one: MEASURED by hand, no change of the sweep.)
 //
+// ITS SPEED IS THE STEP'S (the same lines of `carried`: "its speed is the step's"; the contract's Enemy.vel,
+// in L a second). Sweep 14's change took the height of the movement over the ticks of a second where it
+// takes it times them (`boss.vel.y = dy * ctx.data.stepHz` to `/`). It stood for the same cause: the older
+// scene carries along x alone, where that height is nothing either way. Every carried tick of the scenes
+// here asks the speed in both parts: the movement by the second, and nothing where the rule held it.
+//
 // The door is a double of this file's own, as land-rule-ask.test.ts has one: the boss imports nothing of
 // the enemies. No number of the game is typed: the stride and the turns are the test's own.
 import { describe, expect, it, vi } from 'vitest';
@@ -60,17 +66,20 @@ function inSlot(): BossFixture {
   return f;
 }
 
-/** One carried tick by a movement; gives what the door was asked on it. */
+/** One carried tick by a movement; gives what the door was asked on it. Its speed on that tick is the movement by the second, in both parts. */
 function carry(f: BossFixture, d: Door, by: Vec): number {
   const before = d.asked;
   d.by = by;
   tick(f);
   d.by = null;
+  const vel = bossBody(f).vel;
+  expect(vel.x, `the speed along x of a tick carried by (${by.x}, ${by.y})`).toBeCloseTo(by.x * f.data.stepHz);
+  expect(vel.y, `the speed along y of a tick carried by (${by.x}, ${by.y})`).toBeCloseTo(by.y * f.data.stepHz);
   return d.asked - before;
 }
 
 describe('a carried giant is turned the way its land\'s rule moved it (R89; sweep 12 of O3041)', () => {
-  it('carried straight along x one way and then the other it is turned each way in turn; held in its place by the rule it keeps its turn; carried off both axes it is turned that way', () => {
+  it('carried straight along x one way and then the other it is turned each way in turn; held in its place by the rule it keeps its turn; carried off both axes it is turned that way; on every such tick its speed is the movement by the second', () => {
     const f = inSlot();
     const d = door(f);
     const toward = (way: number): number => Math.cos(own(f).face - way);
@@ -102,5 +111,7 @@ describe('a carried giant is turned the way its land\'s rule moved it (R89; swee
     const off = own(f).face;
     expect(carry(f, d, { x: 0, y: 0 })).toBe(1);
     expect(own(f).face).toBe(off);
+    // A second holds more ticks than one: the movement by the second is not the movement over the second's ticks.
+    expect(STRIDE * f.data.stepHz).toBeGreaterThan(STRIDE / f.data.stepHz);
   });
 });
