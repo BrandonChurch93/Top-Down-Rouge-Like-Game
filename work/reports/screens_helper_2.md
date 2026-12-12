@@ -4,6 +4,145 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3331: THE THINGS WON STAND IN THE STRIP ON EVERY FILE A ROAD NAMES, CALM AND UNDER THE SAVE'S BANNER (9:08 AM Dec 12, 2026 MT, clock read)
+
+The keeper's row O3331 (rule 24 (6), mine): "SCREENS-run.md l.822 (the strip's things are never in the scrolling
+rows, no cap on their number) is not met for defeat_boss_ring, defeat_weapon_revealed, the twins under the save's
+banner and counts past the last form ... Failing test first". Eight commits over
+81a0b32bb4a059d78b2468797d5c372bcf252dc0 (the head handed in for the ninth), not joined with main, and a ninth
+that carries this section alone.
+
+THE PLAN (each line read before it was written): game-plan/SCREENS-run.md l.822 ("They are never in the scrolling
+rows. Each is one line in `name` (18 pt, gold) ... No cap on their number (LR371)"), l.861 (the Defeat: "in the
+things-won strip directly under the title and the header's values, as on Victory, with any `Look won: {look}`
+line (LR371)"); game-plan/LEAD-RULINGS.md l.494 (LR371), l.495 (LR372: "A look that an achievement pays is a thing
+won and stands in the strip of LR371"), l.658 (LR499 (1): each screen's arrangement "is that of its layouts ...
+built by `research/round7/compose/screens/<module>.py`").
+
+### RED FIRST
+e44798b4c79a31272e236139d00ff91d6e29ccc1, tests/ui/binders/results-won-rooms.test.ts alone. MEASURED on the tree
+of 81a0b32b, the file in its first form of 6 tests: 4 failed | 2 passed (6). Victory: 108 road files, 228
+bindings, 22 forms' rooms not carried, 264 faults. Defeat: 144 files, 108 with no strip's form, 133 faults.
+The second red (the app builder's folder): tests/app/banner-over-head.test.ts, MEASURED on dc26340e in the list:
+1 failed | 23 passed (24), `CONTROL, victory, phoneSideways` (see P20).
+
+### The commits over 81a0b32b, in their order
+1. e44798b4c79a31272e236139d00ff91d6e29ccc1: RED, the new test file alone.
+2. b0216e90cf8e38105a2960ed74031887ee14704e: CURE 1, the compose. pipeline/compose/banner_room.py `under(forms,
+   why)`; moments/defeat.py (`RINGS`, `WON`, `strips(mod)`, `more`); moments/victory.py (`more`). 396 new files in
+   pipeline/compose/layouts, each named not approved: defeat 132, victory 264. lay.py defeat exit 0, lint PASS, 252
+   files; lay.py victory exit 0, lint PASS, 480 files.
+3. 4dcc8d69ef89533bdb8d82c84adccd93c33091a1: CURE 2, the carry. CARRY.json +33 names under `build`; 396 files;
+   src/ui/layouts/MANIFEST.json MOVED (3024 layouts, 2628 before; 2087 the build's own; --check exit 0, 0 differ).
+   src/data/MANIFEST.json NOT moved.
+4. 32bc457ca9632b15d595abed4245394ce7cfb9ab: CURE 3, the binder and the tests. g2/banner-room.ts `roomOfMoment`;
+   results.ts WON_FORMS.defeat gains the three moments, SETTLED_FORMS holds each strip's roomed names, `bindEnded`
+   lays only a form of the file's own room (`sameRoom`), `sumOutside` (P18), `closeGold` `apart` (P19). Tests:
+   g2-kit.ts (`overOf`, `wonOf`, `roadOf`; `isRing` by `roadOf`), results-deed-lines, results-figures,
+   results-gold-apart, results-sum-in-view, turned-pieces TURNED 7194 (6402 before, by my count script).
+5. 24553e348d19ffeb6fffb872b4459ac434bf484e: main_menu.ts, `export` before `clearBadge`: the one word of the app
+   builder's O3065 (his 8c45cc3000e667ff286760fffd6c999bab113ed9, READ: one line differs from main), set here so
+   the two heads say the same.
+6. dc26340ee46b9f3b8a1c025bd2f2aedc89ca6fbd: MADE, the makers' own run alone: BASE-TABLE.md, ICONS-OWED.md,
+   parts/SCREENS.md. register.json, pack.json and PARTS.json did not move. Before the run c2, c3 and parts-screens
+   exit 1; after it every check 0.
+7. 93114c60973f1e552e13ef735124da46adbbe242: results-won-rooms (5), the case of P20 written down.
+8. f3eeba24e18115f524a1f9dfa7860e607a49f76a: THE APP BUILDER'S LINES LENT (7:27 AM): the rig of
+   tests/app/banner-over-head.test.ts (the floor reader 8's file of O3019) lays every deed that pays a look done
+   on the account before the Victory's rides; no expect weakened or removed, 24 cases stay 24.
+
+### PICKS (rule 24 (1)), each with its reason and its undo
+P16. EACH OF THE DEFEAT'S THREE OTHER ROAD MOMENTS (the boss's ring, the lord's ring, a weapon revealed) GETS ONE
+     STRIP'S FORM WITH ONE LOOK, by the planning's own module. Plan: SCREENS-run.md l.861; LR499 (1). Reason: a
+     Defeat wins no mount and no land, and the planning's `defeat_look_won` is the one form it laid; the three
+     moments had none, so a look won there was a row of the deeds' lines in the deeds' small letters. Undo: the
+     three names out of `WON` of moments/defeat.py and of CARRY.json, the carry run again, WON_FORMS.defeat back.
+P17. EVERY STRIP'S FORM IS COMPOSED ONCE UNDER EACH BANNER, AND A FILE IS BOUND ONLY WITH THE FORM OF ITS OWN ROOM
+     (`sameRoom`). Plan: l.822; SCREENS-menus.md rule BN (LR365). Reason: a calm form spliced into a file under a
+     banner would stand its head under the banner (O3019), and no form at all sent the things to the deeds' lines.
+     Undo: `under` out of the two moments' files, the 33 names out, `sameRoom` to the calm form.
+P18. `sumOutside`: THE SUM IS SET BESIDE THE LIST WHERE NOTHING STANDS ACROSS AND THE WINDOW STILL HOLDS THE SUM
+     WHOLE. Rule: the lead's row (1) of Dec 6, 2026, 8:51 AM MT, "THE SUM ALWAYS IN VIEW" (as results.ts cites
+     it; no line rules the inset of the sum in a box lower than the composer laid). Reason: iPad at Text 125 under
+     either banner, a Defeat with a weapon revealed and a look won: the module leaves a list lower than the sum
+     with its insets, so the sum scrolled and rows were cut (red by results-sum-in-view before the cure). Undo:
+     the one condition of `sumOutside` that says so.
+P19. `closeGold` `apart`: A FILE THAT ITSELF LAYS ITS FIRST TWO GOLD LINES A LINE LESS A FOOT'S SHARE APART IS
+     CLOSED. Rule: row O1822's, of the page, whoever laid the room. Reason: computer at Text 150, defeat_lord_ring_won_1 and defeat_weapon_revealed_won_1: the module
+     spreads the gold's lines 0.67 and 0.72 of a line apart (red by results-gold-apart before the cure). Undo:
+     `apart` out of `closeGold`.
+P20. UNDER A BANNER A STRIP'S FORM FOLLOWS O3042'S ORDER: THE HEAD GIVES UP ITS RULE, THEN ITS SEAL, WHERE THAT
+     KEEPS THE STRIP AND THE STAT PLATES ON THE PAGE (banner_room.py `build` and the two screens' `holds`, as
+     O3042 built them: the new forms go the same way, no new word of the compose). Plan: l.822
+     ("never in the scrolling rows") over the head's crest, which no line of the plan holds in the room under a
+     banner. MEASURED: on the troubled Victory of the first road, one look won, sideways phone, Text 100, the head
+     kept gives crest 4 and the look's line in the window that scrolls; the head paid gives crest 0, the three
+     stat plates and the look's line on the page. The compose stays as committed (a try that kept the head was
+     taken back). The app builder lent the rig of banner-over-head on three terms (7:27 AM): (1) the rig alone
+     turns, its Victory's rides win no look; (2) the case is held by results-won-rooms (5), my choice of his two;
+     (3) failing first, then green alone and in the list. Undo: the strip's forms under a banner built
+     with no `holds` (the head whole), composed and carried again; the rig's `deedsDone` out.
+     results-won-rooms (5), MEASURED: at Text 100 the Victory has 4 such files (the first road and the unopened
+     chests, sideways phone, under each banner), the Defeat 2 (the standard road, sideways phone), 0 faults.
+
+### MEASURED
+Every figure below was taken on the tree of f3eeba24e18115f524a1f9dfa7860e607a49f76a (commit 8) unless it says
+otherwise; the commit that carries this section adds this file alone. My lists are NOT the whole `npm test`.
+- tests/ui whole: 428 files passed | 1 skipped (429); 4296 passed | 7 expected fail | 6 skipped (4309); exit 0;
+  2055.25 s. The count of lacking ids read just before: 0.
+- The rest (tests/app, tests/tools, tests/world/kit without the lay file, tests/doorways, tests/sim/cards,
+  tests/sim/chests, tests/data/land-rule-names, five files of tests/capture, tests/packs, tests/page/boot-mark):
+  5 files failed | 451 passed (456); 5 failed | 6270 passed | 48 expected fail | 1 skipped | 1 todo (6325);
+  exit 1; 1903.97 s. THE FIVE REDS, none of this row:
+  - tests/doorways/picture-memory, picture-forecast, one-window: the ledger is NOT CURRENT, THE PROBER'S;
+    tests/doorways/rights: the kit builder's rows of ASSETS.md. All four as on the head handed in (81a0b32b).
+  - tests/app/road-walk.test.ts, 1 failed: `wide, gold and the earned doors`, TestTimeoutError 120000 ms IN THE
+    LIST. ALONE on dc26340e (commit 6; no file of src moved since): 16 passed (16), exit 0, 530.65 s, that case
+    103,692 ms and the iPad's 102,145 ms of the 120,000 the file allows. The same file had 1 failed in a list
+    of mine of 3:12 AM today, before this row was begun (/tmp/one/l17-plain.out). Where the time goes (STATED from a probe of
+    mine, held by no test): the Codex's Bestiary, 189 live controls on each of two places in the wide window,
+    each press composed again at 172 to 225 ms. The file is the app builder's and the screen is not mine: said
+    to him in one line.
+- tests/app/banner-over-head.test.ts alone: 24 passed (24), exit 0. In the list above: green.
+- tests/ui/binders/results-won-rooms.test.ts alone: 10 passed (10).
+- tests/world/kit/ui_kit.lay.test.ts, alone, TAKEN WITH THE PAIR ALIVE: 1 file passed; 33 passed | 13 expected
+  fail (46); exit 0; 582.19 s (2,750 MB free before it; no stills run alive).
+- tsc --noEmit exit 0; plan-values --check exit 0; skips --check exit 0; carry --check exit 0 (3024 layouts, 2087
+  the build's own, 0 differ). `npm run build` and the gates (panel_rules, frame-faces) exit 0 on commit 5's tree,
+  the makers' checks all 0 on commit 6's; no file of src, pipeline or public moved after.
+- src/data/MANIFEST.json NOT moved. src/ui/layouts/MANIFEST.json MOVED (commit 3). The stored rides: none stored
+  by me, none moved by me; tests/app/small-bar-ride.test.ts green in the list.
+- results-won-rooms, its own figures: victory 108 road files, 684 bindings, the strip whole on the page in 436
+  (in the form's one window that scrolls: sideways phone 144, upright phone 104), 0 faults; defeat 144 files, 144
+  bindings, on the page in 88 (sideways 29, upright 27), 0 faults; with every deed moved 684 and 144 bindings, 0
+  faults.
+
+### The sheet (what a player sees; not committed)
+/tmp/o3331/sheet-o3331.png (1,888,402 bytes; 8 stills, different by sha256 8): a Defeat inside the first land's
+lord's ring with a look won ("Look won: Dragonslayer"), in the four windows, at rest and with the list at its end.
+The strip stands on the page under the stat plates in all eight. The look is won by a scratch script that sets
+the six lines of the build whole before the fall (the deed All Six Ablaze); no file of the repo is touched by it.
+
+### NOT DONE, said plainly
+- COUNTS PAST THE LAST FORM (Victory 4, 4, 3; Defeat 1) still head the deeds' lines: the row's last clause is NOT
+  met. Composing to the data's most is about 2,400 files more (STATED from my probe /tmp/o3331/probe, held by no
+  test); a question of size for the lead, not begun.
+- WHERE THE MODULE'S FORM LAYS EVERYTHING IN ONE WINDOW THAT SCROLLS, THE STRIP SCROLLS WITH IT (MEASURED by
+  results-won-rooms: victory 248 bindings, defeat 56, the two phones). The planning's own forms do so; not turned.
+- AT THE LARGER TEXT SIZES under a banner 8 files of the Victory give up the crest with a thing won and 4 of them
+  (Text 150, the first road and the unopened chests, sideways phone, each banner) still scroll the strip
+  (`build`: "where no view holds, the last stands"). Counted by results-won-rooms (5), not held.
+- `restWhole`'s end part reckons a negative band when the thing its end cuts stands beside the stacked ones
+  (STATED from a trace of mine, no red now, held by no test).
+- Not joined with main; the kit's join stays held.
+
+### Other owners' work read on this round
+- V1's O3195 cure, head 8a3a20bdc0e8fd180828cc6949a597ae1c7b2f92 on
+  agent/signs-b-o3195-refund-names-what-wallet-takes (refund_confirm.ts lent to him by the keeper as a cure lot):
+  READ by me, NOT RUN; it stands as built by my reading (`taken(forge)` export; a new
+  tests/ui/binders/refund-amount-at-bound.test.ts).
+- The app builder's O3065, 8c45cc3000e667ff286760fffd6c999bab113ed9: READ; the same word set here (commit 5).
+
 ## O1789, THE THIRD RED: A DEFEAT INSIDE A LORD'S RING NAMES THE LORD AND HIS PHASE AND WEARS HIS NOTCHES (5:12 AM Dec 12, 2026 MT, clock read)
 
 Floor reader 3's red 519f91732ab1bd6cbd2cb7735943d3de7642cbf5 (tests/app/defeat-lord-ring-heading.test.ts), joined on
