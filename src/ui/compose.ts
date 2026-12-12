@@ -935,8 +935,8 @@ function scrollBar(box: Rect, over: number, at: number, scale: number, family: F
 
 /** The state of the thing picked of its kind (research/round7/compose/SCHEMA.md l.104: `selected`). */
 const PICKED_STATE = 'selected';
-/** True of a control that is the one picked: it, or a part laid straight in it, carries the state (`Control.picked`). */
-const isPicked = (el: LayoutElement): boolean => el.state === PICKED_STATE || (el.children ?? []).some((kid) => kid.hidden !== true && kid.state === PICKED_STATE);
+/** True of a control that is the one picked: it, or a part laid straight in it, carries the state, or a binder said it of the element (`LayoutElement.picked`; `Control.picked`). */
+const isPicked = (el: LayoutElement): boolean => el.picked === true || el.state === PICKED_STATE || (el.children ?? []).some((kid) => kid.hidden !== true && kid.state === PICKED_STATE);
 
 /** A stretch along one way of a window: where a thing begins and where it ends. */
 interface Span { from: number; to: number }
