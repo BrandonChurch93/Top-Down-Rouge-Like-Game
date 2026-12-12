@@ -1,7 +1,8 @@
 // The music gives way to what must be heard (game-plan/SOUND.md l.187: "PROPOSAL: the music drops 6 dB under a
 // warning and the level-up hand, and further under the chest. STATED for the starting value: the default of a
 // common tool is -6 dB with one second to recover"; l.188: "while the Pause panel is open the music turns down and
-// stays on. The drop is 6 dB, the value under the level-up hand").
+// stays on. The drop is 6 dB, the value under the level-up hand"). And before a lord: "The two drum beats sound,
+// then the lord's own entrance sound alone, with no music under it" (l.186).
 //
 // HIS ORDER (the lead's mail of Dec 12, 2026, Q7): "no number is typed in src. ... the music drops 6 dB under a
 // warning and the level-up hand and further under the chest (l.187); 6 dB on the Pause (l.188). Where the plan
@@ -15,8 +16,8 @@ import type { SoundBudget } from './budget';
 import type { Signal, TriggerName } from './triggers';
 import { shareOfDb } from './vary';
 
-/** What the music drops under: a boss's warning, the level-up hand, the chest, the Pause. */
-export const DROPS = ['warning', 'hand', 'chest', 'pause'] as const;
+/** What the music drops under: a boss's warning, the level-up hand, the chest, the Pause; and a lord's entrance, under which it is silent. */
+export const DROPS = ['warning', 'hand', 'chest', 'pause', 'entrance'] as const;
 export type Drop = (typeof DROPS)[number];
 
 // PICK (l.187 and l.188 say "under a warning and the level-up hand", "under the chest", "while the Pause panel is
@@ -25,12 +26,18 @@ export type Drop = (typeof DROPS)[number];
 // after the warning's start"); the hand from the hand that opens to its pick or its skip; the chest from the chest
 // that opens to its collecting; the Pause from the press of Pause to the press of Resume, the two moves the app
 // tells the count (src/app/core.ts). For the first listening stop. To undo: these two tables.
+// PICK (l.186 names no moment either; the lords' builder's mail of Dec 12, 2026, 3:00 AM MT: the entrance begins
+// with `bossBeat`, `lordEnters`, "sent on the first tick of his warning, right after `bossWarning` with `role:
+// 'lord'` on the same tick", and "the lock is the rules' end of the entrance"): a lord's entrance lasts from his
+// warning, the moment his entrance sound itself is paired at, to the lock of his ring. To undo: the two lines of
+// `entrance`.
 /** The triggers each drop begins with. */
 export const DROP_BEGINS: Readonly<Record<Drop, readonly TriggerName[]>> = {
   warning: ['bossWarning'],
   hand: ['handOpened'],
   chest: ['chestOpened'],
   pause: ['app.pause'],
+  entrance: ['bossWarning.lord'],
 };
 /** The triggers each drop ends with. */
 export const DROP_ENDS: Readonly<Record<Drop, readonly TriggerName[]>> = {
@@ -38,6 +45,7 @@ export const DROP_ENDS: Readonly<Record<Drop, readonly TriggerName[]>> = {
   hand: ['handPicked', 'handSkipped'],
   chest: ['chestCollected'],
   pause: ['app.resume'],
+  entrance: ['ringLocked.lord'],
 };
 // PICK (the plan says not what becomes of a drop whose end never comes: a ride left from the Pause, a knight who
 // falls under a warning): a run that begins or ends ends every drop, so that none stands over the menus or the
@@ -65,6 +73,8 @@ export function dropsOf(signals: readonly Signal[]): { drop: Drop[]; lift: Drop[
 /** The whole of a volume, and no decibels: units, not numbers of the game. */
 const WHOLE = 1;
 const NO_DB = 0;
+/** The decibels of a drop to silence: more than any number, so no number of the game. */
+const SILENCE_DB = Infinity;
 
 /** How the music's volume stands from a time on: at a share of its own level, or on its way there in a straight line. */
 export interface MusicShare {
@@ -82,8 +92,13 @@ export interface MusicShare {
 // for the chest's own decibels that the data owes a number (src/sound/budget.ts, BUDGET_OWED); until it holds
 // one, the music drops under the chest as it does under the hand. For the first listening stop. To undo: the line
 // of `chest`.
+// PICK (l.186, "with no music under it", is silence and not a drop of so many decibels): a lord's entrance has no
+// number, the data owes none and the budget holds none, so the music is silent under it whatever the budget
+// hands; it comes back at the lock as from any drop, over the budget's time to recover. For the first listening
+// stop. To undo: the line of `entrance`.
 function decibelsOf(drop: Drop, budget: SoundBudget): number | undefined {
   switch (drop) {
+    case 'entrance': return SILENCE_DB; // PICK
     case 'pause': return budget.musicPauseDropDb;
     case 'chest': return budget.musicChestDropDb ?? budget.musicDropDb; // PICK
     default: return budget.musicDropDb;
