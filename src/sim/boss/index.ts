@@ -698,6 +698,30 @@ function sayLanding(ctx: Ctx, body: { id: number; body: DataId }): void {
 const BOUND = 'B345';
 
 /**
+ * The entry sounds of the first land's giants (the keeper's row O3332, the lead's bb95 of Dec 12, 2026:
+ * "a fault a player meets in the first ten minutes"; tests/sim/boss/giant-entry-key-sounds-first-land.test.ts):
+ * the Giant Boar Raider's `cleaver_on_shield` (game-plan/sound/cues.tsv, B065; boss card "Entry: ... 2, it
+ * bangs the cleaver on the shield once"; the map, game-plan/sound/coverage.tsv: "cleaver_on_shield at entry
+ * key" of his line) and `giant_boar_snort` (B064: "also Entry key 3"; "3, it snorts, tusks up"), and the
+ * Giant Gargoyle Hound's `hound_land` (B071; "2, lands low"; the map: "hound_land at entry key" of his line).
+ * Each stays the beat of an attack besides, which the data pairs beside this moment and the looking says
+ * (beats.ts): it is not said here.
+ */
+const CLEAVER = 'B065';
+const SNORT = 'B064';
+const HOUND_LANDS = 'B071';
+
+/**
+ * Two giants of land 7 whose rows name an entry key and nothing else of the frame's (the lead's bb95 (2),
+ * RULED BY THE PLAN: "a player hears each on the first step of its own entry key, counted from the step the
+ * ring locks ...; not on the ring's lock itself"): the Giant Redcap Cutthroat's `sickle_whet` (B340, "Entry
+ * key 2") and the Giant Blackthorn Knight's `slab_shield_thud` (B612, "Entry key 2 (STATED)"). The second
+ * place B612's row names is a PROPOSAL of the plan and is not built.
+ */
+const WHET = 'B340';
+const SLAB = 'B612';
+
+/**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
  * (game-plan/SOUND.md l.150: "A prop that a card's Entry line draws sounds at entry, with its key pose";
  * ENEMIES-bosses.md l.227: "each entry key is held `boss_entry_key_s`", one after another from the tick the
@@ -706,11 +730,17 @@ const BOUND = 'B345';
  * and for no other (beats.ts). Asked on every tick of the entry. A role says its own in its `entry`
  * (role.ts). The bound and the landing: game-plan/sound/coverage.tsv, the map of the shared entry sound,
  * "gloamhound_bound at entry key" and "gloamhound_land at entry key" of the Giant Gloam Hound's line (the
- * keeper's row O3318). To undo: its line here.
+ * keeper's row O3318). The first land's giants: row O3332. The Cutthroat's and the Blackthorn Knight's: the
+ * lead's bb95. To undo: its line here.
  */
 function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, from: Tick): void {
   if (entryKeyBegins(ctx, BOUND, tick, from)) sayMoment(ctx, body, BOUND);
   if (entryKeyBegins(ctx, LANDING, tick, from)) sayLanding(ctx, body);
+  if (entryKeyBegins(ctx, CLEAVER, tick, from)) sayMoment(ctx, body, CLEAVER);
+  if (entryKeyBegins(ctx, SNORT, tick, from)) sayMoment(ctx, body, SNORT);
+  if (entryKeyBegins(ctx, HOUND_LANDS, tick, from)) sayMoment(ctx, body, HOUND_LANDS);
+  if (entryKeyBegins(ctx, WHET, tick, from)) sayMoment(ctx, body, WHET);
+  if (entryKeyBegins(ctx, SLAB, tick, from)) sayMoment(ctx, body, SLAB);
 }
 
 // ---------------------------------------------------------------------------------------------------
