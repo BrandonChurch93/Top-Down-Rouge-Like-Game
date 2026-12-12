@@ -2,6 +2,55 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE RECIPES (recipes.ts), CLAUSE BY CLAUSE: 105 CUTS, WHAT HOLDS EACH (Dec 11, 9:09 PM, clock read)
+
+- THE HEAD: `agent/weapons_helper-recipes-clauses` at 868fb11c516d9f611fd88b8291fa1639dc4ed57c, ONE commit over ac10d0ec98972cae6be81d94b0ae36f24fb01aad (the Stormward Snares head). One new file, tests/sim/weapons/recipes_clauses.test.ts (168 lines, 11 cases). No file of src/ moved; MANIFEST not moved.
+- MEASURED on that tree (between the clock reads of 9:05 PM and 9:07 PM): `npx vitest run tests/sim/weapons/recipes_clauses.test.ts` -> 1 file, 11 of 11 passed; `npx tsc --noEmit -p .` -> exit 0, 0 lines. Pushed and read back by `git ls-remote` at 9:08 PM. The whole npm test and the whole build: NOT RUN.
+- THE RIDES, MEASURED, each cut against one list, the greens of a ride passed on to the next (cuts in /tmp/fs/cutrc.py on the seat, numbered from 0):
+  - rc1, 105 cuts against the four tests of the folder that hold the recipes: recipes.test.ts, recipes_pure.test.ts, mutation.test.ts, relic_held.test.ts (273 tests): 77 RED, 28 GREEN.
+  - rc2, the 28 against nine files outside the folder that call them: tests/sim/chests/after.test.ts, chests.test.ts and told.test.ts; tests/sim/cards/pure-doors.test.ts, stage-told.test.ts and told.test.ts; tests/sim/contract/state.test.ts; tests/sim/integration/stub-beside-real.test.ts; tests/scenes/level/rider-mutation.test.ts (271 tests): 2 RED (22, any held relic for the weapon's own; 44, the second stage a rank early), 26 GREEN.
+  - rc3, the 26 against 16 other quick files: beats_each_line, contract3, facing_lines, facing_wings, fire_trail_hoof, ground, guard, part_aim, prose_views, shape_hits, shape_show, shape_what, steel_pulse_fallen, steel_pulse_landed, steel_pulse_wall of tests/sim/weapons and tests/sim/cards/weights.test.ts: 0 RED, 26 GREEN.
+  - rc4, the 26 against recipes_clauses.test.ts as committed: 12 RED, 14 GREEN.
+- THE SUM: of 105 cuts, 79 are red by the files that stood, 12 more by the new file, 14 are not held: 3 the same outcome, 10 the same on the data or in every build of the game, 1 the words of a refusal (STATED with reasons below).
+- NOT MEASURED: tests/sim/weapons/steel_pulse_loop.test.ts (it did not end in 25 s alone), made_7e_grid.test.ts, whole_run.test.ts and the .real files; and the files of tests/app, tests/bots, tests/capture, tests/data, tests/sound and tests/ui that name the recipes (STATED from a search of the names, not from a run). A cut the new file turns red may be red by one of those too.
+- WHAT THE CASES FOUND (no fault of recipes.ts; every clause was right):
+  - the Evolved ID (10): an evolution that gave the weapon's own id for its result left every file of the three lists green. The standing tests read the wanted id through `factsOf`, the same road the code takes. The new case reads it from the armoury's table.
+  - D3, "Use list order from the catalogue" (14, 27): both orders turned round left every file green; no standing case has two evolutions or two fusions ready at once. Two new cases, with every weapon of the armoury carried.
+  - D3, "an evolved parent counts" (31): a fusion that asked for both parents in their base form left every file green.
+  - which recipe is made (67): with the result's id not read, the first ready recipe of the kind was made for any one asked, every file green: no standing case asks for the second of two.
+  - the fused slot (83): it took over the earlier parent's own timers and lists, every file green.
+  - the closed list (87) and the first evolution's tick (102, 103): a parent listed twice, and the tick moved by every later recipe, left every file green.
+- TWO THINGS HELD AS BUILT, the weapons builder told (9:08 PM): a ready result asked under the other kind is refused (cut 66); a recipe handed out is the caller's own copy of the fusion's parents (cut 35). No line of the plan writes either; each is named in the file.
+
+| cut | line | the change | what holds it |
+|---|---|---|---|
+| 2 | l.17 | `if (facts) return facts; -> void 0;` | SAME outcome: the table is read anew at every call and gives the same facts; the line is a store alone. |
+| 3 | l.18 | `t.header.includes('Relic') &&  -> ` | SAME ON THE DATA: with any two of the three column names the same table is the first found (a table without the columns would throw at its first row). |
+| 4 | l.18 | ` && t.header.includes('Element') -> ` | SAME ON THE DATA: with any two of the three column names the same table is the first found (a table without the columns would throw at its first row). |
+| 5 | l.18 | ` && t.header.includes('Weapon') -> ` | SAME ON THE DATA: with any two of the three column names the same table is the first found (a table without the columns would throw at its first row). |
+| 6 | l.20 | `name.startsWith('relic_') -> true` | SAME ON THE DATA: no setting outside `relic_` has a relic's name after its first six letters (MEASURED by a read of the keys of src/data/settings.json: none). |
+| 7 | l.27 | `!id \|\| !relic -> !id` | SAME ON THE DATA: every row of the weapon table names a weapon and a relic of the data, and every weapon of the armoury has its row; the line is a guard that no row reaches. |
+| 8 | l.27 | `!id \|\| !relic -> !relic` | SAME ON THE DATA: every row of the weapon table names a weapon and a relic of the data, and every weapon of the armoury has its row; the line is a guard that no row reaches. |
+| 10 | l.28 | `evolvedId: weaponRows[id]!.armoury['Evolved ID']! -> evolvedId: id` | RED by recipes_clauses.test.ts (the Evolved ID read from the armoury's table itself; the standing tests read it through factsOf, the cut's own side) |
+| 11 | l.30 | `facts = out; -> void 0;` | SAME outcome: the table is read anew at every call and gives the same facts; the line is a store alone. |
+| 14 | l.56 | `catalogue['Armoury and build IDs']!.order -> [...catalogue['Armoury and build IDs']!.order].reverse()` | RED by recipes_clauses.test.ts (D3, "Use list order from the catalogue": every weapon carried, the slots backwards) |
+| 15 | l.59 | `!slot \|\| !f \|\|  -> !slot \|\| ` | SAME ON THE DATA: every row of the weapon table names a weapon and a relic of the data, and every weapon of the armoury has its row; the line is a guard that no row reaches. |
+| 27 | l.64 | `catalogue['Armoury and build IDs (Fusion ID)']!.order -> [...catalogue['Armoury and build IDs (Fusion ID)']!.order].reverse()` | RED by recipes_clauses.test.ts (D3, the same words: every fusion ready, the slots both ways) |
+| 28 | l.67 | `parents.length > 0 &&  -> ` | SAME ON THE DATA: every fusion has its two parents. |
+| 30 | l.67 | ` && s.form !== 'fusion' -> ` | SAME ON THE DATA: no fusion's id is a parent of a fusion, so no slot of form fusion carries a parent's id. |
+| 31 | l.67 | `s.form !== 'fusion' -> s.form === 'base'` | RED by recipes_clauses.test.ts (D3, "an evolved parent counts") |
+| 35 | l.68 | `from: [...parents] -> from: parents` | RED by recipes_clauses.test.ts (held AS BUILT: a recipe handed out is the caller's own copy; the builder told) |
+| 66 | l.121 | `r.into === recipe.into && r.kind === recipe.kind -> r.into === recipe.into` | RED by recipes_clauses.test.ts (held AS BUILT: a ready result asked under the other kind is refused; the builder told) |
+| 67 | l.121 | `r.into === recipe.into && r.kind === recipe.kind -> r.kind === recipe.kind` | RED by recipes_clauses.test.ts (with two recipes ready, the second asked for is the one made) |
+| 69 | l.122 | `${recipe.into} -> ${recipe.kind}` | NOT HELD: the words of the refusal. The standing test holds that both forms refuse in the same words, not what the words are; no line of the plan writes them. |
+| 80 | l.132 | `rank: keep.rank -> rank: build.weapons[at[1]!]!.rank` | SAME in every build of the game: both parents stand at the rank cap, and no rank is over it. |
+| 83 | l.132 | `own: {} -> own: keep.own` | RED by recipes_clauses.test.ts (the fused slot keeps nothing its earlier parent had laid by) |
+| 87 | l.136 | `if (!build.closed.includes(p))  -> ` | RED by recipes_clauses.test.ts (a parent closed before the fusion stands once in the closed list) |
+| 91 | l.137 | `parents: [...ready.from] -> parents: ready.from` | SAME outcome: the recipe read for the making is a fresh one and is read by nothing after. |
+| 92 | l.137 | `parents: [...ready.from] -> parents: [...ready.from].reverse()` | RED by recipes_clauses.test.ts (the parents told are the recipe's, in its order) |
+| 102 | l.153 | `if (state.stats.firstEvolutionTick < 0)  -> ` | RED by recipes_clauses.test.ts (a later recipe of the ride does not move the first evolution's tick) |
+| 103 | l.153 | `firstEvolutionTick < 0 -> firstEvolutionTick <= 0` | RED by recipes_clauses.test.ts (the same case: the first recipe is made on the ride's first tick) |
+
 ## STORMWARD SNARES (stormward_snares.ts), CLAUSE BY CLAUSE: 133 CUTS, WHAT HOLDS EACH (Dec 11, 8:43 PM, clock read)
 
 - THE HEAD: `agent/weapons_helper-stormward-clauses` at ac10d0ec98972cae6be81d94b0ae36f24fb01aad, ONE commit over a1cb0418d2392373b7e99f7c9b0d1bc80b2c93cb (the Saint's Ray head). One new file, tests/sim/weapons/stormward_snares_clauses.test.ts (247 lines, 12 cases). No file of src/ moved; MANIFEST not moved.
