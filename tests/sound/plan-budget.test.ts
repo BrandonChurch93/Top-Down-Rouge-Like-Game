@@ -57,6 +57,8 @@ const WAITED: readonly string[] = [...Object.values(YET), ...Object.values(beatN
  */
 const MADE_FIRST = 0.75;
 const MADE_STEP = 0.5;
+/** The thing of the budget that holds the times of the cues that beat (src/sound/budget.ts, BeatBudget). */
+const BEATS = 'beatsAtS' satisfies keyof SoundBudget;
 /** The days the budget's own block is read on. */
 const DAYS = [
   { day: 'the data as it stands', made: false },
@@ -160,8 +162,10 @@ describe.each(DAYS)('the plan\'s budget of the sounds, read by name: $day', ({ m
   it('holds every thing of the budget, each the number of the plan under its name, a time in seconds', () => {
     const budget = planBudget();
     // A thing the data owes or has yet to name stands in the budget from the day the data holds its name, and not before.
-    const owed = Object.entries(YET).filter(([, name]) => prose[name]?.value !== undefined).map(([field]) => field);
-    expect(Object.keys(budget).sort()).toEqual([...fields, ...owed].sort());
+    const owed = Object.entries(YET).filter(([, name]) => held(name)).map(([field]) => field);
+    // The times of the cues that beat are one thing of the budget, there from the day one cue has every name of its times.
+    const beats = Object.values(beatNames).some((names) => names.every(held)) ? [BEATS] : [];
+    expect(Object.keys(budget).sort()).toEqual([...fields, ...owed, ...beats].sort());
     for (const field of fields) expect(budget[field], `${field}: ${BUDGET_NAMES[field]}`).toBe(planned(field));
     console.log(`sound budget of the plan: ${fields.map((field) => `${field} ${budget[field]} (${BUDGET_NAMES[field]})`).join('; ')}`);
   });
