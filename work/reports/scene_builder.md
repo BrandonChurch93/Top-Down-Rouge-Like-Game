@@ -5,6 +5,17 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3222: the Outrider's pennant, its gold ribbon and the ribbon's snap, laid on the scene's list (written Friday Dec 11, 2026, 8:06 PM MT, clock read)
+
+The keeper's LOT JP, Part 2. One head over main c8fa7029: RED 26c2653d, CURE 9ab67f83. The hand was agreed with the knight's painter (he paints in src/world/effects/outrider.ts on his own line, 3c887080, STATED by him; read by git show, not merged).
+
+- THE HAND: two items of the kind burst under an Outrider's id. `outrider_ribbon` for each id of the fork's `riders` whose body lives: x, y its ground point between two ticks, size its radius, x2, y2 the standard's foot, t how taut. `outrider_snap` where one fell: x, y where it fell, size, x2, y2 the same, t the share of the fallen body's listing spent.
+- MEASURED, each file alone: tests/scenes/level/outrider-ribbon.test.ts 5 failed, 3 passed on RED; 8 of 8 on CURE; 30 more files that read what moved, 31 files exit 0 in all, 186 passed, 3 skipped as the files have them; tsc exit 0, 0 lines.
+- NOT RUN: the whole npm test, the build, the page check; this head with the painter's line under it.
+- PICKS: (1) the standard's foot is the bag's banner while planted, else the Khan's ground point; no foot, nothing listed. (2) how taut: 0 once the fork is shut and in the call's strike, the share of the call's recovery run, 1 at every other time (the painter's pick, taken). (3) the snap ends with the fallen body's listing, 0.44 s (deadBodyListedS(), from game-plan/ENEMIES-behaviours.md l.629), not with the painter's own 1.0 s (the painter's pick: the shorter). (4) laid right over the fight's neutral grounds, under every danger mark and body. Each undo stands at the head of src/scenes/level/outrider.ts.
+- WHAT THE RULES DO NOT GIVE, STATED by the painter and seen in src/sim/boss/warlord-la4.ts: no tick of the ribbon's settling, none of the shutting; a new call keeps the old fork's riders until its own guards come.
+- WHAT A PLAYER SEES, once the painter's line lands with this one: each of the Khan's two Outriders carries a small pennant with a gold ribbon running to the foot of his standard; the ribbon hangs slack as they burst out, draws taut as he lowers his blade, and hangs slack again when the window shuts; when one is cut down its ribbon breaks where it fell, for as long as its body lies there. A working look, not approved (Partners guard). On this head alone nothing new is seen.
+
 ## MAIN 567ee9a4 (THE FIFTH) MERGED UNDER agent/scene-dead (the lead's sc215, sc218; written Friday Dec 11, 2026, 5:44 AM MT)
 
 MERGE 3bcad7c61ab963e4cf369703484cfcfef6ef077c: ONE merge of main 567ee9a466656a93f6da0c69238ac5473a6f54e5 under 530db9a9ee92e91b0ddfba204cc60892c94d81d7 (R164). No knot: git merged src/scenes/level/model.ts alone; no file mended by hand.
