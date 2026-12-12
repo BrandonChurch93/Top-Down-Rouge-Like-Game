@@ -51,10 +51,13 @@ SHEETS = [
 ]
 OVER = None
 LARGE = 3          # the enlarged cell: each pixel of the still this many times, no smoothing
-FIELD_RADII = 8    # the field cell: this many of his radii to each side of the body with the word, of the probe's wider cut (the sheet's 3 MB)
+# the field cell: this many of his radii to each side of the body with the word, of the probe's wider cut (the sheet's 3 MB).
+# PICK, Dec 12, 2026: 7, was 8; with the Battering Rammer a third body on each sheet, the sheet of the iPad and the
+# sideways phone came to 3,039,719 bytes at 8 (the lead's rule of Dec 3, 8:41 PM MT: no proof over 3 MB).
+FIELD_RADII = 7
 PAD, GAP = 10, 16
 GROUND, WORDS, MARK = (24, 24, 26), (236, 236, 236), (236, 236, 236)
-NAMES = {'enemy_la1_brigand_crossbowman': 'Brigand Crossbowman', 'enemy_la1_warhorn_herald': 'Warhorn Herald'}
+NAMES = {'enemy_la1_brigand_crossbowman': 'Brigand Crossbowman', 'enemy_la1_warhorn_herald': 'Warhorn Herald', 'enemy_la1_battering_rammer': 'Battering Rammer'}
 
 
 def sha(path):

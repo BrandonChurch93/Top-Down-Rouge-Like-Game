@@ -64,7 +64,7 @@ LARGE = 3          # the enlarged cell: each pixel of the still this many times,
 MIDDLE = 3 / 4     # and it holds the middle of the still, three of its four radii to each side (the sheet's 3 MB)
 PAD, GAP = 10, 16
 GROUND, WORDS = (24, 24, 26), (236, 236, 236)
-NAMES = {'enemy_la1_brigand_crossbowman': 'Brigand Crossbowman', 'enemy_la1_warhorn_herald': 'Warhorn Herald'}
+NAMES = {'enemy_la1_brigand_crossbowman': 'Brigand Crossbowman', 'enemy_la1_warhorn_herald': 'Warhorn Herald', 'enemy_la1_battering_rammer': 'Battering Rammer'}
 
 
 def stop(why):

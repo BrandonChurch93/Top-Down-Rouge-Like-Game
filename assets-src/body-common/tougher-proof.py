@@ -44,7 +44,7 @@ def module(name, file):
 S, D = module('sheet', 'sheet.py'), module('differ', 'differ.py')
 OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'judge')
 PROOF = os.path.join(HERE, 'proof')
-STEM = 'Dusk Knight - The tougher form of the Brigand Crossbowman and the Warhorn Herald beside the first, as the line lays each'
+STEM = 'Dusk Knight - The tougher form of the Battering Rammer, the Brigand Crossbowman and the Warhorn Herald beside the first, as the line lays each'
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 SUFFIX = '-tougher'
 FORM = 'regular'
