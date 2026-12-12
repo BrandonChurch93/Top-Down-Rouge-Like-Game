@@ -33,7 +33,7 @@
 //
 // No number of the game is typed here: every one is read from the data or computed from the settings. Every
 // loop has a bound.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { LAID_STATUSES, SHOWN_STATUSES, sharedStatus } from '../../../src/sim/contract/index';
@@ -45,6 +45,11 @@ import {
 import type { Fire, RowStatus } from '../../../src/sim/weapons/frame';
 import { checkRows, rowSetting, still, testEnemies, weaponFixture } from './helper';
 import type { Landed, WeaponFixture } from './helper';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
+// least 60,000 for a test that reads the data's files). No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 /** The two that lay: ids of weapons of the armoury, as names of who laid a status. */
 const SOURCE: DataId = 'greatsword';

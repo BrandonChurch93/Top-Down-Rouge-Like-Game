@@ -12,13 +12,18 @@
 //
 // No number of the game is typed here: every one is read from the data, from the plan's words (plan_words.ts)
 // or from what the weapon said. The test's own numbers (twice, a half) are named and are no numbers of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { Enemy, Fixture, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
 import { planWord } from '../../../src/sim/weapons/plan_words';
 import { forward, fusionRow, run, still, weaponFixture } from './helper';
 import type { WeaponFixture } from './helper';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
+// least 60,000 for a test that reads the data's files). No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 const ID = 'stormward_snares';
 const r = fusionRow(ID);

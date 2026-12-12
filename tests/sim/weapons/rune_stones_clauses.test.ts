@@ -14,7 +14,7 @@
 //
 // No number of the game is typed here: every one is read from the data, from the slot or from what the
 // weapon said. The test's own numbers (a half, a quarter, twice) are named and are no number of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { atan2, hypot } from '../../../src/core/math';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { solidCapsule, solidCircle, stepSeconds } from '../../../src/sim/contract/index';
@@ -23,6 +23,11 @@ import { TURN } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { checkRows, rowSetting, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: at
+// least 60,000 for a test that reads the data's files). No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 const ID = 'rune_stones';
 const rows = checkRows(ID);
