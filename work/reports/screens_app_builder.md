@@ -1,3 +1,75 @@
+## Dec 12, 2026, 4:31 PM MT. The fact of the focus stands inside the hand's guard: the pick that took the strip away is undone (the lead's sa123 (3))
+
+Branch agent/screens-strip, over 9ddf45c609acf1092a9c8b29cf7eed5693171343 (agent/screens-focus-picks), which is over
+e6621f0fdf6f2c4562263d43346b18fddb1ead77 and NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6.
+src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+WHAT A PLAYER SEES. On the hand of a level up or of a chest, with a keyboard or a controller: the strip of the thing
+in focus (the card's or the tool's own words under the hand) stands as soon as the ring stands on a card, also in the
+short guard in which the hand takes no press yet. Before, the ring stood on a card through the guard and the strip
+came only once the guard was over. The rule: game-plan/GAME-PLAN-settings.md l.58, "Focus still moves during the
+guard". A finger's rest on a card still waits for the guard, as before.
+
+THE COMMITS:
+- b7b4e02f: the merge of 8fb0c77ced6074a057d0d71da3ed24eb9e1a29d7 (agent/screens-turn-focus: O2949, floor reader 4's
+  page check of the focus after a turn, laid as tests/app/turn-focus-page-check.mjs). The record's knot kept both.
+- 2440d348: THE RED, the test alone: tests/app/focus-fact-inside-guard.test.ts (new, 8 clauses: as the hand opens and
+  after a Reroll, in the four judged windows, on a driven page).
+- 284366e2: THE CURE, a commit of its own: src/app/core.ts alone of src/ (`focusable`, which is `restable` without its
+  last clause, in `handFocus` and in the focus's line of `restStep`). The wait for the guard after Resume is out of
+  tests/app/turn-keeps-hand-focus.test.ts and of tests/app/turn-focus-page-check.mjs: both read three pictures again.
+
+MEASURED (logs in scratch /tmp/t60/tips/strip/ and /tmp/t60/tips/wp6/):
+- The red at 2440d348: 8 failed of 8 (3:05 PM). At 284366e2: the new file and turn-keeps-hand-focus, two files,
+  61 passed of 61; the 172 near test files of tests/app and tests/ui in one list: 172 passed, 3330 tests passed,
+  6 expected fail, 0 failed. Type check 0.
+- On the page built from 284366e2 (3:20 to 4:30 PM): build 0; hostcheck PASS; THE WHOLE PAGE CHECK 922 PASS, 0 FAIL,
+  exit 0 (43 STALLS said); hand-show 14 PASS, hand-page 12, hand-finger 24, the lock tip's hover 5, the plinth's turn
+  112, the wheel's rest 5, the Pause by keys 28, each exit 0 at its first ride.
+- The laid check of the focus after a turn (tests/app/turn-focus-page-check.mjs, with no wait for the guard): 120
+  cells PASS, 0 FAIL, exit 0.
+- FLOOR READER 4'S CHECK AS HE WROTE IT (the bytes of his mail, laid beside as a scratch file, ridden and removed, in
+  no commit): 100 cells PASS, 20 cells CURED (his 20 marked EXPECTED FAIL under row O2949 now hold), 0 cells FAIL.
+  Its last line is FAIL and its exit 1 BY ITS OWN FORM: it asks its 20 marked cells to fail, and they pass.
+
+A FINDING, said plainly. The planned red (the wait for the guard taken out of `resume()` of turn-keeps-hand-focus) was
+GREEN on this line before any cure (53 of 53): the contract builder's cure of O3188 (a fresh guard at Resume, f507d2e0)
+is not under this line, so nothing writes a guard over a hand at rest here. The red is therefore a new file on a driven
+page. NOT MEASURED on this tree: the pictures after Resume inside a fresh guard; they can be measured only on a tree
+that holds O3188 and this head together. On the page that counts the moment the entrance and the swap of a Reroll
+outlast the guard on this tree, so a player meets the difference there only where O3188 writes the guard anew.
+
+PICKS: none new; one pick of mine UNDONE (the strip away inside the guard). To undo the undoing: `focusable` back to
+`restable` in the two places.
+NOT RUN: the quick list, npm test, tests/capture.
+
+SAID FOR OTHERS SINCE THE BLOCK BELOW (each READ, none ridden by me, unless said):
+- E, O65 with O470: the cure and its test read by md5, YES at 3:08 PM; 83dc6c90567ca67441a3446b726eb4b466b54ce4 read at
+  its sha by one compare, equal to what I read.
+- E, O2652: (a) YES as a working pick with three bounds (the row not closed; the old it.fails word for word with a new
+  clause beside it; the test file is the floors' builder's). 9a90336fde0303e598007f67d685279c12651ed7: his hud-top.ts
+  holds by hash against the diff I read (MEASURED on my seat: my base blob with his diff hashes to his blob 3ba2be03).
+- G2: the whole of tests/app/restart-uses-account.test.ts, YES at 3:13 PM. l.103 of tests/app/leave-banner.test.ts
+  LENT at 3:43 PM (it holds each control's id and `enabled` alone; the place is held by his g2-banner-room clause 7;
+  NOT HELD: a banner that comes over a prompt already open calm). His da9f5cd5 is local, not read at a sha yet.
+- V1, O2941: the turns of tests/app/muster-line-chevron.test.ts LENT (the final file md5 0cb00861); no commit yet.
+- The tools builder: the one import line of tests/app/tap.test.ts in 9ea5f331, YES (read from his mail).
+- Floor reader 4, O3110: his diffs YES at 3:19 PM; 4550d46ca2794c0bb32285dba3eae62884a7ae8c read at its sha, equal.
+  THE LEAD'S TERM (sa128 (3)): his second head's three files read at 4:16 PM; ONE HOLE named by me (a key that a row
+  of Remap keys holds comes with the row's kind and a mark, and went by his `shownFirst`); closed by him at 4:16 PM
+  and YES at 4:17 PM. NOT HELD by any test: that the built page takes the places and passes the press by.
+  AT THE JOIN, mine: this line holds O3238 (the map's Turn action pages a list on every screen with no plinth); the
+  two knot in `intent()` of src/app/game.ts, and the term must hold for that page as well.
+- The scene builder, O893: bb89c6cbd60d2d2f89034946b2fbc42d260e7e47 read at its sha, YES at 4:12 PM; his picks stand.
+- G3, O3322: 30794c0e9c4594aca742bbfc042cf51e77331b74 read at its sha, YES at 4:25 PM (the judge takes the fewer lines
+  of the words as given and the words glued; it only lets more through). Its third clause was never seen red.
+- The lead's sa128, answered at 4:12 PM: O2936, the spent arrow is no dead press; (10a) the purse of 1,997 is the
+  carried file's sample on a screen opened FIXED by the page's door, never on a player's road; (10b) the check, not
+  the page, by reading (one measure ordered by the lead of floor reader 9); (13) O3386, the forms that hold the row
+  are the packs' (src/packs/layouts/settings), the carried forms without it are mine, made by their tool.
+- The capture builder's finding of 4:25 PM (the ring drawn round a land the map's window hides, sideways phone, after
+  a wheel): a row asked of the keeper; mine to cure; NOT BEGUN.
+
 ## Dec 12, 2026, 2:59 PM MT. The thing in focus is the thing picked: the build, the hostcheck and the whole page check at 26d4ad19
 
 MEASURED on the page built from 26d4ad19561ae177f33479b38f62db0bf045d08b (c2f61a0e's tree and the record over it; 1:57 to
