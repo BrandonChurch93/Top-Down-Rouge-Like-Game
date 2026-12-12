@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 6:15 PM MT: LOT IL GOES ON: 64 OF 125 FILES RUN ALONE ON c8fa7029, NO RED SO FAR; ONE READING THAT DIFFERS (ROW O2712); THE REPORT ALONE MOVES
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- MEASURED so far, 5:40 PM to 6:15 PM MT: 64 files, each alone, niced, one after another, nothing heavy beside them: 1339 passed, 0 failed, 41 skipped or todo; files with an exit other than 0: 0. The lot is not whole: the rest runs on; the row lines go to the keeper in one file when it is.
+- A READING THAT DIFFERS, row O2712 (the nine lines of tests/sim/boss/breaker-la7.test.ts that hand a length to toBeCloseTo): on c8fa7029's own bytes the nine lines hand a count of digits (`CLOSE`, l.21; l.237, l.238, l.289, l.290, l.375, l.381, l.397, l.401, l.402) and no line hands NEAR (MEASURED by rg on my tree; the file is main's own, `git diff --quiet c8fa7029 HEAD`). The mend is in main; floor reader 3's 6d49d1f2, listed to ride alone, is not under main (diverged, 1 ahead; one compare at the host at 5:51 PM MT, the pool at 3,988 before it). It goes to the keeper in the lot's file, with the count of the run.
+- NOT RUN: no whole npm test, no tsc (no .ts of mine moves), no build.
+- MANIFEST: src/data/MANIFEST.json does not move. No stored ride moves. No file of src or tests moves.
+- DISK: 2093 MB free at 6:15 PM MT (2,135 MB before the lot's first run).
+
 ## Dec 11, 2026, 5:50 PM MT: LOT IL OF THE KEEPER BEGUN (45 OPEN ROWS, 125 TEST FILES OF MAIN, EACH ALONE); THE LEAD'S fb68; THE PROBER'S LINE OF 5:36 PM; THE REPORT ALONE MOVES
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
