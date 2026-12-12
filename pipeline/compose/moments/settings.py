@@ -15,6 +15,14 @@ planning's module already lays: no code of the module is changed and this file h
    `group_controls_touch_remap_not_approved`: the three touch shapes with a controller attached, the row shown
    (the module's rows for touch, controller and keyboard: the four touch stick rows, the four controller rows,
    REMAP KEYS). It is the list a touch device shows with a controller and with or without a keyboard.
+   `group_controls_keys_only_not_approved` (row O2919, Dec 11, 2026, the data's builder; the name is the app's
+   builder's yes of 7:51 PM MT, asked by `settingsMoment` of src/app/core.ts as the end `_keys_only`): the
+   computer with a pointer and a keyboard and NO controller attached. The planning's `group_controls_computer`
+   lays the computer with a controller (its six rows hold the controller's four), and no file of the computer
+   lacked them, so a player with no controller was shown four rows of a device he does not have
+   (GAME-PLAN-settings.md l.51 to l.54: "Shown while a controller is attached (LR394)"). The rows left are
+   the module's own for a pointer and a keyboard: Mouse control, Hold click to steer, REMAP KEYS.
+   A touch shape with nothing attached needs no file of the build: the planning's `controls_touch_only` holds it.
 
 2. Display with Reduce Motion on, under a controller, on the three touch shapes (GAME-PLAN-settings.md l.93:
    Screen shake is forced to 0 and the "Slider shows `0 (Reduce Motion)`"). The planning's forced row stands in
@@ -25,6 +33,7 @@ planning's module already lays: no code of the module is changed and this file h
 """
 TOUCH = ['upright_phone', 'sideways_phone', 'ipad']
 PHONES = ['upright_phone', 'sideways_phone']
+COMPUTER = ['computer']
 FORCED = ('focus_group_tab', 'focus_rail_and_row')
 
 
@@ -40,6 +49,11 @@ def more(mod):
          'note': 'NOT APPROVED. PROPOSAL moment (not in the list): `group_controls_touch` with the row Remap keys under the four '
                  'controller rows (GAME-PLAN-settings.md l.55: "or a controller, while the controller list of Section 4 stays"). '
                  'Laid as the module lays touch, a controller and a keyboard: the same rows.'},
+        {'id': 'group_controls_keys_only_not_approved', 'entry': main + ', Controls, no controller attached',
+         'state': {'group': 'controls', 'inputs': ['pointer', 'keyboard']}, 'shapes': COMPUTER,
+         'note': 'NOT APPROVED. PROPOSAL moment (not in the list): `group_controls_computer` with no controller attached: Mouse control, '
+                 'Hold click to steer and Remap keys, and none of the four controller rows (GAME-PLAN-settings.md l.51 to l.54: '
+                 '"Shown while a controller is attached (LR394)"). Laid as the module lays a pointer and a keyboard.'},
     ]
     by_id = {m['id']: m for m in mod.moments()}
     for mid in FORCED:

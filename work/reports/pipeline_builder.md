@@ -2,6 +2,55 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 7:56 PM MT: the Controls of the computer with no controller attached (O2919, the composed half; the keeper's LOT KU). 3 files composed, 3 carried, NOT APPROVED
+
+Line `agent/pipeline_builder-o2919-keys-only`, over main c8fa7029d88c70e47457b27133c6221084672c38: the red test alone
+(8a6cbb437c84784ebd3bde716f36a9e1ff4e444c), then this commit.
+
+- THE FINDING (floor reader 7, Dec 10; the lead's ruling as the row gives it): `game-plan/GAME-PLAN-settings.md` l.51 to l.54 show
+  the controller's four rows "while a controller is attached (LR394)". The app shows the Controls group by a composed form
+  (`settingsMoment`, src/app/core.ts), and every Controls form the computer could take held the four, so a player with no
+  controller was shown them.
+- RED FIRST: `tests/ui/controls-without-controller-carried.test.ts` (3 tests, on the carried files alone, first import
+  `./fit/limit-files`, no setting, family or number typed). On main: 2 failed, 1 passed of 3 (the computer at Text 100, 125, 150
+  holds no Controls form without the controller's rows; the other rows of `group_controls_computer_computer[_t125|_t150]`,
+  `mouse_control_mode`, `mouse_steer_hold_required`, `key_bindings`, stand in no form alone). After: 3 of 3.
+- THE CURE: one moment in `pipeline/compose/moments/settings.py`, `group_controls_keys_only_not_approved`, the computer alone,
+  state `group: controls, inputs: [pointer, keyboard]`, laid by the planning's composer as it lays a pointer and a keyboard:
+  Mouse control, Hold click to steer (with its reason line), REMAP KEYS. 3 files under `pipeline/compose/layouts/settings/` and
+  their 3 twins under `src/ui/layouts/settings/`; `src/ui/carry/settings.json` now 30 moments, 287 layouts, 36 the build's own.
+  Gate `lay.py settings --prove --ref c8fa7029`: 302 equal, 0 differ. Lint PASS. A row in the table of `pipeline/compose/README.md`.
+- MY PICK, WITH ITS UNDO (addendum 052, rules 1 and 2): the name `group_controls_keys_only_not_approved`. The app's builder said
+  yes to it at 7:51 PM MT (his `settingsMoment` asks the end `_keys_only` first on a window with no touch and no controller).
+  Undo: take the moment out of `settings.py`, remove the 6 files, `node src/ui/carry-screen.mjs settings`, run the two makers.
+- NOT MINE, NOT DONE HERE: the binding in `settingsMoment` and floor reader 7's third test (on dab8950bd06cd097a2dcffab9ff49dec37f9c285)
+  are the app's builder's; until he binds, no window asks the 3 files. A touch window with nothing attached asks the planning's
+  `controls_touch_only` (9 files, on main), no composing. A touch shape of the computer's size is not laid here.
+- MADE FILES, by their makers: `parts/SCREENS.md` (3639 to 3642 carried files, settings 284 to 287) and
+  `assets-src/ui-kit/owed/ICONS-OWED.md` (`make.py --check`: whole). `tests/ui/turned-pieces.test.ts`: TURNED stays 4339.
+- MEASURED on this seat: the new test 3 of 3; `tests/ui/turned-pieces.test.ts` 53 of 53; `tests/ui/carry.test.ts` 9 passed,
+  3 skipped of 12; `tests/tools/parts-screens.test.ts` 6 of 6; `tests/world/kit/ui_kit.owed.test.ts` 3 of 3;
+  `tests/page/boot-mark-scripts.test.ts` and 8 files of tests/app that name Settings or the remap: 130 of 130; `tsc --noEmit` clean.
+  The whole of `tests/ui` (408 files): 405 passed, 1 skipped, 2 failed, 24 tests failed: `tests/ui/paint-title.test.ts` (24) and
+  the `beforeAll` of `tests/ui/binders/codex_bestiary.test.ts`, the same two that fail on this seat on plain main for the kit's
+  originals it does not hold. No verdict from this seat on those two.
+- NOT RUN: `node src/ui/layout-names.mjs` (the app's builder's ffffbe9c, not on main; the file is not in this tree). It is owed
+  after this carry wherever the head is laid over his.
+- PATHS OUTSIDE MY OWN FOLDERS ON THIS HEAD, with the owner and his word (the lead's pb80 (3)): `src/ui/carry/settings.json`,
+  the 3 twins under `src/ui/layouts/settings/` and the test under `tests/ui/`: the app's builder's, who ordered the head ("lay it
+  red first over main and name me the sha", 7:51 PM MT) and whose terms of tests/ui the test keeps; `assets-src/ui-kit/owed/ICONS-OWED.md`:
+  the kit's builder's, YES at 7:41 PM MT to the file as its own maker makes it (the lead's kt56); `parts/SCREENS.md`: made by
+  `tests/tools/parts-screens.test.ts` alone, its owner asked of the keeper at the hand-in, the yes NOT YET HAD.
+- THE SAME FOR fd1a1524 (O3191, `agent/pipeline_builder-o3191-mouse`, which stays as it is): `src/ui/carry/teach_captions.json`: the
+  app's builder's, who laid the head by bytes on his line (7e413377) and handed it in (6dc74c7b1b8566091e0bdb59819c603d0fb6d627,
+  8:15 PM MT); his yes in so many words is asked at this push. `assets-src/ui-kit/owed/ICONS-OWED.md`: the kit's builder's, YES at
+  7:41 PM MT. `parts/SCREENS.md`: as above, asked, NOT YET HAD.
+- NOT RUN FOR THE TREE: the kit's other tests and `node pipeline/art/ui_kit.trim.mjs --check` (this seat holds no kit originals;
+  the lead's pr124: they ride with the cut of the lot in which the tip is laid).
+- STILL OWED INTO THIS RECORD (handed to the keeper as files, not yet written here): the four answers of 5:13 PM, LOT HZ, LOT IV,
+  LOT KF, LOT KC (stopped: the screens' second helper holds O2812), and the rest of LOT KU (O3114 built on 013697aa, held by
+  rule C; O3161 yes, names `boltSide_L` and `ramSide_L`, on 8cab9691).
+
 ## Dec 11, 2026, 3:01 AM MT: the banner's sentence is its first sentence alone (O2851, the lead's pb65). THE DATA SET MOVES: one string shorter, `b72d2bc3a41308c6a3e264a84d745f91f56c107f4e702f40383a4e5f05e9b982` to `c21d8cf6681dd23ba6fe28d3f00c177ba70d020527421c5f3b15d64dc40f7750`.
 
 **Why.** STATED (the lead's pb65 of 2:53 AM MT, Dec 11): "turn the pick of the key menu.save.changed in pipeline/words.picks.tsv to its first sentence alone, Saved progress changed., with its rows of pipeline/words-unread.read.tsv, in ONE commit". "Why: the scaffold builders measure of the banner; the plan (H7, game-plan/GAME-PLAN-exact-rules.md l.131) rules the case and gives no words, so the words stay a pick on row O2851." The measure is the scaffold builder's (his mail of 1:48 AM MT, STATED, not measured by me): "the sentence whole is set smaller by the painter in 110 of the banner's 156 carried files; \"Saved progress changed.\" alone fits as today's".
