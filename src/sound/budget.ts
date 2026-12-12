@@ -41,7 +41,21 @@ export interface SoundBudget {
   rateMax?: number;
   /** "and within about 2 dB of loudness" (l.136): how many decibels the loudness of a voice that varies may lie from its own. */
   loudnessDb?: number;
+  /** "the music drops 6 dB under a warning and the level-up hand" (l.187): how many decibels (src/sound/drop.ts). */
+  musicDropDb?: number;
+  /** "with one second to recover" (l.187): the time the music takes back to its level, in seconds. With none it is back at once. */
+  musicRecoverS?: number;
+  /** "while the Pause panel is open the music turns down and stays on. The drop is 6 dB" (l.188): how many decibels. */
+  musicPauseDropDb?: number;
+  /**
+   * "and further under the chest" (l.187): how many decibels. The plan gives it no number and the data none: no
+   * name of BUDGET_NAMES fills it, and with none the chest drops the music as the hand does (src/sound/drop.ts).
+   */
+  musicChestDropDb?: number;
 }
+
+/** The things of the budget the plan gives no number, which no name of the data fills. */
+export type UnnamedBudget = 'musicChestDropDb';
 
 /**
  * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds
@@ -64,16 +78,17 @@ export const BUDGET_NAMES = {
   rateMin: 'sound_varied_rate_min',
   rateMax: 'sound_varied_rate_max',
   loudnessDb: 'sound_varied_loudness_dB',
-} as const satisfies Record<keyof SoundBudget, ProseValueName>;
+  musicDropDb: 'sound_music_drop_dB',
+  musicRecoverS: 'sound_music_drop_recover_s',
+  musicPauseDropDb: 'sound_music_pause_drop_dB',
+} as const satisfies Record<Exclude<keyof SoundBudget, UnnamedBudget>, ProseValueName>;
 
 /**
  * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped
  * Moments (l.1543) waits until a skip is told to the engine as a skip (src/sound/engine.ts ends a loop, and cuts a
- * cue played once, with no word of why); the three of the music's drop (l.187, l.188: under a warning and the
- * level-up hand, its second to recover, on the Pause) wait for the piece that lowers the music, the next after
- * the varied voices (the lead's order of Dec 12, 2026, Q7).
+ * cue played once, with no word of why).
  */
-export const BUDGET_WAITS: readonly ProseValueName[] = ['sound_skipped_fade_ms', 'sound_music_drop_dB', 'sound_music_drop_recover_s', 'sound_music_pause_drop_dB'];
+export const BUDGET_WAITS: readonly ProseValueName[] = ['sound_skipped_fade_ms'];
 
 /** The milliseconds of a second: a unit, not a number of the game. */
 const MS_PER_S = 1000;
@@ -82,11 +97,13 @@ const UNIT_MS = 'ms';
 
 /**
  * The plan's own budget, each number read from the data by its name. A time the plan writes in milliseconds is
- * handed in seconds, which the audio context counts in: the data turns no unit.
+ * handed in seconds, which the audio context counts in: the data turns no unit. A time the plan writes in words
+ * has no unit in the data and a name that ends in seconds (sound_music_drop_recover_s; the data's builder's mail
+ * of Dec 12, 2026, 2:27 AM MT): it is handed as it stands.
  */
 export function planBudget(): SoundBudget {
   const budget: SoundBudget = {};
-  for (const [field, name] of Object.entries(BUDGET_NAMES) as [keyof SoundBudget, ProseValueName][]) {
+  for (const [field, name] of Object.entries(BUDGET_NAMES) as [keyof typeof BUDGET_NAMES, ProseValueName][]) {
     const value = proseNumber(name);
     budget[field] = (views.prose[name] as { unit: string }).unit === UNIT_MS ? value / MS_PER_S : value;
   }

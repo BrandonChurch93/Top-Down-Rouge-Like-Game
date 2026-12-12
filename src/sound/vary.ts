@@ -75,6 +75,9 @@ const NEXT_VOICE = 1;
 const RATE_DRAW = /* @__PURE__ */ hashString('rate');
 const LOUDNESS_DRAW = /* @__PURE__ */ hashString('loudness');
 
+/** The share of a loudness that so many decibels over it are (under it: a number below nothing). */
+export const shareOfDb = (dB: number): number => Math.pow(TENFOLD, dB / DB_OF_A_TENFOLD);
+
 /** A number between two others, at a share of the way from the first: the share is in [0, 1). */
 const between = (from: number, to: number, share: number): number => from + (to - from) * share;
 
@@ -91,7 +94,7 @@ function loudnessOf(budget: SoundBudget, share: number): number | undefined {
   const over = budget.loudnessDb;
   if (over === undefined) return undefined;
   const under = -over; // PICK
-  return Math.pow(TENFOLD, between(under, over, share) / DB_OF_A_TENFOLD);
+  return shareOfDb(between(under, over, share));
 }
 
 /**

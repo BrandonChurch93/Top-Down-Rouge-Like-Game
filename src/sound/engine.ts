@@ -5,15 +5,17 @@
 // It plays nothing today: it holds no buffer, reads no file and calls no address (kit/08: "every sound event
 // fires in code and is counted, silent until a file exists"; ElevenLabs is 0). A buffer is handed to it
 // decoded, by whoever one day holds a file. It reads no clock of the machine: a cue starts when it is fired.
-// The one time it reads is the audio context's own, which runs with the sound it plays, and the one thing it
-// schedules is the end of a ramp by which a loop ends. Sound never holds a gate: nothing here is awaited and
-// nothing here throws at the caller.
+// The one time it reads is the audio context's own, which runs with the sound it plays, and the two things it
+// schedules are the end of a ramp by which a loop ends and the way back of the music from a drop. Sound never
+// holds a gate: nothing here is awaited and nothing here throws at the caller.
 //
 // The engine names no window: the app hands it the maker of the audio context, a test hands it a fake.
 import { musicList, settingNumber } from '../data/index';
 import { factsOf, planBudget, sameCapOf } from './budget';
 import type { CueFacts, SoundBudget } from './budget';
 import { isCut } from './cuts';
+import { MusicDrop } from './drop';
+import type { Drop } from './drop';
 import { ELITE_RATE } from './elite';
 import { Loops, isLoop } from './loops';
 import type { Stoppable } from './loops';
@@ -26,6 +28,8 @@ export interface ParamLike {
   setValueAtTime?(value: number, at: number): unknown;
   /** The value runs in a straight line to a new one, reached at a time of the context (an AudioParam has it). */
   linearRampToValueAtTime?(value: number, at: number): unknown;
+  /** What was told for a time of the context and after is forgotten (an AudioParam has it). */
+  cancelScheduledValues?(at: number): unknown;
 }
 export interface GainLike {
   gain: ParamLike;
@@ -121,11 +125,14 @@ export class SoundEngine {
   private readonly owns = new WeakMap<SourceLike, GainLike>();
   /** The draws of the voices that vary (game-plan/SOUND.md l.136; src/sound/vary.ts). */
   private readonly varier: Varier;
+  /** The drops of the music that are on (game-plan/SOUND.md l.187, l.188; src/sound/drop.ts). */
+  private readonly drops: MusicDrop;
   private levels: SoundLevels;
 
   constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels(), readonly budget: SoundBudget = planBudget()) {
     this.levels = { ...levels };
     this.varier = new Varier(budget);
+    this.drops = new MusicDrop(budget);
   }
 
   /** True once a tap has started the sound. */
@@ -174,7 +181,31 @@ export class SoundEngine {
     if (!this.buses) return;
     this.buses.master.gain.value = this.covered ? SILENT : this.levels.masterPct / PERCENT;
     this.buses.sfx.gain.value = this.levels.sfxPct / PERCENT;
-    this.buses.music.gain.value = this.levels.musicPct / PERCENT;
+    this.music();
+  }
+
+  /**
+   * The music's volume: the setting's share, times the share a drop leaves of it (game-plan/SOUND.md l.187: "the
+   * music drops 6 dB under a warning and the level-up hand"; l.188; src/sound/drop.ts). Where the music is on its
+   * way back from a drop the volume is told its way: from where it stands now, in a straight line, to where the
+   * way ends, on the audio context's own time.
+   */
+  // PICK (the plan says not where a drop is laid): on the music's one volume, beside the setting's share; no
+  // volume is added to the engine for it. A browser whose volume knows no ramp is back at once. To undo: this
+  // method.
+  private music(): void {
+    if (!this.buses) return;
+    const gain = this.buses.music.gain;
+    const level = this.levels.musicPct / PERCENT;
+    const now = this.now();
+    const { share, to, until } = this.drops.shareAt(now);
+    if (now !== undefined) gain.cancelScheduledValues?.(now);
+    if (now === undefined || to === undefined || until === undefined || !gain.setValueAtTime || !gain.linearRampToValueAtTime) {
+      gain.value = level * (to ?? share);
+      return;
+    }
+    gain.setValueAtTime(level * share, now);
+    gain.linearRampToValueAtTime(level * to, until);
   }
 
   /** The settings screen moved a volume. */
@@ -468,9 +499,12 @@ export class SoundEngine {
 
   /**
    * The moves of one moment (SoundCounter.eventMoves): the loops that end stop and the cues cut short lose a
-   * voice, then the cues fire, those the moment names low at the rate of an elite form's move.
+   * voice, then the cues fire, those the moment names low at the rate of an elite form's move. The drops of the
+   * music the moment ends and begins are taken first (src/sound/drop.ts): before the tap and under a cover too,
+   * so that the music stands where it should when it is heard.
    */
-  hear(moves: { end: readonly string[]; cut?: readonly string[]; fire: readonly string[]; low?: readonly string[] }): void {
+  hear(moves: { end: readonly string[]; cut?: readonly string[]; fire: readonly string[]; low?: readonly string[]; drop?: readonly Drop[]; lift?: readonly Drop[] }): void {
+    if ((moves.drop || moves.lift) && this.drops.take(moves.drop ?? [], moves.lift ?? [], this.now())) this.music();
     for (const cue of moves.end) this.stop(cue);
     for (const cue of moves.cut ?? []) this.cut(cue);
     for (const cue of moves.fire) this.fire(cue, moves.low?.includes(cue) ?? false);

@@ -3,6 +3,8 @@
 // count a run headless under Node with it, and the app counts with the same table.
 import type { RunStart, SimEvent } from '../sim/contract/index';
 import { cutsOf, isCut } from './cuts';
+import { dropsOf } from './drop';
+import type { Drop } from './drop';
 import { endsOf } from './ends';
 import { isLoop } from './loops';
 import { lowOf } from './low';
@@ -33,7 +35,17 @@ export interface Moves {
   fire: string[];
   /** Those of `fire` that play at the rate of an elite form's move (src/sound/elite.ts), each once. */
   low: string[];
+  /**
+   * The drops of the music that begin (game-plan/SOUND.md l.187, l.188; src/sound/drop.ts), each once. Absent
+   * where none begins: a moment that says none has the four lists above and no other.
+   */
+  drop?: Drop[];
+  /** The drops of the music that end, each once. Absent where none ends. */
+  lift?: Drop[];
 }
+
+/** A list with nothing in it: a count, not a number of the game. */
+const NO_MOVE = 0;
 
 /**
  * The moves of the signals of one moment.
@@ -50,7 +62,13 @@ export function movesOf(signals: readonly Signal[], supplied: ReadonlySet<string
   const cut: string[] = [];
   for (const signal of signals) for (const cue of cutsOf(signal)) if (!cut.includes(cue)) cut.push(cue);
   const low = lowOf(signals).filter((cue) => fire.includes(cue));
-  return { end, cut, fire, low };
+  const moves: Moves = { end, cut, fire, low };
+  // Each is a list with something in it or is absent: the app's door hands on a moment by its lists (src/app/
+  // sound-door.ts, HeardSession), and a moment that only moves the music's level is handed on so.
+  const { drop, lift } = dropsOf(signals);
+  if (drop.length > NO_MOVE) moves.drop = drop;
+  if (lift.length > NO_MOVE) moves.lift = lift;
+  return moves;
 }
 
 /** Counts the cues of one run, event by event, and knows which loops sound. */

@@ -15,4 +15,5 @@ export * from './session';
 export * from './loops';
 export * from './budget';
 export * from './vary';
+export * from './drop';
 export * from './engine';
