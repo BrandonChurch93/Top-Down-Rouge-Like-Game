@@ -3712,3 +3712,28 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - THE RUN: `npx vitest run $(tr '\n' ' ' < lot4.txt) --reporter=default --reporter=json --outputFile=lot4.json`, 448 files, one run, nothing beside it.
 - GREEN, MEASURED, 5:38:04 to 6:13:10 PM MT: exit 0 in 2,106 s; files 448 passed, 0 failed, 0 skipped; tests 7,574 passed, 0 failed, 37 skipped, 6 expected fail, 3 todo.
 - NOT RUN here: lots 1, 2, 3 and 5; tsc; the pre-push. Nothing was cured or changed on the seat.
+
+### A lent row of the app builder's cured on this seat: the picked seal (row O3007; `tests/app/land-seal-picked.test.ts`; Dec 11, 2026, 7:27 PM MT; the keeper's cure lot of 6:53 PM MT, the lead's pm288 (1))
+- THE RULING: a lent row is dealt as a cure lot ahead of any reading lot: one head over main, the failing test first, inside the lent files alone; the owner reads the cure and names it to the lead.
+- THE TEST: `tests/app/land-seal-picked.test.ts`, the app builder's draft byte for byte, laid by the rule (8) with his word.
+- THE HEAD: `480bcfcf8670f030a52bab4d3865f83e5282e3d0` on `agent/contract-o3007-mark`, two commits over main `c8fa7029`: `20b0c060` the red (the test alone), then the cure (`src/ui/layouts.ts` the field `picked?: true`, `src/ui/compose.ts` `isPicked`, `src/ui/binders/land_view.ts` `bindLane`).
+- GREEN, MEASURED, 6:54 to 7:27 PM MT: the red 16 failed of 16 on main; the cure 16 passed of 16; tsc 0; `tests/app` whole, 246 files, 3,551 passed, 52 expected fail, 1 todo, 1,124 s; skips 170 rows.
+- THIN: this seat's lay is sparse (`assets-src` is not laid): 11 files, 52 tests that read it are red here on main as on the head (a control run on main showed the same).
+- READ and named to the lead by the app builder, 7:31 PM MT (HEARD).
+- NOT RUN: the whole npm test; the pre-push.
+
+### The members of a pack take the two sides by turns, in the order they arrive, on the real loop (row O1940, the fault is row O2253; `tests/sim/integration/flanker-sides-ride.test.ts`; Dec 11, 2026, 7:38 PM MT; the lead's ct107, "one finished head for the lot after")
+- THE RULING: `game-plan/ENEMIES-behaviours.md` l.125, "alternating members by arrival order"; the cure of the fault is the enemies' builder's, ordered by the lead (Dec 10, 2026, 3:24 PM MT, as row O2253 gives it).
+- THE TEST: the bed's first level, each of the bed's seeds, every module the real one, a knight who stands; of every two Pack Flankers that arrive one after the other and both crouch, the second crouches on the other half. The clause is held as `it.fails` with its row of `tests/tools/skips.list.ts` (171 rows).
+- THE HEAD: `8cec5c74371a9fd0bc4cfc4dbd16f748c385dfc0` on `agent/contract-flanker-sides`, one commit over main `c8fa7029`; tests alone.
+- THE FAULT, READ: `src/sim/enemies/index.ts` l.2476, the side by the parity of a body's id, on main `c8fa7029` and in the candidate of the seventh `cbb40cba`.
+- MEASURED, 7:30 to 7:36 PM MT: the clause as a plain test, 2 failed, 4 passed (48 of 75 pairs of neighbours on one half, seed 20261202; 45 of 72, seed 20261203; 240 and 249 Pack Flankers arrived). With `it.fails`: this file, `limits.test.ts` and `tests/tools`, 49 files, 921 passed, 9 expected fail, 1 skipped; skips PASS; tsc 0.
+- NOT HELD: a hound that never crouches; a body's second crouch; the side while the knight rides; the offset; an elite's pack and the Crossing Pair; other levels.
+- NOT RUN: the whole npm test; the pre-push.
+
+### A lent row of mine cured by the floors' builder, read here: the bed's look at the window itself (row O3204; `tests/sim/integration/bed-look.test.ts`; Dec 11, 2026, 7:38 PM MT; the keeper's lot of 7:26 PM MT)
+- THE HEAD, HIS: `ac1c4344259f975fb76cfccb5329555d2ea1d03b` on `agent/floors_builder-o3204`, two commits over main `c8fa7029` (the red `07989c62`, then the cure); the one file in both.
+- THE CURE, READ line for line: `wide` is laid at `ZOOM_NONE` by name and asserted so, whatever start the data stores.
+- MEASURED by me, 7:36 to 7:37 PM MT: the red commit over main's data, 1 failed, 5 passed, at l.106; the cure with `limits.test.ts`, 2 files, 9 passed; skips PASS.
+- HEARD from him, not run here: the four rows of `field_zoom_start_choices` each 6 of 6; tsc 0.
+- Named to the lead, 7:38 PM MT. Rows O3210, O3211, O3212 follow the same way; O3213 (run-clear) was stopped by the lead's ct98.
