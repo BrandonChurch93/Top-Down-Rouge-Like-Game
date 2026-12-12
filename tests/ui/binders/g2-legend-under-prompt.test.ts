@@ -25,6 +25,7 @@
 // core); the controller-lost panel over a prompt, whose file is its own and lays the Pause's legend as the Pause
 // has it; the built page. No number and no word of the game is typed here.
 import { describe, expect, it } from 'vitest';
+import { LEGEND_CANCEL as CANCEL, LEGEND_RESUME as RESUME } from '../../../src/ui/binders/g2/banner-room';
 import { screens as PAUSE_SCREENS } from '../../../src/ui/binders/pause';
 import { controlId, takesPress } from '../../../src/ui/compose';
 import type { LayoutElement } from '../../../src/ui/layouts';
@@ -35,9 +36,6 @@ const NONE = [].length;
 const [X, Y] = [NONE, [NONE].length];
 const PAUSE = 'pause';
 const PROMPTS = PAUSE_SCREENS.filter((id) => id !== PAUSE);
-/** The word the Pause's legend pairs with the key that resumes, and the word of the prompts' own Cancel. */
-const RESUME = 'run.pause.resume';
-const CANCEL = 'run.pause.leave_cancel';
 
 /** A pair of a key legend as a file lays it: a plate with its letters and the bare word of a text key just after it, in a group that is no control; each told with its box from the file's corner. */
 function pairsOf(list: readonly LayoutElement[], x = NONE, y = NONE, out: string[][] = []): string[][] {

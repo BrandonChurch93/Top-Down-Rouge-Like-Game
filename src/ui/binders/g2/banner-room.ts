@@ -33,6 +33,13 @@ import type { Banner } from './trouble';
 
 /** The screens whose carried moments are composed again under each banner (src/ui/layouts/CARRY.json `build`): the Pause, then the prompts over it. */
 export const ROOMED = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm', 'victory', 'defeat'] as const;
+/**
+ * The two words of the Pause's key legend beside the key that leaves (row O3076; pipeline/compose/legend.py): on the
+ * Pause alone its own RESUME; under a prompt over it the prompts' own Cancel, which is what that key does there
+ * (the control each of the three prompts' files names so, by its word's key).
+ */
+export const LEGEND_RESUME = 'run.pause.resume';
+export const LEGEND_CANCEL = 'run.pause.leave_cancel';
 /** The name of a banner's form in the composed files (research/round7/compose/dk/chrome.py `_BANNERS`), by its trouble. */
 export const BANNER_FORM: Readonly<Record<Banner, string>> = { storage: 'cannot_save', other_tab: 'other_tab' };
 /** How a moment composed by the build and not yet approved ends its name (pipeline/compose/README.md). */

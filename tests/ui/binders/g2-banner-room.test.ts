@@ -46,7 +46,7 @@ import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { createCore } from '../../../src/app/core';
 import type { Core } from '../../../src/app/core';
-import { BANNER_FORM, ROOMED, roomUnderBanner, roomedMoment } from '../../../src/ui/binders/g2/banner-room';
+import { BANNER_FORM, LEGEND_CANCEL, LEGEND_RESUME, ROOMED, roomUnderBanner, roomedMoment } from '../../../src/ui/binders/g2/banner-room';
 import { BANNERS } from '../../../src/ui/binders/g2/trouble';
 import type { Banner } from '../../../src/ui/binders/g2/trouble';
 import { bind as bindPause, screens as PAUSE_SCREENS } from '../../../src/ui/binders/pause';
@@ -232,7 +232,7 @@ describe('the room under the save\'s banner on the Pause, the prompts over it, t
     // Row O3076: under a prompt the one bare word of the Pause's key legend that says RESUME says the prompts' Cancel, in the
     // same box (pipeline/compose/legend.py; tests/ui/binders/g2-legend-under-prompt.test.ts holds the word): a piece is told
     // by its text key where it has one, that word by the Cancel's.
-    const wordOf = (el: LayoutElement): string => (el.part === undefined && el.text_key === 'run.pause.resume' ? 'run.pause.leave_cancel' : el.text_key ?? el.name);
+    const wordOf = (el: LayoutElement): string => (el.part === undefined && el.text_key === LEGEND_RESUME ? LEGEND_CANCEL : el.text_key ?? el.name);
     const told = (list: LayoutElement[]): string[] => placed(list).map(({ el, box }) => `${wordOf(el)} ${el.part ?? ''} ${box.join(' ')}`);
     const prompts = UNDER.filter((c) => c.screen !== PAUSE && ofThePause(c.screen));
     expect(new Set(prompts.map((c) => c.screen)).size).toBe(PROMPTS.length);
