@@ -19,6 +19,11 @@
 // are): keys.json names, sheet by sheet as the picture tool returned it, the key each figure is. This file reads from
 // it the sheets of every set of an attack and writes them in the same record. WHAT IT DOES NOT MEASURE: whether two
 // sheets' keys flicker to the eye; that is a look, judged at the size of the game, and no count holds it.
+// THE TAKES THE TWO ROWS OWE, AT THE LEAST (no take is made here; the count is what a ruling on them needs): a set is
+// owed a take where it is short of its card's count or is a tell of more than one sheet; a take is one sheet, and a
+// sheet for a whole set wants the set's keys and the passed-in figure beside them (keys.json: the `yardstick`). PICK:
+// one take a set is the least; every take thrown away is one more. The record also says how many figures each kept
+// sheet of his holds, and names the sets whose one sheet would want more figures than any kept sheet holds.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -73,8 +78,9 @@ function named(line: string, kind: Kind): number | null {
   return null;
 }
 
-interface Owes { set: string; card: string; kind: Kind; cardNames: number | null; holds: number; short: number; sheets: string[] }
-interface Record_ { rows: string[]; plan: string; part: string; keys: string; said: string; sets: Owes[]; short: Record<string, number>; shortInAll: number; ofMoreThanOneSheet: Record<string, string[]> }
+interface Owes { set: string; card: string; kind: Kind; cardNames: number | null; holds: number; short: number; sheets: string[]; take: boolean; wantsFigures: number }
+interface Takes { said: string; atLeast: number; sets: string[]; sheetsByFigures: Record<string, number>; mostFigures: number; wantMoreThanAnySheetHolds: string[] }
+interface Record_ { rows: string[]; plan: string; part: string; keys: string; said: string; sets: Owes[]; short: Record<string, number>; shortInAll: number; ofMoreThanOneSheet: Record<string, string[]>; takes: Takes }
 type Sheets = Record<string, { figures: string[] }>;
 /** The sheets a key stands on, by keys.json: one for a key that was cut from a take. */
 function sheetsOfKey(key: string, sheets: Sheets): string[] {
@@ -91,9 +97,21 @@ function owedOf(sets: Record<string, string[]>, cards: Map<string, string>, shee
     if (line === undefined) throw new Error(`the plan holds no card ${card} of ${LORD} with a line of keys`);
     const cardNames = named(line, kind);
     const from = [...new Set(keys.flatMap((key) => sheetsOfKey(key, sheets)))].sort();
-    out.push({ set, card, kind, cardNames, holds: keys.length, short: cardNames === null ? 0 : cardNames - keys.length, sheets: from });
+    out.push({ set, card, kind, cardNames, holds: keys.length, short: cardNames === null ? 0 : cardNames - keys.length, sheets: from, take: (cardNames !== null && cardNames > keys.length) || (kind === 'tell' && from.length > 1), wantsFigures: Math.max(cardNames ?? 0, keys.length) + 1 });
   }
   return out;
+}
+/** The takes the sets owe at the least, and what the kept sheets say of a sheet's room. */
+function takesOf(owed: Owes[], sheets: Sheets): Takes {
+  const byFigures: Record<string, number> = {};
+  for (const s of Object.values(sheets)) byFigures[String(s.figures.length)] = (byFigures[String(s.figures.length)] ?? 0) + 1;
+  const most = Math.max(...Object.values(sheets).map((s) => s.figures.length));
+  const sets = owed.filter((o) => o.take);
+  return {
+    said: 'NOT MADE, COUNTED: a set is owed a take where it is short of its card\'s count or is a tell of more than one sheet; `atLeast` is one take a set; `sheetsByFigures`: how many kept sheets hold how many figures (the passed-in figure counted); `wantMoreThanAnySheetHolds`: the sets whose one sheet would want more figures than any kept sheet holds',
+    atLeast: sets.length, sets: sets.map((o) => o.set), sheetsByFigures: byFigures, mostFigures: most,
+    wantMoreThanAnySheetHolds: sets.filter((o) => o.wantsFigures > most).map((o) => o.set),
+  };
 }
 /** The record as this file reads the plan and the part today. */
 function recordOf(sets: Record<string, string[]>, cards: Map<string, string>, sheets: Sheets): Record_ {
@@ -106,6 +124,7 @@ function recordOf(sets: Record<string, string[]>, cards: Map<string, string>, sh
     rows: ROWS, plan: PLAN, part: `${AT}/part.json`, keys: `${AT}/keys.json`,
     said: 'made by tests/world/rider/vane-keys-owed.test.ts from the plan\'s lines `Keys`, the part\'s sets and the sheets of keys.json; `cardNames` null: the card names no count of that kind; `short`: keys the card names more than the part holds; `sheets`: the sheets the picture tool returned that the set\'s keys were cut from; `ofMoreThanOneSheet`: the sets whose keys are of more than one sheet, by kind',
     sets: owed, short, shortInAll: Object.values(short).reduce((n, x) => n + x, 0), ofMoreThanOneSheet: more,
+    takes: takesOf(owed, sheets),
   };
 }
 
@@ -149,7 +168,26 @@ describe('Castellan Vane, the keys his cards name and his part does not hold: co
     expect(after.sheets).toEqual(['a-sheet-of-this-test.png', one.sheets[0]].sort());
   });
 
-  it('the record keys-owed.json says, set by set, what the card names, what the part holds, what is short and the sheets its keys were cut from, as this file reads them today', () => {
+  it('owes a take for a set that is short of its card\'s count, and none for the same set filled to that count', () => {
+    const owed = owedOf(sets, cards, sheets);
+    for (const o of owed) expect(o.take, o.set).toBe(o.short > 0 || (o.kind === 'tell' && o.sheets.length > 1));
+    const short = owed.find((o) => o.kind === 'rec' && o.short > 0)!;
+    const filled = structuredClone(sets);
+    for (let n = 0; n < short.short; n++) filled[short.set]!.push(`a-key-of-this-test-${n}`);
+    expect(recordOf(sets, cards, sheets).takes.sets).toContain(short.set);
+    expect(recordOf(filled, cards, sheets).takes.sets).not.toContain(short.set);
+  });
+
+  it('names a set whose one sheet would want more figures than any kept sheet holds: a sheet with one figure fewer names more of them', () => {
+    const now = recordOf(sets, cards, sheets).takes;
+    expect(now.mostFigures).toBe(Math.max(...Object.values(sheets).map((s) => s.figures.length)));
+    const small: Sheets = Object.fromEntries(Object.entries(sheets).map(([name, s]) => [name, { figures: s.figures.slice(0, now.mostFigures - 1) }]));
+    const then = takesOf(owedOf(sets, cards, sheets), small);
+    expect(then.mostFigures).toBe(now.mostFigures - 1);
+    expect(then.wantMoreThanAnySheetHolds.length).toBeGreaterThan(now.wantMoreThanAnySheetHolds.length);
+  });
+
+  it('the record keys-owed.json says, set by set, what the card names, what the part holds, what is short, the sheets its keys were cut from and the takes owed at the least, as this file reads them today', () => {
     const now = recordOf(sets, cards, sheets);
     if (process.env.VANE_KEYS_OWED === 'write') writeFileSync(join(ROOT, RECORD), `${JSON.stringify(now, null, 1)}\n`);
     expect(existsSync(join(ROOT, RECORD)), RECORD).toBe(true);
