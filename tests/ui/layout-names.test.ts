@@ -7,7 +7,7 @@
 // THE CUT, held here against the tree itself (src/ui/layouts, read by its folders and files, not through the
 // code): (1) the names alone are kept in a short list made by its tool (src/ui/layout-names.mjs writes
 // src/ui/layout-names.json; a moment a line, not a file a line), and what the code answers of it is what the
-// tree holds, no file more and none less; (2) each screen has a map of its own (src/ui/layout-maps/<screen>.ts)
+// tree holds, no file more and none less; (2) each screen has a map of its own (src/ui/layout-maps/map_<screen>.ts)
 // which names its own folder's files and no other, and there is a map for every folder and for nothing else;
 // (3) the code's own file names no carried file and holds no table of them all.
 // That the built page's first script holds no layout's script is the build's to say:
@@ -109,13 +109,13 @@ describe('a screen\'s own map (src/ui/layout-maps)', () => {
   const maps = existsSync(MAPS) ? readdirSync(MAPS).filter((f) => f.endsWith('.ts')).sort() : [];
 
   it('there is a map for every folder of the tree and for nothing else', () => {
-    expect(maps, 'make them: node src/ui/layout-names.mjs').toEqual(screens.map((id) => `${id}.ts`));
+    expect(maps, 'make them: node src/ui/layout-names.mjs').toEqual(screens.map((id) => `map_${id}.ts`).sort());
   });
 
   it('a map names its own folder\'s files, each one, and no other folder', () => {
     expect(maps.length).toBeGreaterThan(0);
     for (const map of maps) {
-      const id = map.slice(0, -'.ts'.length);
+      const id = map.slice('map_'.length, -'.ts'.length);
       const text = readFileSync(join(MAPS, map), 'utf8');
       const named = [...text.matchAll(/layouts\/([^/'"`*]+)\//g)].map((m) => m[1]!);
       expect(named.length, map).toBeGreaterThan(0);

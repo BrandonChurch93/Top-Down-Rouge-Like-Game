@@ -4,6 +4,7 @@
 // and text size. The page asks for each by a relative path of the build.
 import type { Family } from './window-rule';
 import { textScales } from './window-rule';
+import NAMES from './layout-names.json';
 
 export interface LayoutElement {
   name: string;
@@ -162,7 +163,48 @@ export interface LayoutFile {
   elements: LayoutElement[];
 }
 
-const files = import.meta.glob<LayoutFile>('./layouts/*/*.json', { import: 'default' });
+/** What every carried file's path begins with. */
+const HEAD = './layouts/';
+/** The mark of a file that is there, in the list of the names (src/ui/layout-names.mjs `THERE`). */
+const NAME_THERE = 'x';
+/** A table of carried files, each by its path with what asks the site for it. */
+type FileTable = Record<string, () => Promise<LayoutFile>>;
+
+// THE NAMES ARE HERE, THE TABLES COME WITH THE SCREENS (the lead's order sa105, Dec 11, 2026: "THE MAP MAY NO
+// LONGER GROW BY THE FILE"). One table of every carried file, a line a file with its script in it, lay in the
+// script of the page's first lines: 770,857 B for 3,723 files, MEASURED on the build of 0fddf786. Now:
+//   `files`  the NAMES alone, each carried file's path, from the short list its tool makes of the tree
+//            (src/ui/layout-names.json by src/ui/layout-names.mjs: a moment a line). What is asked without a
+//            wait (`hasLayout`, `layoutMoments`, `layoutsOf`, `layoutPathsOf`) is answered from it as before.
+//   `maps`   a screen's own table (src/ui/layout-maps/map_<screen>.ts, made by the same tool), asked of the site
+//            when a file of that screen is first asked for, and held.
+// tests/ui/layout-names.test.ts holds both against the tree; tests/app/layouts-map-check.mjs reads the build.
+const files: Record<string, true> = {};
+for (const [id, moments] of Object.entries(NAMES.screens as Record<string, Record<string, string>>)) {
+  for (const [moment, marks] of Object.entries(moments)) {
+    NAMES.tails.forEach((tail, at) => { if (marks[at] === NAME_THERE) files[`${HEAD}${id}/${moment}_${tail}.json`] = true; });
+  }
+}
+const maps = import.meta.glob<FileTable>('./layout-maps/*.ts', { import: 'default' });
+/** The tables asked for, by screen: a table is asked of the site once. One that did not come is asked for anew. */
+const tables = new Map<string, Promise<FileTable>>();
+
+/** What asks the site for the file of a path that `files` names: its screen's table first, where it is not held. */
+async function fileOf(path: string): Promise<LayoutFile> {
+  const id = path.slice(HEAD.length, path.indexOf('/', HEAD.length));
+  let table = tables.get(id);
+  if (table === undefined) {
+    const ask = maps[`./layout-maps/map_${id}.ts`];
+    if (!ask) throw new Error(`There is no map of the screen "${id}" (src/ui/layout-maps). Run node src/ui/layout-names.mjs.`);
+    table = ask();
+    tables.set(id, table);
+    table.catch(() => { if (tables.get(id) === table) tables.delete(id); });
+  }
+  // the table names its files from its own folder: one step up from this file's
+  const load = (await table)[`.${path}`];
+  if (!load) throw new Error(`The map of the screen "${id}" does not name "${path}". Run node src/ui/layout-names.mjs.`);
+  return load();
+}
 const PCT = 100; // per cent: a unit, not a number of the game
 const cache = new Map<string, LayoutFile>();
 
@@ -237,9 +279,8 @@ export const heldLayout = (path: string): LayoutFile | null => cache.get(path) ?
 export async function loadLayoutPath(path: string): Promise<LayoutFile> {
   const held = cache.get(path);
   if (held) return held;
-  const load = files[path];
-  if (!load) throw new Error(`There is no layout at "${path}".`);
-  const file = await load();
+  if (!(path in files)) throw new Error(`There is no layout at "${path}".`);
+  const file = await fileOf(path);
   cache.set(path, file);
   return file;
 }
@@ -252,9 +293,8 @@ export async function loadLayout(id: string, moment: string, family: Family, tex
   const path = layoutPath(id, moment, family, textPct);
   const held = cache.get(path);
   if (held) return held;
-  const load = files[path];
-  if (!load) throw new Error(`There is no layout "${id}/${moment}" for ${family} at text size ${textPct}%. Add it to src/ui/layouts/CARRY.json and run node src/ui/carry-layouts.mjs.`);
-  const file = await load();
+  if (!(path in files)) throw new Error(`There is no layout "${id}/${moment}" for ${family} at text size ${textPct}%. Add it to src/ui/layouts/CARRY.json and run node src/ui/carry-layouts.mjs, then node src/ui/layout-names.mjs.`);
+  const file = await fileOf(path);
   cache.set(path, file);
   return file;
 }
