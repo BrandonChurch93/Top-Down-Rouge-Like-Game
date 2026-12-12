@@ -68,8 +68,27 @@
 // nothing on the screen says where one was laid.
 // WHAT THESE RIDES SHOW OF PLAY (the clauses 28 and 29; the plan as written and no fault of the build): the
 // knight who sees eats every food that comes into his view and still loses a part of his breakables, each
-// laid a little past the edge and never seen on the way he rode; and in this level it is not the limit that
-// keeps them from him, for no opportunity of his is skipped.
+// laid a little past the edge and never seen on the way he rode.
+// THE SHOWING, ROW BY ROW of the view (`field_zoom_start`, a row of fieldZoomChoices; the same six rides
+// ridden at each row on Dec 12, 2026, measured, in work/reports/rider_field_builder.md under that day; the
+// clauses below ask at whatever row the data holds what the plan makes true, and name no row):
+//  - the row the plan stores (the second): no opportunity of the one who sees is skipped on either seed. It
+//    is not the limit that keeps his food from him: it is that he never saw it.
+//  - the widest row (the first): the same on the first seed; on the second his last opportunity is skipped,
+//    with the limit filled by breakables of his own that never reached his view.
+//  - the third row: on the first seed no food breakable ever reaches his view, so he never turns and is the
+//    kiter to the last hash (25), and his last opportunities are skipped as the kiter's are; on the second
+//    none is skipped.
+//  - the closest row (the fourth): on the first seed none is skipped; on the second his ride does not come
+//    to the level's end: he meets the level's first fight at run level 1 with his first weapon alone (the
+//    bed's kiter seeks no gem) and does not end it before CAP_STEPS, and the wave clock stands in a fight,
+//    so the later opportunities are never come to. Only the test's switch keptAlive holds him there: a
+//    player's knight is dead. A slow fight of the test's own knight, no stop of the game.
+//  So at every row an opportunity of his is skipped only with the limit full (l.132), and where it is full
+//  it is his own unseen breakables that fill it: the limit never comes first.
+//  The one who knows is skipped nowhere at any row (26). The kiter's showing (23) turns too: on one seed of
+//  the third row no roll he loses stands beside a breakable he rode away from; on the two seeds together
+//  one does at every row.
 //
 // No expected number is typed: every time, size and count is a setting, a field of the level or a sum of
 // them, or the length of a list of the ride.
@@ -542,12 +561,24 @@ describe('THE KNIGHT WHO TURNS TO HIS FOOD: the bed\'s kiter, who rides to the n
 
 describe('WHAT THESE RIDES SHOW OF PLAY: a food breakable is laid past the edge of the view, and nothing says where (BALANCE-build.md l.118, l.130; BALANCE-feel.md l.128, l.398)', () => {
   for (const seed of BED_SEEDS) {
-    it(`(29) seed ${seed}: the schedule is one for both, and under the limit each opportunity makes for the one who sees what it makes for the one who knows; "food due while its limit is full skips that scheduled opportunity", and no other of his is skipped; where one is, it is food_field_cap breakables of his own that never reached his view that fill the limit; he leaves standing what never reached his view and eats fewer foods than the one who knows`, () => {
+    it(`(29) seed ${seed}: the schedule is one for both, and under the limit each opportunity makes for the one who sees what it makes for the one who knows; "food due while its limit is full skips that scheduled opportunity", and no other of his is skipped; where one is, it is food_field_cap breakables of his own that never reached his view that fill the limit; he eats fewer foods than the one who knows, and a ride of his that comes to the level's last opportunity leaves standing what never reached his view; a ride of his that does not stands in a fight to CAP_STEPS, short of the next opportunity`, () => {
       const sees = ride('sees', seed);
       const knows = ride('knows', seed);
+      // The one who knows comes to the level's last opportunity (26). The one who sees comes to it too, or his
+      // ride stands at CAP_STEPS in a fight he does not end, which only the test's switch keptAlive lets him
+      // outlive: l.132, "No tactical or food source is created by time spent in a fight with the wave clock
+      // stopped", so the next opportunity is not come to and nothing more is asked of it.
+      expect(knows.dues.length).toBe(LAST);
+      const whole = sees.dues.length === LAST;
+      if (!whole) {
+        expect(sees.end).toBeNull();
+        expect(sees.steps).toBe(CAP_STEPS);
+        expect(sees.wave).toBeLessThan(dueWave(sees.dues.length + 1));
+      }
       for (const r of [sees, knows]) {
-        // l.122: "One opportunity every `food_every_s`", each on its own wave tick, to the level's last.
-        expect(r.dues.map((d) => d.n)).toEqual(Array.from({ length: LAST }, (_, k) => k + 1));
+        // l.122: "One opportunity every `food_every_s`", each on its own wave tick, from the first on, none twice.
+        expect(r.dues.length).toBeGreaterThan(0);
+        expect(r.dues.map((d) => d.n)).toEqual(r.dues.map((_, k) => k + 1));
         expect(r.dues.map((d) => d.wave)).toEqual(r.dues.map((d) => dueWave(d.n)));
         // l.122: "Odd opportunities place a food breakable; even opportunities mark the next eligible regular".
         expect(under(r).map((d) => d.made)).toEqual(under(r).map((d) => (odd(d.n) ? 'prop' : 'mark')));
@@ -563,7 +594,8 @@ describe('WHAT THESE RIDES SHOW OF PLAY: a food breakable is laid past the edge 
         const there = sees.standing.filter((s) => sees.laid.find((l) => l.id === s.id)!.tick < d.tick);
         expect(there.length).toBe(CAP);
       }
-      expect(sees.standing.length).toBeGreaterThan(0);
+      // A ride of his that comes to the level's last opportunity leaves a breakable standing.
+      if (whole) expect(sees.standing.length).toBeGreaterThan(0);
       expect(sees.taken.length).toBeLessThan(knows.taken.length);
     });
   }
