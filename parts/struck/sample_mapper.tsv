@@ -1,0 +1,18 @@
+# parts/struck/sample_mapper.tsv: three stand-in lines of the screens the first level meets, struck by the keeper of the look
+# sample (work/reports/look-sample.md) by the lead's order sm66 of Dec 11, 2026, 7:27 AM MT ("parts/PARTS.json: by its tool alone,
+# never by hand, for the three parts it still names a stand-in"). research/round7/compose/STAND-INS.md, Part 2.
+# A line: <screen>.<line> TAB built TAB the test that holds it, or <screen>.<line> TAB gone TAB why the game holds no stand-in of it.
+# WHY HERE and not by --state: MEASURED Dec 11, 2026, 7:31 AM MT on main 567ee9a466656a93f6da0c69238ac5473a6f54e5, the tool refuses
+# ("the state of a screen_stand_in is not moved by --state: it is read from its owner's line of parts/struck/<owner>.tsv"). PICK
+# (mine, rule 24): a file of my own name, so that no owner's file is written by another hand; the lines' owners are told, and an
+# owner who takes a line into his own file strikes it here in the same commit (an id stands in ONE line of ONE file).
+# BUILT here is the register's word for "no stand-in in the game": each is a WORKING PICTURE, NOT APPROVED; no look is judged
+# (rule 24, the guard: no painted look is called finished before Brandon approves the look sample).
+# MEASURED by me on main's own built page, Dec 11, 2026, 5:13 to 5:25 AM MT (the look sample, text 51), and each test named run
+# alone on main's tree. STATED, not MEASURED, wherever a line says more than its test.
+# title.101: the Title's rider is laid by the painter's record, one place a family of windows; WHICH rider the Title is owed
+# stays Brandon's at the sample. title.102: the Resume card stands on Main, not on the Title, and bears the land's painting once
+# a ride is kept. settings.172: the wells of Settings are the kit's lined well on the computer, the iPad and the sideways phone.
+settings.172	built	tests/ui/binders/g2-lined-well.test.ts
+title.101	built	tests/app/title-art.test.ts
+title.102	built	tests/lands/look/resume-card-land-picture.test.ts

@@ -20,6 +20,7 @@ import { FIREBALL_PART, FIREBALL_PART_SETTING } from '../../../src/world/effects
 import { PYRE, PYRE_LOOK, pyreRing } from '../../../src/world/effects/pyre';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { AFTER, DIM_IN_MARK } from '../../../src/world/effects/weapons';
+import { expectPaintStays } from './flare-pairs';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -64,7 +65,9 @@ const line = (b: FrameBook = book) => {
 // here until the contract's rev that holds it stands under this tree.
 const said = (it: Partial<WorldItem>, over: boolean): WorldItem => (over ? { ...item(it), over: true } as unknown as WorldItem : item(it));
 const layOne = (it: Partial<WorldItem>, over: boolean, now = 500, b: FrameBook = book): Laid[] => { const s = sink(now); line(b)(said(it, over), s.sink); return s.laid; };
-const lay = (it: Partial<WorldItem>, now = 500, b: FrameBook = book): Laid[] => { const s = sink(now); const l = line(b); l(said(it, false), s.sink); l(said(it, true), s.sink); return s.laid; };
+/** The sink's word under which a blow's light is not laid and its paint stands at its own strength (flare.ts). */
+const ALONE = { flashing: 'reduced' } as Partial<WorldSink>;
+const lay = (it: Partial<WorldItem>, now = 500, b: FrameBook = book, over: Partial<WorldSink> = {}): Laid[] => { const s = sink(now, over); const l = line(b); l(said(it, false), s.sink); l(said(it, true), s.sink); return s.laid; };
 
 const SPAN = Math.round(settingNumber('w_pyre_hit_s') * settingNumber('sim_step_hz'));
 const BAND_L = settingNumber('w_pyre_ring_band_L');
@@ -353,7 +356,8 @@ describe('the ring of flame on the rule\'s band', () => {
     for (const last of LASTS) for (const into of steps()) {
       const it = ringAt(last, into);
       if (it.t! > PYRE.thin.from) continue;
-      const paint = lay(it).filter((l) => !l.add);
+      // the paint's own strength, read where the light is not laid: with `on` the paint under its light is raised and held at 1 (flare.ts, FLARE)
+      const paint = lay(it, 500, book, ALONE).filter((l) => !l.add);
       const perCount = new Map<string, number>();
       for (const l of paint) perCount.set(l.frame + '|' + Math.abs(l.sx).toFixed(9), l.alpha);
       let sum = 0;
@@ -364,10 +368,15 @@ describe('the ring of flame on the rule\'s band', () => {
 
   it('the player\'s brightness dims all of it and none of it shows at none', () => {
     const it = ringAt(LASTS[0]!, 20);
-    const at = (brightness: number): Laid[] => { const s = sink(500); pyreRing(book, () => ({ blood: true, brightness }), trailBandL(), settingNumber(FIREBALL_PART_SETTING))(item(it), s.sink); return s.laid; };
+    const at = (brightness: number, over: Partial<WorldSink> = {}): Laid[] => { const s = sink(500, over); pyreRing(book, () => ({ blood: true, brightness }), trailBandL(), settingNumber(FIREBALL_PART_SETTING))(item(it), s.sink); return s.laid; };
     const whole = at(1), half = at(0.5);
     expect(half.length).toBe(whole.length);
-    for (let i = 0; i < whole.length; i++) expect(half[i]!.alpha).toBeCloseTo(whole[i]!.alpha / 2, 9);
+    // the light halves; the paint alone (the light not laid) halves; the paint under the half light is raised from that half, held at 1 (flare.ts, FLARE)
+    for (let i = 0; i < whole.length; i++) if (whole[i]!.add) expect(half[i]!.alpha).toBeCloseTo(whole[i]!.alpha / 2, 9);
+    const wholeAlone = at(1, ALONE), halfAlone = at(0.5, ALONE);
+    expect(wholeAlone.length).toBeGreaterThan(0);
+    for (let i = 0; i < wholeAlone.length; i++) expect(halfAlone[i]!.alpha).toBeCloseTo(wholeAlone[i]!.alpha / 2, 9);
+    expectPaintStays(half, halfAlone, 'half');
     expect(at(0)).toEqual([]);
   });
 

@@ -18,7 +18,7 @@ import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
 import type { Interlude } from './beat';
 import { laneBox, laneKept, laneTold } from './lane';
 import type { Lane } from './lane';
-import { footingOf, isPart, namedOrNull } from './role';
+import { entryKeyBegins, footingOf, isPart, namedOrNull } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
 import type { BreakerGaps, BreakerLee, BreakerNow, BreakerSignature } from './breaker';
@@ -842,7 +842,45 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   if (role) {
     role.begin(state, ctx, fight, body);
     role.entry?.(state, ctx, fight, body);
-  } else if (own.kind === 'breaker') signOf(state)?.seams.begin?.(state, ctx, fight, body);
+  } else {
+    if (own.kind === 'breaker') signOf(state)?.seams.begin?.(state, ctx, fight, body);
+    // The first entry key begins on this tick, which the loop does not play (sayEntryKeys).
+    sayEntryKeys(ctx, body, state.clock.tick, state.clock.tick);
+  }
+}
+
+/**
+ * The Giant Gloam Hound's landing (game-plan/sound/cues.tsv, B346 `gloamhound_land`), named at this one
+ * place of the folder: the end of a lunge and the hound's entry key both say it through `sayLanding`.
+ */
+const LANDING = 'B346';
+
+function sayLanding(ctx: Ctx, body: { id: number; body: DataId }): void {
+  sayMoment(ctx, body, LANDING);
+}
+
+/**
+ * The Giant Gloam Hound's bound at its entry (game-plan/sound/cues.tsv, B345 `gloamhound_bound`; the map of
+ * the shared entry sound, game-plan/sound/coverage.tsv: "gloamhound_bound at entry key" of the hound's
+ * line). The bound of a lunge is the strike's beat of the Pounce Chain, which the data pairs beside this
+ * moment and the looking says (beats.ts): it is not said here.
+ */
+const BOUND = 'B345';
+
+/**
+ * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
+ * (game-plan/SOUND.md l.150: "A prop that a card's Entry line draws sounds at entry, with its key pose";
+ * ENEMIES-bosses.md l.227: "each entry key is held `boss_entry_key_s`", one after another from the tick the
+ * ring locks): a cue the data names an entry key for (views.cueNumbers) is said on the first tick of that
+ * key (role.ts, `entryKeyBegins`) of an entry begun on `from`, once, for the body the data pairs it with
+ * and for no other (beats.ts). Asked on every tick of the entry. A role says its own in its `entry`
+ * (role.ts). The bound and the landing: game-plan/sound/coverage.tsv, the map of the shared entry sound,
+ * "gloamhound_bound at entry key" and "gloamhound_land at entry key" of the Giant Gloam Hound's line (the
+ * keeper's row O3318). To undo: its line here.
+ */
+function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, from: Tick): void {
+  if (entryKeyBegins(ctx, BOUND, tick, from)) sayMoment(ctx, body, BOUND);
+  if (entryKeyBegins(ctx, LANDING, tick, from)) sayLanding(ctx, body);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -2904,6 +2942,13 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // PICK (LR29 names a mark that leaves no way out, and no line a first lane that the wall or a solid
       // leaves no run of): the same, the plain attack in its place.
       if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l, boss.hurtRadius)))) return startTell(state, ctx, fight, boss, plainOf(own));
+      // The Chain's own sounds, once a Chain, where its first lane is told (game-plan/sound/cues.tsv, B344:
+      // "tell of G2 Pounce Chain, first lane"; B441, the family's three pants: "tell of G2 Pounce Chain"; B069,
+      // the Giant Gargoyle Hound's snarl: "warning (tell) of G2", once a Chain by the lead's word of Dec 12,
+      // 2026, bb93): each is said for a body the data keys it to, for no other.
+      // PICK: here and not in startLunges, which tells a Cut-in, a Ram and a Wallbreaker too: the rows name
+      // the Pounce Chain, and B344's row names the inherited Cut-in as a PROPOSAL only.
+      sayMoment(ctx, boss, 'B344', 'B441', 'B069');
       return startLunges(state, ctx, fight, boss, p, l, tellS, WAY_A);
     }
     case 'wallbreaker': {
@@ -2966,6 +3011,9 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       if (!wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lane))) return startTell(state, ctx, fight, boss, plainOf(own));
       shape = laneTold(lane);
       printed = lane;
+      // The first lane's own sound (game-plan/sound/cues.tsv, B281: "also the first lane tell of B4"): a moment,
+      // since both lanes of a Twin Charge are one attack's tell and the second lane sounds otherwise (B288).
+      sayMoment(ctx, boss, 'B281');
       break;
     }
     case 'smash': {
@@ -3220,6 +3268,10 @@ function secondRun(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     own.until = state.clock.tick + ctx.ticks(card.recoveryS);
     return;
   }
+  // The second lane's own sound (game-plan/sound/cues.tsv, B288: "tell of the second lane of B4 Twin Charge";
+  // B019, the Ogre's maul whirl: "the second tell of B4 Twin Charge (1.1 s, between the two runs)"): each is
+  // said for the body the data keys it to, for no other.
+  sayMoment(ctx, boss, 'B288', 'B019');
   layTell(state, ctx, fight, boss, card, laneTold(lane), tellS, own.lane / kit.breaker.charge.paceLs, lane);
 }
 
@@ -3927,6 +3979,12 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     }
     case 'strike': {
       const hazard = hazardOf(state, own);
+      // "landing or hit of G2" (game-plan/sound/cues.tsv, B346, the Giant Gloam Hound's `gloamhound_land`: "A
+      // hound lands on turf"): the tick a lunge of the Pounce Chain ends and the body lands (card G2, l.641
+      // "Between lunges it lands and crouches"), once a lunge; the lead's ruling of Dec 11, 2026, 11:36 PM MT:
+      // "the landing sound belongs at the end of the lunge, where the body lands; the bound at the release".
+      // Said for the body the data keys it to (beats.ts). To undo: this one line.
+      if (own.attack === 'pounce') sayLanding(ctx, boss);
       // A Quake laid as a cast of fans ends whole (quakePieces).
       if (hazard && own.attack === 'quake') for (const piece of quakePieces(state, hazard)) piece.phase = 'spent';
       if (hazard) hazard.phase = 'spent';
@@ -4122,6 +4180,9 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   }
   boss.prev.x = boss.pos.x;
   boss.prev.y = boss.pos.y;
+  // A tick of the entry after its first (enter says the first): the sounds of the entry keys, counted from
+  // the tick the ring locked. No Freeze holds an entry (frozen), so every tick of it is asked.
+  if (own.phase === 'entry' && tick < own.until) sayEntryKeys(ctx, boss, tick, own.until - ctx.ticks((own.kind === 'giant' ? kit.giant : kit.breaker).entryS));
   if (own.kind === 'breaker' && own.phase !== 'entry') signOf(state)?.seams.tick?.(state, ctx, fight, boss);
 
   // A Freeze holds a walk, a rest or a recovery (LR67): nothing of the boss moves on this tick.
