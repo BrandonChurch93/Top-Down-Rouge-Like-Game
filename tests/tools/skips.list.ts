@@ -635,6 +635,19 @@
 // tests/app/export-notice-list-moved.test.ts. The one place stands for one test, the sideways phone: with the
 // Settings' list moved under the standing notice `Save code copied.` the plate lies on EXPORT SAVE CODE's own
 // words at Text 150 (game-plan/rulings/LR511.md l.155, (m), forbids it). The owner of the cure is not yet named.
+// ADDED (Dec 12, 2026, the knight's painter, with the keeper's LOT RU on agent/fx-outrider over 8e139a87, by the
+// rule above, TO ADD A SKIP): 4 places new, all of tests/world/rider/plinth-owed.test.ts and all marked to fail:
+// what the knight on the Loadout's plinth lacks until Brandon's word on the look sample (work/OWED.md rows O1568
+// and O1570: the shade under each hoof in no pack, his left side not painted and in no pack, the turn's other
+// stops without a picture). Written by hand in the tool's form; the owner is the painter himself.
+// ADDED (Dec 12, 2026, the knight's painter, on agent/fx-outrider over 337c6ebc, by the same rule): 1 place new
+// of the same file, marked to fail: row O1569, on the plinth he holds the lance whatever starter is chosen.
+// ADDED (Dec 12, 2026, the knight's painter, on agent/fx-outrider over 16608a14, by the same rule): 1 place new,
+// of tests/world/rider/vane-keys-owed.test.ts, marked to fail: row O1565 (2), the keys Castellan Vane's cards name
+// and his part does not hold.
+// ADDED (Dec 12, 2026, the knight's painter, on agent/fx-outrider over 605baeea, by the same rule): 1 place new,
+// of the same file, marked to fail: row O1565 (5), the tells of Castellan Vane whose keys are of more than one sheet.
+//
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
@@ -806,7 +819,11 @@ export const KEPT = [
   { file: 'tests/world/marks/field.test.ts', how: 'it.skipIf', name: 'the part and its unit are part.json\\\'s', owner: 'marks_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/marks/field.test.ts', how: 'it.skipIf', name: 'the pack `common` holds every frame, and its part\\\'s unit is the setting\\\'s', owner: 'marks_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/marks/ice-judge.test.ts', how: 'describe.skipIf', name: 'test (a), held against free: the held pack hides no patch of the mark that the free pack shows', owner: 'marks_painter', lifts: 'UNKNOWN' },
-  { file: 'tests/world/rider/double-turn.test.ts', how: 'ctx.skip', name: 'if (given(step(model, state)) === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
-  { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if ((item.flags & bit) === 0) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
-  { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if (item.endAt === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
+  { file: 'tests/world/rider/plinth-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1570 (4); waits on the look sample): the pack of the menus holds the knight with the shade under each hoof', owner: 'knight_painter', lifts: 'O1570 (4) of the mappers\' list: lifted when the pack of the menus holds assets-src/rider/plinth/knight-plinth-hooves.png (the sheets\' builder\'s recipe), after Brandon\'s word on the look sample' },
+  { file: 'tests/world/rider/plinth-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1570 (5); waits on the look sample): his left side is a painted picture of its own, as large as his right side', owner: 'knight_painter', lifts: 'O1570 (5) of the mappers\' list: lifted when the knight\'s second painted side stands (assets-src/rider/plinth/owed.json, secondSide) and the pack of the menus holds it, after Brandon\'s word on the look sample' },
+  { file: 'tests/world/rider/plinth-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1570 (5); waits on the look sample): the pack of the menus holds his left side', owner: 'knight_painter', lifts: 'O1570 (5) of the mappers\' list: lifted when the knight\'s second painted side stands (assets-src/rider/plinth/owed.json, secondSide) and the pack of the menus holds it, after Brandon\'s word on the look sample' },
+  { file: 'tests/world/rider/plinth-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1568; waits on the look sample): every stop of the turn has a picture of its own', owner: 'knight_painter', lifts: 'O1568 of the mappers\' list: lifted when every stop of the plinth\'s turn has a picture (assets-src/rider/plinth/owed.json, stops), after Brandon\'s word on the look sample' },
+  { file: 'tests/world/rider/plinth-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1569; waits on the look sample): he has a picture with every starter that is not the lance', owner: 'knight_painter', lifts: 'O1569 of the mappers\' list: lifted when the knight on the plinth has a picture with every starter that is not the lance (assets-src/rider/plinth/owed.json, weapons), after the lead\'s word for a take and Brandon\'s word on the look sample' },
+  { file: 'tests/world/rider/vane-keys-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1565 (2); waits on the look sample): every set of an attack holds as many keys as its card names', owner: 'knight_painter', lifts: 'O1565 (2) of the mappers\' list: lifted when every set of an attack of Castellan Vane holds the keys its card names (assets-src/body-la1-castellan-vane/keys-owed.json), by takes after Brandon\'s word on the look sample' },
+  { file: 'tests/world/rider/vane-keys-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1565 (5); waits on the look sample): the keys of every tell were cut from one sheet', owner: 'knight_painter', lifts: 'O1565 (5) of the mappers\' list: lifted when the keys of every tell of Castellan Vane are cut from one sheet (assets-src/body-la1-castellan-vane/keys-owed.json, `ofMoreThanOneSheet`), by a retake of each tell as one sheet after Brandon\'s word on the look sample' },
 ];

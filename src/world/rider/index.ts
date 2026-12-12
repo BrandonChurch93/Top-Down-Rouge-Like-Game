@@ -38,10 +38,10 @@ export const SAFETY_RING = 'safetyRing';
  */
 export const FROST = 'frost';
 /**
- * The frost rank the rider's item tells, 0 where it tells none. PICK (the scene tells the mount's mutation
- * stage in no field of the item today, src/sim/contract/types.ts `Build.mutation`; asked of the lead for
- * kit/REQUESTS.md): the item's `look` holds a word a line of the mount's mutation, `<line><stage>`, with
- * spaces between; '' with none. A proof page sets it by `Proof.alter`.
+ * The frost rank the rider's item tells, 0 where it tells none. PICK (kit/REQUESTS.md R120 names the field, the
+ * item's `look`, and not the words; the scene lays them from the rules' `Build.mutation`,
+ * src/scenes/level/mount-look.ts): the item's `look` holds a word a line of the mount's mutation, `<line><stage>`,
+ * with spaces between; '' with none. A proof page sets it by `Proof.alter`.
  */
 export function frostRank(item: WorldItem): number {
   if (item.look === '') return 0;
@@ -339,7 +339,7 @@ export function riderPlan(): RiderPlan {
     },
     deathTicks: settingNumber('death_moment_s') * hz,
     flashTicks: proseNumber('flash_hit_pulse_s') * hz,
-    // A WORKING PICK, BRANDON'S TO REFUSE (the mapper's row O1889, its painter's by rule 24; kit/addenda/
+    // PICK, A WORKING ONE, BRANDON'S TO REFUSE (the mapper's row O1889, its painter's by rule 24; kit/addenda/
     // 047-a-hits-pulse-is-warm-white.md, rule 4: `The knight is not ruled here. His own flash at a hit stays as it is
     // built until a sheet of his shows it in this colour`; the sheet: assets-src/rider/flash-colour-look.py, Dec 7,
     // 2026, its two questions picked YES and answered by no `no`): the shape of a hit on him, and of the hit that
@@ -388,10 +388,10 @@ export interface RiderMoment {
   steady: boolean;
 }
 export function momentOf(item: WorldItem): RiderMoment {
-  // PICK, a stopgap (the lead's word of 9:41 AM MT, Dec 3, 2026; kit/REQUESTS.md R63): on a tree whose scene
-  // gives no `endAt` the outline lasts `safety_after_hit_s` from `hitAt`. The bit `reduceMotion` is the sheets'
-  // word's own name since main f7c9f80a (src/world/sheets/words.ts); on a tree whose scene does not set it no
-  // item is steady: he pulses and is thrown under every setting.
+  // PICK (the lead's word of 9:41 AM MT, Dec 3, 2026; kit/REQUESTS.md R63, built by the scene since: its rider
+  // carries `endAt` and, with Reduce Motion on, the bit `reduceMotion`, a key of FLAG, src/world/sheets/words.ts):
+  // on an item that carries no `endAt` (one made by hand, a proof page's or a test's) the outline lasts
+  // `safety_after_hit_s` from `hitAt`; an item without the bit is not steady: he pulses and is thrown.
   return {
     speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore,
     from: item.turnFrom, end: item.endAt,
@@ -1098,7 +1098,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       }
     };
     if (item.form === SAFETY_RING) { ringOf(); return; }
-    // `sinceEnd` is WorldSink's own name since main fc03d98d (src/contracts/world.ts l.302; R79): the gate's
+    // `sinceEnd` is WorldSink's own name since main fc03d98d (src/contracts/world.ts, `sinceEnd`; R79): the gate's
     // ticks since the run's end, absent while the run goes on; without it the fall shows its last picture.
     const sinceEnd = proof.sinceEnd?.(sink.now ?? 0) ?? sink.sinceEnd;
     const pose = poseAt(item, sink.now ?? 0, p, undefined, sinceEnd, word);
@@ -1119,7 +1119,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // The same bit where no hit can be told by the world's ticks (seen on a rise by the rules, the scene's rev
     // 05e31912). Under the revive prompt the world stands too, and he was a pale white ghost for as long as
     // the prompt stood; no clock of the sink runs there, so no white shape is laid on a rider at no health.
-    // Through the safety of a rise no hit lands (src/sim/contract/types.ts l.294; GAME-PLAN-exact-rules.md l.95, G2), and the bit is the felling hit's,
+    // Through the safety of a rise no hit lands (src/sim/contract/types.ts, `safetyUntil`; GAME-PLAN-exact-rules.md l.95, G2), and the bit is the felling hit's,
     // left over for the ticks it had not run: he rose as a flat white figure. PICK (no line of the plan names
     // a flash under the prompt or on a rise): none is laid while the prompt stands or the aura does.
     const noHit = ((item.flags & world.FLAG.down) !== 0 && pose.fall === null && !struck) || pose.aura > 0;

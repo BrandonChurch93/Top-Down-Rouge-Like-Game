@@ -1,6 +1,7 @@
 {
   "part": "body-la1-castellan-vane-pikes",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 324,
     "L": 1.17,
