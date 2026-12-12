@@ -1,5 +1,35 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## MY TWO HEADS FOR THE EIGHTH RIDDEN OVER THE NEW MAIN e6621f0fdf6f2c4562263d43346b18fddb1ead77: all green; the enemies' builder's skips list at 92312eb6 read and said YES; two more yeses in the file. Dec 11, 2026, 9:21 PM to 9:32 PM MT. No head: measures and words.
+
+THE ORDER. The lead's tb222, 9:21 PM: "Read that file at that head and say yes or no to the prober and to me in one line. THEN ... ask the prober for his road, lay e6621f0f on your seat, ride the tests those two heads name over it, each alone, and give the landing builder and me the counts."
+
+### tests/tools/skips.list.ts as it lies at 92312eb6f8992ebed5fcc2d7c93b5d5c5fdd9b97 (agent/enemies-overmain): YES. MEASURED by reading
+
+Read by the API with no fetch (the size read first: 108,249 bytes, blob 0460bb4f; main e6621f0f's 106,831 bytes, blob 9e586324, the blob of c8fa7029). `diff` of the two: one record block of 20 lines at l.571 (his, main's after it, no word of main's changed); one TAKEN OUT note of 6 lines at l.636 (the row of flanker-sides-ride); out: the two rows of tests/sim/integration/freeze-hold-ride.test.ts and the row of shield-shove-ride.test.ts; in: one row of tests/sim/enemies/glamour-reservation.test.ts (it.fails, owner enemies_builder, lifts O559). Rows: 168 against main's 170 (lines beginning `  { file:`). The marks at that head, read in the five test files: freeze-hold-ride 0 (its one hit of `.fails` is a comment, l.123), shield-shove-ride 0, flanker-sides-ride 0, fuse-ride 0, glamour-reservation 1 (l.158): rows and marks agree in all five. STATED, his: `node tools/skips.mjs --check` PASS, 168 of 168; skips.test.ts 14 passed. THE PICK: yes as it lies; that main's two rows of freeze-hold-ride stayed out at his second join is my own term (a row stands only where its mark stands). K1 closed his hold on it at 9:23 PM.
+
+### The new main laid on my seat, K1's road and word (9:23 PM). MEASURED
+
+Before: status 0, the 22 lines (md5 d44cde70), gc.auto 0, maintenance.auto false, ls-remote of main e6621f0f, df 5,356. `git fetch --no-tags --no-write-fetch-head --filter=blob:none origin e6621f0f...` under the flag: exit 0, df 5,355. `git diff-tree -r --no-renames c8fa7029 e6621f0f`: 328 paths; kept by my lines (`git sparse-checkout check-rules`): 307; lacking by `git cat-file --batch-check`: ONE, work/PICKS.md (d2cb2af4), none under assets-src; drawn in one noop fetch by id on stdin; 0 lacking after. `git checkout --detach`: exit 0; HEAD e6621f0f; `git write-tree --missing-ok` 95fc2be8e1fa79395ca34edbb3b3ce2e09b665d1, the tree K1 named; status 0; the 22 lines unchanged; df 5,347. count-objects after: count 1436, in-pack 207948, packs 90, size-pack 7413067.
+
+### The rides, one head at a time, each run alone. MEASURED
+
+The files of a head laid by `git restore --source=<sha> --staged --worktree -- <paths>`, proven by `git hash-object`, put back by `git restore --source=HEAD --staged --worktree`, status 0 between and after. dist/ on the seat was the build of c8fa7029 (no build made on the new main: none of these tests asks one, STATED).
+
+| what | command | exit | seconds | counts / last line |
+|---|---|---|---|---|
+| the files of a53acf9e over e6621f0f (guards.list.ts e26491fb, skips.list.ts f49a2348, skips.test.ts 9c178cd7; main holds all three as the base c8fa7029 held them) | `node tools/skips.mjs --check` | 0 | 11 | 170 places, 170 rows; `skips: PASS: the kept list holds every one, and every row of it stands in the code` |
+| the same | `npx vitest run tests/tools/skips.test.ts` | 0 | 79 | 1 file, 16 passed (16) |
+| the same | `npx vitest run tests/tools/pre-push-guards.test.ts` (the test that reads guards.list.ts) | 0 | 59 | 1 file, 19 passed (19) |
+| the test file of b2dacb2b over e6621f0f (tests/tools/pre-push.test.ts 9b333227, as the head has it) | `npx vitest run tests/tools/pre-push.test.ts` | 0 | 125 | 1 file, 31 passed (31) |
+| the text a join gives (`git merge-file` of b2dacb2b's, the base's 56b7e54b and main's 8f6b51ef: exit 0, no knot; blob 56c9b934) | the same command | 0 | 96 | 1 file, 31 passed (31) |
+
+The fourth row rides the head's file whole, so without the seventh's two lines of row O2899 in it; the fifth holds both. NOT RUN: a type check, tests/tools whole, npm test, a build. Mailed to the landing builder, the lead and K1 at 9:32 PM. Main e6621f0f stays laid on my seat.
+
+### Two more yeses in tests/tools/skips.list.ts, on the terms of the entry below. STATED
+
+G3 (screens helper 3), 9:26 PM: his join of main e6621f0f into e41a8bbc (agent/screens-3-p22). J (the boss builder), 9:32 PM: his join of main over de838905 (agent/boss_builder-o2979): both sides' paragraphs whole, his two describe.skipIf rows kept, the it.todo row of marksman-la7-lure.test.ts left out as main took it out. Each owes me his check's last line and the count. With the app's builder that is three lines owed.
+
 ## THE WHOLE PAGE CHECK ON c8fa7029 FOR ROW O2716: all passed; and four yeses in tests/tools/skips.list.ts with the terms of the file; my two heads named for the eighth. Dec 11, 2026, 8:18 PM to 9:14 PM MT. No head: a measure and words.
 
 ### The whole page check. MEASURED
