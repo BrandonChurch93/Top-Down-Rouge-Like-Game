@@ -7,12 +7,13 @@
 // of the game reaches says so.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { catalogue, settingNumber, settings, weapons as weaponRows } from '../../../src/data/index';
-import { WEAPON_BEATS, stubField } from '../../../src/sim/contract/index';
-import type { AnyShape, Bounds, DataId, Enemy, EnemyHit, FieldModule, Vec } from '../../../src/sim/contract/index';
+import { WEAPON_BEATS, addHazard, sharedStatus, solidCircle, stubField } from '../../../src/sim/contract/index';
+import type { AnyShape, BossStage, Bounds, DataId, Enemy, EnemyHit, FieldModule, SolidShape, Vec } from '../../../src/sim/contract/index';
 import {
-  PERCENT, TURN, addRot, addShock, aimable, beat, beatWay, bossSteps, cycle, deal, densestSpot, dist, facingAngle, guardFacts, hit, inCapsule, inRing,
-  inSector, killsForHalo, killsNoted, mutationId, nearest, nearestFirst, num, nums, openBooks, periodS, row, rowFlag, rowHas, send, show, spotsNear,
-  stepped, strikeProps, takeKills, toViewEdge, wallStop, wrap, writeShapes,
+  PERCENT, TURN, addBleed, addBurn, addChill, addRot, addShock, aimable, beat, beatWay, bossSteps, cycle, deal, densestSpot, dist, facingAngle,
+  freeze, freezeFrom, frozen, guardFacts, hit, inCapsule, inRing, inSector, killsForHalo, killsNoted, mutationId, nearest, nearestFirst, num, nums,
+  openBooks, periodS, push, pushEnd, pushed, root, rotOn, row, rowFlag, rowHas, send, show, showStatuses, slow, spotsNear, stepped, strikeProps, takeKills, tickStatuses,
+  toViewEdge, wallStop, wrap, writeShapes,
 } from '../../../src/sim/weapons/frame';
 import type { Body, Books, Fire } from '../../../src/sim/weapons/frame';
 import { factsOf } from '../../../src/sim/weapons/recipes';
@@ -638,58 +639,59 @@ describe('frame.ts l.592 to l.597: the breakable props a hit\'s shape reaches', 
   });
 });
 
+// What the tests of l.633 on share: a bed, the lines of the mount, an amount, a mortal body, the ledgers of a test.
+const any = (): WeaponFixture => weaponFixture(bases[NONE]!, ONE);
+const far = settingNumber('aim_view_margin_L');
+const shockBonus = settingNumber('status_shock_bonus');
+const rotBonus = settingNumber('status_rot_damage_taken');
+const rotS = settingNumber('status_rot_s');
+/** The lines of the mount by their ids: the elements of the pool's weapons, in the pool's order. */
+const lines = [...new Set(bases.map((id) => factsOf(id)!.element.toLowerCase()))].map((name) => mutationId(name));
+const [X, Y, Z] = [lines[NONE]!, lines[ONE]!, lines[TWICE]!];
+/** An amount of the test's own: the knight's full health, a number the build made (none typed). */
+const amountOf = (fx: WeaponFixture): number => fx.state.rider.maxHp;
+/** A body with a health of its own, so that a blow can take it. */
+const mortal = (fx: WeaponFixture, hp: number, form: Enemy['form'] = 'regular'): Enemy => {
+  const e = still(fx, far, NONE, form);
+  e.maxHp = hp;
+  e.hp = hp;
+  return e;
+};
+/** A direct hit as a weapon or a line sends it to `deal`, before Shock and Rot. */
+const sentOf = (e: Enemy, weapon: DataId, amount: number, kind: EnemyHit['kind'] = 'direct'): EnemyHit => ({ enemyId: e.id, amount, weapon, crit: false, kind });
+/** A firing under another id: a line of the mount lays a mark as a weapon does, under its own id. */
+const as = (fx: WeaponFixture, id: DataId): Fire => ({ ...fireOf(fx), id });
+
+/** The ledgers of a test: the room each id is given (all there is where none is named), and what was asked and written. */
+interface Ledgers extends Books { asked: [DataId, number | undefined][]; written: [DataId, number][] }
+const ledgers = (rooms: Record<string, number> = {}): Ledgers => {
+  const out: Ledgers = {
+    asked: [], written: [],
+    room(weapon, held) {
+      out.asked.push([weapon, held]);
+      return rooms[weapon] ?? Infinity;
+    },
+    paid(weapon, dealt) {
+      out.written.push([weapon, dealt]);
+    },
+  };
+  openBooks(out);
+  return out;
+};
+// Nothing of a test lives into the next: the ledgers are shut and the kill effects taken.
+afterEach(() => {
+  openBooks(undefined);
+  takeKills();
+});
+const near = (got: [DataId, number | undefined][], want: [DataId, number | undefined][]): void => {
+  expect(got.map((g) => g[NONE])).toEqual(want.map((w) => w[NONE]));
+  for (let i = NONE; i < want.length; i++) {
+    if (want[i]![ONE] === undefined) expect(got[i]![ONE], `${i}`).toBeUndefined();
+    else expect(got[i]![ONE], `${i}`).toBeCloseTo(want[i]![ONE]!, DIGITS);
+  }
+};
+
 describe('frame.ts l.633 to l.911: the hit, the kill effects, one damage event under the marks and the ledgers', () => {
-  const any = (): WeaponFixture => weaponFixture(bases[NONE]!, ONE);
-  const far = settingNumber('aim_view_margin_L');
-  const shockBonus = settingNumber('status_shock_bonus');
-  const rotBonus = settingNumber('status_rot_damage_taken');
-  const rotS = settingNumber('status_rot_s');
-  /** The lines of the mount by their ids: the elements of the pool's weapons, in the pool's order. */
-  const lines = [...new Set(bases.map((id) => factsOf(id)!.element.toLowerCase()))].map((name) => mutationId(name));
-  const [X, Y, Z] = [lines[NONE]!, lines[ONE]!, lines[TWICE]!];
-  /** An amount of the test's own: the knight's full health, a number the build made (none typed). */
-  const amountOf = (fx: WeaponFixture): number => fx.state.rider.maxHp;
-  /** A body with a health of its own, so that a blow can take it. */
-  const mortal = (fx: WeaponFixture, hp: number, form: Enemy['form'] = 'regular'): Enemy => {
-    const e = still(fx, far, NONE, form);
-    e.maxHp = hp;
-    e.hp = hp;
-    return e;
-  };
-  /** A direct hit as a weapon or a line sends it to `deal`, before Shock and Rot. */
-  const sentOf = (e: Enemy, weapon: DataId, amount: number, kind: EnemyHit['kind'] = 'direct'): EnemyHit => ({ enemyId: e.id, amount, weapon, crit: false, kind });
-  /** A firing under another id: a line of the mount lays a mark as a weapon does, under its own id. */
-  const as = (fx: WeaponFixture, id: DataId): Fire => ({ ...fireOf(fx), id });
-
-  /** The ledgers of a test: the room each id is given (all there is where none is named), and what was asked and written. */
-  interface Ledgers extends Books { asked: [DataId, number | undefined][]; written: [DataId, number][] }
-  const ledgers = (rooms: Record<string, number> = {}): Ledgers => {
-    const out: Ledgers = {
-      asked: [], written: [],
-      room(weapon, held) {
-        out.asked.push([weapon, held]);
-        return rooms[weapon] ?? Infinity;
-      },
-      paid(weapon, dealt) {
-        out.written.push([weapon, dealt]);
-      },
-    };
-    openBooks(out);
-    return out;
-  };
-  // Nothing of a test lives into the next: the ledgers are shut and the kill effects taken.
-  afterEach(() => {
-    openBooks(undefined);
-    takeKills();
-  });
-  const near = (got: [DataId, number | undefined][], want: [DataId, number | undefined][]): void => {
-    expect(got.map((g) => g[NONE])).toEqual(want.map((w) => w[NONE]));
-    for (let i = NONE; i < want.length; i++) {
-      if (want[i]![ONE] === undefined) expect(got[i]![ONE], `${i}`).toBeUndefined();
-      else expect(got[i]![ONE], `${i}`).toBeCloseTo(want[i]![ONE]!, DIGITS);
-    }
-  };
-
   it('l.635: a hit that says nothing of where it comes from comes from the knight\'s place, as it stands off his start; one that says no place carries none', () => {
     const fx = any();
     const r = fx.state.rider;
@@ -948,5 +950,740 @@ describe('frame.ts l.633 to l.911: the hit, the kill effects, one damage event u
     const other = ledgers();
     deal(plain.state, plain.ctx, body, sentOf(body, X, amountOf(plain)));
     expect(other.written).toEqual([[X, third]]);
+  });
+});
+
+describe('frame.ts l.951 to l.1491: the marks a weapon lays, the holds and the push', () => {
+  const dotS = settingNumber('status_dot_tick_s');
+  const freezeS = settingNumber('status_freeze_s');
+  const bag = (e: Enemy): Record<string, unknown> => e.status as Record<string, unknown>;
+  /** The clock moved on by hand: no weapon fires in these tests. */
+  const pass = (fx: WeaponFixture, ticks: number): void => {
+    fx.state.clock.tick += ticks;
+  };
+  /** The statuses told laid since the events were last taken. */
+  const told = (fx: WeaponFixture) => fx.ctx.takeEvents().filter((ev) => ev.type === 'statusLaid');
+  /** The amount a hit of the knight's full health comes to on a body, by the marks it stands under. */
+  const blowOn = (fx: WeaponFixture, e: Enemy): number => hit(fireOf(fx), e, amountOf(fx)).amount;
+  const basisOf = (fx: WeaponFixture): number => amountOf(fx) * fx.state.build.derived.damageMult;
+
+  it('l.951, l.1014, l.1057, l.1077, l.1117, l.1162, l.1245, l.1298, l.1342: on a body that is gone, and on one that stands with no health, no Bleed, no Burn, no Rot, no Shock, no Freeze, no Chill and no root is laid', () => {
+    const falls: ((e: Enemy) => void)[] = [(e) => { e.gone = true; }, (e) => { e.hp = NONE; }];
+    for (const fall of falls) {
+      const fx = any();
+      const e = still(fx, far, NONE);
+      fall(e);
+      const f = fireOf(fx);
+      addBleed(f, e, amountOf(fx), dotS);
+      addBurn(f, e, amountOf(fx));
+      addRot(f, e, rotS);
+      addShock(f, e);
+      freezeFrom({ ...f, id: X }, e, freezeS, HALF, freezeS);
+      freeze(f, e);
+      addChill(f, e);
+      root(f, e, rotS);
+      expect(bag(e)).toEqual({});
+      expect(e.stunUntil).toBe(NONE);
+    }
+  });
+
+  it('l.987, AS BUILT, laid by hand (a Freeze of no length): a Freeze from one that names no source claims nothing: a Freeze from a named source after it on the tick is told laid under that source', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    pass(fx, ONE);
+    const clock = { now: fx.state.clock.tick, ctx: fx.ctx, state: fx.state };
+    freezeFrom(clock, e, NONE, NONE, NONE);
+    freezeFrom({ ...clock, id: X }, e, freezeS, NONE, NONE);
+    fx.ctx.takeEvents();
+    showStatuses(fx.state, fx.ctx);
+    expect(told(fx)).toEqual([{ type: 'statusLaid', tick: fx.state.clock.tick, id: e.id, status: 'freeze', weapon: X }]);
+  });
+
+  it('l.991 (frame.ts l.982 to l.983): a Shock laid, spent by a hit and laid again by another on one tick is told laid once, under the first that laid it', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    addShock(fireOf(fx), e);
+    hit(fireOf(fx), e, amountOf(fx));
+    expect(bag(e)['shock']).toBeUndefined();
+    addShock(as(fx, X), e);
+    fx.ctx.takeEvents();
+    showStatuses(fx.state, fx.ctx);
+    expect(told(fx)).toEqual([{ type: 'statusLaid', tick: fx.state.clock.tick, id: e.id, status: 'shock', weapon: fx.slot.item }]);
+  });
+
+  it('l.1023 (BALANCE-build.md l.85): at the full count of Bleed, of the stacks that end on one tick the oldest gives way to the new one', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const max = settingNumber('status_bleed_max_stacks');
+    const every = fx.ctx.ticks(dotS);
+    expect(max).toBeGreaterThan(ONE);
+    expect(fx.ctx.ticks(dotS * TWICE)).toBe(every * TWICE);
+    const [old, young] = [amountOf(fx), amountOf(fx) * HALF];
+    addBleed(fireOf(fx), e, old, dotS * TWICE);
+    pass(fx, every);
+    addBleed(fireOf(fx), e, young, dotS, max - ONE);
+    const stacks = (): { until: number; basis: number }[] => bag(e)['bleed'] as { until: number; basis: number }[];
+    // The premise: the count is full, the oldest stands first, and every stack ends on one tick.
+    expect(stacks().map((d) => d.basis)).toEqual([old, ...Array.from({ length: max - ONE }, () => young)]);
+    expect(new Set(stacks().map((d) => d.until)).size).toBe(ONE);
+    addBleed(fireOf(fx), e, young, dotS);
+    expect(stacks().map((d) => d.basis)).toEqual(Array.from({ length: max }, () => young));
+  });
+
+  it('l.1023 (BALANCE-build.md l.85): at the full count of Bleed the stack earliest to end gives way, also where it is not the oldest: a longer Bleed laid first stands and a shorter one laid after it goes', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const max = settingNumber('status_bleed_max_stacks');
+    expect(max).toBeGreaterThan(ONE);
+    expect(fx.ctx.ticks(dotS * TWICE)).toBeGreaterThan(fx.ctx.ticks(dotS));
+    const [old, young, last] = [amountOf(fx), amountOf(fx) * HALF, amountOf(fx) * THIRD];
+    addBleed(fireOf(fx), e, old, dotS * TWICE);
+    addBleed(fireOf(fx), e, young, dotS, max - ONE);
+    const stacks = (): { until: number; basis: number }[] => bag(e)['bleed'] as { until: number; basis: number }[];
+    // The premise: the count is full, the oldest stands first, and it ends after every other.
+    expect(stacks().map((d) => d.basis)).toEqual([old, ...Array.from({ length: max - ONE }, () => young)]);
+    for (const d of stacks().slice(ONE)) expect(d.until).toBeLessThan(stacks()[NONE]!.until);
+    addBleed(fireOf(fx), e, last, dotS);
+    expect(stacks().map((d) => d.basis)).toEqual([old, ...Array.from({ length: max - TWICE }, () => young), last]);
+  });
+
+  it('l.1041, AS BUILT (BALANCE-build.md l.86, "then older source": neither is the older): of two weapons\' Burns of one strength laid on one tick, the first laid pays the tick', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const [first, second] = [bases[ONE]!, bases[NONE]!];
+    addBurn(as(fx, first), e, amountOf(fx));
+    addBurn(as(fx, second), e, amountOf(fx));
+    pass(fx, fx.ctx.ticks(dotS));
+    tickStatuses(fx.state, fx.ctx);
+    expect(fx.hits.map((h) => h.weapon)).toEqual([first]);
+  });
+
+  it('l.1081: a source that lays a second, stronger Rot holds both marks: the stronger stands', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    addRot(fireOf(fx), e, rotS, rotBonus);
+    addRot(fireOf(fx), e, rotS, rotBonus * TWICE);
+    expect(rotOn(fx.state, e)).toBe(rotBonus * TWICE);
+  });
+
+  it('l.1081 (BALANCE-build.md l.171): a weapon that lays a Rot as strong as the one a line of the mount holds on the body lays a mark of its own: the line adds nothing over it and its ledger is not asked', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    addRot(as(fx, Z), e, rotS, rotBonus);
+    addRot(fireOf(fx), e, rotS, rotBonus);
+    const books = ledgers();
+    const sent = sentOf(e, bases[NONE]!, amountOf(fx));
+    deal(fx.state, fx.ctx, e, sent);
+    expect(sent.amount).toBe(amountOf(fx) * (ONE + rotBonus));
+    expect(books.asked).toEqual([[bases[NONE]!, undefined]]);
+  });
+
+  it('l.1082: a Rot laid again by its source for a shorter time ends no sooner than it would have', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    addRot(fireOf(fx), e, rotS);
+    addRot(fireOf(fx), e, rotS * HALF);
+    pass(fx, fx.ctx.ticks(rotS * HALF));
+    expect(fx.ctx.ticks(rotS)).toBeGreaterThan(fx.ctx.ticks(rotS * HALF));
+    expect(rotOn(fx.state, e)).toBe(rotBonus);
+  });
+
+  it('l.1094, l.1107, laid by hand (a Rot of no length): a Rot that ends on this tick is none: it adds nothing to a hit, a weapon\'s nor a line\'s', () => {
+    for (const id of [bases[NONE]!, Z]) {
+      const fx = any();
+      const e = still(fx, far, NONE);
+      addRot(as(fx, id), e, NONE);
+      expect(rotOn(fx.state, e)).toBe(NONE);
+      const sent = sentOf(e, bases[NONE]!, amountOf(fx));
+      deal(fx.state, fx.ctx, e, sent);
+      expect(sent.amount).toBe(amountOf(fx));
+    }
+  });
+
+  it('l.1095, l.1107: of two weapons\' Rots the stronger stands, whichever was laid first', () => {
+    for (const [a, b] of [[TWICE, ONE], [ONE, TWICE]]) {
+      const fx = any();
+      const e = still(fx, far, NONE);
+      addRot(as(fx, bases[NONE]!), e, rotS, rotBonus * a!);
+      addRot(as(fx, bases[ONE]!), e, rotS, rotBonus * b!);
+      expect(rotOn(fx.state, e)).toBe(rotBonus * TWICE);
+      const sent = sentOf(e, bases[NONE]!, amountOf(fx));
+      deal(fx.state, fx.ctx, e, sent);
+      expect(sent.amount).toBe(amountOf(fx) * (ONE + rotBonus * TWICE));
+    }
+  });
+
+  it('l.1096: of two lines\' Rots the stronger stands and its line is the one asked, whichever was laid first', () => {
+    for (const [a, b] of [[TWICE, ONE], [ONE, TWICE]]) {
+      const fx = any();
+      const e = still(fx, far, NONE);
+      addRot(as(fx, a === TWICE ? Y : Z), e, rotS, rotBonus * a!);
+      addRot(as(fx, b === TWICE ? Y : Z), e, rotS, rotBonus * b!);
+      const books = ledgers();
+      const sent = sentOf(e, bases[NONE]!, amountOf(fx));
+      deal(fx.state, fx.ctx, e, sent);
+      expect(sent.amount).toBe(amountOf(fx) * (ONE + rotBonus * TWICE));
+      expect(books.asked).toEqual([[bases[NONE]!, undefined], [Y, NONE]]);
+    }
+  });
+
+  it('l.1119, l.1121, l.1124: a renewal never weakens a live charge: a line\'s weaker Shock over a weapon\'s leaves the weapon\'s, whole; a line\'s weaker over another line\'s leaves that line\'s, at its share', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    addShock(fireOf(fx), e);
+    addShock(as(fx, X), e, HALF);
+    const books = ledgers();
+    expect(blowOn(fx, e)).toBe(basisOf(fx) * (ONE + shockBonus));
+    expect(books.asked).toEqual([[fx.slot.item, undefined]]);
+
+    const other = any();
+    const body = still(other, far, NONE);
+    addShock(as(other, X), body, HALF);
+    addShock(as(other, Y), body, THIRD);
+    const second = ledgers();
+    expect(blowOn(other, body)).toBeCloseTo(basisOf(other) * (ONE + shockBonus * HALF), DIGITS);
+    expect(second.asked.map((a) => a[NONE])).toEqual([other.slot.item, X]);
+  });
+
+  it('l.1119: a Shock that ends on this tick is no live charge: a line\'s weaker Shock laid on that tick stands as the line\'s own, at its share', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    addShock(fireOf(fx), e);
+    pass(fx, fx.ctx.ticks(settingNumber('status_shock_s')));
+    addShock(as(fx, X), e, HALF);
+    const books = ledgers();
+    expect(blowOn(fx, e)).toBeCloseTo(basisOf(fx) * (ONE + shockBonus * HALF), DIGITS);
+    expect(books.asked.map((a) => a[NONE])).toEqual([fx.slot.item, X]);
+  });
+
+  it('l.1124 (frame.ts l.1122): a Shock is a weapon\'s as soon as a weapon lays it, over a line\'s weaker charge and over a line\'s whole one: the hit that takes it asks no ledger but its own', () => {
+    for (const share of [HALF, ONE]) {
+      const fx = any();
+      const e = still(fx, far, NONE);
+      addShock(as(fx, X), e, share);
+      addShock(fireOf(fx), e);
+      const books = ledgers();
+      expect(blowOn(fx, e)).toBe(basisOf(fx) * (ONE + shockBonus));
+      expect(books.asked).toEqual([[fx.slot.item, undefined]]);
+    }
+  });
+
+  it('l.1124: a line that lays a Shock as strong as the one that stands renews it and does not take it: over another line\'s it stays that line\'s, over a weapon\'s the weapon\'s', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    addShock(as(fx, X), e, HALF);
+    addShock(as(fx, Y), e, HALF);
+    const books = ledgers();
+    blowOn(fx, e);
+    expect(books.asked.map((a) => a[NONE])).toEqual([fx.slot.item, X]);
+
+    const other = any();
+    const body = still(other, far, NONE);
+    addShock(fireOf(other), body);
+    addShock(as(other, Y), body, ONE);
+    const second = ledgers();
+    blowOn(other, body);
+    expect(second.asked).toEqual([[other.slot.item, undefined]]);
+  });
+
+  it('l.1125 (`status_shock_s`): a Shock stands on the last tick before its time is through and is taken by a hit there; on the tick its time is through a hit takes none', () => {
+    const fx = any();
+    const [a, b] = [still(fx, far, NONE), still(fx, far, far)];
+    addShock(fireOf(fx), a);
+    addShock(fireOf(fx), b);
+    pass(fx, fx.ctx.ticks(settingNumber('status_shock_s')) - ONE);
+    expect(blowOn(fx, a)).toBe(basisOf(fx) * (ONE + shockBonus));
+    pass(fx, ONE);
+    expect(blowOn(fx, b)).toBe(basisOf(fx));
+  });
+
+  /** The two that lay a Freeze of `status_freeze_s` on a body: the Phial's (freezeFrom) and a weapon's (freeze). */
+  const FREEZES: [string, (fx: WeaponFixture, e: Enemy, s?: number) => void][] = [
+    ['l.1170 to l.1176, freezeFrom', (fx, e, s = freezeS) => freezeFrom({ ...fireOf(fx), id: X }, e, s, HALF, s)],
+    ['l.1249 to l.1259, freeze', (fx, e) => freeze(fireOf(fx), e)],
+  ];
+
+  it.each(FREEZES)('%s: a Freeze takes the Chill that stands on the body: the turn after it the body is slowed by no stack', (_name, lay) => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    addChill(fireOf(fx), e);
+    lay(fx, e);
+    pass(fx, ONE);
+    tickStatuses(fx.state, fx.ctx);
+    expect(e.slowMult).toBe(ONE);
+    expect(frozen(fireOf(fx), e)).toBe(true);
+  });
+
+  it.each(FREEZES)('%s, the stun laid by hand: a Freeze cuts no longer stun short', (_name, lay) => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const long = fx.state.clock.tick + fx.ctx.ticks(freezeS) * TWICE;
+    e.stunUntil = long;
+    lay(fx, e);
+    expect(frozen(fireOf(fx), e)).toBe(true);
+    expect(e.stunUntil).toBe(long);
+  });
+
+  it('l.1170: a Freeze of the Phial\'s that would end sooner than the Freeze that stands leaves it: the body stays frozen for the whole of the first', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    FREEZES[ONE]![ONE](fx, e);
+    FREEZES[NONE]![ONE](fx, e, freezeS * HALF);
+    expect(fx.ctx.ticks(freezeS)).toBeGreaterThan(fx.ctx.ticks(freezeS * HALF));
+    pass(fx, fx.ctx.ticks(freezeS) - ONE);
+    expect(frozen(fireOf(fx), e)).toBe(true);
+  });
+
+  /** A hazard in its tell that names the body, of the owner said. */
+  const tell = (fx: WeaponFixture, e: Enemy, owner: Enemy['owner']): void => {
+    const now = fx.state.clock.tick;
+    addHazard(fx.state, {
+      ownerId: e.id, owner, attack: 'test-attack', class: 'Hit', phase: 'tell',
+      shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: NONE }, liveAt: now + fx.ctx.ticks(freezeS), endAt: now + fx.ctx.ticks(freezeS), once: false, own: {},
+    });
+  };
+
+  it('l.1234 (BALANCE-build.md l.96), laid by hand: a hazard that names a boss\'s id and is another owner\'s is no tell of the boss: the boss takes the Freeze; under a tell of its own it takes none', () => {
+    for (const own of [false, true]) {
+      const fx = any();
+      const boss = mortal(fx, amountOf(fx), 'boss');
+      expect(boss.owner).toBe('boss');
+      tell(fx, boss, own ? boss.owner : 'enemies');
+      freeze(fireOf(fx), boss);
+      expect(frozen(fireOf(fx), boss)).toBe(!own);
+    }
+  });
+
+  it('l.1253 (BALANCE-build.md l.96, "A giant, boss or lord"): a regular and an elite under a tell of their own take the Freeze', () => {
+    for (const form of ['regular', 'elite'] as const) {
+      const fx = any();
+      const e = mortal(fx, amountOf(fx), form);
+      tell(fx, e, e.owner);
+      freeze(fireOf(fx), e);
+      expect(frozen(fireOf(fx), e)).toBe(true);
+    }
+  });
+
+  it('l.1248 (BALANCE-build.md l.194, `freezeMaxS`): a Freeze under a control that names a longest time lasts that time and no longer', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const most = fx.ctx.ticks(freezeS * HALF);
+    expect(most).toBeLessThan(fx.ctx.ticks(freezeS));
+    freeze(fireOf(fx), e, { share: ONE, freezeMaxS: freezeS * HALF });
+    pass(fx, most - ONE);
+    expect(frozen(fireOf(fx), e)).toBe(true);
+    pass(fx, ONE);
+    expect(frozen(fireOf(fx), e)).toBe(false);
+  });
+
+  const slowAStack = settingNumber('status_chill_slow_per_stack');
+  /** What the turn after the laying writes of the body's slow (frame.ts l.1503: a slow laid on a tick is written by the turn of the next). */
+  const slowNext = (fx: WeaponFixture, e: Enemy): number => {
+    pass(fx, ONE);
+    tickStatuses(fx.state, fx.ctx);
+    return e.slowMult;
+  };
+
+  it('l.1300: no Chill is laid on a body that is Frozen: the turn after, no stack slows it', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    freeze(fireOf(fx), e);
+    addChill(fireOf(fx), e);
+    expect(slowNext(fx, e)).toBe(ONE);
+  });
+
+  it('l.1304 (BALANCE-build.md l.172): two stacks of Chill weakened to half at their source, laid one after the other, slow by the two halves of `status_chill_slow_per_stack`', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    expect(settingNumber('status_chill_stacks_to_freeze')).toBeGreaterThan(TWICE);
+    addChill(fireOf(fx), e, ONE, { share: HALF });
+    addChill(fireOf(fx), e, ONE, { share: HALF });
+    expect(slowNext(fx, e)).toBeCloseTo(ONE - slowAStack, DIGITS);
+  });
+
+  it('l.1306 (BALANCE-build.md l.194, `slowMax`): a stack of Chill under a control that names the most a slow may take slows by that much and no more', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    addChill(fireOf(fx), e, ONE, { share: ONE, slowMax: slowAStack * HALF });
+    expect(slowNext(fx, e)).toBeCloseTo(ONE - slowAStack * HALF, DIGITS);
+  });
+
+  const toFreeze = settingNumber('status_chill_stacks_to_freeze');
+  const chillTicks = (fx: WeaponFixture): number => fx.ctx.ticks(settingNumber('status_chill_s'));
+  /** A body that has thawed and cannot be frozen again yet (BALANCE-build.md l.87): a Freeze laid, its time passed, the turn made. */
+  const thawed = (fx: WeaponFixture): Enemy => {
+    const e = still(fx, far, NONE);
+    freeze(fireOf(fx), e);
+    pass(fx, fx.ctx.ticks(freezeS));
+    tickStatuses(fx.state, fx.ctx);
+    expect(frozen(fireOf(fx), e)).toBe(false);
+    return e;
+  };
+
+  it('l.1316 (BALANCE-build.md l.87): while the body cannot be frozen again, a stack laid at one fewer than a Freeze needs takes the place of the stack earliest to end: when the first stacks end the new one still slows', () => {
+    const fx = any();
+    const e = thawed(fx);
+    const first = fx.state.clock.tick;
+    addChill(fireOf(fx), e, toFreeze - ONE);
+    pass(fx, ONE);
+    addChill(fireOf(fx), e);
+    pass(fx, first + chillTicks(fx) - fx.state.clock.tick);
+    tickStatuses(fx.state, fx.ctx);
+    expect(frozen(fireOf(fx), e)).toBe(false);
+    expect(e.slowMult).toBeCloseTo(ONE - slowAStack, DIGITS);
+  });
+
+  it('l.1318: the strength of the stack that gives way goes with it: a weakened stack replaced by a whole one, the body is slowed by whole stacks alone', () => {
+    const fx = any();
+    const e = thawed(fx);
+    expect(toFreeze).toBeGreaterThan(TWICE);
+    expect(slowAStack * (toFreeze - ONE)).toBeLessThan(ONE);
+    addChill(fireOf(fx), e, ONE, { share: HALF });
+    addChill(fireOf(fx), e, toFreeze - TWICE, { share: ONE });
+    pass(fx, ONE);
+    addChill(fireOf(fx), e, ONE, { share: ONE });
+    expect(slowNext(fx, e)).toBeCloseTo(ONE - slowAStack * (toFreeze - ONE), DIGITS);
+  });
+
+  it('l.1322 (BALANCE-build.md l.172, "a threshold Freeze uses the multiplier of the stack that crossed the threshold"): stacks weakened to half that reach the count freeze for half of `status_freeze_s`', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const half = fx.ctx.ticks(freezeS * HALF);
+    expect(half).toBeLessThan(fx.ctx.ticks(freezeS));
+    addChill(fireOf(fx), e, toFreeze, { share: HALF });
+    pass(fx, half - ONE);
+    expect(frozen(fireOf(fx), e)).toBe(true);
+    pass(fx, ONE);
+    expect(frozen(fireOf(fx), e)).toBe(false);
+  });
+
+  it('l.1251 (BALANCE-build.md l.96, l.172): the strengths of the stacks a Freeze takes go with them: on a boss under a tell of its own, weakened stacks that reach the count and a whole stack laid after them on that tick, the whole stack slows by the whole of `status_chill_slow_per_stack` once the slow in the Freeze\'s place is through', () => {
+    const fx = any();
+    const boss = mortal(fx, amountOf(fx), 'boss');
+    const resist = settingNumber('boss_freeze_resistance');
+    tell(fx, boss, boss.owner);
+    addChill(fireOf(fx), boss, toFreeze, { share: HALF });
+    addChill(fireOf(fx), boss);
+    // The premise: no ice, the slow in its place, and the whole stack stands past the end of that slow.
+    expect(frozen(fireOf(fx), boss)).toBe(false);
+    const slowEnd = fx.ctx.ticks(freezeS * HALF * resist);
+    expect(fx.ctx.ticks(settingNumber('status_chill_s') * resist)).toBeGreaterThan(slowEnd);
+    expect(slowAStack).toBeLessThan(settingNumber('hard_body_control_slow'));
+    expect(slowNext(fx, boss)).toBeCloseTo(ONE - settingNumber('hard_body_control_slow'), DIGITS);
+    pass(fx, slowEnd - ONE);
+    tickStatuses(fx.state, fx.ctx);
+    expect(boss.slowMult).toBeCloseTo(ONE - slowAStack, DIGITS);
+  });
+
+  it('l.1331: of two slows the greater stands: a lesser slow laid over a greater that stands changes nothing; over a greater whose time is through it stands itself', () => {
+    const fx = any();
+    const [greater, lesser] = [settingNumber('hard_body_control_slow'), settingNumber('hard_body_control_slow') * HALF];
+    const e = still(fx, far, NONE);
+    const until = fx.state.clock.tick + fx.ctx.ticks(freezeS);
+    slow(fireOf(fx), e, greater, until);
+    slow(fireOf(fx), e, lesser, until);
+    expect(slowNext(fx, e)).toBeCloseTo(ONE - greater, DIGITS);
+
+    const other = any();
+    const body = still(other, far, NONE);
+    slow(fireOf(other), body, greater, other.state.clock.tick + ONE);
+    pass(other, ONE);
+    slow(fireOf(other), body, lesser, other.state.clock.tick + other.ctx.ticks(freezeS));
+    expect(slowNext(other, body)).toBeCloseTo(ONE - lesser, DIGITS);
+
+    // A greater slow over a lesser that stands takes its place.
+    const third = any();
+    const slowed = still(third, far, NONE);
+    slow(fireOf(third), slowed, lesser, until);
+    slow(fireOf(third), slowed, greater, until);
+    expect(slowNext(third, slowed)).toBeCloseTo(ONE - greater, DIGITS);
+  });
+
+  it('l.1331: a slow as great as the one that stands, laid for longer, stands in its place: the body is slowed past the end of the first', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const loss = settingNumber('hard_body_control_slow');
+    slow(fireOf(fx), e, loss, fx.state.clock.tick + ONE);
+    slow(fireOf(fx), e, loss, fx.state.clock.tick + fx.ctx.ticks(freezeS));
+    expect(fx.ctx.ticks(freezeS)).toBeGreaterThan(TWICE);
+    pass(fx, ONE);
+    expect(slowNext(fx, e)).toBeCloseTo(ONE - loss, DIGITS);
+  });
+
+  it('l.1348 (BALANCE-build.md l.98 to l.106, `elite_push_root_share`): an elite is rooted for that share of the time and a regular for the whole of it', () => {
+    const fx = any();
+    const share = settingNumber('elite_push_root_share');
+    const [elite, regular] = [mortal(fx, amountOf(fx), 'elite'), mortal(fx, amountOf(fx))];
+    expect(fx.ctx.ticks(rotS * share)).toBeLessThan(fx.ctx.ticks(rotS));
+    root(fireOf(fx), elite, rotS);
+    root(fireOf(fx), regular, rotS);
+    pass(fx, fx.ctx.ticks(rotS * share) - ONE);
+    tickStatuses(fx.state, fx.ctx);
+    expect([elite.slowMult, regular.slowMult]).toEqual([NONE, NONE]);
+    pass(fx, ONE);
+    tickStatuses(fx.state, fx.ctx);
+    expect([elite.slowMult, regular.slowMult]).toEqual([ONE, NONE]);
+  });
+
+  it('l.1351: a shorter root laid over a longer one that stands ends it no sooner: the body is held to the end of the longer', () => {
+    const fx = any();
+    const e = mortal(fx, amountOf(fx));
+    const long = fx.ctx.ticks(rotS);
+    expect(fx.ctx.ticks(rotS * HALF)).toBeLessThan(long - ONE);
+    root(fireOf(fx), e, rotS);
+    root(fireOf(fx), e, rotS * HALF);
+    pass(fx, long - ONE);
+    tickStatuses(fx.state, fx.ctx);
+    expect(e.slowMult).toBe(NONE);
+    pass(fx, ONE);
+    tickStatuses(fx.state, fx.ctx);
+    expect(e.slowMult).toBe(ONE);
+  });
+
+  /** The push that stands on a body on this tick, along the line the bodies of these tests are laid on (x). */
+  const along = (fx: WeaponFixture, e: Enemy): number | undefined => pushed(fireOf(fx), e)?.x;
+  const capL = settingNumber('control_push_cap_L');
+
+  it('l.1370: a body that is gone, and one that stands with no health, is pushed by nothing: the answer is no and no push stands on it', () => {
+    const falls: ((e: Enemy) => void)[] = [(e) => { e.gone = true; }, (e) => { e.hp = NONE; }];
+    for (const fall of falls) {
+      const fx = any();
+      const e = still(fx, far, NONE);
+      fall(e);
+      expect(push(fireOf(fx), e, fx.state.rider.pos, capL * HALF)).toBe(false);
+      expect(bag(e)).toEqual({});
+    }
+  });
+
+  it('l.1373 (BALANCE-build.md l.98 to l.106, `elite_push_root_share`), on a bed whose enemies tell no share: a Heavy regular is pushed by that share of the length, as an elite is, and a regular that is not Heavy by the whole of it', () => {
+    const fx = any();
+    const share = settingNumber('elite_push_root_share');
+    expect(fx.ctx.modules.enemies.pushShare).toBeUndefined();
+    expect(share).toBeLessThan(ONE);
+    const [heavy, elite, plain] = [still(fx, far, NONE), still(fx, far, NONE, 'elite'), still(fx, far, NONE)];
+    heavy.hpClass = 'Heavy';
+    expect(plain.hpClass).not.toBe('Heavy');
+    for (const e of [heavy, elite, plain]) expect(push(fireOf(fx), e, fx.state.rider.pos, capL * HALF)).toBe(true);
+    expect(along(fx, heavy)).toBeCloseTo(capL * HALF * share, DIGITS);
+    expect(along(fx, elite)).toBeCloseTo(capL * HALF * share, DIGITS);
+    expect(along(fx, plain)).toBeCloseTo(capL * HALF, DIGITS);
+  });
+
+  it('l.1373 (contract 2, EnemiesModule.pushShare, its `from`): the place the push comes from is told to the enemies with the push, as a place of its own', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const from = { x: e.pos.x - far * HALF, y: e.pos.y };
+    expect(from).not.toEqual({ x: NONE, y: NONE });
+    const told: (Vec | undefined)[] = [];
+    fx.ctx.modules.enemies.pushShare = (_state, _ctx, _enemy, place) => {
+      told.push(place);
+      return ONE;
+    };
+    expect(push(fireOf(fx), e, from, capL * HALF)).toBe(true);
+    expect(told).toEqual([{ x: from.x, y: from.y }]);
+    expect(told[NONE]).not.toBe(from);
+  });
+
+  it('l.1376 (BALANCE-build.md l.98, `control_push_cap_L`): a push of more than the cap moves a body by the cap, and a pull of more than the cap draws it by the cap', () => {
+    const fx = any();
+    const [out, back] = [still(fx, far, NONE), still(fx, far, NONE)];
+    expect(push(fireOf(fx), out, fx.state.rider.pos, capL * TWICE)).toBe(true);
+    expect(push(fireOf(fx), back, fx.state.rider.pos, -capL * TWICE)).toBe(true);
+    expect(along(fx, out)).toBeCloseTo(capL, DIGITS);
+    expect(along(fx, back)).toBeCloseTo(-capL, DIGITS);
+  });
+
+  it('l.1388 (BALANCE-build.md l.112, "take the longest"): of two pushes asked of a body on one tick the longer stands, whichever is asked first, and the answer is yes for both', () => {
+    const [long, short] = [capL * HALF, capL * QUARTER];
+    for (const asks of [[long, short], [short, long]]) {
+      const fx = any();
+      const e = still(fx, far, NONE);
+      for (const d of asks) expect(push(fireOf(fx), e, fx.state.rider.pos, d)).toBe(true);
+      expect(along(fx, e)).toBeCloseTo(long, DIGITS);
+    }
+  });
+
+  it('l.1388 (BALANCE-build.md l.112, "take the longest"): a pull is as long as it draws: a longer pull asked after a shorter push on one tick stands in its place', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    expect(push(fireOf(fx), e, fx.state.rider.pos, capL * QUARTER)).toBe(true);
+    expect(push(fireOf(fx), e, fx.state.rider.pos, -capL * HALF)).toBe(true);
+    expect(along(fx, e)).toBeCloseTo(-capL * HALF, DIGITS);
+  });
+
+  it('l.1388 (BALANCE-build.md l.112, "per victim in one tick"): a push of an earlier tick stands against none of this one: a shorter push asked a tick after a longer stands itself', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    expect(push(fireOf(fx), e, fx.state.rider.pos, capL * HALF)).toBe(true);
+    pass(fx, ONE);
+    expect(push(fireOf(fx), e, fx.state.rider.pos, capL * QUARTER)).toBe(true);
+    expect(along(fx, e)).toBeCloseTo(capL * QUARTER, DIGITS);
+  });
+
+  it('l.1388, AS BUILT (BALANCE-build.md l.112, "take the longest then stable event ID"): of two pushes as long asked on one tick from the two sides of a body, the first asked stands', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const [west, east] = [{ x: e.pos.x - far, y: e.pos.y }, { x: e.pos.x + far, y: e.pos.y }];
+    expect(push(fireOf(fx), e, west, capL * HALF)).toBe(true);
+    expect(push(fireOf(fx), e, east, capL * HALF)).toBe(true);
+    expect(along(fx, e)).toBeCloseTo(capL * HALF, DIGITS);
+  });
+
+  it('l.1396: a push asked on an earlier tick is none on this one', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    expect(push(fireOf(fx), e, fx.state.rider.pos, capL * HALF)).toBe(true);
+    expect(pushed(fireOf(fx), e)).toBeDefined();
+    pass(fx, ONE);
+    expect(pushed(fireOf(fx), e)).toBeUndefined();
+  });
+
+  // THE END OF A PUSH (pushEnd, l.1431; its two readings solidsLeave, l.1443, and ringLeaves, l.1458). Made
+  // beds, as push_gate.test.ts lays them: a body about the knight, a push laid on it on this tick by the
+  // contract's own bag (SharedStatus.push), and solids or a fight's ring laid by the test's hand. Every
+  // length is the test's own and no number of the game.
+  /** The body's radius and a solid's. */
+  const SIZE = HALF;
+  /** How far the middle of a body of that radius may stand from the middle of the ring these tests lay. */
+  const MOST = TWICE * SIZE;
+  /** A body of that radius at a place from the knight, and the push laid on it on this tick. */
+  const shoved = (fx: WeaponFixture, dx: number, dy: number, asked: Vec): Enemy => {
+    const e = still(fx, dx, dy);
+    e.radius = SIZE;
+    sharedStatus(e).push = { ...asked, tick: fx.state.clock.tick };
+    return e;
+  };
+  /** Where pushEnd says the body's owner will put it. */
+  const endOf = (fx: WeaponFixture, e: Enemy): Vec => pushEnd({ now: fx.state.clock.tick, state: fx.state }, e)!;
+  /** Solids of a class that stops every body, in the order given. */
+  const solids = (fx: WeaponFixture, ...shapes: SolidShape[]): void => {
+    fx.state.field.solids = shapes.map((shape, id) => ({ id, class: 'pillar' as const, shape }));
+  };
+  /** A fight laid by the test's hand (ring_bed.ts lays one so): its locked ring about the knight, its wall MOST and a body's radius from its middle. */
+  const ringed = (fx: WeaponFixture, stage: BossStage = 'fight', r: number = MOST + SIZE): Vec => {
+    const now = fx.state.clock.tick;
+    const k = fx.state.rider.pos;
+    fx.state.boss = {
+      fight: fx.state.fightsDone.length, last: false, card: 'test-card', enemyId: -1, stage, warningUntil: now,
+      ring: { x: k.x, y: k.y, r, locked: true }, open: false, openUntil: now, own: {},
+    };
+    return { x: k.x, y: k.y };
+  };
+  const whole = (e: Enemy, asked: Vec): Vec => ({ x: e.pos.x + asked.x, y: e.pos.y + asked.y });
+
+  it('l.1452: a solid the body stands in and leaves is set aside, and the next solid on its way stops it: the push ends where its circle meets that one', () => {
+    const fx = any();
+    const asked = { x: NONE, y: -MOST };
+    const e = shoved(fx, NONE, -MOST, asked);
+    // Behind the body, its rim past the body's middle; and ahead, its near face half the push past the body's far edge.
+    solids(fx, solidCircle(e.pos.x, e.pos.y + SIZE + SIZE * HALF, SIZE), solidCircle(e.pos.x, e.pos.y - (SIZE + MOST * HALF + SIZE), SIZE));
+    const at = endOf(fx, e);
+    expect(at.x).toBeCloseTo(e.pos.x, DIGITS);
+    expect(at.y).toBeCloseTo(e.pos.y + asked.y * HALF, DIGITS);
+    // The keep: the solid behind alone stops nothing.
+    solids(fx, solidCircle(e.pos.x, e.pos.y + SIZE + SIZE * HALF, SIZE));
+    expect(endOf(fx, e)).toEqual(whole(e, asked));
+  });
+
+  it('l.1450, AS BUILT (the enemies\' own reading, src/sim/enemies/clip.ts l.39; the PICK of frame.ts l.1409 to l.1413): a body that stands in a solid and is pushed square to its way out of it goes nowhere; pushed out of it, the whole push', () => {
+    const fx = any();
+    const square = { x: NONE, y: -MOST };
+    const e = shoved(fx, NONE, -MOST, square);
+    // The solid's middle straight to the body's left, its rim on the body's middle.
+    solids(fx, solidCircle(e.pos.x - SIZE, e.pos.y, SIZE));
+    expect(endOf(fx, e)).toEqual({ x: e.pos.x, y: e.pos.y });
+    const out = { x: MOST, y: NONE };
+    sharedStatus(e).push = { ...out, tick: fx.state.clock.tick };
+    expect(endOf(fx, e)).toEqual(whole(e, out));
+  });
+
+  it('l.1460: the wall of a locked ring stops a body while the fight is not dead; the ring of a dead fight stops nothing', () => {
+    const stages: BossStage[] = ['fight', 'dying', 'dead'];
+    for (const stage of stages) {
+      const fx = any();
+      const asked = { x: NONE, y: -MOST };
+      const e = shoved(fx, NONE, -MOST * HALF, asked);
+      ringed(fx, stage);
+      const at = endOf(fx, e);
+      expect(at.x, stage).toBeCloseTo(e.pos.x, DIGITS);
+      expect(at.y, stage).toBeCloseTo(e.pos.y + asked.y * (stage === 'dead' ? ONE : HALF), DIGITS);
+    }
+  });
+
+  it('l.1473: a locked ring with room past the body for the whole push stops nothing of it', () => {
+    const fx = any();
+    const asked = { x: NONE, y: -MOST * QUARTER };
+    const e = shoved(fx, NONE, -MOST * QUARTER, asked);
+    ringed(fx);
+    expect(endOf(fx, e)).toEqual(whole(e, asked));
+  });
+
+  it('l.1467, laid by hand (`push` lays no push of no length): a push of no length in a locked ring ends at the body\'s own place', () => {
+    const fx = any();
+    const e = shoved(fx, NONE, -MOST * HALF, { x: NONE, y: NONE });
+    ringed(fx);
+    expect(endOf(fx, e)).toEqual({ x: e.pos.x, y: e.pos.y });
+  });
+
+  it('l.1462, AS BUILT, laid by hand (a body wider than a ring): its middle is held to the ring\'s middle: pushed from outside it toward and past the middle, it ends on the middle', () => {
+    const fx = any();
+    const asked = { x: NONE, y: MOST * TWICE };
+    const e = shoved(fx, NONE, -MOST, asked);
+    const middle = ringed(fx, 'fight', SIZE * HALF);
+    expect(fx.state.boss!.ring!.r).toBeLessThan(e.radius);
+    const at = endOf(fx, e);
+    expect(at.x).toBeCloseTo(middle.x, DIGITS);
+    expect(at.y).toBeCloseTo(middle.y, DIGITS);
+  });
+
+  it('l.1470 (the PICK of frame.ts l.1413, "a body outside the wall may be pushed inward only"): a body outside the wall of a locked ring pushed outward, straight or aslant, goes nowhere; pushed straight toward the ring\'s middle it goes the whole push', () => {
+    const outward: Vec[] = [{ x: NONE, y: -MOST }, { x: MOST, y: -MOST * QUARTER }];
+    for (const asked of outward) {
+      const fx = any();
+      const e = shoved(fx, NONE, -MOST * TWICE, asked);
+      ringed(fx);
+      expect(endOf(fx, e)).toEqual({ x: e.pos.x, y: e.pos.y });
+    }
+    const fx = any();
+    const inward = { x: NONE, y: MOST };
+    const e = shoved(fx, NONE, -MOST * TWICE, inward);
+    ringed(fx);
+    expect(endOf(fx, e)).toEqual(whole(e, inward));
+  });
+
+  it('l.1472, AS BUILT (the enemies\' own reading, src/sim/enemies/clip.ts l.61): a body outside the wall pushed inward on a line that passes by the wall goes to the place of that line nearest the ring\'s middle, and a push that ends before that place is whole', () => {
+    // Aslant, as much inward as across, from twice MOST out: the line passes by the wall (the premise below).
+    for (const [length, share] of [[MOST * TWICE, HALF], [MOST * HALF, ONE]] as const) {
+      const fx = any();
+      const asked = { x: length, y: length };
+      const e = shoved(fx, NONE, -MOST * TWICE, asked);
+      const middle = ringed(fx);
+      const at = endOf(fx, e);
+      expect(at.x, `${length}`).toBeCloseTo(e.pos.x + asked.x * share, DIGITS);
+      expect(at.y, `${length}`).toBeCloseTo(e.pos.y + asked.y * share, DIGITS);
+      // The premise: the body ends outside the wall still, so the line passed by it.
+      expect(Math.hypot(at.x - middle.x, at.y - middle.y)).toBeGreaterThan(MOST);
+    }
+  });
+
+  it('l.1491 (BALANCE-build.md l.85, l.86, `status_dot_tick_s`): a tick of a Bleed and a tick of a Burn pay the basis by the status\'s share of a second by the seconds of a tick, as a hit of the kind status that is no crit', () => {
+    const lays: [Parameters<typeof settingNumber>[0], (f: Fire, e: Enemy, basis: number) => void][] = [
+      ['status_bleed_dps_share', (f, e, basis) => addBleed(f, e, basis, dotS * TWICE)],
+      ['status_burn_dps_share', (f, e, basis) => addBurn(f, e, basis)],
+    ];
+    // The case bites: a tick is not a second.
+    expect(dotS).not.toBe(ONE);
+    for (const [name, lay] of lays) {
+      const fx = any();
+      const e = still(fx, far, NONE);
+      const basis = amountOf(fx);
+      lay(fireOf(fx), e, basis);
+      pass(fx, fx.ctx.ticks(dotS));
+      tickStatuses(fx.state, fx.ctx);
+      expect(fx.hits.length, name).toBe(ONE);
+      const paid = fx.hits[NONE]!;
+      expect(paid.amount, name).toBeCloseTo(basis * settingNumber(name) * dotS, DIGITS);
+      expect([paid.enemyId, paid.weapon, paid.kind, paid.crit], name).toEqual([e.id, fx.slot.item, 'status', false]);
+    }
   });
 });
