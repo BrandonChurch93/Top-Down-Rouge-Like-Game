@@ -997,8 +997,15 @@ export function bodyLook(body: string): BodyLook {
  * The forms whose stand-in shows a wind-up by code (the lead's order of Dec 3, 2026, 5:17 AM MT, on the
  * manager's BUILD-24 point 1: a regular and an elite). A giant and a boss lay ground marks and wait for
  * their painted keys.
+ * PICK (O665, measured on rides of LA1.8 and LA1.1: a helper's and an event body's tell showed no mark on
+ * the floor and no wind-up): a helper and a body of an event stand here too. The plan: "Helpers use their
+ * regular moves and tells, never shorter; a helper acting on its own plain card gets a ground mark only
+ * where the regular rule gives one" (game-plan/ENEMIES-bosses.md, Helpers), and a regular's tell is "No
+ * ground mark for a regular. The wind-up is the warning" (game-plan/ENEMIES-behaviours.md, the Swarmer's
+ * Hook). No new look: the same wind-up by code, on a stand-in alone. A child is not measured and stays out.
+ * Undo: take the two words out.
  */
-export const WIND_UP_FORMS: readonly EnemyForm[] = ['regular', 'elite', 'namedElite'];
+export const WIND_UP_FORMS: readonly EnemyForm[] = ['regular', 'elite', 'namedElite', 'helper', 'event'];
 
 /**
  * The share of a tell at which the wound-up pose is reached; it is held from there to the tell's end
