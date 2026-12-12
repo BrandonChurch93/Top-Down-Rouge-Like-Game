@@ -19,6 +19,11 @@
 //  - game-plan/BALANCE-build.md l.134: "At the XP cap, merge new raw XP into the nearest large gem ... The
 //    ring break and clear magnet visuals do not create duplicate payable objects";
 //  - game-plan/BALANCE-build.md l.118: a thing is his at his touch, and stays until taken;
+//  - game-plan/BALANCE.md l.365 to l.373: "the fight pays once, when the ring breaks into gems": a middle
+//    boss "1.5 of the rider's current level-ups: 1.5 x the experience the rider needs for his next level,
+//    paid as one shower of gems that all fly to him"; "the payment is fixed when the boss dies"; "The
+//    Experience gain upgrade and the Scholar's Crown relic apply to it"; game-plan/GAME-PLAN-exact-rules.md
+//    B1: "Apply XP when collected";
 //  - game-plan/GAME-PLAN-exact-rules.md l.97 (G3): "Collected gold means credited in-run gold ... Apply the
 //    land and Gold gain multipliers at earning, not again at settlement. Sum exact adjusted amounts and take
 //    whole gold only once per settlement line ... A non-Victory exit does not pull in loose gold or unopened
@@ -32,6 +37,16 @@
 //    level to its Clear, through its elites, its props, its chests and its two fights;
 //  - `kiter`: the bed's rider, who turns from every body and falls in a fight.
 // The watch reads the state before and after each step and the events of the step, and writes nothing.
+//
+// THE MIDDLE BOSS'S PAYMENT (Dec 12, 2026; the row O2979 of the keeper's list, the lead's ruling of Dec 10,
+// 11:56 PM MT, built by the boss's builder: src/sim/boss/index.ts, SHOWER_FLIES). Till that row the fight
+// credited its payment at once and laid nothing, and clause (2) priced the gems of a tick from the bodies
+// alone: a boss leaves no gem of the field's. With the row a middle boss's payment lies on the ground as gems
+// that fly to him, so on the tick of its death more comes to the ground than the bodies left, and (2) was red
+// on the kept rides ("573 came to the ground and 0 fell"), with nothing wrong on the ground. The books take
+// the payment in by what the tick TELLS, and lean on no switch of the boss's: a payment credited at once is
+// told as experience gained from the boss, and is not on the ground; one that is not told so lies there, the
+// whole of it. Clause (13) holds that the fight pays once, by the one road or the other, and its sum.
 //
 // No number of the game is typed here: what a body leaves is priced from the data by its form, its class and
 // what it carries, the caps and the gold of a prop and of a pile are the data's, and every sum is the ride's.
@@ -51,6 +66,8 @@ const NONE = 0;
 const SHOWN = 5;
 /** The kind word of a gem in `pickupCollected`, and the source word of its experience (src/sim/field/index.ts). */
 const GEM = 'gem';
+/** The source word of a fight's payment credited at once (src/sim/boss/index.ts: gainXp, 'boss'). */
+const BOSS = 'boss';
 /** The kind word of food in `itemDropped` (the contract's PICKUP_KINDS). */
 const FOOD = 'food';
 /** The role word of the gold runner (BALANCE.md l.197; src/sim/field/index.ts, PLUNDERER). */
@@ -137,6 +154,7 @@ interface Ledger {
   goldMade: string[];
   goldElse: string[];
   over: string[];
+  fightPay: string[];
   /** The sums of the ride. */
   laidXp: number;
   toldXp: number;
@@ -157,7 +175,7 @@ interface Ledger {
   receipt: Receipt | null;
   /** What the ride met, for the record: the clauses are not idle on it. */
   gains: number[];
-  met: { most: { gems: number; coins: number }; joined: number; clearings: number; props: number; piles: number; unseen: number; kinds: string[] };
+  met: { most: { gems: number; coins: number }; joined: number; clearings: number; props: number; piles: number; unseen: number; kinds: string[]; middles: number; showers: number; atOnce: number };
 }
 
 function ride(who: Who, seed: number): Ledger {
@@ -165,10 +183,10 @@ function ride(who: Who, seed: number): Ledger {
   const sim = createSim(begun, seed, 'computer', buildModules());
   const rider = who === 'kiter' ? new EveryTickRider(seed) : new AtRider(seed);
   const out: Ledger = {
-    ticks: NONE, route: null, xpLost: [], xpMade: [], xpCleared: [], unpaired: [], purse: [], goldLost: [], goldMade: [], goldElse: [], over: [],
+    ticks: NONE, route: null, xpLost: [], xpMade: [], xpCleared: [], unpaired: [], purse: [], goldLost: [], goldMade: [], goldElse: [], over: [], fightPay: [],
     laidXp: NONE, toldXp: NONE, laidGold: NONE, toldGold: {}, toldChests: NONE, killsTold: NONE, ended: [],
     xpOnGround: NONE, goldOnGround: NONE, gems: NONE, coins: NONE, collected: NONE, chestGoldAtEnd: NONE, kills: NONE, end: null, receipt: null, gains: [],
-    met: { most: { gems: NONE, coins: NONE }, joined: NONE, clearings: NONE, props: NONE, piles: NONE, unseen: NONE, kinds: [] },
+    met: { most: { gems: NONE, coins: NONE }, joined: NONE, clearings: NONE, props: NONE, piles: NONE, unseen: NONE, kinds: [], middles: NONE, showers: NONE, atOnce: NONE },
   };
   const gemCap = data.number('gem_merge_over');
   const coinCap = data.number('gold_pickup_field_cap');
@@ -191,6 +209,9 @@ function ride(who: Who, seed: number): Ledger {
     const gems0 = before.field.gems.length;
     const purse0 = before.gold.collected;
     const chestEnd0 = before.gold.chestGoldAtEnd;
+    // What he needs for his next level as the step finds him: a middle boss's payment is so many of these,
+    // "fixed when the boss dies" (BALANCE.md l.369, l.373).
+    const need0 = sim.ctx.modules.cards.xpForNextLevel(before, sim.ctx);
 
     const events: SimEvent[] = sim.step(rider.inputs(sim.state)).events;
     const state = sim.state;
@@ -209,6 +230,10 @@ function ride(who: Who, seed: number): Ledger {
     let props = NONE;
     let piles = NONE;
     let food = NONE;
+    // The middle bosses that died on the tick, and the experience the tick told as gained from a fight.
+    let middles = NONE;
+    let atOnce = NONE;
+    let lasts = NONE;
     for (const event of events) {
       if (event.type === 'pickupCollected') {
         if (!out.met.kinds.includes(event.kind)) out.met.kinds.push(event.kind);
@@ -218,6 +243,7 @@ function ride(who: Who, seed: number): Ledger {
           out.toldGold[event.kind] = (out.toldGold[event.kind] ?? NONE) + event.amount;
         }
       } else if (event.type === 'xpGained' && event.source === GEM) xpGained.push(event.amount);
+      else if (event.type === 'xpGained' && event.source === BOSS) atOnce += event.amount;
       else if (event.type === 'chestCollected') chests += event.gold;
       else if (event.type === 'enemyKilled') {
         out.killsTold += event.credit ? 1 : NONE;
@@ -236,21 +262,44 @@ function ride(who: Who, seed: number): Ledger {
         }
       } else if (event.type === 'fieldCleared') clearings += 1;
       else if (event.type === 'propBroken') props += 1;
-      else if (event.type === 'bossKilled') piles += 1;
+      else if (event.type === 'bossKilled') {
+        piles += 1;
+        if (event.last) lasts += 1;
+        else middles += 1;
+      }
       else if (event.type === 'itemDropped' && event.kind === FOOD) food += 1;
       else if (event.type === 'runEnded') out.ended.push({ tick: event.tick, bankedGold: event.bankedGold, route: event.route });
     }
     const gemsSum = gemsTold.reduce((a, b) => a + b, NONE);
 
+    // A gem is told raw and gained through his Experience gain (BALANCE-build.md l.126: "at spawn, then
+    // collection modifiers"; BALANCE.md l.370; src/sim/cards/index.ts, gainXp).
+    const gain = state.build.derived.xpMult;
+
+    // The payment of a middle boss that died on the tick (BALANCE.md l.365 to l.373): `boss_payout_levels` of
+    // what he needs for his next level, "fixed when the boss dies". The death falls inside the step, so what
+    // he needed there is what the step found or what it left; on a tick that moves his level by nothing else
+    // the two are one number. Told as gained from the fight, the payment is his at once and none of it lies;
+    // not told so, the whole of it lies, raw (exact-rules B1: "Apply XP when collected").
+    const need1 = sim.ctx.modules.cards.xpForNextLevel(state, sim.ctx);
+    const worths = middles === NONE ? [NONE] : [need0, need1].map((need) => middles * data.number('boss_payout_levels') * need);
+    const showers = middles === NONE || atOnce > NONE ? [NONE] : worths;
+    if (middles > NONE) {
+      out.met.middles += middles;
+      if (atOnce > NONE) out.met.atOnce += 1;
+      else out.met.showers += 1;
+      if (atOnce > NONE && !worths.some((worth) => atOnce === worth * gain)) out.fightPay.push(`tick ${tick}: ${atOnce} was gained of a middle boss's fight at a gain of ${gain}, and its payment is ${worths.join(' or ')}`);
+    } else if (atOnce > NONE && lasts === NONE) out.fightPay.push(`tick ${tick}: ${atOnce} was gained of a fight and no boss died`);
+
     // Experience: what lies and what was taken, against what lay.
     const xpRise = xpOn(state) + gemsSum - xp0;
     if (xpRise < NONE) out.xpLost.push(`tick ${tick}: ${xp0} lay, ${xpOn(state)} lie and ${gemsSum} were taken`);
     if (clearings === NONE) {
-      if (xpRise < fell.xp || xpRise > fell.xp + unseen.xp) out.xpMade.push(`tick ${tick}: ${xpRise} came to the ground and ${fell.xp} fell${unseen.xp > NONE ? `, with up to ${unseen.xp} more of bodies not seen` : ''}`);
-    } else if (xpRise - fell.xp > standing.xp) out.xpCleared.push(`tick ${tick}: ${xpRise - fell.xp} came of a clearing of bodies worth ${standing.xp}`);
-    // A gem is told raw and gained through his Experience gain (BALANCE-build.md l.126: "at spawn, then
-    // collection modifiers"; BALANCE.md l.370; src/sim/cards/index.ts, gainXp).
-    const gain = state.build.derived.xpMult;
+      if (!showers.some((shower) => xpRise >= fell.xp + shower && xpRise <= fell.xp + shower + unseen.xp)) {
+        out.xpMade.push(`tick ${tick}: ${xpRise} came to the ground and ${fell.xp} fell${unseen.xp > NONE ? `, with up to ${unseen.xp} more of bodies not seen` : ''}${middles > NONE ? `, with a middle boss's payment of ${showers.join(' or ')} to lie` : ''}`);
+        if (middles > NONE) out.fightPay.push(`tick ${tick}: ${xpRise - fell.xp} came to the ground beside the bodies' gems and ${atOnce} was gained at once; the payment is ${worths.join(' or ')}`);
+      }
+    } else if (!showers.some((shower) => xpRise - fell.xp - shower <= standing.xp)) out.xpCleared.push(`tick ${tick}: ${xpRise - fell.xp} came of a clearing of bodies worth ${standing.xp}`);
     if (gemsTold.length !== xpGained.length || gemsTold.some((amount, i) => amount * gain !== xpGained[i])) out.unpaired.push(`tick ${tick}: gems told ${gemsTold.join(',')} and experience gained ${xpGained.join(',')} at a gain of ${gain}`);
 
     // Gold: the purse against what the tick told, and the ground as the experience's.
@@ -407,6 +456,13 @@ describe('the ground\'s ledger on the real loop (BALANCE-build.md l.126, l.127, 
       const r = rideOf(who, seed);
       expect(r.ended).toEqual([{ tick: r.end?.tick, bankedGold: r.receipt?.total, route: r.route }]);
       expect(r.end?.bankedGold).toBe(r.receipt?.total);
+    });
+
+    it('(13) a middle boss\'s fight pays once (BALANCE.md l.365 to l.373): boss_payout_levels of what he needs for his next level, gained at once by his Experience gain or laid whole on the ground as gems, never both and never neither; no fight pays where no boss died; the kept knight meets each middle boss of the level', () => {
+      const r = rideOf(who, seed);
+      expect(r.fightPay, shown(r.fightPay)).toEqual([]);
+      expect(r.met.showers + r.met.atOnce).toBe(r.met.middles);
+      if (who === 'kept') expect(r.met.middles).toBe(level.fights.filter((fight) => !fight.last).length);
     });
   });
 });
