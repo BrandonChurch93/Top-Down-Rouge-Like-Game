@@ -1,5 +1,34 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 9:48 AM MT, Dec 12: picks 1300 to 1314; fourteen lots in, eleven out; two cure lots handed in; rev 311's store chain running
+
+No rev in this entry: rev 311 of `work/OWED.md` is NOT DONE (its store chain runs as I write; the page is not made). The whole npm test NOT RUN. Free 10,770 MB (MEASURED). Every count of a lot below is STATED by the seat named; I rode nothing.
+
+LOTS IN since 9:25 AM (each saved whole, a digest line each in my ledger; all for rev 312): ABE (floor reader 3: O3305 SEEN STILL on main, sideways phone: the app's arrow lies on the Captain's own figure for 0.15 s each way; whether a fault is the lead's); ABF (floor reader 7, with one correction: O71 stays BUILT under the eighth, lendable NO); ABL (floor reader 5: O2762's red 2a6ea387 is RED OVER MAIN, 4 failed of 13 twice; O3306 and O3291 by read); AAX (floor reader 1: new save, Level 1, the Defeat in four windows, 130 stills: SEEN STILL O755, O962, O796, O486, O1930, O3309, O3331, O2440); ABA (floor reader 8: seven files green on main for O3073, O2703, O1785, O196, O2778; three NOT RUN for the tree); ABK (floor reader 4: 62 rows: BUILT 38, lendable 0; of 56 compares 12 under main); ABP's first step (floor reader 5: 484 files under tests/ name an open row, 246 distinct open rows; 363 unridden); ABJ (floor reader 10: O3331, O827, O3345, O3351 as stated; O3220 green 16 of 16 on ca0f2639; owed.test.ts green on plain main); ABO (floor reader 3: O2941's cause on main by read, the page not reached; O73 not begun on main; O2902 SEEN STILL at Text 150, 6 px and 8 px, the judge's mark 2 px).
+
+HAND-INS that came to me, none under main, none ridden by me: O3038 4ca5118d (the Land 8 builder; a cure lot), O3248 f8b90ab3 (the scaffold builder; a cure lot, one commit more to come), O3344 102b0eca (the data's builder; MOVES `src/data/MANIFEST.json`), O3357's owed test 8c61eee3 (the bosses' roles' builder), rf107 4cc0b8de (the rider's field builder; tests alone), a further piece of O2740 13fb25c3 NOT PUSHED (the effects' painter).
+
+PICKS, each with its reason (the plan line of each: the lead's pm273 (6) "DEAL NOW, and by HIGH mail", pm303 "no seat stands idle while rows stand open", RULE 24 (1)):
+- 1300 LOT ABK, floor reader 4: the last 35 rows of the app's builder on nothing that stood in no lot, then the 27 of the enemies' builder. Reason: a row is lent only where its owner holds no line on it (pm288).
+- 1301 the scaffold builder: his own red for O3248 first, then the cure in `src/ui/binders/resume_panel.ts` alone. Reason: the failing test first, inside the lent files alone (pm288).
+- 1302 LOT ABL, floor reader 5: O2762's red laid over main; O3306 and O3291 read on main by line. Reason: a lent row needs RED OVER MAIN before a cure is dealt.
+- 1303 the scaffold builder, behind O3248: cure lots O3242 then O3226, both RED OVER MAIN by floor reader 5. He reads: O3242's cure lies in `src/app/core.ts`, O3226's in `src/ui/binders/level_up.ts`, both files of the app's builder's term, read first at 0f5cbebb.
+- 1304 cure lot O3201, the Land 8 builder, behind O3038 (floor reader 7's red f0f496d9, RED OVER MAIN 12 of 20 by floor reader 3).
+- 1305 LOT ABM, floor reader 7: failing tests first for O3186 and O2694. His seat may not write the store; the prober rules: drafts attached, a roomy seat rides and pushes on the prober's lines.
+- 1306 LOT ABN, floor reader 6: floor reader 7's reds over main for O351, O3081, O3063, O2946, O2835, O2941, O2902.
+- 1307 LOT ABO, floor reader 3: O2941, O2902, O73: the line on main, the built page, whether a test is possible. In.
+- 1308 LOT ABP, floor reader 5: the tests of main that name an open row; the count first, at most 40 rides. Reason: pm273, a close on a line NOT RUN stays open; a run over 50 is named to the lead first.
+- 1309 LOT ABQ, floor reader 1: O3306 by a ride of the address, O3305 on the upright phone, O1457 at the sample mapper's steps, O3291.
+- 1310 LOT ABR, floor reader 8: the close sheet of rev 312 (O3073, O2703, O1785, O196, O2778, O627, O2729, O2531, O2651, O2432, O2454).
+- 1311 LOT ABS, floor reader 4: a reading of how each of the 363 unridden files names its open rows.
+- 1312 WITHDRAWN at 9:42 AM: O2902's page check as a fifth item of LOT ABQ; by the prober's word of 9:41 AM it rode with floor reader 3. Floor reader 1 had begun nothing.
+- 1313 LOT ABT, floor reader 10: second-seat rides of the heads handed in since 9:25 AM.
+- 1314 the data's builder, out of rows: (1) a row of his own, O3364, reserved for rev 312, from his find (the Ember Wyrm's collar chains, a second name under B429; `game-plan/sound/coverage.tsv` l.1697); the ledger and the store read under three words, no row holds it; (2) 400f863a is the bosses' builder's hand-in head of O3351 (STATED by him; the branch stands on it by ls-remote of 9:19 AM, MEASURED); whether it is the head of the lead's pb90 (4) is UNKNOWN to me, he asks its owner in one line; (3) his 41 rides on main he rides himself.
+
+REV 311, where it stands: head, bodies, new rows O3355 to O3363 and the round's row are written; ten closes (seven by the lead's pm312 (1) and pm313 (2), three by my pick 1297 under his pm268 (1)); the mark of the first ten minutes set on 20, fallen from 14, gone with a close on 7, 91 after. A fault found and set right in the store's making: one segment of floor reader 8's sheet of 6:21 AM (row O2109) held the row's number alone; its body is now the sheet's own next line.
+
+NOT DONE: rev 311's page, push and hand-in; the reopening of O407; the ground rewritten on O1597, O1280, O1401; the owner named for O2673's cure; the next lot of floor reader 3, who asks three rows that wait on nothing.
+
 ## 9:25 AM MT, Dec 12: picks 1285 to 1299; twelve lots in, eleven out; six rows lent by the app's builder; rev 311's ten closes picked
 
 No rev in this entry: rev 311 of `work/OWED.md` is NOT DONE (the mails are frozen at 9:08 AM; the head of the store is made, the bodies and the page are not). The whole npm test NOT RUN. Free 10,781 MB (MEASURED). Every count of a lot below is STATED by the seat named; I rode nothing.
