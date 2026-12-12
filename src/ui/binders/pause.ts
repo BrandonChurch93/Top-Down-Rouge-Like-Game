@@ -132,7 +132,11 @@ function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile
     for (const k of kids(row)) {
       // The pattern's room is taken as what its own words need: a room the file left over its sample's words closes too.
       if ((/ name$/.test(k.name) || / partner$/.test(k.name)) && k.box !== undefined && needOf(k, file) !== null) composed.set(k, { lines: k.lines ?? [k].length, height: k.box[ROW_TALL]! });
-      if (/ name$/.test(k.name)) setText(k, nameOf(slot.item));
+      // THE NAME IS THE SHOWN THING'S (row O3236; game-plan/LEAD-RULINGS.md LR498 (2): "A final form's row reads
+      // its name, then `Evolved` ... or `Fused`"): an evolved weapon keeps its base weapon's id in its slot and
+      // tells the form (src/sim/weapons/recipes.ts `makeRecipe`), so its name is asked of the same id as its
+      // picture above (`shownItem`: the final form's); a fusion's slot holds the fusion's own id.
+      if (/ name$/.test(k.name)) setText(k, nameOf(shownItem(slot)));
       else if (k.text_key === 'run.pause.item_rank') {
         if (slot.form === 'evolved') { k.text_key = 'run.pause.item_evolved'; delete k.vars; }
         else if (slot.form === 'fusion') { k.text_key = 'run.pause.item_fused'; delete k.vars; }
