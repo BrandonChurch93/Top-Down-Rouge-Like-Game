@@ -566,7 +566,7 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
   interface Cell { readonly lines: Line[]; readonly alpha: number; readonly of: readonly CutShape[]; readonly name: string }
   type Under = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number; p0: number | undefined; p1: number | undefined };
   /** The line laid with a box at the step `at` of the piece: what came through the sink given, what came under the cut, and the piece's ends as edge-ends.ts says them. */
-  const laid = (at: number, steps: number, side: readonly CutShape[] | 'none' = SIDE, half = 0.3) => {
+  const laid = (at: number, steps: number, side: readonly CutShape[] | 'none' = SIDE, half = 0.3, scene: { band: readonly Laid[]; lay: (whole: boolean) => readonly CutShape[] } | null = null) => {
     const calls: Call[] = [];
     const below: Under[] = [];
     const sink = { add: (...words: unknown[]) => { calls.push(words as unknown as Call); }, picture: () => undefined } as unknown as WorldSink;
@@ -576,6 +576,7 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
       under,
       of: (_l, whole) => {
         asked.push(whole);
+        if (scene) return scene.lay(whole);
         // 'none': at a strength less than whole the cut lays other runs (its first sector ends a step sooner).
         if (!whole && side === 'none') return [sector(0, M0 - 1), chord(M0 - 1, M0, 0.19), ...SIDE, S2];
         return [S1, ...(whole ? WHOLE : side as readonly CutShape[]), S2];
@@ -583,44 +584,60 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
     };
     const m = way(at);
     const box: LaidBox = { x0: CX + MID * Math.cos(m) - half, y0: CY + MID * Math.sin(m) - half, x1: CX + MID * Math.cos(m) + half, y1: CY + MID * Math.sin(m) + half };
-    const ok = fadedLine(sink, BAND, [{ colour: COLOUR, laid: BAND }], { boxes: [box], length: LENGTH, pad: PAD, lap: LAP, steps }, ground);
+    const band = scene ? scene.band : BAND;
+    const ok = fadedLine(sink, band, [{ colour: COLOUR, laid: band }], { boxes: [box], length: LENGTH, pad: PAD, lap: LAP, steps }, ground);
     expect(ok).toBe(true);
-    const ends = edgeEnds([pieceOf('sector', CX, CY, R, R, ROT, HALF, SHARE)!], [box], LENGTH, PAD)[0]!;
+    const ends = edgeEnds([band[0]!.piece!], [box], LENGTH, PAD)[0]!;
     return { calls, below, ends, asked };
   };
-  /** The cells the file's words give for the slices the cut meets: the whole stretches' parts there and the fades' flat steps. */
-  const cellsOf = (ends: ReturnType<typeof laid>['ends'], steps: number, side: readonly CutShape[]): Cell[] => {
+  /**
+   * The cells the file's words give for the slices the cut meets (from the step `met[0]` to `met[1]`): the whole
+   * stretches' parts there and the fades' flat steps. `ring`: the piece is a whole ring of 96 steps (edge-ends.ts
+   * says its ways from the way 0 of the plane, and the stretch across that seam is one).
+   */
+  const cellsOf = (ends: ReturnType<typeof laid>['ends'], steps: number, side: readonly CutShape[], met: readonly [number, number] = [M0, M1], ring = false, whole: readonly CutShape[] = WHOLE): Cell[] => {
     const cells: Cell[] = [];
-    const len = 32 * STEP * MID;
+    const count = ring ? 96 : 32;
+    const first = ring ? -FROM / STEP : 0;
+    const toSteps = (w: number): number => first + w / MID / STEP;
     // The whole stretches: what the cut spans leave of the piece.
-    let from = 0;
+    let from = first;
     const left: [number, number][] = [];
     for (const [a, b] of ends.cut) {
-      if (a > from) left.push([from, a]);
-      from = b;
+      if (toSteps(a) > from) left.push([from, toSteps(a)]);
+      from = toSteps(b);
     }
-    if (len > from) left.push([from, len]);
+    if (first + count > from) left.push([from, first + count]);
+    if (ring && left.length > 1 && left[0]![0] === first && left[left.length - 1]![1] === first + count) {
+      const head = left.shift()!;
+      left[left.length - 1]![1] = count + head[1];
+    }
+    const turns = ring ? [-96, 0, 96] : [0];
     for (const [a, b] of left) {
-      const lo = Math.max(a / MID / STEP, M0);
-      const hi = Math.min(b / MID / STEP, M1);
-      if (!(hi > lo)) continue;
-      // A lap more at an end where the line goes on beside it: a sector of the ground's, or a fade's strong end; none at an end of the piece.
-      const o0 = lo > 0 ? LAP : 0;
-      const o1 = hi < 32 ? LAP : 0;
-      cells.push({ lines: wedge(way(lo), way(hi), o0, o1), alpha: 1, of: WHOLE, name: `whole from ${lo} to ${hi}` });
+      for (const turn of turns) {
+        const lo = Math.max(a, met[0] + turn);
+        const hi = Math.min(b, met[1] + turn);
+        if (!(hi > lo)) continue;
+        // A lap more at an end where the line goes on beside it: a sector of the ground's, or a fade's strong end; none at an end of the piece.
+        const o0 = ring || lo > 0 ? LAP : 0;
+        const o1 = ring || hi < 32 ? LAP : 0;
+        cells.push({ lines: wedge(way(lo), way(hi), o0, o1), alpha: 1, of: whole, name: `whole from ${lo} to ${hi}` });
+      }
     }
     for (const r of ends.ramps) {
-      const a0 = r.from / MID / STEP;
-      const a1 = r.to / MID / STEP;
-      const lo = Math.max(a0, M0);
-      const hi = Math.min(a1, M1);
-      if (!(hi > lo)) continue;
-      const n = Math.max(1, Math.round((steps * (hi - lo)) / (a1 - a0)), Math.ceil(hi - lo - 1e-9));
-      for (let q = 0; q < n; q++) {
-        const a = lo + ((hi - lo) * q) / n;
-        const b = lo + ((hi - lo) * (q + 1)) / n;
-        const alpha = r.at + ((r.end - r.at) * ((a + b) / 2 - a0)) / (a1 - a0);
-        cells.push({ lines: wedge(way(a), way(b), 0, 0), alpha, of: side, name: `step ${q + 1} of ${n} of the fade from ${a0} to ${a1}` });
+      const a0 = toSteps(r.from);
+      const a1 = toSteps(r.to);
+      for (const turn of turns) {
+        const lo = Math.max(a0, met[0] + turn);
+        const hi = Math.min(a1, met[1] + turn);
+        if (!(hi > lo)) continue;
+        const n = Math.max(1, Math.round((steps * (hi - lo)) / (a1 - a0)), Math.ceil(hi - lo - 1e-9));
+        for (let q = 0; q < n; q++) {
+          const a = lo + ((hi - lo) * q) / n;
+          const b = lo + ((hi - lo) * (q + 1)) / n;
+          const alpha = r.at + ((r.end - r.at) * ((a + b) / 2 - a0)) / (a1 - a0);
+          cells.push({ lines: wedge(way(a), way(b), 0, 0), alpha, of: side, name: `step ${q + 1} of ${n} of the fade from ${a0} to ${a1}` });
+        }
       }
     }
     return cells;
@@ -718,6 +735,75 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
       asCells(on, cells);
     });
   }
+
+  describe('row 7: the met slices at an end of the piece, and on a whole ring across the cut\'s own seam', () => {
+    // groundRuns: "The runs of the ground's lay of a round piece, in their order round it (hole.ts, `round`: the
+    // piece is walked one way round; a whole ring from a slice the cutter meets)"; "A whole ring: what was laid
+    // before its first sector lies in the run that ends at it, the last of all."
+    it('the met slices at the piece\'s first end: the whole part there is a lap wider at the fade\'s strong end alone, not at the piece\'s own end', () => {
+      const whole = Array.from({ length: 4 }, (_, j) => chord(j * 1.5, (j + 1) * 1.5, 0.2));
+      const less = [chord(0, 3, 0.19), chord(3, 6, 0.19)];
+      const rest = sector(6, 32);
+      const { calls, below, ends } = laid(3.4, 3, SIDE, 0.3, { band: BAND, lay: (w) => [...(w ? whole : less), rest] });
+      // The scene, checked: a whole stretch is left at the first end, and the fade beyond the box ends on the met slices.
+      expect(ends.cut).toHaveLength(1);
+      expect(ends.cut[0]![0] / MID / STEP).toBeGreaterThan(0.5);
+      expect(ends.cut[0]![1] / MID / STEP).toBeLessThan(5.9);
+      expect(calls).toEqual([]);
+      expect(below.filter((c) => c.shape === 'sector')).toEqual([asCame(rest)]);
+      const cells = cellsOf(ends, 3, less, [0, 6], false, whole);
+      expect(cells.filter((c) => c.alpha === 1)).toHaveLength(2);
+      asCells(below, cells);
+    });
+
+    it('the met slices at the piece\'s last end: the same, the other way round', () => {
+      const whole = Array.from({ length: 4 }, (_, j) => chord(26 + j * 1.5, 26 + (j + 1) * 1.5, 0.2));
+      const less = [chord(26, 29, 0.19), chord(29, 32, 0.19)];
+      const head = sector(0, 26);
+      const { calls, below, ends } = laid(28.6, 3, SIDE, 0.3, { band: BAND, lay: (w) => [head, ...(w ? whole : less)] });
+      expect(ends.cut).toHaveLength(1);
+      expect(ends.cut[0]![0] / MID / STEP).toBeGreaterThan(26.1);
+      expect(ends.cut[0]![1] / MID / STEP).toBeLessThan(31.5);
+      expect(calls).toEqual([]);
+      expect(below.filter((c) => c.shape === 'sector')).toEqual([asCame(head)]);
+      const cells = cellsOf(ends, 3, less, [26, 32], false, whole);
+      expect(cells.filter((c) => c.alpha === 1)).toHaveLength(2);
+      asCells(below, cells);
+    });
+
+    // A WHOLE RING about the same middle, its corners counted from the same way: 96 steps round. The ground lays it
+    // from a slice the cut meets: two straight pieces over the steps 0 to 3, a sector from 3 to 40, one from 40 to
+    // 90, two straight pieces from 90 to 96. So its last run goes from 90 across the seam to 99 (the step 3 again).
+    const RING = recorded((lay) => lay('annulus', CX, CY, R, R, FROM, SHARE));
+    const ringLay = (w: boolean): CutShape[] => (w
+      ? [chord(0, 1.5, 0.2), chord(1.5, 3, 0.2), sector(3, 40), sector(40, 90), chord(90, 93, 0.2), chord(93, 96, 0.2)]
+      : [chord(0, 3, 0.19), sector(3, 40), sector(40, 90), chord(90, 96, 0.19)]);
+    for (const at of [95, 97.2, 92]) {
+      it(`a whole ring, a box at the step ${at}: the run across the seam is one run of met slices, its pieces before the first sector and after the last together`, () => {
+        const { calls, below, ends } = laid(at, 3, SIDE, 0.3, { band: RING, lay: ringLay });
+        expect(ends.cut).toHaveLength(1);
+        const cells = cellsOf(ends, 3, ringLay(false).filter((q) => q.shape === 'box'), [90, 99], true, ringLay(true).filter((q) => q.shape === 'box'));
+        // The scene, checked: a whole part of the met slices is left at one side at the least.
+        expect(cells.some((c) => c.alpha === 1)).toBe(true);
+        const lo = way(90) - 0.01;
+        const hi = way(99) + 0.01;
+        const turned = (c: Under): number => {
+          const a = Math.atan2(c.y - CY, c.x - CX);
+          return a < way(50) ? a + Math.PI * 2 : a;
+        };
+        // The straight shapes on the met slices (a fade that runs out of them lies on a sector's own side beyond, through the sink given or under it).
+        const on = below.filter((c) => c.shape !== 'sector' && turned(c) > lo && turned(c) < hi && !(c.shape === 'box' && Math.abs(Math.cos(c.rot - Math.PI / 2 - turned(c))) < 1 - 1e-7 && (turned(c) < way(90) || turned(c) > way(99))));
+        asCells(on, cells);
+        // A sector of the ground's that the stretch holds whole: as it came (a fade reaches into one of the two at the most: the other one).
+        const sectors = below.filter((c) => c.shape === 'sector');
+        expect(sectors).toContainEqual(asCame(at < 93 ? sector(3, 40) : sector(40, 90)));
+        if (at === 95) {
+          expect(sectors).toEqual([asCame(sector(3, 40)), asCame(sector(40, 90))]);
+          expect(calls).toEqual([]);
+        }
+      });
+    }
+  });
 
   describe('row 6: two strokes on such a ring, the earlier one inside its bare part where the later one does not lie whole', () => {
     // THE FILE'S HEAD: "AN EARLIER STROKE LIES WHOLE ONLY WHERE EVERY LATER STROKE LIES WHOLE (`wholeAbove`): the
