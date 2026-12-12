@@ -3,6 +3,51 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CC: ROW O94, THE FIGURES UNDER SIX_RIDES=1 (addendum 007, rule 9), ON THE CUT'S RULES (Dec 12, 2026, 3:51 AM MT)
+
+The keeper's O94 of 12:24 AM MT Dec 12: "FREE NOW: the figures under SIX_RIDES=1, a command you can run. FREED
+BY: the boss' six rides of addendum 007's rule 9 read BUILT; row O2005." Taken by my own pick (RULE 24) while
+the campaign waits on the lead's word for row O3326 (his rb34 of 3:37 AM: the campaign of land 3 is not ridden
+anew before it; chain7, begun 3:17 AM, was ended by pid at 3:38 AM at LA3.3).
+
+THE COMMAND, MEASURED, alone on the seat (0 other node alive), in /tmp/t85/cut at 5403845b (agent/riders-haunch:
+the cut 13e37adf and my two commits, which touch bots/ and tests/bots alone; the file reaches neither: it rides
+the bed's riders of tests/sim/integration/bed.ts, not bots/policy.ts): `SIX_RIDES=1 npx vitest run
+tests/sim/boss/six-rides.test.ts`, 3:39:20 to 3:50:37 AM MT, exit 0, 1 file, 35 passed of 35; 30 lines READING.
+NOT MEASURED: the same on main e6621f0f (not laid on my seat now) or on any other tree.
+
+THE SIX RIDES (the bed's seeds 20261202 and 20261203; the kiter, far, straight), as the file prints:
+
+| The rules | Giant killed | Its health last seen, of 1760 | Seconds in a pocket in its fight | The longest still, s | The giant's own hits | of them in a pocket | Rings that slid |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| rule 1 alone | 0 of 6 | 354, 1573, 1548, 281, 1330, 1570 | 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 | 0.0, 0.5, 0.5, 0.4, 1.6, 26.3 | 1, 0, 0, 7, 0, 9 | 0, 0, 0, 0, 0, 0 | 0 |
+| rules 1 and 2 | 0 of 6 | 354, 1573, 1548, 281, 1330, 1570 | 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 | 0.0, 0.5, 0.5, 0.4, 1.6, 26.3 | 1, 0, 0, 7, 0, 9 | 0, 0, 0, 0, 0, 0 | 0 |
+
+The six are the same rides under both states to the hash (250aaadf5c25c89b, 0a24b349ee796ed4, 55f30e0a19982c93,
+550d10eb4530c8b3, 87dc55f1dec06976, a6c9a3abfb01e5aa): on neither seed does a prop make a pocket at the giant's
+lock (rule 2's spot 0.00 L off the knight), so they say nothing of rule 2, as the file's own head foretells.
+All six end by the knight's death in the giant's fight (ticks 31661, 23797, 22566, 26117, 23944, 19846).
+
+SIX MORE, WHERE RULE 2 SLIDES THE GIANT'S RING (the file's own second set: seeds 20261206 and 20261209, rule
+2's spot 0.37 L and 1.09 L off the knight):
+
+| The rules | Giant killed | Its health last seen, of 1760 | Seconds in a pocket in its fight | The longest still, s | The giant's own hits | of them in a pocket | Rings that slid | How the rides ended |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| rule 1 alone | 0 of 6 | 1482, 1760, 1760, 1208, 1759, 1760 | 58.0, 1.9, 0.0, 0.0, 11.2, 0.0 | 0.0, 1.6, 22.8, 0.5, 1.6, 22.9 | 1, 0, 8, 5, 1, 8 | 0, 0, 0, 0, 1, 0 | 0 | the bed's cap, death, death, the bed's cap, death, death |
+| rules 1 and 2 | 0 of 6 | 1517, 1760, 1760, 1208, 1760, 1760 | 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 | 0.9, 0.0, 0.0, 0.0, 0.0, 0.0 | 3, 0, 1, 0, 0, 0 | 0, 0, 0, 0, 0, 0 | 6 | death, death, death, the bed's cap, death, death |
+
+WHAT THEY SAY, whichever way: where rule 2 has a ring to slide, the seconds shut in a pocket fall from 58.0,
+1.9 and 11.2 s (three of six rides under rule 1 alone) to 0.0 in all six, and the one hit of the giant taken in
+a pocket to none. THE GIANT IS KILLED IN NO RIDE of the twelve under either state: these are the bed's riders
+(a kiter and two who keep away), with no upgrade, and the file's own head says the count "says nothing of how
+long a player fights the first giant". The riders' own figure of that stands as it stood (this file, O94 on
+t36: 18 of 20 by the no-upgrades test rider, 20 of 20 by the all-upgrades one, an older tree). The addendum's
+own fact (36.5 s and 95 s shut in, "until his weapons killed the giant") is not met in kind on this tree: the
+longest shut in is 58.0 s, in a ride that ran to the bed's cap with the giant at 1482 of 1760.
+
+The log stands in /tmp/t89/run/six.txt on my seat (scratch). Nothing committed but this report. Free disk
+1,858 MB, free memory about 6,000 MB.
+
 ## RIDERS-CB: ROW O3326, THE RIDER AND A HAUNCH THE RULES LEAVE LYING (the lead's rb33), AND THE CAMPAIGN STOPPED FOR IT (Dec 12, 2026, 3:11 AM MT)
 
 ### 1. The order and the head
