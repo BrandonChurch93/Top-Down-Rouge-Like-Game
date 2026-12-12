@@ -224,7 +224,7 @@ def main():
         os.remove(at(f'{PROOF}/{name}'))
         raise SystemExit(f'the sheet is {size} bytes, over the most of {PICK["most"]}')
     record = {'note': f'MADE BY {PART}/tell-now.py of the cuts of tell-now.mjs (scratch, never committed).', 'status': STATUS, 'quality': PICK['quality'],
-              'replay': ride['replay'], 'base': ride['base'], 'browser': ride['browser'], 'drawing': ride['drawing'], 'key': key,
+              'replay': ride['replay'], 'rides': ride['rides'], 'base': ride['base'], 'browser': ride['browser'], 'drawing': ride['drawing'], 'key': key,
               'sight': {'forward_L': POINTS['sight_forward_L'], 'up_L': POINTS['sight_up_L'], 'from': f'{PART}/release.json', 'squareL': PICK['nearL']},
               'boxL': PICK['boxL'], 'proved': told,
               'sheet': {'file': f'{PROOF}/{name}', 'bytes': size, 'sha256': hashlib.sha256(open(at(f'{PROOF}/{name}'), 'rb').read()).hexdigest()}}

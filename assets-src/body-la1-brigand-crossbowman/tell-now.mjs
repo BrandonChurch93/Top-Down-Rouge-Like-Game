@@ -10,6 +10,7 @@
 // `--part` (Dec 11, 2026, for the tougher form): the picks (tell-now.json) and the measured points (release.json) are
 // read from assets-src/<that folder>/, and the scratch goes into out/work/crossbowman/tell-now-<that folder>/.
 // Without it the part is the regular's and every path is as it was.
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config } from '../../tools/lib.mjs';
@@ -25,6 +26,9 @@ const OUT = part === REGULAR ? 'out/work/crossbowman/tell-now' : `out/work/cross
 // shows him whole in every window). A window takes the first ride of the list in which the hold is found; a ride
 // played through without one is told in the window's `ridesWithoutSuchAHold`, and a window with none stops the driver.
 const rides = [].concat(pick.replay);
+// O3359 of work/OWED.md: a ride is held by its bytes as well as by its name (the rides are stored anew at a round's
+// cut, some under the name they had). Read here, before a step is played, and handed on in laid.json for the record.
+const ridesHeld = rides.map((file) => ({ file, sha256: createHash('sha256').update(readFileSync(at(file))).digest('hex') }));
 const release = JSON.parse(readFileSync(at(`assets-src/${part}/release.json`), 'utf8'));
 const releaseKey = `${release.part}/${release.release_key}`;
 
@@ -109,7 +113,7 @@ try {
     }
     if (!took) throw new Error(`${name}: the game laid no ${pick.key} whole on the picture that came to his shot within ${pick.limit} steps after ${pick.from} in any ride of the picks (${JSON.stringify(without)})`);
   }
-  writeFileSync(at(`${OUT}/laid.json`), `${JSON.stringify({ note: 'MADE BY assets-src/body-la1-brigand-crossbowman/tell-now.mjs: scratch, never committed.', browser: version, drawing, replay: rides.length === 1 ? rides[0] : rides, base: packBase, key: pick.key, windows }, null, 1)}\n`);
+  writeFileSync(at(`${OUT}/laid.json`), `${JSON.stringify({ note: 'MADE BY assets-src/body-la1-brigand-crossbowman/tell-now.mjs: scratch, never committed.', browser: version, drawing, replay: rides.length === 1 ? rides[0] : rides, rides: ridesHeld, base: packBase, key: pick.key, windows }, null, 1)}\n`);
 } catch (e) {
   console.error(String(e?.stack ?? e));
   failed = true;
