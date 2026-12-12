@@ -2,6 +2,36 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 9:31 PM MT (clock read): THE SEAT ON A PLATE THAT HOLDS A SECOND LINE UNDER ITS WORD (row O3220, the second screens' helper's first-ten-minutes row); head e41a8bbc7cd6eb6763df8e802eec5ac8fbff938f
+
+Asked by the second screens' helper at 8:21 PM: his twins `<moment>_longest_not_approved` of Main (645d1f080a62a3ce2855e832333cbceb00a87722) grow the plate for `menu.main.longest` as a second line, and my tests/ui/seat-moments.test.ts read 3 failed of 9 on them. The seat is mine (rule 24 (2)): the ruling and the cure are below.
+
+COMMITS over 1972c465f53683598303c3366a09d47fd8c54053, each red before its cure:
+- b672a564d31705b45b60f17bf2b27634089fd754 RED (1): tests/ui/seat-grown-plate.test.ts, 3 failed, 2 passed of 5.
+- f4e08370a36e842dd3d772d661279a415ec1cf8c RED (2), the ink clause: 4 failed, 2 passed of 6 on the carried tree (9 files of the sideways phone, the word's ink 10.7 to 71.4 px past the face's end).
+- 509570c0f4ea4fa561185f5b81b0fa5c3fc58b10 CURE (1): src/ui/seat.ts (`seatTall`, `seatIn` with `tall`, `GAP_YIELDS`), src/ui/paint.ts seat code (`wordRoom` and the lines' leads), tests/ui/seat-tall.ts, and the checks of seat-moments, seat-scrolled, seated-caps, seat.test.ts (8 clauses more), tests/ui/words-middle.mjs with one clause of words-middle.test.ts shown failing first (-25.2 px).
+- 5717b6f51edccc174dcd8b3e45d737712fe6fa53 RED (3): a list's window that leaves the second line out of sight: 1 failed, 6 passed of 7.
+- aa6f292e6f2d71a595e92c766545fca960f08902 RED (4): the same on the plate as carried, of a word and one line: 2 failed, 6 passed of 8.
+- e41a8bbc7cd6eb6763df8e802eec5ac8fbff938f CURE (2): src/ui/compose.ts (lent: `hid`), src/ui/paint.ts seat code, src/ui/strip-words.ts (lent: `capsOnPlates`), tests/ui/seat-tall.ts: 8 of 8.
+
+MEASURED on e41a8bbc (alone on the machine, niced):
+- my own tree: 23 files of the seat, the words and the lists (seat-moments, seat-scrolled, seated-caps, seat.test, seat-grown-plate, words-middle and its two neighbours, tests/lands/look/seat-after-studs, limits3, list-words-follow, stacked-words, moved-cut-word, hidden-plate-no-word, compose-cut-hair, dead-words, moved-ground, tests/ui/strip) 378 passed, 0 failed; tsc 0; skips check 0. The 59 lines seat-moments writes on main's tree are the same 59 as in whole run h25.
+- with the second helper's WHOLE src/ui/layouts/main_menu of 645d1f08 and his CARRY.json and MANIFEST.json laid beside (unlaid after, status 0): seat-moments 9 of 9; 5 files (with seat-scrolled, seated-caps, seat-grown-plate, seat-after-studs) 25 passed, 0 failed.
+- NOT RUN: a whole run, the build, the page check, stills in a browser. The whole run is owed on the head that lands (the lead, 3:50 PM).
+
+WHAT HIS TWINS SHOW (MEASURED by seat-moments on his files; STATED until his own tests hold them): on the sideways phone the gold plate's word is 611.9 px in a room of 602.6 to the upper rivet in its rows, and the gap after the rule (32.6) yields 9.3: 12 files; on second2 and disabled the room ends at the face's end in the word's own rows: 21 files; the line "Borderland Keep • Level 4" is held back by its own room's end in 6 files (iPad 850.0, 3.5 px; sideways phone 967.5, 3.9 px): his layout's room; 3 words on disabled plates at 98.7 percent by the seat, as on main, and no other; the least clear ground to a rivet 2.2 px.
+
+PICKS (rule 24 (1); each named to the keeper):
+- J77 (game-plan/LEAD-RULINGS.md, the window rule LR515; UI5-1's RESUME): the seat's lengths are read from the plate's height less the lines beyond the first, so the socket stands no larger on a grown plate than on the same plate without the line; socket and rule stand on the grown plate's middle; the rule is as tall as its share of the whole plate. Reason: a second line is more plate, not a larger button; every button of a column keeps one socket.
+- J78: where the room to the face's end in the word's rows does not hold the seated word at its size, the gap after the rule yields what lacks, up to half of itself (`GAP_YIELDS`, read by name). Reason: no word is set smaller (the second helper's rule for his twins) and no ink lies on a rivet.
+- J79: the seated word's own rows end the room of its plate's lines (a plate's picture is laid by its height, so on a grown plate the corners and rivets stand further in).
+- J80: a line the plate's room does not hold leads no other: the lines the room holds are set in its middle and go together.
+- J81: a line with a word laid by letters goes by letters, as the word.
+- J82: the checks of seat-moments read the grown plate by tests/ui/seat-tall.ts; its fourth clause is reworded; no tolerance widened.
+- J83 (by O2901's rule: a word stands a pixel higher for each pixel its list has moved): a part of the kit cut by a list's window carries the words of its own that the window leaves wholly out of sight (`hid`, never drawn), and the seat and the block of two words read them, so nothing leaps as the list moves. The hole it closes: `cannot_save_unreadable_longest_not_approved_sideways_phone_t150` is cut by its list at rest with the second line out of sight; the seat read it as a plate of one line and set the gold word at 85.5 percent.
+
+THE JOIN OF MAIN e6621f0fdf6f2c4562263d43346b18fddb1ead77 (K1's road of 9:00 PM): measured (one base d3fe094b, 429 over, 902 behind, six names clash), laid once and ABORTED at 9:30 PM, nothing pushed: the app builder's rule for his three names holds only on a line that carries 3a73378a, and mine does not. My pick, with him, K1 and the lead: main joins my line through the app builder's joined head.
+
 ## Dec 11, 2026, 8:20 PM MT (clock read; first stamped 8:22 PM before the clock was read, which said 8:20 PM): PIECE 26: ON A PLAYER'S OWN SAVE THE ACHIEVEMENTS READ 0 FOR A TASK NOT YET MOVED, NOT A DASH (O3257); head 25a5c0c4b703526b4d879c297ddb9dc28e10486b over piece 25's 2fc50d3e; WRITTEN BEFORE ITS WHOLE RUN, whose measures stand in the entry over this one when it is made
 
 BY WHOSE WORD. Rule 24 (1) and (6); the keeper's row O3257, floor reader 3's find (his red head 75229cbdc5e06af3a0cfbba647eb4011ee960b56, tests/app/achievements-unmoved-task-reads-nought.test.ts, 16 failed and 12 passed of 28): after a new save's first ride the Codex's Achievements read `– of 80`, `– of 9`, `– of 18` for every task the ride did not move, where the plan reads 0 (game-plan/GAME-PLAN-exact-rules.md I3, "When Codex opens, Achievements shows tasks and progress before the first achievement"; LEAD-RULINGS.md LR139, "Every count shown to the player reads `{done} of {count}`"; game-plan/SCREENS-menus.md, "Rider of Every Beast is 0 of 9 in A"). The Store and the Outfitter read the same record of the same account as 0: two pages of one game said two things of one task.
