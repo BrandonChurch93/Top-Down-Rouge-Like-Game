@@ -9,7 +9,7 @@ import { BANNER_FORM, roomedMoment } from '../../../src/ui/binders/g2/banner-roo
 import type { Banner } from '../../../src/ui/binders/g2/trouble';
 import { layStack } from '../../../src/ui/binders/g2/row-ink';
 import { turnStepDeg, turnedOn } from '../../../src/ui/binders/g2/turn';
-import { WON_FORMS } from '../../../src/ui/binders/results';
+import { RING_MOMENTS, WON_FORMS } from '../../../src/ui/binders/results';
 import type { Settled } from '../../../src/ui/binders/g2/settled';
 import { LANDS } from '../../../src/ui/binders/world_map';
 import { dataTableIds } from '../../../src/data/tables';
@@ -94,6 +94,13 @@ export const ROOMS = ['calm', ...ENDS].length;
 export const calmOf = (moment: string): string => roomOf(moment)?.calm ?? moment;
 /** The moment named `calm` as it is carried in the same room as `like`: under the same banner, or calm (the page's own way, `roomUnderBanner`'s sibling). */
 export const inRoomOf = (like: string, calm: string): string => { const room = roomOf(like); return room === null ? calm : roomedMoment(calm, room.trouble); };
+/**
+ * A DEFEAT INSIDE A RING, a boss's or a lord's (src/ui/binders/results.ts `RING_MOMENTS`; the keeper's row O1789),
+ * calm or in the room under the save's banner: the page binds each with the rows' form of its own room
+ * (src/app/game.ts, `sibling`), so a walk that binds the carried files gives a ring's file that form and no other
+ * file one.
+ */
+export const isRing = (moment: string): boolean => (Object.values(RING_MOMENTS) as string[]).includes(calmOf(moment));
 /**
  * WHAT A STRIP'S FORM IS BOUND WITH (src/ui/binders/results.ts `WON_FORMS`; the keeper's row O1789): a ride whose
  * settlement won as many things as the form has lines for. A form bound to a ride that won nothing is no state of

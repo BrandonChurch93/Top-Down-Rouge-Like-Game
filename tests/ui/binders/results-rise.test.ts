@@ -13,9 +13,8 @@ import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, G2_READS_FILES_MS, calmOf, inRoomOf } from './g2-kit';
+import { carried, G2_READS_FILES_MS, inRoomOf, isRing } from './g2-kit';
 
-const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 const [, Y] = [0, 1] as const;
 /** Less than this is the arithmetic's own. */
@@ -48,7 +47,7 @@ function ride(): { state: State; ui: Ui; all: Carried[] } {
 /** The file bound as the page binds it, the app's word of the coming given (`undefined`: the field is not there). */
 function bound(c: Carried, rise?: Rise | null): LayoutElement[] {
   const { state, ui, all } = ride();
-  const form = calmOf(c.moment) === RING ? all.find((o) => o.moment === inRoomOf(c.moment, ROWS_FORM) && o.family === c.family && o.size === c.size)?.file ?? null : null;
+  const form = isRing(c.moment) ? all.find((o) => o.moment === inRoomOf(c.moment, ROWS_FORM) && o.family === c.family && o.size === c.size)?.file ?? null : null;
   const elements = structuredClone(c.file.elements);
   const told = (rise === undefined ? ui : { ...ui, resultsRise: rise }) as Ui;
   bindResults(elements, { screen: c.screen, state: structuredClone(state), ui: told, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });

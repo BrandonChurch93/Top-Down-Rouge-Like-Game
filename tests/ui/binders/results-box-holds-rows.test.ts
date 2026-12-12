@@ -23,9 +23,8 @@ import { kids } from '../../../src/ui/bind';
 import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { widths } from '../../../src/ui/own-words';
-import { carried, G2_READS_FILES_MS, calmOf, inRoomOf } from './g2-kit';
+import { carried, G2_READS_FILES_MS, inRoomOf, isRing } from './g2-kit';
 
-const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 const [NONE, ONE] = [[].length, [null].length];
 const [Y, H] = [ONE, ONE + ONE + ONE];
@@ -84,7 +83,7 @@ describe('Victory and Defeat: the box of Damage by weapon holds its rows in a li
       const places = kids(laid.holder).filter(isRow).length;
       const under = footOf(laid.box) - footOf(laid.holder);
       files += ONE;
-      const form = calmOf(moment) === RING ? formOf(family, size, moment) : null;
+      const form = isRing(moment) ? formOf(family, size, moment) : null;
       for (const shown of new Set([ONE, ONE + ONE, Math.min(places, lines.length + ONE)])) {
         state.stats.damageByWeapon = Object.fromEntries([[weapon, DEALT + ONE], ...lines.slice(NONE, shown - ONE).map((line) => [mutationId(line), DEALT] as [string, number])]);
         const elements = structuredClone(file.elements);

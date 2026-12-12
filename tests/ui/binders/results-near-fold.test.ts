@@ -33,9 +33,8 @@ import { widths } from '../../../src/ui/own-words';
 import { ITEMS } from '../../../src/ui/binders/store';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, composedOf, G2_READS_FILES_MS, calmOf, inRoomOf, overOf, wonOf } from './g2-kit';
+import { carried, composedOf, G2_READS_FILES_MS, calmOf, inRoomOf, overOf, wonOf, isRing } from './g2-kit';
 
-const RING = 'defeat_boss_ring';
 /** The moments of a weapon revealed, by the ending of their names (victory_weapon_revealed, defeat_weapon_revealed). */
 const REVEALED = /weapon_revealed$/;
 /** The line of a weapon revealed, by its key (game-plan/GAME-PLAN-text.md). */
@@ -139,7 +138,7 @@ function boundAll(): Bound[] {
     own.stats.damageByWeapon = Object.fromEntries(IDS.slice(0, most).map((id, i) => [id, (most - i) * HELD_S]));
     own.build.weapons = IDS.slice(0, most).map((id) => ({ ...structuredClone(slot), item: id, since: end.tick - HELD_S * stepHz() }));
     const elements = structuredClone(c.file.elements);
-    const form = calmOf(c.moment) === RING ? formOf(c.family, c.size, c.moment) : null;
+    const form = isRing(c.moment) ? formOf(c.family, c.size, c.moment) : null;
     // A file of a weapon revealed is bound to a ride that revealed one the Store sells, as the page asks for it
     // (src/ui/flow.ts): both lines of the things won stand, the name and the price.
     // A form of the strip is bound to a ride that won as many things as it has lines for, as the page lays it

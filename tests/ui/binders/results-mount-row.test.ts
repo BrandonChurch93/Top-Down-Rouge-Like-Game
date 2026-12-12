@@ -20,9 +20,8 @@ import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { needOf, over, widestPiece, widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
-import { carried, G2_READS_FILES_MS, calmOf, inRoomOf } from './g2-kit';
+import { carried, G2_READS_FILES_MS, inRoomOf, isRing } from './g2-kit';
 
-const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 const MOUNT = 'run.result.damage_mount';
 const [W, H] = [2, 3] as const;
@@ -57,7 +56,7 @@ describe('Victory and Defeat: the mount\'s row says that it is the mount\'s', ()
       const places = rowsOf(file.elements).length;
       if (places < 2) continue;
       files += 1;
-      const form = calmOf(moment) === RING ? formOf(family, size, moment) : null;
+      const form = isRing(moment) ? formOf(family, size, moment) : null;
       for (let from = 0; from < lines.length; from += places - 1) {
         const some = lines.slice(from, from + places - 1);
         state.stats.damageByWeapon = Object.fromEntries([[weapon, DEALT + 1], ...some.map((line) => [mutationId(line), DEALT] as [string, number])]);

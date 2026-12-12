@@ -1,11 +1,11 @@
 // The binder of Victory and Defeat: every line of the results (work/PHASE-1-MAP.md 1.9). See src/ui/bind.ts for a binder's shape.
 import type { State } from '../../sim/contract/index';
 import { stepHz, ticksOf } from '../../sim/contract/ticks';
-import { bossTimesS, dataTableIds, levels, nameInSentence } from '../../data/index';
+import { bossTimesS, dataTableIds, levels, lordGateShare, nameInSentence, views } from '../../data/index';
 import rules from '../../data/ui/rules.json';
 import styles from '../../data/ui/styles.json';
 import { receiptOf } from '../../sim/field/index';
-import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars, share } from '../bind';
+import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, share } from '../bind';
 import type { Binder } from '../bind';
 import { FADE_OF } from '../compose';
 import type { RunUi } from '../flow';
@@ -15,6 +15,8 @@ import { LINE_HEIGHT, growOwnWords, needOf, over, panesOf, widestPiece, wordWidt
 import { layPlainRule, layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { hasWords as hasKey, nameOf, words } from '../words';
+import { phasesOf } from './boss_bar';
+import { fightOf } from './boss_warning';
 import { LAST_ROW_SHOWS } from './chest';
 import { layLines, topIn } from './g2/row-lines';
 import { settledOf } from './g2/settled';
@@ -489,6 +491,11 @@ const BOX_PARTS = [/^gold box /, /^strip GOLD$/, /^gold lines$/, /^total gold: /
  * damage moved right by it, its grounds that span the row (the lit line, the hairline) as wide; the rule stays.
  * The panel, the stats and the buttons stand as the ring's file has them (the file's proposal: "no loss may
  * move a button"). A file whose parts do not stand as the form's stays as composed.
+ * A LORD'S RING (row O1789): the planning's files of it are composed on a sample of six weapons, their two boxes
+ * of the boss's ring's one width, and their rows hold a picture and a damage a second of their own. The ruling
+ * names "the ring's two boxes" and the fault is the same (six weapons of the data, a name a line more, the list
+ * scrolling at Text 100 in the computer's window), so they take the form's widths as the boss's do; a row's
+ * damage a second moves right with its damage.
  */
 function boxesOfTheForm(elements: LayoutElement[], rows: LayoutElement[], like: LayoutFile): void {
   const [first, formFirst] = [rows[0], [...each(like.elements)].find(isRow)];
@@ -518,7 +525,7 @@ function boxesOfTheForm(elements: LayoutElement[], rows: LayoutElement[], like: 
     row.box = [row.box[X]!, row.box[Y]!, was + more, row.box[H]!];
     for (const k of kids(row)) {
       if (k.box === undefined || isRule(k)) continue;
-      if (isDamage(k)) k.box = [k.box[X]! + more, k.box[Y]!, k.box[W]!, k.box[H]!];
+      if (isDamage(k) || isRate(k)) k.box = [k.box[X]! + more, k.box[Y]!, k.box[W]!, k.box[H]!];
       else if (isName(k) || was - (k.box[X]! + k.box[W]!) <= k.box[X]! + HAIR) k.box = [k.box[X]!, k.box[Y]!, k.box[W]! + more, k.box[H]!];
     }
   }
@@ -950,6 +957,13 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   const across = list.filter((k) => !left.includes(k) && k !== head && k !== rows && footOf(k) <= boxesTop + HAIR);
   const right = list.filter((k) => !left.includes(k) && !across.includes(k));
   if (right.some((k) => k.box![X]! < rightOf(box) - HAIR)) return;
+  // A LORD'S NOTCHES ARE OF HIS BAR'S ROW (row O1789): they stand over the bar, a little higher than it, and are
+  // no row of their own. Where the bar heads the list they head it with the bar (`marksWithBar`); the row's top
+  // is the highest of them, so the list's window cuts none.
+  const bar = across.find((k) => k.name === RING_BAR);
+  const marks = bar === undefined ? [] : across.filter((k) => NOTCH.test(k.name));
+  const topOf = (k: LayoutElement): number => (k === bar ? Math.min(...[bar, ...marks].map((m) => m.box![Y]!)) : k.box![Y]!);
+  const barWas = bar === undefined ? null : [...bar.box!];
   let lead = across.length === 0 ? 0 : boxesTop;
   const hint = elements.find((el) => el.text_key === HINT && el.hidden === true && el.box !== undefined);
   const buttons = elements.filter((el) => el.box !== undefined && (el.role === 'primary' || el.role === 'secondary') && el.box[Y]! >= footOf(pane) - HAIR);
@@ -980,14 +994,16 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   // tried. Undo: `rowTops` back to the one top under the first row.
   let heads: LayoutElement[] = [];
   if (room < sumNeeds) {
-    const rowTops = [...new Set(across.map((k) => k.box![Y]!))].sort((a, b) => b - a);
+    const rowTops = [...new Set(across.filter((k) => !marks.includes(k)).map(topOf))].sort((a, b) => b - a);
     const from = rowTops.find((top) => pane.box![H]! + lower - top >= sumNeeds);
     if (from === undefined) return;
-    heads = across.filter((k) => k.box![Y]! >= from - HAIR);
+    heads = across.filter((k) => !marks.includes(k) && topOf(k) >= from - HAIR);
     lead = from;
     room = pane.box[H]! + lower - lead;
     for (const k of heads) across.splice(across.indexOf(k), 1);
   }
+  const ride = bar !== undefined && heads.includes(bar) ? marks : [];
+  for (const k of ride) across.splice(across.indexOf(k), 1);
   const [px, top] = [pane.box[X]!, pane.box[Y]! + lead];
   for (const b of buttons) b.box = [b.box![X]!, b.box![Y]! + lower, b.box![W]!, b.box![H]!];
   for (const k of across) k.box = [px + k.box![X]!, pane.box[Y]! + k.box![Y]!, k.box![W]!, k.box![H]!];
@@ -1053,12 +1069,13 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
       if (n + 1 < row.length) stacked += k.box![H]! + apart;
     });
   }
+  if (bar !== undefined && barWas !== null) marksWithBar(ride, barWas, bar.box!);
   if (stacked > 0) for (const k of [strip, lines]) k.box = [k.box![X]!, k.box![Y]! + stacked, k.box![W]!, k.box![H]!];
   closeGold(strip, lines, labels, heads, room);
   const down = footOf(lines) + under + under - Math.min(...right.map((k) => k.box![Y]!));
   for (const k of right) k.box = [k.box![X]! - from, k.box![Y]! + down, k.box![W]!, k.box![H]!];
   pane.box = [px + from, top, pane.box[W]! - from, room];
-  pane.children = [...heads, strip, lines, ...right];
+  pane.children = [...heads.flatMap((k) => (k === bar ? [k, ...ride] : [k])), strip, lines, ...right];
   home.splice(home.indexOf(pane), 0, ...across, box, sum);
   // Words that gave way and now ask another line: the row grows, what stands under it moves down.
   if (gave.length > 0) growOwnWords(elements, file, (el) => gave.includes(el));
@@ -1125,6 +1142,26 @@ function linesToTheSum(home: LayoutElement[], pane: LayoutElement): void {
 
 /** The window of the damage's rows that the hint of the first buy made shorter: the composed one, or the one layRing made of a box made shorter. */
 const ofTheDamage = (pane: LayoutElement, shorter: ReadonlySet<LayoutElement>): boolean => pane.name === ROWS_WINDOW && (shorter.has(pane) || kids(pane).some((k) => shorter.has(k)));
+
+/**
+ * A lord's notches where his bar was moved and made as wide as the list it heads (`sumOutside`): each goes with
+ * the bar, as far down and right as the bar went, and further right by ITS GATE'S SHARE of what the bar grew, so
+ * it stands where a fill of that share ends as before. (The fill lies in the track's well, which is in from the
+ * track's ends by the same room whatever the track's width, src/ui/kit-register.ts `wellOf`: a place at the share
+ * s of the well moves by s of what the track grew, and by nothing more.) The shares are the data's, the gates in
+ * the plan's order (game-plan/ENEMIES-lords.md l.38), the first the furthest right on a bar that fills from its
+ * left; where the file holds another count of notches than the plan has gates, each keeps its own share of the
+ * bar's width. A notch keeps its width and its height.
+ */
+function marksWithBar(marks: readonly LayoutElement[], was: readonly number[], now: readonly number[]): void {
+  const shares = views.lordRules.gateShares.order.map(lordGateShare).sort((a, b) => b - a);
+  const grew = now[W]! - was[W]!;
+  [...marks].sort((a, b) => b.box![X]! - a.box![X]!).forEach((m, n) => {
+    const [x, y, w, h] = m.box!;
+    const gate = shares.length === marks.length ? shares[n]! : (x! + w! / HALF - was[X]!) / was[W]!;
+    m.box = [toHalf(now[X]! + (x! - was[X]!) + grew * gate), now[Y]! + (y! - was[Y]!), w!, h!];
+  });
+}
 
 /** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest in every window (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
 function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set(), holdRows: ((alone: boolean) => void) | null = null): void {
@@ -1335,6 +1372,37 @@ export const WON_FORMS: Readonly<Record<string, Readonly<Record<string, readonly
  * sideways phone's list, which the page's own form does not); a strip's is, laid over its moment.
  */
 export const SETTLED_FORMS: readonly string[] = [...Object.values(DEEDS_FORM), ...Object.values(WON_FORMS).flatMap((by) => Object.values(by).flat())];
+/**
+ * THE RING A KNIGHT FELL IN, A BOSS'S OR A LORD'S (the keeper's row O1789; game-plan/GAME-PLAN-exact-rules.md l.105,
+ * G7: "Defeat shows that name and exact remaining health bar, with phase marks if it was a lord";
+ * game-plan/GAME-PLAN-text.md l.324, `run.defeat.ring_heading`, "{boss}", "Boss whose ring the knight fell in";
+ * l.325, `run.defeat.ring_heading_lord`, "{boss}, Phase {phase} of {phases}", "Lord, with its phase marks on the
+ * bar"; game-plan/SCREENS-run.md l.870: "with both phase notches (`2/3` and `1/3`) and phase reached for a lord").
+ * The planning composed a moment of its own for the lord's (research/round7/compose/screens/defeat.py,
+ * `defeat_lord_ring`): the heading has the room of the longer words and the bar wears its notches where the
+ * composer laid them, at the gates' shares of the track's well. It is no boss's file with two shapes more (in the
+ * upright phone its heading has a line more and its bar stands lower), so the road names it (src/ui/flow.ts) and
+ * nothing is laid over the boss's file here.
+ * A fight is a lord's where it has more than one phase, as the HUD's bar reads it (src/ui/binders/boss_bar.ts,
+ * `phasesOf`; contract 3, B1, src/sim/contract/types.ts: "the phase the fight is in, from 1, and how many it has
+ * ... Absent = 1 and 1, a boss or a giant. The bar's notches read `phases`").
+ * The words follow the fight and the notches the file: a file bound with the other kind of fight (no road does
+ * it; a test's walk may) says the fight's own heading, and a lord's file with a boss's fight shows no notch.
+ */
+export const RING_MOMENTS = { boss: 'defeat_boss_ring', lord: 'defeat_lord_ring' } as const;
+export const RING_HEADING = 'run.defeat.ring_heading';
+export const RING_HEADING_LORD = 'run.defeat.ring_heading_lord';
+/** The bar of the fight a knight fell in and its fill, by the composed files' own names of them. */
+export const RING_BAR = 'boss health bar';
+export const RING_FILL = 'boss health bar fill';
+/** The notches of a lord's bar, by the composed files' own names of them (`phase notch at <the gate's share>`). */
+export const NOTCH = /^phase notch /;
+/** The phases of a fight that has no phases (the contract's "Absent = 1 and 1"): no number of the game. */
+const ONE_PHASE = 1;
+/** The moment of a Defeat inside a formed ring, by the fight that stands in the state: the lord's where it has phases, else the boss's. */
+export function ringMoment(state: State): string {
+  return phasesOf(state.boss, fightOf(state)) > ONE_PHASE ? RING_MOMENTS.lord : RING_MOMENTS.boss;
+}
 /** The lines of the strip that a settlement writes, by their keys, in the strip's order (game-plan/GAME-PLAN-text.md l.315, l.316, l.317), and the deed's line (l.318). */
 export const MOUNT_WON = 'run.result.mount_won';
 export const LAND_OPEN = 'run.result.land_open';
@@ -1509,8 +1577,9 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   const holdRows = boxBehindRows(elements);
   // The form of a file whose rows hold a picture and a damage a second is its own, as the file has it.
   const own = rowForm({ elements });
-  // A file whose rows hold no picture and no damage a second (a defeat inside a ring) stands at the widths of its form (boxesOfTheForm).
-  if (like !== null && rowForm(like) !== null && rows.every((row) => !kids(row).some(isArt) && !kids(row).some(isRate))) boxesOfTheForm(elements, rows, like);
+  // A defeat inside a ring stands at the widths of its form (boxesOfTheForm): a file whose rows hold no picture and no
+  // damage a second (a boss's ring), and a file that holds the fight's bar with rows that hold both (a lord's ring).
+  if (like !== null && rowForm(like) !== null && (named(elements, RING_BAR) !== null || rows.every((row) => !kids(row).some(isArt) && !kids(row).some(isRate)))) boxesOfTheForm(elements, rows, like);
   const receipt = receiptOf(state);
   const lines = goldLines(state) ?? {};
   const gave = new Set<LayoutElement>();
@@ -1567,8 +1636,16 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   // The ring heading of a defeat inside a boss's ring: the boss's shown name and what was left of its health (exact-rules G7).
   const fight = receipt?.fight ?? null;
   if (fight !== null) {
-    setVars(elements, 'run.defeat.ring_heading', { boss: nameOf(fight.card) });
-    const bar = named(elements, 'boss health bar fill');
+    // A lord's ring (`ringMoment`): his name with the phase he stood in, and his bar's notches; a boss's: its name alone and none.
+    const boss = state.boss !== null && state.boss.fight === fight.fight ? state.boss : null;
+    const phases = phasesOf(boss, boss === null ? null : fightOf(state));
+    const lord = phases > ONE_PHASE;
+    for (const el of [...byKey(elements, RING_HEADING), ...byKey(elements, RING_HEADING_LORD)]) {
+      el.text_key = lord ? RING_HEADING_LORD : RING_HEADING;
+      el.vars = lord ? { boss: nameOf(fight.card), phase: boss?.phase ?? ONE_PHASE, phases } : { boss: nameOf(fight.card) };
+    }
+    if (!lord) for (const el of each(elements)) if (NOTCH.test(el.name)) el.hidden = true;
+    const bar = named(elements, RING_FILL);
     if (bar) bar.amount = share(fight.hp, fight.maxHp);
   }
   // The weapon this run was the first to reveal, and the price the Store sells it at (exact-rules l.71, E3;
