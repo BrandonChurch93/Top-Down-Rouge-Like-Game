@@ -466,16 +466,16 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # kept	the files of the menus, as fetched	116 files	14.5 MB
 # kept	the files marked over, as fetched	41 files	1.5 MB
 # kept	the files marked asked, as fetched	74 files	3.7 MB
-# page	the textures the page makes itself, as the played check measured them (pipeline/PICTURE-MEMORY.page.json)	with the menus shown 24.6 MB (ipad)	in a ride 9.4 MB (ipad)
-# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10	290.1 MB	of 300 MB
+# page	the textures the page makes itself, as the played check measured them (pipeline/PICTURE-MEMORY.page.json)	with the menus shown 24.6 MB (ipad)	in a ride 9.8 MB (ipad)
+# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10	290.5 MB	of 300 MB
 # menus	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and the menus	288.7 MB	TOLD, not judged: the sum by rule of the menus' side holds every picture of the menus at once, which no page does; that side is judged by its played row (the lines `menus played`), the peak above is the lands' side
-# played	what a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 120.2 MB at pause/pause_build, ipad 127.7 MB at chest/chest_lands, phoneUpright 127.6 MB at pause/pause_build, phoneSideways 126.5 MB at chest/chest_lands	NOT COUNTED: the canvas's own buffers, the browser's (wide 1920 by 1080 px, 8.3 MB a buffer, ipad 2048 by 1536 px, 12.6 MB a buffer, phoneUpright 1179 by 2556 px, 12.1 MB a buffer, phoneSideways 2556 by 1179 px, 12.1 MB a buffer, at 4 bytes a pixel; how many of them the browser holds is UNKNOWN)
-# played	judged: ipad 127.7 MB beside its land, with the heaviest land (LA1, its heaviest level LA1.10, 125.3 MB)	253.0 MB	of the tripwire of 290 MB
-# menus played	what the page holds in all at the most with every moment of every screen of the menus shown, as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 190.6 MB at codex_bestiary/land_page_lord_entry_not_approved (348 moments), ipad 205.8 MB at codex_bestiary/land_page_lord_entry_not_approved (348 moments), phoneUpright 193.1 MB at codex_bestiary/focus_cell (347 moments), phoneSideways 184.6 MB at settings/save_read_only (348 moments)	JUDGED by window against the tripwire of 290 MB: what it held, and the bytes of every row of the menus of that window the showing made no picture of (the lines `never made`), counted as if held: no row passes by a screen not shown
-# menus played	judged: wide 190.6 MB held in all, and 45 of its 110 rows of the menus never made, 47.0 MB	237.7 MB	of the tripwire of 290 MB
-# menus played	judged: ipad 205.8 MB held in all, and 47 of its 110 rows of the menus never made, 48.6 MB	254.5 MB	of the tripwire of 290 MB
-# menus played	judged: phoneUpright 193.1 MB held in all, and 53 of its 110 rows of the menus never made, 48.7 MB	241.8 MB	of the tripwire of 290 MB
-# menus played	judged: phoneSideways 184.6 MB held in all, and 48 of its 110 rows of the menus never made, 47.1 MB	231.8 MB	of the tripwire of 290 MB
+# played	what a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 118.3 MB at pause/pause_build, ipad 126.1 MB at chest/chest_lands, phoneUpright 126.2 MB at pause/pause_build, phoneSideways 125.6 MB at chest/chest_summary_one	NOT COUNTED: the canvas's own buffers, the browser's (wide 1920 by 1080 px, 8.3 MB a buffer, ipad 2048 by 1536 px, 12.6 MB a buffer, phoneUpright 1179 by 2556 px, 12.1 MB a buffer, phoneSideways 2556 by 1179 px, 12.1 MB a buffer, at 4 bytes a pixel; how many of them the browser holds is UNKNOWN)
+# played	judged: ipad 126.1 MB beside its land, with the heaviest land (LA1, its heaviest level LA1.10, 125.3 MB)	251.4 MB	of the tripwire of 290 MB
+# menus played	what the page holds in all at the most with every moment of every screen of the menus shown, as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 183.2 MB at codex_bestiary/land_page_lord_entry_not_approved (356 moments), ipad 198.3 MB at codex_bestiary/land_page_lord_entry_not_approved (357 moments), phoneUpright 186.1 MB at codex_bestiary/focus_cell (356 moments), phoneSideways 177.0 MB at settings/save_no_run_read_only_not_approved (357 moments)	JUDGED by window against the tripwire of 290 MB: what it held, and the bytes of every row of the menus of that window the showing made no picture of (the lines `never made`), counted as if held: no row passes by a screen not shown
+# menus played	judged: wide 183.2 MB held in all, and 45 of its 110 rows of the menus never made, 47.0 MB	230.2 MB	of the tripwire of 290 MB
+# menus played	judged: ipad 198.3 MB held in all, and 47 of its 110 rows of the menus never made, 48.6 MB	246.9 MB	of the tripwire of 290 MB
+# menus played	judged: phoneUpright 186.1 MB held in all, and 53 of its 110 rows of the menus never made, 48.7 MB	234.8 MB	of the tripwire of 290 MB
+# menus played	judged: phoneSideways 177.0 MB held in all, and 48 of its 110 rows of the menus never made, 47.1 MB	224.1 MB	of the tripwire of 290 MB
 # never made	assets/mutations/mutation_blight_blight_veins.webp	2025408	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/mutations/mutation_blight_blightborn.webp	2022120	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/mutations/mutation_blight_plague_hide.webp	2022120	wide, ipad, phoneUpright, phoneSideways
@@ -587,8 +587,8 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 108.5 to 109.4 MB	with the flash made at the draw 101.7 to 102.6 MB
 # forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 113.2 to 114.1 MB	with the flash made at the draw 106.4 to 107.3 MB
 # forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 135.2 to 136.1 MB	with the flash made at the draw 128.4 to 129.3 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 164.8 MB this ledger counts beside a land	300.0 to 300.9 MB of 300 MB	with the flash made at the draw 293.2 to 294.1 MB of 300 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 127.7 MB the played ride held beside its land (ipad)	263.0 to 263.8 MB of the tripwire of 290 MB	with the flash made at the draw 256.2 to 257.0 MB of the tripwire of 290 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 165.2 MB this ledger counts beside a land	300.4 to 301.3 MB of 300 MB	with the flash made at the draw 293.6 to 294.5 MB of 300 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 126.1 MB the played ride held beside its land (ipad)	261.3 to 262.2 MB of the tripwire of 290 MB	with the flash made at the draw 254.5 to 255.4 MB of the tripwire of 290 MB
 # forecast	LA4	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.928 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA4	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA4	UNKNOWN	regular	Sand Skitterer	no frames known	in no sum	the pack holds no body of its kind
@@ -639,8 +639,8 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA4	FORECAST	level 8	the land's own pack and Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller
 # forecast	LA4	FORECAST	level 9	the land's own pack and Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals
 # forecast	LA4	FORECAST	level 10	the land's own pack and Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust
-# forecast	LA4	FORECAST	the heaviest level, 4, beside the 164.8 MB this ledger counts beside a land	173.5 MB of 300 MB	with the flash made at the draw 173.5 MB of 300 MB
-# forecast	LA4	FORECAST	the heaviest level, 4, beside the 127.7 MB the played ride held beside its land (ipad)	136.5 MB of the tripwire of 290 MB	with the flash made at the draw 136.5 MB of the tripwire of 290 MB
+# forecast	LA4	FORECAST	the heaviest level, 4, beside the 165.2 MB this ledger counts beside a land	173.9 MB of 300 MB	with the flash made at the draw 173.9 MB of 300 MB
+# forecast	LA4	FORECAST	the heaviest level, 4, beside the 126.1 MB the played ride held beside its land (ipad)	134.8 MB of the tripwire of 290 MB	with the flash made at the draw 134.8 MB of the tripwire of 290 MB
 # forecast	LA5	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.918 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA5	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA5	UNKNOWN	regular	Frost Draugr	no frames known	in no sum	the pack holds no body of its kind
@@ -691,8 +691,8 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA5	FORECAST	level 8	the land's own pack and Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch
 # forecast	LA5	FORECAST	level 9	the land's own pack and Mammoth Bull, Frostbow Draugr, Icebound Mortarman	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Mammoth Bull, Frostbow Draugr, Icebound Mortarman
 # forecast	LA5	FORECAST	level 10	the land's own pack and Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign
-# forecast	LA5	FORECAST	the heaviest level, 1, beside the 164.8 MB this ledger counts beside a land	172.6 MB of 300 MB	with the flash made at the draw 172.6 MB of 300 MB
-# forecast	LA5	FORECAST	the heaviest level, 1, beside the 127.7 MB the played ride held beside its land (ipad)	135.6 MB of the tripwire of 290 MB	with the flash made at the draw 135.6 MB of the tripwire of 290 MB
+# forecast	LA5	FORECAST	the heaviest level, 1, beside the 165.2 MB this ledger counts beside a land	173.0 MB of 300 MB	with the flash made at the draw 173.0 MB of 300 MB
+# forecast	LA5	FORECAST	the heaviest level, 1, beside the 126.1 MB the played ride held beside its land (ipad)	133.9 MB of the tripwire of 290 MB	with the flash made at the draw 133.9 MB of the tripwire of 290 MB
 # forecast	LA7	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.913 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA7	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA7	UNKNOWN	regular	Redcap Cutthroat	no frames known	in no sum	the pack holds no body of its kind
@@ -743,8 +743,8 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA7	FORECAST	level 8	the land's own pack and Spore Duchess, Lantern Courtier, Hollow Herald	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Spore Duchess, Lantern Courtier, Hollow Herald
 # forecast	LA7	FORECAST	level 9	the land's own pack and Briar Boggart, Death's-Head Moth, Spore Duchess	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Briar Boggart, Death's-Head Moth, Spore Duchess
 # forecast	LA7	FORECAST	level 10	the land's own pack and Hollow Herald, Briar Boggart, The Gloaming Queen	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Hollow Herald, Briar Boggart, The Gloaming Queen
-# forecast	LA7	FORECAST	the heaviest level, 1, beside the 164.8 MB this ledger counts beside a land	172.2 MB of 300 MB	with the flash made at the draw 172.2 MB of 300 MB
-# forecast	LA7	FORECAST	the heaviest level, 1, beside the 127.7 MB the played ride held beside its land (ipad)	135.2 MB of the tripwire of 290 MB	with the flash made at the draw 135.2 MB of the tripwire of 290 MB
+# forecast	LA7	FORECAST	the heaviest level, 1, beside the 165.2 MB this ledger counts beside a land	172.6 MB of 300 MB	with the flash made at the draw 172.6 MB of 300 MB
+# forecast	LA7	FORECAST	the heaviest level, 1, beside the 126.1 MB the played ride held beside its land (ipad)	133.6 MB of the tripwire of 290 MB	with the flash made at the draw 133.6 MB of the tripwire of 290 MB
 # forecast	LA8	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.913 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA8	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA8	UNKNOWN	regular	Marble Acolyte	no frames known	in no sum	the pack holds no body of its kind
@@ -795,5 +795,5 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA8	FORECAST	level 8	the land's own pack and Gold-Seam Titan, Smoke-Chain Bearer, Arbiter of Rays	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Gold-Seam Titan, Smoke-Chain Bearer, Arbiter of Rays
 # forecast	LA8	FORECAST	level 9	the land's own pack and Seraph of the Long Watch, Gold-Seam Titan, Hierarch of the Host	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Seraph of the Long Watch, Gold-Seam Titan, Hierarch of the Host
 # forecast	LA8	FORECAST	level 10	the land's own pack and Smoke-Chain Bearer, Gold-Seam Titan, The Dawn Archon	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Smoke-Chain Bearer, Gold-Seam Titan, The Dawn Archon
-# forecast	LA8	FORECAST	the heaviest level, 2, beside the 164.8 MB this ledger counts beside a land	172.4 MB of 300 MB	with the flash made at the draw 172.4 MB of 300 MB
-# forecast	LA8	FORECAST	the heaviest level, 2, beside the 127.7 MB the played ride held beside its land (ipad)	135.4 MB of the tripwire of 290 MB	with the flash made at the draw 135.4 MB of the tripwire of 290 MB
+# forecast	LA8	FORECAST	the heaviest level, 2, beside the 165.2 MB this ledger counts beside a land	172.8 MB of 300 MB	with the flash made at the draw 172.8 MB of 300 MB
+# forecast	LA8	FORECAST	the heaviest level, 2, beside the 126.1 MB the played ride held beside its land (ipad)	133.7 MB of the tripwire of 290 MB	with the flash made at the draw 133.7 MB of the tripwire of 290 MB
