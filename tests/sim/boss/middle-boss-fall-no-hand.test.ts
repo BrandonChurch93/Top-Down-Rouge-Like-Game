@@ -29,12 +29,14 @@
 //                       opens on the tick the fall ends.
 // A kill whose fall ends under a chest that opens on THAT tick (a `chestOpened` on kill + FALL exactly, no
 // wider) is left by clause 2 to the chest's clause, and each ride SAYS how many kills clause 2 judged and how
-// many it left. WHY: the stored inputs of replays/la1-5-all-seed-0.json give the chest's prompts for a chest
-// opened 8 ticks after the kill, as the file's play had it; under the cure the chest opens on tick 15156, the
-// first prompt comes too early for it, the chest never closes and the ride stands on tick 15156 to its last
-// step with two hands queued behind it (MEASURED by the bosses' builder, Dec 11, 2026). So THE HAND BEHIND THE
-// CHEST IS NOT HELD by this file on that ride, until the ride is recorded anew; the measure of it is the
-// bosses' builder's probe that gives the prompts late (his hand-in of O3029).
+// many it left.
+// HELD OF NOTHING ON THESE RIDES (the bosses' builder, Dec 11, 2026, by floor reader 8's yes of 9:54 PM MT): on
+// the four stored rides as main e6621f0f has them, no kill of a middle boss has a chest touched in its fall (0
+// kills; the ride replays/la1-5-all-seed-0.json, whose boss's chest was touched 8 ticks after the kill, was
+// recorded anew on main and no longer has it). The chest's clause below stays, and each ride goes on saying
+// how many kills had a chest touched in the fall. The file that holds the clause OF SOMETHING, the hand behind
+// the chest with it, is tests/sim/boss/middle-boss-fall-chest-ride.test.ts: the real loop, the boss's chest
+// dropped under the knight's feet, with a red control.
 // A kill whose fall does not end inside the ride is not judged by OWED 2. The last boss of a level is not
 // judged (exact-rules F4: no hand is queued from Clear on), nor a lord, nor a Runner that escapes (no kill).
 // MEASURED on main caf5e0f3, Dec 11, 2026: both red on each of the four rides (five kills of a middle boss: the
@@ -43,9 +45,9 @@
 // level or two are earned and the first hand opens on that same tick, and none opens on the tick the fall ends.
 // The chest's clause adds no place to the skips list: it is a plain `it` under the same describe.skipIf.
 // PICK: the riders' four rides of replays/ that kill a middle boss, of the fifteen stored ones the bosses'
-// builder names (levels 1 and 5 of Land 1 and level 5 of Land 7; with every card and with none; the ride whose
-// boss's chest opens inside the fall): a whole ride a file, the eleven of judged/ add minutes and no other
-// clause. To undo: the list RIDES and the two rows of tests/tools/skips.list.ts.
+// builder names (levels 1 and 5 of Land 1 and level 5 of Land 7; with every card and with none): a whole ride
+// a file, the eleven of judged/ add minutes and no other clause. To undo: the list RIDES and the two rows of
+// tests/tools/skips.list.ts.
 // THE CURE is the bosses' builder's (src/sim/boss/index.ts) with the loop's one line by the contract's builder,
 // and A MOVER: every stored ride with a killed middle boss.
 // CURED on agent/boss_builder-o2979 (Dec 11, 2026): the two `it.fails` below were turned into plain `it` by the
@@ -69,8 +71,6 @@ import { ofThisDataSet, stored } from './word-watch';
 const WHOLE_RIDE_MS = 240_000;
 /** The rides of the PICK, by their names under the tree. */
 const RIDES = ['replays/la1-1-all-seed-0.json', 'replays/la1-1-none-seed-0.json', 'replays/la1-5-all-seed-0.json', 'replays/la7-5-all-seed-0.json'] as const;
-/** The ride of the PICK whose boss's chest is touched inside the fall (the Powder-Badger's). */
-const CHEST_RIDE: (typeof RIDES)[number] = 'replays/la1-5-all-seed-0.json';
 /** The fall of a boss in ticks, the two times of the data by their names, counted as the bosses' builder counts them. */
 const FALL = ticksOf(settingNumber('boss_death_hitstop_s') + settingNumber('boss_death_fall_s'));
 /** The numbers a made event of the control carries: counts of the test, no number of the game. */
@@ -184,8 +184,6 @@ for (const RIDE of RIDES) {
     it('row O3029, the chest\'s clause: no chest opens on a tick of a middle boss\'s fall, and one that waits touched in it opens on the tick the fall ends (the lead\'s bb66)', () => {
       const waited = middle().filter((kill) => kill.waited.some((tick) => tick >= kill.tick && tick < kill.tick + FALL));
       console.info(`ROW O3029, the chest's clause, ${RIDE}: ${waited.length} of ${middle().length} kills of a middle boss with a chest touched in the fall`);
-      // The ride of the PICK whose boss's chest is touched inside the fall holds the clause of something.
-      if (RIDE === CHEST_RIDE) expect(waited.length).toBeGreaterThan(0);
       expect(middle().flatMap((kill) => faultsOf(kill).chest)).toEqual([]);
     }, WHOLE_RIDE_MS);
   });

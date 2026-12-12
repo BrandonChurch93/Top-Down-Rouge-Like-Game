@@ -1,5 +1,65 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 164: ROW O3059, A SHOWER IN THE AIR AT AN END THAT IS NO CLEAR IS NOT CREDITED: A TEST; AND A RED OF THE JOIN CURED
+
+WRITTEN 10:02 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3059, this report's
+commit, over the join 9a948800 of de838905 (rows O2979 and O3029, J 138) with the seventh main e6621f0f. Never
+rebased, never forced. A MOVER, by rows O2979 and O3029 alone (J 138): nothing of this record moves a ride.
+
+THE JOIN (9a948800, pushed 9:34 PM on the prober's go, by his road): two clashes. `tests/tools/skips.list.ts`:
+both sides whole, by the tools builder's yes of 9:32 PM; the skips check PASS, 172 rows.
+`work/reports/boss_builder.md`: both sides whole. tsc after the join: 0 lines.
+
+THE ROW: I named it NOT HELD in J 138. The lead ruled NO GAP (exact-rules l.79 F1, l.85 F4, l.101 G5). What was
+owed is a test that holds the rule. No line of src is changed.
+
+THE TEST: `tests/sim/boss/middle-boss-shower-run-end.test.ts`, 6 of 6, on the real loop with every real module.
+A middle boss is killed in his ring by one blow on the first tick of his fight. Then:
+- left to fly, every share lands and the cards are paid the whole worth as gems (the control);
+- the knight dies on the tick after the kill: the run ends by death, no share is credited, then or after;
+- End the run and Restart from Pause, each asked and confirmed: the same;
+- Save and leave is no end (exact-rules l.103): the shower hangs under Pause and lands whole after.
+IT BITES: with a stand-in in the field's `endRun` that credits the gems at the end, 3 of 6 red (the death and
+the two prompts). The stand-in was put back; src diff 0.
+
+A RED OF THE JOIN, AND MY MISS: before the push of 9a948800 I ran tsc and the skips check, not the head's own
+tests. `tests/sim/boss/middle-boss-fall-no-hand.test.ts` was 19 of 20 on it. The red was my own control at
+l.188, that the ride replays/la1-5-all-seed-0.json has a chest touched in a middle boss's fall. Main recorded
+that ride anew (blob 08108d2c before, 48c7d920 now) and it no longer has one. MEASURED on this head: of the 23
+stored rides of replays/ and judged/, 17 kill a middle boss and none has a chest touched in the fall. Named to
+the lead at 9:44 PM.
+THE CURE, tests alone:
+- a new file of mine, `tests/sim/boss/middle-boss-fall-chest-ride.test.ts`, 3 of 3, on the real loop: the
+  boss's chest is dropped under the knight's feet, so it is touched in the fall. It waits on 14 ticks of the
+  fall, opens on no tick of it, and opens on the tick the fall ends, ahead of the hand. THE RED CONTROL: with
+  the word `falling` turned to false, the same chest and a hand open inside the fall.
+- in floor reader 8's file, by his YES of 9:54 PM MT on four conditions, all kept: line 188 and the const
+  CHEST_RIDE are out; my header lines now say the chest's clause is held OF NOTHING on the four stored rides
+  and name the new file; l.189 and the console.info stay. The new file's commit (7685c1d7) stands before the
+  taking out.
+- his condition (4): clause 2 now prints for replays/la1-5-all-seed-0.json "1 kills of a middle boss, 1
+  judged, 0 left to the chest's clause". The old word that THE HAND BEHIND THE CHEST IS NOT HELD on that ride
+  is gone with the old ride; the new file holds it.
+CLAUSES 1 AND 2 STILL HOLD OF SOMETHING on the four rides (MEASURED by a probe, moved out after): on each a
+level is earned inside the fall (15 to 30 ticks after the kill) and its hand opens on the tick the fall ends.
+
+A FAULT OF MY OWN TEST, FOUND AND CURED BEFORE THE COMMIT: `buildModules()` gives the same module objects to
+every sim, so a watch laid over a module by one ride stayed for the next. Both new files now take their
+watches off when a test is over.
+
+COUNTS (run alone, niced, one at a time): the seven files middle-boss-fall-no-hand, -fall-chest-ride,
+-shower-run-end, -fall, -shower, -payment-flies and tests/tools/skips.test.ts: 7 files, 60 of 60. tsc 0 lines.
+Skips check PASS. The whole list was NOT run. Lowest free disk 2,398 MB.
+
+FILES OF OTHER HANDS: `tests/tools/skips.list.ts` (the tools builder's yes, in the join);
+`tests/sim/boss/middle-boss-fall-no-hand.test.ts` (floor reader 8's yes).
+
+MY PICKS (rule 24), each with its undo:
+- the shower's test rides the first level's first middle boss alone, on one seed. To undo: the consts FIGHT and
+  SEED of the file.
+- the chest is put in the fall by asking the real chests for it at the knight's place. To undo: the watch on
+  `chests.drop` in the new file.
+
 ## J 138: ROWS O2979 AND O3029: A MIDDLE BOSS'S PAYMENT FLIES AS A SHOWER, AND HIS FALL IS SEEN WHOLE
 
 WRITTEN 2:40 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o2979, this
