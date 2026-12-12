@@ -382,13 +382,16 @@ describe('the sound triggers', () => {
   // the keeper's row; the body is read from the cue's own name and the catalogue.
   // A family's row names no body, so its card is named beside it; the lines a cue had stand first, `<body>` for the
   // body's id. The Lantern Courtier's two arches and the Hob Horse-Thief's coins are the boss roles' builder's keys
-  // of the same row (Dec 12, 2026, 2:14 AM MT); the family's line of the coins stays for every Runner.
+  // of the same row (Dec 12, 2026, 2:14 AM MT); the family's line of the coins stays for every Runner. The Moth's
+  // squeak and the Herald's crack are said by the role's entry at their keys too (the same builder, 2:26 AM MT).
   const BODY = '<body>';
   const ALSO_AT_ITS_ENTRY_KEY: readonly { row: string; id: string; stands: readonly string[]; card?: string }[] = [
     { row: 'O3318', id: 'B345', stands: ['attackBeat', BODY, 'Pounce Chain', 'strike'] },
     { row: 'O3318', id: 'B292', stands: ['attackBeat', BODY, 'Follow Her Through', 'tell'] },
     { row: 'O3318', id: 'B293', stands: ['attackBeat', BODY, 'Fall Back', 'strike'] },
     { row: 'O3318', id: 'B430', stands: ['bossBeat', SOUND_KEY_ANY, 'coins'], card: 'LA7|Hob Horse-Thief' },
+    { row: 'O3318', id: 'B315', stands: ['attackBeat', BODY, 'Rookery Call', 'strike'] },
+    { row: 'O3318', id: 'B323', stands: ['attackBeat', BODY, 'Call to Arms', 'tell'] },
   ];
   it.each(ALSO_AT_ITS_ENTRY_KEY)('asks the cue $id at the line it had and also at a moment told by the cue, for the one body, where the plan gives it an entry key (row $row)', ({ id, stands, card }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
