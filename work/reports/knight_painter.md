@@ -8,6 +8,24 @@
 - NOT A FAULT, RULED R51 at 4:16 PM MT: the gold ring stands where the plan puts it (GAME-PLAN-systems.md l.347), in front of the rider, not over the helm.
 - A WORKING PICK FOR HIS EYE (added Dec 9, 2026, 10:20 PM MT, kp9, row O1889): HIS FLASH AT A HIT IS LAID IN THE DATA'S `HitFlash_rgb`, the warm white of every foe's pulse (addendum 047), no longer pure white. Brandon's to refuse: one word of `src/world/rider/index.ts` (`riderPlan`, `flashRgb`) sets it back. The sheet: `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - 1910x1814.jpg`. Two sheets more (kp12, Dec 9, 2026, 11:10 PM MT): `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg` and `assets-src/rider/proof/Dusk Knight - the knight at a hit with Flashing off, the four windows, the same before and after the colour of the data - 2213x1956.jpg`. NAMED WITH THEM: with Flashing on the outline round the shape stays pale white beside the warm fill (does not match: two whites on one figure); with Flashing reduced the two trees are hard to tell apart at the game's size.
 
+## Dec 12, 2026, 2:09 AM MT (clock read in the call that wrote this): WHICH OF CASTELLAN VANE'S TELLS ARE OF MORE THAN ONE SHEET, COUNTED BY A TEST (row O1565 (5), my next row by RULE 24)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE TREE: branch agent/fx-outrider over 605baeeae720a9a90259e185217009a6eb6f2af4. It is NOT main: every count below is STATED for this tree and closes no row.
+
+- WHAT WAS UNKNOWN, MINE: my entry further down holds `UNKNOWN: ... which of Vane's tells hold two takes`. Vane's `RECIPE.md` (fault 5 of its list) named ten middle keys of seven tells by eye; no test held it.
+- THE TEST: `tests/world/rider/vane-keys-owed.test.ts`, now eight clauses (three more and one more marked to fail). It reads from `assets-src/body-la1-castellan-vane/keys.json` the sheets the keys of every set of an attack were cut from; every key of an attack stands on one sheet and no more; the reading is not blind to a key that stood on another sheet; the record names each set's sheets; and, marked to fail, the thing wanted: the keys of every tell were cut from one sheet.
+- THE RECORD, made again by the write mode: `assets-src/body-la1-castellan-vane/keys-owed.json` (blob d8504f6e9154523ab50b7e2d4748ac4aac8965e9): `sheets` for each set, `ofMoreThanOneSheet` by kind, `rows` now two.
+- THE READING OF TODAY, MEASURED by the test on this tree: all 8 tells of his look are of more than one sheet (7 of two, Phase II's Gate Thrust tell of three); the 3 strikes of Gate Thrust are of two; no recovery is. One tell more than the recipe's list by eye held: Phase I's Gate Thrust tell.
+- WHAT FOLLOWS FOR THE TAKES (no take made): the cure the row names, a retake of each tell as one sheet, is a take for each of the 8 tells; 5 of the 8 are also short of their card's count (row O1565 (2), the same record), and the same take can bring both.
+- WHAT THE TEST DOES NOT MEASURE: whether two sheets' keys flicker to the eye. That stays a look, judged at the size of the game; no clip of a tell is made.
+- THE KEPT LIST: my seventh row in `tests/tools/skips.list.ts` (3 lines added), said to the tools' builder in one line.
+- PICKS of the test by file and line now: l.11 to 16 (how a card is read), l.28 `LIMIT_MS`, l.37 `NO_KEY`, l.42 `WORDS`, l.44 `KINDS`, l.47 `SAYS`. The line numbers in the entry below were of the file before this change.
+- MEASURED, each alone, nice 15, df 1,853 or 1,854 before and after each, list 459 lines md5 e1f7d046961a84902fe62bbb16b2476a: the file on the test's own commit 4ebff75bc60d63bc8c62cc461efa66e510480363 (the record of the commit before): exit 1, 1 failed, 5 passed, 2 expected fail; on 44abd08a88c3f41c9df783df83b28002215ceca3: exit 0, 6 passed, 2 expected fail; the wanted clause as a plain test: exit 1, 1 failed, 6 passed, 1 expected fail. `npx tsc --noEmit` exit 0, no error line. `node tools/skips.mjs --check` once: exit 0, 174 places, 174 rows. `tests/tools/skips.test.ts`: exit 0, 14 passed.
+- NOT RUN: the whole npm test, a build, a ride. TAKES: none made, none kept. No picture, no look called finished.
+- NOT DONE: the retakes. They are takes, mine, and wait on Brandon's word on the look sample (the guard).
+
 ## Dec 12, 2026, 2:00 AM MT (clock read in the call that wrote this): CASTELLAN VANE'S KEYS OWED, COUNTED BY A TEST (row O1565 (2), my next row by RULE 24)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
