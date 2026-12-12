@@ -36,9 +36,10 @@
 // file is red where no bed of it met one: it then holds nothing, and says so by that clause.
 // THE VIEWS (the lead's rule of Dec 5, 2026, 7:56 PM MT): the clauses are no clauses of the view, and are
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE), on both seeds of the bed.
-// NOT HELD HERE: a turn in the last steps before the fall (MEASURED Dec 11, 2026, on this bed: a knight who
-// turns a quarter in the steps before the never-told knight's fall does not fall there; hand-lift-ride
-// holds the look back under a hand); "Rise where the knight fell" and the push (the rider's own files);
+// HELD IN A FILE OF ITS OWN: a turn in the last steps before the fall (MEASURED Dec 11, 2026, on this bed: a
+// knight who turns a quarter in the steps before the never-told knight's fall does not fall there:
+// revive-turn-lift-ride.test.ts, whose fall is the stage's).
+// NOT HELD HERE: "Rise where the knight fell" and the push (the rider's own files);
 // Fall; a prompt met at a standstill; the side his picture shows (rule 5); a hand or a chest that waits
 // behind the prompt; what the app says under the prompt; a real thumb.
 // No number of the game is typed: the times are settings and the level's row, the ways are the rider's own
