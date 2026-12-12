@@ -181,6 +181,19 @@ export const SEAM = {
   },
   /** The controls a key or a controller's focus does not stand on. */
   noFocus: ['pause'],
+  /**
+   * A CONTROL THAT THE KEYS AND THE CONTROLLER PRESS BY A CONFIRM WHERE THEIR FOCUS STANDS, and not by going to
+   * it (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (a): "With keys or a controller the focus moves
+   * over the lands and the land in focus is the land picked; Enter, Space or A on an open land opens its Land
+   * view; on a locked land nothing ...; the ring lies on plaques alone"; src/app/inputs/intents.ts, `mapStops`,
+   * `takeIntent`). The World Map's ENTER is no stop of the focus: the Confirm on the plaque of the land in
+   * focus is the press of it. True where `wanted` is such a control of the screen and `focus` a control the
+   * Confirm is made on for it. tests/capture/playproof-map-keys.test.ts holds the names to the app's own and
+   * rides the proof's keys over the app's own map.
+   */
+  confirmedFrom(screen, wanted, focus) {
+    return screen.id === 'world_map' && wanted === 'menu.map.enter' && typeof focus === 'string' && focus.startsWith('menu.map.land.');
+  },
   keys: {
     steer: { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD' },
     card: (position) => `Digit${position + 1}`,
@@ -1060,6 +1073,7 @@ export function driver(input, { page, cdp }, grid, stick, settle = null) {
   const walk = async (what, control, controls, screen, look, next, confirm, cut = false) => {
     if (SEAM.noFocus.includes(control.id)) throw new Error(`The ${what} has no way to the control ${control.id}.`);
     const seen = (all) => (cut ? all.map((c) => (c.id === control.id ? { ...c, enabled: true } : c)) : all);
+    let inPlace = false;
     for (let moved = 0; ; moved++) {
       const read0 = moved === 0 || !look ? { screen, controls } : await look();
       const now = { screen: read0.screen, controls: seen(read0.controls) };
@@ -1076,6 +1090,18 @@ export function driver(input, { page, cdp }, grid, stick, settle = null) {
       // Each follower is brought to the page's word; where the page gives none, the rule of main stands in.
       if (read !== null) focus.set(now.screen, now.controls, read);
       if ((read ?? reckoned[0]) === control.id) { await confirm(); return true; }
+      // A control pressed by a Confirm where the focus stands (SEAM.confirmedFrom: the World Map's ENTER, from
+      // the plaque of the land in focus): the Confirm is made in place, once. Where the screen still stands
+      // after it, the page took it for the control in focus alone (a build of the rule before, where a Confirm
+      // on a plaque picks the land): the walk then goes on to the control as it did.
+      if (!inPlace && SEAM.confirmedFrom(now.screen, control.id, read ?? reckoned[0])) {
+        inPlace = true;
+        await confirm();
+        const after = look ? await look() : null;
+        if (after === null || after.screen.id !== now.screen.id) return true;
+        moved -= 1;
+        continue;
+      }
       // The page's own focus did not come to the control in a round of moves and one more: said with the screen
       // and where the page's focus stands, so the line names the page's part (a focus that a move does not leave).
       if (moved > now.controls.length && cut) return false;
