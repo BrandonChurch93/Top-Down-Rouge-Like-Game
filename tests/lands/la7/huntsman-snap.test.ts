@@ -181,8 +181,24 @@ type Way = 'stay' | 'out' | 'band' | 'past';
 const VETERANS = meetingsOf(BODY, true);
 const VETERAN = VETERANS[0]!;
 const PLAIN = meetingOf(BODY, false);
+/**
+ * THE SEEDS A FLOOR'S BED MAY ADD TO THE BED'S OWN TWO: a count of the test bed, not of the game (turned
+ * Dec 12, 2026 by the enemies' builder on floor reader 5's lend of 11:43 PM MT, Dec 11: the floor's bed and
+ * FLOOR_MS, and nothing else of the file). Eight seeds in all, the count of a riders' table of the house
+ * (eight seeds a level); the bound was set BEFORE its measure, and no seed is picked because it answers: the
+ * added seeds are taken in the bed's own order from where its two end, each the bed's own step past the one
+ * before it. MEASURED by this file's own floor at a view of 1.00 on Dec 12, 2026, before the turn: on main
+ * e6621f0f's src 1 of 2 Orbits on 6 rides found the PAST knight clear; on the enemies' line 71473e18 (not
+ * yet joined) 0 of 3 Orbits on 10 rides, the bed's two seeds ridden out over every level of his. After the
+ * turn, on that line: 1 of 4 Orbits on 19 rides, answered on the second of the six seeds added. The floor
+ * prints its own count each run.
+ */
+const FLOOR_SEEDS = 8;
+/** The bed's own step from a seed to its next, and the seeds a floor's bed may add after the bed's own. */
+const SEED_STEP = SEEDS[SEEDS.length - 1]!.seed - SEEDS[SEEDS.length - 2]!.seed;
+const MORE_SEEDS = Array.from({ length: Math.max(0, FLOOR_SEEDS - SEEDS.length) }, (_, k) => SEEDS[SEEDS.length - 1]!.seed + (k + 1) * SEED_STEP);
 /** The limit of a floor's test: ./limits's limit of one ride of a part of a level, for each ride its bed may add past the first level's. */
-const FLOOR_MS = LA7_LOOP_MS * Math.max(1, (VETERANS.length - 1) * SEEDS.length);
+const FLOOR_MS = LA7_LOOP_MS * Math.max(1, (VETERANS.length - 1) * SEEDS.length + VETERANS.length * MORE_SEEDS.length);
 
 interface Snap {
   /** The mark's own number in the state. */
@@ -395,13 +411,21 @@ const veterans = (way: Way): Ride[] => VETERANS.flatMap((at) => SEEDS.map(({ see
 const first = (way: Way): Ride[] => SEEDS.map(({ seed }) => ridden(VETERAN, seed, way));
 /**
  * The bed of a floor: the rides of a way on the bed's seeds, the veteran's first level first and then his
- * next, till the rides so far answer `found` or every level of his is ridden.
+ * next, till the rides so far answer `found` or every level of his is ridden; and where those do not answer
+ * it, the rides of the seeds the bed may add (MORE_SEEDS), seed after seed in their order and each over his
+ * levels in theirs, till one answers or the bound is ridden out.
  */
 const upTo = (way: Way, found: (rides: readonly Ride[]) => boolean): Ride[] => {
   const all: Ride[] = [];
   for (const at of VETERANS) {
     all.push(...SEEDS.map(({ seed }) => ridden(at, seed, way)));
-    if (found(all)) break;
+    if (found(all)) return all;
+  }
+  for (const seed of MORE_SEEDS) {
+    for (const at of VETERANS) {
+      all.push(ridden(at, seed, way));
+      if (found(all)) return all;
+    }
   }
   return all;
 };
