@@ -37,6 +37,7 @@ import type { Composed, Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import manifest from '../../src/ui/layouts/MANIFEST.json';
 import { textScales } from '../../src/ui/window-rule';
+import { words } from '../../src/ui/words';
 import { RIDES_REAL_LOOP_MS, WINDOWS, partOf } from './hand-head';
 import { composed, layoutFile, makeCore, stepTo } from './helpers';
 import { OVER_PAUSE, inPrompt, laps, overOf, told } from './prompt-over';
@@ -46,6 +47,9 @@ const READS_CARRIED_MS = 60_000;
 const NONE = [].length;
 const TITLE = 'title';
 const PAUSE = 'pause';
+/** The word the Pause's key legend pairs with the key that resumes, and the word a prompt's file lays in its box (row O3076: under a prompt that key cancels the prompt). */
+const RESUME = 'run.pause.resume';
+const CANCEL = 'run.pause.leave_cancel';
 const isDim = (el: LayoutElement): boolean => { const dim = (el as LayoutElement & { dim?: unknown }).dim; return dim !== undefined && dim !== false && dim !== null; };
 const deep = (els: readonly LayoutElement[]): LayoutElement[] => els.flatMap((el) => [el, ...deep(el.children ?? [])]);
 const parts = (items: readonly Item[]): string[] => items.map((it) => `${it.kind === 'text' ? `"${it.text}"` : partOf(it) ?? it.kind} ${told(it.rect)}`);
@@ -105,12 +109,19 @@ describe('a prompt over the Pause: the plan lays both, and the page draws what t
           // What of the Pause before the press is not under the shade, the two read in their order.
           const under = parts(o.under);
           const out: Item[] = [];
+          // Row O3076: the one word of the Pause that reads otherwise under a prompt, in the same box: where the Pause's key
+          // legend says RESUME beside its key, the prompt's file says the prompts' Cancel, which is what that key does there.
+          const said = (it: Item): Item => (it.kind === 'text' && it.text === words(RESUME) ? { ...it, text: words(CANCEL) } : it);
+          const renamed: Item[] = [];
           let met = NONE;
           for (const it of before.items) {
             if (parts([it])[NONE] === under[met]) met += [it].length;
+            else if (parts([said(it)])[NONE] === under[met]) { met += [it].length; renamed.push(it); }
             else out.push(it);
           }
-          expect(under, `${at}: under the prompt's shade, against the Pause before the press less ${parts(out).join(' | ')}`).toEqual(parts(before.items.filter((it) => !out.includes(it))));
+          expect(under, `${at}: under the prompt's shade, against the Pause before the press less ${parts(out).join(' | ')}`).toEqual(parts(before.items.filter((it) => !out.includes(it)).map((it) => (renamed.includes(it) ? said(it) : it))));
+          // At most the one word of the legend is renamed, and none where the window lays no key legend.
+          expect(renamed.length, `${at}: words of the Pause that read otherwise under the prompt (${parts(renamed).join(' | ')})`).toBeLessThanOrEqual([road].length);
           // A piece is out only where the window's carried file leaves the dialog's head word out, and that only in a
           // file that stands in place (row O2659); then each piece out is one the prompt's seal would lie on, a word
           // and a piece of its rule among them. Everywhere else the Pause stands part for part.
