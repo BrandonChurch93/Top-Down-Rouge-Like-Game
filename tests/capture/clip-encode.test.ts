@@ -275,3 +275,52 @@ describe('the encoder\'s words', () => {
     expect(without).toEqual(free);
   });
 });
+
+// A clip of the same pictures is the same file, whenever and wherever it is made: the lead's word of Dec 12,
+// 2026 (pr157 (4)): "the stored rides and the film stand on a ride being the same twice". MEASURED that day:
+// the clip of screens-menus made twice on one tree ended on one state of the game and was two files, and the
+// very same 1,200 pictures given twice to the encoder alone, with the tool's own words, were two files too
+// (they parted from picture 683). The encoder, held to a rate, shares the rate between the pictures it works
+// on at once by how far each has come at that moment, which is the machine's timing and no word of ours; and
+// the count of pictures it works on at once is the machine's count of cores. Held to one thread it has neither.
+describe('a clip made twice of the same pictures', () => {
+  /** The encoder's own word for its count of threads, and the count the tool gives it (tools/views.mjs, ENCODER). */
+  const THREADS_WORD = '-threads';
+  const threads = (ENCODER as Record<string, unknown>).threads;
+  /** Pictures large and many enough that the encoder works on several at once, and a limit that bites. Test sizes, none of the game. */
+  const TWICE = { name: 'twice', width: 640, height: 480, count: 96, times: 4 };
+  let pictures: Buffer[] = [];
+
+  beforeAll(() => {
+    if (!has) return;
+    const folder = join(dir, `source-${TWICE.name}`);
+    mkdirSync(folder);
+    const made = spawnSync(ENCODER.program, ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', `testsrc=size=${TWICE.width}x${TWICE.height}:rate=${FPS},noise=alls=100:allf=t+u`, '-frames:v', String(TWICE.count), join(folder, 'frame-%05d.png')], { encoding: 'utf8' });
+    if (made.status !== 0) throw new Error(`the encoder made no test pictures: ${made.stderr}`);
+    pictures = readdirSync(folder).sort().map((name) => readFileSync(join(folder, name)));
+  });
+
+  it('names one thread to the encoder, as a word of the clip and not of its source, with a limit and without', () => {
+    expect(threads, 'ENCODER.threads').toBe(String(1));
+    const cap = clipCap(fileLimit(config().repo.maxFileMb), COUNT / FPS);
+    for (const words of [encoderWords({ door: true }, FPS, 'a/clip.mp4'), encoderWords({ door: true }, FPS, 'a/clip.mp4', cap), encoderWords({ folder: 'a/b' }, FPS, 'a/clip.mp4', cap)]) {
+      const at_ = words.indexOf(THREADS_WORD);
+      expect(at_, words.join(' ')).toBeGreaterThan(words.indexOf('-i'));
+      expect(words[at_ + 1]).toBe(threads);
+      expect(words.filter((word) => word === THREADS_WORD)).toHaveLength(1);
+    }
+  });
+
+  it.skipIf(!has)('is one file, byte for byte, under a limit that bites', async () => {
+    expect(pictures).toHaveLength(TWICE.count);
+    const seconds = TWICE.count / FPS;
+    await writeClip({ count: TWICE.count, fps: FPS, file: rel('twice-free.mp4'), framesDir: null, picture: async (k: number) => pictures[k] });
+    const cap = clipCap(Math.floor(statSync(join(dir, 'twice-free.mp4')).size / PARTS[0]), seconds);
+    const hashes: string[] = [];
+    for (let k = 0; k < TWICE.times; k++) {
+      await writeClip({ count: TWICE.count, fps: FPS, file: rel(`twice-${k}.mp4`), framesDir: null, picture: async (n: number) => pictures[n], under: cap });
+      hashes.push(sha256(readFileSync(join(dir, `twice-${k}.mp4`))));
+    }
+    expect(new Set(hashes).size, hashes.map((h) => h.slice(0, 12)).join(' ')).toBe(1);
+  }, CASE_MS);
+});
