@@ -11,15 +11,21 @@
 //
 // WHAT IS HELD HERE, on the card AS BOUND, by the hands the page binds it with (src/ui/binders/main_menu.ts
 // `show`) and composed and painted as the page does:
-//   1. a ride kept on a land whose picture the site holds: the painter is told that land's file of the menus'
-//      pack, filling its box, on the plate that stood there;
-//   2. a ride kept on a land the pack holds no row of: the painter is told NO picture there (never the picture
-//      of another land), and the plate stands as it stood;
+//   1. a ride kept on a land whose picture the site holds: the painter is told that land's file, filling its
+//      box, on the plate that stood there. WHICH LANDS THE SITE HOLDS IS READ BY THE PAGE'S OWN RULE (src/ui/
+//      menu-pictures.ts `menuPicture`, the face of its `rowAddress`: "the menus' pack first, then the kit"),
+//      imported and asked as the page asks it, of the card's picture as the binder names it; not by a second
+//      reading of the menus' pack alone. (Until the kit's KIT 134 the two were one: the menus' pack held land 1
+//      and the kit none. Since it the kit's register holds the card's picture of the other lands, O2616; on the
+//      join aab567c1 the pack's index alone called those lands lacking and case 2 stood RED on the kit's picture.)
+//   2. a ride kept on a land neither the menus' pack nor the kit holds a row of: the painter is told NO picture
+//      there (never the picture of another land), and the plate stands as it stood;
 //   3. the picture is asked of the network when the screen is DRAWN and not before; while it has not come the
 //      plate alone is drawn, and it is drawn over the plate once it has;
 //   4. it is NOT held through the ride: the list the app tells a ride with (src/app/ride-list.ts) names no file
 //      of the menus' pack, and the kit lets the picture go at that telling; back in the menus it is asked again.
-// Every land is read from the data, every row from the pack's own index, every file of Main from its folder;
+// Every land is read from the data, every row by the page's rule over the pack's own index and the committed
+// register, every file of Main from its folder;
 // the ride is the fixture's. No number of the game is typed here.
 // NOT HELD HERE: the built page (the picture's bytes fetched by a browser and seen on a canvas): the app
 // builder's page check.
@@ -36,6 +42,7 @@ import { screens, show, viewOf } from '../../src/ui/binders/main_menu';
 import type { Item } from '../../src/ui/compose';
 import { COMMITTED, type Hold } from '../../src/ui/kit-register';
 import type { LayoutElement } from '../../src/ui/layouts';
+import { menuPicture } from '../../src/ui/menu-pictures';
 import type { Kit, KitIo } from '../../src/ui/paint';
 import { makeCore } from '../app/helpers';
 import { carried, composedOf, type Carried } from './binders/g2-kit';
@@ -47,7 +54,6 @@ vi.setConfig({ testTimeout: LIMIT_MS });
 
 const SITE = 'public';
 const PICTURES_AT = 'assets/pictures/';
-const ROW = 'picture.';
 const FILLS = 'cover';
 const CARD = 'Resume card';
 /** The card's picture, by the name the carried files give it and the binder keeps (src/ui/binders/resume_panel.ts, `LAND_PICTURE`). */
@@ -58,13 +64,7 @@ const NONE = [].length;
 
 interface Sheet { file: string; name: string }
 const sheets = (JSON.parse(readFileSync(resolve(process.cwd(), SITE, PICTURES_AT, 'pack.json'), 'utf8')) as { sheets: Sheet[] }).sheets;
-/** The address of a land's picture where the menus' pack holds its row, by the pack's own index. */
-const landAddress = (code: string): string | undefined => { const sheet = sheets.find((one) => one.name === ROW + code); return sheet === undefined ? undefined : PICTURES_AT + sheet.file; };
-const PACK = new Set(sheets.map((one) => PICTURES_AT + one.file));
-
 const LANDS = levels.filter((l) => l.code !== undefined);
-const HELD = LANDS.filter((l) => landAddress(l.code!) !== undefined);
-const LACKING = LANDS.filter((l) => landAddress(l.code!) === undefined);
 /** The fixture's ride, kept on a land of the data at that land's first level. */
 const A = saveA().run!;
 const rideOn = (land: (typeof LANDS)[number]): SavedRun => ({ ...A, land: land.code!, level: land.levels[NONE]!.level });
@@ -81,9 +81,26 @@ const pictureOn = (elements: LayoutElement[]): LayoutElement | undefined => [...
 /** The files that lay the card WITH its picture, and those that lay the card with none (the planning's own: READ, not chosen here). */
 const PICTURED: Carried[] = CARDED.filter((f) => pictureOn(f.file.elements) !== undefined);
 const BARE: Carried[] = CARDED.filter((f) => pictureOn(f.file.elements) === undefined);
+/**
+ * The address of a land's picture where THE SITE holds its row, BY THE PAGE'S OWN RULE: `menuPicture` (src/ui/
+ * menu-pictures.ts; its `rowAddress`: "the menus' pack first, then the kit") asked of the card's picture as the
+ * binder names it for a ride kept on that land, over the committed register and the menus' pack as the page reads
+ * them. Undefined where neither holds the land's row, and where no file of Main lays the card with its picture.
+ * Asked once a land: the files of Main name the picture alike (the binder puts the land in; `LAND_PICTURE`).
+ */
+const ADDRESSES = new Map<string, string | undefined>(LANDS.map((land) => {
+  const of = PICTURED[NONE];
+  const el = of === undefined ? undefined : pictureOn(bound(of, rideOn(land)));
+  return [land.code!, (el === undefined ? undefined : menuPicture(el)?.address) ?? undefined];
+}));
+const landAddress = (code: string): string | undefined => ADDRESSES.get(code);
+/** The files of the menus' pack, and with them the files the page's rule answers a land by (a land's row of the kit's register is none of the pack's index). */
+const PACK = new Set([...sheets.map((one) => PICTURES_AT + one.file), ...[...ADDRESSES.values()].filter((address): address is string => address !== undefined)]);
+const HELD = LANDS.filter((l) => landAddress(l.code!) !== undefined);
+const LACKING = LANDS.filter((l) => landAddress(l.code!) === undefined);
 type Shape = Exclude<Item, { kind: 'text' }>;
 const shapes = (items: readonly Item[]): Shape[] => items.filter((item): item is Shape => item.kind !== 'text');
-/** What the painter is told of the menus' pack on a composed screen. */
+/** What the painter is told of the menus' pack, or of a land's picture the page's rule answers, on a composed screen. */
 const packTold = (items: readonly Item[]): Shape[] => shapes(items).filter((item) => item.art !== undefined && PACK.has(item.art.address));
 const tally = (counts: Record<string, number>): string => Object.entries(counts).map(([k, n]) => `${k} ${n}`).join(', ');
 const families = (files: readonly Carried[]): Record<string, number> => { const out: Record<string, number> = {}; for (const f of files) out[f.family] = (out[f.family] ?? NONE) + [f].length; return out; };
@@ -91,13 +108,13 @@ const families = (files: readonly Carried[]): Record<string, number> => { const 
 describe('the land\'s picture on the Resume card of Main, with a ride kept', () => {
   it('the data names lands, the pack holds the picture of one at least, and Main lays the card in every family', () => {
     expect(LANDS.length).toBeGreaterThan(NONE);
-    expect(HELD.length, 'the menus\' pack holds no land\'s picture').toBeGreaterThan(NONE);
+    expect(HELD.length, 'the site holds no land\'s picture').toBeGreaterThan(NONE);
     expect(CARDED.length).toBeGreaterThan(NONE);
     expect(PICTURED.length).toBeGreaterThan(NONE);
     expect(new Set(PICTURED.map((f) => f.family)).size).toBe(new Set(carried(SCREEN).map((f) => f.family)).size);
     // A file that lays the card with no picture is told none, whatever land the ride is kept on.
     for (const of of BARE) for (const land of LANDS) expect(packTold(composedOf(of.file, bound(of, rideOn(land))).items).filter((item) => LANDS.some((l) => item.art!.address === landAddress(l.code!))), `${of.name}, a ride on ${land.code}`).toHaveLength(NONE);
-    console.log(`resume-card-land-bound: ${CARDED.length} files of ${SCREEN} lay the card, ${PICTURED.length} with its picture (${tally(families(PICTURED))}); with none: ${BARE.map((f) => f.name).join(', ') || 'none'}; lands of the data ${LANDS.length}; the pack holds ${HELD.map((l) => l.code).join(', ')}; it lacks ${LACKING.map((l) => l.code).join(', ') || 'none'}`);
+    console.log(`resume-card-land-bound: ${CARDED.length} files of ${SCREEN} lay the card, ${PICTURED.length} with its picture (${tally(families(PICTURED))}); with none: ${BARE.map((f) => f.name).join(', ') || 'none'}; lands of the data ${LANDS.length}; the site holds, by the page's rule, ${HELD.map((l) => l.code).join(', ')}; it lacks ${LACKING.map((l) => l.code).join(', ') || 'none'}`);
   });
 
   it('a ride kept on a land whose picture the site holds: the painter is told that land\'s file, filling its box, on the plate that stood there (O2620, O1598)', () => {
@@ -122,10 +139,11 @@ describe('the land\'s picture on the Resume card of Main, with a ride kept', () 
     console.log(`resume-card-land-bound: bound with a ride kept, the painter is told the land's picture in: ${tally(counts)} files`);
   });
 
-  it('a ride kept on a land the pack holds no row of: the painter is told no picture there, never another land\'s, and the plate stands as it stood', () => {
-    // NOT MEASURED where the pack has come to hold every land of the data: said aloud, and the made row of
-    // tests/ui/menu-pictures-fill.test.ts (a pack with no sheet at all) holds the reader's answer then.
-    if (LACKING.length === NONE) { console.log('resume-card-land-bound: NOT MEASURED, a land with no picture: the pack holds every land of the data'); return; }
+  it('a ride kept on a land neither the menus\' pack nor the kit holds a row of: the painter is told no picture there, never another land\'s, and the plate stands as it stood', () => {
+    // NOT MEASURED where the site has come to hold every land of the data (the menus' pack or the kit's register,
+    // by the page's rule): said aloud, and the made row of tests/ui/menu-pictures-fill.test.ts (a pack with no
+    // sheet at all) holds the reader's answer then.
+    if (LACKING.length === NONE) { console.log('resume-card-land-bound: NOT MEASURED, a land with no picture: the site holds every land of the data, in the menus\' pack or in the kit'); return; }
     const counts: Record<string, number> = {};
     for (const land of LACKING) {
       for (const of of PICTURED) {

@@ -7037,6 +7037,17 @@
     ],
     "status": "PROPOSAL (exact rules H7)"
   },
+  "menu.save.changed": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The one sentence of the banner of a save that cannot be written (the banner of `menu.save.cannot_save`) where a Retry found the stored profile changed while this page could not save (the press of `menu.save.retry`); one sentence on one line. Its buttons there: `menu.save.export_btn` first, `menu.save.load_saved` second",
+    "line": 16,
+    "pick": "PICK: the banner's sentence where a Retry found the stored profile changed while this page could not save (the keeper's row O2851). No line of the plan gives these words: game-plan/GAME-PLAN-exact-rules.md line 131 (H7) rules the case (\"If shared progress changed while blocked, do not overwrite it automatically; offer export of temporary progress or return to the existing saved profile\") and gives no wording for it. They are the lead's working words, in its ruling of Dec 11, 2026 to the scaffold builder (sb47), as its order of Dec 11, 2026, 1:06 AM MT to the data builder (pb62) carries it: \"the working words of O2851 enter the data as marked picks through pipeline/words.picks.tsv, as the plate of a stopped ride did. The sentence: Saved progress changed. This page is not saved. The button: Load saved. Working words until the planning sides or Brandons word; say so in the pick, with my ruling of tonight (sb47) as its ground\". Working words until the planning side's or Brandon's word; the key's name is the scaffold builder's pick, whose banner it is, in its line of Dec 11, 2026, 1:10 AM MT: \"`menu.save.changed` = \\\"Saved progress changed. This page is not saved.\\\" (the banner's one sentence where a Retry found the stored profile changed while this page could not save; exact rule H7 l.131, rule BN)\". TURNED TO ITS FIRST SENTENCE ALONE by the lead's order of Dec 11, 2026, 2:53 AM MT to the data builder (pb65): \"turn the pick of the key menu.save.changed in pipeline/words.picks.tsv to its first sentence alone, Saved progress changed.\" \"Why: the scaffold builders measure of the banner; the plan (H7, game-plan/GAME-PLAN-exact-rules.md l.131) rules the case and gives no words, so the words stay a pick on row O2851.\" The measure is the scaffold builder's, STATED in its line of Dec 11, 2026, 1:48 AM MT, not measured by the data builder: \"the sentence whole is set smaller by the painter in 110 of the banner's 156 carried files; \\\"Saved progress changed.\\\" alone fits as today's\". The second sentence of the first order, that this page is not saved, is no longer a word of the data",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.save.delete1_body": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "",
@@ -7366,6 +7377,17 @@
       "10. Title, Main menu, Resume and save prompts"
     ],
     "status": "PROPOSAL (G2R-13 Part 2 P2-54 (`remap_keys 10`))"
+  },
+  "menu.save.load_saved": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The second small button of the banner where a Retry found the stored profile changed while this page could not save (the view of `menu.save.changed`), after `menu.save.export_btn`: the store is read again and this page's temporary progress is dropped; one line",
+    "line": 17,
+    "pick": "PICK: the banner's second button where a Retry found the stored profile changed while this page could not save (the keeper's row O2851): the plan's \"return to the existing saved profile\". No line of the plan gives these words: game-plan/GAME-PLAN-exact-rules.md line 131 (H7) rules the case (\"If shared progress changed while blocked, do not overwrite it automatically; offer export of temporary progress or return to the existing saved profile\") and gives no wording for it. They are the lead's working words, in its ruling of Dec 11, 2026 to the scaffold builder (sb47), as its order of Dec 11, 2026, 1:06 AM MT to the data builder (pb62) carries it: \"the working words of O2851 enter the data as marked picks through pipeline/words.picks.tsv, as the plate of a stopped ride did. The sentence: Saved progress changed. This page is not saved. The button: Load saved. Working words until the planning sides or Brandons word; say so in the pick, with my ruling of tonight (sb47) as its ground\". Working words until the planning side's or Brandon's word; the key's name is the scaffold builder's pick, whose banner it is, in its line of Dec 11, 2026, 1:10 AM MT: \"`menu.save.load_saved` = \\\"Load saved\\\" (the banner's second small button there: the store read again, this page's temporary progress dropped; the first button is the standing menu.save.export_btn)\"",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
   },
   "menu.save.other_tab": {
     "file": "game-plan/GAME-PLAN-text.md",

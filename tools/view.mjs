@@ -54,6 +54,7 @@ import { afterEndSaid, SCROLLS, turnedWords, windowNames, windowsAsked } from '.
 import { committedReplayFiles, configWindows, isCommitted, CONFIG } from './lib/views-read.mjs';
 import { countLine, judgedRows, judgedText } from './lib/judged-list.mjs';
 import { JUDGED_DIR, isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
+import { refuseDataOnDisk } from './lib/judged-data.mjs';
 import { rideReadings } from './lib/judged-ride.mjs';
 import { WORDS as VIEWS_WORDS, capWords, clipLength, encoderFound, headlessHashes, heldWords, main as unitViews, writeWindow } from './views.mjs';
 
@@ -190,6 +191,9 @@ export async function main(a = args()) {
   // knownWords), then a word that does not go with what was asked (the list, a unit's views, a replay's still).
   const head = 'tools/view.mjs';
   knownWords(a, WORDS, { tool: 'npm run view', head });
+  // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
+  // the command ends here with NOT JUDGED (row O2013; tools/lib/judged-data.mjs).
+  refuseDataOnDisk();
   if (a.list !== undefined) {
     knownWords(a, LIST_WORDS, { tool: 'npm run view -- --list', head });
     return list(a);

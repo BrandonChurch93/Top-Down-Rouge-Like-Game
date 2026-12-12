@@ -9,7 +9,7 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { atan2 } from '../../core/math';
-import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, STATUS_THAWED, MAELSTROM_LOOK, MAELSTROM_SHATTER, MAELSTROM_SHATTER_SHAPE, MAELSTROM_SHATTER_ID_FROM, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
@@ -25,6 +25,7 @@ import type { LaidBox, PaintedBox } from './measure';
 import type { WorldPainter } from '../../contracts/world';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
+import { ShotBy } from './shot-by';
 import { ShotFlights } from './shot-flights';
 import { BoltPaths, flownBefore, namedAfter, stepOf } from './bolt-paths';
 import type { BoltPath } from './bolt-paths';
@@ -37,7 +38,12 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
-import { BEAT_STRIKE, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
+import { DEAD_FUSE_KIND, DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE, deadFuseLifeTicks, isDeadFuseLook, isDeadFusePop } from './dead-fuse';
+import { STRAY_COIN_KIND, STRAY_COIN_LOOK, StrayCoins, isStrayCoinLook } from './stray-coins';
+import { CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, CUTOFF_SNAP, CutoffArrows, cutoffArrowSize } from './cutoff-arrow';
+import { FLICK_LEG_KIND, FLICK_LEG_LOOK, FlickLegs, flickLegHalfWide } from './flick-leg';
+import { hasBar } from './standard-bar';
+import { BEAT_STRIKE, HAUL_BOSS, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
@@ -49,11 +55,11 @@ import { hasEntryChevron, hiddenMarker, hiddenReachL, hiddenShareLeast } from '.
 import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { aimAngle, angleOfWay } from './aim';
 import { markUnder } from './mark-under';
-import { wallCut } from './wall-clip';
+import { wallCut, wallShadow } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, STONE_FOOT_CLASSES, STONE_FOOT_FORM, WALL_FOOT_FORM } from './wall-foot';
 import { crankSpinOf } from './crank-wind';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
-import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterSide, musterWay } from './muster-band';
+import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterRowSlot, musterSide, musterWay } from './muster-band';
 import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
 import { reachesBand } from './wall-solids';
@@ -268,6 +274,44 @@ function wallBody(id: number): WallBody {
 }
 /** A box of a mark's paint cut, as the scene fills one (kinds.ts, DrawItem.paintCut, `boxes`). */
 type PaintBox = { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number };
+/** A mark's paint cut as the scene fills one with the walls' shadow (kinds.ts, DrawItem.paintCut). */
+type ShadowCut = { ring: { x: number; y: number; r: number } | undefined; boxes: PaintBox[]; wedges: CutPiece[] };
+/**
+ * The walls' shadow of one clipped mark (SceneModel.shadowOf; kit/REQUESTS.md R128): where and at which
+ * walls it was worked (`rev`: SceneModel.clipRev), whether no wall reaches the grown mark (`none`), its
+ * wedges, the boxes of the walls that reach it (`made`: every box ever made for it, used again), and the
+ * three words its items carry: the first listing's, the first's inside a locked ring's fence, the line's.
+ */
+interface Shadow {
+  rev: number; x: number; y: number; reach: number; none: boolean;
+  made: PaintBox[]; cut: ShadowCut; fenced: ShadowCut; line: ShadowCut;
+}
+/** A mark's paint cut as the scene fills one with the walls' boxes and no shadow (kinds.ts, DrawItem.paintCut; OWED O3080). */
+type BoxCut = { ring: { x: number; y: number; r: number } | undefined; boxes: PaintBox[] };
+/**
+ * The boxes of the clip's walls on one mark that carries no shadow (SceneModel.wallsOf; OWED O3080): where
+ * and at which walls they were worked (`rev`: SceneModel.clipRev), whether no wall reaches the grown mark
+ * (`none`), every box ever made for it (`made`, used again), and the three words its items carry: the first
+ * listing's, the first's inside a locked ring's fence, the line's.
+ */
+interface WallBoxes {
+  rev: number; x: number; y: number; reach: number; none: boolean;
+  made: PaintBox[]; cut: BoxCut; fenced: BoxCut; line: BoxCut;
+}
+/** A solid of the clip said as a box of a paint cut (src/contracts/world.ts, WorldItem.paintCut, `boxes`: the contract's capsule, as `hole` says one), written into `box`. */
+function boxInto(box: PaintBox, w: Solid['shape']): PaintBox {
+  const hx = w.kind === 'capsule' ? w.hx : 0;
+  const hy = w.kind === 'capsule' ? w.hy : 0;
+  const half = Math.hypot(hx, hy);
+  box.x = w.x - hx;
+  box.y = w.y - hy;
+  box.x2 = w.x + hx;
+  box.y2 = w.y + hy;
+  box.size = w.r;
+  box.size2 = half + w.r;
+  box.angle = half > 0 ? Math.atan2(hy, hx) : 0;
+  return box;
+}
 
 /** A box in hand: where bodyBox and knightBox answer (the model's own, used again at the next call). */
 const boxInFrame: Box = { x0: 0, y0: 0, x1: 0, y1: 0 };
@@ -579,6 +623,22 @@ export class SceneModel {
   private readonly patchFades = new PatchFades();
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
+  /**
+   * THE CENSER ON THE TICK OF ITS BURST (the keeper's row O2882, the ride of the real rules;
+   * tests/scenes/level/haul-censer-ride.test.ts). MEASURED on the Smoke-Chain Bearer's own role, 3 of 3
+   * loops: on the tick of the burst the lane's hazard is spent and the haul-back is laid one tick later, so
+   * for that one tick the rules hold nothing the censer is read from, and it was gone between the censer
+   * that rolled and the censer of the haul (kegs.ts, THE CENSER HAULED BACK: "a censer gone for the tell and
+   * back for the haul would read as a fault"). Kept here: the last tick his censer rolled, its hazard, his
+   * body, the lane's far end, the way back toward him and its half width.
+   * PICKS: (1) for ONE tick after the last it rolled, and only while his body stands and no haul of his is
+   * told, the censer is listed lying at the lane's far end, turned toward him, not hauled: as the haul's own
+   * item lies while told, so nothing moves when the haul is laid. To undo: `tick` never set (tick()).
+   * (2) Under the number it rolled by, since the haul's number is not yet given. (3) The Bearer alone, by the
+   * Bestiary's id (kegs.ts, HAUL_BOSS): a Fuse Roll's keg of another Bombardier bursts and is gone, as before.
+   * (4) No chain on that tick: the chain is listed with the haul's own hazard (kegs.ts, THE CHAIN).
+   */
+  private readonly censerRolled = { tick: -1, id: 0, owner: 0, x: 0, y: 0, half: 0, heading: 0 };
   /** The rolling kegs of the picture being listed, the highest first (the array's objects are used again; how many are in use is the picture's own count). */
   private readonly rollsNow: { id: number; x: number; y: number; half: number; heading: number; flown: number; from: number; until: number }[] = [];
   /**
@@ -591,6 +651,12 @@ export class SceneModel {
   private clipWallsNow: readonly Solid[] = [];
   private clipTick = -1;
   private clipSolids: readonly Solid[] | undefined = undefined;
+  /** How many times the walls of the clip were read anew (clipsFor): a shadow worked at another count is worked again. */
+  private clipRev = 0;
+  /** Each clipped mark's shadow by the hazard's id (shadowOf): kept while the mark is listed, its lists used again. */
+  private readonly shadows = new Map<number, Shadow>();
+  /** Each other mark's boxes of the clip's walls by the hazard's id (wallsOf; OWED O3080): made at the first picture a wall reaches it, kept while it is listed, its lists used again. */
+  private readonly firstWalls = new Map<number, WallBoxes>();
   private readonly clips = new Map<number, { x: number; y: number; r: number; dir: number; half: number; cut: CutPiece[] | null }>();
   /**
    * The weapon's shapes the scene saw (kit/REQUESTS.md R24), by the shape's id: where it lay at the last tick
@@ -1029,6 +1095,12 @@ export class SceneModel {
   private readonly runner: BodyCircle = { x: 0, y: 0, r: 0 };
   /** The moment of every body, for a painter of src/world/ (bodies.ts): its steady facing, its last hit, the dead. */
   private readonly moments = new BodyMoments();
+  /** The Camp Looters' running bursts and the stray coins each has dropped (stray-coins.ts; kit/REQUESTS.md R162). */
+  private readonly strayCoins = new StrayCoins();
+  /** The leg of the Knife Flick the Runner tells now (flick-leg.ts; kit/REQUESTS.md R161). */
+  private readonly flickLegs = new FlickLegs();
+  /** The Hart's pale arrow of the link that stands (cutoff-arrow.ts; kit/REQUESTS.md R45). */
+  private readonly cutoffArrows = new CutoffArrows();
   private readonly props = new PropSounds();
   private readonly brokenProps = new BrokenProps();
   private readonly goneBarriers = new GoneBarriers();
@@ -1036,10 +1108,20 @@ export class SceneModel {
   private readonly skylordBlocks = new SkylordBlocks();
   private fightNow: BossFight | null = null;
   private readonly shotFlights = new ShotFlights();
+  /** Whose missile each shot is (shot-by.ts; src/contracts/world.ts, WorldItem.by). */
+  private readonly shotBy = new ShotBy();
+  private readonly sawBody = (id: number): string | undefined => this.moments.bodyOf(id);
   /** The lines of the bolts the rules lay as several pieces, kept from their tell (bolt-paths.ts). */
   private readonly boltPaths = new BoltPaths();
   /** The bodies that left through a gate and are drawn on (gate-leaving.ts; O1082). */
   private readonly gateLeavers = new GateLeavers();
+  /**
+   * The bodies a fight named as its boss in the stronger form (pictureOf; kit/REQUESTS.md R164): each one's
+   * id from the first tick the scene saw its fight say so (tick), kept until the model is made anew (reset),
+   * since the rules end the fight on the tick of his death (src/sim/boss/index.ts) and his dead body, his
+   * blast, his ash and his leaving through the gate are listed after it. One id a fight; nothing a picture.
+   */
+  private readonly strongerSeen = new Set<number>();
   /** The side a living body is drawn with at the tick in hand (bodies.ts), as an elite's kept place reads it; the tick and the rider's x it is asked with. */
   private sideAt = 0;
   private sideRiderX = 0;
@@ -1302,6 +1384,9 @@ export class SceneModel {
     this.tickCount = 0;
     this.fadeHeld = false;
     this.effects = [];
+    this.strayCoins.reset();
+    this.flickLegs.reset();
+    this.cutoffArrows.reset();
     this.nextEffectId = 1;
     this.flashAt.clear();
     this.moments.reset();
@@ -1312,8 +1397,10 @@ export class SceneModel {
     this.skylordBlocks.reset();
     this.fightNow = null;
     this.shotFlights.reset();
+    this.shotBy.reset();
     this.boltPaths.reset();
     this.gateLeavers.reset();
+    this.strongerSeen.clear();
     this.riderFlashUntil = 0;
     this.worldTickSeen = -1;
     this.gateAtWorldTick = 0;
@@ -1343,8 +1430,11 @@ export class SceneModel {
     this.zoomStood = true;
     this.hazardSeen.clear();
     this.kegRolls.clear();
+    this.censerRolled.tick = -1;
     this.patchFades.reset();
     this.clips.clear();
+    this.shadows.clear();
+    this.firstWalls.clear();
     this.clipTick = -1;
     this.clipSolids = undefined;
     this.shapesSeen.clear();
@@ -1668,6 +1758,8 @@ export class SceneModel {
   /** After each tick of the rules, with the events of that tick. */
   tick(state: State, events: readonly SimEvent[]): void {
     const now = state.clock.tick;
+    // A boss in its stronger form keeps his further picture after his fight is gone (strongerSeen; pictureOf).
+    if (state.boss !== null && state.boss.stronger === true && state.boss.role !== LORD_ROLE) this.strongerSeen.add(state.boss.enemyId);
     // True on the first telling of a tick of the rules: a held world tells the same tick again.
     const worldNew = now !== this.worldTickSeen;
     if (worldNew) {
@@ -1762,6 +1854,23 @@ export class SceneModel {
       fx.since = now;
       fx.faced = r.facing;
     }
+    // THE CAMP LOOTER'S STRAY COINS (stray-coins.ts; kit/REQUESTS.md R162): a burst of the look `coin_stray`
+    // on each tick of his Sprint burst the painter names, at his ground point, with his radius and his way,
+    // none moved after, for the painter's count of ticks. Asked once of a tick of the rules, as the hoof dust.
+    // At the cap of the marks (add) the oldest mark gives way, as for every mark of the scene.
+    if (worldNew) {
+      this.strayCoins.tick(state.enemies, now, (e, way) => {
+        const fx = this.add(STRAY_COIN_KIND, STRAY_COIN_LOOK, flashTick, this.strayCoins.lifeTicks(), e.pos.x, e.pos.y, 0, 0, e.radius, 0, 0, false);
+        fx.angle = way;
+      });
+    }
+    // THE LEG OF THE RUNNER'S KNIVES (flick-leg.ts; kit/REQUESTS.md R161): kept from the leg's first tick, with
+    // the hand at the body's place on that tick, to the tick before the release. Read on every telling: it
+    // is the rules' own clock, and a tick told again while the world stands changes nothing.
+    this.flickLegs.tick(state.boss, now, state.boss === null ? null : enemyById(state, state.boss.enemyId)?.pos ?? null);
+    // THE HART'S PALE ARROW (cutoff-arrow.ts; kit/REQUESTS.md R45): begun by the Hart's own word (onEvent,
+    // bossBeat), it ends here with its fight, with the Hart's body or with a wall told anew.
+    this.cutoffArrows.tick(state.boss, now, state.boss !== null && enemyById(state, state.boss.enemyId) !== undefined);
     // The rings of the kegs and of the Great Barrel as they stand after this tick (kegs.ts): what a strike
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
@@ -1790,6 +1899,15 @@ export class SceneModel {
         kept.flown = roll.flown;
         kept.tick = now;
       } else kept.flown = roll.flown;
+      // The Bearer's censer (censerRolled): where it rolls to, kept for the tick of its burst; a haul of his ends it.
+      const last = this.censerRolled;
+      if (roll.hauled) {
+        if (h.ownerId === last.owner) last.tick = -1;
+      } else if (roll.rolls && enemyById(state, h.ownerId)?.body === HAUL_BOSS) {
+        last.tick = now; last.id = h.id; last.owner = h.ownerId;
+        last.x = roll.x0 + roll.ux * roll.length; last.y = roll.y0 + roll.uy * roll.length;
+        last.half = roll.half; last.heading = Math.atan2(-roll.uy, -roll.ux);
+      }
     }
     for (const [id, kept] of this.kegRolls) if (kept.tick !== now) this.kegRolls.delete(id);
     // The land rules' patches as they stand after this tick: one that ran out begins its fade (patch-fades.ts).
@@ -1831,6 +1949,8 @@ export class SceneModel {
     // A boss's part that left with its killed boss (T51; bodies.ts, partsFell): kept as a dead body by the
     // frame's record of its leaving, on the step of the kill, before the look below forgets the part.
     this.moments.partsFell(state.departed);
+    // Whose missile each shot is (shot-by.ts): before the bodies' memory forgets the ones that went in this tick.
+    this.shotBy.tick(state, this.sawBody);
     this.moments.tick(state);
     // The rider's turn: the tick his facing is another than at the tick before.
     const faces = state.rider.facing;
@@ -2154,6 +2274,19 @@ export class SceneModel {
         // 4:11 PM MT): at the strike of its ring, as the rules say it, with the ring's id, middle and radius.
         // A keg the barrel sets off says its own strike on the barrel's tick and is laid here as every keg is.
         if (e.beat !== BEAT_STRIKE || e.hazard < 0) break;
+        // THE DEAD FUSE'S POP (dead-fuse.ts; kit/REQUESTS.md R195): on the tick the rules say its beat, two
+        // bursts with the hazard's id, its middle and its radius, for the pop's life; `stateSince` the tick
+        // it went off, on the scene's clock. The first lies on the ground, the second over the bodies (list).
+        const pop = state.hazards.find((h) => h.id === e.hazard);
+        if (pop !== undefined && isDeadFusePop(pop) && pop.shape.kind === 'circle') {
+          const born = e.tick + this.stoodBefore;
+          for (const look of DEAD_FUSE_LOOKS_LISTED) {
+            const fx = this.add(DEAD_FUSE_KIND, look, born, deadFuseLifeTicks(), pop.shape.x, pop.shape.y, 0, 0, pop.shape.r, 0, 0, false);
+            fx.itemId = e.hazard;
+            fx.since = born;
+          }
+          break;
+        }
         // The ring as the state holds it; one spent by its first hit is gone from the state on the tick its
         // strike is said (MEASURED on LA1.7, 86 of 601 strikes of a 20-minute ride): then as it stood last.
         let look: ReturnType<typeof burstOf> = null;
@@ -2341,6 +2474,12 @@ export class SceneModel {
         else this.chestRing(e.tick, e.pos.x, e.pos.y);
         break;
       case 'bossBeat': {
+        // The Hart's snap on the last beat of a linked tell (cutoff-arrow.ts; kit/REQUESTS.md R45): the
+        // arrow's first tick, said by the fight's own body.
+        if (e.moment === CUTOFF_SNAP) {
+          if (state.boss !== null && e.id === state.boss.enemyId) this.cutoffArrows.heard(state.boss, state.clock.tick);
+          break;
+        }
         // The Ogre's shuffle step (kinds.ts, RING_SHUFFLE_DUST: the effects' painter's row of Dec 7, 2026,
         // 7:10 AM MT): one puff where the step fell, for the life of the step's cue. Its place, its size and
         // its bearing are the state's own of this tick and are never moved after; its sign is reckoned from
@@ -3110,6 +3249,10 @@ export class SceneModel {
       this.clipSolids = state.field.solids;
       this.clipWallsNow = clipWalls(state);
       this.clips.clear();
+      // A shadow no mark asked for since the walls were last read is of a mark that is gone.
+      for (const [id, kept] of this.shadows) if (kept.rev !== this.clipRev) this.shadows.delete(id);
+      for (const [id, kept] of this.firstWalls) if (kept.rev !== this.clipRev) this.firstWalls.delete(id);
+      this.clipRev++;
     }
   }
 
@@ -3500,7 +3643,10 @@ export class SceneModel {
     // The locked ring's fence stands on it as on the first (hazard), beside the boxes where both cut.
     if (walled && this.lineWallCut) {
       const walls = this.lineCutOf(first);
-      if (walls !== undefined) it.paintCut = first.paintCut === undefined ? walls : this.fencedOf(walls);
+      if (walls !== undefined) {
+        const mine = first.paintCut;
+        it.paintCut = mine === undefined ? walls : mine.wedges !== undefined ? this.shadowLine(first, walls) : mine.boxes !== undefined ? this.boxedLine(first, walls) : this.fencedOf(walls);
+      }
     }
     return it;
   }
@@ -3519,9 +3665,10 @@ export class SceneModel {
    * a lane's with square ends (its `x`, `y` lies on its middle line, half its spine from its middle) the way
    * to its farther corners and the outset. Every wall the ground has whose body that circle reaches or
    * touches, shown in the picture or not.
-   * NOT SAID (the rest of that word, kit/REQUESTS.md R95, its own row): the walls' shadow, a wall that
-   * stands among the solids of a field with no legal ground, and the boxes on the first listing. The ring
-   * wall's face is said on both listings (hazard, fenceOf).
+   * NOT SAID here: the boxes of the clip's walls as the rules hold them, which stand on both listings of
+   * every mark they reach: with the walls' shadow on a round mark, a ring and a sector with the clip
+   * (shadowOf, R128), alone on every other (wallsOf, OWED O3080). The ring wall's face is said on both
+   * listings (hazard, fenceOf).
    */
   private lineCutOf(first: DrawItem): DrawItem['paintCut'] {
     const reach = this.grownReach(first, hazardLookParts(first.look).shape === 'capsule');
@@ -3617,8 +3764,15 @@ export class SceneModel {
    *    world.ts). To undo: `tougher && form === 'regular'` in the first line below.
    *  - A lord's body (the fight's own, the fight's role the lord's): the fight's phase from the second on
    *    (BossFight.phase; absent = the first). No boss takes the word, so the two never meet.
-   * NOT DONE: a boss that is no lord in its stronger form (BossFight.stronger, the contract's key, which
-   * is not on main yet).
+   *  - A boss that is no lord, in its stronger form (kit/REQUESTS.md R164; src/sim/contract/types.ts,
+   *    BossFight.stronger: "The scene reads it for the body's further picture"; game-plan/ENEMIES-bosses.md
+   *    l.202): the further picture, on the fight's own body alone, while the fight says so and after the
+   *    fight is gone from the state (strongerSeen: the rules end the fight on the tick of his death), so
+   *    that he dies, bursts, lies in ash and leaves through his gate in the picture he lived with.
+   *    PICK: a lord reads his phase alone and never this word. To undo: drop the role's test in tick and
+   *    ask the word before the lord's branch below.
+   *    PICK: the id is kept until the model is made anew (reset), not until his last item is gone; a
+   *    body's id is of one run (State.nextId). To undo: take the id out where his last record ends.
    */
   private pictureOf(tougher: boolean, id: number, fight: BossFight | null): number | undefined {
     if (tougher) return FURTHER_PICTURE;
@@ -3626,6 +3780,8 @@ export class SceneModel {
       const phase = fight.phase;
       return phase !== undefined && phase > FIRST_PICTURE ? phase : undefined;
     }
+    if (this.strongerSeen.has(id)) return FURTHER_PICTURE;
+    if (fight && fight.enemyId === id && fight.stronger === true) return FURTHER_PICTURE;
     return undefined;
   }
 
@@ -3640,7 +3796,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
-    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined;
+    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined; it.by = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -4197,6 +4353,13 @@ export class SceneModel {
     // MT: "They are floor paint: laid under every body"): under every body and the knight, over the ground
     // shapes and outside their one capped layer (view.ts, isGroundLook: a `shape` alone is of it).
     for (const fx of this.effects) if (isFloorPaint(fx)) this.effect(fx, flashNow, a, rx, ry);
+    // THE DEAD FUSE'S FLASH AND GRIT (dead-fuse.ts; the lead's ruling of Dec 6, 2026, 5:39 AM MT: "the flash and
+    // the grit under the bodies' feet"): on the ground, the last thing before the bodies.
+    // PICK (the ruling names no place among the things of the ground): over the marks' fills, the ground
+    // shapes and the floor's paint, so the warm flash is not reddened by a mark it lies in
+    // (game-plan/ENEMIES-behaviours.md l.305, "Never leave red danger fill on this branch"). To undo: move
+    // this one line.
+    for (const fx of this.effects) if (isDeadFuseShown(fx, DEAD_FUSE_LOOK)) this.effect(fx, flashNow, a, rx, ry);
 
     // The ring of the knight's safety, one item more of his kind (kinds.ts, RIDER_FORM; kit/REQUESTS.md R85;
     // the lead's ruling of Dec 4, 2026, 3:45 AM MT: "listed among the floor paint where RING_REVIVE_FLOOR
@@ -4234,6 +4397,11 @@ export class SceneModel {
     // floor): after the map's walls and gates, under the gems, the gold, the pickups and the chests, as the
     // map's edge is. To undo: move this one call.
     if (ringStands) this.wallOf(ringStands, state);
+
+    // The Camp Looter's stray coins (stray-coins.ts; the lead's word of Dec 5, 2026, 3:36 PM MT: "the scene
+    // lists the coin_stray item BEFORE the gems (after the hazards under bodies), so that it lies under gems,
+    // coins, pickups, chests and bodies"): the last thing before the gems.
+    for (const fx of this.effects) if (isStrayCoinShown(fx)) this.effect(fx, flashNow, a, rx, ry);
 
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
@@ -4378,6 +4546,10 @@ export class SceneModel {
       // ct48 of Dec 10, 2026, 2:57 AM MT), so that a body turned to its heading falls the way it flew and a
       // fight's body keeps the aim it had at the blow. To undo: this line.
       it.angle = d.didAim;
+      // And the way it moved on its last step alive (bodies.ts, DeadBody.didWay: the lead's sc192 of Dec 10,
+      // 2026, 7:20 PM MT), none where it stood, so that a body that leaned by its way holds that lean through
+      // the freeze of its death. `speed` stays 0: the body moves no more. To undo: this line.
+      it.moveAngle = d.didWay;
       // A part that died with its boss says how it stood (T51; bodies.ts, partsFell).
       it.stand = d.stand;
       it.picture = this.pictureOf(d.tougher, d.id, fight);
@@ -4563,6 +4735,21 @@ export class SceneModel {
     // And the censer hauled back (kegs.ts, THE CENSER HAULED BACK): the same item; told, it lies at the lane's far end.
     const rolls = this.rollsNow;
     let rollsCount = 0;
+    const putRoll = (id: number, x: number, y: number, half: number, heading: number, flown: number, from: number, until: number): void => {
+      let at = rolls[rollsCount];
+      if (!at) {
+        at = { id: 0, x: 0, y: 0, half: 0, heading: 0, flown: 0, from: 0, until: 0 };
+        rolls.push(at);
+      }
+      at.id = id; at.x = x; at.y = y; at.half = half; at.heading = heading; at.flown = flown; at.from = from; at.until = until;
+      rollsCount++;
+      // The highest first: the few of a picture, put in their place as they come.
+      for (let k = rollsCount - 1; k > 0 && (rolls[k - 1]!.y > rolls[k]!.y || (rolls[k - 1]!.y === rolls[k]!.y && rolls[k - 1]!.id > rolls[k]!.id)); k--) {
+        const up = rolls[k - 1]!;
+        rolls[k - 1] = rolls[k]!;
+        rolls[k] = up;
+      }
+    };
     if (lookFor(KEG_KIND, KEG_ROLL, '') !== null) {
       for (const h of state.hazards) {
         const roll = rollOf(h);
@@ -4572,20 +4759,11 @@ export class SceneModel {
         const x = roll.x0 + roll.ux * flown;
         const y = roll.y0 + roll.uy * flown;
         if (!seen(x, y, roll.half)) continue;
-        let at = rolls[rollsCount];
-        if (!at) {
-          at = { id: 0, x: 0, y: 0, half: 0, heading: 0, flown: 0, from: 0, until: 0 };
-          rolls.push(at);
-        }
-        at.id = h.id; at.x = x; at.y = y; at.half = roll.half; at.heading = roll.heading; at.flown = flown; at.from = h.liveAt; at.until = h.endAt;
-        rollsCount++;
-        // The highest first: the few of a picture, put in their place as they come.
-        for (let k = rollsCount - 1; k > 0 && (rolls[k - 1]!.y > rolls[k]!.y || (rolls[k - 1]!.y === rolls[k]!.y && rolls[k - 1]!.id > rolls[k]!.id)); k--) {
-          const up = rolls[k - 1]!;
-          rolls[k - 1] = rolls[k]!;
-          rolls[k] = up;
-        }
+        putRoll(h.id, x, y, roll.half, roll.heading, flown, h.liveAt, h.endAt);
       }
+      // The Bearer's censer on the tick of its burst (censerRolled): lying at the lane's far end, toward him.
+      const last = this.censerRolled;
+      if (last.tick === now - 1 && enemyById(state, last.owner) !== undefined && seen(last.x, last.y, last.half)) putRoll(last.id, last.x, last.y, last.half, last.heading, 0, now, now);
     }
     // THE FIGURES OF A ROW (row-figures.ts; Hazard.figures; the lead's ruling of Dec 6, 2026, 3:19 PM MT:
     // "the guards of the land from bodies the pack holds, each in its own walk, washed pale and see-through,
@@ -4935,6 +5113,14 @@ export class SceneModel {
     // every body, which is laid right above; kit/02-SUBJECT.md l.82 orders what stands and not a mark's
     // line): after those solids too, so the line is the last thing before the health marks, as it is over
     // every solid that stands among the bodies. To undo: move this block above the `layUpTo(true, 0)` over it.
+    // THE DEAD FUSE'S SMOKE (dead-fuse.ts; the ruling of 5:39 AM MT: "the puffs over the bodies (smoke is in
+    // the air)"; kit/REQUESTS.md R197: the health marks "are listed after the Dead Fuse's smoke ..., so that
+    // they are drawn over it: no puff lies over a bar"): over every body, under every health mark, and so
+    // under the knight as the health marks are.
+    // PICK (neither line orders the smoke and a danger mark's pale line): under the line, so no puff hides
+    // a line that warns (kit/addenda/029, rule 5: the line "lies above every body"). To undo: move this one
+    // line below the lines'.
+    for (const fx of this.effects) if (isDeadFuseShown(fx, DEAD_FUSE_SMOKE)) this.effect(fx, flashNow, a, rx, ry);
     for (const i of this.lined) this.lineOf(i, bounds !== undefined);
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
@@ -4952,7 +5138,7 @@ export class SceneModel {
     const pixelL = this.pointLOf(cam) / this.screenPxPerPt;
     for (const e of bodies) {
       if (barsHidden) break;
-      if (!FORMS_WITH_HEALTH.includes(e.form) || barAtTopShows(state, e.id)) continue;
+      if (!hasBar(e) || barAtTopShows(state, e.id)) continue;
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
       if (!seen(x, y, e.radius)) continue;
@@ -5410,9 +5596,40 @@ export class SceneModel {
     // Its shadow is an item of its own, under the bodies (kegLobs, above the ground shapes).
     this.kegLobs(state, now, a, '');
 
+    // THE LEG OF THE RUNNER'S KNIVES (flick-leg.ts; kit/REQUESTS.md R161): one burst of the look `flick_leg`
+    // with the fight's number, from the hand (kept) to the root, its share by the rules' clock, where a
+    // painter answers for the look (NO STAND-IN).
+    // PICK (R161 names no place in the order): over every body, with the keg in the air, as a shot in
+    // flight lies over the bodies. To undo: move this block.
+    const leg = this.flickLegs.shown(now);
+    if (leg !== null && lookFor(FLICK_LEG_KIND, FLICK_LEG_LOOK, '') !== null) {
+      const it = this.item(FLICK_LEG_KIND, leg.fight, leg.x, leg.y, flickLegHalfWide());
+      it.x2 = leg.x2;
+      it.y2 = leg.y2;
+      it.look = FLICK_LEG_LOOK;
+      it.t = clamp01((now + a - leg.first) / this.flickLegs.legTicks());
+      if (this.reduceMotion) it.flags = FLAG.reduceMotion;
+    }
+
+    // THE HART'S PALE ARROW (cutoff-arrow.ts; kit/REQUESTS.md R45): one burst of the look `cutoff_arrow` with
+    // the fight's number, from the wall's inside end to the gap, its share by the rules' clock, where a
+    // painter answers for the look (NO STAND-IN).
+    // PICK (R45 names no place in the order): with the leg, over every body. The lines of a tell are read
+    // over the bodies in this game (the edges of a danger mark, above), and the knight rides to the gap the
+    // arrow points at. To undo: move this block.
+    const arrow = this.cutoffArrows.shown(now);
+    if (arrow !== null && lookFor(CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, '') !== null) {
+      const it = this.item(CUTOFF_ARROW_KIND, arrow.fight, arrow.x, arrow.y, cutoffArrowSize());
+      it.x2 = arrow.x2;
+      it.y2 = arrow.y2;
+      it.look = CUTOFF_ARROW_LOOK;
+      it.t = clamp01((now + a - arrow.first) / (arrow.until - arrow.first));
+      if (this.reduceMotion) it.flags = FLAG.reduceMotion;
+    }
+
     // The scene's own marks, in the order they began; the numbers last, on top of all. But the sparks and
     // the death bursts of the foes, which lie with their bodies (ofBody, above; sparksLie).
-    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && !isStrayCoin(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
     // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
     // (A screen of the app's own needs no word here: its door drops the numbers at the call, setFieldHalted.)
     const cutNumbers = numbersCut(state);
@@ -5821,11 +6038,14 @@ export class SceneModel {
 
   /**
    * THE MUSTER LINE'S ROW, SEEN WHERE IT HURTS (muster-band.ts; card W4, game-plan/ENEMIES-bosses.md l.524):
-   * for each side that is live, ONE band, the capsule that hurts on this tick as the rules hold it: a plain
+   * for each side that is live, ONE band, the capsule or the box that hurts on this tick as the rules hold it: a plain
    * live danger capsule with no word of a printed mark, under the hazard's own id. Its printed mark, the
    * floor still to be struck, is listed before it among the marks (hazard). A STAND-IN, never shown as art.
    * The locked ring's fence is said on it as on every mark of the ground (hazard, fenceOf).
    */
+  /** The row of a side that is a box, written anew for each (muster-band.ts, musterRowOf). */
+  private readonly musterRow = musterRowSlot();
+
   private musterBands(state: State, now: number, a: number): void {
     // THE BAND AS THE EFFECTS' PAINTER'S PICTURE (muster-band.ts, MUSTER_BAND_LOOK; the scene's answers to him
     // of Dec 6, 2026, 4:16 PM MT and his ask of 4:50 PM MT): where a painter answers it, the band is listed
@@ -5840,7 +6060,7 @@ export class SceneModel {
     const painted = painter !== null && painter !== lookFor(MUSTER_BAND_KIND, '', MUSTER_BAND_FORM);
     const ring = state.boss?.ring;
     for (const h of state.hazards) {
-      const row = musterRowOf(h);
+      const row = musterRowOf(h, this.musterRow);
       if (row === null) continue;
       const it = this.item(painted ? MUSTER_BAND_KIND : 'hazard', h.id, row.x0, row.y0, row.r);
       it.x2 = row.x1;
@@ -5858,6 +6078,11 @@ export class SceneModel {
         it.form = h.phase;
         it.t = 1;
         it.look = hazardLook('capsule', h.class);
+        // A row that is a box says its rectangle, as a box's lane does (hazard): its half length and its way.
+        if (row.half !== undefined && row.way !== undefined) {
+          it.size2 = row.half;
+          it.angle = row.way;
+        }
         // Seen and hurting no more (WorldItem.seen, on the rows hazard and warning): the band says it as the side's mark does.
         if (seenSpent(h)) it.seen = 'spent';
       }
@@ -6045,6 +6270,8 @@ export class SceneModel {
       it.y2 = s.y0;
       // Its way, and with the scene's memory of its flight the bow's mouth and the way flown (shot-flights.ts).
       const flight = this.shotFlights.of(h.id);
+      // Whose missile it is (shot-by.ts; src/contracts/world.ts, WorldItem.by): absent where there is none to say.
+      it.by = this.shotBy.of(h.id);
       const stepX = s.x1 - s.x0;
       const stepY = s.y1 - s.y0;
       it.angle = stepX !== 0 || stepY !== 0 ? Math.atan2(stepY, stepX) : flight !== undefined ? flight.way : 0;
@@ -6063,6 +6290,23 @@ export class SceneModel {
       if (h.flown !== undefined) it.flown = Math.max(0, h.flown) + alpha * stepL;
       else if (flight !== undefined) it.flown = flight.behind + alpha * stepL;
       shape = s.kind;
+    } else if (s.kind === 'box' && shot) {
+      // A box that is a shot (footprint.ts, isShot: the front of a bolt line that travels; lent to the lords'
+      // builder by the scene's builder, Dec 10, 2026, 9:00 PM MT): its head runs from the front the scene saw
+      // at the tick before to the front now (shot-flights.ts, front: the far end of the capsule that lies in
+      // the box), as wide as the box, its way the box's own, with the flight the scene kept of it.
+      const lane = laneOf(s)!;
+      const flight = this.shotFlights.of(h.id);
+      const was = flight !== undefined && flight.was !== undefined ? flight.was : { x: lane.x1, y: lane.y1 };
+      it = this.item('shot', h.id, lerp(was.x, lane.x1, alpha), lerp(was.y, lane.y1, alpha), lane.r);
+      it.x2 = was.x;
+      it.y2 = was.y;
+      it.angle = lane.way ?? 0;
+      if (h.mouth !== undefined) it.from = h.mouth;
+      else if (flight !== undefined) it.from = flight.mouth;
+      if (h.flown !== undefined) it.flown = Math.max(0, h.flown) + alpha * Math.hypot(lane.x1 - was.x, lane.y1 - was.y);
+      else if (flight !== undefined) it.flown = flight.behind + alpha * flight.step;
+      shape = 'capsule';
     } else if (s.kind === 'capsule' || s.kind === 'box') {
       // A lane: a capsule as it is, a box as the capsule that lies in it with its rectangle said (footprint.ts, laneOf).
       let lane = laneOf(s)!;
@@ -6096,9 +6340,12 @@ export class SceneModel {
       throw new Error(`The scene has no row for the hazard shape "${(s as { kind: string }).kind}" (hazard ${h.id}, ${h.attack})`);
     }
     // The walls' clip of a round mark, a ring or a sector (clipOf): what is left of it, where a wall cuts it.
+    // And of its PAINT (shadowOf; R128): the walls' shadow of the grown mark and the boxes of those walls.
+    let shadow: Shadow | undefined;
     if (!shot && h.clip === 'walls') {
       if (s.kind === 'circle' || s.kind === 'ring') it.cut = this.clipOf(h, s.x, s.y, it.size, 0, Math.PI);
       else if (s.kind === 'sector') it.cut = this.clipOf(h, s.x, s.y, it.size, s.dir, s.halfAngle);
+      if (s.kind === 'circle' || s.kind === 'ring' || s.kind === 'sector') shadow = this.shadowOf(h, s.x, s.y, it.size + this.markOutset);
     }
     // The hole of a shape that has one (kinds.ts, DrawItem.hole; kit/REQUESTS.md R81): the rules' box as it
     // stands, said as a box is said (footprint.ts, laneOf), beside the whole's or the footprint's own places.
@@ -6233,9 +6480,13 @@ export class SceneModel {
     // PICK (the order says "a mark" and names no owner and no kind; src/contracts/world.ts gives the word to
     // "kinds hazard and warning"): every mark this lists on the ground, a boss's, an enemy's and the field's,
     // a danger and a notice alike. To undo: an owner or a kind asked here.
+    // The boxes of the clip's walls on every other mark of the ground (wallsOf; OWED O3080).
+    const boxed = !shot && shadow === undefined ? this.wallsOf(h, it.x, it.y, this.grownReach(it, shape === 'capsule')) : undefined;
+    if (shadow !== undefined) it.paintCut = shadow.cut;
+    else if (boxed !== undefined) it.paintCut = boxed.cut;
     if (!shot && this.fenceStands) {
       const f = this.fence;
-      if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, shape === 'capsule') > f.r) it.paintCut = this.fenceCut;
+      if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, shape === 'capsule') > f.r) it.paintCut = shadow !== undefined ? shadow.fenced : boxed !== undefined ? boxed.fenced : this.fenceCut;
     }
     return it;
   }
@@ -6455,6 +6706,133 @@ export class SceneModel {
   }
 
   /**
+   * THE WALLS' SHADOW OF A CLIPPED MARK'S PAINT (kit/REQUESTS.md R128; src/contracts/world.ts,
+   * WorldItem.paintCut, `wedges` and `boxes`; the marks' painter's figures of Dec 11, 2026, 2:23 AM MT): for
+   * a round mark, a ring or a sector whose hazard carries the walls' clip, about its own place `x`, `y` out
+   * to `reach` (its size and the paint's outset): the few wedges of wall-clip.ts, wallShadow, and the box of
+   * every wall of the clip whose body stands nearer than `reach` (the contract's capsule, as `hole` says
+   * one). Undefined where no wall stands that near (the grown mark is whole), and where the printed middle
+   * is not the middle the rules cut from (clipOf: nothing is cut there).
+   * PICK (the lead's word of Dec 6, 2026, 12:04 AM MT put the MAP's walls on the line alone, "so no pixel
+   * of any paint moves"; the contract's `boxes` asks every solid of the clip on a mark, and the marks'
+   * painter's measure is that wedges alone end the fill in a stair inside the wall's body): on a mark with
+   * the walls' clip the first listing carries these boxes beside the wedges. To undo: leave `boxes` empty
+   * in `cut` and `fenced` and keep them on `line`. ("And on no other" stood here until OWED O3080: wallsOf.)
+   */
+  private shadowOf(h: Hazard, x: number, y: number, reach: number): Shadow | undefined {
+    if (this.clipWallsNow.length === 0) return undefined;
+    const centre = clipCentre(wholeOf(h.shape));
+    if (centre === null || centre.x !== x || centre.y !== y) return undefined;
+    let kept = this.shadows.get(h.id);
+    if (kept === undefined) {
+      const boxes: PaintBox[] = [];
+      const wedges: CutPiece[] = [];
+      kept = {
+        rev: -1, x: 0, y: 0, reach: 0, none: true, made: [],
+        cut: { ring: undefined, boxes, wedges }, fenced: { ring: this.fence, boxes, wedges }, line: { ring: undefined, boxes: [], wedges },
+      };
+      this.shadows.set(h.id, kept);
+    }
+    if (kept.rev !== this.clipRev || kept.x !== x || kept.y !== y || kept.reach !== reach) {
+      const boxes = kept.cut.boxes;
+      boxes.length = 0;
+      kept.none = wallShadow(x, y, reach, this.clipWallsNow, kept.cut.wedges) === null;
+      if (!kept.none) {
+        for (let i = 0; i < this.clipWallsNow.length; i++) {
+          const w = this.clipWallsNow[i]!.shape;
+          if (!(solidGap(w, x, y) < reach)) continue;
+          const box = kept.made[boxes.length] ?? (kept.made[boxes.length] = { x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0 });
+          boxes.push(boxInto(box, w));
+        }
+      }
+      kept.x = x;
+      kept.y = y;
+      kept.reach = reach;
+    }
+    kept.rev = this.clipRev;
+    return kept.none ? undefined : kept;
+  }
+
+  /**
+   * THE BOXES OF THE CLIP'S WALLS ON EVERY OTHER MARK (OWED O3080, the lead's sc216 of Dec 11, 2026; src/
+   * contracts/world.ts, WorldItem.paintCut, `boxes`: "every one that reaches the grown mark, and none that
+   * lies clear of that circle ... They stand on a mark of any shape, with the hazard's clip or without";
+   * `wedges`: "never a capsule or a box, which carry boxes alone"): for a mark of the ground that carries no
+   * shadow (a mark without the walls' clip, of any shape; a lane with it; a round one with it whose printed
+   * middle is not the rules'), the box of every wall of the clip whose body stands nearer its listed place
+   * `x`, `y` than `reach`, the radius of the circle about the grown mark (grownReach). Undefined where no
+   * wall stands that near, and nothing is kept for such a mark.
+   * This takes back the second half of shadowOf's PICK ("and on no other"). MEASURED before it on three
+   * stored rides (the record, O3080): the game lays unclipped marks at a map's wall.
+   * PICK: a shot's item carries none, as it carries no fence (hazard, `shot`): the word is of a mark on the
+   * ground. To undo: drop `!shot` where hazard asks this.
+   * NOT DONE: the marks listed elsewhere than by hazard (a `warning`'s) carry none.
+   */
+  private wallsOf(h: Hazard, x: number, y: number, reach: number): WallBoxes | undefined {
+    const walls = this.clipWallsNow;
+    if (walls.length === 0) return undefined;
+    let kept = this.firstWalls.get(h.id);
+    if (kept !== undefined && kept.rev === this.clipRev && kept.x === x && kept.y === y && kept.reach === reach) return kept.none ? undefined : kept;
+    let first = -1;
+    for (let i = 0; i < walls.length && first < 0; i++) if (solidGap(walls[i]!.shape, x, y) < reach) first = i;
+    if (kept === undefined) {
+      if (first < 0) return undefined;
+      const boxes: PaintBox[] = [];
+      kept = { rev: -1, x: 0, y: 0, reach: 0, none: true, made: [], cut: { ring: undefined, boxes }, fenced: { ring: this.fence, boxes }, line: { ring: undefined, boxes: [] } };
+      this.firstWalls.set(h.id, kept);
+    }
+    const boxes = kept.cut.boxes;
+    boxes.length = 0;
+    if (first >= 0) {
+      for (let i = first; i < walls.length; i++) {
+        const w = walls[i]!.shape;
+        if (!(solidGap(w, x, y) < reach)) continue;
+        boxes.push(boxInto(kept.made[boxes.length] ?? (kept.made[boxes.length] = { x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0 }), w));
+      }
+    }
+    kept.none = first < 0;
+    kept.x = x;
+    kept.y = y;
+    kept.reach = reach;
+    kept.rev = this.clipRev;
+    return kept.none ? undefined : kept;
+  }
+
+  /**
+   * The cut of the LINE of a mark that carries the walls' boxes and no shadow (wallsOf), where a map's walls
+   * cut the line too (lineOf; src/contracts/world.ts, WorldItem.line: "Every box of the first stands on the
+   * second too"): the first's ring, its boxes and after them the map's walls'.
+   */
+  private boxedLine(first: DrawItem, walls: NonNullable<DrawItem['paintCut']>): DrawItem['paintCut'] {
+    const kept = this.firstWalls.get(first.id);
+    const mine = first.paintCut;
+    if (kept === undefined || mine === undefined) return mine;
+    const line = kept.line;
+    line.ring = mine === kept.fenced ? kept.fenced.ring : undefined;
+    line.boxes.length = 0;
+    for (const box of kept.cut.boxes) line.boxes.push(box);
+    if (walls.boxes) for (const box of walls.boxes) line.boxes.push(box);
+    return line;
+  }
+
+  /**
+   * The cut of the LINE of a mark that carries the walls' shadow, where a map's walls cut the line too
+   * (lineOf; src/contracts/world.ts, WorldItem.line: "Every box of the first stands on the second too"):
+   * the first's wedges and ring, its boxes and after them the map's walls'.
+   */
+  private shadowLine(first: DrawItem, walls: NonNullable<DrawItem['paintCut']>): DrawItem['paintCut'] {
+    const kept = this.shadows.get(first.id);
+    const mine = first.paintCut;
+    if (kept === undefined || mine === undefined) return mine;
+    const line = kept.line;
+    line.ring = mine === kept.fenced ? kept.fenced.ring : undefined;
+    line.boxes.length = 0;
+    for (const box of kept.cut.boxes) line.boxes.push(box);
+    if (walls.boxes) for (const box of walls.boxes) line.boxes.push(box);
+    return line;
+  }
+
+  /**
    * The props of a lord's fight as the lords' reader gives them (lord-props.ts, lordProps; the lead's order of
    * Dec 3, 2026, 4:05 PM MT), each a `warning` of the look `neutral` with its geometry said in `shape`: none
    * of them hurts (src/sim/boss/lords/seam.ts, LordProp: a thing "for the picture"), so none wears a danger
@@ -6592,11 +6970,16 @@ const NO_SHAPES: readonly WeaponShape[] = [];
 /**
  * True for the item of a mutation line's circle that the rules list for one tick alone (R91): the Blight's
  * spread and puff, and each other line's circle of one tick (src/sim/weapons/mutation.ts lays them
- * `from: m.now, until: m.now`).
+ * `from: m.now, until: m.now`). R233 (kit/REQUESTS.md; the lead's ruling of Dec 10, 2026, 11:11 PM MT: "the
+ * circle of the Wildfire Volleys burst is kept for the bursts own time"): the Volley's burst too, the one
+ * circle its weapon lists (src/sim/weapons/cinder_hatchets.ts l.79, for one tick).
  */
 function isLineFlash(it: DrawItem): boolean {
-  return it.shape === 'circle' && it.until !== undefined && it.until === it.stateSince && isMutationLine(it.look);
+  return it.shape === 'circle' && it.until !== undefined && it.until === it.stateSince && (isMutationLine(it.look) || it.look === VOLLEY_LOOK);
 }
+
+/** The weapon whose evolved form, the Wildfire Volley, bursts: the rules' own id of it (src/sim/weapons/cinder_hatchets.ts). */
+const VOLLEY_LOOK = 'cinder_hatchets';
 
 /**
  * Whether a short show of the rules runs out on the scene's own clock where the world stands, by the word of
@@ -6652,6 +7035,13 @@ function winds(e: Enemy, now: number): number {
 }
 
 /**
+ * What a flown circle says in `arc` where its shape says no `sinceTurn`: not told (shapeInto, below).
+ * PICK (the contract says "below 0" and names no value): -1. A reader asks whether `arc` is below 0, never
+ * what it is. To undo: another value below 0 here; tests/scenes/level/rune-stones.test.ts asks for below 0 alone.
+ */
+const ARC_NOT_TOLD = -1;
+
+/**
  * A weapon's shape of the rules laid into an item, as the rules hold it at their tick (src/contracts/world.ts,
  * WorldItem.shape, says which field carries what). The item's kind, id, `t`, `facing` and `endAt` are the caller's.
  */
@@ -6676,10 +7066,15 @@ function shapeInto(it: DrawItem, sh: WeaponShape): void {
       it.x = s.x; it.y = s.y; it.x2 = s.x; it.y2 = s.y; it.size = s.r;
       // A FLOWN CIRCLE SAYS HOW FAR IT HAS FLOWN SINCE ITS TURN (T55; src/contracts/world.ts, at `shape`: "on a
       // flown circle `arc` how far it has flown since its way last turned, in L, to its place on this tick
-      // (WeaponShape.sinceTurn ..., handed on as the rules say it) ...; `arc` 0: not told or nought, as on a
-      // circle of no flight"): the rules' own word, the same at every picture of the tick; 0 where the shape
-      // says none, and on a circle of no flight.
-      if (sh.flight === true && sh.sinceTurn !== undefined) it.arc = sh.sinceTurn;
+      // (WeaponShape.sinceTurn ..., handed on as the rules say it)"): the rules' own word, the same at every
+      // picture of the tick. NOT TOLD IS BELOW 0 (kit/REQUESTS.md R229, the lead's sc194 of Dec 10, 2026,
+      // 8:51 PM MT; the contract's sentence at the contract builder's 82078d3f: "`arc` 0 on a flown circle:
+      // nought, the tick of a turn or of the release, and no trace is laid behind it on that tick. `arc` below
+      // 0 on a flown circle: not told (its shape says no `sinceTurn`), and the trace is then drawn as before
+      // the word; a circle of no flight carries 0 in `arc`, as before the word"): a flown circle whose shape
+      // says none says ARC_NOT_TOLD, so 0 is said at a turn alone. A circle of no flight keeps 0.
+      // To undo: the second half of this line (0 where the shape says none).
+      if (sh.flight === true) it.arc = sh.sinceTurn !== undefined ? sh.sinceTurn : ARC_NOT_TOLD;
       break;
     case 'capsule':
       it.x = s.x0; it.y = s.y0; it.x2 = s.x1; it.y2 = s.y1; it.size = s.r;
@@ -6964,6 +7359,29 @@ function riderWord(state: State): (typeof RIDER_STATE)[keyof typeof RIDER_STATE]
 /** The two classes of a walled map's edge in the order they are listed: a gate's opening lies over the wall. */
 const EDGE_PASSES: readonly SolidClass[] = [MAP_WALL, MAP_GATE];
 
+/** The two looks of a Dead Fuse's pop, in the order they are made: the ground's, then the smoke's (dead-fuse.ts). */
+const DEAD_FUSE_LOOKS_LISTED = [DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE] as const;
+
+/** True for a stray coin of a Camp Looter (stray-coins.ts): listed in its own place, before the gems, and nowhere else. */
+function isStrayCoin(fx: { kind: string; look: string }): boolean {
+  return fx.kind === STRAY_COIN_KIND && isStrayCoinLook(fx.look);
+}
+
+/** A stray coin where a painter answers for it (NO STAND-IN, as the Dead Fuse's pop: with no painter the scene lays none). */
+function isStrayCoinShown(fx: { kind: string; look: string; form: string }): boolean {
+  return isStrayCoin(fx) && lookFor(STRAY_COIN_KIND, STRAY_COIN_LOOK, fx.form) !== null;
+}
+
+/** A burst of a Dead Fuse's pop, of either look: laid in its own two places and nowhere else (dead-fuse.ts). */
+function isDeadFuse(fx: { kind: string; look: string }): boolean {
+  return fx.kind === DEAD_FUSE_KIND && isDeadFuseLook(fx.look);
+}
+
+/** A burst of a Dead Fuse's pop of the look `look`, where a painter answers for it (dead-fuse.ts, NO STAND-IN). */
+function isDeadFuseShown(fx: { kind: string; look: string; form: string }, look: string): boolean {
+  return fx.kind === DEAD_FUSE_KIND && fx.look === look && lookFor(DEAD_FUSE_KIND, look, fx.form) !== null;
+}
+
 /** True for a mark of the scene's own that is paint on the floor: listed under every body (list). */
 function isFloorPaint(fx: { kind: string; look: string }): boolean {
   return fx.kind === 'ring' && fx.look === RING_REVIVE_FLOOR;
@@ -7069,7 +7487,7 @@ function burstShown(look: string, form: string): boolean {
  * that is no keg's (kegs.ts), no line's splash (isSplash) and is laid in this picture (burstShown).
  */
 function isOfBody(fx: { kind: string; look: string; form: string; line?: string | undefined }): boolean {
-  return fx.kind === 'spark' || (fx.kind === 'burst' && fx.line === undefined && !isKegLook(fx.look) && burstShown(fx.look, fx.form));
+  return fx.kind === 'spark' || (fx.kind === 'burst' && fx.line === undefined && !isKegLook(fx.look) && !isDeadFuseLook(fx.look) && !isStrayCoinLook(fx.look) && burstShown(fx.look, fx.form));
 }
 
 /**

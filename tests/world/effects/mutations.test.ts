@@ -13,6 +13,8 @@ import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel
 import trailPart from '../../../assets-src/fx-trail/part.json';
 import trailPieces from '../../../assets-src/fx-trail/pieces/index.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+import { FLARE } from '../../../src/world/effects/flare';
+import { raised } from './flare-pairs';
 
 // Every test of this file reads a carried file, the pack's register or the data: its time limit is a named number of its own (the lead's
 // rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
@@ -265,7 +267,8 @@ describe("the trail's stamps are capped as one", () => {
   it('the control is over the cap by what two stamps lay together', () => {
     const d = drawnAt(picture(alone, crossing(), 100), ...SHARED);
     expect(d).toBeGreaterThan(CAP);
-    expect(d).toBeCloseTo(1 - (1 - CAP * TRAIL.body) ** 2 + 2 * CAP * TRAIL.glow, 12);
+    // each stamp's light at its share with Flashing on, its paint raised by what the light gave up (flare.ts, FLARE)
+    expect(d).toBeCloseTo(1 - (1 - raised(CAP * TRAIL.body, CAP * TRAIL.glow)) ** 2 + 2 * CAP * TRAIL.glow * FLARE.share, 12);
   });
   it('fresh fire over embers lays what it is over them: together they are the fresh fire alone, as one', () => {
     const [old, fresh] = [stampOf(0, 0, 4 * w, 0, { t: 1 }), stampOf(2 * w, -2 * w, 2 * w, 2 * w, { t: 0 })];

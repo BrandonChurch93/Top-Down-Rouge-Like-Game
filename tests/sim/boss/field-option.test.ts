@@ -17,7 +17,7 @@
  * tolerance and the limits are the test's own.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { RIDER_PASSING, liesInSolid, solidGap, solidsOf } from '../../../src/sim/contract/index';
+import { RIDER_PASSING, fieldZoomChoices, liesInSolid, solidGap, solidsOf } from '../../../src/sim/contract/index';
 import type { Barrier, GroundThing, LevelId, SimEvent, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
 import { levels } from '../../../src/data/index';
 import { ringSpot } from '../../../src/sim/boss/index';
@@ -206,7 +206,7 @@ describe("bossFixture({ field: true }) lays the real field's five readers over t
     }
   });
 
-  it('on a walled map the bounds are written as the real field\'s init writes them, and the window holds its walls; on the Open Field no bounds', () => {
+  it('on a walled map the bounds are written as the real field\'s init writes them, and the window holds its walls where the view stands at a wall, at every start value of the view; on the Open Field no bounds', () => {
     const open = bossFixture({ field: true });
     expect(field.bounds(open.state, open.ctx)).toBeNull();
     expect(open.state.field.bounds).toBeUndefined();
@@ -214,7 +214,22 @@ describe("bossFixture({ field: true }) lays the real field's five readers over t
     const f = bossFixture({ level: walled, field: true });
     expect(f.state.field.bounds).toEqual(field.bounds(f.state, f.ctx));
     expect(f.state.field.bounds).toBeDefined();
-    expect((f.state.field.solids ?? []).some((s) => s.class === 'wall')).toBe(true);
+    // The window is the solids near the view (solidsWindow), so whether a wall is in it at the making rests on
+    // how much the view shows: on a map wider than the view at its start value the walls stand outside it (the
+    // red of the keeper's list: this line read the window at the making and held only at the wider start values).
+    // The claim is held where it is one: the view's edge laid on a wall of the bounds, as wide as each row a
+    // ride may start at makes it, and the fixture's field step writes the window there.
+    const edge = f.state.field.bounds!;
+    const { w, h, zoom } = f.state.view;
+    const rows = fieldZoomChoices(f.data);
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      Object.assign(f.state.view, { w: (w / zoom) * row, h: (h / zoom) * row, zoom: row });
+      if (edge.x1 !== null) f.state.view.x = edge.x1 - f.state.view.w / 2;
+      else f.state.view.y = edge.y1! - f.state.view.h / 2;
+      fieldStep(f);
+      expect((f.state.field.solids ?? []).some((s) => s.class === 'wall'), `the start value ${row}`).toBe(true);
+    }
     // Without the option the same level has neither: the side every boss test rode.
     const plain = bossFixture({ level: walled });
     expect(plain.state.field.bounds).toBeUndefined();

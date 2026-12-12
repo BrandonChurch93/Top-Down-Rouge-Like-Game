@@ -851,8 +851,9 @@ function mortarmanClauses(): Clause[] {
       name: 'ENEMIES-bosses.md l.362: where his own blast stuns him (bombardier.self_blast_stun_s, open), he stood inside that blast\'s ring',
       hold: (f) => {
         for (const a of openActs(f, num('bombardier.self_blast_stun_s'))) {
-          const at = tockAt(f, a.since) ?? tockAt(f, a.at)!;
-          const hurt = bossMarks(f).filter((m) => m.shape.kind === 'circle' && m.card !== null && m.liveAt <= a.since && m.endAt >= a.since - 1);
+          // O3012: from the tick the stun first stood (`began`): a weapon's Freeze moves its `since` on (boss-watch.ts).
+          const at = tockAt(f, a.began) ?? tockAt(f, a.at)!;
+          const hurt = bossMarks(f).filter((m) => m.shape.kind === 'circle' && m.card !== null && m.liveAt <= a.began && m.endAt >= a.began - 1);
           const inside = hurt.some((m) => dist(circle(m), at.boss) <= circle(m).r + num('enemy_boss_hurt_radius_L') + SLACK);
           expect(inside, `at the self-blast stun of tick ${a.at} he stands inside a ring of his that is bursting`).toBe(true);
         }

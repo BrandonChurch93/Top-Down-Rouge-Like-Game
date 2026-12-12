@@ -67,13 +67,26 @@ describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', (
     await saves.changeAccount((draft) => { draft.gold = 1; });
     door.failReads = false;
     const stored = whole(store.kept);
+    expect(saves.changed()).toBe(false);
     expect(await saves.retry()).toEqual({ saved: false, why: 'moved' });
     expect(whole(store.kept)).toEqual(stored);
-    // With no claim of the browser's there is no Take over to return by: the page stays as it was, under the
-    // banner with what it holds, and a launch is the return (src/app/save/saves.ts, `retry`).
+    // The page stays one that cannot save, with what it holds, and says the stored profile changed (the lead's
+    // sb47 of Dec 11, 2026, 1:06 AM MT: "It stays a page that cannot save and keeps what it holds in memory").
     expect(saves.status()).toBe('cannotSave');
+    expect(saves.changed()).toBe(true);
     expect(saves.account().gold).toBe(1);
     expect(saves.temporaryExport()).toBeNull();
+    // Nothing the page does in memory after it is written over the profile it never read.
+    expect((await saves.changeAccount((draft) => { draft.gold = 2; })).saved).toBe(false);
+    expect(whole(store.kept)).toEqual(stored);
+    expect(saves.status()).toBe('cannotSave');
+    expect(await saves.retry()).toEqual({ saved: false, why: 'moved' });
+    expect(whole(store.kept)).toEqual(stored);
+    // The return to the saved profile is the store read again: what the page held is dropped.
+    expect(await saves.open()).toMatchObject({ status: 'saved', local: 'loaded' });
+    expect(saves.changed()).toBe(false);
+    expect(saves.account().gold).toBe(11);
+    expect((await saves.changeAccount((draft) => { draft.gold = 12; })).saved).toBe(true);
   });
 
   it('moved: another page had the profile while this one was blocked, changed the wallet and is gone', async () => {
@@ -95,6 +108,10 @@ describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', (
     expect(await b.saves.retry()).toEqual({ saved: false, why: 'moved' });
     expect(whole(store.kept)).toEqual(stored);
     expect(web.holder()).toBeNull();
+    // No other page lives: this one is not a page beside one that writes (H6), it still cannot save (H7).
+    expect(b.saves.status()).toBe('cannotSave');
+    expect(b.saves.changed()).toBe(true);
+    expect(b.saves.account().gold).toBe(11);
   });
 
   // RULED A FAULT (the lead, Dec 10, 2026, 2:39 PM MT, fault 3a; MEASURED on a built page by the tools builder,

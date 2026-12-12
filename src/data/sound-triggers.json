@@ -33,9 +33,9 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 616,
+      "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 138,
+      "bossBeat": 147,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2192,
+    "lines": 2184,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -659,46 +659,6 @@
       {
         "key": "Giant Dawn Lancer",
         "trigger": "ringLocked"
-      },
-      {
-        "key": "Brigand Quarrelmaster",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Gargoyle Hound",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Hollow Sentinel",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Reliquary Hart",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Snow Stalker",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Lantern Courtier",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Hollow Herald",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Redcap Cutthroat",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Gloam Hound",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Arbiter of Rays",
-        "trigger": "ringLocked"
       }
     ],
     "B002": [
@@ -957,8 +917,8 @@
     ],
     "B019": [
       {
-        "key": "enemy_la1_siege_breaker_ogre|Twin Charge|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la1_siege_breaker_ogre|B019",
+        "trigger": "bossBeat"
       }
     ],
     "B020": [
@@ -1257,8 +1217,8 @@
     ],
     "B069": [
       {
-        "key": "enemy_la1_giant_gargoyle_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la1_giant_gargoyle_hound|B069",
+        "trigger": "bossBeat"
       }
     ],
     "B070": [
@@ -2609,8 +2569,8 @@
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la7_briar_boggart|Twin Charge|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_briar_boggart|B281",
+        "trigger": "bossBeat"
       }
     ],
     "B282": [
@@ -2623,6 +2583,10 @@
       {
         "key": "enemy_la7_briar_boggart|Overhead Smash|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_briar_boggart|B283",
+        "trigger": "bossBeat"
       }
     ],
     "B284": [
@@ -2651,8 +2615,8 @@
     ],
     "B288": [
       {
-        "key": "enemy_la7_briar_boggart|Twin Charge|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_briar_boggart|B288",
+        "trigger": "bossBeat"
       }
     ],
     "B289": [
@@ -2991,20 +2955,24 @@
     ],
     "B344": [
       {
-        "key": "enemy_la7_giant_gloam_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_giant_gloam_hound|B344",
+        "trigger": "bossBeat"
       }
     ],
     "B345": [
       {
         "key": "enemy_la7_giant_gloam_hound|Pounce Chain|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_giant_gloam_hound|B345",
+        "trigger": "bossBeat"
       }
     ],
     "B346": [
       {
-        "key": "enemy_la7_giant_gloam_hound|Pounce Chain|strike",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_giant_gloam_hound|B346",
+        "trigger": "bossBeat"
       }
     ],
     "B347": [
@@ -3841,24 +3809,24 @@
     ],
     "B441": [
       {
-        "key": "enemy_la1_giant_gargoyle_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la1_giant_gargoyle_hound|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la2_giant_dire_wolf|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la2_giant_dire_wolf|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la4_giant_jackal_raider|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la4_giant_jackal_raider|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la5_giant_snow_stalker|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la5_giant_snow_stalker|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la7_giant_gloam_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_giant_gloam_hound|B441",
+        "trigger": "bossBeat"
       }
     ],
     "B442": [

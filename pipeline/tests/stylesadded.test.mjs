@@ -76,3 +76,21 @@ test('styles added: a setting that is not there, is no number, carries a unit, i
   const fresh = clone(carried); run({ styles: fresh, ...half });
   assert.equal(Number(/([0-9.]+)\)$/.exec(fresh[names[0]].color)[1]), half.settings[p.setting].value);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('styles added: a row with any one cell empty or a cell too many, a ground that is no object, a ground or a style of no family and a setting of a number that is not called one each stop the reader by their own name', () => {
+  for (const i of [0, 1, 2, 3]) stops({ text: cell(i, '') }, /columns are needed/);
+  stops({ text: cell(4, (c) => `${c}\tone cell more`) }, /columns are needed/);
+  const p = added[names[0]], like = whereText.split('\n')[1].split('\t')[2];
+  const said = clone(carried); said[like] = 'words';
+  stops({ styles: said }, /hold no ground/);
+  // a style of other letters before one word, as long as the family's own
+  const family = like.slice(0, like.lastIndexOf('_') + 1);
+  stops({ text: cell(0, () => `${'x'.repeat(family.length)}word`) }, /is not of the family of/);
+  // a ground whose name is one word has no family for a style to be of
+  const bare = clone(carried); bare.ground = clone(carried[like]);
+  stops({ styles: bare, text: cell(2, 'ground').replace(/^([^\n]*\n)[^\t]*/, '$1oneword') }, /is not of the family of ground/);
+  const withEntry = (f) => { const s = clone(settings); f(s[p.setting]); return { settings: s }; };
+  stops(withEntry((e) => { e.kind = 'text'; }), /is no number/);
+  stops(withEntry((e) => { e.value = e.raw; }), /is no number/);
+});

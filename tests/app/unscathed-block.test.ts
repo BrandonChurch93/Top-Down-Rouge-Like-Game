@@ -43,7 +43,13 @@ describe('Unscathed reads stats.hitsTaken: a hit the Iron Bulwark blocks is not 
       const answer = fx.modules.rider.hurt(fx.state, fx.ctx, hitOf(raw));
       if (answer.landed) break;
       blocked += 1;
-      expect(answer).toEqual({ landed: false, taken: 0, waived: false });
+      // The rider's answer to a hit the shield blocks: nothing landed, nothing taken, nothing waived, and no
+      // word more but the contract's own `blocked` (RiderHitResult.blocked, the lead's ruling of Dec 10, 2026,
+      // 9:50 AM MT; the rider's cure 5ec7cfdb8 says it), which is true wherever the rider says it. This file
+      // holds the count below; the word itself is held by the rider's own tests.
+      const { blocked: word, ...said } = answer as typeof answer & { blocked?: boolean };
+      expect(said).toEqual({ landed: false, taken: 0, waived: false });
+      expect(word ?? true).toBe(true);
       expect(fx.state.stats.hitsTaken, `after ${blocked} blocked`).toBe(0);
       expect(fx.state.rider.hp).toBe(whole);
       run(fx, fx.ctx.ticks(GAP));

@@ -23,8 +23,8 @@ const DIR = join(ROOT, 'assets-src', 'body-la1-castellan-vane');
 const MOST_BYTES = 3_000_000;
 
 interface Shown { way: string; flash: boolean; tick: number; keyFirstTick: number; cell: [number, number, number, number] }
-interface Ride { rider: string; firstStepTick: number; lastTick: number; ticksDrawn: number; ticksPassed: number; ticksJumped: number; stepsReadWhole: number; stepsPassed: number; keysDrawn: string[]; keysStilled: string[] }
-interface Rec { stillsBy: string; window: string; width: number; height: number; seed: number; level: string; rides: Record<string, Ride>; keys: Record<string, Shown>; notStilled: Record<string, string>; sheets: { file: string; bytes: number; percent: number; keys: string[] }[] }
+interface Ride { rider: string; page?: string; firstStepTick: number; lastTick: number; ticksDrawn: number; ticksPassed: number; ticksJumped: number; stepsReadWhole: number; stepsPassed: number; keysDrawn: string[]; keysStilled: string[] }
+interface Rec { stillsBy: string; riderDrawn?: boolean; window: string; width: number; height: number; seed: number; level: string; rides: Record<string, Ride>; keys: Record<string, Shown>; notStilled: Record<string, string>; sheets: { file: string; bytes: number; percent: number; keys: string[] }[] }
 
 const read = <T>(name: string): T => JSON.parse(readFileSync(join(DIR, name), 'utf8')) as T;
 const index = read<{ keys: Record<string, unknown> }>(join('keys', 'index.json'));
@@ -35,6 +35,9 @@ const one = (re: RegExp, text: string): string => (re.exec(text) ?? [])[1] ?? ''
 const WINDOWS = [...one(/^WINDOWS = \{([^}]+)\}/m, sheet).matchAll(/'([A-Za-z]+)': '([^']+)'/g)].map((m) => ({ window: m[1]!, words: m[2]! }));
 const recordName = (window: string): string => `${one(/^RECORD = '([^']+)'/m, sheet)}${window === WINDOWS[0]!.window ? '' : `-${window}`}.json`;
 const recordOf = (window: string): Rec => read<Rec>(join('proof', recordName(window)));
+/** The two pages a ride may be of, by the sheets' script's own names of them. */
+const BODIES_PAGE = one(/^BODIES_PAGE = '([^']+)'/m, sheet);
+const UNSEEN_PAGE = one(/^UNSEEN_PAGE = '([^']+)'/m, sheet);
 
 describe('Castellan Vane, every key the game lays in one fight, each once in the game\'s own still', () => {
   it('the riding script keeps the floor about a cell that the look rows\' sheet keeps', () => {
@@ -86,6 +89,37 @@ describe('Castellan Vane, every key the game lays in one fight, each once in the
     expect(readdirSync(join(DIR, 'proof')).filter((f) => f.startsWith(begin)).sort()).toEqual([...named].sort());
   });
 
+  // THE PAGE'S RIDER NOT DRAWN (my own order under rule 24, Dec 10, 2026, 6:55 PM MT): in the first sheets the page's
+  // plain rider stood over him in eleven cells of the upright phone's, and those sheets go first to Brandon.
+  it('a ride made with the word norider is of my page, which loads the bodies\' page as it stands and hides the knight, and its record says so', () => {
+    expect(rides).toContain('const RIDER_DRAWN = !a.norider;');
+    expect(rides).toContain(`const PAGE = RIDER_DRAWN ? '${BODIES_PAGE}' : '${UNSEEN_PAGE}';`);
+    expect(rides).toContain('await page.goto(`${base}/${PAGE}`);');
+    expect(rides).toContain('if (!RIDER_DRAWN && (await page.evaluate(() => window.riderUnseen.hide())) !== true) { failed = true;');
+    expect(rides).toContain('riderDrawn: RIDER_DRAWN, page: PAGE,');
+    expect(existsSync(join(ROOT, BODIES_PAGE))).toBe(true);
+    expect(readFileSync(join(ROOT, UNSEEN_PAGE), 'utf8')).toContain('<script type="module" src="./bodies-unseen.ts"></script>');
+    const mine = readFileSync(join(ROOT, UNSEEN_PAGE.replace(/html$/, 'ts')), 'utf8');
+    expect(mine).toContain("import '../../bodies/dev/dev';");
+    expect(mine).toContain("import { hide, show } from './unseen';");
+  });
+
+  it('the sheets\' script sets no ride that drew the page\'s rider beside one that did not, and takes a ride without him from the page that hides him alone', () => {
+    expect(sheet).toContain("if e.get('riderDrawn', True) is not first.get('riderDrawn', True): stop(");
+    expect(sheet).toContain("if e.get('page', BODIES_PAGE) != (BODIES_PAGE if drawn else UNSEEN_PAGE): stop(");
+    expect(sheet).toContain("readWholeBeforeAPass=first['readWholeBeforeAPass'], riderDrawn=drawn,");
+  });
+
+  it('the upright phone\'s sheets, which go first to Brandon, are of rides that did not draw the page\'s rider', () => {
+    // RED FIRST (MEASURED Dec 10, 2026 on the record of head f7b24165): the record said nothing of the rider, and he stood over the lord in eleven cells.
+    expect(recordOf('phoneUpright').riderDrawn).toBe(false);
+  });
+
+  it('every window\'s sheets are of rides that did not draw the page\'s rider: no sheet of the name shows a plain figure that is no picture of the game', () => {
+    // RED FIRST (MEASURED Dec 10, 2026, 9:32 PM MT on the wide window's record of head eeb01874): it said nothing of the rider, which reads as drawn.
+    for (const w of WINDOWS) expect(recordOf(w.window).riderDrawn, w.window).toBe(false);
+  });
+
   it('the riding script asks the next tick short of a whole tick and fails where the page rides more than one tick at an asking', () => {
     const half = Number(one(/^const HALF = ([\d.]+);/m, rides));
     expect(half).toBeGreaterThan(0);
@@ -114,6 +148,15 @@ describe.each(WINDOWS)('Castellan Vane, every key the game lays in one fight, th
     for (const [way, ride] of Object.entries(r.rides)) {
       expect(ride.lastTick, way).toBeGreaterThan(ride.firstStepTick);
     }
+  });
+
+  it('the record says the page\'s rider was not drawn exactly where each of its rides was of the page that hides him', () => {
+    const r = record();
+    // a record made before the word norider names neither: its rides were of the bodies' page and its rider was drawn
+    const drawn = r.riderDrawn ?? true;
+    expect(UNSEEN_PAGE).not.toBe('');
+    expect(UNSEEN_PAGE).not.toBe(BODIES_PAGE);
+    for (const [way, ride] of Object.entries(r.rides)) expect(ride.page ?? BODIES_PAGE, way).toBe(drawn ? BODIES_PAGE : UNSEEN_PAGE);
   });
 
   it('every tick of a ride was drawn or passed and none jumped', () => {

@@ -92,6 +92,17 @@ const APART = LUNGE + ticksOf(P.crouchS);
 const STRIDE = P.longL / LUNGE;
 /** The measure's own slack, no number of the game: a length's rounding. */
 const EPS = 1e-9;
+/**
+ * The contract's slack of a cut lane, on the upper bound alone (the lead's ruling of Dec 11, 2026, 8:21 PM MT,
+ * the keeper's row O3219, by the bosses' builder on the lead's word). The rounding is the contract's: its one
+ * door of a time (src/sim/contract/ticks.ts, ticksAtRate, l.19) reads a time to the nearest thousandth of a
+ * second before it rounds it up to a whole tick. So a lane may be longer than its live ticks' run by the run
+ * of half of one such rounding step at the card's pace (l.640), and no shorter for it.
+ * THOUSANDTHS is the contract's MS_PER_S (src/sim/contract/ticks.ts l.5; not exported today): a unit of the
+ * clock, no number of the game.
+ */
+const THOUSANDTHS = 1000;
+const SLACK_RUN_L = P.longL / (P.strikeS ?? Number.POSITIVE_INFINITY) / THOUSANDTHS / 2;
 /** Where the knight holds: the middle of the When's band; how near is near enough: a part of the lane's width. */
 const HOLD_L = (P.fromL + P.toL) / 2;
 const SLACK_L = P.wideL / 8;
@@ -405,16 +416,22 @@ describe(`the ${P.name} (card ${P.code}) of the ${WHERE.card}, ${AT.level}, the 
     });
 
     it.each(SEEDS)('$name, l.638: the first lane runs from the giant at the knight, each next from the end of the last at the knight where he then is', ({ seed }) => {
+      // THE EXPECTED START TURNED (the lead's ruling of Dec 11, 2026, 7:44 PM MT, the keeper's row O3219, by the
+      // bosses' builder on the lead's word; ENEMIES-bosses.md l.153 with l.638): a lane starts at the FRONT
+      // EDGE of the giant's body, its hurt radius from its middle along the lane's own aim; the aim is read
+      // from the body's middle; each next lane starts so from the middle the last lunge lands it on, the last
+      // lane's length on from the middle before. Until that ruling: the first lane from the giant's middle,
+      // each next from the very end of the last.
       for (const c of ridden(seed, way).chains) {
         let from = c.lanes[0]!.giant;
         for (const l of c.lanes) {
           const at = `the lane told at tick ${l.told}`;
-          expect(dist(l.from, from), at).toBeLessThanOrEqual(EPS);
           const along = unit(l.from, l.to);
           const aim = unit(from, l.knight);
+          expect(dist(l.from, { x: from.x + aim.x * KIT.giant.hurtR, y: from.y + aim.y * KIT.giant.hurtR }), at).toBeLessThanOrEqual(EPS);
           expect(Math.abs(along.x * aim.y - along.y * aim.x), at).toBeLessThanOrEqual(EPS);
           expect(along.x * aim.x + along.y * aim.y, at).toBeGreaterThan(0);
-          from = l.to;
+          from = { x: from.x + along.x * long(l), y: from.y + along.y * long(l) };
         }
       }
     });
@@ -425,7 +442,9 @@ describe(`the ${P.name} (card ${P.code}) of the ${WHERE.card}, ${AT.level}, the 
           const at = `the lane told at tick ${l.told}, ${long(l)} L long`;
           expect(l.live, at).toBeGreaterThanOrEqual(1);
           expect(l.live, at).toBeLessThanOrEqual(LUNGE);
-          expect(long(l), at).toBeLessThanOrEqual(l.live * STRIDE + EPS);
+          // THE UPPER BOUND TAKES THE CONTRACT'S SLACK (SLACK_RUN_L, the ruling said there). Until that ruling:
+          // no longer than its live ticks times a stride. The lower bound is as it was.
+          expect(long(l), at).toBeLessThanOrEqual(l.live * STRIDE + SLACK_RUN_L + EPS);
           if (l.live > 1) expect(long(l), at).toBeGreaterThan((l.live - 1) * STRIDE - EPS);
         }
         expect(c.rest).toBe(c.lanes[c.lanes.length - 1]!.endAt);

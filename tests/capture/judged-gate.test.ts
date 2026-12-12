@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { levelsOfData, viewStands } from '../../tools/lib/gate2.mjs';
 import { FOLDER, PLAN, isRouteRule, routeOfRule, viewsSet } from '../../tools/judged.mjs';
 import { ROUTE_LEVEL_SECOND, configWindows, kindOf, viewLacks } from '../../tools/lib/views-read.mjs';

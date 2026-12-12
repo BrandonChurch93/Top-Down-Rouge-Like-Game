@@ -248,7 +248,7 @@ describe('the Giant Cut-in', () => {
     expect(range.fromL).toBe(proseNumber('giant_cut_in_from_L'));
   });
 
-  it('tells a lane from its feet, as long and as wide as its card, locked at the tell; Hit, once', () => {
+  it('tells a lane from its front edge, as long and as wide as its card, locked at the tell; Hit, once', () => {
     const f = hound();
     const b = bossBody(f);
     const d = bothRange();
@@ -275,24 +275,26 @@ describe('the Giant Cut-in', () => {
     expect(h.tellAt).toBe(f.state.clock.tick);
     expect(h.liveAt - h.tellAt!).toBe(f.ctx.ticks(cut('Tell', 'duration_s') + f.data.number('boss_first_loop_extra_tell_s')));
     expect(h.endAt - h.liveAt).toBe(f.ctx.ticks(cut('Strike', 'for_s')));
-    // The lane as the plan draws it: square-ended, from the feet to the lunge's end.
+    // The lane as the plan draws it: square-ended, from the body's front edge to where its front stops
+    // (ENEMIES-bosses.md l.153; the ruling of row O3219). The body's own start stays its feet (above).
     const mark = h.mark!;
+    const edge = at(b.pos, aim, b.hurtRadius);
     // T50: way A, FX6-2 (LR270: "The Giant Cut-in is FX6-2 too").
     expect(mark.kind).toBe(CHEVRONS);
     expect(mark.from).toBe(f.state.clock.tick);
     const side = aim + Math.PI / 2;
     for (const shape of [mark.shape, h.shape]) {
-      expect(inside(shape, at(b.pos, aim, NEAR))).toBe(true);
-      expect(inside(shape, at(b.pos, aim, long - NEAR))).toBe(true);
-      expect(inside(shape, at(b.pos, aim, -NEAR))).toBe(false);
-      expect(inside(shape, at(b.pos, aim, long + NEAR))).toBe(false);
-      expect(inside(shape, at(at(b.pos, aim, long / 2), side, half - NEAR))).toBe(true);
-      expect(inside(shape, at(at(b.pos, aim, long / 2), side, half + NEAR))).toBe(false);
-      expect(inside(shape, at(at(b.pos, aim, long / 2), side, -half - NEAR))).toBe(false);
+      expect(inside(shape, at(edge, aim, NEAR))).toBe(true);
+      expect(inside(shape, at(edge, aim, long - NEAR))).toBe(true);
+      expect(inside(shape, at(edge, aim, -NEAR))).toBe(false);
+      expect(inside(shape, at(edge, aim, long + NEAR))).toBe(false);
+      expect(inside(shape, at(at(edge, aim, long / 2), side, half - NEAR))).toBe(true);
+      expect(inside(shape, at(at(edge, aim, long / 2), side, half + NEAR))).toBe(false);
+      expect(inside(shape, at(at(edge, aim, long / 2), side, -half - NEAR))).toBe(false);
     }
     // The drawn lane's corner is square, and the shape it is told by is that rectangle, corner and all
     // (lane.ts, laneTold: the box in the stand-in's place; the row O779).
-    const corner = at(at(b.pos, aim, long - NEAR), side, half - NEAR);
+    const corner = at(at(edge, aim, long - NEAR), side, half - NEAR);
     expect(inside(mark.shape, corner)).toBe(true);
     expect(inside(h.shape, corner)).toBe(true);
     expect(h.shape).toEqual(mark.shape);
@@ -330,17 +332,23 @@ describe('the Giant Cut-in', () => {
       expect(b.pos.y).toBeCloseTo(at(l, l.aim, gone).y);
       // The pace of the card (ENEMIES-bosses.md l.611 "travel 2.25 L in 0.30 s").
       expect(Math.hypot(b.vel.x, b.vel.y)).toBeCloseTo(long / cut('Strike', 'for_s'));
-      // The leading body: as deep as the card says, on the body where the lane has room for it.
-      const middle = Math.min(Math.max(gone, deep / 2), long - deep / 2);
-      expect(inside(h.shape, at(l, l.aim, middle + deep / 2 - NEAR))).toBe(true);
-      expect(inside(h.shape, at(l, l.aim, middle + deep / 2 + NEAR))).toBe(false);
+      // The leading body: as deep as the card says, the giant's leading part, its foremost point the body's
+      // front edge, where the lane has room for it (the ruling of row O3219: the lane starts at the front
+      // edge; the body's own travel, above, is not changed by it).
+      // It hurts only where the front has come (the lead's ruling of Dec 11, 2026, 8:21 PM MT, the same row):
+      // until the front has gone the depth it is as deep as the front has gone.
+      const front = b.hurtRadius;
+      const half = Math.min(deep, gone) / 2;
+      const middle = front + gone - half;
+      expect(inside(h.shape, at(l, l.aim, middle + half - NEAR))).toBe(true);
+      expect(inside(h.shape, at(l, l.aim, middle + half + NEAR))).toBe(false);
       // Nothing of it outside the lane that was told.
       for (const turn of [0, 1, 2, 3]) {
-        const edge = at(at(l, l.aim, middle), l.aim + (turn * Math.PI) / 2, deep / 2 + NEAR);
+        const edge = at(at(l, l.aim, middle), l.aim + (turn * Math.PI) / 2, half + NEAR);
         if (!inside(told, edge)) expect(inside(h.shape, edge)).toBe(false);
       }
-      expect(inside(h.shape, at(l, l.aim, -NEAR))).toBe(false);
-      expect(inside(h.shape, at(l, l.aim, long + NEAR))).toBe(false);
+      expect(inside(h.shape, at(l, l.aim, front - NEAR))).toBe(false);
+      expect(inside(h.shape, at(l, l.aim, front + long + NEAR))).toBe(false);
     }
     tick(f);
     expect(h.phase).toBe('spent');
@@ -392,8 +400,11 @@ describe('the Giant Cut-in', () => {
     const h = laneHazard(f, l);
     expect(l.travel).toBeCloseTo(room);
     expect(h.endAt - h.liveAt).toBe(f.ctx.ticks((cut('Strike', 'for_s') * room) / long));
-    expect(inside(h.mark!.shape, at(l, l.aim, room - NEAR))).toBe(true);
-    expect(inside(h.mark!.shape, at(l, l.aim, room + NEAR))).toBe(false);
+    // The mark from the body's front edge to the wall, where its front stops (the ruling of row O3219).
+    expect(inside(h.mark!.shape, at(l, l.aim, hurt + NEAR))).toBe(true);
+    expect(inside(h.mark!.shape, at(l, l.aim, hurt - NEAR))).toBe(false);
+    expect(inside(h.mark!.shape, at(l, l.aim, hurt + room - NEAR))).toBe(true);
+    expect(inside(h.mark!.shape, at(l, l.aim, hurt + room + NEAR))).toBe(false);
     untilPhase(f, 'recovery', 'cutin');
     const b = bossBody(f);
     expect(b.pos.x + hurt).toBeCloseTo(ring.x + ring.r);
@@ -461,10 +472,15 @@ describe('the Pounce Chain (card G2)', () => {
       expect(h.card).toBe('G2');
       // T50: "three Charge lanes (FX6-2, way A)" (ENEMIES-bosses.md l.638).
       expect(h.mark!.kind).toBe(CHEVRONS);
-      expect(inside(h.mark!.shape, at(start, l.aim, long - NEAR))).toBe(true);
-      expect(inside(h.mark!.shape, at(start, l.aim, long + NEAR))).toBe(false);
-      expect(inside(h.mark!.shape, at(at(start, l.aim, long / 2), l.aim + Math.PI / 2, g2('Tell', 'wide_L') / 2 - NEAR))).toBe(true);
-      expect(inside(h.mark!.shape, at(at(start, l.aim, long / 2), l.aim + Math.PI / 2, g2('Tell', 'wide_L') / 2 + NEAR))).toBe(false);
+      // Each lane's mark from the landed body's front edge along that lane's own aim, as long as the lunge
+      // (the ruling of row O3219). The body's start, above, is where the last lunge set it down.
+      const edge = at(start, l.aim, bossBody(f).hurtRadius);
+      expect(inside(h.mark!.shape, at(edge, l.aim, NEAR))).toBe(true);
+      expect(inside(h.mark!.shape, at(edge, l.aim, -NEAR))).toBe(false);
+      expect(inside(h.mark!.shape, at(edge, l.aim, long - NEAR))).toBe(true);
+      expect(inside(h.mark!.shape, at(edge, l.aim, long + NEAR))).toBe(false);
+      expect(inside(h.mark!.shape, at(at(edge, l.aim, long / 2), l.aim + Math.PI / 2, g2('Tell', 'wide_L') / 2 - NEAR))).toBe(true);
+      expect(inside(h.mark!.shape, at(at(edge, l.aim, long / 2), l.aim + Math.PI / 2, g2('Tell', 'wide_L') / 2 + NEAR))).toBe(false);
     }
     // No fourth lane, and the card's own timeline: each lunge runs from its lane's release for the lunge's time.
     const b = bossBody(f);

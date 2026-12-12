@@ -1,0 +1,1775 @@
+{
+ "leaves": [
+  {
+   "file": "Dusk Knight - Working - The pale arrow of Bramble Cutoff, a stand-in on the dev page, the computer, 9039c5d0 - main 57b00891 - 2772x2373.png",
+   "bytes": 402154
+  },
+  {
+   "file": "Dusk Knight - Working - The pale arrow of Bramble Cutoff, every step of its life as the game moves it, 9039c5d0 - main 57b00891 - 4408x2981.png",
+   "bytes": 447361
+  },
+  {
+   "file": "Dusk Knight - Working - The pale arrow of Bramble Cutoff, under Reduce Motion and in the other windows, 9039c5d0 - main 57b00891 - 2981x1567.png",
+   "bytes": 292082
+  },
+  {
+   "file": "Dusk Knight - Working - The pale arrow of Bramble Cutoff over a painted floor, Land 1 level 1, the computer, 9039c5d0 - main 57b00891 - 2362x2088.png",
+   "bytes": 2134169
+  }
+ ],
+ "head": "9039c5d02416753239c457a6c4e9d3743ed2a070",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "stills": {
+  "wide": "r45c/wide",
+  "painted": "r45c/painted",
+  "windows": "r45c/windows"
+ },
+ "how": "the dev page (src/world/effects/dev/dev.ts, arrowView; still.mjs --arrow, --arrowlife): stand-in shots shown to the scene in a copy of the state, each laid as one arrow by the game's painter beside a stand-in disc laid by the game's neutral cue; read back from the drawn picture against its twin",
+ "sets": {
+  "the computer, Land 2 level 5": {
+   "window": "wide",
+   "tick": 300,
+   "level": "2.5",
+   "pxPerL": 106.66666666666667,
+   "pixels the arrows changed": 18634,
+   "pixels the discs changed": 23857,
+   "arrows": {
+    "right": {
+     "laid": true,
+     "pixels that differ": 4197,
+     "strength (the sum of the change)": 1121169.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      73.67,
+      73.6,
+      0.07
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      201.67,
+      201.7,
+      -0.03
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.17,
+     "head px broad (drawn, asked, offset)": [
+      73.0,
+      73.26,
+      -0.26
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      29.0,
+      29.44,
+      -0.44
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      28.0,
+      72.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -0.2,
+      0.0,
+      -0.2
+     ],
+     "the disc radius px": 64,
+     "the disc drawn rim px from the end": 65.15,
+     "foot outside the drawn rim by px": 8.52,
+     "nearest arrow pixel from the end px": 74.17,
+     "the gap from the end px": 416.0,
+     "tip short of the gap by px": 214.33,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       2252,
+       1945
+      ],
+      0
+     ],
+     "the dark line px (asked)": 6.4
+    },
+    "down-left": {
+     "laid": true,
+     "pixels that differ": 4191,
+     "strength (the sum of the change)": 1094831.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      73.54,
+      73.6,
+      -0.06
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      202.23,
+      201.7,
+      0.53
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.0,
+     "head px broad (drawn, asked, offset)": [
+      72.12,
+      73.26,
+      -1.13
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      29.7,
+      29.44,
+      0.26
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      28.28,
+      70.71
+     ],
+     "way degrees (drawn, asked, offset)": [
+      135.0,
+      135.0,
+      0.0
+     ],
+     "the disc radius px": 64,
+     "the disc drawn rim px from the end": 65.12,
+     "foot outside the drawn rim by px": 8.42,
+     "nearest arrow pixel from the end px": 74.25,
+     "the gap from the end px": 301.69,
+     "tip short of the gap by px": 99.46,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       2190,
+       2001
+      ],
+      0
+     ],
+     "the dark line px (asked)": 6.4
+    },
+    "up": {
+     "laid": true,
+     "pixels that differ": 4242,
+     "strength (the sum of the change)": 1091822.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      74.0,
+      73.6,
+      0.4
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      201.0,
+      201.7,
+      -0.7
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.0,
+     "head px broad (drawn, asked, offset)": [
+      72.0,
+      73.26,
+      -1.26
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      30.0,
+      29.44,
+      0.56
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      29.0,
+      71.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -90.0,
+      -90.0,
+      0.0
+     ],
+     "the disc radius px": 64,
+     "the disc drawn rim px from the end": 65.12,
+     "foot outside the drawn rim by px": 8.88,
+     "nearest arrow pixel from the end px": 74.5,
+     "the gap from the end px": 362.67,
+     "tip short of the gap by px": 161.67,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       2168,
+       2074
+      ],
+      0
+     ],
+     "the dark line px (asked)": 6.4
+    },
+    "left-up": {
+     "laid": true,
+     "pixels that differ": 4228,
+     "strength (the sum of the change)": 1106334.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      72.96,
+      73.6,
+      -0.64
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      201.7,
+      201.7,
+      0.0
+     ],
+     "middle px across the line (drawn, 0 wanted)": -0.28,
+     "head px broad (drawn, asked, offset)": [
+      72.8,
+      73.26,
+      -0.46
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      30.55,
+      29.44,
+      1.11
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      29.26,
+      71.51
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -159.47,
+      -159.44,
+      -0.03
+     ],
+     "the disc radius px": 64,
+     "the disc drawn rim px from the end": 65.08,
+     "foot outside the drawn rim by px": 7.88,
+     "nearest arrow pixel from the end px": 73.79,
+     "the gap from the end px": 364.55,
+     "tip short of the gap by px": 162.85,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       2210,
+       2018
+      ],
+      0
+     ],
+     "the dark line px (asked)": 6.4
+    },
+    "near": {
+     "laid": true,
+     "pixels that differ": 1776,
+     "strength (the sum of the change)": 356546.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      74.0,
+      73.6,
+      0.4
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      151.0,
+      151.04,
+      -0.04
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.17,
+     "head px broad (drawn, asked, offset)": [
+      49.0,
+      49.42,
+      -0.42
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      21.0,
+      21.69,
+      -0.69
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      20.0,
+      48.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -0.25,
+      0.0,
+      -0.25
+     ],
+     "the disc radius px": 64,
+     "the disc drawn rim px from the end": 65.1,
+     "foot outside the drawn rim by px": 8.9,
+     "nearest arrow pixel from the end px": 74.5,
+     "the gap from the end px": 160.0,
+     "tip short of the gap by px": 9.0,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        48,
+        52,
+        60
+       ],
+       [
+        222,
+        223,
+        221
+       ]
+      ],
+      [
+       1137,
+       639
+      ],
+      0
+     ],
+     "the dark line px (asked)": 6.4
+    },
+    "too-near": {
+     "laid": false,
+     "pixels that differ": 0,
+     "the gap from the end px": 96.0,
+     "the disc radius px": 64
+    }
+   }
+  },
+  "the computer, Land 1 level 1 (a painted floor)": {
+   "window": "wide",
+   "tick": 300,
+   "level": "1.1",
+   "pxPerL": 106.66666666666667,
+   "pixels the arrows changed": 18634,
+   "pixels the discs changed": 28573,
+   "arrows": {
+    "right": {
+     "laid": true,
+     "pixels that differ": 4197,
+     "strength (the sum of the change)": 1185007.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      73.67,
+      73.6,
+      0.07
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      201.67,
+      201.7,
+      -0.03
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.17,
+     "head px broad (drawn, asked, offset)": [
+      73.0,
+      73.26,
+      -0.26
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      29.0,
+      29.44,
+      -0.44
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      28.0,
+      72.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -0.2,
+      0.0,
+      -0.2
+     ],
+     "the disc radius px": 64,
+     "the disc drawn rim px from the end": 65.15,
+     "foot outside the drawn rim by px": 8.52,
+     "nearest arrow pixel from the end px": 74.17,
+     "the gap from the end px": 416.0,
+     "tip short of the gap by px": 214.33,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       2252,
+       1945
+      ],
+      0
+     ],
+     "the dark line px (asked)": 6.4
+    },
+    "down-left": {
+     "laid": true,
+     "pixels that differ": 4191,
+     "strength (the sum of the change)": 1164844.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      73.54,
+      73.6,
+      -0.06
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      202.23,
+      201.7,
+      0.53
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.0,
+     "head px broad (drawn, asked, offset)": [
+      72.12,
+      73.26,
+      -1.13
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      29.7,
+      29.44,
+      0.26
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      28.28,
+      70.71
+     ],
+     "way degrees (drawn, asked, offset)": [
+      135.0,
+      135.0,
+      0.0
+     ],
+     "the disc radius px": 64,
+     "the disc drawn rim px from the end": 65.12,
+     "foot outside the drawn rim by px": 8.42,
+     "nearest arrow pixel from the end px": 74.25,
+     "the gap from the end px": 301.69,
+     "tip short of the gap by px": 99.46,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       2190,
+       2001
+      ],
+      0
+     ],
+     "the dark line px (asked)": 6.4
+    },
+    "up": {
+     "laid": true,
+     "pixels that differ": 4242,
+     "strength (the sum of the change)": 1166670.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      74.0,
+      73.6,
+      0.4
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      201.0,
+      201.7,
+      -0.7
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.0,
+     "head px broad (drawn, asked, offset)": [
+      72.0,
+      73.26,
+      -1.26
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      30.0,
+      29.44,
+      0.56
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      29.0,
+      71.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -90.0,
+      -90.0,
+      0.0
+     ],
+     "the disc radius px": 64,
+     "the disc drawn rim px from the end": 65.12,
+     "foot outside the drawn rim by px": 8.88,
+     "nearest arrow pixel from the end px": 74.5,
+     "the gap from the end px": 362.67,
+     "tip short of the gap by px": 161.67,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       2168,
+       2074
+      ],
+      0
+     ],
+     "the dark line px (asked)": 6.4
+    },
+    "left-up": {
+     "laid": true,
+     "pixels that differ": 4228,
+     "strength (the sum of the change)": 1167220.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      72.96,
+      73.6,
+      -0.64
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      201.7,
+      201.7,
+      0.0
+     ],
+     "middle px across the line (drawn, 0 wanted)": -0.28,
+     "head px broad (drawn, asked, offset)": [
+      72.8,
+      73.26,
+      -0.46
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      30.55,
+      29.44,
+      1.11
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      29.26,
+      71.51
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -159.47,
+      -159.44,
+      -0.03
+     ],
+     "the disc radius px": 64,
+     "the disc drawn rim px from the end": 65.08,
+     "foot outside the drawn rim by px": 7.88,
+     "nearest arrow pixel from the end px": 73.79,
+     "the gap from the end px": 364.55,
+     "tip short of the gap by px": 162.85,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       2210,
+       2018
+      ],
+      0
+     ],
+     "the dark line px (asked)": 6.4
+    },
+    "near": {
+     "laid": true,
+     "pixels that differ": 1776,
+     "strength (the sum of the change)": 440933.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      74.0,
+      73.6,
+      0.4
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      151.0,
+      151.04,
+      -0.04
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.17,
+     "head px broad (drawn, asked, offset)": [
+      49.0,
+      49.42,
+      -0.42
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      21.0,
+      21.69,
+      -0.69
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      20.0,
+      48.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -0.25,
+      0.0,
+      -0.25
+     ],
+     "the disc radius px": 64,
+     "the disc drawn rim px from the end": 65.1,
+     "foot outside the drawn rim by px": 8.9,
+     "nearest arrow pixel from the end px": 74.5,
+     "the gap from the end px": 160.0,
+     "tip short of the gap by px": 9.0,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        48,
+        52,
+        60
+       ],
+       [
+        222,
+        223,
+        221
+       ]
+      ],
+      [
+       1137,
+       639
+      ],
+      0
+     ],
+     "the dark line px (asked)": 6.4
+    },
+    "too-near": {
+     "laid": false,
+     "pixels that differ": 0,
+     "the gap from the end px": 96.0,
+     "the disc radius px": 64
+    }
+   }
+  },
+  "the iPad, Land 2 level 5": {
+   "window": "ipad",
+   "tick": 300,
+   "level": "2.5",
+   "pxPerL": 131.37926125559483,
+   "pixels the arrows changed": 28471,
+   "pixels the discs changed": 36178,
+   "arrows": {
+    "right": {
+     "laid": true,
+     "pixels that differ": 6387,
+     "strength (the sum of the change)": 1687497.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      90.69,
+      90.65,
+      0.04
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      247.69,
+      248.42,
+      -0.73
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.19,
+     "head px broad (drawn, asked, offset)": [
+      89.0,
+      90.22,
+      -1.22
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      36.0,
+      36.26,
+      -0.26
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      35.0,
+      88.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      0.21,
+      0.0,
+      0.21
+     ],
+     "the disc radius px": 78.83,
+     "the disc drawn rim px from the end": 79.98,
+     "foot outside the drawn rim by px": 10.71,
+     "nearest arrow pixel from the end px": 91.19,
+     "the gap from the end px": 512.38,
+     "tip short of the gap by px": 264.69,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3378,
+       3009
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.88
+    },
+    "down-left": {
+     "laid": true,
+     "pixels that differ": 6456,
+     "strength (the sum of the change)": 1681410.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      90.17,
+      90.65,
+      -0.48
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      248.56,
+      248.42,
+      0.14
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.06,
+     "head px broad (drawn, asked, offset)": [
+      89.8,
+      90.22,
+      -0.41
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      37.48,
+      36.26,
+      1.22
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      36.06,
+      88.39
+     ],
+     "way degrees (drawn, asked, offset)": [
+      134.96,
+      135.0,
+      -0.04
+     ],
+     "the disc radius px": 78.83,
+     "the disc drawn rim px from the end": 80.03,
+     "foot outside the drawn rim by px": 10.14,
+     "nearest arrow pixel from the end px": 90.88,
+     "the gap from the end px": 371.6,
+     "tip short of the gap by px": 123.04,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3357,
+       3099
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.88
+    },
+    "up": {
+     "laid": true,
+     "pixels that differ": 6444,
+     "strength (the sum of the change)": 1699800.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      90.9,
+      90.65,
+      0.25
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      247.9,
+      248.42,
+      -0.52
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.05,
+     "head px broad (drawn, asked, offset)": [
+      89.0,
+      90.22,
+      -1.22
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      37.0,
+      36.26,
+      0.74
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      36.0,
+      88.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -90.05,
+      -90.0,
+      -0.05
+     ],
+     "the disc radius px": 78.83,
+     "the disc drawn rim px from the end": 80.02,
+     "foot outside the drawn rim by px": 10.88,
+     "nearest arrow pixel from the end px": 91.4,
+     "the gap from the end px": 446.69,
+     "tip short of the gap by px": 198.79,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3406,
+       3038
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.88
+    },
+    "left-up": {
+     "laid": true,
+     "pixels that differ": 6425,
+     "strength (the sum of the change)": 1749182.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      90.1,
+      90.65,
+      -0.55
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      248.69,
+      248.42,
+      0.27
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.06,
+     "head px broad (drawn, asked, offset)": [
+      90.24,
+      90.22,
+      0.02
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      37.45,
+      36.26,
+      1.19
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      36.17,
+      88.95
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -159.43,
+      -159.44,
+      0.01
+     ],
+     "the disc radius px": 78.83,
+     "the disc drawn rim px from the end": 80.07,
+     "foot outside the drawn rim by px": 10.02,
+     "nearest arrow pixel from the end px": 90.74,
+     "the gap from the end px": 449.0,
+     "tip short of the gap by px": 200.31,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3362,
+       3063
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.88
+    },
+    "near": {
+     "laid": true,
+     "pixels that differ": 2759,
+     "strength (the sum of the change)": 539917.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      90.24,
+      90.65,
+      -0.41
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      186.24,
+      186.02,
+      0.22
+     ],
+     "middle px across the line (drawn, 0 wanted)": -0.38,
+     "head px broad (drawn, asked, offset)": [
+      60.0,
+      60.86,
+      -0.86
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      27.0,
+      26.71,
+      0.29
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      26.0,
+      59.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -0.19,
+      0.0,
+      -0.19
+     ],
+     "the disc radius px": 78.83,
+     "the disc drawn rim px from the end": 80.03,
+     "foot outside the drawn rim by px": 10.21,
+     "nearest arrow pixel from the end px": 90.74,
+     "the gap from the end px": 197.07,
+     "tip short of the gap by px": 10.83,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        48,
+        52,
+        60
+       ],
+       [
+        222,
+        223,
+        221
+       ]
+      ],
+      [
+       1787,
+       972
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.88
+    },
+    "too-near": {
+     "laid": false,
+     "pixels that differ": 0,
+     "the gap from the end px": 118.24,
+     "the disc radius px": 78.83
+    }
+   }
+  },
+  "the upright phone, Land 2 level 5": {
+   "window": "phoneUpright",
+   "tick": 300,
+   "level": "2.5",
+   "pxPerL": 128.5889229720473,
+   "pixels the arrows changed": 27300,
+   "pixels the discs changed": 34706,
+   "arrows": {
+    "right": {
+     "laid": true,
+     "pixels that differ": 6193,
+     "strength (the sum of the change)": 1611593.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      88.7,
+      88.73,
+      -0.03
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      242.7,
+      243.16,
+      -0.46
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.2,
+     "head px broad (drawn, asked, offset)": [
+      88.0,
+      88.32,
+      -0.32
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      36.0,
+      35.5,
+      0.5
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      35.0,
+      87.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -0.16,
+      0.0,
+      -0.16
+     ],
+     "the disc radius px": 77.15,
+     "the disc drawn rim px from the end": 78.35,
+     "foot outside the drawn rim by px": 10.35,
+     "nearest arrow pixel from the end px": 89.2,
+     "the gap from the end px": 501.49,
+     "tip short of the gap by px": 258.79,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3199,
+       2994
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.72
+    },
+    "down-left": {
+     "laid": true,
+     "pixels that differ": 6157,
+     "strength (the sum of the change)": 1632997.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      88.22,
+      88.73,
+      -0.51
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      243.08,
+      243.16,
+      -0.09
+     ],
+     "middle px across the line (drawn, 0 wanted)": -0.05,
+     "head px broad (drawn, asked, offset)": [
+      89.1,
+      88.32,
+      0.77
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      36.06,
+      35.5,
+      0.56
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      34.65,
+      87.68
+     ],
+     "way degrees (drawn, asked, offset)": [
+      134.76,
+      135.0,
+      -0.24
+     ],
+     "the disc radius px": 77.15,
+     "the disc drawn rim px from the end": 78.3,
+     "foot outside the drawn rim by px": 9.92,
+     "nearest arrow pixel from the end px": 88.93,
+     "the gap from the end px": 363.7,
+     "tip short of the gap by px": 120.63,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3259,
+       2898
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.72
+    },
+    "up": {
+     "laid": true,
+     "pixels that differ": 6170,
+     "strength (the sum of the change)": 1605140.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      89.04,
+      88.73,
+      0.31
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      243.04,
+      243.16,
+      -0.12
+     ],
+     "middle px across the line (drawn, 0 wanted)": -0.16,
+     "head px broad (drawn, asked, offset)": [
+      88.0,
+      88.32,
+      -0.32
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      36.0,
+      35.5,
+      0.5
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      35.0,
+      87.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -89.84,
+      -90.0,
+      0.16
+     ],
+     "the disc radius px": 77.15,
+     "the disc drawn rim px from the end": 78.35,
+     "foot outside the drawn rim by px": 10.69,
+     "nearest arrow pixel from the end px": 89.54,
+     "the gap from the end px": 437.21,
+     "tip short of the gap by px": 194.17,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3196,
+       2974
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.72
+    },
+    "left-up": {
+     "laid": true,
+     "pixels that differ": 6150,
+     "strength (the sum of the change)": 1613920.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      88.15,
+      88.73,
+      -0.58
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      242.17,
+      243.16,
+      -0.99
+     ],
+     "middle px across the line (drawn, 0 wanted)": -0.2,
+     "head px broad (drawn, asked, offset)": [
+      88.01,
+      88.32,
+      -0.31
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      36.63,
+      35.5,
+      1.13
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      35.35,
+      86.73
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -159.43,
+      -159.44,
+      0.02
+     ],
+     "the disc radius px": 77.15,
+     "the disc drawn rim px from the end": 78.34,
+     "foot outside the drawn rim by px": 9.81,
+     "nearest arrow pixel from the end px": 88.83,
+     "the gap from the end px": 439.46,
+     "tip short of the gap by px": 197.29,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3216,
+       2934
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.72
+    },
+    "near": {
+     "laid": true,
+     "pixels that differ": 2630,
+     "strength (the sum of the change)": 519890.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      88.23,
+      88.73,
+      -0.5
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      182.23,
+      182.09,
+      0.14
+     ],
+     "middle px across the line (drawn, 0 wanted)": -0.18,
+     "head px broad (drawn, asked, offset)": [
+      59.0,
+      59.58,
+      -0.58
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      26.0,
+      26.16,
+      -0.16
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      25.0,
+      58.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -0.48,
+      0.0,
+      -0.48
+     ],
+     "the disc radius px": 77.15,
+     "the disc drawn rim px from the end": 78.39,
+     "foot outside the drawn rim by px": 9.84,
+     "nearest arrow pixel from the end px": 88.73,
+     "the gap from the end px": 192.88,
+     "tip short of the gap by px": 10.65,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        48,
+        52,
+        60
+       ],
+       [
+        222,
+        223,
+        221
+       ]
+      ],
+      [
+       1690,
+       940
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.72
+    },
+    "too-near": {
+     "laid": false,
+     "pixels that differ": 0,
+     "the gap from the end px": 115.73,
+     "the disc radius px": 77.15
+    }
+   }
+  },
+  "the sideways phone, Land 2 level 5": {
+   "window": "phoneSideways",
+   "tick": 300,
+   "level": "2.5",
+   "pxPerL": 128.58892297204727,
+   "pixels the arrows changed": 27191,
+   "pixels the discs changed": 34696,
+   "arrows": {
+    "right": {
+     "laid": true,
+     "pixels that differ": 6118,
+     "strength (the sum of the change)": 1611402.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      88.2,
+      88.73,
+      -0.53
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      243.2,
+      243.16,
+      0.04
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.2,
+     "head px broad (drawn, asked, offset)": [
+      87.0,
+      88.32,
+      -1.32
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      35.0,
+      35.5,
+      -0.5
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      34.0,
+      86.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -0.16,
+      0.0,
+      -0.16
+     ],
+     "the disc radius px": 77.15,
+     "the disc drawn rim px from the end": 78.34,
+     "foot outside the drawn rim by px": 9.86,
+     "nearest arrow pixel from the end px": 88.7,
+     "the gap from the end px": 501.49,
+     "tip short of the gap by px": 258.29,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3229,
+       2889
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.72
+    },
+    "down-left": {
+     "laid": true,
+     "pixels that differ": 6156,
+     "strength (the sum of the change)": 1626920.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      88.22,
+      88.73,
+      -0.51
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      242.37,
+      243.16,
+      -0.79
+     ],
+     "middle px across the line (drawn, 0 wanted)": -0.05,
+     "head px broad (drawn, asked, offset)": [
+      87.68,
+      88.32,
+      -0.64
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      36.06,
+      35.5,
+      0.56
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      34.65,
+      86.27
+     ],
+     "way degrees (drawn, asked, offset)": [
+      134.77,
+      135.0,
+      -0.23
+     ],
+     "the disc radius px": 77.15,
+     "the disc drawn rim px from the end": 78.35,
+     "foot outside the drawn rim by px": 9.87,
+     "nearest arrow pixel from the end px": 88.93,
+     "the gap from the end px": 363.7,
+     "tip short of the gap by px": 121.33,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3257,
+       2899
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.72
+    },
+    "up": {
+     "laid": true,
+     "pixels that differ": 6138,
+     "strength (the sum of the change)": 1607556.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      88.54,
+      88.73,
+      -0.19
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      242.54,
+      243.16,
+      -0.62
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.34,
+     "head px broad (drawn, asked, offset)": [
+      88.0,
+      88.32,
+      -0.32
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      35.0,
+      35.5,
+      -0.5
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      34.0,
+      87.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -89.89,
+      -90.0,
+      0.11
+     ],
+     "the disc radius px": 77.15,
+     "the disc drawn rim px from the end": 78.43,
+     "foot outside the drawn rim by px": 10.11,
+     "nearest arrow pixel from the end px": 89.04,
+     "the gap from the end px": 437.21,
+     "tip short of the gap by px": 194.67,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3210,
+       2928
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.72
+    },
+    "left-up": {
+     "laid": true,
+     "pixels that differ": 6146,
+     "strength (the sum of the change)": 1636838.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      88.09,
+      88.73,
+      -0.64
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      242.82,
+      243.16,
+      -0.34
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.1,
+     "head px broad (drawn, asked, offset)": [
+      88.01,
+      88.32,
+      -0.31
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      36.63,
+      35.5,
+      1.13
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      35.35,
+      86.73
+     ],
+     "way degrees (drawn, asked, offset)": [
+      -159.47,
+      -159.44,
+      -0.03
+     ],
+     "the disc radius px": 77.15,
+     "the disc drawn rim px from the end": 78.39,
+     "foot outside the drawn rim by px": 9.7,
+     "nearest arrow pixel from the end px": 88.74,
+     "the gap from the end px": 439.46,
+     "tip short of the gap by px": 196.64,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        222,
+        223,
+        221
+       ],
+       [
+        48,
+        52,
+        60
+       ]
+      ],
+      [
+       3215,
+       2931
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.72
+    },
+    "near": {
+     "laid": true,
+     "pixels that differ": 2633,
+     "strength (the sum of the change)": 514931.0,
+     "alpha asked": 1,
+     "foot px from the end (drawn, asked, offset)": [
+      88.73,
+      88.73,
+      0.0
+     ],
+     "tip px from the end (drawn, asked, offset)": [
+      181.73,
+      182.09,
+      -0.36
+     ],
+     "middle px across the line (drawn, 0 wanted)": 0.32,
+     "head px broad (drawn, asked, offset)": [
+      59.0,
+      59.58,
+      -0.58
+     ],
+     "shaft px broad (drawn, asked, offset)": [
+      26.0,
+      26.16,
+      -0.16
+     ],
+     "broad at the quarter next to the disc, past it px": [
+      25.0,
+      58.0
+     ],
+     "way degrees (drawn, asked, offset)": [
+      0.29,
+      0.0,
+      0.29
+     ],
+     "the disc radius px": 77.15,
+     "the disc drawn rim px from the end": 78.35,
+     "foot outside the drawn rim by px": 10.38,
+     "nearest arrow pixel from the end px": 89.23,
+     "the gap from the end px": 192.88,
+     "tip short of the gap by px": 11.15,
+     "colours (the two commonest, their pixels; others)": [
+      [
+       [
+        48,
+        52,
+        60
+       ],
+       [
+        222,
+        223,
+        221
+       ]
+      ],
+      [
+       1706,
+       927
+      ],
+      0
+     ],
+     "the dark line px (asked)": 7.72
+    },
+    "too-near": {
+     "laid": false,
+     "pixels that differ": 0,
+     "the gap from the end px": 115.73,
+     "the disc radius px": 77.15
+    }
+   }
+  }
+ },
+ "life": {
+  "steps": 360,
+  "cut": [
+   650,
+   241,
+   377,
+   214
+  ],
+  "the cut of step 210 equals the whole picture": true,
+  "whole from step": 11,
+  "fading from step": 325,
+  "life-moves": {
+   "foot offset px, the most (steps held)": 0.63,
+   "tip offset px, the most (steps held)": 1.03,
+   "foot px from the end, least and most before the fade": [
+    73.02,
+    81.98
+   ],
+   "tip px from the end at steps 0 to whole": [
+    130.74,
+    137.05,
+    144.33,
+    150.39,
+    156.7,
+    163.98,
+    171.26,
+    177.31,
+    184.59,
+    191.87,
+    199.15,
+    204.24
+   ],
+   "the last step still differs from the disc alone by pixels": 3915,
+   "strength at the fade's first and last step, of the whole": [
+    0.9672,
+    0.0243
+   ],
+   "before the fade every pixel of it is one of the cue's two colours": true,
+   "steps equal pixel for pixel to the step before": 0,
+   "nudges drawn (the painter's)": [
+    6,
+    6
+   ],
+   "the nudge px (drawn, asked)": [
+    8.96,
+    8.96
+   ],
+   "the foot moves between two steps by px, the most": 0.51,
+   "the tip moves between two steps by px, the most, as it grows": 7.28
+  },
+  "life-still": {
+   "foot offset px, the most (steps held)": 0.58,
+   "tip offset px, the most (steps held)": 0.36,
+   "foot px from the end, least and most before the fade": [
+    73.02,
+    73.02
+   ],
+   "tip px from the end at steps 0 to whole": [
+    201.34,
+    201.34,
+    201.34,
+    201.34,
+    201.34,
+    201.34,
+    201.34,
+    201.34,
+    201.34,
+    201.34,
+    201.34,
+    201.34
+   ],
+   "the last step still differs from the disc alone by pixels": 3912,
+   "strength at the fade's first and last step, of the whole": [
+    0.9672,
+    0.0243
+   ],
+   "before the fade every pixel of it is one of the cue's two colours": true,
+   "steps equal pixel for pixel to the step before": 324,
+   "one picture pixel for pixel, steps": [
+    0,
+    324
+   ]
+  },
+  "the two runs are equal pixel for pixel at the whole beats (steps)": [
+   60,
+   120,
+   180,
+   240,
+   300
+  ],
+  "and differ half a beat on (steps)": [
+   30,
+   90,
+   150,
+   210,
+   270
+  ]
+ },
+ "room px": 1.5,
+ "room degrees": 1.0,
+ "faults": [
+  "1. Flat or plastic material: two flat colours with a hard edge, as the game's neutral cue is; over a painted floor (the Land 1 leaf) it reads as a sign laid on the picture, not as a thing of the wood. The plan names no material (\"a pale arrow\").",
+  "2. One thing reads as another: an arrow of this plain form is also a screen's own sign; a player may take it for a part of the screen rather than for the Hart's tell. It does read as \"go this way\", which is what the card wants of it.",
+  "3. Visible seam or edge: the slanted edges are stepped pixel by pixel (seen at 300 percent; MEASURED: every pixel of it is one of two colours, no soft edge); the same holds of the cue's own discs.",
+  "4. Motion that stutters or floats: the nudge moves the foot by about half a pixel a step on a shape with hard edges, so an edge steps a whole pixel at a time. NOT JUDGED on a strip: a film is owed when the scene lists it in a real fight.",
+  "5. Flicker or pop: it is born at a third of its length on its first step and whole eleven steps on; before the fade no pixel of it changes its light (MEASURED). Whether the birth reads as a pop is NOT JUDGED on a strip.",
+  "6. Parts pass through each other: here it lies where the scene lays a shot; in the game the scene lists it over every body, so a body standing between the inside end and the gap is covered by the off-white head while it stands there.",
+  "7. One thing reads as another: where the gap lies near, it is the same arrow drawn smaller: it may read as a lesser or a farther sign, not as \"the gap is close\".",
+  "8. Empty or unfinished area: nothing but the arrow marks the inside end; the card's \"dry snap\" is the sound's and nothing of it is drawn. Picture and sound out of step: UNKNOWN, this page plays no sound.",
+  "9. Does not match the approved picture: there is none to hold it to (the guard). Land 2's floor and bodies are stand-ins on this main: how the off-white reads on the Weald's own floor is UNKNOWN.",
+  "10. HOLDS: at every way tried and in all four windows it begins outside the disc's drawn rim and points at the gap; nothing of it is a danger colour; under Reduce Motion it is one picture until its fade.",
+  "MY PICK: it stays as built, a working look. 1, 2 and 7 go on my list for after the look sample; 4 and 5 want a film of a real fight."
+ ],
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1."
+}
