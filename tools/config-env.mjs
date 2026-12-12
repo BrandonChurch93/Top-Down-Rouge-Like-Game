@@ -1,7 +1,7 @@
 // What the config validator needs to know of the disk and of git (src/core/config.mjs).
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { at, config, readJson } from './lib.mjs';
 import { assertConfig, requireApproved, validateConfig } from '../src/core/config.mjs';
@@ -187,14 +187,64 @@ export function makeEnv(cfg = config(), opts = {}) {
 }
 
 /**
+ * The file Node is started with where the start is the test runner's own (`npx vitest`, `npm test`, and
+ * node_modules/.bin/vitest, which is a link to it), from the repo's top.
+ */
+export const RUNNER_START = 'node_modules/vitest/vitest.mjs';
+/** The word the runner writes into its own process's VITEST before it loads a config, and the value it writes. */
+const RUNNER_SAYS = 'true';
+
+/**
+ * Whether this process is a test run's own start, and nothing else: the runner's own process, the one that
+ * loads vite.config.ts for a run of tests. True only where BOTH hold: the runner said so in VITEST, and the
+ * file Node was started with is the runner's own (links followed on both sides).
+ * VITEST alone is not enough: every child of a test run carries it, so a build, a page server or a tool that a
+ * test starts would be taken for a test run. The file alone is not enough either: it is asked together with
+ * the runner's own word. Anything that cannot be read is a no: the slow and whole side.
+ * PICK (the lead's tl23 of Dec 12, 2026, 12:29 AM MT, (2): "How the line knows a test run is your pick"):
+ * a start of the runner from a program of our own (vitest's API under another file) is NOT known as one and
+ * reads whole; no tool of this repo starts it so today. Easy to undo: this one function.
+ * @param {Record<string, string | undefined>} [env]
+ * @param {readonly string[]} [argv]
+ */
+export function testRunStart(env = process.env, argv = process.argv) {
+  if (env.VITEST !== RUNNER_SAYS) return false;
+  const started = argv[1];
+  if (typeof started !== 'string' || started.length === 0) return false;
+  try {
+    return realpathSync(started) === realpathSync(at(RUNNER_START));
+  } catch {
+    return false;
+  }
+}
+
+/** The word a caller of loadConfig writes to ask for the memory in a test run's own start alone. */
+export const IN_A_TEST_RUN = 'test-run';
+
+/**
+ * Whether a call of loadConfig takes the hashes from the memory. No word, or any word but the two below: no.
+ * `true`: yes, wherever it is called. `'test-run'`: only where the process is a test run's own start.
+ * @param {unknown} word what the caller wrote as `memory`
+ * @param {Record<string, string | undefined>} [env]
+ * @param {readonly string[]} [argv]
+ */
+export function memoryAsked(word, env = process.env, argv = process.argv) {
+  if (word === true) return true;
+  if (word === IN_A_TEST_RUN) return testRunStart(env, argv);
+  return false;
+}
+
+/**
  * Loads and validates. Throws loudly on a fault. Returns the config, the result and the env.
  * The bare call reads every approved picture (the gate, `npm run check-config`). `memory: true` takes the
  * hashes of the pictures that did not move from APPROVED_MEMORY: for a caller that starts often.
- * @param {{ memory?: boolean }} [opts]
+ * `memory: 'test-run'` (vite.config.ts) does so only where the process is a test run's own start
+ * (testRunStart): a build, the page server and every tool read every picture whole.
+ * @param {{ memory?: boolean | 'test-run' }} [opts]
  */
 export function loadConfig(opts = {}) {
   const cfg = config();
-  const env = makeEnv(cfg, { memory: opts.memory === true ? rememberedHashes(at(APPROVED_MEMORY)) : null });
+  const env = makeEnv(cfg, { memory: memoryAsked(opts.memory) ? rememberedHashes(at(APPROVED_MEMORY)) : null });
   const result = assertConfig(cfg, env);
   return { cfg, env, result };
 }
