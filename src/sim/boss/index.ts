@@ -738,6 +738,8 @@ const BELL_LIP = 'B122';
 const SNOW_BRAKE = 'B696';
 /** The Avalanche Ettin's `twin-voice frost roar` (LA5, B219), Entry key 3: game-plan/boss-cards/LA5-frostpeak-pass.md l.14, "3. ... both heads roaring"; its own row: "Entry pose 3". */
 const TWIN_ROAR = 'B219';
+/** The Giant Glacial Ram's `Heavy cloven-hoof stomp` (LA5, B246), Entry key 1: game-plan/boss-cards/LA5-frostpeak-pass.md l.203, "1. Stomps out of the snowdrift". */
+const HOOF_STOMP = 'B246';
 
 /**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
@@ -763,6 +765,7 @@ function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, 
   if (entryKeyBegins(ctx, BELL_LIP, tick, from)) sayMoment(ctx, body, BELL_LIP);
   if (entryKeyBegins(ctx, SNOW_BRAKE, tick, from)) sayMoment(ctx, body, SNOW_BRAKE);
   if (entryKeyBegins(ctx, TWIN_ROAR, tick, from)) sayMoment(ctx, body, TWIN_ROAR);
+  if (entryKeyBegins(ctx, HOOF_STOMP, tick, from)) sayMoment(ctx, body, HOOF_STOMP);
 }
 
 // ---------------------------------------------------------------------------------------------------
