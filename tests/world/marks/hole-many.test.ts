@@ -14,12 +14,15 @@
 //   partIn: "Gives true, and lays NOTHING, where the shape lies inside them all ... Else lays its part
 //   through `lay`, in pieces side by side (none laid out over another, so nothing of it lies outside the
 //   shape), nothing where none is left, and gives false."
+//   evenSided (a slice of a ring with straight sides): "one box as wide as the shorter of the two, and beside
+//   it two triangles with a right corner, each two unit triangles. Five pieces, where triangles from one
+//   corner would be eight."
 //
 // THE TEST'S OWN FIGURES, none of them a number of the game or of numbers.ts: the corners of the boxes and of
 // the square asked, and LEAST, an area under which a piece is nothing; the place, the sizes and the turn of
 // the triangle and the box of row 2 (AT), and HAIR, the digits a sum of areas is held to.
 import { describe, expect, it } from 'vitest';
-import { area, boxHole, cutParts, keepOf, lessOf, partIn, type Poly } from '../../../src/world/marks/hole';
+import { area, boxHole, cutParts, keepOf, lessOf, partIn, type Cutter, type Poly } from '../../../src/world/marks/hole';
 import type { Lay } from '../../../src/world/marks/shapes';
 
 /** The square from 0, 0 to 1, 1, its corners in order round it. */
@@ -171,5 +174,59 @@ describe('row 2 of the sweep of hole.ts: what a cut lays of one shape, and the p
     expect(partIn(lay, 'tri', AT.x, AT.y, AT.sx, AT.sy, AT.rot, [across(-0.5, 1)])).toBe(false);
     expect(partIn(lay, 'tri', AT.x, AT.y, AT.sx, AT.sy, AT.rot, [across(-0.5 + 1e-14, 1)])).toBe(false);
     expect(got).toEqual([]);
+  });
+});
+
+/** A cutter that leaves of any shape the one shape `p`: the door to how hole.ts lays a shape with no dent. */
+const leaving = (p: Poly): Cutter => ({ meets: () => true, parts: () => [p] });
+/** The pieces hole.ts lays for the shape `p`. */
+const laidFor = (p: Poly): Laid[] =>
+  cutParts(leaving(p), 0, 'box', 0, 0, 1, 1, 0)!.map((q) => {
+    if (!UNIT[q.shape]) throw new Error(`a piece that is no box and no triangle: ${q.shape}`);
+    return { shape: q.shape, corners: cornersOf(q.shape, q.x, q.y, q.sx, q.sy, q.rot), area: Math.abs(q.sx * q.sy) * (q.shape === 'tri' ? 0.5 : 1) };
+  });
+/** The lines that hold a shape with no dent, whichever way round its corners run. */
+const holding = (p: Poly): [number, number, number][] => {
+  const n = p.length / 2;
+  let mx = 0;
+  let my = 0;
+  for (let i = 0; i < n; i++) { mx += p[i * 2]! / n; my += p[i * 2 + 1]! / n; }
+  const out: [number, number, number][] = [];
+  for (let i = 0; i < n; i++) {
+    const ax = p[i * 2]!;
+    const ay = p[i * 2 + 1]!;
+    const bx = p[((i + 1) % n) * 2]!;
+    const by = p[((i + 1) % n) * 2 + 1]!;
+    const len = Math.hypot(bx - ax, by - ay);
+    let nx = (by - ay) / len;
+    let ny = -(bx - ax) / len;
+    if (nx * mx + ny * my > nx * ax + ny * ay) { nx = -nx; ny = -ny; }
+    out.push([nx, ny, nx * ax + ny * ay]);
+  }
+  return out;
+};
+
+describe('row 3 of the sweep of hole.ts: a slice with straight sides is five pieces', () => {
+  // The slice: two level sides 4 and 2 long, 1 apart, the shorter over the middle of the longer; then turned and moved.
+  const FLAT: [number, number][] = [[0, 0], [4, 0], [3, 1], [1, 1]];
+  const TURN = 0.4;
+  const corners = FLAT.map(([u, v]): [number, number] => [5 + u * Math.cos(TURN) - v * Math.sin(TURN), -3 + u * Math.sin(TURN) + v * Math.cos(TURN)]);
+  const AREA = 3;
+
+  it('from each corner and either way round: one box and four triangles, to the area, none outside the slice', () => {
+    for (const round of [corners, [...corners].reverse()]) {
+      for (let first = 0; first < 4; first++) {
+        const p: Poly = [];
+        for (let i = 0; i < 4; i++) p.push(...round[(first + i) % 4]!);
+        const got = laidFor(p);
+        expect(got.map((q) => q.shape).sort()).toEqual(['box', 'tri', 'tri', 'tri', 'tri']);
+        expect(got.reduce((s, q) => s + q.area, 0)).toBeCloseTo(AREA, HAIR);
+        const lines = holding(p);
+        for (const q of got) for (const c of q.corners) for (const l of lines) expect(beyond(l, c)).toBeLessThanOrEqual(1e-9);
+        // The box is as wide as the shorter level side and as high as the two lie apart.
+        const box = got.find((q) => q.shape === 'box')!;
+        expect(box.area).toBeCloseTo(2, HAIR);
+      }
+    }
   });
 });
