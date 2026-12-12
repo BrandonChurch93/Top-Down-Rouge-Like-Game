@@ -101,6 +101,83 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, THE OWED TEST OF THE RING WALL'S HOLD OF A RIDE IS LAID (SWEEP 16's l.1490, SWEEP 17's l.1491): SIX CHANGES OF THE TWO LINES RED; O3282's TWO FILES GREEN UNDER THE GUARD (the lead's br192, the prober's guard road, Dec 11 and 12, 2026; written 12:24 AM MT, Dec 12, 2026)
+
+THE TEST: `tests/sim/boss/giant-sweep-wall-hold.test.ts`, 16 tests, in the boss builder's folder, mine to
+mend. It asks the way-out check by the Frame's own door (`FRAME.wayOut`, no new door) in a ring moved off
+both of the ground's axes, to each of the four sides: a Medium prop by the wall, the knight against the
+wall on one hand of it, a round mark that leaves clear only a strip along the wall on the prop's other
+hand, hidden from him on the wall's side of the prop; his reach more than any way across the ring.
+ - with half his body's width between the prop and the wall, the wall holds him in their corner: NO WAY
+   OUT (8 tests: four rings, either hand);
+ - with three halves of his width between them he rides through: the way out is found, at a place beyond
+   the prop (8 tests).
+The module's own words are what it holds (wayOut: "the solid sliding him along its edge as it does on the
+field and the ring's wall holding him (ridesTo). A place he gets to by neither does not count, so no
+attack is told onto a gap a solid hides"; ENEMIES-bosses.md l.144). Every number of the game is read by
+name; the bearings, the shares and the ring's places are the test's own.
+
+RED PROOF, MEASURED, each change laid alone on this head's tree and the file run, src back by cmp after
+each (12:22:34 to 12:22:55 AM MT, Dec 12; lines of `src/sim/boss/index.ts` as this tree numbers them):
+ - l.1481 `next.x - ring.x` to `+` (sweep 16's l.1490, which STOOD, probed): RED, 8 of 16;
+ - l.1482 `next.y - ring.y` to `+` (caught before only by one seeded ride of LA7.9): RED, 8 of 16;
+ - l.1481 `) * most` to `/` (caught by list 1 before): RED, 8 of 16;
+ - l.1482 `) * most` to `/` (sweep 17's l.1491, which STOOD): RED, 8 of 16;
+ - l.1481 `ring.x + ((` to `-` and l.1482 `ring.y + ((` to `-` (not drawn by a sweep yet): RED, 8 of 16 each;
+ - l.1481 and l.1482 `) / out)` to `* out` (not drawn yet): GREEN, 16 of 16. BY READING: it throws him out
+   of the ring for good, and a ride that never comes back answers as the ride held in the corner does:
+   no. A scene whose hold ends in a corner cannot tell the two apart; a hold that does NOT end in a
+   corner I could not make by reading (a body that fits between a round solid and the wall is not pushed
+   past the wall by the slide). Said here so the row is not a surprise when a sweep draws it.
+The eight red tests are the eight of NO ROOM each time; the eight of ROOM stay green under every change.
+Without a change the file is green, 16 of 16.
+
+SET RIGHT, of sweep 16's record (below, "WHERE IT DECIDES is another caller of the same ride: the lee of
+the Standing Stone") and of sweep 17's ("the fixture scene of the Standing Stone's lee"; "WHY that ride
+does not differ: not read through, UNKNOWN"): it is NOT the lee. PROBED (a scratch change that wrote every
+ride in which the hold bit, run on the one seeded ride of standing-stone-can-do, LA7.9, fight 0, seed
+20261202, 12:10:32 to 12:10:36 AM MT; src back by cmp; the log kept in scratch; no test holds it: STATED):
+the hold bit in 8 rides, all of the WAY-OUT check (their nearness is half of `way_out_clear_L`, not the
+lee's), each a knight sliding round the Standing Stone toward the wall where his body does not fit, each
+answered no. Under `-` to `+` on y the knight was thrown from that corner over the stone to a free place
+and rode on: yes; that is the catch of sweep 7. Under `*` to `/` on y he was thrown onto the Boggart's own
+body, which answers no as the corner does (worked from the log's figures by hand: STATED): that is why
+it stood. So the scene owed was one of the way-out check with the ring off both axes, and it is the one
+laid. MY PICK (rule 24, inside my piece): no scene of the lee is laid beside it; the lee's `reaches`
+rides by the same two lines, which the new file holds. The row of the lee's scene is closed by this.
+
+O3282, THE PROBER'S GUARD ROAD (his word of 11:44 PM MT, Dec 11; the keeper's line of 12:10 AM MT named
+the two files): MEASURED UNDER THE GUARD'S SETUP FILE BY A SCRATCH CONFIG, each file alone, niced, on the
+tree of 66df2bb6. The setup file `tests/tools/modules-watch.setup.ts` of 6cf4a0cb by ONE contents call,
+12,116 B, hash-object 107e0e0aeaf7d191b0b183cb67fe14d1dd428ea6, laid untracked and taken out by its one
+path after (status 0); `vite.config.ts` not touched. THE SIGN that the guard bites on my seat:
+`tests/lands/la4/giants-ridges.test.ts` (blob 911d9481) exit 1, 2 failed of 2 (12:12:36 to 12:12:42 AM
+MT). `tests/sim/boss/runner-escape-lands-ride.test.ts`: under the guard exit 0, 10 of 10 (12:12:50 to
+12:13:46); the control exit 0, 10 of 10 (12:13:46 to 12:14:41). `tests/sim/boss/runner-reach-gold-lands-
+ride.test.ts`: under the guard exit 0, 5 of 5 (12:14:41 to 12:15:18); the control exit 0, 5 of 5
+(12:15:19 to 12:15:56). Each guarded log holds both setup files, each control the one. So the mend of
+c06b6c30 (each ride sets the field's `place` back in a `finally`) stands under the guard; no new head for
+it. NOT RUN under the guard: any other file. Told to the prober and the keeper.
+
+MEASURED on this head's tree, alone, Dec 12: `tsc --noEmit` exit 0, no line (12:22:19 to 12:22:34 AM MT);
+the twenty-three sweep files with `giant.test.ts`, `breaker.test.ts`, `land-rule-ask.test.ts`,
+`kept-turn.test.ts`, `shared-part.test.ts`, `over.test.ts`, `role-hit-word.test.ts` and
+`giant-last-resort.test.ts`, 31 files, 293 tests, 291 passed, 0 failed, 0 skipped, 2 todo (12:23:14 to
+12:23:31 AM MT); `node tools/skips.mjs --check` exit 0 (169 rows). NOT RUN on this head: the whole of
+`tests/sim/boss` (whole on the join bfe5a6db; since then two new test files and the record: no merge, no
+line of src), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no stored ride
+moved; no line of `src/`. Free disk: 2,549 MB.
+
+WHAT A PLAYER SEES: nothing new; tests alone.
+
+THE SEVENTEEN SWEEPS TOGETHER, AFTER THIS HEAD: 686 changes; by the tool 593 caught (1 more hung) and 92
+stood; of the 92: 40 held by tests (the two of the wall's hold now among them), 5 by a fact a test holds,
+31 equalities and ties, 14 change nothing by reading, 2 no line of the first land's bosses; none owed.
+
+NEXT: sweep 18 on this tree (a reach made anew first, for main's new lines); the one test of the pose
+words (O3162) once fe68830f stands in main and the lead names the merge (br205); the floor reader's
+question of the two drums (breaker-la8.ts, not read).
+
 ## J2: O3041, SWEEP 17: 40 CHANGES, 37 CAUGHT, 3 STOOD: 1 HELD NOW BY A TEST (THE COUNT OF THE LAST RESORT IS KEPT WHILE THE LANE IS STILL CUT), 1 A TIE, 1 WITH THE LEE'S TEST OWED; THE JOIN PUSHED (the lead's br192, br184 and br206, Dec 11, 2026; written 12:08 AM MT, Dec 12, 2026)
 
 THE JOIN IS PUSHED: on the prober's GO of 12:02 AM MT, Dec 12, ls-remote read main e6621f0f and the
